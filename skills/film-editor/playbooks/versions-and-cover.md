@@ -7,7 +7,9 @@ Verified: 2026-12-06
 A signed `rough-cut` exists and the plan lists more than one
 destination: a platform's own length, shape, language or cover. Limits
 and safe zones are in [platform-specs](../../platform-specs/SKILL.md);
-this playbook says how to cut to them.
+this playbook says how to cut to them. One piece for every platform
+(ledger 4df): every version is the same film fitted to a size, a
+length ceiling or a language, never a new idea per platform.
 
 ## Inputs
 
@@ -54,7 +56,8 @@ ceilings; the titles; the cover candidates.
 ## Decision points
 
 - A short version loses the turn: do not publish it as the same film;
-  make it a different film with its own hook.
+  tell the Director, who decides whether the plan needs another film.
+  Do not make a new film per platform.
 - A version for a platform whose rules the plan does not carry: stop and
   ask the Director; do not guess a limit.
 - A regulated client: versions need the same sign-off as the master;

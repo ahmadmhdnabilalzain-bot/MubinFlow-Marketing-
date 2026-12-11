@@ -51,7 +51,8 @@ it and adds only its own part. No promise of reach.
 ## Script
 
 - Hook: the first line, in full.
-- Call to action: one action and where it points.
+- Call to action: one action and where it points (the copywriter's
+  CTA rules).
 
 | beat | time | picture | voice | on-screen text |
 |---|---|---|---|---|

@@ -12,6 +12,17 @@ attach the evidence to the `campaign-build`. One fail means no launch.
 - [ ] Billing is active, with a payment method that will not fail
       mid-month (screenshot of status, no card number).
 
+## Account (Meta)
+
+- [ ] The client's business portfolio owns the ad account, Page and
+      pixel; the agency holds partner access with named tasks only.
+- [ ] Roles: client owner Admin; agency Advertiser; finance Analyst.
+- [ ] Two-factor sign-in is on for everyone with ad access.
+- [ ] Domain verified, or a reason for skipping is written.
+- [ ] Account spending limit set to the monthly cap plus 10%; reset
+      date diarised.
+- [ ] Bid strategy and budget type chosen and reasoned in the build.
+
 ## Tracking
 
 - [ ] Primary conversion fires once per real outcome in a test, with
@@ -20,6 +31,9 @@ attach the evidence to the `campaign-build`. One fail means no launch.
 - [ ] Phone, WhatsApp and form results all reach a counted action.
 - [ ] Attribution settings recorded and equal to the plan.
 - [ ] Landing page loads in under 3 seconds on mobile data [judgment].
+- [ ] Message match: each ad's offer, price and wording repeats on its
+      page.
+- [ ] Meta ads uploaded a working day early for review.
 
 ## Build
 

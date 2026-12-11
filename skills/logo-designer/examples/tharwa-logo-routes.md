@@ -1,0 +1,70 @@
+# Logo routes (`logo-routes`)
+
+Fictional client, made-up marks: Tharwa Advisory. A restrained bilingual
+mark, one revision used. Arabic below is a draft until its
+attested-usage sheet is attached.
+
+- Client: Tharwa Advisory (fictional)
+- Version: v2, 2027-02-10
+- Author: `logo-designer`
+- Status: in review
+- Built from: `logo-brief` v1
+- Sign-off: `creative-director`, Not known: date, set when the creative
+  director signs off after review
+- Release: Not known: Hessa, managing partner, after sign-off, level 1
+
+## Search before drawing
+
+Eleven marks surveyed (six from the UAE and Gulf): most use a column
+or a shield, in navy and gold. Look-alikes: a Dubai audit firm with a
+gold arch; a Riyadh adviser with a serif T; a Bahrain firm with a
+column. The gap: a mark built from the Arabic letter and the Latin T
+sharing one vertical. Brief in brief: approver Hessa, managing
+partner; names Tharwa Advisory and ثروة (Tharwa, "wealth"); tone calm,
+exact, trustworthy, not flashy or playful. A word to check: ثروة can
+read as "riches", so the creative director and `gulf-reader` confirm
+the register suits a tax adviser before the routes are shown; the
+back-translation and two dated Gulf sources are on the sheet.
+
+## Routes
+
+- Route A, the shared vertical: the stem of the Latin T and the Arabic
+  "ث" share one vertical stroke, saying "two languages, one firm".
+  Construction: one shared stem on a plain grid. Arabic and Latin:
+  high-contrast serif with Naskh matched by weight. Colours: navy
+  #14284B on cream, contrast 14.1 to 1; gold #B58A2E for rules only
+  (3.1 to 1 on cream, never for text); mono and reverse tested. Size
+  test: passes at 16 pixels with the dot placed apart, and at 32, 64,
+  512 and 2048. Mock-ups: proposal cover, email signature, glass door
+  vinyl. Weakest point: the vinyl maker's minimum line weight is not
+  yet known.
+- Route B, the plain monogram: a "T" monogram in a square with the
+  Arabic wordmark beside it. Cleaner, but more common. Colours: navy
+  on cream, mono and reverse tested, contrast 14.1 to 1. Size test:
+  passes at 16, 32, 64, 512 and 2048 pixels. Mock-ups: LinkedIn
+  avatar, invoice head. Weakest point: the monogram in a square is
+  the look of many firms in the search.
+- Recommendation: route A. It is the only route that is not a
+  monogram in a square, and it passes without a small form.
+
+## Choice
+
+- Chosen: route A. The one revision round is used. Client note:
+  "Bolder Arabic and make the gold lighter. Maybe a different font?"
+  Accepted: Arabic stroke 1.0 to 1.2 of the stem; gold lightened one
+  step, contrast rechecked. "Different font" is asked about; no
+  reading fits the brief, so it is held for a change order.
+
+## Open items
+
+| Item | Owner | Due |
+|------|-------|-----|
+| Attach the attested-usage sheet | `gulf-reader` | 2027-02-14 |
+| Ask the vinyl maker for line weight | Hessa, managing partner | 2027-02-14 |
+
+## Hand-off
+
+| To | What they do next | By |
+|----|-------------------|----|
+| `creative-director` | Sign off the revised route A | 2027-02-12 |
+| `graphic-designer` | Build the files and six-page guidelines | 2027-02-16 |

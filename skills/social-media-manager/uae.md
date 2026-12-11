@@ -40,9 +40,9 @@ consequences for a social media manager.
   advertising, to be in Arabic, with other languages allowed
   alongside. [S133] Check the compliance pack before relying on it for
   a given ad; organic captions are not ads, but offers and prices are.
-- A 2013 report of a National Media Council rule asked advertisers for
-  Modern Standard Arabic or the local dialect; treat it as historic.
-  [S134]
+- A 2013 report of a National Media Council (now the NMA) rule asked
+  advertisers for Modern Standard Arabic or the local dialect; treat it
+  as historic. [S134]
 - Traders must give accurate product and service information and
   avoid misleading practice. [S110]
 - Decide one caption, two captions or two accounts with
@@ -92,8 +92,10 @@ compliance pack).
   creator permits file); the regulator is the National Media Authority,
   which took over the Media Council's functions on 1 January 2026, and
   this pack states no permit terms. Press coverage before the
-  authority's page was read described the permit and its fees
-  differently; the compliance pack governs. [S111][S112][S113][S114]
+  authority's pages were read described the permit and its fees
+  differently; the compliance pack governs (NMA pages, read 11 Dec
+  2026). Ask for the permit number before a paid post.
+  [S111][S112][S113][S114]
 - Label every paid or gifted post as the compliance pack's media
   content standards file says: "Ad" or the Arabic word first in the
   caption or on the creative. The agency's rule [judgment]: "Ad" or the

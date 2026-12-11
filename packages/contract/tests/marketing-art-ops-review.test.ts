@@ -26,11 +26,25 @@ describe("ops-review", () => {
       good.body.whereWorkWaits.spans.slice(0, 2)],
     ["a load above 80 left on hold",
       "body.workloadAndCapacity.rows.0.decision", "hold"],
+    ["no 'sold' line", "body.promiseReview.sold", undefined],
+    ["an empty 'measured' line", "body.promiseReview.measured", ""],
     ["a previous period dash on a later review", "body.metrics.firstReview",
       false],
   ])("rejects %s, at its path", (_n, p, value) => {
     const got = path(p, value);
     expect(got).toBe(p === "body.metrics.firstReview"
       ? "body.metrics.rows.0.previous" : p);
+  });
+  const rows = "body.promiseReview.changedWithoutOrder";
+  it.each([
+    ["no rows for changes without an order", rows, []],
+    ["a change with neither an order nor a reason", `${rows}.0.route`, {}],
+    ["a change with no owner", `${rows}.0.owner`, undefined],
+  ])("rejects %s, as one union", (_n, p, value) => {
+    expect(path(p, value)).toBe(rows);
+  });
+  it("accepts a stated 'none' for the changes line", () => {
+    const ok = withPath(good, rows, { none: "every change had an order" });
+    expect(MarketingOpsReview.safeParse(ok).success).toBe(true);
   });
 });

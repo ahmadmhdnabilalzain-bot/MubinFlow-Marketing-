@@ -39,6 +39,26 @@ is specific to words.
    stage and the audience; a winning angle goes into the voice guide
    or messaging framework.
 
+## Every plan names its measures and its test plan
+
+A copy plan, script or brief that proposes more than one version
+carries these lines [judgment]; without them it is a wish.
+
+1. **The one measure that decides**, named before launch, and one
+   or two guard measures. Hook test: 3-second views over
+   impressions, with hold at 15 seconds as the guard. Long video:
+   click rate on the thumbnail, average view duration and
+   retention by chapter. Page or ad: click-through, then
+   conversion. Email: clicks, not opens.
+2. **The window**: read at a fixed time, for example 72 hours after
+   going live, so early and late posts compare.
+3. **The floor**: under about 1,000 impressions an arm, say "too
+   few to read" and carry the result as direction [judgment].
+4. **The plan**: the single variable, the control, the split, the
+   start and end dates, and who reads it.
+5. **What each result changes**: a line saying what the team does
+   if A wins, if B wins and if neither does.
+
 ## Choosing what to test first
 
 Rank candidate tests by expected effect and ease [judgment]:
@@ -87,6 +107,19 @@ first send.
   different angle, not a different word.
 - Winner reverses on repeat: the first result was noise or novelty.
   Re-run before changing guidance.
+
+## What the evidence says about copy rules
+
+- Advice such as "use a question" or "use a number" does not always
+  point the right way: past-research text cues changed click-through
+  in the large open headline set, but not always in the direction the
+  advice predicted [S122][S123]. Treat a rule as a hypothesis, which
+  is the case for one variable at a time.
+- Key every ad (a code, a link, a number) and judge by cost per
+  customer, not praise [unverified]. The unit of a test is the angle,
+  not the word.
+- Brand copy is not judged by last-click, and activation copy is not
+  asked to build brand (Creative Director's `single-minded-proposition.md`).
 
 ## Failure modes
 

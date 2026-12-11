@@ -75,7 +75,8 @@ either a phoneme or an alias for it [S8]:
   optional `version_id`, latest if absent), applied in order [S2].
 - The dialogue endpoint takes the same [S15].
 - Whether a dictionary works for Arabic-script graphemes on v4 is not
-  stated; test one word and record the result [unverified].
+  stated; plan the word as a respelling and make no paid test
+  [unverified].
 - The product's adapter sends no locators today (see
   [adapter-and-gaps.md](adapter-and-gaps.md)), so until it does, the
   fix is in the script.

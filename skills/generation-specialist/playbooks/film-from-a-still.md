@@ -26,9 +26,10 @@ anatomy](../frameworks/film-prompt-anatomy.md); words:
    tin, steam rising from the cup, nothing else moves".
 3. Decide the ending. If the final frame matters (an end card, a product
    hero, a match cut to the next shot), make a second still at the same
-   aspect ratio and pass it as `end_image_url`; both stills share one ratio
-   or the last frame stretches [S7][S11]. Done when the ending is either
-   fixed by a still or named as a state.
+   aspect ratio and pass it as `end_image_url` on the API (on the host
+   the field is `end_image`, in `omni_reference` only); both stills
+   share one ratio or the last frame stretches [S7][S11]. Done when
+   the ending is either fixed by a still or named as a state.
 4. Write the prompt: keep the framing and the product unchanged, the move,
    what moves, the audio, the exclusions (no subtitles, no text, no new
    objects) [S7][S8]. The prompt is optional on this endpoint [S11], but an
@@ -37,10 +38,11 @@ anatomy](../frameworks/film-prompt-anatomy.md); words:
    resolution for the destination, bitrate mode, audio on or off [S11].
    Done when each costly field is set ([settings and
    cost](settings-and-cost.md)).
-6. For several tries of one idea use the draft route: a draft at 480p, then
-   the render of the chosen one at the delivery tier, keeping prompt,
-   references and seed; or the Flash variant to check motion and the
-   camera move [S24]. A draft is a paid attempt and counts.
+6. No draft route and no Flash on client work (`LEDGER.md` 4db). Fix the
+   motion in the prompt and the still, render once at the delivery tier,
+   and if it fails read the
+   [fault catalogue](../frameworks/fault-catalogue.md) before a second
+   attempt. Every render counts.
 7. Write accept rows: the first frame equals the still; the product's shape
    and label unchanged at the last frame; only the named things move; the
    ending state reached; sound as asked (see [accept

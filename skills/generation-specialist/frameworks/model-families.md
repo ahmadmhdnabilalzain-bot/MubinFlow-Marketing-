@@ -1,6 +1,6 @@
 # Model families: what each is and what it will not do
 
-Verified: 2026-12-06
+Verified: 2026-12-10
 
 Use when choosing or re-choosing a model. Not a price list: a price is the
 host's estimate for the exact request [S19]. Not a ranking: a ranking says
@@ -9,10 +9,13 @@ which output voters liked, not which model fits the job (see
 over month by month; the host's model list for the account decides what you
 may name, and this file says what to expect of what it lists.
 
-## The owner's three, and their place
+## The best for each kind (4db), and the owner's three
 
-The owner named three. Each is the first model to test for its kind of job;
-none is the answer to every job.
+The owner's rule is the best model for each kind, dated and re-checked:
+`docs/benchmarks/best-tools.md`. On 2026-12-10 that is GPT Image 2.6
+Sunburst for stills, Seedance 2.5 for film from stills and references,
+Wan 3.0 for text to video, Eleven v4 for speech. The three below were
+named by the owner; none is the answer to every job.
 
 - Pictures where the layout, the real product or an edit must hold:
   GPT Image 2.6.
@@ -26,9 +29,10 @@ none is the answer to every job.
 
 ## GPT Image 2.6 (OpenAI)
 
-- Two variants. Flare is the smaller model for speed: everyday content,
-  drafts, series. Sunburst is the base model for more detail or precise
-  edits, slower [S1][S24].
+- Two variants. Sunburst is the base model and the one this pack uses,
+  at quality max. Flare is the smaller, faster model; it ranks below
+  Sunburst (1227 against 1266) and is never offered as a route
+  [S1][S24].
 - Fields on the maker's API: `quality` (auto, low, medium, high, xhigh,
   max: how much visual detail, such as texture or small lettering),
   `complexity` (low, medium, high: how much the model plans before it
@@ -48,9 +52,8 @@ none is the answer to every job.
   asks a model for words on screen (the renderer lays them on). If part of
   an image must stay pixel-identical, the maker itself says composite the
   approved edit into the original [S1]. Omit `input_fidelity` on edits [S1].
-- Use Flare to find the shot and Sunburst to finish it; try Flare on the
-  same prompt, references, size and quality before paying for Sunburst
-  [S1].
+- Use Sunburst for the shot and for the finish. No cheaper first pass:
+  an owner rule (`LEDGER.md` 4db).
 
 ## Nano Banana 2.1 (Google)
 
@@ -106,14 +109,34 @@ Read on 2026-12-10.
   ([the test](../playbooks/arabic-text-model-test.md)).
 - The 512 px size is not supported on 3 [S29].
 
+## Wan 3.0 (Alibaba)
+
+Read on 2026-12-11 (`docs/benchmarks/makers/routing-refresh.md`).
+
+- The board's pick for film from words: text to video 1171 (1160-1182)
+  with audio, against Seedance 2.5 at 1150 (1139-1161)
+  (`docs/benchmarks/best-tools.md`, 2026-12-10) [judgment].
+- Route note: on fal the standard model costs the same as the maker
+  direct, USD 0.05, 0.10 and 0.20 a second (about 1.00 for 5 s at
+  1080p), so fal needs no Alibaba account or region matching. Prime is
+  dearer, 0.068, 0.14 and 0.28 a second. Higgsfield's cheapest read is
+  the Prime tier (37.5 credits, 5 s, 1080p); its plain-model "from
+  0.038" is below every maker figure and unexplained: unproven.
+- Status: the maker page calls it "in preview". Prime may run on the
+  standard model under load; `served_model` shows which. Maker and key
+  must sit in one region. No Arabic note and no prompt guide are read.
+- Until a dated source settles fal (no proof clip is run: `LEDGER.md`
+  4cy, 4eb), film from words falls back to Seedance 2.5.
+
 ## Seedance 2.5 (ByteDance)
 
 - Five workflows on Higgsfield's API: text to video, image to video,
   reference to video, video edit, video extend [S9].
 - Duration 4 to 30 seconds, default 5 [S10][S11]; sound is on by default
   and can be turned off; up to 50 references per clip [S25]. Resolution
-  480p, 720p (default) or 1080p on the API pages read [S10]; 4K added in the app
-  on 2026-11-11, 4 to 30 seconds, bitrate affects detail and cost [S24].
+  480p, 720p (default) or 1080p on the API pages read [S10]; the app
+  changelog says 4K was added on 2026-11-11 [S24]. The pages disagree:
+  4K is unproven and never set unless the client asks in writing (4dc).
 - `bitrate_mode` standard or high (default high); `generate_audio` default
   true; text to video has `aspect_ratio` (16:9 default; 4:3, 1:1, 3:4,
   9:16, 21:9) and `output_format` mp4 or mov [S10].
@@ -125,16 +148,23 @@ Read on 2026-12-10.
 - Video edit takes a source video and no duration (the output keeps the
   source's length within about 0.3 seconds and its framing) [S13][S7].
   Extend takes a source video and a duration of 4 to 30 [S14].
-- Draft Mode: a 480p draft first, then a render of the one chosen at 1080p
-  (4K later), keeping prompt, references, seed, ratio and duration; a
-  draft costs fewer credits [S24]. Seedance 2.5 Flash: 480p or 720p, for
-  checking motion, composition or a camera move [S24].
+- Draft Mode and Seedance 2.5 Flash exist [S24]; this pack does not use
+  them (`LEDGER.md` 4db). Render the chosen shot at delivery size; 4K
+  only when the brief asks in writing (`LEDGER.md` 4dc).
 - On the film board read for this project Seedance 2.5 sits in a top-eight
   band with overlapping intervals, behind Wan 3.0 and MiniMax H3 on the
   point estimate (`docs/research/s4-sb-leaders.md`) [judgment]. The owner
   chose it; what the ranking omits is why it still wins here: references
   with roles, a last frame, audio in the same pass, edit and extend in
   one family, and a maker guide that covers all of it [S7].
+- Price, read 2026-12-11 and not a quote: fal lists 0.2205, 0.4730,
+  1.164 and 1.840 a second at 480p, 720p, 1080p and 4K (5 s at 1080p
+  about USD 5.82). Higgsfield's API page says "from 0.118" a second
+  (5 s about 0.59), ten times below fal and below fal's 480p row. The
+  gap is unproven: no file says which resolution 0.118 is. Until the
+  host's estimate for the exact 1080p request is logged against it,
+  quote the host estimate and never the 0.118 [S19]
+  (`docs/benchmarks/makers/routing-refresh.md`, section 4).
 - Limits: timestamps are time budgets, not edit points; subtitles, signs
   and exact figures need prepared material and post-production [S7].
 
@@ -170,7 +200,7 @@ account decides what the plan may name.
 Seeds: Higgsfield says it does not expose seed, steps or CFG on most
 models; identity is held by references and anchor images, so "make this
 again" means reusing an asset, not a number [S23]. Where the host does
-show a seed (Seedance Draft keeps it [S24]), record it in `settings`.
+show a seed, record it in `settings`.
 Reliable Arabic or English lettering on a pack, a sign or a screen: not
 asked of any model (the renderer does it). A model's Arabic claim is proved
 by [the Arabic text test](../playbooks/arabic-text-model-test.md) first.

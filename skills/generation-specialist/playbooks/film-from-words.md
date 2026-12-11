@@ -39,8 +39,9 @@ anatomy](../frameworks/film-prompt-anatomy.md).
    16:9 default is the commonest first-attempt loss.
 7. Add the audio line and the exclusions: no subtitles, no text, no music
    when a music bed is added later [S8][S23].
-8. Test cheap first: draft or Flash for the camera move and the composition;
-   then the render [S24].
+8. No draft or Flash pass on client work (`LEDGER.md` 4db): settle the
+   camera move and the composition in the prompt and the storyboard
+   still, then render once with the chosen model.
 9. Write accept rows: the one arc happens in order; the count of people
    or objects is as written; no text appears; the end state is reached;
    no hands or faces in a state the catalogue lists; sound as asked.
@@ -59,7 +60,7 @@ anatomy](../frameworks/film-prompt-anatomy.md).
 ## Quality gate
 
 Aspect ratio field set; one arc per clip; every stage with an end state;
-audio decision made; the cheap test planned inside the estimate.
+audio decision made; no draft pass planned (4db).
 
 ## Output
 

@@ -1,0 +1,86 @@
+# Playbook: Instagram Stories
+
+Verified: 2026-12-10
+
+## Trigger
+
+Use when planning the weekly Stories, setting up Highlights, or when
+Stories views fall. For feed and reels see
+[Instagram](platform-instagram.md); for the video craft see the
+video-production pack's Stories methods.
+
+## Inputs
+
+`content-pillars`, `community-rules`, the released calendar, the
+account's story insights.
+
+## Facts that shape the plan
+
+- Stories show for 24 hours; Highlights keep a story on the profile
+  until you remove it, and only people who can see your Stories see
+  Highlights. [S169]
+- Story insights: views, viewers, interactions (replies, shares,
+  sticker taps, link taps), accounts engaged and profile activity.
+  Insights stay for two years; the expired story itself does not.
+  [S166]
+- Sticker tray: poll, emoji slider, questions, quiz, countdown, link,
+  mention, location, product, hashtag, Add Yours, and more; not every
+  sticker works on reels or reaches every account. [S163]
+- A boosted story must be a single card with no polls, quizzes, music
+  or link stickers; location, hashtag, countdown, tappable text and
+  a mention sticker are allowed. Keep the paid version plain. [S172]
+- The Graph API cannot post link, poll or location stickers; stickered
+  stories go out from the app by a person. See
+  [platform specs](../../platform-specs/SKILL.md).
+
+## Steps
+
+1. Set the weekly jobs: one proof story, one question, one behind the
+   scenes, one action (link sticker) as a floor [judgment]. Done when
+   each has a slot in `content-calendar`.
+2. Write each story as an arc of three to five frames: hook frame,
+   one idea, one prompt. The first frame states the topic in text, as
+   the audience sees it with the sound off. Done when frame 1 reads
+   alone.
+3. Pick the sticker by the answer you need: poll for a two-way choice,
+   slider for degree, questions for ideas and quotes, quiz for
+   myth-busting, countdown for a dated event. One interactive sticker
+   per frame. Done when the answer will change a decision.
+4. Share a new feed post to Stories only when the frame adds
+   something (a question, the reason, a face), not a bare repost
+   [judgment].
+5. Publish in the account's best slots (see
+   [best time](../frameworks/best-time-to-post.md)). The UAE weekend
+   is Saturday and Sunday: test weekend mornings against weekday
+   evenings in the first two weeks [judgment].
+6. Handle replies: a reply arrives as a DM. Answer the same day inside
+   the window in [inbox and DMs](inbox-and-dms.md); log the questions
+   as content ideas.
+7. Refresh Highlights monthly: name by customer question (Prices,
+   Booking, Results with consent, Team); retire stale ones; cover
+   art in brand colours that survives the circle crop.
+
+## Decision points
+
+- Frame drop-off: if viewers fall by more than half by frame three,
+  shorten the arc to three frames and move the point to frame one
+  [judgment].
+- Poll results and the permit: a poll that gives a prize needs the
+  competition check in the [UAE file](../uae.md).
+- Patient or child faces: consent first; see the
+  [creator and shoot permits](../checklists/creator-and-shoot-permits.md).
+
+## Quality gate
+
+[Pre-publish checklist](../checklists/pre-publish.md).
+
+## Failure modes
+
+- A daily-Story rule for its own sake: three weak frames a day lower
+  views. Keep volume to what the client can make well.
+- A poll with no use: if the answer changes nothing, drop it.
+- Highlights never updated: the profile shows last year's offers.
+
+## Effort
+
+About 3 hours a week for four to five stories, with assets supplied.

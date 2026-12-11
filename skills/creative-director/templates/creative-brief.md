@@ -73,7 +73,8 @@ route promises reach.
   least one is a stated reason; a bare "none" is refused.)
 - Idea from: the finding (artifact, version, where; it is in Built from).
   Competitors post: what the named ones post. This is not: that.
-- Pattern: one named in the hooks file. Brand asset: the guidelines' asset that
+- Pattern: one from the copywriter's hook list (its hooks file).
+  Brand asset: the guidelines' asset that
   makes it this client's.
 - Claims and their proof: each claim the hook makes (a figure with a percent or
   currency, a superlative, a guarantee, scarcity or a deadline, certified,
@@ -100,8 +101,10 @@ Each asset is one row of two tables that share the asset id.
 | Asset id | Language | Count | Owner | Due |
 |---|---|---|---|---|
 Asset id: the creative id from the measurement naming rule. Type: one
-of img, vid, car, doc. Platform and placement: where it runs, sizes from
-`platform-specs`. Ratio: 1x1, 4x5, 9x16 or 16x9. Seconds: the shortest
+of img, vid, car, doc. Platform and placement: every place it runs, sizes
+from `platform-specs`; one asset id covers all of them, never one id
+per platform. Ratio: every ratio it must survive, from 1x1, 4x5, 9x16
+and 16x9, separated by commas. Seconds: the shortest
 and longest length, as "15 to 30"; a still has "none". Count: a number.
 Owner: an agent id. Due: YYYY-MM-DD.
 

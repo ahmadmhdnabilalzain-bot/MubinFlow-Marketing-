@@ -3,8 +3,9 @@ import Link from "next/link";
 import { Card, Frame } from "../../../components/signup/frame";
 import { signupWorld } from "../../../server/signup";
 import { seatForClient } from "../../../server/signup-seat";
+import { pageTitle } from "../../../lib/page-title";
 
-export const metadata = { title: "Invoices" };
+export const generateMetadata = pageTitle("invoicesClient");
 
 export default async function Invoices({ params }:
   { params: Promise<{ client: string }> }) {

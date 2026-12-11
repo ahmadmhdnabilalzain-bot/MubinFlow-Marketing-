@@ -1,0 +1,58 @@
+# Playbook: estimate from an inquiry
+
+## Trigger
+A client of a standalone service (website, logo, company profile and
+kit) has sent an inquiry and nothing is paid. The sheet becomes the
+price the client pays in full before any work starts (LEDGER 4dw).
+
+## Inputs
+The stored inquiry (short brief, chosen colours, reference links read
+as data); the route's scope variables
+([map](../frameworks/deliverable-to-service-map.md)); the
+[rate card](../frameworks/rate-card.md); the
+[method](../frameworks/method-and-formula.md).
+
+## Steps
+1. List the scope variables the route needs. Website: page count,
+   languages, usage list, colours. Logo: name of the mark, languages,
+   usage list, colours. Profile and kit: sector, page count,
+   languages, kit items. Done when each has a figure or a word from
+   the client.
+2. Any variable missing: stop. Send the account manager the exact
+   questions and do not price. A thin inquiry is asked, never
+   guessed. Done when the list is whole.
+3. Build the sheet from the route's lines
+   ([route lines](../frameworks/service-route-lines.md)), with the order
+   header: route, rounds sold (one), the apart lines. Done when every
+   line is dated as in any sheet.
+4. Cost the one sold revision round as its own block. Done when the
+   round has its own total.
+5. Price: work total times five, rounded up to AED 10; the round
+   block the same way, shown apart. Done when both are on the sheet
+   and the engine's price agrees with a hand sum.
+6. Show the client counts and the price, never cost or multiplier.
+   Provider fees (domain, host, gateway, Shopify) are the client's
+   own and are never added.
+7. Run the [checks](../checklists/cost-sheet-checks.md).
+
+## Decision points
+- Reference links not readable: price from the brief and say so.
+- The client asks for less: change the scope, never the multiplier.
+- Work trends past the estimate: raise a change order before the work
+  is done, never after, costed and times five the same way.
+
+## Quality gate
+The sheet reproduces its own total; no line without a date; the price
+is the one the client will be asked to pay, because it is the price
+they will have paid.
+
+## Output
+A cost sheet with the order header, the estimate as counts and one
+price, and the round line shown apart.
+
+## Failure modes
+A guessed page count; a missing rounds line; provider fees added;
+a stale rate; an estimate changed after the client has seen it.
+
+## Effort
+About thirty minutes for a new inquiry, ten for a change order.

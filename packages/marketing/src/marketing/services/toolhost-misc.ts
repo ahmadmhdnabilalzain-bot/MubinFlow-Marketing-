@@ -5,11 +5,14 @@ import type {
   MarketingTaskUpdateInput,
 } from "@payroll/contract";
 import { marketingBriefAsks } from "@payroll/engine/marketing";
-import { marketingOk, marketingRefuse } from "../ports";
-import { marketingKeyedId } from "./common";
+import {
+  marketingOk, marketingRefuse, type MarketingStore,
+} from "../ports";
+import { marketingAuditNow, marketingKeyedId } from "./common";
 import { marketingPlatformsOf } from "./toolhost-leaders";
 import { marketingEscalationTodo } from "./orchestrator-todo";
-import { refusal } from "./toolhost-docs";
+import { refusal } from "./toolhost-refusal";
+import { marketingEffortBook } from "./effort";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
@@ -17,29 +20,88 @@ import {
 const STATE = { started: "running", blocked: "waiting-for-person",
   done: "done" } as const;
 
-/** `task_update`: the state of the caller's own task, and nothing else. */
+/** The agents who may cancel a task of the client. */
+export const MARKETING_CANCELLERS: readonly string[] =
+  ["project-manager", "operations-manager"];
+
+/** `task_update`: the state of the caller's own task. Only the project
+ * manager and the operations manager may also cancel one, with a
+ * reason; a cancelled task is never reopened. */
 export async function marketingToolTask(env: MarketingToolEnv,
   i: MarketingTaskUpdateInput): Promise<MarketingToolAnswer> {
   const { run, ports } = env;
   if (i.client !== run.client) {
     return marketingToolNo("other-client", "not the task's client");
   }
-  if (i.task !== run.task.id) {
+  const cancel = i.status === "cancelled";
+  if (cancel && !MARKETING_CANCELLERS.includes(run.agent)) {
+    return marketingToolNo("not-your-task", "only the project manager "
+      + "and the operations manager cancel a task");
+  }
+  if (i.task !== run.task.id && !cancel) {
     return marketingToolNo("not-your-task", "not your task");
   }
-  const r = await ports.store.transaction(run.client, async (tx) => {
-    const t = await tx.get(run.client, "task", run.task.id);
-    if (!t.ok || t.record.agent !== run.agent) {
-      return marketingRefuse("no-such-document", "no such task");
-    }
-    const w = await tx.replace(run.client, "task",
-      { ...t.record, state: STATE[i.status] }, t.version);
-    return w.ok ? marketingOk({ state: STATE[i.status] })
-      : marketingRefuse("store-failed", w.message);
-  });
+  const r = await ports.store.transaction(run.client, (tx) =>
+    cancel ? cancelTask(env, tx, i) : setOwn(env, tx, i));
+  if (r.ok && cancel) await logCancel(env, i.task);
   if (r.ok && i.status === "blocked") await tellOperator(env, run.task.id);
+  if (r.ok && i.status === "done") await bookEffort(env);
   return r.ok ? marketingOk({ output: { state: r.state } })
     : refusal(r.code, r.message);
+}
+
+type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];
+const GONE = "a cancelled task is not reopened: ask for a new task";
+
+async function setOwn(env: MarketingToolEnv, tx: Tx,
+  i: MarketingTaskUpdateInput) {
+  const { run } = env;
+  const t = await tx.get(run.client, "task", run.task.id);
+  if (!t.ok || t.record.agent !== run.agent) {
+    return marketingRefuse("no-such-document", "no such task");
+  }
+  if (t.record.state === "cancelled") {
+    return marketingRefuse("already-decided", GONE);
+  }
+  const state = STATE[i.status as keyof typeof STATE];
+  const w = await tx.replace(run.client, "task",
+    { ...t.record, state }, t.version);
+  return w.ok ? marketingOk({ state })
+    : marketingRefuse("store-failed", w.message);
+}
+
+async function cancelTask(env: MarketingToolEnv, tx: Tx,
+  i: MarketingTaskUpdateInput) {
+  const { run } = env;
+  const t = await tx.get(run.client, "task", i.task);
+  if (!t.ok) return marketingRefuse("no-such-document", "no such task");
+  const s = t.record;
+  const why = s.state === "cancelled" ? GONE : s.state === "done"
+    ? "a task that is done is not cancelled"
+    : s.artifact === "consult" ? "a consult task is answered, not "
+      + "cancelled" : null;
+  if (why !== null) return marketingRefuse("already-decided", why);
+  const { blockedReason: _r, blockedAt: _a, ...rest } = s;
+  const w = await tx.replace(run.client, "task", { ...rest, state:
+    "cancelled", blockedNote: (i.note ?? "").slice(0, 200) }, t.version);
+  return w.ok ? marketingOk({ state: "cancelled" })
+    : marketingRefuse("store-failed", w.message);
+}
+
+/** The cancelling is in the audit trail, as a move of the task. */
+async function logCancel(env: MarketingToolEnv, task: string) {
+  await marketingAuditNow(env.ports, env.run.client,
+    { kind: "agent", agent: env.run.agent }, "move",
+    [task, env.run.task.id], `cancel-${task}`);
+}
+
+/** The effort row of the task just done; the host's, never an agent's. */
+async function bookEffort(env: MarketingToolEnv) {
+  const { run, ports } = env;
+  const t = await ports.store.get(run.client, "task", run.task.id);
+  if (t.ok && t.record.state === "done") {
+    await marketingEffortBook(env, t.record);
+  }
 }
 
 async function tellOperator(env: MarketingToolEnv, ref: string) {
@@ -109,7 +171,14 @@ async function lacksSource(env: MarketingToolEnv,
  * to escalate. The summary names a field by its path or its last word. */
 async function askedField(env: MarketingToolEnv, i: MarketingEscalateInput):
   Promise<string | null> {
-  if (i.reason !== "missing-input") return null;
+  return i.reason !== "missing-input" ? null
+    : marketingBriefFieldIn(env, i.summary);
+}
+
+/** The field of the signed brief's questions that `said` names, or
+ * null: `escalate` and `consult` both refuse what is already asked. */
+export async function marketingBriefFieldIn(env: MarketingToolEnv,
+  said: string): Promise<string | null> {
   const { run, ports } = env;
   const l = await ports.store.list(run.client, "document", (d) =>
     d.envelope.artifact === "client-brief"
@@ -117,12 +186,12 @@ async function askedField(env: MarketingToolEnv, i: MarketingEscalateInput):
   const top = l.ok ? l.records.map((r) => r.record).sort((a, b) =>
     b.envelope.version - a.envelope.version)[0] : undefined;
   if (top === undefined) return null;
-  const said = i.summary.toLowerCase();
+  const low = said.toLowerCase();
   const hit = marketingBriefAsks(top.body).find((a) => {
     const last = a.field.split(".").filter((x) => !/^\d+$/.test(x))
       .at(-1) ?? a.field;
-    return said.includes(a.field.toLowerCase())
-      || said.includes(last.toLowerCase());
+    return low.includes(a.field.toLowerCase())
+      || low.includes(last.toLowerCase());
   });
   return hit?.field ?? null;
 }

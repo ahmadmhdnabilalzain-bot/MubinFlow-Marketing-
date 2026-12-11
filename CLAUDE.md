@@ -1,4 +1,4 @@
-# MubinFlow Marketing
+# MubinFlow - Marketing
 
 An AI marketing agency for UAE businesses: 26 agents, each with a
 senior-level knowledge pack, an org chart and a client workflow
@@ -20,7 +20,12 @@ Find your role before anything else:
 - line length: `node tools/check-lines.mjs`
 - one pack: `node tools/validate-pack.mjs skills/<pack-id>`
 - tool tests: `node --test tools/*.test.mjs`
+- capture a page: `node --import tsx tools/capture.mjs <url> [--out dir]
+  [--phone-only] [--video] [--assets]`
 - everything: `npm run check`
+- read a page: `node tools/web.mjs read <url> [--render] [--json]`
+- map a site: `node tools/web.mjs map <url> [--search word]`
+- crawl a few pages: `node tools/web.mjs crawl <url> [--limit n]`
 
 ## Structure
 

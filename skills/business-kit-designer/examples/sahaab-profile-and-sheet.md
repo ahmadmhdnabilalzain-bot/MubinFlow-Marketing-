@@ -1,0 +1,86 @@
+# Example: health profile and data sheet, Sahaab Skin Clinic
+
+Fictional client from `docs/standards/fixture-clients.md`. All numbers
+and licence patterns are invented and visibly fake. The profile is a
+standard band (14 pages) in two editions.
+
+## The job note
+
+- Items: 14-page company profile, business cards for the three doctors
+  and the operations manager, letterhead, email signature.
+- Editions: two, one per language; Arabic first for patients who read
+  Arabic, English first for corporate health buyers [judgment].
+- Licence kind: mainland health facility, as the client states. The
+  facility licence details come from its own document; we show nothing
+  until Dr Reem confirms.
+- Printer: client's printer; sheet received, bleed 3 mm, safe margin 5 mm
+  on its sheet.
+- Client's own steps: printing, sending the profile, any approval from
+  the health regulator for advertising wording.
+- Revision: one included round; more by change order.
+
+## The data sheet (extract)
+
+```
+- Version: 2, 2026-12-14
+- Signer: Dr Reem, medical director (named by the client)
+- Legal name EN: Sahaab Skin Clinic | clinic-licence.pdf | confirmed
+- Legal name AR: عيادة سحاب للجلدية [AU pending] | clinic-licence.pdf |
+  confirmed (gloss: Sahaab Clinic for Dermatology)
+- Licence number: FAKE-0000-01 | clinic-licence.pdf | to confirm
+- Issuing authority: as the licence states | to confirm
+- Registered address EN and AR: Jumeirah, Dubai, line as on the licence
+  | confirmed
+- WhatsApp: +971 00 000 0000 (fictional) | confirmed
+- Doctor 1 title and registration: as the regulator shows it | to confirm
+- Doctor photographs: licensed by the client, signed consent | confirmed
+- Before-and-after gallery: not shown
+- QR destination: sahaab.example/book | confirmed
+```
+
+Three lines wait for the client; the print file for the doctor cards is
+not made until the titles are `confirmed by client`.
+
+## The profile page plan
+
+1. Cover: the name in Arabic and English, the mark, "Dermatology and
+   aesthetics, Jumeirah", year.
+2. Contents.
+3. Who we are: one clinic, 14 staff, three doctors, founded as the
+   licence shows (to confirm); three checkable facts.
+4 to 5. The doctors: photo, name and title in both languages, specialty,
+   languages spoken. Titles `to confirm`.
+6. What we treat, in plain words: consultations, laser hair removal,
+   acne and pigmentation programmes, injectables. No outcome claims.
+7. The patient journey: book, visit, follow up.
+8. Facilities and equipment, as the client lists them.
+9. Hours, insurance networks as the client states them, emergency route.
+10. Credentials page: the facility licence line shown only after the
+    confirm; no certification implied.
+11. Contact: address, phone, WhatsApp, QR to booking.
+12 to 14. The Arabic edition runs the same pages from the right.
+
+Cut and why: the results gallery (no regulator approval route on file),
+the "best clinic" line (a superlative claim; `compliance` first), and
+page 4's quote from a patient (consent not on file).
+
+## What went to `compliance`
+
+The services list, the patient journey wording and the doctors' titles,
+before the client saw a proof. Its answer is attached to the job record.
+
+## Hand-off note (extract)
+
+We laid out what you gave us. You are responsible for what it says and
+for what your licence allows. We have not checked it against any
+authority and make no claim that it is approved or compliant.
+Printing and sending are yours. [AU pending] on the Arabic lines until
+the attested-usage sheet is attached.
+
+## Checks run
+
+Contact lines matched the sheet by a second pass; QR decoded and scanned
+on two phones; Arabic edition read back for joins and dots; the web PDF
+under 10 MB; DOCX source opened in Word and Google Docs; preflight
+saved. Three items remain `to confirm`, so the doctor cards stay
+unprinted.

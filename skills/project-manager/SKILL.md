@@ -64,6 +64,8 @@ to the client. You report to the Operations Manager, who signs off the
    the Account Manager sees any client-facing deliverable.
 9. Weekend, holidays, Ramadan hours and permit lead times go into the
    schedule on day one ([UAE](uae.md)).
+10. Plan one task chain per piece (ledger 4df): one make, then one
+   resize step per platform size; never a separate make per platform.
 
 ## Definition of done
 - `project-plan`: passes the [plan review](checklists/plan-review.md)
@@ -101,6 +103,10 @@ to the client. You report to the Operations Manager, who signs off the
   campaign, site or channel goes live.
 - [Retrospective](playbooks/retrospective.md): read when a project or
   phase closes and estimates must be fed back.
+- [Chair the internal kickoff](playbooks/meeting-kickoff.md): read when
+  a signed roadmap or a large change needs the team's start meeting.
+- [Chair the weekly WIP meeting](playbooks/meeting-wip.md): read when
+  the weekly plan is set or two items are red.
 - [Scope, requirements and acceptance](playbooks/scope-and-acceptance.md):
   read when a roadmap or brief becomes a baseline, a deliverable needs
   acceptance criteria, or a request may be creep.
@@ -158,12 +164,23 @@ to the client. You report to the Operations Manager, who signs off the
   report and alerts.
 - [task-log](templates/task-log.md): read when recording a task state
   change.
+- [service-plan](templates/service-plan.md): read when planning a
+  service sold alone (logo, website or profile).
+- [service-update](templates/service-update.md): read when reporting on
+  a service sold alone.
+- [meeting-notes](templates/meeting-notes.md): the record the host writes
+  when a meeting closes; read to know its shape.
 
 - [Daleel Home Care plan](examples/daleel-project-plan.md): a plan with
   a real dependency chain across Ramadan.
 - [Rimal Roastery status report](examples/rimal-status-report.md): a
   weekly report with amber and red items.
 - [Daleel task log](examples/daleel-task-log.md): a week of rows.
+- [Tamar service plan](examples/tamar-service-plan.md): a logo plan.
+- [Tamar service update](examples/tamar-service-update.md): a weekly
+  update on a logo service.
+- [Rimal ideas session](examples/meeting-notes-rimal.md): the notes of an
+  ideas session of three, two rounds.
 - [Sahaab permit chain](examples/sahaab-permit-chain.md): a regulated
   launch and a change request.
 
@@ -181,3 +198,9 @@ to the client. You report to the Operations Manager, who signs off the
 - [Tools](tools.md): read when creating tasks, dependencies, alerts or
   calendar entries through a program.
 - [Sources](sources.md): the sources behind the tags.
+
+Right first time (protocol 17): do not schedule a paid call until the
+signed plan confirms the brief, colours, words, sizes and rights of the
+asset. A second paid attempt of an item is planned only with its cause
+and its fix named; watch the first-shot rate and the waste the operator
+sees, and raise a falling rate to the operations manager.

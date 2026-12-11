@@ -3,7 +3,9 @@ import type { MarketingPricing } from "./plan-sizing";
 import type {
   MarketingAgentId, MarketingTask, MarketingToolName,
 } from "@payroll/contract";
-import type { MarketingStep } from "@payroll/engine/marketing";
+import type {
+  MarketingStep, SpendWatchHost,
+} from "@payroll/engine/marketing";
 import {
   marketingRefuse, type MarketingAnswer, type MarketingPorts,
   type MarketingToolCode,
@@ -13,6 +15,11 @@ import type { MakeAttempts } from "./make-attempts";
 import type { MakeRoute } from "./make-routes";
 import type { MarketingToolParts } from "./toolhost-parts-types";
 import type { FinishHost } from "./finish-types";
+import type { MarketingLessonStore } from "./lesson-store";
+import type { MarketingWebTools } from "./toolhost-web-types";
+import type {
+  FirstShotLedger, MarketingFirstShot,
+} from "./first-shot-types";
 
 /** Why a tool call is refused; the message begins with the reason. */
 export const MARKETING_TOOL_REASONS = [
@@ -25,7 +32,7 @@ export const MARKETING_TOOL_REASONS = [
   "plan-refused", "redo-refused", "make-refused",
   "key-used", "already-decided", "not-usable",
   "not-offered", "source-refused", "site-refused", "not-read",
-  "kit-refused", "no-consent",
+  "kit-refused", "no-consent", "consult-refused", "lesson-refused",
 ] as const;
 /** A reason a tool call is refused. */
 export type MarketingToolReason = (typeof MARKETING_TOOL_REASONS)[number];
@@ -74,6 +81,23 @@ export type MarketingToolOptions = {
   parts?: MarketingToolParts;
   /** `film_finish`: the runner of an engine and the job table. */
   finish?: FinishHost;
+  /** `spend_watch`: the lookup of our campaign for a platform's id and
+   * the store of alarms; none: the tool refuses as not connected. */
+  spend?: SpendWatchHost;
+  /** Lessons: where they are kept (in memory if unset). */
+  lessons?: MarketingLessonStore;
+  /** `web_read` and `web_capture`: the reader and the capture (our
+   * packages' own if unset), and the calls one task may make of each;
+   * the contract's if unset. */
+  web?: MarketingWebTools;
+  webReads?: number;
+  webCaptures?: number;
+  /** Right first time (4eb): the media package's gate (rules, prompt
+   * lint, locks, route), the waste log (in memory if unset) and the
+   * service a client's paid work is booked to ("marketing" if unset). */
+  firstShot?: MarketingFirstShot;
+  shotLedger?: FirstShotLedger;
+  serviceOf?: (client: string) => string;
 };
 
 /** Everything a tool needs. */

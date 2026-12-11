@@ -55,6 +55,12 @@ Pointed to, never restated: loudness targets and mixing
    (python-headless.md, headless-troubleshooting.md).
 9. A render is judged beside its references by a viewer; the agent
    reports measures and says what it could not see (judging-a-finish.md).
+10. Before a paid or long render, run the free model check and
+   reference check in the scene kit and fix every finding
+   (judging-a-finish.md, ledger 4eb).
+11. One piece for every platform (ledger 4df): build and render the
+   scene once; other ratios are reframed or extended from it, not new
+   scenes.
 
 ## Definition of done
 
@@ -137,6 +143,8 @@ compliance owner before any render is paid for.
 - [Playbook: creator style](playbook-creator.md): read for vertical, fast,
   captioned films.
 - [Playbook: product](playbook-product.md): read for product films, packshots.
+- [Playbook: 3D routes](playbook-3d-routes.md): read for turntables, jewellery
+  macros and tower reveals.
 - [Playbook: generated](playbook-generated.md): read for generated pictures.
 - [Playbook: motion-led](playbook-motion-led.md): read for graphics-led films.
 - [Judging a finish](judging-a-finish.md): read before scoring a render.

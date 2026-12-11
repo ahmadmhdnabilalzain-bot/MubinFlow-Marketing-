@@ -1,6 +1,6 @@
 # Playbook: choose the model for a job
 
-Verified: 2026-12-06
+Verified: 2026-12-10
 
 ## Trigger
 
@@ -23,6 +23,9 @@ the share accepted at the first attempt, with dates). Template:
    job; "a nice coffee picture" is not [S23]. Done when the sentence names
    the kind (picture, film from a still, film from words, voice, effects,
    music), the inputs you hold and the destination's shape.
+   Also ask whether a bigger size serves the piece at all: a 6 s title
+   on a phone gains nothing from 4K. Write the question and the answer
+   [judgment].
 2. Settle the two filters Higgsfield itself puts first: does the job need a
    real product, place or person, and does it need exact words [S23]? A real
    thing means a reference or a composite ([composite or
@@ -41,46 +44,66 @@ the share accepted at the first attempt, with dates). Template:
 6. Name the second model in `risks` as the fall-back, with the single
    trigger for using it. Done when `risks` holds it.
 
-## The table when the host has no row [judgment unless tagged]
+## The best model for each kind [judgment unless tagged]
 
-Picture rows follow the host catalogue's purpose lines of 2026-12-10
-[S42]. Where it differs, the host's live list for the account wins.
+Rule (`LEDGER.md` 4db): the best model, never a cheaper draft. Price
+is read after the pick and never ranks it. Evidence, boards and
+access gaps: `docs/benchmarks/best-tools.md` and `best-tools-2.md`
+(dated 2026-12-10). Where the host's live list or purpose line
+differs, say so in `why`.
 
-- A designed image, a layout in zones, a series of variants, an edit that
-  must change one thing: GPT Image 2.6, Flare to find the shot, Sunburst
-  when detail, faces, products or edit accuracy must hold [S1][S24].
-- A product from several angles, a product shot, a photograph, an edit
-  of an accepted picture, text on a picture: GPT Image 2.6, the host's
-  default; Sunburst for detail, Flare for drafts [S42][S1]. An edit of a
-  supplied image that must leave everything untargeted unchanged,
-  face edits on real photos included, and a character sheet: Seedream
-  5.5 [S42]. A new cartoon or illustrated character: Nano Banana 2.1
-  [S42]. Nano Banana 3 and GPT Image 2.6 Flare: only when asked for by
-  name [S42].
-- An invented person who must be the same in several pictures: Higgsfield
-  routes a new person to Soul 2.0 and a recurring one to a Soul ID into
-  Soul 2.0, and warns against making a person from scratch on the Nano
-  Banana line [S23]. Cast first on Soul 2.0 (6 to 8 variants, pick one),
-  accept the anchor, then vary the rooms from it with Seedream 5.5, which
-  keeps everything untargeted unchanged [S42][judgment]. Seedream 5.5 is
-  also the lane for editing a real photograph so the person stays the
-  same [S42] (consent first). A Soul ID is a likeness and a paid step.
-- A transparent mark or sticker, an SVG: GPT Image 2.6 with transparent
-  background and the format set [S1]; a logo or icon as vector art:
-  Recraft V4.1 [S42].
-- A vector brand mark, or packshots of an invented product: Recraft
-  [S23]; a trained character: Soul ID [S23].
-- A clip that begins from an accepted still: Seedance 2.5 image to video,
-  with `end_image_url` when the ending is fixed [S11].
-- A clip with the same product or person across shots: Seedance 2.5
-  reference to video, with a role for every reference [S12][S7].
-- A clip where no still can exist: Seedance 2.5 text to video, one action
-  arc [S10][S8].
-- Several tests of one idea before the final: Seedance 2.5 Draft Mode or
-  Flash, then the render of the chosen one [S24].
-- A fix to a clip you accepted except one thing: Seedance 2.5 video edit
-  with the edit scope and the content to keep [S13][S7].
-- A sound-critical brief: A/B against HappyHorse [S23].
+- Photographic still (product, place, food, interior), a layout, a
+  series, an edit: GPT Image 2.6 Sunburst, at delivery size. Quality
+  `high` first; `max` only when `high` fails the accept rows, and the
+  `why` names the row that failed.
+  First on the text to image board by 39 Elo, tied first for editing
+  [S42][S1]. Fall-back: Nano Banana 3, named by us, not only on request.
+- Size: never generate or upscale to 4K unless the client's brief
+  asks for it in writing (`LEDGER.md` 4dc). Default output is the
+  platform's delivery size, e.g. 1080x1920 for Reels. "Best" means
+  the best model, not the highest resolution. Price at delivery size.
+  Pick the lowest resolution tier of that model that reaches the
+  delivery size (1080 x 1920 is 1080p, not 4K), and keep 4K only
+  where the delivery profile needs it. Write the host's estimate for
+  that tier with its date, the figure and its unit (credits or
+  USD): "estimate, 2026-12-11: ..." [judgment].
+- Edit of a real photograph that must leave all else unchanged, face
+  edits and character sheets: Seedream 5.5, by the host's purpose line
+  [S42]. It ranks lower on the editing board; mask and composite an
+  approved GPT Image edit instead where that can hold.
+- A new photographic person: Soul 2.0; a recurring one: a Soul ID into
+  Soul 2.0 [S23][S42]. Then vary rooms from the accepted anchor with
+  GPT Image 2.6 Sunburst or Seedream 5.5 [judgment].
+- Vector mark, logo, icon: Recraft V4.1 vector [S42]; a transparent
+  mark or SVG: GPT Image 2.6 Sunburst [S1]. Cartoon character: GPT
+  Image 2.6 Sunburst; Nano Banana 3 for a painterly style.
+- Arabic type in a picture: our renderer. A model attempts it only
+  after [the Arabic text test](arabic-text-model-test.md).
+- Product held true in film, or one person across shots: Seedance 2.5
+  reference to video, a role for every reference [S12][S7]. Fall-back
+  for a product: MAGI-2; for a person: Kling 4.0 elements.
+- A clip from an accepted still: Seedance 2.5 image to video, with an
+  end image when the ending is fixed [S11]. The field is
+  `end_image_url` on the API's image-to-video page and `end_image` in
+  `omni_reference` on the host (`seedance-2-5.md`, 2026-12-10).
+  Fall-back: MAGI-2.
+- A clip where no still can exist: Wan 3.0 text to video; fall-back
+  Seedance 2.5. No proof clip: settle the route free (storyboard, dated
+  sources) and make the one real clip.
+- A fix to an accepted clip: Seedance 2.5 video edit with the scope
+  and the content to keep [S13][S7].
+- A look, not a fact (CGI or stylised film): Cinema Studio Video 3.0;
+  exact CGI, towers and walk-throughs: Blender.
+- A sound-critical brief: compare HappyHorse [S23].
+- Voice-over: Eleven v4 (English; Gulf Arabic after the attested-usage check);
+  fall-back Eleven v4 Turbo. Music: Lyria 3 Pro for instrumental,
+  ElevenLabs Music v2.5 for cleared lyrics. Effects: ElevenLabs.
+- 3D from pictures: Rodin Gen-2.5 at High or above; fall-back
+  Hunyuan3D v3.
+- Never use a Flash, Lite, Mini, Turbo, Fast or Draft variant, or a
+  Draft Mode render, for a client asset. Seedance 2.5 Flash, GPT Image
+  2.6 Flare and Rodin Fast are not routes in this pack: Flare exists
+  but is never offered.
 
 ## When the ranking is wrong for the job
 
@@ -114,8 +137,8 @@ Write the departure as: "board says X; chosen Y because rule n; evidence".
 ## Decision points
 
 - Two models fit: the one whose maker's guide covers your input, then the
-  one the client's last accepted asset used (continuity), then the cheaper
-  by the host's estimate.
+  one the client's last accepted asset used (continuity), then the one
+  that ranks higher on the board for the job. Price is never the tie-break.
 - The job sits between two models (a product shot with a person): split it
   into two assets, one per model, joined by a composite or a reference.
 - No model can do it (a close hand on a fine tool, a crowd): change the
@@ -135,8 +158,8 @@ The `model` and `why` fields of each asset row of the `generation-plan`.
 - Choosing by name: the famous model on a job its guide does not describe.
 - One favourite for everything: Higgsfield names this the commonest and most
   damaging error, since the model decides more than the wording does [S23].
-- Taking 4K or Sunburst because it exists (see
-  [settings](settings-and-cost.md)).
+- Taking a lower tier to save credits. Settings follow the job's need
+  (see [settings](settings-and-cost.md)); the model never steps down.
 - Choosing on a board older than the version in use.
 
 ## Effort

@@ -12,16 +12,16 @@
       "assets": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema18"}
+        "items": {"$ref": "#/$defs/__schema19"}
       },
       "risks": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema23"}
+        "items": {"$ref": "#/$defs/__schema24"}
       },
       "total": {
         "type": "object",
-        "properties": {"total": {"$ref": "#/$defs/__schema21"}},
+        "properties": {"total": {"$ref": "#/$defs/__schema22"}},
         "required": ["total"],
         "additionalProperties": false
       }
@@ -199,6 +199,12 @@
             "items": {"$ref": "#/$defs/__schema16"}
           },
           "returns": {"type": "integer", "minimum": 0, "maximum": 20},
+          "provisional": {
+            "minItems": 1,
+            "maxItems": 40,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema17"}
+          },
           "changed": {
             "maxItems": 100,
             "type": "array",
@@ -299,7 +305,12 @@
           "escalation",
           "ops-review",
           "sop",
-          "agency-scorecard"
+          "agency-scorecard",
+          "service-plan",
+          "service-update",
+          "logo-brief",
+          "logo-routes",
+          "meeting-notes"
         ]
       },
       "__schema2": {"type": "string", "format": "date"},
@@ -323,6 +334,7 @@
           "ppc-specialist",
           "cro-specialist",
           "crm-email-specialist",
+          "costing-analyst",
           "web-developer",
           "marketing-analyst",
           "generation-specialist",
@@ -330,6 +342,8 @@
           "colourist",
           "sound-designer",
           "compositor",
+          "logo-designer",
+          "business-kit-designer",
           "quality-reviewer",
           "trend-analyst",
           "community-manager"
@@ -426,10 +440,19 @@
         "required": ["id", "by", "version", "text", "rule", "kind", "state"],
         "additionalProperties": false
       },
-      "__schema18": {
+      "__schema17": {
         "type": "object",
         "properties": {
-          "id": {"$ref": "#/$defs/__schema19"},
+          "field": {"type": "string", "minLength": 1, "maxLength": 120},
+          "basis": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["field", "basis"],
+        "additionalProperties": false
+      },
+      "__schema19": {
+        "type": "object",
+        "properties": {
+          "id": {"$ref": "#/$defs/__schema20"},
           "purpose": {"type": "string", "minLength": 1, "maxLength": 200},
           "kind": {
             "type": "string",
@@ -452,14 +475,14 @@
           "settings": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema20"}
+            "items": {"$ref": "#/$defs/__schema21"}
           },
-          "after": {"type": "array", "items": {"$ref": "#/$defs/__schema19"}},
-          "estimate": {"$ref": "#/$defs/__schema21"},
+          "after": {"type": "array", "items": {"$ref": "#/$defs/__schema20"}},
+          "estimate": {"$ref": "#/$defs/__schema22"},
           "accept": {
             "minItems": 3,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema22"}
+            "items": {"$ref": "#/$defs/__schema23"}
           },
           "attempts": {
             "anyOf": [
@@ -484,8 +507,8 @@
         ],
         "additionalProperties": false
       },
-      "__schema19": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
-      "__schema20": {
+      "__schema20": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
+      "__schema21": {
         "type": "object",
         "properties": {
           "key": {"type": "string", "minLength": 1, "maxLength": 40},
@@ -494,13 +517,13 @@
         "required": ["key", "value"],
         "additionalProperties": false
       },
-      "__schema21": {
+      "__schema22": {
         "type": "integer",
         "minimum": 0,
         "maximum": 9007199254740991
       },
-      "__schema22": {"type": "string", "minLength": 1, "maxLength": 200},
-      "__schema23": {
+      "__schema23": {"type": "string", "minLength": 1, "maxLength": 200},
+      "__schema24": {
         "type": "object",
         "properties": {
           "risk": {"type": "string", "minLength": 1, "maxLength": 300},

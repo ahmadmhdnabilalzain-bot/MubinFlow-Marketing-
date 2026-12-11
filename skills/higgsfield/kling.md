@@ -99,8 +99,32 @@ std, pro or 4k, default pro); video-reference (one video, 3 to 10 s) [S76].
 1. One camera instruction per shot ("slow dolly in", "static").
 2. State the end state when using a last frame, in words, too.
 3. Sound off for silent social loops; it cuts cost [S23].
-4. For 4K delivery prefer the 4K workflow over upscaling a 720p
-   result; compare cost with an upscale before choosing (quote both).
+4. Only when the client's brief asks for 4K in writing: prefer the 4K
+   workflow over upscaling a 720p result; quote both before choosing.
+
+## Units, credits and test order
+
+Read 2026-12-11 from `docs/benchmarks/makers/video-kling.md` and
+`docs/benchmarks/higgsfield/credits-at-defaults.md`.
+
+- Kling 4.0 bills Units a second: 1.0, 1.5, 3.5 at 720p, 1080p, 4K;
+  HDR adds 0.3 (1080p) or 0.5 (4K), so 4K HDR is 3.5 + 0.5 = 4.0 a
+  second. A 10 s clip is 15 Units at 1080p and 35 at 4K; a 30 s clip is
+  45 at 1080p and 105 at 4K (1.5 and 3.5 x 30).
+  Higgsfield's button shows 37.5 credits for 10 s at 1080p SDR.
+  A Unit's money value: not found; 0.126 USD a second at 720p is
+  third-party inference.
+- A Kling edit bills input plus output seconds at the lower rate (0.9
+  at 1080p): 10 s in and 10 s out is 20 billed seconds, 18 Units,
+  against 15 for a fresh 10 s clip.
+- Flash (720p, 3 to 20 s) is not used, not even for tests (4db, 4eb):
+  settle the move free on the storyboard and stills, then render once
+  on Kling 4.0.
+- HDR is `dynamic_range` hdr at 1080p or 4K only: +0.3 or +0.5 Units a
+  second on top of the rate.
+- When a written brief asks for 4K, record it as the client's written
+  ask (4dc), quote 1080p and 4K, and render once at the size asked
+  (no paid 1080p proof first, 4eb).
 
 ## Failure modes
 

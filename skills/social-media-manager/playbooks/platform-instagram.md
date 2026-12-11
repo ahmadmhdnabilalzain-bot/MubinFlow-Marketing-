@@ -47,12 +47,10 @@ strategy cadence.
   page read for this pack. [unverified]
 - Carousels hold up to 20 items; all crop to the first item's ratio.
   [S54]
-- Caption hashtags: five at most, the rule announced in December 2025
-  (Social Media Today quoting Instagram, 2025-12-18). [S65] Use five
-  in every plan and client line. The older 30 in the platform specs
-  pack is superseded here. [unverified: no Instagram help page read
-  for this pack; before any client line that cites the rule, open
-  Instagram's help page on hashtags and note its date]
+- Caption hashtags: Instagram's Help Center now says up to 5 tags a
+  post, and a caption or comment with more will not post. [S156] The
+  December 2025 announcement is in the press too. [S65] Use three to
+  five in every plan and client line; the older 30 is superseded.
 - Tune your algorithm: Instagram's Help Center says people can
   personalise the suggested content in Reels, Explore and Feed by tuning
   their algorithm, on the iPhone and Android apps. [S146] Consequence: a
@@ -87,6 +85,18 @@ audio that a scheduler cannot attach [judgment]. Test once per client:
 four scheduled and four live reels of one format, compare median
 reach in 72 hours; a gap under 20% is noise at that size [judgment].
 Result: to measure in the first real job.
+
+## By stage and by format
+
+- New or under 1,000 followers, or past 1,000: see
+  [account stages](instagram-account-stages.md).
+- Stories and Highlights: [stories](stories.md).
+- Reels diagnosis: [scorecard](../frameworks/reels-scorecard.md).
+- Brand partners: [collaborations](brand-collaborations.md).
+- Growth shortcuts we refuse:
+  [rejected tactics](../frameworks/rejected-tactics.md).
+- Insights window is 90 days at most in the app and views is the lead
+  metric; export weekly into the log. [S157]
 
 ## Steps
 
@@ -142,3 +152,16 @@ Result: to measure in the first real job.
 
 Three posts a week plus daily stories: about 8 hours a week with
 assets supplied.
+
+## Arabic and dialect: what the platform says (checked 2026-12-11)
+
+- Instagram ads follow Meta's multi-language ad page (see
+  `platform-facebook.md`): Arabic is one language there, with
+  automatic translation from English; no dialect option.
+- Instagram's own written advice on Arabic or dialect in captions or
+  Reels: not found. Looked at Meta Business Help via search,
+  2026-12-11; Instagram's Creators pages not reached.
+
+No platform gives dialect advice; the dialect choice is ours
+(`copywriter` dialect files). Search summaries only; re-read the
+official page before quoting. Arabic lines stay `[4cx pending]`.

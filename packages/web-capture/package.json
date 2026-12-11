@@ -1,0 +1,23 @@
+{
+  "name": "@payroll/marketing-web-capture",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@payroll/contract": "workspace:*",
+    "@payroll/marketing-site-look": "workspace:*",
+    "@payroll/marketing-web-read": "workspace:*",
+    "playwright-core": "1.63.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "tsx": "4.23.15"
+  }
+}

@@ -35,13 +35,19 @@ signed off by the Managing Director.
    [client service levels](client-service-levels.md)).
 7. Read risk: single-admin assets, expiring renewals, open incidents,
    overdue access reviews. Done when each risk has an owner.
-8. Check last period's changes: for each change-log line due for
+8. Run the promise review, with the Account Manager's answer for each
+   client: what was sold (the signed `proposal` and `scope`), what the
+   client now measures, and what changed without a signed order. Done
+   when all three lines are filled, and each "changed without an order"
+   row has an owner and a `change-order` id or a reason. Write "None:"
+   and why when nothing changed; the shape refuses an empty line.
+9. Check last period's changes: for each change-log line due for
    review, state kept, adapted or undone with the metric. Done when
    no due line is open.
-9. Choose at most three actions, each with owner, metric, baseline,
+10. Choose at most three actions, each with owner, metric, baseline,
    date and rung on the [ladder](../frameworks/auto-adjust-ladder.md).
    Done when each is one sentence a stranger could act on.
-10. Run the [pre-handoff checklist](../checklists/pre-handoff.md) and
+11. Run the [pre-handoff checklist](../checklists/pre-handoff.md) and
     send to the Managing Director.
 
 ## Decision points

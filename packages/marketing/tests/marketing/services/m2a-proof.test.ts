@@ -1,3 +1,6 @@
+import {
+  marketingAssessmentSold,
+} from "../../../src/marketing/services/orchestrator-order";
 import { describe, expect, it } from "vitest";
 import { marketingPlanClosure } from "@payroll/engine/marketing";
 import { marketingReadView } from "../../../src/marketing";
@@ -27,8 +30,11 @@ describe("m2a proof: a brief and no plan is walked to the people", () => {
     // the creative direction starts by itself, once the strategy and
     // the brand rules are signed.
     const waits = ["creative-brief"];
+    // The rig sells social and paid: no assessment is made of the rest.
+    const sold = (a: string) => marketingAssessmentSold(a,
+      ["organic-social", "paid"] as never[]);
     expect(artifacts(await stateOf(r))).toEqual((await closureOf(r))
-      .filter((a) => !waits.includes(a)));
+      .filter((a) => !waits.includes(a) && sold(a)));
     expect(w.walk.stopped).toEqual([]);
     expect(w.walk.waiting.length).toBeGreaterThan(0);
     expect(w.walk.waiting.every((s) => s.by === "person"

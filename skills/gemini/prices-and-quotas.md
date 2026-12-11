@@ -2,7 +2,8 @@
 
 Verified: 2026-12-10. Pages: [S3][S7][S8][S13]. Prices are USD, paid
 tier, standard rate, per million tokens unless stated. AED figures use
-the pegged rate 3.6725 per USD [unverified].
+the pegged rate 3.6725 per USD (Central Bank of the UAE, updated 10
+Dec 2026).
 
 ## Omni 1.2 Flash
 
@@ -13,7 +14,8 @@ the pegged rate 3.6725 per USD [unverified].
 - Cost a second: 360p USD 0.023; 720p 0.070; 1080p 0.104; 4K 0.209 [S3].
 - A 10 s 720p clip is about USD 0.70 (AED 2.55); 15 s about USD 1.04
   (AED 3.83); 15 s at 4K about USD 3.13 (AED 11.50) plus a few cents of
-  input and thinking tokens [S3].
+  input and thinking tokens [S3]; quote 4K only when the client's brief
+  asks for it in writing.
 - 1080p and 4K are upscaled from the base render [S1]. Higher tiers cost
   1.5 and 3 times 720p without new detail, so render at 720p and upscale
   in the edit unless a test shows the upscale looks better [judgment].

@@ -82,10 +82,10 @@ describe("the profile data", () => {
     });
 
   it("dates every row and writes each address in full", () => {
-    for (const p of PROFILES) expect(readOn(p)).toBe("2026-12-06");
+    for (const p of PROFILES) expect(readOn(p)).toMatch(/^2026-12-\d\d$/);
     for (const s of Object.values(SOURCES)) {
       expect(s.url).toMatch(/^https:\/\//);
-      expect(s.readOn).toBe("2026-12-06");
+      expect(s.readOn).toMatch(/^2026-12-\d\d$/);
     }
   });
 

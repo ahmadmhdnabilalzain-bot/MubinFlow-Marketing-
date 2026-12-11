@@ -1,0 +1,117 @@
+// What a person sees must be words, not internals: line names, group
+// labels, waiting entries, money, contrast and the phone bar.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { askLabel } from "../src/lib/ask-label";
+import { aed } from "../src/lib/format";
+import { lineName } from "../src/lib/line-name";
+import ar from "../src/messages/ar.json";
+import en from "../src/messages/en.json";
+
+const WEB = join(import.meta.dirname, "..");
+const read = (p: string) => readFileSync(join(WEB, p), "utf8");
+
+describe("plan line names", () => {
+  it("reads a piece line into parts", () => {
+    expect(lineName("picture post on instagram")).toEqual({
+      kind: "piece", present: "picture post", platform: "instagram",
+      seconds: null });
+    expect(lineName("reel on tiktok, 15 seconds")).toMatchObject({
+      present: "reel", platform: "tiktok", seconds: 15 });
+  });
+  it("knows boosting and the study, and leaves a service as written", () => {
+    expect(lineName("Boosting of published pieces").kind).toBe("boosting");
+    expect(lineName("Study of your business and its recommendation").kind)
+      .toBe("study");
+    expect(lineName("Monthly site care").kind).toBe("plain");
+  });
+  it("has every present and platform worded in both languages", () => {
+    for (const m of [en, ar]) {
+      for (const p of ["picture post", "carousel post", "reel",
+        "short film", "story", "creator-style film"]) {
+        expect(m.me.money.line.present).toHaveProperty([p]);
+      }
+    }
+  });
+});
+
+describe("question groups", () => {
+  const src = read("../../packages/contract/src/"
+    + "marketing-art-client-brief.ts");
+  const groups = /group: z\.enum\(\[([^\]]+)\]/.exec(src)?.[1]
+    ?.match(/"([a-z-]+)"/g)?.map((g) => g.slice(1, -1)) ?? [];
+  it("finds the five groups of the brief", () => {
+    expect(groups.length).toBe(5);
+  });
+  it("words every group in both languages", () => {
+    for (const g of groups) {
+      expect(en.me.questions.groups, g).toHaveProperty([g]);
+      expect(ar.me.questions.groups, g).toHaveProperty([g]);
+    }
+  });
+});
+
+describe("waiting entries", () => {
+  it("names a document and hides queue words", () => {
+    expect(askLabel({ kind: "document", what: "client-brief v2" }))
+      .toEqual({ kind: "document", artifact: "client-brief", version: 2 });
+    expect(askLabel({ kind: "action", what: "client-approve" }))
+      .toEqual({ kind: "approval" });
+    expect(askLabel({ kind: "blocked-task", what: "copywriter" }))
+      .toEqual({ kind: "work" });
+  });
+});
+
+describe("checkout", () => {
+  const page = read("src/app/checkout/[client]/page.tsx");
+  it("never falls back to the client's id", () => {
+    expect(page).not.toMatch(/business \?\? client/);
+    expect(page).toContain("titleNoName");
+  });
+  it("carries no scripted-payments note", () => {
+    expect(JSON.stringify(en.signup.checkout.provider))
+      .not.toMatch(/[Ss]cripted/);
+    expect(JSON.stringify(ar.signup.checkout.provider))
+      .not.toMatch(/Scripted/);
+  });
+});
+
+describe("the dirham", () => {
+  it("is AED and the figure, with no dotted abbreviation", () => {
+    expect(aed("en", 1250)).toBe("AED 1,250.00");
+    const a = aed("ar", 1250);
+    expect(a.startsWith("AED ")).toBe(true);
+    expect(a).not.toMatch(/د\.إ|\.‏?$/);
+  });
+});
+
+describe("muted text", () => {
+  const css = read("src/app/globals.css");
+  const hex = (n: string) =>
+    new RegExp(`--color-${n}:\\s*(#[0-9a-f]{6})`, "i").exec(css)?.[1] ?? "";
+  const lum = (h: string) => {
+    const [r, g, b] = [1, 3, 5].map((i) =>
+      parseInt(h.slice(i, i + 2), 16) / 255)
+      .map((c) => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * (r as number) + 0.7152 * (g as number)
+      + 0.0722 * (b as number);
+  };
+  const ratio = (a: string, b: string) => {
+    const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+    return ((x as number) + 0.05) / ((y as number) + 0.05);
+  };
+  for (const text of ["ink-2", "ink-3"]) {
+    for (const bg of ["paper", "card", "wash"]) {
+      it(`${text} on ${bg} reaches 4.5:1`, () => {
+        expect(ratio(hex(text), hex(bg))).toBeGreaterThanOrEqual(4.5);
+      });
+    }
+  }
+});
+
+describe("the phone bar", () => {
+  it("is hidden from the medium width up", () => {
+    expect(read("src/components/client/tabs.tsx")).toMatch(/md:hidden/);
+  });
+});

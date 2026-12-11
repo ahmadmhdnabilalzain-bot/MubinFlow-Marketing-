@@ -29,8 +29,12 @@ public URLs, and `asset://` references are rejected [S14][S15].
 
 - `duration`: integer 4 to 30 seconds, default 5 (not on video-edit)
   [S14][S16].
-- `resolution`: `480p`, `720p` (default), `1080p`. No 4K on 2.5
-  (4K exists on 2.0: seedance-2-0.md) [S14].
+- `resolution`: `480p`, `720p` (default), `1080p` on the API.
+  The connector schema and the app changelog list `4k`; the pages
+  disagree, so 4K on 2.5 is unproven: never set unless the client
+  asks in writing (4dc), and proved first. Dated 2026-12-11: still
+  unsettled; no page read since settles it. 4K proven on 2.0:
+  seedance-2-0.md [S14].
 - `aspect_ratio` (text-to-video and reference-to-video): `16:9`
   (default), `4:3`, `1:1`, `3:4`, `9:16`, `21:9` [S14][S15]. The
   image, edit and extend workflows have no ratio field: the output
@@ -88,8 +92,10 @@ Judgment from the field, to be confirmed by your own bench
 2. `nsfw`: usually a reference image; replace it.
 3. Product warps: the reference is a low-resolution or cluttered
    photo. Supply a clean, evenly lit, front-on picture.
-4. Last frame ignored or odd: `end_image_url` only exists on
-   image-to-video; far-apart frames in 4 seconds force a jump cut,
+4. Last frame ignored or odd: the last frame is a field of image-to-video
+   on the API (`end_image_url`, schema note 2026-12-10 [S16]) and of
+   `omni_reference` on the host (`end_image`); text-to-video, video-edit
+   and video-extend have none. Far-apart frames in 4 seconds force a jump cut,
    so give 8 seconds or more [judgment].
 5. Edit changes too much: restate what must stay as well as what
    changes (prompting-video.md).

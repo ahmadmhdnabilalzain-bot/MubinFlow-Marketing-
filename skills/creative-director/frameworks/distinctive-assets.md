@@ -36,6 +36,18 @@ policy [judgment]:
    means keep and feature it; two or fewer means invest or drop.
 Done when each asset has a result written beside it.
 
+## Brand timing (owner rule)
+
+Asset early, logo never first. From frame one the brand is present as a
+picture or sound: voice, colour, product, face, device. The logo card
+never opens a piece and is never its only appearance. This joins two
+true statements: logo-first openings lose the scroll, and the platforms
+ask for the brand early and often (YouTube ABCD, Meta, TikTok [S14]
+[S77]). The brand cue is part of the image, not a stamp on it.
+`story-structures.md`, `platform-native-creative.md` and the Social
+Media Manager's hooks file link here and restate nothing. Done when a
+viewer who sees frame one can name the brand with the logo covered.
+
 ## Building assets
 
 - Pick two or three assets as the core, no more. A brand with eight

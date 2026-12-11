@@ -16,15 +16,43 @@ Director and specialists.
 - Automated strategies learn on volume; a fatigued ad starves them
   of clicks and conversions.
 
-## What to ask of the creative system each month
+## Hook, format and angle: the three real differences
+
+Two ads are different only if they differ in one of these three:
+
+- **Hook:** the first second or the first line that stops the thumb.
+- **Format:** static, short video, carousel, creator to camera,
+  collection.
+- **Angle:** the reason to act (price, proof, convenience, fear of
+  loss, belonging).
+
+A new colour, crop, font or headline word is the same ad. Meta's own
+tooling groups near-copies together, so they do not give the
+delivery system new things to test [judgment].
+
+**Concept matrix.** Keep a grid: one row per angle, one column per
+format. Fill cells with a hook each. Launch at least three angles in
+at least two formats, then read which row and which column win
+before you add cells. Test order: format first, then angle, then
+execution; use cheap statics to find angles before a video is shot.
+A matrix with one filled row is one idea in several costumes.
+
+**Refresh on a calendar, not on a panic.** For large audiences,
+review the oldest ads every week and retire or replace them on a
+set cadence (for example the bottom quartile by spend efficiency
+each fortnight) before the fatigue signs below appear [judgment].
+Keep the winner running while the variant tests.
+
 
 1. **Angles, not versions.** A new angle changes the reason to act
    (price, proof, convenience, fear of loss, social proof). A new
    version changes colour or crop. Ask for at least three new angles
    a month per major channel, each with two executions.
-2. **Formats to platform.** Vertical video for Reels and short video,
-   static and carousel for feed, responsive assets for search and
-   Performance Max. Format specs are in the shared platform pack.
+2. **One piece of content, every platform.** Owner rule: make one
+   piece and resize it for each platform; do not commission a
+   separate edit per platform. Ask for the master in the safest
+   vertical frame, resized and re-cropped only (safe zones, captions
+   inside them). Format specs are in the shared platform pack.
 3. **Languages as separate creative.** Arabic is written from scratch
    for the audience; it is not a translation of the English ad.
 4. **Proof assets.** Ask for proof only from this list, each with
@@ -48,6 +76,10 @@ Director and specialists.
      client; Tharwa's case studies stay anonymous.
    - Certifications or awards: only if held and checkable; the
      pack never implies certification the client lacks.
+
+Proof assets that fail the list are rejected by name: invented or
+edited reviews, staged screenshots, fake urgency
+([rejected practices](rejected-practices.md)).
 
 ## Diagnosing creative fatigue
 

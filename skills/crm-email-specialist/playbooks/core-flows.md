@@ -46,6 +46,10 @@ fulfilled, delivered), approved copy, consent state.
    from reviews and cross-sell.
 8. Run [flow go-live](../checklists/flow-go-live.md) per flow.
 
+## Upgrade flow
+For free-to-paid or plan upgrades triggered by usage, use the
+[upgrade flow](upgrade-flow.md); do not build it as a basket flow.
+
 ## Decision points
 
 - Contribution per order under 40 per cent of revenue (Rimal is 38.8):

@@ -43,13 +43,13 @@
                 "required": ["name", "role", "backup"],
                 "additionalProperties": false
               },
-              {"$ref": "#/$defs/__schema19"}
+              {"$ref": "#/$defs/__schema20"}
             ]
           },
           "assetOwner": {
             "anyOf": [
               {"type": "string", "minLength": 1, "maxLength": 200},
-              {"$ref": "#/$defs/__schema19"}
+              {"$ref": "#/$defs/__schema20"}
             ]
           },
           "multiFactor": {
@@ -82,7 +82,7 @@
       "platformAccess": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema20"}
+        "items": {"$ref": "#/$defs/__schema21"}
       },
       "assets": {
         "type": "array",
@@ -346,6 +346,12 @@
             "items": {"$ref": "#/$defs/__schema17"}
           },
           "returns": {"type": "integer", "minimum": 0, "maximum": 20},
+          "provisional": {
+            "minItems": 1,
+            "maxItems": 40,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema18"}
+          },
           "changed": {
             "maxItems": 100,
             "type": "array",
@@ -446,7 +452,12 @@
           "escalation",
           "ops-review",
           "sop",
-          "agency-scorecard"
+          "agency-scorecard",
+          "service-plan",
+          "service-update",
+          "logo-brief",
+          "logo-routes",
+          "meeting-notes"
         ]
       },
       "__schema2": {"type": "string", "format": "date"},
@@ -470,6 +481,7 @@
           "ppc-specialist",
           "cro-specialist",
           "crm-email-specialist",
+          "costing-analyst",
           "web-developer",
           "marketing-analyst",
           "generation-specialist",
@@ -477,6 +489,8 @@
           "colourist",
           "sound-designer",
           "compositor",
+          "logo-designer",
+          "business-kit-designer",
           "quality-reviewer",
           "trend-analyst",
           "community-manager"
@@ -587,7 +601,16 @@
         "required": ["id", "by", "version", "text", "rule", "kind", "state"],
         "additionalProperties": false
       },
-      "__schema19": {
+      "__schema18": {
+        "type": "object",
+        "properties": {
+          "field": {"type": "string", "minLength": 1, "maxLength": 120},
+          "basis": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["field", "basis"],
+        "additionalProperties": false
+      },
+      "__schema20": {
         "type": "object",
         "properties": {
           "notKnown": {"type": "string", "minLength": 1, "maxLength": 300},
@@ -596,7 +619,7 @@
         "required": ["notKnown", "askedOf"],
         "additionalProperties": false
       },
-      "__schema20": {
+      "__schema21": {
         "type": "object",
         "properties": {
           "platformAndAsset": {
@@ -607,7 +630,7 @@
           "owner": {
             "anyOf": [
               {"type": "string", "minLength": 1, "maxLength": 120},
-              {"$ref": "#/$defs/__schema19"}
+              {"$ref": "#/$defs/__schema20"}
             ]
           },
           "method": {
@@ -641,8 +664,8 @@
           "status": {
             "type": "object",
             "properties": {
-              "state": {"$ref": "#/$defs/__schema21"},
-              "date": {"$ref": "#/$defs/__schema22"}
+              "state": {"$ref": "#/$defs/__schema22"},
+              "date": {"$ref": "#/$defs/__schema23"}
             },
             "required": ["state"],
             "additionalProperties": false
@@ -660,11 +683,11 @@
         ],
         "additionalProperties": false
       },
-      "__schema21": {
+      "__schema22": {
         "type": "string",
         "enum": ["not-asked", "asked", "granted", "blocked"]
       },
-      "__schema22": {"$ref": "#/$defs/__schema2"}
+      "__schema23": {"$ref": "#/$defs/__schema2"}
     }
   }
 }

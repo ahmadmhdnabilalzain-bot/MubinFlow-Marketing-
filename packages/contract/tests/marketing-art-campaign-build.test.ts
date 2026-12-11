@@ -52,3 +52,12 @@ describe("campaign-build", () => {
     expect(path("envelope.reviews", r)).toBe("envelope.reviews.0.by");
   });
 });
+
+describe("campaign-build: the products it promotes", () => {
+  const at = "body.campaignTable.promotedProducts";
+  it("names them, or none", () => {
+    expect(path(at, ["Infant sleep basket"])).toBe("");
+    expect(path(at, undefined)).toBe("");
+    expect(path(at, [])).toBe(at);
+  });
+});

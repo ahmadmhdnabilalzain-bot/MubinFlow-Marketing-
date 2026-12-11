@@ -38,6 +38,17 @@ viewer's report). [judgment]
    phrase with an ellipsis pause each side. [judgment]
 5. No Latin digits or symbols inside Arabic lines (below).
 
+## Voice notes (dated)
+
+One listening note exists: Gemini on free previews, 2026-12-10
+(`docs/benchmarks/routes/g20-arabic-gulf-voice-and-lipsync.md`).
+Khalifa Emirati scored 3 of 5 for a robotic rhythm and is set
+aside; Hamad, Dana, Mohammed and Yousuf scored 4.8 to 5. Gemini is
+not a native listener. Every other Gulf voice is "to test": listen
+for rhythm, number reading and the brand name on the client's own
+line. The same wording is in the sound-designer's
+`frameworks/gulf-voice-shortlist.md`. [judgment]
+
 ## Names of brands and places
 
 The provider's three forms of help [S1]:

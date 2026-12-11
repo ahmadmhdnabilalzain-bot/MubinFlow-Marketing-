@@ -9,7 +9,8 @@ import { cutOnBeat, order, remove, split, trim } from "./cut";
 import { gradeSchema } from "./grade";
 import { lookAt } from "./look";
 import { writeCube } from "./lut";
-import { refuse } from "./refuse";
+import { routeRefusal } from "./refuse-route";
+import type { Connected } from "./refuse-route";
 import { draftEngine, type FinishingEngine } from "./finishing";
 import { compareTakes, recordChoice } from "./takes";
 import { EditLookInput, EditRenderInput, EditTryInput,
@@ -25,7 +26,9 @@ export type EditFiles = {
 };
 
 export type EditDeps = { files: EditFiles; work: string;
-  workers?: number; engine?: FinishingEngine };
+  workers?: number; engine?: FinishingEngine;
+  /** A need another tool does, by the tool's name (see refuse-route). */
+  connected?: Connected };
 
 export type No = { ok: false; code: string; message: string };
 const no = (code: string, message: string): No => ({ ok: false, code,
@@ -77,7 +80,7 @@ const folder = (d: EditDeps, name: string) => {
 async function look(d: EditDeps, raw: unknown) {
   const i = EditLookInput.safeParse(raw);
   if (!i.success) return no("invalid-input", i.error.message);
-  if (i.data.speech) return refuse("speech");
+  if (i.data.speech) return routeRefusal("speech", d.connected);
   const dir = folder(d, `look-${i.data.piece}`);
   const files: { id: string; file: string }[] = [];
   for (const s of i.data.sources) {
@@ -182,7 +185,9 @@ async function cutting(d: EditDeps, t: Timeline, op: TryIn["op"],
 async function tryChange(d: EditDeps, raw: unknown) {
   const i = EditTryInput.safeParse(raw);
   if (!i.success) return no("invalid-input", i.error.message);
-  if (i.data.op.op === "refuse") return refuse(i.data.op.need);
+  if (i.data.op.op === "refuse") {
+    return routeRefusal(i.data.op.need, d.connected);
+  }
   const t = await localise(i.data.timeline, d.files);
   if ("ok" in t) return t;
   const dir = folder(d, `try-${i.data.piece}`);

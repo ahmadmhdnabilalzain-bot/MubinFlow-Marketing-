@@ -23,6 +23,31 @@ client's own lead or the creator).
   never as a real doctor, patient or staff member (see
   [AI-accelerated production](../frameworks/ai-production.md)).
 
+## The founder on camera
+
+- Story types that hold, as craft [judgment]: a mistake they made, a
+  number that changed their mind, a customer who was right and they
+  were wrong. Specific and costly to tell beats a mission statement.
+  The script rules are the copywriter's founder playbook.
+- Capture first: a voice note answering the point in their own words,
+  then edit it into three beats; do not hand over a written script
+  [judgment]. Gulf founders often speak a Khaleeji mix with English
+  business words: keep it, caption in both languages, and have the
+  Arabic checked for attested usage; never write formal Arabic for a
+  founder to read [judgment]. Mixed-language lines are fine if that is
+  how the audience talks.
+- Rights: a founder promoting their own or their company's business
+  from a personal account is outside the advertiser permit; a brand
+  account, an employee or another brand's post is not (compliance
+  pack, permits file). The platform label still applies where the
+  company pays or tags. A founder's off-the-cuff line is a claim: a
+  person reads the take.
+- LinkedIn: a company can sponsor an eligible public founder post only
+  with the founder's approval, and they can stop it (vendor summaries
+  of LinkedIn's Thought Leader Ads; the official page was not read, so
+  confirm before promising). Boost posts that already earn organic
+  engagement [judgment].
+
 ## Brief the person (one page, plain words)
 
 1. The point in one sentence they can say in their own words.
@@ -47,7 +72,8 @@ client's own lead or the creator).
 
 ## Judging the footage
 
-Check against the brief: the hook is clear in 3 seconds; the person
+Check against the brief: the hook is clear inside the window in the
+[platform-native table][pn]; the person
 looks at ease; the words are accurate; no accidental claim; eyes, light
 and sound are fit; consent form signed. Where the agent is shown only
 frames, say "not checked" for sound and delivery; a person listens.
@@ -66,3 +92,5 @@ Sahaab: Dr Reem on camera for a 40-second reel about sun damage. Brief:
 three beats and two exact lines (what SPF does and does not do). Shoot:
 window light, lavalier, three hook takes. Dr Reem reviews the finished
 cut before the Creative Director signs; no outcome promises.
+
+[pn]: ../../creative-director/frameworks/platform-native-creative.md

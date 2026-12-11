@@ -16,7 +16,7 @@ Consumer-law basics are in
   create a false impression, and lists awards, certifications,
   quality marks, trademarks, logos and expected results of use among
   the subjects. [S12]
-- Media advertising standards: the National Media Council's
+- Media advertising standards: the National Media Council's (now NMA)
   Advertising Guide (undated; it predates Federal Decree-Law 55 of
   2023, which now organises media regulation). It forbids false or
   misleading claims and exaggeration, claiming exclusiveness and
@@ -142,8 +142,8 @@ Consumer-law basics are in
   the Guide wants no ambiguity about who paid. [S18][judgment]
 - Permits: the creator needs a valid advertiser permit; see
   [advertiser-and-creator-permits.md](advertiser-and-creator-permits.md)
-  for the rules. Ask for the permit number before any contract.
-  [judgment]
+  for the rules. Ask for the permit number before any contract and
+  before a paid post. [judgment]
 - The agency brief carries the label wording, position and the claims
   the creator may and may not make. The brief is a record of what
   the client approved. [judgment]

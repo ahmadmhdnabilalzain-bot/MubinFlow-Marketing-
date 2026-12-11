@@ -32,3 +32,18 @@ export {
 export { resolveEngine as marketingEditResolveEngine } from "./resolve";
 export { deliver as marketingEditDeliver, exportFromProfile
   as marketingEditExportFromProfile } from "./deliver";
+export { captionClips as marketingEditCaptionClips, checkCaptions
+  as marketingEditCheckCaptions } from "./captions";
+export type { TimedWord as MarketingEditTimedWord } from "./captions";
+export { beatReport as marketingEditBeatReport, cutFrames
+  as marketingEditCutFrames } from "./beat-check";
+export {
+  plateFilter as marketingEditPlateFilter, plateLock
+  as marketingEditPlateLock, refusePlate as marketingEditRefusePlate,
+} from "./plate-lock";
+export type {
+  PlateLock as MarketingEditPlateLock, TrackPoint
+  as MarketingEditTrackPoint,
+} from "./plate-lock";
+export { routeRefusal as marketingEditRouteRefusal } from "./refuse-route";
+export type { Connected as MarketingEditConnected } from "./refuse-route";

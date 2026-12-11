@@ -1664,3 +1664,291 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-10
 - tier: P
 - supports: Federal Decree-Law 45 of 2021; consent required except listed cases
+
+## S209
+- title: How to move a site (site moves with URL changes)
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes
+- published: 2026-08-20
+- retrieved: 2026-12-10
+- tier: P
+- supports: change one thing at a time; expect temporary ranking
+  changes; move a section first; transfer images and downloads
+
+## S210
+- title: Prerender pages in Chrome for instant page navigations
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/docs/web-platform/prerender-pages
+- published: 2026-11-13
+- retrieved: 2026-12-10
+- tier: P
+- supports: speculation rules; eagerness settings; prerender only
+  likely pages; delay analytics until activation
+
+## S211
+- title: Create a passkey for passwordless logins
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/passkey-registration
+- published: 2026-12-10
+- retrieved: 2026-12-10
+- tier: P
+- supports: passkeys replace passwords; registration; sign-in through
+  form autofill
+
+## S212
+- title: npm registry records for the open motion and 3D stack
+- publisher: npm registry
+- url: https://registry.npmjs.org/three/latest
+- published: 2026-12-11
+- retrieved: 2026-12-11
+- tier: P
+- supports: pinned versions and licence fields of the open motion and 3D
+  stack; animejs 5.0.1 published 2026-12-08, 4.5.0 last 4.x
+## S213
+- title: GSAP pricing
+- publisher: GreenSock
+- url: https://gsap.com/pricing/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: GSAP stated as free for all users thanks to Webflow's support
+## S214
+- title: GSAP standard licence
+- publisher: GreenSock
+- url: https://gsap.com/community/standard-license/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: permitted uses; bar on tools that build animations without code
+  and compete with Webflow; licence may be ended at the licensor's discretion
+## S215
+- title: Scroll-driven animations
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/docs/css-ui/scroll-driven-animations
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: animation-timeline scroll and view; browser support badges Chrome
+  115, Firefox 159, Safari 26
+## S216
+- title: Smooth transitions with the View Transition API
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/docs/web-platform/view-transitions
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: same-document view transitions; browser support badges Chrome 111,
+  Firefox 144, Safari 18
+## S217
+- title: WebGPU is now supported in major browsers
+- publisher: web.dev (Google)
+- url: https://web.dev/blog/webgpu-supported-major-browsers
+- published: 2025-11-25
+- retrieved: 2026-12-11
+- tier: P
+- supports: WebGPU support in Chrome, Edge, Firefox 141 and Safari 26
+## S218
+- title: KTX artist guide
+- publisher: Khronos Group
+- url: https://github.com/KhronosGroup/3D-Formats-Guidelines/blob/main/KTXArtistGuide.md
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: ETC1S for colour and emissive textures; UASTC for packed and
+  normal maps
+## S219
+- title: Storefront API
+- publisher: Shopify
+- url: https://shopify.dev/docs/api/storefront
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: public and private tokens and headers; versions; cart and
+  checkoutUrl; headless use
+## S220
+- title: Buy Button sales channel
+- publisher: Shopify Help Center
+- url: https://help.shopify.com/en/manual/online-sales-channels/buy-button
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: Buy Button not recommended on the Online Store or blog; cart
+  permalinks as the alternative
+## S221
+- title: Custom apps
+- publisher: Shopify Help Center
+- url: https://help.shopify.com/en/manual/apps/app-types/custom-apps
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: a custom app is built for one store and reaches data through
+  Shopify's APIs
+## S222
+- title: Domain Name Eligibility Policy AEDA-POL-007 v1.1
+- publisher: TDRA, .ae Domain Administration
+- url: https://tdra.gov.ae/-/media/aeda/Policies/ae-policies/English/Domain_Name_Policy-EN.ashx
+- published: 2010-09-22
+- retrieved: 2026-12-11
+- tier: P
+- supports: a .ae domain is a licence held by the registrant, who must have
+  the right to use the name
+## S223
+- title: .ae domain FAQ
+- publisher: TDRA, .ae Domain Administration
+- url: https://tdra.gov.ae/en/aeda/faq
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: accredited registrars handle registration and changes; transfer
+  with the authorisation code held by the registrant
+## S224
+- title: oklch()
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: oklch(L C h) as the cylindrical form of Oklab with lightness,
+  chroma and hue
+## S225
+- title: Understanding SC 2.2.2 Pause, Stop, Hide
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: a pause mechanism for moving content lasting more than five
+  seconds shown in parallel with other content
+## S226
+- title: Telr: get started
+- publisher: Telr
+- url: https://telr.com/get-started
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: application steps, website review, test mode and activation;
+  Telr's own statement of licensing by the Central Bank of the UAE
+## S227
+- title: Telr: documents checklist
+- publisher: Telr
+- url: https://telr.com/documents-checklist
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: documents a sole business supplies for a merchant application
+## S228
+- title: Tabby documentation
+- publisher: Tabby
+- url: https://docs.tabby.ai
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: checkout session, webhooks, server status check before capture;
+  testing credentials and checklist
+## S229
+- title: Tamara documentation
+- publisher: Tamara
+- url: https://docs.tamara.co
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: eligibility check, checkout session, capture, refund,
+  notifications, sandbox
+## S230
+- title: WhatsApp Cloud API: get started
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/cloud-api/get-started
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: app, business account and phone number set-up; test number and
+  recipient list
+## S231
+- title: How to use click to chat
+- publisher: WhatsApp Help Center
+- url: https://faq.whatsapp.com/5913398998672934
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: wa.me link with the number in full international format
+## S232
+- title: PeachWeb home, gallery and sitemap pages
+- publisher: PeachWeb (Peach Worlds Ltd)
+- url: https://www.peachweb.io/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: robots file allows all agents; one load in the real browser;
+  the site's own claims (award wording, no-code 3D builder); one canvas,
+  a glb model and Next.js assets seen in the network list; the gallery
+  page is a canvas scene with no list of linked sites
+## S233
+- title: Zajno work pages (case studies)
+- publisher: Zajno
+- url: https://zajno.com/work
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: robots file allows all agents; each case page states the
+  studio's own accolade counts, timeframe, role and stack (read for
+  Journey, Windmills, Motion, Altered State Machine, Evergreen,
+  Brightmark, Gentle Rain, Optikka, Maslo, TL/E, BiomeSense, BioAge,
+  Idle, Mosey, Explicit, UpOrder, Ooki, Acquire); accolades are the
+  studio's claims, not checked on the award sites
+## S234
+- title: Dribbble tag page: 3D website
+- publisher: Dribbble
+- url: https://dribbble.com/tags/3d-website
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: robots file read first; `/tags/3d-website` matches no bar
+  (the file bars `/*/tags/*`, a tags path under another path, and
+  `/search/*` for one named bot); shot titles and studios listed (concept
+  work and animation, not live sites); no single shot was opened
+## S235
+- title: Made in Webflow: 3d animation
+- publisher: Webflow
+- url: https://webflow.com/made-in-webflow/3d%20animation
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: robots file read first (no bar on this path; content
+  signal allows search and AI input); the list and the detail pages of
+  fifteen showcase sites, each linking a webflow.io address
+## S236
+- title: Webflow-hosted showcase sites read once each
+- publisher: the sites' makers
+- url: https://iridescent-ai.webflow.io/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: one desktop and one phone load each of tricks-glassmorphism,
+  ad-flipcards, web-elements, webflow-samples, iridescent-ai, fantomui,
+  sky-box, lux-sofas, flowboard-site (robots files allow or have none);
+  libraries seen in the network list, canvas and video counts, weight,
+  fonts, horizontal scroll at 390 px. Not read, robots file bars all:
+  gb-afterlife and sion-car; 3disometric-grid answered with a server error
+## S237
+- title: Phenomenon Studio, Sendoso and FinX home pages
+- publisher: the sites' makers
+- url: https://phenomenonstudio.com/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: robots files allow Claude's crawlers by name (Phenomenon) or
+  all agents; used as contrast pages (a heavy video page, a long
+  scrolling studio page); one load each
+## S238
+- title: Galleries not read in this round
+- publisher: Awwwards; Refs.gallery; Landing Love
+- url: https://www.awwwards.com/websites/3d/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: record only. Awwwards: not reachable from the build network
+  (the proxy answered 502; no robots file seen). Refs.gallery: robots
+  file allows all, but pages answer with a bot checkpoint (Vercel).
+  Landing Love: robots file and pages answer with a Cloudflare block.
+  None was worked around. These three are studied through what the
+  owner shares

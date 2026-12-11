@@ -1,6 +1,134 @@
 # The product policy map, part 7
 
-Part 7 of 7.
+Part 7 of 8.
+
+#### `generation-plan`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: production-plan, arabic-brand-sheet (piece-carries-arabic).
+
+#### `rough-cut`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: production-plan, generation-plan (piece-is-generated).
+
+#### `grade-pass`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: rough-cut.
+
+#### `sound-pass`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: rough-cut.
+
+#### `composite-pass`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: rough-cut.
+
+#### `video-deliverable`
+Service: always. Cadence: per-campaign.
+Client approval: always. Release: yes, by person.
+Screen: batch.
+Needs: production-plan, rough-cut, grade-pass, sound-pass, composite-pass
+(piece-needs-compositing), copy-deliverable (asset-carries-copy),
+arabic-brand-sheet (piece-carries-arabic).
+
+#### `optimisation-plan`
+Service: always. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: performance-report, budget-allocation, performance-dashboard,
+lifecycle-report (channel-runs-lifecycle), paid-report (channel-runs-paid),
+ranking-report (channel-runs-organic-search).
+
+#### `learning-log`
+Service: always. Cadence: monthly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: performance-report, paid-report, lifecycle-report.
+
+#### `performance-dashboard`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: measurement-plan.
+
+#### `performance-report`
+Service: always. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: paid-report, social-report, ranking-report, lifecycle-report.
+
+#### `client-report`
+Service: always. Cadence: monthly.
+Client approval: none. Release: yes, by show.
+Screen: shown to the client.
+Needs: performance-report, paid-report, lifecycle-report, arabic-brand-sheet
+(piece-carries-arabic).
+
+#### `client-update`
+Service: always. Cadence: weekly.
+Client approval: none. Release: yes, by show.
+Screen: shown to the client.
+Needs: status-report, performance-report.
+
+#### `escalation`
+Service: always. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: none.
+
+#### `sop`
+Service: always. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: none.
+
+#### `meeting-notes`
+Service: always. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: none.
+
+#### `content-calendar`
+Service: organic-social. Cadence: monthly.
+Client approval: always. Release: yes, by person.
+Screen: plan.
+Needs: content-pillars, marketing-strategy, brand-guidelines, arabic-brand-sheet
+(piece-carries-arabic), arabic-brand-sheet (client-writes-arabic).
+
+#### `video-brief`
+Service: organic-social. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: content-calendar, content-pillars, brand-guidelines, creative-brief,
+copy-deliverable, arabic-brand-sheet (piece-carries-arabic).
+
+#### `trend-watch`
+Service: organic-social. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: research-dossier.
+
+#### `community-rules`
+Service: organic-social. Cadence: quarterly.
+Client approval: always. Release: yes, by person.
+Screen: plan.
+Needs: brand-guidelines, marketing-strategy, arabic-brand-sheet
+(piece-carries-arabic).
+
+#### `publishing-log`
+Service: organic-social. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: content-calendar, copy-deliverable, design-deliverable.
 
 #### `engagement-log`
 Service: organic-social. Cadence: weekly.
@@ -153,3 +281,9 @@ Service: agency-only. Cadence: quarterly.
 Client approval: none. Release: no.
 Screen: not in the product.
 Needs: measurement-plan, client-report.
+
+#### `logo-brief`
+Service: logo-identity. Cadence: once.
+Client approval: always. Release: yes, by person.
+Screen: queue, with the action it feeds.
+Needs: client-brief.

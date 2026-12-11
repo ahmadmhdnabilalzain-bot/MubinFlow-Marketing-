@@ -24,7 +24,7 @@ import {
   MarketingPlanApproval, MarketingPlatformCampaign, MarketingPost,
   MarketingProcessedEvent, MarketingProviderFunding, MarketingQueueItem,
   MarketingRelease,
-  MarketingScope, MarketingSiteLook, MarketingSpendEntry,
+  MarketingScope, MarketingSiteLook, MarketingSpendEntry, MarketingWebUse,
   MarketingSitePage, MarketingSiteReading, MarketingSiteSurvey,
   MarketingLinkedAccount, MarketingProfileReading, marketingAddressKey,
   MarketingStandingRelease,
@@ -35,7 +35,9 @@ import {
   marketingDocumentStorageKey,
   MarketingExpertChoice, MarketingExpertUse,
   MarketingConnectorLedger, MarketingMediaAttempt,
-  MarketingFinishingAct, MarketingServicePrice,
+  MarketingFirstShotRecord,
+  MarketingFinishingAct, MarketingServicePrice, MarketingServiceOrder,
+  MarketingConsult,
   MarketingPublicAccount, MarketingPublicPost, MarketingPublicUse,
   marketingPublicAccountKey, marketingPublicPostKey,
   MarketingGrowthTargets, MarketingPublishedFigures,
@@ -43,7 +45,7 @@ import {
   MarketingPostJudgement, MarketingLearningNote, MarketingAlarm,
   marketingAlarmKey, MarketingTargetStanding,
   MarketingSignupOrder, MarketingSignupPayment, MarketingSignupInvoice,
-  MarketingSignupAccount,
+  MarketingSignupAccount, MarketingEffortRow, MarketingMeeting,
 } from "@payroll/contract";
 import { MarketingPlanShown } from "../services/plan-shown";
 
@@ -129,6 +131,7 @@ export const MARKETING_COLLECTIONS = {
   payload: def(MarketingStoredPayload, (r) => r.ref.ref, true),
   conversation: def(MarketingConversation, (r) => r.id),
   "site-look": def(MarketingSiteLook, (r) => `${r.task}/${r.n}`, true),
+  "web-use": def(MarketingWebUse, (r) => `${r.task}/${r.n}`),
   // The survey of the client's own site (LEDGER 4bl): its pages, a
   // cheap read of each, the whole, the accounts it links and what
   // each profile shows to anyone.
@@ -146,8 +149,13 @@ export const MARKETING_COLLECTIONS = {
   "connector-ledger": def(MarketingConnectorLedger, (r) => r.id),
   "media-attempt": def(MarketingMediaAttempt,
     (r) => `${r.piece}/${r.asset}/${r.attempt}`),
+  // The waste log of paid attempts (LEDGER 4eb).
+  "first-shot": def(MarketingFirstShotRecord,
+    (r) => `${r.piece}/${r.asset}/${r.attempt}`),
   "finishing-act": def(MarketingFinishingAct,
     (r) => `${r.piece}/${r.pass}/${r.n}`),
+  // A standalone service paid in advance (LEDGER 4dw, 4ea).
+  "service-order": def(MarketingServiceOrder, (r) => r.id),
   "service-price": def(MarketingServicePrice,
     (r) => `${r.period}/${r.service}`),
   // A reading of a public account for a day, a reading of a public
@@ -176,8 +184,14 @@ export const MARKETING_COLLECTIONS = {
   "post-judgement": def(MarketingPostJudgement, (r) => r.post, true),
   "learning-note": def(MarketingLearningNote, (r) => r.week, true),
   alarm: def(MarketingAlarm, marketingAlarmKey),
+  // A question from one agent to a colleague, and the answer.
+  consult: def(MarketingConsult, (r) => r.id),
   standing: def(MarketingTargetStanding,
     (r) => `${r.platform}/${r.measure}`),
+  // One row for each finished task, written by the host (EF1).
+  effort: def(MarketingEffortRow, (r) => r.task, true),
+  // An internal meeting (LEDGER 4dr): its call, its words, its close.
+  meeting: def(MarketingMeeting, (r) => r.id),
 } as const;
 
 /** The name of a collection. */

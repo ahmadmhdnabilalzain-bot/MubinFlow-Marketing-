@@ -4,8 +4,9 @@ import { Frame } from "../../../components/signup/frame";
 import { Button } from "../../../components/ui/button";
 import { Card } from "../../../components/ui/card";
 import { stop } from "./actions";
+import { pageTitle } from "../../../lib/page-title";
 
-export const metadata = { title: "Unsubscribe" };
+export const generateMetadata = pageTitle("unsubscribeId");
 const ID = /^[a-z0-9][a-z0-9-]{1,62}$/;
 
 /** No sign-in: the link in the message is the person's own door. A look

@@ -29,13 +29,13 @@ ppc-specialist frameworks/meta-automation-controls.md.
 - Ratio 4:5, 1440 x 1800 px, JPG or PNG [S14].
 - Max 30 MB; minimum width 500 px; ratio tolerance 1% [S14].
 - Accepted ratio range: 4:5 (400 x 500) to 1.91:1 [S14].
-- Primary text 125 characters; headline 40; up to 30 hashtags, a ceiling [S14].
+- Primary text 125 characters; headline 40; hashtags: plan for 5 at most [S126].
 
 ## Instagram Feed video
 
 - Ratio 9:16, 1080 x 1920 px; MP4, MOV or GIF [S9].
 - Length 1 second to 60 minutes; max 4 GB; min width 250 px [S9].
-- Primary text 125 characters; up to 30 hashtags, a ceiling [S9].
+- Primary text 125 characters; hashtags: plan for 5 at most [S126].
 - No edit lists or special boxes in the container [S9].
 
 ## Instagram Stories ads
@@ -99,6 +99,10 @@ ppc-specialist frameworks/meta-automation-controls.md.
 - For 9:16 across Stories, Reels, Feed and in-stream reels, keep all
   four edges clear; the Ads Manager safe zone guardrail shows the
   yellow-bordered area [S15].
+- Meta's advice for 9:16 on a 1,080 x 1,920 canvas: keep the top
+  250 px and the bottom 340 px of the 1,920 free of text and logos
+  [S15]; re-read before quoting (read as a search summary, dated
+  2026-12-11). The percentages above are the earlier line [S12].
 - Instagram Feed 1:1 and 4:5: keep the bottom and sides clear [S15].
 - Reels ads with disclaimers: keep the bottom 40% clear [S15].
 - Taller screens may zoom the creative or add black bars, so stay

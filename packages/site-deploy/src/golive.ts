@@ -1,0 +1,119 @@
+// Go-live (steps 8 to 10). Every free check runs first; a refusal
+// names what is missing and nothing is written. Then: deploy, smoke
+// test, watch, and a rollback the moment a check fails.
+import { type Answer, ok, refuse } from "./answer";
+import {
+  type Backup, type Deployed, type HostAdapter, HostError, type SiteFile,
+} from "./adapter";
+import { type BackupRecord, isFresh } from "./backup";
+import { type DeployOptions, type HostRef, withHost } from "./credential";
+import { type Http, text } from "./http";
+import { checkRelease, hashOf, type ReleaseRecord } from "./release";
+
+export const PRE_LAUNCH = ["staging", "speed", "links", "forms",
+  "payments-test", "mail", "ssl", "arabic-rtl", "phones"] as const;
+export type CheckId = (typeof PRE_LAUNCH)[number];
+export type PreLaunch = Partial<Record<CheckId,
+  { pass: boolean; evidence: string }>>;
+
+/** The site must work fully at first launch (4dy): all nine checks
+ * passed, each with its evidence. */
+export function preLaunchGate(r: PreLaunch): Answer {
+  const missing = PRE_LAUNCH.filter((c) => !r[c]);
+  const failed = PRE_LAUNCH.filter((c) => r[c] && !r[c]?.pass);
+  const noProof = PRE_LAUNCH.filter((c) => r[c]?.pass && !r[c]?.evidence);
+  if (missing.length || failed.length || noProof.length) {
+    return refuse("pre-launch-checks", [
+      missing.length ? `not run: ${missing.join(", ")}` : "",
+      failed.length ? `failed: ${failed.join(", ")}` : "",
+      noProof.length ? `no evidence: ${noProof.join(", ")}` : ""]
+      .filter(Boolean).join("; "), "retry");
+  }
+  return ok({});
+}
+
+export type Smoke = { base: string; pages: string[]; marker: string };
+
+/** Home, a changed page, and a form page each answer 200 and the home
+ * page holds the marker the plan names. */
+export async function smokeTest(http: Http, s: Smoke): Promise<string[]> {
+  const bad: string[] = [];
+  for (const [i, p] of s.pages.entries()) {
+    try {
+      const r = await http({ method: "GET", url: s.base + p, headers: {} });
+      if (r.status !== 200) bad.push(`${p} answered ${r.status}`);
+      else if (i === 0 && !text(r).includes(s.marker)) {
+        bad.push(`${p} lacks the expected content`);
+      }
+    } catch { bad.push(`${p} did not answer`); }
+  }
+  return bad;
+}
+
+export type GoLiveInput = {
+  host: HostRef; files: SiteFile[]; backup: Backup;
+  record: BackupRecord; release: ReleaseRecord | undefined;
+  preLaunch: PreLaunch; stagingProved: boolean; smoke: Smoke;
+  now: number; watch?: { minutes: number; everyMinutes: number;
+    sleep: (ms: number) => Promise<void> };
+};
+export type Live = {
+  url: string; deployId: string; notify: string[];
+};
+
+/** Free checks only; no write. */
+export function freeChecks(i: GoLiveInput): Answer {
+  const g = preLaunchGate(i.preLaunch);
+  if (!g.ok) return g;
+  if (!i.stagingProved) return refuse("staging-not-proved", "staging was "
+    + "not read as a visitor and a crawler would", "retry");
+  const r = checkRelease(i.release, "publish-page-or-site-change",
+    hashOf(i.files.map((f) => [f.path, f.bytes.length])));
+  if (!r.ok) return r;
+  if (!isFresh(i.record, i.now)) return refuse("restore-point-stale",
+    "retake the live restore point: it must be under an hour old", "retry");
+  if (i.record.rehearsal.state === "done" && i.record.rehearsal.ms < 0) {
+    return refuse("rehearsal-invalid", "the restore rehearsal is void",
+      "retry");
+  }
+  return ok({});
+}
+
+async function watchLive(i: GoLiveInput, http: Http): Promise<string[]> {
+  const w = i.watch;
+  if (!w) return [];
+  for (let t = 0; t < w.minutes; t += w.everyMinutes) {
+    await w.sleep(w.everyMinutes * 60_000);
+    const bad = await smokeTest(http, i.smoke);
+    if (bad.length) return bad;
+  }
+  return [];
+}
+
+/** Puts the site back; a failure of the rollback itself goes to the
+ * operator with both reasons (4ea: never a dead end). */
+async function putBack(
+  a: HostAdapter, i: GoLiveInput, d: Deployed, bad: string[],
+): Promise<never> {
+  let tail = "";
+  try { await a.rollback({ deployed: d, backup: i.backup }); } catch (e) {
+    tail = `; the rollback itself failed (${e instanceof Error
+      ? e.message : "fault"}): the operator restores from the backup`;
+  }
+  throw new HostError("rolled-back", `${bad.join("; ")}${tail}`);
+}
+
+export async function goLive(
+  o: DeployOptions, i: GoLiveInput,
+): Promise<Answer<Live>> {
+  const free = freeChecks(i);
+  if (!free.ok) return free;
+  return withHost(o, i.host, async (a) => {
+    const d = await a.deploy(i.files, "live");
+    const bad = [...await smokeTest(o.http, i.smoke),
+      ...await watchLive(i, o.http)];
+    if (bad.length) return putBack(a, i, d, bad);
+    return { url: d.url, deployId: d.id,
+      notify: ["operations-manager", "account-manager"] };
+  });
+}

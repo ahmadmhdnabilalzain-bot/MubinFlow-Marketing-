@@ -55,3 +55,12 @@ describe("paid-media-plan", () => {
       .toBe("body.forecast.scenarios");
   });
 });
+
+describe("paid-media-plan: the products it promotes", () => {
+  const at = "body.creativeAndOffer.promotedProducts";
+  it("names them, or none", () => {
+    expect(path(at, ["Infant sleep basket"])).toBe("");
+    expect(path(at, undefined)).toBe("");
+    expect(path(at, [])).toBe(at);
+  });
+});

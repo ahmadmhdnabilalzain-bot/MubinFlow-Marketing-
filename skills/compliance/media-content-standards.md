@@ -1,6 +1,6 @@
 # Media and advertising content standards
 
-Verified: 2026-12-06
+Verified: 2026-12-11
 
 Use before publishing any post, ad, video, caption, reply or repost for
 a UAE audience. Two layers apply: the media content standards (every
@@ -18,7 +18,8 @@ piece of content) and the advertising rules (every advertisement).
   January 2026 [S10]. The law and regulation still say "the Council";
   read it as the NMA [S5].
 - Cabinet Resolution No. 42 of 2025 prices breaches; it applies from
-  29 May 2025, free zones included [S8].
+  29 May 2025, free zones included [S8][S176]. The Executive Regulation
+  is shown as in effect from 31 Oct 2024 on the portal [S177].
 - "Media content" covers read, audio, visual and digital material,
   including promotional and advertising production, published for or
   without compensation [S1]. A brand's own post is media content.
@@ -29,7 +30,10 @@ Article 17 lists 15 standards and lets the regulation add more [S1].
 Article 28 adds: no glorifying destructive groups; choose appropriate
 guests; advertisements must respect UAE culture, identity and values;
 respect the age rating system; respect children's rights [S2]. The NMA
-publishes the combined list of 20 [S3].
+publishes the combined list of 20 [S3][S173]. That page was re-read on
+11 Dec 2026: "ad content must respect the UAE's culture, identity and
+values" is its one ad-specific line, and no separate ad-only standards
+page was found [S173][S184].
 
 What the list asks of a marketer (the grouping is [judgment]):
 
@@ -124,7 +128,7 @@ Practical rules for the agent:
 
 ## Banned content and prior-approval list (older guide)
 
-Source: the National Media Council's Advertising Guide [S18]. It was
+Source: the old National Media Council's Advertising Guide [S18]. It was
 written before Decree-Law 55 of 2023 and is undated; the NMA that now
 regulates media (see [map of regulators](map-of-regulators.md)) has
 not republished a replacement that I could open. Treat the list as
@@ -165,11 +169,12 @@ quoting it as current [unverified].
   establishment up to six months; cancellation of licences and permits
   [S1].
 - Cabinet Resolution 42 of 2025 classifies 20 content violations in
-  degrees of severity, with fines reported from AED 5,000 to
-  1,000,000, decided by a committee of 3 to 7 media experts; a
-  grievance is filed within 15 days [S8]. The resolution itself was
-  not opened. Quote the Article 23 range from the law, and quote no
-  row from the resolution.
+  degrees of severity, decided by a committee of 3 to 7 media experts;
+  a grievance is filed within 15 days [S8]. Table 1 (licensing and
+  permit breaches, rows 1 and 11 to 15) is in
+  [the permits file](advertiser-and-creator-permits.md#penalties)
+  [S176]. Table 2 (content standards) was not read; quote no row from
+  it. Quote the Article 23 range from the law.
 - The same content can also breach other laws (cybercrime, consumer,
   IP). See those files.
 

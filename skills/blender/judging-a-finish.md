@@ -78,6 +78,19 @@ For each area, the Blender-specific evidence:
 - A speed ramp on dialogue; audio that jumps at joins.
 - A render at the wrong size, upscaled or softened by proxies.
 
+## Free checks before any paid or long render (ledger 4eb)
+
+Run both from `packages/scene-kit` (`checks`) first; a render that
+fails either is fixed, not sent.
+
+- Model check: non-manifold or open edges, flipped normals,
+  unapplied scale, missing or oversized textures, polygons and file
+  size against the budget. Each finding names its fix. Blender scenes
+  are summarised by `scene_stats.py`; glTF files are read directly.
+- Reference check: a cheap local still against the client's
+  reference picture: brand colour distance, framing, subject present.
+  A miss is refused with the differences listed.
+
 ## The report line
 
 For each finding: area, evidence (the input measured or the frame

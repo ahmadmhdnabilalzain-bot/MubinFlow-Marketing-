@@ -11,7 +11,9 @@ import {
 /** One reference picture the sheet lists, by file reference. */
 const Reference = z.strictObject({
   file: MarketingFileRef,
-  role: z.enum(["subject", "style", "first-frame", "last-frame"])
+  /** "mask" is the edit mask of an OpenAI picture edit: a png with an
+   * alpha channel, same size as the first picture (see refs.ts). */
+  role: z.enum(["subject", "style", "first-frame", "last-frame", "mask"])
     .optional(),
 });
 

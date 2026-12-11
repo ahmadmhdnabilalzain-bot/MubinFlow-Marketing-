@@ -8,8 +8,9 @@ import { listClients } from "../../server/data/clients";
 import { requireOperator } from "../../server/seat";
 import { dateTime } from "../../lib/format";
 import { isLocale } from "../../i18n/config";
+import { pageTitle } from "../../lib/page-title";
 
-export const metadata = { title: "Clients" };
+export const generateMetadata = pageTitle("operator");
 
 export default async function Clients() {
   const seat = await requireOperator();

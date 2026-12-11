@@ -57,6 +57,22 @@ attributed to early twentieth-century advertising; reviews of the
 research found little support for strict hierarchy models [S39]. The
 other three are practitioner formulas [S38].
 
+## Leads and the opening's one job
+
+The first sentence exists to get the second read, and each line then
+hands the reader to the next (a "slippery slide" [unverified]). Choose
+the lead by the stage: a result or number for stage 3 to 4; a
+situation in the reader's words for stage 2; a story or an identity
+for stage 1; the offer for stage 5. Lead types name the first move,
+not the whole piece. They are checked against the hook list in
+[hooks](verbal-hooks-retention.md).
+
+PAS and BAB are the same patterns the Creative Director's story
+structures name for film (`story-structures.md`, see the
+Creative Director pack): there
+they fail when the pain is mild; here they also fail in aspirational
+and fear-restricted categories. The two notes together are the rule.
+
 ## Choosing
 
 1. Read the stage ([awareness stages](awareness-stages.md)).

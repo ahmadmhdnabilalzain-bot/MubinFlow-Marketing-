@@ -18,8 +18,21 @@ rates, UAE calendar.
    the reduced hours (see uae.md). Done when every name has hours.
 2. List demand: planned hours per task from the `project-plan`,
    scaled by the historic overrun ratio (actual divided by estimate,
-   from time entries; use 1.25 if no history [judgment]). Done when
-   every task has hours and the ratio is stated.
+   from the effort record; use 1.25 if no history [judgment]). Done
+   when every task has hours and the ratio is stated.
+
+   The effort record is the host's, one row for each finished task:
+   `client`, `task`, `agent`, `artifact`, `kind` (work, review,
+   sign-off, meeting, consult, escalation), `jobRef`, `runs`, `cost`,
+   `startedAt` and `endedAt`. Read it with `artifact_read` on
+   `ops-review`, part `effort`, for a `period`. It books runs and model
+   cost, not hours typed by anyone: say so where a figure stands for
+   effort, and never type a row yourself.
+   Two more views are the host's. Part `capacity` gives runs and model
+   cost by agent for this period and the last, the open tasks by agent
+   and a flag where open tasks pass twice the average finished in a
+   period; part `hot-list` gives the open tasks in working order. A
+   flag is a reason to look, not a verdict.
 3. Compute load per person: demand divided by available hours. Done
    when each person has a weekly percentage. Target 80 per cent or
    less; 70 per cent where urgent requests are common [judgment]

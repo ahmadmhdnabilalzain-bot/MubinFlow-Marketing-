@@ -34,7 +34,22 @@ language, the link-in-bio destinations, tracking rules.
 8. Google Business Profile: category, hours, services, photos, posts
    cadence ([GBP playbook](platform-gbp.md)).
 9. Check Instagram Account Status for eligibility. [S60]
-10. Re-audit quarterly.
+10. Run the clarity test: show the profile to three people in the
+    audience for five seconds; each must say what the account is, who
+    for and what to do next. Fewer than three right: rewrite the
+    bio line and the first three Highlights. Add the values and
+    desired-feeling word lists from the client's brand guidelines to
+    the brief for the bio [judgment].
+11. Link in bio: Instagram allows up to five links on a profile; put
+    the booking or WhatsApp link first. [S168]
+12. Profile to email: where the client has a useful free resource (a
+    guide, a checklist), put it behind one link, ask for the minimum
+    fields, state consent and purpose in plain words (the UAE
+    personal data law needs a lawful basis; see
+    [compliance](../../compliance/SKILL.md) and [S171]), and hand the
+    leads to the CRM and Email Specialist. Do not gate with a like
+    or follow; see [rejected tactics](../frameworks/rejected-tactics.md).
+13. Re-audit quarterly.
 
 ## Decision points
 
@@ -48,6 +63,17 @@ language, the link-in-bio destinations, tracking rules.
 
 Every account has the same name, correct links, a clear action and
 current hours.
+
+## Cross-promotion checklist
+
+- Handle and a QR code on packaging, menus, invoices, vans and the
+  shop; each QR code points to a tracked link
+  (see the [UTM rules](../../measurement/SKILL.md)).
+- Handle in the email footer, newsletter and site footer.
+- Staff share the account's posts with supplied copy; see
+  [UGC and advocacy](ugc-and-advocacy.md).
+- Paired creator codes: one code per creator to track sales.
+- Done when each placement has a tracked link and a monthly count.
 
 ## Failure modes
 

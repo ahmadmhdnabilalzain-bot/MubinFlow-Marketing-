@@ -67,7 +67,8 @@
       "manages": [
         "project-manager",
         "web-developer",
-        "quality-reviewer"
+        "quality-reviewer",
+        "costing-analyst"
       ],
       "pipelineAgent": "Operations Agent",
       "placedBy": "owner"
@@ -86,7 +87,9 @@
         "film-editor",
         "colourist",
         "sound-designer",
-        "compositor"
+        "compositor",
+        "logo-designer",
+        "business-kit-designer"
       ],
       "pipelineAgent": "Creative Director Agent",
       "placedBy": "owner"
@@ -187,6 +190,15 @@
       "placedBy": "lead"
     },
     {
+      "id": "costing-analyst",
+      "title": "Costing Analyst",
+      "group": "operations",
+      "reportsTo": "operations-manager",
+      "manages": [],
+      "pipelineAgent": null,
+      "placedBy": "owner"
+    },
+    {
       "id": "web-developer",
       "title": "Web Developer",
       "group": "operations",
@@ -243,6 +255,24 @@
     {
       "id": "compositor",
       "title": "Compositor",
+      "group": "creative",
+      "reportsTo": "creative-director",
+      "manages": [],
+      "pipelineAgent": null,
+      "placedBy": "lead"
+    },
+    {
+      "id": "logo-designer",
+      "title": "Logo and Identity Designer",
+      "group": "creative",
+      "reportsTo": "creative-director",
+      "manages": [],
+      "pipelineAgent": null,
+      "placedBy": "owner"
+    },
+    {
+      "id": "business-kit-designer",
+      "title": "Business Kit Designer",
       "group": "creative",
       "reportsTo": "creative-director",
       "manages": [],

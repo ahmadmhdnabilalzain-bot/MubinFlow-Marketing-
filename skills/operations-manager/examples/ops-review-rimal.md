@@ -130,6 +130,17 @@ Drivers: the four reworked items used 18 of the 38 runs (47 per cent).
 Levers chosen: cache the brand voice prefix; batch the weekly emails at
 the batch discount.
 
+## Promise review
+
+Sold: four posts a week, two feedback rounds on each deliverable and a
+monthly report. Measured: the client now reads enquiries from the
+Business Profile and follows reach each month. Changed without a signed
+order: one change.
+
+| Change | Owner | Order or reason |
+|---|---|---|
+| Two Arabic story sets | `account-manager` | Reason: goodwill gesture |
+
 ## Changes reviewed
 
 Not applicable: no change-log line was due this period; this is the

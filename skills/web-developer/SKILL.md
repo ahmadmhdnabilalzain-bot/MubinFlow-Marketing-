@@ -8,8 +8,10 @@ description: >-
   builds on WordPress, Shopify, Webflow, Framer, Salla, Zid and
   WooCommerce; tracking, consent and server-side events; forms to CRM
   and WhatsApp; pre-launch QA; technical SEO; Core Web Vitals;
-  bilingual right-to-left pages; hosting. Load it for a client's site,
-  landing page, store, design handoff, tags, forms, speed or access.
+  bilingual right-to-left pages; hosting and domain set-up; award-level
+  creative web (scroll, 3D, WebGL) on open tools; integrations. Load it
+  for a client's site, landing page, store, design handoff, tags, forms,
+  speed or access.
 ---
 
 # Web Developer
@@ -42,7 +44,8 @@ Brand files and icons are the `graphic-designer`'s: you brief and judge.
 ## Definition of done
 
 A `landing-page-build` is done when it passes the
-[pre-handoff checklist](checklists/pre-handoff.md), a `qa-report` holds
+[pre-handoff checklist](checklists/pre-handoff.md) including its launch
+gate, a `qa-report` holds
 evidence per check, each event shows once in preview and debug, a
 restore point and rollback are written, and hand-over notes are
 attached. Anything less is "in progress".
@@ -74,8 +77,13 @@ Level 1 is the default: a person makes every release.
   updates, logged.
 - Prepared for a person's release: landing pages, tracking containers
   and new pixels, consent text, forms, redirects, schema, Tier 2 changes.
-- Never: change prices, claims, legal text, payment, domain or account
-  settings; delete data; bypass consent; message real people.
+- Never: change prices, claims, legal text or a client's payment
+  settings; delete data; bypass consent; message real people. Domain
+  and host settings: only at the client's own provider, with access the
+  client gave through the secure form and the owner's approval of each
+  change, every record copied first; never ownership, contacts,
+  transfer or the authorisation code
+  ([set-up](playbooks/host-and-domain-setup.md)).
 
 ## Router
 
@@ -109,9 +117,23 @@ Playbooks:
 - [Salla and Zid](playbooks/salla-and-zid.md): read when a store runs on either.
 - [Site builders](playbooks/site-builders.md): read for builder limits, tags.
 - [Assess a site](playbooks/assess-client-site.md): read for a new client.
+- [Brief to build](playbooks/brief-to-build.md): read for a site sold
+  alone, from a short brief and the client's colours.
+- [Host and domain set-up](playbooks/host-and-domain-setup.md): read
+  to put a site live at the client's own host and registrar.
+- [Integrations](playbooks/integrations.md): read for Shopify first,
+  and the rules for every integration.
+- [Integrations, part two](playbooks/integrations-more.md): read for
+  Telr, Tabby, Tamara, WhatsApp, booking, CRM, pixels, CMS.
+- [No dead ends](playbooks/no-dead-ends.md): read when any paid step
+  fails, stalls or waits on a client.
 
 Frameworks:
 - [Build choice](frameworks/build-choice.md): read to choose the platform.
+- [Redesign diagnostic](playbooks/redesign-diagnostic.md): read when a client
+  asks for a new look or rebuild.
+- [Prerender and passkeys](frameworks/prerender-and-passkeys.md): read for
+  instant navigation and passwordless login.
 - [Design system](frameworks/design-system-and-tokens.md): read for
   tokens; then the no-code playbook for the platform token map.
 - [Responsive layout](frameworks/responsive-layout.md): read for breakpoints.
@@ -119,7 +141,31 @@ Frameworks:
 - [Accessibility AA](frameworks/accessibility-aa.md): read to build or audit.
 - [Brand, art direction](frameworks/brand-and-art-direction.md): read to brief.
 - [Motion design](frameworks/motion-design.md): read for animation.
-- [Feasibility](frameworks/frontend-feasibility.md): read to inspect, rate cost.
+- [Feasibility](frameworks/frontend-feasibility.md): read to inspect,
+  rate cost, and for the creative-web budgets.
+- [Open motion stack](frameworks/open-motion-stack.md): read to choose
+  a motion, scroll, 3D or animation tool.
+- [GSAP to open map](frameworks/gsap-to-open-map.md): read when an
+  effect is known by a GSAP name, or a client site uses GSAP.
+- [Award-level techniques](frameworks/award-techniques.md): read to plan
+  a 3D or motion site to the owner's minimum standard (`LEDGER.md` 4el);
+  scored by the quality reviewer's website standard.
+- Teardowns, technique only: [part A](frameworks/award-teardown-a.md),
+  [part B](frameworks/award-teardown-b.md),
+  [part C](frameworks/award-teardown-c.md): read for what each studied
+  site does and the open tool we use for it.
+- [3D asset rules](frameworks/3d-asset-rules.md): read before any model,
+  texture or environment goes on a page.
+- [Video-led pages](frameworks/video-led-pages.md): read for a hero
+  loop, a scrubbed clip, offline renders, or reduced-motion video.
+- [Scene craft](frameworks/scene-craft-techniques.md): read before a
+  live 3D page: canvas, shaders, sound, device tiers, loaders.
+- [Page patterns](frameworks/page-patterns-from-teardown.md): read for
+  a sticky bar, snap carousel, big numerals, collage, locale twin.
+- [Colour tokens](frameworks/colour-tokens-oklch.md): read to build
+  light and dark colours from the client's colours.
+- [Scene fallbacks and RTL](frameworks/scene-fallbacks-and-rtl.md): read
+  for no-WebGL, slow phones, reduced motion, Arabic in motion.
 - [CRO page design](frameworks/cro-page-design.md): read for conversion.
 - [UX writing](frameworks/ux-writing-and-content.md): read for microcopy.
 - [AI-assisted design](frameworks/ai-assisted-design.md): read when using AI.

@@ -1,0 +1,78 @@
+export {
+  chooseTier, detectEnv, hasWebgl, isRtl, pixelRatioCap,
+  smoothScrollAllowed, type Env, type Tier, type TierChoice,
+} from "./capabilities";
+export {
+  SCALE, TokenRefused, checkTokens, makeTokens, tokensCss,
+  type PairCheck, type TokenInput, type TokenSet,
+} from "./tokens";
+export {
+  effectiveMode, groupByTop, hasArabic, isCursive, splitElement,
+  splitGraphemes, splitWords, type Split, type SplitMode,
+} from "./split-text";
+export { startSmoothScroll, type Smooth } from "./smooth-scroll";
+export { HIDE_CSS, reveal, slideFrom, type RevealOptions } from "./reveal";
+export {
+  enhanceLinks, supportsViewTransitions, transitionCss, withTransition,
+} from "./transitions";
+export {
+  FRAGMENT, VERTEX, gradientCss, mountShaderBg, type ShaderBg,
+} from "./shader-bg";
+export { mountHero, type Hero, type HeroOptions } from "./hero3d";
+
+// WR1: 3D scenes
+export {
+  chooseForm, FrameMeter, qualityFor, type Form, type FormChoice, type Quality,
+} from "./scenes/form";
+export { mountBlock, type Block, type Built, type Ctx } from "./scenes/mount";
+export {
+  BUDGET, mountTurntable, type TurntableOptions,
+} from "./scenes/turntable";
+export { mountParticles, type ParticleOptions } from "./scenes/particles";
+export { glassSettings, mountGlass, type GlassOptions } from "./scenes/glass";
+export {
+  DEFAULT_PATH, mountCameraPath, type PathOptions,
+} from "./scenes/camera-path";
+export { mountGrid, type GridOptions } from "./scenes/grid";
+export {
+  pathPoint, sectionProgress, withinBudget, type Vec3,
+} from "./scenes/math";
+export { shapePoints, scatter, type ShapeName } from "./scenes/shapes";
+// WR2: scroll and type blocks
+export * as scroll from "./scroll";
+// WR3: interaction blocks
+export {
+  clamp, damp, formatPercent, magnetPull, progressOf, tiltAngles,
+  type Box, type Vec,
+} from "./interact/math";
+export {
+  frameLoop, makeBudget, type Budget, type Loop,
+} from "./interact/budget";
+export {
+  cursorWanted, mountCursor, type Cursor, type CursorOptions,
+} from "./interact/cursor";
+export {
+  HOVER_FRAG, HOVER_VERT, distortWanted, mountHoverDistort,
+  type HoverDistort,
+} from "./interact/hover-distort";
+export {
+  mountPageTransitions, pageTransitionCss, slideSign,
+  type Direction, type PageTransitions,
+} from "./interact/page-transition";
+export {
+  mountPreloader, type Preloader, type PreloaderOptions,
+} from "./interact/preloader";
+export {
+  TONES, mountSound, peakGain, soundSupported, type Sound, type SoundOptions,
+  type Tone,
+} from "./interact/sound";
+export {
+  mountTilt, tiltWanted, type Tilt, type TiltOptions,
+} from "./interact/tilt";
+// SH1
+export {
+  SHADERS, buildFragment, buildPost, fallbackCss, fallbackSvg,
+  materialSource, mountPass, planPost, shaderById, tierFor,
+  type PassHandle, type PassState, type Post, type PostPlan, type PostWant,
+  type ShaderSpec,
+} from "./shaders";

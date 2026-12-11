@@ -35,8 +35,10 @@ export type MarketingConditionsAnswer =
   | MarketingRefusal<MarketingConditionCode>;
 
 /** The conditions that hold. A `holdsWhen` that lists services holds
- * when one is in scope; `plan` holds on the plan's ids, `agent` on
- * the agent's declaration and `client` on the client's own facts; an
+ * when one is in scope (a route-only service, such as the logo
+ * route's, only when the scope is that route's alone); `plan` holds
+ * on the plan's ids, `agent` on the agent's declaration and `client`
+ * on the client's own facts; an
  * id is only taken from the source its row names, and a row whose rule
  * is not known never holds. */
 export function marketingConditions(input: MarketingConditionsInput):
@@ -63,13 +65,26 @@ export function marketingClientFacts(languages: readonly string[],
     ...(cameBy === "proposal" ? ["came-by-proposal"] : [])];
 }
 
+/** Services sold as a route of their own, not part of the marketing
+ * route: a condition that lists one holds only for a client who bought
+ * that route, never for a marketing client. */
+const ROUTE_ONLY: readonly string[] = ["logo-identity", "standalone"];
+
+/** True when the scope is a sold route's alone: it lists a route-only
+ * service and no marketing service beyond "always". */
+function routeAlone(scope: readonly string[]): boolean {
+  return scope.every((s) => s === "always" || ROUTE_ONLY.includes(s));
+}
+
 function holdsOn(id: string, rule: string | readonly string[],
   i: z.output<typeof Input>): boolean {
   if (rule === "plan") return i.planIds.includes(id);
   if (rule === "agent") return i.declared.includes(id);
   if (rule === "client") return i.clientFacts.includes(id);
   if (Array.isArray(rule)) {
-    return rule.some((s) => (i.inScope as string[]).includes(s));
+    const scope = i.inScope as string[];
+    return rule.some((s) => scope.includes(s)
+      && (!ROUTE_ONLY.includes(s) || routeAlone(scope)));
   }
   return false;
 }

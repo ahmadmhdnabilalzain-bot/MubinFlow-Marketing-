@@ -14,7 +14,7 @@
 - id: th-bg
 - purpose: T1, a quiet abstract background for the VAT-deadline post
 - kind: picture
-- model: GPT Image 2.6, Flare
+- model: GPT Image 2.6, Sunburst
 - why: an abstract plate with layout held in zones; a series of sizes
   from one prompt [S1][S24]
 - promptData:
@@ -25,15 +25,16 @@
     third carries the arches
   - exclusions: no text, no numbers, no charts, no coins, no people
 - references: none
-- settings: ratio 4:5; size 2K; quality medium; complexity default;
-  background opaque; format PNG
+- settings: ratio 4:5; size 2K; quality high; complexity default;
+  background opaque; format PNG;
+  confirmed brief,colours,words,sizes,rights
 - after: none
 - estimate: 300000 (2 attempts of 150000, 2027-05-09)
 - accept:
   - no text, digits or money symbols anywhere
   - the left two thirds are plain enough for body text at 4.5:1
   - colours within the brand's green and cream; arches only on the right
-- attempts: 2
+- attempts: 2 (quality max only if high fails an accept row)
 
 ## Risks
 - th-bg, the left third gains texture that fails contrast: trigger, the

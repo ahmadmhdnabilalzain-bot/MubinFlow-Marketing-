@@ -3,8 +3,9 @@
 ## When to use
 
 Use when a client's audience reads Arabic, English or both. Decide
-once per platform, record it in the platform strategy, and review it
-after 90 days with the account's own data. Facts on language use in the
+once for the client, the same on every platform, record it in the
+platform strategy, and review it after 90 days with the account's own
+data. Facts on language use in the
 UAE are in the [UAE market pack](../../uae-market/SKILL.md).
 
 ## Decision rule

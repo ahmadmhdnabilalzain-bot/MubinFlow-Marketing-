@@ -42,8 +42,13 @@ export async function marketingCoverageCheck(env: MarketingToolEnv,
   tx: MarketingStoreOps, i: MarketingArtifactSubmitInput) {
   if (!i.document.envelope.artifact.startsWith("assessment-")) return null;
   const sv = await tx.get(env.run.client, "site-survey", env.run.client);
-  if (!sv.ok) return null;
   const rows = (i.document.body as { coverage?: Row[] }).coverage;
+  if (!sv.ok) {
+    return rows === undefined || rows.length === 0 ? null
+      : marketingToolNo("not-ready", "no survey of the client's site is "
+        + "held, so no coverage is the host's: leave `coverage` out and "
+        + "write what is not seen under `notAssessed`");
+  }
   if (rows === undefined) {
     return marketingToolNo("not-ready", "state `coverage`: read N of M "
       + "pages for each kind, as `site_survey` (coverage) gives them");
@@ -98,7 +103,40 @@ export async function marketingAccountsCheck(env: MarketingToolEnv,
   }
   const out = art === "assessment-social"
     ? accounts.find((a) => !names(text, a)) : undefined;
-  return out === undefined ? null : marketingToolNo("not-ready",
-    `the social assessment leaves out the profile ${out.address} that `
-    + "the site links: cover every linked profile");
+  if (out !== undefined) {
+    return marketingToolNo("not-ready", `the social assessment leaves `
+      + `out the profile ${out.address} that the site links: cover `
+      + "every linked profile");
+  }
+  return unlookedNotAssessed(art, i, accounts);
+}
+
+type Rows = { what?: string; area?: string; why?: string;
+  wouldLetItBe?: string }[];
+
+/** "Not assessed" comes last (LEDGER 4ec): a linked profile written
+ * under `notAssessed` with no look at it in `looked` is refused. The
+ * order is public figures (`public_read`), then one glance at the
+ * profile (`web_capture` glance), then what neither gives. */
+function unlookedNotAssessed(art: string, i: MarketingArtifactSubmitInput,
+  accounts: MarketingLinkedAccount[]) {
+  if (!art.startsWith("assessment-")) return null;
+  const b = i.document.body as { notAssessed?: Rows;
+    looked?: { where?: string }[] };
+  const seen = (a: MarketingLinkedAccount) => (b.looked ?? []).some((l) =>
+    bare(l.where ?? "").startsWith(bare(a.address)));
+  for (const n of b.notAssessed ?? []) {
+    const row = JSON.stringify(n);
+    const a = accounts.find((x) => !seen(x)
+      && (names(row, x) || n.area?.toLowerCase() === x.platform));
+    if (a !== undefined) {
+      return marketingToolNo("not-ready", `${a.address} is linked by the `
+        + "site and was not looked at: before \"not assessed\" read its "
+        + "public figures with `public_read` where a key is set, then "
+        + "take one glance at it with `web_capture` (glance) and add a "
+        + "`looked` row (how: glance) of what it showed, a sign-in wall "
+        + "included; write \"not assessed\" only for what neither gave");
+    }
+  }
+  return null;
 }

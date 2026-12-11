@@ -4,6 +4,7 @@ import {
   outsideRepo, planBench, planTotal, runBench, type BenchJob,
 } from "../src/hf-bench";
 import { judgePage, keyFile } from "../src/hf-bench-page";
+import { createFirstShot } from "../src/first-shot";
 import { json, MP4, PNG, scripted } from "./kit";
 
 const API = "https://api.higgsfield.ai";
@@ -49,7 +50,8 @@ describe("a run", () => {
     async () => {
       const s = provider(true);
       const saved: string[] = [];
-      const env = { key: "id:secret", http: s.http, ceilings: {},
+      const env = { firstShot: createFirstShot(), key: "id:secret",
+        http: s.http, ceilings: {},
         sleep: async () => {}, timeoutMs: 600_000 };
       const r = await runBench([jobs[0]!], ["ideogram/v4.0"], env,
         1_000_000, async (t, e) => { saved.push(`${t}.${e}`); });
@@ -63,7 +65,8 @@ describe("a run", () => {
     });
   it("stops before a call that would pass the ceiling", async () => {
     const s = provider(true);
-    const env = { key: "id:secret", http: s.http, ceilings: {},
+    const env = { firstShot: createFirstShot(), key: "id:secret",
+        http: s.http, ceilings: {},
       sleep: async () => {}, timeoutMs: 600_000 };
     const r = await runBench([jobs[0]!], ["ideogram/v4.0"], env, 1_000,
       async () => {});

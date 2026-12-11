@@ -9,11 +9,11 @@
   "body": {
     "type": "object",
     "properties": {
-      "reportNumber": {"$ref": "#/$defs/__schema18"},
-      "period": {"$ref": "#/$defs/__schema19"},
-      "overall": {"$ref": "#/$defs/__schema20"},
-      "redAndAmberItems": {"$ref": "#/$defs/__schema23"},
-      "progress": {"$ref": "#/$defs/__schema24"}
+      "reportNumber": {"$ref": "#/$defs/__schema19"},
+      "period": {"$ref": "#/$defs/__schema20"},
+      "overall": {"$ref": "#/$defs/__schema21"},
+      "redAndAmberItems": {"$ref": "#/$defs/__schema24"},
+      "progress": {"$ref": "#/$defs/__schema25"}
     },
     "required": [
       "reportNumber",
@@ -194,6 +194,12 @@
             "items": {"$ref": "#/$defs/__schema16"}
           },
           "returns": {"type": "integer", "minimum": 0, "maximum": 20},
+          "provisional": {
+            "minItems": 1,
+            "maxItems": 40,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema17"}
+          },
           "changed": {
             "maxItems": 100,
             "type": "array",
@@ -294,7 +300,12 @@
           "escalation",
           "ops-review",
           "sop",
-          "agency-scorecard"
+          "agency-scorecard",
+          "service-plan",
+          "service-update",
+          "logo-brief",
+          "logo-routes",
+          "meeting-notes"
         ]
       },
       "__schema2": {"type": "string", "format": "date"},
@@ -318,6 +329,7 @@
           "ppc-specialist",
           "cro-specialist",
           "crm-email-specialist",
+          "costing-analyst",
           "web-developer",
           "marketing-analyst",
           "generation-specialist",
@@ -325,6 +337,8 @@
           "colourist",
           "sound-designer",
           "compositor",
+          "logo-designer",
+          "business-kit-designer",
           "quality-reviewer",
           "trend-analyst",
           "community-manager"
@@ -421,12 +435,21 @@
         "required": ["id", "by", "version", "text", "rule", "kind", "state"],
         "additionalProperties": false
       },
-      "__schema18": {
+      "__schema17": {
+        "type": "object",
+        "properties": {
+          "field": {"type": "string", "minLength": 1, "maxLength": 120},
+          "basis": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["field", "basis"],
+        "additionalProperties": false
+      },
+      "__schema19": {
         "type": "integer",
         "minimum": 1,
         "maximum": 9007199254740991
       },
-      "__schema19": {
+      "__schema20": {
         "type": "object",
         "properties": {
           "from": {"$ref": "#/$defs/__schema2"},
@@ -435,11 +458,11 @@
         "required": ["from", "to"],
         "additionalProperties": false
       },
-      "__schema20": {
+      "__schema21": {
         "type": "object",
         "properties": {
           "issued": {"type": "string", "description": "YYYY-MM-DD HH:MM"},
-          "colour": {"$ref": "#/$defs/__schema21"},
+          "colour": {"$ref": "#/$defs/__schema22"},
           "reason": {"type": "string", "minLength": 1, "maxLength": 500},
           "committedDate": {"$ref": "#/$defs/__schema2"},
           "forecastDate": {"$ref": "#/$defs/__schema2"},
@@ -455,8 +478,8 @@
               "sizeDays": {"type": "number", "minimum": 0},
               "usedDays": {"type": "number", "minimum": 0},
               "usedAtLastReport": {"type": "number", "minimum": 0},
-              "percentConsumed": {"$ref": "#/$defs/__schema22"},
-              "percentPathDone": {"$ref": "#/$defs/__schema22"}
+              "percentConsumed": {"$ref": "#/$defs/__schema23"},
+              "percentPathDone": {"$ref": "#/$defs/__schema23"}
             },
             "required": [
               "sizeDays",
@@ -484,9 +507,9 @@
         ],
         "additionalProperties": false
       },
-      "__schema21": {"type": "string", "enum": ["green", "amber", "red"]},
-      "__schema22": {"type": "number", "minimum": 0, "maximum": 100},
-      "__schema23": {
+      "__schema22": {"type": "string", "enum": ["green", "amber", "red"]},
+      "__schema23": {"type": "number", "minimum": 0, "maximum": 100},
+      "__schema24": {
         "type": "array",
         "items": {
           "type": "object",
@@ -525,7 +548,7 @@
           "additionalProperties": false
         }
       },
-      "__schema24": {
+      "__schema25": {
         "type": "object",
         "properties": {
           "delivered": {
@@ -580,7 +603,7 @@
           "onTime": {
             "type": "object",
             "properties": {
-              "percent": {"$ref": "#/$defs/__schema22"},
+              "percent": {"$ref": "#/$defs/__schema23"},
               "onTimeItems": {
                 "type": "integer",
                 "minimum": 0,
@@ -591,7 +614,7 @@
                 "minimum": 1,
                 "maximum": 9007199254740991
               },
-              "colour": {"$ref": "#/$defs/__schema21"}
+              "colour": {"$ref": "#/$defs/__schema22"}
             },
             "required": ["percent", "onTimeItems", "finishedItems", "colour"],
             "additionalProperties": false
@@ -599,7 +622,7 @@
           "rework": {
             "type": "object",
             "properties": {
-              "percent": {"$ref": "#/$defs/__schema22"},
+              "percent": {"$ref": "#/$defs/__schema23"},
               "count": {
                 "type": "integer",
                 "minimum": 0,
@@ -619,10 +642,10 @@
             "items": {
               "type": "object",
               "properties": {
-                "class": {"$ref": "#/$defs/__schema25"},
-                "items": {"$ref": "#/$defs/__schema26"},
-                "medianDays": {"$ref": "#/$defs/__schema27"},
-                "p85Days": {"$ref": "#/$defs/__schema29"}
+                "class": {"$ref": "#/$defs/__schema26"},
+                "items": {"$ref": "#/$defs/__schema27"},
+                "medianDays": {"$ref": "#/$defs/__schema28"},
+                "p85Days": {"$ref": "#/$defs/__schema30"}
               },
               "required": ["class", "items", "medianDays", "p85Days"],
               "additionalProperties": false
@@ -641,7 +664,7 @@
             "minItems": 3,
             "maxItems": 3,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema30"}
+            "items": {"$ref": "#/$defs/__schema31"}
           },
           "holidaysOrLeave": {
             "type": "array",
@@ -664,7 +687,7 @@
               {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema31"}
+                "items": {"$ref": "#/$defs/__schema32"}
               },
               {"type": "string", "const": "None"}
             ]
@@ -691,26 +714,26 @@
         ],
         "additionalProperties": false
       },
-      "__schema25": {"type": "string", "minLength": 1, "maxLength": 40},
-      "__schema26": {
+      "__schema26": {"type": "string", "minLength": 1, "maxLength": 40},
+      "__schema27": {
         "type": "integer",
         "minimum": 0,
         "maximum": 9007199254740991
       },
-      "__schema27": {
+      "__schema28": {
         "anyOf": [
           {"type": "number", "minimum": 0},
-          {"$ref": "#/$defs/__schema28"}
+          {"$ref": "#/$defs/__schema29"}
         ]
       },
-      "__schema28": {"type": "string", "const": "too few"},
-      "__schema29": {
-        "anyOf": [
-          {"type": "number", "minimum": 0},
-          {"$ref": "#/$defs/__schema28"}
-        ]
-      },
+      "__schema29": {"type": "string", "const": "too few"},
       "__schema30": {
+        "anyOf": [
+          {"type": "number", "minimum": 0},
+          {"$ref": "#/$defs/__schema29"}
+        ]
+      },
+      "__schema31": {
         "type": "object",
         "properties": {
           "name": {"type": "string", "minLength": 1, "maxLength": 120},
@@ -719,11 +742,11 @@
         "required": ["name", "date"],
         "additionalProperties": false
       },
-      "__schema31": {
+      "__schema32": {
         "type": "object",
         "properties": {
           "agent": {"$ref": "#/$defs/__schema3"},
-          "percent": {"minimum": 90, "$ref": "#/$defs/__schema22"}
+          "percent": {"minimum": 90, "$ref": "#/$defs/__schema23"}
         },
         "required": ["agent", "percent"],
         "additionalProperties": false

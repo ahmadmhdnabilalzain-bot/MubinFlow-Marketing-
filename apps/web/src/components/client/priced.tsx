@@ -4,6 +4,7 @@
 // are the agency's own (data), shown as written.
 import { getLocale, getTranslations } from "next-intl/server";
 import { aed } from "../../lib/format";
+import { lineNamer } from "../../lib/line-text";
 import { isLocale } from "../../i18n/config";
 import type { PricedLine } from "../../server/data/mine-money";
 
@@ -12,6 +13,7 @@ type Sums = { lines: PricedLine[]; netFils: number; vatFils: number;
 
 export async function PricedLines({ s }: { s: Sums }) {
   const t = await getTranslations("me.money");
+  const name = await lineNamer();
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
   const m = (fils: number) => aed(locale, fils / 100);
@@ -21,7 +23,7 @@ export async function PricedLines({ s }: { s: Sums }) {
       {s.lines.map((l, i) => <li key={i} className="py-2"
         data-testid="priced-line">
         <div className="flex items-start justify-between gap-3">
-          <span dir="auto">{l.description}</span>
+          <span dir="auto">{name(l.description)}</span>
           <span dir="ltr" className="shrink-0 font-medium">
             {m(l.netFils)}</span>
         </div>

@@ -30,13 +30,22 @@ function says(name: string, input: unknown): unknown {
       note: "nothing leaves until a person releases it" };
     case "task_update": return { recorded: true, status: i["status"] };
     case "escalate": return { handed: true, to: i["to"] };
+    case "consult": return { recorded: true, to: i["to"],
+      note: "this is a test: no colleague answers; go on and say what "
+        + "you assumed" };
+    case "consult_answer": return { recorded: true };
+    case "lesson_propose": return { id: "recorded-lesson",
+      status: "proposed" };
+    case "lesson_decide": return { id: i["id"],
+      status: i["decision"] === "approve" ? "approved" : "retired" };
+    case "lesson_list": return { items: [] };
     default: return { recorded: true };
   }
 }
 
 const REFUSED = new Set(["artifact_read", "platform_read",
   "intake_read", "media_render", "public_read", "targets_project",
-  "site_speed"]);
+  "site_speed", "web_read", "web_capture"]);
 
 function issues(error: { issues: { path: PropertyKey[]; code: string;
   message: string }[] }): string {

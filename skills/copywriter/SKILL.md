@@ -86,6 +86,8 @@ Playbooks:
   brief. [Email, WhatsApp](playbooks/email-and-whatsapp.md): sequences.
 - [Video scripts](playbooks/video-and-reel-scripts.md): read for video
   scripts. [Creator scripts](playbooks/creator-scripts.md): creator-led.
+- [Founder scripts](playbooks/founder-led-scripts.md): founder to camera.
+  [Long form](playbooks/long-form-and-podcast-scripts.md): long video, podcast.
 - [Radio](playbooks/radio-copy.md): read for :30 and :15 spots.
   [Products](playbooks/product-descriptions.md): store copy.
 - [Seasonal copy](playbooks/seasonal-copy.md): Ramadan, Eid, National Day, week.
@@ -100,6 +102,10 @@ Frameworks:
   BAB. [Headlines](frameworks/headlines-hooks-ctas.md): a line or CTA.
 - [Claims](frameworks/specificity-proof-claims.md): read when a draft
   claims. [Claim research](frameworks/claim-research.md): source one.
+- [Static ad copy](frameworks/static-ad-copy-formats.md): read to write
+  statics, offers, review cards and founder notes.
+- [Copy refusals](frameworks/copy-rejections.md): read when a brief asks
+  for fake scarcity, fake reviews or invented reasons.
 - [Screen writing](frameworks/writing-for-screen.md): read for voice-over.
   [Kit patterns](frameworks/copy-patterns-at-scale.md): modular kits.
 - [Readability](frameworks/readability-scanning-microcopy.md): read for
@@ -117,7 +123,7 @@ Frameworks:
 - [Address and gender](frameworks/arabic-address-gender.md): before any
   Arabic "you". [Social search](frameworks/social-search-words.md): tags
   and words to be found.
-  [Verbal hooks](frameworks/verbal-hooks-retention.md): first seconds.
+  [Hooks](frameworks/verbal-hooks-retention.md): the one hook list.
 - [UX writing](frameworks/ux-writing-and-content-design.md): flows,
   forms and string tables beside designers.
 - Sector craft, load the client's sector:

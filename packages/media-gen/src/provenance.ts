@@ -7,6 +7,7 @@ import { createHash } from "node:crypto";
 import type {
   MarketingMediaRequest,
 } from "@payroll/marketing/marketing";
+import type { RetentionRecord } from "./retain-types";
 import type { CostBasis, Made, ProviderId } from "./types";
 
 /** The made-content record, version 1. */
@@ -29,6 +30,9 @@ export type MadeRecord = {
    * state none. */
   mark: string; at: string;
   providerRequestId?: string;
+  /** What happened to the provider's copy after ours was checked, and
+   * what is still kept where; absent when no request id was given. */
+  retention?: RetentionRecord;
 };
 
 const UNREPORTED = "not reported by the provider";
@@ -39,6 +43,7 @@ export function madeRecord(i: {
   request: MarketingMediaRequest; provider: ProviderId; made: Made;
   sheetHash: string; readAt: string; at: string;
   purpose: string; chosenBy: "setting" | "request" | "route";
+  retention?: RetentionRecord;
 }): { record: MadeRecord; resultHash: string } {
   const resultHash = createHash("sha256").update(i.made.bytes).digest("hex");
   const r = i.request;
@@ -53,5 +58,6 @@ export function madeRecord(i: {
     ...(i.made.billableUnits ? { billableUnits: i.made.billableUnits }
       : {}),
     ...(i.made.providerRequestId
-      ? { providerRequestId: i.made.providerRequestId } : {}) } };
+      ? { providerRequestId: i.made.providerRequestId } : {}),
+    ...(i.retention ? { retention: i.retention } : {}) } };
 }

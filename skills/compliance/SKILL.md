@@ -77,6 +77,8 @@ The legal map:
   prices, offers, discounts, guarantees or claims.
 - [Free, delivery and dated claims](free-delivery-and-dated-claims.md):
   read for "free", delivery promises, roast dates, "made today".
+- [Promises and the client's own terms](promises-and-own-terms.md):
+  read before any guarantee, refund, returns, delivery or warranty line.
 - [Promotions and competitions](promotions-and-competitions.md): read
   before any giveaway, raffle, contest or sale event.
 - [Comparative advertising and endorsements](comparative-and-endorsements.md):
@@ -96,6 +98,8 @@ Sector rules:
   clinics, doctors, medicines and health claims.
 - [Food, supplements and cosmetics](food-supplements-cosmetics.md):
   read for food, drink, supplement and beauty product claims.
+- [Child-product claims](child-product-claims.md): read for baby and
+  child products: safe, tested, doctor approved, SIDS, risk wording.
 - [Real estate advertising](real-estate-advertising.md): read for
   property, brokers and developers.
 - [Education advertising](education-advertising.md): read for
@@ -120,6 +124,8 @@ Rights, platforms and technology:
 - [Meta and Google ad policies](platform-ad-policies-meta-google.md) and
   [Google Ads and YouTube](platform-ad-policies-meta-google-more.md):
   read before building Meta, Google, Merchant Center or YouTube ads.
+- [Meta ad formats screen](platform-ad-policies-meta-formats.md): read
+  before a before-and-after, mock-up, review card, timer or AI-person ad.
 - [TikTok, Snapchat and LinkedIn ad policies](platform-ad-policies-other.md):
   read before building ads on those platforms.
 - [AI-generated content](ai-generated-content.md): read when any

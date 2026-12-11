@@ -1,6 +1,7 @@
 "use server";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { cookiePath } from "../../lib/base-path";
 import { kit } from "../../server/host";
 import { SESSION_COOKIE } from "../../server/seat";
 import { signupWorld } from "../../server/signup";
@@ -46,6 +47,6 @@ export async function finish(form: FormData) {
   if (!s.ok) return back({ step: "business", email, error: "other" });
   (await cookies()).set(SESSION_COOKIE, s.session, { httpOnly: true,
     sameSite: "lax", secure: process.env.NODE_ENV === "production",
-    path: "/", maxAge: 60 * 60 * 12 });
+    path: cookiePath(), maxAge: 60 * 60 * 12 });
   redirect(`/checkout/${r.client}`);
 }

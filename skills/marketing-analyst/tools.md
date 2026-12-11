@@ -78,3 +78,45 @@ before committing to a client.
 ## Chart and design
 - Use the [chart choice](frameworks/chart-choice.md) rules in every
   tool; keep palette and number formats in one style note per client.
+
+## social_report (the agency's own tool)
+
+- Use: the week's social figures for named platforms, worked out by
+  code from the daily readings and set against the client's own
+  earlier weeks. Call it before writing any weekly or monthly social
+  number into a report, and again to check the finished draft.
+- Inputs: `client` (the task's client only), `week` (ISO, such as
+  `2026-W49`), `platforms` (one or more), and optionally `claims`: each
+  figure your report states, as platform, figure, measure (`total`,
+  `perDay`, `daysRead`, `base`, `changePct`) and value.
+- Reading the answer: each figure is `given` with its total, days read,
+  rate, base weeks and change, or `not-given` with the platform's
+  reason. `enough: false` or listed missing days means too few days
+  were read: say so and do not state a change. With claims, a refusal
+  names each figure that differs: correct the report to the computed
+  figure; never nudge a claim until it passes.
+- Tell the client: the figure, the days it rests on, and that the
+  comparison is with their own earlier weeks, not an industry average.
+  A figure marked not given is written as "not given by the platform".
+- Does not: judge why a figure moved, fill a gap, estimate a missing
+  day, or cover paid spend. A passed check means the figures match the
+  readings, not that the report's reasoning is sound.
+- Pitfall: reading a week of four or five days as a full week, or a
+  base of two weeks as a trend.
+
+
+## Rivals' public figures: official routes before any scraper
+
+- Read a rival's figures with `public_read`; the route is the
+  platform's own where the client has linked it (Instagram business
+  discovery [S224], YouTube Data API [S226]) and the data provider only
+  where no official route gives the figure (for example TikTok). A
+  figure in a table names its source: `instagram-business-discovery`,
+  `youtube-data` or `provider`. Never mix sources in one measure.
+- Rivals' running ads: `platform_read` question `rival-ads`. Meta's API
+  returns ads that did not reach the EU only when political or about
+  social issues, so a UAE rival's ordinary ads are "not given" and
+  absent from any share or count. [S223] Say that in the finding.
+- Limits: calls count over a rolling hour [S225]; YouTube spends units
+  against a daily allowance [S226]. A refusal for a limit is a gap in
+  the table, not a zero.

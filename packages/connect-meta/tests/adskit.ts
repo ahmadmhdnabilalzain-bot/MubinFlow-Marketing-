@@ -51,7 +51,11 @@ export function ads(o: { acct?: Partial<Acct>; days?: string[];
     on(/^\d+$/, (_u, r) => r.method === "GET" && o.current
       ? json(200, o.current) : undefined),
     create("campaigns"), create("adsets"), create("adcreatives"),
-    create("ads"),
+    create("ads"), at("POST", /^\d+\/leadgen_forms$/, (u, r, f) => {
+      seen.posts.push({ path: u.pathname, form: f,
+        auth: r.headers.authorization! });
+      return json(200, { id: String(++seen.n) });
+    }),
     on("search", (u) => json(200, { data: [{ id: "6003", name:
       u.searchParams.get("q") === "Bakeries" ? "Bakeries" : "Other" }] })),
     on(/^\d+\/(adsets|ads)$/, (u) => json(200, { data: u.pathname

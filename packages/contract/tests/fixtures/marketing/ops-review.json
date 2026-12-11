@@ -634,6 +634,33 @@
         ]
       }
     },
+    "promiseReview": {
+      "sold": {
+        "$lines": [
+          "four posts a week, two feedback rounds on each deliverable",
+          "and a monthly report."
+        ]
+      },
+      "measured": {
+        "$lines": [
+          "the client now reads enquiries from the Business Profile and",
+          "follows reach each month."
+        ]
+      },
+      "changedWithoutOrder": [
+        {
+          "change": "Added two Arabic story sets in week 3",
+          "owner": "account-manager",
+          "route": {
+            "reason": {
+              "$lines": [
+                "a goodwill gesture; a change-order is raised if repeated"
+              ]
+            }
+          }
+        }
+      ]
+    },
     "changesReviewed": {
       "notApplicable": {
         "$lines": [

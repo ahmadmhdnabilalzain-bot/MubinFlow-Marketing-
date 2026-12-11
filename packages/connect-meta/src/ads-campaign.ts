@@ -12,6 +12,7 @@ import {
 } from "@payroll/marketing/marketing";
 import { openAds, readAcct, type Opened } from "./ads-account";
 import { build, type Plan } from "./ads-build";
+import { FROM_POST, resolve, type Goal } from "./ads-goal";
 import { overAccount, overLimit } from "./ads-check";
 import { toMinor } from "./ads-money";
 import {
@@ -25,7 +26,7 @@ import { once, outcomeUnknown, type Steps } from "./ledger";
 
 type Spec = ReturnType<typeof MarketingCampaignSpec.parse>;
 type Made = { spec: Spec; m: MetaSettings; auds: MarketingAudienceSpec[];
-  bid: { strategy: string; needsCap: boolean } };
+  bid: { strategy: string; needsCap: boolean }; g: Goal };
 const bad = (m: string) => marketingRefuse("invalid-input", m);
 const gone = (m: string) => marketingRefuse("operation-not-offered", m);
 export const MAX_SETS = 10, MAX_CREATIVES = 10;
@@ -57,14 +58,18 @@ async function judge(ctx: MetaCtx, client: string, spec: Spec,
   if (!bid) return gone("manual bidding has no matching Meta strategy");
   const lim = overLimit(m.limit, c.budget.amount, c.total);
   if (lim) return lim;
+  const f = resolve(c.objective, objectiveOf(c.objective), m,
+    c.creative);
+  if ("why" in f) return bad(f.why);
   if (c.audiences.length > MAX_SETS || c.creative.length > MAX_CREATIVES
-    || c.creative.some((x) => !m.posts[x])) return bad("up to "
+    || (FROM_POST.includes(c.objective)
+      && c.creative.some((x) => !m.posts[x]))) return bad("up to "
     + `${MAX_SETS} audiences, and each of up to ${MAX_CREATIVES} `
     + "creatives needs its post in `posts`");
   const auds = await audiencesOf(ctx, client, c.audiences,
     m.specialAdCategories);
   return auds.ok ? marketingOk({ made: { spec, m, auds: auds.list,
-    bid } }) : auds;
+    bid, g: f.g } }) : auds;
 }
 
 async function audiencesOf(ctx: MetaCtx, client: string, ids: string[],
@@ -113,15 +118,19 @@ function shape(x: Made, sets: Plan["sets"], budgetMinor: number,
   totalMinor: number, cap?: number): Plan {
   const c = x.spec.common;
   return { name: `Campaign ${x.spec.id.slice(0, 8)}`,
-    objective: objectiveOf(c.objective)!, budgetMinor, totalMinor,
+    objective: x.g.objective, budgetMinor, totalMinor,
     per: c.budget.per, start: c.schedule.start, end: c.schedule.end,
     bidStrategy: x.bid.strategy, ...(x.bid.needsCap ? { bidMinor: cap! }
       : {}), categories: x.m.specialAdCategories,
     ...(x.m.specialAdCategoryCountries ? { countries:
       x.m.specialAdCategoryCountries } : {}),
-    goal: x.m.optimizationGoal, billing: x.m.billingEvent, sets,
+    goal: x.g.goal, billing: x.g.billing, sets,
+    ...(x.g.destType ? { destType: x.g.destType } : {}),
+    ...(x.g.promoted ? { promoted: x.g.promoted } : {}),
+    ...(x.g.targeting ? { targeting: x.g.targeting } : {}),
+    ...(x.g.story ? { story: x.g.story } : {}),
     ads: x.spec.common.creative.map((id) => ({ id, name:
-      `Ad ${id.slice(0, 8)}`, post: x.m.posts[id]! })) };
+      `Ad ${id.slice(0, 8)}`, post: x.m.posts[id] ?? "" })) };
 }
 
 async function create(ctx: MetaCtx, client: string, o: Opened, st: Steps,

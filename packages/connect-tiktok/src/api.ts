@@ -7,7 +7,9 @@ import {
   type MarketingConnectorCode,
 } from "@payroll/marketing/marketing";
 import { API, WINDOW_MIN, type TtCtx } from "./ctx";
-import { DEFAULT_MAX_BYTES, type HttpResponse } from "./http";
+import {
+  DEFAULT_MAX_BYTES, parseTikTok, quoteBigIds, type HttpResponse,
+} from "./http";
 
 export type Code = MarketingConnectorCode;
 export type Ans<T extends object> = Promise<MarketingAnswer<T, Code>>;
@@ -35,7 +37,7 @@ const noClock = () => marketingRefuse("platform-error",
  * OAuth shape `{error, error_description}`, or nothing. */
 function errorOf(res: HttpResponse): { code?: string; text: string } {
   try {
-    const j = JSON.parse(dec(res.body)) as Json;
+    const j = parseTikTok(dec(res.body)) as Json;
     if (j.error && typeof j.error === "object") {
       return { code: j.error.code, text: [j.error.code, j.error.message]
         .filter(Boolean).join(": ") };
@@ -142,8 +144,8 @@ export async function send(ctx: TtCtx, w: Who, token: string, c: Send,
       status: res.status });
   }
   try {
-    return marketingOk({ json: JSON.parse((c.text ?? ((t) => t))(
-      dec(res.body))) as Json,
+    const text = quoteBigIds((c.text ?? ((t) => t))(dec(res.body)));
+    return marketingOk({ json: JSON.parse(text) as Json,
       headers: res.headers, status: res.status });
   } catch {
     return marketingRefuse("platform-error", "TikTok's answer was not "

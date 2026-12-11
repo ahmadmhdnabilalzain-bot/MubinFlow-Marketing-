@@ -8,7 +8,7 @@ import {
 } from "../../marketing/src/marketing/ports/capability";
 import { marketingMemoryHost } from "../../marketing/src/marketing";
 import { createGeneratingMedia } from "../src";
-import { CLIENT, request, sheet } from "./kit";
+import { CLIENT, openGate, request, sheet } from "./kit";
 
 const live = process.env.MARKETING_MEDIA_GEN_LIVE === "1";
 const d = describe.skipIf(!live);
@@ -24,7 +24,8 @@ async function wired() {
       { purpose: p, value: v });
     return { name: `${p}-key`, ref: r.ref as string };
   };
-  const media = createGeneratingMedia({ inner: host.ports.media,
+  const media = createGeneratingMedia({ firstShot: openGate(),
+    inner: host.ports.media,
     files: host.ports.files, clock: host.ports.clock,
     keys: { secrets: host.ports.secrets, cap: cap.capabilities.adapter,
       holder: "operator", slots: {

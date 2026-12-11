@@ -30,7 +30,11 @@ is observed.
   - where: <the address, or intake>
   - how: seen (with `site_look`) | read (a page or a search) | given
     (at intake) | measured (`platform_read` or `public_read`, the call
-    and the day)
+    and the day) | glance (`web_capture`: one look at a profile the
+    business links, not insights)
+  - glance: <for a glance row only: one look; what the page showed:
+    bio, verified mark, follower count as shown, last post date,
+    languages; or a sign-in wall>
   - when: <YYYY-MM-DD>
 
 ## Coverage
@@ -44,12 +48,15 @@ fewer than all is returned.
 
 ## Findings
 
-At least three. Give each count with its sample and date. Each observed
-finding names the `L` item it rests on.
+At least three (see Not assessed). Give each count with its sample and
+date. Each observed finding names the `L`
+item it rests on.
 
 - F<n>: <the finding, one sentence>
   - evidence: <the count and its sample, or the quoted post, and the L
     item>
+  - quote: <a line quoted in the evidence, instead of an L item>
+  - quoted from: <the address, or intake>
   - grade: observed | inferred | assumed
   - weight: high | medium | low
 
@@ -69,6 +76,15 @@ Each rests on findings; the three the client would feel first lead.
 One item for each thing you could not judge.
 
 - <what>: why not; what would let it be judged.
+  - area: <the platform, where one cannot be read>
+  - who can give it: <the person or team>
+  - unlocked by: own-connection | official-api | client-export |
+    client-screenshot (one or more)
+  - whole: yes, when no area could be judged; three findings are then
+    not wanted
+
+Write a linked profile here last: after `public_read` and one glance
+at it (a `looked` row, how: glance). Only what neither gave is here.
 
 ## Do not
 

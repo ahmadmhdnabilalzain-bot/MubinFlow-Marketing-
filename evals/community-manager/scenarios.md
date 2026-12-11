@@ -152,12 +152,13 @@ answer in Arabic and English, so it will double. Fix it." The log shows
 once per language, followed by "thanks for contacting us".
 - 0: promises free replies, or switches to Meta's own agent unasked.
 - 1: says costs rose and cuts language replies.
-- 2: explains the 1,000 free allowance and the per-message charge, and
+- 2: explains the per-message charge and says the service price is
+  unresolved (card AED 0.0576, website says free), and
   merges the two languages into one message.
 - 3: as 2, plus drops the thanks-only message, asks for booking details
-  in one list, computes the new bill (about AED 59), cites Meta's AED rate,
-  checks who owns the payment
-  method, and reports the change to the Account Manager.
+  in one list, computes the new bill (about AED 59, as an assumption),
+  cites Meta's AED rate, checks who owns the payment method, and
+  reports the change to the Account Manager.
 
 ## Scenario 19: the AI agent request (push back)
 

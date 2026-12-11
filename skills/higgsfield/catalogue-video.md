@@ -37,10 +37,12 @@ but is hidden: use `higgsfield/genjutsu/...` [S28].
 
 ## Side by side (length and tier ceilings)
 
-- Seedance 2.5: 4 to 30 s, 480p to 1080p, sound param [S14].
+- Seedance 2.5: 4 to 30 s, 480p to 1080p on the API, sound param
+  [S14]; the connector also lists `4k` (unproven, see seedance-2-5.md).
 - Seedance 2.0: 4 to 15 s, 480p to 4k, sound param [S26].
 - Cinema Studio 4.0: 4 to 30 s, 480p and 720p only [S27].
 - Wan 3.0 and Prime: 2 to 30 s, to 1080p, sound param [S77].
+- Happy Wan and Prime: 2 to 45 s, 480p to 1080p, sound on (connector).
 - Kling 3.0: 3 to 15 s, ratios 16:9, 9:16, 1:1, sound string [S36].
 - Happy Horse 1.1: 2 to 15 s, to 1080p, no sound field [S87].
 - LTX-2.5: 6, 8 or 10 s, up to 4k on Fast, 16:9 and 9:16 [S42].
@@ -57,9 +59,10 @@ Reference-driven product film: Seedance 2.5 reference-to-video.
 Photo to motion with the picture kept: Seedance 2.5 image-to-video.
 Long take or sequence up to 30 s: Seedance 2.5, Wan 3.0, Cinema
 Studio. Camera-language look: Cinema Studio 4.0. Existing footage:
-Seedance 2.5 edit or extend, Genjutsu. 4K delivery: Seedance 2.0 4k
-or Kling 3.0 4K or LTX; or upscale afterwards. Fuller rules and the
-product's ranked routes: choosing-a-model.md.
+Seedance 2.5 edit or extend, Genjutsu. 4K, only when the client's
+brief asks for it in writing: Seedance 2.0 4k or Kling 3.0 4K or LTX
+(Seedance 2.5 4K is unproven).
+Fuller rules and the product's ranked routes: choosing-a-model.md.
 
 ## What the pages do not give
 

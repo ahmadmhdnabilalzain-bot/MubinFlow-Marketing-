@@ -25,10 +25,13 @@ differ, the adapter's refusal wins and the difference goes in your note.
   long forms and the better normaliser of numbers. [S1][S2]
 - `eleven_flash_v2_5`: 32 languages, 40,000 characters, half the API
   price, made for real time; numbers are not normalised unless asked.
-  [S1] Not for a finished film: use it for a cheap trial of timing.
+  [S1] Not for a finished film, and not a cheaper first pass (4db): timing
+  is settled free from word counts and the slot plan.
 - What the pages do not say: which model reads Gulf Arabic best, and
-  how a voice's accent shifts between models. Decide by a trial of the
-  film's own lines (see the spoken-Arabic playbook). [judgment]
+  how a voice's accent shifts between models. Decide free, from the dated
+  listening notes and
+  the attested-usage check (see the spoken-Arabic playbook); the first
+  paid call is the delivery line. [judgment]
 
 ## Choosing
 
@@ -76,7 +79,8 @@ differ, the adapter's refusal wins and the difference goes in your note.
 - Names: v4 reads IPA wrapped in forward slashes in the text; a
   pronunciation dictionary can alias a brand name (up to 3 dictionaries
   to a request). [S3][S4] The page says IPA results still vary by voice
-  and phrase: test a brand name alone, with the chosen voice. [S3]
+  and phrase: write the dictionary alias first and read the transcript on the
+  delivery line; no paid test of the name alone. [S3]
 - Words spoken that were meant as direction: a tag or a stage note can
   be spoken aloud; listen for it in the transcript check (see the
   generated-audio-faults framework).

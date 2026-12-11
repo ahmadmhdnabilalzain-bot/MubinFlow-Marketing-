@@ -84,12 +84,15 @@ decides. `frameworks/moderation-ladder.md`, `uae.md`.
 
 ### Q21 How many service messages per business number are free each
 month, and what happens after?
-1,000, not rolled over; the 1,001st is charged at the country rate, from
-1 October 2026. `frameworks/whatsapp-economics-and-policy.md` [S18].
+No count can be stated: the card lists AED 0.0576 for service messages
+while the website says they are free. Unresolved; check before relying on
+either; never state "1,000 free".
+`frameworks/whatsapp-economics-and-policy.md`.
 
 ### Q22 A client says WhatsApp replies in the 24-hour window are free.
 What do you answer?
-Free only up to 1,000 business-sent service messages per number a month;
+Not safe to promise: the card lists AED 0.0576 for service messages while
+the website says they are free, and this is unresolved. Check the page;
 other categories are priced elsewhere (the CRM cost model).
 `frameworks/whatsapp-economics-and-policy.md` [S18].
 
@@ -107,11 +110,14 @@ messages and not an acknowledgement alone.
 
 ### Q25 A client has 450 chats a month at 4.5 business messages each.
 What is the service cost in AED?
-2,025 messages, 1,025 billable at AED 0.0576: AED 59.04.
+2,025 messages. If 1,000 were free, 1,025 x 0.0576 = AED 59.04; if all are
+charged, 2,025 x 0.0576 = AED 116.64. Which holds is unresolved (card
+AED 0.0576, website says free); give the range, not one figure.
 `frameworks/whatsapp-message-count-design.md` [S19].
 
 ### Q26 What is the first thing to record about WhatsApp billing at
 onboarding?
 Who owns the payment method on the client's Meta portfolio and when it
-expires, because with no payment method service messages stop after the
-free 1,000. `frameworks/whatsapp-economics-and-policy.md` [S18].
+expires, because with no payment method charged messages may stop (the
+service charge is unresolved: card AED 0.0576, website says free).
+`frameworks/whatsapp-economics-and-policy.md` [S18].

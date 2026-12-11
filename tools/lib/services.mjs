@@ -4,7 +4,8 @@ import { KEBAB } from './util.mjs';
 
 export const SERVICE_IDS = ['always', 'organic-social', 'paid',
   'paid-social', 'paid-search', 'search-optimisation', 'search-keywords',
-  'email-and-messaging', 'conversion', 'website', 'agency-only'];
+  'email-and-messaging', 'conversion', 'website', 'agency-only',
+  'logo-identity', 'standalone'];
 export const AGENCY_ONLY = 'agency-only';
 
 const list = (v) => (Array.isArray(v) ? v : []);

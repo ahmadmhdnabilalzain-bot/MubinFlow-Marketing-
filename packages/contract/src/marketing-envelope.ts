@@ -96,6 +96,14 @@ export const MarketingEnvelope = z.strictObject({
   ledger: z.array(MarketingLedgerPoint).max(300).optional(),
   /** How many times the document has been returned; the host counts. */
   returns: z.number().int().min(0).max(20).optional(),
+  /** The brief fields that carry an assumed value (not the client's)
+   * and that this document rests on. A provisional document is never
+   * client-approved or released as final; the host re-opens it when an
+   * assumption is confirmed or replaced. */
+  provisional: z.array(z.strictObject({
+    field: text(1, 120),
+    basis: text(1, 300),
+  })).min(1).max(40).optional(),
   /** The sections this version changed against the one before. */
   changed: z.array(MarketingSection).max(100).optional(),
 });
@@ -165,6 +173,14 @@ function checkStatus(env: MarketingEnvelope, e: Entry, ctx: Ctx) {
   for (const key of LATE_BLOCKS) {
     if (early && key in env) {
       fail(ctx, [key], `status ${env.status} has no ${key} yet`);
+    }
+  }
+  if (env.provisional !== undefined) {
+    for (const key of ["clientApproval", "release"]) {
+      if (key in env) {
+        fail(ctx, [key], `a provisional document has no ${key}: it rests `
+          + "on an assumption the client has not confirmed");
+      }
     }
   }
   const later = env.clientApproval ? "clientApproval" : "release";

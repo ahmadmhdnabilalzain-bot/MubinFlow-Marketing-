@@ -1,0 +1,65 @@
+# Playbook: short guidelines for a logo-only sale
+
+## Trigger
+
+The mark is signed and the files are built. A logo-only client gets
+four to eight pages, not the twelve-heading identity document.
+
+## Inputs
+
+Signed decision data, the kit's `guide.html`, test sheet, licence
+lines, the file manifest.
+
+## Steps
+
+1. Start from the kit's `guide.html`; it already draws clear space,
+   minimum sizes and variants with values. Done when the draft opens
+   and its numbers equal the decision data.
+2. Write page 1: the mark and its idea in three sentences, with both
+   scripts. Done when a stranger can say what the idea is.
+3. Write page 2: the variants (primary, stacked, horizontal, icon
+   only, Arabic only, one colour, reversed, black) with when to use
+   each. Done when each variant has a use rule.
+4. Write page 3: clear space as x and minimum sizes (print mm, screen
+   px, icon px) as drawn diagrams with values; add the signage rule:
+   it must read in three seconds from 10 m [judgment].
+5. Write page 4: colour as hex and RGB for screen; CMYK as a start
+   for a printer's proof, named with its output condition; Pantone
+   and RAL as nearest reference to confirm on the printer's swatch
+   book (colour and print framework). Done when no match is claimed.
+6. Write page 5: type for Latin and Arabic with the licence line for
+   each face, and the numerals choice recorded once.
+7. Write page 6: do and do not, each as a spec with a figure:
+   stretching, recolouring, effects, busy grounds, cropping.
+8. Write page 7: the file index with names and hashes, and what each
+   file is for. Page 8 only if the client's uses need it: the rights
+   line and the "not searched for trade mark" line.
+9. Export to PDF through the kit and open it. Done when the page
+   count is four to eight and every line fits.
+
+## Decision points
+
+- The client later buys a full identity: the twelve-heading
+  `brand-guidelines` replaces these pages; the short set is its
+  seed.
+- A use the client named is missing (embroidery, vehicle wrap): add
+  a line asking the maker for minimum line weights and record them.
+
+## Quality gate
+
+Four to eight pages; numbers equal the decision data; licence line per
+font; no registrability claim; Arabic text checked.
+
+## Output
+
+`brand-guidelines` in its short form (this route).
+
+## Failure modes
+
+- A pretty document with numbers that differ from the kit: always
+  copy from the data.
+- A page that says CMYK or Pantone is exact: it never is.
+
+## Effort
+
+Half a day.

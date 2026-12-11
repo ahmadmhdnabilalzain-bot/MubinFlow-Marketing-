@@ -44,14 +44,18 @@ fact is written in this pack, and none may be put in a prompt.
    webhooks for scale (api-lifecycle.md, webhooks-and-sdk.md).
 5. Outputs are deleted after seven days by default: copy them to
    client storage at once (files-and-retention.md).
-6. Cheap first: draft at a low tier and short length, then finish at
-   the tier that ships (choosing-a-model.md).
+6. No drafts or cheaper tiers on client work (ledger 4db): the best
+   model, rendered once at the tier that ships, never above the
+   delivery size (4dc) (choosing-a-model.md).
 7. Text, logos, Arabic lettering and prices are never left to a model
    (uae-use.md); lay them on afterwards.
 8. A person releases anything public, paid or sent to real people;
    reading, drafting, quoting and internal hand-offs need no release.
 9. Say "not found" where the pages are silent and name what to
    measure; never fill a gap from memory.
+10. One piece for every platform (ledger 4df): generate once at the
+   master ratio; other sizes are crops or extensions of that piece,
+   not new generations.
 
 ## Router
 
@@ -103,10 +107,23 @@ Models
   when making campaign, product or ad-concept pictures.
 - [Other picture models](other-picture-models.md): read when using
   Recraft, Qwen Image, Ideogram, Z-Image or Grok Image.
+- [Print size](print-size.md): read when a picture must reach a print
+  size and the pixels need checking.
+
+Apps, presets and studios
+- [Viral presets](apps-viral-presets.md): read when picking or
+  refusing a Viral Hub preset for a subject photo.
+- [Marketing Studio presets](apps-marketing-studio-presets.md): read
+  when making product stills or hooks from one packshot.
+- [Match Cut and Tracelab app](apps-match-cut-tracelab.md): read when
+  a short kinetic-word or styled-image clip is needed.
+- [Genjutsu presets and studio tools](apps-genjutsu-and-studios.md):
+  read when using Genjutsu presets, Isekai, Soul styles, Reframe,
+  Outpaint, Upscale or the studios.
 
 Craft
 - [Choosing a model](choosing-a-model.md): read when a brief must be
-  mapped to a model, a tier, a length and a draft-to-final path.
+  mapped to a model, a tier and a length.
 - [Prompting film](prompting-video.md): read when writing or fixing a
   film prompt.
 - [Prompting pictures](prompting-picture.md): read when writing or

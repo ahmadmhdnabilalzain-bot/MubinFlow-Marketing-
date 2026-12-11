@@ -42,10 +42,11 @@ anatomy](../frameworks/picture-prompt-anatomy.md).
 
 ## Decision points
 
-- A draft first or the final at once: draft on Flare or the smaller size
-  when the composition is open (an unfixed scene, a new look); the final
-  directly when the shot is a clean edit of a client's picture. A draft is
-  a paid attempt: it counts in `attempts` and in the estimate [judgment].
+- No draft first: no smaller-size or Flash trial on client work; Flare
+  exists but is never offered
+  (`LEDGER.md` 4db). Fix an open composition in the prompt and the
+  reference map, then make the final with the chosen model. Every render
+  counts in `attempts` and in the estimate [judgment].
 - Pictures that will become film: the still is made at the film's aspect
   ratio and at the size the film model needs, never larger; a still that
   needs cropping loses the framing the film will follow [S11].

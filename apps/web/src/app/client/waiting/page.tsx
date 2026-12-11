@@ -18,8 +18,9 @@ import type { Ask, Tier } from "../../../server/data/mine-types";
 import { requireClientPerson } from "../../../server/seat";
 import { day } from "../../../lib/format";
 import { isLocale } from "../../../i18n/config";
+import { pageTitle } from "../../../lib/page-title";
 
-export const metadata = { title: "What waits for me" };
+export const generateMetadata = pageTitle("clientWaiting");
 
 export default async function Waiting({ searchParams }: {
   searchParams: Promise<Record<string, string | undefined>> }) {
@@ -49,8 +50,7 @@ export default async function Waiting({ searchParams }: {
       </div></Card>;
     if (a.type === "other") return <Card key={a.action}>
       <Badge>{t("action")}</Badge>
-      <p className="mt-2 font-medium">{a.what}</p>
-      <p dir="auto" className="mt-1 text-sm text-ink-2">{a.why}</p>
+      <p className="mt-2 font-medium">{t("otherTitle")}</p>
       <div className="mt-3"><ApprovePiece action={a.action} hash={a.hash}
         to="/client/waiting" /></div></Card>;
     const tiers = a.tier ? (a.body.tiers as Tier[] | undefined) : undefined;

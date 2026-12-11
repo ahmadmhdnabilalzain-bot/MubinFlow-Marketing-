@@ -3,8 +3,7 @@
 Verified: 2026-12-10
 
 For the marketing analyst. Each recipe lists the calls, the cost, the
-output and the caution. Credits are vendor credits; double them
-through Firecrawl (credits-and-costs.md).
+output and the caution. Credits are vendor credits (credits-and-costs.md).
 
 ## Recipe 1: one-page rival snapshot (about 3 credits)
 

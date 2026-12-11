@@ -113,3 +113,35 @@ limits, API, pitfalls.
   the plan.
 - Pitfall: a campaign built paused earns nothing until it is switched
   on; ask for the switch-on in its own call.
+
+## spend_watch (the agency's own tool)
+
+- Use: set the day rows of the campaigns you run against what was
+  agreed and get the spend alarms. Call it at the start of each
+  working day for live paid clients, after any budget, cap or bid
+  strategy change you make, and before you hand over a report that
+  states spend.
+- Inputs: `client` (the task's client only), `plans` (per campaign: id,
+  currency, start and end date, and the total budget, daily cap and
+  lifetime cap where set), `rows` (day rows read from the platforms),
+  and `open` (the alarms still open, as `kind/subject`, so they are
+  not raised twice). Pass the open list every time. Take the caps in
+  `plans` from the released paid plan, not from memory.
+- Reading the answer: `raised` counts new alarms. Each alarm is one of
+  `spend-pace`, `spend-daily-cap`, `spend-lifetime-cap`,
+  `spend-cost-rise` or `spend-no-conversions`, with the figures and
+  thresholds shown. An alarm says a figure is off, not why. No alarm
+  means no rule fired on the rows given, not that the account is well.
+- After an alarm: check the platform for the likely reasons that you
+  can see (a recent edit, learning, a tracking gap, a feed or policy
+  issue) and name them as checks, not as causes. Safe stop is the
+  guardrails' own case; any other pause, cap or budget change waits
+  for the release the guardrails name, and goes in the change log.
+- Tell the client: use the alarm's own client words and the figures;
+  say who is looking and when the answer comes. Never state a cause
+  the rows do not show, and never say spend was stopped unless you
+  stopped it and the platform shows it.
+- Does not: pause, cap or change anything.
+- Pitfall: rows missing for a day or a campaign hide an alarm; list
+  which campaigns and days were not read beside the result. Platform
+  days in another time zone shift rows; state the account's.

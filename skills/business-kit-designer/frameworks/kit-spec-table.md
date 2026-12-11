@@ -1,0 +1,76 @@
+# Framework: kit spec by item
+
+Verified: 2026-12-11
+
+## When to use it
+
+For the first call to the printer and for the first draft of the file.
+Every number is a starting point [judgment]: the printer's or platform's
+own sheet always wins. Never print a number from this page that the
+printer's sheet contradicts.
+
+## Print items
+
+- Business card: 90 x 50 or 85 x 55 mm; stock 300 to 400 gsm; matt or
+  soft-touch lamination, spot UV, foil, edge paint; type minimum 7 pt
+  contact, 6 pt legal line.
+- Letterhead: A4 210 x 297 mm; stock 100 to 120 gsm uncoated; usually no
+  finish; check laser-printer fit and the unprinted edge.
+- Envelope: DL 110 x 220 mm, C5 162 x 229 mm, C4 229 x 324 mm; stock 100
+  to 120 gsm; window optional; inside tint for privacy if wanted;
+  dieline from the maker.
+- Compliment slip: 210 x 99 mm or DL sized; stock 100 to 120 gsm; no
+  finish.
+- Brochure: A4 or A5; 4, 8 or 12 pages; cover 250 to 300 gsm, inner 130
+  to 170 gsm; lamination, spot UV, saddle stitch or perfect bind.
+- Folder: A4 with pocket; stock 300 to 350 gsm; die-cut, lamination,
+  foil; dieline from the maker.
+- Roll-up: 850 x 2,000 mm; banner film; stand included; bottom 200 mm
+  free of text.
+- Vehicle wrap: the maker's template; cast vinyl; laminate; installer's
+  warranty.
+
+## Common rules
+
+- Bleed 3 mm and safe margin 5 mm are what one UAE printer states; use
+  the printer's own number.
+- Resolution: 300 dpi at final size for near view; large format follows
+  viewing-distance bands.
+- Proof before the run for every colour-critical item: digital proof at
+  minimum, press proof for a large run.
+- Quantity, lead time and price come from the printer's quote.
+- Matching: print the card, letterhead and envelope from one colour
+  recipe, with the same printer where possible.
+- Finishing on Arabic: foil or emboss on thin strokes loses dots and
+  joins; never foil Arabic text under 8 pt.
+
+## Digital items
+
+- Email signature: HTML table layout, 600 px maximum width, inline CSS,
+  under about 10 KB; Gmail's own limit is 10,000 characters [S1].
+- QR: error correction M or higher; M is 15 per cent, Q is 25 per cent
+  [S4]; 20 mm minimum on a card; quiet zone four modules [judgment].
+- Web PDF of the profile: under 10 MB for email [judgment]; check the
+  client's mail limit.
+- Deck: 10 to 20 slides from one master.
+
+## Proofs every item passes [judgment]
+
+- Contact details match the data sheet, character for character.
+- Both languages exist where the item shows text, set natively.
+- Colour on screen, in the PDF and in the printer's proof agree within the
+  tolerance the printer states; CMYK values from the kit are a starting
+  point, never exact.
+- Minimum sizes from the identity guide hold on the smallest item.
+- The editable source opens in the target app and keeps its styles.
+
+## Worked mini-example
+
+A 90 x 50 card ordered from a printer whose sheet says 85 x 55 and 2 mm
+bleed. The sheet wins: rebuild at 85 x 55 plus 2 mm bleed, move the QR
+to hold 20 mm, and re-run the type minimum on the shorter side.
+
+## When the standard move is wrong
+
+An unusual size (square card, folded card) changes the type minimums and
+the die. Ask for the printer's template before touching the layout.

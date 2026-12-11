@@ -78,6 +78,12 @@ question on the one costly step, and recordings reviewed monthly
   findings carry over.
 - If a theme only appears in one source, mark it a lead, not a
   finding.
+- AI-made "synthetic users" or simulated panels: use only to draft
+  hypotheses and interview questions, never as evidence. They tend to
+  give shallow or over-friendly answers and cannot replace talking to
+  real people [S116]. Label any such output "unvalidated". A finding
+  needs real sessions, real analytics or real tickets. Never show
+  simulated quotes to a client as customer voice.
 
 ## Failure modes
 

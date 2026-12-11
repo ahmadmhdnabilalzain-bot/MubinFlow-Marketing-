@@ -70,9 +70,9 @@ if each is billed as a whole minute: 3 x 0.12 = USD 0.36 [S11]
 whole minutes assumed: USD 0.30 [S11][judgment].
 
 AED figures use the dirham's fixed rate of 3.6725 per US dollar
-[unverified]: the voice job is about AED 0.57, the ambience AED 1.32 and
-the music AED 1.10. State both currencies to a client and say that the
-platform bills in dollars.
+(Central Bank of the UAE, updated 10 Dec 2026): the voice job is about
+AED 0.57, the ambience AED 1.32 and the music AED 1.10. State both
+currencies to a client and say that the platform bills in dollars.
 
 ## Cost traps
 

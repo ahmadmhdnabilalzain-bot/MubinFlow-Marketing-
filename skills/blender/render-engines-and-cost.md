@@ -44,9 +44,10 @@ and pricing a render on a rented graphics-card machine.
   ten or more. [judgment]
 - **Light paths**: fewer bounces for exteriors and graphics; clamp
   indirect light to kill fireflies rather than raising samples.
-- **Resolution**: render at final size; render 4K only if the
-  destination needs it; cost scales with pixels, so 4K costs about
-  four times 1080p. [judgment]
+- **Resolution**: render at the delivery size (1080 x 1920 for Reels
+  and Stories); render 4K only when the client's brief asks for it in
+  writing; cost scales with pixels, so 4K costs about four times
+  1080p. [judgment]
 
 ## EEVEE settings that matter
 
@@ -64,8 +65,8 @@ second, no commitment) [S23][S24]:
 - A100 PCIe, 80 GB: USD 2.09
 
 Formula: cost = frames x seconds per frame / 3,600 x price per hour.
-Convert to AED at 3.6725 per US dollar (the dirham's fixed rate)
-[unverified]; round up.
+Convert to AED at 3.6725 per US dollar (Central Bank of the UAE,
+updated 10 Dec 2026, centralbank.ae exchange rates page); round up.
 
 Worked example (a 30-second, 25 fps packshot film, 750 frames, on an
 L40S at USD 1.09 an hour):

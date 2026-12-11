@@ -51,6 +51,9 @@ const CampaignRow = z.strictObject({
 
 const Campaigns = marketingSection({
   campaigns: marketingTable(CampaignRow, { min: 1 }),
+  /** The products the campaigns promote: each is held while out of
+   * stock. */
+  promotedProducts: z.array(text(1, 160)).min(1).optional(),
   budgetCheck: z.strictObject({
     dailyTotal: Money,
     monthlyTotal: Money,

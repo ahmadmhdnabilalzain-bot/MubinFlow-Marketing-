@@ -29,6 +29,16 @@ on the platform's own page. Sources are tagged `[S#]` and listed in
 5. A figure tagged `[unverified]` is not confirmed on a page. Confirm
    it in the platform's own tool before use.
 
+## Reading a platform for an assessment
+
+Instagram and Facebook disallow automated reading in their robots
+files [judgment: dated at each refresh], so before a sale their pages
+are not read. The sources that may unlock an assessment of them are
+the client's own connection, an official API with the agency's keys,
+a client export and a screenshot the client sends. Until one is there
+the area is "not assessed" and the sheets here are the only claim made
+about the platform. Re-read the robots files at each refresh.
+
 ## Character limits versus pixels
 
 Limits are of two kinds. A character limit counts glyphs and is the

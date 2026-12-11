@@ -46,7 +46,7 @@ meanings: [generation-plan](../templates/generation-plan.md).
    anchor already carries it [judgment]. A third attempt is never planned
    (the operator decides it; the host refuses it).
 7. Write `risks`: for each asset with `attempts` 2, or a risk point, what
-   may fail the first time and the fall-back (a cheaper test, another
+   may fail the first time and the fall-back (another
    model, a composite, a changed shot), with the fall-back's own
    estimate: the signed risk is what lets you use it without a new plan
    version. Done when each fall-back is a concrete action with the asset
@@ -55,6 +55,9 @@ meanings: [generation-plan](../templates/generation-plan.md).
    under the money reserved. Never ask a model for words on screen: no
    `promptData` carries lettering, a logo or Arabic text; where words
    appear in the piece the renderer lays them on and the plan says where.
+   Write each asset's `confirmed` setting and its `size` or `seconds`
+   ([confirm before paid](confirm-before-paid.md)); the host refuses a
+   paid call without them. Done when every asset has both.
 9. Run the [plan review check](../checklists/plan-review.md). Done when it
    passes on evidence.
 10. Send to the `quality-reviewer` and then the `creative-director`. Answer
@@ -89,7 +92,7 @@ Reviewer's review.
 - A film listed without its still in `after`.
 - `attempts: 2` on everything: the first attempt is then not planned to be
   right.
-- A total that omits the drafts.
+- A total that omits a planned second attempt.
 - Promise-language in `why`: "will look perfect"; state the evidence and the
   risk.
 

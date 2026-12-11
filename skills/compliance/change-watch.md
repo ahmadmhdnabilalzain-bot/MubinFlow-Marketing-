@@ -1,6 +1,6 @@
 # Change watch: dated rule changes and how the pack stays current
 
-Verified: 2026-12-10. Next full review: 2027-03-10.
+Verified: 2026-12-11. Next full review: 2027-03-10.
 
 Read when a client asks "is this still the rule?", before a launch
 that leans on a dated rule, and when you are told a rule has moved.
@@ -24,10 +24,16 @@ UAE, federal and emirate
 - National Policy for Digital Accessibility (TDRA, March 2024): WCAG 2.1
   AA for public service sites [S154]. Files: digital-accessibility.
   Next: 2027-03-10.
-- NMA Advertiser Permit page: one year for citizens and residents,
-  three months for visitors; exemptions; holder duties incl. a real
-  advertiser, no fake or pseudonymous account. Issuer: National Media
-  Authority [S4]. Re-read 2026-12-10. Files:
+- NMA Advertiser Permit pages and guide: one year for citizens and
+  residents, three months (to a maximum of six) for visitors; free for
+  the first three years, then AED 1,000; 3 working days; number shown
+  on the account; Article 33(6) and 33(7) disclosure. Official dates:
+  31 Oct 2024 (Executive Regulation), 29 May 2025 (penalties). No
+  permit enforcement date and no fixed label wording found on an
+  official page; the 1 Feb 2026 press date is unverified (the NMA permit
+  page, re-read 2026-12-11, gives no start date). Issuer:
+  National Media Authority [S171][S172][S177][S176]. Re-read
+  2026-12-11. Files:
   advertiser-and-creator-permits, permit-chain-check. Next: 2027-01-10.
 - Dubai Decree 6/2020, site-permit regime. Issuer: Ruler of Dubai
   [S136]. Files: outdoor-and-site-permits. Next: 2027-03-10.

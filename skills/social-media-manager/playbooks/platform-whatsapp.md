@@ -48,7 +48,9 @@ Daleel). Keep the two products apart.
 - Since 1 October 2026 each business phone number gets 1,000 free
   service (free-form, inside the 24-hour window) messages a month,
   billed at the country rate from the 1,001st; the allowance does not
-  roll over. [S149]
+  roll over. [S149] Unresolved (pricing page read 11 Dec 2026): the
+  site says service messages are not charged, yet the card lists AED
+  0.0576; check before relying on either.
 - Utility messages sent inside an open service window were free from
   1 July 2025; Meta has resumed charging for them. Messages in a free
   entry window are not charged. [S149]
@@ -77,3 +79,15 @@ legal rules on marketing messages sit in the compliance pack.
 ## Effort
 
 One hour a week.
+
+## Arabic and dialect: what the platform says (checked 2026-12-11)
+
+- WhatsApp Business templates are written per language. Arabic is
+  `ar`; regional codes such as `ar_AE` exist and are separate
+  templates (Infobip and Telesign provider docs, 2026-12-11; Meta's
+  own list not read; check it before submitting).
+- Meta advice on dialect in templates: not found.
+
+No platform gives dialect advice; the dialect choice is ours
+(`copywriter` dialect files). Search summaries only; re-read the
+official page before quoting. Arabic lines stay `[4cx pending]`.

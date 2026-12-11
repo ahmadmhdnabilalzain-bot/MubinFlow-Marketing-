@@ -102,7 +102,8 @@ export function marketingReadAnswer(env: MarketingToolEnv, d: Doc,
   if (i.part === undefined) {
     reads.outline.add(id);
     const base = { asData: true, notice: NOTICE, facts: facts(d),
-      outline: outline(d), partsAvailable: MARKETING_READ_PARTS };
+      outline: outline(d), partsAvailable: MARKETING_READ_PARTS
+        .filter((p) => !["effort", "capacity", "hot-list"].includes(p)) };
     const whole = { ...base, envelope: d.envelope, body: d.body };
     if (len(whole) + 40 <= bound) {
       reads.done.add(`${id}|all`);

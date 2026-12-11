@@ -88,7 +88,7 @@
   WhatsApp.
 - Form text: labels "Name", "Mobile number" (helper: "We call to confirm
   the time, nothing else."), "Preferred day"; error "Mobile number needs
-  9 digits after 05, for example 0501234567"; confirmation "Thank you.
+  8 digits after 05, for example 0501234567"; confirmation "Thank you.
   We will WhatsApp you within 15 minutes, 8am to 8pm."
 - Title and description: title tag "Laser Hair Removal in Jumeirah, Dubai
   | Sahaab Skin Clinic"; meta description "Laser hair removal in
@@ -100,6 +100,7 @@
 - Asset id: `sah_c0305_doc_ar_v1`, the Arabic of the same concept.
 - Placement: landing page, own URL for Arabic, right to left.
 - Language: ar.
+- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
 - Headline: H1 "إزالة الشعر بالليزر في جميرا بخطة يضعها طبيب", "Laser hair
   removal in Jumeirah with a plan set by a doctor".
 - Body:
@@ -161,6 +162,7 @@
 - Asset id: `sah_trans_consult-reminder_ar`
 - Placement: WhatsApp Business template, utility category, as English.
 - Language: ar.
+- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
 - Headline: "أهلاً {{1}}، تم حجز استشارتك في عيادة سحاب."
 - Body:
   > أهلاً {{1}}، تم حجز استشارتك في عيادة سحاب يوم {{2}} الساعة
@@ -176,6 +178,8 @@
 ## Attention case
 
 The case is in the `creative-brief`; each row adds the hook as written.
+
+Every Arabic hook below is `[AU pending]` (4cx).
 
 - `sah_c0305_doc_en_v1`, `sah_c0305_doc_ar_v1`
   - Case of: `creative-brief` v1.

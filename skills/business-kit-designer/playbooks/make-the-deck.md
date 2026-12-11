@@ -1,0 +1,71 @@
+# Playbook: make the presentation and pitch deck
+
+## Trigger
+
+The kit list has a deck: the profile cut to slides, a pitch, a tender
+presentation. Cut it from the same source as the profile, never rebuilt.
+
+## Inputs
+
+Signed data sheet, the profile's approved copy and pictures, identity
+files, the language decision, where the deck will be shown.
+
+## Steps
+
+1. Choose the length: 10 to 20 slides from one master [judgment]. Done
+   when the slide list is agreed and each slide has one message.
+2. Build the master with named layouts: section, text, two columns,
+   image, quote, figures, team, contact. Real placeholders, not text
+   boxes. Done when a new slide from each layout needs no manual fix.
+3. Language: two decks, or one deck with a language per slide pair;
+   decide with the client. An Arabic master is built right to left, with
+   placeholders right-aligned, not a flipped copy
+   ([bilingual options](../frameworks/bilingual-options.md)). Done
+   when each language has its own master.
+4. Fonts: use the registered fonts and embed them or give the client the
+   files and licences. A missing font silently changes the layout. Done
+   when the deck opens on a machine without the fonts and holds.
+5. Figures: each carries a year and a source the client can show; charts
+   follow the data and are never mirrored. Done when no number lacks a
+   source line.
+6. Speaker notes only if the client asks; if included, the client's
+   words. Done when notes match the slide.
+7. Write the PPTX with the writer package; set direction per paragraph
+   for Arabic. Test in PowerPoint and Google Slides. Done when the Arabic
+   slide, checked in each app, keeps order, joins and alignment.
+8. Export a PDF for sending, under the client's mail limit. Done when the
+   PDF matches the PPTX slide by slide.
+9. Google Slides copy only by import of the PPTX into the client's own
+   Drive, with access they grant through the secure form; never ask for
+   a password. Converted decks lose some effects, fonts and
+   right-to-left details; open the copy and check the Arabic slide. Done
+   when the check is on file.
+
+## Decision points
+
+- Client wants animation: keep it to simple builds; complex motion is a
+  motion job, not a kit item.
+- Template reuse: a client may ask to add slides; the layouts must allow
+  it without breaking; test by adding five slides.
+- Embedded video: link, do not embed, unless the client holds the file
+  rights and size allows.
+
+## Quality gate
+
+Master has named layouts; fonts hold; Arabic slides read right to left;
+every figure sourced; PDF equals PPTX.
+
+## Output
+
+PPTX, PDF, the font files with licences, in `design-deliverable`.
+
+## Failure modes
+
+- A deck built as a stack of pictures; no one can edit it.
+- Text overflow after the client types longer Arabic; set autofit rules
+  and test with the longest line.
+
+## Effort
+
+One to two days for 15 slides in one language; the second language adds
+about half.

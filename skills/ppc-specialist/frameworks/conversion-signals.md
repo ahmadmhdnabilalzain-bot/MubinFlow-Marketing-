@@ -30,6 +30,26 @@ deepest event that still happens often enough for the volumes in
 - Event match quality scores 0 to 10 per server event, using the last
   48 hours; email and click ID weigh most; hash contact data
   [S11]. Aim for 6 or more on lead and purchase events [judgment].
+- Levers for match quality, by Meta's priority: email and click ID high;
+  phone, external ID, browser ID, country and birth date medium; names,
+  city and postcode low. The score needs website events sent through the
+  Conversions API with the action source set to Website [S161]. Send
+  every lever you hold with consent, hashed as Meta's developer pages
+  say; never send data the client's consent does not cover
+  ([UAE angle](../uae.md)).
+- Aggregated Event Measurement is the protocol for web and app events
+  from iOS 14 and later devices, and server events can also be processed
+  under its limits [S145]. For website events Meta's help page (read 11
+  Dec 2026) says you no longer rank eight conversion events per domain;
+  the Events Manager tab was removed, and value sets and domain
+  verification are not needed for event setup. The page gives no date
+  for these changes and names no limit for Conversions API events. Do
+  not tell a client to rank eight events (`docs/research/local-reads.md`
+  section 4a). Practice: make the deepest event that still meets the
+  learning volume the top priority, and keep Lead or Purchase, not
+  page views, at the top.
+- Redundancy: run pixel and server together so one covers the other, with
+  a shared event ID so the pair counts once (above).
 - Monitor Event coverage (aim for 75% of events also covered by the
   server), Event deduplication and Data freshness [S13].
 

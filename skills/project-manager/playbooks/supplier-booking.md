@@ -43,8 +43,11 @@ provider [S24].
 5. **Check before recommending.** Trade licence valid and covering the
    activity; for a freelancer, the right permit to work in the UAE;
    for creators, the advertiser permit and licence checks in the
-   [UAE](../uae.md) and compliance pack file `advertiser-and-creator-permits`;
-   references or portfolio; conflicts with other clients; data and tool
+   [UAE](../uae.md) and compliance pack file `advertiser-and-creator-permits`.
+   Ask the creator for the permit number and the account that will
+   publish before any paid post; write both on the booking sheet. No
+   number, no post date: the brief can go ahead, the posting waits.
+   References or portfolio; conflicts with other clients; data and tool
    practice. A supplier without a valid licence goes no further; tell
    the Operations Manager.
 6. **Recommend, do not order.** One note: recommended supplier, why,

@@ -36,6 +36,8 @@ import { storePeople } from "./people";
 import { masterKey, pgSecrets, routedSecrets } from "./secrets";
 import { buildVendors, type Vendors } from "./vendors";
 import { registry } from "./registry";
+import { siteOf, type SiteWiring } from "./site";
+import { termsCell, type TermsCell } from "./terms";
 import { buildEngines, type Finishing, type FinishingDeps }
   from "./finishing";
 import { buildQueue, kindTable, type HostQueue } from "./queue";
@@ -69,6 +71,10 @@ export type ProdHost = Omit<PgHost, "close"> & {
   config: HostConfig; db: SqlRunner; pg: PgHost; ports: MarketingPorts;
   vault: Vault; built: Built; finishing: Finishing;
   operator: OperatorService;
+  /** The service terms in force (set by the operator). */
+  terms: TermsCell;
+  /** What site set-up is given: the deploy options, the purposes. */
+  site: SiteWiring;
   /** The host's one clock. */
   time: HostClock;
   /** The sign-up service gives the applier of payment call-backs. */
@@ -88,7 +94,8 @@ export type ProdHost = Omit<PgHost, "close"> & {
 
 const purposeOf = (c: HostConfig) => {
   const pay = new Set([c.vendors.stripe.keySecret,
-    c.vendors.stripe.webhookSecret]);
+    c.vendors.stripe.webhookSecret, c.vendors.telr.storeSecret,
+    c.vendors.telr.authSecret, c.vendors.telr.webhookSecret]);
   return (n: string) => pay.has(n) ? PAY : TOKEN;
 };
 
@@ -264,6 +271,16 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   };
   await operator.seed({ userId: "u-host", name: "Host", role: "operator" });
   await operator.seedTables();
+  const terms = termsCell(ports, pgKeyValue(db, "service-terms",
+    d.time.iso), d.time.iso);
+  await terms.load();
+  const held = terms.get();
+  if (held) parts.on("service-terms", `version ${held.version}`);
+  else parts.notConnected("service-terms", "the operator has not set "
+    + "the service terms: a service order cannot be paid until they are");
+  const site = await siteOf({ config, parts, vault, ports,
+    adapter: pg.capabilities.adapter, http: d.http?.site,
+    sftp: d.http?.sftp });
   ports.people = storePeople(ports.store);
   const queue = buildQueue({ config, db, ports, cap: pg.capabilities,
     tools: toolParts(config, d, db, ports, pg, vendors),
@@ -277,7 +294,7 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   parts.on("files", config.objects.kind === "s3" ? "object store"
     : "database");
   parts.on("health", "the queue's tables and the cost records");
-  return { finishing, operator, alerts, queue,
+  return { finishing, operator, alerts, queue, terms, site,
     useCallback: (fn: NonNullable<typeof cb.fn>) => { cb.fn = fn; },
     brandKit: { build: buildKit, write: writeKit } };
 }

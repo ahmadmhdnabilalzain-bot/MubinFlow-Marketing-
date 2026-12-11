@@ -58,3 +58,20 @@ Pre-publish checklist; event dates checked against the client.
 ## Effort
 
 Two to three hours a week.
+
+## Arabic and dialect: what the platform says (checked 2026-12-11)
+
+- Meta's Business Help page "Advertising in multiple languages"
+  (en-gb.facebook.com/business/help/1852644738394400) says one ad can
+  show in several languages and lists English to Arabic automatic
+  translation. It names no dialect. Page not read in full: the
+  scrape tool had no credits; read as a search summary.
+- Dialect targeting or dialect advice from Meta: not found. Looked
+  at the Business Help Centre via search, 2026-12-11.
+- Language targeting uses the language set on the person's account,
+  not their location (third-party guide; Meta's page not reached).
+- Reels multi-language limit: third-party claim, not confirmed.
+
+No platform gives dialect advice; the dialect choice is ours
+(`copywriter` dialect files). Search summaries only; re-read the
+official page before quoting. Arabic lines stay `[4cx pending]`.

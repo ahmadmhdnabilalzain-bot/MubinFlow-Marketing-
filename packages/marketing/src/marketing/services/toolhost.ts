@@ -1,6 +1,7 @@
 // The host side of the tools. It knows the calling agent, the
 // client and the task from the run, never from the input; it parses
 // the input at the door, asks the engine and writes through the Store.
+import { marketingMemoryShotLedger } from "./first-shot-types";
 import {
   MARKETING_TOOLS, MarketingAgentId, MarketingTask,
   marketingLooksLikeCardNumber, type MarketingToolName,
@@ -9,35 +10,52 @@ import { z } from "zod";
 import type { MarketingToolHost } from "../ports";
 import { marketingRefuse } from "../ports";
 import type { MarketingFlagger } from "./flagger";
-import {
-  marketingToolDecide, marketingToolRead, marketingToolReview,
-  marketingToolSubmit,
-} from "./toolhost-docs";
+import { marketingToolDecide, marketingToolReview } from "./toolhost-docs";
+import { marketingToolRead } from "./toolhost-docs-read";
+import { marketingToolSubmit } from "./toolhost-docs-submit";
 import {
   marketingToolEscalate, marketingToolPlatform, marketingToolTask,
 } from "./toolhost-misc";
+import {
+  marketingToolConsult, marketingToolConsultAnswer,
+} from "./toolhost-consult";
 import { marketingMemoryMakeAttempts } from "./make-attempts";
 import { MARKETING_MAKE_ROUTES } from "./make-routes";
 import { marketingToolAlarm, marketingToolNote } from "./toolhost-figures";
 import { marketingBound, marketingPageOf } from "./toolhost-pages";
+import {
+  marketingToolLessonDecide, marketingToolLessonList,
+  marketingToolLessonPropose,
+} from "./toolhost-lesson";
+import { marketingMemoryLessonStore } from "./lesson-store";
 import { marketingToolIntake } from "./toolhost-intake";
 import { marketingMemoryFinishJobs } from "./finish-types";
 import { marketingToolFinish } from "./toolhost-finish";
 import { marketingToolMake } from "./toolhost-make";
 import { marketingToolPublic } from "./toolhost-public";
 import { marketingToolSpeed } from "./toolhost-speed";
+import { marketingToolAdMath } from "./toolhost-admath";
 import { marketingToolTargets } from "./toolhost-targets-project";
 import { marketingToolRelease } from "./toolhost-release";
 import { marketingToolRender } from "./toolhost-render";
 import { marketingToolSite } from "./toolhost-site";
 import { marketingToolSurvey } from "./toolhost-survey";
+import {
+  marketingToolWebCapture, marketingToolWebRead,
+} from "./toolhost-web";
 import { marketingToolAd } from "./toolhost-ad";
 import { marketingToolBrandKit } from "./toolhost-brand-kit";
 import { marketingToolHour } from "./toolhost-hour";
+import { marketingToolSocialReport } from "./toolhost-report-social";
+import { marketingToolSpendWatch } from "./toolhost-report-spend";
 import { marketingToolMessage } from "./toolhost-message";
 import {
   marketingToolModerate, marketingToolReply,
 } from "./toolhost-community";
+import {
+  marketingToolMeetingCall, marketingToolMeetingClose,
+  marketingToolMeetingContribute, marketingToolMeetingRead,
+} from "./toolhost-meeting";
 import {
   marketingNewReads, marketingToolNo, type MarketingToolAnswer,
   type MarketingToolEnv,
@@ -57,6 +75,8 @@ const TOOLS: Record<MarketingToolName,
   artifact_read: marketingToolRead, artifact_submit: marketingToolSubmit,
   review_record: marketingToolReview, signoff_decide: marketingToolDecide,
   release_request: marketingToolRelease, task_update: marketingToolTask,
+  consult: marketingToolConsult,
+  consult_answer: marketingToolConsultAnswer,
   escalate: marketingToolEscalate, platform_read: marketingToolPlatform,
   intake_read: marketingToolIntake, media_render: marketingToolRender,
   media_make: marketingToolMake, film_finish: marketingToolFinish,
@@ -66,9 +86,21 @@ const TOOLS: Record<MarketingToolName,
   site_speed: marketingToolSpeed,
   site_look: marketingToolSite,
   site_survey: marketingToolSurvey,
+  web_read: marketingToolWebRead,
+  web_capture: marketingToolWebCapture,
   brand_kit: marketingToolBrandKit, message_send: marketingToolMessage,
   ad_build: marketingToolAd, reply_send: marketingToolReply,
   comment_moderate: marketingToolModerate, hour_to_post: marketingToolHour,
+  ad_math: marketingToolAdMath,
+  social_report: marketingToolSocialReport,
+  spend_watch: marketingToolSpendWatch,
+  lesson_propose: marketingToolLessonPropose,
+  lesson_decide: marketingToolLessonDecide,
+  lesson_list: marketingToolLessonList,
+  meeting_call: marketingToolMeetingCall,
+  meeting_contribute: marketingToolMeetingContribute,
+  meeting_read: marketingToolMeetingRead,
+  meeting_close: marketingToolMeetingClose,
 };
 
 /** True when any string anywhere in the value could be a card number. */
@@ -189,7 +221,9 @@ export function marketingToolHost(ports: MarketingToolPorts,
     attempts: options.make?.attempts ?? marketingMemoryMakeAttempts(),
     routes: options.make?.routes ?? MARKETING_MAKE_ROUTES },
   finish: { ...options.finish, jobs: options.finish?.jobs
-    ?? marketingMemoryFinishJobs() } };
+    ?? marketingMemoryFinishJobs() },
+  lessons: options.lessons ?? marketingMemoryLessonStore(),
+  shotLedger: options.shotLedger ?? marketingMemoryShotLedger() };
   return {
     /** The tools of one run. A run that is not whole is refused. */
     forRun(run: MarketingToolRun): MarketingToolHost {

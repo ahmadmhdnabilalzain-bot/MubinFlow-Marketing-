@@ -243,7 +243,8 @@ two-line Arabic block aligns to the wrong edge [S65].
   Motion Canvas: `"resolutionScale": 2` in `src/project.meta` gave
   2160 x 3840 frames, but the render ran past 2.5 minutes (55 s at 1x)
   and I did not wait for it to finish: not completed [S65]. Revideo: set
-  the project size to 2160 x 3840 and scale the scene; not run.
+  the project size to 2160 x 3840 and scale the scene; not run. Such
+  frames are a render step: downscale to 1080 x 1920 to deliver.
 - **Colour management.** Both wrote `yuv420p` with no colour tags
   (Revideo's default exporter wrote full-range `yuvj420p`). Re-encode
   with the BT.709 conversion and tags of the FFmpeg file.

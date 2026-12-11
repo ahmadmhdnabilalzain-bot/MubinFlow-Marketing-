@@ -740,3 +740,282 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: definition of UX writing; content design often skipped
+
+## S102
+- title: Testimonials and endorsements
+- publisher: ASA and CAP (UK)
+- url: https://www.asa.org.uk/advice-online/testimonials-and-endorsements.html
+- published: 2026-09-21
+- retrieved: 2026-12-10
+- tier: P
+- supports: UK yardstick: proof a testimonial is genuine, contact details,
+  permission, no posing as a consumer, disclose commercial interests
+
+## S103
+- title: Availability
+- publisher: ASA and CAP (UK)
+- url: https://www.asa.org.uk/advice-online/availability.html
+- published: 2026-10-14
+- retrieved: 2026-12-10
+- tier: P
+- supports: UK yardstick: estimate demand, false limited-time and low-stock
+  claims ruled misleading
+
+## S104
+- title: The final countdown
+- publisher: CAP News (UK)
+- url: https://www.asa.org.uk/news/the-final-countdown.html
+- published: 2019-04-16
+- retrieved: 2026-12-10
+- tier: P
+- supports: countdown clocks must not restart; price must revert when a timed
+  offer ends
+
+## S105
+- title: Health and wellness (Meta ad standards)
+- publisher: Meta Transparency Centre
+- url: https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 18+ targeting for cosmetic, weight-loss and supplement ads;
+  clickbait with timeframe promises; before-and-after of general cosmetic
+  procedures listed as allowed
+
+## S106
+- title: Recognising ads: Native advertising
+- publisher: ASA and CAP (UK)
+- url: https://www.asa.org.uk/advice-online/recognising-ads-native-advertising.html
+- published: 2026-10-23
+- retrieved: 2026-12-10
+- tier: P
+- supports: UK yardstick: ads that resemble editorial or reviews must stay
+  recognisable as ads
+
+## S107
+- title: ASA Ruling on Glow Up LLC t/a Maxxing
+- publisher: ASA (UK)
+- url: https://www.asa.org.uk/rulings/glow-up-llc.html
+- published: 2026-09-02
+- retrieved: 2026-12-10
+- tier: P
+- supports: UK ruling: before-and-after ads with no proof the images were
+  genuine or typical were misleading
+
+## S108
+- title: Understanding SC 1.2.2: Captions (Prerecorded)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: captions for prerecorded audio in video, Level A
+
+## S109
+- title: ICC Advertising and Marketing Communications Code
+- publisher: International Chamber of Commerce
+- url: https://iccwbo.org/news-publications/policies-reports/icc-advertising-and-marketing-communications-code/
+- published: 2024
+- retrieved: 2026-12-10
+- tier: P
+- supports: 2024 code covers influencer marketing, AI, environmental claims
+  and marketing to children
+
+## S110
+- title: About the Meta Ad Library
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2405092116183307
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: active ads of any Page shown; paid-partnership branded content
+  included; no results or spend for commercial ads; Report and API for
+  political and EU ads
+## S111
+- title: TikTok Creative Codes
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/business/en-GB/blog/creative-codes
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: hook, body, close; recall within six seconds is the platform's own
+  unmethodical claim; product on screen; creator and greeting findings
+## S112
+- title: Instagram video ads: best practices
+- publisher: Meta Business Help Centre
+- url: https://help.instagram.com/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: brand and message in first 3 seconds, feed video under 15 seconds,
+  design for sound off
+## S113
+- title: Capturing Attention in Feed: The Role of Creative
+- publisher: Facebook IQ (Meta)
+- url: https://www.facebook.com/business/news/insights/capturing-attention-feed-video-creative
+- published: 2016-04-20
+- retrieved: 2026-12-11
+- tier: P
+- supports: 965 ads, 19 questions, 82 per cent of recall variance explained;
+  product shown, brevity; Meta's own 2016 feed study
+## S114
+- title: Audience retention report
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/9314415
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: Intro is the share still watching at 30 seconds; spikes and dips;
+  needs 60 seconds and 100 views
+## S115
+- title: ABCD framework for effective creative
+- publisher: Think with Google
+- url: https://www.thinkwithgoogle.com/
+- published: 2022-04
+- retrieved: 2026-12-11
+- tier: P
+- supports: attract, brand, connect, direct; sound-on YouTube; brand early and
+  often; Kantar lift claim
+## S116
+- title: Video ad tips
+- publisher: LinkedIn Marketing Solutions
+- url: https://business.linkedin.com/marketing-solutions/video-ads
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: first 10 seconds; sound off; length bands; test one variable
+## S117
+- title: Snapchat ad best practices
+- publisher: Snap for Business
+- url: https://forbusiness.snapchat.com/blog
+- published: 2023-07-24
+- retrieved: 2026-12-11
+- tier: P
+- supports: first few seconds, vertical, captions, always a call to action;
+  about 5 to 6 seconds
+## S118
+- title: Branded Content Policies
+- publisher: Meta Help Centre
+- url: https://help.instagram.com/1695974997209192
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: paid partnership tool; no title cards in the first three seconds;
+  restricted categories
+## S119
+- title: About the Commercial Content Disclosure setting
+- publisher: TikTok for Business Help
+- url: https://ads.tiktok.com/help
+- published: 2026-04
+- retrieved: 2026-12-11
+- tier: P
+- supports: commercial signals: codes, QR, brand mentions, product
+  recommendations; label duty
+## S120
+- title: Add paid product placements, sponsorships and endorsements
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/154235
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: paid mark shows viewers a disclosure for 10 seconds at the start
+## S121
+- title: The Long and the Short (form) of it
+- publisher: System1
+- url: https://system1group.com/
+- published: 2025-06-23
+- retrieved: 2026-12-11
+- tier: S
+- supports: 887 short ads, 92,000 viewers: creator ads hold attention, brand
+  recognition lags; a logo is not a hook
+## S122
+- title: The Upworthy Research Archive
+- publisher: Matias, Munger, Le Quere, Ebersole, Scientific Data
+- url: https://doi.org/10.1038/s41597-021-00934-7
+- published: 2021
+- retrieved: 2026-12-11
+- tier: P
+- supports: 32,487 randomised headline and image tests; a news publisher, not
+  ads
+## S123
+- title: What drives click-through: text cues and past advice
+- publisher: Banerjee and Urminsky, Marketing Science
+- url: https://pubsonline.informs.org/journal/mksc
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: headline advice from past research does not always give the right
+  direction; abstract read only
+## S124
+- title: A Room with a Viewpoint: social norm messages and towel reuse
+- publisher: Goldstein, Cialdini and Griskevicius, Journal of Consumer Research
+- url: https://doi.org/10.1086/586910
+- published: 2008
+- retrieved: 2026-12-11
+- tier: P
+- supports: descriptive-norm message 44.1 per cent against 35.1 per cent,
+  N=433, one hotel
+## S125
+- title: Shining a Light on Dark Patterns
+- publisher: Luguri and Strahilevitz, Journal of Legal Analysis
+- url: https://doi.org/10.1093/jla/laab001
+- published: 2021
+- retrieved: 2026-12-11
+- tier: P
+- supports: mild dark patterns more than doubled enrolment, aggressive almost
+  quadrupled it; mild ones did not cause backlash
+## S126
+- title: Dark Patterns at Scale
+- publisher: Mathur et al., ACM CSCW
+- url: https://doi.org/10.1145/3359183
+- published: 2019
+- retrieved: 2026-12-11
+- tier: P
+- supports: about 11,000 shopping sites, 1,818 instances on 1,254 sites
+## S127
+- title: UAE Federal Law 15 of 2020 and Cabinet Decision 66 of 2023
+- publisher: law-firm summaries (official text not opened)
+- url: https://uaelegislation.gov.ae/
+- published: 2023-10-14
+- retrieved: 2026-12-11
+- tier: S
+- supports: untrue prize or discount advertising is misleading; executive
+  regulation in force 14 October 2023
+## S128
+- title: Branded Content on Instagram
+- publisher: Meta Help Centre
+- url: https://help.instagram.com/128845584325492
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: partner must approve the tag; creators paid off platform;
+  affiliate content takes the label
+
+## S129
+- title: Most viewed podcast episode on YouTube
+- publisher: Guinness World Records
+- url: https://www.guinnessworldrecords.com/
+- published: 2024-08-20
+- retrieved: 2026-12-11
+- tier: P
+- supports: Saudi show Fnjan, 110,789,073 views verified 20 August
+  2024; a long Arabic talk can travel; the producer's own audience
+  share claim was not verified
+## S130
+- title: RERA Circular 02-2025, compliance with Law 8 of 2007 on marketing
+- publisher: Dubai Land Department (RERA)
+- url: https://dubailand.gov.ae/media/ekpflxkw/compliance-with-law-no-8-of-2007-regarding-the-marketing-of-real-estate-projects.pdf
+- published: 2025-03-19
+- retrieved: 2026-12-11
+- tier: P
+- supports: no marketing before registration, escrow, permit; read by
+  the compliance pack 2026-12-06, not re-read here
+## S131
+- title: Ramadan 2026 marketing viewing trends
+- publisher: Think with Google
+- url: https://business.google.com/en-all/think/consumer-insights/ramadan-2026-marketing-viewing-trends-ctv/
+- published: 2026-02
+- retrieved: 2026-12-11
+- tier: X
+- supports: Ramadan digital activity peaks 8pm to 2am; read by the
+  market pack 2026-12-06, not re-read here

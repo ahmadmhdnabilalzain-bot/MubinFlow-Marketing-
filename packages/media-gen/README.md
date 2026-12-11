@@ -148,3 +148,51 @@ set, every Google address goes to `<relay>/<google-host>/<path>`, no key
 is opened and no key header is sent; the relay supplies the key. Unset,
 calls go to Google with the key in its header, as before. The address
 is configuration only and is never written into the repository.
+
+## Script to storyboard to shots
+
+`storyboard-*.ts` turn a script into a planned film: scenes, a shot
+list with camera size, angle, move and length, a character bible
+(six anchors), a continuity sheet, a batch plan (references, frames,
+films, in waves) and multi-shot clips within a model's limits. The
+result goes straight to `planFilm`. It does the same job as
+MemeCalculate/moyin-creator (script to scenes to shots to batch
+generation); it is written by us from its documented behaviour, and
+no code is copied. Speech stays on the shot for the voice track; a
+picture prompt never carries the words.
+## Prompts, speech timing and captions (BC-E)
+
+Plain code, no calls, no keys. Barrel: `src/prompt-index.ts`.
+
+- `buildPrompt(spec)` turns a model-free shot or picture spec into one
+  family's prompt, or refuses it with the reason. The route is the
+  method's: the shared grammar (`prompt-grammar-film.ts`,
+  `prompt-grammar-shot.ts`, `prompt-grammar-picture.ts`) decides what is
+  said and in what order; then the family's dialect
+  (`prompt-dialect-*.ts`, one per family, listed in `prompt-dialects.ts`)
+  gives only field names, heads, marks, reference syntax and known
+  faults. Film: Seedance 2.5 in all six modes, Kling, Veo, Wan, Happy
+  Wan, Cinema Studio and MiniMax (all but Seedance marked unverified: no
+  maker guide read). Pictures: GPT Image 2.6, Nano Banana, Seedream,
+  each refused the jobs the host routes elsewhere.
+- `reverse(breakdown)` (`prompt-reverse*.ts`) reads the fields the
+  sample files record back into a draft of the spec. It names what the
+  breakdown does not say (subject, cause, end state) and never guesses
+  a camera word it finds twice or not at all.
+- Camera, size, angle, speed and light words are a closed list with
+  plain-word synonyms (`prompt-vocab.ts`); an unknown word is refused.
+  One move a shot; orbits past 120 degrees, handheld on a close face,
+  words on screen and planning labels are refused or warned.
+- Length, ratio and reference counts per family are data
+  (`prompt-limits.ts`); the prompt-length figures are ours. Over the
+  soft length the least valuable clauses go first, and the result says
+  which (`prompt-assemble.ts`).
+- `lintPrompt(text)` checks a hand-written prompt the same way.
+- `speech-timing.ts`, `speech-fit.ts`: spoken-word counts (figures,
+  spelled letters, pauses), pace tiers, word budgets per scene, scene
+  length from the measured voice. `captions.ts`: cues from timed words,
+  SRT and WebVTT text, a reading-speed check, the word being said.
+
+Does the same job as Emily2040/seedance-2.0 (prompt grammar and
+compiler) and parts of digitalsamba/agent-video-toolkit (timing,
+captions); written by us; no code copied.

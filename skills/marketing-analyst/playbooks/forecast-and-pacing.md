@@ -31,6 +31,18 @@ the calendar of Ramadan, Eid and school terms.
 7. **Report the gap and options:** money needed to close it at current
    efficiency, and the diminishing-return caution.
 
+## Fast and slow demand drivers
+Sort every driver by how fast it moves and refresh it at that speed
+`[judgment]`:
+- **Fast** (days): heat and weather, competitor price and offers, day
+  type and month-end pay timing, ad auction cost, stock and delivery
+  wait, social buzz, exchange rates for travel-linked demand.
+- **Slow** (months): consumer confidence, income, how the product is
+  seen, review sentiment, tourist arrivals.
+Fast drivers go into the weekly pacing line; slow ones into the range
+and the quarterly re-forecast. Done when each driver in the forecast
+has a source, a speed and an owner.
+
 ## Formula and worked example
 Weekly outcome = planned spend (AED thousand) x efficiency (outcomes
 per AED thousand) x seasonal index. Range: efficiency at the 10th

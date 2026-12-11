@@ -204,8 +204,28 @@ owner in plain words, with what closes it.
 - Estimate USD 1.00 (USD 1.00 at the API floor rate); running total USD
   297.11.
 
+### PT20. fal Wan 3.0 proof clip (future, not run now)
+
+- Make: One 5 s 1080p clip on Wan 3.0 through fal, the same brief as
+  one Higgsfield Wan 3.0 Prime clip, to compare price and result.
+- Confirmed when: fal's price for the clip is logged against the dated
+  list price; the clip is read by a reviewer; region and "preview"
+  status noted.
+- Not run now: no paid generation (`LEDGER.md` 4cy). It waits for the
+  owner's go. Cost: not estimated here; the fal price is read first.
+
+### PT21. SeedVR2 against FLUX 3 upscale (future, not run now)
+
+- Make: One of our 720p generated clips upscaled to 1080p with SeedVR2
+  and with FLUX 3 at its faithful setting. No 4K without the client's
+  written ask (4dc).
+- Confirmed when: Before and after at 100 per cent, hands, faces and
+  type checked; one is named, or both fail.
+- Not run now: no paid generation (4cy). Cost: not estimated here.
+
 ## Total
 
+- PT20 and PT21 are future proofs, not in the totals below.
 - Tests PT01 to PT19 at the planning price (Seedance 2.5 at USD
   0.343 a second): USD 297.11.
 - The same at the API floor rate (USD 0.1177 a second): USD 119.57.

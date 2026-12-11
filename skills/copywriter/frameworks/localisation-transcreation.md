@@ -63,6 +63,20 @@ not: it is an idiom. The Arabic writer builds on the ritual instead:
 "فنجانك الأول يستحق حبوباً طازجة" (Your first cup deserves fresh
 beans). Label the first translated, the second original.
 
+## Tone-posture and category check
+
+Before the Arabic is written, read the English for posture: does the
+authority it claims read as confident in English but arrogant, cold or
+boastful in Arabic? A claim-first headline, a superlative or a
+command often needs a softer, more relational frame. Flag these
+categories for a second Arabic read: luxury, finance, automotive and
+government, where the gap is widest (CopyArabia, Campaign ME,
+2026-01-09: an agency that sells the service, so opinion, not proof).
+The five checks to put to each line: would a person say it aloud; does
+the tone match how authority is spoken locally; are we moving words or
+rebuilding persuasion; would it work if the English did not exist; is
+it fluent and relevant [judgment].
+
 ## Quality gate
 
 - Two blind reads (the gulf-reader and Gemini) take each Arabic item without the

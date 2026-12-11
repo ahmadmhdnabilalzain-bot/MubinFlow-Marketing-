@@ -3,8 +3,13 @@
 Verified: 2026-12-10
 
 Read this to use Alibaba's film models served by Higgsfield: Wan 3.0,
-Wan 3.0 Prime, Wan 2.7, Wan 2.6, Happy Horse 1.0 and HappyHorse 1.1
-[S12]. Every endpoint below was read on its own page today.
+Wan 3.0 Prime, Happy Wan, Wan 2.7, Wan 2.6, Happy Horse 1.0 and
+HappyHorse 1.1 [S12]. Every endpoint below was read on its own page,
+except Happy Wan, which is a connector entry (see its section).
+
+Lengths, one statement: Wan 3.0 and Prime 2 to 30 s (or smart length,
+billed as 10 s); Happy Wan and Prime 2 to 45 s. Wan 3.0 is not Happy
+Wan: do not read one's ceiling into the other.
 
 ## Wan 3.0 and Wan 3.0 Prime
 
@@ -27,6 +32,36 @@ Prime pages show the same fields as Wan 3.0 [S77][S78][S79][S40].
   wins when both are sent; only `prompt` is required [S40][S79].
 - Console rates start at USD 0.0375 a second for Wan 3.0 and 0.051
   for Prime [S97]; credit prices are in pricing-and-estimates.md.
+
+## Happy Wan and Happy Wan Prime
+
+Connector ids `happy_wan` and `happy_wan_prime`.
+
+Read 2026-12-11 by `models_get` on the connector and from the maker's
+Model Studio page; the API developer pages do not document either
+model, so the REST field names are not found. Never copy a connector
+field into an API body; quote on the door in use (mcp-and-console.md).
+- Is for: one long, multi-shot, performance-led film in one pass, the
+  owner's reference [S88][S89]: 30 to 45 s, six to nine shots, one cast,
+  sound native. Never for one short shot: a simpler model does it.
+- `mode` `generate` (default), `video_edit`, `video_extend`; `duration`
+  whole seconds 2 to 45, default 5 (an edit takes the source's length);
+  `resolution` 480p, 720p (default), 1080p; `generate_audio` default
+  true; ratios auto, 21:9, 16:9, 4:3, 1:1, 3:4, 9:16. Set the ratio in
+  the field: the prompt line alone did not set the frame [S88][S89].
+- Media: `start_image` (cannot join reference media), `end_image`
+  (alone is fine), `image_references` 50, `video_references` 10 (45 s
+  in all; an edit needs exactly one; an extension continues the
+  first), `audio_references` 10 (2 to 45 s each).
+- Price: "from USD 0.050 a second" is the 480p standard row. The maker's
+  page lists 0.10 at 720p and 0.20 at 1080p (Prime 0.14 and 0.28 out),
+  so a 45 s 1080p standard clip is USD 9.00, Prime 12.60. Quote before
+  use; four free 1080p generations on every plan (public page).
+- Prime is "the fast version with the same capabilities" per the
+  maker; the connector shows identical schemas. Prove on one shot.
+- Not found: REST body names, a price per size on Higgsfield, faults
+  beyond the viewed samples. House rules: 1080p for delivery, no 480p
+  draft (4db), no 4K (4dc).
 
 ## Wan 2.7
 
@@ -64,13 +99,14 @@ Prime pages show the same fields as Wan 3.0 [S77][S78][S79][S40].
 
 ## Choosing
 
+- Happy Wan for 30 to 45 s in one pass with one cast.
 - Wan 3.0 for clips up to 30 s, references with audio, and a low
   rate; keep `enable_thinking` off unless a document or link is the
   brief (it is forced on by them, with price effect not stated).
 - Seedance 2.5 when motion polish and sound matter more than rate.
 - Happy Horse as a second opinion on a hard motion prompt.
-Run two models on one prompt at 720p for 5 s as a draft pair before
-committing [judgment].
+Do not render a draft pair at a cheaper tier (4db): choose the model
+from the brief and render once at the delivery tier [judgment].
 
 ## Craft and failure modes
 

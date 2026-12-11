@@ -23,8 +23,8 @@ door can do. The three differ; do not assume a field exists in all.
 
 The connector uses its own ids and parameters, which do not match the
 API: `seedance_2_5` there has a `mode` (`t2v`, `omni_reference`,
-`video_edit`, `video_extension`), `resolution` up to `4k`, `draft`
-(a 480p draft finalised within seven days), `draft_job_id`,
+`video_edit`, `video_extension`), `resolution` up to `4k` (unproven:
+see seedance-2-5.md), `draft` (480p; not used here), `draft_job_id`,
 `extension_mode` (`backward`, `forward`), and default `bitrate_mode`
 `standard` [S23]. The API's Seedance 2.5 pages list 480p, 720p and
 1080p only, default bitrate `high`, and no draft [S14][S15]. When a
@@ -39,8 +39,9 @@ Other connector-only features seen in its list [S23][S24]:
 - Kling 4.0 and 4.0 Flash, Kling 3.0 Omni with `multi_prompt`.
 - Cinema Studio video 3.0 and 4.0 with lighting rigs.
 - FLUX 3 Video, MAGI-2, Grok Video 1.5 and Lite, MiniMax H3 and Max.
-- Video tools: upscale (Topaz, ByteDance), HDR conversion, deflicker,
-  reframe, background removal, dubbing, lipsync, voice change.
+- Video tools: upscale (ByteDance; Topaz is dropped, 4do), HDR
+  conversion, deflicker, reframe, background removal, dubbing, lipsync,
+  voice change.
 - Pictures: GPT Image 2.6 (the default; GIF and SVG output), Nano
   Banana 2.1 (new cartoon characters only), 3 (by name) and Pro,
   Seedream 5.5, Recraft V4.1, Soul 2.0, Soul Cinema, Marketing Studio
@@ -54,7 +55,7 @@ product's adapter.
 1. Before a paid generation in any door, quote and get a release.
 2. The connector's `balance` and `models_get` are free reads; use
    them to check a field before writing a brief.
-3. A "draft then finalise" flow exists only where the schema shows
-   `draft` (connector Seedance 2.5): for the API, draft by lowering
-   `resolution` and `duration` instead (choosing-a-model.md).
+3. The connector's `draft` flag (480p, Seedance 2.5) and Flash are
+   not used on client work (4db). Leave `resolution` at the delivery
+   tier (choosing-a-model.md).
 4. A person, not the agent, adds connectors and tops up credit.

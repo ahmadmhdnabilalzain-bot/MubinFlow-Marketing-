@@ -55,6 +55,10 @@ not become a note for later.
   See [consumer protection](consumer-protection.md) and
   [comparatives](comparative-and-endorsements.md).
 - Done when no claim lacks evidence, or the claim is cut.
+- Guarantee, refund, returns, delivery or warranty wording: compare it
+  with the client's own terms
+  ([promises and own terms](promises-and-own-terms.md)).
+  Done when the terms are on record and the wording stays within them.
 - Prices: stated in AED, total payable, valid dates shown, the
   reference price genuinely charged before. Done when checked
   against the client's price list.

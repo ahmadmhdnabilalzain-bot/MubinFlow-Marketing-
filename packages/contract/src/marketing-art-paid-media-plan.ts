@@ -97,6 +97,8 @@ const Audiences = marketingSection({
 
 const Creative = marketingSection({
   offer: text(1, 400),
+  /** The products the ads promote: each is held while out of stock. */
+  promotedProducts: z.array(text(1, 160)).min(1).optional(),
   callToAction: text(1, 200),
   adLanguages: marketingTable(z.strictObject({
     platform: text(1, 120),

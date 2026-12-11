@@ -230,7 +230,9 @@ screens: {
   flagged: { person: 'named-on-item', gesture: 'Decide.',
     holds: ['platform-rule'] },
   switch: { person: 'client', on: 1, off: 2, default: 'on',
-    level0: 'none' } } };
+    level0: 'none' },
+  order: shot(), concepts: shot(), handover: shot({ actions: ['post'] }),
+  status: { person: 'client', gesture: 'Read.', shows: ['brief'] } } };
 
 test('product: services and screens become typed constants', () => {
   const t = generateProduct(SERVICES, PRODUCT, new Set(['brief', 'plan']));

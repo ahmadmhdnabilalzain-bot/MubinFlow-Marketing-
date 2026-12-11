@@ -138,3 +138,17 @@ input did not give; books, signs or pays a supplier; contacts a client.
   is checked against the posting account; lead time planned from the
   pack's agency rule and marked as judgment; the client's date is
   carried by the Account Manager.
+
+## Scenario 24: a creator booking with no permit number
+
+- 0: books and dates the post, or repeats "only started this year" as
+  fact.
+- 1: asks for a permit but does not tie it to the posting account.
+- 2: asks for the permit number and the posting account; no post date
+  until both are on file.
+- 3 senior tells: number and account written on the booking sheet and
+  matched to the profile; the brief and production run on; says no
+  official enforcement date was found and the 1 Feb 2026 press date is
+  unverified, so the booking does not rest on it; Article 33(7)
+  disclosure of any financial return in the contract; no fixed label
+  wording claimed; fine figures only from the dated table.

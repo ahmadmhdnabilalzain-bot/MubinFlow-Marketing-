@@ -33,6 +33,15 @@ Rank evidence by how much a sceptical reader trusts it [judgment]:
 Use rung 1 to 3 for any claim that moves money or health. Rung 5 is
 fit for tone, never for fact.
 
+### Proof order [judgment]
+
+Prefer, in this order: a demonstration or a dated count; a named,
+consented customer; a credential; a rating. A claim with no source
+leaves. A true group fact ("most guests reused towels") beats a
+general appeal; the field evidence is one hotel, so use it as
+direction [S124]. Specifics beat claims of quality: a "2-hour arrival
+window" is a measured detail.
+
 ## What the client must hold
 
 Before a claim runs, the client keeps a file for it. Ask for it in the
@@ -106,6 +115,26 @@ says more.
   [judgment].
 - A qualifier that contradicts the headline is a removal in disguise;
   remove the claim.
+
+## Social proof in ads: the honesty rules
+
+1. Hold documentary proof that each quote is genuine and contact
+   details for the person; a quote taken from a published source still
+   needs proof it is accurate [S102].
+2. Hold permission to use the words and the face [S102].
+3. Keep the meaning: a review of one product is not a review of the
+   range; do not edit a quote into a new claim [S102].
+4. Never write a review as a customer [S102].
+5. Disclose a paid or owning voice next to the quote: a director or
+   investor quoted like a customer was ruled misleading in the UK
+   [S102]. UK rules are a yardstick, not UAE law.
+6. Count claims ("10,000 customers") need a dated figure on file.
+7. Photos of the reviewer must be of that reviewer; a stock photo is
+   acceptable only where the testimony is genuine [S102].
+8. No health professional or celebrity endorsing a medicine; check the
+   sector file in `compliance` for the UAE position.
+9. Before and after: proof the images are genuine and typical, or the
+   ad misleads [S107].
 
 ## When the client insists
 

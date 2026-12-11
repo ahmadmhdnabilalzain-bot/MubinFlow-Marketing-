@@ -42,9 +42,20 @@ network punishes silence.
 
 ## Failure modes
 
-- Pasting Instagram captions; write native short text.
+- A caption over the platform's length: shorten the same message; do
+  not write a new post; see [fit one post](../frameworks/repurposing.md).
 - Treating tags as hashtags; use one topic tag only. [S70]
 
 ## Effort
 
 Two hours a week.
+
+## Arabic and dialect: what the platform says (checked 2026-12-11)
+
+- Threads guidance on Arabic or dialect, or on translation:
+  not found. One search on 2026-12-11 returned nothing for Threads;
+  Meta's Threads help pages were not reached.
+
+No platform gives dialect advice; the dialect choice is ours
+(`copywriter` dialect files). Search summaries only; re-read the
+official page before quoting. Arabic lines stay `[4cx pending]`.

@@ -1,0 +1,61 @@
+# Playbook: accept and build
+
+## Trigger
+
+The client has signed one route (or the revised route) in writing.
+
+## Inputs
+
+Signed `logo-routes` entry, `logo-brief`, test sheet, fonts with
+licence lines, the file matrix framework, `packages/brand-kit`.
+
+## Steps
+
+1. Record the signed acceptance: name, date, route, version, and the
+   exact wording of the signature. Done when it is stored with the
+   mark's hash.
+2. Write the identity decision as data for the brand kit: the mark
+   shapes, the small form, wordmarks (Latin and Arabic, each in its
+   own face), clear space as x, minimum sizes, palette and pairs,
+   paper colour, one-colour colour. Done when the kit accepts it.
+3. Run the kit. Never export by hand. Done when it returns the file
+   tree with `manifest.json` and hashes.
+4. Read the kit's check report: palette, AA contrast, legibility,
+   clear space, Arabic joined, PDF/X preflight where a print profile
+   is named. Done when every check passes or a named fix is applied
+   and the kit re-run.
+5. Open every file in the file matrix in a viewer: SVG, PDF, PNG on
+   and off ground, ICO, favicon set, app and social files, print PDF.
+   Done when each opens and the count equals the matrix.
+6. Compare the printed variants to the signed mark by eye at true
+   size. Done when no variant differs in shape.
+7. Send to the Creative Director for `design-deliverable` sign-off.
+   Done when signed.
+
+## Decision points
+
+- The kit refuses a file: fix the decision data, never edit output.
+- A format in the matrix is not yet written by the kit: say so in the
+  hand-over, give the nearest master, and log the gap; do not rename
+  a file to fake a format.
+- The client asks for a change after signing: it is a change order.
+
+## Quality gate
+
+Signed acceptance stored; kit report clean; every file opens; hashes
+match; Creative Director has signed.
+
+## Output
+
+`design-deliverable` (file set) and the file tree.
+
+## Failure modes
+
+- Building before the signature: the files must be rebuilt.
+- Two versions of the mark in circulation: remove the old files from
+  the delivery folder.
+- A print file never opened: preflight is not a proof.
+
+## Effort
+
+One day, mostly checks.

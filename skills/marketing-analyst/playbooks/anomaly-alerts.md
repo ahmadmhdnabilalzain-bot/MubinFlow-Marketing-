@@ -30,6 +30,30 @@ Daily clean table, `measurement-plan` KPI map, spend caps from
 7. **Follow up** until closed; record cause and fix; adjust the rule
    if it was noisy.
 
+## Outlier types and alert design
+Label what you saw before choosing a rule, as in
+[data cleaning](../frameworks/data-cleaning-decisions.md):
+- **Point outlier** (one value far off): a limit on the daily value
+  catches it; confirm the source row.
+- **Context outlier** (normal size, wrong time): needs a same-weekday,
+  same-hour baseline; a plain limit misses it.
+- **Collective outlier** (a burst of ordinary rows): needs a rate rule
+  (rows per ten minutes), not a daily total.
+Done when each rule names the outlier type it targets.
+
+## Base rate: why most alerts are false
+When the fault is rare, even a good rule raises mostly false alarms.
+Example: a rule catches 90% of real tracking faults and wrongly fires
+on 5% of healthy days. Over 1,000 days with 10 real faults it raises
+about 9 true and 50 false alerts, so 85% are false; with 1 fault in
+1,000 days, 98% are false. `[judgment]`
+1. Count false alerts for 30 days; report precision (true alerts over
+   all alerts).
+2. Under 50% precision: add a minimum volume, require two signals
+   (for example, zero events and a drop in sessions), or widen limits.
+3. A model cannot warn of a fault it never saw: keep a weekly human
+   look at the raw tracking-health tile.
+
 ## Decision points
 - **Severity.** Critical: spend leaking, tracking down on live budget,
   site down. Notify immediately. Warning: metric outside limits one

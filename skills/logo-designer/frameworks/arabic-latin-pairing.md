@@ -1,0 +1,70 @@
+# Framework: Arabic and Latin marks together
+
+Verified: 2026-12-11
+
+## When to use
+
+Use it whenever the mark carries both scripts, or Arabic alone. For
+the three lettering routes and five styles, and for type setting, use
+the Graphic Designer's Arabic lettering and Arabic type frameworks
+(named here, not linked, as role packs do not link to each other).
+
+## How
+
+Two pairing strategies exist: match the scripts (a sans Latin with a
+modern Kufic or neo-Naskh Arabic; a high-contrast serif Latin with
+traditional Naskh or Thuluth), or contrast them (a cursive Arabic
+against a sans Latin) [S2]. Treat the source as practice, not law
+[unverified].
+
+1. Draw both in one pass. The Arabic is not the Latin translated and
+   dropped below it.
+2. Match visual weight, not point size: set the Arabic stroke equal to
+   the Latin stem, then size the Arabic body to about 1.1 to 1.3 times
+   the Latin x-height [judgment]. Check by squinting at 24 px.
+3. Side by side: shared baseline. Stacked: centred on the mark axis,
+   equal clear space above and below.
+4. Reading order: Arabic starts at the right. Offer both orders as
+   lockups; the client picks the primary. Arabic right when the brand
+   leads in Arabic, left when it leads in English [judgment].
+5. Never mirror a Latin mark to make the Arabic one, and never mirror
+   the symbol unless it is directional.
+6. Keep dots round or square to match the Latin counters.
+7. Choose Western or Eastern Arabic digits once; record the choice.
+
+## Register by sector [judgment]
+
+- Advisory, legal, clinic: Naskh or modern Naskh; calm, survives
+  small sizes.
+- Tech, fintech, retail: modern Kufic; pairs with geometric sans.
+- Heritage, institutions: Thuluth; formal, large display.
+- Hospitality, gifting: Diwani for display only; it fails small.
+- Creator, delivery, casual: Ruqah; a handwritten tone.
+- Construction, trading: Naskh or modern Kufic; plain and durable on
+  signs.
+
+A Diwani mark on an advisory firm reads as a restaurant. Check
+register against positioning before showing a route.
+
+## The check, as a stage (`LEDGER.md` 4cx)
+
+The Arabic name spelling, any transliteration, any tagline and any
+wording inside the mark go through the `gulf-reader`'s attested-usage
+check: two blind reads by different model families, a back
+translation, and every dialect word or slogan found in two dated
+public Gulf sources; the plainer Modern Standard form wins on a
+disagreement. Attach the sheet. Never say a native speaker checked it.
+For a transliterated name, show the spellings in real use and let the
+client choose; flag a name that becomes another word when dots shift.
+
+## Worked mini-example
+
+Tharwa Advisory: Latin serif, so Naskh. At 24 px the Naskh counters
+stay open; a Diwani try closes them and is dropped.
+
+## Failure modes
+
+- Latin-first logo with Arabic added late: the Arabic looks small.
+- Ornate Arabic beside a plain Latin sans: two brands.
+- Arabic that does not join in the vector export: the kit refuses it.
+- A custom route sold as "calligrapher approved": we have none.

@@ -67,6 +67,7 @@
 - Placement: Instagram feed carousel, post 1; the first 125 characters show
   [judgment]; limits in `platform-specs`.
 - Language: ar.
+- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
 - Headline: "سرّ الفنجان المتوازن يبدأ من درجة الطحن." The secret of a balanced
   cup starts with the grind.
 - Body:
@@ -111,6 +112,7 @@
 - Placement: Instagram Reel caption, post 2; the first 125 characters show
   [judgment]; limits in `platform-specs`.
 - Language: ar.
+- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
 - Headline: "نحمّص يوم الاثنين، وتصلك يوم الخميس." We roast on Monday and it
   reaches you on Thursday.
 - Body:
@@ -152,6 +154,7 @@
 - Placement: Instagram single image, post 3; the first 125 characters show
   [judgment]; limits in `platform-specs`.
 - Language: ar.
+- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
 - Headline: "فنجان الصباح الأول: سادة أم بالحليب؟" The first cup of the morning:
   black or with milk?
 - Body:
@@ -189,6 +192,7 @@
 - Placement: Instagram feed post 4, for subscribers; the first 125 characters
   show [judgment]; limits in `platform-specs`.
 - Language: ar.
+- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
 - Headline: "مشتركونا يختارون صناديق هدايا العيد أولاً." Our subscribers choose
   the Eid gift boxes first.
 - Body:
@@ -208,6 +212,8 @@
 ## Attention case
 
 The case is in the `creative-brief`; each row adds the hook as written.
+
+Every Arabic hook below is `[AU pending]` (4cx).
 
 - `rim_c0501_car_4x5_en_v1`, `rim_c0501_car_4x5_ar_v1`
   - Case of: `creative-brief` v1.

@@ -64,9 +64,15 @@ numbers must be as the client's regulator issued them.
 
 ## Decision points
 
-- **Long or short page**: long when price is high, risk is high or
-  the stage is 1 to 3 (clinic programmes, annual contracts); short
-  for low-risk, high-intent (callback form). [judgment]
+- **Long or short page**: write as long as the doubt needs and no
+  longer [judgment]. Length follows the cost and risk of the decision
+  and what the reader already knows, not stage alone. No vendor
+  figure on word count shows a method, so none is quoted; concise,
+  scannable, objective text did test better for usability in the
+  Nielsen Norman studies (usability, not sales) [unverified]. Use a
+  layered page: a visitor who has decided gets a short hero and a
+  button; one still doubting gets layers below it, each opening with
+  its own claim so a scanner still gets the case. Test the length.
 - **Price on the page**: show a range or "from" when price is the
   top objection and ops can honour it; otherwise explain how pricing
   is set and how to get one.

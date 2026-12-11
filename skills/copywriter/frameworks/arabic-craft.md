@@ -34,6 +34,52 @@ Arabic text in this pack is written for natural Gulf reading; items marked
 5. Take the register from the `arabic-brand-sheet`, by channel; the
    voice guide points to it and does not decide it again.
 
+## White dialect, and what is proven
+
+1. **White dialect** (اللهجة البيضاء) is plain spoken Arabic that
+   avoids words tied to one country or city, so a Gulf reader hears
+   speech, not a lecture, and a reader elsewhere is not shut out. It
+   sits between standard Arabic and a local dialect. The definition and
+   the per-channel table are in the gulf reader's
+   `register-by-audience-and-channel.md`
+   (`../../gulf-reader/frameworks/`); the country word lists are in
+   `dialect-markers-by-country.md` there. For a pan-Gulf buy, write the
+   white register and mark each dialect word per country [judgment].
+2. **"Dialect beats MSA" is claimed, not shown.** Agency and blog pages
+   say it for Saudi social video, with no method. The one measured test
+   found (Algernas and Aldholmi, AWEJ 12(4), 2021: eight ads, 15 Saudi
+   listeners, Najdi against standard Arabic) found no gap in how the
+   two were perceived; recall followed a key word, not the variety.
+   Fifteen people is a pilot. So never write "dialect performs better"
+   in a plan; test it per client, one variable at a time
+   ([testing copy](testing-copy.md)) and log the result [judgment].
+
+## Gulf markets beyond the UAE
+
+Saudi (Najdi, Hijazi), Kuwaiti, Qatari, Omani and Bahraini readers
+differ in words as well as accent: even "what" is شو in the UAE and
+وش in much of Saudi. Saudi is the largest buy in the sources I read.
+Until a country has its own sheet:
+
+1. Write the white register for any buy that crosses borders.
+2. Take country words only from `dialect-markers-by-country.md` of the
+   gulf reader, and run the attested-usage check per country.
+3. Ask the client's reader in that country, not a UAE reader, to
+   approve the line; the UAE rules in [UAE](../uae.md) (permits,
+   greetings, calendar) do not carry over to other states; take them
+   from the compliance and market packs [judgment].
+
+### Saudi: Hijazi and Najdi are not one voice
+
+Saudi Arabic is not one dialect. Najdi (the centre, Riyadh) and Hijazi
+(the west, Jeddah, Makkah) differ in everyday words: "what" is وش in
+Najdi and إيش in Hijazi `[AU]` [judgment]. A line with وش or فيه
+reads as Najdi, so it does not suit a Jeddah reader. Name the city
+audience in the brief; write Najdi, Hijazi or the white register
+for the whole piece, never a mix; and have a reader from that region
+approve the line. The one measured test found (see above) used Najdi
+only, so it says nothing about Hijazi.
+
 ## Write it in Arabic
 
 1. Start from the brief and customer phrases in Arabic, not from the
@@ -51,6 +97,34 @@ Arabic text in this pack is written for natural Gulf reading; items marked
 5. Cultural fit: hospitality, family, respect, generosity are strong
    frames; direct comparison and boasting are weaker. Seasonal
    greetings follow [UAE](../uae.md).
+
+### Positive craft [judgment]
+
+Each example is `[AU pending]` until the attested-usage check runs.
+
+1. **Pair two words of equal weight** so the line scans aloud, an old
+   Arabic habit (saj') that Egyptian ads reuse: نحمّص ونوصّل (we roast
+   and we deliver) pairs two verbs and states a fact. The evidence is
+   Egyptian; Gulf use is not found in a study.
+2. **Write for the ear.** Read it aloud; one breath per clause; end on
+   the word that carries the point. A voice-over is written as it is
+   said, not as it is written.
+3. **Reuse a known form** (a chant, a greeting, a saying) with a twist
+   in the same beat, not a new pun; only with a Gulf native writer and
+   a source for the form. A pun lives in one accent.
+4. **Let a ritual, a tension or a mechanism carry the idea** (the
+   first cup, the wait, the delivery day), not an adjective.
+
+### Code-switching in voice
+
+Spoken Gulf Arabic mixes in English words, and Latin brand names sit
+in most Arabic ads (Adly, 2026-11-02, platform data from small
+businesses: 43 per cent Latin-letter names, 92 per cent of their ads
+in Arabic). No study found on whether an ad should mix. Treat it as a
+voice decision per client: keep the Latin name; give each mixed word
+a reason (the product is known by it); never switch mid-sentence just
+to sound modern; flag every mixed line for the Arabic review
+[judgment].
 
 ## Gendered address
 
@@ -76,7 +150,9 @@ Options, in order of preference [judgment]:
   Arabic in the UAE, with Eastern as the native alternative [S73].
   So choose by brand and audience, apply it consistently, and keep
   prices, phone numbers and dates in one family inside a piece
-  [judgment].
+  [judgment]. Practice agrees: about nine in ten Gulf ads on the Adly
+  platform used Western digits (Adly, 2026-11-02; small-business
+  users, so habit, not effect).
 - Phone numbers and prices keep left-to-right order; do not reverse
   them in the layout [S69].
 - Punctuation: use the Arabic comma ، semicolon ؛ and question mark ؟
@@ -84,6 +160,21 @@ Options, in order of preference [judgment]:
   [S73]; other code points [unverified]. Do not mix Latin commas into
   Arabic sentences.
 - Quotation: use « » or " " consistently; follow the client's style.
+
+## The right-to-left set
+
+State this in every brief that carries Arabic, so the designer and
+video editor do not guess:
+
+1. The Arabic block is right-to-left: text aligned to the right,
+   lines read from the right, bullets and arrows on the right.
+2. Digits, Latin names, prices and phone numbers inside it stay
+   left-to-right as runs (see below); the line itself stays
+   right-to-left.
+3. A video card or subtitle in Arabic is set right-to-left and
+   checked as a frame, with the Latin name and any number in place.
+4. Hand over the Arabic as live text, not an image, with the
+   direction set, and read the proof on the real layout [judgment].
 
 ## Latin names in right-to-left text
 

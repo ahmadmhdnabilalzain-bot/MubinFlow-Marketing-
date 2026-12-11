@@ -12,8 +12,9 @@ the real product before promising [judgment].
 - Use for tiles and marketplace banners where the real packshot is
   not yet shot. For the final product listing use the real photo.
 
-## 2. Lifestyle product scene (Marketing Studio Flare)
+## 2. Lifestyle product scene (Marketing Studio Sunburst)
 
+- Flare exists on the endpoint list but is never offered.
 - Inputs: three product views as `image_urls`, `quality` high,
   `resolution` 2k, ratio 4:5 [S33]. Prompt: setting, light, props.
 - Check label and shape against the reference at 100 per cent.
@@ -60,6 +61,15 @@ the real product before promising [judgment].
 
 - Generate artwork with clear space only; lay Arabic text with a real
   font in the template stage (uae-use.md).
+
+## Quality setting: draft against client
+
+- `low` is the draft setting: a fact, not a route. Never use it to
+  test a layout or a prompt (free mock-ups and the prompt lint do
+  that), nor for a picture the client sees (LEDGER 4db, 4eb). The client setting
+  is `high`, at the size ordered
+  (GPT Image 2.6 `quality` `high` at 2K).
+- Make the picture once at `high`, then run the checks below on it.
 
 ## First test: what each recipe must measure
 

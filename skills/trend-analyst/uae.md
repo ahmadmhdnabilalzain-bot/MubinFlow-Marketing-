@@ -49,10 +49,11 @@ UAE, and treat Gulf and other dialects as different
 ## Rules that bind trends
 
 - Promotional content by a creator, paid or unpaid, needs an advertiser
-  permit and the permit number on the account [S12][S14]. The
-  deadline was 31 January 2026 and the regulator named in one source is
-  the National Media Authority, which replaced the Media Council
-  [S13]; sources differ, so check the official portal.
+  permit and the permit number on the account [S12][S14]. The issuer
+  is the National Media Authority, which replaced the Media Council
+  (NMA pages, read 11 Dec 2026). No permit enforcement date was found
+  on an official page; the 31 January and 1 February 2026 dates are
+  press reports and unverified.
 - Personal data of commenters is not stored [S11].
 - A sound for a business is cleared by the platform's business library
   [S8].
@@ -79,3 +80,14 @@ or counsel before acting.
 When a trend is read for another Gulf market, load
 [gcc-markets](../gcc-markets/SKILL.md) for that market's platforms and
 calendar.
+
+## Data and honesty notes
+
+- The data law bars processing personal data without consent except in
+  set cases [S20]. Count themes of replies; store no commenters; never
+  infer faith or health from them.
+- Bought engagement is barred by platforms [S18][S19]; do not use such
+  figures to call a trend.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.

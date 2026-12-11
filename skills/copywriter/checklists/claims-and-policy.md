@@ -19,8 +19,19 @@ open the live policy for each placement.
 - [ ] No "best", "No.1", "leading", "only" without a ranking source with
       date and scope [S18][S67].
 - [ ] No comparison without a dated like-for-like check.
-- [ ] No outcome promise or guarantee that is not written out with its
+- [ ] No outcome promised, in any line or any variant. Where a result
+      matters, state the need or the activity instead (a course
+      outline for a learner who needs one), not what they will get.
+      A guarantee, if the client offers one, is written out with its
       conditions.
+- [ ] The advertiser permit number, where one is held, is logged on
+      the claims log with its date and holder; if none is held, the
+      log says "not held, client to confirm". Guidance, not legal
+      advice.
+- [ ] No fact about a permit (who needs one, who is exempt) is stated
+      in copy or in a brief without a source and date; otherwise it
+      is marked `[unverified]` and sent to the compliance pack. Not
+      legal advice.
 - [ ] Testimonials carry written consent; none is edited to change
       meaning.
 - [ ] Awards and accreditations cite the awarding body and year.
@@ -31,6 +42,14 @@ open the live policy for each placement.
 - [ ] "Was" prices were charged before; dates and conditions shown.
 - [ ] Discount or sale permit is held where required ([UAE](../uae.md)).
 - [ ] Free or bonus items have their terms stated.
+- [ ] Any deadline is real and ends when stated; no restarting timer.
+- [ ] Any order cut-off ("last day to order") comes with a written
+      delivery promise from the client: the date or window it
+      delivers by, in writing, before the line runs. No promise, no
+      cut-off line.
+- [ ] Any stock or "few left" line matches stock data on file.
+- [ ] Each quote, review or count has proof, permission and a date.
+- [ ] A paid, owning or related voice is disclosed beside the quote.
 
 ## Platform wording
 

@@ -26,8 +26,8 @@ whoever runs a page. Read both for any brand account.
 
 Penalty figures below come from the text of Decree-Law 34 of 2021
 as published on the legislation portal [S37][S83]. Amounts under the Media
-law's penalties resolution (Cabinet Resolution 42 of 2025) were not
-opened; give no figure for it [unverified].
+law's penalties resolution (Cabinet Resolution 42 of 2025) are in the
+permits file for Table 1 only [S176]; give no figure from its Table 2.
 
 ## 2. Provisions that touch posts and comments
 
@@ -153,7 +153,7 @@ Triage in this order; done when the class and owner are recorded.
    asking for review does not suspend the duty (Art. 62, 64) [S37][S83].
 6. Pause paid media on the affected posts and automated replies.
 
-Reporting channel for the public: the Media Council's A'men platform
+Reporting channel for the public: the NMA's A'men platform
 takes reports of misleading, non-compliant or unauthorised ad content
 [S38]. Expect a hostile party to use it against the client.
 
@@ -161,7 +161,7 @@ takes reports of misleading, non-compliant or unauthorised ad content
 
 - Any named individual, regulator or government body is involved.
 - A post or comment alleges a crime, medical harm or fraud.
-- Any order, notice, call from police or the Media Council.
+- Any order, notice, call from police or the NMA.
 - Anything touching religion, rulers, national symbols or politics.
 - A request to delete reviews, unmask a commenter or publish a
   customer's complaint with identifying details.

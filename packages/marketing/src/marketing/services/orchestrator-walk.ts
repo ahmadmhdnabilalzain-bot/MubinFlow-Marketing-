@@ -12,8 +12,11 @@ import {
   marketingReadView, type MarketingView,
 } from "./orchestrator-facts";
 import { marketingTakeBatch } from "./orchestrator-batch";
+import { marketingMeetingTurn } from "./orchestrator-meeting";
 import { marketingExpertApprovals } from "./queue-expert";
+import { marketingConsultSteps } from "./orchestrator-consult";
 import { marketingFigureSteps } from "./orchestrator-figures";
+import { marketingRoundsHold } from "./rounds-meter";
 import { marketingStepsOf, marketingTriggers } from "./orchestrator-steps";
 
 /** What a walk is made of. */
@@ -80,6 +83,8 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
         s.steps.push(...await marketingFigureSteps(ports.store, client,
           period, at.instant));
       }
+      s.steps.push(...await marketingConsultSteps(ports.store, client,
+        period));
       const only = options.only;
       const inside = (x: { artifact: string }) =>
         only === undefined || only.includes(x.artifact);
@@ -89,8 +94,12 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       const ex = await marketingExpertApprovals(ports, v.view, w.waiting);
       w.held = ex.held;
       if (ex.approved > 0) continue;
+      const mt = await marketingMeetingTurn(e, client, period, w, batch);
+      if (mt === "bound") return marketingOk({ walk: w });
+      if (mt === "went") continue;
       const todo = (options.order ?? ((x) => [...x]))(
-        s.steps.filter((x) => isAgent(x) && inside(x)));
+        marketingRoundsHold(v.view.docs,
+          s.steps.filter((x) => isAgent(x) && inside(x))));
       if (await marketingTakeBatch(e, v.view, todo, w, batch) !== "went") {
         return marketingOk({ walk: w });
       }

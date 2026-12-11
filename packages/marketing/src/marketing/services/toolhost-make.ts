@@ -18,6 +18,10 @@ import {
 import type { MakeAttempt } from "./make-attempts";
 import { marketingToolJudge } from "./toolhost-make-judge";
 import {
+  firstShotGate, proposeCause, recordShot, secondAttemptGate, settleShot,
+  specOf,
+} from "./first-shot-make";
+import {
   historyOf, loadPlan, lookAt, madeAnswer, makeKit,
 } from "./toolhost-make-view";
 import {
@@ -104,9 +108,11 @@ function redoCheck(c: Ctx): { replaces?: number; why?: string }
   }
   const open = was.state === "rejected" || was.state === "failed-charged"
     || (was.state === "made" && was.looked !== "usable");
-  return open ? { replaces: redo.replaces, why: redo.why }
-    : marketingToolNo("redo-refused", `attempt ${was.attempt} stands: `
+  if (!open) return marketingToolNo("redo-refused",
+    `attempt ${was.attempt} stands: `
       + "the reviewer has not refused it and it is not unusable");
+  const bad = secondAttemptGate(redo);
+  return bad ?? { replaces: redo.replaces, why: redo.why };
 }
 
 async function afterRoute(c: Ctx): Promise<MarketingToolAnswer> {
@@ -119,7 +125,8 @@ async function afterRoute(c: Ctx): Promise<MarketingToolAnswer> {
   return ask(c, redo, sheet);
 }
 
-type Sheet = { ref: string; prompt: string; seed: number };
+type Sheet = { ref: string; prompt: string; seed: number;
+  refs: string[] };
 
 async function sheetOf(c: Ctx, isRedo: boolean):
   Promise<Sheet | MarketingToolAnswer> {
@@ -145,7 +152,7 @@ async function sheetOf(c: Ctx, isRedo: boolean):
     { purpose: "request-sheet", extension: "json", bytes:
       new TextEncoder().encode(JSON.stringify(marketingMakeSheet(asset,
         route, prompt, [...files, ...first], seed))) });
-  return put.ok ? { ref: put.ref, prompt, seed }
+  return put.ok ? { ref: put.ref, prompt, seed, refs }
     : marketingToolNo("store-failed", put.message);
 }
 
@@ -160,7 +167,13 @@ async function ask(c: Ctx, redo: { replaces?: number; why?: string },
   if (!e.ok) return refusedBy(c, e.code, e.message);
   const stop = rule(c, e.estimate);
   if (stop) return stop;
-  return spend(c, req, redo, sheet, e.estimate);
+  const spec = specOf(env, { piece: i.piece, asset, provider:
+    route.provider, model: route.model, prompt: sheet.prompt,
+  refs: sheet.refs });
+  const shut = await firstShotGate(env, spec)
+    ?? (i.redo ? await proposeCause(env, i.piece, asset.id, i.redo)
+      : null);
+  return shut ?? spend(c, req, redo, sheet, e.estimate);
 }
 
 function refusedBy(c: Ctx, code: string, message: string):
@@ -206,10 +219,26 @@ async function generate(c: Ctx, req: MarketingMediaRequest,
     const next: MakeAttempt = paid ? { ...row, state: "failed-charged",
       cost: paid } : { ...row, state: "failed" };
     await attempts.update(next);
+    if (paid) await shot(c, row, paid, "waste", "provider-fault");
     return refusedBy(c, r.code, r.message);
   }
   return looked(c, { ...row, state: "made", file: r.result,
     cost: r.actualCost });
+}
+
+/** Writes a paid attempt to the waste log and settles it. */
+async function shot(c: Ctx, row: MakeAttempt, cost: number,
+  outcome: "pending" | "used" | "waste",
+  cause?: import("@payroll/contract").MarketingWasteCause) {
+  const spec = specOf(c.env, { piece: c.i.piece, asset: c.asset,
+    provider: row.provider, model: row.model, prompt: row.prompt,
+    refs: [] });
+  await recordShot(c.env, spec, row.attempt, row.estimate, row.at, c.i.redo
+    ? { ...c.i.redo } : undefined);
+  if (outcome !== "pending") {
+    await settleShot(c.env, c.i.piece, c.asset.id, row.attempt, cost, outcome,
+      cause);
+  }
 }
 
 async function looked(c: Ctx, row: MakeAttempt):
@@ -217,6 +246,8 @@ async function looked(c: Ctx, row: MakeAttempt):
   const { env } = c;
   const { attempts } = makeKit(env);
   const look = await lookAt(env, row.file!, c.asset.kind);
+  await shot(c, row, row.cost, look.looked === "usable" ? "pending" : "waste",
+    "output-fault");
   const done: MakeAttempt = { ...row, looked: look.looked };
   await attempts.update(done);
   const a = await marketingAuditMove(env.ports, env.run.client,

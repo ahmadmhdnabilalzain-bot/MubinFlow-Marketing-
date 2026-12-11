@@ -51,8 +51,9 @@ before the full run [judgment].
 ## Script rules for Arabic speech
 
 1. Write numbers as Arabic words, not digits; digits risk being read in
-   English or in a different order [judgment]. Test one price and one
-   phone number before a long run.
+   English or in a different order [judgment]. Have the Arabic editor read each
+   price and phone number before the
+   one real run.
 2. Add short vowel marks (tashkeel) only where a word can be read two
    ways or on names; full marking on a whole script can make a voice
    sound over-careful [judgment].

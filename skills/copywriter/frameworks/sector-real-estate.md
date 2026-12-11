@@ -76,6 +76,20 @@ Voice range, one client, three registers [judgment]:
 - Investor note (dry): "Studio, 410 sq ft, AED 1,150 a sq ft;
   service charge per the developer's 2026 schedule."
 
+## The escrow rule, stated with its source
+
+Dubai's Real Estate Regulatory Agency says a developer may not
+market a project until registration is complete, an escrow account
+is open and a marketing permit is held, and that no project payment
+may be taken outside the escrow account (RERA Circular 02-2025,
+Dubai Land Department, 19 March 2025) [S130]. The compliance pack
+read it on 2026-12-06; this file did not re-read it.
+**To confirm** with the regulator and the client's broker before any
+copy says it as fact. Name the signer (the client's compliance lead
+or the broker) in the claims log. Abu Dhabi differs; check its own
+registry. Trust is the product: the developer's name, permit and
+dated documents on screen carry more than any line of mood.
+
 ## Arabic and audience
 
 Buyers read English, Arabic, Russian, Hindi and Chinese; off-plan

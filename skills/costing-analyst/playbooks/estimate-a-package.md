@@ -1,0 +1,55 @@
+# Playbook: estimate a package
+
+## Trigger
+A package is offered to a client, or the Managing Director asks what
+a package costs to make.
+
+## Inputs
+The package as offered (deliverables, counts, languages, sizes,
+durations, months); the client's plan of post types if one exists; the
+[rate card](../frameworks/rate-card.md); the run log if any.
+
+## Steps
+1. Write the mix at the top of the sheet: post types and counts, the
+   languages, platforms, film seconds, months, report. Done when one
+   block holds every figure that changes the price.
+2. Map each post type to its calls
+   ([map](../frameworks/deliverable-to-service-map.md)). Done when
+   every type has agents, still counts, film seconds, voice and music.
+3. Count Claude tokens per run ([counts](../frameworks/token-budgets.md)).
+   Done when each agent run has its counted steps.
+4. Set the allowance ([pass rate](../frameworks/retries-and-rejects.md)).
+   Done when each text run has a counted step list and each generation
+   a quantity at 1 / 0.9.
+5. Price each line from the card with its date. Done when no line
+   lacks provider, model, unit, price, currency, date, source.
+6. Add the monthly lines and the shared share
+   ([shared](../frameworks/shared-and-fixed-costs.md)). Done when the
+   share names its basis.
+7. Total, convert, multiply by five, round up
+   ([formula](../frameworks/method-and-formula.md)). Done when the
+   sheet shows USD, AED, times five and the rounded price.
+8. List the apart lines at cost. Done when each is quoted or "none".
+9. Run the [checks](../checklists/cost-sheet-checks.md), then hand the
+   sheet to the Managing Director and Operations Manager.
+
+## Decision points
+- Mix not given: use the assumed mix in the examples, say so at the
+  top, and show the all-pictures and all-films prices.
+- An unverified rate above 10% of the total: tell the Managing
+  Director before the quote goes anywhere.
+- The client asks for a lower price: change the package (fewer films,
+  shorter, fewer languages); never the multiplier.
+
+## Quality gate
+Checklist passes; the sheet reproduces its own total from its lines.
+
+## Output
+A cost sheet from the [template](../templates/review-cost-sheet.md).
+
+## Failure modes
+Average post used for a mixed plan; wrong model rate; seconds
+delivered used for seconds generated; stale rate; licence missing.
+
+## Effort
+About forty minutes for a new package, ten for a mix change.

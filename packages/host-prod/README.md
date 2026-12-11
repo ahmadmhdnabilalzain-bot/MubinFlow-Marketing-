@@ -57,8 +57,21 @@ pilot's and the application's kits take it, and:
   of the queue; the call waits for it), `ports.site`.
 - `queue`: `enqueue`, the table of kinds, the handlers. `alerts`: the
   health port over the queue's tables and the cost records, a durable
-  alert book and the notifier. `vendors.pay()`: Stripe when its
-  secrets open, scripted otherwise. `finishing`, `brandKit`.
+  alert book and the notifier. `vendors.pay()`: Telr when its three
+  secrets open (`vendors.telr`, test mode unless `live` is written),
+  else Stripe when its secrets open, scripted otherwise. `finishing`,
+  `brandKit`.
+- Round 35 (HW1). `terms`: the service terms in force; the operator
+  sets them, and `hostServices(h).billing` refuses a paid service order
+  (`no-terms`) until they are set. `site`: the deploy options of
+  `site-deploy` and the purposes `site-host` and `site-integration`
+  (open for one call each); on only with `site.on` and the staging
+  login's two secrets, else the report names the missing one.
+  `vendors.firstShot` is the one gate of every paid call, given the
+  rule table, the clients' asset locks (`vendors.locks`) and the best
+  route of each kind. Before each walk the host looks at the client's
+  brief; an answer that replaced an assumed field names, by
+  `marketingAssumptionReopens`, the documents to make again.
 - `report()`: every part as `on`, `off` or `not-connected`, with why.
   The operator's health screen shows it as it is.
 

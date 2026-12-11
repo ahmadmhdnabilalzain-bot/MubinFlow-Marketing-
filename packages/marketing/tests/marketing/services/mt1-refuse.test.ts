@@ -1,0 +1,180 @@
+import { describe, expect, it } from "vitest";
+import {
+  ACTIONS, CLIENT, actAs, ask, callIdeas, meetingOf, meetingRig, tasksOf,
+  walk, type Rig,
+} from "./mt1-kit";
+import { runFor } from "./m2a-kit";
+
+const call = async (r: Rig, agent: string, o: Record<string, unknown>) => {
+  const { host } = await runFor(r, agent, "start", "creative-brief");
+  return ask(await host.call("meeting_call", { client: CLIENT,
+    kind: "ideas", attendees: ["copywriter", "graphic-designer"],
+    agenda: "Names", rounds: 1, ...o }));
+};
+const closeIn = (id: string, o: Record<string, unknown> = {}) => ({
+  client: CLIENT, meeting: id, decisions: ["Done"], actions: [],
+  dissent: [], ...o });
+
+describe("meeting_call refuses", () => {
+  it("another client", async () => {
+    const r = await meetingRig();
+    const a = await call(r, "creative-director", { client: "other-co" });
+    expect(a.ok).toBe(false);
+    expect(a.message).toMatch(/^other-client/);
+  });
+  it.each([
+    ["copywriter", "ideas"], ["creative-director", "kickoff"],
+    ["account-manager", "kickoff"], ["project-manager", "ideas"],
+    ["creative-director", "retro"], ["project-manager", "retro"],
+  ])("%s calling a %s meeting", async (agent, kind) => {
+    const r = await meetingRig();
+    const a = await call(r, agent, { kind });
+    expect(a.ok).toBe(false);
+    expect(a.message).toMatch(/^not-your-task/);
+  });
+  it.each([
+    ["project-manager", "kickoff"], ["project-manager", "wip"],
+    ["account-manager", "wip"], ["creative-director", "creative-review"],
+    ["operations-manager", "retro"],
+  ])("lets %s call a %s meeting", async (agent, kind) => {
+    const r = await meetingRig();
+    const a = await call(r, agent, { kind });
+    expect(a.ok, a.message).toBe(true);
+  });
+  it.each([
+    ["one attendee", ["copywriter"]],
+    ["seven attendees", ["copywriter", "graphic-designer",
+      "social-media-manager", "seo-specialist", "ppc-specialist",
+      "cro-specialist", "web-developer"]],
+    ["an attendee twice", ["copywriter", "copywriter"]],
+  ])("%s", async (_n, attendees) => {
+    const r = await meetingRig();
+    const a = await call(r, "creative-director", { attendees });
+    expect(a.ok).toBe(false);
+    expect(a.message).toMatch(/^bad-input/);
+  });
+  it("the chair as an attendee", async () => {
+    const r = await meetingRig();
+    const a = await call(r, "creative-director", { attendees:
+      ["creative-director", "copywriter"] });
+    expect(a.ok).toBe(false);
+    expect(a.message).toMatch(/chair is not an attendee/);
+  });
+  it("an agenda over 600 characters, and a third round", async () => {
+    const r = await meetingRig();
+    expect((await call(r, "creative-director", { agenda: "x".repeat(601) }))
+      .ok).toBe(false);
+    expect((await call(r, "creative-director", { rounds: 3 })).ok)
+      .toBe(false);
+  });
+});
+
+describe("meeting_contribute refuses", () => {
+  it("a non-attendee, twice in a round, and after close", async () => {
+    const r = await meetingRig();
+    const { id } = await callIdeas(r, { rounds: 1 });
+    const out = await runFor(r, "seo-specialist", "start", "creative-brief");
+    const no = ask(await out.host.call("meeting_contribute", { client:
+      CLIENT, meeting: id, text: "Me too" }));
+    expect(no.message).toMatch(/^not-your-document/);
+    const cw = await actAs(r, "copywriter", "meeting-r1");
+    const body = { client: CLIENT, meeting: id, text: "One" };
+    expect(ask(await cw.call("meeting_contribute", body)).ok).toBe(true);
+    const twice = ask(await cw.call("meeting_contribute", body));
+    expect(twice.message).toMatch(/^already-decided/);
+    await walk(r);
+    expect((await meetingOf(r, id)).state).toBe("closed");
+    const late = ask(await cw.call("meeting_contribute", body));
+    expect(late.message).toMatch(/^already-decided/);
+  });
+  it("another client, and words of 801 characters", async () => {
+    const r = await meetingRig();
+    const { id } = await callIdeas(r);
+    const cw = await actAs(r, "copywriter", "meeting-r1");
+    const other = ask(await cw.call("meeting_contribute", { client:
+      "other-co", meeting: id, text: "x" }));
+    expect(other.message).toMatch(/^other-client/);
+    const long = ask(await cw.call("meeting_contribute", { client: CLIENT,
+      meeting: id, text: "x".repeat(801) }));
+    expect(long.ok).toBe(false);
+    const ideas = ask(await cw.call("meeting_contribute", { client:
+      CLIENT, meeting: id, text: "x", ideas: ["a", "b", "c", "d", "e",
+        "f"] }));
+    expect(ideas.ok).toBe(false);
+  });
+  it("an attendee outside their own task for the meeting", async () => {
+    const r = await meetingRig();
+    const { id } = await callIdeas(r);
+    const own = await runFor(r, "copywriter", "start", "creative-brief");
+    const a = ask(await own.host.call("meeting_contribute", { client:
+      CLIENT, meeting: id, text: "From elsewhere" }));
+    expect(a.message).toMatch(/^not-your-task/);
+  });
+});
+
+describe("meeting_close refuses", () => {
+  it("a close before the last round is in", async () => {
+    const r = await meetingRig();
+    const { id } = await callIdeas(r);
+    const chair = await runFor(r, "creative-director", "start",
+      "creative-brief");
+    const a = ask(await chair.host.call("meeting_close", closeIn(id)));
+    expect(a.message).toMatch(/^not-ready/);
+  });
+  it("one who is not the chair, and a second close", async () => {
+    const r = await meetingRig();
+    const { id } = await callIdeas(r, { rounds: 1 });
+    await walk(r);
+    const cw = await runFor(r, "copywriter", "start", "creative-brief");
+    expect(ask(await cw.host.call("meeting_close", closeIn(id))).message)
+      .toMatch(/^not-your-task/);
+    const chair = await runFor(r, "creative-director", "start",
+      "creative-brief");
+    expect(ask(await chair.host.call("meeting_close", closeIn(id))).message)
+      .toMatch(/^already-decided/);
+  });
+  it("an action owner who is not an agent, a past date, a stranger",
+    async () => {
+      const r = await meetingRig();
+      const { id } = await callIdeas(r, { rounds: 1 });
+      await walk(r, { maxRuns: 3 });
+      const chair = await runFor(r, "creative-director", "start",
+        "creative-brief");
+      const w = (o: Record<string, unknown>) => chair.host.call(
+        "meeting_close", closeIn(id, o));
+      const person = ask(await w({ actions: [{ owner: { person: "Sam" },
+        what: "Call", due: "2026-12-20" }] }));
+      expect(person.message).toMatch(/owner is an agent/);
+      const client = ask(await w({ actions: [{ owner: "client",
+        what: "Call", due: "2026-12-20" }] }));
+      expect(client.ok).toBe(false);
+      const past = ask(await w({ actions: [{ owner: "copywriter",
+        what: "Call", due: "2020-01-01" }] }));
+      expect(past.message).toMatch(/before today/);
+      const away = ask(await w({ dissent: [{ attendee: "seo-specialist",
+        why: "No" }] }));
+      expect(away.message).toMatch(/did not attend/);
+      const many = ask(await w({ decisions: Array(11).fill("d") }));
+      expect(many.ok).toBe(false);
+      expect((await meetingOf(r, id)).state).toBe("open");
+      expect(await tasksOf(r, "meeting-action")).toHaveLength(0);
+      const ok = ask(await w({ actions: ACTIONS }));
+      expect(ok.ok, ok.message).toBe(true);
+      expect((await meetingOf(r, id)).state).toBe("closed");
+      const acts = await tasksOf(r, "meeting-action");
+      expect(acts).toHaveLength(ACTIONS.length);
+      expect(acts.every((t) => t.state === "queued" && t.key === id))
+        .toBe(true);
+    });
+});
+
+describe("meeting_read refuses", () => {
+  it("a task that is not the meeting's", async () => {
+    const r = await meetingRig();
+    const { id } = await callIdeas(r);
+    const own = await runFor(r, "copywriter", "start", "creative-brief");
+    const a = ask(await own.host.call("meeting_read", { client: CLIENT,
+      meeting: id }));
+    expect(a.message).toMatch(/^not-your-task/);
+  });
+});

@@ -14,7 +14,10 @@ A read-only call to the ElevenLabs shared-voice listing, language
 voice carries an `ar-AE` locale, and the accent filter `emirati`
 returned none; every Gulf voice is labelled `ar-SA`. A label is the
 uploader's own word, not a test. [S23][unverified: no one has heard
-them]. The agent cannot hear; the shortlist is data only.
+them]. The agent cannot hear; the shortlist is data only. The one
+dated listening note (Gemini, 2026-12-10, previews only) scored
+Hamad 5, Dana 5, Mohammed 5 (Modern Standard), Yousuf 4.8 and
+Khalifa 3 of 5; the rest of the list is untested.
 
 ## Candidates by job (read 2026-12-10)
 
@@ -26,7 +29,13 @@ Advertising and short films:
   most used of the 27 (134 million characters in a year); notice 90;
   moderated.
 - Khalifa Emirati, `pu898dCezKb5nwKM5RJV`: man, middle-aged,
-  narration; notice 730; moderated.
+  narration; notice 730; moderated. Set aside: Gemini heard one
+  short preview line on 2026-12-10, "clearly an Emirati accent
+  but a robotic rhythm", 3 of 5 (listening note in
+  `docs/benchmarks/routes/g20-arabic-gulf-voice-and-lipsync.md`).
+  Gemini is not a native listener, so this is a screen, not a
+  verdict: not cast unless a native listener hears it on the
+  client's own line and clears it. [judgment]
 - Mohammed, "Emirati", `cWKuRwIA5GW57OPMLC3A`: man, middle-aged,
   narration; notice 730; moderated.
 - Yousuf, "Cinematic Emirati Narrator", `WcswLmU3iGeMrhxfWXKN`: man,
@@ -81,11 +90,13 @@ the pass. [judgment]
 
 Daleel Home Care wants a Gulf voice for an Abu Dhabi spot. The sheet
 says white dialect with one Gulf greeting. Shortlist: Fares, Sahl and
-Khalifa. Each reads the price line ("من مئتين وتسعين درهماً"), the
+Hamad (the best screen score on the list, 5 of 5 on previews; Khalifa
+is set aside above). Each reads the price line ("من مئتين وتسعين درهماً"), the
 brand name and the phone line. Khalid's reader (Mariam) reads the script;
 Gemini's transcript and Emirati accent rating fill the sheet; Sahl wins on the
-number line and calm tone. Notice period is not stated, so the
+number line and calm tone. Notice period is not stated for Sahl, so the
 approved audio is archived and a second voice is named as a spare.
+No voice here is cleared until a native listener passes it.
 
 Guidance for marketers, not legal advice; confirm with the regulator
 or counsel before acting.

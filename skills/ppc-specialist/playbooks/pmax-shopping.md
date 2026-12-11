@@ -1,5 +1,7 @@
 # Playbook: build Performance Max and Shopping
 
+Verified: 2026-12-10
+
 ## Trigger
 
 The client sells products from a feed, or the plan uses Google's
@@ -32,13 +34,20 @@ automated cross-channel campaign.
    modes are New Customer Value (recommended for online sales) and New
    Customer Only [S27]. Choose by whether repeat buyers should be
    excluded.
-7. Brand control: add brand exclusions at account level to keep the
-   campaign off brand terms; remember exclusions reduce reach
-   [S27]. Add account-level negatives (up to 1,000) which also
-   apply here [S25]. Negatives reach Search and Shopping inventory only,
-   not YouTube or display [S124].
-8. Search themes: add as hints; exact-match Search campaigns take
-   priority over this campaign [S27].
+7. Brand control: use brand exclusions to keep the campaign off brand
+   terms. They apply to Search, Shopping and YouTube search inventory,
+   and Shopping ads can be allowed on excluded brands [S803]. Exclusions
+   reduce reach, so audit them each quarter [S27]. Negative keywords are
+   the second tool: account-level (up to 1,000) apply to every
+   campaign [S25]; campaign-level lists apply to PMax Search and
+   Shopping inventory only, never YouTube or display [S124][S805].
+   Exclusions are the tool for brand names; negatives are for other
+   unwanted terms such as "free" or "jobs" [judgment]. Done when each
+   campaign shows its exclusion lists and one named owner for them.
+8. Search themes: add as hints, now up to 50 an asset group; exact-match
+   Search campaigns take priority over this campaign [S27][S805]. Read
+   the search terms report, now open for all PMax campaigns, in week 2
+   and week 4 [S805]. Done when irrelevant terms are on a list.
 9. Final URL expansion: turn off for regulated or price-sensitive
    offers, or add URL rules; you remain responsible for the
    destinations [S27].
@@ -48,6 +57,32 @@ automated cross-channel campaign.
     [bidding](../frameworks/bidding.md).
 
 ## Decision points
+
+- Lead-gen PMax (no feed): bid on one funnel stage, value-based only
+  with a goal at 15 or more conversions in 30 days, and wait 1 to 2 weeks
+  (up to 6 when volume is low) before major changes [S804]. Import the
+  qualified lead, not the form fill
+  ([lead signals](../frameworks/google-lead-signals.md)).
+- Lead-gen with a new-customer aim: the new-customer-only mode suits
+  non-purchase goals; give repeat contacts their own campaign [S806].
+- Controls shipped in 2025: age and device targeting are fully
+  available, gender in beta, campaign-level negative lists, and a channel
+  performance report; reporting of final URL expansion assets is added
+  [S805][S809]. Use them before moving a client to another campaign type.
+- Consolidate: one campaign per distinct budget, target or goal; split
+  themes into asset groups, not campaigns [S806]. Change rules are in
+  [Google scaling rules](../frameworks/google-scaling-rules.md).
+- Auto-generated video: if you supply no video, PMax may generate one
+  under the client's name; upload your own, or ask the Google
+  representative to opt out for feed-only campaigns [S804]. Check
+  generated assets weekly against the claims file.
+- Ad Strength: Google reports 6% more conversions on average at
+  Excellent, and 12% with at least one video [S804][S806]; these are
+  Google's figures, so treat them as a reason to supply assets, not as a
+  forecast.
+- Customer Match: Google reports an average 5.3% conversion uplift from
+  list signals [S806]; the list needs consent
+  ([compliance](../../compliance/SKILL.md)).
 
 - Regulated or restricted audiences: PMax can exclude age and gender, and
   household income in beta for some advertisers [unverified]; for a

@@ -4,8 +4,9 @@ import { Card } from "../../../components/ui/card";
 import { requireOperator } from "../../../server/seat";
 import { signupWorld } from "../../../server/signup";
 import { markPaid } from "./actions";
+import { pageTitle } from "../../../lib/page-title";
 
-export const metadata = { title: "Orders" };
+export const generateMetadata = pageTitle("operatorOrders");
 
 export default async function Orders() {
   await requireOperator();

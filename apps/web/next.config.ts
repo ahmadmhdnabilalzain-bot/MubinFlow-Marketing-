@@ -1,9 +1,14 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { normaliseBase } from "./src/lib/base-path";
 
 const withIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
+const basePath = normaliseBase(process.env.MARKETING_BASE_PATH);
+
 const config: NextConfig = {
+  ...(basePath ? { basePath } : {}),
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   poweredByHeader: false,
   agentRules: false,
   distDir: process.env.NEXT_DIST_DIR ?? ".next",

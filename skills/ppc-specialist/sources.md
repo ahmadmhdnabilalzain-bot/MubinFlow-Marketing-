@@ -1151,3 +1151,649 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: no asserting personal attributes; page not rendered here
+## S145
+- title: About Meta's Aggregated Event Measurement
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/721422165168355
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: iOS 14+ event protocol; CAPI events may fall under its limits;
+  no ranking of eight website events, no value sets, no domain
+  verification needed for event setup; app events: no custom event
+  optimisation; undated changes; "as of 9 October 2024" note
+## S146
+- title: About bid strategies
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/1619591734742116
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: spend, goal and manual bidding; 50 to 100 weekly conversions
+## S147
+- title: About bid cap
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/272503946776144
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: bid cap per estimated action; cost goal as alternative
+## S148
+- title: About cost and bid controls
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/491846184627504
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 3 full days on iOS 14.5+; ROAS goal needs value optimisation
+## S149
+- title: About Advantage+ campaign budget
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/153514848493595
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: needs 2 or more ad sets; analyse at campaign level
+## S150
+- title: Best practices for Advantage+ campaign budget
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/2177212182495139
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 70 ad set limit; no manual pauses; spend limits sparingly
+## S151
+- title: About campaign budgets and ad set budgets
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/458847204894307
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: when to use each budget type
+## S152
+- title: About daily budgets
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/190490051321426
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: week Sunday to Saturday; 75% daily flex; 175% day and 7x week limits
+## S153
+- title: About lifetime budgets
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/1844835042445690
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: lifetime budget behaviour and use
+## S154
+- title: About changing your daily budget
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/525189242169568
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: mid-week proration; 25% flexibility; worked example
+## S155
+- title: Best practices for minimum budgets
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/203183363050448
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 5x cost goal floor; lifetime budget lowering rule
+## S156
+- title: About ad account spending limits
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/141820733085330
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: lifetime cap; ads pause but show active; reset options
+## S157
+- title: How do I reset the amount spent toward my account spending limit?
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/1892523930869907
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: manual reset; about 15 minutes; no automatic reset
+## S158
+- title: About ads in review
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/204798856225114
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: review within 24 hours usually; edits that trigger re-review
+## S159
+- title: Why some ads are approved, then rejected
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/133691315402558
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: re-review reasons; no notice unless a breach
+## S160
+- title: About scheduling ads
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/1037425549606837
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: review first; schedule behaviour
+## S161
+- title: About event match quality
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/765081237991954
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 0 to 10 score; 48 hours; parameter priorities
+## S162
+- title: About automated rules in Meta Ads Manager
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/1694779440789213
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: rules check and act; still monitor results
+## S163
+- title: When to use domain verification to verify your business
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/245311299870862
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: reasons to verify a domain
+## S164
+- title: About two-factor authentication for your business portfolio
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/865384580786591
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: may be required to publish ads; 90-day portfolios
+## S165
+- title: What are the ad account permission roles in Meta Ads Manager?
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/155909647811305
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Admin, Advertiser, Analyst
+## S166
+- title: Best practices for ad account permissions
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/1143109949216644
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: permissions managed in the portfolio once added
+## S167
+- title: Give a partner access to business assets in your business portfolio
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/1717412048538897
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: partner access by portfolio ID; partial access tasks
+## S168
+- title: About Advantage+ audience
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/273363992030035
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: Meta cost-per-result figures; A/B test advice; not retargeting
+## S169
+- title: Best practices for dynamic creative ads in Meta Ads Manager
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/257326614846024
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: up to 10 assets; June 2024 limit for sales and app; sound-off design
+## S170
+- title: About the flexible ad format
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/835561738423867
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: up to 10 images and videos; objectives and conversion locations
+## S171
+- title: About the Meta Ad Library
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/2405092116183307
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: what the library shows; active ads; no results data
+## S172
+- title: Navigate to breakdowns in Meta Ads Manager to understand ad performance
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/1798966537090251
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: breakdowns by delivery, time and action; modelling
+## S173
+- title: About multiple attribution settings
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/861727694396009
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: attribution setting is per ad set; how to view it
+## S174
+- title: About getting charged
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/146070805942156
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: charge choice; new accounts impression minimum
+## S175
+- title: Add the Meta Pixel with Google Tag Manager
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/1021909254506499
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: pixel install through a tag manager
+
+## S300
+- title: Investigate report discrepancies
+- publisher: Google Ad Manager Help
+- url: https://support.google.com/admanager/answer/6160380
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: same range and time zone; up to 20% third-party; under 2% with its
+  own tag type; investigate while live
+
+## S301
+- title: Reporting Discrepancies
+- publisher: Display & Video 360 Help
+- url: https://support.google.com/displayvideo/answer/2721749
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: counting points; 48-72 hour screen movement; compare generated
+  reports; over 1,000 impressions
+
+## S302
+- title: Click and impression counting discrepancies
+- publisher: Campaign Manager 360 Help
+- url: https://support.google.com/dcm/answer/2835377
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: up to 20% normal; causes; under 1,000 impressions not investigated;
+  evidence pack
+
+## S303
+- title: Counting impressions and clicks
+- publisher: Google Ad Manager Help
+- url: https://support.google.com/admanager/answer/2521337
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: clicks without impressions points to tracker set-up fault
+
+## S304
+- title: Begin-to-render impression counting for display ads
+- publisher: Google Ad Manager Help
+- url: https://support.google.com/admanager/answer/16896667
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: display counting moves to begin to render on 17 February 2027
+
+## S305
+- title: Browser and proxy server caching
+- publisher: Campaign Manager 360 Help
+- url: https://support.google.com/campaignmanager/answer/2837435
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: cache-buster purpose and macro; cached ads not logged
+
+## S306
+- title: Filtering invalid traffic to ensure quality
+- publisher: Display & Video 360 Help
+- url: https://support.google.com/displayvideo/answer/6076504
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: GIVT and SIVT classes; pre-bid and post-serve filtering; credit
+
+## S307
+- title: Troubleshoot Ad Manager line item delivery
+- publisher: Google Ad Manager Help
+- url: https://support.google.com/admanager/answer/7066157
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: non-delivery causes: caps, priority, exclusions; deal types
+
+## S308
+- title: 4As/IAB Standard Terms and Conditions v3.0 (media buys one year or
+  less)
+- publisher: IAB and 4A's
+- url: https://www.iab.com/wp-content/uploads/2015/06/IAB_4As-tsandcs-FINAL.pdf
+- published: 2010-02
+- retrieved: 2026-12-10
+- tier: P
+- supports: IO fields, make-goods, 10% bonus cap, 14 and 7 day cancellation,
+  invoice timing
+
+## S309
+- title: MRC Viewable Ad Impression Measurement Guidelines v1.0
+- publisher: Media Rating Council with IAB
+- url: https://www.iab.com/wp-content/uploads/2015/06/MRC-Viewable-Ad-Impression-Measurement-Guideline.pdf
+- published: 2014-06-30
+- retrieved: 2026-12-10
+- tier: P
+- supports: 50% of pixels for 1 second display, 2 seconds video; 30% for 242,500
+  pixels or more
+
+## S310
+- title: Authorized Digital Sellers with ads.txt and app-ads.txt
+- publisher: IAB Tech Lab
+- url: https://iabtechlab.com/ads-txt/
+- published: 2026-09-14
+- retrieved: 2026-12-10
+- tier: P
+- supports: ads.txt 1.1 owner and manager domains; app-ads.txt
+
+## S311
+- title: sellers.json
+- publisher: IAB Tech Lab
+- url: https://iabtechlab.com/standards/sellers-json/
+- published: 2026-10-07
+- retrieved: 2026-12-10
+- tier: P
+- supports: buyers can identify direct sellers and intermediaries
+
+## S312
+- title: Digital Video Ad Serving Template (VAST)
+- publisher: IAB Tech Lab
+- url: https://iabtechlab.com/standards/vast/
+- published: 2024-07-18
+- retrieved: 2026-12-10
+- tier: P
+- supports: VAST versions; SIMID replaces VPAID; CTV addendum
+
+## S313
+- title: OM (Open Measurement) SDK
+- publisher: IAB Tech Lab
+- url: https://iabtechlab.com/standards/open-measurement-sdk/
+- published: 2026-11-10
+- retrieved: 2026-12-10
+- tier: P
+- supports: impression and verification signals; CTV and device attestation
+
+## S314
+- title: The Anatomy of a Video Impression
+- publisher: IAB
+- url: https://www.iab.com/wp-content/uploads/2024/12/IAB_Anatomy_of_a_Video_Impression_December_2024.pdf
+- published: 2024-12
+- retrieved: 2026-12-10
+- tier: P
+- supports: ad must load and begin to render to count
+
+## S315
+- title: MRC Issues Final Invalid Traffic Detection and Filtration Guidelines
+  Addendum
+- publisher: IAB (announcing MRC guidelines)
+- url: https://www.iab.com/news/invalidtraffic/
+- published: 2015-10-29
+- retrieved: 2026-12-10
+- tier: P
+- supports: IVT guidelines apply to accredited measurers; GIVT and SIVT
+
+
+## S801
+- title: Pricing on the WhatsApp Business Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: per-message pricing, free entry point window up to 7 days, service
+  tier; UAE AED rate card effective 1 Oct 2026 (page updated 2 Dec 2026);
+  a 72-hour click window; service-free conflict with the card, unresolved
+
+## S802
+- title: Upcoming pricing updates for Meta Business Agent, service and utility
+  messages
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: service and utility reply charges from 1 October 2026; agent per
+  token
+
+## S803
+- title: Apply brand exclusions to Performance Max or Search campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/14505308
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: brand exclusions scope; move into AI Max for Search
+
+## S804
+- title: Performance Max best practices for lead generation
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13775965
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: one funnel stage, learning time, 15 conversions, auto video
+
+## S805
+- title: Unlock more visibility and control in Performance Max
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/16451273
+- published: 2025-08-07
+- retrieved: 2026-12-10
+- tier: P
+- supports: campaign negative lists, 50 search themes, search terms report,
+  controls
+
+## S806
+- title: Answering your top questions about Performance Max
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/14587068
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: consolidation, new customer mode, Customer Match and video figures
+
+## S807
+- title: Demand Gen campaign performance guide
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/16797388
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: 10 times CPA budget, 15 percent change limit, 50 conversions, 80
+  percent
+
+## S808
+- title: About Demand Gen campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13695777
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: channels, lookalikes, product feed, USD 5 minimum, lift measurement
+
+## S809
+- title: Google Ads Highlights of 2025
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/16756291
+- published: 2025-12-08
+- retrieved: 2026-12-10
+- tier: P
+- supports: Smart Bidding Exploration, partner reporting, creator hub, AI Max
+  updates
+
+## S810
+- title: LinkedIn predictive audiences
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a1631056
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: source types, 300 to 300,000 rows, over 300 members
+
+## S811
+- title: Use your Revenue Attribution Report in Business Manager
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a715191
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: CRM connection, revenue won, ROAS and pipeline metrics
+
+## S812
+- title: About the lead generation objective
+- publisher: TikTok Ads Manager
+- url: https://ads.tiktok.com/help/article/lead-generation-objective?lang=en
+- published: 2026-01
+- retrieved: 2026-12-10
+- tier: P
+- supports: instant form, own-site form, DM redirect, CRM sync
+
+## S813
+- title: Best practices for Smart+ Lead Generation Campaigns
+- publisher: TikTok Ads Manager
+- url: https://ads.tiktok.com/help/article/best-practices-for-smart-lead-generation-campaigns
+- published: 2025-07
+- retrieved: 2026-12-10
+- tier: P
+- supports: 10 times CPA budget, 7 days no edits, cost cap, dayparting
+
+## S814
+- title: Updates to Cryptocurrencies and related products policy (October 2026)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/18785604
+- published: 2026-10
+- retrieved: 2026-12-10
+- tier: P
+- supports: UAE licences CMA DFSA FSRA VARA and Google certification from 21
+  October 2026
+
+## S815
+- title: About enhanced conversions for leads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/15713840
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: hashed lead data with imports; Data Manager API from 15 June 2026
+
+## S816
+- title: Document requirements for advertiser verification
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/9872280
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: documents must match payments profile; upload in interface
+
+## S817
+- title: Ad Squads
+- publisher: Snap for Developers
+- url: https://developers.snap.com/marketing-api/Ads-API/ad-squads
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: ad squad minimum daily budget and bid strategies
+
+## S819
+- title: UAE introduces mandatory advertiser permit for content creators
+- publisher: Al Tamimi and Company
+- url: https://www.tamimi.com/law-update/technology-edition/articles/uae-introduces-mandatory-advertiser-permit-for-content-creators/
+- published: 2025
+- retrieved: 2026-12-10
+- tier: S
+- supports: permit scope, permit number display, fines from AED 20,000
+
+## S820
+- title: National Media Authority
+- publisher: National Media Authority
+- url: https://uaemc.gov.ae/en
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: regulator name and its media content standards pages
+
+## S821
+- title: Performance Max campaigns specs and format requirements
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17091269
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: asset counts, business name rule, final URL expansion note
+
+## S824
+- title: Search campaigns specs and format requirements
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17092074
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: business name and logo assets; RSA limits
+
+## S826
+- title: Create A/B experiments for Demand Gen campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13719071
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: one variable, 50 conversions an arm, no budget tests
+
+## S827
+- title: Introducing new verification requirements for certain financial
+  services advertisers (June 2026)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/17127726
+- published: 2026-06-23
+- retrieved: 2026-12-10
+- tier: P
+- supports: new G2 verification covers 24 European markets
+
+## S828
+- title: About bulk import and export for Smart+ campaigns
+- publisher: TikTok Ads Manager
+- url: https://ads.tiktok.com/resources/help/article/about-bulk-import-and-export-for-smart-plus-campaigns
+- published: 2025-11
+- retrieved: 2026-12-10
+- tier: P
+- supports: required declaration for AI content creatives
+
+## S829
+- title: How to use Generate with AI for Smart+ campaigns
+- publisher: TikTok Ads Manager
+- url: https://ads.tiktok.com/help/article/how-to-use-generate-with-ai-for-smart-campaigns
+- published: 2025-04
+- retrieved: 2026-12-10
+- tier: P
+- supports: AI videos labelled; not editable in tool
+
+## S830
+- title: Exchange Rates
+- publisher: Central Bank of the UAE
+- url: https://centralbank.ae/en/forex-eibor/exchange-rates/
+- published: 2026-12-10
+- retrieved: 2026-12-11
+- tier: P
+- supports: US dollar 3.6725 AED

@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { withBase } from "../../lib/base-path";
 import { redirect } from "next/navigation";
 import { devSignIn, sendSignInLink } from "../auth-actions";
 import { Button } from "../../components/ui/button";
@@ -7,8 +8,9 @@ import { LangSwitch } from "../../components/lang-switch";
 import { config, ConfigError, kit } from "../../server/host";
 import { authOf, scriptedLink } from "../../server/auth";
 import { currentSeat } from "../../server/seat";
+import { pageTitle } from "../../lib/page-title";
 
-export const metadata = { title: "Sign in" };
+export const generateMetadata = pageTitle("signIn");
 
 export default async function SignIn({ searchParams }:
   { searchParams: Promise<{ error?: string; sent?: string;
@@ -16,6 +18,7 @@ export default async function SignIn({ searchParams }:
   if (await currentSeat()) redirect("/");
   const t = await getTranslations("signIn");
   const { error, sent, for: who } = await searchParams;
+  const link = who ? scriptedLink(who) : undefined;
   let dev: { key: string; label: string }[] = [];
   let connected = false;
   let problem: string | null = null;
@@ -64,8 +67,8 @@ export default async function SignIn({ searchParams }:
         <p className="mt-1 text-sm text-ink-2">{t("sentLead")}</p>
         {auth.scripted ? <p className="mt-3 text-xs text-ink-3"
           data-testid="scripted-link">{t("scriptedNote")}{" "}
-          {who && scriptedLink(who) ? <a className="underline" dir="ltr"
-            href={scriptedLink(who)}>{scriptedLink(who)}</a> : null}
+          {link ? <a className="underline" dir="ltr"
+            href={withBase(link)}>{link}</a> : null}
         </p> : null}</div>
         : <form action={sendSignInLink} className="flex flex-col gap-3">
           <p className="text-sm text-ink-2">{t("emailLead")}</p>

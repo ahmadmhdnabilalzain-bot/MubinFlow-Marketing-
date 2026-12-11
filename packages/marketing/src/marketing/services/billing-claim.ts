@@ -11,7 +11,9 @@ import {
 } from "../ports";
 import { marketingNow, marketingTellOperator } from "./common";
 import { marketingInvoiceFor } from "./billing-invoice";
-import type { MarketingBillingEnv } from "./billing-types";
+import {
+  marketingApprovalOf, type MarketingBillingEnv,
+} from "./billing-types";
 
 /** The default age, in minutes, at which an unknown claim is given up. */
 export const MARKETING_CLAIM_MINUTES = 5;
@@ -24,7 +26,7 @@ export type MarketingClaimOutcome =
 /** Whose approval the claim is, and what puts it in force. */
 export type MarketingClaimOwner = {
   client: string; approval: string;
-  bind: (tx: MarketingStoreOps, chargeId: string) =>
+  bind: (tx: MarketingStoreOps, chargeId: string, state?: string) =>
   Promise<MarketingAnswer<object, string>>;
 };
 
@@ -39,7 +41,7 @@ async function apply(e: MarketingBillingEnv, o: MarketingClaimOwner,
     if (cur.record.state !== "pending") return marketingOk();
     const next = MarketingCharge.parse({ ...cur.record, ...change });
     if (bindIt) {
-      const b = await o.bind(s, held.id);
+      const b = await o.bind(s, held.id, change.state);
       if (!b.ok && b.code !== "exists") return b;
     }
     const w = await s.replace(o.client, "charge", next, cur.version);
@@ -60,9 +62,7 @@ async function pay(e: MarketingBillingEnv, o: MarketingClaimOwner,
   if (!day.ok || !issued || !issued.ok) return { kind: "wait" };
   const invoice = marketingInvoiceFor({ issued: issued.invoiceNumber,
     gross: held.amount, date: day.date, tax: s.tax });
-  const own = held.for.kind === "plan"
-    ? held.for.planApproval === o.approval
-    : held.for.topUp === o.approval;
+  const own = marketingApprovalOf(held) === o.approval;
   const done = invoice ? await apply(e, o, held, { state: "succeeded",
     providerRef: ref.providerRef, chargedAt: ref.at, invoice }, own)
     : null;

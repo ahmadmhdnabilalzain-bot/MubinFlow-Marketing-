@@ -22,6 +22,8 @@ export const MARKETING_PLATFORM_KIND = {
   linkedin: "publishing",
   snapchat: "publishing",
   "google-business-profile": "publishing",
+  threads: "publishing",
+  pinterest: "publishing",
   "meta-ads": "advertising",
   "tiktok-ads": "advertising",
   "google-ads": "advertising",

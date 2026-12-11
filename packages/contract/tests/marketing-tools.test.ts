@@ -33,13 +33,17 @@ const at = (s: { safeParse(v: unknown): any }, v: unknown) =>
 describe("MARKETING_TOOLS", () => {
   it("names the tools, each with an input and a description", () => {
     expect(Object.keys(MARKETING_TOOLS).sort()).toEqual([
-      "ad_build", "alarm_answer", "artifact_read", "artifact_submit",
-      "brand_kit", "comment_moderate", "escalate", "film_finish",
-      "hour_to_post",
-      "intake_read", "learning_note", "media_make", "media_render",
-      "message_send", "platform_read", "public_read", "release_request",
+      "ad_build", "ad_math", "alarm_answer", "artifact_read",
+      "artifact_submit", "brand_kit", "comment_moderate", "consult",
+      "consult_answer", "escalate", "film_finish", "hour_to_post",
+      "intake_read", "learning_note", "lesson_decide", "lesson_list",
+      "lesson_propose", "media_make", "media_render",
+      "meeting_call", "meeting_close", "meeting_contribute",
+      "meeting_read", "message_send", "platform_read", "public_read",
+      "release_request",
       "reply_send", "review_record", "signoff_decide", "site_look",
-      "site_speed", "site_survey", "targets_project", "task_update"]);
+      "site_speed", "site_survey", "social_report", "spend_watch",
+      "targets_project", "task_update", "web_capture", "web_read"]);
     for (const [name, t] of Object.entries(MARKETING_TOOLS) as
       [string, ToolRow][]) {
       expect(t.description.length).toBeGreaterThan(10);
@@ -468,3 +472,33 @@ describe("platform_read: dates, metrics and a specification", () => {
   });
 });
 
+
+describe("the web tools' inputs", () => {
+  const read = MARKETING_TOOLS.web_read.input;
+  const cap = MARKETING_TOOLS.web_capture.input;
+  it("takes three modes; a crawl is cut to ten pages by the host", () => {
+    const ok = { mode: "crawl", address: "https://example.com/" };
+    expect(read.safeParse(ok).success).toBe(true);
+    expect(read.safeParse({ ...ok, limit: 10 }).success).toBe(true);
+    expect(read.safeParse({ ...ok, limit: 51 }).success).toBe(false);
+    expect(read.safeParse({ ...ok, mode: "post" }).success).toBe(false);
+    expect(read.safeParse({ ...ok, form: {} }).success).toBe(false);
+  });
+  it("asks a capture for an address, a size and a recording", () => {
+    const a = "https://example.com/";
+    expect(cap.safeParse({ address: a }).success).toBe(true);
+    expect(cap.safeParse({ address: a, video: true, phoneOnly: true })
+      .success).toBe(true);
+    expect(cap.safeParse({ address: a, out: "/tmp" }).success).toBe(false);
+  });
+  it("takes a glance, which is one look: no size, no recording", () => {
+    const a = "https://www.instagram.com/sandcafe/";
+    expect(cap.safeParse({ address: a, glance: true }).success).toBe(true);
+    expect(cap.safeParse({ address: a, glance: true, video: true })
+      .success).toBe(false);
+    expect(cap.safeParse({ address: a, glance: true, phoneOnly: true })
+      .success).toBe(false);
+    expect(cap.safeParse({ address: a, glance: false, video: true })
+      .success).toBe(true);
+  });
+});

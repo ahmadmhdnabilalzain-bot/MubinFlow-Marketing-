@@ -71,8 +71,10 @@ export function fellShort(d: RunData): string {
     if (["blocked", "failed"].includes(t.state)) refused.push(`${runLink(t)}`
       + `: the task is ${esc(t.state)}${t.blockedReason ? `: ${esc(
         t.blockedReason)}` : ""}.`);
-    for (const c of callsOf(d, t.id).filter((x) => x.name === "escalate")) {
-      refused.push(`${runLink(t)}: escalated: ${esc(JSON.stringify(
+    for (const c of callsOf(d, t.id).filter((x) =>
+      x.name === "escalate" || x.name === "consult")) {
+      refused.push(`${runLink(t)}: ${c.name === "consult" ? "consulted"
+        : "escalated"}: ${esc(JSON.stringify(
         c.input).slice(0, 300))}`);
     }
   }

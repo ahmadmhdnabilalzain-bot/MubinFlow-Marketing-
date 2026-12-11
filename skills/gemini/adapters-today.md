@@ -66,7 +66,8 @@ viewer's cap, and its estimate with it, is a later code unit.
 
 - Model `gemini-omni-1.2-flash` only; 16:9 or 9:16 within 2 percent;
   3 to 15 whole seconds; MP4 only; resolution from the shorter side
-  (360p, 720p, 1080p, 4k).
+  (360p, 720p, 1080p, 4k). 4k is refused unless the request carries
+  `fourK`, set only when the client's brief asks for 4K in writing.
 - Above 720p it requires `uri` delivery with `store: true`; at 720p and
   below it asks for inline data with `store: false`.
 - Up to 6 reference images, sent inline as images before the text.
@@ -98,7 +99,8 @@ viewer's cap, and its estimate with it, is a later code unit.
   table; PNG or JPEG; `thinking_level: minimal`, `store: false`; sends a
   dated `api-revision` header.
 - Cost from usage when reported, else table (1K 1,120 tokens, 2K 1,680,
-  4K 3,780 at USD 30 per million).
+  4K 3,780 at USD 30 per million). The 4K size is refused without
+  `fourK`, as for film.
 
 ### Not yet supported (picture)
 

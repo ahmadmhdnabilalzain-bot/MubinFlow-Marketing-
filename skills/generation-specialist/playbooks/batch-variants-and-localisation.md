@@ -33,11 +33,15 @@ Copywriter and Arabic Editor, the reserve.
    the ratio, so a result in a platform report maps back to the row.
 5. Give each variant a cost line: its estimate, its attempts (1 or 2), and
    its stop. A variant over its cap is dropped, not rescued.
-6. Generate the base ratio once, then resize by the cheapest true route:
-   reframe the film with the host's Reframe where the subject survives; for
-   a still, re-make at the new ratio from the same anchor with the ratio
-   as a field, not by cropping a face or product [S31]. Test that the key
-   area still sits in each placement's safe zone (`platform-specs`).
+6. Generate the base ratio once, then resize that same piece
+   (`LEDGER.md` 4df): reframe the film with the host's Reframe where the
+   subject survives; for a still, crop where the key area survives, or
+   extend with the host's Outpaint to the new ratio [S31]. Never crop a
+   face or a product label. A re-make at the new ratio from the same
+   anchor is the stated fall-back, used only when crop and extend fail
+   the placement's accept rows; the plan names it and its cost. Test
+   that the key area still sits in each placement's safe zone
+   (`platform-specs`).
 7. Language is a separate asset, not a swap. Arabic is right-to-left: the
    layout, the clean area and the voice change. The model never draws the Arabic
    lettering; the Graphic Designer or editor places it. For voice, make the
@@ -80,7 +84,8 @@ first wave is four stills, and the rest wait for the first reads.
 ## Failure modes
 
 - Eight variants that differ only in colour.
-- Cropping a product label to fit a ratio.
+- Cropping a product label to fit a ratio; re-making every ratio as a
+  new generation.
 - Machine-written Arabic on the image.
 - No name rule, so a report cannot be matched to an asset.
 

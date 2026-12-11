@@ -1,0 +1,102 @@
+// One guarded browser window on one page. It reuses the guard of
+// `site-look`: the door that resolves and judges every name, the
+// watcher that refuses every send, and the sign-in wall rule.
+import { chromium, type Browser, type BrowserContext, type Page }
+  from "playwright-core";
+import { findChromium } from "../../site-look/src/chromium";
+import { makeGuard } from "../../site-look/src/guard";
+import { watch, type Net } from "../../site-look/src/net";
+import { startDoor, type Door } from "../../site-look/src/proxy";
+import {
+  Failed, Refused, load, lock,
+} from "../../site-look/src/session";
+import { signInWall, WALL_WORDS } from "../../site-look/src/wall";
+import type { Gate } from "./gate";
+import type { CaptureOptions } from "./types";
+
+export const AGENT = "MubinFlow-Capture/1.0";
+export const SIZES = {
+  desktop: { w: 1440, h: 900, phone: false },
+  phone: { w: 390, h: 844, phone: true },
+} as const;
+export type SizeName = keyof typeof SIZES;
+const PHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
+  + `AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 `
+  + `Safari/604.1 ${AGENT}`;
+
+export type Kept = Map<string, { type: string; bytes: Buffer }>;
+export type Scene = { page: Page; context: BrowserContext; net: Net;
+  status: number; finalUrl: string; kept: Kept };
+
+/** The browser and its door, closed together. */
+export type Locked = { browser: Browser; door: Door;
+  refused: Map<string, string>; close(): Promise<void> };
+
+export async function lockedBrowser(o: CaptureOptions): Promise<Locked> {
+  const refused = new Map<string, string>();
+  const door = await startDoor({ ...(o.allowLocal ? { allowLocal: true }
+    : {}), ...(o.upstream ? { upstream: o.upstream } : {}),
+  refused: (h, w) => { refused.set(h.toLowerCase(), w); } });
+  const exe = o.chromium ?? findChromium();
+  if (!exe) { await door.close();
+    throw new Failed("no Chromium was found on this machine"); }
+  const browser = await chromium.launch({ executablePath: exe,
+    args: lock(door.address) }).catch(async (e) => { await door.close();
+    throw e; });
+  return { browser, door, refused, close: async () => { door.stop();
+    await browser.close().catch(() => undefined); await door.close(); } };
+}
+
+const KEEP = /^(image|video|audio)\//i;
+
+function keepBodies(page: Page, kept: Kept) {
+  let sum = 0;
+  page.on("response", (r) => { void (async () => {
+    const type = r.headers()["content-type"] ?? "";
+    if (!KEEP.test(type) || r.status() !== 200) return;
+    const body = await r.body().catch(() => null);
+    if (!body || body.length > 8e6 || sum + body.length > 40e6) return;
+    sum += body.length; kept.set(r.url(), { type, bytes: body });
+  })(); });
+}
+
+/** Opens a window in a size and loads the page in it, with no
+ * judgement of a sign-in wall: the caller reads `status` itself. */
+export async function openPage(l: Locked, o: CaptureOptions, url: string,
+  size: SizeName, hosts: string[], gate: Gate, ms: number,
+  video?: { dir: string }): Promise<Scene> {
+  const s = SIZES[size];
+  const context = await l.browser.newContext({
+    viewport: { width: s.w, height: s.h }, isMobile: s.phone,
+    hasTouch: s.phone, deviceScaleFactor: 1, serviceWorkers: "block",
+    userAgent: s.phone ? PHONE_UA : AGENT, acceptDownloads: false,
+    permissions: [], locale: "en-GB",
+    ...(video ? { recordVideo: { dir: video.dir,
+      size: { width: s.w, height: s.h } } } : {}) });
+  const page = await context.newPage();
+  const net = await watch(context, page, makeGuard(hosts,
+    o.allowLocal ? { allowLocal: true } : {}));
+  net.refused = l.refused; net.onStop = l.door.stop;
+  const kept: Kept = new Map();
+  if (o.assets) keepBodies(page, kept);
+  await gate.wait(new URL(url).hostname);
+  const status = await load(page, url, net, ms);
+  const end = new URL(page.url());
+  if (!hosts.includes(end.hostname.toLowerCase())) {
+    throw new Refused("the page left the site it was asked for"); }
+  return { page, context, net, status, finalUrl: page.url(), kept };
+}
+
+/** Opens a window in a size and loads the page in it; a sign-in
+ * wall refuses the capture. */
+export async function openScene(l: Locked, o: CaptureOptions, url: string,
+  size: SizeName, hosts: string[], gate: Gate, ms: number,
+  video?: { dir: string }): Promise<Scene> {
+  const sc = await openPage(l, o, url, size, hosts, gate, ms, video);
+  const wall = await signInWall(sc.page, sc.status, url);
+  if (wall !== null) throw new Refused(`behind a sign-in (${wall}): `
+    + WALL_WORDS);
+  return sc;
+}
+
+export { Failed, Refused };

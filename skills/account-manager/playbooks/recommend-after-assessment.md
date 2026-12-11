@@ -86,9 +86,10 @@ the summary, in one line.
 11. **Plan the tiers.** `lean`, `standard`, `ambitious`: a monthly
     sum for content and a monthly sum for boosting; which programme
     actions it holds; what it leaves out. A tier that holds a
-    publishing action states its plan: for each platform the tier
-    uses, the kinds of piece and how many a week, each with its
-    reason in one line. Choose them from the assessments and, where
+    publishing action states its plan: the kinds of piece and how
+    many a week, each made once and published on every platform the
+    tier uses in that platform's size, each with its reason in one
+    line. Choose them from the assessments and, where
     they exist, the leaders' rhythm and the targets, staying inside
     the sizing and inside what an account keeps (the product refuses
     a rhythm above its table and names the row). A tier that holds no

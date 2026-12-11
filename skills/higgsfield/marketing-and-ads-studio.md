@@ -43,7 +43,10 @@ ad concepts, each rendered as one image.
 - `image_urls` up to 10, product or visual references, downloadable
   without cookies; keep URLs valid during processing.
 - Renderer fixed: GPT Image 2.5 Flare, 2k, high quality; quality and
-  resolution are not inputs.
+  resolution are not inputs. We do not use Ads Studio for client
+  pictures: Flare is never offered, and with the renderer fixed we
+  cannot choose the model or size (4db). Use it to read the field
+  list only.
 - Output: `images` with `index` and `url`, plus an `errors` list for
   failed slots; process every item, not only the first.
 - Price: an illustration of about USD 0.084 an image, reconciled to

@@ -17,3 +17,28 @@ export { HEADER_READ, PLACES_LIMITS, YOUTUBE_LIMITS, PAGESPEED_LIMITS,
   estimatePlaces, estimateYoutube, youtubeKeepUntil, youtubeKeepable }
   from "./limits";
 
+// Read-only OAuth services: Search Console, GA4 Data API, Tag Manager.
+export { createReader, notRead } from "./gsc-auth";
+export type { OauthOptions, Reader } from "./gsc-auth";
+export { searchConsole } from "./gsc-inspect";
+export type { Inspection, SitemapRow } from "./gsc-inspect";
+export { queryWhy } from "./gsc-query";
+export type { GscQuery, GscReport, GscRow } from "./gsc-query";
+export { GSC_LIMITS, GSC_FIELDS, GA4_LIMITS, READ_SCOPES }
+  from "./gsc-limits";
+export { ga4, reportWhy, propertyId } from "./ga4-report";
+export type { Ga4Report, Ga4Request, Ga4Realtime } from "./ga4-report";
+export { GA4_REPORTS, GA4_DIMENSIONS, GA4_METRICS }
+  from "./ga4-standard";
+export { gtmRead } from "./gtm-read";
+
+// Google Ads, read only (API v26): see gads-limits.ts.
+export { adsRead, rangeWhy } from "./gads-read";
+export type { AdsRange, AdsTarget } from "./gads-read";
+export { createAdsReader, adsNotRead } from "./gads-auth";
+export type { AdsOptions, AdsOp } from "./gads-auth";
+export { ADS_VERSION, ADS_SEARCH, ADS_SCOPE, ADS_MAX_DAYS, adsBase }
+  from "./gads-limits";
+export { GAQL } from "./gads-query";
+export { figures, byDay } from "./gads-map";
+export type { Figures } from "./gads-map";

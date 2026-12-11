@@ -57,3 +57,47 @@ export * from "./figures-learning";
 export { marketingExpectedForPost } from "./toolhost-calendar";
 export { marketingFigureSteps } from "./orchestrator-figures";
 export * from "./compose";
+export * from "./prepublish";
+export * from "./prepublish-rules";
+export * from "./intake-guard-secrets";
+export * from "./intake-guard-hold";
+export * from "./intake-guard-cost";
+export * from "./social-report-types";
+export * from "./social-report-roll";
+export * from "./social-report-check";
+export * from "./social-report-read";
+export {
+  SAMPLING_DEFAULT as MARKETING_SAMPLING_DEFAULT,
+  samplingPick as marketingSamplingPick,
+  samplingRandom as marketingSamplingRandom,
+  samplingRisk as marketingSamplingRisk,
+} from "./sampling-pick";
+export type {
+  SamplingChoice as MarketingSamplingChoice,
+  SamplingLevel as MarketingSamplingLevel,
+  SamplingPiece as MarketingSamplingPiece,
+  SamplingPlan as MarketingSamplingPlan,
+} from "./sampling-pick";
+export {
+  SAMPLING_FIRST_ATTEMPT_AIM as MARKETING_FIRST_ATTEMPT_AIM,
+  samplingFirstAttempts as marketingFirstAttempts,
+} from "./sampling-report";
+export type {
+  FirstAttemptReport as MarketingFirstAttemptReport,
+  FirstAttemptRow as MarketingFirstAttemptRow,
+} from "./sampling-report";
+export * from "./creator-types";
+export * from "./creator-score";
+export * from "./creator-store";
+export * from "./lesson-store";
+export * from "./lesson-match";
+export * from "./orchestrator-lesson";
+export * from "./lead-types";
+export * from "./lead-make";
+export * from "./lead-batch";
+export * from "./hot-list";
+export * from "./first-shot-types";
+export * from "./first-shot-check";
+export * from "./first-shot-report";
+export * from "./first-shot-store";
+export * from "./first-shot-deliver";

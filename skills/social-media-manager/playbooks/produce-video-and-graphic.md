@@ -63,7 +63,8 @@ goes in the `publishing-log` row. The asset then follows the
 4. Music: business accounts use cleared libraries (TikTok's Commercial
    Music Library for business accounts [S88]); keep the source in the
    note.
-5. Export per platform: master 9:16 at 1080 x 1920; Facebook reels
+5. Export each platform's size from the one master: master 9:16 at
+   1080 x 1920; Facebook reels
    accept 1080 x 1920 at 24 to 60 fps [S72]; TikTok accepts 23 to 60
    fps and up to 4 GB [S84]; LinkedIn Page video runs 3 seconds to 10
    minutes with ratios from 1:2.4 to 2.4:1 [S24]. Done when each file

@@ -74,9 +74,13 @@ Page notes that bite:
 2. Train a Soul ID only from a person who has given written consent
    for AI likeness use, and for a client's own brand ambassador or
    an invented character; never a public figure (uae-use.md).
-3. Training set: 10 to 30 sharp pictures, varied angles, light and
-   expressions, one person per picture, no filters [judgment]; the
-   page allows 1 to 100 [S34].
+3. Training set: one rule for a real person and an invented
+   character alike. The only dated source, the create-character page
+   (retrieved 2026-12-10), allows 1 to 100 pictures [S34] and gives no
+   advised count. We use 10 to 30 sharp pictures, varied angles, light
+   and expressions, one person per picture, no filters [judgment].
+   Other counts seen in answers ("5 to 20", "20 to 80") have no page
+   behind them: not found, do not use.
 4. Fix seed and style while iterating on wording; change one thing
    at a time.
 5. Use batch 4 to choose among faces, then finish only the winner.

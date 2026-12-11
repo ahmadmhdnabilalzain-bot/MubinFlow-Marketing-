@@ -1,0 +1,68 @@
+# Playbook: make the stamp artwork
+
+## Trigger
+
+The client asks for company stamp or seal artwork, for a stamp maker or
+for a document. The output is artwork only. It is not a stamp, not an
+official seal, and not a signature.
+
+## Inputs
+
+The client's existing stamp (a clean scan or file), the exact names as
+the licence states them, the shape the client wants.
+
+## Steps
+
+1. Ask why they want it and who will use it. Done when the answer is on
+   the job note. The physical stamp comes from a stamp maker; whether an
+   authority accepts a given stamp, and where, is the client's to
+   confirm.
+2. Take the wording from the sheet: the name in both languages, exactly
+   as the existing stamp or licence states it. Done when each word is
+   copied, not retyped from memory.
+3. Draw vector artwork in one colour, round or rectangular, with the
+   name in both languages, from the registered fonts, outlined after the
+   Arabic is final. Never trace a photo of a stamp. Done when the SVG
+   passes the brand kit's checks for clean paths.
+4. Mono output: SVG and PDF in black, plus one named spot colour only
+   if the stamp maker asks. Done when both files open and scale without
+   loss.
+5. Keep thin strokes thick enough: an Arabic ring text under 8 pt loses
+   dots and joins in rubber or foil [judgment]. Done when a 1:1 proof at
+   the smallest size reads.
+6. Label the files: "artwork only, no legal effect". Done when the cover
+   note says so in these words.
+7. A digital stamp placed on a document is a design choice, not a
+   signature; do not present it as one. Done when the hand-off note says
+   so.
+
+## Decision points
+
+- Client says an authority requires a registered stamp: record it as the
+  client's own step; do not state or imply a rule.
+- Stamp wording differs from the licence: ask the client; do not
+  reconcile it yourself.
+- Client wants a signature image: refuse it as a kit item; a signature is
+  the signer's own act and not artwork we make.
+- National emblem or a ruler's image in a seal: `compliance` first.
+
+## Quality gate
+
+Vector only; wording matches the sheet; both languages present; no claim
+of legal effect anywhere; Arabic marked `[AU pending]` until checked.
+
+## Output
+
+SVG and PDF stamp artwork in `design-deliverable`, with the cover note.
+
+## Failure modes
+
+- Artwork redrawn from a scan with a changed spelling.
+- A stamp artwork placed on a contract by the agency; never do this.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.
+
+## Effort
+
+Two hours, plus the client's confirmation of wording.

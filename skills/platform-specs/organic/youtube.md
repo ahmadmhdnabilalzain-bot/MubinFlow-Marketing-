@@ -26,8 +26,10 @@ Verified: 2026-12-06
   Shorts thumbnails [S2].
 
 ## Thumbnails [S2]
-- Videos: 3840 x 2160 recommended, 640 px minimum width; 16:9.
-- Shorts: 2160 x 3840 recommended, 640 px minimum height; 9:16.
+- Videos: 3840 x 2160 recommended by YouTube, 640 px minimum width;
+  16:9. Make 1920 x 1080 unless the client's brief asks for 4K.
+- Shorts: 2160 x 3840 recommended by YouTube, 640 px minimum height;
+  9:16. Make 1080 x 1920 unless the client's brief asks for 4K.
 - Podcast playlists: 1:1.
 - JPG or PNG; up to 50 MB on desktop, 10 MB for podcast on mobile.
 - A vertical video with a 16:9 custom thumbnail is replaced by an

@@ -45,6 +45,9 @@ or mark it `not heard`; the phone and earphone listen is a person's.
 7. No sound without a recorded right: voice consent, track licence,
    a trending sound only by its commercial route.
 8. Name model, settings and seed of every generated sound.
+9. One sound mix per piece (ledger 4df): the mix is made once and
+   fitted to each platform's loudness and length; a platform's music
+   rules change the track, not the idea.
 
 ## Definition of done
 The sound-pass lists every voice, effect and music item with its asset

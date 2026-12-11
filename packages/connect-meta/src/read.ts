@@ -13,6 +13,7 @@ import type { MetaCtx } from "./ctx";
 import { dayBefore, daysBetween, isDay, minusDays } from "./days";
 import { FB_RENAMED, pageDays } from "./fb-page";
 import type { Ans } from "./graph";
+import { rivalAds } from "./ad-library";
 import { audience } from "./ig-audience";
 import {
   accountDays, DAY_METRICS, IG_GONE, IG_RENAMED, type NotRead,
@@ -116,6 +117,9 @@ export function metaReads(ctx: MetaCtx): Reads {
       const v = p.value;
       if (!isPlatform(v.platform)) return bad("platform");
       const q = v.question;
+      if (q === "rival-ads") {
+        return rivalAds(ctx, client, v.platform, v.params);
+      }
       if (q !== "results" && q !== "audiences") {
         return marketingRefuse("operation-not-offered",
           `the question "${q}" is not one this connector answers`);

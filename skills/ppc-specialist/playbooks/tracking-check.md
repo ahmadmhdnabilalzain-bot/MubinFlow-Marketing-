@@ -31,10 +31,23 @@ client's granted role (never a shared login), test device.
 6. Calls and chats: place a test call and send a test message; confirm
    each lands as a conversion or a logged event.
 7. Match quality: record Meta's event match quality and add hashed
-   email and phone where consent allows [S11].
+   email and phone where consent allows [S11]. Levers by Meta's priority:
+   email and click ID are high; phone, external ID, browser ID, country
+   and birth date medium; names and city low. The score runs 0 to 10 from
+   the last 48 hours of server events with website source [S161]. Send
+   the click ID and browser ID with every server event, and email and
+   phone on forms ([signals](../frameworks/conversion-signals.md)). Done
+   when the main event scores 6 or more or a reason is logged.
 8. Consent banner: confirm tags fire after consent and not before
    where the client's policy needs it; record consent-mode choice
    [S35].
+8a. Pixel install route: record how the pixel loads (store plugin, tag
+   manager, head code), check with Meta's Pixel Helper that one fire shows
+   per page, and that a plugin and manual code are not both installed
+   [S175].
+8b. Events: Meta no longer asks for a ranking of eight website events per
+   domain (help page read 11 Dec 2026) [S145]; check the optimisation
+   event is the deepest frequent one.
 9. Reconcile five test conversions with the client's record (sheet,
    CRM). Done when the counts match.
 10. Write the result in the build sheet, "Tracking verification".

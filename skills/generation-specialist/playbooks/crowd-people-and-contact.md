@@ -1,0 +1,84 @@
+# Playbook: two to five people, contact and crowds
+
+Verified: 2026-12-10
+
+## Trigger
+
+A piece shows two to five people together, people touching (a
+handshake, a hug, a hand on a shoulder), a group moving, or a crowd.
+Gap G17; route file `docs/benchmarks/routes/g17-*.md`. Built on
+[AI characters](ai-characters-across-shots.md),
+[people and consent](people-and-consent.md) and
+[make a full film](make-a-full-film.md).
+
+## Inputs
+
+One sheet for each AI character, each with its identity id; the shot
+list from the production plan; where a crowd is needed, a clip from the
+client or a licensed clip with its licence row. All people are AI
+characters; no real person is shown without the consent rows.
+
+## Steps
+
+1. Count the people the story needs in one frame and cut the number:
+   one or two in a shot is the safe range; three to five in a shot only
+   with the characters far enough apart to read; a crowd only from far.
+   Done when each shot row states people in frame.
+2. Contact is made by cuts, never as one generated take. For a
+   handshake: shot A, a hand reaches (character one, in frame); cut on
+   the movement; shot B, the hand is met (character two, close on the
+   hands, or the two hands only, from a start still); then a reaction
+   from each. For a hug, a hand on a shoulder or a pat: the approach,
+   the cut, the reaction, the held end. Done when no shot holds more
+   contact than a hand about to touch.
+3. Each character in a shot is named, with their own sheet and reference
+   in the references, one job each; two characters never share one
+   picture of a face. Cut-away pairs are matched in light, lens and
+   screen direction (the axis the plan marks).
+4. A group of up to five walking: make the shot in two halves (three
+   and two) with a locked still of each half and join them by a cut or
+   a wipe on a foreground object, or shoot wide and far so no face
+   needs to read. Check that every face is distinct and no limb merges.
+5. A crowd, in this order:
+   - the client's or licensed crowd clip, with titles and grade added;
+   - a wide generated crowd from far, faces blurred into light, with
+     the camera behind or above, short (a few seconds);
+   - a crowd of generic figures rendered in Blender for far shots;
+   - near cheering faces are not promised.
+   For small additions to a supplied clip (a banner, a few people,
+   light), use the video-edit mode of the model on the route
+   ([choose the model](choose-the-model.md)).
+6. Check hands, fingers, the contact point, and faces at first,
+   middle and last frame of every shot. Merged limbs or a swapped face
+   send the shot back to its still; it is not patched.
+7. Sound carries the contact: a hand-clasp or a cheer is placed in the
+   mix, in step with the cut (route `g13-*.md` in `docs/benchmarks/routes`).
+
+## Decision points
+
+- The brief says "five friends laughing round a table": offer three
+  shots of two or three people each, cut on a laugh, and a wide with
+  no faces read; say why in the note to the client.
+- A sports or event crowd for a named venue: the real venue footage
+  leads; a generated crowd in a real venue is a place claim too.
+- A client asks for a close hug in one take: say it is cut, and offer
+  the version; do not try five times on it.
+- Reference accounts that show clean contact are shot real; do not
+  quote them as a target for a generated take.
+
+## Output
+
+People-in-frame counts, the cut-on-action pairs, character sheet ids,
+the crowd source rows and licence rows, and the drift rows.
+
+## Failure modes
+
+- A contact take of one generation.
+- Five faces from one prompt with no sheets.
+- A crowd shown near, with faces that melt.
+- A licensed crowd with no licence row.
+
+## Effort
+
+An hour to plan the cuts; ten minutes a shot to check. Proof PT17 is
+the first test and is expected to fail at first.

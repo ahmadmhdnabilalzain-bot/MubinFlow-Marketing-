@@ -11,6 +11,7 @@ import {
 import {
   marketingDoor, marketingRefuseInternal, marketingSafely,
 } from "./common";
+import type { MarketingLessonStore } from "./lesson-store";
 import type { MarketingMeter } from "./meter";
 import { marketingWalk, type MarketingWalkEnv } from "./orchestrator-walk";
 import type { MarketingToolHostFactory } from "./toolhost";
@@ -29,6 +30,8 @@ export type MarketingOrchestratorDeps = {
   run: MarketingRunCapability;
   tools: MarketingToolHostFactory;
   meter: Pick<MarketingMeter, "mayAttempt" | "recordCost">;
+  /** Approved lessons shown at a task's start; none if unset. */
+  lessons?: MarketingLessonStore;
 };
 
 /** Its own choices. */

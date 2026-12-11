@@ -2,8 +2,8 @@
 
 Verified: 2026-12-10
 
-Read this to map a brief to a model, a tier, a length and a path from
-draft to final. The reasoning is judgment from practice unless a tag
+Read this to map a brief to a model, a tier and a length, with
+no draft pass. The reasoning is judgment from practice unless a tag
 says otherwise; the product's own routing table is in `hf-routing.ts`.
 
 ## Picture routing on the connector (catalogue read 2026-12-10)
@@ -22,7 +22,8 @@ takes [S114]. The developer interface lists its own subset (see
   Seedream 5.5.
 - A new photorealistic person from text: Soul 2.0. Vector graphics,
   logos, icons, brand assets: Recraft V4.1.
-- Nano Banana 3 and GPT Image 2.6 Flare: only when asked for by name.
+- Nano Banana 3: only when asked for by name. GPT Image 2.6 Flare is
+  never offered as a route.
 
 ## Decision order
 
@@ -37,8 +38,9 @@ takes [S114]. The developer interface lists its own subset (see
 3. Length and ratio: pick the model whose range holds the length with
    room (Seedance 2.5 to 30 s [S14]; 2.0 to 15 s [S26]; Cinema Studio
    to 30 s at 720p [S27]).
-4. Delivery tier: 1080p for social and web; 4K only where the client
-   will use it (Seedance 2.0 4k [S26], Kling 3.0 4K [S37], LTX Fast 4k [S42]).
+4. Delivery tier: 1080p for social and web; 4K only when the client's
+   brief asks for it in writing (Seedance 2.0 4k [S26], Kling 3.0 4K
+   [S37], LTX Fast 4k [S42]).
 5. Budget and deadline: quote (pricing-and-estimates.md).
 
 ## The product's ranked routes (read 2026-12-06)
@@ -46,7 +48,8 @@ takes [S114]. The developer interface lists its own subset (see
 The routing table orders models per job and marks each row "ranking,
 not yet our own test": it rests on public arena rankings that test no
 Arabic, no kept product and no kept character [adapter file note].
-- Pictures: Marketing Studio Sunburst, then Flare; the first-ranked
+- Pictures: Marketing Studio Sunburst (the table
+  also lists Flare; we never offer it); the first-ranked
   GPT Image 2.6 and Nano Banana 2.1 are not served by the API.
 - Film from words: Wan 3.0, MiniMax H3, Seedance 2.5.
 - Film from a still: Seedance 2.5, MiniMax H3, Wan 3.0.
@@ -56,16 +59,14 @@ Arabic, no kept product and no kept character [adapter file note].
 Treat the ranks as a prior; run your own bench on the client's
 product before trusting a row [judgment].
 
-## Draft then finish
+## No draft, one render (ledger 4db)
 
-1. Draft: 480p or 720p, 4 to 5 s, `generate_audio` false, the cheapest
-   model that understands the brief (Wan 3.0 480p, PixVerse, Hailuo
-   Fast, Z-Image for stills) [judgment].
-2. Choose by storyboard: three to five drafts, one decision.
-3. Finish: the model and tier that ship, with the winning prompt,
-   references and length. Prompts do not transfer perfectly between
-   models: expect one fix pass.
-4. Never finish a draft by upscaling alone if the motion is wrong.
+1. No draft, Flash, Lite, Mini or 480p pass on client work. Choose
+   the model from the brief and the evidence, not by trial renders.
+2. Choose by storyboard: stills and a written shot list, one decision.
+3. Render once: the model and tier that ship, with the best prompt,
+   references and length. Prompts do not transfer between models.
+4. Never fix wrong motion by upscaling; rewrite the prompt and rerun.
 
 ## Rules of thumb [judgment]
 
@@ -92,5 +93,5 @@ queueing.md); the only fit is a model not on the API.
 
 - Choosing by arena rank for a task the arena does not test.
 - Quoting a "from" rate as the price.
-- Drafting on one model and finishing on another, then blaming the
-  prompt for the drift.
+- Trial-rendering on a cheaper model and finishing on another, then
+  blaming the prompt for the drift.

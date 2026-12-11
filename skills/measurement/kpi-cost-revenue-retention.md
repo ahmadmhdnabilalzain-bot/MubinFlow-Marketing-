@@ -1,6 +1,6 @@
 # KPIs: cost, revenue and retention
 
-Verified: 2026-12-06.
+Verified: 2026-12-10.
 
 Use to compute cost metrics, revenue metrics and retention metrics, and
 to say what each hides. Break-even and customer-value arithmetic is in
@@ -37,6 +37,21 @@ differ by 5 percent.
 - **Cost per result** (Meta and others): spend / the optimisation event
   chosen for the campaign. Not comparable across campaigns with
   different result types.
+- **eCPM** = total cost / impressions actually served x 1,000. Puts
+  buys with flat fees, bonus units or clicks on one comparable rate.
+- **CPI** (cost per install, apps only) = spend / installs. State the
+  attribution window and whether installs are organic-adjusted.
+- **CPCV** (cost per completed view, video only) = spend / completed
+  views. Name the completion event; platforms differ.
+- **vCPM** (cost per thousand viewable impressions) = spend / viewable
+  impressions x 1,000 = CPM / viewable rate. A viewable impression is
+  at least half of the pixels in view for one continuous second
+  (display) or two (video); large display units use 30% [S309].
+- **Pacing index** = delivered share of contracted units / elapsed
+  share of the flight x 100. Judge a guaranteed buy by it; judge an
+  auction buy by spend against plan.
+- **Discrepancy %** = (larger count - smaller count) / larger count
+  x 100; always name the counters and the denominator.
 - **CAC** and fully loaded CAC: in [unit economics](unit-economics.md).
 
 ## Revenue metrics

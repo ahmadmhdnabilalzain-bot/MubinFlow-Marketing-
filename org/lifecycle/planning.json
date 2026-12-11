@@ -2,6 +2,7 @@
   "note": "Needs, cadence and order of work; rules: hand-offs.md s4.",
   "stage": "planning",
   "order": [
+    "service-plan",
     "project-plan",
     "task-log",
     "status-report",
@@ -9,6 +10,13 @@
     "change-order"
   ],
   "artifacts": {
+    "service-plan": {
+      "needs": [{ "artifact": "client-brief", "status": "signed-off" }],
+      "cadence": "once",
+      "clientApproval": "always",
+      "release": true,
+      "releasedBy": "person"
+    },
     "project-plan": {
       "needs": [
         { "artifact": "roadmap-90d", "status": "signed-off" },
@@ -56,6 +64,15 @@
         { "artifact": "proposal", "status": "draft" },
         { "artifact": "roadmap-90d", "status": "signed-off" },
         { "artifact": "work-request", "status": "draft" }
+      ],
+      "needsWhen": [
+        {
+          "artifact": "service-plan",
+          "status": "signed-off",
+          "when": "the client bought one service alone",
+          "whenId": "service-sold-alone",
+          "holdsWhen": ["standalone"]
+        }
       ],
       "cadence": "on-event",
       "clientApproval": "always",

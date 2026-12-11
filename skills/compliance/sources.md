@@ -43,6 +43,7 @@ Every source used in this pack. Tags such as [S12] point here.
 - retrieved: 2026-12-06
 - tier: P
 - supports: NMA set up by Decree-Law 11 of 2025; replaces Media Council
+  (address gave Page Not Found on 2026-12-11; rely on S10 and S75)
 ## S6
 - title: Decree No. (66) of 2024 designating the competent authority in Dubai
 - publisher: Supreme Legislation Committee, Emirate of Dubai
@@ -1433,8 +1434,8 @@ Every source used in this pack. Tags such as [S12] point here.
 - published: 2025-05-29
 - retrieved: 2026-12-10
 - tier: S
-- supports: Table 1 licensing fines from AED 5,000, Table 2 content scale,
-  15-day grievance
+- supports: Table 2 content scale and the 15-day grievance; its AED 5,000
+  starting figure for Table 1 is not used, see S176 for the portal table
 
 ## S162
 - title: Web Content Accessibility Guidelines (WCAG) 2.2
@@ -1446,3 +1447,177 @@ Every source used in this pack. Tags such as [S12] point here.
 - supports: contrast 4.5:1 (1.4.3), captions (1.2.2), audio description
   (1.2.5), pause or stop (2.2.2), target size 24 px (2.5.8), images of text
   (1.4.5), language (3.1.1, 3.1.2), animation from interactions AAA (2.3.3)
+
+## S163
+- title: About the Meta Ad Library
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2405092116183307
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: active ads of any Page shown; paid-partnership branded content
+  included; no results or spend for commercial ads; Report and API for
+  political and EU ads
+
+## S164
+- title: Testimonials and endorsements
+- publisher: ASA and CAP (UK)
+- url: https://www.asa.org.uk/advice-online/testimonials-and-endorsements.html
+- published: 2026-09-21
+- retrieved: 2026-12-10
+- tier: P
+- supports: UK yardstick: proof a testimonial is genuine, contact details,
+  permission, no posing as a consumer, disclose commercial interests
+
+## S165
+- title: ASA Ruling on Glow Up LLC t/a Maxxing
+- publisher: ASA (UK)
+- url: https://www.asa.org.uk/rulings/glow-up-llc.html
+- published: 2026-09-02
+- retrieved: 2026-12-10
+- tier: P
+- supports: UK ruling: before-and-after ads with no proof the images were
+  genuine or typical were misleading
+
+## S166
+- title: Recognising ads: Native advertising
+- publisher: ASA and CAP (UK)
+- url: https://www.asa.org.uk/advice-online/recognising-ads-native-advertising.html
+- published: 2026-10-23
+- retrieved: 2026-12-10
+- tier: P
+- supports: UK yardstick: ads that resemble editorial or reviews must stay
+  recognisable as ads
+
+## S167
+- title: Availability
+- publisher: ASA and CAP (UK)
+- url: https://www.asa.org.uk/advice-online/availability.html
+- published: 2026-10-14
+- retrieved: 2026-12-10
+- tier: P
+- supports: UK yardstick: estimate demand, false limited-time and low-stock
+  claims ruled misleading
+
+## S168
+- title: The final countdown
+- publisher: CAP News (UK)
+- url: https://www.asa.org.uk/news/the-final-countdown.html
+- published: 2019-04-16
+- retrieved: 2026-12-10
+- tier: P
+- supports: countdown clocks must not restart; price must revert when a timed
+  offer ends
+
+## S169
+- title: Standard Enhancements for Advantage+ Creative
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/advantage-catalog-ads/standard-enhancements/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: from Marketing API v22.0 enhancements are opted in or out by sub-
+  feature; image and video variants shown per account
+
+## S170
+- title: ICC Advertising and Marketing Communications Code
+- publisher: International Chamber of Commerce
+- url: https://iccwbo.org/news-publications/policies-reports/icc-advertising-and-marketing-communications-code/
+- published: 2024
+- retrieved: 2026-12-10
+- tier: P
+- supports: 2024 code covers influencer marketing, AI, environmental claims
+  and marketing to children
+
+## S171
+- title: Advertiser Permit for Individuals to Provide Advertising or Media
+  Content on Social Media Platforms and Other Modern Digital Platforms
+- publisher: National Media Authority (UAE)
+- url: https://www.nma.gov.ae/en/services/permit-for-an-individual-to-provide-advertising-or-media-content-on-social-media-and-other-digital
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: who needs the permit, term, fee, three-year exemption,
+  3 working days, holder duties, cancellation; read in `local-reads.md`
+  section 1 [S184]
+
+## S172
+- title: Guide for the Advertiser (PDF, 14 pages, cover marked 2026)
+- publisher: National Media Authority (UAE)
+- url: https://www.nma.gov.ae/assets/b5e66277/Advertiser%20guide%20english.pdf.aspx
+- published: 2026
+- retrieved: 2026-12-11
+- tier: P
+- supports: 15 working days counts as rejected, annual ads report,
+  public list of holders, written agreement, record keeping, legal basis;
+  no label wording, no fines
+
+## S173
+- title: Media Content Standards (Policies and Regulations)
+- publisher: National Media Authority (UAE)
+- url: https://www.nma.gov.ae/en/policies-and-regulations/media-content-standards
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: 20 standards; the one ad-specific line (ad content must
+  respect UAE culture, identity and values); no ad-only page found
+
+## S174
+- title: Prohibited commercial practices (Transparency Centre)
+- publisher: Meta
+- url: https://transparency.meta.com/policies/ad-standards/deceptive-content/prohibited-commercial-practices/
+- published: 2026-12-11
+- retrieved: 2026-12-11
+- tier: P
+- supports: deceptive pricing, unauthorised endorsements and guaranteed
+  investment returns barred; no further detail on the page
+
+## S175
+- title: Health and wellness (Transparency Centre)
+- publisher: Meta
+- url: https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/
+- published: 2026-07-22
+- retrieved: 2026-12-11
+- tier: P
+- supports: 18+ targeting for weight loss, supplement and cosmetic
+  procedure ads; no cure claims; no set-time results; before-and-after
+  allowed for listed cosmetic procedures
+
+## S176
+- title: Cabinet Resolution 42 of 2025, penalties (portal table, English)
+- publisher: UAE Legislation portal
+- url: https://uaelegislation.gov.ae/en/legislations/2868/regulations
+- published: 2025-05-29
+- retrieved: 2026-12-11
+- tier: P
+- supports: Table 1 fines, rows 1 and 11 to 15; doubling on repeat
+
+## S177
+- title: Cabinet Resolution 68 of 2024, Executive Regulation (portal page)
+- publisher: UAE Legislation portal
+- url: https://uaelegislation.gov.ae/en/legislations/2547
+- published: 2024-10-31
+- retrieved: 2026-12-11
+- tier: P
+- supports: Article 33(6), 33(7) and 33(10); Arabic text prevails
+
+## S178
+- title: Cabinet Resolution 41 of 2025, fees
+- publisher: UAE Legislation portal
+- url: https://uaelegislation.gov.ae/en/legislations/2869/download
+- published: 2025
+- retrieved: 2026-12-11
+- tier: P
+- supports: Article 5, fee exemption for the first three years of an
+  individual's permit
+
+## S184
+- title: Local reads, pages that block cloud servers
+- publisher: MubinFlow Marketing research note (repository file
+  `docs/research/local-reads.md`)
+- url: https://github.com/ahmadmhdnabilalzain-bot/mubinflow-marketing-/blob/main/docs/research/local-reads.md
+- published: 2026-12-11
+- retrieved: 2026-12-11
+- tier: S
+- supports: the owner's browser reads of S171 to S178 with their stated
+  gaps; sections 1 to 8

@@ -265,3 +265,12 @@ What is tested first on an LED wall before the file is approved?
 Expected answer: A test card on the real screen at the real distance: grey
 ramp, brand colours, smallest text and safe area, day and night if outdoors.
 File: `press-and-screen-on-site.md`
+
+### Q39
+A client runs a feed, a story and a wide display slot. How many designs
+do you make, and how does each size come about?
+
+Expected answer: One piece, made once; each placement's size comes by
+reframing, cropping or extending that piece (re-composed for a strip),
+never a new idea or design per platform.
+File: `SKILL.md`

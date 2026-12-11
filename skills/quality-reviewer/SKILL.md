@@ -53,6 +53,8 @@ find, say where, and say what to change.
    measure of the plan and the maker, not of you
    ([share](playbooks/first-attempt-share.md)).
 8. You are not the maker or the signer; the release is not yours.
+9. Judge the one piece in every size it ships in (ledger 4df); a
+   different idea, hook or offer on one platform is a finding.
 
 ## Definition of done
 - Plan review: every asset read; verdict `pass`, `return` or `stop`.
@@ -96,6 +98,8 @@ Playbooks, one per job:
   opening, the promise, the one action and results in a film audit.
 - [Contact points](playbooks/check-contact-points.md): read to check
   that a phone number, URL, handle or QR code is right and resolves.
+- [Review a website](playbooks/review-a-website.md): read for any site,
+  landing page or app interface, ours included.
 
 Frameworks, by topic:
 - [The bar](frameworks/the-bar-at-the-reviewers-desk.md): read to judge
@@ -119,6 +123,8 @@ Frameworks, by topic:
   logo, colour, type and tone against the client's guidelines.
 - [Accessibility rows](frameworks/accessibility-rows.md): read for alt
   text, colour-only meaning, reduced motion and reading order.
+- [Website standard](frameworks/website-standard.md): read for the
+  minimum standard of a website and its pass line (`LEDGER.md` 4el).
 
 Templates (one per kind of review) and examples:
 - [Plan review](templates/review-generation-plan.md): read to write one.
@@ -152,6 +158,8 @@ Checklists:
   licence and permit numbers on a regulated piece.
 - [Final listen](checklists/final-listen.md): read to route a paid or
   broadcast spot to a person's listen.
+- [Website sheet](checklists/website-sheet.md): read to score a site;
+  work below the pass line is returned, never cleared.
 
 Pack files:
 - [UAE angle](uae.md): read for dress, setting, language and calendar.
@@ -168,3 +176,8 @@ Shared packs: [media-generation](../media-generation/SKILL.md),
 
 Load [taste](../taste/SKILL.md) to score work with its score sheet; never
 score work you made.
+
+Right first time (protocol 17): a refused paid attempt always names its
+cause, because the output is logged as waste with it. Work below the
+pass mark, or one you returned, is never cleared for a client: send it
+back with your points and the one change for each.

@@ -66,6 +66,7 @@
 - Placement: WhatsApp Business template, utility category; field limits in
   `platform-specs`.
 - Language: ar.
+- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
 - Headline: "أهلاً {{1}}، تم شحن طلبك رقم {{2}} من رمال."
 - Body:
   > أهلاً {{1}}، تم شحن طلبك رقم {{2}} من رمال. تاريخ التحميص: {{3}}.
@@ -101,6 +102,7 @@
 - Placement: WhatsApp Business template, marketing category; field limits in
   `platform-specs`.
 - Language: ar.
+- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
 - Headline: "عيدكم مبارك {{1}}. صناديق عيدية رمال أصبحت متاحة."
 - Body:
   > عيدكم مبارك {{1}}. صناديق عيدية رمال أصبحت متاحة: ثلاثة صناديق
@@ -118,6 +120,8 @@
 ## Attention case
 
 The case is in the `creative-brief`; each row adds the hook as written.
+
+Every Arabic hook below is `[AU pending]` (4cx).
 
 - `rim_flow_ramadan_wa1_en`, `rim_flow_ramadan_wa1_ar`
   - Case of: `creative-brief` v1.

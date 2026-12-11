@@ -82,6 +82,8 @@ only a person can confirm is marked. A reviewed render has a fault list
 ## Router
 
 - [Principles as numbers](principles-as-numbers.md): read first, for numbers.
+- [Sample patterns](sample-patterns.md): read for the bar set by the best
+  public animation and motion graphics.
 - [Easing and springs](easing-and-springs.md): read when choosing a curve.
 - [Choreography](choreography.md): read when more than one thing moves.
 - [Kinetic typography](kinetic-type.md): read when type itself moves.
@@ -145,4 +147,16 @@ only a person can confirm is marked. A reviewed render has a fault list
   calls seven to twelve.
 - [Feedback notes](feedback-notes.md): read when writing review
   notes on a motion piece.
+- [Repository patterns](repo-patterns.md): read for a generated motion
+  film from a look, a scroll-driven page, or a gated multi-shot film.
+- [Method](method.md): read first: the five layers and the
+  order of work.
+- [Kinetic type method](method-type.md): read to time and lay out
+  type beats.
+- [Routes and faults](method-routes-and-faults.md): read to pick a route
+  and trace a fault to its layer.
+- [Arabic and Gulf motion](method-arabic-and-gulf.md): read for
+  right-to-left motion and Arabic type.
+- [Worked method](method-worked.md): read for three taught pieces and
+  the layered checklist.
 - [Sources](sources.md): read when a claim needs checking.

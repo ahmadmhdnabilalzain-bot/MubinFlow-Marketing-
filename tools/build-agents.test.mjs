@@ -123,11 +123,14 @@ test('skills: the own pack, then linked shared packs, sorted', () => {
   assert.ok(!text.includes('skills/boss'));
 });
 
-test('the body is protocol, then the role, then the pack line', () => {
+const bodyOf = (text) => text.slice(text.indexOf('\n---\n', 4) + 5);
+
+test('the body is the role, then the pack router, then the digest', () => {
   const text = generate(fixture(), CTX)['agents/aide/agent.md'];
-  const body = text.slice(text.indexOf('# Protocol'));
-  assert.ok(body.indexOf('# Protocol') < body.indexOf('## Your role'));
-  assert.match(body, /\nBe good\.\n/);
+  const body = bodyOf(text);
+  const at = (h) => body.indexOf(h);
+  assert.ok(at('## Your role') < at('## Pack router'));
+  assert.ok(at('## Pack router') < at('## Protocol digest'));
   assert.match(body, /- You report to: `boss`/);
   assert.match(body, /`brief`: A brief/);
   assert.match(body, /standing release: `rules`/);
@@ -140,7 +143,28 @@ test('the body is protocol, then the role, then the pack line', () => {
   assert.match(body, /### Never, for your role[\s\S]*`no-lies`: Tell a lie/);
   assert.match(body, /`no-price`: Change a price \(person: operator\)/);
   assert.ok(!body.includes('`no-theft`'));
-  assert.ok(body.trimEnd().endsWith('open `skills/aide/SKILL.md`.'));
+  assert.match(body, /Before any work, open `skills\/aide\/SKILL.md`/);
+  assert.ok(body.trimEnd().endsWith('(section 17).'));
+});
+
+test('the role comes first: who, reports to, makes, must never', () => {
+  const body = bodyOf(generate(fixture(), CTX)['agents/aide/agent.md']);
+  const head = body.split('\n').slice(0, 40).join('\n');
+  assert.match(head, /## Your role/);
+  assert.match(head, /Title: Aide/);
+  assert.match(head, /You report to: `boss`/);
+  assert.match(head, /You make: `brief`/);
+  assert.match(head,
+    /You must never[\s\S]*`no-lies`, `no-promise`, `no-price`/);
+});
+
+test('the digest links the protocol and does not copy it', () => {
+  const root = fixture();
+  put(root, 'protocol/operating-protocol.md', '# Protocol\n\nBe good.\n');
+  const text = generate(root, CTX)['agents/aide/agent.md'];
+  assert.ok(!text.includes('Be good.'));
+  assert.match(text, /protocol\/operating-protocol\.md/);
+  assert.match(text, /You cannot run commands or write\s+files/);
 });
 
 test('no-one items are listed apart, with what to do', () => {
@@ -203,8 +227,9 @@ test('links outside skills/ and to role packs are ignored', () => {
 
 test('a generated line over 80 characters is refused', () => {
   const root = fixture();
-  put(root, 'protocol/operating-protocol.md', `${'x'.repeat(81)}\n`);
-  assert.throws(() => generate(root, CTX), /is 81 characters/);
+  put(root, 'org/release-policy/never.json', { never: [{ id: 'x'.repeat(81),
+    what: 'Long', from: ['skills/aide/SKILL.md'] }] });
+  assert.throws(() => generate(root, CTX), /characters; the limit is 80/);
 });
 
 test('long strings fold within 80 and read back whole', () => {
@@ -225,9 +250,6 @@ test('check passes after a write and fails when anything drifts', () => {
   const drifted = { ...CTX, tools: { ping: { ...TOOLS.ping,
     description: 'Changed.' } } };
   assert.match(checkAgents(root, drifted).join(), /aide\/agent.md is out/);
-  put(root, 'protocol/operating-protocol.md', '# Protocol\n\nChanged.\n');
-  assert.equal(checkAgents(root, CTX).length, 2);
-  writeAgents(root, CTX);
   put(root, 'org/org.json', { ...ORG, agents: ORG.agents.map((a) => (
     a.id === 'aide' ? { ...a, title: 'Helper' } : a)) });
   assert.match(checkAgents(root, CTX).join(), /aide\/agent.md is out/);
@@ -253,18 +275,23 @@ test('the files in the repository are up to date with the data', () => {
 test('the real files carry the tools and no shell', () => {
   const dir = path.join(ROOT, 'agents');
   const ids = fs.readdirSync(dir);
-  assert.equal(ids.length, 27);
+  const org = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'org', 'org.json'), 'utf8'));
+  assert.equal(ids.length, org.agents.length);
   for (const id of ids) {
     const text = fs.readFileSync(path.join(dir, id, 'agent.md'), 'utf8');
     const names = [...text.matchAll(/^ {4}name: (\w+)$/gm)].map((m) => m[1]);
-    assert.deepEqual(names.sort(), ['ad_build', 'alarm_answer',
+    assert.deepEqual(names.sort(), ['ad_build', 'ad_math', 'alarm_answer',
       'artifact_read', 'artifact_submit', 'brand_kit', 'comment_moderate',
-      'escalate', 'film_finish', 'hour_to_post', 'intake_read', 'learning_note',
-      'media_make', 'media_render', 'message_send', 'platform_read',
+      'consult', 'consult_answer', 'escalate', 'film_finish', 'hour_to_post',
+      'intake_read', 'learning_note', 'lesson_decide', 'lesson_list',
+      'lesson_propose',
+      'media_make', 'media_render', 'meeting_call', 'meeting_close',
+      'meeting_contribute', 'meeting_read', 'message_send', 'platform_read',
       'public_read', 'release_request', 'reply_send', 'review_record',
       'signoff_decide', 'site_look', 'site_speed', 'site_survey',
-      'targets_project',
-      'task_update']);
+      'social_report', 'spend_watch', 'targets_project',
+      'task_update', 'web_capture', 'web_read']);
     assert.ok(!/name: bash|name: write|name: edit/.test(text));
   }
 });
@@ -482,4 +509,46 @@ test('the real agents that hold motion-design hold the shared skills', () => {
         < text.indexOf('external/explainer-default'), id);
     }
   }
+});
+
+// The real files: body size, role first, every tool and no shell.
+function realFile(id) {
+  const text = fs.readFileSync(
+    path.join(ROOT, 'agents', id, 'agent.md'), 'utf8');
+  const lines = text.split('\n');
+  const end = lines.indexOf('---', 1);
+  return { text, body: lines.slice(end + 1) };
+}
+
+test('real files: the role is in the first 40 lines of the body', () => {
+  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+    const head = realFile(id).body.slice(0, 40).join('\n');
+    assert.match(head, /## Your role/, id);
+    assert.match(head, /You report to:|a person is above you/, id);
+    assert.match(head, /- You make: /, id);
+    assert.match(head, /- You must never do these/, id);
+  }
+});
+
+test('real files: no body over 600 lines, none repeats the protocol', () => {
+  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+    const { text, body } = realFile(id);
+    assert.ok(body.length <= 600, `${id} body is ${body.length} lines`);
+    assert.ok(!text.includes('## 6. Release'), id);
+    assert.ok(text.includes('protocol/operating-protocol.md'), id);
+  }
+});
+
+test('the digest cites only sections the protocol has', () => {
+  const proto = fs.readFileSync(
+    path.join(ROOT, 'protocol/operating-protocol.md'), 'utf8');
+  const have = new Set([...proto.matchAll(/^## (\d+[a-z]?)\./gm)]
+    .map((m) => m[1]));
+  const body = realFile('account-manager').body.join('\n')
+    .split('## Protocol digest')[1].replace(/\s+/g, ' ');
+  const re = /sections? (\d+[a-z]?)(?: and (\d+[a-z]?))?/g;
+  const cited = [...body.matchAll(re)]
+    .flatMap((m) => [m[1], m[2]]).filter(Boolean);
+  assert.ok(cited.length >= 8);
+  for (const n of cited) assert.ok(have.has(n), `section ${n}`);
 });

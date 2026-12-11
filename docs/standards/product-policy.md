@@ -7,7 +7,7 @@ Each action class says who may carry it out at each level: `alone`,
 `In product: no` is the agency's own sales, staffing, tooling and
 billing, which the product does not do.
 
-Part 1 of 7.
+Part 1 of 8.
 
 ## Action classes
 
@@ -131,6 +131,12 @@ Agent: account-manager. Kind: public. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none. Person: client.
 
+#### `pay-for-service`
+Pay in full, in advance, for a standalone service
+Agent: account-manager. Kind: paid. In product: yes.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none. Person: client.
+
 ### client-onboarding
 
 #### `onboarding-internal-setup`
@@ -209,6 +215,12 @@ Agent: project-manager. Kind: shown-to-client. In product: no.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none. Person: none.
 
+#### `show-service-update`
+Show the client an update on the one service they bought
+Agent: project-manager. Kind: shown-to-client. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
 ### operations-manager
 
 #### `adjust-internal-workflow`
@@ -282,11 +294,3 @@ Start a stopped automation again
 Agent: operations-manager. Kind: live-change. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none. Person: operator.
-
-### creative-director
-
-#### `create-creative-inside-released-calendar`
-Creative inside a released content calendar or campaign
-Agent: creative-director. Kind: internal. In product: yes.
-Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: released-content-calendar. Person: client.

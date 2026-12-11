@@ -9,23 +9,39 @@ Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
 
 ## Steps
 
-1. **Pin the job.** Length (6 to 15 seconds for bumper or story, 20
-   to 40 for reel or short ad, 60 or more only to teach), the one
-   action, the viewer's stage. Done when seconds per beat are
-   budgeted.
-2. **Write the hook as picture plus words.** The hook is the first 3
-   seconds, because the measurement pack counts hook rate on 3-second
-   views (see its reach and engagement file). The first frame and the
-   first second must already carry the subject; open on it, not on a
-   build-up. Link:
-   [measurement](../../measurement/SKILL.md). Write the hook as the
-   visual and the first spoken or on-screen line, each strong
-   alone ([hooks](../frameworks/headlines-hooks-ctas.md)). Write three
-   hooks and pick one. Done when a muted viewer understands the
-   promise.
-3. **Outline in beats**: hook, tension or problem, proof or
-   demonstration, payoff, action. For a 30-second spot, roughly 3, 8,
-   12, 4, 3 seconds [judgment].
+1. **Pin the job.** Length, the one action, the viewer's stage. The
+   length bands, from a 6-second bumper to long form, and the story
+   shape for each are owned by the Creative Director's story
+   structures (see Creative Director,
+   `story-structures.md`); use its names and do not invent a band. A
+   film of 60 seconds or more is either teaching or a brand story
+   (three acts with a want): write whichever the Creative Director's
+   brief asks, and for teaching use the
+   [long-form playbook](long-form-and-podcast-scripts.md). Done when
+   seconds per beat are budgeted.
+2. **Write the hook as picture plus words.** The forms, the count rule
+   and the window are in [hooks](../frameworks/verbal-hooks-retention.md)
+   (the window itself is one table in the Creative Director's
+   `platform-native-creative.md`). The first frame and the first
+   second already carry the subject; open on it, not on a build-up.
+   Write the hook as the visual and the first spoken or on-screen
+   line, each strong alone. Open on the viewer's pain (the late
+   report, the wrong total), not on the result or the fix; the result
+   is the payoff, later. A set of three scripts opens three
+   different pains. Done when a muted viewer understands the
+   promise. Hook rate is defined in
+   [measurement](../../measurement/SKILL.md).
+3. **Outline in beats and budget the seconds.** The five beats are:
+   hook, tension (the problem), proof or demonstration, payoff,
+   action. In the Creative Director's words that is hook, turn,
+   brand, or problem, shift, proof, call: tension is the problem,
+   proof is the shift made visible. For a 30-second spot the budget
+   is 3, 8, 12, 4 and 3 seconds, about 10, 27, 40, 13 and 10 per cent
+   [judgment]; scale the shares to the length and drop beats before
+   you squeeze all five into a bumper (a very short film is a hook
+   and a payoff, no more). Two meanings of "payoff": the **hook
+   payoff** arrives soon after the hook; the **story payoff** is the
+   fourth beat. Write both, name each.
 4. **Write the voice-over at speaking pace**: about 2.5 words a second
    in English and slightly slower in Arabic with diacritic-free MSA;
    confirm against the talent's read [judgment]. Short sentences;
@@ -33,13 +49,37 @@ Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
 5. **Write on-screen text separately**: shorter than the voice-over,
    never the same sentence twice, placed outside the platform's UI
    safe zones (the designer holds them in `platform-specs`). Keep to
-   one line of about six words per card.
+   one line of about six words per card, held about two seconds
+   (three words a second at most). A "5 to 10 words a second" ceiling
+   circulates for TikTok overlay; it was not found on the platform's
+   pages [S111], so it is not a permission to write more.
    Hold times and spoken wording:
    [screen writing](../frameworks/writing-for-screen.md).
+   **Zones, card by card.** For every card, Arabic cards included,
+   check the text against the platform's top, caption and button
+   zones in `platform-specs` for the placement (the 9:16 zone
+   figures there are dated and marked to re-read; open the live
+   page before release). A card in the zone is moved or cut. Arabic
+   lines run wider and sit right-aligned, so check them as their own
+   frame, not by mirroring the English card. Record the check per
+   card in the script table.
 6. **Subtitles**: write them for sound-off viewing; break by meaning,
    not by character count; both languages if the audience is mixed.
-7. **Call to action**: spoken once, shown on the end card, matching
-   the landing page.
+7. **Ending and call to action.** One rule, chosen by job. Short
+   organic feed: a loop-friendly ending, the last frame leading back
+   to the first, one action. Paid placement: an end card with the
+   action, spoken once and shown once, matching the landing page
+   ([calls to action](../frameworks/headlines-hooks-ctas.md)). In both,
+   the last words and sound carry the proposition line, not the logo
+   alone. A logo card is never the only appearance of the brand.
+   **Keep the final seconds clear.** A loop needs the last second or
+   two free of the action line, end card and any new card, so the
+   cut back to the first frame reads as continuous. The tension is
+   named: the action wants the last seconds, the loop needs them
+   clear. Resolve it by job: organic loop, put the action earlier
+   (in the caption or a mid-film beat) and end on the first frame's
+   image; paid, keep the end card and accept no loop [judgment].
+   Write the choice in the script.
 8. **Format the script in a two-column table**: visual | audio, with
    timecodes. Add camera notes only where the words depend on them.
 9. **Claims and policy**: demonstration scenes are claims too (a "5
@@ -53,9 +93,10 @@ Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
 ## Sound-off test
 
 Mute the video and read only the picture and on-screen text. A viewer
-must be able to say what is offered and what to do within the first
-five seconds [judgment]. If not, rewrite the on-screen text before the
-voice-over. Done when the muted read passes and the subtitles match
+must be able to say what is offered and for whom inside the hook
+window (the same window as the hook, not a longer one). If not,
+rewrite the on-screen text before the voice-over. Done when the muted
+read passes and the subtitles match
 the voice-over.
 
 ## Decision points
@@ -72,7 +113,7 @@ the voice-over.
 
 ## Quality gate
 
-First two seconds work silent; one action; timing fits; claims shown
+The hook window works silent; one action; timing fits; claims shown
 on camera are true; two languages if needed; on-screen text within
 safe zones.
 
@@ -84,16 +125,22 @@ and video producer.
 
 ## Failure modes
 
-- A greeting as the first line.
+- A greeting as the first line, unless the speaker's audience expects
+  it ([hooks](../frameworks/verbal-hooks-retention.md)).
+- A logo card as the opening, or as the only brand appearance.
 - Voice-over that reads the on-screen text aloud.
 - Script longer than the slot, discovered at edit.
 - Arabic subtitles with broken punctuation or reversed Latin names.
 
 ## When results are bad
 
-Look at retention by second in the platform report: a steep drop in
-the first seconds means rewrite the hook; a mid-video drop means the
-proof section drags; a late drop means the payoff came too soon.
+Read retention by second against the one diagnosis table in the
+Social Media Manager's `retention-engineering.md` (see
+Social Media Manager), then
+rewrite by where the drop falls, as set out in
+[hooks](../frameworks/verbal-hooks-retention.md): hook line, proof
+position, the reason before the ask, or a story payoff that came
+early. Do not guess the cause from the shape alone.
 
 ## Effort
 

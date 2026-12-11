@@ -8,6 +8,8 @@ import type { MarketingView } from "./orchestrator-facts";
 import type {
   MarketingOrchestratorDeps, MarketingOrchestratorPorts, MarketingWalk,
 } from "./orchestrator";
+import { marketingLessonTodo } from "./orchestrator-lesson";
+import { marketingTaskId } from "./orchestrator-todo";
 import {
   marketingEnsureTask, marketingSetTask,
 } from "./orchestrator-tasks";
@@ -47,7 +49,7 @@ async function budgetOk(p: Ports, d: Deps, client: string,
 }
 
 /** The runs made for the tasks of a period: the bound counts these. */
-async function countRuns(p: Ports, client: string, period: string):
+export async function countRuns(p: Ports, client: string, period: string):
   Promise<number> {
   const t = await p.store.list(client, "task", (x) => x.period === period);
   const r = await p.store.list(client, "agent-run");
@@ -69,6 +71,14 @@ async function failedRun(p: Ports, task: MarketingTask, why: string):
   actualCost: 0, startedAt: at, endedAt: at,
   errorData: why.replace(/[^\x20-\x7e]/g, "?").slice(0, 400) || "failed" };
   await p.store.create(task.client, "agent-run", run);
+}
+
+/** A task that asked a colleague stays blocked on the consult: its run
+ * ending does not close it; the answer queues it again. */
+async function waitsForColleague(p: Ports, client: string, id: string) {
+  const t = await p.store.get(client, "task", id);
+  return t.ok && t.record.state === "blocked"
+    && t.record.blockedReason === "consult";
 }
 
 async function ask(p: Ports, tools: ReturnType<Deps["tools"]["forRun"]>,
@@ -107,7 +117,9 @@ async function run(p: Ports, d: Deps, s: MarketingStep,
     if (!c.ok) await tellOnce(p, client, r.run.id, "cost-not-kept");
   }
   const state = r.run.state === "done" ? "done" : "failed";
-  await marketingSetTask(p.store, client, task.id, state);
+  if (!await waitsForColleague(p, client, task.id)) {
+    await marketingSetTask(p.store, client, task.id, state);
+  }
   if (state === "failed") await tellOnce(p, client, task.id, "failed");
   return state;
 }
@@ -127,7 +139,8 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
   const now = await p.clock.now();
   if (!now.ok) return "stopped";
   const t = await marketingEnsureTask(p.store, v.client, s, v, now.instant,
-    retries);
+    retries, d.lessons && (() => marketingLessonTodo(d.lessons!, v.client,
+      s, marketingTaskId(v.client, s), now.instant)));
   if (!t.ok) return "stopped";
   const o = t.outcome;
   if (o.kind === "stopped") {

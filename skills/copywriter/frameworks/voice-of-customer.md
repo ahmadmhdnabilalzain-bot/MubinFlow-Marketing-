@@ -55,6 +55,14 @@ snippets verbatim and tag them as problem, agitation or solution [S45].
    testimonial without the reviewer's permission; paraphrase the
    language instead.
 
+## Objections go where the doubt arises
+
+The reader's real stops are price, trust, time, fit and "what if it
+goes wrong". Answer each in the reader's words near the point where
+the doubt arises, not only in a closing FAQ [judgment]. Map each
+mined objection to the section that raises it, not only to a
+frequency list.
+
 ## Worked mini-example
 
 Client: Daleel Home Care. Seven Google reviews mention the technician

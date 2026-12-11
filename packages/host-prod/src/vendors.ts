@@ -16,24 +16,30 @@ import { createEmailConnector } from "@payroll/marketing-connect-email";
 import { createWhatsAppConnector }
   from "@payroll/marketing-connect-whatsapp";
 import {
-  createGeneratingMedia, type ProviderId,
+  createGeneratingMedia, type FirstShotGate, type ProviderId,
 } from "@payroll/marketing-media-gen";
 import { createStudioMedia } from "@payroll/marketing-media-studio";
 import type { Source } from "@payroll/marketing-field-library";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { choosePay } from "@payroll/marketing-pay-stripe";
+import { chooseTelr } from "@payroll/marketing-pay-telr";
 import { createPublicProvider } from "@payroll/marketing-public-provider";
 import { priceTable, type MeteredConfig } from "@payroll/marketing-queue";
 import { scriptedPay, type PayPort } from "@payroll/marketing-signup";
 import type { HostConfig } from "./config";
 import { ledgerService } from "./ledger";
 import type { HostClock } from "./clock";
+import { hostFirstShot, lockBook, type LockBook } from "./first-shot";
+import { pgKeyValue } from "./kv";
 import type { PriceRow } from "./operator";
 import type { PartBook } from "./parts";
 import type { Vault } from "./vault";
 
 export type Vendors = {
   publicFigures: MarketingPublicFigures; media: MarketingMedia;
+  /** The one gate before every paid call (LEDGER 4eb): the tools admit
+   * through it and the media adapters take a ticket from it. */
+  firstShot: FirstShotGate;
   /** Google's maps source for the field library, when Google is on. */
   readonly mapsSource: Source | undefined;
   /** The page speed test (`site_speed`), when Google is on. */
@@ -42,9 +48,11 @@ export type Vendors = {
   metered: MeteredConfig;
   email?: ReturnType<typeof createEmailConnector>;
   whatsapp?: ReturnType<typeof createWhatsAppConnector>;
-  /** The payment provider: Stripe when its secrets open. */
+  /** The asset locks of each client, read by the gate (4db). */
+  locks: LockBook;
+  /** The payment provider: Telr or Stripe when its secrets open. */
   pay(scripted?: PayPort): Promise<{ port: PayPort;
-    name: "stripe" | "scripted" }>;
+    name: "telr" | "stripe" | "scripted" }>;
 };
 
 export type VendorDeps = {
@@ -101,7 +109,7 @@ MarketingPublicFigures {
     : marketingPublicOff();
 }
 
-function media(d: VendorDeps): MarketingMedia {
+function media(d: VendorDeps, firstShot: FirstShotGate): MarketingMedia {
   const m = d.config.vendors.media;
   const slots: Partial<Record<ProviderId, { name: string; ref?: string }>>
     = {};
@@ -116,7 +124,7 @@ function media(d: VendorDeps): MarketingMedia {
   const inner = createStudioMedia({ files: d.ports.files, clock: d.clock });
   d.parts.on("media:studio", "renders on the studio; buys nothing");
   return Object.keys(slots).length === 0 ? inner : createGeneratingMedia({
-    inner, files: d.ports.files, clock: d.clock, keys: { secrets:
+    inner, firstShot, files: d.ports.files, clock: d.clock, keys: { secrets:
       d.ports.secrets, cap: d.cap.adapter, holder: d.config.holder, slots },
     ...(d.http?.media ? { http: d.http.media } : {}) });
 }
@@ -126,13 +134,37 @@ const withRows = (t: ReturnType<typeof priceTable>,
   rows: Record<string, PriceRow> = {}) => ({ ...t, models:
   { ...t.models, ...rows } });
 
+/** What the report says of payments: Telr first, then Stripe, and each
+ * missing secret by name. */
+function payParts(d: VendorDeps) {
+  const t = d.config.vendors.telr, s = d.config.vendors.stripe;
+  const lacking = [t.storeSecret, t.authSecret, t.webhookSecret]
+    .map((n, i) => d.vault.has(n) ? undefined : n
+      ?? ["storeSecret", "authSecret", "webhookSecret"][i])
+    .filter((n): n is string => n !== undefined);
+  if (t.on && lacking.length === 0) {
+    d.parts.on("payments", `Telr hosted page, ${t.mode} mode`); return;
+  }
+  if (t.on) d.parts.notConnected("payments:telr", "Telr is on and "
+    + `lacks the secrets: ${lacking.join(", ")}`);
+  if (s.on) gate(d, "payments", true, s.keySecret);
+  else if (!t.on) d.parts.off("payments",
+    "the scripted provider stands: no payment is taken");
+  else d.parts.notConnected("payments", "no provider opens: the "
+    + "scripted one stands and no payment is taken");
+}
+
 export function buildVendors(d: VendorDeps): Vendors {
   const c = d.config, ledgers = ledgerService(d.ports.store, d.time.iso);
   const model = c.vendors.model;
   const found: { maps?: Source; speed?: unknown } = {};
-  const out: Vendors = { publicFigures: figures(d, found),
+  const locks = lockBook(pgKeyValue(d.db, "asset-locks", d.time.iso));
+  const firstShot = hostFirstShot(locks);
+  const out: Vendors = { publicFigures: figures(d, found), firstShot,
+    locks,
     get mapsSource() { return found.maps; },
-    get speed() { return found.speed as Vendors["speed"]; }, media: media(d),
+    get speed() { return found.speed as Vendors["speed"]; },
+    media: media(d, firstShot),
     metered: { secrets: d.ports.secrets, cap: d.cap.adapter,
       holder: c.holder, key: { name: model.keySecret ?? "(not named)",
         ...(model.on && d.vault.ref(model.keySecret)
@@ -141,7 +173,17 @@ export function buildVendors(d: VendorDeps): Vendors {
       today: () => d.time.iso().slice(0, 10),
       ...(d.http?.model ? { http: d.http.model } : {}) },
     pay: async (given) => {
-      const s = c.vendors.stripe;
+      const t = c.vendors.telr, s = c.vendors.stripe;
+      if (t.on) {
+        const r = await chooseTelr({ secrets: d.ports.secrets,
+          adapter: d.cap.adapter, holder: c.holder, mode: t.mode,
+          storeRef: d.vault.ref(t.storeSecret),
+          authRef: d.vault.ref(t.authSecret),
+          webhookRef: d.vault.ref(t.webhookSecret),
+          ...(t.webhookUrl ? { webhookUrl: t.webhookUrl } : {}) },
+        given ?? scriptedPay().port, d.http?.telr);
+        if (r.name === "telr") return r;
+      }
       const r = await choosePay({ secrets: d.ports.secrets,
         adapter: d.cap.adapter, holder: c.holder,
         keyRef: s.on ? d.vault.ref(s.keySecret) : undefined,
@@ -149,9 +191,7 @@ export function buildVendors(d: VendorDeps): Vendors {
       given ?? scriptedPay().port, d.http?.stripe);
       return r;
     } };
-  if (!c.vendors.stripe.on) d.parts.off("payments",
-    "the scripted provider stands: no payment is taken");
-  else gate(d, "payments", true, c.vendors.stripe.keySecret);
+  payParts(d);
   if (gate(d, "email", c.email.on, c.email.keySecret)) {
     out.email = createEmailConnector({ secrets: d.ports.secrets,
       adapter: d.cap.adapter, clock: d.clock, region: c.email.region,

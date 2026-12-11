@@ -202,14 +202,36 @@ function headLines(id, org) {
     `- Your pack: \`skills/${id}/SKILL.md\``];
 }
 
+// The short head of the section: who, reports to, what the role makes
+// and what it must never do. It lands in the first lines of the body.
+function summaryLines(id, data) {
+  const { arts, never } = data;
+  const makes = arts.filter((a) => a.producer === id).map((a) => a.id);
+  const mine = never.filter((n) => n.from.includes(`skills/${id}/SKILL.md`));
+  const lines = wrap(`You make: ${list(makes)}`, '- ');
+  lines.push(...wrap('You must never do these yourself (a person decides,'
+    + ` or no-one does): ${list(mine.map((n) => n.id))}. Detail under`
+    + ' "Never, for your role" below.', '- '));
+  return lines;
+}
+
+// The pack router: where to look, own pack first.
+export function routerLines(id, shared) {
+  return ['## Pack router', '',
+    ...wrap(`Before any work, open \`skills/${id}/SKILL.md\`: it routes`
+      + ' you to the files of your craft.', ''),
+    ...wrap('Shared packs you also hold, open one when the work touches'
+      + ` its subject: ${codes(shared)}.`, '')];
+}
+
 // All of the section, as lines; `data` holds the parsed org files.
 export function roleLines(id, data) {
   const { org, arts, life, classes, shared, standing, never } = data;
-  return ['## Your role', '', ...headLines(id, org), '',
+  return ['## Your role', '', ...headLines(id, org),
+    ...summaryLines(id, data), '',
     ...artifactsSection(id, arts, life), '',
     ...stageSection(id, org, arts), '',
     ...actionSection(id, classes, shared), '',
     ...standingSection(id, classes, standing), '',
-    ...neverSection(id, never), '',
-    `Before any work, open \`skills/${id}/SKILL.md\`.`];
+    ...neverSection(id, never)];
 }

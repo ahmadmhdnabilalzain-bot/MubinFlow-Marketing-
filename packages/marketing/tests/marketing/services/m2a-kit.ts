@@ -68,6 +68,8 @@ answers: { point: string; done: string }[] = []) {
  * brief calls its claims observed, says not known where it needs the
  * client, and asks; the recommendation states what it assumed. */
 function settle(artifact: string, body: any) {
+  // No survey is held in most rigs: hand-written coverage is refused.
+  if (artifact.startsWith("assessment-")) delete body.coverage;
   if (artifact === "client-brief" && body.budget) {
     const seen = (e: string) => (e === "stated" ? "observed" : e);
     body.customers.sourceOfClaims = seen(body.customers.sourceOfClaims);
@@ -115,14 +117,27 @@ function unsaid(body: any) {
 
 type Todo = { step: string; artifact: string; version: number };
 
+/** A recommendation says it saw only the assessments its task is built
+ * from: an assessment of a service not sold was never made. */
+function sawOnly<T>(t: MarketingTask, given: T): T {
+  const s = given as { document: { envelope: { artifact?: string };
+    body: any } };
+  if (s.document.envelope.artifact !== "agency-recommendation") return given;
+  const have = new Set<string>(
+    (t.builtFrom ?? []).map((b) => String(b.artifact)));
+  s.document.body.whatWeSaw = s.document.body.whatWeSaw.filter(
+    (w: { discipline: string }) => have.has(`assessment-${w.discipline}`));
+  return given;
+}
+
 function callsFor(t: MarketingTask, todo: Todo) {
   const row = MARKETING_ARTIFACTS.find((a) => a.id === todo.artifact);
   const ref = { artifact: todo.artifact, version: todo.version };
   const client = t.client;
   switch (todo.step) {
     case "start": return [{ tool: "artifact_submit" as const, input:
-      submission(todo.artifact, todo.version, row?.signOff === null
-        ? "draft" : "for-review") }];
+      sawOnly(t, submission(todo.artifact, todo.version, row?.signOff
+        === null ? "draft" : "for-review")) }];
     case "submit": return [{ tool: "artifact_submit" as const, input:
       submission(todo.artifact, todo.version + 1, "for-review", CLIENT,
         false, answersOf(t.todo)) }];

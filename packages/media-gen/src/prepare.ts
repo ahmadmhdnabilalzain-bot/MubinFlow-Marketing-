@@ -11,6 +11,10 @@ import { elevenSound } from "./eleven-sound";
 import { elevenVoice } from "./eleven-voice";
 import { googleFilm } from "./google-film";
 import { googleImage } from "./google-image";
+import { googleNanoBanana3 } from "./google-current-image";
+import { byteplusSeedance, byteplusSeedream } from "./adapter-byteplus";
+import { openaiCurrent } from "./adapter-openai-current";
+import { syncLipsyncAdapter } from "./adapter-sync";
 import { falFilm } from "./fal-film";
 import { higgsfield } from "./higgsfield";
 import { chooseHiggsfield } from "./hf-routing";
@@ -21,8 +25,9 @@ import type {
 
 /** The adapters, in the order they are asked. */
 export const ADAPTERS: readonly MediaAdapter[] =
-  [googleImage, openaiImage, googleFilm, falFilm, higgsfield,
-    elevenVoice, elevenMusic, elevenSound];
+  [googleImage, googleNanoBanana3, openaiImage, openaiCurrent,
+    googleFilm, falFilm, higgsfield, byteplusSeedream, byteplusSeedance,
+    syncLipsyncAdapter, elevenVoice, elevenMusic, elevenSound];
 
 const refuse = (m: string) => marketingRefuse("invalid-input" as const, m);
 
@@ -86,6 +91,21 @@ export async function prepare(o: GeneratingMediaOptions, client: string,
     routed.routed ? "route" : set ? "setting" : "request");
 }
 
+/** Why a mask on the sheet cannot be used by this adapter, or nothing.
+ * Only OpenAI's picture edit takes a mask. */
+function maskRefusal(sheet: import("./sheet").Sheet,
+  adapter: MediaAdapter): string | undefined {
+  const refs = sheet.references ?? [];
+  const masks = refs.filter((x) => x.role === "mask").length;
+  if (masks === 0) return undefined;
+  if (adapter.provider !== "openai" || sheet.kind !== "image") return "a "
+    + "mask is used only by an OpenAI picture edit";
+  if (masks > 1) return "a sheet lists one mask at most";
+  if (refs.length === masks) return "a mask marks where a picture may "
+    + "change: the sheet lists the picture too";
+  return undefined;
+}
+
 async function sheetChecks(o: GeneratingMediaOptions, client: string,
   r: MarketingMediaRequest, adapter: MediaAdapter,
   s: { sheet: import("./sheet").Sheet; hash: string },
@@ -96,9 +116,13 @@ async function sheetChecks(o: GeneratingMediaOptions, client: string,
   if (n > 0 && (r.kind === "voice" || r.kind === "music"
     || r.kind === "sound")) return refuse(
     "reference pictures are not used for a voice or music");
-  if (n > 0 && !(await (o.mayLeave?.(client, adapter.provider)
-    ?? false))) return refuse("the sheet lists reference pictures and "
-    + `this client's setting does not let material leave for `
+  const bad = maskRefusal(s.sheet, adapter);
+  if (bad) return refuse(bad);
+  // A lip-sync names the client's own video and audio by address.
+  const leaves = n > 0 || adapter.provider === "sync";
+  if (leaves && !(await (o.mayLeave?.(client, adapter.provider)
+    ?? false))) return refuse("the sheet lists material that would "
+    + `leave and this client's setting does not let it go to `
     + `${adapter.provider}`);
   return marketingOk({ adapter, sheet: s.sheet, hash: s.hash,
     request: r, purpose, chosenBy });

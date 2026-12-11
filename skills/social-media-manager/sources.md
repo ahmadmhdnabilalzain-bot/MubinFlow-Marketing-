@@ -131,7 +131,8 @@ page was opened.
 - supports: Index 2025, Pulse
 
 ## S15
-- title: Influencer Marketing Benchmark Report 2026
+- title: Influencer Marketing Benchmark Report 2026 (not the creative
+  director pack's S15, a TikTok help page)
 - publisher: Influencer Marketing Hub
 - url: https://influencermarketinghub.com/influencer-marketing-benchmark-report/
 - published: 2026-05-04
@@ -970,7 +971,7 @@ page was opened.
 
 ## S108
 - title: Advertising Guide (National Media Council, legacy NMC guide, PDF)
-- publisher: UAE Media Council / NMC via u.ae
+- publisher: UAE Media Council (now the NMA) / NMC via u.ae
 - url: https://assets.u.ae/api/public/content/895e103ca19241ba9cf15cbad70e86de?v=4ee13341
 - published: 2018-10
 - retrieved: 2026-12-06
@@ -1417,3 +1418,301 @@ page was opened.
 - tier: P
 - supports: 16:9 thumbnails for videos, 9:16 for Shorts, 1:1 for
   podcast playlists
+
+## S156
+- title: Use hashtags on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/351460621611097
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: up to 5 tags a post; more than 5 and the comment will not post;
+  tags in caption or comment; public accounts only
+
+## S157
+- title: About Instagram insights
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/788388387972460
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: views, viewers definitions; insights window within past 90 days;
+  viewers differs from views; audience demographics need reach over 100
+
+## S158
+- title: View insights on your Instagram reels
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/323823612324730
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: video plays count excludes replays on the reel page
+
+## S159
+- title: How to understand what is working in the Edits app
+- publisher: Instagram for Creators
+- url: https://creators.instagram.com/blog/video-insights/
+- published: 2026-08-19
+- retrieved: 2026-12-10
+- tier: P
+- supports: compare up to 3 reels; views, watch time, follows, interactions;
+  audience tab; PDF export of video insights
+
+## S160
+- title: Spam (Community Standards)
+- publisher: Meta Transparency Center
+- url: https://transparency.meta.com/policies/community-standards/spam/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: bans buying, selling, exchanging engagement; very high frequency
+  activity by hand or automation; like and share gating; misleading links;
+  allows cross promotion not paid to a third party and clearly identified
+  branded content
+
+## S161
+- title: What is considered branded content
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/616901995832907
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: paid partnership label for paid, gifted or loaned products and
+  affiliate links; own products need no label
+
+## S162
+- title: Use the paid partnership label for organic branded content
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/1109894795810258
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: label on feed, stories, live, reels; brand must have a
+  professional account; brand approval request; label removed if denied
+
+## S163
+- title: Using stickers on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/151273688993748
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: sticker list; not all stickers on reels or for everyone
+
+## S164
+- title: Hide comments or message requests you do not want to see
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/700284123459336
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: hidden words, hide unwanted comments, who can comment; hidden
+  comments still count; sender is not told; teen defaults
+
+## S165
+- title: View, delete or report spam on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/194599462478093
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: spam folder for message requests; no notifications; reports
+  anonymous
+
+## S166
+- title: View insights on your Instagram stories
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/383939598845756
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: story insights: views, viewers, interactions, accounts engaged,
+  profile activity; insights for up to two years
+
+## S167
+- title: About Instagram Teen Accounts
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/995996839195964
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: accounts for 13 to 17 default to protective settings; private by
+  default; messages from followed or connected accounts; supervision
+
+## S168
+- title: Add a website to your Instagram profile
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/362497417173378
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: up to five links on a profile
+
+## S169
+- title: Add a story to your Story Highlights
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/813938898787367
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: highlights stay until removed; those who see your story see
+  highlights
+
+## S170
+- title: Terms of Use
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/581066165581870
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: bars soliciting, collecting or using other users' login
+  credentials or access tokens; bars buying or selling accounts
+
+## S171
+- title: Federal Decree Law 45 of 2021, Personal Data Protection Law (summary
+  page)
+- publisher: UAE Government portal
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: processing personal data needs the owner's consent except listed
+  cases; rights to correct, restrict, stop
+
+## S172
+- title: Boost an Instagram story
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/2281642782069520
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: boosted story must be a single card; no polls, quizzes, music or
+  link stickers; allowed elements list
+
+## S173
+- title: Instagram Engagement Report 2026
+- publisher: HubSpot (owner-supplied copy; the url is the publisher's home
+  page, not the report)
+- url: https://www.hubspot.com/
+- published: 2026
+- retrieved: 2026-12-10
+- tier: X
+- supports: survey of 600 plus marketers outside the Gulf, run August 2025;
+  format by KPI ranking; weekly active share; growth stage tactics; promotion
+  and follower loss; vendor report, not platform data
+
+## S174
+- title: Creative Codes (TikTok for Business blog)
+- publisher: TikTok
+- url: https://ads.tiktok.com/business/en/blog/
+- published: 2022
+- retrieved: 2026-12-11
+- tier: P
+- supports: (read via the WS1 study) opening types suspense,
+  surprise, emotion; 88 per cent call sound vital (Kantar, 2022, self-report);
+  studies run or paid for by the platform
+
+## S175
+- title: YouTube ABCDs of creative
+- publisher: Think with Google
+- url: https://business.google.com/us/think/future-of-marketing/youtube-video-ad-creative/
+- published: 2022-04
+- retrieved: 2026-12-11
+- tier: P
+- supports: start mid-action, brand early, YouTube almost entirely sound on,
+  Shorts audio and real talent; lift figures from Google/Kantar 2021, method
+  not on the page
+
+## S176
+- title: Instagram video ads; Reels ads (Meta help)
+- publisher: Meta
+- url: https://www.facebook.com/business/help
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: feed video design for sound off with first-frame motion; Reels
+  default to sound on; Facebook IQ, Capturing Attention in Feed, 2016-04-20
+  (965 ads, Nielsen join; 2016 feed, correlation)
+
+## S177
+- title: Video tips (LinkedIn Marketing Solutions)
+- publisher: LinkedIn
+- url: https://business.linkedin.com/
+- published: 2025
+- retrieved: 2026-12-11
+- tier: P
+- supports: first 10 seconds, sound off, length bands, call out the audience;
+  300 per cent completion figure is LinkedIn data, method not given
+
+## S178
+- title: Snap ad specs, best practices and 2023-07-24 blog
+- publisher: Snap
+- url: https://forbusiness.snapchat.com/
+- published: 2023-07-24
+- retrieved: 2026-12-11
+- tier: P
+- supports: 3 to 6 second standard ad, 7 to 180 extended with first 6 non-
+  skippable, sound off captions, first-person content; attention claim cites a
+  footnote not shown
+
+## S179
+- title: Shorts: stayed to watch (YouTube Studio help excerpt)
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: stayed to watch is the share who viewed rather than swiped away;
+  excerpt only, page not read in full
+
+## S180
+- title: Ad Library API: Ads Archive reference (v27.0)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/graph-api/reference/ads_archive/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: ads that reached no place in the EU are returned only if about
+  social issues, elections or politics; search by up to ten Page ids;
+  needs an access token; rate-limit error 613
+
+## S181
+- title: Business Discovery (Instagram API)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/instagram-platform/instagram-api-with-facebook-login/business-discovery
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: followers, media count and media of another professional account
+  through the app user's own Instagram account; age-gated accounts are
+  not returned
+
+## S182
+- title: Graph API rate limiting
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/graph-api/overview/rate-limiting
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: call counts are over a rolling one-hour window, per app or per user
+
+## S183
+- title: YouTube Data API quota calculator
+- publisher: Google for Developers
+- url: https://developers.google.com/youtube/v3/determine_quota_cost
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: channels.list, playlistItems.list and videos.list cost 1 unit a
+  call; default 10,000 units a day; search.list has its own bucket of
+  100 a day
+
+## S184
+- title: Meta Ad Library API (overview page)
+- publisher: Meta
+- url: https://www.facebook.com/ads/library/api/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: not seen: the page answered 403 and its robots file
+  disallows reading it; no claim rests on it

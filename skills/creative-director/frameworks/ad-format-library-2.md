@@ -1,0 +1,103 @@
+# Framework: the ad format library, formats 12 to 21, funnel map, screen
+
+Verified: 2026-12-10
+
+Continues [formats 1 to 11](ad-format-library.md).
+
+## The formats, 12 to 21
+
+12. **Review card or quote.** A review that names a problem and a
+    result, short, with the reviewer's first name. Only a real review
+    held on file with permission; see the social-proof rules below.
+13. **Testimonial wall, press, badges.** Three to six short quotes so
+    they scan. Only earned press and real awards; no logo of an outlet
+    that did not cover the client.
+14. **Big-type headline static.** One typeface on a plain or photo
+    ground. Make: write ten headlines under ten words, test the best
+    three. Cheap and fast, so it is the first angle test.
+15. **News or billboard mock-up.** A headline placed on a billboard,
+    magazine or shelf scene. Flag: a mock-up must not pass as real
+    news or a real outlet; label it or avoid it
+    ([rejections](ad-rejections.md)).
+16. **Illustration, 3D, AI-generated.** One visual metaphor for the
+    problem in one consistent style. Flag: AI people and scenes need
+    the label rules in `compliance` and the AI file in this pack
+    ([AI assets](ai-asset-direction.md)).
+17. **App or product demo.** Screenshot the one screen that delivers
+    the result in a device frame, with the outcome as the caption.
+18. **Product in action, unboxing, texture.** Tight, well-lit, slow
+    pours and swatches, hands on the product.
+19. **Hero and lifestyle photograph.** One strong shot, room for a
+    short line, subtle logo. The brand baseline.
+20. **Offer, bundle, price anchor.** Make the deal the biggest
+    element, show what is included, state the deadline. Flag: price
+    and urgency claims; see the screen and
+    the copywriter's offer rules.
+21. **Seasonal.** Clone the best evergreen ads into dated variants:
+    swap the date, the occasion and the offer.
+
+## Funnel map
+
+Match the format to the stage [judgment]:
+
+- Cold (problem-aware): creator to camera, POV, meme, big-type
+  headline, illustration, explainer.
+- Warm (comparing): us versus them, review card, testimonial wall,
+  demo, product in action, FAQ.
+- Hot (ready to buy): offer, bundle, price anchor, founder note,
+  seasonal, last-visit reminder.
+
+A hard offer shown to a cold audience wastes the spend; a vague
+call to action shown to a warm one wastes the click.
+
+## UAE peaks replace US peaks
+
+The swipe file's seasonal ads were Thanksgiving and Prime Day. In the
+UAE plan Ramadan, Eid, White Friday, year-end and back to school
+([Ramadan](../playbooks/ramadan-and-eid-creative.md)). The clone
+method: take the evergreen winner, change the date, the occasion cue
+and the offer, keep the angle and the brand assets. Check the date
+claim and the permit for any promotion with the compliance pack.
+
+## Social-proof honesty
+
+- Use only reviews you can show a source for, with the reviewer's
+  consent; hold contact details on file [S78].
+- Never write a review as if from a customer; posing as a consumer
+  breaches UK advertising rules, a useful yardstick [S78].
+- A person who is paid or owns shares in the client is not a neutral
+  voice: disclose the link [S78].
+- Quotes must stay in context and not be edited into a new meaning
+  [S78].
+
+## Meta's automatic variants
+
+Meta's Advantage+ creative can make variants of a single image, video
+or carousel ad (templates, touch-ups, text changes, auto-crop) and
+show each person the version they are likely to answer [S86]. Since
+Marketing API v22.0 each feature is opted in or out by name [S86].
+For regulated and brand-critical work, switch off the features that
+change the picture or the words, and check the preview.
+
+## Risk screen by format
+
+Run before the client sees the work. A flag means a named check:
+
+- 2 Founder note: true reason on file, signatory agrees in writing.
+- 3 Comment reply: real comment, consent or hidden name.
+- 5 Native look-alike: no real person's words invented; label if the
+  layout could pass as a real chat or post.
+- 8 Us versus them: comparison evidence in the claims log.
+- 9 Before and after: Meta limits cosmetic and weight-loss ads to adults
+  and bars time-framed result promises [S85]; same person,
+  same light, typical result; regulator approval for clinics.
+- 12 and 13 Reviews and press: source file and permission.
+- 15 Mock-up: label; never a real masthead.
+- 16 AI-generated: label rule, no AI imagery of real people.
+- 20 Offer: reference price true, dates real, stock stated.
+- Any format showing a person: people-consent file in `compliance`.
+
+An ad is not safe because it was live in the Ad Library. A regulator
+ruled against before-and-after ads that had no proof the images were
+genuine or typical [S80]; a rule applies whether or not Meta ran it.
+Law and policy: [compliance](../../compliance/SKILL.md).

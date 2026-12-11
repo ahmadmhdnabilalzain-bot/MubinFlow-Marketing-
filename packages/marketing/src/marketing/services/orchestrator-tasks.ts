@@ -77,7 +77,7 @@ function returned(s: MarketingStep, v: MarketingView):
  * stopped, once. */
 export async function marketingEnsureTask(store: MarketingStore,
   client: string, s: MarketingStep, v: MarketingView, now: string,
-  retries = 1): Promise<Out> {
+  retries = 1, lessons?: () => string): Promise<Out> {
   const agent = s.by as MarketingAgentId;
   const id = marketingTaskId(client, s);
   const r = await store.transaction(client, async (tx): Promise<Step> => {
@@ -86,15 +86,20 @@ export async function marketingEnsureTask(store: MarketingStore,
       const runs = await tx.list(client, "agent-run",
         (x) => x.task === id);
       if (!runs.ok) return marketingRefuse("store-failed", runs.message);
+      const back = await tx.list(client, "consult", (c) =>
+        c.askerTask === id && c.state === "answered");
+      // A run that ended in a consult is no failed try: each answered
+      // consult gives the task its next run.
+      const given = back.ok ? back.records.length : 0;
       return decide(tx, client, got.record, got.version,
-        runs.records.length, retries, now);
+        Math.max(0, runs.records.length - given), retries, now);
     }
     const figures = await marketingFigureTodo(tx, client, s);
     const task: MarketingTask = { id, client, agent, artifact: s.artifact,
       step: s.kind, version: s.version,
       ...(s.key === undefined ? {} : { key: s.key }),
       todo: figures ?? marketingTodoOf(s, openItems(s, v),
-        returned(s, v)),
+        returned(s, v), lessons?.() ?? ""),
       builtFrom: builtFrom(s, v), period: s.period ?? v.period,
       state: "queued", createdAt: now };
     const w = await tx.create(client, "task", task);
@@ -122,7 +127,7 @@ retries: number, now: string): Promise<Step> {
         : "it ran and the step is still open" });
   }
   return say({ kind: "stopped", task: task.id, first: false,
-    why: "it waits" });
+    why: task.state === "cancelled" ? "it was cancelled" : "it waits" });
 }
 
 /** Sets a task's state; the version read is the one replaced. A blocked

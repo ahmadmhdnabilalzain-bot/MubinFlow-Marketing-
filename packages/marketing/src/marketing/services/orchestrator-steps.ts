@@ -18,6 +18,10 @@ import type { MarketingView } from "./orchestrator-facts";
 import {
   marketingAskedReviewers, marketingOnboardingReviewers,
 } from "./orchestrator-reviewers";
+import {
+  marketingAssessmentSold, marketingByDependency, marketingDropUnsoldSteps,
+  marketingWaiveUnsold,
+} from "./orchestrator-order";
 
 
 type Doc = MarketingStoredDocument;
@@ -130,12 +134,17 @@ export function marketingStepsOf(v: MarketingView,
     return no.length === 0 ? h : { ...h, requiredReviewers:
       asked.filter((r) => !no.includes(r)) };
   });
-  const r = marketingNextSteps(have, { client: v.client,
-    period: v.period, today: v.today, level: v.level,
+  // Until a budget is entered the scope is not known: all are made.
+  const sold = v.scopeKnown === true ? v.scope : null;
+  const unsoldOut = (x: { artifact?: string | undefined }) =>
+    x.artifact === undefined || marketingAssessmentSold(x.artifact, sold);
+  const r = marketingNextSteps(marketingWaiveUnsold(have, sold), {
+    client: v.client, period: v.period, today: v.today, level: v.level,
     ...(v.hold === undefined ? {} : { hold: v.hold }), scope: v.scope,
     major: v.major, conditions: v.conditions, standing: v.standing,
     paidAdvertising: v.paidAdvertising, triggers: [...triggers],
-    briefUnknown: v.briefUnknown,
+    briefUnknown: v.briefUnknown, briefAssumed: v.briefAssumed,
+    stockHolds: v.stockHolds,
     ...(v.sourceReady === undefined ? {}
       : { sourceReady: v.sourceReady }),
     requiredReviewers: marketingAskedReviewers(v.scope) });
@@ -145,5 +154,7 @@ export function marketingStepsOf(v: MarketingView,
   const held = marketingPlanSlots(released(v)).blocked.map((b) => ({
     artifact: b.artifact, version: b.version, period: b.period, key: b.key,
     why: b.why }));
-  return { ok: true, blocked: [...r.blocked, ...held], steps: r.steps };
+  return { ok: true, blocked: [...r.blocked, ...held].filter(unsoldOut),
+    steps: marketingByDependency(marketingDropUnsoldSteps(r.steps,
+      sold)) };
 }

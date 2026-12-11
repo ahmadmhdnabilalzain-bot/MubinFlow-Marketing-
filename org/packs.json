@@ -62,7 +62,10 @@
       "templates": [
         "project-plan",
         "status-report",
-        "task-log"
+        "task-log",
+        "service-plan",
+        "service-update",
+        "meeting-notes"
       ]
     },
     "operations-manager": {
@@ -124,6 +127,14 @@
         "arabic-brand-sheet",
         "assessment-arabic"
       ]
+    },
+    "costing-analyst": {
+      "kind": "role",
+      "minPlaybooks": 3,
+      "minFrameworks": 8,
+      "minExamples": 3,
+      "minSources": 11,
+      "templates": []
     },
     "gulf-reader": {
       "kind": "role",
@@ -289,6 +300,17 @@
         "composite-pass"
       ]
     },
+    "logo-designer": {
+      "kind": "role",
+      "minPlaybooks": 8,
+      "minFrameworks": 6,
+      "minExamples": 2,
+      "minSources": 15,
+      "templates": [
+        "logo-brief",
+        "logo-routes"
+      ]
+    },
     "quality-reviewer": {
       "kind": "role",
       "minPlaybooks": 9,
@@ -434,6 +456,14 @@
       "minSources": 35,
       "minQuestions": 32
     },
+    "business-kit-designer": {
+      "kind": "role",
+      "minPlaybooks": 14,
+      "minFrameworks": 7,
+      "minExamples": 2,
+      "minSources": 10,
+      "templates": []
+    },
     "app-marketing": {
       "kind": "shared",
       "minTopicFiles": 14,
@@ -457,6 +487,12 @@
       "minTopicFiles": 9,
       "minSources": 11,
       "minQuestions": 20
+    },
+    "web-library": {
+      "kind": "shared",
+      "minTopicFiles": 4,
+      "minSources": 5,
+      "minQuestions": 15
     }
   }
 }

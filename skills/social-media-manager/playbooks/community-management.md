@@ -58,6 +58,21 @@ service hours, the [response matrix](../frameworks/response-matrix.md).
 - Hostile but within rules: reply once with facts, then stop.
 - A hidden comment: log it with the rule number.
 
+## Instagram comment controls
+
+Set once at onboarding and review monthly: Hidden Words with the
+client's list in Arabic, English and transliterated spellings; hide
+unwanted comments and spam on; choose who can comment (everyone,
+followers, or followed accounts). Hidden comments still count in the
+comment total and the sender is not told. [S164] Message requests that
+look like spam go to a separate folder with no notification; check it
+weekly for real leads, because a genuine enquiry can land there. [S165]
+Teen Accounts (13 to 17) default to protective settings and message
+only followed or connected accounts, so a brand cannot expect to start
+a conversation with a teen; do not target or DM minors for sales.
+[S167] See [rejected tactics](../frameworks/rejected-tactics.md) for
+what never to do.
+
 ## Quality gate
 
 The rules review checklist passes; the escalation test was answered;

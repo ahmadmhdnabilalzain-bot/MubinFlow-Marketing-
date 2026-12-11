@@ -916,3 +916,13 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: SNDS IP data and the Junk Email Reporting Program
+
+## S115
+- title: Predictive metrics and predictive audiences (prerequisites)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9846734
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: model training needs at least 1,000 returning users who did
+  and 1,000 who did not do the event in seven days

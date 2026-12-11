@@ -47,7 +47,8 @@
         "ppc-specialist",
         "cro-specialist",
         "crm-email-specialist",
-        "web-developer"
+        "web-developer",
+        "logo-designer"
       ],
       "signOff": "account-manager"
     },
@@ -1144,6 +1145,79 @@
         "account-manager",
         "creative-director",
         "performance-lead"
+      ],
+      "signOff": null
+    },
+    {
+      "id": "service-plan",
+      "name": "Plan for one standalone service: scope, rounds, price, dates",
+      "stage": "planning",
+      "inProduct": true,
+      "producer": "project-manager",
+      "consumers": [
+        "account-manager",
+        "operations-manager",
+        "costing-analyst",
+        "logo-designer"
+      ],
+      "signOff": "account-manager",
+      "reviewers": [
+        "operations-manager"
+      ]
+    },
+    {
+      "id": "service-update",
+      "name": "Update on one standalone service",
+      "stage": "reporting",
+      "inProduct": true,
+      "producer": "project-manager",
+      "consumers": [
+        "account-manager"
+      ],
+      "signOff": null
+    },
+    {
+      "id": "logo-brief",
+      "name": "Logo brief: discovery, names, uses, references",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "logo-designer",
+      "consumers": [
+        "creative-director",
+        "arabic-editor",
+        "graphic-designer"
+      ],
+      "signOff": "creative-director",
+      "reviewers": [
+        "arabic-editor",
+        "gulf-reader"
+      ]
+    },
+    {
+      "id": "logo-routes",
+      "name": "Logo concept routes with size tests and mock-ups",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "logo-designer",
+      "consumers": [
+        "creative-director",
+        "graphic-designer"
+      ],
+      "signOff": "creative-director",
+      "reviewers": [
+        "arabic-editor",
+        "gulf-reader",
+        "quality-reviewer"
+      ]
+    },
+    {
+      "id": "meeting-notes",
+      "name": "Notes of an internal meeting: decisions, actions, dissent",
+      "stage": "operations",
+      "inProduct": true,
+      "producer": "project-manager",
+      "consumers": [
+        "all"
       ],
       "signOff": null
     }

@@ -23,6 +23,16 @@ spokesperson for sensitive topics.
   post reads a month. [S34][S35] Check the pricing page before any
   build; it has changed more than once.
 
+## The hook on X
+
+Not found: X's own advertiser pages returned access errors when read
+(11 Dec 2026), so this pack states no X figure for video openings.
+What holds from the facts above [judgment]: the first line of a post
+is the hook and must stand alone inside 280 characters; a video needs
+its subject in frame one and captions, because feeds autoplay; one
+idea per post; no link in the hook post unless the click is the goal.
+Check X's current video ad guidance before quoting a number.
+
 ## Steps
 
 1. Decide the role: broadcast, service, or listen only. Done when one
@@ -73,3 +83,12 @@ what it is about.
 ## Effort
 
 Two hours a week for broadcast; service accounts need staffed hours.
+
+## Arabic and dialect: what the platform says (checked 2026-12-11)
+
+- X's guidance on Arabic, dialect or translation: not found. A
+  search on 2026-12-11 returned no X Help Centre page; not reached.
+
+No platform gives dialect advice; the dialect choice is ours
+(`copywriter` dialect files). Search summaries only; re-read the
+official page before quoting. Arabic lines stay `[4cx pending]`.

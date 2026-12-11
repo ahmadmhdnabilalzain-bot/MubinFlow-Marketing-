@@ -1,0 +1,66 @@
+// What every host adapter does, and the one error it throws. An
+// adapter is built for one call with the opened secret, which it never
+// returns; `withHost` (credential.ts) turns a throw into a refusal.
+import type { HostType } from "./hosts";
+
+export type SiteFile = { path: string; bytes: Uint8Array };
+
+export type Probe = {
+  state: "ok" | "limited" | "failed";
+  platform: string; missing: string[]; broad: boolean;
+  /** In words the client can act on. */
+  why?: string;
+};
+export type Backup = {
+  /** Files exported, by path. */
+  files: SiteFile[]; notes: string[];
+  /** What this grant cannot reach, told to the client. */
+  limits: string[];
+  /** The version or deployment live at the time. */
+  liveRef?: string;
+};
+export type Target = "staging" | "live";
+export type Deployed = {
+  id: string; url: string; target: Target;
+  /** Paths this deploy created, so a rollback removes them. */
+  created: string[];
+};
+export type Restore = { deployed: Deployed; backup: Backup };
+
+export interface HostAdapter {
+  readonly type: HostType;
+  /** Read-only: authenticate, list one level, read the platform. */
+  probe(): Promise<Probe>;
+  backup(): Promise<Backup>;
+  deploy(files: SiteFile[], target: Target): Promise<Deployed>;
+  rollback(r: Restore): Promise<void>;
+}
+
+export type HostCode =
+  | "token-rejected" | "scope-too-narrow" | "not-found" | "rate-limited"
+  | "host-error" | "bad-answer" | "refused-by-host" | "rolled-back";
+
+/** Says what failed in words that carry no secret. */
+export class HostError extends Error {
+  constructor(readonly code: HostCode, message: string) { super(message); }
+}
+
+export function codeOfStatus(s: number): HostCode {
+  if (s === 401) return "token-rejected";
+  if (s === 403) return "scope-too-narrow";
+  if (s === 404) return "not-found";
+  if (s === 429) return "rate-limited";
+  return s >= 500 ? "host-error" : "refused-by-host";
+}
+
+export const WHY: Record<HostCode, string> = {
+  "token-rejected": "the host did not accept the token: it has expired or "
+    + "was copied wrongly",
+  "scope-too-narrow": "the token lacks a permission this step needs",
+  "not-found": "the host does not know that project, site or folder",
+  "rate-limited": "the host asked us to slow down",
+  "host-error": "the host had a fault on its side",
+  "bad-answer": "the host answered in a shape we do not know",
+  "refused-by-host": "the host refused the request",
+  "rolled-back": "the live check failed and the site was put back",
+};

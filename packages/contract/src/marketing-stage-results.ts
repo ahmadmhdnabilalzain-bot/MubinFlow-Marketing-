@@ -80,14 +80,29 @@ import {
   MARKETING_LEARNING_LOG_SECTIONS,
   MarketingLearningLog,
 } from "./marketing-art-learning-log";
+import {
+  MARKETING_MEETING_NOTES_HEADER, MARKETING_MEETING_NOTES_SECTIONS,
+  MarketingMeetingNotes,
+} from "./marketing-art-meeting-notes";
 
+import {
+  MARKETING_SERVICE_UPDATE_HEADER,
+  MARKETING_SERVICE_UPDATE_SECTIONS,
+  MarketingServiceUpdate,
+} from "./marketing-art-service-update";
 // Artifact ids that belong in this map:
 // optimisation-plan, performance-dashboard, performance-report,
 // social-report, ranking-report, paid-report, lifecycle-report,
 // client-report, effectiveness-case, client-update, account-plan,
-// escalation, ops-review, sop, agency-scorecard, learning-log.
+// escalation, ops-review, sop, agency-scorecard, learning-log,
+// meeting-notes.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_RESULTS = {
+  "service-update": {
+    schema: MarketingServiceUpdate,
+    sections: MARKETING_SERVICE_UPDATE_SECTIONS,
+    header: MARKETING_SERVICE_UPDATE_HEADER,
+  },
   "client-report": {
     schema: MarketingClientReport,
     sections: MARKETING_CLIENT_REPORT_SECTIONS,
@@ -112,6 +127,11 @@ export const MARKETING_STAGE_RESULTS = {
     schema: MarketingEscalation,
     sections: MARKETING_ESCALATION_SECTIONS,
     header: MARKETING_ESCALATION_HEADER,
+  },
+  "meeting-notes": {
+    schema: MarketingMeetingNotes,
+    sections: MARKETING_MEETING_NOTES_SECTIONS,
+    header: MARKETING_MEETING_NOTES_HEADER,
   },
   "ops-review": {
     schema: MarketingOpsReview,

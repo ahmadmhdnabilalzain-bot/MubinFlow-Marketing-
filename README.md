@@ -1,10 +1,16 @@
-# MubinFlow Marketing
+# MubinFlow - Marketing
 
 An AI marketing agency for businesses in the United Arab Emirates:
 a roster of specialist agents, each with a senior-level knowledge
 pack, an order of work with reviews and sign-offs, and a studio
 that renders what they make. It is the "Social media and digital
 marketing" module group of the MubinFlow platform.
+
+The product is called "MubinFlow - Marketing" (Arabic "مبين فلو -
+التسويق" [AU]). It runs as an extension of the main MubinFlow app on
+www.mubinflow.ae at `/marketing`. The web app (`apps/web`) reads the
+base path from `MARKETING_BASE_PATH` (default `/marketing`; an empty
+value serves it at the root).
 
 The product is in development. Nothing here is offered for use,
 and all rights are reserved.

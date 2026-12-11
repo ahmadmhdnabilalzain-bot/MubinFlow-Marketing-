@@ -36,6 +36,9 @@ You act when the reviewer's first-attempt share falls
 
 ## Operating principles
 
+0. Build, never copy: every prompt is derived from the brief through the
+   [method](frameworks/prompt-method.md); a recipe shows the method, it
+   is not wording to reuse.
 1. Route before you write: a plain request to the right model beats a fine
    request to the wrong one; a ranking is a start, not a verdict.
 2. Design the shot so it cannot fail: one subject, one action, one move; no
@@ -86,29 +89,42 @@ best model, files made to each platform's standard.
 
 ## Router
 
-Playbooks, one per job:
+Playbooks, one per job (every prompt is built through the
+[prompt method](frameworks/prompt-method.md), never copied):
 
 - [Choose the model](playbooks/choose-the-model.md): read first, for any asset.
 - [Picture prompt](playbooks/picture-prompt.md): read to write a still.
 - [Film from a still](playbooks/film-from-a-still.md): read to animate a still.
 - [Film from words](playbooks/film-from-words.md): read when no still can exist.
 - [Speech to camera](playbooks/speech-to-camera.md): read when a person speaks.
-- [References](playbooks/references-and-consistency.md):
-  read to keep things true.
-- [Composite or generate](playbooks/composite-or-generate.md):
-  read for a real product.
+- [Talking head and lip-sync](playbooks/talking-head-lip-sync.md): read
+  to build a spoken clip, Arabic included.
+- [References](playbooks/references-and-consistency.md): keep things true.
+- [Composite or generate](playbooks/composite-or-generate.md): real product.
 - [Design a shot](playbooks/design-a-shot.md): read for any shot.
 - [Settings and cost](playbooks/settings-and-cost.md): read to fill settings.
 - [AI characters](playbooks/ai-characters-across-shots.md): read for any
   person in a film or picture set; held across shots.
 - [Product and place fidelity](playbooks/product-and-place-fidelity.md):
   read for a real product, a pack or a named place.
+- [Make a full film](playbooks/make-a-full-film.md): read for any film of
+  more than one take; the whole route and how long a film can run.
 - [People and consent](playbooks/people-and-consent.md):
   read when a person appears.
+- [Confirm before paid](playbooks/confirm-before-paid.md): read for
+  every asset's `confirmed` setting, before any paid call.
 - [Write the plan](playbooks/write-the-generation-plan.md):
   read to assemble the plan.
 - [After a refusal](playbooks/after-a-refusal.md):
   read when an attempt is refused.
+- [Same room and walk-through](playbooks/place-same-room-and-walkthrough.md):
+  read for one room across shots or a property tour.
+- [Mascot across clips](playbooks/mascot-held-across-clips.md):
+  read for a mascot held across clips.
+- [Aerial and time-lapse](playbooks/aerial-drone-and-time-lapse.md):
+  read for a view from above or a time-lapse.
+- [Crowds and contact](playbooks/crowd-people-and-contact.md):
+  read for two to five people, contact or a crowd.
 - [Queues and limits](playbooks/queues-and-limits.md):
   read when the interface waits.
 - [Audit first attempts](playbooks/audit-first-attempt.md): read monthly.
@@ -118,12 +134,19 @@ Playbooks, one per job:
   read when a generated shot joins a live cut.
 - [Stall plan](playbooks/stall-plan-no-photographs.md):
   read when pictures or the queue have stalled a piece.
-- [Client in the room](playbooks/client-in-the-room.md):
-  read to write the note for the person who meets the client.
-- [Arabic text test](playbooks/arabic-text-model-test.md):
-  read before trusting a model with Arabic text.
+- [Client in the room](playbooks/client-in-the-room.md): the client note.
+- [Layered poster](playbooks/layered-poster.md): split a poster.
+- [Arabic text test](playbooks/arabic-text-model-test.md): read before
+  trusting a model with Arabic text.
 Frameworks:
 
+- [Prompt method](frameworks/prompt-method.md): read first, to write any
+  prompt for any model or medium: intent, beats, shot spec; then
+  [grammar, dialect and check](frameworks/prompt-method-2.md).
+- [Prompt method evidence](frameworks/prompt-method-evidence.md): read
+  to see how far the 216 sample rows support each rule.
+- [Prompt reverse](frameworks/prompt-reverse.md): read to take any
+  reference apart into the same layers and make its idea, not its copy.
 - [Model facts](frameworks/model-facts.md): the dated table; re-read monthly.
 - [AI production chain](frameworks/ai-production-chain.md):
   read to see whose each AI step is.
@@ -135,7 +158,22 @@ Frameworks:
   read for each model's contract.
 - [Picture prompts](frameworks/picture-prompt-anatomy.md):
   read to structure a still.
+- [Picture lessons](frameworks/picture-lessons.md): read for set locks,
+  text contracts and paid-call rules.
 - [Film prompts](frameworks/film-prompt-anatomy.md): read to structure a clip.
+- [Film lessons](frameworks/film-lessons.md): read for stand-in rehearsal,
+  exact-words dialogue, banned wording, clip scoring and edit rules.
+- [Sample patterns](frameworks/sample-patterns.md): read for the bar set by
+  the best public films and the plan of a long sequence.
+- [Higgsfield index](frameworks/higgsfield-index.md): read to pick a model
+  or tool; then its recipe:
+  [Seedance](frameworks/higgsfield-recipe-seedance.md),
+  [Happy Wan](frameworks/higgsfield-recipe-happy-wan.md),
+  [Cinema and Kling](frameworks/higgsfield-recipe-cinema-kling.md),
+  [other video](frameworks/higgsfield-recipe-other-video.md),
+  [pictures](frameworks/higgsfield-recipe-pictures.md),
+  [tools](frameworks/higgsfield-recipe-tools-edit.md),
+  [piece types](frameworks/higgsfield-recipe-piece-types.md).
 - [Camera words](frameworks/camera-and-motion-words.md): read to write a move.
 - [Reference roles](frameworks/reference-roles.md): read before attaching one.
 - [Fault catalogue](frameworks/fault-catalogue.md): read to name a fault.
@@ -145,6 +183,46 @@ Frameworks:
   read for those.
 - [Dress and settings](frameworks/emirates-dress-settings.md):
   read before any person.
+- [Higgsfield cookbook](frameworks/higgsfield-cookbook.md): read for one
+  entry per model and tool: [part 1](frameworks/higgsfield-cookbook.md)
+  surfaces, routing, pictures; [part 2](frameworks/higgsfield-cookbook-2.md)
+  film models and edit lanes; [part 3](frameworks/higgsfield-cookbook-3.md)
+  audio, 3D, ads and tools; [part 4](frameworks/higgsfield-cookbook-4.md)
+  named faults, retries, cost and checks.
+- [Gulf method](frameworks/gulf-method.md): read for what the Gulf
+  changes at each layer of the method.
+- [Gulf pictures](frameworks/gulf-method-pictures.md): read for Arabic
+  in pictures and right-to-left layout.
+- [Gulf voice, calendar](frameworks/gulf-method-voice-calendar.md):
+  read for Arabic voice and Ramadan, Eid and National Day beats.
+- [Sound method](frameworks/sound-method.md): read first for sound.
+- [Beats and timing](frameworks/sound-method-beats-and-timing.md): read
+  to place sound in time.
+- [Loudness](frameworks/sound-method-loudness.md): read to measure
+  generated sound.
+- [Arabic voice](frameworks/sound-method-arabic-voice.md): read when
+  speech or song is Arabic.
+- [Fault causes](frameworks/fault-causes.md): read to trace a fault
+  to its layer and pick the repair.
+- [Film faults](frameworks/fault-causes-film.md): read for film fault
+  codes, causes and tests; cases in
+  [film cases](frameworks/fault-causes-cases-film.md).
+- [Picture faults](frameworks/fault-causes-pictures.md): read for
+  picture fault codes; cases in
+  [picture cases](frameworks/fault-causes-cases-pictures.md).
+- [Video makers](frameworks/makers-video.md): read for what each maker's
+  own pages state (Veo, Omni, Grok, Wan, Happy Wan, FLUX, Kling, MiniMax):
+  [Google, Grok](frameworks/makers-video-google-grok.md),
+  [Alibaba, FLUX](frameworks/makers-video-alibaba-flux.md),
+  [Kling, MiniMax](frameworks/makers-video-kling-minimax.md).
+- [Picture makers](frameworks/makers-picture.md): read to choose a
+  picture model; per model: [GPT Image](frameworks/makers-picture-gpt.md),
+  [Nano Banana](frameworks/makers-picture-nano-banana.md),
+  [Seedream, Soul](frameworks/makers-picture-seedream-soul.md).
+- [Finishing makers](frameworks/makers-finish.md): read to choose a
+  cut-out, dub, voice change or lip-sync; detail in
+  [cut-out](frameworks/makers-finish-cutout.md) and
+  [voice, sync](frameworks/makers-finish-voice-sync.md).
 Templates, checklists, examples:
 
 - [generation-plan](templates/generation-plan.md): read to assemble the plan.

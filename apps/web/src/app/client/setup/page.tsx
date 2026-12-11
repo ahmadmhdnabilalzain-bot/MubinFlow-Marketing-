@@ -13,11 +13,12 @@ import { Card } from "../../../components/ui/card";
 import { setupOf } from "../../../server/data/mine-setup";
 import { requireClientPerson } from "../../../server/seat";
 import { cn } from "../../../lib/cn";
+import { pageTitle } from "../../../lib/page-title";
 
 const STEPS = ["business", "files", "platforms", "content", "budgets",
   "people"] as const;
 type Step = (typeof STEPS)[number];
-export const metadata = { title: "Set-up" };
+export const generateMetadata = pageTitle("clientSetup");
 
 export default async function Setup({ searchParams }: {
   searchParams: Promise<Record<string, string | undefined>> }) {

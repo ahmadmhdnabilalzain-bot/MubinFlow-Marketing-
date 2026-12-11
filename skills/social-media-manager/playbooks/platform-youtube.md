@@ -29,6 +29,20 @@ explainers) or wants search-driven discovery; or wants Shorts.
   subscriptions, likes, dislikes, "not interested" and surveys; AI-made
   video can be recommended as widely as other video. [S40]
 
+## The hook and the first 30 seconds
+
+Long form: the report's "Intro" is the share still watching after 30
+seconds, and the first leak is an opening that does not match the title
+and thumbnail, so open on what the title promised. Move the best
+content earlier because audiences shrink with length. For a talk or
+podcast, give a cold open (the best line first), chapters, the
+sponsor mention placed on purpose and clip hooks cut for Shorts
+[judgment]. Shorts: "jump in", tight framing, audio that announces
+itself, a real person using the product. [S175] The paid-promotion
+mark shows viewers a message; its length was not read, so state none.
+Published "good" retention values conflict: compare with the channel's
+own videos of the same length. [S153]
+
 ## Steps
 
 1. Choose the role: search library (long-form, evergreen) or short-form
@@ -75,3 +89,17 @@ Pre-publish checklist plus title, thumbnail, captions, end screen.
 ## Effort
 
 Long-form: 6 to 10 hours per video including editing; Short: 2 hours.
+
+## Arabic and dialect: what the platform says (checked 2026-12-11)
+
+- YouTube Help "Use automatic captioning"
+  (support.google.com/youtube/answer/6373554) lists Arabic as a
+  supported automatic caption language and warns that dialects,
+  accents and noise can make captions wrong; edit them. Live
+  captions were English only in the summary read (2026-12-11).
+- Which Arabic dialects are recognised: not found. Captions follow the
+  video's default language, so set it to Arabic.
+
+No platform gives dialect advice; the dialect choice is ours
+(`copywriter` dialect files). Search summaries only; re-read the
+official page before quoting. Arabic lines stay `[4cx pending]`.

@@ -6,6 +6,7 @@ import { z } from "zod";
 import { Money, Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
 import { MarketingPeriod } from "./marketing-fields";
+import { MarketingWasteCause } from "./marketing-tools-make";
 import {
   MarketingClientId, MarketingFileRef, MarketingHash,
   MarketingMediaKind, MarketingUsdMicros,
@@ -92,6 +93,27 @@ export const MarketingMediaAttempt = z.strictObject({
   }
 });
 export type MarketingMediaAttempt = z.infer<typeof MarketingMediaAttempt>;
+
+/** One paid attempt in the waste log (LEDGER 4eb): what was spent and
+ * where it ended. Key: `piece/asset/attempt`. The piece is named by its
+ * key as the tool takes it. Operator-only, like an attempt. */
+export const MarketingFirstShotRecord = z.strictObject({
+  client: MarketingClientId,
+  piece: text(1, 120),
+  asset: text(1, 60),
+  attempt: z.number().int().min(1).max(50),
+  agent: text(1, 80),
+  service: text(1, 60),
+  kind: text(1, 40),
+  estimate: MarketingUsdMicros,
+  cost: MarketingUsdMicros,
+  outcome: z.enum(["pending", "used", "waste"]),
+  cause: MarketingWasteCause.optional(),
+  fix: text(1, 300).optional(),
+  at: Timestamp,
+});
+export type MarketingFirstShotRecord =
+  z.infer<typeof MarketingFirstShotRecord>;
 
 /** The passes of a finished film, each a document of the roster. */
 export const MarketingFinishPass = z.enum([

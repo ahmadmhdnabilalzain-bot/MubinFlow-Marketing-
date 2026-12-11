@@ -11,6 +11,9 @@ import { conformClip } from "./conform";
 import { ffmpeg } from "./ff";
 import { layout, totalFrames } from "./layout";
 import { mixSound } from "./mix";
+import { gateRender } from "./render-gate";
+import type { NarrationJoin, NarrationTiming }
+  from "./narration-join-check";
 import { loudnessOf, probeSource, type SourceInfo } from "./probe";
 import { videoTrack, type Refusal, type Timeline } from "./timeline";
 
@@ -28,7 +31,7 @@ export type Rendered = { ok: true; mode: Mode; engine?: EngineTag;
     frames: number; seconds: number; width: number; height: number;
     fps: number; bytes: number | null; loudnessLufs: number | null;
     sha256: string | null }; plan: { clip: string; startSec: number;
-    seconds: number }[] };
+    seconds: number; voiceSec?: number }[] };
 export type Refused = { ok: false; refusals: Refusal[] };
 
 export type Ctx = { files: Map<string, string>;
@@ -93,16 +96,17 @@ async function sha(file: string) {
 }
 
 export type RenderOptions = { base: string; work: string; mode: Mode;
-  times?: number[]; workers?: number };
+  times?: number[]; workers?: number;
+  /** A narrated cut: the gate's receipt and the line of each clip. */
+  narration?: NarrationJoin };
 
 /** Renders a timeline. */
 export async function renderTimeline(t: Timeline, o: RenderOptions):
 Promise<Rendered | Refused> {
+  const gate = await gateRender(t, o);
+  if ("ok" in gate) return gate;
+  const { ctx } = gate;
   fs.mkdirSync(o.work, { recursive: true });
-  const ctx = await sources(t, o.base);
-  if ("ok" in ctx) return ctx;
-  const bad = checkRanges(t, ctx.infos);
-  if (bad.length) return { ok: false, refusals: bad };
   const placed = layout(t);
   const dir = path.join(o.work, "conformed");
   fs.mkdirSync(dir, { recursive: true });
@@ -122,14 +126,16 @@ Promise<Rendered | Refused> {
   fs.writeFileSync(file, JSON.stringify(comp));
   const film = path.join(o.work, "film.mp4");
   await marketingStudioRender(file, film, o.workers ?? 3);
-  return finish(t, o, film, placed, total);
+  return finish(t, o, film, placed, total, gate.voices);
 }
 
 async function finish(t: Timeline, o: RenderOptions, film: string,
-  placed: ReturnType<typeof layout>, total: number): Promise<Rendered> {
+  placed: ReturnType<typeof layout>, total: number,
+  voices: NarrationTiming[]): Promise<Rendered> {
   const fps = t.canvas.fps;
   const plan = placed.map((p) => ({ clip: p.clip.id,
-    startSec: p.start / fps, seconds: p.frames / fps }));
+    startSec: p.start / fps, seconds: p.frames / fps,
+    ...voiceOf(voices, p.clip.id) }));
   const base = { frames: total, seconds: total / fps,
     width: t.canvas.width, height: t.canvas.height, fps };
   if (o.mode === "stills") {
@@ -149,3 +155,8 @@ async function finish(t: Timeline, o: RenderOptions, film: string,
     measures: { ...base, bytes: fs.statSync(out).size,
       loudnessLufs: l?.integrated ?? null, sha256: await sha(out) } };
 }
+
+const voiceOf = (v: NarrationTiming[], clip: string) => {
+  const r = v.find((x) => x.clip === clip);
+  return r ? { voiceSec: r.voiceSec } : {};
+};

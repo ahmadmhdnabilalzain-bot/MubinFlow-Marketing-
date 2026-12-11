@@ -10,17 +10,23 @@ Use for any first line, subject line, headline, hook or button.
 
 A first line fails when it could sit on a competitor's page unchanged.
 
-The case for attention is written once, in the creative brief. The
-copy deliverable points to it (`caseOf`) and, per asset, gives the hook
-as written in each language and what changed from the brief's hook, or
-"nothing". A hook that makes a claim (a figure with a percent or
-currency, a superlative, a guarantee, scarcity, a deadline, certified,
-licensed, approved, number one) names the claims-log rows that prove
-it. The hook is honest: no invented fact, figure, scarcity or
-testimonial; no promise of reach. See the Social Media Manager's hooks
-framework.
+The case for attention is written once, in the creative brief, and
+owned by the Social Media Manager's hooks framework. The copy
+deliverable points to it (`caseOf`) and, per asset, gives the hook as
+written in each language and what changed from the brief's hook, or
+"nothing". A hook that makes a claim names the claims-log rows that
+prove it ([claims](specificity-proof-claims.md)); the list of claim
+types is in that file and the claims checklist, not repeated here.
+The hook is honest: no invented fact, figure, scarcity or testimonial;
+no promise of reach.
 
-## Eight headline forms, with the condition for each
+## Page headline forms, with the condition for each
+
+The full hook list (including the video forms) and the count rule are
+in [hooks](verbal-hooks-retention.md); the forms below are the ones a
+page, email or search ad uses. Treat every form as a hypothesis: a
+large set of randomised headline tests found that advice such as "use
+a question" does not always point the right way [S122][S123].
 
 - **Result plus time**: "Cooler rooms by tonight" (needs a real
   time-to-result the client can meet).
@@ -35,21 +41,23 @@ framework.
 - **Contrast**: "Roasted Monday. At your door by Thursday."
 - **News or date**: new item, deadline, season. Needs a true date.
 
+Arabic headlines and hooks are written for Arabic, not carried over
+from the English: start from the customer's Arabic words, use a pair or
+a known form where it fits, and ask whether the line would exist if the
+English did not. The patterns are in [hooks](verbal-hooks-retention.md)
+(UAE and Arabic points) and the craft in [Arabic craft](arabic-craft.md).
+A word-for-word copy of the English hook fails the Arabic review.
+
 Avoid: cleverness the reader must decode; puns in Arabic that depend on
 an English sound; questions with an obvious "no".
 
 ## Hooks for video and reels
 
-- The hook is the first 3 seconds of picture and words together,
-  the window the measurement pack's hook rate uses.
-  Write both lines in the script; if either alone is generic, rewrite.
-- Open on the end state, the problem moment, or a pattern break. Do
-  not open on a logo, a greeting or "In this video".
-- State the payoff within the first sentence of voice-over, so a muted
-  viewer gets it from on-screen text alone.
-- Retention is read from the platform's own report; request it from
-  the Social Media Manager, and rewrite the hook when the drop-off is
-  steepest in the first seconds [judgment].
+Owned by [hooks](verbal-hooks-retention.md): the forms, the count
+rule, the three tests, the muted read and the hook window. Do not
+open a video on a logo, a greeting or "In this video" unless the
+speaker's own audience expects the greeting. A page or ad headline
+is a separate job and is written here.
 
 ## Subject lines and preheaders
 
@@ -72,12 +80,26 @@ an English sound; questions with an obvious "no".
    only if true.
 4. In WhatsApp or click-to-chat, write the pre-filled message the
    reader will send; it is a CTA too.
-5. Arabic CTAs use the imperative of the formal register unless the
-   voice guide says otherwise; check gender (see
-   [Arabic craft](arabic-craft.md)).
+5. Arabic CTAs follow one rule, in this order. First the register:
+   the formal imperative unless the voice guide says otherwise; a
+   plain "احجز الآن" is direct and normal in ads
+   ([Arabic craft](arabic-craft.md)). Second the address: the verb
+   and any ـك suffix match the stated audience, and a masculine
+   imperative to a women's audience is a fault. Third the household:
+   a page the whole family reads gets a noun line or the brand "we",
+   not a feminine or masculine verb
+   ([address and gender](arabic-address-gender.md)). Arabic lines
+   here are marked for the attested-usage check.
 6. The CTA must match the destination's first screen word for word or
    nearly: the ad says "Get my quote", the page headline and button
    say the same.
+7. In video, the call is spoken once and shown on the end card; the
+   ending rule is in [video scripts](../playbooks/video-and-reel-scripts.md).
+   TikTok links a call-to-action card to higher recall and
+   likeability (its own 2020 analysis, method not shown) [S111]: a
+   direction, not a promise. A promo code or QR code in a script is
+   also a commercial signal that carries a label duty
+   ([creator scripts](../playbooks/creator-scripts.md)).
 
 ## Worked mini-example
 

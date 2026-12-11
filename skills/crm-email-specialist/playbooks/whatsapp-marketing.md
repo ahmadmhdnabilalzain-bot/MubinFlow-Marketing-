@@ -30,8 +30,11 @@ status, `budget-allocation` (message spend and pacing).
    code; messages from the user are free; AED is a billing currency
    [S10]. Since 1 October 2026 service messages (after 1,000 a month
    per number) and utility messages inside the window are charged
-   again [S10][S74]. Write the AED rate and its date on the build
-   sheet. Done when the campaign cost is estimated from the card.
+   again [S10][S74]; this is unresolved against the 11 Dec 2026 read of
+   the pricing page, which says service messages are not charged yet
+   lists AED 0.0576 for them (`docs/research/local-reads.md` section
+   7). Write the AED rate and its date on the build sheet. Done when
+   the campaign cost is estimated from the card.
 4. Respect the 24-hour service window: it opens on a user message and
    resets on each new one; inside it you may send free-form, media,
    interactive and Flow messages; outside it, approved templates only

@@ -41,6 +41,19 @@ words in captions, titles and profile fields; hashtags are one input.
    yours.
 5. Keep a tag log: tag, date used, reach of the posts. Retire a tag
    after three uses without lift.
+6. Mine peers: open the last 10 posts of three accounts the audience
+   follows and list the tags they use; keep those that fit your
+   keyword list and whose top posts are on-topic. Prefer niche tags
+   with fewer posts (an old workbook says under about 500,000; treat
+   as a starting guess [judgment]).
+
+## The limit
+
+Instagram's Help Center says a post can carry up to 5 tags and that a
+caption or comment with more will not post. [S156] Use 3 to 5, never
+more. Following a hashtag is not a growth lever: the feature the old
+workbooks rely on is not on the current Help Center page. [S156]
+[judgment]
 
 ## Mixed script
 

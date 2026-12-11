@@ -9,6 +9,11 @@ self-serve client has none, and the brief starts once the intake is
 stored and the set-up is whole. A budget, a baseline, a rate, a target
 or a date may still be absent: write "Not known:", what would make it
 known and who is asked; never zero, never a placeholder.
+A goal number, date, ceiling or media budget the client has not
+given may instead be assumed, with its basis and a dated source: read
+[the assumed path](../frameworks/assumed-path.md) first. Record, in
+section 8, whether each hero product is in stock, with source and date.
+Write the business in section 1 as a short paragraph.
 Output: `client-brief` using
 [the template](../templates/client-brief.md).
 
@@ -62,9 +67,13 @@ Output: `client-brief` using
    links one: the host refuses such a brief.
 7. Add the brand inventory result and the access status. Done when
    missing items have owners.
-8. Add the baseline section once the snapshot is done (see
-   [baseline playbook](baseline-snapshot.md)). Done when numbers carry
-   date, source and window.
+8. Add the baseline section. The snapshot needs access, and access
+   follows the signed brief, so the first version holds only what the
+   client stated, each as "stated" with its date, and the rest as
+   "Not known: taken after access". The snapshot (see the
+   [baseline playbook](baseline-snapshot.md)) comes in the next
+   version of the brief, after the access checklist. Done when numbers
+   carry date, source and window, or say when they will.
 9. Record constraints, permits and risks with owners and dates. Done
    when each flag has a next step.
 10. Write hand-off notes for strategist, analyst and project manager.

@@ -110,9 +110,9 @@ Edge cases:
   [judgment].
 - A tobacco shop's own sign and licence are for the licensing
   authority; do not draft a social or paid version [judgment].
-- A film or influencer scene showing smoking: the Media Council has applied
-  the ban to covert promotion (see section 5) [S80]. Do not stage
-  smoking in client content [judgment].
+- A film or influencer scene showing smoking: the Media Council (now
+  the NMA) has applied the ban to covert promotion (see section 5)
+  [S80]. Do not stage smoking in client content [judgment].
 
 ## 4. Shisha
 
@@ -146,7 +146,8 @@ A UAE standard on electronic nicotine products exists in secondary
 reporting, and whether the 2009 law reaches vapes is reported
 inconsistently [unverified]. I could not resolve it on a primary text.
 
-What is certain for an advertiser. The Media Council told a national
+What is certain for an advertiser. The Media Council (now the NMA)
+told a national
 newspaper on 20 October 2025 that "all forms of vape-related
 advertising are prohibited" [S80]. It said indirect promotion by an
 influencer, and reshares by affiliated accounts, are violations [S80].

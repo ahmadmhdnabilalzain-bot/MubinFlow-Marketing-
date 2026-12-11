@@ -6,7 +6,8 @@ Verified: 2026-12-10
 
 Before a run that bills, when quoting a client, and when a quota
 error appears. Prices are USD on the global list [S6]; the Central
-Bank of the UAE publishes 3.6725 dirhams to the US dollar [S31], so
+Bank of the UAE publishes 3.6725 dirhams to the US dollar [S31]
+(updated 10 Dec 2026), so
 multiply by 3.6725 and say it is an estimate.
 
 ## How billing works

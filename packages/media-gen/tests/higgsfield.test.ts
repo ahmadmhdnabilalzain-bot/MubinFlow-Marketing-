@@ -52,9 +52,9 @@ describe("the catalogue as data", () => {
   it("has a page, an id and a kind for every row, once each", () => {
     const ids = HF_MODELS.map((m) => m.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids.length).toBe(84);
+    expect(ids.length).toBe(86);
     for (const m of HF_MODELS) {
-      expect(m.page).toMatch(/^https:\/\/docs\.higgsfield\.ai\/docs\//);
+      expect(m.page).toMatch(/^https:\/\/(docs|dash)\.higgsfield\.ai\//);
     }
   });
   it("says which named models the interface serves", () => {
@@ -63,6 +63,22 @@ describe("the catalogue as data", () => {
     expect(gone).toContain("GPT Image 2.6");
     expect(gone).toContain("Nano Banana 2.1");
     expect(HF_LISTED.some((x) => x.name === "Kling 4.0")).toBe(true);
+  });
+});
+
+describe("round 8 rows", () => {
+  it("refuses Happy Wan until a page gives its fields", async () => {
+    const r = await rig();
+    const ref = await sheet(r, { kind: "video", prompt: "x" });
+    const q = req("video", ref, { model: "alibaba/happy-wan/text-to-video" });
+    const out: any = await r.media.estimate(CLIENT, q);
+    expect(out.ok).toBe(false);
+    expect(JSON.stringify(out)).toContain("request schema");
+  });
+  it("lists the two pictures the API does not serve", () => {
+    const gone = HF_NOT_SERVED.map((x) => x.name);
+    expect(gone).toContain("Seedream 5.5");
+    expect(gone).toContain("Nano Banana 3");
   });
 });
 

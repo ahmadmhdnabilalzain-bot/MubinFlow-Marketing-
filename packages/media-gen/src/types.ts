@@ -8,7 +8,7 @@ import type {
 
 /** The providers this package has an adapter for. */
 export type ProviderId = "google" | "elevenlabs" | "openai" | "fal"
-  | "higgsfield";
+  | "higgsfield" | "runpod" | "byteplus" | "sync";
 
 /** What a piece is for: a draft is cheap, a finished one is the best. */
 export type Purpose = "draft" | "finished";
@@ -28,6 +28,12 @@ export type ModelSettings =
 export type Ceilings = {
   /** Most image output tokens one OpenAI picture may use. */
   openaiImageOutputTokens?: number;
+  /** Most image input tokens the reference pictures of one OpenAI
+   * edit may use; the pages give none per picture. */
+  openaiImageInputTokens?: number;
+  /** Seconds one film frame takes to cut out on the RunPod GPU, from
+   * a measured run; without it a film cut-out is not estimated. */
+  runpodMatteSecondsPerFrame?: number;
   /** How many times a Higgsfield "from" rate an estimate may be: the
    * highest ratio of a quote to the rate, from a measured run. Without
    * it a "from" row is not estimated. */
@@ -75,6 +81,9 @@ export type GeneratingMediaOptions = {
   files: MarketingFiles;
   clock: MarketingClock;
   keys: KeyConfig;
+  /** The one gate before every paid call (LEDGER 4eb): a call with no
+   * ticket from it is refused before a key is opened. */
+  firstShot: import("./first-shot").FirstShotGate;
   /** The HTTP seam; the platform's `fetch` if unset. */
   http?: Http;
   /** The Gemini relay base (MARKETING_GEMINI_RELAY, see relay.ts): the
@@ -98,12 +107,22 @@ export type GeneratingMediaOptions = {
   /** Seconds Higgsfield keeps a finished file; 3600 (the least the
    * page allows) if unset or lower. */
   keepSeconds?: number;
+  /** Each provider's one deletion call, used only after our stored
+   * copy is read back and matches (see retain-run.ts). */
+  deleters?: Partial<Record<ProviderId,
+    import("./retain-types").Deleter>>;
+  /** Days our store keeps a file, as the host set them; 365 if unset. */
+  storeKeepDays?: number;
+  /** The shared breakers and one settle for callback and poll. */
+  jobGuard?: import("./job-join").JobGuard;
   /** Waits between status reads; real time if unset. */
   sleep?: (ms: number) => Promise<void>;
 };
 
 /** What an adapter is given for one call. */
 export type CallContext = {
+  /** Joins a queued film to the fault and callback parts. */
+  join?: import("./job-join").QueueJoin;
   client: string; key: string; http: Http; timeoutMs: number;
   /** The Gemini relay base, when set: addresses go to it, no key is
    * sent by us (see relay.ts). */
@@ -114,7 +133,9 @@ export type CallContext = {
    * page allows) if unset or lower. */
   keepSeconds?: number;
   /** The reference pictures the sheet lists, read from Files. */
-  references: { mime: string; data: string }[];
+  references: { mime: string; data: string;
+    /** "mask" marks the edit mask; any other value is a picture. */
+    role?: string }[];
 };
 
 /** How the cost of a call was found. */

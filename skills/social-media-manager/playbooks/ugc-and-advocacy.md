@@ -52,6 +52,15 @@ exist.
 Written permission for every item used; credit shown; no private
 information visible.
 
+## Cross-promotion
+
+Handle on packaging, QR codes, email footers and staff reposts: see
+the checklist in [profile and search](profile-and-search.md).
+Employee reposts use supplied copy and images, and a post that
+reflects a gifted or paid arrangement carries the paid partnership
+label; a "not sponsored" tag is not allowed where anything was
+gifted. [S161]
+
 ## Failure modes
 
 - Reposting without permission: removal demand and trust loss.

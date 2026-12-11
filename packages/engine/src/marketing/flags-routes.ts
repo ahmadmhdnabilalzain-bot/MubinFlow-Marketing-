@@ -92,6 +92,8 @@ export const MARKETING_FLAG_ROUTES: Record<MarketingNeverId,
   "contact-anyone-who-opted-out": host("a recipient who opted out"),
   "bypass-consent": host("a form that skips consent"),
   "contact-client-or-regulator-by-ops": host("a message to a regulator"),
+  "change-domain-ownership-or-transfer":
+    host("a change to a domain's owner, contacts or transfer"),
 };
 
 /** How many never items each kind of route detects. */

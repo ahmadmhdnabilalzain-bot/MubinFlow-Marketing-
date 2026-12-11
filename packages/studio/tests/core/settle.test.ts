@@ -92,6 +92,21 @@ describe('bounce', () => {
       }));
   });
 
+  it('stays on or above the floor at every contact, to the last bit', () => {
+    for (let bounces = 1; bounces <= 6; bounces++) {
+      for (let i = 0; i <= 20; i++) {
+        const k = { strength: i / 20, bounces };
+        for (const c of bounceContacts(k)) {
+          for (const x of [c, c - Number.EPSILON, c + Number.EPSILON,
+            c * (1 + 1e-15), c * (1 - 1e-15)]) {
+            expect(bounceHeight(k, x)).toBeGreaterThanOrEqual(0);
+            expect(bounceValue(k, x)).toBeLessThanOrEqual(1);
+          }
+        }
+      }
+    }
+  });
+
   it('loses height each time and the repeats come faster', () => {
     const c = bounceContacts(b);
     const gaps = c.slice(1).map((x, i) => x - (c[i] as number));

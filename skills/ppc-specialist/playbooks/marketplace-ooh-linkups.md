@@ -49,6 +49,35 @@ packs; this file decides how paid media works with them.
 7. Record the pairing in the change log: dates, routes, budgets,
    control areas.
 
+## Test design for the read
+
+Use this when the client wants to know whether the outdoor or marketplace
+push worked. Every number here is a working rule [judgment] unless a source
+is shown.
+
+1. Pick the outcome that cannot come from the other route: brand search
+   clicks, direct visits and new-customer orders on the own site, plus
+   marketplace orders for the same SKUs.
+2. Pick a control: an emirate or city with similar weekly brand search
+   over the 8 weeks before the burst. Done when the two weekly series
+   move together (a correlation of about 0.8 or higher) and the
+   difference between them has a stated normal range.
+3. Run the burst for at least 3 weeks. Claim a lift only when the gap
+   exceeds twice the normal weekly range of the pre-period difference;
+   otherwise write "not proven" and give the range.
+4. Stop the account from harvesting the burst for free. A Performance
+   Max campaign with no brand exclusion will take credit for the extra
+   brand searches; set the exclusion first [S803].
+5. Marketplace retail media: ask the rep for new-to-brand and
+   incremental sales figures, and compare the marketplace's sales
+   against the same weeks of last year, not against the week before
+   [judgment].
+6. Close the test with one line in the change log: control, dates,
+   gap, range, decision.
+
+Done when the report shows the gap with its range beside platform
+numbers, which stay a hint only.
+
 ## Decision points
 
 - Marketplace sells the same product cheaper: do not drive paid traffic

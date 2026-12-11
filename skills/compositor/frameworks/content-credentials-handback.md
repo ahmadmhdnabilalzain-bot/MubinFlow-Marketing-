@@ -61,8 +61,9 @@ none will be written; it also feeds the platform label list.
 
 List generated or altered shots for the Social Media Manager so Meta,
 TikTok and YouTube or Google labels are applied ([compliance AI content](
-../../compliance/SKILL.md), dated 2026). Watch the UAE Media Council's
-guidance as it moves; this pack states no rule from it (not read).
+../../compliance/SKILL.md), dated 2026). Watch the National Media
+Authority's (NMA) guidance as it moves; this pack states no rule from
+it (not read).
 
 ## Worked example (Rimal Roastery)
 

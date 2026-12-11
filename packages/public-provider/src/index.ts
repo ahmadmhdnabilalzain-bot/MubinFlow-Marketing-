@@ -154,3 +154,8 @@ function shape(ctx: { platform: Served; handle: string; readAt: string },
 }
 
 export { CREDIT_MICROS, READ_AT };
+
+export { createTrendReader } from "./trend-read";
+export type { TrendQuery, TrendRead } from "./trend-read";
+export type { TrendPost, TrendNews } from "./trend-map";
+export { TREND_ENDPOINTS } from "./trend-endpoints";

@@ -3,6 +3,7 @@
 // signed-in person's session, so every rule the services hold holds
 // here; the answer comes back as a note in the address, in the
 // service's own words.
+import { withoutBase } from "../../lib/base-path";
 import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
 import { POSTING } from "../../lib/platforms";
@@ -24,7 +25,7 @@ function back(to: string, said: Said): never {
     u.searchParams.set("e", said.code ?? "other");
     u.searchParams.set("m", String(said.message ?? "").slice(0, 200));
   }
-  redirect(u.pathname + u.search);
+  redirect(withoutBase(u.pathname) + u.search);
 }
 
 async function seatOf() {

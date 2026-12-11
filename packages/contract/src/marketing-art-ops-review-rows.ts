@@ -87,3 +87,14 @@ export const MarketingOpsChangeRow = z.strictObject({
   metricAfter: MarketingOpsCell,
   verdict: z.enum(["kept", "adapted", "undone"]),
 });
+
+/** One thing that changed without a signed order: who owns it, and the
+ * `change-order` that prices it or the reason there is none. */
+export const MarketingOpsPromiseRow = z.strictObject({
+  change: text(1, 300),
+  owner: MarketingOwner,
+  route: z.union([
+    z.strictObject({ changeOrder: text(1, 40) }),
+    z.strictObject({ reason: text(1, 300) }),
+  ]),
+});

@@ -3,6 +3,7 @@
 // not look at, is refused only: it cannot be accepted.
 import type { MarketingMediaMakeInput } from "@payroll/contract";
 import { marketingAuditMove } from "./toolhost-moves";
+import { settleShot } from "./first-shot-make";
 import { madeAnswer, makeKit } from "./toolhost-make-view";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
@@ -19,6 +20,11 @@ export async function marketingToolJudge(env: MarketingToolEnv,
     return marketingToolNo("not-ready", "no such attempt with a file");
   }
   const to = i.verdict === "accept" ? "accepted" : "rejected";
+  if (to === "rejected" && i.cause === undefined) {
+    return marketingToolNo("bad-input", "a refusal of a paid "
+      + "attempt names its cause: the paid output is waste and the "
+      + "cause is logged (right first time)");
+  }
   if (a.state === to) return madeAnswer(a, rows, [], true);
   if (a.state !== "made") {
     return marketingToolNo("already-decided",
@@ -32,6 +38,8 @@ export async function marketingToolJudge(env: MarketingToolEnv,
     ...(i.note ? { note: i.note } : {}) };
   const w = await attempts.update(next);
   if (!w.ok) return marketingToolNo("store-failed", w.message);
+  await settleShot(env, i.piece, i.asset, a.attempt, a.cost,
+    to === "accepted" ? "used" : "waste", i.cause);
   await marketingAuditMove(env.ports, env.run.client, env.run.agent,
     ["judge", i.asset, String(i.attempt), to]);
   return madeAnswer(next, rows.map((x) => x === a ? next : x), [], false);

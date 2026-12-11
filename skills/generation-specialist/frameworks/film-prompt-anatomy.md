@@ -7,6 +7,8 @@ to choose the mode before the prompt, because each mode has its own input
 and output contract [S23][S7]. Not for pictures
 ([picture prompt anatomy](picture-prompt-anatomy.md)).
 
+See also: [film lessons](film-lessons.md).
+
 ## The core formula
 
 Subject + action or event + scene and environment + visual style + camera
@@ -29,12 +31,32 @@ dropping a layer hands that decision to the model's default [S8].
 - No subtitles: the model may caption dialogue on its own, so end the
   prompt with "no subtitles, no on-screen text" [S8].
 - Generation parameters (ratio, length, resolution) are fields, not words
-  in the prompt [S7].
+  in the prompt [S7]. The plan block lists the ratio as a setting; the
+  prompt never carries it (one rule: [method N6](prompt-method.md)).
+- Speech: every spoken line is in quotes with its language, and for
+  Arabic the dialect named in the same line (Gulf, Egyptian,
+  Levantine or standard) [judgment; `scores-hs-method.md` PM3].
 - The guide's marks, when sound must be told apart from picture: music in
   round brackets, a sound effect in angle brackets, dialogue in braces,
   an on-screen caption in square corner brackets [S7]. Use the brackets
   for audio only; the caption mark is never used here (no words on
   screen).
+
+## Words do not set the output
+
+Read 2026-12-11 from `docs/benchmarks/makers/video-kling.md`.
+
+- Ratio, length, resolution, HDR and "4K" written in the prompt change
+  nothing: a set field beats the prompt, and Kling 4.0 reads "4K" or
+  "HDR" in words as no instruction. Set the field; leave the words out.
+- Ratio is a field (or the still's own shape); the prompt never
+  carries it. With `adaptive` on Kling 4.0 a ratio named in the prompt
+  does win, so use a real ratio value instead.
+- On-screen words, dates and names are not asked of the model: the
+  designer sets them in post over the finished clip.
+- Name every input by `@id` and give it a job: "keep the room of
+  @image_1", "pace of @video_1, not its background". For keyframes,
+  state the order in the plan and keep it in the `contents[]` order.
 
 ## Mode 1: image to video
 
@@ -42,7 +64,8 @@ The picture sets framing, subject and look; the prompt says only what
 moves and how the camera behaves. The prompt is optional [S11]; write one
 anyway, short. Pattern: "Keep the framing and the product unchanged. The
 camera slowly pushes in. Steam rises from the cup. No other movement."
-End frame: `end_image_url` fixes the ending; both frames share one aspect
+End frame: `end_image_url` (API; on the host `end_image`, in
+`omni_reference` only) fixes the ending; both frames share one aspect
 ratio or the last frame stretches; the first frame sets the ratio [S7][S11].
 Describe each anchor separately, never "images 1 and 2 are first and last"
 as one sentence [S7].
@@ -72,7 +95,9 @@ consistency" for identity, number of characters, clothing, prop ownership
 and direction [S7]. Time ranges allocate pacing, one-second granularity,
 continuous, no overlaps; they are budgets, not edit points; too little in a
 range leaves the model free, too much cuts hard or drops a beat [S7][S8].
-Do not ask for "three actions in one second" [S7].
+Do not ask for "three actions in one second" [S7]. For a stage with a
+high point, state the peak frame and the final image as two lines, so
+the model has a target and a stop [to test; RP1, RP4].
 
 ## Edit and extend
 

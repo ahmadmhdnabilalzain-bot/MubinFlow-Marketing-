@@ -66,6 +66,13 @@ Margin per client (%), or "Not known:" and how it will be found. Date
 of the price lists used (YYYY-MM-DD) or "Not applicable:" and why.
 Drivers of cost (numbers), levers chosen.
 
+## Promise review
+Three lines, none empty. Sold: what the signed `proposal` and `scope`
+promised. Measured: what the client now measures and reads. Changed
+without a signed order: one row per change made with no `change-order`
+(change, owner, then the `change-order` id or the reason there is none),
+or "None:" and why.
+
 ## Changes reviewed
 Table: change, metric before, metric after, verdict (kept | adapted |
 undone). Or "Not applicable:" and why.

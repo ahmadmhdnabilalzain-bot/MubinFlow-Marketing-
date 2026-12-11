@@ -60,7 +60,7 @@
               {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema20"}
+                "items": {"$ref": "#/$defs/__schema21"}
               },
               {
                 "type": "object",
@@ -83,12 +83,12 @@
       "audience": {
         "type": "object",
         "properties": {
-          "segment": {"$ref": "#/$defs/__schema21"},
-          "exclusions": {"$ref": "#/$defs/__schema22"},
-          "finalCount": {"$ref": "#/$defs/__schema23"},
-          "consentBasis": {"$ref": "#/$defs/__schema24"},
-          "consentProof": {"$ref": "#/$defs/__schema25"},
-          "seedList": {"$ref": "#/$defs/__schema26"}
+          "segment": {"$ref": "#/$defs/__schema22"},
+          "exclusions": {"$ref": "#/$defs/__schema23"},
+          "finalCount": {"$ref": "#/$defs/__schema24"},
+          "consentBasis": {"$ref": "#/$defs/__schema25"},
+          "consentProof": {"$ref": "#/$defs/__schema26"},
+          "seedList": {"$ref": "#/$defs/__schema27"}
         },
         "required": [
           "segment",
@@ -116,7 +116,7 @@
           "versions": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema28"}
+            "items": {"$ref": "#/$defs/__schema29"}
           },
           "body": {
             "type": "object",
@@ -159,7 +159,7 @@
               "languages": {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema29"}
+                "items": {"$ref": "#/$defs/__schema30"}
               },
               "arabicRightToLeft": {"type": "boolean"},
               "variant": {"type": "string", "minLength": 1, "maxLength": 200}
@@ -181,7 +181,7 @@
       "buildChecks": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema30"}
+        "items": {"$ref": "#/$defs/__schema31"}
       },
       "sendPlan": {
         "type": "object",
@@ -254,8 +254,8 @@
               "responseTime": {
                 "type": "object",
                 "properties": {
-                  "value": {"$ref": "#/$defs/__schema31"},
-                  "unit": {"$ref": "#/$defs/__schema32"}
+                  "value": {"$ref": "#/$defs/__schema32"},
+                  "unit": {"$ref": "#/$defs/__schema33"}
                 },
                 "required": ["value", "unit"],
                 "additionalProperties": false
@@ -466,6 +466,12 @@
             "items": {"$ref": "#/$defs/__schema18"}
           },
           "returns": {"type": "integer", "minimum": 0, "maximum": 20},
+          "provisional": {
+            "minItems": 1,
+            "maxItems": 40,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema19"}
+          },
           "changed": {
             "maxItems": 100,
             "type": "array",
@@ -566,7 +572,12 @@
           "escalation",
           "ops-review",
           "sop",
-          "agency-scorecard"
+          "agency-scorecard",
+          "service-plan",
+          "service-update",
+          "logo-brief",
+          "logo-routes",
+          "meeting-notes"
         ]
       },
       "__schema2": {"type": "string", "format": "date"},
@@ -590,6 +601,7 @@
           "ppc-specialist",
           "cro-specialist",
           "crm-email-specialist",
+          "costing-analyst",
           "web-developer",
           "marketing-analyst",
           "generation-specialist",
@@ -597,6 +609,8 @@
           "colourist",
           "sound-designer",
           "compositor",
+          "logo-designer",
+          "business-kit-designer",
           "quality-reviewer",
           "trend-analyst",
           "community-manager"
@@ -720,7 +734,16 @@
         "required": ["id", "by", "version", "text", "rule", "kind", "state"],
         "additionalProperties": false
       },
-      "__schema20": {
+      "__schema19": {
+        "type": "object",
+        "properties": {
+          "field": {"type": "string", "minLength": 1, "maxLength": 120},
+          "basis": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["field", "basis"],
+        "additionalProperties": false
+      },
+      "__schema21": {
         "type": "object",
         "properties": {
           "item": {"type": "string", "minLength": 1, "maxLength": 200},
@@ -730,7 +753,7 @@
         "required": ["item", "requestedFrom", "date"],
         "additionalProperties": false
       },
-      "__schema21": {
+      "__schema22": {
         "type": "object",
         "properties": {
           "rule": {"type": "string", "minLength": 1, "maxLength": 500},
@@ -744,7 +767,7 @@
         "required": ["rule", "source", "count"],
         "additionalProperties": false
       },
-      "__schema22": {
+      "__schema23": {
         "type": "array",
         "items": {
           "type": "object",
@@ -760,19 +783,19 @@
           "additionalProperties": false
         }
       },
-      "__schema23": {
+      "__schema24": {
         "type": "integer",
         "minimum": 0,
         "maximum": 9007199254740991
       },
-      "__schema24": {"type": "string", "minLength": 1, "maxLength": 500},
       "__schema25": {"type": "string", "minLength": 1, "maxLength": 500},
-      "__schema26": {
+      "__schema26": {"type": "string", "minLength": 1, "maxLength": 500},
+      "__schema27": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema27"}
+        "items": {"$ref": "#/$defs/__schema28"}
       },
-      "__schema27": {
+      "__schema28": {
         "type": "object",
         "properties": {
           "recipient": {"type": "string", "minLength": 1, "maxLength": 120},
@@ -781,7 +804,7 @@
         "required": ["recipient", "device"],
         "additionalProperties": false
       },
-      "__schema28": {
+      "__schema29": {
         "type": "object",
         "properties": {
           "language": {"type": "string", "enum": ["en", "ar"]},
@@ -835,8 +858,8 @@
         "required": ["language", "delivery", "text"],
         "additionalProperties": false
       },
-      "__schema29": {"type": "string", "enum": ["en", "ar"]},
-      "__schema30": {
+      "__schema30": {"type": "string", "enum": ["en", "ar"]},
+      "__schema31": {
         "type": "object",
         "properties": {
           "check": {"type": "string", "minLength": 1, "maxLength": 80},
@@ -845,8 +868,8 @@
         "required": ["check", "detail"],
         "additionalProperties": false
       },
-      "__schema31": {"type": "number"},
-      "__schema32": {
+      "__schema32": {"type": "number"},
+      "__schema33": {
         "type": "string",
         "enum": [
           "count",

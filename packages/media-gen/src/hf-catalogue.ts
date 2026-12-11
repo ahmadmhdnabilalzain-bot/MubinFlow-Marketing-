@@ -3,12 +3,15 @@
 // `hf-listed.ts` (what the console lists without a page).
 import { HF_FILM_A } from "./hf-rows-film-a";
 import { HF_FILM_B } from "./hf-rows-film-b";
+import { HF_FILM_C } from "./hf-rows-film-c";
 import { HF_PICTURES } from "./hf-rows-picture";
+import { HF_PICTURES_B } from "./hf-rows-picture-b";
 import type { HfModel } from "./hf-types";
 
 /** Every workflow the pages for developers document. */
 export const HF_MODELS: readonly HfModel[] =
-  [...HF_PICTURES, ...HF_FILM_A, ...HF_FILM_B];
+  [...HF_PICTURES, ...HF_PICTURES_B, ...HF_FILM_A, ...HF_FILM_B,
+    ...HF_FILM_C];
 
 const BY_ID = new Map(HF_MODELS.map((m) => [m.id, m]));
 

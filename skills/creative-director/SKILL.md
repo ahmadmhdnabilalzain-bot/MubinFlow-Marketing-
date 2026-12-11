@@ -85,6 +85,10 @@ Playbooks:
 - [Ramadan and Eid](playbooks/ramadan-and-eid-creative.md): read for the season.
 - [Creator](playbooks/brief-a-creator.md): read to brief a creator.
 - [Pitch](playbooks/pitch-and-defend-an-idea.md): read to pitch or price.
+- [Ideas session](playbooks/meeting-ideas.md): read to chair an ideas
+  session.
+- [Creative review](playbooks/meeting-creative-review.md): read to chair
+  a creative review meeting.
 Frameworks:
 - [Proposition](frameworks/single-minded-proposition.md): read to write one.
 - [Idea evaluation](frameworks/idea-evaluation.md): read to choose ideas.
@@ -95,7 +99,8 @@ Frameworks:
 - [Honest picture](frameworks/honest-picture.md): read to label picture kinds.
 - [Distinctive assets](frameworks/distinctive-assets.md): read to build assets.
 - [Story](frameworks/story-structures.md): read to shape a narrative.
-- [Platform-native](frameworks/platform-native-creative.md): read to adapt.
+- [One piece, every ratio](frameworks/platform-native-creative.md): read
+  to compose for every size.
 - [Critique](frameworks/critique-method.md): read to judge and phrase notes.
 - [Logo and identity](frameworks/logo-identity.md): read to assess a logo.
 - [Architecture and naming](frameworks/brand-architecture-naming.md): read
@@ -122,6 +127,12 @@ Frameworks:
 - [Vendors and talent](frameworks/freelancers-studios-talent.md): read to
   choose and manage freelancers, studios, directors and talent; hiring
   staff belongs to the managing director.
+- [Ad formats](frameworks/ad-format-library.md): read to pick paid-social
+  formats 1 to 11.
+- [Ad formats 2](frameworks/ad-format-library-2.md): read for formats 12 to
+  21, the funnel map and the risk screen.
+- [Refusals](frameworks/ad-rejections.md): read when a tactic looks like a
+  trick (pods, fake scarcity, fake screenshots).
 - [Craft standards](frameworks/craft-standards-awards.md): read to hold
   work to D&AD, Cannes Lions and Effie yardsticks and keep a credit log.
 - Sector craft, load the client's sector (a second if it straddles two):

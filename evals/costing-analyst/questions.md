@@ -1,0 +1,98 @@
+# Costing Analyst questions
+
+Factual questions an agent must answer from the pack. Answers carry
+the file that holds them.
+
+### Q1
+What is the selling price? Total API cost of the exact package times
+five, rounded up to the next AED 10; no minimum. File:
+frameworks/method-and-formula.md.
+
+### Q2
+What is counted as one post? One piece of content, whatever it is:
+picture, carousel, film or story. The cost sheet still costs each
+type. File: playbooks/cost-the-post-mix.md.
+
+### Q3
+Which lines are never multiplied by five? Ad spend, permits,
+third-party licences, printing. File: frameworks/pass-through-lines.md.
+
+### Q4
+When does a package have a licence line? Only when the client asks for
+something that needs a licence. File: frameworks/pass-through-lines.md.
+
+### Q5
+What does Claude Fable 5.2 cost per million tokens? Input USD 8,
+output USD 40. File: frameworks/rate-card.md.
+
+### Q6
+What is Seedance 2.5 on the Higgsfield API per second, and which
+tier do sheets use? 480p 0.1177, 720p 0.2647, 1080p 0.6518; 1080p, the
+delivery size. File: frameworks/rate-card.md.
+
+### Q7
+How is GPT Image 2.6 priced? Credits from the host's quote (2 at 2K
+high) at the plan's credit price, USD 0.0492; not in the API
+catalogue. File: frameworks/rate-card.md.
+
+### Q8
+What allowance is on a generation line? 90% pass first time, so unit
+cost x 1 / 0.9; no revision multiplier. File:
+frameworks/retries-and-rejects.md.
+
+### Q9
+Which dirham rate and from where? USD 1 = AED 3.6725, Central Bank of
+the UAE page, last updated 10 December 2026. File:
+frameworks/currency-and-rounding.md.
+
+### Q10
+How is a render priced? Frames x seconds a frame / 3,600 x price an
+hour; L40S USD 1.09 an hour. File: frameworks/rate-card.md.
+
+### Q11
+When is a client flagged for spend? Actual more than 20% over the
+sheet `[judgment]`. File: playbooks/monthly-variance-check.md.
+
+### Q12
+How old may a rate-card line be? 30 days, then re-read. File:
+playbooks/refresh-rate-card.md.
+
+### Q13
+Who sets the margin or the discount? No one: the price follows the
+sheet; change the package. File: frameworks/method-and-formula.md.
+
+### Q14
+What does the client see? Amounts and the kinds and counts of pieces,
+never a cost, a model or the multiplier. File: SKILL.md.
+
+### Q15
+What is the shared Cloudflare allocation on a sheet? The USD 5 Workers
+Paid plan over the active clients, USD 0.50 each at ten. File:
+frameworks/shared-and-fixed-costs.md.
+
+### Q16
+How are Claude tokens counted? From the playbook's steps: each step a
+turn with SKILL.md, the playbook, the brief and prior output as input;
+output is the template's size; 3 characters a token. File:
+frameworks/token-budgets.md.
+
+### Q17
+Which model is used for a film read, and why not Hydrogen? Gemini 4
+Carbon; every step is costed on the best model for its kind (4db).
+File: frameworks/method-and-formula.md.
+
+### Q18
+At which size is a film priced, and when is 4K allowed? The platform's
+delivery size; 4K only when the client's brief asks in writing (4dc).
+File: frameworks/method-and-formula.md.
+
+### Q19
+How do client revision rounds enter a sheet? As their own line with
+their own count, never inside the 90% allowance. File:
+frameworks/retries-and-rejects.md.
+
+### Q20
+A client wants the same film on three platforms. How many generations
+are costed? One; the other platforms are resizes, free when a plain
+crop by our own tools, else priced per resize at the published unit
+price (LEDGER 4df). File: frameworks/deliverable-to-service-map.md.

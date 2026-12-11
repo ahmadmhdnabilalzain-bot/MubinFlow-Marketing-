@@ -1,0 +1,84 @@
+# Playbook: open the kit job
+
+## Trigger
+
+A client has bought the company profile and kit alone, paid in full, and
+the plan names a kit list. Run this before any layout. It decides what
+is made, in which languages, from which identity, and what waits.
+
+## Inputs
+
+`client-brief`, the signed identity (`brand-guidelines`, or the brand
+kit's own files), `arabic-brand-sheet`, the plan and the kit list the
+client chose (items, sizes, quantities, finishes, who prints), the
+client's licence documents and logo files, if any.
+
+## Steps
+
+1. Read the kit list line by line. Done when each item has a playbook
+   named beside it and no item is left as "other". An item with no
+   playbook goes to the Creative Director before work starts.
+2. Find the identity. If the client has a signed identity (from this
+   agency's logo route, or their own brand pack), list its files. Done
+   when you hold lockups, four variants, colour and type tokens, and
+   fonts with licences. If none exists, the plan must say "brand basics"
+   are set in the brief and approved by the client; stop and ask the
+   Creative Director rather than invent a mark.
+3. Ask the client which kind of licence they hold: mainland department
+   or free-zone authority (`uae.md`). Done when the answer is on the data
+   sheet; no licence line is laid out before it.
+4. Choose the languages: two native editions is the default
+   ([bilingual options](../frameworks/bilingual-options.md)). Done when
+   each item has its edition type recorded.
+5. Fix the order of work: data sheet, confirm gate, copy, profile, then
+   the kit as a set, so items reuse the profile's approved colours, type
+   and mark. Done when the order is in the job note.
+6. Collect printers: for each printed item, ask who prints and get the
+   printer's spec sheet before building, as the
+   [print hand-off](hand-off-to-print.md) says. Done when each printed
+   item has a sheet or a recorded "client has no printer; we use the
+   starting spec and say so".
+7. Count revision rounds: the sale includes one free revision of clear,
+   workable feedback; more is a change order through the account manager.
+   Done when the client has seen this in the terms they accepted.
+8. List what is the client's own step: printing, ordering a stamp,
+   signage approval, sending to their customers, registering anything.
+   Done when the list is on the first page of the job note.
+9. Write the job note: items, editions, order, what waits for the client,
+   first date the client must act. Done when the Creative Director has
+   read it.
+
+## Decision points
+
+- Client has no identity and no money for one: the profile and kit still
+  need a mark. Do not draw one here; route to the logo service and tell
+  the client plainly that the kit starts when the identity is signed.
+- Kit list names more than the plan priced: tell the account manager
+  now; a change order is a second charge by the same path.
+- Client wants an item this pack has no playbook for (a calendar, a
+  menu): it is a design job, not a kit item; ask the Creative Director
+  whether the graphic designer takes it.
+- Client wants IDML or INDD: not promised; offer PDF, SVG, DOCX, PPTX,
+  fonts and licences ([editable sources](deliver-editable-sources.md)).
+
+## Quality gate
+
+The job note names every item, edition, printer, confirm item and client
+step. A reader who never met the client can start from it.
+
+## Output
+
+The job note in the format stated above, held in the job record and
+given to the Creative Director. It is not a catalogued artifact.
+
+## Failure modes
+
+- Starting layout while the licence kind is unknown: every licence line
+  then moves later. Prevent with step 3.
+- Treating a web page as the identity: a page is not a signed file.
+- Printing assumptions: sizes taken from memory, then a printer refuses.
+
+## Effort
+
+Half a day for a standard profile with five kit items; one day with
+signage or a roll-up.

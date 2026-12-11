@@ -1,0 +1,46 @@
+// Nano Banana, checked against the maker's own page, read 2026-12-11:
+// "Nano Banana image generation" (ai.google.dev, gemini-api/docs/
+// image-generation), prompting guide and best practices. What it says
+// and this dialect follows: say what the picture is for; be specific;
+// full sentences, not a keyword list; use camera words such as
+// "wide-angle shot"; name unwanted things by their positive opposite
+// ("an empty street"), never "no cars"; a stylised piece reads as "A
+// [style] of a [subject] ... The design features [qualities]".
+// Transparency: `response_format.background: "transparent"` on Nano
+// Banana 3 only, PNG only, and the page warns that "white background"
+// or "solid background" in the prompt leaves fringes, so a transparent
+// piece says only "isolated on a transparent background".
+// Not found on that page: a prompt length cap; the host field names
+// (the page's own are under response_format), so the fields keep the
+// catalogue's. The host must pick Nano Banana 3 and PNG for alpha.
+// References: up to 14, of which 10 objects and 4 characters on the
+// newer models (page, "Use up to 14 reference images").
+import { clause } from "./prompt-assemble";
+import type { PictureDialect } from "./prompt-dialect-types";
+import { refParts, zone } from "./prompt-grammar-picture";
+
+export const nanoBanana: PictureDialect = {
+  kind: "picture", family: "nano-banana", sep: " ",
+  kinds: ["illustration"],
+  clauses: (s) => {
+    const clear = s.background === "transparent";
+    const via = s.refs !== undefined && s.refs.length > 0
+      ? " from the references" : "";
+    return [...refParts(s),
+      clause(`Create ${s.use}${via}: ${s.subject}, ${s.scene}.`, 1,
+        "scene"),
+      clause(s.framing === undefined ? ""
+        : `Framed as ${s.framing}.`, 4, "framing"),
+      clause(s.light === undefined ? "" : `Lit by ${s.light}.`, 5,
+        "light"),
+      clause(s.style === undefined ? ""
+        : `The design features ${s.style}.`, 5, "style"),
+      clause(clear ? "The subject is isolated on a transparent "
+        + "background." : zone(s), 3, "clean zone"),
+      clause("Pure artwork made of shape, colour and light.", 3,
+        "no words", false)];
+  },
+  fields: (s) => s.background === "transparent"
+    ? { aspect_ratio: s.aspect, background: "transparent" }
+    : { aspect_ratio: s.aspect },
+};

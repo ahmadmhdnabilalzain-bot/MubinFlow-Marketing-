@@ -72,3 +72,14 @@ verified in post text [S46]; repeat posts avoided.
 ## Effort
 
 One hour a week per profile plus review replies.
+
+## Arabic and dialect: what the platform says (checked 2026-12-11)
+
+- Google's own help on Arabic in a Business Profile: not found.
+  Searched 2026-12-11; only third-party pages came back. They say a
+  profile shows in the viewer's language setting `[claimed, not
+  shown]`. Write name, description and posts in both languages.
+
+No platform gives dialect advice; the dialect choice is ours
+(`copywriter` dialect files). Search summaries only; re-read the
+official page before quoting. Arabic lines stay `[4cx pending]`.

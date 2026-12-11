@@ -42,8 +42,7 @@ of revenue here). [judgment on the last]
 
 The Account Manager produces it; you sign it off when it changes scope,
 price or dates. Pass only if all hold:
-- the new price clears the floor margin in [agency economics](
-  agency-economics.md) at the revised hours, and is not matched to a
+- the new price is a new cost sheet times five, and is not matched to a
   competitor's quote;
 - extra work is counted (deliverables, rounds) and priced at the rate
   card, or the scope is cut to keep the fee;

@@ -59,11 +59,15 @@ release.
 6. Cloning a real person's voice needs that person's recorded
    consent; the product never clones a voice without it.
 7. Arabic is a language with many spoken forms: say which form the audience
-   speaks, test the voice on the exact lines, and let the gulf-reader's
+   speaks, check the voice on the exact lines (free previews, transcript), and
+   let the gulf-reader's
    attested-usage voice step (`../gulf-reader/frameworks/attested-usage.md`)
    approve before release.
 8. Report what the platform does not say as unknown and name what
    to measure, never as a fact.
+9. One voice track per piece (ledger 4df): record or generate the
+   voice once; every platform gets that track at its size and length;
+   only a language version is a second track.
 
 ## Router
 
