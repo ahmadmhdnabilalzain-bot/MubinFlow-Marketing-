@@ -185,6 +185,19 @@ Frameworks:
   film models and edit lanes; [part 3](frameworks/higgsfield-cookbook-3.md)
   audio, 3D, ads and tools; [part 4](frameworks/higgsfield-cookbook-4.md)
   named faults, retries, cost and checks.
+- [Gulf method](frameworks/gulf-method.md): read for what the Gulf
+  changes at each layer of the method.
+- [Gulf pictures](frameworks/gulf-method-pictures.md): read for Arabic
+  in pictures and right-to-left layout.
+- [Gulf voice, calendar](frameworks/gulf-method-voice-calendar.md):
+  read for Arabic voice and Ramadan, Eid and National Day beats.
+- [Sound method](frameworks/sound-method.md): read first for sound.
+- [Beats and timing](frameworks/sound-method-beats-and-timing.md): read
+  to place sound in time.
+- [Loudness](frameworks/sound-method-loudness.md): read to measure
+  generated sound.
+- [Arabic voice](frameworks/sound-method-arabic-voice.md): read when
+  speech or song is Arabic.
 Templates, checklists, examples:
 
 - [generation-plan](templates/generation-plan.md): read to assemble the plan.
