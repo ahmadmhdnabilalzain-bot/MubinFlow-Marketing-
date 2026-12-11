@@ -52,6 +52,20 @@ approval step (rung 3 or 4 on the
   for a loop.
 - Platform limit use above 70 per cent: plan a change (see tools.md).
 
+## Sends: duplicates and the repeat check
+
+A send step is the riskiest step an automation has.
+
+- Key every recipient (campaign + recipient + version) and check the
+  provider's delivery status for that key before any repeat; a timeout
+  is not a failure (see [AI agents](../frameworks/ai-agent-operations.md)).
+- A duplicate send is an incident: stop the automation, count who got
+  one, two or none, and hand the people who got two to the account
+  manager. Do not auto-apologise. Watch opt-outs and the platform's
+  quality rating for several days.
+- Resend only to the never-reached, after the client's authorised user
+  releases it with a stated budget.
+
 ## Decision points
 
 - Platform plan limits hold tasks (see tools.md): decide upgrade or
