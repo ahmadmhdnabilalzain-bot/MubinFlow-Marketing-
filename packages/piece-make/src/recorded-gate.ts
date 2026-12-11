@@ -16,8 +16,10 @@ export function recordedJudge(ours: number | Partial<Record<Dimension,
   const mine = typeof ours === "number" ? scores(ours)
     : { ...scores(0), ...ours };
   return {
-    compare: (a, b, d) => a.judged[d] > b.judged[d] ? "first"
-      : a.judged[d] < b.judged[d] ? "second" : "tie",
+    compare: async (a, b, d) => {
+      const x = a.measures.judged[d], y = b.measures.judged[d];
+      return x > y ? "first" : x < y ? "second" : "tie";
+    },
     score: () => mine,
   };
 }
@@ -31,7 +33,7 @@ function sample(id: string, owner: string, kind: PieceKind, score: number,
     music: !still, lufs: still ? null : -12, textOnScreen: true,
     arabicText: false, hookChangeBy2s: true, sharpness: 5, motion: 0.5,
     effects: [], judged: scores(score) };
-  return { id, owner, measures: m };
+  return { id, owner, measures: m, evidence: { files: [], stills: [] } };
 }
 
 /** Recorded dossiers: the client scores 4 to 5, five rivals 6 to 8. */

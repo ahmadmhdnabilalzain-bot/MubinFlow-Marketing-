@@ -74,7 +74,7 @@ export async function makeStills(c: Ctx): Promise<PieceMade> {
     + `${c.canvas.height}; the profile check passed`);
   if (c.seams.ocr) await readStills(c, files);
   const m = await measuresOf(c.spec, files, c.seams);
-  const g = gateOf(m, c.refs, c.seams);
+  const g = await gateOf(m, files, c.refs, c.seams);
   if (!g.pass) throw new Stop("gate", "the beat gate refused delivery",
     fixesOf(g), g, files[0] as string);
   c.log.add("gate", "the beat gate passed on every dimension");

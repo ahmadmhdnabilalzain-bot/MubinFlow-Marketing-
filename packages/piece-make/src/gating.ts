@@ -44,11 +44,12 @@ export async function measuresOf(spec: PieceSpec, files: string[],
   return { ...base, judged: seams.judge.score(base, first) };
 }
 
-export function gateOf(m: PieceMeasures, refs: Refs, seams: Seams):
-GateResult {
+export function gateOf(m: PieceMeasures, files: string[], refs: Refs,
+  seams: Seams): Promise<GateResult> {
   const deliver = deliverFor(refs.network);
   if (!deliver) throw new Error(`${refs.network} states no delivered size`);
-  return gate(m, refs.comparison, seams.judge, { deliver });
+  return gate({ measures: m, evidence: { files, stills: [] } },
+    refs.comparison, seams.judge, { deliver });
 }
 
 /** The fix list of a gate that refused: every fix it gave. */

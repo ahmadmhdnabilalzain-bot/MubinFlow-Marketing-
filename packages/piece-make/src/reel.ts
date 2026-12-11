@@ -63,7 +63,7 @@ export async function makeReel(c: Ctx): Promise<PieceMade> {
         + `"${b.got.join(" ")}"`), null, cut.file);
   }
   const m = await measuresOf(c.spec, [cut.file], c.seams);
-  const g = gateOf(m, c.refs, c.seams);
+  const g = await gateOf(m, [cut.file], c.refs, c.seams);
   if (!g.pass) throw new Stop("gate", "the beat gate refused delivery",
     fixesOf(g), g, cut.file);
   c.log.add("gate", "the beat gate passed on every dimension");
