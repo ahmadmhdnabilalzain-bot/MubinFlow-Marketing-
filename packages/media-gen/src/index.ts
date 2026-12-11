@@ -271,3 +271,6 @@ export {
 export {
   HF_CONNECTOR_ONLY, HF_TOOLS, isConnectorOnly,
 } from "./hf-tool-index";
+export { planHappyWan, happyWanInput } from "./hf-happy-wan";
+export type { HappyWanInput, HappyWanRequest, HappyWanResult }
+  from "./hf-happy-wan";
