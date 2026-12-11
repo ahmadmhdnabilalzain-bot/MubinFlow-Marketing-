@@ -82,9 +82,53 @@ export function demoPage(c: Copy): string {
 <script type="module" src="/main.js"></script></body></html>`;
 }
 
+const SCROLL_CSS = `body{margin:0;font:1rem/1.6 system-ui,sans-serif}
+.pin{position:relative}.pin-in{display:grid;place-items:center;
+background:#123}.pin-in h2{color:#fff;font-size:3rem;
+opacity:calc(0.2 + var(--pin,0) * 0.8)}
+.hs{position:relative}.hs-view{overflow:hidden}
+.track{display:flex;gap:1rem;inline-size:max-content;padding:2rem}
+.panel{inline-size:70vw;block-size:50vh;background:#e8eef9;
+display:grid;place-items:center;font-size:2rem;border-radius:1rem}
+.seq{block-size:200vh;position:relative}
+.seq canvas{position:sticky;inset-block-start:0;inline-size:100%;
+block-size:100vh;display:block}
+.kinetic{font-size:3rem;font-weight:300;padding:2rem}
+.mq{overflow:hidden}.mq-strip{display:flex;gap:2rem;inline-size:max-content}
+.stats{display:flex;gap:3rem;padding:4rem 2rem}
+.stat b{font-size:3rem;display:block}
+.clip{margin:4rem 2rem;block-size:12rem;background:#f2b134}`;
+
+function scrollPage(c: Copy): string {
+  const items = ["One", "Two", "Three", "Four"].map((x) =>
+    `<div class="panel">${x}</div>`).join("");
+  return `<!doctype html>
+<html lang="${c.lang}" dir="${c.dir}">
+<head><meta charset="utf-8"><title>${c.title}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>${SCROLL_CSS}</style></head><body>
+<section class="pin" id="pin"><div class="pin-in" id="pin-in">
+<h2>${c.h1}</h2></div></section>
+<section class="hs" id="hs"><div class="hs-view"><div class="track"
+id="track">${items}</div></div></section>
+<section class="seq" id="seq"><canvas id="seq-canvas"
+role="img" aria-label="${c.label}"></canvas></section>
+<p class="kinetic" id="kinetic">${c.lead}</p>
+<div class="mq"><div class="mq-strip" id="marquee">
+<span>${c.cards[0]![0]}</span><span>${c.cards[1]![0]}</span>
+<span>${c.cards[2]![0]}</span></div></div>
+<div class="stats"><div class="stat"><b data-count="1250">1250</b>
+${c.cards[0]![0]}</div><div class="stat"><b data-count="98">98</b>
+${c.cards[1]![0]}</div></div>
+<div class="clip" data-clip="start"></div>
+<div class="clip" data-clip="circle"></div>
+<script type="module" src="/scroll.js"></script></body></html>`;
+}
+
 // The same page with the hero far down, to prove near-view loading.
 const FAR = demoPage(EN).replace("<main>",
   '<main><div style="block-size:250vh"></div>');
 
 export const pages = { "index.en.html": demoPage(EN),
-  "index.ar.html": demoPage(AR), "index.far.html": FAR };
+  "index.ar.html": demoPage(AR), "index.far.html": FAR,
+  "scroll.en.html": scrollPage(EN), "scroll.ar.html": scrollPage(AR) };

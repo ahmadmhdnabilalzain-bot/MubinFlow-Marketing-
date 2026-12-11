@@ -25,7 +25,8 @@ function video(file: string): void {
 export async function buildDemo(): Promise<string> {
   mkdirSync(OUT, { recursive: true });
   await build({
-    entryPoints: [join(root, "demo", "main.ts")], outdir: OUT,
+    entryPoints: [join(root, "demo", "main.ts"),
+      join(root, "demo", "scroll.ts")], outdir: OUT,
     bundle: true, format: "esm", splitting: true, minify: true,
     target: "es2022", platform: "browser", logLevel: "error",
   });

@@ -19,3 +19,5 @@ export {
   FRAGMENT, VERTEX, gradientCss, mountShaderBg, type ShaderBg,
 } from "./shader-bg";
 export { mountHero, type Hero, type HeroOptions } from "./hero3d";
+// WR2: scroll and type blocks
+export * as scroll from "./scroll";
