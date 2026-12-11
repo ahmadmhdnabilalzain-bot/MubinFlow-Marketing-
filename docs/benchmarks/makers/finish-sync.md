@@ -39,7 +39,7 @@ reference page and was not read; the rows below say so.
 - Header `x-api-key`. Optional `Idempotency-Key` (1 to 128 characters
   of letters, digits and `. _ ~ -`): a retry with the same key and
   payload returns the first job; kept 7 days; a retry after FAILED or
-  REJECTED starts a new job. This is the safe-retry tool Topaz lacks.
+  REJECTED starts a new job.
 - `input` (required, at most 102): one video or image plus one audio
   or text input; each by `url` or `assetId`. Image is sync-3 only (JPEG,
   PNG, WebP). Text input means built-in speech (a voice and `script`).

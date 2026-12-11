@@ -1,6 +1,6 @@
 # Finishing tools from the maker: background removal (KT4)
 
-Read on 2026-12-11. Routes named: Topaz matting, Bria RMBG, Photoroom
+Read on 2026-12-11. Routes named: Bria RMBG, Photoroom
 Remove Background API, Leonardo's `remove-bg` model, and the
 RunPod-hosted route we already priced. No sign-up, no key, no paid
 call. A fact not stated is "not found".
@@ -9,13 +9,6 @@ Honest limits of this read: remove.bg's own page returned another
 company's documentation (Leonardo's), so remove.bg's fields and limits
 are not found here. Photoroom's price page and parameter reference were
 not opened. Bria's benchmark below is run by Bria, a vendor in it.
-
-## Topaz matting (`/image/v1/matting/async`)
-
-- Image in (JPEG, PNG, TIFF), PNG out only, same job flow and credit
-  rules as the rest of the Image API (see `finish-topaz.md`). Credits
-  per megapixel for this model: not found. Quality on hair, glass and
-  smoke: no statement on the pages read.
 
 ## Bria RMBG (`engine.prod.bria-api.com/v2/image/edit`)
 
