@@ -100,7 +100,7 @@ describe("IDML package", () => {
 
   it("tri-fold panels sum to the sheet and mirror in Arabic", () => {
     for (const k of ["outside", "inside"] as const) {
-      expect(PANELS[k].reduce((a, b) => a + b)).toBe(297);
+      expect(PANELS[k].reduce((a: number, b) => a + b, 0)).toBe(297);
     }
     const en = template("tri-fold", "en"), ar = template("tri-fold", "ar");
     const f = (t: typeof en) => t.pages[0]!.folds!;
