@@ -101,21 +101,33 @@ put what would give it in `needs`. A median of fewer than five posts
 is read with care. The client's own reach and impressions come only
 from `platform_read` on a linked platform, never from `public_read`.
 
-## When a platform cannot be read
+## Reading a social profile: read first, "not assessed" last
 
-Instagram and Facebook bar automated reading in their robots files,
-so no public read of their pages is made before a sale. Do not look
-at them with `site_look` or `public_read`; do not write a finding from
-a guess. Each such platform is a row of `notAssessed` with `area` (the
-platform) and `unlockedBy`, one or more of the four allowed sources:
+For each profile the business itself links, work in this order:
+
+1. **Public figures.** Where a key is set, `public_read` gives the
+   counts and recent posts (LEDGER 4bu). Name it as the source of
+   each figure. Never log in as a person.
+2. **One glance.** Take one look at the linked profile with
+   `web_capture` (glance), once, as a person presses the link: no
+   further links, no scrolling for posts, no log-in, no collection of
+   figures (4ec). Add a `looked` row with `how: glance` and a `glance`
+   block: `oneLook: true`, then only what the page showed (bio,
+   verified mark, follower count as shown, last post date, languages).
+   It is one look, not insights: never write reach or impressions
+   from it. A sign-in wall is recorded (`signInWall`), not worked
+   around, and the row says what was visible before it.
+3. **Not assessed, last.** Only what neither gave is a row of
+   `notAssessed`: `why`, `area` (the platform), `whoCanGive` (who can
+   give it) and `unlockedBy`, one or more of:
 
 - `own-connection`: the client links the account (`platform_read`).
 - `official-api`: the platform's own API, with the agency's keys.
 - `client-export`: the data export the client sends.
 - `client-screenshot`: a screenshot the client sends, read as given.
 
-Where no source is there yet, write what the client sends or connects
-to unlock it in `wouldLetItBe`. Where every platform is in that state,
+The host refuses a `notAssessed` row for a linked profile that has no
+`looked` row. Where every area is in that state after steps 1 and 2,
 set `whole` on a row: the three-finding minimum no longer applies, and
 the opportunity is to ask for the connection (`after-connection`). Do
 not write the coverage rows by hand: they are the host's own numbers

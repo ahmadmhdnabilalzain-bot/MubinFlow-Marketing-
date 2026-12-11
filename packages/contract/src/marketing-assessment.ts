@@ -20,12 +20,55 @@ export const marketingNoPromise = (max: number) =>
   marketingProse(max).refine((s) => !marketingPromises(s),
     { message: "a result is never promised" });
 
+/** How a thing was looked at. `glance` is one page load of a profile
+ * the business itself links (LEDGER 4ec): what a visitor sees, not
+ * insights. */
+export const MARKETING_LOOKED_HOW = ["seen", "read", "given", "measured",
+  "glance"] as const;
+
+/** What one glance showed: only what the page itself shows. */
+const Glance = z.strictObject({
+  /** Marks the row as one look, not insights. */
+  oneLook: z.literal(true),
+  bio: text(1, 300).optional(),
+  verified: z.boolean().optional(),
+  /** The follower count as the page shows it, not a collected figure. */
+  followersShown: text(1, 40).optional(),
+  lastPostDate: text(1, 40).optional(),
+  languages: z.array(text(1, 40)).min(1).max(4).optional(),
+  /** A sign-in wall met: recorded, not worked around. */
+  signInWall: z.boolean().optional(),
+});
+
 const Looked = z.strictObject({
   what: text(1, 160),
   where: text(1, 300),
-  how: z.enum(["seen", "read", "given", "measured"]),
+  how: z.enum(MARKETING_LOOKED_HOW),
   when: text(1, 60),
+  glance: Glance.optional(),
 });
+
+const INSIGHTS = /\b(reach|impressions?|engagement rate|insights?)\b/i;
+
+const glanceIssue = (l: z.infer<typeof Looked>) => {
+  const g = l.glance;
+  if (l.how !== "glance") {
+    return g === undefined ? null : { path: ["glance"] as string[],
+      message: "glance detail belongs to a glance row" };
+  }
+  if (g === undefined) {
+    return { path: ["glance"], message: "a glance row says what was seen" };
+  }
+  const saw = g.bio ?? g.followersShown ?? g.lastPostDate ?? g.languages
+    ?? g.verified ?? (g.signInWall ? true : undefined);
+  if (saw === undefined) {
+    return { path: ["glance"],
+      message: "a glance saw something, or met a sign-in wall" };
+  }
+  return g.bio !== undefined && INSIGHTS.test(g.bio)
+    ? { path: ["glance", "bio"],
+      message: "one look gives no reach or insights" } : null;
+};
 
 const Finding = z.strictObject({
   id: text(1, 40),
@@ -58,6 +101,8 @@ const NotAssessed = z.strictObject({
   area: text(1, 80).optional(),
   /** What unlocks it: the sources allowed (marketing-site-survey). */
   unlockedBy: z.array(MarketingUnlock).min(1).max(4).optional(),
+  /** Who can give what is missing; named for a platform area. */
+  whoCanGive: text(1, 200).optional(),
   /** The whole assessment is not made yet: three findings are not
    * wanted of it. */
   whole: z.boolean().optional(),
@@ -93,6 +138,8 @@ export const MarketingAssessmentBody = marketingSection({
   if (e >= 0) bad(["opportunities", e, "id"], "an opportunity id is used once");
   b.looked.forEach((l, i) => {
     const addr = /^https?:\/\//.test(l.where);
+    const gi = glanceIssue(l);
+    if (gi !== null) bad(["looked", i, ...gi.path], gi.message);
     if (l.how === "given" && l.where !== "intake") {
       bad(["looked", i, "where"], "what was given is at \"intake\"");
     }
@@ -118,6 +165,10 @@ export const MarketingAssessmentBody = marketingSection({
     }
   });
   b.notAssessed.forEach((n, i) => {
+    if (n.area !== undefined && n.whoCanGive === undefined) {
+      bad(["notAssessed", i, "whoCanGive"],
+        "a platform not assessed says who can give what is missing");
+    }
     if (n.whole && n.unlockedBy === undefined) {
       bad(["notAssessed", i, "unlockedBy"],
         "an area not assessed names what unlocks it");
