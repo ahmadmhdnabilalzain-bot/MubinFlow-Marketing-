@@ -318,7 +318,7 @@ Built: 0 rows. Partly built: 16. Not built: 8. Rows: 24.
 - Proof task: export the token set and ten components to a design
   file format, and a clickable prototype of the booking flow.
 - Measured by: opening the files in a design tool; a round-trip test.
-- Pass line: a designer opens the files with tokens as variables and
+- Pass line: a designer opens the files with all tokens as variables and
   edits one colour; the site rebuilds with the change.
 - State: not built
 - Backed by: skills/web-developer/playbooks/design-to-dev-handoff.md
