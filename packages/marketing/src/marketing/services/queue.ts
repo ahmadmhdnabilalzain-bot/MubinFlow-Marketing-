@@ -21,6 +21,8 @@ import {
   marketingReleaseDocument,
 } from "./queue-document";
 import { marketingQueueList } from "./queue-reading";
+import { marketingGateActions, type MarketingGateConfig }
+  from "./gate-queue";
 import { marketingReleaseStep } from "./queue-release";
 import { marketingAuditSigner, marketingSeat, marketingTx,
 } from "./queue-seat";
@@ -40,6 +42,7 @@ const fail = (m: string) => marketingActRefuse("store-failed", m);
 /** Makes the queue. */
 export function marketingQueue(
   ports: Ports, settings: () => Promise<MarketingOperatorSettings>,
+  gate: MarketingGateConfig = { ports: {} },
 ) {
   const guard = <R extends { ok: boolean }>(f: (i: unknown) => Promise<R>) =>
     (i: unknown) => marketingSafely(() => f(i), marketingRefuseInternal);
@@ -47,13 +50,13 @@ export function marketingQueue(
     /** What waits for the signed-in person, as the client or the operator. */
     list: guard((i) => marketingQueueList(ports, i)),
     /** The exact actions released, each against its hash as shown. */
-    release: guard((i) => release(ports, i)),
+    release: guard((i) => release(ports, i, gate)),
     /** A release withdrawn by the same kind of person. */
     withdraw: guard((i) => withdraw(ports, i)),
     /** The posts due in a window gathered into one batch. */
     openBatch: guard((i) => openBatch(ports, settings, i)),
     /** A batch released as shown: every action, or none. */
-    releaseBatch: guard((i) => releaseBatch(ports, settings, i)),
+    releaseBatch: guard((i) => releaseBatch(ports, settings, i, gate)),
     /** The client's approval of a signed-off document. */
     approveDocument: guard((i) => document(ports, i, false)),
     /** The client's release of a document. */
@@ -66,7 +69,7 @@ export function marketingQueue(
 /** The queue. */
 export type MarketingQueue = ReturnType<typeof marketingQueue>;
 
-async function release(p: Ports, input: unknown):
+async function release(p: Ports, input: unknown, g: MarketingGateConfig):
   Promise<MarketingActAnswer<{ releases: string[]; already: boolean }>> {
   const d = marketingDoor(MarketingReleaseIn, input);
   if (!d.ok) return d;
@@ -74,9 +77,11 @@ async function release(p: Ports, input: unknown):
   const seat = await marketingSeat(p, i.session, i.client, BOTH);
   if (!seat.ok) return seat;
   const pairs = i.shown.map((x) => ({ action: x.action, hash: x.hash }));
+  const gated = await marketingGateActions(p.store, i.client,
+    pairs.map((x) => x.action), g, seat.now);
   const tx = await marketingTx(p.store, i.client, (s) => marketingReleaseStep(
     s, p, { client: i.client, signer: seat.signer, now: seat.now,
-      screen: "queue", pairs }));
+      screen: "queue", pairs, gate: async () => gated }));
   if (!tx.ok) return tx as never;
   const ids = (tx as unknown as { releases: { id: string }[] }).releases
     .map((r) => r.id);
@@ -133,7 +138,8 @@ async function openBatch(p: Ports,
 }
 
 async function releaseBatch(p: Ports,
-  settings: () => Promise<MarketingOperatorSettings>, input: unknown):
+  settings: () => Promise<MarketingOperatorSettings>, input: unknown,
+  g: MarketingGateConfig):
   Promise<MarketingActAnswer<{ releases: string[]; already: boolean }>> {
   const d = marketingDoor(MarketingBatchReleaseIn, input);
   if (!d.ok) return d;
@@ -141,9 +147,11 @@ async function releaseBatch(p: Ports,
   const seat = await marketingSeat(p, i.session, i.client, OWNER);
   if (!seat.ok) return seat;
   const max = (await settings()).batchMax;
+  const gated = await marketingGateActions(p.store, i.client,
+    i.shown.map((x) => x.action), g, seat.now);
   const tx = await marketingTx(p.store, i.client, (s) =>
     marketingBatchReleaseStep(s, p, { client: i.client, batch: i.batch, max,
-      signer: seat.signer, now: seat.now, shown:
+      signer: seat.signer, now: seat.now, gate: async () => gated, shown:
       i.shown.map((x) => ({ action: x.action, hash: x.hash })) }));
   if (!tx.ok) return tx as never;
   const ids = (tx as unknown as { releases: string[] }).releases;

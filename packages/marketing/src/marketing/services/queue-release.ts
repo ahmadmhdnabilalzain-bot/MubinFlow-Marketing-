@@ -19,6 +19,10 @@ export type MarketingReleaseArgs = {
   client: string; signer: MarketingSigner; now: string;
   screen: "queue" | "batch";
   pairs: readonly { action: string; hash: string }[];
+  /** The automated checks (gate.ts) run before a release is stored:
+   * a refusal here means the piece is not released. */
+  gate?: (actions: MarketingAction[]) => Promise<
+    { ok: true } | { ok: false; message: string }>;
 };
 type Pair = MarketingReleaseArgs["pairs"][number];
 const OPEN = ["stored", "held"];
@@ -128,6 +132,8 @@ export async function marketingReleaseStep(
   fresh: string[] }>> {
   const loaded = await loadActions(s, a);
   if (!loaded.ok) return loaded;
+  const g = await a.gate?.(loaded.actions);
+  if (g && !g.ok) return marketingActRefuse("rule-refused", g.message);
   const q = await asked(s, ports, a, loaded.actions);
   if (!q.ok) return q;
   const list = await s.list(a.client, "release");

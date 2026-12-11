@@ -18,6 +18,7 @@ import {
   marketingOrchestrator, type MarketingOrchestratorDeps,
   type MarketingOrchestratorOptions,
 } from "./orchestrator";
+import type { MarketingGateConfig } from "./gate-queue";
 import { marketingPlan } from "./plan";
 import { marketingQueue } from "./queue";
 import { marketingSetup } from "./setup";
@@ -33,6 +34,8 @@ export type MarketingServicesOptions = {
   tools?: MarketingOrchestratorDeps["tools"];
   /** The intake's own options (its reader at least). */
   intake: MarketingIntakeOptions;
+  /** The release gate's model ports and piece finder. */
+  gate?: MarketingGateConfig;
   /** The orchestrator's choices, over its defaults. */
   orchestrator?: Pick<MarketingOrchestratorOptions, "maxRuns" | "parallel"
     | "leaseSeconds">;
@@ -78,7 +81,7 @@ export function marketingServices(ports: MarketingPorts,
       parallel: o.orchestrator?.parallel ?? 6, ...more });
   return { meter, billing, orchestrator,
     plan: marketingPlan(ports, billing, o.caps.billing),
-    queue: marketingQueue(ports, o.settings),
+    queue: marketingQueue(ports, o.settings, o.gate),
     switches: marketingSwitches(ports), setup: marketingSetup(ports),
     intake: surveyed(ports, marketingIntake(ports, o.intake)),
     survey: (client: string) => marketingSiteSurvey(ports, client),
