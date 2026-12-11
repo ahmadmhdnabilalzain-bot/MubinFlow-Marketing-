@@ -20,7 +20,15 @@ export function taskOfMessage(first: string): MarketingTask {
   step: field(first, "step")!, artifact: field(first, "artifact")!,
   version: Number(field(first, "version to write or act on")),
   period: field(first, "period")!, todo,
-  key: field(first, "key"), builtFrom: [] } as unknown as MarketingTask;
+  key: field(first, "key"), builtFrom: builtOf(first),
+  } as unknown as MarketingTask;
+}
+
+/** The documents the task is built from, as the message lists them. */
+function builtOf(first: string): unknown[] {
+  const line = field(first, "built from") ?? "nothing yet";
+  return line === "nothing yet" ? []
+    : line.split("; ").map((x) => JSON.parse(x) as unknown);
 }
 
 const prevMonth = (m: string) => {

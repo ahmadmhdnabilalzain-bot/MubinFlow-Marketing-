@@ -5,6 +5,9 @@ import {
   MARKETING_ARTIFACTS,
 } from "@payroll/contract";
 import {
+  marketingAssessmentSold,
+} from "../../../src/marketing/services/orchestrator-order";
+import {
   CLIENT, PERIOD, askAsClient, m2aRig, stateOf, type M2aRig,
 } from "./m2a-kit";
 
@@ -14,6 +17,10 @@ const SIGNER: Record<string, string> = { social: "account-manager",
   paid: "performance-lead", conversion: "performance-lead",
   lifecycle: "performance-lead", website: "operations-manager" };
 const kinds = Object.keys(MAKERS);
+// The rig sells social and paid, so only those assessments are made.
+const SOLD = ["organic-social", "paid"] as never[];
+const made = kinds.filter((k) =>
+  marketingAssessmentSold(`assessment-${k}`, SOLD));
 
 async function docs(r: M2aRig) {
   const l = await r.ports.store.list(CLIENT, "document");
@@ -38,17 +45,22 @@ async function walkToTheClient(r: M2aRig) {
 
 describe("the agency recommends: the scripted walk of a made-up client",
   () => {
-    it("runs nine assessments side by side, then the recommendation",
+    it("runs the sold assessments side by side, then the recommendation",
       async () => {
         const r = await m2aRig();
         const { ran, last } = await walkToTheClient(r);
     const starts = ran.filter((x) => x.step === "start"
           && x.artifact.startsWith("assessment-"));
         expect(starts.map((x) => x.artifact).sort())
-          .toEqual(kinds.map((k) => `assessment-${k}`).sort());
+          .toEqual(made.map((k) => `assessment-${k}`).sort());
         expect(new Set(starts.map((x) => x.batch)).size).toBe(1);
         const all = await docs(r);
-        for (const k of kinds) {
+        // No assessment is made of a service the client has not bought.
+        for (const k of kinds.filter((x) => !made.includes(x))) {
+          expect(all.some((e) => e.artifact === `assessment-${k}`))
+            .toBe(false);
+        }
+        for (const k of made) {
           const d = all.find((e) => e.artifact === `assessment-${k}`);
           expect(d.status).toBe("signed-off");
           expect(d.author).toBe((MAKERS as any)[k]);
@@ -67,14 +79,14 @@ describe("the agency recommends: the scripted walk of a made-up client",
         expect(asks.map((s) => s.kind)).toEqual(["client-approve"]);
       }, 240_000);
 
-    it("starts the recommendation only after all nine are signed",
+    it("starts the recommendation only after every sold one is signed",
       async () => {
         const r = await m2aRig();
         const { ran } = await walkToTheClient(r);
         const at = (f: (x: typeof ran[number]) => boolean) =>
           ran.findIndex(f);
         const recStart = at((x) => x.artifact === "agency-recommendation");
-        for (const k of kinds) {
+        for (const k of made) {
           const signed = at((x) => x.artifact === `assessment-${k}`
             && x.step === "sign-off");
           expect(signed).toBeGreaterThanOrEqual(0);

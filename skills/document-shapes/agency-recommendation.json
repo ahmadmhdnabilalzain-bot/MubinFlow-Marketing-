@@ -498,7 +498,7 @@
         ]
       },
       "__schema25": {
-        "minItems": 9,
+        "minItems": 1,
         "maxItems": 9,
         "type": "array",
         "items": {"$ref": "#/$defs/__schema26"}

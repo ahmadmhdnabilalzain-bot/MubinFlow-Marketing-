@@ -2,8 +2,9 @@
 
 Verified: 2026-12-06. Trigger: any read access is verified, before
 any change to accounts, tracking or content. Inputs: access
-checklist, goal and lead definition. Output: section 11 of the
-`client-brief` plus a
+checklist, goal and lead definition. Output: section 11 of the next
+version of the `client-brief` (the first was signed before access, so
+the snapshot never waits on a document it comes before) plus a
 dated export folder.
 
 Why first: history held by platforms expires or cannot be rebuilt, and

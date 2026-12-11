@@ -8,7 +8,8 @@ import {
 } from "@payroll/contract";
 import {
   marketingBriefAsks, marketingCarriesArabic, marketingClientFacts,
-  marketingConditions, marketingLevel, marketingScope,
+  MARKETING_NO_BUDGET, marketingConditions, marketingLevel,
+  marketingScope,
   type MarketingHaveDoc, type StockHold,
 } from "@payroll/engine/marketing";
 import {
@@ -27,6 +28,9 @@ export type MarketingFactsPorts = Pick<MarketingPorts, "clock" | "audit">
 export type MarketingView = {
   client: string; period: string; today: string; level: 0 | 1 | 2;
   hold?: "no-plan" | "paused"; scope: MarketingServiceId[];
+  /** True once the client has entered a budget: only then is the scope
+   * the services bought, and an assessment of the rest is not made. */
+  scopeKnown?: boolean;
   conditions: string[]; standing: unknown[]; major: boolean;
   docs: MarketingStoredDocument[]; have: MarketingHaveDoc[];
   arabicCheck: boolean; replies: "client" | "agents" | null;
@@ -166,7 +170,9 @@ export async function marketingReadView(ports: MarketingFactsPorts,
     level: lv.level, ...(lv.why === undefined ? {}
       : { hold: lv.why.reason === "paused" ? "paused" as const
         : "no-plan" as const }),
-    scope, conditions: held.held, major,
+    scope, scopeKnown: full !== null && !full.out.some((o) =>
+      o.reason === MARKETING_NO_BUDGET),
+    conditions: held.held, major,
     standing: standing.records.map((r) => r.record), docs: stored,
     have: stored.map(haveOf),
     arabicCheck: st.record.arabicCheck, replies: st.record.replies,
