@@ -47,6 +47,44 @@ client wants made.
   skin is corrected, never improved", offer the neutral look, and send
   the request to the Creative Director and `compliance`.
 
+## Gold and metal
+
+1. Metal is judged in three bands: highlight, mid and shadow of the
+   same surface. Gold goes lemon in its highlights and brown in its
+   shadows when a look pushes; read hue and saturation on the mid
+   band (luma 40 to 60), then check the other two stay within 10
+   degrees of it.
+2. A brand sheet is a claim, not a measure of the object. Ask for a
+   real swatch under a named neutral light. Until it comes, grade the
+   cap to the sheet's hue and saturation within 8 degrees and 8 points
+   and say so.
+3. Worked arithmetic: the sheet gives hue 46, saturation 62. A graded
+   cap reads hue 52, saturation 79. Hue is 6 off, inside 8. Saturation
+   is 17 over, 9 past the limit: bring it to 70 or below, a scale of
+   70 over 79 (0.89, an 11 per cent reduction) in a window set before
+   the look. Amber glass hue 31 reads 38: 7 off, kept.
+4. "Make the gold pop" is not met by saturation. Build it from
+   contrast around the cap, a clean specular within hue, a darker
+   surround and highlight shape. Keep red halation off the cap.
+5. A candle or flare that clips at 1.8 per cent is brought under 1 per
+   cent by a soft shoulder on that light only.
+6. Thin gold edges lose chroma in 4:2:0: check the edge on the
+   re-encoded file, not the master.
+
+## Print and LED hand-off
+
+- Print: send the designer a still in a named space (sRGB for web,
+  the print profile their side) with patch readings for cap and glass
+  (hue, saturation, luma, the three bands). The converter to print
+  inks, any metallic ink and a printed proof are theirs. Say "match by
+  proof, not by monitor"; no claim of a Pantone or print match. The
+  brand hex is for the logo only.
+- LED street screen: ask the media owner's spec (gamut, peak nits,
+  pixel pitch, content format, brightness at night). The system does
+  not test on site. Hand over the SDR BT.709 master and the patch
+  readings; say that a screen may show gold more saturated or paler
+  than the master.
+
 ## Quality gate
 
 Each product shot has a reference reading and a graded reading; shifts

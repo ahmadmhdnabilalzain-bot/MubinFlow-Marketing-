@@ -53,3 +53,62 @@ title is large text, so the rule is 4.5 to 1. The graded wall gives
 giving 5.1 to 1: it passes. Had the line been body-size Arabic, the
 bar would be 7 to 1 and 5.1 would fail. Skin and the cream do not
 move. Re-measure at three moments and keep the worst.
+
+## Arabic-first replies
+
+When the brief arrives in Arabic, the reply comes in the mixed form
+the client uses: Arabic first, English after, the same content and the
+same numbers in both. Never answer in English only, and never let the
+two halves differ.
+
+- One heading per part, the Arabic block first. Keep each figure and
+  unit identical in both (luma 38, hue 116, 7 to 1, 94 per cent).
+  Use one digit style in a reply and mirror the client's.
+- Answer the client's words directly: quote "أنصع من الثلج" and say
+  what is done. "Whiter than snow" is not a measure; white is judged
+  against the scene.
+- Do not decide the words: the arabic-editor owns them. Risky wording
+  (health, religious, national) is not written on the machine's say-so.
+  Checked by automated readers, never "a person checked".
+
+Example, in the form to use:
+
+> **اللون.** الثوب الأبيض يُقاس بالمشهد لا بالثلج. نُبقي طيّات القماش
+> ونخفّض الذروة من 96 إلى 94 أو أقل بمنحنى ناعم، ونُنقص الدفء
+> من 8 إلى نحو 4 ميرد.
+>
+> **Colour.** White is judged against the scene, not against snow. The
+> folds stay; the peak goes from 96 to 94 or lower by a soft shoulder;
+> the cast of 8 mired is halved to about 4.
+
+## Title contrast, solved from the ratio
+
+The ratio is (L text + 0.05) divided by (L wall + 0.05), with L the
+relative luminance of each [S29]. For white type (L 1.0) the wall
+must have L at or under 1.05 over the target, less 0.05. Body-size
+Arabic, target 7: wall at or under 0.10. A wall reading 3.4 to 1
+has L 0.259; one reading 2.6 to 1 has L 0.354. The worse moment
+sets the move: 0.354 down to 0.10 is about 1.8 stops under the text
+(about 62 down to 35 in display luma). A soft window that deep shows,
+so use a wide feather, or ask the Film Editor for a plate behind the
+text at about 72 per cent opacity. Re-measure at three moments. The
+type, its colour and the flag are not touched. The English line gets
+the same plate.
+
+## Candle flicker against a fault
+
+Real flame moves: its own luma may swing 10 to 20 per cent and the
+light on nearby faces breathes. That is the picture. A fault moves
+what no flame lights.
+
+1. Measure flicker on a patch the flame does not reach (a far wall, a
+   sky, a table edge), not on the flame. Above 1.5 per cent frame to
+   frame there is a fault; flag it.
+2. Compare a generated lantern against a real flame shot: its swing
+   should stay in the flame's own window and fade smoothly over the
+   nearest 2 to 3 frames.
+3. Do not deflicker a real change of light. Fix a fault with a fixed
+   correction on the patch; if it stays, send it back with the shot,
+   the measure and the cure.
+4. Never grade out the breathing of the face light that the candle
+   motivates.

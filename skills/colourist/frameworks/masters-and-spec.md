@@ -35,18 +35,45 @@ write a number here.
 - Web hero: BT.709 SDR, tagged; poster still in sRGB; two browsers.
 - Broadcast TV: BT.709, legal range; ask for the channel's spec
   sheet; loudness is not yours.
-- Cinema: a DCP is a Studio output in Resolve [S23]; the colour space
-  is P3 [unverified]; ask for the cinema's spec and measure the master against
-  it (the client's own screening stays theirs).
+- Cinema: a DCP is a Studio output in Resolve [S23]; its own render
+  in P3, gamma 2.6, 48 cd per square metre, never a retagged SDR file
+  ([cinema and HDR finishing](cinema-and-hdr-finishing.md)); ask for the
+  cinema's spec and measure the master against it (the client's own
+  screening stays theirs).
+- HDR wall: plays the SDR master at SDR white; no HDR master from
+  model-made SDR pictures (hdr-and-wide-gamut).
 - Outdoor screen: the screen's own gamut and brightness; ask the
   media owner's spec; the system does not test on site; say so.
 - Archive: the 10-bit master plus CDL, LUT and project
   (version-and-hand-off).
 
-For TV, cinema and outdoor, this pack holds no verified spec: the
+For TV and outdoor, this pack holds no verified spec: the
 destination's own sheet rules (platform-specs and out-of-home name
 what they hold). Never claim a master "passes" a broadcaster's or a
 cinema's check; say "to the spec supplied, probed".
+
+## Resolution
+
+Every piece is graded and delivered at the best upload size of its
+network (packages/delivery-profiles), no lower and no higher. 4K only
+on a written client request for a network that keeps it, in practice
+YouTube (LEDGER 4dc). A social cut is not graded at cinema levels or
+sized for a cinema file.
+
+## One delivery table
+
+Write one line per master (space; transfer; range; white; check;
+owner), never one file for three screens:
+
+- Cinema: P3 with DCI white; gamma 2.6; full range in the package;
+  48 cd/m2; probed to the spec supplied; file owner Film Editor.
+- Lobby wall: BT.709; BT.709 transfer; limited range; SDR white;
+  probed, wall spec asked for; file owner Film Editor.
+- Social 9:16: BT.709; BT.709 transfer; limited; SDR white; probed,
+  crop checked; file owner Film Editor.
+
+The colourist owns the numbers in each row; the Film Editor owns the
+file; the client's authorised user releases.
 
 ## Probe before it leaves
 

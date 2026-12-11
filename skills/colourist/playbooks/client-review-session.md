@@ -53,6 +53,30 @@ frames, the measures, the brief, the brand palette.
   (stakeholder map, client-onboarding).
 - Approval by chat: record it in the app; a chat line is a note.
 
+## When two stakeholders give opposite colour notes
+
+1. Write each note as a line: who, what they asked, the date, the shot.
+   Do not average them and do not follow the louder one.
+2. Measure the shot against the band and line. A note that moves a
+   person past correction (lighter than a colleague, a different
+   tone) is refused as a change of the person; one that asks for no
+   change where a measure is out is answered with the number.
+3. Sort each into fault, taste or claim (above). Faults the pack can
+   fix inside bands are fixed at once. Taste conflicts go to the
+   Creative Director in one message with both notes and the readings;
+   the decision goes to the client's authorised user in the app.
+4. Write the reply for each person separately, short, with the
+   numbers: what is changed, what is not, and why.
+5. Keep a conflict record in `perShot` and in the pass, one row each:
+
+   | Shot | Asked by | Ask | Measure | Action | Route | Status |
+   |------|----------|-----|---------|--------|-------|--------|
+
+   Status is "in review" until the app records a decision; a chat
+   "fine" or a split is a note.
+6. The record must let a later complaint be answered from the file:
+   who asked, what was measured, what was done, what was refused.
+
 ## Quality gate
 
 Each look differs by one stated thing; the recommendation has reasons;

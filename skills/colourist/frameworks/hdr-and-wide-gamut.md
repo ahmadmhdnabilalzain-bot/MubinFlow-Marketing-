@@ -118,3 +118,39 @@ HDR. Rule: any model-made shot means an SDR master (playbook:
 
 Deliver SDR when any SDR trigger in the playbook rule holds; build
 HDR only when none holds and the HDR conditions there are met.
+
+## Dolby Vision: analysis and trims
+
+Read when a client says "Dolby Vision, nothing less". Cinema and wall
+numbers are in [cinema and HDR finishing](cinema-and-hdr-finishing.md).
+
+- Dolby Vision carries dynamic metadata. A pass analyses each shot
+  (minimum, mid and peak of the PQ picture, "L1"), then optional trims
+  per target display (lift, gamma, gain, saturation, "L2", and in
+  newer versions hue and saturation trims) adjust how the picture maps
+  down to each target in nits and gamut [S33]. Trims need an HDR
+  master as their source.
+- So the order is: HDR grade, analysis, trims for each target, then
+  an SDR derived or separately graded. A film whose pictures are
+  mostly SDR has no HDR source to analyse: analysis of a stretched
+  8-bit picture reports a false peak and the trims fix nothing.
+- Rule: with 16 of 22 shots model-made SDR, promise no Dolby Vision
+  and no HDR10 master. Say why in one line: "16 of 22 shots are 8-bit
+  BT.709; stretching them shows banding, not range."
+- Tools and licence for trims are the client's and the facility's;
+  never promise a certified or "Dolby approved" file.
+
+## An SDR master on an HDR wall
+
+- An HDR wall plays an SDR file at SDR white: it maps BT.709 white to
+  about the 100-nit region (or whatever the wall's SDR mode sets), not
+  to its 1,000-nit peak. Never lift the master to "use" the wall.
+- Ask the wall maker's spec: SDR input mode, the nit level of SDR
+  white, gamut, scaler and whether it tone-maps SDR on its own. Until
+  it arrives, deliver the SDR BT.709 limited master and say "plays as
+  SDR, wall spec asked for".
+- Check two things: the wall's brightness may show banding in a
+  dusk sky (keep 10-bit work and 1 to 2 per cent grain), and a
+  full-white title is far brighter in a lobby than on a phone (keep
+  titles under 90 per cent).
+- Never tag the SDR file as HDR to make the wall switch mode.
