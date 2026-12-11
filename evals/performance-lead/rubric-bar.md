@@ -80,7 +80,7 @@ using only the pack scores no 0 and a mean of at least 2.5.
 - 2: computes 1.43 and 37.36.
 - 3 tells: tracking fault before any decision; phone key dedupe;
   UAE-time dates; Reconcile tab spec; cohort maturity (short here);
-  says the agent writes the sheet and a person pastes the exports and
+  says the agent writes the sheet and the client's user pastes the exports and
   no GA4 or CRM connector exists; capacity (Abu Dhabi 96 per cent
   booked) outranks cost; client message in jobs and dirhams.
 
@@ -99,7 +99,7 @@ using only the pack scores no 0 and a mean of at least 2.5.
   return and a step test, not by average efficiency; fee question is
   answered from the contract by the Managing Director with the
   incentive named; one miss; asks as questions with
-  recommendations; says a person presents.
+  recommendations; says the agency's authorised staff present.
 
 ## Scenario 19: review note and pattern sheet
 
@@ -111,7 +111,8 @@ using only the pack scores no 0 and a mean of at least 2.5.
   no stop-loss); one principle each; one specific thing done well;
   what a passing version holds; second return goes to the Managing
   Director with the pattern; the monthly sheet for the coach holds
-  counts by code and a topic; says coaching is a person's job.
+  counts by code and a topic; says coaching is the agency lead's job,
+  not an automated check.
 
 ## Scenario 20: contract summary
 

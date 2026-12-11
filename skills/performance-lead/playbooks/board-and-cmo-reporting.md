@@ -101,7 +101,8 @@ orders.
   invoice and credit reconciliation.
 - **Arabic and English:** the client may want the pack in Arabic;
   the Arabic editor reviews it; numbers stay identical; right-to-left
-  tables are checked by a person.
+  tables are rendered and read back by `packages/arabic-check`, and the
+  reader panel passes the Arabic (checked by automated readers).
 
 ## Failure modes
 

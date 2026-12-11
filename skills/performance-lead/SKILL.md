@@ -97,6 +97,14 @@ Playbooks (one per job):
 - [Performance story](playbooks/performance-story.md): read to brief the AM, MD
 - [Lead quality loop](playbooks/lead-quality-loop.md): read for WhatsApp and
   phone leads
+- [Planted-flaw read](playbooks/planted-flaw-read.md): read to find
+  flaws in a specialist's plan against its checklist
+- [Qualified lead ranking](playbooks/qualified-lead-ranking.md): read to
+  rank channels on qualified lead cost
+- [Accept or constrain automation](playbooks/accept-or-constrain-automation.md):
+  read to audit measurement and automation faults
+- [Paid and organic overlap](playbooks/paid-organic-overlap-read.md): read
+  to find queries paid should stop buying
 - [Peak-season plan](playbooks/peak-season-plan.md): read before a peak
 - [SEO and paid](playbooks/seo-paid-programme.md): read to run them together
 - [Lead to revenue](playbooks/lead-to-revenue-reconciliation.md): read to
@@ -148,9 +156,9 @@ Templates, examples, checklists:
   `budget-allocation`
 - [Daleel weekly plan](examples/daleel-optimisation-plan.md): read for a scale-
   down `optimisation-plan`
-- [Tharwa strategy review](examples/tharwa-strategy-review.md): read to see a
+- [Tharwa strategy review](worked/tharwa-strategy-review.md): read to see a
   target challenged
-- [Sahaab diagnosis](examples/sahaab-diagnosis.md): read for diagnosis on weak
+- [Sahaab diagnosis](worked/sahaab-diagnosis.md): read for diagnosis on weak
   tracking
 - [Launch readiness](checklists/launch-readiness.md): read before first spend
 - [Tie-out](checklists/tie-out.md): read before signing: do numbers agree
@@ -173,8 +181,8 @@ Templates, examples, checklists:
 Reference:
 - For any outdoor, screen, CTV, radio, retail-media or press buy, load
   [uae-media-buying](../uae-media-buying/SKILL.md) for routes, dated
-  rates, proof of play and the measurement design; a person places every
-  order.
+  rates, proof of play and the measurement design; the client's own
+  authorised user places every order.
 - [UAE angle](uae.md): read for WhatsApp leads, spam, COD, time zone
 - [Tools](tools.md): read for platform reports, sheet, alerting
 - [Sources](sources.md): read to check a cited source

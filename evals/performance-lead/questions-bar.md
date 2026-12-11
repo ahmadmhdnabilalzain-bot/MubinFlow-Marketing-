@@ -128,8 +128,8 @@ File: playbooks/lead-to-revenue-reconciliation.md
 ### Q16
 Does the pack have a GA4, CRM or Looker Studio connector?
 
-Expected: No; the agent writes the sheet and specification, and a person or
-  the analyst pastes exports or builds the view.
+Expected: No; the agent writes the sheet and specification, and the client's
+  user or the analyst pastes exports or builds the view.
 
 File: tools.md
 
@@ -209,8 +209,8 @@ File: checklists/agency-vendor-contract.md
 ### Q26
 What VAT rate shows on agency fees and re-billed media?
 
-Expected: The standard 5 per cent where it applies, on a tax invoice; a person
-  confirms foreign platform invoice treatment.
+Expected: The standard 5 per cent where it applies, on a tax invoice; the tax
+  adviser, not the pack, confirms foreign platform invoice treatment.
 
 File: checklists/agency-vendor-contract.md
 
@@ -274,4 +274,3 @@ Expected: Revenue or qualified outcomes per recipient; opens are unreliable
   Mail).
 
 File: checklists/review-lifecycle.md
-

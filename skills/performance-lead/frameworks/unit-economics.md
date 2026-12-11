@@ -77,7 +77,7 @@ consultation.
   stage the client calls a qualified lead and use the close rate; with
   gross margin 52 per cent and 22 per cent of qualified leads becoming
   clients, the cost per client is 900 / 0.22 = AED 4,091
-  ([strategy review example](../examples/tharwa-strategy-review.md)).
+  ([strategy review example](../worked/tharwa-strategy-review.md)).
 - Capacity-bound businesses (Daleel Home Care): allowable CPA is a
   ceiling, but technician hours bind first; when the diary is full the
   right marginal spend is zero.

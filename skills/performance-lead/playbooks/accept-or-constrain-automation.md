@@ -1,0 +1,51 @@
+# Playbook: audit measurement and automation for planted faults
+
+Verified: 2026-12-11. **Trigger.** An account is handed over, a new
+bidding strategy is proposed, or a conversion total looks too high.
+**Inputs.** Conversion actions and their counts, attribution settings,
+the change log, the automation proposal.
+**Output.** A fault list and a decision on each automation: accept
+with a test, a cap and an owner; or constrain; or refuse.
+
+## What the method rests on
+
+A conversion counted by two tags is counted twice, and platforms
+de-duplicate server and browser events only when both carry the same
+event id [S24] [S39]. Attribution settings change what is counted
+without changing what happened [S7] [S23]. Smart Bidding needs
+volume and a stable goal to work [S4] [S30], and a significant edit
+restarts learning [S3].
+
+## Steps
+
+1. **List every conversion action** with its source, window and
+   whether it is primary. Done when each is on one line.
+2. **Hunt the double count.** Two actions for one event; browser and
+   server events without a shared id; a thank-you page loaded twice.
+   Compare the platform total with the business-side count; a ratio
+   above the measurement pack's tolerance starts the hunt.
+3. **Check the attribution setting** against the decision it informs;
+   one source of truth is named for the report.
+4. **Read the proposed automation** against three needs: a test
+   (holdout or time-boxed), a cap (no budget step above 20 per cent, a
+   floor and ceiling) and an owner by agent id
+   ([automation governance](../frameworks/automation-governance.md)).
+5. **Decide each change:** accept with all three; constrain when one
+   is missing; refuse when tracking is untrustworthy.
+6. **Log** the decision and the reversal rule in the change log.
+
+## Decision rules
+
+- No automation is accepted without a test, a cap and an owner.
+- A change inside the learning window waits.
+- Releasing a budget change above the guardrails is the client's
+  (release level, LEDGER 4a).
+
+## Failure modes
+
+- Trusting the platform total; accepting automation "to see what
+  happens"; an owner named as "the team".
+
+## Effort
+
+One to two hours an account.
