@@ -1687,6 +1687,16 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/topics:
+    dependencies:
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
   packages/vector-kit:
     dependencies:
       '@napi-rs/canvas':
