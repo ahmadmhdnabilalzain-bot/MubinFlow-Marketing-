@@ -241,8 +241,9 @@ Pack files used: `frameworks/social-search-words.md`,
    ليصلكم قبل العيد.»
 
 All Arabic here is `[AU pending]`. The Thursday in email 1 is held
-until Omar confirms it. Arabic is written as its own piece, plural address («قهوتكم», «اطلبوا») because
-the audience is mixed, with the address line stated.
+until Omar confirms it. Arabic is written as its own piece, plural
+address («قهوتكم», «اطلبوا») because the audience is mixed, with the
+address line stated.
 
 **Claims log rows.** AED 280 box (price, needs Layla), roasted on
 Monday (fact, needs Omar), delivery before Eid (offer, needs Omar and
