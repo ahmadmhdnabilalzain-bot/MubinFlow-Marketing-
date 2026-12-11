@@ -568,6 +568,9 @@ importers:
       '@payroll/contract':
         specifier: workspace:*
         version: link:../contract
+      '@payroll/engine':
+        specifier: workspace:*
+        version: link:../engine
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing
@@ -631,6 +634,9 @@ importers:
       '@payroll/marketing-pay-stripe':
         specifier: workspace:*
         version: link:../pay-stripe
+      '@payroll/marketing-pay-telr':
+        specifier: workspace:*
+        version: link:../pay-telr
       '@payroll/marketing-public-provider':
         specifier: workspace:*
         version: link:../public-provider
@@ -643,6 +649,9 @@ importers:
       '@payroll/marketing-signup':
         specifier: workspace:*
         version: link:../signup
+      '@payroll/marketing-site-deploy':
+        specifier: workspace:*
+        version: link:../site-deploy
       '@payroll/marketing-site-look':
         specifier: workspace:*
         version: link:../site-look
@@ -659,9 +668,6 @@ importers:
       '@electric-sql/pglite':
         specifier: 0.6.1
         version: 0.6.1
-      '@payroll/engine':
-        specifier: workspace:*
-        version: link:../engine
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7

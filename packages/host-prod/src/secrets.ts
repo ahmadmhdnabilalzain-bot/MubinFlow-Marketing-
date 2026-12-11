@@ -16,6 +16,12 @@ import type { SqlRunner } from "@payroll/marketing-host-pg";
 
 const PURPOSE = /^[a-z0-9-]{1,40}$/;
 
+/** The purposes of a client's own access: a host login and an
+ * integration key, sealed by the secure form, opened for one call. The
+ * adapter capability of the memory host names two purposes only; the
+ * database port, which is the host's, adds these two for it. */
+export const SITE_PURPOSES = ["site-host", "site-integration"] as const;
+
 /** The master key from its variable: 64 hex digits or 32 bytes in
  * base64; null if it is not set or is not a key. */
 export function masterKey(v: string | undefined): Buffer | null {
@@ -43,7 +49,9 @@ export function pgSecrets(db: SqlRunner, master: Buffer,
     const s = await row(ref);
     if (!s) return { no: gone("not-found") };
     if (String(s.client) !== client) return { no: gone("client-mismatch") };
-    if (!marketingMayOpen(cap, String(s.purpose))) return { no: denied() };
+    const purpose = String(s.purpose);
+    if (!marketingMayOpen(cap, purpose) && !(SITE_PURPOSES as readonly
+      string[]).includes(purpose)) return { no: denied() };
     return { s: s as Record<string, string> };
   };
   const port: MarketingSecrets = {

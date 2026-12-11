@@ -11,6 +11,7 @@ import {
 import type { ProdHost } from "./build";
 import { budgetWait } from "./budget";
 import { opened } from "./open-client";
+import { assumptionReopens } from "./reopens";
 import { studyJobs } from "./study";
 
 /** The service's host: walks use the host's queued runner. */
@@ -23,6 +24,8 @@ export function serviceHost(h: ProdHost): ServiceHost {
       if (!open.ok) return open;
       const wait = await budgetWait(h, r.client, h.time.ms());
       if (wait) return { ok: false, message: wait };
+      // an answer that replaced an assumed fact reopens what rests on it
+      await assumptionReopens(h, r.client).catch(() => []);
       const o = marketingOrchestrator(h.ports, { run: h.capabilities.run,
         tools: h.queue.tools, meter }, { owner: r.owner, maxRuns:
           r.maxRuns, leaseSeconds: 60, parallel: r.parallel,

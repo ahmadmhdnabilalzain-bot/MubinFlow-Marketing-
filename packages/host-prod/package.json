@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@payroll/contract": "workspace:*",
+    "@payroll/engine": "workspace:*",
     "@payroll/marketing": "workspace:*",
     "@payroll/marketing-brand-kit": "workspace:*",
     "@payroll/marketing-connect-email": "workspace:*",
@@ -39,17 +40,18 @@
     "@payroll/marketing-media-gen": "workspace:*",
     "@payroll/marketing-media-studio": "workspace:*",
     "@payroll/marketing-pay-stripe": "workspace:*",
+    "@payroll/marketing-pay-telr": "workspace:*",
     "@payroll/marketing-public-provider": "workspace:*",
     "@payroll/marketing-queue": "workspace:*",
     "@payroll/marketing-runner": "workspace:*",
     "@payroll/marketing-signup": "workspace:*",
+    "@payroll/marketing-site-deploy": "workspace:*",
     "@payroll/marketing-site-look": "workspace:*",
     "@payroll/marketing-watch": "workspace:*",
     "@payroll/marketing-worker-service": "workspace:*",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@payroll/engine": "workspace:*",
     "@electric-sql/pglite": "0.6.1",
     "@types/node": "22.20.7",
     "tsx": "4.23.15"
