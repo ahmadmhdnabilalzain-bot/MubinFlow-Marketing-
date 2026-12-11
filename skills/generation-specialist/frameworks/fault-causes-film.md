@@ -184,6 +184,48 @@ are traced here with the same method; the rates are in
   sound not described when it is on. Layer: spec (the sound field).
   Repair: set audio off, or describe what is heard.
 
+## Banned and filler words, with the fault each brings
+
+Use when a prompt is checked before it is sent. Two lists, kept apart by
+status. Sources: [prompt method 2](prompt-method-2.md), "What never to
+write" (read 2026-12-11), and [film lessons](film-lessons.md) section 3.
+
+**Rule words** (the pack says never write them). The film lint warns on
+each; it never refuses.
+
+| Word | Fault it brings | Code | Write instead |
+|---|---|---|---|
+| "cinematic" | a genre word for a field | V11 | lens, light, one move |
+| "cinematic" | a genre word for a field | V11 | lens, light, a move |
+| "beautiful" | no part to draw, so soft detail | V12 | a part, a measure |
+| "perfect" | no test, nothing to check | V5 | the accept row |
+| "realistic" | the model's default, so no change | V12 | a surface or a light |
+| "high quality" | a setting, not a word | V12 | the tier in the plan block |
+| "8k masterpiece", "stunning" | keyword crowds out facts | V12 | what is seen |
+
+The codes follow the pack's own link between a missing field and its
+fault. The word effect is **[to test]** on our samples (prompt method 2,
+RP4), so the lint says "warning" and no more. "natural" is on the pack's
+filler list but is left out of code: it also names a real light source.
+
+**Seedance wording** (third party, **[to test]**; not in code). Lint
+status is the film lessons table, nothing more.
+
+| Word | Fault reported | Code |
+|---|---|---|
+| "very still", "motionless", "frozen" | a statue | V5 |
+| "tripod" (Seedance) | a tripod is drawn | V10 |
+| gear named inside a ban line | the gear appears | V10 |
+| body words ("breath through nose") | filmed literally | V10 |
+| tear words | tears drawn | V10 |
+| "dragging", "labored" | a limp | V3 |
+| product or film names | copyright filter refusal | V5 |
+| round brackets in prose | read as a music mark | V10 |
+
+Test for any row: send the prompt twice on one route, the word in and the
+word out, one take each (4db). If the fault stays, the word was not the
+cause; trace it with the five questions.
+
 ## Reading a new fault on a new kind of piece
 
 Code it by how it looks, then ask the five questions. If the fault is
