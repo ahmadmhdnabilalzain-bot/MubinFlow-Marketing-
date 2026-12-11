@@ -8,6 +8,8 @@ import type { MarketingView } from "./orchestrator-facts";
 import type {
   MarketingOrchestratorDeps, MarketingOrchestratorPorts, MarketingWalk,
 } from "./orchestrator";
+import { marketingLessonTodo } from "./orchestrator-lesson";
+import { marketingTaskId } from "./orchestrator-todo";
 import {
   marketingEnsureTask, marketingSetTask,
 } from "./orchestrator-tasks";
@@ -137,7 +139,8 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
   const now = await p.clock.now();
   if (!now.ok) return "stopped";
   const t = await marketingEnsureTask(p.store, v.client, s, v, now.instant,
-    retries);
+    retries, d.lessons && (() => marketingLessonTodo(d.lessons!, v.client,
+      s, marketingTaskId(v.client, s), now.instant)));
   if (!t.ok) return "stopped";
   const o = t.outcome;
   if (o.kind === "stopped") {

@@ -33,6 +33,9 @@ import {
   marketingNotRead, marketingReadAnswer, marketingUnread,
 } from "./toolhost-reading";
 import { marketingRoundsOnReturn } from "./rounds-meter";
+import {
+  marketingLessonOnReturn, marketingLessonOnSignoff,
+} from "./toolhost-lesson";
 import { marketingRevision, marketingThirdReturn }
   from "./toolhost-revision";
 import {
@@ -280,8 +283,9 @@ export async function marketingToolReview(env: MarketingToolEnv,
     ...(i.points === undefined ? {} : { points: i.points }),
     ...(i.closes === undefined ? {} : { closes: i.closes }),
     ...(i.touches === undefined ? {} : { touches: i.touches }) });
-  return r.ok ? marketingOk({ output: { status: r.status } })
-    : refusal(r.code, r.message);
+  if (!r.ok) return refusal(r.code, r.message);
+  const up = await marketingLessonOnReturn(env, i);
+  return up ?? marketingOk({ output: { status: r.status } });
 }
 
 /** `signoff_decide`: the signer's or approver's pass or return. */
@@ -318,6 +322,7 @@ export async function marketingToolDecide(env: MarketingToolEnv,
       env.run.client, { artifact: i.ref.artifact,
         ...(k?.record.key === undefined ? {} : { key: k.record.key }) });
   }
+  await marketingLessonOnSignoff(env, i);
   const up = await marketingThirdReturn(env, i);
   return up ?? marketingOk({ output: { status: r.status } });
 }

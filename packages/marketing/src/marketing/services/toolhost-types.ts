@@ -15,6 +15,7 @@ import type { MakeAttempts } from "./make-attempts";
 import type { MakeRoute } from "./make-routes";
 import type { MarketingToolParts } from "./toolhost-parts-types";
 import type { FinishHost } from "./finish-types";
+import type { MarketingLessonStore } from "./lesson-store";
 
 /** Why a tool call is refused; the message begins with the reason. */
 export const MARKETING_TOOL_REASONS = [
@@ -27,7 +28,7 @@ export const MARKETING_TOOL_REASONS = [
   "plan-refused", "redo-refused", "make-refused",
   "key-used", "already-decided", "not-usable",
   "not-offered", "source-refused", "site-refused", "not-read",
-  "kit-refused", "no-consent", "consult-refused",
+  "kit-refused", "no-consent", "consult-refused", "lesson-refused",
 ] as const;
 /** A reason a tool call is refused. */
 export type MarketingToolReason = (typeof MARKETING_TOOL_REASONS)[number];
@@ -79,6 +80,8 @@ export type MarketingToolOptions = {
   /** `spend_watch`: the lookup of our campaign for a platform's id and
    * the store of alarms; none: the tool refuses as not connected. */
   spend?: SpendWatchHost;
+  /** Lessons: where they are kept (in memory if unset). */
+  lessons?: MarketingLessonStore;
 };
 
 /** Everything a tool needs. */
