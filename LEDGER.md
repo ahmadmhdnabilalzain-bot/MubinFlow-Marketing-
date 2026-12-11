@@ -3485,3 +3485,15 @@ The owner's words are in
   standards and capabilities." The test bar is the world's top tier
   for each trade (for the film editor, a major studio's cinema
   trailer); the franchise named was the measure, not the subject.
+
+### 4ey. Add whatever the target needs (owner, 2026-12-11)
+
+- **Owner**: "Add whatever is needed to reach my target." (On the
+  lead's finding that no agent plans a film as a producer and director
+  of photography would: camera and lens language, coverage, takes,
+  deliverables.)
+- **Meaning**: the lead adds agents, packs and tools wherever the bar
+  of 4ex needs them, without asking again; spending, sign-ups and
+  public brand changes stay the owner's. First: a Producer-Director
+  agent (`film-producer`) who owns the `production-plan` for every
+  media piece; the graphic designer reviews it for still pieces.
