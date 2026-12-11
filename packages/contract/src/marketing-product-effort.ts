@@ -24,7 +24,7 @@ export const MarketingEffortRow = z.strictObject({
   client: MarketingClientId,
   task: MarketingId,
   agent: MarketingAgentId,
-  artifact: MarketingArtifactId,
+  artifact: z.union([MarketingArtifactId, z.literal("consult")]),
   kind: MarketingEffortKind,
   jobRef: text(1, 120).nullable(),
   period: MarketingPeriod,

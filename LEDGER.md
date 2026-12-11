@@ -2978,3 +2978,46 @@ The owner's words are in
   (`docs/link/mubinflow.md`). Until then the path is set by one
   setting, so the app also runs on its own for testing. Brief
   `docs/briefs/round-28.md`.
+
+### 4dv. Standalone services and two new agents (owner, 2026-12-11)
+
+- **Owner's words**: "And in terms of the web developer we have, he
+  need also to master website designs models including webgl, gsap,
+  three.js,,,etc. and it will definitely get the help from the team
+  when it comes to media generation related to the website he is
+  building for a client. Regarding pricing, its the same concept (x5)
+  And about the logo designer, he also need every skill related to
+  that task, and it can work with all file formats required and common
+  in the business standard. Also we will add another agent for company
+  profile creation and media and business kits needed for any
+  business. Since we already build alot knowledge already, adding on
+  the top of it to add such services would make it easier. And so
+  single agent works on his own. Everyone is part of the team but the
+  reporting and approvals differ as per the service requested. For the
+  website, the agent will communicate with the client for an access to
+  the host so that the agent will upload and his website and do the
+  full set up, the same way you build websites for me and host them
+  after i give you access"
+- **Meaning**:
+  - The web developer masters creative web: WebGL, Three.js, GSAP,
+    shaders, scroll and 3D scenes, with performance, accessibility and
+    reduced-motion rules. The team makes the site's media for it
+    (generation specialist, motion, copy, Arabic).
+  - A new **logo designer** agent: the whole identity craft, Arabic
+    and English marks, and every standard file format (vector, print,
+    screen, favicon and app icon, colour spaces), with guidelines.
+  - A new **company profile and business kit** agent: company
+    profiles, stationery, cards, email signatures, decks, brochures
+    and the kits a business needs, built on the existing brand kit.
+  - Website, logo and company profile can each be bought on their
+    own. One agent leads each service, the team helps, and each
+    service has its own reporting and approval route; a client who
+    buys a logo does not go through a full marketing strategy.
+  - Price is API cost times five (4ch), for these services too.
+  - For a website the agent asks the client for access to the host
+    through the app's secure form (never chat or email), uploads and
+    sets the site up fully, staging first, live only after the
+    client's approval, then tells the client to change or remove the
+    access.
+  - Built on the knowledge we already have. Studies in
+    `docs/briefs/round-29.md`, builds after.
