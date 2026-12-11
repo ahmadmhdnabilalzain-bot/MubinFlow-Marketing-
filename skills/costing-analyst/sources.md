@@ -109,3 +109,59 @@ Every volatile fact in this pack cites one of these.
 - retrieved: 2026-12-10
 - tier: P
 - supports: Seedance 2.5 rates per second at 480p, 720p and 1080p
+
+## S13
+- title: What is VAT? (Federal Decree-Law No. 8 of 2017 and amendments)
+- publisher: Federal Tax Authority
+- url: https://tax.gov.ae/en/taxes/Vat/vat.topics/what.is.vat.aspx
+- published: 2024-05
+- retrieved: 2026-12-11
+- tier: P
+- supports: VAT is a tax at each step of supply; 5% rate is in the
+  decree-law linked
+
+## S14
+- title: Proposal discount and agency margin (our own engine code)
+- publisher: MubinFlow
+- url: https://github.com/ahmadmhdnabilalzain-bot/mubinflow-marketing-
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: discount floor set by the owner; margin by piece and client
+
+## S15
+- title: Facebook ads CPM in the United Arab Emirates
+- publisher: Superads
+- url: https://www.superads.ai/facebook-ads-costs/cpm-cost-per-mille/united-arab-emirates
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: UAE median CPM Dec 2025 to Nov 2026, monthly swings
+
+## S16
+- title: Facebook ads CPC in the United Arab Emirates
+- publisher: Superads
+- url: https://www.superads.ai/facebook-ads-costs/cpc-cost-per-click/united-arab-emirates
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: UAE median CPC about USD 0.71
+
+## S17
+- title: How much does social media marketing cost in Dubai
+- publisher: Redberries
+- url: https://redberries.ae/how-much-does-social-media-marketing-cost-in-dubai/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: entry monthly range AED 2,500 to 5,000
+
+## S18
+- title: How much does a digital marketing agency cost in Dubai
+- publisher: Digital Gravity
+- url: https://www.digitalgravity.ae/blog/how-much-does-a-digital-marketing-agency-cost-in-dubai/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: monthly ranges by business size; management fee 10 to 20%
+  of ad spend

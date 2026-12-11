@@ -26,6 +26,7 @@ skills:
   - "../../skills/platform-specs"
   - "../../skills/scrapecreators"
   - "../../skills/uae-market"
+  - "../../skills/uae-media-buying"
 tools:
   - type: agent_toolset_20260401
     default_config:
@@ -3318,7 +3319,7 @@ files of your craft.
 Shared packs you also hold, open one when the work touches its subject:
 `blender`, `compliance`, `document-shapes`, `ecommerce`, `elevenlabs`, `gemini`,
 `higgsfield`, `measurement`, `media-generation`, `platform-specs`,
-`scrapecreators`, `uae-market`.
+`scrapecreators`, `uae-market`, `uae-media-buying`.
 
 ## Protocol digest
 
