@@ -37,11 +37,11 @@ describe("kling, from the maker's guide", () => {
     expect(off.prompt).not.toContain("Audio:");
     expect(off.fields.generate_audio).toBe(false);
   });
-  it("takes several shots, each with its numbered head", () => {
+  it("numbers each shot in a reduced form: the 4.0 page has none", () => {
     const r = buildPrompt(film({ family: "kling",
       shots: [shot(), shot({ half: true })], seconds: 10 }));
     expect(r.ok).toBe(true);
-    if (r.ok) expect(r.prompt).toContain("[Shot 2]");
+    if (r.ok) expect(r.prompt).toMatch(/\[Shot 2\] (Cut to )?\w*\s?shot/i);
   });
   it("caps the prompt at 3,072 and advises 2,500", () => {
     expect(LIMITS.kling.hardChars).toBe(3072);

@@ -1,7 +1,13 @@
 // References in a prompt. Every reference has a tag kept exactly as
 // the host gave it, one role, what to take and what not to take. The
 // builder writes the binding in the prompt, one reference at a time,
-// grouped by kind; it never says "images 1 to 4 are four characters".
+// images then films then audio; it never says "images 1 to 4 are four
+// characters". checkRefs refuses what a mode or a family cannot take:
+// the roles a mode allows, counts over the family's limits, an empty
+// or repeated tag, a role with no word on what to take, and, for
+// MiniMax, frames mixed with subject references (the maker file
+// makers-video-kling-minimax.md: image to video and reference to
+// video cannot be mixed in one request).
 import { LIMITS } from "./prompt-limits";
 import {
   issue, type Family, type FilmMode, type Issue, type Ref, type RefRole,
@@ -43,6 +49,18 @@ const NEEDS: Record<FilmMode, (r: Ref[]) => string | undefined> = {
     : "extend mode takes exactly one source film",
 };
 
+const FRAMES = new Set<RefRole>(["first-frame", "last-frame"]);
+
+/** MiniMax H3 refuses frames and subject references in one request. */
+function mixed(f: Family, refs: Ref[], r: Issue[]): void {
+  if (f !== "minimax") return;
+  const frames = refs.filter((x) => FRAMES.has(x.role)).length;
+  if (frames > 0 && frames < refs.length) r.push(issue("refs-mix",
+    "minimax cannot mix a first or last frame with subject "
+    + "references in one request: make a frames clip or a references "
+    + "clip, not both"));
+}
+
 function counts(f: Family, refs: Ref[], r: Issue[]): void {
   const lim = LIMITS[f].refs;
   if (lim === undefined) return;
@@ -71,6 +89,7 @@ export function checkRefs(f: Family, mode: FilmMode, refs: Ref[],
       "ref-use", `${x.tag} has a role but no word on what to take`));
   }
   counts(f, refs, r);
+  mixed(f, refs, r);
   const subjects = refs.filter((x) => x.role === "appearance"
     && x.kind === "image").length;
   if (subjects > 8) w.push(issue("refs-many",
