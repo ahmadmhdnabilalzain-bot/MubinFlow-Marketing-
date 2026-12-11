@@ -38,3 +38,5 @@ export {
   pathPoint, sectionProgress, withinBudget, type Vec3,
 } from "./scenes/math";
 export { shapePoints, scatter, type ShapeName } from "./scenes/shapes";
+// WR2: scroll and type blocks
+export * as scroll from "./scroll";

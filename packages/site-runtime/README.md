@@ -24,6 +24,13 @@ React Three Fiber is not used yet; add it only where a section needs it.
 - `hero3d.ts`, `hero-scene.ts`: poster first, GLB fetched near view,
   drawing paused off screen, pixel ratio capped, ladder on any failure.
 
+- `scroll/` (round 36, WR2): pinned sections, horizontal scroll,
+  scroll-scrubbed image sequence, kinetic and variable-font type,
+  marquee, counter, clip reveals, Arabic-safe split text. Each has a
+  typed `mount*` function returning `{ form, dispose }`, one form
+  choice (`full`, `phone`, `still`), a shared frame budget, and a page
+  in the demo (`scroll.en.html`, `scroll.ar.html`). No WebGL needed.
+
 ## Checks
 
 `npm run -s typecheck` and `npx vitest run` in this package. The
