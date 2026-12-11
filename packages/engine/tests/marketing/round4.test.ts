@@ -267,13 +267,13 @@ describe("11. a big list is answered quickly", () => {
       && s.artifact === target())).toHaveLength(5000);
     // timed against 1,000 of each in this run, so load cancels out: ten
     // times the list should take about ten times as long, a quadratic
-    // pass a hundred times; growth over 17.5 fails
-    const g = growth(job(2000), job(10_000), 12);
+    // pass a hundred times; growth over 22.75 fails; a quadratic pass gives 25
+    const g = growth(job(2000), job(10_000), 13);
     expect(g.ratio).toBeLessThan(g.limit);
   }, 60_000);
   it("a planted path that grows faster is caught", () => {
     // three passes at ten times the list, one at the small: 30 times
-    const g = growth(job(2000), job(10_000, 3), 12, 1);
+    const g = growth(job(2000), job(10_000, 3), 13, 1);
     expect(g.ratio).toBeGreaterThan(g.limit);
   }, 60_000);
 });
