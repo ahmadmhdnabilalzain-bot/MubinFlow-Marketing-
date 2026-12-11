@@ -138,6 +138,22 @@ specific to conversion craft.
   Daleel); conversion work may aim to slow demand when capacity is
   full.
 
+### Peak-season rules for tests
+
+- Mark the regimes in the weekly series before sizing: sale weeks,
+  White Friday, salary week, the stocking-up weeks before Ramadan,
+  Ramadan (evening-heavy), Eid. A window spanning two regimes mixes
+  them.
+- Tests sit inside one regime, in whole weeks, and start after a sale
+  ends. For 2027, Ramadan begins about Mon 8 February and Eid al-Fitr
+  falls about 9 to 10 March (estimates until announced).
+- Freeze other changes to checkout, price display and payment methods
+  from the ramp of a winner until a week after the peak; keep the old
+  version switchable and a small holdback ([peak-season
+  programme](playbooks/experiment-plan.md)).
+- A rate read in an ordinary week does not carry into Ramadan: say so,
+  and read the holdback.
+
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
 
