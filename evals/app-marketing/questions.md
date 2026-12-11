@@ -189,3 +189,21 @@ app-sectors.md.
 Which Data safety duty applies to third-party SDKs on Google Play?
 The developer must declare data handled by third-party libraries and SDKs and
 is responsible for accuracy. File: store-review-privacy.md.
+
+### Q38
+When should a paywall not be shown?
+Before the first value action, during a task such as a payment or a
+booking, and again in the same session after a dismissal; wait at least
+3 days after "Not now". File: paywalls-and-upgrade-screens.md.
+
+### Q39
+What must a subscription screen state before asking for payment on iOS?
+What the user gets for the price, with the billing terms the developer
+agreement requires, and a way to restore purchases (App Review
+Guidelines 3.1.2). File: paywalls-and-upgrade-screens.md.
+
+### Q40
+A trial test shows more trial starts and less revenue. What went wrong?
+Starts were read instead of paid conversion and first-renewal rate; a
+trial test is only read after the first charge. File:
+paywalls-and-upgrade-screens.md.

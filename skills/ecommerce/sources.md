@@ -512,3 +512,13 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: eligibility for Sponsored Products and Brands, managed minimum
+
+## S58
+- title: marketingskills (open skills collection, MIT)
+- publisher: Corey Haines
+- url: https://github.com/coreyhaines31/marketingskills
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: method for referral and affiliate programme design (read for
+  coverage; numbers and wording ours)

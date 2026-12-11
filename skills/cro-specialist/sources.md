@@ -1057,3 +1057,23 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - tier: S
 - supports: synthetic users suit desk research and hypotheses, not
   decisions; they cannot replace real users
+
+## S117
+- title: Avoid intrusive interstitials and dialogs
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: small banners over full-page interstitials; mistakes to avoid;
+  mandatory interstitials such as age gates
+
+## S118
+- title: marketingskills (open skills collection, MIT)
+- publisher: Corey Haines
+- url: https://github.com/coreyhaines31/marketingskills
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: method for overlay triggers, formats and measurement (read for
+  coverage; wording ours)

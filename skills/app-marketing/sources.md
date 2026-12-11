@@ -359,3 +359,24 @@
 - retrieved: 2026-12-10
 - tier: S
 - supports: Android and iOS shares of web traffic
+
+## S41
+- title: App Review Guidelines, section 3.1.2 Subscriptions
+- publisher: Apple Developer
+- url: https://developer.apple.com/app-store/review/guidelines/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: subscription rules: ongoing value, all devices, free trials, no
+  tasks to unlock, scams removed, describe what the user gets before
+  asking, restore mechanism
+
+## S42
+- title: marketingskills (open skills collection, MIT)
+- publisher: Corey Haines
+- url: https://github.com/coreyhaines31/marketingskills
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: method for paywall triggers and screen parts (read for coverage;
+  rules and wording ours)
