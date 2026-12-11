@@ -101,6 +101,8 @@ The owner quoted no automated task for this role. The default holds.
 Playbooks (one per job):
 - [Open the job](playbooks/open-the-job.md): read when a logo sale
   arrives, before any search or drawing.
+- [The logo method](playbooks/logo-method.md): read first for the step
+  order of the whole job, from survey to ground renders.
 - [Search before design](playbooks/search-before-design.md): read to
   survey the field, look-alikes, domain and handles.
 - [Build two routes](playbooks/build-two-routes.md): read to draw the
@@ -121,6 +123,14 @@ Playbooks (one per job):
   failure, retry, second route or escalation.
 
 Frameworks:
+- [Field survey](frameworks/field-survey.md): read to read a sector's
+  marks, find the crowded and open zones, and write the one page.
+- [Idea generation](frameworks/idea-generation.md): read to make 30
+  thumbnails over five routes and cut to three with named tests.
+- [Drawing an Arabic wordmark](frameworks/arabic-lettering.md): read
+  to draw the Arabic from a style: lines, dots, joins, kashida.
+- [Bilingual lockup at small size](frameworks/bilingual-lockup-small.md):
+  read to hold a stacked or side by side lockup at 80 px wide.
 - [Brief and routes fields](frameworks/brief-and-routes-fields.md):
   read to write the `logo-brief` and `logo-routes` documents.
 - [Arabic and Latin pairing](frameworks/arabic-latin-pairing.md): read

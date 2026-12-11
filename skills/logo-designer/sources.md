@@ -256,3 +256,48 @@ thin the sentence also carries `[unverified]`.
 - retrieved: 2026-12-11
 - tier: P
 - supports: HarfBuzz shaping for JavaScript, MIT licence
+
+## S29
+- title: Arabic Layout Requirements (ALReq)
+- publisher: W3C Arabic Script Language Enablement community
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: [read: sections 4.1 to 4.3 and 7.2.5 to 7.2.7 in full] four letter
+  forms and joining classes; flat, inclined and two-level baselines; kashida
+  limits (one per word, avoid excess, uneven colour); tatweel as a fixed-width
+  character
+
+## S30
+- title: Kashida
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Kashida
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: [read: the page body in full] kashida elongates the join; one word
+  per line and one letter per word; chosen letter combinations; may curve in
+  calligraphic styles
+
+## S31
+- title: Kufic
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Kufic
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: [read: introduction, characteristics and ornamental use] angular
+  rectilinear letterforms, horizontal emphasis; square, floriated and knotted
+  variants; later decorative use
+
+## S32
+- title: Naskh (script)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Naskh_(script)
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: [read: introduction and origin in full] a small round script
+  valued for easy legibility; the six pens called the proportioned scripts
+  (the proportion method itself was not read)
