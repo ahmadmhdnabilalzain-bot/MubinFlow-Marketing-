@@ -1,6 +1,6 @@
 # Humour and wordplay: will it land?
 
-Verified: 2026-12-10
+Verified: 2026-12-11
 
 Read when a line jokes, puns, rhymes, quotes a proverb or a song, or
 borrows a meme. A text-reading agent cannot hear a joke land. The
@@ -55,6 +55,83 @@ skill is to find what can break it, and to say `unsure` honestly.
   source; never write one from memory. [judgment]
 - A song lyric or a catchphrase from a show may be copyright; send
   it to the Account Manager.
+
+### Provenance step for a verse or a quoted saying
+
+Run it before any pass on the line; a quoted line that fails it is
+not read for style at all. Nabati verse was long carried by voice and
+memory, and the same line travels under several names. [S22]
+1. **Write the claim as the piece makes it**: "by the poet of the
+   Gulf", "as the Nabati poet said", "an Arab proverb". Done when the
+   claim is copied exactly.
+2. **Ask for five facts**: the poet's name, the work or recording, the
+   date, the page or timestamp, and who holds the rights. Done when
+   each is filled or marked missing.
+3. **Test the name.** A title ("the poet", "the sheikh of poets") or a
+   region is not a name. An unnamed poet is a missing source.
+4. **Test the wording** against two independent printed or recorded
+   sources by the same attribution. One source, or two that copy each
+   other, is `unsure`. Verses drift in the telling: one changed word
+   can change the meaning or the metre.
+5. **Test the rank of the speaker.** A verse by a ruler or a member of
+   a ruling family is a royal reference: `refused-risky`, routed.
+   A line given as the Quran, a hadith or a saying of the Prophet or
+   a companion is a religious attribution: `refused-risky`, never
+   passed, never corrected from memory.
+6. **Test the rights.** A living poet, or a poet whose term has not
+   run, needs a licence. The term itself is set by law; the
+   [compliance](../../compliance/SKILL.md) pack holds it.
+7. **Decide.** All five facts and two matching sources: `unsure`
+   until the client's licence is on file, then level 5. Any fact
+   missing: level 1 if the line is quoted wrongly in an ad, else
+   level 2; the fix is to leave the verse out or ask for a dated
+   source. Never supply a poet, a date or a better line.
+
+Record: line, claim, five facts, sources compared, decision. File it
+with the [attested-usage sheet](../templates/review-attested-usage-sheet.md).
+
+### Altered proverbs: counting the twist
+
+Count the words of the original and the words the line changes.
+- Original of four words, one word swapped: the reader still hears
+  three of four and sees the swap. It can land; it is `unsure` until
+  the swap is read aloud in each accent of the buy. [judgment]
+- Two or more swapped, or the order changed: the reader may not place
+  the original; the line has to work as a new sentence on its own.
+- The twist turns the meaning to its opposite: level 4 and, for a
+  proverb on charity, family, death or God, level 2.
+
+### Proverb list: forms to hold and the trap in each
+
+Hold the written form as in the left column; each is [unverified]
+and an automated reader settles the exact wording before use.
+- `ما حكّ جلدك مثل ظفرك`: self-reliance. Trap: a Gulf reader knows
+  the whole saying; a brand twisting `ظفرك` into a product reads as
+  mock.
+- `الجار قبل الدار`: choose the neighbour before the house. Trap:
+  none for housing; on a delivery line it implies the courier is a
+  neighbour.
+- `الوقت كالسيف إن لم تقطعه قطعك`: time is a sword. Trap: a sword on
+  a wound-care or a safety line reads as threat.
+- `القناعة كنز لا يفنى`: contentment is a treasure. Trap: on a
+  discount line it tells the buyer to want less.
+- `الطيور على أشكالها تقع`: birds of a feather. Trap: used on a
+  customer group it reads as sorting people.
+- `يد وحدة ما تصفّق`: one hand does not clap. Trap: spelling and the
+  vowel of `يد` vary by accent; keep the sheet's form.
+- `اللي ما يعرف الصقر يشويه`: who does not know the falcon roasts it.
+  Trap: Gulf and local; a falcon is pride, so a joke on it can sting.
+- `كل تأخيرة فيها خيرة`: every delay holds good. Trap: in an apology
+  for a late order it blames fate and reads as a dodge.
+- `الصبر مفتاح الفرج`: patience is the key to relief. Trap: on a
+  recall or a complaint reply it tells the angry reader to wait.
+- Sayings often passed as the Prophet's (`النظافة من الإيمان`,
+  `اطلبوا العلم ولو في الصين`, `الجنة تحت أقدام الأمهات`): the
+  attribution is disputed or unverified. Quoted as a saying of the
+  Prophet in an ad they are `refused-risky`; as bare proverbs they
+  are still religious in tone, so route them. [unverified]
+- `التأني من الله والعجلة من الشيطان`: religious in form; never a
+  sales line.
 
 ## Failure modes
 

@@ -34,6 +34,47 @@ The finished report, the editor's reply if any, the signed-off sheet.
    system rewrites it out or leaves it out and tells the client. Done
    when that note is complete enough to send as it stands.
 
+## Partial sign-off: one line is your own earlier fix
+
+You suggested a fix on a line and the editor applied it. That line is
+now yours: you may not read it, say it is clear, or sign it. When the
+client or a manager asks you to "sign off the whole page":
+1. **Split the page.** List the lines you read cold, and the line or
+   lines that carry your own earlier suggestion. Done when no line is
+   in both lists.
+2. **Read and sign only the first list.** Each passes or has a finding
+   as usual.
+3. **Write the scope in the verdict**, in these words: "Read and
+   cleared: lines 1, 2, 4 to 7. Not read by this reader: line 3, which
+   carries this reader's own earlier fix; it goes to a different
+   reader. The page is not signed as a whole." The verdict is `failed`
+   or `unsure` for the page, never `passed`, until the other reader
+   returns line 3.
+4. **Ask the Creative Director to route line 3** to a different reader
+   or the panel, with the line, its gloss and the original finding.
+   Done when the request is sent; you make no read of the result.
+5. **Tell the client in one line**, through the Account Manager: "One
+   line was fixed on this reader's suggestion, so a second reader
+   reads it; the rest is read and cleared by automated readers."
+Never close the gap with a "closing check", even for a letter-level
+change; never sign on the strength of "it was only a vowel".
+
+## Message to the editor on a sheet decision
+
+When a manager or client asks to change a signed-off sheet decision
+(for example Arabic-Indic digits "for a luxury feel" against a sheet
+that says western digits), the sheet is not argued in the read:
+- Finding: level 4, the line, the digits as written, the sheet entry.
+- Message: "Sheet v[n] sets western digits for prices and for numbers
+  customers type. The request is for Arabic-Indic. This read does not
+  change the sheet; raise the entry with the Creative Director. Until
+  it changes, the lines carry western digits. Gloss: `2.5` for
+  `٢٫٥`."
+- Check both scripts of the same figure agree (a price in Arabic and
+  `AED` in the Latin bracket say one sum), and that a phone number
+  customers dial is the client's own number, in digits the dialler
+  accepts. The editor owns the digit string.
+
 ## Decision rules
 
 - Never rewrite the piece; give the editor a gloss and a fix.

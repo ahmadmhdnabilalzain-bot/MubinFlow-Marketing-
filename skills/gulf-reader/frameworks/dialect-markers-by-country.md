@@ -1,6 +1,6 @@
 # Dialect markers by country
 
-Verified: 2026-12-10
+Verified: 2026-12-11
 
 Read when a line carries a Gulf marker and you must say which country
 it names to a Gulf ear. A marker is a hint, not a proof: spelling is
@@ -60,6 +60,91 @@ attested-usage check before you say it to the author as fact.
   (`حـ`) and not Levantine (`رح`). [S8][unverified]
 - `مو` (not, before a noun): Gulf, with `مب` reading Emirati.
   [S2]
+
+## Four markets in turn: Kuwait, Qatar, Bahrain, Oman
+
+For each market: what the sources support, what a Gulf ear tends to
+place [unverified, test before use], the tell in a brand line and the
+trap. The UAE and Saudi Arabia are above.
+
+### Kuwait
+- Supported: `ق` is `g` and `ك` is `تش` in Kuwaiti speech; the
+  country holds four urban sub-dialects and two Bedouin ones; some
+  expressions are used by women only (`يا حافظ`, a prayer
+  of surprise, is rarely a man's). [S3]
+- Tends to read Kuwaiti: `شنو` (what), `وين` (where), `شلونك`
+  (how are you), `هالحين` (now), `يالله`, `حق` as "of" (`حقّي`).
+  [unverified]
+- Tell: `شنو الحين` in a UAE or Qatari line names Kuwait; `الحين`
+  alone is Gulf-wide.
+- Trap: a women's phrase put in a man's mouth, or the reverse, is a
+  voice slip even where the words are right. Fix: neutral line.
+
+### Qatar
+- Supported: Doha speech splits into Bedouin (Najdi) and urban
+  (hadari) speakers, and younger Bedouin speakers shift towards the
+  prestige urban variety; educated speakers mix in English, known as
+  `Qatarese`. [S7]
+- Tends to read Qatari: `شو` and `وش` both heard; `ج` said as `ي`
+  in some speech (`يا` for `جا`), close to Emirati; `ك` as `تش` in
+  some speakers. [unverified]
+- Tell: a line that is plainly Najdi (`وش`, `ما` before verbs) reads
+  Saudi in Doha, not local. A line with an English tag (`فريش`)
+  reads Qatari or urban Gulf, and a Latin word in an Arabic line
+  must match the sheet's form. [S5]
+- Trap: using Bedouin-sounding words as "authentic Qatari" in a
+  family-friendly ad; city readers may not know them.
+
+### Bahrain
+- Supported: three dialects (Baharna, Sunni, Ajami); television shows
+  almost only the Sunni one, so it carries prestige and a brand voice
+  built from television will sound Sunni; Persian loans are heard. [S6]
+- Tends to read Bahraini: `شنو`, `وايد`, `إي` (yes), `زين` (good),
+  `يالله`. [unverified]
+- Tell: the same words as Kuwait and the UAE overlap here, so a
+  Bahraini marker is rarely proof; the finding is the voice's gender
+  and register, not the country.
+- Trap: a line that implies one community's speech as "the Bahraini
+  voice" has a sectarian edge: level 2, routed to
+  [sensitivities](sensitivities.md); choose a neutral line.
+
+### Oman
+- Supported: Muscat, Salalah and some Batina speakers pronounce
+  `ق` as a stop; Muscat `ك` and `ج`/`g` can be palatal; sedentary
+  and Bedouin Omani speech differ. [S4]
+- Tends to read Omani: `شو`, `هيا` (come on), `شحالك` (how are you),
+  `يا شيخ` as a casual address. [unverified]
+- Tell: a Saudi `وش` or Kuwaiti `شنو` in an Omani line reads
+  imported, and an Omani reader notices a borrowed word first.
+  [judgment]
+- Trap: reading Omani as "UAE with a different accent". Omani is a
+  separate market with its own money, calendar days and national day.
+
+## The same question in six markets
+
+"What do you want?" and "I want" in the forms a Gulf ear places;
+use as a spotting aid, not a rule. [unverified]
+- Saudi (Najdi): `وش تبي` / `أبغى`.
+- Kuwaiti: `شنو تبي` / `أبي`.
+- Emirati: `شو تبي` / `أبا` and `مب` for "not".
+- Qatari: `شو تبي` / `وش تبي`.
+- Bahraini: `شنو تبي` / `أبي`.
+- Omani: `شو تبي` / `أبي`.
+A white-dialect line that works for all six: `ماذا تريد؟` /
+`أريد`, or `تفضّل`. Choose it when the buy is six countries.
+
+## Counting markers: when is the voice steady
+
+1. List each marker and the market it leans to; one marker may lean
+   to two or three, and counts for each.
+2. Count per market. A line with two or more markers for one market and
+   none for another reads as that market.
+3. A line whose markers lean to three or more markets, or whose top
+   two markets tie, has a voice that is not steady: level 4.
+4. In a buy of six, any count above zero for a single market is a
+   finding unless the sheet lists the word; a pair such as `وايد` and
+   `الحين` leans to the UAE and Kuwait and not to Saudi Arabia.
+5. Report the count, e.g. "UAE 2, Saudi 1, Kuwait 1", with the fix.
 
 ## What to do with a marker
 
