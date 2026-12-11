@@ -22,6 +22,10 @@ when the browser tag is blocked or the page closes early.
   needs `analytics_storage`. Contact fields go only with `ad_user_data`.
   Missing or partial consent counts as denied. The state uses the four
   Google consent-mode names, the same shape the site banner writes.
+  `fromSiteConsent` turns the site banner's stored choice (read by
+  `consent.fromCookieHeader`) into those names: analytics gives
+  analytics_storage, marketing gives the three ad names, undecided is
+  denied.
 - **Age limits.** Meta drops events over seven days old, GA4 over 72
   hours: older events are skipped with a reason, not sent.
 
