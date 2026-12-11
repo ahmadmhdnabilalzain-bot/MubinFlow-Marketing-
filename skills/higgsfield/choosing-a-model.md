@@ -22,7 +22,8 @@ takes [S114]. The developer interface lists its own subset (see
   Seedream 5.5.
 - A new photorealistic person from text: Soul 2.0. Vector graphics,
   logos, icons, brand assets: Recraft V4.1.
-- Nano Banana 3 and GPT Image 2.6 Flare: only when asked for by name.
+- Nano Banana 3: only when asked for by name. GPT Image 2.6 Flare is
+  never offered as a route.
 
 ## Decision order
 
@@ -47,7 +48,8 @@ takes [S114]. The developer interface lists its own subset (see
 The routing table orders models per job and marks each row "ranking,
 not yet our own test": it rests on public arena rankings that test no
 Arabic, no kept product and no kept character [adapter file note].
-- Pictures: Marketing Studio Sunburst, then Flare; the first-ranked
+- Pictures: Marketing Studio Sunburst (the table
+  also lists Flare; we never offer it); the first-ranked
   GPT Image 2.6 and Nano Banana 2.1 are not served by the API.
 - Film from words: Wan 3.0, MiniMax H3, Seedance 2.5.
 - Film from a still: Seedance 2.5, MiniMax H3, Wan 3.0.

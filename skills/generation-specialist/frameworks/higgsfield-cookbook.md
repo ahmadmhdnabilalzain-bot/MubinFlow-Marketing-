@@ -74,7 +74,7 @@ app gained 4K on 2026-11-11; read model facts) [S80][S42].
 
 ## Pictures: one entry per model
 
-### GPT Image 2.6 (`gpt_image_2_6`, Flare `gpt_image_2_6_flare`)
+### GPT Image 2.6 (`gpt_image_2_6`, Sunburst)
 - Use: the default still; type-led graphics, UI, banners, edits [S80].
 - Inputs: up to 16 references (`image_references`); formats png, jpeg,
   webp, gif, svg through `output_format` [S80].
@@ -82,7 +82,8 @@ app gained 4K on 2026-11-11; read model facts) [S80][S42].
   the prompt still returns a PNG. GIF takes size, frame count and frame
   time (defaults 288 px, 9 frames, 200 ms). SVG takes no reference at
   all: report that, do not drop a reference silently [S80].
-- Flare is its own id, never a `variant` flag on Sunburst [S80].
+- The host also lists a smaller Flare id. It is not a route here:
+  never chosen or offered; client work uses Sunburst [S80].
 - Fails: wrong format; text placement drifts. Fix: set the format, and
   keep our rule of no words on a picture.
 

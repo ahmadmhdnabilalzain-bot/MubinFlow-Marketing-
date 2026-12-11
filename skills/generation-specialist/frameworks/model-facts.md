@@ -55,7 +55,9 @@ the estimate comes from the host per exact request.
 - Seedance 2.5: modes t2v, omni_reference, video_edit, video_extension; 4
   to 30 s (default 5); 480p to 4k (default 720p); audio on by default;
   a draft flag exists; this pack does not use it (4db);
-  start and end images in omni_reference only; up to 30 images, 10 videos,
+  start and end images: the API has `end_image_url` on image-to-video;
+  the host has `end_image` in `omni_reference` only (2026-12-10, as in
+  `seedance-2-5.md`); up to 30 images, 10 videos,
   10 audio files; ratios 21:9 to 9:16 and auto.
 - Seedance 2.5 Flash (not used, 4db): same modes; 480p, 720p only;
   10 images, 5 videos, 5 audio. Seedance 2.0 (4 to 15 s, 9 images,
