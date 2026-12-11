@@ -47,7 +47,7 @@ questions, each with how sure it is. The agent never says it watched
 or heard anything; it cites the report. Each check names its input.
 Where an input is missing the answer is "cannot judge", never "looks
 fine". What no measure can show is confirmed by the viewer's report
-when one is given and sure, otherwise by a person; an unsure or
+when one is given and sure, otherwise by a measured check; an unsure or
 absent report holds the piece (judging.md).
 
 ## Operating principles

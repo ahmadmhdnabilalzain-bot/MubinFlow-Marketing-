@@ -42,7 +42,7 @@ input. An item with no input is never `pass`.
   the approved strings.
 - [ ] Words are legible, inside the safe zone and long enough on
   screen.
-- [ ] Arabic lettering: `person to confirm` recorded.
+- [ ] Arabic lettering: `automated check` recorded.
 
 ## Hook and journey
 - [ ] The film's stage in the journey is written from the brief; the
@@ -75,7 +75,7 @@ input. An item with no input is never `pass`.
 
 ## Final listen
 - [ ] A paid or broadcast spot has a named listener and a result on
-  record, or the film is `held: final listen`
+  record, or the film is `held: read-back`
   ([final listen](final-listen.md)).
 
 ## Shots and sources

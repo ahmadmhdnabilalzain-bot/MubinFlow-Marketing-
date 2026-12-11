@@ -75,8 +75,8 @@ use it only when the client asks. [S112]
   ones. [S119]
 - **Captions.** Upload a file, auto-sync a transcript, or type them.
   Automatic captions exist only in the video's default language. [S120]
-  Treat an Arabic auto-caption as a draft: a person who reads Arabic
-  edits it before it counts as the transcript. [judgment]
+  Treat an Arabic auto-caption as a draft: the machine Arabic check and the
+  reader panel edits it before it counts as the transcript. [judgment]
 - **Titles.** Be accurate; put the key words first because viewers may
   see only part of the title; limit capitals and emoji. Choose a
   searchable title for demand that exists and a curiosity title for

@@ -51,15 +51,16 @@ The covers carry no outcome claim and no face.
 
 ## Check report
 
-- Item 22: input 2; person to confirm. Evidence: the line "consultation
+- Item 22: input 2; automated check. Evidence: the line "consultation
   with a licensed doctor" at frames 480 to 528; the regulator's wording
   is checked by `compliance` and the medical director.
 - Item 33: input 2; pass. Evidence: claims on screen equal the claims log
   of the `copy-deliverable` v2 as strings.
 - Item 11: input 4 on the export; pass. Evidence: -14.2 LUFS, -1.6 dBTP.
 - Item 24: input 13; pass. Evidence: 0 flashes in any second.
-- Item 29: input 14; held for a person. Evidence: the viewer report is
-  unsure of the voice; a person listens.
+- Item 29: input 14; held for machine check. Evidence: the viewer report is
+  unsure of the voice; the speech-to-text read-back
+  follows.
 - Item A4: input 2; pass. Evidence: no treatment, device or result is
   shown; the clinic's room is the real room by reference photographs.
 - Item A13: input 2; pass. Evidence: the doctor is not shown; no

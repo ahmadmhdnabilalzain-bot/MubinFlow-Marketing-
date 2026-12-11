@@ -139,12 +139,13 @@ Checks from the spec alone (a lint the agent runs before sending):
 
 - Arabic: new transcript times, `dir rtl`, reading time at 0.3 s plus
   0.3 s per word; stagger and mask rise mirror; the English rows are
-  copied and re-timed, not scaled. A person who reads Arabic confirms.
+  copied and re-timed, not scaled. The machine Arabic check and the reader panel
+  confirm.
 - Reduced motion: a variant where every slide becomes a fade of 6
   frames and the zoom stops; the rules for when it is needed are in
   video-production `accessibility.md`.
 - Open list: each item the agent could not fix from its inputs, with
-  who decides (client, designer, a person at a desk).
+  who decides (client, designer, an automated check).
 
 ## Failure modes
 

@@ -59,7 +59,8 @@ so the first-attempt share can be read.
 - Accepting because it is attractive.
 - Refusing for a fault the layout will hide (a corner that type
   covers) when the plan's clean-space row says so; accept and note.
-- Judging Arabic lettering yourself: it is a person's item.
+- Judging Arabic lettering yourself: it goes to the machine Arabic
+  check and the reader panel.
 
 ## Effort
 Five to ten minutes a picture; hero pictures longer.

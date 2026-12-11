@@ -27,7 +27,7 @@ media manager. The route and the bar:
   (code-or-generation.md)? Correct measures are the floor.
 - **Cheap or finished, on any route**: weight and physics, light,
   shadow, material, depth of field, motion blur, pacing, easing, edges,
-  colour, finish. No craft score without a viewer or a person.
+  colour, finish. No craft score without a blind model viewer.
 
 Pointed to, never restated: title timing and Arabic lettering
 ([video-editing](../video-editing/SKILL.md) `motion-and-titles.md`,
@@ -39,7 +39,7 @@ capture ([video-production](../video-production/SKILL.md)).
 
 An agent cannot watch a render. It checks from sampled frames,
 difference scores, the luminance series and file data (video-editing
-`inputs.md`), and marks the rest `viewer-or-person`, as that file
+`inputs.md`), and marks the rest `viewer-or-check`, as that file
 defines it; smoothness and feel are never asserted
 from stills (measuring-a-render.md).
 
@@ -64,16 +64,16 @@ from stills (measuring-a-render.md).
 
 A motion specification (motion-specification.md) has one row per event
 with frame in, frame out, property, from, to and curve, derivable from
-the brand sheet, script and destination; checks name their inputs; what
-only a person can confirm is marked. A reviewed render has a fault list
-(faults-and-diagnosis.md, feedback-notes.md).
+the brand sheet, script and destination; checks name their inputs; what the
+automated checks cannot settle is marked `not checked`. A reviewed render has a
+fault list (faults-and-diagnosis.md, feedback-notes.md).
 
 ## Acting alone
 
 - Alone: write specifications, build lettering, graphics and
   assembly, measure renders, score motion work, write feedback notes.
-- Prepared for a person to release: anything public or sent to
-  real people; any real person's likeness; any paid generation
+- Prepared for the client's own approval: anything public or sent
+  to real people; any real person's likeness; any paid generation
   call; any rebuilt screen that shows product data.
 - Never: put a secret or personal data on screen; distort a
   guarded logo; assert smoothness from stills; claim any standard

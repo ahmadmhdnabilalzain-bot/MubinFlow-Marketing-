@@ -44,7 +44,7 @@ rule is stated flatly it is judgement from working practice.
   cut together, compare their still frames side by side before the
   crew leaves; a mismatch seen in the room is a ten-minute fix, in the
   edit it is a regrade or a reshoot. Whether two clips feel matched in
-  motion is `viewer-or-person`.
+  motion is `viewer-or-check`.
 
 ## Locations and set dressing
 

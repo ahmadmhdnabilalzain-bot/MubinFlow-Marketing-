@@ -100,4 +100,4 @@ hero frames first, approve, then animate. Cache the denoised plate.
 - Brand-colour delta on the label between render and sheet.
 - Render time per frame within budget.
 - Alpha cleanliness for packshots on transparent ground.
-- Whether the render "feels real" is `viewer-or-person`.
+- Whether the render "feels real" is `viewer-or-check`.

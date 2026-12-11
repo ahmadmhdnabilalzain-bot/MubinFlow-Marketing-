@@ -158,20 +158,21 @@ reads, web search and fetch, and artifacts.
 ### Usability testing and card sorting tools
 - Use: moderated or unmoderated tests, card sorts, tree tests. [S183]
   [S186]
-- Agent: writes the plan, tasks, script, screener and analysis
-  template; a person recruits and moderates. See
+- Agent: writes the plan and tasks, then runs blind model visitors
+  given only the task, and records time, steps and stalls. See
   [user research](playbooks/user-research-and-usability.md).
 
 ### Accessibility tools
-- axe, WAVE, Lighthouse, contrast checkers, screen readers: a person
-  runs them and sends the reports; the agent reads and records them
-  in the `qa-report`. Automated tools find only part of the faults.
-  [S11] See [accessible design](frameworks/accessible-design.md).
+- axe, WAVE, Lighthouse and contrast checkers run in Chromium, and
+  the keyboard and accessibility-tree walk runs there too; the agent
+  records the results in the `qa-report`. Automated tools find only part of the
+  faults. [S11] See [accessible design](frameworks/accessible-design.md).
 
 ### Not available to the agent
 Opening Figma, building in a no-code editor, playing an animation,
-running a screen reader, moderating a test, recruiting participants,
-attending a meeting. Each is met by a named person and a written spec.
+attending a meeting. Each is met by a written spec. Screen readers,
+moderated tests and recruiting are replaced by the accessibility
+walk and blind task visitors (`docs/standards/automated-review.md`).
 
 ## site-audit (the agency's own tool)
 

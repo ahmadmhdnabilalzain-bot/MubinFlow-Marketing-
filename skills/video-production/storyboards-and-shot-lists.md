@@ -93,7 +93,7 @@ consent ([ai-video.md](ai-video.md)).
 - Numbers: write the form the viewer will see (Western or Arabic-Indic
   digits) and keep one form per piece. [judgment]
 - Whether the lettering is shaped correctly on the finished frame is
-  `viewer-or-person`; the agent can check the stored text, a person
+  `viewer-or-check`; the agent can check the stored text, a person
   who reads Arabic confirms the picture.
 
 ### Motion graphics and animated text
@@ -147,7 +147,7 @@ speaker "five seconds of silence".
    1.5 to 4 seconds. Done when the frame lengths sum to the target.
 5. Write the storyboard. Check by counting: words per frame against
    its length, and the sum of frames. Whether it plays well aloud is
-   `viewer-or-person`.
+   `viewer-or-check`.
 6. Group by setup and sort by light to get the shot list.
 7. Add coverage (below), then count set-ups: more than 12 for one
    30 second video is over budget at tiers 0 and 1

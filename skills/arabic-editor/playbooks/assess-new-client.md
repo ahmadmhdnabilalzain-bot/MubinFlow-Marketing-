@@ -55,8 +55,8 @@ given at intake only) and the web tools (read, never seen).
    professional, dialect) and whether it fits the channel and the
    audience in the brief ([registers](../frameworks/registers.md)). Done
    when each page has one word for its register.
-8. Write down what only a person can confirm: how the owner pronounces
-   and wants the name written, a dialect nuance, a religious phrase, a
+8. Write down what the automated check still must confirm: how the owner
+  pronounces and wants the name written, a dialect nuance, a religious phrase, a
    legal line, a pun. Done when each is listed with who can settle it.
 9. Grade, choose the three opportunities the client would feel first,
    write "Not assessed" and "Do not", run the quality gate and send it to
@@ -122,7 +122,7 @@ Each of these passes on evidence:
 - each Arabic fault shows its level and, when high or medium, a
   corrected line with a gloss;
 - the coverage list names every page seen and every page not seen;
-- "Not assessed" names what only a person can confirm;
+- "Not assessed" names what the automated check still must confirm;
 - no result is guaranteed.
 
 ## Output

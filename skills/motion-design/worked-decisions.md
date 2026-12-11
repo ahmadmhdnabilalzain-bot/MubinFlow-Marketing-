@@ -3,7 +3,7 @@
 Read when a situation is unclear, to see a senior call with the
 junior alternative and why it is worse. Every case uses a fictional
 client. Calls 7 to 12 are in
-[worked-decisions-2.md](worked-decisions-2.md). `viewer-or-person`
+[worked-decisions-2.md](worked-decisions-2.md). `viewer-or-check`
 marks a check that only eyes on motion can settle (video-editing
 `inputs.md` defines it). Numbers are starting points. [judgment]
 
@@ -93,7 +93,7 @@ that holds a readable frame fails the piece whatever else is right.
 Remove at the source. The rebuilt screen also zooms crisply.
 
 **Evidence.** Every sampled frame read for names, numbers and
-addresses; parity list complete; `held for a person` for the live
+addresses; parity list complete; `held for machine check` for the live
 comparison.
 
 ## 5. Steam over a cup
@@ -136,7 +136,7 @@ per-letter reveal.
 
 **Why the junior is worse.** Per-letter motion breaks joined letters;
 copied timing gives the Arabic reader a different reading time; mirror
-without new timing leaves the stagger order wrong. A person who reads
-Arabic confirms the lettering (`person to confirm`).
+without new timing leaves the stagger order wrong. The machine Arabic check and
+reader panel confirm the lettering (`automated check`).
 
 **Evidence.** Hold frames equal 77; stagger direction; rest frames.

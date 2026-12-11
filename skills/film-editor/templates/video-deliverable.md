@@ -64,7 +64,7 @@ came from (a frame of the film or an asset of the generation plan).
 One list item per item of the final check and of the final film audit:
 its number, the input used, the result, the evidence, and for each fail
 the action. Result is one of pass, fail, not checked, viewer confirmed,
-held for a person, person to confirm, not applicable. Evidence is a
+held for machine check, automated check, not applicable. Evidence is a
 timecode, a measured value, a frame id or a file name; for not checked it
 names the missing input, for not applicable the reason.
 
@@ -96,7 +96,7 @@ recorded score is the creative director's, in the `review-decision`.
 ## Still to confirm
 Markdown table: Item | Held for | Who. Held for is arabic lettering,
 final listen, claim sense or other. Or "Not applicable:" when no item is
-held for a person.
+held for machine check.
 
 ## Changelog
 Markdown table, one row per version: Version | Date | Change | Asked by.

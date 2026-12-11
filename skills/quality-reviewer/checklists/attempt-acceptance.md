@@ -28,7 +28,7 @@ asset.
 - [ ] Reserved clean space is empty.
 - [ ] Light and style match the plan's sentence and the series.
 - [ ] Viewer: `artefacts`, `product-true`, `words-on-screen-readable`
-  cited or `held for a person`.
+  cited or `held for machine check`.
 
 ## Film
 - [ ] Difference scores show no unexplained jump; unasked cuts and

@@ -87,7 +87,7 @@ frame N+1 are the same pose); the stone count read from the report
 equals the brief and a viewer counts the same on the frame; the title is
 Arabic, joined, reads right to left and has its marks; the brand colour
 sampled on the product is within tolerance. Shine, taste and whether the
-shape is the product are `viewer-or-person`. Frames are checked with a
+shape is the product are `viewer-or-check`. Frames are checked with a
 viewer model against this gate; a verdict from a model is evidence, not
 approval.
 

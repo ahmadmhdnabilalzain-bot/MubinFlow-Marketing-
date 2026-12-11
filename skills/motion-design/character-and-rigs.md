@@ -50,7 +50,7 @@ A **rig** is a set of parts with pivots and parents.
    arm follow) is for planted feet and hands.
 6. **Cutout or deform**: rigid parts rotating on pivots (cutout)
    suit flat brand styles; a mesh that bends suits soft characters
-   but needs a person to set weights.
+   but needs weights set by script.
 7. **Overlap by delay**: child part motion starts 2 to 4 frames after
    its parent and its amplitude is 60 per cent of the parent's.
    [judgment]
@@ -76,8 +76,8 @@ round, teeth-on-lip, tongue). Change the shape on the transcript's
 phoneme or syllable start, led by 1 to 2 frames; hold each at
 least 2 frames. [judgment] Arabic has sounds Latin visemes do not
 cover (pharyngeals, emphatics); the mouth set and the sync are
-`viewer-or-person`, and a person who speaks Arabic confirms the set. The timed
-transcript is the input (video-editing `inputs.md`, input 1).
+`viewer-or-check`, and the machine Arabic check and the reader panel confirm the
+set. The timed transcript is the input (video-editing `inputs.md`, input 1).
 
 ## Loops
 
@@ -105,8 +105,9 @@ limits (video-production `accessibility.md`).
   rebuild the rig in code.
 - **Code rig** (SVG or canvas in a renderer): total control and
   determinism; the cost is authoring time.
-- **Desktop tool project** (After Effects, Apple Motion): a person
-  opens it; the agent hands over parts, pivots and a pose list
+- **Desktop tool project** (After Effects, Apple Motion): the system
+  does not use it; the rig is built in code instead, with parts,
+  pivots and a pose list
   [S34][S35].
 
 Rule: pick the format by where it will play. A video output
@@ -121,7 +122,7 @@ From sampled frames and difference scores:
 2. Loop closure as above.
 3. Palette from the brand sheet, sampled.
 4. Holds: no run of identical frames over 24 outside a planned freeze.
-5. Does it feel alive: `viewer-or-person`.
+5. Does it feel alive: `viewer-or-check`.
 
 ## Failure modes
 

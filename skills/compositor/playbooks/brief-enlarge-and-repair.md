@@ -73,7 +73,7 @@ Rung check: ask whether the generation can re-run at size; the plan has
 an `effects` asset A5 with an estimate. Brief: factor 1.5, test frames
 10 to 70 (the door sticker and a technician's face), same rate, sound
 untouched. Result accepted only if round trip is above 0.95, the sticker
-reads as the supplied artwork and a person confirms the face is
+reads as the supplied artwork and an automated check confirms the face is
 unchanged. A face that moves: reject, note it, ask the Generation
 Specialist for a second run.
 

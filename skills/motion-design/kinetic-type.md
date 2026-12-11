@@ -21,7 +21,8 @@ The unit is the smallest piece that moves on its own.
 - **Arabic and other joined scripts: never character, never
   letter-spacing animation.** Letters join; separating or tracking
   them breaks the word. Animate the word, the line or a mask over it.
-  A person who reads Arabic confirms the result (`person to confirm`).
+  The machine Arabic check and the reader panel confirm the result (`automated
+  check`).
 
 ## Reveal recipes (30 fps, standard decelerate unless stated)
 

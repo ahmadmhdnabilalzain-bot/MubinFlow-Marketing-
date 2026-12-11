@@ -21,8 +21,8 @@ Tools named here:
   changed between a script and a transcript; protected terms.
 - **arabic ready** (`arabic-ready.ts`): the gate before Arabic leaves.
 - **lexicon** (`lexicon-*.ts`): attestation of a Gulf word.
-- **A second Arabic reader**: a native Gulf reader who did not edit
-  the piece. No tool; the proof names it where used.
+- **A second Arabic reader**: the blind reader panel, which did not
+  edit the piece ([automated review](automated-review.md)).
 
 The agent counts as built only when every row has passed and the owner
 has seen the proof work (4en). Today no row has had that step.
@@ -85,7 +85,8 @@ Built: 5 rows. Partly built: 5. Not built: 0. Rows: 10.
   packages/engine/src/marketing/arabic-text-bidi.ts,
   packages/engine/tests/marketing/arabic-text.test.ts,
   skills/arabic-editor/frameworks/mixed-direction-lines.md
-- Gap: none for the checks. A rendered screen read is a person's.
+- Gap: none for the checks. A rendered screen is read by the machine Arabic
+  check.
 
 ### AE04. Punctuation, marks and diacritics
 
@@ -112,7 +113,7 @@ Built: 5 rows. Partly built: 5. Not built: 0. Rows: 10.
   and name any that break their register.
 - Measured by: the registers framework and lexicon attestation.
 - Pass line: every dialect word in the set is attested for the country
-  or marked unsure; a native reader agrees with 12 of 12 verdicts.
+  or marked unsure; the reader panel agrees with 12 of 12 verdicts.
   Reference: the Gulf Arabic corpus work the pack cites (CAMeL Lab,
   Gumar), technique only.
 - State: partly built
@@ -120,7 +121,7 @@ Built: 5 rows. Partly built: 5. Not built: 0. Rows: 10.
   skills/arabic-editor/frameworks/gulf-dialect-by-placement.md,
   packages/engine/src/marketing/lexicon-check.ts,
   packages/engine/tests/marketing/lexicon.test.ts
-- Gap: the lexicon is a seed list; no native-reader trial.
+- Gap: the lexicon is a seed list; no reader-panel trial.
 
 ### AE06. Gender, address and honorifics
 
@@ -153,7 +154,8 @@ Built: 5 rows. Partly built: 5. Not built: 0. Rows: 10.
   packages/engine/tests/marketing/arabic-text.test.ts,
   skills/arabic-editor/frameworks/term-base.md,
   skills/arabic-editor/frameworks/transliteration-of-names.md
-- Gap: none for the check. A new name enters the base by a person.
+- Gap: none for the check. A new name enters the base by the system, checked by
+  the panel.
 
 ### AE08. Bilingual equivalence
 
@@ -170,7 +172,7 @@ Built: 5 rows. Partly built: 5. Not built: 0. Rows: 10.
   packages/engine/tests/marketing/arabic-compare.test.ts,
   skills/arabic-editor/playbooks/review-bilingual-equivalence.md,
   skills/arabic-editor/examples/daleel-bilingual-advert-review.md
-- Gap: none for words. Equivalence of tone is a person's.
+- Gap: none for words. Tone is read by the reader panel.
 
 ### AE09. Speech, titles and subtitles
 

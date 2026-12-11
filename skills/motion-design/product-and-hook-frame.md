@@ -96,7 +96,7 @@ it. Whatever the route, the product's truth follows these steps:
    mean colour difference of the body within 6 per cent per channel.
    [judgment]
 7. **A person at the client** confirms it looks like their product
-   (`held for a person`).
+   (`held for machine check`).
 A product shown wrongly is a hard gate on the scoring sheet.
 
 ## Worked example (a layout animatic, then the finish)
@@ -115,7 +115,7 @@ blur at the shutter angle of the piece and eased timing; the mark slot
 takes the client's logo file. The route for each shot is written on the
 sheet with its reason. The open list asks Rimal for the bag
 photographs, box photographs and the logo file. The finished piece is
-then laid beside its references by a viewer or a person; until then it
+then laid beside its references by a blind model viewer; until then it
 has no score for craft.
 
 ## Failure modes

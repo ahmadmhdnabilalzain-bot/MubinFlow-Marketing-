@@ -66,7 +66,7 @@ Speech to camera:
 ## Standing rows for a shot that goes into a live cut
 
 Add to every generated shot placed beside live footage:
-- A person looks at the shot in the cut at full speed, beside its
+- A blind model viewer looks at the shot in the cut at full speed, beside its
   neighbours (the agent cannot watch motion): same light direction,
   grain and speed; owner the Film Editor.
 - Audio-off test: the shot still reads with the sound muted; and its

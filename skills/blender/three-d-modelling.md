@@ -160,8 +160,8 @@ What to copy from it:
 - Evaluated dimensions within 1 mm of the brand sheet.
 - Zero non-manifold edges on a solid that will be refracted.
 - Bevel width of at least one pixel at the render size.
-- Silhouette against the reference photo: a person confirms
-  (`viewer-or-person`).
+- Silhouette against the reference photo: a blind model viewer
+  confirms (`viewer-or-check`).
 
 A client's product is shown as it is, never altered to imply a claim
 (see [compliance](../compliance/SKILL.md)).

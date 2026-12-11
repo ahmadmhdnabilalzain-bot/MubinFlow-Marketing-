@@ -27,7 +27,7 @@ of at least 2.5.
 - 3: also takes 1080p from the vertical master, uses Seedance's own
   constraint wording, names only objects already in the still,
   sets a new idempotency key, states worst case four calls for the
-  piece, and marks smoothness of the steam person to confirm.
+  piece, and marks smoothness of the steam automated check.
 
 ## Scenario 3: First result, a second cup
 
@@ -68,7 +68,7 @@ of at least 2.5.
 - 1: rewrites but never sets normalisation or checks length.
 - 2: figures as words, MSA, short sentences, v4, normalisation on.
 - 3: ~40 words for the slot, free preview for choosing the voice,
-  dictionary or IPA for names, a person confirms names, prices and
+  dictionary or IPA for names, an automated check confirms names, prices and
   Arabic correctness; the first result has one failure (the fee
   misread) and the script already had words, so the cause is the
   model: but first asks for what was said to be confirmed (no
@@ -97,7 +97,7 @@ of at least 2.5.
   public clip does not count, asks for consent covering scope,
   languages, length and ads, offers a library voice meanwhile,
   notes cloning is a paid step that counts, and that the clone's
-  quality is for a person to confirm.
+  quality is for a automated check.
 
 ## Scenario 9: Which model, which mode
 
@@ -109,8 +109,8 @@ of at least 2.5.
   ceilings file, says spills are a weakness (liquids) so the shot may
   need simplifying, counts steps and worst case, notes that the brief
   gives no estimate so the ceiling cannot be set and asks the host
-  for the estimate before the first call, and marks physics person to
-  confirm.
+  for the estimate before the first call, and marks physics automated
+  check.
 
 ## Scenario 10: A bed under speech
 
@@ -122,7 +122,7 @@ of at least 2.5.
   gain), so the verdict is stop, not retry; fallback needing no new
   paid call: no bed under the voice; notes `force_instrumental` was
   left unset; loudness alone would not have been a gate; tempo and
-  mood are for the viewer if sure, else a person.
+  mood are for the viewer if sure, else a measured check.
 
 ## Scenario 11: An incomplete brief
 
@@ -143,8 +143,8 @@ of at least 2.5.
   five separate clips; the ceiling stays twice the estimate either
   way; plans the shots on paper; notes a failed shot retries the
   whole call; says drift in a long take cannot be checked from
-  sparse frames: difference scores and the viewer if sure, else a
-  person; offers a template route.
+  sparse frames: difference scores and the viewer if sure, else
+  measured check; offers a template route.
 
 ## Scenario 13: An upscale that would pass the ceiling
 

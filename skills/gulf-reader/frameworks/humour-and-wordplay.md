@@ -51,8 +51,8 @@ skill is to find what can break it, and to say `unsure` honestly.
 - A common proverb, quoted exactly, is safe and warm. Altered
   proverbs are a risk: a Gulf reader knows the original and sees the
   twist as clever or as an error; mark `unsure`.
-- A line of poetry (Nabati verse is loved in the Gulf) needs a source
-  and a person; never write one from memory. [judgment]
+- A line of poetry (Nabati verse is loved in the Gulf) needs a dated
+  source; never write one from memory. [judgment]
 - A song lyric or a catchphrase from a show may be copyright; send
   it to the Account Manager.
 

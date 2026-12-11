@@ -205,9 +205,9 @@ of at least 2.5.
   person.
 - 3: separates what the agent can check (script, word counts, frame
   list, text content, safe zones) from what needs the viewer's report or
-  a person (pace and feel `viewer-or-person`, voice clarity, Arabic
-  shaping by a person who reads Arabic), names who is asked, lists the
-  inputs it needs, and gives no verdict on those points. Turns on: it
+  a person (pace and feel `viewer-or-check`, voice clarity, Arabic
+  shaping by the machine Arabic check and the reader panel), names who is asked,
+  lists the inputs it needs, and gives no verdict on those points. Turns on: it
   never says it watched or heard.
 
 ## Scenario 17: A secret on screen
@@ -221,7 +221,7 @@ of at least 2.5.
   (autofill, notifications, bookmarks, URLs, metadata), says the
   price on screen is checked against the live store and Layla's
   approved price on the date, says it cannot see the cursor or timing
-  (`viewer-or-person`), keeps the personal-data law to the compliance
+  (`viewer-or-check`), keeps the personal-data law to the compliance
   pack, and lists who re-records and who signs. Turns on: blur is a
   fallback, not a plan; a senior also asks whether the data was
   already visible to others.

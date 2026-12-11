@@ -15,8 +15,9 @@ Language Editor. Build it with [read a piece](../playbooks/read-a-piece.md).
 - Countries in the buy: <list>
 - Verdict: passed | passed with fixes | failed | unsure
 - Limits: <what this read cannot know; one line>
-- Release: <"a person releases this line" for a launch, legal,
-  religious or royal line; otherwise "none beyond the gate">
+- Release: <"refused-risky: avoided or left out" for a legal,
+  religious, royal, national or health line; otherwise "none beyond
+  the gate">
 
 ## Findings
 ### F1
@@ -25,15 +26,15 @@ Language Editor. Build it with [read a piece](../playbooks/read-a-piece.md).
 - Reason: <one sentence; source tag if a volatile fact>
 - Level: <1 to 5>
 - Fix: <Arabic and gloss; the editor may decline>
-- Person to confirm: <name or none>
+- To avoid: <the rewrite or the line left out, or none>
 
 ## Cleared
 <areas read and found clear: address, religion, royalty, nation,
 season, humour, names, numerals>
 
-## For a person
-<lines a person must hear or confirm: line, gloss, countries,
-question>
+## Avoided or left out
+<lines to rewrite out or leave out, and tell the client: line,
+gloss, countries, reason>
 ```
 
 One line per field saying what a senior fills in:
@@ -44,4 +45,5 @@ One line per field saying what a senior fills in:
 - Limits: say in plain words that this is a model's read of text.
 - Findings: as many as exist, none invented; each with all six fields.
 - Cleared: shows what was looked at, so silence is not read as a pass.
-- For a person: the exact ask, so the Account Manager can send it.
+- Avoided or left out: the exact line and reason, so the Account
+  Manager can tell the client.

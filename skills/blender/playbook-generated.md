@@ -71,7 +71,7 @@ with the prompt, model, date and licence record.
 Every rejected flaw is logged; the product in frame equals the real
 one; text is a layer; the licence and disclosure are recorded;
 frames compared to the references by a viewer or person
-(judging-a-finish.md). Believability is `viewer-or-person`.
+(judging-a-finish.md). Believability is `viewer-or-check`.
 
 ## Output
 

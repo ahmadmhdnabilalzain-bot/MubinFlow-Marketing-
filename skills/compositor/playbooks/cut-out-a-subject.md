@@ -35,13 +35,13 @@ destination plate, the framework
    and on the real plate. Done when no halo shows on any of them.
 7. Measure with the matte-quality numbers at the first, middle, last
    and hardest frames. A moving shot also gets the flicker series.
-8. Mark what a person must confirm: hair, hands, fine straps, glass,
-   steam. Frames listed.
+8. Mark what the automated check still must confirm: hair, hands, fine straps,
+  glass, steam. Frames listed.
 
 ## Decision points
 
 - Hair, fur, motion blur, glass or smoke on a busy plate: a model's
-  matte is a draft. Mark `held for a person`. If no person can do it,
+  matte is a draft. Mark `held for machine check`. If no person can do it,
   change the plate or the shot.
 - A shiny or transparent product (a kettle, a glass bottle): the
   matte cannot hold the reflection of the old room; shoot or generate

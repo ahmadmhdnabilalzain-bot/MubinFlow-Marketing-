@@ -108,7 +108,7 @@ calibrated screen.
 3. Compare the readings of frames A and B at the same crop. Done when
    the numbers are within: luma 3 per cent, white balance 150 K,
    saturation 5 per cent. [judgment] Whether a flip between the two
-   shows a visible jump in motion is `viewer-or-person`.
+   shows a visible jump in motion is `viewer-or-check`.
 4. Match across sources (phone and camera) by their frames, not their
    settings.
 5. Sync the light direction: a shadow that changes side between shots

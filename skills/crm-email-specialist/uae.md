@@ -52,8 +52,10 @@ for this craft.
 - The rules for marketing SMS, calls and social-app messages sit in the
   compliance pack's electronic marketing file (consent, sender names,
   the Do Not Call register, the windows). Working rule here: promotional
-  SMS and WhatsApp between 09:00 and 18:00 Gulf time until a person
-  confirms otherwise [judgment]; screen every promotional list against
+  SMS and WhatsApp between 09:00 and 18:00 Gulf time. A wider window
+  is not confirmed unless the client's own written material or an
+  automated check confirms it; the shorter window is the safe
+  default [judgment]; screen every promotional list against
   the register. Gateways add their own sender registration steps [S66].
 - Details and the playbook: [SMS](playbooks/sms-marketing.md).
 

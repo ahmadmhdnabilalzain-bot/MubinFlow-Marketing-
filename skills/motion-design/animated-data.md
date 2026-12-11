@@ -66,7 +66,7 @@ Rules taken from it [judgment on numbers]:
 - **Line draw**: a line draws along the time axis, 30 to 45 frames,
   linear; a point marks the leading end; labels appear as the line
   passes. Time runs left to right in an English chart; the direction of
-  an Arabic chart is `viewer-or-person`.
+  an Arabic chart is `viewer-or-check`.
 - **Counter** (a numeral that changes in place by sliding or wiping is
   a series of holds:
   [holds-and-ambient-motion.md](holds-and-ambient-motion.md)): from the
@@ -85,7 +85,7 @@ Rules taken from it [judgment on numbers]:
   markers pop at 6 frames; a route draws at constant speed;
   labels never rotate. Use the client's approved base map; do not redraw
   borders or place names. The choice of boundaries and names is a risk,
-  `held for a person`.
+  `held for machine check`.
 - **Pie or donut**: avoid. If required, sweep clockwise from 12
   o'clock, 24 frames, linear per wedge, no 3D, at most 5 wedges, and label
   wedges directly.
@@ -100,7 +100,7 @@ From the last frame and the spec:
 4. Source line present from the frame the first value is final until at
    least its reading time ends.
 5. Text contrast and size as in video-editing `motion-numbers.md`.
-6. Motion smoothness is `viewer-or-person`.
+6. Motion smoothness is `viewer-or-check`.
 
 ## Worked mini-example
 

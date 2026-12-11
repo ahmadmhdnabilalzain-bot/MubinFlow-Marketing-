@@ -12,7 +12,7 @@ Grade every take in this order and stop at the first rule that decides.
 1. **Meaning**: does the take say or show the thing the paper edit
    needs, with no claim the client cannot support? If not, `R`.
 2. **Performance**: how a line sounds needs ears, so the agent
-   proposes from proxies; `viewer-or-person` confirms.
+   proposes from proxies; `viewer-or-check` confirms.
    Proxies from input 11: words per second and pause lengths per take
    (a slower rate near the median and fewer pauses over 1.2 s suggest
    control), and transcript confidence. [judgment] Prefer the lower,
@@ -28,7 +28,8 @@ Grade every take in this order and stop at the first rule that decides.
 
 ## Performance against technical flaws
 
-- When the viewer's report or a person confirms (`viewer-or-person`) that a
+- When the viewer's report or the automated check confirms (`viewer-or-check`)
+  that a
   clean take reads flat and another has real energy and a fixable flaw, the
   energetic take wins: viewers forgive noise and do not forgive reading.
   [judgment] The agent cannot hear which is which.
@@ -79,7 +80,7 @@ or cut-away.
 Take 1: clean (SNR 30 dB), 2.1 words/s, three pauses over 0.5 s. Take 2: SNR 24
 dB, a breath noise before "Tuesday", hum at 100 Hz, 2.8 words/s, one pause. Take
 3: stumble on "ship", clipping. Provisional grades: take 3 `R` (unfixable:
-clipping, stumble); takes 1 and 2 both `A`, flags `viewer-or-person` for
+clipping, stumble); takes 1 and 2 both `A`, flags `viewer-or-check` for
 performance, because nothing measured says which is better delivered; take 2's
 breath and hum are fixable (dialogue-cleanup.md). The viewer's report or a
 person judges both and the log records the choice and the reason.
@@ -91,4 +92,4 @@ person judges both and the log records the choice and the reason.
 - Deleting rejects: keep them in the project; a better take may be
   needed after a legal change to the words.
 - Choosing by transcript confidence: a high score means clear audio,
-  not good delivery; mark `viewer-or-person` on any key line.
+  not good delivery; mark `viewer-or-check` on any key line.

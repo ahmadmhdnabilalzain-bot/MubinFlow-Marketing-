@@ -16,8 +16,8 @@ the client's website and social pages, `client-brief`.
    (wordmark, symbol, lettermark, emblem) and script handling. Use
    the web reader (`node tools/web.mjs read <url>`) or a search; keep
    the link and the date. Done when the list has 10 to 15 rows.
-2. Find the three nearest look-alikes: marks a person could confuse
-   with the client's at 24 px or in one colour. Done when each has a
+2. Find the three nearest look-alikes: marks the machine stranger test could
+   confuse with the client's at 24 px or in one colour. Done when each has a
    one-line reason it is near.
 3. Name the gap: the colour, shape or idea nobody in the list owns.
    Done when the gap is one sentence a client can repeat.

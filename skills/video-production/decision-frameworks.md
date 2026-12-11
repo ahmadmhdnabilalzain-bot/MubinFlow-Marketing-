@@ -30,7 +30,7 @@ Ask, in this order. Stop at the first "no" and fix it.
    whether people stay). Test at plan stage: read only the frame one
    description and the first line; do they state what is offered?
    At the cut stage a person shows frame one to someone unfamiliar
-   (`viewer-or-person`).
+   (`viewer-or-check`).
 3. **Is there a gap?** The hook must open a question the video
    answers: a result without the method, a problem without the fix,
    a thing that looks wrong. Good: "Your filter coffee tastes flat.
@@ -212,9 +212,9 @@ Use on a plan to find where viewers will leave, and on a published
 video's retention curve ([structure.md](structure.md) has the curve
 table). Retention is earned by beat, not by effects. The agent judges
 a plan from its words, frames and timings; what only eyes on motion or
-ears can judge is marked `viewer-or-person`: confirmed by the viewer's
+ears can judge is marked `viewer-or-check`: confirmed by the viewer's
 report (a model that watches and listens to the finished file) when
-it is sure, otherwise by a person. The agent never says it watched or
+it is sure, otherwise by a measured check. The agent never says it watched or
 heard a cut.
 
 Ask for each 3 to 5 second block:
@@ -227,15 +227,15 @@ Ask for each 3 to 5 second block:
 3. **Does the picture change?** On the storyboard, a frame longer than
    3 to 4 seconds needs a move, a cut, text or a new angle; a talking
    head can hold longer if the words carry. [judgment] Whether it
-   feels static: `viewer-or-person`.
+   feels static: `viewer-or-check`.
 4. **Is the sound doing work?** On the plan: voice first, music under
    it, an effect on a visual change, listed per frame
    ([music-and-sound.md](music-and-sound.md)). Whether it sounds
-   clean and balanced: `viewer-or-person`, with loudness figures from
+   clean and balanced: `viewer-or-check`, with loudness figures from
    the `video-editing` pack.
 5. **Is the pace set by content, not by a formula?** On the plan,
    count cuts per frame length; a cut every second does not help a
-   calm product. Whether the pace feels right: `viewer-or-person`.
+   calm product. Whether the pace feels right: `viewer-or-check`.
 6. **Is the first screen of the next beat promised?** A phrase like
    "and the third one is" opens a loop; use sparingly, and always
    close it.
@@ -245,7 +245,7 @@ Ask for each 3 to 5 second block:
    saw has left. At plan stage, check that each frame has one action
    and the on-screen text restates the claim. At the cut stage, a
    person or the viewer's report checks it with the sound off
-   (`viewer-or-person`).
+   (`viewer-or-check`).
 
 A small number of other drivers worth checking: the cover and caption
 promise (reach), the topic (relevance), the length matched to the

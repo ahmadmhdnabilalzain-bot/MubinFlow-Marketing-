@@ -25,7 +25,7 @@ cases; use the fewest that remove the doubt.
    محمَّصة (roasted, f.); جَمال (beauty) against جِمال (camels).
 3. **Voice scripts**: the voice reads what is written. A mark can fix
    the reading of a name, but its effect on a given voice must be
-   tested by a person; the agent cannot hear it. [judgment]
+   tested by transcript read-back; the agent cannot hear it. [judgment]
 4. **Children's or learner text**: full marks, when the client asks.
 
 ## Where marks do not belong

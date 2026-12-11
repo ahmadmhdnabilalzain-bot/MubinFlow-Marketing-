@@ -42,8 +42,10 @@ Verified: 2026-12-11
   7 to 10.
 - `return`: any test failed or any stop hit. Write, per failed line,
   the point and the one change that cures it.
-- `hold`: a check needs a person (a screen-reader pass, an Arabic
-  read, a real phone). Name who and what.
+- `hold`: an automated check could not run (the accessibility walk,
+  the throttled phone run). Name which and why. Nothing waits for a
+  person; Arabic goes to the machine check and the panel. Only the
+  client's own approval or sign-in is a hold on the client.
 
 ## Failure modes
 

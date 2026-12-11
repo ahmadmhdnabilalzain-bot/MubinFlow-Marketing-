@@ -17,5 +17,5 @@ Run on a transcript and viewer's report of generated speech.
 - [ ] A transcript primed with key terms is not used to confirm a name.
 - [ ] Each viewer's-report answer on Arabic is cited by question and
       sureness.
-- [ ] The verdict has three lines: text, sound, what a person confirms.
+- [ ] The verdict has three lines: text, sound, what was avoided or left out.
 - [ ] Nowhere does it say the voice sounds right, natural or Gulf.

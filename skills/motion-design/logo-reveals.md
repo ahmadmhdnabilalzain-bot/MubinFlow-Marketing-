@@ -81,7 +81,7 @@ same pixel size:
    pixels (difference score 0).
 5. The mark is never smaller than its minimum at any frame of the hold.
 
-The look of the reveal in motion is `viewer-or-person`.
+The look of the reveal in motion is `viewer-or-check`.
 
 ## Bilingual lockups
 

@@ -42,7 +42,7 @@ shot generated at its best size?), the rough cut's speed changes.
    stay high (above 0.9 is a reasonable floor) [S17] [judgment]. Also
    scale the result back down to the source size: it should return to
    the source above 0.95 (round-trip check, enlargement framework). A
-   score cannot say the result looks right: a person looks.
+   score cannot say the result looks right: a blind model viewer looks.
 7. For added frames: say the speed: a ramp to 25 per cent from 30 fps
    needs 120 fps source; a short ramp may hold frames instead. A
    model's interpolation tears on fast or complex motion and smooths

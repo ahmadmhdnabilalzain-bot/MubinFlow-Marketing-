@@ -172,7 +172,7 @@ otherwise.
 Two versions, same length in frames; every phrase inside its slot and the
 floor gap; end holds at least 24 frames; every mouth shot synced to the
 working rule or hidden; every Arabic line looked at in a render; Arabic
-confirmed or `person to confirm`; stems equal the film's frames.
+confirmed or `automated check`; stems equal the film's frames.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

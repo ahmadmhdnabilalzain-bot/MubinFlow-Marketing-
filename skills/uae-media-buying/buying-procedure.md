@@ -31,7 +31,9 @@ step; a person releases the order, the payment and the signature.
    proof-of-play clause ([screens](dooh-proof-of-play.md)),
    make-good, takedown and early-removal terms, permit expiry
    warranty, cancellation terms, payment schedule. Done when
-   legal or a person confirms the draft.
+   the automated checks pass and each seller clause is in the seller's
+   own written reply; a clause not confirmed there stays in its
+   stricter form (the safe default).
 8. **Release.** A person signs and pays. The agent never does.
 9. **Go-live check.** On day one compare photos, logs and the version
    shown. Done when each face is confirmed live.

@@ -73,7 +73,7 @@ Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
   a bilingual account manager is not a review; writes "attested-usage
   check not done" if absent; log entry with grade, segment, limit; Arabic
   compared with Arabic on matching device and source.
-  Files: playbooks/arabic-native-review.md.
+  Files: playbooks/arabic-reader-review.md.
 
 ## Scenario 23: a research round for a checkout that loses people
 
@@ -114,5 +114,5 @@ Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
   copied to another client as a rule; the figure for the proposal is
   not allowed; proposes a matched attested-usage-checked test if traffic
   allows or a before-and-after with its limit; updates the log.
-  Files: playbooks/arabic-native-review.md;
+  Files: playbooks/arabic-reader-review.md;
   frameworks/arabic-rtl-evidence.md.

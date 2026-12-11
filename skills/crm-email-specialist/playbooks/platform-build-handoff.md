@@ -19,7 +19,7 @@ go-live checklists.
 - It has no connector to a CRM or email platform and no DM tool. It
   does not log in. "Build in draft inside the client's platform" in
   the pack's rules means: where the app gives a seat or a connector at
-  the client's switch level, otherwise a person does it from the spec.
+  the client's switch level, otherwise a measured check does it from the spec.
 - So the build sheet reaches the platform by a person's hands. Three
   routes, in order of preference:
   1. The client's own operator, working from the spec, with the agent

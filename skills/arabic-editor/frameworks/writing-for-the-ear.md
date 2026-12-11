@@ -11,7 +11,7 @@ generation pack's Arabic voice file, which this pack does not repeat.
 The writing, the marks on names, how numbers will be read, the
 register, the length of sentences. It cannot judge how a voice
 sounds, stresses or pronounces; that stays with a person, and the
-finding says "person to confirm". [judgment]
+finding says "automated check". [judgment]
 
 ## Rules for a script
 
@@ -69,4 +69,4 @@ or skip them); numeric date (level 3 risk). Fix: "تبدأ الأسعار من
 - A script whose breath groups run past the counted limit.
 - Passing a script because it is correct Arabic: the ear needs more
   than correctness.
-- Approving how it will sound. Say "person to confirm" instead.
+- Approving how it will sound. Say "automated check" instead.

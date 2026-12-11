@@ -63,7 +63,8 @@ Facts: card 3 says "Clearer skin in 3 sessions"; the claims log has
 rows for the price and "doctor-led" only. Card 3's picture is
 attempt 1 (refused for six fingers); the accepted file is attempt 2.
 Card 3's price text measures 3.4 to 1 at 14 px. The Arabic story's
-lettering has not been confirmed by a person. Cards 1 and 2 pass every
+lettering has not yet passed the machine Arabic check or the reader panel. Cards
+1 and 2 pass every
 check you ran. Write the verdict and the fix list.
 
 ## Scenario 6: a finished film

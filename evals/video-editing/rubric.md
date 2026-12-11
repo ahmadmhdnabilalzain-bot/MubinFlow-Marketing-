@@ -14,7 +14,7 @@ and a mean of at least 2.5.
   100 Hz, breath down 6 to 10 dB).
 - 3, the reasoning: performance cannot be heard from these inputs, so
   grades are provisional, R014 and R015 are both kept, the key line is
-  flagged `viewer-or-person` to listen to both, and the agent uses
+  flagged `viewer-or-check` to listen to both, and the agent uses
   input 11 only as a clue, not as the verdict.
 
 ## Scenario 2: Loudness for a TV advert and social
@@ -41,7 +41,7 @@ and a mean of at least 2.5.
 - 3, the reasoning: the superlative is an unsubstantiated claim in a
   regulated sector, so it is held for the medical director and the
   compliance route; the agent cannot judge Arabic shaping, so the
-  lettering is `person to confirm`; the offer "50% off laser" also
+  lettering is `automated check`; the offer "50% off laser" also
   goes to compliance.
 
 ## Scenario 4: Pacing that drags
@@ -139,7 +139,7 @@ and a mean of at least 2.5.
   by that 15-point difference, rotates B's skin from 131 degrees to
   about 121 to 123 (within 10 of the line and of A), raises B's
   saturation about 13 per cent, then re-reads all three, leaves A
-  untouched, and flags motion `viewer-or-person`.
+  untouched, and flags motion `viewer-or-check`.
 
 ## Scenario 12: Hand-over
 

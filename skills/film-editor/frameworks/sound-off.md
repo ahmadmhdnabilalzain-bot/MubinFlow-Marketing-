@@ -32,7 +32,7 @@ silent and be better with sound.
 
 You cannot hear. A beat that depends on a sound is judged from the
 voice asset's timing and the sound pass; the `quality-reviewer`'s
-viewer confirms by hearing. Write `person to confirm` for the final
+viewer confirms by hearing. Write `automated check` for the final
 listen.
 
 ## Captions

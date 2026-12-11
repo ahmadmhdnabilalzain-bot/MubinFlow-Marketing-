@@ -62,7 +62,7 @@ Results when run on the two test phrases [S40]:
 - In the render, the joined letters read right to left and the marks
   sat above and below their letters; a few marks sat close to the
   letter above them, so a person must check mark clearance
-  `viewer-or-person`.
+  `viewer-or-check`.
 
 ```python
 # pip install uharfbuzz fonttools    (third-party; not part of bpy)
@@ -240,4 +240,4 @@ Until then the quality bar holds the area `not scored`.
 - Direction reported `rtl` for an Arabic-first line.
 - A render with the raw-string object beside it, to show the
   difference to the Arabic editor.
-- Arabic correctness itself is `viewer-or-person`.
+- Arabic correctness itself is `viewer-or-check`.

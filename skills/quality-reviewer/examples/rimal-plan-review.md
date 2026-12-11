@@ -55,7 +55,7 @@ said by a model; the plan has one attempt reserved for a rewrite).
 ## Held in advance
 - A5: pronunciation of the Arabic brand name and the dialect, a
   person (the founder's Arabic editor) to confirm.
-- A6: the licence record, a person to confirm the invoice exists.
+- A6: the licence record, a automated check the invoice exists.
 
 ## Fix list
 1. A3: set `after` to A2. Owner `generation-specialist`.

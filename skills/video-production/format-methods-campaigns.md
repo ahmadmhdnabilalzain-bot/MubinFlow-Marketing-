@@ -72,7 +72,7 @@ the method with no named client.
   Person: animation and build (`video-editing`, motion files); (6)
   Agent: checks the text, numbers and spelling on every frame and the
   Arabic as text; (7) Person: confirms shaping and motion
-  (`viewer-or-person`).
+  (`viewer-or-check`).
 - **Delivered**: the animated explainer, stills of key frames,
   captions, source files.
 - **Usual failure**: too much on screen, motion for its own sake,

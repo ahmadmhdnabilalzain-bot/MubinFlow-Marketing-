@@ -54,5 +54,5 @@ verse or prayer), royalty, nation, names (`قهوتك` is not the brand
 name, so no sheet entry applies), humour (none), dates (weekdays
 only, no Hijri date).
 
-## For a person
+## Left out or avoided
 None, except F2's offer.

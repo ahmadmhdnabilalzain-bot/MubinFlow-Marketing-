@@ -260,4 +260,4 @@ not on frames, so a change of frame rate does not change speed
   is twice the count at density x (a quick linearity check).
 - Mesh height or position read at three frames: it must change when
   the motion is meant to change.
-- The look is `viewer-or-person`.
+- The look is `viewer-or-check`.

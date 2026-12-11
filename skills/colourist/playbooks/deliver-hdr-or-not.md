@@ -31,7 +31,7 @@ in [HDR and wide gamut](../frameworks/hdr-and-wide-gamut.md).
    file with tags removed. Done when both masters exist and each
    passes its own probe.
 6. Put a person in front of the HDR file on a real HDR screen and an
-   SDR screen. Done when `viewer-or-person` is filled in for both.
+   SDR screen. Done when `viewer-or-check` is filled in for both.
 7. Write the decision into the `grade-pass` `look` field in one line.
 
 ## Rule: deliver SDR only

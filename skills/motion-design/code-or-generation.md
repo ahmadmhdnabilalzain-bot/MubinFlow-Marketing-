@@ -21,7 +21,7 @@ whether to go there at all.
   weight and physics; light, shadow and material; depth of field;
   motion blur; pacing and easing; clean edges; colour and finish. A
   piece that lacks these is not finished, however clean its measures.
-- Until a viewer or a person has laid the piece beside its
+- Until a blind model viewer has laid the piece beside its
   references, it has no score for craft.
 - A client's own product, place, person or result is shown as it is:
   from the client's files and pictures, whatever the route
@@ -112,7 +112,7 @@ A generated clip is footage to be matched, not a finished layer.
 - Motion blur and grain match the shot beside it
   ([compositing-basics.md](compositing-basics.md)).
 - Judge it as media-generation's judging file says; the pack's
-  `viewer-or-person` marker applies to smoothness.
+  `viewer-or-check` marker applies to smoothness.
 
 ## Worked mini-example
 

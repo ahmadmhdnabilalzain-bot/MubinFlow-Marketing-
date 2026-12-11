@@ -19,10 +19,10 @@ something moved. Nothing a still or a score gives can show smoothness,
 weight, snap or taste. The viewer's report (input 14) can speak to
 motion, stutter, flicker and whether text can be read in motion; an
 item it is sure about is `viewer confirmed`, an item it is unsure of
-or lacks is `held for a person`. `viewer-or-person` is defined once, in
+or lacks is `held for machine check`. `viewer-or-check` is defined once, in
 `inputs.md`, with the statuses used below. Never write "feels smooth",
 "has weight" or "looks natural" as a finding from stills; write the
-measure, and mark the rest `viewer-or-person`. Where a measure and the
+measure, and mark the rest `viewer-or-check`. Where a measure and the
 viewer disagree, the measure wins and the report says so.
 
 ## The order of cost
@@ -126,9 +126,9 @@ F03  f84-90  hook.*  burst+d  step 0 at f86 (repeat)  spec 6f ease  fail
 ```
 
 Verdicts are those of video-editing `inputs.md`: `pass`, `fail`,
-`not checked: <input>`, `viewer confirmed`, `held for a person`,
-`person to confirm` (only Arabic lettering on screen and a paid
-broadcast spot's final listen) and `not applicable: <reason>`. An item
+`not checked: <input>`, `viewer confirmed`, `held for machine check`,
+`automated check` (only Arabic lettering on screen and a paid broadcast spot's
+script read-back) and `not applicable: <reason>`. An item
 without its input is never `pass`.
 
 For a drawn piece the applicable items and the replacements (palette

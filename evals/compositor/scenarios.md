@@ -12,7 +12,7 @@ from the left, no product. The production plan declares
 piece-needs-compositing for S2. You have five photographs of the 250 g
 bag on a white sweep, one taken from 8 degrees above the plate's camera
 angle. Write the S2 block of the `composite-pass`: method, numbers, the
-route, what is held for a person.
+route, what is held for machine check.
 
 ## Scenario 2: the generated product is wrong
 

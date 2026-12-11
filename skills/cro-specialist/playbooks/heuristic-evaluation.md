@@ -17,7 +17,7 @@ and label the list "one reviewer" [S101].
 2. Pick the heuristics: Nielsen's ten for the base [S101]; add the
    [accessibility rows](../frameworks/accessibility-for-conversion.md),
    [form evidence](../frameworks/form-design-evidence.md), and
-   [Arabic defects](arabic-native-review.md) when relevant.
+   [Arabic defects](arabic-reader-review.md) when relevant.
 3. Walk the task as the visitor, on a phone first. Do it twice: once
    to get the picture, once to log.
 4. Log each problem: place, heuristic broken, what happens, evidence

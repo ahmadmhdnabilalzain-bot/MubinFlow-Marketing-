@@ -8,7 +8,7 @@ by nature. What is judged is the result beside its references; how it
 is made decides its ceiling only through its craft: movement that obeys
 weight and physics; light, shadow and material; depth of field; motion
 blur; pacing and easing; clean edges; colour and finish. A piece that
-lacks these is not finished, on any route. Until a viewer or a person
+lacks these is not finished, on any route. Until a blind model viewer
 has laid it beside its references it has no score for craft.
 
 ## The table the agent fills and keeps with the piece

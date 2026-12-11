@@ -262,7 +262,7 @@ Built: 9 rows. Partly built: 9. Not built: 3. Rows: 21.
 ### A13. Arabic wording
 
 - Mastery: every client line reads as natural Gulf business Arabic,
-  with a native reader's attestation, not a literal translation.
+  with the reader panel's attestation, not a literal translation.
 - Proof task: send every Arabic line in the messages file to the
   gulf-reader's attested-usage check and read the verdict.
 - Measured by: the message-keys test for parity; the gulf-reader's
@@ -282,7 +282,7 @@ Built: 9 rows. Partly built: 9. Not built: 3. Rows: 21.
 - Mastery: the screens mirror as a native app would: direction,
   icons, charts, numerals, fonts and spacing, with no broken join.
 - Proof task: capture every client and operator screen in Arabic at
-  1440 and 390 px; a native reader marks faults.
+  1440 and 390 px; the reader panel marks faults.
 - Measured by: a screenshot set from site-judge or the browser tests;
   the reader's fault list.
 - Pass line: zero layout faults marked on all captured screens; every
@@ -341,7 +341,7 @@ Built: 9 rows. Partly built: 9. Not built: 3. Rows: 21.
   apps/web/src/app/globals.css,
   skills/quality-reviewer/frameworks/accessibility-rows.md
 - Gap: the muted text colours are tested for 4.5:1; no page is
-  scanned; no keyboard or screen-reader run.
+  scanned; no keyboard or accessibility-tree walk yet.
 
 ### A18. The look against the 4el galleries
 

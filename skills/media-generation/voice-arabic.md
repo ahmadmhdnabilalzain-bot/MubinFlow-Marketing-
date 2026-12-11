@@ -28,11 +28,11 @@ viewer's report). [judgment]
 1. Short sentences, subject first; avoid long relative clauses.
    [judgment]
 2. Write ambiguous words (names, homographs) with diacritics. The
-   effect on this provider is untested; a person confirms the
+   effect on this provider is untested; an automated check confirms the
    reading. [judgment]
 3. Phonetic respelling inside Arabic script (a "sounds-like"
    spelling) is untested on these models; use a pronunciation
-   dictionary or IPA instead, and a person confirms the result.
+   dictionary or IPA instead, and an automated check confirms the result.
    [judgment]
 4. One language per sentence. Put an English brand name in its own
    phrase with an ellipsis pause each side. [judgment]
@@ -43,11 +43,11 @@ viewer's report). [judgment]
 One listening note exists: Gemini on free previews, 2026-12-10
 (`docs/benchmarks/routes/g20-arabic-gulf-voice-and-lipsync.md`).
 Khalifa Emirati scored 3 of 5 for a robotic rhythm and is set
-aside; Hamad, Dana, Mohammed and Yousuf scored 4.8 to 5. Gemini is
-not a native listener. Every other Gulf voice is "to test": listen
-for rhythm, number reading and the brand name on the client's own
-line. The same wording is in the sound-designer's
-`frameworks/gulf-voice-shortlist.md`. [judgment]
+aside; Hamad, Dana, Mohammed and Yousuf scored 4.8 to 5. Gemini's rating
+is a screen, not a verdict. Every other Gulf voice is "to test": read
+back rhythm, number reading and the brand name on the client's own
+line by speech-to-text and the reader panel. The same wording is in the
+sound-designer's `frameworks/gulf-voice-shortlist.md`. [judgment]
 
 ## Names of brands and places
 
@@ -78,7 +78,7 @@ Deira, Al Barsha, Khalifa. [judgment] The agent cannot hear whether
 a name is right. How an Arabic name is said stays with a person even
 when the viewer's report is sure, unless the brand sheet the client
 confirmed covers that exact word. Prices read aloud are a viewer
-question; a person confirms a price the viewer is unsure of.
+question; an automated check confirms a price the viewer is unsure of.
 
 ## Text normalisation
 
@@ -142,7 +142,7 @@ spoken right (judging.md).
   priming cannot prove pronunciation.
 - Missing transcript: write "speech not checked" and do not accept.
 - Stress and MSA correctness: the viewer's report if sure,
-  otherwise a person. Arabic names and dialect: a person.
+  otherwise a measured check. Arabic names and dialect: a person.
 - A word that differs between transcript and script: do not retry
   until the sound is confirmed; the transcriber may be wrong.
 

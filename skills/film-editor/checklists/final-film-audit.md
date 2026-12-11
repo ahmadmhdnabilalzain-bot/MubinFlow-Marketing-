@@ -3,8 +3,8 @@
 Before a `video-deliverable` goes to review, and for a reviewer who
 audits one. Items A1 to A14 are for a generated film; they sit beside the
 final check of the [video-editing](../../video-editing/SKILL.md) pack. Each
-result is one of: pass, fail, not checked, viewer confirmed, held for a
-person, person to confirm, not applicable. A pass needs evidence.
+result is one of: pass, fail, not checked, viewer confirmed, held for
+machine check, automated check, not applicable. A pass needs evidence.
 
 1. A1 Opening. The first two seconds read as a cover, muted and with
    sound. Evidence: three stills and the muted draft.
@@ -38,6 +38,6 @@ person, person to confirm, not applicable. A pass needs evidence.
     three version lines.
 
 Results that need ears or a moving picture are `viewer confirmed` when a
-viewer's report is given and sure, otherwise `held for a person`. Arabic
-lettering and the final listen of a paid spot are always `person to
-confirm`.
+viewer's report is given and sure, otherwise `held for machine check`. Arabic
+lettering and the speech-to-text read-back of a paid spot are always `automated
+check`.

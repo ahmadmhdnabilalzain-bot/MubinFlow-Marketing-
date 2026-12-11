@@ -35,9 +35,9 @@ where the script is hardest [judgment]:
 - a believable look with no meaning, which a non-reader passes;
 - numbers in the wrong digit family, or reversed.
 
-Because a non-reader cannot see these, every Arabic frame is read by a
-person who reads Arabic, letter by letter, at full zoom [S1]. A model's
-own claim about text is a lead, never a result (see the playbook).
+Because a non-reader cannot see these, every Arabic frame is read by the
+machine Arabic check and the reader panel, letter by letter, at full zoom [S1].
+A model's own claim about text is a lead, never a result (see the playbook).
 
 ## Route A: leave room well
 
@@ -127,7 +127,7 @@ Mirroring a whole frame is not the same as mirroring a layout.
 ## Accept rows to reuse
 
 - Every Arabic word in the delivered file matches the sheet, letter for
-  letter, at full zoom, read by a person who reads Arabic.
+  letter, at full zoom, read by the machine Arabic check and the reader panel.
 - Direction: the block is right to left; Latin names and numbers sit
   inside it in order; nothing is reversed.
 - No lettering anywhere in the generated picture that was not asked for

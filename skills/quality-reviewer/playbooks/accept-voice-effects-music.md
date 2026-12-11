@@ -45,7 +45,7 @@ record for music.
 - Cloned or likeness voices need consent on file; none on file stops
   the asset.
 - Sound with no viewer that can hear: the items are
-  `viewer-or-person`; the measures still decide clipping and length.
+  `viewer-or-check`; the measures still decide clipping and length.
 
 ## Quality gate
 [Attempt checklist](../checklists/attempt-acceptance.md), sound items.
@@ -59,4 +59,4 @@ An attempt review; for a refusal, the code and the one change.
 - Judging tone from the transcript.
 
 ## Effort
-A voice track: 10 minutes plus a person's listen where flagged.
+A voice track: 10 minutes plus the read-back where flagged.

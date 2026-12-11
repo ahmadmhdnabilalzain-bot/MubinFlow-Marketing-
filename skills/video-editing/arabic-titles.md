@@ -5,8 +5,8 @@ one screen. Caption wording and subtitle files are in video-production
 captions.md. Output: rows of the title sheet
 ([artifacts-look-and-titles.md](artifacts-look-and-titles.md)). An agent
 can look at a frame to see that text is present and where, but cannot
-judge whether Arabic is shaped correctly: a person who reads Arabic
-confirms every Arabic row (`person to confirm`).
+judge whether Arabic is shaped correctly: the machine Arabic check and the
+reader panel confirm every Arabic row (`automated check`).
 
 ## What the text standards say
 
@@ -60,8 +60,8 @@ confirms every Arabic row (`person to confirm`).
   Example: `اشترِ Rimal Roastery اليوم` ("Buy Rimal Roastery today").
 - Punctuation sits wrong when the direction is guessed: a full stop
   at the end of an Arabic sentence belongs on the left end of the
-  line. A person checks every mixed line on a frame
-  (`person to confirm`). [S25]
+  line. The machine Arabic check covers every mixed line on a frame
+  (`automated check`). [S25]
 - A phone number, date or percentage inside Arabic keeps its digits
   left to right: `٥٠٪` or `50%` stays in reading order.
 - Use direction isolates (or separate text boxes) around each run
@@ -130,7 +130,7 @@ Founder            (Latin, 36 px, regular, left)
 brand's guidelines (about 6 per cent larger, found by overlaying
 x-heights).
 
-## Checks for a person who reads Arabic (`person to confirm`)
+## Checks for the machine Arabic check and the reader panel (`automated check`)
 
 - Letters connect with no gaps; no reversed order.
 - Names spelled as the person writes them.

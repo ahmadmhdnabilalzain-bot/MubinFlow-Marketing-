@@ -18,7 +18,7 @@ frame.
 - [ ] Edge strip: no halo, dark edge or colour fringe, on the real
       plate.
 - [ ] Hair, hands, steam and thin parts at 200 per cent are right, or
-      are held for a person.
+      are held for machine check.
 - [ ] Patches: no repeated texture, no lighter shadow where an object
       was, no smear.
 - [ ] Reflections: present where the surface is glossy, absent where

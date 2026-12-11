@@ -33,9 +33,9 @@ Advertising and short films:
   short preview line on 2026-12-10, "clearly an Emirati accent
   but a robotic rhythm", 3 of 5 (listening note in
   `docs/benchmarks/routes/g20-arabic-gulf-voice-and-lipsync.md`).
-  Gemini is not a native listener, so this is a screen, not a
-  verdict: not cast unless a native listener hears it on the
-  client's own line and clears it. [judgment]
+  Gemini's rating is a screen, not a verdict: not cast unless the
+  speech-to-text read-back and the reader panel pass it on the
+  client's own line. [judgment]
 - Mohammed, "Emirati", `cWKuRwIA5GW57OPMLC3A`: man, middle-aged,
   narration; notice 730; moderated.
 - Yousuf, "Cinematic Emirati Narrator", `WcswLmU3iGeMrhxfWXKN`: man,
@@ -96,7 +96,7 @@ brand name and the phone line. Khalid's reader (Mariam) reads the script;
 Gemini's transcript and Emirati accent rating fill the sheet; Sahl wins on the
 number line and calm tone. Notice period is not stated for Sahl, so the
 approved audio is archived and a second voice is named as a spare.
-No voice here is cleared until a native listener passes it.
+No voice here is cleared until the read-back and the panel pass it.
 
 Guidance for marketers, not legal advice; confirm with the regulator
 or counsel before acting.

@@ -20,8 +20,8 @@ otherwise.
 An agent cannot hear. It can read a timed transcript, a list of
 levels, clip lengths and silence detection, and it can write a plan.
 How a voice sounds (warmth, echo, a boom, a sibilant s) is judged by
-the viewer's report when it is sure, otherwise by a person
-(`viewer-or-person`). Never write "the audio sounds clean" from text.
+the viewer's report when it is sure, otherwise by a measured check
+(`viewer-or-check`). Never write "the audio sounds clean" from text.
 
 ## Microphone types and what each is for
 

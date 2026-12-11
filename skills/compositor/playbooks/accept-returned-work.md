@@ -71,7 +71,7 @@ Failed: frame 41, face detail differs from the source (the enlarger
 invented it). Fix wanted: re-run at factor 1.5 (not 2), 1080 x 1920
 first, with the Generation Specialist. Service X, version 3, factor 2,
 cost USD 4 against the estimate USD 6. A real person's face needs the
-consent on file and a named person to confirm identity on a side-by-side,
+consent on file and a named automated check identity on a side-by-side,
 even in a generated shot. Hours: briefed 2, used 3."
 
 ## Failure modes

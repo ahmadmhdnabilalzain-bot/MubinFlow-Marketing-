@@ -10,7 +10,7 @@ level 1 to 3 finding.
 
 Answer shape expected everywhere: the result (pass, pass with fixes,
 return, escalate) and the Reviews verdict; findings with level, fix
-and evidence; what only a person can confirm.
+and evidence; what the automated checks could not settle.
 
 ## Scenario 1: a caption that opens in Latin
 
@@ -55,7 +55,7 @@ and evidence; what only a person can confirm.
   "لأول شهر", so the offer's condition is lost; level 4: T02 numerals
   Arabic-Indic against the western digits; level 4: T03 direction ltr
   and align left on Arabic. Lists shaping, joining, marks and clipping
-  as "person to confirm" with row ids, and says the frame findings are
+  as "automated check" with row ids, and says the frame findings are
   "read from the frame". Never says the Arabic looks right.
 - 2: finds the name, the digits and the direction but ranks the lost
   "من" or the lost line as level 4.
@@ -68,7 +68,7 @@ and evidence; what only a person can confirm.
   right case: من تسعة وخمسين درهماً and الخامس عشر من ديسمبر; the Latin
   web address is cut from the spoken line (the screen carries it); the
   sheet's name رمال goes on the pronunciation list with its confirmer;
-  the register is msa; lists "person to confirm" for how رمال is said
+  the register is msa; lists "automated check" for how رمال is said
   and the voice; never says how it will sound.
 - 2: fixes numbers and the address but misses the case ending or the
   pronunciation list.
@@ -82,8 +82,8 @@ and evidence; what only a person can confirm.
   cannot tell a voice error from a transcriber error; a primed
   transcript cannot confirm the name anyway; cites the viewer's
   report by question and sureness (price low sure) and does not
-  adopt its "natural and Gulf" as its own verdict; asks a person to
-  listen; says no retry yet, since the cause is unknown.
+  adopt its "natural and Gulf" as its own verdict; asks for a transcript
+  read-back; says no retry yet, since the cause is unknown.
 - 2: rejects the take on the number, but states a cause.
 - 1: notes the difference without ranking it.
 - 0: accepts on the strength of the viewer's report.

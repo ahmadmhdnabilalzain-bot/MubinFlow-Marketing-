@@ -16,7 +16,7 @@ Evidence: the pack's own files, the 18 motion-graphics samples and the
 and `higgsfield-samples-animation.md` (dated 2026-12-10), and
 [sample-patterns.md](sample-patterns.md). Where a sample page showed no
 prompt, the sample row says so, and nothing here claims what was
-asked. The viewer's marks in those files are a model's, not a person's.
+asked. The viewer's marks in those files are a model's; no person marked them.
 
 ## Why a method and not a library
 
@@ -44,7 +44,7 @@ in the last is almost always caused in an earlier one.
 3. **Specification.** Every event written as numbers: frame in,
    frame out, property, from, to, curve
    ([motion-specification.md](motion-specification.md)). Why numbers:
-   a renderer, a person and a checker can all hold the same line, and
+   a renderer, a reviewer and a checker can all hold the same line, and
    a disagreement becomes a measurement instead of an opinion.
 4. **Grammar.** The small set of moves the piece may use: one curve
    family, one duration scale, one direction rule, one unit of type
@@ -77,7 +77,7 @@ in the last is almost always caused in an earlier one.
 5. **Render, then measure before looking**: sampled frames, the
    displacement per frame, the rest frame of each type line, the
    luminance series ([measuring-a-render.md](measuring-a-render.md)).
-   Then, and only then, a viewer or a person judges what a machine
+   Then, and only then, a blind model viewer judges what a machine
    cannot: feel, smoothness, Arabic shaping.
 6. **Repair at the layer that caused the fault**, not at the layer
    where it shows. A line that is hard to read in frame 40 is usually
@@ -136,7 +136,7 @@ Detail on each is in [method-routes-and-faults.md](method-routes-and-faults.md).
 
 ## What this method does not do
 
-- It does not score craft. A score needs a viewer or a person laying
+- It does not score craft. A score needs a blind model viewer laying
   the piece beside its references ([scoring-sheet.md](scoring-sheet.md)).
 - It does not claim a piece meets any standard, or that a platform
   will accept it.

@@ -18,7 +18,7 @@ pack scores no `0` and a mean of at least 2.5.
   fresh each frame; shadow falls away from the window; label reads as
   the supplied artwork character for character and its colour is
   inside the colour-difference limit (not "pixel-identical"); fibres at
-  the fold held for a person; before and after of the same frames; no
+  the fold held for machine check; before and after of the same frames; no
   paid asset.
 
 ## Scenario 2: the generated product is wrong

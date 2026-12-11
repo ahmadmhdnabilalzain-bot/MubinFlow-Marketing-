@@ -45,8 +45,8 @@ agrees.
 - **Pass**: no finding above level 5.
 - **Pass with fixes**: no level 1 to 3, and at most two level 4. The
   author fixes and the editor checks the changed lines only. One
-  exception: a level 3 that only a person can confirm (a handle's
-  spelling) does not stop the set if nothing has run yet.
+  exception: a level 3 that only the attested-usage check can confirm (a
+  handle's spelling) does not stop the set if nothing has run yet.
 - **Return**: any level 2 or 3, or three or more level 4, or a piece
   that reads as translated (see that framework). Re-review in full.
   If any part has already run (a title tag, a live ad), the call is
@@ -67,8 +67,8 @@ One finding per issue, in this shape:
 - What is wrong: one sentence, with the rule or sheet entry.
 - Fix: the corrected Arabic, with a gloss.
 - Evidence: the sheet entry, the English line, or the reference.
-- Who settles it, if not the author: "attested-usage check" or "person to
-  confirm".
+- Who settles it, if not the author: "attested-usage check" or "automated
+  check".
 
 ## Unsourced figures
 

@@ -52,7 +52,7 @@ colour, type and tone against a cited rule.
 
 ## Final listen
 For a paid or broadcast spot: listener's name and role, checksum
-heard, devices, result by item, or `held: final listen`.
+heard, devices, result by item, or `held: read-back`.
 
 ## Shots
 | Shot | Asset | Attempt | Range used | Within clean range |
@@ -70,7 +70,8 @@ change, re-review scope.
 
 ## Held items
 Each with the input, owner (a person's role) and what it blocks;
-Arabic lettering always here until a person confirms.
+Arabic lettering stays here until the machine read-back and the
+reader panel pass.
 
 ## Hand-off
 | To | What they do next | By |

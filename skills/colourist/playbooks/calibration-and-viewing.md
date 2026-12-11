@@ -9,7 +9,7 @@ depends on a screen reads "unproved on a screen".
 ## Trigger
 
 A look decision, a skin call or a delivery check that scopes cannot
-settle; or the pass says `viewer-or-person`.
+settle; or the pass says `viewer-or-check`.
 
 ## Targets to give the person
 

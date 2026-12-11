@@ -68,7 +68,7 @@ Options: five clips; one multi-shot call; template slideshow.
 Senior: plan the shots on paper; one multi-shot call from one start
 image is two steps (four calls at worst) against ten steps for five
 clips. Judge it as one clip; continuity is confirmed by the viewer if
-sure, otherwise a person (video-from-image.md).
+sure, otherwise a measured check (video-from-image.md).
 Junior: five clips, twenty calls at worst, and a jumpy sequence.
 
 ## 7. The voice-over that is too long
@@ -88,8 +88,8 @@ transcript, primed with the brand's terms, shows it spelt correctly.
 Options: trust the transcript; add IPA or a dictionary entry; reword.
 Senior: a primed transcript proves nothing about sound. Ask for the
 viewer's report on that name; if it says the name is wrong, or is
-unsure, a person confirms. Then the one change is a dictionary entry
-or IPA for that word (voice-arabic.md).
+unsure, the speech-to-text read-back decides. Then the one change is a
+dictionary entry or IPA for that word (voice-arabic.md).
 Junior: accepts because the transcript matches.
 
 ## 9. A clone without consent

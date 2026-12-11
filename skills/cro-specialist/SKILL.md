@@ -91,7 +91,7 @@ Playbooks:
   expert review with no traffic.
 - [Wireframes](playbooks/wireframe-and-component-rules.md): read to
   set structure and component rules.
-- [Arabic review](playbooks/arabic-native-review.md): read for the
+- [Arabic review](playbooks/arabic-reader-review.md): read for the
   attested-usage review and the Arabic results log.
 
 Frameworks:

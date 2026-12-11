@@ -15,7 +15,7 @@ any section repair or reference-guided call the plan holds
 Measured true peak, clipping, loudness, duration and silence at the
 ends are measures. Tempo, mood, melody, the feel of a loop and whether
 music suits the picture cannot be heard by the agent: the viewer's
-report if sure, otherwise a person (judging.md). Missing measures:
+report if sure, otherwise a measured check (judging.md). Missing measures:
 write "audio not measured" and do not accept.
 
 Level: loudness of a raw generated file is not a gate; it is set in
@@ -79,7 +79,7 @@ needs no exclusion list.
   saturation", "plate reverb" [S5].
 - Tempo and key: state "84 BPM" and "in D major"; the model holds
   them precisely enough to layer [S5]. Whether the result feels
-  right for the cut: viewer if sure, else a person.
+  right for the cut: viewer if sure, else a measured check.
 - Arrangement: narrate in order, using "just" for silences [S5].
 - Under speech: sparse arrangement, no lead melody, steady dynamics,
   a plain intro and a held final chord. Level and ducking are set in
@@ -108,7 +108,7 @@ Video loops are in video-from-image.md. For music:
 4. The edit loops it by repeating the file end to start; the join
    works only if cut on a bar line with no reverb tail. The analysis
    shows silence or a level jump at the ends; whether the beat holds
-   is for the viewer if sure, else a person. [judgment]
+   is for the viewer if sure, else a measured check. [judgment]
 5. A bed that plays once may close with a held chord; a loop does
    not.
 
@@ -138,7 +138,7 @@ piece, one step; worst case two calls.
   or vocals are named; `force_instrumental` carries the vocal rule).
 - Judge: duration 20.0 s, clipping and true peak (measures), silence
   at the ends. Tempo, mood and fit under the voice: the viewer if
-  sure, else a person.
+  sure, else a measured check.
 
 ## Failure modes
 

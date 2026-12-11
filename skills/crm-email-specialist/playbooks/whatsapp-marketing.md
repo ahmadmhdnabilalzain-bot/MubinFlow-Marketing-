@@ -67,8 +67,9 @@ status, `budget-allocation` (message spend and pacing).
 9. Apply the compliance pack's reading of the telemarketing rules to
    WhatsApp promotions: they cover messages on social apps, so screen
    against the Do Not Call register and schedule promotional sends
-   between 09:00 and 18:00 Gulf time as the agency's working rule until
-   a person confirms otherwise [judgment]; see its electronic marketing
+   between 09:00 and 18:00 Gulf time as the agency's working rule; a
+   wider window is not confirmed, so the shorter one is the safe
+   default [judgment]; see its electronic marketing
    file ([compliance](../../compliance/SKILL.md)).
 10. Pass the [pre-send checklist](../checklists/pre-send.md). A person
    releases every one-off broadcast, and any send above 500 recipients

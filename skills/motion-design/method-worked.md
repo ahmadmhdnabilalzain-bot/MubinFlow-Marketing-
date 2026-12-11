@@ -61,7 +61,8 @@ the service is and where to book, and an English reader gets the same.
 frames than the beat allows, the card is cut or becomes two files;
 the hold is never shortened.
 
-**Check.** A person who reads Arabic confirms every Arabic row and reads
+**Check.** The machine Arabic check and the reader panel confirm every Arabic
+row and reads
 the piece against the voice. A machine confirms presence, position,
 size floor and contrast, nothing more.
 
@@ -122,12 +123,12 @@ Layers, in order. A "no" sends you back to that layer, not forward.
 
 **Review**
 - [ ] Each finding names its input (frame, score, series).
-- [ ] What only a person can confirm is marked `person to confirm`.
+- [ ] What the automated checks cannot settle is marked `not checked`.
 - [ ] No smoothness or Arabic correctness asserted from stills.
 
 ## What to hand back
 
 A finished piece comes back with: the sheet (intent, beats, spec rows),
 the routes chosen with a reason each, the measures taken and their
-inputs, the fault list traced to layers, and the list of what a person
-still has to confirm. No claim that a standard is met.
+inputs, the fault list traced to layers, and the list of what is marked `not
+checked`. No claim that a standard is met.

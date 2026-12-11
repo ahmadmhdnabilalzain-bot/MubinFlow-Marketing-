@@ -29,7 +29,8 @@ see [uae-market media](../uae-market/SKILL.md).
   Outdoor, Hills Advertising [S6][S29][S24].
 - Airports: concession holders sell space. One reseller lists media in
   Zayed International Airport [S17]. Which holder runs each airport is
-  `[unverified]`: confirm in writing before quoting.
+  `[unverified]`: not confirmed until the seller's written reply or
+  the client's own material says so; leave it out of any quote.
 - Digital networks in Metro, retail and destinations: Hypermedia
   describes about 2,000 screens in the UAE [S9].
 - Radio: ARN sells nine stations in six languages [S18].

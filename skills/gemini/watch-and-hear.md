@@ -67,7 +67,7 @@ text, with a 1,048,576-token window (`platform-map.md`) [S9][S2].
 - Loudness in LUFS and true peak; measure.
 - Whether a face or voice is a real person or synthetic; the
   documentation names SynthID detection but the pages read give no
-  detector call; a person checks in Google's portal or the Gemini app
+  detector call; the check is in Google's portal or the Gemini app
   and process records stay the proof (`synthid.md`) [S1][S43].
 - Truth of claims in the film (a price, a regulation): the viewer reads
   what is on screen, it does not check it.

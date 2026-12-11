@@ -34,8 +34,8 @@ read.
    is wanted, and the reverse. Done when every line has a mark or "ok".
 5. **Third pass, country.** List markers and everyday words; test each
    against the countries in the buy ([dialect](
-   ../frameworks/dialect-markers-by-country.md), [words](
-   ../frameworks/words-that-shift-meaning.md)). Done when each marker
+   ../frameworks/dialect-markers-by-country.md),
+   [words](../frameworks/words-that-shift-meaning.md)). Done when each marker
    names its country.
 6. **Fourth pass, address and sensitivity.** Check address, titles,
    religion, royalty, nation, custom, season ([address](
@@ -62,8 +62,9 @@ read.
   correct masculine imperative on a button): no finding.
 - Two readers in the brief that disagree (Emirati and Levantine):
   prefer white dialect and name the trade-off.
-- A launch line, or any legal, religious or royal line: whatever the
-  verdict, add "a person releases this line".
+- Any legal, religious, royal, national or health line: whatever the
+  verdict, mark it `refused-risky` with its span; it is avoided or
+  left out, never passed.
 
 ## Quality gate
 
@@ -88,5 +89,5 @@ A read report in the shape of [the template](
 ## Effort
 
 A caption of thirty words: ten minutes. A page of 600 words: forty
-minutes. A voice script: the same time plus the list of lines a person
-must hear. [judgment]
+minutes. A voice script: the same time plus the list of lines it cannot
+judge by text. [judgment]

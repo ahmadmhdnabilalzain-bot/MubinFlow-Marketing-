@@ -78,10 +78,11 @@ All criteria below are in the W3C text of 5 October 2023, republished
 
 ## What the designer cannot settle alone
 
-- A screen-reader pass, keyboard path and real-device test need a
-  person with the tools (NVDA, VoiceOver, TalkBack) or the web-
-  developer pack's audit. Say "not tested with assistive technology"
-  when it is true.
+- The keyboard path, the accessibility-tree walk and the phone run
+  are automated checks (the accessibility walk and the throttled
+  phone run in `docs/standards/automated-review.md`), run on the
+  built page by the web-developer pack's audit. Say "not walked"
+  when it has not run; never say a screen reader was used.
 - Legal duty: UAE federal law on the rights of people of determination
   and emirate rules exist, but this pack found no UAE rule that fixes a
   WCAG level for private sites [unverified]. Do not state one. Ask
@@ -90,11 +91,11 @@ All criteria below are in the W3C text of 5 October 2023, republished
 ## Tools
 
 - Colour and contrast: the pack's own method (`colour.md`) and any
-  contrast checker a person runs; the agent computes the ratio from hex.
+  contrast checker; the agent computes the ratio from hex.
 - Figma: plugins and variables for contrast and modes [S101]; the agent
-  has no Figma; it writes the table the person checks.
+  has no Figma; it writes the table the automated check reads.
 - `site_look`: reports headings, links, forms and console errors of the
-  live page; it does not run a screen reader.
+  live page; it does not walk the tree; the accessibility walk does.
 
 ## Worked example (Tharwa Advisory enquiry form)
 

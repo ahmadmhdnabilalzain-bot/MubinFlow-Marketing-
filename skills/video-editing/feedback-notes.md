@@ -13,13 +13,13 @@ A feedback note set is a numbered list of notes for one version of a cut.
 Done when every note can be actioned by someone who has not seen the cut:
 it gives the timecode range, the evidence, the reason, the exact change
 and the priority; and every note that rests on hearing or moving picture
-says `viewer-or-person`.
+says `viewer-or-check`.
 
 Fields per note:
 - `n`: note number.
 - `range`: `HH:MM:SS:FF to HH:MM:SS:FF` at the cut's frame rate.
 - `observed`: what was seen, with the input it came from (one of the
-  fourteen in inputs.md, or `viewer-or-person`) and a value.
+  fourteen in inputs.md, or `viewer-or-check`) and a value.
 - `why`: what it does to the viewer (loses attention, misreads a claim,
   cannot read the text, trusts less).
 - `change`: the specific edit as numbers and names (cut which shot to what,
@@ -33,9 +33,9 @@ measure ("slow" needs the shot length); never say "fix the sound" without
 a value; end with the score sheet outcome
 (scoring-sheet.md). A note that rests on motion, sound or feel cites the
 viewer's report (input 14) with its range and sureness, or says
-`viewer-or-person`; where a measurement and the viewer disagree the
+`viewer-or-check`; where a measurement and the viewer disagree the
 measurement wins and the note says so. Arabic lettering notes always say
-`person to confirm`.
+`automated check`.
 
 ## Filled example (header)
 
@@ -69,7 +69,7 @@ artifacts-look-and-titles.md).
 3. `00:00:05:00 to 00:00:09:00` Sound. Observed (input 12): the gap
    between voice and ducked music is 8 dB while speech is present (target
    12 to 18). Why: the music crowds "Monday"; whether it masks on a phone
-   speaker is `viewer-or-person`. Change: duck the music a further 6 dB
+   speaker is `viewer-or-check`. Change: duck the music a further 6 dB
    with attack 80 ms and release 400 ms, then re-measure input 12. P1.
 4. `00:00:06:00 to 00:00:09:12` Picture. Observed (input 2): the speaker's
    eyes are soft at the key word "Tuesday"; focus sits on the cup. Why:
@@ -96,10 +96,10 @@ artifacts-look-and-titles.md).
    Arabic name card's box bottom is at y 1280; the vertical-ad margins leave y
    1248 as the limit on a 1080 x 1920 canvas. Why: the platform's buttons cover
    the name. Change: move the box up to y 920 (title sheet T01, bottom edge
-   1240). The Arabic lettering and shaping are `person to confirm`. P2.
+   1240). The Arabic lettering and shaping are `automated check`. P2.
 9. `00:00:10:00 to 00:00:10:08` Sound. Observed (input 5, clicks): a
    click at 00:00:10:02 at the audio edit. Why: a pop at the join is
-   likely to be heard on headphones (`viewer-or-person`). Change:
+   likely to be heard on headphones (`viewer-or-check`). Change:
    crossfade 4 ms across the edit at 00:00:10:02. P2.
 10. `00:00:20:00 to 00:00:23:00` Colour. Observed (input 7): the brand
     blue in the uniform reads 14 degrees from the reference hue after the
@@ -119,7 +119,7 @@ artifacts-look-and-titles.md).
 
 ## Quality gate
 
-- Every note has a range, an input or `viewer-or-person`, a reason for
+- Every note has a range, an input or `viewer-or-check`, a reason for
   the viewer, a change with numbers and a priority.
 - The notes are sorted by priority, then by timecode.
 - No note asks the editor to guess ("make it punchier" is not a note).

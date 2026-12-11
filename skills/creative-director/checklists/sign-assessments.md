@@ -53,7 +53,7 @@ the line and the change wanted; there is no separate decision document.
   medium one a corrected line with a gloss; a coverage list of pages
   seen and not seen; "sounds natural" and "reads correctly to a native"
   appear nowhere; the name's pronunciation and any religious phrase sit
-  with a person to confirm.
+  with a automated check.
 
 ## Should pass
 

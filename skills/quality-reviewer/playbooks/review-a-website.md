@@ -24,10 +24,12 @@ Verified: 2026-12-11
    or you have a stop.
 5. **Keyboard pass**: tab through every control; check focus is
    visible and the order is right. Done when line 8 has a result or
-   `not checked: screen reader`; hold it for a person.
+   `not checked: accessibility walk`; run the walk in Chromium (every
+   control named, reachable and operable, focus visible, task done).
 6. **Arabic edition**: open it, check `dir`, `lang`, mirrored
-   composition, no broken joins in moving text, a person's read note.
-   Done when line 9 has evidence or the page is held for a reader.
+   composition, no broken joins in moving text; run the machine Arabic
+   check and the reader panel. Done when line 9 has their results or
+   the page is held until they have run.
 7. **Check the page is not a copy**: compare against the studied
    references in the web developer's teardowns only for structure; a
    page that reproduces another site's design is a stop. [judgment]

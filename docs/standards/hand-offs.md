@@ -183,7 +183,7 @@ Rulings where packs differed:
   covered only at level 2.
 - Moving work to a freelancer spends money: it is covered at level 2
   by a standing release that names the freelancers, the rate, the
-  monthly hour limit and the end date; otherwise a person releases it.
+  monthly hour limit and the end date; otherwise a measured check releases it.
   The product does not use it (`inProduct: false`).
 - Building something inside a client's account in a paused or
   unpublished state (a paused campaign, a draft post, a staging page)

@@ -3,7 +3,7 @@
 Read with [worked-decisions.md](worked-decisions.md) when a situation
 is unclear. Each case: situation, the junior alternative, the senior
 call with numbers, why the junior is worse, the evidence. Fictional
-clients only. `viewer-or-person` marks a check that needs eyes on
+clients only. `viewer-or-check` marks a check that needs eyes on
 motion. Numbers are starting points. [judgment]
 
 ## 7. "More energy" for a serious brand
@@ -68,8 +68,8 @@ pixels are under 0.98 alpha at the cap logo.
 then shrink 0.5 px, feather 1 px, light wrap 8 per cent from the new
 background. Core clip raised to fill the cap holes. Re-measure: fringe
 under 8 levels, holes under 0.2 per cent. The hair at the left of the
-cap is flagged: a person re-keys frames 40 to 95 by hand
-(`held for a person`), and the agent says the screen was unevenly lit
+cap is flagged: the shot is re-lit or cut for frames 40 to 95
+(`held for machine check`), and the agent says the screen was unevenly lit
 for the next shoot ([keying-and-roto.md](keying-and-roto.md)).
 
 **Why the junior is worse.** A 3 px choke eats the cap and hair into a
@@ -77,7 +77,7 @@ helmet and leaves a stairstep; the spill stays in the shirt. The fix
 treats the matte for a problem that belongs to the colour.
 
 **Evidence.** Edge strip and core hole measures at the first, middle and
-last frames; hair frames marked for a person.
+last frames; hair frames marked for the blind model viewer.
 
 ## 10. Replacing the screen on a hand-held phone shot
 

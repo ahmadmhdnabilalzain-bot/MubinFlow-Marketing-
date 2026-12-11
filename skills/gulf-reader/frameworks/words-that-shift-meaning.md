@@ -12,7 +12,8 @@ attested-usage check settles any word before it is struck or kept.
 
 Dialect vocabulary changes with city, class, age and family. A long
 list would read as authority and be wrong somewhere. The skill is the
-method: spot a high-risk word, state who may misread it, ask a person.
+method: spot a high-risk word, state who may misread it, test it in the reader
+panel.
 
 ## High-risk word types
 

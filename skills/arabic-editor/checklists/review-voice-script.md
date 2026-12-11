@@ -22,5 +22,5 @@ Run before any Arabic speech is generated or recorded.
       confirmed it.
 - [ ] The register is msa unless a Gulf voice is approved by the attested-usage
       voice step.
-- [ ] The verdict lists each "person to confirm" and says nothing
+- [ ] The verdict lists each "automated check" and says nothing
       about how the voice will sound.

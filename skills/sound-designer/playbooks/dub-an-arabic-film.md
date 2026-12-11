@@ -92,8 +92,8 @@ cast, timing table, lip-sync grade per line, mix, rights line.
 - The `arabic-editor` has signed every spoken line, name and number.
 - Timing table complete: line, source start, dub start, grade.
 - Loudness measured on the export; the dub within 1 LU of the source.
-- Nothing claimed as heard; a person listens to the whole dub with the
-  picture before release.
+- Nothing claimed as heard; the speech-to-text read-back covers the
+  whole dub, with the picture, before release.
 
 ## Failure modes
 

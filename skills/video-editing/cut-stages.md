@@ -4,7 +4,7 @@ Read when planning how an edit progresses, choosing a trim, nesting a
 section, or deciding between montage, parallel editing and cross-cutting.
 Inputs: shot boundaries (3), transcript (1), cut difference scores (10),
 the paper edit (artifacts-picture.md). How a cut feels is
-`viewer-or-person` (inputs.md). Numbers are starting points. [judgment]
+`viewer-or-check` (inputs.md). Numbers are starting points. [judgment]
 Motion graphics and compositing are the
 [motion-design](../motion-design/SKILL.md) pack's.
 

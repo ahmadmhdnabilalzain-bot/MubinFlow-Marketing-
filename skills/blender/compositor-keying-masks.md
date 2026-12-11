@@ -97,5 +97,5 @@ reads as hair at 100% zoom on three sampled frames across the shot.
 - Difference between adjacent-frame mattes on a static subject
   should be near zero; spikes mark flicker.
 - Sample frames at the first, middle and last frame of every move.
-Edge quality at pixel level is `viewer-or-person`; the agent never
+Edge quality at pixel level is `viewer-or-check`; the agent never
 asserts a key is clean from numbers alone.

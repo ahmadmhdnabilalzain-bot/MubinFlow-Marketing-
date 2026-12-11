@@ -3,7 +3,7 @@
 matching two microphones, or making stems and a music-and-effects version.
 Clean-up comes first (dialogue-cleanup.md); levels and loudness are in
 mixing-and-loudness.md and loudness-standards.md. A the viewer's report or a
-person confirms by ear (`viewer-or-person`). Numbers are starting points.
+person confirms by ear (`viewer-or-check`). Numbers are starting points.
 [judgment]
 
 ## De-esser
@@ -15,7 +15,7 @@ person confirms by ear (`viewer-or-person`). Numbers are starting points.
   it acts only on sibilants (3 to 6 dB reduction), ratio 3:1 to 4:1,
   attack 1 to 3 ms, release 30 to 80 ms.
 - Done when the reduction on a normal "s" is under 6 dB and no word
-  sounds lisped; the lisp check is `viewer-or-person`.
+  sounds lisped; the lisp check is `viewer-or-check`.
 
 ## Side-chain ducking
 

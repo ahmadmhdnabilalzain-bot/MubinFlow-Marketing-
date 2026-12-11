@@ -7,9 +7,9 @@ the fixture clients in `docs/standards/fixture-clients.md`, with only
 the facts that file gives. Two entries (4 and 9) end in "not a video".
 
 Verified: 2026-12-06. The reasoning is judgement, [judgment], unless a
-source is tagged. `viewer-or-person` marks a check that only eyes on
+source is tagged. `viewer-or-check` marks a check that only eyes on
 motion or ears can make: the viewer's report (a model that watches and
-listens to a finished file) when it is sure, otherwise a person.
+listens to a finished file) when it is sure, otherwise a measured check.
 
 Frameworks used: [finding-the-idea.md](finding-the-idea.md),
 [decision-frameworks.md](decision-frameworks.md),
@@ -115,7 +115,7 @@ chest height, away from mirrors.
 Why: calm movement carries order and trust; handheld reads as event or
 UGC, wrong for a "clean and controlled" promise. Not a rule: a
 customer's own testimonial can be handheld. Whether the walk feels
-smooth: `viewer-or-person`.
+smooth: `viewer-or-check`.
 
 ## 6. Frame rate and shutter for a pour (Rimal Roastery)
 
@@ -138,7 +138,7 @@ fps a 1/100 exposure fits. The 24 fps film look is a choice, not a
 need. Slow motion is its own clip, conformed, and the project does not
 mix rates. Turn Auto FPS off so the phone does not drop to 24 [S27].
 The mains frequency is [unverified]; a test clip settles it, checked by
-`viewer-or-person`.
+`viewer-or-check`.
 
 ## 7. Generate or shoot, from one photograph (Rimal Roastery)
 
@@ -219,8 +219,8 @@ Why: two cuts add an edit and a review per language, and each needs its
 own word count (Arabic 110 to 150 words a minute, not the English
 figure). With little speech one cut costs less and the Arabic line is
 not a translation but written for the viewer ([captions.md](captions.md),
-[uae-market](../uae-market/SKILL.md)). A person who reads Arabic confirms
-the lettering on the finished frame (`person to confirm`).
+[uae-market](../uae-market/SKILL.md)). The machine Arabic check and the reader
+panel confirm the lettering on the finished frame (`automated check`).
 
 ## What the ten have in common
 

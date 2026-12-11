@@ -48,8 +48,8 @@ requested by a dialect word [judgment].
    for ambience only when the line must be exact (see
    [film prompt anatomy](film-prompt-anatomy.md)).
 7. **Dubbing.** A dub from English keeps the number words, the register
-   and the pauses of the Arabic script, not a literal transcript; a
-   person who speaks the dialect reads it before release.
+   and the pauses of the Arabic script, not a literal transcript; the
+   reader panel reads it before release.
 
 Accept rows: the words heard are the words on the sheet; names and
 numbers are pronounced as the client says them; the register is the one
@@ -144,7 +144,7 @@ method behind it, for any piece:
 - The register, voice, confirmation status and the month are written on
   the sheet.
 - The script has been through `arabic-editor` and the attested-usage
-  check; a person who speaks the dialect has heard the audio.
+  check; the speech-to-text read-back and the reader panel have passed it.
 - Any dated or religious line is rendered, never generated.
 - The accept rows above pass, plus the rows in
   [accept rows](accept-rows.md).

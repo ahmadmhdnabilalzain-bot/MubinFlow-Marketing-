@@ -68,7 +68,7 @@ A clip that loops cleanly ends where it began.
   motion (light drifting and returning, steam in a steady column, a slow
   sway). Both Seedance 2.0 and Kling 3.0 accept a last frame [S15][S19].
   Whether the motion returns exactly is for the viewer's report if sure,
-  otherwise a person; the analysis can show the first and last frame
+  otherwise a measured check; the analysis can show the first and last frame
   difference score near zero but not smoothness of the join. [judgment]
 - Or loop in the edit: play forward then reverse, or cross-fade the
   last second over the first. This costs no paid call and is
@@ -145,7 +145,7 @@ calls. Route: plate and composite (still-requests.md).
   position and clear space (frames); shot boundaries none;
   technical data 5.0 s, 9:16, 1080p, no audio track; no subtitle
   in any frame. Smoothness and flicker of the steam: confirmed by
-  the viewer's report if sure, otherwise a person (judging.md). The
+  the viewer's report if sure, otherwise a measured check (judging.md). The
   difference scores between consecutive frames at full frame rate
   show jumps, not whether the motion looks natural.
 

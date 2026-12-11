@@ -15,8 +15,8 @@ an answer script, and then you turn the notes into changes.
 
 1. Review brief, one page: shots in order, what each change is (finish,
    placement or alteration, see [product truth](
-   ../frameworks/product-truth-and-honest-edits.md)), what is held for a
-   person, what the client must decide.
+   ../frameworks/product-truth-and-honest-edits.md)), what is held for
+   machine check, what the client must decide.
 2. Before and after of the same frames, for each shot, plus the first,
    middle, last and worst frames; phone-size view available.
 3. The truth lines, ready to state (below).

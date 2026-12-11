@@ -40,7 +40,7 @@ Numbers are starting points. [judgment]
   publicly and use it in both scripts, keep the card at four lines, keep
   the Arabic size at the guidelines' ratio, never go below the minimum
   sizes, and end the hold before the cut. The Arabic lettering and the
-  spelling are `person to confirm`. Why: a shrunk name falls below
+  spelling are `automated check`. Why: a shrunk name falls below
   readable size, and extra lines break the four-line limit
   (motion-numbers.md, arabic-titles.md).
 - Junior: shrinks the text to 28 px to fit one line.

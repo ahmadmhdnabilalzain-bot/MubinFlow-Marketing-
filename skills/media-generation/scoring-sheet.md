@@ -58,7 +58,7 @@ not scored.
 - 2: visible jumps or objects appearing; or the viewer reports
   flicker or breaking physics.
 - 5: no jumps; the viewer is unsure about smoothness, so the piece
-  is held for a person.
+  is held for machine check.
 - 8: no jumps and the viewer is sure of smooth, natural motion.
 
 ## 6. Sound or voice (viewer or person)

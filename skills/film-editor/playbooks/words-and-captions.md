@@ -45,8 +45,8 @@ exists; the platform's safe zone from
    a number, a percent sign or a Latin name sits in an Arabic line and
    flips, set that run as one isolate (left-to-right isolate and its
    terminator, or a left-to-right mark) [S18], and look again.
-8. The Arabic is confirmed by a person who reads it before release: write
-   `person to confirm` and list each Arabic line in the
+8. The Arabic is confirmed by the machine Arabic check and the reader panel
+  before release: write `automated check` and list each Arabic line in the
    `video-deliverable`'s "Still to confirm".
 9. Send the timing to the `graphic-designer` (title sheet) or build
    it as a studio layer yourself; record which in the `rough-cut`.

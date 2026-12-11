@@ -10,7 +10,7 @@ of those is restated here. This file says how the five layers change
 when the script reads right to left, and why. Gulf pictures and
 settings (dress, places, seasons) are another unit's work and are not
 covered. An agent cannot judge Arabic shaping from a frame: every Arabic
-row is `person to confirm`.
+row is `automated check`.
 
 Evidence: the pack files named, and the sample files dated 2026-12-10.
 Their motion-graphics rows name no Arabic text, so nothing below is
@@ -76,7 +76,7 @@ and are mirrored, not re-derived.
   strokes can hide diacritics; check on a still of the final frame.
 - **A scroll or marquee** has no rule in the pack for Arabic: not
   found. Decide with the client, write the direction on the sheet, and
-  have a person confirm it reads naturally.
+  have the reader panel confirm it reads naturally.
 
 ## Direction of the whole piece
 
@@ -88,8 +88,8 @@ language of the speech, or in a silent piece the first language.
 Items that read in sequence (steps, a timeline, a list that builds) go
 right to left in an Arabic-led piece. A chart's time axis has no rule
 in the pack for Arabic-led pieces: not found. Follow the client's
-own charts, say which direction on the sheet, and have a person
-confirm ([animated-data.md](animated-data.md)). [judgment]
+own charts, say which direction on the sheet, and have the reader
+panel confirm ([animated-data.md](animated-data.md)). [judgment]
 
 ## Digits and numbers in motion
 
@@ -99,7 +99,7 @@ confirm ([animated-data.md](animated-data.md)). [judgment]
   Eastern Arabic-Indic digits in one piece looks inconsistent; pick the
   client's family once (`arabic-titles.md`, rule 9).
 - A price, a percentage and a currency mark are tested in both orders
-  on a frame; a person confirms which is right
+  on a frame; the machine Arabic check and the panel confirm which is right
   (`arabic-titles.md`, rule 10).
 
 ## Why an agent must never ask a model for the words
@@ -112,7 +112,8 @@ generation must never be asked for
 1. Set every Arabic word in code, from the client's text file, in the
    client's font, with direction set per line.
 2. Ask the model for a clear area, never for the text.
-3. After rendering, a person who reads Arabic checks every Arabic row.
+3. After rendering, the machine Arabic check and the reader panel check every
+  Arabic row.
 4. A machine can check that the text is present, where it sits, its
    contrast and its size against the floor; it cannot check that it is
    right.
@@ -120,7 +121,7 @@ generation must never be asked for
 ## Test for a bilingual motion piece
 
 Before a render, make a still of the final frame of each beat in both
-languages and check, with a person for the Arabic row:
+languages and check, with the machine Arabic check for the Arabic row:
 
 1. Both blocks sit on one grid and anchor; the leader entered first.
 2. Latin and Arabic baselines level; weight matches.

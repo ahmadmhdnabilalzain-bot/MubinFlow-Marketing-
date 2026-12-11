@@ -6,7 +6,7 @@ Verified: 2026-12-10
 
 A shot needs hand work the bench refuses or cannot finish: a roto matte
 on hair, hands, glass or motion blur; a moving removal; a relight. The
-shot is marked `held for a person`. This playbook writes the brief that
+shot is marked `held for machine check`. This playbook writes the brief that
 person (a desk compositor, in house or freelance, found by the Creative
 Director) works from. You cannot do the desk work and say so in the pass.
 
@@ -123,7 +123,7 @@ fibres at the fold and a barista's hand crossing the bag in frames 48 to
 72 are held. Brief: roto of the hand, frames 48 to 72, 1080 x 1920, 30
 fps, straight alpha, 16-bit PNG, Rec. 709 named; hair band not present;
 accept: halo under 6 levels on black and plate, area change under 2 per
-cent; 2 hours. The pass row says `held for a person`, hours 2, and the
+cent; 2 hours. The pass row says `held for machine check`, hours 2, and the
 bench holds the rest.
 
 ## Failure modes

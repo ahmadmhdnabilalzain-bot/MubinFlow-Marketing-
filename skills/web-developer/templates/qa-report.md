@@ -60,7 +60,7 @@ will be found. The automated UX check report is the last section.
 
 ## Accessibility
 - Automated tool and result.
-- Keyboard, 200% zoom, screen reader (name the reader): each a result.
+- Keyboard, 200% zoom, accessibility walk: each a result.
 - The six common failure categories: found and fixed.
 
 ## Language and direction

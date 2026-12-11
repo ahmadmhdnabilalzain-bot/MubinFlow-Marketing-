@@ -24,8 +24,9 @@ Each item passes or fails on evidence in the report.
     4; none lacks a reason.
 13. Every level 1 finding went to the Creative Director the same day.
 14. The verdict follows the rules; `unsure` names who confirms.
-15. A launch, legal, religious or royal line carries "a person
-    releases this line".
+15. A legal, religious, royal, national or health line is
+    `refused-risky` with its span; the system avoids it or leaves
+    it out and tells the client.
 16. The report states what a model's read cannot know.
 17. Nothing in the report claims compliance, certification or
     regulator acceptance.

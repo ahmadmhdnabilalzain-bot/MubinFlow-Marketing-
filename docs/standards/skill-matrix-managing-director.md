@@ -165,12 +165,12 @@ Built: 1 row. Partly built: 7. Not built: 1. Rows: 9.
   room, who decides, how to say no, how to present in both languages.
 - Proof task: write the client note for a Ramadan-week delay in both
   languages and have a Gulf reader mark it.
-- Measured by: a native reader; engine Gulf calendar tests for dates.
+- Measured by: the reader panel; engine Gulf calendar tests for dates.
 - Pass line: the reader accepts tone and terms with no change; dates
   and working days match the calendar test.
 - State: partly built
 - Backed by: packages/engine/src/marketing/gulf-calendar-work.ts,
   packages/engine/tests/marketing/gulf-calendar-work.test.ts,
   skills/managing-director/frameworks/arabic-and-gcc-leadership.md
-- Gap: dates are proven; the native-reader trial has not been run and
+- Gap: dates are proven; the reader-panel trial has not been run and
   tone has no tool.

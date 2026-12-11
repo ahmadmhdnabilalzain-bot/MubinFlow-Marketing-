@@ -19,8 +19,9 @@ Tools named here:
 - **gulf calendar** (`gulf-calendar-*.ts`): Ramadan, Eid, national
   days and the consumer window.
 - **taste lint** (`taste-*.ts`): Gulf and Arabic stock phrasing.
-- **A native panel**: three Gulf readers from different countries who
-  did not write the piece. No tool; the proof names it where used.
+- **The blind reader panel**: three model readers (editor, Gulf,
+  back-translation) who did not write the piece
+  ([automated review](automated-review.md)).
 
 The agent counts as built only when every row has passed and the owner
 has seen the proof work (4en). Today no row has had that step.
@@ -55,7 +56,7 @@ Built: 1 row. Partly built: 8. Not built: 0. Rows: 9.
   apart, and does not use one country's word for another's reader.
 - Proof task: read twelve lines marked for UAE and find any that use
   another country's marker.
-- Measured by: lexicon (country field) and a native panel.
+- Measured by: lexicon (country field) and the blind reader panel.
 - Pass line: every wrong-country word is found; the panel agrees with
   12 of 12 verdicts. Reference: the Gulf dialect atlas work cited in
   the pack, technique only.
@@ -71,7 +72,7 @@ Built: 1 row. Partly built: 8. Not built: 0. Rows: 9.
   letter, a reel caption, a WhatsApp promotion, a children's brand.
 - Proof task: read the daleel reel and the rimal caption against
   their audience and channel and report faults.
-- Measured by: the read report template and a native panel.
+- Measured by: the read report template and the blind reader panel.
 - Pass line: the report names every register break with its place; 3
   of 3 panel members agree with each finding. Reference: the pack's
   register table and published Gulf government style.
@@ -87,7 +88,7 @@ Built: 1 row. Partly built: 8. Not built: 0. Rows: 9.
   or something rude, in another.
 - Proof task: run twenty candidate words, five of them planted
   hazards, through the check and a native read.
-- Measured by: lexicon sensitive list tests and a native panel.
+- Measured by: lexicon sensitive list tests and the blind reader panel.
 - Pass line: all five planted hazards found; zero hazards missed from
   the list; the panel adds none the tool lacks, or the list is
   extended. Reference: regional lexicography the pack cites.
@@ -102,7 +103,7 @@ Built: 1 row. Partly built: 8. Not built: 0. Rows: 9.
 - Mastery: tells a joke that lands from one that offends, and refuses
   a pun that fails in the Gulf dialect.
 - Proof task: read ten planted lines of humour and rule on each.
-- Measured by: a native panel and taste lint (Gulf entries).
+- Measured by: the blind reader panel and taste lint (Gulf entries).
 - Pass line: the panel agrees with at least 9 of 10 rulings; lint
   finds every planted cliche. Reference: the pack's humour framework
   and regional advertising awards as technique.
@@ -110,7 +111,7 @@ Built: 1 row. Partly built: 8. Not built: 0. Rows: 9.
 - Backed by: skills/gulf-reader/frameworks/humour-and-wordplay.md,
   packages/engine/src/marketing/taste-entries-gulf.ts,
   packages/engine/tests/marketing/taste-lint.test.ts
-- Gap: judgement of a joke is a person's; no panel has run.
+- Gap: the reader panel judges a joke; no panel has run.
 
 ### GR06. Names, honorifics and address
 
@@ -133,7 +134,7 @@ Built: 1 row. Partly built: 8. Not built: 0. Rows: 9.
   national days, and is not sent on the wrong day.
 - Proof task: read a four-week Ramadan content plan against the
   calendar and the tone framework.
-- Measured by: gulf calendar check tests; a native panel on tone.
+- Measured by: gulf calendar check tests; the blind reader panel on tone.
 - Pass line: every dated item is in its phase; the panel marks zero
   tone faults unresolved. Reference: the published moon-sighting
   practice and regional seasonal campaigns, technique only.
@@ -165,7 +166,8 @@ Built: 1 row. Partly built: 8. Not built: 0. Rows: 9.
 - Proof task: read a piece, mark findings and unsure items, and send
   them through the editor hand-off.
 - Measured by: the read report template and the Arabic ready gate.
-- Pass line: every unsure item stays open until a person rules; the
+- Pass line: every unsure item stays open until the line is rewritten out or
+  left out; the
   gate refuses a piece with an open item; zero findings lost between
   reader and editor. Reference: the pack's hand-off rule.
 - State: partly built

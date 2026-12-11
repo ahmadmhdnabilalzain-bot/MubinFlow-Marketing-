@@ -64,7 +64,8 @@ code received on (date); authorised until (date); paid use in the
 contract (yes or no); campaign it runs in; who revoked or let it lapse
 and when. Done when every live ad has a row with an end date later
 than its flight, and a diary item two working days before each end
-date (a person confirms the extension).
+date. An extension not in writing is not confirmed: the post comes
+down at the end date (the safe default).
 
 ### Before the post runs as an ad
 

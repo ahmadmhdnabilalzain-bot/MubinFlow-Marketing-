@@ -205,12 +205,13 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
 
 ### CD11. Brand guidelines
 
-- Mastery: a guide a stranger can use: voice, image, type, colour and
+- Mastery: a guide a blind model can use: voice, image, type, colour and
   misuse, with the reason for each rule.
-- Proof task: write the rimal guidelines and give them to a stranger
-  with three tasks.
-- Measured by: the stranger's result; the brand-kit guide page.
-- Pass line: the stranger completes 3 of 3 tasks correctly on the
+- Proof task: write the rimal guidelines and give them to a blind
+  model with three tasks.
+- Measured by: the blind guide task's result; the brand-kit guide
+  page.
+- Pass line: the blind guide task completes 3 of 3 tasks correctly on the
   first attempt using the guide alone. Reference: the public brand
   guidelines of a national identity, read for structure only.
 - State: partly built
@@ -218,7 +219,8 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
   skills/creative-director/examples/rimal-brand-guidelines.md,
   skills/creative-director/templates/brand-guidelines.md,
   packages/brand-kit/src/guide.ts
-- Gap: no stranger trial.
+- Gap: the blind guide task is built on recorded answers; the live
+  model run waits for the key (4eg).
 
 ### CD12. Testing and learning
 

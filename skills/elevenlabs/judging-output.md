@@ -3,8 +3,9 @@
 Verified: 2026-12-10
 
 The agent cannot hear. It checks what a file and a transcript can show,
-and marks the rest for a person who listens, as the video packs do
-(`viewer-or-person`). Nothing is approved on the agent's word alone.
+and marks the rest for the speech-to-text read-back, as the video
+packs do
+(`viewer-or-check`). Nothing is approved on the agent's word alone.
 
 ## Layer 1: what the agent measures
 
@@ -28,21 +29,26 @@ Measure on the file, record the number, then compare to the brief
    1 LU.
 8. Rights file present: plan tier, consent for any cloned voice.
 
-## Layer 2: what a person listens for
+## Layer 2: what the read-back checks
 
-Ask a person to listen on a phone speaker and on headphones, once at
-natural volume with the picture:
+Read the file back by speech-to-text on a phone-speaker fold-down
+and on the full mix, once at natural level with the picture; the
+word error rates must be within 2 points. Then check:
 
-1. Does it sound like a person who means it, or like a reader?
-2. Stress: are the key words (offer, price, name) the ones stressed?
-3. Pace: could a tired viewer follow it at normal speed?
-4. Breaths and mouth noise: natural, or sticky and loud?
-5. Accent and register: right for the audience and the brand? For Arabic the
-   attested-usage voice step decides (see
+1. Stress: the key words (offer, price, name) carry the loudest
+   and longest words in the timed transcript.
+2. Pace: words per minute within the brief's band; no pause over the
+   brief's limit.
+3. Breaths and mouth noise: breath and click counts and levels from
+   the file, under the limits in Layer 1.
+4. Accent and register: the transcript matches the script; for
+   Arabic the reader panel judges dialect and register (see
    [arabic-and-gulf.md](arabic-and-gulf.md)).
-6. Emotion: does a tag or a setting make it sound sarcastic, tired or
-   too happy for the message?
-7. Anything the voice does that a human would not.
+5. Emotion: the tag or setting used, and a blind model reader given
+   only the transcript, asked what tone the words carry; it must
+   match the brief.
+6. Anything in the file that a clean human take would not hold: the
+   cheap tells below.
 
 ## Cheap tells of synthetic audio
 

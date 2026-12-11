@@ -17,7 +17,7 @@ stay in [industry-playbooks](../industry-playbooks/SKILL.md) and
 `video-editing` pack's.
 
 Verified: 2026-12-06. Methods are working practice, [judgment].
-`viewer-or-person` marks what only eyes on motion or ears can judge.
+`viewer-or-check` marks what only eyes on motion or ears can judge.
 
 ## Brand film
 
@@ -107,7 +107,7 @@ Verified: 2026-12-06. Methods are working practice, [judgment].
   (phone or screen, [software-demos.md](software-demos.md)); (6) Agent:
   transcript, chapter markers, a one-page summary; (7) Person: a
   learner tries the steps and reports where they stuck
-  (`viewer-or-person`); (8) Agent: fixes.
+  (`viewer-or-check`); (8) Agent: fixes.
 - **Delivered**: lesson video, chapter list, transcript, captions.
 - **Usual failure**: skipped steps and unstated prerequisites; fix:
   the trial by a real learner. Safety: a step that can hurt (electrical

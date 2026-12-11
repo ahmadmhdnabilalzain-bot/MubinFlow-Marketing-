@@ -1,4 +1,4 @@
-# Playbook: Arabic review by attested usage and the results log
+# Playbook: Arabic review by automated readers and the results log
 
 Trigger: any Arabic page, flow, ad landing or test variant; or a
 claim that Arabic converts better or worse. Output: a review note and
@@ -15,8 +15,8 @@ is an attested-usage review plus the client's own results, kept in one log.
 
 - Treats the Arabic page as its own page: own wireframe, own copy,
   own test, own review.
-- Never calls Arabic copy "reviewed" after a machine check or a
-  bilingual colleague's glance.
+- Never calls Arabic copy "reviewed" until the machine Arabic check
+  and the reader panel have both passed.
 - Never quotes a figure for what Arabic does to conversion; quotes
   the client's own log with its limits.
 - Refuses to ship Arabic that has not passed the gulf-reader's
@@ -39,10 +39,11 @@ is an attested-usage review plus the client's own results, kept in one log.
    written, not translated.
 4. The gulf-reader's attested-usage check
    (`../../gulf-reader/frameworks/attested-usage.md`) runs on the live
-   page text: two blind reads, a back-translation to English, and
+   page text: two blind reads, a back-translation to English, the reader panel,
+   and
    two dated public sources for every dialect word, idiom and call to
    action. If the client puts the page before its own audience, log
-   that as research; it does not replace the check.
+   that as research; it does not replace the checks.
 5. Ask about cost, trust and tone in the audience's words; note
    dialect cues (Gulf, Levantine, Egyptian) without ranking dialects.
 6. Record: each finding with severity, owner, fix and status. Send
@@ -50,7 +51,9 @@ is an attested-usage review plus the client's own results, kept in one log.
 7. After the fix, run the attested-usage check again on the changed
    lines only.
 
-No native reader is used. A phrase found in no dated Gulf source is
+No native reader or person is used: the machine Arabic check and the
+blind reader panel read every page (`docs/standards/automated-review.md`).
+Say "checked by automated readers". A phrase found in no dated Gulf source is
 replaced; where the two reads differ and attestation does not settle
 it, the plainer Modern Standard line wins. If the check has not run,
 write "attested-usage check not done" in the audit; do not infer it
@@ -123,8 +126,8 @@ digits, form order). At small traffic use the
 Daleel Home Care asks for an Arabic quote page. Defects: price shown
 "AED 290" with the currency on the wrong side, form rejects Arabic
 names. The arabic-editor changes the address from masculine to a form
-that suits both and fixes two agreement errors. Five Abu Dhabi readers
-read it on phones; three find the button "Send request" formal and
+that suits both and fixes two agreement errors. The reader panel
+reads it; two readers find the button "Send request" formal and
 prefer a plainer verb: a lead, so the editor adjusts it and a test is
 planned only if traffic allows. The log notes: Arabic 3.1 per cent
 against English 4.4, Arabic 80 per cent mobile Instagram, grade C;

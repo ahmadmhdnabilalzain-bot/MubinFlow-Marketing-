@@ -34,8 +34,8 @@ Each area is fed by named pack lines, its feeders, each 0 to 10:
 - A pack line scored 1 to 10 gives that score. Anchors sit at 2, 5 and
   8; between them take the lower unless the evidence reaches the higher.
 - A pack checklist gives 10 times items passed over items that apply.
-  `pass` and `viewer confirmed` are evidence. `held for a person`,
-  `person to confirm` and `not checked` are neither passed nor failed:
+  `pass` and `viewer confirmed` are evidence. `held for machine check`,
+  `automated check` and `not checked` are neither passed nor failed:
   the feeder is not scored until answered (video-editing `inputs.md`).
   An item that does not apply to the kind of piece (`fc`, "Which items
   apply") is `not applicable: <reason>`: left out, not a failure.
@@ -127,11 +127,11 @@ that cannot be run holds the piece.
    light; texture; movement; people; pace; sound; lettering); after the
    render, a side-by-side of frames of the piece
    and of each reference at the same moments (first frame, product
-   moment, end card). A viewer or a person who did not make the piece
-   answers one question per axis (product reality, light and texture,
+   moment, end card). A viewer (a model reader) that did not make the
+   piece answers one question per axis (product reality, light and texture,
    movement, sound, finish): "at the level of the references", "below"
    or "not judged". Any "below" refuses the piece; any "not judged"
-   holds it. With no viewer and no person there is no score for craft,
+   holds it. With no viewer there is no score for craft,
    whatever the measures say.
 2. **A material claim is unsupported or misleading.** Found by: a
    claims-log row for every claim, figure, price and date, with
@@ -168,13 +168,15 @@ result beside its references, whatever the route. A piece is cheap or
 finished by its craft: movement that obeys weight and physics; light,
 shadow and material; depth of field; motion blur; pacing and easing;
 clean edges; colour and finish. A piece that lacks these is not
-finished, and until a viewer or a person has laid it beside its
+finished, and until a viewer has laid it beside its
 references it has no score for craft. A client's own product, place or
 person is shown as it is (compliance; `product-fidelity.md`).
 
-Always with a person (`person to confirm`, `inputs.md`): Arabic
-lettering on screen (`fc` item 21), the final listen of a paid broadcast
-spot. Until then the area is `not scored`.
+Arabic lettering on screen (`fc` item 21) is confirmed by the machine
+Arabic check and the reader panel, not a person
+([automated review](automated-review.md)). A paid broadcast spot is
+confirmed by the speech-to-text read-back and loudness measure. Both
+are `automated check`. Until they have run the area is `not scored`.
 
 ## 4. Who scores, and when
 
@@ -184,7 +186,7 @@ spot. Until then the area is `not scored`.
   `org/artifacts.json`, the creative director for a video brief, design
   deliverable or copy deliverable, with the viewer's report and the
   measurements (the fourteen inputs in video-editing `inputs.md`).
-  Critical failure 1 is judged by the viewer or a person who did not
+  Critical failure 1 is judged by a viewer that did not
   make the piece, never by the maker or the lead's eye alone.
 - **No one scores their own work.** If the creative director made any
   of it, the managing director scores. The Arabic language editor
@@ -197,7 +199,8 @@ spot. Until then the area is `not scored`.
   "The final review" (blueprint 24.2), each with its basis; any answer
   that is not a clear yes returns the cut. An agent never says it
   watched or listened: it cites the viewer's report by question and
-  sureness, else `held for a person`. Question 10 is for a person.
+  sureness, else `held for machine check`. Question 10 is answered by the viewer
+  and the measures.
 - **The record.** The review decision's scorecard: version, date, area
   scores, feeders not scored, critical failures checked, check report.
 
@@ -244,7 +247,7 @@ sites; the social accounts of all six, behind sign-in (`s3-benchmark.md`,
 
 The blueprint's tests (26) show the bar can be met. Each begins with its
 reference sheet (critical failure 1), made before planning, and ends
-with the side-by-side judged by a viewer or a person who did not make
+with the side-by-side judged by a viewer that did not make
 it; a test with no reference sheet is not a test. Pass: 90 or more, no
 critical failure, no area not scored. Clients (`fixture-clients.md`):
 food (A, D), service (E, F), regulated (B tax, C healthcare).
@@ -270,7 +273,7 @@ food (A, D), service (E, F), regulated (B tax, C healthcare).
 - **E. Two languages: Daleel Home Care.** Sheet: leading UAE home-
   service brands. One offer in English and Arabic from the client's
   Arabic brand sheet. Deliver: both versions, captions, the Arabic
-  editor's review, the viewer's report, a person's check of lettering.
+  editor's review, the viewer's report, the machine Arabic check of lettering.
 - **F. Whole package: Daleel Home Care.** Same sheet. The annual offer:
   every item of section 7; source project reopens.
 

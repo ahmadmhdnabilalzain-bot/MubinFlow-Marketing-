@@ -6,7 +6,7 @@ the pointers below); music editing is in music-editing.md; licences for
 effects are a home in video-production `music-and-sound.md`. Inputs:
 transcript (1), loudness and stem levels (4, 12), clipping (5). Whether a
 sound cheapens a piece, whether a sub drop translates, and whether silence
-feels intentional are `viewer-or-person`. Numbers are starting points.
+feels intentional are `viewer-or-check`. Numbers are starting points.
 [judgment]
 
 ## Ambience and room tone as a bed
@@ -63,7 +63,7 @@ feels intentional are `viewer-or-person`. Numbers are starting points.
 - Effects louder than speech anywhere.
 - A sound that does not match the picture (a metal whoosh on a soft
   fade).
-The test is `viewer-or-person`: remove all transition sounds and add
+The test is `viewer-or-check`: remove all transition sounds and add
 back only those the piece misses.
 
 ## Designing silence
@@ -102,7 +102,8 @@ each layer a slot:
 Fix masking by complementary EQ (cut one, lift the other slightly),
 side-chain ducking, or panning. [S41] Dialogue stays the priority:
 broadcasters complain of unclear speech under music and effects. [S23]
-Measure by stem gaps (input 12), then the viewer's report or a person listens.
+Measure by stem gaps (input 12), then the viewer's report or speech-to-text
+read-back confirms.
 
 ## Habits that keep effects believable
 
@@ -129,7 +130,7 @@ writes "sounds good": it lists what must be heard.
 - Do the silences feel intentional?
 - Is every effect in sync by ear?
 - Is speech clear on a phone speaker over the effects?
-Mark each `viewer-or-person`.
+Mark each `viewer-or-check`.
 
 ## Failure modes
 

@@ -239,5 +239,5 @@ print('shape keys:', [k.name for k in me.shape_keys.key_blocks])
   the plan, as in the turn above.
 - Evaluate the final transform on key frames and assert them.
 - Loop: the frame after the last must equal the first within 1e-4.
-- Smoothness of a move is `viewer-or-person`; the agent reports the
+- Smoothness of a move is `viewer-or-check`; the agent reports the
   numbers, not a feeling.

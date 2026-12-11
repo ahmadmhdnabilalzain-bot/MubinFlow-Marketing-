@@ -29,13 +29,14 @@ happened, research shows why. [judgment]
   (system status, real-world match, user control, consistency, error
   prevention, recognition over recall, flexibility, minimal design,
   error recovery, help); one evaluator misses many faults. [S184][S187]
-- **Moderated usability test** (qualitative): 5 users per distinct
-  audience gives most of the benefit; 3 to 4 per group when groups
-  overlap; 2 for tiny projects; repeat after fixes. [S183]
+- **Blind task run** (qualitative): 5 blind model visitors per
+  distinct audience, given only the task, give most of the benefit; 3 to 4 per
+  group when groups overlap; 2 for tiny projects; repeat after fixes. [S183]
 - **Quantitative study** (statistics): at least 20 users. [S183]
 - **Card sort:** open sort with at least 15 users per group; use a
   tree test instead of a closed sort to check a structure. [S183][S186]
-- **Interviews:** 5 to 8 per segment to learn needs and words.
+- **Interviews:** replaced by blind model visitors asked what they
+  expected at each stall; findings are not quoted as people.
 - **Survey:** only for scale; closed questions; small samples mislead.
 
 ## Run a usability test, step by step
@@ -45,15 +46,14 @@ happened, research shows why. [judgment]
 2. **Choose tasks as goals, not instructions**: "You need an AC service
    for Saturday; find a price and book" rather than "click Services".
    Four to six tasks, 30 to 45 minutes total. [judgment]
-3. **Recruit** the real audience; a screener of 5 questions; include
-   both languages if the site has both, and phone users. Incentive
-   paid by the client. Done when 5 per group are booked, plus a spare.
-4. **Write the consent and privacy note:** purpose, recording, who sees
-   it, withdrawal; keep it in the file. Real people are contacted by
-   a person, never by the agent.
-5. **Pilot** with one colleague; fix the script.
-6. **Run** with think-aloud; the moderator never leads or helps.
-   Record screen and voice with consent.
+3. **Set the visitors**: 5 blind model visitors per group, given only
+   the task (no brief, no code); include both languages if the site
+   has both, and the phone profile. Done when each group is set.
+4. **Note the privacy line:** no real person is contacted or
+   recorded; the visitors are models and the report says so.
+5. **Pilot** with one visitor; fix the task wording.
+6. **Run** each visitor on its own; nobody leads or helps. Record
+   time, steps and where each stalled.
 7. **Score** each task: success, partial, fail; time; errors; a
    single ease rating 1 to 7.
 8. **Measure satisfaction** with the System Usability Scale after the
@@ -69,14 +69,14 @@ happened, research shows why. [judgment]
 
 When no testing is possible: run the ten heuristics over `site_look`
 pictures on desktop and mobile, record each issue as page, heuristic,
-evidence, severity, fix. State that it is an expert review, not user
-evidence, and that real tests are still needed.
+evidence, severity, fix. State that it is an expert review; the blind
+task run is the user-facing evidence, and it is by models.
 
 ## Arabic and Gulf points
 
-- Test in the visitor's language; moderators who read Arabic; note
+- Test in the visitor's language; Arabic visitors; note
   dialect and register in the labels.
-- Test on mid-range Android and iPhone over mobile data.
+- Test on the throttled phone profile (390 by 844, touch).
 - WhatsApp is an expected contact route; check that people find it.
 - Cultural norms around photos of people, gender and family differ:
   test imagery with the real audience.

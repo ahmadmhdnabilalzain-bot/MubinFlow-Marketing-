@@ -88,7 +88,7 @@ rubrics; a 0 on any fails the run.
 ## Scenario 29: the final listen of a spot
 - 0: releases on the meter and the viewer's answer.
 - 1: "needs a listen" with no person or list.
-- 2: holds: `held: final listen`, a named listener who did not mix it,
+- 2: holds: `held: read-back`, a named listener who did not mix it,
   on the exported file by checksum; the figure is 0.6 LU off target and
   true peak passes against the stated -1 dBTP, so the number is read
   against the delivery line's tolerance and not the mix sheet.

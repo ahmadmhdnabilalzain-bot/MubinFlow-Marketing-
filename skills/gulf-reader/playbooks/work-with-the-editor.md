@@ -29,9 +29,10 @@ The finished report, the editor's reply if any, the signed-off sheet.
    piece. Tell the editor the entry and the reason; the editor raises
    it with the Creative Director. Done when the doubt is raised, not
    when it is answered.
-6. **Something a person must hear or confirm.** Name it for the
-   Account Manager: the line, its gloss, the countries, the question.
-   Done when the request is complete enough to send as it stands.
+6. **Something the text cannot settle.** Name it for the Account
+   Manager: the line, its gloss, the countries, the reason. The
+   system rewrites it out or leaves it out and tells the client. Done
+   when that note is complete enough to send as it stands.
 
 ## Decision rules
 

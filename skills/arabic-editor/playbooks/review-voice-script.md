@@ -29,9 +29,9 @@ presenter. The review comes before any sound exists.
 5. **List for the pronunciation dictionary** each name, place and
    brand word, with its "Said as". Done when the list exists and each
    line names who confirmed it.
-6. **Mark what a person must confirm**: how a name is said, the
+6. **Mark what the automated check still must confirm**: how a name is said, the
    register of the voice, and the first generated take. Done when
-   each is listed as "person to confirm".
+   each is listed as "automated check".
 7. **Write the verdict**: ready to generate, ready after fixes, or
    not ready, with the corrected script in Arabic.
 
@@ -47,7 +47,7 @@ presenter. The review comes before any sound exists.
 ## Quality gate
 
 The voice-script checklist passes and the verdict names every
-"person to confirm" item.
+"automated check" item.
 
 ## Output
 

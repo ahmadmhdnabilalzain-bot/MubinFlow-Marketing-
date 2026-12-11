@@ -26,7 +26,7 @@ pictures the signed `generation-plan` with its attempt reviews.
 4. **Check type and lettering**: set by the design tool, never drawn
    by a model; contrast at least 4.5 to 1, large text at least 3 to 1
    [S1]; hierarchy holds at thumbnail size; nothing under a platform's
-   interface area. Arabic is a person's item
+   interface area. Arabic goes to the machine check and the reader panel
    ([words](../frameworks/words-on-screen-and-captions.md)).
 5. **Check brand conformance and the system**: logo, colour, type
    and tone each against a cited guideline rule, with page and value
@@ -58,8 +58,8 @@ pictures the signed `generation-plan` with its attempt reviews.
   lead").
 - A fault in one export of twelve: return that export only and say
   the rest stand; do not reopen the set.
-- A pass that depends on a person (Arabic lettering, cultural fit) is
-  `hold`, not `pass`.
+- A pass that depends on a check not yet run (the Arabic machine
+  check, the reader panel) is `hold`, not `pass`.
 
 ## Quality gate
 [Design checklist](../checklists/design-review.md); no item blank.

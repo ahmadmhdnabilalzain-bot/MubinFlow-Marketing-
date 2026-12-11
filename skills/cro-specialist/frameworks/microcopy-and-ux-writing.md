@@ -28,7 +28,7 @@ and the evidence, and the page spec says who signs.
 4. Give the copywriter the job, the limit and the evidence; do not
    write final brand copy yourself.
 5. Send Arabic lines to the arabic-editor and the attested-usage check ([Arabic
-   review](../playbooks/arabic-native-review.md)).
+   review](../playbooks/arabic-reader-review.md)).
 6. Test a wording only when traffic allows; otherwise record the
    change and read it before and after, with its limit.
 

@@ -8,8 +8,8 @@ file is the analyst's procedure and stop rules.
 
 Answer each with yes, no or "not known". Any "yes" to 1 to 4 is a
 stop; any "yes" to 5 to 7 is a stop until a named person clears it.
-A "not known" is a stop until a named person who reads that language
-or knows that field clears it; never count it as "no".
+A "not known" is a stop until the reader panel for that
+language clears it; never count it as "no".
 
 1. Does it touch faith: God, prayer, scripture, holy places, the
    other heavenly religions, or Ramadan and Eid as a joke?
