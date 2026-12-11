@@ -55,7 +55,10 @@ Pointed to, never restated: loudness targets and mixing
    (python-headless.md, headless-troubleshooting.md).
 9. A render is judged beside its references by a viewer; the agent
    reports measures and says what it could not see (judging-a-finish.md).
-10. One piece for every platform (ledger 4df): build and render the
+10. Before a paid or long render, run the free model check and
+   reference check in the scene kit and fix every finding
+   (judging-a-finish.md, ledger 4eb).
+11. One piece for every platform (ledger 4df): build and render the
    scene once; other ratios are reframed or extended from it, not new
    scenes.
 

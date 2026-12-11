@@ -4,3 +4,4 @@
 export * as textures from "./textures/index";
 export * from "./render/index";
 export * as terrain from "./terrain/index";
+export * as checks from "./checks/index";
