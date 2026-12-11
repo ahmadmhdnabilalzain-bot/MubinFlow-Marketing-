@@ -47,7 +47,7 @@ async function run(url: string, o: CaptureOptions, out: string,
         if (i === 0) m = { status: sc.status, finalUrl: sc.finalUrl,
           brand: await readBrand(sc, out, v),
           assets: await readAssetList(sc, v, out, o.assets === true),
-          structure: await readStructure(sc, out) };
+          structure: await readStructure(sc, out, o) };
         if (sc.net.stop !== null) throw new Refused(sc.net.stop);
       } finally { await sc.context.close().catch(() => undefined); }
     }

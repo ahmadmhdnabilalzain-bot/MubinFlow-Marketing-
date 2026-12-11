@@ -16,6 +16,7 @@ import type { MakeRoute } from "./make-routes";
 import type { MarketingToolParts } from "./toolhost-parts-types";
 import type { FinishHost } from "./finish-types";
 import type { MarketingLessonStore } from "./lesson-store";
+import type { MarketingWebTools } from "./toolhost-web-types";
 
 /** Why a tool call is refused; the message begins with the reason. */
 export const MARKETING_TOOL_REASONS = [
@@ -82,6 +83,12 @@ export type MarketingToolOptions = {
   spend?: SpendWatchHost;
   /** Lessons: where they are kept (in memory if unset). */
   lessons?: MarketingLessonStore;
+  /** `web_read` and `web_capture`: the reader and the capture (our
+   * packages' own if unset), and the calls one task may make of each;
+   * the contract's if unset. */
+  web?: MarketingWebTools;
+  webReads?: number;
+  webCaptures?: number;
 };
 
 /** Everything a tool needs. */

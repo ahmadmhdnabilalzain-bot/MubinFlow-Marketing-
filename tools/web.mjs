@@ -71,7 +71,12 @@ function show(cmd, out, json, note) {
 }
 
 async function main() {
-  const { cmd, url, flags } = parseArgs(process.argv.slice(2));
+  const args = process.argv.slice(2);
+  if (args.includes('--help') || args.includes('-h')) {
+    console.log(USAGE);
+    return;
+  }
+  const { cmd, url, flags } = parseArgs(args);
   if (!['read', 'map', 'crawl'].includes(cmd) || !url) {
     console.error(USAGE);
     process.exit(2);

@@ -56,6 +56,27 @@ function scale(m: Counted) {
   return { values: vals, base };
 }
 
+const lively = (h: string | undefined): h is string => !!h
+  && hsl(h)[1] > 0.25 && hsl(h)[2] > 0.1 && hsl(h)[2] < 0.92;
+
+/** The colour that is the brand's accent: that of its buttons, then of
+ * its links, each by the area it covers times how saturated it is, so
+ * that the colour of the text or of a big band never wins. Only a page
+ * with neither falls back to the loudest colour of the whole palette. */
+function accent(raw: RawBrand, palette: string[]): string | null {
+  const best = (rows: { hex: string | undefined; area: number }[]) => {
+    const sum = new Map<string, number>();
+    for (const r of rows) if (lively(r.hex)) sum.set(r.hex,
+      (sum.get(r.hex) ?? 0) + r.area * hsl(r.hex)[1]);
+    return top(Object.fromEntries(sum), 1)[0]?.[0] ?? null;
+  };
+  return best(raw.buttons.flatMap((b) => [{ hex: b.style.bg, area: b.area },
+    { hex: b.style.border, area: b.area / 4 }]))
+    ?? best(raw.links.map((l) => ({ hex: l.color, area: l.area })))
+    ?? palette.filter(lively).sort((a, b) => hsl(b)[1] - hsl(a)[1])[0]
+    ?? null;
+}
+
 const styleOut = (b: { style: Style; text: string; count: number }) =>
   ({ ...b.style, example: b.text, count: b.count });
 
@@ -67,15 +88,12 @@ export function buildTokens(raw: RawBrand,
   const bgTop = top(raw.bg, 1)[0]?.[0] ?? raw.pageBg;
   const txTop = top(raw.text, 1)[0]?.[0] ?? "#000000";
   const btn = [...raw.buttons].sort((a, b) => b.count - a.count);
-  const loud0 = [btn[0]?.style.bg, ...pal.map((p) => p.hex)].filter(
-    (h): h is string => !!h && hsl(h)[1] > 0.25 && hsl(h)[2] > 0.1
-    && hsl(h)[2] < 0.92);
-  const loud = [...loud0.filter((h) => hsl(h)[1] > 0.45), ...loud0];
   const links = [...raw.links].sort((a, b) => b.count - a.count);
   const radii = top(raw.radius, 5).map(([k, n]) => ({ px: Number(k), n }));
   return { source: "computed styles of the page, and its first screen",
     colour: { page: raw.pageBg, background: bgTop, text: txTop,
-      accent: loud[0] ?? null, themeColour: raw.themeColour || null,
+      accent: accent(raw, pal.map((p) => p.hex)),
+      themeColour: raw.themeColour || null,
       palette: pal, firstScreen: shot },
     font: { headings: fontRole(raw.fonts.headings),
       body: fontRole(raw.fonts.body), buttons: fontRole(raw.fonts.buttons) },

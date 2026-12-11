@@ -1,6 +1,7 @@
 // Page HTML into clean markdown: Readability finds the article,
 // Turndown (with the GFM tables) writes it. Links and images are
 // listed with absolute addresses. Scripts and styles never reach it.
+/// <reference path="./gfm.d.ts" />
 import { Readability } from "@mozilla/readability";
 import { parseHTML } from "linkedom";
 import TurndownService from "turndown";

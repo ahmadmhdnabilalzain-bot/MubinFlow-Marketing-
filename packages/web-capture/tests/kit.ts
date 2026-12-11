@@ -52,6 +52,21 @@ document.getElementById("no")?.addEventListener("click",()=>{
 document.getElementById("cookie-banner").remove()});
 </script></body></html>`;
 
+/** A page with navy text and a navy band, and a small purple button:
+ * the accent is the button's, not the loudest colour of the page. */
+const PURPLE = `<!doctype html><html lang="en"><head><title>Dune</title>
+<style>body{margin:0;font-family:Arial;color:#102a7a;background:#fff}
+.band{height:600px;background:#14307a;color:#fff;padding:30px}
+a.plain{color:#102a7a}
+button.go{background:#7b2fbf;color:#fff;border:0;padding:10px 20px;
+font-size:16px}
+</style></head><body><section class="band"><h1>Dune studio</h1>
+<p>Design for the desert.</p><a class="plain" href="/a">Work</a>
+<a class="plain" href="/b">About</a> <a class="plain" href="/c">Press</a>
+<button class="go">Start now</button></section>
+<p>Plain text in navy, for a long time. Plain text in navy.</p>
+</body></html>`;
+
 export type Site = { url: string; seen: string[]; server: Server;
   close(): Promise<void> };
 
@@ -65,6 +80,7 @@ export async function site(): Promise<Site> {
       { "content-type": type, ...h }); res.end(body); };
     if (u === "/") return send("text/html", HOME(false));
     if (u === "/banner") return send("text/html", HOME(true));
+    if (u === "/purple") return send("text/html", PURPLE);
     if (u === "/pic.png") return send("image/png", PNG);
     if (u === "/robots.txt") return send("text/plain",
       "User-agent: *\nDisallow: /secret");

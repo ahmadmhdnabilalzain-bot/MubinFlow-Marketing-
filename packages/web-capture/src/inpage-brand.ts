@@ -8,9 +8,10 @@ export type RawBrand = {
   pageBg: string; bg: Record<string, number>; text: Record<string, number>;
   fonts: Record<"headings" | "body" | "buttons", Record<string, number>>;
   radius: Record<string, number>; space: Record<string, number>;
-  buttons: { style: Style; text: string; count: number }[];
+  buttons: { style: Style; text: string; count: number;
+    area: number }[];
   links: { color: string; decoration: string; weight: number;
-    count: number }[];
+    count: number; area: number }[];
   logo: { src: string; alt: string; svg: string } | null;
   icons: { href: string; sizes: string; rel: string }[];
   share: string; themeColour: string;
@@ -62,7 +63,9 @@ export function readBrandRaw(): RawBrand {
     for (const v of [s.paddingTop, s.paddingLeft, s.marginBottom,
       s.rowGap, s.columnGap]) { const n = px(v);
       if (n > 0 && n < 400) add(r.space, String(n), 1); }
-    if (e.matches(BTN) && (e.textContent || "").trim()) {
+    const solid = e.tagName === "A" && hex(s.backgroundColor) !== ""
+      && px(s.paddingLeft) >= 8 && b.height <= 90;
+    if ((e.matches(BTN) || solid) && (e.textContent || "").trim()) {
       const st: Style = { bg: hex(s.backgroundColor), color: hex(s.color),
         radius: px(s.borderTopLeftRadius), padX: px(s.paddingLeft),
         padY: px(s.paddingTop), size, weight: Number(s.fontWeight) || 400,
@@ -70,14 +73,16 @@ export function readBrandRaw(): RawBrand {
       const k = JSON.stringify(st), at = seen.get(k);
       if (at === undefined) { seen.set(k, r.buttons.length);
         r.buttons.push({ style: st, text: (e.textContent || "").trim()
-          .slice(0, 40), count: 1 }); }
-      else r.buttons[at]!.count += 1;
+          .slice(0, 40), count: 1, area: b.width * b.height }); }
+      else { r.buttons[at]!.count += 1;
+        r.buttons[at]!.area += b.width * b.height; }
     } else if (e.tagName === "A" && own > 0) {
       const l = { color: hex(s.color), decoration: s.textDecorationLine,
         weight: Number(s.fontWeight) || 400 };
       const f = r.links.find((x) => x.color === l.color
         && x.decoration === l.decoration && x.weight === l.weight);
-      if (f) f.count += 1; else r.links.push({ ...l, count: 1 });
+      if (f) { f.count += 1; f.area += b.width * b.height; }
+      else r.links.push({ ...l, count: 1, area: b.width * b.height });
     }
   }
   return ((): RawBrand => {

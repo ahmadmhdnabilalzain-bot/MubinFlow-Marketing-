@@ -155,3 +155,21 @@ describe("rules", () => {
     expect(m.description).toBeNull();
   });
 });
+
+describe("accent and page text", () => {
+  it("takes the accent from the button, not from navy text", async () => {
+    const r = await capture(`${s.url}/purple`, { out: dir(),
+      allowLocal: true, phoneOnly: true });
+    if (!r.ok) throw new Error(r.why);
+    const b = r.manifest.brand as any;
+    expect(b.colour.accent).toBe("#7b2fbf");
+    const hexes = b.colour.palette.map((p: any) => p.hex);
+    expect(hexes).toContain("#102a7a");
+  });
+  it("writes page.md from web-read's reading of the page", () => {
+    const st = m.structure as any;
+    expect(st.markdownSource).toBe("web-read");
+    const md = readFileSync(join(m.out, "page.md"), "utf8");
+    expect(md).toMatch(/Our beans|Coffee by the sea/);
+  });
+});

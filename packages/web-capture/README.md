@@ -16,8 +16,8 @@ names (a temporary folder by default; never the repository).
   size, alt text, section. Files only with `assets: true`.
 - Recording: `video: true` gives `scroll.webm`.
 - Structure: accessibility tree (`aria.yaml`), metadata, and the text
-  as markdown (`page.md`; plain extraction until `packages/web-read`
-  exists to call).
+  as markdown (`page.md`, read by `packages/web-read`, with the page's own
+  plain extraction as the fallback).
 - Vision (`describe`, off by default): the caller passes a function
   that gets a picture and returns words; the answers are kept in the
   manifest marked as a model's reading. No key or provider here.
