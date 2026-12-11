@@ -76,3 +76,40 @@ the allowed licences (for example `pdf-lib`, MIT). Do not claim
 PDF/X conformance: no output intent profile is embedded; say so in
 the README. Tests read the PDFs back (page size, colour operators,
 no font objects). 90 minutes. Branch `claude/r48-pdf1`.
+
+## E2E1. The whole agency on one invented client
+
+Files: new `packages/e2e-agency/**` only (depend on any workspace
+package; edit none).
+The parts have been tested one by one; they have never worked
+together. Build one end-to-end test, run by `vitest`, that drives
+one invented UAE client (made up here: name, sector, English and
+Arabic, a website on 127.0.0.1) through the real code path as far
+as the code reaches today: intake, onboarding, strategy, the
+content calendar, one generated post with Arabic, post-production,
+the client's approval, publishing to a stand-in platform, and the
+first report. Use the pilot driver (`packages/pilot`) or the
+host's own services, not new shortcuts. Model calls come from
+recorded answers you write (a fixture set per agent step); media
+generation from the existing stand-ins. Every place the chain
+breaks, is stubbed or needs a part not yet wired is a finding with
+the file and the reason: write them to `FINDINGS.md` in the
+package, ranked by how far they stop a real client. The test
+passes when the chain runs to its furthest reachable step and the
+findings file is complete; do not fix other packages. 120 minutes.
+Branch `claude/r48-e2e1`.
+
+## RES1. Re-score the proof sites, machine checks only
+
+Files: `packages/proof-*/PROOF.md` and new
+`packages/proof-*/checks/**` only.
+Run `packages/arabic-check` (fetch its data first: `pnpm --filter
+./packages/arabic-check data`) on every Arabic page of the five
+proof sites, served locally as each README says, and
+`packages/site-judge` as before. Record the results in each
+`PROOF.md` under the website standard: line 9 can now cite the
+machine Arabic check; the reader panel half stays "not run (no
+model key)", so line 9 stays below 3 and says why. Fix nothing in
+the sites; list each Arabic finding with its page. Re-score the
+other lines only where a measure changed. 90 minutes. Branch
+`claude/r48-res1`.
