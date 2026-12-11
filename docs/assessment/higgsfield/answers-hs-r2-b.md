@@ -58,7 +58,8 @@ about 240 credits (80 a 5 s) or USD 11.76 at USD 0.049 a credit; still
 about 1.75 credits; a recorded effect for the cry and the voice are
 separate. Two attempts worst case. Host estimate replaces this.
 
-Files used: `frameworks/sample-patterns.md` (story beat), `sound-method.md`, `sound-method-beats-and-timing.md`, `sound-method-arabic-voice.md`
+Files used: `frameworks/sample-patterns.md` (story beat), `sound-method.md`,
+`sound-method-beats-and-timing.md`, `sound-method-arabic-voice.md`
 (referred), `film-prompt-anatomy.md`, `prompt-method.md`,
 `emirates-dress-settings.md`; `playbooks/speech-to-camera.md`,
 `film-from-a-still.md`, `people-and-consent.md` (a child is never
@@ -126,7 +127,8 @@ credits; the host's image estimate replaces this.
 Files used: `frameworks/picture-prompt-anatomy.md`,
 `higgsfield-recipe-pictures.md`, `sample-patterns.md` (picture
 patterns), `picture-lessons.md`, `reference-roles.md`,
-`accept-rows.md`, `fault-catalogue.md`; `playbooks/people-and-consent.md`, `picture-prompt.md`, `settings-and-cost.md`,
+`accept-rows.md`, `fault-catalogue.md`; `playbooks/people-and-
+consent.md`, `picture-prompt.md`, `settings-and-cost.md`,
 `choose-the-model.md`; `higgsfield/pricing-and-estimates.md`,
 `print-size.md`.
 
