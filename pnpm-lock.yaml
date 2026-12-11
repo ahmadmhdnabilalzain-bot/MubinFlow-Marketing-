@@ -783,6 +783,9 @@ importers:
 
   packages/feed-opt:
     dependencies:
+      '@payroll/marketing-copy-lint':
+        specifier: workspace:*
+        version: link:../copy-lint
       zod:
         specifier: 4.6.7
         version: 4.6.7

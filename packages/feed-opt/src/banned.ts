@@ -16,7 +16,9 @@ export const BANNED: Record<Lang, string[]> = {
   ],
 };
 
-export type LintFn = (text: string, lang: Lang) => Finding[];
+export type LintFn = (
+  text: string, lang: Lang, proven: string[],
+) => Finding[] | Promise<Finding[]>;
 
 function hasWord(text: string, term: string): boolean {
   const t = normalise(term);
@@ -49,20 +51,4 @@ export function bannedIn(
     });
   }
   return out;
-}
-
-/**
- * LINT1's rules, when that package is on the branch. It is looked up at
- * run time so this package builds without it.
- */
-export async function loadCopyLint(): Promise<LintFn | undefined> {
-  const name = "@payroll/marketing-copy-lint";
-  try {
-    const mod = (await import(/* @vite-ignore */ name)) as {
-      lintText?: LintFn;
-    };
-    return mod.lintText;
-  } catch {
-    return undefined;
-  }
 }

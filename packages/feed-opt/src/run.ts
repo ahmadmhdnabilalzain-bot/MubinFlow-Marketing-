@@ -1,4 +1,4 @@
-import { loadCopyLint, type LintFn } from "./banned";
+import type { LintFn } from "./banned";
 import { gate } from "./gate";
 import { buildPrompt, parseAnswer, type RewritePort } from "./port";
 import { ruleFor } from "./rules";
@@ -10,7 +10,7 @@ import {
 export type RunOptions = {
   channels?: Channel[];
   rules?: CategoryRule[];
-  /** Left out, LINT1's rules are used when that package is present. */
+  /** Left out, copy-lint runs. A function given here replaces it. */
   lint?: LintFn | undefined;
 };
 
@@ -47,7 +47,9 @@ async function one(p: ProductFacts, channel: Channel, ctx: Ctx) {
     return reject([{ code: "bad_answer", lang: "both", words: "",
       message: "the answer is not an English and Arabic pair" }]);
   }
-  const reasons = gate({ answer, product: p, channel, rule, lint: ctx.lint });
+  const reasons = await gate({
+    answer, product: p, channel, rule, lint: ctx.lint,
+  });
   if (reasons.length > 0) return reject(reasons);
   return { productId: p.id, channel, answer } satisfies Accepted;
 }
@@ -58,9 +60,8 @@ export async function rewriteFeed(
   port: RewritePort,
   opts: RunOptions = {},
 ): Promise<FeedRun> {
-  const lint = opts.lint ?? (await loadCopyLint());
   const ctx: Ctx = { port, ...(opts.rules && { rules: opts.rules }),
-    ...(lint && { lint }) };
+    ...(opts.lint && { lint: opts.lint }) };
   const run: FeedRun = { accepted: [], rejected: [] };
   for (const raw of products) {
     const p = productSchema.parse(raw);

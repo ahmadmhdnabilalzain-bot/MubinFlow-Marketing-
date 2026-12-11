@@ -30,8 +30,9 @@ our own. The model is a port, and nothing is written until the gate passes.
   Arabic equivalents). A word passes only where the copy carries a whole
   claim from the facts that contains it.
 - Category bans, such as words a beauty title may not use.
-- LINT1's rules, when `@payroll/marketing-copy-lint` is on the branch
-  (it must export `lintText(text, lang)`); otherwise our own list only.
+- `@payroll/marketing-copy-lint`, called directly on every field in both
+  languages, with the facts' claims passed as proven phrases. Our own
+  banned list above stays beside it as an extra floor.
 
 ## What it does not do
 
