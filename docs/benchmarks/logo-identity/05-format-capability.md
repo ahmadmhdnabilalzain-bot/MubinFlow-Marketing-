@@ -70,8 +70,8 @@ call, as with Ghostscript.
 
 | Tool | Cost read | Does | Note |
 |---|---|---|---|
-| Illustrator | $22.99 a month annual, $34.49 monthly (3rd party) | .ai | owner |
-| Affinity | free; AI features need Canva Pro (~$120 a year) | AI, PSD, IDML | app |
+| Illustrator | $22.99 a month (annual), $34.49 monthly | .ai | owner |
+| Affinity | free; AI features need Canva Pro | AI, PSD, IDML | app |
 | Pantone Connect | prices conflict (see 04) | Pantone libraries | owner |
 | RAL Digital | not read | RAL RGB and Lab values | owner decision |
 | RAL fan deck | physical | binding colour | client or sign maker |
