@@ -7,7 +7,7 @@
 import type { Check } from "./checks";
 import { appIconFiles } from "./app-icons";
 import { epsCheck, lockupEps } from "./eps";
-import { faviconCheck, faviconSvg, headLines, manifestCheck,
+import { faviconCheck, faviconMaster, faviconSvg, headLines, manifestCheck,
   webManifest } from "./favicon";
 import { HAND_OVER, MATRIX, matrixMarkdown, matrixPaths }
   from "./file-matrix";
@@ -78,8 +78,9 @@ async function webpFiles(id: Identity, lks: Lockup[]): Promise<Made[]> {
 
 function webFiles(id: Identity, base: Made[]): Made[] {
   const svg = faviconSvg(id), mf = webManifest(id);
-  return [text("icons/favicon.svg", svg,
+  return [{ ...text("icons/favicon.svg", svg,
     [faviconCheck(id, "icons/favicon.svg", svg)]),
+  master: faviconMaster(id) },
   text("icons/site.webmanifest", mf, [manifestCheck(id,
     "icons/site.webmanifest", mf, base)]),
   text("icons/head.html", headLines())];

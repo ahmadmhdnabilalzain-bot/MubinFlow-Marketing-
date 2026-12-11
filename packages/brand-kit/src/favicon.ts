@@ -5,6 +5,7 @@ import { type Check, allowed } from "./checks";
 import { contrast, normHex } from "./colour";
 import { toD } from "./geometry";
 import { layout } from "./lockups";
+import { pickVector } from "./masters";
 import type { Made } from "./kit-files";
 import { decodePng } from "./raster";
 import { hexOf } from "./svg";
@@ -22,7 +23,14 @@ function pairs(id: Identity): { light: string; dark: string }[] {
   });
 }
 
-export function faviconSvg(id: Identity): string {
+export const FAVICON_PX = [16, 32, 48];
+
+/** The master the SVG favicon is drawn from: `main` or a vector one. */
+export const faviconMaster = (id: Identity): string =>
+  pickVector(id, FAVICON_PX).master;
+
+export function faviconSvg(full: Identity): string {
+  const id = pickVector(full, FAVICON_PX).identity;
   const lk = layout(id, "mark");
   const c = lk.content, w = c.x1 - c.x0, h = c.y1 - c.y0, s = Math.max(w, h);
   const ps = pairs(id);

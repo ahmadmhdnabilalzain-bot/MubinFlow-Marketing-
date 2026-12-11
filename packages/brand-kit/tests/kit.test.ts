@@ -134,7 +134,8 @@ describe("the identity decision", () => {
       colour: "green" } } };
     expect(() => buildKit(f)).toThrow(/not in the registry/);
   });
-  it("refuses an arc: curves only, no tracing step", () => {
-    expect(() => parsePath("M0 0A5 5 0 0 1 10 0")).toThrow(/arc/);
+  it("turns an arc into curves, no tracing step", () => {
+    expect(parsePath("M0 0A5 5 0 0 1 10 0").map((c) => c.t))
+      .toEqual(["M", "C", "C"]);
   });
 });

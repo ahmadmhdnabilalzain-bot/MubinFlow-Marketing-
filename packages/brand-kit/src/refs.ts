@@ -34,10 +34,15 @@ export function refuseIfBroken(id: Identity): void {
         `${f.script} font`);
     } catch (e) { bad.push((e as Error).message); }
   }
-  const seen = new Set<number>();
+  const seen = new Set<number>(), listed = new Map<number, string>();
   for (const m of id.masters ?? []) {
     if (seen.has(m.maxPx)) bad.push(`two masters for ${m.maxPx} px`);
     seen.add(m.maxPx);
+    for (const px of m.serves ?? []) {
+      const other = listed.get(px);
+      if (other) bad.push(`masters ${other} and ${m.id} both serve ${px} px`);
+      else listed.set(px, m.id);
+    }
     m.shapes.forEach((s, i) => {
       need(`master ${m.id} shape ${i}`, s.fill);
       if (s.fill === id.paper) bad.push(`master ${m.id} shape ${i} is ` +
@@ -50,7 +55,7 @@ export function refuseIfBroken(id: Identity): void {
   for (const c of id.contrast) {
     need("contrast text", c.text); need("contrast background", c.background);
   }
-  for (const [k, t] of Object.entries(id.type)) {
+  for (const [k, t] of Object.entries(id.type ?? {})) {
     if (!t) continue;
     for (const f of [t.heading, t.body]) {
       try { fontRecord(f); } catch (e) { bad.push((e as Error).message); }

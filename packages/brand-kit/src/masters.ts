@@ -16,6 +16,8 @@ export const SERVED_PX = [16, 20, 29, 32, 40, 48, 58, 60, 80, 87, 120,
   152, 167, 180, 192, 196, 320, 400, 432, 512, 720, 1024, 1080];
 
 export function masterFor(id: Identity, px: number): string {
+  const listed = (id.masters ?? []).find((m) => m.serves?.includes(px));
+  if (listed) return listed.id;
   const ms = (id.masters ?? []).filter((m) => m.maxPx >= px)
     .sort((a, b) => a.maxPx - b.maxPx);
   return ms[0]?.id ?? MAIN;
@@ -30,10 +32,21 @@ export function pickMaster(id: Identity, px: number): Picked {
     master: name };
 }
 
+/** The master for a vector file: one marked `vector` that the size
+ * rule picks at one of `sizes` (the first that does), else the main. */
+export function pickVector(id: Identity, sizes: number[]): Picked {
+  for (const px of sizes) {
+    const m = id.masters?.find((x) => x.id === masterFor(id, px));
+    if (m?.vector) return pickMaster(id, px);
+  }
+  return { identity: id, master: MAIN };
+}
+
 /** Each master, drawn legibly at the smallest size it serves. */
 export function masterChecks(id: Identity): Check[] {
   return (id.masters ?? []).map((m) => {
-    const served = SERVED_PX.filter((px) => masterFor(id, px) === m.id);
+    const served = [...new Set([...SERVED_PX, ...(m.serves ?? [])])]
+      .filter((px) => masterFor(id, px) === m.id);
     if (!served.length) return { name: "master-legible", ok: true,
       detail: [`${m.id}: serves no output size`] };
     const px = Math.min(...served);
