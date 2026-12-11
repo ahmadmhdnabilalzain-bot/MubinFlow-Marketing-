@@ -42,6 +42,22 @@ dropping a layer hands that decision to the model's default [S8].
   for audio only; the caption mark is never used here (no words on
   screen).
 
+## Words do not set the output
+
+Read 2026-12-11 from `docs/benchmarks/makers/video-kling.md`.
+
+- Ratio, length, resolution, HDR and "4K" written in the prompt change
+  nothing: a set field beats the prompt, and Kling 4.0 reads "4K" or
+  "HDR" in words as no instruction. Set the field; leave the words out.
+- Ratio is a field (or the still's own shape); the prompt never
+  carries it. With `adaptive` on Kling 4.0 a ratio named in the prompt
+  does win, so use a real ratio value instead.
+- On-screen words, dates and names are not asked of the model: the
+  designer sets them in post over the finished clip.
+- Name every input by `@id` and give it a job: "keep the room of
+  @image_1", "pace of @video_1, not its background". For keyframes,
+  state the order in the plan and keep it in the `contents[]` order.
+
 ## Mode 1: image to video
 
 The picture sets framing, subject and look; the prompt says only what

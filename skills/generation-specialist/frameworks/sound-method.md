@@ -129,6 +129,18 @@ edit. The decision follows the job, not the model's menu.
 8. Log model, voice, seed, settings, price and request id of every
    generated sound, so a remake is one change, not a new film.
 
+## Two beds: the setting that stops it
+
+Read 2026-12-11 from `docs/benchmarks/makers/video-kling.md` and
+`docs/benchmarks/higgsfield/video-cinema-and-kling.md`.
+
+- Seedance: `generate_audio` false. Kling 3.0 and O3: `sound` "off" (a
+  string; it also lowers credits). Kling 4.0: the `audio` field takes
+  `native` or `original` (a source clip's own sound); an off value:
+  not found, so mute its track in the edit when a bed is laid.
+- A prompt line such as "no dialogue, no music" is weaker than a
+  field. Test one clip, then listen with the bed muted.
+
 ## When the standard move is wrong
 
 - A film with no speech and a brand that owns a sonic logo: no
