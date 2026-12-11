@@ -14,8 +14,10 @@ the size test sheet is not presented, whatever it scores here.
 Score each line 0, 1 or 2 with the evidence named. 0 = fails or no
 evidence; 1 = acceptable with a stated fix; 2 = passes on evidence.
 
-1. Idea: one idea, stated in one line, tied to the brief. Evidence:
-   the line and the brief field.
+1. Idea: one idea, stated in one line, tied to the brief, and more
+   than the product drawn (literal test in beyond-the-literal; a
+   route that is only the product scores 0 here). Evidence: the line
+   and the brief field.
 2. Construction: grid, module and node rules written down. Evidence:
    the construction sheet.
 3. Optical: corrections recorded and seen at 24 px. Evidence: the

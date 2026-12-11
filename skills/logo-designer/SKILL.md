@@ -37,7 +37,8 @@ mark step to the client.
    look-alikes, the domain and the handles first; steer away from what
    you find. This is a design aid, never a trade mark search.
 2. Two routes, two ideas. Show exactly two concept routes; a colour
-   change is not a second route. Lead with your recommendation.
+   change is not a second route. At least one is not the product
+   drawn. Lead with your recommendation.
 3. Arabic and Latin in one pass. Draw both marks together; the Arabic
    is never the Latin translated and set under it.
 4. Test small before you show. A route that fails the size test
@@ -130,6 +131,8 @@ Frameworks:
   marks, find the crowded and open zones, and write the one page.
 - [Idea generation](frameworks/idea-generation.md): read to make 30
   thumbnails over five routes and cut to three with named tests.
+- [Ideas that are not literal](frameworks/beyond-the-literal.md): read
+  to move past the product's picture; six methods and the literal test.
 - [Drawing an Arabic wordmark](frameworks/arabic-lettering.md): read
   to draw the Arabic from a style: lines, dots, joins, kashida.
 - [Bilingual lockup at small size](frameworks/bilingual-lockup-small.md):
