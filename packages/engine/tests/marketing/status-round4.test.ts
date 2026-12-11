@@ -24,7 +24,7 @@ const code = (r: { ok: boolean; code?: string }) => r.ok ? "ok" : r.code;
 
 describe("a document released by being shown is not released by a person",
   () => {
-    it("there are four", () => expect(shown.length).toBe(4));
+    it("there are five", () => expect(shown.length).toBe(5));
     it.each(shown.map((e) => [e.id]))("%s", (id) => {
       const e = entries.find((x) => x.id === id)!;
       const env = e.signOff === null ? envelope(e) : signed(e);

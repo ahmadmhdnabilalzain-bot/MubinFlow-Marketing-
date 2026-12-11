@@ -952,9 +952,9 @@ tools:
             run-ab-tests-in-test-reserve, launch-or-unpause-campaign,
             auto-create-ads-or-targeting, change-above-ppc-limits,
             send-roi-report-to-client, add-overtime-or-capacity,
-            send-project-plan-to-client, edit-live-site-for-seo,
-            seo-outreach-and-link-work, edit-business-profile,
-            send-ranking-report-to-client,
+            send-project-plan-to-client, show-service-update,
+            edit-live-site-for-seo, seo-outreach-and-link-work,
+            edit-business-profile, send-ranking-report-to-client,
             pause-own-social-schedule-and-replies,
             publish-post-in-released-calendar,
             publish-post-made-after-calendar-release,
@@ -4283,6 +4283,9 @@ the release.
   (shown-to-client)
   - level 0: alone; level 1: alone; level 2: alone
   - not in the product: do not request it
+- `show-service-update`: Show the client an update on the one service they
+  bought (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 
 Open to every role, alone at every level: `read-analyse-and-draft`,
 `hand-off-and-log`, `sign-off-or-return`.
