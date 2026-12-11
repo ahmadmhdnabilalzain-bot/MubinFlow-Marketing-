@@ -2833,3 +2833,18 @@ The owner's words are in
 - **Meaning**: the cap of 15 parallel sub-sessions (4bz) rises to 30.
   The lead keeps up to 30 workers busy on non-overlapping units while
   work remains, with the same 5-minute check.
+
+### 4dk. Prompts are a method, not a library (owner, 2026-12-11)
+
+- **Owner's words**: "When it comes to prompts. I believe its not about
+  copy and paste blindly, you should basically generalize the concept
+  so that it works with whatever media created needed. So basically
+  you need to reverse engineer the process"
+- **Meaning**: the samples, recipes and cookbook are evidence, not
+  templates. From them we derive the method: why each move works, as
+  rules that hold for any piece. A prompt is then built from the brief
+  through that method, for any media type and any model, including a
+  kind of piece no sample shows. The recipes become worked examples of
+  the method. The code builds prompts from a structured spec through
+  one shared grammar, with a thin layer per model family, and can take
+  any reference piece apart into the same spec.
