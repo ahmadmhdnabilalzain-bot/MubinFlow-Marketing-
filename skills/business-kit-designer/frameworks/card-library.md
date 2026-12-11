@@ -1,16 +1,18 @@
-# Framework: business card library, index
+# Framework: card production notes by category, index
 
 Verified: 2026-12-11
 
 ## When to use it
 
-Before any card is drawn (step 3 of
-[make the business card](../playbooks/make-the-business-card.md)).
-The library holds design patterns by business category, in our
-own words, drawn from open printers' guides as inspiration (ledger
-4ed) [S13][S14][S15][S16].
-It records techniques, never a design: nothing here is to be rebuilt
-as a copy, and no pattern is named as ours.
+After the direction is chosen and the card has its idea
+([find the direction](../playbooks/find-the-direction.md),
+[studied cards](studied-cards.md)). These notes hold production
+patterns by business category, in our own words, drawn from open
+printers' guides (ledger 4ed) [S13][S14][S15][S16]: which stock,
+finish, Arabic handling and print line suit a category. They show a
+competent printed card, not a designed one; a card picked from them
+alone is the average. Do not start here, and never rebuild a pattern
+as a design.
 
 ## The groups
 
@@ -27,16 +29,14 @@ Ids: C contracting, H health, O hospitality, P professional services,
 T trade, R retail, F food, B beauty, G fitness, D studios, A property,
 M field services, K technology, E eco.
 
-## How to pick two
+## How to use a pattern
 
 1. Find the client's category; if none fits, take the nearest and say so.
-2. Choose two patterns that differ in one clear way (stock, layout or
-   language handling), so the client can choose by hand and eye.
-3. Read each pattern's "Not for" line against the client; drop it on a
-   clash.
-4. Check the Arabic line and the print line of each against the signed
-   data sheet and the printer's sheet.
-5. Record the two ids in the job note; draw only after that.
+2. Read the patterns whose stock or finish is close to the chosen
+   direction, for their print line and their "Not for" line.
+3. Check the Arabic line and the print line against the signed data
+   sheet and the printer's sheet.
+4. Note in the job note which production choices you took and why.
 
 ## Rules that hold for every pattern
 

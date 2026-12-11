@@ -273,3 +273,50 @@ those opened again for this pack are listed.
 - supports: the search path was not read as the brief says; the tag page
   loaded once and showed mostly websites and pitch decks, so no pattern
   was taken from it
+
+## S71
+- title: Arabic and Persian Layout Requirements
+- publisher: W3C Internationalization Working Group
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: Arabic lines normally right aligned; the six mechanisms
+  for changing line width; rivers and uneven colour from word spacing;
+  kashida, its limits and preferred joins; one kashida per word as a
+  preference; curved kashida; tatweel as a fixed-width character; the
+  last line of a justified paragraph; joining forms
+
+## S72
+- title: Takumi, project README
+- publisher: kane50613 (GitHub), licence MIT or Apache-2.0
+- url: https://raw.githubusercontent.com/kane50613/takumi/master/README.md
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: renders JSX, HTML and CSS to images and paged PDF without
+  a headless browser; text shaping by HarfRust; read for capability
+  only, nothing copied
+
+## S73
+- title: raqim-kashida, project README
+- publisher: Alif Type (GitHub), licence MIT
+- url: https://raw.githubusercontent.com/aliftype/raqim-kashida/main/README.md
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: kashida insertion points and priorities found from text
+  alone, without fonts or shaping; justification left to the caller;
+  priorities 0 to 9 and blocked points; length-dependent priority; no
+  point after a right-joining letter or across a ZWNJ; read for
+  method only, no pattern set copied
+
+## S74
+- title: Paged.js, home page
+- publisher: Paged.js
+- url: https://pagedjs.org/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: an open-source JavaScript library that transforms an HTML
+  document into print-ready PDF

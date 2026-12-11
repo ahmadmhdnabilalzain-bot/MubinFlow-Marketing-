@@ -41,6 +41,33 @@ standard band (14 pages) in two editions.
 Three lines wait for the client; the print file for the doctor cards is
 not made until the titles are `confirmed by client`.
 
+## The direction
+
+- First reader: a patient or a corporate health buyer, deciding whether
+  to book; Arabic edition first for Arabic readers.
+- Read: `punch-moral-education.md` (quiet, technical, large thin
+  numerals), `lomax-teach-plus.md` (many faces, no poster child) and
+  `doctors-studio.md` from the cards (softness where the category is
+  sharp), all in the studied library.
+- The average version we left: a smiling stock model on the cover, a
+  teal gradient, a row of treatment icons, before-and-after pairs, the
+  Arabic flipped from the English with stretched spaces.
+- Directions written: eight. Built: two. A, the soft arc of the cloud in
+  the signed mark becomes the frame for every portrait and the rule
+  under every heading, on warm uncoated stock with one blush accent.
+  B, the profile as a consultation card: one question a patient asks
+  per spread, answered in plain words.
+- Chosen: A, with B's questions kept as the headings of pages 6 and 7.
+  Reason: the three doctors are the proof, and the arc lets fourteen
+  staff portraits read as one calm set; the client's reception staff
+  can say "the cloud holds everyone".
+- The loud spread: pages 4 and 5, the doctors, reversed on the blush.
+- Numbers as pictures: "3 doctors" and "1 clinic, Jumeirah" at page
+  size on page 3; nothing else is large.
+- Arabic: titles at the scale of the English, body right-aligned and
+  ragged; page 3's single long paragraph justified by kashida, the
+  clinic's name untouched.
+
 ## The profile page plan
 
 1. Cover: the name in Arabic and English, the mark, "Dermatology and
@@ -79,8 +106,10 @@ the attested-usage sheet is attached.
 
 ## Checks run
 
-Contact lines matched the sheet by a second pass; QR decoded and scanned
-on two phones; Arabic edition read back for joins and dots; the web PDF
+Contact lines matched the sheet by the automated second pass; QR decoded
+and scanned on two phones; Arabic pages rendered and read back by
+`packages/arabic-check`, passed at every size; wording checked by
+automated readers; thumbnail sheet matches the pace plan; the web PDF
 under 10 MB; DOCX source opened in Word and Google Docs; preflight
 saved. Three items remain `to confirm`, so the doctor cards stay
 unprinted.
