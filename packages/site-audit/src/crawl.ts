@@ -13,7 +13,9 @@ export interface Bad { url: string; status: number; why: string;
 export interface Crawl { pages: Facts[]; bad: Bad[];
   skipped: { url: string; why: string }[]; files: Files;
   /** Each internal target and the pages that link to it. */
-  refs: Map<string, string[]>; attempted: Set<string> }
+  refs: Map<string, string[]>; attempted: Set<string>;
+  /** True when the page cap stopped the crawl with pages unread. */
+  capped: boolean }
 
 function enqueue(c: Crawl, q: string[], seen: Set<string>, host: string,
   from: string, hrefs: string[]): void {
@@ -66,7 +68,7 @@ export async function crawl(f: Fetcher, start: string, max: number):
   const host = new URL(start).hostname;
   const files = await readFiles(f, start);
   const c: Crawl = { pages: [], bad: [], skipped: [], files,
-    refs: new Map(), attempted: new Set() };
+    refs: new Map(), attempted: new Set(), capped: false };
   const seen = new Set<string>([keyOf(start)]);
   const q: string[] = [keyOf(start)];
   let sitemapDone = false;
@@ -85,6 +87,7 @@ export async function crawl(f: Fetcher, start: string, max: number):
       enqueue(c, q, seen, host, "", files.urls);
     }
   }
+  c.capped = q.length > 0;
   for (const b of c.bad) b.from = c.refs.get(b.url) ?? [];
   return c;
 }

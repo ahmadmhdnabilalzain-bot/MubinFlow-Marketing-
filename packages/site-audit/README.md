@@ -68,3 +68,30 @@ The tests serve a fixture site on 127.0.0.1 with planted faults
 It reuses `site-judge`'s browser, numbers and sizes, `web-read`'s pace,
 address check and agent name, and `site-look`'s door, guard, robots,
 sitemap, hreflang and JSON-LD readers.
+
+## Round 53 additions
+
+Checks added to the audit: redirect loops (a loop is caught while the
+hops are followed), temporary redirects, soft 404s (a "not found"
+title or heading on a 200, or almost no text; plus a probe that asks
+for an address that cannot exist), orphan pages (listed in the sitemap,
+linked from no page; skipped when the page cap stopped the crawl) and
+English and Arabic pair checks (language code and region, x-default,
+declared language against the page's own `lang`, return and self
+links, canonical clashes: `src/hreflang-pairs.ts`).
+
+Site move: `site-audit move <old-url> <new-url>` reads both sites and
+prints `old<TAB>new<TAB>band<TAB>confidence` per match. The mapper
+(`src/mapper.ts`) scores path likeness and word overlap on the page's
+title, heading and text (rare words count more), keeps Arabic with
+Arabic, and gives a band: exact, high, medium, low, none. `none` has no
+target and is listed for a person to place. `checkRules` rejects loops,
+chains, self-moves and one address with two targets. The map is a
+proposal: read every `low` and `none` row before it goes live.
+
+Choices made: crawlee and linkinator were not added. The crawl here is
+paced to a request a second, obeys robots.txt, refuses private
+addresses at every redirect and caps bytes; crawlee would need all of
+that rebuilt on top, so it does not beat our crawl. Broken links and
+pictures are already checked with HEAD requests. Ideas only were taken
+from advertools and seonaut (MIT); no code was copied, so no NOTICE.

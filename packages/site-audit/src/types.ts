@@ -43,6 +43,8 @@ export interface Facts {
   /** Latin digits, Arabic-Indic digits and Arabic letters in the text. */
   digits: { latin: number; arabic: number; letters: number };
   contact: boolean; formCount: number;
+  /** Visible text, cut at 3000 characters, and its full length. */
+  text: string; textLength: number;
 }
 
 export interface AuditOptions {

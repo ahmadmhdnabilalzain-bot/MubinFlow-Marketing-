@@ -5,6 +5,10 @@ import { checkHreflang } from "../../site-look/src/audit-hreflang";
 import { allowed as robotsAllowed } from "../../site-look/src/audit-robots";
 import type { Crawl } from "./crawl";
 import { Disallowed, type Fetcher } from "./fetch";
+import { checkPairs } from "./hreflang-pairs";
+import { orphans } from "./orphans";
+import { temporary } from "./redirects";
+import { probePath, soft404 } from "./soft404";
 import { Bag } from "./rules";
 import { keyOf, sameSite } from "./site";
 import type { Facts, Got } from "./types";
@@ -46,6 +50,8 @@ function errors(bag: Bag, c: Crawl, start: string): void {
   for (const b of c.bad) {
     if (b.url === keyOf(start)) bag.add("home-unreachable", { url: b.url,
       value: b.why });
+    else if (b.why.startsWith("redirect loop")) bag.add("redirect-loop", {
+      url: b.url, value: b.why });
     else if (b.from.length === 0) bag.add("page-error", { url: b.url,
       value: b.why });
     else for (const from of b.from) bag.add("broken-link", { url: from,
@@ -120,6 +126,38 @@ function languages(bag: Bag, pages: Facts[]): void {
   { url: x.page, element: "link[rel=alternate][hreflang]", value: x.text });
 }
 
+const NEW_PAIRS: Record<string, string> = { code: "hreflang-language-code",
+  "no-x-default": "hreflang-no-x-default",
+  "lang-mismatch": "hreflang-lang-mismatch" };
+
+function pairs(bag: Bag, pages: Facts[]): void {
+  for (const x of checkPairs(pages)) {
+    const id = NEW_PAIRS[x.kind];
+    if (id !== undefined) bag.add(id, { url: x.page,
+      element: "link[rel=alternate][hreflang]", value: x.text });
+  }
+}
+
+function shape(bag: Bag, c: Crawl, start: string): void {
+  for (const p of c.pages) {
+    const why = soft404(p, keyOf(p.url) === keyOf(start));
+    if (why !== null) bag.add("soft-404", { url: p.finalUrl, value: why });
+    if (temporary(p.chain)) bag.add("redirect-temporary", { url: p.url,
+      value: `${p.chain[0]?.status} to ${p.finalUrl}` });
+  }
+  for (const u of orphans(c)) bag.add("orphan-page", { url: u,
+    value: "in the sitemap, no page links to it" });
+}
+
+async function probe(bag: Bag, f: Fetcher, start: string): Promise<void> {
+  const u = new URL(probePath(), start).href;
+  try {
+    const g = await f.get(u);
+    if (g.status === 200) bag.add("soft-404-probe", { url: u,
+      value: "an address that cannot exist answered 200" });
+  } catch { /* barred or no answer: nothing to say */ }
+}
+
 /** The site-wide checks; these read a little more than the crawl. */
 export async function siteChecks(bag: Bag, f: Fetcher, c: Crawl,
   start: string, max: number): Promise<void> {
@@ -127,11 +165,14 @@ export async function siteChecks(bag: Bag, f: Fetcher, c: Crawl,
   sitemapUrls(bag, c);
   errors(bag, c, start);
   languages(bag, c.pages);
+  pairs(bag, c.pages);
+  shape(bag, c, start);
   const home = c.pages.find((p) => keyOf(p.url) === keyOf(start));
   if (home && !home.contact) bag.add("no-contact-route", {
     url: home.finalUrl, element: "a[href^=tel:], a[href^=mailto:], form" });
   if (home) {
     await https(bag, f, start);
+    await probe(bag, f, start);
     await links(bag, f, c, max);
     await pictures(bag, f, c.pages, max);
   }
