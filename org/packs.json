@@ -113,7 +113,6 @@
       "minSources": 22,
       "templates": [
         "design-deliverable",
-        "production-plan",
         "assessment-design"
       ]
     },
@@ -257,6 +256,16 @@
       "minSources": 15,
       "templates": [
         "generation-plan"
+      ]
+    },
+    "film-producer": {
+      "kind": "role",
+      "minPlaybooks": 7,
+      "minFrameworks": 7,
+      "minExamples": 1,
+      "minSources": 0,
+      "templates": [
+        "production-plan"
       ]
     },
     "film-editor": {

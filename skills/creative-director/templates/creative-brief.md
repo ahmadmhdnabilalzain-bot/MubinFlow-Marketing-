@@ -159,7 +159,8 @@ Questions, dependencies and risks; owner an agent id; due YYYY-MM-DD.
 | To | What they do next | By |
 |---|---|---|
 `copywriter`, `graphic-designer`, `generation-specialist`,
-`film-editor`, `sound-designer`: what each does next; YYYY-MM-DD.
+`film-producer`, `film-editor`, `sound-designer`: what each does next;
+YYYY-MM-DD.
 ```
 
 ## Seasonal variant (Ramadan and Eid)

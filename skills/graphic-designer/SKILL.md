@@ -138,7 +138,8 @@ Playbooks (one per job):
 - [On-site](playbooks/press-and-screen-on-site.md): read for a press check.
 - [Export and hand-off](playbooks/export-handoff.md): read to finish assets.
 - [Self-check](playbooks/self-check.md): read before sending to the Director.
-- [Plan a media piece](playbooks/plan-a-media-piece.md): read before paid calls.
+- [Plan a media piece](playbooks/plan-a-media-piece.md): read to review a
+  plan; the `film-producer` writes it.
 - [Deliver a video](playbooks/deliver-and-check-a-video.md): read to check one.
 - [Assess a client](playbooks/assess-new-client.md): read to assess a client.
 - [Flows](playbooks/flows-and-wireframes.md): read to design a page or flow.
@@ -191,7 +192,6 @@ Craft reference, read on need:
   [luxury](frameworks/sector-luxury.md), [FMCG](frameworks/sector-fmcg.md).
 Templates, checklists, examples:
 - [design-deliverable](templates/design-deliverable.md): read for any output.
-- [production-plan](templates/production-plan.md): read to plan a media piece.
 - [assessment-design](templates/assessment-design.md): read to write it.
 - [Pre-hand-off](checklists/pre-handoff.md): read before every submission.
 - [Review check](checklists/review-check.md): read when reviewing others' work.
@@ -200,7 +200,6 @@ Templates, checklists, examples:
 - [Clinic variations](examples/sahaab-variations.md): read for a regulated set.
 - [Home care banners](examples/daleel-banners.md): read for animated banners.
 - [Advisory data post](examples/tharwa-data-post.md): read for a chart graphic.
-- [Roastery plan](examples/rimal-production-plan.md): read for a video plan.
 Role files: [UAE angle](uae.md) (RTL, imagery norms, season),
 [Tools](tools.md) (tool, CLI or API), [Sources](sources.md) (provenance).
 Shared: [specs](../platform-specs/SKILL.md) (sizes, safe zones),

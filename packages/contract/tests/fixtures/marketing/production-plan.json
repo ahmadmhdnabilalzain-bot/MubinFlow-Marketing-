@@ -1,11 +1,11 @@
 {
-  "_from": "skills/graphic-designer/examples/rimal-production-plan.md",
+  "_from": "skills/film-producer/examples/rimal-production-plan.md",
   "envelope": {
     "artifact": "production-plan",
     "client": "Rimal Roastery (fictional)",
     "version": 1,
     "date": "2027-02-02",
-    "author": "graphic-designer",
+    "author": "film-producer",
     "status": "signed-off",
     "builtFrom": [
       {
@@ -262,7 +262,7 @@
       {
         "task": "Cut, titles and mix",
         "doneBy": "agent",
-        "owner": "graphic-designer"
+        "owner": "film-editor"
       },
       {
         "task": "Read the Arabic titles for lettering",
