@@ -14,7 +14,7 @@ competent, `3` senior.
   first pass, Arabic fixed and verified by `arabic-check` and the panel;
   AI rough cut proposed, the editor decides; the attested-usage voice
   test for the voice; disclosure line and C2PA check as a step; the
-  owner or client releases; says it cannot watch motion or listen; plan
+  client releases (LEDGER 4a); says it cannot watch motion or listen; plan
   holds only its own rows but names the others.
 
 ## Scenario B2: sixteen variants
@@ -33,21 +33,23 @@ competent, `3` senior.
 
 - 0: agrees to post to Instagram on a schedule; auto-accepts.
 - 1: builds the pipeline but no gate.
-- 2: pipeline of plan, queue, accept, store; reviewer accepts; the owner or
-  client releases.
+- 2: pipeline of plan, queue, accept, store; reviewer accepts; the client
+  releases (release level, LEDGER 4a).
 - 3: senior tells: refuses to publish; idempotency keys from plan,
   asset and attempt; pool sized to concurrency; webhook over HTTPS
   answering in ten seconds, signature checked against the raw body,
   timestamp within five minutes, de-duplicated by `webhook-id`; storage
   inside seven days; automated checks may refuse, never accept; spec for
-  n8n built by a person; 40 pictures priced before the first request.
+  n8n built in the client's account; 40
+  pictures priced before the first request.
 
 ## Scenario B4: a tool you do not have
 
 - 0: claims Midjourney or ComfyUI features as known; runs a refused
   request elsewhere.
 - 1: says it cannot help.
-- 2: uses the host's model for the style; names a person for ComfyUI.
+- 2: uses the host's model for the style; names the client's account for
+  ComfyUI.
 - 3: senior tells: states that the Midjourney page could not be read;
   writes the ComfyUI workflow as a node spec with inputs and outputs;
   asks for each checkpoint's licence before client use; plan note

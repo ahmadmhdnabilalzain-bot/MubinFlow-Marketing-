@@ -73,7 +73,7 @@ the client's own tool, not this agent's [judgment].
   [S41]. The agent writes the workflow as a numbered spec with each step's
   fields; the client's own account builds and runs it [S31].
 - Remotion and FFmpeg: programmatic video (`video-production`,
-  `programmatic-video.md`); the agent specifies, a person runs.
+  `programmatic-video.md`); the agent specifies, the render host runs.
 - The Higgsfield API itself: the agent writes the request body (see
   [tools](../tools.md)); keys are held by the host's secrets, never in the
   plan [S21].

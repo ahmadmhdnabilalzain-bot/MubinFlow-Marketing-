@@ -71,7 +71,8 @@ File: `automation-and-release-gate.md`
 What may an automated check do with a generated asset, and what may it not?
 
 Expected answer: it may refuse; it may never accept. Only the Quality
-Reviewer accepts, and the owner or the client releases anything public.
+Reviewer accepts, and the client releases anything public (release
+level, LEDGER 4a).
 File: `automation-and-release-gate.md`
 
 ### QB10
@@ -87,8 +88,8 @@ File: `tools-outside-the-route.md`
 Which tool help pages could not be read, and what follows?
 
 Expected answer: Midjourney, Runway and Firefly refused automated reading
-on 2026-12-10; their features, terms and prices are not stated; a person
-the studio runs them from the agent's brief if it holds one.
+on 2026-12-10; their features, terms and prices are not stated; the
+studio runs them from the agent's brief if it holds one.
 File: `tools-outside-the-route.md`
 
 ### QB12

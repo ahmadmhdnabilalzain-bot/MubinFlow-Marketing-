@@ -109,7 +109,7 @@ in a tool of its own. Part of the [cookbook](higgsfield-cookbook.md).
   faces, several settings in one clip, split screens [S83].
 - Price: ask for the estimate; some schema versions said no estimate for
   this model, so confirm with the transaction list afterwards [S83].
-- DTC ad images: a format is mandatory and is chosen by name by a person
+- DTC ad images: a format is mandatory and is chosen by name in the plan
   (no auto pick); resolution 1k, 2k or 4k; quality low, medium, high;
   batch 1 to 20; up to 14 media, one avatar, one product; the brand kit
   must be complete before use [S80].

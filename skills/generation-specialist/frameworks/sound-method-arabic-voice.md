@@ -201,5 +201,5 @@ separate voice, standard Arabic with one colloquial closing phrase;
 price spoken as words after a test of one price; a 76 bpm instrumental
 bed with oud and soft percussion, set 16 dB under the voice; proof of 12
 s checked by transcript and accent rating; the Arabic editor attests the
-line; the film is released only after the automated readers have
-listened.
+line; the film goes to the client for release (LEDGER 4a) only after the
+automated readers have listened.
