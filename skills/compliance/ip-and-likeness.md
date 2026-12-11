@@ -12,8 +12,8 @@ Source quality, read first:
   on an Abu Dhabi government site [S81]. The trade mark text read is
   an English copy held by FAOLEX [S82]. Neither came from the
   official legislation portal, which refused automated access.
-- Quote an article number to a person only as "per the translation
-  checked 2026-12-06"; counsel confirms against the Arabic text.
+- Quote an article number to a person only as "per the translation checked
+  2026-12-06"; the client's lawyer confirms in writing against the Arabic text.
 - Implementing regulations and later amendments were not read.
   Where a rule depends on them, this file says so.
 
@@ -47,7 +47,7 @@ is not cleared.
 - Economic rights run for the author's life plus 50 years; works
   of applied art run 25 years from first publication [S81] Art 20.
   Do not assume an old image is free. Check the author's death year
-  and the first-publication year, then ask a person if either is
+  and the first-publication year, then ask the client in writing if either is
   unknown.
 - Ideas and methods are free; their expression is not [S81] Art 3(1).
   A competitor's campaign idea may be copied in concept; its
@@ -102,7 +102,7 @@ Decision rule for a new client name, slogan or logo:
 1. Search the Ministry register for the word and its Arabic
    rendering in the client's classes [judgment]. Not done: stop.
 2. Any identical or close mark in the same or related class: do not
-   launch; hand to counsel.
+   launch; leave it out and ask the client for their lawyer's written answer.
 3. No hit: tell the client the search is not clearance, and that
    filing is a separate step for their trade mark agent.
 
@@ -220,7 +220,7 @@ Clear to publish only if all hold:
    unless section 3 or the other file permits it.
 4. The asset log is saved with the campaign.
 
-Stop and send to a person when:
+Hold the item and ask the client in writing when:
 - An owner cannot be found or does not reply: do not publish.
 - A competitor's, celebrity's or landmark's name, face or logo is
   the hook of the creative.
@@ -233,7 +233,7 @@ Stop and send to a person when:
 
 When the standard move (ask permission by direct message) is wrong:
 the creator is a minor, or the owner is a government body, a ruler's
-office or a competitor. Go through the client and a person.
+office or a competitor. Go through the client in writing.
 
 ## 9. Worked example (fictional)
 
@@ -256,5 +256,5 @@ the background, and a skyline cut-away with Burj Khalifa to say
 
 This tells the agent what to check. It does not clear the content.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

@@ -89,9 +89,9 @@ Consumer-law basics are in
 - The Guide bars false or unrightfully formulated marks, signs or
   images. A fabricated or stock-photo "customer" with a real-sounding
   name fits that bar. [S18]
-- Regulated sectors: a patient testimonial, before-and-after image or
-  outcome claim sits under the healthcare file and usually needs the
-  regulator's approval first. Stop and ask. [judgment]
+- Regulated sectors: a patient testimonial, before-and-after image or outcome
+  claim sits under the healthcare file and usually needs the regulator's
+  approval first. Hold the item and ask the client in writing. [judgment]
 - Tharwa Advisory: anonymised case studies may not hint at the
   client's identity (sector plus city plus size can identify). Never
   promise a tax outcome. [judgment]
@@ -171,7 +171,7 @@ the UAE, way better than [rival]. Use code LAYLA for 20% off."
 Result: a creator brief with approved claims, label wording and
 permit proof attached.
 
-## 8. Stop and ask a person when
+## 8. Hold the item and ask the client in writing when
 
 - A named competitor appears in a comparison.
 - A rank claim has no independent source: not confirmed, so no
@@ -183,5 +183,5 @@ permit proof attached.
 - A creator will not show a permit or will not use the label.
 - Any complaint, takedown notice or regulator contact.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

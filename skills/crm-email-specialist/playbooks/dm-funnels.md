@@ -164,5 +164,5 @@ A funnel spec in the client file, attached to the `lifecycle-map` or the
 - Contacts added to the newsletter because they commented.
 - A giveaway keyword with no permit.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

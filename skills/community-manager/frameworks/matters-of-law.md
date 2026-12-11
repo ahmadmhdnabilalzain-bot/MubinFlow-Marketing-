@@ -41,7 +41,7 @@ issue a verdict.
    a data request, level 4 for a lawyer, a regulator or a threat;
    content about the state or religion is hidden on sight and told up
    inside the hour (see [escalation](escalation-speed.md)).
-5. Move the person private and let the client contact or counsel
+5. Move the person private and let the client contact or their lawyer
    answer. A person releases the answer.
 6. Do not hide or delete the comment unless a written rule lists it or
    the Account Manager says so; a deleted legal threat looks like
@@ -79,7 +79,7 @@ Under a Tharwa Advisory post on VAT: "You gave me wrong advice and I
 lost AED 12,000. I will report you." Signals: money loss, a threat to
 report, advice. Level 4 to the Account Manager and the managing
 partner: public line of one sentence; screenshot; no reply to the
-amount. The client's counsel decides what is said next.
+amount. The client's lawyer decides what is said next.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

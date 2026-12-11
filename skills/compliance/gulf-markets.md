@@ -60,9 +60,9 @@ The UAE permit is no cover elsewhere: see
 - Primary text still needed: the Gazette issue 1811 text. The
   Gazette site refused the connection; the source here is a law firm's
   summary of it. [unverified]
-- Rule for the agent: plan Kuwait creator work on the disclosure duty
-  now and put a licence clause in the contract from the effective date.
-  Any Kuwait plan for spring 2027 or later goes to a person first.
+- Rule for the agent: plan Kuwait creator work on the disclosure duty now and
+  put a licence clause in the contract from the effective date. Any Kuwait plan
+  for spring 2027 or later waits for the client's written answer.
 
 ## Oman: Media Law executive regulations
 
@@ -81,7 +81,7 @@ The UAE permit is no cover elsewhere: see
   2025, not the Gazette text. [unverified] Primary text still needed.
 - The two Oman regimes (the influencer licence and this Media Law
   licence) and which covers a paid brand post are not settled; see
-  gcc-markets `oman.md`. Ask counsel.
+  gcc-markets `oman.md`. Ask the client for their lawyer's written answer.
 - Rule for the agent: an Oman creator needs a licence the Ministry
   recognises, and the number goes in the brief. A UAE creator is not
   licensed for Oman by the UAE permit.
@@ -94,5 +94,5 @@ The UAE permit is no cover elsewhere: see
 3. If the creator's licence for that market cannot be shown, do not
    brief or pay; send the question to the account manager.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

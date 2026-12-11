@@ -68,8 +68,8 @@ Children: the rules are in [ip-and-likeness-more.md](ip-and-likeness-more.md)
 section 4: written release by a parent or guardian, no name, school,
 place or exact age, no repost of a customer's post showing a child.
 What it adds here:
-- Check who may sign. A parent's signature is not enough where there is
-  doubt over custody or guardianship; stop and ask a person.
+- Check who may sign. A parent's signature is not enough where there is doubt
+  over custody or guardianship; hold the item and ask the client in writing.
 - A parent or guardian is present for the whole shoot. [judgment]
 - A child does not endorse or "review" a product, and does not act out
   a result (a skin, weight, dental or learning result). [judgment]
@@ -113,7 +113,7 @@ What to do:
    person on how to be shown. [judgment]
 6. Sector files lead: patients and the clinic's rules are in
    [healthcare advertising](healthcare-advertising.md).
-7. Any doubt: stop and ask a person.
+7. Any doubt: hold the item and ask the client in writing.
 
 ## 4. Voice and likeness: never cloned without written consent
 
@@ -145,9 +145,10 @@ sensitive. Rules:
 6. **Staff and creators**: the employer cannot consent for them. Get
    the person's own written consent, and do not make withdrawal a cost.
 7. **The dead and the absent**: no cloning of a deceased person or a
-   person who cannot be reached; stop and ask a person.
-8. **Public figures, rulers, clergy, politicians, athletes, creators**:
-   stop and ask a person; see [AI-generated content](ai-generated-content.md).
+   person who cannot be reached; hold the item and ask the client in writing.
+8. **Public figures, rulers, clergy, politicians, athletes, creators**: hold the
+   item and ask the client in writing; see [AI-generated
+   content](ai-generated-content.md).
 9. **Replication needs the speaker's own consent recording.** Some
    voice tools ask for a clip of the same adult reading a fixed consent
    sentence beside the reference clip (Gemini speech pack, read on the
@@ -205,5 +206,5 @@ voice from last year's webinar.
    rules in the AI content file apply to the finished video.
 4. A person at Tharwa releases it.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

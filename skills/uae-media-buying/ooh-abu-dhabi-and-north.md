@@ -62,5 +62,5 @@ system: see [outdoor in Dubai](ooh-dubai.md).
 - A reseller's reach is shown for a month; your flight is two weeks:
   prorate and ask for a weekly number [judgment].
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

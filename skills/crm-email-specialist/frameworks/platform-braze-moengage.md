@@ -29,10 +29,10 @@ in [CRM platforms](crm-platforms-gulf.md).
   be moved to another data centre; sign up in the right one first
   [S108]. Every API call must use the host of the account's data
   centre [S108].
-- So a client whose contract demands UAE-hosted data cannot have
-  either. Say so in writing before any trial starts, and route the
-  legal question to a person
-  ([compliance](../../compliance/SKILL.md) data-protection file).
+- So a client whose contract demands UAE-hosted data cannot have either. Say so
+  in writing before any trial starts, and leave the claim out and ask the client
+  for their lawyer's written answer ([compliance](../../compliance/SKILL.md)
+  data-protection file).
 
 ## 3. Braze spec
 
@@ -127,5 +127,5 @@ and the review date.
 - Using frequency capping where the real fault is send size.
 - Expecting a 30-day SMS cap in a tool limited to seven days.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

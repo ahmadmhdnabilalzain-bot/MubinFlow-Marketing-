@@ -24,8 +24,8 @@ what may be uploaded to a tool is in
   this file is a house rule tagged [judgment]. A contract, a regulator's
   rule or a hold from a claim overrides it.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.
 
 ## 2. Four access levels
 
@@ -74,7 +74,7 @@ Rules:
   public, no teaser, no creator seeding and no press copy before it.
   Done when the embargo is on the schedule the person released.
 - A leak: stop, do not delete or edit, preserve what you hold, tell the
-  managing director now (see [stop rules](stop-rules.md) rule 1 for
+  client now (see [stop rules](stop-rules.md) rule 1 for
   regulator contact; the same preserve-first habit applies).
 - Launch or cancel day: reduce access to what live operation needs and
   move the campaign to its retention clock (section 4).
@@ -114,8 +114,8 @@ the operator's setting wins. The clock starts on the trigger named.
   register.
 
 Never delete when: a regulator, court, police or lawyer has made
-contact, or a complaint about the content is open. Preserve and send to
-the managing director (see [stop rules](stop-rules.md)).
+contact, or a complaint about the content is open. Preserve and tell
+the client (see [stop rules](stop-rules.md)).
 
 ## 5. Minimise at capture and at handover
 
@@ -192,5 +192,5 @@ the cut.
 3. The colourist is removed on delivery day and the link is switched
    off. Omar signs the close-out list.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

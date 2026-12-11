@@ -79,13 +79,12 @@ unpaid: the relationship is what the audience would want to know.
   creator's own experience only ("my experience" for what they did)
   [judgment]. A sponsored post may not be written to look like an
   independent review.
-- **Opinion**: no label if no relationship; no wording that suggests
-  expertise or testing that did not happen; no "guaranteed" or
-  comparative claim without the evidence file (see
-  [comparative and endorsements](comparative-and-endorsements.md)). A
-  person who is a professional (doctor, adviser) speaking about a
-  product in their field falls under the sector file: stop and ask a
-  person.
+- **Opinion**: no label if no relationship; no wording that suggests expertise
+  or testing that did not happen; no "guaranteed" or comparative claim without
+  the evidence file (see [comparative and
+  endorsements](comparative-and-endorsements.md)). A person who is a
+  professional (doctor, adviser) speaking about a product in their field falls
+  under the sector file: hold the item and ask the client in writing.
 - **Demonstration**: real product and settings; named conditions; "dramatised",
   "simulated" or "results vary" labels where true (see the creative
   director's honest-picture framework); no generated image shown as
@@ -188,5 +187,5 @@ Layla's roaster demo.
    superlative.
 5. The agency saves a screenshot of the live post and checks it weekly.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

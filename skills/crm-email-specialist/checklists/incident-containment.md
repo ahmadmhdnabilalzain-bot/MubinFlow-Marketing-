@@ -32,7 +32,7 @@ a time; a gap is written as "not known".
 
 - [ ] Client contact told within the hour (S1 or S2), no blame, no
       admission, no legal view
-- [ ] Managing director involved if law or a regulator may apply
+- [ ] Client told in writing if law or a regulator may apply; sends held
 - [ ] Nobody outside the client's decision contacted
 - [ ] Correction decision recorded: sent / not sent, who decided
 - [ ] Next update time given

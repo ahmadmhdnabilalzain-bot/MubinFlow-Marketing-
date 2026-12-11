@@ -120,5 +120,5 @@ a sync and master licence for broadcast, or a library track licensed for
 radio. The cafe's own playlist is a venue question: tell Rimal the
 Guide exists, that fees are on hold, and where to ask [S156].
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

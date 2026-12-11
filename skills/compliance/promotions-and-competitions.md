@@ -154,8 +154,9 @@ does not decide whether something is a prize draw. [S15]
   element for competitions and generally refused raffles where
   entrants simply buy tickets. Do not use "skill" to avoid a permit;
   a chance element is what the ADGM text tests. [S19][S15][judgment]
-- Pay-to-enter with a chance prize is the high-risk shape. Free-entry
-  with purchase-optional can still be a draw. Stop and ask. [S15][judgment]
+- Pay-to-enter with a chance prize is the high-risk shape. Free-entry with
+  purchase-optional can still be a draw. Hold the item and ask the client in
+  writing. [S15][judgment]
 - Entry mechanics that fit permits: mechanism stated, prize in kind
   or voucher, draw date fixed, winners announced with name. [S16]
 - Public terms: dates, eligibility, number and value of prizes,
@@ -196,7 +197,7 @@ package, worth AED 3,000. Follow, tag two friends, share to story."
 Result: nothing is posted until the permit number and medical
 sign-off are both in hand.
 
-## 10. Stop and ask a person when
+## 10. Hold the item and ask the client in writing when
 
 - No permit reference is supplied.
 - Cash, gold, cars or alcohol, tobacco or medicines as prizes.
@@ -211,5 +212,5 @@ Fundraising may need a separate permit from the charity regulator
 as well [unverified: no page on it was read]. Confirm both with
 the authority before any copy is written. [S19][S20][S21]
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

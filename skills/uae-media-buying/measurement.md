@@ -92,5 +92,5 @@ only, and the report says so [judgment].
   one only).
 - Reading a result before the study has enough responses [S28].
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

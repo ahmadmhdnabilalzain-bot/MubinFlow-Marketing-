@@ -131,8 +131,8 @@ What this means in practice:
   [judgment].
 - Do not use a child's name, school, location or exact age.
 - If a post by a customer shows a child, do not repost it.
-- Any doubt about age, guardianship or custody: stop and ask a
-  person.
+- Any doubt about age, guardianship or custody: hold the item and ask the client
+  in writing.
 
 ## 5. Filming permits, public places and government sites
 
@@ -163,7 +163,7 @@ What this means in practice:
 - Rule: no filming of military or police sites, vehicles, airports,
   embassies, courts or ministries, nor of security incidents and
   damage. Reposts of such images are banned too [judgment].
-  Unsure whether a site counts: stop and ask a person.
+  Unsure whether a site counts: hold the item and ask the client in writing.
 - Incidents and emergencies: do not use images of them as content
   or as a hook.
 
@@ -233,14 +233,14 @@ National Day, Flag Day and Eid greetings:
 - No document read sets the rules for flag-themed adverts on
   National Day [unverified].
 - Safe default: colours-only design, with no flag, emblem, ruler
-  image or anthem; run past a person before it goes live
+  image or anthem; leave it out unless the client confirms in writing
   [judgment].
 - A promo that "celebrates" the nation while selling a product is
   the exact case in the flag guideline [S85]. Do not do it.
 
 ## 8. Stop rules for this topic
 
-Hand to a person when:
+Hold the item and ask the client in writing when:
 - A recognisable person, child, patient or employee is featured
   and no signed release exists.
 - Government, military, police, airport or embassy sites are in
@@ -270,5 +270,5 @@ over Jumeirah.
 
 This tells the agent what to check. It does not clear the content.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

@@ -108,10 +108,10 @@ otherwise. [judgment]
   warning. [S66]
 - Licensed institutions under the CBUAE standards must identify the
   ad as a financial promotion and use plain language. [S65]
-- Licence-number display: I found no rule on an opened page that sets
-  a format or position for a licence number across UAE regulators.
-  Use exactly the wording and placement the client's regulator-approved
-  template gives. If none exists, stop and ask. [unverified]
+- Licence-number display: I found no rule on an opened page that sets a format
+  or position for a licence number across UAE regulators. Use exactly the
+  wording and placement the client's regulator-approved template gives. If none
+  exists, hold the item and ask the client in writing. [unverified]
 - A warning shown only in a story that expires in 24 hours, or after
   a tap, fails the "prominent" test in practice. [judgment] Put it in
   the first frame or the caption's first line, and in the creative
@@ -152,7 +152,7 @@ otherwise. [judgment]
   officer, and keep a record: VARA requires marketing records for at
   least eight years. [S61]
 
-## 8. Decision rules: when to stop and ask a person
+## 8. Decision rules: when to hold the item and ask the client in writing
 
 Stop and send the question, with the draft and the licence documents,
 to the client's compliance officer and the agency lead when:
@@ -207,5 +207,5 @@ version as current; the regimes file says what I could not confirm.
 publication on that product, preserve records and escalate to a
 person. [judgment]
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

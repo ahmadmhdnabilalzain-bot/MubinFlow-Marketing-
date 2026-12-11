@@ -71,7 +71,7 @@ Alcohol and gambling
   lists no UAE entry [unverified for the UAE].
 - Gambling page (December 2026): allowed only in specified markets
   with TikTok certification; the market table was not on the text read.
-  UAE position: [unverified]. Treat as not allowed until a person
+  UAE position: [unverified]. Treat as not allowed until the client in writing
   confirms with TikTok in writing.
 - UAE law restricts both; see the alcohol and gaming files.
 
@@ -186,5 +186,5 @@ Tharwa Advisory on LinkedIn: tax advice is not a restricted category
 on the page read, but any investment content falls under financial
 services [S106]. Keep to education, no promised outcome.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

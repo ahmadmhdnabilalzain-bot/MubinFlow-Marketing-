@@ -53,7 +53,7 @@ step; a person releases the order, the payment and the signature.
   [judgment].
 - Where a media owner refuses proof of play, price a discount of at
   least the delivery risk, or switch seller; escalate to the
-  managing director.
+  client in writing.
 - Ramadan and holiday windows: ask for rate holds in writing and
   date-free creative if the date is still an estimate
   ([uae-market](../uae-market/SKILL.md)).
@@ -86,5 +86,5 @@ Quotes, order, permit evidence, approvals, logs, photos, tear sheets,
 invoices, the read-out. The retention rule is in
 [compliance](../compliance/SKILL.md).
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

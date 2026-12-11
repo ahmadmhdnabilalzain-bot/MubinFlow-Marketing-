@@ -68,17 +68,16 @@ after this point. Done when every item exists or is marked missing.
 
 ## 5. Tell the client (within the hour for S1 and S2)
 
-One message to the client's named contact, with the account manager.
-Fixed shape: what happened (facts, times); who was affected (counts);
-what has been done and when; what we do not yet know; what we need
-from you (a decision, a name); next update time. No blame, no
-guesses, no admission of liability, no legal view (see the stop rules
-in the [compliance](../../compliance/SKILL.md) pack). Never contact the
-affected people or a regulator on your own; the client decides, after a
-person involves the managing director where the law may apply (the
-breach section of the compliance pack's data-protection file). For an
-S1 with personal data: the client's contact is told within 24 hours at
-the latest, in practice the same hour [judgment].
+One message to the client's named contact, with the account manager. Fixed
+shape: what happened (facts, times); who was affected (counts); what has been
+done and when; what we do not yet know; what we need from you (a decision, a
+name); next update time. No blame, no guesses, no admission of liability, no
+legal view (see the stop rules in the [compliance](../../compliance/SKILL.md)
+pack). Never contact the affected people or a regulator on your own; the client
+decides, and where the law may apply the system holds the send and asks the
+client for their lawyer's written answer (the breach section of the compliance
+pack's data-protection file). For an S1 with personal data: the client's contact
+is told within 24 hours at the latest, in practice the same hour [judgment].
 
 ## 6. Decide the correction
 
@@ -87,8 +86,8 @@ the latest, in practice the same hour [judgment].
   slip is not worth a second email: corrections draw complaints too
   [judgment].
 - A wrong advertised price or discount is a consumer-protection
-  question; stop and route to the account manager and managing director
-  (the compliance pack's consumer-protection file). Do
+  question; stop, tell the client in writing and hold the
+  correction (the compliance pack's consumer-protection file). Do
   not promise to honour it or to withdraw it.
 - The correction goes to those who received the error, is prepared for
   a person's release, is short, plain and in the language of the
@@ -180,5 +179,5 @@ An incident note in the client file, using the
 - Treating a deliverability fall as a content problem.
 - Contacting affected people or a regulator without the client.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

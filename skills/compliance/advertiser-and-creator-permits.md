@@ -240,7 +240,7 @@ for every creator, in every market.
   while promoting own business or one they own [S4]. Sponsorship or
   other brands change that.
 - "The client's brand page counts as personal": not stated in the NMA
-  text read [S4]. Ask a person.
+  text read [S4]. Ask the client in writing.
 
 ## Worked example: Sahaab Skin Clinic (fictional)
 
@@ -253,8 +253,8 @@ Faisal wants three Dubai creators to film laser hair removal results.
    in the brief. Before-and-after imagery is restricted (see the
    healthcare file).
 3. Label and disclosure: "Ad" and the clinic relationship [S2].
-4. Stop: Faisal also wants his receptionist to post offers from her
-   own account. Employee posting is unclear [unverified]; ask a person.
+4. Stop: Faisal also wants his receptionist to post offers from her own account.
+   Employee posting is unclear [unverified]; ask the client in writing.
 
 ## Worked example: Daleel Home Care (fictional)
 
@@ -262,9 +262,9 @@ Khalid posts a summer service offer from his personal account. This is
 his own company on a personal account, so the permit exemption fits
 [S4]; the label, claims and sector rules still apply. Mariam posting the
 same offer from her own account is not covered by the exemption as
-read. Ask a person.
+read. Ask the client in writing.
 
-## Stop and ask a person when
+## Hold the item and ask the client in writing when
 
 - The poster is an employee, a brand account, a minor, or a creator
   based abroad.
@@ -272,5 +272,5 @@ read. Ask a person.
 - A fee, fine or deadline is quoted by anyone but the regulator.
 - A notice from the NMA or a competent authority arrives.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

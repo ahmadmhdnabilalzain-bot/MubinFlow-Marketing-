@@ -153,6 +153,28 @@ Verified: 2026-12-11
   client signing in to link an account. Everything else is a
   machine check. Nothing else waits for a person.
 
+## Regulatory holds without a person
+
+Where a pack once said "stop and ask a person" for a permit, a
+complaint to a regulator, a legal letter or a matter of law, the
+automated rule is:
+
+- The system does not proceed with the act that needs the permit or
+  the legal answer. It leaves the claim or post out; the rest of the
+  piece goes on.
+- It tells the client in plain words what is needed from them: their
+  own permit number, their written approval, or their lawyer's
+  answer. It names the safe version that needs none of them.
+- It resumes only when the client supplies the answer in writing. The
+  system records the hold, the date and the answer. A call or a
+  silence does not lift it.
+- The client is the only person in the loop. The system never judges
+  a matter of law, never contacts a regulator, court or lawyer, and
+  never gives legal advice. A regulator's or lawyer's letter goes to
+  the client; the system preserves the items and holds related ones.
+- A lifted hold is the client's written word, not a claim of
+  compliance, certification or regulator acceptance.
+
 ## Unconfirmed means the safe default
 
 No person is waiting to confirm a window, a rule, a seller clause, a

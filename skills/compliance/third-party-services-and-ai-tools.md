@@ -194,5 +194,5 @@ a patient testimonial video before the doctor reviews it.
 4. The testimonial itself still needs the patient's written consent and
    the health file's rules before it can be used at all.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

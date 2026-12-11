@@ -29,7 +29,7 @@ Decision rules:
    "Dubai free zone" firm is not automatically DIFC. DIFC and ADGM
    are the two free zones I could confirm have their own data law
    [S21][S29]; for any other free zone, treat the PDPL as the floor
-   [judgment] and confirm with counsel.
+   [judgment] and hold until the client's lawyer answers in writing.
 2. The PDPL reaches controllers and processors outside the UAE that
    process data of people in the UAE (Art 2(1)(c)). A foreign tool or
    agency does not escape it. [S21]
@@ -40,7 +40,7 @@ Decision rules:
    health ICT law, which reaches free zones. [S28]
 5. Mixed estate (DIFC entity plus mainland sister): treat each entity
    separately; DIFC to mainland is a transfer needing safeguards. [S29]
-6. Still unclear: stop and ask (section 11).
+6. Still unclear: hold the item and ask the client in writing (section 11).
 
 ## 2. Status of the PDPL: what is and is not in force
 
@@ -153,9 +153,9 @@ transfer.
 - No adequacy list or standard clauses had been published, and the
   detailed conditions await the regulations. [S29]
 
-Practice [judgment]: keep a processing contract with each platform
-vendor; record vendor, country and purpose in the client's record of
-processing (Art 7(4)) [S21]; for sensitive data stop and ask.
+Practice [judgment]: keep a processing contract with each platform vendor;
+record vendor, country and purpose in the client's record of processing (Art
+7(4)) [S21]; for sensitive data hold the item and ask the client in writing.
 
 DIFC and ADGM run adequacy lists and standard contractual clauses;
 onshore UAE is not on either list. [S29][S27]
@@ -267,10 +267,10 @@ ADGM:
 
 ## 10. Worked mini-examples (fictional clients)
 
-Sahaab Clinic (mainland Dubai, PDPL plus health law): Faisal asks to
-upload last year's patient list for a Meta lookalike. Patient names
-and visits are health data [S28][S21]. Do not upload. Offer a consented
-enquirer list; ask Dr Reem and counsel about any patient audience.
+Sahaab Clinic (mainland Dubai, PDPL plus health law): Faisal asks to upload last
+year's patient list for a Meta lookalike. Patient names and visits are health
+data [S28][S21]. Do not upload. Offer a consented enquirer list; ask Dr Reem and
+the client's lawyer in writing about any patient audience.
 
 Rimal Roastery (9,400 on Klaviyo, mainland): Layla wants a Ramadan
 promotion to all. Check consent by segment: a checkout opt-in with a
@@ -283,7 +283,7 @@ interests may apply with a notice and unsubscribe link [S25][S26].
 Another free zone: apply the PDPL; no consent proof, no email, as the
 1,900 were collected for the engagement (Art 5(2)). [S21]
 
-## 11. Stop and ask a person
+## 11. Hold the item and ask the client in writing
 
 Stop and send the question to the account manager when:
 
@@ -296,5 +296,5 @@ Stop and send the question to the account manager when:
 - data would go to a vendor or country the client has not approved;
 - someone asks for erasure or access (hand to the data owner).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

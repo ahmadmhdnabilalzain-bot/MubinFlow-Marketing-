@@ -17,7 +17,7 @@ not drift apart.
   probation, notice, gratuity, wages and visas; its admin calendar entry
   covers VAT, corporate tax, licence, wages and staff document dates.
   Do not copy them here.
-- The managing director uses the same text for licences, visas and
+- The client uses the same text for licences, visas and
   corporate renewals.
 
 ## What a marketing agent may and may not do with it
@@ -40,5 +40,5 @@ the Ministry of Human Resources and Emiratisation was not made in this
 unit. The operations pack carries its own tags and verification date;
 re-read it before any figure reaches a client. [unverified]
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

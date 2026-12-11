@@ -99,5 +99,5 @@ writing is left out of the plan (the safe default).
 - Was the control region truly comparable? See
   [measurement](measurement.md).
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

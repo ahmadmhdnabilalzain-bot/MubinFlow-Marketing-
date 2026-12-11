@@ -127,7 +127,7 @@ paid ad pushed traffic from the wrong audience.
   crowds: signage at entry plus a photographer's note, and keep close-ups
   to people who agreed [judgment].
 - Rival comparisons: factual, dated, sourced; no adjectives about
-  people. Hand to a person if a rival is named.
+  people. Hold and ask the client in writing if a rival is named.
 - News and statistics: link to an official source. If the official line
   differs, drop the post (Art. 52) [S37][S83].
 - Memes, jokes and satire touching state, religion, rulers or
@@ -145,8 +145,9 @@ Triage in this order; done when the class and owner are recorded.
    [S37][S83].
 2. Illegal content on the page (defamation, privacy, hate): remove,
    preserve evidence, notify a person within the hour.
-3. A false rumour about the client: do not repeat it; publish one
-   factual statement approved by the client and, if needed, counsel.
+3. A false rumour about the client: do not repeat it; publish one factual
+   statement approved by the client and, if needed, the client's lawyer in
+   writing.
 4. A genuine service failure: acknowledge, state action, name a contact.
    No blame on customers; no deleted complaints.
 5. A government or authority order: comply inside the period stated;
@@ -157,7 +158,7 @@ Reporting channel for the public: the NMA's A'men platform
 takes reports of misleading, non-compliant or unauthorised ad content
 [S38]. Expect a hostile party to use it against the client.
 
-## 7. Escalate to a person when
+## 7. Hold the item and ask the client in writing when
 
 - Any named individual, regulator or government body is involved.
 - A post or comment alleges a crime, medical harm or fraud.
@@ -173,13 +174,12 @@ A patient posts a review on Instagram: "Dr Reem ruined my face" with
 a close-up photo and a staff member's name. Faisal asks the agent to
 reply that the patient lied and to post the consent form.
 
-Decision: do not. Replying that she lied is a public statement about a
-named person; publishing the form discloses patient data and may fall
-under privacy (Art. 44) and the data law. Steps: hide the comment,
-screenshot with time, log, one neutral reply offering a private call,
-alert Faisal and Dr Reem, and let counsel decide on any statement. The
-medical complaint is for the regulator and the clinic's process, not
-the comment thread.
+Decision: do not. Replying that she lied is a public statement about a named
+person; publishing the form discloses patient data and may fall under privacy
+(Art. 44) and the data law. Steps: hide the comment, screenshot with time, log,
+one neutral reply offering a private call, alert Faisal and Dr Reem, and the
+client's lawyer answers in writing before any statement. The medical complaint
+is for the regulator and the clinic's process, not the comment thread.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

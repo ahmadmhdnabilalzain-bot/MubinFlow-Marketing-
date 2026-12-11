@@ -40,12 +40,12 @@ store. For the law itself link to [compliance](../../compliance/SKILL.md).
 - Audience uploads to ad platforms: upload only contacts whose consent
   covers advertising, hashed [S22].
 - Breach: stop the cause, preserve logs, tell the client's owner within
-  hours, and let counsel decide on notices.
+  hours, and the client's lawyer answers in writing on notices.
 
 ## Failure modes
 
 - "Delete" means unsubscribe in one tool only: data survives elsewhere.
 - Shadow spreadsheets of exported leads in staff mailboxes.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

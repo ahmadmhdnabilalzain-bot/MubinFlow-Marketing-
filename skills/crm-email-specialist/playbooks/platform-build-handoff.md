@@ -93,5 +93,5 @@ started; first-10 check scheduled.
 - Two people editing a live flow; one operator owns edits.
 - Operator seats left active after the work.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

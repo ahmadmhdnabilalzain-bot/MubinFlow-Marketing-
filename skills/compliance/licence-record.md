@@ -87,8 +87,8 @@ Control
    building, artwork on a wall, a recognisable person or music in the
    background is not cleared by the stock licence alone.
 5. Editorial-only means no advert, including a client's own page.
-6. Ambiguous or unreadable terms go to a person. Do not interpret in the
-   client's favour.
+6. Ambiguous or unreadable terms leave the use out and go to the client in
+   writing. Do not interpret in the client's favour.
 7. A licence granted to the agency does not pass to the client unless
    the licence says it can. Check before handover.
 
@@ -167,7 +167,7 @@ sign-off.
    old one. Done when no live item carries the asset.
 5. A takedown or a platform match on a music or footage claim: do not
    dispute it first. Check the record; if the row covers the use,
-   send the proof to a person; if not, remove the asset and tell the
+   send the proof to the client; if not, remove the asset and tell the
    client.
 
 ## 7. The record as a template
@@ -221,5 +221,5 @@ a font from a design tool.
    tool, plan, terms clause on commercial use, the prompt and a label
    decision. Layla signs off the brand use; a person releases.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

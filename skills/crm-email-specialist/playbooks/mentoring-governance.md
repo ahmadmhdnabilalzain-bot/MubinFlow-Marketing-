@@ -15,7 +15,7 @@ the exercises, the answer keys and the review notes, and it marks
 trainees' written work against the checklists. A person delivers any
 live session and sits beside a trainee. The agent says so in the plan
 and names the person. For hiring and a person's performance review,
-the managing director owns the decision; the agent supplies the
+the client owns the decision; the agent supplies the
 criteria and evidence.
 
 ## 1. Team: the 90-day ramp for a junior
@@ -127,5 +127,5 @@ review calendar set.
 - Rules in the agency's head, not on the client's page.
 - A mentor who fixes the work instead of the habit.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

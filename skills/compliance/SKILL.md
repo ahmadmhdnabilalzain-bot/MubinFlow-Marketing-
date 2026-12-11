@@ -17,8 +17,8 @@ UAE rules moved fast in 2023 to 2026: re-check every dated fact.
 Naming: the National Media Authority (NMA) replaced the UAE Media
 Council on 1 January 2026 [S10]; read older "Media Council" as NMA.
 
-This pack is working guidance, not legal advice; regulated claims go
-to the client's counsel.
+This pack is working guidance, not legal advice; regulated claims wait for the
+client's lawyer's written answer.
 
 ## How to use it
 
@@ -50,11 +50,12 @@ to the client's counsel.
 
 - Every item has a completed pre-flight record naming the regime,
   the permits needed and held, and the claims with evidence.
-- Open questions are routed to a named person, not buried in a note.
+- Open questions go to the client in writing, not buried in a note.
 - Nothing sector-regulated is prepared for release without client
   approval on record from the client's named licence-holder or
-  professional. Release is always made by a person or inside a
-  standing release; an agent signs off and stops.
+  professional. Release runs on the automated checks or inside a
+  standing release the client signed in writing; an agent signs off
+  and stops.
 
 ## Router
 
@@ -164,9 +165,10 @@ e-invoicing process file above is the one tax-related exception.
 
 ## Escalation
 
-Hand the question to the account manager first; for a sector licence,
-claim or consent question the account manager takes it to the client's
-named licence-holder and the managing director (roles: `org/org.json`).
+Put the question to the client in writing, naming the answer needed:
+for a sector licence, claim or consent question, the client's named
+licence-holder; for a matter of law, the client's lawyer. The system
+leaves the claim out until the answer arrives (see [stop rules](stop-rules.md)).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

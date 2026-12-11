@@ -96,7 +96,7 @@ Salesforce
 
 1. Does the contract or sector demand UAE-hosted data? Hospitals,
    banks and some government suppliers often do; read the client's
-   contracts and ask counsel (see the
+   contracts and ask the client for their lawyer's written answer (see the
    [compliance pack](../../compliance/SKILL.md)). If yes, shortlist
    Salesforce (Hyperforce UAE) and Zoho (UAE data centres), and drop
    HubSpot [S83][S84][S82]. Braze and MoEngage list no UAE data
@@ -156,5 +156,5 @@ mostly by WhatsApp. Question: Bitrix24 or Zoho?
   provider's mark-up and the CRM's caps all apply.
 - Treating an enquiry as consent to market.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.
