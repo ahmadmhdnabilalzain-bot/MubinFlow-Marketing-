@@ -3588,3 +3588,21 @@ The owner's words are in
   (the client's and each rival's) covers its 30 most recent posts by
   date, reels included; pinned posts older than those 30 are left
   out. This replaces "every post" in 4ez steps 3 and 4 and in 4fa.
+
+### 4fb. An exam for the content agent (owner, 2026-12-11)
+
+- **Owner**: gave a sample exam for "the agent responsible about
+  content", in four equal parts: platform mechanics and algorithms,
+  copywriting and hook psychology, analytics and reporting, and
+  community, crisis and local rules. Two sample questions per part.
+- **Meaning**: the social-media-manager sits the exam, with the
+  copywriter and community-manager packs it hands work to. The
+  owner's sample questions and the full exam are held out: kept in
+  the lead's private notes, never pushed, never copied into a pack.
+  Packs are taught the topics, not the answers. The exam is answered
+  by a session set up as the agent (its agent.md and pack) and
+  marked by a separate reader against a marking key, each part 25
+  per cent. A baseline run comes first, then the gaps are built,
+  then a final run on questions the builders never saw (4eu, 4ev).
+  "Local rules" are taught as what the published rules say, with
+  sources, routed to `compliance`; no claim of compliance (4er).
