@@ -16,7 +16,7 @@ async function start(port: number, env: Record<string, string>) {
     cwd: WEB, stdio: "ignore", detached: true, env: {
       ...process.env, NEXT_DIST_DIR: DIST, NODE_ENV: "production",
       NODE_OPTIONS: "--import tsx", MARKETING_RUN_FOLDER: folder,
-      ...env } });
+      MARKETING_BASE_PATH: "", ...env } });
   kids.push(c);
   for (let i = 0; i < 80; i++) {
     try { if ((await fetch(`http://localhost:${port}/robots.txt`)).ok) break; }
@@ -30,7 +30,8 @@ beforeAll(() => {
   folder = makeRun();
   const b = spawnSync("npx", ["next", "build"], { cwd: WEB,
     encoding: "utf8", env: { ...process.env, NEXT_DIST_DIR: DIST,
-      NODE_ENV: "production", NODE_OPTIONS: "--import tsx" } });
+      NODE_ENV: "production", NODE_OPTIONS: "--import tsx",
+      MARKETING_BASE_PATH: "" } });
   if (b.status !== 0) throw new Error(b.stdout + b.stderr);
 }, 300_000);
 afterAll(() => {

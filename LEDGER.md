@@ -3150,3 +3150,20 @@ The owner's words are in
   second paid attempt needs a named cause and fix, and the cause
   becomes a lesson (4dt) so it is not repeated. The first-shot rate
   and the waste are shown to the operator. The tests prove it.
+
+### 4ec. A glance at linked social pages is allowed (owner, 2026-12-11)
+
+- **Owner's words**: "We dont need access to actually check the
+  client social media pages initially. Who said its not allowed?",
+  then "Thats a general check not insights. The same way any person
+  would press that link"
+- **Meaning**: an agent may open a client's or prospect's public
+  social profile page that the business itself links (from its site
+  or brief) once, the way a person presses the link, even where the
+  platform's robots file turns automated readers away. It is a
+  general look: what the page shows to a visitor, no crawling, no
+  following further links, no collection of posts or figures, no
+  log-in, and a sign-in wall is recorded, not worked around. Figures
+  and post data still come through `public_read` (4bu) or the
+  client's own connection. The robots rule still binds every other
+  automated read.
