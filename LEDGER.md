@@ -3211,3 +3211,10 @@ The owner's words are in
   Magnific allow those paths; BrandPacks is open; Dribbble's robots
   file disallows `/search/`, so its search is not read and only its
   allowed pages (tags, single shots) are used.
+
+### 4eg. No Claude API key until the build is finished (owner, 2026-12-11)
+
+- **Owner**: "Leave claude api key. We didnt finish building still"
+- **Meaning**: no live pilot run with the real agents for now. Case
+  studies keep using a stand-in walk; the key question returns when
+  the build is finished.
