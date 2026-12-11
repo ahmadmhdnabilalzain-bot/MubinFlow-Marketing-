@@ -328,3 +328,23 @@ Every volatile fact in this pack cites one of these.
 - tier: P
 - supports: default hashtag identifier syntax; vendors differ in which
   characters a hashtag may hold; no hashtag when a letter precedes the #
+
+## S36
+- title: blader/humanizer (MIT licence)
+- publisher: Siqi Chen, GitHub
+- url: https://github.com/blader/humanizer
+- published: 2025
+- retrieved: 2026-12-11
+- tier: X
+- supports: grouping phrasing signs by cause; material read for
+  method only, restated in our own words, no text copied
+
+## S37
+- title: textstat/textstat (MIT licence)
+- publisher: textstat contributors, GitHub
+- url: https://github.com/textstat/textstat
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: readability counts (sentence length, syllables) are
+  measurements for English text, not verdicts; read for method only

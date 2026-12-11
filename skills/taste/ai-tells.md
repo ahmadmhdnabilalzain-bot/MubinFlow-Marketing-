@@ -31,7 +31,15 @@ to restore are in [English slop](slop-english.md) and
   them punishes careful writers. [S1]
 - **No detector.** Detection tools and confident human guesses both
   err at rates too high to act on. [S1] The verdict below rests on
-  quoted lines, never on a score.
+  quoted lines, never on a score. A detector score, a readability
+  grade or a word-variety figure is a prompt to read again, not a
+  verdict: careful human writers score "machine" and edited machine
+  text scores "human". Never quote such a score as proof to a
+  client or an author.
+- **Numbers are measurements.** Readability tools (the textstat
+  library is the usual one, MIT) count sentence length, syllables
+  and word repeats. Use them to find a flat stretch to read aloud.
+  They are tuned to English and say nothing about Arabic.
 - **Ask the swap question last.** If the line would sit unchanged on
   a rival's page, it fails even with no sign in it. [S13]
 
@@ -182,6 +190,57 @@ an English draft, by a model or by a tired translator. [S8][judgment]
   plural across one piece.
 - **Mixed numerals.** ١٢ and 12 in the same piece, or a price whose
   digits flip order beside a Latin brand name.
+
+### 11. Filler, hedges and borrowed gravity
+
+These are the patterns a reader meets after the obvious ones are
+gone. Each pair shows the sign, then the same line rebuilt from a
+fact. The facts in the "after" lines are invented examples. [S2]
+
+- **Signposting.** The text announces itself. Before: "Let's dive
+  into what makes our menu special." After: "Three new mains, all
+  grilled over charcoal."
+- **Stacked hedges.** "could potentially help", "may often tend to".
+  Before: "Our plan can potentially help reduce costs." After: "The
+  plan cut one client's courier bill from AED 4,100 to AED 3,200 a
+  month" (only if the claims log holds that figure; otherwise say
+  nothing about savings).
+- **Filler phrases.** "in order to", "it is important to note
+  that", "due to the fact that". Before: "It is important to note
+  that deliveries take two days." After: "Deliveries take two
+  days."
+- **Borrowed gravity.** "At its core", "ultimately", "the truth is",
+  "what really matters" promise insight and then deliver the
+  obvious. Before: "At its core, good coffee is about people."
+  After: delete the line, or name the person: "Hessa roasts every
+  Thursday."
+- **Synonym cycling.** The same thing is renamed in every sentence
+  to avoid repeating a word: "the property", "the residence", "the
+  development", "the address". Before: four names in four lines.
+  After: one name, repeated. Repeating a plain noun is normal.
+- **False ranges.** "From startups to enterprises", "from sunrise
+  to sunset" with no scale between the ends. Before: "From
+  boutiques to big brands." After: name the two or three client
+  types you actually serve.
+- **Empty scenery.** "journey", "landscape", "tapestry", "ecosystem",
+  "realm" used as nouns for nothing. Before: "navigate the evolving
+  property landscape". After: "buy off-plan in Dubai South".
+- **Upbeat ending.** A closing line that looks ahead with no
+  content. Before: "The future of dining is bright." After: stop
+  at the last fact, or end on the next step the reader can take.
+- **Short line as a mic drop.** A one-line paragraph that restates
+  the paragraph above. Before: "We open at six. Early. Every day."
+  After: "We open at six, every day."
+- **Smooth uniformity.** Sentences of near-equal length with no
+  fragment and no long clause. Count words per sentence: if the
+  spread is under about four words across ten sentences, read it
+  aloud and judge by ear. The count prompts a look; it is not a
+  finding. [S2]
+
+Two Arabic-specific lists of the same shapes (stock openers,
+hedges, empty intensifiers, in Modern Standard and Gulf Arabic) are
+in the Arabic editor's
+machine-made phrasing framework (arabic-editor pack).
 
 Whether a phrase is in real Gulf use is settled by the gulf-reader's
 attested-usage check (`../gulf-reader/frameworks/attested-usage.md`),

@@ -70,3 +70,10 @@ frameworks/term-base.md.
 When is a fault "recurring", and how many causes go in one coaching note?
 Three or more in five pieces; one or two causes. File: playbooks/coach-
 authors-on-recurring-faults.md.
+
+### Q11
+A Gulf-voice caption opens «في عالم اليوم المتسارع» and ends «للغاية»
+twice. What do you report, and may you cite a detector score?
+Quote each line, name the family (stock opener, empty intensifier) and give
+a fix from facts; no score is a verdict and the text's origin is never
+stated. File: frameworks/machine-made-phrasing.md.
