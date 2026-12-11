@@ -91,9 +91,16 @@ edit. The decision follows the job, not the model's menu.
 - When a separate bed will be laid, switch the model's audio off in the
   field; do not write "no sound" in the prompt [S23]. Mixing a native
   bed under a laid one doubles the music and hides the voice.
-- Both is allowed: native effects and ambience kept, music and voice
-  laid. Then the prompt names effects only, and says "no music, no
-  speech" as an exclusion, to keep the stems clean [S89 sample usage].
+- Both is allowed for a throwaway test only: native effects and
+  ambience kept, music and voice laid. For a film a client will hold
+  us to, use the one rule below.
+- One rule for a film: the model's audio is off in the field. Each
+  shot prompt still names its sound in one line (what is heard, and
+  when), because named sound scored higher (5.6 on sound against 3.4,
+  65 clips against 18, S89, read 2026-12-11), and ends with "no music,
+  no speech" as an exclusion. The model's track is not used. The bed,
+  effects and voice are laid by the sound designer in finishing,
+  from the sound beats. Native audio on is a test, marked as one.
 - Which Higgsfield models carry native sound, by the catalogue as read
   2026-12-10: Seedance 2.5 on by default; Cinema Studio 4.0 on by
   default (3.0 and 3.5 off by default); Kling 3.0 on or off; Happy Wan

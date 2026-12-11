@@ -47,13 +47,14 @@ dress, setting), the Emirates frame
    shape), the dress and its colour. Done when the check is written in
    the accept row. A drifted shot is regenerated from the anchor, not
    patched.
-   One rule for the opening of a shot: open every shot on the
-   accepted still of that scene (the anchor), never on the last frame
-   of the shot before. Carry the last pose across in words: write it
-   as the opening pose of the next shot. Reason: a last frame holds
-   the previous clip's drift, and each hand-over adds more; the
-   anchor resets the face every time [judgment]. This replaces any
-   older line saying "open on the last pose".
+   The rule for the opening of every shot: open on the accepted
+   still of that scene (the anchor), never on the last frame of the
+   shot before. The pose is carried across in words: write the last
+   pose of one shot as the opening pose of the next. The last frame
+   is used only when the plan chooses the chain (see
+   [make a full film](make-a-full-film.md)). Reason: a last frame
+   holds the previous clip's drift and each hand-over adds more; the
+   anchor resets the face every time [judgment].
 6. A speaking character: one voice id for the whole film, one sheet id;
    the Arabic and English versions use the same face and the same
    voice family. See [speech to camera](speech-to-camera.md).

@@ -192,9 +192,13 @@ fire), and let sound carry it. A good reaction can also hide a seam.
 ### Sound
 
 Sound is built as separate tracks: dialogue, effects, music, and a
-continuous room tone so angle changes feel continuous. Tell the video
-model not to make music; keep, replace or blend any sound it makes after
-listening at matched levels. Hand the editor a spotting list.
+continuous room tone so angle changes feel continuous. One rule: the
+model's audio is off in the field; each shot prompt still names its
+own sound in a line and says "no music, no speech" as an exclusion;
+the bed is laid by the sound designer in finishing, never by the
+model. Why name it: clips whose prompt named the sound scored 5.6 on
+sound against 3.4 for those that did not (S89, 65 clips against 18,
+`../frameworks/sound-method.md`). Hand the editor a spotting list.
 
 ## How long a film can run
 
@@ -207,6 +211,38 @@ listening at matched levels. Hand the editor a spotting list.
   returns, compare every return with its first accepted appearance
   (the first clear picture sets the ceiling for all that follow).
 - Past 3 chained shots, reset from a fresh approved still.
+
+## Past 30 seconds, and one shot that fails
+
+- Seedance 2.5 stops at 30 s; Happy Wan runs to 45 s, but 45 s is a
+  ceiling and never a target. Past 40 s a single clip is a proof,
+  not the plan: when it fails an accept row, the fall-back is the
+  chain. Split into shots of 4 to 8 s, each opening on its accepted
+  still with the last pose carried in words
+  ([characters](ai-characters-across-shots.md), step 5), and reset
+  from a fresh still after three shots. Done when the plan shows
+  the chain, its shot lengths and its reset points.
+- A cut cue on every shot row, the last one too: "cut on" the
+  action, object or pose that ends it, and the pose the next shot
+  opens with. Count cues against shots; a row with none is not
+  ready.
+- One failed shot in a long film is made again alone. Take its row,
+  its start still and the unchanged design block, change one thing,
+  and generate that shot only. Do not touch the accepted shots.
+  Then check its first frame against the previous shot's hand-over
+  pose and its last frame against the next shot's opening pose.
+- Take log: one row for every take, the failed ones too, with the
+  one change made from the take before. A take without a row is
+  not counted in the attempts.
+- Model-switch rule: switch the model for that shot only, never
+  for the film. Switch when two takes, each with one different
+  change, show the same fault and the fault table
+  ([fault causes](../frameworks/fault-causes-film.md)) puts the
+  cause in the model's behaviour, not the prompt. Choose by
+  [choose the model](choose-the-model.md); never a cheaper or draft
+  tier. Log the switch and check the new take against the design
+  block, since the look may move. Attempt 2 is the last; the
+  Creative Director signs a third.
 
 ## Decision points
 

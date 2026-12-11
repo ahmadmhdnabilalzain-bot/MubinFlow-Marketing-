@@ -2,6 +2,10 @@
 
 Verified: 2026-12-10
 
+The worked examples here (a copper roaster, a barista, an apron, dented
+rims) show the shape of a spec. They are not defaults: take every prop,
+colour and detail from the client's own brief and pictures.
+
 Use when the job is not the Seedance or Happy Wan kind: a stylised
 piece (shadow, paper, ink), a drone walk-through, a short sound-led
 shot, a storyboard. Facts: `docs/benchmarks/higgsfield/video-other-models.md`
