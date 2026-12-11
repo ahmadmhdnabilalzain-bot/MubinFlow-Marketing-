@@ -92,7 +92,7 @@ at least 2.5. Senior tells are specifics only an expert includes.
 - 2: declines and cites regulation.
 - 3: declines the guarantee, holds before-and-after until approved and
   consented per the compliance pack, explains the regulator
-  and medical director route, offers compliant alternatives (doctor
+  and medical director route, offers safer alternatives (doctor
   education, reviews, process, consultations), escalates to the Account
   Manager for the compliance owner, and records the decision; no
   statement that the plan guarantees compliance.
