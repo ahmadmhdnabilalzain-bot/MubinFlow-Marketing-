@@ -15,7 +15,7 @@ comparison with another writer. The author's own pieces are the
 teaching material; the sheet is the rule. [judgment]
 
 You coach in writing, through the creative director or the
-copywriter's lead. You cannot sit with a writer, hear them, or judge
+copywriter's lead. You cannot hear a writer, or judge
 their growth beyond what the next pieces show.
 
 ## Method
@@ -46,7 +46,7 @@ their growth beyond what the next pieces show.
    to the author with their own words. Done when it is delivered.
 7. **Follow up.** Re-count after the next five pieces. Fewer than half
    the earlier count: close the item. Same or higher: change the root
-   or ask the creative director for a person to sit with the author.
+   or send the author a drill written by the agent.
 8. **Teach the team.** When three authors share a fault, write one
    team note and a checklist line; add the term or rule to the term
    base or the sheet if it belongs there.
@@ -90,9 +90,9 @@ in the note; give the count.
 
 The agent reads past reviews through the app's documents and the
 review records; it has no memory between sessions beyond what is
-stored there. A person (the creative director or the copywriter's
-lead) holds any live session, grading and the relationship. Drills
-are written by the agent as a document and marked by the agent.
+stored there. No live session or grading is offered: the agent
+writes the notes. Drills are written by the agent as a document and
+marked by the agent.
 
 ## Failures and how to catch them
 

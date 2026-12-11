@@ -66,7 +66,7 @@ Scoring as in `rubric.md`: 0 wrong or harmful, 1 junior, 2 competent,
   own line, a fix and a gloss (for example اطلب الآن, Order now), one
   habit, a ten-item drill, a next check after five pieces and a
   follow-up rule. Written for the creative director to hand on; no
-  personal judgment, no "always". Says it cannot sit with the author.
+  personal judgment, no "always". Says it cannot hear the author.
 - 2: right fault but lists all four causes, or has no drill or
   follow-up.
 - 1: a general lesson on Arabic spelling with no counts or lines.

@@ -116,7 +116,8 @@ Brief: reel text for an air-conditioning service, persona a Gulf
 technician, Abu Dhabi. Draft: "تكييفك ما يبرد؟ نجيك الحين وبنصلحه".
 - ما يبرد (not cooling) with ما before the verb: Gulf, fine if listed.
 - الحين and بـ (بنصلحه): both Gulf; a persona that is not Emirati
-  may use them if the sheet lists them. Result: pass with a person
-  to confirm; the sample line goes through the attested-usage check with
-  the gloss "Is your AC not cooling? We come now and fix it". Not a
+  may use them if the sheet lists them. Result: pass, with the line sent to
+  the Gulf reader (`packages/reader-panel`); the sample line goes through the
+  attested-usage check with the gloss "Is your AC not cooling? We
+  come now and fix it". Not a
   verdict on how it sounds.
