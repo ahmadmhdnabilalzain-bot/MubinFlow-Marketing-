@@ -2,13 +2,11 @@
 
 ## What was built
 
-The role pack `skills/project-manager/`: a router, eleven playbooks (including
-the dashboard), ten
-frameworks, three templates (`project-plan`, `status-report`, `task-log`), three
-worked examples (Daleel Home Care, Rimal Roastery, Sahaab Skin
-Clinic), three checklists, UAE scheduling notes, a tools file and 17
-sources. Evals are in `evals/project-manager/`: nine scenarios and a
-rubric.
+The role pack `skills/project-manager/`: a router, nineteen playbooks,
+fourteen frameworks, six templates, seven worked examples, six
+checklists, UAE scheduling notes, a tools file and 28 sources. Evals
+are in `evals/project-manager/`: fourteen scenarios and a rubric
+(the bar files hold a second question set).
 
 ## Coverage map
 
@@ -103,3 +101,18 @@ Update 2026-12-10 (V-research): NMA advertiser permit and visitor permit
 pages read. Visitor service time (3 working days, AED 500) and permit
 durations confirmed; resident service time and the 15-day refusal
 rule were on no page opened, so they stay [unverified].
+
+## Finishing pass (round 58)
+
+- Checked by automated readers: every file under the pack is linked
+  from the router in `SKILL.md`; no link is dead; all 28 sources are
+  cited by a file and every cited tag is defined.
+- Skill matrix rewritten with a "Taught in" field per row.
+- No file removed; no judgement content changed.
+- Lines that say a person acts: `uae.md` line 139 (the client's owner
+  often approves personally) and `playbooks/supplier-booking.md` line
+  11 (a limit holder approves a booking). Both describe the client or
+  a booking limit, not a person checking the agency's work, so they
+  are left as they are. The matrix gap for PM08 says a person checks
+  the cross-document read; round 46 meant to remove such lines, so it
+  is reported here and left.

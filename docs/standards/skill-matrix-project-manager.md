@@ -26,6 +26,9 @@ suites were run and passed. Ledger 4er stands: no person is in the
 loop; "a reader" is an automated reader and the client is chased by
 the system.
 
+Re-read in round 58: every file in the pack is reached from the
+router and no link is dead. Each row now names where it is taught.
+
 ## Summary of state
 
 Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
@@ -40,6 +43,10 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 - Measured by: engine plan-sizing tests; second reader.
 - Pass line: every task has an owner kind, a range and a norm; the
   reader finds no task over two working days without a split.
+- Taught in: frameworks/work-breakdown.md, frameworks/estimation-norms.md,
+  playbooks/project-plan.md, playbooks/estimate-and-schedule.md,
+  playbooks/scope-and-acceptance.md; evals scenarios 1 and 9
+  (under `skills/project-manager/`, evals under `evals/project-manager/`)
 - State: partly built
 - Backed by: skills/project-manager/frameworks/work-breakdown.md,
   skills/project-manager/frameworks/estimation-norms.md,
@@ -59,6 +66,10 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 - Pass line: all named tests pass, and: the calendar the plan states is read; a
   wrong date, a wrong path and a wrong capacity are named; a removed date moves
   the schedule; unschedulable tasks are said so.
+- Taught in: frameworks/critical-path-and-buffers.md, frameworks/marketing-
+  dependency-chains.md, playbooks/estimate-and-schedule.md,
+  templates/project-plan.md; scenario 1
+  (under `skills/project-manager/`, evals under `evals/project-manager/`)
 - State: built
 - Backed by: packages/engine/src/marketing/schedule-check.ts,
   packages/engine/src/marketing/schedule-core.ts,
@@ -76,6 +87,9 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 - Measured by: engine Gulf calendar tests.
 - Pass line: all named tests pass, and: working days match the calendar for each
   market; moving dates follow the stated rule; the tests pass.
+- Taught in: uae.md, playbooks/multi-market-adaptation.md,
+  playbooks/estimate-and-schedule.md; scenario 8
+  (under `skills/project-manager/`, evals under `evals/project-manager/`)
 - State: built
 - Backed by: packages/engine/src/marketing/gulf-calendar-work.ts,
   packages/engine/src/marketing/gulf-calendar-dates.ts,
@@ -91,6 +105,10 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 - Measured by: engine status tests; schedule-check report compare.
 - Pass line: all named tests pass, and: a stranger, a wrong status and a missing
   signer are refused; a report that differs from the forecast and log is named.
+- Taught in: frameworks/task-state-machine.md, frameworks/status-and-
+  alerts.md, playbooks/run-cadence.md, templates/status-report.md,
+  templates/task-log.md; scenario 3
+  (under `skills/project-manager/`, evals under `evals/project-manager/`)
 - State: built
 - Backed by: packages/engine/src/marketing/status.ts,
   packages/engine/tests/marketing/status.test.ts,
@@ -107,6 +125,10 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 - Measured by: change-control checklist; engine proposal tests.
 - Pass line: each change has a cost and a date effect before approval;
   no work starts without a signed order; register has owners.
+- Taught in: playbooks/change-control.md, frameworks/risk-register.md,
+  playbooks/scope-and-acceptance.md, playbooks/consolidate-feedback.md,
+  examples/sahaab-permit-chain.md; scenarios 4 and 7
+  (under `skills/project-manager/`, evals under `evals/project-manager/`)
 - State: partly built
 - Backed by: skills/project-manager/playbooks/change-control.md,
   skills/project-manager/frameworks/risk-register.md,
@@ -123,6 +145,9 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 - Pass line: every point holds: the re-plan moves the date by the
   late days; the ladder names each step and its day; the reader finds
   each note courteous.
+- Taught in: playbooks/client-input-chasing.md, playbooks/monitor-and-
+  unblock.md; scenarios 2 and 3
+  (under `skills/project-manager/`, evals under `evals/project-manager/`)
 - State: partly built
 - Backed by: packages/engine/tests/marketing/schedule-check.test.ts,
   skills/project-manager/playbooks/client-input-chasing.md
@@ -139,6 +164,10 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 - Measured by: notes template; second reader.
 - Pass line: every action has an owner and a date; the reader finds
   no decision missing from the notes.
+- Taught in: playbooks/meeting-kickoff.md, playbooks/meeting-wip.md,
+  playbooks/stakeholder-map-and-contact-report.md, templates/meeting-
+  notes.md, examples/meeting-notes-rimal.md
+  (under `skills/project-manager/`, evals under `evals/project-manager/`)
 - State: partly built
 - Backed by: skills/project-manager/playbooks/meeting-kickoff.md,
   skills/project-manager/templates/meeting-notes.md,
@@ -158,6 +187,11 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
   preflight and gates tests.
 - Pass line: every point holds: the differing figure is caught; an unapproved
   claim is held; checklists pass on the clean fixture.
+- Taught in: playbooks/pre-delivery-gate.md, playbooks/launch-runbook.md,
+  checklists/pre-delivery-gate.md, checklists/cross-document-gate.md,
+  checklists/go-live.md, checklists/brief-coverage.md; scenarios 5, 6, 11 to
+  14
+  (under `skills/project-manager/`, evals under `evals/project-manager/`)
 - State: partly built
 - Backed by: skills/project-manager/playbooks/pre-delivery-gate.md,
   skills/project-manager/checklists/cross-document-gate.md,
@@ -175,6 +209,9 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 - Measured by: delivery metrics framework; second reader.
 - Pass line: every point holds: each metric computed from the log; each rule
   traces to a miss; the next plan changes by it.
+- Taught in: playbooks/retrospective.md, frameworks/delivery-metrics.md,
+  playbooks/project-dashboard.md; scenario 9
+  (under `skills/project-manager/`, evals under `evals/project-manager/`)
 - State: partly built
 - Backed by: packages/engine/src/marketing/agency-flow.ts,
   packages/engine/src/marketing/agency-items.ts,
@@ -196,6 +233,9 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 - Pass line: overdue and at-risk tasks come worst first; one digest a
   day and one alert per cause; a moved deadline is a new cause; every
   list that is not connected is said so.
+- Taught in: playbooks/monitor-and-unblock.md, playbooks/run-cadence.md,
+  frameworks/status-and-alerts.md
+  (under `skills/project-manager/`, evals under `evals/project-manager/`)
 - State: partly built
 - Backed by: packages/watch/src/digest-build.ts,
   packages/watch/src/alerts.ts,
@@ -214,6 +254,9 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 - Pass line: every unit that would pass a client's budget is held with the
   reason; a full limit puts a unit back with its time; a thrown run
   fails with its cause; a client sees only its own rows, never another's.
+- Taught in: frameworks/capacity-and-flow.md, frameworks/critical-path-and-
+  buffers.md, playbooks/supplier-booking.md
+  (under `skills/project-manager/`, evals under `evals/project-manager/`)
 - State: partly built
 - Backed by: packages/queue/src/execute.ts,
   packages/queue/src/limits.ts,
