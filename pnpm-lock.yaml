@@ -229,6 +229,16 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/beat-gate:
+    dependencies:
+      '@payroll/marketing-delivery-profiles':
+        specifier: workspace:*
+        version: link:../delivery-profiles
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
   packages/brand-kit:
     dependencies:
       '@jsquash/webp':
