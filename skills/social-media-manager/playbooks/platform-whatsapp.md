@@ -79,3 +79,15 @@ legal rules on marketing messages sit in the compliance pack.
 ## Effort
 
 One hour a week.
+
+## Arabic and dialect: what the platform says (checked 2026-12-11)
+
+- WhatsApp Business templates are written per language. Arabic is
+  `ar`; regional codes such as `ar_AE` exist and are separate
+  templates (Infobip and Telesign provider docs, 2026-12-11; Meta's
+  own list not read; check it before submitting).
+- Meta advice on dialect in templates: not found.
+
+No platform gives dialect advice; the dialect choice is ours
+(`copywriter` dialect files). Search summaries only; re-read the
+official page before quoting. Arabic lines stay `[4cx pending]`.

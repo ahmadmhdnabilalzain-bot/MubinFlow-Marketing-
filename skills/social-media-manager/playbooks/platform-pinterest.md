@@ -54,3 +54,15 @@ titles, `access-checklist` (Pinterest business access), tracked URLs.
 ## Effort
 
 Two hours a week.
+
+## Arabic and dialect: what the platform says (checked 2026-12-11)
+
+- Pinterest made Arabic a language option on all platforms
+  (Social Media Today, years old, undated here). Help page "Update
+  your country or language" says the app follows the device
+  language. Business-specific Arabic or dialect advice: not found
+  (searched 2026-12-11).
+
+No platform gives dialect advice; the dialect choice is ours
+(`copywriter` dialect files). Search summaries only; re-read the
+official page before quoting. Arabic lines stay `[4cx pending]`.

@@ -111,3 +111,20 @@ confirmed, send UAE buyers to the client's site or marketplace link
 Three to four videos a week is 10 to 14 hours including editing.
 
 [pn]: ../../creative-director/frameworks/platform-native-creative.md
+
+## Arabic and dialect: what the platform says (checked 2026-12-11)
+
+- TikTok for Business has an Arabic interface (National, about
+  2020; about 80% of campaigns run in the region were in Arabic,
+  TikTok's figure, via press). Old; not re-checked.
+- TikTok's Multilingual Tool translates ad captions by viewer device
+  language (third-party guide). Language targeting filters by app
+  language and is imperfect (third-party).
+- Dialect guidance from TikTok itself: not found. Looked at Business
+  Help Centre via search, 2026-12-11; the pages were not returned.
+  Agency advice (Gulf for Gulf, two cuts for pan-MENA) is claimed,
+  not shown.
+
+No platform gives dialect advice; the dialect choice is ours
+(`copywriter` dialect files). Search summaries only; re-read the
+official page before quoting. Arabic lines stay `[4cx pending]`.

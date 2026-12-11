@@ -84,3 +84,9 @@ Account Manager; platform lines copied into each `content-calendar`.
 ## Effort
 
 Half a day with the client brief, one review meeting.
+
+## Arabic and dialect: what the platform says (checked 2026-12-11)
+
+- Across the platforms (see each `platform-*.md`): none of the
+  official pages reached gives dialect advice. Dialect is our call,
+  tested per client (`testing-copy.md` in `copywriter`). WS4 gap 9.
