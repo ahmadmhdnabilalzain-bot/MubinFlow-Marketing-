@@ -43,6 +43,10 @@ for every family; it never names a field or a setting of one model.
    the same words for the same part (HA01, `samples-happy-wan.md`,
    repeats dress, tattoos and nails in every shot). Why: repetition
    pins identity better than a longer first description.
+   [to test, rule unchanged] LearnPrompt (`summary-rp1.md`) says to
+   state identity words once per clip plus one whole-clip line. We keep
+   "repeat per shot" until a paired run shows which holds a face
+   better; do not switch on the repository's word.
 8. **Rule 4.8: edits say what stays, then the one change.** "Keep
    everything exactly the same; change only the outfit" (P35,
    `samples-pictures-4.md`). Why: an edit with no lock redraws the
@@ -71,6 +75,12 @@ for every family; it never names a field or a setting of one model.
 - An adjective where a measure or a part exists.
 - A ratio only in words (the field sets it; `sample-patterns.md`).
 - Claims: "award-winning", "certified", "compliant".
+- Filler with no checkable effect, each with its reason: "beautiful",
+  "stunning" (no part to draw); "dynamic", "epic" (a camera nobody
+  asked for); "natural", "realistic" (the model's default, so no
+  change); "high quality" (a setting, not a word); "perfect" (no
+  test). Replace with a part, a measure or a cause. [to test] the
+  list's effect on our own samples (RP4).
 
 ### Grammar across media
 
@@ -147,8 +157,31 @@ Run in this order, all free before any spend.
    Change one layer; never the same prompt twice; never a third try
    without the operator (`SKILL.md`).
 
+5. **Sequence check, for a piece of two or more clips.** Answer yes
+   or no with evidence from the clips: does the viewer's state change
+   in every shot (they know, feel or see something new)? Does the
+   sound change at every boundary? Does each join follow the join
+   rule chosen in layer 2? Does the lead colour and light hold? One
+   "no" means redo that shot, not the sequence (RP4).
+
 Where fix layers disagree with a recipe's older advice, the method
 wins and the recipe is reworked.
+
+## Borrowing a look from a reference film
+
+Taking a look from someone else's film is allowed; copying it is not
+(see [prompt reverse](prompt-reverse.md)). Two cautions from
+`scores-hs-method.md` HS6:
+
+- **Physics suits scale.** A giant mech film runs on heavy, slow,
+  large-scale physics. A property or product film runs on light,
+  glass, and people at human scale. Borrow the structure (plan block,
+  scale by known objects, parts, cuts, sound), then write the new
+  film's own physics from its own subject.
+- **No implied endorsement.** Nothing in the prompt, caption or
+  pitch suggests the original creator made, approved or backs our
+  piece; no name, title or signature of theirs appears. Write our own
+  prompt in the same structure, never the other film's words.
 
 ## Where samples disagree
 
@@ -161,5 +194,9 @@ wins and the recipe is reworked.
 - Rule 4.10 against the anchor's 1,500 words: both hold; length is
   the number of spec fields, not words. The older faults-by-length
   figure in `sample-patterns.md` is not borne out on all 216 rows.
+- Seedance and seconds: one repository says the model ignores seconds
+  written in the text; another says beats land about two seconds late
+  in one run (`summary-rp1.md`). Both [to test]. Our beats timing in
+  [film prompt anatomy](film-prompt-anatomy.md) is unchanged.
 - Hand faults in stills: the older note says nearly half; the rows
   show 14 of 61 and 3 of 18 (hands and fingers alone, 10 of 61).

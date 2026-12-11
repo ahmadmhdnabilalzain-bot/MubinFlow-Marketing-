@@ -20,7 +20,10 @@ model's habit into the other is the commonest wasted attempt [judgment].
    feet included", "looking down at the open book", "both hands around the
    cup" [S1]. Never a crowd (see [fault catalogue](fault-catalogue.md)).
 4. One change per iteration, and a repeat of what must stay [S1][S3].
-5. Space for words left clean and described: "the top third is plain
+5. The ratio is a setting in the plan block and a field in the call;
+   the prompt text never states it, not even as "vertical". The
+   mini-example's 9:16 sits in its settings line [method N6](prompt-method.md).
+6. Space for words left clean and described: "the top third is plain
    cream, empty, no text". The renderer lays the words on.
 
 ## GPT Image 2.6: the spec
@@ -79,12 +82,13 @@ JSON-like lists all work; choose the one easiest to read and update [S1].
 ## A mini-example, one job on both models
 
 Job: the real tin of Rimal's Yemeni blend, from the client's photo, on a
-stone counter, window light from the left, 9:16, top third left empty.
+stone counter, window light from the left, top third left empty.
+Settings (plan block, set in fields, never in the prompt): ratio 9:16.
 
 For GPT Image 2.6 (spec, with constraints):
 
 ```
-Product photograph for a vertical advertisement, 9:16.
+Product photograph for an advertisement.
 Scene: a pale stone kitchen counter, morning window light from the left.
 Subject: the tin in image 1, exactly as shown, centred in the lower half.
 Details: soft shadow to the right, a single ceramic cup beside it, no steam.
@@ -96,7 +100,7 @@ For Nano Banana 2.1 (a new cartoon character, scene with roles; a
 product photograph goes to GPT Image 2.6 above [S42]):
 
 ```
-Create a vertical 9:16 cartoon illustration. Using image 1 as the mascot,
+Create a cartoon illustration. Using image 1 as the mascot,
 a round coffee tin with a friendly face, place it, unchanged, in the lower
 half of a flat-colour kitchen counter scene lit from the left, one cup
 beside it. The top third is a plain warm cream wall, left empty. Soft
