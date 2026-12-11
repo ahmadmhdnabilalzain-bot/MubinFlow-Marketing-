@@ -3689,3 +3689,20 @@ The owner's words are in
   head of the craft signs unedited). Every item that a strong
   generalist could answer in full is hardened before use, and an
   independent hardness review checks each exam before the baseline.
+
+### 4fh. Exams in stages, sat on Sonnet (owner, 2026-12-11)
+
+- **Owner**: "Fine we do the exams in stages. Start first phase on
+  the current exams you have", then "All agents will do the test on
+  Sonnet."
+- **Meaning**: the baseline is run in phases. Each group of exams
+  is sat as soon as it has passed the independent hardness review
+  and is merged in the private exams repository; phase 1 is the
+  film group (film-producer, film-editor, generation-specialist).
+  Every candidate is Sonnet set up as the agent (its agent.md and
+  packs), not the production model named in agent.md; results are
+  read as Sonnet with that pack. Markers are separate Sonnet
+  readers. Each of the written screen, the practical and the panel
+  passes on its own by the 4fc rule; rounds are never averaged, and
+  part weights stay inside the written screen. Answers and marks
+  stay in the private exams repository, never in this one.

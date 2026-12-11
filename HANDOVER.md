@@ -166,6 +166,28 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ## Next step
 
+**STATE AT 2026-12-11, 17:05 UTC. This block overrides everything
+below where they differ.**
+
+- Owner decisions 4ff to 4fh: up to 15 Sonnet sub-sessions, the lead
+  builds nothing; the toughest possible exams; exams sat in phases
+  and on Sonnet. Phase 1 (film-producer, film-editor,
+  generation-specialist) is being sat now; answers and marks stay in
+  the owner's private exams repository.
+- Exams: all 12 groups rewritten; each gets an independent hardness
+  review before it is sat. g07 (film) is merged in the exams repo;
+  g01 and g03 are on a second pass. A sources unit checks the UAE
+  and platform facts behind the exams with a browser. Pass rule: the
+  written screen, practical and panel each pass on their own; part
+  weights stay inside the written screen.
+- Round 69 code: C3 (chain as agency tools) reviewed; the package
+  cycle is fixed, and a stray edit broke the contract typecheck in
+  the full check, so it is being fixed and re-checked. Z2 found the
+  model-load failure was a test race (not Z1) and added an early
+  step-down; it is being changed so slow first frames do not count.
+  T1 (timing tests) is in progress. Nothing is merged until a full
+  `npm run check` passes on the merged tip.
+
 **STATE AT 2026-12-11, 16:00 UTC (new account). This block overrides
 everything below where they differ.**
 
