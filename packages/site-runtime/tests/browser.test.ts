@@ -204,7 +204,8 @@ describe("page transitions", () => {
 
 // WR1: 3D scene blocks.
 type Blocks = Record<string, {
-  form(): string; frames(): number; frameMs(): number; budgetMs(): number;
+  form(): string; reason(): string; frames(): number; frameMs(): number;
+  budgetMs(): number; steps(): number;
   ready(): Promise<void>; dispose(): void;
 }>;
 const NAMES = ["turntable", "particles", "glass", "camera-path", "grid"];
@@ -217,7 +218,7 @@ const blocksOf = (p: import("playwright-core").Page) =>
   }, NAMES);
 
 describe("3D scene blocks", () => {
-  it("draws on a desktop and stays inside the frame budget", async () => {
+  it("draws on a desktop and stays in budget or steps down", async () => {
     const { c, p, errors } = await open("/scenes.en.html");
     const got = await blocksOf(p);
     for (const n of NAMES) expect(got[n]!.form).toMatch(/full|static/);
@@ -228,10 +229,11 @@ describe("3D scene blocks", () => {
       await p.waitForFunction((k) =>
         (window as never as { __scenes: Blocks }).__scenes[k]!.frames() > 3,
       n);
-      const ms = await p.evaluate((k) => { const b = (window as never as
+      const r = await p.evaluate((k) => { const b = (window as never as
         { __scenes: Blocks }).__scenes[k]!;
-        return [b.frameMs(), b.budgetMs()]; }, n);
-      expect(ms[0]).toBeLessThan(ms[1]! * 3);
+        return { ms: b.frameMs(), budget: b.budgetMs(), steps: b.steps(),
+          slow: b.form() === "static" && b.reason() === "slow" }; }, n);
+      expect(r.ms < r.budget * 3 || r.steps > 0 || r.slow).toBe(true);
     }
     expect(errors).toEqual([]);
     await c.close();

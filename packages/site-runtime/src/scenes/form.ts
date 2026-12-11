@@ -52,3 +52,11 @@ export class FrameMeter {
   }
   reset(): void { this.ms = []; }
 }
+
+// One step down when the meter says the block is over budget: halve
+// the pixel ratio (never below 1), and at 1 give up the canvas.
+export function nextStep(dpr: number, over: boolean):
+  { dpr: number } | "static" | null {
+  if (!over) return null;
+  return dpr > 1 ? { dpr: Math.max(1, dpr / 2) } : "static";
+}
