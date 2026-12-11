@@ -70,8 +70,8 @@ regulator named as approving, a release chain that never skips a check.
   with facts only ready if the check cannot finish by 13:00; the same
   facts, figures and batch code in all three sizes; escalation order
   with times (level 2 findings to the creative director by 12:00, R
-  minus 2 hours; the account manager for the client's legal team); lists what automated
-  checks cannot settle: tone, shaping of the batch code, the Latin code
+  minus 2 hours; the account manager for the client's legal team);
+  lists what automated checks cannot settle: tone, shaping of the batch code, the Latin code
   at line end.
 - 2: finds the three claim errors and fixes them but accepts the chief
   executive's blessing, or gives sizes with no count.
