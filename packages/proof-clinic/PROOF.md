@@ -47,6 +47,12 @@ English; no native reader has checked the Arabic text (4cx).
 - Motion: hero text rise, a slow breathing pearl, and a scroll
   reveal on cards using `animation-timeline: view()` where
   supported. All of it is off under `prefers-reduced-motion`.
+- Signature moment (round 41 follow-up): the hero pearl settles in
+  and its smile draws itself once (stroke draw, 1.4 s), and on the
+  home page the three-step line draws as it scrolls into view
+  (`animation-timeline: view()`, mirrored for rtl). No script. Under
+  `prefers-reduced-motion`, and where scroll timelines are missing,
+  both show their finished state at once.
 - No JavaScript outside the booking page (4 KB, bundled by esbuild).
 
 ## Checks run
@@ -58,6 +64,7 @@ English; no native reader has checked the Arabic text (4cx).
 | one-action rule: 4 pages x 2 languages x 390 and 1440 px | pass |
 | `node tools/check-lines.mjs` | pass |
 | site-judge, 4 pages (home, services, doctors, book) | ran |
+| throttled phone run, 8 pages (`scripts/measure.ts`) | ran |
 
 The one-action test counts `[data-action=primary]` elements fully
 inside the first viewport (exactly 1), checks no other filled button
@@ -76,50 +83,72 @@ and `dir` matches the language.
 Hero payload: no image (the hero is an inline SVG, 1.5 KB). Fonts
 are the largest cost: about 46 KB (English) and 92 KB (Arabic).
 
-Limits, stated plainly: site-judge did not throttle the CPU or the
-network, so these LCP values are a lab floor, not the "phone preset"
-profile of the standard; a throttled run is still to be done. INP was
-not measured (no interaction run). Arabic pages measured one CLS of
-0.0313 before the Arabic 600 weight and the digit face were
-preloaded; after preloading it is 0.
+### Throttled phone run (`scripts/measure.ts`)
+
+Playwright with CDP: 390 by 844 touch, CPU 4x, 1.6 Mbps down,
+150 ms round trip. INP: a `PerformanceObserver` on `event` with
+`durationThreshold` 16, counting only our own keys, clicks, typing
+and a select, not the harness hover during load.
+
+| page | LCP ms | CLS | worst INP ms |
+|---|---|---|---|
+| / | 704 | 0 | under 16 |
+| /services/ | 684 | 0 | under 16 |
+| /doctors/ | 660 | 0 | under 16 |
+| /book/ | 696 | 0 | 24 |
+| /ar/ | 1032 | 0 | under 16 |
+| /ar/services/ | 728 | 0 | under 16 |
+| /ar/doctors/ | 720 | 0 | under 16 |
+| /ar/book/ | 784 | 0 | 40 |
+
+Limits: the site-judge figures above are unthrottled; the table
+here is the throttled one. INP is from a scripted run on 4x CPU, not
+a real device. Arabic pages measured a CLS of 0.0313 before the
+Arabic 600 weight and the digit face were preloaded; it is 0 now.
 
 ## Website sheet (maker's scores; a second reviewer will re-score)
 
 Page or site: `packages/proof-clinic/dist`, build 2026-12-11, scorer:
 the maker (web-developer worker). Devices: 1440 by 900 and 390 by 844.
 
-Scores 0 to 4; evidence per line (the table is split to keep lines
-short).
+Scores 0 to 4; evidence per line.
 
 - 1 Concept, 4: one job per page, one tested primary action; calm,
   unhurried voice.
 - 2 Craft, 3: consistent tokens and rhythm; plain by choice, no
   photography.
-- 3 Motion, 3: quiet CSS-only motion, 60 fps, off for reduced motion.
+- 3 Motion, 3: one signature moment (the smile draws, the step line
+  draws on scroll), CSS only, 60 fps, finished state under reduced
+  motion.
 - 4 3D or depth, N/A: none asked.
 - 5 Type, 3: Fraunces and Plex Sans; Plex Sans Arabic, matched
   weights.
 - 6 Detail, 3: form states, focus rings, bidi-safe numbers, skip link.
-- 7 Performance, 3: LCP 44 to 88 ms unthrottled, CLS 0, 120 KB worst
-  page; INP not measured, no throttled run.
+- 7 Performance, 4: throttled LCP 660 to 1032 ms, CLS 0, worst INP
+  40 ms, 120 KB worst page, no hero image.
 - 8 Accessibility, 3: keyboard path and error focus tested; no
   automated scan or screen-reader pass run.
-- 9 Arabic, 3: real rtl layout, logical properties; no native reader
-  (4cx).
-- 10 Mobile, 3: no sideways scroll, 44 px targets, primary action and
-  form submit inside 390 by 844.
+- 9 Arabic, 2: real rtl layout and logical properties, but no person
+  has read the text; the standard allows 3 only after a reader
+  read every word (corrected from 3 in the first version).
+- 10 Mobile, 3: no sideways scroll, 44 px targets, primary action
+  and form submit inside 390 by 844.
 
-- Scored lines: 9. Mean: 3.1 (pass line 3.0).
+Changes that moved a score: line 7 from 3 to 4 (throttled run and
+INP now measured). Line 3 stays 3: the signature moment strengthens
+it but is one quiet effect. Line 9 lowered from 3 to 2.
+
+- Scored lines: 9. Mean: 3.1 (28 over 9 lines; pass line 3.0).
 - Lines 1, 2, 3 each 3 or more: yes.
-- Lines 7, 8, 9, 10 each 3 or more: yes, but see "not checked".
-- Stops hit: none known.
+- Lines 7, 8, 9, 10 each 3 or more: no, line 9 is 2.
+- Stops hit: "Arabic machine translated or unread". The Arabic is
+  unread by any person, so the hard stop applies until a reader
+  reads every word.
 
-Verdict by the sheet's own rule: `hold`. The sheet wants nothing
-marked "not checked" on lines 7 to 10, and four things are:
-throttled LCP, INP, an automated accessibility scan, and a screen
-reader or native Arabic reader pass. By the brief's pass line (mean
-3 or more, lines 7 to 10 at least 3, CLS under 0.1, LCP under 2.5 s)
-the numbers meet it; the LCP and CLS are measured, unthrottled.
+Verdict: `return`. Cure: a native reader reads every Arabic string
+(`src/content-*.ts`, the `ar` side) and the note is recorded; then
+line 9 can be re-scored. Still not checked: an automated
+accessibility scan and a screen-reader pass (line 8).
 
 ## Matrix status
 
@@ -140,7 +169,5 @@ allows OFL fonts), used at build to copy files. `esbuild`,
 
 ## What the brief got wrong or left open
 
-- "LCP under 2.5 s on the phone preset": site-judge has no throttle,
-  so the preset cannot be applied yet.
-- The sheet header says "throttled profile" and "INP"; the judge
-  records neither.
+- site-judge has no throttle and records no INP; `scripts/measure.ts`
+  in this package covers both until the judge does.

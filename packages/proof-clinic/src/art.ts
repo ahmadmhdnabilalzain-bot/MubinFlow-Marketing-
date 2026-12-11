@@ -24,7 +24,8 @@ export const PEARL = `<svg class="pearl" viewBox="0 0 360 360"
  stroke="#0f5c58" stroke-opacity=".28"/>
 <circle cx="180" cy="180" r="98" fill="url(#pg)"
  stroke="#0f5c58" stroke-opacity=".5" stroke-width="2"/>
-<path d="M140 190c10 34 70 34 80 0" fill="none" stroke="#0f5c58"
+<path class="smile" pathLength="1" d="M140 190c10 34 70 34 80 0"
+ fill="none" stroke="#0f5c58"
  stroke-width="5" stroke-linecap="round"/>
 <ellipse cx="150" cy="140" rx="22" ry="12" fill="#fff"
  opacity=".8" transform="rotate(-30 150 140)"/></svg>`;
