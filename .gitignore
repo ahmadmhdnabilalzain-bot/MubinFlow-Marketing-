@@ -13,3 +13,4 @@ __pycache__/
 .asset-cache/
 .cache/
 .pytest_cache/
+.pytest_cache/
