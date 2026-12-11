@@ -87,7 +87,7 @@ so only the idea is taken. Speed, Phone and Arabic lines are advice.
 - Arabic: shapes symmetric
 - Use for: portfolio and travel sliders
 
-### Trail of images behind the pointer (github.com/codrops/MotionTrailAnimations)
+### Image trail (github.com/codrops/MotionTrailAnimations)
 - Source: https://github.com/codrops/MotionTrailAnimations, licence
   MIT (adapt with credit; needs GSAP, so rebuild)
 - Sector: studio
