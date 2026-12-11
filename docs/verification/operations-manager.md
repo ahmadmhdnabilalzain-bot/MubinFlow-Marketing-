@@ -97,3 +97,25 @@ terms, tax-record retention, and the Make API. Meta's pricing page was
 read (S66); the AED service rate is in the community-manager pack.
 Check the questionnaire shape against a real buyer
 form in the first real job.
+
+## Finishing pass (round 58, checked by automated readers)
+
+- Router: all 57 pack files are linked from `SKILL.md` (every
+  playbook, framework, template, example and checklist), and no link
+  is dead. No file was removed; no newer file covers another.
+- Sources: every one of the 79 entries in `sources.md` is cited by a
+  pack file; none removed. The "65 sources" count above is older.
+- Skill matrix: rewritten with a "Taught in" field per row (OM01 to
+  OM13) pointing at the pack files that teach it. OM11 and OM13 name
+  what the pack does not yet teach (watch rules are code only; no
+  retention schedule).
+- Wording: lines saying a person signs or reads something (kept, not
+  rewritten): `SKILL.md` 64 (standing release is signed once by a
+  person), `client-assurance.md` 13 and 27 (the Managing Director
+  signs), `agency-financials.md` 12, `security-questionnaire-answers`
+  template 91, `reviews-in-the-room.md` 60 (a person reads the pack),
+  `capacity-planning.md` 63 and `resource-confirmation` template 28
+  (human review time of agent output). These are findings for the
+  lead against round 46's aim.
+- Checks: `validate-pack` pass (9 of 9 checks), `check-lines` and
+  `node --test tools/*.test.mjs` as reported to the lead.
