@@ -14,11 +14,12 @@ The jobs are the kinds in `model-families.md`. "Voice" here means
 changing or dubbing a voice that already exists; "speech" means
 voice-over made from text.
 
-Credits to dollars. `higgsfield/credits-at-defaults.md` (2026-12-11):
-Starter 0.070, Plus 0.0375, Ultra 0.030 a credit, billed yearly.
-`makers/finish-upscale.md` quotes Plus at USD 59 for 1,200 (0.049).
-The two disagree and no file explains it (monthly against yearly is a
-guess). Dollar columns below use 0.030 to 0.070 as the range.
+Credits to dollars. Plan page read 2026-12-11
+(`higgsfield/credits-at-defaults.md`): Plus USD 49 for 1,000 credits
+a month (0.049); Ultra USD 129 for 3,000 (0.043). Starter not
+re-read. Dollar columns below use 0.043 to 0.049. The earlier
+reading (Starter 0.070, Plus 0.0375, Ultra 0.030, billed yearly) is
+superseded 2026-12-11.
 
 ## Summary: one route per job
 
@@ -43,7 +44,7 @@ text to image: 1266 (1253-1279) against Nano Banana 3 at 1212
 
 | Route | Price | Source |
 |---|---|---|
-| Higgsfield | 2 credits at 2K, high: USD 0.06 to 0.14 | credits-at-defaults |
+| Higgsfield | 2 credits at 2K, high: USD 0.09 to 0.10 | credits-at-defaults |
 | OpenAI direct | tokens: 8 in, 30 out per million | picture-gpt-image |
 | fal.ai | same token rates as OpenAI | fal-gaps, 2026-12-11 |
 
@@ -67,8 +68,8 @@ Best quality: GPT Image 2.6 Sunburst, tied first on the editing board
 - Exceptions kept from the host (`model-families.md`): a real photo
   that must leave all else unchanged, and a character sheet, go to
   Seedream 5.5 (editing board 1157, rank 11).
-- Seedream 5.5 prices: Higgsfield 1.5 credits at 2K (USD 0.045 to
-  0.105); BytePlus 0.035 at 2K plus 0.008 an input image; fal 0.0525
+- Seedream 5.5 prices: Higgsfield 1.5 credits at 2K (USD 0.065 to
+  0.074); BytePlus 0.035 at 2K plus 0.008 an input image; fal 0.0525
   at 2K (`picture-seedream-5-5.md`, `fal-gaps.md`, 2026-12-11).
 - Nano Banana 3 (hard mask, the fall-back): Higgsfield 1.25 credits;
   Google 0.0504 at 2K; fal about 17.6 percent dearer than Google
@@ -88,7 +89,7 @@ Agnes Video 3.0 Preview and Utopai X rank above and are not reachable.
 | Alibaba direct, Prime | 0.068, 0.14, 0.28 | video-alibaba |
 | fal.ai `alibaba/wan-3.0` | 0.05, 0.10, 0.20, same as direct | fal-gaps |
 | fal.ai `alibaba/wan-3.0-prime` | 0.068, 0.14, 0.28 | fal-gaps |
-| Higgsfield Prime | 37.5 credits, 5 s, 1080p: USD 1.13 to 2.63 | credits |
+| Higgsfield Prime | 37.5 credits, 5 s, 1080p: USD 1.61 to 1.84 | credits |
 | Higgsfield plain Wan 3.0 | credits not found; "from 0.038" | video-wan |
 
 - 5 s at 1080p: USD 1.00 standard, 1.40 Prime on the maker and on fal.
@@ -114,13 +115,13 @@ with MAGI-2 at 1162; last frame, 30 images, sound in one pass
 
 | Route | Price | Source |
 |---|---|---|
-| Higgsfield app | 80 credits, 5 s, 1080p: USD 2.40 to 5.60 | credits |
+| Higgsfield app | 80 credits, 5 s, 1080p: USD 3.44 to 3.92 | credits |
 | Higgsfield API | from 0.118 a s (5 s about 0.59) | video-seedance |
 | fal.ai 2.5 | 0.2205, 0.4730, 1.164, 1.840 (480p, 720p, 1080p, 4K) | fal |
 | BytePlus direct | not found (page loads figures by script) | fal-gaps |
 
-- 5 s at 1080p: fal USD 5.82; Higgsfield API about 0.59; app 2.40 to
-  5.60. The API figure is ten times below fal and below fal's 480p row.
+- 5 s at 1080p: fal USD 5.82; Higgsfield API about 0.59; app 3.44 to
+  3.92. The API figure is ten times below fal and below fal's 480p row.
   No file says which resolution "from 0.118" is. It may be a
   lowest-tier figure (judgment). Not proven.
 - `credits-at-defaults.md` already advises the API route where called.
@@ -239,7 +240,8 @@ Packs and files:
    maker, "preview" status, region rule) and a dated Seedance 2.5 price
    line with the 0.118 against 1.164 gap marked unproven.
 3. `credits-at-defaults.md` and `finish-upscale.md`: reconcile the
-   credit value (0.0375 against 0.049 for Plus).
+   credit value (done 2026-12-11: 0.049 for Plus, 0.043 for Ultra;
+   the 0.0375 reading is superseded).
 4. `picture-index.md`: add the Higgsfield credit column beside maker
    prices so one table answers "which route".
 5. A proof-clip entry in `launch-gate.md` for fal Wan 3.0 and for
