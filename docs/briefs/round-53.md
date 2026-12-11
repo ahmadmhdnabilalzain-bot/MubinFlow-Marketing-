@@ -49,28 +49,6 @@ where useful.
 - The capture tool runs with plain node:
   `node tools/capture.mjs <url> --out <dir> [--video]` after
   `pnpm install --frozen-lockfile`. `node --import tsx` fails.
-
-## Pack units: how a rebuilt pack reads
-
-A rebuilt pack teaches judgement, not a procedure. Keep the pack
-standard (`docs/standards/knowledge-pack.md`) and the hand-off
-artifacts in `org/`. Inside that:
-
-- Fewer rules, each with its reason. Cut any rule a senior would not
-  need written down. Short prose principles beat checklists.
-- Exemplar-driven. Every judgement points at studied pieces in
-  `skills/taste/library/<group>/` by file: "the way X does Y".
-- Make first, then filter. Explore widely and cheaply, build few,
-  show the best. Checks happen after the making, in the quality
-  reviewer's pass, never as a gate before an idea exists.
-- Name the default (from SH1's `skills/taste/defaults.md`, which
-  lands in the same round: link to that path). Before committing to
-  a direction, write down the obvious choice and move off it for a
-  reason taken from this client.
-- Evals in `evals/<pack>/` test the judgement: given a brief and two
-  candidate directions (described in words), which is stronger and
-  why, with the studied piece that shows it.
-
 - Python is allowed only inside a package's own `py/` folder, as a
   separate job called from TypeScript, with pinned versions in
   `requirements.txt` and tests that run without a network.
