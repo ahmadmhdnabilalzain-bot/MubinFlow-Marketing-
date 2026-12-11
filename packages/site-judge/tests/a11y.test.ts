@@ -13,7 +13,8 @@ const sig = (o: Partial<FocusSig> = {}): FocusSig => ({ os: "none",
   ow: "0px", oc: "rgb(0, 0, 0)", bs: "none", bg: "rgb(255, 255, 255)",
   fg: "rgb(0, 0, 0)", bc: "rgb(0, 0, 0)", td: "none", ...o });
 const stop = (o: Partial<Stop> = {}): Stop => ({ key: 1, element: "a#x",
-  tag: "a", top: 0, left: 0, dir: "ltr", dom: 1, tabindex: 0, role: "link", name: "Home", ...o });
+  tag: "a", top: 0, left: 0, dir: "ltr", dom: 1, tabindex: 0,
+  role: "link", name: "Home", ...o });
 
 describe("focus measurement", () => {
   it("sees an outline that appears", () => {

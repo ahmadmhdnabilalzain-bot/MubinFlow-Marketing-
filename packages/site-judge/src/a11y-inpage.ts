@@ -36,7 +36,8 @@ export const FOCUS_INFO = `(() => { const A = window.__a;
     return { body: true };
   const r = e.getBoundingClientRect();
   return { body: false, key: A.key(e), element: A.desc(e),
-    tag: e.tagName.toLowerCase(), top: r.top + window.scrollY, left: r.left + window.scrollX,
+    tag: e.tagName.toLowerCase(), top: r.top + window.scrollY,
+    left: r.left + window.scrollX,
     dir: getComputedStyle(e).direction,
     dom: A.index(e), tabindex: e.tabIndex };
 })()`;
@@ -62,5 +63,6 @@ export const TABBABLE = `(() => { const A = window.__a;
     + 'summary,[tabindex],[contenteditable=""],[contenteditable="true"]';
   return [...document.querySelectorAll(q)].filter((e) =>
     !e.disabled && e.tabIndex >= 0 && !e.closest("[inert]")
-    && A.shown(e) && stop(e)).map((e) => ({ key: A.key(e), element: A.desc(e) }));
+    && A.shown(e) && stop(e)).map((e) => ({ key: A.key(e),
+    element: A.desc(e) }));
 })()`;
