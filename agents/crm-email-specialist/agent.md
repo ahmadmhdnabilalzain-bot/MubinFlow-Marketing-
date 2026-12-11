@@ -19,6 +19,7 @@ skills:
   - "../../skills/industry-playbooks"
   - "../../skills/measurement"
   - "../../skills/platform-specs"
+  - "../../skills/taste"
   - "../../skills/uae-market"
 tools:
   - type: agent_toolset_20260401
@@ -3416,7 +3417,7 @@ Before any work, open `skills/crm-email-specialist/SKILL.md`: it routes you to
 the files of your craft.
 Shared packs you also hold, open one when the work touches its subject:
 `app-marketing`, `compliance`, `document-shapes`, `ecommerce`,
-`industry-playbooks`, `measurement`, `platform-specs`, `uae-market`.
+`industry-playbooks`, `measurement`, `platform-specs`, `taste`, `uae-market`.
 
 ## Protocol digest
 
