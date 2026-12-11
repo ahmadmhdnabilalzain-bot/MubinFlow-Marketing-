@@ -1,6 +1,6 @@
 # Address and honorifics: who is spoken to, and how
 
-Verified: 2026-12-10
+Verified: 2026-12-11
 
 Read when a line speaks to a person, a family, a group or a title
 holder. The base rules (gender in the verb, plural for mixed
@@ -47,6 +47,58 @@ this file does not repeat them. It adds how a Gulf reader reacts.
    forward and propose the plain word.
 5. Check the greeting matches the hour, the season and the sheet
    (`مساء الخير` at noon is a slip).
+
+## Titles from the person's own materials
+
+The rule is simple and the slip is common: a title is copied from
+what the person supplied, and nothing is added.
+1. Find the person's own card, signature, press kit or approved bio.
+   Write the title exactly as it appears there.
+2. A card that says only "Chairman" gives `رئيس مجلس الإدارة` and the
+   name. It does not give `سعادة`: that is an honorific the person or
+   the government grants, and adding it from the job is an inference.
+   Never write it; if the client wants it, the client sends it.
+3. A card in Latin letters gives the Latin name. The Arabic spelling
+   of the name is also from the person's materials: a family name can
+   be written more than one way in Arabic, and the owner picks (see
+   [names](names-and-transliteration.md)). With none supplied, the
+   line is marked "check against the owner's form".
+4. A missing title is safe; a wrong one is an offence. Where the
+   materials are silent, use the bare name and say so in the report.
+5. `الشيخ` before a name is a title or a family marker; it is never a
+   greeting. `يا شيخ` to a stranger is casual in some speech
+   (Omani, Saudi) and a mock-title in a brand's mouth; level 2 in a
+   concierge line. [judgment]
+
+## Persona voicing
+
+A persona (a concierge, an assistant, a mascot) has its own voice and
+its own origin; the voice must fit the persona, not the market.
+1. Write the persona's origin and role in the brief: a Filipino team
+   member, an Emirati host, a bot. Done when the report names it.
+2. Check that the words fit: a persona who is Filipino does not speak
+   Emirati slang with `يا شيخ`, `مب` or `وايد` to a stranger. That
+   is a costume: level 2 if it mocks, level 4 if it is only odd.
+   `unsure` for the person; the agent cannot hear.
+3. Choose the clear voice: short white-dialect or Modern Standard
+   sentences, no accent spelling, no caricature of a worker's speech.
+   Accented Arabic is not a joke and is not a mark of the brand.
+4. A persona that is automated does not claim to be a person; if asked,
+   it says it is an assistant. Disclosure rules sit with
+   [compliance](../../compliance/SKILL.md).
+5. A persona's name and role are fixed in the sheet; a new name for a
+   persona is a doubt about the sheet, raised to the editor.
+
+## Spaces and groups
+
+- A women-only space (a ladies' floor, a women's hour, a women's
+  class) is addressed in the feminine: `احجزي جولتك الآن`, glossed
+  "book your tour now" to a woman. The masculine imperative reads as
+  careless on the sign and level 2.
+- A family or a mixed group takes the plural: `تفضّلوا`, "please, all
+  of you".
+- A single stranger on a WhatsApp flow takes the plural of respect
+  until the data says otherwise; never guess gender from a first name.
 
 ## When the standard move is wrong
 

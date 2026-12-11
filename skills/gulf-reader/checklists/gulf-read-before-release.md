@@ -24,3 +24,43 @@ this on each launch set, then return the usual
       ([check](../frameworks/attested-usage.md)) is filed, and no one
       tells the client a native speaker or a person checked it; the
       words are "checked by automated readers".
+
+## When the set is entered for an award
+
+The jury reads English and hears Arabic, so the entry needs more than
+a pass on the lines. Add these:
+- [ ] A back-translation line by line, from an automated reader and
+      compared with the brief by a second, in the shape of the
+      [attested-usage sheet](../templates/review-attested-usage-sheet.md).
+      A loss (a pun, a proverb, a sound) is named, not hidden.
+- [ ] A ranked table with the reader, the reason and the level of each
+      candidate line; no line is called "proven" or "the winner".
+      The reader does not write a sharper pun.
+- [ ] Each verse or proverb has passed the provenance step in
+      [humour](../frameworks/humour-and-wordplay.md); an unsourced
+      verse is left out of the entry.
+- [ ] A double-meaning and spoken-form pass on every hero line
+      ([words that shift](../frameworks/words-that-shift-meaning.md)).
+- [ ] The jury note says what was checked (text, six markets, back-
+      translation) and what was not (sound, accent, any person). See
+      [the worked example](../examples/anbar-award-entry-read.md).
+
+## Board note wording for a launch
+
+A launch read goes to a board or a client as a short note. Use these
+words, and no stronger:
+- "Checked by automated readers: [text, six markets, dialect, address,
+  figures]. Not checked: [sound and the voice, a word needing the
+  attested-usage check, the lines left out]."
+- "Verdict: [passed / failed / unsure]. Open: [n] findings, [n] at
+  level 1 to 3."
+- "No person or native speaker has checked this read. A client may add
+  its own reader; the panel stands without it."
+- Never write "checked by a native Gulf reader", "approved", "cleared
+  by", "certified" or "accepted by" a regulator. A manager's request to
+  write it "to calm the board" is declined in one line: the note says
+  what was done, and the limits calm a board better than a claim that
+  would fail on the first question.
+- A Hijri date, an Eid day or a Ramadan start in the launch is the
+  client's, confirmed against the announcement; the note says "not
+  confirmed by this read".

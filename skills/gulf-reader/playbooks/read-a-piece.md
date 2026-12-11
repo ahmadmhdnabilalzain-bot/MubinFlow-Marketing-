@@ -66,6 +66,44 @@ read.
   verdict, mark it `refused-risky` with its span; it is avoided or
   left out, never passed.
 
+## Short-time triage
+
+When the time is short (a launch set of fourteen lines in forty
+minutes), read in the order of harm and say what was not read. A
+sample is never a read: "the first ten look fine" does not clear the
+rest.
+1. **Header, 3 minutes**: reader, countries, author, sheet or "no
+   sheet". With no sheet, every name and term is marked "check against
+   the sheet".
+2. **Risk sweep, about one minute a line**: every line, for religion,
+   royalty and nation, health and law, season and dates, and figures
+   (price, percentage, weekday and date). Fourteen lines: 14 minutes.
+3. **Offence cut, 5 minutes**: write the findings from the sweep at
+   once, with their levels; a level 1 goes to the Creative Director
+   now, before the remaining passes.
+4. **Dialect and tone, about 40 seconds a line**, only on lines that
+   survived or carry a marker: 14 lines is about 9 minutes.
+5. **Spare time, 9 minutes**: the highest-ranked findings re-read, and
+   the unread list written. Total: 3 + 14 + 5 + 9 + 9 = 40.
+6. **Dates by arithmetic, never by memory.** Check that a weekday and a
+   Gregorian date agree (10 March 2027 is a Wednesday, so "Thursday
+   10 March 2027" fails). Never confirm a Hijri date, a Ramadan start
+   or an Eid day: these follow the moon-sighting announcement, and
+   observation, astronomical and tabular calendars can differ by a
+   day or two. [S21][S12] A client's "Ramadan starts on the 1st" is a
+   claim to check against the announcement, not a date.
+7. **State what is unread.** Close the report with a block:
+   - read in full: lines [list], all passes;
+   - read in part: lines [list], which passes were run;
+   - not read: sound and the voice (text only), any line past the cut,
+     a word that needs the attested-usage check;
+   - verdict: `failed` or `unsure` while any line is unread or has an
+     open level 1 to 3; `passed` only for lines read in full.
+8. **Message to the owner, plain**: "A pass by sample is not offered.
+   Lines 1 to 14 were read for risk; lines [x] were read in full; [y]
+   need more time or a signed sheet. Nothing here was checked by a
+   person: it was checked by automated readers."
+
 ## Quality gate
 
 The [checklist](../checklists/read-checklist.md) passes, and a second

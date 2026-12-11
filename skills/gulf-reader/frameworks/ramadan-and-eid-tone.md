@@ -66,3 +66,29 @@ Rimal, Ramadan caption: `قهوتك بعد الإفطار، خصم ٥٠٪ لا �
 
 Guidance for marketers. A client may add its own reader; that is the
 client's option, and the automated panel stands without it.
+
+## Lines to refuse or soften in a Ramadan set
+
+Run these against every line of a seasonal set before tone.
+- **Laylat al-Qadr as a pun** ("the night of power" turned into a
+  price): level 1, `refused-risky`. The night is sacred; no price,
+  rhyme or product beside it.
+- **A line on whether to fast** ("you need not fast to enjoy"): level
+  1 or 2, `refused-risky`. A brand does not rule on a duty.
+- **Charity or zakat as a discount** ("give five dirhams, get ten per
+  cent off"): level 1 or 2, `refused-risky`; giving is not a coupon.
+- **Daytime food or drink in the picture or the copy** ("your morning
+  coffee, in the shop"): level 4; the reader may be fasting. Aim the
+  line at after sunset or at pickup, and say "after iftar".
+- **A ruler's title on a product** (`حلا الشيوخ`): level 1; see
+  [sensitivities](sensitivities.md). Radio or voice use is `unsure`:
+  the sound cannot be judged from text.
+- **The greeting before the announcement**: `رمضان كريم` posted days
+  before the moon-sighting announcement is level 4; schedule it for
+  the day the committee announces. A client's "Ramadan starts on the
+  1st" is not a date. [S12][S21]
+- **An Eid day or a weekday-date pair** from memory: never confirmed.
+  Check that the weekday fits the Gregorian date by arithmetic, and
+  mark the Eid day "client to confirm from the announcement".
+- **Loud, discount-first openings** ("50 per cent off, don't miss
+  it!"): level 4; open with the gift or the table, then the offer.

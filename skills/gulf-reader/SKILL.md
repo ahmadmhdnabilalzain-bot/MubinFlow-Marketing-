@@ -96,6 +96,10 @@ Playbooks:
   read when writing a finding or deciding the verdict.
 - [Work with the editor](playbooks/work-with-the-editor.md): read when
   returning a read, or when an author disputes a finding.
+- [Read a crisis reply set](playbooks/read-a-crisis-reply-set.md): read
+  when replies to a recall, fault or public complaint need a read;
+  holds claims, retorts and accent mimicry. Example:
+  [Qatra recall replies](examples/qatra-recall-reply-read.md).
 - [Read what a Gulf audience says](playbooks/read-what-a-gulf-audience-says.md):
   read when comments or replies need reading; links the
   [listening pack](../social-listening/SKILL.md).
@@ -128,6 +132,8 @@ Template, examples, checklist:
   read that passes with fixes.
 - [Daleel reel read](examples/daleel-reel-read.md): read for a read
   that fails on a cross-Gulf word.
+- [Anbar award entry read](examples/anbar-award-entry-read.md): read
+  for a ranked read with a back-translation and a jury note.
 - [Checklist](checklists/read-checklist.md): read before returning a
   read.
 - [Before release](checklists/gulf-read-before-release.md): read for the

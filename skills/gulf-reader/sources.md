@@ -181,3 +181,21 @@ Every volatile fact in this pack cites one of these.
 - retrieved: 2026-12-10
 - tier: P
 - supports: Latin-script Arabic mixed with English must be converted
+
+## S21
+- title: Islamic calendar
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Islamic_calendar
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: sighting, astronomical and tabular month starts can differ
+
+## S22
+- title: Nabati
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Nabati
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: vernacular poetry, long an oral tradition, known as Najdi
