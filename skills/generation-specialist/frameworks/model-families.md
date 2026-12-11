@@ -109,6 +109,25 @@ Read on 2026-12-10.
   ([the test](../playbooks/arabic-text-model-test.md)).
 - The 512 px size is not supported on 3 [S29].
 
+## Wan 3.0 (Alibaba)
+
+Read on 2026-12-11 (`docs/benchmarks/makers/routing-refresh.md`).
+
+- The board's pick for film from words: text to video 1171 (1160-1182)
+  with audio, against Seedance 2.5 at 1150 (1139-1161)
+  (`docs/benchmarks/best-tools.md`, 2026-12-10) [judgment].
+- Route note: on fal the standard model costs the same as the maker
+  direct, USD 0.05, 0.10 and 0.20 a second (about 1.00 for 5 s at
+  1080p), so fal needs no Alibaba account or region matching. Prime is
+  dearer, 0.068, 0.14 and 0.28 a second. Higgsfield's cheapest read is
+  the Prime tier (37.5 credits, 5 s, 1080p); its plain-model "from
+  0.038" is below every maker figure and unexplained: unproven.
+- Status: the maker page calls it "in preview". Prime may run on the
+  standard model under load; `served_model` shows which. Maker and key
+  must sit in one region. No Arabic note and no prompt guide are read.
+- Until one proof clip passes on fal (a future proof, not run now:
+  `LEDGER.md` 4cy), film from words falls back to Seedance 2.5.
+
 ## Seedance 2.5 (ByteDance)
 
 - Five workflows on Higgsfield's API: text to video, image to video,
@@ -138,6 +157,14 @@ Read on 2026-12-10.
   chose it; what the ranking omits is why it still wins here: references
   with roles, a last frame, audio in the same pass, edit and extend in
   one family, and a maker guide that covers all of it [S7].
+- Price, read 2026-12-11 and not a quote: fal lists 0.2205, 0.4730,
+  1.164 and 1.840 a second at 480p, 720p, 1080p and 4K (5 s at 1080p
+  about USD 5.82). Higgsfield's API page says "from 0.118" a second
+  (5 s about 0.59), ten times below fal and below fal's 480p row. The
+  gap is unproven: no file says which resolution 0.118 is. Until the
+  host's estimate for the exact 1080p request is logged against it,
+  quote the host estimate and never the 0.118 [S19]
+  (`docs/benchmarks/makers/routing-refresh.md`, section 4).
 - Limits: timestamps are time budgets, not edit points; subtitles, signs
   and exact figures need prepared material and post-production [S7].
 
