@@ -31,6 +31,10 @@ const NO_PRICE = "not found: openai's pages give no price for a gif or "
 
 export type CurrentEnv = { keys: KeyConfig; http: Http;
   ceilings: Ceilings; now: string; maxPriceAgeDays?: number };
+/** What an estimate needs; without `now` the age is not checked
+ * (the router has checked the table's age already). */
+export type CurrentPricing = { ceilings: Ceilings; now?: string;
+  maxPriceAgeDays?: number };
 
 /** The checked input, or the reason in words. */
 export function readCurrent(raw: unknown): CurrentInput | Failure {
@@ -43,11 +47,11 @@ export function readCurrent(raw: unknown): CurrentInput | Failure {
 }
 
 /** The most the call may cost, in millionths of a dollar. */
-export function currentEstimate(raw: unknown, env: CurrentEnv):
+export function currentEstimate(raw: unknown, env: CurrentPricing):
 { ok: true; estimate: number } | Failure {
   const i = readCurrent(raw);
   if ("ok" in i) return i;
-  const age = priceAgeDays(OPENAI_PRICES, env.now);
+  const age = env.now ? priceAgeDays(OPENAI_PRICES, env.now) : 0;
   if (age > (env.maxPriceAgeDays ?? 45)) return refuse(
     `the openai price table is ${age} days old; it is read again first`);
   if (i.outputFormat === "gif" || i.outputFormat === "svg")

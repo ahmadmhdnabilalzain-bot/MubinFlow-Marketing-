@@ -6,15 +6,10 @@
 // Dubbing and text-to-speech are billed per second of audio. The
 // pages do not say whether a NO_OP, FAILED or REJECTED generation is
 // billed (a refunded one is marked "refunded"): not found. Amounts
-// are millionths of a US dollar. `provider` is "sync", which is not
-// yet in `ProviderId` (`types.ts` is not edited by this unit), so the
-// table has its own type and its own `syncPriceOf`.
-import type { PriceRow } from "./prices";
+// are millionths of a US dollar.
+import type { PriceRow, PriceTable } from "./prices";
 
-export type SyncPriceTable = {
-  provider: "sync"; currency: "USD"; readAt: string;
-  rows: Readonly<Record<string, PriceRow>>;
-};
+export type SyncPriceTable = PriceTable & { provider: "sync" };
 
 const P = "https://sync.so/pricing";
 const frame = (micros: number, note: string): PriceRow =>

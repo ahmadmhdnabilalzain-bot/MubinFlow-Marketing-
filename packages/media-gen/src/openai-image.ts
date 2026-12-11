@@ -63,7 +63,9 @@ function plan(r: MarketingMediaRequest, prompt: string) {
 
 export const openaiImage: MediaAdapter = {
   provider: "openai", table: OPENAI_PRICES,
-  makes: (r) => r.kind === "image" && MODELS.includes(r.model),
+  // The 2.6 pair goes to `adapter-openai-current.ts`.
+  makes: (r) => r.kind === "image" && MODELS.includes(r.model)
+    && r.model.includes("2.5"),
   estimate(r, sheet, refs, env) {
     const p = plan(r, sheet.prompt);
     if ("ok" in p) return p;
