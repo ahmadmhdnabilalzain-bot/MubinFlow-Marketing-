@@ -1,6 +1,7 @@
 # Tool map
 
-Read when a person edits in an application and the pack's plain-numbers
+Read when the client's editor works in an application and the
+pack's plain-numbers
 instruction must be found in its controls. The pack stays tool-neutral:
 every other file works from numbers and names. This file is only the
 bridge, and it maps to four applications: Premiere Pro (PP; Adobe now
@@ -187,5 +188,5 @@ person checks the live application. Verified: 2026-12-06.
 1. Find the pack file for the task; take its numbers.
 2. Find the control here; confirm the live name in the application.
 3. Enter the numbers; re-measure with the same inputs the pack names.
-4. For any `[unverified]` entry, use the pack's numbers and ask a person to
-   find the control.
+4. For any `[unverified]` entry, use the pack's numbers and read the control's
+   live name from the application's own help or tooltip.

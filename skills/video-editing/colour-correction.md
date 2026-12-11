@@ -5,9 +5,9 @@ or colour tags need work. Correction makes the picture neutral and
 consistent; grading (colour-grading.md) makes it stylish. Inputs:
 sampled frames, scopes or pixel statistics, technical data with
 colour tags ([inputs.md](inputs.md)). Output: grade notes
-([artifacts-sound-and-delivery.md](artifacts-sound-and-delivery.md)).
-Numbers are starting points. [judgment] A person confirms on a
-calibrated screen.
+([artifacts-sound-and-delivery.md](artifacts-sound-and-delivery.md)). Numbers
+are starting points. [judgment] Blind model viewers (`viewer-frames`) and the
+scopes confirm; no screen is claimed calibrated.
 
 ## Order of work
 
@@ -117,7 +117,7 @@ calibrated screen.
 ## Failure modes
 
 - Correcting on an uncalibrated screen: trust the scopes for exposure
-  and white balance, a person for taste.
+  and white balance, blind model viewers for taste.
 - A flat grey result: log footage graded before the transform.
 - Clipped highlights "fixed" with a darker grade: the data is gone;
   reframe or cut away.

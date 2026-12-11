@@ -40,9 +40,9 @@ stated. [judgment]
 - Effects: accents 6 to 10 dB below speech; ambient beds 20 to 30 dB
   below; no more than one accent per 3 seconds.
 - Broadcasters complain of unclear speech under music, so dialogue stays the
-  priority. [S23] A listener (the viewer's report or a person) hears consumer
-  equipment as a first-time viewer would; `viewer-or-check` that speech needs
-  no effort. If the measured gap is under 12 dB, lower the music first.
+  priority. [S23] A listener (the viewer's report or `audio-check`) hears
+  consumer equipment as a first-time viewer would; `viewer-or-check` that speech
+  needs no effort. If the measured gap is under 12 dB, lower the music first.
 
 ## Ducking
 

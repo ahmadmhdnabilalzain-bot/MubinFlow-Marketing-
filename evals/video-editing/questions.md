@@ -189,9 +189,9 @@ File: `choosing-takes.md`
 ### Q23
 When is a line "cannot be saved" and what next?
 
-Expected answer: Speech under about 12 dB above a changing noise,
-heavy clipping, heavy echo or overlapping voices; a person re-records or
-the line is replaced by text. [judgment]
+Expected answer: Speech under about 12 dB above a changing noise, heavy
+clipping, heavy echo or overlapping voices; the client's talent re-record or the
+line is replaced by text. [judgment]
 File: `dialogue-cleanup.md`
 
 ### Q24

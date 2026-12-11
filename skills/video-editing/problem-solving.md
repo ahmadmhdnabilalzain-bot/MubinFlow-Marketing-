@@ -36,9 +36,9 @@ person's time or money. [judgment]
 1. Clean it (dialogue-cleanup.md); measure the benefit.
 2. Use another take or a cut-away over the bad word.
 3. Replace the line with text on screen plus music.
-4. Ask a person to record a voice-over line in the same room and
-   voice (cost 3); match it with equalisation and room tone.
-5. If speech sits under 12 dB above the noise, a person re-records.
+4. Ask the client's talent to record a voice-over line in the same
+   room and voice (cost 3); match it with equalisation and room tone.
+5. If speech sits under 12 dB above the noise, the client's talent re-record.
 
 ## Pacing drags
 
@@ -63,7 +63,7 @@ shot, the longest stretch with no change, words per second.
    client's logos and photos.
 4. Change the line so the missing shot is not needed (copywriter and
    client must approve).
-5. Pick-up shot by a person, with a shot description and size.
+5. Pick-up shot by the client's crew, with a shot description and size.
 
 ## A weak ending
 
@@ -100,7 +100,7 @@ shot, the longest stretch with no change, words per second.
 
 ## Re-recording a line and wild tracks
 
-Cost 3: a person records, the agent briefs and edits.
+Cost 3: the client's talent records, the agent briefs and edits.
 1. Brief: the exact words, the room (the original one if possible), the
    microphone type and distance, and the speaker's distance and
    posture at the original take. Done when the brief names each.
@@ -108,8 +108,8 @@ Cost 3: a person records, the agent briefs and edits.
    room; these are wild tracks (sound with no picture), logged as `WT`
    (sync-and-multicam.md).
 3. Place the line over a cut-away or a shot where the mouth is out of
-   frame. Lip sync on camera is never replaced without a person's
-   check. Match tone and room (sound-finishing.md).
+   frame. Lip sync on camera is never replaced unless the sync
+   measure (input 9) passes. Match tone and room (sound-finishing.md).
 4. A synthetic voice is allowed only with written consent
    (video-production `ai-video.md`).
 
@@ -169,4 +169,4 @@ Say `re-shoot` in the check report when any of these hold:
   or the call to action.
 Include the exact lines or shots needed, the cost estimate (in AED
 from the client's rate card), and the date by which the re-shoot saves
-the schedule. A person decides and books it.
+the schedule. The client decides and books it (their money, their call).

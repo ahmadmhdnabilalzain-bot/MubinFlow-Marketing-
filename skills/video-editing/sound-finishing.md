@@ -68,7 +68,7 @@ returns within the release time.
   m/s, so about 2.9 ms per metre), for example 1 to 3 ms for a lavalier
   0.3 to 1 m nearer than a boom, then re-measure. [judgment]
 - Never loudness-match by a single number: match short-term level
-  with the voice speaking, and let the viewer's report or a person confirm.
+  with the voice speaking, and let the viewer's report or `audio-check` confirm.
 
 ## Failure modes
 

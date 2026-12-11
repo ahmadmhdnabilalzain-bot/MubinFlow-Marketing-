@@ -78,8 +78,8 @@ is the emotion; trimming made the line sound rehearsed.
 - Could a stranger repeat the point after one viewing?
 - Does anything show more than it says (results beside a product)?
   Go to final-check.md.
-- Would a person in the client's team wince? Ask for review on any
-  health, finance, tax or education claim.
+- Would the client's team wince? Run the compliance pack's checks on
+  any health, finance, tax or education claim; avoid it if unsure.
 
 ## Failure modes
 

@@ -27,7 +27,7 @@ transcript (Khalid): "We usually reach you in about two hours, some
 days it is three." "Our prices are fair." Nothing about the phone
 number; a shot list exists with 4 exteriors and 3 interiors but no
 close of the technician's hands. Task: write the paper edit and the
-list of fixes in order of cost, and say what needs a person.
+list of fixes in order of cost, and say what the client must supply.
 
 ## Scenario 9: The check report with missing inputs
 
