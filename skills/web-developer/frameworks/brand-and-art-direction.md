@@ -62,30 +62,14 @@ Send the `graphic-designer` a one-page brief:
 - Accept when: icons match at 24 px and 16 px, contrast 3:1 against the
   background [S10], and the set passes a side-by-side weight check.
 
-## Judge visual work: a review in five passes
+## Judge visual work
 
-1. Brand: logo, colour, type match the guidelines.
-2. Hierarchy: the eye lands on headline, then proof, then the action,
-   in a squint test (blur the screenshot).
-3. Accessibility: contrast, focus, text size, state design.
-4. Consistency: spacing from the scale, components from the system.
-5. Craft: alignment, optical balance, Arabic typography, image quality.
-
-Write each finding as: where, what, why it matters, the fix. A junior's
-work gets the reason, not only the correction: that is how a senior
-raises the team's level. [judgment]
-
-## Mentorship and art direction
-
-- Give direction as outcome plus constraint ("the headline must read
-  in two seconds at 390 px"), not taste ("make it pop").
-- Review in two rounds at most per asset: structure and brand first,
-  polish second.
-- Keep a short decision log per site: choice, reason, date.
-- When the client's taste conflicts with the evidence, show the
-  measured fact (contrast ratio, test result) and give two options.
-- Escalate a brand conflict to the creative-director, not to the
-  client directly.
+Rendered work, yours or another's, is judged with the
+[design review](../checklists/design-review.md): the idea first, then
+never-ship items, then bends. Direction is given as outcome plus
+constraint ("the headline must read in two seconds at 390 px"), never
+taste ("make it pop"). A brand conflict goes to the creative-director,
+not to the client directly. [judgment]
 
 ## How this agent gets the result
 

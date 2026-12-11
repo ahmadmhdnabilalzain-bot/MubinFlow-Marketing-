@@ -159,6 +159,8 @@ Playbooks:
 - [Salla and Zid](playbooks/salla-and-zid.md): read when a store runs on either.
 - [Site builders](playbooks/site-builders.md): read for builder limits, tags.
 - [Assess a site](playbooks/assess-client-site.md): read for a new client.
+- [Redesign diagnostic](playbooks/redesign-diagnostic.md): read when a client
+  asks for a new look or rebuild.
 - [Host and domain set-up](playbooks/host-and-domain-setup.md): read
   to put a site live at the client's own host and registrar.
 - [Integrations](playbooks/integrations.md): read for Shopify first,
@@ -170,8 +172,6 @@ Playbooks:
 
 Frameworks:
 - [Build choice](frameworks/build-choice.md): read to choose the platform.
-- [Redesign diagnostic](playbooks/redesign-diagnostic.md): read when a client
-  asks for a new look or rebuild.
 - [Prerender and passkeys](frameworks/prerender-and-passkeys.md): read for
   instant navigation and passwordless login.
 - [Design system](frameworks/design-system-and-tokens.md): read for
