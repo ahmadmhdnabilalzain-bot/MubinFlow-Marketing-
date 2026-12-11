@@ -196,6 +196,8 @@ Layout and system:
   [S9].
 - [Open source: 3D libraries](open-3d-libs.md): read for scroll rigs,
   glTF tooling and device tiers [S8].
+- [DESIGN.md](design-md.md): read to build from, or to keep, the
+  design-system note written from the identity [S11].
 - [Open source: type in motion](open-motion-type.md): read for letter
   and word effects, Arabic-safe splitting included [S7].
 - [Open source: scroll and grid motion](open-motion-scroll.md): read
