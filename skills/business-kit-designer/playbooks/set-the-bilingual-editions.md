@@ -19,16 +19,23 @@ The kit list, the client's audience, the printer's binding options,
    [bilingual options](../frameworks/bilingual-options.md). Default: two
    editions, one per language, each complete. Done when the choice and
    the reason are on the job note.
-3. Build the Arabic beside the English from the same grid and tokens,
-   never as a mirror at the end. Done when both exist in one working file
-   before either is polished.
+3. Build the Arabic beside the English from the same grid, device and
+   tokens, as its own composition, never as a mirror at the end. Hold
+   it against `punch-dar-al-takaful.md` and `punch-fanr.md` in the
+   studied profiles: Arabic titles at the scale of the English, one
+   device working in both directions. Done when both exist in one
+   working file before either is polished.
 4. Set what mirrors and what does not: layout order, alignment, page
    numbers and page turn mirror; numbers, logos, charts, clocks and
    media controls do not. Done when a list of exceptions is in the file
    notes.
-5. Set the type: registered Arabic font at the weight tested at size,
-   not the Latin weight carried over; check joins, dots and vowel marks
-   in the exported PDF. Done when a read-back shows every dot and join.
+5. Set the type with the HTML and CSS writer so it is shaped: the
+   registered Arabic font at a weight tested at size, direction set on
+   every block, no tracking, right-aligned by default and justified by
+   kashida only under the rules in
+   [Arabic setting and kashida](../frameworks/arabic-setting-and-kashida.md).
+   Done when the `packages/arabic-check` read-back passes on the
+   rendered file.
 6. Photographs that carry text, a logo or a recognisable place are
    re-cropped, never flipped. Done when none is mirrored.
 7. Digits: keep Western digits in phone numbers and figures in both
@@ -39,12 +46,12 @@ The kit list, the client's audience, the printer's binding options,
 9. Dates: Gregorian first; add Hijri only when the client asks, and
    check the conversion with the client. Done when no unrequested Hijri
    date appears.
-10. Run the attested-usage check on every Arabic line: two blind reads by
-    different model families, a back-translation, and each dialect word,
-    idiom or slogan found in real Gulf use or replaced (ledger 4cx).
-    Mark each line `[AU pending]` until it passes. Done when the sheet of
-    results is attached and nothing tells the client a native speaker
-    checked the work.
+10. Send every Arabic line to the automated readers for wording
+    (ledger 4cx, 4er): blind reads, a back-translation, and each
+    dialect word, idiom or slogan found in real Gulf use or replaced.
+    Mark each line `[AU pending]` until it passes. Done when the sheet
+    of results is attached and the hand-off says "checked by automated
+    readers", never that a person or a native speaker checked it.
 
 ## Decision points
 
@@ -59,7 +66,8 @@ The kit list, the client's audience, the printer's binding options,
 ## Quality gate
 
 Both languages complete where text shows; page order and numbers follow
-each language's direction; the read-back and the usage check are on file.
+each language's direction; the Arabic looks designed beside the studied
+Gulf profiles; the read-back and the usage check are on file.
 
 ## Output
 
@@ -69,6 +77,9 @@ themselves in `design-deliverable`.
 ## Failure modes
 
 - Mirrored layout with Latin proportions and a squeezed Arabic line.
+- A justified Arabic column filled by stretched spaces, or by tatweel
+  typed into the text; the first leaves rivers, the second changes the
+  words the data sheet holds.
 - Arabic outlined before the text is final; an outlined mistake cannot
   be edited, so keep a live copy.
 - A foil or emboss finish on thin Arabic strokes under 8 pt loses dots

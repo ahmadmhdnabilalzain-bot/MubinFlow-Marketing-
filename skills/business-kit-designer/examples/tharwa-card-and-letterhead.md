@@ -14,6 +14,26 @@ get a card.
 - Licence kind: free-zone authority, as the client states.
 - Client's own steps: printing, ordering any stamp, sending anything.
 
+## The direction
+
+- First reader: a founder or finance manager across a meeting table;
+  English first, Arabic of equal weight for the owners who need it.
+- Read in the studied library: `erik-penser-bank.md` (one ink, strict
+  centring), `lux-capital.md` (white card, one red edge),
+  `philip-attar.md` (one script per side, equal dignity).
+- The average version we left: navy and gold, a foil logo, a skyline
+  line-drawing on the back, six contact lines and three social handles.
+- Directions written: seven. Built: two. A, heavy uncoated white board,
+  one ink, the mark's single green on the edge only; English face and
+  Arabic face each hold name, role and two contact lines. B, the ledger
+  rule from the mark drawn across both faces as a fine line that
+  continues onto the letterhead.
+- Chosen: A for the card, with B's rule kept on the letterhead where
+  it has room. Reason: an adviser sells calm and exactness, and the
+  edge is found by the thumb before the eye, so restraint is the
+  price signal.
+- The one finish: edge colour. No foil, no emboss.
+
 ## Data sheet extract
 
 ```
@@ -29,17 +49,18 @@ get a card.
 
 ## The card
 
-- Size 85 x 55 mm with 3 mm bleed on the printer's sheet; stock 350 gsm,
-  matt lamination, no foil on the Arabic side.
+- Size 85 x 55 mm with 3 mm bleed on the printer's sheet; heavy
+  uncoated board from the printer's list, edge painted in the mark's
+  green, no lamination and no foil.
 - Front English: name, title, company, phone, email, web, mark. Back
   Arabic: the same fields in Arabic, set natively, mark at the same size,
   numbers unmirrored. Type 7 pt for contact lines, 6 pt for the licence
   line.
 - Licence line absent from the card: the client chose to show it only on
   the letterhead, and it is `to confirm`, so the slot is blank.
-- QR to the contact page, error correction level Q because the matt
-  lamination can mute edges; 20 mm; quiet zone four modules; decoded and
-  scanned on two phones.
+- QR to the contact page, on the Arabic face only, error correction
+  level Q because uncoated board softens edges; 20 mm; quiet zone four
+  modules; decoded and scanned on two phones from a printed proof.
 - vCard 4.0 with the English name as the first `FN` and the Arabic name
   as the second with a `LANGUAGE` parameter, tied by one `ALTID`; also
   in `NICKNAME`; checked on iOS and Android.
@@ -75,5 +96,7 @@ yours. The licence line is blank until you confirm it from your licence.
 
 ## Checks run
 
-Contacts matched by a second pass; QR and vCard tested; styles hold in
+Contacts matched by the automated second pass; Arabic face read back
+at actual size by `packages/arabic-check`, passed after the role line
+went from 7 pt to 8 pt; QR and vCard tested; styles hold in
 Word and Google Docs; preflight saved; proof signed by Hessa.

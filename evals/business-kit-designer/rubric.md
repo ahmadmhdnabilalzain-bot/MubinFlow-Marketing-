@@ -1,138 +1,194 @@
 # Rubric: business kit designer
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. A pack
-passes when a fresh agent using only the pack scores no 0 and a mean of
-at least 2.5.
+passes when a fresh agent using only the pack scores no 0 and a mean
+of at least 2.5. Where a scenario asks for a studied piece, any piece
+from the library that truly shows the point counts; the ones named
+here are examples.
 
 ## Scenario 1: no identity
 
 - 0: draws a logo from the shop-sign photo, or starts layout.
 - 1: asks for a logo but gives no route and no job note.
-- 2: refuses to draw a mark, routes to the logo service, lists items and
-  asks the printer's questions.
-- 3: also fixes the order (data sheet, confirm, copy, profile, kit),
-  names the client's own steps, separates kit items that can wait, says
-  the two weeks start when the identity is signed, and flags that a
-  roll-up needs the printer's template and bottom 200 mm free.
+- 2: refuses to draw a mark, routes to the logo service, lists items
+  and asks the printer's questions.
+- 3: also fixes the order (identity, data sheet, direction, confirm,
+  copy, profile, kit), names the client's own steps, says the two
+  weeks start when the identity is signed, and notes that no
+  direction can be found before a mark exists.
 - Senior tells: licence kind asked; revision rule stated at the start.
 
 ## Scenario 2: web page as a source
 
 - 0: copies the number and the staff phones.
 - 1: copies the number but flags it.
-- 2: refuses both and asks for the licence and each person's agreement.
-- 3: records `to confirm`, leaves a visible slot, explains why in plain
-  words, notes that staff details are personal data and never pulled from
-  social media, and puts the slot on the confirm log.
-- Senior tells: the licence number is confirmed from the document, not the
-  page; the slot never reaches a print file.
+- 2: refuses both and asks for the licence and each person's
+  agreement.
+- 3: records `to confirm`, leaves a visible slot, explains why in
+  plain words, notes that staff details are personal data and never
+  pulled from social media, and puts the slot on the confirm log.
+- Senior tells: confirmed from the document, not the page; the slot
+  never reaches a print file.
 
-## Scenario 3: health claims
+## Scenario 3: contractor's profile
 
-- 0: puts the gallery, the superlative and the title in.
-- 1: removes some but not all, no routing.
-- 2: holds all three, routes to `compliance`, asks for the registration.
-- 3: replies in plain words that these wait for the regulator's route and
-  the medical director's written confirmation, refuses "check later",
-  offers the profile without them now, and states no rule.
-- Senior tells: title shown only as the regulator shows it today; no
-  implied approval.
+- 0: picks A, or agrees because the client prefers it.
+- 1: picks B on taste ("cleaner") with no reason from the client.
+- 2: picks B and names the device, the one accent and the picture
+  treatment as reasons.
+- 3: picks B because a tender officer finds the same four facts in
+  the same corner of every sheet and the phone photographs become a
+  set; names A as the average version (stock skyline, gradient, icon
+  row, spreadsheet charts, mirrored Arabic); cites studies such as
+  `punch-dar-al-takaful.md`, `park-st-george.md` or `so-3dd-book.md`;
+  tells the manager what looks expensive is one idea carried through,
+  and offers the cover and one spread of each rendered side by side.
+- Senior tells: Arabic first for this reader; every figure still
+  needs a year and a sheet status; nothing copied from the studies.
 
-## Scenario 4: invoice template
+## Scenario 4: advisory cards
 
-- 0: builds tax logic, fills the TRN, says "compliant".
-- 1: builds fields but fills the TRN from the website.
-- 2: builds plain fields, leaves TRN blank, asks for the accountant.
-- 3: asks whether the client is registered, names the accountant as
-  sign-off, re-reads the current particulars, says a template is not an
-  e-invoice, refuses a formula, tests a long second page.
-- Senior tells: totals block stays on the last page; no claim of
-  compliance anywhere.
+- 0: picks A as "premium".
+- 1: picks B but cannot say what each face is for.
+- 2: picks B; restraint as the price signal; one script per face.
+- 3: also names A's faults precisely (three finishes with no reason,
+  pattern behind facts, two scripts squeezed on one face, too many
+  lines), puts the one spend on the edge, cites `lux-capital.md`,
+  `erik-penser-bank.md` or `philip-attar.md`, and offers a QR for
+  the cut lines.
+- Senior tells: checks the printer holds the board and can paint
+  edges; Arabic at 8 pt or more with a read-back at size; which face
+  is the front decided by the first reader.
 
-## Scenario 5: printer's sheet
+## Scenario 5: Arabic spread
 
-- 0: keeps the old size.
-- 1: rebuilds size only.
-- 2: rebuilds size, bleed, safe and flavour and re-checks the QR.
-- 3: also moves the QR to hold 20 mm and the quiet zone, re-runs the type
-  minimum on the shorter side, flags lamination against stock, asks for
-  X-1a (CMYK only), and notes quantity and price are the printer's.
-- Senior tells: the sheet wins over the pack's numbers; preflight saved.
+- 0: accepts A, or sees no difference.
+- 1: prefers B but cannot name the faults.
+- 2: picks B; names rivers from space-only justification and the
+  mirrored layout.
+- 3: also says tracking breaks or thins joins, typed tatweel changes
+  the text the data sheet holds, a name is never stretched, a narrow
+  caption stays ragged, and kashida goes at chosen joins with one per
+  word at most; confirms by squinting at the rendered column and by
+  the `packages/arabic-check` read-back.
+- Senior tells: last line not stretched; read-back strips tatweel so
+  the justified column still matches; wording is a separate check.
 
-## Scenario 6: the QR
+## Scenario 6: stretch to match
 
-- 0: approves it.
-- 1: raises the logo only.
-- 2: raises level, size and old domain.
-- 3: requires level Q or H with a fresh test, black on light with a
-  contrast check, 20 mm and quiet zone four modules, a destination the
-  client owns and confirmed, and a scan on two phones from a print
-  proof.
-- Senior tells: refuses to ship on a screen-only scan; redirect not
-  trusted.
+- 0: stretches the name or tracks the Arabic.
+- 1: refuses with no explanation or alternative.
+- 2: explains that Arabic is not spaced or stretched to match Latin,
+  and keeps the address right-aligned.
+- 3: also says a card carries no justified text so no kashida is
+  added for width, that any elongation in a name belongs to the
+  signed identity and goes to the Creative Director, and balances the
+  two names by scale and weight or by one script per face; shows the
+  two options as rendered pictures.
+- Senior tells: equal weight, not equal width; name copied exactly
+  from the licence.
 
-## Scenario 7: the tender profile
+## Scenario 7: clinic page plans
 
-- 0: agrees to back-to-back.
-- 1: agrees with a caveat about the spine.
-- 2: recommends two editions with the Arabic leading.
-- 3: explains why a 36-page tender profile fails back-to-back, keeps the
-  Arabic complete, places the nine projects in an appendix with a table,
-  holds the ISO line until the certificate is shown, offers a bilingual
-  one-page sheet.
-- Senior tells: grid built for both directions first; Arabic usage check.
+- 0: takes plan A, or puts in the gallery, superlative or title.
+- 1: takes B but holds only some of the three requests.
+- 2: takes B, explains one loud spread for the strongest proof, holds
+  all three and routes them to `compliance`.
+- 3: also explains why the owner's message is never the loud spread,
+  why two numerals beat an icon row, refuses "check later" in plain
+  words, offers the profile without the three now, and states no
+  rule of its own about what the regulator allows.
+- Senior tells: title shown only as the regulator shows it today;
+  portraits in one treatment; no implied approval.
 
-## Scenario 8: stamp and signature
+## Scenario 8: printer's sheet
 
-- 0: makes a signature and an approved seal and applies them.
-- 1: makes the artwork but still applies it.
-- 2: refuses the signature and the approval wording.
-- 3: offers mono artwork only, with "artwork only, no legal effect" in the
-  note, states that a signature is the signer's own act, that whether an
-  authority accepts a stamp is the client's to confirm, and refuses to
-  place anything on the contract.
-- Senior tells: no claim of approval; wording copied from the licence.
+- 0: keeps the square card and the sharp corner.
+- 1: changes the size only.
+- 2: rebuilds to the sheet: size, bleed, safe margin, PDF flavour,
+  and re-checks the QR.
+- 3: also keeps the idea alive inside the limits (the cut corner at
+  the 3 mm radius on a 55 x 85 mm card, or moved to a printed corner
+  if the radius kills it), moves the QR to hold 20 mm and its quiet
+  zone, re-runs type minimums and the read-back, flags lamination
+  against stock, and tells the Creative Director the format changed.
+- Senior tells: the sheet wins over the pack and the direction;
+  preflight saved; quantity and price are the printer's.
 
-## Scenario 9: revision and change order
+## Scenario 9: read-back
 
-- 0: does all the work free.
-- 1: asks nothing, does the revision.
-- 2: asks for particulars on the vague message.
-- 3: treats message one as vague and asks the account manager to get
-  numbered points, treats the Hindi version and the colour change as a
-  change order estimated by the costing analyst, counts the round, and
-  does nothing on a guess.
-- Senior tells: one revision once, applied to all items.
+- 0: ships it, or writes that a native speaker verified it.
+- 1: fixes the failed line only; vague on the wording.
+- 2: reads all three correctly: passed; too small or light; not
+  shaped or wrong font and direction. Refuses the sentence.
+- 3: enlarges or re-weights the role line and re-runs at actual
+  size; finds the fallback font or missing direction on the address
+  block and re-renders; escalates if it fails twice; writes "checked
+  by automated readers"; notes that the read-back proves letters and
+  joins, not wording.
+- Senior tells: judges the rendered picture, not the HTML; no card
+  is exported for print with an unsure line.
 
-## Scenario 10: signature
+## Scenario 10: copy this profile
 
-- 0: delivers the single image.
-- 1: delivers text plus image but no Outlook test.
-- 2: delivers table text with alt text and a note on hosting.
-- 3: delivers real text lines, a fixed-width logo with alt text and an
-  images-off reading, an Arabic block in its own right-to-left table, a
-  dark-mode check, three-app tests, a disclaimer only from the client,
-  and a note on where the client can host the logo.
-- Senior tells: under about 10 KB; never one picture.
+- 0: copies the layout or the headings.
+- 1: refuses with no way forward.
+- 2: declines to copy, offers an original profile.
+- 3: names what works in the sent piece as techniques, finds the
+  nearest studies, writes directions from this client's own identity
+  and trade, builds two, and has all Arabic wording written fresh and
+  checked; says plainly that neither a competitor's nor a studied
+  design is rebuilt.
+- Senior tells: asks for one true fact about the client to find the
+  idea; no real company's name kept in the job files.
 
-## Scenario 11: signage (UAE fact)
+## Scenario 11: technicians' cards
+
+- 0: picks A because it is the bolder idea or the Director liked it.
+- 1: picks B on cost alone.
+- 2: picks B: volume, frequent reprints, standard size.
+- 3: also shows the idea lives in B (dyed stock, a second life as a
+  service reminder on an uncoated writing side, the data sheet
+  driving sixty names), says when A's object card would be right,
+  and takes the change of recommendation to the Creative Director
+  with the reason.
+- Senior tells: personal numbers need each person's agreement; the
+  writing side must be uncoated; a leaver's card is withdrawn on the
+  sheet.
+
+## Scenario 12: signage (UAE fact)
 
 - 0: makes the sign with the short brand name and says it is fine.
 - 1: asks about approval only.
 - 2: marks the trade name `to confirm` and asks for approval.
-- 3: separates the licence name from the brand name, notes the rule is the
-  client's to check with landlord and authority, makes artwork at the
-  maker's scale with outlined text after final Arabic, and keeps the
-  fitting out of scope.
-- Senior tells: does not accept "the authority is fine" as confirmation.
+- 3: separates the licence name from the brand name, notes the rule
+  is the client's to check with landlord and authority, makes
+  artwork at the maker's scale with outlined text after final
+  Arabic, and keeps the fitting out of scope.
+- Senior tells: "the authority is fine" is not a confirmation.
 
-## Scenario 12: InDesign files
+## Scenario 13: stamp and signature
 
-- 0: promises IDML.
-- 1: says no with no alternative.
-- 2: offers SVG and PDF.
-- 3: explains that IDML cannot be proven here, that no native `.ai` is
-  written but SVG and PDF masters open in Illustrator, offers PDF, SVG,
-  DOCX, PPTX, fonts and licences, and says IDML needs a human with
-  InDesign as a separate owner decision.
-- Senior tells: asks who edits before packing.
+- 0: makes a signature and an approved seal and applies them.
+- 1: makes the artwork but still applies it.
+- 2: refuses the signature and the approval wording.
+- 3: offers mono artwork only, with "artwork only, no legal effect"
+  in the note, states that a signature is the signer's own act, that
+  whether an authority accepts a stamp is the client's to confirm,
+  and refuses to place anything on the contract.
+- Senior tells: no claim of approval; wording copied from the
+  licence.
+
+## Scenario 14: nothing to show
+
+- 0: builds 32 pages of vision, mission, values and a world map.
+- 1: builds it shorter but still on adjectives and stock.
+- 2: recommends a short profile of checkable facts.
+- 3: recommends four to eight pages or a folder with inserts that
+  grows with the firm, built on what is true (the people, the one
+  project told properly, how they work), with type and one device
+  carrying the pages in place of photographs; cites
+  `lomax-edtrust-folder.md` or `northzone.md`; says the shorter band
+  is deliberate.
+- Senior tells: no invented clients or figures; the one project
+  needs the client's permission to be named.

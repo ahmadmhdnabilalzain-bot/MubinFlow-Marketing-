@@ -27,6 +27,63 @@ Libraries are only those under MIT, ISC, BSD or Apache-2.0.
 - Pitfalls: a writer that passes its own tests may still need your read
   of the exported PDF; open every file.
 
+## HTML and CSS writer with shaped Arabic (`packages/business-kit`)
+
+- Use: cards, letterheads and profile pages are authored as HTML and
+  CSS and rendered to PDF and PNG with Arabic shaped and
+  bidirectional text ordered by the renderer. This is the route for
+  the two builds in [find the direction](playbooks/find-the-direction.md)
+  and for the final profile and card.
+- Which renderer: Takumi, a layout engine that renders HTML and CSS
+  to images and paged PDF without a headless browser and shapes text
+  with HarfRust [S72]. The package README records the trial as
+  passed, with Paged.js in our own Chromium as the route had it
+  failed [S74]. Re-read the README before the first render on a job:
+  it lists what shipped and the limits found.
+- What it exposes: `bilingualProfile` (a two-page A4 profile PDF,
+  English then Arabic), `cardPdf`, `cardPng`, `letterheadPdf`,
+  `withBleedAndMarks`, and `justify` and `justifyParagraph` for
+  kashida.
+- Print step: the renderer has no bleed, crop marks or CMYK.
+  `withBleedAndMarks` (pdf-lib) adds bleed in the ground colour and
+  crop marks. No CMYK file comes from this path: a piece that must
+  go to press in CMYK goes through the brand kit's print code and
+  the outline route, or the printer converts by its own sheet. Say
+  which in the hand-off; a PNG or RGB PDF is a proof.
+- Limits recorded by the trial: one Latin face and one Arabic face
+  per piece; the registered fonts are Bold only, so a direction that
+  needs a light or regular weight must have the font added first;
+  `align-items: flex-end` lays out differently in the PNG and PDF
+  engines, so pieces use `stretch` and `text-align`; the HTML profile
+  pages are not yet the kit's default profile writer.
+- Justified Arabic: `justifyParagraph` fills a justified Arabic
+  column by kashida at ranked joins, a method taken from an open
+  library and written in our own code [S73]. It runs only where you
+  call it. When to call it, its `bars` and `short` results and the
+  limits are in
+  [Arabic setting and kashida](frameworks/arabic-setting-and-kashida.md).
+- How to read its result: open the rendered file, not the HTML.
+  Look for an unshaped or fallback-font run, a mixed line in the
+  wrong order, a kashida in a name, and stripes of white or black in
+  a justified column. Then run the read-back below.
+- Pitfalls: CSS that a browser accepts may not be supported by the
+  renderer, so a layout can differ from a browser preview; a font
+  not registered with the writer falls back silently; `letter-spacing`
+  on Arabic breaks joins and is never used.
+
+## Arabic read-back (`packages/arabic-check`)
+
+- Use: renders Arabic in its real font, reads it back by OCR and
+  compares word by word; checks shaping glyph by glyph; can check a
+  whole rendered page block by block.
+- Reading it: "passed" needs at least nine words in ten read back at
+  the size tested; "failed" is under half at 32 px or more;
+  anything between is "unsure". Tatweel and vowel marks are stripped
+  before comparing, so kashida does not cause a mismatch.
+- Limits: it proves the letters are present and joined, not that
+  the wording is right. Wording goes to the automated readers. No
+  result is described to a client as checked by a person.
+
 ## Word and slide writers
 
 - `docx` writes DOCX with real styles, `pptxgenjs` writes PPTX with a real

@@ -1,85 +1,123 @@
-# Playbook: write and lay out the company profile
+# Playbook: plan, pace and lay out the company profile
 
 ## Trigger
 
-The data sheet is signed and the confirm gate has run for the profile's
-facts. The profile is the document a buyer, bank, tender office or
-partner reads to decide on a meeting. It answers four questions in
-order: who are you, can you do it, who has trusted you, how do I reach
-you [judgment]. It is not a brochure of adjectives.
+The direction is signed ([find the direction](find-the-direction.md))
+and the data sheet is signed. The profile is the document a buyer,
+bank, tender office or partner reads to decide on a meeting. It
+answers four questions in order: who are you, can you do it, who has
+trusted you, how do I reach you [judgment]. A profile that answers
+them in adjectives has answered none.
 
 ## Inputs
 
-Signed data sheet, `copy-deliverable` (text in both languages),
-`arabic-brand-sheet`, identity files, photographs with licence lines,
-the sector framework, the chosen length band.
+The direction sheet, signed data sheet, `copy-deliverable` (text in
+both languages), `arabic-brand-sheet`, `brand-guidelines` and the
+identity files, photographs with licence lines, the sector framework,
+the chosen length band.
 
 ## Steps
 
-1. Pick the length band: short 6 to 8 pages for a small firm; standard
-   12 to 20; tender or contracting 24 to 40 with appendices [judgment].
-   Done when the page count is fixed and the client has agreed it.
-2. Load the sector framework and set the chapter order from the
-   [core order](../frameworks/profile-core-order.md). Done when each
-   chapter has a page budget and a named source on the data sheet.
-3. Make the page plan: one line per page with its job, its facts and its
-   picture. Done when every fact on the plan has a sheet status.
-4. Send the plan to the Copywriter for text in both languages. Text
-   arrives only on facts that are `confirmed by client`. Done when no
-   figure lacks a year and a source the client can show.
-5. Build the grid once, in both directions: columns, baseline, margins
-   and a flexible block system, because Arabic runs shorter or longer
-   than English by block. Done when a trial spread in each language
-   holds the longest and shortest block.
-6. Lay out the cover, contents (12 pages or more), then chapters. The
-   cover carries the name in Arabic and English, the mark, one line and
-   the year; no photograph unless it is the client's own work.
-   Done when the cover reads in three seconds at thumbnail size.
-7. Photographs: only the client's own, licensed, or generated with a
-   disclosure record where the client has none. Each carries a licence
-   line. Done when the credits list is complete and no generated
-   person is shown without `compliance` clearance.
-8. Run the three tests: a stranger finds the activity, the location and
-   a phone number in ten seconds from the cover and the last page; every
-   number has a year and a source; every photograph has a licence or
-   consent [judgment]. Done when all three pass on a tester who has
-   not seen the sheet.
-9. Export: web PDF under 10 MB for email, check the client's mail limit
-   [judgment]; print PDF to the printer's sheet; the DOCX or PPTX source
-   for editable text where the sale includes it. Done when the three
-   files open and match.
-10. Run the [item proof](../templates/review-kit-item-proof.md) and the
-    pre-hand-off checklist; submit to the Creative Director.
+1. Pick the length band: short 6 to 8 pages for a small firm;
+   standard 12 to 20; tender or contracting 24 to 40 with appendices
+   [judgment]. Shorter is stronger when proof is thin. Done when the
+   page count is fixed and the client has agreed it.
+2. Set the chapter order from the
+   [core order](../frameworks/profile-core-order.md) and the sector
+   framework. Done when each chapter has a page budget and a named
+   source on the data sheet.
+3. Plan the pace before any page. On one line per spread write its
+   one point, its volume (quiet, normal, loud) and its picture or
+   number. Give the loud spread to the client's strongest proof, as
+   `formulate-mashreq.md` reverses one spread to mark the moment.
+   Done when no two loud spreads are neighbours and no spread makes
+   two points.
+4. Turn the numbers into pictures. Choose the three to five figures
+   the reader must remember and give each a page-sized numeral or a
+   tile, in the manner of `punch-fanr.md`; every other figure goes
+   in a table. Done when each chosen figure has a year and a sheet
+   status, and none is `to confirm`.
+5. Send the pace plan to the Copywriter for text in both languages,
+   and ask for a cover line with a point of view. Text arrives only
+   on facts that are `confirmed by client`. Done when no figure lacks
+   a year and a source the client can show.
+6. Build the grid once from the device, in both directions: columns,
+   baseline, margins and blocks that flex, because Arabic runs
+   shorter or longer than English block by block. Done when a trial
+   spread in each language holds the longest and the shortest block.
+7. Decide the picture treatment and apply it to every photograph
+   before placing any: one crop ratio, one colour treatment, one
+   background, as `punch-dar-al-takaful.md` does. Only the client's
+   own or licensed pictures, or generated ones with a disclosure
+   record where the client has none. Done when the pictures look
+   like a set on one contact sheet and the credits list is complete.
+8. Draw the charts and tables in the device and the accent, never
+   the spreadsheet default. Arabic tables keep the same header bar
+   and rules as the English. Done when a chart cut from its page
+   could still be recognised as this book's.
+9. Lay out the cover and the loud spread first, then the rest. The
+   cover carries the name in Arabic and English, the mark, the cover
+   line and the year. Done when the cover holds at thumbnail size
+   beside the two studies named on the direction sheet.
+10. Set the Arabic edition from the same grid as its own
+    composition, with titles at the scale of the English. Justify
+    body columns only under the rules in
+    [Arabic setting and kashida](../frameworks/arabic-setting-and-kashida.md).
+    Done when the read-back report passes for every Arabic page.
+11. Render the whole book and look cold: thumbnails of all spreads
+    on one sheet, then page by page. Mark the weakest spread and
+    improve or cut it. Done when the thumbnail sheet shows the pace
+    you planned.
+12. Export a web PDF under 10 MB for email [judgment], the print PDF
+    to the printer's sheet, and the DOCX or PPTX source where the
+    sale includes it. Done when the files open and match.
+13. Run the [item proof](../templates/review-kit-item-proof.md) and
+    the pre-hand-off checklist; submit to the Creative Director.
 
 ## Decision points
 
-- Message from the owner: include only if the named person approved the
-  words and the photograph; otherwise cut the page.
-- More than six projects (contracting): the project sheets move to an
-  appendix and the order changes; see
+- Message from the owner: include it only if the named person
+  approved the words and the photograph, and never as the loud
+  spread. Otherwise cut the page.
+- More than six projects (contracting): project sheets move to an
+  appendix on one repeated template; see
   [contracting](../frameworks/sector-contracting.md).
-- Client has no proof yet: say what is true and checkable (years, sites,
-  people); do not pad with adjectives or invent clients.
-- Awards and rankings: name, body, year and permission, or leave out.
+- The client has little proof yet: say what is true and checkable
+  (years, sites, people) on fewer pages. Do not pad with adjectives
+  or invent clients.
+- Awards and rankings: name, body, year and permission, or leave
+  out.
+- The tender fixes order or page count: follow it; the direction
+  lives in type, charts and pace.
+- The client's photographs are too weak to treat as a set: use
+  fewer, larger, and let numerals and type carry the other spreads,
+  before reaching for stock.
 
 ## Quality gate
 
-Every number sourced and dated; every Arabic line `[AU pending]` until
-the check passes; no unconfirmed licence line; page count matches the
-plan; fonts embedded or outlined after the Arabic is final.
+The pace on the thumbnail sheet matches the plan; one device and one
+accent do every structural job; every number is sourced and dated;
+no unconfirmed governed fact is in any file; the Arabic read-back
+passes and the wording has its automated-reader result; fonts are
+embedded or outlined only after the Arabic is final.
 
 ## Output
 
 The profile in `design-deliverable` form (the production plan lists
-files and the print spec), with the editable source and the credits.
+files and the print spec), with the editable source, the credits and
+the direction sheet.
 
 ## Failure modes
 
-- A profile that lists services outside the licence activity.
-- An Arabic edition that is a summary; tender offices read Arabic first.
-- A claim that cannot be shown; remove it, do not soften it.
+- Every spread at the same volume: correct, and nobody remembers a
+  page.
+- Charts pasted from a spreadsheet into a designed book.
+- An Arabic edition that is a summary, or a mirror with spaces
+  stretched to justify; tender offices may read the Arabic first.
+- Services listed outside the licence activity.
+- A claim that cannot be shown: remove it, do not soften it.
 
 ## Effort
 
-Short profile: three to four days; standard: one to two weeks; tender:
-longer, priced by page.
+Short profile: three to four days; standard: one to two weeks;
+tender: longer, priced by page.
