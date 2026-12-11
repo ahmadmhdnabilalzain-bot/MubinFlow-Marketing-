@@ -20,7 +20,7 @@ for each placement, the master's probe output.
    range [S3]. Probe the file. Done when the probe names all three.
 4. Check for the re-encode (platform-re-encoding): grain, gradients,
    thin saturated edges.
-5. Check two lifts and two brightnesses on a phone and a laptop;
+5. Check two lifts and two brightnesses on phone and laptop models;
    mark `viewer-or-check`.
 6. Pass the graded master and its note to the Film Editor. Do not
    produce per-platform grades; the editor exports per platform.

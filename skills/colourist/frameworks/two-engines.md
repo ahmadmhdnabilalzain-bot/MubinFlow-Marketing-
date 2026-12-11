@@ -12,7 +12,7 @@ engine and its colour management is OpenColorIO with ACES available
 A grade inside a mask (`local`) and skin protection in a look are
 refused by name on the default engine (blender/engine-support.md).
 The "mask for skin or a product" row below is therefore Resolve work
-or a separate pass by a person; see secondary-grading for the order
+or a separate pass by the host; see secondary-grading for the order
 of workarounds.
 
 ## What must hold in both

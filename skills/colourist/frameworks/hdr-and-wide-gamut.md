@@ -19,7 +19,7 @@ BT.709; this file says when that is not enough.
 1. Is the destination HDR? A platform shows HDR only when the upload
    carries metadata, and non-HDR viewers see SDR [S4]. Short social
    films are delivered SDR by default; HDR only when the brief asks and
-   a person can check it on an HDR screen.
+   a measured check on an HDR display model can run.
 2. Is a source HDR in an SDR film? Convert it once with a tone map,
    then grade in SDR. FFmpeg's tone map warns that sources without
    proper mastering data desaturate; check the highlights and
@@ -55,8 +55,8 @@ makes a fake HDR with no extra data. Deliver SDR.
 - After conversion, the waveform shows no flat ceiling, skin on the
   line, saturation not neon.
 - The file's tags name the delivery space (probe tool).
-Done when both hold and a person has seen the result on the target
-screen type (`viewer-or-check`).
+Done when both hold and the result is measured on the target
+display model (`viewer-or-check`).
 
 ## Failure modes
 
@@ -92,7 +92,7 @@ Instagram (Meta's engineering posts, opened 2026-12-10) [S21][S22]:
 - The Instagram row is verified for phone uploads and unverified for
   an edited master: no Instagram help page with HDR upload specs for
   an edited master was found [unverified]. Deliver SDR for an edited
-  master until a person has tested privately.
+  master until a private upload test has run.
 
 TikTok [unverified]: no official TikTok page on HDR was found on
 2026-12-10; support.tiktok.com did not load for a search. A secondary

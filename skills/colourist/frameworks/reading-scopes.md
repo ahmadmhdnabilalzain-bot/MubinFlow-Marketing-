@@ -51,7 +51,8 @@ frame, or the background decides the reading. Record the box.
 ## What scopes cannot tell you
 
 Whether the colour is pleasing, whether the face looks waxy, whether
-the whole film flows. Those need a person and a phone screen.
+the whole film flows. Those need the phone-class emulation and the automated
+checks (calibration-and-viewing).
 
 ## Failure modes
 

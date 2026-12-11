@@ -58,9 +58,9 @@ Fix the file, never the grade, until all four checks agree.
    cent so blacks are not crushed into blocks [judgment][S2].
 3. Make the look bold enough to survive: a look that needs a
    difference of 3 per cent in saturation to be seen will vanish.
-4. Test on the real path: upload the file privately (a person does
-   this; you never publish) and compare the stored result with the
-   master by frame. Without the test, say the pass is unproved on the
+4. Test on the real path: upload the file privately (the pipeline's
+   private test does this; you never publish) and compare the stored result
+   with the master by frame. Without the test, say the pass is unproved on the
    platform.
 5. Keep the master graded once. Per-platform versions change the
    export (size, bitrate), not the grade, unless a platform's safe

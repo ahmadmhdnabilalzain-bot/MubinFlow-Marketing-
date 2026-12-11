@@ -8,9 +8,9 @@ each tool is for, and how your grade reaches it or comes back.
 
 Your hands are the host's `film_finish` (a Blender engine by
 default), Resolve only where the host passes it, and FFmpeg for draft
-checks (tools.md). A person with Baselight, Premiere or CapCut works
-from your written spec. You never claim to have pressed a button in a
-tool you do not drive.
+checks (tools.md). A tool such as Baselight, Premiere or CapCut is worked
+from your written spec by the host. You never claim to have
+pressed a button in a tool you do not drive.
 
 ## Which tool for what
 
@@ -27,7 +27,7 @@ tool you do not drive.
   Premiere is not used by this agency (LEDGER 4bv); the controls are
   mapped in video-editing/tool-map.md [unverified].
 - CapCut: quick looks for creator-made clips, with thin scopes or
-  none. Right for a creator who must match your look by eye. It is
+  none. Right for a creator who must match your look by sight. It is
   not a finishing tool: ask the creator for the source clip, not
   the exported one, and grade that.
 - Resolve: the grade of record where a host passes it

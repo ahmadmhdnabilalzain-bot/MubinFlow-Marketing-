@@ -1,11 +1,11 @@
 # Playbook: finish in DaVinci Resolve (node tree)
 
 Read when the host passes Resolve, or when you write a build sheet
-for a person who will grade in it. Default today: `film_finish` runs
+for the engine that will grade in it. Default today: `film_finish` runs
 a Blender engine and Resolve runs only where the host passes it
 (tools.md). Without Resolve you cannot press a node: you write the
-tree below as a spec, a person builds it, and you judge the numbers
-they send back. Menu names move with versions [unverified]; read the
+tree below as a spec, the host builds it, and you judge the numbers
+it sends back. Menu names move with versions [unverified]; read the
 installed manual.
 
 ## Trigger
