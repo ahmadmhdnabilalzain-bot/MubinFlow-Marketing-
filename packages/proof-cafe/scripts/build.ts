@@ -1,6 +1,6 @@
 // Builds the site into dist/: pages in both languages, the client
 // bundle, the bag model, and the fonts copied from their packages.
-import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,6 +10,7 @@ import { COPY, type Lang } from "../src/content";
 import { PAGE_LIST, FILE } from "../src/files";
 import { writeGlb } from "../src/glb";
 import { MATS } from "../src/materials";
+import { renderNotFound } from "../src/page-404";
 import { renderPage } from "../src/pages";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -21,6 +22,8 @@ const FONT_FILES: [string, string][] = [
   ["inter", "inter-latin-wght-normal"],
   ["noto-kufi-arabic", "noto-kufi-arabic-arabic-wght-normal"],
   ["noto-sans-arabic", "noto-sans-arabic-arabic-wght-normal"],
+  ["noto-kufi-arabic", "noto-kufi-arabic-latin-wght-normal"],
+  ["noto-sans-arabic", "noto-sans-arabic-latin-wght-normal"],
 ];
 
 function fonts(OUT: string): void {
@@ -34,6 +37,7 @@ function fonts(OUT: string): void {
 }
 
 export async function buildSite(OUT = DEFAULT_OUT): Promise<string> {
+  rmSync(OUT, { recursive: true, force: true });
   mkdirSync(join(OUT, "ar"), { recursive: true });
   await build({ entryPoints: [join(here, "..", "src", "client.ts")],
     outdir: OUT, bundle: true, format: "esm", splitting: true,
@@ -45,6 +49,7 @@ export async function buildSite(OUT = DEFAULT_OUT): Promise<string> {
       writeFileSync(join(dir, FILE[p]), renderPage(lang, p));
     }
   }
+  writeFileSync(join(OUT, "404.html"), renderNotFound());
   writeFileSync(join(OUT, "bag.glb"), writeGlb(buildBag(), MATS));
   fonts(OUT);
   return OUT;

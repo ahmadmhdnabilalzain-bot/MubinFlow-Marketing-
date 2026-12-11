@@ -13,13 +13,18 @@ beforeAll(async () => {
 const size = (f: string): number => statSync(join(out, f)).size;
 
 describe("the build", () => {
-  it("writes six pages, the model and four font files", () => {
+  it("writes six pages, the model and six font files", () => {
     for (const f of ["index", "menu", "visit"]) {
       expect(existsSync(join(out, `${f}.html`))).toBe(true);
       expect(existsSync(join(out, "ar", `${f}.html`))).toBe(true);
     }
     expect(existsSync(join(out, "bag.glb"))).toBe(true);
-    expect(readdirSync(join(out, "fonts"))).toHaveLength(4);
+    expect(readdirSync(join(out, "fonts"))).toHaveLength(6);
+  });
+  it("writes a bilingual 404 page", () => {
+    const html = readFileSync(join(out, "404.html"), "utf8");
+    expect(html).toContain('lang="ar" dir="rtl"');
+    expect(html).toContain('lang="en" dir="ltr"');
   });
   it("keeps the model under 1.5 MB", () => {
     expect(size("bag.glb")).toBeLessThan(1_500_000);

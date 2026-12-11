@@ -3,12 +3,15 @@ export const PAGES = `
 .bar{display:flex;align-items:center;justify-content:space-between;
 gap:1rem;padding-block:1.1rem;flex-wrap:wrap}
 .brand{font:700 1.35rem/1 var(--display);text-decoration:none;
+min-block-size:2.75rem;
 display:flex;align-items:center;gap:.6rem}
 .brand i{inline-size:.9rem;block-size:.9rem;border-radius:50%;
 background:var(--ember);display:inline-block}
 .nav{display:flex;align-items:center;gap:clamp(.8rem,3vw,2rem);
 font-weight:500}
-.nav a{text-decoration:none;padding-block:.5rem;
+.nav a{text-decoration:none;padding-block:.65rem;
+min-block-size:2.75rem;min-inline-size:2.75rem;
+display:inline-flex;align-items:center;justify-content:center;
 border-block-end:2px solid transparent}
 .nav a[aria-current=page],.nav a:hover{border-color:var(--ember)}
 .nav .lang{font-family:var(--display);font-weight:600}
@@ -42,7 +45,7 @@ display:block;margin-block-end:.5rem}
 .stat span{color:var(--mute-ink)}
 .visit-band{display:grid;gap:1.5rem;align-items:center;
 grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
-.visit-band h2{margin:0}
+.visit-band h2{margin:0 0 .8rem}
 a.text{color:var(--ember-deep);font-weight:600}
 .dark a.text{color:var(--ember)}
 .page-head{padding-block:clamp(1.5rem,5vw,4rem) 2rem}

@@ -30,6 +30,7 @@ export interface Copy {
     address: string[]; hoursH: string; hours: [string, string][];
     notesH: string; notes: string[]; mapAlt: string;
   };
+  notFound: { h1: string; p: string; back: string };
   footer: string;
 }
 
@@ -115,6 +116,10 @@ const en: Copy = {
     mapAlt: "A simple map: Warehouse Row runs from Sheikh Zayed Road " +
       "to the roastery, which is marked with an ember.",
   },
+  notFound: { h1: "This page has gone to the roaster.",
+    p: "The address is wrong or the page has moved. " +
+      "The menu and the roastery are one tap away.",
+    back: "Back to the home page" },
   footer: "Ember & Ghaf is an invented business made for a proof build.",
 };
 
@@ -200,6 +205,10 @@ const ar: Copy = {
     mapAlt: "خريطة مبسطة: شارع المستودعات يمتد من شارع الشيخ زايد " +
       "إلى المحمصة المعلّمة بجمرة.",
   },
+  notFound: { h1: "هذه الصفحة ذهبت إلى المحمصة.",
+    p: "العنوان غير صحيح أو انتقلت الصفحة. " +
+      "القائمة والمحمصة على بعد نقرة واحدة.",
+    back: "العودة إلى الصفحة الرئيسية" },
   footer: "إمبر وغاف نشاط تجاري متخيَّل صُنع لبناء تجريبي.",
 };
 

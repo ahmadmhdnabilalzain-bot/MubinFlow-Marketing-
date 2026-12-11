@@ -109,10 +109,36 @@ run("the pages", () => {
       await p.context().close();
     }
   });
+  it("the three roast steps show once scrolled to", async () => {
+    const p = await open("/");
+    await p.waitForTimeout(1200);
+    await p.evaluate("document.querySelector('.craft').scrollIntoView()");
+    await p.waitForTimeout(1500);
+    const o = await p.evaluate("[...document.querySelectorAll('.craft')]" +
+      ".map((e) => getComputedStyle(e).opacity)");
+    expect(o).toEqual(["1", "1", "1"]);
+    await p.context().close();
+  });
   it("?lang=ar on an English page lands on the Arabic page", async () => {
     const p = await open("/menu.html?lang=ar");
     expect(p.url()).toContain("/ar/menu.html");
     await p.context().close();
+  });
+  it("every control is 44 px or more on a phone", async () => {
+    for (const lang of ["", "ar/"]) {
+      for (const f of ["index", "menu", "visit"]) {
+        const p = await open(`/${lang}${f}.html`, { w: 390, h: 844 });
+        const small = await p.evaluate(`[...document.querySelectorAll(
+          "a[href], button")].filter((e) => { const r =
+          e.getBoundingClientRect(); return r.width > 0 &&
+          (r.height < 43.5 || r.width < 43.5) && !e.classList
+          .contains("skip"); }).map((e) => e.textContent.trim() + " " +
+          Math.round(e.getBoundingClientRect().width) + "x" + Math.round(
+          e.getBoundingClientRect().height))`);
+        expect(small, `${lang}${f}`).toEqual([]);
+        await p.context().close();
+      }
+    }
   });
   for (const [w, h] of [[390, 844], [1440, 900]] as const) {
     it(`one primary action above the fold at ${w} px`, async () => {

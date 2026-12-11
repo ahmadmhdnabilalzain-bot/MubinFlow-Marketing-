@@ -138,11 +138,11 @@ function valve(): Mesh {
 export const LABEL = { u: 0.64, v0: 0.2, v1: 0.74 };
 
 // The bag as three meshes: kraft paper, the printed label and the
-// valve. About 8,000 vertices.
+// valve. About 4,000 vertices.
 export function buildBag(): Mesh[] {
   const full: [number, number, number, number] = [-1, 1, 0, 1];
-  const front = patch("kraft", face(1), 44, 64, full, 1);
-  const back = patch("kraft", face(-1), 44, 64, full, -1);
+  const front = patch("kraft", face(1), 32, 48, full, 1);
+  const back = patch("kraft", face(-1), 32, 48, full, -1);
   const label = patch("label", face(1), 20, 24,
     [-LABEL.u, LABEL.u, LABEL.v0, LABEL.v1], 1, 0.003);
   return [merge("kraft", [front, back, base()]), label, valve()];

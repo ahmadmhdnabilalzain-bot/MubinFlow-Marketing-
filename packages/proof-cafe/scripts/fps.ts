@@ -18,7 +18,9 @@ const r = await p.evaluate(`new Promise((done) => {
   const tick = (t) => { if (last) dts.push(t - last); last = t;
     if (dts.length < 120) requestAnimationFrame(tick);
     else done({ fps: 1000 / (dts.reduce((a, c) => a + c, 0) / dts.length),
-      drawMs: hero.frameMs() }); };
+      drawMs: hero.frameMs(),
+      ratio: document.querySelector("[data-stage]").dataset.ratio ||
+        "none" }); };
   requestAnimationFrame(tick);
 })`);
 console.log(JSON.stringify(r));

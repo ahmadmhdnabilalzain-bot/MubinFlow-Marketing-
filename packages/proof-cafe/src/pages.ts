@@ -1,4 +1,5 @@
 // The three pages, each in two languages, built from content.ts.
+import { pageTransitionCss } from "@payroll/marketing-site-runtime";
 import { COPY, type Copy, type Lang, type Page } from "./content";
 import { posterSvg } from "./poster";
 import { BASE, FONTS } from "./styles";
@@ -40,7 +41,8 @@ function home(lang: Lang, t: Copy): string {
     `<b aria-hidden="true">${num(lang, i + 1)}</b><h3>${c.h}</h3>` +
     `<p>${c.p}</p></div>`).join("");
   const stats = h.stats.map((s) => `<div class="stat" data-reveal>` +
-    `<b>${num(lang, s.n)}</b><span>${s.label}</span></div>`).join("");
+    `<b data-count="${s.n}">${num(lang, s.n)}</b>` +
+    `<span>${s.label}</span></div>`).join("");
   return `<section class="hero dark"><div class="wrap">
 <div><p class="eyebrow">${h.eyebrow}</p><h1>${h.h1}</h1>
 <p class="lead">${h.lead}</p>
@@ -53,7 +55,8 @@ function home(lang: Lang, t: Copy): string {
 <section class="sec stats"><div class="wrap grid3">${stats}</div></section>
 <section class="sec"><div class="wrap visit-band" data-reveal>
 <div><h2>${h.visitH}</h2><p>${h.visitP}</p></div>
-<div><a class="text" href="${FILE.visit}">${h.visitCta}</a></div>
+<div><a class="btn btn-ghost" href="${FILE.visit}">${h.visitCta}` +
+    `${ARROW}</a></div>
 </div></section>`;
 }
 
@@ -73,7 +76,8 @@ function head(t: Copy, page: Page, lang: Lang): string {
 <meta name="description" content="${t.descriptions[page]}">
 <meta name="theme-color" content="#1b110b">
 <link rel="icon" href="data:,">${go}${fonts}
-<style>${FONTS.replaceAll("%R%", r)}${BASE}${PAGES}</style>`;
+<style>${FONTS.replaceAll("%R%", r)}${BASE}${PAGES}` +
+    `${pageTransitionCss(lang === "ar")}</style>`;
 }
 
 export function renderPage(lang: Lang, page: Page): string {

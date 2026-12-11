@@ -54,6 +54,11 @@ describe("every page, both languages", () => {
       });
     }
   }
+  it("slides between pages on view transitions, both directions", () => {
+    expect(renderPage("en", "menu")).toContain("@view-transition");
+    expect(renderPage("ar", "menu")).toContain("--mf-vt-x:4rem");
+    expect(renderPage("en", "menu")).toContain("--mf-vt-x:-4rem");
+  });
   it("links the languages to each other", () => {
     expect(renderPage("en", "menu")).toContain('href="ar/menu.html"');
     expect(renderPage("ar", "menu")).toContain('href="../menu.html"');

@@ -1,8 +1,8 @@
 // The browser entry. The page works without it; this adds the 3D
 // bag, smooth scroll, reveals and the menu filter. Three.js loads
 // only when the form is not "static", and after the first paint.
-import { chooseForm, detectEnv, reveal, startSmoothScroll, type Block }
-  from "@payroll/marketing-site-runtime";
+import { chooseForm, detectEnv, reveal, scroll, startSmoothScroll,
+  type Block } from "@payroll/marketing-site-runtime";
 import { COPY, type Lang } from "./content";
 
 const env = detectEnv();
@@ -56,6 +56,9 @@ function start(): void {
   reveal(document, env);
   void startSmoothScroll(env);
   filters();
+  document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) =>
+    scroll.mountCounter(el, env, { to: Number(el.dataset.count),
+      locale: lang }));
   const stage = document.querySelector<HTMLElement>("[data-stage]");
   if (stage) void hero(stage);
 }
