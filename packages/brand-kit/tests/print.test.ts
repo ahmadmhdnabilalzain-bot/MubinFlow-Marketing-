@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { bundledProfile, loadProfile, readIcc } from "../src/print-profile";
+import { bundledProfile, loadProfile, readIcc, type PrintProfile }
+  from "../src/print-profile";
 import { buildPage, geometry, MM, markOps, type PrintJob }
   from "../src/print-page";
 import { makePrintPdf } from "../src/print-pdfx";
@@ -9,14 +10,20 @@ import { inkCheck, preflight, resolutionCheck, structureCheck }
   from "../src/print-preflight";
 import { gsVersion, PrintRefused } from "../src/print-run";
 
-const gs = gsVersion() !== null;
+// Ghostscript and its CMYK profile come together on most hosts, but
+// not on all: the tests that need either one skip when it is missing.
+const found = (): PrintProfile | null => {
+  try { return bundledProfile(); } catch { return null; }
+};
+const maybe = found();
+const gs = gsVersion() !== null && maybe !== null;
 const it2 = gs ? it : it.skip;
-const prof = bundledProfile();
+const prof = maybe as PrintProfile;
 const job = (art: string, extra: Partial<PrintJob> = {}): PrintJob => ({
   trimW: 85, trimH: 55, bleed: 3, marks: true, art, images: [], ...extra });
 const green = "0.12 0.3 0.23 rg -8.5 -8.5 110 80 re f";
 
-describe("profile", () => {
+describe.skipIf(maybe === null)("profile", () => {
   it("names a CMYK profile from its own header", () => {
     expect(prof.name).toMatch(/CMYK/);
     expect(readIcc(prof.file).space).toBe("CMYK");
