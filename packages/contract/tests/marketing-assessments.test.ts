@@ -110,9 +110,9 @@ describe("agency-recommendation", () => {
     expect(at("body.tiers.2.otherWork", "Priced later."))
       .toBe("body.tiers.2.otherWork");
   });
-  it("refuses a missing discipline", () => {
-    expect(at("body.whatWeSaw", rec.body.whatWeSaw.slice(1)))
-      .toBe("body.whatWeSaw");
+  it("takes only the assessments made, but at least one", () => {
+    expect(at("body.whatWeSaw", rec.body.whatWeSaw.slice(1))).toBe("");
+    expect(at("body.whatWeSaw", [])).toBe("body.whatWeSaw");
   });
   it("refuses a discipline named twice", () => {
     const w = structuredClone(rec.body.whatWeSaw);
