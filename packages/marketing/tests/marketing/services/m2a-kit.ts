@@ -68,6 +68,8 @@ answers: { point: string; done: string }[] = []) {
  * brief calls its claims observed, says not known where it needs the
  * client, and asks; the recommendation states what it assumed. */
 function settle(artifact: string, body: any) {
+  // No survey is held in most rigs: hand-written coverage is refused.
+  if (artifact.startsWith("assessment-")) delete body.coverage;
   if (artifact === "client-brief" && body.budget) {
     const seen = (e: string) => (e === "stated" ? "observed" : e);
     body.customers.sourceOfClaims = seen(body.customers.sourceOfClaims);

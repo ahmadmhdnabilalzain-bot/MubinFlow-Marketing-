@@ -101,6 +101,28 @@ put what would give it in `needs`. A median of fewer than five posts
 is read with care. The client's own reach and impressions come only
 from `platform_read` on a linked platform, never from `public_read`.
 
+## When a platform cannot be read
+
+Instagram and Facebook bar automated reading in their robots files,
+so no public read of their pages is made before a sale. Do not look
+at them with `site_look` or `public_read`; do not write a finding from
+a guess. Each such platform is a row of `notAssessed` with `area` (the
+platform) and `unlockedBy`, one or more of the four allowed sources:
+
+- `own-connection`: the client links the account (`platform_read`).
+- `official-api`: the platform's own API, with the agency's keys.
+- `client-export`: the data export the client sends.
+- `client-screenshot`: a screenshot the client sends, read as given.
+
+Where no source is there yet, write what the client sends or connects
+to unlock it in `wouldLetItBe`. Where every platform is in that state,
+set `whole` on a row: the three-finding minimum no longer applies, and
+the opportunity is to ask for the connection (`after-connection`). Do
+not write the coverage rows by hand: they are the host's own numbers
+from `site_survey`, and where no survey is held `coverage` is left
+out. An observed finding rests on a `looked` row or on a line quoted
+in `evidence`, with `quote` and `quotedFrom` (an address or intake).
+
 ## Grading
 
 - **observed**: in a picture or fact from a look in this task, or a

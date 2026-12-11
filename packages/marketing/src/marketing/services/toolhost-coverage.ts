@@ -42,8 +42,13 @@ export async function marketingCoverageCheck(env: MarketingToolEnv,
   tx: MarketingStoreOps, i: MarketingArtifactSubmitInput) {
   if (!i.document.envelope.artifact.startsWith("assessment-")) return null;
   const sv = await tx.get(env.run.client, "site-survey", env.run.client);
-  if (!sv.ok) return null;
   const rows = (i.document.body as { coverage?: Row[] }).coverage;
+  if (!sv.ok) {
+    return rows === undefined || rows.length === 0 ? null
+      : marketingToolNo("not-ready", "no survey of the client's site is "
+        + "held, so no coverage is the host's: leave `coverage` out and "
+        + "write what is not seen under `notAssessed`");
+  }
   if (rows === undefined) {
     return marketingToolNo("not-ready", "state `coverage`: read N of M "
       + "pages for each kind, as `site_survey` (coverage) gives them");
