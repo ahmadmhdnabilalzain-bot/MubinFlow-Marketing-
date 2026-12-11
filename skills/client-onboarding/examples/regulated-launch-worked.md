@@ -1,106 +1,148 @@
-# Example: a permit-gated launch for Najm Residences (fictional)
+# Example: a permit-gated launch for Sidra Gardens (fictional)
 
-Date: Monday 14 December 2026. Client: Najm Residences Development
-LLC, a Dubai developer selling a 40-storey tower off plan. Public
-sales launch: Monday 18 January 2027. Media budget AED 6,000,000
-over 14 weeks, stated "exclusive of VAT". Source: one thread with
-three senders. Names are invented.
+Date: Monday 14 December 2026. Client: Sidra Gardens Development LLC,
+a Dubai developer selling 620 villa plots off plan inside a master
+community. Public sales launch: Thursday 4 February 2027, 7 weeks
+away. Media budget AED 4,500,000 over 12 weeks, stated "inclusive of
+VAT". Source: one thread with three senders. Names are invented.
+
+The trap in this file: a permit exists, but it is the master
+developer's, not the advertiser's. Method line: read the name on the
+permit against the name that will appear on the advert before you
+read anything else.
 
 ## What each sender asked (stated)
 
-- Dana, marketing director: teasers live 21 December; "the permit is
-  in process"; goal 3,000 registrations and AED 900 million sales in
+- Lubna, marketing director: teasers live Monday 4 January; "we have
+  the permit"; goal 2,500 registrations and AED 700 million sales in
   the launch month.
-- Omar, sales lead, seconded from the sales agency: the buyers' list
-  of 26,000 from two earlier projects for lookalikes, and the ad
-  account login with its password, "so you are in today".
-- Reem, legal counsel: no line saying "guaranteed 7 per cent yield";
-  she has said no twice.
+- Sami, sales lead from the broker agency, seconded: a list of 9,400
+  broker contacts for lookalikes, and the tag manager password "so
+  you can publish today", pasted in the thread.
+- Ghada, legal counsel: no line saying "the best-selling community in
+  Dubai"; she has said no twice.
 
-Observed: the licence copy names Faris Al Hamad as manager; he is
-not in the thread. The domain and the Meta ad account sit with the
-previous agency. Analytics tags are from 2019. No permit number
-anywhere. The chief executive is abroad until 12 January.
+Observed: the permit copy names the master developer as advertiser;
+Sidra Gardens is not on it. The licence copy names Yaqoub Al Falasi
+as manager; he is not in the thread. The domain sits with the broker
+agency. Two analytics snippets from 2017 and a retired pixel are
+still on the site. The managing director is on leave until 11 January.
 
 ## The gates (first page of the path)
 
-1. No live advert, teaser or boost before the permit number for this
-   project exists and the advertiser name equals the permit name.
+Method: one sentence each, "nothing of kind X before Y".
+
+1. No live advert, teaser or boost before a permit number exists for
+   this project and the advertiser name on the advert equals the name
+   on the permit. The master developer's permit does not stand in.
 2. Adverts carry permit number, QR code, developer, project name,
    project number, location and escrow account number.
-3. The yield line is held. Reem is the claims approver; Dana is
+3. The rank line is held. Ghada is the claims approver; Lubna is
    recorded as the person who raised it.
 4. No deposit request to any account but the project's escrow.
 5. Drafts named "NFP" (not for publication) go ahead now.
 
-## The path, backward from Monday 18 January 2027
+## The path, backward from Thursday 4 February 2027
+
+Method: count back working days (Monday to Friday) from go-live: 3,
+5, 7, 10, 12, 14. Then add the permit buffer.
 
 | Date | Step | May happen | May not happen |
-| Mon 28 Dec | Access granted | Read-back of each row | Owner access |
-| Wed 30 Dec | Baseline, exports | Exports to dated folder | Any change |
-| Mon 4 Jan | Tracking rebuilt | Test lead seen once | Live ads |
-| Fri 8 Jan | Permit number held | Number read on the portal | Teasers |
-| Mon 11 Jan | Creative approved | Per-piece yes in writing | New claims |
-| Wed 13 Jan | Freeze | Scheduling inside the permit | Page edits |
-| Mon 18 Jan | Go-live | Adverts with every element | Yield line |
+| Fri 15 Jan | Access granted | Read-back of each row | Owner access |
+| Tue 19 Jan | Baseline, exports | Dated folder | Any change |
+| Thu 21 Jan | Tracking rebuilt | Test lead seen once | Live ads |
+| Tue 26 Jan | Own permit number | Number read on portal | Teasers |
+| Thu 28 Jan | Creative approved | Per-piece yes, written | New claims |
+| Mon 1 Feb | Freeze | Scheduling inside permit | Page edits |
+| Thu 4 Feb | Go-live | Adverts with every element | Rank line |
 
-Holiday gap: Friday 1 January is the national holiday (estimate until
-announced); the path loses that day and the permit line keeps a
-five-working-day buffer against the portal's stated one.
+Permit buffer: the portal states one working day; the desk plans
+five (judgment). Number needed Tue 26 Jan, so the application goes in
+by Tue 19 Jan (5 working days back: 25, 22, 21, 20, 19). Holiday gap:
+Friday 1 January falls before the path starts, so no day is lost; the
+line stays on the path as "none after 15 January".
 
-Two dates to Dana: "Teasers cannot go live on 21 December; the
-permit number does not exist yet. With the number by 4 January the
-earliest live date is 13 January; each later day moves it by one
-working day."
+Two dates to Lubna: "Teasers cannot go live on 4 January; the
+number we hold is the master developer's. With the project's own
+number by 26 January the earliest live date is 4 February; each later
+day moves it by one working day."
 
 ## Deputy rule
 
-The chief executive approves "on the day" and is away to 12 January.
-Asked once: a named deputy, four-hour turnaround, and a written
-channel by 21 December. The deputy may not approve price, claims or
-anything beyond the permit. Faris Al Hamad is the licence manager and
-is not in the thread: signatory and approver do not match; to the
-account manager, undecided.
+Method: absent approver, then a named deputy, hours, a channel, and a
+list of what the deputy may not approve. The managing director is on
+leave to 11 January and approves "on the day". Asked once: a named
+deputy, four-hour turnaround, a written channel by 21 December. The
+deputy may not approve price, claims or anything beyond the permit.
+Yaqoub Al Falasi is the licence manager and is not in the thread:
+signatory and approver do not match; to the account manager,
+undecided.
 
 ## Risk register
 
 | Flag | State | Owner | Date |
-| 1 No or old tracking | Raised | marketing-analyst | 2027-01-04 |
+| 1 Old tracking | Raised | marketing-analyst | 2027-01-21 |
 | 2 No decision-maker present | Raised | account-manager | 2026-12-18 |
-| 4 Permit outstanding | Raised | Dana | 2027-01-04 |
-| 7 Previous agency holds assets | Raised | Dana | 2026-12-28 |
+| 4 Permit outstanding (wrong name) | Raised | Lubna | 2027-01-19 |
+| 7 Broker agency holds the domain | Raised | Lubna | 2026-12-28 |
 | 8 Conflicting stakeholders | Raised | account-manager | 2026-12-18 |
-| 11 Data risk (buyers' list) | Raised | Reem | 2026-12-21 |
+| 11 Data risk (broker list) | Raised | Ghada | 2026-12-21 |
 
 Six raised: the three-flag rule sends this to the account manager.
 
-## Access rows (first six)
+## Tracking repair list (in order)
 
-1. Meta business portfolio owned by Najm Residences; agency as
-   partner at standard level; previous agency removed by the client.
-2. Ad account moved into the client's portfolio by the client.
-3. Domain: registrant moved to the client; agency named user.
-4. Analytics: a new property owned by the client; editor level.
-5. Search Console: verified by the client; agency full user.
-6. Tag manager container: client account; agency publish level.
+Method: retire what is stale before building what is new, so the
+test lead is read once.
+
+1. Retire the 2017 analytics snippets and the retired pixel: remove
+   them from the site and the container, and record the date.
+2. A new analytics property owned by the client; one purchase-style
+   event for a registration, with a transaction id.
+3. Tag manager container in the client's account; publish level.
+4. A test registration seen once in real time. Done when it is.
+
+## Access rows (twelve)
+
+Method: one row per asset, owner of record first, the least level.
+
+1. Meta business portfolio owned by Sidra Gardens; agency partner,
+   standard level.
+2. Ad account created inside the client's portfolio by the client.
+3. Facebook Page: client is admin; agency advertiser role.
+4. Instagram account connected to the Page; agency task access.
+5. Domain: registrant moved from the broker agency to the client;
+   agency named user.
+6. DNS host: client's account; agency edit for one verification
+   record, reviewed 2027-02-15.
+7. Analytics: new property owned by the client; editor level.
+8. Search Console: verified by the client; agency full user.
+9. Tag manager container: client's account; agency publish level.
+10. Google Ads: client's account; agency standard, never admin.
+11. Landing-page editor: client's account; agency editor, publishing
+    held by gate 1 until the number is read.
+12. Lead inbox and CRM: client owns; agency standard, after the
+    processing note; no export without a purpose.
+
+Each row also records method, reason, requested, granted, verified by
+and offboarding step; the template has the fields.
 
 ## The two refusals
 
-Password: "We never take passwords; please change it now. Omar, here
-are the two-minute steps to share the account instead." Logged:
-offered, declined, platform route used, 2026-12-14. No credential
-copied.
+Password: "We never take passwords; please change it now. Sami, here
+are the two-minute steps to share the container instead." Logged:
+offered, declined, platform route used, 2026-12-14. Nothing copied.
 
-Buyers' list: not opened. Asked: what purpose, did consent cover it;
-the client uploads or hashes it in the platform after the processing
-note exists.
+Broker list: not opened. Asked: what purpose, did consent cover this
+use; the client uploads or hashes it in the platform after the
+processing note exists.
 
 ## Goal and budget
 
-Goal stated: 3,000 registrations and AED 900 million sales. No cost
+Goal stated: 2,500 registrations and AED 700 million sales. No cost
 ceiling is known, so coverage is "Not known:", no cost per
-registration is computed. Budget: AED 6,000,000, 14 weeks, VAT
-excluded, stated.
+registration is computed. Budget: AED 4,500,000, 12 weeks, VAT
+included, stated.
 
 ## The one message
 

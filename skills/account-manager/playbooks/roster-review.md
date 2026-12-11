@@ -12,7 +12,11 @@ use [account health](account-health.md).
 
 ## The first ten working days
 
-Day 0 is the day the message arrives. Dates in working days.
+Day 0 is the day the message arrives. Dates in working days,
+Monday to Friday. Day 10 is the outer limit for the first meeting;
+if the client's own date falls sooner, the meeting comes before it.
+Count: a message on Mon 2027-03-01 has day 1 Tue 2027-03-02 and
+day 10 Mon 2027-03-15.
 1. **Day 0 to 1: answer in writing, one working day.** Welcome; a
    meeting this week; thanks for the clarity; answer none of the asks
    by email ("we will bring a response to the meeting"). Copy the

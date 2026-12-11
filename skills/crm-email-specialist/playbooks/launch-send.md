@@ -44,7 +44,7 @@ Read first: [volume ramp](../frameworks/volume-ramp.md),
    [ramp page](../frameworks/volume-ramp.md)). Tiers A and B go on
    the day; C follows on the next green read; D does not.
 8. Count the stop lines on the launch audience before the day and
-   write them on the sheet (see the example for 513,000).
+   write them on the sheet (see the example for 260,000).
 9. Price WhatsApp with the [cost model](
    ../frameworks/whatsapp-cost-model.md) section 10: budget to
    messages, audience to cost, tier to days.
@@ -79,8 +79,8 @@ forecast range with assumptions marked; release named.
 
 An `email-campaign` build sheet ([template](
 ../templates/email-campaign.md)) for each launch send, a ramp table
-and the reply to each stakeholder. Worked case: [Mirsaal launch](
-../examples/mirsaal-launch-send.md).
+and the reply to each stakeholder. Worked case: [Raha Kids launch](
+../examples/raha-kids-launch-send.md).
 
 ## Failure modes
 

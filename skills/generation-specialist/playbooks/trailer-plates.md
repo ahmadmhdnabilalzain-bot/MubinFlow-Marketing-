@@ -88,4 +88,4 @@ generation list and the note to the editor and the sound designer.
 ## Effort
 
 Two hours to plan 14 plates; a minute a plate to check.
-Example: [trailer plates](../examples/salt-road-trailer-plates.md).
+Example: [trailer plates](../examples/glass-ferry-trailer-plates.md).

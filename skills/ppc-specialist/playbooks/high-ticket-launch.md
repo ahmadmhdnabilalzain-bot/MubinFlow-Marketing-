@@ -7,7 +7,7 @@ Verified: 2026-12-11
 Few, large sales (property, schools, executive courses) where the deal
 closes weeks after the lead, sales staff are the bottleneck, and claims
 are regulated. Example:
-[Lagoon Court](../examples/hadiqa-lagoon-court.md).
+[Sidra Heights](../examples/mirsal-sidra-heights.md).
 
 ## 1. The goal is cost per signed sale
 
@@ -18,27 +18,43 @@ Work back from the sale, not forward from the lead (see
     ceiling per lead = allowed cost per sale x lead-to-sale rate
     leads needed = sales wanted / lead-to-sale rate
 
-Worked: 52 signed sale agreements from 6,100 leads = 0.85%. Allowed media
-AED 26,000 a sale (1.0% of AED 2.6m). Ceiling per lead 26,000 x 0.0085 =
-AED 221. 100 SPAs need 100 / 0.0085 = about 11,700 leads; at AED 205 that
-is AED 2.40m, the whole budget. Stages: qualified call 14%, viewing 35%,
-reservation 22%, SPA 85%; a qualified lead is worth 0.35 x 0.22 x 0.85 x
-26,000 = about AED 1,700. CPL is a diagnostic only; the goal KPI is cost
-per signed sale.
+Worked (invented): 40 signed sale agreements from 4,800 leads = 0.83%.
+Allowed media AED 19,000 a sale (1.0% of AED 1.9m). Ceiling per lead
+19,000 x 0.0083 = AED 158. 80 SPAs need 80 / 0.0083 = about 9,600 leads;
+at AED 158 that is AED 1.52m. Stages: qualified call 12%, viewing 40%,
+reservation 20%, SPA 87%; a qualified lead is worth 0.40 x 0.20 x 0.87 x
+19,000 = about AED 1,300. CPL is a diagnostic only; the goal KPI is cost
+per signed sale. Method: multiply the stages, then divide.
 
 ## 2. Range, and what is escalated
 
-Low 30% worse, base, high 30% better [judgment]: 70, 100, 130 SPAs. Low
-case cost per SPA = 2.4m / 70 = AED 34,300, above the AED 26,000 cap. A
-low case that breaches the cap is escalated to the performance lead
-before the build, not discovered in week six.
+Low 30% worse, base, high 30% better [judgment]: 56, 80, 104 SPAs. Low
+case cost per SPA on the planned lead spend of AED 1.9m = 1.9m / 56 =
+AED 33,900, above the AED 19,000 cap. A low case that breaches the cap
+is escalated to the performance lead before the build, not discovered
+in week six. Method: the planned spend over the low-case sales.
 
-## 3. Mix by phase-1 cost
+## 3. Mix by phase-1 cost, and the table by platform
 
-Average target AED 205 from Meta AED 176 and Search AED 310:
-176m + 310(1 - m) = 205, m = 0.78. About 78% of leads from Meta. Film
-(YouTube) is a capped reach line with its own measure (reach, view rate,
-branded search lift), not judged on SPAs.
+Average target AED 158 from Meta AED 128 and Search AED 240: 128m +
+240(1 - m) = 158, m = 0.73. About 73% of leads from Meta. Film
+(YouTube) is a capped reach line with its own measure (reach, view
+rate, branded search lift), not judged on SPAs. Method: m = (Search -
+target) / (Search - Meta).
+
+Base case by platform, one set of stage rates (use each platform's own
+rates when phase 1 holds them; Search usually qualifies higher):
+
+| Line | Spend | Leads | Qualified | Viewings | Reserv. | SPAs |
+|---|---|---|---|---|---|---|
+| Meta | 897k | 7,008 | 841 | 336 | 67 | 58 |
+| Search | 622k | 2,592 | 311 | 124 | 25 | 22 |
+| Total | 1.52m | 9,600 | 1,152 | 460 | 92 | 80 |
+
+Meta costs 897k / 58 = AED 15,500 an SPA; Search 622k / 22 = AED 28,300,
+over the cap alone. The blend holds at AED 19,000; Search stays only
+with a read date and a cut if it is still over after a stated number of
+qualified leads. Low and high scale every cell by 0.7 and 1.3.
 
 ## 4. A fast proxy for a long lag
 
@@ -59,20 +75,26 @@ per buyer lead. A form change counts as a significant edit on Meta [S4].
 
 ## 6. Capacity pacing
 
-14 reps x 14 calls = 196 leads a day. Plan 11,700 over 70 days = 167 a
-day. Pace delivery to calls, not to budget: when the CRM backlog passes a
-day, cut the daily cap. 22% had no call in 24 hours: send that to sales
-ops with a rule (call inside 24 hours, or the lead is re-routed). The agent
-never contacts leads or brokers.
+10 reps x 15 calls = 150 leads a day. Plan 9,600 over a 63-day flight
+(11 January to 14 March) = 152 a day, already over the limit, so the
+base is really 150 x 63 = 9,450 leads, 79 SPAs. Pace delivery to
+calls, not to budget: when the CRM backlog passes a day, cut the daily
+cap. Leads with no call in 24 hours go to sales ops with a rule (call
+inside 24 hours, or the lead is re-routed). The agent never contacts
+leads or brokers. Method: reps x calls, against leads / days in the
+flight.
 
 ## 7. Cap table, dated
 
 Write the monthly cap, the daily cap, and the burst, signed before the
-burst. The January AED 1.0m over 31 days is AED 32,258 a day; the 21 to 23
-January burst is at most about 25% of the month (AED 250,000, not AED
-400,000), inside the monthly cap, prepared for release. Google can spend 2x
-the daily budget in a day and Meta 175% [S17][S152]: set the daily caps
-so the doubled day still sits inside the burst row.
+burst. Divide a month by the days the flight is live in it, not by the
+days in the month. A January spend of AED 0.9m, live from 11 to 31
+January, is 21 days: AED 42,857 a day. The 28 to 30 January burst is at
+most about 25% of the month (AED 225,000, 75,000 a day), inside the
+monthly cap, prepared for release. Google can spend 2x the daily budget
+in a day and Meta 175% [S17][S152]: set the daily caps so the doubled
+day still sits inside the burst row (a Google daily budget of AED
+37,500 doubles to 75,000).
 
 ## 8. Test reserve and Ramadan
 
@@ -83,21 +105,23 @@ not on the first day.
 ## 9. Permit register
 
 One row per permit: number, project, developer, escrow, QR, valid to, owner,
-renewal date. A certificate valid to 20 February: diary the renewal before
-Ramadan; lines end on 19 February unless the new certificate is on file.
+renewal date. A certificate valid to 5 March: diary the renewal before
+Ramadan; lines end on 4 March unless the new certificate is on file.
 Number, QR, developer, project and escrow on every ad and page [S96]. The
 developer's team signs the claims; no campaign runs without the row.
 
 ## 10. No false scarcity, no guaranteed return
 
-Refuse "only 40 left" when about 380 are unreleased: scarcity must equal
+Refuse "only 12 left" when about 150 are unreleased: scarcity must equal
 the released units on the day. Refuse a guaranteed rental yield; a return
 is stated as the developer's dated figure with its source, or not at all.
 See [claim words](../frameworks/claim-words.md).
 
 ## 11. Consent and tracking
 
-A list gathered with no consent field is not uploaded and not messaged.
+A list gathered with no consent field, or consent for a different
+purpose (an event invitation, not marketing), is not uploaded and not
+messaged.
 Build a consented register-interest list instead. The tracking check fails
 until the banner stores the choice and consent signals reach the tags; no
 conversion line launches before it passes

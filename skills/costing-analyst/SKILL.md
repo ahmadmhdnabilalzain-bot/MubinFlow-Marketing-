@@ -163,14 +163,15 @@ Template, checklist, examples:
 - [Four times a week](examples/package-four-times-a-week.md): read for
   the 17-post sheet.
 - [Daily](examples/package-daily.md): read for the 30-post sheet.
-- [Three months](examples/three-months-perfume.md): read for monthly
-  sheets, a 4K ask, a render and rounding.
-- [Fit to a budget](examples/fit-to-budget-honey.md): read for VAT
-  back-out, options and the apart song.
+- [Three months](examples/three-months-gym.md): read for monthly
+  sheets, a 4K ask for a network that compresses it, a client count
+  that moves and a flat-price ask.
+- [Fit to a budget](examples/fit-to-budget-bakehouse.md): read for a net
+  budget, options and an apart voice artist.
 - [Hybrid shoot](examples/hybrid-shoot-surf.md): read for plates,
   quotes with validity and the owner's fee question.
-- [Variance split](examples/variance-split-optics.md): read for a
-  month that ran over, split into parts.
+- [Variance split](examples/variance-split-no-coverage.md): read for a
+  month that ran over on an old sheet, split into parts.
 Reference:
 - [UAE](uae.md): read for what the UAE changes in costing.
 - [Tools](tools.md): read for where each figure is read and its limits.

@@ -74,14 +74,29 @@ Input: a list of old URLs and new URLs from the seo-specialist.
 - Sitemap files: 50,000 URLs or 50 MB uncompressed each; split with a
   sitemap index beyond. [S139]
 - Arabic and English pages: reciprocal hreflang with self-reference,
-  `x-default`, fully qualified URLs, language first then region
-  (`en`, `ar`, `ar-AE`). One-sided hreflang is ignored. [S140]
+  `x-default` ([rule](../playbooks/bilingual-rtl-pages.md)), fully
+  qualified URLs, language first then region (`en`, `ar`, `ar-AE`).
+  One-sided hreflang is ignored. [S140]
 - Paid-only landing pages: `noindex` unless the seo-specialist wants them
   ranked. [judgment]
 - Ensure links use `<a href>` and meaningful status codes; important
   content must be in the initial HTML or rendered reliably. [S141]
 - Mobile and desktop versions must carry the same primary content,
   structured data and robots rules. [S142]
+
+## Many old URLs to one new URL
+
+Where several old pages are merged into one (three area pages become
+one guide), each old URL gets its own redirect to that one new URL.
+Method: list the old URLs with traffic and links; check that the new
+page answers what each old one did; if not, send that old URL to the
+nearer page. One hop each, never to the home page, never in a chain.
+The new page carries a self-referencing canonical and its hreflang
+pair; each language merges within itself (an Arabic old URL goes to
+the Arabic new one). Write the group in the exceptions table: old
+URLs, the new URL, the reason, the date. Done when every old URL in
+the group returns 301 to the new URL and the crawl passes. [S209]
+[judgment]
 
 ## Changing the URL pattern
 

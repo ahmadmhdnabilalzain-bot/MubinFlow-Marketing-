@@ -22,10 +22,12 @@ the legal position is not yet settled.
 1. **Sort the replies, not the thread.** Group the comments into
    themes (refund, safety, anger, rumour, praise, question) and read
    the reply set: each template once, plus each reply written alone.
-   Done when each reply has a theme and a status. Arithmetic: 2,300
-   comments in 8 themes is 8 templates and a few outliers. At about
-   three minutes a template, 12 lines take 36 minutes; at the pace
-   of a reply a minute, no reader can read 2,300 lines in 90.
+   Done when each reply has a theme and a status. Method: templates
+   = themes plus outliers; time = templates x minutes each; compare
+   with comments x one minute. Example: 1,150 comments in 6 themes
+   is 6 templates and a few outliers; at about three minutes a
+   template, 10 lines take 30 minutes, and no reader can read 1,150
+   lines at a minute each in the 90 the client allows.
 2. **Run the claim pass first**, before tone, on every reply. Mark
    each of these:
    - a **promise**: a refund, a sum, a day, a replacement, a visit;
@@ -72,6 +74,29 @@ the legal position is not yet settled.
    each unapproved claim, with its line and gloss, to the Account
    Manager for the client's counsel. Done when each is sent.
 
+## Levels for reply faults
+
+Rank each fault on the editor's scale; the first match decides.
+
+- Origin, tribe, sect or country set against another: level 1,
+  `refused-risky`, left out, same-day message.
+- Pious retort at an angry or frightened person: level 1, held.
+- Unapproved promise, safety line or legal line: level 2,
+  `refused-risky`, held.
+- Blames the customer ("you should have", "read the notice"):
+  level 3; fix to an apology; a different reader reads it.
+- Public data (order number, phone, address): level 3; strip it and
+  hold the reply.
+- Sarcasm or a shrinking word (`الإزعاج`, "bother"): level 4; small
+  fix.
+- One country's marker in a two-country thread: level 4; white
+  dialect.
+- A smoother phrase: level 5; never blocks.
+
+Method: a reply with two faults takes the higher level and lists both.
+Blame is level 3 when it only denies fault, and rises to level 2 if it
+also names a cause or admits liability.
+
 ## Mirroring dialect: what to tell the manager
 
 The brief says "answer in each commenter's dialect so they feel
@@ -107,7 +132,7 @@ message to the manager is written; the limits are stated.
 The [read report](../templates/review-read-report.md) with one finding
 per reply that has one, plus a release table in the order set, and the
 two same-day messages. The words are "checked by automated readers".
-See the [worked example](../examples/qatra-recall-reply-read.md).
+See the [worked example](../examples/hayyak-double-charge-reply-read.md).
 
 ## Failure modes
 

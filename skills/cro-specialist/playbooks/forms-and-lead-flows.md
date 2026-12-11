@@ -90,8 +90,8 @@ call back. Pattern, in order:
    (submit), `click_whatsapp`, `brochure_download`, and the CRM's
    qualified-lead import as the offline conversion.
 
-Worked case: [Nakhla Heights
-spec](../examples/landing-page-spec-nakhla-heights.md).
+Worked case: [Rawda Villas
+spec](../examples/landing-page-spec-rawda-villas.md).
 
 ## Instant confirmation and response by channel
 

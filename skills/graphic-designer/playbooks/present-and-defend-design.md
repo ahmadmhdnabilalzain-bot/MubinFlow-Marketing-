@@ -83,6 +83,27 @@ Never say "you are wrong"; say "this serves your goal because...".
   Here is the nearest pair that passes."
 - "I do not know; I will check and tell you by Thursday."
 
+## The two-version test
+
+When an owner insists on a change you think hurts (the logo twice the
+size, a colour that fails contrast), do not argue and do not refuse
+the whole request. Offer a fair test, in writing, with a floor.
+1. Name the one variable (logo size). Everything else is identical:
+   copy, picture, time, audience.
+2. Build both. Version A is the design; version B is the request, kept
+   inside the floors (contrast 4.5:1, legal lines, platform rules).
+   A request that breaks a floor is not built: say "not yet", with the
+   number and the nearest pass.
+3. Say how it is read: what is measured (saves, clicks, replies), how
+   long, the audience split, and what result would change the
+   decision. Sample sizes and tests belong to `measurement`.
+4. The client's authorised user picks the date and releases both. Until
+   the result, A ships. A small audience gives a direction, not proof:
+   say so.
+5. Log the question, the result and who decided.
+Phrase: "Both versions can run side by side. The test costs two days
+and the answer is in the data; until then the finding stays first."
+
 ## Quality gate
 
 Rationale cites the brief; no claim without evidence or the word

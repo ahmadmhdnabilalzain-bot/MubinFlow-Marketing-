@@ -81,6 +81,62 @@ Build one table for the whole event, a row per slot:
 4. Name the approver for each hour and a deputy, in writing.
 5. Weekend report slot: the Monday after, fixed in the calendar.
 
+## The approver clock
+
+Method: a live item needs filming, a cut, an approval and a posting
+step, each with a time. Add them, subtract from the approver's last
+hour, and that is the last time anything may be filmed for live use.
+- Time from filming to a ready cut: C (the editor's own figure).
+- Approver's window: W (their stated reply time).
+- Posting step and a margin: P.
+- Last live filming time = approver's last hour - (C + W + P).
+- Nothing is posted live after the approver's last hour, whatever the
+  item; after it, only banked and pre-approved items go out.
+Worked (invented tea house near a night cycling festival): C = 25
+minutes, W = 30, P = 5; the owner approves until 22:00. Last live
+filming time = 22:00 - 60 minutes = 21:00. An item filmed at 21:10 is
+not posted live; it joins the next morning's bank. The approver and a
+deputy are named for each hour; if the approver is out of reach, the
+window is not "assumed yes": the item stays unposted.
+
+## A weekend run of show
+
+Method: one row per slot; bank first, then give live slots only to
+the hours the clock allows; set a recurring row for the log and the
+Monday report. Worked sample (the same tea house; open Friday to
+Sunday, 17:00 to 24:00; not a sponsor):
+
+| Day | Time | Slot | Platform | Asset | Films | Approver | Status |
+|---|---|---|---|---|---|---|---|
+| Fri | 16:30 | Doors open | Story | banked still | none | owner | banked |
+| Fri | 18:00 | The menu | Reel | banked cut | bank day | owner | banked |
+| Fri | 19:30 | First pour | Reel | live cut | photographer | owner | live |
+| Fri | 21:00 | Last live cut | Story | live cut | photographer | owner | live |
+| Sat | 17:30 | Brew guide | Post | banked card | none | owner | banked |
+| Sat | 20:00 | Crowd and cups | Reel | live cut | photographer | owner | live |
+| Sat | 21:00 | Last live cut | Story | live cut | photographer | owner | live |
+| Sat | 22:30 | Thank you | Story | banked still | none | deputy | banked |
+| Sun | 17:00 | Final day | Story | banked still | none | owner | banked |
+| Sun | 19:30 | Winners' tea | Reel | live cut | photographer | owner | live |
+| Sun | 22:30 | Close | Post | banked card | none | deputy | banked |
+| Mon | 10:00 | Report | Report | numbers | analyst | AM | fixed |
+
+Every banked item passes the news check at its slot. Two spare items
+a day, each with an expiry, sit behind the table.
+
+## Budget split for an event weekend
+
+Method: price the people first, the bank second, paid boosts third,
+cover hours fourth, then hold a contingency of about 8 per cent.
+Worked (AED 6,500 for the weekend):
+- Photographer and editor on site, three evenings at AED 900 = 2,700.
+- Bank day before the event (shoot and cut the banked items) = 800.
+- Paid boosts on the banked reels, kept to the venue's area = 1,800.
+- Community manager's extra evening hours = 700.
+- Contingency = 500 (7.7 per cent).
+Sum 6,500. Spend shifts only when the contingency allows; a boost
+runs only on an item that has passed the news check that day.
+
 ## Who the brand is at the event
 
 A business near an event is not the event. Without sponsor rights:
@@ -111,7 +167,7 @@ the first minute decides the tone.
 No content about the incident, no reply that mentions it, no joke
 queued near it (a post that was funny at 18:00 can be wrong at
 21:30). Write a note for the next day's tone. Judge a line such as a
-pit-stop pun for fit before it goes, not after.
+wordplay on speed for fit before it goes, not after.
 
 ## Failure modes
 

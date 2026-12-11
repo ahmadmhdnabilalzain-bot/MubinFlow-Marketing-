@@ -60,9 +60,10 @@ put third-party money into a x 5 total or hide it; it is declined,
 and the proposal shows the two parts.
 
 ## What to tell the Managing Director and the owner
-- The package is not API-led: the agency's own work is about a
-  seventh of the figure the client pays; the rest is the supplier
-  quotes at cost.
+- The package is not API-led: say the share worked from the sheet,
+  agency price / (agency price + apart lines), not a stock fraction.
+  It is 14% in the surf example (8,860 of 62,760); the rest is the
+  supplier quotes at cost.
 - The price covers only what the agency makes; the shoot lines are
   quotes that lapse; the permit and releases are Compliance's.
 - The handling fee is a decision for the owner, with its figure.

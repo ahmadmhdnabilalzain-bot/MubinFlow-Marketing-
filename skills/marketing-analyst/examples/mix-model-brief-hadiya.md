@@ -1,42 +1,62 @@
-# Worked example: Hadiya mix model brief and geo test
+# Worked example: mix model brief and geo test for Tamkeen Furniture
 
-Client: Hadiya (fictional retailer, AED 48 million annual media).
-An intern's model says outdoor returns 14.2 per AED and brand search
-2.1, and the CFO asks to move 30% of the AED 5.4 million outdoor
-budget (AED 1.62 million) by Monday. Figures invented.
+Client: Tamkeen Furniture (fictional retailer, AED 30 million annual
+media). An intern's regression says linear TV returns 11.5 per AED,
+social 1.9 and brand search 2.4. The CFO asks to move 20% of the
+AED 4.0 million brand search budget (AED 0.8 million) to TV by
+Friday. Figures invented.
 
-## Why the two numbers cannot be used
-- Outdoor 14.2: outdoor ran only in peaks, so its spend correlates
-  0.93 with the Ramadan and sale index. Peak sales are credited to
-  outdoor. Confounded.
-- Brand search 2.1 looks weak because spend follows demand: the team
-  raises search when searches rise. Reversed.
+## 1. Why the numbers cannot be used
+Method: for each channel ask what else moves with its spend.
+- TV 11.5: TV ran only in two sale bursts, so its spend correlates
+  0.91 with the sale index. Sale sales are credited to TV.
+  Confounded.
+- Brand search 2.4 looks weak or strong by accident: spend follows
+  demand (the team raises it when searches rise). Reversed.
 
-## Model brief
-Outcome: weekly sales per city, logged. Panel 16 cities x 156 weeks
-= 2,496 rows. Controls: trend, yearly seasonality, Ramadan and both
-Eids, two promotions, the 5-week stock-out, price, brand query
-volume. Per channel: adstock and saturation. Nine channels at three
-parameters is 27; with controls about 42 against 156 national weeks
-is too thin, so the geo panel and priors from tests are used.
+## 2. Model brief
+Method: outcome, panel, controls, per-channel shape, then count the
+parameters against the rows.
+Outcome: weekly sales per city, logged. Panel 12 cities x 156 weeks
+= 1,872 rows. Controls: trend, yearly seasonality, Ramadan and both
+Eids, two sales, price, a 4-week supplier stock-out, brand query
+volume. Per channel: adstock and saturation. Eight channels at three
+parameters is 24; with 12 controls about 36 against 156 national
+weeks is too thin, so the city panel and priors from tests are used.
 Checks: holdout fit on the last 13 weeks, prior against posterior,
 collinearity table, R-hat.
 
-## The test that can settle outdoor
-8 matched city pairs, 4 weeks. Pair log-ratio SD 0.10 x sqrt(2 x
-0.1) = 0.045; four weeks 0.022; eight pairs 0.0079. Minimum
-detectable lift 2.8 x 0.0079 = 2.2%, about AED 19,800 a week on AED
-900,000 weekly sales in the tested cities.
-Saving: AED 5.4 million / 52 x 35% = AED 36,346 a week. At 40%
-margin break-even loss = 36,346 / 0.40 = AED 90,865 a week, 10.1% of
-sales, far above 2.2%, so the test can decide the cut. Run outside
-Ramadan and sale weeks; choose pairs against search spillover; fix
-the decision rule first. The result then sets the brand search and
-outdoor priors.
+## 3. Priors, with values
+Method: write each prior as a centre and a spread before fitting,
+and the source of each. Return is incremental sales per AED.
+| Channel | Prior centre | Spread (SD) | Source |
+|---|---|---|---|
+| Brand search | 0.8 | 0.5, floor 0 | industry range; test replaces |
+| Linear TV | 2.0 | 1.0 | last test, 2025 |
+| Social | 1.5 | 0.8 | platform lift study, discounted |
+| TV adstock half-life | 2 weeks | 1 to 4 | planner's range |
+| Search adstock half-life | 0 weeks | 0 to 1 | same-day effect |
+After the test the brand search prior becomes the test estimate and
+its standard error.
 
-## Note to the CFO (through the Account Manager)
-"We cannot give a number by Monday that carries cause. The model
-gives ranges, shown in the table; two channel figures are confounded.
-We do not recommend moving AED 1.62 million on a regression. A
-4-week city test starts on <date>; it can detect a 2.2% change in
-sales, and the decision rule is fixed in advance."
+## 4. The test that can settle brand search
+Method: pair noise, shrink by weeks, shrink by pairs, multiply by
+2.8, convert to AED, and compare with break-even.
+6 matched city pairs, 5 weeks, brand search switched off in the
+treated cities. Weekly sales vary 12% in a city, matched-pair
+correlation 0.85: pair log-ratio SD 0.12 x sqrt(2 x 0.15) = 0.066;
+five weeks 0.029; six pairs 0.012. Minimum detectable lift 2.8 x
+0.012 = 3.4%, about AED 23,500 a week on AED 700,000 weekly sales
+in the treated cities.
+Saving: AED 4.0 million / 52 x 30% (the treated cities' share) =
+AED 23,077 a week. At 35% margin break-even loss = 23,077 / 0.35 =
+AED 65,934 a week, 9.4% of sales, far above 3.4%, so the test can
+decide the cut. Run outside Ramadan, Eid and sale weeks; choose
+pairs apart from shared media markets; fix the decision rule first.
+
+## 5. Note to the CFO (through the Account Manager)
+"We cannot give a number by Friday that carries cause. The model
+gives ranges, shown in the table; two channel figures are
+confounded. We do not recommend moving AED 0.8 million on a
+regression. A 5-week city test starts on <date>; it can detect a
+3.4% change in sales, and the decision rule is fixed in advance."

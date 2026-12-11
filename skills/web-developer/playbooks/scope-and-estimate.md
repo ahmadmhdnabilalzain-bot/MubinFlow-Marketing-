@@ -54,6 +54,42 @@ All are starting ranges to adjust with the team's own history.
 - Migration with redirects (under 100 URLs): 20 to 40.
 Record actual hours against each at closing; adjust the scale yearly.
 
+## A flagship build calendar with a gate day
+
+Use when a launch date is fixed and the page carries a heavy scene.
+Method: count working days back from launch, put one gate day where
+the scene must pass its phone budget or fall back, and keep the last
+five working days for QA and release. [judgment]
+
+1. Count working days (Monday to Friday, less client holidays) from
+   the start to launch. Write the number and the day names.
+2. Place the gate at least 5 working days before launch.
+3. Before the gate: materials triage, beat table, tokens, both
+   languages' copy, the page without the scene, the island.
+4. At the gate, measure on a mid phone and a throttled profile. Pass:
+   the scene's budget holds. Fail: the poster and loop ship, the scene
+   goes to a later release, and the client is told that day.
+5. After the gate: QA, access, tracking and consent, content freeze,
+   rollback owner, release.
+
+Invented example: a watch house, launch on day 24 counted from a
+Monday, so working days are days 1 to 5, 8 to 12, 15 to 19 and 22 to
+24: 18 working days.
+
+| Working days | Work |
+|---|---|
+| 1 to 2 | triage of clips, model and textures; defect notes |
+| 3 to 5 | beat table, tokens, copy in both languages |
+| 6 to 10 | page without the scene; Arabic RTL |
+| 11 to 12 | the island, lazy, with its fallbacks |
+| 13 (day 17) | gate: pass, or ship poster and loop |
+| 14 to 16 | QA at eight widths, accessibility, tracking, consent |
+| 17 | content freeze; rollback owner named |
+| 18 (day 24) | release |
+
+Check: 13 + 5 = 18; the gate leaves 5 working days. If the brief
+cannot fit, cut the scene first, never the QA.
+
 ## The usual bottlenecks
 
 - Client content and approvals (the first cause of delay).

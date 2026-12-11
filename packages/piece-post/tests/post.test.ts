@@ -1,0 +1,190 @@
+import { describe, expect, it } from "vitest";
+import { planPackage, type Beat, type PieceSpec, type WriteRequest,
+  type Writer } from "@payroll/marketing-package-plan";
+import { confirmPublished, fingerprint, liveConnector, memoryLog,
+  monthSlots, postMonth, postPiece, recordedConnector,
+  type Approval, type Network, type Piece, type Recorded, type Seams,
+  type Slot } from "../src";
+
+const MONTH = "2027-01";
+const NOW = new Date("2026-12-20T08:00:00Z");
+const beat = (t: number, voice = "A cot for every night"): Beat =>
+  ({ t, picture: "cot in a sunlit room", voice, text: "Cot" });
+const writer: Writer = { async write(r: WriteRequest) {
+  const hook = `Stop: ${r.topic}`;
+  const cover = "Safe cots, Dubai";
+  if (r.kind === "picture") return { hook, cover, beats: [beat(0, "")] };
+  if (r.kind === "carousel") {
+    return { hook, cover, beats: Array.from({ length: r.slides! },
+      (_, i) => beat(i, "")) };
+  }
+  return { hook, cover, beats: [beat(0, "Sleep safe"), beat(2), beat(10),
+    beat(16)] };
+} };
+const bytes = (s: string) => new TextEncoder().encode(s);
+
+function pieceOf(spec: PieceSpec, network: Network): Piece {
+  const film = spec.kind === "reel" || spec.kind === "motion";
+  return { client: "nook", month: MONTH, network, spec,
+    file: bytes(`file:${spec.id}`), brandTags: ["NurseryNook"],
+    cover: film ? bytes(`cover:${spec.id}`) : null };
+}
+const approve = (p: Piece): Approval => ({ client: p.client,
+  month: p.month, pieceId: p.spec.id, fingerprint: fingerprint(p.file),
+  ...(p.cover ? { coverFingerprint: fingerprint(p.cover) } : {}),
+  by: "owner@nook", at: "2026-12-19T10:00:00Z" });
+
+function rig(over: Partial<Seams> = {}) {
+  const c: Record<Network, Recorded> = { instagram:
+    recordedConnector("instagram"), tiktok: recordedConnector("tiktok"),
+  youtube: recordedConnector("youtube") };
+  const log = memoryLog();
+  const seams: Seams = { monthPaid: async () => true,
+    authorised: async (_c, u) => u === "owner@nook",
+    connector: (n) => c[n], log, now: () => NOW, ...over };
+  return { c, log, seams };
+}
+const slot: Slot = { id: "s1", date: "2027-01-05", time: "19:30" };
+const one = async () => {
+  const [spec] = await planPackage("twice-a-week", writer);
+  return pieceOf(spec!, "instagram");
+};
+
+describe("one piece", () => {
+  it("schedules at the Gulf time and records the log", async () => {
+    const p = await one();
+    const { c, seams, log } = rig();
+    const r = await postPiece(p, approve(p), slot, seams);
+    expect(r.ok).toBe(true);
+    const sent = c.instagram.sent[0]!;
+    expect(sent.publishAt).toBe("2027-01-05T15:30:00.000Z");
+    expect(sent.gulf).toBe("2027-01-05 19:30");
+    expect(sent.caption).toContain("#NurseryNook");
+    expect(sent.altText).toContain("cot in a sunlit room");
+    expect(log.rows.get("nook:" + p.spec.id)?.state).toBe("scheduled");
+  });
+
+  it("records the address once the network says it is public",
+    async () => {
+      const p = await one();
+      const { c, seams, log } = rig();
+      const r = await postPiece(p, approve(p), slot, seams);
+      if (!r.ok) throw new Error(r.reason);
+      expect((await confirmPublished(r.entry, seams)).address).toBeNull();
+      c.instagram.publish(r.entry.scheduledId, "2027-01-05T15:31:00Z");
+      const done = await confirmPublished(r.entry, seams);
+      expect(done.state).toBe("published");
+      expect(done.address).toMatch(/^https:\/\/www\.instagram\.com\//);
+      expect(done.published).toBe("2027-01-05 19:31");
+      expect(log.rows.get("nook:" + p.spec.id)?.address).toBe(done.address);
+    });
+
+  it("refuses an unpaid month", async () => {
+    const p = await one();
+    const { c, seams } = rig({ monthPaid: async () => false });
+    const r = await postPiece(p, approve(p), slot, seams);
+    expect(r).toMatchObject({ ok: false, code: "unpaid" });
+    expect(c.instagram.sent).toHaveLength(0);
+  });
+
+  it("refuses a user who is not the authorised one", async () => {
+    const p = await one();
+    const a = { ...approve(p), by: "stranger@x" };
+    const r = await postPiece(p, a, slot, rig().seams);
+    expect(r).toMatchObject({ ok: false, code: "not-authorised" });
+  });
+
+  it("refuses a piece with no approval", async () => {
+    const r = await postPiece(await one(), undefined, slot, rig().seams);
+    expect(r).toMatchObject({ ok: false, code: "not-approved" });
+  });
+
+  it("refuses a file changed after approval", async () => {
+    const p = await one();
+    const a = approve(p);
+    const changed = { ...p, file: bytes("file:edited") };
+    const { c, seams } = rig();
+    const r = await postPiece(changed, a, slot, seams);
+    expect(r).toMatchObject({ ok: false, code: "file-changed" });
+    expect(c.instagram.sent).toHaveLength(0);
+  });
+
+  it("refuses a missing cover on a film", async () => {
+    const specs = await planPackage("twice-a-week", writer);
+    const reel = pieceOf(specs.find((s) => s.kind === "reel")!, "tiktok");
+    const bare = { ...reel, cover: null };
+    const r = await postPiece(bare, approve(reel), slot, rig().seams);
+    expect(r).toMatchObject({ ok: false, code: "no-cover" });
+  });
+
+  it("refuses a caption over the network's limit", async () => {
+    const p = await one();
+    const long = { ...p, spec: { ...p.spec, hook: "x".repeat(2300) } };
+    const r = await postPiece(long, approve(long), slot, rig().seams);
+    expect(r).toMatchObject({ ok: false, code: "caption-too-long" });
+    if (!r.ok) expect(r.reason).toContain("instagram.caption");
+  });
+
+  it("refuses a slot in the past", async () => {
+    const p = await one();
+    const old = { ...slot, date: "2026-12-19" };
+    const r = await postPiece(p, approve(p), old, rig().seams);
+    expect(r).toMatchObject({ ok: false, code: "slot-past" });
+  });
+
+  it("will not schedule the same piece twice", async () => {
+    const p = await one();
+    const { c, seams } = rig();
+    await postPiece(p, approve(p), slot, seams);
+    const again = await postPiece(p, approve(p), slot, seams);
+    expect(again).toMatchObject({ ok: false, code: "already-scheduled" });
+    expect(c.instagram.sent).toHaveLength(1);
+  });
+
+  it("keeps YouTube for films", async () => {
+    const specs = await planPackage("twice-a-week", writer);
+    const pic = specs.find((s) => s.kind === "picture")!;
+    const p = pieceOf(pic, "youtube");
+    const r = await postPiece(p, approve(p), slot, rig().seams);
+    expect(r).toMatchObject({ ok: false, code: "wrong-network" });
+  });
+
+  it("keeps the live adapter off", async () => {
+    const p = await one();
+    const { seams } = rig({ connector: (n) => liveConnector(n) });
+    const r = await postPiece(p, approve(p), slot, seams);
+    expect(r).toMatchObject({ ok: false, code: "connector" });
+  });
+});
+
+describe("a month of 9 posts from a package plan", () => {
+  it("schedules all nine, each on its own day", async () => {
+    const specs = await planPackage("twice-a-week", writer);
+    expect(specs).toHaveLength(9);
+    const nets: Network[] = ["instagram", "tiktok", "youtube"];
+    let f = 0;
+    const pieces = specs.map((s) => pieceOf(s, s.kind === "reel"
+      || s.kind === "motion" ? nets[f++ % 3]! : "instagram"));
+    const approvals = new Map(pieces.map((p) => [p.spec.id, approve(p)]));
+    const slots = monthSlots(MONTH, 9);
+    const { c, seams, log } = rig();
+    const out = await postMonth(pieces, approvals, slots, seams);
+    expect(out.filter((r) => r.ok)).toHaveLength(9);
+    expect(new Set(slots.map((s) => s.date)).size).toBe(9);
+    expect(log.rows.size).toBe(9);
+    const total = Object.values(c).reduce((n, x) => n + x.sent.length, 0);
+    expect(total).toBe(9);
+    for (const s of slots) expect(s.date.startsWith(MONTH)).toBe(true);
+  });
+
+  it("one refusal leaves the other eight scheduled", async () => {
+    const specs = await planPackage("twice-a-week", writer);
+    const pieces = specs.map((s) => pieceOf(s, "instagram"));
+    const approvals = new Map(pieces.map((p) => [p.spec.id, approve(p)]));
+    pieces[3] = { ...pieces[3]!, file: bytes("tampered") };
+    const out = await postMonth(pieces, approvals, monthSlots(MONTH, 9),
+      rig().seams);
+    expect(out.filter((r) => r.ok)).toHaveLength(8);
+    expect(out[3]).toMatchObject({ ok: false, code: "file-changed" });
+  });
+});

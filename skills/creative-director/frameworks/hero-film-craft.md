@@ -41,6 +41,32 @@ keeps it (YouTube in practice).
   shot is at least 72 frames (3 s). Faster than that reads as
   advertising; the pace of the category is the slow one.
 
+## Building a shot table fresh (any length)
+
+Do it in this order; the sum is forced to land, never fudged.
+
+1. Total T = seconds x 24 (60 s: 1,440).
+2. Fix the end card first: 48 to 96 frames (say 72). Remaining R.
+3. Fix the hold at the emotional peak: 96 to 192 frames (say 192).
+   R = 1,440 - 72 - 192 = 1,176.
+4. Pick the shot count n from 10 to 20 (say 14), so 12 shots are
+   left to fill R: 1,176 / 12 = 98 on average, which is at least 72.
+5. Give each beat a length that is a multiple of 24 (whole seconds)
+   or 12: openers and the silence beat long, texture shots short
+   (72), proof shots (dial, mechanism) 96 to 120. Write them in a
+   column.
+6. Add the column. The gap to R is the residual; spread it in
+   whole-second steps over the longest shots, never by one frame.
+   If the residual is under 12, take it from the opener or the
+   silence beat.
+7. Only now write contiguous ins and outs: in = previous out + 1;
+   first in 1; last out T. Check each length = out - in + 1.
+8. Add the lengths and write the sum under the table. Then check
+   rules: every product frame 12 markers and 10:10; hold at least
+   48 frames in one unbroken shot; the end card has no price.
+9. Cutdowns (30, 15, 6 s) are built the same way from the same
+   plates: fix the end card, then the hold, then fill.
+
 ## Holds, markers and the end card
 
 - **The hold.** The watch is on screen, whole and still or in a very

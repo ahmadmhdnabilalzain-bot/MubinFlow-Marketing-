@@ -10,9 +10,11 @@ reviewing snippets and media. Not for: ad copy (see the copywriter).
 - Google states there is no limit on `<title>` length; it truncates to
   fit the device width. Any "60 characters" rule is a heuristic, not a
   Google limit. [S34]
-- Working rule: front-load the main phrase, aim for roughly 50 to 65
-  characters in Latin script and about 45 to 60 in Arabic, and check
-  rendered width in a snippet tool [judgment].
+- Working rule: front-load the main phrase and set the limit in
+  pixels, not characters: rendered width under about 560 px at a 20 px
+  desktop title size (see the next section), which is roughly 50 to 62
+  characters in Latin script and 50 to 64 in Arabic, spaces included.
+  Check rendered width in a snippet tool [judgment].
 - Every page needs a unique, descriptive title; avoid vague text such as
   "Home", keyword stuffing and repeated boilerplate. [S34]
 - Google can rewrite titles that are empty, boilerplate or inaccurate;
@@ -44,6 +46,22 @@ the brand's key word inside the first 480 pixels, and treat the tail as
 optional. If truncation hits the brand, shorten the qualifier first.
 Record width, device and tool in the change set, and re-measure after
 any font change in the results, since Google may rewrite the display.
+
+Arabic width, measured. Test run in a headless browser at 20 px, the
+container's fonts (a fallback for Arabic glyphs, so the live font will
+differ): a 65-character English title measured 540 to 590 px (about
+8.3 to 9.1 px a character); a 69-character Arabic title, 610 to 630 px
+(about 8.8 to 9.1); a 37-character Arabic title, 316 to 327 px (about
+8.6 to 8.8). So Arabic runs near 9 px a character with spaces, the same
+as Latin, and 69 characters overflow a 580 px line. [judgment]
+Method for any title: (1) write it natively in
+Arabic; (2) render it at the desktop title size in a browser canvas or
+snippet tool with Arabic set in the results' font; (3) read the width;
+(4) if over 560 px, cut the qualifier, then the place, never the main
+phrase or the brand; (5) record width, font, size and date in the
+change set. An Arabic title with Latin brand text must be measured as
+one mixed line, since the two scripts have different advance widths and
+the bidirectional order can move the brand to the other end.
 
 ## Descriptions and snippets
 

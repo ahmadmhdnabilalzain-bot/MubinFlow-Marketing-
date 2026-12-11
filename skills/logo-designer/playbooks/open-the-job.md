@@ -73,6 +73,19 @@ one mark, two routes, one revision. Then scope, and hand off.
    what cannot: work back from the date, give each item its days, and
    show the sum. A deliverable that does not fit is named as held,
    with its date after payment, never promised in passing.
+   Typical days per item [judgment, state your own if the sheet
+   differs]: a new mark with two routes and one revision, 1.5 days; a
+   sibling mark drawn on a signed group grammar, 0.5; a redraw of an
+   existing mark, 0.5; a test sheet for one mark, 0.5; a name queued
+   for the attested-usage check, 0.25.
+   Method: days available = working days from the day payment lands
+   to the date, less 1 for hand-over. Fill that in the client's order
+   of priority; an item is ready if the running total fits, held if
+   not. Example: payment lands on the 8th and the date is the 20th;
+   on the client's week that is 9 working days, less 1 is 8. The
+   group mark takes 1.5, leaving 6.5; at 0.5 each, 13 siblings fit.
+   The client lists 16: 13 are ready, 3 are held (1.5 days), named
+   by item, with their date after payment.
 5. Ask for the parts that must be settled first (names, spellings)
    in writing.
 

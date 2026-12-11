@@ -22,8 +22,10 @@ the data sheet holds (licence, certificate, company number).
 3. Choose the object by contact: what lands in the customer's hand every
    time (a box, a sticker, a menu). Price it first.
 4. Spend the money in one place. Add the chosen printed items; compare
-   with the budget; keep a reserve for one reprint (the smallest item
-   that could be wrong). Show: items, total, left. Drop what does not
+   with the budget; keep a reserve for one reprint of the smallest
+   printed item that carries a phone or a code (a card or a sticker),
+   not of the largest. A larger item is protected by the proof, not
+   by cash. Show: items, total, left, reserve, free. Drop what does not
    fit, with the reason in a line: a roll-up for a stall the size of a
    table is not read; a flyer is a QR on the box.
 5. Finishes (soft-touch, spot UV) are the first cut; they add price and

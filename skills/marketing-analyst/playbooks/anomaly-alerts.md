@@ -88,7 +88,7 @@ Two hours to set up; ten minutes per alert.
 ## Incident note: a split in the middle of a sale day
 When sources disagree during a sale hour, write the
 [incident note](../frameworks/incident-note-format.md) and re-issue it each
-hour. Worked: [Layali White Friday](../examples/incident-layali.md).
+hour. Worked: [Fanar flash sale](../examples/incident-layali.md).
 1. **Anchor on the order system,** by hour, same hours as the
    comparison day. Orders flat means demand held, whatever the
    platforms say.

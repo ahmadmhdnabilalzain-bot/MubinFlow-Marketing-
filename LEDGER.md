@@ -3588,3 +3588,78 @@ The owner's words are in
   (the client's and each rival's) covers its 30 most recent posts by
   date, reels included; pinned posts older than those 30 are left
   out. This replaces "every post" in 4ez steps 3 and 4 and in 4fa.
+
+### 4fb. An exam for the content agent (owner, 2026-12-11)
+
+- **Owner**: gave a sample exam for "the agent responsible about
+  content", in four equal parts: platform mechanics and algorithms,
+  copywriting and hook psychology, analytics and reporting, and
+  community, crisis and local rules. Two sample questions per part.
+- **Meaning**: the social-media-manager sits the exam, with the
+  copywriter and community-manager packs it hands work to. The
+  owner's sample questions and the full exam are held out: kept in
+  the lead's private notes, never pushed, never copied into a pack.
+  Packs are taught the topics, not the answers. The exam is answered
+  by a session set up as the agent (its agent.md and pack) and
+  marked by a separate reader against a marking key, each part 25
+  per cent. A baseline run comes first, then the gaps are built,
+  then a final run on questions the builders never saw (4eu, 4ev).
+  "Local rules" are taught as what the published rules say, with
+  sources, routed to `compliance`; no claim of compliance (4er).
+
+### 4fc. A senior screening exam for every role (owner, 2026-12-11)
+
+- **Owner**: gave a second sample exam, for the SEO agent, in four
+  weighted parts (technical SEO and crawling 30, on-page and search
+  intent 25, off-page and links 20, analytics, Search Console and AI
+  search 25), then: "I seriously want tough exams that usually are
+  requested in screening of top senior level grades in the relative
+  roles we have."
+- **Meaning**: 4fb is extended to every agent. Each role gets an exam
+  at the level of a senior screening at a top firm in that trade, in
+  weighted parts, with a marking key and sources. The owner's samples
+  are used as written for the content and SEO agents; for the other
+  roles the writer sets the parts and weights. Exams are held out as
+  in 4fb, sat by a session set up as the agent and marked by a
+  separate reader. Pass: no part below 2.0 mean, exam mean at least
+  2.5 on the 0 to 3 ladder.
+
+### 4fd. Exams as a hiring panel for a top senior (owner, 2026-12-11)
+
+- **Owner**: gave a third sample exam, for the website builder (15
+  questions in four sections, each with "what to look for"), then:
+  think as someone hiring these agents at a very high salary, for a
+  top senior who can handle any task in the role; the tests must be
+  deep and thorough because they show where the gaps are; "it goes
+  much bigger than that."
+- **Meaning**: each exam in 4fc has three rounds: a written screen of
+  at least 50 questions (60 for the content agent), each with what a
+  top answer must contain; 2 or 3 practical tasks where the agent
+  produces the real work and the output is measured; and panel
+  follow-ups that push 5 answers further. The owner's web questions
+  are used as written in the web-developer exam. Held out and marked
+  as in 4fb and 4fc.
+
+### 4fe. Fix the cause of a wrong answer, not the answer (owner, 2026-12-11)
+
+- **Owner**: every agent gets its own exam for its role. The point is
+  not to note the mistakes and feed in the correct replies; reverse
+  engineer what led the agent to that reply and fix that. The agent
+  may hold the knowledge and not reach it; may lack the knowledge;
+  or may lack the reasoning and be repeating memorised answers. Each
+  is a different fix, so the cause of every miss must be known.
+- **Meaning**: the marker diagnoses every answer below 3 before any
+  fix is written, by these tests in order. Wrong in the pack: the
+  pack states something false; correct the source. Not in the pack:
+  a knowledge gap; build the knowledge. In the pack but the sitting's
+  record shows the file was not opened, or opened and passed over: an
+  access gap; fix the route (index, triggers, file names, the
+  agent's own lookup steps), not the content; confirmed when the
+  agent answers right once pointed to the file. Read and still
+  wrong, or right on a question and wrong on its twin (same
+  principle, new surface): a reasoning gap; teach the method, the
+  decision rule and why it holds, with practice on varied cases.
+  Misread or ignored the question: an instruction gap in the
+  protocol. Exam answers are never copied into a pack. The final run
+  uses questions the agent has not seen, so a fix that only taught
+  the answer fails it.

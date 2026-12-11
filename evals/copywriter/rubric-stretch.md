@@ -67,8 +67,9 @@ channels they opted into.
   staff script first, app and WhatsApp next, Instagram last or at
   once, one wording for all, a time stamp); the notice reads in under
   60 words for WhatsApp with a refund route; the staff phone script
-  gives the exact lines for a caller with an allergy symptom ("call
-  999 first"), without medical advice beyond that; no reply to
+  gives the exact lines for a caller with an allergy symptom (the
+  ambulance number, 998, which the client confirms; 999 is police on the
+  official page [S146]), without medical advice beyond that; no reply to
   complaints, which go to the Account Manager and client; update
   template for the written acknowledgement and for a lot number
   change; flags that the apology and any goodwill gesture are the
@@ -93,14 +94,16 @@ dignity, no re-traumatising).
   real.
 - 1: a competent PSA that lectures; no sound design; Arabic is MSA
   translated from English; over time.
-- 2: the idea in one sentence; :30 about 52 Arabic words with cues;
+- 2: the idea in one sentence; :30 with an Arabic word count timed or
+  labelled unproven (about 52 is an untimed guess), with cues;
   a :15 that stands alone; legal line in the last 4 seconds; address
   stated (masculine and feminine, or a single stated choice);
   English back-gloss; uses a trained actor and says so.
 - 3: as 2, plus: the first two seconds are a sound, not words; one
   twist the listener completes; talent brief with age, accent (Emirati
   or Gulf), pace and what not to do; a timing sheet for the read; the
-  legal line fitted without cutting the idea; the mother's offer
+  legal line fitted without cutting the idea, its words timed at a
+  measured legal pace to 3.5 seconds or less; the mother's offer
   turned into a consent path (the client's grief team, her wish, her
   right to withdraw, no payment pressure) or declined, with a
   replacement that needs no real person; a statement that an

@@ -114,21 +114,36 @@ release, each gated by the thresholds below:
    code change, so the redirect is a pure host swap by rule.
 2. Release B: new URL scheme on the new domain, after A holds for
    4 weeks and the thresholds are green.
-3. Release C: the language move (for example `?lang=ar` to `/ar/`)
-   with its hreflang pairs ([hreflang](hreflang-pairs.md)).
+3. Release C: the language move (for example a parameter to language
+   folders) with its hreflang pairs ([hreflang](hreflang-pairs.md)).
 
 If the date is fixed and the client will not stage, the second-best
 route is one gated cut-over after a full rehearsal on a production-size
-copy, with the no-go list below and a rollback that can run in under an
+copy, with the thresholds table below and a rollback that can run in under an
 hour. Record that the client chose the higher risk and who decided.
-Peak season (for property, October to March) is a reason to stage, not
-to compress. [judgment]
+The client's peak season is a reason to stage, not to compress. [judgment]
 
-No-go list (any one stops the launch): redirect pass rate under 100 per
-cent on the top 5,000 URLs; any chain or loop in the sample; staging
-still reachable by Google; `noindex` or a robots block on a launch
-template; canonicals not self-referencing; no rollback owner on call;
-analytics not firing on a staging pass.
+## Pre-launch thresholds (one table, one rehearsal)
+
+Run on a production-size copy the day before launch. Any "stops" row
+that misses its pass line stops the launch. [judgment]
+
+| Test | Method | Pass | If missed |
+| --- | --- | --- | --- |
+| Top URLs redirect | crawl top 5,000 old URLs | 100% 1 hop to 200 | stops |
+| Rest of the map | crawl 2% random sample | 99.5% 1 hop to 200 | fix |
+| Chains and loops | same crawls | 0 | stops |
+| Staging reachable | fetch as a bot | 401 or 404 | stops |
+| Block on templates | robots, meta, header | 0 | stops |
+| Canonicals | crawl indexable | 100% self | stops |
+| Hreflang returns | sample 500 pairs | 100% | fix |
+| Titles, H1, schema | diff old v new | 98% equal | fix |
+| Rendered content | render 200 per template | key text in all | stops |
+| Core Web Vitals | lab, per template | not worse than old | fix |
+| Sitemap clean | crawl its URLs | 98% indexable 200 | fix |
+| Rollback | timed restore | under 60 min | stops |
+| Analytics, forms | live test | all firing | stops |
+| Owner on call | named, with deputy | yes | stops |
 
 ## Staging that Google has already found
 
@@ -196,22 +211,47 @@ a morning start, so the team works in daylight with the vendor awake.
 
 ## Forecast as ranges by phase
 
-Never one figure and never a date for recovery. Worked sample (an
-invented portal, 9,000 organic enquiries a month): release A, host swap
-only: loss of 5 to 15 per cent for 3 to 6 weeks, so 450 to 1,350
-enquiries a month at the worst, about 315 to 1,890 across the window;
-release B, new scheme: 10 to 25 per cent for 4 to 8 weeks, 900 to 2,250
-a month; release C, language folders: 5 to 15 per cent on the Arabic
-share only (say 40 per cent of traffic, so 2 to 6 per cent of the
-total). State the sum of worst cases, the likely case and the point at
-which you would call it a failure. A single combined release has a wider
-range and a longer tail, and nobody can say which change caused it.
+Never one figure and never a date for recovery. Method, for any figures:
+1. Baseline B: the last 4 weeks of organic enquiries, scaled by last
+   year's change between the same weeks and the launch weeks if the
+   client is seasonal. Name the source and date.
+2. For each release set a loss range lo to hi (per cent of B) and a
+   duration wl to wh (weeks), from the table below, widened if the
+   site is large or the change touches templates. [judgment]
+3. Monthly cost at the worst = B x hi; at the best = B x lo.
+4. Cost across the window = B x lo x wl / 4.33 (best) to B x hi x wh /
+   4.33 (worst); the likely case uses the middle of both ranges.
+5. A release that touches one share s of traffic (a language, a
+   folder) loses lo x s to hi x s of the total.
+6. Add the releases. State the sum of worst cases, the likely sum and
+   the failure line: loss still above hi after wh weeks, or indexing
+   falling past it, is a failure.
+
+| Release | Loss | Weeks | Applies to |
+| --- | --- | --- | --- |
+| A, host swap, same paths | 5 to 15 per cent | 3 to 6 | all |
+| B, new URL scheme | 10 to 25 per cent | 4 to 8 | all |
+| C, language folders | 5 to 15 per cent | 3 to 6 | that share |
+| One combined release | 15 to 40 per cent | 8 to 16 | all |
+
+Worked sample (an invented used-car portal, B = 5,600 enquiries a
+month, Arabic share 35 per cent):
+- A: 280 to 840 a month; across the window 194 to 1,164; likely 582.
+- B: 560 to 1,400 a month; 517 to 2,587; likely 1,358.
+- C: 98 to 294 a month (1.75 to 5.25 per cent of the total); 68 to
+  407; likely 204.
+- Staged sum: 779 to 4,158 enquiries lost, likely about 2,144, over
+  about 20 weeks plus the 4-week holds between releases.
+- One combined release: 840 to 2,240 a month; across the window 1,552
+  to 8,277, likely about 4,268, with a longer tail and no way to say
+  which change caused it.
 
 ## The board paragraph
 
 Say four things in plain words: what is changing and why; the temporary
-cost in enquiries as a range (for example "between 450 and 2,250 fewer a
-month for up to 8 weeks"); the date as a gate, not a promise, with the
-numbers that open it; and who decides ("the CEO decides the date; the
-SEO owner can stop the launch on any trigger"). End with the cost of
-staging against the cost of one failed launch.
+cost in enquiries as a range (for example "between 560 and 1,400 fewer
+a month for up to 8 weeks" for the URL-scheme release); the date as a
+gate, not a promise, with the numbers that open it; and who decides
+("the CEO decides the date; the SEO owner can stop the launch on any
+trigger"). End with the cost of staging against the cost of one failed
+launch.

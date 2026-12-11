@@ -1,6 +1,6 @@
 # Reverse costing and VAT back-out
 
-Use when the client gives a budget, not a package: "AED 7,000 all
+Use when the client gives a budget, not a package: "AED 4,800 all
 in, VAT included, and no extras". The price is still cost x 5; the
 budget fixes how much cost the package may carry. You find the
 package that fits; you never bend the multiplier.
@@ -25,13 +25,19 @@ rounded half up to the fil (`packages/signup/src/money.ts`).
    ceiling real: the unrounded net / 5 / 3.6725 is always a little
    higher and fits nothing.
 
-Worked: AED 7,000 including VAT.
-- Net 7,000 / 1.05 = 6,666.67; VAT 333.33; sum 7,000.00.
-- Ceiling price 6,660. Ceiling cost AED 1,332.00 = USD 362.69.
-  (The unrounded figure, 6,666.67 / 5 / 3.6725, is USD 363.07.)
+Worked: AED 4,800 including VAT.
+- Net 4,800 / 1.05 = 4,571.43; VAT 228.57; sum 4,800.00.
+- Ceiling price 4,570. Ceiling cost AED 914.00 = USD 248.87.
+  (The unrounded figure, 4,571.43 / 5 / 3.6725, is USD 248.95.)
+Method: net, round the price down to AED 10, divide by 5, then by
+the rate.
 
 Worked: AED 5,500 including VAT. Net 5,238.09; ceiling price 5,230;
 ceiling cost AED 1,046.00 = USD 284.82.
+
+Worked: AED 6,000 before VAT ("غير شاملة"). The figure is the net:
+no division by 1.05. Ceiling price 6,000; ceiling cost AED 1,200.00
+= USD 326.75. Dividing by 1.05 anyway would give up AED 290.
 
 ## Fit the package to the ceiling
 1. Cost the brief as written first: the full sheet, price, then VAT
@@ -53,8 +59,8 @@ ceiling cost AED 1,046.00 = USD 284.82.
    90%, a cheaper model tier, fewer Claude steps, a skipped read
    or check, or leaving a line off the sheet.
 
-Worked fit: see [the honey house example](
-../examples/fit-to-budget-honey.md).
+Worked fit: see [the bakehouse example](
+../examples/fit-to-budget-bakehouse.md).
 
 ## Apart lines and a budget "all in"
 - A licence, permit, fee or ad spend the client names is listed

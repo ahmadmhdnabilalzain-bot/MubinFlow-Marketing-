@@ -19,8 +19,11 @@ planned silence.
 4. Check each beat that depends on sound alone (a joke, a sting): it
    needs a visual carrier or is cut.
 5. Decide silence: one hold of 1 to 2 s of near silence after a serious
-   point, or a dropout of 6 to 12 frames before a line. Done when each
-   has a frame and a reason; silence is room tone, not digital zero.
+   point, or a dropout of 6 to 12 frames before a line (a cinema
+   trailer's is 12 to 24: see the
+   [trailer file](../frameworks/trailer-and-theatrical-sound.md)).
+   Done when each has a frame and a reason; silence is room tone,
+   not digital zero.
 6. When the film opens with sound on autoplay on the web, check the
    page's audio control: sound that plays over 3 s needs a pause or
    control. [S14]

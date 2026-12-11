@@ -41,6 +41,28 @@ units. Every spec below is that arithmetic.
 | Weave | 22 mm | 0.22 mm | 0.35 mm yarn | 1.59 |
 | Thermal | 9 mm | 0.09 mm | 0.125 mm dot at 203 dpi | 1.39 |
 
+### The inverse: the smallest width a master can take
+
+Method: the master's finest stroke is f units, so its share of the
+width is f / 100. A maker needs m mm, with the 1.15 margin below.
+So **W = 1.15 x m / (f / 100)** mm, rounded up, and the larger W of
+the stroke test and the gap test governs. Worked for a master whose
+finest stroke is 1.5 units and finest gap 2.0 units:
+
+| Maker | Needs (m) | W from stroke | W from gap | Smallest W |
+|---|---|---|---|---|
+| Foil | 0.3 line, 0.4 gap | 23 mm | 23 mm | 23 mm |
+| Emboss | 0.5 line, 0.5 gap | 39 mm | 29 mm | 39 mm |
+| Weave | 0.7 (two yarns) | 54 mm | n/a | 54 mm |
+| Embroidery | 1.0 satin | 77 mm | n/a | 77 mm |
+| Thermal | 3 dots, 0.375 | 25 mm | 19 mm | 25 mm |
+
+Thermal takes no 1.15 margin because the mark is redrawn on the dot
+grid; below its W the 1-bit redraw replaces the master. Below any
+other W the master is thickened (a second optical size) or the use is
+refused; say which. The inputs are norms: confirm every m with the
+maker, and rerun the sum with their figure.
+
 Margin first: draw the finest stroke at least 1.15 times the maker's
 line and the finest gap at least 1.15 times the maker's gap, for
 spread and registration. Foil: line at least 1.2 units (0.34 mm),

@@ -14,7 +14,7 @@ requests, no voice request. One stage day of 8 hours is booked.
 - Act I 0072-0719: room tone, sub drone at about 50 Hz, one three-note
   motif. Line L1 at 216 in English, clear, music 14 dB under it.
 - Dropout 0720-0743: the black. Music and effects end at 0720; 22
-  frames of silence; the title hit's pre-roll starts at 0742, peak
+  frames of room tone alone; the title hit's pre-roll starts at 0742, peak
   at 0744 (picture-led, half a beat off the grid).
 - Act II 0744-1439: pulse enters at 0752 (47 x 16). Hits on 16
   multiples. L2 (Arabic, subtitled) at 960, read by the `arabic-editor`.

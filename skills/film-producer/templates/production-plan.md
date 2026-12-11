@@ -31,6 +31,8 @@ heading for heading.
 - Brief line: the line of the brief this piece answers.
 - Leading piece: yes or no. Yes when the creative brief names it the
   campaign's leading piece (pass mark 90); otherwise no (85).
+- Ratios: a picture only: the ratios it is designed for (4:5, 9:16,
+  1:1, 1.91:1), each with a layout of its own; never cropped to another.
 - Declares: `piece-is-generated` when any route below is generated (it
   starts the generation plan); `piece-needs-compositing` when a real
   product or plate is laid into a generated scene (it starts the
@@ -38,13 +40,19 @@ heading for heading.
 
 ## Destinations
 Markdown table, one row per file wanted: Destination id | Placement |
-Language. Placement is the platform and the slot; language is `en` or
-`ar`.
+Language. Placement is the platform and the slot, then the seconds and
+the shape ("Instagram Reels, vertical, 15 s, 9:16", 160 characters at
+most); language is `en` or `ar`, one per row. A senior marks the master
+row (the longest) and counts files, edits and new shots in the Piece
+brief line. See [durations and
+versions](../frameworks/durations-and-versions.md).
 
 ## Routes
 One list item per part of the piece: Part, then its route, then the
 reason. Route is one of drawn in code, filmed by a person, generated,
-supplied by the client. Reason: one sentence.
+supplied by the client. Reason: one sentence that names the shot class,
+the number of shots and the attempt budget when the route is generated
+("5 hero shots, 2 calls each, because the product's face must hold").
 
 ## Edit and motion
 Markdown table: Kind | Where | Rows. Kind is edit list or motion

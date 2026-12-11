@@ -159,7 +159,7 @@ security form: read client assurance.
 - [Daleel SOP](examples/sop-daleel.md): read for a finished SOP.
 - [Manar service levels](examples/service-levels-manar.md): read for a
   tiered sheet with its remedy priced.
-- [Wrong post](examples/incident-wrong-post-sahaab.md): read for the first
+- [Wrong broadcast](examples/incident-wrong-post-sahaab.md): read for the first
   30 minutes.
 - [Sahaab resources](examples/resource-confirmation-sahaab.md): read for one.
 - [Tharwa bottleneck](examples/bottleneck-tharwa.md): read for the method.

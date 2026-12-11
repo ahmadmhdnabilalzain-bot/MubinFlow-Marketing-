@@ -84,9 +84,13 @@ move has a number, a trigger and an owner; the client releases spend.
     signal is clean, by daily caps and not target edits on automated
     campaigns.
   - Stop-loss: a rolling 3-hour delivered return under 2.9 cuts pace to
-    70 per cent; under 2.5 for 3 hours cuts to the morning pace; a
-    campaign is never stopped by the lead (the channel owner stops its
-    own, ordered in 1 hour).
+    70 per cent; under 2.61 (90 per cent of 2.9) for 3 hours cuts to
+    half of plan and the owner stops the worst two; a campaign is never
+    stopped by the lead (the channel owner stops its own, ordered in 1
+    hour). A second tier at the 3,000 morning pace is too close to 70
+    per cent (2,800) to be a step.
+  - Days 2 to 5: daily cap about 75 per cent of AED 96,000 (72,000, 3,000
+    an hour) until two clean hours, then plan; any raise is the client's.
   - Instructions: web team restores a single purchase event with a
     transaction identifier; analyst confirms on test orders and marks
     the 11:00 to fix window as corrupted; campaign owners hold targets

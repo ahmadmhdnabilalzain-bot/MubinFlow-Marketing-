@@ -43,7 +43,14 @@ that name the client in the 24 hours before the surge.
    with its hold hour, who confirms, and "I cannot hold or phone".
    Recipients: the Account Manager, the Social Media Manager and the
    client's person who can stop a post.
-4. **List every item by hour**: scheduled posts, stories, creator posts
+4. **List every item by hour, with its hold hour.** The hold hour is
+   the latest hour by which a named person on the client's side must
+   have stopped the item so it does not go public. A scheduled post,
+   story or message: its release hour minus 60 minutes. A running
+   advert or an auto-reply: the confirm hour (alert plus 60 minutes).
+   An item whose hold hour falls before the confirm hour is "hold
+   now". Method: write release hour, subtract, compare, mark.
+   Items: scheduled posts, stories, creator posts
    (with permit status), paid adverts (with daily spend), auto-replies,
    scheduled messages and the next day's items. Mark any item under
    three hours away, and any creator post with no permit number on

@@ -80,8 +80,8 @@ backwards from the date the change must serve everyone.
 
 1. List the regimes in the last 8 weeks and the next 10: sale weeks,
    White Friday, salary week, Ramadan lead-in, Ramadan, Eid
-   ([UAE calendar](../uae.md)). Weekly starts that swing from 61,000
-   to 94,000 mean a window that spans two regimes mixes them.
+   ([UAE calendar](../uae.md)). Weekly starts that swing from 37,000
+   to 52,000 mean a window that spans two regimes mixes them.
 2. Fix the test window inside one regime: whole weeks (14 days is the
    floor), starting after the last sale ends and after the change is
    delivered, ending before the next regime starts. Say in the plan
@@ -101,8 +101,8 @@ backwards from the date the change must serve everyone.
    in the window breaks the attribution of any result there.
 7. Holdback: keep 5% of traffic on the old version for the first 14
    days of the peak. It is randomised, so it is a valid comparison in
-   the new regime, but small: 5% of 80,000 starts a week for two
-   weeks (8,000 starts) sees about a 3.5% relative change on a 46%
+   the new regime, but small: 5% of 55,000 starts a week for two
+   weeks (5,500 starts) sees about a 3.3% relative change on a 58%
    baseline. If a holdback is refused, a before-and-after check at
    two weeks is labelled directional only: peak demand moves the rate
    by itself.
@@ -117,13 +117,80 @@ backwards from the date the change must serve everyone.
     switches, marketing-analyst the events and the ratio check,
     ppc-specialist the pages ads point to.
 
-Worked case (checkout, sale ends Sun 10 January, build delivered
-Mon 11): window Mon 11 to Sun 24 January at 50/50 of all starts (about
-134,000 starts, 67,000 an arm); read on Mon 25; ramp 10% on Tue 26,
-50% on Thu 28, 100% on Sat 30; freeze from Tue 26 to a week after
-Eid; 5% holdback to Mon 15 February. The stocking-up weeks before
-Ramadan (from about 8 February) are outside the window and are named
-as the reason to keep the holdback.
+### Worked: a peak-season retail plan (Rafa Pantry, fictional)
+
+Rafa Pantry is an online grocer in the UAE. Last 8 weeks of checkout
+starts, oldest first: 44k, 43k, 52k, 49k, 40k, 37k, 38k, 39k (weeks
+3 and 4 held National Day and a sale). Start to paid order 58 per cent
+(mobile 55, desktop 70; mobile is 80 per cent of starts: 0.8 x 55 +
+0.2 x 70 = 58). Payment: card 40, Apple Pay 24, cash on delivery 30,
+wallet 6 per cent; 6 per cent of COD orders are refused at the door.
+Average basket AED 190; contribution AED 24 per delivered order; a
+refused order costs AED 31 (packing, delivery, spoiled chilled
+goods). The year-end offer ends Sun 3 January 2027; the developer
+delivers a redesign (slot picker before payment, substitution
+choices, wallet first, summary above the form) on Mon 4 January. The
+client wants it for everyone for the Ramadan sale from Mon 8
+February, with "four arms, one per change" and a vendor's "wallet
+first lifts 30 per cent" in the forecast.
+
+Method: each step below is a decision with a number or a date.
+
+1. **Regimes.** From the series: ordinary weeks about 39,000 starts;
+   weeks 3 and 4 are not ordinary. Next: the stocking-up weeks from
+   about Mon 25 January, Ramadan from about Mon 8 February (estimate),
+   Eid al-Fitr about 9 to 10 March (estimate). A window from 4 to 17
+   January sits in the ordinary post-offer regime only.
+2. **Arms.** Two: the redesign as delivered against the old checkout.
+   The four changes ship as one build, so single-change arms are a
+   later test after the peak. Four arms would need 4 x 12,550 =
+   50,200 starts at +3 per cent before any correction, which the
+   traffic allows, but the build does not exist.
+3. **Sample.** n = (1.96 + 0.8416)^2 x [p1(1-p1) + p2(1-p2)] /
+   (p1 - p2)^2 at p1 = 0.58, +3 per cent (p2 = 0.5974): about 12,550
+   per arm. The 14-day floor gives 2 x 39,000 = 78,000 starts, 39,000
+   an arm, which detects about +1.7 per cent. The floor sets the
+   length, not the sample.
+4. **Dated window.** Mon 4 to Sun 17 January at 50/50 of all starts.
+   Day one: A/A replay of the last 8 weeks with the same assignment
+   function (false wins near 5 per cent), both arms log the same
+   events, first sample-ratio read. One read, Mon 18 January; week 1
+   against week 2 for novelty.
+5. **One decision metric.** Contribution per checkout start: paid rate
+   x delivered share x AED 24, less refused orders x AED 31. Control:
+   0.58 x (1 - 0.30 x 0.06) x 24 - 0.58 x 0.30 x 0.06 x 31 = 13.67 -
+   0.32 = AED 13.35. Mobile, Arabic and Apple Pay are leads only.
+6. **Guardrails with thresholds.** COD refusal rate: control 6.0 per
+   cent of about 6,786 COD orders an arm (39,000 x 0.58 x 0.30); stop
+   if the arm is more than 1.5 points above control (the test sees
+   1.1 points). Payment failure: stop at +0.5 points on 3.1. Average
+   basket: stop at -3 per cent (below AED 184.3). Mobile p75 LCP no
+   worse than 2.5 s. Support contacts per 1,000 orders: stop at +20
+   per cent. Arabic and RTL parity checked on the first-day replay.
+7. **Stopping.** Sample-ratio check by chi-square daily, never read
+   the result at p below 0.001; no early stop except a guardrail
+   harm; nothing else before day 14.
+8. **Ramp.** If positive: 10 per cent Tue 19 January, 50 per cent Thu
+   21, 100 per cent Sat 23, the old checkout switchable by the
+   web-developer in minutes; guardrails read between steps.
+9. **Freeze.** No other change to checkout, price display or payment
+   methods from Tue 19 January to Wed 17 March (a week after Eid).
+10. **Ramadan stocking risk.** The window ends before the stocking-up
+    weeks, when baskets, COD share and substitution demand differ;
+    a rate read in January does not carry into them. Say so in the
+    plan the client signs. Keep a 5 per cent holdback to Sun 21
+    February (the first two stocking-up weeks and the first two
+    Ramadan weeks): at about 55,000 starts a week it is about 5,500
+    starts over two weeks against 104,500, which sees about 3.3 per
+    cent relative on 58 per cent. If refused, a before-and-after read
+    is labelled directional only.
+11. **Forecast.** No vendor's 30 per cent, no shop's case study. Plan
+    on the low end of the client's own interval, shown as a range.
+12. **Release.** The client's authorised user releases pages, split,
+    guardrails and dates; `experiment-stats` and the Arabic check
+    pass first. Hand-offs: web-developer builds and switches,
+    marketing-analyst events and ratio check, ppc-specialist the
+    pages ads point to.
 
 ## Failure modes
 

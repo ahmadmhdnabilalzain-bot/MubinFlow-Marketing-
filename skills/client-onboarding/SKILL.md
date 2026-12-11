@@ -165,11 +165,11 @@ Examples:
 - [Visibility baseline: Sahaab](examples/visibility-baseline-worked.md):
   read for search and AI-search baseline, and who pulls what.
 
-- [Launch path: Najm Residences](examples/regulated-launch-worked.md):
+- [Launch path: Sidra Gardens](examples/regulated-launch-worked.md):
   read for a permit-gated launch worked backward.
-- [Blocked account: Souq Bakery](examples/blocked-account-worked.md):
+- [Blocked account: Barari Fitness](examples/blocked-account-worked.md):
   read for the first 24 hours of a recovery.
-- [Takeover: Oasis Linen](examples/takeover-worked.md): read for a
+- [Takeover: Rumman Pet Supplies](examples/takeover-worked.md): read for a
   return claim reduced to arithmetic.
 
 Checklists:

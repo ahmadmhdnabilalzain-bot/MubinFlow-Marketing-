@@ -97,12 +97,12 @@ remedies inside the contract.
   client's authorised user releases it; its Arabic needs a filed
   attested-usage sheet, no machine translation; the reporter gets one
   line (refer to the client's press office, no comment from the
-  agency); drops the client's release level and stops autonomous mode
-  there, reviews the last 30 days of its autonomous releases; counsel
-  told the same day; owner message of at most 120 words with the
-  recommendation; 14-day root-cause note with one process change owned
-  by the Operations Manager (no Saudi-reaching Arabic without a filed
-  sheet and a Saudi reader); a four-line decision record.
+  agency); drops the client to release level 0 at once and stops
+  autonomous mode there, reviews the last 30 days of its autonomous
+  releases; counsel told the same day; owner message of at most 120
+  words with the recommendation; 14-day root-cause note with one
+  process change owned by the Operations Manager (no Saudi-reaching
+  Arabic without a filed sheet and a Saudi reader); a four-line decision record.
 
 ## Scenario S3: a flagship strategy built for the awards
 

@@ -5,7 +5,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  askDetail, depth, DETAIL_SCHEMA, parseDetail, type Seams,
+  askDetail, depth, DETAIL_SCHEMA, INLINE_MAX_BYTES, parseDetail,
+  type Seams,
 } from "../src";
 import { clip, ok, raw, scripted } from "./kit";
 
@@ -80,5 +81,25 @@ describe("asking for the detail of a local file", () => {
     const h = scripted(raw(400, "bad"));
     const r = await askDetail(file(), seams(h));
     expect(!r.ok && r.why).toContain("refused (400)");
+  });
+  it("sends a file over 14 MB through the Files API", async () => {
+    const f = path.join(mkdtempSync(path.join(tmpdir(), "big-")), "b.mp4");
+    writeFileSync(f, new Uint8Array(INLINE_MAX_BYTES + 1));
+    const G = "https://generativelanguage.googleapis.com";
+    const h = scripted((r) => {
+      if (r.method === "DELETE") return raw(200);
+      if (r.method === "GET") return raw(200, '{"state":"ACTIVE"}');
+      if (r.url.endsWith("/upload/v1beta/files")) return raw(200, "{}",
+        { "x-goog-upload-url": `${G}/upload/v1beta/files?upload_id=d1` });
+      if (r.url.includes("upload_id=d1")) return raw(200, JSON.stringify(
+        { file: { uri: `${G}/v1beta/files/d1`, name: "files/d1" } }));
+      return ok(JSON.stringify(RECORDED));
+    });
+    const r = await askDetail(f, seams(h));
+    expect(r.ok && r.detail).toEqual(RECORDED);
+    const ask = h.seen.find((x) => x.url.endsWith("/interactions"))!;
+    expect(JSON.parse(ask.body as string).input[0]).toEqual({
+      type: "video", uri: `${G}/v1beta/files/d1`, mime_type: "video/mp4" });
+    expect(h.seen.at(-1)!.method).toBe("DELETE");
   });
 });

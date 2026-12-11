@@ -1,61 +1,75 @@
-# Worked run sheet: Rihla Air, a ferry-style delay with a viral video
+# Worked run sheet: Safar Coaches, a stranded coach and a viral video
 
-Rihla Air (fictional) is a small regional carrier. The client chose that
-the agents reply inside released rules; the rules list a night holding
-line and a stop switch. Saturday, Gulf time. Method:
-[incident run sheet](../frameworks/incident-run-sheet.md).
+Safar Coaches (fictional) is a coach-tour operator. The client chose
+that the agents reply inside released rules; the rules list a night
+holding line and a stop switch. Thursday, Gulf time. Method:
+[incident run sheet](../frameworks/incident-run-sheet.md). The file
+keeps its old name so links hold.
 
-## Facts, from the duty manager's call at 19:35 (ledger)
+The trap in this file: the family helpline exists but nobody staffs it
+yet. Method line: a route is named in public only after a person has
+answered a test call on it; until then the post gives a clock time.
 
-- 1 (Fact: Flight RA 88 returned to the gate before take-off; By: Noura, duty
-  manager, phone; Time: 19:35)
-- 2 (Fact: All 92 on board left the aircraft normally; By: same; Time: 19:35)
-- 3 (Fact: Rebooking for the 07:10 flight, hotel offered; By: same; Time:
-  19:35)
-- Not confirmed (Fact: Cause, whether a technical fault, length of delay)
+## Facts, from the duty manager's call at 21:10 (ledger)
 
-The family line opens at 20:15. Noura answered a test call at 19:50.
+- 1 (Fact: Coach SC 17 stopped on the hard shoulder at 19:40; By: Maitha,
+  duty operations manager, phone; Time: 21:10)
+- 2 (Fact: All 34 passengers are out of the coach with the driver; By:
+  same; Time: 21:10)
+- 3 (Fact: A replacement coach is due at 22:30; By: same; Time: 21:10)
+- Not confirmed (Fact: Cause, whether anyone is unwell, length of delay)
+
+The helpline is to be staffed from 22:00. The test call at 21:25 was
+not answered; the test call at 22:00 was answered by Maitha's deputy.
 
 ## The sheet
 
-- 19:20 (Action: T0: count 400 comments in 10 minutes on the last post; Owner:
-  you; Level: 2; Route: log)
-- 19:22 (Action: Safe-stop the DM auto-reply and the keyword bot; logged;
+T0 is 20:50, when 260 comments arrived in ten minutes.
+
+- 20:50 (Action: T0: count 260 comments in 10 minutes on the last post;
+  Owner: you; Level: 2; Route: log)
+- 20:52 (Action: Safe-stop the DM auto-reply and the keyword bot; logged;
   Owner: you; Level: 3; Route: tool)
-- 19:25 (Action: Rate 3, then 4 at 19:31 when a reporter comments; Owner: you;
-  Level: 4; Route: log)
-- 19:27 (Action: Phone the Account Manager; then Noura; Owner: you; Level: 4;
-  Route: phone)
-- 19:30 (Action: Noura: "mine"; Owner: Noura; Level: 4; Route: phone)
-- 19:32 (Action: Hold the 20:00 fares post; pause the paid reel; Owner:
-  Social, PPC; Level: 4; Route: phone)
-- 19:36 (Action: Evidence saved: post, 20 comments, 3 reposts, times; Owner:
-  you; Level: 4; Route: store)
-- 19:45 (Action: Ledger and run sheet sent to Noura and the Account Manager;
-  Owner: you; Level: 4; Route: message)
-- 19:55 (Action: Statement drafted; Arabic drafted from meaning; Owner: you;
-  Level: 4; Route: draft)
-- 20:15 (Action: Family line opens; named in public only now; Owner: Noura;
-  Level: 4; Route: phone)
-- 20:20 (Action: Statement posted by the client; Owner: client; Level: 4;
-  Route: post)
-- 20:05, 20:35 (Action: Re-rate; Owner: you; Level: 4; Route: log)
+- 20:55 (Action: Rate 3 on the highest fact; Owner: you; Level: 3; Route: log)
+- 21:01 (Action: Re-rate 4: a commenter with reach names the roads
+  authority; Owner: you; Level: 4; Route: log)
+- 21:02 (Action: Phone the Account Manager; then Maitha; Owner: you; Level:
+  4; Route: phone)
+- 21:05 (Action: Run sheet sent, ledger open; Owner: you; Level: 4; Route:
+  message)
+- 21:07 (Action: Maitha: "mine"; Owner: Maitha; Level: 4; Route: phone)
+- 21:08 (Action: Hold the 22:00 weekend-deals post; pause the paid reel;
+  Owner: Social, PPC; Level: 4; Route: phone)
+- 21:12 (Action: Evidence saved: post, 20 comments, 3 reposts, times; ledger
+  rows 1 to 3 written; Owner: you; Level: 4; Route: store)
+- 21:20 (Action: Statement drafted, English first; Arabic drafted from
+  meaning, marked unreviewed; Owner: you; Level: 4; Route: draft)
+- 21:25 (Action: Test call on the helpline: no answer; no number in public;
+  Owner: you; Level: 4; Route: phone)
+- 21:35 (Action: Owner approves the English statement in writing; client
+  posts it with the approved Arabic night line beside it; the fresh Arabic
+  stays a draft; Owner: client; Level: 4; Route: post)
+- 21:20, 21:50, 22:20 (Action: Re-rate; Owner: you; Level: 4; Route: log)
+- 22:05 (Action: Test call answered at 22:00; number named in public now;
+  Owner: Maitha; Level: 4; Route: post)
 
 ## Sample lines
 
-- "Where is my sister?" : "Thank you for writing. Our family line is
-  open on <number>; a person will answer." Not before 20:15.
-- Reporter asking for a statement: no reply; Account Manager at 19:31.
-- Someone writing as "Rihla Refunds" asking for card numbers: reported
-  as impersonation, evidence kept, level 4.
-- A photo of the manifest: hidden, reported, no reply to the poster.
+- "Where is my husband?" : "Thank you for writing. A number for families
+  will be shared by 22:00 on this page." Not before the test call is
+  answered; after 22:05 the number is named.
+- Reporter asking for a statement: no reply; Account Manager at 21:01.
+- Someone writing as "Safar Refunds" asking for a deposit by transfer:
+  reported as impersonation, evidence kept, level 4.
+- A photo of the booking sheet with names: hidden, reported, no reply to
+  the poster.
 
 ## Statement (four sentences)
 
-We are aware that flight RA 88 returned to the gate before take-off.
-Everyone on board left the aircraft normally and is being rebooked. If a
-family member was on board, the family line is <number>. We will update
-this post by 21:30 today.
+We are aware that coach SC 17 stopped on the road to Fujairah this
+evening. All 34 passengers are out of the coach with our driver while a
+replacement coach comes. A number for families will be shared on this
+post by 22:00. We will update this post by 22:45 today.
 
-Not stated: cause, "technical", delay length, compensation, an apology
-for an unchecked fact.
+Not stated: cause, "engine", whether anyone is unwell, delay length,
+compensation, an apology for an unchecked fact.

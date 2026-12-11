@@ -187,8 +187,8 @@ to the client. You report to the Operations Manager, who signs off the
   update on a logo service.
 - [Rimal ideas session](examples/meeting-notes-rimal.md): the notes of an
   ideas session of three, two rounds.
-- [Zaytoon incident](examples/zaytoon-incident.md): a wrong price live.
-- [Al Ruwad recovery](examples/al-ruwad-recovery.md): a red week nine.
+- [Maisan incident](examples/maisan-incident.md): a wrong threshold live.
+- [Bahar recovery](examples/bahar-recovery.md): a red week nine.
 - [Sahaab permit chain](examples/sahaab-permit-chain.md): a regulated
   launch and a change request.
 

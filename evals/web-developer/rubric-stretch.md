@@ -17,7 +17,7 @@ Android over 4G.
   asks for copy; budgets vague; Arabic as an afterthought.
 - 3: states the idea in one sentence and the page says it with motion
   off; 6 to 9 numbered beats with scroll ranges (for example 0 to
-  12% hero, 12 to 30% reveal); model cut to under 150k polygons and
+  12% hero, 12 to 30% reveal); model cut to 100,000 triangles or fewer and
   about 1.5 MB (Draco or meshopt, KTX2 textures at 1024 or 2048);
   tiers: phone, mid, desktop, in-app browser gets the poster and a
   short video, never WebGL; LCP under 2.5 s, INP under 200 ms,

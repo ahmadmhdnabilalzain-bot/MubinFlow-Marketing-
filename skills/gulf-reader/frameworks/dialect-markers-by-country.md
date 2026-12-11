@@ -60,6 +60,15 @@ attested-usage check before you say it to the author as fact.
   (`حـ`) and not Levantine (`رح`). [S8][unverified]
 - `مو` (not, before a noun): Gulf, with `مب` reading Emirati.
   [S2]
+- `وياك` / `وياكم` / `وياج` (with you, the `ويّا` forms): a Gulf
+  coastal shade that a Gulf ear places in the UAE, Kuwait, Bahrain
+  and Qatar and also hears in Iraqi speech; a Najdi ear hears it as
+  foreign, and `معك` / `معاك` / `معكم` is the Saudi and white form.
+  Oman: unsure; test the form with the attested-usage check. The
+  feminine `وياج` adds a gender marker to the line. `معك` is
+  Gulf-wide, Levantine and Egyptian and names no country, so it is
+  the form for a six-market buy; `وياك` is a finding there unless
+  the sheet lists it. [unverified]
 
 ## Four markets in turn: Kuwait, Qatar, Bahrain, Oman
 
@@ -130,8 +139,11 @@ use as a spotting aid, not a rule. [unverified]
 - Qatari: `شو تبي` / `وش تبي`.
 - Bahraini: `شنو تبي` / `أبي`.
 - Omani: `شو تبي` / `أبي`.
+- "With you": Saudi `معك`; Kuwaiti, Emirati, Bahraini and Qatari
+  `وياك` or `معاك`; Omani unsure.
 A white-dialect line that works for all six: `ماذا تريد؟` /
-`أريد`, or `تفضّل`. Choose it when the buy is six countries.
+`أريد`, or `تفضّل`; "with you" is `معك`. Choose it when the buy is
+six countries.
 
 ## Counting markers: when is the voice steady
 

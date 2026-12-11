@@ -52,7 +52,15 @@ the page's headline.
   Director before using a track in client work. [unverified]
 - Media rights on every plan but the top enterprise one exclude film,
   TV, radio and studio games; "online and offline commercial use" is
-  permitted otherwise. [S10] A film for broadcast needs the top row.
+  permitted otherwise. [S10] Film use (a cinema trailer, a film for
+  broadcast) is allowed only on the top enterprise row. Write that
+  row's name from the terms page on the day; the pack does not hold
+  it. [unverified]
+- Rights answer for generated music: it is a licence under the plan's
+  terms, not ownership, and no clearance of any claim. On any plan
+  below the top row it may be used online and in store, and not in a
+  film for cinema, TV or radio. Say that, and offer a licensed
+  library track or a commission for the film. [S10][judgment]
 - Free plan: attribution required, no downloads. Starter: no
   streaming distribution. [S10]
 - No music libraries may be built from output. [S10] Keep a track with

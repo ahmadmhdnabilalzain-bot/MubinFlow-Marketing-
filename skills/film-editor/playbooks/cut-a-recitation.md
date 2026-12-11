@@ -31,9 +31,13 @@ long, with a change by a word, a sound or a move every 2 to 4 seconds.
    table adds to the film.
 3. Never change the voice. A speed of 110 per cent makes a 90 s film 90 /
    1.10 = 81.8 s, not 75. A shorter version comes from tightening the
-   gaps and the lead-in, never the voice; if gaps and lead-in cannot give
-   the length (frames needed - speech - minimum gaps below zero), say so.
-   Keep the full version beside it.
+   gaps and the lead-in, never the voice. Minimums, in frames: lead-in
+   24, each gap between lines 24, tail the credit cards plus 24 clear
+   (two cards of 48 make 120). Frames needed - speech - (24 + 24 x
+   (lines - 1) + tail minimum) is the slack; if it is below zero, say
+   so and give the shortest length that holds the minimums. Keep the
+   full version beside it. Method: sum the minimums, subtract from the
+   target, and spread any remainder over the gaps and tail.
 4. Plan the pictures to the lines. For each line list the shots that carry
    it, each held as long as its window and the line allow. A line longer
    than a key shot's window is covered by the key shot inside its window,
@@ -48,11 +52,15 @@ long, with a change by a word, a sound or a move every 2 to 4 seconds.
 7. A still, such as an archive photograph, is held with a push of 3 to 8
    per cent; the source size allows it (3000 against 1920 allows 156 per
    cent). Its colour is settled with the `colourist`, not by you.
-8. Words on screen: Arabic poem lines held 0.3 s plus 0.3 s a word; an
-   English subtitle 0.3 plus 0.25 a word; in 0 to 3 frames before the first
-   word and out 6 to 12 after the last, all inside the voice, within the
-   5/6 s floor and 7 s ceiling [S4]. The `arabic-editor` reads the poem
-   on screen. Credit cards for poet and reciter, in frames.
+8. Words on screen: Arabic poem lines hold 0.3 s plus 0.3 s a word; an
+   English subtitle 0.3 plus 0.25 a word. That formula is the floor,
+   never the length: the text is on from 0 to 3 frames before the first
+   word to 6 to 12 after the last, so it holds the voice span plus those
+   frames, all inside the voice gap, within the 5/6 s floor and 7 s
+   ceiling [S4]. The formula decides only a line whose voice span is
+   shorter than it (a fast line), which then holds the formula minimum.
+   The `arabic-editor` reads the poem on screen. Credit cards for poet
+   and reciter, in frames.
 9. Sound request to the `sound-designer`: sea or room bed, no music if the
    brief says none, silence kept in the gaps and room tone under the
    lead-in. The editor does not add music to fill silence.

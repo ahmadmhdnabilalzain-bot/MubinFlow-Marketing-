@@ -11,4 +11,6 @@ The month's plan for a social package (LEDGER 4ez, steps 7 and 8).
   the t=0 hook beat, carry more than 2.5 voice words a second, or give
   a carousel a beat count other than its slides.
 
-No paid call and no live key: the writer is the only outside part.
+The live writer (`liveWriter`, key `MARKETING_CLAUDE_API_KEY` only) is off
+without the key; a reply that breaks the beat checks is asked again at
+most twice, then the piece stops with the faults.

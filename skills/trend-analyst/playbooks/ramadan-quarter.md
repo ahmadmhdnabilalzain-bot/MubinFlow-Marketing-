@@ -19,8 +19,8 @@ the timetable for each emirate where the client has a site.
 1. Fix the baseline by D. Put this year and last year side by side for
    the same D-weeks and write the ratio with both means. Done when no
    figure compares Gregorian weeks.
-2. Read the verdict. A ratio near 1.0 against last year's same D, and
-   the 28-day ratios alike on both curves, is season: "no new rising",
+2. Read the verdict. Ratios alike (spread 0.15 or less, all within
+   0.85 to 1.25: see Ramadan by days) is season: "no new rising",
    to the calendar. A ratio of 2.0 or more against last year's same D
    is a real rise over the season. Done when the answer names which.
 3. Write `moments` to the end of Eid as windows: Ramadan day 1,
@@ -41,8 +41,12 @@ the timetable for each emirate where the client has a site.
    no re-read.
 7. Set dayparts from each emirate's timetable, or "not read".
 8. Set one standing lane for one stable format, with limits, an owner
-   and an end date the day after Eid; never a sound. Leave about one
-   slot in five open (6 of 30 days) for what the daily scan finds.
+   and an end date the day after the third day of Eid on the late
+   edge of the window ([Ramadan by days](../frameworks/ramadan-time.md)).
+   Never a sound. Leave one slot in five open, 6 of 30 days, chosen
+   before the lane is placed: one in each of weeks 1 to 3 at the
+   post-iftar daypart (M+60), and three in the last ten nights, where
+   attention peaks. Never open the first or the last day.
 9. Check the luxury code where it applies; keep Eid greetings until the
    announcement, with the text ready.
 

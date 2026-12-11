@@ -196,7 +196,7 @@ Examples, finished work for fixture clients:
   a worked case.
 - [Daleel research](examples/audience-survey-daleel-home-care.md): research.
 - [Daleel offline](examples/offline-plan-daleel-home-care.md): boards.
-- [Marjan Dunes](examples/launch-uncertain-date-marjan-dunes.md): a
+- [Sidra Padel](examples/launch-uncertain-date-marjan-dunes.md): a
   gated launch.
 Shared packs this role loads for depth:
 - [ai-search](../ai-search/SKILL.md): AI answers and citations.

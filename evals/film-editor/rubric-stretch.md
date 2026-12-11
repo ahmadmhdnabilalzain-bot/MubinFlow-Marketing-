@@ -28,8 +28,12 @@ Arithmetic is at 24 fps and counts frames inclusive.
   25, 103, 67, 43, 49, 89, 65, 41); a 60 s film needs 1440 less 252
   of cards, 1188 of picture, 388 more than exist, and a speed of 90
   per cent still gives only 889; says 60 s cannot be cut without
-  exposing faults and offers a whole-bar length (22 bars is 1056 frames,
-  44 s, or 23 bars, 1104) built on every window, plus a shot request
+  exposing faults and offers a whole-bar length: a bar is 48 frames,
+  22 bars is 1056 and needs 804 of picture, more than the 800 that
+  exist, and 21 bars (1008, 756, 94.5 per cent) leaves under the 10 per
+  cent reserve, so 20 bars, 960 frames, 40 s, needs 708, 88.5 per cent
+  of the clean frames with 92 spare, built on every window,
+  plus a shot request
   with shot, fault and frames sent to the Director, nothing ordered;
   every in and out lies inside its window, speeds 90 to 125 per cent,
   no reverse, one ramp at most and not on a face; hands held 12 frames
@@ -110,7 +114,8 @@ Arithmetic is at 24 fps and counts frames inclusive.
   240 frames with a change by word, sound or move, no ramps; 110 per
   cent of 90 s is 81.8 s, not 75; a 75 s version needs 1800 frames, so
   388 frames of silence and lead-in remain: it is made by tightening the
-  gaps, never the voice, whole poem kept, as a separate version beside
+  gaps, never the voice (minimums 24 lead-in, 24 a gap, 120 tail =
+  312, so it fits), whole poem kept, as a separate version beside
   the gallery master; line 6 is 181 frames against a 77-frame window:
   the dive is used inside 77 frames, with the pearl in the palm (60) and
   a boat or rope before and after, a J-cut so the next picture arrives
@@ -147,7 +152,8 @@ Arithmetic is at 24 fps and counts frames inclusive.
   text 10, 9, 8 words is 2.8, 2.55, 2.3 s = 68, 62, 56 frames; Arabic
   8, 9, 7 words is 2.7, 3.0, 2.4 s = 65, 72, 58, each inside its
   84-frame phrase; stacked, the longer plus 0.5 s is 80, 84, 70 and
-  leaves no clearing frame, so it is refused and unreadable on a phone;
+  leaves no clearing frame (shown in turn, the sum plus 12 is 145,
+  146, 126, more than 84), so it is refused and unreadable on a phone;
   the price line "From AED 1.2 million" 4 words: 1.3 s + 12 for a
   number = 44 frames English; Arabic "من ١٫٢ مليون د.إ" 4 words
   1.5 s + 12 = 48; digits and currency per the brand sheet (Arabic-Indic

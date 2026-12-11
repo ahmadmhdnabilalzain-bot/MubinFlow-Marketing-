@@ -166,6 +166,31 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ## Next step
 
+**STATE AT 2026-12-11, AFTERNOON. This block overrides everything
+below where they differ.**
+
+- Owner decisions 4ex to 4fe in `LEDGER.md`: a stretch test for
+  every agent (4ex); whatever the work needs, and a film-producer
+  agent (4ey); the 12-step social workflow proved in code (4ez);
+  the last 30 posts of each studied account downloaded and read
+  piece by piece (4fa); a senior exam for every role, held out and
+  never pushed, run as baseline, build the gaps, final run (4fb,
+  4fc, 4fd: written screen, practical tasks and probes); each miss
+  is traced to its cause (knowledge not reached, missing, or
+  reasoning) and the cause is fixed, never the answer (4fe).
+- Rounds 57 to 68 (briefs in `docs/briefs/round-*.md`): the last
+  pack finishes; people taken out of the loop (59, 60); five stretch
+  scenarios per agent (61) and the packs built to that bar (65); the
+  producer-director agent (62); the social workflow as code from the
+  shop's site to a priced plan (63, 64, `packages/ig-study` in 66);
+  plan to published post (67, in flight); and packs that teach a
+  method rather than a worked answer (68, units F1 to F10 merged).
+- Held-out scenarios and the senior exams are kept outside the
+  repository on purpose; a reader of this file will not find them.
+- Next: the senior exam baseline per role, gap units, the final run;
+  then unit C3 (the marketing tool host, engine lifecycle and
+  artifacts) and the 12-step end-to-end test in code.
+
 **STATE AT 2026-12-11, MIDDAY. This block overrides everything
 below where they differ.**
 

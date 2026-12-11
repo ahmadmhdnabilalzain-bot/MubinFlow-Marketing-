@@ -17,11 +17,12 @@ evidence while you do it [S32].
 2. **Triage by blast radius and time.** For each live use of the fault
    (ad set, email, post, page, creator story): reach, how fast it
    grows, and when the next spread happens. Rank: the thing that will
-   spread soonest and widest first. Example: an email to 48,000 at
-   12:00 is 78 minutes away at 10:42; paid spend runs at about
-   AED 1,430 an hour (3,150 over 2.2 hours) with about 17 orders an
-   hour; a creator story lapses on its own; orders are the client's.
-   So: email first, paid second, story third.
+   spread soonest and widest first. Example: a push to 30,000 at
+   12:30 is 72 minutes away at 11:18; paid spend runs at about
+   AED 1,200 an hour (2,760 over 2.3 hours) with about 20 orders an
+   hour; a creator grid post stays up until removed; orders are the
+   client's. So: push first, paid second, post third. A story that
+   lapses on its own would rank last.
 3. **Alert the channel owners, each on their own channel.** One
    message each: item, owner, fault, impact, the action asked, a time.
    The owner pauses or holds; you never do. Ask for pause, not delete;
@@ -48,8 +49,9 @@ Whether to honour orders, whether to correct publicly, whether to
 apologise, any refund, any statement about law: the client's
 authorised user decides. The Account Manager prepares options with
 the trade-off (no statement; a short correction; an apology). State the
-exposure as facts only: 37 orders at AED 891 below price is AED 32,967
-of price gap. Give no legal view. Nothing public comes from the agency.
+exposure as facts only: 29 orders given free delivery at AED 35 each is
+AED 1,015 of delivery cost. Give no legal view. Nothing public comes
+from the agency.
 
 ## Restart gate
 
@@ -77,4 +79,4 @@ gate, owner and date. Feed the change to the
 
 ## Worked example
 
-[Zaytoon Home incident](../examples/zaytoon-incident.md).
+[Maisan incident](../examples/maisan-incident.md).

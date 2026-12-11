@@ -35,6 +35,23 @@ describe("the orchestrator and an unpaid month", () => {
     expect(w.ok && w.walk.stopped.some((s) => /payment/.test(s.why)))
       .toBe(true);
   });
+  it("blocks the task for payment, and resumes it once paid", async () => {
+    const r = await withPiece();
+    const first = await walk(r, false);
+    expect(first.ok && first.walk.stopped.length).toBeGreaterThan(0);
+    const tasks = await r.ports.store.list(CLIENT, "task");
+    const held = tasks.ok ? tasks.records.filter((t) =>
+      t.record.blockedReason === "payment") : [];
+    expect(held.length).toBeGreaterThan(0);
+    expect(held[0]!.record.state).toBe("blocked");
+    // the month is paid: the next walk takes it up by itself
+    const second = await walk(r, true);
+    expect(second.ok && second.walk.ran.some((x) =>
+      x.artifact === "work-request")).toBe(true);
+    const after = await r.ports.store.get(CLIENT, "task",
+      held[0]!.record.id);
+    expect(after.ok && after.record.blockedReason).toBeUndefined();
+  });
   it("runs it when the month is paid", async () => {
     const r = await withPiece();
     const w = await walk(r, true);
@@ -101,8 +118,8 @@ async function keep(r: R, i: number, piece: number, kind: string) {
     id: uid(300 + i), client: r.client,
     by: { userId: "u-owner", name: "Owner", role: "client-owner" },
     about: { type: "piece", post: uid(700 + piece),
-      action: uid(800 + piece) },
-    wordsData: `[${kind}] words`, at: "2026-12-09T06:00:00Z" });
+      action: uid(800 + piece) }, revision: kind,
+    wordsData: "words", at: "2026-12-09T06:00:00Z" });
   if (!w.ok) throw new Error(w.message);
 }
 const ask = (r: R, piece: number, words: string, chosen?: any) =>
@@ -144,7 +161,37 @@ describe("revisions of a month", () => {
     expect((await marketingRevisionState(r.store, r.client, month))!
       .used).toEqual([]);
   });
-  it("keeps the kind with the words through the real service",
+  it("counts the package on the plan, not the posts due", async () => {
+    const r = await revRig(3);
+    const w = await r.store.create(r.client, "plan-approval", fx(
+      "plan-approval", r.client, { id: uid(62), period: month,
+        packageSize: 17 }));
+    if (!w.ok) throw new Error(w.message);
+    expect((await marketingRevisionState(r.store, r.client, month))!
+      .pieces).toBe(17);
+    // 17 pieces allow 4 full reworks, though only 3 posts are due
+    for (let i = 0; i < 3; i += 1) await keep(r, i + 1, i, "full");
+    expect(await ask(r, 3, "a new idea please")).toMatchObject(
+      { ok: true, kind: "full" });
+  });
+  it("creates a change order when a request goes past the allowance",
+    async () => {
+      const r = await revRig(9);
+      await keep(r, 1, 0, "minor");
+      const a = await ask(r, 0, "use a female voice");
+      expect(a).toMatchObject({ ok: false, code: "change-order",
+        order: uid(400) });
+      const o = await r.store.get(r.client, "revision-order", uid(400));
+      expect(o.ok && o.record).toMatchObject({ piece: uid(700),
+        kind: "minor", reason: "minor-used", state: "open", period: month,
+        wordsData: "use a female voice" });
+      // asking again keeps the one order
+      expect(await ask(r, 0, "use a female voice")).toMatchObject(
+        { code: "change-order" });
+      const all = await r.store.list(r.client, "revision-order");
+      expect(all.ok && all.records).toHaveLength(1);
+    });
+  it("keeps the kind as a field through the real service",
     async () => {
       const r = await revRig(0);
       const w = await r.store.create(r.client, "post", fx("post",
@@ -160,6 +207,9 @@ describe("revisions of a month", () => {
       const s = await marketingRevisionState(r.store, r.client, month);
       expect(s).toEqual({ pieces: 1, used: [{ piece: uid(901),
         kind: "minor" }] });
+      const c = await r.store.list(r.client, "client-change");
+      expect(c.ok && c.records[0]!.record).toMatchObject({
+        revision: "minor", wordsData: "female voice" });
       expect(await go(501)).toMatchObject({ ok: false,
         code: "change-order" });
     });

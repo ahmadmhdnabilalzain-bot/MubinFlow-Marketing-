@@ -49,13 +49,16 @@ agent does not send to the client.
    (about 75 to 90 per cent of plan, often less) until the signal is
    clean. Use daily budget caps, not edits to targets on automated
    campaigns (a target edit restarts learning).
-6. **Write the stop-loss as a rolling rule.** A rolling 3-hour
-   delivered return under break-even cuts pace to 70 per cent of plan;
-   under 90 per cent of break-even for 3 hours cuts to half of plan and
-   orders the owner to stop the worst two campaigns. A campaign is never
-   stopped by the lead: the channel owner stops its own, and you order
-   it, with the Account Manager and Managing Director told if it has not
-   acted in 1 hour ([risk controls](../frameworks/risk-controls.md)).
+6. **Write the stop-loss as a rolling rule.** Two tiers, both on the
+   rolling 3-hour delivered return. Tier 1: under break-even cuts pace
+   to 70 per cent of plan. Tier 2: under 90 per cent of break-even
+   (2.61 where break-even is 2.9) cuts to half of plan and orders the
+   owner to stop the worst two campaigns. Tier 2 must sit well apart
+   from tier 1 and from the clean-signal pace, or it adds no step. A
+   campaign is never stopped by the lead: the channel owner stops its
+   own, and you order it, with the Account Manager and Managing
+   Director told if it has not acted in 1 hour
+   ([risk controls](../frameworks/risk-controls.md)).
 7. **Instruct each owner.** Web team: restore one purchase event with a
    transaction identifier, confirm on test orders. Analyst: mark the
    change window as corrupted in every report, confirm on test orders.
@@ -70,6 +73,13 @@ agent does not send to the client.
    store, refusals and cash-on-delivery adjustment, platform number
    beside the store number, never alone. Give the client one line of
    decision and three numbers in dirhams.
+
+## Days 2 to 5
+
+Daily cap = 75 per cent of the day's plan until the re-opening test
+below passes, then plan. Hourly ceiling = cap / trading hours. Any
+raise above the plan is the client's release, on clean store numbers
+only. Method: plan x 0.75, divide by hours, write the line per day.
 
 ## Re-opening
 

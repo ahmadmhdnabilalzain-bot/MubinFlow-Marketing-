@@ -93,8 +93,8 @@ evidence.
    timestamps. No edit, no backdating, no tidy-up of a missing sheet.
    Done when the file is saved and listed.
 4. **Size the spend at risk**: daily paid media over 24 is the hourly
-   rate (AED 86,000 a day is about AED 3,600 an hour). Put it beside
-   the liability cap.
+   rate (AED 54,000 a day is AED 2,250 an hour). Put it beside the
+   liability cap.
 5. **Draft the holding statement** for the client's release
    ([holding statement](../frameworks/holding-statement.md)) and the one press
    line. Nothing leaves without the client's release.
@@ -111,6 +111,21 @@ evidence.
   sheet. Restart is the client's release.
 - Hour 48: written timeline, exposure against cap, credit position.
 
+### Release level and the 30-day look-back
+
+When the item went out under the client's release (a standing release
+or any level), the same hour:
+
+1. Drop that client to release level 0 and stop autonomous mode
+   there. The client climbs back by the rule in
+   [AI-operated agency](../frameworks/ai-operated-agency.md): 60 days
+   at 85% first-time approval with no reportable error.
+2. Review the last 30 days of that agent's output for the same
+   fault, and list each item with a verdict. Method: if any item
+   shares the fault, the incident is wider than one post.
+3. Root-cause note within 14 days, with one process change, an owner
+   and a date.
+
 ### Evidence rules
 
 - Unpublish, hide or pause: never delete, never edit in place.
@@ -124,8 +139,8 @@ evidence.
 ### Credit rule
 
 A large service failure caused by the agency's own process earns a
-credit up to 25% of one month's fee, once (AED 90,000 a month gives AED
-22,500). A demand up to the contract cap is the owner's decision, not
+credit up to 25% of one month's fee, once (AED 64,000 a month gives AED
+16,000). A demand up to the contract cap is the owner's decision, not
 conceded in the first hours and not accepted in writing before the
 root cause is known.
 

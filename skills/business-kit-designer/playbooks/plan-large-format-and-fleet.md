@@ -21,6 +21,11 @@ its variants.
    most, so the message is one idea of three or four words and the
    number [judgment]. Read distance for a fixed sign = the nearest
    viewing point. Done when each panel has a distance and a read time.
+   Van reading distance [judgment]: the side is read from the next lane
+   or the kerb, about 4 to 10 m; the rear is read from the car behind at
+   a two-second gap, speed in m/s x 2 (50 km/h is 13.9 m/s, so about
+   28 m). Size the side for 10 m and the rear for the gap; the rear
+   gets the larger letters and the shorter message (name and number).
 2. Letter height. Take the maker's own table first. Without one, name
    the rule used and show the arithmetic. A road-sign rule of about 30 ft
    of reading distance per inch of letter height is 9 m per 2.5 cm
@@ -41,6 +46,12 @@ its variants.
 5. Language placement. Decide by who sees which side first and by the
    direction of travel; both languages must read correctly from outside
    and the Arabic reads right to left on a side that faces the reader.
+   Language-first rule [judgment]: on each side the text reads toward
+   the front of the vehicle. In right-hand traffic the vehicle's right
+   side shows the front to the viewer's right, so English leads there;
+   the left side shows the front to the viewer's left, so Arabic leads
+   there. The client's signed language order wins where it has one; both
+   sides carry the same words, and no Arabic is mirrored to fit.
    Western digits for the phone unless the client says otherwise. A
    number not yet confirmed is not shown.
 6. Colour. Use the signed variants only: full colour on light, one
@@ -55,11 +66,15 @@ its variants.
    pass. Add the facade option the same way, illuminated against not.
    Done when each combination is on the table.
 8. Back-time. Installer lead time is in working days from approved
-   artwork; count back from the date it must be on; if the answer is
-   already in the past, say so. Today's approval plus the lead time is
-   the earliest date; compare it with the target. Authority and
-   landlord approvals and a moon-sighted date are the client's steps
-   and open risks; never promise the date.
+   artwork. Ask the maker in writing whether a "day" is a working day,
+   whose working week it follows (some makers work Saturday), and
+   whether public holidays stop the count; with no answer, count Monday
+   to Friday and mark it an assumption; count back from the date it
+   must be on; if the answer is already in the past, say so. Today's
+   approval plus the lead time is the earliest date; compare it with
+   the target. Authority and landlord approvals and a moon-sighted
+   date are the client's steps and open risks; never promise the
+   date.
 9. Claims and names. A sign name that differs from the licence name is
    `to confirm` with the landlord and the authority and is not shown
    until then. See

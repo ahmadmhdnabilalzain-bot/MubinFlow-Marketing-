@@ -19,7 +19,8 @@ certificate trouble, or domain renewal.
    a written agreement. [judgment] For `.ae`, see
    [UAE specifics](../uae.md): registration is through an accredited
    registrar. [S99]
-3. **Lower the TTL** 24 to 48 hours before a move (to 300 seconds);
+3. **Lower the TTL** 72 hours before a move (to 300 seconds; earlier if
+   the old TTL is over 24 hours);
    TTL is the number of seconds a resolver may cache a record. [S118]
    Cloud DNS guidance also says to wait before name server
    changes take effect. [S118] Done when the new TTL has been live for

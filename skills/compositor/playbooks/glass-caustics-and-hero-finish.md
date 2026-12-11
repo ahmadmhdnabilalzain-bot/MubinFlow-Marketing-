@@ -91,7 +91,7 @@ A plate enlarged by 2 times (a generation asset, here A2) is past the
 
 - "Richer gold" is declined as a hue change. A harder specular from
   the plate's light is allowed. The cap stays within delta E 2000 of
-  3 of the brand sheet (here CIELAB 76, 8, 55) after the light is
+  3 of the brand sheet (here a copper cap, CIELAB 58, 22, 40) after the light is
   divided out [S32].
 - The label is compared character for character at 100 per cent on the
   first, middle and last frames; Arabic and Latin both.
@@ -140,4 +140,4 @@ job ([turntable and 3D jobs](turntable-and-3d-jobs.md)).
 glass edges, reflections, the cap highlight, the caustic. Before and
 after of the same frames, first, middle, last and worst.
 
-Worked example: [Rasha Oud bottle](../examples/rasha-oud-hero.md).
+Worked example: [Nawras Cream jar](../examples/nawras-cream-hero.md).

@@ -73,4 +73,4 @@ may ship on the booking day.
 
 ## Effort
 Plan: 15 minutes. Then the hours you were given, in rank order.
-Worked: [Rimal Roastery, 640 stills](../examples/rimal-batch-under-deadline.md).
+Worked: [Zahra Linens, 480 stills](../examples/zahra-batch-under-deadline.md).

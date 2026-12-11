@@ -92,7 +92,7 @@ a full-rate read or a hold; every figure is given or held.
 
 ## Output
 A film review with a fix list by timecode and owner. Worked:
-[Najma Residences, cinema](../examples/najma-cinema-review.md).
+[Wahat Villas, cinema](../examples/wahat-cinema-review.md).
 
 ## Failure modes
 - Judging the cinema frame from a phone-size contact sheet.

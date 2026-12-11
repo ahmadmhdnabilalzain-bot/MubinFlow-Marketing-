@@ -99,13 +99,15 @@ the agency cannot stand behind.
    the product needs are seen. First month billed in advance. Release
    level 0 for the first 30 days; AI-use statement in the contract.
 
-Worked: core sheet AED 1,723 times five is AED 8,615, so AED 8,620 a
-month. Starter AED 2,306 times five is AED 11,530. Whole list AED
-9,138 times five is AED 45,690 a month. With a budget of AED 15,000 a
-month: core plus AED 4,000 of media is 12,620 a month, 37,860 over
-three months, AED 2,380 a month left for creators at cost; or starter
-with AED 3,000 of media in month one (14,530), then the core with
-AED 4,000 (12,620). VAT on 8,620 at 5% is AED 431.
+Worked (fictional juice maker): core sheet AED 1,418 times five is
+AED 7,090 a month. Starter AED 1,975 times five is 9,875, so AED
+9,880. Whole list AED 7,820 times five is AED 39,100 a month. With a
+budget of AED 12,000 a month: core plus AED 3,000 of media is 10,090
+a month, 30,270 over three months, AED 1,910 a month left for
+creators at cost; or starter with AED 2,000 of media in month one
+(11,880), then the core with AED 3,000 (10,090). VAT on 7,090 at 5%
+is AED 354.50. Method: sheet times five, rounded up to AED 10; add
+media; compare with the budget month by month.
 
 ### Equity for fees
 
@@ -119,7 +121,7 @@ a separate, lawyer-drafted matter.
 ### Food and health claims at small scale
 
 A food or wellness product does not escape the rules by being small.
-"Cures seasonal allergies" or "doctor recommended" is a health claim
+"Detoxes your liver" or "dietitian approved" is a health claim
 needing evidence, the compliance checks and, in the UAE, the rules
 for food and health claims in [compliance](
 ../../compliance/SKILL.md). Offer true claims instead: origin,

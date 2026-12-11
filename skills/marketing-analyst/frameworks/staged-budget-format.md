@@ -18,7 +18,11 @@ Read: proven | unproven. Clicks per arm to settle: <n>, cost AED <x>.
 ## Stages
 | Stage | Spend (AED) | Weeks | Stop-loss | Gate to release the next |
 |---|---|---|---|---|
-Total at risk: AED <x>, <y>% of the budget.
+| Spent so far | <s> | | sunk | |
+Total at risk = spent so far <s> + next stage <n> = AED <x>, <y>% of
+the budget.
+Early stop: at <point>, stop if the exact upper limit of orders is
+below spend / break-even cost (<spend> / <break-even> = <n>).
 
 ## What is not known
 Repeat rate: <ask>. Refund rate: <ask>. Owner: <name>.

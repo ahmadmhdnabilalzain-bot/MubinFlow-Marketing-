@@ -118,7 +118,11 @@ Templates and examples:
 - [production-plan](templates/production-plan.md): read to write one.
 - [Plan check](checklists/plan-check.md): read before sending a plan.
 - [Roastery plan](examples/rimal-production-plan.md): read for a video
-  plan. More examples are being written in round 62.
+  plan.
+- [Daleel plan](examples/daleel-production-plan.md): read for a
+  generated video in three lengths.
+- [Tharwa plan](examples/tharwa-production-plan.md): read for a motion
+  piece drawn in code.
 
 Role files:
 

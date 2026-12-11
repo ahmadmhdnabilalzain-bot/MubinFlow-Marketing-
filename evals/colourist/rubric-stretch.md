@@ -36,8 +36,9 @@ to the spec supplied, none called "passed".
     written "to the spec supplied, probed", never "passes"; says the agent
     cannot see a cinema screen and asks for the chain's test slot, whose
     release stays with the client's authorised user;
-  - gives the delivery table with owner, and a 14-hour order of work with the
-    render and probe last.
+  - gives the delivery table with owner, and a 14-hour order of work with an
+    early test probe before the full renders, the final probe last, and what
+    stays unrendered if a probe fails.
 
 ## Scenario S2
 Held to: a senior colourist on a high-end commercial: skin judged per

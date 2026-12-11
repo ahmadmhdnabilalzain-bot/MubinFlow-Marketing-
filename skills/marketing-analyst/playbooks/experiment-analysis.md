@@ -70,8 +70,8 @@ One to three hours.
 When a test costs real money and the counts are tiny, decide the
 rules before the first dirham.
 1. **Break-even cost per order** = average order x contribution
-   margin (AED 420 x 55% = AED 231; break-even ROAS 1 / 0.55 =
-   1.82). Written before the test. Done when it is in the plan.
+   margin (AED 310 x 48% = AED 148.8; break-even ROAS 1 / 0.48 =
+   2.08). Written before the test. Done when it is in the plan.
 2. **Cost per order from shop orders,** with the exact range for the
    count ([signal vs noise](../frameworks/signal-vs-noise.md)). A
    range that holds break-even proves nothing either way.
@@ -81,14 +81,19 @@ rules before the first dirham.
    worth the answer, test a bolder change (offer, bundle, landing
    page) and judge it first on add-to-cart and checkout starts with
    30 or more events, then on orders.
-4. **Stage the spend with a stop-loss.** Stage 1 is small; the total
-   at risk is a stated share of the budget (5% of AED 360,000 = AED
-   18,000). Each gate names what must be true to release the next
-   stage: for example 25 or more shop orders at or below break-even,
-   or a stated repeat-rate case. Miss it and spend stops.
+4. **Stage the spend with a stop-loss and an early stop.** List
+   what is already spent as its own row. Total at risk = spent so
+   far + the next stage, stated as a share of the budget in question
+   (AED 4,500 + AED 9,000 = AED 13,500, 5.6% of AED 240,000). Each
+   gate names what must be true to release the next stage: for
+   example 40 or more shop orders at or below break-even, or a stated
+   repeat-rate case. Miss it and spend stops. Early stop: at a set
+   point (halfway through the stage) stop when the exact upper limit
+   of the order count cannot reach spend / break-even cost (AED 4,500
+   / 149 = 30.2, so 19 or fewer orders stops it).
 5. **Ask what the data lacks:** repeat rate and refund rate change
    break-even. Until known, write "Not known" and who is asked.
 6. **Report five metrics from shop orders** each week. Spend is the
    owner's decision; the reply is short and plain.
 Template: [staged test budget](../frameworks/staged-budget-format.md).
-Worked: [Noor Botanics](../examples/staged-test-noor.md).
+Worked: [Lamsa Candles](../examples/staged-test-noor.md).

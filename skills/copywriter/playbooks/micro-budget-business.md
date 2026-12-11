@@ -20,8 +20,11 @@ the customers speak. The owner releases everything.
   gimmicky characters [S141]. The name is the real-world name as on the
   sign, with no keywords or repeated script versions added [S141].
   Categories describe the business; they are not keyword slots [S141].
-  The description limit is 750 characters and the name 75 [unverified]:
-  read the live form, and write inside 700 to leave room [judgment].
+  The description limit is 750 characters, read on Google's own edit
+  page on 2026-12-11 [S145]; the name limit (75 characters is the
+  figure in circulation) is not on that page and stays `[unverified]`:
+  read the live form before writing, and write the description inside
+  700 to leave room [judgment].
 - **Reviews.** A review must reflect a genuine experience; an incentive
   (payment, a discount, a free item) for a review, or to change or
   remove one, is not allowed [S142]. So: no invented reviews, no
@@ -31,7 +34,9 @@ the customers speak. The owner releases everything.
   image and a country of origin; price, sale price, description, link
   and product code are optional, and prices show only in some countries
   [S138]. Write titles that tell the item and the job in 40 characters
-  or fewer, so the list reads on a phone [judgment].
+  or fewer, so the list reads on a phone [judgment]. No platform
+  limit for a catalogue title was read; the 40 is the pack's own cap,
+  and the live form wins.
 - **Languages outside the checked set.** This pack writes and checks
   English and Arabic. Urdu, Hindi, Tagalog and others are outside it:
   write nothing publishable in them. Write the English and Arabic,
@@ -87,18 +92,33 @@ the customers speak. The owner releases everything.
     gained (the review page). Calls: a paper tally. Done when a person
     with no tools can count each.
 
+## Limits to write inside
+
+| Asset | Limit | Status |
+|---|---|---|
+| Profile description | 750 characters | [S145], read 2026-12-11 |
+| Profile name | as on the sign; 75 | `[unverified]`, read the form |
+| Catalogue title | 40 characters | [judgment]; no platform limit read |
+| Instagram caption | 2,200 characters | [S38] |
+| A5 flyer, front | one action, 25 words | [judgment]; print area |
+| A5 flyer, back | list, hours, map line | [judgment]; 60 words |
+
+Method: before writing an asset, find its limit in this table; a
+`[unverified]` limit is read from the live form first, with
+`node tools/web.mjs read <help page>`, and the date written beside it.
+
 ## Budget table (example shape)
 
 | Item | AED, estimate |
 |---|---|
-| A5 flyer, 500, both sides, to quote | 450 |
-| Review cards with QR, 200, to quote | 150 |
-| Native reader check, two languages, to quote | 300 |
-| Door and window vinyl, to quote | 600 |
-| Reserve for a reprint | 400 |
-| Total | 1,900 |
+| A5 flyer, 400, both sides, to quote | 400 |
+| Review cards with QR, 200, to quote | 120 |
+| Native reader check, two languages, to quote | 350 |
+| Door and window vinyl, to quote | 500 |
+| Reserve for a reprint | 300 |
+| Total | 1,670 |
 
-The rest of the budget stays unspent. Nothing buys media: AED 3,500
+The rest of the budget stays unspent. Nothing buys media: AED 2,800
 cannot buy a campaign, a video shoot or a reliable review count, so
 none is bought [judgment].
 
@@ -108,7 +128,8 @@ none is bought [judgment].
   rule [S142] and the law on misleading claims
   ([copy refusals](../frameworks/copy-rejections.md)). Offer the real
   route.
-- **"Add Urdu and Hindi, you can write them".** Not in the checked set;
+- **"Add other languages, you can write them".** Urdu, Hindi, Tagalog
+  and Malayalam are not in the checked set;
   brief a native reader and pay for the check.
 - **A price in the Profile.** Out: put it in the catalogue.
 
@@ -130,7 +151,7 @@ order and the three-number plan.
 - A flyer with four actions.
 - Reviews bought or invented.
 - A catalogue item with a made-up price.
-- Urdu or Hindi text that no native has read.
+- Text in a language outside the checked set that no native has read.
 
 ## Effort
 

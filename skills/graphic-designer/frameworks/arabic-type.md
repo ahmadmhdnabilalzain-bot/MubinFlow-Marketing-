@@ -128,3 +128,74 @@ renders left to right as a single run.
 
 Take a Gemini read-back of the export (the transcript must match the approved
 text letter by letter); any mismatch points at joins, order or numerals.
+
+## Numbers that match the Latin (worked ratios)
+
+Measure, do not guess. Set the Latin line, then the Arabic line, and
+compare in the layout tool at the same point size.
+1. Set both lines at the same point size and measure the Latin cap
+   height and the Arabic alef height on the page, in millimetres.
+2. Scale the Arabic until the heights and the visual weight agree.
+   Arabic runs about 10 to 15 per cent larger in size than the Latin
+   beside it [judgment]: Latin 40 pt, Arabic 44 to 46 pt. Confirm by
+   eye at final size, then record the ratio in the spec.
+3. Leading: Arabic paragraphs 1.5 to 1.8 of the point size, because
+   marks above and below the line need room; display lines 1.1 to 1.2
+   [judgment]. Test with the real paragraph (for example 62 words),
+   not placeholder text. Body at 11 pt gives 16.5 to 19.8 pt leading.
+4. Pair by stroke: a geometric Latin sans pairs with Noto Kufi Arabic
+   or Cairo [S25]. Check the stroke weight at the same weight name,
+   then adjust one weight step if the Arabic looks lighter. Never
+   build "Arabic" by bending the Latin face: no Latin face draws
+   joins, and a synthesised Arabic is a fault.
+5. Paragraphs are ragged-left (right aligned). No hand kashida. A
+   short kashida on the title only, if the face has the glyph, looked
+   at by eye. Tracking is declined because it breaks the joins; offer
+   weight, size and word space for emphasis instead.
+
+## Digit set, chosen once
+
+Choose Western or Eastern digits once per piece, write the reason,
+and apply it everywhere, the phone number included. The pack defaults
+to Western digits. If the client asks for Eastern digits "because
+they look nicer", answer with the choice and its reason (consistency
+with the phone and price lines, and what the audience reads); change
+only on the client's written confirmation, then change every number.
+
+## String table for a mixed line
+
+Every supplied string is handled and checked. Example (poster for an
+invented souq festival):
+
+- "12-14 March": Western digits; its own left-to-right run. Prevents
+  the range reading 14-12.
+- Arabic date range: Western digits; each number in an isolated run
+  (directional isolates, or `<bdi>`); write "من 12 إلى 14 مارس" so no
+  dash has to sit between runs. Prevents the numbers swapping.
+- "75 درهم": Western digits; the number as one run, then the word; or
+  "AED 75" in the Latin line. Prevents the sign landing on the
+  wrong side.
+- "800-SOUQ": one left-to-right unit inside the Arabic line; add a
+  digit-only form for dialling. Prevents letters and digits splitting
+  or reversing.
+- "#ليالي_السوق": in its own frame, tested. Prevents the underscore
+  joining the words or the tag breaking.
+  Hashtag rule: one tag, one run, no spaces; Arabic words joined by
+  the underscore, never a hyphen or a space; look at the render to see
+  that the hash lands at the start of the tag and the words are in
+  order; keep Arabic and Latin words out of one tag; no tracking; type it in
+  the Arabic face at the paragraph size, and say the exact string back
+  from the export.
+
+How to isolate a run: use directional isolates (U+2066 to U+2069) in
+design tools that take them, `<bdi>` or `dir="ltr"` on the web [S21]
+[S22]. Check every line in the final export, not the preview. The W3C
+Arabic layout requirements are the reference for joining, numerals and
+justification [S115].
+
+## Which language leads
+
+If seven in ten readers read Arabic, Arabic goes first on the poster,
+on the same grid as the English. It is composed, not mirrored. Check
+the Arabic by automated OCR read-back and a shaping check; say
+"checked by automated readers", never a certification.

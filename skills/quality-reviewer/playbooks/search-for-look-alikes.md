@@ -72,7 +72,7 @@ the market; no brand is named in a pushed file.
 
 ## Output
 A look-alike record: sources, queries, date, counts, grade, route.
-Worked: [Khayal Cafés, three routes](../examples/khayal-routes-review.md).
+Worked: [Hayat Bakeries, three routes](../examples/hayat-routes-review.md).
 
 ## Failure modes
 - "Looks like X" as the whole finding.

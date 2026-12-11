@@ -93,7 +93,7 @@ Two to four hours; ten minutes per weekly refresh.
 ## Long-lag funnels: off-plan launches and big tickets
 Sales close weeks or months after the spend, so the outcome in the
 bank is the last stage, not the first. Plan and report in stages.
-Worked case: [Marsa Heights](../examples/launch-funnel-marsa.md).
+Worked case: [Dune Crest Villas](../examples/launch-funnel-marsa.md).
 1. **Name the stages and the lag of each:** lead, qualified lead,
    meeting or viewing, expression of interest (EOI), sales and
    purchase agreement (SPA). An EOI is a refundable booking, never a

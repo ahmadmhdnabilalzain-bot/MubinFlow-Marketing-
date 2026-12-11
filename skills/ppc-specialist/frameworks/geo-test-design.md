@@ -5,7 +5,7 @@ Verified: 2026-12-11
 Use with [incrementality](incrementality.md) when a client wants to know
 whether a line of spend causes sales and a platform lift study is not
 available or does not cover stores. Example:
-[Badr geo test](../examples/badr-geo-test.md).
+[Khayal geo test](../examples/khayal-geo-test.md).
 
 ## Write before the start
 
@@ -20,7 +20,7 @@ available or does not cover stores. Example:
 ## Units and contamination
 
 - Use as many units as the platform allows, matched in pairs on history.
-  With 41 units and two years of weekly data, match on 104 weeks of
+  With 28 units and 78 weeks of weekly data, match on all 78 weeks of
   orders; shares of the total that are alike in level and in shape.
 - Take out a buffer: units on borders and commuter belts, where people
   live in one unit and are reached in another. Say how many are dropped.
@@ -43,16 +43,25 @@ the pair. Read over n weeks the error shrinks:
     SE = sd(diff) / sqrt(n)
     smallest readable lift  = 2.8 x SE   (80% power, 5% two-sided) [judgment]
 
-Worked: noise 6%, r = 0.9: sd(diff) = 6% x sqrt(0.2) = 2.7%.
-- Six weeks: SE = 2.7 / sqrt(6) = 1.1%; smallest readable lift 3.1%.
-- Two weeks: SE = 2.7 / sqrt(2) = 1.9%; smallest readable lift 5.3%.
+The correlation r of a pair is an assumption until you measure it. Read
+it from the history: the correlation of the weekly series of each matched
+pair, after seasonality. For retail orders on matched units over a year or
+more, 0.8 to 0.95 is a common range, but this is a rule of thumb
+[judgment], not a published figure. Show the sum at three values and
+use the lowest that the history does not rule out.
 
-Compare the smallest readable lift with the lift that matters (see
-[break-even incremental share](break-even-incremental-share.md)). If the
-lift that matters is 13.5% and six weeks can read 3.1%, the test is more
-than strong enough; two weeks cannot decide a brand-building line, which
-acts over weeks, only a crude one. If the smallest readable lift is above
-the one that matters, lengthen, add units, or do not run.
+Worked: noise 5%, r = 0.8: sd(diff) = 5% x sqrt(0.4) = 3.2%.
+- Six weeks: SE = 3.2 / sqrt(6) = 1.3%; smallest readable lift 3.6%.
+- Two weeks: SE = 3.2 / sqrt(2) = 2.2%; smallest readable lift 6.3%.
+- At r = 0.7 the six-week figure is 4.4%; at r = 0.9, 2.6%.
+  The conclusion should survive all three, or the test is lengthened.
+
+Compare the smallest readable lift with the lift that matters (see [break-even
+incremental share](break-even-incremental-share.md)). If the lift that matters
+is 11.7% and six weeks can read 3.6%, the test is more than strong enough; two
+weeks can read it on paper but cannot decide a brand-building line, which acts
+over weeks, and leaves no cool-down. If the smallest readable lift is above the
+one that matters, lengthen, add units, or do not run.
 
 ## Calendar rule
 

@@ -122,6 +122,48 @@ four reviews overlap and the copy arrives on day 1; the printer chain
 does not fit. Say "fits if", "does not fit if", and what to cut
 (scope, never checks).
 
+## Worked example: a hard cap (Sidr Honey, invented)
+
+Fee AED 3,600 at AED 200 an hour is 18 hours (method: fee / rate). A
+jar label, a shelf card, a catalogue image and five posts in four
+working days. Plan 15 hours and hold 3 as the buffer. Order: what the
+shop cannot sell without comes first.
+
+| Order | Task | Hours |
+|---|---|---|
+| 1 | Triage: photos, fonts, claims, releases | 1.0 |
+| 2 | Jar label 100 x 70 mm with data panel | 3.5 |
+| 3 | Shelf card | 1.0 |
+| 4 | Catalogue image | 1.5 |
+| 5 | Post template 1.5, then five posts at 0.5 | 4.0 |
+| 6 | Export, names, licence log | 1.5 |
+| 7 | One review round | 2.5 |
+| | Planned | 15.0 |
+| | Buffer | 3.0 |
+| | Total | 18.0 |
+
+Check: 1.0 + 3.5 + 1.0 + 1.5 + 4.0 + 1.5 + 2.5 = 15.0; 15.0 + 3.0 =
+18.0; 18 x 200 = 3,600. If the hours run out, build three posts from
+the template, not five, and say so plainly (each post saved is 0.5 h,
+so a short week still holds the buffer).
+
+Label layout: trim 100 x 70 mm, 3 mm bleed (106 x 76 mm), live area 3
+mm inside trim. Reserve a data panel for every mandatory word: net
+weight, origin, dates and the others in Arabic and English, with the
+type floors in
+[packaging and finishing](../frameworks/packaging-and-finishing.md),
+tested with the real strings, not placeholder text.
+
+Decisions: "pure" and "doctor recommended" are not shown: the first is
+a claim that needs proof and the second an endorsement; both go to
+`compliance`. Photographs of the shopkeeper with no release are held
+(`frameworks/photo-release.md`). A stock bee-farm picture from abroad
+is not shown as the shop's own place. Fonts: only open-licence faces,
+for example Noto Naskh Arabic, Tajawal or IBM Plex Sans Arabic, with
+the licence line recorded; a font "from an old job" stays out until its
+licence is seen in writing. The client reply says what they get, what is
+out of scope and what would unlock more, in plain words.
+
 ## Failure modes
 
 - One number for everything.

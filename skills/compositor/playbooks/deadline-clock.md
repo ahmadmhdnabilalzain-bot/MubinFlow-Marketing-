@@ -57,7 +57,8 @@ Creative Director for a plate.
   is an assumption, never a silent guess).
 - A noon window wanted as night: the bench refuses relight. Order a
   new lamp-lit plate first. Failing that, a desk window and light
-  change takes 4 to 6 hours. A grade by the Colourist alone is not
+  change takes 4 to 6 hours: plan the middle, 5.0, as the one figure
+  every worked clock uses. A grade by the Colourist alone is not
   enough: it cannot move the light in the room.
 - A hand with extra fingers over a quarter of the shot: change the
   shot; no repair filter.
@@ -108,4 +109,4 @@ to a question; use the stated default.
 - A repair filter on 43 per cent of a shot.
 - No 4 hours spare.
 
-Worked example: [Tamr Foods iftar](../examples/tamr-iftar-clock.md).
+Worked example: [Wasl Coffee launch](../examples/wasl-launch-clock.md).

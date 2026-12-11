@@ -175,10 +175,11 @@ Templates, examples, checklists:
 - [Roastery pass](examples/rimal-composite-pass.md): read for a pack in a scene.
 - [Home care pass](examples/daleel-composite-pass.md): read for removal, size.
 - [Clinic decline](examples/sahaab-declined-composite.md): read to refuse one.
-- [Trailer effects](examples/sarab-trailer-effects.md): read for a
+- [Trailer effects](examples/wahat-trailer-effects.md): read for a
   hit-frame effects plan.
-- [Iftar clock](examples/tamr-iftar-clock.md): read for a clock table.
-- [Hero bottle](examples/rasha-oud-hero.md): read for a glass shot.
+- [Iftar clock](examples/wasl-launch-clock.md): read for a clock table.
+- [Hero jar](examples/nawras-cream-hero.md): read for a frosted-glass
+  shot.
 - [Vendor package](examples/mawj-vendor-package.md): read for quotes
   against a signed estimate.
 - [Pre-hand-off check](checklists/pre-handoff.md): read before hand-off.

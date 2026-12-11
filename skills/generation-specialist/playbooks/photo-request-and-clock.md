@@ -53,6 +53,18 @@ label, who photographs (the client, a studio) and who composites.
    the pixels are the photograph's, not a model's. Hands are out of
    frame, since fingers fail. Save the plates against the shot id.
 
+7. Write the money table before any call. One row per plate: shot id,
+   made seconds (cut plus 1 s handles each end), unit price with its
+   date and `[provisional]` until the host estimates it, attempts, worst
+   case. Then: the sum, the spend limit (reserve / 1.15, so the 15 per
+   cent hold sits inside the reserve), the hold (reserve minus limit)
+   and the room left. Method: made seconds x price x attempts = worst
+   case; the sum of worst cases must be at or
+   under the spend limit. The photographs and the compositor's hours
+   are not generation spend: list them beside it as the client's and the
+   compositor's lines. Done when the table closes under the limit; if
+   not, drop a plate, not the model.
+
 ## Decision points
 
 - The photographs arrive at hour 22: drop the turn, run the fall-back.
@@ -64,7 +76,7 @@ label, who photographs (the client, a studio) and who composites.
 ## Output
 
 The photo request page, the clock table, the side status table, the
-plate list and the fall-back shot list.
+plate list, the money table and the fall-back shot list.
 
 ## Failure modes
 
@@ -75,4 +87,4 @@ plate list and the fall-back shot list.
 ## Effort
 
 An hour to write the request; the rest is the clock.
-Example: [fragrance photo request](../examples/layali-photo-request.md).
+Example: [coffee tin photo request](../examples/tin-photo-request.md).

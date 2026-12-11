@@ -94,6 +94,11 @@ and the replace-by date for an assumed row.
   the after-the-meeting decider; ask for their preferred language and
   channel through the day-to-day contact; do not contact them directly
   [judgment].
+- Release rule: nothing goes to the after-the-meeting decider before
+  the day-to-day contact has seen it. Draft for the decider, hand it
+  to the contact, and let the contact choose when and how it is
+  passed on. Done when the contact has read it and said it may go; a
+  draft nobody has read does not leave the inbox item [judgment].
 
 ## UAE and Gulf specifics
 
@@ -103,7 +108,9 @@ and the replace-by date for an assumed row.
   can forward [judgment]. See [UAE angle](../uae.md) and the uae-market
   pack (file `languages`) via the [UAE market pack](../../uae-market/SKILL.md).
 - Greeting and seniority: address the most senior person first, by
-  the title they use; copy the day-to-day contact [judgment].
+  the title they use; copy the day-to-day contact [judgment]. The
+  Arabic welcome for such a reader is worked in the
+  [UAE angle](../uae.md); the contact sees it first.
 - Free-zone and mainland entities may name different signatories for
   banking and for contracts: record the one on the licence [S53].
 - Decisions after prayer or Friday hours are slower, not refused; plan

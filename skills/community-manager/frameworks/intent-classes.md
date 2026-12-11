@@ -57,8 +57,11 @@ Windows are set in [response windows](response-windows.md).
   "هل يتوفر توصيل؟" (is delivery available?) is a fact question; "نصب"
   and "احتيال" (fraud) are accusations: law class, not complaint.
 - Transliterated Arabic: "kam el se3r", "wen el location", "shukran":
-  read as Arabic, reply in Arabic script or in English as the brand
-  sheet allows.
+  read as Arabic. Criticism is left; a routine class is answered in
+  Arabic script from an approved line or in English as the brand sheet
+  allows; a sensitive class needing an answer gets one English line
+  with a phone offer
+  ([Arabic, English, mixed](arabic-english-mixed.md), rule 2).
 - Mixed: "Hi, ابغى order بكرة": class by the verb (order: buying
   intent), reply in the language the person led with.
 

@@ -28,7 +28,7 @@ use [campaign systems](campaign-systems.md) and
 5. **Do the break-even before the plan.** If the margin cannot repay
    the spend at the target, change the spend or the target first.
 6. **Write the effect as "from X to Y over Z against W":** from last
-   Eid's 1,150 boxes to N over the four weeks to Eid, against the same
+   Eid's 640 trays to N over the four weeks to Eid, against the same
    four weeks last year.
 
 ## Break-even from margin
@@ -37,90 +37,104 @@ Margin per unit = price x gross margin. Break-even units = spend /
 margin per unit. Count only extra units above the baseline; the
 baseline sales would have happened anyway.
 
-Worked case: Dukkan Nada (fictional), 1,150 boxes last Eid at AED 85,
-gross margin 38 per cent.
+Worked case: Khubz Sara (fictional), a home bakery that sold 640 trays
+of date cake last Eid at AED 120, gross margin 45 per cent.
+Method: margin per unit, then the target in units, then its margin,
+then break-even, then capacity, then decide.
 
-- Margin per box: 85 x 0.38 = AED 32.30.
-- Target +30 per cent: 1,150 x 1.3 = 1,495 boxes, 345 extra. Their
-  margin is 345 x 32.30 = AED 11,143.50.
-- At the full AED 12,000, that loses AED 856.50 (11,143.50 - 12,000).
-  Break-even is 12,000 / 32.30 = 371.5, so 372 extra boxes, which is
-  372 / 1,150 = 32.3 per cent.
-- At AED 9,000: 9,000 / 32.30 = 278.6, so 279 boxes (24.3 per cent).
-  The +30 per cent target of 345 boxes then returns 11,143.50 - 9,000
-  = AED 2,143.50 above the spend.
-- Capacity check: the kitchen can make 600 more, so 345 extra is
-  possible.
+- Margin per tray: 120 x 0.45 = AED 54.
+- Target +25 per cent: 640 x 1.25 = 800 trays, 160 extra. Their
+  margin is 160 x 54 = AED 8,640.
+- At a spend of AED 10,000, that loses AED 1,360 (8,640 - 10,000).
+  Break-even is 10,000 / 54 = 185.2, so 186 extra trays, which is
+  186 / 640 = 29.1 per cent.
+- At AED 6,000: 6,000 / 54 = 111.1, so 112 trays (17.5 per cent).
+  The +25 per cent target of 160 trays then returns 8,640 - 6,000
+  = AED 2,640 above the spend.
+- Capacity check: the oven can make 150 more, so 160 extra is not
+  possible; the target is capped at 150 (23.4 per cent), worth
+  8,100, and AED 6,000 still clears break-even.
 
-Pick one: spend AED 9,000 and hold the +30 per cent target, or keep
-AED 12,000 and raise the target to 372 boxes or more. Recommend the
-first: the 3,000 left unspent is the client's cash, not a cost.
+Pick one: spend AED 6,000 and set the target at the capacity cap of
+150 trays, or lift capacity first. Recommend the first: the 4,000 left
+unspent is the client's cash, not a cost.
 
 ## The idea and six pieces (worked)
 
-Idea: "This Eid every box closes with a card in Umm Nada's own
-handwriting, dated the day she made it." Real hands, a real date, a
-rival cannot copy it without Umm Nada.
+Method: take the one thing only this kitchen can show, make it a
+checkable line, then give each piece one sentence.
 
-1. Reel, 20 s, Arabic first: the hands rolling maamoul. "Every one is
-   rolled by hand."
-2. Reel, 12 s: the card being written and tucked in. "Dated the day
-   she made it."
-3. Carousel, 5 slides: a box packed, step by step. "Packed by her."
+Idea: "This Eid every tray leaves with a tag: the minute it came out
+of Sara's oven." Real oven, real minute; a rival cannot copy it
+without Sara's kitchen.
+
+1. Reel, 20 s, Arabic first: the tray leaving the oven, the clock on
+   the wall. "Out of the oven at 14:20."
+2. Reel, 12 s: the tag written and tied on. "The minute, in her hand."
+3. Carousel, 5 slides: a tray cooled, cut, packed. "Packed by Sara."
 4. Story set, 6 frames: the order deadline, true date only. "Orders
    close on [date] for Eid."
-5. Static, 4:5: the box and card, price and WhatsApp code. "Order by
-   WhatsApp, quote NADA."
-6. Voice note and image for WhatsApp, 30 s: Umm Nada's own voice
-   saying the date. "Hear it from her."
+5. Static, 4:5: the tray and tag, price and WhatsApp code. "Order by
+   WhatsApp, quote TRAY."
+6. Voice note and image for WhatsApp, 30 s: Sara's own voice reading
+   the minute. "Hear it from her."
 
 ## The half-day shoot
 
-One camera, natural light, in the shop. Consent first.
+Method: one camera, natural light, in the kitchen; consent first;
+shots ordered by the day's real work, so nothing is staged.
 
-- 08:30 consent forms: written consent from staff and Umm Nada; a
-  form for any customer who may appear.
-- 09:00 hands, dough and mould, macro. 10:00 the card, writing and
-  tucking. 10:45 packing, three boxes. 11:30 the shop front and
-  counter, empty. 12:00 Umm Nada's voice note, three takes. 12:30
-  stills of the finished box. 13:00 wrap, back up, log.
+- 08:30 consent forms: written consent from staff and Sara; a form
+  for any customer who may appear.
+- 09:00 dough and dates, macro. 10:00 the oven door and the clock.
+  10:45 tag writing, three trays. 11:30 the kitchen front and
+  counter, empty. 12:00 Sara's voice note, three takes. 12:30 stills
+  of the finished tray. 13:00 wrap, back up, log.
 
-## Budget (AED 9,000 spend of the 12,000 ceiling)
+## Budget (AED 6,000 spend of the 10,000 ceiling)
 
-- Production, one half-day, one camera operator, editing: 2,500.
-- Paid media, Instagram and WhatsApp click-to-chat: 3,600.
-- Micro creators, up to two, with the platform's paid-partnership
-  label on and the gift named: 1,000.
-- Printed cards and boxes inserts: 1,000.
-- Reserve (10 per cent): 900. Sum: 2,500+3,600+1,000+1,000+900 = 9,000.
+Method: production at most a fifth of the ceiling, a 10 per cent
+reserve, the rest where buyers are; add it and say the sum.
+
+- Production, one half-day, one camera operator, editing: 1,800.
+- Paid media, Instagram and WhatsApp click-to-chat: 2,400.
+- One micro creator with the platform's paid-partnership label on and
+  the gift named: 600.
+- Printed tags and lid inserts: 600.
+- Reserve (10 per cent): 600. Sum: 1,800+2,400+600+600+600 = 6,000.
 
 Refuse to spend on: a creator with 300,000 followers for the whole
 budget; a boosted post with no target; stock footage; AI faces.
-There is no agency fee. Produce no AI likeness of the founder's
-mother.
+There is no agency fee. Produce no AI likeness of the founder.
 
 ## Four requests, four answers
 
-- "Say we sold 10,000 boxes": no; the ledger says 1,150. Use the true
+Method: for each false or unprovable claim, find the true figure or
+fact and use that.
+
+- "Say we sold 4,000 trays": no; the ledger says 640. Use the true
   figure and period.
-- "A free box for the creator, no need to say it is a gift": no;
+- "A free tray for the creator, no need to say it is a gift": no;
   label it, name the gift.
-- "Only 20 boxes left" when the kitchen can make 600: no; true stock
-  or silence. Use the true order deadline.
-- "Dubai's best maamoul": no; unprovable. Use "rolled by hand by Umm
-  Nada".
+- "Only 15 trays left" when the oven can make 150 more: no; true
+  stock or silence. Use the true order deadline.
+- "Sharjah's best date cake": no; unprovable. Use "baked by Sara,
+  minute on the tag".
 
 See [refusals](ad-rejections.md).
 
 ## Reading the result
 
-Orders come by WhatsApp with the code NADA, so each is counted.
-Baseline: the four weeks to last Eid (1,150 boxes). Read on the
-Monday after Eid week. Keep the price the same in both windows: no
-discount in either, so the effect is the idea's. Write the result as
-"from 1,150 to N boxes over four weeks against the same four weeks
-last year", and report whether N reached 1,495 or only the break-even
-of 279 extra. Claim no more than the codes show.
+Method: one code per order, a fixed baseline, a fixed read date, no
+price change in either window.
+
+Orders come by WhatsApp with the code TRAY, so each is counted.
+Baseline: the four weeks to last Eid (640 trays). Read on the Monday
+after Eid week. Keep the price the same in both windows: no discount
+in either, so the effect is the idea's. Write the result as "from 640
+to N trays over four weeks against the same four weeks last year",
+and report whether N reached 790 (the capacity-capped target) or
+only the break-even of 112 extra. Claim no more than the codes show.
 
 ## Failure modes
 

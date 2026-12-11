@@ -90,6 +90,14 @@ facilities it licenses, read in the 2022 text (version 1.1): [S247]
   page, ask for the clinician's licence line and the advertising
   licence number; if missing, leave a marked placeholder, never an
   invented one.
+In a northern emirate (Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah,
+Fujairah) the health authority and the advertising approval route
+can differ from Dubai and Abu Dhabi. Name an authority only if a
+source in the compliance pack names it for that emirate; otherwise
+ask the client which authority licenses the clinic and whether an
+ad permit is needed, and leave the licence line a marked placeholder.
+[judgment]
+
 Meta's ad rules add: cosmetic procedures are for people 18 and over,
 and "specific outcomes within a set timeframe" without qualifiers is
 treated as clickbait; teeth-whitening products are outside the

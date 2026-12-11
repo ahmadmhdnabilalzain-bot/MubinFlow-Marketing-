@@ -33,18 +33,26 @@ printer's spec sheet.
    are recorded next to the brand values.
 5. Images: 300 dpi at final size for near-view print [S18]; check
    large format against the viewing-distance bands in `print.md`.
-   Done when the lowest effective resolution in the file is listed.
+   Work effective ppi per image (pixels / inches placed): 1,200 px at
+   105 mm is about 290 ppi, at 216 mm about 141. Never upscale. Done
+   when a table of image, pixels, placed mm and ppi is saved.
 6. Type: embed or outline all fonts [S18]. For Arabic, outline only
    after the text is final and shaped in a layout engine that joins
    letters; an outlined mistake cannot be edited. Keep a live copy.
    Done when the outlined file shows every join and dot as in the live
    file.
 7. Finishes: build each as its own spot layer, named as the printer
-   asks, with a note on what it does. Done when the printer
-   confirms the layer names.
-8. Black and ink: set small text in K100; keep the total ink below
-   the profile's limit (`print.md`). Done when the preflight shows no
-   text under the rule in four-colour black.
+   asks, with a note on what it does. Foil is 100% black on its own
+   layer; ask the foil house for line, gap and type minimums (Arabic
+   included) and thicken or deboss anything under them. Done when the
+   printer confirms the layer names and a foil sample of the real
+   lettering on the real stock is approved.
+8. Black and ink: set body text under 12 pt in K100; take the total
+   ink limit for each stock from the printer in writing (uncoated is
+   lower than coated), one profile per stock. Spot against CMYK, with
+   a written tolerance on the job stock, is decided here (`print.md`).
+   Done when the preflight shows no text under the rule in four-colour
+   black and the limit is on file.
 9. Export PDF/X as the printer prefers: X-1a for CMYK with flattened
    transparency, X-4 for live transparency [S13]. Done when the
    printer's profile is embedded or declared and the preflight report
@@ -58,7 +66,11 @@ printer's spec sheet.
     check.
 12. Send with a cover note: files, size, quantity, finish list,
     profile used and anything unusual. Ask for a proof before the run.
-13. Check the proof against the file: colour, finish, trim, panel
+13. Work the dates back from delivery in working days, with the
+    printer's days from approved proof: files, proof, approval, run.
+    A table of day, step and owner goes in the cover note. Cut scope
+    (a finish, pages by whole signatures), never the proof.
+14. Check the proof against the file: colour, finish, trim, panel
     order. Done when the client's authorised user releases (release
     level, LEDGER 4a) and prints their name on the proof record.
     Nothing goes to press without the client's release.
@@ -117,7 +129,9 @@ after the medical director has cleared the claims.
 - Preflight run once, before the last change.
 - Fonts outlined before copy was final.
 - Finishes on the same layer as ink.
-- A proof compared by eye with a screen.
+- A proof compared by eye with a screen, or approved from a phone
+  photo: colour cannot be judged on a phone, so ask for a contract
+  proof on the job stock, signed by the client's authorised user.
 - No record of who released it.
 
 ## Effort expected

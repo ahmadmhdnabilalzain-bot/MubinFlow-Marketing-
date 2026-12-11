@@ -185,13 +185,13 @@ Playbooks, by job:
 - [Print hand-off](playbooks/hand-off-to-print.md): before any file leaves.
 - [After sign-off](playbooks/take-changes-after-signoff.md): late changes.
 - [Plan the book](playbooks/plan-the-book-print.md): a sewn book.
-  Example: [Noor Atelier](examples/noor-atelier-book-plan.md).
+  Example: [Hadaf Foundation](examples/hadaf-book-plan.md).
 - [Printed error](playbooks/handle-a-printed-error.md): a recall.
-  Example: [Hayat Optics](examples/hayat-optics-printed-error.md).
+  Example: [Lamsa Vet](examples/lamsa-printed-error.md).
 - [Large format](playbooks/plan-large-format-and-fleet.md): vans, facades.
-  Example: [Baraka](examples/fleet-and-facade-sizing.md).
+  Example: [Wahat](examples/wahat-fleet-and-facade-sizing.md).
 - [Small budget](playbooks/triage-a-small-budget.md): a tiny budget.
-  Example: [Dar Zaytoon](examples/small-budget-triage.md).
+  Example: [Warda Bakes](examples/warda-small-budget-triage.md).
 Frameworks:
 - [Profile order](frameworks/profile-core-order.md): read to order pages.
 - [Trade](frameworks/sector-trade.md): read for import, export, wholesale.

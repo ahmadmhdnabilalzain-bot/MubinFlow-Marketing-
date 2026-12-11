@@ -203,7 +203,7 @@ Templates, checklists, examples:
   regulated client's film.
 - [Trailer cut](examples/najd-trailer-cut.md),
   [live fix](examples/rahaal-live-fix.md),
-  [recitation](examples/nakhla-recitation-cut.md),
+  [recitation](examples/sidr-recitation-cut.md),
   [split brief](examples/zayna-split-brief.md),
   [batch plan](examples/wahat-batch-plan.md): worked examples.
 

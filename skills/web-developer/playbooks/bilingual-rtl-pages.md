@@ -47,6 +47,10 @@ translate and publish), brand fonts from the graphic-designer,
 8. **hreflang.** Each version lists itself and the other, plus
    `x-default`; links must be reciprocal or are ignored; URLs fully
    qualified; language first, then region (`ar`, `en`, `ar-AE`). [S51]
+   `x-default` names the page for a visitor whose language matches
+   none. Rule: for an Arabic-first site it points to the Arabic URL
+   of that page; if a language chooser page exists, it points to the
+   chooser. Both language versions list it. [judgment]
 9. **Forms.** Labels and errors in the page language; placeholders are
    hints. Keep the same field names and hidden fields in both languages
    so the CRM sees one structure; add a `language` field.
@@ -87,7 +91,11 @@ Use for any Arabic display line, a kinetic headline or a verse.
    how to describe a style, never a named hand. [judgment]
 3. **Line height 1.7 to 1.9 for text with marks**, 1.4 to 1.6 for a
    mark-free display line [judgment]; Arabic ascenders and descenders
-   run further than Latin ones. [S241] No italics (there is no Arabic
+   run further than Latin ones. [S241] Faces to test first for full
+   vowel marks: Amiri, Scheherazade New and Noto Naskh Arabic
+   [unverified: named from the open-font catalogues; test each file].
+   Cairo and Tajawal: test them before using marks [unverified].
+   No italics (there is no Arabic
    italic; a slanted face is a fake), no uppercase logic, no bold by
    smearing: load a true weight.
 4. **Never letter-spacing, never per-letter animation.** Letters join;
@@ -116,7 +124,12 @@ Use for any Arabic display line, a kinetic headline or a verse.
    Western digits for prices and phones, or Arabic-Indic for editorial
    text if the client's materials use them. [S241] Never mix in one
    block.
-8. **Browsers**: check in Safari on iPad and Chrome on Windows at
+8. **Browsers**: for iPad Safari the route is, in order: a real iPad
+   the client or team lends; a cloud real-device service; the WebKit
+   engine in the team's own browser tests with the iPad profile, which
+   is the engine, not the device. Write which route was used and never
+   write "tested on iPad" for the third. Check in Safari on iPad and
+   Chrome on Windows at
    eight widths, read the verse back letter for letter, and run the
    automated Arabic check (read-back and shaping), logged beside the
    string. No native-reader approval is claimed.

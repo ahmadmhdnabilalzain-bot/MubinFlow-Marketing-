@@ -181,8 +181,8 @@ performance lead has the sign-off request with checks attached.
 - [Campaign template](templates/email-campaign.md): read for `email-campaign`
 - [Report template](templates/lifecycle-report.md): read for `lifecycle-report`
 - [Assessment template](templates/assessment-lifecycle.md): outside look
-- [Mirsaal launch](examples/mirsaal-launch-send.md): finished launch plan
-- [Habbaq plan](examples/habbaq-micro-budget.md): finished micro plan
+- [Raha Kids launch](examples/raha-kids-launch-send.md): finished launch plan
+- [Fanar plan](examples/fanar-micro-budget.md): finished micro plan
 - [Rimal flows](examples/rimal-roastery-flows.md): finished e-commerce map
 - [Tharwa nurture](examples/tharwa-nurture-scoring.md): finished B2B map
 - [Sahaab WhatsApp](examples/sahaab-whatsapp-campaign.md): finished sheet

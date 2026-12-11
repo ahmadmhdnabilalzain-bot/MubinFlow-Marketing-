@@ -5,7 +5,7 @@ import {
   API_BASE, FILE_MAX_BYTES, INLINE_MAX_BYTES,
 } from "./source";
 import type { Http } from "./http";
-import { viaRelay } from "./relay";
+import { filesApi, realSleep, through, type Sleep } from "./files-api";
 
 export type Film =
   | { kind: "bytes"; bytes: Uint8Array; mime: string }
@@ -17,9 +17,6 @@ export type Said = { ok: true; text: string; usage?: Usage }
  * think and the most it may write (thinking counts as output). */
 export type Limits = { thinking: string; maxOut: number };
 export const DEFAULT_LIMITS: Limits = { thinking: "medium", maxOut: 8192 };
-
-const WAIT_MS = 5000;
-const WAIT_TURNS = 60;
 
 function json(t: string): unknown {
   try { return JSON.parse(t); } catch { return undefined; }
@@ -62,51 +59,12 @@ export type Gemini = {
 /** The adapter over an HTTP seam and a key opener (the key is read
  * for each call, never kept). */
 export function gemini(h0: Http, key: () => Promise<string | null>,
-  sleep: (ms: number) => Promise<void> =
-  (ms) => new Promise((r) => setTimeout(r, ms)),
+  sleep: Sleep = realSleep,
   inlineMax: number = INLINE_MAX_BYTES, relay?: string): Gemini {
   // With a relay every address goes to it, and no key is read or sent
   // here: the relay supplies the key header.
-  const h: Http = relay === undefined ? h0
-    : (r) => h0({ ...r, url: viaRelay(relay, r.url) });
+  const h = through(h0, relay);
   const head = (k: string) => (k ? { "x-goog-api-key": k } : {});
-
-  async function upload(k: string, f: Film & { kind: "bytes" },
-    signal?: AbortSignal): Promise<{ uri: string; name: string } | string> {
-    const n = f.bytes.length;
-    const s = await h({ method: "POST", url: `${API_BASE}/upload/v1beta/files`,
-      headers: { ...head(k), "X-Goog-Upload-Protocol": "resumable",
-        "X-Goog-Upload-Command": "start",
-        "X-Goog-Upload-Header-Content-Length": String(n),
-        "X-Goog-Upload-Header-Content-Type": f.mime,
-        "Content-Type": "application/json" },
-      body: JSON.stringify({ file: { display_name: "film" } }),
-      ...(signal ? { signal } : {}) });
-    const to = s.headers["x-goog-upload-url"];
-    if (s.status !== 200 || !to) return `upload refused (${s.status})`;
-    const u = await h({ method: "POST", url: to, headers: {
-      "Content-Length": String(n), "X-Goog-Upload-Offset": "0",
-      "X-Goog-Upload-Command": "upload, finalize" }, body: f.bytes,
-    ...(signal ? { signal } : {}) });
-    const file = (json(u.text) as { file?: { uri?: unknown;
-      name?: unknown } })?.file;
-    if (u.status !== 200 || typeof file?.uri !== "string"
-      || typeof file.name !== "string") return "upload gave no file";
-    return { uri: file.uri, name: file.name };
-  }
-
-  async function ready(k: string, name: string, signal?: AbortSignal):
-  Promise<string | null> {
-    for (let i = 0; i < WAIT_TURNS; i++) {
-      const r = await h({ method: "GET", url: `${API_BASE}/v1beta/${name}`,
-        headers: head(k), ...(signal ? { signal } : {}) });
-      const st = (json(r.text) as { state?: unknown })?.state;
-      if (st === "ACTIVE") return null;
-      if (st === "FAILED") return "the provider could not process the file";
-      await sleep(WAIT_MS);
-    }
-    return "the provider did not finish processing the file in time";
-  }
 
   async function ask(k: string, part: object, model: string,
     prompt: string, signal?: AbortSignal, lim: Limits = DEFAULT_LIMITS):
@@ -140,17 +98,10 @@ export function gemini(h0: Http, key: () => Promise<string | null>,
       return ask(k, { type: "video", data, mime_type: film.mime },
         model, prompt, signal, lim);
     }
-    const up = await upload(k, film, signal);
-    if (typeof up === "string") return { ok: false, why: up };
-    try {
-      const bad = await ready(k, up.name, signal);
-      if (bad) return { ok: false, why: bad };
-      return await ask(k, { type: "video", uri: up.uri,
-        mime_type: film.mime }, model, prompt, signal, lim);
-    } finally {
-      await h({ method: "DELETE", url: `${API_BASE}/v1beta/${up.name}`,
-        headers: head(k) }).catch(() => undefined);
-    }
+    const held = await filesApi(h, k, sleep).withFile(film.bytes,
+      film.mime, signal, (uri) => ask(k, { type: "video", uri,
+        mime_type: film.mime }, model, prompt, signal, lim));
+    return held.ok ? held.value : { ok: false, why: held.why };
   }
   return { say };
 }

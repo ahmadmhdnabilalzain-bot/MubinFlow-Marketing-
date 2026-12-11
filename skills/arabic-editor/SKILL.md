@@ -81,6 +81,11 @@ Default level 1 until a wider one is set under the release rules.
   level 2 or 3; the sheet, once the reader panel has passed it.
 - **Account Manager**: whatever only the client can settle (its own names,
   claims); a missing sheet entry; a doubtful rule on dialect or claims.
+- **Creative Director unreachable at a print cut-off**: the Account
+  Manager, then the client's authorised user through them; the editor
+  never releases. Removing a level 1 line and re-reading the changed
+  lines may ship as "pass with fixes on changed lines"; see
+  [written copy](playbooks/review-written-copy.md).
 
 ## Router
 

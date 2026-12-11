@@ -17,13 +17,23 @@ arrives in Arabic and another in English.
 2. Do not pick one stakeholder and do not merge. Two sets of conflicting
    decisions make two films, each with its own timing: V1 and V2. Name
    them by what they differ in.
-3. For each version time the words on screen from the phrase table of its
-   own voice. Hold = 0.3 s plus 0.25 s a word (English) or 0.3 s plus
-   0.3 s a word (Arabic), plus 12 frames for a number or a price, in
-   frames. Check each hold sits inside its voice phrase. A bilingual
-   stack on one line would hold the longer plus 0.5 s: if that fills the
-   whole phrase, there is no clearing frame, refuse it; it is unreadable
+3. For each version time the words on screen from the phrase table of
+   its own voice. Hold = 0.3 s plus 0.25 s a word (English) or 0.3 s
+   plus 0.3 s a word (Arabic), plus 12 frames for a number or a price,
+   in frames. Which word count: the count of the draft in the language
+   that is on screen. When each language has its own draft, the
+   on-screen text takes its own draft's phrase counts, not the voice
+   draft's; the voice draft sets only the phrase window (start and
+   length) the hold must sit inside. Check each hold sits inside its
+   voice phrase. Two languages shown together: stacked at once, the hold
+   is the longer of the two plus 0.5 s (12 frames); one after the other
+   inside the phrase, it is the sum of both holds plus 12 clear frames.
+   Write both sums against the phrase. If either fills the phrase or
+   leaves under the 20-frame clearing floor, refuse it; it is unreadable
    on a phone. Use one language on screen per version.
+   Method: hold (frames) = round(24 x (0.3 + rate x words)) + 12 if a
+   number; stacked = longer + 12; sequence = sum + 12; compare to the
+   phrase length.
 4. Digits and currency follow the brand sheet: Arabic-Indic digits and
    the Arabic currency mark in Arabic lines, Western digits and the Latin
    code in English lines. Look at each Arabic line after render for order

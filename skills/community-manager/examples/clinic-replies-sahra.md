@@ -21,5 +21,16 @@ released rules; the clinic releases every health reply. Method:
   "We cannot discuss any person's care. If you would like to contact the
   clinic, please call <number>." Logged, passed to the clinic contact today)
 
+- Google 1 star from a profile with no photo, naming a rival clinic's
+  "better" doctors (Class, level: suspected competitor review, 2; Reply: none
+  yet; evidence saved, flagged to the Account Manager, platform report by
+  its own steps; never accuse the reviewer in public)
+- Google review that names another patient and their phone number (Class,
+  level: personal data, 2; Reply: none to the poster in public; report the
+  review for personal data, tell the clinic contact today)
+
+Method: class first, then the lowest level the facts support, then the
+line; a review is never deleted by you.
+
 Each reply is under 60 words, names no treatment, outcome or surname,
 offers nothing, and is logged with class, level and both times.

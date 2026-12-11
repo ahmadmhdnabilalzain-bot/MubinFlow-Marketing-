@@ -184,7 +184,7 @@ export function queuedRunner(db: SqlRunner,
       if (o.background) return marketingRefuse("pending", "the run is "
         + "in the queue");
       if (now() > until) return u && (u.startedMs === null
-        || (u.state === "held" && (u.heldReason ?? "").startsWith("budget:")))
+        || (u.state === "held" && waits(u.heldReason)))
         ? marketingRefuse("not-started", "the run is still waiting in "
           + "the queue")
         : marketingRefuse("unavailable", "the run started and did not "
@@ -208,6 +208,11 @@ export function queuedRunner(db: SqlRunner,
   } };
 }
 
+/** A unit held for the day's budget or for payment is not failed: it
+ * waits, and goes by itself. */
+const waits = (reason: string | null): boolean =>
+  /^(budget|payment):/.test(reason ?? "");
+
 type Ended = ReturnType<MarketingRunner["run"]> extends Promise<infer A>
   ? A : never;
 
@@ -218,8 +223,7 @@ function endOf(u: Unit | null): Ended | undefined {
     return run ? marketingOk({ run: run as never })
       : marketingRefuse("unavailable", "the run left no record");
   }
-  const budgetHeld = u?.state === "held"
-    && (u.heldReason ?? "").startsWith("budget:");
+  const budgetHeld = u?.state === "held" && waits(u.heldReason);
   if (u?.state === "failed" || (u?.state === "held" && !budgetHeld)) {
     return marketingRefuse("unavailable", `the run did not finish: `
       + `${u.state === "held" ? u.heldReason : u.lastCause}`);

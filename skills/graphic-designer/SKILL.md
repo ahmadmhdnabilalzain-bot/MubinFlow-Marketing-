@@ -148,12 +148,17 @@ Playbooks (one per job):
 - [Art direction](playbooks/art-direction-and-junior-review.md): read to
   review juniors.
 - [Estimate](playbooks/scope-and-estimate-design.md): read to size and date.
+- [Incident](playbooks/incident-response.md): read when a live asset is wrong.
 Craft reference, read on need:
 - [Hierarchy and grids](frameworks/hierarchy.md): read when composing a layout.
 - [Type](frameworks/type.md), [Colour](frameworks/colour.md): read to set each.
 - [Small screens](frameworks/small-screen.md): read to stop a thumb.
 - [Text in images](frameworks/text-in-images.md): read for words on a graphic.
 - [Formats](frameworks/formats.md), [Print](frameworks/print.md): read for each.
+- [Large format](frameworks/large-format-and-objects.md): read for a
+  bulletin, a painted object, one art on many sizes.
+- [Photo release](frameworks/photo-release.md): read before a real person
+  appears in a picture.
 - [Accessibility](frameworks/accessibility.md): read for alt text and motion.
 - [WCAG 2.2](frameworks/wcag-22-design.md): read for the 2.2 design tests.
 - [Responsive](frameworks/responsive-layout.md): read for breakpoints, targets.
@@ -196,6 +201,7 @@ Templates, checklists, examples:
 - [Pre-hand-off](checklists/pre-handoff.md): read before every submission.
 - [Review check](checklists/review-check.md): read when reviewing others' work.
 - [Tharwa assessment](examples/assessment-design-tharwa.md): read for one.
+- [Fault on live assets](examples/incident-qahwa.md): read for the incident.
 - [Roastery carousel](examples/rimal-carousel.md): read for a bilingual spec.
 - [Clinic variations](examples/sahaab-variations.md): read for a regulated set.
 - [Home care banners](examples/daleel-banners.md): read for animated banners.

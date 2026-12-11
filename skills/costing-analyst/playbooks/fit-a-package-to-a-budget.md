@@ -1,7 +1,7 @@
 # Playbook: fit a package to a budget
 
 ## Trigger
-A client states what the agency may charge: "AED 7,000, VAT
+A client states what the agency may charge: "AED 4,800, VAT
 included", "no more than AED 500". The costing desk finds a package
 that fits and a price that follows cost x 5.
 

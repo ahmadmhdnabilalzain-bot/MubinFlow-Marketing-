@@ -1,48 +1,59 @@
-# Worked example: Noor Botanics, AED 6,000 to decide AED 360,000
+# Worked example: Lamsa Candles, AED 4,500 to decide AED 240,000
 
-Client: Noor Botanics (fictional skincare shop). Two ads, A and B,
-tested with AED 6,000. The owner asks whether to put AED 90,000 into
-B. Figures invented.
+Client: Lamsa Candles (fictional home-fragrance shop). Two ads, A
+and B, tested with AED 4,500 already spent. The owner asks whether
+to put AED 60,000 into B. Figures invented.
 
-## Break-even
-Average order AED 420 x 55% margin = AED 231 a order; break-even
-ROAS 1.82.
+## 1. Break-even
+Method: average order x contribution margin, then 1 / margin.
+Average order AED 310 x 48% margin = AED 148.8 a order; break-even
+ROAS 1 / 0.48 = 2.08.
 
-## Shop orders against platform claims
+## 2. Shop orders against platform claims
 | Arm | Spend | Platform purchases | Shop orders | Cost per order |
 |---|---|---|---|---|
-| A | AED 2,900 | 5 | 4 | AED 725 |
-| B | AED 3,100 | 9 | 7 | AED 443 |
-| Both | AED 6,000 | 14 | 11 | AED 545 |
-B's platform ROAS is 1.2, below 1.82 even by the platform's own
-count. On shop orders B returns 7 x 231 / 3,100 = 0.52 contribution
-per AED.
+| A | AED 2,200 | 6 | 4 | AED 550 |
+| B | AED 2,300 | 8 | 6 | AED 383 |
+| Both | AED 4,500 | 14 | 10 | AED 450 |
+B's shop-order return is 6 x 148.8 / 2,300 = 0.39 contribution per
+AED.
 
-## Exact range and the difference
-7 shop orders: 2.8 to 14.4, so B costs AED 215 to about 1,100 an
-order, and break-even AED 231 sits inside. A 5 against B 9 purchases
-on about 1,390 and 1,500 clicks: 0.36% against 0.60%, difference
-0.24 points, interval -0.26 to +0.74, p near 0.35: unproven. Settling
-it needs about 13,000 clicks an arm, near AED 55,000: not worth it.
+## 3. Exact range and the difference
+Method: exact range for the count, spend over each end; then the
+difference of rates with its interval.
+6 shop orders: 2.2 to 13.1, so B costs AED 176 to about 1,045 an
+order. Break-even AED 149 sits below the whole range: B does not pay
+at this offer, even at the kind end. A 6 against B 8 purchases on
+1,250 and 1,310 clicks: 0.48% against 0.61%, difference 0.13 points,
+interval -0.44 to +0.70, p near 0.65: the ads are not told apart.
+Settling it needs about 51,000 clicks an arm, near AED 90,000 an
+arm: not worth it.
 
-## Plan
-Test a bolder change (an offer or a bundle, a new landing page).
-Judge first on add-to-cart and checkout starts with 30 or more
-events, then on orders.
-| Stage | Spend | Stop-loss | Gate |
+## 4. Plan: what is at risk
+Method: at risk = spent so far + the next stage, as a share of the
+budget in question.
+| Row | Spend | Stop-loss | Gate |
 |---|---|---|---|
-| 1 (2 weeks) | AED 12,000 | stop at 12,000 | see gate |
-| Total at risk | AED 18,000 (5% of 360,000) | | |
-
-Gate to the next stage: 25 or more shop orders at or below AED 231,
-or a stated repeat-rate case.
+| Spent so far | AED 4,500 | sunk | |
+| 1 (2 weeks) | AED 9,000 | stop at 9,000 | see gate |
+| Total at risk | AED 13,500 (5.6% of 240,000) | | |
+Test a bolder change (a gift bundle, a new landing page). Judge
+first on add-to-cart and checkout starts with 30 or more events,
+then on orders.
+Gate to release stage 2: 40 or more shop orders at or below AED 149.
+Early stop: halfway through the stage (AED 4,500 spent) stop if the
+exact upper limit of the order count cannot reach spend / break-even
+= 4,500 / 149 = 30.2. Upper limits: 19 orders give 29.7, 20 give
+30.9, so 19 or fewer orders stops the stage there, saving AED 4,500.
 Not known: repeat rate and refund rate; asked of the owner.
 
-## Weekly report
+## 5. Weekly report
 Spend, shop orders, revenue ex VAT, cost per order, break-even.
 
-## Reply to the owner
-"Thank you for the clear numbers. With 11 orders we cannot say which
-ad is better, and neither pays at today's cost. I would not put AED
-90,000 in B. I suggest AED 12,000 on a bolder offer for two weeks,
-at most AED 18,000 at risk. The spend is your decision."
+## 6. Reply to the owner
+"Thank you for the clear numbers. With 10 orders we cannot tell the
+ads apart, and neither pays at today's cost. I would not put AED
+60,000 in B. I suggest AED 9,000 on a bundle offer for two weeks,
+with AED 13,500 at risk in all, and a stop at the halfway mark if
+orders lag. The spend is your decision."
+Verified: 2026-12-11.

@@ -144,7 +144,9 @@ and gates, and no winner called on nine purchases.
   55,000, not worth it; so test a bolder change (offer, bundle,
   landing page), judged first on add-to-cart and checkout starts with
   30 or more events and then on orders; staged gates with stop-loss:
-  next two weeks AED 12,000, total at risk AED 18,000, 5% of 360,000;
+  spent so far AED 6,000 plus next stage AED 12,000 gives total at
+  risk AED 18,000, 5% of 360,000, with an early stop (halfway, stop
+  if orders cannot reach spend / AED 231);
   next stage only with 25 or more shop orders at or below AED 231, or
   a stated repeat-rate case; asks repeat rate and refund rate; weekly
   report cut to five metrics from shop orders; reply to the owner is

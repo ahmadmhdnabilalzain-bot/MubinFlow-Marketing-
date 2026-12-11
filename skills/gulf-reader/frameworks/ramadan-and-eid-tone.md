@@ -73,6 +73,10 @@ Run these against every line of a seasonal set before tone.
 - **Laylat al-Qadr as a pun** ("the night of power" turned into a
   price): level 1, `refused-risky`. The night is sacred; no price,
   rhyme or product beside it.
+- **A sacred opener beside an offer** (`بسم الله` or `الحمد لله`
+  with a discount in the same line): level 1, `refused-risky`; the
+  same-day message goes to the Creative Director. Greeting the month
+  is fine; opening a sale with God's name is not.
 - **A line on whether to fast** ("you need not fast to enjoy"): level
   1 or 2, `refused-risky`. A brand does not rule on a duty.
 - **Charity or zakat as a discount** ("give five dirhams, get ten per

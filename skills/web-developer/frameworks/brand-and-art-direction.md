@@ -31,8 +31,9 @@ Verified: 2026-12-10
    change by the web-developer.
 3. **Choose type for both scripts.** One family that has Latin and
    Arabic, or a matched pair; at most two families and 2 to 3 weights
-   per script, to hold font weight under budget (about 100 to 150 KB
-   of font data). [judgment] See [media and fonts](media-and-fonts.md).
+   per script, to hold font weight under budget (60 KB landing page,
+   100 KB store page: the performance budget). [judgment] See
+   [media and fonts](media-and-fonts.md).
 4. **Build the type scale** (see
    [design system](design-system-and-tokens.md)); Arabic gets its own
    line height and a slightly larger size, since Arabic at the same

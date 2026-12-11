@@ -164,7 +164,7 @@ capacity to the Operations Manager.
 ### Examples
 - [Proposal, Tharwa](examples/proposal-tharwa-advisory.md): a finished one.
 - [Scorecard](examples/scorecard-example.md): a finished month.
-- [Tender response](examples/tender-response-sahil.md): a tender answered.
+- [Tender response](examples/tender-response-bahar.md): a tender answered.
 - [Decline note](examples/decline-note-sahaab.md): read to decline a pitch.
 - [Positioning case](examples/positioning-and-catalogue-case.md): a worked
   catalogue and position decision.

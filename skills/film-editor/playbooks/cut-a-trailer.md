@@ -25,10 +25,15 @@ cards needed with their minimum frames; the platforms and the licence row.
    speed range) gives clean / 0.9 frames, and a slower shot is no cure for
    a fault. Say so with the numbers, and do not fill the gap with loops,
    reverse or slow motion.
-4. Choose a length that fits: whole bars of the track. A bar is four beats
-   (4 x 24 x 60 / BPM frames); the length is whole bars of it, leaving
-   at least 10 per cent of the clean frames unused for handles and choice.
-   Offer it, with the shortfall, to the Director.
+4. Choose a length that fits: whole bars of the track. Rule: the
+   picture needed must not exceed 90 per cent of the clean frames, so
+   at least 10 per cent stay unused for handles and choice.
+   Method: bar = 4 x 24 x 60 / BPM frames; reserve = clean x 0.1;
+   room = clean - reserve; the longest whole-bar length whose picture
+   (bars x bar frames - cards) is at most room. Write bars, frames,
+   picture, the share of clean used and the frames spare for each bar
+   count tried, and the first one over. Offer the longest that passes
+   to the Director, with the shortfall against the length asked.
 5. Lay the sections from the track: quiet bars are set-up, build bars are
    act 2, the drop is the title, the full bars are the montage, the break
    is the button and the date. Write the timeline frame of each.
@@ -69,7 +74,8 @@ cards needed with their minimum frames; the platforms and the licence row.
 
 ## Quality gate
 
-Frames add to the length; every cut sits inside a window and on a beat or
+Frames add to the length; the picture is 90 per cent of the clean
+frames or less; every cut sits inside a window and on a beat or
 says why; sections match the bars; flashes per second are counted.
 
 ## Failure modes
