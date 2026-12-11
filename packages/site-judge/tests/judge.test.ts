@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { findChromium } from "../../site-look/src/chromium";
 import { HEADINGS, judge, sheet, fpsFrom, inpFrom, pageUrl }
   from "../src/index";
+import { fromCaller, startDir } from "../src/paths";
 
 const FIX = join(import.meta.dirname, "fixture");
 
@@ -107,5 +108,16 @@ describe.skipIf(!findChromium())("judge a fixture site", () => {
   it("refuses a remote address", async () => {
     await expect(judge({ url: "https://example.com/", out: "x" }))
       .rejects.toThrow(/local/);
+  });
+});
+
+describe("caller paths", () => {
+  it("resolves against INIT_CWD, else the process folder", () => {
+    expect(startDir({ INIT_CWD: "/work" }, "/pkg")).toBe("/work");
+    expect(startDir({}, "/pkg")).toBe("/pkg");
+    expect(fromCaller("out/x", { INIT_CWD: "/work" }, "/pkg"))
+      .toBe("/work/out/x");
+    expect(fromCaller("/abs/y", { INIT_CWD: "/work" }, "/pkg"))
+      .toBe("/abs/y");
   });
 });
