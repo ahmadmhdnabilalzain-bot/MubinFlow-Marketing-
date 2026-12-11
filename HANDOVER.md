@@ -170,7 +170,7 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ### Exam results index (baseline, written screen)
 
-Updated 17:21 UTC. Handed in: 25 of 31.
+Updated 17:21 UTC. Handed in: 26 of 31.
 
 - Where: private repo `mubinflow-exams`, branch `main`, folder
   `results/`. Start with `results/README.md` (how the exam was
@@ -205,7 +205,7 @@ Updated 17:21 UTC. Handed in: 25 of 31.
 | g07 | generation-specialist | handed in | 52/52 | 17:04 |
 | g08 | colourist | handed in | 52/52 | 17:18 |
 | g08 | sound-designer | sitting | - | - |
-| g08 | compositor | sitting | - | - |
+| g08 | compositor | handed in | 52/52 | 17:21 |
 | g09 | performance-lead | handed in | 52/52 | 17:18 |
 | g09 | marketing-analyst | handed in | 52/52 | 17:18 |
 | g09 | costing-analyst | handed in | 52/52 | 17:16 |
