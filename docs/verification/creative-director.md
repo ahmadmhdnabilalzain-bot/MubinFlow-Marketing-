@@ -135,6 +135,8 @@ checked anything here.
 - Sources: all 94 are cited by at least one file; none was removed.
 - Skill matrix `skill-matrix-creative-director.md` rewritten with a
   "Taught in" field on each of its 18 rows; state marks unchanged.
+  Round 59: split in two files under 300 lines, rows CD01 to CD09
+  and CD10 to CD18 (`creative-director-matrix-part-2.md`), linked.
 - Checks run: validate-pack PASS (73 files, 8871 lines), check-lines
   and the tool tests, see the round report.
 - Left as found: `frameworks/freelancers-studios-talent.md` says
