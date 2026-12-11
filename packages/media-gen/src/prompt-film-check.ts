@@ -18,13 +18,15 @@ export const MODES: Record<FilmFamily, FilmMode[]> = {
   wan: ["text", "image", "references"],
   "happy-wan": ["text", "image", "references", "edit", "extend"],
   "cinema-studio": ["text", "references", "edit", "extend"],
-  "minimax": ["text", "image", "frames"],
+  "minimax": ["text", "image", "frames", "references"],
 };
 
 /** Families that take several shots in one clip (maker guides and
- * the samples' shot lists). The rest take one shot per clip. */
+ * the samples' shot lists). The rest take one shot per clip. Kling
+ * 3.0 and Wan document it; no multi-shot form is documented for
+ * MiniMax H3 (read 2026-12-11). */
 export const MULTI_SHOT = new Set<FilmFamily>(["seedance",
-  "happy-wan", "cinema-studio", "minimax"]);
+  "happy-wan", "cinema-studio", "kling", "wan"]);
 
 export type Canon = {
   size: string; angle?: string | undefined; move: string;

@@ -34,11 +34,19 @@ describe("veo dialect", () => {
     expect(r.fields).toMatchObject({ aspect_ratio: "16:9",
       duration: 8, generate_audio: false });
   });
-  it("warns that speech is not in the maker's form", () => {
-    const r = veo({ shots: [shot({ lines: [{ speaker: "Baker",
+  it("writes speech in the maker's form and does not warn", () => {
+    const r = veo({ shots: [shot({ lines: [{ speaker: "the baker",
       text: "Still warm" }] })] });
     if (!r.ok) throw new Error("refused");
-    expect(codes(r, "warnings")).toContain("fault-dialogue-form");
+    expect(r.prompt).toContain("The baker says: Still warm.");
+    expect(r.prompt).not.toMatch(/[{}]/);
+    expect(codes(r, "warnings")).not.toContain("fault-dialogue-form");
+  });
+  it("leaves other families' braced speech as it was", () => {
+    const r = buildPrompt(film({ family: "kling", shots: [shot({
+      lines: [{ speaker: "the baker", text: "Still warm" }] })] }));
+    if (!r.ok) throw new Error("refused");
+    expect(r.prompt).toContain('{the baker: "Still warm"}');
   });
   it("refuses a length or ratio the maker does not offer", () => {
     expect(veo({ seconds: 5 }).ok).toBe(false);

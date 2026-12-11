@@ -19,8 +19,15 @@ export function cameraPhrase(c: Canon, degrees?: number): string {
   return `${sp}${deg}${c.move}`;
 }
 
-const lines = (s: Shot): string => (s.lines ?? [])
-  .map((l) => ` {${l.speaker}: "${l.text}"}`).join("");
+const stop = (t: string) => /[.!?]$/.test(t.trim()) ? t.trim()
+  : `${t.trim()}.`;
+
+/** Spoken lines. Veo's guide writes `the man says: Where is it?`;
+ * every other family keeps the braced form. */
+const lines = (s: Shot, family: string): string => (s.lines ?? [])
+  .map((l) => family === "veo"
+    ? ` ${cap(l.speaker)} says: ${stop(l.text)}`
+    : ` {${l.speaker}: "${l.text}"}`).join("");
 
 /** The move, with where it starts and where it ends when known. */
 function moveText(s: Shot, c: Canon): string {
@@ -53,7 +60,7 @@ export function shotText(s: Shot, c: Canon, n: number, total: number,
   const end = s.endState === undefined ? ""
     : ` Ends on: ${s.endState}.`;
   return `${head}${framing}. Camera: ${moveText(s, c)}. `
-    + `${actionText(s)}${place}${light}${lines(s)}${end}`;
+    + `${actionText(s)}${place}${light}${lines(s, d.family)}${end}`;
 }
 
 /** What must stay as it is: across the cut of a multi-shot clip, the

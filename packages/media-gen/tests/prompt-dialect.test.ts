@@ -57,19 +57,20 @@ describe("film dialects", () => {
     expect(r.prompt).toContain("Opening frame: as in @Image 1.");
     expect(r.fields.mode).toBe("omni_reference");
   });
-  it("minimax writes shots and a style line in the maker's form", () => {
-    const r = ok(buildPrompt(two("minimax", { style:
-      "cream paper, charcoal line, nothing is rendered in 3D" })));
-    expect(r.prompt).toContain("Shot 1. Medium shot.");
+  it("minimax writes one shot and a style line in the maker's form", () => {
+    const r = ok(buildPrompt(film({ family: "minimax", seconds: 8,
+      style: "cream paper, charcoal line, nothing is rendered in 3D" })));
+    expect(r.prompt).toContain("Medium shot.");
     expect(r.prompt).toContain("Style: cream paper");
     expect(r.prompt).toContain("The lighting stays constant.");
     expect(codes(r, "warnings")).not.toContain("fault-material");
   });
   it("minimax warns of a flat look with no material rule", () => {
-    const r = ok(buildPrompt(two("minimax", { style: "paper cut-out" })));
+    const r = ok(buildPrompt(film({ family: "minimax", seconds: 8,
+      style: "paper cut-out" })));
     expect(codes(r, "warnings")).toContain("fault-material");
   });
-  it("minimax takes 15 seconds and no more, and no film reference", () => {
+  it("minimax takes 15 seconds and no more", () => {
     expect(buildPrompt(film({ family: "minimax", seconds: 16 })).ok)
       .toBe(false);
   });

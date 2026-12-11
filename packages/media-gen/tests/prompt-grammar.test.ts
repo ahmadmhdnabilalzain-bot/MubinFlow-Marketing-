@@ -49,7 +49,7 @@ describe("one spec, every family", () => {
     const both = [spec, shot({ size: "close-up", move: "locked",
       half: true, seconds: 3 })];
     const a = make("seedance", { shots: both }).prompt;
-    const b = make("minimax", { shots: both }).prompt;
+    const b = make("wan", { shots: both }).prompt;
     expect(a).not.toEqual(b);
     for (const fact of ["baker", "timer has rung", "push-in",
       "steam rising"]) {

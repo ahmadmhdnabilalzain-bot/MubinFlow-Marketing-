@@ -34,9 +34,14 @@ describe("minimax, from the maker's notes", () => {
     expect(buildPrompt(film({ family: "minimax", seconds: 16 })).ok)
       .toBe(false);
   });
-  it("warns of several shots and of speech in a short clip", () => {
-    const r = m({ seconds: 8, shots: [shot(), shot({ half: true })] });
-    expect(codes(r, "warnings")).toContain("fault-multishot");
+  it("refuses several shots: none is documented for H3", () => {
+    const r = buildPrompt(film({ family: "minimax", seconds: 8,
+      shots: [shot(), shot({ half: true })] }));
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.refusals.map((x) => x.code))
+      .toContain("one-shot");
+  });
+  it("warns of speech in a short clip", () => {
     const d = m({ shots: [shot({ lines: [{ speaker: "Baker",
       text: "Fresh." }] })] });
     expect(codes(d, "warnings")).toContain("fault-dialogue");
