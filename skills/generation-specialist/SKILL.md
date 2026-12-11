@@ -153,8 +153,8 @@ Frameworks:
 - [Method evidence](frameworks/prompt-method-evidence.md): 216 rows.
 - [Prompt reverse](frameworks/prompt-reverse.md): read to take any
   reference apart into the same layers and make its idea, not its copy.
-- [Model facts](frameworks/model-facts.md): the dated table; [unit
-  prices](frameworks/unit-prices.md).
+- [Model facts](frameworks/model-facts.md): dated table;
+  [unit prices](frameworks/unit-prices.md).
 - [AI chain](frameworks/ai-production-chain.md): whose each step is.
 - [Release gate](frameworks/automation-and-release-gate.md): pipelines;
   [tools outside](frameworks/tools-outside-the-route.md): ComfyUI, Blender.
@@ -247,5 +247,4 @@ Shared: [media-generation](../media-generation/SKILL.md),
 [platform-specs](../platform-specs/SKILL.md),
 [uae-market](../uae-market/SKILL.md).
 
-Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
-clichés, benchmark and score sheet.
+Load [taste](../taste/SKILL.md) when making or checking work (slop lists, scores).
