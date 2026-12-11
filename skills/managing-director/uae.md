@@ -124,7 +124,7 @@ official page was opened.
   dirham at 3.6725. SAR per AED is 3.75 over 3.6725, about 1.0211. [unverified]
   The central bank page opened [S69] gives no rate.
 - Price of record in AED; show SAR beside it at the pegs. Worked: AED
-  159,000 a month times 1.0211 is about SAR 162,360. The invoice
+  88,000 a month times 1.0211 is about SAR 89,860. The invoice
   currency is a contract term; if SAR, state the rate and the date.
 - VAT: Saudi VAT is 15% (see [gcc-markets](../gcc-markets/SKILL.md),
   Saudi commerce), against the UAE's 5%. Show it on its own line. Its
@@ -140,9 +140,10 @@ official page was opened.
   agent does not sign and does not approve its own Arabic: the
   attested-usage sheet is filed and the owner releases it. Saudi
   courts work in Arabic, so the Arabic text decides. [unverified]
-- Payment: net 90 on AED 1,908,000 a year leaves about AED 477,000
-  unpaid at any time. Offer net 30 or the first month in advance, or
-  price the financing in a new sheet.
+- Payment: net 90 on AED 1,056,000 a year leaves about AED 264,000
+  unpaid at any time (fee over 12, times 90 over 30). Offer net 30
+  or the first month in advance, or price the financing in a new
+  sheet.
 - Concentration: a Saudi client above 20% of revenue is amber; above
   25% needs a reduction plan ([agency economics](
   frameworks/agency-economics.md)).

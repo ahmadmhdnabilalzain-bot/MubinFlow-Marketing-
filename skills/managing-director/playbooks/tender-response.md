@@ -94,7 +94,7 @@ Sheet times five per month and per year; fee over media; rival fee less
 your cost over its fee; share of concentration after the win;
 float (see [media money](
 ../frameworks/media-money-and-transparency.md)). Worked example:
-[tender, Sahil Resorts](../examples/tender-response-sahil.md).
+[tender, Bahar Marinas](../examples/tender-response-bahar.md).
 
 ## Quality gate
 

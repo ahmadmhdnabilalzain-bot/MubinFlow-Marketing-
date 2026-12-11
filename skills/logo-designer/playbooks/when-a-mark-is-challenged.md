@@ -141,7 +141,7 @@ The deadline is split honestly. The change order is named as one.
 
 The reply, the written account, the gap analysis, the placeholder
 box, the change order request to the Costing Analyst, the job log
-entry. Worked example: [Jisr challenge](../examples/jisr-challenge.md).
+entry. Worked example: [Hasad challenge](../examples/hasad-challenge.md).
 
 ## Failure modes
 

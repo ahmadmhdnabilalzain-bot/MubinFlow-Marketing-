@@ -99,7 +99,7 @@ Playbooks:
 - [Read a crisis reply set](playbooks/read-a-crisis-reply-set.md): read
   when replies to a recall, fault or public complaint need a read;
   holds claims, retorts and accent mimicry. Example:
-  [Qatra recall replies](examples/qatra-recall-reply-read.md).
+  [Hayyak double-charge replies](examples/hayyak-double-charge-reply-read.md).
 - [Read what a Gulf audience says](playbooks/read-what-a-gulf-audience-says.md):
   read when comments or replies need reading; links the
   [listening pack](../social-listening/SKILL.md).

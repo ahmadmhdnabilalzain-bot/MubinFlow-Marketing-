@@ -16,8 +16,8 @@ is "approve with changes".
 
 Run first; a fail returns the strategy.
 
-- [ ] Ceiling on sales: units available times price. Stock of 4,000 at
-      AED 640 caps sales at AED 2,560,000; a goal of AED 6,000,000 is
+- [ ] Ceiling on sales: units available times price. Stock of 1,200 at
+      AED 210 caps sales at AED 252,000; a goal of AED 400,000 is
       beyond it. Same test for appointments (chairs times hours),
       deliveries (vehicles times slots) and seats.
 - [ ] Goal is at or under the ceiling, with a sell-through the
@@ -38,12 +38,13 @@ Method: contribution if everything sells, against the media.
    pause at 1.5 times the ceiling for 14 days, applied by the channel
    owner.
 
-Worked: 4,000 bottles, AED 359 contribution: AED 1,436,000 at
-sell-out. Media of AED 1,500,000 exceeds it. At the plan's AED 85 a
-sale, selling out needs 4,000 times 85, AED 340,000; AED 1.5m is
-about 4.4 times that. A defended range is AED 340,000 to 450,000, the
-upper end covering a cost per sale of about AED 112 (450,000 over
-4,000), still under the AED 359 ceiling.
+Worked: 1,200 tins, AED 96 contribution: AED 115,200 at sell-out.
+Media of AED 150,000 exceeds it. At the plan's AED 38 a sale,
+selling out needs 1,200 times 38, AED 45,600; AED 150,000 is about
+3.3 times that. A defended range is AED 45,600 to 60,000, the upper
+end covering a cost per sale of AED 50 (60,000 over 1,200), still
+under the AED 96 ceiling. Method: ceiling = units times contribution;
+need = units times planned cost per sale; refuse media above ceiling.
 
 ## Brief and evidence
 

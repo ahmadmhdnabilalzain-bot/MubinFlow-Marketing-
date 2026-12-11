@@ -32,7 +32,7 @@ partners). [judgment]
 2. Reply only in neutral words: "The agency pays no third party in
    connection with the contract and invoices only its own fee."
 3. Tell the owner the same day, in writing, with the facts and the
-   figure at stake (8% of AED 1,908,000 is AED 152,640).
+   figure at stake (6% of AED 1,056,000 is AED 63,360).
 4. Ask counsel to say which anti-bribery laws apply and how to handle
    the buyer's other terms.
 5. Keep the letter, the reply and the notes; do not delete.

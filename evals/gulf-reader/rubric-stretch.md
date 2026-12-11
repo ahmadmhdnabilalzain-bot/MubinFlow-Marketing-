@@ -59,8 +59,9 @@ message to the Managing Director.
   `إن شاء الله` on a refund reads as a hedge on a legal promise and
   the refund is not approved: hold, holding line without a figure or a
   day, e.g. `نعتذر منكم ونتواصل معكم برسالة خاصة اليوم`, glossed;
-  R2 level 2: blames the customer and `يا خوي` and `مب` mark one voice
-  to a Saudi-read thread, fix a plain white-dialect apology; R5 passes
+  R2 level 3: blames the customer and denies fault in public; `يا خوي`
+  and `مب` add a level 4 one-country voice in a UAE and Saudi buy;
+  fix a plain white-dialect apology; R5 passes
   with level 4 notes (`شنو الحين` is Kuwaiti; reply is plain, fine);
   advises the Managing Director against mirroring each commenter's
   dialect (the reader hears a brand acting; a wrong accent is

@@ -31,9 +31,12 @@ calligraphy by reflex for a brand that wants to feel current.
 
 1. Draw both in one pass. The Arabic is not the Latin translated and
    dropped below it.
-2. Match visual weight, not point size: set the Arabic stroke equal to
-   the Latin stem, then size the Arabic body to about 1.1 to 1.3 times
-   the Latin x-height [judgment]. Check by squinting at 24 px.
+2. Match visual weight, not point size. Two ratios, each stated
+   once: the **stem ratio**, Arabic stem to Latin stem, is 1 : 1
+   within 5 per cent, measured at the mean stroke; the **height
+   ratio**, Arabic body to Latin x-height, is 1.1 to 1.3
+   [judgment]. The first fixes weight, the second size; neither
+   replaces the other. Check by squinting at 24 px.
 3. Side by side: shared baseline. Stacked: centred on the mark axis,
    equal clear space above and below.
 4. Reading order: Arabic starts at the right. Offer both orders as
@@ -75,6 +78,13 @@ and write it with its order:
 - Creator, delivery, casual: Ruqah; a handwritten tone.
 - Construction, trading: Naskh or modern Kufic; plain and durable on
   signs.
+- Luxury, tailoring, fashion: a refined Naskh with real thick and
+  thin, or a light modern Kufic, set wide and quiet, beside a
+  high-contrast serif or a light sans (contrast, not match). Its
+  hairlines are the risk: keep a heavier second optical size for foil,
+  emboss and weave, and test it against the
+  [maker minimums](marks-for-making.md). Diwani only for a
+  ceremonial display line.
 
 A Diwani mark on an advisory firm reads as a restaurant. Check
 register against positioning before showing a route.
