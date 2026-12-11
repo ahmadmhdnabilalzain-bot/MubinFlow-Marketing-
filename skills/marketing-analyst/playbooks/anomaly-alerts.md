@@ -51,8 +51,9 @@ about 9 true and 50 false alerts, so 85% are false; with 1 fault in
    all alerts).
 2. Under 50% precision: add a minimum volume, require two signals
    (for example, zero events and a drop in sessions), or widen limits.
-3. A model cannot warn of a fault it never saw: keep a weekly human
-   look at the raw tracking-health tile.
+3. A model cannot warn of a fault it never saw: run a weekly
+   automated read of the raw tracking-health tile (`packages/watch`
+   health data), comparing raw counts with the last four weeks.
 
 ## Decision points
 - **Severity.** Critical: spend leaking, tracking down on live budget,

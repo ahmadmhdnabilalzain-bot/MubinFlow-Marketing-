@@ -36,8 +36,8 @@ See the commit for results of `validate-pack` and `check-lines`.
 ## What remains
 - Facts tagged `[unverified]` were not confirmed on an opened page
   (2026 Eid al-Adha date, TikTok limits, Search Console window,
-  click-to-WhatsApp reporting and similar). A reviewer should re-check
-  them.
+  click-to-WhatsApp reporting and similar). They are re-checked against an
+  opened page by the next automated source pass.
 - Platform limits change; the files carry a Verified date.
 - `sources.md` exceeds the old 300-line limit by design (80 sources).
 - Review pass: worked numbers recomputed by script; source ids
@@ -112,3 +112,8 @@ router scripts, `node tools/check-lines.mjs`.
   models inside analysis, sizing and list health) cover what the pack
   teaches and no row did. No state of M01 to M16 changed; no new run.
 - Still `[unverified]`: the items listed above, unchanged.
+- Round 60 (decision 4er): person lines reworded. Readers are now
+  `packages/reader-panel`, `packages/arabic-check`, `packages/listening`
+  and `packages/watch`. Tag, query and domain access is the client's;
+  releases are the client's (release level, LEDGER 4a). M17 to M20 stay
+  not built: knowledge only, no fixture.

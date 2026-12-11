@@ -74,7 +74,7 @@ type and weekday; a newsletter and a flash sale differ by nature.
 
 ## Tools
 - **Mailbox provider dashboards** (Gmail's Postmaster tool, Yahoo's
-  feedback loop): reputation and spam rate. A person with domain access
+  feedback loop): reputation and spam rate. The client's domain holder
   reads them and pastes the figures; the agent cannot log in. The help
   page for Postmaster could not be read on 2026-12-10
   `[unverified]`; thresholds above come from the sender guidelines.

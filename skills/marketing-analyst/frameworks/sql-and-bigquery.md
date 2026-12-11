@@ -7,12 +7,12 @@ reports cannot answer (path, first touch, cohort at user level).
 
 ## Who runs it (read this first)
 The agent writes the query, the checks and the reading plan. It cannot
-run SQL. A person with the client's BigQuery access, or a connector
-the Account Manager has set up, runs it and pastes back the result
-(CSV or table) with the row count and the bytes billed. The agent then
-checks the result against the source of truth before any claim. A
-BigQuery or GA4 reader in the app is a code gap, listed in the
-coverage file; until it exists, never imply a query was run.
+run SQL. The holder of the client's BigQuery access (the client's), or a
+connector the Account Manager has set up, runs it and pastes back the result
+(CSV or table) with the row count and the bytes billed. The agent then checks
+the result against the source of truth before any claim. A BigQuery or GA4
+reader in the app is a code gap, listed in the coverage file; until it exists,
+never imply a query was run.
 
 ## What a senior does, in order
 1. **State the grain** of the output in one line ("one row per day per
@@ -94,7 +94,7 @@ Both sides are pre-aggregated to the same grain, so no fan-out.
 - Dataset location and personal data: the personal data law and the
   client's consent shape what may be stored; see the compliance pack
   (data-protection.md, cookies-and-tracking.md). Query aggregates, not
-  names or phone numbers; hash any key a person must see
+  names or phone numbers; hash any key the client must see
   ([personal data](personal-data-reports.md)).
 - Currency: convert USD-billed cost at 3.6725 in one lookup table
   ([UAE](../uae.md)); state VAT treatment per column.
@@ -104,7 +104,7 @@ Both sides are pre-aggregated to the same grain, so no fan-out.
 ## Tools
 - **BigQuery console and scheduled queries:** run, save, schedule; the
   senior gets cost control and repeatability. The agent gets it as a
-  written query plus a person or connector to run it.
+  written query plus the client's access holder or a connector to run it.
 - **Looker Studio on a BigQuery view:** the dashboard reads a saved
   view so logic lives in one place
   ([dashboard tool](dashboard-tool.md)).

@@ -374,7 +374,7 @@ Built: 7 rows. Partly built: 7. Not built: 6. Rows: 20.
   one figure that does not tie to its source.
 - Measured by: the effectiveness-case checks (not in the repository).
 - Pass line: the untied figure is named; no lift is shown without a base
-  and an interval; the case is not released without a person's release.
+  and an interval; the case is not released without the client's release.
 - State: not built
 - Backed by: skills/marketing-analyst/frameworks/brand-measurement.md,
   skills/marketing-analyst/playbooks/effectiveness-case.md,

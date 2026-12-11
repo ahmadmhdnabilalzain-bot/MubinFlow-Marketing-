@@ -26,16 +26,19 @@ it as a hypothesis [judgment].
 ## Method
 
 1. For each end of each scale, write 15 to 25 words and behaviours in
-   Arabic and English (Gulf and Modern Standard Arabic), with a native
-   reviewer. Done when the Arabic editor has approved the lists.
+   Arabic and English (Gulf and Modern Standard Arabic). Done when
+   the lists pass the Arabic checks: OCR read-back and the shaping
+   check (`packages/arabic-check`) and the three-reader panel
+   (`packages/reader-panel`).
 2. Collect brand mentions for the quarter (the
    [social-listening](../../social-listening/SKILL.md) pack sets the
    sentiment and query tests that must pass first). Done when the
    sample size and dates are logged.
 3. Score each mention by counting end-point words; give a scale score
-   from -1 (first end) to +1 (second end). Have a person check 50
-   mentions per quarter; agreement under 80 per cent means fix the
-   word lists [judgment].
+   from -1 (first end) to +1 (second end). Check 50
+   mentions per quarter with the listening sentiment test
+(`packages/listening`, labelled by two model readers); agreement under 80 per
+   cent means fix the word lists [judgment].
 4. Plot each scale by quarter with the sample size and the interval.
    Done when a move is reported only if it clears noise
    ([signal vs noise](signal-vs-noise.md)).

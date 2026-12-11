@@ -74,10 +74,11 @@ say so and choose a bigger lever or a proxy.
 
 ## Tools
 - **Keyword planner, platform audience tools:** the demand figure. The
-  agent cannot log in; a person or the PPC specialist exports it.
+agent cannot log in; the client's account holder or the PPC specialist exports
+  it.
 - **Sheets:** the chain and score table
   ([spreadsheets](spreadsheet-methods.md)); the agent writes the
-  formulas and a person pastes the data.
+  formulas and the client's account holder pastes the data.
 - **Market reports:** read only what the web fetch tool can open;
   otherwise mark `[unverified]` and ask the Account Manager.
 
@@ -92,7 +93,7 @@ say so and choose a bigger lever or a proxy.
 ## Worked example: Sahaab Skin Clinic
 Decision: can the clinic reach 95 booked consultations a month from 55
 at AED 260 each, on AED 25,000 of media? Figures marked * are
-illustrative inputs a person must confirm from the planner.
+illustrative inputs the client must confirm from the planner.
 - Demand* 30,000 Dubai searches a month for the clinic's treatments.
 - Reachable share* 6 per cent = 1,800 clicks.
 - Click to booked consultation* 4 per cent = 72 bookings a month.

@@ -52,7 +52,7 @@ Rules `[judgment]`:
 - Weight to the UAE population mix of nationality and gender only if
   the panel's own quotas fail; see `uae.md`. Panel quality for Arabic
   and for blue-collar residents is thin; label the sample's coverage.
-Cost is the buyer's choice and a person's release (money): the analyst
+Cost is the buyer's choice and the owner's decision (money): the analyst
 writes the questionnaire, the sample rule and the pass line, not the
 purchase.
 

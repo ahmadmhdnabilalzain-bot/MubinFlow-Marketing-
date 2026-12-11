@@ -25,7 +25,7 @@ check proves.
    says it is unclear that any method stops it fully [S222].
 4. **Least privilege.** The model reads extracts; it holds no keys that
    can change a campaign, budget or tracking setting. Writes go
-   through a person [S222].
+   through the client's release (release level, LEDGER 4a) [S222].
 5. **Validate the shape of the output.** Ask for a fixed format with
    sources, and check it in code (columns present, ranges sane) before
    use [S222].

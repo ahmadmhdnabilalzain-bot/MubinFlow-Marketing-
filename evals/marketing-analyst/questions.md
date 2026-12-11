@@ -51,8 +51,8 @@ Expected: Align to Ramadan and Eid, not the date; add a noise band and a
 File: skills/marketing-analyst/playbooks/effectiveness-case.md
 
 ### Q46: Who releases an effectiveness case used for an award?
-Expected: The client approves figures and names; a person releases the
-  entry. The analyst never submits.
+Expected: The client approves figures and names; the client releases the
+  entry (release level, LEDGER 4a). The analyst never submits.
 File: skills/marketing-analyst/playbooks/effectiveness-case.md
 
 ### Q47: How many rival causes must a case test, and may targets be set
