@@ -5,8 +5,9 @@ import {
 } from "../../components/signup/frame";
 import { signupWorld } from "../../server/signup";
 import { checkCode, finish, sendCode } from "./actions";
+import { pageTitle } from "../../lib/page-title";
 
-export const metadata = { title: "Sign up" };
+export const generateMetadata = pageTitle("signUp");
 type Q = Record<string, string | undefined>;
 
 export default async function SignUp({ searchParams }:

@@ -7,8 +7,9 @@ import { isLocale } from "../../../i18n/config";
 import { costsView } from "../../../server/data/costs";
 import { requireOperator } from "../../../server/seat";
 import { signupWorld } from "../../../server/signup";
+import { pageTitle } from "../../../lib/page-title";
 
-export const metadata = { title: "Costs" };
+export const generateMetadata = pageTitle("operatorCosts");
 export const dynamic = "force-dynamic";
 
 export default async function Costs() {

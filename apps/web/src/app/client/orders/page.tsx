@@ -10,8 +10,9 @@ import { moneyOf } from "../../../server/data/mine-money";
 import { requireClientPerson } from "../../../server/seat";
 import { isLocale } from "../../../i18n/config";
 import { aed, day } from "../../../lib/format";
+import { pageTitle } from "../../../lib/page-title";
 
-export const metadata = { title: "Orders and invoices" };
+export const generateMetadata = pageTitle("clientOrders");
 
 /** The client's own orders and invoices: the seat's client, never one
  * named in the address. */

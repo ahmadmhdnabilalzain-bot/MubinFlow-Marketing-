@@ -5,8 +5,9 @@ import { Refusal } from "../../../../components/refusal";
 import { spanOf } from "../../../../client/figures";
 import { figuresFor } from "../../../../server/data/mine-figures";
 import { requireOperator } from "../../../../server/seat";
+import { pageTitle } from "../../../../lib/page-title";
 
-export const metadata = { title: "Client figures" };
+export const generateMetadata = pageTitle("operatorStandingClient");
 
 export default async function ClientStanding({ params, searchParams }: {
   params: Promise<{ client: string }>;

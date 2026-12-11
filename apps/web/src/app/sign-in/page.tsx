@@ -8,8 +8,9 @@ import { LangSwitch } from "../../components/lang-switch";
 import { config, ConfigError, kit } from "../../server/host";
 import { authOf, scriptedLink } from "../../server/auth";
 import { currentSeat } from "../../server/seat";
+import { pageTitle } from "../../lib/page-title";
 
-export const metadata = { title: "Sign in" };
+export const generateMetadata = pageTitle("signIn");
 
 export default async function SignIn({ searchParams }:
   { searchParams: Promise<{ error?: string; sent?: string;

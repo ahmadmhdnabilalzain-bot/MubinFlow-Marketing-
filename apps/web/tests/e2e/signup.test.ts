@@ -51,8 +51,9 @@ describe("sign-up, tier, payment, invoice", () => {
       await p.waitForSelector("[data-testid=order]");
       expect(await p.locator("[data-testid=vat]").innerText())
         .toMatch(/\d/);
-      expect(await p.locator("[data-testid=provider]").innerText())
-        .toContain("Scripted");
+      expect(await p.locator("[data-testid=provider]").count())
+        .toBe(0);
+      expect(await p.locator("body").innerText()).not.toContain("Scripted");
       expect(await p.locator("[data-testid=gate]").innerText())
         .toContain("on hold");
       await p.click("form:has(input[name=order]) button");

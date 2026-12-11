@@ -11,8 +11,9 @@ import { Card, SectionTitle } from "../../../../components/ui/card";
 import { clientHealth, healthView } from "../../../../server/data/health";
 import { requireOperator } from "../../../../server/seat";
 import { dateTime } from "../../../../lib/format";
+import { pageTitle } from "../../../../lib/page-title";
 
-export const metadata = { title: "Health of a client" };
+export const generateMetadata = pageTitle("operatorHealthClient");
 export const dynamic = "force-dynamic";
 
 export default async function ClientHealth({ params }:
