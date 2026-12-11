@@ -3583,3 +3583,8 @@ The owner's words are in
   is done (4ev).
 - **Supersedes**: 4ec and 4ed where they keep Instagram posts out of
   automated reading, for this study only.
+- **Owner, 2026-12-11**: "We dont have to download all the content.
+  The last 30 posts / reels are enough." The study of each account
+  (the client's and each rival's) covers its 30 most recent posts by
+  date, reels included; pinned posts older than those 30 are left
+  out. This replaces "every post" in 4ez steps 3 and 4 and in 4fa.
