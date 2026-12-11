@@ -349,7 +349,7 @@ Built: 0 rows. Partly built: 16. Not built: 8. Rows: 24.
 - Proof task: the client edits a heading, swaps an image and reverts,
   with no developer.
 - Measured by: a browser test of the edit flow; the sheet's detail.
-- Pass line: an edit goes live in under a minute; a revert restores
+- Pass line: an edit goes live in under 1 minute; a revert restores
   the earlier page exactly; the layout cannot be broken by the editor.
 - State: not built
 - Backed by: skills/web-developer/playbooks/no-code-and-cms-builds.md
@@ -362,7 +362,7 @@ Built: 0 rows. Partly built: 16. Not built: 8. Rows: 24.
 - Proof task: a five-product shop taking a test payment through
   Telr or Stripe and sending an order email.
 - Measured by: a test order end to end; the sheet's detail.
-- Pass line: a test order completes; totals, tax and delivery match
+- Pass line: 1 test order completes; totals, tax and delivery match
   hand calculation; the order email arrives.
 - State: partly built
 - Backed by: packages/pay-telr/package.json,
@@ -378,7 +378,7 @@ Built: 0 rows. Partly built: 16. Not built: 8. Rows: 24.
 - Proof task: book, move and cancel a slot on a clinic site, with a
   reminder sent.
 - Measured by: a browser test of the three actions; a mail check.
-- Pass line: a booking blocks its slot; a cancel frees it; a reminder
+- Pass line: 1 booking blocks its slot; a cancel frees it; a reminder
   arrives; the calendar entry has the right time zone.
 - State: not built
 - Backed by: skills/web-developer/playbooks/integrations-more.md
