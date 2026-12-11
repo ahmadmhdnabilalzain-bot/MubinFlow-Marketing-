@@ -5,10 +5,11 @@
 // higgsfieldFromMultiple`), and the provider's own quote is read
 // before every paid call.
 import type { PriceTable } from "./prices";
+import { HF_NEW_PRICES } from "./prices-hf-new";
 import { HF_FILM_PRICES } from "./prices-hf-film";
 import { HF_PICTURE_PRICES } from "./prices-hf-picture";
 
 export const HIGGSFIELD_PRICES: PriceTable = {
   provider: "higgsfield", currency: "USD", readAt: "2026-12-06",
-  rows: { ...HF_PICTURE_PRICES, ...HF_FILM_PRICES },
+  rows: { ...HF_PICTURE_PRICES, ...HF_FILM_PRICES, ...HF_NEW_PRICES },
 };

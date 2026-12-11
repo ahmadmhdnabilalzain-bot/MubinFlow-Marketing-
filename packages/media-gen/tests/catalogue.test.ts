@@ -59,3 +59,23 @@ describe("catalogue", () => {
     expect(f.ok).toBe(false);
   });
 });
+
+describe("candidates from round 8", () => {
+  it("marks each new row and ranks it after every proven row", () => {
+    const cand = CATALOGUE.filter((r) => r.status);
+    expect(cand.map((r) => r.id)).toEqual(["happy_wan", "happy_wan_prime",
+      "wan_3_0_prime", "kling4_0", "magi_2", "minimax_h3"]);
+    const proven = CATALOGUE.filter((r) => !r.status);
+    for (const c of cand)
+      for (const p of proven) expect(c.rank).toBeGreaterThan(p.rank);
+  });
+  it("takes Happy Wan for a 40 s sequence and never leads a short one",
+    () => {
+      const long: any = chooseForShot({ shot: "s", needs: ["text-to-video"],
+        seconds: 40, ratio: "16:9" }, () => 100);
+      expect(long.model).toBe("happy_wan");
+      const short: any = chooseForShot({ shot: "s",
+        needs: ["text-to-video"], seconds: 8, ratio: "16:9" }, () => 100);
+      expect(short.model).toBe("seedance_2_5");
+    });
+});
