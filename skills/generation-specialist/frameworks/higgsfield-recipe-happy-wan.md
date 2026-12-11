@@ -14,6 +14,11 @@ shot lists: `docs/benchmarks/higgsfield/samples-happy-wan.md` [S89].
   audio on; `aspect_ratio` set in the field: the viewed 21:9 clip
   (2016 by 864) shows the field works and the reference shows the prompt
   line does not [S88][S89].
+- 45 s is the ceiling, not a target: a film needs the length its
+  beats need, and Happy Wan clips showed 2.6 to 3.3 faults a clip,
+  more than other models [S89]; a long pass has more to lose [judgment].
+  Past 40 s, or when one shot fails, use the chain in
+  `../playbooks/make-a-full-film.md`.
 - References: up to 50 images, 10 videos (45 s in all), 10 audio clips
   (2 to 45 s each). A first frame cannot be mixed with references.
 - Price: from USD 0.050 a second is the 480p row; the maker lists

@@ -32,7 +32,8 @@ public URLs, and `asset://` references are rejected [S14][S15].
 - `resolution`: `480p`, `720p` (default), `1080p` on the API.
   The connector schema and the app changelog list `4k`; the pages
   disagree, so 4K on 2.5 is unproven: never set unless the client
-  asks in writing (4dc), and proved first. 4K proven on 2.0:
+  asks in writing (4dc), and proved first. Dated 2026-12-11: still
+  unsettled; no page read since settles it. 4K proven on 2.0:
   seedance-2-0.md [S14].
 - `aspect_ratio` (text-to-video and reference-to-video): `16:9`
   (default), `4:3`, `1:1`, `3:4`, `9:16`, `21:9` [S14][S15]. The

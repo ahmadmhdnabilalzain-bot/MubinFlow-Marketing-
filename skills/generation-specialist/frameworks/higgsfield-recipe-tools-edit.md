@@ -66,12 +66,21 @@ be changed. Facts: `docs/benchmarks/higgsfield/video-tools-and-editing.md`,
 - Upscale after acceptance, to the delivery size only (4dc): ByteDance
   upscale on Higgsfield, or the fal.ai routes in
   `docs/benchmarks/makers/finish-upscale.md` (FLUX 3 faithful, Crystal,
-  ByteDance). Topaz is dropped (`LEDGER.md` 4do). FPS Boost (ByteDance)
+  ByteDance). Topaz is dropped (`LEDGER.md` 4do). An upscaler adds
+  detail it invents, so it can add faults the accepted shot did not
+  have: after it, run the fault check again on the enlarged file,
+  never carry the earlier pass over. Look at hands, teeth, text,
+  edges and skin at 100 per cent; a fault means keep the 1080p
+  master and say so. FPS Boost (ByteDance)
   for smoother motion; Hyperion SDR to HDR; Reframe to 9:16 with an
   anchor frame. Check each shot for flicker and for redrawn text.
 
 ## Cut-out and relight of stills
 
+- Default: our route, Bria RMBG through its API
+  (`makers-finish.md`), stays the cut-out default. The host remover
+  is a candidate: swap only when it beats ours on the same real
+  product, on a dark and a light ground, at 200 per cent.
 - Image Background Remover and the transparent-background options of
   GPT Image 2.6, Seedream and Nano Banana 3: test on the real product
   (edge, shadow, glass); no public proof exists [S92][judgment].

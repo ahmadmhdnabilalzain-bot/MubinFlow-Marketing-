@@ -56,7 +56,18 @@ candidates to prove for looks-led stills, not defaults [judgment].
   era and leading lines; bottle shadows may not match the ground.
 - Ideogram 4.5/4.6: layouts with type (Latin only); masks: black edits,
   white keeps.
-- Recraft V4.1: vector, icons, brand colours; give hex values.
+- Recraft V4.1: vector, icons, brand colours; give hex values. Choose
+  `model_type` by the job (host page, read 2026-12-10): `vector` for a
+  logo, icon or typographic mark that must scale; `utility_vector` for
+  flat, predictable vector product art; `utility` for flat raster
+  product shots and mockups (type for utility use); `standard` for
+  neither. Colour: a palette of up to 10 `#RRGGBB` values and one flat
+  background colour, both fields, never prompt words. Output format:
+  the host page does not state the file type of `vector`; the fal.ai
+  route is named "text to vector" [not found: format]. Tell the client
+  the file type before the job, open one result and record it; GPT
+  Image 2.6 can output `svg` as the fall-back (`makers-picture-gpt.md`).
+  No reference images. The client's real logo is pasted, never redrawn.
 
 ## The method at work: a 4:5 still (fictional client)
 
