@@ -6,6 +6,9 @@ import type { ScreenInput, Verdict } from "./screen";
 
 export type HeldLead = {
   id: string; client: string; lead: ScreenInput; verdict: Verdict;
+  /** The whole write a held `writeLead` was sent, so a release can
+   * write it; absent for a lead that was only screened. */
+  write?: unknown;
 };
 
 export interface HeldStore {

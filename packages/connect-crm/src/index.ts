@@ -43,9 +43,9 @@ export function createCrmConnector(o: CrmOptions) {
       screenLead(ctx, client, input),
     /** The leads held for a client, with their reasons. */
     heldLeads: (client: string) => heldLeads(ctx, client),
-    /** The client decides: hand a held lead back (needs no key). */
-    releaseLead: (client: string, id: string) =>
-      releaseLead(ctx, client, id),
+    /** The client decides: a held lead is written (worker, key). */
+    releaseLead: (cap: unknown, client: string, id: string) =>
+      releaseLead(ctx, cap, client, id),
     /** Write: the worker capability, a key, the basis, then one call. */
     writeLead: (cap: unknown, client: string, input: unknown) =>
       writeLead(ctx, cap, client, input),

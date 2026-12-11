@@ -76,9 +76,13 @@ in-memory host, keys made at run time. Nothing calls a provider.
 `screenLead(client, { email, phone?, firstName?, lastName?, country?,
 formMs?, at })` scores a lead 0 to 100 with reasons in words. At 50 or
 more the lead is held: `heldLeads(client)` lists it for the client,
-`releaseLead(client, id)` returns it whole once they decide. Nothing is
-dropped and nothing is sent to a provider; the host calls `writeLead`
-only for leads that come back `held: false`.
+`releaseLead(cap, client, id)` hands it on once they decide. Nothing is
+dropped. `writeLead` screens every lead first, after the basis and
+shape checks and before any key or request: a held lead is kept whole
+with its reasons, answers `held: true, written: false` and sends
+nothing. `releaseLead` (worker capability) then writes it with its
+own idempotency key; a failed write puts it back on the list. A lead
+only screened by `screenLead` is handed back whole.
 
 Signals: phone validity and country (libphonenumber-js, MIT), UAE line
 type (mobile and landline pass; internet-calling, toll-free and
