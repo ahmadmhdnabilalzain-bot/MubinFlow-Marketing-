@@ -182,8 +182,8 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
 - Proof task: review a fixture Arabic landing page for direction, numerals and
   mixed text.
 - Measured by: the engine Arabic checks and the reader panel.
-- Pass line: 0 direction or numeral faults from the checker; the native reader
-  marks no sentence as translated-sounding.
+- Pass line: 0 direction or numeral faults from the checker; the reader
+  panel marks no sentence as translated-sounding.
 - Taught in: `playbooks/arabic-reader-review.md`,
   `frameworks/arabic-rtl-evidence.md`, `uae.md`,
   `frameworks/microcopy-and-ux-writing.md`.

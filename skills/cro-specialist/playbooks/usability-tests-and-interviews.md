@@ -7,9 +7,11 @@ findings, severity and hypotheses, graded B
 ([user research](user-research.md) holds the method choice and the
 evidence grade). Effort: 2 to 4 days for a round of five.
 
-The CRO specialist owns research on pages and flows. A person
-recruits, hosts and records; the agent writes the plan, the script,
-the screener, the analysis and the note. It cannot sit in the room.
+The CRO specialist owns research on pages and flows. Blind task
+visitors (`task-visitor`) do the tasks; the agent writes the plan, the
+script, the screener, the analysis and the note. Findings are model
+runs, never quoted as what people said (`docs/standards/
+automated-review.md`).
 
 ## What a senior does and refuses
 
@@ -38,8 +40,9 @@ the screener, the analysis and the note. It cannot sit in the room.
    [S103]. Ask about behaviour, not whether they like a thing.
 6. Recruiting route in the UAE: the client's customer list or
    WhatsApp contacts with consent, a panel or agency, community
-   groups, ads to a lookalike audience; a person does the contacting
-   and the agent never messages anyone. The client approves wording;
+   groups, ads to a lookalike audience. The agent never messages
+   anyone; contacting the client's own customers is the client's
+   choice, and the client approves wording;
    consent as in the data-protection file of the compliance pack
    ([compliance pack](../../compliance/SKILL.md)).
 7. Incentive: a voucher or a fee set by the client; stated up front;
@@ -126,4 +129,4 @@ how to ask for help". Finding: 4 of 5 English and 3 of 5 Arabic
 participants did not find the free-call route below the fold; 3 of 5
 Arabic participants called the form "official" and delayed. Hypotheses
 (grade B): move the WhatsApp route up; shorten the form. The agent
-sends the note; a person releases changes.
+sends the note; the client releases changes (LEDGER 4a).

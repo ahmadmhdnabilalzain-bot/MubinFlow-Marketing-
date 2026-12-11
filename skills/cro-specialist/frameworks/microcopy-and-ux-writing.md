@@ -14,7 +14,8 @@ specified together, so the copy sits in the wireframe, not after it.
 
 The copywriter owns the writing; the arabic-editor owns Arabic
 correctness; the creative-director gives final brand sign-off on
-wording, as on all copy; the client approver releases it. This agent
+wording, as on all copy; the reader panel checks it and the client
+chooses. This agent
 owns neither wording nor brand sign-off: it writes the job, the limit
 and the evidence, and the page spec says who signs.
 
