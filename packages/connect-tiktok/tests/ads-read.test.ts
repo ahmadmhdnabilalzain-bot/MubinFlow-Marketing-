@@ -46,6 +46,17 @@ describe("tiktok ad spend", () => {
     expect(seen[0]!.headers["access-token"]).toMatch(/^act-/);
     expect(seen[0]!.url).not.toContain("act-");
   });
+  it("keeps a 19-digit campaign id exact", async () => {
+    const raw = '{"code":0,"message":"OK","data":{"list":[{"dimensions":'
+      + '{"campaign_id":7043626160646946818,"stat_time_day":'
+      + '"2026-12-01 00:00:00"},"metrics":{"campaign_name":"Eid",'
+      + '"spend":"1.50","impressions":"10","clicks":"1",'
+      + '"conversion":"0","currency":"AED"}}],"page_info":'
+      + '{"total_page":1}}}';
+    const { reader } = await build(() => json(200, raw));
+    const a: any = await reader.readAdSpend(CLIENT, ask);
+    expect(a.read.rows[0].campaignId).toBe("7043626160646946818");
+  });
   it("a figure TikTok did not give is null, never 0", async () => {
     const { reader } = await build(() => ok([item("2026-12-01",
       { conversion: "-", clicks: undefined })]));
