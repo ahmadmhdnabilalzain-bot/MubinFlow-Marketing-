@@ -34,3 +34,21 @@ export function marketingSpendGate(store: MarketingStore):
   return async (client, month) => maySpend(
     await marketingMonthPayment(store, client, month), true);
 }
+
+/** A task held for payment goes back to the queue once the month is
+ * paid, so the walk after the payment runs it with no one to ask. A
+ * task blocked for anything else is left alone. True when it resumed. */
+export async function marketingResumePaid(store: MarketingStore,
+  client: string, task: string, month: string,
+  gate: (client: string, month: string) => Promise<SpendVerdict>):
+  Promise<boolean> {
+  const t = await store.get(client, "task", task);
+  if (!t.ok || t.record.state !== "blocked"
+    || t.record.blockedReason !== "payment") return false;
+  if (!(await gate(client, month)).ok) return false;
+  const { blockedReason: _r, blockedAt: _a, blockedNote: _n, ...rest } =
+    t.record;
+  const w = await store.replace(client, "task",
+    { ...rest, state: "queued" }, t.version);
+  return w.ok;
+}

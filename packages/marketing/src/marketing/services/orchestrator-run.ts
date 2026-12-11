@@ -3,6 +3,7 @@ import type { MarketingAgentRun, MarketingTask } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { MARKETING_FREE_STEP_KINDS } from "@payroll/engine/marketing";
 import { marketingKeyedId } from "./common";
+import { marketingResumePaid } from "./pay-month";
 import { marketingPieceIdFor, marketingPieceIdOf } from "./piece-id";
 import type { MarketingView } from "./orchestrator-facts";
 import type {
@@ -172,6 +173,9 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
   Promise<MarketingReady | "stopped" | "bound"> {
   const now = await p.clock.now();
   if (!now.ok) return "stopped";
+  if (d.maySpend) await marketingResumePaid(p.store, v.client,
+    marketingTaskId(v.client, s), v.period, async (c, m) =>
+      (await d.maySpend!(c, m)));
   const t = await marketingEnsureTask(p.store, v.client, s, v, now.instant,
     retries, d.lessons && (() => marketingLessonTodo(d.lessons!, v.client,
       s, marketingTaskId(v.client, s), now.instant)));
@@ -202,7 +206,7 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
     const g = await d.maySpend(v.client, v.period);
     if (!g.ok) {
       await marketingSetTask(p.store, v.client, o.task.id, "blocked",
-        { reason: "budget", at: now.instant });
+        { reason: "payment", at: now.instant });
       w.stopped.push({ task: o.task.id, why: g.reason });
       await tellOnce(p, v.client, o.task.id, "unpaid");
       return "stopped";

@@ -13,3 +13,4 @@ export * from "./choose-session";
 export * from "./metered-session";
 export * from "./vendor-data";
 export * from "./worker";
+export * from "./resume";
