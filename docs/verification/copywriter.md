@@ -138,6 +138,7 @@ found. The station-language mapping needs the media plan.
   "not reviewed"); `evals/copywriter/scenarios-assessment.md` line 29
   ("A person reads it"). Sign-off by the Creative Director is the
   agency's own flow and is not counted here.
-- Checks: `validate-pack` PASS (13 checks); `check-lines` PASS; tool tests 638 of 644 pass, the 6 failures also fail on the base branch and are
-  outside this unit. Everything above was checked by
+- Checks: `validate-pack` PASS (13 checks); `check-lines` PASS; tool
+  tests 638 of 644 pass, and the 6 failures also fail on the base
+  branch, outside this unit. Everything above was checked by
   automated readers.
