@@ -3441,3 +3441,18 @@ The owner's words are in
   own renders, in-session Fable work) are part of that review. Paid
   model or media runs wait until the lead can show, per agent, that
   every row of its standard is built.
+
+### 4ev. No test until the build is done (owner, 2026-12-11)
+
+- **Owner**: "No test run until the build is fully done." And: "you
+  added now from github only logo and website related stuff. I am
+  sure there are many other useful stuff you can use and find." Also
+  again: use parallel sub-sessions.
+- **Meaning**: the question of a capped live test is closed: no paid
+  or live run of any kind before the lead confirms the whole build
+  (4eg, 4eu stand). Open-source work found on GitHub is adopted
+  across every agent group, not only logos and websites: ads,
+  measurement, SEO, email, print, motion, video, social, copy, CRM
+  and the agents' methods. Code is taken only under MIT, ISC, BSD or
+  Apache-2.0; other licences give ideas only. The lead keeps
+  scanning and briefs what helps, many units at once.
