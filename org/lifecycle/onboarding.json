@@ -19,9 +19,17 @@
     "assessment-website",
     "win-plan",
     "agency-recommendation",
-    "resource-confirmation"
+    "resource-confirmation",
+    "logo-brief"
   ],
   "artifacts": {
+    "logo-brief": {
+      "needs": [{ "artifact": "client-brief", "status": "signed-off" }],
+      "cadence": "once",
+      "clientApproval": "always",
+      "release": true,
+      "releasedBy": "person"
+    },
     "proposal": {
       "needs": [],
       "cadence": "once",

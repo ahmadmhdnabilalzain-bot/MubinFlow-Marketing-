@@ -525,7 +525,11 @@
           "escalation",
           "ops-review",
           "sop",
-          "agency-scorecard"
+          "agency-scorecard",
+          "service-plan",
+          "service-update",
+          "logo-brief",
+          "logo-routes"
         ]
       },
       "__schema2": {"type": "string", "format": "date"},
@@ -559,7 +563,8 @@
           "compositor",
           "quality-reviewer",
           "trend-analyst",
-          "community-manager"
+          "community-manager",
+          "logo-designer"
         ]
       },
       "__schema4": {

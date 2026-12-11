@@ -33,6 +33,7 @@ export const MarketingAgentId = z.enum([
   "quality-reviewer",
   "trend-analyst",
   "community-manager",
+  "logo-designer",
 ]);
 export type MarketingAgentId = z.infer<typeof MarketingAgentId>;
 
@@ -116,6 +117,10 @@ export const MarketingArtifactId = z.enum([
   "ops-review",
   "sop",
   "agency-scorecard",
+  "service-plan",
+  "service-update",
+  "logo-brief",
+  "logo-routes",
 ]);
 export type MarketingArtifactId = z.infer<typeof MarketingArtifactId>;
 
@@ -214,6 +219,7 @@ export const MARKETING_AGENTS = [
       "colourist",
       "sound-designer",
       "compositor",
+      "logo-designer",
     ],
   },
   {
@@ -366,6 +372,13 @@ export const MARKETING_AGENTS = [
     title: "Community Manager",
     group: "creative",
     reportsTo: "account-manager",
+    manages: [],
+  },
+  {
+    id: "logo-designer",
+    title: "Logo Designer",
+    group: "creative",
+    reportsTo: "creative-director",
     manages: [],
   },
 ] as const;
@@ -1421,6 +1434,55 @@ export const MARKETING_ARTIFACTS = [
     signOff: null,
     approval: null,
   },
+  {
+    id: "service-plan",
+    name: "Plan for one standalone service: scope, rounds, price, dates",
+    stage: "planning",
+    producer: "project-manager",
+    inProduct: true,
+    consumers: [
+      "account-manager",
+      "operations-manager",
+      "costing-analyst",
+      "logo-designer",
+    ],
+    reviewers: ["operations-manager"],
+    signOff: "account-manager",
+    approval: null,
+  },
+  {
+    id: "service-update",
+    name: "Update on one standalone service",
+    stage: "reporting",
+    producer: "project-manager",
+    inProduct: true,
+    consumers: ["account-manager"],
+    reviewers: [],
+    signOff: null,
+    approval: null,
+  },
+  {
+    id: "logo-brief",
+    name: "Logo brief: discovery, names, uses, references",
+    stage: "onboarding",
+    producer: "logo-designer",
+    inProduct: true,
+    consumers: ["creative-director", "arabic-editor", "graphic-designer"],
+    reviewers: ["arabic-editor", "gulf-reader"],
+    signOff: "creative-director",
+    approval: null,
+  },
+  {
+    id: "logo-routes",
+    name: "Logo concept routes with size tests and mock-ups",
+    stage: "production",
+    producer: "logo-designer",
+    inProduct: true,
+    consumers: ["creative-director", "graphic-designer"],
+    reviewers: ["arabic-editor", "gulf-reader", "quality-reviewer"],
+    signOff: "creative-director",
+    approval: null,
+  },
 ] as const;
 
 /** The stages of a client, with the steps of each. */
@@ -1596,4 +1658,8 @@ export const MARKETING_STAGE_FILE = {
   "ops-review": "results",
   sop: "results",
   "agency-scorecard": "results",
+  "service-plan": "planning",
+  "service-update": "results",
+  "logo-brief": "onboarding",
+  "logo-routes": "production",
 } as const;

@@ -1,0 +1,143 @@
+{
+  "_from": "skills/logo-designer/examples/tamar-logo-routes.md",
+  "envelope": {
+    "artifact": "logo-routes",
+    "client": "Tamar Bakery (fictional)",
+    "version": 1,
+    "date": "2027-02-01",
+    "author": "logo-designer",
+    "status": "in-review",
+    "builtFrom": [
+      {
+        "artifact": "logo-brief",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Choose a route",
+        "owner": {
+          "person": "Huda, owner"
+        },
+        "due": "2027-02-15"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "creative-director",
+        "next": "Sign off the routes",
+        "by": "2027-02-12"
+      }
+    ]
+  },
+  "body": {
+    "search": {
+      "$lines": [
+        "Fifty bakery and dates marks were read before drawing;",
+        "the category leans on wheat and crescent shapes, so both",
+        "routes avoid them."
+      ]
+    },
+    "routes": [
+      {
+        "name": "Date and loaf",
+        "idea": "A date stone cut like a loaf.",
+        "construction": "Circle grid, one curve, 8 unit stroke.",
+        "pairing": "The Arabic name sits right of the Latin on one baseline.",
+        "colours": {
+          "hex": [
+            "#5B3A1E",
+            "#F4EBDD"
+          ],
+          "mono": true,
+          "reverse": true,
+          "contrastRatio": 9.2
+        },
+        "sizeTests": [
+          {
+            "pixels": 16,
+            "reads": true,
+            "note": "shape alone, no text"
+          },
+          {
+            "pixels": 32,
+            "reads": true,
+            "note": "shape alone"
+          },
+          {
+            "pixels": 64,
+            "reads": true,
+            "note": "shape with short name"
+          },
+          {
+            "pixels": 512,
+            "reads": true,
+            "note": "full lockup"
+          },
+          {
+            "pixels": 2048,
+            "reads": true,
+            "note": "full lockup, sign"
+          }
+        ],
+        "mockups": [
+          "Shop sign",
+          "Paper bag"
+        ],
+        "weakestPoint": "The stone reads as an olive at 16 pixels."
+      },
+      {
+        "name": "Tamar stamp",
+        "idea": "A round stamp with the letter ta.",
+        "construction": "Square grid, even stroke.",
+        "pairing": "The Arabic letter leads, the Latin follows below.",
+        "colours": {
+          "hex": [
+            "#5B3A1E"
+          ],
+          "mono": true,
+          "reverse": true,
+          "contrastRatio": 8.1
+        },
+        "sizeTests": [
+          {
+            "pixels": 16,
+            "reads": true,
+            "note": "letter only"
+          },
+          {
+            "pixels": 32,
+            "reads": true,
+            "note": "letter only"
+          },
+          {
+            "pixels": 64,
+            "reads": true,
+            "note": "letter and ring"
+          },
+          {
+            "pixels": 512,
+            "reads": true,
+            "note": "full stamp"
+          },
+          {
+            "pixels": 2048,
+            "reads": true,
+            "note": "full stamp, sign"
+          }
+        ],
+        "mockups": [
+          "Bread stamp",
+          "App icon",
+          "Shop sign"
+        ],
+        "weakestPoint": "The ring is busy at 32 pixels."
+      }
+    ],
+    "choice": {
+      "chosen": null,
+      "revisionRoundUsed": false
+    }
+  }
+}

@@ -10,6 +10,7 @@ import { checkLifecycle } from './lib/lifecycle.mjs';
 import { checkWaivedBy } from './lib/waived.mjs';
 import { checkRelease } from './lib/release.mjs';
 import { checkServices } from './lib/services.mjs';
+import { checkRoutes } from './lib/check-routes.mjs';
 import { checkProduct } from './lib/product.mjs';
 import { checkReleasedBy } from './lib/released-by.mjs';
 import { checkReleaseFlag } from './lib/release-flag.mjs';
@@ -41,7 +42,8 @@ export function problems(root, opts = {}) {
   const life = loadLifecycle(root, org);
   const rel = loadRelease(root, agents);
   const runtime = readJson(root, 'runtime.json');
-  const services = readJson(root, 'services.json').services;
+  const svcFile = readJson(root, 'services.json');
+  const services = svcFile.services;
   const product = readJson(root, 'product.json');
   return [
     ...checkArtifacts(arts, org),
@@ -54,6 +56,8 @@ export function problems(root, opts = {}) {
     ...rel.problems,
     ...checkRelease(rel.data, agents, artIds, root),
     ...checkServices(services, arts, life.data),
+    ...checkRoutes(svcFile.routes, { services, life: life.data, agents,
+      packs, always: services.find((s) => s.id === 'always')?.artifacts }),
     ...checkProduct(product, arts, rel.data.standingReleases,
       rel.data.classes, services, life.data),
     ...checkReleasedBy(life.data, arts, rel.data.classes),

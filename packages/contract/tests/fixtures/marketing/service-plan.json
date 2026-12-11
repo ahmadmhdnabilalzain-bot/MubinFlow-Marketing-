@@ -1,0 +1,126 @@
+{
+  "_from": "skills/project-manager/examples/tamar-service-plan.md",
+  "envelope": {
+    "artifact": "service-plan",
+    "client": "Tamar Bakery (fictional)",
+    "version": 1,
+    "date": "2027-02-01",
+    "author": "project-manager",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Confirm the plan and the terms",
+        "owner": {
+          "person": "Huda, owner"
+        },
+        "due": "2027-02-03"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "account-manager",
+        "next": "Sign off the plan and show it to the client",
+        "by": "2027-02-02"
+      }
+    ],
+    "signOff": {
+      "by": "account-manager",
+      "date": "2027-02-02"
+    }
+  },
+  "body": {
+    "route": "logo",
+    "contact": {
+      "name": "Huda",
+      "role": "owner"
+    },
+    "scope": {
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "deliverables": [
+        {
+          "kind": "concept routes",
+          "count": 2,
+          "note": "one idea each, Arabic and Latin drawn together"
+        },
+        {
+          "kind": "final mark file sets",
+          "count": 1,
+          "note": "vector, print, screen, favicon and app icon files"
+        },
+        {
+          "kind": "brand guidelines",
+          "count": 1,
+          "note": "clear space, colour, minimum size, do and do not"
+        }
+      ],
+      "roundsSold": 1,
+      "exclusions": {
+        "$lines": [
+          "A tagline, trade mark search or registration, printing,",
+          "and any use of the mark beyond the file set. More routes",
+          "or a second revision round are sold as a change order."
+        ]
+      }
+    },
+    "milestones": [
+      {
+        "milestone": "Brief confirmed",
+        "date": "2027-02-05"
+      },
+      {
+        "milestone": "Two routes shown",
+        "date": "2027-02-12"
+      },
+      {
+        "milestone": "Revised mark and files delivered",
+        "date": "2027-02-22"
+      }
+    ],
+    "approvals": [
+      {
+        "document": "service-plan",
+        "by": "client",
+        "what": "Approve scope, price and terms before any work starts"
+      },
+      {
+        "document": "logo-routes",
+        "by": "client",
+        "what": "Choose one route"
+      },
+      {
+        "document": "design-deliverable",
+        "by": "client-owner",
+        "what": "Accept the final files in writing"
+      }
+    ],
+    "price": {
+      "amount": "2400.00",
+      "currency": "AED",
+      "sheetDate": "2027-02-01",
+      "paidInFull": true,
+      "termsShownOn": "2027-02-01"
+    },
+    "apartLines": [
+      {
+        "item": "Font licence, if a paid typeface is chosen",
+        "paidBy": "client",
+        "note": "quoted to the client before it is chosen"
+      },
+      {
+        "item": "Printing of proofs and signs",
+        "paidBy": "client",
+        "note": "paid to the printer direct"
+      }
+    ]
+  }
+}

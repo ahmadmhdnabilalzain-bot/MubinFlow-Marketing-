@@ -81,6 +81,11 @@ import {
   MarketingCompositePass,
 } from "./marketing-art-composite-pass";
 
+import {
+  MARKETING_LOGO_ROUTES_HEADER,
+  MARKETING_LOGO_ROUTES_SECTIONS,
+  MarketingLogoRoutes,
+} from "./marketing-art-logo-routes";
 // Artifact ids that belong in this map:
 // brand-guidelines, creative-direction, creative-brief, review-decision,
 // disclosure-record, copy-deliverable, design-deliverable,
@@ -88,6 +93,11 @@ import {
 // rough-cut, grade-pass, sound-pass, composite-pass, video-deliverable.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_PRODUCTION = {
+  "logo-routes": {
+    schema: MarketingLogoRoutes,
+    sections: MARKETING_LOGO_ROUTES_SECTIONS,
+    header: MARKETING_LOGO_ROUTES_HEADER,
+  },
   "brand-guidelines": {
     schema: MarketingBrandGuidelines,
     sections: MARKETING_BRAND_GUIDELINES_SECTIONS,
