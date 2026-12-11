@@ -874,3 +874,52 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - supports: channels.list, playlistItems.list and videos.list cost 1 unit a
   call; default 10,000 units a day; search.list has its own bucket of
   100 a day
+
+## S227
+- title: An introduction to Meridian
+- publisher: Google for Developers
+- url: https://developers.google.com/meridian/docs/basics/meridian-introduction
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: Meridian as an open-source mix model built for causal
+  inference, with priors, control variables and geo-level modelling
+
+## S228
+- title: Configure the model (Meridian)
+- publisher: Google for Developers
+- url: https://developers.google.com/meridian/docs/user-guide/configure-model
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: default specification (geometric adstock, maximum lag 8,
+  ROI priors per channel) and setting priors per parameter
+
+## S229
+- title: Event deduplication (Meta business help)
+- publisher: Meta
+- url: https://www.facebook.com/business/help/702509907046774
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: the same event_id on browser and server events is how
+  duplicates are removed
+
+## S230
+- title: Saudi riyal
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Saudi_riyal
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: riyal fixed at 3.75 to the US dollar
+
+## S231
+- title: Poisson distribution, confidence interval
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Poisson_distribution
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: the exact interval for a Poisson mean through chi-squared
+  quantiles (Garwood), coverage never below nominal

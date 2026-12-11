@@ -73,3 +73,18 @@ Analyst never sends it to the client. Playbook:
 
 Fill every field; write "Not known:" and how it will be found where a
 value does not exist yet.
+
+Arabic executive summary (when the client reads Arabic):
+Five lines, in this order: outcome, return, channel or market,
+basis, decision. Each carries its figure and unit.
+- Modern Standard Arabic, plain, written for the reader, not
+  translated word by word. "Orders rose 30%", never "doubled".
+- One digit style from the first line to the last (Arabic-Indic
+  ٠١٢٣ or Western 0123), agreed with the client and written in the
+  plan. Units beside every figure (درهم، ريال، ٪).
+- Currency, tax and clock basis in line four.
+- Tables read right to left: set `dir="rtl"` on the block, put the
+  first column on the right, keep Latin product names whole inside
+  an isolate (`<bdi>`), and let numbers run left to right.
+- No names, phones or emails; point to the client's own CRM view.
+Worked: [Wajeeh](../examples/arabic-summary-wajeeh.md).

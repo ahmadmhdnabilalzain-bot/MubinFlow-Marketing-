@@ -24,6 +24,9 @@ past test records, the decision and its owner.
    converting journeys. Experiment: the sample size fixed first. Done
    when each limit is passed or the plan changes. A failed limit is a
    finding, not a reason to run the tool anyway.
+   For a mix model write the spec first with
+   [mix model spec](../frameworks/mix-model-spec.md): parameters
+   against rows, collinearity, reverse causality, priors from tests.
 4. **Fix the rules before running:** metric, minimum effect, stop date,
    and the sentence you will write for each outcome. Done when the
    rules are in the plan and unchanged by the result.

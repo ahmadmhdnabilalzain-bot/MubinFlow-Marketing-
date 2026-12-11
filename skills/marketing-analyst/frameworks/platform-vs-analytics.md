@@ -36,6 +36,25 @@ Always run it before telling a client a channel "underperforms".
 8. **Thresholding and sampling** in analytics; see the
    [data model](analytics-data-model.md).
 
+## Duplicate-event test
+Run it before any other explanation when one platform reads far above
+the rest, or after a tag or server-side change.
+1. **Impossible-count rule:** one platform's purchases cannot exceed
+   all orders in the order system for the same hours. A count above
+   the total is duplication, not a good day. Done when the platform
+   count and total orders sit side by side.
+2. **Event ID:** browser and server events for one order must carry
+   the same `event_id` and event name, so Meta can merge them
+   [S229]. Check a test order: two events, one ID, one merged result.
+3. **Deduplication rate:** read Events Manager for the share of
+   server events matched to browser events. Near zero after a server
+   change means the IDs differ or one side has none.
+4. **Fix and re-test:** the tag owner adds the shared ID; place a test
+   order; the count should rise by one, not two.
+Worked: Meta 330 purchases, shop total 214 orders in the hour: 330 /
+214 = 1.54 orders per order at most one platform can claim, so at
+least 116 are duplicates. Compare the order rate before the release.
+
 ## Tolerances
 One table of reconciliation tolerances lives in the shared
 [measurement](../../measurement/SKILL.md) pack (data-quality checklist

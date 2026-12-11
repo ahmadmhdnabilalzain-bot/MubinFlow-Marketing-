@@ -65,3 +65,30 @@ the `experiment-plan` owner (CRO) receives the analysis.
 
 ## Effort
 One to three hours.
+
+## Small budgets: break-even first, then a staged budget
+When a test costs real money and the counts are tiny, decide the
+rules before the first dirham.
+1. **Break-even cost per order** = average order x contribution
+   margin (AED 420 x 55% = AED 231; break-even ROAS 1 / 0.55 =
+   1.82). Written before the test. Done when it is in the plan.
+2. **Cost per order from shop orders,** with the exact range for the
+   count ([signal vs noise](../frameworks/signal-vs-noise.md)). A
+   range that holds break-even proves nothing either way.
+3. **No winner on single digits.** Nine against five purchases is
+   "unproven"; give the difference interval and the clicks a settling
+   test would need and what they would cost. If that cost is not
+   worth the answer, test a bolder change (offer, bundle, landing
+   page) and judge it first on add-to-cart and checkout starts with
+   30 or more events, then on orders.
+4. **Stage the spend with a stop-loss.** Stage 1 is small; the total
+   at risk is a stated share of the budget (5% of AED 360,000 = AED
+   18,000). Each gate names what must be true to release the next
+   stage: for example 25 or more shop orders at or below break-even,
+   or a stated repeat-rate case. Miss it and spend stops.
+5. **Ask what the data lacks:** repeat rate and refund rate change
+   break-even. Until known, write "Not known" and who is asked.
+6. **Report five metrics from shop orders** each week. Spend is the
+   owner's decision; the reply is short and plain.
+Template: [staged test budget](../frameworks/staged-budget-format.md).
+Worked: [Noor Botanics](../examples/staged-test-noor.md).
