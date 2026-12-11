@@ -14,6 +14,15 @@ across outputs. Limits are from the schemas; method is judgment.
 - Genjutsu: 1 to 8 subject pictures and one motion video [S28].
 - Marketing Studio: up to 16 pictures [S33]. Ads Studio: up to 10
   [S29]. Soul: a trained Soul ID by `custom_reference_id` [S32][S34].
+- Happy Wan: up to 50 reference images, 10 videos, 10 audio clips
+  (model catalogue, dated 2026-12-07 and 2026-12-10). Do not apply
+  this cap to Wan 3.0 or other models; read each model's own page.
+- Ad Multiplier recreate: one source ad of 4 to 30 s and up to 20
+  images (model page, dated 2026-12-10). Marketing Studio Image
+  DTC Ads: up to 14 images and 4 products (same date).
+- There is no per-shot character limit on any page read. Do not write
+  one. The limit that bites is the picture cap above and the prompt
+  length cap of the model (prompting-video.md) [judgment].
 - Reference guidance, not a guarantee: Higgsfield says exact
   preservation of a product, label or text is not guaranteed [S29].
 
@@ -30,6 +39,16 @@ across outputs. Limits are from the schemas; method is judgment.
    ordered [S15].
 Done when every reference passes the checklist and a one-shot test
 (image-to-video on the product alone) keeps the label legible.
+
+## Turnaround sheet: which model makes it
+
+Soul 2.0 makes the first anchor picture of a new person. It does not
+keep a face from a reference. The turnaround (front, three-quarter,
+profile, back, full body) is made from the approved anchor with
+Seedream 5.5, the catalogue's pick for a character sheet and a strict
+edit (dated 2026-12-10). Check the sheet against the anchor before
+any film shot uses it. Alternative for a trained face: Soul with the
+`custom_reference_id`.
 
 ## Methods by need
 
