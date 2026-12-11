@@ -18,3 +18,8 @@ Promise<{ ok: true; key: string } | { ok: false; message: string }> {
       ? { ok: true, key: r.value } : missing;
   } catch { return missing; }
 }
+
+/** The name the host gives a provider's secret, unless it sets its
+ * own: `media-<provider>-key`. */
+export const defaultSlotName = (provider: ProviderId) =>
+  `media-${provider}-key`;

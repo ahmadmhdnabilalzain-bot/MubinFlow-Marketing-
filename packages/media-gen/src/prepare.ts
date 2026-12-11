@@ -11,6 +11,10 @@ import { elevenSound } from "./eleven-sound";
 import { elevenVoice } from "./eleven-voice";
 import { googleFilm } from "./google-film";
 import { googleImage } from "./google-image";
+import { googleNanoBanana3 } from "./google-current-image";
+import { byteplusSeedance, byteplusSeedream } from "./adapter-byteplus";
+import { openaiCurrent } from "./adapter-openai-current";
+import { syncLipsyncAdapter } from "./adapter-sync";
 import { falFilm } from "./fal-film";
 import { higgsfield } from "./higgsfield";
 import { chooseHiggsfield } from "./hf-routing";
@@ -21,8 +25,9 @@ import type {
 
 /** The adapters, in the order they are asked. */
 export const ADAPTERS: readonly MediaAdapter[] =
-  [googleImage, openaiImage, googleFilm, falFilm, higgsfield,
-    elevenVoice, elevenMusic, elevenSound];
+  [googleImage, googleNanoBanana3, openaiImage, openaiCurrent,
+    googleFilm, falFilm, higgsfield, byteplusSeedream, byteplusSeedance,
+    syncLipsyncAdapter, elevenVoice, elevenMusic, elevenSound];
 
 const refuse = (m: string) => marketingRefuse("invalid-input" as const, m);
 
@@ -113,9 +118,11 @@ async function sheetChecks(o: GeneratingMediaOptions, client: string,
     "reference pictures are not used for a voice or music");
   const bad = maskRefusal(s.sheet, adapter);
   if (bad) return refuse(bad);
-  if (n > 0 && !(await (o.mayLeave?.(client, adapter.provider)
-    ?? false))) return refuse("the sheet lists reference pictures and "
-    + `this client's setting does not let material leave for `
+  // A lip-sync names the client's own video and audio by address.
+  const leaves = n > 0 || adapter.provider === "sync";
+  if (leaves && !(await (o.mayLeave?.(client, adapter.provider)
+    ?? false))) return refuse("the sheet lists material that would "
+    + `leave and this client's setting does not let it go to `
     + `${adapter.provider}`);
   return marketingOk({ adapter, sheet: s.sheet, hash: s.hash,
     request: r, purpose, chosenBy });

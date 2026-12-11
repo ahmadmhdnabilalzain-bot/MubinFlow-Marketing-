@@ -7,9 +7,7 @@
 // `Authorization: Bearer`; an error answer holds error.code and
 // error.message. They do not say: how long a film takes, or that a
 // call may be repeated safely, so no call here is ever repeated.
-// Not wired into the router: `ProviderId` in `types.ts` does not name
-// "byteplus" yet (the lead adds it); until then these are plain
-// functions the caller invokes with a key opened through `keys.ts`.
+// The adapters in `adapter-byteplus.ts` wrap these for the router.
 import type { ZodType } from "zod";
 import { openKey } from "./keys";
 import { BYTEPLUS } from "./prices-byteplus";

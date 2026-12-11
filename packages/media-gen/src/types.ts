@@ -8,7 +8,7 @@ import type {
 
 /** The providers this package has an adapter for. */
 export type ProviderId = "google" | "elevenlabs" | "openai" | "fal"
-  | "higgsfield" | "runpod";
+  | "higgsfield" | "runpod" | "byteplus" | "sync";
 
 /** What a piece is for: a draft is cheap, a finished one is the best. */
 export type Purpose = "draft" | "finished";

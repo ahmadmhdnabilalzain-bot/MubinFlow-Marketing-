@@ -19,9 +19,8 @@ const pic = (micros: number, note: string) =>
 const tok = (usd: number, note: string) =>
   row(usd, "film token", `USD ${usd.toFixed(2)} per million; ${note}`);
 
-/** The id this package would give BytePlus; the lead adds it to the
- * `ProviderId` union in `types.ts` (this unit may not edit it). */
-export const BYTEPLUS = "byteplus" as ProviderId;
+/** The id this package gives BytePlus. */
+export const BYTEPLUS = "byteplus" as const satisfies ProviderId;
 
 /** The BytePlus table. Row names: `<model>:out` for pictures,
  * `<model>:<band>` for film, `<model>:in-image` for a reference. */
