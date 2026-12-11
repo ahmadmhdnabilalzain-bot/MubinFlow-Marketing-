@@ -239,7 +239,8 @@ pages (a tag page such as `/tags/company_profile` and single shots
 linked from it), after checking its robots file yourself. Re-check
 each robots file before reading; a page that answers with a bot
 challenge is recorded, not worked around. Aim for 40 or more
-patterns across at least 8 business categories. Each pattern: grid and fold, cover
+patterns across at least 8 business categories.
+Each pattern: grid and fold, cover
 approach, page order for a company profile (the pack's
 `profile-core-order.md` stays the rule), type, colour, imagery,
 paper and finish, Arabic edition (RTL page order, mirrored folds,
