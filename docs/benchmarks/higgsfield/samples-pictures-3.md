@@ -254,7 +254,7 @@ Dated 2026-12-10. Samples chosen by the public like and view counts the feed
 - Colour: Strict monochrome palette of sepia, cream, brown, and charcoal.
 - Subject held: High fidelity to requested swordsman features, blank face,
   gloves, and rapier.
-- Text: No text present; fully compliant with negative prompt.
+- Text: No text present; the negative prompt was followed.
 - Detail: Matte cardstock texture with clean layered edges and dimensional
   shadows.
 - Faults: Slight digital smoothing on paper fold textures; Right cuff cut layer
