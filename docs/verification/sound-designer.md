@@ -54,21 +54,19 @@ Pack `skills/sound-designer/`, evals `evals/sound-designer/`. Branch
   (46 files, 33 sources); line length and tool tests are run with the
   round. All content here was checked by automated readers; nothing in
   this pack has been heard.
-- Person-checks left in the pack (findings, not rewritten):
-  `SKILL.md` lines 31 and 65 (phone and earphone listen, final listen
-  are a person's); `tools.md` 80; `checklists/voice-session-brief.md`
-  33; `playbooks/repair-dialogue.md` 49 and 67;
-  `playbooks/make-the-sound-pass.md` 70; `playbooks/radio-and-audio-spot.md`
-  90; `playbooks/stems-and-hand-off.md` 34; `examples/worked-decisions.md`
-  33. Review also lists the Arabic voice attestation in
-  `playbooks/native-listener-test.md`.
+- Person lines (round 60): rewritten to the automated read-back
+  (`packages/audio-check`, `packages/captions`, `packages/reader-panel`)
+  or to the client's release (LEDGER 4a). `native-listener-test.md`
+  is now the automated listening check. Kept: tool-running lines in
+  `frameworks/daw-and-tool-map.md` (the client's own user runs a DAW)
+  and foley/ADR recorded by a performer.
 
 ## What remains
 
 - Part R must add the `sound-designer` row to `org/packs.json` and the
   `sound-pass` artifact with its consumers.
 - Examples show measured values for a fictional client; no sound in
-  this pack has been heard by a person.
+  this pack has been heard.
 
 ## Mastery build (2026-12-10)
 

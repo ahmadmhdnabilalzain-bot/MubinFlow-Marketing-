@@ -55,7 +55,7 @@ account manager for the current contact page. [unverified]
 
 ## Commercial library lists per platform
 
-For each platform the client uses, a person opens the platform's
+For each platform the client uses, the client's own user opens the platform's
 own commercial or business music library and lists the tracks cleared
 for brands; the agent checks the list's date and that the track on
 the cut is on it. A track that was on the list and has since been

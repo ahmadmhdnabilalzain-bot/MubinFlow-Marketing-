@@ -46,7 +46,7 @@ decision means for the ear. Facts about the language in the UAE are in
 3. Retail, food, home services, a local audience: Gulf or white; a
    bank, a clinic, a government link: standard or white. [judgment]
 4. Pan-Gulf reach: a Gulf voice recorded for the UAE needs a Saudi
-   listener's check before it runs in Saudi Arabia.
+   voice test before it runs in Saudi Arabia.
 
 ## Writing for the ear
 

@@ -19,7 +19,7 @@ with the regulator or counsel before acting.
   ([registers](frameworks/gulf-and-standard-arabic.md))
 - A Gulf accent that suits Abu Dhabi can sound foreign in Riyadh or Cairo.
   Do not reuse an Emirati voice for another market without a local
-  listener's check.
+  the voice test (read-back and reader panel).
 - Arabic films carry an Arabic review by the `arabic-editor`, and while
   the client's Arabic setting is on, the client sees the piece before it
   goes public. Plan the time.
@@ -28,7 +28,7 @@ with the regulator or counsel before acting.
 
 - Brand names in Arabic and English are both said: decide each once and
   key it. Place names (Al Quoz, Jumeirah, Al Ain) go through the
-  pronunciation dictionary and a listener who knows them.
+  pronunciation dictionary and the read-back.
 - Prices are said in dirhams, written out in words in the script;
   say the form the number needs.
 - Religious phrases and greetings only as the sheet allows; the

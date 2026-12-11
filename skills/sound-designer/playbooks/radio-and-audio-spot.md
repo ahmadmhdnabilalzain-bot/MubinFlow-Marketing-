@@ -87,8 +87,8 @@ voice, bed, mix, one master per destination, spec line, rights line.
 - One master per destination; true peak and loudness on the file.
 - Script and sound signed by the client and the `arabic-editor`.
 - Rights line for voice and music with channel and term.
-- Spot heard by a person on a phone speaker and in a car before
-  release; the pack states `not heard` until then.
+- Spot read back by `packages/audio-check` and the reader panel
+  before release; the pack states `not heard`.
 
 ## Failure modes
 

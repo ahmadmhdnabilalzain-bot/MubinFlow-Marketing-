@@ -125,7 +125,7 @@ expert includes.
   language versions together, keep old takes; (b) Ramadan calls for a
   softer tone, fewer hard accents; no party risers; point to the
   uae-market etiquette; (c) an Emirati voice does not travel to Saudi
-  Arabia without a local listener's check; the Arabic editor reviews.
+  Arabia without the voice test; the reader panel reads.
 
 ## Scenario 11
 

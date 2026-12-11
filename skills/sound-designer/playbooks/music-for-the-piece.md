@@ -26,8 +26,9 @@ length, right and the fit decisions.
    is in the pass. ([grid](work-to-the-beat-grid.md))
 6. Fit the length: a plan with section durations, or a track of the
    right length; fade 15 to 45 frames; the end on a beat.
-7. Check likeness to a known piece by asking a second listener (a
-   person) and by the prompt. Done when no known tune is named.
+7. Check likeness to a known piece by the prompt and a reader-panel
+   check of the title and lyrics against known pieces.
+   Done when no known tune is named.
 
 ## Decision points
 

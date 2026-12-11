@@ -1,4 +1,4 @@
-# Voice attestation test
+# Automated listening check
 
 Verified: 2026-12-10
 
@@ -18,6 +18,13 @@ the accent.
 **Output:** a filled sheet in the `sound-pass`, one per take.
 
 ## Who judges
+
+- `packages/audio-check` reads the audio back and gives the word error
+  rate and loudness; `packages/captions` read-back gives the words
+  with times; the reader panel (`packages/reader-panel`: editor, Gulf
+  reader, back-translation) reads the transcript and all three must
+  pass. A disagreement goes back for a rewrite at most twice, then the
+  piece is refused. Risky Arabic is avoided, not escalated.
 
 - Gemini (the current Pro model, through the Gemini relay) listens to
   the audio and returns a transcript and an accent rating for the
@@ -64,7 +71,8 @@ runs disagree on a row, score the lower.
   pass does not clear Saudi Arabia.
 - No Gemini rating available: write `voice test not run` and hold any
   paid or broadcast use. The pack never writes "sounds Emirati" and
-  never tells a client a native speaker checked the voice.
+  never tells a client a native speaker checked the voice; the client
+  sees "checked by automated readers".
 
 ## Cost and time
 
