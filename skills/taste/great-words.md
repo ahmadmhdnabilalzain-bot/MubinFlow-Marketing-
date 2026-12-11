@@ -10,7 +10,8 @@ Mizan Dental (a clinic). None is real.
 Signs:
 - It fits in one sentence without the brand name, and the sentence
   is still interesting.
-- Swap the logo for a rival's: the work stops making sense. [S5]
+- Rival test: swap the logo for a rival's and it stops making sense.
+  Five-part test: [ownable idea][own]. [S5]
 - It starts from a true thing about people or the product, not from
   a format.
 - It can be shown in three places (a post, a film, a wall) and still
@@ -61,7 +62,9 @@ no claim to prove. Mark it for the gulf-reader's attested-usage check
 ## 4. The social post
 
 Signs:
-- The first two seconds or the first line earn the next one.
+- The first two seconds or the first line earn the next one. Weak
+  signs for hooks, scripts and stories are in
+  [hook, script, story](great-hook-script-story.md).
 - It is one post with one idea, not a campaign summary.
 - It sounds like the account's person, not a press office.
 - Format fits the platform (see [platform-specs](../platform-specs/SKILL.md)).
@@ -81,3 +84,5 @@ you would stop reading. That place is the real opening.
 
 Guidance for marketers, not legal advice; confirm claims with
 [compliance](../compliance/SKILL.md) before publishing.
+
+[own]: ../creative-director/frameworks/ownable-idea-and-hero-story.md
