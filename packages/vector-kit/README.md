@@ -31,6 +31,16 @@ outlines, SVG clean-up, PNG renders and a small-size check.
   where a curve meets a row; open paper between two inks is read at its
   nearest approach, ignoring one-pixel anti-aliasing runs. The stem
   measure is unchanged.
+- Test sheet, `src/sheet.ts`: `testSheet(svg, { shelf, blur, ink,
+  dark, paper, cell, maxWidth })` returns `{ png, width, height, flags,
+  sizes, labels }`. One PNG: the mark at 16, 24, 32 and 80 px (reusing
+  `smallSizeCheck`), as a one-colour silhouette (built from the alpha,
+  so a counter drawn in a paper-coloured fill is lost, which is the
+  test), reversed on dark, blurred at two Gaussian strengths (`blur`,
+  shares of the cell height, default 0.03 and 0.06; `src/blur.ts`),
+  and on a shelf beside up to eight other marks, each scaled to the
+  same ink area so none looks bigger by size alone. `flags` are the
+  small-size flags, once each. Rows wrap at `maxWidth` (1000).
 - Offset, `src/offset.ts`: `offsetOutline(d, units, { tolerance })`
   grows an outline by `units` on every edge, or erodes it if negative
   (round joins; counters move the other way). Own code on paper.js:
