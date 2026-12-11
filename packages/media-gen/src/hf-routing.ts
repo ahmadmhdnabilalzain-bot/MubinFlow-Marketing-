@@ -6,6 +6,8 @@
 // our own test": the rankings test no Arabic, no kept product and no
 // kept character (docs/research/s4-se-film.md, s4-sb-leaders.md). A
 // bench run (`scripts/bench.ts`) is what turns a row into "own test".
+import { chooseForShot, type ShotNeedIn, type SwapRecord }
+  from "./catalogue-switch";
 import { hfModel } from "./hf-catalogue";
 import type { HfJob, HfRouteRow, HfSource } from "./hf-types";
 import { whyNot } from "./higgsfield-plan";
@@ -109,4 +111,22 @@ export function chooseHiggsfield(job: HfJob | undefined,
   }
   return { ok: false, message: `no model is usable for ${job} now (${
     skipped.join("; ") || "no row"})` };
+}
+
+export type ShotModels = { ok: true; models: Record<string, string>;
+  swaps: SwapRecord[] } | { ok: false; message: string; shot: string };
+
+/** Chooses a model for every shot of a film before any spend (CB44).
+ * A swap is kept as a record; the first shot with no fit stops the
+ * film and is named. */
+export function chooseShotModels(needs: ShotNeedIn[],
+  estimate: (shot: string, model: string) => number | null): ShotModels {
+  const models: Record<string, string> = {}; const swaps: SwapRecord[] = [];
+  for (const n of needs) {
+    const c = chooseForShot(n, (m) => estimate(n.shot, m));
+    if (!c.ok) return { ok: false, shot: c.shot, message: c.message };
+    models[c.shot] = c.model;
+    if (c.swap) swaps.push(c.swap);
+  }
+  return { ok: true, models, swaps };
 }
