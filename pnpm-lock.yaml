@@ -1066,6 +1066,19 @@ importers:
         specifier: 22.20.7
         version: 22.20.7
 
+  packages/site-judge:
+    dependencies:
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/site-look:
     dependencies:
       '@payroll/contract':
