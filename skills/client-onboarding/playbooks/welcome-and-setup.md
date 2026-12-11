@@ -64,6 +64,30 @@ each step with the time it takes and what it ends with.
 Send the walk-through with the welcome. Done when every step shows a
 time and an end state.
 
+## The Arabic welcome and the forward-ready summary
+
+When a decider reads Arabic only, or a family head sees the plan
+after a gathering, write two Arabic pieces for the day-to-day
+contact to pass on. Neither goes to the elder directly; the contact
+sees both first, and the elder is never contacted by the agent.
+
+1. The welcome, about 90 words: an honorific and a personal line
+   first, then the point. Modern Standard Arabic, short sentences,
+   one idea each, an English gloss line under each sentence for the
+   account manager. Phrases are in the phrase bank in `uae.md`.
+2. The forward-ready one-page summary, about 150 words, written to
+   be read on a phone: a title line, five short paragraphs (who we
+   are to you, what you decided, what happens next, what we need
+   from you, who to ask), no table, no jargon, no ids, figures in
+   Western digits with AED, dates as day, month, year. It states
+   assumptions as assumptions and says that nothing starts until the
+   named approver has said yes.
+
+Done when both pieces are drafted, the English gloss is complete,
+the contact is asked once whether the elder prefers the message by
+voice note or text, and the Arabic is checked by the Arabic-editor
+pack's reader rather than by the agent alone.
+
 ## Relationship norms
 
 - Greet the most senior client person first, by title and the name

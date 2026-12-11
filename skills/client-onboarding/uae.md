@@ -48,6 +48,50 @@ client holds and sends open questions to the account manager.
   first, by title and the name they use; the welcome playbook has the
   greeting and follow-up.
 
+## Arabic phrase bank
+
+Modern Standard Arabic, formal, short. The gloss is for the account
+manager; drafts go to the Arabic-editor pack's reader before sending
+[judgment].
+
+- السلام عليكم ورحمة الله وبركاته: peace be upon you (opening).
+- حضرة الشيخ ... حفظه الله: the honorific for a senior sheikh, then
+  the name as the family writes it.
+- يسعدنا أن نرحب بكم: we are glad to welcome you.
+- نتشرف بخدمتكم: we are honoured to serve you.
+- الخطوة التالية: the next step.
+- نحتاج إلى ثلاثة أمور فقط: we need only three things.
+- لا نطلب كلمات المرور أبداً: we never ask for passwords.
+- نرجو التكرم بالموافقة قبل التاريخ المذكور: kindly approve before the
+  date given.
+- لن نبدأ العمل قبل موافقتكم: we will not start before your approval.
+- مع خالص التقدير: with sincere regards (closing).
+
+Avoid idiom, honorifics you cannot confirm, and any sentence that
+promises a result.
+
+## Names, aliases and who signs, in a family group
+
+- A brand spelt several ways (Latin, Latin joined, Arabic) is an
+  alias table in the brief: one row per spelling, where it is seen,
+  which is on the licence. The agent chooses none; it tests the
+  Arabic form in search and asks once.
+- Each trade under a different licence is its own entity row, with
+  its own signatory read from the licence. A licence in a relative's
+  name is that entity's signatory; if the person who accepts terms
+  differs, send it to the account manager, undecided.
+- The after-the-meeting decider is recorded as assumed until the
+  contact confirms, with a replace-by date.
+
+## Cafés and food and drink
+
+A café or any food and drink business asks its own permit question,
+separate from a retail trade: the licensed activity and the food and
+drink advertising rule differ by emirate. Record "ask" and the
+emirate; the rules sit in the compliance pack's food files
+(food-supplements-cosmetics, and outdoor-and-site-permits for
+outdoor food and drink). Intake does not interpret them.
+
 ## Calendar and hours
 
 Dates, working week and Ramadan hours come from the uae-market pack
