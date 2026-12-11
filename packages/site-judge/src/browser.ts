@@ -1,0 +1,51 @@
+import { chromium, type Browser, type BrowserContext, type Page }
+  from "playwright-core";
+import { findChromium } from "../../site-look/src/chromium";
+import { INIT_SCRIPT } from "./inpage";
+import type { Locale, Viewport } from "./types";
+
+export async function launch(path?: string): Promise<Browser> {
+  const exe = path ?? findChromium();
+  if (!exe) throw new Error("no Chromium found; set MARKETING_SITE_CHROMIUM");
+  return chromium.launch({ executablePath: exe, args: [
+    "--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+}
+
+export interface Opened { ctx: BrowserContext; page: Page;
+  bytes: () => { total: number; requests: number }; errors: string[] }
+
+const LOCAL = /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//;
+
+export async function open(b: Browser, v: Viewport, l: Locale,
+  o: { video?: string; reduced?: boolean; noGL?: boolean }):
+  Promise<Opened> {
+  const ctx = await b.newContext({
+    viewport: { width: v.width, height: v.height },
+    isMobile: v.mobile, hasTouch: v.mobile,
+    deviceScaleFactor: v.mobile ? 2 : 1,
+    locale: l === "ar" ? "ar-AE" : "en-GB",
+    extraHTTPHeaders: { "accept-language": l === "ar" ? "ar-AE,ar" : "en" },
+    reducedMotion: o.reduced ? "reduce" : "no-preference",
+    ...(o.video ? { recordVideo: { dir: o.video,
+      size: { width: v.width, height: v.height } } } : {}),
+  });
+  // The judge never touches the network: only this machine is allowed.
+  await ctx.route("**/*", (r) => LOCAL.test(r.request().url())
+    || r.request().url().startsWith("data:") ? r.continue() : r.abort());
+  await ctx.addInitScript(INIT_SCRIPT);
+  if (o.noGL) await ctx.addInitScript("window.__noGL = true;");
+  const page = await ctx.newPage();
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error" && !/Failed to load resource/.test(m.text()))
+      errors.push(m.text());
+  });
+  let total = 0, requests = 0;
+  page.on("response", async (r) => {
+    requests++;
+    try { total += (await r.body()).length; } catch { /* redirect */ }
+  });
+  return { ctx, page, errors, bytes: () => ({ total, requests }) };
+}
