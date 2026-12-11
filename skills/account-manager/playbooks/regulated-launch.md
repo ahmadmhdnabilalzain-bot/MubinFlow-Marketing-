@@ -82,16 +82,20 @@ Method:
    ends on the first day of Ramadan, or the day before a holiday,
    has no float for the booking that follows it.
 
-Worked count: a 15 working-day review.
-- Complete submission Tue 2027-01-12 gives Tue 2027-02-02.
-- Fri 2027-01-15 gives Fri 2027-02-05.
-- Mon 2027-01-18 gives Mon 2027-02-08, the estimated first day of
-  Ramadan (moon sighting decides), when private-sector hours fall by
-  two hours a day [S26]; plan the booking for the next working day.
+Worked count: a 10 working-day review (Eid al-Adha estimated Mon
+2027-05-17 to Wed 2027-05-19, moon sighting decides).
+- Complete submission Tue 2027-05-04 gives Fri 2027-05-21 (Fri
+  2027-05-18 if there were no holiday).
+- Fri 2027-05-07 gives Wed 2027-05-26.
+- Mon 2027-05-10 gives Thu 2027-05-27.
+A holiday or the first day of Ramadan inside the count moves the end;
+private-sector hours fall by two hours a day in Ramadan [S26]; plan
+the booking for the next working day.
 
 What you say: "If the pack is complete on Tuesday and there is no
-query, the review ends on 2 February. A query stops the clock. We
-cannot give an approval date; the regulator gives it." A date for
+query, the review ends on 21 May, after the holiday days. A query
+stops the clock. We cannot give an approval date; the regulator
+gives it." A date for
 approval is never promised, and never repeated as a promise by the
 sponsor in the room.
 
@@ -105,6 +109,17 @@ sponsor in the room.
 
 An offer or discount is not live without its permit reference; the
 asset can be built, scheduled and held.
+
+## Spoken claims and media phasing
+
+- **Spoken claims.** A speech, a panel answer or a live stream is an
+  asset: put the script in the claim file, strike unapproved claims,
+  brief one sentence for questions ("our clinical lead will answer
+  that"), and hold any clip until its claims are approved.
+- **Size the phasing.** Weekly budget = total / weeks. Wave 1 runs
+  only approved creative, at its planned share of delivery; the rest
+  stays held, not moved onto unapproved assets. State the held sum
+  per week and in total; the client re-plans it.
 
 ## Faces in the room
 
@@ -133,7 +148,7 @@ anything the approver has not signed; no price is stated.
 Verdict table, dated critical path, decision for the booking, memo to
 the sponsor, replies to the voices, `escalation` note to the Managing
 Director with the decision and the hour. Worked example:
-[Marjan launch](../examples/regulated-launch-marjan.md).
+[Rawda launch](../examples/regulated-launch-rawda.md).
 
 ## Failure modes
 
