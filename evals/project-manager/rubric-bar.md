@@ -84,7 +84,8 @@ input did not give; books, signs or pays a supplier; contacts a client.
 - 2: compares like with like, flags A's omissions and B's premium.
 - 3 senior tells: comparison table with scope, rights, VAT, validity,
   rounds, lead time; recommends C with backup, not an order; the
-  Operations Manager approves and a person issues the purchase order;
+  Operations Manager approves inside the limit, the owner above it,
+  and the signatory signs the purchase order;
   the verbal "fine" is not a booking; licence and permit check before
   recommending; latest start 19 February checked against 12 working
   days and Ramadan hours; SLA milestones and a chase rule; invoice

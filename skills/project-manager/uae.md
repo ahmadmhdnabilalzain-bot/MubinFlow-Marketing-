@@ -136,9 +136,10 @@ counsel before acting.
 
 - Approvals travel by WhatsApp or phone more often than by tool;
   record them the same day in the decision log.
-- The owner often approves personally. Plan a single decision-maker
-  slot, not a committee, and confirm who can approve when the owner is
-  away.
+- The owner often approves personally. The approval stays the
+  client's: plan a single decision-maker slot, not a committee, and
+  record in the stakeholder map who at the client can approve when the
+  owner is away.
 - Relationship first: a call to ask for a late input frequently works
   better than a third message. The Account Manager makes the call.
 - Arabic, English and Urdu or Hindi versions need separate review time;

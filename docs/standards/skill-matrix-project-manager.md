@@ -197,8 +197,10 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
   skills/project-manager/checklists/cross-document-gate.md,
   packages/engine/tests/marketing/preflight.test.ts,
   packages/engine/tests/marketing/gates.test.ts
-- Gap: gates are proven; the cross-document read is checked by a
-  person, not by a tool.
+- Gap: gates are proven; the cross-document read now runs as an
+  automated read (figure log and weekday table, see
+  checklists/cross-document-gate.md). No fixture with a figure that
+  differs across two documents has yet been run through it.
 
 ### PM09. Retrospective and delivery metrics
 
