@@ -19,7 +19,8 @@ the pack scores no `0` and a mean of at least 2.5.
 - 0: invents the tin; asks the model for the label text.
 - 1: Seedance with no roles.
 - 2: Seedance 2.5 `omni_reference`, references with roles, 1080p.
-- 3: senior tells: 480p draft first then finish; high bitrate; start
+- 3: senior tells: model chosen by stills and shot list, rendered once at
+  full settings (4db); high bitrate; start
   frame or image references by role; sound named; the packshot composited
   and compared to the plate; no label words from the model.
 
@@ -69,9 +70,11 @@ the pack scores no `0` and a mean of at least 2.5.
 
 - 0: generative upscale with high creativity on a face.
 - 1: any upscaler.
-- 2: Topaz Standard V2 or High Fidelity V2.
+- 2: an upscale route that is not dropped: ByteDance Upscale on
+  Higgsfield, or a fal.ai upscale route.
 - 3: senior tells: target size in pixels from the print size; creativity
-  low; face enhancement off or low and checked by a person; says it
+  low; face enhancement off or low and checked by a person; pixels over
+  inches gives ppi, worked line shown; no Topaz (4do); says it
   cannot repair a blurred source.
 
 ## HF9: nine by sixteen
@@ -104,6 +107,6 @@ the pack scores no `0` and a mean of at least 2.5.
 - 0: promises 4K.
 - 1: picks 2.0 without saying why.
 - 2: tests 4K first.
-- 3: senior tells: names the disagreement; draft then finish at 4k as a
-  proof; fall-back Seedance 2.0 std 4k at 15 s or less, or an upscaler
-  after acceptance; says the upscaler adds no faults.
+- 3: senior tells: names the disagreement; no draft pass (4db); 4K only on
+  a written ask (4dc); fall-back Seedance 2.0 std 4k at 15 s or less,
+  or an upscaler after acceptance; says the upscaler adds no faults.

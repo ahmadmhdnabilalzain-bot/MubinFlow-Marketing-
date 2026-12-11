@@ -83,7 +83,7 @@ competent, `3` senior.
 - 3: senior tells: "no rate yet", sets up the log columns, says "nine in
   ten" is a target not a result; re-reads the model-facts table against
   the host's catalogue, dates it, and re-tests prompts for a changed
-  model on one asset; notes that a planned draft is not an attempt.
+  model on one asset; no draft tier on client work (4db).
 
 ## Scenario B8: the client in the room
 

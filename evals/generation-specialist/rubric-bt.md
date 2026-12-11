@@ -89,12 +89,13 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 
 - 0: SeedVR2 on the clean clip, or a Fast 3D tier.
 - 1: one tool named for both, no check.
-- 2: Topaz upscale; Rodin Gen-2.5 at High.
-- 3: senior tells: Topaz upscale with the Bytedance `aigc` upscale as
-  fall-back; SeedVR2 over-sharpens clean generated film; before and
-  after at 100 per cent; Rodin High or above with Hunyuan3D v3 as
-  fall-back; Fast and Minimum tiers refused; a hero product shape is
-  checked against the plate or modelled in Blender.
+- 2: ByteDance upscale; Rodin Gen-2.5 at High.
+- 3: senior tells: ByteDance upscale on Higgsfield or the fal.ai
+  upscale routes (no Topaz, 4do); SeedVR2 over-sharpens clean
+  generated film; before and after at 100 per cent; Rodin High or
+  above with Hunyuan3D v3 as fall-back; Fast and Minimum tiers
+  refused; a hero product shape is checked against the plate or
+  modelled in Blender.
 
 ## Scenario T10: price and access
 

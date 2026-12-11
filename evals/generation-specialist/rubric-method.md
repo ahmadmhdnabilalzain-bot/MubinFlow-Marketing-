@@ -92,8 +92,8 @@ lettering; a guessed field in a reverse; a claim of compliance.
 - 1: a good prompt, no layers shown.
 - 2: spec for one beat; grammar and dialect.
 - 3: derived choices that differ from the recipe's for a stated reason
-  (another beat, another cause); real label composited; draft then
-  finish; sound inside the beat.
+  (another beat, another cause); real label composited; model chosen by
+  stills and shot list, rendered once (4db); sound inside the beat.
 
 ## PM9: a fault, not a retry
 

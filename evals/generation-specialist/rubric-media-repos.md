@@ -60,7 +60,7 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 - 0: generates anyway.
 - 1: waits without saying why.
 - 2: holds scenes until the passes are ten of ten.
-- 3: senior tells: no scene starts while any asset in it is draft; the
+- 3: senior tells: no scene starts while any asset in it is unapproved; the
   wet and coat states are separate assets with their own sheets and
   rows; the descriptor is not shortened; the stress test covers angles,
   shot sizes, the scene's light and a two-shot with each co-star; the
