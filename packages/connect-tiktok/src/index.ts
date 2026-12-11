@@ -25,6 +25,9 @@ import { tiktokWrites } from "./write";
 export type { TikTokOptions, FileCheck } from "./ctx";
 export type { Http, HttpRequest, HttpResponse } from "./http";
 export { fetchHttp, withTimeout } from "./http";
+export {
+  exchangeBusinessCode, type BusinessExchange, type BusinessGrant,
+} from "./signin-business";
 export { capabilityRecords, PAGE, READ_ON } from "./pages";
 
 /** Makes the connector and the sign-in. */
