@@ -41,6 +41,23 @@ native 4K or HDR deliveries. Avoid it for: Arabic-heavy prompts (11,000
 limit), words-only control of resolution, and any claim on content
 rules, concurrency or error codes (pages not read).
 
+## Length ceilings and Veo
+
+Read 2026-12-11 from `docs/benchmarks/makers/video-kling.md`,
+`google-current-gaps.md` and Higgsfield's Kling pages.
+
+- Kling 4.0 and Seedance stop at 30 s a clip; Kling Omni (3.0) stops
+  at 15 s; Kling 4.0 Flash at 20 s. Longer needs a stitch or Happy Wan.
+- Veo 3.1 Preview left the Gemini API on 22 October 2026; the GA
+  models sit on Google's cloud with fixed quota, so plan no Veo call.
+- Mixed Arabic and English prompt: add English characters / 26,000 to
+  Arabic characters / 11,000; the sum must stay at or under 1. An
+  example of 1.049 is 0.049 over: cut at least 539 Arabic or 1,273
+  English characters, or split by shot. Do not read a sum over 1 kindly.
+- A Unit's money value is not found; show Kling 4.0 as Units a second
+  (1.5 at 1080p) with the 0.126 to 0.189 USD reseller figure marked
+  "inference".
+
 ## MiniMax H3
 
 Open-weight video model, launched 31 July 2026. Reads text, image,

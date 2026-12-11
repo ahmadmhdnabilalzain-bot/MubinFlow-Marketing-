@@ -126,6 +126,23 @@ its own ambience, level and music guess.
 - Do not duplicate a clip's native music at the start of the next:
   repeated bars at a join read as a loop fault.
 
+## Music and effects: tool facts
+
+Read 2026-12-11 from `docs/benchmarks/higgsfield/audio-models.md` and
+`docs/benchmarks/makers/finish-eleven.md`.
+
+- Music v2 and v2.5: length 3 to 600 s (lyrics up to 120 s);
+  `force_instrumental` for a bed; the tool gives four variations
+  (older notes say three). Plan to listen to four and pick one.
+- Licence and rights terms for Music through Higgsfield: not found.
+  Mark them "not found" in the estimate and take the plan terms from
+  the client's contract, never from memory.
+- Music cost per minute: not found on a page read; do not quote one.
+- Effects: search and download are in the connector
+  (`search_sound_effects`, `download_sound_effect`), or generate with
+  `eleven_text_to_sound_v3` (USD 0.12 a minute). Place each hit within
+  one frame of the visible event.
+
 ## When the standard method is wrong
 
 - A film cut tightly to a licensed track: the track is first; the

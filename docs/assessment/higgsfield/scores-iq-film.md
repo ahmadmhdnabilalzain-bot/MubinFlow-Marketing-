@@ -300,3 +300,50 @@ Below 3:
 Overall: 8.0 of 10; pass line missed by 0.10. The cheapest fixes are the
 Kling Unit lines in the estimate file, the Sync speaker field, and a
 Higgsfield dubbing row.
+
+## Gap closure (SI5, 2026-12-11)
+
+No paid run (4cy). Facts come from `docs/benchmarks/makers/` and
+`docs/benchmarks/higgsfield/` pages read 2026-12-11. Edits were held
+to the five file groups the brief names; lines whose pack file lies
+outside them are listed as open below.
+
+Table (line; gap; file under `skills/`; what now covers it):
+
+- **IQ2-1 voice route**: native read via Voice Changer; direct.
+  File: `sound-method-arabic-voice.md`. Covered by: fall-backs section.
+- **IQ2-1 ratio, words**: ratio as field; text set in post.
+  File: `film-prompt-anatomy.md`. Covered by: Words do not set the output.
+- **IQ2-1 music**: 3 to 600 s; four takes; licence.
+  File: `sound-method-beats-and-timing.md`. Covered by: music and effects facts.
+- **IQ2-1/2/5/10 estimate**: Kling Units, 4K, HDR.
+  File: `higgsfield/kling.md`. Covered by: Units, credits, test order.
+- **IQ2-2 words, renders**: words change nothing; @id, order.
+  File: `film-prompt-anatomy.md`. Covered by: same section.
+- **IQ2-2 model, length**: 30 s, 15 s, Veo closed.
+  File: `makers-video-kling-minimax.md`. Covered by: length ceilings and Veo.
+- **IQ2-2 test order**: Flash draft-only.
+  File: `higgsfield/kling.md`. Covered by: test order.
+- **IQ2-3 Arabic, dub**: v1 ar only; Seed Audio 1.5.
+  File: `sound-method-arabic-voice.md`. Covered by: fall-backs section.
+- **IQ2-5 4K, HDR**: HDR Unit price; 4dc wording.
+  File: `higgsfield/kling.md`. Covered by: HDR and written-ask lines.
+- **IQ2-7 accent, limits**: accent carry; 5 min; 400.
+  File: `sound-method-arabic-voice.md`. Covered by: fall-backs section.
+- **IQ2-8 music, effects**: 3 to 600 s; search, download.
+  File: `sound-method-beats-and-timing.md`. Covered by: music and effects facts.
+- **IQ2-8 two beds**: field per model.
+  File: `sound-method.md`. Covered by: Two beds section.
+- **IQ2-9 cost logic**: edit bills input plus output.
+  File: `higgsfield/kling.md`. Covered by: edit billing line.
+- **IQ2-10 sum, estimate**: cut 539 or 1,273; 1.5 Units.
+  Files: `makers-video-kling-minimax.md`, `kling.md`.
+  Covered by: length section; Units.
+
+Open (file outside the five groups, not edited): IQ2-4 all lines and
+IQ2-3 Sync details (`makers-finish-voice-sync.md`,
+`talking-head-lip-sync.md`); IQ2-6 Happy Wan notes
+(`higgsfield-recipe-happy-wan.md`); IQ2-9 tool and limits
+(`recipes-video.md`, `higgsfield-recipe-tools-edit.md`); credit and
+maker-range figures in `pricing-and-estimates.md`; IQ2-2 renders held
+in `prompting-video.md`; Veo note in `makers-video-google-grok.md`.

@@ -149,6 +149,30 @@ run starts only then.
 - Label generated voice and music where the rules or the platform ask;
   see `../../compliance/SKILL.md`. No claim of compliance is made here.
 
+## Fall-backs, accent carry-over and Higgsfield dubbing
+
+Read 2026-12-11 from `docs/benchmarks/makers/finish-eleven.md` and
+`docs/benchmarks/higgsfield/audio-models.md`.
+
+- Fall-back when no stock voice speaks the dialect: a native speaker
+  records the line, and Voice Changer (`eleven_voice_changer_v2`,
+  `speech` mode, `remove_background_noise` for field takes) moves it
+  onto the approved voice. It keeps the recorder's performance, so the
+  dialect comes from the person; it has no Arabic or Gulf accent target.
+  A segment is at most 5 minutes; a file with copyrighted music is
+  refused (`400 copyrighted_material_detected`).
+- A cloned brand voice stays in the client's own ElevenLabs account and
+  is called direct, not through Higgsfield [judgment].
+- Cloning strength (dubbing, 0 to 10, default 7): higher keeps more of
+  the speaker and can carry the source accent into the new language, so
+  an English accent can ride into the Arabic. Lower it, then listen.
+- Dubbing tags: v1 lists `ar` only; v2 lists `ar` and `ar-EG`
+  (Egyptian). No Gulf tag exists; a Gulf dub is untested until a native
+  listener passes it.
+- Higgsfield also offers video dubbing (ElevenLabs or Seed Audio 1.5,
+  30 languages including `ara`). Its credit cost: not found; get the
+  estimate before offering it as the cheaper route.
+
 ## When the standard method is wrong
 
 - A short English hook in Arabic content: keep it in English for
