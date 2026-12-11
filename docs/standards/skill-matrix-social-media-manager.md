@@ -1,6 +1,6 @@
 # Skill matrix: the social media manager
 
-Version 2, 2026-12-11 (re-marked in round 49).
+Version 3, 2026-12-11 (rewritten in round 56 against the rebuilt pack).
 Owner directions: `LEDGER.md` 4en (mastery, a
 measured proof per skill) and 4eo (websites only for web work). The
 same shape and the same meaning of `built` as `skill-matrix-web.md`
@@ -28,7 +28,7 @@ Tools named: **the engine checks** (`packages/engine`) and **the marketing
 
 ## Summary of state
 
-Built: 3 rows. Partly built: 13. Not built: 1. Rows: 17.
+Built: 3 rows. Partly built: 14. Not built: 1. Rows: 18.
 
 ## Rows
 
@@ -48,6 +48,7 @@ Built: 3 rows. Partly built: 13. Not built: 1. Rows: 17.
 - Backed by: skills/social-media-manager/playbooks/platform-strategy.md,
   skills/social-media-manager/playbooks/instagram-account-stages.md,
   skills/social-media-manager/frameworks/content-matrix.md,
+  skills/social-media-manager/frameworks/funnel-content.md,
   evals/social-media-manager/rubric-assessment.md
 - Gap: no run of the eval against a leading-agency answer (it needs the key,
   4eg); no measured case where a plan grew an account.
@@ -68,7 +69,8 @@ Built: 3 rows. Partly built: 13. Not built: 1. Rows: 17.
   packages/engine/tests/marketing/gulf-calendar-check.test.ts,
   packages/engine/src/marketing/schedule-check.ts,
   skills/social-media-manager/playbooks/monthly-calendar.md,
-  skills/social-media-manager/templates/content-calendar.md
+  skills/social-media-manager/templates/content-calendar.md,
+  skills/social-media-manager/checklists/calendar-review.md
 - Gap: the check proves the rules, not that the ideas are strong; no blind
   quality judgement of a calendar. Re-run 2026-12-11: calendar and schedule
   tests pass.
@@ -278,7 +280,9 @@ Built: 3 rows. Partly built: 13. Not built: 1. Rows: 17.
 - Pass line: at least 2 of 3 judges place the agent's work in the upper half in
   at least 3 of 5 pairs.
 - State: not built
-- Backed by: skills/social-media-manager/SKILL.md
+- Backed by: skills/social-media-manager/SKILL.md,
+  skills/social-media-manager/frameworks/studied-social.md,
+  skills/taste/library/social/index.md
 - Gap: no reference set, no judge run (the key waits, 4eg). The owner rated
   craft low elsewhere; this row is the honest measure.
 
@@ -368,3 +372,30 @@ Built: 3 rows. Partly built: 13. Not built: 1. Rows: 17.
   skills/social-media-manager/frameworks/ai-production.md
 - Gap: 11 of 12 label rules are marked confirm: not yet read on the live page.
   S.
+
+### SM18. One idea, series and the angle log
+
+- Mastery: gives each campaign one idea that passes the swap test, turns it
+  into series with a fixed part and one variable, and reads and writes the
+  client's angle log so a lost angle returns only with a reason.
+- Proof task: for two fixture clients, one with an empty log and one with a
+  lost angle, write the idea, two series with their six lines and a verdict
+  date, and say which angle may not return.
+- Measured by: the judgement scenarios and rubric in
+  evals/social-media-manager, read by a model reader, then a blind check by
+  automated readers of the idea against the studied social library.
+  Reference: the studies in the taste pack, technique only.
+- Pass line: the idea is one sentence and fails when a rival's logo is put on
+  it; each series names its fixed part and variable; a lost angle is refused
+  or returned with a written reason; the reader scores 2 of 3 or better on
+  every rubric line.
+- State: partly built
+- Backed by: skills/social-media-manager/frameworks/campaign-idea.md,
+  skills/social-media-manager/frameworks/series.md,
+  skills/social-media-manager/frameworks/angle-log.md,
+  skills/social-media-manager/frameworks/studied-social.md,
+  evals/social-media-manager/rubric-judgement.md,
+  evals/social-media-manager/scenarios-judgement.md
+- Gap: no run of the eval (it needs the key, 4eg); the angle log's fields live
+  in the strategist's pack, so a proof needs that pack's log fixture; no
+  measured series verdict from a real account.
