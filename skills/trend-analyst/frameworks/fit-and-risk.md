@@ -27,6 +27,23 @@ Result: 5 pass is `ride`; 4 pass with the fail being Make is
 `calendar`; 4 pass otherwise is `adapt`; 3 or fewer is `pass`
 [judgment].
 
+## When there is no dossier
+
+A new client has no signed `research-dossier`, so the audience and
+pillar tests have no stated source. Do not skip them and do not guess.
+
+- Method: adapt each test to what is public and label the row "fit,
+  adapted test, no dossier". Audience: the language, place and age
+  shown by the client's own posts and the replies on them. Pillar: the
+  themes of the client's last 20 posts. Voice: the same posts. Product:
+  the client's own page. Make: ask the Account Manager.
+- The best result of an adapted test is `adapt`, never `ride`: five
+  passes on thin evidence are written `adapt` with "ride once the
+  dossier is signed".
+- Risk gates are unchanged and are run in full.
+- Say which test rests on which public source, and ask for the
+  dossier by name and date.
+
 ## Risk gates
 
 A red gate stops a ride whatever the score. Name each gate in the row.

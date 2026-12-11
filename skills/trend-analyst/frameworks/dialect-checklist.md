@@ -81,6 +81,30 @@ should be أرتّب or a Gulf word for the job. Search: the term list is
 joined with + and set to the UAE; the Egyptian spellings are read as a
 separate series and never added to the Gulf one.
 
+## A worked spelling list for one term
+
+Method: for each term write the forms people type, in four groups, and
+run each as its own series. A form with no volume is dropped; a form
+the editor marks as wrong is still searched, because people type it.
+
+Invented client Mawsim Travel, term "summer holiday", Gulf first.
+
+| Group | Forms | Note |
+|---|---|---|
+| Hamza forms | إجازة / اجازة / أجازة | bare alef is commonest typed |
+| Taa marbuta | اجازة / اجازه | ending ه typed for ة |
+| With the article | الإجازة / الاجازة | "the holiday" |
+| Without it | إجازة صيف / اجازة صيف | a caption's phrase |
+| With the article, joined | إجازة الصيف | second word takes the article |
+| With a prefix | للإجازة / للاجازة | "for the holiday" |
+| Gulf spoken word | عطلة / العطلة | a separate series, not summed |
+| Arabizi | ejaza, ijaza, egaza, 3otla | digits stand for letters (3 = ع) |
+| English | summer holiday, summer break | the third series |
+
+Read each series' volume; sum only forms of the same word. Never sum
+a Gulf spoken word with a standard one without saying so. The editor
+rules which form the caption uses; the analyst reports all forms.
+
 ## Failure modes
 
 - Copying an Egyptian or Levantine voice because the reel is fast.

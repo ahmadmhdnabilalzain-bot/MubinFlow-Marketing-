@@ -35,7 +35,7 @@ season, "no new rising", calendar.
 "The card prints 'opens 8 February'. Ramadan day 1 is an estimate with
 a window Fri 5 to Thu 11 February. Suggest 'from the first night of
 Ramadan, expected 8 February'. Printed dates are the client's
-decision. Press hour Thu 12:00 Gulf: please confirm by Wed 12:00."
+decision. Press hour Thu 12:00 Gulf: please confirm by Wed 15:00."
 
 ## Hours
 
