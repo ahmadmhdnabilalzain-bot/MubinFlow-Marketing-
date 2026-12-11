@@ -2,11 +2,12 @@
 
 ## What was built
 
-A role pack for the Account Manager: router, 9 playbooks, 10
-frameworks, 3 templates (`client-update`, `account-plan`, `escalation`),
-4 worked examples on 4 fixture clients, 5 checklists (onboarding, strategy,
-creative and social, reporting, brief standard), `uae.md`, `tools.md`,
-`sources.md` with 35 sources, and evals (10 scenarios with rubric).
+A role pack for the Account Manager: router, 16 playbooks, 14
+frameworks, 6 templates (`client-update`, `account-plan`, `escalation`,
+`work-request`, `change-order`, `agency-recommendation`), 6 worked
+examples on fixture clients, 11 checklists, `uae.md`, `tools.md`,
+`sources.md` with 38 sources, and evals (scenario and rubric sheets
+for the base, bar and client-experience sets).
 
 ## Coverage map
 
@@ -32,7 +33,31 @@ creative and social, reporting, brief standard), `uae.md`, `tools.md`,
 - Approval SLAs and decision trail: `frameworks/approvals-trail.md`
 - Commercial basics: `frameworks/commercial-basics.md`
 - Project Manager split: `frameworks/working-with-pm.md`
+- Production hand-over: `playbooks/production-handover.md`
+- Integrated campaign: `playbooks/integrated-campaign.md`
+- Pitch support: `playbooks/pitch-support.md`
+- Team leadership: `playbooks/team-leadership.md`
+- Partnerships and GCC: `playbooks/partnerships-and-gcc.md`
+- Standalone orders: `playbooks/standalone-service-orders.md`
+- Financials, sizing, memo, context: `frameworks/account-financials.md`,
+  `estimate-and-phase.md`, `bilingual-memo.md`, `client-context.md`
 - UAE angle: `uae.md`; tools: `tools.md`
+
+## Round 58 finishing pass
+
+- Router: every file in the pack is linked from `SKILL.md`; no link is
+  dead. No file was removed: no newer judgement file covers another.
+- Sources: all 38 sources are cited by a pack file; none removed.
+- Matrix: `skill-matrix-account-manager.md` now has a "Taught in" field
+  per row naming the file that teaches it. AM13 (offboarding) is still
+  not taught.
+- Coverage added to the map below: production hand-over, integrated
+  campaign, pitch support, team leadership, partnerships and GCC,
+  standalone orders, account financials, estimate and phase, bilingual
+  memo, client context.
+- Everything here was checked by automated readers and tools only.
+- Two lines say a person releases a prepared item
+  (`request-to-brief.md:84`, `present-strategy.md:87`); left as found.
 
 ## Checks
 
@@ -47,7 +72,7 @@ creative and social, reporting, brief standard), `uae.md`, `tools.md`,
   learning-phase figure, B2B reply-time benchmarks, the statutory
   late-interest position, UAE culture scores.
 - Several sources were read through a summarising fetch tool; wording
-  should be re-checked by the independent reviewer.
+  should be re-checked by a second automated reader.
 - Not yet taken: the fresh-agent eval run.
 
 ## Alignment pass (hand-offs standard)
