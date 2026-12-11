@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "currency": "AED",
+  "horizonDays": 91,
+  "horizonWeeks": 13.0,
+  "history": {
+    "customers": 130,
+    "repeatCustomers": 72,
+    "weeks": 29.6,
+    "revenue": 35132.8875,
+    "ignoredRows": 0
+  },
+  "trust": {
+    "level": "usable",
+    "reasons": [
+      "Enough history and customers, and the fit settled."
+    ]
+  },
+  "fit": {
+    "rhatMax": 1.017,
+    "divergences": 0
+  },
+  "orderValue": {
+    "mean": 125.3629,
+    "lo": 120.43,
+    "hi": 130.7178
+  },
+  "totals": {
+    "expectedPurchases": {
+      "mean": 71.3019,
+      "lo": 58.9221,
+      "hi": 85.8912
+    },
+    "meanProbabilityAlive": {
+      "mean": 0.7948,
+      "lo": 0.7472,
+      "hi": 0.8519
+    },
+    "clv": {
+      "mean": 123054.7914,
+      "lo": 66434.0413,
+      "hi": 227064.4324
+    },
+    "clvPerCustomer": {
+      "mean": 946.5753,
+      "lo": 511.0311,
+      "hi": 1746.6495
+    }
+  },
+  "segments": [
+    {
+      "segment": "Slipping",
+      "customers": 40,
+      "share": 0.3077,
+      "meanClv": 673.9331,
+      "meanProbabilityAlive": 0.798
+    },
+    {
+      "segment": "Best customers",
+      "customers": 32,
+      "share": 0.2462,
+      "meanClv": 1465.4015,
+      "meanProbabilityAlive": 0.6494
+    },
+    {
+      "segment": "Loyal",
+      "customers": 28,
+      "share": 0.2154,
+      "meanClv": 834.535,
+      "meanProbabilityAlive": 0.7365
+    },
+    {
+      "segment": "Lapsed",
+      "customers": 25,
+      "share": 0.1923,
+      "meanClv": 830.7718,
+      "meanProbabilityAlive": 1.0
+    },
+    {
+      "segment": "Recent and light",
+      "customers": 3,
+      "share": 0.0231,
+      "meanClv": 1014.8396,
+      "meanProbabilityAlive": 1.0
+    },
+    {
+      "segment": "Big spenders",
+      "customers": 2,
+      "share": 0.0154,
+      "meanClv": 1011.9134,
+      "meanProbabilityAlive": 1.0
+    }
+  ],
+  "customers": [
+    {
+      "customerId": "c0000",
+      "frequency": 0,
+      "daysSinceLast": 111,
+      "probabilityAlive": 1.0,
+      "expectedPurchases": 0.2378,
+      "clv": {
+        "mean": 1003.319,
+        "lo": 684.8682,
+        "hi": 1481.9076
+      },
+      "segment": "Recent and light"
+    },
+    {
+      "customerId": "c0001",
+      "frequency": 0,
+      "daysSinceLast": 181,
+      "probabilityAlive": 1.0,
+      "expectedPurchases": 0.1595,
+      "clv": {
+        "mean": 784.1042,
+        "lo": 558.0002,
+        "hi": 1110.5823
+      },
+      "segment": "Slipping"
+    },
+    {
+      "customerId": "c0002",
+      "frequency": 1,
+      "daysSinceLast": 12,
+      "probabilityAlive": 0.8195,
+      "expectedPurchases": 0.5228,
+      "clv": {
+        "mean": 1405.4687,
+        "lo": 820.8129,
+        "hi": 2322.3324
+      },
+      "segment": "Best customers"
+    }
+  ],
+  "method": [
+    "BG/NBD model of how often each customer buys and when they drop",
+    "out, with a Gamma-Gamma model of order value, fitted with",
+    "pymc-marketing. Time is counted in days. Ranges are 90 per cent",
+    "intervals. Value is revenue, not profit, and is not discounted.",
+    "It reads past orders: it does not know about price changes,",
+    "campaigns or seasons that were not in the history."
+  ]
+}
