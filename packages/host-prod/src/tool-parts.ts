@@ -31,6 +31,7 @@ NonNullable<QueueDeps["tools"]> {
     finish: { runner: d.finishing?.runner ?? finishRunner({
       files: ports.files, layout: layoutOver(ports),
       ...(d.finishing?.python ? { python: d.finishing.python } : {}) }) },
+    firstShot: vendors.firstShot,
     ...(vendors.speed ? { speed: vendors.speed as never } : {}),
   };
 }

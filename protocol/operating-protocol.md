@@ -812,3 +812,27 @@ named role; until approved it is shown to nobody.
   approved lesson not shown for 180 days is listed as due for review;
   only its decider retires it. Knowledge that holds across clients
   moves into the packs only through the pack checks and review.
+
+## 17. Right first time
+
+Weak quality is forbidden and a wasted paid call is a loss (every
+service). The first paid call must be the right one.
+
+- **Before a paid call.** The signed plan says each need of the asset
+  is confirmed: the brief, the colours, the words, the sizes and the
+  rights (a voice needs the brief, the words and the rights; music and
+  effects the brief, the length and the rights). Write them in the
+  asset's `confirmed` setting only when they are. The host also runs
+  every free check (rules, prompt lint, locks, ceilings) and takes the
+  best route (never a cheap draft). A call that fails any is refused,
+  names what is missing and costs nothing. Fix it and ask again.
+- **A paid output not used is waste.** The reviewer who refuses an
+  attempt names its cause. The host logs it with the cost, the agent,
+  the service and the cause, and shows the operator the first-shot
+  rate and the waste.
+- **A second paid attempt of the same item.** It names the cause and
+  the fix (a rule, "Do ..."). Without both it is refused. The fix is
+  proposed as a lesson (section 16) so the mistake is not repeated.
+- **Before delivery.** Work the quality reviewer returned, or whose
+  score sheet is under the pass mark, is not sent to a client: it goes
+  back to its maker with the reviewer's points.

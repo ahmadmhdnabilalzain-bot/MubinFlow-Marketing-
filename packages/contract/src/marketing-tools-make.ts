@@ -25,6 +25,15 @@ const L = MARKETING_MAKE_LIMITS;
 
 /** A key that makes a call act once: a retry with the same key gets
  * the first answer and spends nothing. */
+/** Why a paid output was not used, or why a second attempt is made.
+ * A cause is named, never "other" alone: see first-shot rules (4eb). */
+export const MARKETING_WASTE_CAUSES = ["brief-gap", "prompt-fault",
+  "wrong-route", "rules-break", "asset-unlocked", "reference-fault",
+  "size-fault", "words-fault", "provider-fault", "output-fault",
+  "taste-fault"] as const;
+export const MarketingWasteCause = z.enum(MARKETING_WASTE_CAUSES);
+export type MarketingWasteCause = z.infer<typeof MarketingWasteCause>;
+
 export const MarketingMakeKey = z.string()
   .regex(/^[A-Za-z0-9][A-Za-z0-9._:-]{7,79}$/);
 
@@ -35,12 +44,13 @@ const fail = (ctx: Ctx, path: string, message: string) =>
 type Make = { act: string; key?: string | undefined;
   attempt?: number | undefined;
   verdict?: string | undefined; note?: string | undefined;
+  cause?: string | undefined;
   promptData?: string | undefined; references?: string[] | undefined;
   redo?: unknown };
 
 function checkMake(v: Make, ctx: Ctx) {
   if (v.key === undefined) fail(ctx, "key", "a making has a key");
-  for (const k of ["attempt", "verdict", "note"] as const) {
+  for (const k of ["attempt", "verdict", "note", "cause"] as const) {
     if (v[k] !== undefined) fail(ctx, k, "only a judgement has this");
   }
 }
@@ -71,10 +81,16 @@ export const MarketingMediaMakeInput = z.strictObject({
   redo: z.strictObject({
     replaces: z.number().int().min(1).max(L.attemptsMax),
     why: text(1, 300),
+    /** The cause and the fix of a further paid attempt; the tool
+     * refuses a redo without both. The fix is a rule: "Do ...". */
+    cause: MarketingWasteCause.optional(),
+    fix: text(1, 300).optional(),
   }).optional(),
   attempt: z.number().int().min(1).max(L.attemptsMax).optional(),
   verdict: z.enum(["accept", "refuse"]).optional(),
   note: text(1, 300).optional(),
+  /** What a refusal of a paid attempt is put down to (waste log). */
+  cause: MarketingWasteCause.optional(),
 }).superRefine((v, ctx) => {
   if (v.act === "make") checkMake(v, ctx); else checkJudge(v, ctx);
 });

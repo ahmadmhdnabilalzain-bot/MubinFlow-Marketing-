@@ -5,6 +5,7 @@
 // MARKETING_HIGGSFIELD_LIVE=1 and HIGGSFIELD_KEY (<id>:<secret>) are
 // set, and stops above the ceiling (US dollars). The files go outside
 // the repository under names that do not show the model.
+import { createFirstShot } from "../src/first-shot";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fetchHttp } from "../src/http";
@@ -42,7 +43,8 @@ async function main() {
   const key = process.env.HIGGSFIELD_KEY ?? "";
   if (!key) throw new Error("HIGGSFIELD_KEY is not set");
   await mkdir(resolve(out, "blind"), { recursive: true });
-  const r = await runBench(jobs, models, { key, http: fetchHttp, ceilings,
+  const r = await runBench(jobs, models, { firstShot: createFirstShot(), key,
+    http: fetchHttp, ceilings,
     sleep: (ms) => new Promise((x) => setTimeout(x, ms)),
     timeoutMs: 900_000 }, ceiling, (t, e, b) =>
     writeFile(resolve(out, "blind", `${t}.${e}`), b));

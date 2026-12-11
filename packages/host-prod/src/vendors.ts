@@ -16,7 +16,8 @@ import { createEmailConnector } from "@payroll/marketing-connect-email";
 import { createWhatsAppConnector }
   from "@payroll/marketing-connect-whatsapp";
 import {
-  createGeneratingMedia, type ProviderId,
+  createFirstShot, createGeneratingMedia, type FirstShotGate,
+  type ProviderId,
 } from "@payroll/marketing-media-gen";
 import { createStudioMedia } from "@payroll/marketing-media-studio";
 import type { Source } from "@payroll/marketing-field-library";
@@ -34,6 +35,9 @@ import type { Vault } from "./vault";
 
 export type Vendors = {
   publicFigures: MarketingPublicFigures; media: MarketingMedia;
+  /** The one gate before every paid call (LEDGER 4eb): the tools admit
+   * through it and the media adapters take a ticket from it. */
+  firstShot: FirstShotGate;
   /** Google's maps source for the field library, when Google is on. */
   readonly mapsSource: Source | undefined;
   /** The page speed test (`site_speed`), when Google is on. */
@@ -101,7 +105,7 @@ MarketingPublicFigures {
     : marketingPublicOff();
 }
 
-function media(d: VendorDeps): MarketingMedia {
+function media(d: VendorDeps, firstShot: FirstShotGate): MarketingMedia {
   const m = d.config.vendors.media;
   const slots: Partial<Record<ProviderId, { name: string; ref?: string }>>
     = {};
@@ -116,7 +120,7 @@ function media(d: VendorDeps): MarketingMedia {
   const inner = createStudioMedia({ files: d.ports.files, clock: d.clock });
   d.parts.on("media:studio", "renders on the studio; buys nothing");
   return Object.keys(slots).length === 0 ? inner : createGeneratingMedia({
-    inner, files: d.ports.files, clock: d.clock, keys: { secrets:
+    inner, firstShot, files: d.ports.files, clock: d.clock, keys: { secrets:
       d.ports.secrets, cap: d.cap.adapter, holder: d.config.holder, slots },
     ...(d.http?.media ? { http: d.http.media } : {}) });
 }
@@ -130,9 +134,11 @@ export function buildVendors(d: VendorDeps): Vendors {
   const c = d.config, ledgers = ledgerService(d.ports.store, d.time.iso);
   const model = c.vendors.model;
   const found: { maps?: Source; speed?: unknown } = {};
-  const out: Vendors = { publicFigures: figures(d, found),
+  const firstShot = createFirstShot();
+  const out: Vendors = { publicFigures: figures(d, found), firstShot,
     get mapsSource() { return found.maps; },
-    get speed() { return found.speed as Vendors["speed"]; }, media: media(d),
+    get speed() { return found.speed as Vendors["speed"]; },
+    media: media(d, firstShot),
     metered: { secrets: d.ports.secrets, cap: d.cap.adapter,
       holder: c.holder, key: { name: model.keySecret ?? "(not named)",
         ...(model.on && d.vault.ref(model.keySecret)

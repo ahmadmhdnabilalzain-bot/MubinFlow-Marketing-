@@ -68,7 +68,10 @@ export function outsideRepo(repo: string, out: string): boolean {
   return r.startsWith("..") || isAbsolute(r);
 }
 
-export type BenchEnv = { key: string; http: Http; ceilings: Ceilings;
+export type BenchEnv = {
+  /** A bench call with no ticket from the gate is not made. */
+  firstShot: import("./first-shot").FirstShotGate; key: string;
+  http: Http; ceilings: Ceilings;
   sleep: (ms: number) => Promise<void>; timeoutMs: number };
 
 /** Makes each (job, model) once, in order, stopping before a call
@@ -87,6 +90,17 @@ export async function runBench(jobs: BenchJob[], models: string[],
         stopped.push(`${j.id}/${m}: the ceiling would be passed`);
         continue;
       }
+      const adm = await env.firstShot.admit("bench", { piece: "bench",
+        asset: `bench-${j.id}`, agent: "operator", service: "bench",
+        kind: j.kind === "video" ? "film-from-words" : "picture",
+        provider: "higgsfield", model: m, prompt: j.prompt,
+        size: `${j.width}x${j.height}`, references: [],
+        confirmed: ["brief", "colours", "words", "sizes", "rights"] });
+      const pass = adm.ok ? env.firstShot.consume("bench",
+        { provider: "higgsfield", asset: `bench-${j.id}` })
+        : { ok: false as const, message: adm.message };
+      if (!pass.ok) { stopped.push(`${j.id}/${m}: ${pass.message}`);
+        continue; }
       const g = await higgsfield.generate(ctx(env, j), request(j, m),
         sheetOf(j));
       if (!g.ok) { stopped.push(`${j.id}/${m}: ${g.message}${

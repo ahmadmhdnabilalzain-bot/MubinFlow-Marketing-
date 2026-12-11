@@ -14,7 +14,7 @@ import {
 } from "../../marketing/src/marketing/ports/capability";
 import { createGeneratingMedia } from "../src";
 import { outsideRepo } from "../src/hf-bench";
-import { CLIENT, request, sheet } from "./kit";
+import { CLIENT, openGate, request, sheet } from "./kit";
 
 const live = process.env.MARKETING_HIGGSFIELD_LIVE === "1";
 const out = process.env.HIGGSFIELD_LIVE_OUT ?? "";
@@ -25,7 +25,8 @@ async function wired() {
   const cap: any = marketingMintCapabilities({}, ["media-higgsfield"]);
   const s: any = await host.ports.secrets.seal("operator", { purpose:
     "media-higgsfield", value: process.env.HIGGSFIELD_KEY ?? "" });
-  const media = createGeneratingMedia({ inner: host.ports.media,
+  const media = createGeneratingMedia({ firstShot: openGate(),
+    inner: host.ports.media,
     files: host.ports.files, clock: host.ports.clock,
     mayLeave: async () => true, keys: { secrets: host.ports.secrets,
       cap: cap.capabilities.adapter, holder: "operator",

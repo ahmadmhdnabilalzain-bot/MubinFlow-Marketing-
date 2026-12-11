@@ -101,6 +101,10 @@ export { GROUP_DEFAULTS, groupShots } from "./storyboard-group";
 export type { Group, GroupLimits, GroupOut } from "./storyboard-group";
 export { runTime, shotCsv, shotTable } from "./storyboard-export";
 export { CeilingsInput, readCeilings } from "./ceilings";
+export { createFirstShot } from "./first-shot";
+export type {
+  FirstShotDeps, FirstShotGate, FirstShotUse,
+} from "./first-shot";
 export { routeGuard, withinCap } from "./route-guard";
 export { elevenTools } from "./route-eleven";
 export type { DubJob, RecordingRef } from "./route-eleven";
@@ -150,6 +154,7 @@ type Ready = Extract<Awaited<ReturnType<typeof prepare>>,
 async function make(o: GeneratingMediaOptions, client: string,
   p: Ready) {
   const r = p.request;
+
   // The Gemini relay holds the key for the Google adapters: none is
   // opened here when it is set.
   const relay = p.adapter.provider === "google" ? o.geminiRelay
@@ -159,6 +164,10 @@ async function make(o: GeneratingMediaOptions, client: string,
   if (!k.ok) return marketingRefuse("not-connected" as const, k.message);
   const refs = await readReferences(o.files, client, p.sheet);
   if (!refs.ok) return refs;
+  const pass = o.firstShot.consume(client, { provider: p.adapter.provider,
+    ...(r.stepId ? { asset: r.stepId } : {}) });
+  if (!pass.ok) return marketingRefuse("invalid-input" as const,
+    pass.message);
   const timeoutMs = o.timeoutMs ?? 600_000;
   const out = await p.adapter.generate({ client, key: k.key, timeoutMs,
     ...(o.jobGuard ? { join: o.jobGuard.join } : {}),
