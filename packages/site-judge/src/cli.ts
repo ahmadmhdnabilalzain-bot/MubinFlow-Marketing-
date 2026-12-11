@@ -3,6 +3,7 @@
 //   [--frames n] [--pages / /services ...] [--ar-path /ar]
 //   [--no-throttle]
 import { judge } from "./judge";
+import { fromCaller } from "./paths";
 
 const a = process.argv.slice(2);
 const VALUE = ["--out", "--frames", "--ar-path"];
@@ -33,8 +34,8 @@ const isUrl = /^https?:/.test(target);
 const frames = flag("--frames");
 const arPath = flag("--ar-path");
 const pack = await judge({
-  ...(isUrl ? { url: target } : { dir: target }),
-  out: flag("--out") ?? ".cache/judgement",
+  ...(isUrl ? { url: target } : { dir: fromCaller(target) }),
+  out: fromCaller(flag("--out") ?? ".cache/judgement"),
   video: !a.includes("--no-video"),
   throttle: !a.includes("--no-throttle"),
   ...(frames ? { frames: Number(frames) } : {}),
