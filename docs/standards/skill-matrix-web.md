@@ -499,8 +499,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Proof task: move a test domain to staging then live, leave mail records alone,
   then restore the zone.
 - Measured by: packages/site-deploy dns, registrar and golive tests.
-- Pass line: web records change only on the owner's release; mail records need
-  their own release; the zone restores exactly.
+- Pass line: all web records change only on the owner's release; mail records
+  need their own release; the zone restores exactly (1 of 1 trials).
 - State: partly built
 - Backed by: packages/site-deploy/src/dns.ts,
   packages/site-deploy/src/cloudflare-dns.ts,
@@ -544,7 +544,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Proof task: set up a test store and a test WordPress site from the brief and
   hand them over.
 - Measured by: connector tests; a test order or page published.
-- Pass line: one page or product published through the connector and read back.
+- Pass line: 1 page or product published through the connector and read back,
+  for each of the 4 platforms.
 - State: partly built
 - Backed by: packages/connect-shopify/src/setup.ts,
   skills/web-developer/playbooks/wordpress-build-maintain.md,
@@ -589,7 +590,7 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Measured by: a cross-browser run of the judge.
 - Pass line: no console error and no layout fault in all three engines.
 - State: not built
-- Backed by: none
+- Backed by: packages/site-judge/src/browser.ts
 - Gap: only Chromium is installed here (/opt/pw-browsers). iPhone Safari is
   common in the UAE, so this stops a real client. Size M.
 

@@ -265,8 +265,8 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
 - Proof task: add a WhatsApp tap and a call tap to a fixture page and count
   both.
 - Measured by: connect-whatsapp tests; a browser test.
-- Pass line: both routes reach the client; both are counted once; the form route
-  still works.
+- Pass line: both routes reach the client; both are counted once (2 of 2); the
+  form route still works.
 - State: partly built
 - Backed by: packages/connect-whatsapp/package.json,
   skills/cro-specialist/playbooks/forms-and-lead-flows.md
@@ -293,8 +293,8 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
 - Proof task: serve a fixture split to 2,000 simulated visits and check the
   ratio.
 - Measured by: a sample ratio test (not in the repository).
-- Pass line: the observed split is within the stated bound; a skewed split is
-  refused as a result.
+- Pass line: the observed split is within the stated bound over 2,000 visits; a
+  skewed split is refused as a result.
 - State: not built
 - Backed by: skills/web-developer/frameworks/ab-test-hooks.md
 - Gap: no split tool and no sample ratio check in packages/engine. Size S.
@@ -318,8 +318,8 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
   told in plain words.
 - Proof task: write the readout of the fixture test and add it to a log.
 - Measured by: the experiment plan record test; a second reader.
-- Pass line: the readout states result, size and limit; the log keeps losses as
-  well as wins.
+- Pass line: the readout states result, size and limit; the log keeps all losses
+  as well as wins.
 - State: partly built
 - Backed by: skills/cro-specialist/playbooks/rollout-and-learning.md,
   packages/contract/src/marketing-art-experiment-plan.ts

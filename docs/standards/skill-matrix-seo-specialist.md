@@ -356,7 +356,8 @@ Built: 2 rows. Partly built: 13. Not built: 4. Rows: 19.
 - Proof task: read a fixture log and name the crawl waste and the pages never
   fetched.
 - Measured by: a log reader (not in the repository).
-- Pass line: crawl waste named by status and path; bots verified by address.
+- Pass line: crawl waste named by status and path for every fixture log; bots
+  verified by address.
 - State: not built
 - Backed by: skills/seo-specialist/playbooks/log-file-analysis.md
 - Gap: knowledge only; no log reader. Size M.

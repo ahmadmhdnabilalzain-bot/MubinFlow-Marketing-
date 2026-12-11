@@ -412,8 +412,8 @@ Built: 9 rows. Partly built: 12. Not built: 7. Rows: 28.
 - Proof task: seed a failed payment, a piece awaiting review and an overspend;
   read what each person is sent.
 - Measured by: a mail and message test on the scripted host.
-- Pass line: each seeded event sends one notice to the right person, once, in
-  their language; none to a stranger.
+- Pass line: each of the 3 seeded events sends 1 notice to the right person,
+  once, in their language; none to a stranger.
 - State: not built
 - Backed by: apps/web/src/server/data/waiting.ts
 - Gap: the page shows what waits; nothing is sent outside it (no notification
@@ -444,7 +444,7 @@ Built: 9 rows. Partly built: 12. Not built: 7. Rows: 28.
 - Pass line: the export holds every document and order; after deletion no file
   or row of the client remains but the invoice record the law keeps.
 - State: not built
-- Backed by: none
+- Backed by: apps/web/src/server/access.ts
 - Gap: no export or deletion path found in apps/web/src. No claim of compliance
   is made. Size M.
 
@@ -482,7 +482,7 @@ Built: 9 rows. Partly built: 12. Not built: 7. Rows: 28.
 - Pass line: every client page shows the route; a question reaches the operator
   queue.
 - State: not built
-- Backed by: none
+- Backed by: apps/web/src/components/shell.tsx
 - Gap: no help or contact route in the messages or pages. Size S.
 
 ### A28. Safari, Firefox and a real phone
@@ -493,5 +493,5 @@ Built: 9 rows. Partly built: 12. Not built: 7. Rows: 28.
 - Measured by: the browser tests in each engine.
 - Pass line: every journey completes in all three engines.
 - State: not built
-- Backed by: none
+- Backed by: apps/web/tests/e2e/kit.ts
 - Gap: only Chromium is installed here (/opt/pw-browsers). Size M.
