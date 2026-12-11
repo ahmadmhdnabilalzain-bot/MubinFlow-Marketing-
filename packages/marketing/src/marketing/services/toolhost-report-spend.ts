@@ -4,7 +4,7 @@
 import {
   MARKETING_REPORT_CALLERS, type MarketingSpendWatchInput,
 } from "@payroll/contract";
-import { spendWatch } from "@payroll/engine/marketing";
+import { spendWatchStored } from "@payroll/engine/marketing";
 import { marketingOk } from "../ports";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
@@ -29,8 +29,15 @@ export async function marketingToolSpendWatch(env: MarketingToolEnv,
   }
   const now = await ports.clock.now();
   if (!now.ok) return marketingToolNo("internal", "no clock");
-  const alarms = spendWatch(run.client, i.plans, i.rows,
-    now.instant.slice(0, 10), now.instant, i.open ?? []);
+  if (!env.opts.spend) {
+    return marketingToolNo("not-connected", "spend_watch needs the "
+      + "campaign lookup and the alarm store, and this host was given "
+      + "neither, so no spend was judged");
+  }
+  const done = await spendWatchStored(run.client, i.plans, i.rows,
+    now.instant.slice(0, 10), now.instant, env.opts.spend);
+  if (!done.ok) return marketingToolNo("not-usable", done.message);
+  const alarms = done.alarms;
   return marketingOk({ output: { raised: alarms.length, alarms,
     notice: NOTICE } });
 }
