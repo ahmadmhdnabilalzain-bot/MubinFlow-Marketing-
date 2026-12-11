@@ -1089,18 +1089,12 @@ importers:
       '@payroll/marketing-delivery-profiles':
         specifier: workspace:*
         version: link:../delivery-profiles
-      '@payroll/marketing-piece-post':
-        specifier: workspace:*
-        version: link:../piece-post
       '@payroll/marketing-reader-panel':
         specifier: workspace:*
         version: link:../reader-panel
       '@payroll/marketing-runner':
         specifier: workspace:*
         version: link:../runner
-      '@payroll/marketing-social-chain':
-        specifier: workspace:*
-        version: link:../social-chain
       '@payroll/marketing-stranger-test':
         specifier: workspace:*
         version: link:../stranger-test

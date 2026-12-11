@@ -7,9 +7,9 @@ import {
   type MakeAnswer,
 } from "../../../src/marketing";
 import { runSocialChain, type ChainResult }
-  from "@payroll/marketing-social-chain";
+  from "../../../../social-chain/src";
 import { memoryLog, postPiece, recordedConnector }
-  from "@payroll/marketing-piece-post";
+  from "../../../../piece-post/src";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { createHash } from "node:crypto";
 import { world, type Shape } from "../../../../social-chain/tests/world";

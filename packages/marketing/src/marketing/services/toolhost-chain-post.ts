@@ -6,7 +6,7 @@
 import {
   marketingChainKey, type MarketingPiecePostInput,
 } from "@payroll/contract";
-import type { Piece } from "@payroll/marketing-piece-post";
+import type { PieceSpecView, PieceView } from "./chain-types";
 import { createHash } from "node:crypto";
 import { marketingOk } from "../ports";
 import { chainDoor, CHAIN_NOTICE } from "./toolhost-chain";
@@ -36,7 +36,7 @@ export async function marketingToolPiecePost(env: MarketingToolEnv,
   const rec = await ports.store.get(run.client, "chain-record",
     marketingChainKey({ client: run.client, month: i.month }));
   const specs = rec.ok ? (rec.record.record as { plan?: { specs?:
-    Piece["spec"][] } }).plan?.specs ?? [] : [];
+    PieceSpecView[] } }).plan?.specs ?? [] : [];
   const spec = specs.find((s) => s.id === i.piece);
   if (!spec) {
     return marketingToolNo("bad-input", "the stored plan has no such piece");
@@ -62,7 +62,7 @@ export async function marketingToolPiecePost(env: MarketingToolEnv,
     network: i.network, spec, file, cover, brandTags: i.brandTags }, post);
 }
 
-async function schedule(env: MarketingToolEnv, i: Input, piece: Piece,
+async function schedule(env: MarketingToolEnv, i: Input, piece: PieceView,
   post: NonNullable<NonNullable<MarketingToolEnv["opts"]["chain"]>["post"]>):
   Promise<MarketingToolAnswer> {
   const { ports, run } = env;

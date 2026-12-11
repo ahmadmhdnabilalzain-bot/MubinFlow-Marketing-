@@ -1,12 +1,12 @@
 // What an agent is told of a chain run: a summary, in data. The whole
 // record stays in the host's store; the summary points to it.
-import type { ChainResult } from "@payroll/marketing-social-chain";
+import type { ChainRecordView, ChainResultView } from "./chain-types";
 
-type Rec = ChainResult["record"];
+type Rec = ChainRecordView;
 
 /** The summary of a run, complete or stopped. A stop is the answer:
  * its step and its reason, and the steps that ran. */
-export function marketingChainSummary(r: ChainResult): Record<string, any> {
+export function marketingChainSummary(r: ChainResultView): Record<string, any> {
   const rec = r.record;
   const steps = rec.steps.map((s) => ({ step: s.step, ok: s.ok,
     note: s.note }));
@@ -40,6 +40,6 @@ export function marketingChainSummary(r: ChainResult): Record<string, any> {
 function bars(b: NonNullable<Rec["bars"]>) {
   return Object.fromEntries(Object.entries(b.bars).map(([kind, set]) =>
     [kind, { counts: b.counts[kind as keyof typeof b.counts],
-      bars: Object.fromEntries(Object.entries(set).map(([d, x]) =>
-        [d, { value: x.value, setBy: x.setBy }])) }]));
+      bars: Object.fromEntries(Object.entries(set).flatMap(([d, x]) => x
+        ? [[d, { value: x.value, setBy: x.setBy }]] : [])) }]));
 }
