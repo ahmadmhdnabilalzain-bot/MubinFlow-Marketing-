@@ -13,7 +13,8 @@ client's own content and every rival's, per content kind.
 - Technical: sharpness no worse than the best compared piece, size exactly
   the network's best upload size (`deliverFor("instagram.reel")` reads
   it from delivery-profiles; above it earns nothing, the network
-  compresses it, and below it fails), loudness -14 to -9 LUFS for pieces with sound.
+  compresses it, and below it fails), loudness -14 to -9 LUFS for
+  pieces with sound.
 - Required: no client data, fewer than `minRivals` (default 5) rivals
   with data, or no pieces of the kind to compare means
   `cannotPass`, never a pass.
