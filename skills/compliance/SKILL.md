@@ -77,6 +77,8 @@ The legal map:
   prices, offers, discounts, guarantees or claims.
 - [Free, delivery and dated claims](free-delivery-and-dated-claims.md):
   read for "free", delivery promises, roast dates, "made today".
+- [Promises and the client's own terms](promises-and-own-terms.md):
+  read before any guarantee, refund, returns, delivery or warranty line.
 - [Promotions and competitions](promotions-and-competitions.md): read
   before any giveaway, raffle, contest or sale event.
 - [Comparative advertising and endorsements](comparative-and-endorsements.md):

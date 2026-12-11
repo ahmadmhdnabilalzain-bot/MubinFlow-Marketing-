@@ -27,6 +27,8 @@ const Input = z.strictObject({
   endorsement: z.unknown().optional(),
   consent: z.unknown().optional(),
   policy: z.unknown().optional(),
+  /** The client's refund, returns, delivery and warranty terms. */
+  terms: z.unknown().optional(),
 });
 
 /** What the run came to. */
@@ -55,11 +57,12 @@ export function marketingPreflightRun(input: unknown):
   if (!p.success) return marketingPreflightBad();
   const f = p.data;
   const base = { text: f.text, today: f.today };
+  const terms = f.terms === undefined ? {} : { terms: f.terms };
   const gates: (MarketingGateResult | MarketingPreflightRefusal)[] = [
     marketingPreflightClaims({ ...base, ...obj(f.claims) }),
     marketingPreflightOffers({ ...base, ...(f.offer === undefined ? {}
-      : { offer: f.offer }) }),
-    marketingPreflightPolicy({ ...base, ...obj(f.policy) }),
+      : { offer: f.offer }), ...terms }),
+    marketingPreflightPolicy({ ...base, ...obj(f.policy), ...terms }),
   ];
   if (f.kind === "creator-post") gates.push(f.endorsement === undefined
     ? missing("endorsement", "The creator's return and permit")
