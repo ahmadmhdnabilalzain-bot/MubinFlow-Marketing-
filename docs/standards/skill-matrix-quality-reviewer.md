@@ -33,7 +33,7 @@ owner has seen the proof work (4en). Today no row has had that step.
 
 ## Summary of state
 
-Built: 0 rows. Partly built: 11. Not built: 2. Rows: 13.
+Built: 0 rows. Partly built: 15. Not built: 2. Rows: 17.
 
 ## Rows
 
@@ -53,7 +53,8 @@ Built: 0 rows. Partly built: 11. Not built: 2. Rows: 13.
   evals/quality-reviewer/scenarios-bar.md,
   skills/quality-reviewer/frameworks/the-bar-at-the-reviewers-desk.md,
   packages/eval-run/src/run.ts
-- Gap: scenarios exist; no two-reviewer agreement has been measured.
+- Gap: The scenarios and rubrics run through eval-run (21 tests pass on stubs);
+  no two-reviewer agreement has been measured and no live model call has run.
 
 ### Q02. Reading a picture
 
@@ -71,7 +72,7 @@ Built: 0 rows. Partly built: 11. Not built: 2. Rows: 13.
   skills/quality-reviewer/playbooks/accept-a-picture.md,
   skills/quality-reviewer/checklists/attempt-acceptance.md,
   skills/quality-reviewer/frameworks/fault-catalogue.md
-- Gap: the viewer is tested with stubs; no seeded set, no catch rate.
+- Gap: The viewer is tested with stubs (20 tests); no seeded set, no catch rate.
 
 ### Q03. Reading a film with its sound
 
@@ -89,8 +90,8 @@ Built: 0 rows. Partly built: 11. Not built: 2. Rows: 13.
   skills/quality-reviewer/playbooks/audit-finished-film.md,
   skills/quality-reviewer/checklists/film-audit.md,
   skills/quality-reviewer/examples/daleel-film-audit.md
-- Gap: no seeded films; the viewer can miss fast motion at its
-  default sampling and that limit is not yet measured.
+- Gap: Viewer tests pass (53); no seeded films; the viewer can miss fast motion
+  at its default sampling and that limit is not measured.
 
 ### Q04. Sound: loudness, peak and clipping
 
@@ -107,8 +108,9 @@ Built: 0 rows. Partly built: 11. Not built: 2. Rows: 13.
   skills/quality-reviewer/tools.md,
   skills/quality-reviewer/playbooks/accept-voice-effects-music.md,
   skills/quality-reviewer/checklists/final-listen.md
-- Gap: the figures are written down; no meter in the repository has
-  been run on a known track.
+- Gap: The meter exists (delivery-profiles measure.ts, ffmpeg) and was run:
+  three generated tones read within 0.1 LU of their computed level. No clipped
+  or too-quiet track was tried against a sheet.
 
 ### Q05. Words on screen, captions and Arabic
 
@@ -125,8 +127,9 @@ Built: 0 rows. Partly built: 11. Not built: 2. Rows: 13.
   packages/brand-kit/src/safe-contrast.ts,
   skills/quality-reviewer/frameworks/words-on-screen-and-captions.md,
   skills/quality-reviewer/playbooks/check-contact-points.md
-- Gap: the geometry and contrast checks run on code, not on frames
-  from a viewer; no seeded Arabic faults.
+- Gap: Geometry and contrast checks run on code, not on frames from a viewer; no
+  seeded Arabic faults; arabic-check can read a rendered page but was not run on
+  frames.
 
 ### Q06. Brand conformance
 
@@ -142,7 +145,8 @@ Built: 0 rows. Partly built: 11. Not built: 2. Rows: 13.
   skills/quality-reviewer/frameworks/brand-conformance.md,
   skills/quality-reviewer/checklists/design-review.md,
   skills/quality-reviewer/examples/sahaab-design-review.md
-- Gap: brand-kit checks its own output; no trial on outside pieces.
+- Gap: brand-kit checks its own output (78 tests pass, 11 skipped); no trial on
+  outside pieces.
 
 ### Q07. Website review against 4el
 
@@ -161,7 +165,7 @@ Built: 0 rows. Partly built: 11. Not built: 2. Rows: 13.
   skills/quality-reviewer/checklists/website-sheet.md,
   skills/quality-reviewer/frameworks/website-standard.md,
   skills/quality-reviewer/playbooks/review-a-website.md
-- Gap: the judge runs on a fixture; no reference gallery is kept and
+- Gap: The judge runs on a fixture (13 tests); no reference gallery is kept and
   no second reviewer has scored a site.
 
 ### Q08. Design deliverables and sets
@@ -176,7 +180,8 @@ Built: 0 rows. Partly built: 11. Not built: 2. Rows: 13.
 - Backed by: skills/quality-reviewer/checklists/set-consistency.md,
   skills/quality-reviewer/playbooks/review-design-deliverable.md,
   skills/quality-reviewer/templates/review-design-deliverable.md
-- Gap: no seeded set; no tool measures consistency.
+- Gap: No seeded set; no tool measures consistency, though vector-kit has
+  contrast, grid and weight checks for marks.
 
 ### Q09. Plans before paid generation
 
@@ -190,8 +195,10 @@ Built: 0 rows. Partly built: 11. Not built: 2. Rows: 13.
 - Backed by: skills/quality-reviewer/checklists/plan-review.md,
   skills/quality-reviewer/playbooks/review-generation-plan.md,
   skills/quality-reviewer/examples/rimal-plan-review.md,
-  packages/eval-run/src/run.ts
-- Gap: one worked example; no trial with seeded plans.
+  packages/eval-run/src/run.ts,
+  packages/engine/tests/marketing/viewer-hold.test.ts
+- Gap: One worked example; no trial with seeded plans; the viewer-hold rule is
+  code (viewer-hold.test).
 
 ### Q10. Independence and judge bias
 
@@ -206,7 +213,7 @@ Built: 0 rows. Partly built: 11. Not built: 2. Rows: 13.
 - State: not built
 - Backed by: skills/quality-reviewer/frameworks/independence.md,
   skills/quality-reviewer/frameworks/reading-the-viewer.md
-- Gap: the rule is written; the swap trial has never been run.
+- Gap: The rule is written; the swap trial has never been run.
 
 ### Q11. Evidence, sampling and severity
 
@@ -221,8 +228,10 @@ Built: 0 rows. Partly built: 11. Not built: 2. Rows: 13.
 - State: partly built
 - Backed by: skills/quality-reviewer/frameworks/evidence-and-sampling.md,
   skills/quality-reviewer/frameworks/severity-and-the-budget.md,
-  skills/quality-reviewer/playbooks/sample-in-bulk.md
-- Gap: no tool draws the sample or states the chance; not trialled.
+  skills/quality-reviewer/playbooks/sample-in-bulk.md,
+  packages/engine/src/marketing/reviewers-when.ts
+- Gap: No tool draws the sample or states the chance; engine reviewers-when and
+  right-size rules exist but are not a sampler.
 
 ### Q12. Regulator rows without a compliance claim
 
@@ -237,7 +246,8 @@ Built: 0 rows. Partly built: 11. Not built: 2. Rows: 13.
 - Backed by: skills/quality-reviewer/checklists/regulator-rows.md,
   skills/quality-reviewer/frameworks/marks-through-the-chain.md,
   skills/quality-reviewer/playbooks/label-the-piece.md
-- Gap: no seeded set; the word scan is not a test.
+- Gap: No seeded set; the word scan is not a test; the claims and consent gates
+  in preflight flag the words but no review text is scanned.
 
 ### Q13. Returns that make the next try better
 
@@ -253,4 +263,71 @@ Built: 0 rows. Partly built: 11. Not built: 2. Rows: 13.
 - Backed by: skills/quality-reviewer/playbooks/write-a-refusal.md,
   skills/quality-reviewer/playbooks/hold-or-release.md,
   skills/quality-reviewer/playbooks/first-attempt-share.md
-- Gap: no blind-maker trial; first-attempt share is not measured.
+- Gap: No blind-maker trial; first-attempt share is not measured; the attempts
+  record is code (attempts.test).
+
+### Q14. Arabic read back from the rendered page
+
+- Mastery: proves Arabic on a page or mark by drawing it with its real fonts and
+  reading it back, glyph by glyph.
+- Proof task: render fixture Arabic pages and read them back; plant a missing
+  glyph, a wrong join and a reversed line.
+- Measured by: packages/arabic-check tests (32 run, 20 skipped without the
+  render tool).
+- Pass line: every planted fault is named with its place; 0 faults on the clean
+  page; the words read back match the source.
+- State: partly built
+- Backed by: packages/arabic-check/src/check.ts,
+  packages/arabic-check/src/readback.ts, packages/arabic-check/src/shape.ts,
+  packages/arabic-check/tests/check.test.ts,
+  packages/arabic-check/tests/shape.test.ts
+- Gap: 20 tests need the browser and OCR path and are skipped here; the rendered
+  proof is not read from this run (4er).
+
+### Q15. The reader panel
+
+- Mastery: has three blind model readers read every Arabic word apart and sends
+  a disagreement back for a rewrite, at most twice.
+- Proof task: run recorded reader answers through the panel with one disagreeing
+  reader.
+- Measured by: packages/reader-panel tests (15).
+- Pass line: all three readers must pass; a disagreement goes back at most 2
+  times, then the piece is refused; risky wording is avoided, never escalated.
+- State: partly built
+- Backed by: packages/reader-panel/src/panel.ts,
+  packages/reader-panel/src/risk.ts, packages/reader-panel/tests/panel.test.ts
+- Gap: Recorded answers only; live readers wait for the key (4eg), so no reader
+  has read a real piece.
+
+### Q16. The stranger test of a mark
+
+- Mastery: shows a mark with no brief to blind viewers at full size, 16 to 32 px
+  and blurred, and asks the name and the sector.
+- Proof task: run recorded viewer answers through the test for one clear and one
+  confusable mark.
+- Measured by: packages/stranger-test tests (35).
+- Pass line: the name and sector must be read back at every size; a confusable
+  mark is named with its look-alike; a model given only the guide places the
+  mark 3 times in 3.
+- State: partly built
+- Backed by: packages/stranger-test/src/run.ts,
+  packages/stranger-test/src/guide-run.ts,
+  packages/stranger-test/tests/run.test.ts,
+  packages/stranger-test/tests/guide.test.ts
+- Gap: Recorded answers only; live viewers wait for the key (4eg).
+
+### Q17. Site audit by measure
+
+- Mastery: audits a built site by crawl: links, sitemaps, metadata, speed and
+  Arabic markup, with every finding reproducible.
+- Proof task: audit a fixture site with planted faults.
+- Measured by: packages/site-audit tests (23).
+- Pass line: every planted fault is named with its page; 0 faults reported on
+  the clean page; the audit does not claim a ranking or a pass of any outside
+  standard.
+- State: partly built
+- Backed by: packages/site-audit/src/audit.ts,
+  packages/site-audit/src/checks-page.ts,
+  packages/site-audit/tests/audit.test.ts
+- Gap: Runs on a local fixture site, not a client's live site; no accessibility
+  walk is named here.

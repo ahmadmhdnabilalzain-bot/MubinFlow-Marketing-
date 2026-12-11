@@ -5,6 +5,13 @@ measured proof per skill) and 4eo (websites only for web work). The
 same shape and the same meaning of `built` as `skill-matrix-web.md`
 and `skill-matrix-logo.md`.
 
+Re-marked in round 49 (2026-12-11, audit of every row against its proof; see
+docs/assessment/audit-49/growth.md). The engine suite was run (129 files, 2,568
+tests, all passing), then the package tests the rows name, and each pass line
+was read against the test names. A clause that no test or run shows keeps a row
+at partly built. A step that waits on a second reader or a person has no machine
+replacement yet (LEDGER 4er). Rows PL12 to PL14 are new.
+
 ## How to read it
 
 Seven fields per row: Mastery, Proof task, Measured by, Pass line,
@@ -22,7 +29,7 @@ Tools named: **the engine checks** (`packages/engine`), run as their test
 
 ## Summary of state
 
-Built: 5 rows. Partly built: 5. Not built: 1. Rows: 11.
+Built: 4 rows. Partly built: 9. Not built: 1. Rows: 14.
 
 ## Rows
 
@@ -42,7 +49,9 @@ Built: 5 rows. Partly built: 5. Not built: 1. Rows: 11.
   packages/engine/tests/marketing/admath-economics.test.ts,
   skills/performance-lead/frameworks/unit-economics.md,
   skills/performance-lead/frameworks/ltv-and-payback.md
-- Gap: fixture inputs only; no real client margin has been read in.
+- Gap: Nine tests read and pass. The changed-input clause is not asserted in a
+  test; run by hand, a close-rate change moved only the cost per result, the
+  results per sale and the workings. Fixture inputs only.
 
 ### PL02. Forecast with ranges
 
@@ -55,12 +64,13 @@ Built: 5 rows. Partly built: 5. Not built: 1. Rows: 11.
 - Pass line: low, middle and high print with their assumptions and the note
   that it is not a probability interval; the held-out weeks fall inside the
   range.
-- State: built
+- State: partly built
 - Backed by: packages/engine/src/marketing/admath-forecast.ts,
   packages/engine/tests/marketing/admath-forecast.test.ts,
   skills/performance-lead/frameworks/forecasting-ranges.md
-- Gap: the range is the widest honest spread of the rates given, not a
-  time-series model; no real history read in.
+- Gap: Seven tests read and pass; the output carries a note that it is not a
+  chance. The held-out weeks clause has no code and no test, and the assumptions
+  are listed only as workings; no real history is read in.
 
 ### PL03. Budget pacing and guaranteed buys
 
@@ -77,8 +87,8 @@ Built: 5 rows. Partly built: 5. Not built: 1. Rows: 11.
   packages/engine/tests/marketing/admath-pacing.test.ts,
   skills/performance-lead/frameworks/allocation-and-pacing.md,
   skills/performance-lead/frameworks/guaranteed-buy-pacing.md
-- Gap: pacing is by calendar day against an even plan; platform spend is read
-  through connectors tested on fakes only.
+- Gap: Ten pacing tests read and pass (ahead, behind, overspend, missing day,
+  leap day). Platform spend is read through connectors tested on fakes only.
 
 ### PL04. Test design and statistics
 
@@ -94,7 +104,8 @@ Built: 5 rows. Partly built: 5. Not built: 1. Rows: 11.
 - Backed by: packages/engine/src/marketing/admath-test.ts,
   packages/engine/tests/marketing/admath-test.test.ts,
   skills/performance-lead/frameworks/testing-roadmap.md
-- Gap: two groups and a yes or no result only; no sequential or Bayesian
+- Gap: Nineteen tests read and pass; the interval is returned and the noise case
+  reads no clear winner. Two groups and a yes or no result only; no sequential
   option; no peeking guard.
 
 ### PL05. KPI tree and guardrails
@@ -107,11 +118,13 @@ Built: 5 rows. Partly built: 5. Not built: 1. Rows: 11.
   and driver-tree method as published by Amplitude and McKinsey, as method.
 - Pass line: every leaf rolls to the top figure; a broken leaf changes the top
   by the computed amount; every branch has a guardrail.
-- State: built
+- State: partly built
 - Backed by: packages/engine/src/marketing/kpi-tree.ts,
   packages/engine/tests/marketing/kpi-tree.test.ts,
   skills/performance-lead/playbooks/kpis-and-guardrails.md
-- Gap: fixture goals only; choosing the right goal is judgement and untested.
+- Gap: Seven tests read and pass, but the tree has no guardrail on a branch and
+  no test shows a broken leaf changing the top by the computed amount. Fixture
+  goals only.
 
 ### PL06. Budget allocation across channels
 
@@ -130,7 +143,8 @@ Built: 5 rows. Partly built: 5. Not built: 1. Rows: 11.
   skills/performance-lead/frameworks/marginal-returns.md,
   skills/performance-lead/playbooks/budget-allocation.md,
   skills/performance-lead/templates/budget-allocation.md
-- Gap: plan arithmetic is tested; no response-curve fitting code exists.
+- Gap: Plan arithmetic is tested (10). No response-curve fitting and no
+  marginal-return code; the allocation rule is text.
 
 ### PL07. Media mix and incrementality
 
@@ -165,9 +179,12 @@ Built: 5 rows. Partly built: 5. Not built: 1. Rows: 11.
   packages/connect-tiktok/tests/spend-join.test.ts,
   packages/connect-linkedin/tests/spend-join.test.ts,
   skills/performance-lead/checklists/tie-out.md,
-  skills/performance-lead/playbooks/lead-to-revenue-reconciliation.md
-- Gap: joins exist for some platforms only; no join to CRM revenue; no
-  planted-discrepancy fixture.
+  skills/performance-lead/playbooks/lead-to-revenue-reconciliation.md,
+  packages/connect-snapchat/src/spend-join.ts,
+  packages/connect-snapchat/tests/spend-join.test.ts
+- Gap: Joins exist for TikTok, LinkedIn and Snapchat on fakes, none for Google
+  Ads or Meta and none to CRM revenue; the tie-out checklist is read by a
+  reader.
 
 ### PL09. Platform challenge and launch gate
 
@@ -184,7 +201,8 @@ Built: 5 rows. Partly built: 5. Not built: 1. Rows: 11.
   skills/performance-lead/playbooks/launch-readiness-gate.md,
   skills/performance-lead/frameworks/platform-rep-advice.md,
   skills/performance-lead/frameworks/automation-governance.md
-- Gap: no planted-flaw fixture and no run; a checklist, not a tool.
+- Gap: No planted-flaw fixture and no run; a checklist, not a tool. The claims
+  and offers gates (preflight) cover the copy side of a launch only.
 
 ### PL10. Board and chief marketing officer reporting
 
@@ -200,7 +218,8 @@ Built: 5 rows. Partly built: 5. Not built: 1. Rows: 11.
 - Backed by: skills/performance-lead/playbooks/board-and-cmo-reporting.md,
   skills/performance-lead/playbooks/performance-story.md,
   skills/performance-lead/checklists/review-recommendation.md
-- Gap: no reader trial; the numbers are not checked by a tool.
+- Gap: No reader trial; the figures in a board note are not tied to rows by a
+  tool, and no machine reader replaces the second reader (4er).
 
 ### PL11. Peak season and the Gulf calendar
 
@@ -217,4 +236,57 @@ Built: 5 rows. Partly built: 5. Not built: 1. Rows: 11.
   skills/performance-lead/frameworks/seasonality-auction.md,
   packages/engine/src/marketing/gulf-calendar-check.ts,
   packages/engine/tests/marketing/gulf-calendar-check.test.ts
-- Gap: dates are checked; the budget shape and the auction cost are not.
+- Gap: Dates are checked (19 tests); the budget shape and the auction cost in
+  Ramadan, White Friday and the Eid weeks are not.
+
+### PL12. Daily alarms on spend and cost
+
+- Mastery: sees overspend, a pace gap, a cost rise and spend with no results the
+  same day, and raises each once with its figure and an owner.
+- Proof task: run a fixture week through the spend watch with planted overspend,
+  a cost rise and spend past the no-result threshold.
+- Measured by: engine spend-watch tests.
+- Pass line: each planted event raises an alarm naming its figure; 0 alarms on
+  the clean days; the same cause raises once; a conversion not given is never
+  read as 0; all named tests pass.
+- State: built
+- Backed by: packages/engine/src/marketing/spend-watch.ts,
+  packages/engine/src/marketing/spend-watch-checks.ts,
+  packages/engine/tests/marketing/spend-watch.test.ts
+- Gap: No alarm for a campaign that stopped spending (zero spend on a live day);
+  real spend arrives through connectors tested on fakes only.
+
+### PL13. Media fees, agency margin and tax on paid spend
+
+- Mastery: knows what the agency earns on a paid plan, what the platform and the
+  client are billed, and where UAE tax falls.
+- Proof task: work a fixture paid plan from cost entries to price and margin,
+  with the media fee and tax shown.
+- Measured by: engine agency-margin tests.
+- Pass line: price less cost equals margin to the fils; every charge counted
+  once; the tax line and the media fee are each named; all named tests pass.
+- State: partly built
+- Backed by: packages/engine/src/marketing/agency-margin.ts,
+  packages/engine/tests/marketing/agency-margin.test.ts,
+  packages/engine/src/marketing/billing-rules.ts,
+  skills/uae-media-buying/rates-and-budgets.md
+- Gap: Margin on piece cost entries is tested; the engine has no tax rule for
+  media spend, no media-fee line and no platform invoice reconciliation.
+
+### PL14. Reading ad accounts on five platforms
+
+- Mastery: reads spend and results from the client's own ad accounts on each
+  platform where they run.
+- Proof task: read fixture accounts through the Meta, Google, TikTok, LinkedIn
+  and Snapchat adapters.
+- Measured by: connector tests in each package.
+- Pass line: every adapter returns spend and results with the day; a figure not
+  given is never 0; the key stays out of every message.
+- State: partly built
+- Backed by: packages/connect-meta/src/ads-spend.ts,
+  packages/connect-google/src/gads-read.ts,
+  packages/connect-tiktok/src/ads-read.ts,
+  packages/connect-linkedin/src/ads-read.ts,
+  packages/connect-snapchat/src/ads-read.ts
+- Gap: All tested on fakes; no live account has been read. No Pinterest, X or
+  YouTube ad read; no common spend shape across the five.
