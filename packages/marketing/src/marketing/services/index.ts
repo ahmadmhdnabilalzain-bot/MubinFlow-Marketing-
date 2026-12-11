@@ -99,4 +99,5 @@ export * from "./hot-list";
 export * from "./first-shot-types";
 export * from "./first-shot-check";
 export * from "./first-shot-report";
+export * from "./first-shot-store";
 export * from "./first-shot-deliver";

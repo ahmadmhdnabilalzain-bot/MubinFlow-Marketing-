@@ -140,7 +140,8 @@
       "clients": "Clients",
       "standing": "Standing",
       "health": "Health",
-      "costs": "Costs"
+      "costs": "Costs",
+      "firstShot": "First shot"
     }
   },
   "docKeys": {
@@ -809,5 +810,33 @@
     "unknown": "We could not find this address. It may be a very old link.",
     "ambiguous": "We could not tell whose link this is. Reply to any message.",
     "off": "This cannot be done right now. Please try again later."
+  },
+  "firstShot": {
+    "title": "First shot",
+    "lead": "How often the first paid try is used, and what waste costs.",
+    "count": "{hit} of {n} assets were used on the first try.",
+    "waste": "Waste",
+    "open": "{n} attempts not yet settled",
+    "aims": "Aim {aim}. Alarm below {alarm}. Needs {min} assets to mean much.",
+    "tooFew": "Under {min} assets so far: the rate concludes nothing.",
+    "byAgent": "By agent",
+    "agentHint": "The agent that asked for the paid call.",
+    "byService": "By service",
+    "serviceHint": "The service the client's work is booked to.",
+    "byCause": "Waste by cause",
+    "causeHint": "The cause named when an output was refused.",
+    "name": "Name",
+    "assets": "Assets",
+    "rate": "First shot",
+    "state": "State",
+    "none": "No paid attempt yet.",
+    "noWaste": "No waste yet.",
+    "times": "{n} times",
+    "status": {
+      "meets-aim": "meets the aim",
+      "below-aim": "below the aim",
+      "alarm": "alarm",
+      "too-few": "too few to judge"
+    }
   }
 }

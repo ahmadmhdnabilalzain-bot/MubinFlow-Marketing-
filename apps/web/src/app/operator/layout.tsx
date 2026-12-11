@@ -4,7 +4,8 @@ import { Shell } from "../../components/shell";
 import { requireOperator } from "../../server/seat";
 
 const LINKS = [["/operator", "clients"], ["/operator/standing", "standing"],
-  ["/operator/health", "health"], ["/operator/costs", "costs"]] as const;
+  ["/operator/health", "health"], ["/operator/costs", "costs"],
+  ["/operator/first-shot", "firstShot"]] as const;
 
 export default async function OperatorLayout({ children }:
   { children: React.ReactNode }) {

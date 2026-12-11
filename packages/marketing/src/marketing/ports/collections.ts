@@ -35,6 +35,7 @@ import {
   marketingDocumentStorageKey,
   MarketingExpertChoice, MarketingExpertUse,
   MarketingConnectorLedger, MarketingMediaAttempt,
+  MarketingFirstShotRecord,
   MarketingFinishingAct, MarketingServicePrice, MarketingServiceOrder,
   MarketingConsult,
   MarketingPublicAccount, MarketingPublicPost, MarketingPublicUse,
@@ -147,6 +148,9 @@ export const MARKETING_COLLECTIONS = {
   "expert-use": def(MarketingExpertUse, (r) => r.id, true),
   "connector-ledger": def(MarketingConnectorLedger, (r) => r.id),
   "media-attempt": def(MarketingMediaAttempt,
+    (r) => `${r.piece}/${r.asset}/${r.attempt}`),
+  // The waste log of paid attempts (LEDGER 4eb).
+  "first-shot": def(MarketingFirstShotRecord,
     (r) => `${r.piece}/${r.asset}/${r.attempt}`),
   "finishing-act": def(MarketingFinishingAct,
     (r) => `${r.piece}/${r.pass}/${r.n}`),

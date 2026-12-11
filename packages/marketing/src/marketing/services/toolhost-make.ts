@@ -219,7 +219,7 @@ async function generate(c: Ctx, req: MarketingMediaRequest,
     const next: MakeAttempt = paid ? { ...row, state: "failed-charged",
       cost: paid } : { ...row, state: "failed" };
     await attempts.update(next);
-    if (paid) shot(c, row, paid, "waste", "provider-fault");
+    if (paid) await shot(c, row, paid, "waste", "provider-fault");
     return refusedBy(c, r.code, r.message);
   }
   return looked(c, { ...row, state: "made", file: r.result,
@@ -227,16 +227,16 @@ async function generate(c: Ctx, req: MarketingMediaRequest,
 }
 
 /** Writes a paid attempt to the waste log and settles it. */
-function shot(c: Ctx, row: MakeAttempt, cost: number,
+async function shot(c: Ctx, row: MakeAttempt, cost: number,
   outcome: "pending" | "used" | "waste",
   cause?: import("@payroll/contract").MarketingWasteCause) {
   const spec = specOf(c.env, { piece: c.i.piece, asset: c.asset,
     provider: row.provider, model: row.model, prompt: row.prompt,
     refs: [] });
-  recordShot(c.env, spec, row.attempt, row.estimate, row.at, c.i.redo
+  await recordShot(c.env, spec, row.attempt, row.estimate, row.at, c.i.redo
     ? { ...c.i.redo } : undefined);
   if (outcome !== "pending") {
-    settleShot(c.env, c.i.piece, c.asset.id, row.attempt, cost, outcome,
+    await settleShot(c.env, c.i.piece, c.asset.id, row.attempt, cost, outcome,
       cause);
   }
 }
@@ -246,7 +246,7 @@ async function looked(c: Ctx, row: MakeAttempt):
   const { env } = c;
   const { attempts } = makeKit(env);
   const look = await lookAt(env, row.file!, c.asset.kind);
-  shot(c, row, row.cost, look.looked === "usable" ? "pending" : "waste",
+  await shot(c, row, row.cost, look.looked === "usable" ? "pending" : "waste",
     "output-fault");
   const done: MakeAttempt = { ...row, looked: look.looked };
   await attempts.update(done);

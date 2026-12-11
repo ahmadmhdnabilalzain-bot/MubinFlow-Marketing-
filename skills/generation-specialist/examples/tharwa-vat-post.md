@@ -26,7 +26,8 @@
   - exclusions: no text, no numbers, no charts, no coins, no people
 - references: none
 - settings: ratio 4:5; size 2K; quality high; complexity default;
-  background opaque; format PNG
+  background opaque; format PNG;
+  confirmed brief,colours,words,sizes,rights
 - after: none
 - estimate: 300000 (2 attempts of 150000, 2027-05-09)
 - accept:

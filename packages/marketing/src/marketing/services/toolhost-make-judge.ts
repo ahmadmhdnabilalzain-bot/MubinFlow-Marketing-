@@ -38,7 +38,7 @@ export async function marketingToolJudge(env: MarketingToolEnv,
     ...(i.note ? { note: i.note } : {}) };
   const w = await attempts.update(next);
   if (!w.ok) return marketingToolNo("store-failed", w.message);
-  settleShot(env, i.piece, i.asset, a.attempt, a.cost,
+  await settleShot(env, i.piece, i.asset, a.attempt, a.cost,
     to === "accepted" ? "used" : "waste", i.cause);
   await marketingAuditMove(env.ports, env.run.client, env.run.agent,
     ["judge", i.asset, String(i.attempt), to]);

@@ -50,12 +50,15 @@ export type ShotRecord = {
   cause?: MarketingWasteCause; fix?: string; at: string;
 };
 
-/** The waste log: in memory by default, bound to the Store by a host. */
+type Maybe<T> = T | Promise<T>;
+
+/** The waste log: in memory by default; `marketingStoreShotLedger`
+ * binds it to the Store, so it survives a restart. */
 export interface FirstShotLedger {
-  put(r: ShotRecord): void;
+  put(r: ShotRecord): Maybe<void>;
   settle(client: string, piece: string, asset: string, attempt: number,
-    to: Pick<ShotRecord, "outcome" | "cost" | "cause">): boolean;
-  list(client?: string): ShotRecord[];
+    to: Pick<ShotRecord, "outcome" | "cost" | "cause">): Maybe<boolean>;
+  list(client?: string): Maybe<ShotRecord[]>;
 }
 
 /** An in-memory waste log. */
