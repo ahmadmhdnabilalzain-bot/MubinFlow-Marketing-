@@ -134,3 +134,19 @@ passes, and prove it: delete every cache the package or its
 dependencies write, run `npx vitest run` three times from cold, and
 report each run's counts and the cause. Do not raise timeouts or
 skip a test to get green. 90 minutes.
+
+## T1 timing tests that fail on a loaded machine
+
+Branch `claude/r69-t1`. Files: the tests named here and their
+support files only: `packages/engine/tests/marketing/arabic-round3.test.ts`
+("answers on the largest gate and licence input", 3401 ms against
+3000 in a full check), the engine round4 timing tests, and the
+brand-kit timing tests. No product code unless a test proves the
+code itself is slow; then stop and report. Decided: a test that
+guards speed must not depend on how busy the machine is. Measure
+against work done on the same machine in the same run (a calibration
+loop or a ratio to a baseline input), or count operations; keep each
+guard able to catch a real slow-down of two times or more, and show
+that with a planted slow path. Never raise a limit or skip a test.
+Prove it: each touched suite green three times while
+`npm run check` runs beside it. 90 minutes.

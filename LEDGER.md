@@ -3663,3 +3663,15 @@ The owner's words are in
   protocol. Exam answers are never copied into a pack. The final run
   uses questions the agent has not seen, so a fix that only taught
   the answer fails it.
+
+### 4ff. Up to 15 sub-sessions; exams rewritten (owner, 2026-12-11)
+
+- **Owner**: "Assign sub session with sonnet model for the taks. Dont
+  do them here. You are a reviewers and planner." Then: "Fine create
+  the exams. And you can always open up to 15 sub sessions with
+  sonnet. We wanna finish quickly"
+- **Meaning**: the lead builds nothing; every task goes to a Sonnet
+  sub-session, up to 15 at once (supersedes 4bz's count). The held-out
+  exams lost with the previous account are rewritten to 4fb to 4fe in
+  a private repository of the owner's, never in this one; the
+  previous papers are added if recovered after that account resets.
