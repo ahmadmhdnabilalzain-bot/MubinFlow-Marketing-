@@ -9,7 +9,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "test": "vitest run --passWithNoTests",
-    "build:demo": "tsx scripts/build-demo.ts"
+    "build:demo": "tsx scripts/build-demo.ts",
+    "build:shaders": "tsx scripts/build-shader-demo.ts"
   },
   "dependencies": {
     "lenis": "1.3.30",

@@ -69,3 +69,10 @@ export {
 export {
   mountTilt, tiltWanted, type Tilt, type TiltOptions,
 } from "./interact/tilt";
+// SH1
+export {
+  SHADERS, buildFragment, buildPost, fallbackCss, fallbackSvg,
+  materialSource, mountPass, planPost, shaderById, tierFor,
+  type PassHandle, type PassState, type Post, type PostPlan, type PostWant,
+  type ShaderSpec,
+} from "./shaders";
