@@ -1,0 +1,14 @@
+{
+  "client": "fixture-cafe",
+  "avoid": [
+    { "term": "cheap", "reason": "the brand is priced, not cheap" },
+    { "term": "رخيص" }
+  ],
+  "prefer": [
+    { "from": "customers", "to": "guests" }
+  ],
+  "noExclamation": true,
+  "noEmoji": true,
+  "maxSentenceWords": 22,
+  "allowSigns": ["ai-tell-8"]
+}
