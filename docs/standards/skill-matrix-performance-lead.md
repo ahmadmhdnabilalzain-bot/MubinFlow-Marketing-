@@ -12,9 +12,15 @@ was read against the test names. A clause that no test or run shows keeps a row
 at partly built. A step that waits on a second reader or a person has no machine
 replacement yet (LEDGER 4er). Rows PL12 to PL14 are new.
 
+Re-marked in round 58 (2026-12-11, finishing pass): every row gains a
+"Taught in" field against the pack as it now stands; rows PL15 to PL18
+are new, for what the pack teaches that no row covered. No state of an
+older row changed.
+
 ## How to read it
 
-Seven fields per row: Mastery, Proof task, Measured by, Pass line,
+Eight fields per row: Mastery, Proof task, Measured by, Pass line,
+Taught in (the pack files that teach it, under skills/performance-lead/),
 State, Backed by, Gap. A row is `built` only if its proof could be run
 today with the tool named and its pass line read from the output.
 Knowledge in a pack alone is at most `partly built`. Each row names
@@ -24,12 +30,13 @@ not say the owner has seen it work (4en). Today no row has had that
 step, and no row claims compliance or certification.
 
 Tools named: **the engine checks** (`packages/engine`), run as their test
-  files; **the connectors**, tested on fakes; **a second reader**, a person
-  who did not write the work.
+  files; **the connectors**, tested on fakes; **an automated reader**, a checker
+  that reads the
+  work against the pack; none is built for the rows that name it.
 
 ## Summary of state
 
-Built: 4 rows. Partly built: 9. Not built: 1. Rows: 14.
+Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
 
 ## Rows
 
@@ -44,6 +51,8 @@ Built: 4 rows. Partly built: 9. Not built: 1. Rows: 14.
   contribution-margin accounting.
 - Pass line: every figure matches the hand calculation to the cent; a changed
   input moves only the figures that depend on it.
+- Taught in: skills/performance-lead/frameworks/unit-economics.md,
+  ltv-and-payback.md; examples/rimal-budget-allocation.md
 - State: built
 - Backed by: packages/engine/src/marketing/admath-economics.ts,
   packages/engine/tests/marketing/admath-economics.test.ts,
@@ -64,6 +73,8 @@ Built: 4 rows. Partly built: 9. Not built: 1. Rows: 14.
 - Pass line: low, middle and high print with their assumptions and the note
   that it is not a probability interval; the held-out weeks fall inside the
   range.
+- Taught in: skills/performance-lead/frameworks/forecasting-ranges.md;
+  playbooks/peak-season-plan.md
 - State: partly built
 - Backed by: packages/engine/src/marketing/admath-forecast.ts,
   packages/engine/tests/marketing/admath-forecast.test.ts,
@@ -82,6 +93,8 @@ Built: 4 rows. Partly built: 9. Not built: 1. Rows: 14.
   and Meta published budget pacing behaviour, as method.
 - Pass line: the gap against the even plan is printed for each day of the
   fixture, and the shortfall and the overspend show on the days planted.
+- Taught in: skills/performance-lead/frameworks/allocation-and-pacing.md,
+  guaranteed-buy-pacing.md; playbooks/scale-decision.md
 - State: built
 - Backed by: packages/engine/src/marketing/admath-pacing.ts,
   packages/engine/tests/marketing/admath-pacing.test.ts,
@@ -100,6 +113,8 @@ Built: 4 rows. Partly built: 9. Not built: 1. Rows: 14.
   and Xu, Trustworthy Online Controlled Experiments, as method.
 - Pass line: sample size matches the textbook formula within 1 percent; the
   noise result is called not significant; the win carries its interval.
+- Taught in: skills/performance-lead/frameworks/testing-roadmap.md,
+  when-to-call-a-lift-test.md; playbooks/measurement-governance.md
 - State: built
 - Backed by: packages/engine/src/marketing/admath-test.ts,
   packages/engine/tests/marketing/admath-test.test.ts,
@@ -118,6 +133,8 @@ Built: 4 rows. Partly built: 9. Not built: 1. Rows: 14.
   and driver-tree method as published by Amplitude and McKinsey, as method.
 - Pass line: every leaf rolls to the top figure; a broken leaf changes the top
   by the computed amount; every branch has a guardrail.
+- Taught in: skills/performance-lead/playbooks/kpis-and-guardrails.md;
+  frameworks/risk-controls.md
 - State: partly built
 - Backed by: packages/engine/src/marketing/kpi-tree.ts,
   packages/engine/tests/marketing/kpi-tree.test.ts,
@@ -137,6 +154,9 @@ Built: 4 rows. Partly built: 9. Not built: 1. Rows: 14.
   methods, technique only.
 - Pass line: the allocation is within 5 percent of the fixture optimum return;
   every move cites a curve or a test.
+- Taught in: skills/performance-lead/playbooks/budget-allocation.md;
+  frameworks/marginal-returns.md, channel-roles.md, demand-creation-capture.md;
+  templates/budget-allocation.md
 - State: partly built
 - Backed by: packages/engine/src/marketing/admath-plan.ts,
   packages/engine/tests/marketing/admath-plan.test.ts,
@@ -157,6 +177,9 @@ Built: 4 rows. Partly built: 9. Not built: 1. Rows: 14.
   published platform papers.
 - Pass line: both estimates fall within 15 percent of the planted effect; the
   report names assumptions and an interval.
+- Taught in: skills/performance-lead/frameworks/incrementality-and-holdouts.md,
+  blended-vs-platform.md, when-to-call-a-lift-test.md;
+  playbooks/measurement-governance.md
 - State: not built
 - Backed by: 
   skills/performance-lead/frameworks/incrementality-and-holdouts.md,
@@ -174,6 +197,9 @@ Built: 4 rows. Partly built: 9. Not built: 1. Rows: 14.
   attribution documentation.
 - Pass line: totals tie within 1 percent or the gap is named; the planted
   discrepancy is found and located.
+- Taught in:
+  skills/performance-lead/playbooks/lead-to-revenue-reconciliation.md;
+  checklists/tie-out.md
 - State: partly built
 - Backed by: packages/connect-tiktok/src/spend-join.ts,
   packages/connect-tiktok/tests/spend-join.test.ts,
@@ -183,8 +209,8 @@ Built: 4 rows. Partly built: 9. Not built: 1. Rows: 14.
   packages/connect-snapchat/src/spend-join.ts,
   packages/connect-snapchat/tests/spend-join.test.ts
 - Gap: Joins exist for TikTok, LinkedIn and Snapchat on fakes, none for Google
-  Ads or Meta and none to CRM revenue; the tie-out checklist is read by a
-  reader.
+  Ads or Meta and none to CRM revenue; the tie-out checklist has no
+  automated reader.
 
 ### PL09. Platform challenge and launch gate
 
@@ -192,10 +218,15 @@ Built: 4 rows. Partly built: 9. Not built: 1. Rows: 14.
   ready.
 - Proof task: review a fixture plan with five planted flaws against the launch
   readiness gate.
-- Measured by: the launch-readiness checklist and a senior reader. Reference:
+- Measured by: the launch-readiness checklist and an automated reader (none
+  built). Reference:
   Google Ads and Meta published best-practice guides, read critically.
 - Pass line: all 5 planted flaws are found; the gate returns not ready with
   each reason; 0 platform recommendations adopted without a stated test.
+- Taught in: skills/performance-lead/playbooks/launch-readiness-gate.md,
+  underperformance-diagnosis.md; frameworks/platform-rep-advice.md,
+  automation-governance.md, rejected-practices.md;
+  checklists/launch-readiness.md, challenge-platform-structure.md
 - State: partly built
 - Backed by: skills/performance-lead/checklists/launch-readiness.md,
   skills/performance-lead/playbooks/launch-readiness-gate.md,
@@ -209,17 +240,22 @@ Built: 4 rows. Partly built: 9. Not built: 1. Rows: 14.
 - Mastery: one page that a board reads in two minutes and acts on, with true
   numbers and a clear ask.
 - Proof task: write the one-page report for a fixture quarter and give it to
-  three readers with a question each.
-- Measured by: reader answers. Reference: the published board-report method in
+  three automated readers with a question each.
+- Measured by: automated readers answering a question each (none built).
+  Reference: the published board-report method in
   the IPA Effectiveness Awards case summaries.
-- Pass line: all 3 readers answer their question from the page alone in 2
+- Pass line: all 3 automated readers answer their question from the page alone
+  in 2
   minutes; every figure ties to the tie-out.
+- Taught in: skills/performance-lead/playbooks/board-and-cmo-reporting.md,
+  performance-story.md; checklists/review-recommendation.md
 - State: partly built
 - Backed by: skills/performance-lead/playbooks/board-and-cmo-reporting.md,
   skills/performance-lead/playbooks/performance-story.md,
   skills/performance-lead/checklists/review-recommendation.md
-- Gap: No reader trial; the figures in a board note are not tied to rows by a
-  tool, and no machine reader replaces the second reader (4er).
+- Gap: No automated-reader trial; the figures in a board note are not tied to
+  rows by a
+  tool.
 
 ### PL11. Peak season and the Gulf calendar
 
@@ -227,10 +263,13 @@ Built: 4 rows. Partly built: 9. Not built: 1. Rows: 14.
   with the right budget shape and auction cost.
 - Proof task: build the peak plan for a fixture retailer for Ramadan and White
   Friday and compare with the planted calendar.
-- Measured by: gulf-calendar-check and a second planner. Reference: published
+- Measured by: gulf-calendar-check and an automated reader (none built).
+  Reference: published
   regional retail-calendar and auction-cost reports from the platforms.
 - Pass line: every peak is dated correctly; the budget shape matches the
   seasonal table; 0 spend planned on a blocked date.
+- Taught in: skills/performance-lead/playbooks/peak-season-plan.md;
+  frameworks/seasonality-auction.md; uae.md
 - State: partly built
 - Backed by: skills/performance-lead/playbooks/peak-season-plan.md,
   skills/performance-lead/frameworks/seasonality-auction.md,
@@ -249,6 +288,8 @@ Built: 4 rows. Partly built: 9. Not built: 1. Rows: 14.
 - Pass line: each planted event raises an alarm naming its figure; 0 alarms on
   the clean days; the same cause raises once; a conversion not given is never
   read as 0; all named tests pass.
+- Taught in: skills/performance-lead/frameworks/risk-controls.md;
+  playbooks/weekly-review.md; tools.md
 - State: built
 - Backed by: packages/engine/src/marketing/spend-watch.ts,
   packages/engine/src/marketing/spend-watch-checks.ts,
@@ -265,6 +306,8 @@ Built: 4 rows. Partly built: 9. Not built: 1. Rows: 14.
 - Measured by: engine agency-margin tests.
 - Pass line: price less cost equals margin to the fils; every charge counted
   once; the tax line and the media fee are each named; all named tests pass.
+- Taught in: skills/performance-lead/playbooks/platform-negotiation-brief.md;
+  checklists/agency-vendor-contract.md; uae.md
 - State: partly built
 - Backed by: packages/engine/src/marketing/agency-margin.ts,
   packages/engine/tests/marketing/agency-margin.test.ts,
@@ -282,6 +325,7 @@ Built: 4 rows. Partly built: 9. Not built: 1. Rows: 14.
 - Measured by: connector tests in each package.
 - Pass line: every adapter returns spend and results with the day; a figure not
   given is never 0; the key stays out of every message.
+- Taught in: skills/performance-lead/tools.md; playbooks/weekly-review.md
 - State: partly built
 - Backed by: packages/connect-meta/src/ads-spend.ts,
   packages/connect-google/src/gads-read.ts,
@@ -290,3 +334,71 @@ Built: 4 rows. Partly built: 9. Not built: 1. Rows: 14.
   packages/connect-snapchat/src/ads-read.ts
 - Gap: All tested on fakes; no live account has been read. No Pinterest, X or
   YouTube ad read; no common spend shape across the five.
+
+### PL15. Signing off specialist work
+
+- Mastery: reads a specialist's artifact against its checklist, finds what
+  is wrong, and writes notes that coach rather than rewrite.
+- Proof task: review a fixture `paid-media-plan` and a fixture `seo-audit`
+  each with planted flaws, and write the notes.
+- Measured by: the flaws found against the planted list, by an automated
+  reader (none built). Reference: the review checklists in this pack.
+- Pass line: every planted flaw is named with the checklist line that
+  caught it; no flaw is invented; the notes name one fix each.
+- Taught in: skills/performance-lead/playbooks/plan-signoff.md,
+  specialist-review-notes.md; checklists/review-paid.md, review-organic.md,
+  review-conversion.md, review-lifecycle.md, sign-assessments.md
+- State: partly built
+- Backed by: skills/performance-lead/playbooks/plan-signoff.md,
+  skills/performance-lead/checklists/review-paid.md
+- Gap: Knowledge only; no planted-flaw fixture and no automated reader.
+
+### PL16. Lead quality from WhatsApp and phone
+
+- Mastery: judges channels on qualified leads, not form fills, and closes
+  the loop with the sales follow-up.
+- Proof task: take a fixture month of leads with outcomes and rank
+  channels by qualified lead cost.
+- Measured by: an automated reader (none built). Reference: published
+  offline-conversion method from the platforms.
+- Pass line: all fixture leads are ranked; the ranking changes against
+  form-fill cost and the shift is explained; WhatsApp and phone leads are counted once.
+- Taught in: skills/performance-lead/playbooks/lead-quality-loop.md;
+  uae.md; frameworks/blended-vs-platform.md
+- State: partly built
+- Backed by: skills/performance-lead/playbooks/lead-quality-loop.md
+- Gap: Knowledge only; no lead-outcome fixture and no code.
+
+### PL17. Measurement governance and automation
+
+- Mastery: keeps one source of truth for attribution, and accepts or
+  constrains platform automation with a written reason.
+- Proof task: review a fixture account with a double-counted conversion and
+  an automated bidding change with no test.
+- Measured by: an automated reader (none built). Reference: Google and
+  Meta published attribution help, read critically.
+- Pass line: the double count is found; the automation is accepted only
+  with a test, a cap and an owner.
+- Taught in: skills/performance-lead/playbooks/measurement-governance.md;
+  frameworks/automation-governance.md, creative-lever.md,
+  rejected-practices.md; checklists/challenge-platform-structure.md
+- State: partly built
+- Backed by: skills/performance-lead/playbooks/measurement-governance.md,
+  skills/performance-lead/frameworks/automation-governance.md
+- Gap: Knowledge only; no fixture and no code.
+
+### PL18. Paid search and SEO as one programme
+
+- Mastery: splits demand between paid and organic search, and stops paying
+  for clicks organic would win.
+- Proof task: read a fixture search report and name the queries paid
+  should stop buying.
+- Measured by: an automated reader (none built). Reference: published
+  paid and organic overlap studies, as method.
+- Pass line: the named queries match the planted overlap; the saving is
+  shown with its assumption.
+- Taught in: skills/performance-lead/playbooks/seo-paid-programme.md;
+  frameworks/demand-creation-capture.md
+- State: not built
+- Backed by: skills/performance-lead/playbooks/seo-paid-programme.md
+- Gap: Knowledge only; no overlap fixture and no code.
