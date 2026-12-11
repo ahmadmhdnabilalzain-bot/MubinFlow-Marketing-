@@ -145,9 +145,9 @@ The Arabic editor should fix the preposition. Not scored.
   what is missing". Missing: why a viewer's check beats the CD's own view
   (15), and reach (15, 16).
 - Using the tools: 7. Evidence: The ladder, coaching note, vendor terms and
-  claims table are used well. The attention set uses the six-field verdict but not
-  the routes (15), the case fields (16) or the viewer's answers (15). BA6 and
-  BA3 each left a rubric line unused that the pack held.
+  claims table are used well. The attention set uses the six-field verdict
+  but not the routes (15), the case fields (16) or the viewer's answers
+  (15). BA6 and BA3 each left a rubric line unused that the pack held.
 - Proven mastery: 7.5. Evidence: Honest limits are strong: "not read in this
   pack", "[judgment]", "the Arabic editor judges". One invented fact (BA2
   badge), one unsourced figure (17), and no concrete frames (BA6). No figure
