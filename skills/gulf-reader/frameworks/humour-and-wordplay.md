@@ -71,4 +71,5 @@ English; the Arabic word for cool (`بارد`) does not carry the slang
 sense. The line reads as a plain question: no break, no joke. Result:
 passed; note "no pun lands in Arabic; the English joke is lost".
 
-Guidance for marketers; the client's own reader has the last word.
+Guidance for marketers. A client may add its own reader; that is the
+client's option, and the automated panel stands without it.

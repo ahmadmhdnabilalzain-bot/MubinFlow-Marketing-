@@ -49,7 +49,7 @@ claim or leaves it out and tells the client.
 4. **Offence first**: religious, royal and national findings outrank
    style whatever their number.
 5. **Say "unsure" early**: where text cannot settle it (sound, a pun, a
-   local meaning), return `unsure` and name who must confirm.
+   local meaning), return `unsure` and name the automated check that settles it.
 6. **Fix lightly**: offer the smallest change that cures the finding,
    with a gloss; the editor decides.
 7. **Evidence or withdraw**: every finding names the line, the reader
@@ -96,6 +96,9 @@ Playbooks:
   read when writing a finding or deciding the verdict.
 - [Work with the editor](playbooks/work-with-the-editor.md): read when
   returning a read, or when an author disputes a finding.
+- [Read what a Gulf audience says](playbooks/read-what-a-gulf-audience-says.md):
+  read when comments or replies need reading; links the
+  [listening pack](../social-listening/SKILL.md).
 Frameworks:
 - [Attested usage](frameworks/attested-usage.md): read when Arabic is
   finished and no native reader exists; with the panel it is the

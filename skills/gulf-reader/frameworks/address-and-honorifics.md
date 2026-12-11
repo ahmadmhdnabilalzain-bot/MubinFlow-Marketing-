@@ -76,4 +76,5 @@ sheet. If the sheet lists it, fix only the gender (`احجزي`, `خلّي`);
 if not, offer a neutral `دعي بشرتك تتكلم`. Settled by the
 attested-usage check, not a native reader.
 
-Guidance for marketers; the client's own reader has the last word.
+Guidance for marketers. A client may add its own reader; that is the
+client's option, and the automated panel stands without it.

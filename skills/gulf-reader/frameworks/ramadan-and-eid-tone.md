@@ -64,4 +64,5 @@ Rimal, Ramadan caption: `قهوتك بعد الإفطار، خصم ٥٠٪ لا �
 - Figure and sign: the editor checks the discount and the numeral.
 - Verdict: passed with fixes.
 
-Guidance for marketers; the client's own reader has the last word.
+Guidance for marketers. A client may add its own reader; that is the
+client's option, and the automated panel stands without it.

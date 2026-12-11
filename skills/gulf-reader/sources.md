@@ -145,3 +145,39 @@ Every volatile fact in this pack cites one of these.
 - retrieved: 2026-12-10
 - tier: P
 - supports: names do not fit given plus family
+
+## S17
+- title: Data science behind Brandwatch's new sentiment analysis
+- publisher: Brandwatch
+- url: https://www.brandwatch.com/blog/data-science-behind-brandwatchs-new-sentiment-analysis/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: S
+- supports: stated accuracy band; people disagree on labels
+
+## S18
+- title: ORCA: a challenging benchmark for Arabic language understanding
+- publisher: Elmadany et al.
+- url: https://arxiv.org/abs/2212.10758
+- published: 2022-12
+- retrieved: 2026-12-10
+- tier: P
+- supports: Arabic is a family of varieties
+
+## S19
+- title: GPTAraEval: a comprehensive evaluation of ChatGPT on Arabic NLP
+- publisher: Khondaker et al.
+- url: https://arxiv.org/abs/2305.14976
+- published: 2023-05
+- retrieved: 2026-12-10
+- tier: P
+- supports: dialect weaker than Modern Standard for a chat model
+
+## S20
+- title: Arabizi detection and conversion to Arabic
+- publisher: Darwish
+- url: https://arxiv.org/abs/1306.6755
+- published: 2013-06
+- retrieved: 2026-12-10
+- tier: P
+- supports: Latin-script Arabic mixed with English must be converted

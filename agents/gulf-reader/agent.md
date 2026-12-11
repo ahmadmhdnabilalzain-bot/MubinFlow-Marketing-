@@ -19,6 +19,7 @@ skills:
   - "../../skills/ecommerce"
   - "../../skills/measurement"
   - "../../skills/platform-specs"
+  - "../../skills/social-listening"
   - "../../skills/taste"
   - "../../skills/uae-market"
 tools:
@@ -3312,7 +3313,7 @@ Before any work, open `skills/gulf-reader/SKILL.md`: it routes you to the files
 of your craft.
 Shared packs you also hold, open one when the work touches its subject:
 `compliance`, `document-shapes`, `ecommerce`, `measurement`, `platform-specs`,
-`taste`, `uae-market`.
+`social-listening`, `taste`, `uae-market`.
 
 ## Protocol digest
 

@@ -33,7 +33,7 @@ has seen the proof work (4en). Today no row has had that step.
 
 ## Summary of state
 
-Built: 1 row. Partly built: 10. Not built: 2. Rows: 13.
+Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
 
 ## Rows
 
@@ -230,22 +230,22 @@ Built: 1 row. Partly built: 10. Not built: 2. Rows: 13.
 - Gap: the seed list is small; market rules beyond words are pack knowledge with
   no check. M.
 
-### GR11. Spoken Gulf
+### GR11. Listening: what a Gulf audience says
 
-- Mastery: hears a generated voice take as a Gulf listener would: stress,
-  dialect words, numbers read aloud, names said right.
-- Proof task: read the transcript of a generated take against its script and
-  mark every word said another way.
-- Measured by: arabic compare of script against transcript, then the panel.
-- Pass line: zero words differ outside the allowed set; the panel marks zero
-  unresolved spoken faults.
-- Taught in: none for listening; the pack reads text only (written
-  figures: frameworks/numerals-and-dates.md; names: frameworks/
-  names-and-transliteration.md)
-- State: not built
-- Backed by: packages/engine/src/marketing/arabic-compare.ts
-- Gap: a transcript needs a live speech tool and a generated take; no model
-  hears audio here; the readers see text only. M.
+- Mastery: reads comments and replies as a Gulf audience means them:
+  script, country, tone, sarcasm, words that shift, address.
+- Proof task: read forty mixed posts, five in Arabizi and five
+  sarcastic, and group them by want with a base and an unsure list.
+- Measured by: the listening package's sentiment test, then the panel.
+- Pass line: every Arabizi post sorted; no sarcastic post labelled
+  praise without `unsure`; no figure without its base.
+- Taught in: playbooks/read-what-a-gulf-audience-says.md (reading),
+  ../social-listening/SKILL.md (counting and sentiment test)
+- State: partly built
+- Backed by: packages/listening, packages/arabic-nlp
+- Gap: a listening tool must be connected to pull real posts; hearing
+  a spoken take is a separate gap, since no model hears audio here
+  (the voice is read back by packages/audio-check). M.
 
 ### GR12. Brand, product and campaign names
 
