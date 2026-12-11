@@ -71,3 +71,26 @@ other repository checks.
   first real job.
 - The template is `templates/disclosure-record.md`, named for the
   catalogued artifact `disclosure-record`, as the checker expects.
+
+## Round 56 finish (2026-12-11)
+
+### What changed
+- Pack read whole against the newer judgement files (the critique,
+  rubric, named moves and the critique playbook). No file was removed:
+  every older playbook, checklist and framework is still named by those
+  files as the mechanical pass, or holds a rule they do not repeat.
+  Every source is cited by a remaining file, so none was removed.
+- Router in `SKILL.md` checked: every file in the pack is linked.
+- `docs/standards/skill-matrix-quality-reviewer.md` is now version 2,
+  22 rows: Q18 to Q22 added for the director's pass, levels, named
+  moves, reference sets with blind comparison, and labelling with
+  contact points.
+
+### Checks
+Run by the pack unit and read from the output: `validate-pack`,
+`check-lines` and the tool tests. All work was checked by automated
+readers; no claim is made that a person checked anything.
+
+### Still open
+No row has had a live run; every proof waits for recorded answers
+against a real model call (4eg).

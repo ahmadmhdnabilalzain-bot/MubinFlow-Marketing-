@@ -1,6 +1,6 @@
 # Skill matrix: the quality reviewer
 
-Version 1, 2026-12-11. Owner directions: `LEDGER.md` 4eb (right first
+Version 2, 2026-12-11. Owner directions: `LEDGER.md` 4eb (right first
 time; weak quality forbidden), 4el (the galleries are the minimum for
 websites) and 4en (mastery, a proof per skill). The shape is that of
 `skill-matrix-web.md`: the seven fields and the meaning of `built` are
@@ -10,7 +10,9 @@ pack alone is at most `partly built`.
 
 The reviewer's craft is judgement, so every proof is a trial with
 known answers: work with seeded faults, a second reader, or a
-recorded verdict. None of those trials has been run yet.
+recorded verdict. None of those trials has been run yet. Rows Q18
+to Q22 cover the eye-first critique, which sits before every sheet;
+they are checked by automated readers, never by a person.
 
 Tools named here:
 
@@ -33,7 +35,7 @@ owner has seen the proof work (4en). Today no row has had that step.
 
 ## Summary of state
 
-Built: 0 rows. Partly built: 15. Not built: 2. Rows: 17.
+Built: 0 rows. Partly built: 19. Not built: 3. Rows: 22.
 
 ## Rows
 
@@ -331,3 +333,92 @@ Built: 0 rows. Partly built: 15. Not built: 2. Rows: 17.
   packages/site-audit/tests/audit.test.ts
 - Gap: Runs on a local fixture site, not a client's live site; no accessibility
   walk is named here.
+
+### Q18. The director's pass before any check
+
+- Mastery: writes the level, the idea in one sentence, the one weakest
+  thing and the default moved from, before any tool has run, and never
+  lets a clean check raise the level.
+- Proof task: critique ten rendered pieces of mixed kinds in a fresh
+  context, with the maker's notes withheld until after the first verdict.
+- Measured by: eval-run on `evals/quality-reviewer/scenarios-6.md` and
+  `rubric-6.md`; a count of pieces where the level matches the recorded one
+  within one step.
+- Pass line: level within one step on 9 of 10 pieces; every record opens
+  with the four lines before any check result; none raises a level on a
+  clean pass.
+- State: partly built
+- Backed by: skills/quality-reviewer/playbooks/critique-rendered-work.md,
+  skills/quality-reviewer/frameworks/the-critique.md,
+  skills/quality-reviewer/examples/rimal-logo-critique.md,
+  evals/quality-reviewer/scenarios-6.md,
+  evals/quality-reviewer/rubric-6.md
+- Gap: Scenarios exist; no run against recorded levels and no live model
+  call has been made.
+
+### Q19. Levels with a studied piece each
+
+- Mastery: gives a level from 1 to 5 and points at a studied piece in the
+  library, opened in the session, for the level and the kind.
+- Proof task: score five pieces per kind (mark, page, post, card, profile)
+  against the rubric and the group indexes.
+- Measured by: the rubric file; a check that each cited file exists in
+  `skills/taste/library/`.
+- Pass line: every level cites an existing studied file; level 3 is
+  returned when the brief asked for more.
+- State: partly built
+- Backed by: skills/quality-reviewer/frameworks/critique-rubric.md,
+  skills/quality-reviewer/checklists/logo-sheet.md,
+  skills/quality-reviewer/checklists/social-post-sheet.md,
+  skills/taste/library/logos/index.md,
+  skills/taste/library/websites/index.md
+- Gap: Citations are checked by reading; no script walks them.
+
+### Q20. Named moves a maker can act on
+
+- Mastery: prescribes one or two named moves, each with a target, what
+  stays and the study that shows it.
+- Proof task: write the moves for ten returned pieces; a maker's agent
+  starts from them with no question.
+- Measured by: eval-run rubric; count of moves with all three parts.
+- Pass line: all moves carry target, what stays and a study; no move
+  mends the piece itself.
+- State: partly built
+- Backed by: skills/quality-reviewer/frameworks/named-moves.md,
+  skills/quality-reviewer/frameworks/independence.md,
+  skills/quality-reviewer/playbooks/write-a-refusal.md
+- Gap: No maker has acted on a move; the follow-up is not measured.
+
+### Q21. Reference sets and blind comparison
+
+- Mastery: builds the set of pieces we compare with, shows ours and the
+  references unseen to calibrated judges, and reads the ranks.
+- Proof task: run one lineup with recorded judge answers and a seeded
+  weak piece.
+- Measured by: packages/eval-run tests; the blind score sheet.
+- Pass line: the seeded weak piece ranks last for every calibrated judge;
+  a judge that drifts is dropped and recorded.
+- State: partly built
+- Backed by: skills/quality-reviewer/frameworks/reference-sets.md,
+  skills/quality-reviewer/frameworks/blind-comparison.md,
+  skills/quality-reviewer/frameworks/judge-calibration.md,
+  skills/quality-reviewer/playbooks/run-a-blind-comparison.md,
+  skills/quality-reviewer/checklists/blind-score-sheet.md
+- Gap: Recorded answers only; no live judge has scored a real lineup.
+
+### Q22. Labelling and contact points
+
+- Mastery: records which marks and labels survive each tool, and checks
+  that a number, URL, handle or QR code is right and resolves.
+- Proof task: take one generated still and one film through the chain and
+  fill a disclosure record each; resolve every contact point of one piece.
+- Measured by: the disclosure record template; a live link test on a
+  fixture.
+- Pass line: every record names the mark at each step or `not checked`;
+  every contact point resolves or is returned.
+- State: not built
+- Backed by: skills/quality-reviewer/playbooks/label-the-piece.md,
+  skills/quality-reviewer/frameworks/marks-through-the-chain.md,
+  skills/quality-reviewer/playbooks/check-contact-points.md,
+  skills/quality-reviewer/templates/disclosure-record.md
+- Gap: The chain test is to measure in the first real job.
