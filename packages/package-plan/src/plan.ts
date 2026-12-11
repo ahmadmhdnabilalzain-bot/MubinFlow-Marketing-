@@ -1,13 +1,10 @@
 import { checkBeats, type BeatInput } from "./check";
+import { BeatsRefused } from "./refused";
 import { FILM_SECONDS, planMix, SLIDES } from "./mix";
 import { KINDS, type PackageId, type PieceKind, type PieceSpec,
   type StudyFindings, type Writer } from "./types";
 
-export class BeatsRefused extends Error {
-  constructor(public id: string, public faults: string[]) {
-    super(`beats refused for ${id}: ${faults.join("; ")}`);
-  }
-}
+export { BeatsRefused };
 
 const durationOf = (k: PieceKind) =>
   k === "reel" || k === "motion" ? FILM_SECONDS : null;

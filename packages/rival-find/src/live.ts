@@ -1,21 +1,8 @@
-import type { IgReader, SearchProvider, SiteReader } from "./types";
+import { liveSearch } from "./live-search";
+import { liveSites } from "./live-sites";
+import type { IgReader } from "./types";
 
-const OFF = "live adapter is off: no key is stored";
-
-/** Live adapters are off unless a key is stored; they never call out
- * without one. Wiring to a real provider is round 64. */
-export function liveSearch(key: string | undefined): SearchProvider {
-  return { search: async () => {
-    if (!key) throw new Error(OFF);
-    throw new Error("live search is not wired yet");
-  } };
-}
-export function liveSites(key: string | undefined): SiteReader {
-  return { read: async () => {
-    if (!key) throw new Error(OFF);
-    throw new Error("live site reader is not wired yet");
-  } };
-}
+export { liveSearch, liveSites };
 
 /** The slice of public-provider this package uses. */
 export interface PublicAccountPort {
