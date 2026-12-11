@@ -77,7 +77,8 @@ the owner's, the operator's and the manager's asks.
    agent discount, no (it cuts the rate the market learns, harms the
    brand, and a price promotion needs its permit first, see
    [promotions](../../compliance/promotions-and-competitions.md)), with
-   a value-add instead (credit, late checkout, a direct-only perk); a guaranteed volume from a third party, no (no
+   a value-add instead (credit, late checkout, a direct-only perk);
+   a guaranteed volume from a third party, no (no
    refund term, no audience source).
 10. **Measure direct against agent.** A holdout or geo split for direct
     versus agent mix, and one forecast (low, base, stretch) quoted by
