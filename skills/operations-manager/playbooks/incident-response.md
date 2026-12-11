@@ -17,6 +17,15 @@ account manager, and a post-incident review.
 - S2: client-visible error or lockout, work blocked for a day.
 - S3: internal, no client impact.
 
+Mapping to the strategist's crisis levels
+([crisis response](
+../../marketing-strategist/frameworks/crisis-and-complaint-response.md),
+Level 1 to 4): Level 1 maps to no operations incident unless our own
+fault caused it, then S2; Level 2 to S2, or S1 when our error is the
+cause and it is public; Levels 3 and 4 to S1. Where the two scales
+differ, use the higher and say so in the record. Level 4 means a phone
+call to the Managing Director at any hour, as in step 4 below.
+
 ## Roles
 
 Following incident practice: one commander who holds the state and

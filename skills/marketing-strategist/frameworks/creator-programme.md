@@ -51,6 +51,14 @@ Follower bands differ by source; these are working bands. [judgment]
   million budget is 30 per cent on one person; above about 10 per cent
   of the budget it needs the managing director's written approval and
   a pilot. [judgment]
+  - Work the share before anything else. Worked (invented ambassador
+    fee AED 600,000, media AED 2.0 million): fee / budget = 600,000 /
+    2,000,000 = 30%. The 10% line is AED 200,000, so the fee is AED
+    400,000 over it. A creator programme at 15% of media is AED
+    300,000, so the fee alone is 200% of the whole programme, and
+    fees may take 55 to 65% of a programme (AED 165,000 to 195,000
+    here). A pilot at 8% of the fee is AED 48,000, 2.4% of media, 16%
+    of the programme. [judgment]
   - Pilot rule: a smaller paid test first (one post or one Story set,
     a unique link and code, a stated measure such as new customers or
     bookings against the same weeks) with a pass line set in advance;

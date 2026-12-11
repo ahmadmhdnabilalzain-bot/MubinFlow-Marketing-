@@ -76,8 +76,17 @@ assumptions.
   after a pass (Riyadh first, then Jeddah, then the Eastern Province,
   unless fulfilment says otherwise).
 - Eight weeks; spend capped at a stated AED amount and its share of the
-  client's market budget (for example AED 180,000 of AED 1.2 million,
-  15 per cent); the rest held.
+  client's market budget; the rest held. Cap rule: cap = media to
+  reach a readable sample at the stop cost + fixed set-up, and no more
+  than 15 per cent of the client's market budget. [judgment] Worked
+  (Nakhla Roots): a read needs about 30 buyers a week, eight weekly
+  reads is 240 buyers. Stop cost per buyer is twice the pass line
+  (2 x AED 36 = AED 72), so media at the stop line is 240 x 72 = AED
+  17,280. Fixed set-up (Arabic page, fulfilment pilot, Saudi
+  listener, samples) AED 60,000. Cap = AED 77,280, rounded to AED
+  78,000: 6.5 per cent of a AED 1.2 million market budget, under the
+  15 per cent ceiling of AED 180,000. If the computed cap is above the
+  ceiling, cut the set-up or the weeks, not the ceiling.
 - Read: buyers, cost per buyer, first-order contribution, repeat at day
   60, returns and complaints, reviews in Arabic (by a Saudi-based
   listener). Pass line from step 3; a fail ends the spend and asks what
@@ -100,6 +109,16 @@ Three lines in Saudi Arabic by the white-dialect rule, with a note on
 what changes from Emirati (for "we want" Emirati نبي, Saudi نبغى or
 the white-dialect أبغى/نريد as the file allows; test list in
 the Saudi language file; a native Saudi reader approves before use).
+Sample lines for the honey and gift brand, drafts only, placeholders
+in brackets, no superlative and no health claim:
+
+1. هدية عسل تصل إلى باب بيتك في [المدينة].
+2. علب هدايا من عسل [اسم المنطقة]، بتغليف يليق بمناسبتك.
+3. اطلب اليوم، وتصلك الهدية خلال [المدة].
+
+What changes from the Emirati line: the offer is written in the
+white dialect, the place is a Saudi city, delivery time is stated, and
+the Emirati "نبي" is not used. The Saudi reader approves each word.
 Start terms are examples to confirm in the keyword tool for the Saudi
 market and not claims of volume: "علب هدايا فاخرة", "هدية عسل", "عسل
 طبيعي للإهداء", "هدايا رمضان" (season terms), each in Arabic and

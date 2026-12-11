@@ -1,46 +1,48 @@
-# Worked example: Layali White Friday, 11:00 split
+# Worked example: Fanar Footwear flash sale, 14:00 split
 
-Client: Layali (fictional fashion shop). Figures invented. Note at
-12:00 GST, comparing 11:00 to 12:00 with the same hour on the
-previous Friday run-rate.
+Client: Fanar Footwear (fictional online shoe shop). Figures
+invented. Note at 15:30 GST, comparing 14:00 to 15:00 with the hour
+before. Hourly averages; spend AED 9,000 an hour.
 
-## Anchor
-| Hour | Orders | Average order | Revenue | Code share |
-|---|---|---|---|---|
-| Before | 205 | AED 312 | AED 63,960 | 38% (78 orders) |
-| Now | 214 | AED 236 | AED 50,504 | 61% (131 orders) |
-Orders up 4%: demand held. Revenue per hour down 21%, about AED
-13,500 an hour.
+## 1. Anchor on the source of record
+Method: the shop's own order log is the anchor; every other source
+is read against it.
+| Hour | Orders | Average order | Revenue |
+|---|---|---|---|
+| Before | 150 | AED 281 | AED 42,150 |
+| Now | 96 | AED 281 | AED 26,976 |
+Orders down 36%, average order unchanged: AED 15,174 an hour lost.
 
-## Sources
+## 2. Classify each source
+Method: sources that fall together with the order log are reading a
+real change; a source that moves alone is a tool fault.
 | Source | Before | After | Change |
 |---|---|---|---|
-| Shop orders | 205 | 214 | +4% |
-| GA4 purchases | 200 | 90 | -55% |
-| Google Ads conversions | 160 | 70 | -56% |
-| Meta purchases | 190 | 330 | +74% |
-Clicks flat; sessions per click 0.80 to 0.52. Sessions lost with
-flat clicks and flat orders is measurement loss, not demand: a
-consent banner version live from 10:45 or a tag publish at 10:40.
-Test: split by browser, and compare with a source that needs no
-consent, the shop's own order log.
-Meta 330 against 214 total orders is impossible: duplicate events
-after the tag change. Check the event ID and the deduplication rate
-in Events Manager.
+| Shop orders | 150 | 96 | -36% |
+| GA4 purchases | 146 | 92 | -37% |
+| Google Ads conversions | 118 | 74 | -37% |
+| Meta purchases | 140 | 138 | -1% |
+Clicks flat (3,000 to 3,020), sessions flat (2,400 to 2,380), cart
+starts flat. Three sources fall with the orders: measurement is
+sound and demand reached the cart. Meta holds because its server
+events fire on the cart or the order request, not on payment
+success: it is the source that is wrong this hour, not the others.
 
-## The real loss
-Average order fell from AED 312 to AED 236 and the discount-code
-share rose from 38% to 61%. A coupon-site listing of one code is the
-likely cause. That is the business issue: the merchandising owner
-caps the code. Margin impact needs the code's depth: not known, asked
-of the merchandising owner.
+## 3. Find the step where people leave
+Method: walk the funnel until the rate changes. Cart to payment page
+held at 58%; payment page to paid fell from 50% to 32%. The change
+log shows a gateway SDK update at 13:20; the gateway log shows 3-D
+Secure time-outs up from 4% to 38% of card attempts. This is a
+checkout fault, not a demand or tracking fault.
 
-## Repairs and decisions
+## 4. Repairs and decisions
 | Fix | Owner | Time |
 |---|---|---|
-| Revert or correct the consent version | client's authorised user | 12:30 |
-| Check the tag publish at 10:40 | client's authorised user | 12:30 |
-| Event ID on browser and server events | tag owner | 14:00 |
-| Cap the code | merchandising owner | 12:15 |
-Google budget is not paused and 40% is not moved: the channel owner
-decides on order-based figures. Next check 17:00, then hourly.
+| Roll back or patch the SDK | client's authorised user, gateway | 16:00 |
+| Add a non-card method banner on the cart | merchandising owner | 15:45 |
+| Meta event fires on paid status | tag owner | next day |
+Ads keep running or pause: the channel owner decides, with this
+cost in view (about AED 9,000 an hour sent to a failing checkout).
+No budget is moved between channels on a checkout fault. Next
+check 16:15, then every 30 minutes until orders recover to 140 an
+hour.

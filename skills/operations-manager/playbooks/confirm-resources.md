@@ -26,6 +26,10 @@ Operations Manager confirms; the project manager schedules from it.
 2. Load against availability. Done when no person, agent or releaser
    passes 80 per cent, or each exception names a fix (freelancer,
    agent, later start) and an approver.
+   One carve-out, stated here only: a residual red over 80 per cent
+   that no fix removes may stand only if the Managing Director
+   accepts it in writing, with the person, the weeks and the load
+   named; otherwise do not confirm (see decision points).
 3. Tool seats and licences: list tools the client needs (project,
    reporting, creative, ad accounts); check the inventory for seats;
    cost the gap. Done when each tool is owned, seated or requested
@@ -111,7 +115,8 @@ by the Managing Director in writing.
 ## Decision points
 
 - Load over 80 per cent and no fix: recommend a later start or a
-  smaller first phase; do not confirm.
+  smaller first phase; do not confirm, unless the carve-out in step 2
+  applies (the Managing Director's written acceptance).
 - The client needs a tool that fails the data check: propose an
   alternative before the kickoff, not after.
 - Onboarding hours exceed the proposal: tell the Managing Director

@@ -146,11 +146,11 @@ Templates and examples (read the one for the output you write):
   [Dashboard: Tharwa](examples/dashboard-tharwa.md),
   [Learning: Rimal](examples/learning-log-rimal.md),
   [Case: Daleel](examples/effectiveness-case-daleel.md),
-  [Launch: Marsa](examples/launch-funnel-marsa.md),
-  [Incident: Layali](examples/incident-layali.md),
-  [Arabic: Wajeeh](examples/arabic-summary-wajeeh.md),
-  [Mix: Hadiya](examples/mix-model-brief-hadiya.md),
-  [Staged: Noor](examples/staged-test-noor.md).
+  [Launch: Dune Crest](examples/launch-funnel-marsa.md),
+  [Incident: Fanar](examples/incident-layali.md),
+  [Arabic: Rawnaq](examples/arabic-summary-wajeeh.md),
+  [Mix: Tamkeen](examples/mix-model-brief-hadiya.md),
+  [Staged: Lamsa](examples/staged-test-noor.md).
 
 Checklists and other files:
 - [Pre-handoff](checklists/pre-handoff.md): read before any handoff.
