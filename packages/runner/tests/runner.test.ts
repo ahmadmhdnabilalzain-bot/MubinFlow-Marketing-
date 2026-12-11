@@ -14,7 +14,7 @@ describe("the prompt and tools", () => {
       const { host } = fakeHost();
       await runner.run(TASK.client, { task: TASK, tools: host });
       const r = s.seen[0]!;
-      expect(r.system).toContain("# Operating protocol");
+      expect(r.system).toContain("## Protocol digest");
       expect(r.system).toContain("## Skills available to you");
       for (const id of ["client-onboarding", "compliance",
         "document-shapes", "uae-market"]) {
