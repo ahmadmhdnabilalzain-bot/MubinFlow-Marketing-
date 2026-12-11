@@ -6,8 +6,8 @@ import {
   FACE_RISK, SPACE_MOVES, TIGHT, canon, known, type VocabKind,
 } from "./prompt-vocab";
 import {
-  issue, type FilmFamily, type FilmMode, type FilmSpec, type Issue,
-  type Shot,
+  issue, FILM_SPEC_VERSION, type FilmFamily, type FilmMode,
+  type FilmSpec, type Issue, type Shot,
 } from "./prompt-types";
 
 /** Modes each family is built for (catalogue, 2026-12-10). */
@@ -122,6 +122,12 @@ function scoreCheck(spec: FilmSpec, w: Issue[], r: Issue[]): void {
 export function checkFilm(spec: FilmSpec): { w: Issue[]; r: Issue[] } {
   const w: Issue[] = [];
   const r: Issue[] = [];
+  if ((spec.version as unknown) !== FILM_SPEC_VERSION) {
+    r.push(issue("unknown-version", `film spec version ${String(
+      spec.version)} is not known: this build reads version `
+      + `${FILM_SPEC_VERSION}`, "version"));
+    return { w, r };
+  }
   shape(spec, r);
   scoreCheck(spec, w, r);
   for (const [i, s] of spec.shots.entries()) {

@@ -69,7 +69,12 @@ export type Sound = {
   music?: string;
 };
 
+/** The film spec version this build reads. */
+export const FILM_SPEC_VERSION = 1;
+
 export type FilmSpec = {
+  /** Spec version: a literal, starting at 1. */
+  version: 1;
   family: FilmFamily; mode: FilmMode; aspect: string; seconds: number;
   shots: Shot[]; refs?: Ref[]; ending: Ending; sound: Sound;
   /** Visual style in plain words: medium, texture, palette. */
