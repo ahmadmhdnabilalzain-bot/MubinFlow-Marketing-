@@ -161,6 +161,8 @@ Frameworks:
 - [Picture lessons](frameworks/picture-lessons.md): read for set locks,
   text contracts and paid-call rules.
 - [Film prompts](frameworks/film-prompt-anatomy.md): read to structure a clip.
+- [Film lessons](frameworks/film-lessons.md): read for stand-in rehearsal,
+  exact-words dialogue, banned wording, clip scoring and edit rules.
 - [Sample patterns](frameworks/sample-patterns.md): read for the bar set by
   the best public films and the plan of a long sequence.
 - [Higgsfield index](frameworks/higgsfield-index.md): read to pick a model
