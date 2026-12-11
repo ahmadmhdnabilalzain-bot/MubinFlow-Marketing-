@@ -3233,3 +3233,14 @@ The owner's words are in
   protected design, code or text, never working around a block, a
   sign-in or a licence key. Paid model calls we cannot build (image,
   video, voice generation) stay paid under 4db and 4eb.
+
+### 4ei. Our own app is client zero (owner, 2026-12-11)
+
+- **Owner**: "What about the app design interface? Actually it would
+  be the first actual test for our service"
+- **Meaning**: the agency designs the MubinFlow - Marketing app
+  interface through its own workflow, as for a client: assessment,
+  creative direction, design system, screens, build, quality review.
+  The audit and its weaknesses stay out of the public repository;
+  the owner approves the new look before it ships, since it is what
+  the public sees under the brand.
