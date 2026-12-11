@@ -71,6 +71,40 @@ illustrated character; see [AI assets](ai-asset-direction.md).
 in a quote as if neutral. The regulator found such ads misleading when
 the link was not stated [S78]. Replace with a clear label.
 
+**AI-drawn marks.** "Four hundred marks from a generator, we pick the
+best." A mark must be drawn by a named maker with rights assigned in
+writing; a generated mark has no clear author, may echo a real one,
+and breaks at small sizes. Replace with a commissioned drawing from
+three paid explorations ([logo](logo-identity.md)).
+
+**Auto-transliteration.** The English name run through a tool to make
+an Arabic wordmark. It reads as a foreign word set in Arabic letters
+and often gets joins and sounds wrong. Replace with a name written
+natively by the Arabic editor and drawn by hand, Arabic first.
+
+**A verse or divine name as the logo.** Religious text on a mark of
+commerce, on a bag, a carpet or a till receipt. Decline in one
+sentence and send the point to the managing director. Replace with a
+considered use in a gallery, wall or edition where the text is
+treated with respect, after a cultural review.
+
+**Unprovable superlatives.** "Best maamoul in Dubai", "number one",
+"most trusted". No evidence stands behind them, and advertising law
+treats unsubstantiated superlatives as risk [judgment]. Replace with a
+fact the shop can show: "hand-rolled by Umm Nada", only if true, or
+"ask for a taste".
+
+**Inflated numbers.** "We sold 10,000 boxes" when the ledger says
+1,150. A figure stated to the public must come from the client's own
+records, with the period. Replace with the true number and its
+period, or with a ratio from the ledger. Never round up for effect.
+
+**An undisclosed gift to a creator.** A free box sent to a creator
+with the line "no need to say it is a gift". Platforms have paid
+partnership labels for it, and the undisclosed link misleads
+[S78]. Replace with a labelled partnership: the label on, the gift
+named in the brief, the claims limited to what is true.
+
 ## Yardstick for the rest
 
 The ICC marketing code, updated in 2024, treats influencer marketing,

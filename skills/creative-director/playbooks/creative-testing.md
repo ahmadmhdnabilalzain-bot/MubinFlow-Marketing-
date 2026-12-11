@@ -89,6 +89,39 @@ Vendor testing tools score emotional response and claim to predict
 long-term effects. Those are vendor claims [S42]; use them as a
 screening step for hero film, not a verdict.
 
+## Testing with no baseline
+
+A market with no history (a new country, a new product, an account
+with no brand-lift data) has nothing to compare against. Do not
+invent one, and do not claim lift.
+
+1. **State the gap.** "No baseline for Egypt; no lift claimed."
+2. **Build a holdout now.** Choose a share of the audience or of the
+   regions to receive no campaign, set before launch, with the same
+   mix as the exposed group. Done when the holdout is written down
+   with its size and how it was drawn.
+3. **Or a geo split.** Pair regions that behaved alike before launch,
+   expose half, hold half; keep the pairing in the plan. Platforms
+   offer conversion-lift and geo tools; confirm the current limits
+   in their own help pages before relying on them.
+4. **Read the difference between the groups,** not the exposed
+   group's trend. With too little volume, report "no difference
+   detected", never a winner.
+5. **Until a baseline exists,** judge by process metrics (hook rate,
+   completion, branded search) and label them as such.
+
+## Refreshing stale research
+
+Research that is more than a year old (say 14 months for a Saudi
+panel) is a lead, not a baseline. Do not rerun everything: ask three
+questions again, in the market's own words: who is the audience now,
+what changed in the category, what do they say about the brand
+unprompted. A small refresh (a short panel, social listening, own
+sales data by month) is enough to confirm or move the old finding.
+Date every number you use, and state the age of the source beside it.
+Baselines come from the client's own data wherever it exists (the UAE
+and Saudi Arabia in a multi-market job).
+
 ## Quality gate
 
 One variable, a written decision rule, brand assets fixed, a primary

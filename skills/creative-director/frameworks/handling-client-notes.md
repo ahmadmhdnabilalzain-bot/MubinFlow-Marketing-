@@ -50,6 +50,25 @@ each note on the list has a criterion beside it or is dropped.
 
 (One line per type is enough in the reply; do not write essays.)
 
+## Notes that contradict each other across stakeholders
+
+When the head office wants a gold crescent and a free gift, the Gulf
+head wants a famous face, and counsel wants no words, treat each as a
+separate ask with its own type:
+
+1. Write the asks in one table: who, what, type (fact, strategy,
+   craft, taste, risk), the criterion.
+2. **Risk and rights first:** an unlicensed likeness, a religious
+   symbol, a discount line in a luxury brief, a legal gag. These go to
+   the managing director, with the deadline and the replacement
+   offered (an invitation for a gift; local cast or a licensed face
+   later; a short factual line for silence).
+3. **Strategy conflicts** return to the brief owner.
+4. **Taste splits** go back to the client to consolidate.
+5. Reply to each person in their own terms, the same facts to all.
+Never settle a conflict between two senior stakeholders by guessing
+who is more senior.
+
 ## Weak notes and what to do
 
 - **The committee note:** several people, contradictions. Ask the

@@ -70,6 +70,88 @@ under the 3:1 non-text rule [S2].
   needs a cultural and legal review
   ([cultural sensitivity](cultural-sensitivity.md)).
 
+## An identity built on a rule of the script
+
+A costume borrows how calligraphy looks; an identity borrows how it is
+built. Find one construction rule of the script and make the whole
+mark obey it. Two rules to work from, each confirmed with the
+calligrapher you commission, because the numbers differ by style and
+by hand [judgment]:
+
+- **The dot unit.** In proportioned script the rhombic dot, made by
+  pressing the pen flat, is the unit of measure: letters are sized in
+  dots, and the alif is the module for the circle the other letters
+  sit in. The calligrapher states the count for the chosen style; you
+  write it in the guidelines. An idea in one sentence: "every stroke
+  of the mark is measured in the same dot, so the mark is built, not
+  drawn".
+- **The nib angle.** The pen's cut fixes where strokes are thick and
+  thin. Hold one angle across the Arabic and the Latin, so the
+  stroke contrast of both comes from the same rule.
+
+The idea is not a master's hand and not a verse. Say "drawn
+letterforms in the manner of the proportioned tradition", never a
+named master's style.
+
+## Commissioning the calligrapher
+
+1. Brief in both languages; name the rule you want built on.
+2. Shortlist three by published work; pay for a first exploration of
+   the same word from each, so the choice is made on drawings.
+3. Name one maker. The Arabic is drawn first by a person; the Latin
+   is then drawn to match its stroke contrast and x-height, by the
+   same hand or a type designer working with it.
+4. No letter-spacing and no tatweel stretch to fit a lock-up: redraw
+   the join or change the lock-up.
+5. Rights: a written assignment, signed by the people concerned,
+   stating the right, purpose, duration and place, covering the
+   drawings, the vector files and any font made from them; moral
+   rights recorded; the agency signs nothing. See
+   [rights](../playbooks/rights-clearance.md).
+6. Files: master drawings, vector marks, the construction sheet (the
+   dot grid and angle) so a successor can extend the mark.
+
+## The size ladder, from 16 px to 6 m
+
+Build one mark and test it at every rung; each rung gets its own
+version where the full one fails.
+
+- **16 px favicon.** A simplified mark: strokes at least 2 px (one
+  eighth of the width), counters open, no hairlines. Supply 16, 32
+  and 48 px; Google asks for a square favicon, 8 px at least and
+  larger than 48 px recommended (read 2026-12-11) [S95].
+- **Thermal receipt, 203 dpi.** 203 dpi is 8 dots per mm (203 / 25.4).
+  Black only, no grey, no halftone. Strokes at least 3 dots (0.375
+  mm); counters at least 3 dots. A 58 mm roll typically prints 48 mm,
+  which is 384 dots (48 x 8), so a mark 40 mm wide is 320 dots; take
+  the printable dots from the printer's own spec sheet, never from
+  memory, and check the width fits.
+- **Print and screen.** The full version from 120 px wide; the compact
+  mark below 120 px.
+- **6 m stone façade.** A mock-up at 1:10 (a 600 mm mark) is judged at
+  one tenth of the viewing distance: a 30 m view becomes 3 m. A
+  stonemason's trial on a real sample slab comes before approval.
+  The relief version widens strokes and opens counters to the
+  mason's minimum, set from the trial, not from the screen
+  [judgment]; hairlines are removed because stone and shadow close
+  them.
+
+Test with at least five automated readers (one briefed as a
+practising calligrapher) at 16 px and at 3 m, with OCR read-back,
+glyph shaping and a small-size render. The mark passes when the name
+is read and the sector placed; say "checked by automated readers".
+
+## Motion in stroke order
+
+A mark that animates writes itself in the order the calligrapher
+writes it, not as a wipe or a fade. Total 600 to 900 ms; split the
+time by stroke length. Five strokes of 1, 2, 1, 3 and 1 units in
+750 ms: 750 / 8 = 93.75 ms a unit, so about 94, 188, 94, 281 and 94
+ms. Give a still end state and a reduced-motion version: a static
+final frame, shown when the viewer's setting asks for reduced motion
+(CSS `prefers-reduced-motion: reduce` [S96]; WCAG 2.2 success
+criterion 2.3.3 on non-essential motion [S97]).
+
 ## System beyond the logo
 
 Define: colour, type, pattern or graphic device, photography,
