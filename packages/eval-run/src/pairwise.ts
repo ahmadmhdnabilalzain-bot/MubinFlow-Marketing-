@@ -11,6 +11,7 @@ import { bareAnswer } from "./bare";
 import { judgePair, pairPrompt, settlePair, type Judged,
   type Settled } from "./pairwise-judge";
 import { bandOf, type Band } from "./style";
+import { shapeOf, type Shape } from "./length-control";
 
 export type PairOptions = {
   root: string; pack: string; packSession: ModelSession;
@@ -21,7 +22,10 @@ export type PairOptions = {
 };
 
 export type PairRun = { scenario: number; run: number; band: Band;
-  failed?: string; judged: Judged[]; settled: Settled };
+  failed?: string; judged: Judged[]; settled: Settled;
+  /** Words and markdown marks of each answer as given, before the
+   * judge saw them in one format. Absent in older files. */
+  packShape?: Shape; bareShape?: Shape };
 
 export type PairFile = { format: "marketing-pairwise-result/1";
   pack: string; at: string; n: number; agentModel: string;
@@ -69,6 +73,7 @@ async function one(o: PairOptions, s: Scenario, run: number,
     bareAnswer(o.bareSession, model, o.limits ?? LIM, s)]);
   const band = bandOf(p, b, ratio);
   const none: PairRun = { scenario: s.number, run, band, judged: [],
+    packShape: shapeOf(p), bareShape: shapeOf(b),
     settled: { winner: "tie", weight: 0, reasons: [], agreed: false } };
   if (!p || !b) {
     return { ...none, failed: !p ? "the pack run gave no output"
@@ -80,5 +85,6 @@ async function one(o: PairOptions, s: Scenario, run: number,
   const one1 = await ask(band.a, band.b);
   const two = await ask(band.b, band.a);
   return { scenario: s.number, run, band, judged: [one1, two],
+    packShape: shapeOf(p), bareShape: shapeOf(b),
     settled: settlePair(one1, two) };
 }
