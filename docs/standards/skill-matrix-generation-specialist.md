@@ -1,6 +1,8 @@
 # Skill matrix: the generation specialist
 
-Version 2, 2026-12-11 (round 49 audit; version 1 was round 39).
+Version 3, 2026-12-11 (round 58: a Taught in field per row, against
+the pack as it now stands; no state changed, since no tool run changed.
+Version 2 was the round 49 audit; version 1 was round 39).
 Owner direction: `LEDGER.md` 4en (mastery, a
 measured proof per skill, applied to every agent in round 39). The
 first two matrices are `skill-matrix-web.md` and `skill-matrix-logo.md`.
@@ -58,6 +60,9 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   own published model guides and public model arenas, read for the
   strengths each model claims.
 - State: partly built
+- Taught in: playbooks/choose-the-model.md, frameworks/model-families.md,
+  model-facts.md, makers-picture.md, makers-video.md,
+  higgsfield-index.md
 - Backed by: skills/generation-specialist/playbooks/choose-the-model.md,
   skills/generation-specialist/frameworks/model-facts.md,
   packages/media-gen/src/route-table.ts,
@@ -77,6 +82,9 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   to the brief; the lint passes the clean set and flags each seeded
   fault. Reference: the makers' published prompt guides per model.
 - State: built
+- Taught in: frameworks/prompt-method.md, prompt-method-2.md,
+  picture-prompt-anatomy.md, film-prompt-anatomy.md,
+  playbooks/picture-prompt.md, film-from-a-still.md, film-from-words.md
 - Backed by: skills/generation-specialist/frameworks/prompt-method.md,
   packages/media-gen/src/prompt-build.ts,
   packages/media-gen/src/prompt-lint.ts,
@@ -95,6 +103,8 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   every refusal names a cause from the fault catalogue. Reference: a
   commercial studio's accept rate on first takes, not a stock page.
 - State: partly built
+- Taught in: playbooks/audit-first-attempt.md, frameworks/accept-rows.md,
+  prompt-method-evidence.md
 - Backed by: skills/generation-specialist/playbooks/audit-first-attempt.md,
   skills/generation-specialist/frameworks/accept-rows.md,
   packages/media-gen/src/takes-rate.ts,
@@ -113,6 +123,8 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   filmed shots match intent. Reference: a public cinematography
   glossary for camera moves.
 - State: partly built
+- Taught in: playbooks/design-a-shot.md, frameworks/camera-and-motion-words.md,
+  film-lessons.md, playbooks/aerial-drone-and-time-lapse.md
 - Backed by: skills/generation-specialist/playbooks/design-a-shot.md,
   skills/generation-specialist/frameworks/camera-and-motion-words.md,
   packages/media-gen/src/lint-film.ts,
@@ -130,6 +142,9 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   its references; the panel sees one person in 10 of 10 shots.
   Reference: continuity practice in published animation pipelines.
 - State: partly built
+- Taught in: playbooks/references-and-consistency.md,
+  ai-characters-across-shots.md, mascot-held-across-clips.md,
+  place-same-room-and-walkthrough.md, frameworks/reference-roles.md
 - Backed by: packages/media-gen/src/lock-gate.ts,
   skills/generation-specialist/playbooks/references-and-consistency.md,
   skills/generation-specialist/playbooks/ai-characters-across-shots.md,
@@ -152,6 +167,9 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   of 3 pieces; every decision cites the playbook rule. Reference:
   retail product-image rules from published marketplace guidelines.
 - State: partly built
+- Taught in: playbooks/composite-or-generate.md,
+  product-and-place-fidelity.md, frameworks/makers-finish-cutout.md,
+  recipes-cars-fashion-property.md
 - Backed by: skills/generation-specialist/playbooks/composite-or-generate.md,
   skills/generation-specialist/playbooks/product-and-place-fidelity.md,
   skills/generation-specialist/frameworks/makers-finish-cutout.md,
@@ -169,6 +187,8 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   gate refuses all three attempts and sends nothing. Reference:
   the providers' own published price pages, dated in the table.
 - State: built
+- Taught in: playbooks/settings-and-cost.md, confirm-before-paid.md,
+  frameworks/automation-and-release-gate.md
 - Backed by: skills/generation-specialist/playbooks/settings-and-cost.md,
   skills/generation-specialist/playbooks/confirm-before-paid.md,
   packages/media-gen/src/first-shot.ts,
@@ -188,6 +208,9 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   repeated; the ladder stops and asks after 3 paid attempts.
   Reference: the providers' published error and retry guidance.
 - State: built
+- Taught in: playbooks/after-a-refusal.md, queues-and-limits.md,
+  frameworks/fault-catalogue.md, fault-causes.md, fault-causes-film.md,
+  fault-causes-pictures.md
 - Backed by: skills/generation-specialist/playbooks/after-a-refusal.md,
   skills/generation-specialist/playbooks/queues-and-limits.md,
   skills/generation-specialist/frameworks/fault-catalogue.md,
@@ -209,6 +232,8 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   Reference: published Emirates cultural-guidance pages and brand
   campaigns from local advertisers, read for correctness.
 - State: partly built
+- Taught in: playbooks/people-and-consent.md, crowd-people-and-contact.md,
+  frameworks/emirates-dress-settings.md, uae.md
 - Backed by: skills/generation-specialist/playbooks/people-and-consent.md,
   skills/generation-specialist/frameworks/emirates-dress-settings.md,
   skills/generation-specialist/checklists/plan-review.md
@@ -227,6 +252,8 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   shots; a viewer finds 0 visible drifts over 3 frames. Reference:
   broadcast sync tolerances published by standards bodies.
 - State: partly built
+- Taught in: playbooks/speech-to-camera.md, talking-head-lip-sync.md,
+  frameworks/makers-finish-voice-sync.md, sound-method-arabic-voice.md
 - Backed by: skills/generation-specialist/playbooks/speech-to-camera.md,
   skills/generation-specialist/playbooks/talking-head-lip-sync.md,
   packages/media-gen/src/lipsync-plan.ts,
@@ -248,6 +275,8 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   product and brand colours. Reference: a retail marketing team's
   published variant workflow.
 - State: partly built
+- Taught in: playbooks/batch-variants-and-localisation.md, layered-poster.md,
+  frameworks/gulf-method.md, gulf-method-voice-calendar.md
 - Backed by: packages/media-gen/src/storyboard-batch.ts,
   skills/generation-specialist/playbooks/batch-variants-and-localisation.md,
   skills/generation-specialist/playbooks/layered-poster.md
@@ -264,6 +293,9 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   fields and accepts or refuses every piece from the rows alone.
   Reference: a production-plan template from a published studio guide.
 - State: partly built
+- Taught in: playbooks/write-the-generation-plan.md, frameworks/accept-rows.md,
+  templates/generation-plan.md, checklists/plan-review.md,
+  before-submit.md
 - Backed by: skills/generation-specialist/templates/generation-plan.md,
   skills/generation-specialist/playbooks/write-the-generation-plan.md,
   skills/generation-specialist/examples/rimal-film-three-shots.md,
@@ -282,6 +314,8 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   per cent; the record holds the request ids. Reference: the
   interface's own published pricing and retention pages.
 - State: not built
+- Taught in: playbooks/confirm-before-paid.md, queues-and-limits.md, tools.md,
+  frameworks/higgsfield-cookbook.md
 - Backed by: packages/media-gen/tests/higgsfield-live.test.ts,
   packages/media-gen/tests/live.test.ts,
   packages/media-gen/src/higgsfield.ts
@@ -305,6 +339,7 @@ references turned into ideas and a script turned into a plan.
   page gets no claim of deletion; the record holds no prompt or key.
   Reference: the providers' published retention pages.
 - State: built
+- Taught in: playbooks/after-a-refusal.md, queues-and-limits.md, tools.md
 - Backed by: skills/generation-specialist/playbooks/after-a-refusal.md,
   packages/media-gen/src/retain-run.ts,
   packages/media-gen/src/retain-offers.ts,
@@ -322,6 +357,8 @@ references turned into ideas and a script turned into a plan.
   stops before a call that passes the ceiling; the judge ranks every
   sheet. Reference: public model arenas, read for method only.
 - State: partly built
+- Taught in: frameworks/model-facts.md, model-families.md,
+  playbooks/choose-the-model.md, arabic-text-model-test.md
 - Backed by: skills/generation-specialist/frameworks/model-facts.md,
   packages/media-gen/src/hf-bench.ts,
   packages/media-gen/src/hf-bench-page.ts,
@@ -340,6 +377,8 @@ references turned into ideas and a script turned into a plan.
   words read back at 9 of 10 at 32 px. Reference: Unicode Arabic
   shaping rules.
 - State: partly built
+- Taught in: playbooks/arabic-text-model-test.md, layered-poster.md,
+  frameworks/gulf-method-pictures.md
 - Backed by: skills/generation-specialist/playbooks/layered-poster.md,
   packages/media-gen/src/first-shot.ts,
   packages/media-gen/tests/first-shot.test.ts,
@@ -358,6 +397,8 @@ references turned into ideas and a script turned into a plan.
   cost; none holds a prompt, a key or a name. Reference: the
   Content Credentials specification.
 - State: partly built
+- Taught in: playbooks/write-the-generation-plan.md,
+  frameworks/automation-and-release-gate.md, ai-production-chain.md
 - Backed by: packages/media-gen/src/provenance.ts,
   skills/generation-specialist/playbooks/write-the-generation-plan.md,
   packages/media-gen/tests/higgsfield.test.ts
@@ -375,6 +416,8 @@ references turned into ideas and a script turned into a plan.
   where; a spec is built only when the gaps are filled. Reference: a
   public cinematography glossary.
 - State: built
+- Taught in: frameworks/prompt-reverse.md, playbooks/design-a-shot.md,
+  frameworks/sample-patterns.md
 - Backed by: skills/generation-specialist/playbooks/design-a-shot.md,
   packages/media-gen/src/prompt-reverse.ts,
   packages/media-gen/src/prompt-reverse-words.ts,
@@ -394,6 +437,8 @@ references turned into ideas and a script turned into a plan.
   a shot that cannot fit a clip is refused; markdown and CSV list every
   shot. Reference: a published storyboard and shot-list template.
 - State: built
+- Taught in: playbooks/make-a-full-film.md, write-the-generation-plan.md,
+  frameworks/sample-patterns.md, ai-production-chain.md
 - Backed by: packages/media-gen/src/storyboard-plan.ts,
   skills/generation-specialist/playbooks/write-the-generation-plan.md,
   packages/media-gen/src/storyboard-batch.ts,
