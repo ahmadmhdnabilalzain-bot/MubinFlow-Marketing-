@@ -1806,3 +1806,39 @@
 - retrieved: 2026-12-11
 - tier: P
 - supports: published effectiveness cases, read for technique only
+
+## S832
+- title: Use data exclusions for conversion data outages
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10276486
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: outage exclusions; apply fast; exclude clicks
+
+## S833
+- title: About data exclusions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10370710
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: 90% of clicks; backfill after 5 days; keep the exclusion
+
+## S834
+- title: KHDA Handbook for Training Institutes
+- publisher: KHDA
+- url: https://web.khda.gov.ae/getattachment/Guides/Education-Providers/KHDA_Handbook_TI_En.pdf.aspx?lang=en-GB
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: prior KHDA approval for promotional advertisements
+
+## S835
+- title: Approve Advertising for a Training Institute
+- publisher: KHDA
+- url: https://web.khda.gov.ae/en/Services/Training-Institute-Permit-Services/Approving-Training-Institutes-Advertisement
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: advert approval service for training institutes

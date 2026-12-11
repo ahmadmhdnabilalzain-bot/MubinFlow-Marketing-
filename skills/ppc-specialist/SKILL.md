@@ -135,6 +135,10 @@ Playbooks:
   to load creative, test tags and go live with a publisher
 - [Post-campaign review](playbooks/post-campaign-review.md): read to
   close a flight and write the final pack
+- [Tracking incident](playbooks/tracking-incident-and-overspend.md): read
+  when tracking breaks or spend runs past a cap
+- [High-ticket launch](playbooks/high-ticket-launch.md): read for long lags
+- [Small budget](playbooks/small-budget.md): read for a tiny budget
 - [Google policy, UAE](playbooks/google-policy-and-verification-uae.md):
   read when a Google account needs verifying, a client is in crypto,
   finance or another restricted sector, or a disapproval names a sector
@@ -196,6 +200,13 @@ Frameworks:
 - [Google scaling rules](frameworks/google-scaling-rules.md): read when
   judging, scaling or testing a Smart Bidding, Performance Max or Demand
   Gen campaign.
+- [Geo test design](frameworks/geo-test-design.md): read to size and date a
+  geography test
+- [Break-even share](frameworks/break-even-incremental-share.md): read
+  before a test or a move of money, for the share and saturation
+- [Bilingual tests, KHDA](frameworks/bilingual-tests-and-khda.md): read for
+  Arabic and English tests and education approvals
+- [Claim words](frameworks/claim-words.md): read before any claim line
 - [Channel rejections](frameworks/channel-rejections.md): read when a
   client or colleague asks for scraped numbers, fake proof, a second
   account, bought leads or an unpermitted creator post.
@@ -215,6 +226,11 @@ Templates, examples, checklists, context:
 - [Daleel assessment](examples/daleel-assessment-paid.md): a look from outside
 - [Daleel AI Max test](examples/daleel-ai-max-test.md): read for AI Max
 - [Rimal Meta concepts](examples/rimal-meta-concepts.md): read for Meta
+- Examples: [Najma incident](examples/najma-tracking-incident.md),
+  [Badr geo test](examples/badr-geo-test.md),
+  [Lagoon Court](examples/hadiqa-lagoon-court.md),
+  [Noor](examples/noor-small-budget.md),
+  [Majlis](examples/majlis-bilingual-academy.md)
 - [Pre-launch checklist](checklists/pre-launch.md): read before go-live
 - [Sign-off checklist](checklists/sign-off.md): read before hand-off
 - [UAE angle](uae.md): read for language, Ramadan, sector, billing
