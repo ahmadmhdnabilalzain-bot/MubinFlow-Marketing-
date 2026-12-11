@@ -6,8 +6,12 @@ let site: Site, browser: Browser;
 beforeAll(async () => { site = await serve(); browser = await launch(); });
 afterAll(async () => { await browser.close(); site.close(); });
 
-const tier = (p: import("playwright-core").Page) =>
-  p.locator("#h3d").getAttribute("data-tier");
+// The page script mounts after load, so under load the attribute can
+// be missing for a while: wait for it rather than read null.
+const tier = async (p: import("playwright-core").Page) => {
+  await p.waitForSelector("#h3d[data-tier]", { state: "attached" });
+  return p.locator("#h3d").getAttribute("data-tier");
+};
 
 async function open(path: string, ctx: Parameters<Browser["newContext"]>[0]
   = {}, init?: string) {
@@ -96,9 +100,10 @@ describe("no WebGL", () => {
     await c.route("**/hero.glb", (r) => r.abort());
     const p = await c.newPage();
     await p.goto(site.url + "/index.en.html");
-    await p.waitForFunction(() =>
-      document.getElementById("h3d")?.dataset.tier !== "scene",
-    undefined, { timeout: 15000 });
+    await p.waitForFunction(() => {
+      const t = document.getElementById("h3d")?.dataset.tier;
+      return t !== undefined && t !== "scene";
+    }, undefined, { timeout: 15000 });
     expect(await p.locator("#h3d img").isVisible()).toBe(true);
     expect(await p.locator("#h3d").getAttribute("data-why"))
       .toContain("scene failed");

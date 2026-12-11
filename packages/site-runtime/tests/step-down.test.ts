@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FrameMeter, nextStep } from "../src/scenes/form";
+import { EARLY, FrameMeter, nextStep } from "../src/scenes/form";
 
 const full = (budget: number, ms: number, window = 5): FrameMeter => {
   const m = new FrameMeter(budget, window);
@@ -30,5 +30,21 @@ describe("step-down rule", () => {
     const m = full(6, 12);
     m.reset();
     expect(nextStep(1, m.over())).toBeNull();
+  });
+  it("steps down within EARLY frames on a gross overrun", () => {
+    const m = new FrameMeter(6, 30);
+    for (let i = 1; i < EARLY; i++) {
+      m.record(40);
+      expect(m.over()).toBe(false);
+    }
+    m.record(40);
+    expect(nextStep(2, m.over())).toEqual({ dpr: 1 });
+  });
+  it("leaves a mild overrun to the full window", () => {
+    const m = new FrameMeter(6, 30);
+    for (let i = 0; i < 29; i++) m.record(12);
+    expect(m.over()).toBe(false);
+    m.record(12);
+    expect(m.over()).toBe(true);
   });
 });

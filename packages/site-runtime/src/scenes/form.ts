@@ -35,7 +35,11 @@ export function qualityFor(form: Form, env: Env): Quality {
 }
 
 // Rolling average of frame work. Over budget for a full window means
-// the block should step its quality down.
+// the block should step its quality down. A gross overrun (average
+// over three times the budget) does not wait for the window: after
+// EARLY frames it steps down, so a loaded machine is answered within
+// a bounded number of frames, not thirty.
+export const EARLY = 3;
 export class FrameMeter {
   private ms: number[] = [];
   constructor(readonly budgetMs: number, private window = 30) {}
@@ -48,7 +52,9 @@ export class FrameMeter {
       this.ms.reduce((a, b) => a + b, 0) / this.ms.length : 0;
   }
   over(): boolean {
-    return this.ms.length >= this.window && this.average() > this.budgetMs;
+    const n = this.ms.length, avg = this.average();
+    if (n >= EARLY && avg > this.budgetMs * 3) return true;
+    return n >= this.window && avg > this.budgetMs;
   }
   reset(): void { this.ms = []; }
 }
