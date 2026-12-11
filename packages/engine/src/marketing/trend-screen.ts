@@ -1,7 +1,8 @@
 // The sensitivity screen with red gates: religion, royals, politics,
 // tragedy and other brands' crises, in English and Arabic, over the
 // words of a tag, a sound's title and lyrics, captions and news
-// headlines. Any hit is a stop until a named person clears it; text
+// headlines. Any hit is a stop until the blind reader clears it
+// (trend-read.ts; no person is asked); text
 // in a language not screened here is "not known", which is a stop,
 // never a "no". Within the rules we hold: this is not a clearance.
 import { marketingArabicNormalise } from "./arabic-normalise";
@@ -44,7 +45,7 @@ function unknown(t: TrendText): string | undefined {
   if (OTHER_SCRIPT.test(t.text)) return "the text holds a script this "
     + "screen does not read";
   if (ARABIZI.test(t.text)) return "Arabic in Latin letters may be "
-    + "present; an Arabic reader must read it";
+    + "present; the blind reader must read it";
   return undefined;
 }
 
@@ -71,8 +72,8 @@ export function trendScreen(texts: TrendText[]): TrendScreenResult {
 
 function say(gates: TrendGate[], n: number, stop: boolean): string {
   if (!stop) return "no red gate hit within the word lists we hold; "
-    + "the seven questions still go to a person";
-  return `stop until a named person clears it: ${gates.length
+    + "the blind reader still answers the seven questions";
+  return `stop until the blind reader clears it: ${gates.length
     ? `red gates ${gates.join(", ")}` : "no gate hit"}${n
     ? `; ${n} text(s) not known (a stop, never a no)` : ""}`;
 }

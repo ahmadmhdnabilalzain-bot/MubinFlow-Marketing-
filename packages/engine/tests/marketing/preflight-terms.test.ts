@@ -91,7 +91,7 @@ describe("promises against the client's own terms", () => {
     expect(rules(bad)).toContain("terms-record-invalid");
     const old = marketingPreflightOffers({ text: "Refund if faulty",
       today, terms: [{ ...refund, recordedOn: "2025-01-01" }] });
-    expect(outcome(old)).toBe("person");
+    expect(outcome(old)).toBe("read");
     expect(rules(old)).toContain("terms-out-of-date");
     expect(outcome(marketingPreflightOffers({ text: "Full refund",
       today, terms: [{ kind: "refund" }] }))).toBe("hold");

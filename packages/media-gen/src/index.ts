@@ -234,6 +234,8 @@ export {
 export type { Registry } from "./lock-registry";
 export { judgeStress, stressPlan } from "./lock-stress";
 export { lockGate } from "./lock-gate";
+export { readLock } from "./lock-read";
+export type { LockLook } from "./lock-read";
 export type { GateOut } from "./lock-gate";
 export { checkRules } from "./rules-check";
 export { RULES_TABLE } from "./rules-data";

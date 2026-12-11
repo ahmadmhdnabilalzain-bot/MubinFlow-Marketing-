@@ -11,7 +11,22 @@ export type Asked<T> = {
 
 export type Ask = {
   session: ModelSession; model: string; limits: RunLimits;
+  /** Pictures the reader may open with `view_picture` (by number). */
+  pictures?: string[];
 };
+
+const VIEW_TOOL = { name: "view_picture",
+  description: "Opens one picture, by its number from 1.",
+  inputSchema: { type: "object", properties: { n: { type: "integer",
+    minimum: 1 } }, required: ["n"] } };
+
+function view(pics: string[] | undefined, input: unknown) {
+  const n = (input as { n?: unknown } | null)?.n;
+  const path = typeof n === "number" ? pics?.[n - 1] : undefined;
+  if (!path) return { text: "No such picture.", images: [] };
+  const type = /\.jpe?g$/i.test(path) ? "image/jpeg" : "image/png";
+  return { text: `Picture ${n}.`, images: [{ path, mediaType: type }] };
+}
 
 export async function ask<S extends z.ZodType>(a: Ask, system: string,
   first: string, tool: string, shape: S): Promise<Asked<z.infer<S>>> {
@@ -25,8 +40,10 @@ export async function ask<S extends z.ZodType>(a: Ask, system: string,
     const end = await a.session.run({ system, first, model: a.model,
       limits: a.limits, native: [], signal: ctl.signal, emit: () => {},
       tools: [{ name: tool, description: "Submits the answer, once.",
-        inputSchema: z.toJSONSchema(shape) as Record<string, unknown> }],
+        inputSchema: z.toJSONSchema(shape) as Record<string, unknown> },
+      ...(a.pictures?.length ? [VIEW_TOOL] : [])],
       dispatch: async (name, input) => {
+        if (name === "view_picture") return view(a.pictures, input);
         if (name !== tool || submitted !== undefined) {
           return { text: "Refused.", images: [] };
         }

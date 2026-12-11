@@ -46,18 +46,16 @@ export function marketingPreflightConsent(input: unknown):
   if (!p.success) return marketingPreflightBad();
   const f = p.data;
   const holds: MarketingPreflightFinding[] = [];
-  const people: MarketingPreflightFinding[] = [];
   const hold = (rule: string, reason: string, source = EM) =>
     holds.push({ rule, reason, source });
   if (["purchased", "scraped", "unknown"].includes(f.basis)) hold(
     "no-usable-basis", `A list with the basis "${f.basis}" cannot be `
     + "used for marketing.");
-  if (f.basis === "event-scan") people.push({ rule: "basis-for-a-person",
-    reason: "Contacts taken at an event need a person to confirm what "
-    + "they agreed to.", source: EM });
-  if (f.basis === "existing-customer") people.push({
-    rule: "basis-for-a-person", reason: "Existing customers: a person "
-    + "confirms the message is within what they bought.", source: EM });
+  if (f.basis === "event-scan") hold("basis-needs-record",
+    "Contacts taken at an event need a record of what they agreed to.");
+  if (f.basis === "existing-customer") hold("basis-needs-record",
+    "Existing customers need a record that the message is within what "
+    + "they bought.");
   if (f.basis === "opt-in") {
     const gaps = f.record === undefined ? ["the whole record"]
       : recordGaps(f.record);
@@ -76,5 +74,5 @@ export function marketingPreflightConsent(input: unknown):
       "outside-sms-window", `${f.sendTime} is outside 07:00 to 21:00.`,
       TDRA);
   }
-  return marketingPreflightResult("consent", holds, people);
+  return marketingPreflightResult("consent", holds);
 }
