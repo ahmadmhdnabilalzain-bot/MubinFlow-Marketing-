@@ -62,3 +62,17 @@ export const GROUP = new RegExp("\\b(group|crowd|friends|family|team"
   + "|guests|people|customers|staff|children)\\b", "i");
 export const HEADCOUNT = new RegExp("\\b(\\d+|two|three|four|five|six"
   + "|seven|eight|nine|ten)\\b|left to right|left-to-right", "i");
+
+/** Filler the pack marks "never write" (prompt-method-2.md, "What never
+ * to write"), each with the fault it brings. Words only in film-lessons
+ * section 3 are "to test" and stay out. "natural" is left out: it also
+ * means a real light source. Boosters in prompt-vocab are not repeated. */
+export const FILLER: Record<string, string> = {
+  cinematic: "a genre word standing in for a field: name lens, light, move",
+  epic: "a camera nobody asked for: name the one move",
+  dynamic: "a camera nobody asked for: name the one move",
+  beautiful: "no part to draw: name a part, a measure or a cause",
+  perfect: "no test: say what is checked",
+  realistic: "the model's default, so no change: name a surface or a light",
+  "high quality": "a setting, not a word: set the tier in the plan block",
+};

@@ -77,4 +77,15 @@ describe("fault rules", () => {
     expect(codes("Four friends laugh, ends on the cake."))
       .not.toContain("film-no-headcount");
   });
+  it("warns on pack filler words, once, listing each", () => {
+    const r = filmFaults("A cinematic, epic shot; the tin ends on the "
+      + "bench.");
+    const f = r.filter((x) => x.code === "film-filler");
+    expect(f).toHaveLength(1);
+    expect(f[0]!.message).toContain("cinematic");
+    expect(f[0]!.message).toContain("epic");
+    expect(codes("Natural light; the tin ends on the bench."))
+      .not.toContain("film-filler");
+    expect(codes(GOOD)).not.toContain("film-filler");
+  });
 });

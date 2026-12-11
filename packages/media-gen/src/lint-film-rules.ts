@@ -6,7 +6,7 @@ import { issue, type Issue } from "./prompt-types";
 import {
   CHAIN, DISTANCE, DURATION, ENDPOINT, END_STATE, GROUP, HEADCOUNT,
   MANIPULATE, MOUTH, MOVE_WORDS, NEGATIVE, PLURAL_WALKERS, WALK, WALK_LOCK,
-  CYCLE, ZOOM,
+  CYCLE, FILLER, ZOOM,
 } from "./lint-film-vocab";
 
 export type FilmLintOptions = {
@@ -89,7 +89,16 @@ export const groupNoCount: Rule = (t) =>
     "a group with no headcount: lock the number and left-to-right "
     + "order") : undefined;
 
+export const fillerWords: Rule = (t) => {
+  const hit = Object.keys(FILLER)
+    .filter((w) => new RegExp(`\\b${w}\\b`, "i").test(t));
+  if (hit.length === 0) return undefined;
+  return issue("film-filler", hit.map((w) => `"${w}": ${FILLER[w]}`)
+    .join("; "));
+};
+
 export const RULES: Rule[] = [
   stackedMoves, bareZoom, negativePhrase, shortLine, noEndState,
   walkNoCycle, walkersNoLock, moveNoEndpoint, noCauseChain, groupNoCount,
+  fillerWords,
 ];
