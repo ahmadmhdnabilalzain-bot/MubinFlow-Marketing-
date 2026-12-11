@@ -191,8 +191,9 @@ evals/copywriter/scenarios-assessment.md:29.
 ### cro-specialist
 
 "A person may release a test programme" (SKILL.md,
-templates/landing-page-spec.md, 
-`playbooks/usability-tests-and-interviews.md`, evals rubric): release follows the automated gates;
+templates/landing-page-spec.md,
+`playbooks/usability-tests-and-interviews.md`, evals rubric):
+release follows the automated gates;
 a test that spends the client's money or changes their live site
 waits for the client's yes, worded as the client's.
 
