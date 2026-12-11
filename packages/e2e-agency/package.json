@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@payroll/contract": "workspace:*",
+    "@payroll/engine": "workspace:*",
     "@payroll/marketing": "workspace:*",
     "@payroll/marketing-pilot": "workspace:*",
     "@payroll/marketing-reader-panel": "workspace:*",
