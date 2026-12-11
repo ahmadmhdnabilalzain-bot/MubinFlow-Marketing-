@@ -1,0 +1,150 @@
+# Framework: marks for foil, emboss, weave, metal and thermal
+
+Verified: 2026-12-11
+
+## When to use
+
+Use it when a mark is made by a process with a physical floor: hot
+foil, blind emboss, woven label, embroidery, stamped or cut metal,
+a thermal print head. The test sheet shows the screen; this shows the
+maker. Every number below is a starting value, written to be asked
+and proved, never quoted to a client as a fact.
+
+## Ask, then prove
+
+1. Ask each maker, in writing, for: the finest positive line, the
+   finest gap, the smallest isolated dot, the smallest closed
+   counter, the material and its thickness. Record the answer, the
+   maker and the date.
+2. Convert each number to master units (below) and mark every figure
+   in the spec "to confirm with the maker's proof".
+3. Ask for a proof on the real material: a foil strike-out on the
+   box board, an emboss die test, a woven strike-off, a stitch-out,
+   a cut sample. Photograph it beside a ruler at true size.
+4. Keep the proof beside the route. A number that has not been
+   proved is stated as a norm and says so.
+
+Source of the physics: foil is transferred by a heated die through a
+carrier film, so fine gaps close and fine lines break [S34]; a thermal
+head prints a grid of dots at a fixed pitch [S36].
+
+## Master units
+
+Draw the master on a 100-unit-wide module. For a use at W mm wide,
+1 unit is W / 100 mm, and a maker's minimum m mm is m / (W / 100)
+units. Every spec below is that arithmetic.
+
+| Use | Width | 1 unit | Maker's line | In units |
+|---|---|---|---|---|
+| Foil | 28 mm | 0.28 mm | 0.3 mm line, 0.4 mm gap | 1.07; 1.43 |
+| Emboss | 18 mm | 0.18 mm | 0.5 mm raised line | 2.78 |
+| Weave | 22 mm | 0.22 mm | 0.35 mm yarn | 1.59 |
+| Thermal | 9 mm | 0.09 mm | 0.125 mm dot at 203 dpi | 1.39 |
+
+Margin first: draw the finest stroke at least 1.15 times the maker's
+line and the finest gap at least 1.15 times the maker's gap, for
+spread and registration. Foil: line at least 1.2 units (0.34 mm),
+gap at least 1.6 units (0.45 mm) [norm, confirm].
+
+## Hot foil (28 mm)
+
+- The finest stroke at 28 mm is a number in the spec: 1.2 units =
+  0.34 mm. A hairline drawn at 1.0 unit (0.28 mm) is below the
+  maker's 0.3 mm and breaks.
+- Foil spreads into gaps; ask the maker for the spread in the proof.
+  A starting value is 0.05 mm each side [norm, confirm], so a 0.4 mm
+  gap can close to 0.3 mm.
+- Black stock takes foil well and shows every closed counter.
+
+## Blind emboss (18 mm)
+
+- A raised line of 0.5 mm is 2.78 units. The thin parts of the master
+  (the Arabic joins, the serif hairlines) are thickened in a second
+  optical size to at least 3 units (0.54 mm). Stems stay at their
+  ratio; only the thins move.
+- Gaps between raised lines at least equal to the line, 3 units
+  [norm, confirm]. Round the corners: a sharp inside corner fills.
+- Deboss and emboss use different dies; state which.
+
+## Woven label (22 mm)
+
+- A yarn of 0.35 mm is 1.59 units; a legible stroke is two yarns
+  wide, 0.7 mm, 3.2 units [norm, confirm].
+- Curves step with the weave. Circles become polygons; the dots of an
+  Arabic pair are drawn as squares turned to diamonds so they weave
+  as two equal clean shapes (see dots, below).
+- Use the heavier optical size, with open counters and wider spaces.
+
+## Embroidery (38 mm badge)
+
+- A satin stitch needs about 1 mm width [norm, confirm]. At 38 mm,
+  1 unit is 0.38 mm, so the finest stroke is 2.6 units, and any
+  stroke under that is thickened or dropped.
+- Use the heavier optical size, not an ink trap: thread has no
+  trapping, and a heavier form with open counters beats a scaled
+  copy. Ask for a stitch-out before the order.
+
+## Metal: steel punch 60 mm, brass 1.4 m
+
+- Steel punch: the master is used. The die maker's minimum line
+  governs; at 60 mm, 1 unit is 0.6 mm, so a 1.2-unit line is 0.72 mm.
+- Brass wall at 1.4 m: the master, cut as one colour. A cut line is
+  at least the thickness of the sheet [norm, confirm], so a 3 mm sheet
+  needs a line of 3 mm, or 0.21 units at 1.4 m (1 unit is 14 mm). The
+  limit is the reading, not the cut: see [scale](marks-that-scale.md).
+
+## Arabic dots
+
+Dots carry words. Without them خيط reads as حيط, so the pair must
+survive every maker [S35].
+
+- Size: 1.1 to 1.3 of the stem width. With a stem of 5 units, a dot
+  is 5.5 to 6.5 units. On the foil master, 6 units is 1.68 mm. A
+  "very fine" circle of 1 unit is 0.28 mm: below the foil minimum.
+- Shape: a pair, equal, set on one axis. Squares turned to diamonds
+  suit weave and metal; a soft rounded dot suits foil and emboss.
+  Write the choice and the reason.
+- Gap between the two dots at least 2 units (0.56 mm on foil), so
+  the pair does not merge.
+- Distance from the stem at least the dot's own width.
+
+## Open counters
+
+Counters are tested closed first. A foil counter smaller than the
+maker's gap fills; widen it to the gap plus 15 per cent. The same rule
+holds for the Arabic ي and ه and the Latin e and a.
+
+## The dotless reading test
+
+Render the mark with its dots removed, at the smallest size of each
+use (24 px, 28 mm, 18 mm), and write what is read. If the dotless
+form reads as a different word, the dots are decision elements:
+they get the dot rules above and a second optical size with dots at
+1.4 times the stem (the 24 px icon: 1.4 x 5 units x 0.24 px a unit
+is 1.7 px; lift to 2 px at least).
+
+## One-bit thermal print (9 mm, 203 dpi)
+
+203 dpi is a dot of 25.4 / 203 = 0.125 mm. Nine millimetres is 72
+dots. The head prints black or nothing.
+
+1. Redraw the mark as a 1-bit bitmap at exactly 72 dots wide, derived
+   from the vector, never traced and never dithered.
+2. Hold a gap of at least 0.3 mm, which is 2.4 dots: draw it 3 dots
+   (0.375 mm). Strokes at least 3 dots. Counters at least 4 dots.
+3. Test print on the carrier's paper if possible; heads spread black
+   into gaps.
+4. State the 1-bit file as a separate file of the set.
+
+## Decision test rows
+
+- Foil at 28 mm, dots open, against the maker's strike-out.
+- Emboss at 18 mm, the thickened optical size against the master.
+- Dotless reading at 24 px, the dots at 2 px or more.
+
+## Failure modes
+
+- A hairline kept because it looks refined.
+- Numbers quoted to the client as the maker's when no proof exists.
+- A dithered or traced 1-bit mark.
+- Dots drawn finer than the maker's line.

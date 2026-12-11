@@ -28,6 +28,20 @@ rights line.
    religious text or imagery; do not offer a verse or a name of God
    in a mark unless the client asks and takes advice [judgment].
 
+## A print licence is not a logo licence
+
+A licence for print, web or app use covers setting text. A logo is
+an altered or fixed artwork, and many licences reserve that: the
+letters are modified, outlined, redrawn or shipped as artwork the
+client reproduces. Ask in writing for a logo clause (use as, or in, a
+logo, modification, delivery as outlines). Without it the face is a
+reference for proportion only, and the mark is drawn from new
+shapes. An open-licence face is read for what it allows and for
+conditions on modified versions before it is used.
+Tell the client: a mark is drawn, not set, and a licence for print
+does not cover an altered logo. Write one licence line for each
+face used; a face used only as proportion reference is named as such.
+
 ## How
 
 1. List every face used with its licence text before drawing.

@@ -163,6 +163,8 @@ The method (read in this order on a new job):
   delivery, licences, rights line and trade mark note.
 - [When a step fails](playbooks/when-a-step-fails.md): read at any
   failure, retry, second route or escalation.
+- [When a mark is challenged](playbooks/when-a-mark-is-challenged.md):
+  read when a delivered mark is said to copy another.
 
 Judgement:
 - [What the studied marks teach](frameworks/what-the-library-teaches.md):
@@ -173,6 +175,10 @@ Judgement:
   read when every concept is the product drawn.
 - [Arabic and Latin pairing](frameworks/arabic-latin-pairing.md):
   read to choose matched pair or balanced contrast, and lockup order.
+- [Brand architecture](frameworks/brand-architecture.md): read when
+  one mark serves a group: patterns, compact names, an old mark.
+- [Stakeholders and sponsors](frameworks/stakeholders-and-sponsors.md):
+  read when many voices, a sponsor or a spelling dispute arrive.
 
 Craft (read when the drawing reaches that point):
 - [Construction and grids](frameworks/construction-and-grids.md):
@@ -192,7 +198,10 @@ Craft (read when the drawing reaches that point):
 - [Monograms and compact marks](frameworks/monograms.md): read when
   the name is too long for a small space.
 - [Marks that scale](frameworks/marks-that-scale.md): read for the
-  set of marks, optical sizes and minimum sizes.
+  set of marks, optical sizes, minimum sizes, livery and tail.
+- [Marks for making](frameworks/marks-for-making.md): read when the
+  mark is foil, emboss, weave, metal, thread or thermal print.
+- [Motion hand-off](frameworks/motion-hand-off.md): read for motion.
 - [A logo system across sizes](frameworks/logo-system.md): read to
   draw the family of forms from the signed route.
 
@@ -226,6 +235,8 @@ Templates, checklists, examples:
   logo brief.
 - [Bakery routes](examples/tamar-logo-routes.md): read for the
   shortest valid routes document.
+- [Challenge reply](examples/jisr-challenge.md): read for a mark
+  challenged and answered.
 - [Advisory routes](examples/tharwa-logo-routes.md): read for a
   restrained Naskh and serif job with a revision.
 
