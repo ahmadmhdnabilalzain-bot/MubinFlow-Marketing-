@@ -3367,7 +3367,7 @@ The owner's words are in
   and makes three routes in different styles; the owner sees them.
   Output stays outside the repository with the other case-study work.
 
-### 4er. No people in the loop: automated readers and strangers (owner, 2026-12-11)
+### 4er. No people in the loop (owner, 2026-12-11)
 
 - **Owner**: "There is no human involvement since the app is fully
   automated. Find a solution for that"
