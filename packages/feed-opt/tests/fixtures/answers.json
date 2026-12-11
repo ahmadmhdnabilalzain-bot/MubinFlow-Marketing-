@@ -1,0 +1,42 @@
+{
+  "p1:google": {
+    "en": {
+      "title": "Nila Men's Linen Shirt, White, Size M",
+      "description": "A white linen shirt for men from Nila, size M."
+    },
+    "ar": {
+      "title": "Nila قميص كتان رجالي أبيض مقاس M",
+      "description": "قميص كتان رجالي أبيض بمقاس M من Nila."
+    }
+  },
+  "p1:meta": {
+    "en": {
+      "title": "Nila Men's Linen Shirt, Blue, Size M",
+      "description": "A blue linen shirt for men from Nila, size M."
+    },
+    "ar": {
+      "title": "Nila قميص كتان رجالي أبيض مقاس M",
+      "description": "قميص كتان رجالي أبيض بمقاس M من Nila."
+    }
+  },
+  "p3:google": {
+    "en": {
+      "title": "Dar Wood Serving Tray",
+      "description": "A wood tray, handmade in the best traditional way."
+    },
+    "ar": {
+      "title": "Dar صينية تقديم خشب",
+      "description": "صينية تقديم من الخشب من Dar للضيافة."
+    }
+  },
+  "p3:meta": {
+    "en": {
+      "title": "Dar Wood Serving Tray, the best tray",
+      "description": "A wood serving tray from Dar with 4 handles."
+    },
+    "ar": {
+      "title": "صينية تقديم خشب",
+      "description": "صينية تقديم من الخشب، مضمونة وسهلة الحمل."
+    }
+  }
+}
