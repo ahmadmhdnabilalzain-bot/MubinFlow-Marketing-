@@ -3397,3 +3397,14 @@ The owner's words are in
 - **Live model calls** (the reader panel, the blind viewers) wait for
   the key under 4eg; they are built and tested on recorded answers
   now. The machine checks (OCR, shaping, small sizes) run now.
+
+### 4es. Fable makes the client work (owner, 2026-12-11)
+
+- **Owner**: "It should be fable" (asked which model made the Adam's
+  World logos; Sonnet had run the logo designer in every test round).
+- **Meaning**: the agents that make a client's work (logos, sites,
+  copy, every agent pack doing a client job) run on Fable, in the
+  product (already its default, `host-prod` config) and in every
+  case-study or client-zero test. Build workers that write code and
+  packs stay on Sonnet (4bd). The Adam's World logo is re-run on
+  Fable in three styles.
