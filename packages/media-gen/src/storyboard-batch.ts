@@ -2,6 +2,8 @@
 // needs as a job with what it waits on, grouped into waves that can
 // run together (a queue runs a wave at a time, up to `parallel`
 // jobs at once). Chained shots wait for the shot before.
+import { filmChecks, type FilmChecks, type FilmGuard }
+  from "./film-chain-guard";
 import { STYLES } from "./storyboard-camera";
 import { anchorText, supplied, type Supply } from "./storyboard-bible";
 import type { Storyboard } from "./storyboard-plan";
@@ -14,7 +16,14 @@ export type Job = {
   file?: string;
 };
 
-export type Batch = { jobs: Job[]; waves: string[][] };
+export type Batch = { jobs: Job[]; waves: string[][];
+  /** The free checks the film passed; absent while pictures are due. */
+  checks?: FilmChecks;
+  /** Shots held back until the pictures they need are locked. */
+  held?: string[] };
+
+export type BatchOut = ({ ok: true } & Batch)
+  | { ok: false; message: string };
 
 type BatchOptions = { style?: string; supply?: Supply; tries?: number;
   parallel?: number };
@@ -55,9 +64,7 @@ function levels(jobs: Job[], parallel: number): string[][] {
   });
 }
 
-/** Turns a storyboard into jobs and waves. */
-export function batchPlan(b: Storyboard, o: BatchOptions = {}): Batch {
-  const refs = refJobs(b, o);
+function allJobs(b: Storyboard, o: BatchOptions, refs: Job[]): Job[] {
   const needOf = (shot: Storyboard["film"][number]) => [
     ...(shot.characters ?? []).map((c) => `ref-${c}`),
     ...(shot.place ? [`ref-${shot.place}`] : [])]
@@ -74,5 +81,21 @@ export function batchPlan(b: Storyboard, o: BatchOptions = {}): Batch {
         ? [`video-${prev.id}`, ...needOf(s)]
         : [`frame-${s.id}`] });
   }
-  return { jobs, waves: levels(jobs, o.parallel ?? 4) };
+  return jobs;
+}
+
+/** Turns a storyboard into jobs and waves. While pictures are still
+ * due only the reference jobs go out and the film is held; once none
+ * are due the film passes the free checks (`filmChecks`) first, and
+ * any refusal returns no jobs at all. */
+export function batchPlan(b: Storyboard, guard: FilmGuard,
+  o: BatchOptions = {}): BatchOut {
+  const refs = refJobs(b, o); const par = o.parallel ?? 4;
+  if (b.needs.length) return { ok: true, jobs: refs,
+    waves: levels(refs, par), held: b.film.map((s) => s.id) };
+  const c = filmChecks(guard, b.film);
+  if (!c.ok) return { ok: false, message: c.message };
+  const jobs = allJobs(b, o, refs);
+  const { ok: _ok, ...checks } = c;
+  return { ok: true, jobs, waves: levels(jobs, par), checks };
 }

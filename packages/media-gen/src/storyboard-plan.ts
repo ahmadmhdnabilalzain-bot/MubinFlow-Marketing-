@@ -3,6 +3,7 @@
 // (`planFilm`), which refuses anything it cannot reference.
 import { readContinuity, type ContinuitySheet } from "./continuity";
 import { planFilm, type PlanOut, type ShotIn } from "./film-plan";
+import type { FilmGuard } from "./film-chain-guard";
 import { splitTakes } from "./film-chain";
 import {
   ANGLE_TEXT, MOVE_TEXT, SIZE_TEXT, LENS_OF, LIGHT_OF, STYLES, styleNames,
@@ -75,8 +76,10 @@ export function storyboard(text: string, o: StoryOptions = {}): StoryOut {
     needs: lacks(sheet.sheet), gaps } };
 }
 
-/** Hands the storyboard to FM2's planner. */
-export const planStoryboard = (b: Storyboard): PlanOut =>
+/** Hands the storyboard to the film planner with its free checks
+ * (lock gate, rule table, lint, model choice). A guard is required:
+ * no storyboard is planned for a paid create unchecked. */
+export const planStoryboard = (b: Storyboard, guard: FilmGuard): PlanOut =>
   b.needs.length
     ? { ok: false, message: `pictures still needed: ${b.needs.join(", ")}` }
-    : planFilm(b.sheet, b.film);
+    : planFilm(b.sheet, b.film, guard);

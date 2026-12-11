@@ -95,7 +95,7 @@ export type {
   Storyboard, StoryOptions, StoryOut,
 } from "./storyboard-plan";
 export { batchPlan } from "./storyboard-batch";
-export type { Batch, Job } from "./storyboard-batch";
+export type { Batch, BatchOut, Job } from "./storyboard-batch";
 export { GROUP_DEFAULTS, groupShots } from "./storyboard-group";
 export type { Group, GroupLimits, GroupOut } from "./storyboard-group";
 export { runTime, shotCsv, shotTable } from "./storyboard-export";
