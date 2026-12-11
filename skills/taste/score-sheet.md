@@ -57,6 +57,9 @@ Lines that do not apply are marked N/A, not scored.
 - Open tells and who owns each fix.
 - Verdict: pass, fix and re-score, or reroute.
 
+Brand timing: [distinctive assets][da]. Hero story, five parts:
+[hero story test][own].
+
 ## Failure modes
 
 - Scoring everything 2 to be safe: judges must spread scores.
@@ -65,3 +68,4 @@ Lines that do not apply are marked N/A, not scored.
 - A reviewer who also edited the piece: not allowed.
 
 [own]: ../creative-director/frameworks/ownable-idea-and-hero-story.md
+[da]: ../creative-director/frameworks/distinctive-assets.md

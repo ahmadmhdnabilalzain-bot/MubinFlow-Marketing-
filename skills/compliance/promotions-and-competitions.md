@@ -204,5 +204,12 @@ sign-off are both in hand.
 - The promotion runs across emirates or in a free zone.
 - The client asks for ticket sales or a "charity raffle".
 
+A prize draw tied to charity: no source read (the 2020 federal
+consumer law, Dubai Economy's raffle notes, the Abu Dhabi listing)
+names a charity exemption, so assume the permit is needed.
+Fundraising may need a separate permit from the charity regulator
+as well [unverified: no page on it was read]. Confirm both with
+the authority before any copy is written. [S19][S20][S21]
+
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

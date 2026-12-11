@@ -90,11 +90,13 @@ the pass. [judgment]
 
 Daleel Home Care wants a Gulf voice for an Abu Dhabi spot. The sheet
 says white dialect with one Gulf greeting. Shortlist: Fares, Sahl and
-Khalifa. Each reads the price line ("من مئتين وتسعين درهماً"), the
+Hamad (the best screen score on the list, 5 of 5 on previews; Khalifa
+is set aside above). Each reads the price line ("من مئتين وتسعين درهماً"), the
 brand name and the phone line. Khalid's reader (Mariam) reads the script;
 Gemini's transcript and Emirati accent rating fill the sheet; Sahl wins on the
-number line and calm tone. Notice period is not stated, so the
+number line and calm tone. Notice period is not stated for Sahl, so the
 approved audio is archived and a second voice is named as a spare.
+No voice here is cleared until a native listener passes it.
 
 Guidance for marketers, not legal advice; confirm with the regulator
 or counsel before acting.

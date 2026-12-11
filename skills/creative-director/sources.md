@@ -112,13 +112,15 @@
 - tier: P
 - supports: ABCD creative framework and Kantar Link lifts
 ## S15
-- title: Creative best practices for performance ads
+- title: TikTok creative best practices help page (not the social
+  media pack's S15, an influencer report)
 - publisher: TikTok for Business Help Center
 - url: https://ads.tiktok.com/help/article/creative-best-practices?lang=en
 - published: 2025-06
 - retrieved: 2026-12-06
 - tier: P
-- supports: hook timing, sound, vertical format, creative counts
+- supports: hook timing, sound, vertical format, creative counts;
+  the TikTok 3 s line is from an unchecked excerpt, re-read it
 ## S16
 - title: About A/B testing for Meta Ads
 - publisher: Meta Business Help Center

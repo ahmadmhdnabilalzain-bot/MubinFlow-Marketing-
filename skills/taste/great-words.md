@@ -77,6 +77,9 @@ Strong: a photo of a sofa with a child's drawing taped to the arm
 and "Sold with the stains it will earn." A true, specific, slightly
 odd line; a real room.
 
+Brand timing: [distinctive assets][da]. Hero story, five parts:
+[hero story test][own].
+
 ## Quick test
 
 Read it as a stranger who is half listening. Mark the first place
@@ -86,3 +89,4 @@ Guidance for marketers, not legal advice; confirm claims with
 [compliance](../compliance/SKILL.md) before publishing.
 
 [own]: ../creative-director/frameworks/ownable-idea-and-hero-story.md
+[da]: ../creative-director/frameworks/distinctive-assets.md
