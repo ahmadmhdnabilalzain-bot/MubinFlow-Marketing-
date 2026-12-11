@@ -1,10 +1,12 @@
 # Skill matrix: the operations manager
 
-Version 1, 2026-12-11. Owner directions: `LEDGER.md` 4en (mastery, a
-measured proof per skill). Round 39, unit MX1. The shape is that of
-`skill-matrix-web.md`: seven fields per row, and `built` means a proof
-could be run today with the tool named and its pass line read from
-the output. Knowledge in a pack alone is at most `partly built`.
+Version 2, 2026-12-11 (round 58: a "Taught in" field per row).
+Owner directions: `LEDGER.md` 4en (mastery, a measured proof per
+skill). Round 39, unit MX1. The shape is that of `skill-matrix-web.md`:
+seven fields per row, plus "Taught in", which names the pack files
+that teach the skill. `built` means a proof could be run today with
+the tool named and its pass line read from the output. Knowledge in a
+pack alone is at most `partly built`.
 
 ## How to read it
 
@@ -47,6 +49,9 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
   packages/marketing/tests/marketing/services/effort.test.ts,
   skills/operations-manager/playbooks/capacity-planning.md,
   skills/operations-manager/frameworks/utilisation-queues.md
+- Taught in: `playbooks/capacity-planning.md` (80 per cent knee, load by
+  week), `frameworks/utilisation-queues.md` (queue wait),
+  `playbooks/confirm-resources.md`, `frameworks/resource-models.md`.
 - Gap: the meters are proven; the plan choice has no scored run.
   Newer: `agency-load.ts` gives each agent's utilisation from the task
   log and flags a load above 80 percent. It has no test file of its
@@ -68,6 +73,8 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
 - Backed by: skills/operations-manager/playbooks/bottleneck.md,
   skills/operations-manager/frameworks/theory-of-constraints.md,
   skills/operations-manager/examples/bottleneck-tharwa.md
+- Taught in: `playbooks/bottleneck.md`, `frameworks/theory-of-constraints.md`,
+  `frameworks/flow-metrics.md`; worked in `examples/bottleneck-tharwa.md`.
 - Gap: no code names the constraint or the longest queue. Newer
   `agency-flow.ts` gives lead and cycle time, throughput, work in
   progress, rework and release queue age from the log (tested, pass),
@@ -88,6 +95,8 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
   packages/engine/tests/marketing/spend-watch.test.ts,
   packages/engine/tests/marketing/cost-parts.test.ts,
   skills/operations-manager/playbooks/cost-per-piece-and-messages.md
+- Taught in: `playbooks/cost-per-piece-and-messages.md`,
+  `playbooks/cost-control.md`.
 
 ### OM04. Quality system and sign-off gates
 
@@ -104,6 +113,8 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
   packages/engine/tests/marketing/status.test.ts,
   packages/engine/tests/marketing/gates.test.ts,
   skills/operations-manager/playbooks/sign-off-gates.md
+- Taught in: `playbooks/quality-system.md`, `playbooks/sign-off-gates.md`, the
+  five sign-off and review checklists, `checklists/pre-handoff.md`.
 - Reference: ISO 9001 process approach (method only, no claim of
   certification); Deming PDCA.
 
@@ -122,6 +133,9 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
   packages/engine/tests/marketing/rights-gate.test.ts,
   packages/engine/tests/marketing/release.test.ts,
   skills/operations-manager/frameworks/client-assurance.md
+- Taught in: `frameworks/client-assurance.md` and
+  `playbooks/sign-off-gates.md`; the licence and approval rules also sit in
+  the shared compliance pack.
 
 ### OM06. SOPs and automation
 
@@ -137,6 +151,9 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
   skills/operations-manager/templates/sop.md,
   skills/operations-manager/frameworks/auto-adjust-ladder.md,
   skills/operations-manager/examples/sop-daleel.md
+- Taught in: `playbooks/sop-writing.md`, `templates/sop.md`,
+  `playbooks/automation-management.md`, `frameworks/auto-adjust-ladder.md`;
+  worked in `examples/sop-daleel.md`.
 - Gap: no fresh-agent trial.
 
 ### OM07. Tool governance and access
@@ -152,6 +169,9 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
   skills/operations-manager/playbooks/tool-governance.md,
   skills/operations-manager/checklists/access-review.md,
   skills/operations-manager/frameworks/access-management.md
+- Taught in: `playbooks/tool-governance.md`,
+  `frameworks/access-management.md`, `frameworks/tool-selection.md`,
+  `checklists/access-review.md`, `tools.md`.
 - Gap: secret handling is proven; the audit has no scored run.
 
 ### OM08. Incidents and continuity
@@ -168,6 +188,9 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
 - Backed by: packages/engine/tests/marketing/attempts.test.ts,
   skills/operations-manager/playbooks/incident-response.md,
   skills/operations-manager/frameworks/business-continuity.md
+- Taught in: `playbooks/incident-response.md`,
+  `frameworks/business-continuity.md`, `frameworks/ad-account-risk.md`,
+  `playbooks/meeting-retro.md`.
 - Gap: attempt limits are proven; no drill has been run.
 
 ### OM09. Client assurance and security questionnaires
@@ -183,6 +206,11 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
 - Backed by: skills/operations-manager/examples/questionnaire-tharwa.md,
   skills/operations-manager/frameworks/questionnaire-answers-structure.md,
   skills/operations-manager/templates/security-questionnaire-answers.md
+- Taught in: `frameworks/client-assurance.md`,
+  `frameworks/questionnaire-answers-structure.md`,
+  `templates/security-questionnaire-answers.md`,
+  `checklists/client-assurance-review.md`; worked in the two Daleel and Tharwa
+  examples.
 - Gap: no reader trial.
 
 ### OM10. Agency financials and cost control
@@ -198,6 +226,8 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
   packages/engine/tests/marketing/cost-parts.test.ts,
   skills/operations-manager/frameworks/agency-financials.md,
   skills/operations-manager/playbooks/cost-control.md
+- Taught in: `frameworks/agency-financials.md`, `playbooks/cost-control.md`,
+  `playbooks/ops-review.md`; worked in `examples/ops-review-rimal.md`.
 - Gap: margins are exact and a cost with no revenue is shown apart
   (tests pass); run cost by role is read by tools/run-costs.mjs. No
   tool reads tool and licence costs across accounts, so a cut names no
@@ -219,6 +249,9 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
   packages/watch/tests/log.test.ts,
   packages/queue/src/budget.ts,
   packages/runner/src/runner.ts
+- Taught in: `frameworks/ai-agent-operations.md`, `playbooks/ops-review.md`,
+  `playbooks/client-service-levels.md`; the watch rules themselves are code,
+  not pack text.
 - Gap: watch (23), queue (34 pass, 2 skipped) and runner (43 pass, 1
   skipped) pass on fakes; no live notifier or queue was watched
   through a real day; the agent has no tool to read alerts.
@@ -240,6 +273,8 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
   packages/host-prod/src/vendors.ts,
   packages/watch/src/rules.ts,
   skills/operations-manager/playbooks/vendors-freelancers.md
+- Taught in: `playbooks/vendors-freelancers.md`,
+  `frameworks/tool-selection.md`, `uae.md` (freelancers and payment).
 - Gap: sums and marks are proven; no live balance is read; a
   fallback per provider is not checked by any tool.
 
@@ -259,6 +294,9 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
   packages/marketing/tests/marketing/secrets-never.test.ts,
   skills/operations-manager/frameworks/access-management.md,
   skills/compliance/SKILL.md
+- Taught in: `frameworks/access-management.md`,
+  `playbooks/client-offboarding.md`, `uae.md` (data), shared `compliance`
+  pack. No retention schedule is taught yet.
 - Gap: isolation and secrets are proven; no erasure, export or
   retention code exists; the pack has no retention schedule. Links
   to AM13. No claim of compliance with any law is made.
