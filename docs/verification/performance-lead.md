@@ -5,10 +5,12 @@ checked on 2026-12-06.
 
 ## What was built
 
-- `skills/performance-lead/`: router (`SKILL.md`), 13 playbooks, 12
-  frameworks, 2 templates, 4 worked examples, 5 checklists, `uae.md`,
-  `tools.md` and `sources.md` with 24 sources.
-- `evals/performance-lead/`: 9 scenarios and a rubric.
+- `skills/performance-lead/`: router (`SKILL.md`), 17 playbooks, 18
+  frameworks, 2 templates, 4 worked examples, 10 checklists, `uae.md`,
+  `tools.md` and `sources.md` with 50 sources.
+- `evals/performance-lead/`: 9 files: scenarios and rubrics for the main, bar,
+  CU and PP1 sets, and
+  bar questions.
 
 ## Coverage map
 
@@ -93,3 +95,22 @@ checked on 2026-12-06.
 - Source pages were read through search excerpts and page text; the
   independent reviewer should open each cited page.
 - Ramadan 2027 dates depend on moon sighting and are marked expected.
+
+## Finishing pass (round 58)
+
+Checked by automated readers: the pack validator, the line checker and
+the tool tests (counts in the round report).
+
+- Router: every file in the pack is linked from `SKILL.md` and no link
+  is dead. No file was removed; none is covered by a newer judgement
+  file.
+- Sources: every one of the 50 sources is cited by a remaining file.
+- Matrix: `docs/standards/skill-matrix-performance-lead.md` gains a
+  "Taught in" field per row and rows PL15 to PL18.
+- Lines that say a person reads, approves or checks something (left as
+  written, for the lead): `checklists/agency-vendor-contract.md:50`,
+  `checklists/tie-out.md:38`, `checklists/launch-readiness.md:57`,
+  `playbooks/scale-decision.md:52`, `playbooks/board-and-cmo-reporting.md:104`,
+  `tools.md:92`, `playbooks/lead-quality-loop.md:67` and
+  `frameworks/automation-governance.md:106` (the last two say human
+  review of automation, not of the pack's work).
