@@ -25,7 +25,7 @@ async function rec(r: ChainRig) {
   return k.record.record as any;
 }
 
-async function send(r: ChainRig, artifact: string, edit: (b: any) => void) {
+async function send(r: ChainRig, artifact: any, edit: (b: any) => void) {
   const agent = marketingCatalogueEntry(artifact)!.producer;
   const h = await r.as(agent, artifact);
   const s = submission(artifact, 1, "draft");
