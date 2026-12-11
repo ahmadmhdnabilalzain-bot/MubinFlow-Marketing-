@@ -19,3 +19,11 @@ export {
   FRAGMENT, VERTEX, gradientCss, mountShaderBg, type ShaderBg,
 } from "./shader-bg";
 export { mountHero, type Hero, type HeroOptions } from "./hero3d";
+
+// SH1
+export {
+  SHADERS, buildFragment, buildPost, fallbackCss, fallbackSvg,
+  materialSource, mountPass, planPost, shaderById, tierFor,
+  type PassHandle, type PassState, type Post, type PostPlan, type PostWant,
+  type ShaderSpec,
+} from "./shaders";
