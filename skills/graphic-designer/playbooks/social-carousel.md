@@ -72,6 +72,23 @@ filter](../frameworks/make-then-filter.md).
 - Carousel or single image for a paid placement: a test, not an
   opinion (variations framework).
 
+## Size and the bar to beat
+
+- Make every picture and carousel slide at the best upload size of
+  its network, no lower and no higher (LEDGER 4dc). Read it from
+  `packages/delivery-profiles` (`getProfile`) and `platform-specs`:
+  for an Instagram feed image the profile keeps a photo up to 1080 px
+  wide, as sRGB JPEG, within its byte limit. A larger file is
+  compressed back down, so it only adds weight. 4K only on the
+  client's written request, for a network that keeps it (in practice
+  YouTube); never for LinkedIn or Instagram.
+- Before building, put the client's last posts and the five nearest
+  rivals' posts of the same type beside your three first frames (the
+  studies in `skills/taste/library/` are the third reference). Each
+  piece must beat both on the one thing the type is for: the stop, the
+  idea, the finish. Equal or less fails (LEDGER 4ez step 6); say which
+  post you beat and by what.
+
 ## Quality gate
 
 Your own gate is the look in step 7 and step 11: the idea is

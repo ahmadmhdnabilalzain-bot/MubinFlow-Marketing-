@@ -60,6 +60,28 @@ licence rules from the client, platform labelling rules.
    [S42]; no AI likeness of real people or rulers.
 10. Submit with an AI log: prompts, tool, settings, edits, labels.
 
+## Repair route for a flawed picture
+
+A supplied or generated picture has a defect: extra fingers, garbled
+letters, a warped object. Decide in this order; stop at the first
+that works, and log it.
+1. Crop it out. If the defect is at an edge, the crop is free.
+2. Repair a small area: inpaint only the hand or the letters, with the
+   rest masked, at the picture's native size. Check the fixed area at
+   100 per cent for seams, matching grain and light.
+3. Rebuild the part: paint or composite a clean hand from a licensed
+   source or a fresh generation, match colour and edge, blend.
+4. Regenerate the whole picture from the saved prompt and seed with
+   the fault named in the negative terms; keep the pose and light you
+   chose.
+5. Replace it: a different picture, if three tries fail.
+Text in the picture is never repaired by the tool: remove it, or paint
+it out, and set the real words as live text in the brand faces. Arabic
+is never asked of the image tool.
+A person shown as a real customer, doctor or staff stays out
+whatever the repair. Run the fixed picture through the same checklist
+as step 5; the log records which step solved it and the seed.
+
 ## Time for the compliant alternative
 
 If AI people are refused, offer a licensed stock photo with a model

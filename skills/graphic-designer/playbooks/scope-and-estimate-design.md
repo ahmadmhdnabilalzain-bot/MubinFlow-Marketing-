@@ -122,6 +122,50 @@ four reviews overlap and the copy arrives on day 1; the printer chain
 does not fit. Say "fits if", "does not fit if", and what to cut
 (scope, never checks).
 
+## Worked example: a hard cap (Nakhla Dates, invented)
+
+Fee AED 4,500 at AED 225 an hour is 20 hours. A label, a price card, a
+catalogue image and six posts in five working days. Plan 17 hours and
+hold 3 (15 per cent) as the buffer. Order: what the farm cannot sell
+without comes first.
+
+| Order | Task | Hours |
+|---|---|---|
+| 1 | Triage: photos, fonts, claims, releases | 1.0 |
+| 2 | Label 90 x 60 mm with data panel | 4.0 |
+| 3 | Price card | 1.5 |
+| 4 | Catalogue image | 2.0 |
+| 5 | Post template, then six posts at 0.5 | 5.5 |
+| 6 | Export, names, licence log | 1.5 |
+| 7 | One review round | 1.5 |
+| | Planned | 17.0 |
+| | Buffer | 3.0 |
+| | Total | 20.0 |
+
+Check: 1.0 + 4.0 + 1.5 + 2.0 + 5.5 + 1.5 + 1.5 = 17.0; 17.0 + 3.0 =
+20.0; 20 x 225 = 4,500. If the hours run out, build three posts
+from the template, not six, and say so plainly (each post saved is
+0.5 h, so a short week still holds the buffer).
+
+Label layout: trim 90 x 60 mm, 3 mm bleed (96 x 66 mm), live area 3 mm
+inside trim. Reserve a data panel for every mandatory word: net weight,
+origin, dates and the others in Arabic and English. Wording and
+minimum sizes come from `compliance` and the printer; set a floor,
+for example Arabic 8 pt and Latin 6.5 pt, and test it with the real
+strings, not placeholder text.
+
+Decisions: "organic" and "best dates in the UAE" are not shown: the
+first needs a certificate and the second is an unproved superlative;
+both go to `compliance`. Pictures of workers with no release are held
+(`frameworks/photo-release.md`); noon light is handled by crop and
+tone. No generated family; offer product and hand pictures, or a
+signed release from a real family. Fonts: only open-licence faces,
+for example Noto Naskh Arabic, Tajawal or IBM Plex Sans Arabic, with
+the licence line recorded; a relative's paid font stays out until its
+licence is seen in writing, since "free for us" is not a licence.
+The client reply says what they get, what is out of scope and what
+would unlock more (more posts, a shoot), in plain words.
+
 ## Failure modes
 
 - One number for everything.

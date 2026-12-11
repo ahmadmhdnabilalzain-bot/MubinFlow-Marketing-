@@ -88,3 +88,103 @@ inside the safe area, 8 pt minimum.
 
 Ask what was sent: RGB or CMYK, profile, flatten, fonts embedded, bleed
 present. Most print failures are file prep, not design.
+
+## Signatures and binding
+
+A sheet folded to 16 pages is a signature; a book is whole signatures
+(8, 16 or 32 pages), so 48 pages is three 16-page signatures and 50
+is a problem, because the extra pages become a loose 2-page leaf
+[judgment]. Ask the printer which fold it runs.
+- Binding side follows the script. Arabic books bind on the right: the
+  spine sits on the right of the front cover, pages turn right to
+  left, page 1 is where an English reader expects the last page. A
+  bilingual book with Arabic first is bound this way and the English
+  section reads from the other end, or sits in its own order, stated
+  in the spec. Test on a blank dummy cut from the stock: fold it, then
+  turn the pages and read the folios aloud before any file is built.
+- Inner margin: add 5 to 8 mm to the inner side for a glued spine so
+  text is not lost in the gutter [judgment]; sewn books need less. Add
+  it on the spine edge of every page, which for Arabic is the right.
+- Spine width: leaves times thickness, from the printer's sample, not a
+  formula. 24 leaves of 150 gsm uncoated at about 0.18 mm give about
+  4.3 mm before the cover [judgment]; the printer confirms.
+
+## Effective resolution, worked per image
+
+Effective ppi = pixels across / inches placed across (inches = mm / 25.4).
+- 1,200 px placed 105 mm wide: 105 / 25.4 = 4.13 in; 1,200 / 4.13 = 290
+  ppi. Fine for uncoated.
+- The same file at full bleed, 216 mm (210 trim + 6 bleed): 8.50 in;
+  1,200 / 8.50 = 141 ppi. Too low: it softens, and upscaling does not
+  add detail. Keep it at or under about 105 mm, or ask for the original.
+- Rule: aim 300 ppi, accept 250 on uncoated stock, list any image
+  under 200 ppi in the hand-off with its placed size [judgment].
+Never resample up to pass preflight; preflight reads the number, the
+eye reads the picture. A table of image, pixels, placed mm and ppi goes
+to the job folder.
+
+## Black and ink limits
+
+- Body text under 12 pt is 100K only. A four-colour black needs four
+  plates to sit in register, and a hairline with 0.1 mm of drift looks
+  fringed. Large solids may use a rich black the printer names.
+- Total ink is C+M+Y+K added up. A coated profile commonly allows
+  300% [S8][S112]. Uncoated paper takes less ink before it sets off and
+  dries slowly; a conversion service lists 280% for PSO Uncoated v3
+  [S113]. Ask the printer for the figure for the stock and the profile
+  in writing; do not assume. A printer may cut anything above its limit
+  automatically, which shifts the colour you approved [S112].
+- Coated cover and uncoated inside pages need different profiles. One
+  conversion for both is the common mistake.
+
+## Foil
+
+Foil is a separate stage after ink [S111].
+- Supply the foil as its own layer, a named spot, 100% black on white
+  with nothing else in the file; the print file carries no foil
+  elements. Print continues beneath, because the foil is opaque.
+- Limits vary by house, so ask the foil house for minimum line, minimum
+  gap and minimum type size, in writing. Published figures to read
+  alongside: about 0.3 mm for a line at one house, 8 pt minimum type,
+  10 pt reversed, thin reverses fill in, art looks bolder on thick
+  stock [S111][S116]. Arabic joins and dots are finer than Latin
+  serifs, so ask for an Arabic figure; plan on about 0.3 mm and about
+  10 pt or more.
+- A 0.2 pt line is 0.07 mm: refuse it. Thicken the lettering to the
+  house's minimum, move it to blind deboss, or print it as ink.
+- Keep foil 3 mm or more clear of folds and scores; edge foil needs a
+  foil-free margin, ask. Test a foil sample of the actual lettering on
+  the actual stock before the run; cloth-look stock takes foil
+  differently from paper.
+
+## Spot versus CMYK
+
+A named spot (a metallic or a premixed ink) is a separate plate and
+the same recipe each time. Converting it to CMYK changes the colour
+and cannot make metallic. On two papers the same ink looks different.
+- Decide per paper: print the spot, or tune a CMYK recipe for that
+  stock, and call neither "matched" until measured.
+- Agree a tolerance in writing before the run: for example delta E
+  2000 of 3 or under, measured against the approved proof on the job
+  stock, or the printer's own tolerance. A screen cannot show it.
+- A phone photo of a proof proves nothing: the screen is not
+  calibrated, the light is not controlled, the paper is not the stock.
+
+## Critical path by working day
+
+Count working days, not calendar days. 16 days from a Monday on a
+five-day week is 12 working days (two full weeks plus Monday and
+Tuesday). If print and foil need 7 working days from an approved
+proof, the proof must be approved by day 5 for delivery on day 12.
+
+| Day | Step | Owner |
+|---|---|---|
+| 1-2 | Printer spec in writing; dummy; foil sample asked | Designer |
+| 3 | Final files, foil layer, preflight report | Designer |
+| 4 | Contract proof made and sent | Printer |
+| 5 | Proof checked, signed by authorised user | Client |
+| 6-12 | Print, foil, bind, deliver (7 days) | Printer |
+
+If a step slips, cut scope before checks: drop foil to blind deboss
+(shorter), print the cover foil only, or reduce pages by whole
+signatures. Never cut the proof.
