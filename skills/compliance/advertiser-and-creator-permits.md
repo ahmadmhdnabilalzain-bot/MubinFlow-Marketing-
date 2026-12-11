@@ -84,10 +84,10 @@ governs.
   Ask the advertiser for its trade licence before the creator signs.
 - Sector approval: real estate, health, finance, education and food ads
   need prior approval from the relevant authority [S172][S177].
-- Brands hiring a person must use a permit holder from the Council's
+- Brands hiring a person must use a permit holder from the NMA's
   public list and sign a written agreement; agencies keep records for
   three years [S172]. The list's address and format were not read.
-- Cancel or suspend: the Council may cancel or suspend a permit for
+- Cancel or suspend: the NMA may cancel or suspend a permit for
   breach of conditions, content that breaks the standards or false
   application information [S171].
 - The exemption for posts about your own business covers only
@@ -130,14 +130,14 @@ governs.
   emirate's economic department lists for it (for example, in Dubai,
   blogging, advertising, marketing management or content creator); or a
   visitor registers through an advertising or talent agency that the
-  Media Council has licensed and approved, with no own trade licence.
+  NMA has licensed and approved, with no own trade licence.
   The licence activity per emirate changes; read the current list on the
   NMA page before telling a creator what to add [S160][S4].
 - A company cannot apply for the permit for its creators. Each
   individual applies; the company may itself need a media licence if its
   trade licence has media activities [S160]. This answers the agency
   question: a talent agency's own licence does not become the creator's
-  permit, and a visitor route needs an agency the Council approved.
+  permit, and a visitor route needs an agency the NMA approved.
 - A type-a-number look-up was not found [unverified]; the guide
   names a public list of holders [S172]. The checks open to an agency:
   1. the permit number is shown on the profile the campaign will use
@@ -147,7 +147,7 @@ governs.
      on file;
   3. the permit's validity covers the whole campaign and any paid
      whitelisting period; done when the end date is in the contract;
-  4. for a visitor, the approved agency's name and its Council
+  4. for a visitor, the approved agency's name and its NMA
      approval; done when both are written in the brief;
   5. where doubt remains, ask the NMA by its official channel and keep
      the reply. [judgment]

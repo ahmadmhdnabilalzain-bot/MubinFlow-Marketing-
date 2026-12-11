@@ -16,7 +16,7 @@ Consumer-law basics are in
   create a false impression, and lists awards, certifications,
   quality marks, trademarks, logos and expected results of use among
   the subjects. [S12]
-- Media advertising standards: the National Media Council's
+- Media advertising standards: the National Media Council's (now NMA)
   Advertising Guide (undated; it predates Federal Decree-Law 55 of
   2023, which now organises media regulation). It forbids false or
   misleading claims and exaggeration, claiming exclusiveness and

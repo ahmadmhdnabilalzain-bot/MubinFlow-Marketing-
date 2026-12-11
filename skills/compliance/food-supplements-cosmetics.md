@@ -185,7 +185,7 @@ on an open page. [unverified]
   pregnant women and heart patients, and bans sale in school
   canteens. Sources are secondary and from 2010 to 2015.
   [unverified]
-- The National Media Council's Advertising Guide lists energy drinks
+- The National Media Council's (now NMA) Advertising Guide lists energy drinks
   among advertisements needing the competent authority's prior
   approval [S18]. It is an older guide, written before the 2023 media
   law, and names no authority or procedure for them. See the list in
