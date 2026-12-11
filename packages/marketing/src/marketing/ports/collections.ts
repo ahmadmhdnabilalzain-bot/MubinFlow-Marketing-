@@ -47,6 +47,7 @@ import {
   MarketingSignupOrder, MarketingSignupPayment, MarketingSignupInvoice,
   MarketingSignupAccount, MarketingEffortRow, MarketingMeeting,
 } from "@payroll/contract";
+import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
 
 function def<S extends z.ZodType>(
@@ -87,6 +88,7 @@ export const MARKETING_COLLECTIONS = {
   "client-request": def(MarketingClientRequest, (r) => r.id, true),
   "client-change": def(MarketingClientChange, (r) => r.id, true),
   release: def(MarketingRelease, (r) => r.id),
+  "gate-result": def(MarketingGateRecord, (r) => r.id),
   batch: def(MarketingBatch, (r) => r.id),
   "standing-release": def(MarketingStandingRelease, (r) => r.id),
   "standing-usage": def(MarketingStandingUsage,
