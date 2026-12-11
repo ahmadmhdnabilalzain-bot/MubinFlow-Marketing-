@@ -170,7 +170,7 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ### Exam results index (baseline, written screen)
 
-Updated 17:20 UTC. Handed in: 22 of 31.
+Updated 17:20 UTC. Handed in: 24 of 31.
 
 - Where: private repo `mubinflow-exams`, branch `main`, folder
   `results/`. Start with `results/README.md` (how the exam was
@@ -199,7 +199,7 @@ Updated 17:20 UTC. Handed in: 22 of 31.
 | g05 | business-kit-designer | handed in | 54/54 | 17:16 |
 | g06 | creative-director | handed in | 52/52 | 17:19 |
 | g06 | quality-reviewer | sitting | - | - |
-| g06 | trend-analyst | sitting | - | - |
+| g06 | trend-analyst | handed in | 53/53 | 17:19 |
 | g07 | film-producer | handed in | 52/52 | 17:04 |
 | g07 | film-editor | handed in | 52/52 | 17:12 |
 | g07 | generation-specialist | handed in | 52/52 | 17:04 |
@@ -211,7 +211,7 @@ Updated 17:20 UTC. Handed in: 22 of 31.
 | g09 | costing-analyst | handed in | 52/52 | 17:16 |
 | g10 | account-manager | handed in | 54/54 | 17:15 |
 | g10 | client-onboarding | sitting | - | - |
-| g10 | community-manager | sitting | - | - |
+| g10 | community-manager | handed in | 54/54 | 17:20 |
 | g11 | managing-director | handed in | 52/52 | 17:18 |
 | g11 | marketing-strategist | handed in | 52/52 | 17:18 |
 | g11 | crm-email-specialist | sitting | - | - |
