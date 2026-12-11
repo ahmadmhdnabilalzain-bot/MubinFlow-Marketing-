@@ -81,6 +81,18 @@ across the pieces of a campaign, one face per client anchored per person
   avoided; show iftar, after sunset, with the family (see `uae-market`,
   moving calendar) [judgment].
 
+## Ramadan: the daytime rule and who signs it
+
+- No person eats, drinks or smokes in a daytime scene shown during
+  Ramadan, including a cup, a bite or a bottle held to the mouth.
+  Eating scenes are iftar or suhoor, after sunset or before dawn,
+  and the light says so [judgment].
+- Dates come from `uae-market`; never assume them.
+- The client signs this rule in the brief, in writing, naming the
+  scenes it covers. A client who wants a daytime eating scene gets
+  the question put to them with the risk; the rule is not waived by
+  the generator [judgment].
+
 ## Dates, numbers and words in frame
 
 None are generated. If a scene needs an Arabic sign or a price, the

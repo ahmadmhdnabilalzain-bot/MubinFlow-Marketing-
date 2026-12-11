@@ -57,6 +57,21 @@ and secret; it keeps request id, model, status, timestamps, cost and
 billing records. At the default seven days the files go but the prompt
 and parameters stay with the record [S20].
 
+## Expansion log (outpaint, crop, reframe)
+
+Keep the original file untouched as the master; work on a copy.
+For every expansion write one log line next to the file hash:
+
+- source size in pixels (width x height) and the master's hash;
+- pixels added per side: left, right, top, bottom;
+- result size, the model and route, the request id and the date;
+- the original box inside the result (x, y, width, height), so the
+  untouched area can be composited back and diffed.
+
+Example: master 1,080 x 1,350; added 1,035 left and 1,035 right,
+0 top and 0 bottom; result 3,150 x 1,350 (21:9); original box at
+x 1,035, y 0, 1,080 x 1,350. A log without pixel values is not a log.
+
 ## Rules for the agent
 
 1. Download outputs the moment `completed` arrives, to client storage;

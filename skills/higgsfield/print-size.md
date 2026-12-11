@@ -30,6 +30,28 @@ size, or when someone confuses a print size with a 4K tier.
 - Viewing distance changes the need: a poster read from two metres
   is acceptable near 150 ppi; a hand-held print wants 300 [judgment].
 
+## Expanding a canvas: per-side pixels
+
+- Sum first. Added width = height x (ratio wide / ratio high) minus
+  current width; split it between left and right, or put it all on
+  one side when the subject sits on the other.
+- 9:16 from 4:5 (1,080 x 1,350), keeping width: height 1,920, so 570
+  px added, 285 top and 285 bottom.
+- 21:9 from 4:5 (1,080 x 1,350), keeping height: width 3,150, so
+  2,070 px added, 1,035 per side. About two thirds of the result is
+  new.
+- Side limit: the outpaint route takes 2,048 px per side as the limit
+  stated in the round 21 notes; re-read the maker's page before
+  quoting it. 1,035 per side is inside it; a wider move is made in
+  steps, and each step is checked.
+- Expand when the new area is plain (sky, floor, wall, blur) and
+  the subject stays where it is. Regenerate when the new area must
+  hold a subject, a label, hands, a face, a date or a place, or when
+  the added share passes about half the result [judgment]. Do not
+  flip or stretch to avoid the choice.
+- Keep the original and write the expansion log
+  (files-and-retention.md); check the seam at 100 per cent.
+
 ## What to do
 
 1. State the source size, the target size and the factor before

@@ -62,6 +62,15 @@ the real product before promising [judgment].
 - Generate artwork with clear space only; lay Arabic text with a real
   font in the template stage (uae-use.md).
 
+## Quality setting: draft against client
+
+- `low` is the draft setting: use it to test a layout or a prompt,
+  never for a picture the client sees or a file that is delivered
+  (LEDGER 4db). The client setting is `high`, at the size ordered
+  (GPT Image 2.6 `quality` `high` at 2K).
+- A draft that looks right is not accepted: repeat it at `high`,
+  then run the checks below on that one.
+
 ## First test: what each recipe must measure
 
 1. Packshot on colour: swatch of the background against the brand
