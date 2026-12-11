@@ -127,7 +127,7 @@ retries: number, now: string): Promise<Step> {
         : "it ran and the step is still open" });
   }
   return say({ kind: "stopped", task: task.id, first: false,
-    why: "it waits" });
+    why: task.state === "cancelled" ? "it was cancelled" : "it waits" });
 }
 
 /** Sets a task's state; the version read is the one replaced. A blocked

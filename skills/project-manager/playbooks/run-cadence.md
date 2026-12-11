@@ -84,6 +84,11 @@ case in [Rimal report](../examples/rimal-status-report.md)) and the
 - Over-reporting: sending every minor alert. Use the digest.
 - Data older than a day in the report.
 
+Daily, read the open work with `artifact_read`, part `hot-list` (blocked
+first, then due date, client risk, age). Cancel a task the client has
+dropped with `task_update`, status `cancelled` and a reason; it leaves
+the list and is never reopened.
+
 ## Effort
 
 Daily 15 minutes; weekly 60 to 90 minutes including the report.

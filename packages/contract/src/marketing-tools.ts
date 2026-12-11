@@ -65,7 +65,7 @@ export const MARKETING_ANSWER_CHARS = 24000;
  * sections: each is paged when it is longer than the bound. */
 export const MARKETING_READ_PARTS =
   ["sections", "reviews", "ledger", "answers", "openItems", "handOff",
-    "effort"] as const;
+    "effort", "capacity", "hot-list"] as const;
 
 const ReadPart = z.strictObject({
   kind: z.enum(MARKETING_READ_PARTS),
@@ -73,11 +73,14 @@ const ReadPart = z.strictObject({
   names: z.array(MarketingSection).min(1).max(20).optional(),
   /** With `reviews`: one reviewer's review; all if absent. */
   by: MarketingAgentId.optional(),
-  /** With `effort`: the month summed, `YYYY-MM`; all if absent. */
+  /** With `effort`: the month summed, `YYYY-MM`; all if absent. With
+   * `capacity`: the current month, else the task's own. */
   period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).optional(),
 }).superRefine((v, ctx) => {
-  if (v.period !== undefined && v.kind !== "effort") {
-    fail(ctx, ["period"], "`period` goes with the part `effort`");
+  if (v.period !== undefined && v.kind !== "effort"
+    && v.kind !== "capacity") {
+    fail(ctx, ["period"], "`period` goes with the part `effort` or "
+      + "`capacity`");
   }
   if ((v.kind === "sections") !== (v.names !== undefined)) {
     fail(ctx, ["names"], "`names` go with the part `sections`, and only it");
@@ -244,12 +247,15 @@ export type MarketingReleaseRequestInput =
 export const MarketingTaskUpdateInput = z.strictObject({
   client,
   task: text(1, 120),
-  status: z.enum(["started", "blocked", "done"]),
+  status: z.enum(["started", "blocked", "done", "cancelled"]),
   note: note.optional(),
   ref: MarketingRef.optional(),
 }).superRefine((v, ctx) => {
   if (v.status === "blocked" && v.note === undefined) {
     fail(ctx, ["note"], "a blocked task says what blocks it");
+  }
+  if (v.status === "cancelled" && v.note === undefined) {
+    fail(ctx, ["note"], "a cancelled task says why");
   }
 });
 export type MarketingTaskUpdateInput =
@@ -318,7 +324,9 @@ export const MARKETING_TOOLS = {
       + "its payload (or the stored post, or a document to show); the "
       + "host stores it, hashes it and applies the policy." },
   task_update: { input: MarketingTaskUpdateInput,
-    description: "Say a task has started, is blocked or is done." },
+    description: "Say a task has started, is blocked or is done. "
+      + "The project manager and operations manager may also cancel "
+      + "a task of the client, with a reason." },
   escalate: { input: MarketingEscalateInput,
     description: "Hand a matter to an agent or a person, with the reason." },
   consult: { input: MarketingConsultInput,

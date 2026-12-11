@@ -28,6 +28,11 @@ rates, UAE calendar.
    `ops-review`, part `effort`, for a `period`. It books runs and model
    cost, not hours typed by anyone: say so where a figure stands for
    effort, and never type a row yourself.
+   Two more views are the host's. Part `capacity` gives runs and model
+   cost by agent for this period and the last, the open tasks by agent
+   and a flag where open tasks pass twice the average finished in a
+   period; part `hot-list` gives the open tasks in working order. A
+   flag is a reason to look, not a verdict.
 3. Compute load per person: demand divided by available hours. Done
    when each person has a weekly percentage. Target 80 per cent or
    less; 70 per cent where urgent requests are common [judgment]

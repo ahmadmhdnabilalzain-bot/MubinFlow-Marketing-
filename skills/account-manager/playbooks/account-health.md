@@ -95,6 +95,10 @@ renewal outcome in the CRM.
 - Treating renewal as a date, not a project.
 - Discounting without a trade. Detect: a lower fee with the same scope.
 
+For the client's open work and what is blocked, read `artifact_read`,
+part `hot-list`: a blocked task with a client-side reason is an input
+to chase, not a score.
+
 ## Effort
 
 Monthly scoring 30 minutes per account; quarterly plan and QBR 4 hours.

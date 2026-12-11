@@ -15,6 +15,12 @@ export const MARKETING_CONSULT_LIMITS = {
 
 const L = MARKETING_CONSULT_LIMITS;
 const client = text(1, 120);
+/** A job a consult is booked under: `artifact@version`, or the id of a
+ * work request. */
+export const MarketingConsultRef = z.union([MarketingRef,
+  z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,99}(@[1-9][0-9]{0,5})?$/)
+]);
+export type MarketingConsultRef = z.infer<typeof MarketingConsultRef>;
 
 /** `consult`: one short question to one named colleague. */
 export const MarketingConsultInput = z.strictObject({
@@ -24,7 +30,7 @@ export const MarketingConsultInput = z.strictObject({
   to: text(1, 60),
   question: text(1, L.question),
   options: z.array(text(1, L.option)).min(1).max(L.options).optional(),
-  ref: MarketingRef.optional(),
+  ref: MarketingConsultRef.optional(),
 });
 export type MarketingConsultInput = z.infer<typeof MarketingConsultInput>;
 
@@ -51,6 +57,8 @@ export const MarketingConsult = z.strictObject({
   question: text(1, L.question),
   options: z.array(text(1, L.option)).max(L.options).optional(),
   ref: MarketingRef.optional(),
+  /** The job the colleague's task is booked under, as text. */
+  jobRef: text(1, 120).optional(),
   state: z.enum(["open", "answered"]),
   answer: text(1, L.answer).optional(),
   choice: z.number().int().min(0).max(L.options - 1).optional(),
