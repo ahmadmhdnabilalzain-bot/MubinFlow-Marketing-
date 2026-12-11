@@ -1722,6 +1722,34 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/social-chain:
+    dependencies:
+      '@payroll/marketing-beat-gate':
+        specifier: workspace:*
+        version: link:../beat-gate
+      '@payroll/marketing-ig-fetch':
+        specifier: workspace:*
+        version: link:../ig-fetch
+      '@payroll/marketing-ig-study':
+        specifier: workspace:*
+        version: link:../ig-study
+      '@payroll/marketing-package-plan':
+        specifier: workspace:*
+        version: link:../package-plan
+      '@payroll/marketing-rival-find':
+        specifier: workspace:*
+        version: link:../rival-find
+      '@payroll/marketing-shop-read':
+        specifier: workspace:*
+        version: link:../shop-read
+      '@payroll/marketing-spec-cost':
+        specifier: workspace:*
+        version: link:../spec-cost
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
   packages/spec-cost:
     dependencies:
       '@payroll/marketing-delivery-profiles':
