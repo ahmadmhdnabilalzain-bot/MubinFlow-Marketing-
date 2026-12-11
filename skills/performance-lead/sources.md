@@ -506,3 +506,38 @@ Every volatile fact in this pack carries a tag from this list.
 - supports: (read as a search summary; page not opened) a buyer
   may treat a node not listed in the publisher's ads.txt as
   unauthorised
+
+## S51
+- title: CausalImpact: an R package for causal inference using
+  Bayesian structural time-series models
+- publisher: Google (open-source package documentation)
+- url: https://google.github.io/CausalImpact/CausalImpact.html
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: a fitted baseline from control series that were not
+  themselves affected; the pre-period and post-period are set before
+  the read; conclusions depend on that assumption
+
+## S52
+- title: About Performance Max campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10724817
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: one campaign serves across Search, YouTube, Display,
+  Discover, Gmail and Maps; controls are brand exclusions, negative
+  keywords and search themes, and an exact-match Search keyword is
+  served ahead of it
+
+## S53
+- title: Tips to improve your local ranking on Google
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/7091
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: verify the business; complete and accurate information
+  (address, hours, category) makes a profile more likely to show in
+  local results

@@ -32,6 +32,11 @@ read what the spend added. "Needs the media agency" is not a design.
 - What decision it changes and the threshold.
 - What it cannot read (brand search, view-through, other channels).
 
+## Size a geo test
+
+A geo design needs a power check that allows for week-to-week
+correlation before spend: [geo test power](geo-test-power.md).
+
 ## In the report
 
 A result is called "incremental" only when a design read it. Otherwise
