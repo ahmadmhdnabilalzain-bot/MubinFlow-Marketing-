@@ -22,7 +22,7 @@ tied to this pack's other files. [judgment]
    7 is clearly competent: the weakest criterion between the 5 and 8
    anchors.
 4. A line that needs ears or moving picture is `provisional`: score what
-   the measured inputs support, write `viewer-or-person`, and the line
+   the measured inputs support, write `viewer-or-check`, and the line
    stays provisional until confirmed under rule 7.
 5. Total: the sum of the eleven lines, 110 at most.
 6. Go to sign-off only when: the total is at least 85; no line is
@@ -35,8 +35,8 @@ tied to this pack's other files. [judgment]
    (input 14) when one is given and sure about it; cite it as evidence
    ("viewer report, item 7, 00:00:12:00 to 00:00:15:00, sure"); otherwise
    by a person. A line that needs Arabic lettering confirmed, and any
-   paid broadcast delivery's final listen, always needs a person
-   (`person to confirm`). Where a measured input and the viewer disagree,
+   paid broadcast delivery's script read-back, is machine-checked
+   (`automated check`). Where a measured input and the viewer disagree,
    the measurement wins and the disagreement is written on the line.
 
 ## The lines
@@ -52,7 +52,7 @@ tied to this pack's other files. [judgment]
 - 8: the most surprising or valuable frame first, a reason to continue
   stated or shown, first change inside the figures.
 - Inputs: 1 (first words and times), 2 (frame at 0, 1, 2 s), 3 (first
-  cut time). Whether it grabs is `viewer-or-person`.
+  cut time). Whether it grabs is `viewer-or-check`.
 
 ### 2. Story
 - 2: the piece cannot be summarised in one sentence; beats out of order.
@@ -68,7 +68,7 @@ tied to this pack's other files. [judgment]
   cent of the average).
 - 8: variation of 30 per cent or more around the average, changes at
   the format's rate, pauses only where intended.
-- Inputs: 3, 11 against rhythm-by-format.md; the feel is `viewer-or-person`.
+- Inputs: 3, 11 against rhythm-by-format.md; the feel is `viewer-or-check`.
 
 ### 4. Clarity of the one message
 - 2: two or more messages; the claim is not stated.
@@ -82,7 +82,7 @@ tied to this pack's other files. [judgment]
 - 5: subjects sharp at key lines; some framing or exposure faults.
 - 8: sharp, well exposed, framed for the destination's shape, no
   distractions.
-- Inputs: 2 (focus, exposure, framing), 7; motion is `viewer-or-person`.
+- Inputs: 2 (focus, exposure, framing), 7; motion is `viewer-or-check`.
 
 ### 6. Colour
 - 2: shots do not match (luma over 10 per cent, white balance over 400
@@ -98,7 +98,7 @@ tied to this pack's other files. [judgment]
   music under 12 dB in places.
 - 8: loudness and peak on target; gap 12 dB or more; no clipping; mono
   within 3 LU.
-- Inputs: 4, 5, 8, 12; sound quality by ear is `viewer-or-person`.
+- Inputs: 4, 5, 8, 12; sound quality by ear is `viewer-or-check`.
 
 ### 8. Titles and captions
 - 2: typos, wrong names, text out of the safe zone, Arabic direction
@@ -106,8 +106,8 @@ tied to this pack's other files. [judgment]
 - 5: correct text; holds shorter than reading time in places.
 - 8: correct, held for reading time, inside safe zones, numbers and
   names checked against the approved copy, Arabic confirmed.
-- Inputs: 1, 2, the title sheet; Arabic lettering is `person to
-  confirm`.
+- Inputs: 1, 2, the title sheet; Arabic lettering is `automated
+  check`.
 
 ### 9. Fit to the brand
 - 2: look, tone or logo use contradicts the brand file.
@@ -133,8 +133,8 @@ tied to this pack's other files. [judgment]
 ## Recording
 
 A score line reads: `line, score or not scored, inputs used, value,
-viewer-or-person?`. Example: `Sound 7, inputs 4 5 8 12, -14.2 LUFS
--1.4 dBTP gap 13 dB mono -0.7 LU, viewer-or-person: voice on phone`.
+viewer-or-check?`. Example: `Sound 7, inputs 4 5 8 12, -14.2 LUFS
+-1.4 dBTP gap 13 dB mono -0.7 LU, viewer-or-check: voice on phone`.
 
 ## Failure modes
 

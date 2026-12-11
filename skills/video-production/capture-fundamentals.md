@@ -88,7 +88,7 @@ or freezes motion, ISO adds noise when raised [S44][S45].
   but fails on hair, glass and fine edges
   ([camera-movement-and-lenses.md](camera-movement-and-lenses.md)).
 - Whether the focus lands on the eyes or the pour: check on a still at
-  full size; whether a pull feels smooth is `viewer-or-person`.
+  full size; whether a pull feels smooth is `viewer-or-check`.
 - Failure modes: focus on the background wall (the phone chose the
   contrast), breathing (the picture grows during a pull), hunting in
   low light. Fix: lock focus, add light, switch to manual or a
@@ -156,7 +156,7 @@ delivery files are in the `video-editing` pack.
 3. Is focus on the subject (a still at full size)?
 4. Is ISO or digital zoom adding noise (look at the shadows)?
 5. Is the format the one the brief asked for (frame rate, codec)?
-6. Motion, flicker and sound faults: `viewer-or-person`, with the
+6. Motion, flicker and sound faults: `viewer-or-check`, with the
    shutter and flicker rule in
    [camera-movement-and-lenses.md](camera-movement-and-lenses.md).
 

@@ -67,8 +67,8 @@ One finding per issue, in this shape:
 - What is wrong: one sentence, with the rule or sheet entry.
 - Fix: the corrected Arabic, with a gloss.
 - Evidence: the sheet entry, the English line, or the reference.
-- Who settles it, if not the author: "attested-usage check" or "person to
-  confirm".
+- Who settles it, if not the author: "attested-usage check" or "automated
+  check".
 
 ## Unsourced figures
 

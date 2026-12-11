@@ -178,7 +178,7 @@ Run in this order; each names its input.
    ([principles-as-numbers.md](principles-as-numbers.md)).
 4. Contrast on start, middle, end frames (input: sampled frames).
 5. No line inside the platform's unsafe zones (input: platform-specs).
-6. Arabic rows: `person to confirm`, always.
+6. Arabic rows: `automated check`, always.
 
 ## Failure modes
 

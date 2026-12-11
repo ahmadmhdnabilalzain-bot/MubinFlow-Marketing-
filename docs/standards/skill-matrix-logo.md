@@ -189,7 +189,8 @@ Built: 1 row. Partly built: 8. Not built: 2. Rows: 11.
 - State: partly built
 - Backed by: packages/brand-kit/src/guide.ts,
   skills/logo-designer/playbooks/short-guidelines.md
-- Gap: the page is drawn by code; no stranger trial.
+- Gap: the page is drawn by code; the blind guide task runs on
+  recorded answers until the key is set (4eg).
 
 ### L11. File set
 

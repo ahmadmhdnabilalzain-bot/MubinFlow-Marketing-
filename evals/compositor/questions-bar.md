@@ -6,7 +6,7 @@ Answer from the pack alone. Each shows the expected answer and file.
 Who does a hard roto of a hand and steam, and what does the agent write?
 
 Expected: a person at a desk; the agent writes the brief (frames, spec,
-alpha, accept test, hours) and marks the shot held for a person.
+alpha, accept test, hours) and marks the shot held for machine check.
 
 File: playbooks/brief-the-desk.md
 

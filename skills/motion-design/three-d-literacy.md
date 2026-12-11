@@ -96,7 +96,7 @@ From sampled frames:
 4. Contact shadow present in every sampled frame.
 5. Brand colour sampled from a flat area equals the sheet's value
    within a small tolerance.
-6. A turn that looks smooth: `viewer-or-person`.
+6. A turn that looks smooth: `viewer-or-check`.
 
 ## Failure modes
 

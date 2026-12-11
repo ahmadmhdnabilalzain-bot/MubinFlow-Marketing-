@@ -4,7 +4,7 @@ Verified: 2026-12-10
 
 ## Trigger
 
-A shot is held for a person and the person works in a node tool (Nuke,
+A shot is held for machine check and the person works in a node tool (Nuke,
 Fusion), a layer tool (After Effects), or a tracker (Mocha Pro) that
 plugs into them. You cannot run any of these; you write what goes in and
 what comes back so the work is repeatable and checkable.

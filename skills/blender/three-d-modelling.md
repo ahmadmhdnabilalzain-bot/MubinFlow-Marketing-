@@ -161,7 +161,7 @@ What to copy from it:
 - Zero non-manifold edges on a solid that will be refracted.
 - Bevel width of at least one pixel at the render size.
 - Silhouette against the reference photo: a person confirms
-  (`viewer-or-person`).
+  (`viewer-or-check`).
 
 A client's product is shown as it is, never altered to imply a claim
 (see [compliance](../compliance/SKILL.md)).

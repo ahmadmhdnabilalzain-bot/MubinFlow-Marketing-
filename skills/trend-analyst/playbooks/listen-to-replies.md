@@ -44,8 +44,8 @@ queries, tools and limits.
 
 - Fewer than 20 replies: "not enough to say"; do not report a split.
 - A theme from one account's fans only: say so; do not generalise.
-- Comments in Hindi, Urdu or Tagalog: a person who reads it; never
-  guess.
+- Comments in Hindi, Urdu or Tagalog: a blind model reader of that language;
+  never guess.
 - A complaint that needs a reply: pass to the community manager role;
   the analyst never replies.
 

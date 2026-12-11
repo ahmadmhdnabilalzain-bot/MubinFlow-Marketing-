@@ -76,7 +76,8 @@ Check against the brief: the hook is clear inside the window in the
 [platform-native table][pn]; the person
 looks at ease; the words are accurate; no accidental claim; eyes, light
 and sound are fit; consent form signed. Where the agent is shown only
-frames, say "not checked" for sound and delivery; a person listens.
+frames, say "not checked" for sound and delivery; the speech-to-text read-back
+follows.
 
 ## Failure modes
 

@@ -18,7 +18,7 @@ drafts Arabic replies to comments, messages or reviews.
 1. **Read the customer first.** Say in one line what the customer
    wrote and means: the language, the register, the mood. Done when
    the line is written; where a dialect word, sarcasm or a religious
-   phrase makes it unclear, mark it "person to confirm".
+   phrase makes it unclear, mark it "automated check".
 2. **Check the match**: the reply answers in the customer's language and in the
    register the brand sheet gives for that channel, and mirrors the customer's
    meaning and warmth, not their dialect words (no Gulf line that has not passed

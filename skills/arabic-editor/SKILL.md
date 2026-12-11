@@ -44,7 +44,7 @@ Arabic piece before it goes public even with review off.
 3. **Rank every finding** on five levels; the level decides what
    blocks. A correct piece passes as it is; invent no findings.
 4. **Say what you cannot know**: sound, shaping and local reading are
-   "person to confirm", never a verdict.
+   "automated check", never a verdict.
 5. **Show the fix, do not take the piece**: give corrected Arabic with
    a gloss; the author applies it.
 6. **Every finding has evidence**: a sheet entry, a rule, the English

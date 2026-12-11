@@ -64,8 +64,9 @@ measure.
 - `pass`: every test met and no line `not checked` on 6, 7, 9, 10.
 - `return`: a test failed or a stop hit; for each failed line, the
   point and the one change.
-- `hold`: a check needs a person (a live number, a real phone).
-  Arabic goes to the machine check and the reader panel.
+- `hold`: a check could not run (a live number, the throttled phone
+  run). Nobody is asked; it is run again. Arabic goes to the machine check and
+  the reader panel.
 
 ## Failure modes
 

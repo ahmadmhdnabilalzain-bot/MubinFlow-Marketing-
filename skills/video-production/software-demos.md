@@ -26,7 +26,7 @@ Verified: 2026-12-06. The practice is [judgment] unless sourced.
   that the feature exists on the day.
 - `Person: screen operator`: sets up the account and the data,
   records, and reruns a take; the agent never says it saw the screen
-  move (`viewer-or-person` for cursor path and timing).
+  move (`viewer-or-check` for cursor path and timing).
 - `Person: client`: signs off the final cut and releases it.
 
 ## The ten disciplines
@@ -99,7 +99,7 @@ the agent on frames after:
 Rule: blur or crop in the edit is a fallback, not a plan; record with a
 clean account. The agent checks sampled frames and OCR text for the
 list above; a fine detail the check could miss makes the final check
-`viewer-or-person`. A secret that appears even for a single frame is
+`viewer-or-check`. A secret that appears even for a single frame is
 treated as exposed: rotate it, then re-record. [judgment]
 
 ### 6. Cursor movement and readable zoom
@@ -113,7 +113,7 @@ treated as exposed: rotate it, then re-record. [judgment]
 - Keep the zoom to the area of action; ease in and out; do not zoom
   and move at the same time.
 - Whether the cursor path and timing read well:
-  `viewer-or-person`.
+  `viewer-or-check`.
 
 ### 7. Rebuild or animate a screen only when it stays true
 
@@ -164,7 +164,7 @@ treated as exposed: rotate it, then re-record. [judgment]
   [capture-sound-and-voice.md](capture-sound-and-voice.md).
 - Check by counting: words per step against the step's seconds
   ([preproduction.md](preproduction.md) rates). Whether the screen and
-  narration feel in step: `viewer-or-person`.
+  narration feel in step: `viewer-or-check`.
 
 ## The capture plan the agent writes
 

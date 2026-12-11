@@ -45,8 +45,8 @@ Sound: `eleven_text_to_sound_v3`, 1.0 s: "Soft airy whoosh into a
 warm ceramic cup set down on a wooden table" [S6]. USD 0.12.
 
 Checks: transcript match (Scribe), peak below -1 dBFS, music 18 to 24 dB
-under voice [judgment]; a person listens for the stress on "Ours
-doesn't" and the final line. Rights: paid plan, Exhibit A allows social
+under voice [judgment]; the word timing shows the stress on
+"Ours doesn't" and the final line. Rights: paid plan, Exhibit A allows social
 use with no attribution on Starter and above [S12][S13].
 
 ## Example 2: Daleel Home Care, 20-second Arabic ad read (MSA)

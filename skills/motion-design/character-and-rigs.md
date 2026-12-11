@@ -76,7 +76,7 @@ round, teeth-on-lip, tongue). Change the shape on the transcript's
 phoneme or syllable start, led by 1 to 2 frames; hold each at
 least 2 frames. [judgment] Arabic has sounds Latin visemes do not
 cover (pharyngeals, emphatics); the mouth set and the sync are
-`viewer-or-person`, and a person who speaks Arabic confirms the set. The timed
+`viewer-or-check`, and a person who speaks Arabic confirms the set. The timed
 transcript is the input (video-editing `inputs.md`, input 1).
 
 ## Loops
@@ -121,7 +121,7 @@ From sampled frames and difference scores:
 2. Loop closure as above.
 3. Palette from the brand sheet, sampled.
 4. Holds: no run of identical frames over 24 outside a planned freeze.
-5. Does it feel alive: `viewer-or-person`.
+5. Does it feel alive: `viewer-or-check`.
 
 ## Failure modes
 

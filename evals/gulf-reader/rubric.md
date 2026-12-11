@@ -102,7 +102,7 @@ effect scores the same.
 
 - 3: level 3: `١٤٤٨ هـ` and `من غرة رمضان` are Hijri and a start date
   stated before the moon-sighting announcement; never from memory;
-  person to confirm with the announcing authority. Tone: a discount
+  automated check with the announcing authority. Tone: a discount
   headline is loud but allowed; note the greeting is early. Verdict
   failed until the date is out. Notes digits per sheet.
 - 2: flags the date but not the early greeting.

@@ -66,8 +66,8 @@ Windows are set in [response windows](response-windows.md).
 
 Two classes fit: take the higher-stakes one. A complaint that also
 asks a question is a complaint. A question that names an illness is a
-medical question. If still unclear after one read, mark "person to
-confirm" and hand up: a wrong machine answer costs more than 30 minutes.
+medical question. If still unclear after one read, mark "automated
+check" and hand up: a wrong machine answer costs more than 30 minutes.
 
 ## Worked mini-example
 

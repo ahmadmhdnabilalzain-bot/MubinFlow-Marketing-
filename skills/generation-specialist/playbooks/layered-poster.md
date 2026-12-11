@@ -30,8 +30,8 @@ edited by part: move a headline, swap a language, change a badge.
 2. Run the split on a copy. Keep the flat original untouched.
 3. Arabic text reading: `text_recognition` returns text, font match
    and colour for regular text only. No tool in the pack is found
-   to read Arabic from a picture: write "not found" and have a
-   person who reads Arabic read each line letter by letter. Retype
+   to read Arabic from a picture: write "not found" and have the machine Arabic
+   check and the reader panel read each line letter by letter. Retype
    Arabic in layout in an Arabic font; never take the model's text.
 4. Photograph, badge and logo are never mirrored, redrawn or
    regenerated: put the supplied file back on its own layer. Only

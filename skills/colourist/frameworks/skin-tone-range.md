@@ -60,7 +60,7 @@ preset cannot serve it.
 ## Check on three displays
 
 Sample the vectorscope, then look at the frame on a phone at full and
-at half brightness and on a laptop; mark `viewer-or-person`. A face
+at half brightness and on a laptop; mark `viewer-or-check`. A face
 that survives all three passes.
 
 ## Worked mini-example

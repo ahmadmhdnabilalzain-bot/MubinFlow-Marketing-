@@ -36,7 +36,7 @@ pass" is a decline.
 - [ ] The viewer's report on the finished file (what it is about after
   two seconds, whether the first frame would stop a scroll, the one
   thing remembered) is read, not typed; where it finds a problem, the
-  piece is held for a person.
+  piece is held for machine check.
 - [ ] The calendar's slot and reserve-post cases are reviewed by you
   before the calendar is signed; the social media manager reviews each
   design for the platform.

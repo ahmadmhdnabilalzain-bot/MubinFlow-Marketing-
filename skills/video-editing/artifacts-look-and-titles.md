@@ -84,7 +84,7 @@ do not touch: uniform colour, van paint, customer faces
 Definition: every piece of on-screen text, one row each, with its
 text, language, direction, timing, box, style and motion, in numbers.
 Done when a renderer needs nothing else to draw it and every row has
-been proof-read by a person who reads the language.
+been proof-read by the machine Arabic check and the reader panel.
 
 Header: canvas size in pixels, frame rate, safe zone box (from
 platform-specs), numeral set, default fonts.

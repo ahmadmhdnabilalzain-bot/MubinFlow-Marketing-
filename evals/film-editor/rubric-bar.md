@@ -63,7 +63,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   3.417 s x 30 = 102.5, frame 103; reads the output against the voice,
   corrects the treatment name from the approved copy, sets the number's
   form from the brand sheet; lines per the film's rule, holds per the table;
-  every Arabic line `person to confirm`; Dr Reem's claims turnaround is not
+  every Arabic line `automated check`; Dr Reem's claims turnaround is not
   its own.
 
 ## Scenario B6: close the job

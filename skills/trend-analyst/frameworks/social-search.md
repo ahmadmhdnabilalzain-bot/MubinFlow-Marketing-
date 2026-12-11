@@ -65,7 +65,8 @@ list and the field plan.
 - Place terms matter: "Dubai", "Al Quoz", "Jumeirah" read as place
   intent. Use the emirate the client serves.
 - Searches in Hindi, Urdu or Tagalog exist for the South Asian and
-  Filipino audiences; say which group and ask a person who reads it.
+  Filipino audiences; say which group and ask a blind model reader of that
+  language.
 - Medical, finance and permit-bound terms keep the client's cleared
   claim only; see the [sensitivity screen](sensitivity-screen.md).
 

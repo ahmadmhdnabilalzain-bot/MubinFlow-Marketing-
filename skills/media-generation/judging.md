@@ -35,7 +35,7 @@ Missing input rule: if an input is absent write "cannot judge:
 
 Eyes on motion and ears are not available to the agent. For these,
 write `confirmed by the viewer's report: <question>` when a report
-is given and it is sure; otherwise `person to confirm: <what>`. A
+is given and it is sure; otherwise `automated check: <what>`. A
 report that is unsure, or absent, holds the piece.
 
 - smoothness and flicker of motion;
@@ -47,7 +47,7 @@ report that is unsure, or absent, holds the piece.
 - tempo, mood and melody of music, and whether a loop joins cleanly;
 - the quality of a cloned voice.
 
-Two stay with a person even when the viewer is sure, unless the brand
+Two are machine-checked even when the viewer is sure, unless the brand
 sheet the client confirmed covers the exact word: cultural
 correctness of dress and setting for a UAE audience, and whether an
 Arabic name is said correctly. Write the confirming person's role on
@@ -151,7 +151,7 @@ Check, input used, what it showed, verdict.
    place, steam present, no boundaries, 5.0 s, 9:16, no audio, no
    subtitles in samples, no jump in the difference scores. The viewer
    is sure the steam moves smoothly. Verdict: accept.
-2. Same, viewer absent: hold; `person to confirm: smoothness`.
+2. Same, viewer absent: hold; `automated check: smoothness`.
 3. Clip with a second cup at frame 4: the cause is an open scene; one
    change; retry.
 4. Voice transcript reads "three hundred and fifty" for "three

@@ -56,7 +56,7 @@ makes a fake HDR with no extra data. Deliver SDR.
   line, saturation not neon.
 - The file's tags name the delivery space (probe tool).
 Done when both hold and a person has seen the result on the target
-screen type (`viewer-or-person`).
+screen type (`viewer-or-check`).
 
 ## Failure modes
 

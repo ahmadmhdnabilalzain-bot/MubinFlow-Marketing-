@@ -16,7 +16,7 @@ be run.
 ## Steps
 1. List each unanswered item with its missing input: the viewer's
    answer, a person's check, a measure, a reference.
-2. Name the owner and the way to answer: `person to confirm: <what>`
+2. Name the owner and the way to answer: `automated check: <what>`
    (and their role), `viewer re-run on the final file`, `measure
    the export`.
 3. State what the hold blocks (the next asset's `after`; the grade;
@@ -40,16 +40,18 @@ be run.
 - The only reason is time: a late answer is still an answer, a
   guessed one is not.
 
-## Routes that need a person
-Name the person, the file and what to hear, so the hold can be lifted:
-- **Final listen of a paid or broadcast spot**: a named listener who
-  did not mix it, on the exported file by checksum, on two devices,
-  with the list in [final listen](../checklists/final-listen.md).
-  The spot stays `held: final listen` until the listener's name, time
-  and result are on record; a re-export needs a new listen of the
-  changed range, the head and the tail.
-- **Live test of a phone, URL or QR**: a named person, a device and a
-  date ([contact points](check-contact-points.md)).
+## Routes through an automated check
+Name the check, the file and the pass line, so the hold can be lifted:
+- **Read-back of a paid or broadcast spot**: speech-to-text on the
+  exported file by checksum, full mix and phone fold-down, loudness
+  measured, with the list in
+  [the read-back](../checklists/final-listen.md). The spot stays
+  `held: read-back` until the date and result are on record; a
+  re-export needs a new read-back of the changed range, head and tail.
+- **Live test of a phone, URL or QR**: the link is opened and the QR
+  decoded in Chromium on the throttled phone profile (390 by 844,
+  touch), with the date and result
+  ([contact points](check-contact-points.md)).
 - **Arabic lettering**: the machine read-back and the reader panel,
   run by the system; no person is asked.
 - **Cultural fit where the sheet is silent**: avoid the element or

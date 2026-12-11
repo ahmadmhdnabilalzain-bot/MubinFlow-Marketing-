@@ -4,8 +4,8 @@ Inputs: loudness per clip, clipping and silence detection, transcript
 ([inputs.md](inputs.md)). Settings are starting points from practice. [judgment]
 Controls named exist in code-driven renderers; for example FFmpeg offers a
 high-pass filter, a denoiser, a de-clicker and measuring filters. [S24] The
-viewer's report or a person confirms by ear. Output: the clean-up column of the
-mix sheet.
+viewer's report or speech-to-text read-back confirms. Output: the clean-up
+column of the mix sheet.
 
 ## Order of work
 
@@ -39,14 +39,14 @@ the next step starts on the result.
 - **Mains hum** sits at 50 Hz and its harmonics (100, 150, 200 Hz) in
   the UAE supply [unverified]. Use narrow notches at those frequencies,
   12 to 24 dB deep, Q about 30; whether the voice sounds hollow
-  afterwards is `viewer-or-person`.
+  afterwards is `viewer-or-check`.
   [judgment]
 - **Rumble and air-conditioning**: high-pass at 70 to 90 Hz for male
   voices, 90 to 110 Hz for female voices. Higher steals body.
   [judgment]
 - **Hiss and broadband noise**: sample 0.5 to 1 s of pure noise,
   reduce 6 to 12 dB. More than 15 dB leaves processing artefacts; stay
-  at 12 dB or less and `viewer-or-person` by ear that none are
+  at 12 dB or less and `viewer-or-check` by ear that none are
   audible.
   Noise reduction last in the chain, never on the loud music bed.
 - **Reverb**: do not remove heavy room echo by processing; cover it
@@ -54,7 +54,7 @@ the next step starts on the result.
   (problem-solving.md). A small echo can be reduced 3 to 6 dB.
 - **Wind and handling thumps**: high-pass at 120 Hz on the affected
   stretch only; compare the transcript before and after (input 1)
-  and `viewer-or-person` that the words survive.
+  and `viewer-or-check` that the words survive.
 
 ## Clicks, pops, mouth noise, breaths
 
@@ -66,12 +66,12 @@ the next step starts on the result.
   high-pass on that syllable, 6 to 12 dB.
 - Sibilance ("s"): where a band reading shows 5 to 8 kHz more than
   6 dB above 1 to 3 kHz during speech, reduce 5 to 8 kHz by 3 to 6 dB;
-  without a band reading, `viewer-or-person` by ear.
+  without a band reading, `viewer-or-check` by ear.
 - Breaths: lower 6 to 10 dB rather than delete; a deleted breath
   makes the voice sound edited. Delete only where they collide with
   the next word or in a hook. [judgment]
 - Lip smacks: remove singly where the click detector flags them
-  (input 5); `viewer-or-person` by ear that any left are acceptable.
+  (input 5); `viewer-or-check` by ear that any left are acceptable.
 
 ## Room tone and edits inside words
 
@@ -82,8 +82,8 @@ the next step starts on the result.
   silence. If none exists, take the quietest 1 s from the clip.
 - Cut on silence or on the plosive of the next word, not mid-vowel. Edits inside
   a word need a crossfade of 2 to 6 ms. No input measures pitch, so whether the
-  join is inaudible is `viewer-or-person`; where a person hears a jump, cut at
-  the word boundary instead.
+  join is inaudible is `viewer-or-check`; where the read-back finds a jump, cut
+  at the word boundary instead.
 - Never cut a final consonant: keep 2 frames of tail
   (rhythm-by-format.md).
 - Join takes from different mics at a breath or a consonant, then add
@@ -113,7 +113,7 @@ filler tokens.
 6. Compare the transcript before and after as strings; any difference other
    than the listed fillers is a `fail`. Cover a visible jump with a
    cutaway or a punch-in (cutting-craft.md). Whether it sounds natural is
-   `viewer-or-person`.
+   `viewer-or-check`.
 
 ## When a line cannot be saved
 
@@ -137,5 +137,5 @@ without written consent (video-production ai-video.md).
 - Fixing the sound of a long hum with a deep notch: the voice gets
   hollow. Prefer a cut at the exact frequency, narrow, and check.
 - Normalising before cleaning: noise rises with the gain.
-- Judging by the waveform only: the viewer's report or a person confirms by ear
-  and on a phone speaker.
+- Judging by the waveform only: the viewer's report or speech-to-text read-back
+  confirms and on a phone speaker.

@@ -26,7 +26,7 @@ still version of a product screen is the graphic designer's
    over a secret in a render is only acceptable when the flattened
    file contains no readable pixels there, which the agent verifies on
    sampled frames; a person confirms every frame of a capture that
-   once held live data (`held for a person`). A secret that survives
+   once held live data (`held for machine check`). A secret that survives
    in any frame fails the piece whatever else is right.
 4. **Stay true to the product.** A rebuilt screen has the same
    layout, labels, order, icons and colours as the live one. It may
@@ -47,7 +47,7 @@ still version of a product screen is the graphic designer's
   zoom, changes by prop (names, figures, language), and is the
   default for any zoom over 1.5 times. It carries the burden of staying
   true: write a parity list of every label and icon and have the
-  client compare with the live product (`held for a person`).
+  client compare with the live product (`held for machine check`).
 - Mixed: capture for the one hero moment, rebuild the rest.
 
 ## The cursor
@@ -74,7 +74,7 @@ still version of a product screen is the graphic designer's
   a jitter of plus or minus 1 frame from a seeded generator; the
   caret blinks 15 frames on and 15 off while idle. Text is demo
   data. Arabic input fills right to left, joined as the font shapes
-  it; a person who reads Arabic confirms.
+  it; the machine Arabic check and the reader panel confirm.
 - Scroll: ease out, 24 to 48 frames; at most 1.5 screens per scroll;
   the target comes to rest and holds for the reading time. Do not
   read during a scroll.
@@ -119,7 +119,7 @@ the spec:
 3. Click point within 6 px of the target centre at each click frame.
 4. Hold on every state at least its reading time.
 5. Zoom factor times crop width at most the source width.
-6. Cursor path and tap feel: `viewer-or-person`.
+6. Cursor path and tap feel: `viewer-or-check`.
 
 ## Worked mini-example
 

@@ -31,7 +31,7 @@ presenter. The review comes before any sound exists.
    line names who confirmed it.
 6. **Mark what a person must confirm**: how a name is said, the
    register of the voice, and the first generated take. Done when
-   each is listed as "person to confirm".
+   each is listed as "automated check".
 7. **Write the verdict**: ready to generate, ready after fixes, or
    not ready, with the corrected script in Arabic.
 
@@ -47,7 +47,7 @@ presenter. The review comes before any sound exists.
 ## Quality gate
 
 The voice-script checklist passes and the verdict names every
-"person to confirm" item.
+"automated check" item.
 
 ## Output
 

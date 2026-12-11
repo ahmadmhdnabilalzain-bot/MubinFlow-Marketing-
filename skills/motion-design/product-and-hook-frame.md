@@ -96,7 +96,7 @@ it. Whatever the route, the product's truth follows these steps:
    mean colour difference of the body within 6 per cent per channel.
    [judgment]
 7. **A person at the client** confirms it looks like their product
-   (`held for a person`).
+   (`held for machine check`).
 A product shown wrongly is a hard gate on the scoring sheet.
 
 ## Worked example (a layout animatic, then the finish)

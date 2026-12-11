@@ -63,7 +63,7 @@ One row per shot, one block per scene. Fields:
    cutaway and what must be reshot; break found in the room is fixed
    in the room.
 7. What a still cannot show (a wobble, a change in motion speed, a
-   sound change) is `viewer-or-person`; the agent never says it
+   sound change) is `viewer-or-check`; the agent never says it
    watched the takes.
 
 ## Continuity rules a senior applies
@@ -112,7 +112,7 @@ and the first request must count.
    A model changes things silently.
 6. **Check across shots** on stills side by side: face, clothing,
    product colour, background, light direction, scale. Whether
-   motion, speed and sound match between clips is `viewer-or-person`.
+   motion, speed and sound match between clips is `viewer-or-check`.
 7. **If a break is found**: the step is attempted once more at most,
    with the second-attempt rule; if it still breaks, cut or change the
    shot, or shoot it ([worked-decisions.md](worked-decisions.md),

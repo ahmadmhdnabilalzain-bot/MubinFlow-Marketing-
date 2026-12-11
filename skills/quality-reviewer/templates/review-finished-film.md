@@ -52,7 +52,7 @@ colour, type and tone against a cited rule.
 
 ## Final listen
 For a paid or broadcast spot: listener's name and role, checksum
-heard, devices, result by item, or `held: final listen`.
+heard, devices, result by item, or `held: read-back`.
 
 ## Shots
 | Shot | Asset | Attempt | Range used | Within clean range |

@@ -341,7 +341,7 @@ Built: 9 rows. Partly built: 9. Not built: 3. Rows: 21.
   apps/web/src/app/globals.css,
   skills/quality-reviewer/frameworks/accessibility-rows.md
 - Gap: the muted text colours are tested for 4.5:1; no page is
-  scanned; no keyboard or screen-reader run.
+  scanned; no keyboard or accessibility-tree walk yet.
 
 ### A18. The look against the 4el galleries
 

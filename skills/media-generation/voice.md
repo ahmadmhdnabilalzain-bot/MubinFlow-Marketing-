@@ -51,7 +51,7 @@ first call: two calls per step.
    delivery.
 3. One voice per piece and per series.
 4. Warmth, emotion, accent and fit to the brand cannot be judged by
-   the agent: the viewer's report if sure, otherwise a person
+   the agent: the viewer's report if sure, otherwise a measured check
    (judging.md).
 
 ## Anatomy of a speech request
@@ -130,7 +130,7 @@ in the header.
 - Cross-language: v4 speaks the target language fluently and does
   not carry the clone's accent over [S2]. Tell the client.
 - Whether a clone sounds like the person: the viewer if sure,
-  otherwise a person.
+  otherwise a measured check.
 
 ## Judging speech
 

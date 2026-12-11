@@ -60,7 +60,7 @@ at 4K or 1080p, and the destination.
 
 First 3 seconds checked; captions inside the safe zone on three
 sample frames; captions equal the transcript as strings; sound check;
-file under the ceiling. Hook strength is `viewer-or-person`.
+file under the ceiling. Hook strength is `viewer-or-check`.
 
 ## Output
 

@@ -14,7 +14,7 @@ File: `loudness-standards.md`
 What is the one sync tolerance, and who judges lip sync?
 
 Expected answer: Within 1 frame of the project frame rate (40 ms at 25
-fps); over that fails; lip sync by eye is `viewer-or-person`.
+fps); over that fails; lip sync by eye is `viewer-or-check`.
 [judgment]
 File: `sync-and-multicam.md`
 

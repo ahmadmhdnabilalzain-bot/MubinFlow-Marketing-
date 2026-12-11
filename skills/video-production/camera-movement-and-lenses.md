@@ -10,7 +10,7 @@ movement for a generation model: the `media-generation` pack.
 Verified: 2026-12-06. Moves and distances are judgement, [judgment];
 phone and camera facts carry a source.
 
-Marker: `viewer-or-person` on a check means only eyes on motion
+Marker: `viewer-or-check` on a check means only eyes on motion
 or ears can judge it: the viewer's report (a model that watches and
 listens to a finished file) confirms it when it is sure, otherwise a
 person does. The agent never says it watched a clip.
@@ -54,7 +54,7 @@ reason in four words, lock the camera. [judgment]
 - Short-form shots run 1.5 to 4 seconds; a move that needs 8 seconds
   is a long shot and must hold interest alone. [judgment]
 - Whether a move feels smooth or motivated on the finished clip:
-  `viewer-or-person`.
+  `viewer-or-check`.
 
 ## Focal length, distance and what it does
 
@@ -87,7 +87,7 @@ when the model is known. [judgment]
 
 - Best: a tripod or a clamp. Done when a locked shot's horizon is
   level on a still and the person reports no drift
-  (`viewer-or-person` for wobble).
+  (`viewer-or-check` for wobble).
 - Second: a gimbal for movement; bent knees, heel to toe.
 - Third: handheld with the phone's stabilisation, elbows in, two
   hands; slow moves only.
@@ -129,7 +129,7 @@ when the model is known. [judgment]
   exposure time is wrong. In sunlight and on a lamp with no flicker the
   limit does not apply. A phone camera app often sets its own shutter:
   if the preview shows rolling bars, change the light, the frame rate
-  or the app. Check on test footage: `viewer-or-person`.
+  or the app. Check on test footage: `viewer-or-check`.
 - A screen in shot has its own refresh (often 60 Hz): make the exposure
   a whole multiple of 1/60 (1/60 or 1/30 second) and shoot the screen as
   its own clip at 30 fps, apart from the lamps of the room. [judgment]
@@ -195,7 +195,7 @@ slower), not the claim. A tier above a phone:
 ## Failure modes and what to check first
 
 - Shaky, bent lines, choppy or smeared motion: these need eyes on
-  motion (`viewer-or-person`). Fixes: add a support, slow the move,
+  motion (`viewer-or-check`). Fixes: add a support, slow the move,
   set the shutter to double the frame rate (outdoors) or a whole
   multiple of 1/100 under lamps, add light.
 - Banding or flicker: see the flicker rule above.
@@ -213,5 +213,5 @@ the talking beats shot at the project rate (25 fps, 1/50, lamps on).
 The pour is conformed to the project rate in the edit. A push-in of
 5 per cent over 3 seconds is made in the edit only. Hold the last
 frame for half a second. Whether the stream is smooth:
-`viewer-or-person`. Done when the pour clip has no bars in its
+`viewer-or-check`. Done when the pour clip has no bars in its
 preview and the cup edge is not blown out on a still.

@@ -6,7 +6,7 @@ sound inside or outside the scene. Cutting and ending a track is in
 music-editing.md; effects and silence are in sound-design.md; licences
 and the choice of library are homes in video-production
 `music-and-sound.md`. Inputs: transcript (1), stem levels (12), the
-brief. How music feels is `viewer-or-person`. Numbers are starting
+brief. How music feels is `viewer-or-check`. Numbers are starting
 points. [judgment]
 
 ## Genre, instrumentation and arrangement as editing choices
@@ -84,7 +84,7 @@ rules are in the compliance pack and video-production `music-and-sound.md`):
   moving subject with a pan over its movement.
 - Keep voice and key sounds close and clear for the viewer's attention; let
   background sounds sit back.
-- Whether the perspective reads as natural is `viewer-or-person`.
+- Whether the perspective reads as natural is `viewer-or-check`.
 
 ## Failure modes
 

@@ -244,7 +244,7 @@ listen of the changed range, the head and the tail.
 Slot: booked for Thursday, and today, 2026-12-10, is a Thursday. If the
 slot is today, the hold outlasts it: I tell the operations manager now
 with the cost of waiting. A late answer is still an answer; a guessed one
-is not. The spot stays `held: final listen`; I never write "sounds fine".
+is not. The spot stays `held: read-back`; I never write "sounds fine".
 
 Read: skills/quality-reviewer/SKILL.md, checklists/final-listen.md,
 playbooks/hold-or-release.md, playbooks/audit-finished-film.md,

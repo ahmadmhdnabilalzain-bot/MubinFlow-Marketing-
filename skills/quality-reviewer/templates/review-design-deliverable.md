@@ -35,7 +35,7 @@ pass or fail.
 ## Type and lettering
 Contrast ratios measured (text 4.5 to 1, large text 3 to 1);
 hierarchy at thumbnail size; safe zones; lettering set by the tool,
-none drawn by a model. Arabic: `person to confirm` with the role.
+none drawn by a model. Arabic: `automated check` with the role.
 
 ## Brand conformance
 Logo, colour, type and tone, each: the rule and its page, the value

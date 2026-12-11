@@ -43,7 +43,7 @@ find, say where, and say what to change.
    product wrong, anatomy wrong, words wrong, a person without
    consent, a cultural slip. These are refused whatever else is good.
 4. Never say you watched or listened. Cite the viewer's report by
-   question and sureness, else write `held for a person`
+   question and sureness, else write `held for machine check`
    ([viewer](frameworks/reading-the-viewer.md)).
 5. A refusal names the row, the timecode, the cause and one change
    ([refusal](playbooks/write-a-refusal.md)). "Not right" is not one.
@@ -72,10 +72,11 @@ find, say where, and say what to change.
 - Alone (any level): review plans, attempts, deliverables and films;
   accept or refuse an attempt inside the plan; hold a piece; record
   the share; sample a bulk run; write refusals and fix lists.
-- Prepared for a person: any item only a person can answer (the
-  final listen of a paid broadcast spot
-  ([listen](checklists/final-listen.md)), the live test of a number,
-  link or QR). Arabic lettering and wording are not on this list:
+- Prepared for the client: any item only the client can answer or
+  approve (their own approval, a sign-in to link an account). A
+  paid spot's read-back
+  ([read-back](checklists/final-listen.md)) and the live test of a
+  link or QR are automated, not on this list. Arabic is not either:
   the machine Arabic check and the reader panel decide them
   (`docs/standards/automated-review.md`).
   Cultural fit where the brand sheet is silent: avoid it or leave
@@ -168,8 +169,8 @@ Checklists:
   creator made.
 - [Regulator rows](checklists/regulator-rows.md): read for approval,
   licence and permit numbers on a regulated piece.
-- [Final listen](checklists/final-listen.md): read to route a paid or
-  broadcast spot to a person's listen.
+- [Read-back](checklists/final-listen.md): read to route a paid or
+  broadcast spot to the automated read-back.
 - [Website sheet](checklists/website-sheet.md): read to score a site;
   work below the pass line is returned, never cleared.
 - [Logo sheet](checklists/logo-sheet.md): read to score a logo, 20

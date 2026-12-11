@@ -14,9 +14,9 @@ and are being re-read; quote them as estimates. Back to
   dialect.
 - Arabic: v1 lists `ar` only; v2 lists `ar` and one dialect, `ar-EG`
   (Egyptian) (finish-eleven.md, 2026-12-11). No Gulf, Emirati or Saudi
-  tag. Treat a Gulf dub as untested: plan a native listen before
-  delivery. Hindi, Urdu, Persian, Tagalog and English variants are
-  listed, useful for UAE audiences; each language needs its own
+  tag. Treat a Gulf dub as untested: plan the speech-to-text read-back and the
+  reader panel before delivery. Hindi, Urdu, Persian, Tagalog and English
+  variants are listed, useful for UAE audiences; each language needs its own
   listener. The page lists 90 or more languages: read the live list
   before promising a language beyond these (re-read before quoting).
 - Flow (v2): create a project with one source, wait for the source to be
@@ -33,7 +33,7 @@ and are being re-read; quote them as estimates. Back to
   (`higgsfield/audio-models.md`, read 2026-12-11). Seed Audio 1.5
   `video_translation` also takes glossaries and a custom SRT. Credit
   cost: not found. Arabic is listed, never heard on a Gulf voice:
-  prove one clip, then a native listen. Brand voice still goes direct
+  prove one clip by read-back first. Brand voice still goes direct
   to ElevenLabs [judgment].
 - Cloning strength 0 to 10 (app default 7); higher can carry the source
   accent into the new language.

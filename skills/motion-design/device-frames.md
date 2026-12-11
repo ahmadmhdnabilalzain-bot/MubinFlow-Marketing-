@@ -15,8 +15,8 @@ matte and blend: [compositing-basics.md](compositing-basics.md).
   maker's brand.
 - A frame that imitates a particular maker's device, or uses its marketing
   art, follows that maker's own marketing rules; the agent does not
-  assume permission. Name the rule as an open item and mark `person to
-  confirm`.
+  assume permission. Name the rule as an open item and mark `automated
+  check`.
 - Native size: the screen's pixel size and aspect are those of the
   device it stands for. A generic phone: 1080 x 2340 (19.5 to 9). Content
   is built at that size and scaled as one object.
@@ -86,7 +86,7 @@ An Arabic app renders right to left inside the frame: content flows
 from the right and the back icon points right. The device frame does
 not mirror. A rebuilt screen mirrors layout and motion together
 (video-editing `motion-numbers.md`) and keeps numerals as the product
-shows them; a person who reads Arabic checks the screens.
+shows them; the machine Arabic check and the reader panel check the screens.
 
 ## Checks
 
@@ -99,7 +99,7 @@ From sampled frames:
 3. No pixels of the old screen visible at the edge (edge strip check).
 4. All text the viewer must read is 32 px or more.
 5. No secret or personal string on the screen (all frames sampled).
-6. Believable feel: `viewer-or-person`.
+6. Believable feel: `viewer-or-check`.
 
 ## Failure modes
 

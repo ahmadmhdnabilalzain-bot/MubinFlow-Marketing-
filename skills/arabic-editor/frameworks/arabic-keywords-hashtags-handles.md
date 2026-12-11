@@ -30,7 +30,7 @@ keyword variant, a match type); the page, caption and tag stay correct.
   the Arabic in them and never invents a volume. Not available.
 - **A hashtag's post count in the app**: seen only by a person or a
   listening connector (see the social-listening pack, plain text).
-  The agent asks for it and marks the count "person to confirm".
+  The agent asks for it and marks the count "automated check".
 - **A dictionary** (S24): the agent looks a doubtful word up on the
   web; it settles spelling and meaning, not what people type.
 
@@ -115,7 +115,7 @@ the name field. [unverified: the platform pages were not readable]
   brand does not use them in a handle unless the sheet says so.
   [judgment]
 - **Availability**: only a person with the platform can check it;
-  ask, and mark it "person to confirm".
+  ask, and mark it "automated check".
 - A handle in a bilingual post is a name: it stays Latin and is not
   translated or transliterated mid-line.
 
@@ -161,6 +161,6 @@ Sheet: brand رمال, Latin Rimal Roastery, digits western.
 - Split test: no tag reads two ways. Placement: Arabic tags first on
   their own line, then #RimalRoastery on the last line.
 - Handle: sheet Latin form is rimalroastery; the profile shows
-  rimal.roastery. Level 3, person to confirm which is live.
+  rimal.roastery. Level 3, automated check which is live.
 Result: pass with fixes; verdict change; volumes and availability are
 for a person.

@@ -33,9 +33,8 @@ given and never reports a check it had no means to make.
   what is in shot, whether text is present and where. It cannot judge
   motion, sound, tone of voice or lip sync: those are confirmed by the
   viewer's report (input 14) when one is given and sure, otherwise by a
-  person, written `viewer-or-person` at the step. Arabic lettering and
-  the final listen before a paid broadcast stay with a person
-  (`person to confirm`).
+  measured check, written `viewer-or-check` at the step. Arabic lettering and a
+  paid broadcast script are machine-checked (`automated check`).
 - Fourteen inputs feed its decisions: timed transcript, frames, shot
   boundaries, loudness, clipping and silence, file data, scopes, mono
   loudness, sound-to-picture offset, cut difference scores, speech rate
@@ -50,9 +49,9 @@ given and never reports a check it had no means to make.
   ([artifacts-sound-and-delivery.md](artifacts-sound-and-delivery.md));
   feedback notes and a cut score ([feedback-notes.md](feedback-notes.md),
   [scoring-sheet.md](scoring-sheet.md)).
-- A person must: film, record, read the Arabic, do the final listen of a
-  paid broadcast spot, and give any release. Other ears-and-eyes items
-  are `viewer-or-person`.
+- A person must: film, record, and give any release (the client's own).
+Arabic and the paid-spot listen are machine checks. Other ears-and-eyes items
+  are `viewer-or-check`.
 - Tool-neutral: tools appear only as examples of where a control lives.
 
 ## Operating principles
@@ -64,8 +63,8 @@ given and never reports a check it had no means to make.
    exported file.
 5. Correct before you grade; leave footage alone when a look would
    misrepresent it.
-6. Set Arabic and bilingual titles right-to-left; a person who reads
-   Arabic confirms the lettering.
+6. Set Arabic and bilingual titles right-to-left; the machine Arabic check and
+  reader panel confirm the lettering.
 7. When footage is short or flawed, take the cheapest fix that keeps
    the claim true; say when it must be re-shot.
 8. Never write a check as passed without evidence; write

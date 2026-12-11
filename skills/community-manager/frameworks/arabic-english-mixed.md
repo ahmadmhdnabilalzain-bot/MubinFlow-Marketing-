@@ -17,8 +17,8 @@ owns Arabic quality; this file says what you decide before asking.
    language and keep brand and product names in their own script.
 4. A language outside the rules (Urdu, Hindi, Tagalog, Russian,
    Mandarin): reply once in English with a line that offers a phone
-   call, and mark the item for a person who reads that language. Do not
-   machine-translate a complaint, and do not guess the meaning.
+   call, and mark the item for the machine Arabic check and the reader panel. Do
+   not machine-translate a complaint, and do not guess the meaning.
 5. Both-language reply for a public question that many will read: put
    Arabic and English in two paragraphs, never one line, so punctuation
    and direction do not break.
@@ -38,7 +38,7 @@ owns Arabic quality; this file says what you decide before asking.
   refusal or a complaint answer.
 - Dialect: a Gulf phrase from the customer is welcome to read, but
   reply in the brand register; mirror warmth, not dialect words.
-- Sarcasm, irony and a religious joke: read as the person to confirm;
+- Sarcasm, irony and a religious joke: read as the automated check;
   never reply with a joke.
 
 ## Machine and translated Arabic

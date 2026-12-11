@@ -250,4 +250,4 @@ for c in (500, 100000):
 - Cloth rest height in world coordinates against the expected value.
 - Alive particle count at the first and last frame against the plan.
 - Time 20 frames, extrapolate, compare to the approved budget.
-- How the motion feels is `viewer-or-person`.
+- How the motion feels is `viewer-or-check`.

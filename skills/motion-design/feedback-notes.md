@@ -20,7 +20,7 @@ forbids, `P3` consider; a hard-gate fail is always `P1`). The rules there
 hold: one note, one change; cite the input; no taste words without a
 measure; end with the score sheet outcome; where a measure and the viewer
 disagree the measure wins and the note says so; Arabic lettering notes
-say `person to confirm`.
+say `automated check`.
 
 What motion adds:
 
@@ -28,7 +28,7 @@ What motion adds:
 - Give the spec row id (`E09`) when a specification exists, and change the
   row before the render: a fix in the render alone returns the fault.
 - A note on motion or feel cites the viewer's report (input 14) with its
-  range and sureness, or says `viewer-or-person`; the status of an item
+  range and sureness, or says `viewer-or-check`; the status of an item
   is one of those in `inputs.md`.
 - No note says "smoother", "snappier" or "more premium" without a value
   in frames, pixels or a curve.
@@ -93,13 +93,13 @@ once; the side margin of the safe zone is 120 px.
 ### P3
 
 8. `00:00:00:00 to 00:00:11:00` (f0 to 330) Feel. Observed:
-   `viewer-or-person`. The spec's spring is meant to read as friendly;
+   `viewer-or-check`. The spec's spring is meant to read as friendly;
    whether 4.3 per cent overshoot does so at the button's size is a
    viewing call. Change: none yet; a person looks at f268 to f290. P3.
 
 ## Quality gate
 
-- Every note has a range, an input or `viewer-or-person`, a reason, a
+- Every note has a range, an input or `viewer-or-check`, a reason, a
   change with numbers and a priority; notes are sorted by priority, then
   by frame.
 - After the changes, re-run the failed measures and every measure the

@@ -112,7 +112,7 @@ A generated clip is footage to be matched, not a finished layer.
 - Motion blur and grain match the shot beside it
   ([compositing-basics.md](compositing-basics.md)).
 - Judge it as media-generation's judging file says; the pack's
-  `viewer-or-person` marker applies to smoothness.
+  `viewer-or-check` marker applies to smoothness.
 
 ## Worked mini-example
 

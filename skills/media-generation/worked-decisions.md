@@ -68,7 +68,7 @@ Options: five clips; one multi-shot call; template slideshow.
 Senior: plan the shots on paper; one multi-shot call from one start
 image is two steps (four calls at worst) against ten steps for five
 clips. Judge it as one clip; continuity is confirmed by the viewer if
-sure, otherwise a person (video-from-image.md).
+sure, otherwise a measured check (video-from-image.md).
 Junior: five clips, twenty calls at worst, and a jumpy sequence.
 
 ## 7. The voice-over that is too long

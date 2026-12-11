@@ -16,9 +16,10 @@ Can: render a preview encode to the platform's published settings
 (`encoding-settings` and the delivery files in [platform specs](
 ../../platform-specs/SKILL.md) hold the numbers; none are repeated
 here), and measure sampled frames before and after it. Cannot: watch on
-a phone, in sun, at full brightness, or judge feel. That is a person's
-step (the Creative Director, the account manager or the client, on a
-real phone), with a one-line instruction sheet.
+a phone or judge feel. The phone test is automated: the encode is
+played in Chromium on the throttled phone profile (390 by 844, touch),
+sampled frames are measured, and a viewer's report answers the
+fixed questions. Sun and full brightness are not tested; say so.
 
 ## The test, per platform (one preview encode each)
 

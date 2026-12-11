@@ -46,7 +46,7 @@ look as numbers and the skin and product checks there pass.
 The agent applies and records the numbers. A person looks at: skin on
 a phone screen in daylight, the whole video as a flip against the
 reference frames, and the grade on an uncalibrated laptop. Mark
-`viewer-or-person`. A reference display and viewing room are defined in
+`viewer-or-check`. A reference display and viewing room are defined in
 ITU-R BT.1886 and BT.2035; an office laptop is not one. [S15][S18]
 
 ## HDR and wide-colour sources

@@ -67,8 +67,9 @@ use the API flag.
    [judgment].
 4. No unrequested vocals; no lyric words you cannot read aloud to the
    client.
-5. No near-copy of a known song: a person listens for a recognisable
-   hook; if one is suspected, discard and do not publish [S12].
+5. No near-copy of a known song: the audio is matched against known
+  hooks by fingerprint; if a near-copy is suspected, if one is suspected,
+  discard and do not publish [S12].
 6. Level and balance: no clipping; low end controlled on small phone
    speakers [judgment].
 7. Fit with the voice and with the cut: bring it under the actual edit.

@@ -72,8 +72,8 @@ evidence. Lines 7, 8 and 9 carry the measure.
 - `pass`: the pass line above, every measured line has its number.
 - `return`: any test failed or any stop hit. For each failed line:
   the point and the one change that cures it.
-- `hold`: a check could not run (a real phone, a missing font). The
-  Arabic line is never held for a person.
+- `hold`: a check could not run (the throttled phone run, a missing
+  font). The Arabic line goes to the machine check and the panel.
 
 ## Failure modes
 

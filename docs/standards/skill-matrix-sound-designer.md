@@ -24,9 +24,11 @@ Tools named here:
   beat check. 81 tests passed on 2026-12-11, 2 skipped.
 - **delivery-profiles**: the platform loudness and audio checks.
 - **media-studio**: renders sound events into a composition.
-- **A native-listener panel**: two Gulf Arabic speakers who judge
-  accent, stress and naturalness. The agent reads numbers and does
-  not hear; this listen is a person's and no tool replaces it.
+- **The audio read-back**: speech-to-text of the export against the
+  script, loudness measured, the reader panel for Arabic wording and
+  dialect (`docs/standards/automated-review.md`). The agent reads
+  numbers and transcripts and does not hear; the read-back is the
+  gate and is not an ear.
 
 The agent counts as built only when every row has passed and the
 owner has seen the proof work (4en). Today no row has had that step.
@@ -59,18 +61,19 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
 - Mastery: the right register for the piece, Gulf or standard, with
   names, numbers and brand terms pronounced as a local would.
 - Proof task: voice twenty lines (prices, phone numbers, place names)
-  and have two Gulf speakers mark every error.
-- Measured by: the native-listener test sheet and the pronunciation
+  and read each back by speech-to-text and the reader panel.
+- Measured by: the voice test sheet and the pronunciation
   dictionary.
-- Pass line: 0 mispronounced names or numbers in 20 lines by both
-  listeners; every fix is saved to the dictionary. Reference: a
+- Pass line: 0 mispronounced names or numbers in 20 lines on the
+  read-back and the panel; every fix is saved to the dictionary. Reference: a
   published Arabic broadcast style guide.
 - State: partly built
 - Backed by: skills/sound-designer/playbooks/spoken-arabic.md,
   skills/sound-designer/frameworks/gulf-and-standard-arabic.md,
   skills/sound-designer/playbooks/native-listener-test.md,
   packages/media-gen/src/eleven-pron.ts
-- Gap: a dictionary helper exists; no native listen has been done.
+- Gap: a dictionary helper exists; the read-back runs on recorded answers
+  until the key is set (4eg).
 
 ### S03. Directing a take and pace
 
@@ -167,7 +170,7 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
   sound never explains a gap in the picture.
 - Proof task: play five films on a phone speaker and muted; list what
   is lost.
-- Measured by: the final listen sheet and a person's phone listen.
+- Measured by: the read-back sheet and the phone fold-down read-back.
 - Pass line: every film passes muted and on the phone speaker with 0
   lost lines; the review sheet records the device. Reference: public
   platform data on muted viewing.
@@ -175,7 +178,7 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
 - Backed by: skills/sound-designer/frameworks/phone-playback.md,
   skills/sound-designer/playbooks/sound-off-and-silence.md,
   skills/sound-designer/playbooks/final-listen.md
-- Gap: no tool plays on a phone; the listen is a person's.
+- Gap: no tool plays on a phone; the fold-down read-back stands in.
 
 ### S09. Dubbing an Arabic film
 

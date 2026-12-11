@@ -81,9 +81,8 @@ File: `choreography.md`
 What are the kinetic-type rules for Arabic?
 
 Expected answer: Never animate by character and never animate letter-spacing:
-letters join. Animate the word, the line or a mask, entering from the right; a
-person who reads Arabic confirms.
-File: `kinetic-type.md`
+letters join. Animate the word, the line or a mask, entering from the right; the
+machine Arabic check and reader panel confirm. File: `kinetic-type.md`
 
 ### Q11
 What may a logo reveal do when the guidelines forbid distortion, and what checks

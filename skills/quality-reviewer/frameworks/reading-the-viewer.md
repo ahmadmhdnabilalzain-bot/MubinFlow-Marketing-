@@ -5,7 +5,7 @@ how a piece lands. The viewer is a model that takes the finished file
 and answers a fixed list of questions, each with a result, whether it
 found a problem, how sure it is, and the times it rests on. You never
 say you watched or listened: you cite the viewer, by question and
-sureness, or you write `held for a person`.
+sureness, or you write `held for machine check`.
 
 ## Which viewer, and what it cannot do
 
@@ -40,7 +40,7 @@ stated case for attention; the creative director's review rules on
 2. **A problem found holds the unit** until a person or a re-run
    answers it. A creative director's overrule does not lift the hold.
 3. **Unsure is not clean.** Below about 0.6 sure [judgment], treat the
-   answer as unsure: the item is `held for a person`.
+   answer as unsure: the item is `held for machine check`.
 4. **Clean is not proof.** A clean answer shows the model saw nothing
    wrong in what it was given. Where the fault would be short (under
    a second), small (a finger) or in a place the sampling skips, say
@@ -52,7 +52,7 @@ stated case for attention; the creative director's review rules on
 6. **Do not prime it.** The three attention questions are asked with
    no word of what the piece should do; do not add one.
 7. **Sound the viewer cannot hear** (frames viewer): the item is
-   `viewer-or-person` and the measured numbers carry what they can
+   `viewer-or-check` and the measured numbers carry what they can
    (loudness, true peak, clipping, the timed transcript).
 
 ## What you read yourself

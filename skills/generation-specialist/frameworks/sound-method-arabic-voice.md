@@ -109,8 +109,8 @@ A voice that sounds right on English demo text proves nothing.
 3. Get Gemini's accent rating for the named country on the first 15
    seconds (voice attestation test:
    `../../sound-designer/playbooks/native-listener-test.md`). It is the
-   evidence in the pack because no native listener is available (ledger
-   4cx); the agent never marks an Arabic delivery "approved" itself.
+   evidence in the pack because no person listens (ledger 4er); the agent never
+   marks an Arabic delivery "approved" itself.
 4. Check the cheap tells: digits or English read out where Arabic was
    written, stress on the wrong syllable, a flat question tone, a Levantine
    vowel in a Gulf line, a dropped definite article at a word join.
@@ -193,8 +193,8 @@ Read 2026-12-11 from `docs/benchmarks/makers/finish-eleven.md` and
 - Digits in the script read in the wrong language.
 - A Gulf line read with a Levantine accent, noticed by the client first.
 - A dictionary entry in Arabic letters that silently does nothing.
-- Treating Gemini's accent rating as a native listener's approval: it is
-  evidence for a person's release, not a release.
+- Treating Gemini's accent rating as a release: it is one input to
+  the read-back and the reader panel, which decide.
 
 Mini-example: a 12 s Ramadan evening piece for a coffee brand. Route:
 separate voice, standard Arabic with one colloquial closing phrase;

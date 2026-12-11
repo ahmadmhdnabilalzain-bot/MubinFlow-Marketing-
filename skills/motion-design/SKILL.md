@@ -39,7 +39,7 @@ capture ([video-production](../video-production/SKILL.md)).
 
 An agent cannot watch a render. It checks from sampled frames,
 difference scores, the luminance series and file data (video-editing
-`inputs.md`), and marks the rest `viewer-or-person`, as that file
+`inputs.md`), and marks the rest `viewer-or-check`, as that file
 defines it; smoothness and feel are never asserted
 from stills (measuring-a-render.md).
 

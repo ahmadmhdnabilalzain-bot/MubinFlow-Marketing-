@@ -17,7 +17,7 @@ playbooks/mark-findings-and-unsure.md.
 
 ### Q3
 What six fields does a finding hold?
-Line, reader, reason, level, fix with gloss, person to confirm. File:
+Line, reader, reason, level, fix with gloss, automated check. File:
 playbooks/mark-findings-and-unsure.md.
 
 ### Q4

@@ -11,11 +11,12 @@ An agent can look at a sampled frame as a still picture: framing,
 exposure, focus, what is in shot, whether text is present and where.
 It cannot judge motion, sound, tone of voice or lip sync. Those are
 confirmed by the viewer's report (input 14) when one is given and sure
-about that item, otherwise by a person: write `viewer-or-person` at the
-step itself, with the timecode, never in a footnote. Exactly two things
-always stay with a person, written `person to confirm`: Arabic lettering
-on screen (letter joining and direction), and the final listen of a paid
-broadcast spot. `person to confirm` is used for those two only.
+about that item, otherwise by a measured check: write `viewer-or-check` at the
+step itself, with the timecode, never in a footnote. Two things are checked by
+machine, written `automated check`:
+Arabic lettering on screen (letter joining and direction), and a
+paid broadcast spot's read-back against its script. It is used for
+those two only.
 
 ## The confirmation rule
 
@@ -26,13 +27,13 @@ broadcast spot. `person to confirm` is used for those two only.
   a person.
 - Where a measured input and the viewer disagree, the measurement wins
   and the disagreement is written in the check report.
-- `viewer-or-person` is defined here once: the item is confirmed by the
-  viewer's report when one is given and sure, otherwise held for a
-  person. "Sure" means at or above the confidence threshold the host
+- `viewer-or-check` is defined here once: the item is confirmed by the
+  viewer's report when one is given and sure, otherwise held for
+  machine check. "Sure" means at or above the confidence threshold the host
   sets for the viewer; below it the item is held. Elsewhere in the pack
   the marker points back here. The check report's statuses are `pass`,
-  `fail`, `not checked: <input>`, `viewer confirmed`, `held for a
-  person`, `person to confirm` and `not applicable: <reason>` (the reason
+  `fail`, `not checked: <input>`, `viewer confirmed`, `held for
+  machine check`, `automated check` and `not applicable: <reason>` (the reason
   stated and itself checked from an input, final-check.md).
 - The viewer cannot close an item that is `not checked` for an input
   that could have measured it (flashing, loudness, mono fold-down): the
@@ -45,7 +46,7 @@ rate, constant or variable frame rate, fast-start layout, edit lists and
 channel layout; input 7 also holds a luminance histogram and a
 shadow-noise estimate per sampled frame; input 12 also holds the
 mono-sum loudness per stem and a long-term spectrum per stem. A test may
-rest only on something an input holds; otherwise it is `viewer-or-person`
+rest only on something an input holds; otherwise it is `viewer-or-check`
 or `not checked`.
 
 1. **Timed transcript with speakers**: every word with in and out
@@ -101,20 +102,20 @@ or `not checked`.
 
 ## Which decision needs which
 
-- Choosing takes: 1, 11, 2, 5. How a line sounds is `viewer-or-person`.
+- Choosing takes: 1, 11, 2, 5. How a line sounds is `viewer-or-check`.
 - Structure and paper edit: 1, 3.
 - Rhythm: 3, 11, 1; frames (2) for what each shot shows.
-- Cutting craft: 3, 10, 2; the feel of a cut is `viewer-or-person`.
+- Cutting craft: 3, 10, 2; the feel of a cut is `viewer-or-check`.
 - Dialogue clean-up: 4, 5, 1, 6. Whether it sounds natural afterwards
-  is `viewer-or-person`.
+  is `viewer-or-check`.
 - Mix and loudness: 4, 5, 6, 8, 12.
-- Sync: 9, 6; lip sync by eye is `viewer-or-person`.
+- Sync: 9, 6; lip sync by eye is `viewer-or-check`.
 - Colour correction: 2, 7, 6 (tags decide the starting point).
 - Grade: 2, 7, plus the brand colours as numbers.
 - Titles: 1, 2, 6 and the title sheet text as supplied.
 - Export: 6, then 4 and 8 re-measured on the exported file.
 - Flashing, flicker: 13, 3; motion and feel: 14.
-- Whatever needs ears or moving picture: 14, else a person.
+- Whatever needs ears or moving picture: 14, else a measured check.
 - Final check: all fourteen; each item names the input it used.
 
 ## When an input is missing
@@ -123,7 +124,7 @@ or `not checked`.
   `machine, unchecked`. Never choose between takes by guesswork; a take choice
   made on machine text is provisional until the viewer's report or a person has
   listened.
-- No frames: do not describe the picture. Write `viewer-or-person`
+- No frames: do not describe the picture. Write `viewer-or-check`
   with the timecodes to look at.
 - No loudness data: state no loudness. Give the measurement setting
   (a loudness filter in a code-driven renderer such as FFmpeg [S24])
@@ -136,28 +137,29 @@ or `not checked`.
   luminance series: the check
   item is `not checked: <input>`, never `pass`.
 - No viewer's report, or one that is unsure of an item: the item stays
-  `viewer-or-person` and is held for a person.
+  `viewer-or-check` and is held for machine check.
 - Proxy given, original needed: judge story, rhythm and titles on the
   proxy, never colour, noise or focus (media-management.md).
 
-## What stays with a person
+## What the machine checks
 
-- Always (`person to confirm`): Arabic lettering on screen, and the
-  final listen of a paid broadcast spot. A claim's sense is a person's
-  too, through the creative director.
-- Otherwise `viewer-or-person`: listening on laptop speakers, a phone
+- Always (`automated check`): Arabic lettering on screen (machine
+  Arabic check and reader panel), and a paid broadcast spot (speech-
+  to-text read-back against the script, loudness measured). A claim's
+  sense goes through the creative director.
+- Otherwise `viewer-or-check`: listening on laptop speakers, a phone
   speaker and earphones; moving picture; taste once numbers pass
   (whether a laugh lands, whether a pause is too long). The agent
-  proposes; the viewer's report confirms when sure, else a person.
+  proposes; the viewer's report confirms when sure, else a measured check.
 - Colour: a viewer does not see a calibrated screen either, so absolute
   colour accuracy of a product is checked against the brand's hex values
-  by input 7; a look's feel is `viewer-or-person`.
+  by input 7; a look's feel is `viewer-or-check`.
 
 ## Failure modes
 
 - Reporting a loudness from a file never measured: carry the number and
   the tool that gave it.
 - Judging a take from the transcript alone: the words can be right and
-  the delivery wrong; mark the key lines `viewer-or-person`.
+  the delivery wrong; mark the key lines `viewer-or-check`.
 - Treating a shot detector as complete: dissolves and fast motion fool
   it; compare its count with the paper edit.

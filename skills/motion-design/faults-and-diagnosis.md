@@ -3,7 +3,7 @@
 Read when a render looks wrong, or a check has failed. Each fault
 gives the symptom in the data, the cause to test first, and the
 exact change. Measures are in [measuring-a-render.md](measuring-a-render.md);
-what a person must still see is `viewer-or-person`. A fix is
+what a person must still see is `viewer-or-check`. A fix is
 re-checked with the same input that found the fault, plus every
 input it could touch. Thresholds are starting points. [judgment]
 
@@ -104,7 +104,7 @@ flashes below the thresholds; the area test is a combined flashing
 area of at most 25 per cent of a 10 degree field of view, which the
 guidance sets as a 341 by 256 pixel block on the reference screen
 [S22]. Run the luminance series and report flashes per second and
-the share of the frame changed. Looking at it is `viewer-or-person`.
+the share of the frame changed. Looking at it is `viewer-or-check`.
 
 ## Banding, softness, shimmer
 

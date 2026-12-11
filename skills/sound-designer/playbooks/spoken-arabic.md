@@ -32,8 +32,8 @@ and the `arabic-editor`'s verdict.
 6. Check the transcript: speech-to-text on the take against the script.
    A name read wrong is a fail, not a nuance.
 7. Final: the `arabic-editor` listens through the transcript and
-   transliteration; the lettering and the final listen are held for a
-   person ("Still to confirm"). Done when the open items say so.
+   transliteration; the lettering and the final listen are held for
+   machine check ("Still to confirm"). Done when the open items say so.
 
 ## Decision points
 

@@ -46,7 +46,7 @@ typing, not judgment.
    Adobe or Studio seats (LEDGER 4bv); the person brings theirs and
    returns a caption file and the render.
 5. **Nothing connected.** Silence gaps of 0.2 s or more as phrase bounds,
-   exactly as reading time says, each marked `person to confirm`.
+   exactly as reading time says, each marked `automated check`.
 
 State in the `video-deliverable` which route made the times. Never write
 "auto-captioned" with no route.
@@ -112,7 +112,7 @@ go in as key terms. The words come back; "laser" is right, a treatment
 name is spelled wrong, and a figure "ثلاثة أسابيع" came back as "3". Read
 against the voice, the name is corrected from the approved copy, the figure
 set to the brand sheet's form. Claims on screen equal the claims log; no
-caption adds one. Every Arabic line is listed as `person to confirm`; Dr
+caption adds one. Every Arabic line is listed as `automated check`; Dr
 Reem's turnaround is the claims approver's, not yours.
 
 ## Output

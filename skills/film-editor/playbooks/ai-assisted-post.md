@@ -42,7 +42,7 @@ judged for fit and logged before it enters a cut or a file.
    the input, the output id. Done when no AI step is unnamed.
 2. Look: stills at the start, middle and end of each clip and at each join,
    up to 12 a call [S19]; for motion faults the agent cannot see, ask for
-   a viewer's report (`viewer confirmed`) or write `held for a person`.
+   a viewer's report (`viewer confirmed`) or write `held for machine check`.
    You judge from measures and stills; state that.
 3. Fix or cut: an AI cut that changes a meaning goes back to the source
    words; a clip with a fault is hidden by the edit or returned with the
@@ -78,8 +78,8 @@ judged for fit and logged before it enters a cut or a file.
 ## UAE specifics
 
 Arabic text a tool made on screen is garbled more often than English;
-treat every generated Arabic word as a fault until a person who reads it
-clears it. Dress, gesture and setting are judged in the cultural check
+treat every generated Arabic word as a fault until a blind model reader of that
+language clears it. Dress, gesture and setting are judged in the cultural check
 (uae.md, A13). A real person's face or voice synthesised needs written
 release first (people consent in media).
 

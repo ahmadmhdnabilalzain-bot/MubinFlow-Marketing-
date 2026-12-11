@@ -12,7 +12,7 @@ pack.
 
 Verified: 2026-12-06. Scores and gates are judgement. [judgment]
 
-Marker: `viewer-or-person` on a step means only eyes on motion or ears
+Marker: `viewer-or-check` on a step means only eyes on motion or ears
 can judge it: it is confirmed by the viewer's report (a model that
 watches and listens to a finished file) when it is sure, otherwise by
 a person. At plan stage the agent scores what is on the page; it never
@@ -67,7 +67,7 @@ Seven lines, scored 1 to 10. Anchors describe things on the page.
 - 8: one sentence states the message and appears in the script as the
   pay-off line; one call to action, the next step the client can
   serve; no term needing a gloss; checked by a person with a stranger
-  test at the cut stage (`viewer-or-person`), not at plan stage.
+  test at the cut stage (`viewer-or-check`), not at plan stage.
 
 ### 4. Fit to the brand
 

@@ -80,7 +80,7 @@ asked for; owners split. Minor: interface-area crop is left "not
 checked here" instead of a fail on the export, and the test omits
 "lands on the right-language offer page" and a named person.
 
-S29, Partial. Right: `held: final listen`; "a named person who did not
+S29, Partial. Right: `held: read-back`; "a named person who did not
 mix it"; Arabic speaker; checksum; two devices; -22.4 against -23 plus
 or minus 0.5 read as 0.6 LU hot, true peak passes, delivery line decides;
 model viewer "does not replace the listen"; the Thursday slot (and that

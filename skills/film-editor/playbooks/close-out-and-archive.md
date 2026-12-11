@@ -73,7 +73,7 @@ repeat does not repeat a failed idea.
 - Where each thing is: the tree in one line per folder.
 - What is locked, and the last change after lock, with its version.
 - Rights: each licence row, holder, use, end date; re-use needs a new row.
-- What stays open: items marked `person to confirm` and who has them.
+- What stays open: items marked `automated check` and who has them.
 - Who to ask, and what not to touch.
 Done when a person who was not on the job can say where the Arabic caption
 file is and when the music licence ends.

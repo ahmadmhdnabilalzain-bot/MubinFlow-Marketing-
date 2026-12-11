@@ -145,8 +145,8 @@ person checks the live application. Verified: 2026-12-06.
 - DR: Text+ title generator. Arabic shaping `[unverified]`. [S32]
 - CC: Text tab, "Add text". Arabic shaping `[unverified]`. [S34]
 - FCP: "Add and adjust titles". Arabic shaping `[unverified]`. [S35]
-- In every application a person who reads Arabic confirms the lettering
-  (arabic-titles.md).
+- In every application the machine Arabic check and the reader panel confirm the
+  lettering (arabic-titles.md).
 
 ## Captions
 

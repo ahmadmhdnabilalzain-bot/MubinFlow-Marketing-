@@ -296,4 +296,4 @@ print('focus distance m', round((cam.location - focus.location).length, 2),
 - Field of view of the camera against the plate's.
 - Projected pixel of a known point against its measured position in
   the plate, within 2 pixels.
-- Whether the light feels natural is `viewer-or-person`.
+- Whether the light feels natural is `viewer-or-check`.

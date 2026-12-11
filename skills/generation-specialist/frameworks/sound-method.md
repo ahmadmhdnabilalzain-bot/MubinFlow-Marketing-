@@ -60,8 +60,9 @@ the first layer that is wrong; do not reword the layer below.
    sentence, the script as spoken, the marks the model reads. Done when
    a stranger could say what is heard at each second from the words.
 5. **Dialect.** Language, register and accent of any speech or song:
-   Gulf or standard Arabic, English with a Gulf listener. Done when a
-   native listener has attested the line (Arabic voice file).
+   Gulf or standard Arabic, English with a Gulf listener. Done when the
+   read-back and the reader panel have passed the line (Arabic voice
+   file).
 
 Typical fault by layer: a pretty track that says nothing (intent); music
 that swells over the price (beats); a voice at the wrong length because

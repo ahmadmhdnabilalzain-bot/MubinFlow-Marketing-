@@ -117,4 +117,4 @@ exact colour. [judgment]
 Compare crops at 100% of three frames with and without each effect;
 write what the effect added. An effect with no written reason is
 removed. Sharpness, bloom taste and grain look are
-`viewer-or-person`.
+`viewer-or-check`.

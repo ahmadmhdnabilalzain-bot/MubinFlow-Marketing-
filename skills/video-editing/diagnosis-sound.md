@@ -5,8 +5,8 @@ too loud or quiet after upload, or out of sync. Same form as
 diagnosis-picture.md: symptom, cause, test, fix, causes cheapest first.
 A test rests only on something an input holds (input 5 includes clicks;
 input 12 includes the mono-sum loudness and a long-term spectrum per
-stem); otherwise it is `viewer-or-person` or `not checked`.
-`viewer-or-person` is defined in inputs.md. Numbers are starting
+stem); otherwise it is `viewer-or-check` or `not checked`.
+`viewer-or-check` is defined in inputs.md. Numbers are starting
 points. [judgment]
 
 ## Noise (hiss, room, traffic)
@@ -16,7 +16,7 @@ points. [judgment]
   stretch; signal-to-noise (loudest speech minus floor,
   dialogue-cleanup.md). Under 12 dB: not savable.
 - Fix: reduce 6 to 12 dB on the voice track only; high-pass; another
-  take; re-record. Whether artefacts are audible is `viewer-or-person`.
+  take; re-record. Whether artefacts are audible is `viewer-or-check`.
 
 ## Hum and buzz
 
@@ -26,7 +26,7 @@ points. [judgment]
   multiples.
 - Fix: narrow notches at those frequencies, 12 to 24 dB, high-pass
   (dialogue-cleanup.md). Whether the voice sounds hollow afterwards is
-  `viewer-or-person`.
+  `viewer-or-check`.
 
 ## Clipping, distortion and overshoot after encoding
 
@@ -48,7 +48,7 @@ points. [judgment]
   (mixing-and-loudness.md).
 - Fix: slow the release (80 to 150 ms voice, 300 to 600 ms ducking);
   lower the ratio; stop at 6 dB of reduction; join duck gaps under 0.6 s.
-  Whether pumping is audible is `viewer-or-person`.
+  Whether pumping is audible is `viewer-or-check`.
 
 ## Thin or boomy speech
 
@@ -58,7 +58,7 @@ points. [judgment]
   100 to 300 Hz (thin) or a peak there (boomy).
 - Fix: thin: lower the high-pass to 80 Hz, add 2 to 3 dB at 120 to 200
   Hz, remove a cut at 200 to 400 Hz; boomy: cut 3 dB at 200 to 400 Hz.
-  How speech sounds on a phone speaker is `viewer-or-person`.
+  How speech sounds on a phone speaker is `viewer-or-check`.
 
 ## Sibilance, plosives and room echo
 
@@ -66,7 +66,7 @@ points. [judgment]
   kHz well above 1 to 3 kHz; fix with a de-esser (sound-finishing.md).
 - Plosives ("p", "b" thumps): input 12 spectrum with a burst below 120
   Hz at word starts; fix with a short high-pass on the syllable.
-- Room echo: not measured by any input; `viewer-or-person`. Fix: a
+- Room echo: not measured by any input; `viewer-or-check`. Fix: a
   close-mic take, a light room tone bed, or text (problem-solving.md).
 
 ## Voice on one channel only
@@ -102,7 +102,7 @@ points. [judgment]
   peaks near the ceiling that the encoder clipped. Test: input 4 and
   input 8 of the file as sent against the target (the targets are in
   loudness-standards.md); the platform's playback is outside the file:
-  `viewer-or-person`.
+  `viewer-or-check`.
 - Fix: deliver near the target with true peak at or under -1 dBTP; do not
   chase loudness above the platform's level.
 
@@ -122,7 +122,7 @@ points. [judgment]
      audio and video streams differ by more than 1 frame.
 - Fix: convert variable frame rate once; convert sample rate once;
   re-sync in pieces or stretch by the measured ratio
-  (sync-and-multicam.md). Lip sync by eye is `viewer-or-person`.
+  (sync-and-multicam.md). Lip sync by eye is `viewer-or-check`.
 
 ## Failure modes
 

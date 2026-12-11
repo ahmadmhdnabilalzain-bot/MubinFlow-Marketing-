@@ -24,7 +24,7 @@ and after files; the signed `rough-cut` and `generation-plan`.
 3. For each block write:
    - `work`: the kind (cut-out, placement, relight, removal, track,
      graphic, repair, enlarge, frames), the method in one line, the
-     measures and their numbers, and `held for a person` with frame
+     measures and their numbers, and `held for machine check` with frame
      ranges where something is not finished;
    - `before` and `after`: references to files or frame sheets of the
      same frames, so a reader can compare without opening the tool.

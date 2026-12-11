@@ -10,7 +10,7 @@ of those is restated here. This file says how the five layers change
 when the script reads right to left, and why. Gulf pictures and
 settings (dress, places, seasons) are another unit's work and are not
 covered. An agent cannot judge Arabic shaping from a frame: every Arabic
-row is `person to confirm`.
+row is `automated check`.
 
 Evidence: the pack files named, and the sample files dated 2026-12-10.
 Their motion-graphics rows name no Arabic text, so nothing below is
@@ -112,7 +112,8 @@ generation must never be asked for
 1. Set every Arabic word in code, from the client's text file, in the
    client's font, with direction set per line.
 2. Ask the model for a clear area, never for the text.
-3. After rendering, a person who reads Arabic checks every Arabic row.
+3. After rendering, the machine Arabic check and the reader panel check every
+  Arabic row.
 4. A machine can check that the text is present, where it sits, its
    contrast and its size against the floor; it cannot check that it is
    right.

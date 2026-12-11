@@ -67,8 +67,8 @@ shots. Measure the lean of a vertical edge in degrees across the pan:
 more than 1 degree is visible. [judgment] Repair needs the sensor's
 readout time or an estimate by the tool; set the tool's rolling-
 shutter correction before stabilising, not after. A heavy repair
-leaves its own wobble: say so and have a person watch (`person to
-confirm`). Prevention is cheaper: a locked camera, a slower pan, a
+leaves its own wobble: say so and have a person watch (`automated
+check`). Prevention is cheaper: a locked camera, a slower pan, a
 gimbal.
 
 ## Clean plates and object removal

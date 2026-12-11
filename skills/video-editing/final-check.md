@@ -2,7 +2,7 @@
 
 Read before any edit goes to sign-off. Output: a check report
 (artifacts-sound-and-delivery.md). Every item is `pass`, `fail`,
-`not checked: <missing input>`, `viewer-or-person` or `not applicable:
+`not checked: <missing input>`, `viewer-or-check` or `not applicable:
 <reason>`, with evidence. An item is `not applicable` only when its reason
 is stated and checked from an input (for example "no audio stream",
 input 6 channel layout); an applicable item with no input is `not
@@ -19,10 +19,10 @@ starting points [judgment] unless a source is cited.
 2. **From sampled frames** (the agent looks at stills): 1, 4, 5, 6, 20,
    21, 25, 32.
 3. **Needs the viewer or a person** (ears, moving picture,
-   `viewer-or-person`): 29, the sync of 25, the final file in 24, and any
-   such item above. Always a person (`person to confirm`): the Arabic
+   `viewer-or-check`): 29, the sync of 25, the final file in 24, and any
+   such item above. Always a person (`automated check`): the Arabic
    lettering in 21, the sense of 22 and 26 (law, through the creative
-   director), and a paid broadcast spot's final listen. After all items,
+   director), and a paid broadcast spot's script read-back. After all items,
    the ten questions of the final review.
 Fix in that order too: re-run the failed items after every fix, plus
 every item the fix could touch.
@@ -55,7 +55,7 @@ never delivered.
 4. **Pace**: no stretch with no change longer than the format allows
    (rhythm-by-format.md). Evidence: input 3 and 11 against the table.
 5. **Continuity**: wardrobe, props, light, set across a scene (frames
-   at joins). `viewer-or-person` where doubtful.
+   at joins). `viewer-or-check` where doubtful.
 6. **Safe zones**: titles inside the destination's safe zone (platform-
    specs); broadcast graphics inside 5 per cent. [S7]
 7. **Frame size and rate** match the delivery sheet (input 6).
@@ -70,7 +70,7 @@ never delivered.
    [judgment]
 10. **Sync**: input 9 within 1 frame of the project frame rate (40 ms
     at 25 fps, 42 ms at 24 fps); over that is a fail. [judgment] Lip
-    sync by eye is `viewer-or-person`.
+    sync by eye is `viewer-or-check`.
 11. **Loudness**: measured on the exported file against the target
     (loudness-standards.md): integrated, true peak, and for adverts
     short-term maximum (input 4). Evidence: numbers and tool.
@@ -91,7 +91,7 @@ never delivered.
 15. **Shot match**: luma within 3 per cent, white balance within 150 K,
     saturation within 5 per cent between shots of one scene (input 7,
     colour-correction.md). [judgment] A visible jump when flipping two
-    frames is `viewer-or-person`.
+    frames is `viewer-or-check`.
 16. **Skin**: average hue within about 10 degrees of the skin line
     (input 7); no one grey or orange. [judgment]
 17. **Tags** on the export match the sheet (input 6); BT.709 for SDR.
@@ -108,7 +108,7 @@ never delivered.
     reading-time formula (rhythm-by-format.md).
 21. **Direction**: Arabic rows `rtl` in the title sheet; the frames show
     the text present and where; whether the letters join and read
-    correctly is `person to confirm` (a person always).
+    correctly is `automated check` (a person always).
 22. **Legal lines**: the lines the compliance pack requires are on
     screen for the time needed, and no claim exceeds the approved copy;
     a regulator's approval, where required, is on file.
@@ -119,9 +119,9 @@ never delivered.
     cover over 25 per cent of the screen. [S17] Use input 13 (flashes
     per second and the share of frame that changes). Without input 13:
     `not checked`; sampled frames cannot count flashes. Confirm the
-    finished file `viewer-or-person`.
+    finished file `viewer-or-check`.
 25. **Captions** match the audio and sit inside safe zones
-    (video-production captions.md); sync `viewer-or-person`.
+    (video-production captions.md); sync `viewer-or-check`.
 26. **Disclosure**: AI-made or altered content is labelled as the
     platform and law require (video-production ai-video.md).
 
@@ -129,7 +129,7 @@ never delivered.
 
 27. **File probe** matches the delivery sheet line by line.
 28. **Name** follows the creative file pattern (media-management.md).
-29. **Plays** on a phone, a laptop and a TV: `viewer-or-person`.
+29. **Plays** on a phone, a laptop and a TV: `viewer-or-check`.
 30. **Clean version** exported if the repurposing plan needs one.
 
 ## Release safeguards
@@ -144,7 +144,7 @@ never delivered.
 32. **Nothing private or confidential is on screen.** Frames of screens,
     documents, notices and faces (input 2) are listed with what each shows;
     each identifiable face has a consent id on the delivery sheet (item
-    23); small text in a frame is read by `viewer-or-person`. Evidence:
+    23); small text in a frame is read by `viewer-or-check`. Evidence:
     frame ids and what is visible, with consent ids.
 33. **The claims in words and on screen match the claims log of the
     copy.** Every claim in the transcript (input 1), the title sheet and
@@ -189,7 +189,7 @@ where the reason holds and an input shows it.
   stay the same across shots), 16 (skin), 31 (the product shown as it is: a
   generated product drifts), 23 (no real person's likeness or voice
   without written consent) and 26 (disclosure). Artefacts (hands, garbled
-  text or logos, impossible objects) are `viewer-or-person`; generated text
+  text or logos, impossible objects) are `viewer-or-check`; generated text
   on screen is compared as strings (item 19).
 
 ## The final review
@@ -200,9 +200,9 @@ piece; each question rests on an input, the viewer's report (input 14),
 or a person. Record the answer and its basis in the check report.
 1. Would the intended viewer understand the message without the brief?
    Inputs 1 and 2 (the mute test in variants-and-sound-off.md) and the
-   viewer's report; `viewer-or-person`.
+   viewer's report; `viewer-or-check`.
 2. Is there a compelling reason to keep watching? The hook line of the
-   scoring sheet (inputs 1, 2, 3); `viewer-or-person`.
+   scoring sheet (inputs 1, 2, 3); `viewer-or-check`.
 3. Does every shot earn its place? Input 3 against the roles in the
    selects log: every shot has a `use`; a shot with none is listed.
 4. Does the content deliver what the opening promises? The opening
@@ -211,11 +211,11 @@ or a person. Record the answer and its basis in the check report.
 5. Is the product or service represented honestly? Item 31, and item 33
    for the claims.
 6. Does it feel like the intended brand? Grade notes, input 7 and the
-   brand file; the feel is `viewer-or-person`.
+   brand file; the feel is `viewer-or-check`.
 7. Is any part awkward, generic, artificial, confusing or unnecessary?
-   The viewer's report (input 14); `viewer-or-person`.
+   The viewer's report (input 14); `viewer-or-check`.
 8. Would it still work on an ordinary mobile device? Items 7, 14 and 29,
-   inputs 6 and 12; `viewer-or-person` for the phone itself.
+   inputs 6 and 12; `viewer-or-check` for the phone itself.
 9. Is the call to action obvious and achievable? Input 1 and the frames
    for its text, hold and place; that the link, offer or number works is
    checked by the account manager.
@@ -232,12 +232,12 @@ Any answer that is not a clear yes returns the cut with notes
 - Count `not checked` items in the report summary; a report with none
   and none of inputs 8 to 14 is suspect.
 - A fail states the fix and the owner (agent or person).
-- Items that need ears or moving picture (`viewer-or-person`, defined in
+- Items that need ears or moving picture (`viewer-or-check`, defined in
   inputs.md) are
   confirmed by the viewer's report (input 14) when one is given and sure;
-  cite its item, range and sureness; otherwise a person. Arabic
-  lettering and the final listen before a paid broadcast delivery are
-  always a person's (`person to confirm`).
+  cite its item, range and sureness; otherwise a measured check. Arabic
+  lettering and the script read-back before a paid broadcast delivery are
+  machine checks (`automated check`).
 - Where a measured input and the viewer disagree, the measurement wins
   and the disagreement is written in the check report.
 - Guidance for marketers, not legal advice; confirm with the regulator

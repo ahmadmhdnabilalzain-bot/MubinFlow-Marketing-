@@ -25,11 +25,11 @@ follow a score use [feedback-notes.md](feedback-notes.md).
    `inputs.md`) and cites the value. A line whose inputs are not held
    is `not scored`; never guess.
 3. A line that needs moving picture is `provisional`: score what the
-   measures support, write `viewer-or-person`, and keep it provisional
+   measures support, write `viewer-or-check`, and keep it provisional
    until the viewer's report (input 14) is sure about it
-   (`viewer confirmed`) or a person confirms (`held for a person`
-   until then). Arabic lettering always needs a person
-   (`person to confirm`).
+   (`viewer confirmed`) or a person confirms (`held for machine check`
+   until then). Arabic lettering is checked by machine
+   (`automated check`).
 4. A line at 3 or below returns the piece for that line.
 5. The motion work meets its floor when no hard gate failed, every line
    is at 6 or more, none is `not scored` or provisional, and the total
@@ -178,7 +178,7 @@ arithmetic ([product-and-hook-frame.md](product-and-hook-frame.md),
 ## Not scored: feel
 
 Smoothness, weight, snap and charm cannot be scored from stills,
-scores or a spec. Write `viewer-or-person` and say what to look at (the
+scores or a spec. Write `viewer-or-check` and say what to look at (the
 timecodes). When the viewer's report is given with its sureness, cite
 it; where a measure and the report disagree, the measure wins and the
 note says so.

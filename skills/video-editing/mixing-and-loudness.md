@@ -3,8 +3,8 @@
 compressing. The loudness targets are in
 [loudness-standards.md](loudness-standards.md). Inputs: loudness per clip,
 clipping data, technical data ([inputs.md](inputs.md)). Settings are starting
-points. [judgment] The viewer's report or a person confirms by ear. Output: a
-mix sheet (see artifacts-sound-and-delivery.md).
+points. [judgment] The viewer's report or speech-to-text read-back confirms.
+Output: a mix sheet (see artifacts-sound-and-delivery.md).
 
 ## Order of work
 
@@ -41,7 +41,7 @@ stated. [judgment]
   below; no more than one accent per 3 seconds.
 - Broadcasters complain of unclear speech under music, so dialogue stays the
   priority. [S23] A listener (the viewer's report or a person) hears consumer
-  equipment as a first-time viewer would; `viewer-or-person` that speech needs
+  equipment as a first-time viewer would; `viewer-or-check` that speech needs
   no effort. If the measured gap is under 12 dB, lower the music first.
 
 ## Ducking
@@ -97,7 +97,7 @@ Compression turns down the loud parts so quiet parts can be heard.
 - Small speakers drop bass: do not rely on low notes for the effect or
   the mood; add harmonics (a light boost at 150 to 250 Hz on the music
   stem) so the part is heard. [judgment]
-- Listening on a phone speaker before sign-off is `viewer-or-person`.
+- Listening on a phone speaker before sign-off is `viewer-or-check`.
 
 ## Gain staging, headroom, surround and monitoring
 
@@ -119,9 +119,9 @@ Compression turns down the loud parts so quiet parts can be heard.
   loudness.
 - **Monitoring**: the agent cannot monitor. It uses inputs: the mono sum
   (8), stem levels and spectra (12), loudness (4). How the mix sounds on
-  headphones, a speaker and a phone speaker is `viewer-or-person`; ask for
-  all three before sign-off, and the final listen of a paid broadcast spot
-  is a person's (`person to confirm`).
+  headphones, a speaker and a phone speaker is `viewer-or-check`; ask for
+  all three before sign-off, and a paid broadcast spot is read back by
+  speech-to-text against its script (`automated check`).
 
 ## Failure modes
 
@@ -132,5 +132,5 @@ Compression turns down the loud parts so quiet parts can be heard.
 - Fades that bury the last word: keep the voice level until the word
   ends, then fade.
 - Over-processing one clip so it sounds from another room: apply the
-  same chain to clips of one scene and `viewer-or-person` the match
+  same chain to clips of one scene and `viewer-or-check` the match
   by ear.

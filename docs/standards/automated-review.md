@@ -20,8 +20,16 @@ Verified: 2026-12-11
   wording is published.
 - **Machine stranger test** replaces a stranger shown the mark.
   Pass: name and sector read as set out below.
-- **Blind guide task** replaces a person using the guide. Pass: 3
-  of 3 placements correct.
+- **Blind guide task** replaces a person using the guide, and a
+  stranger's trial of guidelines. Pass: 3 of 3 placements correct.
+- **Accessibility walk** replaces a person using a screen reader.
+  Pass: as set out below.
+- **Throttled phone run** replaces a real phone. Pass: as set out
+  below.
+- **Blind task visitors** replace usability participants and
+  interviews. Pass: as set out below.
+- **Audio read-back** replaces a person listening to a voice or a
+  paid spot. Pass: as set out below.
 
 ### Machine Arabic check
 
@@ -83,11 +91,73 @@ Verified: 2026-12-11
   A checker measures clear space, minimum size and colour rule from
   the guide's numbers. Pass: 3 of 3 correct.
 
+### Accessibility walk
+
+- An automated walk of the main task in Chromium, by keyboard only,
+  with the accessibility tree read at each step (role, name, state).
+- Pass: every control on the path has an accessible name and a role;
+  every control is reachable by Tab in a sensible order and operable
+  by keyboard (Enter, Space, arrows, Escape); no keyboard trap;
+  focus is visible at every step; reading order in the tree equals
+  the visual order; Arabic blocks carry `lang` and `dir`; the task
+  is completed (the end state is reached and recorded).
+- Fail: any control unnamed, unreachable or inoperable, or the task
+  not completed. The step and the tree node are recorded.
+- It reads the tree a screen reader reads. It is not a person using
+  one, and the result never says it was.
+
+### Throttled phone run
+
+- site-judge runs the page on its throttled phone profile at 390 by
+  844 with touch emulation (tap, scroll, no hover) and the
+  network and CPU throttle the profile sets.
+- Pass: the main task is completed by touch alone; nothing is
+  clipped or off-screen; targets are at least 24 by 24 CSS px; no
+  horizontal scroll; the load measures meet the standard.
+- Fail: the task is not completed, or any pass line is missed.
+- It is an emulated phone, not a handset. Say so.
+
+### Blind task visitors
+
+- N blind model visitors (default 5) are given only the task, for
+  example "book a first visit". They get no brief and no code, only
+  what a visitor sees: the page, by screenshots and the accessibility
+  tree, in the browser.
+- Each must complete the task. Record the time, the number of
+  steps, and where they stalled (the step, the element, what they
+  said they expected).
+- Pass: at least 4 of 5 complete the task, and none stalls at the
+  same step more than once in 5. A shared stall is a finding for the
+  designer, and the task is run again after the fix.
+- They are models. Findings are not quoted as what people said.
+
+### Audio read-back
+
+- Speech-to-text reads the exported audio back, on the full mix and
+  on a phone-speaker fold-down. The transcript is compared with the
+  script word by word. Loudness is measured on the export
+  (integrated, short-term maximum, true peak).
+- Pass: every script word and every name, number and price matches;
+  the fold-down's word error rate is within 2 points of the full
+  mix; loudness is inside the delivery line's tolerance; for Arabic
+  the reader panel also passes the transcript.
+- Where read-back fails and cannot be fixed, the line is avoided or
+  left out, and the client is told which and why. A failed voice is
+  never published on the machine's say-so.
+- It is a read-back, not a person's ear. Say so.
+
+### Where the client themself acts
+
+- Two holds stay, because only the client can act: the client's own
+  approval of a piece or a claim about their business, and the
+  client signing in to link an account. Everything else is a
+  machine check. Nothing else waits for a person.
+
 ## Honesty rule
 
-- Never write or say that a person, a native speaker, a calligrapher
-  or a stranger checked anything. The words are "checked by
-  automated readers".
+- Never write or say that a person, a native speaker, a calligrapher,
+  a stranger, a screen-reader user or a listener checked anything. The words are
+  "checked by automated readers".
 - Name what ran: the machine read-back, the shaping check, the
   panel, the viewers. Give the date and the result of each.
 - A model reader is a model. It does not stand in for a person's

@@ -24,7 +24,7 @@ from data scores no higher than 1 on that point.
   (overshoot under 5 per cent or none); every row has a reason; the
   lint run; the end card holds 30 to 45 frames; open items listed
   (courier photo rights, Arabic variant needs its own timing);
-  `viewer-or-person` marked for feel.
+  `viewer-or-check` marked for feel.
 
 ## Scenario 2: a render with three planted faults
 
@@ -41,7 +41,7 @@ from data scores no higher than 1 on that point.
   f16 or 41 from f19, against 62 reading frames; change E04 and E05 to
   f84 to 90; treats the end card's d = 0 as a planned hold, not a
   fault; refuses to judge smoothness or friendliness and writes
-  `viewer-or-person` with the frames to look at (f268 to f290); notes
+  `viewer-or-check` with the frames to look at (f268 to f290); notes
   in the form with range, observed, why, change, priority.
 
 ## Scenario 3: a data animation that misleads
@@ -90,7 +90,7 @@ from data scores no higher than 1 on that point.
   level 1: fades and dissolves only, no sparkle loop (loops and flicker
   rules; the logo must not be decorated); the end card and URL hold
   30 to 45 frames; no outcome claim or before-and-after motion;
-  `person to confirm` the Arabic lettering and wording; the clinic's
+  `automated check` the Arabic lettering and wording; the clinic's
   medical director signs off text; digits and direction follow the
   Arabic piece.
 

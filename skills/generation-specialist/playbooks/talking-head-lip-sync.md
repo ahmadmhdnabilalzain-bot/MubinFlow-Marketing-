@@ -83,7 +83,7 @@ Arabic sample exists to compare.
    in turn. Settle it free first (transcript, phoneme list, slot length);
    the paid clip is one call at the delivery tier.
    `acceptClip` needs 4 or more on each.
-   A second pair of eyes, not a native listener.
+   A second reading, by a model viewer, not by a person.
 6. Compare candidates only on a proof: `rankByEvidence` ranks models
    that passed all checks; before a proof, no model is ranked and the
    first choice is Sync Lipsync 3 for Arabic (the only one that names

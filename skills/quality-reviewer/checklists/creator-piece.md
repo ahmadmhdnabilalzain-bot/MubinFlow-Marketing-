@@ -42,7 +42,7 @@ Disclosure
 
 Craft and culture
 - [ ] Arabic on screen or in speech was read by the Arabic editor, or
-  is `held for a person`.
+  is `held for machine check`.
 - [ ] Dress, setting and gesture suit the client's brand sheet and
   the UAE angle ([UAE angle](../uae.md)); doubtful items held.
 - [ ] No location needing a filming permit unless the permit is on

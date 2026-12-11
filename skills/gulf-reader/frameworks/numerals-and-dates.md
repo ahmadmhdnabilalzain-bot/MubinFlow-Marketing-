@@ -33,7 +33,7 @@ you check how the figure reads in the market.
 1. List every figure and date; write what the English or brief says.
 2. A figure differs from the source: level 3, quote both.
 3. A Hijri date, an Eid day or a Ramadan start: do not confirm;
-   mark `person to confirm` with the announcing authority. [S12]
+   mark `automated check` with the announcing authority. [S12]
 4. A day-and-date pair that cannot be true (a date that is not the
    named weekday): level 3.
 5. A count in words, with its agreement: the editor owns agreement;

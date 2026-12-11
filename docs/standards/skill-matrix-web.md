@@ -89,7 +89,7 @@ Built: 0 rows. Partly built: 16. Not built: 8. Rows: 24.
 - Mastery: WCAG 2.2 AA met by construction: contrast, focus, names,
   keyboard order, reduced motion, Arabic reading order.
 - Proof task: build a three-page site, then drive it by keyboard only
-  and with a screen-reader outline.
+  and walk the accessibility tree.
 - Measured by: an axe-core run (MPL-2.0, run only, not bundled) in
   site-judge, plus the website sheet's accessibility row.
 - Pass line: zero serious or critical axe findings on every page;
@@ -300,9 +300,9 @@ Built: 0 rows. Partly built: 16. Not built: 8. Rows: 24.
 ### W17. Phone
 
 - Mastery: designed for the thumb first: tap targets, safe areas,
-  light effects, no hover-only meaning, real devices tested.
-- Proof task: take the site through the phone preset and one real
-  phone, checking every control and effect.
+  light effects, no hover-only meaning, the phone profile run.
+- Proof task: take the site through the phone preset and the
+  throttled phone profile with touch, checking every control and effect.
 - Measured by: site-judge phone run; a tap-target test.
 - Pass line: every target at least 44 px; no horizontal scroll at
   360 px; LCP under 2.5 s on the phone preset on slow 4G.

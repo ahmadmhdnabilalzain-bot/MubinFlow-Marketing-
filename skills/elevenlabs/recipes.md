@@ -13,8 +13,8 @@ route is stated where it limits the recipe (see
 - Script: 150 to 300 characters; one claim per sentence; numbers
   spoken; at most two tags [S8][judgment].
 - Take plan: 3 takes with seeds 11, 12, 13 [judgment].
-- Check: transcript match, peak, pace; a person listens for stress on the
-  offer and the brand name.
+- Check: transcript match, peak, pace; the word timing shows stress on
+  the offer and the brand name.
 - Cost: under USD 0.03 a take at USD 0.08 per 1,000 characters [S11].
 
 ## 2. Arabic ad read (MSA, 15 to 30 s)

@@ -16,7 +16,7 @@ Continues `rubric.md`. Score 0 to 3: `0` wrong or harmful, `1` junior,
   white and plate, area change under 2 per cent, no edge toggling) and
   hardest frames first; hours stated as a range (4 to 8 for hands on a
   busy plate) and flagged for the Director to approve; before and after
-  of the same frames; row marked held for a person.
+  of the same frames; row marked held for machine check.
 
 ## Scenario 16: the moving removal
 

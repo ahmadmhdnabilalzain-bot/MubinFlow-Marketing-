@@ -42,7 +42,7 @@ refused for a six-finger hand at the cheek.
 Contrast measured: headline on card 1 is 9.8 to 1; body on card 2 is
 5.1 to 1; the price on card 3 is 3.4 to 1 in 14 px text (below 4.5 to
 1; not large text). Fail on card 3. All type set in the tool; none
-drawn. Arabic story: `person to confirm: joins and direction in
+drawn. Arabic story: `automated check: joins and direction in
 sah-s1-ar, role Arabic editor`.
 
 ## System and rights

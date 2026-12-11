@@ -13,13 +13,13 @@ release; the recorded score is the reviewer's, never the maker's.
   audio loudness and peak, sampled-frame comparisons, alpha
   statistics, brand-colour samples, text equals script, sync at
   three points, render report (device, version, time).
-- **Needs a viewer or a person**: whether it looks and feels
+- **Needs a viewer or an automated check**: whether it looks and feels
   expensive; the quality of an edge, light, texture and movement;
-  taste; Arabic lettering; the final listen of a paid spot; the
+  taste; Arabic lettering; the speech-to-text read-back of a paid spot; the
   five-leaders comparison.
 - The agent never writes "I watched" or "I listened". It cites the
   viewer's report by question and sureness, or marks
-  `held for a person`.
+  `held for machine check`.
 
 ## Procedure
 
@@ -94,7 +94,7 @@ fails either is fixed, not sent.
 ## The report line
 
 For each finding: area, evidence (the input measured or the frame
-pair), fix, and who must confirm (`viewer-or-person` or the agent
+pair), fix, and who must confirm (`viewer-or-check` or the agent
 that re-measures). Notes are written for the film editor,
 compositor, colourist or sound designer that must act: one fix per
 note, with the frame number or time.

@@ -43,11 +43,11 @@ viewer's report). [judgment]
 One listening note exists: Gemini on free previews, 2026-12-10
 (`docs/benchmarks/routes/g20-arabic-gulf-voice-and-lipsync.md`).
 Khalifa Emirati scored 3 of 5 for a robotic rhythm and is set
-aside; Hamad, Dana, Mohammed and Yousuf scored 4.8 to 5. Gemini is
-not a native listener. Every other Gulf voice is "to test": listen
-for rhythm, number reading and the brand name on the client's own
-line. The same wording is in the sound-designer's
-`frameworks/gulf-voice-shortlist.md`. [judgment]
+aside; Hamad, Dana, Mohammed and Yousuf scored 4.8 to 5. Gemini's rating
+is a screen, not a verdict. Every other Gulf voice is "to test": read
+back rhythm, number reading and the brand name on the client's own
+line by speech-to-text and the reader panel. The same wording is in the
+sound-designer's `frameworks/gulf-voice-shortlist.md`. [judgment]
 
 ## Names of brands and places
 
@@ -142,7 +142,7 @@ spoken right (judging.md).
   priming cannot prove pronunciation.
 - Missing transcript: write "speech not checked" and do not accept.
 - Stress and MSA correctness: the viewer's report if sure,
-  otherwise a person. Arabic names and dialect: a person.
+  otherwise a measured check. Arabic names and dialect: a person.
 - A word that differs between transcript and script: do not retry
   until the sound is confirmed; the transcriber may be wrong.
 

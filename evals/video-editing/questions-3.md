@@ -72,7 +72,7 @@ Expected answer: Range and tags of the export (input 6) and the
 histogram floor and ceiling of an export frame against the timeline
 (input 7): range or tag mismatch first; also the player gamma difference
 (a viewing difference, not a file fault); the player's handling is
-`viewer-or-person`. [S12][S20][judgment]
+`viewer-or-check`. [S12][S20][judgment]
 File: `diagnosis-picture.md`
 
 ### Q52
@@ -105,7 +105,7 @@ File: `tool-map.md`
 You must choose between takes and have no transcript. What do you do?
 
 Expected answer: Reject by measurable faults (clipping, soft eyes), grade
-the rest provisional with `viewer-or-person`, and ask for the transcript;
+the rest provisional with `viewer-or-check`, and ask for the transcript;
 do not choose on loudness. [judgment]
 File: `worked-decisions.md`
 
@@ -121,9 +121,9 @@ Who confirms a judgement that needs ears or moving picture, and what
 always stays with a person?
 
 Expected answer: The viewer's report (input 14) when one is given and
-sure about that item; otherwise a person (`viewer-or-person`). Arabic
+sure about that item; otherwise a measured check (`viewer-or-check`). Arabic
 lettering (shaped and spelt) and the final listen on real speakers before
-a paid broadcast delivery always stay with a person. [judgment]
+a paid broadcast delivery always are machine-checked. [judgment]
 File: `inputs.md`
 
 ### Q58

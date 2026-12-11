@@ -42,8 +42,8 @@ cut, fine cut, then the signed rough cut, which is the lock
 - A fault is left in because no edit hides it and the shot cannot be
   asked for again in time: write it in `openIssues` with its frames and
   the reviewer's name; do not bury it.
-- A client wants to see it before lock: show a draft with `person to
-  confirm` labels; client changes are a new version.
+- A client wants to see it before lock: show a draft with `automated
+  check` labels; client changes are a new version.
 - The Director asks a change after you submit: it is before lock, so
   apply it and note the version.
 

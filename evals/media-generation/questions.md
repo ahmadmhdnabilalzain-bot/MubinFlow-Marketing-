@@ -133,7 +133,8 @@ What does the viewer's report change in judging?
 
 Expected answer: It is an input like the measurements: a model's answers to a
 fixed list of questions with how sure it is. Motion, physics, tone and the
-like are confirmed by it when sure, otherwise by a person; an unsure or absent
+like are confirmed by it when sure, otherwise by a measured check; an unsure or
+absent
 report holds the piece. The agent cites it and never says it watched or heard.
 File: `judging.md`
 
@@ -142,7 +143,7 @@ DECISION: A transcript differs from the script by one word. The obvious move
 is a retry. What is right?
 
 Expected answer: Not yet: the transcriber may be wrong. Get the viewer's
-report or a person to confirm what was said; only then is it a cause for
+report or a automated check what was said; only then is it a cause for
 attempt 2.
 File: `judging.md`
 

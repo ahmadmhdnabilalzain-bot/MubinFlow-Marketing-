@@ -39,7 +39,7 @@ Each answer is `not-connected`, with what would do the work:
    it, measures it, records it. A measure is not a judgment of looks.
 2. **Person**: a hard matte, hand roto, a hard track, a hero face, the
    final look at a desk. The agent writes the specification, the
-   frame ranges and the checks, and marks `held for a person`.
+   frame ranges and the checks, and marks `held for machine check`.
 3. **Service**: a model or hosted service connected through an
    adapter. Paid; only as an `effects` asset of a signed generation
    plan, within its estimate, and the result is data to check, not a
@@ -73,7 +73,7 @@ Each answer is `not-connected`, with what would do the work:
 
 ## Briefing and checking a person's work
 
-A `held for a person` row is not a dead end: write the brief
+A `held for machine check` row is not a dead end: write the brief
 ([brief the desk](../playbooks/brief-the-desk.md), [enlargement and
 repair](../playbooks/brief-enlarge-and-repair.md)), choose the tool
 ([Nuke and After Effects](
@@ -85,7 +85,7 @@ cannot do the desk work, view a phone or attend a room; say so.
 
 ## Estimating people's time
 
-Put hours in the pass for every `held for a person` row, so the
+Put hours in the pass for every `held for machine check` row, so the
 Creative Director can decide: 5-second one-person roto 2 to 4 hours;
 planar track 20 to 30 minutes, with occlusion 2 hours or more; hero
 product placement with reflection and track 3 to 5 hours. [judgment]

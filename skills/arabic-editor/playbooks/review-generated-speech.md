@@ -4,7 +4,7 @@
 
 Arabic speech has been generated and the product supplies a timed
 transcript and, where it exists, the viewer's report (see the
-`viewer-or-person` marker in the video packs).
+`viewer-or-check` marker in the video packs).
 
 ## Inputs
 
@@ -22,8 +22,8 @@ transcript and, where it exists, the viewer's report (see the
    difference: a missing word, an added word, a changed word, a
    changed number word. Done when the list is complete or says "none".
 3. **Classify each difference**: a transcriber's error or a voice's
-   error cannot be told apart from text. Write "differs: person to
-   confirm", never "the voice misread". Done when none is guessed.
+   error cannot be told apart from text. Write "differs: automated
+   check", never "the voice misread". Done when none is guessed.
 4. **Check numbers and names in the transcript**: each number word is
    present and right; each name appears as the sheet writes it. A
    transcriber primed with the brand's names can show a name as

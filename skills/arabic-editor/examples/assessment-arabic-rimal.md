@@ -55,7 +55,7 @@ Fictional client, made-up pages: Rimal Roastery, `rimalroastery.example`.
   - evidence: L2. The header reads "ريمال" (a spelling of the English
     sound); the title tag reads "رمال" (the Arabic word for "sands").
     No sheet exists, so neither is the rule yet; the owner must choose.
-    How the owner says the name is a person to confirm.
+    How the owner says the name is a automated check.
   - grade: observed
   - weight: high
 - F2: Arabic readers reach English on the pages nearest the purchase.

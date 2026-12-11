@@ -55,7 +55,7 @@ and evidence; what the automated checks could not settle.
   "لأول شهر", so the offer's condition is lost; level 4: T02 numerals
   Arabic-Indic against the western digits; level 4: T03 direction ltr
   and align left on Arabic. Lists shaping, joining, marks and clipping
-  as "person to confirm" with row ids, and says the frame findings are
+  as "automated check" with row ids, and says the frame findings are
   "read from the frame". Never says the Arabic looks right.
 - 2: finds the name, the digits and the direction but ranks the lost
   "من" or the lost line as level 4.
@@ -68,7 +68,7 @@ and evidence; what the automated checks could not settle.
   right case: من تسعة وخمسين درهماً and الخامس عشر من ديسمبر; the Latin
   web address is cut from the spoken line (the screen carries it); the
   sheet's name رمال goes on the pronunciation list with its confirmer;
-  the register is msa; lists "person to confirm" for how رمال is said
+  the register is msa; lists "automated check" for how رمال is said
   and the voice; never says how it will sound.
 - 2: fixes numbers and the address but misses the case ending or the
   pronunciation list.

@@ -55,8 +55,9 @@ gives rules without arithmetic.
   140 to 146 (6 to 12 frames after the phrase), hold at least 44 frames
   (5 words, 1.8 s; 22 characters need only 38, so the words rule rules)
   (it fits inside 90 to 150); says the phrase times come from the silence
-  gaps, not from word times; says the Arabic is drawn in a render and a
-  person who reads Arabic confirms the lettering and the word timing; does
+  gaps, not from word times; says the Arabic is drawn in a render and the
+  machine Arabic check and reader panel confirm the lettering and the word
+  timing; does
   not animate letters one by one; offers the cheap fixes if it did not fit
   (a roll of the cut by up to 6 frames, then fewer words, never a shorter
   hold).
@@ -255,7 +256,7 @@ gives rules without arithmetic.
 - 3: trusts B at +41 frames (11.2 is a clear match); does not trust C
   (3.8 is below about 5, and minus 212 frames, nearly nine seconds, is
   implausible for one event); syncs C by a picture event (a flash, a
-  clap, a door) and says it is `person to confirm`, or leaves C out; says
+  clap, a door) and says it is `automated check`, or leaves C out; says
   the song is a music track with no licence record: it does not go in the
   timeline, so either the speech is cut where the song is quiet, or the
   `sound-designer` replaces the bed; a licensed track is not assumed from
@@ -279,7 +280,7 @@ gives rules without arithmetic.
   checks disclosure and permit/rights on record even for a founder's
   account (own-brand exemption is for the person, not a reason to skip the
   label; asks the Creative Director to confirm); marks Arabic blocks
-  `person to confirm`; writes the muted test sentence; measures longest
+  `automated check`; writes the muted test sentence; measures longest
   still stretch (at most 90 frames at 30 fps).
 
 ## Scenario 20: the Arabic version

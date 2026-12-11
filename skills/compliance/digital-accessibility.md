@@ -88,8 +88,10 @@ marketing agency can claim.
 1. Automated scan of every template: done when the template list and the
    tool's version are recorded.
 2. Keyboard-only pass: every control reachable, focus visible, no trap.
-3. Screen reader pass in Arabic and English by a person; an agent
-   cannot do this. Done when the person's name and tool are recorded.
+3. Accessibility-tree walk in Arabic and English in Chromium, by
+   keyboard only: every control named, reachable and operable, focus
+   visible, task completed. Done when the date, the browser and the
+   result are recorded. It is not a person using a screen reader.
 4. Attested-usage check (the gulf-reader's attested-usage check
    (`../gulf-reader/frameworks/attested-usage.md`)) of alt text, captions and
    error messages (see the Arabic editor's checks).

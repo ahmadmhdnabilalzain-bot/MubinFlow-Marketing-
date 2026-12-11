@@ -57,7 +57,7 @@ loudness and silence. So:
    voice; the picture holds with it, not the other way round.
 4. A claim, price or number spoken is also on screen, so a muted viewer
    gets it ([sound off](sound-off.md)).
-5. Mark the word-level timing `person to confirm` when a line is dense,
+5. Mark the word-level timing `automated check` when a line is dense,
    since you timed it from phrases.
 
 ## Words and picture

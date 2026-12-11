@@ -42,7 +42,7 @@ others; you never move a cut.
 5. Do the least that passes: a crop, a hold or another take beats a
    composite; a composite beats a repair; a repair beats new frames.
 6. Every change has a before and an after by reference, a method and
-   a measure. A change with no measure is held for a person.
+   a measure. A change with no measure is held for machine check.
 7. Never enlarge or add frames to hide a weak shot; fix the shot.
 8. Paid work only as an asset of the signed generation plan, inside
    its estimate. Otherwise ask for an amendment; do not improvise.
@@ -55,7 +55,7 @@ others; you never move a cut.
 Each shot with work has a row in the `composite-pass` with its work,
 method, measures and a before and an after reference; every measure
 meets its target on sampled frames, including the worst frame; the
-hard cases are marked `held for a person` with their frame ranges; no
+hard cases are marked `held for machine check` with their frame ranges; no
 product is redrawn; no truthful mark is removed; the labels and the
 record of changes the platform or the law needs are listed; the
 pre-hand-off check passes on evidence.

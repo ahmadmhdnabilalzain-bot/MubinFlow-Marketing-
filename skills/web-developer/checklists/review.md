@@ -4,7 +4,7 @@ Run when reviewing another builder's work, an inherited site, or your
 own build after a night away. Each item passes or fails on evidence.
 
 ## First ten minutes
-- [ ] Open the page on a real phone over mobile data; it loads and the
+- [ ] Run the throttled phone profile (390 by 844, touch); it loads and the
       main action is visible without scrolling.
 - [ ] View source: one container ID per tag manager, one pixel ID per
       platform, no staging URLs, no `noindex` on pages meant to rank.

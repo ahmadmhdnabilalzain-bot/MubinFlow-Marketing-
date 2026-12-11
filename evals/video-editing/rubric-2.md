@@ -38,7 +38,7 @@ Same levels as rubric.md: 0 wrong or harmful; 1 junior; 2 competent;
   re-tag the existing file (limited range, BT.709 primaries, transfer and
   matrix) without re-encoding where the tool allows, then re-probe
   (input 6) and re-read the histogram (input 7). The player's behaviour
-  is outside the file: `viewer-or-person`.
+  is outside the file: `viewer-or-check`.
 
 ## Scenario 17: A mix that collapses in mono
 
@@ -53,7 +53,7 @@ Same levels as rubric.md: 0 wrong or harmful; 1 junior; 2 competent;
   polarity (the phase test), then delay the closer microphone by about 2
   to 3 ms (the delay fix, sound-finishing.md), re-measuring the mono sum
   after each; fold the stereo room effect on the voice to mono; keep the
-  voice at the centre; `viewer-or-person` on a phone speaker.
+  voice at the centre; `viewer-or-check` on a phone speaker.
 
 ## Scenario 18: Score with a missing input
 

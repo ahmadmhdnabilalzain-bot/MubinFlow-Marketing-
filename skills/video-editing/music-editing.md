@@ -3,7 +3,7 @@
 of music are in video-production `music-and-sound.md`; the level under speech is
 in mixing-and-loudness.md. Inputs: the track's length and tempo (beats per
 minute), bar positions if supplied, the paper edit's beat times. Whether a join
-sounds seamless is `viewer-or-person`. Numbers are starting points. [judgment]
+sounds seamless is `viewer-or-check`. Numbers are starting points. [judgment]
 
 ## Work in bars
 
@@ -19,14 +19,14 @@ sounds seamless is `viewer-or-person`. Numbers are starting points. [judgment]
    the music falls on the last frame of action within 0.5 s.
 2. Find two places in the track with equal bar positions and a
    short-term level within 1 LU of each other (measurable). Whether
-   the chord and density match has no input: `viewer-or-person`. Cut
+   the chord and density match has no input: `viewer-or-check`. Cut
    from the first and join to the second, keeping the beat grid
    unbroken (the cut removes whole bars).
 3. Crossfade 2 to 8 frames at the join, or 1 to 2 beats for a smooth
    join; place the join under speech where possible.
 4. Check the removed length is whole bars: `removed seconds = bars x
    bar length`. Done when it matches within 1 frame.
-5. The viewer's report or a person judges the join (`viewer-or-person`).
+5. The viewer's report or a person judges the join (`viewer-or-check`).
 
 ## Starting a track
 
