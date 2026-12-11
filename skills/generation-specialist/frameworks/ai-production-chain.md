@@ -69,7 +69,7 @@ mix or caption finally. It does not speak to a client.
 
 One launch film, three shots, Arabic voice-over. Chain as planned: copy
 (Copywriter) → three stills (you, reserve USD 9.00) → three clips
-(you, 4 s each, Seedance 2.5 draft first) → voice (you, 6 s) → cut and
+(you, 4 s each, Seedance 2.5 at delivery size) → voice (you, 6 s) → cut and
 captions (Film Editor; Arabic Editor checks the caption) → mix (Sound
 Designer) → review → release by the owner. The plan lists nine rows, one
 per step, each with its role and check. The `generation-plan` holds only

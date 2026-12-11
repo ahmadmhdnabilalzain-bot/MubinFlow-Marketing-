@@ -34,16 +34,14 @@ available from the Basic or Starter plan), `genre` hint, and
 references: nine pictures across roles, videos and audio 2 to 15 s
 each, three each; audio references need at least one picture or video
 [S23]. `seedance_2_0_mini` is the cheap variant, 480p and 720p only
-[S23]. These plan gates are connector facts; whether the API honours
-them is not stated [unverified].
+[S23]; not used on client work (4db). These plan gates are connector
+facts; whether the API honours them is not stated [unverified].
 
 ## When 2.0 beats 2.5
 
-- The client's brief asks for 4K in writing (2.5 stops at 1080p)
-  [S26][S14].
+- The client's brief asks for 4K in writing (the API lists 2.5 to
+  1080p; 4K on 2.5 is unproven) [S26][S14].
 - A client approved a look made on 2.0 and wants continuity.
-- Draft work where the 15 s ceiling is fine and Mini is cheaper
-  [S23] (price not read: quote).
 
 ## When it does not
 
@@ -55,6 +53,6 @@ otherwise stay at 1080p (judging-output.md).
 ## Failure modes
 
 - Asking 4k with 21:9 and 15 s is the largest job on the family: it
-  queues longest and costs most; draft at 480p first.
+  queues longest and costs most; quote it first.
 - A prompt that names on-screen text is rendered with errors on
   either version (prompting-video.md).

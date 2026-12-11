@@ -14,10 +14,10 @@ what the live schema and the samples show. Bar:
 
 1. `mode`: `t2v` (words only), `omni_reference` (any image, video or
    audio reference, first or last frame), `video_edit`, `video_extension`.
-2. Draft then finish, as a cost saver (unproven here): `resolution` 480p
-   makes a draft; finish within seven days at 1080p with the draft's
-   job id. No 4K unless the client asks in writing. Do not generate a
-   client shot at 720p and hope.
+2. `resolution` 1080p for delivery, set in the field. No 480p draft, no
+   Flash (`LEDGER.md` 4db). No 4K unless the client asks in writing
+   (4dc); the pages disagree on 4K, so prove it first (see the
+   [index](higgsfield-index.md)). Never hope at 720p.
 3. `duration` 4 to 30 s, whole seconds. One clip, one place, one cast.
 4. `bitrate_mode` high for delivery. `generate_audio` on.
 5. `aspect_ratio` set in the field, never only in words.
@@ -80,7 +80,7 @@ Layer 5, the Seedance dialect, supplies only this: `mode`
 `omni_reference`; `start_image` or `image_references` with the role
 of each stated in a reference map; times in blocks (0 to 4 s, 4 to
 9 s, 9 to 15 s); `aspect_ratio` set in the field; `generate_audio`
-on; 480p for a draft and 1080p to finish.
+on; `resolution` 1080p.
 
 Layer 6: lint, then the real packshot is composited in the edit if
 the label must be read [judgment]. A different product or a longer

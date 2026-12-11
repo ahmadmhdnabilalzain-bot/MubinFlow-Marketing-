@@ -75,7 +75,7 @@ before selling it [judgment]. Clients are fictional (fixture clients).
 ## First test: what each recipe must measure
 
 Never bench with a paid call without a release; when released, run
-one 480p or 720p pass of 4 to 5 s and record, per recipe:
+one pass of 4 to 5 s at the delivery tier and record, per recipe:
 1. Hero loop: label legibility in 5 sampled frames; seam at the loop
    point; cost of the quote against the ask.
 2. Pour and steam: liquid direction; glass shape stable; sound match.

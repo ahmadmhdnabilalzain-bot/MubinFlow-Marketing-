@@ -38,7 +38,7 @@ judging how a clip will look (no maker page says) and for prompt craft
 7. Grok 1.5 takes preset voices and pinned frames; text to video draws
    a first still, then animates it.
 8. FLUX 3 Video sizes are hd, fhd, qhd, uhd (multiples of 32), with a
-   cheap draft mode that re-renders the same shot.
+   draft mode this pack does not use (4db).
 
 ## Rules that hold across makers
 

@@ -89,7 +89,7 @@ Reviewer's review.
 - A film listed without its still in `after`.
 - `attempts: 2` on everything: the first attempt is then not planned to be
   right.
-- A total that omits the drafts.
+- A total that omits a planned second attempt.
 - Promise-language in `why`: "will look perfect"; state the evidence and the
   risk.
 

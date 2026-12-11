@@ -24,15 +24,16 @@ ceilings); `production-plan` destinations. Dated field facts:
 2. Set every field that costs money, even where the default would do. A
    default left unset is a decision made by someone else and billed to the
    piece [judgment]. The fields:
-   - Seedance 2.5: `duration` (4 to 30, default 5), `resolution` (480p,
-     720p default, 1080p; 4K in the app), `bitrate_mode` (standard or high,
+   - Seedance 2.5: `duration` (4 to 30, default 5), `resolution` (720p
+     default, 1080p; the API lists no 4K), `bitrate_mode` (standard or high,
      default high), `generate_audio` (default true) [S10][S11][S12].
      `aspect_ratio` is a field of text to video and reference to video
      only (default 16:9; 4:3, 1:1, 3:4, 9:16, 21:9) [S10][S12]; image to
      video, edit and extend take the ratio of their image or source and
      cannot set it, so the still is made at the right ratio [S11][S13][S7].
-     `output_format` (mp4 or mov) is on text to video [S10]; 4K is an app
-     setting [S24].
+     `output_format` (mp4 or mov) is on text to video [S10]. 4K: the pages
+     disagree and it is never set unless the client asks in writing
+     (`LEDGER.md` 4dc; [model facts](../frameworks/model-facts.md)).
    - GPT Image 2.6: variant (Flare or Sunburst), `quality`, `complexity`,
      size or ratio, `background`, `output_format` [S1][S24].
    - Nano Banana 2.1 (cartoon characters only): resolution (1K default,
@@ -47,9 +48,9 @@ ceilings); `production-plan` destinations. Dated field facts:
    A failed or moderated request is not charged and a queued one cancelled
    before it starts is refunded [S16][S19]; do not count those as spent,
    but do not plan on them either.
-5. Use the cheap tests inside the estimate: for film a draft at 480p and a
-   render of the chosen one, or the Flash variant; for pictures Flare or a
-   small size first [S24][S1][judgment]. Each is an attempt.
+5. No cheap tests inside the estimate: no 480p draft, no Flash, no Flare
+   or small-size trial on client work (`LEDGER.md` 4db). Each attempt is
+   the chosen model at the delivery size [judgment].
 6. Sum the assets into `total` and compare with the money reserved for the
    piece. Done when total is at or under it; if over, remove an asset, drop
    to a cheaper tier or ask the Creative Director for the difference. Never
@@ -60,8 +61,8 @@ ceilings); `production-plan` destinations. Dated field facts:
 ## What each setting costs, in direction [judgment unless tagged]
 
 - Resolution: the largest lever on film; 1080p costs several times 480p
-  per second. 4K only where the ceiling needs it; a vertical short seldom
-  does (see delivery ceilings).
+  per second. Set the delivery size and no more: 4K only when the client
+  asks in writing (`LEDGER.md` 4dc); a vertical short seldom needs it.
 - Duration: cost is linear in seconds, so cut the clip to the beats.
 - Bitrate: high costs more; raise only when compression artefacts are the
   visible problem [S23][S24].

@@ -76,10 +76,11 @@ through MiniMax with one key.
   first 5 cost 0.02 to 0.04 each. Regenerating 768P to 2K: 0.05.
 - Higgsfield lists Highspeed at 0.040 at 768P; MiniMax lists 0.06.
 
-Use it for: cheap tiers for drafts (NC, Lite, Max-Turbo), 2K from the
-full H3. Avoid it for: Arabic claims, faces and minors rules (only the
-generic sensitive-content refusal is stated), and Max-tier reference
-counts from Higgsfield's wording (the maker names 9, 3 and 3).
+Use it for: 2K from the full H3 (NC, Lite and Max-Turbo are not
+used on client work, 4db). Avoid it for: Arabic claims, faces and
+minors rules (only the generic sensitive-content refusal is stated),
+and Max-tier reference counts from Higgsfield's wording (the maker
+names 9, 3 and 3).
 
 ## What to refuse
 

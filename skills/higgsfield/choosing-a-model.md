@@ -2,8 +2,8 @@
 
 Verified: 2026-12-10
 
-Read this to map a brief to a model, a tier, a length and a path from
-draft to final. The reasoning is judgment from practice unless a tag
+Read this to map a brief to a model, a tier and a length, with
+no draft pass. The reasoning is judgment from practice unless a tag
 says otherwise; the product's own routing table is in `hf-routing.ts`.
 
 ## Picture routing on the connector (catalogue read 2026-12-10)
@@ -57,16 +57,14 @@ Arabic, no kept product and no kept character [adapter file note].
 Treat the ranks as a prior; run your own bench on the client's
 product before trusting a row [judgment].
 
-## Draft then finish
+## No draft, one render (ledger 4db)
 
-1. Draft: 480p or 720p, 4 to 5 s, `generate_audio` false, the cheapest
-   model that understands the brief (Wan 3.0 480p, PixVerse, Hailuo
-   Fast, Z-Image for stills) [judgment].
-2. Choose by storyboard: three to five drafts, one decision.
-3. Finish: the model and tier that ship, with the winning prompt,
-   references and length. Prompts do not transfer perfectly between
-   models: expect one fix pass.
-4. Never finish a draft by upscaling alone if the motion is wrong.
+1. No draft, Flash, Lite, Mini or 480p pass on client work. Choose
+   the model from the brief and the evidence, not by trial renders.
+2. Choose by storyboard: stills and a written shot list, one decision.
+3. Render once: the model and tier that ship, with the best prompt,
+   references and length. Prompts do not transfer between models.
+4. Never fix wrong motion by upscaling; rewrite the prompt and rerun.
 
 ## Rules of thumb [judgment]
 
@@ -93,5 +91,5 @@ queueing.md); the only fit is a model not on the API.
 
 - Choosing by arena rank for a task the arena does not test.
 - Quoting a "from" rate as the price.
-- Drafting on one model and finishing on another, then blaming the
-  prompt for the drift.
+- Trial-rendering on a cheaper model and finishing on another, then
+  blaming the prompt for the drift.

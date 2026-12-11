@@ -71,9 +71,8 @@ async, poll the returned `polling_url`.
   uhd by pixel count; sizes are multiples of 32 (16:9 fhd is
   1920 x 1088, uhd 3840 x 2176): crop if exact size matters. Ratios
   from 21:9 to 9:21; 24 fps; audio on by default.
-- Draft: renders at hd only, about a third of the price, and
-  `draft_enhance` reproduces that same shot at full quality. A fresh
-  full render of the same prompt is a new take.
+- Draft: exists (hd only, `draft_enhance` re-renders the shot); this
+  pack does not use it on client work (`LEDGER.md` 4db).
 - One request may hold hard cuts ("SHOT ONE ... HARD CUT ... SHOT
   TWO") with one sound bed.
 - Prices, USD a second: FLUX 3 text and image 0.15, 0.24, 0.28, 0.41
@@ -83,9 +82,9 @@ async, poll the returned `polling_url`.
 - `duration: auto` reserves 20 s of credit and settles to the true
   length.
 
-Use it for: a draft pass then one finishing render of the chosen
-shot; multi-shot with one sound bed. Avoid it for: promised
-speech-text or Arabic (maker says "multilingual", no list read).
+Use it for: one render of the chosen shot; multi-shot with one sound
+bed. Avoid it for: promised speech-text or Arabic
+(maker says "multilingual", no list read).
 
 Higgsfield lists FLUX 3 Video as 720p to 4k; BFL names hd, fhd, qhd,
 uhd. Use BFL's names for a direct call.
@@ -95,5 +94,5 @@ uhd. Use BFL's names for a direct call.
 - 2.39:1 from Wan or Happy Wan; crop in the edit.
 - A first-frame clip with audio on Wan 3.0.
 - A Happy Wan price "from 0.050" for 1080P work.
-- Treating a FLUX draft as a re-render: only `draft_enhance` keeps it.
+- Using a FLUX draft on client work (4db).
 - Safety, fault or Arabic claims for these models: not found.

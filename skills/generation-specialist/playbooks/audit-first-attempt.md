@@ -13,9 +13,8 @@ accepted at the first attempt falls below the target.
   measure, `LEDGER.md` 4bd). In bulk, 10 to 20 per cent redone is accepted:
   so the alarm line is 80 per cent over a month, never below [judgment].
 - The unit: an asset of a signed plan. First-attempt pass = the reviewer
-  accepted attempt 1. A draft that was planned as a test does not count as
-  the first attempt of the asset it tests [judgment]: the plan states which
-  attempt is the one counted.
+  accepted attempt 1. There are no planned drafts on client work (`LEDGER.md`
+  4db); the plan states which attempt is the one counted.
 - Read it by kind (picture, film from still, film from words, voice,
   effects, music), by model, by subject (food, interior, car, fashion,
   property, person) and by risk score.
@@ -61,7 +60,7 @@ No first-attempt rate exists yet: none has been measured, and the pack's
 kind are judged, state "no rate yet" in the audit note, not a figure. Log
 each asset in a sheet with these columns: date, job kind, model and mode,
 asset id, attempt number, accepted at attempt 1 (yes or no), refused row,
-fault name, cause class. A planned draft is not an attempt. Done when the
+fault name, cause class. Done when the
 sheet exists before the first paid request.
 
 ## Decision points
@@ -86,7 +85,6 @@ A short audit note; changes to routing, the risk screen or the templates.
 
 ## Failure modes
 
-- Counting a planned draft as a failure.
 - Concluding from 6 assets.
 - Blaming the model for a shot-design fault.
 - Raising the target to ten in ten: perfection is not the measure, and a

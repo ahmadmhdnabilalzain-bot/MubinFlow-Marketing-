@@ -141,7 +141,7 @@ choose [S83][judgment].
   [S83]. Our plan's aim is nine in ten on first attempt because the shot
   is designed not to fail ([audit](../playbooks/audit-first-attempt.md)).
 - Credits per item are in the vendor's pages and move; none is recorded
-  here. A cheap tier for drafts, the default for finals [S80].
+  here. No cheaper tier on client work (4db); the default [S80].
 - Marketing Studio's cost: confirm with an estimate; sum real spend from
   the transaction list after a run [S83].
 

@@ -65,8 +65,9 @@ workflows see genjutsu.md.
 - Outpaint: ratios auto to 21:9; `get_cost` true quotes free.
 - Remove background: `media_id` and type image or video; nothing else.
 - Upscale video: bytedance (presets common, aigc, short_series, ugc,
-  old_film; 1080p, 2k, 4k; fps above 30 doubles cost) or topaz. No
-  cost preflight.
+  old_film; 1080p, 2k, 4k; fps above 30 doubles cost). Topaz is
+  dropped (4do). No cost preflight. Other routes: fal.ai (see
+  `docs/benchmarks/makers/finish-upscale.md`).
 - Voice change keeps timing and picture; Arabic voices: not found.
 - Stems: up to 60 minutes, two or four stems, FLAC.
 - Virality Predictor: a dashboard score; one input, not a promise.

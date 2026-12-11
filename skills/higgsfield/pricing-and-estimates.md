@@ -54,8 +54,8 @@ subscriber, the API rate a floor. Always quote the door you will use.
 
 1. Count outputs: concepts x variants x retries (assume 1.5 attempts
    per keeper for stills, 2 to 3 for film) [judgment].
-2. Price the draft pass at 480p or 720p and 4 to 5 seconds; price the
-   finish pass at the delivery tier.
+2. Price each render at the delivery tier and the real length; there
+   is no draft pass (4db).
 3. Quote each distinct body once with `/estimate`; multiply.
 4. Add a 20 per cent reserve for re-runs [judgment].
 5. State the total in AED at the rate the client's finance team

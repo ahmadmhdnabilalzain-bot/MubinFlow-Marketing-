@@ -10,14 +10,15 @@ shot lists: `docs/benchmarks/higgsfield/samples-happy-wan.md` [S89].
 ## Settings
 
 - `mode` `generate` (also `video_edit`, `video_extend`); `duration` 2 to
-  45 s; `resolution` 1080p for delivery (720p default, 480p test);
+  45 s; `resolution` 1080p for delivery (720p default; no 480p test);
   audio on; `aspect_ratio` set in the field: the viewed 21:9 clip
   (2016 by 864) shows the field works and the reference shows the prompt
   line does not [S88][S89].
 - References: up to 50 images, 10 videos (45 s in all), 10 audio clips
   (2 to 45 s each). A first frame cannot be mixed with references.
-- Price: API from USD 0.050 a second; four free 1080p generations on
-  every plan (public pricing page) [S91].
+- Price: from USD 0.050 a second is the 480p row; the maker lists
+  0.20 at 1080p (a 45 s clip USD 9.00). Quote first. Four free 1080p
+  generations on every plan (public pricing page) [S91].
 
 ## Prompt structure (the anchor's, and the 45 s mockumentary's)
 

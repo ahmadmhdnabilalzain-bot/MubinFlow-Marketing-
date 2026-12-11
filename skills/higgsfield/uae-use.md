@@ -52,7 +52,7 @@ generation are here; each rule is judgment unless tagged [judgment].
 
 Ramadan (evening-first content, no daytime eating in public scenes),
 Eid, National Day, Founding Day, summer peak: see uae-market for the
-dates; for generation, plan Ramadan drafts weeks ahead because queues
+dates; for generation, plan Ramadan work weeks ahead because queues
 and review rounds lengthen [judgment].
 
 ## Regulated sectors

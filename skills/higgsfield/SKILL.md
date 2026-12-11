@@ -44,8 +44,9 @@ fact is written in this pack, and none may be put in a prompt.
    webhooks for scale (api-lifecycle.md, webhooks-and-sdk.md).
 5. Outputs are deleted after seven days by default: copy them to
    client storage at once (files-and-retention.md).
-6. Cheap first: draft at a low tier and short length, then finish at
-   the tier that ships (choosing-a-model.md).
+6. No drafts or cheaper tiers on client work (ledger 4db): the best
+   model, rendered once at the tier that ships, never above the
+   delivery size (4dc) (choosing-a-model.md).
 7. Text, logos, Arabic lettering and prices are never left to a model
    (uae-use.md); lay them on afterwards.
 8. A person releases anything public, paid or sent to real people;
@@ -120,7 +121,7 @@ Apps, presets and studios
 
 Craft
 - [Choosing a model](choosing-a-model.md): read when a brief must be
-  mapped to a model, a tier, a length and a draft-to-final path.
+  mapped to a model, a tier and a length.
 - [Prompting film](prompting-video.md): read when writing or fixing a
   film prompt.
 - [Prompting pictures](prompting-picture.md): read when writing or

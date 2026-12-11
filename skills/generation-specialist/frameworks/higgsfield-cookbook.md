@@ -122,11 +122,11 @@ app gained 4K on 2026-11-11; read model facts) [S80][S42].
   sheets with face match best on Nano Banana 2 [S83].
 
 ### Z Image, Flux 2, Flux Kontext Max, Kling O1, Grok, Cinema Image
-- Z Image: fastest, prompt only, for drafts and LoRA looks [S80].
+- Z Image: fastest, prompt only, for LoRA looks [S80].
 - Flux 2 (pro, flex, max): tight prompt adherence; Flux Kontext Max:
   edits and style transfer; Grok Imagine: bold stylised looks [S80].
 - Cinema Studio Image 2.5: stills to 4K with a film look [S80].
-- Use only when named or when a draft is wanted cheap.
+- Use only when the client or the brief names it; never as a draft.
 
 ### Recraft V4.1 (`recraft_v4_1`)
 - Use: logos, icons, flat marks, controlled palettes; prompt only;
@@ -147,8 +147,7 @@ app gained 4K on 2026-11-11; read model facts) [S80][S42].
 - Refused prompts (`nsfw`, `ip_detected`): remove public figures,
   trademarks and characters; do not resend unchanged
   ([after a refusal](../playbooks/after-a-refusal.md)) [S80][S83].
-- Series: draft cheap, then the default model once the direction is set
-  [S80].
+- Series: the default model throughout; no cheaper tier (4db) [S80].
 - A sheet is read as a request: whatever is drawn on it will be drawn in
   the shot. Keep only the default state on the base sheet; make a
   separate sheet per state, and give a mechanism its own close-up [S83].

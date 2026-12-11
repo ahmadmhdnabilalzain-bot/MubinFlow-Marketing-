@@ -83,7 +83,7 @@ Avoid it for: Arabic speech or text, voice work, 21:9.
   Describe the first frame as a still, then the motion. Audio and
   lip-sync are on by default.
 
-Use it for: cheap drafts (Lite), loops, preset-voice speech.
+Use it for: loops, preset-voice speech (not Lite, 4db).
 Avoid it for: edit or extend on 1.5, Arabic (not found stated).
 
 ## What to refuse

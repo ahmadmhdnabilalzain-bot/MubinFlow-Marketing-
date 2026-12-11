@@ -41,7 +41,7 @@ old clients but are hidden from discovery [S28][S54].
 - Approximate price per source second, rounded up to whole seconds
   after trimming: 480p USD 0.318, 720p 0.681, 1080p 1.632 [S55]. An
   8.1 s source bills as 9 s. Restyle is the costliest film workflow
-  read here: draft at 480p, and trim the source to the beat you need.
+  read here: trim the source to the beat you need.
 - Preserved: motion, composition, audio; guidance does not guarantee
   exact preservation.
 
