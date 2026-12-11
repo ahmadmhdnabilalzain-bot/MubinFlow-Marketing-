@@ -22,7 +22,7 @@ Inputs: `audit.json` and `audit.md`; the client brief and goals.
 6. Set effort: hours, a day, or days, from what the fix touches
    (one setting, one template, many pages) [judgment].
 7. Write the list: cause, pages, fix, priority, effort, owner, how it
-   is checked. Done when a person can act on a row without a question.
+   is checked. Done when a reader can act on a row without a question.
 
 ## Decision points
 

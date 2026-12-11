@@ -1,7 +1,7 @@
 # Template: landing-page-build
 
 Artifact id `landing-page-build`. Produced by the web developer, signed
-off by the operations-manager; a person releases it. Reviewed by the
+off by the operations-manager; the client releases it. Reviewed by the
 cro-specialist and the seo-specialist. Fill every field; write "Not
 known:" and how it will be found, or "Not applicable:" and why, rather
 than leave a field empty. Event rows answer the rows of the

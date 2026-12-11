@@ -67,7 +67,7 @@ step only. Task: say what you change and what you tell the client.
 Input: Sahaab's booking page: 3,400 visits, 410 form starts, 61
 submits last month; phone Arabic users start 80 and submit 4. A
 director says "redesign the page". Task: diagnose in order, say what
-you ask a person to run, and what you do and do not conclude.
+you ask the client to export, and what you do and do not conclude.
 
 ## Scenario B10: usability test plan
 

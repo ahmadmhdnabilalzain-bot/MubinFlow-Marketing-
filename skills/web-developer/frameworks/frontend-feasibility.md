@@ -92,8 +92,9 @@ break is a reason to change the route, never to say no. Tools:
 5. **Words stay in HTML.** Headline, price, phone and call to action
    are real text. Arabic in motion follows the
    [right-to-left rules](scene-fallbacks-and-rtl.md).
-6. **Measure on a throttled phone profile**; a person runs the real
-   device pass and the agent reports the number. [judgment]
+6. **Measure on a throttled phone profile**; the agent runs
+   `packages/web-capture` on a phone profile and reports the number
+   (emulated, not a real handset). [judgment]
 
 Rate the element after the route is chosen: a CSS scroll scene is
 Moderate; a lazy three.js hero with fallbacks is Hard, planned in days.

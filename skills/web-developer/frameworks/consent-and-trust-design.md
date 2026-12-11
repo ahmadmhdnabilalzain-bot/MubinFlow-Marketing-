@@ -84,8 +84,8 @@ client asks; escalate to the account-manager. [judgment]
 
 ## How this agent gets the result
 
-- It designs the banner text and layout as a spec; a person with the
-  consent tool (the client's chosen platform) configures it.
+- It designs the banner text and layout as a spec; the client, in the
+  consent tool of their chosen platform, configures it.
 - It tests on staging with Tag Assistant and a browser's storage panel.
 - It does not decide legal basis or write the privacy policy; the
   client's counsel and the compliance owner do.

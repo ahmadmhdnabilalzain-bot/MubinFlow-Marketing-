@@ -92,10 +92,10 @@ File: checklists/design-review.md
 
 
 ### Q10
-Where must a human check come in AI-assisted work, and what must be removed
+Where must a named check come in AI-assisted work, and what must be removed
 from generated copy?
 
-Expected: Every row of the workflow ends in a human check; unsupported claims,
+Expected: Every row of the workflow ends in a named check; unsupported claims,
   invented testimonials and statistics are removed or sourced.
 
 File: frameworks/ai-assisted-design.md

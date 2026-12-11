@@ -147,8 +147,8 @@ Pick the lightest option that carries the idea. [judgment]
   2D canvas or as DOM over the scene, never as 3D extruded letters
   that break the joins ([scene rules](scene-fallbacks-and-rtl.md)).
 - Shaping and fonts: a loaded Arabic face with the right weights; one
-  display face and one text face, as in English. Done when a native
-  reader signs the page.
+  display face and one text face, as in English. Done when the OCR
+  read-back and the shaping check pass on the page.
 - Words are written, not translated; attested usage only; numerals
   follow the client's style. Strings run longer, so test the motion
   with the real ones.

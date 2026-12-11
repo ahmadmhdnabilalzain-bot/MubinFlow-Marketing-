@@ -13,7 +13,7 @@ only on a staging copy that nobody can reach.
 3. **Restore point**: backup of files and database, taken less than
    an hour before release. Done when you have restored it once on staging
    at least for this site, and recorded how long it took.
-4. **Release** (by a person, or an action inside a maintenance
+4. **Release** (by the client, or an action inside a maintenance
    mandate): out of hours for the audience (UAE evenings after 22:00
    for B2C stores; Friday afternoon for B2B is fine, Monday morning is
    not). Done when the step ends and the live URL answers 200.
@@ -36,17 +36,17 @@ only on a staging copy that nobody can reach.
 
 ## Rollback
 
-- Rolling a site back to the last version a person released is a
+- Rolling a site back to the last version the client released is a
   protective action: it only reduces what goes out, needs no release at
   any level and is never delayed. Log it and tell the
   operations-manager and the account-manager at once. Putting the
   change back is a release.
 - Building and testing on staging is preparation, not a release:
   nothing is public, spent or sent. Agents do it from level 1; at level
-  0 a person does it. Switching it on is the release.
+  0 the client does it. Switching it on is the release.
 
 - Know the way back before the change goes live: you deploy to
-  staging and prepare the release; a person releases it, or the
+  staging and prepare the release; the client releases it, or the
   maintenance mandate (level 2) covers the fixes it lists. A rollback is
   a written step
   with a time estimate, not an intention.
