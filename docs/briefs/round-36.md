@@ -116,3 +116,30 @@ typecheck` and `test`, and `node tools/check-lines.mjs`.
 
 WL units 90 minutes; WR units 120 minutes. Push work in progress at
 least every 30 minutes.
+
+## Added: open-source study (WL5, WL6)
+
+The galleries proved mostly closed to agents (Awwwards, landing.love
+and refs.gallery behind checks; Dribbble grids carry titles only).
+Real technique is read where the work is open: published source
+code of award-level demos and sites. Each entry is written only from
+what you read in the source and saw running; never from a title.
+Read the LICENSE file of every repository: under MIT, ISC, BSD or
+Apache-2.0 an entry may say the code can be adapted with credit;
+under any other licence, or none, the entry says "technique only"
+and no code is taken. Shape as in WL1's `skills/web-library/SKILL.md`,
+plus a line `- Source: <repo URL>, licence <name>` and a line
+`- Key code idea: <one or two lines in your own words>`. Aim for
+100 or more real entries each; quality over count.
+
+- **WL5. 3D, shaders and WebGL/WebGPU.** Codrops demos and their
+  GitHub repositories, the Three.js examples, pmndrs (drei,
+  react-three-fiber, postprocessing) examples, and open portfolio
+  sites whose source is public. Files `open-3d-*.md` only.
+- **WL6. Motion, scroll, type and layout.** Codrops UI and type
+  demos, scroll-driven animation and View Transition demos, Motion
+  examples, open fluid-type and grid systems, open Arabic and
+  bilingual site sources. Files `open-motion-*.md` only.
+
+Robots and pace rules as above. Do not edit `SKILL.md` or
+`sources.md`; send the router lines and source list in your report.
