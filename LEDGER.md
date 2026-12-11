@@ -2748,6 +2748,14 @@ The owner's words are in
   (for example 1080x1920 for Reels); 4K is made or upscaled to only
   when the client's brief asks for it in writing. "Best model" (4db)
   is about the model, not the resolution.
+- **Owner, 2026-12-11**: "we have to reach the best of each social
+  media requirement, so we avoid compression." 4K uploaded to most
+  networks is compressed back down, so it is wasted money. Every
+  piece is made at the best upload specification of the network it
+  goes to (packages/delivery-profiles), no lower and no higher. 4K
+  only when the client asks for it in writing for a network that
+  keeps it, which in practice means YouTube; LinkedIn compresses.
+  Costing prices 4K only in that case.
 
 ### 4dd. A massive upgrade from the courses (owner, 2026-12-10)
 
