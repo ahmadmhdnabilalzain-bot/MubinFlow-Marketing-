@@ -28,9 +28,11 @@ size, never 4K without a written brief (4dc).
 - Not in the API catalogue [S2]. Quoted in credits: 2 credits for a 2K
   picture at high quality, 0.75 at the default, 2026-12-10 (the
   host's cost estimate for the request, [S3]). Sheets use 2 credits.
-- Credit price: Plus plan USD 59 a month for 1,200 credits = USD
-  0.0492 a credit, monthly billing [S3]. A still = USD 0.0983. Annual
-  billing is USD 0.0375 a credit [S3]; use the door the agency pays.
+- Credit price: Plus plan USD 49 a month for 1,000 credits = USD
+  0.049 a credit; Ultra USD 129 for 3,000 = USD 0.043; plan page read
+  2026-12-11. A 2-credit still = USD 0.098 on Plus. The earlier
+  reading (USD 59 for 1,200, USD 0.0492; annual USD 0.0375, 2026-12-10)
+  is superseded. Use the door the agency pays.
 
 ## Gemini (Google AI Studio, paid tier)
 - Gemini 4 Carbon, per million tokens, used for film reads: input USD

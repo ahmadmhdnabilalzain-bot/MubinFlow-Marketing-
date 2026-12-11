@@ -12,8 +12,9 @@ the real product before promising [judgment].
 - Use for tiles and marketplace banners where the real packshot is
   not yet shot. For the final product listing use the real photo.
 
-## 2. Lifestyle product scene (Marketing Studio Flare)
+## 2. Lifestyle product scene (Marketing Studio Sunburst)
 
+- Flare exists on the endpoint list but is never offered.
 - Inputs: three product views as `image_urls`, `quality` high,
   `resolution` 2k, ratio 4:5 [S33]. Prompt: setting, light, props.
 - Check label and shape against the reference at 100 per cent.

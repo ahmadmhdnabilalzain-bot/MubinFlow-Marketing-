@@ -80,6 +80,8 @@ For the Account Manager, Rimal Roastery, four of five shots accepted.
 The note has the limit, two options with cost and date, and the three
 lines that do not move. It does not promise a result.
 
+Example details are not defaults.
+
 ## Worked example: Sahaab Skin Clinic
 
 The clinic's owner sees six pictures and asks for a "real" before-and-after

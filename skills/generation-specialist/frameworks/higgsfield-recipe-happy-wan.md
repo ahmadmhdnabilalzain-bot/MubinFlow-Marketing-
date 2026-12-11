@@ -7,6 +7,8 @@ Use when one pass must carry 20 to 45 s and many shots with one cast
 `docs/benchmarks/higgsfield/video-wan-and-happy.md` [S92]; samples with
 shot lists: `docs/benchmarks/higgsfield/samples-happy-wan.md` [S89].
 
+Example details are not defaults.
+
 ## Settings
 
 - `mode` `generate` (also `video_edit`, `video_extend`); `duration` 2 to

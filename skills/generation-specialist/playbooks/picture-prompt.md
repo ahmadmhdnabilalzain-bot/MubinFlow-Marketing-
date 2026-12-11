@@ -42,7 +42,8 @@ anatomy](../frameworks/picture-prompt-anatomy.md).
 
 ## Decision points
 
-- No draft first: no Flare, smaller-size or Flash trial on client work
+- No draft first: no smaller-size or Flash trial on client work; Flare
+  exists but is never offered
   (`LEDGER.md` 4db). Fix an open composition in the prompt and the
   reference map, then make the final with the chosen model. Every render
   counts in `attempts` and in the estimate [judgment].

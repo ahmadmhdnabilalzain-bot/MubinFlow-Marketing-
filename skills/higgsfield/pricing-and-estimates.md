@@ -26,8 +26,11 @@ and connector bill credits.
 ## Apps and connector: credits
 
 Plans in the MCP set, monthly [S35]:
-- Free: 0 credits. Plus: USD 49, 1,000 credits. Ultra: USD 129, 3,000
-  credits. Commercial use is listed as a feature of Plus and Ultra
+- Free: 0 credits. Plus: USD 49, 1,000 credits = USD 0.049 a credit
+  (plan page read 2026-12-11). Ultra: USD 129, 3,000 credits = USD
+  0.043 a credit (derived, 2026-12-11). Earlier readings (Plus USD 59
+  for 1,200 credits, USD 0.0492; annual USD 0.0375) are superseded.
+- Commercial use is listed as a feature of Plus and Ultra
   there, while the ownership article says commercial use is not tied
   to a plan [S35][S30]: ask Higgsfield in writing for a client with
   doubt [judgment].
@@ -49,6 +52,11 @@ USD 1.715 at USD 0.049 a credit [S35] (derived); the API console's
 "from USD 0.1177 a second" [S97] would give USD 0.59 for 5 s.
 The two do not match: the credit price is a retail price for a
 subscriber, the API rate a floor. Always quote the door you will use.
+
+Tool prices (Remove Background, Outpaint, video upscale): not found
+in a dated source, 2026-12-11. Outpaint quotes free with `get_cost`;
+the upscale has no cost preflight (apps-genjutsu-and-studios.md).
+Quote before use; do not assume a figure.
 
 ## Planning a budget
 
