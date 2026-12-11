@@ -114,3 +114,21 @@ puts both into the packs and fixes the code follow-ups.
   a first frame and subject references cannot be mixed per the
   maker file, make `prompt-refs` refuse the mix with a clear error
   and test it. Do not change other dialects.
+- **TK3 TikTok Business sign-in.** Files: new
+  `packages/connect-tiktok/src/signin-business.ts`, its test in
+  `packages/connect-tiktok/tests/`, and one export line in
+  `packages/connect-tiktok/src/index.ts`. Build the API for
+  Business authorisation-code exchange (auth code to access token,
+  with the advertiser ids and numeric scopes returned) from TikTok's
+  own Business API pages, cited with the date in a header comment.
+  No secret in code or tests: the app secret comes from the caller.
+  Reuse the HTTP helper in `http.ts`; read `session.ts` for how
+  numeric scopes are parsed and reuse it. Tests use a fake fetch.
+- **FS1 film spec version.** Files:
+  `packages/media-gen/src/prompt-types.ts`,
+  `prompt-film-check.ts` and their tests. Add a required
+  `version` field to `FilmSpec` (a literal, starting at 1), make
+  the film check refuse an unknown version with a clear message,
+  and update every test and caller in `packages/media-gen` that
+  builds a `FilmSpec` (callers outside the two files may be edited
+  only to add the field). Run the root `npm run typecheck` too.
