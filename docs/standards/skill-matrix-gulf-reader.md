@@ -1,13 +1,16 @@
 # Skill matrix: the Gulf Arabic reader
 
-Version 2, 2026-12-11 (re-marked in round 49).
+Version 3, 2026-12-11 (round 58: a Taught in field per row, from the
+pack as it now stands; no state changed, since no tool run changed.
+Version 2: re-marked in round 49).
 Owner directions: `LEDGER.md` 4en (mastery, a
 measured proof per skill) and 4eo (websites only for web work). Shape
 and meaning of `built`: `skill-matrix-web.md`.
 
 ## How to read it
 
-The seven fields and the meaning of `built` are the same as in
+The eight fields (the seven of the web matrix plus **Taught in**, the
+pack files that teach the skill) and the meaning of `built` are the same as in
 `skill-matrix-web.md`: a row is `built` only if its proof could be
 run today, with the tool named, and its pass line read from the
 output. Knowledge in a pack alone is at most `partly built`. Each pass
@@ -44,6 +47,10 @@ Built: 1 row. Partly built: 10. Not built: 2. Rows: 13.
 - Pass line: each word gets the planted status; slang older than the window is
   stale; no reference page counts as use. Reference: corpus linguistics practice
   for attestation (two independent sources).
+- Taught in: frameworks/attested-usage.md,
+  templates/review-attested-usage-sheet.md,
+  checklists/gulf-read-before-release.md (the check that stands in for a
+  native reader), tools.md (the lexicon and its limits)
 - State: built
 - Backed by: packages/engine/src/marketing/lexicon-attest.ts,
   packages/engine/src/marketing/lexicon-check.ts,
@@ -63,6 +70,8 @@ Built: 1 row. Partly built: 10. Not built: 2. Rows: 13.
 - Pass line: every wrong-country word is found; the panel agrees with 12 of 12
   verdicts. Reference: the Gulf dialect atlas work cited in the pack, technique
   only.
+- Taught in: frameworks/dialect-markers-by-country.md (markers by country),
+  playbooks/read-a-piece.md (the dialect pass)
 - State: partly built
 - Backed by: skills/gulf-reader/frameworks/dialect-markers-by-country.md,
   packages/engine/src/marketing/lexicon-match.ts,
@@ -81,6 +90,9 @@ Built: 1 row. Partly built: 10. Not built: 2. Rows: 13.
 - Pass line: the report names every register break with its place; 3 of 3 panel
   members agree with each finding. Reference: the pack's register table and
   published Gulf government style.
+- Taught in: frameworks/register-by-audience-and-channel.md (reader first),
+  examples/daleel-reel-read.md, examples/rimal-caption-read.md,
+  templates/review-read-report.md
 - State: partly built
 - Backed by: skills/gulf-reader/frameworks/register-by-audience-and-channel.md,
   skills/gulf-reader/examples/daleel-reel-read.md,
@@ -97,6 +109,8 @@ Built: 1 row. Partly built: 10. Not built: 2. Rows: 13.
 - Pass line: all five planted hazards found; zero hazards missed from the list;
   the panel adds none the tool lacks, or the list is extended. Reference:
   regional lexicography the pack cites.
+- Taught in: frameworks/words-that-shift-meaning.md (one word, six markets),
+  examples/daleel-reel-read.md (a fail on a cross-Gulf word)
 - State: partly built
 - Backed by: skills/gulf-reader/frameworks/words-that-shift-meaning.md,
   packages/engine/src/marketing/lexicon-sensitive.ts,
@@ -113,6 +127,7 @@ Built: 1 row. Partly built: 10. Not built: 2. Rows: 13.
 - Pass line: the panel agrees with at least 9 of 10 rulings; lint finds every
   planted cliche. Reference: the pack's humour framework and regional
   advertising awards as technique.
+- Taught in: frameworks/humour-and-wordplay.md (puns, proverbs, what offends)
 - State: partly built
 - Backed by: skills/gulf-reader/frameworks/humour-and-wordplay.md,
   packages/engine/src/marketing/taste-entries-gulf.ts,
@@ -127,6 +142,8 @@ Built: 1 row. Partly built: 10. Not built: 2. Rows: 13.
 - Measured by: the pack checklist and arabic text brand checks.
 - Pass line: at least 11 of 12 planted faults found; every protected name is
   exact. Reference: published Gulf protocol and style guides, as the pack cites.
+- Taught in: frameworks/names-and-transliteration.md (names across scripts),
+  frameworks/address-and-honorifics.md (titles and forms of address)
 - State: partly built
 - Backed by: skills/gulf-reader/frameworks/names-and-transliteration.md,
   skills/gulf-reader/frameworks/address-and-honorifics.md,
@@ -143,6 +160,8 @@ Built: 1 row. Partly built: 10. Not built: 2. Rows: 13.
 - Pass line: every dated item is in its phase; the panel marks zero tone faults
   unresolved. Reference: the published moon-sighting practice and regional
   seasonal campaigns, technique only.
+- Taught in: frameworks/ramadan-and-eid-tone.md (phase and tone by occasion),
+  uae.md (what the UAE calendar changes)
 - State: partly built
 - Backed by: skills/gulf-reader/frameworks/ramadan-and-eid-tone.md,
   packages/engine/src/marketing/gulf-calendar-check.ts,
@@ -159,6 +178,8 @@ Built: 1 row. Partly built: 10. Not built: 2. Rows: 13.
 - Pass line: all five planted items found and ranked; preflight holds every
   listed sensitive word; zero released with an open finding. Reference: UAE
   media content standards, as the pack cites them.
+- Taught in: frameworks/sensitivities.md (religion, royalty, nation, custom),
+  playbooks/mark-findings-and-unsure.md (ranking, refused-risky)
 - State: partly built
 - Backed by: skills/gulf-reader/frameworks/sensitivities.md,
   packages/engine/src/marketing/preflight-words.ts,
@@ -177,6 +198,9 @@ Built: 1 row. Partly built: 10. Not built: 2. Rows: 13.
 - Pass line: every unsure item stays open until the line is rewritten out or
   left out; the gate refuses a piece with an open item; zero findings lost
   between reader and editor. Reference: the pack's hand-off rule.
+- Taught in: playbooks/mark-findings-and-unsure.md,
+  playbooks/work-with-the-editor.md,
+  checklists/read-checklist.md, templates/review-read-report.md
 - State: partly built
 - Backed by: skills/gulf-reader/playbooks/mark-findings-and-unsure.md,
   skills/gulf-reader/playbooks/work-with-the-editor.md,
@@ -195,6 +219,9 @@ Built: 1 row. Partly built: 10. Not built: 2. Rows: 13.
 - Measured by: lexicon six-market test (lexicon.test.ts).
 - Pass line: every planted word is named with its market; no word the seed marks
   attested in a market is flagged for it.
+- Taught in: frameworks/dialect-markers-by-country.md,
+  playbooks/read-a-piece.md,
+  frameworks/words-that-shift-meaning.md, uae.md
 - State: partly built
 - Backed by: packages/engine/src/marketing/lexicon-check.ts,
   packages/engine/tests/marketing/lexicon.test.ts,
@@ -212,6 +239,9 @@ Built: 1 row. Partly built: 10. Not built: 2. Rows: 13.
 - Measured by: arabic compare of script against transcript, then the panel.
 - Pass line: zero words differ outside the allowed set; the panel marks zero
   unresolved spoken faults.
+- Taught in: none for listening; the pack reads text only (written
+  figures: frameworks/numerals-and-dates.md; names: frameworks/
+  names-and-transliteration.md)
 - State: not built
 - Backed by: packages/engine/src/marketing/arabic-compare.ts
 - Gap: a transcript needs a live speech tool and a generated take; no model
@@ -226,6 +256,8 @@ Built: 1 row. Partly built: 10. Not built: 2. Rows: 13.
 - Measured by: lexicon sensitive tests and the panel.
 - Pass line: all three hazards found; none missed from the list; each cleared
   name has a note per market.
+- Taught in: frameworks/words-that-shift-meaning.md,
+  frameworks/names-and-transliteration.md
 - State: partly built
 - Backed by: packages/engine/src/marketing/lexicon-sensitive.ts,
   packages/engine/tests/marketing/lexicon.test.ts,
@@ -241,6 +273,8 @@ Built: 1 row. Partly built: 10. Not built: 2. Rows: 13.
 - Measured by: lexicon attest tests over the new entries.
 - Pass line: each word needs two owners, one country and a recent date; the aged
   slang word is stale; no reference page is counted.
+- Taught in: frameworks/attested-usage.md (two owners, one country, a recent
+  date)
 - State: not built
 - Backed by: packages/engine/src/marketing/lexicon-attest.ts,
   packages/listening/src/index.ts
