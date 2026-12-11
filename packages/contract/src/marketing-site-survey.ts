@@ -112,6 +112,18 @@ export const MarketingLinkedAccount = z.strictObject({
 export type MarketingLinkedAccount =
   z.infer<typeof MarketingLinkedAccount>;
 
+/** Platforms whose robots file bars an automated read of their pages:
+ * before a sale no public read of them is allowed (round 34). */
+export const MARKETING_NO_PUBLIC_READ = ["instagram", "facebook"] as const;
+
+/** The sources that may unlock an area read nowhere else: the client's
+ * own connection, an official API with the agency's keys, a client
+ * export, a screenshot the client sends. */
+export const MARKETING_UNLOCKS = ["own-connection", "official-api",
+  "client-export", "client-screenshot"] as const;
+export const MarketingUnlock = z.enum(MARKETING_UNLOCKS);
+export type MarketingUnlock = z.infer<typeof MarketingUnlock>;
+
 /** What a platform's page shows to anyone not signed in. */
 export const MARKETING_NOT_VISIBLE = "not visible without an account";
 

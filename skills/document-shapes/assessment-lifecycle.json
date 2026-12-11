@@ -15,8 +15,8 @@
     "properties": {
       "looked": {"$ref": "#/$defs/__schema18"},
       "findings": {"$ref": "#/$defs/__schema20"},
-      "opportunities": {"$ref": "#/$defs/__schema22"},
-      "notAssessed": {"$ref": "#/$defs/__schema25"},
+      "opportunities": {"$ref": "#/$defs/__schema21"},
+      "notAssessed": {"$ref": "#/$defs/__schema24"},
       "doNot": {"$ref": "#/$defs/__schema27"},
       "topThree": {"$ref": "#/$defs/__schema28"},
       "coverage": {"$ref": "#/$defs/__schema30"}
@@ -449,32 +449,32 @@
         "additionalProperties": false
       },
       "__schema20": {
-        "minItems": 3,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema21"}
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {"type": "string", "minLength": 1, "maxLength": 40},
+            "finding": {"type": "string", "minLength": 1, "maxLength": 400},
+            "evidence": {"type": "string", "minLength": 1, "maxLength": 500},
+            "restsOn": {"type": "string", "minLength": 1, "maxLength": 160},
+            "quote": {"type": "string", "minLength": 1, "maxLength": 300},
+            "quotedFrom": {"type": "string", "minLength": 1, "maxLength": 300},
+            "grade": {
+              "type": "string",
+              "enum": ["observed", "inferred", "assumed"]
+            },
+            "weight": {"type": "string", "enum": ["high", "medium", "low"]}
+          },
+          "required": ["id", "finding", "evidence", "grade", "weight"],
+          "additionalProperties": false
+        }
       },
       "__schema21": {
-        "type": "object",
-        "properties": {
-          "id": {"type": "string", "minLength": 1, "maxLength": 40},
-          "finding": {"type": "string", "minLength": 1, "maxLength": 400},
-          "evidence": {"type": "string", "minLength": 1, "maxLength": 500},
-          "restsOn": {"type": "string", "minLength": 1, "maxLength": 160},
-          "grade": {
-            "type": "string",
-            "enum": ["observed", "inferred", "assumed"]
-          },
-          "weight": {"type": "string", "enum": ["high", "medium", "low"]}
-        },
-        "required": ["id", "finding", "evidence", "grade", "weight"],
-        "additionalProperties": false
-      },
-      "__schema22": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema23"}
+        "items": {"$ref": "#/$defs/__schema22"}
       },
-      "__schema23": {
+      "__schema22": {
         "type": "object",
         "properties": {
           "id": {"type": "string", "minLength": 1, "maxLength": 40},
@@ -482,7 +482,7 @@
           "because": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema24"}
+            "items": {"$ref": "#/$defs/__schema23"}
           },
           "effect": {"type": "string", "minLength": 1, "maxLength": 400},
           "effort": {"type": "string", "enum": ["small", "medium", "large"]},
@@ -503,21 +503,38 @@
         ],
         "additionalProperties": false
       },
-      "__schema24": {"type": "string", "minLength": 1, "maxLength": 40},
-      "__schema25": {
+      "__schema23": {"type": "string", "minLength": 1, "maxLength": 40},
+      "__schema24": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema26"}
+        "items": {"$ref": "#/$defs/__schema25"}
       },
-      "__schema26": {
+      "__schema25": {
         "type": "object",
         "properties": {
           "what": {"type": "string", "minLength": 1, "maxLength": 200},
           "why": {"type": "string", "minLength": 1, "maxLength": 300},
-          "wouldLetItBe": {"type": "string", "minLength": 1, "maxLength": 300}
+          "wouldLetItBe": {"type": "string", "minLength": 1, "maxLength": 300},
+          "area": {"type": "string", "minLength": 1, "maxLength": 80},
+          "unlockedBy": {
+            "minItems": 1,
+            "maxItems": 4,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema26"}
+          },
+          "whole": {"type": "boolean"}
         },
         "required": ["what", "why", "wouldLetItBe"],
         "additionalProperties": false
+      },
+      "__schema26": {
+        "type": "string",
+        "enum": [
+          "own-connection",
+          "official-api",
+          "client-export",
+          "client-screenshot"
+        ]
       },
       "__schema27": {
         "type": "array",

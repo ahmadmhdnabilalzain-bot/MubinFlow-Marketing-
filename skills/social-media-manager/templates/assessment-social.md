@@ -44,12 +44,15 @@ fewer than all is returned.
 
 ## Findings
 
-At least three. Give each count with its sample and date. Each observed
-finding names the `L` item it rests on.
+At least three (see Not assessed). Give each count with its sample and
+date. Each observed finding names the `L`
+item it rests on.
 
 - F<n>: <the finding, one sentence>
   - evidence: <the count and its sample, or the quoted post, and the L
     item>
+  - quote: <a line quoted in the evidence, instead of an L item>
+  - quoted from: <the address, or intake>
   - grade: observed | inferred | assumed
   - weight: high | medium | low
 
@@ -69,6 +72,14 @@ Each rests on findings; the three the client would feel first lead.
 One item for each thing you could not judge.
 
 - <what>: why not; what would let it be judged.
+  - area: <the platform, where one cannot be read>
+  - unlocked by: own-connection | official-api | client-export |
+    client-screenshot (one or more)
+  - whole: yes, when no area could be judged; three findings are then
+    not wanted
+
+A platform whose robots file bars an automated read (Instagram,
+Facebook) is written here until one of those sources is there.
 
 ## Do not
 
