@@ -271,3 +271,15 @@ export {
 export {
   HF_CONNECTOR_ONLY, HF_TOOLS, isConnectorOnly,
 } from "./hf-tool-index";
+export {
+  googleNanoBanana3, nb3Body, nb3Estimate, nb3Refusal, NB3_MODEL,
+  pickNb3Size,
+} from "./google-current-image";
+export type {
+  Nb3Options, Thinking as Nb3Thinking,
+} from "./google-current-image";
+export { VEO_FACTS, veoRefusal } from "./google-current-veo";
+export type { VeoAsk, VeoFacts, VeoId } from "./google-current-veo";
+export {
+  GOOGLE_CURRENT_PRICES, NB3_IMAGE_TOKENS,
+} from "./prices-google-current";
