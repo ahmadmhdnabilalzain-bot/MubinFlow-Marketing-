@@ -2848,3 +2848,29 @@ The owner's words are in
   the method. The code builds prompts from a structured spec through
   one shared grammar, with a thin layer per model family, and can take
   any reference piece apart into the same spec.
+
+### 4dl. Go direct to the makers; keys from the owner (owner, 2026-12-11)
+
+- **Owner's words**: "Fine give me a prompt for the local session to
+  generate all those api's key"
+- **Meaning**: the owner approves going direct to the makers where
+  Higgsfield's public API stops: OpenAI, Google, BytePlus, Topaz,
+  Sync and ElevenLabs, plus Higgsfield's own API and a Claude API
+  key for live evals (`MARKETING_CLAUDE_API_KEY`). The owner creates
+  the accounts and keys from a local session; keys go only into the
+  environment's secret forms, never into chat or the repository.
+
+### 4dm. 10 out of 10 on Higgsfield mastery (owner, 2026-12-11)
+
+- **Owner's words**: "We have to reach 10/10 on them all except
+  proven mastery since it depends on the previous ones"
+- **Meaning**: knowing the tools, knowing why they work, and being
+  able to use them from our system must each reach 10 of 10; proven
+  mastery follows from those once proofs are allowed.
+
+### 4dn. Far more parallel work now (owner, 2026-12-11)
+
+- **Owner's words**: "And we are being very slow. I said we need many
+  sub sessions running in parallel"
+- **Meaning**: the lead fills the 30 slots (4dj) at once with
+  non-overlapping units instead of rounds of six.
