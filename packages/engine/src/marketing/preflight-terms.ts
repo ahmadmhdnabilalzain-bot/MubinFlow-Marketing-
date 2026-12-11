@@ -204,8 +204,8 @@ export function marketingPreflightTermsCheck(text: string, today: string,
         / 86400000;
       if (age > MARKETING_TERMS_MAX_AGE_DAYS) o.push({ rule:
         "terms-out-of-date", source: SRC, reason: `The ${p.data.kind} `
-        + `terms were read on ${p.data.recordedOn}; a person re-reads `
-        + "them and confirms they still stand." });
+        + `terms were read on ${p.data.recordedOn}; a blind reader re-reads `
+        + "them and rules that they still stand." });
     }
   }
   const seen = new Set<string>();

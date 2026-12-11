@@ -1,5 +1,5 @@
 // Pre-flight gates: shared shapes and the word scanner. A gate has
-// three outcomes: pass, hold (with the reason and the place) or person
+// three outcomes: pass, hold (with the reason and the place) or read
 // (a human decides). A pass never says a piece is legal; it says only
 // that nothing was found within the rules we hold.
 // Sources: skills/compliance/preflight-check.md; docs/research/
@@ -50,7 +50,7 @@ export type MarketingPreflightFinding = {
 export type MarketingGateResult = {
   ok: true;
   gate: MarketingPreflightTopic;
-  outcome: "pass" | "hold" | "person";
+  outcome: "pass" | "hold" | "read";
   findings: MarketingPreflightFinding[];
   note: string;
 };
@@ -63,12 +63,13 @@ export const marketingPreflightDate = z.string()
   .regex(/^\d{4}-\d{2}-\d{2}$/).refine((s) =>
     !Number.isNaN(Date.parse(`${s}T00:00:00Z`)));
 
-/** Builds a gate result; holds win over person, person over pass. */
+/** Builds a gate result; holds win over read, read over pass. A read
+ * is a blind reader's ruling (preflight-read.ts); never a person. */
 export function marketingPreflightResult(gate: MarketingPreflightTopic,
   holds: MarketingPreflightFinding[],
-  people: MarketingPreflightFinding[] = []): MarketingGateResult {
-  const outcome = holds.length ? "hold" : people.length ? "person" : "pass";
-  return { ok: true, gate, outcome, findings: [...holds, ...people],
+  reads: MarketingPreflightFinding[] = []): MarketingGateResult {
+  const outcome = holds.length ? "hold" : reads.length ? "read" : "pass";
+  return { ok: true, gate, outcome, findings: [...holds, ...reads],
     note: MARKETING_PREFLIGHT_NOTE };
 }
 

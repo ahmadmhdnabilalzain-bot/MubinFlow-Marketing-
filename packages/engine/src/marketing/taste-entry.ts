@@ -2,7 +2,7 @@
 // The entries come from the taste pack (skills/taste: slop-english.md,
 // slop-arabic.md, gulf-cliches.md, read 2026-12-10). The Arabic ones
 // are our own practice; the pack says they need the attested-usage
-// check by a person before they bind.
+// check by the blind reader before they bind.
 
 /** What kind of entry: a writing tell or a Gulf cliche. */
 export type MarketingTasteKind = "tell" | "cliche";

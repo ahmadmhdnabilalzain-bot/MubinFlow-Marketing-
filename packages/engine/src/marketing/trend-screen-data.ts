@@ -1,7 +1,7 @@
 // The sensitivity screen's word lists, from the seven questions in
 // skills/trend-analyst/frameworks/sensitivity-screen.md (read
-// 2026-12-10). A first net, not a judgement: a hit is a stop until a
-// named person clears it, and a miss is never a clearance. Terms are
+// 2026-12-10). A first net, not a judgement: a hit is a stop until the
+// blind reader clears it, and a miss is never a clearance. Terms are
 // written plain; the screen compares them after the Arabic
 // normalisation, with the definite article and the one-letter
 // prefixes (wa, fa, bi, li, ka) taken off.

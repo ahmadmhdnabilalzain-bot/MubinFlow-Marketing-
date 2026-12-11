@@ -1,5 +1,5 @@
 // The pre-flight run: every gate that applies to a piece, before it is
-// published or sent. The run holds if any gate holds, goes to a person
+// published or sent. The run holds if any gate holds, goes to a blind reader
 // if none holds and one does, and passes only when all pass. Facts a
 // kind of piece needs and the caller left out hold it: unread counts
 // as not shown. A pass is "within the rules we hold", never "legal".
@@ -38,7 +38,7 @@ const Input = z.strictObject({
 /** What the run came to. */
 export type MarketingPreflightRun = {
   ok: true;
-  outcome: "pass" | "hold" | "person";
+  outcome: "pass" | "hold" | "read";
   gates: MarketingGateResult[];
   note: string;
 };
@@ -94,6 +94,6 @@ export function marketingPreflightRun(input: unknown):
   if (done.some((g) => !g.ok)) return marketingPreflightBad();
   const ok = done as MarketingGateResult[];
   const outcome = ok.some((g) => g.outcome === "hold") ? "hold"
-    : ok.some((g) => g.outcome === "person") ? "person" : "pass";
+    : ok.some((g) => g.outcome === "read") ? "read" : "pass";
   return { ok: true, outcome, gates: ok, note: MARKETING_PREFLIGHT_NOTE };
 }

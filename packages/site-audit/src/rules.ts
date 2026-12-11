@@ -116,8 +116,9 @@ export const RULES: Record<string, Meta> = {
     "Check the layout in right-to-left; fix elements that stay left."],
   "arabic-digits": ["low", ARB, "Arabic pages mix two kinds of digits",
     "Choose one digit style for the Arabic pages and apply it throughout."],
-  "arabic-unread": ["low", ARB, "The Arabic has not been read by a person",
-    "A person who reads Arabic must read these pages; the audit cannot."],
+  "arabic-unread": ["low", ARB,
+    "The Arabic has not been read by a machine reader",
+    "Run the Arabic check and the reader panel over these pages."],
 };
 
 const WEIGHT: Record<Level, number> = { high: 3, medium: 2, low: 1 };

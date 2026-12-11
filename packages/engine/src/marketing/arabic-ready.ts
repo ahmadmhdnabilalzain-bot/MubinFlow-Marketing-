@@ -247,7 +247,8 @@ function ready(input: unknown) {
  * passed in, protected terms required, and needs the viewer's answer on
  * names-and-prices-said, enough confidence and no `problemFound`.
  * Arabic on screen makes the lettering check required:
- * lettering set by the renderer and confirmed by a person on the frames.
+ * lettering set by the renderer and read back off the frames by the
+ * Arabic check.
  * Unless the client's `arabicCheck` is off, the client must have looked.
  * Anything unsure, failed or missing is not ready; the answer lists every
  * problem with who must act. It never throws.

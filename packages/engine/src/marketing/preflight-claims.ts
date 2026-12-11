@@ -1,5 +1,5 @@
 // The claims gate: superlatives, numbers, comparisons, and health and
-// finance words each need evidence attached, in date, or a person.
+// finance words each need evidence attached, in date, or they hold.
 // Sources are in preflight-words.ts; the substantiation record fields
 // follow skills/compliance/comparative-and-endorsements.md s2.
 import { z } from "zod";
@@ -112,8 +112,8 @@ function tidy(hits: MarketingPreflightHit[], text: string):
 }
 
 /** Checks the claims in a piece: a claim with no evidence, or with
- * evidence past its date, holds; words evidence cannot clear go to a
- * person. */
+ * evidence past its date, holds; words evidence cannot clear hold too:
+ * nothing here lets a reader or a person clear them. */
 export function marketingPreflightClaims(input: unknown):
   MarketingGateResult | MarketingPreflightRefusal {
   const p = Input.safeParse(input);
@@ -122,9 +122,9 @@ export function marketingPreflightClaims(input: unknown):
   const person = marketingPreflightScan(text, MARKETING_NO_EVIDENCE);
   const child = p.data.audience === "babies-children"
     || marketingPreflightScan(text, MARKETING_CHILD_WORDS).length > 0;
-  const people = person.map((h) => marketingPreflightFinding(
-    "claim-for-a-person", `"${h.place.excerpt}" is a claim evidence `
-    + "cannot clear: a person decides.", h));
+  const unclear = person.map((h) => marketingPreflightFinding(
+    "claim-needs-evidence", `"${h.place.excerpt}" is a claim evidence `
+    + "cannot clear; it is held until the wording is changed.", h));
   const hits = tidy([
     ...marketingPreflightScan(text, MARKETING_SUPERLATIVES),
     ...marketingPreflightScan(text, MARKETING_COMPARATIVES),
@@ -139,5 +139,5 @@ export function marketingPreflightClaims(input: unknown):
     && q.place.end >= h.place.end));
   const holds = hits.map((h) => judge(h, p.data.evidence, text,
     p.data.today)).filter((x): x is MarketingPreflightFinding => x !== null);
-  return marketingPreflightResult("claims", holds, people);
+  return marketingPreflightResult("claims", [...holds, ...unclear]);
 }
