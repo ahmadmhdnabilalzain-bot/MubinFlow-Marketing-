@@ -7,7 +7,7 @@ export interface Copy {
   h1: string; lead: string; cta: string; ctaHref: string;
   storyTitle: string; story: string;
   notesTitle: string; notes: { tag: string; name: string; text: string }[];
-  craftTitle: string; craft: { h: string; p: string }[];
+  craftTitle: string; craft: { big: string; h: string; p: string }[];
   reserveTitle: string; reserve: string; reserveCta: string;
   foot: string; poster: string; skip: string;
 }
@@ -33,8 +33,8 @@ export const EN: Copy = {
   ],
   craftTitle: "Where it is made",
   craft: [
-    { h: "The cold room", p: "Small lots, rested forty days before pouring." },
-    { h: "The pouring bench", p: "Each flacon is filled and sealed by hand." },
+    { big: "40", h: "The cold room", p: "Small lots, rested forty days before pouring." },
+    { big: "1", h: "The pouring bench", p: "Each flacon is filled and sealed by hand." },
   ],
   reserveTitle: "Come and smell it",
   reserve: "Private fittings last forty minutes. We pour, you decide.",
@@ -65,8 +65,8 @@ export const AR: Copy = {
   ],
   craftTitle: "أين يُصنع",
   craft: [
-    { h: "الغرفة الباردة", p: "دفعات صغيرة ترتاح أربعين يوما قبل السكب." },
-    { h: "طاولة السكب", p: "تُملأ كل قارورة وتُختم باليد." },
+    { big: "٤٠", h: "الغرفة الباردة", p: "دفعات صغيرة ترتاح أربعين يوما قبل السكب." },
+    { big: "١", h: "طاولة السكب", p: "تُملأ كل قارورة وتُختم باليد." },
   ],
   reserveTitle: "تعال وشمّه",
   reserve: "تستغرق التجربة الخاصة أربعين دقيقة. نسكب ونترك لك القرار.",

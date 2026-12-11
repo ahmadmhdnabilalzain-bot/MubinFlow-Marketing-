@@ -30,7 +30,7 @@ padding:.5rem 1rem;z-index:10}
 .bar{position:fixed;inset-inline:0;inset-block-start:0;z-index:5;
 display:flex;justify-content:space-between;align-items:center;
 padding:1rem var(--gap);font-size:1.15rem;
-background:linear-gradient(var(--ink),transparent)}
+background:rgb(27 15 20/.9);backdrop-filter:blur(8px)}
 .brand{font-weight:500;letter-spacing:.14em;text-transform:uppercase;
 text-decoration:none}
 :lang(ar) .brand{letter-spacing:0;font-weight:700}
@@ -60,9 +60,11 @@ justify-items:start}
 const STORY = `
 .story{min-block-size:130svh;display:grid;place-items:center;
 padding:calc(var(--gap)*3) var(--gap)}
+.w{display:inline-block}
 .story p{max-inline-size:32ch;font-size:clamp(1.8rem,4.2vw,3.2rem);
 line-height:1.3;margin:0}
-:lang(ar) .story p{line-height:1.7}
+:lang(ar) .w{display:inline-block}
+.story p{line-height:1.7}
 .kicker{display:block;font-size:1rem;letter-spacing:.2em;
 text-transform:uppercase;color:var(--rose);margin-block-end:1.5rem}
 :lang(ar) .kicker{letter-spacing:0;font-size:1.2rem}`;
@@ -97,6 +99,8 @@ const REST = `
 grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
 .card{padding:2rem;background:rgb(90 45 54/.55);
 border-inline-start:3px solid var(--rose)}
+.big{display:block;font-size:clamp(4rem,10vw,7rem);line-height:1;
+color:var(--rose);font-weight:400}
 .card h3{font-size:1.8rem;margin-block-end:.5rem}
 .card p{margin:0}
 .reserve{min-block-size:90svh;display:grid;place-content:center;
@@ -105,6 +109,13 @@ justify-items:start;gap:1.5rem;padding:var(--gap);text-align:start}
 .reserve p{margin:0;max-inline-size:30rem}
 footer{padding:2rem var(--gap);font-size:1rem;opacity:.8}
 @media (max-width:700px){:root{--len:2.5}
+.stage img,.stage canvas{block-size:64%;inset-block-start:3.5rem}
+.scrim{display:none}
+.stage{background:var(--ink)}
+.hero-copy{inset-block-end:1.5rem;gap:.75rem}
+.hero-copy h1{font-size:2.3rem}
+:lang(ar) .hero-copy h1{font-size:2rem}
+.hero-copy p{font-size:1.1rem}
 .note{grid-template-columns:1fr;gap:.25rem}}
 @media (prefers-reduced-motion:reduce){
 .hero,.pin{block-size:auto!important}

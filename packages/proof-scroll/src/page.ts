@@ -6,12 +6,15 @@ import type { Copy } from "./copy";
 const esc = (s: string): string => s.replace(/&/g, "&amp;")
   .replace(/</g, "&lt;");
 
+const words = (t: string): string => t.split(/\s+/).filter(Boolean)
+  .map((w) => `<span class="w">${esc(w)}</span>`).join(" ");
+
 const note = (n: Copy["notes"][number], i: number): string =>
   `<div class="note" data-note="${i}"><b>${esc(n.tag)}</b><div>` +
   `<h3>${esc(n.name)}</h3><p>${esc(n.text)}</p></div></div>`;
 
 const card = (c: Copy["craft"][number], i: number): string =>
-  `<article class="card" data-card="${i}"><h3>${esc(c.h)}</h3>` +
+  `<article class="card" data-card="${i}"><span class="big">${esc(c.big)}</span><h3>${esc(c.h)}</h3>` +
   `<p>${esc(c.p)}</p></article>`;
 
 const HEAD = (c: Copy, font: string): string => `<!doctype html>
@@ -40,7 +43,7 @@ alt="${esc(c.poster)}" fetchpriority="high">
 
 const STORY = (c: Copy): string => `<section class="story" id="story">
 <p id="story-text"><span class="kicker">${esc(c.storyTitle)}</span>
-${esc(c.story)}</p></section>`;
+${words(c.story)}</p></section>`;
 
 const PIN = (c: Copy): string => `<section class="pin" id="pin"
 aria-labelledby="notes-h"><div class="pin-in" id="pin-in">

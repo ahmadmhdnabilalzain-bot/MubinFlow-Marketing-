@@ -20,9 +20,11 @@ const seq = scroll.mountSequence($<HTMLCanvasElement>("#seq"),
   $("#hero"), env, { count: FRAMES, src: frame, ahead: 8 });
 
 const rtl = document.documentElement.dir === "rtl";
-const story = mountScrub($("#story-text"), env, { ...force,
-  from: { opacity: 0.12, transform: "translateY(2.5rem)" },
-  to: { opacity: 1, transform: "translateY(0rem)" }, span: [0.05, 0.4] });
+const ws = all(".w");
+const story = ws.map((el, i) => mountScrub(el, env, { ...force,
+  from: { opacity: 0.14, transform: "translateY(0.6rem)" },
+  to: { opacity: 1, transform: "translateY(0rem)" },
+  span: [0.04 + (i / ws.length) * 0.3, 0.16 + (i / ws.length) * 0.3] }));
 
 const beats: Beat[] = all("[data-note]").map((el, i) => ({ el,
   from: { opacity: 0, transform: `${slide(rtl)} translateY(1rem)` },
