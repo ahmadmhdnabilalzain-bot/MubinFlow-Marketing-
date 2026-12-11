@@ -75,7 +75,7 @@ promise.
    downside are written.
 5. **Partner terms.** Referral or delivery share in writing, who owns
    the client, who invoices, data-protection duties, exit terms.
-   Counsel reviews. A person signs.
+   Automated clause checks (`contract` package) run; the owner signs.
 6. **Language and culture.** Saudi Arabic usage differs from Gulf usage in the
    UAE; run the gulf-reader's attested-usage check
    (`../../gulf-reader/frameworks/attested-usage.md`) on Saudi sources

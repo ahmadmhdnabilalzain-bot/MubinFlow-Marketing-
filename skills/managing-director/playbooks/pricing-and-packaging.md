@@ -41,7 +41,7 @@ You quote it and set no margin of your own. Models and failure modes:
 9. **Add the review clause.** A new sheet when a rate or the package
    changes, with 60 days' notice. [judgment]
 10. **Sign off.** You sign non-standard terms; all else the Account
-    Manager issues from the catalogue. A person releases the price.
+    Manager issues from the catalogue. The owner decides the price move.
 
 ## Decision points
 
@@ -79,8 +79,8 @@ price or contract term is never automatic.
 
 Sheet attached and dated, price = total x 5; media shown
 separately; every deliverable counted; VAT
-on its own line; term and notice stated; AED currency; reviewer other
-than the author checked arithmetic.
+on its own line; term and notice stated; AED currency; arithmetic re-run
+by the cost-sheet check, not the author.
 
 ## Output
 

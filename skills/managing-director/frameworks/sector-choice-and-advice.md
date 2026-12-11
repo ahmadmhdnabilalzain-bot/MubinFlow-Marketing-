@@ -15,11 +15,12 @@ layer: whether to enter, on what terms, and what to tell the client.
 - Chooses sectors from the win list, margin and the team's proof, not
   from market size ([positioning](../playbooks/positioning-and-
   catalogue.md)).
-- Enters a regulated sector only with a named human reviewer who holds
-  the licence knowledge, and a written stop rule.
+- Enters a regulated sector only with the `compliance` pack's automated checks
+  and a written
+  stop rule; the client confirms licence facts.
 - Refuses outcome claims, guaranteed returns, before-and-after
-  promises and any claim the client's regulator reviewer has not
-  cleared. Refuses to let an agent publish regulated content alone.
+  promises and any claim the `compliance` checks have not cleared. Refuses to
+  let an agent publish regulated content alone.
 - Advises with a recommendation and a reason; never states that a
   campaign is compliant or approved.
 
@@ -29,8 +30,8 @@ layer: whether to enter, on what terms, and what to tell the client.
    request from one.
 2. Delivery margin in the sector's work at or above 45% after the
    review time the sector needs ([economics](agency-economics.md)).
-3. A named reviewer with sector knowledge on the client's side or the
-   agency's (doctor, compliance officer, brand director).
+3. The client's own sector facts on file (licence, doctor, compliance
+   officer) and the `compliance` pack's automated checks.
 4. Compliance steps written and tested on one real brief
    (compliance pack, preflight-check.md).
 5. No client in the sector above the 25% cap after entry.
@@ -87,7 +88,7 @@ step (a diagnostic, one capsule) when trust is new.
 - Entering luxury with a performance deck. Fix: lead with brand and
   the clienteling flow.
 - Treating a regulated claim as the creative team's call. Fix: route to
-  the client's reviewer first.
+  the `compliance` checks and the client first.
 - Declaring "approved by" anyone not on file.
 
 ## Worked example

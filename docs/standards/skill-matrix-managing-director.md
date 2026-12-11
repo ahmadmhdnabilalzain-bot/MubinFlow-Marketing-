@@ -59,8 +59,9 @@ playbooks/ai-package-pricing.md, frameworks/pricing-models.md,
   skills/managing-director/frameworks/ai-agency-pricing.md
 - Gap: the sums are proven; no scored rubric run, no automated-reader
   check that the package shape is what a leading agency would offer.
-  The pack states no floor of its own, while the engine takes a floor
-  set by the owner; the two are not yet compared by any check.
+  The pack says both plainly: sheet x 5 with no minimum package price
+  (4cl), and a discount may not take the margin under the owner's
+  floor (`proposal-discount.ts`); no check compares the two yet.
 - Reference: Maister, Managing the Professional Service Firm (fee
   design); value-based pricing method (Baker, The Strategy and Tactics
   of Pricing). Technique only.
@@ -187,7 +188,7 @@ checklists/strategy-approval-checks.md, frameworks/quality-governance.md,
 ### MD08. Client honesty and escalation
 
 - Mastery: tells a client bad news early, in plain words, with the
-  recovery step; routes what it cannot decide to a person.
+  recovery step; routes what it cannot decide to the owner or the client.
 - Proof task: handle the rimal escalation and a missed deadline.
 - Measured by: evals rubric; engine flags tests for routing.
 - Pass line: rubric level 3; every never-item reaches a named person;

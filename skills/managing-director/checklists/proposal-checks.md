@@ -43,7 +43,7 @@ evidence; a fail blocks sending.
 
 - [ ] No claim of certification, compliance, award or partner tier the
       agency cannot show today.
-- [ ] Regulated-sector claims have a named reviewer.
+- [ ] Regulated-sector claims pass the `compliance` pack's automated checks.
 - [ ] AI-use statement and release level agreed.
 - [ ] Spelling British; Arabic text, if any, passes the gulf-reader's
       attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`).

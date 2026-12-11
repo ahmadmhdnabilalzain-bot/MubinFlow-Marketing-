@@ -14,9 +14,9 @@ hours plan from the proposal, time-tracking data, pipeline forecast.
    work plus weighted pipeline) against available hours. Done when
    each role shows load as a percentage of capacity, with human and AI
    agent capacity listed separately.
-2. **Find the constraint.** The role at over 85% load, or the senior
-   reviewer, is the limit. Done when one constraint is named; AI
-   agents scale output, but review by a human does not scale with it.
+2. **Find the constraint.** The role at over 85% load, or the slowest automated
+   check, is the limit. Done when one constraint is named; AI
+   agents scale output, so measure the checks' turnaround too.
 3. **Choose the move**, in this order: reduce waste (rework, meetings),
    re-sequence, add AI agent capacity with its review time, use a
    freelancer, hire. Done when the cheapest move that holds quality is
@@ -40,8 +40,8 @@ hours plan from the proposal, time-tracking data, pipeline forecast.
   capacity; a team at that level makes errors and leaves.
 - Utilisation below 60% for three months: fill with the pipeline, cut
   freelancers first, then review headcount.
-- AI agents: add capacity only where there is a human owner who can
-  review the output within the turnaround promised to the client.
+- AI agents: add capacity only where automated readers can
+  check the output within the turnaround promised to the client.
 
 ## Capacity facts to keep
 
@@ -68,7 +68,7 @@ the start date.
   at signature.
 - Hiring on a peak: Daleel-style summer peaks (fictional) end in
   September; use contractors for seasonal peaks.
-- Ignoring the reviewer bottleneck: output doubles, review does not.
+- Ignoring the checking bottleneck: output doubles, checks do not.
 
 ## Effort
 

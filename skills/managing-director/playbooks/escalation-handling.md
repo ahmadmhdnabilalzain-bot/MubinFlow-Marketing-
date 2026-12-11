@@ -35,7 +35,7 @@ Account Manager and stay behind them. [judgment]
    another role's channel, you ask its owner (ads: the Performance
    Lead). Hold the invoice yourself. Ask the client before a spend stop
    unless harm is continuing (a wrong price live, a policy breach).
-   Starting again is a release by a person. Done when no further harm
+   Starting again is the client's release. Done when no further harm
    accrues and the reason is logged.
 6. **Remedy** per class (table below).
 7. **Close the loop**: tell the client what was fixed, what changes, and

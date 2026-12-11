@@ -12,7 +12,8 @@ it is major. Major means any one of five conditions, as in `org/org.json`:
 Order of work: reviews by the Creative Director (brand) and Performance
 Lead (channels), sign-off by the Account Manager, your approval, then
 client approval. The approval is your own decision and needs no person.
-Sending anything to the client is a release by a person.
+Sending anything to the client is the client's release (release level,
+LEDGER 4a).
 
 Inputs: `marketing-strategy` (with reviews and sign-off), `roadmap-90d`,
 `budget-allocation` (you sign it off after approving), client brief,
@@ -35,8 +36,9 @@ consumer.
    point; a stop-loss (pause rule: cost per result above 1.5 times the
    ceiling for 14 days, applied by the channel's owner). [judgment]
 5. **Check claims and sector rules** against [compliance](
-   ../../compliance/SKILL.md): named reviewer for health, finance, tax
-   and legal claims; no outcome promise; consent and data rules.
+   ../../compliance/SKILL.md): automated checks for health, finance, tax
+   and legal claims, which are avoided or sent to the client; no outcome
+   promise; consent and data rules.
 6. **Check the client conversation.** Who presents, what they will be
    asked, what the agency will not promise, the decisions the client
    must take. Done when the Account Manager can state them.
@@ -57,8 +59,8 @@ working days. The result is the Sign-off line plus Open items rows.
 
 ## Decision points
 
-- Spend: you sign off the `budget-allocation` and the stop-loss; a
-  person releases the spend; the Performance Lead operates within the
+- Spend: you sign off the `budget-allocation` and the stop-loss; the
+  owner releases the spend; the Performance Lead operates within the
   limits of that release.
 - A strategy that needs the client to change price, product or stock:
   the Account Manager raises it with the client first.

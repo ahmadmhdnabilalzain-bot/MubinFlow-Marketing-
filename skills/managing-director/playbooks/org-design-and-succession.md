@@ -4,7 +4,7 @@ Verified: 2026-12-10
 
 Trigger: headcount passing 10, 20 or 40; a manager who is a bottleneck;
 a first senior hire; a resignation of a key person; the yearly plan.
-You recommend; a person (the owner) approves every hire, band and exit
+You recommend; the owner decides every hire, band and exit
 ([decision rights](../frameworks/decision-rights.md)). Steps for the
 person who does the UAE paperwork are in [UAE hiring and exit steps](
 ../checklists/uae-hiring-and-exit-steps.md). This is guidance for
@@ -14,7 +14,7 @@ marketers, not legal advice; counsel confirms contracts.
 
 - Designs the structure from the work (client load, service lines)
   and then names people; never the other way round.
-- Writes every role as outcomes, a limit and a reviewer.
+- Writes every role as outcomes, a limit and an automated check.
 - Refuses a title as a reward when the scope is not there; refuses a
   band that breaks the margin floor.
 - Plans succession before the vacancy, for the five roles the agency
@@ -37,10 +37,12 @@ marketers, not legal advice; counsel confirms contracts.
    heads for performance, social, creative and content with shared
    accounts and finance. [judgment]
 4. **Write role cards**: purpose in one sentence, three to five
-   outcomes with numbers, decision limits, who reviews the work, who
+   outcomes with numbers, decision limits, which automated reader checks the
+   work, who
    covers in absence. Done when each card fits one page.
-5. **Decide where AI agents sit.** An agent has a named human
-   accountable and appears on the chart as a role with a release level
+5. **Decide where AI agents sit.** An agent has a named owner
+   (the owner, or the client for client work) and appears on the chart as a
+   role with a release level
    ([AI agency](../frameworks/ai-operated-agency.md)). Done when no
    agent output reaches a client without a named owner.
 
@@ -67,7 +69,7 @@ marketers, not legal advice; counsel confirms contracts.
    60% of a week for six months, pays back in six months.
 2. Write the scorecard before the advert: outcomes, three must-have
    skills, a work sample (a real brief, paid, two hours) and the Arabic
-   requirement where the role writes or reviews Arabic.
+   requirement where the role writes Arabic.
 3. Interview in three rounds: manager, peer, MD. Use the same
    questions and score each answer 1 to 4 before the debrief.
    [judgment]
@@ -99,7 +101,7 @@ Notice and gratuity rules come from the law text [S64]; the person
 handling the exit uses the checklist. Order: the owner decides; the
 manager informs the employee with HR cover; access is cut on the last
 day, not before the notice conversation; client handover is written;
-final dues are calculated by the finance owner and checked by counsel.
+final dues are calculated by the finance owner; the owner decides.
 
 ## Failure modes
 
@@ -110,13 +112,13 @@ final dues are calculated by the finance owner and checked by counsel.
 
 ## Worked example: Sahaab and the Arabic-editor risk
 
-Eleven people; four clients; one Arabic editor reviews every Sahaab
+Eleven people; four clients; one Arabic editor checks every Sahaab
 and Rimal piece. She resigns with a 60-day notice. Steps: name the
 cover (a freelancer already used twice), run a one-week overlap,
-document the Rimal term base, move Sahaab's review to the cover
-for two cycles with the Creative Director sampling 20%, then hire to
+document the Rimal term base, move Sahaab's check to the `arabic-check` package
+and reader panel for two cycles, with 20% sampled by the panel, then hire to
 the lead band. Cost: freelancer AED 8,000 a month against the limit in
-[lead the senior team](lead-senior-team.md); the owner approves.
+[lead the senior team](lead-senior-team.md); the owner's decision.
 
 ## Output
 

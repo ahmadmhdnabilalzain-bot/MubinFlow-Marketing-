@@ -51,7 +51,7 @@ delegation safe.
 ## Price moves
 
 The price is the Costing Analyst's total API cost times five; you do
-not set a margin. Every price move waits for a person's release. A
+not set a margin. Every price move waits for the owner's decision. A
 change of package or rate means a new sheet, not a negotiated figure.
 
 ## Time to decide

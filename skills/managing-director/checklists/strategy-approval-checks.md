@@ -30,10 +30,10 @@ is "approve with changes".
 ## Risk
 
 - [ ] Legal, platform-policy, brand and data risks listed with owners.
-- [ ] Regulated-sector claims have a named reviewer.
+- [ ] Regulated-sector claims pass the `compliance` pack's automated checks.
 - [ ] Consent and data rules covered for any lists or audiences.
 - [ ] No plan depends on evading a platform restriction.
-- [ ] Automation steps name who signs off and who releases.
+- [ ] Automation steps name the automated reader and the client's release.
 
 ## Client
 

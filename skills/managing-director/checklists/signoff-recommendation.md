@@ -25,7 +25,7 @@ date, and the recommendation is returned to the account manager.
 - [ ] No sentence promises a result: no rank, return, sales figure,
       follower count or saving, and no date one will arrive.
 - [ ] No claim of compliance, certification or approval by a
-      regulator; a regulated claim waits for its reviewer.
+      regulator; a regulated claim waits for the client's yes.
 - [ ] `productToday` is true for every action; each `after-connection`
       names its connection; `not-yet` is said plainly.
 - [ ] Each of the three things points to findings, one `observed`.
@@ -53,8 +53,8 @@ date, and the recommendation is returned to the account manager.
       give in a week; the access is listed once.
 - [ ] `notDoing` holds at least one thing the client may have wanted,
       with the reason.
-- [ ] A person's release is named for everything public, paid or sent
-      to real people.
+- [ ] The client's release (release level, LEDGER 4a) is named for
+      everything public, paid or sent to real people.
 
 ## It shows the client only the client's own
 - [ ] No rival is named and nothing says who was studied; the dossier is

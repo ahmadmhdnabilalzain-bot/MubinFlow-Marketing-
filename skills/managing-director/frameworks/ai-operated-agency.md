@@ -4,12 +4,13 @@ Verified: 2026-12-06
 
 Use when setting human oversight, release levels, disclosure to clients
 or accountability for errors. This agency's staff are AI agents under
-human accountability; the owner of the business holds the final
+the owner's accountability; the owner of the business holds the final
 responsibility.
 
 ## Principles
 
-1. A named human is accountable for every client-facing output. NIST's
+1. The owner is accountable for every client-facing output and the
+   client's authorised user releases it. NIST's
    framework says accountability presupposes transparency and that human
    oversight processes should be defined, assessed and documented [S26].
 2. The release level is earned per client and per task type, and can
@@ -23,10 +24,11 @@ responsibility.
 Set by the client's switch; the default is level 1. The levels follow
 the agency's hand-off standard (`docs/standards/hand-offs.md`).
 
-- Level 0: agents draft only; a person does everything that leaves the
+- Level 0: agents draft only; the client releases everything that leaves the
   agency.
-- Level 1: agents prepare and sign off; a person makes every release.
-  Standing releases are allowed for flows and calendars a person signed.
+- Level 1: agents prepare and sign off; the client makes every release.
+  Standing releases are allowed for flows and calendars the client
+  signed.
 - Level 2: agents act alone inside standing releases, each with limits,
   an owner and an end date.
 
@@ -44,7 +46,7 @@ on record, a change to consent records, deletion of data or accounts.
 ## What to tell the client
 
 In the proposal and in each monthly report: which outputs are produced
-by AI agents, which human reviews them, what the release level is, and
+by AI agents, which automated readers check them, what the release level is, and
 that the client may ask for a human-only route on any item. A clause in
 the proposal template carries it ([anatomy](
 proposal-and-sow-anatomy.md)).
