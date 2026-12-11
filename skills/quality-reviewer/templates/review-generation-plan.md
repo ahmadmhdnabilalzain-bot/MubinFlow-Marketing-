@@ -46,7 +46,8 @@ Target (0.9 plan, 0.8 to 0.9 bulk) and the assets that put it at
 risk, with reasons.
 
 ## Held in advance
-Rows only a person can answer, with the role, so the hold is planned.
+Rows no automated check can answer, with the owner's role, so the
+hold is planned.
 
 ## Fix list
 Numbered, each: asset id, row, one change, owner. Re-review scope:

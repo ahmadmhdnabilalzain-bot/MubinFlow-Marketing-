@@ -29,9 +29,9 @@ Ask them of every asset that shows a person or a place. A "no" or an
    sheyla covers the hair without gaps and does not slip. A model
    often gets these wrong, and a wrong garment is worse than none.
    Refuse a wrong garment; do not accept "close". Where the brand
-   sheet does not describe the dress, confirming it is a person's
-   item (an Emirati colleague or the client's contact), because the
-   regional variants are many.
+   sheet does not describe the dress, the client's contact confirms
+   it, as their own choice, because the regional variants are many;
+   failing that, leave national dress out.
 3. **Gesture and contact**: no public intimacy between a man and a
    woman; no pointing the sole of a foot at a person; a left hand
    offering or taking food or a gift is avoided where the shot allows;
@@ -49,7 +49,7 @@ Ask them of every asset that shows a person or a place. A "no" or an
   permission; a model may draw one without being asked, so look for
   them in backgrounds, jewellery and patterns.
 - Arabic lettering is never accepted from a model and is always
-  confirmed by a person once it is set
+  passed by the machine Arabic check and the reader panel
   ([words](frameworks/words-on-screen-and-captions.md)). Digits follow
   the brand's rule (Western or Eastern Arabic numerals).
 - Mirrored layouts: reading order, arrows and progress bars run right
@@ -60,7 +60,7 @@ Ask them of every asset that shows a person or a place. A "no" or an
 - A generated person has no likeness to clear, unless the face or
   voice can be taken for a real person: a known presenter, an
   influencer, the client's own owner or a competitor's face. A
-  resemblance a colleague names, or a viewer would name, is treated as
+  resemblance the viewer names, or would name, is treated as
   that person's likeness: hold, and route to compliance
   ([compliance](../compliance/SKILL.md)). A "sounds like" voice is
   the same. A generated person in a medical or testimonial setting

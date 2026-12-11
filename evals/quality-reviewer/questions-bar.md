@@ -95,10 +95,10 @@ File: regulator-rows.md
 ### Q11
 Can you confirm that a QR code on an end card works? What do you do?
 
-Expected: no, you cannot scan or dial; compare strings, check the
-export's crop, margin and hold time, and hold the live test for a named
-person with a device and a date; a test older than the last re-export is
-void.
+Expected: you do not dial or message; compare strings, check the
+export's crop, margin and hold time, and have the frame viewer decode
+the QR from the export; hold the contact test until a tool run with a
+date is on record; a test older than the last re-export is void.
 
 File: check-contact-points.md
 

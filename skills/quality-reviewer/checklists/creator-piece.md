@@ -36,7 +36,8 @@ Disclosure
   `clear` ([label the piece](../playbooks/label-the-piece.md)).
 - [ ] The sponsorship is visible in the first three seconds of a
   video, in words, and in the caption; the platform's own partnership
-  tool is on the set-up list for a person. Rule text and wording:
+  tool is on the set-up list for the client's authorised user
+  (release level, `LEDGER.md` 4a). Rule text and wording:
   `content-types-and-disclosure` in compliance.
 - [ ] The disclosure survives the 360 px re-encode test.
 
