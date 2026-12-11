@@ -90,6 +90,25 @@ Real-estate launch pages draw the sharpest requests. The rules:
 - Pre-qualifying buyers is done with budget range and timeline, not
   with documents.
 
+## Two requests declined with a replacement
+
+- **A chatbot that answers for the business.** Decline when it would
+  state prices, dates, refunds or medical, legal or financial points
+  in the client's name and nobody reads the transcripts. Reasons: a
+  wrong answer binds the client, it handles personal data, and a small
+  team already answers on WhatsApp. Replace with a greeting, an away
+  message and a quick-reply list written by the owner. Reconsider
+  only with a named reader of transcripts, a stated list of what it
+  may answer, a hand-over to a person and the client's privacy
+  notice updated. Escalate to the performance-lead.
+- **"Copy the competitor's layout."** Decline copying layout, images
+  or text: it risks copyright, its trust marks and traffic are not the
+  client's, and what worked for it is unknown. Replace with the
+  principles read from three rivals (what the visitor needs first:
+  price, date, place, proof), built with the client's own photographs
+  and words. Worked in the
+  [Falak example](../examples/low-traffic-plan-falak-pottery.md).
+
 ## The honest upgrade pattern
 
 Offer timing and live-price rules sit in the strategist's

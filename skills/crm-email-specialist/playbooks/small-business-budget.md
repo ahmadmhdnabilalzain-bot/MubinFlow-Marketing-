@@ -55,7 +55,7 @@ Read first: [consent](consent-and-preferences.md),
   reserve and lawful growth.
 - A broadcast to saved numbers: refuse (no opt-in); grow the opt-in
   list at the next order.
-- A four-way subject test at 230 addresses: refuse; see the arithmetic
+- A four-way subject test at 150 addresses: refuse; see the arithmetic
   below.
 - Payback promised in month one: do not promise it.
 
@@ -64,7 +64,7 @@ Read first: [consent](consent-and-preferences.md),
 At a 2 per cent baseline, a doubling (to 4 per cent) needs about
 1,140 people in each arm; a 20 per cent lift (2.4 per cent) needs about
 21,100 in each arm [judgment: two-sided, 5 per cent, 80 per cent
-power]. 230 addresses cannot read a subject test. Use a 10 per cent
+power]. 150 addresses cannot read a subject test. Use a 10 per cent
 holdout and say the result is directional.
 
 ## Quality gate
@@ -76,7 +76,7 @@ written with its plausibility; no unconsented message.
 ## Output
 
 Short plan and `lifecycle-map` rows; reply to the owner in plain
-words. Worked case: [Habbaq plan](../examples/habbaq-micro-budget.md).
+words. Worked case: [Fanar plan](../examples/fanar-micro-budget.md).
 
 ## Failure modes
 

@@ -41,10 +41,11 @@ marketing analyst reads data and tracking.
 - Counted: the date of the sizes (YYYY-MM-DD).
 
 ## Flows
-| Flow | Trigger | Steps | Goal |
-|---|---|---|---|
+| Flow | Trigger | Steps | Goal | Language |
+|---|---|---|---|---|
 - One row per flow: id and name; the exact event and source system;
-  number and channel of steps; the goal event.
+  number and channel of steps; the goal event; the language rule
+  (stored choice, or the rule for contacts with none stored).
 - Suppression and priority: who never receives it and which flow wins.
 - Release gate: threshold (contact count above which the client releases
   the send); releaser (the client's named user, with role); checked by
@@ -56,7 +57,15 @@ marketing analyst reads data and tracking.
 
 ## Timing and frequency
 - Delays: one line for every flow, in hours or days from the trigger.
-- Send hours: the window in Gulf time, per channel.
+- Send hours: a table of channel by day of the week in Gulf time
+  (rows Monday to Sunday, columns email, WhatsApp, SMS), with the
+  hours when nothing promotional goes (prayer time, iftar approach).
+  In Ramadan, email moves to after iftar.
+- Language rule: how a contact with no stored language is handled (the
+  language of the sign-up, then the last reply, then one tap stored
+  with its date), and who writes each language; Arabic text drafted by
+  the agent is marked "draft for the Arabic editor", never released
+  unread.
 - Frequency cap: messages a week per contact, flows included; any
   different cap for a stated group on its own line.
 - Calendar: Ramadan, Eid, month end and peaks that move the timing.

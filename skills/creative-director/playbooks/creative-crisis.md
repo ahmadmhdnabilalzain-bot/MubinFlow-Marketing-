@@ -18,7 +18,7 @@ agency gives none, contacts no outlet, and answers no creator in
 public. You prepare, recommend and run the clock; you escalate to the
 managing director at once and name the deadline that forces a
 decision. A worked day is in the
-[Suq Hayat example](../examples/suq-hayat-crisis.md).
+[Wadi Home example](../examples/wadi-home-crisis.md).
 
 ## The five rules
 
@@ -110,7 +110,8 @@ Columns: asset id; platform; status (live or scheduled); Arabic and
 religious-text check at 200 per cent; hands; products; lookalikes;
 second automated reader; Arabic editor's dated line; verdict pass,
 fix or pull. Any row with no Arabic editor line is a pull until it
-has one. Report the counts: "14 checked: 11 pass, 2 fix, 1 pull".
+has one. Report the counts: "11 checked: 8 pass, 2 fix, 1 pull". The total
+equals the number of other assets, counted before the audit starts.
 
 ## The 72-hour plan
 
