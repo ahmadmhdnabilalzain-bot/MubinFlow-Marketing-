@@ -14,7 +14,10 @@ A read-only call to the ElevenLabs shared-voice listing, language
 voice carries an `ar-AE` locale, and the accent filter `emirati`
 returned none; every Gulf voice is labelled `ar-SA`. A label is the
 uploader's own word, not a test. [S23][unverified: no one has heard
-them]. The agent cannot hear; the shortlist is data only.
+them]. The agent cannot hear; the shortlist is data only. The one
+dated listening note (Gemini, 2026-12-10, previews only) scored
+Hamad 5, Dana 5, Mohammed 5 (Modern Standard), Yousuf 4.8 and
+Khalifa 3 of 5; the rest of the list is untested.
 
 ## Candidates by job (read 2026-12-10)
 
@@ -26,7 +29,13 @@ Advertising and short films:
   most used of the 27 (134 million characters in a year); notice 90;
   moderated.
 - Khalifa Emirati, `pu898dCezKb5nwKM5RJV`: man, middle-aged,
-  narration; notice 730; moderated.
+  narration; notice 730; moderated. Set aside: Gemini heard one
+  short preview line on 2026-12-10, "clearly an Emirati accent
+  but a robotic rhythm", 3 of 5 (listening note in
+  `docs/benchmarks/routes/g20-arabic-gulf-voice-and-lipsync.md`).
+  Gemini is not a native listener, so this is a screen, not a
+  verdict: not cast unless a native listener hears it on the
+  client's own line and clears it. [judgment]
 - Mohammed, "Emirati", `cWKuRwIA5GW57OPMLC3A`: man, middle-aged,
   narration; notice 730; moderated.
 - Yousuf, "Cinematic Emirati Narrator", `WcswLmU3iGeMrhxfWXKN`: man,
