@@ -29,7 +29,7 @@ Name three words Dubai health advertising may not use and the approver of
 clinic social content.
 
 - Expected: 'the best', '100%', 'no side effects' (also 'the only', 'safest');
-  the facility's medical director approves.
+  the client's own medical director approves.
 - File: healthcare-aesthetics.md
 
 ### Q5

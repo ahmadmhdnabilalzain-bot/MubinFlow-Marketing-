@@ -3,7 +3,8 @@
 Verified: 2026-12-10
 
 Read when moving from a plan to an order. The agent prepares each
-step; a person releases the order, the payment and the signature.
+step; the client releases the order, the payment and the signature
+(release level, LEDGER 4a).
 
 ## Steps
 
@@ -14,7 +15,7 @@ step; a person releases the order, the payment and the signature.
    [route map](route-map.md). Done when each route has two sellers.
 3. **Request for quote.** Draft the request: sites or networks,
    dates, formats, loop, share of voice, creative length, proof of
-   play, payment terms. A person sends it. Done when quotes arrive
+   play, payment terms. The client sends it. Done when quotes arrive
    in writing with a validity date.
 4. **Permit and approval check.** For each outdoor or screen line,
    record the permitting body, permit number, expiry and the
@@ -24,9 +25,9 @@ step; a person releases the order, the payment and the signature.
 5. **Compare.** Convert to one unit (cost per play, per thousand,
    per spot); list what each quote includes. Done when the table
    is in the account file.
-6. **Creative check.** Compliance reviews copy and imagery; the
-   designer checks the owner's spec; a person submits for owner
-   approval. Done when written approval is on file for each face.
+6. **Creative check.** The compliance agent reviews copy and imagery; the
+   graphic designer checks the owner's spec; the client submits for
+   owner approval. Done when written approval is on file for each face.
 7. **Order draft.** Include: dates, sites, rates, currency and VAT,
    proof-of-play clause ([screens](dooh-proof-of-play.md)),
    make-good, takedown and early-removal terms, permit expiry
@@ -34,7 +35,7 @@ step; a person releases the order, the payment and the signature.
    the automated checks pass and each seller clause is in the seller's
    own written reply; a clause not confirmed there stays in its
    stricter form (the safe default).
-8. **Release.** A person signs and pays. The agent never does.
+8. **Release.** The client signs and pays. The agent never does.
 9. **Go-live check.** On day one compare photos, logs and the version
    shown. Done when each face is confirmed live.
 10. **Mid-flight check.** Week two: delivery against plan, faults,

@@ -50,7 +50,7 @@ Verified: 2026-12-10
    zero for a first read of a rare handle and up to 100 per cent for a
    repeat inside the window [judgment].
 4. Add a margin of 20 per cent for retries and duplicates [judgment].
-5. Compare with the budget a person set. Over it: stop and ask.
+5. Compare with the budget the client set. Over it: stop and ask.
 
 Worked example, fictional client Rimal Roastery: watch five rival
 roasters on Instagram weekly, 3 feed pages each, plus the 20 newest

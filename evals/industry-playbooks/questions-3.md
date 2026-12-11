@@ -43,7 +43,8 @@ what should an agent quote to a hotel client?
 What first-reply targets does the pack set for portal leads, and what is the
 rule for car portals?
 
-- Expected: Working hours: first human reply within 5 minutes, ceiling 15;
+- Expected: Working hours: first reply from the client's team within 5
+  minutes, ceiling 15;
   out of hours an automatic WhatsApp acknowledgement within 1 minute naming
   the item. Car portals: the 15-minute rule.
 - File: lead-platforms.md

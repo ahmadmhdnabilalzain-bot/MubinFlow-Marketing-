@@ -36,7 +36,7 @@ job does with them.
    short; paraphrase private individuals.
 7. Keep data for the period in the contract; delete the raw export and
    the test sheet after the period, keeping only counts.
-8. A person asking to remove their post or data goes to the account
+8. Someone asking to remove their post or data goes to the account
    manager the same day.
 9. Complaints about staff or named individuals are routed to the
    community manager; do not publish them in a report.

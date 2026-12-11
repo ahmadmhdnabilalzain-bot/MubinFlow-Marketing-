@@ -138,8 +138,8 @@ What are the pass-line thresholds?
 
 ### Q26
 What does a conditional verdict allow?
-- Answer: Using the tool to find negatives to read by hand; no sentiment split
-  in the report.
+- Answer: Using the tool to find negatives for the reader panel; no
+  sentiment split in the report.
 - File: sentiment-pass-line.md
 
 ### Q27

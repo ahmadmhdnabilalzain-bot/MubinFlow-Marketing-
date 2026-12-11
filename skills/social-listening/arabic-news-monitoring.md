@@ -80,8 +80,8 @@ the variant list differs from [Arabic query variants](arabic-query-variants.md).
 
 ## 6. Reading tone
 
-- Report tone by hand for client stories: positive, neutral, negative,
-  with the sentence that drives it.
+- Report tone through the reader panel for client stories: positive,
+  neutral, negative, with the sentence that drives it.
 - Do not measure news value by sentiment from a tool without the test.
 - A paywalled article's headline and first lines are what you can quote;
   say so.
