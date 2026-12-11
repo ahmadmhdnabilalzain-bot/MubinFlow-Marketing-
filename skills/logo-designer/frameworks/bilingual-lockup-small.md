@@ -57,9 +57,9 @@ The tool names are those of `packages/vector-kit`.
    within 5 percent of the Latin after the returned offset. Record
    both stems and the offset.
 3. `smallSizeCheck` at 80 px wide (and 16, 24, 32 for the symbol):
-   the thinnest stroke, horizontal and vertical, at least 1 px; the
-   smallest counter at least 1 px across. Record both numbers for
-   each name.
+   `minStrokeHPx` and `minStrokeVPx` at least 1 px; `minGapPx` and
+   `minCounterPx` at least 1 px; no `gap-too-thin` or
+   `counter-too-small` flag. Record the four numbers for each name.
 4. `contrastRatio(fg, bg)` for each colour pair: text pairs 4.5:1 or
    more, large marks 3:1 or more.
 5. `onBackgrounds(svg, colours)`: render on each ground the client
@@ -69,7 +69,7 @@ The tool names are those of `packages/vector-kit`.
 ## Worked mini-example
 
 Rimal Roastery (fictional) stacked lockup: Latin stem 12, Arabic stem
-12.4, within 5 percent. At 80 px wide the thinnest stroke is 1.3 px
+12.4, within 5 percent. At 80 px wide minStrokeHPx and minStrokeVPx are 1.3 px
 and the smallest Arabic counter 1.6 px. Contrast 9.1:1 on cream and
 7.4:1 on the dark ground. The side-by-side lockup failed at 80 px (the
 thinnest stroke 0.8 px), so the stacked lockup is the small form.

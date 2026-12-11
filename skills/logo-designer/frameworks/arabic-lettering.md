@@ -61,8 +61,9 @@ this page is judgment and says so.
    the form it takes in the word, from the shaping engine
    (`outlineText` in `packages/vector-kit`, HarfBuzz), then redraw
    over the outline [S29]. Never draw an isolated form where a joined
-   form belongs; a single letter alone (a monogram) takes one of the
-   four forms by choice and is recorded.
+   form belongs; a single letter alone (a monogram) is drawn with
+   `outlineLetter(fontId, letter, form, size)` in one of the four
+   forms by choice (right-joining letters have two) and recorded.
 5. Place the dots. Dots belong to the letter and are not moved to
    fix a gap [judgment]. Rules: dots sit on the letter's own centre
    line; a dot is the same size throughout the word; two dots and

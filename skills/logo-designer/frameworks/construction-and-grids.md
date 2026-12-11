@@ -51,7 +51,7 @@ for the exact export once it lands.
 ## Sizes of the construction
 
 - Draw large (a 1000 unit square), judge small. Render the 16, 24, 32
-  and 96 px set with `smallSizeCheck` before the grid is declared
+  and 80 px set with `smallSizeCheck` before the grid is declared
   done; a grid that looks right at 1000 and fails at 24 is changed
   [judgment].
 - Keep keylines for common frames: a circle, a square, a portrait and

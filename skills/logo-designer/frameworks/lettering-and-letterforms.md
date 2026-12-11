@@ -23,9 +23,9 @@ and fonts framework first; a face without a licence line is not used.
 ## How
 
 Tool steps in `packages/vector-kit` (names follow the VK1 brief;
-confirm in the package index): `textToOutlines` turns a licensed font
-into paths with opentype.js and fontkit, and `outlineText` shapes
-Arabic with harfbuzzjs so joined forms are right [S28]. Fonts are
+confirm in the package index): `outlineText` turns a licensed font into
+paths and shapes Arabic with harfbuzzjs so joined forms are right
+[S28]; `outlineLetter` draws one Arabic letter in a chosen form. Fonts are
 fetched at run time into a git-ignored cache from their open sources;
 none is committed.
 
