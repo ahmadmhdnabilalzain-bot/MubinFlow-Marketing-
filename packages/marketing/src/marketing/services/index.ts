@@ -57,6 +57,9 @@ export * from "./figures-learning";
 export { marketingExpectedForPost } from "./toolhost-calendar";
 export { marketingFigureSteps } from "./orchestrator-figures";
 export * from "./compose";
+export * from "./gate-queue";
+export type { GatePiece, GatePorts, GateResult }
+  from "./gate-types";
 export * from "./prepublish";
 export * from "./prepublish-rules";
 export * from "./intake-guard-secrets";
