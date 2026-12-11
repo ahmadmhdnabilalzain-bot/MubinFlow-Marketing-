@@ -9,7 +9,7 @@ export type Circle = { cx: number; cy: number; r: number };
 export type Rect = { x: number; y: number; w: number; h: number };
 
 /** Concentric circles on a square, with axes and 45 degree diagonals. */
-export function circleGrid(size: number, rings = 4) {
+export function constructionGrid(size: number, rings = 4) {
   const c = size / 2;
   const circles: Circle[] = [];
   for (let i = 1; i <= rings; i++) {
@@ -22,6 +22,9 @@ export function circleGrid(size: number, rings = 4) {
   ];
   return { size, circles, lines };
 }
+
+/** The older name, kept so earlier calls still work. */
+export const circleGrid = constructionGrid;
 
 /** Golden rectangle cut into squares, spiralling inwards. */
 export function goldenGrid(width: number, steps = 6): Rect[] {
@@ -76,7 +79,7 @@ export function snap(v: number, step: number): number {
   return Math.round(v / step) * step;
 }
 
-export function guideSvg(g: ReturnType<typeof circleGrid>): string {
+export function guideSvg(g: ReturnType<typeof constructionGrid>): string {
   const cs = g.circles.map((c) =>
     `<circle cx="${c.cx}" cy="${c.cy}" r="${c.r}"/>`).join("");
   const ls = g.lines.map(([a, b]) =>

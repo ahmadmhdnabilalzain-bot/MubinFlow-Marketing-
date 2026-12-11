@@ -1,12 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { PHI, circleGrid, crossings, goldenGrid, guideSvg, modularGrid,
-  snap } from "../src/grid";
+import { PHI, circleGrid, constructionGrid, crossings, goldenGrid,
+  guideSvg, modularGrid, snap } from "../src/grid";
 
 describe("construction grids", () => {
   it("builds concentric circles that end on the edge", () => {
     const g = circleGrid(100, 4);
     expect(g.circles.map((c) => c.r)).toEqual([12.5, 25, 37.5, 50]);
     expect(guideSvg(g)).toContain("<circle");
+  });
+
+  it("keeps circleGrid as an alias of constructionGrid", () => {
+    expect(circleGrid).toBe(constructionGrid);
+    expect(constructionGrid(100).circles).toHaveLength(4);
   });
 
   it("cuts a golden rectangle into shrinking squares", () => {

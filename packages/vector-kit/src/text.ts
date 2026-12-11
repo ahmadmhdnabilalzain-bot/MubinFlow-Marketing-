@@ -3,6 +3,7 @@
 import * as hb from "harfbuzzjs";
 import * as fontkit from "fontkit";
 import * as opentype from "opentype.js";
+import otDefault from "opentype.js";
 import { ensureFont, source } from "./fonts";
 import { P, dataOf, pathOf } from "./paper";
 
@@ -10,6 +11,11 @@ export type LoadedFont = {
   id: string; upem: number; hb: hb.Font; ot: opentype.Font;
   capHeight: number; xHeight: number; licenceNote: string;
 };
+
+// tsx loads this package as CommonJS, where the namespace has no
+// `parse`; vitest loads the ES build, where it does. Take either.
+const parseFont: typeof opentype.parse = (b) =>
+  (opentype.parse ?? otDefault.parse)(b);
 
 const loaded = new Map<string, LoadedFont>();
 
@@ -20,7 +26,7 @@ export async function loadFont(id: string): Promise<LoadedFont> {
   const bytes = new Uint8Array(buf);
   const face = new hb.Face(new hb.Blob(bytes));
   const fk = fontkit.create(buf) as fontkit.Font;
-  const ot = opentype.parse(buf.buffer.slice(
+  const ot = parseFont(buf.buffer.slice(
     buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer);
   const f: LoadedFont = { id, upem: face.upem, hb: new hb.Font(face), ot,
     capHeight: fk.capHeight, xHeight: fk.xHeight,
@@ -36,6 +42,7 @@ export type Outline = {
 
 const ARABIC = /[؀-ۿݐ-ݿ]/;
 const ARABIC_LETTER = /[ء-يٮ-ۓ]/g;
+const JOINER = "\u200d";
 
 function shapeGlyphs(f: LoadedFont, text: string, rtl: boolean) {
   const b = new hb.Buffer();
@@ -56,13 +63,20 @@ function isolatedIds(f: LoadedFont, text: string): Set<number> {
   return ids;
 }
 
-/** Outline a whole run. Arabic must be a word, never a single letter. */
+/** Outline a whole run. A bare Arabic letter is refused (it would only
+ *  ever show its isolated form by accident); a letter joined to a
+ *  zero-width joiner is how a chosen form is asked for, see `outlineLetter`. */
 export async function outlineText(fontId: string, text: string,
   size: number): Promise<Outline> {
+  return run(fontId, text, size, text.includes(JOINER));
+}
+
+async function run(fontId: string, text: string, size: number,
+  single: boolean): Promise<Outline> {
   const f = await loadFont(fontId);
   const arabic = ARABIC.test(text);
   const letters = (text.match(ARABIC_LETTER) ?? []).length;
-  if (arabic && letters < 2) {
+  if (arabic && letters < 2 && !single) {
     throw new Error("Arabic is outlined as a joined run, not a single letter");
   }
   const { infos, pos } = shapeGlyphs(f, text, arabic);
@@ -76,7 +90,8 @@ export async function outlineText(fontId: string, text: string,
     pen += p.xAdvance;
   });
   const iso = arabic ? isolatedIds(f, text) : new Set<number>();
-  const contextual = infos.filter((g) => !iso.has(g.codepoint)).length;
+  const contextual = infos.filter((g) => !iso.has(g.codepoint)
+    && f.hb.glyphToPath(g.codepoint)).length;
   return { d: parts.join(" "), width: pen * k, glyphs: infos.length,
     ascent: f.ot.ascender * k, descent: -f.ot.descender * k,
     contextual: arabic ? contextual : 0, font: f, size };
@@ -87,4 +102,24 @@ function place(d: string, x: number, y: number, k: number): string {
   item.scale(k, -k, new (P().Point)(0, 0));
   item.translate(new (P().Point)(x, y));
   return dataOf(item);
+}
+
+export type LetterForm = "isolated" | "initial" | "medial" | "final";
+
+const FORM_TEXT: Record<LetterForm, (c: string) => string> = {
+  isolated: (c) => c, initial: (c) => c + JOINER,
+  medial: (c) => JOINER + c + JOINER, final: (c) => JOINER + c,
+};
+
+/** One Arabic letter in a chosen form, for a monogram. HarfBuzz picks the
+ *  glyph from the joiner on either side. Letters that join only to the
+ *  right (alef, dal, ra, waw and the like) have no initial or medial
+ *  form, so those ask return their isolated or final shape. */
+export async function outlineLetter(fontId: string, letter: string,
+  form: LetterForm, size: number): Promise<Outline> {
+  if ([...letter].length !== 1 || (letter.match(ARABIC_LETTER) ?? [])
+    .length !== 1) {
+    throw new Error("outlineLetter takes exactly one Arabic letter");
+  }
+  return run(fontId, FORM_TEXT[form](letter), size, true);
 }
