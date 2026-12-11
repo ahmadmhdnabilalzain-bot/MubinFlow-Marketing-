@@ -3,7 +3,9 @@
 // the reason. Nothing here calls a model or holds a price.
 
 /** Film models whose prompts we build. */
-export type FilmFamily = "seedance" | "kling" | "veo" | "wan";
+export type FilmFamily =
+  | "seedance" | "kling" | "veo" | "wan" | "happy-wan"
+  | "cinema-studio" | "minimax";
 /** Picture models whose prompts we build. */
 export type PictureFamily = "gpt-image" | "nano-banana" | "seedream";
 export type Family = FilmFamily | PictureFamily;
@@ -44,6 +46,20 @@ export type Shot = {
   degrees?: number;
   /** Spoken lines in this shot. */
   lines?: { speaker: string; text: string }[];
+  /** Why the action happens; written "because ...". */
+  cause?: string;
+  /** The state of the last frame of this shot. */
+  endState?: string;
+  /** The lens, in words: "35 mm". */
+  lens?: string;
+  /** What must hold true about the subject through the shot. */
+  holds?: string[];
+  /** Where the camera starts and where it ends, in what it shows. */
+  from?: string; to?: string;
+  /** Brand, text, culture and rights limits for this shot. */
+  constraints?: string[];
+  /** Seconds this shot takes, for families that write windows. */
+  seconds?: number;
 };
 
 /** Sound for the clip. `off` sets the audio field off and writes no

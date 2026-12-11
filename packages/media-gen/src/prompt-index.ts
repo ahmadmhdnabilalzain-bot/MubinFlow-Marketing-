@@ -2,9 +2,12 @@
 // and the speech timing and captions. The package index re-exports it
 // with one line: `export * from "./prompt-index";`.
 export { buildPrompt } from "./prompt-build";
-export { buildSeedance } from "./prompt-seedance";
-export { buildPicture, KINDS as PICTURE_KINDS } from "./prompt-picture";
-export { buildPlainFilm } from "./prompt-film-plain";
+export { buildFilm } from "./prompt-grammar-film";
+export { buildPictureWith } from "./prompt-grammar-picture";
+export { DIALECTS, KINDS as PICTURE_KINDS } from "./prompt-dialects";
+export type {
+  Dialect, FilmDialect, PictureDialect,
+} from "./prompt-dialect-types";
 export { lintPrompt } from "./prompt-lint";
 export { LIMITS as PROMPT_LIMITS } from "./prompt-limits";
 export { canon as promptWord, known as promptWords } from "./prompt-vocab";
@@ -24,3 +27,9 @@ export {
   activeWord, checkReading, spreadWords, toCues, toSrt, toVtt,
 } from "./captions";
 export type { Cue, CueOptions, TimedWord } from "./captions";
+export { reverse, completeShot } from "./prompt-reverse";
+export { parseShotLine } from "./prompt-reverse-line";
+export type {
+  Breakdown, BreakdownShot, FilmBreakdown, PictureBreakdown, Reverse,
+  ShotDraft,
+} from "./prompt-reverse-types";

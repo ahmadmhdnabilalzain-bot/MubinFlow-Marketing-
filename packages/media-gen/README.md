@@ -164,12 +164,21 @@ picture prompt never carries the words.
 
 Plain code, no calls, no keys. Barrel: `src/prompt-index.ts`.
 
-- `buildPrompt(spec)` turns a shot or picture spec into one family's
-  prompt, or refuses it with the reason. Film: Seedance 2.5 in all six
-  modes (`prompt-seedance.ts`), Kling, Veo and Wan as one plain shot
-  (`prompt-film-plain.ts`, marked unverified: no maker guide read).
-  Pictures: GPT Image 2.6, Nano Banana, Seedream (`prompt-picture.ts`),
+- `buildPrompt(spec)` turns a model-free shot or picture spec into one
+  family's prompt, or refuses it with the reason. The route is the
+  method's: the shared grammar (`prompt-grammar-film.ts`,
+  `prompt-grammar-shot.ts`, `prompt-grammar-picture.ts`) decides what is
+  said and in what order; then the family's dialect
+  (`prompt-dialect-*.ts`, one per family, listed in `prompt-dialects.ts`)
+  gives only field names, heads, marks, reference syntax and known
+  faults. Film: Seedance 2.5 in all six modes, Kling, Veo, Wan, Happy
+  Wan, Cinema Studio and MiniMax (all but Seedance marked unverified: no
+  maker guide read). Pictures: GPT Image 2.6, Nano Banana, Seedream,
   each refused the jobs the host routes elsewhere.
+- `reverse(breakdown)` (`prompt-reverse*.ts`) reads the fields the
+  sample files record back into a draft of the spec. It names what the
+  breakdown does not say (subject, cause, end state) and never guesses
+  a camera word it finds twice or not at all.
 - Camera, size, angle, speed and light words are a closed list with
   plain-word synonyms (`prompt-vocab.ts`); an unknown word is refused.
   One move a shot; orbits past 120 degrees, handheld on a close face,
