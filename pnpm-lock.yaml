@@ -1638,6 +1638,16 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/spec-cost:
+    dependencies:
+      '@payroll/marketing-media-gen':
+        specifier: workspace:*
+        version: link:../media-gen
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
   packages/stranger-test:
     dependencies:
       '@payroll/marketing-runner':
