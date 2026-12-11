@@ -2,6 +2,15 @@
 
 Part 5 of 7.
 
+#### `search-optimisation`
+Search optimisation: not available yet.
+Documents: seo-audit, seo-change-set, ranking-report.
+
+#### `search-keywords`
+Search keywords: available.
+In scope when any of: search-optimisation, paid-search.
+Documents: keyword-map.
+
 #### `email-and-messaging`
 Email and messaging: not available yet.
 Documents: lifecycle-map, email-campaign, lifecycle-report.
@@ -273,12 +282,6 @@ Screen: none.
 Needs: client-brief.
 
 #### `assessment-paid`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `assessment-conversion`
 Service: always. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.

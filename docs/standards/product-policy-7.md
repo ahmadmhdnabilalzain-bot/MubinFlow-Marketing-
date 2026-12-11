@@ -2,6 +2,12 @@
 
 Part 7 of 7.
 
+#### `publishing-log`
+Service: organic-social. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: content-calendar, copy-deliverable, design-deliverable.
+
 #### `engagement-log`
 Service: organic-social. Cadence: weekly.
 Client approval: none. Release: no.

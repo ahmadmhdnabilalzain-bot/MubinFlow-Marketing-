@@ -2,6 +2,12 @@
 
 Part 6 of 7.
 
+#### `assessment-conversion`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
 #### `assessment-lifecycle`
 Service: always. Cadence: once.
 Client approval: none. Release: no.
@@ -277,9 +283,3 @@ Client approval: always. Release: yes, by person.
 Screen: plan.
 Needs: brand-guidelines, marketing-strategy, arabic-brand-sheet
 (piece-carries-arabic).
-
-#### `publishing-log`
-Service: organic-social. Cadence: on-event.
-Client approval: none. Release: no.
-Screen: none.
-Needs: content-calendar, copy-deliverable, design-deliverable.

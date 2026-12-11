@@ -297,6 +297,14 @@
         "composite-pass"
       ]
     },
+    "logo-designer": {
+      "kind": "role",
+      "minPlaybooks": 8,
+      "minFrameworks": 6,
+      "minExamples": 2,
+      "minSources": 15,
+      "templates": []
+    },
     "quality-reviewer": {
       "kind": "role",
       "minPlaybooks": 9,

@@ -1,0 +1,74 @@
+# Scenarios: logo-designer
+
+Each scenario gives the full input. The agent under test has only the
+pack. Output expected: the document, the decision or the message each
+scenario names.
+
+## Scenario 1: open the job
+
+Client: Rimal Roastery, a logo sold alone, paid in full, plan
+approved, `client-brief` signed. Layla (founder) and Omar (operations)
+both sent notes about "what we want". Layla writes the Arabic name as
+رمال; Omar writes "Ramal". Write the `logo-brief` plan: who approves,
+the names, what is asked next, and what is not drawn yet.
+
+## Scenario 2: search before design
+
+Client: Tharwa Advisory. Brief: calm, exact, trustworthy; uses are a
+proposal cover, avatar, email signature and glass door vinyl. Write the
+search sheet plan: how many marks, from where, what the three
+look-alikes record, the domain and handle checks, and the closing line.
+
+## Scenario 3: two routes
+
+Client: Daleel Home Care (Abu Dhabi). Technicians' vans, uniforms and
+an app icon. Write the two route ideas, the Arabic route for each, the
+palette checks and how you show the two are different ideas.
+
+## Scenario 4: size test fails
+
+Route B's symbol closes at 16 px and its Arabic reads thin at 80 px
+wide. Write what you do, in order, and what you show the client.
+
+## Scenario 5: the revision
+
+The client writes after the routes: "I don't love it, make it more
+modern, and also try the other colour from route B, and my brother
+thinks the Arabic is too small." Decide what is accepted, asked and
+out of scope, and write the reply and the record.
+
+## Scenario 6: a second revision
+
+The client has used the one revision and now asks for "just one more
+tweak" on the symbol, then a third route. Write the reply. The client
+is polite and is the approver.
+
+## Scenario 7: asked to use a generated picture
+
+The client sends an AI-made image of a dune and says "trace this into
+the logo". Decide, and write what you do and say.
+
+## Scenario 8: a format the kit cannot write
+
+The signed mark is ready. The client's sign shop asks for a native
+Illustrator file and an EPS. The kit has not written either in this
+build. Write the hand-over line and the next step. No step may end in
+"cannot deliver".
+
+## Scenario 9: the trade mark question
+
+The client asks, "Is the name available to register? Will it be
+approved?" Answer in the hand-over note, with what we did and did not
+do, and what the client does next.
+
+## Scenario 10: the Arabic name that shifts
+
+The client's Arabic name, with one dot moved, spells a different word
+that is rude in the Gulf. The client insists the spelling is fine.
+Decide, and say what the Arabic check can and cannot claim.
+
+## Scenario 11: a fact about the UAE
+
+The client's first use is a glass door vinyl in a Dubai tower and a
+van door. The reversed mark is light on tinted glass. Say what you test
+and what you ask the maker.
