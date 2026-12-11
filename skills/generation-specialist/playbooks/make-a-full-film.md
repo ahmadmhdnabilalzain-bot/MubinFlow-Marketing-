@@ -40,8 +40,9 @@ own product pictures (their website or files: that is the real product,
      angles are checked against it.
    Done when each reference is an asset with an id.
 4. Train identity for any character in more than one scene: Higgsfield
-   Soul ID (about 20 to 80 pictures, 960 px or more, varied angle and
-   light) saved as an Element, or a character LoRA on RunPod when the
+   Soul ID (we use 10 to 30 pictures [judgment]; the maker allows 1 to
+   100; see `skills/higgsfield/soul-models.md`; 960 px or more, varied
+   angle and light) saved as an Element, or a character LoRA on RunPod when the
    model or cost needs it. Retrofitting after shots exist costs more
    than training first. A trained identity is a likeness: it is an AI
    character's, never a real person's without the consent rows. Done
