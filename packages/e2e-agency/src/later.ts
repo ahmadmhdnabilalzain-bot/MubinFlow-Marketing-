@@ -80,3 +80,18 @@ export async function standInPublishingLog(c: Ctx) {
   return w.ok ? { ok: true as const } : { ok: false as const,
     message: w.message };
 }
+
+/** Each id the run shows, with one line naming what it stands for. The
+ * test fails if an id shown is missing here, or one here is not shown. */
+export const STANDINS: Record<string, string> = {
+  "E2E-01": "picture export acts, written by hand (standInExport)",
+  "E2E-02": "publishing log, put in by hand (standInPublishingLog)",
+  "E2E-03": "platform daily limit, set by hand (standInQuota)",
+  "E2E-04": "post words and Arabic mark as the host makes them",
+  "E2E-05": "Arabic review by recorded agents; panel called on its own",
+  "E2E-06": "platform figures of the demonstration connector",
+  "E2E-07": "report actions as the worker takes them",
+  "E2E-08": "site on a named host in place of 127.0.0.1",
+  "E2E-09": "trend watch and rival study jobs as joined today",
+  "E2E-10": "recorded answers, contract samples relabelled",
+};

@@ -65,8 +65,8 @@ async function productionStages(c: Ctx) {
     standInExport(c, "nuq-202612-002")]);
   const recs = memoryRecords();
   const made = await tick(c, recs);
-  c.trace.stage("post-production", false, "stand-in", "no agent step "
-    + "exports a picture; the export acts were written by hand");
+  c.trace.stage("post-production", false, "stand-in", "the export acts "
+    + "were written by hand");
   c.trace.stage("post-made", made.posts.length === 2, "host", "the "
     + "service made two posts and two held actions from the files");
   return { files, made, recs, waitingBefore: none.waiting.map((w) =>

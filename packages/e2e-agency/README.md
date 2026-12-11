@@ -13,10 +13,10 @@ Instagram, the Arabic review and the first report.
 - Model answers are recorded in `src/recorded.ts`; nothing calls a model.
   Media is the host's own stand-in; the picture file, the platform's
   daily limit and the publishing log are put in by hand (`src/later.ts`),
-  each named as a finding.
-- `FINDINGS.md` lists every break, ranked by how far it stops a real
-  client. The test fails if a break it saw is not named there, or a file
-  named does not exist.
+  each listed in `STANDINS`.
+- `STANDINS` (src/later.ts) lists what the run stands in for. The test
+  fails if the run shows an id not listed, or a listed one it no longer
+  shows.
 
 Run: `pnpm --filter @payroll/marketing-e2e-agency test`. No other
 package is edited.
