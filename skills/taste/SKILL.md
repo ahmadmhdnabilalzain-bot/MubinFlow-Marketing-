@@ -94,3 +94,5 @@ agent's own pack for craft detail. The creative director, copywriter,
 graphic designer, Arabic editor, film editor, colourist, compositor,
 sound designer, generation specialist, social media manager, quality
 reviewer and marketing strategist each carry one line pointing here.
+- [Profiles, brochures and reports](library/profiles/index.md):
+  29 studied pieces and ten patterns; read before making one.
