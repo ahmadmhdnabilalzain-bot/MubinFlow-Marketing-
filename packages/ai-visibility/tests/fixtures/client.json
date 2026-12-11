@@ -1,0 +1,12 @@
+{
+  "brand": { "name": "Lumen Clinic", "aliases": ["عيادة لومن", "Lumen"],
+    "domains": ["lumenclinic.example"] },
+  "rivals": [
+    { "name": "Palm Skin House", "aliases": ["بالم سكن"],
+      "domains": ["palmskin.example"] },
+    { "name": "Marina Derma", "aliases": ["مارينا ديرما"],
+      "domains": ["marinaderma.example"] }
+  ],
+  "category": { "en": "laser hair removal clinic", "ar": "عيادة ليزر" },
+  "places": [{ "en": "Dubai", "ar": "دبي" }]
+}

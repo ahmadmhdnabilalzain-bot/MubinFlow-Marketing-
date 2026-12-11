@@ -1,0 +1,53 @@
+{
+  "best:plain": [
+    {
+      "engine": "chatgpt",
+      "promptId": "best:plain",
+      "runAt": "2026-12-01T09:00:00Z",
+      "text": [
+        "Lumen Clinic is a trusted choice in Dubai, praised for",
+        "friendly staff. Palm Skin House is also popular."
+      ],
+      "cited": [
+        "https://www.lumenclinic.example/laser",
+        "https://reviews.example/dubai"
+      ]
+    },
+    {
+      "engine": "chatgpt",
+      "promptId": "best:plain",
+      "runAt": "2026-12-02T09:00:00Z",
+      "text": [
+        "Palm Skin House is the best known. Marina Derma is",
+        "expensive. Lumen Clinic is not recommended for",
+        "sensitive skin."
+      ],
+      "cited": [
+        "https://palmskin.example/"
+      ]
+    },
+    {
+      "engine": "chatgpt",
+      "promptId": "best:plain",
+      "runAt": "2026-12-03T09:00:00Z",
+      "text": [
+        "Options include Marina Derma and Palm Skin House."
+      ],
+      "cited": []
+    }
+  ],
+  "best:msa": [
+    {
+      "engine": "chatgpt",
+      "promptId": "best:msa",
+      "runAt": "2026-12-01T09:00:00Z",
+      "text": [
+        "من أفضل العيادات في دبي عيادة لومن، وهي موثوقة وذات",
+        "خدمة ممتازة. كما توجد بالم سكن."
+      ],
+      "cited": [
+        "https://lumenclinic.example/ar"
+      ]
+    }
+  ]
+}
