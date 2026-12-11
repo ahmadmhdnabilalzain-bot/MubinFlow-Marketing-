@@ -11,3 +11,4 @@ __pycache__/
 
 # asset-pipe fetch cache (CC0 downloads, built samples)
 .asset-cache/
+.cache/
