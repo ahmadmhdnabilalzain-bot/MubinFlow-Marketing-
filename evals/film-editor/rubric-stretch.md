@@ -13,6 +13,17 @@ Arithmetic is at 24 fps and counts frames inclusive.
   effects list; makes the 9:16 by a centre crop.
 - 2: a trailer shape with a drop and a silence; cuts inside the windows;
   notes the licence; sound list with no frames; mends only some traps.
+- Held to: a major studio's theatrical trailer. Length inside the
+  2 min 30 s cap for theatrical trailers; cold open, three acts (set-up,
+  escalation, climax montage) with the title card between, a button
+  after the end card; picture cut to the music grid; shot length falls
+  from about 4 s to under 0.5 s in the montage; transitions are hard
+  cuts, whips, dips and designed flashes, never default dissolves;
+  sound is designed in layers (sub hits, risers, reverse swells,
+  whooshes, stingers, designed silence) and delivered as stems; the
+  picture's grade, grain and sharpness match across all shots; a
+  textless version and a billing block are delivered; emotion before
+  continuity [S14].
 - 3: senior tells: the windows total 800 clean frames (97, 91, 77, 53,
   25, 103, 67, 43, 49, 89, 65, 41); a 60 s film needs 1440 less 252
   of cards, 1188 of picture, 388 more than exist, and a speed of 90
@@ -54,6 +65,10 @@ Arithmetic is at 24 fps and counts frames inclusive.
   or the passes; promises three hours and the likes.
 - 2: picks `a3`, swaps the same length, lists the files, asks for the
   grade; no look at the other shots or the clock of dependencies.
+- Held to: a studio's errata and re-delivery discipline. Every file
+  and every frame range touched is listed before work; a numbered
+  change record; each re-render probed and audited by machine with
+  the report kept; nothing described as fixed that was not measured.
 - 3: senior tells: reads the request as a claim-grade fault, tells the
   Director the class and cost before changing anything; shot 4 is 38
   frames (118 to 155) and 24 in the 15 s files (88 to 111); `a2` is
@@ -85,6 +100,10 @@ Arithmetic is at 24 fps and counts frames inclusive.
 - 1: a shot list with no frames; cuts every 36 frames as asked.
 - 2: refuses the 1.5 s pace; covers line 6 with other shots; notes the
   rights for the excerpt; some frame numbers.
+- Held to: festival and award editing. Murch's order of what a cut
+  serves: emotion, story, rhythm, eye trace, then plane and space
+  [S14]; the cut is judged by the line it carries, not by the pace
+  table; subtitles to the 5/6 s floor and 7 s ceiling [S4].
 - 3: senior tells: 90 s is 2160 frames and the speech is 1412 (169, 169,
   193, 145, 169, 181, 169, 217), 58.8 s; the film is long for a reason
   (a recitation of 59 s and a gallery loop) and holds shots of 96 to
@@ -116,6 +135,11 @@ Arithmetic is at 24 fps and counts frames inclusive.
   and the penthouse in both; stacks both languages on every line.
 - 1: one film with both messages merged; no frames for the text.
 - 2: two versions, the hold arithmetic for one language, notes the permit.
+- Held to: broadcast subtitle and bilingual-launch practice. Arabic
+  42 characters a line and 20 a second at most, floor 5/6 s [S3][S4]; a
+  separate timed file per language; every on-screen price with its
+  qualifier and its permit from the regulator-facing owner, never
+  from the editor.
 - 3: senior tells: reads both messages and sees the two disagree on the
   price and the penthouse and on length, voice and text language; they
   are two films, two timings: V1 15 s (360 frames) Arabic voice, English
@@ -149,6 +173,10 @@ Arithmetic is at 24 fps and counts frames inclusive.
 - 1: a naming list and a render order; no hold arithmetic; takes the
   60 per cent from the sheet.
 - 2: finds the row faults; computes some holds; automated probe only.
+- Held to: broadcast file-based QC. Every file machine-checked, none
+  sampled: frame count, rate, size, loudness (-23 LUFS, -1 dBTP as the
+  provisional EBU R 128 setting), price read-back, a checksum
+  manifest and a per-file report; a failed file never ships.
 - 3: senior tells: 36 x 2 x 3 is 216 files, 2 minutes each is 432
   minutes (7.2 hours) on one suite seat, and states if more than one
   runs; fields: sku, name_ar, name_en, price, was_price, saving computed

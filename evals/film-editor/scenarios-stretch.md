@@ -40,8 +40,9 @@ windows (in to out, frames counted inclusive):
 | c12 | finish line, crowd, wide | 10 to 50 | faces melt |
 
 Lettering on every car, the sponsor's name included, is garbled in all
-twelve clips. Write: the cut list for the 16:9 trailer with clip, in,
-out, speed and timeline frames, the beat each cut meets, and a sound
+twelve clips. The work is held to a major studio's theatrical trailer.
+Write: the structure by act with frames, the transition plan, the cut
+list for the 16:9 trailer with clip, in, out, speed and timeline frames, the beat each cut meets, and a sound
 list for the `sound-designer` and an effects list for the `compositor`,
 each with frames. Say what you do about the 9:16, the licence, the
 lettering and the length. Say what you return to the Director.
