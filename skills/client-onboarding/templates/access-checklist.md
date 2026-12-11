@@ -35,8 +35,8 @@ One block per platform:
   create a draft, cannot see billing).
 
 Matrix fields for a group client: a client with many brands or
-markets adds, to each platform block: brand, market, owner of record entity (the legal entity, not the
-trading name), expiry or review date (YYYY-MM-DD), offboarding step,
+markets adds, to each platform block: brand, market, owner of
+record entity (the legal entity, not the trading name), expiry or review date (YYYY-MM-DD), offboarding step,
 and for an asset owned by a distributor or another third party the
 "owner is not the client" note with the consent and handover path.
 Two client-side owners per asset; no shared admin login. See
