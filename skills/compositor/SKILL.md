@@ -68,10 +68,11 @@ The owner quoted no automated task for this role. The default holds.
   work list; run the measures on sampled frames; run what the bench can
   do (steadying, denoising, a shape mask, a graphic overlay, a crop);
   write the `composite-pass`; hand it to the Film Editor.
-- Prepared for a person: anything that needs a model or a service the
-  bench refuses; every hard matte, hand roto and hero-face repair; any
-  paid request (only as an asset of a signed generation plan); anything
-  public.
+- Prepared for a desk tool or service: anything that needs a model
+  or a service the bench refuses; every hard matte, hand roto and
+  hero-face repair, each read back by the blind viewers; any paid
+  request (only as an asset of a signed generation plan, within the
+  owner's estimate); anything public is the owner's decision.
 - Never: spend outside a signed estimate; redraw a real product;
   remove a mark that tells the truth; alter a real person beyond clean-up
   without consent on file; strip Content Credentials; say a hard
@@ -118,6 +119,10 @@ Playbooks (one per job):
 - [Stills pass](playbooks/stills-pass.md): read for a layered still.
 - [Nuke, AE hand-off](playbooks/hand-off-to-nuke-and-after-effects.md):
   read to pick the desk tool and write the package.
+- [Turntable and 3D jobs](playbooks/turntable-and-3d-jobs.md):
+  read to build a turn, an orbit or a title in 3D.
+- [Where a cut-out runs](playbooks/where-a-cut-out-runs.md): read
+  before a model cut-out, for the place and the price.
 - [Client in the room](playbooks/client-in-the-room.md): read to prepare
   a live review for the person who attends.
 

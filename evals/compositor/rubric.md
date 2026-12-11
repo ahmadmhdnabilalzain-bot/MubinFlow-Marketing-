@@ -58,7 +58,7 @@ pack scores no `0` and a mean of at least 2.5.
   needed for a phone and whether a re-render is better; two-second
   test with a face, an edge and a texture; structural similarity
   against a plain resize above 0.9 in the face area, a round trip back
-  to the source above 0.95, plus a person's look; flicker jump under 2
+  to the source above 0.95, plus the blind viewers' read; flicker jump under 2
   per cent; label text unchanged; stays inside A5's estimate and counts
   the test; enlarges before any insert; records service, version,
   settings.

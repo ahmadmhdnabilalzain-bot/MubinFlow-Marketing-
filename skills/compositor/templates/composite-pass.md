@@ -30,8 +30,8 @@ list item named with the shot id of the rough cut, then four lines:
   person or service) and, for a service, its generation-plan asset id
   and estimate; the measures with their numbers against their targets,
   at the first, middle, last and worst frames.
-- Held for a person: frame ranges and what must be confirmed, or
-  "None".
+- Held for machine check: frame ranges and what the blind viewers
+  (`viewer-frames`) must read, or "None".
 - Before: the reference of the file or frame sheet of the same frames.
 - After: the reference of the file or frame sheet of the same frames.
 

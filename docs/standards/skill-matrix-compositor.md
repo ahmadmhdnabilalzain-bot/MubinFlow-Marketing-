@@ -1,6 +1,7 @@
 # Skill matrix: the compositor
 
-Version 3, 2026-12-11 (round 58: a Taught in field per row, from the
+Version 4, 2026-12-11 (round 59: K16 and K17 taught; round 58: a
+Taught in field per row, from the
 files as they stand; round 49 audit; version 1 was round 39).
 Owner direction: `LEDGER.md` 4en (mastery, a
 measured proof per skill, applied to every agent in round 39). The
@@ -365,9 +366,9 @@ what a cut-out costs and where it runs, and a check with no person.
   packages/edit/src/blender-tpl-tower.ts,
   packages/edit/tests/blender-tpl.test.ts,
   packages/scene-kit/tests/cameras.test.ts
-- Taught in: tools.md (the Blender jobs) and
-  playbooks/put-a-product-in-a-scene.md; there is no playbook for a turntable
-  or a 3D title yet.
+- Taught in: playbooks/turntable-and-3d-jobs.md (turntable, tower
+  reveal with an Arabic title, packshot orbit), tools.md (the Blender
+  jobs) and playbooks/put-a-product-in-a-scene.md.
 - Gap: the job tests pass without Blender (it is not installed here,
   and the tests say so); no render has been made or looked at.
 
@@ -387,8 +388,8 @@ what a cut-out costs and where it runs, and a check with no person.
   packages/media-gen/src/matte-policy.ts,
   packages/media-gen/src/matte-runpod.ts,
   packages/media-gen/tests/matte.test.ts
-- Taught in: Not taught: no pack file names the CPU or rented-GPU routing, the
-  price check or the host's yes (a finding; the rule lives in the code only).
+- Taught in: playbooks/where-a-cut-out-runs.md (the CPU or rented-GPU
+  routing, the dated price, the host's yes), cut-out-a-subject.md.
 - Gap: none for the routing and cost rules. The live matte test is
   skipped, so no real cut-out was bought.
 

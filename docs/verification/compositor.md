@@ -7,9 +7,9 @@ A role pack for the Compositor, `skills/compositor/`, with its evals in
 
 - `SKILL.md`: router, principles, definition of done, acting alone and
   escalation. Every file below is linked from it.
-- 17 playbooks, 10 frameworks, the `composite-pass` template, two
+- 19 playbooks, 10 frameworks, the `composite-pass` template, two
   worked passes and one worked refusal, 2 checklists, `uae.md`,
-  `tools.md`, `sources.md` (41 sources, S1 to S41, all cited).
+  `tools.md`, `sources.md` (45 sources, S1 to S45, all cited).
 - Evals: 14 scenarios and a rubric, and a second set of 9 scenarios
   with questions and a rubric (the `-bar` files).
 
@@ -49,19 +49,21 @@ passes; `node tools/check-lines.mjs` and `node --test tools/*.test.mjs`
 are reported to the lead. The pack's reads were done by automated
 readers; no person has checked it.
 
+## Round 59
+
+- Two playbooks added: `playbooks/turntable-and-3d-jobs.md` (K16) and
+  `playbooks/where-a-cut-out-runs.md` (K17), with sources S42 to S45
+  and four new eval questions (Q16 to Q19 in `questions-bar.md`).
+- The lines that had a person look, hold or sign off now name the
+  blind viewers (`viewer-frames`) or the reader panel
+  (`reader-panel`); the pass says "held for machine check" and
+  results read "checked by automated readers" (`LEDGER.md` 4er).
+- The pack now holds 19 playbooks, 10 frameworks, S1 to S45.
+
 ## What remains
 
-- The matrix (`docs/standards/skill-matrix-compositor.md`) now names
-  where each row is taught. Row K17 (where a cut-out runs and what it
-  costs) is taught in no pack file, and K16 (3D and motion jobs) only
-  in `tools.md`; the pack needs a playbook for each.
-- Lines that say a person looks, held for a person or checks (left as
-  written, reported to the lead): `examples/rimal-composite-pass.md`
-  lines 31 and 76; `examples/daleel-composite-pass.md` lines 26, 53, 77;
-  `templates/composite-pass.md` line 33;
-  `playbooks/cut-out-a-subject.md` line 21;
-  `playbooks/brief-enlarge-and-repair.md` lines 37, 40;
-  `playbooks/accept-returned-work.md` lines 11, 29, 67;
-  `playbooks/clean-up-and-remove.md` line 58.
 - Prices for enlargement services are not read from the providers'
-  pages and are marked unverified.
+  pages and are marked unverified. The RunPod figure is the dated one
+  of 2026-12-10 and is read again before any quote.
+- No Blender render has been made in this repository's tests; K16
+  stays `partly built`.
