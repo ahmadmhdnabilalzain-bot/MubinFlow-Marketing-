@@ -21,6 +21,9 @@ Find your role before anything else:
 - one pack: `node tools/validate-pack.mjs skills/<pack-id>`
 - tool tests: `node --test tools/*.test.mjs`
 - everything: `npm run check`
+- read a page: `node tools/web.mjs read <url> [--render] [--json]`
+- map a site: `node tools/web.mjs map <url> [--search word]`
+- crawl a few pages: `node tools/web.mjs crawl <url> [--limit n]`
 
 ## Structure
 

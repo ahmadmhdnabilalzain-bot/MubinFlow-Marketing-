@@ -1,0 +1,78 @@
+// A plain fetch that is safe to aim at the open web: public http(s)
+// addresses only (the contract's rule, and every name's answers are
+// judged), redirects followed by hand and judged at each hop, at most
+// one request a second to a host, and a cap on the bytes taken.
+import { lookup } from "node:dns/promises";
+import { isIP } from "node:net";
+import {
+  marketingSiteAddressCheck, marketingSiteIpPrivate,
+} from "@payroll/contract";
+import { pace } from "./pace";
+import { AGENT, MAX_PAGE_BYTES, MIN_GAP_MS } from "./types";
+
+export class Refusal extends Error {}
+
+export type Fetched = { status: number; finalUrl: string;
+  type: string; body: Buffer; capped: boolean;
+  notes: string[] };
+
+export type SafeOptions = { timeoutMs?: number; allowLocal?: boolean;
+  gapMs?: number; maxBytes?: number; accept?: string };
+
+/** Throws a Refusal if the address may not be requested. */
+export async function judge(url: string, local: boolean): Promise<void> {
+  if (local) return;
+  const a = marketingSiteAddressCheck(url);
+  if (!a.ok) throw new Refusal(`refused: ${a.why}`);
+  if (isIP(a.host.replace(/^\[|\]$/g, ""))) return;
+  let ips: string[];
+  try {
+    ips = (await lookup(a.host, { all: true })).map((x) => x.address);
+  } catch {
+    if (process.env["HTTPS_PROXY"] || process.env["https_proxy"]) return;
+    throw new Refusal("refused: the name could not be resolved");
+  }
+  if (ips.some(marketingSiteIpPrivate)) {
+    throw new Refusal("refused: the name resolves to a private address");
+  }
+}
+
+async function take(res: Response, max: number) {
+  const chunks: Buffer[] = [];
+  let n = 0;
+  let capped = false;
+  const reader = res.body?.getReader();
+  while (reader) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    n += value.length;
+    if (n > max) { capped = true; await reader.cancel(); break; }
+    chunks.push(Buffer.from(value));
+  }
+  return { body: Buffer.concat(chunks), capped };
+}
+
+/** Fetches one address, up to five redirects, judged at each hop. */
+export async function safeFetch(url: string, o: SafeOptions = {}):
+  Promise<Fetched> {
+  const max = o.maxBytes ?? MAX_PAGE_BYTES;
+  let here = url;
+  for (let hop = 0; hop < 6; hop++) {
+    await judge(here, o.allowLocal === true);
+    await pace(new URL(here).hostname, o.gapMs ?? MIN_GAP_MS);
+    const res = await fetch(here, { redirect: "manual",
+      signal: AbortSignal.timeout(o.timeoutMs ?? 20000),
+      headers: { "user-agent": AGENT, accept: o.accept
+        ?? "text/html,application/pdf;q=0.9,*/*;q=0.5" } });
+    const to = res.headers.get("location");
+    if (res.status >= 300 && res.status < 400 && to) {
+      here = new URL(to, here).href;
+      continue;
+    }
+    const { body, capped } = await take(res, max);
+    return { status: res.status, finalUrl: here, body, capped,
+      type: (res.headers.get("content-type") ?? "").toLowerCase(),
+      notes: capped ? [`page cut at ${max} bytes`] : [] };
+  }
+  throw new Refusal("too many redirects");
+}
