@@ -22,9 +22,31 @@ export const shapeSchema = z.union([
     fill }).strict(),
 ]);
 
-const line = z.object({
+const textLine = z.object({
   text: z.string().min(1), font: id, colour: id,
 }).strict();
+
+// A drawn wordmark: outlines the designer made, in their own units
+// (y down). capTop and baseline give the cap height to scale by.
+const drawnLine = z.object({
+  label: z.string().min(1),             // the word, for titles and alt text
+  d: z.string().min(1), colour: id,
+  capTop: z.number(), baseline: z.number(),
+}).strict().refine((w) => w.baseline > w.capTop,
+  { message: "baseline must be below capTop (y runs down)" });
+
+const line = z.union([textLine, drawnLine]);
+export type Line = z.infer<typeof line>;
+export const isDrawn = (w: Line): w is z.infer<typeof drawnLine> =>
+  "d" in w;
+
+// A mark drawn for small sizes: used for output up to maxPx wide.
+const master = z.object({
+  id, maxPx: z.number().int().positive(),
+  grid: z.number().positive(),
+  shapes: z.array(shapeSchema).min(1),
+}).strict();
+export type Master = z.infer<typeof master>;
 
 const typeFamily = z.object({ heading: id, body: id }).strict();
 
@@ -38,6 +60,7 @@ export const identitySchema = z.object({
     grid: z.number().positive(),       // the mark is drawn on grid x grid
     shapes: z.array(shapeSchema).min(1),
   }).strict(),
+  masters: z.array(master).optional(),  // size masters, small sizes
   wordmark: z.object({
     latin: line,
     arabic: line.optional(),

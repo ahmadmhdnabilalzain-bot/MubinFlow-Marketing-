@@ -1,6 +1,8 @@
 // What the decision names must exist, and must be allowed.
 import { fontRecord } from "./fonts";
-import type { Identity } from "./types";
+import { parsePath } from "./geometry";
+import { shapeToCmds } from "./shapes";
+import { type Identity, isDrawn } from "./types";
 
 export function refuseIfBroken(id: Identity): void {
   const bad: string[] = [];
@@ -20,11 +22,30 @@ export function refuseIfBroken(id: Identity): void {
     const w = id.wordmark[k];
     if (!w) continue;
     need(`${k} wordmark`, w.colour);
+    if (isDrawn(w)) {
+      try { parsePath(w.d); } catch (e) {
+        bad.push(`${k} wordmark path: ${(e as Error).message}`);
+      }
+      continue;
+    }
     try {
       const f = fontRecord(w.font);
       if (f.script !== k) bad.push(`${k} wordmark uses ${f.family}, a ` +
         `${f.script} font`);
     } catch (e) { bad.push((e as Error).message); }
+  }
+  const seen = new Set<number>();
+  for (const m of id.masters ?? []) {
+    if (seen.has(m.maxPx)) bad.push(`two masters for ${m.maxPx} px`);
+    seen.add(m.maxPx);
+    m.shapes.forEach((s, i) => {
+      need(`master ${m.id} shape ${i}`, s.fill);
+      if (s.fill === id.paper) bad.push(`master ${m.id} shape ${i} is ` +
+        "filled with the paper colour: draw a hole in the path instead");
+      try { shapeToCmds(s); } catch (e) {
+        bad.push(`master ${m.id} shape ${i}: ${(e as Error).message}`);
+      }
+    });
   }
   for (const c of id.contrast) {
     need("contrast text", c.text); need("contrast background", c.background);

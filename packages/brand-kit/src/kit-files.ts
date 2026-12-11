@@ -4,6 +4,7 @@ import { type Check, arabicCheck, clearSpaceCheck, palettePdf, palettePng,
 import { legibleCheck } from "./legible";
 import { type Lockup, layout, lockupNames } from "./lockups";
 import { ICON_SIZES, ico, iconImage } from "./icons";
+import { masterChecks, masterFor } from "./masters";
 import { place } from "./geometry";
 import { lockupPdf } from "./pdf";
 import { encodePng, render } from "./raster";
@@ -11,7 +12,8 @@ import { groundHex, layers, lockupSvg } from "./svg";
 import { type Identity, VARIANTS, type Variant } from "./types";
 
 
-export type Made = { path: string; bytes: Buffer; checks: Check[] };
+export type Made = { path: string; bytes: Buffer; checks: Check[];
+  master?: string };   // the size master used, when the file has one
 
 function svgFile(id: Identity, lk: Lockup, v: Variant): Made {
   const path = `svg/${id.slug}-${lk.name}-${v}.svg`;
@@ -62,12 +64,12 @@ export function logoFiles(id: Identity): { lockups: Lockup[];
 
 // Strokes and counters at the smallest sizes the identity states.
 export function sizeChecks(id: Identity, lockups: Lockup[]): Check[] {
-  return lockups.map((lk) => {
+  return [...masterChecks(id), ...lockups.map((lk) => {
     const px = lk.name === "mark" ? id.minSize.iconPx : id.minSize.screenPx;
     const c = lk.content;
     const cmds = place(lk.items.flatMap((i) => i.cmds), 1, -c.x0, -c.y0);
     return legibleCheck(lk.name, cmds, c.x1 - c.x0, c.y1 - c.y0, px);
-  });
+  })];
 }
 
 export function iconFiles(id: Identity): Made[] {
@@ -76,11 +78,14 @@ export function iconFiles(id: Identity): Made[] {
     const im = iconImage(id, s.px, s.inset);
     const png = encodePng(im);
     const path = `icons/${s.name}`;
-    out.push({ path, bytes: png, checks: [palettePng(id, path, png,
-      { w: s.px, h: s.px, ground: true })] });
+    out.push({ path, bytes: png, master: masterFor(id, s.px),
+      checks: [palettePng(id, path, png,
+        { w: s.px, h: s.px, ground: true })] });
   }
   const small = [16, 32, 48].map((n) => iconImage(id,
     n, n === 16 ? 0.04 : 0.06));
-  out.push({ path: "icons/favicon.ico", bytes: ico(small), checks: [] });
+  const used = [16, 32, 48].map((n) => `${n}px: ${masterFor(id, n)}`);
+  out.push({ path: "icons/favicon.ico", bytes: ico(small), checks: [],
+    master: used.join("; ") });
   return out;
 }

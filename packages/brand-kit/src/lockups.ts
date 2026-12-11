@@ -1,9 +1,10 @@
 // Lockups are layouts: mark and wordmarks placed with clear space.
 // Everything is in the mark grid's units; y runs down.
-import { type Box, type Cmd, bbox, place, union } from "./geometry";
+import { type Box, type Cmd, bbox, parsePath, place, union }
+  from "./geometry";
 import { shape } from "./fonts";
 import { shapeToCmds } from "./shapes";
-import type { Identity, LockupName } from "./types";
+import { type Identity, type LockupName, isDrawn } from "./types";
 
 export type Part = "mark" | "latin" | "arabic";
 export type Item = { cmds: Cmd[]; colour: string; part: Part };
@@ -29,9 +30,12 @@ type Line = { item: Item; box: Box; mid: number };
 function line(id: Identity, which: "latin" | "arabic"): Line {
   const w = id.wordmark[which];
   if (!w) throw new Error(`the identity has no ${which} wordmark`);
-  const s = shape(w.font, w.text);
   const cap = id.lockups.wordmarkHeight * id.mark.grid;
-  const cmds = place(s.cmds, cap / s.capHeight, 0, 0);
+  const cmds = isDrawn(w) ?
+    place(parsePath(w.d), cap / (w.baseline - w.capTop), 0,
+      -w.baseline * cap / (w.baseline - w.capTop)) :
+    (() => { const s = shape(w.font, w.text);
+      return place(s.cmds, cap / s.capHeight, 0, 0); })();
   const box = bbox(cmds);
   const mid = which === "latin" ? -cap / 2 : (box.y0 + box.y1) / 2;
   return { item: { cmds, colour: w.colour, part: which }, box, mid };

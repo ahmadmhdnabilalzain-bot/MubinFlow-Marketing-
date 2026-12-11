@@ -11,6 +11,7 @@ import { iconImage } from "./icons";
 import type { Made } from "./kit-files";
 import { type Image, encodePng, render } from "./raster";
 import { groundHex } from "./svg";
+import { masterFor } from "./masters";
 import type { Identity } from "./types";
 import { palettePng } from "./checks";
 
@@ -69,16 +70,18 @@ function androidFiles(id: Identity): Made[] {
   out.push(svg("ic_launcher_foreground", fg, "foreground"),
     svg("ic_launcher_monochrome", mono, "monochrome"),
     svg("ic_launcher_background", bg, "background"));
+  const fgPx = markInCircle(id, R, s, "colour", px);
+  const monoPx = markInCircle(id, R, s, "black", px);
   const png = (name: string, ls: typeof fg,
     kind: "foreground" | "monochrome" | "background"): Made => {
     const im = render(ls.map((l) => ({ cmds: l.cmds, hex: l.hex })),
       s, s, px, px);
     const path = `app/android/${name}-432.png`;
-    return { path, bytes: encodePng(im),
+    return { path, bytes: encodePng(im), master: masterFor(id, px),
       checks: [androidChecks(path, im, kind)] };
   };
-  out.push(png("ic_launcher_foreground", fg, "foreground"),
-    png("ic_launcher_monochrome", mono, "monochrome"),
+  out.push(png("ic_launcher_foreground", fgPx, "foreground"),
+    png("ic_launcher_monochrome", monoPx, "monochrome"),
     png("ic_launcher_background", bg, "background"));
   out.push({ path: "app/android/ic_launcher.xml", checks: [],
     bytes: Buffer.from(androidXml) });
@@ -90,7 +93,7 @@ function iosFiles(id: Identity): Made[] {
   for (const px of IOS_SIZES) {
     const path = `app/ios/AppIcon-${px}.png`;
     const png = encodePng(iconImage(id, px, 0.12));
-    out.push({ path, bytes: png,
+    out.push({ path, bytes: png, master: masterFor(id, px),
       checks: [palettePng(id, path, png, { w: px, h: px, ground: true })] });
   }
   const s = 1024;
