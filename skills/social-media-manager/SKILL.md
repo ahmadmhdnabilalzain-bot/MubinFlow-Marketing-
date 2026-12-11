@@ -44,10 +44,10 @@ disagree, follow the reason and write one line saying why.
    [studied work](frameworks/studied-social.md), by file.
 6. Few platforms, run well: add one only when the client can feed
    it the cadence in the platform strategy for 90 days.
-7. Nothing goes live without sign-off and a release (a person's or
-   a standing one), with paid and AI-made content disclosed; no
-   record of both, no post. A machine answers alone only what the
-   response matrix allows.
+7. Nothing goes live without sign-off and a release (the client's
+   own, or a standing one; release level, LEDGER 4a), with paid and
+   AI-made content disclosed; no record of both, no post. A machine
+   answers alone only what the response matrix allows.
 8. Read results against the client's own baseline and the
    measurement pack's definitions; ranking claims come from platform
    pages, the rest is judgement and is marked so.

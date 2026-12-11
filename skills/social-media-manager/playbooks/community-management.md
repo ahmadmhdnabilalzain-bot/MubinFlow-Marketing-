@@ -37,7 +37,7 @@ service hours, the [response matrix](../frameworks/response-matrix.md).
    [API limits](../frameworks/api-limits.md); the stop switch.
 7. Review the rules against the playbook and send them to the Account
    Manager for sign-off. The client's
-   named approver approves the rules; a person releases them. At level
+   named approver approves the rules; the client releases them. At level
    2 the released rules are a standing release for the reply classes
    they list, with limits, owner and an end date at the next review.
 8. Run the shifts: check each channel at the set times; answer inside

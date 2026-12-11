@@ -13,7 +13,7 @@ the release, tracking links, the platform playbook.
 ## Steps
 
 1. Confirm the sign-off, any client approval and the release: the
-   calendar's standing release or a person's release for this post
+   calendar's standing release or the client's release for this post
    ([sign-off workflow](signoff-workflow.md)). No record, no
    scheduling. Done when the record link is in the calendar row.
 2. Build the post natively on the platform or in the approved tool:

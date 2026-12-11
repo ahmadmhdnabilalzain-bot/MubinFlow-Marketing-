@@ -21,7 +21,9 @@ verified": followers, post dates, counts of visible likes and comments,
 formats, hooks, languages, posting days, disclosed partnerships. Never
 state a rival's reach, saves, sales or ad spend. Never log in, scrape
 at scale, join groups or contact their followers. Platform ad libraries
-show which ads run; read them by hand where available [unverified].
+show which ads run; read them through the Meta Ad Library API
+(`platform_read`, `rival-ads`) where it answers, and mark the rest "not
+read" [unverified].
 
 ## Steps
 

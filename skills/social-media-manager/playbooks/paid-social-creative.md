@@ -40,7 +40,7 @@ single boost are in [boost hand-off](boost-handoff.md).
    rules (see [brand safety](../frameworks/brand-safety.md)).
 6. Hand over with a creative brief: the hook of each version, what is
    tested (hook, length, language), the call to action, the tracking
-   link, the approval record. A person releases the spend.
+   link, the approval record. The client releases the spend.
 7. Read results together weekly: hook rate and cost per result by
    version; retire creative after fatigue (frequency high, results
    falling) and brief the next batch from the winning hook.

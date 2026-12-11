@@ -110,7 +110,7 @@ client reports), as targets with their basis, never as a promise.
 ## Quality gate
 
 Calendar review checklist all pass; no unsigned claim; every Arabic
-post has a reviewed Arabic caption.
+post has an Arabic caption checked by automated readers.
 
 ## Failure modes
 

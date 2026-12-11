@@ -29,9 +29,10 @@ from the Creative Director, `content-calendar`, `community-rules`.
    the proof is.
 4. The Account Manager signs off the monthly `content-calendar` and
    `community-rules`; the Creative Director signs off each `video-brief`.
-5. Release: a person releases the signed-off calendar, which is then a
-   standing release for the posts in it (level 1 and up). A post outside
-   it needs its own release by a person.
+5. Release: the client releases the signed-off calendar (release level,
+   LEDGER 4a), which is then a standing release for the posts in it
+   (level 1 and up). A post outside it needs its own release by the
+   client.
 6. Permits and disclosures verified before release: creator permit
    reference, paid-partnership label planned, promotion permit where a
    giveaway or offer runs.
@@ -48,7 +49,7 @@ A standing release names its limits, its owner and its end date.
   Account Manager; ends at the next quarterly rules review.
 - Safe stop: you pause your own schedule or replies when a stop rule
   trips, log it and tell the Account Manager at once; starting again is
-  a release by a person.
+  a release by the client.
 
 ## Rules
 

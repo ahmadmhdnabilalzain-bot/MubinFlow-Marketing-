@@ -10,7 +10,7 @@ fixed reply; complaints always get a written, specific answer.
 
 ## Handler levels
 
-- L0 machine alone: reply is sent without a check by a person.
+- L0 machine alone: the reply is sent after the automated checks only.
 - L1 machine drafts, you check and send.
 - L2 you write the reply.
 - L3 client contact decides or answers (for example Dr Reem, Khalid).

@@ -18,7 +18,9 @@ competitors and category terms in Arabic and English.
   seasonality, not size.
 - Platform trend surfaces (TikTok's, Instagram's audio page, X's
   trending list) are the fastest signal; none has a public API worth
-  relying on; read by hand. [judgment]
+  relying on; read them through the trend recipes in
+  `../../scrapecreators/SKILL.md` and `packages/listening`, and where
+  neither reaches a surface, mark it "not available". [judgment]
 - Paid listening tools exist (Brandwatch, Meltwater and others); check
   Arabic coverage before buying: Brandwatch's product page lists five
   European languages in its selector and no Arabic [S8]; Meltwater
@@ -39,14 +41,14 @@ competitors and category terms in Arabic and English.
 4. Write the suggestion: item, why now, what we post, owner, deadline
    and the risk.
 5. Send to the Account Manager for sign-off; a post outside a released
-   calendar also needs a person's release, or the fast lane below.
+   calendar also needs the client's release, or the fast lane below.
 6. After posting, log the result against the planned median. Retire
    trend types that did not beat median in three tries.
 
 ## Fast lane
 
 The client approves a short list of trend types in advance (format
-templates, seasonal hooks) and a person releases it as a standing
+templates, seasonal hooks) and the client releases it as a standing
 release with limits, an owner and an end date. A ride inside it needs
 only the Account Manager's sign-off.
 

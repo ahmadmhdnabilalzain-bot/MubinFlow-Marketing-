@@ -39,10 +39,12 @@ approvers, compliance notes, the [UAE file](../uae.md).
    content ownership and paid usage rights with duration and
    platforms; morality and brand-safety clause; takedown on request;
    cancellation; no purchased engagement; reporting access (screenshots
-   of insights at 24 hours and 7 days). Legal reviews the contract.
+   of insights at 24 hours and 7 days). The contract is checked
+   against the compliance pack (`../compliance/SKILL.md`); the parties
+   sign it.
 7. Sign off drafts against the brief and the claims list, get the
    client's approval, and log both. The creator posts only after a
-   person's release.
+   client's release.
 8. Disclose twice: the platform's tool and the word "Ad" or "إعلان"
    first in the caption and on the video, as the compliance pack's
    media content standards file says (no official wording is
