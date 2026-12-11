@@ -58,8 +58,9 @@ for the base, bar and client-experience sets).
 - Everything here was checked by automated readers and tools only.
 - Round 59: AM13 is now taught in `playbooks/offboarding.md` (sources
   S39, S40; questions Q19, Q20). Person lines that had a person release
-  or check work now say the client sees it in the inbox, or name the
-  pack that checks it; owner decisions are worded as the owner's.
+  work now say the client releases it (release level, LEDGER 4a); those
+  that had a person check work name the automated reader or pack;
+  owner decisions are worded as the owner's.
 
 ## Checks
 

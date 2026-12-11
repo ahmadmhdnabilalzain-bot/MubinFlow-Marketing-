@@ -11,7 +11,7 @@ File: playbooks/pitch-support.md
 
 ### Q2
 Who presents a pitch, and what can the agent not do?
-Expected: the Managing Director (a person) presents; the agent cannot attend,
+Expected: the owner or the Account Manager attends; the agent cannot attend,
 read a room or phone a buyer.
 File: playbooks/pitch-support.md
 

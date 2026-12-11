@@ -53,9 +53,9 @@ Director's sign-off on copy and design).
    agreed with the owner. Done when the specialist can fix without asking you a
    question.
 8. **Prepare for release.** Draft the cover message that frames the client
-   approval you need and by when, naming the approver and the deadline. The app
-   shows it to the client in the inbox. Done when the message is ready
-   with the artifact version attached.
+   approval you need and by when, naming the approver and the deadline.
+   The client releases it (release level, LEDGER 4a). Done when the message is
+   ready with the artifact version attached.
 
 ## Decision points
 

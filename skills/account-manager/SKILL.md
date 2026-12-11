@@ -64,7 +64,8 @@ You produce `agency-recommendation`, `client-update`, `account-plan`,
   and is allowed at every level. You are the client's only correspondent.
 - Inside a standing release: none in the product. Every item above is shown to
   the client, with no release at any level.
-- Decided by the owner or the client: a change of client date or scope (the
+- Released by the client (release level, LEDGER 4a), never automatic: a
+  change of client date or scope (the
   client); an offer or claim, which is public at every level (the client). A
   change of terms or price reaches the client on its own screen (change,
   top-up) and takes effect only by the client's gesture there.
