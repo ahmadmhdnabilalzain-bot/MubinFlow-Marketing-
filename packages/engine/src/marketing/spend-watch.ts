@@ -2,6 +2,11 @@
 // records in the shape the existing alarms use, with the figures shown.
 // The figures come from the rows; nothing here is written by an agent.
 import { marketingAnswerBy } from "./figures-alarms";
+import type { MarketingRefusal } from "./common";
+import { mapSpendCampaigns } from "./spend-campaign-map";
+import type { CampaignLookup, SpendMapCode } from "./spend-campaign-map";
+import { storeSpendAlarms } from "./spend-alarm-store";
+import type { SpendAlarmStore } from "./spend-alarm-store";
 import type { SpendAlarm, SpendAlarmKind, SpendDay, SpendFinding,
   SpendPlan, SpendRules } from "./spend-watch-types";
 import { SPEND_RULES } from "./spend-watch-types";
@@ -68,3 +73,25 @@ export const spendWatch = (client: string, plans: readonly SpendPlan[],
   open: readonly string[] = [], rules: SpendRules = SPEND_RULES) =>
   spendAlarms(client, spendFindings(plans, rows, today, rules), raisedAt,
     open);
+
+/** What the host supplies to watch and keep alarms. */
+export interface SpendWatchHost {
+  lookup: CampaignLookup;
+  store: SpendAlarmStore;
+}
+
+/** Maps platform ids to ours, judges the rows, and stores the alarms
+ * not already open. Refuses, storing nothing, on an unmapped id. */
+export async function spendWatchStored(client: string,
+  plans: readonly SpendPlan[], rows: readonly SpendDay[], today: string,
+  raisedAt: string, host: SpendWatchHost,
+  rules: SpendRules = SPEND_RULES): Promise<
+  { ok: true; alarms: SpendAlarm[] } | MarketingRefusal<SpendMapCode>> {
+  const mapped = await mapSpendCampaigns(rows, host.lookup);
+  if (!mapped.ok) return mapped;
+  const open = await host.store.openKeys(client);
+  const alarms = spendAlarms(client,
+    spendFindings(plans, mapped.rows, today, rules), raisedAt, open);
+  await storeSpendAlarms(host.store, client, alarms);
+  return { ok: true, alarms };
+}
