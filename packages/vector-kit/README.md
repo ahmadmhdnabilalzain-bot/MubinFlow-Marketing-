@@ -3,7 +3,8 @@
 Tools the logo designer calls. Geometry, optical corrections, text to
 outlines, SVG clean-up, PNG renders and a small-size check.
 
-- Construction grid, `src/grid.ts`: `circleGrid`, `goldenGrid`,
+- Construction grid, `src/grid.ts`: `constructionGrid` (`circleGrid`
+  is the old name), `goldenGrid`,
   `modularGrid`, `crossings`, `snap`
 - Overshoot, `src/optical.ts`: `overshoot`, `applyOvershoot`,
   `measuredOvershoot`
@@ -11,15 +12,22 @@ outlines, SVG clean-up, PNG renders and a small-size check.
   `horizontalStroke`
 - Ink traps, `src/optical.ts`: `inkTraps`, `cornerAngle`
 - Visual centring, `src/optical.ts`: `visualCentre`, `centreVisually`
-- Text to outlines, `src/text.ts`: `outlineText` (harfbuzz shapes it)
+- Text to outlines, `src/text.ts`: `outlineText` (harfbuzz shapes it),
+  `outlineLetter` (one Arabic letter: isolated, initial, medial, final)
+- Weight match, `src/weight.ts`: `matchWeights(latin, arabic)`,
+  `measureStem`
+- Contrast, `src/contrast.ts`: `contrastRatio`, `onBackgrounds`
 - SVG clean-up, `src/svg.ts`: `cleanSvg`, `wordmarkSvg`
 - PNG render, `src/render.ts`: `renderPng`
-- Small sizes, `src/small.ts`: `smallSizeCheck` (16, 24, 32, 96 px)
+- Small sizes, `src/small.ts`: `smallSizeCheck` (16, 24, 32, 80 px):
+  thinnest stroke (rows and columns), narrowest gap, smallest counter
 - Wordmark end to end, `src/wordmark.ts`: `buildWordmark`,
   `saveWordmark`
 
-Arabic is always outlined as a shaped run (joined forms). A single
-letter is refused.
+Arabic is outlined as a shaped run (joined forms). A bare single
+letter is refused; use `outlineLetter` and pick its form.
+Under `npx tsx` and under vitest both load (`opentype.js` is read
+through its default export when the namespace has no `parse`).
 
 ## Fonts
 

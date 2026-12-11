@@ -20,12 +20,12 @@ describe("Latin wordmark", () => {
     expect(big.flags).toEqual([]);
     expect(big.marks).toBeGreaterThanOrEqual(9);
     const dir = await saveWordmark("mubinflow-latin", r, PAPER);
-    expect(existsSync(join(dir, "mubinflow-latin-96.png"))).toBe(true);
+    expect(existsSync(join(dir, "mubinflow-latin-80.png"))).toBe(true);
   });
 });
 
 describe("Arabic wordmark", () => {
-  it("uses joined forms and keeps its dots at 96 px", async () => {
+  it("uses joined forms and keeps its dots at 80 px", async () => {
     const r = await buildWordmark("noto-kufi-arabic-bold", "مبين فلو", INK);
     expect(r.contextual).toBeGreaterThan(0);
     const big = r.reports[r.reports.length - 1]!;
@@ -41,7 +41,7 @@ describe("Arabic wordmark", () => {
     const reports = await smallSizeCheck(hair, SIZES);
     expect(reports.find((x) => x.size === 16)!.flags)
       .toContain("stem-too-thin");
-    expect(reports.find((x) => x.size === 96)!.flags).toEqual([]);
+    expect(reports.find((x) => x.size === 80)!.flags).toEqual([]);
   });
 
   it("flags two dots that fuse at small sizes", async () => {
@@ -51,6 +51,8 @@ describe("Arabic wordmark", () => {
     const reports = await smallSizeCheck(dots, SIZES);
     expect(reports.find((x) => x.size === 16)!.flags)
       .toContain("marks-fused");
-    expect(reports.find((x) => x.size === 96)!.flags).toEqual([]);
+    const at80 = reports.find((x) => x.size === 80)!.flags;
+    expect(at80).not.toContain("marks-fused");
+    expect(at80).toContain("gap-too-thin");
   });
 });
