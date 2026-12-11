@@ -48,7 +48,13 @@ counsel before acting. See [compliance](../../compliance/SKILL.md).
 
 ## Steps
 
-1. **Fix the set watched.** Start from the rivals in last month's watch,
+1. **Fix the set watched.** For a social-media client the set is the
+   five UAE rivals chosen by evidence in the same line of business
+   (same product kind, not merely the same audience), each with a
+   verified Instagram account, by the method in
+   [competitor analysis](competitor-analysis.md), step 1; re-rank them
+   each quarter on the same evidence and replace one only when the
+   ranking changes. Otherwise start from the rivals in last month's watch,
    five to eight. Add a rival after two months on its watch list, or at
    once when it holds a head-term result on the first page. Drop one
    after three months with no posts, no ads and no head-term presence.

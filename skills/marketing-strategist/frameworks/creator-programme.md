@@ -46,7 +46,23 @@ Follower bands differ by source; these are working bands. [judgment]
   rise faster than reach; use only when the plan needs a launch spike
   and the budget leaves room for amplification.
 - Celebrity: a brand-building decision for the managing director, not
-  a channel; never inside a quarter's performance plan.
+  a channel; never inside a quarter's performance plan. Size it first:
+  fee over the media budget. A fee of AED 600,000 against a AED 2.0
+  million budget is 30 per cent on one person; above about 10 per cent
+  of the budget it needs the managing director's written approval and
+  a pilot. [judgment]
+  - Pilot rule: a smaller paid test first (one post or one Story set,
+    a unique link and code, a stated measure such as new customers or
+    bookings against the same weeks) with a pass line set in advance;
+    book the full fee only on a pass. Before any fee: the permit check
+    ([compliance](../../compliance/SKILL.md) permits file; for Saudi
+    reach the Saudi licence, see [market entry](market-entry.md)), a
+    category and exclusivity clause, a takedown clause, and the
+    contract list below. A celebrity also means a lead time of weeks
+    and a large amplification budget; price both.
+  - Rule of thumb for the cost of reach: compare the fee with what the
+    same sum buys in seeded micro-creators (10 to 30 pieces) and ask
+    which moves the stated goal. [judgment]
 
 Rule: choose by audience fit and content use, never by follower count.
 Read the creator's last 30 posts, the language mix, the comment

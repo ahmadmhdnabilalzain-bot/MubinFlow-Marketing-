@@ -110,6 +110,8 @@ Playbooks, one per job:
 - [Product concept](playbooks/product-concept.md): read to test a new
   product, bundle or service.
 - [Naming](playbooks/naming.md): read to name a brand or product.
+- [Launch, date unsure](playbooks/launch-with-uncertain-date.md): read
+  when an opening depends on a builder, licence or system.
 Frameworks, domain knowledge:
 - [Angle log](frameworks/angle-log.md): read before ideas and after
   every result; you keep it.
@@ -162,6 +164,17 @@ Frameworks, domain knowledge:
   before commissioning content.
 - [Redesign or not](frameworks/redesign-or-not.md): read when a client
   asks for a new site.
+- [Crisis](frameworks/crisis-and-complaint-response.md): read when a
+  public complaint spreads: severity, the first 72 hours, asks, line.
+- [Incrementality and cuts](frameworks/incrementality-and-budget-cuts.md):
+  read for break-even return, a requested cut, platform against real
+  return.
+- [Geo tests](frameworks/geo-test-power.md): read to design a
+  matched-area test and read a range.
+- [Market entry](frameworks/market-entry.md): read before selling in
+  another Gulf market: unit economics, one-city test.
+- [Micro-business](frameworks/micro-business-plan.md): read for a tiny
+  business at capacity: price, repeat, one page.
 Templates, one per artifact:
 - [research-dossier](templates/research-dossier.md): read to write it.
 - [competitor-watch](templates/competitor-watch.md): read each month.
@@ -183,11 +196,15 @@ Examples, finished work for fixture clients:
   a worked case.
 - [Daleel research](examples/audience-survey-daleel-home-care.md): research.
 - [Daleel offline](examples/offline-plan-daleel-home-care.md): boards.
+- [Marjan Dunes](examples/launch-uncertain-date-marjan-dunes.md): a
+  gated launch.
 Shared packs this role loads for depth:
 - [ai-search](../ai-search/SKILL.md): AI answers and citations.
 - [app-marketing](../app-marketing/SKILL.md): apps and stores.
 - [out-of-home](../out-of-home/SKILL.md): boards, screens, permits.
 - [gcc-markets](../gcc-markets/SKILL.md): Saudi and Gulf dates, rules.
+- [Saudi language](../gcc-markets/saudi-language.md): Saudi Arabic
+  against Emirati, for copy and creators.
 - [social-listening](../social-listening/SKILL.md): Arabic listening.
 - [uae-media-buying](../uae-media-buying/SKILL.md): routes and rates.
 Checklists and reference:

@@ -1,0 +1,157 @@
+# Break-even return, incremental return and budget cuts
+
+Verified: 2026-12-11. Methods: Google's geo-experiment paper and the
+Meridian GeoX guides [S73] [S74] [S75] [S76] [S77]; the measurement
+pack's incrementality file holds the platform minimums.
+
+## When to use
+
+A finance or owner request to cut media by a percentage; a platform
+report that ranks lines by return; any argument about whether a line
+"works". It gives the rule, the arithmetic, the order of cuts and the
+staging. How to design the test that settles it is in
+[geo test power](geo-test-power.md).
+
+## The three returns
+
+1. **Platform return** (reported revenue over spend, usually last
+   click): a count of sales the platform touched. It includes sales
+   that would have happened anyway.
+2. **Incremental return** r: extra revenue caused by the spend, over
+   the spend. Only a controlled comparison measures it
+   ([measurement](../../measurement/incrementality.md)).
+3. **Contribution return**: incremental revenue times the margin that
+   survives variable costs, over the spend. The money question.
+
+Lines with high platform return and low incremental return: brand-name
+search, retargeting, email to existing buyers. Lines with low last-click
+return and real effect: video, outdoor, radio, creators, and anything
+that works through memory or store visits.
+
+## The break-even rule
+
+Break-even incremental return r* = 1 over the margin on revenue.
+
+- Margin 41 per cent: r* = 1 / 0.41 = 2.44.
+- Use contribution margin (after product cost, delivery, returns,
+  payment fees) when the client has it. It is lower than gross margin,
+  so r* is higher: at 30 per cent, r* = 3.33. State which margin.
+- Above r* the next dirham of media earns more than it costs; below it,
+  it does not. A line can be below r* and still be right to keep where
+  it builds demand the other lines harvest; that is a claim to test,
+  not to assume.
+
+## What a cut does to margin
+
+Cutting spend S from a line whose incremental return is r:
+
+    change in margin = S x (1 - m x r)
+
+(saved S, lost revenue S x r, lost margin m x r x S). It is positive
+(the cut helps) when r is below r*, negative above.
+
+Worked, an invented home retailer (not a client): margin m = 0.38, so
+r* = 2.63. A cut of AED 1.0 million:
+
+- at r = 1.5: 1.0 x (1 - 0.38 x 1.5) = +0.43 million (cut helps);
+- at r = 2.63: 0;
+- at r = 3.5: 1.0 x (1 - 0.38 x 3.5) = minus 0.33 million (cut costs).
+
+The finance chief gets a range, not a point: "a 1.0 million cut moves
+margin between plus 0.43 and minus 0.33 million depending on a return
+we have not measured; the test below narrows it". The r values are
+labelled assumptions until measured.
+
+## Reading a platform table
+
+Given a half-year table of spend and platform return for a retailer
+(Zaytoun Living, invented): brand search 0.5m at 18; non-brand search
+1.0m at 5; paid social 1.5m at 4; online video 1.0m at 1.6; outdoor
+and radio 0.7m, no return available; programmatic display 0.3m at 0.9.
+Total 5.0m. Margin 38 per cent, r* = 2.63.
+
+1. **Never cut by platform return.** Ranking lines by it cuts video and
+   outdoor (they look worst) and protects brand search (it looks best).
+2. **Brand-name search at 18** is mostly demand that existed. Its
+   incremental return is unknown and probably far lower. Test by area:
+   switch the brand bidding off in matched areas and read total
+   revenue, not search revenue (the ads shield the brand from rivals
+   bidding on its name, which the test also reveals). Do not cut it
+   nationally on the platform number, and do not defend it on it.
+3. **Programmatic at 0.9** is below break-even even if every reported
+   sale were caused: 0.3 x 0.9 = 0.27m of revenue, x 0.38 = 0.10m of
+   margin for 0.3m of spend, a loss of 0.20m. Cut now, after a check of
+   viewability and invalid-traffic reports, because even the best case
+   loses.
+4. **Online video at 1.6, outdoor and radio** carry effects last click
+   cannot see. They are tested, not cut on the table: by geo, or by
+   store-traffic counters where stores have them (a counter reads
+   footfall that sales lag).
+5. **Non-brand search at 5 and paid social at 4** read above r* on the
+   platform; their incremental return is unknown. Protect them while
+   the test runs; they are the first tests.
+
+## Reading a past pause
+
+A pause the client already ran is evidence only if you size it. Worked
+(invented): paid social paused 6 weeks in two emirates holding 4 per
+cent of revenue; revenue there fell 3 per cent against matched areas,
+with a 95 per cent range of minus 8 to plus 2.
+
+- Sales in those areas for the weeks: 120m x 4% x 6/52 = 0.55m.
+- Revenue fall: 3% of 0.55m = 0.017m; range 0.044m fall to 0.011m rise.
+- Spend avoided there, if spend ran in proportion to revenue
+  (labelled assumption): paid social 3.0m a year x 4% x 6/52 =
+  0.0138m.
+- Return implied: 0.017 / 0.0138 = 1.2; range from 0 (a rise reads as
+  no effect) to 0.044 / 0.0138 = 3.2.
+- Break-even 2.63 sits inside 0 to 3.2: the pause neither clears nor
+  condemns the line. Say so. Check its power with the noise: with
+  weekly area noise of 5 per cent, 2 treated and 2 control areas, 6
+  weeks, the standard error is 5 x 1.41 / sqrt(12) = 2.0 points and the
+  smallest effect it could see at 80 per cent power is 2.8 x 2.0 = 5.7
+  points. A 3-point fall was below what it could detect.
+
+## What to cut, protect and test
+
+- **Certain cuts now**: lines below r* even on their own report;
+  duplicated reach; spend with no owner or no tracking.
+- **Protect**: lines whose cut would starve a test, and lines in a peak
+  window until the test reads.
+- **Test**: every line above r* on the platform and every line the
+  platform cannot see. Brand search by holdout; paid social, video and
+  outdoor by matched-area test ([geo test power](geo-test-power.md)).
+- **Stage**: cut the certain lines first; start the tests in the first
+  month; read at the test's end; decide next year's mix then. A full
+  immediate percentage cut is a bet that average r is below r*.
+
+## Mix models
+
+A mix model on 31 months (about 134 weeks) is below the three years
+that national models want, with openings and sale events overlapping.
+Use it only to generate hypotheses to test. Say what it cannot tell:
+the lagged effect of brand spend inside the window, and the effect of
+lines that never varied.
+
+## The calendar and the saving
+
+Show the saving by the year end as a range under the requested cut, net
+of the tests' own cost (test areas that go dark lose sales at r).
+Brand effects lag: read them over about six months, not six weeks.
+
+Tripwires that reverse a cut: store traffic in test areas down more
+than a stated percentage for three weeks (set the percentage from the
+noise, about twice the weekly standard error); brand-search share of
+search falling; new-customer count below the pre-test band. [judgment]
+
+Both chiefs get a line they can sign: "We cut what loses on any
+reading now; we test the rest on a stated design; the full cut stays
+off the table while the test reads, because above r* of [number] it
+costs more than it saves."
+
+## What the data cannot tell you
+
+Name it: effects below the test's detectable size; effects beyond the
+window; spill from an area to another; whether a cut line was
+protecting another. An analyst re-computes every figure before it goes
+out.

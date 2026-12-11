@@ -562,3 +562,56 @@
 - supports: one shared context file read first by every marketing task
   (product, audience, voice, proof, rivals) is a sound method; our
   sections and rules are written in our own words
+## S73
+- title: An introduction to Meridian GeoX
+- publisher: Google for Developers (Meridian)
+- url: https://developers.google.com/meridian/geox/intro-to-geox
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: open-source geo-experiment framework for incrementality
+## S74
+- title: Meridian GeoX design methodology
+- publisher: Google for Developers (Meridian)
+- url: https://developers.google.com/meridian/geox/design-methodology
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: stratified assignment of areas, A/A checks, minimum
+  detectable effect formula, random assignment for few areas
+## S75
+- title: Prepare your pretest data (Meridian GeoX)
+- publisher: Google for Developers (Meridian)
+- url: https://developers.google.com/meridian/geox/prepare-your-pretest-data
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: pre-test history of at least three times the test length,
+  absolute (not ratio) outcome, raw not attributed conversions
+## S76
+- title: Types of experiments (Meridian GeoX)
+- publisher: Google for Developers (Meridian)
+- url: https://developers.google.com/meridian/geox/types-of-experiments
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: holdback, go-dark and heavy-up designs, single and multi
+  cell
+## S77
+- title: Measuring ad effectiveness using geo experiments
+- publisher: Google Research
+- url: https://research.google/pubs/measuring-ad-effectiveness-using-geo-experiments/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: non-overlapping regions randomly assigned to control or
+  treatment through geo-targeted advertising
+## S78
+- title: Issue or renew a licence for a health advertisement
+- publisher: Ministry of Health and Prevention (MOHAP)
+- url: https://mohap.gov.ae/en/w/issue-license-/-renew-license-for-a-health-advertisement
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: health advertisements need a licence; the licence does not
+  excuse other parties' requirements; 3 working days

@@ -25,6 +25,34 @@ review pages, rivals' sites and price lists. Tools: see [tools](../tools.md).
    five queries in English and Arabic); and the non-obvious alternative
    (doing it in-house, a friend, a marketplace). Keep five to eight.
    Done when each has a one-line reason for inclusion.
+
+   **For a client whose work is social media** the set is the top five
+   UAE rivals in the same line of business, each with a verified
+   Instagram account, chosen by evidence:
+   1. Write the product kind in one line from the client's own site
+      (what is sold, to whom). Same line means the same product kind,
+      not merely the same audience: for a baby furniture shop the set is
+      beds and furniture sellers, not toy shops.
+   2. Collect candidates from evidence, not memory: the first page of
+      five head queries in English and Arabic, marketplace and map
+      listings for the product kind, each ad library, and the client's
+      own named rivals. Keep only businesses that sell in the UAE (AED
+      prices, a UAE phone or address, delivery in the UAE).
+   3. Rank by evidence and write the numbers: first-page presence,
+      review count and rating, brand-term search interest, the count of
+      active ads, and the count of listings. The top five by that
+      ranking are the set; a rival included on a hunch is dropped.
+   4. Verify the Instagram account: the handle is linked from the
+      rival's own site or listing, the name and contact details match,
+      the account is the brand's (not a fan, reseller or personal
+      page), based in the UAE, and has posted in the last 30 days.
+      Record the address and the date read. A rival with no account that
+      passes is replaced by the next on the ranking, and the dossier
+      says so.
+   5. If fewer than five qualify, say how many and why; never pad with
+      the same audience in another product kind.
+   Done when five rivals each show the ranking numbers and a verified
+   account address, or the shortfall is stated.
 2. **Map the offer.** For each rival record what is sold, price or price
    signal, guarantee, booking route, hours and speed to respond. Phone
    or message two of them as a customer only after the client agrees
