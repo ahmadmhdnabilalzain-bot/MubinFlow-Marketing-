@@ -125,42 +125,42 @@ Playbooks, one per job (every prompt is built through the
   read for a view from above or a time-lapse.
 - [Crowds and contact](playbooks/crowd-people-and-contact.md):
   read for two to five people, contact or a crowd.
-- [Queues and limits](playbooks/queues-and-limits.md):
-  read when the interface waits.
-- [Audit first attempts](playbooks/audit-first-attempt.md): read monthly.
-- [Variants and versions](playbooks/batch-variants-and-localisation.md):
-  read for many ads, sizes, Arabic and English.
-- [Match to live footage](playbooks/match-generated-to-live.md):
-  read when a generated shot joins a live cut.
-- [Stall plan](playbooks/stall-plan-no-photographs.md):
-  read when pictures or the queue have stalled a piece.
-- [Client in the room](playbooks/client-in-the-room.md): the client note.
-- [Layered poster](playbooks/layered-poster.md): split a poster.
-- [Arabic text test](playbooks/arabic-text-model-test.md): read before
-  trusting a model with Arabic text.
+- [Trailer plates](playbooks/trailer-plates.md): cinema job plates;
+  [example](examples/salt-road-trailer-plates.md).
+- [Photo request](playbooks/photo-request-and-clock.md): missing sides,
+  fixed slot; [example](examples/layali-photo-request.md).
+- [Small budget](playbooks/small-budget-film.md): cut scope, not the
+  model; [example](examples/furn-al-hara-bakery-film.md).
+- [Bulk programme](playbooks/bulk-programme.md): hundreds of assets;
+  [example](examples/najm-heights-programme.md).
+- [True views](playbooks/true-views-and-impressions.md): unbuilt views;
+  [example](examples/najm-true-views.md).
+- [Shot plan from reports](playbooks/shot-plan-from-reports.md): read
+  before any generation; [example](examples/shot-plan-from-reports.md).
+- [Queues and limits](playbooks/queues-and-limits.md): when it waits.
+- [Audit](playbooks/audit-first-attempt.md): monthly.
+- [Variants](playbooks/batch-variants-and-localisation.md): versions.
+- [Match to live](playbooks/match-generated-to-live.md): join a live cut.
+- [Stall plan](playbooks/stall-plan-no-photographs.md): a stalled piece.
+- [Client note](playbooks/client-in-the-room.md) and
+  [poster](playbooks/layered-poster.md).
+- [Arabic text test](playbooks/arabic-text-model-test.md): before Arabic.
 Frameworks:
 
 - [Prompt method](frameworks/prompt-method.md): read first, to write any
   prompt for any model or medium: intent, beats, shot spec; then
   [grammar, dialect and check](frameworks/prompt-method-2.md).
-- [Prompt method evidence](frameworks/prompt-method-evidence.md): read
-  to see how far the 216 sample rows support each rule.
+- [Method evidence](frameworks/prompt-method-evidence.md): 216 rows.
 - [Prompt reverse](frameworks/prompt-reverse.md): read to take any
   reference apart into the same layers and make its idea, not its copy.
-- [Model facts](frameworks/model-facts.md): the dated table; re-read monthly.
-- [AI production chain](frameworks/ai-production-chain.md):
-  read to see whose each AI step is.
-- [Automation and release gate](frameworks/automation-and-release-gate.md):
-  read to build a repeatable pipeline.
-- [Tools outside the route](frameworks/tools-outside-the-route.md):
-  read for ComfyUI, Midjourney, Runway, Firefly, Blender.
-- [Model families](frameworks/model-families.md):
-  read for each model's contract.
-- [Picture prompts](frameworks/picture-prompt-anatomy.md):
-  read to structure a still.
-- [Picture lessons](frameworks/picture-lessons.md): read for set locks,
-  text contracts and paid-call rules.
-- [Film prompts](frameworks/film-prompt-anatomy.md): read to structure a clip.
+- [Model facts](frameworks/model-facts.md): the dated table.
+- [AI chain](frameworks/ai-production-chain.md): whose each step is.
+- [Release gate](frameworks/automation-and-release-gate.md): pipelines;
+  [tools outside](frameworks/tools-outside-the-route.md): ComfyUI, Blender.
+- [Model families](frameworks/model-families.md): each model's contract.
+- [Picture prompts](frameworks/picture-prompt-anatomy.md): a still.
+- [Picture lessons](frameworks/picture-lessons.md): set locks, text.
+- [Film prompts](frameworks/film-prompt-anatomy.md): a clip.
 - [Film lessons](frameworks/film-lessons.md): read for stand-in rehearsal,
   exact-words dialogue, banned wording, clip scoring and edit rules.
 - [Sample patterns](frameworks/sample-patterns.md): read for the bar set by
@@ -174,21 +174,21 @@ Frameworks:
   [pictures](frameworks/higgsfield-recipe-pictures.md),
   [tools](frameworks/higgsfield-recipe-tools-edit.md),
   [piece types](frameworks/higgsfield-recipe-piece-types.md).
-- [Camera words](frameworks/camera-and-motion-words.md): read to write a move.
-- [Reference roles](frameworks/reference-roles.md): read before attaching one.
+- [Camera words](frameworks/camera-and-motion-words.md);
+  [reference roles](frameworks/reference-roles.md).
 - [Fault catalogue](frameworks/fault-catalogue.md): read to name a fault.
 - [Accept rows](frameworks/accept-rows.md): read to write the checks.
+- [Fragrance](frameworks/recipes-fragrance.md) and
+  [Ramadan](frameworks/ramadan-back-schedule.md) back-schedule.
 - [Food, interiors](frameworks/recipes-food-and-interiors.md): read for them.
 - [Cars, fashion, property](frameworks/recipes-cars-fashion-property.md):
   read for those.
 - [Dress and settings](frameworks/emirates-dress-settings.md):
   read before any person.
-- [Higgsfield cookbook](frameworks/higgsfield-cookbook.md): read for one
-  entry per model and tool: [part 1](frameworks/higgsfield-cookbook.md)
-  surfaces, routing, pictures; [part 2](frameworks/higgsfield-cookbook-2.md)
-  film models and edit lanes; [part 3](frameworks/higgsfield-cookbook-3.md)
-  audio, 3D, ads and tools; [part 4](frameworks/higgsfield-cookbook-4.md)
-  named faults, retries, cost and checks.
+- [Cookbook](frameworks/higgsfield-cookbook.md) parts
+  [2](frameworks/higgsfield-cookbook-2.md),
+  [3](frameworks/higgsfield-cookbook-3.md),
+  [4](frameworks/higgsfield-cookbook-4.md): one entry per model.
 - [Gulf method](frameworks/gulf-method.md): read for what the Gulf
   changes at each layer of the method.
 - [Gulf pictures](frameworks/gulf-method-pictures.md): read for Arabic

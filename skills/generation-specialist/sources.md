@@ -546,3 +546,36 @@ automated reading and are not sources.
 - tier: P
 - supports: video board (Happy Wan 1204 first) and picture board (Seedream
   5.5 and Nano Banana 3 first); run by the seller of the models
+
+## S94
+- title: SMPTE ST 428-1, D-Cinema distribution master image characteristics
+- publisher: SMPTE
+- url: https://pub.smpte.org/doc/st428-1/20060929-pub/st0428-1-2006.pdf
+- published: 2006-09-29
+- retrieved: 2026-12-11
+- tier: P
+- supports: 2048 by 858 as the 2.39:1 frame in a 2K container; 24 frames
+  a second; the PDF text did not load, so the figures come from the
+  search result's quotation of the table, not a full read
+
+## S95
+- title: Digital Cinema Package (DCP) specifications and requirements
+- publisher: Netflix Partner Help Center
+- url: https://backlothelp.netflix.com/hc/en-us/articles/4417542010387-Digital-Cinema-Package-DCP-Specifications-Requirements
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: a buyer's own statement that 2.39 content can sit in a 2048 by
+  858 container; search result only, page not opened in full
+
+## S96
+- title: Real Estate Ad Permit (Trakheesi service page)
+- publisher: Dubai Land Department
+- url: https://dubailand.gov.ae/en/eservices/real-estate-ad-permit/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: advertising kinds covered by the permit, the documents asked
+  for, permit through the Trakheesi system, and the rule that off-plan
+  projects not registered with the Escrow Account Department are not
+  shown at exhibitions for Dubai properties

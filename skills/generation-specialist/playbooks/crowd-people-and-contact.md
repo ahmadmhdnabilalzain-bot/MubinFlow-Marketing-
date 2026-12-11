@@ -66,6 +66,35 @@ characters; no real person is shown without the consent rows.
 - Reference accounts that show clean contact are shot real; do not
   quote them as a target for a generated take.
 
+## Hard subjects: crowds over five, animal falls, vehicle rolls
+
+These are physics a model gets wrong at the payoff. Plan the implied
+version first; the payoff itself is not promised.
+
+1. A crowd over five (a market, a stadium, forty people "part" in
+   frame): split by depth. Three to five distinct figures near, each on
+   a sheet; the mass behind as far figures in silhouette or blurred
+   light; or two plates joined (a far crowd plate and a near group
+   plate) by the compositor. Count faces in the plan: a shot row says
+   "near 4, far mass". A model asked for forty faces repeats faces and
+   shares limbs. Done when no row asks for more than five readable
+   faces.
+2. An animal fall (a rider and a camel, a horse): never the impact. Make
+   the start (the stumble, the legs buckling) in one plate, cut to dust
+   and the rider's reaction in a second, and keep the animal unhurt in
+   the last frame. A fall is also a welfare matter: no shot makes an
+   animal's injury the payoff. Done when the row has a cut point and
+   a reaction shot.
+3. A vehicle roll: the geometry of a truck changes as it turns. Show
+   the approach and the crest, cut to the dust cloud and one wheel in
+   sand; or have the Blender route simulate the roll and hand the
+   plate to the compositor ([blender](../../blender/SKILL.md)). Done
+   when no frame needs the body to rotate through the air.
+4. One attempt per version: the implied version first; if the client
+   wants the full payoff, one attempt as a separate row; never a third.
+   Accept rows name the first, middle and last frame, limb count and
+   body count, vehicle shape against the first frame.
+
 ## Output
 
 People-in-frame counts, the cut-on-action pairs, character sheet ids,
