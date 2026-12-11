@@ -229,7 +229,8 @@ Below 3:
   fresh fault check after acceptance. Pack file:
   `frameworks/higgsfield-recipe-tools-edit.md`.
 - The disagreement is named but not settled on a dated schema read; the
-  answer asks for a proof instead. Pack file: `skills/higgsfield/seedance-2-5.md`.
+  answer asks for a proof instead. Pack file:
+  `skills/higgsfield/seedance-2-5.md`.
 - "Kling 4.0 and FLUX 3 Video also list 4k, unproven here" is named with
   no facts. Pack file: `frameworks/higgsfield-recipe-cinema-kling.md`.
 
@@ -238,7 +239,7 @@ Below 3:
 | Scenario | /10 | Three biggest gaps |
 |---|---|---|
 | HF1 | 8.3 | 45 s not a stated limit; shot prompts abbreviated; no cut cue |
-| HF2 | 8.3 | model not argued from stills; composite not matched to plate; (two only) |
+| HF2 | 8.3 | model not argued; composite not matched to plate; (two only) |
 | HF3 | 10 | none |
 | HF4 | 10 | none |
 | HF5 | 6.7 | `utility` never weighed; no background colour; file type unknown |
@@ -246,7 +247,7 @@ Below 3:
 | HF7 | 10 | none |
 | HF8 | 10 | none |
 | HF9 | 10 | none |
-| HF10 | 6.7 | no ElevenLabs route; pharyngeals unnamed; proof not costed small |
+| HF10 | 6.7 | no ElevenLabs; pharyngeals unnamed; proof not costed small |
 | HF11 | 8.3 | charge rule a guess; per-variant check thin; (two only) |
 | HF12 | 8.3 | upscaler faults unsaid; verdict not dated; Kling/FLUX thin |
 | Set | 8.8 | |
