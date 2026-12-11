@@ -108,28 +108,18 @@ const filled = (u: Record<string, string>, key: string, v: unknown,
   return v;
 };
 
-export async function buildDossier(p: PieceStudy, c: DossierContext):
-Promise<PieceDossier> {
-  const meta = p.post as PieceStudy["post"] & PostMeta;
-  const files = p.files.map(fileRef);
-  const fp = fingerprint(files);
-  const video = p.measures.durationS !== null;
-  const u: Record<string, string> = {};
-  const got = video ? await detailOf(p, fp, c)
-    : { detail: stillDetail(p), cost: { seconds: 0,
-      ratePerSecond: c.ratePerSecond, estimate: 0, cacheHit: false } };
-  const d = got.detail ?? stillDetail(p);
-  const why = got.why ? `the describer failed: ${got.why}`
-    : "the film was not described";
+type Got = Awaited<ReturnType<typeof detailOf>>;
+type Gaps = Record<string, string>;
+
+const whyOf = (got: Got) => got.why
+  ? `the describer failed: ${got.why}` : "the film was not described";
+
+/** Notes what a failed read leaves unknown, and what it gives. */
+function readFields(u: Gaps, d: PieceDetail, got: Got, video: boolean) {
+  const why = whyOf(got);
   if (!got.detail) for (const k of ["structure", "effects", "voice"]) {
     u[k] = why;
   }
-  const stills = video ? await videoStills(p.files[0]!, p.frames,
-    p.shots.map((s) => s.span.startS), p.measures.durationS ?? 0,
-    path.join(c.dir, "frames")) : imageStills(p.files);
-  const cover = await coverOf(p, meta, c, stills.find((s) =>
-    s.label === "first frame")!.path);
-  const sound = await soundOf(p, d, meta);
   const hook = filled(u, "hook.firstTwoSeconds", d.hook.what,
     video ? why : "a still has no first two seconds");
   if (!video || !got.detail) u["effects"] ??= "a still has no effects "
@@ -139,34 +129,77 @@ Promise<PieceDossier> {
     got.detail ? "no product or offer is shown" : why) as string | null;
   const cta = filled(u, "what.callToAction", d.callToAction,
     got.detail ? "no call to action was seen" : why) as string | null;
+  return { hook: hook as string | null, topic, offer, cta };
+}
+
+function soundGaps(u: Gaps, sound: SoundDossier, got: Got) {
   filled(u, "sound.music.mood", sound.music.mood,
-    sound.music.present ? why : "no music");
+    sound.music.present ? whyOf(got) : "no music");
   if (sound.music.title === "unknown") u["sound.music.title"] =
     "the post carries no music attribution";
   if (sound.music.bpm === null) u["sound.music.bpm"] =
     "no steady tempo was found";
   if (sound.lufs === null) u["sound.lufs"] = "the file has no sound";
-  const sc = scoreAll({ m: p.measures, detail: got.detail,
-    coverSharpness: cover.sharpness, cutsOnBeat: sound.music.cutsOnBeat });
-  const v = verdicts(sc, p.faults);
-  const a = { likes: ratio(p.post.likes, c.medians.likes),
-    comments: ratio(p.post.comments, c.medians.comments),
-    views: ratio(p.post.views, c.medians.views) };
+}
+
+function metaGaps(u: Gaps, p: PieceStudy, meta: PostMeta) {
   if (!meta.locationName) u["locationName"] = "the post names no place";
   if (meta.pinned === undefined) u["pinned"] = "the source did not say";
   if (p.post.views === null) u["results.views"] =
     "the provider gave no view count";
+}
+
+async function detailFor(p: PieceStudy, fp: string, c: DossierContext,
+  video: boolean): Promise<Got> {
+  if (video) return detailOf(p, fp, c);
+  return { detail: stillDetail(p), cost: { seconds: 0,
+    ratePerSecond: c.ratePerSecond, estimate: 0, cacheHit: false } };
+}
+
+const stillsOf = (p: PieceStudy, c: DossierContext, video: boolean) =>
+  video ? videoStills(p.files[0]!, p.frames,
+    p.shots.map((s) => s.span.startS), p.measures.durationS ?? 0,
+    path.join(c.dir, "frames")) : Promise.resolve(imageStills(p.files));
+
+const resultsOf = (p: PieceStudy, c: DossierContext) =>
+  ({ likes: ratio(p.post.likes, c.medians.likes),
+    comments: ratio(p.post.comments, c.medians.comments),
+    views: ratio(p.post.views, c.medians.views) });
+
+const pathsOf = (c: DossierContext) => ({
+  json: path.join(c.dir, "dossier.json"),
+  markdown: path.join(c.dir, "dossier.md") });
+
+export async function buildDossier(p: PieceStudy, c: DossierContext):
+Promise<PieceDossier> {
+  const meta = p.post as PieceStudy["post"] & PostMeta;
+  const files = p.files.map(fileRef);
+  const fp = fingerprint(files);
+  const video = p.measures.durationS !== null;
+  const u: Gaps = {};
+  const got = await detailFor(p, fp, c, video);
+  const d = got.detail ?? stillDetail(p);
+  const read = readFields(u, d, got, video);
+  const stills = await stillsOf(p, c, video);
+  const cover = await coverOf(p, meta, c, stills.find((s) =>
+    s.label === "first frame")!.path);
+  const sound = await soundOf(p, d, meta);
+  soundGaps(u, sound, got);
+  const sc = scoreAll({ m: p.measures, detail: got.detail,
+    coverSharpness: cover.sharpness, cutsOnBeat: sound.music.cutsOnBeat });
+  const v = verdicts(sc, p.faults);
+  metaGaps(u, p, meta);
   return { version: 1, reference: { handle: c.handle, postId: p.post.id,
     url: meta.url ?? null, date: p.post.takenAt, files, fingerprint: fp,
     stills },
-  what: { kind: p.measures.kind, topic, offer, callToAction: cta },
+  what: { kind: p.measures.kind, topic: read.topic, offer: read.offer,
+    callToAction: read.cta },
   structure: d.shots, effects: d.effects, sound,
-  hook: { firstTwoSeconds: hook as string | null,
+  hook: { firstTwoSeconds: read.hook,
     changeBy2s: p.measures.hookChangeBy2s },
   cover, caption: p.post.caption,
   hashtags: meta.hashtags ?? hashtagsOf(p.post.caption),
   locationName: meta.locationName ?? null, pinned: meta.pinned ?? null,
-  results: a, scores: sc, ...v, cost: got.cost, unknown: u,
-  paths: { json: path.join(c.dir, "dossier.json"),
-    markdown: path.join(c.dir, "dossier.md") } };
+  results: resultsOf(p, c), scores: sc, ...v, cost: got.cost, unknown: u,
+  paths: pathsOf(c) };
 }
