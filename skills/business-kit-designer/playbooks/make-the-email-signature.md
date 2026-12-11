@@ -1,0 +1,69 @@
+# Playbook: make the email signature
+
+## Trigger
+
+The kit list has an email signature, for one person or a template for
+staff. The client pastes it into their own mail app; we never hold their
+mailbox.
+
+## Inputs
+
+Data sheet rows, identity files, the legal footer text supplied by the
+client or its lawyer, the mail apps the client uses.
+
+## Steps
+
+1. Choose the layout: a table layout with inline CSS, 600 px maximum
+   width, text for every contact line [judgment]. Never one image of the
+   whole signature. Done when each contact is selectable text.
+2. The logo: a hosted image with alt text and a fixed width and height.
+   Where the client has no host, say so and give a small inline-safe
+   option; hosted images can be blocked until the reader allows them.
+   Done when the signature reads fully with images off.
+3. Arabic block in its own table with `dir="rtl"` and the Arabic font
+   stack; the Latin block keeps `ltr`. Done when each block renders in
+   its direction in all three apps below.
+4. Size: Gmail allows up to 10,000 characters in a signature [S1]; stay
+   far under, near 10 KB of HTML [judgment]. Done when the file size is
+   recorded.
+5. Colours: a dark-mode check. Light text on a transparent logo can
+   vanish; supply a version that holds on both grounds. Done when both
+   modes are screenshot-checked.
+6. Disclaimers and legal footers: the client or its lawyer supplies the
+   text; place it, never write it. Done when the footer is `confirmed by
+   client`.
+7. Tracking pixels or tracked links: the client's call, disclosed to the
+   client first. Done when the choice is on the sheet.
+8. Test in Gmail, Outlook and Apple Mail; send a test to the client's own
+   test address, never to their customers. Done when a screenshot of each
+   is on file.
+9. Deliver the HTML file with an install guide per mail app. Done when
+   the client has pasted it once with you watching, or the guide is
+   confirmed readable.
+
+## Decision points
+
+- Client wants a banner or promotion in the signature: allowed as a
+  separate swap-in block, with a link they own, and cleared as a claim.
+- Staff want different phone lines: one template, fields from the sheet.
+- Outlook strips CSS: keep the layout tables and inline styles; do not
+  rely on external style sheets.
+
+## Quality gate
+
+Text is real text; links work and go where the sheet says; both
+directions render; no unconfirmed licence or TRN line; under size.
+
+## Output
+
+HTML signature, install guides, test screenshots, in `design-deliverable`.
+
+## Failure modes
+
+- An all-image signature, unreadable for screen readers and blocked.
+- Broken Arabic order in Outlook because direction was set only in CSS.
+- A hosted logo that disappears when the client's site is redesigned.
+
+## Effort
+
+Half a day for the template; minutes per extra person.

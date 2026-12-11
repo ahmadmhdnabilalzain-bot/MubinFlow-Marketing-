@@ -2,6 +2,18 @@
 
 Part 3 of 7.
 
+#### `process-unsubscribes-and-suppression`
+Honour an unsubscribe or do-not-contact request at once
+Agent: crm-email-specialist. Kind: protective. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
+#### `send-in-approved-flow`
+Send inside an approved flow: email, WhatsApp or SMS
+Agent: crm-email-specialist. Kind: sent-to-people. In product: yes.
+Cells: level 0 person, level 1 standing, level 2 standing.
+Standing release: approved-message-flow. Person: client.
+
 #### `send-one-off-campaign`
 Send a one-off campaign: email, WhatsApp or SMS
 Agent: crm-email-specialist. Kind: sent-to-people. In product: yes.
@@ -138,6 +150,22 @@ Agent: marketing-analyst. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none. Person: none.
 
+### logo-designer
+
+#### `re-export-signed-off-logo`
+Re-export a signed-off logo file in a new size or format
+Agent: logo-designer. Kind: internal. In product: yes.
+Cells: level 0 person, level 1 person, level 2 standing.
+Standing release: template-reexport-rules. Person: client.
+
+### business-kit-designer
+
+#### `re-export-signed-off-kit-item`
+Re-export a signed-off kit item in a new size or language
+Agent: business-kit-designer. Kind: internal. In product: yes.
+Cells: level 0 person, level 1 person, level 2 standing.
+Standing release: template-reexport-rules. Person: client.
+
 ### community-manager
 
 #### `send-reply-in-listed-classes`
@@ -255,33 +283,3 @@ Invoice chase ladder.
 Agent: managing-director. In product: no.
 Based on: none. From level 2.
 Must state: ladder to day 15, wording, recipients, owner, limits, end date.
-
-#### `owner-scorecard-release`
-Monthly scorecard to the owner.
-Agent: managing-director. In product: no.
-Based on: agency-scorecard. From level 2.
-Must state: recipient, schedule, owner, limits, end date.
-
-#### `template-reexport-rules`
-Template re-export rules.
-Agent: graphic-designer. In product: yes.
-Based on: none. From level 2.
-Must state: templates, sizes, languages, owner, limits, end date.
-
-## Never automatic
-
-#### `spend-above-a-limit`
-Spend above a limit
-Person: client.
-
-#### `reply-to-complaint-or-regulated-question`
-Reply to a complaint or a medical, legal or financial question
-Person: client.
-
-#### `regulated-advert-without-approval`
-Regulated-sector advert without client approval on record
-Person: client.
-
-#### `add-or-restore-consent`
-Add or restore a person's consent
-Person: client.

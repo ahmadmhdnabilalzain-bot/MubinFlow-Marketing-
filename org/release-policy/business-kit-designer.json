@@ -1,0 +1,19 @@
+{
+  "note": "Release classes by owner; rules: hand-offs.md s1, s2.",
+  "agent": "business-kit-designer",
+  "classes": [
+    {
+      "id": "re-export-signed-off-kit-item",
+      "what": "Re-export a signed-off kit item in a new size or language",
+      "owner": "business-kit-designer",
+      "kind": "internal",
+      "level0": "person",
+      "level1": "person",
+      "level2": "standing",
+      "standing": "template-reexport-rules",
+      "person": "client",
+      "inProduct": true,
+      "from": ["skills/business-kit-designer/SKILL.md"]
+    }
+  ]
+}

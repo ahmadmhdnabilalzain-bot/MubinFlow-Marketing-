@@ -1,0 +1,73 @@
+# Playbook: hand off to print
+
+## Trigger
+
+A printed item is signed off and the client chose a printer or a sign
+maker. We prepare and hand over; the client orders and pays the printer.
+
+## Inputs
+
+Signed items, the printer's written spec sheet, the data sheet, the
+confirm log, the cover-note format.
+
+## Steps
+
+1. Ask the printer's twelve questions in writing before building, with
+   the printer's own sheet first: trim, bleed, safe margin, colour
+   profile, resolution, fonts, PDF/X flavour, finishes, proofs, file
+   transfer, quantity, lead time. Done when each answer is on file.
+2. Build to trim plus bleed. Bleed 3 mm and safe margin 5 mm are what one
+   UAE printer states; the printer's own number wins. Done when marks
+   show trim and bleed.
+3. Colour: convert in one place with the named profile; brand CMYK values
+   are a starting point, never exact. A printer that converts RGB itself
+   shifts colour; supply CMYK. Done when converted values sit next to the
+   brand values.
+4. PDF/X flavour: ask for X-1a, X-3 or X-4. X-1a is CMYK only; X-3 and X-4
+   allow colour management; X-4 allows transparency and layers and needs
+   an XMP metadata stream [S5]. The brand kit marks X-3 by Ghostscript,
+   which supports X versions 1, 3 and 4 [S3]; we do not claim a validator
+   has passed the file. Done when the flavour matches the printer's ask
+   and the cover note says "marked", not "certified".
+5. Fonts embedded or outlined; for Arabic, outline only after the final
+   shaped text is approved and keep a live copy. Done when each join and
+   dot matches the live file.
+6. Preflight with the print code: ink limit, resolution, fonts, bleed.
+   Done when the report is saved with the files.
+7. Proof before the run: a digital proof at minimum, a press proof for a
+   large run, matching colour across card, letterhead and envelope on one
+   recipe. Done when the client signs the proof.
+8. Write the cover note: item, size, stock, finish, quantity from the
+   client's quote, proof status, spot or special layers, a human step
+   where a foil or spot layer is made by hand, and the words that the
+   client orders and the print run is theirs. Done when the note is
+   readable by the printer without us.
+9. Never send the files to the printer ourselves; the client or an
+   authorised person does, after release. Done when the person's name is
+   in the job record.
+
+## Decision points
+
+- Printer wants a different bleed from the file: rebuild; do not crop.
+- Foil, emboss and spot UV: named spot layers built by a human step until
+  code does it; say so in the note.
+- Rich black or tiny reversed text: change before export.
+- Quantity, price and date are the printer's quote; do not state them.
+
+## Quality gate
+
+Printer's sheet followed; preflight saved; proof signed; every confirm
+item resolved; cover note complete.
+
+## Output
+
+Print files, preflight report and cover note in `design-deliverable`.
+
+## Failure modes
+
+- A file made to our defaults and rejected; costs a day.
+- Colour differs across items printed at two printers; use one.
+
+## Effort
+
+A couple of hours per item once the sheet is in hand.

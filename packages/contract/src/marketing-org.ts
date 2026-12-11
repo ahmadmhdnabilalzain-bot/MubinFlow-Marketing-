@@ -31,10 +31,10 @@ export const MarketingAgentId = z.enum([
   "sound-designer",
   "compositor",
   "logo-designer",
+  "business-kit-designer",
   "quality-reviewer",
   "trend-analyst",
   "community-manager",
-  "logo-designer",
 ]);
 export type MarketingAgentId = z.infer<typeof MarketingAgentId>;
 
@@ -221,6 +221,7 @@ export const MARKETING_AGENTS = [
       "sound-designer",
       "compositor",
       "logo-designer",
+      "business-kit-designer",
     ],
   },
   {
@@ -362,6 +363,13 @@ export const MARKETING_AGENTS = [
     manages: [],
   },
   {
+    id: "business-kit-designer",
+    title: "Business Kit Designer",
+    group: "creative",
+    reportsTo: "creative-director",
+    manages: [],
+  },
+  {
     id: "quality-reviewer",
     title: "Quality Reviewer",
     group: "operations",
@@ -380,13 +388,6 @@ export const MARKETING_AGENTS = [
     title: "Community Manager",
     group: "creative",
     reportsTo: "account-manager",
-    manages: [],
-  },
-  {
-    id: "logo-designer",
-    title: "Logo Designer",
-    group: "creative",
-    reportsTo: "creative-director",
     manages: [],
   },
 ] as const;

@@ -2,6 +2,34 @@
 
 Part 5 of 7.
 
+#### `top-up`
+Performed by: the client.
+Add to the content creating budget; the card is charged.
+Charges: top-up.
+
+#### `switch`
+Performed by: the client.
+undefined
+On is level 1, off is level 2; default on.
+Level 0: No approved plan, or paused by the client or the operator.
+
+## Services
+
+#### `always`
+Always in scope: available.
+Documents: client-brief, access-checklist, onboarding-pack, arabic-brand-sheet,
+assessment-social, assessment-copy, assessment-design, assessment-arabic,
+assessment-search, assessment-paid, assessment-conversion, assessment-lifecycle,
+assessment-website, agency-recommendation, win-plan, research-dossier,
+competitor-watch, marketing-strategy, roadmap-90d, content-pillars,
+measurement-plan, budget-allocation, project-plan, status-report, task-log,
+work-request, change-order, brand-guidelines, creative-direction,
+creative-brief, review-decision, disclosure-record, copy-deliverable,
+design-deliverable, production-plan, generation-plan, rough-cut, grade-pass,
+sound-pass, composite-pass, video-deliverable, optimisation-plan, learning-log,
+performance-dashboard, performance-report, client-report, client-update,
+escalation, sop.
+
 #### `organic-social`
 Organic social: available.
 Documents: content-calendar, video-brief, trend-watch, community-rules,
@@ -257,61 +285,3 @@ Holds when in scope: the producing agent only.
 Row: video-deliverable needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
-
-#### `piece-carries-arabic`
-Row: content-calendar needs arabic-brand-sheet (signed-off).
-When: the piece carries Arabic.
-Holds when in scope: the released plan says so.
-
-#### `client-writes-arabic`
-Row: content-calendar needs arabic-brand-sheet (signed-off).
-When: the client writes Arabic.
-Holds when in scope: the client's profile says so.
-
-#### `piece-carries-arabic`
-Row: video-brief needs arabic-brand-sheet (signed-off).
-When: the piece carries Arabic.
-Holds when in scope: the released plan says so.
-
-#### `piece-carries-arabic`
-Row: client-report needs arabic-brand-sheet (signed-off).
-When: the piece carries Arabic.
-Holds when in scope: the released plan says so.
-
-## Lifecycle
-
-#### `client-brief`
-Service: always. Cadence: once.
-Client approval: always. Release: yes, by person.
-Screen: intake.
-Needs: proposal (came-by-proposal).
-
-#### `access-checklist`
-Service: always. Cadence: once.
-Client approval: none. Release: yes, by person.
-Screen: setup.
-Needs: client-brief.
-
-#### `onboarding-pack`
-Service: always. Cadence: once.
-Client approval: none. Release: yes, by person.
-Screen: setup.
-Needs: client-brief, access-checklist.
-
-#### `arabic-brand-sheet`
-Service: always. Cadence: once.
-Client approval: always. Release: yes, by person.
-Screen: setup.
-Needs: client-brief, marketing-strategy.
-
-#### `assessment-social`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `assessment-copy`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.

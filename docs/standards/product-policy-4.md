@@ -2,6 +2,36 @@
 
 Part 4 of 7.
 
+#### `owner-scorecard-release`
+Monthly scorecard to the owner.
+Agent: managing-director. In product: no.
+Based on: agency-scorecard. From level 2.
+Must state: recipient, schedule, owner, limits, end date.
+
+#### `template-reexport-rules`
+Template re-export rules.
+Agent: graphic-designer. In product: yes.
+Based on: none. From level 2.
+Must state: templates, sizes, languages, owner, limits, end date.
+
+## Never automatic
+
+#### `spend-above-a-limit`
+Spend above a limit
+Person: client.
+
+#### `reply-to-complaint-or-regulated-question`
+Reply to a complaint or a medical, legal or financial question
+Person: client.
+
+#### `regulated-advert-without-approval`
+Regulated-sector advert without client approval on record
+Person: client.
+
+#### `add-or-restore-consent`
+Add or restore a person's consent
+Person: client.
+
 #### `widen-a-release-by-procedure`
 Change a procedure to widen a level, limit or standing release
 Person: client.
@@ -256,31 +286,3 @@ Held by: never-automatic, platform-rule.
 #### `link`
 Performed by: the client.
 Link a platform; stores the consents the platform asks.
-
-#### `top-up`
-Performed by: the client.
-Add to the content creating budget; the card is charged.
-Charges: top-up.
-
-#### `switch`
-Performed by: the client.
-undefined
-On is level 1, off is level 2; default on.
-Level 0: No approved plan, or paused by the client or the operator.
-
-## Services
-
-#### `always`
-Always in scope: available.
-Documents: client-brief, access-checklist, onboarding-pack, arabic-brand-sheet,
-assessment-social, assessment-copy, assessment-design, assessment-arabic,
-assessment-search, assessment-paid, assessment-conversion, assessment-lifecycle,
-assessment-website, agency-recommendation, win-plan, research-dossier,
-competitor-watch, marketing-strategy, roadmap-90d, content-pillars,
-measurement-plan, budget-allocation, project-plan, status-report, task-log,
-work-request, change-order, brand-guidelines, creative-direction,
-creative-brief, review-decision, disclosure-record, copy-deliverable,
-design-deliverable, production-plan, generation-plan, rough-cut, grade-pass,
-sound-pass, composite-pass, video-deliverable, optimisation-plan, learning-log,
-performance-dashboard, performance-report, client-report, client-update,
-escalation, sop.
