@@ -5,10 +5,13 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { marketingPieceIdOf } from "@payroll/marketing/marketing";
+import {
+  marketingPieceIdOf, type MarketingStore,
+} from "@payroll/marketing/marketing";
 import { drive, openPilot, type Pilot } from "@payroll/marketing-pilot";
 import { answerAll } from "./answers";
 import { CLIENT } from "./client";
+import { runGate } from "./gate";
 import { decisionsOf, type DecisionList } from "./decisions";
 import { recordedSession, type Probe, type Probed } from "./recorded";
 import { movingClock } from "./clock";
@@ -43,9 +46,12 @@ export type Ctx = { p: Pilot; trace: Trace; site: string;
 export async function open(probes: Probe[], heard: Probed[]) {
   const folder = mkdtempSync(path.join(tmpdir(), "e2e-agency-"));
   const clock = movingClock("2026-12-11T06:00:00Z");
+  let store: MarketingStore | undefined;
   const o = await openPilot({ folder, root: ROOT, clock: clock.clock,
-    session: recordedSession(probes, heard) });
+    session: recordedSession(probes, heard),
+    gate: runGate(() => store) });
   if (!o.ok) throw new Error(`the pilot did not open: ${o.message}`);
+  store = o.pilot.ports.store;
   return { p: o.pilot, folder, clock };
 }
 

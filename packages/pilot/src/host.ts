@@ -11,7 +11,7 @@ import {
   type MarketingAdapterCapability, type MarketingFiles,
   type MarketingMedia, type MarketingMemoryHost, type MarketingPorts,
   type MarketingRunner, type MarketingSecrets, type MarketingSite,
-  type MarketingViewer,
+  type MarketingViewer, type MarketingGateConfig,
   marketingScreenFromClassifier, type MarketingClassifier,
   type MarketingIntakeScreen, type MarketingIntakeSorter,
 } from "@payroll/marketing/marketing";
@@ -81,6 +81,9 @@ export type PilotOptions = {
   /** The classifier the flagger and the intake screen are given; the
    * scripted "off" one if unset (the pilot has no other). */
   classifier?: MarketingClassifier;
+  /** The release gate's model ports and piece finder; unset, an
+   * action carrying Arabic is held (fails closed). */
+  gate?: MarketingGateConfig;
   /** The model that sees pages that are pictures; the signed-in
    * client if unset. */
   see?: See;
@@ -203,6 +206,7 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
     ...(o.readerLimits ? { limits: o.readerLimits } : {}),
     sink: { file: (f) => noteRead(o.folder, f) } });
   const svc = marketingServices(ports, { settings: read, tools,
+    ...(o.gate ? { gate: o.gate } : {}),
     caps: { billing: cap.billing, run: cap.run },
     orchestrator: { maxRuns: o.maxRuns ?? 100,
       leaseSeconds: o.leaseSeconds ?? 60,
