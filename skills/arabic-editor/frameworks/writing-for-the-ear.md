@@ -46,6 +46,46 @@ finding says "automated check". [judgment]
    is only for a voice that has passed the attested-usage voice step (registers
    framework).
 
+## Numbers as words: the case table
+
+A listener hears the case ending, so a script writes it. The number
+takes its case from its place in the sentence: genitive after any
+preposition, accusative as an object, nominative as a subject or
+predicate. The counted noun then follows the number's rule. [judgment]
+
+| Number | After a preposition (genitive) | Counted noun |
+|---|---|---|
+| 1 to 2 | واحد, اثنين | the noun alone, in agreement |
+| 3 to 10 | ثلاثة to عشرة | plural, genitive: ثلاثة أيام |
+| 11 to 99 | ثلاثة عشر; أربعين | singular, accusative: أربعين يوماً |
+| 100 | مئة | singular, genitive: مئة درهم |
+| 1,000 | ألف | singular, genitive: ألف درهم |
+
+Points that fail most often:
+- **Polarity.** For 3 to 10 the number is the opposite gender of the
+  noun: ثلاثة أيام (masculine noun, ta marbuta), ثلاث ساعات (feminine
+  noun, none). The tens and the 11 to 19 compounds take agreement of
+  the units part: ثلاثة عشر يوماً, ثلاث عشرة ساعة.
+- **Tens end in ون or ين**: nominative أربعون, otherwise أربعين. "قطرها
+  واحد وأربعون ملّيمتراً" (predicate, nominative); "في اثنين
+  وأربعين يوماً" (after "في", genitive).
+- **Hundreds are invariable** (مئة, ثلاثمئة) and write as one word;
+  the unit that follows takes its own case: "ثلاثمئة وخمسين درهماً".
+- **Thousands**: ألف, ثلاثة آلاف (3 to 10 plural), أحد عشر ألفاً (11 to
+  99 accusative singular), مئة ألف. "ثمانية عشر ألفاً وخمسمئة درهم":
+  the thousands noun is accusative singular, the last noun follows
+  the last number (hundreds, genitive singular).
+- **Years**: "في عام ألف وتسعمئة واثنين وستين": the whole number is
+  genitive after عام, read as words, never digits.
+- **Fractions and percent**: "خمسة في المئة"; "نصف", "ثلاثة أرباع".
+- **Currency**: "درهم" after the number, spoken in full; never AED
+  or د.إ; fils as "فلساً" only if the English gives them.
+- **Phone numbers** read in pairs or as the sheet says, each digit
+  group a word.
+
+The agent writes the words and the case; it does not claim the voice
+will say them so. "Automated check" for the sound.
+
 ## The counted test, for the text
 
 The agent cannot hear and must not pretend to; it counts.

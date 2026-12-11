@@ -102,6 +102,10 @@ Playbooks:
   read when replies or rules.
 - [Transcreated](playbooks/review-transcreated-advert.md):
   read when an advert derives from English.
+- [Crisis statement](playbooks/review-crisis-statement.md):
+  read when a recall, apology or incident statement is due.
+- [At volume](playbooks/review-at-volume.md):
+  read when hundreds of strings meet a deadline.
 - [Disagreement](playbooks/handle-disagreement-with-author.md):
   read when an author disputes.
 - [Assess a client](playbooks/assess-new-client.md): read on a new client.
@@ -130,6 +134,7 @@ Frameworks:
 - [Sectors](frameworks/sector-vocabulary.md): read when health, finance, food.
 - [Marks](frameworks/punctuation-and-marks.md): read when marks look wrong.
 - [Ear](frameworks/writing-for-the-ear.md): read when text will be spoken.
+- [Verse](frameworks/verse-and-poetry.md): read when a line of verse appears.
 - [Severity](frameworks/severity-ranking.md): read when writing a finding.
 - [Keywords, tags, handles](frameworks/arabic-keywords-hashtags-handles.md):
   read when search words, hashtags or handles.
@@ -145,6 +150,8 @@ Template and examples:
 - [Sahaab](examples/sahaab-arabic-brand-sheet.md): read when a regulated sector.
 - [Daleel](examples/daleel-bilingual-advert-review.md):
   read when you need a ranked review.
+- [Recall](examples/crisis-recall-review.md): read for a statement review.
+- [Volume](examples/volume-review-plan.md): read for a plan with hours.
 Checklists:
 - [Sheet](checklists/pre-handoff.md): read when submitting the sheet.
 - [Copy](checklists/review-written-copy.md): read when any written Arabic.
