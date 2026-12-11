@@ -123,6 +123,10 @@ partial period). Estimates carry a range. Modelled values are labelled.
   disagree, or choosing a model or window.
 - [Incrementality](incrementality.md): read when asked whether a channel
   truly adds sales, or planning a holdout, geo test or lift study.
+- [Choosing a method](choosing-a-method.md): read when deciding between
+  a mix model, lift test, attribution or experiment for a decision.
+- [Reading method results](reading-method-results.md): read after any of
+  those four tools has run, before writing what it means.
 - [Test statistics](test-statistics.md): read when sizing, running or
   judging any test, or reading a change in a rate.
 - [Using benchmarks](benchmarks.md): read when a client or report asks

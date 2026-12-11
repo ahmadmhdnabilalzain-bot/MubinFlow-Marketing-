@@ -2,6 +2,12 @@
 
 Verified: 2026-12-06.
 
+The agency has tools for this: `packages/mix-model`, `packages/lift`.
+Choose and read them with the
+[measurement](../../measurement/SKILL.md) pack (choosing-a-method.md,
+reading-method-results.md); the playbook is
+[measurement method](../playbooks/measurement-method.md).
+
 ## When to use
 Budget moves between channels, a channel claims credit that looks too
 high, or the client asks "what would happen if we stopped". Not for

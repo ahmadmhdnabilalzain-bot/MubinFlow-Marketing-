@@ -11,6 +11,11 @@ Attribution describes paths; incrementality estimates cause (see
 
 ## The question
 
+The agency tools are `packages/lift` (matched markets, power, readout)
+and `packages/mix-model`. Pick between them and read their output with
+[choosing a method](choosing-a-method.md) and
+[reading results](reading-method-results.md).
+
 Incremental conversions = conversions with the ads minus conversions
 that would have happened without them. **Incremental ROAS** = incremental
 conversion value / spend. A channel can have a high attributed ROAS and

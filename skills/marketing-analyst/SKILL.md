@@ -95,6 +95,8 @@ Playbooks (one per recurring job):
 - [Forecast and pacing](playbooks/forecast-and-pacing.md): read for targets.
 - [Anomaly alerts](playbooks/anomaly-alerts.md): read for a sharp move.
 - [Attribution](playbooks/attribution-incrementality.md): read for overlap.
+- [Measurement method](playbooks/measurement-method.md): read to pick
+  mix model, lift, attribution or test.
 - [Report automation](playbooks/report-automation.md): read to schedule.
 - [Learning log](playbooks/monthly-learning-log.md): read each month.
 - [Effectiveness case](playbooks/effectiveness-case.md): read for a case.
