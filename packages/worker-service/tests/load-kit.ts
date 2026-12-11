@@ -150,7 +150,9 @@ export async function answerPeople(h: ProdHost, svc: {
   if (!r.ok) return 0;
   let n = 0;
   for (const s of r.work.waiting) {
-    if (s.screen === "plan") { n += await plan(h, svc, client, period,
+    if (s.screen === "plan") {
+      if (r.work.agent.length > 0 || await busy(h, client)) continue;
+      n += await plan(h, svc, client, period,
       session); continue; }
     const call = s.kind === "release" ? svc.queue["releaseDocument"]
       : s.kind === "client-approve" ? svc.queue["approveDocument"]
@@ -173,6 +175,16 @@ function stableId(client: string) {
   const h = createHash("sha256").update(`load:${client}`).digest("hex");
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${
     h.slice(17, 20)}-${h.slice(20, 32)}`;
+}
+
+/** The plan is approved once, over every plan document: a client with
+ * work still queued or running is not asked yet (the pilot asks only
+ * when the walk has ended). */
+async function busy(h: ProdHost, client: string) {
+  const r = await h.db.query("select count(*) as n from queue_units where "
+    + "client = $1 and kind = 'agent-run' and state in ('queued','running')",
+  [client]);
+  return Number(r.rows[0]?.n ?? 0) > 0;
 }
 
 async function plan(h: ProdHost, svc: Parameters<typeof answerPeople>[1],
