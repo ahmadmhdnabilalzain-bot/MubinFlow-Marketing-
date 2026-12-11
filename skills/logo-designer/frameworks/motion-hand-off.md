@@ -61,10 +61,10 @@ is not part of the sale and is quoted separately.
 
 ## Worked mini-example
 
-Naqsh Air (invented): the master has 12 named parts of one repeated
+Sakan Homes (invented): the master has 9 named parts of one repeated
 cut, the pivot of each marked, the three-line rules, and a clear-space
-drawing. The reveal film and the flight-path version are quoted
-apart; the Chief Executive's wish is recorded and routed.
+drawing. The reveal film and a per-district version are quoted apart;
+the founder's wish is recorded and routed.
 
 ## Failure modes
 

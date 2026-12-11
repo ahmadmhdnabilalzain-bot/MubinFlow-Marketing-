@@ -235,7 +235,7 @@ Templates, checklists, examples:
   logo brief.
 - [Bakery routes](examples/tamar-logo-routes.md): read for the
   shortest valid routes document.
-- [Challenge reply](examples/jisr-challenge.md): read for a mark
+- [Challenge reply](examples/hasad-challenge.md): read for a mark
   challenged and answered.
 - [Advisory routes](examples/tharwa-logo-routes.md): read for a
   restrained Naskh and serif job with a revision.

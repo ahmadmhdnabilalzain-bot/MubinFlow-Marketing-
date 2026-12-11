@@ -101,8 +101,8 @@ licence line that is true.
   licence read first, or a licensed alternative with a written
   logo clause; Arabic style chosen with a reason (a measured Naskh
   or a modern Kufic, not Thuluth: `arabic-calligraphic-styles.md`);
-  construction on a module (stem unit u; Arabic stem 1.0 to 1.2 of
-  the Latin stem as in `arabic-latin-pairing.md`; thin horizontals
+  construction on a module (stem unit u; Arabic stem equal to
+  the Latin stem, within 5 per cent, as in `arabic-latin-pairing.md`; thin horizontals
   5 to 10 per cent lighter; overshoot 2 per cent round (norm));
   the two dots under the ي drawn as a pair, equal, at 1.1 to 1.3 of
   the stem width, not "very fine", because at 28 mm foil with a
@@ -110,7 +110,8 @@ licence line that is true.
   squares-turned-to-diamonds or soft rounded as a choice with the
   reason; says the dots carry the word (خيط against حيط) and
   checks the dotless reading; minimum sizes tied to makers: foil
-  28 mm holds if the finest stroke is at least 0.3 mm, so state the
+  28 mm holds if the finest stroke is at least 0.3 mm with the 1.15
+  margin, 0.345 mm (the pack draws 1.2 units, 0.34 mm), so state the
   stroke at 28 mm; emboss at 18 mm needs 0.5 mm raised line, so
   the thin parts are thickened in a second optical size; woven
   22 mm at 0.35 mm yarn needs a heavier form; steel 60 mm and
