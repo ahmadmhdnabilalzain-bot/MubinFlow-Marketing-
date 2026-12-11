@@ -155,6 +155,6 @@ consultations a month within six months at no more than AED 260 each;
 Dr Reem, the client's approver, approves every claim within 24
 hours; before-and-after images are outside what the agency may use
 until the regulator's approval is on record. The worried point: the
-clinic's previous agency kept the ad account. Line: "The ad account will be in your business
-portfolio, you will be admin, and we will be a partner you can remove at any
-time." Note sent next working day, with Arabic summary for Dr Reem.
+clinic's previous agency kept the ad account. Line: "The ad account
+will be in your business portfolio, you will be admin, and we will be
+a partner you can remove at any time." Note sent next working day, with Arabic summary for Dr Reem.
