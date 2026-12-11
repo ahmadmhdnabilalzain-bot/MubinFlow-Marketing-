@@ -78,6 +78,13 @@ results-linked fees: [pricing an AI agency](ai-agency-pricing.md).
 
 ## Discounts
 
+Two rules, both plain. The price is the cost sheet times five, with
+no minimum package price (4cl). A discount may not take the margin
+under the owner's floor: the owner sets it, and `marketingApplyDiscount`
+in `proposal-discount.ts` refuses any discount that would, naming the
+most that can be given. The floor is a limit on discounts, not a
+minimum price.
+
 Trade, never give: shorter payment time, longer term, volume, referral,
 case study, always by a new sheet at the changed scope, never a lower
 multiplier. A discount recorded as "goodwill" resets the price anchor

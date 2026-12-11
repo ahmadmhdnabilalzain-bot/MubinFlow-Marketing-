@@ -48,7 +48,7 @@ Inputs: the Costing Analyst's cost sheet for the exact package,
 
 ## Quality gate
 
-Sheet attached and dated; arithmetic checked by someone other than
+Sheet attached and dated; arithmetic re-run by the cost-sheet check, not
 the author; no bonus on spend; regulated-sector rule applied;
 "approved" defined.
 

@@ -4,7 +4,7 @@ Verified: 2026-12-10
 
 Trigger: headcount passing 10, 20 or 40; a manager who is a bottleneck;
 a first senior hire; a resignation of a key person; the yearly plan.
-You recommend; a person (the owner) approves every hire, band and exit
+You recommend; the owner decides every hire, band and exit
 ([decision rights](../frameworks/decision-rights.md)). Steps for the
 person who does the UAE paperwork are in [UAE hiring and exit steps](
 ../checklists/uae-hiring-and-exit-steps.md). This is guidance for
@@ -99,7 +99,7 @@ Notice and gratuity rules come from the law text [S64]; the person
 handling the exit uses the checklist. Order: the owner decides; the
 manager informs the employee with HR cover; access is cut on the last
 day, not before the notice conversation; client handover is written;
-final dues are calculated by the finance owner and checked by counsel.
+final dues are calculated by the finance owner; the owner decides.
 
 ## Failure modes
 
@@ -116,7 +116,7 @@ cover (a freelancer already used twice), run a one-week overlap,
 document the Rimal term base, move Sahaab's review to the cover
 for two cycles with the Creative Director sampling 20%, then hire to
 the lead band. Cost: freelancer AED 8,000 a month against the limit in
-[lead the senior team](lead-senior-team.md); the owner approves.
+[lead the senior team](lead-senior-team.md); the owner's decision.
 
 ## Output
 
