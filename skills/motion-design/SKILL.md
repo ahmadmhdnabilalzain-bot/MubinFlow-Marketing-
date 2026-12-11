@@ -147,7 +147,6 @@ Craft, once an idea is chosen:
   route and trace a fault to its layer.
 - [Arabic and Gulf motion](method-arabic-and-gulf.md): read for
   right-to-left motion and Arabic type.
-- [Worked method](method-worked.md): read for three taught pieces.
 - [Principles as numbers](principles-as-numbers.md): read for
   frames, ladders and step sizes.
 - [Easing and springs](easing-and-springs.md): read to choose a

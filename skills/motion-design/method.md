@@ -8,8 +8,8 @@ files it names; none of their numbers is restated here. Companions:
 [method-routes-and-faults.md](method-routes-and-faults.md) (who draws
 what, and faults traced to causes),
 [method-arabic-and-gulf.md](method-arabic-and-gulf.md) (right-to-left
-motion and type), [method-worked.md](method-worked.md) (three pieces
-carried through, and a checklist).
+motion and type). Worked calls are in
+[worked-decisions.md](worked-decisions.md).
 
 Evidence: the pack's own files, the 18 motion-graphics samples and the
 18 animation samples in `docs/benchmarks/higgsfield-samples-motion-graphics.md`
