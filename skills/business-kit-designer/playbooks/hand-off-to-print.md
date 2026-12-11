@@ -46,6 +46,22 @@ confirm log, the cover-note format.
    authorised person does, after release. Done when the person's name is
    in the job record.
 
+## Back-timing a tender
+
+A tender has a hard hour. Work backward from it, in working days,
+Monday to Friday, and say which step has no float.
+Method: tender hour; less one working day for the portal upload and
+courier; less the printer's days from approved proof; less the proof
+day; less the client's approval day; less the build; less the confirm
+gate. Whatever is left is the float.
+Example (invented): 12 days from Thu 2027-10-28 is Tue 2027-11-09
+17:00. Bound copies must be in hand Mon 2027-11-08 17:00. With 4
+printer days from the approved proof, the proof is approved by Tue
+2027-11-02; files by noon Mon 2027-11-01; confirm items closed Fri
+2027-10-29. That leaves one working day in the plan; an unanswered
+confirm item or a failed preflight uses it. The portal PDF is built
+from the same files and released first.
+
 ## Decision points
 
 - Printer wants a different bleed from the file: rebuild; do not crop.

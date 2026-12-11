@@ -30,6 +30,15 @@ printer's sheet contradicts.
 - Vehicle wrap: the maker's template; cast vinyl; laminate; installer's
   warranty.
 
+## Arabic type minimums [judgment]
+
+Arabic at the same point size looks smaller than Latin; set it larger.
+- Card contact lines: 8 pt minimum (Latin 7 pt); legal line 7 pt.
+- Body text on letterhead, brochure and profile: 9 pt minimum for
+  print, 10 pt for a long text; line space 1.5 times the size.
+- Foil or emboss on Arabic: 8 pt minimum, thicker strokes only.
+- Check on the smallest item and the printer's proof, not on screen.
+
 ## Common rules
 
 - Bleed 3 mm and safe margin 5 mm are what one UAE printer states; use
