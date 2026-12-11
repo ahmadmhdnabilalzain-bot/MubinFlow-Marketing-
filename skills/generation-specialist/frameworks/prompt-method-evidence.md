@@ -153,7 +153,7 @@ rows found; the count here is what the files hold.
   69 rows). Marks rise with length (7.63 to 8.71). Verdict: dropped as
   a causal rule. New wording: write one line per spec field; length
   follows the number of shots and parts, and is not a fault driver.
-  `sample-patterns.md` carries the old figure and is flagged.
+  `sample-patterns.md` now carries the figures from these rows.
 
 ## Layer 5 and 6
 
@@ -194,4 +194,4 @@ rows found; the count here is what the files hold.
   qualified, rule 3.5 extended for stills, and N1 to N5 added to
   [part 1](prompt-method.md) and [part 2](prompt-method-2.md).
 - The hands figure and the length figure in
-  [sample patterns](sample-patterns.md) carry a note pointing here.
+  [sample patterns](sample-patterns.md) now come from these rows.

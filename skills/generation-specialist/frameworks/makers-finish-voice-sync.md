@@ -28,9 +28,10 @@ and are being re-read; quote them as estimates. Back to
 - Cloning strength 0 to 10 (app default 7); higher can carry the source
   accent into the new language.
 - Price: USD 2.20 a minute of source per target language (v2, API page,
-  2026-12-11); failed v2 jobs are not charged. The v1 rate of 0.33 is
-  unconfirmed. Transcript editing through the API is Enterprise only;
-  free plans are watermarked.
+  2026-12-11); failed v2 jobs are not charged. v1 is USD 0.50 a
+  minute, or 0.33 watermarked (pricing page, 2026-12-11). Transcript
+  editing through the API is Enterprise only; free plans are
+  watermarked.
 
 ## ElevenLabs voice changer
 
@@ -45,7 +46,7 @@ and are being re-read; quote them as estimates. Back to
   mode is an error.
 - Segment at most 5 minutes; copyrighted music is rejected (400).
 - Credits: 1,000 characters a minute. Dollar rate for the API: not read;
-  USD 0.12 a minute is unconfirmed.
+  USD 0.12 a minute (pricing page, 2026-12-11).
 - Languages: Arabic (Saudi Arabia, UAE) is on the v1 list of 29; the v2
   list is not found.
 
