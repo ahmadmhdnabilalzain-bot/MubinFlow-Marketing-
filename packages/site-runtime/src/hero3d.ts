@@ -1,0 +1,128 @@
+// A 3D hero that is fast first and rich later. The poster is in the
+// HTML and is the first thing painted. The scene code and the GLB are
+// fetched only when the hero is near the viewport, drawing stops when
+// it is off screen, and any failure steps down a ladder:
+// scene, then video, then poster. The ladder never ends empty.
+import { chooseTier, type Env, type Tier } from "./capabilities";
+import type { SceneHandle } from "./hero-scene";
+
+export interface HeroOptions {
+  glbUrl: string;
+  videoUrl?: string;
+  nearMargin?: string;
+}
+export interface Hero {
+  tier: () => Tier;
+  frames: () => number;
+  dpr: () => number;
+  destroy: () => void;
+}
+
+function setTier(el: HTMLElement, tier: Tier, why: string): void {
+  el.dataset.tier = tier;
+  el.dataset.why = why;
+}
+
+function showVideo(el: HTMLElement, url: string): void {
+  const v = el.ownerDocument.createElement("video");
+  v.src = url;
+  v.muted = true;
+  v.loop = true;
+  v.playsInline = true;
+  v.autoplay = true;
+  v.setAttribute("aria-hidden", "true");
+  v.className = "hero-video";
+  el.append(v);
+  void v.play().catch(() => v.remove());
+}
+
+// Step down from `from`; the poster is always the floor.
+function stepDown(el: HTMLElement, o: HeroOptions, from: Tier,
+  why: string): Tier {
+  el.querySelector("canvas")?.remove();
+  if (from === "scene" && o.videoUrl) {
+    showVideo(el, o.videoUrl);
+    setTier(el, "video", why);
+    return "video";
+  }
+  setTier(el, "poster", why);
+  return "poster";
+}
+
+interface State {
+  tier: Tier;
+  scene: SceneHandle | null;
+  visible: boolean;
+  started: boolean;
+  gone: boolean;
+}
+
+function makeLoad(el: HTMLElement, env: Env, o: HeroOptions, st: State) {
+  const fail = (why: string) => {
+    st.scene?.dispose();
+    st.scene = null;
+    st.tier = stepDown(el, o, "scene", why);
+  };
+  return async () => {
+    st.started = true;
+    const canvas = el.ownerDocument.createElement("canvas");
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.className = "hero-canvas";
+    el.append(canvas);
+    try {
+      const { buildScene } = await import("./hero-scene");
+      st.scene = await buildScene(canvas, o.glbUrl, env,
+        () => fail("context lost"));
+      if (st.gone) { st.scene.dispose(); return; }
+      el.dataset.ready = "true";
+      if (st.visible) st.scene.start();
+    } catch (e) { fail(`scene failed: ${(e as Error).message}`); }
+  };
+}
+
+// Near view starts loading; being on screen starts and stops drawing.
+function observe(el: HTMLElement, o: HeroOptions, st: State,
+  load: () => Promise<void>): () => void {
+  const near = new IntersectionObserver((es) => {
+    if (!es.some((e) => e.isIntersecting) || st.started) return;
+    near.disconnect();
+    if (st.tier === "scene") void load();
+    else if (st.tier === "video" && o.videoUrl) showVideo(el, o.videoUrl);
+  }, { rootMargin: o.nearMargin ?? "200px" });
+  const vis = new IntersectionObserver((es) => {
+    st.visible = es.some((e) => e.isIntersecting);
+    if (st.visible) st.scene?.start(); else st.scene?.pause();
+  });
+  const doc = el.ownerDocument;
+  const onHidden = () => {
+    if (doc.hidden) st.scene?.pause();
+    else if (st.visible) st.scene?.start();
+  };
+  doc.addEventListener("visibilitychange", onHidden);
+  near.observe(el);
+  vis.observe(el);
+  return () => {
+    near.disconnect();
+    vis.disconnect();
+    doc.removeEventListener("visibilitychange", onHidden);
+  };
+}
+
+export function mountHero(el: HTMLElement, env: Env,
+  o: HeroOptions): Hero {
+  const choice = chooseTier(env, !!o.videoUrl);
+  const st: State = { tier: choice.tier, scene: null, visible: false,
+    started: false, gone: false };
+  setTier(el, st.tier, choice.reason);
+  const unobserve = observe(el, o, st, makeLoad(el, env, o, st));
+  return {
+    tier: () => st.tier,
+    frames: () => st.scene?.frames() ?? 0,
+    dpr: () => st.scene?.dpr() ?? 0,
+    destroy: () => {
+      st.gone = true;
+      unobserve();
+      st.scene?.dispose();
+    },
+  };
+}
