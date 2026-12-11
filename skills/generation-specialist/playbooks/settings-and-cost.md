@@ -20,7 +20,10 @@ ceilings); `production-plan` destinations. Dated field facts:
 1. Take the shape from the destination: the aspect ratio, the smallest
    resolution that reaches the master, the length the edit needs plus a
    half second of margin each end. Never generate large to scale down.
-   Done when each is written with the ceiling it comes from.
+   Ask whether 4K serves the piece at all; it does only where the
+   client's brief asks in writing (`LEDGER.md` 4dc). Pick the lowest
+   tier that reaches the delivery size. Done when each is written
+   with the ceiling it comes from.
 2. Set every field that costs money, even where the default would do. A
    default left unset is a decision made by someone else and billed to the
    piece [judgment]. The fields:
@@ -42,7 +45,8 @@ ceilings); `production-plan` destinations. Dated field facts:
 3. Get the estimate for the exact request from the host (Higgsfield offers
    an estimate call with the same parameters; the number for your account
    is the authoritative one) [S19]. Done when each asset's `estimate`
-   comes from the host, not from memory, and carries its date.
+   comes from the host, not from memory, and carries its date (an
+   undated figure is a placeholder, not an estimate).
 4. Count attempts. `attempts` is 1 or 2. The estimate of an asset is its
    worst case: the single-attempt estimate times its attempts [judgment].
    A failed or moderated request is not charged and a queued one cancelled
@@ -52,9 +56,11 @@ ceilings); `production-plan` destinations. Dated field facts:
    or small-size trial on client work (`LEDGER.md` 4db). Each attempt is
    the chosen model at the delivery size [judgment].
 6. Sum the assets into `total` and compare with the money reserved for the
-   piece. Done when total is at or under it; if over, remove an asset, drop
-   to a cheaper tier or ask the Creative Director for the difference. Never
-   under-estimate to fit.
+   piece. Done when total is at or under it; if over, remove an asset, cut
+   a setting to the delivery size or ask the Creative Director for the
+   difference. The model never steps down. Never under-estimate to fit.
+   Accept rows of an edit or a reframe name frame 0 and the last frame
+   of the master as unchanged, and the check is made on both.
 7. Note the outputs' retention: files are kept seven days after the
    request, then deleted; the host stores the accepted assets [S19].
 
@@ -69,7 +75,8 @@ ceilings); `production-plan` destinations. Dated field facts:
 - Audio: on by default; switch off when a bed or a voice will be laid, so
   no stray sound is paid for or has to be removed [S23].
 - Quality and variant on pictures: Sunburst and `high` to `max` cost more
-  and run longer; start at Flare and medium, raise one at a time [S1][S24].
+  and run longer; the chosen variant is the one used, with no Flare or
+  medium trial on client work (`LEDGER.md` 4db) [S1][S24].
 - References: more references do not cost more per se but lower
   stability above the stable range [S7].
 - Failed and moderated requests: not charged [S16].

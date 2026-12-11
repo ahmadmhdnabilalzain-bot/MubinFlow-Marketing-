@@ -23,6 +23,9 @@ the share accepted at the first attempt, with dates). Template:
    job; "a nice coffee picture" is not [S23]. Done when the sentence names
    the kind (picture, film from a still, film from words, voice, effects,
    music), the inputs you hold and the destination's shape.
+   Also ask whether a bigger size serves the piece at all: a 6 s title
+   on a phone gains nothing from 4K. Write the question and the answer
+   [judgment].
 2. Settle the two filters Higgsfield itself puts first: does the job need a
    real product, place or person, and does it need exact words [S23]? A real
    thing means a reference or a composite ([composite or
@@ -57,6 +60,11 @@ differs, say so in `why`.
   asks for it in writing (`LEDGER.md` 4dc). Default output is the
   platform's delivery size, e.g. 1080x1920 for Reels. "Best" means
   the best model, not the highest resolution. Price at delivery size.
+  Pick the lowest resolution tier of that model that reaches the
+  delivery size (1080 x 1920 is 1080p, not 4K), and keep 4K only
+  where the delivery profile needs it. Write the host's estimate for
+  that tier with its date, the figure and its unit (credits or
+  USD): "estimate, 2026-12-11: ..." [judgment].
 - Edit of a real photograph that must leave all else unchanged, face
   edits and character sheets: Seedream 5.5, by the host's purpose line
   [S42]. It ranks lower on the editing board; mask and composite an

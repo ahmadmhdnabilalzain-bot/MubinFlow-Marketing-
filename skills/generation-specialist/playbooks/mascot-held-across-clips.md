@@ -39,9 +39,24 @@ signs it before work. If the artwork is a person's likeness, see
    - Sheet references only, for one or two clips.
    Done when the identity id or the reference list is on the sheet and
    three test stills agree with the sheet.
-4. Start each shot from an approved still of the mascot in that scene;
-   the prompt carries action and camera only, with the mascot named,
-   never described again. Keep shots at 8 seconds at most.
+4. Write the descriptor once: one fixed block with the name, the
+   silhouette, the colour codes and the markers. Paste it whole into
+   every prompt for the mascot; never shorten it, never reword it,
+   never trim it to fit a limit. A shortened descriptor is the
+   commonest cause of drift [judgment, from the repository study].
+   Start each shot from an approved still of the mascot in that scene;
+   the prompt otherwise carries action and camera only. Keep shots at
+   8 seconds at most.
+4a. Stress test before any scene is queued: render the mascot at
+   three or more angles (front, three-quarter, side, back), at three
+   shot sizes (wide, medium, close), in the light of each scene
+   planned, and in a two-shot with each co-star. Done when every
+   frame passes the drift check of step 5. A front view alone is not
+   a character; scenes that need an untested view wait.
+4b. Sign-off: the Creative Director signs the stress test, in
+   writing, before any scene is queued. No scene starts while any
+   asset in its set is a draft. If the test moves the scenes' date,
+   say so in the sign-off request, with the new date.
 5. Drift check on first, middle and last frame against the sheet:
    silhouette, proportions, colour codes, markers, the hands or paws.
    Colour is measured on the frame against the code. A drifted shot
@@ -72,7 +87,7 @@ start stills, drift rows, and the voice id.
 
 ## Failure modes
 
-- Describing the mascot again in each prompt.
+- Describing the mascot afresh, or shortening the descriptor, in a prompt.
 - Inventing sides the artwork does not show.
 - Colour judged by eye.
 - A long take where cuts would hold.
