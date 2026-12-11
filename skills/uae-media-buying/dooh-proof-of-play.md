@@ -48,8 +48,9 @@ date of each reach number [judgment].
    [judgment]. Choose the threshold with the client.
 5. Third-party verification where the seller has one; otherwise a
    right to inspect on request [S10].
-6. Done when a person confirms the seller accepted clauses 1 to 4 in
-   writing.
+6. Done when the seller's written reply accepts clauses 1 to 4. A
+   clause with no written acceptance is not confirmed: the stricter
+   version stays in the draft and no figure rests on it.
 
 ## Programmatic out-of-home: when and how
 

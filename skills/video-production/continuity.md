@@ -3,8 +3,11 @@
 Read before a shoot with more than one set-up or day, and before
 planning a sequence of generated shots that must look like one world.
 The agent writes and keeps the continuity sheet and checks stills
-against it; a person on set (or the operator of a generation tool)
-makes the shots match. Wardrobe, props and the look of the set:
+against it. Where there is no shoot, the system generates the shots
+from the sheet or uses the client's own footage. A detail the sheet
+or a still does not confirm is treated as changed (the safe default):
+the shot is regenerated or cut away, never assumed to match.
+Wardrobe, props and the look of the set:
 [production-design.md](production-design.md). The request craft for
 generated pieces, including keeping a character, product and scene
 consistent, is in the `media-generation` pack
@@ -48,10 +51,11 @@ One row per shot, one block per scene. Fields:
    the wide, the main subject, the props and the screens, with the
    sheet's shot id in the file name. Done when every field above has a
    still or a note.
-3. **Between takes**: a named continuity person (the director or an
-   assistant, `Person: <role>`) checks the monitor against the
-   previous take's still: hands, object positions, glass level, screen,
-   clothing. Done when the person says "match" or "changed: <what>".
+3. **Between takes**: the system compares each take's still with the
+   previous one: hands, object positions, glass level, screen,
+   clothing. Done when it records "match" or "changed: <what>". A
+   take it cannot confirm is "changed": reshoot is not planned; the
+   shot is regenerated or covered by a cutaway.
 4. **Resets**: prop and product resets are listed (new cup, re-fill,
    wipe the table); duplicates are ready
    ([production-design.md](production-design.md)).
@@ -156,6 +160,6 @@ unit's panel on or off, the filter's state (dirty before, clean
 after), the screwdriver in the right hand, the sun at the window
 (morning on day 1, afternoon on day 2 shifts the light direction: the
 scene is shot in the morning both days), and a duplicate filter for the
-"before" shot. A person checks a reference still before each take; the
+"before" shot. The system compares a reference still before each take; the
 agent compares the end-of-day stills for breaks and finds the tag
 turned the other way: a cutaway of the filter hides it in the edit.

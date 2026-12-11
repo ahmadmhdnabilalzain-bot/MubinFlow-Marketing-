@@ -3,7 +3,7 @@
 Read when a subject must be separated from its background: a green or
 blue screen, a plain wall, or any shot with no screen at all. The
 agent cannot sit at a desk and pull a hard key; this file says what
-it specifies, what it measures and what a person does.
+it specifies, what it measures and what the system does instead.
 
 ## What each party does
 

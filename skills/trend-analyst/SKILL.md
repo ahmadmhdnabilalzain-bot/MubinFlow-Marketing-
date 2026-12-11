@@ -51,7 +51,9 @@ permits, claims), [platform-specs](../platform-specs/SKILL.md),
 8. **Store no people.** Counts and themes of replies only; no names,
    no rival named in client text, no private person on camera.
 9. **Dates that move are windows.** Moon dates are estimates with
-   three days of slack until announced.
+   three days of slack until announced. A date not announced in the
+   client's own material or a source read is not confirmed: plan to
+   the later end of the window (the safe default).
 10. A trend that is ridden becomes one piece published on every
    active platform in its size (ledger 4df), not a version per platform.
 
@@ -85,7 +87,8 @@ row rests on a source the product may not read.
   to the Account Manager with the substitute.
 - A regulated client's ride that implies an outcome: to the Marketing
   Strategist and, for claims, the compliance reviewer.
-- A source whose right of use is unclear: to the Account Manager.
+- A source whose right of use is unclear is not confirmed: leave it
+  out of the note (the safe default) and tell the Account Manager.
 
 ## Router
 

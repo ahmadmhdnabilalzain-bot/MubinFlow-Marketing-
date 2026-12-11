@@ -174,7 +174,8 @@ permit proof attached.
 ## 8. Stop and ask a person when
 
 - A named competitor appears in a comparison.
-- A rank claim has no independent source.
+- A rank claim has no independent source: not confirmed, so no
+  claim is made (the safe default).
 - A testimonial from a patient or involves a medical, financial or
   tax outcome.
 - The client wants reviews asked for only from happy customers, or

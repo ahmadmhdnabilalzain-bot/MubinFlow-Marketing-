@@ -153,6 +153,22 @@ Verified: 2026-12-11
   client signing in to link an account. Everything else is a
   machine check. Nothing else waits for a person.
 
+## Unconfirmed means the safe default
+
+No person is waiting to confirm a window, a rule, a seller clause, a
+continuity detail or a source. One rule applies everywhere:
+
+- What no automated check and no written material from the client
+  confirms is **not confirmed**. Treat it so, and apply the safe
+  default named at that place: the stricter rule, the shorter window,
+  no claim, the source left out, no shoot.
+- Where a shoot or a set was the plan, the system generates the shot
+  or uses the client's own footage instead. It does not wait.
+- Record the item as `not confirmed` with the default applied and the
+  date. If a later check or the client's own written material
+  confirms it, the record is updated; nothing is assumed meanwhile.
+- A default is never a claim that the rule was checked or met.
+
 ## Honesty rule
 
 - Never write or say that a person, a native speaker, a calligrapher,

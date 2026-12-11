@@ -64,7 +64,8 @@ conventions below.
   label is the person's name or role as the client wants them shown;
   an anonymous guest is `GUEST` or `CLIENT`, never a name. Speaker
   identification starts from the timed transcript with speaker labels
-  from the transcription step; a person confirms names.
+  from the transcription step; a name the client's own material does
+  not confirm is shown as `GUEST` or `CLIENT` (the safe default).
 - Do not label a speaker whose face is on screen and speaking alone;
   it adds clutter.
 - Describe a sound only when it carries meaning the viewer would

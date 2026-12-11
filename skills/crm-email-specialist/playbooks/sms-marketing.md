@@ -30,7 +30,9 @@ Inputs: consent records, sender-ID status, SMS gateway account, approved copy,
    licensed operator or the gateway [S20]. Done when the sender ID is
    approved on the gateway for the UAE routes.
 5. Schedule promotional SMS only between 09:00 and 18:00 Gulf time: the
-   agency's working rule until a person confirms the window [judgment].
+   agency's working rule. A wider window is not confirmed without
+   the client's own written material or an automated check, so the
+   shorter window is the safe default [judgment].
    Two clocks collide (the telemarketing window and the SMS window), and
    the compliance pack's electronic marketing file explains why and
    links [compliance](../../compliance/SKILL.md). TDRA's own policy bars
