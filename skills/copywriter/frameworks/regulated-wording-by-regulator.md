@@ -55,6 +55,28 @@ do with them at the keyboard.
   render shown as the finished product. Label renders "artist's
   impression".
 
+## Before-and-after pictures are not proof
+
+A before-and-after picture is never offered as proof that a
+treatment works [judgment]. Where the regulator or platform says so,
+the rule is:
+
+- Dubai Health Authority standard (published 3 August 2022): images
+  only with the same person, same conditions, no editing software,
+  a no-guarantee statement, the risks in the same size type and
+  written consent [S67]. It conditions the picture; it does not make
+  one proof of an effect. The regulator reportedly warned clinics
+  of action over edited images (The National, 3 September 2026,
+  not re-read) [S68].
+- Meta's health and wellness policy (23 July 2026) restricts
+  before-and-after and outcome claims in ads [S13]; TikTok's
+  misleading-content policy (November 2026) lists before-and-after
+  among what it restricts [S18].
+- Agency rule for Sahaab: none in paid media; organic only with the
+  medical director's written sign-off. Lighting, angle and editing
+  bias a pair, so a pair shows a photograph, not a result. Offer two
+  compliant hooks instead (a doctor's consultation, a stated plan).
+
 ## Financial products (a bank, insurer, broker or investment product)
 
 - Rulebook route: the central bank for banking and insurance,

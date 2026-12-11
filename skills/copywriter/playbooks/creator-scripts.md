@@ -80,7 +80,19 @@ that feels natural to TikTok, using its styles and features. [S87]
 10. **Strike the brand-speak.** Delete every word the creator never
     uses unless it is a must-say. Done when each remaining line either
     appears in their sample or they have changed it.
-11. **Write the edit note** for the film editor: lines that may be cut,
+11. **State approvals and rounds in the creator brief.** Name the
+    approver and the lead time. Cap the rounds at two [judgment]:
+    one for the client's facts and claims, one for the creator's
+    voice. The client may change facts and claims only, not the
+    creator's tone. The creator may decline a line that is not
+    true for them or that they would not say; a declined must-say
+    goes to the Account Manager, not around the creator. A late
+    change after the second round needs a new date.
+12. **Name the tone kept.** Write the register as a thing to keep
+    (for example dry and self-mocking), not only "in her voice".
+13. **Log the advertiser permit number** where the creator needs
+    one, with the date seen. This is a record, not legal advice.
+14. **Write the edit note** for the film editor: lines that may be cut,
     the line that must not, a cut-down order, the proof shot that
     cannot go. Done when the 15-second cut keeps the hook, the proof and
     the call to action.
