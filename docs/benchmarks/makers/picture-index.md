@@ -13,6 +13,16 @@ Read on 2026-12-11. Detail in `picture-gpt-image-2-6.md`,
 | SVG | yes | layered SVG | no | no |
 | Arabic named | no | ar-EG | prompt only | no |
 | Per image | by tokens | 0.0336 (1K) | 0.035 (2K) | not found |
+| Higgsfield credits | 2 (2K, high) | 1.25 and 0.5 | 1.5 (2K) | 0.125 |
+| Higgsfield USD at 0.049 | 0.098 | 0.061 and 0.025 | 0.074 | 0.006 |
+
+Credits are the number on the Generate button at defaults, read
+2026-12-11 (`../higgsfield/credits-at-defaults.md`); the second figure
+beside Nano Banana 3 is the page's reduced price. Dollars use 0.049 a
+credit, the Plus monthly list price; the host estimate at plan time
+decides. Higgsfield per-image prices run above the makers' for GPT
+Image 2.6 and Seedream 5.5; the maker route is cheaper where we hold it.
+Which route: the cheaper column, unless the maker route is not held.
 
 ## What this means for UAE pieces
 

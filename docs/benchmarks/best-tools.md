@@ -46,7 +46,11 @@ and `capability-gaps-2.md`.
   is not a tested one.
 - RunPod: GPUs for open models and Blender. Our own Blender and edit
   code: renders, composites, captions, grading, cuts.
-- Not held: fal, OpenAI, Suno, Kling or Runway direct, Topaz direct.
+- fal: held. A fal.ai key is saved on the environment (`LEDGER.md`
+  4do); the host is reachable through the proxy. Read-only so far; no
+  paid generation (4cy).
+- Not held: OpenAI, Suno, Kling or Runway direct. Topaz is dropped
+  (4do).
 
 ## 1. Still image
 
