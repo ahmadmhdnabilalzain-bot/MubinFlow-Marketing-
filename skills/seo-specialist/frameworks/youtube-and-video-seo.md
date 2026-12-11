@@ -139,5 +139,6 @@ exception.
 - Each video: indexed page, thumbnail at stable address, unique title
   and description, rendered embed visible in URL Inspection.
 - Key moments: `Clip` with Arabic labels where the page is Arabic.
-- Captions edited by a person; chapters pass the 00:00, three-entry,
-  10-second rule.
+- Captions
+  read back by the caption tool and automated readers; chapters pass the 00:00,
+  three-entry, 10-second rule.

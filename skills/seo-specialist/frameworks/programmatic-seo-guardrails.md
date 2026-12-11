@@ -35,7 +35,7 @@ quoting them. [S111]
 For generative AI, Google says it can help research and structure, but
 many pages made without added value may break the scaled-content policy,
 and every page, title, description, markup and image alt must be read
-and fact-checked by a person. [S118] The AI-content labelling rules for
+and fact-checked by automated readers. [S118] The AI-content labelling rules for
 the UAE are in [compliance](../../compliance/SKILL.md); cite them there.
 
 If such content is already on the site, Google's instruction is to
@@ -78,9 +78,10 @@ pages. If question 1 fails, do not build; the set is a doorway.
 
 ## Rollout rule (staged release)
 
-1. **Pilot of 20 to 50 pages**, picked to cover the weakest data, not
-   the best. Human read of every page; a Arabic editor reads the Arabic
-   ones. Index them. [judgment]
+1. **Pilot of 20 to 50 pages**, picked to cover the weakest data, not the best.
+   Every page is read by automated readers; the Arabic ones go through
+   `arabic-check` (OCR, shaping) and the three-reader panel. Index them.
+   [judgment]
 2. Wait 4 to 6 weeks. Read in Search Console: share indexed, impressions
    and clicks per page, and the page-indexing reasons. [judgment]
 3. **Go** if most pilot pages are indexed and the pages that are

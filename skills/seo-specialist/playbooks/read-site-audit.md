@@ -72,8 +72,9 @@ Only when the client has given access.
   syntax; whether they fit the search is your judgment.
 - Core Web Vitals here are one lab reading; field data decides
   ([vitals](../frameworks/core-web-vitals.md)).
-- The audit never scores Arabic as read; a person who reads Arabic
-  reads the pages
+- The audit never scores Arabic as read; the `arabic-check` package
+  (OCR read-back and shaping) and the three-reader panel read the
+  pages, and risky Arabic is avoided, not escalated
   ([Arabic craft](../frameworks/arabic-english-search-craft.md)).
 - No promise of rank or traffic, and no claim of compliance.
 
