@@ -57,6 +57,12 @@ const NOT_IN = "not in the console's model list or the pages for "
 export const HF_NOT_SERVED: readonly HfNotServed[] = [
   { name: "GPT Image 2.6", looked: "GPT Image, Sunburst, Flare",
     said: `${NOT_IN}; only "2.5 Flare" and "2.5 Sunburst" are listed` },
+  { name: "Seedream 5.5", looked: "Seedream, ByteDance",
+    said: "the console lists Seedream 5.0 Pro only; 5.5 is named by "
+      + "the study from the connector's catalogue, read on 2026-12-11" },
+  { name: "Nano Banana 3", looked: "Nano Banana, Gemini, Google",
+    said: "not in the console's model list or the pages for "
+      + "developers, read on 2026-12-11" },
   { name: "Nano Banana 2.1", looked: "Nano Banana, Gemini, Google",
     said: NOT_IN },
   { name: "Gemini Omni Flash 1.2", looked: "Omni, Gemini, Google",
