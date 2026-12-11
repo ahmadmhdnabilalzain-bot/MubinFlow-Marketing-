@@ -551,3 +551,14 @@
 - tier: P
 - supports: dishonest pricing practices, unavailable offers, clickbait and
   manipulated media are not allowed
+
+## S72
+- title: marketingskills, product-marketing-context skill (method only)
+- publisher: Corey Haines, MIT licence
+- url: https://github.com/coreyhaines31/marketingskills
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: one shared context file read first by every marketing task
+  (product, audience, voice, proof, rivals) is a sound method; our
+  sections and rules are written in our own words
