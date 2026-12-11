@@ -96,21 +96,22 @@ throttled.
 | 6 | Detail | 3 | Hung numerals, bdi, ruling line; no custom marks |
 | 7 | Performance | 4 | Throttled LCP 420-480 ms, CLS 0.0096 max, INP 80 max |
 | 8 | Accessibility | 3 | Contrast tested; skip link; no screen reader run |
-| 9 | Arabic | 3 | Mirrored, own scale and leading; reader: none yet |
+| 9 | Arabic | 2 | Built right to left; no person has read it (stop) |
 | 10 | Mobile | 3 | No sideways scroll at 390; 60 fps; single column |
 
+Line 9 was 3 in the first pass; it is 2 because no person read it.
 Changes since the first sheet: concept and motion rise on the
 redline; performance rises because it is now measured throttled with
 INP. Type, craft and detail stay 3: no optical-size axis (the file is
 132 KB), no custom marks, no second reading of the Arabic.
 
-- Scored lines 9, mean 3.33 (pass line 3.0, no line under 2).
-- Lines 1, 2, 3 each 3 or more: yes. Lines 7 to 10 each 3 or more: yes.
-- Stops hit: none found by the maker.
-- Verdict: `hold`. Needed from a person: a native Arabic reader for
-  line 9 (the Arabic copy was written by the maker and is unchecked,
+- Scored lines 9, mean 3.22 (pass line 3.0, no line under 2).
+- Lines 1, 2, 3 each 3 or more: yes. Lines 7 to 10: no (line 9 is 2).
+- Stops hit: "Arabic unread" (no person has read the Arabic copy).
+- Verdict: `hold`. The stop above fails the pass line until read.
+  Needed from a person: a native Arabic reader for line 9 (the Arabic copy was written by the maker and is unchecked,
   per 4cx), a screen-reader pass for line 8, and a real-phone run for
-  line 7. The pass line is met on the numbers; whether the redline
+  line 7. The mean passes, line 9 does not; whether the redline
   reaches the 4eo bar is for the second reviewer to say.
 
 ## Where it falls short
