@@ -65,7 +65,8 @@ Example: [Daleel summer peak](../examples/effectiveness-case-daleel.md).
 - Limits: sample, period, measurement gaps, what the result does not
   prove.
 - Consent and data: personal data excluded; client approval of names
-  and numbers; award entries and pitch use also need a person's release.
+and numbers; award entries and pitch use also need the client's release (LEDGER
+  4a).
 
 ## Open items
 - Each open figure, source or release, with owner and date; or "None".

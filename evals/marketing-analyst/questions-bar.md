@@ -3,7 +3,8 @@
 An agent must answer each from the pack alone.
 
 ### QB1: Can the agent run a BigQuery query?
-Expected: No. It writes the query; a person or connector runs it and
+Expected: No. It writes the query; the client's access holder or a connector
+runs it and
   pastes the result with rows and bytes billed.
 File: skills/marketing-analyst/frameworks/sql-and-bigquery.md
 
@@ -47,8 +48,9 @@ Expected: Check what changed in the measurement (tag, call tracking,
 File: skills/marketing-analyst/frameworks/stakeholder-challenge.md
 
 ### QB10: Who runs the tracking validation test order?
-Expected: A person; the agent writes the script and reads the
-  evidence; the refresh must not fire purchase again.
+Expected: Whoever holds the client's tag access (the client's); the
+agent writes the script and reads the evidence; the refresh must not fire
+  purchase again.
 File: skills/marketing-analyst/playbooks/tracking-audit.md
 
 ### QB11: Name one leading metric each for a clinic and a subscription

@@ -76,8 +76,9 @@ and judge standing against `low`, never against `high`.
   signal and keep the true outcome as the reporting KPI.
 
 ## Quality gate
-[Pre-handoff](../checklists/pre-handoff.md) passes. A second reader can
-rebuild the event list from the plan alone.
+[Pre-handoff](../checklists/pre-handoff.md) passes. The plan
+is read back by a blind model reader (`packages/reader-panel`), which
+must rebuild the event list from the plan alone.
 
 ## Output
 `measurement-plan`, using the [template](../templates/measurement-plan.md).

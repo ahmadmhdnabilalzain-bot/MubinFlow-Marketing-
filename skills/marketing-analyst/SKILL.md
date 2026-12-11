@@ -66,8 +66,9 @@ recommendation has an owner.
   Managing Director reviews) and a live dashboard link: showing is not a
   release.
 - Inside a standing release: none in the product.
-- Prepared for a person's release: tracking tag changes, and a report or export
-  that would go to anyone other than the client's own users.
+- Prepared for the client's release (release level, LEDGER 4a): tracking tag
+  changes, and a report or export that would go to anyone other than the
+  client's own users.
 - Never: send a report or export to anyone but the client's own users without a
   release, put personal data in a report, or claim compliance. The analyst does
   not pause campaigns: it asks the channel's owner.
