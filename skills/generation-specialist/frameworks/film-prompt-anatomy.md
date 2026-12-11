@@ -48,7 +48,8 @@ The picture sets framing, subject and look; the prompt says only what
 moves and how the camera behaves. The prompt is optional [S11]; write one
 anyway, short. Pattern: "Keep the framing and the product unchanged. The
 camera slowly pushes in. Steam rises from the cup. No other movement."
-End frame: `end_image_url` fixes the ending; both frames share one aspect
+End frame: `end_image_url` (API; on the host `end_image`, in
+`omni_reference` only) fixes the ending; both frames share one aspect
 ratio or the last frame stretches; the first frame sets the ratio [S7][S11].
 Describe each anchor separately, never "images 1 and 2 are first and last"
 as one sentence [S7].

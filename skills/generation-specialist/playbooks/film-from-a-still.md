@@ -26,8 +26,9 @@ anatomy](../frameworks/film-prompt-anatomy.md); words:
    tin, steam rising from the cup, nothing else moves".
 3. Decide the ending. If the final frame matters (an end card, a product
    hero, a match cut to the next shot), make a second still at the same
-   aspect ratio and pass it as `end_image_url`; both stills share one ratio
-   or the last frame stretches [S7][S11]. Done when the ending is either
+   aspect ratio and pass it as `end_image_url` on the API (on the host
+   the field is `end_image`, in `omni_reference` only); both stills
+   share one ratio or the last frame stretches [S7][S11]. Done when the ending is either
    fixed by a still or named as a state.
 4. Write the prompt: keep the framing and the product unchanged, the move,
    what moves, the audio, the exclusions (no subtitles, no text, no new

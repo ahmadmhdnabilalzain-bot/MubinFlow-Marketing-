@@ -16,13 +16,14 @@ pages and pricing page on 2026-12-11. A fact the pages do not state is
 ## Models and route
 
 - `gpt-image-2.6-sunburst`: detailed work and edit accuracy.
-  `gpt-image-2.6-flare`: fast, everyday. Text and image in, image out.
+  `gpt-image-2.6-flare`: smaller and fast; not a route in this pack.
+  Text and image in, image out.
 - Image API only: `POST /v1/images/generations` and
   `/v1/images/edits`. The model pages mark Responses, Chat Completions
   and Batch "Not supported"; the guide's Responses examples name 2.5.
 - An organisation may need verification in the developer console first.
-- Higgsfield lists Sunburst as `gpt_image_2_6` and Flare as
-  `gpt_image_2_6_flare`.
+- Higgsfield lists Sunburst as `gpt_image_2_6`. A Flare id exists on
+  the host; do not offer it.
 
 ## Fields that matter
 

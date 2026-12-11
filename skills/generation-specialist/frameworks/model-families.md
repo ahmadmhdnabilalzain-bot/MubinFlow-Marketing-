@@ -31,7 +31,7 @@ named by the owner; none is the answer to every job.
 
 - Two variants. Sunburst is the base model and the one this pack uses,
   at quality max. Flare is the smaller, faster model; it ranks below
-  Sunburst (1227 against 1266) and is not used for client work
+  Sunburst (1227 against 1266) and is never offered as a route
   [S1][S24].
 - Fields on the maker's API: `quality` (auto, low, medium, high, xhigh,
   max: how much visual detail, such as texture or small lettering),
