@@ -9,8 +9,8 @@ decides; this is a guide for sizing.
 
 Credit value. Two figures for Plus were in our files: 0.0375 (1,200
 credits for USD 45, first read; superseded 2026-12-11) and 0.049
-(USD 59 for 1,200, the upscale guide). The plan page read through the connector on 2026-12-11
-shows Plus at 1,000 credits a month: USD 49 billed monthly (0.049) or
+(USD 59 for 1,200, the upscale guide). The plan page read through
+the connector on 2026-12-11 shows Plus at 1,000 credits a month: USD 49 billed monthly (0.049) or
 USD 29 billed yearly (0.029, a campaign price ending 2026-12-13).
 Ultra: 3,000 credits, USD 129 monthly (USD 89 first month) or USD 59
 yearly. Neither 0.0375 nor 1,200 credits for USD 45 appears there.
