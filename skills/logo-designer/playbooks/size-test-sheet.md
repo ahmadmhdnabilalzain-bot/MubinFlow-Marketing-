@@ -28,6 +28,23 @@ it is drawn. Five views:
 - The shelf: the mark in a row with up to eight of the field's
   marks at equal optical size.
 
+## Rows by use
+
+Add one row for each use on the usage list, with the maker's
+numbers ([marks for making](../frameworks/marks-for-making.md)):
+
+- Thermal 1-bit at 9 mm (203 dpi, 72 dots): black only, gap
+  0.3 mm or more, counters held.
+- Embroidery at 38 mm: the heavier optical size, stitch-out asked.
+- Foil at 28 mm: finest stroke 0.34 mm, gap 0.45 mm, dots open.
+- Emboss at 18 mm: thickened thin parts, 0.54 mm or more.
+- Woven at 22 mm: the heavier size, two yarns for a stroke.
+- Dotless reading at 24 px, dots at 2 px or more.
+- Tail and livery: flat colour, distance blur
+  ([scale](../frameworks/marks-that-scale.md)).
+- Brass wall: one colour, reversed on mid grey.
+- 24 px app icon and 16 px favicon.
+
 ## Steps
 
 1. Call `testSheet` on the mark, passing the field's marks for the

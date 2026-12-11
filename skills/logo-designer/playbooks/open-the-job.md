@@ -49,8 +49,41 @@ card, a sign photograph), the terms the client accepted.
   is another service; say so and send it to the Account Manager.
 - The client wants a third route: not in the sale; it is a change
   order (revision rules framework).
+- Motion or a generative version is asked: not in the sale; see
+  [motion hand-off](../frameworks/motion-hand-off.md).
+- A group wants marks for its companies: see
+  [brand architecture](../frameworks/brand-architecture.md).
+- Many voices on the client side: see
+  [stakeholders](../frameworks/stakeholders-and-sponsors.md).
 - The brand name carries a regulated word (bank, insurance, medical):
   flag it to the Creative Director and `compliance` before drawing.
+
+## Scoping a change order
+
+When the client asks for more than the sale (more routes, a family of
+marks, motion, a second revision), say it without blame: the sale is
+one mark, two routes, one revision. Then scope, and hand off.
+
+1. List the asks as items: each name, each use, the routes asked.
+2. Send the Costing Analyst: the list of names, the use list with
+   sizes, the number of routes per item, the formats, the deadline and
+   who approves. The Costing Analyst quotes; we do not name a price.
+3. The change order is paid in advance before any drawing on it.
+4. Write what can be ready by the date from the signed work, and
+   what cannot: work back from the date, give each item its days, and
+   show the sum. A deliverable that does not fit is named as held,
+   with its date after payment, never promised in passing.
+5. Ask for the parts that must be settled first (names, spellings)
+   in writing.
+
+## A generated picture from the client
+
+A picture made by an image generator, sent as "refine this", is not a
+route and is never traced or refined. It may be a mood reference only
+after the client confirms in writing that they hold the rights to it.
+Say what the brief needs instead: the idea in a sentence, three marks
+the client likes and why, and what the picture says that they want
+kept. The mark is drawn as vector shapes from the idea.
 
 ## Quality gate
 

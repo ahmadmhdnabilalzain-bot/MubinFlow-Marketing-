@@ -44,6 +44,27 @@ calligraphy by reflex for a brand that wants to feel current.
 6. Keep dots round or square to match the Latin counters.
 7. Choose Western or Eastern Arabic digits once; record the choice.
 
+## One pairing per use [judgment]
+
+One lockup does not serve every use. Choose the pairing for each use
+and write it with its order:
+
+- Masthead, right-to-left page: Arabic first, on the right. The
+  left-to-right page: Latin first, on the left. Use the same drawn
+  pair in both, mirrored in order only, never in letters
+  (`nike-fc-dubai.md` matched).
+- Door sign and lanyard badge: balanced opposites, equal in weight,
+  read at the distance of the use (`isdar.md`).
+- One-colour stamp: reduced to the Arabic, with the Latin as a line
+  under it, so the dots and joins carry the mark.
+- Avatar at 48 px: the compact mark or the first Arabic letters,
+  never the full lockup.
+- A leading language that differs by audience is a use case of the
+  same drawn pair, not a second mark. Ask the approver, in writing,
+  which leads for each use.
+- Minimum width of the full lockup is about 80 px; below it the
+  compact form is used ([small lockup](bilingual-lockup-small.md)).
+
 ## Register by sector [judgment]
 
 - Advisory, legal, clinic: Naskh or modern Naskh; calm, survives

@@ -313,3 +313,65 @@ thin the sentence also carries `[unverified]`.
   text, code or example logos taken] the order research, eight to twelve
   one-line concepts, three built, tests at 16 px, one colour and on a
   competitor shelf, then a recommendation
+
+## S34
+- title: Hot stamping
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Hot_stamping
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: [read: introduction and process in full] a heated die presses
+  foil through a carrier; foil layers; use with emboss; maker numbers not
+  given, so the pack asks the maker
+
+## S35
+- title: Arabic script
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Arabic_script
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: [read: introduction and the table of letters] i'jam, the dots
+  that tell letters of one shape apart; rasm, the script without them
+
+## S36
+- title: Thermal-transfer printing
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Thermal-transfer_printing
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: [read: process section] print heads at 203, 300 and 600 dpi;
+  each dot addressed on or off; the dot pitch is the floor of the print
+
+## S37
+- title: Madrid, the international trademark system
+- publisher: WIPO
+- url: https://www.wipo.int/en/web/madrid-system/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: [read: the page body] one application, one set of fees, a
+  basic mark in an office of a member needed, each office decides under
+  its own law; counts of members change, so none is quoted
+
+## S38
+- title: Madrid System members
+- publisher: WIPO
+- url: https://www.wipo.int/en/web/madrid-system/members/index
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: [read: key facts] filing through the office of origin; one
+  language of three; domestic laws set the scope of protection
+
+## S39
+- title: Trademarks
+- publisher: WIPO
+- url: https://www.wipo.int/en/web/trademarks
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: [read: a line only] Article 6ter of the Paris Convention is
+  used to protect flags and other state emblems of its states

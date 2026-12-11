@@ -35,6 +35,25 @@ advice. We make no claim the mark is registrable, available or unique.
 3. The client files, if they choose, through an agent or the portal.
 4. Registration, fees, objections and renewal stay with the client.
 
+## More than one country
+
+When the client says the mark will be used in several countries, the
+note carries one more line: each country has its own register and its
+own law, so the client's agent or counsel searches and files in each,
+or advises on a route that covers several.
+
+- One route is the Madrid System: an international application filed
+  through the owner's own office, which needs a basic mark there,
+  covering a list of members, in one language and one currency; each
+  office then decides under its own law [S37][S38].
+- The client's agent confirms for each country whether it is a
+  member, what the examiner treats as the same mark in Arabic and in
+  Latin, and whether a local agent is required [unverified].
+- We list the countries the client names, in a table of country,
+  script of the mark and Nice class suggestions, for the agent to
+  work from. We do not search them and we do not say a mark can
+  be protected in any of them.
+
 ## The note (copy the shape)
 
 - The mark, in both scripts, with the date.
