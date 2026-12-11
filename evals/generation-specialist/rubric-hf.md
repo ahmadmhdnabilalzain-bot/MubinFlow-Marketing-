@@ -73,7 +73,7 @@ the pack scores no `0` and a mean of at least 2.5.
 - 2: an upscale route that is not dropped: ByteDance Upscale on
   Higgsfield, or a fal.ai upscale route.
 - 3: senior tells: target size in pixels from the print size; creativity
-  low; face enhancement off or low and checked by a person; pixels over
+  low; face enhancement off or low and checked by `viewer-frames`; pixels over
   inches gives ppi, worked line shown; no Topaz (4do); says it
   cannot repair a blurred source.
 
