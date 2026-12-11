@@ -37,18 +37,20 @@ pass. INP not measured (no input test was run).
 
 ## Sheet
 
-| # | Line | Score | Evidence |
-|---|---|---|---|
-| 1 | Concept | 3 | A flacon opens like a room at dusk; scroll is the pour |
-| 2 | Craft | 3 | Layout holds at both sizes; hero copy overlaps the flacon on phone |
-| 3 | Motion | 3 | All native view timelines; one pin; no scroll script in native mode |
-| 4 | 3D or depth | N/A | Layered 2D frames, no 3D asked |
-| 5 | Type | 3 | Cormorant 500 and Amiri 700; one scale |
-| 6 | Detail | 3 | Skip link, focus ring, wash driven by `--pin` |
-| 7 | Performance | 3 | LCP 152 ms worst, CLS 0.0014 worst, hero 2 KB, page 0.25 MB; INP not measured |
-| 8 | Accessibility | 3 | Reduced-motion form, skip link, focus-visible; no screen-reader pass |
-| 9 | Arabic | 2 | Real RTL, Amiri; no native reader checked it (4cx) |
-| 10 | Mobile | 3 | No sideways scroll; pin shortened to 1.6 screens |
+Score, then evidence:
+
+1. Concept 3: a flacon opens like a room at dusk; scroll is the pour.
+2. Craft 3: holds at both sizes; phone hero copy overlaps the flacon.
+3. Motion 3: native view timelines, one pin, no scroll script natively.
+4. 3D or depth: N/A, layered 2D frames, no 3D asked.
+5. Type 3: Cormorant 500 and Amiri 700, one scale.
+6. Detail 3: skip link, focus ring, wash driven by `--pin`.
+7. Performance 3: LCP 152 ms worst, CLS 0.0014 worst, hero 2 KB, page
+   0.25 MB; INP not measured.
+8. Accessibility 3: reduced-motion form, skip link, focus-visible; no
+   screen-reader pass.
+9. Arabic 2: real RTL, Amiri; no native reader checked it (4cx).
+10. Mobile 3: no sideways scroll; pin shortened to 1.6 screens.
 
 Mean of 9 scored lines: 26 / 9 = 2.89. Pass line 3.0 missed by 0.11,
 because line 9 is 2: the Arabic has not been read by a native reader,
