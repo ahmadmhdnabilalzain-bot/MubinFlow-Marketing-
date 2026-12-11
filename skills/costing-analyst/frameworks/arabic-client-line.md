@@ -11,7 +11,7 @@ cost, a model, a multiplier, a sheet or a provider's name.
 ## Read an Arabic brief as written
 - Arabic-Indic digits: ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ are 0 to 9. The
   thousands mark ٬ and the decimal mark ٫ are not a comma or a dot
-  of the sheet: ٧٬٠٠٠ is 7,000 and ٦٬٦٦٦٫٦٧ is 6,666.67.
+  of the sheet: ٤٬٨٠٠ is 4,800 and ٤٬٥٧١٫٤٣ is 4,571.43.
 - Persian and Urdu digits have their own code points, and ۴ ۵ ۶
   look unlike ٤ ٥ ٦. A brief that mixes the two sets is read digit
   by digit and the figure confirmed with the Account Manager.
@@ -51,27 +51,29 @@ making AED [gross] in all.
 quote, and we will send it before work starts.
 ```
 
-## Worked: the honey house option
-(Package AED 4,930; VAT AED 246.50; gross AED 5,176.50.)
+## Worked: the bakehouse option
+(Package AED 5,440; VAT AED 272; gross AED 5,712.)
 ```
-نقترح لكم باقة من ٢٠ منشوراً: ٨ صور، و٤ كاروسيل (٥ شرائح)،
-و٨ أفلام قصيرة مدة كل فيلم ١٠ ثوانٍ، بالعربية والإنجليزية.
-سعر الباقة ٤٬٩٣٠ درهماً، وتُضاف ضريبة القيمة المضافة ٥٪
-(٢٤٦٫٥٠ درهماً) ليصبح الإجمالي ٥٬١٧٦٫٥٠ درهماً.
-ترخيص الأغنية يُدفع بشكل منفصل للجهة المالكة للحقوق، وسنزوّدكم
-بعرضها قبل البدء.
+نقترح لكم باقة من ١٦ منشوراً: ٨ صور، و٣ كاروسيل (٥ شرائح)،
+و٥ أفلام قصيرة مدة كل فيلم ٢٠ ثانية، بالعربية والإنجليزية.
+سعر الباقة ٥٬٤٤٠ درهماً، وتُضاف ضريبة القيمة المضافة ٥٪
+(٢٧٢ درهماً) ليصبح الإجمالي ٥٬٧١٢ درهماً.
+أتعاب المعلّق الصوتي تُدفع بشكل منفصل بحسب عرضه، وسنزوّدكم
+بعرضه قبل البدء.
 ```
-We propose 20 posts: 8 pictures, 4 carousels (5 slides) and 8 short
-films of 10 seconds each, in Arabic and English. The package is AED
-4,930; VAT at 5% (AED 246.50) is added, making AED 5,176.50 in all.
-The song licence is paid separately to its rights holder, and we
-will send its quote before work starts.
+We propose 16 posts: 8 pictures, 3 carousels (5 slides) and 5 short
+films of 20 seconds each, in Arabic and English. The package is AED
+5,440; VAT at 5% (AED 272) is added, making AED 5,712 in all. The
+voice artist's fee is paid separately at the artist's quote, which
+we will send before work starts.
+Method: fill each slot from the proposal digit for digit; delete a
+slot with nothing in it.
 
 ## Number words to get right
 - ٣ إلى ١٠: counted noun in the plural, the number as given: ٨ صور،
-  ٦ أفلام، ١٠ ثوانٍ.
+  ٥ أفلام، ١٠ ثوانٍ.
 - ١١ فأكثر: the counted noun in the singular, accusative: ٢٠
-  منشوراً، ٢٥ ثانية، ٤٬٩٣٠ درهماً.
+  منشوراً، ٢٥ ثانية، ٥٬٤٤٠ درهماً.
 - Amounts from eleven dirhams up take the singular accusative:
   ٤٬٩٣٠ درهماً. Three to ten dirhams take the plural: ٥ دراهم.
 

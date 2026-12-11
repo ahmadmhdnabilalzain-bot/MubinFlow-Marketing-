@@ -28,20 +28,19 @@ checks every return and reports to the Creative Director. Read after
 
 Nothing is spent past the signed estimate in the `generation-plan`.
 
-1. Sum the quotes. Example: 178,000 + 112,000 + 76,000 = 366,000 USD
-   against 310,000: over by 56,000, which is 56,000 / 310,000 = 18.06
-   per cent.
+1. Sum the quotes. Example: 120,000 + 90,000 + 52,000 = 262,000 USD
+   against 240,000: over by 22,000, which is 22,000 / 240,000 = 9.17
+   per cent. Method: sum, subtract the estimate, divide by it.
 2. Do not sign. Ask for an amendment through the Creative Director and
    give options with numbers:
-   - Approve 56,000 more: owner's decision.
-   - Trim the mid vendor from 40 to about 20 shots: 112,000 / 40 =
-     2,800 per shot, 20 shots is 56,000 saved: back to 310,000, with no
-     reserve.
-   - Move shots down the ladder: 14 mid shots at 2,800 and 12
-     background shots at 1,900 come out: 39,200 + 22,800 = 62,000
-     saved, so 366,000 - 62,000 = 304,000, 6,000 under.
-3. Money in whole USD micros in the pass: 310,000 USD is
-   310000000000 micros.
+   - Approve 22,000 more: owner's decision.
+   - Trim the mid vendor: 90,000 / 30 = 3,000 a shot; 22,000 / 3,000
+     is 7.3, so 8 shots out saves 24,000: 238,000, 2,000 under.
+   - Move shots down the ladder: 6 mid shots at 3,000 and 4
+     background shots at 1,300 come out: 18,000 + 5,200 = 23,200
+     saved, so 262,000 - 23,200 = 238,800, 1,200 under.
+3. Money in whole USD micros in the pass: 240,000 USD is
+   240000000000 micros.
 4. A vendor that works outside the package (sRGB, 8-bit) is refused
    or re-priced for the work to bring it to the package.
 
@@ -50,8 +49,9 @@ Nothing is spent past the signed estimate in the `generation-plan`.
 
 One colour pipeline, one naming scheme, one return note. ACEScg
 working, 16-bit half-float EXR, alpha type stated, range, frame rate,
-padding, naming of film, shot, task and version. Every vendor signs
-the same page. Elements follow the [licensed-element log](
+padding, naming of film, shot, task and version, and an HDR line
+(transfer curve, primaries, peak, grade owner) or "none". Every
+vendor signs the same page. Elements follow the [licensed-element log](
 ../frameworks/licensed-element-log.md).
 
 ## Step 4: the delivery matrix

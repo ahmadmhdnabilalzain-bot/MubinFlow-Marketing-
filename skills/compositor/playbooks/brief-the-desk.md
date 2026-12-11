@@ -91,8 +91,10 @@ invisible at 100 per cent in a frame step; frame-to-frame difference of
 the patch within 1 point of its neighbour; no repeated tile; no lighter
 shadow left; grain within 20 per cent of the plate.
 
-Hours [judgment]: still-plate patch 20 to 40 minutes; moving plate 2 to
-6 hours per 5 s; over 10 per cent of the frame: change the shot.
+Hours [judgment]: still-plate patch 1 to 2 hours with grain, the 100
+per cent check and a preview encode (the patch alone is 20 to 40
+minutes); moving plate 2 to 6 hours per 5 s; over 10 per cent of
+the frame: change the shot.
 
 ## Relight
 

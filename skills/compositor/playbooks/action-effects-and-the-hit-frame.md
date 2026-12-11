@@ -174,5 +174,5 @@ out the AI label or the Content Credentials goes to Compliance
 - A fireball timed for 36 frames in a shot with 24 left.
 - Saying "cinema grade" from the bench.
 
-Worked example: [Sarab Films trailer effects](
-../examples/sarab-trailer-effects.md).
+Worked example: [Wahat Films trailer effects](
+../examples/wahat-trailer-effects.md).

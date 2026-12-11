@@ -169,10 +169,10 @@ Template, examples, checklists:
   [Tharwa article](examples/tharwa-article.md): dated tax content.
 - [Rimal emails](examples/rimal-ramadan-emails.md): a sequence.
   [Rimal WhatsApp](examples/rimal-ramadan-whatsapp.md): templates.
-- [Launch platform](examples/hadiqa-launch-platform.md): a platform and film.
-  [Recall notice](examples/zaatar-recall-notice.md): a recall set.
-- [Instalment strings](examples/dafaa-instalment-strings.md): a flow.
-  [Micro business](examples/hamdan-micro-business.md): a small business.
+- [Launch platform](examples/raha-reopening-platform.md): a platform and film.
+  [Recall notice](examples/hamra-recall-notice.md): a recall set.
+- [Instalment strings](examples/rasid-instalment-strings.md): a flow.
+  [Micro business](examples/noura-micro-business.md): a small business.
 - [Daleel script](examples/daleel-video-script.md): a script.
   [Copy assessment](templates/assessment-copy.md): write it;
   [Daleel assessment](examples/assessment-copy-daleel.md): one done.

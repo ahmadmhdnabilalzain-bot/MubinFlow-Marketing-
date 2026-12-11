@@ -1144,3 +1144,21 @@
 - tier: P
 - supports: numbers are weak, run left to right inside right-to-left text;
   adjacent runs and Latin names beside numbers need isolating
+## S145
+- title: Edit your Business Profile (business description limit)
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/3039617
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: the business description must not exceed 750 characters and
+  holds no URLs or HTML; the name is entered as on real-world signage
+## S146
+- title: Emergency help for tourists in the UAE
+- publisher: The Official Platform of the UAE Government (u.ae)
+- url: https://u.ae/en/information-and-services/visiting-and-exploring-the-uae/Tourist-services-and-information/emergency-help-for-tourists-in-the-uae
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: emergency numbers listed as 999 police, 998 ambulance, 997
+  fire department (civil defence)

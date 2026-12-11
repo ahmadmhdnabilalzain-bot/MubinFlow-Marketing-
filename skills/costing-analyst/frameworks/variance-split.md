@@ -13,7 +13,7 @@ that add up to the total, so each part has one owner.
 - Shared lines at the sheet's share, not the full bill.
 - Flag level: sheet total x 1.2 [judgment].
 
-## The five parts
+## The five parts (six on an old sheet)
 Take the sheet total (S) and the actual total (A).
 1. **Volume**: what the sheet would have been for the posts that were
    really delivered. Restate the sheet for delivered counts, at the
@@ -33,6 +33,29 @@ Take the sheet total (S) and the actual total (A).
 A - S = volume + yield + rate + usage + one-offs. If the parts do not
 sum to the total to the cent, a line is on the wrong basis. Rounding
 of up to one cent is shown as a line of its own.
+
+## An old sheet with no coverage lines
+A sheet issued before planned coverage, or with no shot classes,
+priced one take a shot: its film line is delivered seconds x rate /
+0.9 and has no coverage line. Restating it at the class ratios and
+calling the gap yield would blame the Generation Specialist for the
+sheet. Add a sixth part, basis, and keep the five others honest.
+1. Volume, on the old basis: restate the sheet for delivered counts
+   at one take a shot (billed seconds = delivered / 0.9).
+2. Basis: restate again at the class ratios the account was really
+   made at (hero 3, people 4, plates 2 unless the Generation
+   Specialist names another): basis = delivered x (ratio - 1) / 0.9
+   x sheet rate. It is the old sheet's omission, owned by the
+   Costing Analyst, and becomes the coverage line of the new sheet.
+   If the takes were not made (one take a shot, say), basis is nil.
+3. Yield: billed seconds beyond the coverage-restated billed
+   seconds, x sheet rate. It can be small or negative.
+4. Rate, usage and one-offs as below. Name the old basis on the
+   note ("first pass only, no coverage lines"). Done when volume +
+   basis + yield + rate + usage + one-offs equals A - S to the cent.
+Method: restate twice, old basis then plan, so each gap has one
+owner; the flag test still reads actual before one-offs against the
+old sheet.
 
 ## Reading each part
 - Volume over a few percent: the Account Manager raises a change

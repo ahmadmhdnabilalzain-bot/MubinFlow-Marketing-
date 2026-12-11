@@ -85,5 +85,7 @@ before and after.
 
 ## Effort
 
-A still-plate patch: 20 to 40 minutes. A moving-plate removal by a
-person: 2 to 6 hours a 5-second shot. [judgment]
+A still-plate patch: the patch itself 20 to 40 minutes; with the
+grain match, the 100 per cent check and a preview encode, 1 to 2
+hours, which is the figure to plan and quote. A moving-plate removal
+by a person: 2 to 6 hours a 5-second shot. [judgment]
