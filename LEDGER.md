@@ -3623,3 +3623,19 @@ The owner's words are in
   in 4fb, sat by a session set up as the agent and marked by a
   separate reader. Pass: no part below 2.0 mean, exam mean at least
   2.5 on the 0 to 3 ladder.
+
+### 4fd. Exams as a hiring panel for a top senior (owner, 2026-12-11)
+
+- **Owner**: gave a third sample exam, for the website builder (15
+  questions in four sections, each with "what to look for"), then:
+  think as someone hiring these agents at a very high salary, for a
+  top senior who can handle any task in the role; the tests must be
+  deep and thorough because they show where the gaps are; "it goes
+  much bigger than that."
+- **Meaning**: each exam in 4fc has three rounds: a written screen of
+  at least 50 questions (60 for the content agent), each with what a
+  top answer must contain; 2 or 3 practical tasks where the agent
+  produces the real work and the output is measured; and panel
+  follow-ups that push 5 answers further. The owner's web questions
+  are used as written in the web-developer exam. Held out and marked
+  as in 4fb and 4fc.
