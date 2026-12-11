@@ -30,7 +30,9 @@ show which ads run; read them by hand where available [unverified].
    reason.
 2. Sample the latest 12 posts per rival per platform with date,
    format, language, hook, pillar, visible counts, disclosure. Done
-   when the sheet is filled with "not seen" where blank.
+   when the sheet is filled with "not seen" where blank. "Not seen"
+   means the field could not be viewed (private, removed, hidden
+   counts); never write zero for it, and say how many cells it covers.
 3. Derive norms: posting rate per week, format mix, share in Arabic,
    engagement as visible interactions per 1,000 followers (a rough
    public figure, not a benchmark of results) [judgment].

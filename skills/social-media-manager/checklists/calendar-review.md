@@ -8,6 +8,10 @@ Run before sending a `content-calendar` for sign-off.
       language of the post, who stops and why, the finding it rests on
       (artifact, version, place: in Built from); the full case is in the
       `creative-brief`. The Creative Director reviews these cases.
+- [ ] Reserve posts and every language of the hook carry their own
+      case, not only the lead post or the lead language.
+- [ ] "Approved" names the document and the date of approval; an
+      assumed or verbal approval is recorded as not approved.
 - [ ] No case holds a generality ("engaging content about our
       services"); each names this post's audience and finding.
 - [ ] Each hook is kept by its post: no invented fact, figure,

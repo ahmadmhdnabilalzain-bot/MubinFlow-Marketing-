@@ -41,6 +41,18 @@ profile visits and attributed traffic.
    (hook first), stop what loses for two cycles.
 5. Keep a learning log: one line per decision and its result.
 
+## A 3-second drop on a wide audience
+
+A heavy early drop on a post that reached a wide, weak-fit audience is
+not proof the hook is bad: the hook may be fine for the narrow
+audience it was written for. Check the audience split and the early
+retention of followers against non-followers first. Fix the hook only
+if the drop also shows in the intended audience, or the account's
+median early retention for the format is beaten by a gap that passes
+the [noise rule](social-metrics.md#noise-and-the-sample-floor).
+Otherwise keep the promise and narrow the reach, not the hook.
+[judgment]
+
 ## Attribution limits
 
 - A platform shows what happened inside it; a booking made by phone
