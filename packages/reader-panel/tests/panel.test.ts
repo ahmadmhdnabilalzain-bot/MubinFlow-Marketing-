@@ -1,0 +1,147 @@
+import { describe, expect, it } from "vitest";
+import { readPanel } from "../src";
+import { riskHits } from "../src/risk";
+import {
+  back, finding, pass, PIECE, recorded, same, who, type Script,
+} from "./kit";
+
+const o = (script: Script, extra = {}) => ({
+  session: recorded(script), model: "m-test",
+  now: () => new Date("2026-12-11T10:00:00Z"), ...extra });
+
+const allPass: Script = (w) => w === "back-translation" ? back()
+  : w === "compare" ? same : pass;
+
+describe("panel", () => {
+  it("passes when all three pass and nothing drifts", async () => {
+    const r = await readPanel(PIECE, o(allPass));
+    expect(r.status).toBe("passed");
+    expect(r.rounds).toBe(1);
+    expect(r.records.map((x) => x.reader).sort()).toEqual(
+      ["back-translation", "compare", "editor", "gulf"]);
+    expect(r.records.every((x) => x.model === "m-test"
+      && x.at === "2026-12-11T10:00:00.000Z" && x.costMicros === 100))
+      .toBe(true);
+    expect(r.costMicros).toBe(400);
+  });
+
+  it("is blind: no reader sees another answer or an author", async () => {
+    const op = o(allPass);
+    await readPanel({ ...PIECE, brandSheet: "SHEET" }, op);
+    const seen = op.session.seen;
+    for (const r of seen) {
+      expect(r.first).not.toMatch(/passed|verdict|written by/i);
+      if (who(r) === "compare") {
+        expect(r.first).not.toMatch(/[؀-ۿ]/);
+      }
+    }
+    const by = (n: string) => seen.find((r) => who(r) === n)!;
+    expect(by("editor").first).toContain("SHEET");
+    expect(by("gulf").first).not.toContain("SHEET");
+    expect(by("editor").system).toContain("arabic-editor");
+    expect(by("gulf").system).toContain("gulf-reader");
+    expect(by("back-translation").first).not.toContain(PIECE.intent);
+  });
+
+  it("one unsure returns findings; no writer means refusal", async () => {
+    const s: Script = (w) => w === "gulf"
+      ? { verdict: "unsure", findings: [finding()] } : allPass(w, 1,
+        undefined as never);
+    const r = await readPanel(PIECE, o(s));
+    expect(r.status).toBe("refused");
+    expect(r.findings).toHaveLength(1);
+  });
+
+  it("disagreement then a rewrite that passes", async () => {
+    const s: Script = (w, n) => w === "editor" && n === 1
+      ? { verdict: "failed", findings: [finding()] }
+      : allPass(w, n, undefined as never);
+    let got: unknown;
+    const r = await readPanel(PIECE, o(s, { rewrite: async (_p: unknown,
+      b: unknown) => { got = b; return ["أهلاً بكم", PIECE.lines[1]]; } }));
+    expect(r.status).toBe("passed");
+    expect(r.rounds).toBe(2);
+    expect(r.lines[0]).toBe("أهلاً بكم");
+    expect((got as { findings: unknown[] }).findings).toHaveLength(1);
+  });
+
+  it("two failed rewrites then refusal with the findings", async () => {
+    const s: Script = (w, n) => w === "editor"
+      ? { verdict: "failed", findings: [finding("none", 2, "قهوة")] }
+      : allPass(w, n, undefined as never);
+    let writes = 0;
+    const r = await readPanel(PIECE, o(s, { rewrite: async () => {
+      writes++; return [`أهلاً ${writes}`, PIECE.lines[1]];
+    } }));
+    expect(r.status).toBe("refused");
+    expect(writes).toBe(2);
+    expect(r.rounds).toBe(3);
+    expect(r.findings).toHaveLength(1);
+  });
+
+  it("drift fails a piece the readers all passed", async () => {
+    const s: Script = (w) => w === "compare"
+      ? { drift: true, points: [{ english: "Welcome", problem: "added" }] }
+      : w === "back-translation" ? back() : pass;
+    const r = await readPanel(PIECE, o(s));
+    expect(r.status).toBe("refused");
+    expect(r.findings[0]!.problem).toBe("added");
+  });
+
+  it("a risky word is refused without a model call", async () => {
+    const op = o(allPass);
+    const r = await readPanel({ ...PIECE, lines: ["قهوة تشفي الأمراض",
+      "علاج طبيعي للصداع"] }, op);
+    expect(r.status).toBe("refused-risky");
+    expect(r.risks.some((x) => x.risk === "health" && x.line === 2))
+      .toBe(true);
+    expect(op.session.seen).toHaveLength(0);
+  });
+
+  it("a reader flagging a risk class refuses too", async () => {
+    const s: Script = (w, n) => w === "gulf"
+      ? { verdict: "failed", findings: [finding("religious")] }
+      : allPass(w, n, undefined as never);
+    const r = await readPanel(PIECE, o(s, { rewrite: async () => [] }));
+    expect(r.status).toBe("refused-risky");
+    expect(r.risks).toEqual([{ risk: "religious", line: 1,
+      span: "مرحباً", by: "gulf" }]);
+  });
+
+  it("a malformed answer is a failed reading, retried once", async () => {
+    const s: Script = (w, n) => w === "editor" && n === 1
+      ? { verdict: "great" } : allPass(w, n, undefined as never);
+    const r = await readPanel(PIECE, o(s));
+    expect(r.status).toBe("passed");
+    const ed = r.records.filter((x) => x.reader === "editor");
+    expect(ed.map((x) => x.ok)).toEqual([false, true]);
+    expect(ed[0]!.error).toMatch(/not the asked shape/);
+  });
+
+  it("two malformed answers stand as a failed reading", async () => {
+    const s: Script = (w, n) => w === "gulf" ? "none"
+      : allPass(w, n, undefined as never);
+    const r = await readPanel(PIECE, o(s));
+    expect(r.status).toBe("refused");
+    expect(r.records.filter((x) => x.reader === "gulf")).toHaveLength(2);
+  });
+
+  it("a quote that is not in the line is malformed", async () => {
+    const s: Script = (w, n) => w === "editor"
+      ? { verdict: "failed", findings: [finding("none", 1, "ليس هنا")] }
+      : allPass(w, n, undefined as never);
+    const r = await readPanel(PIECE, o(s));
+    const ed = r.records.filter((x) => x.reader === "editor");
+    expect(ed.every((x) => !x.ok)).toBe(true);
+    expect(ed[0]!.error).toMatch(/not in that line/);
+  });
+});
+
+describe("risk words", () => {
+  it("match across marks and prefixes, not inside other words", () => {
+    expect(riskHits(["بالعلاج"])[0]?.risk).toBe("health");
+    expect(riskHits(["الشَّيْخ"])[0]?.risk).toBe("royal");
+    expect(riskHits(["له قهوة"])).toEqual([]);
+    expect(riskHits(["مرحباً بكم"])).toEqual([]);
+  });
+});
