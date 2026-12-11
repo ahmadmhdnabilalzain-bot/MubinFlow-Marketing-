@@ -7,6 +7,8 @@ to choose the mode before the prompt, because each mode has its own input
 and output contract [S23][S7]. Not for pictures
 ([picture prompt anatomy](picture-prompt-anatomy.md)).
 
+See also: [film lessons](film-lessons.md).
+
 ## The core formula
 
 Subject + action or event + scene and environment + visual style + camera
