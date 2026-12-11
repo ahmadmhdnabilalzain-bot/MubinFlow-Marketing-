@@ -66,3 +66,46 @@ practitioner material.
   /api/v1/marketplace/made-in-webflow/ listed about 200 designs; 109
   were opened at their live webflow.io address, 57 kept as entries
   from what was seen. About a third of listed addresses returned 404.
+
+## S7
+- title: Codrops demo repositories
+- publisher: Codrops
+- url: https://github.com/codrops
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: MIT demo repositories read as source through
+  raw.githubusercontent.com. tympanus.net disallows ClaudeBot,
+  anthropic-ai and Claude-Web, so the live demos and articles were not
+  read. Most demos use GSAP: idea only, rebuilt on open tools (4ep).
+
+## S8
+- title: pmndrs drei, maath, detect-gpu and related libraries
+- publisher: Poimandres
+- url: https://github.com/pmndrs/drei
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: MIT source read for React 3D building blocks; the
+  postprocessing library is Zlib, so technique only.
+
+## S9
+- title: Three.js examples
+- publisher: three.js authors
+- url: https://github.com/mrdoob/three.js/tree/dev/examples
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: MIT examples read as source; entries name the key idea in
+  our own words.
+
+## S10
+- title: Motion, Lenis, Open Props and View Transition demos
+- publisher: Motion, darkroom.engineering, Adam Argyle, Bramus Van Damme
+- url: https://github.com/bramus/view-transitions-demos
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: MIT and Apache-2.0 sources for browser-native motion,
+  smooth scroll and spring tokens; repositories without a licence file
+  were read for technique only.
