@@ -46,8 +46,9 @@ and brief a person.
 4. Label: Meta's AI info [S77][S78]; TikTok's AI label and `is_aigc`
    flag [S82][S89]; YouTube's altered or synthetic setting [S43];
    Pinterest [S102]. Log the tool and the prompt.
-5. Keep the human check the standard requires; the client sees pieces
-   carrying Arabic before they go public.
+5. Run the automated checks the standard requires (OCR read-back,
+   shaping check, reader panel); the client sees pieces carrying Arabic
+   before they go public.
 
 ## Failure modes
 

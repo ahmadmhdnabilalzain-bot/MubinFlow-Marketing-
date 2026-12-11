@@ -11,7 +11,7 @@
 - Sign-off: `account-manager`, 2027-01-14
 - Client approval: Layla, founder, 2027-01-15, email "Rimal Feb
   calendar"
-- Release: Nadia, account lead, 2027-01-18, level 1, standing release
+- Release: Layla, founder, 2027-01-18, level 1, standing release
   `released-content-calendar`
 
 ## Calendar header
@@ -225,10 +225,10 @@ in each language of the post; no post promises reach.
 | Item | Owner | Due |
 |---|---|---|
 | rim_202702_006: final asset after 2 Feb cut | Omar, operations | 2027-02-05 |
-| Release for rows 006 and 007 once final | Nadia, account lead | 2027-02-08 |
+| Release for rows 006 and 007 once final | Layla, founder | 2027-02-08 |
 | Valentine's slot: story reuse | `social-media-manager` | 2027-02-10 |
 | Confirm Ramadan delivery hours | Layla, founder | 2027-01-25 |
-| Eid giveaway: permit route with counsel | Nadia, account lead | 2027-02-15 |
+| Eid giveaway: permit route with counsel | Layla, founder | 2027-02-15 |
 
 ## Hand-off
 

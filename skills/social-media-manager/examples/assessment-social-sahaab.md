@@ -32,7 +32,8 @@ Fictional client, made-up profiles: Sahaab Skin Clinic.
   - when: 2027-03-01
 - L5: Brief: 8,100 followers, two posts a week, bookings by phone and
   WhatsApp, no CRM, healthcare advertising needs the regulator's
-  approval first, a doctor reviews medical content, Arabic and English
+  approval first, the client's medical director approves medical
+  content, Arabic and English
   audience
   - where: intake
   - how: given
@@ -124,7 +125,7 @@ Fictional client, made-up profiles: Sahaab Skin Clinic.
   - because: F2
   - effect: Arabic-speaking followers can read what the clinic posts
   - effort: medium
-  - needs: the Arabic brand sheet and the doctor's review
+  - needs: the Arabic brand sheet and Dr Reem's approval
   - can start: now
 - O4: Build one doctor-to-camera reel a month on a question patients
   ask, wording approved by Dr Reem.

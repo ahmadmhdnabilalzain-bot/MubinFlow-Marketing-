@@ -23,8 +23,8 @@ Run before sending a `video-brief` to the Creative Director.
 - [ ] Captions planned in each language; Arabic right to left checked.
 - [ ] Audio plan names the source and rights; business accounts use
       cleared libraries.
-- [ ] Claims listed with the approver for each; expert reviewed before
-      the shoot.
+- [ ] Claims listed with the approver for each; the client's own expert
+      approves each before the shoot.
 - [ ] Talent releases and creator permit status noted; no minors
       without guardian consent.
 - [ ] Disclosure and AI labelling planned.

@@ -39,7 +39,7 @@ evidence in the table.
    or not yet known.
 4. Choose one voice and one line for all replies.
 5. Reply once publicly where a reply helps; move detail to private.
-6. Starting again is a release by a person; restart with neutral
+6. Starting again is a release by the client; restart with neutral
    content.
 
 ## What the standard move gets wrong

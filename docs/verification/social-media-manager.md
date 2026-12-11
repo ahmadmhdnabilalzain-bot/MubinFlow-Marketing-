@@ -123,3 +123,14 @@ repeat limit (Instagram publishes none).
 - Checks run by automated readers and tools: `validate-pack` pass,
   line length pass, tool tests pass. Nothing here was checked by a
   person.
+
+## Round 60 person-line sweep
+
+- Lines that waited for a person now name the automated check: OCR
+  read-back and shaping (`packages/arabic-check`), the three-reader
+  panel (`packages/reader-panel`), the gulf-reader attested-usage
+  check, and tool reads (`packages/listening`, scrapecreators, the
+  Meta Ad Library API). Release lines say the client releases
+  (release level, LEDGER 4a).
+- Checked by automated readers and tools; nothing here was checked by
+  a person.

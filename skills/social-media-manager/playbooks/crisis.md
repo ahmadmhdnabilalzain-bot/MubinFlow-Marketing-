@@ -33,13 +33,13 @@ has approved.
 6. Sign-off and client approval of the line: level 2, the Account
    Manager signs off; level 3, the Account Manager signs off and the
    client's named approver approves; level 4, the managing director and
-   counsel decide. A public statement is a release by a person; no
+   counsel decide. A public statement is a release by the client; no
    standing release covers it.
 7. Reply once publicly; move individuals to private; pin or post one
    clarification where appropriate. Do not answer every comment.
 8. Monitor every 30 minutes for the first four hours, then hourly;
    re-rate.
-9. Starting again is a release: a person releases the schedule, which
+9. Starting again is a release: the client releases the schedule, which
    restarts with neutral content; keep sensitive topics stopped for a
    further 24 hours [judgment].
 10. Close: write a five-line note (cause, response, outcome, change to
@@ -70,7 +70,7 @@ has approved.
 ## Quality gate
 
 Every public statement was signed off and released at its level;
-evidence is saved; the schedule stayed stopped until a person's release.
+evidence is saved; the schedule stayed stopped until the client's release.
 
 ## Failure modes
 

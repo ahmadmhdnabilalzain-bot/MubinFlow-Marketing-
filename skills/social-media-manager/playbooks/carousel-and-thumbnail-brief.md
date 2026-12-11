@@ -75,4 +75,5 @@ fake patient or customer.
 Sahaab, 8-slide carousel "5 sunscreen mistakes in Dubai". Slide 1: "Your
 SPF is not failing, your habit is." Slides 2 to 6 one mistake each,
 doctor-approved wording; slide 7 the reapplication rule; slide 8 "save
-this, send it to someone who forgets". Doctor review before sign-off.
+this, send it to someone who forgets". Dr Reem, the client's medical
+director, approves the wording before sign-off.

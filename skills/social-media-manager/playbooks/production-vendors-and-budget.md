@@ -5,7 +5,7 @@
 A production needs a crew, equipment, props, a studio or location, or
 the client asks "what will this cost?". The agent plans and checks;
 it does not hire, pay or sign. The client or the agency's finance
-role contracts and pays; spending is a person's release.
+role contracts and pays; spending is the client's release.
 
 ## Steps
 

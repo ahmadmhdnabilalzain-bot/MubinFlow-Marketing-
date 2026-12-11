@@ -4,8 +4,8 @@ Run before every post. Each item passes or fails on evidence.
 
 ## Approvals
 
-- [ ] Sign-off, any client approval and the release (a person's or the
-      calendar's standing release) linked for this version.
+- [ ] Sign-off, any client approval and the release (the client's own
+      or the calendar's standing release) linked for this version.
 - [ ] Client approval recorded where the post makes a medical, tax,
       legal or price claim.
 - [ ] Creator permit number on file if a paid creator is involved.

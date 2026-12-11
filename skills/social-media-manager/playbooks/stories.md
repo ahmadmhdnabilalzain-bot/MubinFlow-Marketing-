@@ -30,7 +30,7 @@ account's story insights.
   or link stickers; location, hashtag, countdown, tappable text and
   a mention sticker are allowed. Keep the paid version plain. [S172]
 - The Graph API cannot post link, poll or location stickers; stickered
-  stories go out from the app by a person. See
+  stories go out from the app, released by the client. See
   [platform specs](../../platform-specs/SKILL.md).
 
 ## Steps
