@@ -4,6 +4,7 @@ import {
   pieceLines, planShots, planningRate, priceAed, priceText, renderSheet,
   takesFor,
 } from "../src";
+import { outputFor } from "../src";
 import { CAROUSEL, PICTURE, REEL, SET } from "./kit";
 
 describe("shots", () => {
@@ -121,5 +122,42 @@ describe("price", () => {
     expect(m.priceAed).toBe(m.pieces.reduce((n, p) => n + p.priceAed, 0));
     expect(m.costAedMicros).toBe(
       m.pieces.reduce((n, p) => n + p.costAedMicros, 0));
+  });
+});
+
+describe("network size", () => {
+  const yt = { ...SET, network: "youtube.long-film" };
+  const fourK = (set: typeof SET & { clientAsked4k?: boolean }) =>
+    costPiece(REEL, set).lines.some((l) => l.key.startsWith("video4k"));
+  it("costs a Reel at 1080x1920 and picks 1080-capable routes", () => {
+    const p = costPiece(REEL, SET);
+    expect([p.width, p.height]).toEqual([1080, 1920]);
+    expect(fourK(SET)).toBe(false);
+    expect(p.lines.find((l) => l.key === "video:nn-reel-1-s1")!.label)
+      .toContain("1080x1920");
+    for (const s of planShots(REEL, 1080)) {
+      expect(s.route.size === "any" || parseInt(s.route.size) >= 1080)
+        .toBe(true);
+    }
+  });
+  it("uses the delivered size of a picture network", () => {
+    const o = outputFor("instagram.feed-image");
+    expect([o.width, o.height]).toEqual([1080, 1350]);
+  });
+  it("never 4K by default, even on YouTube", () => {
+    expect(outputFor("youtube.long-film")).toMatchObject(
+      { width: 1920, height: 1080, fourK: false });
+    expect(fourK(yt)).toBe(false);
+  });
+  it("4K only on YouTube with the client's flag", () => {
+    expect(fourK({ ...yt, clientAsked4k: true })).toBe(true);
+    expect(costPiece(REEL, { ...yt, clientAsked4k: true }).width)
+      .toBe(3840);
+    expect(fourK({ ...SET, clientAsked4k: true })).toBe(false);
+    expect(fourK({ ...SET, network: "tiktok.short-film",
+      clientAsked4k: true })).toBe(false);
+  });
+  it("refuses an unknown network", () => {
+    expect(() => outputFor("nowhere.feed")).toThrow(/no delivery/);
   });
 });

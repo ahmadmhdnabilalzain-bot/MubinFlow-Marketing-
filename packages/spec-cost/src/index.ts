@@ -13,3 +13,5 @@ export {
   costMonth, costPiece, MARKUP, priceAed, priceText, renderSheet,
 } from "./sheet";
 export type { MonthCost, PieceCost } from "./sheet";
+export { FOUR_K_MICROS_PER_S, outputFor } from "./network";
+export type { Output } from "./network";

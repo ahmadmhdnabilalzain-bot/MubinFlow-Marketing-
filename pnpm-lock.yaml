@@ -1640,6 +1640,9 @@ importers:
 
   packages/spec-cost:
     dependencies:
+      '@payroll/marketing-delivery-profiles':
+        specifier: workspace:*
+        version: link:../delivery-profiles
       '@payroll/marketing-media-gen':
         specifier: workspace:*
         version: link:../media-gen

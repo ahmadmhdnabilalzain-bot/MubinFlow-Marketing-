@@ -32,4 +32,5 @@ export const PICTURE: PieceSpec = {
   voice: null, music: false, beats: [beat(0, "changing table")],
 };
 
-export const SET = { hourlyRateAed: 120, rate: 0.9 };
+export const SET = { hourlyRateAed: 120, rate: 0.9,
+  network: "instagram.reel" };

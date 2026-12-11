@@ -2,7 +2,7 @@
 // with a class, a size, an angle, a lens, a move and seconds, and the
 // model chosen from media-gen's route table (cheapest allowed route).
 import {
-  cheapestRoute, LENS_OF,
+  cheapestRoute, LENS_OF, routeTable,
   type Angle, type Move, type RouteRow, type Size,
 } from "@payroll/marketing-media-gen";
 import type { PieceSpec } from "./shapes";
@@ -47,9 +47,17 @@ const MODEL: Record<ShotClass, { job: "film-from-still"
   plate: { job: "film-from-words", model: "Happy Wan" },
 };
 
-function route(cls: ShotClass): RouteRow {
+/** A row serves a short side when it is size "any" or at least that
+ * many lines high ("720p" serves 720, not 1080). */
+function serves(r: RouteRow, shortSide: number): boolean {
+  const n = /^(\d+)p$/.exec(r.size);
+  return !n || Number(n[1]) >= shortSide;
+}
+
+function route(cls: ShotClass, shortSide: number): RouteRow {
   const m = MODEL[cls];
-  const c = cheapestRoute(m.job, m.model);
+  const rows = routeTable().filter((r) => serves(r, shortSide));
+  const c = cheapestRoute(m.job, m.model, {}, { rows });
   if (!c) throw new Error(`no allowed route for ${m.model} ${m.job}`);
   return c.best;
 }
@@ -64,15 +72,17 @@ export function beatSeconds(spec: PieceSpec): number[] {
   });
 }
 
-/** The shot list of a reel (one shot a beat). Stills, carousels and
- * motion pieces have no film shots. */
-export function planShots(spec: PieceSpec): ShotLine[] {
+/** The shot list of a reel (one shot a beat), with routes that serve
+ * `shortSide` pixels (default 1080). Stills, carousels and motion
+ * pieces have no film shots. */
+export function planShots(spec: PieceSpec, shortSide = 1080):
+ShotLine[] {
   if (spec.kind !== "reel") return [];
   const secs = beatSeconds(spec);
   return spec.beats.map((b, i) => {
     const cls = classOf(b.picture);
     const look = LOOK[cls];
-    const r = route(cls);
+    const r = route(cls, shortSide);
     return { id: `${spec.id}-s${i + 1}`, beat: i, cls, ...look,
       lens: LENS_OF[look.size].id, seconds: secs[i]!,
       picture: b.picture, route: r, model: MODEL[cls].model,

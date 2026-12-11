@@ -6,6 +6,7 @@ import {
   ELEVEN_PRICES, HIGGSFIELD_PRICES, priceOf,
 } from "@payroll/marketing-media-gen";
 import { coverShot } from "./coverage";
+import { FOUR_K_MICROS_PER_S, outputFor, type Output } from "./network";
 import type { PieceSpec } from "./shapes";
 import { planShots } from "./shots";
 
@@ -31,17 +32,28 @@ export interface Settings {
   hourlyRateAed: number;
   /** First-pass rate to plan with (default: media-gen's aim). */
   rate: number;
+  /** Delivery profile id the piece goes to, e.g. `instagram.reel`. */
+  network: string;
+  /** The client asked for 4K in writing; honoured on YouTube only. */
+  clientAsked4k?: boolean;
 }
 
 const media = (key: string, label: string, qty: number, unit: string,
   usd: number, floor = false): Line =>
   ({ key, label, qty, unit, aedMicros: toAed(usd), floor });
 
-function filmLines(spec: PieceSpec, rate: number): Line[] {
-  return planShots(spec).map((s) => {
+function filmLines(spec: PieceSpec, rate: number, out: Output):
+Line[] {
+  return planShots(spec, Math.min(out.width, out.height)).map((s) => {
     const c = coverShot(s, rate);
+    if (out.fourK) {
+      return media(`video4k:${s.id}`, `${s.model} ${s.cls} 4K`
+        + ` (${c.attempts} clips)`, c.generatedS, "second",
+      Math.ceil(FOUR_K_MICROS_PER_S * c.generatedS));
+    }
     return media(`video:${s.id}`, `${s.model} ${s.cls} ${s.mode}`
-      + ` (${c.attempts} clips)`, c.generatedS, "second",
+      + ` ${out.width}x${out.height} (${c.attempts} clips)`,
+    c.generatedS, "second",
     Math.ceil(s.route.micros * c.generatedS), s.route.floor);
   });
 }
@@ -107,7 +119,8 @@ function editLine(spec: PieceSpec, rateAed: number): Line {
 }
 
 export function pieceLines(spec: PieceSpec, set: Settings): Line[] {
-  return [...filmLines(spec, set.rate), ...voiceLines(spec, set.rate),
+  const out = outputFor(set.network, set.clientAsked4k);
+  return [...filmLines(spec, set.rate, out), ...voiceLines(spec, set.rate),
     ...soundLines(spec, set.rate), ...pictureLines(spec, set.rate),
     editLine(spec, set.hourlyRateAed)];
 }

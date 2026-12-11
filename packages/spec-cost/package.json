@@ -11,6 +11,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
+    "@payroll/marketing-delivery-profiles": "workspace:*",
     "@payroll/marketing-media-gen": "workspace:*"
   },
   "devDependencies": {

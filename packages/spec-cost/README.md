@@ -15,4 +15,8 @@ Steps 9 and 10 of the social workflow (LEDGER 4ez): from a
   to the next AED 10, no minimum; USD to AED 3.6725. A Higgsfield
   "from" row is a floor and the price reads "from AED n".
 
+Each piece is costed at the delivered size of its network (a
+delivery-profiles id, LEDGER 4dc): 1080x1920 for a Reel. 4K is
+costed only on YouTube when `clientAsked4k` is set.
+
 No paid call is made; every figure is from the dated price tables.
