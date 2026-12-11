@@ -3167,3 +3167,19 @@ The owner's words are in
   and post data still come through `public_read` (4bu) or the
   client's own connection. The robots rule still binds every other
   automated read.
+
+### 4ed. A business card library by category (owner, 2026-12-11)
+
+- **Owner**: "You can use this for inspiration and build a library
+  for the business cards design:
+  https://www.designrush.com/best-designs/print/business-cards They
+  have them per category of business which is useful"
+- **Meaning**: the business kit designer gets a library of business
+  card design patterns, grouped by business category, drawn from
+  that gallery and other open sources as inspiration. The library
+  records techniques (layout, type, colour, finish, stock, Arabic
+  and English handling) in our own words, with a link to where each
+  was seen; it never copies a design, keeps no downloaded images in
+  the repository, and names no designer's work as ours. The site is
+  read as a person browses it: allowed paths only, one request a
+  second, no log-in, no forms.

@@ -186,3 +186,34 @@ sizes, rights, prompt, size) before any paid call, with an example
 in its pack. Files: the first-shot files in `packages/marketing/`,
 an operator page and its test in `apps/web/` outside `host-prod/`,
 `skills/generation-specialist/`.
+
+## BC1. A business card library by category (LEDGER 4ed)
+
+Build, in `skills/business-kit-designer/`, a library of business card
+design patterns grouped by business category, using the gallery at
+`https://www.designrush.com/best-designs/print/business-cards` and its
+category pages as inspiration. Read it with the real browser (plain
+fetches are refused): paths its robots file allows only (its query
+filters such as `?industry=` are disallowed, so use path pages and
+links shown on them), one request a second, no log-in, no forms, no
+downloads kept. If a category is reachable only through a disallowed
+filter, cover it from other open galleries or printers' guides and
+say so in `sources.md` (no dead end).
+
+For each category (at least the ones the gallery offers, plus the
+UAE sectors the pack already covers: contracting, health,
+hospitality, professional services, trade): 5 to 8 patterns, each a
+short entry in our own words: layout, type pairing, colour, finish
+and stock (foil, emboss, spot UV, edge colour, weight), what it says
+about the business, when not to use it, how it works with Arabic on
+the back or the same face (RTL, attested Arabic only, 4cx), and the
+print file needs (bleed, safe area, CMYK or spot, minimum type
+size). Link each pattern to the page where it was seen, with the
+date read. Never describe a single design so closely that it could
+be rebuilt as a copy; never name a design as ours. One file per
+category group under `frameworks/card-library-*.md` (under 300
+lines each), one index `frameworks/card-library.md` routed from
+SKILL.md, and a playbook step in the card brief that picks two
+patterns from the client's category before any drawing. Files:
+`skills/business-kit-designer/` only, and `evals/business-kit-
+designer/` if a scenario is added.
