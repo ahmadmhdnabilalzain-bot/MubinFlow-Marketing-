@@ -3057,3 +3057,76 @@ The owner's words are in
     email lists, analytics and pixels, maps, chat, content systems.
     Keys come from the client through the secure form.
   - Brief `docs/briefs/round-30.md`.
+
+### 4dx. No GSAP; open tools of the same quality (owner, 2026-12-11)
+
+- **Owner's words**: "Find an alternative with similar quality i dont
+  mind"
+- **Meaning**: GSAP stays out of our product (its licence is not an
+  open one and bars tools that compete with Webflow). The default
+  motion stack is open source: Motion (timelines, springs, scroll),
+  anime.js 4 (timelines, scroll, SVG morph), Lenis (smooth scroll),
+  Three.js with React Three Fiber and drei (3D), Theatre.js core (3D
+  sequencing), native CSS scroll-driven animations and View
+  Transitions, and our own Arabic-safe text splitter. Each GSAP
+  effect gets a named open equivalent in the web developer's pack. A
+  client site that already uses GSAP keeps it under the client's own
+  licence.
+
+### 4dy. Client pays hosting and domain; we set it up (owner, 2026-12-11)
+
+- **Owner's words**: "Yea the client will pay and give us the access.
+  It could be tasjeel.ae or godaddy or whatever service he bought the
+  domain for. Our job is to fix the settings for him and run the
+  website perfectly from the first shot"
+- **Meaning**: the client buys and pays for the domain, hosting and
+  provider services (payment gateway, Shopify) in the client's own
+  name, directly with the provider; we charge only for our work (4ch)
+  and never add the times-five on provider fees. The client gives us
+  access through the secure form, at whichever registrar or host they
+  use (for example tasjeel.ae or GoDaddy). Our agent does the setup
+  there: DNS records and, where needed, nameservers, SSL, redirects,
+  email records kept working, with every record copied first and each
+  change approved by the client owner. Ownership, contacts, transfer
+  and the domain's authorisation code are never touched. The site
+  must work fully at the first launch: the pre-launch checks
+  (staging, speed, links, forms, payments in test mode, mail, SSL,
+  Arabic and right-to-left, phones) must all pass before go-live.
+
+### 4dz. Names of the three services (owner, 2026-12-11)
+
+- **Owner's words**: "Yea the service names are fine"
+- **Meaning**: the services are shown in the app as "Website Design &
+  Build" (تصميم وبناء المواقع), "Logo & Brand Identity" (الشعار
+  والهوية البصرية) and "Company Profile & Business Kit" (ملف الشركة
+  وأدوات الأعمال). The Arabic names go through the attested-usage
+  check (4cx) before launch.
+
+### 4ea. No cancellations; one free revision (owner, 2026-12-11)
+
+- **Owner's words**: "There is no cancellations. He gets one revision
+  free that has to have clear feedback that is workable, not a full
+  rework"
+- **Meaning**: for the three standalone services (4dz), payment in
+  advance is final: no cancellation and no refund of work in
+  progress. The terms say so plainly, and the client accepts them
+  before paying. The price includes one revision round. Its feedback
+  must be clear and workable: specific points on the delivered work,
+  within the signed brief. The account manager checks it before the
+  round starts and asks the client to clarify any vague point. A full
+  rework, a new direction or a change to the brief is not a revision:
+  it is quoted as a change order (API cost times five, 4ch) and paid
+  before work starts. The rounds meter sells one round on these
+  services. Where a law gives the client a right, the law prevails
+  `[judgment]`; no claim of legal compliance is made.
+- **Owner, same day**: "There is nothing called we cant deliver.
+  Literally no excuse at all"
+- **Meaning**: delivery is guaranteed; failure to deliver is not an
+  outcome the product allows. Every service route is built with no
+  dead end: each step has a second maker or route when the first
+  fails (route table, 4db), a blocked task is escalated to the
+  operator within the day instead of waiting, a missing client input
+  is chased by the account manager with a dated reminder, and the
+  hot list and rounds meter flag any job at risk before its date.
+  No agent may close a paid job as undeliverable; only the operator
+  can act on a stuck job, and the job stays open until delivered.
