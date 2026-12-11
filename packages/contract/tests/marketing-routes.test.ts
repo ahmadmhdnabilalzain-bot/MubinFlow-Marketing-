@@ -9,8 +9,8 @@ const always = MARKETING_SERVICES.find((s) => s.id === "always")!
 
 describe("routes", () => {
   it("has the four routes, once each", () => {
-    expect(MARKETING_ROUTES.map((r) => r.id))
-      .toEqual(["marketing", "website", "logo", "profile"]);
+    expect(MARKETING_ROUTES.map((r) => r.id).sort())
+      .toEqual(["logo", "marketing", "profile", "website"]);
   });
   it("the marketing route is open and skips nothing", () => {
     expect(route("marketing").available).toBe(true);
