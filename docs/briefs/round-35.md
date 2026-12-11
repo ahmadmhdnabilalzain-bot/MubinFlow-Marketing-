@@ -123,7 +123,10 @@ Wire into the production host what the packages now offer: SO1's
 `packages/pay-telr` as the payment vendor; the site-host and
 site-integration capabilities from `packages/site-deploy` and
 `packages/site-runtime`; PS1's `marketingAssumptionReopens` called
-when a client's answer replaces an assumed fact. Every live call stays
+when a client's answer replaces an assumed fact; and the shared
+first-shot gate (QF1, `vendors.firstShot`) given the host's `rules`,
+`locks` and `best` route table, so locks and best route are checked
+on every paid call. Every live call stays
 behind its key and the existing approval; with no key the host says
 what is missing (no dead end). Files: `apps/web/` host files
 (`host-prod/` and neighbours) and their tests only.
@@ -169,3 +172,17 @@ person, never use a scraper that works around a block. Files: the
 the connector packages they call (`packages/connect-*`), their
 tests, and lines added to `skills/social-media-manager/` and
 `skills/marketing-analyst/`.
+
+## QF3. First shot: what QF1 left
+
+Store the waste log: bind `FirstShotLedger` to the Store so it
+survives a restart (a test that writes, restarts and reads). Show
+`marketingFirstShotReport` to the operator: a page under the
+operator area of `apps/web` (not `host-prod/`, HW1 owns it) with the
+first-shot rate and waste by agent, service and cause, and the 90%
+aim, 80% alarm and 20-asset minimum. Teach the generation specialist
+to write each asset's `confirmed` setting (brief, colours, words,
+sizes, rights, prompt, size) before any paid call, with an example
+in its pack. Files: the first-shot files in `packages/marketing/`,
+an operator page and its test in `apps/web/` outside `host-prod/`,
+`skills/generation-specialist/`.
