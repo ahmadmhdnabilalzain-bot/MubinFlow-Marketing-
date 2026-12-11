@@ -9,8 +9,10 @@ use for a cause question that has no test design; see
 [incrementality](incrementality.md).
 
 The agency tool is `packages/experiment-stats`: frequentist and
-Bayesian readouts, sample-ratio check, sequential testing, CUPED and a
-sample-size planner. How to read its output:
+Bayesian readouts (`readout`), sample-ratio check
+(`sampleRatioMismatch`), sequential testing (`sequentialLooks`), CUPED
+(`cuped`) and a sample-size planner (`sampleSizeProportion`,
+`daysNeeded`). How to read its output:
 [reading results](reading-method-results.md).
 
 ## Vocabulary a client can follow

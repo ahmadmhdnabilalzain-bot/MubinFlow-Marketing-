@@ -8,7 +8,7 @@ The field sheet is attached and the names are confirmed strings.
 
 `logo-brief`, the field sheet with its cliché list,
 [what the studied marks teach](../frameworks/what-the-library-teaches.md),
-and `skills/taste/defaults.md` (the defaults a model reaches for,
+and [defaults](../../taste/defaults.md) (the defaults a model reaches for,
 by kind of work, and the log of moves already made).
 
 ## Why sentences first
@@ -25,7 +25,7 @@ is an idea: "a modern, clean wordmark" is a style and has none;
    would any model, or a junior with an hour, make for this brief?
    Usually it is the first cliché on the list in the category's
    colour, in a circle, with the Arabic typeset beneath. Check it
-   against the logo entry of `skills/taste/defaults.md`. Done when
+   against the logo entry of [defaults](../../taste/defaults.md). Done when
    the default is one line.
 2. Mine the name before the business. For each of the Arabic and
    Latin names write: the meaning and any second sense (`dadu.md`:
@@ -58,7 +58,7 @@ is an idea: "a modern, clean wordmark" is a style and has none;
 6. Record the move. Beside the default write why you left it, in a
    reason taken from this client ("their street already has four
    bean marks", never "more distinctive"). Add one line to the
-   project log in the form `skills/taste/defaults.md` gives, so
+   project log in the form [defaults](../../taste/defaults.md) gives, so
    the same escape is not made on the next job. Done when the
    reason and the log line exist.
 

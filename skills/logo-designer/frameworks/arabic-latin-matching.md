@@ -51,8 +51,7 @@ one does the matching.
    height, baseline offset, gap between names. A reviewer must be able
    to repeat the build.
 
-Tool step: `packages/vector-kit` `matchWeights` (name follows the VK1
-brief; confirm in the package index) measures both stems from the
+Tool step: `packages/vector-kit` `matchWeights` measures both stems from the
 outlines and returns the ratio; `smallSizeCheck` renders the lockup at
 16, 24, 32 and 80 px.
 

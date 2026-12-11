@@ -43,7 +43,13 @@ finds an idea; each finds one kind of fault.
 - **Slop checks** (`packages/site-judge`): deterministic checks for
   the generic look of a page (default font stacks, purple-to-blue
   gradients, a centred hero, three icon cards, glass panels, emoji
-  bullets), with no model in the loop. Each names what it saw. A
+  bullets, side stripes, a pill badge, purple glows), with no model in
+  the loop. Finding ids: `default-font`, `purple-blue-gradient`,
+  `gradient-text`, `centred-hero`, `icon-card-grid`, `glass-panel`,
+  `emoji-bullet`, `side-stripe`, `eyebrow-pill`, `purple-glow`. Each
+  scores off 100 and names what it saw. Run:
+  `pnpm --filter ./packages/site-judge judge slop <build-dir|url>
+  [--pages / /x] [--ar-path /ar] [--json]`. A
   check that fires is a question, not a verdict: one tell with a
   reason stands; several together are a habit.
 - **Eight-width render** (same package): 320, 375, 414, 768, 1024,
@@ -60,7 +66,7 @@ finds an idea; each finds one kind of fault.
   reader panel (`docs/standards/automated-review.md`). Cite the
   verdict word (`passed`, `failed`, `unsure`); `unsure` is not a
   pass.
-- **The tells list** (`skills/taste/ai-tells.md`): read against
+- **The tells list** ([ai-tells](../taste/ai-tells.md)): read against
   every string of copy by eye; there is no meter for it.
 - Pitfall: a tool run before the eye. If it happened, the critique
   is `degraded: checks seen first`.

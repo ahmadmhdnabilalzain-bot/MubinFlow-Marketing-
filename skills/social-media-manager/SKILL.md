@@ -39,7 +39,7 @@ disagree, follow the reason and write one line saying why.
 4. Make first, then filter: explore widely, build few, show the best
    with its runner-up. Checks come after the making and belong to the
    Quality Reviewer; judging while making gives average work.
-5. Start from the default (`skills/taste/defaults.md`) and leave it
+5. Start from the default ([defaults](../taste/defaults.md)) and leave it
    for a client reason, written down. Point each judgement at
    [studied work](frameworks/studied-social.md), by file.
 6. Few platforms, run well: add one only when the client can feed

@@ -2,7 +2,8 @@
 
 Use at the start of any site or landing page, to read the field, and
 whenever a decision needs an example. The studies live in the shared
-taste pack at `skills/taste/library/websites/`, one file per site,
+taste pack at
+[websites index](../../taste/library/websites/index.md), one file per site,
 with `index.md` listing every piece and the ten patterns that
 separate the top from the average. Reach them through
 [taste](../../taste/SKILL.md). This file is the map from a client or

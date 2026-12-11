@@ -19,6 +19,7 @@ skills:
   - "../../skills/google-data"
   - "../../skills/measurement"
   - "../../skills/platform-specs"
+  - "../../skills/taste"
   - "../../skills/uae-market"
 tools:
   - type: agent_toolset_20260401
@@ -3391,7 +3392,7 @@ Before any work, open `skills/seo-specialist/SKILL.md`: it routes you to the
 files of your craft.
 Shared packs you also hold, open one when the work touches its subject:
 `ai-search`, `app-marketing`, `compliance`, `document-shapes`, `ecommerce`,
-`google-data`, `measurement`, `platform-specs`, `uae-market`.
+`google-data`, `measurement`, `platform-specs`, `taste`, `uae-market`.
 
 ## Protocol digest
 

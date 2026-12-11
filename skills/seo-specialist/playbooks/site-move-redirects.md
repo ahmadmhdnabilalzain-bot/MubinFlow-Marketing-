@@ -10,7 +10,10 @@ site's URL list or staging crawl. Output: a redirect map inside a
 ## Why the map is judgement, not a lookup
 
 The redirect mapper in `site-audit` proposes, for each old URL, the
-best new URL by path and by content similarity, with a confidence. It
+best new URL by path and by content similarity (title, heading and
+text), with a confidence from 0 to 1 and a band: `exact`, `high`
+(0.8 and over), `medium` (0.55), `low` (0.3) or `none`. It keeps
+Arabic with Arabic. It
 is fast and wrong in predictable ways: it cannot know that two pages
 with similar words serve different intents, or that a retired service
 has no true successor. Treat its output as a first draft for you to
@@ -23,8 +26,10 @@ grade.
    inbound links; the pages holding strong links get the closest
    one-to-one match ([migration](migration-protection.md) step 2).
    Done when the top URLs are marked and the list is dated.
-2. Run the mapper on the full old list. Keep its first match, its
-   confidence and the signal that won (path or content).
+2. Run the mapper on the full old list: `pnpm --filter
+   ./packages/site-audit audit move <old-url> <new-url>` prints each
+   old address, its new address, band and confidence. Keep the first
+   match, the band, the confidence, its `why` and the `alternatives`.
 3. Sort by confidence, then by weight. Open every high-weight row
    whatever its confidence: a confident wrong match on a money page
    costs more than ten uncertain ones on archive pages.
@@ -43,14 +48,17 @@ grade.
    no chains, parameters and uppercase variants covered, images and
    downloads that earn traffic or links mapped too. Keep them at least
    a year [S12].
-8. Test the map before launch: crawl the old list against staging and
+8. Test the map before launch (the package's `checkRules` rejects
+   loops, chains, self-moves and one address with two targets): crawl the old
+   list against staging and
    count the answers. Done when every row ends in one 200 on the new
    site, with zero loops and zero chains.
 
 ## Decision points
 
-- Confidence below about 0.5 [judgment]: do not accept the match;
-  read both pages.
+- Band `low` or `none`, or confidence below about 0.5 [judgment]: do
+  not accept the match; read both pages. A `none` row has no target:
+  place it yourself.
 - Two old pages map to one new page: fine if they were duplicates; if
   they were two intents, the new site is merging them and the move
   carries that cost. Say so to the performance-lead.

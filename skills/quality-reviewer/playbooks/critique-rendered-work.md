@@ -11,7 +11,12 @@ a signed `generation-plan` keep their own playbooks.
 - The rendered output: exported files, the staged address, or the
   capture made with `node tools/capture.mjs <url> --out <dir>`.
 - Three facts from the brief: kind of piece, audience, where seen.
-- The studied library: `skills/taste/library/<group>/index.md`.
+- The studied library: group indexes in the
+  [logos](../../taste/library/logos/index.md),
+  [websites](../../taste/library/websites/index.md),
+  [social](../../taste/library/social/index.md),
+  [cards](../../taste/library/cards/index.md) and
+  [profiles](../../taste/library/profiles/index.md) groups.
 - Not the maker's notes, rationale, route sheet, prompt or
   self-score. Ask the operations manager to hold them back until
   step 5 ([the critique](../frameworks/the-critique.md)).
@@ -39,7 +44,7 @@ a signed `generation-plan` keep their own playbooks.
    row. Done when every check has a result or `not checked:
    <which>`.
 6. **Check the copy against the tells.** Every string, English and
-   Arabic, against `skills/taste/ai-tells.md`. Done when each tell
+   Arabic, against [ai-tells](../../taste/ai-tells.md). Done when each tell
    found is listed with its place, or "none found".
 7. **Combine.** A stop returns the piece whatever its level. A
    clean pass never raises the level. Done when one verdict stands:

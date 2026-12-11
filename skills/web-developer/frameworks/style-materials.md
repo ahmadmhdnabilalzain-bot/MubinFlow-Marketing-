@@ -4,7 +4,9 @@ Use when choosing how a site will look and feel, before any layout
 exists, and again when a page looks competent but anonymous.
 
 Studied pieces are named by file in the shared taste library:
-`skills/taste/library/websites/<file>.md`. Open the file before you
+the file named in the
+[websites index](../../taste/library/websites/index.md). Open the file before
+you
 lean on it; each holds what was seen, the idea and the weak version.
 
 ## The principle

@@ -8,7 +8,7 @@ ignore this file.
 The split is read from an open design skill that keeps a hard floor
 and lets a build overrule its reflex rules on the record. [S239]
 Studied pieces are named by file in
-`skills/taste/library/websites/`.
+[websites index](../../taste/library/websites/index.md).
 
 ## Why two lists
 

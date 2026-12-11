@@ -11,7 +11,7 @@ Verified: 2026-12-11
 
 Before step 2 measures anything, run steps 1 to 4 of
 [critique rendered work](critique-rendered-work.md): look at the
-page, read the shelf in `skills/taste/library/websites/index.md`
+page, read the shelf in [websites index](../../taste/library/websites/index.md)
 and write the design director's pass. The numbers below may lower
 that level; they never raise it.
 

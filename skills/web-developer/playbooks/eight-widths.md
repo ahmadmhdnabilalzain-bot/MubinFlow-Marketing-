@@ -30,8 +30,9 @@ The eight are where you look, not where you switch.
 
 1. **Render.** Full-page pictures at each width, English and Arabic,
    with fonts loaded and consent already answered, plus the first
-   screen alone at each width. Use the site-judge sheet where it is
-   available; otherwise the pre-installed browser with a short
+   screen alone at each width. Use `site-judge slop` (it renders the
+   eight widths unless `--no-widths`) where it is available; otherwise the
+   pre-installed browser with a short
    script. Pictures go to a working folder outside the repository.
    Done when sixteen full-page pictures per page exist.
 2. **Look at the first screen in all eight, side by side.** At each

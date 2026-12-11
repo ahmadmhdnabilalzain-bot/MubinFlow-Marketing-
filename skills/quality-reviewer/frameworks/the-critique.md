@@ -41,7 +41,12 @@ failed critique. [S42]
 Answer in order, in plain sentences, before any tool runs.
 
 1. **Does it stand beside the studied library for its kind?** Open
-   the group's index in `skills/taste/library/<group>/index.md`
+   the group's index in the library
+   ([logos](../../taste/library/logos/index.md),
+   [websites](../../taste/library/websites/index.md),
+   [social](../../taste/library/social/index.md),
+   [cards](../../taste/library/cards/index.md),
+   [profiles](../../taste/library/profiles/index.md))
    and the two or three studies nearest the brief. Imagine the piece
    on the same shelf. Give the level from
    [the rubric](critique-rubric.md) and name the studied piece it
@@ -55,7 +60,7 @@ Answer in order, in plain sentences, before any tool runs.
    together are never mended; the one that matters gets lost.
 
 Then name the default. Write what a model with no brief would have
-made for this client (`skills/taste/defaults.md` holds the list by
+made for this client ([defaults](../../taste/defaults.md) holds the list by
 kind of work) and say how far the piece has moved from it, and
 whether the move was made for a reason found in this client. A piece
 that is the default, well finished, is level 3 at most.
@@ -76,7 +81,7 @@ Only now run the checks. Each answers a narrow question well.
 - **Words and Arabic:** the machine Arabic check and the blind
   reader panel (`docs/standards/automated-review.md`). Say "checked
   by automated readers"; never say a person read it.
-- **Copy:** `skills/taste/ai-tells.md` is a negative criterion for
+- **Copy:** [ai-tells](../../taste/ai-tells.md) is a negative criterion for
   every piece of copy, English and Arabic: headline, caption, button,
   alt text, voice script. A tell with no reason on file is a finding;
   several together cap the words at level 2.

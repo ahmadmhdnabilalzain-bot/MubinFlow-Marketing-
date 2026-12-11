@@ -26,7 +26,7 @@ not decorated.
    ideas, and the audience will remember neither. Compare the one
    line that opens each study in the social library: "Count what you
    get: the photograph is the specification"
-   (`skills/taste/library/social/papajohns-ae-offers.md`).
+   ([papajohns-ae-offers](../../taste/library/social/papajohns-ae-offers.md)).
 2. **The swap test.** Put a rival's logo on it. If it still works,
    it belongs to the category, not to the client. The taste pack's
    third principle is the same test; an idea that passes rests on
@@ -48,18 +48,19 @@ points, each shown in a studied piece. Read the study before you
 borrow the move; borrow the move, never the picture.
 
 - **A physical truth of the product**, made visible. Thin shown as
-  flight: `skills/taste/library/social/apple-macbook-air.md`.
+  flight: [apple-macbook-air](../../taste/library/social/apple-macbook-air.md).
 - **Borrowed prestige**, shown and not claimed. The partner's object
   leads and the client stands beside it:
-  `skills/taste/library/social/binghatti-home.md`.
+  [binghatti-home](../../taste/library/social/binghatti-home.md).
 - **A local word or material** in place of a flag or a skyline:
-  `skills/taste/library/social/nike-ae-aj3-shillitna.md`.
+  [nike-ae-aj3-shillitna](../../taste/library/social/nike-ae-aj3-shillitna.md).
 - **The reward as a thing**, not as points or a percentage:
-  `skills/taste/library/social/costa-ae-coffee-club.md`.
+  [costa-ae-coffee-club](../../taste/library/social/costa-ae-coffee-club.md).
 - **The proof itself as the picture**: the real first page, the real
-  number: `skills/taste/library/social/driven-confidence-memorandum.md`.
+  number:
+  [memorandum](../../taste/library/social/driven-confidence-memorandum.md).
 - **One date that everything points at**:
-  `skills/taste/library/social/ufc-home.md`.
+  [ufc-home](../../taste/library/social/ufc-home.md).
 
 The full map from judgement to study is in
 [studied work](studied-social.md). The studies are of the brands'
@@ -94,10 +95,10 @@ a rule before it has a shape.
 ## The default, and leaving it
 
 Begin from the default the taste pack names for the piece
-(`skills/taste/defaults.md`). Where it names none for a social
+([defaults](../../taste/defaults.md)). Where it names none for a social
 campaign, the default here is: one idea, carried by one series, one
 thing per frame, a fixed recipe and one colour for the campaign
-(patterns 1, 2 and 4 in `skills/taste/library/social/index.md`).
+(patterns 1, 2 and 4 in [social index](../../taste/library/social/index.md)).
 
 The default is where you start, not where you must end. Leave it
 for a client reason, written in one line in the calendar: "two

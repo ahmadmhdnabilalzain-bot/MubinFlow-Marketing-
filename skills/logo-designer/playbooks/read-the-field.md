@@ -8,7 +8,7 @@ The `logo-brief` is confirmed. Run before any concept is written.
 
 `logo-brief` (field, names, tone words, marks liked and disliked,
 usage list), the client's website and social pages, the studied
-library (`skills/taste/library/logos/index.md`), and the Gulf cliché
+library ([logos index](../../taste/library/logos/index.md)), and the Gulf cliché
 list in [taste](../../taste/SKILL.md) (`gulf-cliches.md`).
 
 ## Why

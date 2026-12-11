@@ -7,20 +7,26 @@ report.
 
 ## Mix model (MX1)
 
-The output has channel contributions, return on spend with intervals,
-saturation and adstock curves, and a suggested re-allocation with its
-uncertainty.
+`runMixModel` returns, per channel, the contribution, return on spend
+(`roas`), share of revenue and adstock (`adstockAlpha`), each with a
+90 per cent interval; the baseline; the marginal return per channel
+(`marginalRoas`, how near saturation each is); and a re-allocation for
+the next 30 days (`shift` or `hold`, with the chance of gain and the
+expected gain with its interval).
 
-- First check the data-length flag. Under about 26 weeks the output
-  must say the data is too short to trust. Stop; do not read the rest
-  as advice.
+- First check `trust.level`. Under 26 weeks of data, an unsettled
+  sampler, divergent samples or a channel whose spend barely varies
+  give `do_not_trust` with the reasons; under 8 weeks the run is
+  refused. Stop; do not read the rest as advice.
 - Second, check that spend moved. A channel with flat spend cannot be
   separated from the baseline; its interval will be wide. Wide means
   "unknown", not "average".
 - Read the interval, not the point. If the return intervals of two
   channels overlap, you cannot say one beats the other.
-- The re-allocation suggestion is a direction with a spread. Move at
-  most a fifth of a channel's budget on it, and test the move
+- The re-allocation suggestion is a direction with a spread. The tool
+  holds it (`hold`) when the chance of gain is under 80 per cent, and
+  moves a channel at most half to double. Move at most a fifth of a channel's
+  budget on it, and test the move
   [judgment].
 - Say: "The model suggests search is nearer saturation than social;
   the evidence is moderate; we will test with a 20 percent shift."
@@ -30,13 +36,18 @@ uncertainty.
 
 ## Lift test (LT1)
 
-The output is the lift with an interval from a synthetic control, the
-pre-period fit, and the power figure (smallest lift the design could
-see for the budget and duration).
+`readout` returns the lift with an interval from a synthetic control
+(the weighted controls), the incremental result and, with spend,
+incremental ROAS, the share of placebo windows that missed as far as
+the test did (`placeboP`), a `verdict` (`lift`, `no-clear-lift`,
+`decline` or `too-noisy`) and caveats. `minimumDetectableLift` and
+`powerCurve` give the power figure (smallest lift the design could see
+for the budget and duration); `matchMarkets` picks the markets.
 
-- Check the pre-period fit first. If the control did not track the
-  treated markets before the start, the readout is not trustworthy,
-  whatever its interval says.
+- Check the fit before the start first. If the control did not track
+  the treated markets then (the placebo windows show it), the readout
+  is not trustworthy, whatever its interval says. `too-noisy` means
+  under two clean windows of history: do not act on it.
 - Check the minimum detectable lift against what the business needs.
   If the design could only see a 30 percent lift and the result is
   inside it, the honest line is "not shown", never "no effect".
@@ -52,10 +63,12 @@ see for the budget and duration).
 
 ## Attribution (AT1)
 
-The output has credit by channel under Markov removal effect and
-Shapley value, beside first, last, linear and time decay.
+`attribute` returns credit by channel under `markov` (removal effect)
+and `shapley`, beside `first`, `last`, `linear` and `timeDecay` (half
+life in days, default 7), with the journey and conversion counts. Shapley
+runs on up to 14 channels.
 
-- The output must carry the line that attribution shows contribution,
+- The report carries a `note` that attribution shows contribution,
   not cause. Keep it in the report.
 - Read the spread across models. A channel whose credit changes a lot
   between first and last click is a channel whose role depends on the
@@ -70,12 +83,16 @@ Shapley value, beside first, last, linear and time decay.
 
 ## Experiment (AB1)
 
-The output has the frequentist and Bayesian readouts, the sample ratio
-check, the sequential boundary, the variance-reduced estimate (CUPED)
-if a pre-period metric was supplied, and the planned sample.
+`readout` returns the sample ratio check (`srm`), the frequentist and
+Bayesian readouts, a `verdict` (`blocked`, `treatment-better`,
+`control-better` or `no-call`) and notes. Separate calls give the rest:
+`sequentialLooks` (the sequential boundary), `cuped` (the
+variance-reduced estimate, if a pre-period metric was supplied) and
+`sampleSizeProportion`, `minDetectableLift` and `daysNeeded` (the
+plan).
 
-- Sample ratio check first. A mismatch means the split is broken; no
-  readout counts ([test statistics](test-statistics.md)).
+- Sample ratio check first. A mismatch (`blocked`) means the split is
+  broken; no readout counts ([test statistics](test-statistics.md)).
 - Read the sequential boundary if anyone looked early. Looking is
   fine with a sequential rule; calling a win from a fixed-sample p
   value at an early look is not.

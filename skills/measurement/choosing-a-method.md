@@ -1,9 +1,11 @@
 # Choosing a method: mix model, lift test, attribution, experiment
 
 Four tools answer four different questions. Pick by the question, not
-by which tool is newest. The tools live in `packages/mix-model` (MX1),
-`packages/lift` (LT1), `packages/attribution` (AT1) and
-`packages/experiment-stats` (AB1). If a tool is not present in the
+by which tool is newest. The tools live in `packages/mix-model` (MX1,
+`runMixModel`),
+`packages/lift` (LT1, `matchMarkets`, `readout`),
+`packages/attribution` (AT1, `attribute`) and
+`packages/experiment-stats` (AB1, `readout`). If a tool is not present in the
 runtime, say so and use the manual method in the linked file; never
 invent its output.
 

@@ -5,8 +5,10 @@ Verified: 2026-12-06
 Trigger: a new sending domain, a new platform, a list import, a drop in
 inbox placement, a bounce or complaint spike, or a quarterly audit.
 
-Tool: the connect-email package checks the three records, parses
-DMARC aggregate reports and prints the ramp plan. Sending stays off
+Tool: the connect-email package checks the three records
+(`checkSpf`, `checkDkim`, `checkDmarc`), parses DMARC aggregate
+reports (`parseReport`, `summarise`), judges counts (`judgeRates`)
+and prints the ramp plan (`rampPlan`). Sending stays off
 until the owner turns it on; every tool answer here is read-only.
 
 Inputs: sending domain and platform, DNS access, list sources, last 90 days of

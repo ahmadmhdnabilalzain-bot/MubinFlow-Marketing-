@@ -66,7 +66,7 @@ pass has an end condition.
 - Apply [British house style](british-house-style.md).
 - Run the [machine-text marks](machine-text-marks.md) pass. After
   every other edit is in, read once more against the shared list
-  (`../../taste/ai-tells.md`); nothing is edited after that read.
+  ([ai-tells](../../taste/ai-tells.md)); nothing is edited after that read.
 - Proofread last, at a different viewport or in a different font; read
   backwards by sentence for typos; check every number, date, price,
   link, name and phone number against the source.

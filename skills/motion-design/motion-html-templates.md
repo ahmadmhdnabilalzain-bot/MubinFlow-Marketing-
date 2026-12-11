@@ -5,12 +5,9 @@ templates in `packages/motion-html`, before choosing between a
 template and a piece built for the job, and when a template render
 comes back.
 
-Written 2026-12-11 from the package's specification, while the
-package was being built in the same round. The template kinds,
-ratios and test below are that specification; field names, commands
-and anything else the package's own README states are read there at
-the time of use, and the README wins where the two differ. The
-engine is HyperFrames, whose rules are in
+Checked 2026-12-11 against the package as merged. The package's
+README wins where it and this page differ. The engine is HyperFrames, whose
+rules are in
 [tool-hyperframes.md](tool-hyperframes.md).
 
 ## What the tool is
@@ -21,11 +18,19 @@ depends only on that frame [S52]. The same input gives the same
 file. Five template kinds, each driven by the client's brand
 tokens (colours, type, mark) and each in 16:9, 9:16 and 1:1:
 
-- logo reveal;
-- kinetic type, in English and in Arabic set right to left;
-- lower third;
-- captions;
-- end card.
+- logo reveal (`logoReveal`: optional `tagline`);
+- kinetic type, in English and in Arabic set right to left
+  (`kineticType`: `text`, optional `accentWords`, the zero-based word
+  positions set in the accent colour);
+- lower third (`lowerThird`: `title`, optional `subtitle`);
+- captions (`captions`: `cues`, each `text`, `start`, `end` in
+  seconds);
+- end card (`endCard`: `headline`, `cta`, optional `contact`).
+
+Every template also takes `duration` and `dir`; direction follows the
+text unless `dir` is set. A piece is made with `renderPiece(piece,
+brand, { out, format })`; the package's `probe`, `sample` and `diff`
+read a render back. Fonts are local files named in the brand tokens.
 
 ## Template or built piece: the judgement
 

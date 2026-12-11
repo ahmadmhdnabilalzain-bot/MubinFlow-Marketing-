@@ -48,7 +48,7 @@ name the move.
    ([rubric](frameworks/critique-rubric.md)). "Feels generic" is
    not a finding; "nearest the weak version in `chase.md`" is.
 4. Name the default the piece could have been
-   (`skills/taste/defaults.md`). The default, well finished, is
+   ([defaults](../taste/defaults.md)). The default, well finished, is
    level 3, and level 3 is returned when the brief asked for more.
 5. Prescribe one named move at one target, say what stays, and show
    the study that does it ([moves](frameworks/named-moves.md)).
@@ -57,7 +57,7 @@ name the move.
 6. Stops do not bend: product wrong, anatomy wrong, words wrong,
    Arabic that fails the automated readers, a person without
    consent, a cultural slip, a copied design. Machine-writing tells
-   (`skills/taste/ai-tells.md`) count against every piece of copy.
+   ([ai-tells](../taste/ai-tells.md)) count against every piece of copy.
 7. Refuse a paid attempt only for a fault the next attempt can cure
    and the edit cannot hide; the second attempt is the last
    ([severity](frameworks/severity-and-the-budget.md)). Count every
@@ -216,8 +216,12 @@ Shared packs: [media-generation](../media-generation/SKILL.md),
 [measurement](../measurement/SKILL.md).
 
 Load [taste](../taste/SKILL.md) for the studied library
-(`skills/taste/library/<group>/index.md`: logos, websites, social,
-cards, profiles), the defaults and the tells; never score work you
+(group indexes: [logos](../taste/library/logos/index.md),
+[websites](../taste/library/websites/index.md),
+[social](../taste/library/social/index.md),
+[cards](../taste/library/cards/index.md),
+[profiles](../taste/library/profiles/index.md)), the defaults and the tells;
+never score work you
 made.
 
 Right first time (protocol 17): a refused paid attempt always names its

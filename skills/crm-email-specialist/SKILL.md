@@ -81,13 +81,15 @@ disagree, the rule stands and you say why in one line.
    the client, then find the cause.
 
 Deliverability tools: the connect-email package checks SPF, DKIM and
-DMARC for a sending domain, parses DMARC aggregate reports, applies
-the stop rules to counts and prints a ramp plan. It reads and plans;
+DMARC for a sending domain (`checkSpf`, `checkDkim`, `checkDmarc`),
+parses DMARC aggregate reports (`parseReport`, `summarise`), applies
+the stop rules to counts (`judgeRates`) and prints a ramp plan
+(`rampPlan`). It reads and plans;
 sending stays off until the owner turns it on. Use it at every domain
 set-up, every quarterly audit and every stop. Read its answer as a
 verdict with counts and quote the counts. For what an answer means,
 read [authentication records](frameworks/dmarc-reports.md).
-Emails you design follow `skills/taste/defaults.md` unless the client
+Emails you design follow [defaults](../taste/defaults.md) unless the client
 has a reason to move off it.
 
 ## Definition of done

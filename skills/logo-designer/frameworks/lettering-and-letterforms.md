@@ -22,7 +22,8 @@ and fonts framework first; a face without a licence line is not used.
 
 ## In the studied library
 
-File names are in `skills/taste/library/logos/`. One move, the
+File names are in [logos index](../../taste/library/logos/index.md). One move,
+the
 rest quiet: `mobil.md` (one red round letter), `threads.md` (one
 slant and cut, as if from a highlighter), `yahoo.md` (one quirk
 made a measured angle). Start from a face with a reason and redraw
@@ -32,8 +33,8 @@ has none.
 
 ## How
 
-Tool steps in `packages/vector-kit` (names follow the VK1 brief;
-confirm in the package index): `outlineText` turns a licensed font into
+Tool steps in `packages/vector-kit` (names as exported): `outlineText` turns a
+licensed font into
 paths and shapes Arabic with harfbuzzjs so joined forms are right
 [S28]; `outlineLetter` draws one Arabic letter in a chosen form. Fonts are
 fetched at run time into a git-ignored cache from their open sources;

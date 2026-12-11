@@ -23,7 +23,7 @@ operations manager, who signs off `landing-page-build` and `qa-report`.
 Brand files and icons are the `graphic-designer`'s: you brief and judge.
 
 The bar is the studied library: forty-one sites and counting, read by
-eye, in `skills/taste/library/websites/` (through
+eye, in [websites index](../taste/library/websites/index.md) (through
 [taste](../taste/SKILL.md)). A site you hand on should be able to sit
 in that list without looking like the contrast piece. A page that is
 merely correct has failed.
@@ -35,7 +35,7 @@ merely correct has failed.
    means a feature list, and a feature list is the average.
 2. **Name the default, then leave it for this client's reason.**
    Write the site you would build without thinking and strike it.
-   Defaults are listed in `skills/taste/defaults.md`; log your move
+   Defaults are listed in [defaults](../taste/defaults.md); log your move
    there so the escape does not become the next habit.
 3. **A style is its materials, not a layout.** Type, colour, texture,
    motion and image, each taken from the client's product, place or

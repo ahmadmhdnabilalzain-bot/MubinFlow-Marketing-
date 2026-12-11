@@ -1,9 +1,13 @@
 # Framework: the volume ramp for a new domain
 
 Use for a new sending domain, a new platform or IP, or a restart after
-a stop. Our ramp, not a provider's. The connect-email package prints
-a dated plan from the planned volume; use it as the draft and change
-it only for a reason you write down.
+a stop. Our ramp, not a provider's. The connect-email package's
+`rampPlan(target, start)` prints a
+plan from the planned daily volume: from `start` (default 50) it
+doubles every two days up to the target, with five rules. It is the
+fastest the plan may go; the plan below is slower and wins where
+they differ. Pass `start` of 500 or more for a clicked-in-90-days
+group, and change the draft only for a reason you write down.
 
 ## The idea
 

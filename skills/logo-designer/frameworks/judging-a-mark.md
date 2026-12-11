@@ -10,7 +10,8 @@ by another hand. It is for comparing, because a mark is never good
 alone: it is stronger or weaker than the one beside it. It is not a
 score sheet. The Quality Reviewer scores, after the making; you
 choose, and say why in a sentence. File names below are studies in
-`skills/taste/library/logos/`. The order and the tie-breaks are
+[logos index](../../taste/library/logos/index.md). The order and the tie-breaks
+are
 ours [judgment].
 
 ## The questions, in order

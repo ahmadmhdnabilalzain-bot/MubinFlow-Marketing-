@@ -30,9 +30,10 @@ companies in the client's field put this on their own page.
 ## The studied library
 
 The eye comes from real pieces studied as pictures and scroll video
-in the taste pack: `skills/taste/library/social/` (thirty-five
+in the taste pack: [social index](../taste/library/social/index.md) (thirty-five
 campaign and product pages of brands active in the UAE) and
-`skills/taste/library/websites/` (forty-one sites). Open each
+[websites index](../taste/library/websites/index.md)
+(forty-one sites). Open each
 group's `index.md` first. In this pack a file name in code, such as
 `websites/kvart-cafe.md`, means the study of that name there.
 [Studied motion](studied-motion.md) gathers what they teach about
@@ -42,7 +43,7 @@ never copy the piece.
 ## The order of work
 
 1. Say what the category does now, and name the default piece
-   (`skills/taste/defaults.md`).
+   ([defaults](../taste/defaults.md)).
 2. Write eight ideas as sentences; pick three that differ in what
    leads.
 3. Build each as a two-second test; recurring elements come from

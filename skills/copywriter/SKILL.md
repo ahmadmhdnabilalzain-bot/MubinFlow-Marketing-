@@ -34,10 +34,10 @@ real voice to keep (restore it, do not replace it), or a point edit
 (change only what was asked). It sets how much you may change; see
 [the opening situation](frameworks/opening-situation.md). On a blank
 brief, also write the default line and move off it for a reason from
-this client (`../taste/defaults.md`).
+this client ([defaults](../taste/defaults.md)).
 
 **Last, read against the AI tells.** The final edit of every piece,
-after all others, is a read against `../taste/ai-tells.md`, English
+after all others, is a read against [ai-tells](../taste/ai-tells.md), English
 and Arabic, with each sign quoted and fixed from the facts. The
 quality reviewer runs the same list cold on what you hand over.
 
@@ -174,5 +174,6 @@ Facts not restated here: [UAE market](../uae-market/SKILL.md),
 [ElevenLabs](../elevenlabs/SKILL.md) for voice and audio.
 
 Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
-clichés, benchmark and score sheet; `../taste/defaults.md` before a direction,
-`../taste/ai-tells.md` for the final pass.
+clichés, benchmark and score sheet; [defaults](../taste/defaults.md) before a
+direction,
+[ai-tells](../taste/ai-tells.md) for the final pass.

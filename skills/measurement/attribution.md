@@ -11,7 +11,7 @@ works". Whether a channel causes sales is a different question: see
 ## What attribution is, and is not
 
 The agency tool for data-driven credit is `packages/attribution`
-(Markov removal effect and Shapley value beside first, last, linear
+(`attribute`: Markov removal effect and Shapley value beside first, last, linear
 and time decay). Which method to use and how to read it:
 [choosing a method](choosing-a-method.md) and
 [reading results](reading-method-results.md).

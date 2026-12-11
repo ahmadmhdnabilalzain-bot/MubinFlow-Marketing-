@@ -17,7 +17,7 @@ the work from landing on the category's own habits.
 ## 2. Name the default, then leave it
 
 Write down the piece any model or junior would make for this brief
-(see `skills/taste/defaults.md`). For motion it is nearly always
+(see [defaults](../taste/defaults.md)). For motion it is nearly always
 the same: fade up and rise, a gradient that drifts, a number that
 counts to a round figure, the logo scaling in at the end. Naming
 it makes it visible; an unnamed default is simply made.
