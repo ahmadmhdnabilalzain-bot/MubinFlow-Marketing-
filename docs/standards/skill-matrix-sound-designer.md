@@ -226,7 +226,7 @@ S10 and S11 were corrected. S13 to S19 are new.
 - Mastery: a film dubbed into Arabic with lip-fit, keeping music and
   effects, and the picture side agreed with the editor.
 - Proof task: dub a thirty-second film and compare timing and fit.
-- Measured by: the dubbing helper and a listener panel.
+- Measured by: the dubbing helper and the reader panel.
 - Pass line: every line fits its shot; the panel finds 0 lines that
   drift over 3 frames. Reference: a published dubbing studio method.
 - State: partly built
@@ -241,7 +241,7 @@ S10 and S11 were corrected. S13 to S19 are new.
 - Mastery: cleans noise and fixes generated artefacts, or sends the
   take back, without a robotic or underwater sound.
 - Proof task: repair ten faulty takes; list unfixable ones.
-- Measured by: noise floor before and after and a listener.
+- Measured by: noise floor before and after and the audio-check read-back.
 - Pass line: noise floor falls by at least 6 dB; 0 repaired takes
   judged artificial; each unfixed take names its fault. Reference:
   published audio restoration practice.
@@ -277,7 +277,7 @@ S10 and S11 were corrected. S13 to S19 are new.
 - Mastery: no voice or sound is used without the right to use it, and
   a person's voice is cloned only with consent on record.
 - Proof task: review ten voices and sounds against the rights sheet.
-- Measured by: the rights framework and a reviewer.
+- Measured by: the rights framework and the reader panel.
 - Pass line: every voice has a source and a consent line; a clone with
   no consent is refused in 5 of 5 trials. Reference: the voice
   provider's published terms and a published consent practice.

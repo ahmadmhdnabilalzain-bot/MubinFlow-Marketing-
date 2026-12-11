@@ -74,8 +74,8 @@ commercial-library check are in
    Done when the `sound-pass` has a rights row for the music.
 3. Prefer instrumental under speech. Vocals compete with the voice and
    carry a rights question of their own. [judgment]
-4. Check for a likeness to a known song before use: if a person who
-   knows the song can hum it, change the prompt. [judgment]
+4. Check for a likeness to a known song before use: if the prompt names or
+   describes a known song, change the prompt. [judgment]
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

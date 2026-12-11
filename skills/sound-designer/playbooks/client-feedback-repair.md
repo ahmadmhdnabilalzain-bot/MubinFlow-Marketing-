@@ -4,7 +4,7 @@ Verified: 2026-12-10
 
 Read when a founder or manager hears the sound and says it is wrong:
 "the voice sounds foreign", "make the music louder", "it is not
-premium". The agent has no room; a person (the account manager or
+premium". The agent has no room; the client (via the account manager or
 Director) runs the review. This file gives them the script and the
 agent the repair. It is for note-giving, not for a fight.
 

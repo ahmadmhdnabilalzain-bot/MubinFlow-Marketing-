@@ -109,6 +109,6 @@ cast, timing table, lip-sync grade per line, mix, rights line.
 
 **Effort:** a 30-second spot, 2 to 3 hours; a 2-minute film, a day.
 Checked in the first real job: lip-sync grades and the 8 percent
-speed limit have not been tested with a person. [judgment]
+speed limit have not been tested in a job. [judgment]
 Guidance for marketers, not legal advice; confirm with the regulator
 or counsel before acting.

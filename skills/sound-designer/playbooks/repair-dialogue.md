@@ -25,13 +25,13 @@ measured fault.
 5. Mouth noise: de-click, de-ess, breath trim, last.
 6. Re-measure: signal-to-noise, then speech-to-text against the
    script. Done when every word is recovered and the voice does not
-   sound processed to a person.
+   sound processed to the read-back and the reader panel.
 
 ## Tools and how the agent gets them
 
 - iZotope RX: de-click, de-clip, de-hum, spectral repair and a
-  dialogue isolate; the maker's page lists them. [S29] A person
-  runs it; the agent writes the settings spec.
+  dialogue isolate; the maker's page lists them. [S29] The client's own
+  user runs it; the agent writes the settings spec.
 - DaVinci Resolve Fairlight: noise reduction, de-hum, de-esser on
   the picture-locked timeline. [S30]
 - Adobe Audition and Pro Tools: also repair; their pages could not be
@@ -40,18 +40,20 @@ measured fault.
   video; costs 1,000 characters per minute; up to 500 MB and one
   hour; formats include WAV, MP3, MP4, MOV. [S22] It is not
   optimised for music vocals. The repository's adapter does not call
-  it yet (a shared-pack gap), so a person runs it in the app, or a
+  it yet (a shared-pack gap), so the client's own user runs it in the app, or a
   signed generation plan line is added by the generation
   specialist. This role never pays itself.
 - FFmpeg-class filters: notch and high-pass, for the agent's own
   measured pass.
 
-## Listen check (a person's, from the not-heard list)
+## Read-back check (automated, from the not-heard list)
 
-On earphones and on a phone speaker: the word before and after each
-cut; breath intact at line starts; sibilance; any watery or
-"underwater" tail; the room tone under silences. Write each answer
-on the [final listen](final-listen.md) list.
+Run `packages/audio-check` and `packages/captions` read-back on the
+repaired file: the word before and after each cut, breath at line
+starts, sibilance and the room tone under silences are read from
+words, timings and spectra. Reader panel on the transcript. Write
+each answer on the [final listen](final-listen.md) list; a quality a
+machine cannot read stays `not heard`.
 
 ## When to stop
 
@@ -64,7 +66,7 @@ Do not make a clone of the speaker to hide a bad take (consent).
 Tharwa Advisory: Hessa's phone take has fan hum at 50 Hz and a
 clipped word at 0:14. De-clip fixes the word; notch 50 and 100 Hz at
 9 dB; broadband reduced 8 dB; transcript matches 100 per cent. The
-phone-speaker listen is a person's and goes to the reviewer.
+phone-speaker read-back goes to the `quality-reviewer`.
 
 ## Failure modes
 

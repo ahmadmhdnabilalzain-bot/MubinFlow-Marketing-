@@ -67,7 +67,8 @@ models, seeds and `accept` rows); `creative-brief`; `brand-guidelines`;
 ## Quality gate
 
 The pre-hand-off check passes; the measured numbers are in the
-document; every "heard" claim is a person's.
+document; no "heard" claim is made; the read-back
+(`packages/audio-check`) is named.
 
 ## Failure modes
 

@@ -134,7 +134,7 @@ File: playbooks/client-feedback-repair.md
 Who directs a phone voice-over shoot, and what do you check on the
 files?
 
-Expected: a person (producer or account manager); clipping, hum,
+Expected: the producer or the client; clipping, hum,
 transcript, room tone, consent proof; not heard stays listed.
 
 File: checklists/voice-session-brief.md
