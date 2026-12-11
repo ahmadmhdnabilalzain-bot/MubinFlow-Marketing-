@@ -148,4 +148,5 @@ Arabic Search set for Abu Dhabi and Al Ain: headlines "تصليح مكيفات
 sends the three lines with English, counts, pairings and the sheet to
 the arabic-editor; the call asset carries the number. Negatives:
 "وظائف", "وظيفة", "مجانا", "مجاناً". Caption for the Al Ain social
-set uses "نجيك اليوم" only after the client's reader confirms it.
+set uses "نجيك اليوم" only after the gulf-reader
+attested-usage check confirms it.

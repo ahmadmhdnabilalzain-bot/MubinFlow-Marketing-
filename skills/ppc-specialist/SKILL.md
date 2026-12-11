@@ -124,6 +124,8 @@ Playbooks:
 - [Launch, first 72 hours](playbooks/launch-72h.md): read on launch day
 - [Optimisation routine](playbooks/optimisation.md): read for routine checks
 - [Testing](playbooks/testing.md): read before any creative or audience test
+- [Craft comparison](playbooks/craft-comparison.md): read to judge a plan
+  blind against a reference
 - [Account audit](playbooks/audit.md): read when inheriting an account
 - [Assess from outside](playbooks/assess-from-outside.md): read with no access
 - [Disapproval](playbooks/disapproval.md): read on a rejection or suspension

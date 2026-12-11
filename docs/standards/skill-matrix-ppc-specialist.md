@@ -32,7 +32,7 @@ Tools named: **the engine checks** (`packages/engine`), run as their test
 
 ## Summary of state
 
-Built: 3 rows. Partly built: 13. Not built: 1. Rows: 17.
+Built: 3 rows. Partly built: 14. Not built: 0. Rows: 17.
 
 ## Rows
 
@@ -333,12 +333,13 @@ Built: 3 rows. Partly built: 13. Not built: 1. Rows: 17.
   published IPA and Effie effectiveness case summaries, technique only.
 - Pass line: at least 2 of 3 comparison runs rate the agent's plan equal or
   better on at least 4 of 6 stated criteria.
-- Taught in: skills/ppc-specialist/SKILL.md (the whole pack; no one file
-  teaches a blind comparison)
-- State: not built
-- Backed by: skills/ppc-specialist/SKILL.md
-- Gap: No buyers, no reference plan, no trial; under 4er a human panel is
-  dropped and no machine panel for paid work exists. Pack knowledge is deep; its
+- Taught in: skills/ppc-specialist/playbooks/craft-comparison.md
+- State: partly built
+- Backed by: skills/ppc-specialist/playbooks/craft-comparison.md,
+  skills/ppc-specialist/SKILL.md
+- Gap: The method is taught (six criteria, unlabelled plans, three
+  automated-reader runs). No trial has been run and no reference plan is
+  stored; under 4er a human panel is dropped. Pack knowledge is deep; its
   use is unproven.
 
 ### PP14. Reading a Google Ads account
