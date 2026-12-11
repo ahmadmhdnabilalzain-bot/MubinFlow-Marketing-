@@ -23,7 +23,8 @@ Each item passes or fails on evidence in the report.
 12. Every finding has all six fields; none is a taste point at level
     4; none lacks a reason.
 13. Every level 1 finding went to the Creative Director the same day.
-14. The verdict follows the rules; `unsure` names the automated check or the client's choice.
+14. The verdict follows the rules; `unsure` names the automated check
+    or the client's choice.
 15. A legal, religious, royal, national or health line is
     `refused-risky` with its span; the system avoids it or leaves
     it out and tells the client.
