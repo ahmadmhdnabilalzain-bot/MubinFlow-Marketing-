@@ -12,36 +12,52 @@ description: >-
 
 # Web library
 
-Technique only, never copies. Each entry records what the idea is and
+Technique only, never copies. Each entry records what an idea is and
 how open tools build it. It holds no site's code, text, images, models
 or sound, and no layout to repeat. A site is named by its public URL
-and title as a reference. The owner's standard for websites is the work
-in these galleries (LEDGER 4el); this library turns that work into
-technique an agent can compose with the building blocks in
-`packages/site-runtime`.
+and title as a reference. The owner's minimum standard for websites
+is the work in these galleries (LEDGER 4el).
+
+This library answers "how is it built". It does not answer "what
+should this client's site be": that judgement comes from the studied
+sites in `skills/taste/library/websites/` (read by eye, with the idea,
+the weak version and why each sells), reached through
+[taste](../taste/SKILL.md). Choose the idea and the materials there
+first; come here second, with a technique to look up. Starting here
+produces a site built around an effect, which is the average the
+studied pieces avoid.
 
 ## How the web developer uses it
 
-1. Take the client brief: sector, goal, audience, budget for weight.
-2. Search the library for the sector in the `Sector:` line, then for two
-   or three tags from the list below. Command:
+1. Arrive with the idea in one sentence and the material sheet (type,
+   colour, texture, motion, image). No sentence, no search.
+2. Search by material, not by sector, for the one or two techniques
+   the idea needs. Motion and scroll tags for the motion material,
+   type tags for type, `glass-refraction`, `shader-background` and
+   `webgl-image` for texture, the scene tags for image. Command:
    `grep -l "Techniques:.*scroll-pinned" skills/web-library/*.md`.
-3. Read five to ten entries. Pick one concept and at most two
-   supporting techniques. Done when you can state the idea in one line
-   and name the runtime block that builds each technique.
-4. Read each entry's `Speed:`, `Phone:` and `Arabic:` lines before
-   designing. An effect without those three answered is not ready.
+3. Read three to five entries that use the technique in different
+   sectors, so you learn the technique and not one site's use of it.
+   Done when you can name the runtime block in
+   `packages/site-runtime` that builds it.
+4. Read each entry's `Speed:`, `Phone:` and `Arabic:` lines. They are
+   the cost of the technique. If the idea does not survive the phone
+   form and the still form, pick a lighter technique.
 5. Build with open tools only: Three.js, React Three Fiber, Motion,
    Lenis, OGL, CSS scroll-driven animations, View Transitions, Web
    Audio. No GSAP. Every effect has a reduced-motion form, a phone
    form, a no-WebGL form and a right-to-left form.
-6. Never reproduce an entry's whole composition. Combine ideas so the
-   result is the client's, then score it against the quality bar.
+6. One concept and at most two supporting techniques per page
+   [judgment]. Never reproduce an entry's whole composition; the
+   result is cut from the client's own materials.
+
+A search by `Sector:` is for one purpose: to see what the client's
+category already does, so the default can be named and left.
 
 ## How the creative director uses it
 
 - Open the entries for the client's sector to see what the category
-  already does, then choose the idea that sets the client apart.
+  already ships, then choose the idea that sets the client apart.
 - Use `Use for:` to match a concept to a brief; use `Idea:` to explain
   it to the client in one sentence.
 - Reject a concept whose `Speed:` cost cannot be met on the client's

@@ -80,11 +80,13 @@ File: playbooks/no-code-and-cms-builds.md
 
 
 ### Q9
-Name three design-time performance and search items a senior checks.
+Name three things a design review judges first, before its never-ship
+list.
 
-Expected: Hero size and format with reserved ratio; at most two font families
-  with 2 to 3 weights per script; one h1 with live text, same content on
-  mobile and desktop.
+Expected: The idea in one sentence, said back by a fresh agent shown only
+  the pictures; the category default written down and struck; every
+  material traced to the client's product, place or buyer; the still
+  version says the idea (any three).
 
 File: checklists/design-review.md
 
