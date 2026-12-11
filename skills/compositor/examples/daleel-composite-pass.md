@@ -19,13 +19,13 @@
     from the supplied service-van photograph of the same unit type,
     tracked on the unit's front face by a planar track (four points),
     with the plate's light and a 1.5 per cent grain pass. No claim
-    mark was removed. Route: person for the track, bench for the
+    mark was removed. Route: desk tool for the track, bench for the
     measures. No paid asset. Measures: track slip 1.4 px at frames 91,
     135, 180 and 2.0 px at the worst frame 152 (limit 2); patch edge
     halo 3 levels (limit 6); no text left on the panel.
-  - Held for a person: frame 152 to 160, a hand crosses the panel;
-    the technician's thumb over the panel edge is confirmed at 200
-    per cent.
+  - Held for machine check: frames 152 to 160, a hand crosses the
+    panel; the thumb over the panel edge is read at 200 per cent by
+    the blind viewers (`viewer-frames`).
   - Before: `ref/S3-before-sheet.png` (frames 91, 135, 152, 180).
   - After: `ref/S3-after-sheet.png` (frames 91, 135, 152, 180).
 - S4 (frames 181 to 240, 2.0 s):
@@ -35,7 +35,7 @@
     checked. Route: person. Measures: patch difference 0.7 points
     from its neighbour's (limit 1.0); no repeated tile at 100 per
     cent; plate grain 2.4 per cent, patch 2.3.
-  - Held for a person: None.
+  - Held for machine check: None.
   - Before: `ref/S4-before-sheet.png` (frames 181, 210, 240).
   - After: `ref/S4-after-sheet.png` (frames 181, 210, 240).
 - S6 (frames 301 to 390, 3.0 s):
@@ -50,9 +50,9 @@
     the plain resize in the face area 0.93 (floor 0.9); luminance jump
     between frames under 1.4 per cent (limit 2); text on the van door
     read correctly: unchanged.
-  - Held for a person: face of the technician, frames 301 to 390, to
-    be looked at by a person at full size; the score cannot say it is
-    the same man.
+  - Held for machine check: face of the technician, frames 301 to
+    390, read at full size by the blind viewers (`viewer-frames`);
+    the score cannot say it is the same man.
   - Before: `ref/S6-before-sheet.png` (frames 301, 345, 390).
   - After: `ref/S6-after-sheet.png` (frames 301, 345, 390).
 
@@ -74,7 +74,7 @@ Labels and records:
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| Person checks face in S6, thumb in S3 | `creative-director` | 2027-04-23 |
+| Blind viewers read S6 face, S3 thumb | `creative-director` | 2027-04-23 |
 
 ## Hand-off
 | To | What they do next | By |

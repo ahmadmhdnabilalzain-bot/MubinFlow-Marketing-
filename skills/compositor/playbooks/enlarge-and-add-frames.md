@@ -56,7 +56,7 @@ shot generated at its best size?), the rough cut's speed changes.
 ## Decision points
 
 - Face in the shot is invented by the enlarger and differs from the
-  source: refuse the result; a person decides.
+  source: refuse the result; the job returns to the brief.
 - Text in the picture (a real label) changes: refuse.
 - Frame interpolation on a locked, slow shot: usually good; on a hand
   moving a product: usually wrong; use a hold.

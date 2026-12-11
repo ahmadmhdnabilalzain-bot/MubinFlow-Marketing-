@@ -385,3 +385,45 @@
 - tier: P
 - supports: OCIO is the colour management library and configs used
   across compositing tools
+
+## S42
+- title: Sampling (Cycles render settings)
+- publisher: Blender Foundation
+- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/sampling.html
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: render samples trade noise for time; a time limit stops a
+  render early; adaptive sampling stops on quiet pixels
+
+## S43
+- title: Light Paths (Cycles render settings)
+- publisher: Blender Foundation
+- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/light_paths.html
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: camera, reflection, transmission and shadow rays; glossy
+  and glass products need more bounces
+
+## S44
+- title: Runpod serverless pricing
+- publisher: Runpod
+- url: https://docs.runpod.io/serverless/pricing
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: per-second billing from worker start to stop, rounded up;
+  cold start is billed; flex workers scale to zero; storage is billed
+  apart
+
+## S45
+- title: GPU cloud pricing
+- publisher: Runpod
+- url: https://www.runpod.io/pricing
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: the 24 GB serverless class at 0.75 USD an hour, as read
+  into `matte-prices.ts` on 2026-12-10; a dated figure, read again
+  before any quote

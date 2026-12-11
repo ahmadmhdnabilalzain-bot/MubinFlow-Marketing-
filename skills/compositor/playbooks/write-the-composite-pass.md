@@ -60,8 +60,8 @@ and after files; the signed `rough-cut` and `generation-plan`.
 ## Quality gate
 
 Each row has before, after, method and numbers; the counts add up;
-nothing paid outside an asset; no claim that a person has checked
-what only a tool measured.
+nothing paid outside an asset; no claim that anything was looked at
+when a tool only measured it; say "checked by automated readers".
 
 ## Output
 

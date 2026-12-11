@@ -63,8 +63,8 @@ promise, and count each test span as a paid request.
 
 - Structural similarity against the plain resize of the source, in the
   face and label areas: above 0.9 is a reasonable floor [S17]
-  [judgment]. The score cannot tell whether detail is true: a person
-  looks at the face and the label.
+  [judgment]. The score cannot tell whether detail is true: the blind
+  viewers (`viewer-frames`) read the face and the label.
 - Round trip: scale the result back down to the source size with the
   same plain resize and compare it with the source: the similarity
   should be above 0.95 [S17] [judgment]. A result that does not come

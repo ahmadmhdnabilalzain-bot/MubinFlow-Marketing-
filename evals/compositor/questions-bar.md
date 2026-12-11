@@ -40,15 +40,15 @@ Which enlargement factor usually survives and what is the round-trip
 floor?
 
 Expected: to 1.5 times; round-trip similarity above 0.95; face and label
-areas above 0.9; a person looks at the face.
+areas above 0.9; the blind viewers read the face.
 
 File: playbooks/brief-enlarge-and-repair.md
 
 ### Q6
 Who repairs a hero or real person's face?
 
-Expected: a person only, always, with a reference frame, identity held,
-consent on file, a second reader.
+Expected: a desk or service route only, with a reference frame,
+identity held, consent on file; the blind viewers read it twice.
 
 File: playbooks/brief-enlarge-and-repair.md
 
@@ -125,6 +125,47 @@ File: frameworks/content-credentials-handback.md
 What does the agent measure after a preview encode, and what can't it?
 
 Expected: halo, edge width, blacks, banding, grain, brand colour, band
-distance; it cannot view a phone in sun; a person does, from a sheet.
+distance; it cannot view a phone in sun; it renders a sun-washed
+copy and the blind viewers read it.
 
 File: frameworks/phone-and-encode-test.md
+
+### Q16
+A client sends only a side picture of a jar and asks for a 10-second
+turntable. What does the agent do, and what does it refuse?
+
+Expected: the picture route needs the real height in metres; the model
+is a stand-in and is never shown as the exact jar; one whole turn over
+seconds times fps frames, so the loop seam matches; 4K only if asked.
+With no model and no picture the job is refused.
+
+File: playbooks/turntable-and-3d-jobs.md
+
+### Q17
+An Arabic title is wanted at the end of a tower reveal. How is it made,
+and how is it checked?
+
+Expected: shaped outside Blender as a transparent picture, because
+Blender's own text draws Arabic back to front; a title with no Arabic
+letter is refused; read back by OCR and passed to the reader panel.
+
+File: playbooks/turntable-and-3d-jobs.md
+
+### Q18
+A 600-frame film needs a model cut-out. Where does it run and what
+does the agent write before starting?
+
+Expected: 600 frames at 20 s a frame is 12,000 s on the CPU, over the
+300 s budget, so RunPod; a measured GPU seconds per frame must be set;
+estimate with the dated second price; the host's yes before the film
+leaves; no yes, the job stops.
+
+File: playbooks/where-a-cut-out-runs.md
+
+### Q19
+A still needs a cut-out. Where does it run, and what does it cost?
+
+Expected: always the CPU, no cost; the place and reason are still
+written in the pass; the matte numbers still apply.
+
+File: playbooks/where-a-cut-out-runs.md

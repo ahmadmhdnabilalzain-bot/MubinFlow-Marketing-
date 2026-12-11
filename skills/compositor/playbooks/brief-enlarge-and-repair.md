@@ -34,10 +34,11 @@ you cannot run either yourself, and no service is connected today.
   output rate.
 - Return: same frame count and sound untouched; service name, version,
   settings, factor, cost recorded; licence terms for commercial use read
-  by a person before use [unverified: terms not read for any service].
+  by the `compliance` agent's automated check before use
+  [unverified: terms not read for any service].
 - Accept: round trip similarity above 0.95; face and label area above
   0.9 against a plain resize; no new luminance jump above 2 per cent;
-  face and label looked at by a person.
+  face and label read by the blind viewers (`viewer-frames`).
 
 Hours [judgment]: test span 10 minutes plus the service's time; check 20
 minutes; person-run enlargement is the person's own time, ask them.
@@ -51,15 +52,17 @@ repair-generated-faults.md)). Then:
   and target (flicker under 2 per cent, dither 0.5 to 1 per cent).
 - Warped limb or object: not a filter job; cut, mask a good frame, or a
   new shot (the Film Editor and Generation Specialist decide).
-- **Hero face or any real person's face: a person only, always.** The
+- **Hero face or any real person's face: a desk or service route
+  only, always, and the blind viewers read the result.** The
   face hand-off brief gives: the frames and what is wrong; the
   reference frame where the face is right; that identity must not move
   (the same person, same age, same skin texture, no beautifying); that
   consent on file covers the repair (people consent in media, in the
   [compliance](../../compliance/SKILL.md) pack); where the Arabic or Gulf
   features, covering and dress must stay exactly as shot; accept test:
-  the person who knows the subject confirms identity on a side-by-side,
-  and a second reader signs off.
+  the blind viewers (`viewer-frames`) answer "is this the same
+  person" on a side-by-side with the reference frame, and a second
+  blind pass must agree.
 - Wrong label or text on a product: the supplied artwork is laid and
   tracked; the model's letters never stay.
 

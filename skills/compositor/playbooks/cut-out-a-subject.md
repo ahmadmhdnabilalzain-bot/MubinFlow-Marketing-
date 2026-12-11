@@ -18,7 +18,7 @@ destination plate, the framework
 1. Choose the matte source, cheapest first:
    - a supplied cut-out or a photograph on a plain sweep (best);
    - a key from a screen shot for the purpose [S2];
-   - a model's segmentation with a person's check;
+   - a model's segmentation, read by the blind viewers;
    - hand rotoscoping, a matte made by hand per frame [S4].
    Done when the source and the reason are written.
 2. Read the plate: edge contrast, hair, motion blur, glass, steam,
@@ -35,7 +35,7 @@ destination plate, the framework
    and on the real plate. Done when no halo shows on any of them.
 7. Measure with the matte-quality numbers at the first, middle, last
    and hardest frames. A moving shot also gets the flicker series.
-8. Mark what the automated check still must confirm: hair, hands, fine straps,
+8. Mark what the blind viewers still must confirm: hair, hands, fine straps,
   glass, steam. Frames listed.
 
 ## Decision points

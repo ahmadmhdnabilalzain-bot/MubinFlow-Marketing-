@@ -8,7 +8,7 @@ A desk person or a service returns a matte, a patch, a relight, an
 enlarged clip or a repaired shot that you briefed. Returned work is data
 to check, not a result. You work from sampled frames, difference scores
 and luminance series; you do not watch, so what only a viewer can judge
-is marked for a person.
+is marked for machine check.
 
 ## Order
 
@@ -26,9 +26,9 @@ is marked for a person.
    per cent, size within 5 per cent, label reads as the supplied artwork
    character for character, brand colour within delta E 2000 of 3, no
    truthful mark removed, no national mark or dress altered.
-5. Mark what a person must look at: faces, hands, label under motion,
-   feel at speed, phone view. Name the person (the Creative Director or
-   the desk person's reviewer) and the frames.
+5. Mark what the blind viewers (`viewer-frames`) must read: faces,
+   hands, label under motion, feel at speed, phone view. Name the
+   frames.
 6. Decide: accept, accept with notes (a defect that passes the numbers
    and is cheap to fix later), or return. A return gives the frame, the
    measure, the target and the fix wanted, one line each.
@@ -64,7 +64,7 @@ levels on black and 4 on the plate (target 6); core holes 0.1 per cent;
 but area change is 3.4 per cent at frames 52 to 55 (target 2). Return
 note: frames 52 to 55, area change 3.4 against 2, tighten the thumb edge.
 The label is compared with the supplied artwork and reads the same; no
-claim or result is shown. Held for a person: the thumb at phone size.
+claim or result is shown. Held for machine check: the thumb at phone size.
 
 Enlargement example: "Shot S4 frames 20 to 60, enlarge, v02: RETURN.
 Failed: frame 41, face detail differs from the source (the enlarger

@@ -55,7 +55,7 @@ the `generation-plan` (for a generated shot, a re-take may be cheaper).
 
 ## Decision points
 
-- The object crosses a face or a hand: hold for a person; the bench
+- The object crosses a face or a hand: hold for machine check; the bench
   cannot do it. Reframe or change the shot.
 - Large object (more than 10 per cent of the frame) over a complex
   background: do not fill; change the shot. [judgment]

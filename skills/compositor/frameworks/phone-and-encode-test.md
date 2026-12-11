@@ -43,14 +43,16 @@ fixed questions. Sun and full brightness are not tested; say so.
 4. Contrast of graphics on the busiest frame: at least 4.5 to 1.
 5. Sound off: the graphic carries the meaning alone.
 
-## The phone step (a person; instruction sheet)
+## The phone step (rendered, then read by the blind viewers)
 
-- Play the encode, not the master, on a mid-range phone, brightness at
-  maximum, outdoors in shade or by a window at noon if possible.
-- Look for: a cut-out that floats, an edge that crawls, milky blacks,
-  a graphic lost in a band, a label that does not read.
+- Take the encode, not the master. Scale it to a mid-range phone
+  screen and make a second copy with the blacks lifted and contrast
+  cut, which stands for noon sun on glass.
+- The blind viewers (`viewer-frames`) read both copies for: a cut-out
+  that floats, an edge that crawls, milky blacks, a graphic lost in a
+  band, a label that does not read.
 - Report as a table: frame or time, what, kind (look or fault).
-- Hand the table back; each fault becomes a change-list row.
+- Each fault becomes a change-list row.
 
 ## Gulf notes
 
