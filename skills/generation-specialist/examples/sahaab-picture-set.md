@@ -19,10 +19,10 @@ regulated sector: nothing here is a claim of approval or compliance.
 - id: sk-pic-1
 - purpose: P1, the reception, calm and bright, no people
 - kind: picture
-- model: GPT Image 2.6, Flare
-- why: a described interior with no real thing to keep true; Flare finds
-  the shot quickly and series of variants are its lane [S24][S1]; host
-  row for interiors, 2027-03-30
+- model: GPT Image 2.6, Sunburst
+- why: a described interior with no real thing to keep true; the best
+  photographic model, no cheaper draft first (`LEDGER.md` 4db) [S24][S1];
+  host row for interiors, 2027-03-30
 - promptData:
   - use: interior photograph for a vertical Instagram post
   - scene: a small private clinic reception in a Jumeirah villa
@@ -32,10 +32,10 @@ regulated sector: nothing here is a claim of approval or compliance.
   - clean: the lower third a plain pale floor, empty, no text
   - exclusions: no people, no text, no logos, no screens, no mirrors
 - references: none
-- settings: ratio 4:5; size 1K; quality medium; complexity default;
+- settings: ratio 4:5; size 1K; quality high; complexity default;
   background opaque; format PNG
 - after: none
-- estimate: 280000 (2 attempts of 140000, 2027-04-12)
+- estimate: 340000 (2 attempts of 170000, 2027-04-12)
 - accept:
   - no person, no text or logo, no mirror, no screen in frame
   - vertical lines vertical; one desk, one plant; light from the left
@@ -60,7 +60,7 @@ regulated sector: nothing here is a claim of approval or compliance.
   - exclusions: her face is not in the frame; no text, no logos
 - references: image 1: the client's serum bottle photograph, role: the
   bottle's shape and colour; do not use its background
-- settings: ratio 4:5; size 1K; quality medium; complexity default;
+- settings: ratio 4:5; size 1K; quality high; complexity default;
   background opaque; format PNG
 - after: none
 - estimate: 340000 (2 attempts of 170000, 2027-04-12)
@@ -136,7 +136,7 @@ the points scored (a face close enough to read, a claim, a comparison) and
 replaced by P3. Review on the production plan: change, 2027-04-11.
 
 ## Total
-- Total: 1480000, within the reserve of 2500000
+- Total: 1540000, within the reserve of 2500000
 - Over the reserve: Not applicable:
 
 ## Open items

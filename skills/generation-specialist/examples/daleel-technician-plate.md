@@ -16,7 +16,7 @@
 - purpose: A1, an empty villa doorway at 4 pm, the plate for the real
   technician
 - kind: picture
-- model: GPT Image 2.6, Flare
+- model: GPT Image 2.6, Sunburst
 - why: a plate with no real thing; the space for the real person is left
   empty so the composite needs no tracking [S1][S24]
 - promptData:

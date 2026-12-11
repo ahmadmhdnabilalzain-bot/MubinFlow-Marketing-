@@ -91,8 +91,10 @@ Judgment from the field, to be confirmed by your own bench
 2. `nsfw`: usually a reference image; replace it.
 3. Product warps: the reference is a low-resolution or cluttered
    photo. Supply a clean, evenly lit, front-on picture.
-4. Last frame ignored or odd: `end_image_url` only exists on
-   image-to-video; far-apart frames in 4 seconds force a jump cut,
+4. Last frame ignored or odd: the last frame is a field of image-to-video
+   on the API (`end_image_url`, schema note 2026-12-10 [S16]) and of
+   `omni_reference` on the host (`end_image`); text-to-video, video-edit
+   and video-extend have none. Far-apart frames in 4 seconds force a jump cut,
    so give 8 seconds or more [judgment].
 5. Edit changes too much: restate what must stay as well as what
    changes (prompting-video.md).
