@@ -25,7 +25,7 @@ async function ready(scope: string[], ...l: object[]) {
 describe("tiktok readSpend", () => {
   it("gives the port's entries for a link with ad reporting",
     async () => {
-      const r = await ready([...ALL, "ad.report"], item("2026-12-01"),
+      const r = await ready([...ALL, "4"], item("2026-12-01"),
         item("2026-12-02", "0.5"));
       const a: any = await r.connector.readSpend(CLIENT, ask as never);
       expect(a.ok).toBe(true);
@@ -35,6 +35,20 @@ describe("tiktok readSpend", () => {
       { platform: "tiktok-ads", campaign: "7001", day: "2026-12-02",
         reported: { value: "0.5", currency: "AED" } }]);
     });
+  it("accepts the consolidated-report scope on its own", async () => {
+    const r = await ready([...ALL, "44"], item("2026-12-01"));
+    const a: any = await r.connector.readSpend(CLIENT, ask as never);
+    expect(a.ok).toBe(true);
+  });
+  it("refuses the old guessed name and other report levels",
+    async () => {
+      for (const s of ["ad.report", "41", "2"]) {
+        const r = await ready([...ALL, s], item("2026-12-01"));
+        const a: any = await r.connector.readSpend(CLIENT,
+          ask as never);
+        expect(a).toMatchObject({ ok: false, code: "not-permitted" });
+      }
+    });
   it("refuses in words when the link lacks ad access", async () => {
     const r = await ready(ALL, item("2026-12-01"));
     const a: any = await r.connector.readSpend(CLIENT, ask as never);
@@ -43,7 +57,7 @@ describe("tiktok readSpend", () => {
       + "reconnect with ad access");
   });
   it("refuses another platform and an unknown advertiser", async () => {
-    const r = await ready([...ALL, "ad.report"]);
+    const r = await ready([...ALL, "4"]);
     expect(await r.connector.readSpend(CLIENT, { ...ask,
       platform: "x" } as never)).toMatchObject({ ok: false,
       code: "invalid-input" });
