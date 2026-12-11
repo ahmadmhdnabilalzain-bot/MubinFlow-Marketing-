@@ -11,7 +11,7 @@ export const shot = (o: Partial<Shot> = {}): Shot => ({
 });
 
 export const film = (o: Partial<FilmSpec> = {}): FilmSpec => ({
-  family: "seedance", mode: "text", aspect: "9:16", seconds: 5,
+  version: 1, family: "seedance", mode: "text", aspect: "9:16", seconds: 5,
   shots: [shot()], ending: "resolve",
   sound: { mode: "set", ambience: ["oven fan hum"] }, ...o,
 });

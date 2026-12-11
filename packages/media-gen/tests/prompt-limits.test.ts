@@ -48,3 +48,17 @@ describe("multi-shot and wan lengths", () => {
     expect(secondsText("wan")).toBe("2 to 30");
   });
 });
+
+describe("film spec version", () => {
+  it("refuses a version this build does not know", () => {
+    const r = buildPrompt({ ...film(), version: 2 as never });
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect(r.refusals[0]?.code).toBe("unknown-version");
+      expect(r.refusals[0]?.message).toContain("version 2");
+    }
+  });
+  it("takes version 1", () => {
+    expect(buildPrompt(film({ version: 1 })).ok).toBe(true);
+  });
+});
