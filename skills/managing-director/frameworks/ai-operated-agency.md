@@ -35,8 +35,8 @@ the agency's hand-off standard (`docs/standards/hand-offs.md`).
 Rules: new clients start at 0 for 30 days. Regulated sectors (health,
 finance, tax, legal, property) stay at 0 or 1 for all claims. Move up a
 level only after 60 days with first-time approval of 85% or more and no
-reportable error; drop a level after any published error that reaches
-the public. [judgment]
+reportable error; drop to level 0 after any published error that
+reaches the public (see accountability below). [judgment]
 
 Never automatic at any level: spend above a limit, a price or contract
 term, a reply to a complaint or to a medical, legal or financial
