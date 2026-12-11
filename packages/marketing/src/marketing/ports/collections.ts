@@ -44,7 +44,7 @@ import {
   MarketingPostJudgement, MarketingLearningNote, MarketingAlarm,
   marketingAlarmKey, MarketingTargetStanding,
   MarketingSignupOrder, MarketingSignupPayment, MarketingSignupInvoice,
-  MarketingSignupAccount, MarketingEffortRow,
+  MarketingSignupAccount, MarketingEffortRow, MarketingMeeting,
 } from "@payroll/contract";
 import { MarketingPlanShown } from "../services/plan-shown";
 
@@ -186,6 +186,8 @@ export const MARKETING_COLLECTIONS = {
     (r) => `${r.platform}/${r.measure}`),
   // One row for each finished task, written by the host (EF1).
   effort: def(MarketingEffortRow, (r) => r.task, true),
+  // An internal meeting (LEDGER 4dr): its call, its words, its close.
+  meeting: def(MarketingMeeting, (r) => r.id),
 } as const;
 
 /** The name of a collection. */

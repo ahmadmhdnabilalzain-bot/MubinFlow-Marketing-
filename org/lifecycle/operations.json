@@ -1,7 +1,8 @@
 {
   "note": "Needs, cadence and order of work; rules: hand-offs.md s4.",
   "stage": "operations",
-  "order": ["escalation", "sop", "ops-review", "agency-scorecard"],
+  "order": ["escalation", "sop", "ops-review", "agency-scorecard",
+    "meeting-notes"],
   "artifacts": {
     "escalation": {
       "needs": [],
@@ -32,6 +33,12 @@
         { "artifact": "ops-review", "status": "signed-off" }
       ],
       "cadence": "monthly",
+      "clientApproval": "none",
+      "release": false
+    },
+    "meeting-notes": {
+      "needs": [],
+      "cadence": "on-event",
       "clientApproval": "none",
       "release": false
     }

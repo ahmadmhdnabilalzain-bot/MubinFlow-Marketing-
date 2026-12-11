@@ -1208,6 +1208,17 @@
         "gulf-reader",
         "quality-reviewer"
       ]
+    },
+    {
+      "id": "meeting-notes",
+      "name": "Notes of an internal meeting: decisions, actions, dissent",
+      "stage": "operations",
+      "inProduct": true,
+      "producer": "project-manager",
+      "consumers": [
+        "all"
+      ],
+      "signOff": null
     }
   ]
 }

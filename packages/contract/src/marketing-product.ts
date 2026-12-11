@@ -77,6 +77,7 @@ export const MARKETING_SERVICES = [
       "client-update",
       "escalation",
       "sop",
+      "meeting-notes",
     ],
   },
   {

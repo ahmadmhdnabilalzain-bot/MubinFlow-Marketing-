@@ -222,6 +222,7 @@ const SELF = ["once", "monthly", "weekly", "quarterly"];
 const BY_EVENT: Record<string, string> = {
   "work-request": "a client's request (the host's `client-request`)",
   escalation: "a deauthorisation or a data deletion (the host's events)",
+  "meeting-notes": "the host, when a chair closes a meeting",
 };
 const BY_PERSON: Record<string, string> = {
   "change-order": "the account manager, when a request goes past scope",

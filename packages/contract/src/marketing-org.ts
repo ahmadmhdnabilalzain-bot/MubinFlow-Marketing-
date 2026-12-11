@@ -122,6 +122,7 @@ export const MarketingArtifactId = z.enum([
   "service-update",
   "logo-brief",
   "logo-routes",
+  "meeting-notes",
 ]);
 export type MarketingArtifactId = z.infer<typeof MarketingArtifactId>;
 
@@ -1492,6 +1493,17 @@ export const MARKETING_ARTIFACTS = [
     signOff: "creative-director",
     approval: null,
   },
+  {
+    id: "meeting-notes",
+    name: "Notes of an internal meeting: decisions, actions, dissent",
+    stage: "operations",
+    producer: "project-manager",
+    inProduct: true,
+    consumers: "all",
+    reviewers: [],
+    signOff: null,
+    approval: null,
+  },
 ] as const;
 
 /** The stages of a client, with the steps of each. */
@@ -1671,4 +1683,5 @@ export const MARKETING_STAGE_FILE = {
   "service-update": "results",
   "logo-brief": "onboarding",
   "logo-routes": "production",
+  "meeting-notes": "results",
 } as const;

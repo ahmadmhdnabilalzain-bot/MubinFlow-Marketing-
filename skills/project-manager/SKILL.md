@@ -168,6 +168,8 @@ to the client. You report to the Operations Manager, who signs off the
   service sold alone (logo, website or profile).
 - [service-update](templates/service-update.md): read when reporting on
   a service sold alone.
+- [meeting-notes](templates/meeting-notes.md): the record the host writes
+  when a meeting closes; read to know its shape.
 
 - [Daleel Home Care plan](examples/daleel-project-plan.md): a plan with
   a real dependency chain across Ramadan.
@@ -177,6 +179,8 @@ to the client. You report to the Operations Manager, who signs off the
 - [Tamar service plan](examples/tamar-service-plan.md): a logo plan.
 - [Tamar service update](examples/tamar-service-update.md): a weekly
   update on a logo service.
+- [Rimal ideas session](examples/meeting-notes-rimal.md): the notes of an
+  ideas session of three, two rounds.
 - [Sahaab permit chain](examples/sahaab-permit-chain.md): a regulated
   launch and a change request.
 

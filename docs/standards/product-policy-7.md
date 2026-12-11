@@ -61,6 +61,12 @@ Client approval: none. Release: no.
 Screen: none.
 Needs: none.
 
+#### `meeting-notes`
+Service: always. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: none.
+
 #### `content-calendar`
 Service: organic-social. Cadence: monthly.
 Client approval: always. Release: yes, by person.

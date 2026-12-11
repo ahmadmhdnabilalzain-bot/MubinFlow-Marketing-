@@ -530,6 +530,14 @@ export const MARKETING_LIFECYCLE = {
     release: false,
     feeds: [],
   },
+  "meeting-notes": {
+    stage: "operations",
+    needs: [],
+    cadence: "on-event",
+    clientApproval: "none",
+    release: false,
+    feeds: [],
+  },
   "performance-dashboard": {
     stage: "optimisation",
     needs: [{ artifact: "measurement-plan", status: "signed-off" }],
@@ -1347,7 +1355,13 @@ export const MARKETING_ORDER = {
     "resource-confirmation",
     "logo-brief",
   ],
-  operations: ["escalation", "sop", "ops-review", "agency-scorecard"],
+  operations: [
+    "escalation",
+    "sop",
+    "ops-review",
+    "agency-scorecard",
+    "meeting-notes",
+  ],
   optimisation: [
     "performance-dashboard",
     "performance-report",

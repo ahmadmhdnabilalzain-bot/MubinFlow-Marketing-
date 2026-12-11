@@ -12,6 +12,7 @@ import {
   marketingReadView, type MarketingView,
 } from "./orchestrator-facts";
 import { marketingTakeBatch } from "./orchestrator-batch";
+import { marketingMeetingTurn } from "./orchestrator-meeting";
 import { marketingExpertApprovals } from "./queue-expert";
 import { marketingConsultSteps } from "./orchestrator-consult";
 import { marketingFigureSteps } from "./orchestrator-figures";
@@ -93,6 +94,9 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       const ex = await marketingExpertApprovals(ports, v.view, w.waiting);
       w.held = ex.held;
       if (ex.approved > 0) continue;
+      const mt = await marketingMeetingTurn(e, client, period, w, batch);
+      if (mt === "bound") return marketingOk({ walk: w });
+      if (mt === "went") continue;
       const todo = (options.order ?? ((x) => [...x]))(
         marketingRoundsHold(v.view.docs,
           s.steps.filter((x) => isAgent(x) && inside(x))));

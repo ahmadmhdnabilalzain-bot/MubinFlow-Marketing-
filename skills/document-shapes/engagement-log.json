@@ -358,7 +358,8 @@
           "service-plan",
           "service-update",
           "logo-brief",
-          "logo-routes"
+          "logo-routes",
+          "meeting-notes"
         ]
       },
       "__schema2": {"type": "string", "format": "date"},

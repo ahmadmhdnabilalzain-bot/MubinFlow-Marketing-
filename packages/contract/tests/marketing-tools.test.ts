@@ -38,7 +38,9 @@ describe("MARKETING_TOOLS", () => {
       "consult_answer", "escalate", "film_finish", "hour_to_post",
       "intake_read", "learning_note", "lesson_decide", "lesson_list",
       "lesson_propose", "media_make", "media_render",
-      "message_send", "platform_read", "public_read", "release_request",
+      "meeting_call", "meeting_close", "meeting_contribute",
+      "meeting_read", "message_send", "platform_read", "public_read",
+      "release_request",
       "reply_send", "review_record", "signoff_decide", "site_look",
       "site_speed", "site_survey", "social_report", "spend_watch",
       "targets_project", "task_update", "web_capture", "web_read"]);

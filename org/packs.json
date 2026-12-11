@@ -64,7 +64,8 @@
         "status-report",
         "task-log",
         "service-plan",
-        "service-update"
+        "service-update",
+        "meeting-notes"
       ]
     },
     "operations-manager": {
