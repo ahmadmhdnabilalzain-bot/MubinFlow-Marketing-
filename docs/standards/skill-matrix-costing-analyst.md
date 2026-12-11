@@ -28,13 +28,16 @@ Tools named here:
   `skills/costing-analyst/sources.md`, read on the day.
 
 The agent counts as built only when every row has passed and the owner
-has seen the proof work (4en). Today no row has had that step. The
-engine tests were read, not run, in the sandbox that wrote this file
-(no dependencies installed); the lead re-runs them.
+has seen the proof work (4en). Today no row has had that step.
+
+Round 49 (audit): the engine suite
+(129 files, 2568 tests), the marketing suite (146 files, 1760 tests),
+signup (21) and `node --test tools/run-costs.test.mjs` (2) were run
+and passed; the rows below were re-read against their pass lines.
 
 ## Summary of state
 
-Built: 4 rows. Partly built: 5. Not built: 0. Rows: 9.
+Built: 4 rows. Partly built: 7. Not built: 1. Rows: 12.
 
 ## Rows
 
@@ -98,12 +101,15 @@ Built: 4 rows. Partly built: 5. Not built: 0. Rows: 9.
 - Measured by: cost parts and the cost sheet checklist.
 - Pass line: parts add to the row total with 0 difference; retries
   are shown as their own line; a row with a part missing is refused.
-- State: built
+- State: partly built
 - Backed by: packages/engine/src/marketing/cost-parts.ts,
   packages/engine/tests/marketing/cost-parts.test.ts,
   skills/costing-analyst/frameworks/retries-and-rejects.md,
   skills/costing-analyst/checklists/cost-sheet-checks.md
-- Gap: none for the sum. The retry rate is a stated assumption.
+- Gap: the parts add up and a part missing or stale is refused
+  (tests pass). No test or code shows retries as their own line or
+  applies a reject rate; that is written by hand. The retry rate is a
+  stated assumption. Downgraded from built in round 49.
 
 ### K05. Shared and fixed cost
 
@@ -134,8 +140,10 @@ Built: 4 rows. Partly built: 5. Not built: 0. Rows: 9.
   skills/costing-analyst/playbooks/cost-the-post-mix.md,
   skills/costing-analyst/examples/package-daily.md,
   skills/costing-analyst/templates/review-cost-sheet.md
-- Gap: the sheet is a template filled by the agent; no code builds it
-  from a plan and no recompute trial has run.
+- Gap: the sheet is a template filled by the agent. Code sizes what a
+  budget holds from the stored records (plan-size, plan-sizing: 17
+  engine tests and the marketing sizing tests pass) but does not
+  write the package's cost sheet, and no recompute trial has run.
 
 ### K07. Currency and rounding
 
@@ -148,7 +156,11 @@ Built: 4 rows. Partly built: 5. Not built: 0. Rows: 9.
 - State: partly built
 - Backed by: skills/costing-analyst/frameworks/currency-and-rounding.md,
   packages/engine/src/marketing/money-views.ts
-- Gap: no conversion function; the rate source is read by hand.
+- Gap: the conversion exists and is exact: `marketingUsdToFils` turns
+  provider cost times a factor into fils, half up, in one step, and
+  returns null past what money holds (plan-size tests pass; the meter
+  records each call from the day's rate). The rate itself and its
+  date are entered by hand; no rate is read from a source.
 
 ### K08. Variance against actual spend
 
@@ -162,7 +174,9 @@ Built: 4 rows. Partly built: 5. Not built: 0. Rows: 9.
 - Backed by: tools/run-costs.mjs, tools/run-costs.test.mjs,
   skills/costing-analyst/playbooks/monthly-variance-check.md
 - Gap: the tool reads cost; it does not compare with a sheet or flag a
-  10 percent move.
+  10 percent move. The marketing meter records each paid call in
+  dirhams once and settles a piece to the fil (meter tests pass), so
+  actuals per client exist; no code sets them against the estimate.
 
 ### K09. Margin and the owner's view
 
@@ -180,3 +194,57 @@ Built: 4 rows. Partly built: 5. Not built: 0. Rows: 9.
   skills/costing-analyst/playbooks/monthly-variance-check.md
 - Gap: no trial on a real month; the pack does not yet tell the
   costing analyst to call this function, so the proof is the engine's.
+  No agent tool exposes it.
+
+### K10. What the client is charged: tiers, month and VAT
+
+- Mastery: the client's price is a week times 30 over 7, floored, with
+  lines, boosting and services adding to a total and 5 percent VAT
+  taken once, in whole fils.
+- Proof task: price a tier month and a boosting sum; add VAT; split
+  the invoice.
+- Measured by: signup money tests; engine money-views tests.
+- Pass line: lines, boosting, services and VAT agree to the fil; no
+  float drift; net plus tax equals gross.
+- State: built
+- Backed by: packages/signup/src/money.ts,
+  packages/signup/src/tiers.ts,
+  packages/signup/tests/parts.test.ts,
+  packages/engine/src/marketing/money-views.ts,
+  packages/engine/tests/marketing/money-views.test.ts
+- Gap: none for the arithmetic. The multiplier of K01 and the tier
+  prices are not read from each other by any check.
+
+### K11. Media rates and reach planning
+
+- Mastery: plans paid reach from the rate for a thousand people, a
+  click or a result, by platform and segment, and refuses a rate that
+  gives neither.
+- Proof task: work reach from impressions, from clicks, and from a row
+  that gives neither; keep two segments apart.
+- Measured by: engine rates-table tests; the targets tests.
+- Pass line: impressions work at the three rates; a rate giving
+  neither is refused; segments never mix; a lapsed quote is refused.
+- State: partly built
+- Backed by: packages/engine/src/marketing/rates-reach.ts,
+  packages/engine/src/marketing/rates-table.ts,
+  packages/engine/tests/marketing/rates-table.test.ts,
+  skills/uae-media-buying/SKILL.md
+- Gap: the tests pass on fixture rates; no UAE or Saudi platform rate
+  is read from a live page or quote; no rate is checked against the
+  buying pack's ranges.
+
+### K12. Agency price benchmarks for the Gulf
+
+- Mastery: knows what UAE agencies and freelancers charge for each
+  service, so a package is neither under the floor nor out of the
+  market, and says so with sources.
+- Proof task: place the five-platform retainer against three
+  published Gulf price ranges.
+- Measured by: none yet.
+- Pass line: each benchmark has a source, a date and a unit; the
+  package is placed above, inside or below the range with the figure.
+- State: not built
+- Backed by: skills/costing-analyst/sources.md
+- Gap: the pack lists provider price pages only; no benchmark source,
+  no reading tool, no placement check. M.

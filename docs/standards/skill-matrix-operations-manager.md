@@ -23,9 +23,13 @@ The agent counts as built only when every row has passed against the
 work of a leading agency and the owner has seen the proof work (4en).
 Today no row has had that last step.
 
+Re-marked in round 49 (audit): the engine, marketing, watch, queue
+and runner suites were run and passed. Ledger 4er stands: no person
+is in the loop; a client note is sent by the system after its check.
+
 ## Summary of state
 
-Built: 3 rows. Partly built: 6. Not built: 1. Rows: 10.
+Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
 
 ## Rows
 
@@ -44,6 +48,10 @@ Built: 3 rows. Partly built: 6. Not built: 1. Rows: 10.
   skills/operations-manager/playbooks/capacity-planning.md,
   skills/operations-manager/frameworks/utilisation-queues.md
 - Gap: the meters are proven; the plan choice has no scored run.
+  Newer: `agency-load.ts` gives each agent's utilisation from the task
+  log and flags a load above 80 percent. It has no test file of its
+  own (agency-check and agency-flow tests reach it) and no agent tool
+  calls it.
 - Reference: Little's law and queue theory in Reinertsen, Principles
   of Product Development Flow; Goldratt, The Goal.
 
@@ -60,8 +68,10 @@ Built: 3 rows. Partly built: 6. Not built: 1. Rows: 10.
 - Backed by: skills/operations-manager/playbooks/bottleneck.md,
   skills/operations-manager/frameworks/theory-of-constraints.md,
   skills/operations-manager/examples/bottleneck-tharwa.md
-- Gap: no code reads a log for the constraint; no before and after
-  measured.
+- Gap: no code names the constraint or the longest queue. Newer
+  `agency-flow.ts` gives lead and cycle time, throughput, work in
+  progress, rework and release queue age from the log (tested, pass),
+  the base of a constraint reading; no before and after measured.
 
 ### OM03. Spend control and cost per piece
 
@@ -152,7 +162,8 @@ Built: 3 rows. Partly built: 6. Not built: 1. Rows: 10.
   the client note.
 - Measured by: incident playbook; engine attempts and flags tests.
 - Pass line: every point holds: contained within the stated time; the client
-  note is sent by a person; the record lists cause, fix and rule changed.
+  note is sent by the system after its check, with the owner told; the
+  record lists cause, fix and rule changed.
 - State: partly built
 - Backed by: packages/engine/tests/marketing/attempts.test.ts,
   skills/operations-manager/playbooks/incident-response.md,
@@ -182,9 +193,72 @@ Built: 3 rows. Partly built: 6. Not built: 1. Rows: 10.
 - Measured by: engine agency-margin tests; ops review checklist.
 - Pass line: margins are exact; a cost with no revenue is shown apart;
   each cut names its saving and its risk.
-- State: not built
+- State: partly built
 - Backed by: packages/engine/tests/marketing/agency-margin.test.ts,
+  packages/engine/tests/marketing/cost-parts.test.ts,
   skills/operations-manager/frameworks/agency-financials.md,
   skills/operations-manager/playbooks/cost-control.md
-- Gap: margins are proven; no tool reads tool and licence costs across
-  accounts, so the cut list has no measure.
+- Gap: margins are exact and a cost with no revenue is shown apart
+  (tests pass); run cost by role is read by tools/run-costs.mjs. No
+  tool reads tool and licence costs across accounts, so a cut names no
+  saving or risk by code.
+
+### OM11. What the operator watches: alerts, queue and vendors
+
+- Mastery: sees a late queue, a refusing vendor or a lapsing key from
+  data, raises each cause once, and logs ids only.
+- Proof task: run the hard day through the watch rules, then a quiet
+  day, a changed rule and a failed send.
+- Measured by: watch tests; queue and runner tests.
+- Pass line: a quiet day finds nothing; each cause is found and raised
+  once; a failed send retries without raising again; no secret or
+  client word reaches a log; a unit over a client's budget is held.
+- State: partly built
+- Backed by: packages/watch/src/rules.ts,
+  packages/watch/src/alerts.ts,
+  packages/watch/tests/log.test.ts,
+  packages/queue/src/budget.ts,
+  packages/runner/src/runner.ts
+- Gap: watch (23), queue (34 pass, 2 skipped) and runner (43 pass, 1
+  skipped) pass on fakes; no live notifier or queue was watched
+  through a real day; the agent has no tool to read alerts.
+
+### OM12. Provider accounts, balances and vendors
+
+- Mastery: every provider (generation, voice, data, hosting) has an
+  owner, a funded balance and a stated fallback; a refusing vendor is
+  routed round, never guessed.
+- Proof task: size each provider's balance for a month; mark a vendor
+  that refuses and a key about to lapse.
+- Measured by: engine funding tests; watch rules tests.
+- Pass line: the need is the most the rules allow, rounded up to a
+  millionth; a refusing vendor and a lapsing key are marked once; the
+  fallback is named in the SOP.
+- State: partly built
+- Backed by: packages/engine/src/marketing/funding.ts,
+  packages/engine/tests/marketing/funding.test.ts,
+  packages/host-prod/src/vendors.ts,
+  packages/watch/src/rules.ts,
+  skills/operations-manager/playbooks/vendors-freelancers.md
+- Gap: sums and marks are proven; no live balance is read; a
+  fallback per provider is not checked by any tool.
+
+### OM13. Client data, retention and erasure
+
+- Mastery: holds only the data the work needs, keeps each client's
+  rows apart, ends access when work ends, and erases on request in
+  the time the law gives.
+- Proof task: show a session only its own client's rows; erase a
+  client and list what remains and why.
+- Measured by: queue isolation tests; marketing secrets tests.
+- Pass line: a session sees only its client's rows; no secret appears
+  in output; an erasure removes every row and file of the client or
+  names what it keeps and why.
+- State: partly built
+- Backed by: packages/queue/src/isolation.ts,
+  packages/marketing/tests/marketing/secrets-never.test.ts,
+  skills/operations-manager/frameworks/access-management.md,
+  skills/compliance/SKILL.md
+- Gap: isolation and secrets are proven; no erasure, export or
+  retention code exists; the pack has no retention schedule. Links
+  to AM13. No claim of compliance with any law is made.

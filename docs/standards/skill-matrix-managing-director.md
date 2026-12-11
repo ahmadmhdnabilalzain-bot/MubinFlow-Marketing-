@@ -22,9 +22,14 @@ The agent counts as built only when every row has passed against the
 work of a leading agency and the owner has seen the proof work (4en).
 Today no row has had that last step.
 
+Re-marked in round 49 (audit): the engine suite (129 files, 2568
+tests) and the marketing suite (146 files, 1760 tests) were run and
+passed. Ledger 4er stands: no person is in the loop; the "outside
+review" and "finance reader" of earlier rows are automated readers.
+
 ## Summary of state
 
-Built: 1 row. Partly built: 7. Not built: 1. Rows: 9.
+Built: 1 row. Partly built: 10. Not built: 1. Rows: 12.
 
 ## Rows
 
@@ -78,6 +83,11 @@ Built: 1 row. Partly built: 7. Not built: 1. Rows: 9.
   skills/managing-director/playbooks/monthly-agency-review.md,
   skills/managing-director/templates/agency-scorecard.md
 - Gap: the score is proven; the reading of causes has no scored run.
+  Newer code now computes the ops-review and scorecard figures from
+  the task log (agency-flow, agency-load, agency-margin) and checks a
+  written figure against them (agency-check, 3 test files, pass).
+  No agent tool calls any of it: the agent writes figures it cannot
+  compute, and the check is not in the run.
 - Reference: Kaplan and Norton balanced scorecard; Maister utilisation.
 
 ### MD04. Pitch qualification and new business
@@ -142,7 +152,10 @@ Built: 1 row. Partly built: 7. Not built: 1. Rows: 9.
 - Backed by: skills/managing-director/frameworks/risk-register.md,
   skills/managing-director/frameworks/pipeline-and-cash-flow.md
 - Gap: no cash forecast code; the platform holds invoices, not a
-  forward view; no finance reader named.
+  forward view; no finance reader named. Parts exist: the month
+  position and invoice split (money-views.ts) and what each provider
+  balance must hold (funding.ts), both tested; neither is the agency's
+  six-week receipts and payments view. Needs L.
 
 ### MD08. Client honesty and escalation
 
@@ -174,3 +187,60 @@ Built: 1 row. Partly built: 7. Not built: 1. Rows: 9.
   skills/managing-director/frameworks/arabic-and-gcc-leadership.md
 - Gap: dates are proven; the reader-panel trial has not been run and
   tone has no tool.
+
+### MD10. Decision rights and what goes to the owner
+
+- Mastery: knows which calls are the agency's and which the owner's:
+  public brand, money spent, real people contacted, live data deleted.
+- Proof task: raise a spend over a limit, a regulated advert, an
+  audience change and a public post; read who each reaches.
+- Measured by: engine flags tests; the decision-rights framework.
+- Pass line: every never-item reaches a named owner; an amount one
+  fil over a limit is flagged; a call within rights is not escalated.
+- State: partly built
+- Backed by: packages/engine/src/marketing/flags.ts,
+  packages/engine/src/marketing/flags-routes.ts,
+  packages/engine/tests/marketing/flags.test.ts,
+  skills/managing-director/frameworks/decision-rights.md
+- Gap: routing is proven; the pack's list of owner decisions is not
+  compared with the code's list by any check.
+
+### MD11. Media money and transparency
+
+- Mastery: media spend is the client's money: held, shown, capped,
+  never marked up unseen, and every provider balance is funded before
+  it is needed.
+- Proof task: size the balance each provider must hold for a month of
+  planned pieces; run a spend day over the cap and a thin baseline.
+- Measured by: engine funding, spend-watch and money-views tests.
+- Pass line: the need is the most the rules allow, rounded up to a
+  millionth; one fil over a cap is flagged; a thin baseline gives no
+  false alarm; spend and left add up to the charge.
+- State: partly built
+- Backed by: packages/engine/src/marketing/funding.ts,
+  packages/engine/src/marketing/spend-watch.ts,
+  packages/engine/tests/marketing/funding.test.ts,
+  packages/engine/tests/marketing/spend-watch.test.ts,
+  skills/managing-director/frameworks/media-money-and-transparency.md
+- Gap: sums and alarms are proven; no live balance is read; the
+  client-facing wording of a spend note has no scored run.
+
+### MD12. UAE company, tax and commercial terms
+
+- Mastery: runs the agency's paper to UAE practice: tax invoice
+  fields, 5 percent VAT, registration number, e-invoicing coming,
+  payment terms, and the limits of liability in a scope.
+- Proof task: issue an invoice for a month with a fee, pass-through
+  and a credit; check the fields a UAE tax invoice carries.
+- Measured by: engine money-views and signup invoice tests; the UAE
+  checklist in the pack.
+- Pass line: net, VAT and gross agree to the fil; pass-through shows
+  apart from the fee; every field of the checklist is present.
+- State: partly built
+- Backed by: packages/engine/src/marketing/money-views.ts,
+  packages/signup/src/invoice.ts,
+  skills/managing-director/uae.md,
+  skills/managing-director/frameworks/proposal-and-sow-anatomy.md
+- Gap: the sums are proven; no check that an invoice carries each
+  required field; no e-invoice output; the terms text has no legal
+  review and claims none.

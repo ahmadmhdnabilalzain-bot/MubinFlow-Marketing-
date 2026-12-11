@@ -21,9 +21,14 @@ The agent counts as built only when every row has passed against the
 work of a leading agency and the owner has seen the proof work (4en).
 Today no row has had that last step.
 
+Re-marked in round 49 (audit): the engine, marketing, watch and queue
+suites were run and passed. Ledger 4er stands: no person is in the
+loop; "a reader" is an automated reader and the client is chased by
+the system.
+
 ## Summary of state
 
-Built: 3 rows. Partly built: 5. Not built: 1. Rows: 9.
+Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 
 ## Rows
 
@@ -40,6 +45,8 @@ Built: 3 rows. Partly built: 5. Not built: 1. Rows: 9.
   skills/project-manager/frameworks/estimation-norms.md,
   packages/engine/tests/marketing/plan-sizing.test.ts
 - Gap: sizing code is proven; estimates have no actuals to compare.
+  The log of actuals now exists as code (agency-items, agency-flow);
+  no check sets an estimate against a finished item's cycle time.
 - Reference: PMI Practice Standard for WBS; reference-class method.
 
 ### PM02. Schedule and critical path
@@ -104,7 +111,8 @@ Built: 3 rows. Partly built: 5. Not built: 1. Rows: 9.
 - Backed by: skills/project-manager/playbooks/change-control.md,
   skills/project-manager/frameworks/risk-register.md,
   packages/engine/tests/marketing/proposal.test.ts
-- Gap: sums proven; no live change run.
+- Gap: sums proven; no live change run. `marketingChangeOrderPrice`
+  is reached by no service or tool, only by tests.
 
 ### PM06. Client input chasing
 
@@ -118,9 +126,10 @@ Built: 3 rows. Partly built: 5. Not built: 1. Rows: 9.
 - State: partly built
 - Backed by: packages/engine/tests/marketing/schedule-check.test.ts,
   skills/project-manager/playbooks/client-input-chasing.md
-- Gap: the re-plan is proven; the chase has no timer or tool, and
-  wording has no scored run. The silence tests cover release by
-  silence only.
+- Gap: the re-plan is proven; wording has no scored run. The chase
+  has a daily digest and one alert per cause (watch, 23 tests pass)
+  for overdue and at-risk tasks, but no ladder of dated steps to the
+  client. The silence tests cover release by silence only.
 
 ### PM07. Meetings and notes
 
@@ -134,7 +143,10 @@ Built: 3 rows. Partly built: 5. Not built: 1. Rows: 9.
 - Backed by: skills/project-manager/playbooks/meeting-kickoff.md,
   skills/project-manager/templates/meeting-notes.md,
   skills/project-manager/examples/meeting-notes-rimal.md
-- Gap: no reader trial; no live meeting.
+- Gap: no reader trial. The product's meeting is agents in two blind
+  rounds and a close that writes notes and makes tasks (marketing
+  mt1-meeting tests pass); the tasks carry an owner, not shown to
+  carry a date. The pack still describes a call with people.
 
 ### PM08. Pre-delivery gate and launch
 
@@ -163,8 +175,51 @@ Built: 3 rows. Partly built: 5. Not built: 1. Rows: 9.
 - Measured by: delivery metrics framework; second reader.
 - Pass line: every point holds: each metric computed from the log; each rule
   traces to a miss; the next plan changes by it.
-- State: not built
-- Backed by: skills/project-manager/playbooks/retrospective.md,
+- State: partly built
+- Backed by: packages/engine/src/marketing/agency-flow.ts,
+  packages/engine/src/marketing/agency-items.ts,
+  packages/engine/tests/marketing/agency-flow.test.ts,
+  skills/project-manager/playbooks/retrospective.md,
   skills/project-manager/frameworks/delivery-metrics.md
-- Gap: no code reads a task log for on-time or rework; no run has
-  changed a later plan.
+- Gap: lead and cycle time, throughput, rework and first-attempt
+  share are computed from the task log (tests pass). On-time against
+  the promised date and cost against plan are not; no rule is
+  written from a miss and no later plan was changed by one.
+
+### PM10. What is late: the daily digest
+
+- Mastery: tells the owner each morning what is overdue or at risk,
+  worst first, one alert per cause, with no client words in the log.
+- Proof task: run a task list with overdue, at-risk and moved-deadline
+  tasks through two days.
+- Measured by: watch digest and alert tests.
+- Pass line: overdue and at-risk tasks come worst first; one digest a
+  day and one alert per cause; a moved deadline is a new cause; a
+  list that is not connected is said so.
+- State: partly built
+- Backed by: packages/watch/src/digest-build.ts,
+  packages/watch/src/alerts.ts,
+  packages/watch/tests/digest.test.ts,
+  skills/project-manager/playbooks/client-input-chasing.md
+- Gap: proven on a fake task list; not run against the live task log;
+  the digest is sent to the owner and not to the project's agents.
+
+### PM11. Batches and the queue at scale
+
+- Mastery: plans many clients' work at once so no client's budget,
+  provider limit or review seat is passed, and a held unit says why.
+- Proof task: queue units for two clients over a provider limit and
+  one client's budget; read what runs, waits and is held.
+- Measured by: queue and runner tests.
+- Pass line: a unit that would pass a client's budget is held with
+  the reason; a full limit puts a unit back with its time; a thrown
+  run fails with its cause; a client sees only its rows.
+- State: partly built
+- Backed by: packages/queue/src/execute.ts,
+  packages/queue/src/limits.ts,
+  packages/queue/src/budget.ts,
+  packages/marketing/src/marketing/services/queue-batch.ts,
+  skills/project-manager/frameworks/critical-path-and-buffers.md
+- Gap: queue (34 pass, 2 skipped) passes on fakes; no run at the aim
+  of 50 new clients a day; no estimate of the day's load before it
+  starts; the schedule code does not read the queue.

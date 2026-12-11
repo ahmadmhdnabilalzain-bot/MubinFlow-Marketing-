@@ -24,9 +24,15 @@ The agent counts as built only when every row has passed against the
 work of a leading agency and the owner has seen the proof work (4en).
 Today no row has had that last step.
 
+Re-marked in round 49 (audit): the engine, marketing, intake-reader,
+signup, field-library and reader-panel suites were run and passed.
+Ledger 4er stands: no person is in the loop. The pack still speaks of
+calls, a kickoff meeting and a signed contract (`tools.md` says the
+product has none); those rows are judged on the on-screen flow.
+
 ## Summary of state
 
-Built: 3 rows. Partly built: 5. Not built: 1. Rows: 9.
+Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
 
 ## Rows
 
@@ -77,6 +83,9 @@ Built: 3 rows. Partly built: 5. Not built: 1. Rows: 9.
   packages/intake-reader/tests/read.test.ts,
   packages/intake-reader/tests/order.test.ts,
   skills/client-onboarding/playbooks/collect-access-assets.md
+- Gap: the text, sheet and Word reads run keyless and pass (14 tests).
+  A scanned page or a picture needs the model; its live test is
+  skipped, so that half is proven on recorded answers only.
 
 ### CO04. Regulated and prohibited sectors
 
@@ -122,7 +131,8 @@ Built: 3 rows. Partly built: 5. Not built: 1. Rows: 9.
 - Backed by: skills/client-onboarding/frameworks/platform-access-models.md,
   skills/client-onboarding/templates/access-checklist.md,
   skills/client-onboarding/examples/daleel-access-checklist.md
-- Gap: no trial against a real account set-up.
+- Gap: no trial against a real account set-up. Fourteen connect-*
+  packages hold the link code and tests; none ran on a live account.
 
 ### CO07. Baseline snapshot
 
@@ -136,7 +146,8 @@ Built: 3 rows. Partly built: 5. Not built: 1. Rows: 9.
 - Backed by: skills/client-onboarding/playbooks/baseline-snapshot.md,
   skills/client-onboarding/examples/visibility-baseline-worked.md,
   packages/engine/tests/marketing/figures.test.ts
-- Gap: no re-find trial against live pages.
+- Gap: no re-find trial against live pages. The projection, rivals
+  study and phase-1 page exist (see CO11) but run on recorded data.
 
 ### CO08. Kickoff and hand-off
 
@@ -161,8 +172,73 @@ Built: 3 rows. Partly built: 5. Not built: 1. Rows: 9.
 - Measured by: engine Arabic first tests; the reader panel.
 - Pass line: no direction, numeral or term fault; reader accepts every
   question with no change.
-- State: not built
+- State: partly built
 - Backed by: packages/engine/tests/marketing/arabic-first.test.ts,
-  skills/client-onboarding/uae.md
-- Gap: faults are detected by code; no Arabic intake has been run and
-  read by the reader panel.
+  skills/client-onboarding/uae.md,
+  packages/reader-panel/tests/panel.test.ts,
+  packages/arabic-check/tests/check.test.ts
+- Gap: faults are detected by code (run, pass); the reader panel and
+  the machine Arabic checks exist and pass on recorded answers. No
+  Arabic intake has been run end to end and read live (waits for the
+  key, 4er).
+
+### CO10. Sign-up, terms and first payment
+
+- Mastery: a new client proves an e-mail, accepts the terms, picks a
+  tier and pays on a hosted page, with no step a stranger can skip.
+- Proof task: run the sign-up flow with a fake mail, a fake payment
+  page, a refused payment and a repeated callback.
+- Measured by: signup tests; pay-telr and pay-stripe tests.
+- Pass line: no order opens without a proven e-mail, accepted terms
+  and a verified payment; a repeated callback opens one order; an
+  amount that differs is refused.
+- State: partly built
+- Backed by: packages/signup/src/flow.ts,
+  packages/signup/src/gate.ts,
+  packages/signup/src/callback.ts,
+  packages/pay-telr/src/verify.ts,
+  packages/pay-stripe/src/index.ts
+- Gap: signup (21 tests) and pay-telr (28 pass, 1 skipped) pass on
+  fakes; no payment was taken on a live Telr or Stripe account; the
+  terms text has no legal review and claims none.
+
+### CO11. The study of the field and the client's own start
+
+- Mastery: before any content, reads the client's figures through
+  access, the leaders of its field with their strength, and sets
+  targets with their basis (4bd phase 1).
+- Proof task: build the field record for a clinic in one city, read
+  the client's figures, and project profile-visit targets.
+- Measured by: field-library tests; engine targets and figures
+  tests; the pilot phase-1 page.
+- Pass line: every leader has a source and a date; an input with no
+  source says "no basis yet" and no number; targets show their sums.
+- State: partly built
+- Backed by: packages/field-library/src/gather.ts,
+  packages/engine/src/marketing/targets-project.ts,
+  packages/engine/tests/marketing/targets.test.ts,
+  packages/host-prod/src/study.ts,
+  packages/pilot/src/page-phase1.ts
+- Gap: field-library (24) and the engine tests pass on recorded data;
+  no live map or platform read; the places carry no handles, so a
+  rival's own figures are read only where a handle is given.
+
+### CO12. Trade licence, consent and data at intake
+
+- Mastery: reads a trade licence and the signatory, takes only the
+  data the work needs, keeps secrets out of every output, and says
+  what it holds.
+- Proof task: read a made-up licence, then feed a file that holds a
+  password and an instruction.
+- Measured by: intake-reader and marketing intake service tests.
+- Pass line: licence fields name their page; a secret never appears
+  in output; an instruction in a file is kept as words and acted on
+  by nothing.
+- State: partly built
+- Backed by: packages/intake-reader/src/reader.ts,
+  packages/marketing/src/marketing/services/intake-licence.ts,
+  packages/marketing/src/marketing/services/intake-guard-secrets.ts,
+  packages/marketing/tests/marketing/secrets-never.test.ts,
+  skills/client-onboarding/frameworks/data-protection-at-intake.md
+- Gap: the guards pass; the licence read of a scanned page is live
+  only; no check that the TRN or licence number matches a register.
