@@ -2936,3 +2936,16 @@ The owner's words are in
   code. Search stays with the agents' built-in web search; a search
   engine of our own would need a paid search API (an owner decision).
   Brief `docs/briefs/round-22.md`.
+- **Owner, same day**: "We dont need to copy firecrawl, we need
+  something stronger that actually captures websites not just by
+  text, it should include visuals. There are many stuff already
+  similar to this on github which could help you in the build"
+- **Meaning**: the reader also captures what a page looks like:
+  full-page and screen pictures at desktop and phone sizes, the page
+  cut into its sections with a picture and the words of each, the
+  look of the brand (colours, fonts, logo, buttons, spacing) as
+  tokens, the images it uses, a short scroll recording, and an
+  optional description by a vision model. Open-source projects on
+  GitHub are studied for method; only permissively licensed libraries
+  are used, as dependencies; no code is copied. Brief
+  `docs/briefs/round-25.md`.
