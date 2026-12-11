@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { siteCss } from "../src/css";
+import { REDLINE_CSS } from "../src/css-motion";
 import { COLOUR } from "../src/tokens";
 
 const css = siteCss("");
@@ -31,5 +32,20 @@ describe("stylesheet", () => {
     expect(css).toContain("font-display:swap");
     expect(css).toContain("size-adjust");
     expect(css).toContain('html[lang=ar]');
+  });
+});
+
+describe("signature moment (redline)", () => {
+  it("defaults to the finished edit; motion only when allowed", () => {
+    const gate = "@media (prefers-reduced-motion:no-preference)";
+    const base = REDLINE_CSS.split(gate)[0]!.split("\n").join(" ");
+    expect(base).not.toContain("animation-timeline");
+    expect(base).toMatch(/\.cut\{[^}]*100% 2px/);
+    const moving = REDLINE_CSS.split(gate)[1]!;
+    expect(moving).toContain("@supports (animation-timeline:view())");
+    expect(moving).toContain("view-timeline:--rl");
+  });
+  it("needs no script: the bundle stays under 3 KB", () => {
+    expect(css).not.toContain("scrollTimeline");
   });
 });

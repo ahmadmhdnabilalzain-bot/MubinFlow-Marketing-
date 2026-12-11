@@ -34,6 +34,8 @@ background:linear-gradient(currentColor,currentColor) 0 100%/0 1px
 no-repeat;transition:background-size .2s ease}
 [dir=rtl] .nav a{background-position:100% 100%}
 .nav a:hover,.nav a[aria-current]{background-size:100% 1px}
+@media (max-width:47.99em){.mast{position:static}
+html{scroll-padding-block-start:1rem}}
 .nav .lang{font-weight:var(--w-strong);color:var(--tide)}
 .foot{background:var(--night);color:var(--night-soft);
 padding-block:calc(var(--margin) * 1.2);font-size:var(--sm1)}

@@ -1,7 +1,22 @@
 import { ARTICLE } from "./content-article";
 import { AREAS, HOME } from "./content-home";
 import { relLink, tx, type Lang } from "./i18n";
-import { arrow, document_ } from "./shell";
+import { REDLINE as R } from "./content-redline";
+import { arrow, document_, esc } from "./shell";
+
+function redline(lang: Lang): string {
+  const draft = R.draft[lang].map((p) => typeof p === "string" ? esc(p) :
+    `<span class="cut">${esc(p.cut)}</span>`).join("");
+  return `<section class="redline" aria-labelledby="rt"><div class="stick">
+<div class="wrap g"><div class="c-1-4"><p class="eyebrow">${
+    tx(R.eyebrow, lang)}</p><h2 class="h2" id="rt" style="margin-block:.6rem">${
+    tx(R.title, lang)}</h2><p class="small">${tx(R.note, lang)}</p></div>
+<div class="c-5-12"><p class="small"><strong>${tx(R.draftLabel, lang)}
+</strong></p><p class="draft">${draft}</p>
+<p class="small" style="margin-block-start:2rem"><strong>${
+    tx(R.plainLabel, lang)}</strong></p>
+<p class="plain h2">${tx(R.plain, lang)}</p></div></div></div></section>`;
+}
 
 const num = (i: number): string => String(i + 1).padStart(2, "0");
 
@@ -28,6 +43,7 @@ href="${link("expertise", "#" + a.id)}"><span class="no num">${num(i)}</span>
 <div class="c-1-12"><div class="facts">${facts}</div></div>
 </div></section>
 <hr class="hair draw">
+${redline(lang)}
 <section class="sec" aria-labelledby="mt"><div class="wrap g">
 <div class="c-1-4"><p class="eyebrow">01</p>
 <h2 class="h2" id="mt" style="margin-block-start:.6rem">${t("mattersTitle")}

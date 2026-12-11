@@ -49,3 +49,17 @@ font-size:var(--s0)}
 .area .btn{margin-block-start:1.2rem}
 .toc-list{margin-block-start:1.6rem;display:grid;gap:.2rem;
 grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}`;
+
+// The ruling line: a vertical rule is drawn down the margin of the
+// article as it is read, and the question numerals hang from it.
+export const LEDGER_CSS = `.body{position:relative;
+padding-inline-start:calc(var(--gutter) * 1.5)}
+.body::before{content:"";position:absolute;inset-block:0;
+inset-inline-start:0;inline-size:1px;background:var(--brass)}
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()) {
+.body{view-timeline:--art block}
+.body::before{transform-origin:top;animation:ruling linear both;
+animation-timeline:--art;animation-range:cover 0% cover 100%}
+@keyframes ruling{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+}}`;

@@ -2,7 +2,7 @@
 import { judge, serve } from "../../site-judge/src/index";
 import { buildSite } from "./build";
 
-const out = process.argv[2] x;
+const out = process.argv[2] ?? "../../.cache/proof-law";
 const dir = await buildSite();
 const home = await judge({ dir, out: `${out}/home` });
 console.log("home", home.source);

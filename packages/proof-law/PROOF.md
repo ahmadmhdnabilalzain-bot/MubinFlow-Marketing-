@@ -26,65 +26,97 @@ Run: `pnpm --filter @payroll/marketing-proof-law build`, `test`,
   arrows, `bdi` around the phone, email and reference number, separate
   URLs under `/ar/`, hreflang pairs. `?lang=ar` on any page switches
   to the other URL (the judge's switch).
-- Motion: a hairline rule draws as it enters and a 2 px reading line
-  tracks the article (both CSS scroll-driven, `@supports` guarded),
-  14 px fades on the Web Animations API (721 bytes of script), page
-  cross-fade by `@view-transition`. Nothing moves under reduced
-  motion; the content shows without script.
-- Tests (60): scale maths, WCAG maths, every text pair (17 pairs, AA
+- Signature moment, "the redline" (home page, pinned section, no
+  script): a draft clause is struck down phrase by phrase as the page
+  scrolls, and the plain sentence settles in. It is the firm's
+  principle ("say it once") shown, not told. CSS scroll-driven
+  animation on a named view timeline, `@supports` guarded; the default
+  state is the finished edit, so reduced motion and older browsers
+  read the result (a test pins this). English and Arabic have their
+  own clause; the strike runs from the reading side. On phones the
+  masthead stops being sticky (it wrapped to 6 to 11 rem) and the
+  pin is 200vh.
+- The ruling line (article): a brass rule is drawn down the margin
+  as the article is read (CSS only).
+- Smaller motion: hairline rules draw on entry, a 2 px reading line,
+  14 px fades on the Web Animations API (721 bytes of script, the
+  only script), page cross-fade by `@view-transition`. Nothing moves
+  under reduced motion; content shows without script.
+- Tests (63): scale maths, WCAG maths, every text pair (17 pairs, AA
   4.5 for text, 3 for focus ring and control edge), stylesheet rules,
   language and direction, link resolution, build output.
 
-## Measured (site-judge, 127.0.0.1, unthrottled, software GL)
+## Measured
 
-| page | run | LCP ms | CLS | KB | sideways | fps |
-|---|---|---|---|---|---|---|
-| home | desktop en / ar | 88 / 80 | 0 / 0 | 70 / 110 | no | 60 |
-| home | phone en / ar | 60 / 68 | 0 / 0 | 70 / 110 | no | 60 |
-| article | desktop en / ar | 80 / 80 | 0 / 0 | 70 / 110 | no | 60 |
-| article | phone en / ar | 76 / 116 | 0 / 0 | 70 / 110 | no | 60 |
+site-judge (127.0.0.1, unthrottled, software GL), 4 runs per page:
+LCP 60 to 116 ms, CLS 0, 60 fps mean and 59.5 or more at the 5th
+percentile (the redline scrolls at 60), no sideways scroll, both
+languages, home and article. The judge's byte counts are unreliable
+(they swing between runs); page weight below is from the files:
+English home 21 KB html + 58 KB font + 0.7 KB script = 80 KB; Arabic
+home 22 KB + 58 KB + 94 KB fonts + 0.7 KB = 175 KB. Hero: no image,
+text LCP.
 
-Reduced-motion form: pass. No-WebGL form: pass (there is no WebGL).
-Hero: no image, text LCP. Fonts: Latin 58 KB, Arabic 94 KB. INP was
-not measured (the judge does not record it). The judge does not
-throttle, so LCP is a floor, not a phone-on-4G figure.
+Throttled phone profile (`pnpm ... perf`: Chromium CDP, CPU 4x,
+1.6 Mbps down, 750 kbps up, 150 ms RTT, 390x844 at 3x, touch), one
+run per page:
+
+| page | LCP ms | CLS | worst INP ms |
+|---|---|---|---|
+| en home | 424 | 0 | 80 |
+| en expertise | 424 | 0 | 80 |
+| en article | 420 | 0 | 24 |
+| ar home | 460 | 0.0019 | 32 |
+| ar expertise | 440 | 0.0001 | 16 |
+| ar article | 480 | 0.0096 | 32 |
+
+INP is the worst interaction duration (PerformanceObserver `event`,
+threshold 16 ms) over in-page clicks, six Tab presses and PageDown.
+It is a lab figure on a throttled desktop engine, not a real phone.
+Arabic CLS is small but not zero: the Naskh swap moves a line;
+fallback size-adjust values are estimates (Georgia and Tahoma are
+absent here, so the fallback was never seen).
+
+Reduced-motion form: pass (also checked by eye: redline shows the
+finished edit). No-WebGL form: pass (no WebGL used).
 
 ## Website sheet (maker's scores; a second reviewer will re-score)
 
-Page: site root and `insights/supply-agreements.html`, built
-2026-12-11, scorer: maker. Devices: 1440x900 and 390x844, not
+2026-12-11, scorer: maker. Devices: 1440x900 and 390x844; the
+phone profile is throttled (see above), the desktop is not.
 throttled.
 
 | # | Line | Score | Evidence |
 |---|---|---|---|
-| 1 | Concept | 3 | "Law written to be read": brevity, dated advice |
+| 1 | Concept | 4 | The redline shows the principle on the page (was 3) |
 | 2 | Craft | 3 | One grid, hairlines, no stray values; plain, not rich |
-| 3 | Motion | 3 | Quiet and exact; little of it, no signature moment |
+| 3 | Motion | 4 | Scroll-driven redline, no script, still form (was 3) |
 | 4 | 3D or depth | N/A | none asked |
 | 5 | Type | 3 | Newsreader and Naskh matched by role; no opsz axis |
-| 6 | Detail | 3 | Hung numerals, bdi, mirrored arrows; no custom marks |
-| 7 | Performance | 3 | LCP 60-116 ms, CLS 0, 110 KB; unthrottled, no INP |
+| 6 | Detail | 3 | Hung numerals, bdi, ruling line; no custom marks |
+| 7 | Performance | 4 | Throttled LCP 420-480 ms, CLS 0.0096 max, INP 80 max |
 | 8 | Accessibility | 3 | Contrast tested; skip link; no screen reader run |
 | 9 | Arabic | 3 | Mirrored, own scale and leading; reader: none yet |
 | 10 | Mobile | 3 | No sideways scroll at 390; 60 fps; single column |
 
-- Scored lines 9, mean 3.0 (pass line 3.0, no line under 2).
+Changes since the first sheet: concept and motion rise on the
+redline; performance rises because it is now measured throttled with
+INP. Type, craft and detail stay 3: no optical-size axis (the file is
+132 KB), no custom marks, no second reading of the Arabic.
+
+- Scored lines 9, mean 3.33 (pass line 3.0, no line under 2).
 - Lines 1, 2, 3 each 3 or more: yes. Lines 7 to 10 each 3 or more: yes.
 - Stops hit: none found by the maker.
 - Verdict: `hold`. Needed from a person: a native Arabic reader for
   line 9 (the Arabic copy was written by the maker and is unchecked,
-  per 4cx), a screen-reader pass for line 8, and a throttled phone run
-  for line 7. The pass line is met on the numbers, with no margin: no
-  line scores above 3, so this is a competent proof, not a standout
-  one.
+  per 4cx), a screen-reader pass for line 8, and a real-phone run for
+  line 7. The pass line is met on the numbers; whether the redline
+  reaches the 4eo bar is for the second reviewer to say.
 
 ## Where it falls short
 
-- The brief's "better than Lovable, Figma and Wix" bar (4eo) is not
-  shown: this is a restrained build with no signature interaction.
-- Fallback metrics (`size-adjust` and overrides) are estimates;
-  Georgia and Tahoma are absent in this container, so the fallback
-  was not seen, and CLS 0 reflects loading from localhost.
+- Only one signature moment, on one page; expertise is plain.
+- Fallback metrics are estimates and were never seen here.
 - Rows and blocks marked for reveal stay hidden in a full-page
   screenshot taken without scrolling; scrolling shows them.
 - Dependencies added (all dev, pinned): `@fontsource-variable/newsreader`

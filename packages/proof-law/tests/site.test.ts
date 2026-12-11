@@ -60,6 +60,14 @@ describe("two languages from one source", () => {
     };
     walk(HOME, "home"); walk(AREAS, "areas"); walk(ARTICLE, "article");
   });
+  it("the home page carries the redline clause in both languages", () => {
+    for (const path of ["index.html", "ar/index.html"]) {
+      const html = pages[path]!;
+      expect(html).toContain('class="redline"');
+      expect(html.match(/class="cut"/g)!.length).toBeGreaterThanOrEqual(3);
+      expect(html).toContain('class="plain h2"');
+    }
+  });
   it("link helper crosses folders and languages", () => {
     expect(relLink("home", "en", "article", "en"))
       .toBe("insights/supply-agreements.html");
