@@ -1,0 +1,39 @@
+# Effects request (to the `compositor`)
+
+Verified: 2026-12-11
+
+Send with the `rough-cut`. The picture is locked; an effect is made on
+the frames named and does not change a clip's length. Frames are at the
+film's rate. The compositor owns how; the editor owns what and when.
+
+## The action effects list
+
+| Effect | Shot, frames | What it must do |
+|---|---|---|
+| Dust burst | crash shot, 16 frames from impact | covers the last frames |
+| Flare or glow | on the drop, 4 to 8 frames | warm, from the light source |
+| Hit flash | frames named, 1 to 2 frames each | counted per second |
+| Speed lines | on a whip, 4 to 6 frames | on the move's direction |
+| Shake | on an impact, 6 to 12 frames | on the hit, decays |
+| Light leak | between acts, 6 to 12 frames | a designed transition |
+| Title and card build | card frames | from the title sheet |
+
+Flash rule: flashes per second = 24 / interval in frames; the limit is
+three in any second [S6]. For hits every 6 frames flash every other hit
+(two a second), or hold one white frame a third of a second.
+
+## Lettering and marks
+
+Lettering on a vehicle, product or sign that is garbled in the clip is
+never kept. Say which shots, which frames, which surface, and ask the
+compositor to set the real artwork from the client's own file, tracked
+to the surface with the plane and the light of the shot. If no artwork
+exists, ask the Director for it; do not ask for generated lettering.
+Hold the name legible for its reading time (0.3 s plus 0.3 s a word at
+least [S4]) and tell the compositor the frames.
+
+## Return
+
+The composite pass as clips at the picture's own length, a version with
+no effects, and a note of what each effect hides. The editor checks the
+length in frames, every flash count and every join before taking it in.
