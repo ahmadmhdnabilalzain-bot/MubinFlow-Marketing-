@@ -45,7 +45,12 @@ Correction (a line of numbers for exposure, balance and saturation,
 or "no change"); Carrier (a CDL file reference or the look's LUT, with
 the space, "CDL in <space>"); Cures (the generated fault cured, or
 "none"). A product shot says "product" and gives the measured shift. A
-shot refused to its maker says "refused" and to whom.
+shot refused to its maker says "refused" and to whom. For a batch of
+clips the list is one row per clip id: class, input space, readings
+before and after (median, floor, ceiling, clipped share, flicker,
+skin angle), status (graded, refused, needs source), look version and
+its space, and the reason and owner of each refusal; add the sample
+list: ids checked and the two phone brightnesses.
 
 ## Skin
 One list item per person on screen: Person (shot ids), shade on the

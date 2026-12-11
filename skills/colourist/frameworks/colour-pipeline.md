@@ -69,3 +69,27 @@ the grade until both hold.
 - Delivering untagged: the platform guesses the space [S3].
 - Shifted gamma after export: check the tags with ffprobe, then the
   engine's output setting, before touching the grade.
+
+## A log camera in the pipeline
+
+Read when some shots come from a cinema camera in its log format.
+
+- Use the camera maker's own transform for the camera's log and gamut
+  (for ARRI, LogC4 with ARRI Wide Gamut 4 or LogC3 with its gamut):
+  the curve and primaries are published [S34]. One transform into the
+  working space; never a "log to Rec.709" LUT then a second transform.
+- Check the clip's metadata before choosing. A project may mix LogC3
+  and LogC4 clips: they are different curves [S34].
+- Exposure: ARRI's LogC4 is independent of the exposure index, and
+  scene-linear 0.18 (an 18 per cent grey card) sits at code 0.2784
+  [S35]. After the input transform, read the grey card in the working
+  space and set its scene-linear value to 0.18 with an exposure move
+  in stops: stops = log2(0.18 / reading). A card reading 0.14 needs
+  +0.36 stop. Judge the face and the shot's intent after, not before.
+- A card in each set-up is a neutral too: set balance so its three
+  channels agree within 3 per cent, then ask whether the scene's
+  light should stay warm (match-shots).
+- Generated shots are display-referred BT.709 (above): they join the
+  working space through a BT.709 input transform, not a log one.
+- Grading log by "a LUT that looks nice" hides a stacked conversion;
+  say which transform was used, and its version, in the pass.
