@@ -13,6 +13,7 @@ export interface A11yCheck {
 }
 
 export interface A11yReport {
+  /** Size and language of the run, e.g. phone-ar. */ run: string;
   checks: A11yCheck[]; passed: boolean; steps: number;
 }
 
@@ -24,7 +25,8 @@ export interface FocusSig {
 
 /** One place the Tab key stopped. */
 export interface Stop {
-  key: number; element: string; tag: string; top: number; dom: number;
+  key: number; element: string; tag: string; top: number; left: number;
+  dir: string; dom: number;
   tabindex: number; role: string; name: string;
   on?: FocusSig; off?: FocusSig;
 }

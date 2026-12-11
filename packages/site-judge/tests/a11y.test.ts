@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { findChromium } from "../../site-look/src/chromium";
-import { a11yWalk, formatReport } from "../src/a11y";
+import { a11yAll, a11yWalk, formatReport } from "../src/a11y";
 import { focusShows, ratio } from "../src/a11y-focus";
 import { orderChecks, reachChecks, stopChecks, type Sweep }
   from "../src/a11y-sweep";
@@ -13,7 +13,7 @@ const sig = (o: Partial<FocusSig> = {}): FocusSig => ({ os: "none",
   ow: "0px", oc: "rgb(0, 0, 0)", bs: "none", bg: "rgb(255, 255, 255)",
   fg: "rgb(0, 0, 0)", bc: "rgb(0, 0, 0)", td: "none", ...o });
 const stop = (o: Partial<Stop> = {}): Stop => ({ key: 1, element: "a#x",
-  tag: "a", top: 0, dom: 1, tabindex: 0, role: "link", name: "Home", ...o });
+  tag: "a", top: 0, left: 0, dir: "ltr", dom: 1, tabindex: 0, role: "link", name: "Home", ...o });
 
 describe("focus measurement", () => {
   it("sees an outline that appears", () => {
@@ -129,5 +129,49 @@ describe.skipIf(!chrome)("keyboard walk on fixtures", () => {
   it("fails the task when the expected text never shows", async () => {
     const r = await run("/good.html", [{ expect: "Nothing like this" }]);
     expect(r.passed).toBe(false);
+  });
+});
+
+describe.skipIf(!chrome)("phone and Arabic walks", () => {
+  const ar: Step[] = [{ go: "/rtl.html" },
+    { fill: "الاسم الكامل", value: "أمل" },
+    { activate: "صباحا" }, { press: "ArrowLeft" },
+    { expect: "الوقت: pm" },
+    { activate: "أرسل الطلب" }, { expect: "تم الإرسال" }];
+  it("walks the good page at phone size, with touch", async () => {
+    const r = await a11yWalk({ dir: DIR, phone: true, task: [
+      { go: "/good.html" }, { fill: "Full name", value: "Amal" },
+      { activate: "Send request" }, { expect: "Request sent" }] });
+    expect(r.run).toBe("phone-en");
+    expect(r.checks.filter((c) => !c.ok)).toEqual([]);
+  });
+  it("walks an Arabic page, Tab and arrows following RTL", async () => {
+    const r = await a11yWalk({ dir: DIR, locale: "ar", task: ar });
+    expect(r.run).toBe("desktop-ar");
+    expect(r.checks.filter((c) => !c.ok)).toEqual([]);
+    expect(r.checks.some((c) => c.id === "tab-order" && c.ok)).toBe(true);
+  });
+  it("walks Arabic at phone size", async () => {
+    const r = await a11yWalk({ dir: DIR, locale: "ar", phone: true,
+      task: ar });
+    expect(r.run).toBe("phone-ar");
+    expect(r.passed).toBe(true);
+  });
+  it("runs all four with a task per language", async () => {
+    const rs = await a11yAll({ dir: DIR, task: [{ go: "/good.html" }] },
+      [{ go: "/rtl.html" }]);
+    expect(rs.map((r) => r.run)).toEqual(["desktop-en", "phone-en",
+      "desktop-ar", "phone-ar"]);
+    expect(rs.every((r) => r.passed)).toBe(true);
+  });
+});
+
+describe("reading direction", () => {
+  it("flags focus running left to right on a right-to-left row", () => {
+    const a = stop({ dir: "rtl", left: 100 });
+    const b = stop({ key: 2, dir: "rtl", left: 300, dom: 2 });
+    expect(orderChecks([a, b], "p").some((c) => !c.ok)).toBe(true);
+    const ok = stop({ key: 2, dir: "rtl", left: 20, dom: 2 });
+    expect(orderChecks([a, ok], "p").every((c) => c.ok)).toBe(true);
   });
 });

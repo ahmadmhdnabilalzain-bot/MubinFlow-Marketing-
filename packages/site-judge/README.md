@@ -74,5 +74,15 @@ fields with a label, headings in order with an h1, `lang` set. Under
 reduced motion: no endless animation or autoplay video. The task itself
 must complete (`task-complete`). Exit code 1 when any check fails.
 
+Sizes and languages: `--phone` walks at 390 by 844 with touch,
+`--ar` in Arabic (Arabic locale and accept-language; the fixture page
+is `dir=rtl`), `--all` does desktop and phone in English and Arabic
+(four runs, ids `desktop-en`, `phone-en`, `desktop-ar`, `phone-ar`;
+`--ar-task file` gives the Arabic steps, since control names differ).
+In a right-to-left row focus must run right to left (`tab-order`), and
+`{"press": "ArrowLeft"}` is how a radio group is stepped there. A radio
+group counts as one Tab stop. From code: `a11yWalk({ phone, locale })`
+and `a11yAll`.
+
 Transitions are switched off in the walk so focus styles are read at
 rest. Only addresses on this machine are reachable.

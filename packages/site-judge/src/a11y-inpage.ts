@@ -36,7 +36,8 @@ export const FOCUS_INFO = `(() => { const A = window.__a;
     return { body: true };
   const r = e.getBoundingClientRect();
   return { body: false, key: A.key(e), element: A.desc(e),
-    tag: e.tagName.toLowerCase(), top: r.top + window.scrollY,
+    tag: e.tagName.toLowerCase(), top: r.top + window.scrollY, left: r.left + window.scrollX,
+    dir: getComputedStyle(e).direction,
     dom: A.index(e), tabindex: e.tabIndex };
 })()`;
 
@@ -51,9 +52,15 @@ export const FOCUS_SIG = `(() => { const e = document.activeElement;
 })()`;
 
 export const TABBABLE = `(() => { const A = window.__a;
+  // A radio group is one stop: the checked radio, else the first.
+  const stop = (e) => { if (e.type !== "radio" || !e.name) return true;
+    const g = [...document.querySelectorAll('input[type=radio]')]
+      .filter((r) => r.name === e.name && r.form === e.form);
+    const on = g.find((r) => r.checked);
+    return e === (on || g[0]); };
   const q = 'a[href],button,input:not([type=hidden]),select,textarea,'
     + 'summary,[tabindex],[contenteditable=""],[contenteditable="true"]';
   return [...document.querySelectorAll(q)].filter((e) =>
     !e.disabled && e.tabIndex >= 0 && !e.closest("[inert]")
-    && A.shown(e)).map((e) => ({ key: A.key(e), element: A.desc(e) }));
+    && A.shown(e) && stop(e)).map((e) => ({ key: A.key(e), element: A.desc(e) }));
 })()`;

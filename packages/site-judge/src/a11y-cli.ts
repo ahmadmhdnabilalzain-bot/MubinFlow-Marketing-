@@ -1,25 +1,41 @@
 // site-judge a11y <build-dir|local-url> --task task.json [--json]
+//   [--out report.json] [--phone] [--ar] [--all] [--ar-task file]
 import { readFile, writeFile } from "node:fs/promises";
-import { a11yWalk, formatReport } from "./a11y";
+import { a11yAll, a11yWalk, formatReport } from "./a11y";
+import type { Step } from "./a11y-types";
 import { fromCaller } from "./paths";
 
+const VALUE = ["--task", "--out", "--ar-task"];
+
+async function steps(path: string): Promise<Step[]> {
+  const t = JSON.parse(await readFile(fromCaller(path), "utf8"));
+  return Array.isArray(t) ? t : t.steps;
+}
+
 export async function main(a: string[]): Promise<number> {
-  const at = a.indexOf("--task"), out = a.indexOf("--out");
+  const val = (n: string) => a.includes(n) ? a[a.indexOf(n) + 1] : undefined;
   const target = a.find((x, i) => !x.startsWith("--")
-    && a[i - 1] !== "--task" && a[i - 1] !== "--out");
-  if (!target || at < 0) {
+    && !VALUE.includes(a[i - 1] ?? ""));
+  const taskFile = val("--task");
+  if (!target || !taskFile) {
     console.error("usage: site-judge a11y <build-dir|url> --task task.json"
-      + " [--json] [--out report.json]");
+      + " [--json] [--out report.json] [--phone] [--ar] [--all]"
+      + " [--ar-task file]");
     return 2;
   }
-  const task = JSON.parse(await readFile(
-    fromCaller(a[at + 1] ?? ""), "utf8"));
-  const isUrl = /^https?:/.test(target);
-  const r = await a11yWalk({ task: Array.isArray(task) ? task : task.steps,
-    ...(isUrl ? { url: target } : { dir: fromCaller(target) }) });
-  if (out >= 0) await writeFile(fromCaller(a[out + 1] ?? ""),
-    JSON.stringify(r, null, 2));
-  console.log(a.includes("--json") ? JSON.stringify(r, null, 2)
-    : formatReport(r));
-  return r.passed ? 0 : 1;
+  const where = /^https?:/.test(target) ? { url: target }
+    : { dir: fromCaller(target) };
+  const o = { ...where, task: await steps(taskFile),
+    phone: a.includes("--phone"), locale: a.includes("--ar") ? "ar" as const
+      : "en" as const };
+  const arFile = val("--ar-task");
+  const rs = a.includes("--all")
+    ? await a11yAll(o, arFile ? await steps(arFile) : undefined)
+    : [await a11yWalk(o)];
+  const outFile = val("--out");
+  if (outFile) await writeFile(fromCaller(outFile),
+    JSON.stringify(rs, null, 2));
+  console.log(a.includes("--json") ? JSON.stringify(rs, null, 2)
+    : rs.map(formatReport).join("\n"));
+  return rs.every((r) => r.passed) ? 0 : 1;
 }

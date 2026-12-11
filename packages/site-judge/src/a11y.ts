@@ -8,18 +8,24 @@ import { doStep } from "./a11y-steps";
 import { sweepChecks } from "./a11y-sweep";
 import { serve } from "./server";
 import type { A11yCheck, A11yReport, Session, Step } from "./a11y-types";
+import type { Locale, Viewport } from "./types";
 
 export interface A11yOptions {
   /** A built site folder, or a local address. */
   dir?: string; url?: string; task: Step[]; chromiumArgs?: string[];
+  /** 390 by 844 with touch. */ phone?: boolean;
+  /** Browser and accept-language; default English. */ locale?: Locale;
 }
 
-const DESKTOP = { name: "desktop" as const, width: 1280, height: 800,
+const DESKTOP: Viewport = { name: "desktop", width: 1280, height: 800,
   mobile: false };
+const PHONE: Viewport = { name: "phone", width: 390, height: 844,
+  mobile: true };
 const where = (u: string): string => u.split("#")[0] ?? u;
 
-async function session(b: Browser, base: string): Promise<Session> {
-  const o = await open(b, DESKTOP, "en", {});
+async function session(b: Browser, base: string, v: Viewport,
+  l: Locale): Promise<Session> {
+  const o = await open(b, v, l, {});
   await o.ctx.addInitScript(HELPERS);
   const cdp = await o.ctx.newCDPSession(o.page);
   await cdp.send("DOM.enable"); await cdp.send("Accessibility.enable");
@@ -52,11 +58,11 @@ async function walk(s: Session, task: Step[], pages: Set<string>):
   return out;
 }
 
-async function reduced(b: Browser, urls: Set<string>):
-  Promise<A11yCheck[]> {
+async function reduced(b: Browser, urls: Set<string>, v: Viewport,
+  l: Locale): Promise<A11yCheck[]> {
   const out: A11yCheck[] = [];
   for (const u of urls) {
-    const o = await open(b, DESKTOP, "en", { reduced: true });
+    const o = await open(b, v, l, { reduced: true });
     await o.ctx.addInitScript(HELPERS);
     await o.page.goto(u);
     out.push(...await motionChecks(o.page));
@@ -70,14 +76,27 @@ export async function a11yWalk(o: A11yOptions): Promise<A11yReport> {
   const base = o.url ?? (srv as { url: string }).url;
   const b = await launch(undefined, o.chromiumArgs ?? []);
   try {
-    const s = await session(b, base);
+    const v = o.phone ? PHONE : DESKTOP, l = o.locale ?? "en";
+    const s = await session(b, base, v, l);
     const pages = new Set<string>();
     const checks = await walk(s, o.task, pages);
     await s.page.context().close();
-    checks.push(...await reduced(b, pages));
-    return { checks, steps: o.task.length,
+    checks.push(...await reduced(b, pages, v, l));
+    return { run: `${v.name}-${l}`, checks, steps: o.task.length,
       passed: checks.every((c) => c.ok) };
   } finally { await b.close(); await srv?.close(); }
+}
+
+/** Desktop and phone, English and Arabic: four walks. The Arabic
+ *  walks use `arTask` when given, since control names differ. */
+export async function a11yAll(o: A11yOptions, arTask?: Step[]):
+  Promise<A11yReport[]> {
+  const out: A11yReport[] = [];
+  for (const locale of ["en", "ar"] as const)
+    for (const phone of [false, true])
+      out.push(await a11yWalk({ ...o, phone, locale,
+        task: locale === "ar" && arTask ? arTask : o.task }));
+  return out;
 }
 
 /** One line per check: PASS or FAIL, id, element, note. */
@@ -85,6 +104,6 @@ export function formatReport(r: A11yReport): string {
   const lines = r.checks.map((c) =>
     `${c.ok ? "PASS" : "FAIL"} ${c.id} ${c.element} - ${c.note}`);
   const bad = r.checks.filter((c) => !c.ok).length;
-  return [...lines, `${r.passed ? "PASSED" : "FAILED"}: `
+  return [`== ${r.run} ==`, ...lines, `${r.passed ? "PASSED" : "FAILED"}: `
     + `${r.checks.length - bad} pass, ${bad} fail`].join("\n");
 }

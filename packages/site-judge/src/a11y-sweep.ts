@@ -66,6 +66,12 @@ export function stopChecks(st: Stop, page: string): A11yCheck[] {
   ];
 }
 
+/** On one row, focus must move the way the text reads. */
+function against(st: Stop, p: Stop): boolean {
+  if (Math.abs(st.top - p.top) > 10 || st.left === p.left) return false;
+  return st.dir === "rtl" ? st.left > p.left : st.left < p.left;
+}
+
 /** Tab order checks: no positive tabindex, DOM order, no jump back up. */
 export function orderChecks(stops: Stop[], page: string): A11yCheck[] {
   const out: A11yCheck[] = [];
@@ -73,7 +79,9 @@ export function orderChecks(stops: Stop[], page: string): A11yCheck[] {
     const st = stops[i] as Stop, p = stops[i - 1];
     const why = st.tabindex > 0 ? "positive tabindex forces an order"
       : p && st.dom < p.dom ? "Tab order runs against the page order"
-        : p && st.top < p.top - 120 ? "focus jumps back up the page" : "";
+        : p && st.top < p.top - 120 ? "focus jumps back up the page"
+          : p && against(st, p) ? "focus runs against the reading direction"
+            : "";
     if (why) out.push({ id: "tab-order", ok: false, element: st.element,
       page, note: why });
   }

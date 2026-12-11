@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>حجز</title>
+<style>
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid #005fcc; outline-offset: 2px; }
+nav a { margin-inline-end: 12px; }
+</style></head><body>
+<nav><a href="/rtl.html">الرئيسية</a><a href="/thanks.html">شكرا</a></nav>
+<main><h1>احجز استشارة</h1>
+<form id="f"><label for="n">الاسم الكامل</label><input id="n">
+<fieldset><legend>الوقت</legend>
+<label><input type="radio" name="t" value="am"> صباحا</label>
+<label><input type="radio" name="t" value="pm"> مساء</label>
+</fieldset>
+<button type="submit">أرسل الطلب</button></form>
+<p id="out" role="status"></p></main>
+<script>
+document.querySelectorAll("input[name=t]").forEach((r) =>
+  r.addEventListener("change", () => {
+    document.getElementById("out").textContent = "الوقت: " + r.value; }));
+document.getElementById("f").addEventListener("submit", (e) => {
+  e.preventDefault();
+  document.getElementById("out").textContent = "تم الإرسال";
+});
+</script></body></html>
