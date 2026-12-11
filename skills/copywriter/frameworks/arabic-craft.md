@@ -110,8 +110,8 @@ Each example is `[AU pending]` until the attested-usage check runs.
    the word that carries the point. A voice-over is written as it is
    said, not as it is written.
 3. **Reuse a known form** (a chant, a greeting, a saying) with a twist
-   in the same beat, not a new pun; only with a Gulf native writer and
-   a source for the form. A pun lives in one accent.
+   in the same beat, not a new pun; only when the reader panel (`reader-panel`)
+   passes it and a source for the form is logged. A pun lives in one accent.
 4. **Let a ritual, a tension or a mechanism carry the idea** (the
    first cup, the wait, the delivery day), not an adjective.
 

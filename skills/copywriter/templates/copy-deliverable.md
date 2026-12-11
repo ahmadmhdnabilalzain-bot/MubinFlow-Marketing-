@@ -6,7 +6,8 @@ social media manager where they own the placement, signed off by the
 creative director. One deliverable per job; a campaign with several jobs
 is several deliverables. Fill every field; write "Not known:" and how it
 will be found, or "Not applicable:" and why, rather than leave one empty.
-A person makes every release.
+The client releases every piece (release level, LEDGER 4a); nothing
+releases itself.
 
 ```
 # Copy deliverable (`copy-deliverable`)

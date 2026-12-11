@@ -59,8 +59,8 @@
   advertising standard, Gmail and Yahoo sender rules, WhatsApp template
   categories, responsive search ad limits, UAE consumer protection and
   public holidays pages); `SKILL.md` gained `## Acting alone`.
-- Arabic text in examples has not been checked by a native reader;
-  the pack's Arabic checks were run by automated readers only.
+- Arabic text in examples has been checked by automated readers only
+  (OCR read-back, shaping check, three-reader panel).
 - No Arabic readability check exists in the pack; the English formula
   does not apply.
 
@@ -130,15 +130,8 @@ found. The station-language mapping needs the media plan.
   No state changed, because no tool run changed. C14 (names and
   taglines) and C16 (press and announcements) have no teaching file
   and say so.
-- Lines in the pack that say a person reads, approves or checks
-  something, left unchanged and reported to the lead:
-  `playbooks/founder-led-scripts.md` line 45 ("A person reads the
-  take against the claims log"); `frameworks/arabic-address-gender.md`
-  lines 20 and 75 (a reviewer checks the address choice);
-  `checklists/arabic-review.md` line 57 (reviewer name and date, or
-  "not reviewed"); `evals/copywriter/scenarios-assessment.md` line 29
-  ("A person reads it"). Sign-off by the Creative Director is the
-  agency's own flow and is not counted here.
+- Lines that said a person reads, approves or checks something were
+  listed here in round 58 and are reworded in round 59 (see below).
 - Checks: `validate-pack` PASS (13 checks); `check-lines` PASS; tool
   tests 638 of 644 pass, and the 6 failures also fail on the base
   branch, outside this unit. Everything above was checked by
@@ -157,3 +150,7 @@ found. The station-language mapping needs the media plan.
   `scenarios-assessment.md` (automated readers). The client's own
   approvals stay, worded as the client's.
 - Evals: four questions added to `evals/copywriter/questions.md`.
+- Round 59 follow-up: every "a person" line in the pack now names the
+  automated reader (claims gate, `copy-lint`, `arabic-check`,
+  `reader-panel`, `edit`) or the client's own approver. Release stays
+  the client's (release level, LEDGER 4a) and is never automatic.

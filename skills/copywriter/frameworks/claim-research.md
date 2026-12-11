@@ -27,7 +27,7 @@ to the page, document or recording where it first appeared.
    [S82].
 4. Note the interests of the source. A supplier's page about its own
    product is evidence of what the supplier says, not of how it performs
-   [S82]. The decision then goes to a person (section 5).
+   [S82]. The decision then goes to the client's approver (section 5).
 
 ## 2. Fact, opinion, prediction, marketing language
 
@@ -39,7 +39,7 @@ differently.
   it smooth") or drop it; never state it in the brand's voice as fact.
 - **Prediction**: a statement about the future. Name who predicts and
   when; a forecast in the client's voice reads as a promise, so it goes
-  to a person.
+  to the client's approver.
 - **Marketing language**: "leading", "premium", "world-class". It has no
   record to check; replace it with the fact behind it
   ([specificity](specificity-proof-claims.md)) or cut it.
@@ -80,7 +80,7 @@ opinion or marketing language, whatever the sentence sounds like.
   FAQ page naming a delivery time operations has since changed). The
   client's older page is a source of the claim, not proof of it.
 
-## 5. What goes to a person
+## 5. What goes to the client's approver
 
 Send the claim to the Account Manager for the client's approver, and tell
 the Creative Director, when it:

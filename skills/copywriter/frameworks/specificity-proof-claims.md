@@ -87,8 +87,8 @@ rule; this file holds the habit of asking for the proof.
    - qualified: **qualify**, with the qualifier written in the log;
    - uncertain: **ask for approval**, or remove if no answer comes by the
      due date; never run it meanwhile;
-   - unsupported: **remove**, or **ask for approval** only when a person
-     with authority accepts the risk in writing.
+   - unsupported: **remove**, or **ask for approval** only when the client's
+     authorised signatory accepts the risk in writing.
 6. If proof is missing, soften to what you can prove, remove, or mark
    "needs client document" and keep the draft out of the hand-off until
    it is supplied.
