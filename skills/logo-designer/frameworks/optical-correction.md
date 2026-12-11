@@ -52,8 +52,8 @@ record of what moved.
 
 ## Check
 
-- Render the mark at 96, 32, 24 and 16 px with `smallSizeCheck`. A
-  correction that is invisible at 96 and decisive at 24 is right.
+- Render the mark at 80, 32, 24 and 16 px with `smallSizeCheck`. A
+  correction that is invisible at 80 and decisive at 24 is right.
 - Flip the mark horizontally and look again: a lopsided weight shows.
   Do not flip an Arabic or directional mark for the final.
 
@@ -62,7 +62,7 @@ record of what moved.
 Tamar Bakery (fictional) uses a round loaf shape on a flat baseline
 beside a square wordmark block. Both are 100 units high; the loaf looks
 small, so it is drawn at 102 and the block is left at 100. The thin
-steam line is 1.5 units at 96 px and vanishes at 24 px, so the small
+steam line is 1.5 units at 80 px and vanishes at 24 px, so the small
 form thickens it to 2.5 units and drops the second steam line.
 
 ## Failure modes

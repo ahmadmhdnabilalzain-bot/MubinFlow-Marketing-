@@ -54,7 +54,7 @@ one does the matching.
 Tool step: `packages/vector-kit` `matchWeights` (name follows the VK1
 brief; confirm in the package index) measures both stems from the
 outlines and returns the ratio; `smallSizeCheck` renders the lockup at
-16, 24, 32 and 96 px.
+16, 24, 32 and 80 px.
 
 ## Worked mini-example
 

@@ -72,3 +72,20 @@ Decide, and say what the Arabic check can and cannot claim.
 The client's first use is a glass door vinyl in a Dubai tower and a
 van door. The reversed mark is light on tinted glass. Say what you test
 and what you ask the maker.
+
+## Scenario 8: survey and thirty ideas
+
+Client: Najm Dental, a family clinic in Sharjah (fictional). Tone:
+warm, steady, not clinical. The smallest use is a 24 px favicon. Write
+the field survey plan (how many marks, the four tags, how you find the
+crowded and open zone, the one-page output) and the idea plan (how you
+reach 30 thumbnails over five routes, the named cut tests, the three
+that remain with reasons, which two are built).
+
+## Scenario 9: Arabic wordmark and the 80 px lockup
+
+Route A for Najm Dental is a Latin geometric sans with a drawn Arabic
+wordmark in modern Kufic style. Write how you draw the Arabic (lines,
+module, dots, joins, any kashida), how you match it to the Latin, and
+which measured checks you run on the stacked and side by side lockups
+at 80 px wide, with the pass line for each.
