@@ -8,7 +8,9 @@ syncing any visible mouth, and timing subtitles and on-screen text. The
 voice side is the `sound-designer`'s: casting, register (Gulf or standard),
 direction, performance and mix, delivered as a `sound-pass`. You take its
 stems and phrase table; you do not direct, re-time or speed the voice.
-A line of Arabic on screen is read by the `arabic-editor` before release.
+A line of Arabic on screen is checked by `packages/arabic-check`, the reader
+panel and the
+`arabic-editor` pack before release.
 
 ## When to use it, and when not
 

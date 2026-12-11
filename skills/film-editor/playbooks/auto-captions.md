@@ -31,14 +31,20 @@ typing, not judgment.
    Best, because the words are your approved text.
 2. **A script exists and the audio is recorded.** Forced alignment: the
    audio and the exact text go in, word and character timings and a loss
-   score come out. A high loss means the text and the audio differ: listen
-   before trusting [judgment]. Time words come from the approved copy.
+   score come out. A high loss means the text and the audio differ: put the
+   audio through `viewer-av` `listen` before trusting [judgment]. Time words
+   come from the approved copy.
 3. **No script (founder, creator, a real interview).** Transcription with
    word timestamps, the model for recorded audio, the language set, a
    second language declared for code-switching, brand names given as key
-   terms (elevenlabs pack: up to 1,000 terms). The adapter does not call
-   these endpoints today, so each call is a person's or a change request
-   through the Creative Director; say so in the open items.
+   terms (elevenlabs pack: up to 1,000 terms). Run `packages/captions`:
+   WhisperX (BSD-2-Clause) aligns each word to the sound, faster-whisper
+   (MIT) runs if it fails and `fallbackReason` says why. `wordsToCues`
+   makes the cues (a pause of 0.8 s or a sentence end closes one; fewer
+   characters for Arabic) and `toSrt` and `toVtt` write the files.
+   `wordErrorRate` scores the words against a reference line. The real
+   engines are not yet run live in its tests and the Arabic alignment
+   weights' licence is unread, so say both in the open items.
 4. **A person edits in an application with auto-captions** (CapCut,
    Premiere, Resolve Studio, Final Cut). Facts: CapCut's page says it
    detects the language, makes timed captions and lets the text be edited,
@@ -112,13 +118,15 @@ go in as key terms. The words come back; "laser" is right, a treatment
 name is spelled wrong, and a figure "ثلاثة أسابيع" came back as "3". Read
 against the voice, the name is corrected from the approved copy, the figure
 set to the brand sheet's form. Claims on screen equal the claims log; no
-caption adds one. Every Arabic line is listed as `automated check`; Dr
-Reem's turnaround is the claims approver's, not yours.
+caption adds one. Every Arabic line is listed as `automated check`
+(arabic-check and the reader panel); the claims approver's turnaround
+is the client's.
 
 ## Output
 
 A word table (word, start frame, end frame, line), the burned caption
-layer, the sidecar file, the route line and the list "Still to confirm".
+layer, the sidecar file, the route line and the list "Still to check" (items
+awaiting an automated check).
 
 ## Failure modes
 

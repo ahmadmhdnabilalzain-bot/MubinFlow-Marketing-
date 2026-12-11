@@ -480,8 +480,9 @@ creator style, the picture side of a dub and AI-assisted post.
   packages/edit/tests/captions-beat.test.ts
 - Taught in: `auto-captions.md` (routes, steps, numbers and traps);
   `reading-time.md`; `caption-check.md`.
-- Gap: the transcription adapter is not called here; the fixture is
-  read by hand.
+- Gap: `packages/captions` now makes the words (offline tests on
+  recorded answers); its engines are not yet run live, and the fixture
+  is read against the voice by `viewer-av`.
 
 ### F21. The creator-style cut and the same-day edit
 
@@ -537,4 +538,5 @@ creator style, the picture side of a dub and AI-assisted post.
   skills/film-editor/checklists/final-film-audit.md
 - Taught in: `ai-assisted-post.md` (uses and the check each needs);
   `close-out-and-archive.md` (steps, the hand-over note).
-- Gap: knowledge only; no tool reads an archive.
+- Gap: the playbook now names an archive read-back against the
+  manifest, run by the host; no package reads an archive yet.
