@@ -109,3 +109,13 @@ practitioner material.
 - supports: MIT and Apache-2.0 sources for browser-native motion,
   smooth scroll and spring tokens; repositories without a licence file
   were read for technique only.
+
+## S11
+- title: awesome-design-md
+- publisher: VoltAgent
+- url: https://github.com/VoltAgent/awesome-design-md
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: MIT collection of DESIGN.md files; read for the shape of
+  the note only. No brand's file was copied.
