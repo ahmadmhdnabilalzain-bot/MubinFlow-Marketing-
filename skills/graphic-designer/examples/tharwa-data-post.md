@@ -24,6 +24,18 @@
 - Thumb-stop device: one big figure, "24 of 40", because founders and
   finance managers read numbers first.
 
+### Choice note
+
+- Idea: 24 of 40 new clients had not registered, and the figure alone
+  carries the post.
+- Routes considered: one large figure (built), a bar chart of the
+  split (built), a portrait of the partner (not built).
+- Pick and runner-up: the large figure; the bar chart was the
+  runner-up, because founders read the number before any axis.
+  Studied files opened: studied social, studied profiles.
+- Default left: the skyline and calculator image, struck because
+  every advisory firm ships it and it says nothing about the figure.
+
 ## Attention case
 
 The case is in the `creative-brief`; this document adds its own part.

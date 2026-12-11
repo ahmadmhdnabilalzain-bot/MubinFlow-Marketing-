@@ -37,6 +37,16 @@ heading.
 - Register: polished or creator-style, with one line of reasoning.
 - Thumb-stop device: the device chosen, with one line of reasoning.
 
+### Choice note
+
+- Idea: one sentence a rival's name does not fit.
+- Routes considered: each route explored, in a few words, and which
+  were built.
+- Pick and runner-up: the pick, the runner-up, and the question that
+  separated them; the studied files opened.
+- Default left: the piece made without thinking, and why this client's
+  buyer needed it struck (or kept).
+
 ## Attention case
 
 The case is written once, in the `creative-brief`; this document points to

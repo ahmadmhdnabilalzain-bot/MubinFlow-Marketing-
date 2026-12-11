@@ -1,6 +1,6 @@
 # Skill matrix: the graphic designer
 
-Version 1, 2026-12-11. Owner directions: `LEDGER.md` 4en (mastery, a
+Version 2, 2026-12-11. Owner directions: `LEDGER.md` 4en (mastery, a
 measured proof per skill) and 4eo (websites only for web work). Shape
 and meaning of `built`: `skill-matrix-web.md`.
 
@@ -39,9 +39,19 @@ readers (`LEDGER.md` 4er): they run on recorded answers until the key
 row with only pack text and no code is `not built`. Nothing here says
 a person checked anything.
 
+## Round 56 rewrite
+
+The pack was rebuilt around studied work (idea sentence, make then
+filter, studied social, cards and profiles) and the choice note now
+sits in the template under Summary. Rows G18 to G20 are new and
+teach those skills; G05 and G12 now name the judgement files they
+lean on. Where a row needs readers, they are automated readers on
+recorded answers (`LEDGER.md` 4er), so no row claims more than
+`partly built`. Nothing here says a person checked anything.
+
 ## Summary of state
 
-Built: 1 row. Partly built: 14. Not built: 2. Rows: 17.
+Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 
 ## Rows
 
@@ -130,6 +140,7 @@ Built: 1 row. Partly built: 14. Not built: 2. Rows: 17.
   published creative specifications, read on a stated date.
 - State: partly built
 - Backed by: skills/graphic-designer/playbooks/social-carousel.md,
+  skills/graphic-designer/frameworks/studied-social.md,
   skills/graphic-designer/playbooks/paid-ads.md,
   packages/brand-kit/src/safe-zone.ts,
   packages/brand-kit/src/safe-check.ts,
@@ -340,3 +351,61 @@ Built: 1 row. Partly built: 14. Not built: 2. Rows: 17.
   packages/brand-kit/src/safe-check.ts, packages/studio/src/cli.ts
 - Gap: Each check runs on one piece; no runner found that applies layout,
   safe-zone and contrast over a set and writes one report. Size M.
+
+### G18. One idea, routes and a reasoned pick
+
+- Mastery: every piece starts from an idea sentence a rival's name
+  does not fit; the default is named and struck or kept with the
+  client's reason; several routes are explored in words, few are
+  built, and the pick and runner-up are separated by one question.
+- Proof task: make the rimal carousel brief again from the
+  pack alone and write its choice note.
+- Measured by: the choice-note checklist items; automated readers on
+  the judgement scenarios, run on recorded answers.
+- Pass line: all five choice-note items present; the readers name the
+  same stronger candidate as the key in the judgement scenarios and
+  give the reason. Reference: the studied library under
+  `skills/taste/library/`, technique only.
+- State: partly built
+- Backed by: skills/graphic-designer/frameworks/make-then-filter.md,
+  skills/graphic-designer/checklists/pre-handoff.md,
+  skills/graphic-designer/templates/design-deliverable.md,
+  evals/graphic-designer/scenarios-judgement.md
+- Gap: No run on live readers yet; the key is written by hand and the
+  readers see recorded answers only. Size S.
+
+### G19. Cards and small printed pieces
+
+- Mastery: a card, voucher, tag or invitation that works in a hand:
+  one finish, one device, the stock and size chosen with the idea.
+- Proof task: design a voucher and an invitation for one client and
+  run the print preflight on both.
+- Measured by: brand-kit print preflight and layout check; automated
+  readers against the nearest studied card.
+- Pass line: zero preflight faults; the readers do not call either
+  piece the weak version in the nearest study. Reference: studied
+  cards in the shared taste pack, technique only.
+- State: partly built
+- Backed by: skills/graphic-designer/frameworks/studied-cards.md,
+  skills/graphic-designer/playbooks/small-printed-piece.md,
+  packages/brand-kit/src/print-preflight.ts
+- Gap: Preflight reads files, not the feel in the hand; no stock
+  proof. Size M.
+
+### G20. Pieces with pages
+
+- Mastery: a brochure, report or deck that holds pace across
+  spreads: one system, a rhythm of loud and quiet pages, read as a
+  pair.
+- Proof task: lay out a six-page piece in both languages and check
+  each spread at print size.
+- Measured by: studio layout check on every page; automated readers
+  on the spreads against the nearest studied profile.
+- Pass line: zero cut or colliding words on any page; readers name
+  the same page order and the same loudest page. Reference: studied
+  profiles in the shared taste pack, technique only.
+- State: partly built
+- Backed by: skills/graphic-designer/frameworks/studied-profiles.md,
+  skills/graphic-designer/playbooks/piece-with-pages.md,
+  packages/studio/src/layout-check.ts
+- Gap: Layout check runs per page, not across a spread or a set. Size M.
