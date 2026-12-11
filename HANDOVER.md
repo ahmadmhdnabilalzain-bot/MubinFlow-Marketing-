@@ -170,14 +170,17 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ### Exam results index (baseline, written screen)
 
-Updated 17:11 UTC. Handed in: 4 of 31.
+Updated 17:14 UTC. Handed in: 4 of 31.
 
-- Where: private repo `mubinflow-exam-papers`, folder
-  `results/<agent>/` on `main`: `paper.md` (the paper as sat),
-  `written.md` (answers), `sitting.md` (pack files opened, and
-  questions where the packs had nothing). `results/INDEX.md`
-  is the same table with links.
-- Keys: private repo `mubinflow-exams`, `exams/<agent>/`.
+- Where: private repo `mubinflow-exams`, branch `main`, folder
+  `results/`. Start with `results/README.md` (how the exam was
+  sat, what each file is, known issues to weigh), then
+  `results/INDEX.md` (this table with links).
+- One folder per agent, `results/<agent>/`: the paper as sat,
+  the answers, the sitting notes (pack files opened, questions
+  where the packs had nothing), the hand-in message, the
+  marking key, the hardness review, the sources, and the full
+  session transcript once the sitting ends.
 - Not marked. The cause analysis is the owner's, next week
   (LEDGER 4fi). Nothing from the results enters this repo.
 

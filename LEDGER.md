@@ -3715,8 +3715,11 @@ The owner's words are in
   involved in that [...] save all the results from these exams in
   the handover, and they should be organized really well."
 - **Means**: each hand-in is saved as it arrives, one folder per
-  agent (paper as sat, answers, sitting notes), in the private repo
-  `mubinflow-exam-papers` under `results/`. HANDOVER.md carries the
+  agent, in the private repo `mubinflow-exams` under `results/`:
+  paper as sat, answers, sitting notes, hand-in message, marking
+  key, hardness review, sources and the session transcript, with a
+  README of known issues (owner follow-up: "You don't have to miss
+  any single detail"). HANDOVER.md carries the
   index: group, agent, status, count answered, time handed in. The
   answers stay private (LEDGER 4fh): this repository is public, and
   publishing answers would expose the held-out questions. The lead
