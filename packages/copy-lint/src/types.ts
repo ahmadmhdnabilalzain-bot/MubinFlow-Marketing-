@@ -12,7 +12,7 @@ export interface Pattern {
 export interface RuleSpec {
   id: string;
   severity: Severity;
-  /** Ai-tell family number (1 to 10) when the rule is a sign. */
+  /** Ai-tell family number (1 to 11) when the rule is a sign. */
   family?: number;
   patterns: Pattern[];
 }

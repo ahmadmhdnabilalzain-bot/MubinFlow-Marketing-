@@ -15,9 +15,10 @@ the rule and the exact words; none is a score.
   claims log); a finding that sits inside such a phrase moves to
   `cleared`, so a reviewer still sees it.
 - **Signs of machine-written copy** (warning, rules `ai-tell-1` to
-  `ai-tell-10`, plus `ai-tell-6-format` and `ai-tell-10-numerals`): the
-  ten families in `skills/taste/ai-tells.md`. Family 9 (words left in
-  for whoever asked) is an error.
+  `ai-tell-11`, plus `ai-tell-6-format`, `ai-tell-10-numerals` and
+  `ai-tell-11-mic-drop`): the eleven families in
+  `skills/taste/ai-tells.md`. Family 9 (words left in for whoever
+  asked) is an error; family 11 is always a warning.
 - **Client voice** (error, rule `voice`): a JSON file per client, see
   `tests/fixtures/voice-cafe.json`. It holds `avoid` words with a
   reason, `prefer` swaps, `noExclamation`, `noEmoji`,
@@ -35,6 +36,24 @@ thresholds are ours, not a published standard. `pass` is true when no
 error finding is left and the verdict is not `fail`. `no_signs_found`
 does not mean clean: the swap question (would the line sit unchanged on a
 rival's page) is not answerable by a rule.
+
+## Family 11: what a rule sees and what it cannot
+
+Seen, in English and Arabic: signposting openers, stacked hedges,
+filler phrases, borrowed gravity, empty scenery, false ranges (plural
+noun to plural noun, or a stock pair such as sunrise to sunset) and
+upbeat endings. Arabic also has the empty intensifiers from
+`skills/arabic-editor/frameworks/machine-made-phrasing.md`. The
+mic-drop check flags a closing paragraph of four words or fewer that
+follows a paragraph of eight or more. Each match is a prompt to
+rewrite from a fact, and a plain use ("open from Monday to Friday",
+"a journey of 40 km") is for the reader to keep with a reason.
+
+Not seen: synonym cycling (the same thing renamed line by line),
+smooth uniformity beyond the existing family 7 length check, and
+whether a hedge is a real condition ("depends on shipment size"). The
+Arabic hedge and intensifier lists are counted per match, not per 100
+words, so the "more than two together" rule stays with the reader.
 
 ## What a rule cannot see
 

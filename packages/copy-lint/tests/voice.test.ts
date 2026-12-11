@@ -44,6 +44,6 @@ describe("rule set", () => {
   it("covers every ai-tell family from 1 to 10", () => {
     const fams = new Set(RULES.map((r) => r.family).filter(Boolean));
     expect([...fams].sort((a, b) => a! - b!))
-      .toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+      .toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
   });
 });
