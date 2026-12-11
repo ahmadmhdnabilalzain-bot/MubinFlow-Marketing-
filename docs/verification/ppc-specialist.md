@@ -133,3 +133,9 @@ readers and the repository checkers, not by a person.
   has the client's reader confirm a dialect phrase; the line
   `frameworks/meta-retargeting-ladder.md` 61 asks for a person's
   review in a sensitive sector. Both are release steps by design.
+
+## Round 60 (PP13)
+
+- Taught PP13 in playbooks/craft-comparison.md; source S831.
+- Person lines reworded: arabic-ad-copy, meta-retargeting-ladder,
+  meta-lead-routes. Two questions added (Q18, Q19).

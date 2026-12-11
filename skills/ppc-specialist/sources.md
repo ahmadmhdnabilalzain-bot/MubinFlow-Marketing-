@@ -1797,3 +1797,12 @@
 - retrieved: 2026-12-11
 - tier: P
 - supports: US dollar 3.6725 AED
+
+## S831
+- title: Effie Worldwide: effectiveness cases and case library
+- publisher: Effie Worldwide
+- url: https://effie.org/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: published effectiveness cases, read for technique only

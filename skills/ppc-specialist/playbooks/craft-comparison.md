@@ -1,0 +1,74 @@
+# Playbook: compare your plan blind with a leading agency's
+
+Verified: 2026-12-11
+
+## Trigger
+
+A paid media plan, build or report is finished and its craft needs
+judging before it goes to the performance lead; or the pack's own
+craft is being tested against published effectiveness work.
+
+## What the reference is
+
+The Effie case library publishes effectiveness cases: the brief, the
+objective, the strategy, how results were measured [S831]. Read them
+for technique only: how the objective is stated, how the target is
+defined, how spend is justified, how results are tied to the goal. Copy
+no wording, no figures, no creative. A case from another market proves
+a technique, not a result for a UAE client.
+
+## The six criteria
+
+Score each from 0 to 2. They are what leading plans do and weak ones
+skip.
+
+1. Objective: one business result, a number and a date, not "awareness".
+2. Audience: who, where and why now, tied to a UAE segment or season
+   ([seasonal-shape](../frameworks/seasonal-shape.md)).
+3. Money: budget split with the break-even cost shown
+   ([break-even](../frameworks/break-even.md)), not a round split.
+4. Structure: campaigns map to the objective and the signals each can
+   learn from ([structure](../frameworks/structure.md)).
+5. Proof: how each claim will be measured, with the test or holdout
+   named ([incrementality](../frameworks/incrementality.md)).
+6. Next move: what the report will say to keep, cut or test, and the
+   trigger for each.
+
+## Steps
+
+1. Pick the brief. Write the agent's plan from the pack's own templates
+   ([paid media plan](../templates/paid-media-plan.md)).
+2. Build the reference plan in the same template from the technique
+   read in the case library, for the same brief. Never reuse a case's
+   own figures.
+3. Strip every label: no author, no pack name, no source line. Reorder
+   headings to one shared order. Assign the two plans random letters.
+4. Give both to three automated readers, each in a fresh run with only
+   the brief, the six criteria and the two plans. Each returns a score
+   per criterion with the line it rests on.
+5. Rate: the agent's plan passes when at least 2 of 3 runs score it
+   equal or better on at least 4 of 6 criteria.
+6. Read every criterion where the plan lost. Fix the plan or the pack;
+   log which.
+7. Report the result as "checked by automated readers". It is not a
+   panel of buyers and is no proof that a client will choose the plan.
+
+## Decision points
+
+- Readers disagree by more than one point on a criterion: add a fourth
+  run; if still split, the criterion is vague, so reword it.
+- The plan wins only on length or polish: the readers are rewarding
+  style. Re-run with both plans cut to one page.
+- No usable reference case for the sector: say so and compare against a
+  plain-language checklist only. Claim no craft result.
+
+## Quality gate
+
+Both plans share one template, one length and one set of unlabelled
+headings. Each score cites a line. No claim of agency-level work
+without the result and its run count.
+
+## Output
+
+A score table (plan, six criteria, three runs), the losing criteria and
+the fix log, filed with the plan.
