@@ -54,8 +54,8 @@ a sheet already released (then write a new version).
 11. **Check and submit.** Run the sheet checklist; send it to the
     automated reader panel (editor, Gulf, back-translation; all must
     pass; a split goes back for a rewrite at most twice, then the
-    sheet is refused); then the client confirms and the sheet is
-    released under the release rules. Done when the panel has passed
+    sheet is refused); then the client confirms and the client
+    releases (release level, LEDGER 4a). Done when the panel has passed
     it and the client has confirmed.
 
 ## Decisions
