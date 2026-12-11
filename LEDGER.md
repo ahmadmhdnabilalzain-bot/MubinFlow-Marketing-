@@ -3675,3 +3675,17 @@ The owner's words are in
   exams lost with the previous account are rewritten to 4fb to 4fe in
   a private repository of the owner's, never in this one; the
   previous papers are added if recovered after that account resets.
+
+### 4fg. The toughest possible exam (owner, 2026-12-11)
+
+- **Owner**: "Its not about my questions. I need the toughest possible
+  exam."
+- **Meaning**: the owner's samples are a floor. Each exam is written
+  for the hardest screen a principal in the trade would face at the
+  best firm in the world: traps the candidate must spot unprompted,
+  conflicting evidence, worked numbers where the shortcut is wrong,
+  edge and failure cases, second-order effects, under-specified
+  briefs, and twins. Marking is severe (3 only for work a world-class
+  head of the craft signs unedited). Every item that a strong
+  generalist could answer in full is hardened before use, and an
+  independent hardness review checks each exam before the baseline.
