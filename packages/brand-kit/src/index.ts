@@ -18,3 +18,6 @@ export type { PrintProfile } from "./print-profile";
 export { buildPage, geometry, type PrintJob } from "./print-page";
 export { preflight } from "./print-preflight";
 export { convertHex } from "./print-cmyk";
+export { buildKitFull, type FullKit, type Pending } from "./kit-extra";
+export { MATRIX, matrixPaths } from "./file-matrix";
+export { toPdfX4 } from "./print-x4";
