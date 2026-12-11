@@ -1,0 +1,7 @@
+image-score reads scores in the way of these Apache-2.0 projects. No
+code is copied; the method is followed in our own words and code.
+
+- christophschuhmann/improved-aesthetic-predictor (Apache-2.0):
+  an aesthetic score from CLIP image embeddings.
+- zai-org/ImageReward (Apache-2.0): a prompt-fit score. The optional
+  `imagereward` scorer calls the published `image-reward` package.
