@@ -10,8 +10,8 @@ Use when the job is not the Seedance or Happy Wan kind: a stylised
 piece (shadow, paper, ink), a drone walk-through, a short sound-led
 shot, a storyboard. Facts: `docs/benchmarks/higgsfield/video-other-models.md`
 [S92]; samples: `samples-other-video.md` [S89]. Where a model has one
-or two public samples the entry says so: treat those as hints and prove
-with a test clip.
+or two public samples the entry says so: treat those as hints and settle
+the plan free (stills, storyboard); no test clip.
 
 ## MAGI-2 (10 samples viewed)
 
@@ -79,5 +79,5 @@ with a test clip.
   strands), two-tone light. Fault: micro-zoom barely visible.
 - Wan 3.0: the one sample named stadium floodlights with mist, a
   character's proportions and "low-angle action tracking, quick cuts".
-- Gemini Omni Flash: no public sample found; use the facts file and a
-  proof clip before a plan names it.
+- Gemini Omni Flash: no public sample found; use the facts file; a plan names it
+  only with a dated source, never a test clip.

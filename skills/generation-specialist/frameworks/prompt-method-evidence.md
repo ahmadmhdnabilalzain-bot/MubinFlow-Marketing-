@@ -185,8 +185,9 @@ rows found; the count here is what the files hold.
 - **N4 Check corners and signs.** Stray seals, signatures and signs
   appear in P14, P18, P32 and P40. Rule: ask for none, then look.
 - **N5 A request the tool may not do.** VI10 (mark 1) and A18 show a
-  whole prompt not executed. Rule: prove an unusual ask (a frozen
-  moment, a swap on a moving object) on one test clip before a plan.
+  whole prompt not executed. Rule: an unusual ask (a frozen
+  moment, a swap on a moving object) is planned free (storyboard, stills,
+  a route that can do it) or moved to a post step; no test clip.
 
 - **N6 Ratio is a setting.** The ratio sits in the plan block as a
   field with length, resolution and mode, never as words in the prompt

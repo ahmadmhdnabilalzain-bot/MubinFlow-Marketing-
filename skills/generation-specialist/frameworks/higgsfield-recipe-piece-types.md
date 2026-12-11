@@ -19,7 +19,8 @@ the recipes beside this file; the bar is
 ## Brand film (30 to 45 s, six to nine shots)
 
 - Happy Wan 1080p, ratio set in the field; plan, design, camera rules,
-  numbered shots with cut cues, sound. One proof shot first.
+  numbered shots with cut cues, sound. No proof shot: the first shot is a
+  delivery shot.
 - Fallback: a chain of 20 to 30 s Seedance 2.5 shots from one set of
   accepted anchors, cut by our edit code.
 

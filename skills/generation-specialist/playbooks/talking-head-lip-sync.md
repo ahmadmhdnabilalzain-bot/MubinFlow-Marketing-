@@ -80,7 +80,8 @@ Arabic sample exists to compare.
    hands scored 1 to 5 against the sound. Watch the mouth on the
    pharyngeal sounds (ayn, ha), the emphatic consonants and qaf: a
    sync model gets these wrong first; slow the clip and check each
-   in turn. Do the proof as one cheap short clip, not the whole piece.
+   in turn. Settle it free first (transcript, phoneme list, slot length);
+   the paid clip is one call at the delivery tier.
    `acceptClip` needs 4 or more on each.
    A second pair of eyes, not a native listener.
 6. Compare candidates only on a proof: `rankByEvidence` ranks models
@@ -129,8 +130,9 @@ Source: `docs/benchmarks/makers/finish-sync.md`; no paid call (4cy).
 
 Script signed; clips within the model limit; transcript equal; mouth,
 teeth, hands each 4 or more; attested-usage sheet for Arabic; the
-cost recorded. Until a paid proof passes, the route is unproven and is
-offered to the client as a draft, not a promise.
+cost recorded. Arabic mouth shapes have no public sample, so the route
+is offered as a risk the plan names, not a promise; the first paid clip
+is the real one, and a second needs a named cause and fix (lesson, 4dt).
 
 ## Failure modes
 

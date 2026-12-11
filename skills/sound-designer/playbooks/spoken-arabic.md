@@ -19,11 +19,12 @@ and the `arabic-editor`'s verdict.
    word has two readings. Send it to the `arabic-editor` before any
    request. Done when their verdict is agree or change.
 3. Match voice and register: a Gulf script needs a voice sampled from
-   Gulf speech. Render two lines per candidate voice; ask the
+   Gulf speech. Judge candidates from free library previews; ask the
    `arabic-editor` and, for a Gulf line, the client's reader through
    the `account-manager`.
-4. Decide the model by trial: `eleven_v4` against `eleven_multilingual_v2`
-   on the film's hardest line (a price and a name). Done when you can
+4. Decide the model free: `eleven_v4` against `eleven_multilingual_v2`
+   from the dated sources and the listening notes, for the film's hardest
+   line (a price and a name); no paid side-by-side. Done when you can
    say which and why. ([models](../frameworks/speech-models-and-settings.md))
 5. Fit the film: Arabic lines run longer in time; check slots before
    choosing the take. Place the sound so the Arabic caption leads or

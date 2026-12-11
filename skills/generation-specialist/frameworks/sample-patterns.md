@@ -91,8 +91,8 @@ the eight traits. Treat that average as not current.
 
 - Happy Wan takes up to 45 s and 50 image references, from USD 0.050 a
   second on the maker's API page [S91]; Seedance 2.5 stops at 30 s.
-  Candidate route for a sequence of six to nine shots, with a proof clip
-  first [judgment].
+  Candidate route for a sequence of six to nine shots, chosen free from
+  the dated sources and made once at delivery size [judgment].
 - Write it like the anchor: plan, scale and design, camera and impact,
   numbered shots, one cut cue each. The anchor's shot lines run 117 to
   223 words.
@@ -140,7 +140,8 @@ the eight traits. Treat that average as not current.
 - A reference keeps what it looks like but is not always used: identity
   faults in 14 of 62 rows with references and 26 of 106 without. One
   row with three references (mark 1) never did the swap [rows]. Give
-  each reference one role and prove an unusual swap on one test clip.
+  each reference one role; an unusual swap is planned free or done in a
+  post step, never a test clip.
 - Check by comparing the first and last frame of every shot with the
   reference, not by watching once [judgment].
 
@@ -161,7 +162,7 @@ the eight traits. Treat that average as not current.
 
 - The platform's presets and studio templates (collage, comic, product
   motion, line morph) run a fixed recipe on the user's picture. Name the
-  look in the plan and give the recipe a proof clip; do not paste a
+  look in the plan and run the recipe once at delivery size; do not paste a
   preset's wording into a client prompt [S90][judgment].
 
 ### Pictures
@@ -207,7 +208,7 @@ which way shadows fall and the ground colour that bounces into them.
   a few hundred well-chosen words and keeps one dominant action arc. The
   anchor is about 1,500 words and nine shots. Both can hold: keep the
   short rule for a single clip from Seedance, use the anchor plan for a
-  multi-shot pass on a long-clip model, and prove it with a test clip.
+  multi-shot pass on a long-clip model, settled free by the route table.
 - Operating principle 2 ("one subject, one action, one move") stands for a
   shot. In a sequence it applies to each numbered shot, not to the clip.
 

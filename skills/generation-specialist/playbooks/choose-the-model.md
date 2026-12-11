@@ -88,7 +88,8 @@ differs, say so in `why`.
   `omni_reference` on the host (`seedance-2-5.md`, 2026-12-10).
   Fall-back: MAGI-2.
 - A clip where no still can exist: Wan 3.0 text to video; fall-back
-  Seedance 2.5. One proof clip before the first client use.
+  Seedance 2.5. No proof clip: settle the route free (storyboard, dated
+  sources) and make the one real clip.
 - A fix to an accepted clip: Seedance 2.5 video edit with the scope
   and the content to keep [S13][S7].
 - A look, not a fact (CGI or stylised film): Cinema Studio Video 3.0;

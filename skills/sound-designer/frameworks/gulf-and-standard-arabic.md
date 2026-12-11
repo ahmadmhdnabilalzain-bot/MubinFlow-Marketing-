@@ -64,10 +64,13 @@ decision means for the ear. Facts about the language in the UAE are in
   confirms each number line before a request. [judgment]
 - Brand names and English words inside Arabic: decide the sound once
   (Arabic spelling, English sound, or an IPA key), put it in a
-  pronunciation dictionary, and test the name alone.
+  pronunciation dictionary, and read the transcript of the delivery line; no
+  paid test of the
+  name alone.
 - Diacritics (tashkeel): add them only on the words a voice gets wrong
   (a name, a word with two readings); a fully pointed script can read
-  stiffer. Test both on the line. [judgment]
+  stiffer. Choose by the Arabic editor's reading, not a paid test of
+  both. [judgment]
 - Religious phrases (in sha' Allah, mashallah) are said by a voice only
   where the sheet allows them and the Arabic editor has read the line.
 - Direction: the script is read right to left, the sound-pass lists

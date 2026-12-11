@@ -45,7 +45,7 @@ Example details are not defaults.
   [S92]. When the change is a colour or one object and every other
   pixel must hold, offer a second lane beside edit: reference to
   video, with frames of the accepted master and the changed item as
-  references, each with a role [judgment, to test with a proof clip].
+  references, each with a role [judgment; planned free, no proof clip].
 - It regenerates the clip, so nothing is guaranteed: accept rows name
   frame 0 and the last frame as unchanged against the master, and a
   person checks both. Keep the accepted master; if neither lane
@@ -119,5 +119,5 @@ Example details are not defaults.
 
 - Intone (one or two characters, voices 2 to 30 s, up to five shots) and
   Sync Lipsync 3 (segments, speaker detection). Arabic mouth shapes have
-  no public sample: run one proof clip and check mouth, teeth and the
-  throat sounds before a plan relies on it.
+  no public sample: name it a risk in the plan, check mouth, teeth and the
+  throat sounds on the delivery clip, and make no proof clip.

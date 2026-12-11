@@ -87,8 +87,8 @@ ceilings); `production-plan` destinations. Dated field facts:
 
 ## Decision points
 
-- A proof clip is costed as one short clip at the delivery tier, its own
-  line in the estimate, never a free test [judgment].
+- No proof clip is costed: the first paid call is the delivery clip. A
+  second attempt is its own line, with a named cause and fix (4eb).
 - The estimate exceeds the reserve by under 10 per cent: trim a duration
   before asking for money [judgment].
 - Over by more, with every film at the needed tier, the levers in order of

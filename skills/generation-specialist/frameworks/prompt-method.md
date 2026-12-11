@@ -152,8 +152,8 @@ it is marked unknown, never filled by a guess.
     of the tilt. A reference fixes what it looks like, not what it
     does.
     In the rows a reference did not lower identity faults (23
-    against 25 per cent) and VI10 shows one ignored: prove the use on
-    a test clip.
+    against 25 per cent) and VI10 shows one ignored: plan the use
+    free (role per reference, frame check) and make no test clip.
 
 ### Rules the rows add
 
@@ -166,7 +166,7 @@ it is marked unknown, never filled by a guess.
 - **N4 Corners.** A stray seal, signature or sign can appear unasked
   (P14, P18, P32, P40); ask for none, then look.
 - **N5 Prove the unusual.** A frozen moment or a swap on moving
-  objects can fail whole (A18, VI10); test one clip first.
+  objects can fail whole (A18, VI10); plan them free or as a post step.
 - **N6 Ratio is a setting.** The plan block lists the ratio as a
   field with the other settings (length, resolution, mode); the
   prompt text never carries it, not even as "2.39:1" or "vertical".

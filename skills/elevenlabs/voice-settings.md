@@ -38,13 +38,16 @@ There is no Style slider and no Speed slider, and SSML is not
 supported [S10]. A request to v4 that sets `speed` is therefore not a
 pacing tool: control pace with punctuation, short sentences and tags
 (see the prompting file). Whether the API ignores or rejects the fields
-on v4 is not stated; test one call and record the answer in the job
-notes (what to measure: does the output length change when `speed`
-changes?).
+on v4 is not stated; do not send `speed` on v4, and record that the page is
+silent in the job notes.
 
-## Tuning procedure (one change at a time)
+## Correcting a take (a named cause per call)
 
-1. Fix text, voice, model and seed. Generate three takes at the defaults.
+Set the values before the first call from the brief and this file; that
+call is the delivery call. A second call needs a named cause from the
+list below and one change, and the cause is recorded as a lesson (4dt, 4eb).
+
+1. Fix text, voice, model and seed; make one take at the brief's settings.
 2. If the delivery is flat: lower stability by 0.15 steps [judgment].
 3. If it wanders, mispronounces, or changes character between takes:
    raise stability by 0.15 steps [judgment].
@@ -52,8 +55,8 @@ changes?).
    strained or metallic after raising it, step back down [S10][judgment].
 5. If a professional clone sounds too close to its flawed training
    audio (breaths, clicks): set `clone_strength` to 0 first [S2].
-6. Stop after three rounds. If the take is still wrong, change the
-   voice or the model, not the sliders.
+6. No slider ladder: if the corrected take is still wrong, change the
+   voice or the model after the named cause, not the sliders.
 
 ## Seed discipline
 
