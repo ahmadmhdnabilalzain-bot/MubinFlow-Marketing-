@@ -17,6 +17,7 @@ import { marketingPreflightOffers } from "./preflight-offers";
 import { marketingPreflightEndorsement } from "./preflight-endorsement";
 import { marketingPreflightConsent } from "./preflight-consent";
 import { marketingPreflightPolicy } from "./preflight-policy";
+import { marketingRefuse } from "./common";
 
 const Input = z.strictObject({
   kind: z.enum(["post", "ad", "creator-post", "message"]),
@@ -29,6 +30,9 @@ const Input = z.strictObject({
   policy: z.unknown().optional(),
   /** The client's refund, returns, delivery and warranty terms. */
   terms: z.unknown().optional(),
+  /** Products for babies and children raise the level; read here, at
+   * the top level, and passed to the claims gate. */
+  audience: z.enum(["general", "babies-children"]).optional(),
 });
 
 /** What the run came to. */
@@ -50,16 +54,32 @@ function missing(gate: MarketingPreflightTopic, what: string):
       reason: `${what} are not given, so the gate cannot be run.` }] };
 }
 
+const NESTED = ["offer", "endorsement", "consent", "policy", "terms"];
+
+/** The refusal when `audience` sits inside a gate that does not read it. */
+function misplacedAudience(f: z.output<typeof Input>) {
+  const at = NESTED.find((k) => "audience" in obj((f as
+    Record<string, unknown>)[k]));
+  return at === undefined ? undefined : marketingRefuse("invalid-input",
+    `"audience" is not read inside "${at}": put it at the top level of the `
+    + 'pre-flight input ("general" or "babies-children").');
+}
+
 /** Runs the gates a piece needs and joins their answers. */
 export function marketingPreflightRun(input: unknown):
   MarketingPreflightRun | MarketingPreflightRefusal {
   const p = Input.safeParse(input);
   if (!p.success) return marketingPreflightBad();
   const f = p.data;
+  const bad = misplacedAudience(f);
+  if (bad) return bad;
+  const audience = f.audience === undefined ? {}
+    : { audience: f.audience };
   const base = { text: f.text, today: f.today };
   const terms = f.terms === undefined ? {} : { terms: f.terms };
   const gates: (MarketingGateResult | MarketingPreflightRefusal)[] = [
-    marketingPreflightClaims({ ...base, ...obj(f.claims) }),
+    marketingPreflightClaims({ ...base, ...audience,
+      ...obj(f.claims) }),
     marketingPreflightOffers({ ...base, ...(f.offer === undefined ? {}
       : { offer: f.offer }), ...terms }),
     marketingPreflightPolicy({ ...base, ...obj(f.policy), ...terms }),

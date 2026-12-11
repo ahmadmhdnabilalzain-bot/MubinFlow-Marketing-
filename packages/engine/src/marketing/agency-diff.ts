@@ -18,9 +18,10 @@ export type MarketingFigureCheck = {
   skipped: string[];
 };
 
-/** A cell of a document: money text, a measure, or "not known". */
+/** A cell of a document: money text, a measure, "not known", or an
+ * assumed value (never compared: it is not a figure that was kept). */
 export type MarketingCell = string | { value: number }
-  | { notKnown: string } | null | undefined;
+  | { notKnown: string } | { assumed: unknown } | null | undefined;
 
 /** The number in a cell, or undefined when the cell has none. */
 export function marketingCellNumber(c: MarketingCell): number | undefined {

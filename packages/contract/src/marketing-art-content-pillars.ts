@@ -9,6 +9,7 @@ import {
 } from "./marketing-fields";
 import { marketingTextList } from "./marketing-fields-b2";
 import { marketingArtifact } from "./marketing-envelope";
+import { marketingRequireProvisional } from "./marketing-assumed-figures";
 
 /** The four stages a content mix is split by. */
 export const MarketingContentStage = z.enum([
@@ -131,7 +132,8 @@ export type MarketingContentPillarsBody =
 
 /** The whole content pillars document: frame and body. */
 export const MarketingContentPillars =
-  marketingArtifact("content-pillars", MarketingContentPillarsBody);
+  marketingArtifact("content-pillars", MarketingContentPillarsBody)
+    .superRefine(marketingRequireProvisional);
 export type MarketingContentPillars = z.infer<typeof MarketingContentPillars>;
 
 /** Template heading -> body key. */

@@ -94,6 +94,7 @@ export * from "./marketing-art-video-deliverable-rows";
 export * from "./marketing-art-win-plan";
 export * from "./marketing-art-work-request";
 export * from "./marketing-assessment";
+export * from "./marketing-assumed-figures";
 export * from "./marketing-attention-case";
 export * from "./marketing-attention-lists";
 export * from "./marketing-attention-rules";
