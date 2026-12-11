@@ -13,7 +13,7 @@ does not press, so only the opening screen was judged.
 Fifteen Gulf sites were added in round 52 (files named `gulf-*`), found by
 web search and captured the same way on the same day. For these, "EN AR"
 means both language pages were seen; the scroll video is of the English page.
-Eight Gulf government service sites were added in round 58 the same way.
+Round 58 added eight Gulf government sites; round 59 added two more.
 
 ## Pieces
 
@@ -276,11 +276,10 @@ Gulf candidates of round 52, attempted and not studied:
   and a footer in the capture.
 - **Over the 120 second limit.** u.ae in English; its Arabic address
   answered 404.
-- **Tool errors.** Al Rajhi Bank, Bateel, Diriyah in English, Dr Sulaiman
-  Al Habib in Arabic (empty screenshot area; the English page answered
-  503); Diriyah in Arabic (page heavier than the tool will load).
-- **Robots file unreadable.** Herfy (503).
-- **Left the site.** Arabian Oud redirected to another domain.
+- **Tool errors.** Diriyah in English and Dr Sulaiman Al Habib in Arabic
+  (empty screenshot area); Diriyah in Arabic (too heavy). Al Rajhi Bank
+  and Bateel failed here and were studied in round 59.
+- **Other.** Herfy (robots file 503); Arabian Oud left for another domain.
 - **Wrong address.** Madar (404), Operation Falafel (name not found),
   Lucia Clinic in Arabic (522; the English page was seen and left out).
 - **Seen but unreliable.** Barn's (the capture shows a menu drawer open
@@ -297,6 +296,5 @@ and Qatar's Ministry of Commerce and Industry (captured in both
 languages, not viewed for want of time).
 
 Limits of the method: the tool reads and scrolls but never clicks, so gated
-experiences were judged at the door; software rendering is slow, so the
-heaviest 3D scenes are under-represented; phone views show layout, not touch
-behaviour.
+experiences were judged at the door; slow software rendering leaves the
+heaviest 3D scenes under-represented; phones show layout, not touch.
