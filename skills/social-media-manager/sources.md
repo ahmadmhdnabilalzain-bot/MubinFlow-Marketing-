@@ -1608,7 +1608,8 @@ page was opened.
 - retrieved: 2026-12-11
 - tier: P
 - supports: (read via the WS1 study) opening types suspense,
-  surprise, emotion; 88 per cent call sound vital (Kantar, 2022, self-report); studies run or paid for by the platform
+  surprise, emotion; 88 per cent call sound vital (Kantar, 2022, self-report); studies run or paid for
+  by the platform
 
 ## S175
 - title: YouTube ABCDs of creative
