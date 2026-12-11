@@ -10,7 +10,10 @@ format ([platform specs](../../platform-specs/SKILL.md)), and 10 recent
 posts of the creator, as transcripts or links.
 
 Use it for any content a named creator will say to camera in their own
-account. Use [video scripts](video-and-reel-scripts.md) for brand-voiced
+account. A founder speaking for the company is
+[founder-led](founder-led-scripts.md); a long episode is
+[long-form](long-form-and-podcast-scripts.md). Use
+[video scripts](video-and-reel-scripts.md) for brand-voiced
 video. Permits, disclosure labels and endorsement rules are not restated
 here: [compliance](../../compliance/SKILL.md), files
 `advertiser-and-creator-permits.md`, `content-types-and-disclosure.md`
@@ -46,9 +49,12 @@ that feels natural to TikTok, using its styles and features. [S87]
      finance and any category where the regulator or a doctor signs the
      wording. The creator reads it as given. Sahaab is Level C.
 4. **Write five hooks, one per type**, and mark which the creator would
-   own (see the table). The hook is the picture and the first line
-   together ([hooks](../frameworks/headlines-hooks-ctas.md)). Done when
-   each hook works muted and none promises more than the proof shows.
+   own. The forms and the count rule are in
+   [hooks](../frameworks/verbal-hooks-retention.md); the table below
+   is the creator menu, drawn from that list. Give the creator the
+   menu with the reason for each, not one hook. The hook is the picture
+   and the first line together. Done when each hook works muted and
+   none promises more than the proof shows.
 5. **Script the proof as an act, not a sentence.** The creator does it
    on camera (pours, books, opens, compares), in real conditions. A
    proof the creator only says is a claim; log it as one
@@ -84,7 +90,14 @@ that feels natural to TikTok, using its styles and features. [S87]
 When the film will run as a paid ad, write for three to five creators
 on one angle, each in their own words [judgment]:
 
-1. Open on the problem in the first line, not the brand.
+1. Open on the problem in the first line, not the brand name. Brand is
+   still present early as part of the picture: the product or a
+   distinctive asset in shot by about the second second [judgment].
+   Creator ads hold attention but are named by brand at about half the
+   rate of TV-edit ads (System1 with TikTok, 887 ads, 92,000 viewers,
+   June 2025) [S121]; a logo is not a hook, a brand asset worked into
+   the scene is. Opening a pack with the label inside works; a logo
+   across the opening frame does not [S111].
 2. One moment of use; one benefit; one call to action.
 3. Burn in captions; many watch muted, and captions serve deaf and
    hard-of-hearing viewers [S108].
@@ -99,16 +112,43 @@ on one angle, each in their own words [judgment]:
 
 | Type | Shape | Fits |
 |---|---|---|
+| Greeting or "you" | face first, a direct "you" | their usual opener |
 | Result first | the outcome, then "here is how" | demonstrable goods |
 | Problem first | the moment it goes wrong | services, stage 2 |
 | Confession | "I did not believe this" | doubtful categories |
 | Demonstration | the act, no words for two seconds | physical goods |
 | Contrarian | "stop doing X" | only when X is true |
 
-Test hooks one at a time: same body, same creator, same placement, one
-hook changed ([testing](../frameworks/testing-copy.md)). Reuse the
+TikTok reports higher recall when the creator greets the audience and
+higher intent for "you" in the first five seconds (US, sample not
+shown), and a person in the first two seconds is linked to a
+stronger hook [S111]; direction only. Ask for **two takes of the
+hook** in one shoot (greeting first, result first) and a
+comment-reply cut: the cheapest test there is. Test hooks one at a
+time: same body, same creator, same placement, one hook changed
+([testing](../frameworks/testing-copy.md)). Reuse the
 winning hook with a second creator before calling it a pattern
 [judgment].
+
+## Platform rules that shape the script
+
+- **Meta**: branded content goes through the paid partnership tool
+  with the partner tagged and approving; no title cards in the first
+  three seconds and later cards no longer than three seconds, so a
+  sponsor card as the hook breaks the policy [S118][S128]. Alcohol,
+  finance, cosmetic procedures and weight loss are restricted;
+  pharmacies, prescription drugs and crypto need pre-authorisation.
+  The creator must be in the video.
+- **TikTok**: a script line "use my code", a promo or QR code, a
+  brand tag or a "buy now" is a commercial signal on its own; the
+  Commercial Content Disclosure setting must be on, or For You
+  eligibility can be lost [S119]. TikTok's own study of nearly two
+  million videos found no performance difference with proper
+  disclosure; platform claim, study not published there [S119].
+- **YouTube**: mark paid placements in video details; viewers see a
+  message for 10 seconds at the start [S120].
+- Permits and label wording belong to the
+  [compliance](../../compliance/SKILL.md) pack; do not restate them.
 
 ## Decision points
 
@@ -162,7 +202,8 @@ Director, then the film editor.
 
 ## Failure modes
 
-- A hook that reads the product name first.
+- A hook that reads the product name first, or a logo or sponsor card
+  as the first frame.
 - A must-say list that grows to the whole script.
 - Proof the creator says but does not show.
 - Arabic that is a translation of the English; the creator changes
@@ -176,8 +217,11 @@ Check in this order: the hook rate (the first seconds), then hold at
 the proof, then comments. Comments that say "it sounds like an ad" mean
 the script went too far; move one level down. A weak hook with strong
 hold means swap the hook only. A strong hook with a drop at the proof
-means the act is not convincing; film it again. See the platform report
-for retention by second ([measurement](../../measurement/SKILL.md)).
+means the act is not convincing; film it again. Read retention by
+second against the diagnosis table in the Social Media Manager's
+`retention-engineering.md`
+(Social Media Manager); the
+rewrite rules are in [hooks](../frameworks/verbal-hooks-retention.md).
 
 ## Effort
 

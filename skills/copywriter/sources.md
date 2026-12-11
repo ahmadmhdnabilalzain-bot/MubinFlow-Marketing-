@@ -831,3 +831,173 @@
 - supports: active ads of any Page shown; paid-partnership branded content
   included; no results or spend for commercial ads; Report and API for
   political and EU ads
+## S111
+- title: TikTok Creative Codes
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/business/en-GB/blog/creative-codes
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: hook, body, close; recall within six seconds is the platform's own
+  unmethodical claim; product on screen; creator and greeting findings
+## S112
+- title: Instagram video ads: best practices
+- publisher: Meta Business Help Centre
+- url: https://help.instagram.com/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: brand and message in first 3 seconds, feed video under 15 seconds,
+  design for sound off
+## S113
+- title: Capturing Attention in Feed: The Role of Creative
+- publisher: Facebook IQ (Meta)
+- url: https://www.facebook.com/business/news/insights/capturing-attention-feed-video-creative
+- published: 2016-04-20
+- retrieved: 2026-12-11
+- tier: P
+- supports: 965 ads, 19 questions, 82 per cent of recall variance explained;
+  product shown, brevity; Meta's own 2016 feed study
+## S114
+- title: Audience retention report
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/9314415
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: Intro is the share still watching at 30 seconds; spikes and dips;
+  needs 60 seconds and 100 views
+## S115
+- title: ABCD framework for effective creative
+- publisher: Think with Google
+- url: https://www.thinkwithgoogle.com/
+- published: 2022-04
+- retrieved: 2026-12-11
+- tier: P
+- supports: attract, brand, connect, direct; sound-on YouTube; brand early and
+  often; Kantar lift claim
+## S116
+- title: Video ad tips
+- publisher: LinkedIn Marketing Solutions
+- url: https://business.linkedin.com/marketing-solutions/video-ads
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: first 10 seconds; sound off; length bands; test one variable
+## S117
+- title: Snapchat ad best practices
+- publisher: Snap for Business
+- url: https://forbusiness.snapchat.com/blog
+- published: 2023-07-24
+- retrieved: 2026-12-11
+- tier: P
+- supports: first few seconds, vertical, captions, always a call to action;
+  about 5 to 6 seconds
+## S118
+- title: Branded Content Policies
+- publisher: Meta Help Centre
+- url: https://help.instagram.com/1695974997209192
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: paid partnership tool; no title cards in the first three seconds;
+  restricted categories
+## S119
+- title: About the Commercial Content Disclosure setting
+- publisher: TikTok for Business Help
+- url: https://ads.tiktok.com/help
+- published: 2026-04
+- retrieved: 2026-12-11
+- tier: P
+- supports: commercial signals: codes, QR, brand mentions, product
+  recommendations; label duty
+## S120
+- title: Add paid product placements, sponsorships and endorsements
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/154235
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: paid mark shows viewers a disclosure for 10 seconds at the start
+## S121
+- title: The Long and the Short (form) of it
+- publisher: System1
+- url: https://system1group.com/
+- published: 2025-06-23
+- retrieved: 2026-12-11
+- tier: S
+- supports: 887 short ads, 92,000 viewers: creator ads hold attention, brand
+  recognition lags; a logo is not a hook
+## S122
+- title: The Upworthy Research Archive
+- publisher: Matias, Munger, Le Quere, Ebersole, Scientific Data
+- url: https://doi.org/10.1038/s41597-021-00934-7
+- published: 2021
+- retrieved: 2026-12-11
+- tier: P
+- supports: 32,487 randomised headline and image tests; a news publisher, not
+  ads
+## S123
+- title: What drives click-through: text cues and past advice
+- publisher: Banerjee and Urminsky, Marketing Science
+- url: https://pubsonline.informs.org/journal/mksc
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: headline advice from past research does not always give the right
+  direction; abstract read only
+## S124
+- title: A Room with a Viewpoint: social norm messages and towel reuse
+- publisher: Goldstein, Cialdini and Griskevicius, Journal of Consumer Research
+- url: https://doi.org/10.1086/586910
+- published: 2008
+- retrieved: 2026-12-11
+- tier: P
+- supports: descriptive-norm message 44.1 per cent against 35.1 per cent,
+  N=433, one hotel
+## S125
+- title: Shining a Light on Dark Patterns
+- publisher: Luguri and Strahilevitz, Journal of Legal Analysis
+- url: https://doi.org/10.1093/jla/laab001
+- published: 2021
+- retrieved: 2026-12-11
+- tier: P
+- supports: mild dark patterns more than doubled enrolment, aggressive almost
+  quadrupled it; mild ones did not cause backlash
+## S126
+- title: Dark Patterns at Scale
+- publisher: Mathur et al., ACM CSCW
+- url: https://doi.org/10.1145/3359183
+- published: 2019
+- retrieved: 2026-12-11
+- tier: P
+- supports: about 11,000 shopping sites, 1,818 instances on 1,254 sites
+## S127
+- title: UAE Federal Law 15 of 2020 and Cabinet Decision 66 of 2023
+- publisher: law-firm summaries (official text not opened)
+- url: https://uaelegislation.gov.ae/
+- published: 2023-10-14
+- retrieved: 2026-12-11
+- tier: S
+- supports: untrue prize or discount advertising is misleading; executive
+  regulation in force 14 October 2023
+## S128
+- title: Branded Content on Instagram
+- publisher: Meta Help Centre
+- url: https://help.instagram.com/128845584325492
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: partner must approve the tag; creators paid off platform;
+  affiliate content takes the label
+
+## S129
+- title: Most viewed podcast episode on YouTube
+- publisher: Guinness World Records
+- url: https://www.guinnessworldrecords.com/
+- published: 2024-08-20
+- retrieved: 2026-12-11
+- tier: P
+- supports: Saudi show Fnjan, 110,789,073 views verified 20 August
+  2024; a long Arabic talk can travel; the producer's own audience
+  share claim was not verified

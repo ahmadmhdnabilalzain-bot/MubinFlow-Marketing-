@@ -120,15 +120,18 @@ often skipped or rushed [S101].
 
 Flow: ad, landing page, quote form, confirmation, WhatsApp follow-up.
 
-- Inventory (extract): `quote.cta` "Get my quote" / "احصل على عرض
+- Inventory (extract): `quote.cta` "Get my quote" / "طلب عرض
   السعر"; `quote.phone.label`; `quote.phone.error.format` "Phone
-  number needs 9 digits after 05, for example 0501234567";
+  number needs 8 digits after 05, for example 0501234567";
   `quote.confirm.body` "We call to confirm a two-hour window. Our
   dispatcher rings, and nobody else does."
 - Hierarchy with the designer: heading ranks 1 (the promise: a
   two-hour window), button 2, the phone reason line 3.
-- Arabic: button written as a masculine-neutral noun phrase because customers
-  include households and landlords; no address form needed. The attested-usage
-  check runs on the error line.
+- Arabic: the button is a verbal noun ("طلب عرض السعر", a request for
+  a quote), not an imperative: "احصل على" is a masculine imperative and
+  would address a woman wrongly. Customers include households and
+  landlords, so no address form is needed. A UAE mobile written 05X XXX
+  XXXX has 8 digits after "05". Marked for the attested-usage check,
+  with the error line.
 - Hand-off: string table keyed to the frame names; open item: whether
   the form accepts Arabic-Indic digits, for the Web Developer.

@@ -88,6 +88,19 @@ first send.
 - Winner reverses on repeat: the first result was noise or novelty.
   Re-run before changing guidance.
 
+## What the evidence says about copy rules
+
+- Advice such as "use a question" or "use a number" does not always
+  point the right way: past-research text cues changed click-through
+  in the large open headline set, but not always in the direction the
+  advice predicted [S122][S123]. Treat a rule as a hypothesis, which
+  is the case for one variable at a time.
+- Key every ad (a code, a link, a number) and judge by cost per
+  customer, not praise [unverified]. The unit of a test is the angle,
+  not the word.
+- Brand copy is not judged by last-click, and activation copy is not
+  asked to build brand (Creative Director's `single-minded-proposition.md`).
+
 ## Failure modes
 
 - Testing five headlines at once with budget for two.

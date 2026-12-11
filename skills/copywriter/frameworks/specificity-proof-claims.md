@@ -33,6 +33,15 @@ Rank evidence by how much a sceptical reader trusts it [judgment]:
 Use rung 1 to 3 for any claim that moves money or health. Rung 5 is
 fit for tone, never for fact.
 
+### Proof order [judgment]
+
+Prefer, in this order: a demonstration or a dated count; a named,
+consented customer; a credential; a rating. A claim with no source
+leaves. A true group fact ("most guests reused towels") beats a
+general appeal; the field evidence is one hotel, so use it as
+direction [S124]. Specifics beat claims of quality: a "2-hour arrival
+window" is a measured detail.
+
 ## What the client must hold
 
 Before a claim runs, the client keeps a file for it. Ask for it in the

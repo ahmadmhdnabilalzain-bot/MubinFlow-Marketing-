@@ -60,6 +60,29 @@ director picks the format; you write the words inside it.
   a refusal ([rejections](copy-rejections.md)).
 - Arabic and English carry the same terms; neither is a summary.
 
+## Build the offer before you write it
+
+The offer is a package: what, for how much, by when, with what risk
+taken away. Its strongest levers are often in the offer, not the
+words, which is why testing ranks it first
+([testing](testing-copy.md)).
+
+1. **Raise the outcome and the believed chance of it; cut the wait and
+   the effort.** A working checklist from a popular offer framework
+   (value as outcome and likelihood over delay and effort); it is a
+   checklist, not a measured law [unverified].
+2. **Name the risk reducer** only if the client honours it in
+   writing: a true guarantee, free rebooking, a trial, a named person
+   to call. Health and finance restrict it
+   ([policy wording](policy-safe-wording.md)).
+3. **Frame the price by size.** "AED 12 a day" helps a small recurring
+   price; for a large contract it weakens, so lead with the total
+   value [unverified].
+4. **Show price** when price is the top objection and operations can
+   honour it; otherwise say how it is set and how to get one.
+5. Option count: "fewer options always convert more" is not
+   supported; test it when options are hard to compare [unverified].
+
 ## Founder note
 
 - 80 to 120 words. Plain words. A real signatory with a role.
