@@ -22,8 +22,10 @@ shot lists: `docs/benchmarks/higgsfield/samples-happy-wan.md` [S89].
 
 ## Prompt structure (the anchor's, and the 45 s mockumentary's)
 
-1. **Title and format line**: title, place and time, ratio, number of
-   shots, "real time", "hard cuts, no transitions" if wanted.
+1. **Title and format line**: title, place and time, number of shots,
+   "real time", "hard cuts, no transitions" if wanted. No ratio here:
+   it is a plan-block setting in `aspect_ratio`, never prompt words
+   (rule N6, `prompt-method.md`).
 2. **Scale and design**: sizes in metres; each recurring part written as
    visible features; colours; what a person can see through or behind it.
 3. **Camera and impact rules for the whole piece**: how the camera is
