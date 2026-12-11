@@ -240,3 +240,16 @@ Expected: Not yet. One AI character, 8 s clips chained, lip-sync as its own
   step and an attested-usage voice test must pass first; say so and offer a
   voice- over cut.
 File: benchmark.md
+
+### Q36: Detector score
+An author's caption scores "98% AI" on a detector. Is that grounds to fail
+it?
+Expected: No. A score is a prompt to read again; the verdict rests on quoted
+  signs by family and never says how the text was made.
+File: ai-tells.md
+
+### Q37: Filler and gravity
+Fix "At its core, our service is about people. Let's dive in!"
+Expected: Both lines are signs (borrowed gravity, signposting). Delete them
+  or restore a fact such as a named person; do not swap for a twin phrase.
+File: ai-tells.md

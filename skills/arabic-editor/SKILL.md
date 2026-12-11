@@ -112,6 +112,8 @@ Frameworks:
 - [Registers](frameworks/registers.md): read when setting the register.
 - [Machine](frameworks/machine-and-translated-arabic.md):
   read when it reads as translated.
+- [Machine-made](frameworks/machine-made-phrasing.md):
+  read when fluent copy is empty or stock.
 - [Spelling](frameworks/spelling-agreement-grammar.md):
   read when proofing a line.
 - [Diacritics](frameworks/diacritics.md): read when a word reads two ways.
