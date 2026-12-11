@@ -118,7 +118,7 @@ person's role; due YYYY-MM-DD.
 | To | What they do next | By |
 |---|---|---|
 `graphic-designer`, `copywriter`, `social-media-manager`,
-`web-developer`, `generation-specialist`, `film-editor`,
-`sound-designer`, `community-manager`, `colourist`: what each does
-next; YYYY-MM-DD.
+`web-developer`, `generation-specialist`, `film-producer`,
+`film-editor`, `sound-designer`, `community-manager`, `colourist`: what
+each does next; YYYY-MM-DD.
 ```
