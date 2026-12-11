@@ -1,7 +1,7 @@
 import { applies, hasSound } from "./applies";
 import { barFor } from "./bar";
 import type { Comparison, Dimension, DimensionResult, GateOptions,
-  GateResult, Judge, PieceKind, PieceMeasures, Sample, Size,
+  GateResult, Judge, Piece, PieceKind, PieceMeasures, Sample, Size,
   TechnicalResult } from "./types";
 
 const LUFS_MIN = -14;
@@ -22,22 +22,26 @@ function missing(c: Comparison, kind: PieceKind, min: number)
   return n === 0 ? `no ${kind} pieces to compare with` : null;
 }
 
-function dimension(ours: PieceMeasures, kind: PieceKind, c: Comparison,
-  judge: Judge, d: Dimension): DimensionResult {
+async function dimension(ours: Piece, kind: PieceKind, c: Comparison,
+  judge: Judge, d: Dimension): Promise<DimensionResult> {
   const rivals = c.rivals.map((r) => ofKind(r.pieces, kind));
   const bar = barFor(ofKind(c.client, kind), rivals, d);
   if (bar === null) throw new Error(`no bar for ${d}`);
   const all = [...c.client, ...c.rivals.flatMap((r) => r.pieces)];
-  const barPiece = all.find((s) => s.id === bar.setBy)!.measures;
-  const wonFirst = judge.compare(ours, barPiece, d) === "first";
-  const wonSecond = judge.compare(barPiece, ours, d) === "second";
-  const o = ours.judged[d];
-  const pass = o > bar.value && wonFirst && wonSecond;
+  const barPiece = all.find((s) => s.id === bar.setBy)!;
+  const o = ours.measures.judged[d];
+  // The measured score is a floor; the judge decides above it.
+  const asked = o > bar.value;
+  const wonFirst = asked
+    && (await judge.compare(ours, barPiece, d)) === "first";
+  const wonSecond = asked
+    && (await judge.compare(barPiece, ours, d)) === "second";
+  const pass = wonFirst && wonSecond;
   return { dimension: d, pass, bar: bar.value, ours: o,
-    setBy: bar.setBy, wonFirst, wonSecond,
+    setBy: bar.setBy, wonFirst, wonSecond, judged: asked,
     fix: pass ? null : `${d}: ${o} against a bar of ${bar.value} `
-      + `set by ${bar.setBy}; ${wonFirst && wonSecond
-        ? "raise the score" : "it must win both blind orders"}` };
+      + `set by ${bar.setBy}; ${!asked ? "raise the score"
+        : "it must win both blind orders"}` };
 }
 
 const tech = (measure: TechnicalResult["measure"], pass: boolean,
@@ -70,20 +74,28 @@ function technical(ours: PieceMeasures, kind: PieceKind,
   return out;
 }
 
-/** Our piece must beat the bar on every dimension that applies. */
-export function gate(ours: PieceMeasures, c: Comparison,
-  judge: Judge, opts: GateOptions): GateResult {
-  const kind = ours.kind;
+/** Our piece must beat the bar on every dimension that applies: the
+ * measured score above the bar (the floor), then the judge, blind,
+ * in both orders. A judge that fails means the gate cannot pass. */
+export async function gate(ours: Piece, c: Comparison, judge: Judge,
+  opts: GateOptions): Promise<GateResult> {
+  const m = ours.measures, kind = m.kind;
+  const no = (why: string): GateResult => ({ pass: false, kind,
+    cannotPass: why, dimensions: [], technical: [] });
   const why = missing(c, kind, opts.minRivals ?? 5);
-  if (why !== null) {
-    return { pass: false, kind, cannotPass: why, dimensions: [],
-      technical: [] };
+  if (why !== null) return no(why);
+  const dims: DimensionResult[] = [];
+  try {
+    // One at a time: a failed judge stops the paid calls.
+    for (const d of applies(kind, m)) {
+      dims.push(await dimension(ours, kind, c, judge, d));
+    }
+  } catch (e) {
+    return no(`the judge failed: ${(e as Error).message}`);
   }
-  const dims = applies(kind, ours)
-    .map((d) => dimension(ours, kind, c, judge, d));
   const set = [...ofKind(c.client, kind),
     ...c.rivals.flatMap((r) => ofKind(r.pieces, kind))];
-  const technicals = technical(ours, kind, set, opts.deliver);
+  const technicals = technical(m, kind, set, opts.deliver);
   const pass = dims.every((d) => d.pass)
     && technicals.every((t) => t.pass);
   return { pass, kind, cannotPass: null, dimensions: dims,

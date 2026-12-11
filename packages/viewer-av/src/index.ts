@@ -27,3 +27,5 @@ export {
 export { localFiles } from "./local-files";
 export * from "./detail";
 export * from "./detail-ask";
+export * from "./compare";
+export { filesApi, through, type Held } from "./files-api";

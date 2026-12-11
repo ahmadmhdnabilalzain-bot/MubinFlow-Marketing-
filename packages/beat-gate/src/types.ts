@@ -24,11 +24,23 @@ export interface PieceMeasures {
   judged: Record<Dimension, number>;
 }
 
+/** What a judge looks at: the files of a piece and the stills of its
+ * dossier. Paths only; the judge never learns whose piece it is. */
+export interface Evidence {
+  files: string[];
+  stills: string[];
+}
+
+/** A piece as the gate sees it: measured, with its evidence. */
+export interface Piece {
+  measures: PieceMeasures;
+  evidence: Evidence;
+}
+
 /** A measured piece with an id and whose it is. */
-export interface Sample {
+export interface Sample extends Piece {
   id: string;
   owner: string;
-  measures: PieceMeasures;
 }
 
 export interface Comparison {
@@ -39,9 +51,12 @@ export interface Comparison {
 /** Blind: the judge never learns which piece is ours. */
 export type Pick = "first" | "second" | "tie";
 
+/** One ordered pair on one dimension. The gate asks in both orders.
+ * It may reject (a refused call, a missing recording): the gate then
+ * cannot pass and says why. */
 export interface Judge {
-  compare(first: PieceMeasures, second: PieceMeasures,
-    dimension: Dimension): Pick;
+  compare(first: Piece, second: Piece, dimension: Dimension):
+  Promise<Pick>;
 }
 
 /** The network's best upload size, from delivery-profiles. */
@@ -63,6 +78,9 @@ export interface DimensionResult {
   /** Pairwise wins in each order, true when ours won. */
   wonFirst: boolean;
   wonSecond: boolean;
+  /** False when the measured score was at or under the bar: it is a
+   * floor, so the judge was not asked (and not paid). */
+  judged: boolean;
   fix: string | null;
 }
 

@@ -234,6 +234,9 @@ importers:
       '@payroll/marketing-delivery-profiles':
         specifier: workspace:*
         version: link:../delivery-profiles
+      '@payroll/marketing-viewer-av':
+        specifier: workspace:*
+        version: link:../viewer-av
     devDependencies:
       '@types/node':
         specifier: 22.20.7

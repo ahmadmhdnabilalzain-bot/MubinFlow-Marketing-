@@ -1,5 +1,5 @@
-import type { Comparison, Dimension, Judge, PieceKind, PieceMeasures,
-  Sample } from "../src";
+import type { Comparison, Dimension, Judge, Piece, PieceKind,
+  PieceMeasures, Sample } from "../src";
 
 const DIMS: Dimension[] = ["visual", "transitions", "voice", "effects",
   "animation", "hook", "cover"];
@@ -17,9 +17,19 @@ export function measures(kind: PieceKind, score: number,
     motion: 0.5, effects: [], judged, ...over };
 }
 
+/** Evidence is named by the piece, so a recording can key on it. */
+export const piece = (id: string, m: PieceMeasures): Piece =>
+  ({ measures: m, evidence: { files: [`${id}.mp4`],
+    stills: [`${id}-1.jpg`, `${id}-2.jpg`] } });
+
+/** Our piece, as the gate takes it. */
+export const ours = (kind: PieceKind, score: number,
+  over: Partial<PieceMeasures> = {}): Piece =>
+  piece("ours", measures(kind, score, over));
+
 export const sample = (id: string, owner: string, kind: PieceKind,
   score: number, over: Partial<PieceMeasures> = {}): Sample =>
-  ({ id, owner, measures: measures(kind, score, over) });
+  ({ id, owner, ...piece(id, measures(kind, score, over)) });
 
 /** Client scores 5; five rivals score 6 to 8 (top piece 8). */
 export function field(kind: PieceKind): Comparison {
@@ -32,6 +42,7 @@ export function field(kind: PieceKind): Comparison {
 
 /** A judge that prefers the higher score in the given dimension. */
 export const byScore: Judge = {
-  compare: (a, b, d) => a.judged[d] > b.judged[d] ? "first"
-    : a.judged[d] < b.judged[d] ? "second" : "tie",
+  compare: async (a, b, d) => a.measures.judged[d] > b.measures.judged[d]
+    ? "first" : a.measures.judged[d] < b.measures.judged[d] ? "second"
+      : "tie",
 };
