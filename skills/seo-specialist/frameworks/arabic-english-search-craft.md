@@ -66,16 +66,17 @@ sources: Search Console Arabic rows, autocomplete and a tool estimate
 
 ## Two Arabic markets, kept as separate rows
 
-Saudi and UAE searchers use different words for the same job, so one
-Arabic row is wrong. A money-transfer example (invented client): the
-formal phrase `تحويل اموال الى مصر` leans Saudi and written, the
-colloquial `تحويل فلوس مصر` leans UAE and spoken. Keep each as its own
-row with language, country, intent, source, and the page type the live
-results show (comparison, bank page, app page). Read the results in
-that country; do not copy a tool's volume across rows. A Latin-letter
-version of the same query (`tahweel fulus misr`) is a variant noted on
-the Arabic row's page, not a page of its own. Reply to a client in the
-register she writes in; do not correct her dialect.
+Searchers in different countries, and in different registers, use
+different words for the same job, so one Arabic row is wrong. Example
+(invented clinic chain, clear aligners): a formal written phrase and a
+spoken colloquial one are two rows, each with its country, its intent,
+its source and the page type the live results show (clinic page,
+price guide, forum thread, aggregator). Method: for each phrase read
+the results in that country, in that language; do not copy a tool's
+volume across rows; fill the "leans" column only from the results, not
+from belief. A Latin-letter version of the same query is a variant
+noted on the Arabic row's page, not a page of its own. Reply to a
+client in the register she writes in; do not correct her dialect.
 
 ## Regulated services: the claims list
 
@@ -103,16 +104,66 @@ carries no statement of compliance, certification or regulator
 acceptance unless the client supplies the exact text. Ranking
 promises ("number one", "first") are refused: no one controls them.
 
-## Thin corridor pages: merge by rule
+## Thin pair pages: merge by rule
 
-Hundreds of near-identical corridor pages (one per country pair, one
-template, a swapped name) are doorway-like and dilute each other.
+Hundreds of near-identical pair pages (one per corridor, or per city
+and service, one template, a swapped name) are doorway-like and
+dilute each other.
 [S26] Decide by rule, not by list: keep a separate page only when the
-corridor has at least 3 facts that differ and a query seen in Search
-Console or the live results. Typical differing facts: payout methods,
-limits, the delivery time the client approves, the documents needed.
-Merge the rest to one page per receiving country with the data in HTML
+pair has at least 3 facts that differ and a query seen in Search
+Console or the live results. Typical differing facts: methods,
+limits, the time the client approves, the documents needed. Merge
+the rest to one page per parent (the country, the service) with the data in HTML
 (not only in a script widget, so crawlers can read it), 301 the
 retired pages to it, and `noindex` those with no close parent. Count
-the outcome per rule. A 400-page set usually falls to 25 to 60 pages
-that earn their place. [judgment]
+the outcome per rule. A set of several hundred usually falls to a tenth
+or less that earn their place. [judgment] Method: the count that
+survives is whatever passes the rule; state the rule first.
+
+## The first 30 days, with the compliance wait
+
+Method: list the work that needs no approval and do it first; put the
+approval on the calendar as a dated dependency with a prepared pack, so
+the approver's time is the only thing it waits for; release in stages.
+Worked sample (invented regulated clinic chain; the client's medical
+reviewer is away until day 12):
+
+| Days | Work | Needs approval? |
+| --- | --- | --- |
+| 1 to 3 | Two sheets, data route, keyword-map rows with claims flagged | no |
+| 3 to 7 | Technical base: data in HTML, URLs, hreflang, merge rule | no |
+| 5 to 11 | Briefs and drafts with `[claim pending]` in each claim slot | no |
+| 7 to 11 | Claims register filled with evidence; review pack of 1 page | no |
+| 12 | Reviewer returns; one sitting on the pack | yes, the wait |
+| 12 to 18 | Wording approved or cut; Arabic editor, attested usage | partly |
+| 18 to 24 | Release 5 pages; check render, index, snippet; 20 more | no |
+| 24 to 30 | Read Search Console; adjust; report with ranges, no promises | no |
+
+No page with an unapproved claim goes live, and no claim is guessed to
+save a day. If the reviewer is later than day 12, the stage-one pages
+that carry no claim go first and the rest wait.
+
+## Brief to the Arabic writer: one regulated page
+
+Method: give the writer the intent and the sources, never a
+translation; mark every claim slot with its state; say what the page
+must not say. Worked sample (invented clinic chain, UAE, clear aligners):
+- Page: `/ar/clear-aligners-dubai/`; reader: an adult deciding whether
+  to book a consultation; intent: learn the steps and what to bring.
+- Title: التقويم الشفاف للأسنان في دبي | لوميا
+  (measure it: under 560 px, see [titles](titles-media.md)).
+- H1: التقويم الشفاف للأسنان في دبي.
+- Description: one line, the steps and one reason to book; no price,
+  no result, no speed.
+- Outline: who it suits; the steps from consultation to review; what
+  to bring; common questions; how to book.
+- Sources for the Arabic wording: the clinic's own Arabic consultation
+  notes and WhatsApp wording, Search Console Arabic rows, autocomplete,
+  the live results in the UAE; attested-usage sheet filed.
+- Claims needing the client's medical reviewer: any duration, any
+  result, "painless", any price or comparison; each is a row in the
+  register with `[claim pending]` in the draft until approved.
+- Must not say: that a regulator or body approved the clinic; a rate or
+  a fee in the title or markup; "best" or "number one".
+- Hand back: draft, the claims rows, the sources used and a note of
+  each phrase the writer is unsure of.

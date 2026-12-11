@@ -193,12 +193,12 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Report, Daleel](examples/social-report-daleel.md): read for a report.
 - [Publishing log, Daleel](examples/publishing-log-daleel.md): read for a log.
 - [Worked finding, Tharwa](examples/crisis-tharwa.md): read for a crisis note.
-- [Holding pair, Lulwa](examples/crisis-holding-pair-lulwa.md): read for
+- [Holding pair, Zaitoon](examples/crisis-holding-pair-zaitoon.md): read for
   a bilingual holding pair and a press reply.
 - [Launch, Ward and Ember](examples/launch-sequence-ward-ember.md): read
   for a dated launch grid.
 - [Study, Mahd](examples/social-study-mahd.md): read for a social study.
-- [Ramadan, Tamr](examples/ramadan-eid-pairs-tamr.md): read for slots, spend
+- [Ramadan, Habbat](examples/ramadan-eid-pairs-habbat.md): read for slots, spend
   and Eid pairs.
 - [Review: win plan](checklists/review-win-plan.md): read to review it.
 - [Pre-publish](checklists/pre-publish.md): read before every post.

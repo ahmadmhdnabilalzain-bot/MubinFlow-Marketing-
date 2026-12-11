@@ -45,11 +45,34 @@ before the cap, not at it. Write the throttle with the boost brief.
 4. Trigger = C - (r x L). When the extra jobs in the week reach the
    trigger, stop paid and swap to waiting-list copy.
 
-Worked: C is 60, r is 4 a day, L is 1.5 days. Trigger = 60 - 6 = 54
-extra jobs in the week. At 54 the PPC Specialist pauses the paid
-sets; the organic posts switch to waiting-list copy ("booking for the
-week of <date>; leave your number"); the WhatsApp first reply says
-the same. If r rises to 6 a day, the trigger becomes 51 (60 - 9).
+Method: C minus r times L, in whole jobs, rounded down; recompute when
+r or L moves; stop paid before the number, never at the cap.
+Worked (invented plumbing firm): C is 48, r is 5 a day, L is 2 days.
+Trigger = 48 - 10 = 38 extra jobs in the week. At 38 the PPC
+Specialist pauses the paid sets; the organic posts switch to
+waiting-list copy ("booking for the week of <date>; leave your
+number"); the WhatsApp first reply says the same. If r rises to 7 a
+day, the trigger becomes 34 (48 - 14).
+
+### When run-rate and lag are not known
+
+On a first boost there is no history. Use these defaults [judgment]
+and replace each with a measured figure as it arrives.
+- C unknown: do not start. Ask the dispatcher for the number; a boost
+  with no capacity figure is not handed over.
+- r unknown: assume the full capacity could arrive in 5 days, so r =
+  C / 5 a day. Start paid at a quarter of the planned daily spend, and
+  double it every 2 days only while the week's count is under half the
+  trigger.
+- L unknown: assume 2 days, the top of the usual range.
+- Default trigger = C - (C / 5 x 2) = 0.6 C. Worked: C is 48, so r is
+  9.6 (call it 10), L is 2, trigger = 48 - 20 = 28.
+- After 3 days of data: r = the highest day's jobs so far; L = the
+  longest click-to-job time seen, or 2 if none yet. Recompute. If the
+  daily peak was 7 and the longest lag 1.5 days, trigger = 48 - 10.5 =
+  37 (rounded down).
+- Never let the trigger sit above 0.9 C, even when the data look
+  calm; a quiet first week does not predict the next.
 
 - Named person: the client's dispatcher says when the count is
   reached; the PPC Specialist flips the switch; you swap the copy.

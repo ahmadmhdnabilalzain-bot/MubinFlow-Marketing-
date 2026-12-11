@@ -133,20 +133,35 @@ Draft two sets of Eid posts, one for each possible first day, label
 them E1 and E2, park them in the calendar and release one only after
 the announcement. Each pair avoids the weekday name.
 
-The cut-off works backwards from the last day a parcel must arrive:
+The cut-off works backwards from the last day a parcel must arrive.
+Ask the client for three things first: the days it does not dispatch
+(for example Friday), whether it dispatches on a weekend day it has not
+listed, and how many working days delivery takes. A day the client does
+not list is a dispatch day, so Saturday counts unless the client lists
+it; if the answer is not known, work both cases and state both.
 
 1. The last arrival day A = the last working day before the first
    possible Eid day.
-2. Dispatch day D = the working day before A when delivery takes one
-   working day; no dispatch on days the client lists (for example
-   Friday).
-3. Make day M = the make day on or before D minus the make-to-dispatch
-   gap (ships the morning after: M is the day before D).
-4. Order deadline = noon on the working day before M.
-5. State "arrives before Eid" only as a dated cut-off for each date;
-   never as a guarantee.
+2. Arrival day for a parcel = the working day that is the delivery time
+   after its dispatch day (a Saturday dispatch with one-day delivery
+   arrives on Monday). The latest dispatch day S is the last
+   dispatch day whose arrival day is on or before A.
+3. Roll-forward rule: a batch is made on a make day M and ships on the
+   morning after. If that morning is a blocked day (a listed day, or a
+   weekend the client does not use), the batch rolls forward to the
+   next dispatch day, and its arrival is worked from the rolled day,
+   not from the blocked one. Example: a Thursday make, no Friday
+   dispatch: the batch ships Saturday if Saturday is open and arrives
+   Monday; if not, it ships Monday and arrives Tuesday. A batch whose
+   rolled arrival day is after A is out for that Eid date.
+4. The latest make day M* = the last make day whose rolled dispatch day
+   is on or before S.
+5. Order deadline = noon on the working day before M*.
+6. State "arrives before Eid" only as a dated cut-off for each date;
+   never as a guarantee. Compute it for both possible Eid days and give
+   the earlier deadline publicly unless the two dates differ.
 
-See [the worked pairs](examples/ramadan-eid-pairs-tamr.md).
+See [the worked pairs](examples/ramadan-eid-pairs-habbat.md).
 
 ## 4. Influencers, permits and disclosure
 
