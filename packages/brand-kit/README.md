@@ -10,15 +10,15 @@ and checked by code. `buildKit(decision)` returns the kit or throws
 - Drawn wordmarks: a line may be `{ label, d, capTop, baseline,
   colour }` instead of text and a font. `d` is the designer's SVG path
   (M L H V C S Q T A Z; absolute or relative; y down, any units;
-  arcs are converted to cubic curves on input); the kit scales it so `baseline - capTop` equals the cap
-  height set by `lockups.wordmarkHeight`, sits it on the baseline and
-  uses it in every lockup, file, the guide and every check in place
-  of set text. Latin and Arabic are set per line, so one can be drawn
-  and the other typed. A drawn Arabic line is not shaped by the kit:
-  its joins and direction are the drawing's, and the Arabic check
-  says so; it still refuses a mirroring transform and a lockup with
-  the mark on the wrong side. Drawn lines name no font, so none is
-  listed in `licences/`.
+  arcs are converted to cubic curves on input); the kit scales it so
+  `baseline - capTop` equals the cap height set by
+  `lockups.wordmarkHeight`, sits it on the baseline and uses it in
+  every lockup, file, the guide and every check in place of set text. Latin
+  and Arabic are set per line, so one can be drawn and the other typed. A
+  drawn Arabic line is not shaped by the kit: its joins and direction are the
+  drawing's, and the Arabic check says so; it still refuses a mirroring
+  transform and a lockup with the mark on the wrong side. Drawn lines name no
+  font, so none is listed in `licences/`.
 - Size masters: `masters: [{ id, maxPx, grid, shapes }]`, marks drawn
   for small sizes. For an icon, favicon (16, 32, 48 and `.ico`), iOS
   size, Android PNG layer or avatar of `px` wide, the kit uses the
