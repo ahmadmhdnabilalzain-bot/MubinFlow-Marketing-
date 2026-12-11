@@ -25,22 +25,22 @@ Limits, stated plainly:
 | [Apple Watch range](apple-watch.md) | range hub | 2, 9 |
 | [Binghatti home](binghatti-home.md) | film home | 1, 3 |
 | [Binghatti projects](binghatti-projects.md) | listing | 2, 7 |
-| [Binghatti Mercedes-Benz][bm] | project | 1, 10 |
-| [Binghatti Jacob & Co][bj] | project | 9, 6 |
+| [Binghatti x Mercedes](binghatti-mercedes-benz-places.md) | project | 1, 10 |
+| [Binghatti Jacob & Co](binghatti-jacob-and-co.md) | project | 9, 6 |
 | [BMW Middle East home](bmw-me-home.md) | brand home | 1, 4 |
 | [Costa festive home](costa-ae-home.md) | seasonal | 3, 4 |
 | [Costa Coffee Club](costa-ae-coffee-club.md) | loyalty | 6 |
 | [Costa our coffees](costa-ae-our-coffees.md) | range | 9, 2 |
 | [Damas festive home](damas-home.md) | seasonal | 3, 8 |
-| [Damas festive listing][df] | listing | 2, 7 |
+| [Damas festive listing](damas-festive-collection.md) | listing | 2, 7 |
 | [Driven home](driven-home.md) | agency home | 6 |
-| [Driven memorandum][dm] | report | 6 |
+| [Driven memorandum](driven-confidence-memorandum.md) | report | 6 |
 | [Etihad Arena home](etihad-arena-home.md) | poster wall | 4, 2 |
 | [Etihad Arena events](etihad-arena-events.md) | listing | 2 |
-| [Etihad Arena event][ee] | event sale | 7, 6 |
-| [Etihad Arena hospitality][eh] | upsell | 2 |
+| [Etihad Arena event](etihad-arena-event-page.md) | event sale | 7, 6 |
+| [Etihad Arena hospitality](etihad-arena-premium-hospitality.md) | upsell | 2 |
 | [Nike UAE sale home](nike-ae-home.md) | sale event | 5, 8 |
-| [Nike AJ3 Shillitna][ns] | regional drop | 8, 10 |
+| [Nike AJ3 Shillitna](nike-ae-aj3-shillitna.md) | regional drop | 8, 10 |
 | [Nike Al Ain FC kits](nike-ae-al-ain-fc.md) | kit launch | 8, 2 |
 | [Papa Johns home](papajohns-ae-home.md) | offer | 5, 4 |
 | [Papa Johns offers](papajohns-ae-offers.md) | bundles | 2, 7 |
@@ -48,22 +48,12 @@ Limits, stated plainly:
 | [Puma UAE home](puma-ae-home.md) | retail home | 10 |
 | [Puma Speedcat](puma-ae-speedcat.md) | listing | 2 |
 | [Sony MEA home](sony-mea-home.md) | launch | 3 |
-| [Sony 1000X The Collexion][sx] | product | 9, 10 |
+| [Sony 1000X](sony-mea-1000x-the-collexion.md) | product | 9, 10 |
 | [Starbucks UAE home](starbucks-ae-home.md) | loyalty home | 4 |
 | [Starbucks menu](starbucks-ae-menu.md) | gateway | 1 |
-| [Starbucks seasonal articles][ss] | campaign | 4, 3 |
+| [Starbucks seasonal](starbucks-ae-seasonal-articles.md) | campaign | 4, 3 |
 | [UFC home](ufc-home.md) | fight week | 3, 5 |
 | [UFC 335 event](ufc-event-335.md) | event | 5, 4 |
-
-[bm]: binghatti-mercedes-benz-places.md
-[bj]: binghatti-jacob-and-co.md
-[df]: damas-festive-collection.md
-[dm]: driven-confidence-memorandum.md
-[ee]: etihad-arena-event-page.md
-[eh]: etihad-arena-premium-hospitality.md
-[ns]: nike-ae-aj3-shillitna.md
-[sx]: sony-mea-1000x-the-collexion.md
-[ss]: starbucks-ae-seasonal-articles.md
 
 ## The ten patterns that separate the top from the average
 

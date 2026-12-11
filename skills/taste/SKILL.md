@@ -86,12 +86,22 @@ detectors or platform labels; labelling rules live in
   and when a route feels safe.
 - [Score sheet](score-sheet.md): read when judging, and at hand-off.
 - [Sources](sources.md): the sources behind the ideas here.
-- [Social posts and brand campaigns](library/social/index.md):
-  read when planning or judging a post, carousel or campaign.
+
+## Studied library
+
+Real work captured and studied by eye, piece by piece: why it works
+and why it sells. Read the group before making or judging that kind
+of work; learn the technique, never copy the design.
 
 - [Logos and identities, studied](library/logos/index.md): read
   when making or judging a logo, wordmark, monogram or bilingual
   mark.
+- [Profiles, brochures and reports](library/profiles/index.md):
+  29 studied pieces and ten patterns; read before making one.
+- [Business cards by business category](library/cards/index.md): read
+  when designing or judging a business card or a stationery set.
+- [Social posts and brand campaigns](library/social/index.md):
+  read when planning or judging a post, carousel or campaign.
 
 ## Routing from agents
 
@@ -100,7 +110,3 @@ agent's own pack for craft detail. The creative director, copywriter,
 graphic designer, Arabic editor, film editor, colourist, compositor,
 sound designer, generation specialist, social media manager, quality
 reviewer and marketing strategist each carry one line pointing here.
-- [Profiles, brochures and reports](library/profiles/index.md):
-  29 studied pieces and ten patterns; read before making one.
-- [Business cards by business category](library/cards/index.md): read
-  when designing or judging a business card or a stationery set.
