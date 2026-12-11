@@ -44,11 +44,13 @@ Each block has a typed `mount*` function that returns a handle with
 frame work against a budget (`budget.ts`) and steps down if a phone is
 slow. Demo: `/interact.en.html` and `/interact.ar.html`.
 
-| Block | Reduced motion | Phone (touch) | No WebGL | Right to left |
-| --- | --- | --- | --- | --- |
-| `mountCursor` (magnetic targets) | none, native cursor | none | n/a | physical coordinates, unchanged |
-| `mountHoverDistort` | plain image | plain image | plain image | unchanged |
-| `mountPageTransitions` | plain change | same | n/a | slide direction mirrored |
-| `mountPreloader` | goes at once | same | n/a | locale digits, opt-in Arabic-Indic |
-| `mountSound` (off by default) | stays off until chosen | 44px toggle | not drawn without Web Audio | toggle at inline end |
-| `mountTilt` | flat | flat | n/a | unchanged |
+- `mountCursor` (magnetic targets): none for reduced motion or touch
+  (native cursor stays); coordinates are physical, so RTL is unchanged.
+- `mountHoverDistort`: plain image for reduced motion, touch or no WebGL.
+- `mountPageTransitions`: plain change without support or with reduced
+  motion; slide direction mirrors in RTL.
+- `mountPreloader`: goes at once for reduced motion; locale digits,
+  Arabic-Indic opt-in.
+- `mountSound` (off by default): 44px toggle at the inline end; not drawn
+  without Web Audio.
+- `mountTilt`: flat for reduced motion and touch.
