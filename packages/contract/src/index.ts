@@ -106,6 +106,7 @@ export * from "./marketing-fields-b7b";
 export * from "./marketing-figures";
 export * from "./marketing-hidden-names";
 export * from "./marketing-id";
+export * from "./marketing-lesson";
 export * from "./marketing-lifecycle";
 export * from "./marketing-org";
 export * from "./marketing-points";

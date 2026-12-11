@@ -77,7 +77,7 @@ function returned(s: MarketingStep, v: MarketingView):
  * stopped, once. */
 export async function marketingEnsureTask(store: MarketingStore,
   client: string, s: MarketingStep, v: MarketingView, now: string,
-  retries = 1): Promise<Out> {
+  retries = 1, lessons?: () => string): Promise<Out> {
   const agent = s.by as MarketingAgentId;
   const id = marketingTaskId(client, s);
   const r = await store.transaction(client, async (tx): Promise<Step> => {
@@ -94,7 +94,7 @@ export async function marketingEnsureTask(store: MarketingStore,
       step: s.kind, version: s.version,
       ...(s.key === undefined ? {} : { key: s.key }),
       todo: figures ?? marketingTodoOf(s, openItems(s, v),
-        returned(s, v)),
+        returned(s, v), lessons?.() ?? ""),
       builtFrom: builtFrom(s, v), period: s.period ?? v.period,
       state: "queued", createdAt: now };
     const w = await tx.create(client, "task", task);

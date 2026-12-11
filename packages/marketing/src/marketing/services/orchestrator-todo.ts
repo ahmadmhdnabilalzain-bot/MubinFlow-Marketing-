@@ -59,7 +59,8 @@ const READ_REVIEWER = " Read the document in parts with `artifact_read`: "
  * agents' own earlier words. A submit step names the version to submit,
  * which is the next after the one on file. */
 export function marketingTodoOf(s: MarketingStep,
-  openItems: readonly string[] = [], back?: MarketingReturned): string {
+  openItems: readonly string[] = [], back?: MarketingReturned,
+  lessons = ""): string {
   const at = s.key === undefined ? "" : ` (${s.key})`;
   const head = s.kind === "submit" ? revision(s, at, back)
     : `Take the ${s.kind} step on ${s.artifact} version ${s.version}`
@@ -86,7 +87,7 @@ export function marketingTodoOf(s: MarketingStep,
     ? "" : ` Not asked to review, as outside this client's scope: ${
       s.excused!.join(", ")}.`;
   const first = head + skipped + how;
-  return (first + (own + items + asked + notes)
+  return (first + (lessons + own + items + asked + notes)
     .slice(0, Math.max(0, 2000 - first.length))).slice(0, 2000);
 }
 

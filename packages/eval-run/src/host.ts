@@ -30,6 +30,11 @@ function says(name: string, input: unknown): unknown {
       note: "nothing leaves until a person releases it" };
     case "task_update": return { recorded: true, status: i["status"] };
     case "escalate": return { handed: true, to: i["to"] };
+    case "lesson_propose": return { id: "recorded-lesson",
+      status: "proposed" };
+    case "lesson_decide": return { id: i["id"],
+      status: i["decision"] === "approve" ? "approved" : "retired" };
+    case "lesson_list": return { items: [] };
     default: return { recorded: true };
   }
 }

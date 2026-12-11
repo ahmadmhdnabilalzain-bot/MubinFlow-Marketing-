@@ -259,7 +259,8 @@ test('the real files carry the tools and no shell', () => {
     const names = [...text.matchAll(/^ {4}name: (\w+)$/gm)].map((m) => m[1]);
     assert.deepEqual(names.sort(), ['ad_build', 'ad_math', 'alarm_answer',
       'artifact_read', 'artifact_submit', 'brand_kit', 'comment_moderate',
-      'escalate', 'film_finish', 'hour_to_post', 'intake_read', 'learning_note',
+      'escalate', 'film_finish', 'hour_to_post', 'intake_read',
+      'learning_note', 'lesson_decide', 'lesson_list', 'lesson_propose',
       'media_make', 'media_render', 'message_send', 'platform_read',
       'public_read', 'release_request', 'reply_send', 'review_record',
       'signoff_decide', 'site_look', 'site_speed', 'site_survey',

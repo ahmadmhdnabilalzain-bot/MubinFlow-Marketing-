@@ -20,6 +20,11 @@ import { marketingMemoryMakeAttempts } from "./make-attempts";
 import { MARKETING_MAKE_ROUTES } from "./make-routes";
 import { marketingToolAlarm, marketingToolNote } from "./toolhost-figures";
 import { marketingBound, marketingPageOf } from "./toolhost-pages";
+import {
+  marketingToolLessonDecide, marketingToolLessonList,
+  marketingToolLessonPropose,
+} from "./toolhost-lesson";
+import { marketingMemoryLessonStore } from "./lesson-store";
 import { marketingToolIntake } from "./toolhost-intake";
 import { marketingMemoryFinishJobs } from "./finish-types";
 import { marketingToolFinish } from "./toolhost-finish";
@@ -75,6 +80,9 @@ const TOOLS: Record<MarketingToolName,
   ad_math: marketingToolAdMath,
   social_report: marketingToolSocialReport,
   spend_watch: marketingToolSpendWatch,
+  lesson_propose: marketingToolLessonPropose,
+  lesson_decide: marketingToolLessonDecide,
+  lesson_list: marketingToolLessonList,
 };
 
 /** True when any string anywhere in the value could be a card number. */
@@ -195,7 +203,8 @@ export function marketingToolHost(ports: MarketingToolPorts,
     attempts: options.make?.attempts ?? marketingMemoryMakeAttempts(),
     routes: options.make?.routes ?? MARKETING_MAKE_ROUTES },
   finish: { ...options.finish, jobs: options.finish?.jobs
-    ?? marketingMemoryFinishJobs() } };
+    ?? marketingMemoryFinishJobs() },
+  lessons: options.lessons ?? marketingMemoryLessonStore() };
   return {
     /** The tools of one run. A run that is not whole is refused. */
     forRun(run: MarketingToolRun): MarketingToolHost {
