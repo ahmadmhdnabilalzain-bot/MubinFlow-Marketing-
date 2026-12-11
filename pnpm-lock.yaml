@@ -1449,6 +1449,10 @@ importers:
         version: 22.20.7
 
   packages/rival-find:
+    dependencies:
+      '@payroll/marketing-web-read':
+        specifier: workspace:*
+        version: link:../web-read
     devDependencies:
       '@types/node':
         specifier: 22.20.7

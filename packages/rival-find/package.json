@@ -12,5 +12,8 @@
   },
   "devDependencies": {
     "@types/node": "22.20.7"
+  },
+  "dependencies": {
+    "@payroll/marketing-web-read": "workspace:*"
   }
 }
