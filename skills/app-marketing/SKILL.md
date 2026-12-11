@@ -72,6 +72,8 @@ again is a release.
   planning permission, cadence or copy for messages.
 - [Retention and uninstalls](retention-uninstalls.md): read when
   installs grow but active users do not.
+- [Paywalls and upgrade screens](paywalls-and-upgrade-screens.md):
+  read when a subscription or premium screen is built or changed.
 - [Store review and privacy](store-review-privacy.md): read before a
   release or campaign, for labels, Data safety and the tracking prompt.
 - [UAE app sectors](uae-app-sectors.md): read for delivery, mobility,

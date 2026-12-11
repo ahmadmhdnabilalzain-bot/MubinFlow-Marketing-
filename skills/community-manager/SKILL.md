@@ -133,6 +133,9 @@ Specialist.
 - [Holding statement](frameworks/holding-statement.md): read when a
   level 3 or 4 incident needs a public statement.
 - [Reply faults](frameworks/reply-faults.md): read when a reply went wrong.
+- [Building a community](frameworks/building-a-brand-community.md):
+  read when a client wants its own group or channel, or one has gone
+  quiet.
 - [WhatsApp economics](frameworks/whatsapp-economics-and-policy.md): read
   for what a WhatsApp reply costs, AI rules and billing lapse.
 - [Message count](frameworks/whatsapp-message-count-design.md): read to

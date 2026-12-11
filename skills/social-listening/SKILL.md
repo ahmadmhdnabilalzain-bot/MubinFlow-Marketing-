@@ -94,6 +94,8 @@ labelled.
   re-test.
 - [Reading results](reading-results.md): read when reporting share of
   voice, topics or who is speaking.
+- [Voice of customer](voice-of-customer-synthesis.md): read when a
+  client wants themes and wording from reviews, comments or messages.
 - [Crisis thresholds](crisis-thresholds.md): read when setting alerts or
   judging whether a spike is a crisis.
 - [Arabic news monitoring](arabic-news-monitoring.md): read when

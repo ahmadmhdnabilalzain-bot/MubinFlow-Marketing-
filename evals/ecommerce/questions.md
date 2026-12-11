@@ -168,3 +168,20 @@ retail-media-measurement.md.
 Pause ads on one of two matched SKU groups for 14 days, compare total
 (not attributed) sales; pass line a drop of at least a third of the
 attributed sales. File: retail-media-measurement.md.
+
+### Q36 What cap should a two-sided referral reward respect, and in what order?
+Total reward, both sides together, at most about 60 per cent of
+first-order contribution before ads (about AED 32 for Rimal at AED
+53.59); pay the referrer after delivery and the return window. File:
+referral-and-affiliate.md.
+
+### Q37 Why not pay an affiliate on the order total?
+Pay on net sales excluding VAT, delivery, refused and returned orders;
+a coupon page that appears at checkout can claim a sale it did not
+start, so hold out a test before paying a full rate. File:
+referral-and-affiliate.md.
+
+### Q38 When is a referral or affiliate programme the wrong first move?
+When mobile product-page conversion is under about 1.5 per cent or
+delivery and returns are the main complaint: more traffic lands on a
+leak. File: referral-and-affiliate.md.

@@ -392,3 +392,23 @@ bot wall), so the law's articles were not read there.
 - tier: X
 - supports: survey outside the Gulf; about a third of followers
   engaging weekly typical; vendor report, not platform data
+
+## S42
+- title: WhatsApp Channels
+- publisher: WhatsApp
+- url: https://www.whatsapp.com/channels
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: channels are one-way updates; followed channels are private; number
+  visible only to admins with the person saved; muted by default
+
+## S43
+- title: marketingskills (open skills collection, MIT)
+- publisher: Corey Haines
+- url: https://github.com/coreyhaines31/marketingskills
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: method for launching and keeping a community (read for coverage;
+  numbers and wording ours)
