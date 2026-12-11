@@ -9,8 +9,11 @@ import {
 import {
   marketingBriefAsks, marketingCarriesArabic, marketingClientFacts,
   marketingConditions, marketingLevel, marketingScope,
-  type MarketingHaveDoc,
+  type MarketingHaveDoc, type StockHold,
 } from "@payroll/engine/marketing";
+import {
+  marketingAssumedFactsOf, marketingProvisionalOf,
+} from "./assumed-facts";
 import {
   marketingOk, marketingRefuse, type MarketingAnswer, type MarketingPorts,
   type MarketingStoreOps,
@@ -30,6 +33,10 @@ export type MarketingView = {
   regulated: boolean; paidAdvertising: "allowed" | "prohibited" | "unknown";
   /** The fields of the signed client brief still "not known". */
   briefUnknown: string[];
+  /** The fields of the signed brief that hold an assumed value. */
+  briefAssumed: string[];
+  /** Promoted products held back by the brief's stock record. */
+  stockHolds: StockHold[];
   /** Whether a source can now read public accounts for the client;
    * set only when a stored dossier waits for one. */
   sourceReady?: boolean;
@@ -94,6 +101,8 @@ function haveOf(d: Doc): MarketingHaveDoc {
     ...(e.returns === undefined ? {} : { returns: e.returns }),
     carriesArabic: marketingCarriesArabic(JSON.stringify(d.body)),
     approved: e.approval !== undefined,
+    ...(marketingProvisionalOf(d).length === 0 ? {}
+      : { provisional: marketingProvisionalOf(d) }),
     ...(waitsOf(d) ? { waitsForSource: true } : {}) };
 }
 
@@ -164,6 +173,7 @@ export async function marketingReadView(ports: MarketingFactsPorts,
     regulated: marketingMustReleasePublic(pr.record),
     paidAdvertising: marketingPaidOf(pr.record),
     briefUnknown: marketingBriefUnknownOf(stored),
+    ...marketingAssumedFactsOf(stored),
     ...(stored.some(waitsOf) ? { sourceReady: await sourceReadyOf(
       ports, ops, client) } : {}) } });
 }

@@ -110,6 +110,9 @@ Frameworks:
   questions by service line or sector.
 - [Goal and ceiling](frameworks/goal-and-ceiling.md): read when
   restating a goal as number, ceiling and lead definition.
+- [The assumed path](frameworks/assumed-path.md): read when the client
+  gave no baseline, target, date, ceiling or budget, before you write
+  "Not known:" at one, or when a field needs its route to an answer.
 - [Competitors and customers](frameworks/competitors-and-customers.md):
   read when recording competitors and the ideal customer.
 - [Brand asset inventory](frameworks/brand-asset-inventory.md): read

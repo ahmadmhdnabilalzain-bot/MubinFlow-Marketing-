@@ -5,6 +5,7 @@ import {
   MarketingEvidence,
   MarketingMeasure,
   marketingKnownAsked,
+  marketingKnownAskedAssumed as KAA,
   marketingOptionalSection,
   marketingOrNotApplicable,
   marketingProse,
@@ -31,7 +32,7 @@ const Snapshot = marketingSection({
   address: KA(text(1, 200)),
   phone: marketingKnownAsked(text(1, 40)),
   website: text(1, 200),
-  business: text(1, 400),
+  business: marketingProse(1200),
   markets: z.array(text(1, 160)).min(1),
   customerLanguages: z.array(Lang).min(1),
   customerLanguageShare: marketingKnownAsked(text(1, 120)),
@@ -60,11 +61,11 @@ const BusinessGoal = marketingSection({
 
 const GoalTargetCeilingLeadDefinition = marketingSection({
   metric: text(1, 160),
-  baselineValue: marketingKnownAsked(z.number()),
+  baselineValue: KAA(z.number()),
   baselineSource: text(1, 200),
-  targetValue: marketingKnownAsked(z.number()),
-  targetDate: marketingKnownAsked(IsoDate),
-  costCeiling: marketingKnownAsked(Money),
+  targetValue: KAA(z.number()),
+  targetDate: KAA(IsoDate),
+  costCeiling: KAA(Money),
   resultDefinition: text(1, 160),
   leadDefinition: z.strictObject({
     counts: marketingProse(600),
@@ -80,9 +81,9 @@ const GoalTargetCeilingLeadDefinition = marketingSection({
 });
 
 const Budget = marketingSection({
-  mediaMonthly: marketingKnownAsked(Money),
+  mediaMonthly: KAA(Money),
   vatBasis: marketingKnownAsked(z.enum(["included", "excluded"])),
-  agencyFee: marketingKnownAsked(Money),
+  agencyFee: KAA(Money),
   platformPayer: KA(z.enum(["client-card", "agency-card", "invoiced"])),
   resultsBoughtAtCeiling: Reckoning,
   extraResultsNeeded: Reckoning,
@@ -129,6 +130,12 @@ const OfferAndSalesProcess = marketingSection({
     range: text(1, 200),
   }),
   enquiryToSale: KA(marketingProse(600)),
+  heroStock: marketingOrNotApplicable(marketingTable(z.strictObject({
+    product: text(1, 160),
+    inStock: z.boolean(),
+    source: text(1, 200),
+    date: IsoDate,
+  }), { min: 1 })).optional(),
   offerTerms: z.strictObject({
     eligibility: text(1, 300),
     limits: text(1, 300),

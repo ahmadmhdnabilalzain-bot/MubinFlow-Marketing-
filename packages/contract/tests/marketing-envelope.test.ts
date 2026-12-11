@@ -335,3 +335,29 @@ describe("handOff.to all", () => {
       .toContain("envelope.handOff.0.to");
   });
 });
+
+describe("a provisional document", () => {
+  const rest = [{ field: "budget.mediaMonthly",
+    basis: "Benchmark of the pack, dated 2026-12-01" }];
+  it("carries the assumptions it rests on", () => {
+    expect(issues(Strategy, doc({ provisional: rest }))).toEqual([]);
+    expect(issues(Strategy, doc({ provisional: [{ field: "x" }] })))
+      .not.toEqual([]);
+    expect(issues(Strategy, doc({ provisional: [] }))).not.toEqual([]);
+  });
+  it("may be signed off inside the agency", () => {
+    expect(issues(Strategy, doc({ provisional: rest, status: "signed-off",
+      signOff }))).toEqual([]);
+  });
+  it("is never client-approved or released as final", () => {
+    const signed = { provisional: rest, status: "signed-off", signOff };
+    expect(paths(Strategy, doc({ ...signed, release })))
+      .toEqual(["envelope.release"]);
+    expect(paths(Strategy, doc({ ...signed, clientApproval: {
+      name: "Faisal", role: "Owner", date: "2026-12-08", proof: "Email" } })))
+      .toEqual(["envelope.clientApproval"]);
+    expect(paths(Strategy, doc({ ...signed, status: "released",
+      release }))).toContain("envelope.release");
+  });
+});
+

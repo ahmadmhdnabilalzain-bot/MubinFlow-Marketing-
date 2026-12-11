@@ -133,7 +133,7 @@ export const MARKETING_LIFECYCLE = {
         holdsWhen: ["paid-search"],
       },
     ],
-    needsFields: ["budget.platformPayer"],
+    needsFields: ["budget.mediaMonthly", "budget.platformPayer"],
     cadence: "per-campaign",
     clientApproval: "none",
     release: true,
