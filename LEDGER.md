@@ -3197,3 +3197,17 @@ The owner's words are in
   source is recorded as not readable by agents and the library is
   built from open sources (printers' guides, open galleries,
   Envato's own public articles), with no dead end.
+
+### 4ef. More inspiration sources for profiles (owner, 2026-12-11)
+
+- **Owner**: "Alternatives:" Behance project search for company
+  profile design, Magnific vectors for company profile design, the
+  BrandPacks list of InDesign company profile templates, and
+  Dribbble search for company profile.
+- **Meaning**: sources for the brochure and profile library (4ee),
+  under the same rules: patterns in our own words with links, no
+  copying, no downloads kept, the real browser at one request a
+  second, robots rules obeyed. Checked 2026-12-11: Behance and
+  Magnific allow those paths; BrandPacks is open; Dribbble's robots
+  file disallows `/search/`, so its search is not read and only its
+  allowed pages (tags, single shots) are used.

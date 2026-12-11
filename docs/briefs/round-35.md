@@ -228,7 +228,17 @@ load of `https://elements.envato.com/graphic-templates/brochure` in
 the real browser; if a challenge page shows, stop, do not solve or
 wait it out, record that in `sources.md`, and build from open
 sources instead (printers' guides, open galleries, Envato's own
-public articles where readable). Each pattern: grid and fold, cover
+public articles where readable). Main sources (LEDGER 4ef):
+`https://www.behance.net/search/projects/company%20profile%20design`,
+`https://www.magnific.com/vectors/company-profile-design`,
+`https://brandpacks.com/best-company-profile-templates-for-indesign/`
+and Dribbble, whose robots file disallows `/search/`: do not read
+`https://dribbble.com/search/company-profile`; use only its allowed
+pages (a tag page such as `/tags/company_profile` and single shots
+linked from it), after checking its robots file yourself. Re-check
+each robots file before reading; a page that answers with a bot
+challenge is recorded, not worked around. Aim for 40 or more
+patterns across at least 8 business categories. Each pattern: grid and fold, cover
 approach, page order for a company profile (the pack's
 `profile-core-order.md` stays the rule), type, colour, imagery,
 paper and finish, Arabic edition (RTL page order, mirrored folds,
