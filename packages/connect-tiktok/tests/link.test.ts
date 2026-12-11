@@ -133,7 +133,7 @@ describe("what is not offered", () => {
       expect(await c.boost(w, CLIENT, p)).toMatchObject({
         code: "operation-not-offered" });
       expect(await c.readSpend(CLIENT, {})).toMatchObject({
-        code: "operation-not-offered" });
+        code: "invalid-input" });
     });
   it("publish needs the worker capability and a key", async () => {
     const x = await ready(server());

@@ -1,21 +1,11 @@
-// Spend watcher: shapes. The day row mirrors the shared ad-spend shape
-// CB20 defines in packages/contract (ad-spend-*.ts); this local type has
-// the same fields and is replaced by that import when it lands.
-import type { MarketingAgentId } from "@payroll/contract";
+// Spend watcher: shapes. The day row is the shared ad-spend shape the
+// contract defines (ad-spend-row.ts); `SpendDay` stays as its alias.
+import type { AdSpendRow, MarketingAgentId } from "@payroll/contract";
+
+export type { AdSpendRow };
 
 /** One campaign's figures for one day, read from an ad platform. */
-export interface SpendDay {
-  date: string; // YYYY-MM-DD
-  platform: "tiktok" | "linkedin" | "snapchat" | "google" | "meta";
-  campaignId: string;
-  campaignName: string;
-  spend: number; // major units of `currency`
-  currency: string;
-  /** null: the platform did not give it. Never read as 0. */
-  impressions: number | null;
-  clicks: number | null;
-  conversions: number | null;
-}
+export type SpendDay = AdSpendRow;
 
 /** What was agreed for one campaign. */
 export interface SpendPlan {

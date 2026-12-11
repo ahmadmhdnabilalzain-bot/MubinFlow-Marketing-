@@ -96,12 +96,12 @@ describe("tokens stay out", () => {
 });
 
 describe("what is not offered", () => {
-  it("refuses campaigns, audiences, spend and call-backs", async () => {
+  it("refuses campaigns, audiences and call-backs", async () => {
     const { r } = await ready();
     const w = r.host.capabilities.worker;
     const c = r.connector as any;
     for (const [m, args] of [["createCampaign", [w, CLIENT, {}]],
-      ["boost", [w, CLIENT, {}]], ["readSpend", [CLIENT, {}]],
+      ["boost", [w, CLIENT, {}]],
       ["handleCallback", ["linkedin", {}]]] as const) {
       expect(await c[m](...args)).toMatchObject({ ok: false,
         code: "operation-not-offered" });

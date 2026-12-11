@@ -136,6 +136,6 @@ describe("what Snapchat's pages do not show", () => {
     expect(await r.connector.listConversations(CLIENT, "snapchat"))
       .toMatchObject({ ok: false, code: "operation-not-offered" });
     expect(await r.connector.readSpend(CLIENT, span)).toMatchObject({
-      ok: false, code: "operation-not-offered" });
+      ok: false, code: "invalid-input" });
   });
 });

@@ -1,6 +1,6 @@
 // LinkedIn's connector for Company Pages: sign-in, publishing,
-// results, comments. Campaigns, audiences, boosts and limits,
-// `readSpend`, `readInvoices` and `handleCallback` refuse
+// results, comments, ad spend (`readSpend`). Campaigns, audiences,
+// boosts and limits, `readInvoices` and `handleCallback` refuse
 // `operation-not-offered`.
 import {
   marketingGuard, marketingHolds, marketingRefuse,
@@ -11,6 +11,8 @@ import { fetchHttp, withTimeout } from "./http";
 import { liLinks } from "./link";
 import { memoryLedger } from "./ledger";
 import { liReads } from "./read";
+import { createLinkedInAdSpend } from "./ads-read";
+import { linkedinReadSpend } from "./spend-join";
 import { liSignIn } from "./signin";
 import { liWrites } from "./write";
 
@@ -37,11 +39,12 @@ export function createLinkedInConnector(o: LiOptions): {
   };
   const offered = ["publish", "removePost", "reply", "moderate",
     "listConversations"];
-  const others = ["readSpend", "readInvoices", "handleCallback",
+  const others = ["readInvoices", "handleCallback",
     ...MARKETING_WRITING_METHODS].filter((n) => !offered.includes(n));
   const port = { ...Object.fromEntries(others.map((n) =>
     [n, refused(n)])), ...liLinks(ctx), ...liReads(ctx),
-  ...liWrites(ctx) };
+  ...liWrites(ctx),
+    readSpend: linkedinReadSpend(createLinkedInAdSpend(o)) };
   return { signIn: liSignIn(ctx), connector: marketingGuard(
     port as unknown as MarketingConnector, "invalid-input") };
 }
