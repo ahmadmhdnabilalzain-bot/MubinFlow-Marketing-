@@ -103,3 +103,20 @@ before committing to a client.
   readings, not that the report's reasoning is sound.
 - Pitfall: reading a week of four or five days as a full week, or a
   base of two weeks as a trend.
+
+
+## Rivals' public figures: official routes before any scraper
+
+- Read a rival's figures with `public_read`; the route is the
+  platform's own where the client has linked it (Instagram business
+  discovery [S224], YouTube Data API [S226]) and the data provider only
+  where no official route gives the figure (for example TikTok). A
+  figure in a table names its source: `instagram-business-discovery`,
+  `youtube-data` or `provider`. Never mix sources in one measure.
+- Rivals' running ads: `platform_read` question `rival-ads`. Meta's API
+  returns ads that did not reach the EU only when political or about
+  social issues, so a UAE rival's ordinary ads are "not given" and
+  absent from any share or count. [S223] Say that in the finding.
+- Limits: calls count over a rolling hour [S225]; YouTube spends units
+  against a daily allowance [S226]. A refusal for a limit is a gap in
+  the table, not a zero.

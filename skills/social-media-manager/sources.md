@@ -1664,3 +1664,55 @@ page was opened.
 - tier: P
 - supports: stayed to watch is the share who viewed rather than swiped away;
   excerpt only, page not read in full
+
+## S180
+- title: Ad Library API: Ads Archive reference (v27.0)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/graph-api/reference/ads_archive/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: ads that reached no place in the EU are returned only if about
+  social issues, elections or politics; search by up to ten Page ids;
+  needs an access token; rate-limit error 613
+
+## S181
+- title: Business Discovery (Instagram API)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/instagram-platform/instagram-api-with-facebook-login/business-discovery
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: followers, media count and media of another professional account
+  through the app user's own Instagram account; age-gated accounts are
+  not returned
+
+## S182
+- title: Graph API rate limiting
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/graph-api/overview/rate-limiting
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: call counts are over a rolling one-hour window, per app or per user
+
+## S183
+- title: YouTube Data API quota calculator
+- publisher: Google for Developers
+- url: https://developers.google.com/youtube/v3/determine_quota_cost
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: channels.list, playlistItems.list and videos.list cost 1 unit a
+  call; default 10,000 units a day; search.list has its own bucket of
+  100 a day
+
+## S184
+- title: Meta Ad Library API (overview page)
+- publisher: Meta
+- url: https://www.facebook.com/ads/library/api/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: not seen: the page answered 403 and its robots file
+  disallows reading it; no claim rests on it

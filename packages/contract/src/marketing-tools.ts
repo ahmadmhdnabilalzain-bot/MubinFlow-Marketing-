@@ -288,7 +288,7 @@ export type MarketingEscalateInput = z.infer<typeof MarketingEscalateInput>;
 /** What `platform_read` may ask a linked platform. */
 export const MarketingPlatformQuestion = z.enum([
   "structure", "audiences", "targeting-options", "audience-estimate",
-  "results", "pixels", "catalogues", "account-state",
+  "results", "pixels", "catalogues", "account-state", "rival-ads",
 ]);
 
 const MAX_READ_PARAMS = 20;

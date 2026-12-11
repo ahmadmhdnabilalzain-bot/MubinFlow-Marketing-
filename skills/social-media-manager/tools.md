@@ -202,3 +202,28 @@ and writes the spec.
   missing day, or promise a result. Paid spend is not here.
 - Pitfall: carrying last week's figure into a week with failed
   readings; write "not read" for the days missing.
+
+
+## Rivals' public figures: official routes before any scraper
+
+- Instagram: when the client has connected its Instagram business
+  account, `public_read` reads a rival's followers, post count and
+  recent posts with like and comment counts through Meta's business
+  discovery, using the client's own link. Age-gated accounts are not
+  returned. [S181] Calls count over a rolling hour. [S182]
+- YouTube: channel and video statistics come from the YouTube Data
+  API, a unit a call against a daily allowance. [S183]
+- TikTok, Facebook, and Instagram where the client has not linked its
+  account: the data provider behind `public_read`, only because no
+  official route gives the figure. Every row names its source
+  (`instagram-business-discovery`, `youtube-data` or `provider`); say
+  which in the report.
+- Rivals' running ads: `platform_read` question `rival-ads` with
+  `pageIds` (up to ten) reads Meta's Ad Library API. For ads that did
+  not reach the EU it returns only social issue, election and political
+  ads, so for the UAE an empty answer is "not given", never "no ads".
+  [S180] Say so, and give the client the public Library page to look
+  at by hand; no program reads that page. Meta's own overview page
+  of the API could not be read (robots; 403). [S184]
+- Never log in as a person; never use a scraper that works around a
+  block. A refusal is reported in the platform's words.

@@ -1635,7 +1635,7 @@ tools:
         question:
           type: string
           enum: [structure, audiences, targeting-options, audience-estimate,
-            results, pixels, catalogues, account-state]
+            results, pixels, catalogues, account-state, rival-ads]
         about:
           type: string
           minLength: 1
