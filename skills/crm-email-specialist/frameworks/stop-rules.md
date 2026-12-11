@@ -51,7 +51,13 @@ the damage.
 
 ## Where the checks live
 
-The connect-email package applies these rules to a send and returns
-the rule that tripped. Read the answer as a verdict with its counts:
+The connect-email package's `judgeRates({ delivered, bounced,
+complaints })` applies these rules and returns a call (`go`, `watch`,
+`stop` or `too-few`), both rates and the reasons. It works over
+messages sent (delivered plus bounced) and counts every bounce, so say
+so when you quote it beside a platform report. Fewer than 200 sent is
+`too-few` unless a stop line is already crossed. It watches at 0.1 per
+cent complaints or 1 per cent bounces. Read the answer as a verdict
+with its counts:
 "stopped: complaints 0.34 per cent of 2,900 delivered". Quote the
 counts. A verdict with no counts is not yet evidence.

@@ -2,7 +2,9 @@
 
 Use to check SPF, DKIM and DMARC for a sending domain, and to read the
 aggregate reports that come back to the `rua` address. The connect-email
-package reads the DNS records and parses the report files; this file
+package reads the DNS answers you give it (`checkSpf`, `checkDkim`,
+`checkDmarc`, each `ok`, `warn`, `fail` or `missing`) and parses the
+report files (`parseReport`, `summarise`); this file
 says what the answer means and what to do.
 
 ## Reading the three records
