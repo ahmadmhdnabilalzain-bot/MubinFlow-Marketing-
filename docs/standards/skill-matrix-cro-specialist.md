@@ -1,6 +1,8 @@
 # Skill matrix: the CRO specialist
 
-Version 2, 2026-12-11 (audit 49, `docs/assessment/audit-49/web.md`).
+Version 3, 2026-12-11 (round 58: a Taught in field per row, from the
+finished pack; no state changed, since no tool run changed. Version 2,
+audit 49, `docs/assessment/audit-49/web.md`).
 Owner directions: `LEDGER.md` 4en (mastery, a
 measured proof per skill) and 4eo (websites only for web work). The
 shape is the one in `skill-matrix-web.md`; read its "How to read it".
@@ -47,6 +49,10 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
   the seeded list.
 - Pass line: all 4 seeded faults found, 0 invented; each has a screenshot and a
   ranked effect; the record test passes.
+- Taught in: `playbooks/cro-audit.md`, `playbooks/heuristic-evaluation.md`,
+  `playbooks/site-audit-fix-list.md`, `playbooks/assess-from-outside.md`,
+  `frameworks/behaviour-models-and-evidence.md`, `templates/cro-audit.md`,
+  `examples/cro-audit-daleel-home-care.md`.
 - State: partly built
 - Backed by: packages/contract/src/marketing-art-cro-audit.ts,
   packages/web-capture/src/capture.ts,
@@ -69,6 +75,8 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
 - Pass line: sample and weeks equal the worked examples A to C with 0
   difference; the smallest effect inverts the sample; impossible inputs and
   groups under ten events are refused.
+- Taught in: `frameworks/test-statistics.md`, `playbooks/experiment-plan.md`,
+  `templates/experiment-plan.md`, `examples/experiment-plan-rimal-roastery.md`.
 - State: built
 - Backed by: packages/engine/src/marketing/admath-test.ts,
   packages/engine/tests/marketing/admath-test.test.ts,
@@ -88,6 +96,8 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
 - Measured by: the experiment plan record test; rank agreement of two readers.
 - Pass line: every hypothesis has cause, change and measure; the two readers
   agree on 4 of the top 5.
+- Taught in: `playbooks/hypotheses-and-backlog.md`,
+  `frameworks/friction-and-anxiety.md`, `templates/experiment-plan.md`.
 - State: partly built
 - Backed by: packages/contract/src/marketing-art-experiment-plan.ts,
   skills/cro-specialist/playbooks/hypotheses-and-backlog.md,
@@ -105,6 +115,8 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
 - Measured by: the engine significance function; the readout checklist.
 - Pass line: 3 of 3 verdicts match the key; the early peek is refused; no result
   is called with the sample below its stated size.
+- Taught in: `checklists/test-readout-review.md`,
+  `frameworks/test-statistics.md`, `playbooks/rollout-and-learning.md`.
 - State: partly built
 - Backed by: packages/engine/src/marketing/admath-test.ts,
   packages/engine/tests/marketing/admath-test.test.ts,
@@ -125,6 +137,11 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
 - Measured by: web-capture at 390 px; a five second test with a second reader.
 - Pass line: the second reader states the offer and the next step from the first
   screen in 5 seconds; the main action is visible without scrolling at 390 px.
+- Taught in: `frameworks/message-match-and-first-screen.md`,
+  `frameworks/calls-to-action.md`, `playbooks/landing-page-spec.md`,
+  `playbooks/wireframe-and-component-rules.md`,
+  `templates/landing-page-spec.md`,
+  `examples/landing-page-spec-sahaab-skin-clinic.md`.
 - State: partly built
 - Backed by: packages/web-capture/src/capture.ts,
   skills/cro-specialist/frameworks/message-match-and-first-screen.md,
@@ -144,6 +161,10 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
 - Measured by: a form test run in a browser (not in the repository).
 - Pass line: 0 fields without a stated reason; all 5 error cases show a plain
   message by the field; a +971 number is accepted in 3 forms.
+- Taught in: `playbooks/forms-and-lead-flows.md`,
+  `frameworks/form-design-evidence.md`,
+  `frameworks/microcopy-and-ux-writing.md`,
+  `frameworks/accessibility-for-conversion.md`, `uae.md` (phone formats).
 - State: partly built
 - Backed by: skills/cro-specialist/playbooks/forms-and-lead-flows.md,
   skills/cro-specialist/frameworks/form-design-evidence.md,
@@ -163,6 +184,9 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
 - Measured by: the engine Arabic checks and the reader panel.
 - Pass line: 0 direction or numeral faults from the checker; the native reader
   marks no sentence as translated-sounding.
+- Taught in: `playbooks/arabic-reader-review.md`,
+  `frameworks/arabic-rtl-evidence.md`, `uae.md`,
+  `frameworks/microcopy-and-ux-writing.md`.
 - State: partly built
 - Backed by: packages/engine/src/marketing/arabic-text.ts,
   packages/engine/src/marketing/arabic-text-bidi.ts,
@@ -184,6 +208,7 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
 - Measured by: connect-google PageSpeed adapter.
 - Pass line: LCP under 2.5 s and INP under 200 ms in the field data, or stated
   as unavailable; 3 delays named with sizes.
+- Taught in: `frameworks/page-speed-and-mobile.md`, `tools.md` (speed tools).
 - State: partly built
 - Backed by: packages/connect-google/src/pagespeed.ts,
   packages/connect-google/tests/pagespeed.test.ts,
@@ -204,6 +229,9 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
 - Measured by: a second reader and the privacy checklist.
 - Pass line: 0 leading questions; every recording has a stated consent basis;
   each finding links to a hypothesis.
+- Taught in: `playbooks/user-research.md`,
+  `playbooks/usability-tests-and-interviews.md`, `frameworks/survey-design.md`,
+  `frameworks/session-replay-and-privacy.md`.
 - State: not built
 - Backed by: skills/cro-specialist/playbooks/user-research.md,
   skills/cro-specialist/frameworks/survey-design.md,
@@ -220,6 +248,9 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
 - Measured by: the engine test maths and a second reader.
 - Pass line: the plan refuses a split test the maths cannot support; every claim
   states its evidence class; 0 results called wins.
+- Taught in: `playbooks/low-traffic-pages.md`,
+  `examples/low-traffic-plan-tharwa-advisory.md`,
+  `playbooks/small-scale-personalisation.md`, `frameworks/seo-split-tests.md`.
 - State: partly built
 - Backed by: packages/engine/src/marketing/admath-test.ts,
   skills/cro-specialist/playbooks/low-traffic-pages.md,
@@ -237,6 +268,8 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
 - Measured by: connect-google GA4 reader; site-look tag reader.
 - Pass line: the leak named matches the key; no step counted twice; every tag
   listed with an owner.
+- Taught in: `playbooks/funnel-analysis.md`, `frameworks/analytics-for-cro.md`,
+  `frameworks/conversion-counting.md`, `tools.md`.
 - State: partly built
 - Backed by: packages/connect-google/src/ga4-report.ts,
   packages/site-look/src/tags-inspect.ts,
@@ -253,6 +286,9 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
 - Measured by: the experiment plan record test; the sample size maths.
 - Pass line: each option has a cause, a change and a measure; no test is planned
   beyond what the traffic can run.
+- Taught in: `frameworks/wallet-and-bnpl-tests.md`,
+  `playbooks/store-conversion.md`, `uae.md` (payments),
+  `frameworks/business-models-compared.md`.
 - State: not built
 - Backed by: skills/cro-specialist/frameworks/wallet-and-bnpl-tests.md,
   skills/cro-specialist/playbooks/store-conversion.md
@@ -267,6 +303,9 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
 - Measured by: connect-whatsapp tests; a browser test.
 - Pass line: both routes reach the client; both are counted once (2 of 2); the
   form route still works.
+- Taught in: `playbooks/forms-and-lead-flows.md`,
+  `frameworks/calls-to-action.md`, `frameworks/conversion-counting.md`, `uae.md`
+  (WhatsApp).
 - State: partly built
 - Backed by: packages/connect-whatsapp/package.json,
   skills/cro-specialist/playbooks/forms-and-lead-flows.md
@@ -281,6 +320,8 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
 - Measured by: connect-crm tests; a second reader.
 - Pass line: each lead has an outcome; the median reply time is stated; no
   source is praised on lead count alone.
+- Taught in: `frameworks/benchmarks-and-lead-quality.md`,
+  `frameworks/gated-content-decisions.md`, `frameworks/conversion-counting.md`.
 - State: partly built
 - Backed by: packages/connect-crm/package.json,
   skills/cro-specialist/frameworks/benchmarks-and-lead-quality.md
@@ -295,6 +336,9 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
 - Measured by: a sample ratio test (not in the repository).
 - Pass line: the observed split is within the stated bound over 2,000 visits; a
   skewed split is refused as a result.
+- Taught in: `frameworks/test-statistics.md` (sample ratio),
+  `checklists/test-readout-review.md`, `frameworks/prompts-and-overlays.md`
+  (testing overlays).
 - State: not built
 - Backed by: skills/web-developer/frameworks/ab-test-hooks.md
 - Gap: no split tool and no sample ratio check in packages/engine. Size S.
@@ -307,6 +351,9 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
 - Measured by: a second reader and the offers checklist.
 - Pass line: every claim has a source and a date; no timer that resets; the full
   price shown before checkout.
+- Taught in: `frameworks/offers-and-dark-patterns.md`,
+  `frameworks/trust-and-social-proof.md`, `frameworks/prompts-and-overlays.md`,
+  `playbooks/ai-referred-visitors.md` (claims shown to AI visitors).
 - State: not built
 - Backed by: skills/cro-specialist/frameworks/offers-and-dark-patterns.md,
   skills/cro-specialist/frameworks/trust-and-social-proof.md
@@ -320,6 +367,9 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
 - Measured by: the experiment plan record test; a second reader.
 - Pass line: the readout states result, size and limit; the log keeps all losses
   as well as wins.
+- Taught in: `playbooks/rollout-and-learning.md`,
+  `checklists/test-readout-review.md`, `checklists/pre-handoff.md`,
+  `templates/experiment-plan.md`.
 - State: partly built
 - Backed by: skills/cro-specialist/playbooks/rollout-and-learning.md,
   packages/contract/src/marketing-art-experiment-plan.ts

@@ -4,12 +4,10 @@ Branch `claude/kb-cro-specialist`. Date 2026-12-06.
 
 ## What was built
 
-A role pack for the CRO Specialist: `SKILL.md` router; 10 playbooks;
-14 frameworks; 3 templates (`cro-audit`, `experiment-plan`,
-`landing-page-spec`); 4 worked examples for the Daleel, Rimal, Sahaab
-and Tharwa fixture clients; 2 checklists; `uae.md`; `tools.md`;
-`sources.md` (80 sources). Evals: 10 scenarios and a rubric in
-`evals/cro-specialist/`.
+A role pack for the CRO Specialist: `SKILL.md` router; 18 playbooks;
+22 frameworks; 4 templates; 5 worked examples; 2 checklists; `uae.md`;
+`tools.md`; `sources.md` (118 sources). Evals in `evals/cro-specialist/`:
+scenarios, rubrics and question sets (nine files).
 
 ## Coverage map
 
@@ -126,3 +124,24 @@ personalisation holdout sizes on a real client; the AI segment on a
 client's own analytics; Arabic page experiments. A second source for
 the claim that independent studies find a small AI conversion gap was
 not opened.
+
+## Finishing pass (round 58, 2026-12-11, checked by automated readers)
+
+Branch `claude/r58-cro-specialist`.
+
+- Every file in the pack was read. No file was removed: no newer
+  judgement file covers another, and no judgement content changed.
+- Router: all 54 pack files are linked from `SKILL.md`; no link in the
+  pack is dead (checked by script).
+- Sources: all 118 entries are cited by at least one remaining file;
+  none removed, no tag is undefined.
+- Matrix `docs/standards/skill-matrix-cro-specialist.md`: version 3, a
+  Taught in field on each of the 17 rows. No state changed, because
+  teaching is never proof and no tool run changed.
+- Release gates ("a person releases", "release by a person") remain in
+  `SKILL.md`, `templates/landing-page-spec.md`,
+  `playbooks/usability-tests-and-interviews.md` and
+  `evals/cro-specialist/rubric.md`; reported, not rewritten. No line
+  says a person read, approved or checked the pack.
+- No person has checked this pack; the Arabic review in
+  `playbooks/arabic-reader-review.md` uses machine checks only.
