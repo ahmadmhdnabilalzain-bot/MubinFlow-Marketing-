@@ -107,6 +107,8 @@ Models
   when making campaign, product or ad-concept pictures.
 - [Other picture models](other-picture-models.md): read when using
   Recraft, Qwen Image, Ideogram, Z-Image or Grok Image.
+- [Print size](print-size.md): read when a picture must reach a print
+  size and the pixels need checking.
 
 Apps, presets and studios
 - [Viral presets](apps-viral-presets.md): read when picking or
