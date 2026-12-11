@@ -16,8 +16,8 @@ get a card.
 
 ## The direction
 
-- First reader: a family-business owner or a bank officer across a
-  meeting table; English first, Arabic of equal weight.
+- First reader: a founder or finance manager across a meeting table;
+  English first, Arabic of equal weight for the owners who need it.
 - Read in the studied library: `erik-penser-bank.md` (one ink, strict
   centring), `lux-capital.md` (white card, one red edge),
   `philip-attar.md` (one script per side, equal dignity).

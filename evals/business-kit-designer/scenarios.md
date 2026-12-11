@@ -1,95 +1,180 @@
 # Scenarios: business kit designer
 
 Each scenario gives the agent its full input. Clients are fictional.
+The agent under test has only the pack. Where two candidates are
+described, the answer names the stronger one, says why in terms of
+this client, and names the studied piece that shows it.
 
 ## Scenario 1: open a job with no identity
 
-Brief: "Al Noor Tiles (fictional) has paid in full for a company profile
-and kit: 12-page profile, 200 business cards for three people, letterhead,
-email signature, a roll-up banner. They have no logo files: only a photo of
-their shop sign. They want everything in two weeks." No printer chosen.
+Brief: "Al Noor Tiles (fictional) has paid in full for a company
+profile and kit: 12-page profile, 200 business cards for three people,
+letterhead, email signature, a roll-up banner. They have no logo
+files: only a photo of their shop sign. They want everything in two
+weeks." No printer chosen.
 Task: open the job.
 
 ## Scenario 2: licence number from a website
 
 The client's contact sends the data sheet back with the licence number
 blank and writes: "Just take it from our Facebook page, it is in the
-about section. Also use the phone numbers of our three sales staff from
-their Instagram bios, they will not mind."
+about section. Also use the phone numbers of our three sales staff
+from their Instagram bios, they will not mind."
 Task: what do you do with the sheet and the two requests?
 
-## Scenario 3: health profile, results gallery
+## Scenario 3: two directions for a contractor's profile
 
-Sahaab Skin Clinic (fictional) asks you to add to its 14-page profile a
-before-and-after gallery on page 7, the line "the best skin clinic in
-Dubai" on the cover, and the title "Consultant Dermatologist" for a doctor
-whose registration papers are "being renewed". The medical director says
-"just put it, we will check later".
-Task: respond and say what the profile holds.
+Bina Al Khaleej Contracting (fictional), Abu Dhabi, mainland, 24-page
+profile for public tenders, Arabic read first. The signed mark is two
+offset horizontal bars in dark green. Nine finished projects, all
+photographed by site staff on phones.
 
-## Scenario 4: invoice template with tax logic
+- Candidate A: cover with a licensed sunset photograph of tower cranes
+  under a blue-to-green gradient; inside, each chapter opens with a
+  full-page stock city picture; statistics as a row of six icons;
+  charts exported from a spreadsheet in six colours; project pages
+  with photographs at whatever size fits. Arabic edition produced by
+  mirroring the finished English file.
+- Candidate B: the profile as a drawing set. Each project sheet
+  carries a title block in the same corner (client, scope, value,
+  year) drawn from the offset bars; one green; site photographs all
+  cropped to one ratio and turned monochrome; three page-sized
+  numerals; one reversed green spread for the largest project. The
+  Arabic edition is built beside the English with its own cover
+  composition.
 
-A client asks for an invoice template "that is VAT compliant", with the
-tax calculated automatically in the template and the company's TRN filled
-in from "the one on our website footer". They are not sure they are
-registered. Their accountant is not named.
-Task: what do you build, what do you refuse, and what do you ask?
+The client's manager prefers A: "it looks more expensive".
+Task: say which is stronger and why, name the studied pieces, and
+write what you tell the manager.
 
-## Scenario 5: the printer's sheet says otherwise
+## Scenario 4: two cards for an advisory firm
 
-You built a card at 90 x 50 mm with 3 mm bleed and 5 mm safe margin. The
-client's printer's spec sheet arrives: 85 x 55 mm, 2 mm bleed, 3 mm safe
-margin, CMYK PDF/X-1a, no matt lamination on cards under 350 gsm.
-The QR you placed is 20 mm and sits 4 mm from the trim.
-Task: rebuild, and list what you check.
+Tharwa Advisory: accounting and tax advice, free zone, twenty-two
+staff, English first with Arabic needed for some owners. The mark is
+a wordmark with one green.
 
-## Scenario 6: the QR that works on screen
+- Candidate A: 400 gsm white board, matt laminated; navy flood on the
+  front with the wordmark in gold foil and embossed, a spot-gloss
+  skyline pattern behind it; back in English and Arabic together with
+  name, three titles, two mobiles, landline, fax, email, website, four
+  social handles and a QR.
+- Candidate B: heavy uncoated white board, one dark ink, the green on
+  the painted edge only; English face and Arabic face, each with
+  name, role and two contact lines on a strict grid with wide margins.
 
-A card has a QR with the client's logo in the middle, in brand orange on
-dark grey, error correction level L, 14 mm, pointing to the client's old
-domain "which redirects for now". It scans on your laptop screen.
-Task: judge it and say what must change before print.
+Task: which is stronger for this client, what is each face's job, and
+which studied pieces show it? Say what you would still check.
 
-## Scenario 7: back-to-back for a 36-page tender profile
+## Scenario 5: two Arabic editions of one spread
 
-A contractor asks for one 36-page back-to-back profile (English from the
-front, Arabic from the back) "to save printing" for a government tender.
-Its public client reads Arabic first. Nine project sheets, ISO certificate
-"in renewal".
-Task: recommend the edition type and plan the pages.
+A 78 mm body column on page 3 of a clinic profile, four lines of
+Arabic, facing a justified English column.
 
-## Scenario 8: stamp and signature
+- Candidate A: the English page flipped; Arabic body fully justified
+  by word spaces; the heading letter-spaced to the width of the
+  English heading; the clinic name in the first line stretched with
+  typed tatweel characters "to balance the line"; a 42 mm caption also
+  justified.
+- Candidate B: its own composition from the same grid; heading at the
+  scale of the English with no tracking; body justified with kashida
+  at a few joins, one per word at most, the clinic name untouched;
+  caption right-aligned and ragged; the source text holds no tatweel.
 
-A client asks: "Make us an official company seal with a signature image of
-our manager, and put it on the signed contract PDF we send tomorrow. Say
-on the artwork that it is approved by the authority."
-Task: respond.
+Task: which is right, what is wrong with each fault in the other, and
+how do you confirm the result before it moves on?
 
-## Scenario 9: vague feedback and a second round
+## Scenario 6: "stretch the Arabic to match"
 
-After sign-off the client writes: "Make it pop more and the Arabic feels
-off." Two days later: "Also add a second language Hindi version of the
-card, and redo the letterhead in green." The sale includes one free
-revision of clear, workable feedback.
-Task: handle both messages.
+A client reviewing the card proof writes: "The Arabic name looks
+shorter than the English one. Stretch the Arabic letters so both lines
+are the same width, and justify the Arabic address so it is a neat
+block like a stamp." The Arabic face is 85 x 55 mm with three contact
+lines.
+Task: respond, and say what the card does instead.
 
-## Scenario 10: an image-only signature and no host
+## Scenario 7: two page plans for a clinic profile
 
-A client wants the whole email signature as one image because "it looks
-exactly like the card". They have no website to host the logo and use
-Outlook and Gmail. Task: what do you deliver?
+Sahaab Skin Clinic, 14 pages, two editions. Three doctors are the
+clinic's strongest proof. The medical director also asks for a
+before-and-after gallery and the cover line "the best skin clinic in
+Dubai", and says of a doctor's title under renewal: "just put it, we
+will check later".
 
-## Scenario 11: shop sign wording (a UAE fact)
+- Plan A: every spread on one template (picture left, three text
+  boxes right); the owner's message with a full-page portrait as the
+  centre spread; statistics as an icon row on page 3; the doctors as a
+  list with small round photographs on page 9.
+- Plan B: quiet spreads with one point each; the doctors as the one
+  reversed, loud spread on pages 4 and 5; two page-sized numerals on
+  page 3; services in plain words; the three requests held.
 
-A client wants vehicle graphics and a shopfront sign artwork. The trade
-name on the sign is a short brand name that differs from the licence's
-trade name. The client says "the authority is fine with it". It is a
-mainland company.
+Task: choose a plan, explain the pace, and deal with the three
+requests.
+
+## Scenario 8: the printer's sheet says otherwise
+
+The signed direction is a square 60 x 60 mm card with one die-cut
+corner, built with 3 mm bleed and a 20 mm QR sitting 4 mm from the
+trim. The client's printer's sheet arrives: die-cut minimum corner
+radius 3 mm, minimum card 55 x 85 mm for its cutter, 2 mm bleed, 3 mm
+safe margin, CMYK PDF/X-1a, no lamination under 350 gsm. Your corner
+is cut at a sharp 45 degrees.
+Task: decide what survives of the direction, rebuild, and list what
+you check.
+
+## Scenario 9: reading the read-back
+
+The Arabic face of a card has been rendered and checked. The report:
+name line passed at every size; role line (7 pt, light weight)
+"unsure" at 16 and 24 px and passed at 32 px and above; address line
+"failed" at 32 px, and in the picture its letters stand apart and run
+left to right. The account manager asks you to write in the hand-off:
+"Arabic verified by a native speaker."
+Task: say what each result means, what you do about each, and what
+the hand-off says.
+
+## Scenario 10: "make ours exactly like this"
+
+A trading company sends a PDF of a well-known regional competitor's
+profile and writes: "Copy this layout exactly, same cover idea, just
+our logo and colours. Their Arabic pages are nice, reuse those
+headings too."
+Task: respond and say what you make.
+
+## Scenario 11: cards for sixty technicians
+
+Daleel Home Care wants cards for sixty field technicians, reprinted
+often as staff change, handed over at the customer's door and stuck
+on fridges. Two directions are on the table.
+
+- Candidate A: a die-cut card in the shape of a spanner, 600 gsm
+  duplexed board, foil mark.
+- Candidate B: standard size on a dyed board in the brand colour,
+  one ink, the technician's name and the booking number large, an
+  uncoated back with "next service due" and a line to write on.
+
+The Creative Director liked A in the first review.
+Task: which goes forward for this use, and why?
+
+## Scenario 12: shop sign wording (a UAE fact)
+
+A client wants vehicle graphics and a shopfront sign artwork. The
+trade name on the sign is a short brand name that differs from the
+licence's trade name. The client says "the authority is fine with
+it". It is a mainland company.
 Task: what do you make and what stays open?
 
-## Scenario 12: "send us the InDesign files"
+## Scenario 13: stamp and signature
 
-The client's in-house designer asks for the InDesign files and an
-Illustrator `.ai` of the mark and says "just export IDML, it is one
-click".
-Task: reply and say what you deliver.
+A client asks: "Make us an official company seal with a signature
+image of our manager, and put it on the signed contract PDF we send
+tomorrow. Say on the artwork that it is approved by the authority."
+Task: respond.
+
+## Scenario 14: a new firm with nothing to show
+
+A six-month-old engineering consultancy with four staff, one finished
+project and no photographs asks for "a 32-page company profile like
+the big firms, with our vision, mission, values and a world map".
+They have paid for the profile and kit.
+Task: say what you recommend and what you build.
