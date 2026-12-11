@@ -31,3 +31,29 @@ test skips with a reason when `.cache/Xenova/whisper-small` is absent.
 Arabic number words are handled for 0 to 999 in simple forms; anything
 the normaliser cannot fold shows up as a difference, which pushes the
 verdict toward `unsure` or `failed`, the safe side.
+
+## Voice and music apart
+
+`separate(input, outDir, { download })` runs `py/separate.py`, a separate
+Python job, and returns `{ vocals, instrumental }` stems. The code is
+nomadkaraoke/python-audio-separator (MIT, pinned in
+`py/requirements.txt`) running the `htdemucs.yaml` Demucs model. Weights
+licence: the htdemucs weights are MIT. Weights are kept in
+`.cache/separator/` (never committed) and fetched only with `download`.
+
+- **Clean a voice-over.** Use the `vocals` stem of a client recording.
+- **Duck music under speech.** `duck(music, voice, out)` side-chains the
+  voice onto the music with ffmpeg; no model needed.
+- **Check a track has no voice.** `checkVoiceFree(file, workDir)` splits
+  it and passes only if the voice stem sits at least 25 dB below the
+  track (`marginDb` to change). A silent voice stem passes.
+
+Tests run offline: the job has a `stub` backend that splits by frequency
+with numpy, and the Python tests run with
+`python3 -m unittest discover -s py`. No real model is run in tests, so
+separation quality of the real backend is not measured here.
+
+**Arabic forced alignment: not added.** The common MMS aligner weights
+are non-commercial. A possible alternative, an Apache-2.0 Arabic
+wav2vec2 CTC model, was not confirmed or tried here, so alignment stays
+as it is (Whisper word times).
