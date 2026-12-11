@@ -3307,3 +3307,23 @@ The owner's words are in
   the 4el standard; building it to that standard comes first: the
   design library and runtime blocks (round 36) and the rounds that
   follow. Client zero starts only once the build is done.
+
+### 4en. Mastery, not a beginner: web developer and logo designer (owner, 2026-12-11)
+
+- **Owner**: "I am expecting perfection and mastery. Not just a
+  beginner agent." The web developer must design any website at the
+  level of the 4el references and master 3D animation, UI/UX, visuals,
+  fonts, motion graphics, Three.js, WebGPU and HTML, plus: conversion
+  UX; type scales, grids and 8-point spacing; accessibility and speed
+  budgets (LCP under 2.5 s, INP under 200 ms); scroll choreography;
+  interactive 3D and custom components; design systems and tokens;
+  browser QA and visual checks; design rules and critique rubrics;
+  typography, composition and colour theory. "The same applies to the
+  logo designer." Search GitHub for skills and tools; where a licence
+  forbids use, learn the technique and build our own.
+- **Meaning**: each of the two agents gets a skill matrix with a
+  measured proof per skill; an agent counts as built only when every
+  skill has passed its proof against the 4el references and the
+  owner has seen the proof work. Tools under MIT, ISC, BSD or
+  Apache-2.0 are used; others are studied and rebuilt (4eh). 4dx
+  stands for GSAP unless its licence allows our use.
