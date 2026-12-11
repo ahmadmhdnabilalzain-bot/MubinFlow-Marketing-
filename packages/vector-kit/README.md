@@ -14,13 +14,28 @@ outlines, SVG clean-up, PNG renders and a small-size check.
 - Visual centring, `src/optical.ts`: `visualCentre`, `centreVisually`
 - Text to outlines, `src/text.ts`: `outlineText` (harfbuzz shapes it),
   `outlineLetter` (one Arabic letter: isolated, initial, medial, final)
-- Weight match, `src/weight.ts`: `matchWeights(latin, arabic)`,
-  `measureStem`
+- Weight match, `src/weight.ts`: `matchWeights(latin, arabic,
+  tolerance, { em })`, `measureStem`, `scaleOutline`. Both outlines must
+  use the same em (the `size` they were outlined at) or it throws; pass
+  `em: 100`, `"latin"` or `"arabic"` to scale to one em. The result's
+  `em` is the em its `offset` is in
 - Contrast, `src/contrast.ts`: `contrastRatio`, `onBackgrounds`
 - SVG clean-up, `src/svg.ts`: `cleanSvg`, `wordmarkSvg`
 - PNG render, `src/render.ts`: `renderPng`
-- Small sizes, `src/small.ts`: `smallSizeCheck` (16, 24, 32, 80 px):
-  thinnest stroke (rows and columns), narrowest gap, smallest counter
+- Small sizes, `src/small.ts`: `smallSizeCheck(svg, sizes, minPx,
+  { widths })` (heights 16, 24, 32, 80 px; `widths` adds tests at a
+  width, such as a lockup at 80 px wide). Each report has `size` and
+  `axis` ("height" or "width"); widths follow heights. Reads thinnest
+  stroke (rows and columns), narrowest gap, smallest counter. A counter
+  is read at its body (median run across it), not at the thin chords
+  where a curve meets a row; open paper between two inks is read at its
+  nearest approach, ignoring one-pixel anti-aliasing runs. The stem
+  measure is unchanged.
+- Offset, `src/offset.ts`: `offsetOutline(d, units, { tolerance })`
+  grows an outline by `units` on every edge, or erodes it if negative
+  (round joins; counters move the other way). Own code on paper.js:
+  each edge becomes a capsule, united with or taken from the shape. No
+  extra dependency.
 - Wordmark end to end, `src/wordmark.ts`: `buildWordmark`,
   `saveWordmark`
 

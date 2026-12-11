@@ -9,3 +9,4 @@ export * from "./small";
 export * from "./svg";
 export * from "./text";
 export * from "./weight";
+export * from "./offset";

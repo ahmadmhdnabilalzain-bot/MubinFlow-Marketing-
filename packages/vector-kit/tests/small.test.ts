@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { pathOf } from "../src/paper";
+import { outlineText } from "../src/text";
 import { SIZES, smallSizeCheck } from "../src/small";
 
 const svg = (body: string, vb = "0 0 100 100") =>
@@ -53,5 +55,38 @@ describe("smallSizeCheck", () => {
     expect(s16.minGapPx).toBeCloseTo(0.48, 1);
     expect(s16.minCounterPx).toBeNull();
     expect(s16.flags).toContain("gap-too-thin");
+  });
+
+  it("tests at widths as well as heights and reports both", async () => {
+    const bar = svg('<rect x="0" y="40" width="400" height="20"/>',
+      "0 0 400 100");
+    const r = await smallSizeCheck(bar, [16], 1, { widths: [80, 200] });
+    expect(r.map((x) => [x.axis, x.size])).toEqual(
+      [["height", 16], ["width", 80], ["width", 200]]);
+    // 20 units of 400 across 80 px wide is a 4 px stem.
+    expect(r[1]!.minStemPx).toBeCloseTo(4, 0);
+    expect(r[2]!.minStemPx).toBeCloseTo(10, 0);
+    expect(r[0]!.minStemPx).toBeCloseTo(3.2, 0);
+  });
+
+  it("passes a bold round letter at 80 px wide", async () => {
+    const o = await outlineText("noto-sans-bold", "o", 100);
+    const b = pathOf(o.d).bounds;
+    const mark = svg(`<path d="${o.d}"/>`,
+      `${b.x - 5} ${b.y - 5} ${b.width + 10} ${b.height + 10}`);
+    const [at] = await smallSizeCheck(mark, [], 1, { widths: [80] });
+    expect(at!.axis).toBe("width");
+    expect(at!.minCounterPx).toBeGreaterThan(1);
+    expect(at!.minGapPx).toBeGreaterThan(1);
+    expect(at!.flags).toEqual([]);
+  });
+
+  it("fails two bold rounds fused at 80 px wide", async () => {
+    // Discs 1.2 units apart on a 200-wide lockup: 0.5 px at 80 px.
+    const fused = svg('<circle cx="50" cy="50" r="49.4"/>' +
+      '<circle cx="150" cy="50" r="49.4"/>', "0 0 200 100");
+    const [at] = await smallSizeCheck(fused, [], 1, { widths: [80] });
+    expect(at!.minGapPx).toBeLessThan(1);
+    expect(at!.flags).toContain("gap-too-thin");
   });
 });
