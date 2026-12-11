@@ -9,6 +9,8 @@ import { fromCaller } from "./paths";
 const a = process.argv.slice(2);
 if (a[0] === "a11y")
   process.exit(await (await import("./a11y-cli")).main(a.slice(1)));
+if (a[0] === "slop")
+  process.exit(await (await import("./slop-cli")).main(a.slice(1)));
 const VALUE = ["--out", "--frames", "--ar-path", "--chromium-args"];
 const flag = (n: string) => a.indexOf(n) >= 0
   ? a[a.indexOf(n) + 1] : undefined;
