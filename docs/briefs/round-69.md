@@ -150,3 +150,21 @@ guard able to catch a real slow-down of two times or more, and show
 that with a planted slow path. Never raise a limit or skip a test.
 Prove it: each touched suite green three times while
 `npm run check` runs beside it. 90 minutes.
+
+## Z2 3D scene blocks under load
+
+Branch `claude/r69-z2`. Files: `packages/site-runtime/src/scenes/**`
+and `packages/site-runtime/tests/**` only. Round 68 Z1 (merged:
+`nextStep` in `scenes/form.ts`, the step-down in `scenes/mount.ts`)
+passes alone, but in a full `npm run check` two browser tests fail:
+"3D scene blocks > draws on a desktop and stays in budget or steps
+down" (no step taken, frame time over three times the budget) and
+"no WebGL > steps down when the model fails to load" (expected the
+reason "scene failed", got "full"). First find whether the second is
+a regression from Z1: run it under load on the parent of the Z1
+merge and on the tip. Then fix the cause in the product (the meter
+must step down within a bounded number of frames once over budget;
+a failed model load must still fall back with its reason), never by
+widening a limit or skipping a test. Prove it: the site-runtime
+suite green three times while another `npm run check` runs beside
+it, and once alone. 90 minutes.
