@@ -31,8 +31,10 @@ plus a 12-frame silence = 237, so the picture needed is 843. It is 123
 frames more than exist. At the floor speed of 90 per cent the clips give
 720 / 0.9 = 800, still short, and every shot would be slow. So 45 s is
 not cut. Whole bars: 14 bars = 840 frames = 35 s; picture = 840 - 237 =
-603, 84 per cent of the clean frames; 16 bars = 960 needs 723 of 720:
-no. The Director is offered 35 s.
+603, 84 per cent of the clean frames; 15 bars = 900 needs 663, 92 per
+cent, over the 90 per cent ceiling; 16 bars = 960 needs 723 of 720: no.
+Method: ceiling = 720 x 0.9 = 648; take the longest whole-bar length
+whose picture is at or under it. The Director is offered 35 s.
 
 ## 2. Structure (frames, 35 s)
 

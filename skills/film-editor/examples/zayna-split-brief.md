@@ -20,14 +20,18 @@ Arabic subtitles, no price.
 
 ## 2. Holds (24 fps)
 
-V1 voice: three phrases of 7, 8 and 6 words, 96 frames each. English text
-holds 0.3 s plus 0.25 s a word: 7 words 2.05 s (50 frames), 8 words 2.3 s
-(56), 6 words 1.8 s (44): each inside its 96. V2 voice: three phrases of 9,
-8 and 7 words, 96 frames each; Arabic subtitles hold 0.3 plus 0.3 a word:
-3.0 s (72), 2.7 s (65), 2.4 s (58): each inside its 96. Both languages
-stacked would hold the longer plus 0.5 s: 72 + 12 = 84 of 96, leaving 12
-clear frames, under the 20-frame floor, and two scripts crowd a phone:
-refused.
+V1 voice: three phrases of 96 frames each. The English text has its own
+draft of 8, 7 and 9 words (the voice draft is in Arabic and is not the
+count): 2.3 s (55 frames), 2.05 s (49), 2.55 s (61), each inside its 96.
+V2 voice: three phrases of 96; the Arabic subtitle draft has 9, 8 and 7
+words: 3.0 s (72), 2.7 s (65), 2.4 s (58), each inside its 96.
+Method: count the words of the draft that is on screen, then hold =
+round(24 x (0.3 + rate x words)).
+Both languages on V1 at once: the Arabic draft of the same lines has 7, 8
+and 6 words, 58, 65 and 50 frames. Stacked, the longer plus 12: 70, 77,
+73 of 96, leaving 26, 19 and 23 clear, and 19 is under the 20-frame
+floor. One after the other, the sum plus 12: 125, 126, 123, more than
+the phrase. Refused both ways, and two scripts crowd a phone.
 
 Price line "From AED 1.8 million", 4 words: 1.3 s (32 frames) plus 12 for the
 number = 44 frames. In Arabic, "من ١٫٨ مليون د.إ", 4 words: 1.5 s (36) plus
