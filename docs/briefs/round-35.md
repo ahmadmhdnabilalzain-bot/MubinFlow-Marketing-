@@ -350,3 +350,22 @@ generated output, engine tests. Time limit 90 minutes.
 
 Every other unit: until RF1 is merged, those 16 engine tests fail on
 the base; ignore only those, by name, in your report.
+
+## FX1. App fixes that need no design
+
+The app shows internals to users. Fix, with a test for each: a test
+that fails when any message key used in `apps/web/src` is missing in
+either language (the figures page shows `posts.title`, `posts.lead`,
+`posts.none`); question group labels shown raw ("access", "money")
+get their words in both languages; plan line names ("picture post on
+instagram") come from the message files in both languages; the page
+title follows the interface language; checkout shows the client's
+business name, never its id, and no agent ids or developer notes
+("client-approve", "Scripted payments..."); the dirham shows as the
+attested symbol or "AED" with no stray full stop (mark for 4cx);
+the muted text colour reaches 4.5:1 on paper; the phone bottom bar
+does not show on desktop. Do not restyle anything else: the
+redesign goes through the agency's own workflow with the owner as
+client (LEDGER 4ei, 4ej). Files: `apps/web/src/` components, pages
+and `messages/`, `apps/web/tests/` (not `host-prod`, not the operator
+first-shot page QF3 adds).
