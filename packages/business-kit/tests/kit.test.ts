@@ -1,0 +1,116 @@
+import { beforeAll, describe, expect, it } from "vitest";
+import { mkdtempSync, readFileSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { type BusinessKit, KitRefused, buildBusinessKit,
+  writeBusinessKit } from "../src/index";
+import { readZip, textOf } from "../src/zip";
+import { edit, identity, rawSheet } from "./fixtures";
+
+let kit: BusinessKit;
+beforeAll(async () => {
+  kit = await buildBusinessKit({ identity, sheet: rawSheet });
+}, 60000);
+const get = (p: string) => kit.files.find((f) => f.path === p)!.bytes;
+
+describe("business kit", () => {
+  it("makes every item in both editions", () => {
+    const paths = kit.files.map((f) => f.path);
+    for (const p of ["profile/profile-en.pdf", "profile/profile-ar.pdf",
+      "profile/profile-en.docx", "profile/profile-ar.docx",
+      "deck/deck-en.pptx", "deck/deck-ar.pptx",
+      "letterhead/letterhead-en.docx", "print/letterhead-ar.pdf",
+      "print/card-1-front-en.pdf", "print/card-1-back-ar.pdf",
+      "signature/email-signature-1.html", "vcard/1.vcf", "qr/site.svg",
+      "data-sheet.json"]) expect(paths).toContain(p);
+  });
+  it("passes every check, and the checks ran on every file", () => {
+    expect(kit.checks.every((c) => c.ok)).toBe(true);
+    const names = kit.checks.map((c) => c.name);
+    for (const n of ["fonts-glyphs", "arabic-shaping", "links",
+      "pdf:profile-ar", "docx:profile-ar", "pptx:deck-ar",
+      "signature:sig-1", "vcard:vcard-1", "qr:site",
+      "print:card-1-back-ar", "print:letterhead-en"]) {
+      expect(names).toContain(n);
+    }
+  });
+  it("keeps unconfirmed values out of every readable file", () => {
+    const held = ["100000000000003", "QM-0000", "Quality management"];
+    for (const f of kit.files) {
+      if (f.path === "data-sheet.json") continue;
+      const body = /\.(docx|pptx)$/.test(f.path)
+        ? textOf(readZip(f.bytes)) : f.bytes.toString("latin1");
+      for (const h of held) expect(body.includes(h)).toBe(false);
+    }
+    expect(kit.held).toContain("TRN (to-confirm)");
+  });
+  it("marks Arabic lines for the attested-usage check", () => {
+    expect(kit.arabic.length).toBeGreaterThan(5);
+    expect(kit.arabic.every((a) => a.check === "attested-usage-pending"))
+      .toBe(true);
+    const m = JSON.parse(kit.manifest);
+    expect(m.arabicLines.length).toBe(kit.arabic.length);
+    expect(m.notice).toMatch(/No claim of compliance/);
+  });
+  it("hashes each file in the manifest", () => {
+    const m = JSON.parse(kit.manifest);
+    expect(m.files.length).toBe(kit.files.length - 0);
+    expect(m.files[0].sha256).toMatch(/^[0-9a-f]{64}$/);
+  });
+  it("writes the files and the manifest to a folder", () => {
+    const dir = mkdtempSync(join(tmpdir(), "bk-"));
+    writeBusinessKit(kit, dir);
+    expect(existsSync(join(dir, "manifest.json"))).toBe(true);
+    expect(readFileSync(join(dir, "vcard/1.vcf"), "utf8"))
+      .toContain("BEGIN:VCARD");
+  });
+  it("opens the Arabic DOCX and deck right to left", () => {
+    const dx = textOf(readZip(get("profile/profile-ar.docx")));
+    expect(dx).toMatch(/<w:bidi\/>/);
+    expect(dx).toContain("كثبان للمقاولات");
+    const en = textOf(readZip(get("profile/profile-en.docx")));
+    expect(en).not.toMatch(/<w:bidi\/>/);
+    expect(textOf(readZip(get("deck/deck-ar.pptx")))).toMatch(/rtl="1"/);
+  });
+});
+
+describe("refusals cost nothing and name what is missing", () => {
+  const go = (raw: unknown, id: unknown = identity) =>
+    buildBusinessKit({ identity: id, sheet: raw, logo: false });
+  it("an unsigned sheet", async () => {
+    const r = edit((x) => { delete (x as any).signed; });
+    await expect(go(r)).rejects.toThrow(/not signed/);
+  });
+  it("a missing Arabic line", async () => {
+    const r = edit((x) => { delete (x.address as any).ar; });
+    await expect(go(r)).rejects.toThrow(/address has no Arabic/);
+  });
+  it("an identity without an Arabic wordmark", async () => {
+    const id = structuredClone(identity) as any;
+    delete id.wordmark.arabic;
+    await expect(go(rawSheet, id)).rejects.toThrow(/no Arabic wordmark/);
+  });
+  it("one edition only builds when asked", async () => {
+    const r = edit((x) => { delete (x.about as any).ar; });
+    const k = await buildBusinessKit({ identity, sheet: r, logo: false,
+      langs: ["en"] });
+    expect(k.files.some((f) => f.path.includes("-ar."))).toBe(false);
+    expect(k.files.some((f) => f.path.startsWith("print/card"))).toBe(false);
+  });
+  it("a web address too long for a card QR", async () => {
+    const r = edit((x) => {
+      x.web = "https://kuthban.example/" + "a".repeat(450);
+    });
+    await expect(go(r)).rejects.toThrow(KitRefused);
+    await expect(go(r)).rejects.toThrow(/shorter address/);
+  });
+  it("gathers every reason at once", async () => {
+    const r = edit((x) => {
+      delete (x as any).signed;
+      delete (x.about as any).ar;
+    });
+    try { await go(r); throw new Error("no refusal"); } catch (e) {
+      expect((e as KitRefused).reasons.length).toBeGreaterThanOrEqual(2);
+    }
+  });
+});
