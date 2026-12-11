@@ -39,3 +39,31 @@ export function withinCap(estimate: number, maxCost?: number) {
     + `of ${maxCost}: nothing was sent`);
   return undefined;
 }
+
+/** What a client-work route is about to use, for `clientWorkGuard`. */
+export type RouteUse = {
+  /** Model and tier names, row key and any size, as written. */
+  model: string;
+  row?: string;
+  /** The size asked for, such as `720p`, `1080p`, `2K` or `4K`. */
+  size?: string;
+};
+
+const BARRED = /(^|[^a-z0-9])(flash|lite|mini|draft)([^a-z0-9]|$)/i;
+const SIZE_480 = /(^|[^0-9])480p?([^0-9]|$)/i;
+const SIZE_4K = /(^|[^a-z0-9])4k([^a-z0-9]|$)/i;
+
+/** Refuses Flash, Lite, Mini, draft and 480p rows for client work
+ * (ledger 4db), and any 4K size without the client's written ask
+ * (4dc). Pure: it spends nothing and reads no key. */
+export function clientWorkGuard(u: RouteUse, writtenAsk4k = false) {
+  const text = [u.model, u.row ?? "", u.size ?? ""].join(" ");
+  const bar = BARRED.exec(text);
+  if (bar) return refuse(`"${bar[2]}" rows are not used for client work: `
+    + `${u.model}`);
+  if (SIZE_480.test(text)) return refuse(
+    `480p is not used for client work: ${u.model}`);
+  if (SIZE_4K.test(text) && !writtenAsk4k) return refuse(
+    `4K needs the client's written ask first: ${u.model}`);
+  return undefined;
+}
