@@ -1,14 +1,25 @@
 # Verification: gulf-reader
 
-Pack `skills/gulf-reader` (agent 27, unit GR1).
+Pack `skills/gulf-reader` (agent 27, units GR1 and round 58).
 
-## What was built
+## What the pack holds
 
-- SKILL.md with router; 9 frameworks, 3 playbooks, 1 template, 2
-  examples, 1 checklist, uae.md, tools.md, sources.md (16 sources).
-- Bar `docs/assessment/bars/gulf-reader.md` (24 bullets) and coverage
+- SKILL.md with router; 10 frameworks, 3 playbooks, 2 templates, 2
+  examples, 2 checklists, uae.md, tools.md, sources.md (16 sources).
+- Bar `docs/assessment/bars/gulf-reader.md` and coverage
   `docs/assessment/coverage/gulf-reader.md`.
-- Evals `evals/gulf-reader/`: 12 scenarios, rubric, 20 questions.
+- Evals `evals/gulf-reader/`: scenarios, rubrics and questions in
+  seven files.
+- Skill matrix `docs/standards/skill-matrix-gulf-reader.md`: 13 rows,
+  each with a Taught in field (round 58).
+
+## Checks (round 58, checked by automated readers)
+
+- `node tools/validate-pack.mjs skills/gulf-reader`: pass.
+- Every file is linked from the router; no link is dead.
+- All 16 sources are cited by at least one remaining file.
+- No file was removed: no newer judgement file covers another.
+- Matrix state is unchanged: no tool run changed it.
 
 ## Coverage map
 
@@ -21,9 +32,13 @@ Pack `skills/gulf-reader` (agent 27, unit GR1).
 - Humour and wordplay: frameworks/humour-and-wordplay.md
 - Names: frameworks/names-and-transliteration.md
 - Numerals and dates: frameworks/numerals-and-dates.md
+- Attested usage: frameworks/attested-usage.md
 - A read, findings, unsure: playbooks/
 
 ## What remains
 
-Dialect word rows are tagged unverified until a client's own Gulf
-reader confirms them. Eid and national-day detail by country is thin.
+Dialect word rows are tagged unverified until dated sources from two
+owners are recorded. Eid and national-day detail by country is thin.
+Listening (a spoken take) is not taught: the reader sees text only.
+Lines that say a person or the client's own reader decides are left as
+found and listed in the round report.
