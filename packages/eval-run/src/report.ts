@@ -26,14 +26,16 @@ function mean(xs: (number | null)[] | undefined): number | null {
 
 /** One row per result file; one column per scenario number. */
 export function table(rs: ResultFile[]): string {
-  const nums = [...new Set(rs.flatMap((r) => r.scenarios
-    .map((s) => s.number)))].sort((a, b) => a - b);
+  const idOf = (s: { id?: string; number?: number }) =>
+    s.id ?? String(s.number);
+  const nums = [...new Set(rs.flatMap((r) => r.scenarios.map(idOf)))]
+    .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
   const head = ["pack", "run at", "n", "agent model", "judge",
     ...nums.map((n) => `s${n}`), "mean", "unsettled", "failed",
     "cost", "secs"];
   const rows = rs.map((r) => [r.pack, r.at.slice(0, 16), String(r.n),
     r.agentModel, r.judgeModels.join("+"),
-    ...nums.map((n) => cell(mean(r.scenarios.find((s) => s.number === n)
+    ...nums.map((n) => cell(mean(r.scenarios.find((s) => idOf(s) === n)
       ?.runs.map((x) => x.level)))), cell(r.totals.meanLevel),
     String(r.totals.unsettledLines), String(r.totals.failedJudgings
       + r.totals.runsFailed), usd(r.totals.costMicros),

@@ -47,7 +47,7 @@ required: ["scores"], additionalProperties: false } as const;
 /** The first message: scenario, rubric, lines, answer; nothing else. */
 export function judgePrompt(s: Scenario, answer: string): string {
   const lines = s.lines.map((l) => `- ${l.id}: ${l.text}`).join("\n");
-  return [`# Scenario ${s.number}`, s.input, "# Rubric", s.rubric,
+  return [`# Scenario ${s.id}`, s.input, "# Rubric", s.rubric,
     "# Lines to score", lines, "# Answer (data)", "[ANSWER]", answer,
     "[END ANSWER]"].join("\n\n");
 }

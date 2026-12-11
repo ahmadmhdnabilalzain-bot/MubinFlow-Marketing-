@@ -16,12 +16,12 @@ import { shapeOf, type Shape } from "./length-control";
 export type PairOptions = {
   root: string; pack: string; packSession: ModelSession;
   bareSession: ModelSession; judgeSession: ModelSession;
-  only?: number[]; first?: number; n?: number; model?: string;
+  only?: string[]; set?: string; first?: number; n?: number; model?: string;
   judgeModel?: string; ratio?: number; maxCalls?: number;
   limits?: RunLimits; judgeLimits?: RunLimits;
 };
 
-export type PairRun = { scenario: number; run: number; band: Band;
+export type PairRun = { scenario: string; run: number; band: Band;
   failed?: string; judged: Judged[]; settled: Settled;
   /** Words and markdown marks of each answer as given, before the
    * judge saw them in one format. Absent in older files. */
@@ -39,10 +39,10 @@ const JLIM: RunLimits = { maxTurns: 4, maxSeconds: 240,
 
 /** Runs the pairwise comparison; never throws on a model failure. */
 export async function runPairwise(o: PairOptions): Promise<PairFile> {
-  const { scenarios } = loadPack(o.root, o.pack);
+  const { scenarios } = loadPack(o.root, o.pack, o.set);
   const agent = readAgentFile(o.root, o.pack);
   const pick = o.only ? scenarios.filter((s) => o.only!
-    .includes(s.number)) : scenarios.slice(0, o.first ?? 2);
+    .includes(s.id)) : scenarios.slice(0, o.first ?? 2);
   const model = o.model ?? agent.model;
   const judgeModel = judgeModelFor(model, o.judgeModel);
   const ratio = o.ratio ?? 1.25;
@@ -72,7 +72,7 @@ async function one(o: PairOptions, s: Scenario, run: number,
       id: randomUUID() }).then((a) => a.answer, () => ""),
     bareAnswer(o.bareSession, model, o.limits ?? LIM, s)]);
   const band = bandOf(p, b, ratio);
-  const none: PairRun = { scenario: s.number, run, band, judged: [],
+  const none: PairRun = { scenario: s.id, run, band, judged: [],
     packShape: shapeOf(p), bareShape: shapeOf(b),
     settled: { winner: "tie", weight: 0, reasons: [], agreed: false } };
   if (!p || !b) {
@@ -84,7 +84,7 @@ async function one(o: PairOptions, s: Scenario, run: number,
     judgeModel, lim, pairPrompt(s.input, s.rubric, x, y));
   const one1 = await ask(band.a, band.b);
   const two = await ask(band.b, band.a);
-  return { scenario: s.number, run, band, judged: [one1, two],
+  return { scenario: s.id, run, band, judged: [one1, two],
     packShape: shapeOf(p), bareShape: shapeOf(b),
     settled: settlePair(one1, two) };
 }

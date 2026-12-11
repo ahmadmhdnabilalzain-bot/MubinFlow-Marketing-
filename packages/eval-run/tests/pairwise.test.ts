@@ -88,17 +88,17 @@ describe("the pairwise run", () => {
     });
   it("runs a scenario n times, within the call ceiling", async () => {
     const f = await go("PACKED", "bare", prefers("PACKED"),
-      { only: [1], n: 3 });
+      { only: ["1"], n: 3 });
     expect(f.runs).toHaveLength(3);
     const g = await go("PACKED", "bare", prefers("PACKED"),
-      { only: [1], n: 3, maxCalls: 8 });
+      { only: ["1"], n: 3, maxCalls: 8 });
     expect(g.runs).toHaveLength(2);
     expect(g.stopped).toContain("8 calls");
   });
   it("shows the judge nothing of who made which, and no tools",
     async () => {
       const j = prefers("PACKED");
-      await go("PACKED", "plain words", j, { only: [1] });
+      await go("PACKED", "plain words", j, { only: ["1"] });
       const q = j.seen[0]!;
       expect(q.tools.map((t) => t.name)).toEqual(["submit_verdict"]);
       expect(q.first + q.system).not.toMatch(
@@ -107,7 +107,7 @@ describe("the pairwise run", () => {
   it("records length and reports reasons, with length bias", async () => {
     const long = `PACKED ${"word ".repeat(60)}`;
     const f = await go(long, "bare short text here", prefers("PACKED"),
-      { only: [1] });
+      { only: ["1"] });
     const run = f.runs[0]!;
     expect(run.band.lenA).toBe(61);
     expect(run.band.lenB).toBe(4);
@@ -122,7 +122,7 @@ describe("the pairwise run", () => {
     async () => {
       const long = `PACKED **bold** ${"word ".repeat(60)}`;
       const f = await go(long, "bare short text here",
-        prefers("PACKED"), { only: [1] });
+        prefers("PACKED"), { only: ["1"] });
       const run = f.runs[0]!;
       expect(run.packShape).toMatchObject({ words: 62, marks: 1 });
       expect(run.bareShape).toMatchObject({ words: 4, marks: 0 });
@@ -133,7 +133,7 @@ describe("the pairwise run", () => {
     });
   it("does not flag a win by the shorter answer", async () => {
     const f = await go("PACKED short", `bare ${"word ".repeat(60)}`,
-      prefers("PACKED"), { only: [1] });
+      prefers("PACKED"), { only: ["1"] });
     expect(pairReport(f)).not.toContain("Flag:");
   });
   it("still reads an old pair file with no shapes", () => {
@@ -151,7 +151,7 @@ describe("the pairwise run", () => {
     expect(md).not.toContain("marks");
   });
   it("calls a run with no output a tie, never a win", async () => {
-    const f = await go("", "bare", prefers("bare"), { only: [1] });
+    const f = await go("", "bare", prefers("bare"), { only: ["1"] });
     expect(f.runs[0]!.failed).toContain("pack run");
     expect(tally(f)).toMatchObject({ tie: 1, win: 0 });
   });
