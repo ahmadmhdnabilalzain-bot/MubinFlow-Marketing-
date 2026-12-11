@@ -109,11 +109,11 @@ INP. Type, craft and detail stay 3: no optical-size axis (the file is
 - Lines 1, 2, 3 each 3 or more: yes. Lines 7 to 10: no (line 9 is 2).
 - Stops hit: "Arabic unread" (no person has read the Arabic copy).
 - Verdict: `hold`. The stop above fails the pass line until read.
-  Needed from a person: a native Arabic reader for line 9 (the Arabic copy was written by the maker and is
-  unchecked, per 4cx), a screen-reader pass for line 8, and a real-phone run for
-  line 7. The mean passes, line 9 does not; whether the redline
-  reaches the 4eo bar is for the second reviewer to say.
-
+  Needed from a person: a native Arabic reader for line 9 (the
+  Arabic copy was written by the maker and is unchecked, per 4cx),
+  a screen-reader pass for line 8, and a real-phone run for line 7.
+  The mean passes, line 9 does not; whether the redline reaches the
+  4eo bar is for the second reviewer to say.
 ## Where it falls short
 
 - Only one signature moment, on one page; expertise is plain.
