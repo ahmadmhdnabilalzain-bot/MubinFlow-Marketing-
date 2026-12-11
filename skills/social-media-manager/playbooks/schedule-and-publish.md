@@ -37,6 +37,25 @@ the release, tracking links, the platform playbook.
 8. Read the 24-hour numbers and the first comments; add the reading
    to the log with no interpretation.
 
+## Banked and live posts, and the approver gap
+
+- Banked: signed off, approved and released before the day, with its
+  slot and an expiry. Live: made on the day, so it needs the approver.
+- Plan most items as banked; live items are those the approver's
+  window and the cut time allow.
+- The earliest a live item can post is the time filmed, plus the cut
+  time, plus the approval window. Worked: a 35-minute cut and a
+  20-minute approval means 55 minutes; a post due by 23:00 must be
+  filmed by 22:05.
+- The approver gap is the hours when nobody can approve (for example
+  after 23:00). In the gap: only banked items run, each re-checked by
+  the news check at its slot; no live item, no reply on a sensitive
+  topic, no restart after a stop. Write the gap rules in the plan and
+  name the deputy.
+- Safe-stop still works in the gap and is the agent's own; starting
+  again waits for a release when the approver returns.
+- A banked item is held, not edited, if news makes it wrong.
+
 ## Decision points
 
 - A scheduled post when news breaks: safe-stop the queue and check the

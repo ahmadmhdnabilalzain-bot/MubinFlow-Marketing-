@@ -85,6 +85,69 @@ Graphic Designer at least four weeks before, and keep a gifting and
 charity-sensitive tone (charity appeals are regulated; see the
 compliance pack).
 
+## Ramadan and Eid in practice
+
+Keyed to the sunset call (maghrib), not to the clock. All times are
+read each week from the competent authority's timetable [S189]
+(the page could not be read here; the pack holds no fixed table).
+
+- Maghrib in Dubai in the first week is about 18:20 and moves later
+  by roughly half to one minute a day through the month, so a slot
+  written as "19:30" in week one is wrong by week four. Write slots as
+  maghrib plus an offset and compute the clock time each week.
+- Iftar window: maghrib to maghrib plus 45 minutes. Nothing
+  promotional; people are at the table. Evening peak: maghrib plus 60
+  to 01:00. Suhoor peak: 03:00 to 04:30; the last suhoor post goes 45
+  minutes before the dawn call. Nothing promotional within 15 minutes
+  of any call to prayer [judgment].
+- Spend: put the share the client chose (say 60 per cent) of the
+  month's media into the Ramadan weeks and shape it to the day. Worked:
+  media AED 50,000 a month; 60 per cent is AED 30,000 over four
+  Ramadan weeks and AED 20,000 for the rest. Within a Ramadan day:
+  21:00 to 01:00, 55 per cent; 03:00 to 04:30, 20 per cent; 18:30 to
+  21:00, 15 per cent; the rest of the day, 10 per cent. The shares
+  add to 100 [judgment].
+- Daytime: no public eating or drinking in a visual or a script during
+  fasting hours; show food and drink in an evening setting. Avoid
+  "all day" and "morning" product lines in public posts; a fasting
+  audience reads them as tone-deaf.
+- Scripture: never use a Quran verse or a hadith to sell, as a caption
+  over a pack shot or as a slogan. A plain greeting is fine. Religious
+  wording is written by the Copywriter and checked by the gulf-reader's
+  attested-usage step.
+- Dates: never write "30 Ramadan" or a fixed Eid day in copy; the moon
+  decides [S125]. Offers end on a date marked "estimate" with the
+  Eid variants stated.
+- Numerals: one style in each post, Western or Arabic-Indic, never
+  mixed in a line.
+- Hours: private-sector hours may be cut by two hours; shorten the
+  community cover window, say so in the bio ("replies 10:00 to 16:00,
+  and after iftar on request"), and brief the community manager.
+- Charity: a charity appeal needs its authority; a brand that gives is
+  quiet about it; no sale wrapped in giving ([brand safety](
+  frameworks/brand-safety.md)).
+
+### Eid pairs and the shipping cut-off
+
+Draft two sets of Eid posts, one for each possible first day, label
+them E1 and E2, park them in the calendar and release one only after
+the announcement. Each pair avoids the weekday name.
+
+The cut-off works backwards from the last day a parcel must arrive:
+
+1. The last arrival day A = the last working day before the first
+   possible Eid day.
+2. Dispatch day D = the working day before A when delivery takes one
+   working day; no dispatch on days the client lists (for example
+   Friday).
+3. Make day M = the make day on or before D minus the make-to-dispatch
+   gap (ships the morning after: M is the day before D).
+4. Order deadline = noon on the working day before M.
+5. State "arrives before Eid" only as a dated cut-off for each date;
+   never as a guarantee.
+
+See [the worked pairs](examples/ramadan-eid-pairs-tamr.md).
+
 ## 4. Influencers, permits and disclosure
 
 - The advertiser permit, who needs it, its terms and the exemptions are
@@ -156,6 +219,11 @@ counsel before acting.
   [compliance pack](../compliance/SKILL.md) (its promotions and
   competitions file). Dubai runs an online raffle platform. [S123] Keep
   the permit reference in the `publishing-log`; no permit, no giveaway.
+- Event tickets as a prize: the brand needs the right to give them;
+  reseller tickets usually bar promotional use. Event names, marks and
+  official hashtags are not used by a non-sponsor (ambush marketing);
+  say "near" a venue, not "at" an event. See [brand safety](
+  frameworks/brand-safety.md).
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

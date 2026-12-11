@@ -40,6 +40,23 @@ Run before every post. Each item passes or fails on evidence.
 - [ ] A clear "ad" word near the start of the caption when paid.
 - [ ] AI label set for realistic AI content.
 
+## Old or reused content
+
+- [ ] Before a re-share, pin, boost or reply that points to an older
+      post: its approval, consent and claim list were re-read against
+      today's rule (see [old content under review](
+      ../frameworks/brand-safety.md)).
+- [ ] No old post is hidden or deleted during an incident without a
+      logged reason and the reviewer's name.
+
+## Banked and live
+
+- [ ] The item is marked banked (approved and released before the day)
+      or live (made on the day); a live item has its approver and a
+      time inside the approver's window.
+- [ ] A banked item posts only if the news check passes at its slot;
+      if not, it is held, not edited.
+
 ## Context
 
 - [ ] News checked this morning: nothing makes the post insensitive.

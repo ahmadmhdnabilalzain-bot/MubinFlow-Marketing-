@@ -30,6 +30,32 @@ evidence in the table.
   Account Manager and managing director at once; counsel decides the
   wording.
 
+## The evidence for each rating
+
+Write the evidence, with the time, beside every rating. Level 3 rests
+on at least one of: a repost by an account the client does not
+control; negative comments at three times the normal hourly rate;
+sustained criticism of a wrong or offensive post. Level 4 rests on at
+least one of: a press query; a regulator's name; a health, safety or
+legal claim; an identifiable person's private data; a threat. A
+single trigger from this list raises the rating at once; do not wait
+for a second.
+
+Re-rate every 30 minutes and write one line: the new rating, the
+count of reposts and comments since the last look, and the trigger
+that moved it or did not. Lower a rating only after two clean checks
+in a row.
+
+## Level 4 at night
+
+At level 4: stop publishing and automated replies on every platform
+and in the client's tools (booking bot, WhatsApp auto-reply); pause
+paid through the PPC Specialist; tell the Account Manager and the
+managing director; save screenshots with times; name the releaser for
+each hour and a deputy; draft, never decide, the press reply. The
+privacy rule and the minute table are in the
+[crisis playbook](../playbooks/crisis.md).
+
 ## First hour, any level of 2 or above
 
 1. Safe-stop your scheduled posts and automated replies on every

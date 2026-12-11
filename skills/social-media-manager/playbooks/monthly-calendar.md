@@ -67,6 +67,45 @@ approved offers and events, `copy-deliverable` and
     video work from the calendar rows: each series is briefed once,
     as a recipe, then per episode.
 
+## The packages: twice a week, four a week, daily
+
+A package client buys a count, and the calendar fills it exactly.
+Choose from the account's sizing; never plan more than it gives.
+
+| Package | Pieces a month | Reels | Motion graphics | Carousels | Pictures |
+|---|---|---|---|---|---|
+| Twice a week | 9 | 4 | 2 | 2 | 1 |
+| Four a week | 17 | 7 | 4 | 4 | 2 |
+| Daily | 30 | 12 | 6 | 7 | 5 |
+
+Each row of the sum equals the package count. Stories and replies are
+extra and are not counted in the package.
+
+1. Start from the [social study](social-study.md): fill the gaps it
+   found; the bar for each type is the one it set, and a piece that
+   only equals the client's best or a rival's best is reworked.
+2. Give every piece a hook (the first second or the first line) and a
+   cover (the frame the grid shows), in each language, written in the
+   row, with the gap it fills ([hooks](../frameworks/hooks.md)).
+3. Spread the types across the week; no two reels back to back
+   unless the series says so; a picture or a carousel gives the grid a
+   rest.
+4. Say in the header what was left out because the package count was
+   reached.
+
+## Ramadan, Eid and launch months
+
+- Ramadan: write week 1 and Eid week as full rows (day, slot, format,
+  language, owner, asset, release gate), with slots as maghrib plus an
+  offset ([UAE file](../uae.md)); write one rule for weeks 2 to 4 and
+  the date the rows are filled. Park the two Eid sets (E1, E2) as
+  rows marked "conditional: release after the announcement".
+- A launch month: use the [launch sequence](
+  ../frameworks/launch-sequence.md); counts, dates and gates go in the
+  same grid.
+- An event weekend: use the [live playbook](live-and-event-coverage.md)
+  run of show; banked items are rows with a release.
+
 ## Goal-backward planning
 
 When the client has a dated outcome (a launch, Ramadan, National Day,

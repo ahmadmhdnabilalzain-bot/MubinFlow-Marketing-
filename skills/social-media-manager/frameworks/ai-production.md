@@ -50,6 +50,34 @@ and brief a person.
    shaping check, reader panel); the client sees pieces carrying Arabic
    before they go public.
 
+## The clip check before use
+
+Run it on every generated clip, frame by frame at full size, by the
+automated readers and the film editor's log, before any use:
+
+1. Likeness: does a face resemble a real person (a driver, an
+   athlete, a presenter, a leader)? If yes, refuse the clip; a
+   resemblance is a personality-right risk. The compliance pack's
+   people-consent and likeness files govern
+   ([likeness](../../compliance/ip-and-likeness.md)).
+2. Marks: does any sign, barrier, facade, label or shirt carry a logo
+   or lettering that looks like a real brand's or a sponsor's? Refuse
+   or regenerate with no lettering.
+3. Anatomy and physics: hands (five fingers in every frame), wheels,
+   limbs, shadows, reflections. A fault in 3 or more frames fails the
+   clip.
+4. Lettering: Arabic and Latin text is read back by OCR; garbled
+   letterforms fail. Re-letter as live text by the Graphic Designer
+   over a clean plate, never a generated glyph.
+5. Truth: realistic footage is never presented as the event, the
+   place or the product it is not. Label it as AI-made, on the post
+   and in the log.
+
+Verdicts are keep, regenerate (at most two attempts, within the cost
+cap), re-letter or cut. Record each verdict with its frames. The
+pictures and clips go out at the best upload size of the network they
+are for, not above it.
+
 ## Failure modes
 
 - A generated product that does not match the real one (a return risk).

@@ -43,10 +43,24 @@ holds the rules; this list points to them.
 - Third-party logos or products are not visible without permission.
 - AI-made content is labelled and disclosed. [S77][S43]
 
+## Homes, staged footage and service acts
+
+- A shoot in a home has written consent from the householder and each
+  recognisable person; no address, plate or document shows.
+- Real, staged and recreated footage is labelled as what it is; a
+  staged reaction is never presented as a customer's.
+- A service act (water, fans, a clean-up) is posted as service: no
+  appeal wording, no donation button, no paid boost as an appeal; the
+  people helped consent in writing to their faces being shown.
+- See [brand safety](../frameworks/brand-safety.md) for the rules.
+
 ## Competitions and giveaways
 
 - A permit for any prize promotion is on file (compliance pack:
   promotions and competitions); no permit, no giveaway.
+- The brand holds the right to give each prize. Tickets bought from a
+  reseller are not given away; an event's name, marks and hashtag are
+  not used by a non-sponsor.
 
 ## Sign-off
 

@@ -51,6 +51,16 @@ A standing release names its limits, its owner and its end date.
   trips, log it and tell the Account Manager at once; starting again is
   a release by the client.
 
+## Event and weekend releases
+
+For a live event or a weekend, ask the client for a standing release
+that lists: the banked items by slot, the live classes allowed (for
+example "arrival, crowd, product shots, no claims"), the approver for
+each hour and a named deputy, the end time, and the stop rule. The
+hours with no approver are written as a gap: only banked items run.
+A live item outside the listed classes waits for the approver. See
+[banked and live](schedule-and-publish.md).
+
 ## Rules
 
 - Approvals are recorded as a link or a quoted message with date. A
