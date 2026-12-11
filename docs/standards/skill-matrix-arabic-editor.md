@@ -1,16 +1,19 @@
 # Skill matrix: the Arabic editor
 
-Version 2, 2026-12-11 (re-marked in round 49).
+Version 3, 2026-12-11 (round 58: a Taught in field per row, from the
+pack as it now stands; no state changed, since no tool run changed.
+Version 2: re-marked in round 49).
 Owner directions: `LEDGER.md` 4en (mastery, a
 measured proof per skill) and 4eo (websites only for web work). Shape
 and meaning of `built`: `skill-matrix-web.md`.
 
 ## How to read it
 
-The seven fields and the meaning of `built` are the same as in
-`skill-matrix-web.md`: a row is `built` only if its proof could be
-run today, with the tool named, and its pass line read from the
-output. Knowledge in a pack alone is at most `partly built`. Each pass
+The eight fields (the seven plus **Taught in**: the pack files that
+teach the skill, read for judgement; teaching is never proof) and
+the meaning of `built` are the same as in `skill-matrix-web.md`: a
+row is `built` only if its proof could be run today, with the tool
+named, and its pass line read from the output. Knowledge in a pack alone is at most `partly built`. Each pass
 line names its reference standard (technique only, `LEDGER.md` 4eh).
 
 Tools named here:
@@ -51,6 +54,9 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
   Academy rules and the Arabic Wikipedia manual of style, as the pack cites
   them.
 - State: partly built
+- Taught in: frameworks/spelling-agreement-grammar.md,
+  frameworks/severity-ranking.md, checklists/review-written-copy.md,
+  playbooks/review-written-copy.md
 - Backed by: skills/arabic-editor/frameworks/spelling-agreement-grammar.md,
   skills/arabic-editor/frameworks/severity-ranking.md,
   skills/arabic-editor/checklists/review-written-copy.md,
@@ -69,6 +75,7 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
   passes; a number inside a name or link is left alone. Reference: CLDR number
   and date patterns for ar-AE, as read on a stated date.
 - State: built
+- Taught in: frameworks/numerals-dates-currency.md, uae.md
 - Backed by: packages/engine/src/marketing/arabic-copy-numerals.ts,
   packages/engine/src/marketing/arabic-text-numerals.ts,
   packages/engine/tests/marketing/arabic-copy.test.ts,
@@ -90,6 +97,8 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
   clean mixed line. Reference: Unicode UAX 9 and the W3C Arabic layout
   requirements.
 - State: built
+- Taught in: frameworks/mixed-direction-lines.md,
+  frameworks/punctuation-and-marks.md
 - Backed by: packages/engine/src/marketing/arabic-copy-direction.ts,
   packages/engine/src/marketing/arabic-text-bidi.ts,
   packages/engine/tests/marketing/arabic-text.test.ts,
@@ -110,6 +119,7 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
   each diacritic added; zero marks added elsewhere. Reference: the Arabic
   Language Academy punctuation rules.
 - State: partly built
+- Taught in: frameworks/punctuation-and-marks.md, frameworks/diacritics.md
 - Backed by: packages/engine/src/marketing/arabic-copy-punct.ts,
   skills/arabic-editor/frameworks/punctuation-and-marks.md,
   skills/arabic-editor/frameworks/diacritics.md
@@ -128,6 +138,8 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
   unsure; the reader panel agrees with 12 of 12 verdicts. Reference: the Gulf
   Arabic corpus work the pack cites (CAMeL Lab, Gumar), technique only.
 - State: partly built
+- Taught in: frameworks/registers.md, frameworks/gulf-dialect-by-placement.md,
+  frameworks/religious-and-cultural-phrases.md, frameworks/sector-vocabulary.md
 - Backed by: skills/arabic-editor/frameworks/registers.md,
   skills/arabic-editor/frameworks/gulf-dialect-by-placement.md,
   packages/engine/src/marketing/lexicon-check.ts,
@@ -146,6 +158,8 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
   decision. Reference: the pack's address rule and published Gulf government
   style, as read.
 - State: partly built
+- Taught in: frameworks/gender-and-address.md,
+  checklists/place-names-gender-numbers.md
 - Backed by: skills/arabic-editor/frameworks/gender-and-address.md,
   skills/arabic-editor/checklists/place-names-gender-numbers.md
 - Gap: no tool reads gender; no drill with an answer key; the panel has run on
@@ -162,6 +176,8 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
   name has a recorded owner form. Reference: the UN and UAE place-name
   romanisation tables, as the pack cites them.
 - State: built
+- Taught in: frameworks/transliteration-of-names.md, frameworks/term-base.md,
+  playbooks/maintain-term-base.md, checklists/place-names-gender-numbers.md
 - Backed by: packages/engine/src/marketing/arabic-text-brand.ts,
   packages/engine/src/marketing/arabic-text-terms.ts,
   packages/engine/tests/marketing/arabic-text.test.ts,
@@ -181,6 +197,11 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
   listed with its place; the verdict is never a pass on a difference. Reference:
   the translation-quality framework MQM (ISO 5060).
 - State: built
+- Taught in: playbooks/review-bilingual-equivalence.md,
+  playbooks/review-transcreated-advert.md, checklists/review-bilingual.md,
+  checklists/review-transcreated-advert.md,
+  frameworks/machine-and-translated-arabic.md,
+  frameworks/machine-made-phrasing.md
 - Backed by: packages/engine/src/marketing/arabic-compare.ts,
   packages/engine/tests/marketing/arabic-compare.test.ts,
   skills/arabic-editor/playbooks/review-bilingual-equivalence.md,
@@ -199,6 +220,12 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
   word cut; no letter shown unjoined. Reference: the Netflix Arabic timed-text
   style guide, technique only.
 - State: partly built
+- Taught in: playbooks/review-voice-script.md,
+  playbooks/review-generated-speech.md, playbooks/review-titles-and-graphics.md,
+  playbooks/review-lettering-and-subtitles-in-motion.md,
+  frameworks/writing-for-the-ear.md, checklists/review-voice-script.md,
+  checklists/review-generated-speech.md,
+  checklists/review-titles-and-graphics.md
 - Backed by: skills/arabic-editor/playbooks/review-generated-speech.md,
   skills/arabic-editor/playbooks/review-titles-and-graphics.md,
   packages/engine/src/marketing/arabic-compare.ts,
@@ -222,6 +249,10 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
   passes a clean one; every ruling cites a rule or a source. Reference: the
   pack's severity ranking and the ISO 17100 revision step, technique only.
 - State: built
+- Taught in: frameworks/severity-ranking.md,
+  playbooks/handle-disagreement-with-author.md,
+  playbooks/review-replies-and-community.md, checklists/pre-handoff.md,
+  checklists/review-community.md, examples/daleel-bilingual-advert-review.md
 - Backed by: packages/engine/src/marketing/arabic-ready.ts,
   packages/engine/tests/marketing/arabic-ready.test.ts,
   skills/arabic-editor/playbooks/handle-disagreement-with-author.md,
@@ -242,6 +273,8 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
   and a crop; below 32 px a low read is unsure, never failed. Reference: Unicode
   UAX 9 and HarfBuzz shaping.
 - State: built
+- Taught in: tools.md, playbooks/site-audit-fix-list.md,
+  playbooks/review-lettering-and-subtitles-in-motion.md
 - Backed by: packages/arabic-check/src/check.ts,
   packages/arabic-check/src/readback.ts,
   packages/arabic-check/src/shape.ts,
@@ -262,6 +295,7 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
   on the sensitive list; every spelling variant is in the map. Reference: the
   pack framework, technique only.
 - State: partly built
+- Taught in: frameworks/arabic-keywords-hashtags-handles.md
 - Backed by: 
   skills/arabic-editor/frameworks/arabic-keywords-hashtags-handles.md,
   packages/engine/src/marketing/lexicon-check.ts,
@@ -279,6 +313,8 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
 - Pass line: all four planted terms refused without a model call; zero ordinary
   lines refused; a fixed ordinary phrase passes.
 - State: built
+- Taught in: frameworks/religious-and-cultural-phrases.md,
+  frameworks/sector-vocabulary.md, uae.md
 - Backed by: packages/reader-panel/src/risk.ts,
   packages/reader-panel/tests/panel.test.ts,
   packages/engine/src/marketing/lexicon-sensitive.ts,
@@ -296,6 +332,8 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
 - Pass line: the clean page passes; each planted fault is reported with its
   block. Reference: W3C Arabic layout requirements.
 - State: built
+- Taught in: playbooks/site-audit-fix-list.md,
+  frameworks/mixed-direction-lines.md, tools.md
 - Backed by: packages/arabic-check/src/page.ts,
   packages/arabic-check/src/page-scan.ts,
   packages/arabic-check/tests/page.test.ts,
@@ -313,6 +351,9 @@ Built: 8 rows. Partly built: 6. Not built: 1. Rows: 15.
 - Pass line: every repeat fault is listed once with its count; each note names
   the rule it rests on.
 - State: not built
+- Taught in: playbooks/coach-authors-on-recurring-faults.md,
+  playbooks/assess-new-client.md, templates/assessment-arabic.md,
+  examples/assessment-arabic-rimal.md
 - Backed by: 
   skills/arabic-editor/playbooks/coach-authors-on-recurring-faults.md
 - Gap: no fault log in code and no count; knowledge only. S.
