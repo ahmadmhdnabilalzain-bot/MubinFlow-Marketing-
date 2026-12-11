@@ -57,3 +57,29 @@ moves the subject can push it under the buttons.
 - Reframing a shot with text: the text moves with it. Do text last.
 - A move on a generated clip that already has a camera move: the two moves
   fight. Check the plan for the shot's camera.
+
+## Wide to tall: the 9:16 route
+
+A 16:9 frame at 1920 x 1080 holds a 9:16 window 608 wide (1080 x 9 / 16
+= 607.5). To fill 1080 x 1920 it must be scaled 1080 / 608 = 1.78, an
+upscale by 78 per cent: soft, and never made as a finished file. Three
+routes, in order:
+
+1. Make it tall: ask for shots in 9:16 through the Director, with the
+   frames and the fault ([shot request](../frameworks/shot-request.md)).
+   Done when each shot is at 1080 x 1920 or larger.
+2. Letterbox: set the whole 16:9 picture across the width, 1080 x 608
+   (1080 x 9 / 16), centred in the 1080 x 1920 frame. The 1312 rows left
+   (1920 - 608) are two bands of 656 for the title, the line and the
+   cover; keep captions and the date out of the platform's lower unsafe
+   zone, in the band above the picture. Make the bands from the film's
+   own palette, never from a blurred copy of the picture. [judgment]
+3. A pixel-safe crop: a source made at 2160 x 3840 or a 4K 16:9 clip
+   (3840 x 2160) gives a 1215-wide window at 3840 x 2160, which is above
+   1080, so the crop is safe (1215 / 1080 = 1.125). Check each source.
+
+A film cut from a trailer or a wide piece is re-cut for the tall frame:
+fewer shots, larger subjects, one idea in the first two seconds, titles
+placed again; a pillar of the wide edit is not a version. The lower
+safe zone and the right-hand buttons come from
+[platform-specs](../../platform-specs/SKILL.md).

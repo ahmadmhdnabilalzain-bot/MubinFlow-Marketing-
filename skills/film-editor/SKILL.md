@@ -138,6 +138,20 @@ Playbooks:
   launch, show or activation film in hours.
 - [AI-assisted post](playbooks/ai-assisted-post.md): read when an AI tool
   made part of the cut, captions or footage.
+- [Cut a trailer](playbooks/cut-a-trailer.md): read for a trailer or
+  teaser in the manner of a cinema trailer.
+- [Clean frames, shot request](playbooks/clean-frames-and-shot-request.md):
+  read when the clips give fewer frames than the plan needs.
+- [Fix a live film](playbooks/fix-a-live-film.md): read when a released
+  film has a fault.
+- [Sacred script in frame](playbooks/sacred-script-in-frame.md): read when
+  lettering may be a verse or a holy name.
+- [Cut a recitation](playbooks/cut-a-recitation.md): read for a film cut
+  to a poem or a long spoken text.
+- [Split a two-language brief](playbooks/split-a-two-language-brief.md):
+  read when two briefs disagree.
+- [Batch from a template](playbooks/batch-from-a-template.md): read for
+  many files from a sheet.
 
 Frameworks:
 
@@ -160,6 +174,13 @@ Frameworks:
   Premiere, Resolve or Final Cut is named.
 - [After Effects, CapCut](frameworks/after-effects-and-capcut-routes.md):
   read for motion graphics, templates or a CapCut source.
+- [Trailer structure](frameworks/trailer-structure.md): read for acts,
+  pace by stage, transitions and flashes.
+- [Cinema master route](frameworks/cinema-master-route.md): read when a
+  film goes to a cinema screen (cinema only, not social).
+- [Trailer sound request](frameworks/trailer-sound-request.md),
+  [effects request](frameworks/effects-request.md),
+  [shot request](frameworks/shot-request.md): read to ask another role.
 
 Templates, checklists, examples:
 
@@ -172,12 +193,19 @@ Templates, checklists, examples:
   submitting a film and when auditing one.
 - [Caption check](checklists/caption-check.md): read before a caption
   layer or file is signed.
+- [Rights scope check](checklists/rights-scope-check.md): read before the
+  cut and at lock, for music, footage, faces and marks.
 - [Roastery rough cut](examples/rimal-rough-cut.md): seven generated shots.
 - [Home care rough cut](examples/daleel-rough-cut.md): one clip, a voice.
 - [Roastery video](examples/rimal-video-deliverable.md): read for a
   film with versions.
 - [Clinic video](examples/sahaab-video-deliverable.md): read for a
   regulated client's film.
+- [Trailer cut](examples/najd-trailer-cut.md),
+  [live fix](examples/rahaal-live-fix.md),
+  [recitation](examples/nakhla-recitation-cut.md),
+  [split brief](examples/zayna-split-brief.md),
+  [batch plan](examples/wahat-batch-plan.md): worked examples.
 
 Role files:
 
