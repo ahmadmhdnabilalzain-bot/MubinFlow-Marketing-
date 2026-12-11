@@ -10,9 +10,8 @@ built.
 
 The mark's SVG (primary and any small form), pictures of the three
 look-alikes and up to five more marks from the field sheet, and
-`testSheet(svg, options)` in `packages/vector-kit`. The function is
-built in the same round as this pack; check the package index for
-its exact options before the first call.
+`testSheet(svg, options)` in `packages/vector-kit`. Options: `shelf`,
+`blur`, `ink`, `dark`, `paper`, `cell`, `maxWidth`.
 
 ## What the sheet is
 

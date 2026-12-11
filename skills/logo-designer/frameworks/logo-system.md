@@ -58,8 +58,7 @@ that never bends so the others can.
 7. Run the render set with `smallSizeCheck` (`packages/vector-kit`):
    it renders at 16, 24, 32 and 80 px and flags lost detail. Clean
    the paths with svgo through the kit's `cleanSvg` and render PNGs
-   with resvg through `renderPng` (names follow the VK1 brief;
-   confirm in the package index).
+   with resvg through `renderPng`.
 8. Hand the signed forms to the brand kit; do not export by hand.
 
 ## Worked mini-example

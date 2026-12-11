@@ -56,7 +56,8 @@ The tool names are those of `packages/vector-kit`.
 2. `matchWeights(latin, arabic)`: mean stem of each name; the Arabic
    within 5 percent of the Latin after the returned offset. Record
    both stems and the offset.
-3. `smallSizeCheck` at 80 px wide (and 16, 24, 32 for the symbol):
+3. `smallSizeCheck(svg, [16, 24, 32], 1, { widths: [80] })` (80 px wide
+   for the lockup; 16, 24, 32 for the symbol):
    `minStrokeHPx` and `minStrokeVPx` at least 1 px; `minGapPx` and
    `minCounterPx` at least 1 px; no `gap-too-thin` or
    `counter-too-small` flag. Record the four numbers for each name.

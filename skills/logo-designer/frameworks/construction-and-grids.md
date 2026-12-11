@@ -12,10 +12,9 @@ correction).
 
 ## How
 
-Tool step: `packages/vector-kit` `constructionGrid` builds the guide
-set (circles, golden and modular grids) on paper.js and returns the
-shapes to draw on. Names follow the VK1 brief; check the package index
-for the exact export once it lands.
+Tool step: `packages/vector-kit` `constructionGrid` returns concentric
+circles with axes and diagonals; `goldenGrid` and `modularGrid` return
+the other guide shapes, to draw on.
 
 1. Pick the module. Take the smallest feature that must survive at
    16 px (a stem, a gap, a counter) and call it 1 unit. Every other

@@ -33,8 +33,7 @@ has none.
 
 ## How
 
-Tool steps in `packages/vector-kit` (names follow the VK1 brief;
-confirm in the package index): `outlineText` turns a licensed font into
+Tool steps in `packages/vector-kit` (names as exported): `outlineText` turns a licensed font into
 paths and shapes Arabic with harfbuzzjs so joined forms are right
 [S28]; `outlineLetter` draws one Arabic letter in a chosen form. Fonts are
 fetched at run time into a git-ignored cache from their open sources;
