@@ -50,7 +50,7 @@ describe("quality and the frame budget", () => {
     expect(p.budgetMs).toBeGreaterThan(0);
   });
   it("flags a window of slow frames, not one spike", () => {
-    const m = new FrameMeter(6, 5);
+    const m = new FrameMeter(6, 5, 0);
     m.record(40);
     expect(m.over()).toBe(false);
     for (let i = 0; i < 5; i++) m.record(9);
