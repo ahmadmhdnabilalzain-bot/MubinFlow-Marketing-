@@ -110,3 +110,8 @@ agent's own pack for craft detail. The creative director, copywriter,
 graphic designer, Arabic editor, film editor, colourist, compositor,
 sound designer, generation specialist, social media manager, quality
 reviewer and marketing strategist each carry one line pointing here.
+
+## Studied library
+
+- [Websites](library/websites/index.md): read when designing or
+  judging a website; 41 live sites studied by eye, with ten patterns.

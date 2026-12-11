@@ -1,0 +1,164 @@
+# Websites: studied library
+
+Forty-one live sites studied by eye on 2026-12-11, each from its own captured
+pictures and scroll video (desktop 1440, phone 390). Sources: the Awwwards 3D
+collection and the Made in Webflow 3D animation tag. The designs belong to
+their makers, named in each file; we describe and learn, and reuse techniques
+only.
+
+How to read "Seen": D desktop stills, P phone stills, V scroll video. "door"
+means the site sits behind an enter or language control that the capture tool
+does not press, so only the opening screen was judged.
+
+## Pieces
+
+| Piece | Kind | Seen |
+|---|---|---|
+| [The Great Harvest](the-great-harvest.md) | exhibition site | D P V, door |
+| [Woodbase](woodbase.md) | trade supplier | V |
+| [100 Years Without Monet](monet-100.md) | tribute scene | D P V, door |
+| [Chef Masa](chef-masa.md) | chef brand site | D P V |
+| [Rasa Orchestrator](rasa-mantle.md) | software story page | D P V |
+| [Sail Racing](sail-racing.md) | clothing shop | D P V |
+| [Kohen Avocats](kohen-avocats.md) | law firm | D P V |
+| [Varaždin Novogradnja](varazdin-novogradnja.md) | property, 3D model | P |
+| [Nova Pharmaceuticals](nova-pharmaceuticals.md) | medicines company | D P V |
+| [HODL.swiss](hodl-swiss.md) | wallet shop | D P V |
+| [Simetra Biosciences](simetra-bio.md) | biotech | D P V |
+| [DEScycle](descycle.md) | industrial technology | D P V |
+| [Wix Studio for Agency](wix-studio-agency.md) | platform campaign | P V |
+| [SLX Management](slx-management.md) | solo consultant | D P V |
+| [XQL Group](xql-group.md) | B2B marketing agency | D P V |
+| [Colors La Garriga](colors-la-garriga.md) | venue entry gate | D V, door |
+| [Estheet](estheet.md) | virtual gallery | D P V, door |
+| [Ironflow](ironflow.md) | template shop | D P V |
+| [Factura](factura.md) | finance software | D P V |
+| [Break Point](breakpoint-club.md) | tennis club | D P V |
+| [Motive](motive-one.md) | energy and charging | D V |
+| [AirTix](airtix.md) | travel search tool | D P V |
+| [One Grain](one-grain.md) | 3D scroll story | D P V |
+| [Made Good](made-good.md) | builder | D P V |
+| [Atlas](atlas-motion.md) | motor maker | D P V |
+| [Cat Labs](cat-labs.md) | community sign-up | D P V |
+| [Content](content-software.md) | developer tool | D P V |
+| [Lexi's World](lexis-world.md) | children's game | D P V |
+| [Likuid Studio](likuid-studio.md) | design studio | D P V |
+| [Shaky Lab](shaky.md) | mascot and games | D P V |
+| [Stanza27](stanza27.md) | freelancer portfolio | D |
+| [Nether Inc.](nether.md) | creative technology | D P V |
+| [WEFLASH Studio](weflash-studio.md) | web agency | D P V |
+| [Kvart](kvart-cafe.md) | café | D P V |
+| [Arcord](arcord.md) | e-commerce studio | D P V |
+| [Ventra Marketing](ventra-marketing.md) | brand and web agency | D P V |
+| [M-Mode](m-mode.md) | camera app | D P V |
+| [Flipping Cards](wf-flipcards.md) | Webflow demo | D P V |
+| [T.RICKS Glassmorphism](wf-glassmorphism.md) | Webflow demo | D P V |
+| [Web Elements 3D](wf-web-elements.md) | Webflow demo | D P V, door |
+| [Webflow Samples](wf-samples.md) | contrast piece | D P V |
+
+## Ten patterns that separate the top from the average
+
+1. **One idea, acted out.** The top pieces can be told in a sentence and the
+   page performs that sentence: a forge, a counter to 100, a colour you pick,
+   a document edited by agents. The average lists features.
+   Seen in: ironflow, monet-100, colors-la-garriga, content-software,
+   weflash-studio, factura; contrast: wf-samples.
+2. **The 3D object has a job.** It selects a floor, switches a dosage form,
+   explains a system or builds a house in stages. Where 3D is only ornament
+   the page is weaker.
+   Seen in: varazdin-novogradnja, nova-pharmaceuticals, rasa-mantle,
+   made-good, motive-one, kvart-cafe, arcord.
+3. **Proof sits beside the promise.** Figures, a price, a counted list of
+   results or reassurance chips share the first screen with the headline.
+   Seen in: xql-group, kohen-avocats, hodl-swiss, weflash-studio, simetra-bio,
+   ironflow.
+4. **Palette from the product, one accent.** Colours are found in the thing
+   sold (oak, a capsule, coffee, hot iron) and one accent is kept for the
+   action.
+   Seen in: woodbase, nova-pharmaceuticals, kvart-cafe, ironflow, rasa-mantle,
+   descycle, the-great-harvest, made-good.
+5. **Type does the work of a picture.** One line set very large, or two
+   families in sharp contrast with a single italic or highlighted word
+   carrying the meaning.
+   Seen in: the-great-harvest, breakpoint-club, rasa-mantle, content-software,
+   factura, ventra-marketing, m-mode.
+6. **Waiting is designed and can be skipped.** Loaders and intros carry the
+   story (a year count, falling cubes, a headline-sized percentage) and offer
+   skip, sound and motion switches. Three candidates never got past their
+   loader in two minutes and were lost to us, as they would be to a hurried
+   visitor.
+   Seen in: monet-100, simetra-bio, slx-management, one-grain,
+   wix-studio-agency, kvart-cafe.
+7. **One action, always in the same place.** A single button or field per
+   screen, fixed in a corner or the header, sometimes with a low-effort second
+   path (a film, a timed tour).
+   Seen in: cat-labs, lexis-world, wix-studio-agency, breakpoint-club,
+   slx-management, weflash-studio, rasa-mantle.
+8. **Real and specific beats stock.** Real members, a gutted room, a gloved
+   hand, a chef's own objects; places, weeks and prices attached to cases.
+   Seen in: breakpoint-club, made-good, chef-masa, atlas-motion, woodbase,
+   ventra-marketing.
+9. **The hero lives inside a frame.** An arch, a train window, a gilt frame, a
+   lit stage or an inset rounded panel concentrates the eye and gives depth
+   before any motion.
+   Seen in: factura, monet-100, nether, estheet, hodl-swiss, descycle.
+10. **Voice and honesty reach the small print.** Consent notes in the brand
+   voice with equal refusal, a recall notice on the first line, a "not
+   affiliated" line, a stated reading time, the audience named.
+   Seen in: breakpoint-club, ironflow, nova-pharmaceuticals, monet-100,
+   rasa-mantle, varazdin-novogradnja, atlas-motion.
+
+## Gulf and Arabic pieces
+
+None of the studied pieces is from the Gulf or carries Arabic. The collection
+held two Gulf entries, Union Properties (up.ae, credited to Wondertabs) and a
+personal lab piece on the Burj Al Arab (credited to Mohammad Azad); both ran
+past the capture limit twice and were not seen, so nothing is claimed about
+them. No right-to-left layout was observed anywhere. This gap needs its own
+source list.
+
+What transfers to Gulf work, each tied to a studied piece:
+
+- Property: a 3D building with floor chips and a sun slider
+  (varazdin-novogradnja) answers orientation and glare, which decide value in
+  towers.
+- Provenance: following one grain of sand to glass (one-grain) is a method
+  made for local materials and heritage stories.
+- Framing: video inside a physical window (nether) adapts to a majlis window,
+  an abra or a metro door.
+- Bilingual type: one contrasting italic word per line (kvart-cafe,
+  rasa-mantle) has an Arabic counterpart in one calligraphic word against a
+  plain face; a second script must be checked by a native reader (m-mode).
+- Tone: humour and bare figures (shaky) and nightlife gates
+  (colors-la-garriga) need care for local audiences.
+
+## Not studied
+
+Captured pictures were required for a study. These were attempted and are not
+studied:
+
+- **Galleries not read.** landing.love (403, treated as a wall); refs.gallery
+  (429, too many requests); dribbble.com/tags/3d-website (202 with an empty
+  challenge page); peachweb.io (over the 120 second limit, twice). Awwwards
+  answered on the second try; Webflow on the first. Because four of six
+  galleries were closed, the Awwwards collection supplied most pieces.
+- **Over the 120 second limit.** Union Properties (up.ae, twice), Inside the
+  Burj Al Arab lab (twice), Epione, Andrew Golf, Latente, Franz West,
+  Neuroform, Mecha Corporation, Focus Industries, Superlocal, Apekon, Geode,
+  juju-bo, Venus Aurelia, Sony Walkman concept, La Boîte à Slides,
+  Screenagers, The Fold, Torque Studio, Iridescent AI (Webflow).
+- **Wait or challenge page only.** Jaguar TCS Racing, We Are Adaptive (a
+  "request is being verified" page on every view); Route 66 (429).
+- **Only a loader or intro seen.** Endurance Racing, Believin, Continuance.
+- **Robots file.** Ghostbusters fan site and SION car template (both
+  disallowed for our visitor); Count and Snapa (robots file unreadable, 502
+  and 503).
+- **Tool errors.** Cartier Into the Wild, Vensa One, Accent, Quang Studio
+  (empty screenshot area); Odama (page navigated during reading); Cosmic
+  Enterprises (screenshot timed out); Veyl Nacre (page heavier than the tool
+  will load).
+
+Limits of the method: the tool reads and scrolls but never clicks, so gated
+experiences were judged at the door; software rendering is slow, so the
+heaviest 3D scenes are under-represented; phone views show layout, not touch
+behaviour.
