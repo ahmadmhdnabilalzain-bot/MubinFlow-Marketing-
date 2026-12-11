@@ -201,3 +201,98 @@ any brief. The 13 remaining findings are warnings: words the OCR did not read
 at 17 px (nav, skip link, buttons). The run used the checker with the
 inline-SVG text fix (AC2, item 1) applied locally, because the
 checker as committed stops on this page.
+
+## Round 48 (RES1): machine checks only
+
+Date 2026-12-11. Nothing in the site was changed. Arabic check:
+`packages/arabic-check` (OCR data fetched with `pnpm --filter
+./packages/arabic-check data`), run on every Arabic page served from
+127.0.0.1 by `checks/run.mjs`. Results and crops are in
+`checks/arabic/`. Site-judge was run again (`--no-video --ar-path
+/ar`); its numbers are in `checks/judge/pack.json`.
+
+### Machine Arabic check
+
+| page | verdict | words unread | errors | in `checks/` |
+|---|---|---|---|---|
+| doctors | failed | 13 | face-not-loaded | `arabic/doctors` |
+| home | failed | 18 | none | `arabic/home` |
+| services | unsure | 16 | none | `arabic/services` |
+
+Not checked: `/ar/book/`. The tool timed out taking a screenshot of two form
+blocks (a label and a hidden error line). Booking-form Arabic is therefore not
+covered by the machine check.
+
+Errors and large-size failures:
+
+- doctors: face-not-loaded: no loaded web face draws this text (used: DejaVu
+  Sans) (`ل`)
+- doctors: face-not-loaded: no loaded web face draws this text (used: DejaVu
+  Sans) (`ع`)
+- doctors: face-not-loaded: no loaded web face draws this text (used: DejaVu
+  Sans) (`م`)
+- doctors: face-not-loaded: no loaded web face draws this text (used: DejaVu
+  Sans) (`س`)
+- doctors: failed on read-back at 32 px or more: `متى`
+- home: failed on read-back at 32 px or more: `9 م طبيب`
+
+How to read it (the tool's own verdicts stand; these are limits, not
+excuses):
+
+- Every page reports the skip link ("skip to content") as unread at
+  14 to 20 px: it is off screen until focused, so its screenshot is
+  clipped. Many large-size failures are crops where the text was
+  clipped, mid-animation or not yet painted (some crops are blank), so
+  OCR had little to read. Whether any of these is a real defect is
+  not settled by this run.
+- The tool takes at most 40 Arabic blocks per page; longer pages are
+  only partly covered.
+- OCR counts vary between runs (the same page gave 81, 88 and 89
+  findings).
+- The tool crashes on Arabic inside inline SVG (`innerText` is absent
+  on SVG elements). `checks/run.mjs` serves the HTML with a one-line
+  shim for that; nothing else is changed.
+
+### Site-judge, re-run
+
+| run | fps mean | fps p5 | LCP ms | CLS | page MB | INP ms |
+|---|---|---|---|---|---|---|
+| desktop-en | 60 | 59.5 | 84 | 0.0001 | 0.05 | 32 |
+| desktop-ar | 60 | 59.9 | 100 | 0 | 0.08 | 32 |
+| phone-en | n/a | n/a | 76 | 0 | 0.15 | 0 |
+| phone-ar | n/a | n/a | 56 | 0 | 0.15 | 0 |
+| desktop-en-services | 60 | 59.9 | 80 | 0 | 0.05 | 16 |
+| desktop-ar-services | 60 | 59.5 | 80 | 0 | 0.07 | 16 |
+| phone-en-services | n/a | n/a | 40 | 0 | 0.13 | 0 |
+| phone-ar-services | n/a | n/a | 76 | 0 | 0.14 | 0 |
+| desktop-en-doctors | 60 | 59.5 | 88 | 0 | 0.05 | 16 |
+| desktop-ar-doctors | 60 | 59.5 | 56 | 0 | 0.1 | 16 |
+| phone-en-doctors | n/a | n/a | 52 | 0 | 0.15 | 0 |
+| phone-ar-doctors | n/a | n/a | 44 | 0 | 0.17 | 0 |
+| desktop-en-book | 60 | 59.5 | 80 | 0.0001 | 0.05 | 16 |
+| desktop-ar-book | 60 | 59.5 | 92 | 0 | 0.08 | 16 |
+| phone-en-book | n/a | n/a | 48 | 0 | 0.1 | 0 |
+| phone-ar-book | n/a | n/a | 44 | 0 | 0.09 | 0 |
+| phone-en-throttled | | | n/a | 0 | 0.15 | 0 |
+| phone-ar-throttled | | | n/a | 0 | 0.23 | 0 |
+| phone-en-services-throttled | | | n/a | 0 | 0.15 | 0 |
+| phone-ar-services-throttled | | | n/a | 0 | 0.22 | 0 |
+| phone-en-doctors-throttled | | | n/a | 0 | 0.15 | 0 |
+| phone-ar-doctors-throttled | | | n/a | 0 | 0.22 | 0 |
+| phone-en-book-throttled | | | n/a | 0 | 0.1 | 0 |
+| phone-ar-book-throttled | | | n/a | 0 | 0.16 | 0 |
+
+Phone runs have no frame rate in the judge's own output (shown n/a).
+Within run-to-run noise of the numbers above in this file; no
+measure moved enough to re-score lines 1 to 8 or 10.
+
+### Line 9 (Arabic), re-scored
+
+The machine half now exists and did not pass: no page of this site is
+`passed` on every check apart from those marked passed in the table.
+The reader panel half is not run (no model key, 4eg). Line 9 needs
+both (website standard), so it stays below 3: score stays 2, capped.
+Mean and verdict are unchanged.
+
+Doctors page: four single letters fall back to DejaVu Sans (no loaded face
+draws them). If confirmed, that is a fault in the Arabic line.
