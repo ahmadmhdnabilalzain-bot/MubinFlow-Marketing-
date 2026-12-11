@@ -104,6 +104,11 @@ describe.skipIf(!ON)("thirty clients at once", () => {
         const w = await Promise.all(ids.slice(0, 3).map(async (c) =>
           (await readWork(h.ports as never, c, periods.get(c)!) as any)
             .work?.waiting.map((x: any) => `${x.kind}:${x.artifact}`)));
+        const dl: any = await h.ports.store.list(ids[0]!, "document");
+        progress("DOCS " + (dl.records ?? []).map((x: any) => `${
+          x.record.envelope.artifact}@${x.record.envelope.status}${
+          x.record.envelope.clientApproval ? "+ca" : ""}`).join(" "));
+        progress("LAST " + JSON.stringify(reports.at(-1)?.waiting));
         progress(`refused ${[...new Set(refusals)].slice(0, 2).join(' | ')}\nruns ${counters.runs.length} calendars ${done()} `
           + `answers ${answers} ticks ${reports.length} waiting ${
             JSON.stringify(w)} arts ${[...new Set(counters.runs.map(
