@@ -926,3 +926,13 @@
 - tier: P
 - supports: model training needs at least 1,000 returning users who did
   and 1,000 who did not do the event in seven days
+
+## S116
+- title: parsedmarc, a parser for DMARC aggregate and forensic reports
+- publisher: domainaware (open-source project, Apache-2.0)
+- url: https://github.com/domainaware/parsedmarc
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: the method for reading DMARC aggregate reports (sources,
+  alignment, disposition); our parser is our own code

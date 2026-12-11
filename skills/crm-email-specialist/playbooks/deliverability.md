@@ -5,15 +5,21 @@ Verified: 2026-12-06
 Trigger: a new sending domain, a new platform, a list import, a drop in
 inbox placement, a bounce or complaint spike, or a quarterly audit.
 
+Tool: the connect-email package checks the three records, parses
+DMARC aggregate reports and prints the ramp plan. Sending stays off
+until the owner turns it on; every tool answer here is read-only.
+
 Inputs: sending domain and platform, DNS access, list sources, last 90 days of
 send data, Google Postmaster access, `access-checklist` (DNS and platform
 access).
 
 ## Steps
 
-1. Authenticate. Publish SPF, DKIM (2048-bit where the platform allows;
-   1024 is the floor) and DMARC, with the From domain aligned to SPF or
-   DKIM [S1]. Done when a test message shows pass for all three in the
+1. Authenticate. Read the records with the connect-email check and
+   [authentication records](../frameworks/dmarc-reports.md). Publish
+   SPF, DKIM (2048-bit where the platform allows; 1024 is the floor)
+   and DMARC, with the From domain aligned to SPF or DKIM [S1].
+   Done when a test message shows pass for all three in the
    received headers, and DMARC reports (rua) arrive at a mailbox you read.
 2. Meet bulk-sender rules before you reach them. Gmail treats a sender
    of 5,000 or more messages a day to Gmail as bulk, and the status is
@@ -26,7 +32,9 @@ access).
    too [S1][S5]. Done when the platform's header test shows both and the
    link returns without a redirect [S5].
 4. Keep the spam rate under 0.10 per cent; never reach 0.30 per cent
-   [S1]. Gmail withdraws mitigation eligibility above 0.30 per cent
+   [S1]. Our stop rules sit inside those lines: see
+   [stop rules](../frameworks/stop-rules.md). Gmail withdraws
+   mitigation eligibility above 0.30 per cent
    until seven consecutive days below it [S2]. Read Postmaster Tools
    spam rate, reputation and compliance dashboards weekly; data lags up
    to 24 hours [S9]. Done when a named weekly check exists.
@@ -36,11 +44,12 @@ access).
    the electronic marketing file of the
    [compliance](../../compliance/SKILL.md) pack. Set the platform to act
    at once; processing one is a protective action, never delayed.
-6. Warm up any new domain or IP. Start with the most engaged contacts
-   (clicked in 90 days), send 500 to 1,000 on day one, and grow volume
-   by about 50 per cent a day while complaints stay below 0.10 per cent
-   and hard bounces below 2 per cent. [judgment] Done when the planned
-   volume is reached with every guardrail green for three sends.
+6. Ramp any new domain or IP by the plan in
+   [volume ramp](../frameworks/volume-ramp.md): most engaged first,
+   500 to 1,000 a day, about 50 per cent more a day while complaints
+   stay under 0.1 and hard bounces under 2 per cent [judgment]. Done
+   when the planned volume has run three sends green. No warm-up
+   network.
 7. Clean the list before the first send: remove hard bounces and, for
    consumer lists, addresses with no engagement in 12 months [judgment].
    Decide on role addresses (info@, sales@) by consent and source, not by

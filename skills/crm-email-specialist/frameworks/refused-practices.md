@@ -64,3 +64,11 @@ sender rules, and no client approval changes that.
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.
+
+## Warm-up networks and engagement pools
+
+Never use a service that sends to swap addresses or fakes opens and
+replies to build a sender name. It games the providers' own signal, it
+breaks the consent rule, and a provider that notices will punish the
+domain. Warm a domain only by the real-engagement ramp in
+[volume ramp](volume-ramp.md).
