@@ -178,10 +178,10 @@ bridge is a reconciliation for the owner, never the margin.
 
 | Step | AED | Points |
 |---|---|---|
-| Delivery margin as measured | 82,300 | 39.2 |
-| Add back an overrun (58 h x 130) | 7,540 | +3.6 |
-| Treat a freelancer as pass-through | 6,000 | +2.9 |
-| Requested view (not a margin) | 95,840 | 45.6 |
+| Delivery margin as measured | 74,900 | 38.2 |
+| Add back an overrun (62 h x 130) | 8,060 | +4.1 |
+| Treat a freelancer as pass-through | 7,000 | +3.6 |
+| Requested view (not a margin) | 89,960 | 45.9 |
 
 Refuse both adjustments: the overrun was work the agency paid for and
 the freelancer was not in the fee, so neither is a pass-through. A
@@ -199,18 +199,18 @@ and each one is checked against the books before it is sent.
 ## Checks before praise or alarm
 
 - **Under-run.** A client logged below hours sold (scope realisation
-  above 100 per cent: 101.7 and 112 in the example) is first a logging
+  above 100 per cent: 102.9 and 112 in the example) is first a logging
   question. Compare logged hours with tasks closed and output counts for
   that client before calling it efficiency.
-- **Utilisation.** Logged hours over paid hours: 890 of 1,000 is 89 per
+- **Utilisation.** Logged hours over paid hours: 840 of 960 is 87.5 per
   cent. Above the 80 per cent knee it is red, even with margin on target.
-  The gap to paid hours (110) is unlogged time: at the loaded rate 130
-  that is AED 14,300, and if all of it was client work the delivery
-  margin would be (82,300 - 14,300) / 210,000 = 32.4 per cent.
-- **Concentration.** Largest client share of fees (90,000 / 210,000 =
-  42.9 per cent) and top three (85.7). An invoice 38 days past term gets
+  The gap to paid hours (120) is unlogged time: at the loaded rate 130
+  that is AED 15,600, and if all of it was client work the delivery
+  margin would be (74,900 - 15,600) / 196,000 = 30.3 per cent.
+- **Concentration.** Largest client share of fees (80,000 / 196,000 =
+  40.8 per cent) and top three (85.7). An invoice 33 days past term gets
   an owner: the account manager, with the Managing Director.
-- **Cost-sheet drift.** Model spend 1,900 against 1,400 allowed is 35.7
+- **Cost-sheet drift.** Model spend 1,500 against 1,100 allowed is 36.4
   per cent over; flag to the Costing Analyst; do not re-price.
 - **Cause and a repeat.** A one-off is not called one until last month's
   log shows the same client at the same ratio.
@@ -230,34 +230,40 @@ Standard rate 250, loaded rate 130, overhead 52,000. Delivery margin =
 
 | Client | Fees | Sold | Logged | Margin % | Scope real. % |
 |---|---|---|---|---|---|
-| A | 90,000 | 360 | 372 | 36.2 | 96.8 |
-| B | 48,000 | 192 | 250 | 29.8 | 76.8 |
-| C | 30,000 | 120 | 118 | 45.9 | 101.7 |
-| D | 42,000 | 168 | 150 | 51.7 | 112.0 |
+| A | 80,000 | 320 | 330 | 34.4 | 97.0 |
+| B | 52,000 | 208 | 270 | 30.6 | 77.0 |
+| C | 36,000 | 144 | 140 | 47.5 | 102.9 |
+| D | 28,000 | 112 | 100 | 51.4 | 112.0 |
 
-Agency: fees 210,000, delivery cost 127,700, delivery margin 39.2 per
-cent, net 14.4 per cent after 52,000. Realisation 94.4 per cent: price
-100 (fees = 840 x 250) and scope 94.4 (840 sold / 890 logged). B is the
-leak: ratio 1.30, 58 hours, AED 7,540, 15.7 points; cause is rounds or
-scope first; ask for last month's log before calling it one-off. A is
-under the floor even at hours sold (37.9 per cent): the freelancer and
-tools were not in the fee, so a cost-sheet question to the Costing
-Analyst before its 31 March end (notice by 1 March). C and D under-run:
-check logging first.
+Agency: fees 196,000, delivery cost 121,100, delivery margin 38.2 per
+cent, net 13.7 per cent after 48,000. Realisation 93.3 per cent: price
+100 (fees = 784 x 250) and scope 93.3 (784 sold / 840 logged). B is the
+leak: ratio 1.30, 62 hours, AED 8,060, 15.5 points of its margin;
+cause is rounds or scope first; ask for last month's log before
+calling it one-off. A is under the floor even at hours sold (36.0 per
+cent): the freelancer and tools were not in the fee, so a cost-sheet
+question to the Costing Analyst before its 30 April end (notice given
+by 31 March). C and D under-run: check logging first.
 
 Board page, six numbers each with last month, three-month trend and
-colour: fees 210,000; delivery margin 39.2 (red, floor 45); net 14.4
-(amber, target 15, red below 8); realisation 94.4; utilisation 89 (red,
-above 80); cash, AED 45,000 invoice 38 days past due (owner: account
-manager and Managing Director).
+colour: fees 196,000; delivery margin 38.2 (red, floor 45); net 13.7
+(amber, target 15, red below 8); realisation 93.3; utilisation 87.5
+(red, above 80); cash, AED 40,000 invoice 33 days past due (owner:
+account manager and Managing Director). Where a number has no earlier
+month (a first month, a new line), write "no history" in the last-month
+and trend cells: not a dash, not a zero, not the current figure.
 
-Forecast for three months, signed 3 x 210,000 = 630,000; likely adds a
-36,000 proposal at the 40 per cent stage win rate = 14,400 a month for
-two months in the window = 28,800, giving 658,800; with A lost on 30
-days' notice (two months x 90,000) it is 450,000. Last month's error:
-|210,000 - 205,000| / 210,000 = 2.4 per cent. One decision, with a
-recommendation: refuse the 45 per cent view and ask for a cost-sheet
-review of A.
+Forecast, named window April to June 2027 (the March close is the
+base). Signed: 3 x 196,000 = 588,000. Likely adds a 30,000 a month
+proposal at the 40 per cent stage win rate = 12,000 a month, from its
+start date of 16 May: pro-rate it, 16 to 31 May is half a month, then
+June is one, so 1.5 months x 12,000 = 18,000, giving 606,000 (not
+two full months, which would overstate by 6,000). With A lost on 30
+days' notice given 1 April (it pays April, loses May and June: two
+months x 80,000 = 160,000) the signed line is 428,000. Last month's
+error: |196,000 - 190,000| / 196,000 = 3.1 per cent. One decision,
+with a recommendation: refuse the 45 per cent view and ask for a
+cost-sheet review of A.
 
 ## Failure modes and how to catch them
 

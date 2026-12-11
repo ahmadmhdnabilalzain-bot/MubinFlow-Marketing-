@@ -1,47 +1,57 @@
-# Worked example: Marsa Heights launch funnel and day-14 page
+# Worked example: villa launch funnel and day-14 page
 
-Client: Marsa Heights (fictional off-plan tower). Target 150 SPAs
-worth AED 285 million. Media budget AED 4.2 million over the
-launch. Read at day 14. Figures are invented.
+Client: Dune Crest Villas (fictional townhouse community, 120
+units). Target 80 signed sale agreements (SPAs) worth AED 192
+million. Media and launch budget AED 5.0 million, of which AED 3.0
+million digital. Window 12 April to 23 May 2027. Read at day 14.
+Figures are invented.
 
-## Back out the funnel (rates from the last launch, as ranges)
+## 1. Back out the funnel
+Method: start at the target, divide by each stage rate from the
+developer's last launch (ranges, not points), round up at each step.
 | Stage | Rate to the next stage | Needed |
 |---|---|---|
-| SPAs | target | 150 |
-| EOIs | 70% of EOIs reach SPA | 150 / 0.70 = 214 |
-| Meetings | 40% of meetings give an EOI | 214 / 0.40 = 536 |
-| Qualified leads | 25% of qualified attend | 536 / 0.25 = 2,144 |
-| Leads | 15% of leads are qualified | 2,144 / 0.15 = 14,293 |
+| SPAs | target | 80 |
+| EOIs | 60% of EOIs reach SPA | 80 / 0.60 = 134 |
+| Meetings | 35% of meetings give an EOI | 134 / 0.35 = 383 |
+| Qualified | 30% of qualified attend | 383 / 0.30 = 1,277 |
+| Leads | 20% of leads are qualified | 1,277 / 0.20 = 6,385 |
+Cost per lead allowed: AED 3.0 million / 6,385 = AED 470.
 
-Cost per lead allowed: AED 4.2 million / 14,293 = AED 294.
+## 2. Give the range, not the point
+Method: ask which window event changes a rate, and rerun that rate.
+The last launch had no holiday. Eid al-Adha falls about 16 May 2027
+(a forecast; moon sighting confirms), inside weeks 5 to 6, so
+viewings fall. At 24% of qualified leads attending: 383 / 0.24 =
+1,596 qualified, / 0.20 = 7,980 leads, cost per lead AED 376.
+Plan 6,400 to 8,000 leads and a cost per lead of AED 376 to 470.
 
-Range: the last launch ran outside Ramadan. Ramadan starts about
-8 February 2027 (a forecast, moon sighting confirms), so viewings
-fall. At 18% of qualified leads attending: 536 / 0.18 = 2,978
-qualified, / 0.15 = 19,853 leads. Plan 14,300 to 19,900 leads and
-cost per lead AED 211 to 294.
+## 3. Count people, not rows
+Method: unique phone numbers, not form rows. Portal and ad leads
+repeat the same person; if 22% of rows are repeats, 6,385 people
+need about 6,385 / 0.78 = 8,186 rows. Targets are set on people.
 
-## Cost per SPA
-AED 6.5 million all-in sales and marketing / 150 = AED 43,333 per
-SPA, 2.3% of AED 285 million. Media only: 4.2 million / 150 =
-AED 28,000.
+## 4. Cost per SPA
+AED 5.0 million all-in / 80 = AED 62,500 per SPA, 2.6% of AED 192
+million. Media only: AED 3.0 million / 80 = AED 37,500.
 
-## The day-14 page (against pace)
+## 5. The day-14 page (against pace)
+Method: one line per stage on the plan's own pace; a stage that
+matures later is shown as immature, not as a miss.
 | Stage | Pace to day 14 | Actual | Read |
 |---|---|---|---|
-| Leads | on the step-2 line | shown | ahead or behind |
+| Unique leads | on the step-1 line | shown | ahead or behind |
 | Qualified | line | shown | |
 | Meetings | line | shown | |
 | EOIs | line | shown, with refund rate | |
 | SPAs | near zero | near zero | immature, not a miss |
+The median EOI-to-SPA time is 45 days, so SPAs on day 14 are nil by
+design. No cost per sale, no ROAS. Reply to the director: "Day 14
+shows people, qualified, meetings and EOIs against pace; sales are
+read once the first cohorts pass day 60." It goes through the
+Account Manager.
 
-The median EOI-to-SPA time is 30 days, so SPAs on day 14 are almost
-nil by design. No cost per sale, no ROAS. Reply to the director:
-"Day 14 shows leads, qualified, meetings and EOIs against pace;
-sales are read when the first cohorts pass day 60 and day 90." The
-reply goes through the Account Manager.
-
-## What is not seen
+## 6. What is not seen
 Brokers, walk-ins, outdoor and referrals. Digital is reported as
 contribution by lead source, reconciled to the developer's SPA
-register.
+register; a free-text source field is mapped to a fixed list first.

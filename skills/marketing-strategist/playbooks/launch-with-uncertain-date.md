@@ -2,7 +2,7 @@
 
 Verified: 2026-12-11. Produces a launch plan with gates inside the
 `marketing-strategy` and the `roadmap-90d`. Worked example:
-[Marjan Dunes Resort](../examples/launch-uncertain-date-marjan-dunes.md).
+[Sidra Padel Club](../examples/launch-uncertain-date-marjan-dunes.md).
 
 ## Trigger
 
@@ -39,6 +39,14 @@ the owner's, the operator's and the manager's asks.
    - Gate C: go or no-go on the public event about four weeks out,
      with the fallback chosen in advance.
    Done when each gate has owner, date, evidence and what it releases.
+   Method: write each gate as a calendar date, not a stage name: the
+   builder's three dates plus the authority's lead time in working
+   days (skip weekends and the Eid break). Then check each date
+   against Ramadan and Eid; a gate inside the fasting month is fine
+   for internal work, but the spend it releases moves to the first
+   working day after the Eid break. Worked: three completion dates
+   inside Ramadan give licence dates 19 February, 5 March and 25
+   March; conversion starts 15 March at the earliest.
 4. **Write the fallback ladder.** A table of slip size against action:
    what moves (event, first-sale date, offers), what is held, what is
    cancelled and at what cost. Always: no sale of stays or orders

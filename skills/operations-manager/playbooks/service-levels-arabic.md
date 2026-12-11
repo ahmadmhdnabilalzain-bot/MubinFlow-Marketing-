@@ -36,8 +36,12 @@ the headline targets, and a hand-off note to the `arabic-editor`.
 | Ramadan, 09:00 to 15:00 (forecast) | في رمضان، 09:00 إلى 15:00 (متوقع) |
 | Tier 1 acknowledge target: 30 minutes | هدف الإقرار: 30 دقيقة |
 | Tier 2 acknowledge target: 2 service hours | هدف الإقرار: ساعتا خدمة |
-| Tier 3: 3 working days, 85% | هدف الإنجاز: 3 أيام عمل (التزام 85%) |
+| Tier 3: 3 working days, 85% | هدف الإنجاز: 3 أيام عمل (نسبة تحقيق 85%) |
 
+Note for the `arabic-editor`: the 85% line first read التزام
+(commitment), which breaks rule 2; it is now نسبة تحقيق (attainment
+rate), and هدف is also fine. Confirm the term and keep it out of any
+guarantee wording.
 These are drafts for the editor, not final text. Operations never marks
 Arabic as reviewed; checked by automated readers only.
 

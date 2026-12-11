@@ -146,7 +146,15 @@ reviews per week, bookings or orders per week, by source):
 - Rating at or above its pre-incident level (or 0.1 below) on at least
   40 new genuine reviews. [judgment]
 - Bookings or orders back to baseline within a stated number of weeks;
-  the plan names the number from the client's weekly series.
+  the plan names the number from the client's weekly series. Default
+  when the series is short: 6 weeks to 90% of baseline, 10 weeks to
+  100%. [judgment] Baseline = median weekly bookings of the 8 weeks
+  before the incident, by source. Arithmetic: baseline 40 a week;
+  90% line 36. Weeks 1 to 6 at 26, 28, 30, 32, 34, 36 give a
+  shortfall of 14 + 12 + 10 + 8 + 6 + 4 = 54 bookings; at AED 450 a
+  booking that is AED 24,300 of revenue. Report the shortfall at
+  each re-read; if week 6 is under 36, extend to the 10-week line
+  and say why.
 - Do not blame the dip on the offer or the post; read it by source and
   by week against the same weeks of last year.
 

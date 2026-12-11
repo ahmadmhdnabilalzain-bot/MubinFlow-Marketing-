@@ -135,6 +135,27 @@ lines that never varied.
 
 ## The calendar and the saving
 
+Method: turn each stage into a date, then check each date against
+Ramadan, Eid and the sale peaks before it is promised. Worked
+(invented; the owner asks on 4 January 2027; Ramadan about 8
+February to 9 March, Eid al-Fitr break about 9 to 12 March, Eid
+al-Adha about 16 May; all estimates until announced):
+
+| Stage | Date | Check |
+|---|---|---|
+| Certain cuts live | Mon 11 Jan | clear of Ramadan |
+| Areas matched, rule fixed | Fri 29 Jan | desk work, fine |
+| Six weeks from Mon 1 Feb | 1 Feb to 14 Mar | crosses Ramadan: no |
+| Test starts after the Eid break | Mon 15 Mar | |
+| Test ends (6 weeks) | Sun 25 Apr | clear of Eid al-Adha |
+| Read, then decide | Fri 7 May | before 16 May |
+Pre-period weeks come from before Ramadan, not from the fasting
+month. If the moon sighting moves Eid by a day the start moves one
+day; if the test would cross a date it is cut or moved, not read as
+if the calendar were flat. The saving by the year end counts months
+live: a cut live from 11 January saves 11.6 / 12 of its annual
+figure; a line held to 7 May saves 7.8 / 12 of it, less the test.
+
 Show the saving by the year end as a range under the requested cut, net
 of the tests' own cost (test areas that go dark lose sales at r).
 Brand effects lag: read them over about six months, not six weeks.

@@ -87,4 +87,4 @@ basis, decision. Each carries its figure and unit.
   first column on the right, keep Latin product names whole inside
   an isolate (`<bdi>`), and let numbers run left to right.
 - No names, phones or emails; point to the client's own CRM view.
-Worked: [Wajeeh](../examples/arabic-summary-wajeeh.md).
+Worked: [Rawnaq](../examples/arabic-summary-wajeeh.md).
