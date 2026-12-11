@@ -159,45 +159,39 @@ signed templates, check them, and hand them to the Creative Director.
 
 ## Router
 The method (read in this order on a new job):
-- [Open the job](playbooks/open-the-kit-job.md): read first, on any
-  kit job.
+- [Open the job](playbooks/open-the-kit-job.md): read first, any kit job.
 - [Find the direction](playbooks/find-the-direction.md): read before
   any layout, to write directions, build two and choose.
-- [Studied profiles](frameworks/studied-profiles.md): read to pick
-  the studies nearest a profile, brochure or report brief.
-- [Studied cards](frameworks/studied-cards.md): read to pick the
-  studies nearest a card or stationery brief.
+- [Studied profiles](frameworks/studied-profiles.md): nearest profile study.
+- [Studied cards](frameworks/studied-cards.md): nearest card study.
 - [Arabic setting and kashida](frameworks/arabic-setting-and-kashida.md):
   read before setting any Arabic text, and to read the read-back.
 Playbooks, by job:
 - [Data sheet](playbooks/build-the-data-sheet.md): read to collect facts.
-- [Confirm gate](playbooks/run-the-confirm-gate.md): read before any
-  governed fact goes into a file.
-- [Company profile](playbooks/write-the-company-profile.md): read to
-  plan, pace and lay out the profile.
-- [Bilingual editions](playbooks/set-the-bilingual-editions.md): read to
-  choose and build the language editions.
+- [Confirm gate](playbooks/run-the-confirm-gate.md): before any governed fact.
+- [Company profile](playbooks/write-the-company-profile.md): plan and pace.
+- [Bilingual editions](playbooks/set-the-bilingual-editions.md): build both.
 - [Business card](playbooks/make-the-business-card.md): read for a card.
 - [vCard and QR](playbooks/make-the-vcard-and-qr.md): read for either.
-- [Stationery](playbooks/make-the-stationery.md): read for letterhead,
-  envelope and compliment slip.
+- [Stationery](playbooks/make-the-stationery.md): letterhead, envelope, slip.
 - [Email signature](playbooks/make-the-email-signature.md): read for one.
 - [Stamp artwork](playbooks/make-the-stamp-artwork.md): read for a stamp.
 - [Deck](playbooks/make-the-deck.md): read for a presentation or pitch.
-- [Print pieces](playbooks/make-brochures-and-folders.md): read for a
-  brochure, flyer, one-pager, folder or roll-up.
-- [Social and WhatsApp](playbooks/make-social-and-whatsapp-kit.md): read
-  for profile pictures, covers and templates.
-- [Invoice and quotation](playbooks/make-invoice-and-quotation.md): read
-  for either template.
-- [Signage](playbooks/make-signage-artwork.md): read for office and
-  vehicle artwork.
-- [Editable sources](playbooks/deliver-editable-sources.md): read before
-  packing source files, Google copies or IDML.
-- [Print hand-off](playbooks/hand-off-to-print.md): read before any file
-  goes to a printer or sign maker.
-- [After sign-off](playbooks/take-changes-after-signoff.md): read when a
-  fact or a revision arrives later.
+- [Print pieces](playbooks/make-brochures-and-folders.md): brochure, folder.
+- [Social and WhatsApp](playbooks/make-social-and-whatsapp-kit.md): kit.
+- [Invoice and quotation](playbooks/make-invoice-and-quotation.md): both.
+- [Signage](playbooks/make-signage-artwork.md): office and vehicle artwork.
+- [Editable sources](playbooks/deliver-editable-sources.md): packing files.
+- [Print hand-off](playbooks/hand-off-to-print.md): before any file leaves.
+- [After sign-off](playbooks/take-changes-after-signoff.md): late changes.
+- [Plan the book](playbooks/plan-the-book-print.md): a sewn book.
+  Example: [Noor Atelier](examples/noor-atelier-book-plan.md).
+- [Printed error](playbooks/handle-a-printed-error.md): a recall.
+  Example: [Hayat Optics](examples/hayat-optics-printed-error.md).
+- [Large format](playbooks/plan-large-format-and-fleet.md): vans, facades.
+  Example: [Baraka](examples/fleet-and-facade-sizing.md).
+- [Small budget](playbooks/triage-a-small-budget.md): a tiny budget.
+  Example: [Dar Zaytoon](examples/small-budget-triage.md).
 Frameworks:
 - [Profile order](frameworks/profile-core-order.md): read to order pages.
 - [Trade](frameworks/sector-trade.md): read for import, export, wholesale.
@@ -224,6 +218,8 @@ Frameworks:
   [commerce](frameworks/brochure-library-commerce.md).
 - [Bilingual options](frameworks/bilingual-options.md): read to pick the
   edition type and its rules.
+- [Printed Arabic bars](frameworks/printed-arabic-bars-check.md): kashida.
+- [Halal claims](frameworks/halal-and-municipality-claims.md): badges.
 - [Spec table](frameworks/kit-spec-table.md): read for sizes, stock,
   finishes and type minimums by item.
 - [Formats and libraries](frameworks/formats-and-libraries.md): read for
@@ -237,10 +233,10 @@ Templates, checklists, examples:
   one kit item.
 - [Pre-hand-off](checklists/pre-handoff.md): read before every submission.
 - [Review check](checklists/review-check.md): read when checking a kit.
-- [Clinic profile](examples/sahaab-profile-and-sheet.md): read for a
-  health profile with a data sheet.
-- [Advisory stationery](examples/tharwa-card-and-letterhead.md): read for
-  a bilingual card and letterhead.
+- [Clinic profile](examples/sahaab-profile-and-sheet.md): a health
+  profile with a data sheet.
+- [Advisory stationery](examples/tharwa-card-and-letterhead.md): a
+  bilingual card and letterhead.
 Role files: [UAE angle](uae.md) (licence, emirate, language, signage),
 [Tools](tools.md) (code and apps), [Sources](sources.md) (provenance).
 Shared: [uae-market](../uae-market/SKILL.md) (business landscape,

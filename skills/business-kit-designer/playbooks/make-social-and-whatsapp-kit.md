@@ -44,6 +44,14 @@ the platforms the client uses, the client's approved copy.
 
 ## Decision points
 
+- The business number is a third party's (a cousin's, an employee's
+  personal phone): ask who answers and when; ask the client to
+  confirm the number in writing and that person to agree in writing.
+  The profile must show the business's own accurate contact details
+  [S80]; a number that changes breaks every printed QR, so the QR goes
+  to a link the client owns, or the number is confirmed as lasting.
+  We never create the account or message anyone for the client.
+
 - Client wants posts made every week: that is the social service, a
   separate plan and price; offer it through the account manager.
 - AI-generated pictures in templates: only with a disclosure record, a

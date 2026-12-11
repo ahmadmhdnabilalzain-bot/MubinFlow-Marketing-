@@ -1,0 +1,95 @@
+# Playbook: plan large-format and fleet artwork
+
+## Trigger
+
+Vehicles, a facade or a wall carry the identity. Size is decided by who
+sees it, from how far and how fast, then by the maker's template and the
+budget. Output is artwork and a brief for the maker, never the sign.
+
+## Inputs
+
+The maker's written sheet and templates per vehicle model, the count of
+each model, the facade drawing and any landlord or authority limit, the
+nearest viewing point and the traffic speed, quotes (before VAT), the
+budget (with VAT or not), the date it must be on, the signed mark and
+its variants.
+
+## Steps
+
+1. Distance and speed. Speed in km/h / 3.6 = metres a second (60 km/h is
+   about 17 m/s). A passing vehicle is read for about two seconds at
+   most, so the message is one idea of three or four words and the
+   number [judgment]. Read distance for a fixed sign = the nearest
+   viewing point. Done when each panel has a distance and a read time.
+2. Letter height. Take the maker's own table first. Without one, name
+   the rule used and show the arithmetic. A road-sign rule of about 30 ft
+   of reading distance per inch of letter height is 9 m per 2.5 cm
+   [S78]; a research figure for drivers with good vision is up to 40 ft
+   per inch; a conservative shop rule is 1 inch per 10 ft. Convert:
+   height in mm = distance in m x 2.78 (30 ft per inch), x 2.08 (40), x
+   8.33 (1 per 10 ft). Show the range, choose the larger for a name
+   that must be read, and mark the choice as judgment. Done when the
+   letter size is a number with its rule.
+3. Fit. A letter height must fit the panel, the template's keep-clear
+   zones and the landlord's limit. A facade limit on width (for
+   example 8.0 m) wins over the drawing's full width. Done when the
+   mock-up shows the limit as a line.
+4. Template. Place the mark and text on each model's template, clear of
+   sliding doors, fuel flaps, handles and seams. One mock-up per side
+   to scale on a photograph. Outline Arabic text only when the Arabic
+   is final. Done when each model has its own cut-line check.
+5. Language placement. Decide by who sees which side first and by the
+   direction of travel; both languages must read correctly from outside
+   and the Arabic reads right to left on a side that faces the reader.
+   Western digits for the phone unless the client says otherwise. A
+   number not yet confirmed is not shown.
+6. Colour. Use the signed variants only: full colour on light, one
+   colour, reversed on dark. Never brighten or recolour a signed
+   colour to make it "pop". Vinyl colour that misses goes to the
+   Creative Director and a maker's sample; ask the maker about heat on
+   vinyl and laminate.
+7. Fleet plan. Count vehicles by model and panel; price each package
+   per vehicle x count; sum; add VAT; compare with the budget. Show
+   every package against the budget and mark pass or fail: a full
+   wrap for the whole fleet may fail where side and rear graphics
+   pass. Add the facade option the same way, illuminated against not.
+   Done when each combination is on the table.
+8. Back-time. Installer lead time is in working days from approved
+   artwork; count back from the date it must be on; if the answer is
+   already in the past, say so. Today's approval plus the lead time is
+   the earliest date; compare it with the target. Authority and
+   landlord approvals and a moon-sighted date are the client's steps
+   and open risks; never promise the date.
+9. Claims and names. A sign name that differs from the licence name is
+   `to confirm` with the landlord and the authority and is not shown
+   until then. See
+   [halal claims](../frameworks/halal-and-municipality-claims.md).
+10. Electrics for lit letters are the maker's drawing, not ours.
+
+## Decision points
+
+- Maker has no table: use the named rule and say so.
+- Budget fails for the full set: reduce the package, not the legibility.
+- Date already past: tell the owner and offer the client choices: a
+  phased fleet, a lighter package, a later date.
+
+## Quality gate
+
+Distance and read time per panel; letter size with rule; templates
+used; budget table with VAT; back-timed date; claims handled.
+
+## Output
+
+Artwork brief, mock-ups and the back-timed schedule in `design-deliverable`.
+
+## Failure modes
+
+- A phone number set in 60 mm letters on a door the sliding door covers.
+- A mark brightened for the vinyl; the signed colour is lost.
+
+## Effort
+
+One to three days for a fleet and a facade.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.
