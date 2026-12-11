@@ -54,3 +54,15 @@ practitioner material.
 - supports: this host was blocked by the sandbox network (502); the
   terranest.space page is a domain-for-sale notice marked noindex; the
   goodboy-onsol.com host timed out (522)
+
+## S6
+- title: Made in Webflow showcase (3D, animation, scroll, interactions)
+- publisher: Webflow
+- url: https://webflow.com/made-in-webflow
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: The showcase feed under the robots-allowed path
+  /api/v1/marketplace/made-in-webflow/ listed about 200 designs; 109
+  were opened at their live webflow.io address, 57 kept as entries
+  from what was seen. About a third of listed addresses returned 404.

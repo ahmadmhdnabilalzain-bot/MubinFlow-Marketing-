@@ -158,6 +158,14 @@ Layout and system:
   an exhibition, history, explainer or wellness story.
 - [PeachWeb: AI and tech](peachweb-tech.md): read when the brief is AI,
   software or fintech.
+- [Webflow: studios](webflow-studio.md): read when the brief is an
+  agency, studio or personal portfolio [S6].
+- [Webflow: products](webflow-product.md): read when the brief is a
+  product, app or brand launch [S6].
+- [Webflow: stories](webflow-story.md): read when the brief tells a
+  story, an event or a cause [S6].
+- [Webflow: effects](webflow-effects.md): read to pick a single scroll,
+  hover or 3D effect for any brief [S6].
 
 Entries from the other galleries sit in files named
 `<source>-<sector>.md` beside these; the router gains one line per file
