@@ -26,9 +26,10 @@ the client's own words in earlier feedback.
    the page and passes 4.5:1 against the navy; the brief asks for one
    action" [judgment].
 3. Evidence, ranked: (a) the client's own data (analytics, past
-   results); (b) a test you or a person ran; (c) a published rule with
-   a source (WCAG, platform spec, NN/g) [S1][S91]; (d) a benchmark
-   from comparable work; (e) judgment, labelled as judgment.
+   results); (b) a test you or an automated reader ran; (c) a
+   published rule with a source (WCAG, platform spec, NN/g)
+   [S1][S91]; (d) a benchmark from comparable work; (e) judgment,
+   labelled as judgment.
 4. Options: show 2 or 3 routes only when the brief leaves a real
    choice, with a recommendation and its reason; never 8 versions.
 5. Risks and unknowns: what is not tested, what needs `compliance`.

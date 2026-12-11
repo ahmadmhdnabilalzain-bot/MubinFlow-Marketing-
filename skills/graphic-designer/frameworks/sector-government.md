@@ -94,7 +94,7 @@ style; a UAE-wide default is not assumed [unverified].
 ## What goes wrong
 
 - "Refreshing" the logo: stretched, recoloured, shadowed or boxed
-  [S79]. A reviewer overlays the master.
+  [S79]. `packages/image-score` overlays the master.
 - A national-day post on a busy photograph so the wordmark fails
   contrast.
 - Arabic added after English approval, so line breaks and alt text

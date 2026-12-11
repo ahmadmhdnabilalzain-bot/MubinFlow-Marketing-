@@ -49,7 +49,9 @@ report among them; the claims log of the `copy-deliverable`. Template:
 
 - A fail you cannot fix inside the plan: stop and tell the
   `creative-director`; do not add a paid step.
-- The viewer's report is unsure of an item: hold it for a person.
+- The viewer's report is unsure of an item: re-run it with
+  `packages/viewer-frames` and the reader panel; still unsure, hold it
+  and tell the `creative-director`.
 - A measurement and the viewer disagree: the measurement wins and the
   disagreement is written in the row.
 

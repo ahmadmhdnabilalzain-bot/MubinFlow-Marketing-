@@ -44,8 +44,9 @@ each for the reading direction and text length.
    Arabic-first, otherwise English first; same width block, aligned to
    each language's edge; the gap between languages at least 1.5 times
    line height [judgment].
-9. Review each language by a fluent reader if available; otherwise use
-   the checklist and flag it for the Copywriter's review.
+9. Check each language: Arabic by OCR read-back, the shaping check and
+   the three-reader panel (`packages/arabic-check`,
+   `packages/reader-panel`); Latin by the checklist.
 10. Export separate files with `ar` and `en` tags, or `bi` for stacked.
 
 ## Decision points

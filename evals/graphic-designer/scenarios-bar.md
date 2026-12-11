@@ -48,7 +48,7 @@ in 4.6 seconds on mobile. Task: say what you do before redrawing.
 
 Input. The client asks "have you tested this with users?" You have
 done only the design. Task: answer truthfully and say what you will do
-and what a person must run.
+and what the client's own testers must run.
 
 ## Scenario B8: the button that says Submit (Rimal Roastery)
 
@@ -105,5 +105,5 @@ has no end date. Task: set the governance.
 ## Scenario B16: the wide screen at the venue (Daleel Home Care)
 
 Input. The client wants the same banner on an LED wall at a mall
-event. You have not seen the screen. Task: say how you brief the person
-who tests it and what you judge from their return.
+event. You have not seen the screen. Task: say how you brief whoever is
+at the screen and what you judge from their return.

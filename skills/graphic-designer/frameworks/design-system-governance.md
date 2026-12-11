@@ -72,7 +72,8 @@ re-invents.
 - Training: a 30-minute walk for each new person or agent, with one
   exercise; track the first asset's rework.
 - Quarterly review: unused components out, near-duplicates merged,
-  contrast re-measured, Arabic re-read by a fluent reader.
+  contrast re-measured, Arabic re-checked by OCR read-back, the
+  shaping check and the reader panel.
 
 ## Canva and Figma: what each holds
 
