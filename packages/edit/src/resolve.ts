@@ -15,7 +15,8 @@ import { layout, totalFrames } from "./layout";
 import { mixSound } from "./mix";
 import { toOtio } from "./otio";
 import { loudnessOf } from "./probe";
-import { checkRanges, sources, type Refused, type Rendered,
+import { gateRender } from "./render-gate";
+import { type Refused, type Rendered,
   type RenderOptions } from "./render";
 import type { CdlWire, JobStatus, ResolveSession } from "./resolve-api";
 import type { Timeline } from "./timeline";
@@ -110,11 +111,10 @@ async function render(t: Timeline, ro: RenderOptions, o: ResolveOptions):
 Promise<Rendered | Refused> {
   if (ro.mode === "stills") return no("mode", "stills are made by the "
     + "Blender or draft engine; Resolve here renders the film");
+  const gate = await gateRender(t, ro);
+  if ("ok" in gate) return gate;
+  const { ctx } = gate;
   fs.mkdirSync(ro.work, { recursive: true });
-  const ctx = await sources(t, ro.base);
-  if ("ok" in ctx) return ctx;
-  const bad = checkRanges(t, ctx.infos);
-  if (bad.length) return { ok: false, refusals: bad };
   const s = o.session;
   const hello = await s.hello();
   if (!hello.studio) return no("resolve", "DaVinci Resolve Studio is "
