@@ -40,7 +40,7 @@ do with them at the keyboard.
   before-and-after claims beyond what the approver releases.
 - **Order**: draft, claims log, the medical director's written
   approval (Dr Reem at Sahaab), then the Creative Director's
-  sign-off, then client release.
+  acceptance after the gates, then client release (LEDGER 4a).
 
 ## Property (an off-plan or rental advertiser)
 
@@ -92,8 +92,9 @@ the rule is:
 - **Unlicensed parties**: the agency does not promote a product for a
   party that cannot show its licence; stop and escalate.
 - Tax advice (Tharwa) is a different route: no promise of a saving;
-  state the date a rule was checked; the managing partner confirms
-  every rate and deadline.
+  state the date a rule was checked; the claims gate
+  and the dated rule record confirm every rate and deadline; the
+  client's own adviser has the last word.
 
 ## Platform and media rules, all sectors
 

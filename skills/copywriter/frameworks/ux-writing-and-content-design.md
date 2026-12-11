@@ -52,7 +52,7 @@ often skipped or rushed [S101].
 8. **Test with five readers, or hand to the CRO Specialist.** A quick
    check: five people from the audience read the screen and say what
    to do next, in their own words. Where the agent cannot run the
-   session, write the three questions for a person to ask.
+   session, write the three questions for the client to put to their users.
 
 ## Rules for the common strings [S31][S32]
 

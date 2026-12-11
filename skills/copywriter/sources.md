@@ -1030,3 +1030,30 @@
 - supports: diagnose the input before drafting (blank, real voice,
   point edit), read taste out of the input, match a writing sample;
   method only, no text copied
+## S133
+- title: Apple Reinvents the Phone with iPhone
+- publisher: Apple Newsroom
+- url: https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/
+- published: 2007-01-09
+- retrieved: 2026-12-11
+- tier: P
+- supports: news-first opening, quote carrying a view, plain subheads;
+  the name built on an existing pattern
+## S134
+- title: Just Do It (Nike trademark and tagline)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Just_Do_It
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: the line was coined in 1988 at an agency, a plain command
+  with no product claim; used as a studied example
+## S135
+- title: Inverted pyramid (journalism)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Inverted_pyramid_(journalism)
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: most important first, detail in falling order, cut from the
+  bottom; method only

@@ -80,7 +80,8 @@ Media Manager owns the plan and the posting.
    ([screen writing](writing-for-screen.md)).
 9. **Record the choice**: in the copy-deliverable list the lead phrase,
    its source (autocomplete date, keyword-map row or customer
-   quote), and where it appears. Done when a reviewer can find it in
+   quote), and where it appears. Done when the `copy-lint` package
+   can find it in
    all five places.
 
 ## Decision points

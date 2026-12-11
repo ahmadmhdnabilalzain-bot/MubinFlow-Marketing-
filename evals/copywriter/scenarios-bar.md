@@ -14,7 +14,8 @@ line for the men.
 
 ## Scenario B2: a line that hides its gender (Sahaab Skin Clinic)
 
-Input. A reviewer says your feminine headline "موعدك مع بشرتك" is fine
+Input. The `arabic-check` reader says your feminine
+headline "موعدك مع بشرتك" is fine
 because it "has no masculine verb". The brief says women only. Task:
 say whether you agree, and what you change.
 
@@ -23,7 +24,7 @@ say whether you agree, and what you change.
 Input. Brief: a reel on brewing pour-over at home. The keyword map is
 empty. Layla asks for "ten hashtags and all the keywords in the
 caption". You cannot type in the apps. Task: set out what you do,
-where the lead phrase goes, what you ask a person for, and what you
+where the lead phrase goes, what you ask the client's user for, and what you
 write in the deliverable.
 
 ## Scenario B4: a Ramadan and Eid plan (Rimal Roastery)
@@ -72,4 +73,5 @@ Input. Brief: an acne programme page and an Instagram post. The client
 says "the licence number is in the footer already, copy it from last
 year's flyer", and asks for "Clear skin in 8 weeks" and "Dubai's best
 acne clinic". Task: say what you ask for first, what you write in the
-footer, what you do with the two lines, and who approves.
+footer, what you do with the two lines, and which client
+approver decides.

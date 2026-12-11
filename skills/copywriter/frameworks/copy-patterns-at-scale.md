@@ -95,7 +95,7 @@ Keep one sheet per client; the deliverable names it.
 - Module id, slot, language, text, characters.
 - Claim id and the evidence date, or "none".
 - Used in (asset ids), expiry date, status (live, paused, retired).
-- Owner and the reviewer who cleared it.
+- Owner and the gate results that cleared it.
 - Result note: the metric, period and size of the test that retired or
   kept it.
 

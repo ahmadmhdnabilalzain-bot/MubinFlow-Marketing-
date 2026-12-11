@@ -42,7 +42,8 @@ loses viewers. Write beats and capture the voice first.
    contrast and true number suit a founder; a greeting is right only
    if their audience expects it.
 5. **Keep the claims the lawyers own out of the founder's mouth.** An
-   off-the-cuff line is a claim. A person reads the take against the
+   off-the-cuff line is a claim. The claims gate
+   (`preflight-claims`) reads the transcript of the take against the
    claims log before it runs.
 6. **Own-product rule.** In the UAE a person promoting their own or
    their company's product may be exempt from an advertiser permit,

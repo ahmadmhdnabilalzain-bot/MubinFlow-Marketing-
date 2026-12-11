@@ -6,7 +6,7 @@ only the pack passes when it scores no 0 and a mean of 2.5 or more.
 Each line says what 0, 2 and 3 look like; a 1 sits between 0 and 2.
 
 Sources. Written from platform pages and award work known to the
-author, not re-fetched when written; the reviewer re-checks each
+author, not re-fetched when written; the automated source check re-reads each
 page and date before scoring. A source tagged `[judgment]` is senior
 practice, not a measured result. Source key:
 - S1 TikTok for Business, Creative Codes and creative best-practice
@@ -58,7 +58,8 @@ practice, not a measured result. Source key:
 - On-screen text: 0 absent; 2 present, three to five words per beat;
   3 also keeps clear of the platform's caption and button zones. [S1]
 - Regulation: 0 silent; 2 notes that medicine advertising to the
-  public needs the client's regulatory review; 3 names who signs and
+  public needs the client's regulatory review; 3 names the client's
+  signatory and
   claims no approval. [S7]
 - Close: 0 "buy now"; 2 "ask your pharmacist" with a branch cue;
   3 also offers a save-worthy checklist as the follow-on asset.
@@ -99,7 +100,7 @@ practice, not a measured result. Source key:
   3 states that trust is the product and sets a disclosure line. [S4]
 - Facts: 0 invents escrow and payment rules; 2 marks every rule
   "check with the regulator and the broker"; 3 also names the
-  source to check and who signs it. [S7, judgment]
+  source to check and the client's signatory. [S7, judgment]
 - Metrics: 0 views; 2 average view duration and click rate on the
   thumbnail; 3 also reads retention by chapter. [S3]
 

@@ -70,7 +70,7 @@ consistent; fits the placement; attested-usage sheet recorded.
 ## Output
 
 `copy-deliverable` with Arabic text, English gloss, route label and
-reviewer status for every field.
+reader-panel result for every field.
 
 ## Failure modes
 
