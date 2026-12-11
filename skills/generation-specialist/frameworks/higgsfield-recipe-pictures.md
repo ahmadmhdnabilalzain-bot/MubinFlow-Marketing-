@@ -58,17 +58,32 @@ candidates to prove for looks-led stills, not defaults [judgment].
   white keeps.
 - Recraft V4.1: vector, icons, brand colours; give hex values.
 
-## Filled example: 4:5 still (fictional client)
+## The method at work: a 4:5 still (fictional client)
 
-> 4:5, 50 mm lens at waist height, shallow depth. A barista in her
-> thirties (the same woman as image 1: keep the face, short dark hair
-> and the indigo apron) hands a white cup across a wooden counter to the
-> viewer; steam curls from the cup. Matte ceramic cup, polished copper
-> machine behind her, burlap sack at the right. Window light from the
-> left, warm; the street behind the glass is cold blue. Leave the top
-> third of the frame empty for a headline. No text, no logo, no watermark.
+Intent: the viewer is handed a warm cup by someone who knows them.
+Beat: a frozen moment, the cup just offered, steam mid-curl.
 
-Quality `high`, resolution 2k, then check hands and the corners.
+Layer 3, the spec (a still keeps lens, light, setting, subject, end
+state, frame space and limits):
+
+```
+subject:  barista in her thirties = ref 1 | holds: face, short dark
+          hair, indigo apron; matte white cup; copper machine
+action:   hands the cup across the counter to the viewer
+lens:     50 mm, waist height, shallow depth | frame: 4:5
+light:    window, left, warm; street behind glass cold blue
+setting:  wooden counter; burlap sack at right
+end:      steam curling from the cup; top third empty
+limits:   no text, logo or watermark; words are set later
+```
+
+Layer 4 orders the clauses: frame and lens, subject and what holds,
+action, setting, light, empty space, exclusions (rules 4.1, 4.3, 4.4).
+Layer 5, the GPT Image 2.6 dialect: `quality` high, `resolution` 2k,
+ratio in the field, the reference tagged with its role. A Seedream or
+Nano Banana dialect would change only fields and edit syntax, not the
+spec. Layer 6: check hands and the four corners; hands fault means
+change the shot (crop or a simpler grip), not the same words again.
 
 ## Common faults and fixes
 

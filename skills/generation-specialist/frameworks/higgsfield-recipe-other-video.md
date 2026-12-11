@@ -28,13 +28,15 @@ with a test clip.
   accent"); material rules for 2D-in-3D paper cut-outs ("flat cut-out
   figures, no 3D rendering"); shot windows (SHOT 1, 0 to 2 s) with hard
   cuts; tactile materials (torn layered paper, letterpress) [S89].
-- Filled example (10 s, fictional): "Palette lock: cream paper, charcoal
-  line, one copper accent. All figures are flat paper cut-outs with
-  torn edges; nothing is rendered in 3D. SHOT 1, 0 to 3 s: a cut-out
-  barista slides a cut-out cup across a cut-out counter; hard cut.
-  SHOT 2, 3 to 6 s: close, the cup steams as three paper wisps.
-  SHOT 3, 6 to 10 s: wide, the counter fills with cut-out cups, one
-  copper. Sound: paper rustle, a soft bell. No words."
+- The method at work (10 s, fictional): the sample's idea is a palette
+  lock, a fixed beat and one sound per material (layers 2 and 3),
+  not its words. Spec: one accent (copper) on cream and charcoal; flat
+  paper figures, nothing in 3D (what holds); a cut every 3 s; three
+  shots (a cut-out cup slides, a close of paper steam, a wide of a
+  counter filling with cups, one copper); sound: paper rustle, a soft
+  bell; no words. Grammar: look and holds first, then shot windows,
+  then sound and exclusions. Dialect: MiniMax H3 reads shot windows
+  with seconds; set 2K and the ratio in fields.
 - Faults: warping where tiles multiply; feet clipping planks; a box
   floating on landing. Keep multiplication small and slow.
 

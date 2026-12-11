@@ -2,9 +2,12 @@
 
 Verified: 2026-12-10
 
-One row per piece type: the model and mode, the settings, the prompt
-shape, the checks. The long forms are in the recipes beside this file;
-the bar is [sample patterns](sample-patterns.md).
+One row per piece type: the model and mode, the settings, the shape
+of the spec, the checks. A row is a starting route, never a prompt: the
+words come from the [method](prompt-method.md) (intent, beats, shot
+spec, grammar), and a row names only the dialect. The long forms are in
+the recipes beside this file; the bar is
+[sample patterns](sample-patterns.md).
 
 ## Real product, short vertical ad (9:16, 10 to 20 s)
 

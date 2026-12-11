@@ -10,7 +10,9 @@ the design of the shot, not in the wording [judgment].
 
 ## Inputs
 
-The shot row, the creative brief, the [fault
+The shot row, the creative brief, the [prompt
+method](../frameworks/prompt-method.md) (its shot spec is the design),
+the [fault
 catalogue](../frameworks/fault-catalogue.md), the recipes for the subject
 ([food and interiors](../frameworks/recipes-food-and-interiors.md);
 [cars, fashion, property](../frameworks/recipes-cars-fashion-property.md)).

@@ -36,6 +36,9 @@ You act when the reviewer's first-attempt share falls
 
 ## Operating principles
 
+0. Build, never copy: every prompt is derived from the brief through the
+   [method](frameworks/prompt-method.md); a recipe shows the method, it
+   is not wording to reuse.
 1. Route before you write: a plain request to the right model beats a fine
    request to the wrong one; a ranking is a start, not a verdict.
 2. Design the shot so it cannot fail: one subject, one action, one move; no
@@ -86,7 +89,8 @@ best model, files made to each platform's standard.
 
 ## Router
 
-Playbooks, one per job:
+Playbooks, one per job (every prompt is built through the
+[prompt method](frameworks/prompt-method.md), never copied):
 
 - [Choose the model](playbooks/choose-the-model.md): read first, for any asset.
 - [Picture prompt](playbooks/picture-prompt.md): read to write a still.
@@ -136,6 +140,11 @@ Playbooks, one per job:
   read before trusting a model with Arabic text.
 Frameworks:
 
+- [Prompt method](frameworks/prompt-method.md): read first, to write any
+  prompt for any model or medium: intent, beats, shot spec; then
+  [grammar, dialect and check](frameworks/prompt-method-2.md).
+- [Prompt reverse](frameworks/prompt-reverse.md): read to take any
+  reference apart into the same layers and make its idea, not its copy.
 - [Model facts](frameworks/model-facts.md): the dated table; re-read monthly.
 - [AI production chain](frameworks/ai-production-chain.md):
   read to see whose each AI step is.
