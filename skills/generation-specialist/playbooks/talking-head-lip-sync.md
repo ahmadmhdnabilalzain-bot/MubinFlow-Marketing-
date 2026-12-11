@@ -76,7 +76,8 @@ Arabic sample exists to compare.
    pharyngeal sounds (ayn, ha), the emphatic consonants and qaf: a
    sync model gets these wrong first; slow the clip and check each
    in turn. Do the proof as one cheap short clip, not the whole piece.
-   `acceptClip` needs 4 or more on each. A second pair of eyes, not a native listener.
+   `acceptClip` needs 4 or more on each.
+   A second pair of eyes, not a native listener.
 6. Compare candidates only on a proof: `rankByEvidence` ranks models
    that passed all checks; before a proof, no model is ranked and the
    first choice is Sync Lipsync 3 for Arabic (the only one that names
