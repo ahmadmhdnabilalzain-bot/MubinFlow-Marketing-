@@ -55,7 +55,7 @@ detectors or platform labels; labelling rules live in
 ## Definition of done
 
 - A benchmark paragraph, the routes tried and the kill note exist.
-- The score sheet is filled by someone other than the maker, with
+- The score sheet is filled by an automated reader other than the maker, with
   no 0 on any line and a total at or above the pass mark.
 - Every slop tell found is fixed or has a reason on file.
 - Arabic work carries an attested-usage note ([Arabic slop](slop-arabic.md)).
