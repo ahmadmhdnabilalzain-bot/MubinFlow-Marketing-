@@ -43,6 +43,7 @@ describe("one client, intake to an approved content calendar", () => {
       settings: { idleSeconds: 1 }, log: () => undefined });
     const loops = [runWorker({ db: h.db, now: h.time.ms,
       handlers: h.queue.handlers, id: "worker-0", slots: 4, idleMs: 100,
+      budgetFallback: h.config.queue.dailyBudgetMicros,
       settings: h.queue.settings }, stop.signal),
     (async () => { while (!stop.signal.aborted) {
       await svc.tick();
