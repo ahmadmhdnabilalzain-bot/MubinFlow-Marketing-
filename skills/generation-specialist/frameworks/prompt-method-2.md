@@ -3,7 +3,9 @@
 Verified: 2026-12-10
 
 Continues [part 1](prompt-method.md) (intent, beats, shot spec). Sample
-rows are cited by file and number in `docs/benchmarks/higgsfield/`.
+rows are cited by file and number in `docs/benchmarks/higgsfield/`;
+support and contradictions per rule are in
+[the evidence](prompt-method-evidence.md).
 
 ## Layer 4: grammar
 
@@ -44,19 +46,23 @@ for every family; it never names a field or a setting of one model.
 8. **Rule 4.8: edits say what stays, then the one change.** "Keep
    everything exactly the same; change only the outfit" (P35,
    `samples-pictures-4.md`). Why: an edit with no lock redraws the
-   frame.
+   frame. Rows: a lock alone did not lower identity faults (25 per
+   cent either way); the strong edits pair it with references and
+   the right tool (VI11 to VI15, P35, P36); VI10 failed outright.
 9. **Rule 4.9: sound goes inside the beat.** A cue per cut (SE01,
    OT06); a pairing of each camera move with its sound (the FLUX
    row, `samples-other-video-3.md`).
-10. **Rule 4.10: length by need.** Faults per clip rose with prompt
-    length: about 1.5 under 1,000 characters, 2.3 over 2,000
-    (`sample-patterns.md`). The long anchor works because each line
-    is a spec field; padding is not.
+10. **Rule 4.10: length by need.** One line per spec field; length
+    follows the number of shots and parts. Do not pad. The rows do
+    not show length causing faults: faults per clip rise with clip
+    length, and per second of clip longer prompts show fewer faults
+    ([evidence](prompt-method-evidence.md)).
 
 ### What never to write
 
 - Genre or quality words standing in for a field: "cinematic",
-  "epic", "stunning", "8K masterpiece".
+  "epic", "stunning", "8K masterpiece". Beside fields the word is
+  harmless (28 rows use it; same faults); the harm is a missing field.
 - A request for words, logos, signs or Arabic lettering from a model.
 - A count of crowds or small objects.
 - "No" lists as the only control: say what is present first; the
@@ -153,4 +159,7 @@ wins and the recipe is reworked.
   headers say so), so a 9 against an 8.5 means little. Use faults and
   held lines.
 - Rule 4.10 against the anchor's 1,500 words: both hold; length is
-  the number of spec fields, not words.
+  the number of spec fields, not words. The older faults-by-length
+  figure in `sample-patterns.md` is not borne out on all 216 rows.
+- Hand faults in stills: the older note says nearly half; the rows
+  show 14 of 61 and 3 of 18 (hands and fingers alone, 10 of 61).

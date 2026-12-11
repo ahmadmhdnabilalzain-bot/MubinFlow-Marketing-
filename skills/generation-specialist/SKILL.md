@@ -143,6 +143,8 @@ Frameworks:
 - [Prompt method](frameworks/prompt-method.md): read first, to write any
   prompt for any model or medium: intent, beats, shot spec; then
   [grammar, dialect and check](frameworks/prompt-method-2.md).
+- [Prompt method evidence](frameworks/prompt-method-evidence.md): read
+  to see how far the 216 sample rows support each rule.
 - [Prompt reverse](frameworks/prompt-reverse.md): read to take any
   reference apart into the same layers and make its idea, not its copy.
 - [Model facts](frameworks/model-facts.md): the dated table; re-read monthly.

@@ -6,7 +6,9 @@ Use for any prompt, for any media and any model. A prompt is never
 copied; it is built from the brief in six layers, and only the last two
 depend on the model. Part 2 is
 [grammar, dialect and check](prompt-method-2.md); taking a reference
-apart is [prompt reverse](prompt-reverse.md). Rows cite the sample
+apart is [prompt reverse](prompt-reverse.md). How far the rows support
+each rule, and where they contradict it, is in
+[the evidence](prompt-method-evidence.md). Rows cite the sample
 files in `docs/benchmarks/higgsfield/` by file and sample number (for
 example `samples-seedance.md` SE01). The layer rule: each layer holds
 only what it can decide, and nothing is written in a lower layer that
@@ -58,8 +60,11 @@ beats as cause then effect, in order, with a rough length each.
   wall comes alive as a shadow and helps, ending on the stitch
   finished. Why: a model orders events by the order of words; a
   cause written first happens first.
-- **Rule 2.3: one arc per clip.** Two arcs in one clip lose one
-  (`fault-catalogue.md` fault 19). A film is many clips, each one arc.
+- **Rule 2.3: one arc per take.** Two arcs in one take lose one
+  (`fault-catalogue.md` fault 19). The rows qualify it: 29 long
+  multi-shot rows (HA01 to HA09, CI01 to CI03, SE02 to SE04) average
+  mark 8.5 and 2.2 faults a clip, so many beats in one clip work if
+  each beat is one arc and the faults are expected and checked.
 - **Rule 2.4: choose the join between beats.** A match on one colour,
   one shape, one sound, or a pose handed over. Rows: SE01 (matches on
   red and on circles: eye to lamp, plate to vinyl); OT06
@@ -115,6 +120,9 @@ it is marked unknown, never filled by a guess.
    temperature. Rule 3.5: one source per shot, kept the same across
    the shots of one piece (fault 14). Rows: P01 (cold dawn skylight,
    warm horizon); P35 (`samples-pictures-4.md`) soft high-key studio.
+   For stills add which way shadows fall and the ground colour that
+   bounces into them: shadow and reflection mismatch is the commonest
+   still light fault (P11, P24, P36, P44).
 6. **Setting.** Place, era, materials, scale markers. Rule 3.6: sell
    scale with things of known size (a bus shelter, a taxi), not
    "huge" (`sample-patterns.md`, point 2; P01's five-metre pillar
@@ -136,6 +144,22 @@ it is marked unknown, never filled by a guess.
     visible weight, because the spec gave position but not the cause
     of the tilt. A reference fixes what it looks like, not what it
     does.
+    In the rows a reference did not lower identity faults (23
+    against 25 per cent) and VI10 shows one ignored: prove the use on
+    a test clip.
+
+### Rules the rows add
+
+- **N1 Palette discipline.** State the palette, the leading colour and
+  its ground, once per piece (74 rows credit it; OT06, P31, P47).
+- **N2 One focal contrast.** Name what the eye lands on first in each
+  shot and what it contrasts against (73 rows; CI01, HA03, P01).
+- **N3 Surfaces.** Name two or three materials and one finish (48
+  rows; OT07, HA06, P35).
+- **N4 Corners.** A stray seal, signature or sign can appear unasked
+  (P14, P18, P32, P40); ask for none, then look.
+- **N5 Prove the unusual.** A frozen moment or a swap on moving
+  objects can fail whole (A18, VI10); test one clip first.
 
 ### Spec as data
 
