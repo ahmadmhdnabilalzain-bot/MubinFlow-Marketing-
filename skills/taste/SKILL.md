@@ -87,6 +87,10 @@ detectors or platform labels; labelling rules live in
 - [Score sheet](score-sheet.md): read when judging, and at hand-off.
 - [Sources](sources.md): the sources behind the ideas here.
 
+- [Logos and identities, studied](library/logos/index.md): read
+  when making or judging a logo, wordmark, monogram or bilingual
+  mark.
+
 ## Routing from agents
 
 Load this pack when making or judging work, then link back to the
