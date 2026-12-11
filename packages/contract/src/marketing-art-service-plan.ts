@@ -8,9 +8,8 @@ import {
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 
-/** The routes sold alone; the marketing route has its project plan. */
-export const MarketingServiceRoute = z.enum(["logo", "website", "profile"]);
-export type MarketingServiceRoute = z.infer<typeof MarketingServiceRoute>;
+// The routes sold alone; the marketing route has its project plan.
+import { MarketingServiceRoute } from "./marketing-product-service-order";
 
 const Deliverable = z.strictObject({
   kind: text(1, 120),

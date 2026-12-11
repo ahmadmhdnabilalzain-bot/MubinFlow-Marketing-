@@ -439,6 +439,7 @@ export const MARKETING_ARTIFACTS = [
       "cro-specialist",
       "crm-email-specialist",
       "web-developer",
+      "logo-designer",
     ],
     reviewers: [],
     signOff: "account-manager",

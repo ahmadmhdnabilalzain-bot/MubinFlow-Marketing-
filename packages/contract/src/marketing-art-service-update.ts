@@ -7,7 +7,7 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
-import { MarketingServiceRoute } from "./marketing-art-service-plan";
+import { MarketingServiceRoute } from "./marketing-product-service-order";
 
 const Step = z.strictObject({
   what: text(1, 300),

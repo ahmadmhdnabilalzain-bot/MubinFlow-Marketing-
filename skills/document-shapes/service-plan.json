@@ -451,7 +451,7 @@
         "required": ["field", "basis"],
         "additionalProperties": false
       },
-      "__schema19": {"type": "string", "enum": ["logo", "website", "profile"]},
+      "__schema19": {"type": "string", "enum": ["website", "logo", "profile"]},
       "__schema20": {
         "type": "object",
         "properties": {

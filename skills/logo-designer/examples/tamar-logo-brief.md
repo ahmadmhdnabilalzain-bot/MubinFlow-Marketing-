@@ -5,6 +5,8 @@
 - Author: `logo-designer`
 - Status: in review
 - Built from: `client-brief` v1
+- Sign-off: `creative-director`, Not known: date, set when the creative director
+  signs off after review
 
 ## The business
 

@@ -4170,7 +4170,8 @@ named role; until approved it is shown to nobody.
 
 ### What else you handle
 
-- You consume: `project-plan`, `sop`, `service-plan`, `meeting-notes`.
+- You consume: `client-brief`, `project-plan`, `sop`, `service-plan`,
+  `meeting-notes`.
 - You review: none.
 - You sign off: none.
 - You approve: none.

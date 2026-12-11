@@ -1,0 +1,154 @@
+ROLE: WORKER
+
+# Brief: round 35 (follow-ups from rounds 31 to 34)
+
+Rounds 31 to 34 are merged. Each unit below closes something a worker
+reported as not done, or a gap the case study found. Owner rules that
+bind every unit: right first time and weak work forbidden
+(`LEDGER.md` 4eb), no dead ends (4ea), the five set-up items are tick
+boxes, not questions (4br), a glance at the social pages a business
+itself links is allowed (4ec), public social figures come from
+`public_read` (4bu, 4cf), no claim of compliance, certification or
+regulator acceptance anywhere.
+
+## Rules for every unit
+
+- Touch only the files your unit names; in a shared file add lines,
+  do not rewrite others' lines. Run `npm run gen` after a change that
+  feeds generated files and commit the output. Lines at most 80
+  characters, files about 300 lines, functions about 30. British
+  spelling. Arabic marked for the attested-usage check (4cx). No
+  client names; all examples fictional.
+- Write the failing test first from the case named, then the fix.
+- Checks: `node tools/check-lines.mjs`; `pnpm install
+  --frozen-lockfile`; `node tools/validate-pack.mjs --all`;
+  `npm run -s gen:check`; root `npm run typecheck`;
+  `node --test tools/*.test.mjs`; `npm run -s typecheck` and
+  `npx vitest run` in every package you change. Read and report.
+- Time limit 150 minutes. Branch `claude/r35-<unit id, lower case>`.
+  Push only there; no pull request. Report to session
+  `session_013JoX2f6CmJZ8tHqNeYqcwr` with `send_message`: what you
+  changed, the checks and results, and what is not done.
+
+## AS2. Social assessment: read first, "not assessed" last
+
+AS1 made "not assessed, no access" the path for social pages. That is
+wrong. The order is: (1) public figures through `public_read` (4bu)
+when a key is set; (2) one glance at each profile the business itself
+links (4ec: one page load, as a person clicks it, no further links, no
+collection of posts or figures, no log-in; a sign-in wall is recorded,
+not worked around); (3) only what neither gives is `notAssessed`,
+with the reason and who can give it. Add a source value `glance` to
+the assessment's evidence so a row can say what was seen at a glance
+(bio, verified mark, follower count shown on the page, last post
+date, languages used) and mark it as one look, not insights. GL1
+builds the glance itself; you only use its name. Files:
+`packages/contract/src/marketing-assessment.ts` and its tests,
+`packages/marketing/src/marketing/services/toolhost-coverage.ts` and
+its tests, the `assess-new-client` playbook and `assessment-social`
+template AS1 changed (find them with `git log -p` on AS1's commit).
+
+## GL1. The glance
+
+Add a `glance` mode to `web_capture`: given a profile address that the
+client's own site links (checked: the address must appear as a link
+on a page of the client's site read in this task), load that one page
+once in the real browser, dismiss a cookie or sign-in prompt only by
+its close button, take one screenshot and the visible text, and stop.
+Robots rules are not read for this one load (4ec); every other read
+still obeys them. Never fill a form, never log in, never follow a
+link, never scroll for more posts. A sign-in wall returns
+`signInWall: true` and what was visible. One load per profile per
+task; 1 request a second per host. Files: `packages/web-capture/`,
+the `web_capture` input in `packages/contract/src/` (the file that
+holds it), its toolhost handler in `packages/marketing/`, their
+tests. Do not edit `toolhost-docs.ts` (SZ1 splits it).
+
+## LO1. Onboarding order and assessments in scope
+
+The case study found the onboarding order contradicts the artifact
+dependencies (a step asks for a document that is made later), and
+that assessments are made for services the client has not bought.
+Make the order follow the dependencies in `org/artifacts.json` (a
+test that fails when a step needs an artifact made after it), and
+make the assessment set follow the services in scope on the signed
+brief or order (an assessment for an unsold service is not made; the
+win-plan may still name it as an upsell, marked as such). Files:
+the orchestrator step files in `packages/marketing/src/marketing/
+services/` (`orchestrator-steps.ts` and its neighbours, not
+`assumed-facts.ts`), their tests, the `client-onboarding` playbooks
+other than `assess-new-client`, and lines added to its SKILL.md.
+
+## AF1. Agent files: the role first
+
+Built agent files are about 3,800 lines with the role at the end, and
+each repeats the whole protocol. Change `tools/build-agents.mjs` so a
+file starts with the role (who, reports to, what it makes, what it
+must never do), then its pack router, then one short protocol
+digest with a link to `protocol/operating-protocol.md`, not a copy.
+Keep every tool line and the no-shell rule. Test: the role is in the
+first 40 lines; no file over 600 lines; every tool still listed.
+Files: `tools/build-agents.mjs`, `tools/build-agents.test.mjs`, the
+generated `agents/*/agent.md`, and the runner test only if a count
+changes.
+
+## CF3. A plain "guarantee"
+
+CF2 compares promises with the client's own terms but does not catch a
+plain "guarantee", "guaranteed" or "ضمان" next to a refund policy that
+limits it. Make each hold with the reason, and keep "1-year
+manufacturer warranty" (a stated, limited warranty) passing when the
+terms say the same. Files: `packages/engine/src/marketing/
+preflight-terms.ts` and its test, a line in
+`skills/compliance/promises-and-own-terms.md`.
+
+## RO2. Routes: what RO1 left
+
+The logo route is still `available: false`, though the logo pack now
+exists: flip it and make the route check prove it. Add the product
+screens for the service routes, the release classes for logo files
+(use `re-export-signed-off-logo` already in
+`org/release-policy/logo-designer.json`), the pay step SO1 needs in
+the product definition (an order is paid before work starts, LEDGER
+4ea and SO1's `service-rules.ts`), and a costing line for each route
+in the costing pack. Files: `tools/lib/routes.mjs`,
+`tools/lib/check-routes.mjs`, `tools/lib/product.mjs`,
+`tools/lib/gen-product.mjs`, their tests, `org/release-policy/`,
+`skills/costing-analyst/`, generated output.
+
+## HW1. Host wiring
+
+Wire into the production host what the packages now offer: SO1's
+`orderMove` with `serviceTerms` passed through; Telr from
+`packages/pay-telr` as the payment vendor; the site-host and
+site-integration capabilities from `packages/site-deploy` and
+`packages/site-runtime`; PS1's `marketingAssumptionReopens` called
+when a client's answer replaces an assumed fact. Every live call stays
+behind its key and the existing approval; with no key the host says
+what is missing (no dead end). Files: `apps/web/` host files
+(`host-prod/` and neighbours) and their tests only.
+
+## WP2. Web developer pack: the teardown notes
+
+WP1 started before the site teardown (`docs/benchmarks/
+site-teardown/ts1.md`) was merged. Read it and add what the web
+developer pack lacks: the techniques only (never a copy of any site),
+each with its open tool (4dx: no GSAP) and a test of done. Files:
+`skills/web-developer/` only.
+
+## SZ1. Two files over size
+
+`packages/marketing/src/marketing/services/toolhost-docs.ts` and
+`docs/link/mubinflow.md` are well over 300 lines. Split each by
+subject into files under 300 lines with no change of content or
+behaviour; fix every import and link. Files: those two, the new
+files, and imports of `toolhost-docs.ts`.
+
+## PR1. The protocol after consult, lessons and meetings
+
+Read `protocol/operating-protocol.md` whole. Consult (9b), meetings
+(9c), lessons and the assumed path were added by separate units. Make
+the numbering, cross-references and run-bound rules agree, remove
+repeats, and keep every rule. A test in `tools/` checks that every
+"section N" reference points at a heading that exists. Files: the
+protocol, the new test.

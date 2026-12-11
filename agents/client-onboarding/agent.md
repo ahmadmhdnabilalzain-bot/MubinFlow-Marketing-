@@ -4155,8 +4155,8 @@ named role; until approved it is shown to nobody.
     `project-manager`, `account-manager`, `seo-specialist`,
     `operations-manager`, `managing-director`, `arabic-editor`, `copywriter`,
     `graphic-designer`, `social-media-manager`, `ppc-specialist`,
-    `cro-specialist`, `crm-email-specialist`, `web-developer` (one Hand-off row
-    for each)
+    `cro-specialist`, `crm-email-specialist`, `web-developer`, `logo-designer`
+    (one Hand-off row for each)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `access-checklist`: Account access and asset checklist
