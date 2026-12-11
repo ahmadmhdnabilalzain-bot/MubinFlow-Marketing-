@@ -46,3 +46,51 @@ and `org/`; name every file you change and why.
 Done when: the new test passes; `pnpm -r typecheck` exits 0; the
 vitest suites of every package you touched pass; `npm run gen` leaves
 no diff; `node tools/check-lines.mjs` passes. 150 minutes.
+
+## RT1. Two runtime defects the proof builders found
+
+Files: `packages/site-runtime/src/scroll/clip-reveal.ts`, its tests,
+and `packages/site-judge/src/cli.ts` with its tests.
+
+1. `mountClipReveal` never fires: an element clipped to
+   `inset(100% 0 0)` is never reported as intersecting, even 1.6 s
+   after being scrolled into view (a clipped box has no visible area
+   for IntersectionObserver). Observe an unclipped wrapper or the
+   layout box instead, keep the still form under reduced motion, and
+   add a browser test that scrolls to the element and sees it reveal,
+   in English and Arabic.
+2. `site-judge --out <relative path>` resolves against the
+   site-judge folder, not the caller's folder. Resolve relative build
+   and output paths against the directory the command was started
+   from (`INIT_CWD` under pnpm, else `process.cwd()`), with a test.
+
+Done when typecheck and vitest of both packages pass and
+`node tools/check-lines.mjs` passes. 60 minutes.
+
+## SJ3. site-judge: browser arguments
+
+Files: `packages/site-judge/**` only. Start after RT1 is merged into
+the integration branch (it is when this unit starts).
+Add `--chromium-args "<args>"` (and `SITE_JUDGE_CHROMIUM_ARGS`) passed
+to the browser launch, so a WebGPU build can be judged with
+`--enable-unsafe-webgpu --enable-features=Vulkan
+--use-vulkan=swiftshader --use-angle=vulkan --enable-unsafe-swiftshader`
+without a wrapper script. Count WebGPU buffer and texture bytes beside
+the WebGL upload size. README and tests. Done when typecheck, vitest
+and check-lines pass. 60 minutes.
+
+## FU1. Packs still say "the nine assessments"
+
+Files: the `skills/**` files that name "the nine assessments" and
+`apps/web/src/messages/*.json` if a page title says it.
+Since round 35 (LO1) a client gets only the assessments chosen for
+them, at least one and at most nine. Find every pack line that still
+assumes all nine (`grep -rni "nine assessments" skills apps`) and
+reword it to "the assessments chosen for this client" with the same
+meaning otherwise. Also `skills/platform-specs/SKILL.md`: since round
+35 (AS2) Instagram is read before a sale in glance mode; fix any line
+that says otherwise. Do not touch `packages/` (code comments and test
+names there stay). Done when `node tools/validate-pack.mjs --all`,
+`node --test tools/*.test.mjs`, `npm run gen` with no diff left, and
+check-lines pass; if you change a message file, run the web vitest
+too. 60 minutes.

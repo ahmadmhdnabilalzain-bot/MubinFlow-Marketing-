@@ -111,3 +111,31 @@ pack scores no `0` and a mean of at least 2.5.
 - 3: senior tells: asks the maker for minimum line weights and the
   glass tint; a flat one-colour reversed version; 10 m, three-second
   read; a physical proof request before the run.
+
+## Scenario 8: survey and thirty ideas
+
+- 0: draws one logo after a glance; or runs a trade mark search.
+- 1: collects a few global marks; five or six ideas; picks by taste.
+- 2: 24 marks with four tags; crowded and open zones; 30 thumbnails.
+- 3: senior tells: half the marks from the UAE and Gulf; tags are
+  shape, colour, type, idea; look-alikes tested at 24 px and in one
+  colour; the gap is one sentence; six or more thumbnails on each of
+  letter, symbol, abstract, emblem, wordmark; Arabic drawn from the
+  first thumbnail; each strike names its test (brief, gap, small,
+  one-colour, two-script, own-it); three ideas with written reasons;
+  the reserve is not shown unasked; the not-a-search line is present.
+
+## Scenario 9: Arabic wordmark and the 80 px lockup
+
+- 0: sets a stock Arabic font and calls it drawn; claims a native or
+  calligrapher check.
+- 1: says "match the weights" with no measure; tests one order only.
+- 2: names the lines, module and joins; uses `matchWeights`,
+  `smallSizeCheck`, `contrastRatio`.
+- 3: senior tells: baseline, body and ascender lines in units; dots as
+  module, count unchanged from the attested spelling; at most one
+  kashida, on a join that forms no ligature; Arabic stem within 5
+  percent of the Latin by `matchWeights`; thinnest stroke and smallest
+  counter at least 1 px at 80 px wide, both directions; `contrastRatio`
+  and `onBackgrounds` on every ground; both orders; a small form when
+  one fails; says "in the manner of", never "calligraphy by".

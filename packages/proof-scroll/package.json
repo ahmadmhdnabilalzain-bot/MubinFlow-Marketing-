@@ -1,0 +1,23 @@
+{
+  "name": "@payroll/marketing-proof-scroll",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+    "test": "vitest run --passWithNoTests",
+    "build": "tsx scripts/build.ts",
+    "judge": "tsx ../site-judge/src/cli.ts dist --out .cache/judgement"
+  },
+  "dependencies": {
+    "@payroll/marketing-site-runtime": "workspace:*"
+  },
+  "devDependencies": {
+    "@fontsource/amiri": "5.3.1",
+    "@fontsource/cormorant-garamond": "5.3.1",
+    "@types/node": "22.20.7",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.63.0",
+    "tsx": "4.23.15"
+  }
+}

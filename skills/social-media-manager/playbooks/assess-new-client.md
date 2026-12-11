@@ -2,8 +2,8 @@
 
 ## Trigger
 
-The `client-brief` is signed off and the host starts the nine
-assessments side by side. You write `assessment-social`; the Account
+The `client-brief` is signed off and the host starts the assessments
+chosen for this client side by side. You write `assessment-social`; the Account
 Manager signs it. No insights, no admin right and no inbox of the
 client's is connected yet. You judge what any visitor can see on the
 public channels and say where that sight ends.

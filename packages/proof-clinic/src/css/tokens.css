@@ -1,0 +1,63 @@
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/fraunces-latin-500-normal.woff2") format("woff2");
+  font-weight: 500; font-display: swap;
+}
+@font-face {
+  font-family: "Plex";
+  src: url("/assets/fonts/ibm-plex-sans-latin-400-normal.woff2")
+    format("woff2");
+  font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "Plex";
+  src: url("/assets/fonts/ibm-plex-sans-latin-600-normal.woff2")
+    format("woff2");
+  font-weight: 600; font-display: swap;
+}
+@font-face {
+  font-family: "PlexAr";
+  src: url("/assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2")
+    format("woff2");
+  font-weight: 400; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "PlexAr";
+  src: url("/assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2")
+    format("woff2");
+  font-weight: 600; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+:root {
+  --ivory: #f7f3ec;
+  --paper: #fffdf9;
+  --ink: #0d2f2e;
+  --ink-2: #3d5755;
+  --teal: #0f5c58;
+  --teal-d: #0a4441;
+  --mist: #e4eee9;
+  --sand: #ece3d2;
+  --line: #d9cfbd;
+  --gold: #8a5a1f;
+  --ok: #1d6b3a;
+  --bad: #a4262c;
+  --f-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-body: "Plex", system-ui, "Segoe UI", Roboto, sans-serif;
+  --step--1: clamp(0.82rem, 0.8rem + 0.1vw, 0.9rem);
+  --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.1rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.5rem, 1.3rem + 1vw, 2.1rem);
+  --step-3: clamp(1.9rem, 1.5rem + 2vw, 3rem);
+  --step-4: clamp(2.3rem, 1.6rem + 3.4vw, 4.2rem);
+  --gap: clamp(1rem, 0.7rem + 1.4vw, 1.75rem);
+  --space: clamp(2.5rem, 1.5rem + 4vw, 5.5rem);
+  --radius: 14px;
+  --measure: 62ch;
+}
+
+:lang(ar) {
+  --f-display: "PlexAr", "Plex", system-ui, sans-serif;
+  --f-body: "PlexAr", "Plex", system-ui, sans-serif;
+}

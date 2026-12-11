@@ -76,3 +76,4 @@ export {
   type PassHandle, type PassState, type Post, type PostPlan, type PostWant,
   type ShaderSpec,
 } from "./shaders";
+export * as scrollTimeline from "./scroll-timeline";

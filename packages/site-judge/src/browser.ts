@@ -2,14 +2,28 @@ import { chromium, type Browser, type BrowserContext, type Page }
   from "playwright-core";
 import { findChromium } from "../../site-look/src/chromium";
 import { INIT_SCRIPT } from "./inpage";
-import type { Locale, Viewport } from "./types";
+import { PHONE_PROFILE as PP, type Locale, type Viewport }
+  from "./types";
 
-export async function launch(path?: string): Promise<Browser> {
+/** Split a quoted-argument string such as `--a --b="c d"` into args. */
+export function splitArgs(s: string | undefined): string[] {
+  const out: string[] = [];
+  for (const m of (s ?? "").matchAll(/(?:[^\s"']+|"[^"]*"|'[^']*')+/g))
+    out.push(m[0].replace(/"([^"]*)"|'([^']*)'/g, "$1$2"));
+  return out;
+}
+
+const BASE_ARGS = ["--no-sandbox", "--use-gl=angle",
+  "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+  "--ignore-gpu-blocklist"];
+
+/** Extra args come last, so they win over the defaults. */
+export async function launch(path?: string, extra: string[] = [])
+  : Promise<Browser> {
   const exe = path ?? findChromium();
   if (!exe) throw new Error("no Chromium found; set MARKETING_SITE_CHROMIUM");
-  return chromium.launch({ executablePath: exe, args: [
-    "--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader",
-    "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+  return chromium.launch({ executablePath: exe,
+    args: [...BASE_ARGS, ...extra] });
 }
 
 export interface Opened { ctx: BrowserContext; page: Page;
@@ -18,7 +32,8 @@ export interface Opened { ctx: BrowserContext; page: Page;
 const LOCAL = /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//;
 
 export async function open(b: Browser, v: Viewport, l: Locale,
-  o: { video?: string; reduced?: boolean; noGL?: boolean }):
+  o: { video?: string; reduced?: boolean; noGL?: boolean;
+  throttle?: boolean }):
   Promise<Opened> {
   const ctx = await b.newContext({
     viewport: { width: v.width, height: v.height },
@@ -36,6 +51,7 @@ export async function open(b: Browser, v: Viewport, l: Locale,
   await ctx.addInitScript(INIT_SCRIPT);
   if (o.noGL) await ctx.addInitScript("window.__noGL = true;");
   const page = await ctx.newPage();
+  if (o.throttle) await throttle(ctx, page);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => {
@@ -48,4 +64,15 @@ export async function open(b: Browser, v: Viewport, l: Locale,
     try { total += (await r.body()).length; } catch { /* redirect */ }
   });
   return { ctx, page, errors, bytes: () => ({ total, requests }) };
+}
+
+/** CPU slowed 4 times, 1.6 Mbps down, 150 ms round trip. */
+async function throttle(ctx: BrowserContext, page: Page): Promise<void> {
+  const cdp = await ctx.newCDPSession(page);
+  await cdp.send("Emulation.setCPUThrottlingRate",
+    { rate: PP.cpuSlowdown });
+  await cdp.send("Network.enable");
+  await cdp.send("Network.emulateNetworkConditions", { offline: false,
+    latency: PP.rttMs, downloadThroughput: PP.downKbps * 1000 / 8,
+    uploadThroughput: PP.upKbps * 1000 / 8 });
 }

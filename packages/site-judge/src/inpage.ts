@@ -3,7 +3,9 @@
 // uploads to WebGL. Everything stays in the page.
 export const INIT_SCRIPT = `(() => {
   const j = window.__judge = { lcp: null, cls: 0, dts: [], on: false,
-    glBytes: 0, glContexts: 0 };
+    glBytes: 0, glContexts: 0, gpuBytes: 0, gpuBuffers: 0,
+    gpuTextures: 0,
+    ev: {} };
   try {
     new PerformanceObserver((l) => {
       for (const e of l.getEntries()) j.lcp = e.startTime;
@@ -12,6 +14,13 @@ export const INIT_SCRIPT = `(() => {
       for (const e of l.getEntries())
         if (!e.hadRecentInput) j.cls += e.value;
     }).observe({ type: 'layout-shift', buffered: true });
+    new PerformanceObserver((l) => {
+      for (const e of l.getEntries()) {
+        if (!e.interactionId) continue;
+        j.ev[e.interactionId] = Math.max(j.ev[e.interactionId] || 0,
+          e.duration);
+      }
+    }).observe({ type: 'event', durationThreshold: 16, buffered: true });
   } catch (_) {}
   let last = 0;
   const tick = (t) => {
@@ -37,6 +46,27 @@ export const INIT_SCRIPT = `(() => {
     wrap(C.prototype, 'bufferData', buf);
     wrap(C.prototype, 'texImage2D', tex);
     wrap(C.prototype, 'texStorage2D', (a) => a[3] * a[4] * 4);
+  }
+  const bpp = (f) => /64/.test(f) ? 8 : /^(r8|stencil8)/.test(f) ? 1
+    : /^(rg8|r16)/.test(f) ? 2 : /^(bc|etc|astc)/.test(f) ? 1 : 4;
+  const dim = (s) => Array.isArray(s) ? s
+    : [s.width || 1, s.height || 1, s.depthOrArrayLayers || 1];
+  const gpu = self.GPUDevice && self.GPUDevice.prototype;
+  if (gpu) {
+    const cb = gpu.createBuffer, ct = gpu.createTexture;
+    gpu.createBuffer = function (d) {
+      try { j.gpuBytes += d.size || 0; j.gpuBuffers++; } catch (_) {}
+      return cb.call(this, d);
+    };
+    gpu.createTexture = function (d) {
+      try {
+        const [w, h, l] = dim(d.size), m = d.mipLevelCount || 1;
+        j.gpuBytes += Math.round(w * h * (l || 1) * bpp(d.format || '')
+          * (m > 1 ? 4 / 3 : 1));
+        j.gpuTextures++;
+      } catch (_) {}
+      return ct.call(this, d);
+    };
   }
   const gc = HTMLCanvasElement.prototype.getContext;
   HTMLCanvasElement.prototype.getContext = function (t, ...r) {

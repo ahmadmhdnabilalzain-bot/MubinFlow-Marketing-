@@ -8,9 +8,10 @@ description: Quality Reviewer. Quality Reviewer knowledge pack for a UAE
   and auditing a finished film (opening, pace, sound, captions, end, loudness,
   delivery profile), reading the viewer's report, writing a refusal the maker
   can act on at once, holding and releasing, sampling in bulk, keeping the share
-  accepted at the first attempt, and the bar of the field's five leaders without
-  rubber-stamping or perfectionism. Load when a generation plan, an attempt, a
-  design deliverable or a finished film needs a verdict.
+  accepted at the first attempt, the bar of the field's five leaders without
+  rubber-stamping or perfectionism, and blind comparison with reference sets by
+  calibrated judges. Load when a generation plan, an attempt, a design
+  deliverable or a finished film needs a verdict.
 model: claude-fable-5-2
 skills:
   - "../../skills/quality-reviewer"

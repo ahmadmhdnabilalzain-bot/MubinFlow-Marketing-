@@ -2,12 +2,12 @@
 
 Verified: 2026-12-06
 
-**Trigger**: the `research-dossier` and all nine assessments are signed
-for a client whose `client-brief` is signed.
-**Inputs**: `client-brief`, `research-dossier`, `assessment-social`,
-`assessment-copy`, `assessment-design`, `assessment-arabic`,
-`assessment-search`, `assessment-paid`, `assessment-conversion`,
-`assessment-lifecycle`, `assessment-website`.
+**Trigger**: the `research-dossier` and all the assessments chosen for
+the client are signed, for a client whose `client-brief` is signed.
+**Inputs**: `client-brief`, `research-dossier`, and the chosen ones of
+`assessment-social`, `assessment-copy`, `assessment-design`,
+`assessment-arabic`, `assessment-search`, `assessment-paid`,
+`assessment-conversion`, `assessment-lifecycle`, `assessment-website`.
 **Output**: `agency-recommendation`
 ([template](../templates/agency-recommendation.md)); six reviewers
 (marketing-strategist, marketing-analyst, project-manager,
@@ -20,16 +20,17 @@ the summary, in one line.
 
 ## Steps
 
-1. **Read all eleven, in this order**: brief, dossier, then the nine
-   assessments. Write one line for each assessment: what it found
-   first, and what it could not judge. Done when the nine lines exist
-   and you could say each in a sentence aloud.
+1. **Read them all, in this order**: brief, dossier, then the
+   assessments chosen for the client. Write one line for each
+   assessment: what it found first, and what it could not judge. Done
+   when each chosen assessment has its line and you could say each in
+   a sentence aloud.
 2. **Refuse a gap.** If one assessment is not signed, or is signed but
    its `looked` rows are all `given`, do not write. Ask its maker's
    signer to return it, or write to the managing-director that the
    recommendation waits. A discipline with nothing to find still
-   writes its assessment; its digest says so. Done when nine versions
-   are named.
+   writes its assessment; its digest says so. Done when every chosen
+   assessment has a version named.
 3. **Lay the findings side by side.** List every `high` finding with
    its maker. Mark where two makers point at the same thing (the
    slow booking page seen by the website and conversion makers) and
@@ -50,7 +51,7 @@ the summary, in one line.
    pointing to the dossier's findings, not repeating them. It must be
    one the client's owner could repeat to a partner. Done when it
    names a cause, not a list.
-7. **Write `whatWeSaw`.** One row for each of the nine: discipline,
+7. **Write `whatWeSaw`.** One row for each chosen assessment: discipline,
    maker, a digest of two sentences, the assessment's version. The
    digest says what was found and what could not be judged. The host
    refuses a missing discipline; so do you.
@@ -166,8 +167,8 @@ content that makes no such claim does not wait.
   and never a placeholder: do not compute with it, carry the "Not
   known:" and who is asked into your own document, and say what the
   work does meanwhile.
-- Fewer than nine signed assessments: stop; do not send reviewers a
-  partial draft.
+- Fewer signed assessments than were chosen: stop; do not send
+  reviewers a partial draft.
 - The client's media budget is not stated: each tier's total is the
   sum of its lines; the ask includes the budget as a ceiling.
 - Two assessments name the same fix: one programme action, both
@@ -179,7 +180,7 @@ content that makes no such claim does not wait.
 
 ## Quality gate
 
-- All nine disciplines in `whatWeSaw`, each with a version.
+- Every chosen discipline in `whatWeSaw`, each with a version.
 - No sentence promises a result, a rank, a return or a date of
   arrival of one.
 - Every tier's plan stays inside the sizing answer for its sum and

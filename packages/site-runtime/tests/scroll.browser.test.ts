@@ -120,3 +120,20 @@ describe("right to left", () => {
     await c.close();
   });
 });
+
+describe("clip reveal on scroll", () => {
+  for (const lang of ["en", "ar"]) {
+    it(`reveals clipped boxes once scrolled into view (${lang})`,
+      async () => {
+        const { c, p, errors } = await open(`/scroll.${lang}.html`);
+        const clip = p.locator(".clip").first();
+        expect(await clip.evaluate((e) =>
+          (e as HTMLElement).style.clipPath)).not.toBe("");
+        await clip.scrollIntoViewIfNeeded();
+        await p.waitForFunction(() => (document.querySelector(".clip") as
+          HTMLElement).style.clipPath === "", undefined, { timeout: 3000 });
+        expect(errors).toEqual([]);
+        await c.close();
+      });
+  }
+});

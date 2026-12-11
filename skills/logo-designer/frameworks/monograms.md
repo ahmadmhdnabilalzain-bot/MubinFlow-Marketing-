@@ -29,7 +29,7 @@ mean either.
    initial, medial and final shapes; a single letter in a mark uses its
    isolated form, or the initial form of the first letter of the name.
    Record which form and why. A single letter alone is allowed in a
-   mark; a whole word is shaped with `shapeArabic` and never typed as
+   mark; a whole word is shaped with `outlineText` and never typed as
    separate letters [S25].
 4. Build on the construction grid inside a keyline frame (circle,
    square, rounded square): see construction and grids.
@@ -40,7 +40,10 @@ mean either.
 7. Test as a favicon (16 and 32 px), an avatar crop (circle), a stamp
    (one colour) and an embroidery sketch (one colour, thicker).
    `smallSizeCheck` in `packages/vector-kit` renders the 16, 24, 32 and
-   96 px set and flags lost detail.
+   80 px set and flags lost detail. For a one-letter Arabic monogram,
+   `outlineLetter(fontId, letter, form, size)` draws the letter in its
+   isolated, initial, medial or final form (right-joining letters have
+   only isolated and final); record the form chosen.
 8. Keep the monogram in the system: same stroke, same corner, same
    colours as the lockup, so it reads as the same brand.
 

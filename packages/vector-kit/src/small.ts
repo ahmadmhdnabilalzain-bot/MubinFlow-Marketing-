@@ -1,90 +1,141 @@
-// Small-size check: render at set sizes and flag what is lost against the
-// largest render. Detail is lost when a stem falls under a pixel, when
-// separate marks (dots, letters) fuse, or when a counter closes.
-import { type Raster, renderPng } from "./render";
+// Small-size check: render at set sizes and flag what is lost. Stroke,
+// gap and counter widths are measured in both directions on one large
+// render and scaled to each size; marks and counters are counted on the
+// real render at each size, so fusing shows up where it happens.
+import { binary, components, percentile, runs, type Grid,
+  type Run } from "./measure";
+import { type Raster, renderPng, renderPngWidth } from "./render";
 
-export const SIZES = [16, 24, 32, 96] as const;
+export const SIZES = [16, 24, 32, 80] as const;
+/** Height in px of the render the widths are measured on. */
+export const MEASURE_PX = 400;
 
-export type Flag = "stem-too-thin" | "marks-fused" | "counters-closed";
+export type Flag = "stem-too-thin" | "marks-fused" | "counters-closed"
+  | "gap-too-thin" | "counter-too-small";
 
 export type SizeReport = {
-  size: number; minStemPx: number; marks: number; counters: number;
-  flags: Flag[];
+  /** Pixels along `axis`: the height, or the width for a width test. */
+  size: number; axis: "height" | "width";
+  /** Thinnest stroke in px: the smaller of the two directions. */
+  minStemPx: number; minStrokeHPx: number; minStrokeVPx: number;
+  /** Narrowest paper between two inks, or null if there is none. */
+  minGapPx: number | null;
+  /** Smallest enclosed counter, as its narrowest width; null if none. */
+  minCounterPx: number | null;
+  marks: number; counters: number; flags: Flag[];
 };
 
-type Grid = { w: number; h: number; ink: Uint8Array };
+export type SmallOptions = {
+  /** Also test the mark at these widths in px (a lockup at 80 px wide).
+   *  Each is reported with `axis: "width"`. */
+  widths?: readonly number[];
+};
 
-function binary(r: Raster, cut = 128): Grid {
-  const ink = new Uint8Array(r.width * r.height);
-  for (let i = 0; i < ink.length; i++) {
-    ink[i] = r.rgba[i * 4 + 3]! >= cut ? 1 : 0;
+type Geometry = { strokeH: number; strokeV: number;
+  gap: number | null; counter: number | null };
+
+const LOW = 0.03;
+
+/** Anti-aliasing edge: a run this short, at the measure size, is noise. */
+const EDGE_PX = 2;
+
+/** Narrowest gap as an eye reads it. A counter (paper walled in on all
+ *  sides) reads at its body: the median run across it, in the direction
+ *  where it is narrower, so a round counter is not judged by the thin
+ *  chords where its curve meets a row. Open paper between two inks reads
+ *  at its nearest approach: the low percentile of its bounded runs, with
+ *  anti-aliasing edge runs dropped. Null if there is no such paper. */
+function narrowestGap(g: Grid): number | null {
+  const c = components(g, 0);
+  const bounded = (d: "h" | "v") =>
+    runs(g, 0, d, c.labels).filter((r) => r.bounded);
+  const h = bounded("h"), v = bounded("v");
+  const found: number[] = [];
+  for (let id = 0; id < c.count; id++) {
+    const mine = (r: Run) => r.id === id;
+    const lens = [h, v].map((l) => l.filter(mine).map((r) => r.len))
+      .filter((l) => l.length);
+    if (!lens.length) continue;
+    if (c.border[id]) {
+      const open = lens.flat().filter((n) => n > EDGE_PX);
+      const low = percentile(open, LOW);
+      if (low !== null) found.push(low);
+    } else found.push(Math.min(...lens.map(median)));
   }
-  return { w: r.width, h: r.height, ink };
+  return found.length ? Math.min(...found) : null;
 }
 
-/** Count connected regions of `value` (4-connected); background regions
- *  touching the border are the outside and are not counted. */
-function regions(g: Grid, value: 0 | 1): number {
-  const seen = new Uint8Array(g.ink.length);
-  let n = 0;
-  for (let s = 0; s < g.ink.length; s++) {
-    if (seen[s] || g.ink[s] !== value) continue;
-    const outside = flood(g, seen, s, value);
-    if (value === 1 || !outside) n++;
-  }
-  return n;
+function lowest(list: { len: number }[]): number | null {
+  return percentile(list.map((r) => r.len), LOW);
 }
 
-function flood(g: Grid, seen: Uint8Array, start: number, v: number): boolean {
-  const stack = [start];
-  seen[start] = 1;
-  let outside = false;
-  while (stack.length) {
-    const i = stack.pop()!, x = i % g.w, y = (i / g.w) | 0;
-    if (x === 0 || y === 0 || x === g.w - 1 || y === g.h - 1) outside = true;
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
-      const nx = x + dx, ny = y + dy;
-      if (nx < 0 || ny < 0 || nx >= g.w || ny >= g.h) continue;
-      const j = ny * g.w + nx;
-      if (!seen[j] && g.ink[j] === v) { seen[j] = 1; stack.push(j); }
-    }
-  }
-  return outside;
+function median(v: number[]): number {
+  return percentile(v, 0.5) ?? 0;
 }
 
-/** Stem width in px: the 10th percentile of horizontal ink run lengths,
- *  read from the antialiased coverage. Only trusted on a large render,
- *  where edge fringes are small against the stem. */
-function minStem(r: Raster): number {
-  const runs: number[] = [];
-  for (let y = 0; y < r.height; y++) {
-    let run = 0;
-    for (let x = 0; x <= r.width; x++) {
-      const a = x < r.width ? r.rgba[(y * r.width + x) * 4 + 3]! / 255 : 0;
-      if (a > 0.05) run += a; else if (run > 0) { runs.push(run); run = 0; }
-    }
+/** Narrowest width of each enclosed counter, then the smallest of them. */
+function smallestCounter(g: Grid): number | null {
+  const c = components(g, 0);
+  const h = runs(g, 0, "h", c.labels), v = runs(g, 0, "v", c.labels);
+  let best: number | null = null;
+  for (let id = 0; id < c.count; id++) {
+    if (c.border[id]) continue;
+    const mine = (r: { id: number }) => r.id === id;
+    const w = Math.min(median(h.filter(mine).map((r) => r.len)),
+      median(v.filter(mine).map((r) => r.len)));
+    if (best === null || w < best) best = w;
   }
-  runs.sort((a, b) => a - b);
-  return runs.length ? runs[Math.floor(runs.length * 0.1)]! : 0;
+  return best;
 }
 
-function measure(r: Raster, size: number) {
+function geometry(r: Raster): Geometry {
   const g = binary(r);
-  return { size, minStemPx: minStem(r), marks: regions(g, 1),
-    counters: regions(g, 0) };
+  return { strokeH: lowest(runs(g, 1, "h")) ?? 0,
+    strokeV: lowest(runs(g, 1, "v")) ?? 0,
+    gap: narrowestGap(g), counter: smallestCounter(g) };
 }
 
+function count(r: Raster) {
+  const g = binary(r);
+  const ink = components(g, 1).count;
+  const paper = components(g, 0);
+  return { marks: ink,
+    counters: paper.border.filter((touches) => !touches).length };
+}
+
+function scaled(v: number | null, size: number): number | null {
+  return v === null ? null : (v * size) / MEASURE_PX;
+}
+
+function report(r: Raster, axis: "height" | "width", size: number,
+  geo: Geometry, ref: { marks: number; counters: number },
+  minPx: number): SizeReport {
+  const now = count(r), flags: Flag[] = [];
+  const sh = scaled(geo.strokeH, r.height)!;
+  const sv = scaled(geo.strokeV, r.height)!;
+  const gap = scaled(geo.gap, r.height), cn = scaled(geo.counter, r.height);
+  const stem = Math.min(sh, sv);
+  if (stem < minPx) flags.push("stem-too-thin");
+  if (gap !== null && gap < minPx) flags.push("gap-too-thin");
+  if (cn !== null && cn < minPx) flags.push("counter-too-small");
+  if (now.marks < ref.marks) flags.push("marks-fused");
+  if (now.counters < ref.counters) flags.push("counters-closed");
+  return { size, axis, minStemPx: stem, minStrokeHPx: sh,
+    minStrokeVPx: sv, minGapPx: gap, minCounterPx: cn, ...now, flags };
+}
+
+/** Test at each height in `sizes` and, with `opts.widths`, at each width.
+ *  Widths follow the heights in the result. */
 export async function smallSizeCheck(svg: string,
-  sizes: readonly number[] = SIZES, minStemPx = 1): Promise<SizeReport[]> {
-  const rasters = await Promise.all(sizes.map((s) => renderPng(svg, s)));
-  const ms = rasters.map((r, i) => measure(r, sizes[i]!));
-  const ref = ms[ms.length - 1]!;
-  return ms.map((m) => {
-    const flags: Flag[] = [];
-    m.minStemPx = (ref.minStemPx * m.size) / ref.size;
-    if (m.minStemPx < minStemPx) flags.push("stem-too-thin");
-    if (m.marks < ref.marks) flags.push("marks-fused");
-    if (m.counters < ref.counters) flags.push("counters-closed");
-    return { ...m, flags };
-  });
+  sizes: readonly number[] = SIZES, minPx = 1,
+  opts: SmallOptions = {}): Promise<SizeReport[]> {
+  const big = await renderPng(svg, MEASURE_PX);
+  const geo = geometry(big), ref = count(big);
+  const widths = opts.widths ?? [];
+  const [hs, ws] = await Promise.all([
+    Promise.all(sizes.map((s) => renderPng(svg, s))),
+    Promise.all(widths.map((w) => renderPngWidth(svg, w)))]);
+  return [
+    ...hs.map((r, i) => report(r, "height", sizes[i]!, geo, ref, minPx)),
+    ...ws.map((r, i) => report(r, "width", widths[i]!, geo, ref, minPx))];
 }
