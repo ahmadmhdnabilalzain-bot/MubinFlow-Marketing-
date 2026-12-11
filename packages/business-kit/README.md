@@ -124,7 +124,8 @@ rows). Files: `forms*.ts`; tests: `tests/forms*.test.ts`.
 ## Not done
 
 - No IDML, INDD, AI or EPS; no PDF/X-1a or X-4 (the brand kit's X-3
-  only); no spot-colour layers; no stamp or seal artwork; no brochure, folder, roll-up or social kit.
+  only); no spot-colour layers; no stamp or seal artwork; no
+  brochure, folder, roll-up or social kit.
 - The registered fonts are Bold only, so body text is set in Bold.
 - DOCX and PPTX were read back as files, not opened in Word, Google
   Docs or PowerPoint; the Arabic slide still needs that check.
