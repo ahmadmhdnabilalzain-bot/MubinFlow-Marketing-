@@ -4,10 +4,10 @@ Branch `claude/kb-client-onboarding`. Facts checked on 2026-12-06.
 
 ## What was built
 
-A role pack with 8 playbooks, 11 frameworks, 3 templates, 4 examples
-(on all four fixture clients), 2 checklists, `uae.md`, `tools.md` and
-`sources.md` (36 sources), plus 10 eval scenarios and a rubric in
-`evals/client-onboarding/`.
+A role pack with 9 playbooks, 14 frameworks, 3 templates, 5 examples,
+3 checklists, `uae.md`, `tools.md` and `sources.md` (36 sources), plus
+the eval scenarios, rubrics and question sets in
+`evals/client-onboarding/` (seven files).
 
 ## Coverage map
 
@@ -30,10 +30,11 @@ A role pack with 8 playbooks, 11 frameworks, 3 templates, 4 examples
 
 ## Checks
 
-- `node tools/validate-pack.mjs skills/client-onboarding`: one expected
-  `length` failure, for `sources.md` (no line limit applies to it).
+- `node tools/validate-pack.mjs skills/client-onboarding`: PASS (38
+  files, 36 sources, no deferred links).
 - `node tools/check-lines.mjs`: pass.
-- Seven links to shared packs are deferred until those packs merge.
+- Every pack file is reachable from the router in `SKILL.md`; no link
+  is dead; every source in `sources.md` is cited by a pack file.
 
 ## What remains
 
@@ -89,3 +90,19 @@ Branch `claude/mb-small-closes`.
 
 Update 2026-12-10 (V-research): NMA advertiser permit and visitor permit
 pages read. No permit lead-time claim in this pack; nothing to change.
+
+## Finishing pass (round 58)
+
+Checked by automated readers: the pack validator, the line check, a
+link and router scan, and a source-citation scan. No file was removed
+and no source line was removed. The skill matrix
+`docs/standards/skill-matrix-client-onboarding.md` now carries a
+"Taught in" field on every row (version 2) and its note on calls and
+contracts matches the pack, which takes the intake as files, links and
+notes. Counts above were refreshed.
+
+Left open: lines that say a person does a step, reported and not
+rewritten: `playbooks/kickoff-meeting.md` (the live meeting is run by
+the account manager), `playbooks/baseline-snapshot.md` (a person or
+tool pulls visibility numbers), and `examples/visibility-baseline-worked.md`
+(a person runs the tool and the prompt set).

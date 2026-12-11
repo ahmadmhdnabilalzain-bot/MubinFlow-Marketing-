@@ -1,8 +1,9 @@
 # Skill matrix: client onboarding
 
-Version 1, 2026-12-11. Owner directions: `LEDGER.md` 4en (mastery, a
+Version 2, 2026-12-11 (round 58 finishing pass: a Taught in field per
+row). Owner directions: `LEDGER.md` 4en (mastery, a
 measured proof per skill). Round 39, unit MX1. The shape is that of
-`skill-matrix-web.md`: seven fields per row, and `built` means a proof
+`skill-matrix-web.md`: eight fields per row, and `built` means a proof
 could be run today with the tool named and its pass line read from
 the output. Knowledge in a pack alone is at most `partly built`.
 
@@ -26,9 +27,12 @@ Today no row has had that last step.
 
 Re-marked in round 49 (audit): the engine, marketing, intake-reader,
 signup, field-library and reader-panel suites were run and passed.
-Ledger 4er stands: no person is in the loop. The pack still speaks of
-calls, a kickoff meeting and a signed contract (`tools.md` says the
-product has none); those rows are judged on the on-screen flow.
+Ledger 4er stands: no person is in the loop. The pack takes the
+client's intake as files, links and notes, with no discovery call; the
+kick-off meeting is the account manager's and the pack only prepares
+it. `tools.md` says the product has no e-signature; those rows are
+judged on the on-screen flow. "Taught in" names the pack files that
+teach each row; rows with product code say so.
 
 ## Summary of state
 
@@ -48,6 +52,10 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
 - Backed by: skills/client-onboarding/playbooks/triage-qualify-enquiry.md,
   skills/client-onboarding/frameworks/qualification-and-budget-ratios.md,
   skills/client-onboarding/examples/tharwa-triage.md
+- Taught in: the fit test and decline reasons in
+  `triage-qualify-enquiry.md`; cost per result against the goal in
+  `qualification-and-budget-ratios.md`; a worked qualify-with-conditions
+  in `tharwa-triage.md`.
 - Gap: no scored run; no real enquiry set.
 
 ### CO02. Questions and discovery
@@ -66,6 +74,9 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
   packages/engine/tests/marketing/brief-routes.test.ts,
   packages/engine/tests/marketing/assumed-path.test.ts,
   skills/client-onboarding/frameworks/question-design.md
+- Taught in: fewest-questions design in `question-design.md`; sector
+  and service banks in `question-banks.md`; ask-once or assume in
+  `discovery-interview.md`; the route to an answer in `assumed-path.md`.
 - Reference: Mom Test question method; IPA discovery practice.
 
 ### CO03. Reading what the client sends
@@ -83,6 +94,9 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
   packages/intake-reader/tests/read.test.ts,
   packages/intake-reader/tests/order.test.ts,
   skills/client-onboarding/playbooks/collect-access-assets.md
+- Taught in: reading the client's files into brief fields in
+  `write-client-brief.md` and `collect-access-assets.md`; what the brief
+  template holds in `templates/client-brief.md`.
 - Gap: the text, sheet and Word reads run keyless and pass (14 tests).
   A scanned page or a picture needs the model; its live test is
   skipped, so that half is proven on recorded answers only.
@@ -102,6 +116,10 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
   packages/engine/tests/marketing/regulated.test.ts,
   skills/client-onboarding/frameworks/risk-flags.md,
   skills/client-onboarding/frameworks/data-protection-at-intake.md
+- Taught in: the flags and the hold rule in `risk-flags.md`; licence
+  and permits in `uae.md`; what to refuse or route in
+  `data-protection-at-intake.md`.
+
 
 ### CO05. Goal, ceiling and expectations
 
@@ -116,6 +134,10 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
 - Backed by: skills/client-onboarding/frameworks/goal-and-ceiling.md,
   skills/client-onboarding/frameworks/expectations-14-days.md,
   packages/engine/tests/marketing/expectation.test.ts
+- Taught in: number, ceiling and lead definition in
+  `goal-and-ceiling.md`; first-fourteen-day expectations in
+  `expectations-14-days.md`; the unknown-field route in
+  `assumed-path.md`.
 - Gap: counts are proven; the note has no reader trial.
 
 ### CO06. Access and asset collection
@@ -131,6 +153,11 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
 - Backed by: skills/client-onboarding/frameworks/platform-access-models.md,
   skills/client-onboarding/templates/access-checklist.md,
   skills/client-onboarding/examples/daleel-access-checklist.md
+- Taught in: the access model per platform and the password rule in
+  `platform-access-models.md`; the list in
+  `templates/access-checklist.md`; chasing in
+  `collect-access-assets.md`; a finished list in
+  `daleel-access-checklist.md`.
 - Gap: no trial against a real account set-up. Fourteen connect-*
   packages hold the link code and tests; none ran on a live account.
 
@@ -146,6 +173,9 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
 - Backed by: skills/client-onboarding/playbooks/baseline-snapshot.md,
   skills/client-onboarding/examples/visibility-baseline-worked.md,
   packages/engine/tests/marketing/figures.test.ts
+- Taught in: the three visibility numbers and the tracking check in
+  `baseline-snapshot.md`; a finished one in
+  `visibility-baseline-worked.md`.
 - Gap: no re-find trial against live pages. The projection, rivals
   study and phase-1 page exist (see CO11) but run on recorded data.
 
@@ -162,6 +192,10 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
 - Backed by: skills/client-onboarding/playbooks/kickoff-meeting.md,
   skills/client-onboarding/checklists/pre-handoff.md,
   skills/client-onboarding/examples/rimal-onboarding-pack.md
+- Taught in: the kick-off agenda in `kickoff-meeting.md`; the hand-off
+  test in `handoff-quality.md`; `pre-handoff.md` and
+  `signoff-review.md`; a finished pack in `rimal-onboarding-pack.md`;
+  the welcome in `welcome-and-setup.md`.
 - Gap: no fresh-agent trial.
 
 ### CO09. Arabic-first onboarding
@@ -177,6 +211,9 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
   skills/client-onboarding/uae.md,
   packages/reader-panel/tests/panel.test.ts,
   packages/arabic-check/tests/check.test.ts
+- Taught in: language, numerals and message norms in `uae.md`; the
+  Arabic welcome in `welcome-and-setup.md`; Arabic fields in
+  `templates/client-brief.md`.
 - Gap: faults are detected by code (run, pass); the reader panel and
   the machine Arabic checks exist and pass on recorded answers. No
   Arabic intake has been run end to end and read live (waits for the
@@ -198,6 +235,10 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
   packages/signup/src/callback.ts,
   packages/pay-telr/src/verify.ts,
   packages/pay-stripe/src/index.ts
+- Taught in: the scope and approver check in
+  `contract-scope-handoff.md`; counts and rounds in
+  `scope-and-rounds.md`; what the product does and does not have in
+  `tools.md`. Sign-up and payment are product code, not taught here.
 - Gap: signup (21 tests) and pay-telr (28 pass, 1 skipped) pass on
   fakes; no payment was taken on a live Telr or Stripe account; the
   terms text has no legal review and claims none.
@@ -219,6 +260,10 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
   packages/engine/tests/marketing/targets.test.ts,
   packages/host-prod/src/study.ts,
   packages/pilot/src/page-phase1.ts
+- Taught in: the baseline and competitor record in
+  `baseline-snapshot.md` and `competitors-and-customers.md`; the
+  sign-off check in `signoff-review.md`. Field study and targets belong
+  to the strategist and analyst packs.
 - Gap: field-library (24) and the engine tests pass on recorded data;
   no live map or platform read; the places carry no handles, so a
   rival's own figures are read only where a handle is given.
@@ -240,5 +285,8 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
   packages/marketing/src/marketing/services/intake-guard-secrets.ts,
   packages/marketing/tests/marketing/secrets-never.test.ts,
   skills/client-onboarding/frameworks/data-protection-at-intake.md
+- Taught in: data taken only for a stated purpose and NDAs in
+  `data-protection-at-intake.md`; licence and signatory facts in
+  `uae.md`; secrets never kept in `collect-access-assets.md`.
 - Gap: the guards pass; the licence read of a scanned page is live
   only; no check that the TRN or licence number matches a register.
