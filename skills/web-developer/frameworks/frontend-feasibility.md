@@ -5,7 +5,7 @@ design that someone says is "impossible" or "easy". It
 turns knowing HTML, CSS and a little JavaScript into decisions about
 what can be built, at what cost.
 
-Verified: 2026-12-10
+Verified: 2026-12-11
 
 ## What a senior can do without help
 
@@ -57,13 +57,46 @@ Examples a senior knows by heart:
 
 - Sticky header, accordion, tabs, sliders: CSS and a little script;
   moderate if accessible. Use native `<details>` first.
-- Scroll-linked animation, video backgrounds: moderate to hard; costly
-  in LCP and battery; usually refuse on a paid page.
+- Scroll-linked animation, video backgrounds, 3D and WebGL: moderate to
+  hard. Go further, within budgets (next section); never refuse the
+  craft, change the route when a budget would break.
 - Mega menu, filter and search on a catalogue: hard on a builder; use
   the platform's own search.
 - Real-time availability, payments, login: server work; use a
   platform app or an API, never fake it in the front end.
 - Pixel-perfect on every device: not a goal; consistent and robust is.
+
+## Creative web: go further, within budgets
+
+A client who asks for a 3D hero, a scroll story or a moving type scene
+gets it, built the lightest way that still wows. A budget that would
+break is a reason to change the route, never to say no. Tools:
+[open motion stack](open-motion-stack.md). Assets:
+[3D asset rules](3d-asset-rules.md). Failure paths:
+[fallbacks and right-to-left](scene-fallbacks-and-rtl.md).
+
+1. **Still first.** The hero is a real image or poster that is the LCP
+   element and tells the story alone. Motion and 3D arrive after it.
+2. **Lightest route first**: CSS and View Transitions, then a video
+   loop, then Motion, then a three.js scene. Move down only when the
+   job needs it. [judgment]
+3. **Weight budgets** (starting numbers, measured in the build):
+   hero under 1 MB (poster plus first paint assets); whole page under
+   3 MB on first load; 3D code, models and textures deferred until
+   after first paint and after the poster shows. A 3D page writes its
+   own second budget in the build file; the 100 KB script line in
+   [performance budget](performance-budget.md) holds for the page
+   shell, not the lazy scene. [judgment]
+4. **Three fallbacks, always built**: no WebGL, a slow phone, and
+   reduced motion. Each has a screenshot in the `qa-report`.
+5. **Words stay in HTML.** Headline, price, phone and call to action
+   are real text. Arabic in motion follows the
+   [right-to-left rules](scene-fallbacks-and-rtl.md).
+6. **Measure on a throttled phone profile**; a person runs the real
+   device pass and the agent reports the number. [judgment]
+
+Rate the element after the route is chosen: a CSS scroll scene is
+Moderate; a lazy three.js hero with fallbacks is Hard, planned in days.
 
 ## JavaScript habits that matter
 
