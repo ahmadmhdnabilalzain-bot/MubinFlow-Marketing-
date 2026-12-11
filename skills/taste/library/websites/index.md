@@ -65,14 +65,16 @@ means both language pages were seen; the scroll video is of the English page.
 | [Jumeirah](gulf-jumeirah.md) | hotel group | D P V, EN AR |
 | [Experience AlUla](gulf-experience-alula.md) | destination | D P V, EN AR |
 | [Emirates NBD](gulf-emirates-nbd.md) | bank | D P V, EN AR |
+| [Al Rajhi Bank](gulf-alrajhi.md) | bank, part study | D P V, EN AR |
 | [Mashreq NEO](gulf-mashreq-neo.md) | digital bank | D P V, EN AR |
 | [stc](gulf-stc.md) | telecom and shop | D P V, EN AR |
 | [Jarir Bookstore](gulf-jarir.md) | electronics shop | D P V, EN AR |
 | [Almarai](gulf-almarai.md) | food and dairy brand | D P V, EN AR |
+| [Bateel](gulf-bateel.md) | luxury food shop | D P, EN AR |
 | [Mediclinic Middle East](gulf-mediclinic.md) | hospital group | D P V, EN AR |
 | [Cleveland Clinic Abu Dhabi](gulf-ccad.md) | hospital | D P V, EN AR |
 | [ALBAIK](gulf-albaik.md) | restaurant chain | D P V, EN AR |
-| [Shawarmer](gulf-shawarmer.md) | restaurant ordering | D P V, EN only |
+| [Shawarmer](gulf-shawarmer.md) | restaurant ordering | D P V, EN AR |
 | [Kudu](gulf-kudu.md) | restaurant, contrast piece | D P V, EN AR |
 
 ## Ten patterns that separate the top from the average
