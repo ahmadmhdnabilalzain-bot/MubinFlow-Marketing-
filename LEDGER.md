@@ -3296,3 +3296,14 @@ The owner's words are in
   The galleries are studied for technique only, under the robots and
   no-copy rules (4ed); a gallery closed to agents is studied through
   what the owner shares.
+
+### 4em. Client zero waits for a real web developer (owner, 2026-12-11)
+
+- **Owner**: "no dont bring the client zero design forward. You
+  basically didnt build him properly still. I would say he is 5%
+  built at best case rating after watching those samples"
+- **Meaning**: the client-zero design (4ei to 4ek) is not started
+  early. The web developer agent is rated by the owner at about 5% of
+  the 4el standard; building it to that standard comes first: the
+  design library and runtime blocks (round 36) and the rounds that
+  follow. Client zero starts only once the build is done.
