@@ -2,28 +2,30 @@
 
 ## START HERE
 
-- This repository holds an AI marketing agency for UAE businesses: 27
-  agents, each with a senior-level knowledge pack, an org chart, a
-  client workflow, and the core of a self-serve product. It will link
-  into the MubinFlow platform as the "Social media and digital
-  marketing" module group.
-- A new lead reads, in this order: `CLAUDE.md`; this file ("Next
-  step" at the end is the current state);
-  `docs/handover/2026-12-06-session-summary.md` (the conversation so
-  far, the owner's turn on media, what is in flight);
-  `LEDGER.md` (every owner decision; later sections override
-  earlier ones; 4er to 4ew are the newest);
-  `docs/briefs/s3-media-in-flight.md`.
-- The integration branch is `claude/gallant-ptolemy-ow2xx9`. `main` holds
-  the work: the lead opens a pull request from the integration
-  branch and merges it once its own checks and the pull request's
-  quick check pass (`LEDGER.md` 4bb, 4co). Pull request 10 is the
-  next one; after a merge the integration branch is moved forward
-  to `main`.
-- The way of working is in `CLAUDE.md`: a lead session plans, briefs,
-  monitors, reviews and merges; Sonnet 5.5 sub-sessions build.
-- A new account cannot reach the old account's sub-sessions: their
-  work is on their branches; see the summary for what to check.
+**Read this section, then "State at the end of 11 December 2026" and
+"Plan for the week of 14 December" below. Everything older is
+history.**
+
+- The project: an AI marketing agency for UAE businesses, 31 agents
+  (`agents/<id>/agent.md`), 58 knowledge packs (`skills/`), an org
+  chart, a client workflow and the core of a self-serve product. It
+  will link into the MubinFlow platform as the "Social media and
+  digital marketing" module group.
+- Read in this order: `CLAUDE.md` (roles: owner, lead, worker);
+  this section; `LEDGER.md` (every owner decision, later overrides
+  earlier; 4ex to 4fj are the newest and govern the work now).
+- Integration branch: `claude/admiring-turing-39aezv` (737 commits
+  ahead of `main`; `main` last merged pull request 9 at 08:55 UTC on
+  11 December). Pull request 10 to `main` is opened once round 69 is
+  merged and `npm run check` passes on the tip (`LEDGER.md` 4bb).
+- Way of working: the lead plans, briefs, monitors every 5 minutes,
+  reviews and merges; Sonnet 5.5 sub-sessions do every task, up to
+  15 at once (4ff). The owner decides only what changes the public
+  brand, spends money, contacts real people or deletes live data.
+- Two private repositories hold the exams (never this one, which is
+  public): `mubinflow-exams` (exams, keys, results) and
+  `mubinflow-exam-papers` (question papers only, which candidates
+  read). Both belong to the owner's GitHub account.
 
 ## What this project is
 
@@ -164,6 +166,126 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
   putting a client's facts in a query; stage 3 should decide whether
   to limit the sites.
 
+## State at the end of 11 December 2026
+
+**Exam 1 (baseline, written screen) is done.** All 31 agents sat it
+on Sonnet 5.5 (4fh), set up as the agent with only its own
+`agent.md` and packs, from commit `5e427c65f`, with no web and no
+keys. Every agent answered every question (52 to 60 each). Nothing
+is marked yet.
+
+- Results, complete: private repo `mubinflow-exams`, `results/`.
+  `README.md` (how it was run, what each file is, known issues),
+  `INDEX.md` (all 31 with links), `_first-signals.md` (the lead's
+  first reading of the candidates' own reports; not marks),
+  `_facts-verified.md` (primary-source check of facts in the keys).
+  Per agent, `results/<agent>/`: the paper as sat, answers, sitting
+  notes, hand-in message, key, hardness review, sources and the
+  session transcript.
+- Only the written screen was sat. The practicals and panels exist
+  in `mubinflow-exams/exams/<agent>/` but most practicals mix
+  candidate text and examiner notes; each must be split into a
+  candidate paper and an examiner file before it is sat (the film
+  practicals leaked their notes and were withdrawn).
+- Exam quality: g01, g07 and g09 papers passed a hardness review;
+  the other groups' reviews were stopped part-way (state in each
+  `hardness.md`); some keys carry facts found wrong or unconfirmed
+  (`_facts-verified.md`). The arabic-editor and gulf-reader keys need
+  a native Gulf Arabic reviewer (owner decision open).
+- The tools that ran the sitting (candidate brief, results
+  collection, index, transcript rendering) are saved in
+  `mubinflow-exams/tools/`; the container that ran them is
+  temporary.
+
+**Code (round 69, `docs/briefs/round-69.md`).** Merged: round 67
+D1, D1F, round 68 Z1. Not merged, stopped mid-review, branches
+intact: C3 `claude/r69-c3` (the chain as agency tools; last fix
+pushed, full check not yet re-run), Z2 `claude/r69-z2` (3D scene
+blocks under load; warm-up and min rule asked for), T1
+`claude/r69-t1` (timing tests under load). E1 (the 12 steps as one
+test) waits for C3.
+
+**Accounts.** This account warned that its weekly limit is near;
+the other account resets on 16 December at 04:00 UTC. Every
+sub-session of 11 December has finished; none runs now.
+
+## Plan for the week of 14 December
+
+The owner's direction is `LEDGER.md` 4fj: fix everything exam 1
+found (the itemised fix list is private:
+`mubinflow-exams/results/_plan-next-week.md`); then exam 2 (technical, standards-based); then exam 3 (the
+organisation). Paid generation stays off until all three pass.
+
+### Step 1: read and mark exam 1 (Monday)
+
+- The owner analyses the results (4fi). Decision for the owner: have
+  Sonnet markers mark every answer against its key first, with the
+  4fe cause for each miss, so the analysis starts from marks
+  (recommended; about 31 sessions, results written next to the
+  answers as `marks.md`), or read the raw answers.
+- Fix the keys first where `_facts-verified.md` shows them wrong, so
+  no agent is marked down by a faulty key.
+
+### Step 2: close every gap (Monday to Wednesday)
+
+Units are made from the causes, never from single answers (4fe):
+
+1. Not reached: knowledge the agent holds but did not open. Fix the
+   routing (each pack's `SKILL.md` and the agent's load rules) so
+   the right file is read for the task.
+2. Pack corrections: rules found wrong, and packs that contradict
+   each other or the brief.
+3. Shared packs for gaps many agents share (the list is in
+   `_first-signals.md`).
+4. Depth for the thinnest role packs.
+5. Agent boundaries: some candidates searched beyond their own
+   packs. The runtime should give each agent only its own packs.
+6. Re-sit: every agent re-sits the parts it failed, on new questions
+   it has not seen (4fd), until it passes.
+
+Code alongside: finish and merge C3, Z2 and T1 (each only after a
+full `npm run check` on the merged tip), then E1, then pull request
+10 to `main`.
+
+### Step 3: exam 2, technical (Wednesday to Friday)
+
+- Every agent, very hard, purely technical: each question has one
+  best answer that a standard, specification, official documentation
+  or recognised professional practice supports, and the key cites
+  it. Nothing rests on taste.
+- Examples from the owner: the film editor picks the generation
+  model that fits a stated case and says why; plans a two-minute
+  Hollywood-style trailer (number of takes, angles, coverage, shot
+  lengths, the cut); the web developer gives the full procedure for a
+  3D animated restaurant site with smooth food motion (assets,
+  engine, performance budget, fallbacks, testing). Each agent gets
+  the same kind: choice of tool or model, specification numbers,
+  procedure, and the trade-off a senior would name.
+- Same build as exam 1, with its lessons: writers in the private
+  repo; an independent hardness review before sitting; candidate
+  papers and examiner files kept apart from the start; facts checked
+  at the source; practicals with objective checks (scripts that
+  recompute the candidate's numbers).
+- Then: sit, mark, close the gaps, re-sit.
+
+### Step 4: exam 3, the organisation
+
+- How the agents work together as a real agency: who to check with,
+  whose approval is needed, who the line manager is, where a task
+  goes next, what to do when another agent answers in a given way,
+  when to escalate to a person.
+- Keyed to `org/org.json`, `org/artifacts.json`, the release policy
+  and `protocol/`. Includes multi-agent scenarios where the other
+  agent's reply is given.
+- Then: sit, mark, close the gaps, re-sit.
+
+### The gate
+
+No paid generation (image, video, audio, voice or editing models),
+for a test or a client, until exams 1, 2 and 3 all pass with their
+gaps closed and the owner confirms (4fj). Only then does test content
+generation start.
+
 ## Next step
 
 <!-- exam-results:begin -->
@@ -222,6 +344,8 @@ Updated 17:35 UTC. Handed in: 31 of 31.
 | g12 | operations-manager | handed in | 52/52 | 17:18 |
 
 <!-- exam-results:end -->
+
+### History: earlier state blocks, newest first
 
 **STATE AT 2026-12-11, 17:05 UTC. This block overrides everything
 below where they differ.**

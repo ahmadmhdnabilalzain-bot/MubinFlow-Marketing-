@@ -3725,3 +3725,38 @@ The owner's words are in
   publishing answers would expose the held-out questions. The lead
   does not mark or analyse; the cause analysis is the owner's.
 
+### 4fj. Next week: fix, two more exams, then a go-live gate (owner, 2026-12-11)
+
+- **Owner**: "for next week, we will fix these issues first, all of
+  those, and then we will create also the second set of exam that's
+  gonna be really tough, pure technical [...] technical questions
+  that are not based on a taste of someone as much as it's the
+  standard of what is the best exercise to do." Examples given: the
+  film editor chooses which generation model fits a case; plans a
+  two-minute Hollywood-style trailer (how many takes, which angles);
+  a client asks for a 3D animated restaurant website with smooth food
+  motion, and the agent gives the procedure.
+- "a third test [...] should be about who to check with [...] if
+  this happened, who you're gonna check with, who you need an
+  approval with, what if the other agent reply in this way, who is
+  your line manager [...] this is purely about linking them", so the
+  agents work like a real human agency.
+- "only when these are all fixed and done, I will proceed with
+  actually generating content for a test. Before I get a
+  confirmation on all those, there's no point of generating any
+  tests from any model, whether it was audio, video, or editing
+  [...] It will be just a waste of money."
+- **Means**:
+  1. Fix every gap the baseline exam found (exam 1), cause by cause
+     (4fe), before anything else.
+  2. Exam 2: technical, standards-based, very hard, for all 31
+     agents. Each key cites the standard, specification or
+     documented best practice it rests on; no item rests on taste.
+  3. Exam 3: the organisation. Escalation, approvals, line manager,
+     hand-offs, what to do when another agent answers a given way;
+     keyed to `org/org.json`, `org/artifacts.json` and the release
+     policy.
+  4. Gate: no paid generation (image, video, audio, voice, editing)
+     for a test or a client until all three exams pass and their
+     gaps are closed, and the owner confirms.
+
