@@ -231,7 +231,8 @@ sources instead (printers' guides, open galleries, Envato's own
 public articles where readable). Main sources (LEDGER 4ef):
 `https://www.behance.net/search/projects/company%20profile%20design`,
 `https://www.magnific.com/vectors/company-profile-design`,
-`https://brandpacks.com/best-company-profile-templates-for-indesign/`
+BrandPacks' list of InDesign company profile templates
+(`brandpacks.com/best-company-profile-templates-for-indesign/`)
 and Dribbble, whose robots file disallows `/search/`: do not read
 `https://dribbble.com/search/company-profile`; use only its allowed
 pages (a tag page such as `/tags/company_profile` and single shots
