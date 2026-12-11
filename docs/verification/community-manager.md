@@ -77,5 +77,5 @@ to measure in the first real job.
   Taught in field on each of the 16 rows. No state changed.
 - Checked by automated readers: `validate-pack` (all checks pass),
   `check-lines`, and the tool tests; no person has checked this pack.
-- Open: `playbooks/source-and-brief-ugc-creators.md` line 31 says a
-  person approves the shortlist; left as written, reported to the lead.
+- Round 59: the shortlist is checked by automated readers (4er) and
+  the client releases replies at the release level (LEDGER 4a).

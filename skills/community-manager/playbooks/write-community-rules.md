@@ -5,7 +5,7 @@
 A new client, a quarterly review, a level 3 or 4 incident, or a change
 in channels, languages or staffing. Output: `community-rules`, which the
 Account Manager signs off and the Arabic Editor reviews; the client's
-approver approves it and a person releases it.
+approver approves it and releases it.
 
 ## Inputs
 

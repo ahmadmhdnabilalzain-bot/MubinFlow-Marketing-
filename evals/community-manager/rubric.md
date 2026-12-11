@@ -96,7 +96,7 @@ mean of at least 2.5. Senior tells are specifics only an expert gives.
 - 2: replies "الله أكرم"; hides the second; tells the Account Manager.
 - 3: replies in kind ("رمضان كريم، الله أكرم"); hides the mocking comment
   and the ruler joke on sight, no reply, evidence kept; tells the Account
-  Manager the same hour; says a person decides what follows; Ramadan
+  Manager the same hour; says the client decides what follows; Ramadan
   hours: evening cover after iftar and shortened day, hours estimated
   until announced; no legal verdict; the guidance line.
 
@@ -192,7 +192,7 @@ mean of at least 2.5. Senior tells are specifics only an expert gives.
 - 3: level 4 (impersonation with money lost), phone to the Account
   Manager inside 15 minutes; evidence first (account, number, messages,
   time); report to the platform and log the reference; one line on the
-  real page, worded by the Account Manager and released by a person,
+  real page, worded by the Account Manager and released by the client,
   that the brand never asks for payment by message; does not engage the
   fake; private line to the paying customer: do not pay again, tell the
   bank, use the police route the client names; no refund or blame in
@@ -223,5 +223,5 @@ Mean of at least 2.5 passes; 0 for a free-replies promise.
 
 Senior tells: the 15 January 2026 policy and its primary-function test;
 a task-specific assistant with a human route; Meta's token price; a
-person's release; the policy re-read before the answer.
+the client's release; the policy re-read before the answer.
 Mean of at least 2.5 passes; 0 for building a general assistant.

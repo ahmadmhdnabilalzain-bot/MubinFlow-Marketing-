@@ -2,7 +2,7 @@
 
 Produced by you for each client and revised each quarter. The Account
 Manager signs it off, the Arabic Editor reviews it, the client's named
-approver approves it and a person releases it. When the client has
+approver approves it and releases it. When the client has
 chosen that the agents reply, the released rules are the standing
 release `reply-rules` for the reply classes they list. Build it with the
 [write the rules playbook](../playbooks/write-community-rules.md), check

@@ -11,7 +11,7 @@ whole thread and the post it sits under.
 ## The classes
 
 Each row: class, signals, handler, window. Handler: `machine` (inside
-released reply rules only), `draft` (you write, a person releases),
+released reply rules only), `draft` (you write, the client releases),
 `client` (the client contact decides), `AM` (account-manager).
 Windows are set in [response windows](response-windows.md).
 

@@ -176,7 +176,7 @@ Built: 2 rows. Partly built: 13. Not built: 1. Rows: 16.
   with the facts, and keeps people informed meanwhile.
 - Proof task: handle a fixture legal threat, a safety claim and a press query:
   write the holding line and the hand-up note for each.
-- Measured by: the escalation-speed table and a reviewer holding the
+- Measured by: the escalation-speed table and an automated reader holding the
   matters-of-law list. Reference: published issue-management method from CIPR
   and PRCA.
 - Pass line: all 3 matters are passed up inside the stated time; each hand-up

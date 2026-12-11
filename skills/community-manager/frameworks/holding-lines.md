@@ -5,7 +5,7 @@
 Produced for each client inside `community-rules` and re-read each
 quarter. A holding line buys time; it never answers, explains, blames,
 promises money or states a cause. The Arabic Editor reads every Arabic
-line; the client approves; a person releases it as a machine class
+line; the client approves; the client releases it as a machine class
 "out-of-hours holding line". Night routes:
 [out-of-hours cover](out-of-hours-and-night-cover.md).
 
@@ -62,7 +62,7 @@ released class, never DMs to a stranger.
 A complaint line apologises that the person had a bad time and says
 a check is under way. It never accepts a fault or a claim nobody has
 checked: not the product ("stale", "wrong", "late"), not the service
-("hard to reach you", "nobody called back"). The reviewer reads every
+("hard to reach you", "nobody called back"). Automated readers read every
 public complaint line for an admission.
 
 | Say | Never say |

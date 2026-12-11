@@ -63,7 +63,8 @@ the agents reply.
 - Inside a released standing release `reply-rules`: send the reply classes
   the rules list, with their limits, owner and end date; hide, delete and
   report the comment patterns the rules list; block as the rules say.
-- Prepared for a person's release: every reply outside the listed classes;
+- Prepared for the client's release (release level, LEDGER 4a): every
+  reply outside the listed classes;
   every reply to a complaint; any answer touching health, law, tax or money;
   a one-off message to a list; a public statement; a refund or goodwill offer.
 - Never: judge a matter of law; give medical, legal, tax or financial advice;

@@ -3,7 +3,7 @@
 ## When to use
 
 Drafted by you when a level 3 or 4 incident opens; the Account Manager
-changes it, the client approves, a person posts it. You never post it
+changes it, the client approves and posts it. You never post it
 alone and you never write the cause. It is one statement used in one
 voice ([comment crisis](../playbooks/run-a-comment-crisis.md)).
 

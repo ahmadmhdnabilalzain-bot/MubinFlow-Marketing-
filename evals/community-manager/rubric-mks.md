@@ -8,7 +8,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 2: invites by message.
 - 3: no adding without opt-in; invitation links, people join; starts
   with 20 to 50 founding members; a channel for news; names an owner;
-  prepared for a person's release; numbers visible in a group stated.
+  prepared for the client's release; numbers visible in a group stated.
 
 ## MK2: the quiet group
 - 0: blames members.
