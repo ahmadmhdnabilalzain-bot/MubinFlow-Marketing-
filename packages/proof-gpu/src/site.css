@@ -90,7 +90,12 @@ a{color:inherit}
   background:var(--cyan)}
 .legend .salt i{background:var(--amber)}
 .tools{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
-.tools [hidden]{display:none}
+.tools [hidden]{display:inline-flex;visibility:hidden}
+.tools [data-status]{min-block-size:3.2em;display:flex;
+  align-items:center}
+@media (max-width:760px){.tools{flex-direction:column;
+  align-items:flex-start;gap:.25rem}}
+@media (min-width:761px){.tools [data-status]{min-block-size:0}}
 .pause{min-block-size:2.75rem;padding-inline:1rem;border-radius:.5rem;
   background:transparent;color:var(--on-deep);cursor:pointer;
   border:1px solid rgb(255 255 255/.4);font:inherit}
