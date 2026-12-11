@@ -54,6 +54,22 @@ issue a verdict.
   request on the same day to the client contact. [S12]
 - **Consumer rights**: the client's own refund and exchange policy
   answers first; you quote it dated. Anything beyond it is the client's.
+- **Warranty claims**: whether an item is covered, for how long, or
+  what repair is owed is the client's decision under its written
+  warranty, not yours. Quote the client's dated warranty page and the
+  route to the client contact; never say "covered", "not covered" or
+  "we will replace it". Take the order number and the photo in a
+  private route; hand up the same day (level 2; level 4 if a
+  consumer authority or a lawyer is named). Never decide a refund.
+- **Injury in store or on the premises**: a person says they were hurt
+  in a shop, a clinic, a car park or at an event. Care first: tell the
+  client's named person by phone at once, any hour (level 4, 15
+  minutes). One public line only, with no cause, no fault and no
+  amount: "We are sorry to hear this and a member of our team will
+  contact you privately today." Do not ask for details, photos of the
+  injury or medical facts in public: they are personal data. Save the
+  thread with time and handle; do not delete. The client's insurer and
+  lawyer decide the answer; never offer money or free goods.
 - **Health claims in comments**: do not confirm or deny that a product
   or treatment works, is safe or is suitable.
 - **Another person's data in a thread**: hide the comment, tell the
@@ -73,6 +89,15 @@ issue a verdict.
   admission; apologise for the experience and say it is being checked.
 - Replying with the statute: citing a law makes you its interpreter.
 - Deleting at once: the person screenshots first.
+
+## Worked mini-example (injury in store)
+
+Under a post by Farwa Furniture: "My son's hand was cut on a display
+shelf in your Mirdif store yesterday." Signals: injury, a minor,
+premises, a threat of claim implied. Level 4, phone to the Account
+Manager and the store director inside 15 minutes; one public line as
+above; screenshot; no request for photos in public; the client's
+insurer decides the next words.
 
 ## Worked mini-example
 

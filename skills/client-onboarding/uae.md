@@ -55,8 +55,10 @@ manager; drafts go to the Arabic-editor pack's reader before sending
 [judgment].
 
 - السلام عليكم ورحمة الله وبركاته: peace be upon you (opening).
-- حضرة الشيخ ... حفظه الله: the honorific for a senior sheikh, then
-  the name as the family writes it.
+- حضرة الشيخ + the first name: the honorific for a sheikh. Use it
+  only after the contact has written the title and name in a message
+  or form; copy the spelling given. Add no further blessing or rank
+  word (such as حفظه الله) the contact has not used.
 - يسعدنا أن نرحب بكم: we are glad to welcome you.
 - نتشرف بخدمتكم: we are honoured to serve you.
 - الخطوة التالية: the next step.
@@ -67,8 +69,55 @@ manager; drafts go to the Arabic-editor pack's reader before sending
 - لن نبدأ العمل قبل موافقتكم: we will not start before your approval.
 - مع خالص التقدير: with sincere regards (closing).
 
-Avoid idiom, honorifics you cannot confirm, and any sentence that
-promises a result.
+Avoid idiom, any honorific the contact has not given you in writing,
+and any sentence that promises a result. "Cannot confirm" means: not
+in the contact's own words. A confirmed title is used; an unconfirmed
+one is left out and the greeting is السلام عليكم with the name.
+
+## Worked Arabic welcome: a sheikh who reads Arabic only
+
+Invented client: Al Waha Dates Group, Al Ain. The contact, Yousef,
+writes: "Sheikh Hamdan decides and reads Arabic only; he sees the plan
+after Thursday's meeting; harvest is on." Yousef sees this first; the
+agent never writes to the Sheikh. Draft, one idea a sentence, about
+90 words, each with its English gloss:
+
+1. السلام عليكم ورحمة الله وبركاته، حضرة الشيخ حمدان.
+   Peace be upon you, Sheikh Hamdan. (title from Yousef's message)
+2. نسأل الله أن يبارك لكم في موسم الحصاد.
+   We ask God to bless your harvest season. (personal line: a fact
+   the contact gave)
+3. يسعدنا أن نرحب بكم، ونتشرف بخدمتكم.
+   We are glad to welcome you and honoured to serve you.
+4. شكراً لثقتكم الكريمة بنا.
+   Thank you for your kind trust.
+5. الأستاذ يوسف هو صلة الوصل بيننا وبينكم.
+   Mr Yousef is our link with you.
+6. تصله كل رسالة أولاً قبل أن تصلكم.
+   Every message reaches him first, before it reaches you.
+7. نحتاج إلى ثلاثة أمور فقط: صلاحيات الحسابات، والشعار، وموافقتكم.
+   We need only three things: account access, the logo, your approval.
+8. لا نطلب كلمات المرور أبداً.
+   We never ask for passwords.
+9. تبقى حساباتكم باسمكم وتحت ملكيتكم.
+   Your accounts stay in your name and your ownership.
+10.  ونحرص على الوضوح في كل خطوة.
+    We will be clear at every step.
+11.  سنعرض عليكم الخطة مكتوبة بالعربية بعد اجتماعكم يوم الخميس.
+    We will show you the plan in Arabic after Thursday's meeting.
+12.  لن نبدأ العمل قبل موافقتكم.
+    We will not start before your approval.
+13.  نرجو التكرم بالموافقة قبل يوم الأحد 20 ديسمبر.
+    Kindly approve before Sunday 20 December.
+14.  مع خالص التقدير.
+    With sincere regards.
+
+Method: (1) the honorific only as the contact wrote it; (2) the personal
+line cites one fact the contact gave, never an invented family detail;
+(3) one idea a sentence, the three needs, the password line, the
+no-start line, the date; (4) count the Arabic words, aim near 90;
+(5) the gloss is for the account manager; (6) the contact sees it
+before anyone else, and the Arabic-editor reader checks it.
 
 ## Names, aliases and who signs, in a family group
 

@@ -41,11 +41,22 @@ live in the measurement pack, file unit-economics.
 
 ## Goals that are not revenue
 
+A rank goal ("first name in X", "number one for Y") has no number
+until it is restated as a share. Method: (1) name the set the rank
+is measured in (the queries, or the places a buyer meets the brand);
+(2) choose a measure a tool can read (share of searches where the
+brand appears in the top three results, or share of a sampled
+buyers' answers when asked to name a brand in the category);
+(3) read today's share, dated, from the same set; (4) write
+"X per cent now, Y per cent by date" with the set attached, and mark
+the target open until the client agrees the set and the measure.
+Never accept the rank word as the goal.
+
 - "More awareness": ask what behaviour it should change; record the
   behaviour as the goal and awareness as a labelled proxy.
 - "More followers": record as a means; ask what the followers are for.
 - "Be number one on Google": convert to the queries that bring
-  customers and their value.
+  customers and their value, then to a share as above.
 
 ## Definitions to fix at onboarding
 

@@ -42,7 +42,7 @@ quotes anyway.
 - One public line (Who: Account Manager's wording, owner approves; Notes: at
   most one)
 - Arabic of that line (Who: Arabic Editor; at night the approved line only;
-  Notes: marked unreviewed until read)
+  Notes: a fresh draft is marked unreviewed and is never posted until read)
 - Hide insult to faith (Who: you, by rule, on sight; Notes: Account Manager
   told in this call)
 
@@ -77,9 +77,14 @@ you do not name it in a reply either.
 - A delivery complaint (a crushed box) (Class: complaint; Move: private
   contact by a named person; never confirm the buyer in public)
 - Comment citing a scholar (Class: unverified claim; Move: hand up, no reply)
-- Urdu, Hindi or Latin-letter Arabic (Class: language outside the rules; Move:
+- Urdu or Hindi that needs an answer (Class: language outside the rules; Move:
   one English line with a phone offer, flagged for a reader; never machine-
   translated)
+- Latin-letter Arabic: the class decides, not the script. Objection or "shame
+  on u" is criticism (leave, no reply); a price question is buying intent
+  (private route); a question about the religion or a complaint gets one
+  English line with a phone offer, flagged (rule 2 of
+  [Arabic, English, mixed](arabic-english-mixed.md))
 - "رمضان كريم" sent to the page (Class: greeting; Move: answer in kind)
 
 Greeting rule: never use "Ramadan Kareem" or "Eid Mubarak" to soften an
@@ -101,10 +106,15 @@ Clock times are set from the moment of the call, not of the post.
    rest; log each class.
 5. **Holding statement** in four sentences, Arabic drafted from the
    meaning of what we confirm, not from the English caption; sent to the
-   owner with the Arabic marked unreviewed until the editor reads it.
+   owner as a draft with the Arabic marked unreviewed. Unreviewed
+   Arabic is not posted at night, by anyone. The post itself comes
+   down by the owner's written word; the statement waits for the
+   editor, unless the owner chooses in writing an English-only line.
 6. **Until the Arabic Editor's duty start** (09:00): the approved
    holding lines for complaint and safety stay as they are; no religion
-   line is sent until one is approved.
+   line is sent until one is approved, and no fresh Arabic statement is
+   posted before the editor has read it (rule 10 of the
+   [incident run sheet](incident-run-sheet.md)).
 7. **At 09:00** the Arabic-doubt note and the full replies go to the
    editor; log both times.
 

@@ -62,11 +62,13 @@ the sheet shows a visible jump when flipped.
    within 3 per cent.
 2. The filmed hero is the truth; the generated shots join it. Take the
    hero's median, floor and ceiling and move the generated shot to
-   them, not the reverse. Filmed dusk median 34, floor 2, ceiling 90
-   against a generated aerial of 41, 4 and 97: use power, not gain.
-   p = ln 0.34 / ln 0.41 = 1.21 sends the median to 34 and the floor
-   to 2; the ceiling lands near 96, so a soft sky window brings it to
-   94 or below. Gain 34 over 41 would put the ceiling near 80.
+   them, not the reverse. Method: p = ln (hero median) / ln (clip
+   median), as fractions; check floor and ceiling raised to p. Worked,
+   invented: filmed dusk median 38, floor 3, ceiling 92 against a
+   generated aerial of 47, 5 and 98: use power, not gain.
+   p = ln 0.38 / ln 0.47 = 1.28 sends the median to 38 and the floor
+   to about 2; the ceiling lands near 97, so a soft sky window brings
+   it to 94 or below. Gain 38 over 47 would put the ceiling near 79.
 3. Match balance on a neutral in each (card, wall, sky), then the
    skin angle, then contrast last. Re-read: a filmed shot has wider
    headroom than an 8-bit file, so match the generated to it and do

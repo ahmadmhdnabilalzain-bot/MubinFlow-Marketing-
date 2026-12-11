@@ -43,7 +43,8 @@ in `community-rules`.
 - +30 to +45 (Action: Draft the holding statement in four sentences, English
   first; Owner: you; Done when: to the Account Manager)
 - +45 (Action: Statement approved and posted by the client, or the approved
-  night line used; Owner: client; Done when: post time logged)
+  night line used; fresh Arabic marked unreviewed is not posted; Owner: client;
+  Done when: post time logged)
 - every 30 (Action: Re-rate; new facts only get a reply; Owner: you; Done
   when: log entry)
 
@@ -78,6 +79,14 @@ Manager what you did. Never wait on one phone.
    send a cheerful line under a disaster.
 9. **Do not reply to everyone.** After the one line, answer only new
    facts and requests for a private route.
+10. **Arabic at night.** A freshly drafted Arabic statement marked
+    unreviewed does not post at night, by you or by the client's
+    account: it goes to the owner as a draft and waits for the Arabic
+    Editor's duty start. At night only the approved Arabic line posts.
+    The English statement may post on the owner's written approval,
+    with the approved Arabic line beside it; where no approved Arabic
+    line covers the incident, the post says a person will update at a
+    clock time, and that time is kept.
 
 ## Rating by the highest fact
 

@@ -74,22 +74,23 @@ two halves differ.
 Example, in the form to use:
 
 > **اللون.** الثوب الأبيض يُقاس بالمشهد لا بالثلج. نُبقي طيّات القماش
-> ونخفّض الذروة من 96 إلى 94 أو أقل بمنحنى ناعم، ونُنقص الدفء
-> من 8 إلى نحو 4 ميرد.
+> ونخفّض الذروة من 97 إلى 94 أو أقل بمنحنى ناعم، ونُنقص الدفء
+> من 6 إلى نحو 3 ميرد.
 >
 > **Colour.** White is judged against the scene, not against snow. The
-> folds stay; the peak goes from 96 to 94 or lower by a soft shoulder;
-> the cast of 8 mired is halved to about 4.
+> folds stay; the peak goes from 97 to 94 or lower by a soft shoulder;
+> the cast of 6 mired is halved to about 3.
 
 ## Title contrast, solved from the ratio
 
 The ratio is (L text + 0.05) divided by (L wall + 0.05), with L the
 relative luminance of each [S29]. For white type (L 1.0) the wall
 must have L at or under 1.05 over the target, less 0.05. Body-size
-Arabic, target 7: wall at or under 0.10. A wall reading 3.4 to 1
-has L 0.259; one reading 2.6 to 1 has L 0.354. The worse moment
-sets the move: 0.354 down to 0.10 is about 1.8 stops under the text
-(about 62 down to 35 in display luma). A soft window that deep shows,
+Arabic, target 7: wall at or under 0.10. Method: L wall = 1.05 over
+the ratio, less 0.05. A wall reading 3.1 to 1 has L 0.289; one
+reading 2.3 to 1 has L 0.407. The worse moment sets the move: 0.407
+down to 0.10 is about 2 stops under the text (about 67 down to 35 in
+display luma). A soft window that deep shows,
 so use a wide feather, or ask the Film Editor for a plate behind the
 text at about 72 per cent opacity. Re-measure at three moments. The
 type, its colour and the flag are not touched. The English line gets
