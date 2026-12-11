@@ -126,6 +126,18 @@ describe("the composed public figures port", () => {
     expect(a).toMatchObject({ ok: false, code: "not-connected" });
     expect(a.message).toMatch(/Google/);
   });
+  it("YouTube is never sent to the provider, even when it is given",
+    async () => {
+      const google = scripted(account("youtube", "chan"));
+      const provider = scripted(account("youtube", "chan"));
+      const port = marketingPublicRoute({ google: google.port,
+        provider: provider.port });
+      expect((await asks(port, "youtube", "chan")).ok).toBe(true);
+      expect(provider.test.calls.account).toBe(0);
+      const none = marketingPublicRoute({ provider: provider.port });
+      expect((await asks(none, "youtube", "chan")).ok).toBe(false);
+      expect(provider.test.calls.account).toBe(0);
+    });
   it("an adapter that answers for the platform keeps its own words",
     async () => {
       const google: MarketingPublicFigures = { can: async () => true,
