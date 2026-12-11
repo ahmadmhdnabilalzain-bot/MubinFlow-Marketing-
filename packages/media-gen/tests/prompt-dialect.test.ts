@@ -57,12 +57,12 @@ describe("film dialects", () => {
     expect(r.prompt).toContain("Opening frame: as in @Image 1.");
     expect(r.fields.mode).toBe("omni_reference");
   });
-  it("minimax locks the palette and writes windows and cuts", () => {
+  it("minimax writes shots and a style line in the maker's form", () => {
     const r = ok(buildPrompt(two("minimax", { style:
       "cream paper, charcoal line, nothing is rendered in 3D" })));
-    expect(r.prompt).toContain("SHOT 1, 0 to 4 s: Medium shot.");
-    expect(r.prompt).toContain("Palette lock: cream paper");
-    expect(r.prompt).toContain("Hard cuts.");
+    expect(r.prompt).toContain("Shot 1. Medium shot.");
+    expect(r.prompt).toContain("Style: cream paper");
+    expect(r.prompt).toContain("The lighting stays constant.");
     expect(codes(r, "warnings")).not.toContain("fault-material");
   });
   it("minimax warns of a flat look with no material rule", () => {
@@ -97,9 +97,8 @@ describe("film dialects", () => {
       action: "pours water over the stone" })] })));
     expect(codes(h, "warnings")).toContain("fault-particles");
   });
-  it("marks every family but seedance as unverified", () => {
-    for (const f of ["kling", "veo", "wan", "happy-wan",
-      "cinema-studio", "minimax"] as FilmFamily[]) {
+  it("marks the families with no maker guide as unverified", () => {
+    for (const f of ["happy-wan", "cinema-studio"] as FilmFamily[]) {
       const r = ok(buildPrompt(film({ family: f, seconds: 8 })));
       expect(codes(r, "warnings")).toContain("family-unverified");
     }

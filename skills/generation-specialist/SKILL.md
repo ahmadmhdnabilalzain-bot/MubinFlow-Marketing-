@@ -198,6 +198,14 @@ Frameworks:
   generated sound.
 - [Arabic voice](frameworks/sound-method-arabic-voice.md): read when
   speech or song is Arabic.
+- [Fault causes](frameworks/fault-causes.md): read to trace a fault
+  to its layer and pick the repair.
+- [Film faults](frameworks/fault-causes-film.md): read for film fault
+  codes, causes and tests; cases in
+  [film cases](frameworks/fault-causes-cases-film.md).
+- [Picture faults](frameworks/fault-causes-pictures.md): read for
+  picture fault codes; cases in
+  [picture cases](frameworks/fault-causes-cases-pictures.md).
 Templates, checklists, examples:
 
 - [generation-plan](templates/generation-plan.md): read to assemble the plan.

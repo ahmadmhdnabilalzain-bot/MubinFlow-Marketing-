@@ -27,7 +27,7 @@ describe("GPT Image prompts", () => {
       quality: "high", background: "auto", aspect_ratio: "9:16" });
     const e = ok(buildPrompt(pic({ kind: "edit",
       change: "the cup becomes blue" })));
-    expect(e.fields.complexity).toBe("low");
+    expect(e.fields.complexity).toBeUndefined();
     expect(e.prompt).toContain("Change only: the cup becomes blue.");
   });
   it("refuses words in the picture, with the reason", () => {
@@ -79,9 +79,9 @@ describe("routing refusals follow the host's purpose lines", () => {
 });
 
 describe("kling, veo and wan", () => {
-  it("builds one shot and warns that the wording is unverified", () => {
+  it("builds one shot from the maker-checked wording", () => {
     const r = ok(buildPrompt(film({ family: "kling" })));
-    expect(codes(r, "warnings")).toContain("family-unverified");
+    expect(codes(r, "warnings")).not.toContain("family-unverified");
     expect(r.prompt).toContain("Camera: slow push-in.");
   });
   it("refuses several shots in one clip", () => {
