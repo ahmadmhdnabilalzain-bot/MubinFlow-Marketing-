@@ -28,7 +28,8 @@ when review cycles overrun. Skip it for a single quick asset.
   creative brief, the copy deliverable and the design deliverable.
 - Status goes in the artifact header, not the file name: draft, in
   review, changes requested, signed off, released, superseded.
-- Only signed-off files go forward; a person makes the release.
+- Only signed-off files go forward; the client releases
+  (release level, LEDGER 4a).
 - Keep a version for each round; never overwrite. Mark old versions
   superseded.
 
@@ -48,7 +49,8 @@ beside the file.
    them for release to the client.
 4. Client approval, in writing: who, when, where the proof is. A call
    is a verbal note until written.
-5. Release, by a person (or inside a standing release).
+5. Release, by the client (release level, LEDGER 4a), or inside a
+   standing release the client set.
 
 Regulated assets also need the client's expert and any regulator
 approval on record before release

@@ -117,11 +117,11 @@ Send the `creative-brief` plus a vendor sheet:
   vendor's own promotion without written consent.
 - **Insurance, permits, licences:** the vendor holds a valid trade
   licence or freelance permit for the activity, and the permits for
-  filming, drones and public sites are named with who applies. A
-  person in the agency checks the documents; you ask for them.
+  filming, drones and public sites are named with who applies. The
+  compliance pack's checks read the documents; you ask for them.
 - **VAT and tax status:** ask for the vendor's invoicing details. Rules
-  and thresholds change; route to the compliance pack and a person in
-  finance. Stated as not read in this pack. [unverified]
+  and thresholds change; route to the compliance pack and the client's
+  finance contact. Stated as not read in this pack. [unverified]
 
 ## Manage the work through the stages
 

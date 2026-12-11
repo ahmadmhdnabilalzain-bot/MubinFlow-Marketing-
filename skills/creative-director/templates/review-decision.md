@@ -80,7 +80,7 @@ read or measured). Or "Not applicable:" and why.
 Markdown table, one row for each of the ten questions of the final
 watch: Question | Answer | Timecode | Answered by. Question is its
 number; Answer is yes, no or unsure; Answered by is the viewer's
-report or a person. A no returns the piece and an unsure holds it. Or
+report or an automated reader. A no returns the piece and an unsure holds it. Or
 "Not applicable:" and why.
 
 ## Open items

@@ -9,8 +9,8 @@ evidence.
 - [ ] Each artifact id matches the template's name.
 - [ ] Every fact that can change carries a source tag or is marked as
   judgment.
-- [ ] Arabic text is written by a native-level writer, and an English
-  gloss is attached.
+- [ ] Arabic text is checked by the Arabic checks of 4er (OCR read-back, shaping
+  check, three-reader panel), with an English gloss attached.
 - [ ] No placeholder text, no dummy copy, no real client names.
 - [ ] Money is in AED; dates are written in full.
 - [ ] The client's regulated claims were confirmed by the client's

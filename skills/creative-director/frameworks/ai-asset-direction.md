@@ -121,7 +121,7 @@ customer, a result, a before-and-after or a doctor.
 ## Failure modes
 
 - Look-alike of a known person. Detect: reverse image search and a
-  second reviewer.
+  second automated reader (4er).
 - Uniform "AI sheen". Detect: all images share plastic skin and
   perfect symmetry; add real photography.
 - Log missing at the claim. Detect: no prompt record on file.
