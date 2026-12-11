@@ -26,6 +26,8 @@ export interface JudgeOptions {
   arPath?: string;
   /** Run the throttled phone profile; default true. */
   throttle?: boolean;
+  /** Run the slop checks and the eight-width sweep; default true. */
+  slop?: boolean;
 }
 export interface Numbers {
   fpsMean: number; fpsMin: number; fpsP5: number; frames: number;
@@ -47,7 +49,11 @@ export interface RunResult { id: string; viewport: Viewport["name"];
   page: string }
 export interface FormCheck { id: string; ok: boolean; note: string;
   shot: string }
-export interface Pack { source: string; when: string; runs: RunResult[];
+export interface Pack {
+  /** The generic-look checks and the eight-width sweep, per page. */
+  slop?: import("./slop").SlopReport[];
+  widths?: import("./widths").WidthRun[];
+  source: string; when: string; runs: RunResult[];
   /** Phone runs under CPU and network throttling. */
   throttled: RunResult[]; forms: FormCheck[]; sheet: string }
 /** The phone profile from the website standard. */

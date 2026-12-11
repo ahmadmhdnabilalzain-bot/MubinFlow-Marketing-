@@ -5,6 +5,8 @@ import { noWebGL, reducedMotion } from "./forms";
 import { runOne, runThrottled } from "./run";
 import { serve, type Served } from "./server";
 import { sheet } from "./sheet";
+import { slopRun, type SlopReport } from "./slop";
+import { widthSweep, type WidthRun } from "./widths";
 import { VIEWPORTS, type JudgeOptions, type Pack } from "./types";
 
 const LOCAL_URL = /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/;
@@ -34,11 +36,19 @@ export async function judge(o: JudgeOptions): Promise<Pack> {
           throttled.push(await runThrottled(b, base, l,
             { ...base2, page }));
     }
+    const slop: SlopReport[] = [], widths: WidthRun[] = [];
+    if (o.slop ?? true)
+      for (const page of o.pages ?? ["/"]) for (const l of locales) {
+        slop.push(await slopRun(b, base, page, l, base2));
+        widths.push(...await widthSweep(b, base, page, l, base2));
+      }
     const forms = [await reducedMotion(b, base, o.out),
       await noWebGL(b, base, o.out)];
-    const md = sheet(o.dir ?? (o.url as string), runs, forms, throttled);
+    const md = sheet(o.dir ?? (o.url as string), runs, forms, throttled,
+      slop, widths);
     const pack: Pack = { source: o.dir ?? (o.url as string),
-      when: new Date().toISOString(), runs, throttled, forms, sheet: md };
+      when: new Date().toISOString(), runs, throttled, forms, sheet: md,
+      slop, widths };
     await writeFile(join(o.out, "sheet.md"), md);
     await writeFile(join(o.out, "pack.json"),
       JSON.stringify({ ...pack, sheet: undefined }, null, 2));

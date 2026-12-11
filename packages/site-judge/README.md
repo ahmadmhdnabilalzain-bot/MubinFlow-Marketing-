@@ -86,3 +86,27 @@ and `a11yAll`.
 
 Transitions are switched off in the walk so focus styles are read at
 rest. Only addresses on this machine are reachable.
+
+## Generic look and eight widths
+
+    site-judge slop <build-dir|local-url> [--out dir] [--pages / /x]
+      [--ar-path /ar] [--no-widths] [--json]
+
+`judge` runs these too (pass `slop: false` to skip). Two checks on
+every page and language:
+
+- **Slop checks**: ten deterministic tells of the generic AI look,
+  scored from 100 (each tell takes off its cost) and each naming what
+  it saw: default font stacks, blue-to-purple gradients, gradient
+  text, a centred-everything first screen, three-card icon grids,
+  glass panels, emoji bullets, coloured side stripes, a pill badge
+  above the headline and wide purple glows. Rules are written from
+  the public list in pbakaus/impeccable (Apache-2.0), method only, in
+  our own words; no rule text is copied, so no NOTICE is needed.
+- **Eight widths**: 320, 375, 414, 768, 1024, 1280, 1440 and 1920 px,
+  each rendered and shot; flags sideways scroll (with the elements
+  that stick out) and text cut off by a box that hides overflow.
+
+The sheet gains "Generic look" and "Eight widths" sections; `pack.json`
+gains `slop` and `widths`. A tell is a prompt for the reviewer, not a
+verdict: a centred hero can be right for a reason.

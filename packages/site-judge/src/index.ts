@@ -11,3 +11,8 @@ export { pageUrl } from "./run";
 export { VIEWPORTS, PHONE_PROFILE } from "./types";
 export type { JudgeOptions, Pack, RunResult, Numbers, FormCheck,
   Locale, Viewport } from "./types";
+export { slopScore, slopRun, slopOn, SLOP_RULES, formatSlop }
+  from "./slop";
+export type { SlopReport, SlopFinding } from "./slop";
+export { widthSweep, formatWidths, WIDTHS } from "./widths";
+export type { WidthRun } from "./widths";
