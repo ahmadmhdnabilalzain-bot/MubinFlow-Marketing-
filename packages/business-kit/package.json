@@ -13,14 +13,18 @@
   },
   "dependencies": {
     "@payroll/marketing-brand-kit": "workspace:*",
+    "@takumi-rs/core": "2.22.1",
+    "@takumi-rs/helpers": "2.22.1",
     "docx": "9.16.2",
     "jsqr": "1.4.0",
     "pdf-lib": "1.17.1",
     "pptxgenjs": "4.0.1",
     "qrcode-generator": "2.0.4",
+    "takumi-pdf": "0.22.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@payroll/marketing-arabic-check": "workspace:*",
     "@types/node": "22.20.7",
     "tsx": "4.23.15"
   }

@@ -59,6 +59,41 @@ checked it.
 - jszip (inside docx and pptxgenjs) is "MIT or GPL-3.0-or-later"; it is
   used under MIT.
 
+## Takumi trial: HTML and CSS pages with shaped Arabic (round 53)
+
+Trial of kane50613/takumi (`@takumi-rs/core` 2.22.1,
+`@takumi-rs/helpers` 2.22.1, `takumi-pdf` 0.22.0; MIT or Apache-2.0,
+used under MIT). Verdict: **passed**. Fed the brand kit's own Inter
+and Noto Sans Arabic files, it shapes Arabic (joins, marks), sets
+bidirectional lines (digits and Latin inside Arabic stay in order),
+and writes a vector PDF with embedded fonts or a PNG. No browser.
+
+- `takumi.ts`: fonts from the registry, HTML to PDF or PNG.
+- `takumi-profile.ts`: `bilingualProfile` makes a two-page A4 PDF,
+  English then Arabic, each built from its own gated view.
+- `takumi-cards.ts`: card face (PDF, PNG) and letterhead (PDF).
+- `kashida.ts`: justified Arabic with kashida, method from
+  aliftype/raqim-kashida (MIT), our own TypeScript. Stretches go
+  after seen-family letters first, one bar per word before two,
+  never inside lam-alef; the last line is left ragged. A line the
+  allowed places cannot fill is counted as `short`, not faked.
+- `takumi-print.ts`: Takumi has no bleed, crop marks or CMYK, so
+  pdf-lib keeps the print step (3 mm bleed in the ground colour and
+  crop marks). No CMYK file comes from this path; the outline
+  pieces keep the Ghostscript branch.
+- Read-back: `tests/takumi-readback.test.ts` runs arabic-check on the
+  justified lines (shaping rules, then OCR when its data is fetched
+  with `pnpm --filter ./packages/arabic-check data`; skipped
+  without the data).
+
+Limits found: one Latin face and one Arabic face per piece (Takumi
+falls back by script; naming several families did not resolve in the
+trial); `align-items: flex-end` lays out differently in the PNG and PDF
+engines, so pieces use `stretch` and `text-align`; the fonts are Bold
+only. The profile pages here are not yet wired into `buildBusinessKit`
+(the outline profile stays the kit's default). Nothing says a native
+speaker checked the Arabic.
+
 ## Not done
 
 - No IDML, INDD, AI or EPS; no PDF/X-1a or X-4 (the brand kit's X-3
