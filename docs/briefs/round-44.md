@@ -43,3 +43,22 @@ Decided:
 README with the command. Done when typecheck, vitest and
 `node tools/check-lines.mjs` pass and `pnpm install` leaves the lock
 consistent. 120 minutes. Branch `claude/r44-sa1`.
+
+## SA2. The packs use the site audit
+
+Files: `skills/seo-specialist/**`, `skills/web-developer/**`,
+`skills/cro-specialist/**`, `skills/arabic-editor/**` only.
+`packages/site-audit` (round 44, SA1) now audits a live public site
+and names an owner pack for each finding. The packs do not know it
+exists. For each of the four packs: name the tool in `tools.md`
+(command, what it reads, its limits: public pages only, robots.txt,
+1 request a second, 30 pages; Arabic is never scored, a person
+reads it); add or extend a playbook that takes that pack's findings
+from `audit.json` and turns them into a fix list for the client
+with priority and effort; route it from `SKILL.md`. The seo
+specialist's playbook also covers reading the audit beside Search
+Console when the client has given access. No claim of compliance or
+certification. Done when `node tools/validate-pack.mjs --all`,
+`node --test tools/*.test.mjs`, `npm run gen` with no diff left and
+`node tools/check-lines.mjs` pass. 60 minutes. Branch
+`claude/r44-sa2`.
