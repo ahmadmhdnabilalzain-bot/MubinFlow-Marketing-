@@ -189,7 +189,7 @@ describe("time", () => {
       neverDiffer: never }), 4);
     const big = "1,000 ".repeat(50_000);
     // the text is over the largest size, so this times the refusal
-    guard(rep(60_000, () => cmp(big, big)), 99);
+    guard(rep(60_000, () => cmp(big, big)), 12);
   });
   it("answers on the largest gate and licence input", () => {
     const huge = "مرحبا ".repeat(33_000);
@@ -202,6 +202,6 @@ describe("time", () => {
     ordinaryTerms: { en: ["cafe"], ar: ["مقهى"] } };
     const acts = Array.from({ length: 200 }, () => "مرحبا ".repeat(330));
     guard(() => marketingRegulatedFromLicence({ activities: acts,
-      table }), 50);
+      table }), 45);
   });
 });
