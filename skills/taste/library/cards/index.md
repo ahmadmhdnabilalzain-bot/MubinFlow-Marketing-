@@ -151,10 +151,8 @@ but ordinary"; `rock-demir-energy.md` says so plainly.
 
 ## What the Gulf and Arabic pieces do well
 
-This group is thin, and the index says so. No card made by a Gulf studio
-could be studied: the places where that work is posted were closed to
-us (see below), and the leads we did capture showed no card.
-What the library does hold:
+This group was thin until round 58, when twelve pieces by a Dubai studio
+were added: see "Gulf-made cards" below. What the first round held:
 
 - `philip-attar`: Arabic calligraphy by a named calligrapher, composed
   as an emblem and pressed with no ink on its own side, with the Latin
@@ -175,6 +173,66 @@ Arabic from a calligrapher or type designer and credit them; give the
 two scripts equal weight and one finish; prefer one script per side
 over two squeezed on one; never stretch or letter-space Arabic to match
 a Latin line; keep numerals and phone formats consistent across sides.
+
+## Gulf-made cards
+
+Twelve cards and small stationery sets added in round 58, seen on
+2026-12-11. All twelve are by one studio, Moloobhoy & Brown of Dubai,
+and were read from the studio's own project pages; its robots file
+allows them. One studio is a narrow base, and the section says so: these
+show one house's taste, not the region's. No printer, stock or process
+is named on the pages, so finishes are described as they look.
+
+| Piece | Category | Scripts | In short |
+|---|---|---|---|
+| [ebda](gulf-ebda.md) | Wellness | AR EN | one lockup, five papers |
+| [pavilion](gulf-national-pavilion-uae.md) | Culture | AR EN | relief |
+| [wasl](gulf-wasl.md) | Property | AR EN | paired lines, greys |
+| [nasab](gulf-nasab.md) | Hospitality | EN | pressed fold lines |
+| [foundry](gulf-foundry.md) | Culture | EN | one mark, three uses |
+| [three](gulf-three-coffee.md) | Coffee | EN | a 3 drawn three ways |
+| [wandersons](gulf-wandersons.md) | Coffee | EN | loyalty form |
+| [brazilian](gulf-simply-brazilian.md) | Coffee | EN | 3 patterns |
+| [sole](gulf-sole-dxb.md) | Events | EN | a struck-through name |
+| [no57](gulf-no57.md) | Restaurant | EN | the bill has a voice |
+| [jumeirah](gulf-jumeirah-stationery.md) | Hotel | EN | white set |
+| [virgin](gulf-virgin-megastore.md) | Retail | EN | contrast piece |
+
+The first finding is the column of scripts: nine of twelve pieces made
+in the Gulf for Gulf businesses show English alone. A bilingual card is
+still a choice here, not a habit, and it is where our clients can stand
+apart.
+
+How the three bilingual cards are set:
+
+- **Which script leads.** Arabic, every time: on top of the lockup
+  (`gulf-ebda`), on top of the embossed name (`gulf-national-pavilion-uae`)
+  and on top of each pair of lines (`gulf-wasl`).
+- **One side, not two.** None gives each language its own side. The two
+  scripts are stacked in one block or paired line by line, so the card
+  is never "turned over to the foreign side".
+- **Matched weight.** Where the Arabic was drawn to the Latin's weight
+  the pair reads as one name (`gulf-ebda`). Where the Latin is bolder it
+  wins although it sits second (`gulf-wasl`).
+- **Numbers once, in Western digits.** Phone numbers appear a single
+  time with the country code, and a box number keeps Western digits
+  even inside the Arabic address line. No card used Eastern numerals.
+- **Contact strings are not translated.** Email and site appear once.
+- **Where it slips.** Arabic leads on the front and then the holder's
+  name is in English only (`gulf-national-pavilion-uae`); Arabic pairs
+  are ranged left to suit the Latin (`gulf-wasl`, `gulf-ebda`).
+
+What the group shares beyond script: uncoated stock in greys and soft
+colours, marks pressed with no ink (`gulf-nasab`, `gulf-foundry`,
+`gulf-ebda`), several fronts with one shared back (`gulf-ebda`,
+`gulf-three-coffee`, `gulf-simply-brazilian`), and place stated without
+a skyline (`gulf-wandersons`).
+
+Round 58, attempted and not studied: twelve other studio sites in the
+Gulf gave the reader a single page with no project links; one studio's
+site showed no stationery in its picture labels; a second studio's
+restaurant and perfume pages were captured and not viewed for want of
+time; one museum letterhead was seen and left out as not a card.
 
 ## Not captured, or captured and not studied
 
