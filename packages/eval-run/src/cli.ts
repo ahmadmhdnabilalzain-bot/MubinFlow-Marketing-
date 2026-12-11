@@ -74,7 +74,8 @@ async function main() {
   if (cmd === "pair" && arg) return pair(arg, flags(rest));
   if (cmd === "report" && arg) return console.log(table(readResults(arg)));
   console.log("usage: eval run <pack> --out <dir> [--first 2] [--n 1] "
-    + "[--only 1,stretch:S1] [--set stretch] [--model m] [--judge m] [--max-calls 12] "
+    + "[--only 1,stretch:S1] [--set stretch] [--model m] [--judge m] "
+    + "[--max-calls 12] "
     + "[--max-spend 4]\n       eval pair <pack> --out <dir> [--n 3] "
     + "[--ratio 1.25] [--only 1,2]\n       eval report <dir>");
 }
