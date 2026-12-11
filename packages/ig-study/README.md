@@ -27,3 +27,31 @@ Known limits, stated plainly:
 - Motion is mean frame difference x 20, clipped to 1; sharpness is
   `1 - exp(-laplacianVariance / 300)`. Both are relative scales.
 - Downloads go under the caller's `workDir`, which must be outside git.
+
+## Dossiers (LEDGER 4fa)
+
+Pass `dossier: { ratePerSecond }` to `studyAccount` and each piece also
+gets a `PieceDossier`: `dossier.json` and `dossier.md` next to its
+files. It holds the reference (post address, date, SHA-256 per file,
+stills for the first frame, each shot and the 0.5 s, 1 s and 2 s
+marks), what it is, structure, effects, sound (music from the post
+where given, tempo by onset detection, cuts on the beat, voice,
+loudness, true peak), hook, cover, caption, hashtags, results as
+ratios to the account's median, scores, and what works, what is weak
+and the direction to beat it. A field that cannot be filled is null
+and has a reason in `unknown`.
+
+- `Describer.describeDetail` returns the typed `PieceDetail` of
+  viewer-av. One paid call per file fingerprint: the detail is cached
+  in `<workDir>/.dossier-cache`, so a second study makes no call. The
+  estimated cost is seconds x rate, totalled in the account report.
+- The report links each dossier and has a Direction section: best per
+  kind, what the account never does, and the bar to beat.
+- `compareSheet(ourFile, refIds, { dossiers, dir })` writes a
+  side-by-side markdown of our stills next to the references.
+- Scores in a dossier are measured rules, each with its reason, not a
+  judge's rating. Extra post fields (address, music, pin, place) are
+  read from the post object when the downloader gives them (`PostMeta`).
+- Known limits: carousels and pictures have no describe call (a slide
+  per shot, sound unknown by design); the live detail route sends a
+  file whole only up to viewer-av's inline limit.

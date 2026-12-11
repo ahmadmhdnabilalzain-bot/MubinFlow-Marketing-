@@ -1,3 +1,5 @@
+import type { PieceDetail } from "@payroll/marketing-viewer-av";
+
 // Shared shapes (LEDGER 4ez; round 63 brief) and the seams of the
 // study. Every outside service sits behind one of these interfaces.
 export type PieceKind = "reel" | "motion" | "carousel" | "picture";
@@ -67,11 +69,14 @@ export interface OcrReading {
 export interface OcrReader { read(frame: string): Promise<OcrReading> }
 
 export interface ShotSpan { index: number; startS: number; endS: number }
-/** One line of description per shot, in shot order. */
+/** One line of description per shot, in shot order; and, for the
+ * dossier, the whole film as typed detail (one paid call). */
 export interface Describer {
   describe(file: string, shots: ShotSpan[], frames: string[]):
   Promise<string[]>;
+  describeDetail(file: string, ctx: DetailContext): Promise<PieceDetail>;
 }
+export interface DetailContext { durationS: number; shots: ShotSpan[] }
 
 export interface Seams {
   source: PostSource; fetcher: MediaFetcher; audio: AudioReader;

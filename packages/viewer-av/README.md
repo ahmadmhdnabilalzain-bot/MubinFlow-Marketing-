@@ -29,3 +29,10 @@ to `<relay>/<google-host>/<path>`, and this package reads and sends no
 key; `keyClient` and `keyRef` are then not needed. Unset, calls go to
 Google with the key in its header, as before. The address is
 configuration only and is never written into the repository.
+
+## Detail record
+
+`DETAIL_SCHEMA`, `parseDetail` and `askDetail(file, seams)` ask for
+the structure, effects, sound and hook of a whole local film as typed
+JSON through the structured route (`PieceDetail`). Tests use a
+recorded reply; nothing is sent unless the caller passes live seams.
