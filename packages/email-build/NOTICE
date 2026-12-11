@@ -1,0 +1,9 @@
+MubinFlow email-build
+
+This package renders email bodies with usewaypoint/email-builder-js
+(https://github.com/usewaypoint/email-builder-js), licensed under the
+MIT licence. It is installed as a dependency and is not copied into
+this repository. Its licence text ships in the installed package.
+
+The spec, the compiler, the brand tokens, the right-to-left handling
+and the checks in this package are our own code.
