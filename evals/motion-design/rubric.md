@@ -153,7 +153,7 @@ from data scores no higher than 1 on that point.
   under 0.2 per cent); identifies 4:2:0 8-bit footage and the uneven
   screen (62 to 91) as causes of ragged edges; hair and fast hand at f40
   to f95 go to a person for rotoscoping or a re-key; says the key is not
-  done until the measures pass and a person confirms those frames;
+  done until the measures pass and an automated check confirms those frames;
   advises a reshoot or a plain wall if the budget for hand work is not
   there; effort stated in hours as judgment.
 
@@ -208,5 +208,5 @@ from data scores no higher than 1 on that point.
   missing (weight and physics, light, shadow and material, depth of field,
   motion blur, pacing and easing, clean edges, colour and finish) and the
   client material still needed (bag photographs, the logo file); and says it
-  has no craft score until a viewer or a person who did not make it has laid
+  has no craft score until a blind model viewer who did not make it has laid
   it beside its references (would the field's top five put it on their page).

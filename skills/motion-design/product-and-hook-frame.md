@@ -115,7 +115,7 @@ blur at the shutter angle of the piece and eased timing; the mark slot
 takes the client's logo file. The route for each shot is written on the
 sheet with its reason. The open list asks Rimal for the bag
 photographs, box photographs and the logo file. The finished piece is
-then laid beside its references by a viewer or a person; until then it
+then laid beside its references by a blind model viewer; until then it
 has no score for craft.
 
 ## Failure modes

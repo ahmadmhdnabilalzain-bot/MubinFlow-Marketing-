@@ -8,7 +8,7 @@ LUFS, true peak -2.4 dBTP, mono-sum -17.5 LUFS (stereo -15.0). Stem
 levels while speech is present: voice -16 LUFS short-term, music -20
 LUFS (no ducking), effects -30 LUFS. Task: write the mix changes as
 numbers (levels, duck settings, the gain to reach target), predict the
-measured result and say what a person must confirm.
+measured result and say what the automated check still must confirm.
 
 ## Scenario 11: Match two shots from readings
 

@@ -145,7 +145,7 @@ Checks from the spec alone (a lint the agent runs before sending):
   frames and the zoom stops; the rules for when it is needed are in
   video-production `accessibility.md`.
 - Open list: each item the agent could not fix from its inputs, with
-  who decides (client, designer, a person at a desk).
+  who decides (client, designer, an automated check).
 
 ## Failure modes
 

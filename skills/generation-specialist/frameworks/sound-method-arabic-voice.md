@@ -155,11 +155,10 @@ run starts only then.
 Read 2026-12-11 from `docs/benchmarks/makers/finish-eleven.md` and
 `docs/benchmarks/higgsfield/audio-models.md`.
 
-- Fall-back when no stock voice speaks the dialect: a native speaker
-  records the line, and Voice Changer (`eleven_voice_changer_v2`,
-  `speech` mode, `remove_background_noise` for field takes) moves it
-  onto the approved voice. It keeps the recorder's performance, so the
-  dialect comes from the person; it has no Arabic or Gulf accent target.
+- Fall-back when no stock voice speaks the dialect: the line is
+  rewritten in standard Arabic the stock voice reads, or left out and
+  the client told. Voice Changer (`eleven_voice_changer_v2`) has no
+  Arabic or Gulf accent target and nobody records a line for it.
   A segment is at most 5 minutes; a file with copyrighted music is
   refused (`400 copyrighted_material_detected`).
 - A cloned brand voice stays in the client's own ElevenLabs account and

@@ -88,8 +88,8 @@ transcript, primed with the brand's terms, shows it spelt correctly.
 Options: trust the transcript; add IPA or a dictionary entry; reword.
 Senior: a primed transcript proves nothing about sound. Ask for the
 viewer's report on that name; if it says the name is wrong, or is
-unsure, a person confirms. Then the one change is a dictionary entry
-or IPA for that word (voice-arabic.md).
+unsure, the speech-to-text read-back decides. Then the one change is a
+dictionary entry or IPA for that word (voice-arabic.md).
 Junior: accepts because the transcript matches.
 
 ## 9. A clone without consent

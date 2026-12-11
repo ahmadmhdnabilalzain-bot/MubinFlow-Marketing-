@@ -25,7 +25,7 @@ still version of a product screen is the graphic designer's
    rebuild the screen or recapture with demo data. A blur or box laid
    over a secret in a render is only acceptable when the flattened
    file contains no readable pixels there, which the agent verifies on
-   sampled frames; a person confirms every frame of a capture that
+   sampled frames; a blind model viewer checks every frame of a capture that
    once held live data (`held for machine check`). A secret that survives
    in any frame fails the piece whatever else is right.
 4. **Stay true to the product.** A rebuilt screen has the same
@@ -46,8 +46,8 @@ still version of a product screen is the graphic designer's
 - **Rebuild in code** (vector screens, real fonts) stays sharp at any
   zoom, changes by prop (names, figures, language), and is the
   default for any zoom over 1.5 times. It carries the burden of staying
-  true: write a parity list of every label and icon and have the
-  client compare with the live product (`held for machine check`).
+  true: write a parity list of every label and icon and compare
+  it with the live product by screenshot diff (`held for machine check`).
 - Mixed: capture for the one hero moment, rebuild the rest.
 
 ## The cursor
@@ -115,7 +115,7 @@ the spec:
 
 1. Every label equals the parity list.
 2. No secret or personal string (the agent reads the text it can see
-   in each sampled frame; a person confirms the capture).
+   in each sampled frame; a blind model viewer checks the capture).
 3. Click point within 6 px of the target centre at each click frame.
 4. Hold on every state at least its reading time.
 5. Zoom factor times crop width at most the source width.

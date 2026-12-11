@@ -107,7 +107,7 @@ Ask them of every asset that shows a person or a place. A "no" or an
 - Gulf dialect and standard Arabic carry different tones; the brand
   sheet names which. A voice in the wrong register is `VOICE-REG`.
 - Names of people and places: where the brand sheet does not give the
-  pronunciation, a person confirms it. A transcript shows the
+  pronunciation, an automated check confirms it. A transcript shows the
   transcriber's reading, not the voice's.
 - A bilingual piece is two compositions when one frame is crowded;
   the same offer must read the same in both languages.

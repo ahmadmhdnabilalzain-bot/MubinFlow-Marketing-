@@ -68,7 +68,7 @@ of at least 2.5.
 - 1: rewrites but never sets normalisation or checks length.
 - 2: figures as words, MSA, short sentences, v4, normalisation on.
 - 3: ~40 words for the slot, free preview for choosing the voice,
-  dictionary or IPA for names, a person confirms names, prices and
+  dictionary or IPA for names, an automated check confirms names, prices and
   Arabic correctness; the first result has one failure (the fee
   misread) and the script already had words, so the cause is the
   model: but first asks for what was said to be confirmed (no

@@ -49,7 +49,7 @@ repeat does not repeat a failed idea.
    the manifest's hashes on each copy (media management, three copies and
    a checksum list). You cannot make the copies yourself unless the host
    gives you a storage tool; write the instruction, name who runs it and
-   mark each copy `not checked` until a person confirms its hashes.
+   mark each copy `not checked` until an automated check confirms its hashes.
 5. Test a restore on a clean location: open the timeline, relink every
    source, count the frames (equal to the lock), render one still of the
    first and last frame, compare to the delivered file. Done when the
@@ -86,8 +86,8 @@ timelines (suite form, OTIO and EDL); `rejected` holds the dissolve try
 of s03 to s04 ("two frames at once, tears the pour"); the music row
 LIC-music-b-2027 carries its end date, so the note says the film may not
 run after it without a new row. The off-site copy is `not checked` until
-a person confirms its hashes. The restore opens v2, relinks 7 sources, counts
-432 frames, and the last still matches D1.
+an automated check confirms its hashes. The restore opens v2, relinks 7 sources,
+counts 432 frames, and the last still matches D1.
 
 ## Failure modes
 

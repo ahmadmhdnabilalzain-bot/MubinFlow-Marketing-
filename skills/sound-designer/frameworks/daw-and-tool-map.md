@@ -6,7 +6,7 @@ Read to choose which tool does which job, how this agent gets the
 same result, and what line to write when the work passes to a
 person. The agent opens no DAW; it works from numbers, the host's
 tools and written specs. A person with the application follows the
-spec. Control names change by version: a person checks the live app.
+spec. Control names change by version: the check runs against the live app.
 
 ## The map (tool: the senior's job; how this agent gets it)
 

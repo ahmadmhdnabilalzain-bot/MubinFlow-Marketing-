@@ -11,7 +11,7 @@ rule: the 3D object matches the real product.
 
 A 3D product render is one route among others for showing a product.
 It is built from the client's CAD, photographs and artwork, with real
-materials and photographic light, and a viewer or a person lays it
+materials and photographic light, and a blind model viewer lays it
 beside reference pieces before it has a score for craft.
 
 A 3D product must be built from the client's own data: CAD, technical

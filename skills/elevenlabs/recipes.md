@@ -95,6 +95,6 @@ route is stated where it limits the recipe (see
 2. The voice is short and will be seen with a face on screen: lip sync is
    not available here; use voice-over, not talking-head audio.
 3. A line must be legally exact (tax, health, price): use plain speech
-   with minimal tags; a person checks every word [judgment].
+   with minimal tags; an automated check covers every word [judgment].
 4. Under a tight budget: Flash for scratch tracks only, never for the
    delivered file [S11][judgment].

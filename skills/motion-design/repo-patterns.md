@@ -176,8 +176,8 @@ generation](code-or-generation.md).
   own row [S75].
 - Stress test with cheap stills: different angles and shot sizes, the real
   light of the asset's scenes, a two-shot beside each co-star; a character
-  needs ten of ten, a place or prop a person's decision; any miss keeps it
-  draft [S75].
+  needs ten of ten, a place or prop needs the client's own approval; any miss
+  keeps it draft [S75].
 - Gate: no scene starts while any asset in it is not locked [S75].
 - The shot prompt has fifteen blocks in a fixed order: scene context with
   exact headcount; references; location map in metres; first-frame

@@ -60,8 +60,8 @@ the next step starts on the result.
 
 - Clicks and pops: remove by waveform repair or a de-click pass; a
   click is a single sample burst under 10 ms. Re-read the transcript
-  around each repair (input 1); the viewer's report or a person confirms
-  by ear that the neighbouring words are intact.
+  around each repair (input 1); the viewer's report or the speech-to-text
+  read-back confirms that the neighbouring words are intact.
 - Plosives ("p", "b"): reduce the low burst below 120 Hz with a short
   high-pass on that syllable, 6 to 12 dB.
 - Sibilance ("s"): where a band reading shows 5 to 8 kHz more than

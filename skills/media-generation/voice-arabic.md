@@ -28,11 +28,11 @@ viewer's report). [judgment]
 1. Short sentences, subject first; avoid long relative clauses.
    [judgment]
 2. Write ambiguous words (names, homographs) with diacritics. The
-   effect on this provider is untested; a person confirms the
+   effect on this provider is untested; an automated check confirms the
    reading. [judgment]
 3. Phonetic respelling inside Arabic script (a "sounds-like"
    spelling) is untested on these models; use a pronunciation
-   dictionary or IPA instead, and a person confirms the result.
+   dictionary or IPA instead, and an automated check confirms the result.
    [judgment]
 4. One language per sentence. Put an English brand name in its own
    phrase with an ellipsis pause each side. [judgment]
@@ -78,7 +78,7 @@ Deira, Al Barsha, Khalifa. [judgment] The agent cannot hear whether
 a name is right. How an Arabic name is said stays with a person even
 when the viewer's report is sure, unless the brand sheet the client
 confirmed covers that exact word. Prices read aloud are a viewer
-question; a person confirms a price the viewer is unsure of.
+question; an automated check confirms a price the viewer is unsure of.
 
 ## Text normalisation
 

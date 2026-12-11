@@ -35,8 +35,8 @@ destination plate, the framework
    and on the real plate. Done when no halo shows on any of them.
 7. Measure with the matte-quality numbers at the first, middle, last
    and hardest frames. A moving shot also gets the flicker series.
-8. Mark what a person must confirm: hair, hands, fine straps, glass,
-   steam. Frames listed.
+8. Mark what the automated check still must confirm: hair, hands, fine straps,
+  glass, steam. Frames listed.
 
 ## Decision points
 

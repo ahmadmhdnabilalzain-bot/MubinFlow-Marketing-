@@ -60,7 +60,7 @@ reader panel confirm every Arabic row (`automated check`).
   Example: `اشترِ Rimal Roastery اليوم` ("Buy Rimal Roastery today").
 - Punctuation sits wrong when the direction is guessed: a full stop
   at the end of an Arabic sentence belongs on the left end of the
-  line. A person checks every mixed line on a frame
+  line. The machine Arabic check covers every mixed line on a frame
   (`automated check`). [S25]
 - A phone number, date or percentage inside Arabic keeps its digits
   left to right: `٥٠٪` or `50%` stays in reading order.

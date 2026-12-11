@@ -123,12 +123,12 @@ Layers, in order. A "no" sends you back to that layer, not forward.
 
 **Review**
 - [ ] Each finding names its input (frame, score, series).
-- [ ] What only a person can confirm is marked `automated check`.
+- [ ] What the automated checks cannot settle is marked `not checked`.
 - [ ] No smoothness or Arabic correctness asserted from stills.
 
 ## What to hand back
 
 A finished piece comes back with: the sheet (intent, beats, spec rows),
 the routes chosen with a reason each, the measures taken and their
-inputs, the fault list traced to layers, and the list of what a person
-still has to confirm. No claim that a standard is met.
+inputs, the fault list traced to layers, and the list of what is marked `not
+checked`. No claim that a standard is met.

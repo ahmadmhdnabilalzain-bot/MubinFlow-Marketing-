@@ -13,10 +13,11 @@ it specifies, what it measures and what a person does.
   reshoot. It writes the checks.
 - **The agent checks**: matte measures and edge strips from sampled
   frames and the computed series; the result on the new background.
-- **A person does**: a difficult key (fine hair, motion blur, glass,
-  smoke, a screen with a shadow fold) and all hand rotoscoping. The
-  agent never claims a hard key is done from a tool's default
-  setting. Mark `held for machine check` and say which frames.
+- **The system does not do**: a difficult key (fine hair, motion
+  blur, glass, smoke, a screen with a shadow fold) by hand, or hand
+  rotoscoping. It re-lights, cuts the shot or generates a clean plate.
+  It never claims a hard key is done from a tool's default setting.
+  Mark `held for machine check` and say which frames.
 
 ## Chroma key
 
@@ -81,9 +82,9 @@ All starting values. [judgment]
 A segmentation tool can cut a subject from a plain background without a
 screen. It is acceptable for medium shots with clean edges and short
 lengths. It struggles with hair, motion blur, thin objects, and
-similar colours. Check the same edge and flicker measures, and a person
-confirms hair and hands. Offline tools of the product may be used when
-they exist; do not buy a paid generation call for it (see
+similar colours. Check the same edge and flicker measures, and a blind
+model viewer checks hair and hands. Offline tools of the product may be used
+when they exist; do not buy a paid generation call for it (see
 [code-or-generation.md](code-or-generation.md)).
 
 ## Rotoscoping
@@ -91,7 +92,7 @@ they exist; do not buy a paid generation call for it (see
 Rotoscoping started as tracing film frame by frame to produce
 realistic action; in visual effects it now means making a matte by
 hand for an element on live-action footage [S40]. The method that a
-person follows:
+hand rotoscoper follows (the system does not use it):
 
 1. Split the subject into parts that move on their own (head, torso,
    each arm, hand) with a spline each.
@@ -105,8 +106,8 @@ person follows:
 The agent's part is the plan: list the shots, frame counts and parts, and
 the effort in hours: about 2 to 4 hours for a 5-second one-person
 shot, more for hands and hair. [judgment] Check the finished matte
-with the measures above. Hand rotoscoping is a person's; if no
-person is available, cut the shot or reshoot.
+with the measures above. The system does not hand-rotoscope: cut the
+shot, re-light it or generate a clean plate.
 
 ## When to push back
 
@@ -127,7 +128,8 @@ hardest frame):
 2. The result on the final background at 100 per cent zoom crop of the
    edge.
 3. Matte flicker series over the shot.
-4. A person confirms hair, hands and any fringe at 200 per cent zoom
+4. A blind model viewer checks hair, hands and any fringe at 200 per
+   cent zoom
    (`held for machine check`, frames listed).
 
 ## Failure modes

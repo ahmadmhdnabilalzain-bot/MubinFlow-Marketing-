@@ -1,7 +1,7 @@
 # Feedback notes on a motion piece
 
 Read when reviewing a motion specification or a render and returning
-notes to a designer, a person or another agent. The form follows the
+notes to a designer or another agent. The form follows the
 one used for cuts in video-editing (a note says where, what was
 seen and from which input, why the viewer cares, what to change and how
 urgent). Faults and their usual causes are in
@@ -95,7 +95,8 @@ once; the side margin of the safe zone is 120 px.
 8. `00:00:00:00 to 00:00:11:00` (f0 to 330) Feel. Observed:
    `viewer-or-check`. The spec's spring is meant to read as friendly;
    whether 4.3 per cent overshoot does so at the button's size is a
-   viewing call. Change: none yet; a person looks at f268 to f290. P3.
+   viewing call. Change: none yet; a blind model viewer looks at f268 to f290.
+   P3.
 
 ## Quality gate
 

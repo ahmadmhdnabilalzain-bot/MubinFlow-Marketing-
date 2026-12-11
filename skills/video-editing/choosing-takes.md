@@ -28,7 +28,8 @@ Grade every take in this order and stop at the first rule that decides.
 
 ## Performance against technical flaws
 
-- When the viewer's report or a person confirms (`viewer-or-check`) that a
+- When the viewer's report or the automated check confirms (`viewer-or-check`)
+  that a
   clean take reads flat and another has real energy and a fixable flaw, the
   energetic take wins: viewers forgive noise and do not forgive reading.
   [judgment] The agent cannot hear which is which.

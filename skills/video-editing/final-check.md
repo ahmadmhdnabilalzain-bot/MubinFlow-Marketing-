@@ -206,8 +206,8 @@ or a person. Record the answer and its basis in the check report.
 3. Does every shot earn its place? Input 3 against the roles in the
    selects log: every shot has a `use`; a shot with none is listed.
 4. Does the content deliver what the opening promises? The opening
-   words and frames (inputs 1, 2) against the later content; a person
-   confirms the promise was kept.
+   words and frames (inputs 1, 2) against the later content; an automated
+   check confirms the promise was kept.
 5. Is the product or service represented honestly? Item 31, and item 33
    for the claims.
 6. Does it feel like the intended brand? Grade notes, input 7 and the

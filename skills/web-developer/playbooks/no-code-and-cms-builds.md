@@ -70,7 +70,8 @@ Tracking, limits and API facts per builder are in
 - Configure a template when 80% of the page matches an existing one
   and staff must edit often. [judgment]
 - Build custom sections or theme code when the design system needs
-  controls the template lacks, and a person reviews the code.
+  controls the template lacks, and the code is linted and walked by the
+  accessibility check.
 - Leave a platform's checkout or hosted forms alone; style only what
   the platform exposes.
 - Move platform only when a requirement fails inside the plan and no

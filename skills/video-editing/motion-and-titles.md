@@ -68,7 +68,8 @@ and names. Proof-read by the machine Arabic check and the reader panel.
   than 25 per cent of the screen; fast cuts that make areas flash count the
   same. [S17] Sampled frames cannot count flashes: use input 13 (flashes per
   second and share of frame changed); without it the item is `not checked`; the
-  viewer's report or a person confirms the finished file (`viewer-or-check`).
+  viewer's report or an automated check confirms the finished file
+  (`viewer-or-check`).
 
 ## Timing to speech
 

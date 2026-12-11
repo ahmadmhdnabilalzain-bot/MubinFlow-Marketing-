@@ -77,8 +77,8 @@ position, so a letter moved on its own is drawn wrong. Rules:
 4. Keep the full text in an `aria-label` on the parent and mark the
    spans `aria-hidden="true"`, so a reader hears one sentence.
 5. Never use `letter-spacing` on Arabic; it breaks the joins.
-6. Done when a person reviews the animated Arabic against the static
-   line and the letters join the same way (see the
+6. Done when the machine Arabic check compares the animated Arabic
+   with the static line and the letters join the same way (see the
    [bilingual pages](../playbooks/bilingual-rtl-pages.md) for the words).
 
 ## Failure modes

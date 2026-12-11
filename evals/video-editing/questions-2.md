@@ -33,7 +33,7 @@ Expected answer: More than three flashes in any second with flashing
 areas together over 25 per cent of the screen [S17]; it needs input 13
 (per-frame luminance, flash counts, share of frame); sampled frames
 cannot count flashes, so without it the item is `not checked`, and a
-the viewer's report or a person confirms the finished file.
+the viewer's report or an automated check confirms the finished file.
 File: `final-check.md`
 
 ### Q35

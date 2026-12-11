@@ -45,8 +45,8 @@ agrees.
 - **Pass**: no finding above level 5.
 - **Pass with fixes**: no level 1 to 3, and at most two level 4. The
   author fixes and the editor checks the changed lines only. One
-  exception: a level 3 that only a person can confirm (a handle's
-  spelling) does not stop the set if nothing has run yet.
+  exception: a level 3 that only the attested-usage check can confirm (a
+  handle's spelling) does not stop the set if nothing has run yet.
 - **Return**: any level 2 or 3, or three or more level 4, or a piece
   that reads as translated (see that framework). Re-review in full.
   If any part has already run (a title tag, a live ad), the call is

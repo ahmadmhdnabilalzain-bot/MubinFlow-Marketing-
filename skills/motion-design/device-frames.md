@@ -60,8 +60,8 @@ A device is filmed; its screen should show something else.
 1. **Plate**: the filmed shot, locked or moving. The screen
    area is clean (no live data). If it shows a secret, replace the
    whole shot, not just cover it.
-2. **Track**: four corners of the screen, by planar tracking, or by
-   hand where the tracker slips (a person does hand work; the agent
+2. **Track**: four corners of the screen, by planar tracking, or
+   re-shoot where the tracker slips (no hand work; the agent
    specifies the frames and checks the result).
 3. **Corner pin**: the new content is pinned to the tracked corners.
    In code, the four points give a projective transform (a 3 by 3

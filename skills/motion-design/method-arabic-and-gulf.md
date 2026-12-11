@@ -76,7 +76,7 @@ and are mirrored, not re-derived.
   strokes can hide diacritics; check on a still of the final frame.
 - **A scroll or marquee** has no rule in the pack for Arabic: not
   found. Decide with the client, write the direction on the sheet, and
-  have a person confirm it reads naturally.
+  have the reader panel confirm it reads naturally.
 
 ## Direction of the whole piece
 
@@ -88,8 +88,8 @@ language of the speech, or in a silent piece the first language.
 Items that read in sequence (steps, a timeline, a list that builds) go
 right to left in an Arabic-led piece. A chart's time axis has no rule
 in the pack for Arabic-led pieces: not found. Follow the client's
-own charts, say which direction on the sheet, and have a person
-confirm ([animated-data.md](animated-data.md)). [judgment]
+own charts, say which direction on the sheet, and have the reader
+panel confirm ([animated-data.md](animated-data.md)). [judgment]
 
 ## Digits and numbers in motion
 
@@ -99,7 +99,7 @@ confirm ([animated-data.md](animated-data.md)). [judgment]
   Eastern Arabic-Indic digits in one piece looks inconsistent; pick the
   client's family once (`arabic-titles.md`, rule 9).
 - A price, a percentage and a currency mark are tested in both orders
-  on a frame; a person confirms which is right
+  on a frame; the machine Arabic check and the panel confirm which is right
   (`arabic-titles.md`, rule 10).
 
 ## Why an agent must never ask a model for the words
@@ -121,7 +121,7 @@ generation must never be asked for
 ## Test for a bilingual motion piece
 
 Before a render, make a still of the final frame of each beat in both
-languages and check, with a person for the Arabic row:
+languages and check, with the machine Arabic check for the Arabic row:
 
 1. Both blocks sit on one grid and anchor; the leader entered first.
 2. Latin and Arabic baselines level; weight matches.

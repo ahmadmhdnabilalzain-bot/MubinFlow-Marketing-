@@ -69,7 +69,7 @@ Each answer is `not-connected`, with what would do the work:
 - A face is repaired because a score is high.
 - A smooth, tear-free slow motion exists from a 30 fps source.
 - Anything about smoothness or feel from still frames: that needs a
-  viewer or a person, and is marked so.
+  blind model viewer, and is marked so.
 
 ## Briefing and checking a person's work
 

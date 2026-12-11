@@ -39,7 +39,7 @@ write a number here.
   is P3 [unverified]; ask for the cinema's spec and a person's
   screening.
 - Outdoor screen: the screen's own gamut and brightness; ask the
-  media owner's spec; a person tests on site.
+  media owner's spec; the system does not test on site; say so.
 - Archive: the 10-bit master plus CDL, LUT and project
   (version-and-hand-off).
 

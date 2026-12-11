@@ -81,7 +81,7 @@ client's counsel decides.
    guessing; the build is the web-developer's.
 6. Contrast, targets and focus per `wcag-22-design.md`.
 7. Check the result with `site_look` on the live page; the agent cannot
-   click, so a person confirms that rejecting really stops the tags.
+   click, so an automated check confirms that rejecting really stops the tags.
 
 ## Form consent
 
