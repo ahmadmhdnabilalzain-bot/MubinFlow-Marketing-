@@ -40,7 +40,7 @@ has seen the proof work (4en). Today no row has had that step.
 
 ## Summary of state
 
-Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
+Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
 
 ## Rows
 
@@ -111,7 +111,7 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 ### C04. Regulated wording
 
 - Mastery: health, finance, property and gambling-adjacent copy that stays
-  inside the regulator's wording and sends the rest to a person.
+  inside the regulator's wording and refuses the rest (4er).
 - Proof task: write a real-estate and a clinic ad and run both through the
   sector gates.
 - Measured by: preflight and regulated tests.
@@ -337,12 +337,12 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Pass line: zero names with a sensitive or shifted meaning in a Gulf country;
   zero exact clashes in the register search; each line read back with one
   meaning. No legal view is given.
-- Taught in: frameworks/headlines-hooks-ctas.md (lines),
-  playbooks/brand-voice-and-messaging.md; no file teaches naming
-  or taglines as a craft yet
-- State: not built
+- Taught in: playbooks/names-and-taglines.md,
+  frameworks/headlines-hooks-ctas.md (lines),
+  playbooks/brand-voice-and-messaging.md
+- State: partly built
 - Backed by: packages/engine/src/marketing/lexicon-sensitive.ts
-- Gap: no naming playbook in the pack, no register search tool, a short
+- Gap: no register search tool, a short
   sensitive list. M.
 
 ### C15. Paid copy to platform limits
@@ -377,13 +377,13 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Pass line: every fact has a source and a date; protected terms are exact in
   both; the panel passes both. Reference: the CIPR and PRCA published practice,
   technique only.
-- Taught in: none: no file teaches press releases or announcements; only
+- Taught in: playbooks/press-and-announcements.md;
   frameworks/specificity-proof-claims.md covers the claims in one
-- State: not built
+- State: partly built
 - Backed by: packages/engine/src/marketing/preflight-claims.ts,
   packages/engine/src/marketing/arabic-compare.ts
-- Gap: no press playbook or template; no media list; the gates exist but no
-  proof has been written. M.
+- Gap: no press template; no media list; the gates exist but no proof has
+  been written. S to M.
 
 ### C17. Copy deck for design, web and film
 

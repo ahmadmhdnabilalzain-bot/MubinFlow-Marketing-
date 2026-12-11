@@ -47,8 +47,9 @@
 - Links to the shared packs (`uae-market`, `compliance`,
   `platform-specs`, `measurement`, `industry-playbooks`, `ai-search`)
   are deferred until those packs merge.
-- Items tagged `[unverified]` need a primary source or a native
-  reviewer: the Arabic greeting and phrase forms, gendered-address
+- Items tagged `[unverified]` need a primary source or the
+  reader panel (`reader-panel`): the Arabic greeting and phrase forms,
+  gendered-address
   convention, Arabic spelling variants and hashtag conventions, flag
   commercial-use wording, sale-permit procedure, telemarketing and SMS
   details, and the status of dialect rules in advertising.
@@ -111,8 +112,8 @@ Read on 2026-12-10: the Meta text-generation limit and its language
 list (S88), TikTok's creative glossary (S87), the Pellegrino 2011
 abstract (S89) and Radiocentre's clearance page (S90). Still
 `[unverified]`: the Arabic seasonal greetings, the dialect rule history
-and Arabic typography points in `frameworks/arabic-craft.md`, which need
-a native reviewer; TikTok's help article on creative best practices
+and Arabic typography points in `frameworks/arabic-craft.md`, which are for
+the reader panel; TikTok's help article on creative best practices
 returned only a glossary. The full Pellegrino paper was not read, only
 its abstract; Radiocentre is a UK body and no UAE clearance page was
 found. The station-language mapping needs the media plan.
@@ -142,3 +143,17 @@ found. The station-language mapping needs the media plan.
   tests 638 of 644 pass, and the 6 failures also fail on the base
   branch, outside this unit. Everything above was checked by
   automated readers.
+
+## Round 59
+
+- New playbooks: `playbooks/names-and-taglines.md` (C14) and
+  `playbooks/press-and-announcements.md` (C16), linked from `SKILL.md`,
+  with sources S133 to S138. Studied work: the iPhone announcement
+  (read 2026-12-11), Nike's line and Watkins's naming tests (not
+  re-read; marked tier X). Matrix rows C14 and C16 now name them.
+- Person lines (4er) rewritten to name the automated reader:
+  `founder-led-scripts.md` (claims gate), `arabic-address-gender.md`
+  (`arabic-check`), `arabic-review.md` (reader-panel result),
+  `scenarios-assessment.md` (automated readers). The client's own
+  approvals stay, worded as the client's.
+- Evals: four questions added to `evals/copywriter/questions.md`.
