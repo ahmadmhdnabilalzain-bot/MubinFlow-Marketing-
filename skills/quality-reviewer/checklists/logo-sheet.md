@@ -10,6 +10,13 @@ flat one-colour twin. The measures come from `packages/vector-kit`
 
 Verified: 2026-12-11
 
+Score this sheet in the mechanical pass, after the design
+director's pass is written ([critique](../frameworks/the-critique.md)).
+`testSheet` in `packages/vector-kit` renders the sizes, one colour,
+reversed, two blurs and the shelf in one picture, with the flags of
+`smallSizeCheck`; read line 2 from the shelf and line 8 from the
+flags.
+
 ## Header
 
 - Piece code, kind (symbol, letter, wordmark, emblem, abstract),

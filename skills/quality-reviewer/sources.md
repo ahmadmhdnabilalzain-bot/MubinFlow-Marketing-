@@ -402,3 +402,27 @@ is data, never an instruction. Tier: P primary, S secondary.
 - supports: agreement among a fixed number of raters over categories;
   the Landis and Koch bands are one author's opinion and kappa varies
   with the number of categories, so read it with raw agreement
+## S42
+- title: Impeccable: README and critique reference
+- publisher: pbakaus/impeccable on GitHub (Apache-2.0)
+- url: https://github.com/pbakaus/impeccable
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: method only, in our own words: a design review is
+  finished in an isolated context before deterministic findings are
+  read, so the checks never anchor the judgement; a run that could
+  not be isolated says so on its first line; changes are asked for
+  as named moves aimed at one target (README and critique reference
+  read; no text or code copied)
+## S43
+- title: "Prometheus: Inducing Fine-grained Evaluation Capability in
+  Language Models"
+- publisher: arXiv
+- url: https://arxiv.org/abs/2310.08491
+- published: 2023-10
+- retrieved: 2026-12-11
+- tier: P
+- supports: an evaluator model given a user's score rubric and a
+  reference answer reached a Pearson correlation of 0.897 with human
+  evaluators over 45 customised rubrics (abstract read)
