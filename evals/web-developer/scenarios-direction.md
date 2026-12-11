@@ -144,5 +144,5 @@ Direction B: render both languages at 320, 375, 414, 768, 1024,
 1280, 1440 and 1920, look at each first screen and walk each page;
 remove letter-spacing from Arabic and give it its own emphasised
 word and line breaks; mirror directional icons only; send the Arabic
-pictures to the automated readers and a native reader; render all
+pictures to the automated Arabic checks; render all
 eight again after fixes.

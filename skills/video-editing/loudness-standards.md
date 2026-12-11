@@ -124,8 +124,8 @@ broadcast master to a social file is always the separate-mix case.
    at the loudest peaks. [judgment]
 4. When the limiter would need more than that (any jump of more than
    a few LU, such as -23 to -14), make a separate mix from the stems
-   with a compressed bus. Done when the voice stays clear; a person
-   confirms by listening (`viewer-or-check`).
+   with a compressed bus. Done when the voice stays clear; the
+   viewer's report or `audio-check` confirms (`viewer-or-check`).
 5. Destinations that share a target share a file. Re-measure each.
 6. With no broadcast destination, mix directly to the web and social
    target (-14 LUFS) and skip step 1.

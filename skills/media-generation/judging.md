@@ -31,7 +31,7 @@ result before anything else is submitted.
 Missing input rule: if an input is absent write "cannot judge:
 <input> missing". A result with a missing input is not accepted.
 
-## What needs the viewer or a person
+## What needs the viewer or the reader panel
 
 Eyes on motion and ears are not available to the agent. For these,
 write `confirmed by the viewer's report: <question>` when a report
@@ -64,13 +64,13 @@ the sheet.
    which the product's shape, label or colour is wrong is a failed
    attempt, product-fidelity.md): shape, colour family and
    print position match the reference in first, middle and last
-   samples. Fidelity in motion is a viewer or person item.
+   samples. Fidelity in motion is a viewer or panel item.
 4. No real person's likeness without consent on file.
 5. No sampled frame shows a refused or risky element.
 6. Speech: the transcript matches the script. A word wrong in the
    transcript is first a question about the sound, not an attempt:
    the transcriber may be wrong. Do not spend an attempt until the
-   viewer or a person has confirmed what was said.
+   viewer or the reader panel has confirmed what was said.
 7. Raw audio: no clipping and no true peak over the limit. A file
    that clips cannot be repaired by gain and fails. Loudness is not
    a gate on a raw generated file: a file that is only too loud or
@@ -82,7 +82,7 @@ the sheet.
 - A music bed alone is unfinished: every layer the sheet names
   (music with a licence, designed effects, room tone, voice where
   needed) must be present, sound-finish.md.
-- A piece has no craft score until the viewer or a person has made the
+- A piece has no craft score until the viewer or the reader panel has made the
   side-by-side with the named reference pieces (reference-method.md).
   The checklist is the floor under the question, not the answer.
 
@@ -102,19 +102,19 @@ the sheet.
 Check each against the whole length, not one frame. "Looks impressive
 in one frame" is not acceptance: the clip must hold for its full
 duration and fit the cut. Each defect names the input that can show
-it; where it is a viewer or person item the marker says so.
+it; where it is a viewer or panel item the marker says so.
 
 - Geometry, perspective and reflections that disagree (a table edge
   that bends, a mirror that shows another room): sampled frames show
-  it where it is large; otherwise the viewer or a person.
+  it where it is large; otherwise the viewer or the reader panel.
 - Objects that morph or vanish: compare each sampled frame to the one
   before and to the plate; a jump in the difference scores marks the
-  frame to inspect; between samples, the viewer or a person.
+  frame to inspect; between samples, the viewer or the reader panel.
 - Warping and ghosting (doubled edges, smeared limbs): sampled
   frames at the edges of moving things; difference scores that stay
-  high show instability; the viewer or a person.
+  high show instability; the viewer or the reader panel.
 - Flicker and temporal inconsistency: difference scores at full frame
-  rate show jumps; smoothness is the viewer's or a person's.
+  rate show jumps; smoothness is the viewer's or the reader panel's.
 - Background changes between shots: first and last samples of each
   shot against the continuity sheet (references-consistency.md).
 - Camera movement that was not asked for: the sampled frames' framing
@@ -124,7 +124,7 @@ it; where it is a viewer or person item the marker says so.
   sample does not prove the frames between; say so.
 - Text, logos, labels, UI: sampled frames (the existing gate).
 - Fit to the cut: duration and ratio from technical data; first and
-  last frames suit the neighbouring shots; the viewer or a person for
+  last frames suit the neighbouring shots; the viewer or the reader panel for
   rhythm.
 
 ## Step 3: the verdict
@@ -155,7 +155,7 @@ Check, input used, what it showed, verdict.
 3. Clip with a second cup at frame 4: the cause is an open scene; one
    change; retry.
 4. Voice transcript reads "three hundred and fifty" for "three
-   hundred and fifteen": ask for the viewer's report or a person on
+   hundred and fifteen": ask for the viewer's report or the reader panel on
    what was said. If confirmed, the script already had words, so the
    cause is the model: attempt 2 on Multilingual v2, script unchanged
    (voice.md).

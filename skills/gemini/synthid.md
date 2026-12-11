@@ -26,9 +26,10 @@ and what it cannot prove. Rules on labelling and client records are in
   partners (OpenAI, NVIDIA, Kakao; Apple said to follow) [S43][S44].
 - Gemini, Search and Chrome: upload a file and ask whether Google AI
   made or changed it [S43].
-- A programme cannot call a detector: no Gemini API page read offers
-  one. A check is a person using the portal or the Gemini app [S43]
-  [S1][judgment]. Record who checked, when, which file and what came
+- A programme cannot call a detector: no Gemini API page read offers one. A
+  check is made only in the portal or the Gemini app [S43] [S1][judgment];
+  nothing here can run it, so the sheet says "not checkable by machine" and
+  claims no result. If the client runs it, record when, which file and what came
   back. Do not build a pipeline that assumes an automated verdict.
 - The Gemini viewer cannot tell real from synthetic (`watch-and-hear.md`).
 - Open-source SynthID Text exists for developers to add to their own
@@ -39,7 +40,7 @@ and what it cannot prove. Rules on labelling and client records are in
 A positive result means Google's mark is present, so the file or a
 close ancestor was made or edited with a marking Google tool. It does
 not say how, by whom, or whether the claims in it are true [judgment].
-A person may have edited a marked file; the mark stays [S43].
+A marked file may have been edited; the mark stays [S43].
 
 ## What a "not found" does not mean
 
@@ -71,7 +72,8 @@ A person may have edited a marked file; the mark stays [S43].
 2. A film that mixes real footage and generated shots: the mark may sit
    only in the generated shots. Log which shots were generated.
 3. A client asking "prove it is AI" gets the interaction record plus a
-   portal check by a person, with the caveat above.
+   a note that the portal check is the client's to run, with the caveat
+   above.
 4. A client asking "prove it is not AI" gets the shoot records. A
    detector cannot say that.
 5. Do not remove, hide or try to weaken a mark, and do not describe a

@@ -9,7 +9,7 @@ the tool named and its pass line read from the output. Knowledge in a
 pack alone is at most `partly built`.
 
 The reviewer's craft is judgement, so every proof is a trial with
-known answers: work with seeded faults, a second reader, or a
+known answers: work with seeded faults, a second automated reader, or a
 recorded verdict. None of those trials has been run yet. Rows Q18
 to Q22 cover the eye-first critique, which sits before every sheet;
 they are checked by automated readers, never by a person.

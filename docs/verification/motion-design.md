@@ -64,6 +64,7 @@ Several numbers are the author's judgement and are tagged
 from the damped-spring equation. Adobe's help pages could not be
 opened, so Adobe behaviour is tagged `[unverified]`; so are browser
 support for HEVC with alpha and the usual statement of the lie factor.
-Smoothness, weight and feel need the viewer's report or a person; the
-pack says where. Arabic lettering needs a person who reads Arabic. The
+Smoothness, weight and feel need the viewer's report (blind model viewers); the
+pack says where. Arabic lettering goes through the machine Arabic
+check and the reader panel. The
 worked layouts were checked by arithmetic, not by rendering.

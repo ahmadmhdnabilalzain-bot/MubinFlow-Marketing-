@@ -96,8 +96,9 @@ variations, auto-export in correct formats, submit to the Director.
   Web Developer roles.
 - Inside a standing release (level 2 only): re-export a signed-off
   asset in a new size or language when a signed-off template covers it.
-- Prepared for a person's release: anything public, paid or sent to
-  real people; client approval of designs, where the client wants it.
+- Prepared for the client's release (release level, LEDGER 4a):
+  anything public, paid or sent to real people; the client's approval
+  of designs, where the client wants it.
 - Never: publish or spend; use an unlicensed asset; strip Content
   Credentials; change brand style; show claims or AI people uncleared.
 ## Escalate

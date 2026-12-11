@@ -38,8 +38,8 @@ For each English and Arabic pair the site-audit check reports:
    the tags with the wrong code) fixes hundreds of rows at once.
 3. Open one pair in each direction. Check the Arabic page is Arabic,
    with `lang="ar"` and `dir="rtl"`, and not an English page under
-   an Arabic URL. A person who reads Arabic confirms it; the tool
-   cannot.
+   an Arabic URL. The `arabic-check` package renders the page and
+   reads it back by OCR; the tool alone cannot.
 4. Fix the method, not the row. Use one method only: HTML head, HTTP
    header or sitemap [S11]. Mixing them hides which one is wrong.
 5. Check canonicals. Each language page canonicalises to itself; a

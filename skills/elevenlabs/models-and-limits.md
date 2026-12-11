@@ -97,4 +97,4 @@ creation and `eleven_v4_turbo` for low latency [S28]. For marketing:
 The reference lists five servers: default, US, and EU, India and
 Singapore residency hosts [S2]. Residency is a client decision about
 where audio and text are processed; the pages do not say which plans
-may use the residency hosts. Ask the owner before choosing one.
+may use the residency hosts. The client chooses; ask before choosing one.

@@ -15,8 +15,8 @@ happened, research shows why. [judgment]
 ## What the agent can and cannot do
 
 - Cannot: sit with a participant, run a call, watch a face, recruit.
-  These need a person on the agency side, the client's staff or a
-  recruiting panel. Say so plainly in the plan.
+  These need the client's staff or a recruiting panel the client
+  runs. Say so plainly in the plan.
 - Can: write the plan, tasks, script, screener, consent text and
   analysis template; analyse recordings, notes and transcripts a
   person supplies; run an expert review of a live page from

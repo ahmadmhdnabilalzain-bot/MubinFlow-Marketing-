@@ -98,7 +98,8 @@ Build on staging, closed to search and behind a password, a section
 at a time. Each new section is cut from the same materials and has
 one job; a section with no job is cut, not decorated. Words in both
 languages come from the copywriter, and every Arabic line is read by
-the automated readers and a native reader. Media is asked for on one
+the automated readers (OCR read-back, glyph shaping, three-reader panel). Media
+is asked for on one
 sheet (purpose, section, source and licence, deadline, fallback);
 models follow the [3D asset rules](../frameworks/3d-asset-rules.md).
 Platform choice: [build choice](../frameworks/build-choice.md).
@@ -123,7 +124,7 @@ client.
 
 Show staging: link, phone and desktop pictures in both languages,
 what changes when it goes live, how it rolls back. The client's
-owner approves go-live; a person makes the release; then
+owner approves go-live; the client releases (release level, LEDGER 4a); then
 [host and domain set-up](host-and-domain-setup.md) and
 [hand-over notes](handover-notes.md).
 

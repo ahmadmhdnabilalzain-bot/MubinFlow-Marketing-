@@ -27,8 +27,9 @@ licence lines, the file matrix framework, `packages/brand-kit`.
 5. Open every file in the file matrix in a viewer: SVG, PDF, PNG on
    and off ground, ICO, favicon set, app and social files, print PDF.
    Done when each opens and the count equals the matrix.
-6. Compare the printed variants to the signed mark by eye at true
-   size. Done when no variant differs in shape.
+6. Compare the printed variants to the signed mark at true size
+   with the viewer frames (`packages/viewer-frames`). Done when no
+   variant differs in shape.
 7. Send to the Creative Director for `design-deliverable` sign-off.
    Done when signed.
 

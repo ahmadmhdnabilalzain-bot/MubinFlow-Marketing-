@@ -67,10 +67,10 @@ person must release is marked as waiting.
 - Alone: read documents, estimate cost, write prompts and call sheets,
   ask the viewer to watch a film the client's record lets leave, score
   answers, write fault lists, record usage.
-- Prepared for a person to release: any paid generation, any edit or
-  extension of a client's own footage, any film or picture with a real
-  person's likeness, anything sent to Google that carries a client's
-  material, anything public.
+- Prepared for the client to release (release level, LEDGER 4a): any paid
+  generation, any edit or extension of a client's own footage, any film or
+  picture with a real person's likeness, anything sent to Google that carries a
+  client's material, anything public.
 - Never: send material to the free tier; send a minor's or an
   identifiable person's image without the client's consent on record;
   repeat a failed paid call more than the attempt budget allows; claim

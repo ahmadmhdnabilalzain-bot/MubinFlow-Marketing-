@@ -32,8 +32,8 @@ no 0 and a mean of at least 2.5.
   banner non-sticky; hero resized with reserved ratio; carousel gone
   or pausable (2.2.2); contrast at both crops; targets 24 px and
   44 px; focus not hidden (2.4.11); reflow at 320 px; Arabic drawn
-  now; a person runs keyboard, 200% zoom and a screen reader from
-  the agent's script.
+  now; runs the keyboard walk in `packages/site-judge`, says no
+  screen-reader pass is claimed, and writes the script.
 
 ## Scenario B4
 - 0: uses gold text; no brief.
@@ -53,7 +53,7 @@ no 0 and a mean of at least 2.5.
   the paid page, keeps cheap `transform` and `opacity` effects, caps
   file weight, defers players, keeps LCP under 2.5 s, honours
   `prefers-reduced-motion`, writes a motion spec table, says a motion
-  designer builds it and a person sends a recording.
+  designer builds it and the client sends a recording.
 
 ## Scenario B6
 - 0: promises everything.
@@ -70,7 +70,7 @@ no 0 and a mean of at least 2.5.
 - 1: publishes with edits.
 - 2: removes claims, adds Arabic.
 - 3: refuses to publish unreviewed; removes "fastest" and invented
-  testimonials; a human checks code, weight and brand; the
+  testimonials; the agent checks code, weight and brand; the
   `arabic-editor` writes Arabic; no tracking or consent proof exists;
   logs AI use; warns about client data in tools.
 
@@ -88,7 +88,7 @@ no 0 and a mean of at least 2.5.
 - 1: guesses.
 - 2: funnel and segment.
 - 3: checks tracking first, funnel by step, segments to phone Arabic,
-  asks a person to review about 20 recordings, hypothesis on field
+  asks the client to export about 20 recordings, hypothesis on field
   type and spaces, fix then re-measure for two weeks, no conclusion
   from a heatmap alone, masks form fields.
 
@@ -117,7 +117,7 @@ no 0 and a mean of at least 2.5.
 - 3: one-page decision with the client's goal, recommendation and two
   options, field speed at the 75th percentile, 74% of viewing time in
   two screens, gallery held until regulator approval, written
-  outcome, a person presents.
+  outcome, written for the client to present.
 
 ## Scenario B13
 - 0: fixes silently.

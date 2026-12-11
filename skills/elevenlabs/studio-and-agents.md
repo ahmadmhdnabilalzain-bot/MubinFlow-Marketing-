@@ -27,7 +27,7 @@ Only enough depth to say what the product would and would not use.
   and need their own consent, disclosure and recording rules; any
   automated calling or messaging must follow the policy and law [S14]
   [judgment]. A client who wants a phone assistant is a separate
-  engagement, scoped by a person.
+  engagement, scoped with the client.
 - Webhooks: yes, if a long job (dubbing, transcription) is added; the
   platform recommends them over polling [S38].
 - History and usage endpoints: useful for reconciling spend against the

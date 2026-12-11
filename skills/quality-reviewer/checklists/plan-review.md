@@ -30,7 +30,7 @@ fails on evidence; write the asset id of any failure. One failed
 - [ ] No more than a third of assets sit in the hard families without
   a fall-back.
 - [ ] The first-attempt target is stated.
-- [ ] Rows that only a person can answer are listed once.
+- [ ] Rows no automated check can answer are listed once.
 - [ ] Dress, gesture and setting for every person on camera are
   stated for the UAE audience.
 

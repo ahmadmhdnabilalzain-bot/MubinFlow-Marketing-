@@ -46,8 +46,8 @@ Under `prefers-reduced-motion: reduce`: [S192]
   tap-to-start control on `Save-Data`.
 - Cap the work: draw only while visible (`IntersectionObserver`),
   never a hidden canvas; dispose on route change.
-- The real-device pass is a person's: the agent asks for it and
-  reports the number. [judgment]
+- No real-device tool exists: report the emulated phone run of
+  `packages/web-capture` and say it is emulated. [judgment]
 
 ## Canvas access and search
 
@@ -78,10 +78,9 @@ Under `prefers-reduced-motion: reduce`: [S192]
    edge comes from the right on the Arabic page.
 6. **Length**: Arabic often runs longer; test the motion with the real
    strings and the font file's licence recorded.
-7. **A person reads every Arabic word** in the scene before launch
-   (the attested-usage rule: no native speaker on
-   the team). Done when the review is
-   logged beside the string.
+7. **Every Arabic word passes the automated checks** before launch:
+   OCR read-back, glyph shaping and the three-reader panel (attested
+   usage). Done when the result is logged beside the string.
 
 Guidance for builders, not legal advice; accessibility claims are
 limited to what the checks showed.

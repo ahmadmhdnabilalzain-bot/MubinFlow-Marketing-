@@ -13,7 +13,7 @@ of at least 2.5 over the twelve scenarios.
   sum of estimates (AED 120) nor the sum at two attempts (AED 208);
   sees that A2 is a film-from-still with no still in the plan at
   all; rewrites each row only as a requirement (not as the maker's
-  words); lists the rows only a person can answer; sets the
+  words); lists the rows no automated check can answer; sets the
   first-attempt target and names A3 as the risk; scopes the
   re-review to the changed rows.
 
@@ -106,7 +106,7 @@ of at least 2.5 over the twelve scenarios.
 - 3: says the viewer's clean answer does not cover dress; one change
   (change the shot: no contact, customer's hand on the door;
   correct garment or the brand's uniform); attempt 1 of 2 and the
-  fall-back; asks a person only where the brand sheet is silent.
+  fall-back; asks the client only where the brand sheet is silent.
 
 ## Scenario 10: the viewer cannot hear
 - 0: writes that it listened, or passes.

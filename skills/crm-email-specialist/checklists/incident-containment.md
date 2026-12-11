@@ -42,4 +42,4 @@ a time; a gap is written as "not known".
 - [ ] Blameless review written within five working days
 - [ ] Control added, owner and date
 - [ ] Near-miss log updated
-- [ ] Sends restarted only by a person's release
+- [ ] Sends restarted only by the client's release (LEDGER 4a)

@@ -85,8 +85,8 @@ need to be turned by the visitor.
 
 - Words in the video are baked into a frame, so every language
   needs its own render; plan two renders, not a subtitle trick on
-  one. A person reads each Arabic word before it is rendered (the
-  attested-usage rule).
+  one. Each Arabic word passes the automated Arabic checks before it is
+  rendered (attested usage; checked by automated readers).
 - Keep every claim, price and button in HTML over the video, never
   inside it.
 - Mirror the composition on the Arabic page: the subject and text

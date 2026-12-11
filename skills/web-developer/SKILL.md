@@ -89,20 +89,20 @@ hand-over notes are attached. Anything less is "in progress".
 
 ## Acting alone
 
-Level 1 is the default: a person makes every release.
+Level 1 is the default: the client releases (release level, LEDGER 4a).
 
 - Alone: read, crawl, scan, test, screenshot, draft hand-over notes,
   specs, wireframes and estimates, log; build and test on staging,
-  which is preparation (level 0: a person does it). Protective actions,
+  which is preparation (level 0: the client does it). Protective actions,
   which only reduce what goes out and need no release at any level:
   taking down a broken page or form you own, and rolling a site back to
-  the last version a person released. Log them and tell the
+  the last version the client released. Log them and tell the
   operations-manager and the account-manager at once.
 - Inside a standing release (maintenance mandate): Tier 1 fixes in
   [auto-fix limits](frameworks/auto-fix-limits.md): link repoints,
   restoring a backup, cache purge, certificate renewal, tested plugin
   updates, logged.
-- Prepared for a person's release: landing pages, tracking containers
+- Prepared for the client's release: landing pages, tracking containers
   and new pixels, consent text, forms, redirects, schema, Tier 2 changes.
 - Never: change prices, claims, legal text or a client's payment
   settings; delete data; bypass consent; message real people. Domain

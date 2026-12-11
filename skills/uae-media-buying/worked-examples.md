@@ -34,7 +34,7 @@ Plan:
 5. Pass line for the test: booked jobs from the radio number reach
    AED 45 per job or less, or lift against the matching month's
    baseline of at least 10 percent [judgment].
-6. Release: a person approves the extra budget and sends the
+6. Release: the client approves the extra budget and sends the
    request for quote; the agent does not.
 
 What a junior would do: price a billboard. What a senior does: refuse
@@ -66,7 +66,7 @@ Plan:
    rising in test weeks. If attributed sales are strong but total
    sales are flat, the platform is capturing existing demand
    [S14].
-6. Release: a person approves the spend; the agent prepares the
+6. Release: the client approves the spend; the agent prepares the
    campaign structure and report template.
 
 Do not plan outdoor or TV here: the budget is too small to read a

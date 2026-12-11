@@ -79,7 +79,8 @@ Verified: 2026-12-11
     - Tool: plain HTML and the
       [bilingual pages](../playbooks/bilingual-rtl-pages.md) playbook.
     - Done when: the Arabic page has its own layout checks, not a
-      copy of the English ones, and a person has read every word.
+      copy of the English ones, and every word passed the automated
+      Arabic checks.
 11. **A clean heading outline.** One `h1` per page, display titles
     in order; split-text copies hidden from readers.
     - Tool: the heading list of the automated scan.

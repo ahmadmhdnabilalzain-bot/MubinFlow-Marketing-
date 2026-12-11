@@ -87,8 +87,8 @@ platform fact; build to it anyway [judgment].
 ## 5. Tools: what each is for and how this agent gets the result
 
 - Meta Business Suite and the Instagram inbox: native replies and saved
-  replies. The agent writes the reply text and the rule; a person
-  keys it in.
+  replies. The agent writes the reply text and the rule; the client's
+  operator keys it in.
 - Keyword-automation tools (ManyChat, Chatfuel, Respond.io and
   similar): comment triggers, keyword triggers, buttons, tags, CRM
   sync, hand-over to an inbox. Their help centres blocked automated

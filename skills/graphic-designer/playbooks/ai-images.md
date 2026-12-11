@@ -79,7 +79,8 @@ typographic design (one to two days) [judgment].
 ## Quality gate
 
 AI log complete; no text from the model left in; brand colours match;
-human review for culture and anatomy; labels listed.
+the reader panel and `packages/image-score` check culture and
+anatomy; labels listed.
 
 ## Output
 

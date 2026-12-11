@@ -24,8 +24,8 @@ before the evidence is saved.
   on; wrong audience of consenting people; a flow looping.
 - S3: cosmetic (typo, broken image, empty merge field with a fallback).
 
-An S1 or S2 stops all other sends on that channel until a person
-restarts them. S3 is logged and fixed in the next send.
+An S1 or S2 stops all other sends on that channel until the client
+releases the restart (LEDGER 4a). S3 is logged and fixed in the next send.
 
 ## 2. Contain (minute 0 to 15)
 
@@ -90,7 +90,7 @@ is told within 24 hours at the latest, in practice the same hour [judgment].
   correction (the compliance pack's consumer-protection file). Do
   not promise to honour it or to withdraw it.
 - The correction goes to those who received the error, is prepared for
-  a person's release, is short, plain and in the language of the
+  the client's release, is short, plain and in the language of the
   original, and offers one route to a person.
 - Opted-out people who were contacted: suppress again, record the
   fault, and let the client decide any apology.

@@ -29,8 +29,8 @@ Ask, in this order. Stop at the first "no" and fix it.
    ([S24]: text, picture and sound decide in the first few seconds
    whether people stay). Test at plan stage: read only the frame one
    description and the first line; do they state what is offered?
-   At the cut stage a person shows frame one to someone unfamiliar
-   (`viewer-or-check`).
+   At the cut stage `stranger-test` shows frame one to blind model
+   viewers (`viewer-or-check`).
 3. **Is there a gap?** The hook must open a question the video
    answers: a result without the method, a problem without the fix,
    a thing that looks wrong. Good: "Your filter coffee tastes flat.
@@ -265,7 +265,7 @@ second 12. Reading: the hook text sits under the interface (check the
 safe zone) and the beat at 12 s repeats the previous frame (storyboard
 frames S03 and S04 show the same insert). Changes: version B moves the
 hook text up and cuts the repeated frame; nothing else changes. Dr
-Reem re-checks the wording before release.
+Reem, the client's expert, re-approves the wording before release.
 
 ## When a framework says no
 

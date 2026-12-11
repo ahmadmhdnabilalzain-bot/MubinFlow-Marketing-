@@ -78,7 +78,7 @@ Stands: the opening, the three shots and their ranges, the voice.
 Re-review scope: the export's loudness and the last four seconds.
 
 ## Held items
-- Arabic lettering of all captions: person (Arabic editor); blocks
+- Arabic lettering of all captions: machine read-back and reader panel; blocks
   the creative director's sign-off.
 - The creative director's scoring waits for a re-run of the viewer on
   v3.

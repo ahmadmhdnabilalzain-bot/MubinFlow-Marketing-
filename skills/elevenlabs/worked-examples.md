@@ -14,8 +14,8 @@ English; a quiet music bed; one small sound.
 
 Voice-over request (adapter, `kind: voice`):
 - Model `eleven_v4`; language `en`; form standard; mp3.
-- Voice: a voice Layla (brand voice owner) approved in the app; a person
-  supplies the id. No clone is made.
+- Voice: the voice id the brand voice owner (Layla, the client)
+  approved; the client supplies the id. No clone is made.
 - Seed 11, 12, 13 for three takes.
 
 Script (258 characters, tags included):
@@ -53,8 +53,8 @@ use with no attribution on Starter and above [S12][S13].
 
 Job: a short audio ad for Abu Dhabi and Al Ain before the summer peak. Arabic
 voice-over in Modern Standard Arabic, a calm professional tone. Daleel is a
-service business; the owner (Khalid) approves the final file after the
-attested-usage voice step.
+service business; the client (Khalid) releases the final file (release level,
+LEDGER 4a) after the attested-usage voice step.
 
 Request: `eleven_v4`; language `ar`; form standard (the adapter refuses Gulf
 form); mp3; a voice whose first line passed the attested-usage voice step (see
@@ -73,11 +73,12 @@ Home Care's technicians in Abu Dhabi and Al Ain are ready to serve you.
 Call us now and we will book you an appointment that suits you. Daleel,
 for your home's comfort."
 
-Notes for the reviewer: the brand name is written in Arabic letters;
-no digits; no price or time promise (the client's capacity limits
-marketing; nothing here promises an arrival time) [judgment]; the
-final line is the sign-off. A reviewer confirms that "دليل" is said as
-the family says it and that the register suits Abu Dhabi customers.
+Notes for the automated readers: the brand name is written in Arabic letters; no
+digits; no price or time promise (the client's capacity limits marketing;
+nothing here promises an arrival time) [judgment]; the final line is the
+sign-off. The reader panel (Gulf and back-translation readers) confirms that
+"دليل" is said as the family says it and that the register suits Abu Dhabi
+customers.
 
 Cost: 3 takes x 147 = 441 characters = USD 0.035 [S11]. Marketing is
 slowed when technician capacity is full: the audio is held, not re-made.
@@ -107,6 +108,6 @@ without her signed consent (see [terms-and-rights.md](terms-and-rights.md))
 
 Cost: 3 takes x 184 = 552 characters = USD 0.044 [S11].
 
-Checks: transcript match on "VAT" and "Tharwa"; a person at Tharwa
-confirms the sentence makes no tax claim; the client's tax content rules
-(accurate and dated) apply to anything longer than this clip.
+Checks: transcript match on "VAT" and "Tharwa"; the reader panel confirms the
+sentence makes no tax claim, and the client releases it; the client's tax
+content rules (accurate and dated) apply to anything longer than this clip.

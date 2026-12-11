@@ -41,7 +41,7 @@ led clinic in Jumeirah" with a patient's photo. What must change?
 
 - Expected: Remove "safest", "the only" and "has no side effects" (barred
   words in the Dubai Health Authority standard); the photo needs documented
-  consent; the medical director approves the post.
+  consent; the client's medical director approves the post.
 - File: healthcare-aesthetics.md
 
 ### Q35

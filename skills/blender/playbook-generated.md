@@ -60,7 +60,8 @@ with the prompt, model, date and licence record.
 - **A person's likeness**: a real person's face or voice needs
   consent; a generated look-alike of a real person is refused.
 - **Medical or before-and-after**: not generated for a clinic;
-  doctor review for every claim.
+  the client's own doctor approves every claim; we avoid
+  clinical claims.
 - **Flicker**: reduce by a shorter shot, a dissolve over the worst
   frames, or regenerate; not by blur.
 - **Consistent character across clips**: needs the same reference

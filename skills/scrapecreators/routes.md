@@ -4,7 +4,7 @@ Verified: 2026-12-10
 
 One route: the vendor's own API (how-the-api-works.md). It gives the
 full catalogue and `credits_charged` in every answer, and it needs a
-key held by a person. It is not yet connected in the product; using
+key held by the owner. It is not yet connected in the product; using
 it needs the owner's release of a key. No other provider is part of
 the product.
 
@@ -37,7 +37,7 @@ the product.
   libraries, and the official libraries (ad-libraries.md). [S39]
 - Account balance and spend: `credits_charged` and the balance
   endpoint. [S40]
-- Creator emails and social-profile finder: a person's release
+- Creator emails and social-profile finder: the client's release
   (terms-and-privacy.md).
 
 ## Choosing

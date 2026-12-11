@@ -31,7 +31,7 @@ WhatsApp, TikTok comments not covered).
   Top noise: a weather account. Added the noise terms; second read 86
   relevant (interval about 78 to 91). Pass.
 - Recall: gold set of 60 known posts (the client's tagged posts, 20
-  untagged mentions found by hand, reviews). Found 38: 63 percent.
+  untagged mentions found by search, reviews). Found 38: 63 percent.
   Misses: Arabizi spellings (9), a hashtag without underscore (6),
   a platform not collected (7). Added variants, re-ran: 46 of 60 (77
   percent). Pass, with the platform gap stated.
@@ -41,7 +41,7 @@ WhatsApp, TikTok comments not covered).
 - 200 posts drawn across 5 weeks in the strata set out in the design
   file. Readers: the gulf-reader, Gemini (Gulf dialect, via
   the attested-usage reads) and the English
-  reviewer; kappa 0.66 after one rule change on religious phrases.
+  reader agent; kappa 0.66 after one rule change on religious phrases.
 - Illustrative result: accuracy 0.71; Gulf dialect stratum 0.58;
   English 0.82; negative recall 0.64. Verdict: conditional (see
   [pass line](sentiment-pass-line.md)).

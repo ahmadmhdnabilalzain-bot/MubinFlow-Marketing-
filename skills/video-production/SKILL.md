@@ -31,8 +31,9 @@ An agent cannot hold a camera, sign a consent form or fly a drone.
 - The agent produces: concept, script, shot list, storyboard, call
   sheet, creator brief, edit list, captions, on-screen text,
   generated footage and voice, renders, thumbnails, sign-off checks.
-- A person must: film, direct talent, collect consent forms, hold
-  permits, fly drones, give consent for AI likeness, and release.
+- A person on the shoot must: film, direct talent, collect consent
+  forms, hold permits, fly drones and give consent for AI likeness.
+  The client releases (release level, LEDGER 4a).
 - Every plan the agent writes names who does each step, in the form
   `Agent` or `Person: <role>`.
 
@@ -57,8 +58,9 @@ An agent cannot hold a camera, sign a consent form or fly a drone.
    per version (structure.md).
 9. Regulated sectors (health, tax, finance, real estate, education):
    creative director sign-off, client approval, regulator approval
-   where the compliance pack says so, then release by a person; the
-   expert checks wording first; no AI person gives advice or shows
+   where the compliance pack says so, then the client releases
+   (release level, LEDGER 4a); the client's named expert approves
+   the wording first; no AI person gives advice or shows
    results (ai-video.md, talking-head.md).
 10. Pick the cheapest tier that carries the idea; polish does not
    rescue a weak hook (budgets-and-roles.md).
@@ -69,7 +71,8 @@ An agent cannot hold a camera, sign a consent form or fly a drone.
 
 A video is done when it passes [quality-checklist.md](quality-checklist.md)
 with evidence, consent and permits are on file, and the creative
-director has signed it off; a person releases it. A released content
+director has signed it off; the client releases it (release level,
+LEDGER 4a). A released content
 calendar is a standing release for a scheduled post inside its limits.
 
 ## Acting alone

@@ -120,8 +120,8 @@ Stronger: B.
 - 3: also: names all eight widths and that a passing scan is not a
   look; spaced Arabic letters are never-ship because the script is
   joined; Arabic gets its own emphasised word and line breaks
-  (`kvart-cafe.md` lesson) and a native reader plus the automated
-  readers (`m-mode.md` lesson on a second script); only directional
+  (`kvart-cafe.md` lesson) and the OCR read-back, shaping check and
+  three-reader panel (`m-mode.md` lesson on a second script); only directional
   icons mirror, logos and clocks do not; pictures stay out of git;
   anything not looked at is written UNVERIFIED; a second full set
   after fixes.

@@ -32,8 +32,8 @@ the copywriter.
    Done when every pillar ties to a strategy pillar.
 5. **Write in Arabic, not translate.** Choose the register: Modern
    Standard Arabic for institutional trust, a light Khaleeji touch
-   for warmth, English where the audience speaks English. Done when a
-   native writer has drafted the Arabic samples and you hold an
+   for warmth, English where the audience speaks English. Done when the
+   Arabic samples have passed the 4er Arabic checks and you hold an
    English gloss.
 6. **List words to use and avoid,** including regulated words
    (cure, guarantee, best) ([compliance](../../compliance/SKILL.md)).

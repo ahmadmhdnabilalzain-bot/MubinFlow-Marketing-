@@ -31,7 +31,9 @@ fail or query each item; failing items go back with the fix named.
 
 ## Arabic
 
-- [ ] A fluent reader confirms reading order, joins and numerals.
+- [ ] Arabic passes the OCR read-back, the shaping check
+      (`packages/arabic-check`) and the three-reader panel
+      (`packages/reader-panel`): order, joins and numerals.
 - [ ] Arabic carries the same brand feeling as the Latin.
 - [ ] Nothing is merely mirrored that should be redesigned.
 

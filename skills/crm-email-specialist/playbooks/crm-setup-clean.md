@@ -21,7 +21,7 @@ Inputs: current lists, sales process, forms, access, `access-checklist`
    create of 100 and upsert on email or a unique property [S57]; Zoho
    charges 1 credit per 10 records written [S32].
 4. De-duplicate before and after import using the rules in the data
-   model; review fuzzy matches by hand.
+   model; hold fuzzy matches for the client's operator to confirm.
 5. Normalise: mobiles to +971 format, emails lower-case, country and
    city picklists, company names trimmed. Done when a sample of 100
    rows shows under 2 per cent errors.

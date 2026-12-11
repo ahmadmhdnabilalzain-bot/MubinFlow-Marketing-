@@ -39,8 +39,8 @@ Each item passes or fails on evidence.
 - [ ] Authority letters held, with expiry dates [S29].
 - [ ] Owner approval in writing; version named.
 - [ ] Dubai content guidelines read for a Dubai site [S1].
-- [ ] Food or drink in Abu Dhabi: person's decision on file [S10].
-- [ ] Nothing sent to the owner or an authority without a person's
+- [ ] Food or drink in Abu Dhabi: the client's decision on file [S10].
+- [ ] Nothing sent to the owner or an authority without the client's
       release.
 
 ## Delivery

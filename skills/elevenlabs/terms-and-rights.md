@@ -111,7 +111,8 @@ that misleads [S12].
 2. A voice clone job starts only with a consent file attached.
 3. Music for broadcast, radio or a game is checked against Exhibit A
    before it is made.
-4. Where the terms are silent, the agent says so and a person decides.
+4. Where the terms are silent, the agent says so and refuses the use; the
+   client's own authorised user decides what to do next.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

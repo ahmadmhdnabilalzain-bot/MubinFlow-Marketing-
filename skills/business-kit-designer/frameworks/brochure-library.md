@@ -75,7 +75,8 @@ one design.
 The four options in [bilingual options](bilingual-options.md), made
 concrete for a brochure. Every Arabic line is marked `[AU pending]` until
 the attested-usage check passes (ledger 4cx); this library prints no
-Arabic wording and no pattern needs a native reader.
+Arabic wording and every pattern passes the Arabic checks (OCR
+read-back, shaping, reader panel).
 
 - A1, two editions: the Arabic edition is built from the same grid; the
   page order, the fold order and the binding edge reverse. The spine and

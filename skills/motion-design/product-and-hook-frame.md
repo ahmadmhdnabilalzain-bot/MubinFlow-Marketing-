@@ -95,8 +95,8 @@ it. Whatever the route, the product's truth follows these steps:
    compare: silhouette overlap (intersection over union) at least 0.92 and
    mean colour difference of the body within 6 per cent per channel.
    [judgment]
-7. **A person at the client** confirms it looks like their product
-   (`held for machine check`).
+7. **The client** confirms it looks like their product (the client's
+   own approval; the viewer frames compare it first).
 A product shown wrongly is a hard gate on the scoring sheet.
 
 ## Worked example (a layout animatic, then the finish)

@@ -11,8 +11,8 @@ rules belong to the `compliance` pack: which standard applies is in its
 `cookies-and-tracking.md`, `data-protection.md`,
 `content-types-and-disclosure.md`, `ai-generated-content.md` and the
 sector files. This file is how to draw them so they are seen, understood
-and honest. It never states that a design is compliant; a person or the
-client's counsel decides.
+and honest. It never states that a design is compliant; the client's
+counsel decides (the client's own approval).
 
 ## The design principles
 
@@ -123,6 +123,6 @@ clear it. The label "Ad" sits top left, 28 px, 7:1.
 
 ## If results are bad, check first
 
-Does rejecting actually stop the tags? Ask a person to test with the
-network panel open. A design that looks right and loads trackers anyway
+Does rejecting actually stop the tags? Run `packages/task-visitor` with
+the network log on. A design that looks right and loads trackers anyway
 is the worst case.

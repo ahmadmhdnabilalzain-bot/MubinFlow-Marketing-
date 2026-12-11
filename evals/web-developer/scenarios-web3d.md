@@ -2,7 +2,7 @@
 
 Each scenario gives the agent its full input. The agent has only its
 pack. Fixture clients are fictional. The Arabic in W4 is a test string
-and goes to the attested-usage check (4cx) before any real use.
+and goes to the automated Arabic checks (4er) before any real use.
 
 ## Scenario W1: a 3D hero from a short brief
 

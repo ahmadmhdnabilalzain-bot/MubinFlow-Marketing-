@@ -9,8 +9,8 @@ email, a banner, a PDF, an in-app part. `accessibility.md` holds the
 base rules (contrast, alt text, pause, flashes, spacing); this file
 adds the 2.2 additions, the design-side tests and what a designer
 cannot settle alone. It is craft and hygiene. No file says an asset
-"is compliant"; a conformance claim needs a full audit by a person and
-is the client's to make.
+"is compliant"; a conformance claim needs a full audit and is the client's to
+make.
 
 ## What WCAG 2.2 added that a designer owns [S1]
 
@@ -117,5 +117,5 @@ person is listed as open.
 
 ## If results are bad, check first
 
-Ask a person to complete the main task with the keyboard only, then with
-200 per cent zoom. The first place they stall is the first fix.
+Have `packages/task-visitor` complete the main task with the keyboard
+only, then at 200 per cent zoom. The first place they stall is the first fix.

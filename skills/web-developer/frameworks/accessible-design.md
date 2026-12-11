@@ -54,13 +54,15 @@ Verified: 2026-12-10
 ## Tools and what this agent can do
 
 - Automated scanners (axe, WAVE, Lighthouse): find only part of the
-  faults, so a pass is never conformance. [S11] The agent reads their
-  reports when a person runs them; `site_look` returns measured facts
+  faults, so a pass is never conformance. [S11] The agent runs the
+  scan itself with `packages/site-audit` and reads the report; `site_look`
+  returns measured facts
   such as headings, links, forms and colours.
 - Contrast checkers and Figma plugins: the designer runs them from
   the agent's token table.
-- Screen readers (VoiceOver, TalkBack, NVDA): a person runs them. The
-  agent writes the test script: five tasks, read aloud, with the
+- Screen readers (VoiceOver, TalkBack, NVDA): no tool here runs them, so no
+  screen-reader pass is claimed. The agent writes the test script: five tasks,
+  read aloud, with the
   expected announcements.
 - Not available: the agent cannot hear a screen reader or press a key.
 
@@ -85,4 +87,4 @@ system takes a darker teal for text and keeps the brand teal for large
 fills with dark text. The booking form gets visible labels, a
 `tel` field with a UAE example in the hint, errors beside the field,
 and a 3 px focus ring. The consent banner is non-sticky on phones.
-Result recorded in the `qa-report` with the tools a person used.
+Result recorded in the `qa-report` with the tools used.

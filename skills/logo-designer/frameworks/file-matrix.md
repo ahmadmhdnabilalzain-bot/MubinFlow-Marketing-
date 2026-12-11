@@ -53,7 +53,7 @@ hand-over says so.
 2. List each absent file in the hand-over under "not included" with
    the nearest master. Done when no promised file is missing.
 3. Decode every raster and open every vector (JPG, WebP and ICO are
-   decoded by the kit; the human open-test still applies).
+   decoded by the kit; the open-test by the viewer tools still applies).
 4. Names: `<slug>-<lockup>-<variant>-<width>.<ext>`; folders as the
    hand-over playbook lists.
 

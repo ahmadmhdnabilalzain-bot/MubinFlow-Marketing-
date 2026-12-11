@@ -2,9 +2,10 @@
 
 Verified: 2026-12-10
 
-Read this to review what came back, name faults, and decide whether to
-re-run. An agent cannot watch film; it checks sampled frames, file
-data and the brief, and says what needs a person [judgment].
+Read this to review what came back, name faults, and decide whether to re-run.
+An agent cannot watch film; it checks sampled frames, file data and the brief,
+and says what needs the viewer (`packages/viewer-av`) or the reader panel
+[judgment].
 
 ## What can be checked from files
 
@@ -45,7 +46,7 @@ or legal is a reject whatever else scores.
 2. Product or label wrong: change the reference first, then re-run.
 3. Motion wrong: shorten the move, then re-run once.
 4. Two re-runs on the same body: change model or route.
-5. Over budget: stop and ask a person.
+5. Over budget: stop and ask the client.
 
 ## Platform marks and policy
 

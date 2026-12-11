@@ -39,7 +39,8 @@ shown that was produced. Each: yes or no with the file or record.
 ## 4. Platform rows
 | Platform and placement | Rule (page, date read) | Action | Set by |
 Fill: the page title and the day you read it; the visible label, the
-native toggle, the caption line or `none due`; the named person.
+native toggle, the caption line or `none due`; the agent or
+client role that sets it.
 
 ## 5. Visible label
 Wording in each language; position per ratio; size; duration;

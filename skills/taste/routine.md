@@ -49,7 +49,7 @@ mismatch is a failure of the work, not of the reader.
 
 ## 8. Score and hand off
 
-A second person or agent scores with the full sheet. The maker
+A second agent scores with the full sheet. The maker
 attaches benchmark, routes, kill note, score and tell log. Done
 when the hand-off carries all five.
 

@@ -21,7 +21,7 @@ for this craft.
   versions; Arabic is right-to-left with its own subject line and test
   render; see [email design](frameworks/email-design.md).
 - Urdu and Hindi customers exist (Daleel): WhatsApp replies may need
-  those languages; keep a human for them.
+  those languages; hand over to the client's team for them.
 - Names: store given and family names in separate fields; never infer
   nationality or gender from a name.
 

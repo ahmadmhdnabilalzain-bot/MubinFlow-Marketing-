@@ -102,7 +102,7 @@ voice-over, English subtitles in the lower third. Title card text:
 "ماذا تتوقع في أول استشارة" with the English line "What to expect at
 your first consultation". End card text: "احجز موعدك" ("Book your
 appointment") and "sahaab.example". Brand sheet: motion level 1; the
-medical director signs off every claim; before-and-after imagery is not
+client's medical director signs off every claim; before-and-after imagery is not
 used. The designer proposes per-letter reveals for the Arabic title
 "to look premium", the same timing as English, and a looping
 sparkle on the logo.

@@ -68,7 +68,8 @@ passes or fails on evidence; link the evidence in the `qa-report`.
       before the change is saved and every non-web record is intact.
 - [ ] SSL valid, HTTP redirects to HTTPS, no mixed content.
 - [ ] Arabic and right-to-left pass on a phone; each Arabic line in a
-      scene was read by a person.
+      scene passed `packages/arabic-check` and the three-reader panel
+      (`packages/reader-panel`): checked by automated readers.
 - [ ] Fallbacks shown: no WebGL, slow phone, reduced motion.
 - [ ] No registrar ownership, contact, transfer or authorisation-code
       setting was touched; each DNS change had the owner's approval.

@@ -3,8 +3,8 @@
 Verified: 2026-12-10
 
 Use to decide, in the first hour of a brief, whether a job needs a
-stop and a person. The rules themselves live in the compliance pack;
-this file lists what an outdoor job adds.
+stop and the client's decision. The rules themselves live in the
+compliance pack; this file lists what an outdoor job adds.
 
 ## Abu Dhabi: food and drink
 
@@ -21,7 +21,7 @@ policy [S10] (the DoH document itself could not be opened [unverified]):
   least 30 per cent of the space; meal offers are assessed as a whole;
   each advert needs a nutritional review and approval before the
   outdoor permit [S10].
-Rule for the agent: stop and ask a person before any Abu Dhabi outdoor
+Rule for the agent: stop and ask the client before any Abu Dhabi outdoor
 food or drink job, including Rimal Roastery if it adds a pastry or
 sweet-drink line [judgment].
 
@@ -68,7 +68,7 @@ brand job and escalate.
 
 ## Stop rules
 
-Stop and ask a person when: an authority letter is missing; the owner
+Stop and ask the client when: an authority letter is missing; the owner
 and authority disagree; a claim has no evidence on file; the category
 is food or drink in Abu Dhabi; a licence line cannot fit at legible
 size. Say what is blocked and what is ready.

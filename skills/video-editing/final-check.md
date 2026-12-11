@@ -18,12 +18,13 @@ starting points [judgment] unless a source is cited.
    30, 31, 33.
 2. **From sampled frames** (the agent looks at stills): 1, 4, 5, 6, 20,
    21, 25, 32.
-3. **Needs the viewer or a person** (ears, moving picture,
-   `viewer-or-check`): 29, the sync of 25, the final file in 24, and any
-   such item above. Always a person (`automated check`): the Arabic
-   lettering in 21, the sense of 22 and 26 (law, through the creative
-   director), and a paid broadcast spot's script read-back. After all items,
-   the ten questions of the final review.
+3. **Needs the viewer's report or a measured check** (ears, moving
+   picture, `viewer-or-check`): 29, the sync of 25, the final file in
+   24, and any such item above. Always `automated check` (OCR read-back
+   and shaping by `arabic-check`, the three readers of `reader-panel`):
+   the Arabic lettering in 21, the sense of 22 and 26 (law, through the creative
+   director), and a paid broadcast spot's script read-back. After all items, the
+   ten questions of the final review.
 Fix in that order too: re-run the failed items after every fix, plus
 every item the fix could touch.
 
@@ -103,12 +104,13 @@ never delivered.
 ## Text and legal
 
 19. **Typos**: every title and number compared as strings with the
-    approved copy. Arabic rows proof-read by a person.
+    approved copy. Arabic rows are read back by OCR and by the reader
+    panel (`automated check`).
 20. **Names and roles** match the client's list; holds meet the
     reading-time formula (rhythm-by-format.md).
 21. **Direction**: Arabic rows `rtl` in the title sheet; the frames show
     the text present and where; whether the letters join and read
-    correctly is `automated check` (a person always).
+    correctly is `automated check` (`arabic-check`, then `reader-panel`).
 22. **Legal lines**: the lines the compliance pack requires are on
     screen for the time needed, and no claim exceeds the approved copy;
     a regulator's approval, where required, is on file.
@@ -195,9 +197,9 @@ where the reason holds and an input shows it.
 ## The final review
 
 The last step, after every item above has a result: ask the ten questions
-of a human-style review. The agent does not say it watched or heard the
+of a viewer-style review. The agent does not say it watched or heard the
 piece; each question rests on an input, the viewer's report (input 14),
-or a person. Record the answer and its basis in the check report.
+or a measured check. Record the answer and its basis in the check report.
 1. Would the intended viewer understand the message without the brief?
    Inputs 1 and 2 (the mute test in variants-and-sound-off.md) and the
    viewer's report; `viewer-or-check`.
@@ -218,9 +220,9 @@ or a person. Record the answer and its basis in the check report.
    inputs 6 and 12; `viewer-or-check` for the phone itself.
 9. Is the call to action obvious and achievable? Input 1 and the frames
    for its text, hold and place; that the link, offer or number works is
-   checked by the account manager.
+   checked by the link and number test in the delivery sheet.
 10. Would the company be comfortable having this publicly associated with
-    its name? Held for a person: the creative director and the client's
+    its name? Held for the creative director agent and the client's own
     sign-off. This is the last question and no input answers it.
 Any answer that is not a clear yes returns the cut with notes
 (feedback-notes.md).

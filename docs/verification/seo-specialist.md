@@ -140,15 +140,11 @@ Still to measure:
 - Checks, run by script and read as automated checks only: the pack
   validator, the line-length check and the tool tests (counts in the
   round report). Nothing here was checked by a person.
-- Left as found (not rewritten, per the brief): lines that say a person
-  reads or confirms something: `playbooks/hreflang-pairs.md` step 3 (a
-  person who reads Arabic confirms the page is Arabic),
-  `playbooks/read-site-audit.md` (a person who reads Arabic reads the
-  pages), `tools.md` (the same, for the site-look tool),
-  `frameworks/programmatic-seo-guardrails.md` (a human read of every
-  page and an Arabic editor read), `frameworks/seo-test-designs.md`
-  (pair with a human read), `playbooks/penalty-security-recovery.md`
-  (a human reviewer at the search engine, which is not our claim).
+- Round 60: the person lines now name `arabic-check` and the
+  three-reader panel (4er); releases say the client releases. Kept: the
+  search engine's own reviewer in `penalty-security-recovery.md`, and
+  crawler, log, Search Console and CRM exports done by the client or
+  agency side, which are tool access, not checks.
 - Still open from earlier notes: working thresholds (30 per cent waste,
   70 per cent pilot index, 30-day staleness) are unmeasured; the
   December 2026 update note needs a refresh when the dashboard changes;

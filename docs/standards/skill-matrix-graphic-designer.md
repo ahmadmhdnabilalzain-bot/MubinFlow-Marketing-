@@ -21,8 +21,8 @@ Tools named here:
 - **business-kit** (`packages/business-kit/`): typeset, print and
   office files for a client.
 - **picture checks** (`packages/finish/src/picture-check.ts`).
-- **A reader panel**: three people who did not make the piece. No
-  tool; the proof names it where used.
+- **A reader panel** (`packages/reader-panel`): three blind model
+  readers that did not make the piece. The proof names it where used.
 
 The agent counts as built only when every row has passed and the owner
 has seen the proof work (4en). Today no row has had that step.
@@ -210,8 +210,8 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 - Mastery: a kit others can use without breaking it: tokens, a
   template system, rules for variations and for what must not change.
 - Proof task: build the modular kit for the sahaab client and have a
-  second person make two new pieces.
-- Measured by: brand-kit file matrix and a second maker's result.
+  second, blind model maker make two new pieces.
+- Measured by: brand-kit file matrix and a second model maker's result.
 - Pass line: every matrix row has its file or a stated reason; both
   new pieces keep the rules; zero token breaks.
   Reference: the public design systems of Atlassian and GOV.UK.

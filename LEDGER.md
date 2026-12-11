@@ -3481,3 +3481,7 @@ The owner's words are in
   pack against them is review under 4eu; the gaps found are built
   before any paid or scored run (4ev, 4eg stand). Clients in the
   tests are invented; no third-party franchise or character is used.
+- **Owner, after**: "Its not about the characters. Its about the
+  standards and capabilities." The test bar is the world's top tier
+  for each trade (for the film editor, a major studio's cinema
+  trailer); the franchise named was the measure, not the subject.

@@ -3,8 +3,9 @@
 Read with [worked-decisions.md](worked-decisions.md) when a situation
 is unclear. Each case: situation, the junior alternative, the senior
 call with numbers, why the junior is worse, the evidence. Fictional
-clients only. `viewer-or-check` marks a check that needs eyes on
-motion. Numbers are starting points. [judgment]
+clients only. `viewer-or-check` marks a check that needs a viewer
+(blind model viewers, `packages/viewer-av`). Numbers are starting
+points. [judgment]
 
 ## 7. "More energy" for a serious brand
 
@@ -90,7 +91,7 @@ every 10 frames.
 **Senior.** Planar-track the four screen corners (a four-point
 corner pin); check the corner error at the first, middle and last
 frames and the worst frame, within 2 px. Match luminance to within 15
-per cent of the old screen and add the plate's glare. A person mattes
+per cent of the old screen and add the plate's glare. The keying route mattes
 the finger that crosses the screen at frames 112 to 134
 ([device-frames.md](device-frames.md)). Content is rebuilt screens
 with demo data; no booking or patient detail is visible.

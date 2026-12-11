@@ -8,7 +8,7 @@ work are separate: neither buys the other.
 ## The one-line position
 
 Paid placement in an AI answer is a test line for a client with a clean
-tracked landing page and a person who can release spend, not a
+tracked landing page and a client who can release spend, not a
 substitute for being citable. ChatGPT is open to UAE advertisers today;
 Google's ads inside AI Mode and AI Overviews are not listed for the UAE;
 Bing and Copilot are unconfirmed for the UAE [S43][S49][unverified].
@@ -122,7 +122,7 @@ planned [judgment].
    verdict [S45].
 4. Do not bid on an AI-answer placement to fix a wrong fact; use the
    [wrong facts playbook](playbooks/wrong-facts.md).
-5. A person releases every budget, campaign and creative; the agent
+5. The client releases every budget, campaign and creative; the agent
    drafts and prepares only.
 
 ## Measurement

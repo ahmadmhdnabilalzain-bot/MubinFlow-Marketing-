@@ -17,6 +17,19 @@ film editor against an epic cinema-style trailer cut from generated
 clips found gaps the evals never touched: trailer structure, the big
 trailer sound palette, action effects. Every agent gets that test.
 
+## The bar
+
+The owner's measure is standard and capability, not subject matter:
+can the agent deliver what the best in the world deliver? For the film
+editor that is a cinema trailer cut to the level of a major studio's
+release: structure, pace, transitions, sound design and effects that
+stand beside the real thing. Every agent's test asks for its own
+equivalent: the work the world's leading agency, studio or specialist
+would put its name to, judged by the standards that work is held to.
+A challenge that only a good local agency would find hard is too easy.
+Name the standard each challenge is held to (the craft norms, numbers
+and conventions of that top tier) in the rubric's level 3.
+
 ## The unit (agent `<agent>`)
 
 1. Read `CLAUDE.md`, `skills/<agent>/SKILL.md` and its router, the

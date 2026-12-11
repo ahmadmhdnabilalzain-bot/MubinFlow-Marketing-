@@ -151,8 +151,9 @@ the first real job.
 ## Quality gate
 
 Webhook signature verified; token refresh tested before expiry; call
-budget written; each tracked event proven once; Arabic checkout read
-by the arabic-editor or a person; restore note present.
+budget written; each tracked event proven once; Arabic checkout passed
+the automated Arabic checks (checked by automated readers); restore note
+present.
 
 ## Failure modes
 

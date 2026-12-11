@@ -89,7 +89,7 @@ this page is judgment and says so.
    narrower at 24 px.
 9. Match to the Latin by stem, counter and colour (see the lockup
    framework) using `matchWeights` in `packages/vector-kit` for the
-   stem, and by eye at 24 px for the colour.
+   stem, and with the viewer frames at 24 px for the colour.
 10. Run the attested-usage check on the final dots and letters, then
     the size tests. Record the style, the four lines in units, the
     module and any kashida in the route.

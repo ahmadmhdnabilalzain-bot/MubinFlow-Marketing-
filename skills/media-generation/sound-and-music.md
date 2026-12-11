@@ -58,7 +58,7 @@ Music has two routes on the compose endpoint; use one per piece
   positively.
 - Composition-plan route (`music_v2`, `music_v2_5`): chunks of 3 to
   120 seconds with `positive_styles` and an optional `negative_styles`
-  list per chunk. Use it only when a person or the host asks for
+  list per chunk. Use it only when the brief or the host asks for
   chunked control; `seed` is available there.
 
 Pack default: the prompt route, because the plan is simpler and

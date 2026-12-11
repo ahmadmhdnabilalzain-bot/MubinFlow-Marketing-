@@ -30,9 +30,9 @@ the Arabic editor's job.
    `transparency-and-delivery.md`.
 3. Bring into Blender as a picture or film layer (engine-support.md:
    layers over the film with alpha over).
-4. The Arabic editor reviews every on-screen Arabic frame
-   (Arabic lettering on screen needs a person; the quality bar holds the
-   area `not scored` until then).
+4. Every on-screen Arabic frame is checked by automated readers: OCR
+   read-back, the shaping check and the three-reader panel (the quality
+   bar holds the area `not scored` until all pass).
 5. Write the text, a gloss and the font file id in the job note.
 
 Arabic that must have depth (extruded or beveled) is the one exception:

@@ -3,8 +3,9 @@
 Read when a cut is ready for sign-off and the agent must say how good it
 is. Output: eleven scores with evidence, a total, and a decision (go to
 sign-off, or return with notes in the form of
-[feedback-notes.md](feedback-notes.md)). A person releases; the score is
-a review aid, not a certificate. Anchors and thresholds are judgement
+[feedback-notes.md](feedback-notes.md)). The client releases (release level,
+LEDGER 4a); the score is a review aid, not a certificate. Anchors and thresholds
+are judgement
 tied to this pack's other files. [judgment]
 
 ## Rules
@@ -33,10 +34,11 @@ tied to this pack's other files. [judgment]
    a list of trims.
 7. Confirmation: a provisional line is confirmed by the viewer's report
    (input 14) when one is given and sure about it; cite it as evidence
-   ("viewer report, item 7, 00:00:12:00 to 00:00:15:00, sure"); otherwise
-   by a person. A line that needs Arabic lettering confirmed, and any
-   paid broadcast delivery's script read-back, is machine-checked
-   (`automated check`). Where a measured input and the viewer disagree,
+   ("viewer report, item 7, 00:00:12:00 to 00:00:15:00, sure"); otherwise by a
+   measured check, or it stays provisional. A line that needs Arabic lettering
+   confirmed, and any paid broadcast delivery's script read-back, is
+   machine-checked (`automated check`). Where a measured input and the viewer
+   disagree,
    the measurement wins and the disagreement is written on the line.
 
 ## The lines

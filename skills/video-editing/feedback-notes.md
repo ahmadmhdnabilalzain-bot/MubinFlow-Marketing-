@@ -1,6 +1,6 @@
 # Feedback notes
 
-Read when reviewing a cut and returning notes to an editor, a person or
+Read when reviewing a cut and returning notes to an editor, the client or
 another agent. A note is the form in which a senior editor's judgement
 travels: it says where, what was seen and from what, why the viewer
 cares, what to do, and how urgent. Output: a `feedback-note` set, one

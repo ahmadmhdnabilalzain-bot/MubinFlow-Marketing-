@@ -38,7 +38,7 @@ confirm log, the cover-note format.
    large run, matching colour across card, letterhead and envelope on one
    recipe. Done when the client signs the proof.
 8. Write the cover note: item, size, stock, finish, quantity from the
-   client's quote, proof status, spot or special layers, a human step
+   client's quote, proof status, spot or special layers, the printer's step
    where a foil or spot layer is made by hand, and the words that the
    client orders and the print run is theirs. Done when the note is
    readable by the printer without us.
@@ -49,7 +49,7 @@ confirm log, the cover-note format.
 ## Decision points
 
 - Printer wants a different bleed from the file: rebuild; do not crop.
-- Foil, emboss and spot UV: named spot layers built by a human step until
+- Foil, emboss and spot UV: named spot layers built by the printer until
   code does it; say so in the note.
 - Rich black or tiny reversed text: change before export.
 - Quantity, price and date are the printer's quote; do not state them.

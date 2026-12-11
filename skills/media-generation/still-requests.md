@@ -18,7 +18,7 @@ from model-parameters.md.
 2. **Edit from the client's photo.** Use when the product itself must
    sit in a changed scene and no cut-out composite can do it. The
    model redraws the product, so print and label may drift: judging
-   needs a person (judging.md). [judgment]
+   needs the viewer (judging.md). [judgment]
 3. **Text only.** For backgrounds and moods with no product.
 
 Done when the sheet names the route and why.

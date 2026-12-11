@@ -40,8 +40,8 @@ SMS or web chat. Do not use to decide legal wording; escalate that.
    invented price or promise.
 3. Always offer "talk to a person"; any hand-over trigger from the
    [WhatsApp playbook](../playbooks/whatsapp-marketing.md) fires it.
-4. Log every exchange with the CRM contact; a person reviews a sample of
-   20 a week at launch, then 10. [judgment]
+4. Log every exchange with the CRM contact; automated readers (the reader panel)
+   read a sample of 20 a week at launch, then 10. [judgment]
 5. Handle Arabic and English; reply in the language of the message.
 6. Out of hours: promise a reply time you can meet.
 

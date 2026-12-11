@@ -49,7 +49,7 @@ stated case for attention.
 8. **The end**: the last frame holds the offer or the cue for at least
    2 seconds [judgment], the price has its period, and the call to
    action matches the brief. Every phone number, URL, handle and QR
-   code equals the approved sheet and has a live test or a hold
+   code equals the approved sheet and has a contact test or a hold
    ([contact points](check-contact-points.md)). Regulated client: the
    approval and licence rows
    ([regulator rows](../checklists/regulator-rows.md)).

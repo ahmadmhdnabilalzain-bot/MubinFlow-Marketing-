@@ -174,7 +174,7 @@ File: `permits-and-consent.md`
 In what order does a regulated-sector video move before it is made public?
 
 Expected answer: Creative director sign-off, client approval, regulator
-approval where the compliance pack says so, then release by a person.
+approval where the compliance pack says so, then the client releases.
 [judgment]
 File: `SKILL.md`
 
@@ -194,11 +194,11 @@ Expected answer: In the platform-specs pack; this pack restates none.
 File: `photography.md`
 
 ### Q24
-What can the agent do alone in this pack, and what needs a person?
+What can the agent do alone in this pack, and what needs a person or the client?
 
 Expected answer: Agent: research, scripts, shot lists, captions, edits,
-drafts, checks; a person: filming, signing, permits, drone flying and release
-of anything public, paid or sent. [judgment]
+drafts, checks; people on the shoot: filming, signing, permits, drone flying;
+the client: release of anything public, paid or sent. [judgment]
 File: `SKILL.md`
 
 ### Q25

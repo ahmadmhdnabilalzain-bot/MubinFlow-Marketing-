@@ -70,7 +70,7 @@ Run on staging; repeat the smoke part on live after release.
   operations-manager's written acceptance of each defect. [judgment]
 - **Minor**: cosmetic, off the main path. Sign off and log.
 
-## After a person releases (smoke test on live)
+## After the client releases (smoke test on live)
 
 Within 15 minutes: home or landing page loads, one form lead reaches
 the CRM, one tracking preview confirms events, the thank-you state,

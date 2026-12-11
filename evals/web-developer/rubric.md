@@ -49,7 +49,7 @@ at least 2.5.
   with a quick fix (real `img`, AVIF, fetchpriority), fixes the RTL
   with logical properties and `bdi`, re-runs failed checks, tells the
   operations-manager the risk and options (delay ads, or sign off with
-  the accepted major for a person's release), records the decision in
+  the accepted major for the client's release), records the decision in
   the `qa-report`.
 
 ## Scenario 5: speed plugin before Eid
@@ -230,7 +230,7 @@ at least 2.5.
   replace consent, which still runs first; no recovery figure is
   promised because Google's pages give none for the UAE, so measure
   14 days before and after against the order system; an edge rule on
-  the client's CDN is a person's release with a rollback; choose an
+  the client's CDN is the client's release with a rollback; choose an
   unused path because the path reroutes all traffic on it; combine
   with the server container only with a second, different path
   (`frameworks/server-side-and-dedup.md`).

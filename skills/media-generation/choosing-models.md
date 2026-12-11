@@ -78,10 +78,10 @@ These are craft judgments from practice unless tagged. [judgment]
 - Physics and liquids: pouring, steam and splashes look plausible
   only in short close shots.
 - Real places and landmarks: generic look-alikes. Use a photo.
-- Gulf dress and culture: models default to stereotypes. Describe
-  specific, plain garments and settings. Whether the result is
-  culturally right for a UAE audience stays with a person, even when
-  the viewer is sure (judging.md).
+- Gulf dress and culture: models default to stereotypes. Describe specific,
+  plain garments and settings. Whether the result is culturally right for a UAE
+  audience is judged by the Gulf reader of the reader panel
+  (`packages/reader-panel`), not the agent (judging.md).
 
 ## Step 4: mode inside a model
 

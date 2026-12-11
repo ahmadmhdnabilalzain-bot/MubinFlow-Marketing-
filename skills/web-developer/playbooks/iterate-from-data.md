@@ -77,7 +77,7 @@ why. Do not change a design on a heatmap alone. [judgment]
 - It reads analytics through the linked platform where granted
   (`platform_read`) and speed with `site_speed`; it sees a page with
   `site_look`.
-- Heatmaps and recordings are viewed by a person or exported; the agent
+- Heatmaps and recordings are exported by the client's tool; the agent
   works from the screenshots and notes it is given and says which it
   did not see.
 - It never installs a session tool on a live site alone (a Tier 2

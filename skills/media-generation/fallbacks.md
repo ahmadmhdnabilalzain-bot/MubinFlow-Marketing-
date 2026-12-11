@@ -71,7 +71,7 @@ account manager to release:
 
 Rules for the wording: never say a model could not do it; never
 promise a later retry; never say a generated piece is real. The
-release is a person's: the agent drafts, the account manager sends.
+client releases (release level, LEDGER 4a): the agent drafts.
 
 ## Failure modes
 

@@ -65,8 +65,8 @@ input. An item with no input is never `pass`.
   equal the record and the approved template, readable for as long as
   the offer ([regulator rows](regulator-rows.md)).
 - [ ] Every phone number, URL, handle and QR code on the end card
-  equals the approved sheet; the live test has a name and a date, or
-  the item is held
+  equals the approved sheet; the contact test has a tool and a date,
+  or the item is held
   ([contact points](../playbooks/check-contact-points.md)).
 
 ## Brand
@@ -74,7 +74,7 @@ input. An item with no input is never `pass`.
   ([brand](../frameworks/brand-conformance.md)).
 
 ## Final listen
-- [ ] A paid or broadcast spot has a named listener and a result on
+- [ ] A paid or broadcast spot has an audio read-back result on
   record, or the film is `held: read-back`
   ([final listen](final-listen.md)).
 

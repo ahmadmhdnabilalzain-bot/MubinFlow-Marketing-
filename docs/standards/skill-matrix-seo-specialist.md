@@ -104,8 +104,8 @@ Built: 2 rows. Partly built: 13. Not built: 9. Rows: 24.
   searched, with volumes labelled as estimates.
 - Proof task: build the map for a fixture service business in the UAE with 40
   terms and a page for each cluster.
-- Measured by: the keyword map record test; a second reader's intent check
-  against live results pages.
+- Measured by: the keyword map record test; an automated reader panel's intent
+  check against live results pages.
 - Pass line: every term has one intent and one target page; no two pages target
   one term; 0 volumes shown without a source and a date.
 - Taught in: `playbooks/keyword-research.md`, `frameworks/search-intent-
@@ -280,7 +280,7 @@ Built: 2 rows. Partly built: 13. Not built: 9. Rows: 24.
   loss, and names the next test for each.
 - Proof task: given a fixture series with a seeded drop, name the cause and the
   test that would confirm it.
-- Measured by: a second reader with the answer key; GA4 and Search Console
+- Measured by: an automated reader with the answer key; GA4 and Search Console
   adapters for the data.
 - Pass line: the seeded cause named first; 3 rival causes ruled out with a
   stated check; 0 changes advised before the cause is shown.
@@ -350,7 +350,7 @@ Built: 2 rows. Partly built: 13. Not built: 9. Rows: 24.
 - Mastery: each page has a brief with intent, angle and proof; old pages are
   refreshed by decay, not by habit.
 - Proof task: write a brief and a refresh plan for three fixture pages.
-- Measured by: the keyword map record test; a second reader.
+- Measured by: the keyword map record test; an automated reader panel.
 - Pass line: every brief names one intent and one page; each refresh cites a
   measured decline.
 - Taught in: `playbooks/content-gap-brief.md`, `content-refresh-decay.md`,
@@ -381,7 +381,8 @@ Built: 2 rows. Partly built: 13. Not built: 9. Rows: 24.
 
 - Mastery: shows where rivals win a search and what it would take to close it.
 - Proof task: compare a fixture site with three rivals on 30 terms.
-- Measured by: a rank and visibility source (not connected); a second reader.
+- Measured by: a rank and visibility source (not connected); an automated
+  reader panel.
 - Pass line: every gap names the term, the rival page and the action; no figure
   without a source and a date.
 - Taught in: `playbooks/competitive-gap-analysis.md`, `assess-from-outside.md`

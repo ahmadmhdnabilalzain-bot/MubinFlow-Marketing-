@@ -120,13 +120,13 @@ filler tokens.
 Classify before spending time:
 - **Saved by processing**: hum, steady noise, light clipping, clicks.
 - **Saved by substitution**: take another take, cut the line, replace
-  it with text on screen, or ask a person to record the line again
+  it with text on screen, or ask the client's talent to record the line again
   (voice-over, adaptation rules in video-production ai-video.md if a
   synthetic voice is proposed; that needs written consent).
 - **Cannot be saved**: speech under 12 dB above a changing noise
   (traffic, music, crowd), heavy clipping, heavy room echo, two
   voices overlapping. State it in the check report with the timecodes
-  and recommend a person re-record.
+  and recommend the client's talent re-record.
 Never let the agent create a replacement voice of a real person
 without written consent (video-production ai-video.md).
 

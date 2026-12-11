@@ -107,7 +107,7 @@ DECISION: The result looks right in four sampled frames. May the agent accept
 a long take?
 
 Expected answer: No. Sparse frames cannot show drift between samples; ask for
-difference scores and a person confirms continuity.
+difference scores and the viewer or reader panel confirms continuity.
 File: `video-from-image.md`
 
 ### Q13
@@ -198,7 +198,7 @@ for each.
 Expected answer: Any five of: disagreeing geometry or reflections, morphing or
 vanishing objects, warping or ghosting, flicker, background change, unasked
 camera movement, watermark. Inputs: sampled frames, difference scores, shot
-boundaries, the continuity sheet; between samples the viewer or a person.
+boundaries, the continuity sheet; between samples the viewer or reader panel.
 File: `judging.md`
 
 ### Q23
@@ -206,7 +206,7 @@ DECISION: A clip has one striking frame. Is it accepted?
 
 Expected answer: No. It must hold for its whole length and fit the cut:
 stability, camera, artefacts and continuity are scored, and what the samples
-cannot show is held for the viewer or a person.
+cannot show is held for the viewer or reader panel.
 File: `scoring-sheet.md`
 
 ### Q24

@@ -40,9 +40,9 @@ Alert when any one signal trips; escalate on two.
 - Level 2, crisis: two signals, or a safety, health, legal or religious
   claim, or a regulator or media account involved. Tell the account
   manager and the client contact at once; pause scheduled posts
-  until a person decides.
+  until the client decides.
 - Level 3, major: sustained for 6 hours, or press coverage. The
-  managing director is told; a person owns every public statement.
+  managing director is told; the client owns every public statement.
 
 Health, finance and legal topics go to level 2 at the first credible
 claim, whatever the volume [judgment]. Religious or national
@@ -75,7 +75,8 @@ video of a flooded flat tagged with the brand gets 60 mentions in an
 hour (5 times) and 38 of 55 labelled posts are negative; a news account
 with 400,000 followers quotes it. Three signals trip: level 2. The
 community manager pauses scheduled posts, the account manager calls the
-client, and a person drafts the reply. Cause found by 21:40: a
+client, and the copywriter drafts the reply for the client's release.
+Cause found by 21:40: a
 technician's visit three days ago; the client confirms and prepares a
 fix. A tool that missed a third of negatives would have shown 25 of
 38 and fewer alerts, which is why negative recall is a pass-line item.
