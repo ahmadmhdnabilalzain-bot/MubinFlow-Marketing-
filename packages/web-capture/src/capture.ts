@@ -38,12 +38,14 @@ async function run(url: string, o: CaptureOptions, out: string,
     const sizes: SizeName[] = o.phoneOnly ? ["phone"]
       : ["desktop", "phone"];
     const views: ViewResult[] = [];
+    const langNotes: string[] = [];
     let m: Partial<Manifest> = {};
     for (const [i, size] of sizes.entries()) {
       const sc = await openScene(l, o, url, size, hosts, gate, ms);
       try {
         const v = await captureView(l, sc, size, out);
         views.push(v);
+        if (sc.langNote) langNotes.push(`${size}: ${sc.langNote}`);
         if (i === 0) m = { status: sc.status, finalUrl: sc.finalUrl,
           brand: await readBrand(sc, out, v),
           assets: await readAssetList(sc, v, out, o.assets === true),
@@ -58,7 +60,7 @@ async function run(url: string, o: CaptureOptions, out: string,
       m.finalUrl ?? url, status: m.status ?? 0,
     capturedAt: new Date().toISOString(), out, views,
     brand: m.brand, assets: m.assets ?? [], structure: m.structure,
-    video, files: [], description, notes: notes(views) };
+    video, files: [], description, notes: [...langNotes, ...notes(views)] };
     writeFileSync(join(out, "manifest.json"), JSON.stringify(manifest, null,
       2));
     manifest.files = files(out);
@@ -74,6 +76,13 @@ function notes(views: ViewResult[]): string[] {
     if (v.consent.seen) n.push(`${v.size}: a cookie banner was there`
       + (v.consent.dismissedWith ? `; closed with "${v.consent.dismissedWith
       }"` : "; no refusal button, left as it was"));
+    if (v.loaderOnly) n.push(`${v.size}: the page showed only a loader; `
+      + "no real content came in the wait, so the pictures show the "
+      + "loader");
+    else if (!v.ready) n.push(`${v.size}: the page was still changing `
+      + "when the wait ran out; the pictures may be partial");
+    if (v.sectionsSkipped > 0) n.push(`${v.size}: ${v.sectionsSkipped} `
+      + "section pictures were left out; the page grew shorter");
     if (v.truncated) n.push(`${v.size}: the page is taller than the `
       + "picture; only the top part is shown");
     if (v.fixedElementsHeld > 0) n.push(`${v.size}: ${v.fixedElementsHeld

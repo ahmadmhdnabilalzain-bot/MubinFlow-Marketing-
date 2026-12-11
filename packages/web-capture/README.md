@@ -34,6 +34,14 @@ Result: `{ ok: true, manifest }` or `{ ok: false, status: "refused" |
 "walled" | "failed", why }`. `allowLocal` is for tests only.
 
 Shell: `node --import tsx tools/capture.mjs <url> [--out dir]
-[--phone-only] [--video] [--assets]`.
+[--phone-only] [--video] [--assets] [--lang ar|en]`.
+
+Waiting: the tool polls until the page holds real text and has
+stopped changing (up to 12 seconds), walks the page, and the inner
+box of a page that scrolls one, so lazy content lands before the
+still. A page that holds only a loader is noted in the manifest.
+`--lang` follows the page's own `hreflang` alternate or a visible
+link labelled with the other language; it fills no form, and if no
+link is found the page is taken as it opened, with a note.
 
 Library: `playwright-core` 1.63.0 (Apache-2.0) only.

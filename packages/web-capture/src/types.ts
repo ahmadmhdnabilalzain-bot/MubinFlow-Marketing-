@@ -23,6 +23,8 @@ export type CaptureOptions = {
   upstream?: string;
   /** A Chromium path, if not found on the machine. */
   chromium?: string;
+  /** Follow the page's own link to Arabic or English, if it has one. */
+  lang?: "ar" | "en";
   /** For tests only: pages served from this machine. */
   allowLocal?: boolean;
 };
@@ -52,6 +54,12 @@ export type ViewResult = {
   sections: Section[];
   consent: { seen: boolean; dismissedWith: string | null };
   fixedElementsHeld: number;
+  /** Real content showed before the picture, or the wait ran out. */
+  ready: boolean;
+  /** The page held only a loader when the pictures were taken. */
+  loaderOnly: boolean;
+  /** Section pictures left out because the page had grown shorter. */
+  sectionsSkipped: number;
   firstScreenColours: { hex: string; share: number }[];
 };
 
