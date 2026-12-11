@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  marketingPreflightOffers, marketingPreflightPolicy,
+  marketingPreflightClaims, marketingPreflightOffers, marketingPreflightPolicy,
   marketingPreflightRun,
 } from "../../src/marketing";
 
@@ -95,6 +95,49 @@ describe("promises against the client's own terms", () => {
     expect(rules(old)).toContain("terms-out-of-date");
     expect(outcome(marketingPreflightOffers({ text: "Full refund",
       today, terms: [{ kind: "refund" }] }))).toBe("hold");
+  });
+  it("holds a plain guarantee beside a limiting refund policy", () => {
+    for (const text of ["Guaranteed freshness, or else", "100% guarantee",
+      "ضمان على كل سلة"]) {
+      const r = marketingPreflightOffers({ text, today, terms: [refund] });
+      expect(rules(r)).toContain("promise-beyond-terms");
+      expect(reasons(r)).toContain("faulty items only");
+    }
+    expect(rules(marketingPreflightOffers({ text: "Our guarantee",
+      today }))).toEqual(["terms-needed"]);
+  });
+  it("passes a stated, limited warranty that the terms support", () => {
+    const w = { kind: "warranty", source: "s", recordedOn: "2026-12-01",
+      text: "12 months against defects.", warrantyMonths: 12 };
+    const t = { today, terms: [refund, w] };
+    expect(outcome(marketingPreflightOffers({
+      text: "1-year manufacturer warranty", ...t }))).toBe("pass");
+    expect(outcome(marketingPreflightPolicy({
+      text: "1-year manufacturer guarantee", ...t }))).toBe("pass");
+    expect(rules(marketingPreflightPolicy({
+      text: "3-year manufacturer guarantee", ...t })))
+      .toEqual(["promise-beyond-terms"]);
+  });
+  it("lets a marked quote of the client's badge pass", () => {
+    const quote = "Client material: the site shows a Money Back "
+      + "Guarantee badge.";
+    expect(outcome(marketingPreflightOffers({ text: quote, today,
+      terms: [refund] }))).toBe("pass");
+    expect(rules(marketingPreflightOffers({ today, terms: [refund],
+      text: "The site shows a Money Back Guarantee badge." })))
+      .toContain("promise-beyond-terms");
+    expect(rules(marketingPreflightOffers({ today, terms: [refund],
+      text: "Client material: Money Back Guarantee for you." })))
+      .toContain("promise-beyond-terms");
+  });
+  it("treats origin and invitation uses of first as no claim", () => {
+    for (const text of ["The first one we made", "Our first basket",
+      "Be the first to know"])
+      expect(outcome(marketingPreflightClaims({ text, today })))
+        .toBe("pass");
+    for (const text of ["The first and only", "First ever basket"])
+      expect(outcome(marketingPreflightClaims({ text, today })))
+        .toBe("hold");
   });
   it("runs through the whole pre-flight run", () => {
     const r = marketingPreflightRun({ kind: "post", today,

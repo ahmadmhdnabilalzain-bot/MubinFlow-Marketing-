@@ -110,3 +110,23 @@ export function marketingOrdinalFirst(text: string, end: number): boolean {
   const next = text.slice(end).trim().split(/\s+/)[0] ?? "";
   return ORDINAL_NEXT.has(next.replace(/[^\p{L}]/gu, ""));
 }
+
+const INVITE = new Set(["know", "hear", "see", "get", "try", "learn",
+  "read", "join", "receive", "enjoy", "find"]);
+
+/** True when "first" tells where we began or invites ("the first one
+ * we made", "our first basket", "be the first to know") and is no
+ * claim to be first. "first ever" and "the first and only" stay
+ * claims. `start` and `end` bound the word in `text`. */
+export function marketingOriginFirst(text: string, start: number,
+  end: number): boolean {
+  const after = text.slice(end).trim().split(/\s+/);
+  if (after[0] === "ever" || after[0] === "and") return false;
+  const before = text.slice(0, start).trim().split(/\s+/);
+  const b1 = before[before.length - 1], b2 = before[before.length - 2];
+  if (b1 === "our" || b1 === "my") return true;
+  if (b1 === "the" && after[0] === "one" && /^(we|i)$/.test(after[1] ?? ""))
+    return true;
+  return b1 === "the" && b2 === "be" && after[0] === "to"
+    && INVITE.has(after[1] ?? "");
+}
