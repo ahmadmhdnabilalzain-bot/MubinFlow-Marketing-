@@ -1,6 +1,7 @@
 // The host side of the tools. It knows the calling agent, the
 // client and the task from the run, never from the input; it parses
 // the input at the door, asks the engine and writes through the Store.
+import { marketingMemoryShotLedger } from "./first-shot-types";
 import {
   MARKETING_TOOLS, MarketingAgentId, MarketingTask,
   marketingLooksLikeCardNumber, type MarketingToolName,
@@ -222,7 +223,8 @@ export function marketingToolHost(ports: MarketingToolPorts,
     routes: options.make?.routes ?? MARKETING_MAKE_ROUTES },
   finish: { ...options.finish, jobs: options.finish?.jobs
     ?? marketingMemoryFinishJobs() },
-  lessons: options.lessons ?? marketingMemoryLessonStore() };
+  lessons: options.lessons ?? marketingMemoryLessonStore(),
+  shotLedger: options.shotLedger ?? marketingMemoryShotLedger() };
   return {
     /** The tools of one run. A run that is not whole is refused. */
     forRun(run: MarketingToolRun): MarketingToolHost {

@@ -15,6 +15,12 @@ import type {
 } from "../src";
 
 export const CLIENT = "demo-bakery";
+
+/** A gate that lets every call through: for tests of the adapters
+ * themselves. The gate's own tests use `createFirstShot`. */
+export const openGate = (): any => ({ async admit() {
+  return { ok: true, ticket: "open" }; },
+consume: () => ({ ok: true }), open: () => 0 });
 export const enc = (s: string) => new TextEncoder().encode(s);
 export const dec = (b: Uint8Array) => new TextDecoder().decode(b);
 export const sha = (b: Uint8Array | string) => createHash("sha256")
@@ -84,7 +90,8 @@ export async function rig(more: Partial<GeneratingMediaOptions> = {},
     generate: async () => { calls.push("generate"); return nope(); },
   };
   const s = scripted();
-  const opts: GeneratingMediaOptions = { inner, files: host.ports.files,
+  const opts: GeneratingMediaOptions = { firstShot: openGate(), inner,
+    files: host.ports.files,
     clock: host.ports.clock, http: s.http, sleep: async () => {},
     keys: { secrets: host.ports.secrets, cap: minted.capabilities.adapter,
       holder: "operator", slots: { google: await slot("google"),

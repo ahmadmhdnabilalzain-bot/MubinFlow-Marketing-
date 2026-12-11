@@ -9,6 +9,7 @@ import {
   marketingApprovalRequired, marketingCatalogueEntry,
   marketingLifecycleRow,
 } from "@payroll/engine/marketing";
+import { marketingDeliveryBlock } from "./first-shot-deliver";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 
 type Ref = { artifact: string; version: number };
@@ -53,6 +54,8 @@ export function marketingDocumentReady(env: MarketingToolEnv,
   if (marketingApprovalRequired(entry, major) && !e.approval) {
     return marketingToolNo("not-ready", "its approval is missing");
   }
+  const weak = marketingDeliveryBlock(d);
+  if (weak) return marketingToolNo("not-ready", weak);
   const needsClient = row.clientApproval === "always"
     && cls.kind !== "shown-to-client";
   return needsClient && !e.clientApproval ? marketingToolNo("not-ready",

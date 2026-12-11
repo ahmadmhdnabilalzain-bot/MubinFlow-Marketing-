@@ -12,7 +12,7 @@ import {
 } from "../../marketing/src/marketing/ports/capability";
 import { createGeneratingMedia } from "../src";
 import {
-  CLIENT, imageAnswer, request, scripted, sheet, sha, dec,
+  CLIENT, imageAnswer, openGate, request, scripted, sheet, sha, dec,
 } from "./kit";
 
 const STEP = "shot-1-gen";
@@ -22,7 +22,7 @@ async function wired(http: any) {
   const minted: any = marketingMintCapabilities({}, ["media-google"]);
   const key: any = await m.host.ports.secrets.seal("operator",
     { purpose: "media-google", value: crypto.randomUUID() });
-  const media = createGeneratingMedia({
+  const media = createGeneratingMedia({ firstShot: openGate(),
     inner: m.host.ports.media, files: m.host.ports.files,
     clock: m.host.ports.clock, http, sleep: async () => {},
     keys: { secrets: m.host.ports.secrets, cap: minted.capabilities.adapter,

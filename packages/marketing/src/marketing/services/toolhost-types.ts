@@ -17,6 +17,9 @@ import type { MarketingToolParts } from "./toolhost-parts-types";
 import type { FinishHost } from "./finish-types";
 import type { MarketingLessonStore } from "./lesson-store";
 import type { MarketingWebTools } from "./toolhost-web-types";
+import type {
+  FirstShotLedger, MarketingFirstShot,
+} from "./first-shot-types";
 
 /** Why a tool call is refused; the message begins with the reason. */
 export const MARKETING_TOOL_REASONS = [
@@ -89,6 +92,12 @@ export type MarketingToolOptions = {
   web?: MarketingWebTools;
   webReads?: number;
   webCaptures?: number;
+  /** Right first time (4eb): the media package's gate (rules, prompt
+   * lint, locks, route), the waste log (in memory if unset) and the
+   * service a client's paid work is booked to ("marketing" if unset). */
+  firstShot?: MarketingFirstShot;
+  shotLedger?: FirstShotLedger;
+  serviceOf?: (client: string) => string;
 };
 
 /** Everything a tool needs. */

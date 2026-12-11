@@ -170,3 +170,8 @@ Shared packs: [media-generation](../media-generation/SKILL.md),
 
 Load [taste](../taste/SKILL.md) to score work with its score sheet; never
 score work you made.
+
+Right first time (protocol 17): a refused paid attempt always names its
+cause, because the output is logged as waste with it. Work below the
+pass mark, or one you returned, is never cleared for a client: send it
+back with your points and the one change for each.

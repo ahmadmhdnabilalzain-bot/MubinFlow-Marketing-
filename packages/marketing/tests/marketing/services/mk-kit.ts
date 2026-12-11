@@ -24,30 +24,36 @@ const asset = (more: Record<string, unknown>) => ({
   why: "The route table's row, set on 2026-12-07 by the operator",
   promptData: "A cup of coffee on a marble counter, warm light",
   settings: [{ key: "shape", value: "9:16" }], ...more });
+let confirmedNow: string | undefined;
+const conf = () => ({ key: "confirmed", value: confirmedNow
+  ?? "brief,colours,words,sizes,rights" });
 
 /** The plan body: still, film from it, and a voice that costs more. */
 export const planBody = (b: any) => ({ ...b, assets: [
   asset({ id: "still-one", kind: "picture", attempts: 2,
     model: "gpt-image-2.6-sunburst", estimate: 80_000, settings: [
-      { key: "size", value: "1080x1920" }, { key: "seed", value: "7" }] }),
+      { key: "size", value: "1080x1920" }, { key: "seed", value: "7" },
+      conf()] }),
   asset({ id: "shot-one", kind: "film-from-still", after: ["still-one"],
     model: "bytedance/seedance-2.5/image-to-video", estimate: 600_000,
-    settings: [{ key: "seconds", value: "4" }] }),
+    settings: [{ key: "seconds", value: "4" }, conf()] }),
   asset({ id: "shot-two", kind: "film-from-words",
     model: "bytedance/seedance-2.5/text-to-video", estimate: 600_000,
-    settings: [{ key: "seconds", value: "4" }] }),
+    settings: [{ key: "seconds", value: "4" }, conf()] }),
   asset({ id: "voice-one", kind: "voice", model: "eleven_v4",
     estimate: 10_000, promptData: "A short line to be spoken.",
-    settings: [{ key: "language", value: "en" }] }),
+    settings: [{ key: "language", value: "en" }, conf()] }),
 ], total: { total: 1_290_000 } });
 
-export type MkOptions = { viewer?: FakeViewerOptions;
+export type MkOptions = { shotLedger?: unknown; firstShot?: unknown;
+  confirmed?: string; viewer?: FakeViewerOptions;
   notConnected?: string[]; plan?: "signed-off" | "in-review" | "none";
   actual?: (r: any, n: number) => number };
 
 /** A rig with the plan as asked. */
 export async function mkRig(o: MkOptions = {}) {
   const r = await m2aRig();
+  confirmedNow = o.confirmed;
   const plan = o.plan ?? "signed-off";
   if (plan !== "none") {
     await storeDoc(r, "generation-plan", 1, plan, plan === "signed-off"
@@ -63,7 +69,9 @@ export async function mkRig(o: MkOptions = {}) {
     classifier: marketingScriptedClassifier(() => undefined) });
   const attempts = backing.store ? marketingStoreMakeAttempts(ports.store)
     : marketingMemoryMakeAttempts();
-  const tools = marketingToolHost(ports, flagger, { make: { attempts } });
+  const tools = marketingToolHost(ports, flagger, { make: { attempts },
+    ...(o.shotLedger ? { shotLedger: o.shotLedger as never } : {}),
+    ...(o.firstShot ? { firstShot: o.firstShot as never } : {}) });
   async function run(agent: string, artifact = "generation-plan",
     key: string | null = PIECE, kind = "start", version = 1) {
     const step = { kind, artifact, version, period: PERIOD, by: agent,
@@ -87,13 +95,16 @@ export type MkRig = Awaited<ReturnType<typeof mkRig>>;
 export const make = (asset: string, key: string,
   extra: Record<string, unknown> = {}) => ({ client: CLIENT, act: "make",
   piece: PIECE, plan: { artifact: "generation-plan", version: 1 }, asset,
-  key, ...extra });
+  key, ...extra, ...(extra.redo ? { redo: { cause: "prompt-fault",
+    fix: "Do state the light in the prompt",
+    ...(extra.redo as object) } } : {}) });
 
 /** The input of a judgement. */
 export const judge = (asset: string, attempt: number, verdict: string,
   extra: Record<string, unknown> = {}) => ({ client: CLIENT, act: "judge",
   piece: PIECE, plan: { artifact: "generation-plan", version: 1 }, asset,
-  attempt, verdict, ...extra });
+  attempt, verdict, ...(verdict === "refuse" ? { cause: "prompt-fault" }
+    : {}), ...extra });
 
 export const maker = (r: MkRig) => r.run("generation-specialist");
 export const reviewer = (r: MkRig) => r.run("quality-reviewer");

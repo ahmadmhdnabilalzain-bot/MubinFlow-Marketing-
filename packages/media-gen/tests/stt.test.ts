@@ -17,7 +17,9 @@ import {
 import {
   marketingMintCapabilities,
 } from "../../marketing/src/marketing/ports/capability";
-import { dec, enc, json, scripted } from "./kit";
+import { dec, enc, json, openGate, scripted } from "./kit";
+
+const gate = { firstShot: openGate(), client: "c" };
 
 const AUDIO = { bytes: new Uint8Array([1, 2, 3, 4]), mime: "audio/mpeg",
   name: "voice over.mp3" };
@@ -228,7 +230,7 @@ describe("through the host's keys", () => {
   it("opens the Scribe key for one call and sends it in one header",
     async () => {
       const s = scripted(ok(EN_ANSWER));
-      const out: any = await speechToText({ keys: await keys(true),
+      const out: any = await speechToText({ ...gate, keys: await keys(true),
         http: s.http }, AUDIO);
       expect(out.ok).toBe(true);
       expect(s.seen[0]!.headers["xi-api-key"]).toBe("eleven-secret-1");
@@ -237,7 +239,7 @@ describe("through the host's keys", () => {
   it("names the missing secret and makes no call when not connected",
     async () => {
       const s = scripted(ok(EN_ANSWER));
-      const out: any = await speechToText({ keys: await keys(false),
+      const out: any = await speechToText({ ...gate, keys: await keys(false),
         http: s.http }, AUDIO);
       expect(out).toMatchObject({ ok: false, code: "not-connected" });
       expect(out.message).toContain("eleven-key");
@@ -250,7 +252,8 @@ describe("through the host's keys", () => {
         { text: "bread", start: 0.5, end: 0.9 }] }) }] } }] });
     const s = scripted((r) => r.url.includes("elevenlabs")
       ? json(200, EN_ANSWER) : gem);
-    const out: any = await speechToTextChecked({ keys: await keys(true),
+    const out: any = await speechToTextChecked({ ...gate,
+      keys: await keys(true),
       http: s.http, geminiRelay: RELAY }, AUDIO, { language: "en" });
     expect(out.ok).toBe(true);
     expect(out.check.wordMatch).toBeCloseTo(2 / 6);
@@ -262,7 +265,8 @@ describe("through the host's keys", () => {
   it("keeps Scribe's words when the second reading fails", async () => {
     const s = scripted((r) => r.url.includes("elevenlabs")
       ? json(200, EN_ANSWER) : json(500, { error: { message: "down" } }));
-    const out: any = await speechToTextChecked({ keys: await keys(true),
+    const out: any = await speechToTextChecked({ ...gate,
+      keys: await keys(true),
       http: s.http, geminiRelay: RELAY }, AUDIO);
     expect(out.ok).toBe(true);
     expect(out.checkFailed).toContain("500");

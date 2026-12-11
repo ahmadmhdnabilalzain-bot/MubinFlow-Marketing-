@@ -80,7 +80,8 @@ export function elevenTools(o: GeneratingMediaOptions) {
      * charge on the pages read; the client's words still leave. */
     async pronounce(client: string, a: { name: string; rules: Rule[];
       add?: string }) {
-      const g = await routeGuard(o, client, "elevenlabs", ELEVEN_PRICES);
+      const g = await routeGuard(o, client, "elevenlabs", ELEVEN_PRICES,
+        { free: true });
       if (!g.ok) return g;
       const c = callContext(o, client, g.key);
       const d = a.add ? await addRules(c, a.add, a.rules)

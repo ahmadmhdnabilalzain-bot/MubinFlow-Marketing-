@@ -8,9 +8,13 @@ import { crossCheck, type Agreement } from "./stt-compare";
 import { geminiTranscribe } from "./stt-gemini";
 import { scribeTranscribe } from "./stt-scribe";
 import type { SttAudio, SttOptions, SttResult } from "./stt-types";
+import type { FirstShotGate } from "./first-shot";
 import type { Http, KeyConfig } from "./types";
 
 export type SttRun = {
+  /** The gate before a paid call (LEDGER 4eb) and the client it is
+   * for: a reading with no ticket is refused before a key opens. */
+  firstShot: FirstShotGate; client: string;
   keys: KeyConfig; http?: Http; timeoutMs?: number;
   /** The Gemini relay base (relay.ts); unset: the google key is used. */
   geminiRelay?: string;
@@ -19,6 +23,9 @@ export type SttRun = {
 /** The main reading: Scribe. */
 export async function speechToText(r: SttRun, audio: SttAudio,
   o: SttOptions = {}): Promise<SttResult> {
+  const pass = r.firstShot.consume(r.client, { provider: "elevenlabs" });
+  if (!pass.ok) return { ok: false, code: "invalid-input",
+    message: pass.message } as SttResult;
   const k = await openKey(r.keys, "elevenlabs");
   if (!k.ok) return { ok: false, code: "not-connected",
     message: k.message };
@@ -35,6 +42,8 @@ export async function speechToTextChecked(r: SttRun, audio: SttAudio,
   const main = await speechToText(r, audio, o);
   if (!main.ok) return main;
   let key = "";
+  const pass = r.firstShot.consume(r.client, { provider: "google" });
+  if (!pass.ok) return { ...main, checkFailed: pass.message };
   if (r.geminiRelay === undefined) {
     const k = await openKey(r.keys, "google");
     if (!k.ok) return { ...main, checkFailed: k.message };

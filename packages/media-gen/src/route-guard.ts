@@ -15,7 +15,7 @@ const refuse = (m: string) => marketingRefuse("invalid-input" as const, m);
 /** Checks the table's age, the client's leave setting and the key. */
 export async function routeGuard(o: GeneratingMediaOptions,
   client: string, provider: ProviderId, table: PriceTable,
-  opts: { key?: boolean } = {}) {
+  opts: { key?: boolean; free?: boolean } = {}) {
   const now = await o.clock.now();
   if (!now.ok) return refuse("the clock did not answer");
   const age = priceAgeDays(table, now.instant);
@@ -26,6 +26,10 @@ export async function routeGuard(o: GeneratingMediaOptions,
   if (!(await (o.mayLeave?.(client, provider) ?? false))) return refuse(
     "this client's setting does not let material leave for "
     + provider);
+  if (opts.free !== true) {
+    const pass = o.firstShot.consume(client, { provider });
+    if (!pass.ok) return refuse(pass.message);
+  }
   if (opts.key === false) return marketingOk({ key: "", at: now.instant });
   const k = await openKey(o.keys, provider);
   if (!k.ok) return marketingRefuse("not-connected" as const, k.message);

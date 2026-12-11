@@ -198,3 +198,9 @@ to the client. You report to the Operations Manager, who signs off the
 - [Tools](tools.md): read when creating tasks, dependencies, alerts or
   calendar entries through a program.
 - [Sources](sources.md): the sources behind the tags.
+
+Right first time (protocol 17): do not schedule a paid call until the
+signed plan confirms the brief, colours, words, sizes and rights of the
+asset. A second paid attempt of an item is planned only with its cause
+and its fix named; watch the first-shot rate and the waste the operator
+sees, and raise a falling rate to the operations manager.

@@ -81,6 +81,9 @@ export type GeneratingMediaOptions = {
   files: MarketingFiles;
   clock: MarketingClock;
   keys: KeyConfig;
+  /** The one gate before every paid call (LEDGER 4eb): a call with no
+   * ticket from it is refused before a key is opened. */
+  firstShot: import("./first-shot").FirstShotGate;
   /** The HTTP seam; the platform's `fetch` if unset. */
   http?: Http;
   /** The Gemini relay base (MARKETING_GEMINI_RELAY, see relay.ts): the
