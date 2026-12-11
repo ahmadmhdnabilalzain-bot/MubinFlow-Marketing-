@@ -148,3 +148,5 @@ export * from "./rates-reach";
 export * from "./kpi-tree-input";
 export * from "./kpi-tree";
 export * from "./service-rules";
+export * from "./pay-gate";
+export * from "./revisions";

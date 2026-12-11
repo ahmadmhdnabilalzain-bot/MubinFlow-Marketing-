@@ -15,6 +15,10 @@ export type WalkRequest = {
   parallel: number;
   /** Most agent runs in this walk. */
   maxRuns: number;
+  /** Asked before a step that spends; an unpaid month holds it. A host
+   * hands it to the orchestrator as `maySpend`. */
+  maySpend?: (client: string, month: string) =>
+    Promise<{ ok: true } | { ok: false; reason: string }>;
 };
 
 /** Where the service gets its work done. */

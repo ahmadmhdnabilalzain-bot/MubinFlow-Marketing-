@@ -8,6 +8,9 @@ export type PostView = {
   version: number;
   /** What the client said each time, oldest first. */
   returned: { words: string; at: string }[];
+  /** The month is not paid: the film, pictures and caption are kept
+   * back, and the page says so. */
+  hidden?: boolean;
 };
 
 export type AskDoc = {
