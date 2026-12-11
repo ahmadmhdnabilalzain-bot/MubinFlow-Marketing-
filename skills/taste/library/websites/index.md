@@ -10,6 +10,10 @@ How to read "Seen": D desktop stills, P phone stills, V scroll video. "door"
 means the site sits behind an enter or language control that the capture tool
 does not press, so only the opening screen was judged.
 
+Fifteen Gulf sites were added in round 52 (files named `gulf-*`), found by
+web search and captured the same way on the same day. For these, "EN AR"
+means both language pages were seen; the scroll video is of the English page.
+
 ## Pieces
 
 | Piece | Kind | Seen |
@@ -55,6 +59,21 @@ does not press, so only the opening screen was judged.
 | [T.RICKS Glassmorphism](wf-glassmorphism.md) | Webflow demo | D P V |
 | [Web Elements 3D](wf-web-elements.md) | Webflow demo | D P V, door |
 | [Webflow Samples](wf-samples.md) | contrast piece | D P V |
+| [Emaar Properties](gulf-emaar.md) | property developer | D P V, EN AR |
+| [ROSHN Group](gulf-roshn.md) | property developer | D P V, EN AR |
+| [Aldar](gulf-aldar.md) | property, contrast piece | D P V, EN AR |
+| [Jumeirah](gulf-jumeirah.md) | hotel group | D P V, EN AR |
+| [Experience AlUla](gulf-experience-alula.md) | destination | D P V, EN AR |
+| [Emirates NBD](gulf-emirates-nbd.md) | bank | D P V, EN AR |
+| [Mashreq NEO](gulf-mashreq-neo.md) | digital bank | D P V, EN AR |
+| [stc](gulf-stc.md) | telecom and shop | D P V, EN AR |
+| [Jarir Bookstore](gulf-jarir.md) | electronics shop | D P V, EN AR |
+| [Almarai](gulf-almarai.md) | food and dairy brand | D P V, EN AR |
+| [Mediclinic Middle East](gulf-mediclinic.md) | hospital group | D P V, EN AR |
+| [Cleveland Clinic Abu Dhabi](gulf-ccad.md) | hospital | D P V, EN AR |
+| [ALBAIK](gulf-albaik.md) | restaurant chain | D P V, EN AR |
+| [Shawarmer](gulf-shawarmer.md) | restaurant ordering | D P V, EN only |
+| [Kudu](gulf-kudu.md) | restaurant, contrast piece | D P V, EN AR |
 
 ## Ten patterns that separate the top from the average
 
@@ -110,27 +129,63 @@ does not press, so only the opening screen was judged.
 
 ## Gulf and Arabic pieces
 
-None of the studied pieces is from the Gulf or carries Arabic. The collection
-held two Gulf entries, Union Properties (up.ae, credited to Wondertabs) and a
-personal lab piece on the Burj Al Arab (credited to Mohammad Azad); both ran
-past the capture limit twice and were not seen, so nothing is claimed about
-them. No right-to-left layout was observed anywhere. This gap needs its own
-source list.
+Fifteen sites of Gulf businesses, each seen in English and Arabic except
+where the table says otherwise. They are commercial sites doing a job, not
+award entries, and are judged as such: two are kept as plain contrast
+pieces (aldar, kudu) and two more are middling with one strong part
+(emirates-nbd, mashreq-neo). No government service was seen: see "Not
+studied".
 
-What transfers to Gulf work, each tied to a studied piece:
+What the strong ones share:
 
-- Property: a 3D building with floor chips and a sun slider
-  (varazdin-novogradnja) answers orientation and glare, which decide value in
-  towers.
-- Provenance: following one grain of sand to glass (one-grain) is a method
-  made for local materials and heritage stories.
-- Framing: video inside a physical window (nether) adapts to a majlis window,
-  an abra or a metro door.
-- Bilingual type: one contrasting italic word per line (kvart-cafe,
-  rasa-mantle) has an Arabic counterpart in one calligraphic word against a
-  plain face; a second script must be checked by a native reader (m-mode).
-- Tone: humour and bare figures (shaky) and nightlife gates
-  (colors-la-garriga) need care for local audiences.
+1. **Arabic is written, not converted.** Dialect in headings, a slogan that
+   rhymes only in Arabic, Eastern numerals chosen on purpose.
+   Seen in: gulf-stc, gulf-almarai, gulf-albaik; contrast: gulf-kudu.
+2. **One type family for both scripts, or a pair matched in weight.** Where
+   the Arabic falls to a system face the page changes character.
+   Seen in: gulf-roshn, gulf-stc, gulf-almarai; contrast: gulf-emaar.
+3. **The mark is drawn in both scripts.** An Arabic wordmark, or a lockup
+   carrying both names, so neither page shows a foreign logo.
+   Seen in: gulf-emaar, gulf-jumeirah, gulf-albaik, gulf-mashreq-neo,
+   gulf-shawarmer.
+4. **The first screen is a tool.** A search strip, a calculator, a planner,
+   four task cards, pickup or delivery.
+   Seen in: gulf-emaar, gulf-emirates-nbd, gulf-experience-alula,
+   gulf-ccad, gulf-mediclinic, gulf-shawarmer.
+5. **Price and proof in figures on the picture.** From-price, units left,
+   per-person price, rate beside the result, homes and square metres.
+   Seen in: gulf-emaar, gulf-experience-alula, gulf-emirates-nbd,
+   gulf-roshn, gulf-jarir.
+6. **Contact the way people here make contact.** WhatsApp and a short phone
+   number beside the booking button, fixed in reach.
+   Seen in: gulf-ccad, gulf-emaar, gulf-albaik.
+7. **Local without cliché.** A logo pattern made into an object, a tile
+   motif in corners, arches used as picture frames, customers in their own
+   dress. No lanterns, no stock skyline.
+   Seen in: gulf-roshn, gulf-shawarmer, gulf-jumeirah, gulf-stc.
+
+Faults seen again and again, each a check for our own Arabic pages:
+
+- English left behind: a band, a button, a store badge, the whole cookie
+  notice (gulf-jumeirah, gulf-aldar, gulf-kudu, gulf-experience-alula,
+  gulf-albaik).
+- Raw keys and empty states shipped live: "PLEASE_SELECT", "no items in
+  All", blank embeds (gulf-experience-alula, gulf-aldar, gulf-kudu).
+- Full stops on the wrong side of right-to-left headings (gulf-jumeirah).
+- Two numeral systems on one page (gulf-kudu).
+- Consent with no plain refusal, or a consent box that covers the main
+  action on a phone (gulf-emaar, gulf-aldar, gulf-experience-alula,
+  gulf-jarir); fair buttons are in gulf-roshn, gulf-emirates-nbd,
+  gulf-almarai and gulf-mediclinic.
+- A first screen that is grey until something heavy loads (gulf-kudu,
+  gulf-shawarmer, the map boxes in gulf-mediclinic).
+
+Earlier notes on what transfers from the non-Gulf pieces still hold: a 3D
+building with floor chips and a sun slider for towers
+(varazdin-novogradnja), following one local material (one-grain), video
+inside a physical window (nether), one contrasting word per line
+(kvart-cafe, rasa-mantle), and care with humour and nightlife gates (shaky,
+colors-la-garriga).
 
 ## Not studied
 
@@ -157,6 +212,27 @@ studied:
   (empty screenshot area); Odama (page navigated during reading); Cosmic
   Enterprises (screenshot timed out); Veyl Nacre (page heavier than the tool
   will load).
+
+Gulf candidates of round 52, attempted and not studied:
+
+- **Behind a 403.** Salla (both languages) and the Saudi national platform
+  my.gov.sa (both).
+- **Only a loader seen.** TAMM, the Abu Dhabi services portal: a spinner
+  and a footer in the capture.
+- **Over the 120 second limit.** u.ae in English; its Arabic address
+  answered 404.
+- **Tool errors.** Al Rajhi Bank, Bateel, Diriyah in English, Dr Sulaiman
+  Al Habib in Arabic (empty screenshot area; the English page answered
+  503); Diriyah in Arabic (page heavier than the tool will load).
+- **Robots file unreadable.** Herfy (503).
+- **Left the site.** Arabian Oud redirected to another domain.
+- **Wrong address.** Madar (404), Operation Falafel (name not found),
+  Lucia Clinic in Arabic (522; the English page was seen and left out).
+- **Seen but unreliable.** Barn's (the capture shows a menu drawer open
+  across the page), Nahdi (product rows had not loaded).
+
+Because both government portals and the national platform were closed to
+the tool, government services remain a gap.
 
 Limits of the method: the tool reads and scrolls but never clicks, so gated
 experiences were judged at the door; software rendering is slow, so the
