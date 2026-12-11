@@ -101,6 +101,25 @@ numbered there and used below. All paths below are inside
 - Texture and macro for appetite (pattern 9):
   `costa-ae-our-coffees.md`.
 
+## Case notes and entries
+
+The library holds no case films or entry notes; use it for the craft
+inside an idea. For the note itself, see
+[award craft](award-craft.md): one idea, an insight from the client's
+own data, a mechanic the brand owns, a result with a control and a
+statement of what was real.
+
+- One measured figure, large, with its label: `driven-home.md`,
+  `apple-macbook-air.md`.
+- A run of updates toward a date, the shape of a case timeline:
+  `ufc-home.md`.
+- A recipe with one variable, the shape of a series result:
+  `damas-festive-collection.md`.
+
+Norms for a note: say what was staged or generated; state the spend;
+give the baseline and the control beside each result; never cite an
+award as proof of a result.
+
 ## What the weak version does
 
 The index lists it under "What the average work next to it does":

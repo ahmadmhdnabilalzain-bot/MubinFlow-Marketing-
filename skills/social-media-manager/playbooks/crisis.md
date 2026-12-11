@@ -47,6 +47,97 @@ has approved.
     the plan after every crisis and judging recovery by mention volume,
     sentiment and engagement returning to baseline. [S17]
 
+## The privacy rule: never confirm or deny a patient or customer
+
+When a named or visible person says a business harmed them, the
+business's first duty is their privacy, above winning the argument.
+
+- Never say, hint or let a reply imply that the person is or is not a
+  patient or customer, what was done, when, or what the file says. A
+  denial confirms the existence of a file as surely as an admission.
+- Never post a consent form, a photo, a booking, a message or a visit
+  history of the person. Health data and private images are protected
+  by the data law [S117][S118], the cybercrime decree-law (disclosure
+  of private information and images, article 44) [S116] and, for a
+  clinic, its licence terms [S120]. Staff who hold the file do not
+  paste it into any thread.
+- Say the same thing to everyone: the business takes it seriously, has
+  asked to speak to the person privately, is checking, and will update
+  by a stated time.
+- Facts stay inside: the file note goes to the client's counsel and
+  medical director, not to the public, the press or the creators.
+
+## The bot stop
+
+Any automated reply that can say something about the incident is
+stopped in the first 15 minutes, on every channel:
+
+1. List the bots: the booking tool's reply bot, a WhatsApp business
+   auto-reply, an Instagram saved reply, a comment auto-responder.
+2. The client's tool owner stops each or switches it to a single
+   neutral line approved in advance ("We have received your message;
+   a person will reply"). The agent cannot reach another firm's
+   account; it asks the owner and logs who and when.
+3. A price list, an offer or a promotion must not answer a complaint.
+4. Restart is a release by the client.
+
+## The minute table
+
+Open a table at the first alert and fill it as you go. Every row has a
+time, an action, an owner, a gate and what is logged.
+
+| Time | Action | Owner | Gate | Log |
+|---|---|---|---|---|
+| T0 | Rate the incident, note the time | you | none | rating |
+| T0+5 | Safe-stop queue, paid, scheduled posts | you | none | stop |
+| T0+10 | Alert the Account Manager | you | none | call |
+| T0+15 | Bots stopped or neutral | client | owner | bots |
+| T0+20 | Screenshots with times saved | you | none | files |
+| T0+30 | Client contact told; level 4 triggers told | AM | none | who |
+| T0+45 | Facts marked true, false, unknown | client | none | sheet |
+| T0+60 | Holding pair drafted | you | AM, client | draft |
+| T0+90 | Release of the pair | client releaser | release | link |
+| every 30 | Re-rate, watch, log | you | none | rating |
+| press due | Reply drafted for counsel | you | counsel | draft |
+
+The releaser is the client's named person for the hour, with a deputy
+(one name until 08:00, another after). A statement naming a lawyer or
+a case is declined: the agent drafts, counsel decides.
+
+## The bilingual holding pair
+
+Write two short parts, Arabic first for an Arabic-speaking audience or
+English first for an English one, each in its own paragraph, never
+mixed in one line:
+
+1. Taking it seriously, in one clause.
+2. An apology for the experience, not for any unchecked fact.
+3. What is being done now: checking, and a private conversation
+   offered.
+4. When the next update comes, at a stated time.
+
+No "best", "safest" or "100 per cent" [S120]. No names. No numbers
+that are unchecked. No blame. One pinned comment under the post that
+carries it; one reply line to the person; then silence in the thread.
+The Arabic goes through the gulf-reader's attested-usage check before
+release; see [the worked pair](../examples/crisis-holding-pair-lulwa.md).
+
+## The press reply, for counsel
+
+The agent drafts; counsel and the client's managing director decide.
+A holding line: thanks for the query; the business takes the matter
+seriously and is reviewing it; it cannot discuss any individual's
+care or records; a fuller statement will follow by a stated time; one
+named contact. No figures, no names, no admission, no denial, no
+attack on the person, no mention of the file.
+
+## Old content in the glare
+
+When an incident draws eyes to an old post (a reel, a result, a
+testimonial), review it, do not hide it: see [old content under
+review](../frameworks/brand-safety.md). No mass deletion; hide only
+the classes the rules list (abuse, spam, doxxing), and say so once.
+
 ## Everyday negative feedback
 
 - Reply within the window; acknowledge the experience by name; state

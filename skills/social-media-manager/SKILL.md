@@ -108,6 +108,8 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Direct a video](playbooks/direct-the-video.md): read to script, shoot, edit.
 - [Carousels](playbooks/carousel-and-thumbnail-brief.md): read for carousels.
 - [Live](playbooks/live-and-event-coverage.md): read for lives, events.
+- [Social study](playbooks/social-study.md): read to study the client and
+  five rivals post by post before a package plan.
 - [On camera](playbooks/on-camera-direction.md): read to direct a face.
 - [Flywheel](playbooks/repurposing-flywheel.md): read for one asset, 20 pieces.
 - [Creator programme](playbooks/creator-and-ugc-programme.md): read to scale.
@@ -136,6 +138,12 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Google Business Profile](playbooks/platform-gbp.md): read for GBP posts.
 - [The idea](frameworks/campaign-idea.md): read before any calendar
   row, to find or carry the one idea of a campaign.
+- [Launch sequence](frameworks/launch-sequence.md): read for a flagship
+  launch, its money and its war room.
+- [Proof](frameworks/proof-and-holdout.md): read to show what a campaign
+  caused: baseline, holdout, geo split, codes.
+- [Award craft](frameworks/award-craft.md): read to build an idea and a case
+  note a jury or a sceptic would believe.
 - [Series](frameworks/series.md): read to turn an idea into a run of
   posts, and to give a series its verdict.
 - [Angle log](frameworks/angle-log.md): read before proposing any
@@ -185,6 +193,13 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Report, Daleel](examples/social-report-daleel.md): read for a report.
 - [Publishing log, Daleel](examples/publishing-log-daleel.md): read for a log.
 - [Worked finding, Tharwa](examples/crisis-tharwa.md): read for a crisis note.
+- [Holding pair, Lulwa](examples/crisis-holding-pair-lulwa.md): read for
+  a bilingual holding pair and a press reply.
+- [Launch, Ward and Ember](examples/launch-sequence-ward-ember.md): read
+  for a dated launch grid.
+- [Study, Mahd](examples/social-study-mahd.md): read for a social study.
+- [Ramadan, Tamr](examples/ramadan-eid-pairs-tamr.md): read for slots, spend
+  and Eid pairs.
 - [Review: win plan](checklists/review-win-plan.md): read to review it.
 - [Pre-publish](checklists/pre-publish.md): read before every post.
 - [Calendar review](checklists/calendar-review.md): read before sign-off.

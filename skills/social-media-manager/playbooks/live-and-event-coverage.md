@@ -60,6 +60,59 @@ film; say so in the plan.
    next day.
 5. Close the day: a recap reel the next morning; thanks to partners.
 
+For a flagship launch day, the hour-by-hour war room is in the
+[launch sequence](../frameworks/launch-sequence.md).
+
+## Run of show for a multi-day event
+
+Build one table for the whole event, a row per slot:
+
+| Day | Time | Slot | Platform | Asset | Films | Approver | Banked or live |
+|---|---|---|---|---|---|---|---|
+
+1. Bank most of it. Before the first day, make, approve and release
+   the items that need no event facts: the venue, the product, the
+   people who work there, the menu, the times. Hold two or three
+   spare items per day, each marked with an expiry.
+2. Limit live items to what the cut time and the approval window
+   allow ([banked and live](schedule-and-publish.md)).
+3. After the last approver's hour, nothing live; only banked and
+   pre-approved items, each passing the news check at its slot.
+4. Name the approver for each hour and a deputy, in writing.
+5. Weekend report slot: the Monday after, fixed in the calendar.
+
+## Who the brand is at the event
+
+A business near an event is not the event. Without sponsor rights:
+no event name, marks or official hashtag as if a sponsor; no event
+footage; say "near the circuit", not "at the race"; check slogans for
+a reference to the event; no ticket giveaways of tickets not owned
+for that use ([brand safety](../frameworks/brand-safety.md)).
+Generated filler clips are checked for lookalike drivers and sponsor
+logos ([AI production](../frameworks/ai-production.md)) and labelled
+as AI-made; they are never shown as the event.
+
+## An incident at the event
+
+If something serious happens (an injury, an accident, an emergency),
+the first minute decides the tone.
+
+| Minute | Action |
+|---|---|
+| 0 | The person on site tells you in one line |
+| 1 | Safe-stop the queue and the next post; stop all live posts |
+| 2 | Log the stop with the time |
+| 5 | Tell the approver and the Account Manager |
+| 5 | Crew stops posting; no replies about the incident |
+| 10 | Check banked items for a tone clash; hold any that clash |
+| 30 | Re-check the news; the crew sends no picture of it |
+| later | Resume only on a neutral release from the approver |
+
+No content about the incident, no reply that mentions it, no joke
+queued near it (a post that was funny at 18:00 can be wrong at
+21:30). Write a note for the next day's tone. Judge a line such as a
+pit-stop pun for fit before it goes, not after.
+
 ## Failure modes
 
 - A live with no moderator: a hostile comment sinks the stream.
