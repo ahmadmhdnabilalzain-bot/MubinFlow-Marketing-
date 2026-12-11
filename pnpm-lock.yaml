@@ -783,9 +783,21 @@ importers:
       '@payroll/engine':
         specifier: workspace:*
         version: link:../engine
+      '@payroll/marketing-arabic-check':
+        specifier: workspace:*
+        version: link:../arabic-check
       '@payroll/marketing-delivery-profiles':
         specifier: workspace:*
         version: link:../delivery-profiles
+      '@payroll/marketing-reader-panel':
+        specifier: workspace:*
+        version: link:../reader-panel
+      '@payroll/marketing-runner':
+        specifier: workspace:*
+        version: link:../runner
+      '@payroll/marketing-stranger-test':
+        specifier: workspace:*
+        version: link:../stranger-test
       '@payroll/marketing-web-capture':
         specifier: workspace:*
         version: link:../web-capture
