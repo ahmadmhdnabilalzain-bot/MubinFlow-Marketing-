@@ -7,6 +7,7 @@
     {"heading": "Where work waits", "key": "whereWorkWaits"},
     {"heading": "Workload and capacity", "key": "workloadAndCapacity"},
     {"heading": "Quality and cost", "key": "qualityAndCost"},
+    {"heading": "Promise review", "key": "promiseReview"},
     {"heading": "Changes reviewed", "key": "changesReviewed"},
     {"heading": "Actions", "key": "actions"}
   ],
@@ -187,6 +188,32 @@
         ],
         "additionalProperties": false
       },
+      "promiseReview": {
+        "type": "object",
+        "properties": {
+          "sold": {"type": "string", "minLength": 1, "maxLength": 600},
+          "measured": {"type": "string", "minLength": 1, "maxLength": 600},
+          "changedWithoutOrder": {
+            "anyOf": [
+              {
+                "minItems": 1,
+                "type": "array",
+                "items": {"$ref": "#/$defs/__schema42"}
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "none": {"type": "string", "minLength": 1, "maxLength": 300}
+                },
+                "required": ["none"],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": ["sold", "measured", "changedWithoutOrder"],
+        "additionalProperties": false
+      },
       "changesReviewed": {
         "anyOf": [
           {
@@ -195,7 +222,7 @@
               "changes": {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema42"}
+                "items": {"$ref": "#/$defs/__schema43"}
               }
             },
             "required": ["changes"],
@@ -219,7 +246,7 @@
         "minItems": 1,
         "maxItems": 3,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema43"}
+        "items": {"$ref": "#/$defs/__schema44"}
       }
     },
     "required": [
@@ -229,6 +256,7 @@
       "whereWorkWaits",
       "workloadAndCapacity",
       "qualityAndCost",
+      "promiseReview",
       "changesReviewed",
       "actions"
     ],
@@ -923,6 +951,43 @@
         "type": "object",
         "properties": {
           "change": {"type": "string", "minLength": 1, "maxLength": 300},
+          "owner": {"$ref": "#/$defs/__schema15"},
+          "route": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "changeOrder": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  }
+                },
+                "required": ["changeOrder"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  }
+                },
+                "required": ["reason"],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": ["change", "owner", "route"],
+        "additionalProperties": false
+      },
+      "__schema43": {
+        "type": "object",
+        "properties": {
+          "change": {"type": "string", "minLength": 1, "maxLength": 300},
           "metricBefore": {"$ref": "#/$defs/__schema31"},
           "metricAfter": {"$ref": "#/$defs/__schema31"},
           "verdict": {"type": "string", "enum": ["kept", "adapted", "undone"]}
@@ -930,7 +995,7 @@
         "required": ["change", "metricBefore", "metricAfter", "verdict"],
         "additionalProperties": false
       },
-      "__schema43": {
+      "__schema44": {
         "type": "object",
         "properties": {
           "action": {"type": "string", "minLength": 1, "maxLength": 400},

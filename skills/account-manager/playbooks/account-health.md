@@ -32,6 +32,11 @@ logs, satisfaction pulse results, stakeholder map, margin on the account.
    ([template](../templates/account-plan.md)): goals, health, risks, stakeholder
    changes, growth options, next actions. Done when the Managing Director has
    signed it off (they own its sign-off).
+   Fill its **Quarterly review** section from the last signed `roadmap-90d`:
+   one row for every objective (objective, measure, target, result, source,
+   what changes next quarter), none left out. The shape refuses a plan whose
+   rows are fewer than the roadmap's objectives. Done when the rows match the
+   roadmap's objective count and each result names its source.
 5. **Run the quarterly business review** (QBR): 60 minutes. Attendees: the
    economic buyer, the day-to-day contact, the Account Manager and the Managing
    Director; the Performance Lead joins for results. Three slides: (1) results

@@ -19,6 +19,7 @@ import {
   MarketingOpsLogRow,
   MarketingOpsMetricName,
   MarketingOpsMetricRow,
+  MarketingOpsPromiseRow,
   MarketingOpsSpanRow,
   MarketingOpsSpendRow,
 } from "./marketing-art-ops-review-rows";
@@ -110,6 +111,16 @@ const QualityAndCost = marketingSection({
   levers: marketingProse(800),
 });
 
+/** The monthly promise review: three lines, none of them empty. */
+const PromiseReview = marketingSection({
+  sold: marketingProse(600),
+  measured: marketingProse(600),
+  changedWithoutOrder: z.union([
+    marketingTable(MarketingOpsPromiseRow, { min: 1 }),
+    z.strictObject({ none: text(1, 300) }),
+  ]),
+});
+
 /** The body of the operations review, one key per template section. */
 export const MarketingOpsReviewBody = z.strictObject({
   summary: marketingSection({
@@ -128,6 +139,7 @@ export const MarketingOpsReviewBody = z.strictObject({
   }),
   workloadAndCapacity: Workload,
   qualityAndCost: QualityAndCost,
+  promiseReview: PromiseReview,
   changesReviewed: marketingOptionalSection({
     changes: marketingTable(MarketingOpsChangeRow, { min: 1 }),
   }),
@@ -148,6 +160,7 @@ export const MARKETING_OPS_REVIEW_SECTIONS = {
   "Where work waits": "whereWorkWaits",
   "Workload and capacity": "workloadAndCapacity",
   "Quality and cost": "qualityAndCost",
+  "Promise review": "promiseReview",
   "Changes reviewed": "changesReviewed",
   "Actions": "actions",
 } as const;

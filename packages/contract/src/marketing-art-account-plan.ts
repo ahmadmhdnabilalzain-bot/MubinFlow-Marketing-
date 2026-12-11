@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { IsoDate, Money, text } from "./primitives";
 import {
-  MarketingPerson,
   MarketingQuantity,
+  MarketingRef,
   marketingKnown,
   marketingProse,
   marketingSection,
@@ -94,6 +94,28 @@ const AccountSummary = marketingSection({
   clientQuote: marketingProse(300),
 });
 
+const Objective = z.strictObject({
+  objective: text(1, 200),
+  measure: text(1, 200),
+  target: MarketingQuantity,
+  result: marketingKnown(MarketingQuantity),
+  source: text(1, 200),
+  nextQuarterChange: marketingProse(400),
+});
+
+/** One row for each objective of the last signed `roadmap-90d`. */
+const QuarterlyReview = marketingSection({
+  roadmap: MarketingRef,
+  objectiveCount: z.number().int().min(1),
+  objectives: marketingTable(Objective, { min: 1 }),
+}).superRefine((q, ctx) => {
+  if (q.objectives.length !== q.objectiveCount) {
+    ctx.addIssue({ code: "custom", path: ["objectives"],
+      message: `the roadmap has ${q.objectiveCount} objectives; `
+        + `each has one row (found ${q.objectives.length})` });
+  }
+});
+
 const NextQuarter = marketingSection({
   stop: marketingProse(400),
   start: marketingProse(400),
@@ -125,6 +147,7 @@ export const MarketingAccountPlanBody = z.strictObject({
     opportunities: marketingTable(Opportunity),
     stopRule: marketingProse(800),
   }),
+  quarterlyReview: QuarterlyReview,
   nextQuarter: NextQuarter,
 }).superRefine((b, ctx) => {
   const renewal = Date.parse(b.accountSummary.renewalDate);
@@ -150,6 +173,7 @@ export const MARKETING_ACCOUNT_PLAN_SECTIONS = {
   "Stakeholders": "stakeholders",
   "Commercial position": "commercialPosition",
   "Growth": "growth",
+  "Quarterly review": "quarterlyReview",
   "Next quarter": "nextQuarter",
 } as const;
 
