@@ -21,6 +21,19 @@ describe("one invented client through the whole agency", () => {
       .toBe(true);
   }, 900_000);
 
+  it("starts the reports from a log the host wrote, within stated "
+    + "limits, with the Arabic rules applied", () => {
+    expect(ev.docs.some((d) => d.artifact === "publishing-log")).toBe(true);
+    expect(ev.reports.after.length).toBeGreaterThan(0);
+    expect(ev.first.ok && ev.first.results.every((r) =>
+      r.code !== "no-limit-known")).toBe(true);
+    const posts = ev.actions.filter((a) => a.payload?.type === "post");
+    expect(posts.length).toBe(2);
+    expect(posts.every((a) => a.carriesArabic === true)).toBe(true);
+    expect(ev.posts.every((p) => /[\u0600-\u06FF]/.test(p.words ?? "")
+      && /[A-Za-z]/.test(p.words ?? ""))).toBe(true);
+  });
+
   it("matches the stand-in list, no more and no less", () => {
     expect(findingsOf(ev).sort()).toEqual(Object.keys(STANDINS).sort());
   });

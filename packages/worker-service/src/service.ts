@@ -9,7 +9,7 @@ import { joinedJobs } from "./joined";
 import { runJobs, type JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
 import {
-  marketingMakePosts, marketingSilenceSweep,
+  marketingMakePosts, marketingPublishingLog, marketingSilenceSweep,
 } from "@payroll/marketing/marketing";
 import {
   approveBySilence, rulesOf, type SilenceDone,
@@ -155,6 +155,7 @@ export function createService(o: ServiceOptions) {
       else if (m.why?.startsWith("no file")) report.waiting.push({ client,
         why: `${m.slot}: ${m.why}` });
     }
+    await marketingPublishingLog(host.ports.store, client, now.at);
     if (done.length > 0) {
       const again = await readWork(host.ports, client, period);
       if (again.ok) r = again;

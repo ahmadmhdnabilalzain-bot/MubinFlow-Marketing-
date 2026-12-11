@@ -26,6 +26,11 @@ const ROWS: Row[] = [
     total: true })),
 ];
 
+/** The demonstration platform states a daily limit for every row: 25
+ * posts a day, and 1,000 of any other call, held by the account. */
+const quotaOf = (operation: string) => ({ amount: operation === "publish"
+  ? 25 : 1000, per: "day" as const, heldBy: "account" as const });
+
 /** The demo capability records. `totalEnforced` says whether the
  * advertising platform holds a campaign to its total. */
 export function marketingDemoCapabilities(
@@ -40,7 +45,7 @@ export function marketingDemoCapabilities(
         ...(kind ? { contentKind: kind } : {}), offered,
         ...(offered ? { source: { page: `https://docs.example/${r.platform}`,
           date: "2026-12-06" } } : {}),
-        limits: [],
+        limits: [], quota: quotaOf(r.operation),
         ...(r.total ? { totalEnforced: options.totalEnforced ?? true } : {}),
         holderConfirmsEachPost: r.platform === "tiktok",
         consentsToAsk: [],

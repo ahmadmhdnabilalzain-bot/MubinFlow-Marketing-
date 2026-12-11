@@ -16,7 +16,7 @@ import {
   reviewersOf,
 } from "./evidence";
 import {
-  list, standInExport, standInPublishingLog, standInQuota, tick, worker,
+  list, standInExport, tick, worker,
 } from "./later";
 import { probesOf } from "./probes";
 import type { Probed } from "./recorded";
@@ -85,19 +85,18 @@ async function publishStages(c: Ctx) {
     "the client released both held posts through the queue");
   c.clock.hours(4.5);
   const first = await worker(c).runDue({});
-  await standInQuota(c);
   const second = await worker(c).runDue({});
   const posts = await list(c, "post");
   t.stage("publish", posts.filter((p) => p.state === "public").length
     === 2, "host", "both posts public on the demonstration Instagram "
-    + "once a daily limit was set by hand");
+    + "within the limit its capabilities state");
   return { first, second, posts };
 }
 
-/** The first report: the publishing log by hand, then a walk. */
+/** The first report: the service writes the log, then a walk. */
 async function reportStage(c: Ctx) {
   const before = await held(c, REPORTS);
-  await standInPublishingLog(c);
+  await tick(c);
   await driveAll(c);
   const after = await held(c, REPORTS);
   c.trace.stage("report", after.length > 0, "driver", `reports made: ${
