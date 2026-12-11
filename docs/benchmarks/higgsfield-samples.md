@@ -171,3 +171,21 @@ samples are what creators chose to publish, and the counts are small.
   prompts.
 - No claim is made about the quality of a sample beyond what is written.
   Nothing here says Higgsfield or any creator endorses us.
+
+## Widened pass (2026-12-10, after the lead's second brief)
+
+- Every model and tool in the read-only catalogue has an entry (facts,
+  pick when, never for): `higgsfield/index.md` lists the files.
+- 207 further samples were viewed shot by shot (about 20 models of
+  video, 18 of pictures), with prompts where shown: `higgsfield/samples-*`
+  and `higgsfield/coverage.md` (the gaps: models with fewer than five
+  public samples).
+- Recipes per model and piece type, with filled examples:
+  `skills/generation-specialist/frameworks/higgsfield-recipe-*.md` (flat
+  names; the pack checker allows one directory level only).
+- The host's own blind ranking puts Happy Wan first by a clear margin
+  (`higgsfield/arena.md`); this changes the first paragraph of "Model
+  picks": Happy Wan is a candidate for the first model to prove, not only
+  for long sequences. Still one board, run by the seller.
+- Gemini spend to date: 743 calls, 1.34M tokens in and 1.03M out, about
+  USD 3.8 at the same deliberately high rates (cap USD 10).

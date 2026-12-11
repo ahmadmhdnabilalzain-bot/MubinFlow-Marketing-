@@ -525,3 +525,24 @@ automated reading and are not sources.
 - tier: P
 - supports: model list with per-second and per-image prices; Happy Wan up
   to 45 s from USD 0.050 a second; Seedance 2.5 4 to 30 s from 0.118
+
+## S92
+- title: Higgsfield model catalogue schemas (read-only connector, models_get)
+- publisher: Higgsfield
+- url: https://higgsfield.ai/mcp?tab=claude
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: P
+- supports: modes, durations, resolutions, ratios, reference roles and
+  limits, settings and the host's purpose lines for 70 video, 50 picture,
+  15 audio and the first 20 3D entries; read free, nothing generated
+
+## S93
+- title: Higgsfield Arena, blind head-to-head ranking of video and image models
+- publisher: Higgsfield
+- url: https://higgsfield.ai/arena
+- published: 2026-12-10
+- retrieved: 2026-12-11
+- tier: P
+- supports: video board (Happy Wan 1204 first) and picture board (Seedream
+  5.5 and Nano Banana 3 first); run by the seller of the models

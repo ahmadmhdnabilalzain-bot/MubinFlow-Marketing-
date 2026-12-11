@@ -1,0 +1,98 @@
+# Recipe: Seedance 2.5 (and 2.0, Flash, Ad Multiplier)
+
+Verified: 2026-12-10
+
+Use when a shot or a clip up to 30 s needs references with roles, sound,
+an edit or an extension. Facts: `docs/benchmarks/higgsfield/video-seedance.md`
+[S92]. Ten best-viewed samples with shot lists:
+`docs/benchmarks/higgsfield/samples-seedance.md` [S89]. The vendor's own
+recipes are in [cookbook part 2](higgsfield-cookbook-2.md); this adds
+what the live schema and the samples show. Bar:
+[sample patterns](sample-patterns.md).
+
+## Settings, in order
+
+1. `mode`: `t2v` (words only), `omni_reference` (any image, video or
+   audio reference, first or last frame), `video_edit`, `video_extension`.
+2. Draft then finish, as a cost saver (unproven here): `resolution` 480p
+   makes a draft; finish within seven days at 1080p with the draft's
+   job id. No 4K unless the client asks in writing. Do not generate a
+   client shot at 720p and hope.
+3. `duration` 4 to 30 s, whole seconds. One clip, one place, one cast.
+4. `bitrate_mode` high for delivery. `generate_audio` on.
+5. `aspect_ratio` set in the field, never only in words.
+6. References by role: `start_image`, `end_image` (omni only),
+   `image_references` (30 in all with the frames), 10 video, 10 audio.
+
+## Prompt structure (labelled blocks beat one paragraph)
+
+The best viewed clips used labelled blocks. Write:
+
+1. **Format line**: length, ratio, live action or animation, hard cuts or
+   one continuous move. "20 s, 9:16, live action, hard cuts, real time."
+2. **Subject and look**: who and what stays the same, in visible parts;
+   one palette line (a leading colour and its ground); film stock or lens.
+3. **Reference map**: "Image 1 is the barista's face and hair: keep it
+   exactly. Image 2 is the copper roaster: keep its shape and the dents."
+4. **Action by beat with times**: 0 to 4 s, 4 to 9 s ...; one action per
+   beat; cause before effect.
+5. **Camera**: one move per beat, said plainly (push-in, whip pan,
+   locked macro, overhead hold); say if the lens zooms or the camera
+   travels.
+6. **Sound inside the beats**: what is heard, what is silent, who speaks,
+   the line in quotes. State "no music" or "no captions" if so.
+7. **Exclusions**: no words on screen, no logos drawn by the model, no
+   gore; the things that must not change.
+
+Seen in the top clips and worth copying: a transition rule that every cut
+matches on one colour or one shape; a spatial layout map (the door is
+left, the roaster is right) repeated in each beat; time markers per cut;
+a speed rule per shot ("natural speed, no slow motion") [S89][judgment].
+
+## Filled example: 15 s product film (fictional client)
+
+> 15 s, 9:16, live action, hard cuts, natural speed, sound on.
+> Look: warm 35 mm, dusk window light, copper and cream; one leading colour:
+> copper. Image 1 is the real coffee tin: keep its shape, colour and lid
+> exactly; show its label only as a blurred, side-on shape. Image 2 is the
+> barista: keep face and hair exactly.
+> 0 to 4 s: close-up on the tin on a wooden counter, steam drifting
+> across; the barista's hand lifts the lid. Camera: slow push-in.
+> Sound: the lid's soft click, a low room tone.
+> 4 to 9 s: medium shot, side-on; she scoops beans into a copper roaster;
+> beans bounce once and settle. Camera: locked.
+> Sound: beans on metal, one breath.
+> 9 to 15 s: overhead; she pours the cup and sets it beside the tin;
+> hold three seconds. Sound: pour, then quiet.
+> No words on screen, no logo, no music, no captions.
+
+Then the real packshot or label is composited in the edit if the label
+must be read [judgment].
+
+## Edits and extensions
+
+- Edit: `video_edit` on one clip (billed by its length; `duration` and
+  ratio ignored); describe only the change and what stays.
+- Extend: `video_extension` with `extension_mode` forward or backward;
+  open "Continue the clip in the same room" and repeat the three things
+  that must survive.
+
+## Faults seen and fixes
+
+- Face drifts after a cut: open each beat on the reference, keep the
+  face line, use fewer cuts.
+- Screen or label content warps in a zoom: avoid readable screens;
+  composite them.
+- Morphing around a ring or a transition shape: make the transition a
+  cut on a colour, not a morph.
+- Clipping in clouds, hands, doors: one action a beat; slower action.
+- Dust, steam or liquid looks synthetic: name its behaviour (drifts,
+  settles) and keep it small.
+- 4K promised from the page: test it; the API page says 1080p and the
+  schema says 4k.
+
+## Pick Seedance 2.0 or Flash or Ad Multiplier instead when
+
+- 2.0 `std` at 4k for a clip of 15 s or less (prove it first).
+- Flash only for a look test; never a client shot.
+- Ad Multiplier Recreate for variants of an ad that is ours and cleared.

@@ -172,3 +172,30 @@ How to read the columns:
 Sources: `higgsfield.ai/apps`, `/effects`, `/editing-room`, `/layers`,
 `/upscale`, `/audio`, `/pricing`, `/mcp`, `open.higgsfield.ai/explore`
 and `/pricing`, read 2026-12-10.
+
+## Update after the catalogue read (2026-12-10)
+
+Exact inputs and outputs for every tool are now in
+`higgsfield/video-tools-and-editing.md`,
+`higgsfield/image-tools-and-studios.md`, `higgsfield/audio-models.md` and
+`higgsfield/tools-and-apps.md` (free catalogue schemas). What changed:
+
+- Cut-out: there are three routes, not one: Image Background Remover,
+  Video Background Remover and `sam_3_video` (Remove Background, with a
+  mask applied or not, for any frame count). Still no public before and
+  after; the bottle test decides (CC1 item 3).
+- Isolation and dubbing: Seed Audio 1.5 does stem separation and video
+  translation (30 languages incl. Arabic) and ElevenLabs dubbing is
+  offered (CC1 item 6); Arabic quality has no public sample.
+- Enlargement and frames: Topaz image (five variants, face and sharpen
+  controls), Topaz generative (six variants, creativity 1 to 6), Topaz
+  video, Bytedance video upscale (presets incl. `aigc`), FPS Boost 16 to
+  120 fps, deflicker (CC1 item 5 and 7, in part).
+- Repair: Editing Room Edit, Relight, Camera Move and Genjutsu act on
+  a clip of 0.5 to 30 s; this is the nearest route to repair a shot
+  short of a reshoot (CC1 item 8). Proof clip still to make.
+- Lip-sync: Sync Lipsync 3 (segments, speaker detection) and Intone
+  (talking head) exist (CC1 item 10); no Arabic sample.
+- API: the public API list still shows models and workflows only; the
+  editing tools appear in the connector catalogue. Say "connector" until
+  an API row exists.
