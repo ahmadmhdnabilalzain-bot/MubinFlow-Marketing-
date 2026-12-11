@@ -20,6 +20,8 @@ Find your role before anything else:
 - line length: `node tools/check-lines.mjs`
 - one pack: `node tools/validate-pack.mjs skills/<pack-id>`
 - tool tests: `node --test tools/*.test.mjs`
+- capture a page: `node --import tsx tools/capture.mjs <url> [--out dir]
+  [--phone-only] [--video] [--assets]`
 - everything: `npm run check`
 
 ## Structure
