@@ -205,6 +205,36 @@ AED 205, roughly AED 5 a booking. The channel's real cost is the
 provider fee and staff time; a cost model that stops at Meta's line
 understates it. Add both before the client sees a total.
 
+## 10. Pricing a launch against a tier and a budget
+
+Do three sums in this order and write each on the build sheet.
+
+1. Budget to messages: budget divided by AED 0.2115 is the most
+   delivered marketing messages. AED 40,000 buys 189,125 [S79].
+2. Audience to cost: contacts times AED 0.2115. One message to
+   240,000 opted-in contacts is AED 50,760, which is AED 10,760
+   over a AED 40,000 line. Never send to all to see what happens.
+3. Tier to days: contacts divided by the daily unique-recipient cap
+   [S14]. On the 10,000 tier, 240,000 contacts take 24 days; the
+   launch week has five working days, so at most 50,000 people.
+
+Plan from those three: choose the most recent buyers first, one
+message a person in the launch week, a second only to people who
+replied or clicked (a reply opens a free service window, so the
+answer costs less than a fresh marketing template) [S10].
+
+- 50,000 delivered marketing messages is AED 10,575, a ceiling.
+- Requests run 10 to 20 per cent higher than delivered: 50,000
+  requests at 85 per cent delivered is 42,500 x 0.2115 = AED
+  8,988.75 [judgment]. Budget the ceiling, report the actual.
+- The rest of the AED 40,000 (29,425) stays in reserve for the weeks
+  after, utility order updates and a second wave.
+- Ask for the tier rise early (see the ramp page) [S14]; provider
+  fees and seats come from the provider's own quote, added as their
+  own line and marked unverified until the quote is read.
+- Ramadan sends that carry a code are marketing, not utility; see
+  section 5 [S76].
+
 ## Failure modes
 
 - Quoting a remembered rate: the card moves on quarter days.

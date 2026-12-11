@@ -29,6 +29,39 @@ test variable, not a rule.
    effect is small now, but they annoy readers. [judgment]
 8. Personalise with a first name only when the field is clean.
 
+## Arabic subjects and replies: a quality guide
+
+Arabic copy is a separate build by a native writer, requested from
+`copy-deliverable`; the agent never machine-translates and does not
+write copy it cannot check. A reply to a client in Arabic is held to
+the same bar.
+- Write to be read: a natural sentence in clear standard Arabic
+  with Gulf courtesy, not an English sentence in Arabic words.
+- Key noun and date first; the deadline in the first words.
+- One numeral system through the message; Western digits for prices
+  and dates unless the client style says otherwise.
+- Arabic punctuation (، ؟ ؛); a Latin brand name or code goes at the
+  end or in its own left-to-right span.
+- Gender-neutral plural address ("اطلبوا") unless gender is stored.
+- No false countdown: the date is a real date; "last chance" appears
+  once, on the real last day.
+- Preheader adds one fact and is not the subject again.
+
+Cut-off email, Noor & Co. (fictional), for the GCC deadline
+Friday 26 February:
+- AR 1: "اطلبوا قبل الجمعة 26 فبراير لتصلكم هداياكم قبل العيد" /
+  "التوصيل داخل الإمارات لطلبات حتى الجمعة 5 مارس"
+- AR 2: "آخر موعد لطلبات الخليج: الجمعة 26 فبراير" /
+  "مجموعة هدايا العيد جاهزة للطلب"
+- AR 3: "هل هديتكم جاهزة؟ طلبات الخليج حتى الجمعة" /
+  "بعد هذا التاريخ قد لا تصل قبل العيد"
+- EN 1: "Order by Friday 26 February for GCC delivery before Eid" /
+  "UAE orders close Friday 5 March"
+- EN 2: "Eid gifts: the GCC order cut-off is this Friday" /
+  "The Eid collection is ready to order"
+- EN 3: "Is your Eid gift sorted? GCC orders close Friday" /
+  "After that, delivery may miss Eid; dates are an estimate"
+
 ## Testing
 
 Test subjects on clicks, not opens (see

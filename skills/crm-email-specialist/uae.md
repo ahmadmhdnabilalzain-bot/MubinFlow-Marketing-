@@ -22,6 +22,15 @@ for this craft.
   render; see [email design](frameworks/email-design.md).
 - Urdu and Hindi customers exist (Daleel): WhatsApp replies may need
   those languages; hand over to the client's team for them.
+- Language comes from the person's stated choice, never from a name,
+  a country code or a guess. Capture for contacts with none stored,
+  in this order: the language of the sign-up page or form; the
+  language of their last reply; then a one-tap link
+  ("العربية | English") in the footer and top line of the next
+  message they already consented to, whose answer is stored with the
+  date. Until answered, send the language of the sign-up and nothing
+  promotional in the other. Never message a contact only to ask if
+  they have no consent for that channel.
 - Names: store given and family names in separate fields; never infer
   nationality or gender from a name.
 
@@ -40,6 +49,18 @@ for this craft.
   sends with evening-heavy engagement (after iftar to late evening);
   adjust copy tone; avoid daytime food imagery in consumer sends.
   [judgment]
+- Ramadan channel and time table [judgment, test per client]:
+  - Email: after iftar, about 20:30 to 22:30 Gulf time; a second
+    window shortly before suhoor is a test, not a default.
+  - WhatsApp promotion: inside the 09:00 to 18:00 working rule, for
+    example 15:30; never 10:00 for every channel at once.
+  - SMS promotion: the same window as WhatsApp.
+  - Service and order replies: any hour inside the open window.
+  - Avoid the Friday congregational prayer window and iftar time
+    itself on every channel.
+- Eid wording: say "before Eid" and give real dates; the date of
+  Eid is an estimate until announced [S23]. Do not name a day as
+  Eid in copy before it is announced.
 - Gifting peaks before Eid and in December (Rimal): start flows 3 weeks
   early; set delivery cut-off dates in the copy.
 - Salary and payday timing near month end lifts consumer response; test

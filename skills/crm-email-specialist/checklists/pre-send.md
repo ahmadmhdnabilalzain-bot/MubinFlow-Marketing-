@@ -36,6 +36,13 @@ evidence to the build sheet.
       sector claim has the client's own sign-off.
 - [ ] Alt text on every meaningful image; plain-text part exists.
 
+- [ ] Personal blocks (recent items, name, balance): each block's key
+      equals the recipient's key on a seed set of 20 profiles; the
+      fallback count on the test render is read; health and finance
+      details are not in the email.
+- [ ] No sync or import job runs between audience lock and the end
+      of the send.
+
 ## Technical
 
 - [ ] Sender passes SPF, DKIM and DMARC alignment in a test message.

@@ -42,6 +42,38 @@ algorithm what a good lead is.
 5. Report the deeper-funnel cost metric (cost per qualified lead) next
    to cost per lead.
 
+## Choosing the event when wins are rare
+
+Marsa Gate (fictional) has 62 wins a month: too few to teach a
+platform alone. Send a ladder: lead; qualified (a broker's call
+confirmed budget and timeline); viewing booked; won, each with a value
+set by the client and an `event_id`. Optimise on the deepest event
+that has about 50 or more a week in the platform; below that, optimise
+on viewing booked and report cost per qualified lead beside cost per
+lead [judgment]. Meta wants downstream events within 28 days; keep the
+Google click id and import within 90 days (63 for enhanced
+conversions for leads) [S35][S54].
+
+## Consent gate for lists and events
+
+Check each contact's stored consent covers advertising use before it
+leaves the CRM. A portal lead carries the portal's terms, not ours,
+and goes out only if our own form or a broker's recorded consent
+covers it. Of 41,000 past leads, upload only those that pass, hashed
+and normalised (trimmed, lower-cased email; phone in E.164), and
+log the count. Past portal leads are excluded. Passport and
+Emirates ID scans never enter the CRM or ad tools; they stay in the
+client's regulated system.
+
+## Data region and minimising
+
+Ask first for the contract or regulator duty that fixes where
+data sits. HubSpot lists no UAE region; the Gulf options are Salesforce
+Hyperforce in the UAE and Zoho's UAE centres
+([CRM platforms](crm-platforms-gulf.md)) [S82][S83][S84].
+Store only what the next step needs. No upload or build without the
+client's release and an operator build from the spec with test cases.
+
 ## Failure modes
 
 - Uploading without consent for advertising use.

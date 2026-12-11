@@ -37,6 +37,33 @@ specialist), platform and CRM exports.
    then segment, then timing, then subject, then design.
 6. Log decisions: what changed, why, what to read, when.
 
+## Revenue range for a launch
+
+Never forecast a launch as one figure. Give a range with each
+assumption marked.
+
+1. Revenue per recipient (RPR): revenue from the send's audience
+   divided by delivered, over a fixed window (for example 7 days),
+   the same definition each time. Take the client's last three
+   comparable sends, not a vendor benchmark [S25].
+2. Holdout: keep 10 per cent of each tier out of the send
+   (a random draw, saved before the send, with the same consent).
+   Incremental RPR is RPR of the sent group minus RPR of the holdout.
+   It is directional below about 100 orders in the holdout.
+3. Range: low is the worst of the three sends' incremental RPR,
+   base the median, high the best, each times delivered recipients
+   per tier. Add WhatsApp on its own line from its own sends.
+4. Target against forecast: divide the target by delivered
+   recipients to find the RPR it needs (AED 9,000,000 over 513,000 is
+   AED 17.54) and compare it with the three sends. If it is several
+   times the best, say so and call the target a target.
+5. Read at 24 hours, 3 days and 7 days; update the range, never the
+   past figures. Last-click credit overstates; the holdout does not.
+
+Worked check: 1,033,000 recipients, holdout 103,300, sent 929,700.
+RPR sent 1.40, holdout 0.45: incremental 0.95 x 929,700 = AED
+883,215 (illustrative numbers).
+
 ## Decision points
 
 - Revenue per recipient falls and opens rise: suspect Apple proxy.

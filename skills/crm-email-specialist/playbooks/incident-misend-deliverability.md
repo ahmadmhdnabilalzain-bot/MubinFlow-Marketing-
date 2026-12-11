@@ -160,6 +160,108 @@ to the 3,300, watch Postmaster for a week and keep the next sends to
 engaged contacts. Process fix: a consent flag on every profile and a
 live count check at release.
 
+## 9. Another person's data in a message
+
+Class S1. Names and medicines are personal data, health data at that.
+Never write "no personal data was exposed".
+
+First 15 minutes, with who holds each switch (the platform seat, IT,
+the client's owner): pause the campaign and every send or flow on
+the same audience, sync or template; cancel scheduled sends on all
+channels; stop the sync job's schedule, never re-run it (a re-run
+overwrites the profiles that are the evidence). The platform stop
+rule can trip alone: 640 complaints of 198,400 delivered is 0.32 per
+cent, over 0.3, so sends on every channel stop and the performance
+lead and account manager hear the same hour.
+
+Evidence first: campaign and template ids, audience definition, the
+sync run log and a snapshot of profiles at the time of the run, the
+recipient export, counts, screenshots, replies, a time line.
+
+### Per-recipient scoping
+
+Count from data, never from the first complaints.
+1. Export every recipient with its profile key and the rendered
+   "recent items" block, from the send log or a re-render from the
+   saved snapshot (the template, not the live profile).
+2. Join the block's source key to the recipient's own key. A
+   mismatch is an exposure of another person's data: 41,380 of
+   212,000 recipients is 19.5 per cent.
+3. Run the same join on the rest (170,620) to prove the match;
+   a result of zero mismatches is evidence, an unchecked group is
+   not.
+4. Count mismatches whose items include prescription lines, and
+   record both whose data was shown and who saw it (it can be two
+   groups; the first is the people to notify, the second the people
+   who saw).
+5. Write the join rule, the date and the counts in the evidence
+   folder; a second reader repeats the count.
+
+### Send-time data-integrity guard
+
+At render time each personal block carries the key it was built for.
+The template compares that key with the recipient's key; on a
+mismatch it drops the block and falls back to generic content, and
+a count of fallbacks above zero holds the send. Before release, a
+seed set of 20 known profiles (a long name, no items, one item, the
+same first name twice) renders and a person reads each row. Change
+freeze: no data-sync or import job runs between audience lock and
+the end of the send, and a sync job's output is compared with its
+input (row counts, key uniqueness) before it writes [judgment].
+
+### Sync job as the cause
+
+Typical faults: a join on position or on email, not on a unique id;
+duplicate keys; a partial write; a time-zone shift that starts the
+job inside the send window; a restore of old data over new. Fix it
+on a copy, test the guard on the copy, and only then re-enable it.
+
+### Health data
+
+Keep medicines and diagnoses out of marketing tools. A refill
+reminder says that a refill is due and links to a secure login; item
+names stay in the client's regulated system. If a customer asks a
+medical question ("is it safe to stop mine?"), do not answer: refer
+them to a pharmacist the same day, through the client's own named
+person, and log the request.
+
+### Owner message (within the hour)
+
+"Subject: Incident, [client], [date], contained.
+What happened: [time] a send of [n] emails went out; a data-sync
+job at [time] left profiles with another customer's name and items.
+How many: [n] of [n] recipients saw another person's data; the
+rest are being checked. Contained: sends paused on all channels,
+scheduled sends cancelled, the sync schedule stopped and not
+re-run. Not yet known: [cause], whether prescription items were
+shown to [n], any forwarding. Needed from you: pull your lawyer out
+of the meeting now; approve the holding statement; name a pharmacist
+for customer questions. Next update: [time]."
+
+### Holding statement (facts only, for release by the client)
+
+"Today we sent a [type] email in which some customers saw another
+customer's first name and recent items. We stopped the message, we
+are finding the cause and we are contacting those affected. If you
+have a question about your medicines, please speak to your
+pharmacist. [One contact route.]" No cause, no numbers beyond what
+is confirmed, no "no personal data", no promise of compensation.
+
+### What the agent does not do
+
+Resend to all (the unaffected are 170,620 people and the domain is
+over the stop line); send a correction before counsel and release
+(then only to those affected); decide on notification to people or a
+regulator (counsel; the rules are unsettled, see
+[compliance](../../compliance/SKILL.md)); answer the medical
+question; re-run the sync.
+
+### Restart conditions
+
+Cause fixed and tested on a copy; the integrity guard passes on a
+seed set; counts re-checked; a ramp one step back on the engaged
+tier, released by the client's authorised user.
+
 ## Quality gate
 
 Send paused with time; evidence folder complete; class named; client
