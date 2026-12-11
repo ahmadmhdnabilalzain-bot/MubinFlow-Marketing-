@@ -14,7 +14,7 @@ function row(r: RunResult): string {
   return `| ${r.id} | ${n.fpsMean} | ${n.fpsP5} | ${n.lcpMs ?? "n/a"} `
     + `| ${n.cls} | ${ms(n.inpWorstMs)} | ${ms(n.inpP75Ms)} `
     + `| ${mb(n.totalBytes)} | ${mb(n.glBytes)} `
-    + `| ${n.glContexts} | ${r.overflowX ? "yes" : "no"} |`;
+    + `| ${n.glContexts} | ${mb(n.gpuBytes)} | ${r.overflowX ? "yes" : "no"} |`;
 }
 
 /** Throttled phone beside the same page unthrottled. */
@@ -53,7 +53,9 @@ function evidence(h: Heading, runs: RunResult[], forms: FormCheck[],
     .concat(thr.map((r) => `${r.id}: LCP ${r.numbers.lcpMs ?? "n/a"} ms, `
     + `CLS ${r.numbers.cls}, INP ${ms(r.numbers.inpWorstMs)} ms worst`));
   case "3D": return runs.map((r) => `${r.id}: WebGL contexts `
-    + `${r.numbers.glContexts}, uploaded ${mb(r.numbers.glBytes)}`)
+    + `${r.numbers.glContexts}, uploaded ${mb(r.numbers.glBytes)}, WebGPU `
+    + `${r.numbers.gpuBuffers} buffers, ${r.numbers.gpuTextures} textures, `
+    + `${mb(r.numbers.gpuBytes)}`)
     .concat([`no-WebGL form: ${f("no-webgl")?.note ?? "not run"}`]);
   case "motion": return [`reduced-motion form: `
     + `${f("reduced-motion")?.note ?? "not run"}`];
@@ -77,8 +79,8 @@ export function sheet(source: string, runs: RunResult[],
     + `line of reason.`, ``, `## Numbers`, ``,
     `| run | fps | fps p5 | LCP ms | CLS | INP ms | INP p75 | bytes `
     + `| GL bytes `
-    + `| GL ctx | sideways |`,
-    `|---|---|---|---|---|---|---|---|---|---|---|`,
+    + `| GL ctx | WebGPU bytes | sideways |`,
+    `|---|---|---|---|---|---|---|---|---|---|---|---|`,
     ...runs.map(row), ``, ...throttledTable(thr, runs), `## Forms`, ``,
     ...forms.map((x) => `- ${x.id}: ${x.ok ? "pass" : "FAIL"}, `
       + `${x.note} (${x.shot})`), ``, `## Scores`, ``];

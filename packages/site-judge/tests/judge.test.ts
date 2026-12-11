@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { findChromium } from "../../site-look/src/chromium";
-import { HEADINGS, judge, sheet, fpsFrom, inpFrom, pageUrl }
+import { HEADINGS, judge, sheet, fpsFrom, inpFrom, pageUrl, splitArgs }
   from "../src/index";
 import { fromCaller, startDir } from "../src/paths";
 
@@ -47,6 +47,16 @@ describe("pageUrl", () => {
       .toBe("http://x:1/ar/book");
     expect(pageUrl("http://x:1/", "/book", "en", a))
       .toBe("http://x:1/book");
+  });
+});
+
+describe("splitArgs", () => {
+  it("splits on spaces and keeps quoted values whole", () => {
+    expect(splitArgs("--enable-unsafe-webgpu --use-vulkan=swiftshader"))
+      .toEqual(["--enable-unsafe-webgpu", "--use-vulkan=swiftshader"]);
+    expect(splitArgs('--a="b c" --d')).toEqual(["--a=b c", "--d"]);
+    expect(splitArgs(undefined)).toEqual([]);
+    expect(splitArgs("   ")).toEqual([]);
   });
 });
 
@@ -104,6 +114,15 @@ describe.skipIf(!findChromium())("judge a fixture site", () => {
     const md = await readFile(join(out, "sheet.md"), "utf8");
     expect(md).toContain("### Arabic");
     expect((await readdir(out)).sort()).toContain("pack.json");
+  });
+  it("passes browser arguments and counts WebGPU bytes", async () => {
+    const out = await mkdtemp(join(tmpdir(), "judge-"));
+    const pack = await judge({ dir: FIX, out, video: false, frames: 2,
+      throttle: false, viewports: ["desktop"], locales: ["en"],
+      chromiumArgs: ["--window-size=801,602"] });
+    expect(pack.runs[0]?.numbers.gpuBytes).toBe(0);
+    expect(await readFile(join(out, "sheet.md"), "utf8"))
+      .toContain("WebGPU bytes");
   });
   it("refuses a remote address", async () => {
     await expect(judge({ url: "https://example.com/", out: "x" }))

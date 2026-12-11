@@ -5,12 +5,25 @@ import { INIT_SCRIPT } from "./inpage";
 import { PHONE_PROFILE as PP, type Locale, type Viewport }
   from "./types";
 
-export async function launch(path?: string): Promise<Browser> {
+/** Split a quoted-argument string such as `--a --b="c d"` into args. */
+export function splitArgs(s: string | undefined): string[] {
+  const out: string[] = [];
+  for (const m of (s ?? "").matchAll(/(?:[^\s"']+|"[^"]*"|'[^']*')+/g))
+    out.push(m[0].replace(/"([^"]*)"|'([^']*)'/g, "$1$2"));
+  return out;
+}
+
+const BASE_ARGS = ["--no-sandbox", "--use-gl=angle",
+  "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+  "--ignore-gpu-blocklist"];
+
+/** Extra args come last, so they win over the defaults. */
+export async function launch(path?: string, extra: string[] = [])
+  : Promise<Browser> {
   const exe = path ?? findChromium();
   if (!exe) throw new Error("no Chromium found; set MARKETING_SITE_CHROMIUM");
-  return chromium.launch({ executablePath: exe, args: [
-    "--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader",
-    "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+  return chromium.launch({ executablePath: exe,
+    args: [...BASE_ARGS, ...extra] });
 }
 
 export interface Opened { ctx: BrowserContext; page: Page;

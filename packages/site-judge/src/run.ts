@@ -8,7 +8,8 @@ import { PHONE_PROFILE, type Locale, type Numbers, type RunResult,
   type Viewport } from "./types";
 
 interface Judge { lcp: number | null; cls: number; dts: number[];
-  on: boolean; glBytes: number; glContexts: number }
+  on: boolean; glBytes: number; glContexts: number;
+  gpuBytes: number; gpuBuffers: number; gpuTextures: number }
 
 export function withLang(url: string, l: Locale, param: string): string {
   const u = new URL(url);
@@ -81,7 +82,9 @@ export async function read(p: Page, bytes: { total: number;
     frames: j.dts.length, lcpMs: j.lcp === null ? null : round(j.lcp),
     cls: round(j.cls, 4), totalBytes: bytes.total,
     requests: bytes.requests, glBytes: j.glBytes,
-    glContexts: j.glContexts, consoleErrors: errors.slice(0, 10),
+    glContexts: j.glContexts, gpuBytes: j.gpuBytes,
+    gpuBuffers: j.gpuBuffers, gpuTextures: j.gpuTextures,
+    consoleErrors: errors.slice(0, 10),
     inpWorstMs: inp.worst, inpP75Ms: inp.p75, interactions: inp.count };
 }
 
