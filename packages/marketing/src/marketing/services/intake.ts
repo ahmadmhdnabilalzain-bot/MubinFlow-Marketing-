@@ -4,6 +4,10 @@
 // text, and the operator keeps the table.
 import { marketingRefuse } from "../ports";
 import { marketingSafely } from "./common";
+import { marketingJoinGoal } from "./intake-join-cost";
+import {
+  marketingJoinReader, marketingJoinSecretRefusal,
+} from "./intake-join-guard";
 import { marketingIntakeAttach } from "./intake-attach";
 import { marketingIntakeDetails, marketingIntakeGaps } from "./intake-details";
 import { marketingIntakeLicence } from "./intake-licence";
@@ -28,7 +32,7 @@ export function marketingIntake(
   ports: MarketingIntakePorts, options: MarketingIntakeOptions,
 ) {
   const s: MarketingIntakeSettings = {
-    reader: options.reader,
+    reader: marketingJoinReader(options.reader),
     maxFiles: options.maxFiles ?? 10,
     maxBytes: options.maxBytes ?? 2 * 1024 * 1024,
     maxText: Math.min(options.maxText ?? 2000, 2000),
@@ -41,8 +45,14 @@ export function marketingIntake(
     tableTimeoutMs: options.tableTimeoutMs ?? 30_000,
     ...(options.sorter ? { sorter: options.sorter } : {}),
     ...(options.screen ? { screen: options.screen } : {}) };
+  // Before anything is kept or paid for: secrets, then the goal.
   const guard = <R extends { ok: boolean }>(f: (i: unknown) => Promise<R>) =>
-    (i: unknown) => marketingSafely(() => f(i), () => marketingRefuse(
+    (i: unknown) => marketingSafely(async () => {
+      const secret = marketingJoinSecretRefusal(i);
+      if (secret) return secret;
+      const g = marketingJoinGoal(i);
+      return g.stop ?? f(g.rest);
+    }, () => marketingRefuse(
       "internal-error", "something went wrong inside; what was kept "
       + "may not be what you asked for, so check before you rely on it"));
   return {
