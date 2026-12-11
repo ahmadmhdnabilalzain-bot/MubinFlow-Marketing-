@@ -35,6 +35,8 @@ import { marketingToolSurvey } from "./toolhost-survey";
 import { marketingToolAd } from "./toolhost-ad";
 import { marketingToolBrandKit } from "./toolhost-brand-kit";
 import { marketingToolHour } from "./toolhost-hour";
+import { marketingToolSocialReport } from "./toolhost-report-social";
+import { marketingToolSpendWatch } from "./toolhost-report-spend";
 import { marketingToolMessage } from "./toolhost-message";
 import {
   marketingToolModerate, marketingToolReply,
@@ -71,6 +73,8 @@ const TOOLS: Record<MarketingToolName,
   ad_build: marketingToolAd, reply_send: marketingToolReply,
   comment_moderate: marketingToolModerate, hour_to_post: marketingToolHour,
   ad_math: marketingToolAdMath,
+  social_report: marketingToolSocialReport,
+  spend_watch: marketingToolSpendWatch,
 };
 
 /** True when any string anywhere in the value could be a card number. */
