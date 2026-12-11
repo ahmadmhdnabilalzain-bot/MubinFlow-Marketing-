@@ -131,6 +131,8 @@ export * from "./spend-watch-types";
 export * from "./spend-watch-math";
 export * from "./spend-watch-checks";
 export * from "./spend-watch";
+export * from "./spend-campaign-map";
+export * from "./spend-alarm-store";
 export * from "./rates-types";
 export * from "./rates-table";
 export * from "./rates-reach";
