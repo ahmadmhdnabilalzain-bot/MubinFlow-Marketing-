@@ -7,6 +7,8 @@ import { sdkSession } from "@payroll/marketing-runner";
 import { readResults, table } from "./report";
 import { refuseInside, writeResult } from "./result";
 import { runEval, type EvalOptions } from "./run";
+import { runPairwise } from "./pairwise";
+import { pairReport, writePair } from "./pairwise-report";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   "../../..");
@@ -48,12 +50,31 @@ async function run(pack: string, o: Map<string, string>) {
   console.log(table([r]));
 }
 
+async function pair(pack: string, o: Map<string, string>) {
+  if (process.env["MARKETING_EVAL_LIVE"] !== "1") {
+    console.log("skipped: set MARKETING_EVAL_LIVE=1 to run live");
+    return;
+  }
+  const out = o.get("out") ?? "";
+  if (!out) throw new Error("--out <folder outside the repository>");
+  refuseInside(out, ROOT);
+  const s = sdkSession(process.env["MARKETING_RUNNER_CLAUDE"]);
+  const x = extra(o);
+  const r = await runPairwise({ root: ROOT, pack, packSession: s,
+    bareSession: s, judgeSession: s, ...x,
+    ...(o.has("ratio") ? { ratio: Number(o.get("ratio")) } : {}) });
+  console.log(writePair(out, ROOT, r));
+  console.log(pairReport(r));
+}
+
 async function main() {
   const [cmd, arg, ...rest] = process.argv.slice(2);
   if (cmd === "run" && arg) return run(arg, flags(rest));
+  if (cmd === "pair" && arg) return pair(arg, flags(rest));
   if (cmd === "report" && arg) return console.log(table(readResults(arg)));
   console.log("usage: eval run <pack> --out <dir> [--first 2] [--n 1] "
     + "[--only 1,2] [--model m] [--judge m] [--max-calls 12] "
-    + "[--max-spend 4]\n       eval report <dir>");
+    + "[--max-spend 4]\n       eval pair <pack> --out <dir> [--n 3] "
+    + "[--ratio 1.25] [--only 1,2]\n       eval report <dir>");
 }
 main().catch((e) => { console.error(e); process.exit(1); });
