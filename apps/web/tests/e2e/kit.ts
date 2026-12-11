@@ -30,7 +30,8 @@ export async function startApp(folder: string, port: number,
   const child: ChildProcess = spawn("npx", ["next", "dev", "-p",
     String(port)], { cwd: WEB, stdio: "ignore", detached: true,
     env: { ...process.env, NODE_OPTIONS: "--import tsx",
-      MARKETING_RUN_FOLDER: folder, MARKETING_DEV_SIGNIN: "1", ...env } });
+      MARKETING_RUN_FOLDER: folder, MARKETING_DEV_SIGNIN: "1",
+      MARKETING_BASE_PATH: "", ...env } });
   const url = `http://localhost:${port}`;
   for (let i = 0; i < 120; i++) {
     try { if ((await fetch(`${url}/sign-in`)).ok) break; }

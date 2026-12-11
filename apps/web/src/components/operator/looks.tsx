@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { withBase } from "../../lib/base-path";
 import { Badge } from "../ui/badge";
 import { Card } from "../ui/card";
 import { dateTime } from "../../lib/format";
@@ -29,11 +30,13 @@ export async function Looks({ client, looks }:
         {l.pictures.length === 0 ? <p className={
           "text-sm text-ink-3"
         }>{t("noPictures")}</p> : null}
-        {l.pictures.map((p) => <a key={p} href={`/api/file/${enc}/${p}`}
+        {l.pictures.map((p) => <a key={p}
+          href={withBase(`/api/file/${enc}/${p}`)}
           target="_blank" rel="noreferrer">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img loading="lazy" alt={t("lookAlt", { address: l.address })}
-            src={`/api/file/${encodeURIComponent(client)}/${p}`}
+            src={withBase(
+              `/api/file/${encodeURIComponent(client)}/${p}`)}
             className={
               "h-56 w-auto max-w-none rounded-lg border border-line "
               + "object-cover object-top"

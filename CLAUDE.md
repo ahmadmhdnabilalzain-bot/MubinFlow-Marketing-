@@ -1,4 +1,4 @@
-# MubinFlow Marketing
+# MubinFlow - Marketing
 
 An AI marketing agency for UAE businesses: 26 agents, each with a
 senior-level knowledge pack, an org chart and a client workflow

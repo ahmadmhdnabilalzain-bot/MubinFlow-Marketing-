@@ -11,6 +11,18 @@ product below were read from its repository by a scout on 2026-12-06.
 They will have moved on. Re-read the main product's own handover,
 contract package, removal kit and migrations folder before acting.
 
+## The product's name and home
+
+The product is "MubinFlow - Marketing" in English and "مبين فلو -
+التسويق" in Arabic [AU]. The short brand "MubinFlow" / "مبين فلو"
+stays where it names the parent app (the title template, sign-in).
+
+It is an app extension of the main MubinFlow app on www.mubinflow.ae,
+served at `/marketing`. The web app takes its base path from
+`MARKETING_BASE_PATH` (default `/marketing`; empty serves it at the
+root). Sign-in and accounts are shared with the main app once it is
+linked; until then the app keeps its own sign-in under the same path.
+
 ## What this module is
 
 - A self-serve AI marketing agency for UAE businesses: a team of agents,

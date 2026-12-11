@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { withBase } from "../../../lib/base-path";
 import Link from "next/link";
 import { FileText } from "lucide-react";
 import { Refusal } from "../../../components/refusal";
@@ -56,7 +57,7 @@ export default async function Orders() {
         <span className="flex items-center gap-3 text-sm">
           <span dir="ltr">{aed(locale, i.grossFils / 100)}</span>
           <a className="flex min-h-11 items-center gap-1 text-accent"
-            href={`/invoices/${seat.client}/${i.number}`}>
+            href={withBase(`/invoices/${seat.client}/${i.number}`)}>
             <FileText size={16} aria-hidden />{t("pdf")}</a></span>
       </li>)}</ul></Card>}
   </div>;

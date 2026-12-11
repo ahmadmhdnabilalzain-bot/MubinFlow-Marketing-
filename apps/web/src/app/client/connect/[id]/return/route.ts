@@ -1,6 +1,7 @@
 // The platform sent the client back with a code (or a refusal): the
 // connector exchanges it and links the account, or says why not.
 import { NextResponse, type NextRequest } from "next/server";
+import { cookiePath, withBase } from "../../../../../lib/base-path";
 import { platformParam } from "../../../../../lib/platforms";
 import { kit } from "../../../../../server/host";
 import {
@@ -17,8 +18,8 @@ export async function GET(req: NextRequest,
     ?? id);
   const k = await kit();
   if (k.connect.returnId(platform) !== id) return NextResponse.redirect(
-    new URL(`${SETUP}&e=invalid-input&m=${encodeURIComponent(
-      "this sign-in was not started here")}`, req.url), 303);
+    new URL(withBase(`${SETUP}&e=invalid-input&m=${encodeURIComponent(
+      "this sign-in was not started here")}`), req.url), 303);
   const seat = await requireClientPerson();
   const q = req.nextUrl.searchParams;
   const setup = await setupOf(seat, seat.client);
@@ -31,7 +32,8 @@ export async function GET(req: NextRequest,
     ...(typed ? { typed } : {}) });
   const to = r.ok ? `${SETUP}&r=ok` : `${SETUP}&e=${r.code}&m=`
     + encodeURIComponent(r.message.slice(0, 200));
-  const out = NextResponse.redirect(new URL(to, req.url), 303);
-  out.cookies.delete({ name: CONNECT_COOKIE, path: "/client/connect" });
+  const out = NextResponse.redirect(new URL(withBase(to), req.url), 303);
+  out.cookies.delete({ name: CONNECT_COOKIE,
+    path: cookiePath("/client/connect") });
   return out;
 }
