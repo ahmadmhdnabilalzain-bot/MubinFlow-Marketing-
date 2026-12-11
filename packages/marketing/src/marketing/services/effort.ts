@@ -1,6 +1,7 @@
 // The effort record: when a task is marked done the host books one
 // row for it, from the task and the runs it already recorded. No agent
-// writes it. A replay finds the row and writes nothing more.
+// writes it. A replay finds the row and writes nothing more. A cancelled task
+// books nothing.
 import type {
   MarketingAgentId, MarketingEffortKind, MarketingEffortRow,
   MarketingEffortSum, MarketingTask,
@@ -23,20 +24,34 @@ function jobRefOf(t: MarketingTask): string | null {
   return r === undefined ? null : `${r.artifact}@${r.version}`;
 }
 
+/** The job a task is booked under. A consult task takes the one its
+ * question named, else its asker's. */
+async function jobOf(env: MarketingToolEnv, t: MarketingTask):
+  Promise<string | null> {
+  if (t.artifact !== "consult" || t.key === undefined) return jobRefOf(t);
+  const { store } = env.ports;
+  const c = await store.get(t.client, "consult", t.key);
+  if (c.ok && c.record.jobRef !== undefined) return c.record.jobRef;
+  const a = c.ok ? await store.get(t.client, "task", c.record.askerTask)
+    : null;
+  return a?.ok ? jobRefOf(a.record) : jobRefOf(t);
+}
+
 /** Books the row of a task that has just been marked done. The same
  * task books once: the store refuses a second row under its key. */
 export async function marketingEffortBook(env: MarketingToolEnv,
   t: MarketingTask): Promise<boolean> {
   const { ports } = env;
-  const [runs, now] = await Promise.all([
+  if (t.state !== "done") return false;
+  const [runs, now, job] = await Promise.all([
     ports.store.list(t.client, "agent-run", (r) => r.task === t.id),
-    ports.clock.now()]);
+    ports.clock.now(), jobOf(env, t)]);
   if (!runs.ok || !now.ok) return false;
   const rs = runs.records.map((x) => x.record);
   const starts = rs.map((r) => r.startedAt).sort();
   const row: MarketingEffortRow = { client: t.client, task: t.id,
     agent: t.agent, artifact: t.artifact, kind: marketingEffortKind(t),
-    jobRef: jobRefOf(t), period: t.period, runs: rs.length,
+    jobRef: job, period: t.period, runs: rs.length,
     cost: rs.reduce((n, r) => n + r.actualCost, 0),
     startedAt: starts[0] ?? t.createdAt, endedAt: now.instant };
   const w = await ports.store.create(t.client, "effort", row);

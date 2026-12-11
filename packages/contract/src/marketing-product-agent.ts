@@ -26,13 +26,14 @@ export const MarketingTask = z.strictObject({
   version: z.number().int().min(1),
   state: z.enum([
     "queued", "running", "waiting-for-person", "blocked", "done",
-    "failed",
+    "failed", "cancelled",
   ]),
   blockedReason: z.enum([
     "no-progress", "budget", "run-bound", "facts-unreadable", "failed-run",
     "consult",
   ]).optional(),
-  /** Why a task waits, where the reason alone does not say. */
+  /** Why a task waits, where the reason alone does not say; for a
+   * cancelled task, the reason it was cancelled. */
   blockedNote: text(1, 200).optional(),
   blockedAt: Timestamp.optional(),
   createdAt: Timestamp,
@@ -40,7 +41,9 @@ export const MarketingTask = z.strictObject({
   const blocked = t.state === "blocked";
   for (const f of ["blockedReason", "blockedAt", "blockedNote"] as
     const) {
-    if (f === "blockedNote" && blocked) continue;
+    if (f === "blockedNote" && (blocked || t.state === "cancelled")) {
+      continue;
+    }
     if (blocked && t[f] === undefined) {
       ctx.addIssue({ code: "custom", path: [f],
         message: "a blocked task says why and when" });

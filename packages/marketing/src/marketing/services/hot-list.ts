@@ -2,7 +2,7 @@
 // artifact. Open tasks across the clients served, blocked first with
 // their reason, then due date, then the client's risk, then age.
 import type {
-  MarketingStoredDocument, MarketingTask,
+  MarketingAgentId, MarketingStoredDocument, MarketingTask,
 } from "@payroll/contract";
 import { marketingOk, type MarketingStoreOps } from "../ports";
 
@@ -57,6 +57,10 @@ const cmp = (a: MarketingHotRow, b: MarketingHotRow) => {
     || a.task.localeCompare(b.task);
 };
 
+/** The agents who may read the hot list: those who plan the work. */
+export const MARKETING_HOT_READERS: readonly MarketingAgentId[] =
+  ["project-manager", "account-manager", "operations-manager"];
+
 /** The open tasks of the given clients, in the order to work them. A
  * finished task is not on it. A client that cannot be read is left
  * out and named in `unread`. */
@@ -70,7 +74,7 @@ export async function marketingHotList(r: Reads, clients: string[]) {
     const ds = docs.records.map((x) => x.record);
     const risk = marketingClientRisk(ds);
     for (const { record: t } of tasks.records) {
-      if (t.state === "done") continue;
+      if (t.state === "done" || t.state === "cancelled") continue;
       rows.push({ client, task: t.id, agent: t.agent,
         artifact: t.artifact, state: t.state,
         ...(t.blockedReason ? { blockedReason: t.blockedReason } : {}),

@@ -102,7 +102,7 @@ tools:
             kind:
               type: string
               enum: [sections, reviews, ledger, answers, openItems, handOff,
-                effort]
+                effort, capacity, hot-list]
             names:
               minItems: 1
               maxItems: 20
@@ -1345,7 +1345,9 @@ tools:
       additionalProperties: false
   - type: custom
     name: task_update
-    description: Say a task has started, is blocked or is done.
+    description: Say a task has started, is blocked or is done. The project
+      manager and operations manager may also cancel a task of the client, with
+      a reason.
     input_schema:
       type: object
       properties:
@@ -1363,7 +1365,7 @@ tools:
             2069]*$"
         status:
           type: string
-          enum: [started, blocked, done]
+          enum: [started, blocked, done, cancelled]
         note:
           type: string
           minLength: 1
@@ -1517,39 +1519,44 @@ tools:
             pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\
               \\u2069]*$"
         ref:
-          type: object
-          properties:
-            artifact:
-              type: string
-              enum: [proposal, security-questionnaire-answers, client-brief,
-                access-checklist, onboarding-pack, resource-confirmation,
-                arabic-brand-sheet, assessment-social, assessment-copy,
-                assessment-design, assessment-arabic, assessment-search,
-                assessment-paid, assessment-conversion, assessment-lifecycle,
-                assessment-website, win-plan, agency-recommendation,
-                research-dossier, competitor-watch, marketing-strategy,
-                roadmap-90d, content-pillars, measurement-plan,
-                budget-allocation, project-plan, status-report, task-log,
-                work-request, change-order, brand-guidelines,
-                creative-direction, creative-brief, review-decision,
-                disclosure-record, copy-deliverable, design-deliverable,
-                production-plan, generation-plan, rough-cut, grade-pass,
-                sound-pass, composite-pass, video-deliverable, content-calendar,
-                trend-watch, video-brief, community-rules, publishing-log,
-                engagement-log, seo-audit, keyword-map, seo-change-set,
-                paid-media-plan, campaign-build, cro-audit, experiment-plan,
-                landing-page-spec, landing-page-build, qa-report, lifecycle-map,
-                email-campaign, optimisation-plan, learning-log,
-                performance-dashboard, performance-report, social-report,
-                ranking-report, paid-report, lifecycle-report, client-report,
-                effectiveness-case, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
-            version:
-              type: integer
-              minimum: 1
-              maximum: 9007199254740991
-          required: [artifact, version]
-          additionalProperties: false
+          anyOf:
+            - type: object
+              properties:
+                artifact:
+                  type: string
+                  enum: [proposal, security-questionnaire-answers, client-brief,
+                    access-checklist, onboarding-pack, resource-confirmation,
+                    arabic-brand-sheet, assessment-social, assessment-copy,
+                    assessment-design, assessment-arabic, assessment-search,
+                    assessment-paid, assessment-conversion,
+                    assessment-lifecycle, assessment-website, win-plan,
+                    agency-recommendation, research-dossier, competitor-watch,
+                    marketing-strategy, roadmap-90d, content-pillars,
+                    measurement-plan, budget-allocation, project-plan,
+                    status-report, task-log, work-request, change-order,
+                    brand-guidelines, creative-direction, creative-brief,
+                    review-decision, disclosure-record, copy-deliverable,
+                    design-deliverable, production-plan, generation-plan,
+                    rough-cut, grade-pass, sound-pass, composite-pass,
+                    video-deliverable, content-calendar, trend-watch,
+                    video-brief, community-rules, publishing-log,
+                    engagement-log, seo-audit, keyword-map, seo-change-set,
+                    paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                    landing-page-spec, landing-page-build, qa-report,
+                    lifecycle-map, email-campaign, optimisation-plan,
+                    learning-log, performance-dashboard, performance-report,
+                    social-report, ranking-report, paid-report,
+                    lifecycle-report, client-report, effectiveness-case,
+                    client-update, account-plan, escalation, ops-review, sop,
+                    agency-scorecard]
+                version:
+                  type: integer
+                  minimum: 1
+                  maximum: 9007199254740991
+              required: [artifact, version]
+              additionalProperties: false
+            - type: string
+              pattern: "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}(@[1-9][0-9]{0,5})?$"
       required: [client, to, question]
       additionalProperties: false
   - type: custom

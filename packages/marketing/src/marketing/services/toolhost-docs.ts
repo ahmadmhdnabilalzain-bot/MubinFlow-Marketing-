@@ -24,6 +24,9 @@ import {
 import {
   MARKETING_EFFORT_READERS, marketingEffortView,
 } from "./effort";
+import { marketingCapacityView, MARKETING_CAPACITY_READERS }
+  from "./capacity";
+import { marketingHotList, MARKETING_HOT_READERS } from "./hot-list";
 import { marketingBriefCheck } from "./toolhost-brief";
 import { marketingTargetsCheck } from "./toolhost-targets";
 import { marketingCiteCheck, marketingCiteSweep } from "./toolhost-cite";
@@ -90,6 +93,25 @@ async function effortRead(env: MarketingToolEnv,
     : marketingOk({ output: { part: "effort", ...v } });
 }
 
+/** The capacity and hot-list views, for the agents who plan the work. */
+async function planRead(env: MarketingToolEnv,
+  i: MarketingArtifactReadInput): Promise<MarketingToolAnswer> {
+  const hot = i.part?.kind === "hot-list";
+  const who = hot ? MARKETING_HOT_READERS : MARKETING_CAPACITY_READERS;
+  if (!who.includes(env.run.agent)) {
+    return marketingToolNo("not-your-document", "not yours to read");
+  }
+  if (hot) {
+    const h = await marketingHotList(env.ports.store, [env.run.client]);
+    return !h.ok || h.unread.length > 0 ? marketingToolNo("store-failed",
+      "no tasks read") : marketingOk({ output: { part: "hot-list",
+      rows: h.rows } });
+  }
+  const v = await marketingCapacityView(env, i.part?.period);
+  return v === null ? marketingToolNo("store-failed", "no rows read")
+    : marketingOk({ output: { part: "capacity", ...v } });
+}
+
 /** `artifact_read`: a document of the task's client that the caller
  * produces, reviews, signs or consumes. */
 export async function marketingToolRead(env: MarketingToolEnv,
@@ -99,6 +121,9 @@ export async function marketingToolRead(env: MarketingToolEnv,
     return marketingToolNo("other-client", "not the task's client");
   }
   if (i.part?.kind === "effort") return effortRead(env, i);
+  if (i.part?.kind === "capacity" || i.part?.kind === "hot-list") {
+    return planRead(env, i);
+  }
   const via = mayRead(run.agent, i.artifact) ? null
     : await editorMayRead(env, i);
   if (!mayRead(run.agent, i.artifact) && via === null) {

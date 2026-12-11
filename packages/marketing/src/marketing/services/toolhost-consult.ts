@@ -2,13 +2,14 @@
 // colleague in the middle of a task, and the colleague's short answer.
 // The asking task waits, blocked, and is queued again with the answer.
 import {
-  MARKETING_CONSULT_LIMITS, MarketingAgentId,
+  MARKETING_CONSULT_LIMITS, MarketingAgentId, MarketingArtifactId,
   type MarketingConsult, type MarketingConsultAnswerInput,
-  type MarketingConsultInput, type MarketingTask,
+  type MarketingConsultInput, type MarketingRef, type MarketingTask,
 } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingStore } from "../ports";
 import { refusal } from "./toolhost-docs";
 import { marketingAuditNow, marketingKeyedId } from "./common";
+import { marketingEffortBook } from "./effort";
 import { marketingBriefFieldIn } from "./toolhost-misc";
 import {
   marketingConsultTodo, marketingResumedTodo, marketingTaskId,
@@ -46,6 +47,20 @@ function refusedAtOnce(env: MarketingToolEnv, i: MarketingConsultInput):
  * the same step, the same id. */
 const idOf = (client: string, asker: string, n: number) =>
   marketingKeyedId("consult", client, asker, String(n));
+/** The reference as text, and as a document reference where it is one. */
+function refOf(r: MarketingConsultInput["ref"]):
+  { jobRef?: string; ref?: MarketingRef } {
+  if (r === undefined) return {};
+  if (typeof r !== "string") {
+    return { jobRef: `${r.artifact}@${r.version}`, ref: r };
+  }
+  const [a, v] = r.split("@");
+  const art = MarketingArtifactId.safeParse(a);
+  return art.success && v !== undefined
+    ? { jobRef: r, ref: { artifact: art.data, version: Number(v) } }
+    : { jobRef: r };
+}
+
 const taskIdOf = (client: string, id: string) => marketingTaskId(client,
   { kind: "start", artifact: "consult" as never, version: 1, key: id,
     by: "client" });
@@ -83,14 +98,16 @@ async function make(tx: Tx, env: MarketingToolEnv, i: MarketingConsultInput,
   Promise<ReturnType<typeof marketingRefuse<string>> | null> {
   const { run } = env;
   const to = i.to as MarketingTask["agent"];
+  const { jobRef, ref } = refOf(i.ref);
   const rec: MarketingConsult = { id, client: run.client, asker: run.agent,
     to, askerTask: run.task.id, consultTask: taskIdOf(run.client, id), n,
     question: i.question, ...(i.options ? { options: i.options } : {}),
-    ...(i.ref ? { ref: i.ref } : {}), state: "open", askedAt: now };
+    ...(ref ? { ref } : {}), ...(jobRef ? { jobRef } : {}),
+    state: "open", askedAt: now };
   const task: MarketingTask = { id: rec.consultTask, client: run.client,
     agent: to, artifact: "consult", step: "start", version: 1, key: id,
     todo: marketingConsultTodo(run.agent, id, i.question, i.options),
-    builtFrom: i.ref ? [i.ref] : [], period: run.task.period,
+    builtFrom: ref ? [ref] : [], period: run.task.period,
     state: "queued", createdAt: now };
   const a = await tx.create(run.client, "consult", rec);
   const b = a.ok ? await tx.create(run.client, "task", task) : a;
@@ -190,5 +207,7 @@ export async function marketingToolConsultAnswer(env: MarketingToolEnv,
     (tx) => close(tx, env, i, now.instant));
   if (!r.ok) return refusal(r.code, r.message);
   await logMove(env, i.consult, run.agent);
+  const t = await ports.store.get(run.client, "task", run.task.id);
+  if (t.ok) await marketingEffortBook(env, t.record);
   return marketingOk({ output: r });
 }
