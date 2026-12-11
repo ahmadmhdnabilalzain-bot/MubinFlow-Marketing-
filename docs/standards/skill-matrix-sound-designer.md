@@ -1,14 +1,17 @@
 # Skill matrix: the sound designer
 
-Version 2, 2026-12-11 (round 49 audit; version 1 was round 39).
+Version 3, 2026-12-11 (round 58: a Taught in field per row, from the
+finishing pass; version 2 was round 49, version 1 round 39).
 Owner direction: `LEDGER.md` 4en (mastery, a
 measured proof per skill, applied to every agent in round 39). The
 first two matrices are `skill-matrix-web.md` and `skill-matrix-logo.md`.
 
 ## How to read it
 
-The seven fields and the meaning of `built` are the same as in
-`skill-matrix-web.md`: a row is `built` only if its proof could be
+The eight fields (the seven of `skill-matrix-web.md` and **Taught in**:
+the pack files that teach the skill, read for judgement; teaching is
+never proof, so a row stays at its state until a run passes) and the
+meaning of `built` are the same as in `skill-matrix-web.md`: a row is `built` only if its proof could be
 run today, with the tool named, and its pass line read from the
 output. Knowledge in a pack alone is at most `partly built`. Each pass
 line ends with the reference standard it is measured against (public
@@ -59,6 +62,10 @@ S10 and S11 were corrected. S13 to S19 are new.
   brands; each choice has a written reason and a usage record.
   Reference: published brand voice and casting guides.
 - State: partly built
+- Taught in: playbooks/cast-a-brand-voice.md,
+  frameworks/gulf-voice-shortlist.md,
+  frameworks/speech-models-and-settings.md,
+  checklists/voice-session-brief.md
 - Backed by: skills/sound-designer/playbooks/cast-a-brand-voice.md,
   skills/sound-designer/frameworks/gulf-voice-shortlist.md,
   skills/sound-designer/checklists/voice-session-brief.md,
@@ -78,6 +85,8 @@ S10 and S11 were corrected. S13 to S19 are new.
   read-back and the panel; every fix is saved to the dictionary. Reference: a
   published Arabic broadcast style guide.
 - State: partly built
+- Taught in: playbooks/spoken-arabic.md, frameworks/gulf-and-standard-arabic.md,
+  playbooks/native-listener-test.md, uae.md
 - Backed by: skills/sound-designer/playbooks/spoken-arabic.md,
   skills/sound-designer/frameworks/gulf-and-standard-arabic.md,
   skills/sound-designer/playbooks/native-listener-test.md,
@@ -99,6 +108,8 @@ S10 and S11 were corrected. S13 to S19 are new.
   is refused. Reference: broadcast voice-over pacing published
   by public broadcasters.
 - State: built
+- Taught in: playbooks/direct-a-voice-take.md, frameworks/pace-and-breath.md,
+  frameworks/speech-models-and-settings.md
 - Backed by: skills/sound-designer/playbooks/direct-a-voice-take.md,
   skills/sound-designer/frameworks/pace-and-breath.md,
   packages/media-gen/src/narration-gate.ts,
@@ -117,6 +128,8 @@ S10 and S11 were corrected. S13 to S19 are new.
   limit; a file off its profile is refused. Reference: EBU R 128 and
   each platform's own published level.
 - State: built
+- Taught in: frameworks/levels-ducking-and-bands.md,
+  playbooks/broadcaster-spec-intake.md, playbooks/mix-the-piece.md
 - Backed by: skills/sound-designer/frameworks/levels-ducking-and-bands.md,
   skills/sound-designer/playbooks/broadcaster-spec-intake.md,
   packages/edit/src/loudnorm.ts,
@@ -138,6 +151,8 @@ S10 and S11 were corrected. S13 to S19 are new.
   and returns after; no effect masks a speech band. Reference: the
   published broadcast mix practice for dialogue first.
 - State: partly built
+- Taught in: playbooks/mix-the-piece.md, frameworks/levels-ducking-and-bands.md,
+  playbooks/fix-a-bad-sound.md
 - Backed by: skills/sound-designer/playbooks/mix-the-piece.md,
   skills/sound-designer/frameworks/levels-ducking-and-bands.md,
   packages/edit/src/mix.ts,
@@ -157,6 +172,9 @@ S10 and S11 were corrected. S13 to S19 are new.
   a time outside the film is refused. Reference: published sound
   design practice for hard effects on action.
 - State: built
+- Taught in: playbooks/effects-to-picture.md,
+  playbooks/work-to-the-beat-grid.md,
+  frameworks/effects-vocabulary.md, frameworks/beat-grid-and-sync.md
 - Backed by: skills/sound-designer/playbooks/effects-to-picture.md,
   skills/sound-designer/playbooks/work-to-the-beat-grid.md,
   packages/media-studio/src/sound-events.ts,
@@ -175,6 +193,9 @@ S10 and S11 were corrected. S13 to S19 are new.
   term; 0 tracks used without a record. Reference: the providers'
   published music terms, read on a dated page.
 - State: partly built
+- Taught in: playbooks/music-for-the-piece.md,
+  playbooks/music-clearance-request.md, frameworks/music-and-licensing.md,
+  playbooks/trending-sound-request.md
 - Backed by: skills/sound-designer/frameworks/music-and-licensing.md,
   skills/sound-designer/playbooks/music-clearance-request.md,
   skills/sound-designer/playbooks/music-for-the-piece.md,
@@ -192,6 +213,8 @@ S10 and S11 were corrected. S13 to S19 are new.
   lost lines; the review sheet records the device. Reference: public
   platform data on muted viewing.
 - State: partly built
+- Taught in: frameworks/phone-playback.md, playbooks/sound-off-and-silence.md,
+  playbooks/final-listen.md
 - Backed by: skills/sound-designer/frameworks/phone-playback.md,
   skills/sound-designer/playbooks/sound-off-and-silence.md,
   skills/sound-designer/playbooks/final-listen.md
@@ -206,6 +229,7 @@ S10 and S11 were corrected. S13 to S19 are new.
 - Pass line: every line fits its shot; the panel finds 0 lines that
   drift over 3 frames. Reference: a published dubbing studio method.
 - State: partly built
+- Taught in: playbooks/dub-an-arabic-film.md, playbooks/foley-and-adr-request.md
 - Backed by: skills/sound-designer/playbooks/dub-an-arabic-film.md,
   skills/film-editor/frameworks/picture-side-of-a-dub.md,
   packages/media-gen/src/eleven-dub.ts
@@ -221,6 +245,8 @@ S10 and S11 were corrected. S13 to S19 are new.
   judged artificial; each unfixed take names its fault. Reference:
   published audio restoration practice.
 - State: partly built
+- Taught in: playbooks/repair-dialogue.md, frameworks/generated-audio-faults.md,
+  playbooks/fix-a-bad-sound.md
 - Backed by: skills/sound-designer/playbooks/repair-dialogue.md,
   skills/sound-designer/frameworks/generated-audio-faults.md,
   packages/media-studio/src/analyse-audio.ts
@@ -237,6 +263,8 @@ S10 and S11 were corrected. S13 to S19 are new.
   rate and level; 0 missing files. Reference: a post-production
   delivery spec published by a broadcaster.
 - State: partly built
+- Taught in: playbooks/stems-and-hand-off.md, checklists/pre-handoff.md,
+  templates/sound-pass.md
 - Backed by: skills/sound-designer/playbooks/stems-and-hand-off.md,
   skills/sound-designer/checklists/pre-handoff.md,
   skills/sound-designer/templates/sound-pass.md
@@ -253,6 +281,8 @@ S10 and S11 were corrected. S13 to S19 are new.
   no consent is refused in 5 of 5 trials. Reference: the voice
   provider's published terms and a published consent practice.
 - State: not built
+- Taught in: frameworks/sound-rights-and-consent.md,
+  playbooks/trending-sound-request.md, playbooks/cast-a-brand-voice.md
 - Backed by: skills/sound-designer/frameworks/sound-rights-and-consent.md,
   packages/media-gen/src/eleven-voice.ts
 - Gap: no code refuses a clone with no consent; knowledge only.
@@ -276,6 +306,8 @@ audio check with no person, the cost of sound, and cinema formats.
   be set from a measured voice. Reference: published voice-over pacing
   from public broadcasters.
 - State: built
+- Taught in: frameworks/pace-and-breath.md, playbooks/direct-a-voice-take.md,
+  playbooks/radio-and-audio-spot.md
 - Backed by: skills/sound-designer/frameworks/pace-and-breath.md,
   packages/media-gen/src/speech-timing.ts,
   packages/media-gen/src/speech-fit.ts,
@@ -295,6 +327,8 @@ audio check with no person, the cost of sound, and cinema formats.
   refused with the reason. Reference: the platform's published audio
   ad specification.
 - State: built
+- Taught in: playbooks/radio-and-audio-spot.md,
+  playbooks/broadcaster-spec-intake.md
 - Backed by: skills/sound-designer/playbooks/broadcaster-spec-intake.md,
   packages/delivery-profiles/src/audio-check.ts,
   packages/delivery-profiles/src/audio-data.ts,
@@ -317,6 +351,8 @@ audio check with no person, the cost of sound, and cinema formats.
   health and finance lines are set in standard Arabic only. Reference:
   published UAE media-content guidance, read on a dated page.
 - State: partly built
+- Taught in: uae.md, frameworks/sound-rights-and-consent.md,
+  playbooks/music-for-the-piece.md
 - Backed by: skills/sound-designer/uae.md,
   skills/sound-designer/frameworks/sound-rights-and-consent.md,
   packages/media-gen/src/lipsync-check.ts,
@@ -334,6 +370,8 @@ audio check with no person, the cost of sound, and cinema formats.
 - Pass line: the same voice id, tempo and effects kit on all five; each
   film passes its profile. Reference: published sonic branding practice.
 - State: not built
+- Taught in: playbooks/brand-sound-system.md, playbooks/cast-a-brand-voice.md,
+  templates/sound-pass.md
 - Backed by: skills/sound-designer/templates/sound-pass.md,
   skills/sound-designer/playbooks/cast-a-brand-voice.md
 - Gap: no store of a client's sound choices and no check that a new film
@@ -351,6 +389,8 @@ audio check with no person, the cost of sound, and cinema formats.
   blocks delivery; the report says "checked by automated readers".
   Reference: `docs/standards/automated-review.md`.
 - State: partly built
+- Taught in: playbooks/final-listen.md, checklists/review-check.md,
+  playbooks/native-listener-test.md
 - Backed by: skills/sound-designer/playbooks/final-listen.md,
   packages/media-gen/src/stt-compare.ts,
   packages/media-gen/src/lipsync-check.ts,
@@ -371,6 +411,8 @@ audio check with no person, the cost of sound, and cinema formats.
   ticket is refused and nothing is sent. Reference: the provider's
   published pricing pages, dated in the table.
 - State: built
+- Taught in: frameworks/speech-models-and-settings.md, tools.md,
+  playbooks/music-clearance-request.md
 - Backed by: skills/sound-designer/playbooks/music-clearance-request.md,
   packages/media-gen/src/prices-eleven.ts,
   packages/media-gen/src/first-shot.ts,
@@ -388,5 +430,8 @@ audio check with no person, the cost of sound, and cinema formats.
 - Pass line: all files pass their profile; speech stays in its band.
   Reference: the venue operator's published specification.
 - State: not built
+- Taught in: frameworks/spatial-and-delivery-formats.md,
+  frameworks/levels-ducking-and-bands.md,
+  playbooks/broadcaster-spec-intake.md
 - Backed by: skills/sound-designer/frameworks/levels-ducking-and-bands.md
 - Gap: no cinema profile and no multichannel mix or check. Size L.
