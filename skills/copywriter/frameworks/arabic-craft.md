@@ -69,6 +69,17 @@ Until a country has its own sheet:
    greetings, calendar) do not carry over to other states; take them
    from the compliance and market packs [judgment].
 
+### Saudi: Hijazi and Najdi are not one voice
+
+Saudi Arabic is not one dialect. Najdi (the centre, Riyadh) and Hijazi
+(the west, Jeddah, Makkah) differ in everyday words: "what" is وش in
+Najdi and إيش in Hijazi `[AU]` [judgment]. A line with وش or فيه
+reads as Najdi, so it does not suit a Jeddah reader. Name the city
+audience in the brief; write Najdi, Hijazi or the white register
+for the whole piece, never a mix; and have a reader from that region
+approve the line. The one measured test found (see above) used Najdi
+only, so it says nothing about Hijazi.
+
 ## Write it in Arabic
 
 1. Start from the brief and customer phrases in Arabic, not from the
@@ -149,6 +160,21 @@ Options, in order of preference [judgment]:
   [S73]; other code points [unverified]. Do not mix Latin commas into
   Arabic sentences.
 - Quotation: use « » or " " consistently; follow the client's style.
+
+## The right-to-left set
+
+State this in every brief that carries Arabic, so the designer and
+video editor do not guess:
+
+1. The Arabic block is right-to-left: text aligned to the right,
+   lines read from the right, bullets and arrows on the right.
+2. Digits, Latin names, prices and phone numbers inside it stay
+   left-to-right as runs (see below); the line itself stays
+   right-to-left.
+3. A video card or subtitle in Arabic is set right-to-left and
+   checked as a frame, with the Latin name and any number in place.
+4. Hand over the Arabic as live text, not an image, with the
+   direction set, and read the proof on the real layout [judgment].
 
 ## Latin names in right-to-left text
 
