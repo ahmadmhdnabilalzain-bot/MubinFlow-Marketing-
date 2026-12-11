@@ -31,9 +31,14 @@ export interface Opened { ctx: BrowserContext; page: Page;
 
 const LOCAL = /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//;
 
+/** `allow` replaces the local-only rule: `null` installs no route
+ *  (the caller watches the wire), a function chooses by address;
+ *  `ua` sets the user agent. Unset, nothing but this machine is
+ *  reachable and the browser's own agent is used. */
 export async function open(b: Browser, v: Viewport, l: Locale,
   o: { video?: string; reduced?: boolean; noGL?: boolean;
-  throttle?: boolean }):
+  throttle?: boolean; allow?: ((url: string) => boolean) | null;
+  ua?: string }):
   Promise<Opened> {
   const ctx = await b.newContext({
     viewport: { width: v.width, height: v.height },
@@ -42,11 +47,13 @@ export async function open(b: Browser, v: Viewport, l: Locale,
     locale: l === "ar" ? "ar-AE" : "en-GB",
     extraHTTPHeaders: { "accept-language": l === "ar" ? "ar-AE,ar" : "en" },
     reducedMotion: o.reduced ? "reduce" : "no-preference",
+    ...(o.ua ? { userAgent: o.ua } : {}),
     ...(o.video ? { recordVideo: { dir: o.video,
       size: { width: v.width, height: v.height } } } : {}),
   });
   // The judge never touches the network: only this machine is allowed.
-  await ctx.route("**/*", (r) => LOCAL.test(r.request().url())
+  const ok = o.allow === undefined ? (u: string) => LOCAL.test(u) : o.allow;
+  if (ok !== null) await ctx.route("**/*", (r) => ok(r.request().url())
     || r.request().url().startsWith("data:") ? r.continue() : r.abort());
   await ctx.addInitScript(INIT_SCRIPT);
   if (o.noGL) await ctx.addInitScript("window.__noGL = true;");
