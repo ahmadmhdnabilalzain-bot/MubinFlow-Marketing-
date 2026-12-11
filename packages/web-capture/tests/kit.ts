@@ -67,6 +67,23 @@ font-size:16px}
 <p>Plain text in navy, for a long time. Plain text in navy.</p>
 </body></html>`;
 
+/** A profile page with a close-able prompt, a list of posts further
+ * down, and links a glance must never follow. */
+const PROFILE = `<!doctype html><html lang="ar"><head>
+<title>Sand Cafe (@sandcafe)</title><style>body{margin:0;height:3000px}
+#ask{position:fixed;top:100px;left:100px;width:500px;background:#eee;
+padding:20px}</style></head><body>
+<h1>Sand Cafe</h1><p>Coffee by the sea. 12.4K followers</p>
+<a href="/p/post-1">First post</a>
+<div id="ask" role="dialog"><p>Sign up to see more</p>
+<button id="join">Join now</button><button id="x" aria-label="Close">
+</button></div>
+<script>document.getElementById("x").addEventListener("click",()=>
+document.getElementById("ask").remove());
+document.getElementById("join").addEventListener("click",()=>
+{document.title="JOINED"});</script>
+<p style="margin-top:2500px">Far down the page</p></body></html>`;
+
 export type Site = { url: string; seen: string[]; server: Server;
   close(): Promise<void> };
 
@@ -84,6 +101,10 @@ export async function site(): Promise<Site> {
     if (u === "/pic.png") return send("image/png", PNG);
     if (u === "/robots.txt") return send("text/plain",
       "User-agent: *\nDisallow: /secret");
+    if (u === "/secret/profile") return send("text/html", PROFILE);
+    if (u === "/secret/walled") return send("text/html", `<html><body>
+<h1>Sand Cafe</h1><form><input type=password name=p>
+<button>Log in</button></form></body></html>`);
     if (u === "/secret") return send("text/html", HOME(false));
     if (u === "/private") return send("text/html", "<h1>No</h1>", 401);
     if (u === "/to-login") return send("text/html", "", 302,

@@ -79,3 +79,11 @@ export async function marketingWebWhy(env: MarketingToolEnv,
   }
   return null;
 }
+
+/** Whether the address is a page of the client's own website (its
+ * intake address), not only a link it gave. */
+export async function marketingWebOwnSite(env: MarketingToolEnv,
+  url: string): Promise<boolean> {
+  const g = await clientGiven(env);
+  return marketingSiteOwn(url, g.website, []);
+}

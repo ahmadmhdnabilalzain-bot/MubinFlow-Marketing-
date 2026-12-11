@@ -21,6 +21,10 @@ export const MARKETING_WEB_LIMITS = {
   crawlPages: 10,
   /** Characters of page text one answer holds, before it is cut. */
   answerChars: 12_000,
+  /** Seconds one glance may take. */
+  glanceSeconds: 45,
+  /** Social addresses a read page may leave on its use record. */
+  seenLinks: 60,
   /** Seconds one capture may take. */
   captureSeconds: 90,
   maxAddressChars: 2000,
@@ -46,7 +50,14 @@ export const MarketingWebCaptureInput = z.strictObject({
   phoneOnly: z.boolean().optional(),
   /** A scroll recording; off unless asked for. */
   video: z.boolean().optional(),
-});
+  /** One look at a social profile the client's own site links (4ec):
+   * one page load, one picture, the visible text. Not with a size
+   * or a recording. */
+  glance: z.boolean().optional(),
+}).refine((i) => i.glance !== true
+  || (i.phoneOnly === undefined && i.video === undefined), {
+  message: "a glance is one look: no phoneOnly and no video",
+  path: ["glance"] });
 export type MarketingWebCaptureInput =
   z.infer<typeof MarketingWebCaptureInput>;
 
@@ -61,5 +72,11 @@ export const MarketingWebUse = z.strictObject({
   address: z.string().min(1).max(MARKETING_WEB_LIMITS.maxAddressChars),
   at: Timestamp,
   ms: z.number().int().min(0).optional(),
+  /** `web_capture` only: this call was a glance (one look). */
+  glance: z.literal(true).optional(),
+  /** `web_read` only: the social profile addresses the page linked.
+   * A glance is allowed for these and no others (LEDGER 4ec). */
+  seen: z.array(z.string().min(1).max(MARKETING_WEB_LIMITS.maxAddressChars))
+    .max(MARKETING_WEB_LIMITS.seenLinks).optional(),
 });
 export type MarketingWebUse = z.infer<typeof MarketingWebUse>;

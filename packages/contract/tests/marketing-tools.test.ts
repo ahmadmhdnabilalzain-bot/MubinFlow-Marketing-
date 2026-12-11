@@ -491,4 +491,14 @@ describe("the web tools' inputs", () => {
       .success).toBe(true);
     expect(cap.safeParse({ address: a, out: "/tmp" }).success).toBe(false);
   });
+  it("takes a glance, which is one look: no size, no recording", () => {
+    const a = "https://www.instagram.com/sandcafe/";
+    expect(cap.safeParse({ address: a, glance: true }).success).toBe(true);
+    expect(cap.safeParse({ address: a, glance: true, video: true })
+      .success).toBe(false);
+    expect(cap.safeParse({ address: a, glance: true, phoneOnly: true })
+      .success).toBe(false);
+    expect(cap.safeParse({ address: a, glance: false, video: true })
+      .success).toBe(true);
+  });
 });

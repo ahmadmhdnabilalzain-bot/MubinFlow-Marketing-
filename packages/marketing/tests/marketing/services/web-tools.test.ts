@@ -15,14 +15,28 @@ const ask = (a: unknown) => a as { ok: boolean; message: string;
   output?: any };
 const PNG = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 1]);
 
-function fakeWeb(log: string[], o: { robots?: boolean; wall?: boolean
-  } = {}): MarketingWebTools {
+function fakeWeb(log: string[], o: { robots?: boolean; wall?: boolean;
+  links?: string[]; glanceWall?: boolean } = {}): MarketingWebTools {
   const page = (url: string, md: string) => ({ url, finalUrl: url,
     status: 200, title: "Page", byline: null, published: null, lang: "en",
-    markdown: md, links: [], images: [], meta: {}, rendered: false,
+    markdown: md, links: (o.links ?? []).map((href) => ({ href,
+      text: "link" })), images: [], meta: {}, rendered: false,
     fetchedAt: "2026-12-11T00:00:00Z",
     notes: o.wall ? ["sign-in wall: the page answered 403"] : [] });
   return {
+    glance: async (u, c) => {
+      log.push(`glance ${u}`);
+      const out = c.out as string;
+      mkdirSync(out, { recursive: true });
+      writeFileSync(join(out, "glance.png"), PNG);
+      return { ok: true, glance: { notice: "n", note: "one look, not "
+        + "insights", url: u, finalUrl: u, status: 200, capturedAt: "t",
+      out, signInWall: o.glanceWall === true,
+      wallWhy: o.glanceWall ? "the page shows a sign-in form" : null,
+      closed: null, title: "Sand Cafe", lang: "en", text: "12.4K "
+        + "followers", textCut: false, picture: "glance.png",
+      files: ["glance.png"] } };
+    },
     read: async (u) => {
       log.push(`read ${u}`);
       if (o.robots) throw new Error("robots.txt disallows this page");
@@ -232,5 +246,89 @@ describe("web_capture", () => {
       .toEqual(["video=false", "video=true"]);
     const third = ask(await host.call("web_capture", CAP));
     expect(third.message).toMatch(/^over-quota: this task has made 2 of 2/);
+  });
+});
+
+const IG = "https://www.instagram.com/sandcafe/";
+const SITE = "https://bakery.example/";
+
+describe("web_capture glance (LEDGER 4ec)", () => {
+  const readSite = (host: any) => host.call("web_read", { mode: "read",
+    address: SITE });
+  const glanceIt = (host: any, address = IG) => host.call("web_capture",
+    { address, glance: true });
+
+  it("looks once at a profile the client's site linked, as one look",
+    async () => {
+      const log: string[] = [];
+      const { host, r } = await rig("marketing-strategist",
+        fakeWeb(log, { links: [IG, "https://bakery.example/menu"] }));
+      expect(ask(await readSite(host)).ok).toBe(true);
+      const a = ask(await glanceIt(host));
+      expect(a.ok, a.message).toBe(true);
+      expect(a.output.status).toBe("glanced");
+      expect(a.output.asData).toBe(true);
+      expect(a.output.glance.text).toBe("12.4K followers");
+      expect(a.output.glance.note).toMatch(/one look, not insights/);
+      expect(a.output.glance.signInWall).toBe(false);
+      expect(a.output.files).toHaveLength(1);
+      expect(JSON.stringify(a.output)).not.toMatch(/mf-capture/);
+      const b = await r.ports.files.read(CLIENT, a.output.files[0].id);
+      expect(b.ok && Array.from(b.bytes)).toEqual(Array.from(PNG));
+      expect(log.filter((l) => l.startsWith("glance"))).toEqual(
+        [`glance ${IG}`]);
+    });
+  it("refuses a profile no page of the client's site linked, and "
+    + "says how", async () => {
+    const log: string[] = [];
+    const { host } = await rig("marketing-strategist", fakeWeb(log));
+    await readSite(host);
+    const a = ask(await glanceIt(host));
+    expect(a.output.status).toBe("refused");
+    expect(a.output.why).toMatch(/linked.*web_read/);
+    expect(log.some((l) => l.startsWith("glance"))).toBe(false);
+  });
+  it("is for social profile pages only", async () => {
+    const log: string[] = [];
+    const { host } = await rig("marketing-strategist", fakeWeb(log,
+      { links: ["https://rival.example/"] }));
+    await readSite(host);
+    const a = ask(await glanceIt(host, "https://rival.example/"));
+    expect(a.output.status).toBe("refused");
+    expect(a.output.why).toMatch(/social/);
+  });
+  it("makes one glance per profile per task", async () => {
+    const log: string[] = [];
+    const { host } = await rig("seo-specialist", fakeWeb(log,
+      { links: [IG] }));
+    await readSite(host);
+    expect(ask(await glanceIt(host)).output.status).toBe("glanced");
+    const again = ask(await glanceIt(host));
+    expect(again.output.status).toBe("refused");
+    expect(again.output.why).toMatch(/already/);
+    expect(log.filter((l) => l.startsWith("glance"))).toHaveLength(1);
+  });
+  it("reports a sign-in wall with what was visible", async () => {
+    const { host } = await rig("marketing-strategist", fakeWeb([],
+      { links: [IG], glanceWall: true }));
+    await readSite(host);
+    const a = ask(await glanceIt(host));
+    expect(a.output.status).toBe("walled");
+    expect(a.output.glance.signInWall).toBe(true);
+    expect(a.output.why).toMatch(/not seen: behind a sign-in/);
+    expect(a.output.glance.text).toBe("12.4K followers");
+  });
+  it("keeps the roles and counts it as a capture", async () => {
+    const no = await rig("copywriter", fakeWeb([], { links: [IG] }));
+    await readSite(no.host);
+    expect(ask(await glanceIt(no.host)).ok).toBe(false);
+    const { host } = await rig("seo-specialist", fakeWeb([],
+      { links: [IG, "https://www.facebook.com/sandcafe"] }),
+    { webCaptures: 1 });
+    await readSite(host);
+    expect(ask(await glanceIt(host)).output.status).toBe("glanced");
+    const over = ask(await glanceIt(host,
+      "https://www.facebook.com/sandcafe"));
+    expect(over.message).toMatch(/^over-quota: this task has made 1 of 1/);
   });
 });

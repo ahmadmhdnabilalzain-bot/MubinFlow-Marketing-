@@ -60,8 +60,9 @@ function keepBodies(page: Page, kept: Kept) {
   })(); });
 }
 
-/** Opens a window in a size and loads the page in it. */
-export async function openScene(l: Locked, o: CaptureOptions, url: string,
+/** Opens a window in a size and loads the page in it, with no
+ * judgement of a sign-in wall: the caller reads `status` itself. */
+export async function openPage(l: Locked, o: CaptureOptions, url: string,
   size: SizeName, hosts: string[], gate: Gate, ms: number,
   video?: { dir: string }): Promise<Scene> {
   const s = SIZES[size];
@@ -83,10 +84,19 @@ export async function openScene(l: Locked, o: CaptureOptions, url: string,
   const end = new URL(page.url());
   if (!hosts.includes(end.hostname.toLowerCase())) {
     throw new Refused("the page left the site it was asked for"); }
-  const wall = await signInWall(page, status, url);
+  return { page, context, net, status, finalUrl: page.url(), kept };
+}
+
+/** Opens a window in a size and loads the page in it; a sign-in
+ * wall refuses the capture. */
+export async function openScene(l: Locked, o: CaptureOptions, url: string,
+  size: SizeName, hosts: string[], gate: Gate, ms: number,
+  video?: { dir: string }): Promise<Scene> {
+  const sc = await openPage(l, o, url, size, hosts, gate, ms, video);
+  const wall = await signInWall(sc.page, sc.status, url);
   if (wall !== null) throw new Refused(`behind a sign-in (${wall}): `
     + WALL_WORDS);
-  return { page, context, net, status, finalUrl: page.url(), kept };
+  return sc;
 }
 
 export { Failed, Refused };
