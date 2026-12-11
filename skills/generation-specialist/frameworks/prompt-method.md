@@ -132,9 +132,9 @@ it is marked unknown, never filled by a guess.
    to. Rule 3.7a: every spoken line names its language, and for Arabic
    the dialect (Gulf, Egyptian, Levantine or standard), in the same
    line as the quote; a bare "Arabic" is an unfinished field
-   (`scores-hs-method.md` PM3, PM5). Why: clips naming sound scored 5.6 on sound
-   against 3.4 for clips that did not (`sample-patterns.md`). Rows: SE01 and OT06
-   give a sound per cut.
+   (`scores-hs-method.md` PM3, PM5). Why: clips naming sound scored
+   5.6 on sound against 3.4 for clips that did not
+   (`sample-patterns.md`). Rows: SE01 and OT06 give a sound per cut.
 8. **End state.** The last frame, in words. Rule 3.8 as 2.6. Rule
    3.8a: for a shot with a high point, name two frames: the peak (the
    instant of most change) and the final image (what is left when it
