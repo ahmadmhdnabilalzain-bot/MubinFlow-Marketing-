@@ -1,8 +1,9 @@
 # Skill matrix: the web developer
 
-Version 2, 2026-12-11 (audit 49: every row re-marked against the tests
-and judge runs of that day; rows 25 to 34 added; the findings are in
-`docs/assessment/audit-49/web.md`). Owner directions: `LEDGER.md` 4el
+Version 3, 2026-12-11 (round 56: a Taught in field per row, from the
+rebuilt pack; no state changed, since no tool run changed. Version 2,
+audit 49: every row re-marked against the tests and judge runs of that
+day; rows 25 to 34 added). Owner directions: `LEDGER.md` 4el
 (the galleries are the minimum), 4en (mastery, a proof per skill), 4eo
 (websites only, better than Lovable, Figma and Wix on the same brief),
 4ep (no GSAP).
@@ -10,13 +11,15 @@ The logo designer has its own file: `skill-matrix-logo.md`.
 
 ## How to read it
 
-One row per skill. A row has seven fields:
+One row per skill. A row has eight fields:
 
 - **Mastery**: what an expert does, in one sentence.
 - **Proof task**: the work that shows it, runnable by someone else.
 - **Measured by**: the tool or sheet that gives the number or verdict.
 - **Pass line**: the result that counts as passed. A line with no
   number or named verdict is not a pass line.
+- **Taught in**: the pack files that teach the skill, read for judgement.
+  Teaching is never proof: a row stays at its state until a run passes.
 - **State**: `built`, `partly built` or `not built`.
 - **Backed by**: the files that exist today and serve the proof.
 - **Gap**: what is missing (only for rows not fully built).
@@ -56,6 +59,9 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: the sheet scores concept 4 of 5 or more; one primary action in the
   first viewport at 390 and 1440 px.
 - State: partly built
+- Taught in: playbooks/hero-first.md (first screen, idea said back),
+  frameworks/cro-page-design.md, playbooks/landing-page-build.md,
+  playbooks/no-dead-ends.md
 - Backed by: skills/web-developer/frameworks/cro-page-design.md,
   skills/web-developer/playbooks/landing-page-build.md,
   skills/web-developer/playbooks/no-dead-ends.md,
@@ -76,6 +82,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: every font size on the page is a scale step; every block edge sits
   on the grid, with zero off-scale values.
 - State: partly built
+- Taught in: frameworks/style-materials.md (type),
+  frameworks/responsive-layout.md, frameworks/html-css-foundations.md
 - Backed by: skills/web-developer/frameworks/responsive-layout.md,
   skills/web-developer/frameworks/html-css-foundations.md,
   packages/proof-law/src/scale.ts, packages/proof-law/tests/scale.test.ts
@@ -92,6 +100,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: 100 percent of spacing values are multiples of 4 and 95 percent are
   multiples of 8.
 - State: not built
+- Taught in: frameworks/design-system-and-tokens.md,
+  frameworks/responsive-layout.md
 - Backed by: skills/web-developer/frameworks/design-system-and-tokens.md
 - Gap: Spacing tokens sit in the proof sites' CSS (proof-clinic tokens.css). No
   test or judge run reads computed spacing against the 4 and 8 rule.
@@ -107,6 +117,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: zero serious or critical axe findings on every page; every control
   reachable and visible on focus; contrast 4.5:1 text.
 - State: partly built
+- Taught in: frameworks/accessibility-aa.md, frameworks/accessible-design.md,
+  frameworks/never-ship-may-bend.md (contrast, focus, keyboard)
 - Backed by: packages/site-runtime/src/tokens.ts,
   packages/site-runtime/tests/tokens.test.ts,
   skills/web-developer/frameworks/accessibility-aa.md,
@@ -127,6 +139,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: LCP under 2.5 s, INP under 200 ms, CLS under 0.1, total first-load
   bytes under the brief's budget, on three runs.
 - State: partly built
+- Taught in: frameworks/performance-budget.md, playbooks/core-web-vitals.md,
+  frameworks/never-ship-may-bend.md (first paint)
 - Backed by: packages/connect-google/src/pagespeed.ts,
   packages/scroll-kit/src/budget.ts,
   skills/web-developer/frameworks/performance-budget.md,
@@ -150,6 +164,9 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: at least 50 frames a second on the scroll recording at desktop, 30
   on the phone preset; transfer under the kit budget.
 - State: partly built
+- Taught in: frameworks/award-techniques.md (motion),
+  frameworks/motion-design.md, frameworks/open-motion-stack.md,
+  frameworks/gsap-to-open-map.md
 - Backed by: packages/scroll-kit/src/pacing.ts,
   packages/scroll-kit/src/budget.ts, packages/site-runtime/src/reveal.ts,
   packages/site-runtime/src/smooth-scroll.ts,
@@ -174,6 +191,9 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: model under 1.5 MB, poster painted first, 45 frames a second on
   desktop, 30 on the phone preset, no console errors.
 - State: partly built
+- Taught in: frameworks/3d-asset-rules.md,
+  frameworks/scene-craft-techniques.md, frameworks/award-techniques.md (3D
+  ladder)
 - Backed by: packages/site-runtime/src/hero3d.ts,
   packages/site-runtime/src/hero-scene.ts,
   packages/scene-kit/src/checks/model-check.ts,
@@ -194,6 +214,9 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: all four forms render without error for all three shaders; full
   form holds 50 frames a second on desktop.
 - State: partly built
+- Taught in: frameworks/scene-craft-techniques.md,
+  frameworks/award-techniques.md (open tools for effects),
+  frameworks/scene-fallbacks-and-rtl.md
 - Backed by: packages/site-runtime/src/shader-bg.ts,
   packages/site-runtime/tests/browser.test.ts,
   packages/site-runtime/src/shaders/index.ts,
@@ -213,6 +236,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: all 3 rungs (WebGPU, WebGL2, poster) render their form; the ladder
   never ends empty; the choice is logged by feature test.
 - State: built
+- Taught in: frameworks/scene-fallbacks-and-rtl.md,
+  frameworks/scene-craft-techniques.md (device tiers)
 - Backed by: packages/site-runtime/src/capabilities.ts,
   skills/web-developer/frameworks/scene-fallbacks-and-rtl.md,
   packages/site-runtime/src/gpu/ladder.ts,
@@ -233,6 +258,9 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: zero failing pairs; zero raw colour, size or space values outside
   the token file.
 - State: partly built
+- Taught in: frameworks/design-system-and-tokens.md,
+  frameworks/colour-tokens-oklch.md, frameworks/style-materials.md (material
+  sheet)
 - Backed by: packages/site-runtime/src/tokens.ts,
   packages/site-runtime/src/colour-ramp.ts,
   packages/site-runtime/tests/tokens.test.ts,
@@ -252,6 +280,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: all pages captured at 390, 768 and 1440 px, English and Arabic; an
   unchanged page differs by under 0.1 percent of pixels.
 - State: partly built
+- Taught in: playbooks/eight-widths.md, playbooks/pre-launch-qa.md,
+  playbooks/automated-ux-checks.md
 - Backed by: packages/site-look/src/shots.ts,
   packages/site-look/src/audit-run.ts,
   skills/web-developer/playbooks/pre-launch-qa.md,
@@ -270,6 +300,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: the 4el sites score at or above the sheet pass mark; the weaker
   ones below it; reviewers within one point on every heading.
 - State: partly built
+- Taught in: checklists/design-review.md, frameworks/never-ship-may-bend.md,
+  playbooks/hero-first.md (cold review), playbooks/present-design-decisions.md
 - Backed by: skills/web-developer/checklists/design-review.md,
   skills/quality-reviewer/frameworks/the-bar-at-the-reviewers-desk.md,
   skills/quality-reviewer/templates/review-design-deliverable.md,
@@ -287,6 +319,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: CLS under 0.05 from fonts; fonts under 150 KB per language; line
   measure 45 to 75 characters at desktop.
 - State: partly built
+- Taught in: frameworks/style-materials.md (type),
+  frameworks/media-and-fonts.md, frameworks/brand-and-art-direction.md
 - Backed by: skills/web-developer/frameworks/media-and-fonts.md,
   skills/web-developer/frameworks/brand-and-art-direction.md,
   packages/brand-kit/src/fonts.ts, packages/proof-law/tests/css.test.ts
@@ -305,6 +339,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: sheet craft 4 of 5 or more; a blurred screenshot keeps one clear
   focal point.
 - State: not built
+- Taught in: frameworks/studied-sites.md (ten patterns as decisions),
+  frameworks/page-patterns-from-teardown.md, playbooks/hero-first.md
 - Backed by: skills/web-developer/frameworks/page-patterns-from-teardown.md
 - Gap: No automated squint or focal check. The sheet is merged but its craft
   score needs a reviewer model.
@@ -319,6 +355,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: all text pairs 4.5:1, large text and controls 3:1; no state relies
   on colour alone in any simulation.
 - State: partly built
+- Taught in: frameworks/colour-tokens-oklch.md, frameworks/style-materials.md
+  (colour), frameworks/accessible-design.md
 - Backed by: packages/site-runtime/src/colour-ramp.ts,
   packages/site-runtime/src/tokens.ts,
   skills/web-developer/frameworks/colour-tokens-oklch.md
@@ -336,6 +374,9 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: zero physical left or right in layout CSS; no clipped or
   overlapping text in Arabic at three widths; reader signs off.
 - State: partly built
+- Taught in: playbooks/bilingual-rtl-pages.md,
+  frameworks/scene-fallbacks-and-rtl.md, frameworks/studied-sites.md (Gulf and
+  Arabic), uae.md
 - Backed by: skills/web-developer/playbooks/bilingual-rtl-pages.md,
   skills/web-developer/frameworks/scene-fallbacks-and-rtl.md,
   skills/web-developer/uae.md, packages/arabic-check/src/page-scan.ts,
@@ -355,6 +396,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: every target at least 44 px; no horizontal scroll at 360 px; LCP
   under 2.5 s on the phone preset on slow 4G.
 - State: partly built
+- Taught in: frameworks/responsive-layout.md, frameworks/award-techniques.md
+  (phone version), playbooks/eight-widths.md
 - Backed by: packages/site-runtime/src/capabilities.ts,
   skills/web-developer/frameworks/responsive-layout.md,
   packages/site-judge/src/run.ts
@@ -372,6 +415,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: a designer opens the files with all tokens as variables and edits
   one colour; the site rebuilds with the change.
 - State: not built
+- Taught in: playbooks/design-to-dev-handoff.md,
+  frameworks/brand-and-art-direction.md
 - Backed by: skills/web-developer/playbooks/design-to-dev-handoff.md
 - Gap: No export, no prototype, no round trip. brand-kit writes CSS variables
   only. Open formats to study: W3C design tokens JSON, SVG, and an editable HTML
@@ -386,6 +431,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: staging, go-live and rollback each finish in under 10 minutes in
   the test, with the previous version served after rollback.
 - State: partly built
+- Taught in: frameworks/staging-and-rollback.md,
+  playbooks/host-and-domain-setup.md, playbooks/domains-dns-hosting.md
 - Backed by: packages/site-deploy/src/staging.ts,
   packages/site-deploy/src/golive.ts, packages/site-deploy/src/backup.ts,
   packages/site-deploy/tests/golive.test.ts,
@@ -405,6 +452,7 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: an edit goes live in under 1 minute; a revert restores the earlier
   page exactly; the layout cannot be broken by the editor.
 - State: not built
+- Taught in: playbooks/no-code-and-cms-builds.md, playbooks/handover-notes.md
 - Backed by: skills/web-developer/playbooks/no-code-and-cms-builds.md
 - Gap: No editing layer of our own; knowledge on buying a CMS only.
 
@@ -418,6 +466,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: 1 test order completes; totals, tax and delivery match hand
   calculation; the order email arrives.
 - State: partly built
+- Taught in: frameworks/gulf-commerce.md, playbooks/shopify-store-setup.md,
+  playbooks/woocommerce-setup.md, playbooks/salla-and-zid.md
 - Backed by: packages/pay-telr/package.json, packages/pay-stripe/package.json,
   skills/web-developer/frameworks/gulf-commerce.md,
   skills/web-developer/playbooks/shopify-store-setup.md,
@@ -435,6 +485,7 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: 1 booking blocks its slot; a cancel frees it; a reminder arrives;
   the calendar entry has the right time zone.
 - State: not built
+- Taught in: playbooks/integrations-more.md, playbooks/integrations.md
 - Backed by: skills/web-developer/playbooks/integrations-more.md
 - Gap: proof-clinic has a request form with a day and time window, not a
   booking: no availability store, no reminder, no calendar entry.
@@ -449,6 +500,7 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: a real entry reaches all three channels in 60 seconds; a scripted
   bot is blocked; every error is announced to a screen reader.
 - State: partly built
+- Taught in: playbooks/forms-crm-whatsapp.md, frameworks/form-spam-controls.md
 - Backed by: skills/web-developer/frameworks/form-spam-controls.md,
   skills/web-developer/playbooks/forms-crm-whatsapp.md,
   packages/connect-whatsapp/package.json, packages/connect-email/package.json,
@@ -467,6 +519,9 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: ours scores above the other on at least two of three briefs and
   meets the 4el pass mark on all three.
 - State: partly built
+- Taught in: playbooks/brief-to-build.md, frameworks/studied-sites.md,
+  frameworks/style-materials.md, playbooks/hero-first.md,
+  playbooks/eight-widths.md
 - Backed by: skills/web-developer/playbooks/brief-to-build.md,
   skills/web-developer/examples/clinic-landing-page-build.md,
   packages/proof-clinic/PROOF.md, packages/proof-cafe/PROOF.md,
@@ -485,6 +540,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: the four events fire once each; no tag fires before consent; the
   reader lists every tag with its owner.
 - State: partly built
+- Taught in: playbooks/tracking-implementation.md,
+  frameworks/consent-and-data-layer.md, frameworks/consent-and-trust-design.md
 - Backed by: packages/site-look/src/tags-inspect.ts,
   packages/site-look/src/tags-rules.ts,
   skills/web-developer/playbooks/tracking-implementation.md,
@@ -502,6 +559,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: all web records change only on the owner's release; mail records
   need their own release; the zone restores exactly (1 of 1 trials).
 - State: partly built
+- Taught in: playbooks/domains-dns-hosting.md,
+  playbooks/host-and-domain-setup.md, frameworks/structured-data-redirects.md
 - Backed by: packages/site-deploy/src/dns.ts,
   packages/site-deploy/src/cloudflare-dns.ts,
   packages/site-deploy/tests/dns.test.ts,
@@ -518,6 +577,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: every required header present; no cookie without Secure and
   SameSite; zero unlisted third-party scripts.
 - State: not built
+- Taught in: frameworks/security-basics.md, frameworks/never-ship-may-bend.md
+  (consent, claims)
 - Backed by: skills/web-developer/frameworks/security-basics.md
 - Gap: knowledge only: neither site-audit nor site-judge reads headers or
   cookies. Size S to M.
@@ -531,6 +592,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: each planted fault is reported with the address, the element and
   the number; every finding names an owner pack; the report is ranked.
 - State: built
+- Taught in: playbooks/assess-client-site.md, playbooks/redesign-diagnostic.md,
+  playbooks/site-audit-fix-list.md
 - Backed by: packages/site-audit/src/audit.ts,
   packages/site-audit/tests/audit.test.ts,
   skills/web-developer/playbooks/assess-client-site.md
@@ -547,6 +610,9 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: 1 page or product published through the connector and read back,
   for each of the 4 platforms.
 - State: partly built
+- Taught in: playbooks/wordpress-build-maintain.md,
+  playbooks/shopify-store-setup.md, playbooks/salla-and-zid.md,
+  playbooks/site-builders.md
 - Backed by: packages/connect-shopify/src/setup.ts,
   skills/web-developer/playbooks/wordpress-build-maintain.md,
   skills/web-developer/playbooks/salla-and-zid.md
@@ -562,6 +628,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: page under budget; no image over its display size by 2x; no finding
   for heavy or unsized images.
 - State: partly built
+- Taught in: frameworks/media-and-fonts.md, frameworks/video-led-pages.md,
+  frameworks/3d-asset-rules.md
 - Backed by: packages/site-audit/src/checks-page.ts,
   packages/brand-kit/src/webp.ts,
   skills/web-developer/frameworks/media-and-fonts.md
@@ -577,6 +645,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: all forms render; reduced motion shows the end state; INP under 200
   ms.
 - State: partly built
+- Taught in: frameworks/motion-design.md, frameworks/prerender-and-passkeys.md,
+  frameworks/style-materials.md (motion)
 - Backed by: packages/site-runtime/src/interact/page-transition.ts,
   packages/site-runtime/tests/interact-browser.test.ts,
   packages/site-runtime/src/interact/tilt.ts
@@ -590,6 +660,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Measured by: a cross-browser run of the judge.
 - Pass line: no console error and no layout fault in all three engines.
 - State: not built
+- Taught in: playbooks/eight-widths.md, playbooks/automated-ux-checks.md (a
+  real phone is not available to the agent)
 - Backed by: packages/site-judge/src/browser.ts
 - Gap: only Chromium is installed here (/opt/pw-browsers). iPhone Safari is
   common in the UAE, so this stops a real client. Size M.
@@ -603,6 +675,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
   sitemap.
 - Pass line: every page within 3 clicks; one job per page; no dead end.
 - State: not built
+- Taught in: playbooks/ux-architecture.md, playbooks/no-dead-ends.md,
+  playbooks/brief-to-build.md
 - Backed by: skills/web-developer/playbooks/ux-architecture.md,
   skills/web-developer/playbooks/no-dead-ends.md
 - Gap: knowledge only; nothing draws or checks a sitemap or wireframe.
@@ -616,6 +690,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Pass line: handover pack lists every login owner; the restore is timed; the
   monthly audit shows no new high finding.
 - State: partly built
+- Taught in: playbooks/handover-notes.md, playbooks/monitor-and-maintain.md,
+  frameworks/auto-fix-limits.md
 - Backed by: packages/site-deploy/src/handover.ts,
   packages/site-deploy/src/backup.ts,
   skills/web-developer/playbooks/monitor-and-maintain.md
