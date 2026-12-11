@@ -6,6 +6,8 @@ import { run } from "./ff";
 import type { PieceStudy } from "./piece";
 import type { Findings } from "./findings";
 import type { Listing } from "./list";
+import { directionLines } from "./direction";
+import type { PieceDossier } from "./dossier-types";
 
 const COLS = 3;
 const MAX_STILLS = 6;
@@ -28,10 +30,20 @@ Promise<string | null> {
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
+/** Plain statement of how many posts the study covers. */
+export function studied(l: Listing): string {
+  const n = l.posts.length;
+  if (l.all) return `all ${n} post${n === 1 ? "" : "s"}`;
+  const day = (p: Listing["posts"][number]) => p.takenAt.slice(0, 10);
+  const range = n ? ` (from ${day(l.posts[n - 1]!)} to ${day(l.posts[0]!)})`
+    : "";
+  return `the ${n} most recent posts${range}`;
+}
+
 function head(handle: string, role: string, l: Listing, f: Findings) {
   const r = f.rhythm;
   const lines = [`# Instagram study: @${handle} (${role})`, "",
-    `Posts read: ${l.posts.length} in ${l.pages} pages.`];
+    `Posts studied: ${studied(l)}, read in ${l.pages} pages.`];
   if (l.capped) lines.push("**The safety cap was hit: the list is partial.**");
   if (l.stalled) lines.push("**The source repeated a cursor: stopped.**");
   lines.push("", "## Rhythm", "",
@@ -65,14 +77,34 @@ function findingLines(f: Findings) {
 }
 
 export interface Account { handle: string; role: "client" | "rival";
-  listing: Listing; pieces: PieceStudy[]; findings: Findings }
+  listing: Listing; pieces: PieceStudy[]; findings: Findings;
+  dossiers?: PieceDossier[] }
+
+/** The estimated cost of the describe calls this run made. */
+export function describeTotal(ds: PieceDossier[]) {
+  const paid = ds.filter((d) => !d.cost.cacheHit && d.cost.seconds > 0);
+  return { calls: paid.length,
+    cached: ds.filter((d) => d.cost.cacheHit).length,
+    estimate: paid.reduce((a, d) => a + d.cost.estimate, 0) };
+}
+
+function dossierLines(a: Account): string[] {
+  const ds = a.dossiers;
+  if (!ds) return [];
+  const t = describeTotal(ds);
+  return ["", "## Dossiers", "",
+    `${ds.length} pieces: ${t.calls} described this run, ${t.cached} from `
+    + `the cache; estimated describe cost ${t.estimate.toFixed(4)}.`,
+  ...directionLines(ds), ""];
+}
 
 /** Writes report.md and sheets/<id>.png under `dir`; returns the path. */
 export async function writeReport(a: Account, dir: string):
 Promise<string> {
   mkdirSync(path.join(dir, "sheets"), { recursive: true });
   const lines = [...head(a.handle, a.role, a.listing, a.findings),
-    ...findingLines(a.findings), "", "## Every post", ""];
+    ...findingLines(a.findings), ...dossierLines(a),
+    "", "## Every post", ""];
   for (const p of a.pieces) {
     const sheet = await contactSheet(p,
       path.join(dir, "sheets", `${p.post.id}.png`));
@@ -87,6 +119,9 @@ Promise<string> {
     for (const s of p.shots) if (s.description) {
       lines.push(`  - shot ${s.span.index}: ${s.description}`);
     }
+    const dos = a.dossiers?.find((d) => d.reference.postId === p.post.id);
+    if (dos) lines.push(`- dossier: [${p.post.id}](${path.relative(dir,
+      dos.paths.markdown)})`);
     if (p.faults.length) lines.push(`- faults: ${p.faults.join(", ")}`);
     lines.push("");
   }
