@@ -109,13 +109,18 @@ form in the first real job.
   OM13) pointing at the pack files that teach it. OM11 and OM13 name
   what the pack does not yet teach (watch rules are code only; no
   retention schedule).
-- Wording: lines saying a person signs or reads something (kept, not
-  rewritten): `SKILL.md` 64 (standing release is signed once by a
-  person), `client-assurance.md` 13 and 27 (the Managing Director
-  signs), `agency-financials.md` 12, `security-questionnaire-answers`
-  template 91, `reviews-in-the-room.md` 60 (a person reads the pack),
-  `capacity-planning.md` 63 and `resource-confirmation` template 28
-  (human review time of agent output). These are findings for the
-  lead against round 46's aim.
+- Round 60: OM11 taught by `playbooks/watch-rules.md` and OM13 by
+  `playbooks/retention-schedule.md` (both linked from `SKILL.md`, cited
+  to S87, S71 and S79, with four new questions Q25 to Q28).
+- Person lines reworded (round 60, decision 4er): every "a person
+  signs, reads or releases" line now names whose it is. Kept as the
+  owner's decisions: money, hires, contracts the Managing Director
+  signs. Kept as the client's: the release (release level, LEDGER 4a)
+  and standing releases. Checks that waited for a person now say
+  automated readers (the Quality Reviewer role). Files: `SKILL.md`,
+  `client-assurance.md`, `agency-financials.md`, the questionnaire and
+  resource templates, `reviews-in-the-room.md`, `capacity-planning.md`,
+  the sign-off, offboarding, vendor, tool, cost and automation
+  playbooks, and the evals that named them.
 - Checks: `validate-pack` pass (9 of 9 checks), `check-lines` and
   `node --test tools/*.test.mjs` as reported to the lead.

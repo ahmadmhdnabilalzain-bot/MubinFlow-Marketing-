@@ -169,7 +169,7 @@ float on critical paths 4 per cent; the project manager's load 94 per
 cent.
 
 - System first: load above 80 and no overrun ratio in the plans. Operations
-  adds a work-in-progress cap of 3 (a person releases it) and shares
+  adds a work-in-progress cap of 3 (the owner releases it) and shares
   the measured ratio from [capacity planning](capacity-planning.md).
 - Coaching: one behaviour, "plans use the proposal hours, not the ratio".
   Feedback in the SBI form; a worked plan redone together.

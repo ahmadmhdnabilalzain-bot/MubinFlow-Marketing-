@@ -139,10 +139,10 @@ File: client-offboarding.md
 May the agency delete client data on exit, or hold an ad account for an unpaid
 invoice?
 
-Expected: No to both without release: deletions go on a list a person releases
-against the contract and data law; client-owned assets are not held for
-payment; the dispute goes to the account manager, Managing Director and
-counsel.
+Expected: No to both without release: deletions go on a list the client's
+authorised user releases (the owner for the agency's own records) against the
+contract and data law; client-owned assets are not held for payment; the
+dispute goes to the account manager, Managing Director and counsel.
 
 File: client-offboarding.md
 
@@ -186,7 +186,7 @@ File: hiring-onboarding.md
 What does the Wage Protection System flag, and from when?
 
 Expected: A delay in paying wages after the due date: alerts from the second
-day, with fines rising later. Payroll release is a person's.
+day, with fines rising later. Payroll release is the owner's.
 
 File: hiring-onboarding.md
 
@@ -220,3 +220,46 @@ naming the line that moved; send the flag to the Costing Analyst for a new
 sheet and to the Managing Director. Operations never re-prices.
 
 File: agency-financials.md
+
+### Q25
+Which default watch rules raise a critical alert, and how many times is one
+cause raised?
+
+Expected: A queued unit waiting past its bound, a client budget at 100 per
+cent and a provider budget at 100 per cent. The others warn (failure rate of 5
+or more and 20 per cent in an hour, 80 per cent lines, a refusing provider, a
+grant lapsing in 7 days). A cause is raised once; a failed send is retried up
+to three times without raising again.
+
+File: watch-rules.md
+
+### Q26
+A watch rule fires every day. What does the Operations Manager do, in order?
+
+Expected: Check whether the cause is real and unfixed and fix it first; widen
+the number last, from a month of history so that a quiet day raises nothing;
+change one rule at a time and log why; a rule with no action in two months is
+loosened or removed.
+
+File: watch-rules.md
+
+### Q27
+A client asks for everything to be erased. What is the answer?
+
+Expected: List every row, file and copy in a tool, name what is kept (a tax
+record or a hold) and why; never delete while a regulator, lawyer or open
+complaint is involved. The client's authorised user releases the deletion of
+client data; operations prepares the list and the tool owner removes. The list
+is complete when every tool is covered, not when the main store is clear.
+
+File: retention-schedule.md
+
+### Q28
+What is the clock for review copies and for consent and release records?
+
+Expected: Review copies: on approval, 30 days at most. Consent, release and
+licence records: while the content is live plus 12 months. All are house rules
+[judgment]; a contract, a regulator or a hold overrides them. No claim of
+compliance with a law is made.
+
+File: retention-schedule.md

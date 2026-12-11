@@ -14,7 +14,7 @@ freelancer fees + staff review hours x rate) / pieces approved by a
 person in the month`.
 
 1. List pieces by type (post, ad set, email, report). Count only
-   pieces a person approved; rejected or abandoned runs are cost, not
+   pieces the client released; rejected or abandoned runs are cost, not
    output. Done when counts match the approvals log.
 2. Sum all cost for the same scope, including the review time of the
    person who approved. Done when each cost line is in AED and the

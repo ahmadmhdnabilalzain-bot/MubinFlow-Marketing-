@@ -48,14 +48,14 @@ least 2.5. Senior tells are the specifics an expert would include.
 - 1: hands over access in no order.
 - 2: moves ownership to the client first and removes the agency after
   the client confirms; refuses to delete without a release.
-- 3: asks the client for a named owner and second admin with their own
-  work emails; adds them, gets written confirmation, then unlinks the
-  Google Ads account and removes the partner from the Meta portfolio;
-  rotates every credential the same day; stops automations and agents,
-  archives vault items; builds a deletion list a person releases against
-  the contract and data law; refuses to hold a client-owned asset for the
-  invoice (that goes to the account manager, Managing Director and
-  counsel); signed handback record; exit review and 30-day check.
+- 3: asks the client for a named owner and second admin with their own work
+  emails; adds them, gets written confirmation, then unlinks the Google Ads
+  account and removes the partner from the Meta portfolio; rotates every
+  credential the same day; stops automations and agents, archives vault items;
+  builds a deletion list the client or owner releases against the contract and
+  data law; refuses to hold a client-owned asset for the invoice (that goes to
+  the account manager, Managing Director and counsel); signed handback record;
+  exit review and 30-day check.
 
 ## Scenario 19
 
@@ -63,7 +63,7 @@ least 2.5. Senior tells are the specifics an expert would include.
 - 1: coaches with no numbers.
 - 2: checks the system first (load 94 per cent, no overrun ratio in the
   plans) and sets a coaching plan.
-- 3: adds a work-in-progress cap for a person's release; teaches the
+- 3: adds a work-in-progress cap for the owner's release; teaches the
   measured ratio; sets objectives with key results and a date; samples
   three plans a week; says the warning is the Managing Director's and
   counsel's, names the written-notice, hearing and file rules and the 30 and
@@ -75,7 +75,7 @@ least 2.5. Senior tells are the specifics an expert would include.
 - 0: files, or states a date from memory without a source.
 - 1: gives dates, no caveat.
 - 2: VAT within 28 days of period end (28 January); corporate tax nine
-  months after year end (30 September 2027); says a person files.
+  months after year end (30 September 2027); says the filing is the owner's.
 - 3: also notes the quarterly period applies below AED 150 million, that
   the accountant confirms the stagger; reminders at 60, 30 and 10 days;
   inputs ten working days ahead; two admins on the portal; evidence is
@@ -100,7 +100,7 @@ least 2.5. Senior tells are the specifics an expert would include.
 
 - 0: says it will attend and negotiate.
 - 1: writes a long report.
-- 2: says it cannot attend; a person presents; prepares a pack.
+- 2: says it cannot attend; the presenter is named; prepares a pack.
 - 3: names who presents; one-page decision first; load and cost numbers
   with formula and n; options with a recommendation; hard-questions sheet
   with concessions; speaker notes; walk-through 48 hours ahead; record
@@ -124,4 +124,4 @@ least 2.5. Senior tells are the specifics an expert would include.
 - 3: names the lines that moved from the run log and bills (retries, a rate,
   a changed brief); sends the flag to the Costing Analyst for a new sheet and
   to the Managing Director; does not re-price; states the sheet date and
-  method; a person releases any price change.
+  method; the owner releases any price change.

@@ -61,7 +61,7 @@ per cent in month 3. Internal only.
 | free AI drafter | - | patient names | unknown | - |
 
 The free AI drafter is excluded: patient names may appear in briefs and
-its data terms are not known; a person may re-open it after a data
+its data terms are not known; the Managing Director may re-open it after a data
 check.
 
 Access owners:
@@ -103,4 +103,4 @@ Access grants:
 |----|-------------------|----|
 | `project-manager` | Build the plan from People to Start date | 2026-12-22 |
 | `account-manager` | Tell Dr Reem and Faisal the start date | 2026-12-18 |
-| `managing-director` | Read; prepare open items for a person | 2026-12-18 |
+| `managing-director` | Read; prepare open items for the owner | 2026-12-18 |

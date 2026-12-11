@@ -25,8 +25,8 @@ director signs. You do not rewrite another discipline's content.
 4. [!] Everything that needs the client's access (site, tags, ad
        accounts, email platform, social logins) is listed once, with
        who asks and by when; nothing is scheduled before its access.
-5. [!] Every action that makes something public, spends money or
-       reaches real people says it waits for a person's release.
+5. [!] Every action that makes something public, spends money or reaches real
+   people says it waits for the client's release or the owner's decision.
 6. [!] The first 30 days could start on Monday with the access the
        client can give in a week; if not, the gap is named.
 7. [!] Cost: nothing in a tier needs a tool or vendor not already

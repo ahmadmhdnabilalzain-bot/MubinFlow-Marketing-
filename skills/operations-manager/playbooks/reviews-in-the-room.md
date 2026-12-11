@@ -56,9 +56,10 @@ decision list, and after the meeting the record and actions.
    For a client review, the account manager's wording rules apply (see
    the account-manager pack): plain words, causes without blame, one
    ask.
-7. **Hand the pack** to the presenter 48 hours before, with a call to
-   walk through it. A person reads the pack; the agent does not present
-   it. Done when the presenter has said they can defend each number.
+7. **Hand the pack** to the presenter 48 hours before, with a call to walk
+   through it. The presenter reads the pack; the agent does not present it.
+   Numbers in it are checked by automated readers first. Done when the
+   presenter has said they can defend each number.
 
 ## Defend a call with data
 

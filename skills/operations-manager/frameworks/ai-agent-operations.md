@@ -76,12 +76,13 @@ releaser, deadline.
 The client's switch sets the level; the default is level 1.
 
 - **Level 0:** agents draft only; nothing leaves the agency.
-- **Level 1:** agents prepare; a person makes every release.
-  Standing releases are allowed for flows a person signed.
+- **Level 1:** agents prepare; the client's authorised user makes every
+  release (the review button is the release level, LEDGER 4a).
+  Standing releases are allowed for flows the client signed.
 - **Level 2:** agents act alone inside standing releases with
   limits (budget, rates, templates, a maintenance mandate). Needs a
-  written scope, caps, a kill switch and a person's
-  signature.
+  written scope, caps, a kill switch and the client's
+  signature on the standing release.
 
 Never automatic at any level: spend above a limit; a reply to a
 complaint or to a medical, legal or financial question; an advert in

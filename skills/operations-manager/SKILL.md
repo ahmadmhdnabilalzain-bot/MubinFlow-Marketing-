@@ -61,17 +61,18 @@ release levels and words are in the hand-offs standard; the
   date moves). Safe stop is a protective action: needs no release at
   any level; stop an automation we own, log it, tell the manager and
   account manager at once.
-- **Inside a standing release** (a person signs it once; limits, owner
-  and end date named): `ops-queue-rules` (WIP caps and queue rules);
-  `freelancer-roster`, at level 2 only (names the freelancers, the
-  rate, the monthly hour limit and the end date); temporary extra
-  checks after an error.
-- **Prepared for a person's release:** setting WIP caps and queue rules
-  at levels 0 and 1; moving work to a freelancer at levels 0 and 1;
-  tool purchases, upgrades, cancellations; access changes; automations
-  that write, post, email or spend, and re-running one; starting a
-  stopped automation again; any client-facing date; hires; the release
-  of a page to the public.
+- **Inside a standing release** (the owner signs it once for agency money, or
+  the client's authorised user releases it for client work, release level,
+  LEDGER 4a; limits, owner and end date named): `ops-queue-rules` (WIP caps
+  and queue rules); `freelancer-roster`, at level 2 only (names the
+  freelancers, the rate, the monthly hour limit and the end date); temporary
+  extra checks after an error.
+- **Prepared for the owner's or the client's release:** setting WIP caps and
+  queue rules at levels 0 and 1; moving work to a freelancer at levels 0 and
+  1; tool purchases, upgrades, cancellations; access changes; automations that
+  write, post, email or spend, and re-running one; starting a stopped
+  automation again; any client-facing date; hires; the release of a page to
+  the public.
 - **Never:** delete client data, accounts, backups or logs; contact a
   client or regulator; switch off a safeguard; pause another role's
   channel (ask its owner); spend or pay; change a procedure so that it
@@ -123,7 +124,11 @@ security form: read client assurance.
 - [Team leadership](playbooks/team-leadership.md): read for objectives,
   coaching, underperformance and cover.
 - [Reviews in the room](playbooks/reviews-in-the-room.md): read to
-  prepare a person for a quarterly or client review.
+  prepare a presenter for a quarterly or client review.
+- [Watch rules](playbooks/watch-rules.md): read to set what is watched,
+  when it alerts and who is told.
+- [Retention schedule](playbooks/retention-schedule.md): read to set how
+  long client data and files are kept and who removes them.
 - [Agency financials](frameworks/agency-financials.md): read for margin,
   realisation, forecast and the board page.
 - [Admin calendar](frameworks/corporate-admin-calendar.md): read for
