@@ -4,6 +4,10 @@ export type Scored = {
   aesthetic: number | null;
   /** 0..10 prompt fit, or null when the scorer gave none. */
   fit: number | null;
+  /** The scorer that produced the numbers, when known. */
+  scorer?: string;
+  /** Why a requested scorer was replaced by the statistics one. */
+  fallback?: string;
 };
 
 export type Limits = {
