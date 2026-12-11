@@ -1,6 +1,7 @@
 # Skill matrix: the SEO specialist
 
-Version 1, 2026-12-11. Owner directions: `LEDGER.md` 4en (mastery, a
+Version 2, 2026-12-11 (audit 49, `docs/assessment/audit-49/web.md`).
+Owner directions: `LEDGER.md` 4en (mastery, a
 measured proof per skill) and 4eo (websites only for web work). The
 shape is the one in `skill-matrix-web.md`; read its "How to read it".
 
@@ -29,215 +30,334 @@ Tools named here:
 
 The agent counts as built only when every row has passed and the owner
 has seen the proof work (4en). Today no row has had that step. The
-engine and connector tests were read, not run, in the sandbox that
-wrote this file (no dependencies installed); the lead re-runs them.
+engine, connector, site-audit and site-look tests were run on
+2026-12-11 after a workspace install.
 
 ## Summary of state
 
-Built: 1 row. Partly built: 8. Not built: 3. Rows: 12.
+Built: 2 rows. Partly built: 13. Not built: 4. Rows: 19.
 
 ## Rows
 
 ### S01. Crawl and technical audit
 
-- Mastery: finds every crawl, render, index and status fault on a
-  site, ranks them by effect, and gives each a fix an engineer can do.
-- Proof task: audit a fixture site with seeded faults (redirect chain,
-  blocked page, wrong canonical, orphan, soft 404) and write the audit.
-- Measured by: web-read crawl and map; the seeded-fault list; the
-  audit record test.
-- Pass line: all 5 seeded faults found, 0 invented, each with the URL
-  and a fix; the audit record passes its test.
+- Mastery: finds every crawl, render, index and status fault on a site, ranks
+  them by effect, and gives each a fix an engineer can do.
+- Proof task: audit a fixture site with seeded faults (redirect chain, blocked
+  page, wrong canonical, orphan, soft 404) and write the audit.
+- Measured by: web-read crawl and map; the seeded-fault list; the audit record
+  test.
+- Pass line: all 5 seeded faults found, 0 invented, each with the URL and a fix;
+  the audit record passes its test.
 - State: partly built
-- Backed by: packages/web-read/src/crawl.ts,
-  packages/web-read/src/map.ts, packages/web-read/src/robots.ts,
+- Backed by: packages/web-read/src/crawl.ts, packages/web-read/src/map.ts,
+  packages/web-read/src/robots.ts,
   packages/contract/tests/marketing-art-seo-audit.test.ts,
   skills/seo-specialist/playbooks/seo-audit-run.md,
-  skills/seo-specialist/frameworks/crawl-render-index.md
-- Gap: the crawler lists pages and robots rules; it checks no canonical,
-  redirect chain, orphan or soft 404, and no seeded fixture exists.
-- Reference: Google Search Central crawling and indexing guides; the
-  published Lighthouse SEO audit list.
+  skills/seo-specialist/frameworks/crawl-render-index.md,
+  packages/site-audit/src/audit.ts, packages/site-audit/tests/audit.test.ts,
+  packages/site-look/src/audit-crawl.ts
+- Gap: site-audit and site-look now crawl and report redirect chains, canonical
+  missing, off-site or elsewhere, noindex, robots, sitemap faults, broken links,
+  and each finding has the address, the element, a number and an owner. Ran
+  2026-12-11 (audit 49): both test sets pass (23 and 91 tests). The planted
+  faults cover 2 of the 5 this row names as findings (redirect chain, off-site
+  canonical); a page that robots.txt bars is obeyed, not reported. Missing:
+  orphan pages and soft 404s.
+- Reference: Google Search Central crawling and indexing guides; the published
+  Lighthouse SEO audit list.
 
 ### S02. Search Console reading
 
-- Mastery: reads queries, pages, countries and indexing state without
-  mistaking anonymised or sampled rows for the whole.
-- Proof task: pull 90 days of queries and pages for a property, page
-  past 25,000 rows, and reconcile rows to totals with the gap stated.
+- Mastery: reads queries, pages, countries and indexing state without mistaking
+  anonymised or sampled rows for the whole.
+- Proof task: pull 90 days of queries and pages for a property, page past 25,000
+  rows, and reconcile rows to totals with the gap stated.
 - Measured by: connect-google gsc adapters and their tests.
-- Pass line: no request above the row or daily limit; the stated gap
-  between row sum and total is under 1 percent or explained.
+- Pass line: no request above the row or daily limit; the stated gap between row
+  sum and total is under 1 percent or explained.
 - State: partly built
 - Backed by: packages/connect-google/src/gsc-query.ts,
   packages/connect-google/src/gsc-inspect.ts,
   packages/connect-google/src/gsc-limits.ts,
   packages/connect-google/tests/gsc.test.ts,
   skills/seo-specialist/frameworks/search-console-reports.md
-- Gap: tests use a stub; no run on a live property; no reconcile step.
+- Gap: Ran 2026-12-11 (audit 49): connect-google tests use a stub (10 files
+  pass, 1 skipped); no run on a live property (no account); no reconcile step.
 - Reference: Google Search Console API and performance report help.
 
 ### S03. Keyword research and intent
 
-- Mastery: a keyword map by intent and funnel stage, in English and in
-  Arabic as searched, with volumes labelled as estimates.
-- Proof task: build the map for a fixture service business in the UAE
-  with 40 terms and a page for each cluster.
-- Measured by: the keyword map record test; a second reader's intent
-  check against live results pages.
-- Pass line: every term has one intent and one target page; no two
-  pages target one term; 0 volumes shown without a source and a date.
+- Mastery: a keyword map by intent and funnel stage, in English and in Arabic as
+  searched, with volumes labelled as estimates.
+- Proof task: build the map for a fixture service business in the UAE with 40
+  terms and a page for each cluster.
+- Measured by: the keyword map record test; a second reader's intent check
+  against live results pages.
+- Pass line: every term has one intent and one target page; no two pages target
+  one term; 0 volumes shown without a source and a date.
 - State: partly built
 - Backed by: packages/contract/src/marketing-art-keyword-map.ts,
   skills/seo-specialist/playbooks/keyword-research.md,
   skills/seo-specialist/frameworks/search-intent-serp.md,
   skills/seo-specialist/frameworks/arabic-english-search-craft.md
-- Gap: no keyword data source is connected; no cannibalisation check;
-  no Arabic variant or dialect list in code.
-- Reference: Google's people-first content guidance; the published
-  topic-cluster method (Ahrefs and Semrush public guides).
+- Gap: No keyword data source is connected (no key); no cannibalisation check;
+  no Arabic variant or dialect list in code. The keyword map record passes its
+  test.
+- Reference: Google's people-first content guidance; the published topic-cluster
+  method (Ahrefs and Semrush public guides).
 
 ### S04. On-page change set
 
-- Mastery: titles, headings, copy and links changed page by page with
-  a reason, a before and after, and a way to measure the effect.
-- Proof task: write the change set for 10 fixture pages and apply it
-  to the fixture HTML.
+- Mastery: titles, headings, copy and links changed page by page with a reason,
+  a before and after, and a way to measure the effect.
+- Proof task: write the change set for 10 fixture pages and apply it to the
+  fixture HTML.
 - Measured by: the change set record test; a diff of the HTML.
-- Pass line: every change has a reason and a metric; title length and
-  heading order rules pass for all 10 pages; 0 unlisted edits in diff.
+- Pass line: every change has a reason and a metric; title length and heading
+  order rules pass for all 10 pages; 0 unlisted edits in diff.
 - State: partly built
 - Backed by: packages/contract/src/marketing-art-seo-change-set.ts,
   packages/contract/tests/marketing-art-seo-change-set.test.ts,
   skills/seo-specialist/playbooks/on-page-change-set.md,
-  skills/seo-specialist/checklists/change-set-review.md
-- Gap: the record is checked; the length and heading rules are not run
-  on real HTML and there is no diff checker.
+  skills/seo-specialist/checklists/change-set-review.md,
+  packages/site-audit/src/checks-page.ts
+- Gap: site-audit checks title and description length, one h1 and duplicates on
+  real pages; the change set record is checked. No heading-order rule and no
+  diff checker of the changed HTML.
 - Reference: Google Search Central title and snippet guidance.
 
 ### S05. Structured data and entities
 
-- Mastery: valid schema markup that matches the visible page, with an
-  entity graph that agrees across the site.
+- Mastery: valid schema markup that matches the visible page, with an entity
+  graph that agrees across the site.
 - Proof task: add markup to 5 fixture page types and validate it.
 - Measured by: a schema validator (not in the repository).
-- Pass line: 0 errors and 0 warnings on all 5; every property matches
-  visible text.
-- State: not built
+- Pass line: 0 errors and 0 warnings on all 5; every property matches visible
+  text.
+- State: partly built
 - Backed by: skills/seo-specialist/frameworks/structured-data.md,
-  skills/seo-specialist/frameworks/structured-data-entity-graph.md
-- Gap: no validator and no markup builder; no match-to-page check.
+  skills/seo-specialist/frameworks/structured-data-entity-graph.md,
+  packages/site-look/src/audit-jsonld.ts
+- Gap: site-look checks JSON-LD as data: it must parse, state its context and
+  type, and carry the properties Google lists for local business, product,
+  breadcrumb, event and FAQ (tested, Ran 2026-12-11 (audit 49): 91 pass). It is
+  not Google's validator, builds no markup, and does not match properties to the
+  visible page.
 - Reference: schema.org types and Google's structured data guidelines.
 
 ### S06. Speed and Core Web Vitals
 
-- Mastery: reads field and lab data, names the cause of a slow page,
-  and states the fix with its expected effect.
-- Proof task: run a mobile report for a fixture page and write the
-  top three causes with fixes.
+- Mastery: reads field and lab data, names the cause of a slow page, and states
+  the fix with its expected effect.
+- Proof task: run a mobile report for a fixture page and write the top three
+  causes with fixes.
 - Measured by: connect-google PageSpeed adapter.
-- Pass line: LCP under 2.5 s, INP under 200 ms and CLS under 0.1 are
-  read from the field data or stated as unavailable; 3 causes cited.
+- Pass line: LCP under 2.5 s, INP under 200 ms and CLS under 0.1 are read from
+  the field data or stated as unavailable; 3 causes cited.
 - State: partly built
 - Backed by: packages/connect-google/src/pagespeed.ts,
   packages/connect-google/tests/pagespeed.test.ts,
   skills/seo-specialist/frameworks/core-web-vitals.md,
-  skills/google-data/pagespeed-metrics.md
-- Gap: a stub test only; no live run; no cause-to-fix mapping in code.
+  skills/google-data/pagespeed-metrics.md, packages/site-judge/src/judge.ts
+- Gap: site-judge reads LCP, CLS and INP from a local build or URL, throttled
+  phone included; PageSpeed has a stub test only and no live run (no key); no
+  cause-to-fix mapping in code.
 - Reference: web.dev Core Web Vitals thresholds and Lighthouse docs.
 
 ### S07. Arabic, English and hreflang
 
-- Mastery: language and country versions that search engines pair
-  correctly, with Arabic content written to be searched and not
-  translated word for word.
-- Proof task: set up a bilingual fixture site (UAE English, UAE
-  Arabic, Saudi Arabic) and check the annotations.
+- Mastery: language and country versions that search engines pair correctly,
+  with Arabic content written to be searched and not translated word for word.
+- Proof task: set up a bilingual fixture site (UAE English, UAE Arabic, Saudi
+  Arabic) and check the annotations.
 - Measured by: a hreflang checker (not in the repository).
-- Pass line: every page has return links and a self reference; 0 wrong
-  codes; each Arabic page has its own title and heading.
-- State: not built
+- Pass line: every page has return links and a self reference; 0 wrong codes;
+  each Arabic page has its own title and heading.
+- State: partly built
 - Backed by: skills/seo-specialist/playbooks/multilingual-seo.md,
-  skills/seo-specialist/frameworks/gcc-multi-country-seo.md
-- Gap: no checker; no sample site; knowledge only.
+  skills/seo-specialist/frameworks/gcc-multi-country-seo.md,
+  packages/site-look/src/audit-hreflang.ts, packages/site-audit/src/arabic.ts
+- Gap: site-look checks hreflang codes, return links, relative addresses and
+  duplicates (tested), and site-audit reads lang and dir on Arabic pages. Not
+  checked: a self reference on each page, a distinct title and heading per
+  Arabic page, Saudi against UAE Arabic variants. No sample bilingual fixture
+  beyond the test pages.
 - Reference: Google's localised versions documentation.
 
 ### S08. Ranking report and share of search
 
-- Mastery: a monthly report that shows movement against the plan,
-  with causes, and does not claim what the data cannot show.
+- Mastery: a monthly report that shows movement against the plan, with causes,
+  and does not claim what the data cannot show.
 - Proof task: build the report from a fixture month of query data.
-- Measured by: the ranking report record test; figures checked
-  against the fixture.
-- Pass line: every figure ties to a source row; 0 causal claims
-  without a test or a stated limit; the record test passes.
+- Measured by: the ranking report record test; figures checked against the
+  fixture.
+- Pass line: every figure ties to a source row; 0 causal claims without a test
+  or a stated limit; the record test passes.
 - State: partly built
 - Backed by: packages/contract/src/marketing-art-ranking-report.ts,
   packages/contract/tests/marketing-art-ranking-report.test.ts,
   skills/seo-specialist/frameworks/kpis-share-of-search.md,
   skills/seo-specialist/examples/tharwa-ranking-report.md
-- Gap: no tie-out of report figures to source rows in code.
+- Gap: No tie-out of report figures to source rows in code; the record test
+  passes.
 - Reference: the published share-of-search method (Les Binet).
 
 ### S09. Answer engines and AI search
 
-- Mastery: measures whether a brand is named and cited in AI answers
-  on a fixed prompt set, in both languages, as a trend.
-- Proof task: run a 20 prompt set twice with a stub caller and record
-  who is named; mark one call as failed.
+- Mastery: measures whether a brand is named and cited in AI answers on a fixed
+  prompt set, in both languages, as a trend.
+- Proof task: run a 20 prompt set twice with a stub caller and record who is
+  named; mark one call as failed.
 - Measured by: the engine answer recorder and its tests.
-- Pass line: 2 recorded runs, 20 answers each; the failed call is
-  recorded as failed and not as "not named"; the trend reads both runs.
+- Pass line: 2 recorded runs, 20 answers each; the failed call is recorded as
+  failed and not as "not named"; the trend reads both runs.
 - State: built
 - Backed by: packages/engine/src/marketing/ai-answer-run.ts,
   packages/engine/src/marketing/ai-answer-trend.ts,
   packages/engine/tests/marketing/ai-answer.test.ts,
   skills/ai-search/measurement.md
-- Gap: none for the recorder. A live model caller is the client's key.
+- Gap: None for the recorder. Ran 2026-12-11 (audit 49): ai-answer tests pass. A
+  live model caller is the client's key.
 - Reference: the public AI visibility methods in the ai-search pack.
 
 ### S10. Migration and redirect protection
 
-- Mastery: a site move that keeps its traffic: every old address
-  mapped, tested before and after launch.
+- Mastery: a site move that keeps its traffic: every old address mapped, tested
+  before and after launch.
 - Proof task: map 200 old addresses to new ones and test the result.
 - Measured by: a redirect tester (not in the repository).
-- Pass line: 200 of 200 old addresses reach one final address in one
-  hop with status 301; 0 chains; 0 loops.
+- Pass line: 200 of 200 old addresses reach one final address in one hop with
+  status 301; 0 chains; 0 loops.
 - State: not built
 - Backed by: skills/seo-specialist/playbooks/migration-protection.md
-- Gap: no mapper, no tester; the playbook is knowledge only.
+- Gap: No mapper and no tester. site-look follows redirects and flags chains
+  when it crawls, which covers only the chain check. Size M.
 - Reference: Google's site move documentation.
 
 ### S11. Traffic drop diagnosis
 
-- Mastery: separates a tracking fault, a seasonal dip, an update and
-  a real loss, and names the next test for each.
-- Proof task: given a fixture series with a seeded drop, name the
-  cause and the test that would confirm it.
-- Measured by: a second reader with the answer key; GA4 and Search
-  Console adapters for the data.
-- Pass line: the seeded cause named first; 3 rival causes ruled out
-  with a stated check; 0 changes advised before the cause is shown.
+- Mastery: separates a tracking fault, a seasonal dip, an update and a real
+  loss, and names the next test for each.
+- Proof task: given a fixture series with a seeded drop, name the cause and the
+  test that would confirm it.
+- Measured by: a second reader with the answer key; GA4 and Search Console
+  adapters for the data.
+- Pass line: the seeded cause named first; 3 rival causes ruled out with a
+  stated check; 0 changes advised before the cause is shown.
 - State: partly built
 - Backed by: skills/seo-specialist/playbooks/traffic-drop-diagnosis.md,
   skills/seo-specialist/playbooks/update-and-spam-watch.md,
   packages/connect-google/src/ga4-report.ts,
   packages/connect-google/src/gsc-query.ts
-- Gap: no fixture series and no key; no trial yet.
+- Gap: No fixture series and no key; no trial yet.
 - Reference: Google's debugging drops in traffic guidance.
 
 ### S12. Local and map search
 
-- Mastery: profile, listings and reviews in order for each place,
-  with name, address and phone identical everywhere.
+- Mastery: profile, listings and reviews in order for each place, with name,
+  address and phone identical everywhere.
 - Proof task: audit three fixture locations against their profiles.
 - Measured by: connect-google places reader and tests.
-- Pass line: name, address and phone match across all listed sources
-  for 3 of 3 places; every difference listed.
+- Pass line: name, address and phone match across all listed sources for 3 of 3
+  places; every difference listed.
 - State: partly built
 - Backed by: packages/connect-google/src/places.ts,
   packages/connect-google/tests/places.test.ts,
   skills/seo-specialist/playbooks/local-seo.md
-- Gap: reads one source; no cross-source match step.
+- Gap: Reads one source; no cross-source match step (Google Business Profile
+  against listings).
 - Reference: Google Business Profile guidelines.
+
+### S13. Crawlers, robots and llms.txt
+
+- Mastery: knows what each search and AI crawler may fetch, and sets robots,
+  sitemaps and llms.txt on purpose.
+- Proof task: audit a fixture site's robots and llms.txt and list the rule per
+  crawler.
+- Measured by: packages/site-look audit tests.
+- Pass line: each named crawler shows allowed or barred with the rule that
+  decides it; a bad sitemap address is listed.
+- State: built
+- Backed by: packages/site-look/src/audit-robots.ts,
+  packages/site-look/src/audit-llms.ts, packages/site-look/tests/audit.test.ts
+- Gap: Ran 2026-12-11 (audit 49): site-look 91 tests pass on a local fixture; no
+  live site, and what AI crawlers do with the answer is not measured.
+
+### S14. JavaScript rendering
+
+- Mastery: knows what a crawler sees before and after scripts run, and fixes
+  pages that show nothing without them.
+- Proof task: read a fixture page raw and rendered and list what only appears
+  after scripts.
+- Measured by: site-look browse against web-read.
+- Pass line: every script-only element is listed with its text.
+- State: partly built
+- Backed by: packages/site-look/src/browse.ts, packages/web-read/src/render.ts,
+  skills/seo-specialist/playbooks/javascript-rendering-diagnostics.md
+- Gap: both readers exist; no step compares raw with rendered text. Size S.
+
+### S15. Content briefs and refresh
+
+- Mastery: each page has a brief with intent, angle and proof; old pages are
+  refreshed by decay, not by habit.
+- Proof task: write a brief and a refresh plan for three fixture pages.
+- Measured by: the keyword map record test; a second reader.
+- Pass line: every brief names one intent and one page; each refresh cites a
+  measured decline.
+- State: partly built
+- Backed by: packages/contract/src/marketing-art-keyword-map.ts,
+  skills/seo-specialist/playbooks/content-gap-brief.md,
+  skills/seo-specialist/playbooks/content-refresh-decay.md
+- Gap: no brief record shape and no decay measure in code. Size S.
+
+### S16. Links, digital PR and link risk
+
+- Mastery: earns links worth having in the Gulf, and finds and handles links
+  that could harm.
+- Proof task: audit a fixture link profile and write a pitch list.
+- Measured by: a backlink data source (not connected).
+- Pass line: every risky link has a stated reason; no link is bought or
+  invented.
+- State: not built
+- Backed by: skills/seo-specialist/playbooks/link-building.md,
+  skills/seo-specialist/frameworks/link-quality-spam.md
+- Gap: knowledge only; no backlink source is connected. Size L.
+
+### S17. Competitors and gaps
+
+- Mastery: shows where rivals win a search and what it would take to close it.
+- Proof task: compare a fixture site with three rivals on 30 terms.
+- Measured by: a rank and visibility source (not connected); a second reader.
+- Pass line: every gap names the term, the rival page and the action; no figure
+  without a source and a date.
+- State: not built
+- Backed by: skills/seo-specialist/playbooks/competitive-gap-analysis.md
+- Gap: knowledge only; no keyword or rank data source. Size M.
+
+### S18. Forecast and business case
+
+- Mastery: a range for traffic and value with every assumption stated, never a
+  promise of rank.
+- Proof task: forecast a fixture keyword set with a low, central and high case.
+- Measured by: the engine forecast and economics tests.
+- Pass line: three cases; each assumption named; no case claims a position.
+- State: partly built
+- Backed by: packages/engine/tests/marketing/admath-forecast.test.ts,
+  packages/engine/tests/marketing/admath-economics.test.ts,
+  skills/seo-specialist/playbooks/revenue-attribution-forecast.md
+- Gap: Ran 2026-12-11 (audit 49): 16 tests pass; the maths is general; no search
+  click curve source is connected. Size S.
+
+### S19. Server logs
+
+- Mastery: reads what crawlers did on the site from the server's own logs, not
+  only from reports.
+- Proof task: read a fixture log and name the crawl waste and the pages never
+  fetched.
+- Measured by: a log reader (not in the repository).
+- Pass line: crawl waste named by status and path for every fixture log; bots
+  verified by address.
+- State: not built
+- Backed by: skills/seo-specialist/playbooks/log-file-analysis.md
+- Gap: knowledge only; no log reader. Size M.
