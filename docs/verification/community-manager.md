@@ -5,13 +5,13 @@
 A role pack for the Community Manager: `skills/community-manager/` and
 `evals/community-manager/`.
 
-- 12 playbooks, 10 frameworks, 4 checklists.
+- 18 playbooks, 17 frameworks, 4 checklists (counts at round 58).
 - 2 templates (`engagement-log`, `community-rules`), 4 finished examples
   (a rules document for Rimal Roastery and for Daleel Home Care, a log
   for Sahaab Skin Clinic and for Rimal Roastery) and one set of worked
   replies for Tharwa Advisory.
 - `uae.md`, `tools.md`, `sources.md` (17 sources, read 2026-12-06).
-- Evals: 12 scenarios, a rubric, 20 questions.
+- Evals: scenarios, rubrics and questions in `evals/community-manager/`.
 
 ## Coverage map
 
@@ -67,3 +67,15 @@ the u.ae portal. The first worker's AED 0.0577 was a conversion; the
 rate card says 0.0576.
 The test flow (two languages, at most two business messages to book) is
 to measure in the first real job.
+
+## Finishing pass (round 58)
+
+- Router in `SKILL.md` checked: every file in the pack is linked and no
+  link is dead. No file removed; no source line removed (every source
+  S1 to S43 is cited by a remaining file).
+- `docs/standards/skill-matrix-community-manager.md` is version 3: a
+  Taught in field on each of the 16 rows. No state changed.
+- Checked by automated readers: `validate-pack` (all checks pass),
+  `check-lines`, and the tool tests; no person has checked this pack.
+- Open: `playbooks/source-and-brief-ugc-creators.md` line 31 says a
+  person approves the shortlist; left as written, reported to the lead.
