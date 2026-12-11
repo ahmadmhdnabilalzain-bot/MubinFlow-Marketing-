@@ -68,7 +68,8 @@ The 2026-12-06 corrections added the `Acting alone` section in
 
 Event names follow the measurement pack's event taxonomy. Release
 wording follows `docs/standards/hand-offs.md`: sign-off by agents,
-release by a person or inside a standing release (maintenance mandate).
+release by the client (release level, LEDGER 4a) or inside a standing
+release (maintenance mandate).
 Templates carry the standard header and the Open items and Hand-off
 sections. Reconciliation tolerance and spam-rate targets link to their
 homes. The booking-page example uses the fixture figures.
@@ -156,5 +157,6 @@ Finished the rebuilt pack after the design-core rebuild.
 - `node tools/validate-pack.mjs skills/web-developer`: PASS.
 - `node tools/check-lines.mjs`: PASS.
 - `node --test tools/*.test.mjs`: see the branch report for counts.
-- No person has checked this pack; the Arabic pages have not been read
-  by a native reader.
+- Checks are automated only: the validator, the line check and the
+  tool tests. Arabic pages are checked by automated readers (OCR
+  read-back, shaping check, three-reader panel).

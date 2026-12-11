@@ -63,8 +63,9 @@ up 96% of detected errors. [S11] Fix them first.
 ## Tools
 
 An automated checker (axe, WAVE, Lighthouse accessibility audit) plus a
-manual pass: keyboard, 200% zoom and a screen reader on phone (VoiceOver
-or TalkBack). Record what you used in the `qa-report`.
+scripted pass: the keyboard walk in `packages/site-judge`;
+no screen-reader tool exists, so none is claimed. Record what you used
+in the `qa-report`.
 
 ```html
 <label for="phone">Mobile number</label>

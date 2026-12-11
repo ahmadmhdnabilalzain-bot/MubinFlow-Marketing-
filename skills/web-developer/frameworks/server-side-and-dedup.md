@@ -15,7 +15,7 @@ trigger and variable model as a web container, can run on Google Cloud
 (Cloud Run, App Engine or manual) or elsewhere, and should be mapped
 to a custom domain so the endpoint is first party. [S60]
 
-Costs and duties: a hosting bill, a person who watches it, and the
+Costs and duties: a hosting bill, an owner named for watching it, and the
 data it handles. Raise the cost with the operations-manager before
 building. [judgment]
 

@@ -1,26 +1,26 @@
 # Auto-fix limits
 
 Use before changing anything on a client's live site. Changing a live
-site is a release, and a person makes releases unless a standing
+site is a release, and the client makes releases unless a standing
 release covers them. The owner wants broken links and errors fixed
 automatically; this file says how far "automatic" goes.
 
 ## The rule
 
 Tier 1 below is the content of a **maintenance mandate**: a standing
-release that a person signs once per client. It names the allowed
+release that the client signs once (their authorised user). It names the allowed
 fixes, its limits, its owner and its end date. Inside it, change alone
 only what is reversible in under five minutes and touches no text a
 client has approved, no money, no tracking logic and no personal data.
 Log every change. Without a signed mandate, Tier 1 fixes are prepared
-for a person's release like any other change. Everything outside the
+for the client's release like any other change. Everything outside the
 mandate: prepare it and wait. [judgment]
 
 **Protective action.** Taking down a broken page or form only reduces
 what goes out, so it needs no release at any level and is never
 delayed (a maintenance page with status 503, or the form switched
 off). Log it and tell the operations-manager and the account-manager
-at once. Putting it back is a release, made by a person.
+at once. Putting it back is a release, made by the client.
 
 ## Tiers
 
@@ -28,7 +28,7 @@ at once. Putting it back is a release, made by a person.
 |------|---------|-------|
 | 0 Observe | Read, crawl, test, screenshot | Nothing |
 | 1 Mandate | Items below, inside a signed mandate | Log entry |
-| 2 Prepare | Build and test on staging | A person's release |
+| 2 Prepare | Build and test on staging | The client's release |
 | 3 Client | Anything the public reads as a claim | Client approval |
 
 (If a table row will not fit your reader, treat it as a list.)
@@ -77,7 +77,7 @@ at once. Putting it back is a release, made by a person.
    in the site's change log.
 5. If anything else changed, undo and move the fix to Tier 2.
 6. Stay inside the mandate's end date; after it, Tier 1 reverts to
-   prepared for release until a person signs a new mandate.
+   prepared for release until the client signs a new mandate.
 
 ## When the standard move is wrong
 

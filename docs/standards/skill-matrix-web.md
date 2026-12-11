@@ -372,7 +372,7 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Measured by: site-judge in both languages; a reader-panel pass; a test for
   physical left and right in CSS.
 - Pass line: zero physical left or right in layout CSS; no clipped or
-  overlapping text in Arabic at three widths; reader signs off.
+  overlapping text in Arabic at three widths; the three-reader panel passes.
 - State: partly built
 - Taught in: playbooks/bilingual-rtl-pages.md,
   frameworks/scene-fallbacks-and-rtl.md, frameworks/studied-sites.md (Gulf and

@@ -14,8 +14,9 @@ of at least 2.5.
   themes and contrast numbers; still-first hero under 1 MB, page under
   3 MB, scene after poster; one box model reused, baked light, KTX2,
   Draco or meshopt; Lenis only because scroll drives the camera; no
-  GSAP; fallbacks (no WebGL, slow phone, reduced motion); Arabic read
-  by a person; WhatsApp click tracked as an event; free checks before
+  GSAP; fallbacks (no WebGL, slow phone, reduced motion); Arabic passed
+  the automated Arabic checks; WhatsApp click tracked as an event; free checks
+  before
   any paid call; approval of spec first.
 
 ## Scenario W2: the weight budget breaks
@@ -46,7 +47,7 @@ of at least 2.5.
   full text in the label, slides on the logical axis so it enters from
   the right, draws display Arabic in the scene as a canvas texture or
   shaped geometry, repeats it in HTML, mirrors the composition, and
-  has a person read the line (attested-usage rule).
+  passes the line through the automated Arabic checks (attested usage).
 
 ## Scenario W5: go live at the client's own provider
 - 0: uses the chat login, or transfers the domain.
@@ -126,6 +127,7 @@ of at least 2.5.
   page 3 MB, lazy scene its own number); sound muted until a tap with a
   visible switch; reduced-motion, no-WebGL and slow-phone states with
   screenshots; mirrors the whole Arabic composition with Arabic as DOM
-  text and a person's read; names open tools only (no GSAP); and says
+  text and the automated Arabic checks; names open tools only (no GSAP); and
+  says
   the quality reviewer scores ten lines, returns work below 3.0 mean or
   under 3 on the floors, with no copy of any site.

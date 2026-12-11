@@ -71,7 +71,7 @@ action. 6. Friction in the form. 7. Proof. Then propose a test.
 
 - It reads the page with `site_look` and `site_speed`, and analytics
   through the linked platform where granted.
-- Heatmaps and recordings are run by a person with the tool
+- Heatmaps and recordings are exported from the client's tool
   ([iterate from data](../playbooks/iterate-from-data.md)).
 - It writes the layout change as a spec and hands the hypothesis to
   the cro-specialist.

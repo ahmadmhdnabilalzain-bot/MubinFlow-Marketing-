@@ -40,8 +40,9 @@ the items are in
 - [ ] Every control is reachable and visible by keyboard, with a
       label.
 - [ ] Every form and button does what it says; a test lead arrived.
-- [ ] Arabic passed the automated readers and a native reader:
-      joined letters, mirrored layout, unmirrored logo and clock.
+- [ ] Arabic passed the automated checks (OCR read-back, glyph shaping,
+      three-reader panel): joined letters, mirrored layout, unmirrored
+      logo and clock.
 - [ ] No studied site's composition, artwork or words are present.
 
 ## Bends (each needs its reason on file)

@@ -59,7 +59,9 @@ If a table row is cut off by your reader, read each row as
   or far from the server. Check time to first byte and server
   location first. [S3]
 - Field data missing: low-traffic URLs fall back to origin-level
-  data and may show none; use lab data plus a real-device test. [S5]
+  data and may show none; use lab data plus `packages/web-capture` phone runs
+  (emulated,
+  not a real handset; say so). [S5]
 - Chasing the 100 score: stop at all three vitals good plus the
   business metrics steady. Extra points cost build time, not revenue.
   [judgment]

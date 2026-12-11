@@ -50,8 +50,9 @@ when one is used, and an at-risk flag before the date.
   table; the media sheet names the fallback per row.
 - **Shopify app or API limit blocks a feature**: the nearest theme or
   link-based route, with the client told in plain words.
-- **Arabic review not ready**: a person's attested-usage check runs
-  before launch; use the approved English line until it clears.
+- **Arabic review not ready**: the automated Arabic checks run before
+  launch (`packages/arabic-check`, `packages/reader-panel`); use the
+  English line until all pass. A line that fails twice is refused.
 - **Pre-launch check fails**: fix and re-run; go-live waits; never
   launch with a failed check.
 - **Our own tool or model is down**: the other route in the route

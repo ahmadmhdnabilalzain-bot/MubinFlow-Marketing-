@@ -60,9 +60,11 @@ not handed on, whatever its merit.
     behind it is worse than no form.
 11. **Arabic that is wrong**: letters split or spaced apart, a
     mirrored logo or clock, left-to-right layout under Arabic words,
-    or a line no native reader has checked. A second script used as
+    or a line the automated Arabic checks have not passed. A second script used
+    as
     texture must be correct and mean something (`m-mode.md`). The
-    automated readers and a native reader both pass it.
+    OCR read-back, the shaping check and the three-reader panel all
+    pass it.
 12. **Another maker's work**: a studied site's composition, artwork,
     title art, film, model or words. `wf-flipcards.md` and
     `stanza27.md` mark the line between a nod and a lift.

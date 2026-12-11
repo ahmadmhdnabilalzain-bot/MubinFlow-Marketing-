@@ -30,7 +30,7 @@ own build after a night away. Each item passes or fails on evidence.
 - [ ] Backups run and a restore was tested this quarter.
 - [ ] Updates current; unused plugins removed; admin users named.
 - [ ] Certificate and domain expiry alerts exist.
-- [ ] Monitoring alerts reach a person.
+- [ ] Monitoring alerts reach the client's named contact.
 - [ ] Hand-over notes exist and are dated.
 
 ## Verdict

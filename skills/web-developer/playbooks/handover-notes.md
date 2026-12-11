@@ -12,7 +12,7 @@ you, attached to the `landing-page-build`.
 
 1. **Write for the reader.** Name the person (Faisal at Sahaab, Mariam at
    Daleel) and what they must do, in plain words, English and Arabic
-   if they read Arabic. Done when a person who did not build the page
+   if they read Arabic. Done when a reader who did not build the page
    can follow each task.
 2. **Include these sections:**
    1. What was built and where it lives (URLs, hosting, platform,

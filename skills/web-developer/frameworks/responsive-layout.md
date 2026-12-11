@@ -73,10 +73,11 @@ Verified: 2026-12-10
 
 - Screens: `site_look` with `view` set to `desktop` and `mobile`
   gives pictures and measured facts for one page each.
-- Responsive previews in Figma, Webflow, Framer: a person with the
-  tool runs them from the agent's width list and checks.
-- Real devices: not available to the agent; ask for a client or agency
-  device check on one iPhone, one mid-range Android.
+- Responsive previews in Figma, Webflow, Framer: `packages/site-judge` and
+  `packages/web-capture` run the agent's width list instead.
+- Real devices: not available to the agent; use the emulated phone runs of
+  `packages/web-capture` (touch, phone
+  agent) and say that no real handset was used.
 
 ## Failure modes
 

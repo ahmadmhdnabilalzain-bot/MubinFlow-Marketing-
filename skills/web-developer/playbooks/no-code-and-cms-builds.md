@@ -88,7 +88,8 @@ Tracking, limits and API facts per builder are in
 - It can inspect the live result (`site_look`, `site_survey`,
   `site_speed`) and read platform APIs where a linked platform is
   granted read access.
-- Publishing or any live change waits for a person's release.
+- Publishing or any live change waits for the client's release (release level,
+  LEDGER 4a).
 
 ## Failure modes
 

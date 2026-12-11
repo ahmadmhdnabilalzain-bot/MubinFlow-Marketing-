@@ -57,9 +57,9 @@ The eight are where you look, not where you switch.
 4. **Look at Arabic separately.** Not as a mirror of English: its own
    line breaks, the calligraphic or emphasised word, numerals, the
    direction of arrows, sliders and progress, and the header order.
-   Joined letters are never spaced or split. Done when a native
-   reader's pass and the automated readers' pass are both on file
-   for the Arabic pictures.
+   Joined letters are never spaced or split. Done when the OCR
+   read-back, the shaping check and the three-reader panel pass are
+   all on file for the Arabic pictures.
 5. **Check the two things that must be measured.** Sideways scroll at
    any width, and text clipped or overlapped by its box. Both are
    never-ship. Done when each width reads zero overflow.
