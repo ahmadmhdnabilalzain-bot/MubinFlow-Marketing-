@@ -80,6 +80,7 @@ Default level 1 until a person sets a wider one.
 ## Router
 
 Playbooks:
+- [Site audit](playbooks/site-audit-fix-list.md): read when `audit.json` comes.
 - [Build the sheet](playbooks/build-arabic-brand-sheet.md):
   read when the brief is signed off.
 - [Written copy](playbooks/review-written-copy.md):

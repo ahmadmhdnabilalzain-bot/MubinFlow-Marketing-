@@ -79,6 +79,7 @@ The client's switch sets the level (1 by default, 2 when off).
 ## Router
 ### Playbooks
 - [Technical audit](playbooks/seo-audit-run.md): read to run an audit.
+- [Site audit](playbooks/read-site-audit.md): read when `audit.json` comes.
 - [Keyword research](playbooks/keyword-research.md): read for `keyword-map`.
 - [On-page change set](playbooks/on-page-change-set.md): read for changes.
 - [Content gap and brief](playbooks/content-gap-brief.md): read to brief copy.

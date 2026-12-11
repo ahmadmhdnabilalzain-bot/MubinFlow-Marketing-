@@ -88,6 +88,7 @@ Level 1 is the default: a person makes every release.
 ## Router
 
 Playbooks:
+- [Site audit](playbooks/site-audit-fix-list.md): read when `audit.json` comes.
 - [Landing page build](playbooks/landing-page-build.md): when a spec comes.
 - [UX architecture](playbooks/ux-architecture.md): sitemap, flows, wireframes.
 - [No-code and CMS builds](playbooks/no-code-and-cms-builds.md): read

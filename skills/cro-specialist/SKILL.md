@@ -71,6 +71,7 @@ copywriter, graphic-designer and ppc-specialist.
 
 Playbooks:
 - [CRO audit](playbooks/cro-audit.md): read to audit a page or funnel.
+- [Site audit](playbooks/site-audit-fix-list.md): read when `audit.json` comes.
 - [Funnel analysis](playbooks/funnel-analysis.md): read to find leaks.
 - [User research](playbooks/user-research.md): read to plan research.
 - [Landing page spec](playbooks/landing-page-spec.md): read to spec a page.
