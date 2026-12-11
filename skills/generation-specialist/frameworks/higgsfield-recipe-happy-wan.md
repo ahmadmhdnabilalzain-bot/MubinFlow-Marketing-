@@ -92,11 +92,12 @@ Changing the product, the room or the length changes the spec only.
 - Fields: `mode` `generate`, `image_references` (up to 50) and no
   `start_image`; 1080p; `aspect_ratio` set; `generate_audio` false
   per shot when voice and bed are laid in post (happy-wan-api.md).
-- Prime is unproven, so the first test is one shot on standard and
-  one on Prime at these settings, `served_model` read on each.
-- Two joins to compare on the hardest shot: open each shot on its
-  accepted still (references repeated), or `video_extend` from the
-  accepted clip. Keep the one whose first and last frames match.
+- Prime is unproven: use standard, the dated route, and read
+  `served_model` on the delivery render. No paid side-by-side test
+  (4eb); Prime is used only once a dated source shows it is better.
+- The join: open each shot on its accepted still (references
+  repeated), chosen free on the storyboard; `video_extend` only when
+  a shot must continue a move. One render per shot (4eb).
 - Quote: maker USD 0.05 to 0.28 a second (45 s at 1080p USD 9.00,
   Prime 12.60); on Higgsfield 33.75 credits per 5 s, about 304 for
   45 s (`../../higgsfield/pricing-and-estimates.md`).

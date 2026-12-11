@@ -113,7 +113,8 @@ Source: `docs/benchmarks/makers/finish-sync.md`; no paid call (4cy).
   `Idempotency-Key` returns the same job; fix the input, new key.
 - Refuse: animals and non-human faces; faces too small; a mouth
   hidden; no real speaking motion (`lipsync-2` and `-pro`). Profile
-  views are fair on `sync-3` only and still need a proof clip.
+  views are fair on `sync-3` only; check the face size and angle on
+  the free still first, and choose a front view when in doubt (4eb).
 - Plan length: 1 minute on Hobbyist, which also watermarks.
 
 ## Decision points
