@@ -3,8 +3,8 @@
 Verified: 2026-12-11. Rules of the regulator and the platform belong
 to the [compliance](../../compliance/SKILL.md) pack; guidance for
 marketers, not legal advice. Medical advertising on social media sits
-under the health regulator's standards [S42]. You do not clear claims. You make sure
-no claim goes live without its approver, and that the client knows
+under the health regulator's standards [S42]. You do not clear
+claims. You make sure no claim goes live without its approver, and that the client knows
 the dates that follow.
 
 ## When to use, and when not
