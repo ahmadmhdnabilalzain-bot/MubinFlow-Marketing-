@@ -24,3 +24,4 @@ export {
 export {
   MORE_PRICES, priceRecord, rowFor, stale, type PriceRecord,
 } from "./retry-price";
+export { localFiles } from "./local-files";
