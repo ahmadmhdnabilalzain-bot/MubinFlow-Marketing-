@@ -19,6 +19,8 @@ export const MarketingChangesIn = z.strictObject({
       period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).optional(),
       key: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,79}$/).optional() }),
   ]),
+  /** The kind of a piece's change; a document's has none. */
+  revision: z.enum(["minor", "full"]).optional(),
   wordsData: marketingData(2000).refine(
     (v) => !marketingLooksLikeCardNumber(v),
     { message: MARKETING_CARD_ISSUE }),

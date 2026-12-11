@@ -6,7 +6,7 @@ import {
   marketingMeter, marketingOrchestrator,
 } from "@payroll/marketing/marketing";
 import {
-  figuresJobs, unjoinedJobs, type JobPorts, type ServiceHost,
+  figuresJobs, spendGates, unjoinedJobs, type JobPorts, type ServiceHost,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { budgetWait } from "./budget";
@@ -17,9 +17,11 @@ import { studyJobs } from "./study";
 /** The service's host: walks use the host's queued runner. */
 export function serviceHost(h: ProdHost): ServiceHost {
   const meter = marketingMeter(h.ports, h.operator.read);
+  const gate = spendGates(h.ports.store, h.time.ms).walk;
   const orchestrator = (owner: string, maxRuns: number, parallel: number) =>
     marketingOrchestrator(h.ports, { run: h.capabilities.run,
-      tools: h.queue.tools, meter }, { owner, maxRuns, leaseSeconds: 60,
+      tools: h.queue.tools, meter, maySpend: gate }, { owner, maxRuns,
+      leaseSeconds: 60,
       parallel, quietBound: true });
   return {
     ports: h.ports, run: h.capabilities.run,
@@ -43,7 +45,8 @@ export function serviceHost(h: ProdHost): ServiceHost {
     },
     busy: async () => (await h.db.query("select distinct client from "
       + "queue_units where kind = 'agent-run' and (state in ('queued', "
-      + "'running') or (state = 'held' and held_reason like 'budget:%'))"))
+      + "'running') or (state = 'held' and (held_reason like 'budget:%' "
+      + "or held_reason like 'payment:%')))"))
       .rows.map((x) => String(x.client)),
     runDue: async () => {
       const all = await h.ports.store.operatorViewClientIds();

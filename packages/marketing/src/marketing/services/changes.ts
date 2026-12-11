@@ -94,6 +94,8 @@ async function ask(p: Ports, input: unknown):
       client: i.client, by: seat.signer, about: i.about.type === "piece"
         ? { type: "piece", post: moved.post, action: i.about.action }
         : i.about,
+      ...(i.revision && i.about.type === "piece"
+        ? { revision: i.revision } : {}),
       wordsData: i.wordsData, at: seat.now });
     return w.ok || w.code === "exists" ? marketingOk({})
       : marketingActRefuse("store-failed", w.message);

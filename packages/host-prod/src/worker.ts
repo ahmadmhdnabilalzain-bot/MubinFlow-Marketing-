@@ -3,8 +3,12 @@
 // against one database: units are taken with a lease, and the service
 // holds a client with a lease of its own. The process also raises the
 // alarm and alert passes by the clock, each once for its slot.
-import { intervalBeat, runWorker } from "@payroll/marketing-queue";
-import { createService } from "@payroll/marketing-worker-service";
+import {
+  intervalBeat, releasePaidHeld, runWorker,
+} from "@payroll/marketing-queue";
+import {
+  createService, spendGates,
+} from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { releaseBudgetHeld } from "./budget";
 import { pgRecords } from "./kv";
@@ -16,6 +20,8 @@ const MIN = 60_000;
  * (for the whole host), an alarm pass each hour for every client. */
 export async function putPasses(h: ProdHost, now = h.time.ms()) {
   await releaseBudgetHeld(h, now);
+  await releasePaidHeld(h.db, () => now,
+    spendGates(h.ports.store, () => now).unit);
   const slot = new Date(now).toISOString();
   await h.queue.enqueue({ client: "host", kind: "alert-pass",
     key: `alert:${slot.slice(0, 16)}` });
@@ -50,6 +56,7 @@ export async function serveWorker(h: ProdHost, signal: AbortSignal,
     runWorker({ db: h.db, now, handlers: h.queue.handlers, id,
       slots: h.config.queue.slots, idleMs: h.config.queue.idleMs,
       budgetFallback: h.config.queue.dailyBudgetMicros,
+      maySpend: spendGates(h.ports.store, now).unit,
       settings: h.queue.settings, beat: intervalBeat(h.db, now,
         h.queue.settings) }, signal),
     service.run(signal), passes]);
