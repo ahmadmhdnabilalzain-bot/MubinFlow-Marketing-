@@ -937,7 +937,7 @@ tools:
             send-survey-or-message, change-claim-price-or-legal-wording,
             spend-extra-for-tests, restart-stopped-test,
             re-export-signed-off-asset, re-export-signed-off-logo,
-            approve-major-strategy, send-escalation-reply,
+            hand-over-logo-files, approve-major-strategy, send-escalation-reply,
             send-proposal-price-or-contract-term, send-invoice-reminder,
             send-monthly-scorecard-to-owner, spend-above-client-budget,
             issue-partner-or-press-statement, send-routine-weekly-report,

@@ -21,7 +21,8 @@ as data); the route's scope variables
 2. Any variable missing: stop. Send the account manager the exact
    questions and do not price. A thin inquiry is asked, never
    guessed. Done when the list is whole.
-3. Build the sheet from the route's costed files, with the order
+3. Build the sheet from the route's lines
+   ([route lines](../frameworks/service-route-lines.md)), with the order
    header: route, rounds sold (one), the apart lines. Done when every
    line is dated as in any sheet.
 4. Cost the one sold revision round as its own block. Done when the

@@ -1,6 +1,6 @@
 # The product policy map, part 3
 
-Part 3 of 7.
+Part 3 of 8.
 
 #### `process-unsubscribes-and-suppression`
 Honour an unsubscribe or do-not-contact request at once
@@ -158,6 +158,12 @@ Agent: logo-designer. Kind: internal. In product: yes.
 Cells: level 0 person, level 1 person, level 2 standing.
 Standing release: template-reexport-rules. Person: client.
 
+#### `hand-over-logo-files`
+Hand over the signed-off logo files to the client
+Agent: logo-designer. Kind: sent-to-client. In product: yes.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none. Person: client.
+
 ### business-kit-designer
 
 #### `re-export-signed-off-kit-item`
@@ -277,9 +283,3 @@ Reminder and invitation templates.
 Agent: account-manager. In product: no.
 Based on: none. From level 2.
 Must state: signed wording, recipients, limits, owner, end date.
-
-#### `invoice-chase-release`
-Invoice chase ladder.
-Agent: managing-director. In product: no.
-Based on: none. From level 2.
-Must state: ladder to day 15, wording, recipients, owner, limits, end date.

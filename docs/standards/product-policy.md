@@ -7,7 +7,7 @@ Each action class says who may carry it out at each level: `alone`,
 `In product: no` is the agency's own sales, staffing, tooling and
 billing, which the product does not do.
 
-Part 1 of 7.
+Part 1 of 8.
 
 ## Action classes
 

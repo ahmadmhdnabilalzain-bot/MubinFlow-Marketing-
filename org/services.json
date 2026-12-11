@@ -211,7 +211,7 @@
       "id": "logo",
       "name": "Logo and identity",
       "lead": "logo-designer",
-      "available": false,
+      "available": true,
       "services": [
         "always",
         "logo-identity",

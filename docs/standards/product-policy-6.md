@@ -1,6 +1,41 @@
 # The product policy map, part 6
 
-Part 6 of 7.
+Part 6 of 8.
+
+#### `piece-is-video`
+Row: production-plan needs video-brief (signed-off).
+When: the piece is a video.
+Holds when in scope: the producing agent only.
+
+#### `piece-carries-arabic`
+Row: production-plan needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
+#### `piece-carries-arabic`
+Row: generation-plan needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
+#### `piece-is-generated`
+Row: rough-cut needs generation-plan (signed-off).
+When: the piece is generated.
+Holds when in scope: the producing agent only.
+
+#### `piece-needs-compositing`
+Row: video-deliverable needs composite-pass (draft).
+When: the production plan declares compositing.
+Holds when in scope: the producing agent only.
+
+#### `asset-carries-copy`
+Row: video-deliverable needs copy-deliverable (draft).
+When: the asset carries copy.
+Holds when in scope: the producing agent only.
+
+#### `piece-carries-arabic`
+Row: video-deliverable needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
 
 #### `piece-carries-arabic`
 Row: content-calendar needs arabic-brand-sheet (signed-off).
@@ -239,7 +274,7 @@ Needs: creative-brief, creative-direction, brand-guidelines, arabic-brand-sheet
 Service: always. Cadence: per-campaign.
 Client approval: unless-standing, waived by released-content-calendar,
 released-paid-plan. Release: yes, by person.
-Screen: batch.
+Screen: batch, handover.
 Needs: creative-brief, creative-direction, brand-guidelines, copy-deliverable
 (asset-carries-copy), generation-plan (piece-is-generated), arabic-brand-sheet
 (piece-carries-arabic), logo-routes (logo-sold-alone).
@@ -250,33 +285,3 @@ Client approval: none. Release: no.
 Screen: none.
 Needs: creative-brief, video-brief (piece-is-video), arabic-brand-sheet
 (piece-carries-arabic).
-
-#### `generation-plan`
-Service: always. Cadence: per-campaign.
-Client approval: none. Release: no.
-Screen: none.
-Needs: production-plan, arabic-brand-sheet (piece-carries-arabic).
-
-#### `rough-cut`
-Service: always. Cadence: per-campaign.
-Client approval: none. Release: no.
-Screen: none.
-Needs: production-plan, generation-plan (piece-is-generated).
-
-#### `grade-pass`
-Service: always. Cadence: per-campaign.
-Client approval: none. Release: no.
-Screen: none.
-Needs: rough-cut.
-
-#### `sound-pass`
-Service: always. Cadence: per-campaign.
-Client approval: none. Release: no.
-Screen: none.
-Needs: rough-cut.
-
-#### `composite-pass`
-Service: always. Cadence: per-campaign.
-Client approval: none. Release: no.
-Screen: none.
-Needs: rough-cut.

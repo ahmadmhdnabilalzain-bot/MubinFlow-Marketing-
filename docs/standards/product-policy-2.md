@@ -1,6 +1,6 @@
 # The product policy map, part 2
 
-Part 2 of 7.
+Part 2 of 8.
 
 ### creative-director
 

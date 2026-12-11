@@ -1,6 +1,15 @@
 # The product policy map, part 5
 
-Part 5 of 7.
+Part 5 of 8.
+
+#### `flagged`
+Performed by: the person the held item names.
+Release or refuse one held item, as the named person.
+Held by: never-automatic, platform-rule.
+
+#### `link`
+Performed by: the client.
+Link a platform; stores the consents the platform asks.
 
 #### `top-up`
 Performed by: the client.
@@ -12,6 +21,31 @@ Performed by: the client.
 undefined
 On is level 1, off is level 2; default on.
 Level 0: No approved plan, or paused by the client or the operator.
+
+#### `order`
+Performed by: the client.
+Gesture: approve.
+Approve plan and price; pay before work.
+Documents: service-plan (in-scope).
+Charges: service-price.
+
+#### `concepts`
+Performed by: the client.
+Gesture: choose.
+Choose a logo route; one free revision.
+Documents: logo-routes (in-scope).
+
+#### `handover`
+Performed by: the client.
+Gesture: release.
+Receive signed-off logo files; ask for a re-export.
+Documents: design-deliverable.
+Actions: hand-over-logo-files, re-export-signed-off-logo.
+
+#### `status`
+Performed by: the client.
+Read the weekly update on a paid order.
+Shows: service-update.
 
 ## Services
 
@@ -250,38 +284,3 @@ Holds when in scope: the released plan says so.
 Row: design-deliverable needs logo-routes (signed-off).
 When: the client bought a logo alone.
 Holds when in scope: logo-identity.
-
-#### `piece-is-video`
-Row: production-plan needs video-brief (signed-off).
-When: the piece is a video.
-Holds when in scope: the producing agent only.
-
-#### `piece-carries-arabic`
-Row: production-plan needs arabic-brand-sheet (signed-off).
-When: the piece carries Arabic.
-Holds when in scope: the released plan says so.
-
-#### `piece-carries-arabic`
-Row: generation-plan needs arabic-brand-sheet (signed-off).
-When: the piece carries Arabic.
-Holds when in scope: the released plan says so.
-
-#### `piece-is-generated`
-Row: rough-cut needs generation-plan (signed-off).
-When: the piece is generated.
-Holds when in scope: the producing agent only.
-
-#### `piece-needs-compositing`
-Row: video-deliverable needs composite-pass (draft).
-When: the production plan declares compositing.
-Holds when in scope: the producing agent only.
-
-#### `asset-carries-copy`
-Row: video-deliverable needs copy-deliverable (draft).
-When: the asset carries copy.
-Holds when in scope: the producing agent only.
-
-#### `piece-carries-arabic`
-Row: video-deliverable needs arabic-brand-sheet (signed-off).
-When: the piece carries Arabic.
-Holds when in scope: the released plan says so.

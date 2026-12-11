@@ -931,7 +931,7 @@ tools:
             send-survey-or-message, change-claim-price-or-legal-wording,
             spend-extra-for-tests, restart-stopped-test,
             re-export-signed-off-asset, re-export-signed-off-logo,
-            approve-major-strategy, send-escalation-reply,
+            hand-over-logo-files, approve-major-strategy, send-escalation-reply,
             send-proposal-price-or-contract-term, send-invoice-reminder,
             send-monthly-scorecard-to-owner, spend-above-client-budget,
             issue-partner-or-press-statement, send-routine-weekly-report,
@@ -4244,6 +4244,10 @@ the release.
   format (internal)
   - level 0: person; level 1: person; level 2: standing
   - standing release: `template-reexport-rules`
+  - where a person releases: client
+- `hand-over-logo-files`: Hand over the signed-off logo files to the client
+  (sent-to-client)
+  - level 0: person; level 1: person; level 2: person
   - where a person releases: client
 
 Open to every role, alone at every level: `read-analyse-and-draft`,
