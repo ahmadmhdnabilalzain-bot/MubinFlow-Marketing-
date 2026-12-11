@@ -46,3 +46,23 @@ and `org/`; name every file you change and why.
 Done when: the new test passes; `pnpm -r typecheck` exits 0; the
 vitest suites of every package you touched pass; `npm run gen` leaves
 no diff; `node tools/check-lines.mjs` passes. 150 minutes.
+
+## RT1. Two runtime defects the proof builders found
+
+Files: `packages/site-runtime/src/scroll/clip-reveal.ts`, its tests,
+and `packages/site-judge/src/cli.ts` with its tests.
+
+1. `mountClipReveal` never fires: an element clipped to
+   `inset(100% 0 0)` is never reported as intersecting, even 1.6 s
+   after being scrolled into view (a clipped box has no visible area
+   for IntersectionObserver). Observe an unclipped wrapper or the
+   layout box instead, keep the still form under reduced motion, and
+   add a browser test that scrolls to the element and sees it reveal,
+   in English and Arabic.
+2. `site-judge --out <relative path>` resolves against the
+   site-judge folder, not the caller's folder. Resolve relative build
+   and output paths against the directory the command was started
+   from (`INIT_CWD` under pnpm, else `process.cwd()`), with a test.
+
+Done when typecheck and vitest of both packages pass and
+`node tools/check-lines.mjs` passes. 60 minutes.
