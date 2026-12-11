@@ -11,7 +11,8 @@ import { conformClip } from "./conform";
 import { ffmpeg } from "./ff";
 import { layout, totalFrames } from "./layout";
 import { mixSound } from "./mix";
-import { checkNarration, type NarrationJoin, type NarrationTiming }
+import { gateRender } from "./render-gate";
+import type { NarrationJoin, NarrationTiming }
   from "./narration-join-check";
 import { loudnessOf, probeSource, type SourceInfo } from "./probe";
 import { videoTrack, type Refusal, type Timeline } from "./timeline";
@@ -102,13 +103,10 @@ export type RenderOptions = { base: string; work: string; mode: Mode;
 /** Renders a timeline. */
 export async function renderTimeline(t: Timeline, o: RenderOptions):
 Promise<Rendered | Refused> {
-  const nar = o.narration ? checkNarration(t, o.narration) : null;
-  if (nar && !nar.ok) return nar;
+  const gate = await gateRender(t, o);
+  if ("ok" in gate) return gate;
+  const { ctx } = gate;
   fs.mkdirSync(o.work, { recursive: true });
-  const ctx = await sources(t, o.base);
-  if ("ok" in ctx) return ctx;
-  const bad = checkRanges(t, ctx.infos);
-  if (bad.length) return { ok: false, refusals: bad };
   const placed = layout(t);
   const dir = path.join(o.work, "conformed");
   fs.mkdirSync(dir, { recursive: true });
@@ -128,8 +126,7 @@ Promise<Rendered | Refused> {
   fs.writeFileSync(file, JSON.stringify(comp));
   const film = path.join(o.work, "film.mp4");
   await marketingStudioRender(file, film, o.workers ?? 3);
-  return finish(t, o, film, placed, total,
-    nar?.ok ? nar.timing : []);
+  return finish(t, o, film, placed, total, gate.voices);
 }
 
 async function finish(t: Timeline, o: RenderOptions, film: string,

@@ -15,7 +15,8 @@ import { writeOcio } from "./blender-ocio";
 import type { FinishingEngine } from "./finishing";
 import { ffmpeg } from "./ff";
 import { loudnessOf } from "./probe";
-import { checkRanges, sources, type Ctx, type EngineTag, type Refused,
+import { gateRender } from "./render-gate";
+import { type Ctx, type EngineTag, type Refused,
   type Rendered, type RenderOptions } from "./render";
 import { layout, totalFrames } from "./layout";
 import type { Timeline } from "./timeline";
@@ -111,11 +112,10 @@ async function render(t: Timeline, ro: RenderOptions, o: BlenderOptions,
   if (!py) return { ok: false, refusals: [{ where: "blender", message:
     "Blender (bpy) not found: run packages/studio/three-d/scripts/"
     + "install-blender.sh or set MARKETING_BPY_PYTHON" }] };
+  const gate = await gateRender(t, ro);
+  if ("ok" in gate) return gate;
+  const { ctx } = gate;
   fs.mkdirSync(ro.work, { recursive: true });
-  const ctx = await sources(t, ro.base);
-  if ("ok" in ctx) return ctx;
-  const bad = checkRanges(t, ctx.infos);
-  if (bad.length) return { ok: false, refusals: bad };
   const gpus = o.gpu === "off" ? [] : listGpus();
   const draft = ro.mode === "draft";
   const stills = ro.mode === "stills" ? (ro.times ?? []).map((s) =>
