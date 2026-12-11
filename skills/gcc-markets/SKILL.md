@@ -34,7 +34,8 @@ planning and never says following it makes a client compliant.
 4. Creator rules differ per market. Never use one market's licence as
    evidence in another.
 5. Anything legal ends with the line "Guidance for marketers, not legal
-   advice" and goes to counsel before release.
+   advice"; a legal question is not answered here and is the
+   client's to take to its own counsel.
 
 ## Principles
 

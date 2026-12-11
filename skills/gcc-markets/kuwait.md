@@ -55,7 +55,9 @@ deadline without a licence clause [judgment].
 ## Language and tone [judgment]
 
 Kuwaiti Arabic has its own markers; write white dialect for national
-copy and use a Kuwaiti reviewer for creator scripts. Kuwait is a
+copy; creator scripts pass the Arabic checks (OCR read-back,
+shaping check, three-reader panel; LEDGER 4er) with Kuwaiti named as
+the market. Kuwait is a
 TikTok- and YouTube-heavy market on ad reach
 ([neighbouring markets](../uae-market/SKILL.md)).
 

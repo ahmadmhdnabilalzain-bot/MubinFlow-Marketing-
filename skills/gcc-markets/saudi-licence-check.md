@@ -35,9 +35,11 @@ Background and sources: [creator licence](saudi-creator-licence.md).
 8. Product approvals: if the product needs another authority's
    approval, hold the post until it is on file [S1].
 9. Content check: licensees follow the content, advert and age-rating
-   controls [S9]. Send copy to the Saudi market owner for a read
-   [judgment].
-10. Record the result on the creator file and release the post.
+   controls [S9]. Run the copy through the
+   [compliance](../compliance/SKILL.md) content check (checked by
+   automated readers) [judgment].
+10. Record the result on the creator file; the client releases the
+   post (release level, LEDGER 4a).
 
 ## Decision rules
 

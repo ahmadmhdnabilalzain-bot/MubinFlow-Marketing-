@@ -61,7 +61,8 @@ Platform reports credit sales that might have happened anyway.
    "to measure in the first real job"; no result exists yet.
 
 Stop the test if the SKU is out of stock or a sale starts. Pausing is a
-change a person releases.
+safe stop the agent may make; starting again is the client's
+release (release level, LEDGER 4a).
 
 ## Rank and ads
 

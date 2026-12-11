@@ -56,7 +56,8 @@ the page before a client document. Basics and the break-even sum are in
 - Sale Event Optimizer lets a person schedule a temporary rise in
   budget or bids for a named sale, optionally only for campaigns whose
   return on ad spend over 3, 7, 14 or 28 days meets a target; values
-  revert when the event ends. [S50] Draft the rule; the owner releases it.
+  revert when the event ends. [S50] Draft the rule; the client
+  releases it (release level, LEDGER 4a).
 
 ## Attribution and reading results
 

@@ -5,7 +5,8 @@ Verified: 2026-12-10
 Read when writing, reviewing or briefing Arabic copy, voiceover or creator
 scripts for Saudi audiences. No official source covers this topic: everything
 below is practitioner judgement, and Saudi-specific wording must pass the
-attested-usage check for a Saudi reader before release [judgment]. For UAE
+attested-usage check and the Arabic checks (LEDGER 4er) before
+release [judgment]. For UAE
 language choice see [uae-market languages](../uae-market/SKILL.md).
 
 ## The map [judgment]
@@ -42,7 +43,7 @@ language choice see [uae-market languages](../uae-market/SKILL.md).
 7. Voiceover: cast a Saudi voice for Saudi spots. A UAE voice is the
    most common reason a Saudi client rejects a cut.
 
-## Example word choices to test with a reviewer [unverified]
+## Example word choices to test with the panel [unverified]
 
 The differences below are common claims and must be attested in two dated Saudi
 public sources before use. Present them as a test list, not a guide.
@@ -56,5 +57,6 @@ public sources before use. Present them as a test list, not a guide.
 
 Send every Saudi Arabic deliverable to the Arabic editor role and name the
 target region in the request. The Arabic editor returns a pass or a list of
-changes. Done when there are no changes and the region is stated in the file
-name [judgment].
+changes. Then run the OCR read-back, the shaping check and the
+three-reader panel (LEDGER 4er). Done when there are no changes, all
+three pass and the region is stated in the file name [judgment].

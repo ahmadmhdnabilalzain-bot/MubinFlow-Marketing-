@@ -20,7 +20,7 @@ is the work in these galleries (LEDGER 4el).
 
 This library answers "how is it built". It does not answer "what
 should this client's site be": that judgement comes from the studied
-sites in `skills/taste/library/websites/` (read by eye, with the idea,
+sites in `skills/taste/library/websites/` (studied one by one, with the idea,
 the weak version and why each sells), reached through
 [taste](../taste/SKILL.md). Choose the idea and the materials there
 first; come here second, with a technique to look up. Starting here

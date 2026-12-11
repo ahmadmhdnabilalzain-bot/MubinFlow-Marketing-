@@ -36,4 +36,5 @@ validate-pack and check-lines pass on the branch.
 - Qatar individual creator fee, Bahrain status after October 2026,
   Oman's two regimes and the Kuwait executive regulations need
   re-checking.
-- Dialect word lists need a native reviewer.
+- Dialect word lists are checked by the Arabic checks (OCR read-back,
+  shaping check, three-reader panel; LEDGER 4er), not by a person.
