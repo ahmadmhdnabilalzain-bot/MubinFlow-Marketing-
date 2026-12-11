@@ -1,8 +1,10 @@
 # Verification note: motion-design
 
-What was built: the shared pack `skills/motion-design/` (router, 33
-topic files, sources) and `evals/motion-design/` (questions in two
-files, eleven scenarios, rubric). It is the home of motion craft as
+What was built: the shared pack `skills/motion-design/` (router, 53
+topic files, sources) and `evals/motion-design/` (questions, scenarios
+and rubrics for the craft, the judgement files and the media
+repositories). Round 56 checked the pack by automated readers only; no
+person has checked it. It is the home of motion craft as
 numbers for a code renderer or any animation tool; it points to
 video-editing, video-production, platform-specs, media-generation and
 the creative director for what they hold.
@@ -35,6 +37,15 @@ the creative director for what they hold.
 - Restraint: restraint.md.
 - Scoring, worked decisions, feedback notes: scoring-sheet.md,
   worked-decisions.md, worked-decisions-2.md, feedback-notes.md.
+- Judgement, studied pieces and templates: motion-judgement.md,
+  studied-motion.md, ideas-then-builds.md, two-candidates.md,
+  motion-html-templates.md, restraint.md, sample-patterns.md.
+- Methods: method.md, method-type.md, method-routes-and-faults.md,
+  method-arabic-and-gulf.md. The older worked-method file was removed
+  in round 56: worked-decisions.md and worked-decisions-2.md carry
+  the worked calls, and the router's definition of done carries the
+  hand-back list.
+- Code tools: toolbox.md and the tool-*.md files, repo-patterns.md.
 - Lessons of the first applied piece: vertical-composition.md,
   depth-and-richness.md, type-led-pieces.md,
   holds-and-ambient-motion.md, product-and-hook-frame.md,
