@@ -271,3 +271,9 @@ export {
 export {
   HF_CONNECTOR_ONLY, HF_TOOLS, isConnectorOnly,
 } from "./hf-tool-index";
+export { SYNC_PRICES, syncPriceOf } from "./prices-sync";
+export type { SyncPriceTable } from "./prices-sync";
+export { syncEstimate, syncQuote } from "./sync-cost";
+export { syncCreate, syncLipsync, syncPoll } from "./sync-call";
+export { openSyncKey } from "./sync-key";
+export { SyncRequest, syncModelOf } from "./sync-request";
