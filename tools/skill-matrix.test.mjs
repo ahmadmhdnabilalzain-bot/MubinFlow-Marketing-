@@ -5,10 +5,22 @@ import fs from 'node:fs';
 const FIELDS = ['Mastery', 'Proof task', 'Measured by', 'Pass line',
   'State', 'Backed by'];
 const STATES = ['built', 'partly built', 'not built'];
-const FILES = {
-  web: ['docs/standards/skill-matrix-web.md', 'W', 24],
-  logo: ['docs/standards/skill-matrix-logo.md', 'L', 11],
-};
+const DIR = 'docs/standards';
+// Fixed counts for the first two files; the rest are found on disk.
+const KNOWN = { web: ['W', 24], logo: ['L', 11] };
+
+export function matrixFiles() {
+  return fs.readdirSync(DIR)
+    .filter((f) => /^skill-matrix-[a-z0-9-]+\.md$/.test(f))
+    .sort()
+    .map((f) => [f.slice(13, -3), `${DIR}/${f}`]);
+}
+
+// The row id letters are those of the first row heading in the file.
+export function letterOf(file) {
+  const m = /^### ([A-Z]+)01\. /m.exec(fs.readFileSync(file, 'utf8'));
+  return m ? m[1] : null;
+}
 
 export function parse(file, letter) {
   const rows = [];
@@ -25,10 +37,17 @@ export function parse(file, letter) {
   return rows;
 }
 
-for (const [name, [file, letter, count]] of Object.entries(FILES)) {
-  const rows = parse(file, letter);
-  test(`${name} matrix: ${count} rows, ids in order`, () => {
-    assert.equal(rows.length, count);
+for (const [name, file] of matrixFiles()) {
+  const letter = letterOf(file) || '?';
+  const known = KNOWN[name];
+  const rows = letter === '?' ? [] : parse(file, letter);
+  test(`${name} matrix: rows, ids in order`, () => {
+    assert.notEqual(letter, '?', 'no row heading ending in 01');
+    if (known) {
+      assert.equal(letter, known[0]);
+      assert.equal(rows.length, known[1]);
+    }
+    assert.ok(rows.length >= 5, 'fewer than five rows');
     rows.forEach((r, i) => assert.equal(
       r.id, `${letter}${String(i + 1).padStart(2, '0')}`));
   });
