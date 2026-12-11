@@ -2921,3 +2921,18 @@ The owner's words are in
   rounds, traffic and capacity, and a standing rhythm per client.
   The lead builds the environment for this in our own code (4dg).
   Study and units in `docs/briefs/round-20.md`.
+
+### 4ds. Our own web reader, in place of Firecrawl (owner, 2026-12-11)
+
+- **Owner's words**: "Reverse engineer firecrawl. Find a way to build
+  something in the code that let the agent browse. Check github or any
+  source to build this feature"
+- **Meaning**: we build a reader of our own that does what we used
+  Firecrawl for: read any public page (rendered when it needs a
+  browser) into clean text, map a site, crawl a few pages, and read
+  PDFs. It uses the browser we already ship (`playwright-core`) and
+  open libraries under permissive licences. Firecrawl's own code is
+  AGPL: we study its public documents and API shape only and copy no
+  code. Search stays with the agents' built-in web search; a search
+  engine of our own would need a paid search API (an owner decision).
+  Brief `docs/briefs/round-22.md`.
