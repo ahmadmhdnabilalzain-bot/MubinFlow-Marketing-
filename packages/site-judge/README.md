@@ -48,3 +48,31 @@ upload size, with the buffer and texture counts under the 3D heading.
 WebGL size is the bytes the page uploads (buffers, textures), an
 estimate, not driver memory. Frame rate under software GL is lower than
 on a phone: read it as a comparison between builds.
+
+## Keyboard walk (`a11y`)
+
+An automated accessibility walk, in place of a person using a screen
+reader. It does a main task by keyboard alone (Tab, Shift+Tab, Enter,
+Space, arrows, Escape) and reads the accessibility tree at each stop.
+
+    pnpm --filter ./packages/site-judge judge a11y <build-dir|local-url> \
+      --task task.json [--json] [--out report.json]
+
+`task.json` is a list of steps: `{"go": "/book"}`,
+`{"activate": "Send request"}` (Tab to the control with that name, then
+Enter, or Space for a checkbox, radio or switch; `key` overrides),
+`{"fill": "Full name", "value": "Amal"}`, `{"press": "Escape"}` and
+`{"expect": "Request sent"}`. From code: `a11yWalk({ dir, task })`.
+
+Every check gives PASS or FAIL with the element. On each page reached:
+role and name of every control (from the accessibility tree), visible
+focus (measured: an outline, shadow, decoration or a colour change of
+contrast 1.2 or more between focused and not), Tab order (page order,
+no positive tabindex, no jump back up), Shift+Tab retracing it, every
+control reached, no focus trap, images with a text alternative, form
+fields with a label, headings in order with an h1, `lang` set. Under
+reduced motion: no endless animation or autoplay video. The task itself
+must complete (`task-complete`). Exit code 1 when any check fails.
+
+Transitions are switched off in the walk so focus styles are read at
+rest. Only addresses on this machine are reachable.

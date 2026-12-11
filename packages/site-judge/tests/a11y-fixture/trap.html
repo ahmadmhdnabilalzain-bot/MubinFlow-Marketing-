@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Trap</title></head>
+<body><h1>Trap</h1><a href="#" id="before">Before</a>
+<div id="box"><button id="b1">One</button>
+<button id="b2">Two</button></div>
+<button id="after">After</button>
+<script>
+document.getElementById("box").addEventListener("keydown", (e) => {
+  if (e.key === "Tab" && !e.shiftKey && e.target.id === "b2") {
+    e.preventDefault(); document.getElementById("b1").focus();
+  }
+});
+</script></body></html>
