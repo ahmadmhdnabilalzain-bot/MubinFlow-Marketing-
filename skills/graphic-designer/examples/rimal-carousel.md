@@ -25,6 +25,18 @@
 - Thumb-stop device: contrast plus a number on slide 1, because the
   audience of coffee drinkers aged 25 to 44 scrolls past studio shots.
 
+### Choice note
+
+- Idea: four minutes is all the box asks of an iftar, so the number is
+  the hero and the coffee is the frame.
+- Routes considered: the number on cream (built), the box on a
+  tabletop (built), a lantern and dune evening scene (not built).
+- Pick and runner-up: the number on cream; the tabletop was the
+  runner-up, since slide 1 read faster with a figure than with a
+  product shot. Studied files opened: studied social, studied profiles.
+- Default left: the lantern and dune Ramadan scene, struck because
+  every rival coffee brand ships it; the client's green and cream stay.
+
 ## Attention case
 
 The case is in the `creative-brief`; this document adds its own part.

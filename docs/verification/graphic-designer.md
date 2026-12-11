@@ -2,13 +2,20 @@
 
 ## What was built
 
-A role pack at `skills/graphic-designer/`: router, ten playbooks, seventeen
-frameworks, one template, two checklists, four worked examples, and the
-UAE, tools and sources files. Evals at `evals/graphic-designer/` with nine
-scenarios and a rubric.
+A role pack at `skills/graphic-designer/`: router, 24 playbooks, 46
+frameworks, three templates, two checklists, six worked examples, and
+the UAE, tools and sources files. Evals at `evals/graphic-designer/`
+hold questions, scenarios and rubrics, including paired judgement
+scenarios.
 
 ## Coverage map
 
+- Idea, routes and the choice note: `frameworks/make-then-filter.md`,
+  `templates/design-deliverable.md`, `checklists/pre-handoff.md`.
+- Studied work: `frameworks/studied-social.md`,
+  `frameworks/studied-cards.md`, `frameworks/studied-profiles.md`.
+- Small printed piece: `playbooks/small-printed-piece.md`.
+- Piece with pages: `playbooks/piece-with-pages.md`.
 - Social post and carousel: `playbooks/social-carousel.md`.
 - Paid ads and variation sets: `playbooks/paid-ads.md`,
   `frameworks/variations.md`.
@@ -106,3 +113,19 @@ Still to measure:
 - Pages still unread: Adobe help (refused), foundry
   specimens, the Khatt Foundation pages, Adobe and printer help
   pages. Khatt and one UAE printer page were read on a later date and cited.
+
+## Round 56 (2026-12-11)
+
+Wiring pass. The template gained a "Choice note" heading under
+Summary (idea, routes considered, pick and runner-up, default left),
+and the four design-deliverable examples carry one, so the example
+check still passes. The older files were each read against the
+judgement files; none is wholly covered by a newer one, so none was
+removed. The router and sources are unchanged in content. The skill
+matrix was rewritten with rows G18 to G20 for the judgement skills.
+
+Checks run: validate-pack, check-lines, the tool tests and the
+contract's template and example map tests, all by automated readers
+and tools; no claim is made that a person checked anything. The two
+content-calendar map tests fail before and after this change and
+belong to another unit.
