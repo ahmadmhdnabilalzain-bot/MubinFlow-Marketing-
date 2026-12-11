@@ -14,7 +14,7 @@ describe("the prompt and tools", () => {
       const { host } = fakeHost();
       await runner.run(TASK.client, { task: TASK, tools: host });
       const r = s.seen[0]!;
-      expect(r.system).toContain("# Operating protocol");
+      expect(r.system).toContain("## Protocol digest");
       expect(r.system).toContain("## Skills available to you");
       for (const id of ["client-onboarding", "compliance",
         "document-shapes", "uae-market"]) {
@@ -35,7 +35,7 @@ describe("the prompt and tools", () => {
       "../../../agents/client-onboarding/agent.md", import.meta.url), "utf8");
     const custom = [...file.matchAll(/^ {4}name: (\w+)$/gm)]
       .map((m) => m[1]);
-    expect(custom).toHaveLength(37);
+    expect(custom).toHaveLength(39);
     expect(r.tools.map((t) => t.name)).toEqual(["read", "glob", "grep",
       ...custom]);
     expect(r.native).toEqual(["web_search", "web_fetch"]);

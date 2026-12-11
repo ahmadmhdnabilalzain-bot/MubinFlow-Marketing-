@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 // Writes agents/<agent-id>/agent.md for every agent: front matter for the
-// platform, then the shared protocol and the agent's own facts as the
-// system prompt. `--check` writes nothing and exits 1 when a file differs.
+// platform, then the agent's role, its pack router and a short protocol digest
+// as the system prompt (the whole protocol is a file it can read).
+// `--check` writes nothing and exits 1 when a file differs.
 // Run with `node --import tsx` so the contract's TypeScript can load.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { nodeLines, WIDTH } from './lib/build-yaml.mjs';
-import { roleLines } from './lib/build-role.mjs';
+import { roleLines, routerLines } from './lib/build-role.mjs';
+import { digestLines } from './lib/build-digest.mjs';
 import {
   bodySchema, shapeFile, SHAPES_DIR, SHAPES_SKILL,
 } from './lib/build-shapes.mjs';
@@ -108,17 +110,10 @@ function toolEntries(tools) {
   return [built, ...custom];
 }
 
-function frontMatter(id, data, ctx, root) {
-  const { org, packs, runtime } = data;
-  const agent = org.agents.find((a) => a.id === id);
-  if (!runtime[id]) throw new Error(`org/runtime.json: no model for ${id}`);
-  const skillFile = path.join(root, 'skills', id, 'SKILL.md');
-  if (!fs.existsSync(skillFile)) {
-    throw new Error(`${id}: no pack directory at skills/${id}`);
-  }
-  const kinds = Object.fromEntries(Object.entries(packs)
+// The shared packs an agent holds: linked ones, the homes, the shapes.
+function sharedPacks(id, data, root) {
+  const kinds = Object.fromEntries(Object.entries(data.packs)
     .map(([k, v]) => [k, v.kind]));
-  const desc = packDescription(fs.readFileSync(skillFile, 'utf8'), skillFile);
   const shared = [...new Set([...linkedPacks(root, id, kinds),
     ...HOME_PACKS, SHAPES])];
   // An agent that holds the motion-design pack also gets the studio.
@@ -131,6 +126,19 @@ function frontMatter(id, data, ctx, root) {
       throw new Error(`${id}: the home pack skills/${h} does not exist`);
     }
   }
+  return { shared };
+}
+
+function frontMatter(id, data, ctx, root) {
+  const { org, runtime } = data;
+  const agent = org.agents.find((a) => a.id === id);
+  if (!runtime[id]) throw new Error(`org/runtime.json: no model for ${id}`);
+  const skillFile = path.join(root, 'skills', id, 'SKILL.md');
+  if (!fs.existsSync(skillFile)) {
+    throw new Error(`${id}: no pack directory at skills/${id}`);
+  }
+  const desc = packDescription(fs.readFileSync(skillFile, 'utf8'), skillFile);
+  const { shared } = sharedPacks(id, data, root);
   const fm = {
     name: `marketing-${id}`,
     description: `${agent.title}. ${desc}`,
@@ -146,9 +154,12 @@ function frontMatter(id, data, ctx, root) {
   return ['---', MARK, ...nodeLines(fm, 0), '---'];
 }
 
-function fileText(id, data, ctx, root, protocol) {
-  const lines = [...frontMatter(id, data, ctx, root), '',
-    ...protocol.trimEnd().split('\n'), '', ...roleLines(id, data), ''];
+function fileText(id, data, ctx, root) {
+  const front = frontMatter(id, data, ctx, root);
+  const { shared } = sharedPacks(id, data, root);
+  const lines = [...front, '',
+    ...roleLines(id, data), '', ...routerLines(id, shared), '',
+    ...digestLines(), ''];
   return lines.join('\n');
 }
 
@@ -173,15 +184,12 @@ function shapeFiles(shapes) {
 // Every generated file's text, keyed by its path from the root.
 export function generate(root, ctx) {
   const data = loadData(root);
-  const protocol = fs.readFileSync(
-    path.join(root, 'protocol/operating-protocol.md'), 'utf8');
   const out = shapeFiles(ctx.shapes);
   for (const a of data.org.agents) {
     // An agent whose pack is not written yet has no definition: it is
     // refused at run time, and nothing stands in for it.
     if (data.packs[a.id]?.awaitingPack === true) continue;
-    out[`agents/${a.id}/agent.md`] = fileText(a.id, data, ctx, root,
-      protocol);
+    out[`agents/${a.id}/agent.md`] = fileText(a.id, data, ctx, root);
   }
   for (const [rel, text] of Object.entries(out)) checkWidth(rel, text);
   return out;
