@@ -7,8 +7,10 @@ const MD_NAME = /^[a-z0-9]+(-[a-z0-9]+)*\.md$/;
 
 function dirProblems(segs, bad) {
   const out = [];
-  if (segs.length > 1) {
-    out.push(bad('directories may go one level below the pack root only'));
+  const studied = segs.length === 2 && segs[0] === 'library';
+  if (segs.length > 1 && !studied) {
+    out.push(bad('directories go one level below the pack root, '
+      + 'except library/<group>'));
   }
   if (!KEBAB.test(segs[segs.length - 1])) {
     out.push(bad('directory name must be lowercase kebab-case'));

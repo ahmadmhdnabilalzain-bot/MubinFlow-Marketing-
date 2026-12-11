@@ -175,3 +175,28 @@ test('structure: shared pack with too few topic files fails', () => {
   assertFails(out, 'structure', '0 topic files');
 });
 
+
+const LIB = 'skills/role-pack/library/x';
+const libPack = (indexBody) => (k) => {
+  append(k, 'skills/role-pack/SKILL.md',
+    '\n- [Library x](library/x/index.md): read for the studied x.\n');
+  k.write(`${LIB}/index.md`, `# X\n\n${indexBody}`);
+  k.write(`${LIB}/a.md`, '# A\n\nA fact. [S1]\n');
+};
+
+test('library: an indexed file routes through its group index', () => {
+  const { out } = withBreak(ROLE,
+    libPack('- [A](a.md): read for a.\n'));
+  assert.equal(out.status, 0, out.stdout);
+});
+
+test('library: a file no index links fails the router', () => {
+  const { out } = withBreak(ROLE, libPack('No links yet.\n'));
+  assertFails(out, 'router', 'library/x/a.md');
+});
+
+test('files: a two-level directory not named library fails', () => {
+  const { out } = withBreak(ROLE,
+    (k) => k.write('skills/role-pack/other/x/a.md', '# A\n'));
+  assertFails(out, 'files', 'other/x');
+});

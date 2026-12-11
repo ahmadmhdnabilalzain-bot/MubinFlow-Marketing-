@@ -46,10 +46,16 @@ A pack is an Agent Skill: the directory `skills/<pack-id>/` with
   with `agent`, `environment`, `deployment` or `memory_store` (the
   deploy tool reserves them).
 - Directories go one level deep: `skills/<pack-id>/<dir>/<file>.md`.
+  The one exception is a studied library of many short study files:
+  `skills/<pack-id>/library/<group>/<file>.md`. Only a directory named
+  exactly `library` may hold a second level, and nothing goes deeper.
 - `SKILL.md` is the router: a list naming every other file in the pack
   with the condition for reading it, one item per file, in the form
   `- [title](dir/file.md): read when ...`. A file missing from the
-  router is invisible to the agent.
+  router is invisible to the agent. A library file need not be listed
+  in `SKILL.md`: each `library/<group>/index.md` is linked from
+  `SKILL.md`, and that index links every file in its group. A library
+  file that no index links fails the router check.
 - Links are relative Markdown links. A link to another pack points only
   at an entry named in section 8.
 - British spelling.

@@ -16,18 +16,30 @@ export function extractLinks(lines) {
 
 const noFragment = (target) => target.split('#')[0];
 
+const linkSet = (file) => new Set(
+  extractLinks(file.lines).map((l) =>
+    path.resolve(path.dirname(file.abs), noFragment(l.target))),
+);
+
+// library/<group>/<file>.md is routed by its group's index.md.
+function groupIndex(ctx, rel) {
+  const segs = rel.split('/');
+  if (segs.length !== 3 || segs[0] !== 'library') return null;
+  return ctx.md.find((f) => f.rel === `library/${segs[1]}/index.md`);
+}
+
 export function checkRouter(ctx) {
   const skill = ctx.md.find((f) => f.rel === 'SKILL.md');
   if (!skill) return [];
-  const base = path.dirname(skill.abs);
-  const linked = new Set(
-    extractLinks(skill.lines).map((l) =>
-      path.resolve(base, noFragment(l.target))),
-  );
+  const linked = linkSet(skill);
   return ctx.md
     .filter((f) => f.rel !== 'SKILL.md' && !linked.has(f.abs))
+    .filter((f) => {
+      const idx = groupIndex(ctx, f.rel);
+      return !(idx && idx !== f && linkSet(idx).has(f.abs));
+    })
     .map((f) => problem('router', ctx.show(f.rel), null,
-      'file is not linked from SKILL.md'));
+      'file is not linked from SKILL.md or its library index'));
 }
 
 function inside(dir, abs) {
