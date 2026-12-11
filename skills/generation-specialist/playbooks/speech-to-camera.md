@@ -71,9 +71,14 @@ where one exists, consent on file for any real face or voice, the
    found: so Arabic lines take Route A, or the film has no spoken line
    and the voice is laid in the edit [judgment].
 7. Set the face and the camera: front-facing, shoulders and head, a
-   steady frame, eyes at the lens or just off it, one slow push-in at
-   most. Ask for observable cues: breath before the line, a small nod, a
-   blink, not "natural" [S7].
+   locked camera (no move on a lip-sync clip), eyes at the lens or
+   just off it. Ask for observable cues: breath before the line, a
+   small nod, a blink, not "natural" [S7]. Keep a lip-sync clip to
+   3 to 8 seconds at close framing, with one speaking face; a second
+   face in frame gets its mouth state written (closed, still)
+   [judgment, repository study; no maker page confirms the band].
+   Name no room sound, ambience or music in the same prompt as the
+   speech: the model fills the words with it. Lay those in the edit.
 8. Write accept rows: the transcript of the clip equals the script word for
    word; the lips close on the plosives (b, p, m); the face is the same
    person at the first and last frame; no second voice; no on-screen text;
@@ -115,8 +120,13 @@ One `voice` asset, one `picture`, one silent `film-from-still` and one
 - Arabic mouth shapes under Lipsync Studio: no page read says how well it
   handles Arabic (Arabic is only listed as a re-voice target [S23]); not
   confirmed, so the reviewer's lip check decides.
-- Speech laid on top of a clip with ambient voices: the voices fight; ask
-  for ambience only.
+- Speech laid on top of a clip with ambient voices, or a prompt that
+  names room sound beside the speech: the voices fight. Name no
+  ambience with the speech; a quiet room is shown, not described.
+- A line shorter than the clip: the silent window is filled with
+  speech-like sound. Fill it with about eight words or cut the clip
+  to the line [judgment].
+- Two faces speaking, or a moving camera, on a lip-sync clip.
 
 ## Effort
 

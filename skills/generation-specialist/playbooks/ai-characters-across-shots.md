@@ -29,9 +29,15 @@ dress, setting), the Emirates frame
    agree on all six markers. This is the `references` row for every shot
    ([references](references-and-consistency.md),
    [reference roles](../frameworks/reference-roles.md)).
-3. Put the anchor ids on every shot row; give the character's name in
-   the prompt, not a new description each time. Done when no shot row
-   re-describes the face.
+3. Put the anchor ids on every shot row; give the character's name and
+   the sheet's descriptor in the prompt, whole and unshortened, never
+   a new description each time. Done when no shot row re-describes
+   the face in other words.
+4a. Stress test before the first scene is queued: angles (front,
+   three-quarter, profile), shot sizes (wide, medium, close), each
+   scene's light, and a two-shot with each co-star. Done when each
+   frame passes the six markers, and the Creative Director has signed
+   it. Where a view fails, change the shot (step 9).
 4. Hold light and lens across a scene: a face changes with the lens and
    the light; a different lens, hour or colour of light reads as a
    different person. Done when each shot of a scene states the same
@@ -41,6 +47,13 @@ dress, setting), the Emirates frame
    shape), the dress and its colour. Done when the check is written in
    the accept row. A drifted shot is regenerated from the anchor, not
    patched.
+   One rule for the opening of a shot: open every shot on the
+   accepted still of that scene (the anchor), never on the last frame
+   of the shot before. Carry the last pose across in words: write it
+   as the opening pose of the next shot. Reason: a last frame holds
+   the previous clip's drift, and each hand-over adds more; the
+   anchor resets the face every time [judgment]. This replaces any
+   older line saying "open on the last pose".
 6. A speaking character: one voice id for the whole film, one sheet id;
    the Arabic and English versions use the same face and the same
    voice family. See [speech to camera](speech-to-camera.md).

@@ -36,6 +36,21 @@ be changed. Facts: `docs/benchmarks/higgsfield/video-tools-and-editing.md`,
 - Pick when: a performance we hold moves our character; a product swap
   in a locked shot. Never for: people without consent.
 
+## Reference-mode lane (when every other pixel must hold)
+
+- Seedance edit bills the whole master's length and ignores duration
+  and ratio, so price a 12 s master as 12 s however small the change
+  [S92]. When the change is a colour or one object and every other
+  pixel must hold, offer a second lane beside edit: reference to
+  video, with frames of the accepted master and the changed item as
+  references, each with a role [judgment, to test with a proof clip].
+- It regenerates the clip, so nothing is guaranteed: accept rows name
+  frame 0 and the last frame as unchanged against the master, and a
+  person checks both. Keep the accepted master; if neither lane
+  holds, cut the changed region as a composite in the edit.
+- Tell the Account Manager the cost is the source length, not the
+  size of the change.
+
 ## Editing Room (clips 0.5 to 30 s)
 
 - Edit: say what changes and what stays; draw a box (fractions of the
