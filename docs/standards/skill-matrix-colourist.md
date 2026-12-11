@@ -1,6 +1,7 @@
 # Skill matrix: the colourist
 
-Version 2, 2026-12-11 (round 49 audit; version 1 was round 39).
+Version 3, 2026-12-11 (round 58 finishing pass; version 2 was round 49,
+version 1 round 39).
 Owner direction: `LEDGER.md` 4en (mastery, a
 measured proof per skill, applied to every agent in round 39). The
 first two matrices are `skill-matrix-web.md` and `skill-matrix-logo.md`.
@@ -38,7 +39,7 @@ owner has seen the proof work (4en). Today no row has had that step.
 
 ## Summary of state
 
-Built: 2 rows. Partly built: 15. Not built: 1. Rows: 18.
+Built: 2 rows. Partly built: 17. Not built: 1. Rows: 20.
 
 Re-marked on 2026-12-11 (round 49). The proofs re-run: the edit suite
 (81 passed, 2 skipped) and finish (20 passed, 1 skipped). C01 to C12
@@ -62,6 +63,9 @@ C13 to C18 are new.
   skills/colourist/frameworks/measures-and-tolerances.md,
   packages/edit/src/grade.ts,
   packages/edit/tests/colour.test.ts
+- Taught in: the three passes and the match steps in `match-shots.md`;
+  the tolerances in `measures-and-tolerances.md`; `colour-pipeline.md`
+  for the order.
 - Gap: none for the draft engine's match. A finished match is a
   finishing engine's work (C05).
 
@@ -72,15 +76,18 @@ C13 to C18 are new.
   apparent tone.
 - Proof task: grade ten shots (light to deep skin, white kandura,
   black abaya) with a look; read the skin share and chroma line.
-- Measured by: the look measures and a panel from the region.
+- Measured by: the look measures and automated readers.
 - Pass line: skin chroma stays on its line within 5 per cent in 10 of
-  10 shots; the panel finds 0 shifted tones. Reference: published
+  10 shots; automated readers find 0 shifted tones. Reference: published
   skin-tone work from film and photography colour science.
 - State: partly built
 - Backed by: skills/colourist/frameworks/skin-tone-range.md,
   skills/colourist/playbooks/skin-and-dress.md,
   packages/edit/src/look.ts,
   packages/edit/tests/look.test.ts
+- Taught in: skin lines per person in `skin-tone-range.md`; white and
+  black dress and the per-person check in `skin-and-dress.md`; `grade-
+  to-the-real-place.md` for a character that must hold.
 - Gap: skin share is measured; there is no test set of skin tones or
   of white and black dress, and no rule for the chroma line.
 
@@ -90,15 +97,18 @@ C13 to C18 are new.
   it can be applied, reduced and rebuilt.
 - Proof task: build looks for a clinic, a property and a restaurant
   and apply each to the same five shots.
-- Measured by: the look test and a panel's rank against the brief.
+- Measured by: the look test and automated readers' rank against the brief.
 - Pass line: each look written as a CDL and a cube that reload with
-  the same numbers; the panel ranks it on brief in 3 of 3 sectors.
+  the same numbers; the readers rank it on brief in 3 of 3 sectors.
   Reference: public sector campaigns, read for grade technique only.
 - State: partly built
 - Backed by: skills/colourist/playbooks/build-a-look.md,
   skills/colourist/frameworks/looks-by-sector.md,
   packages/finish/src/grade-look.ts,
   packages/edit/src/lut.ts
+- Taught in: the build steps in `build-a-look.md`; starting points by
+  business in `looks-by-sector.md`; one brand across film, stills and
+  web in `brand-across-media.md`.
 - Gap: `writeCube` and the CDL lines exist, but there is no cube
   reader, so "reload with the same numbers" cannot be run for a cube.
   No judge of fit to the brief; a model viewer needs the key.
@@ -119,6 +129,9 @@ C13 to C18 are new.
   packages/edit/src/lut.ts,
   packages/edit/tests/interchange.test.ts,
   packages/edit/tests/colour.test.ts
+- Taught in: writing and reading a CDL and a LUT with their space in
+  `cdl-and-lut-discipline.md`; naming, storing and passing files in
+  `version-and-hand-off.md`; the hand-off routes in `tool-fluency.md`.
 - Gap: none for the round trip. A missing space name is not refused.
 
 ### C05. Colour pipeline and engines
@@ -136,6 +149,9 @@ C13 to C18 are new.
   skills/colourist/frameworks/two-engines.md,
   packages/edit/src/blender-ocio.ts,
   packages/edit/tests/blender-job.test.ts
+- Taught in: spaces and order of work in `colour-pipeline.md`; both
+  engines in `two-engines.md` and `tools.md`; the node tree and ACES
+  set-up in `resolve-node-finishing.md`.
 - Gap: Blender jobs are built; no Resolve here; no patch comparison.
 
 ### C06. Reading scopes and measures
@@ -152,6 +168,8 @@ C13 to C18 are new.
 - Backed by: skills/colourist/frameworks/reading-scopes.md,
   packages/finish/src/grade-measure.ts,
   packages/finish/tests/proof.test.ts
+- Taught in: reading a frame by its measures in `reading-scopes.md`;
+  every number the pack uses in `measures-and-tolerances.md`.
 - Gap: measures give luma percentiles, clipped and crushed shares and
   channel spread; no waveform or vectorscope image and no rule that
   cites a reading for each move.
@@ -172,6 +190,9 @@ C13 to C18 are new.
   packages/finish/src/denoise-apply.ts,
   packages/finish/src/stabilise-apply.ts,
   packages/edit/tests/colour.test.ts
+- Taught in: naming a fault and its cure in `generated-footage-
+  faults.md`; the pass for model-made shots in `grade-generated-
+  footage.md`; what the engine refuses in `secondary-grading.md`.
 - Gap: denoise and steady are proved (20 finish tests pass); banding
   and flicker are not measured. The finish bound is a 25 per cent fall
   in noise (`DENOISE_BOUNDS`), the edit test asserts 30 per cent.
@@ -182,13 +203,16 @@ C13 to C18 are new.
   viewing conditions recorded.
 - Proof task: calibrate a display, record its profile and compare a
   grade on it with a phone.
-- Measured by: a probe's report.
+- Measured by: a probe's report, read by whoever holds the display.
 - Pass line: white point within 1 delta E of D65 and gamma within 0.1
   of the target on the probe's report. Reference: the published
   broadcast grading-room recommendations.
 - State: not built
 - Backed by: skills/colourist/playbooks/calibration-and-viewing.md,
   skills/colourist/checklists/review-check.md
+- Taught in: targets, the calibration request and the phone check in
+  `calibration-and-viewing.md`; how a live look review is prepared in
+  `client-review-session.md`.
 - Gap: no display, no probe and no way for an agent to see a screen.
 
 ### C09. HDR and wide gamut
@@ -205,6 +229,9 @@ C13 to C18 are new.
 - Backed by: skills/colourist/frameworks/hdr-and-wide-gamut.md,
   skills/colourist/playbooks/deliver-hdr-or-not.md,
   packages/finish/src/picture-check.ts
+- Taught in: the decision and the SDR fallback in `deliver-hdr-or-
+  not.md`; sources, gamut and the platform table in `hdr-and-wide-
+  gamut.md`.
 - Gap: no HDR file has been made or checked.
 
 ### C10. Surviving platform re-encoding
@@ -220,6 +247,9 @@ C13 to C18 are new.
 - Backed by: skills/colourist/frameworks/platform-re-encoding.md,
   skills/colourist/playbooks/deliver-for-platforms.md,
   packages/delivery-profiles/tests/check.test.ts
+- Taught in: levels and tags for the re-encode in `platform-re-
+  encoding.md`; the delivery steps in `deliver-for-platforms.md`;
+  master codec and bit depth in `masters-and-spec.md`.
 - Gap: the file checker is built. `finish/src/picture-check.ts`
   compares an encode with its source by delta E and edge strength for
   stills; nothing does it for film frames. Size S to reuse.
@@ -238,6 +268,9 @@ C13 to C18 are new.
 - Backed by: skills/colourist/playbooks/keep-the-product-true.md,
   skills/colourist/playbooks/grade-to-the-real-place.md,
   packages/finish/src/grade-measure.ts
+- Taught in: when colour is a claim, and when to apply no look, in
+  `keep-the-product-true.md`; the place and hour in `grade-to-the-
+  real-place.md`.
 - Gap: patches are measured. A delta E function exists for stills
   (`picture-check.ts`, CIE76); no step compares a film patch with the
   product photograph.
@@ -256,6 +289,8 @@ C13 to C18 are new.
   skills/colourist/checklists/pre-handoff.md,
   packages/finish/src/grade-frames.ts,
   packages/finish/tests/finish-clip.test.ts
+- Taught in: the before-and-after sheet and spread in `prove-
+  consistency.md`; the evidence list in `checklists/pre-handoff.md`.
 - Gap: the sheet and measures exist; no spread rule and no trial.
 
 ## Rows added in round 49
@@ -281,6 +316,9 @@ campaign, the grade's record, and a check that runs with no person.
   skills/colourist/playbooks/deliver-for-platforms.md,
   packages/edit/src/stats.ts,
   packages/delivery-profiles/src/broadcast-data.ts
+- Taught in: legal range and clip and crush shares in `measures-and-
+  tolerances.md` and `masters-and-spec.md` (TV, cinema, outdoor
+  files); delivery in `deliver-for-platforms.md`.
 - Gap: the shares are measured; no rule holds them to a limit, and the
   profile checker does not read picture levels.
 
@@ -298,6 +336,9 @@ campaign, the grade's record, and a check that runs with no person.
 - Backed by: skills/colourist/checklists/review-check.md,
   packages/edit/src/layers-check.ts,
   packages/delivery-profiles/src/dooh-legibility.ts
+- Taught in: contrast over a grade, in Arabic and English, in `arabic-
+  and-bilingual.md`; the cover frame and hook in `hook-and-cover-
+  frame.md`; the check in `checklists/review-check.md`.
 - Gap: the check runs on a draft of the timeline; no step runs it
   after the grade is applied.
 
@@ -317,6 +358,9 @@ campaign, the grade's record, and a check that runs with no person.
   skills/colourist/playbooks/grade-to-the-real-place.md,
   skills/colourist/frameworks/looks-by-sector.md,
   packages/finish/src/picture-check.ts
+- Taught in: light, dress, season and screens in `uae.md`; the place
+  steps in `grade-to-the-real-place.md`; sector starts in `looks-by-
+  sector.md`; the shoot brief in `brief-the-shooter.md`.
 - Gap: knowledge only; no photograph set of UAE places and no film
   delta E step (the C11 gap).
 
@@ -336,6 +380,9 @@ campaign, the grade's record, and a check that runs with no person.
   packages/edit/src/cdl.ts,
   packages/edit/src/lut.ts,
   packages/finish/src/grade-look.ts
+- Taught in: a stored look reused for a new piece in `variants-and-
+  same-day.md`; the look record in `templates/grade-pass.md`; media
+  beyond film in `brand-across-media.md`.
 - Gap: a look is a file; no store of a client's looks, no version
   number and no check that a new piece matches the last.
 
@@ -354,6 +401,9 @@ campaign, the grade's record, and a check that runs with no person.
   packages/edit/src/edl.ts,
   packages/edit/tests/interchange.test.ts,
   packages/edit/src/render-gate.ts
+- Taught in: versions and reasons in `version-and-hand-off.md`;
+  changes after a refusal in `rework-after-refusal.md`; notes after a
+  review in `client-review-session.md`.
 - Gap: the grade round trip is tested; the version record is on paper.
 
 ### C18. The grade check that runs with no person
@@ -371,5 +421,57 @@ campaign, the grade's record, and a check that runs with no person.
   packages/edit/src/review.ts,
   packages/viewer-frames/src/questions.ts,
   packages/finish/src/grade-measure.ts
+- Taught in: the checks a reviewer runs in `checklists/review-
+  check.md`; the pre-send gate in `checklists/pre-handoff.md`;
+  answering a refusal in `rework-after-refusal.md`.
 - Gap: the parts exist; no rule on the spread and no blocking gate;
   the model viewer needs the key (4eg).
+
+## Rows added in round 58
+
+The pack now teaches finishing in a node tree, windows and keys, the
+brief to a shooter, and short-film and variant work. Each row names
+where it is taught; neither has a proof that has run.
+
+### C19. Finishing in a node tree and secondary grades
+
+- Mastery: a node tree and an ACES set-up are specified in order, and
+  an area that needs its own colour gets a window or key, with what
+  the draft engine cannot do said plainly.
+- Proof task: spec the tree for a three-shot film, with one key and
+  one tracked window, and run the draft engine on the rest.
+- Measured by: the spec read against the playbook's quality gate and
+  the finish tests.
+- Pass line: every node names its space and its job; every move the
+  engine refuses is listed with the person it goes to. Reference: the
+  published Resolve and ACES documentation.
+- State: partly built
+- Backed by: skills/colourist/playbooks/resolve-node-finishing.md,
+  skills/colourist/playbooks/secondary-grading.md,
+  packages/finish/src/grade-look.ts
+- Taught in: the node order and ACES set-up in
+  `resolve-node-finishing.md`; windows, keys, tracking and the
+  refusals in `secondary-grading.md`.
+- Gap: no Resolve here; the engine does no windows or tracking.
+
+### C20. The shoot brief, the hook and the variants
+
+- Mastery: footage arrives gradeable because the shooter was briefed;
+  the first frame and the cover read on a phone; one grade serves
+  several ratios and a same-day event.
+- Proof task: write a shoot brief, grade a hook and a cover, and
+  carry one look to three ratios.
+- Measured by: the measures on each output and the brief read
+  against the playbook's quality gate.
+- Pass line: all 3 ratios share the CDL values; the cover frame
+  holds skin and contrast on a phone-size crop. Reference: published
+  platform cover and safe-area guides.
+- State: partly built
+- Backed by: skills/colourist/playbooks/brief-the-shooter.md,
+  skills/colourist/playbooks/hook-and-cover-frame.md,
+  skills/colourist/playbooks/variants-and-same-day.md,
+  packages/edit/src/cdl.ts
+- Taught in: the brief to send in `brief-the-shooter.md`; the first
+  frame and cover in `hook-and-cover-frame.md`; ratios and stored
+  looks in `variants-and-same-day.md`.
+- Gap: no trial; the crop check is by measure only.
