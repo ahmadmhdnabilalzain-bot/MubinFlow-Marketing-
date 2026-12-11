@@ -119,3 +119,18 @@ when C3 is merged: the e2e walk replaces its stand-ins with the chain
 scheduled, one minor and one full revision inside the 25% allowance,
 a change order past it), every step on recorded adapters, and
 `STANDINS` shrinks to what still has no code.
+
+## D1F piece-make: three tests fail on a cold run
+
+Branch `claude/r69-d1f`. Files: `packages/piece-make` only (an
+export elsewhere only with the lead's word). Two lead runs on fresh
+machines failed the same three tests on the first run (reel end to
+end, FFmpeg fallback, gate failure stops delivery), well inside the
+600 s timeout; every later run passed. The worker reported them
+passing. Find the cause (first-run work such as OCR data, fonts,
+ffmpeg or a cache folder; shared temporary paths; order between
+tests), fix it in the package so a first run on a clean checkout
+passes, and prove it: delete every cache the package or its
+dependencies write, run `npx vitest run` three times from cold, and
+report each run's counts and the cause. Do not raise timeouts or
+skip a test to get green. 90 minutes.
