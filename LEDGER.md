@@ -2964,3 +2964,17 @@ The owner's words are in
   turn into pack changes, which go through the normal checks and
   tests, so the packs grow. One client's lessons never reach another
   client or the public repository. Brief `docs/briefs/round-27.md`.
+
+### 4du. Product name and home (owner, 2026-12-11)
+
+- **Owner's words**: "Btw the app will be \"mubinflow - marketing\"
+  And it will on the same website of \"www.mubinflow.ae\" as an app
+  extension"
+- **Meaning**: the product is named "MubinFlow - Marketing" (written
+  with the brand's own capitals; Arabic "مبين فلو - التسويق" [AU]).
+  It is not a separate website: it runs on www.mubinflow.ae as an
+  extension of the main MubinFlow app, at the path `/marketing`, and
+  will share the main app's sign-in and accounts once it is linked
+  (`docs/link/mubinflow.md`). Until then the path is set by one
+  setting, so the app also runs on its own for testing. Brief
+  `docs/briefs/round-28.md`.
