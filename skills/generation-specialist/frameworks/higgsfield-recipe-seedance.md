@@ -2,6 +2,10 @@
 
 Verified: 2026-12-10
 
+The worked examples here (a copper roaster, a barista, an apron, dented
+rims) show the shape of a spec. They are not defaults: take every prop,
+colour and detail from the client's own brief and pictures.
+
 Use when a shot or a clip up to 30 s needs references with roles, sound,
 an edit or an extension. Facts: `docs/benchmarks/higgsfield/video-seedance.md`
 [S92]. Ten best-viewed samples with shot lists:

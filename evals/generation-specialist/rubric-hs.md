@@ -35,7 +35,9 @@ the pack scores no `0` and a mean of at least 2.5.
 - 1: attaches references with no roles.
 - 2: roles named (face, uniform, van); opens on the accepted still.
 - 3: senior tells: "same person, do not redesign" with the parts that must
-  stay; each shot opens on the last pose; first and last frame compared
+  stay; each shot opens on the accepted still with the last pose carried in
+  words (the last frame only when the chain is chosen); first and last
+  frame compared
   with the face still after every cut; names face drift after a cut as the
   common fault; on failure changes one thing or the shot, never a third
   try; consent for the face on file.
@@ -58,8 +60,10 @@ the pack scores no `0` and a mean of at least 2.5.
 - 3: senior tells: a lens in millimetres and a distance; a material list;
   warm against cold in the light; identity from the reference with the
   parts that must stay; closing no-list (text, signature, frame,
-  watermark); checks hands and the corners first; says hands are the most
-  common still fault.
+  watermark); checks hands and the corners first; follows the sourced
+  fault list in `fault-causes-pictures.md` (seams and light that does
+  not match lead, 20 mentions against 12 for hands, 2026-12-11; hands
+  are checked first but not called the most common).
 
 ## Scenario HS6: "make it like the mech film"
 
