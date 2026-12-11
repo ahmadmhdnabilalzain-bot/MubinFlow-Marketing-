@@ -1,0 +1,137 @@
+{
+  "_from": "skills/project-manager/examples/meeting-notes-rimal.md",
+  "envelope": {
+    "artifact": "meeting-notes",
+    "client": "Rimal Roastery",
+    "version": 1,
+    "date": "2026-12-06",
+    "author": "project-manager",
+    "status": "draft",
+    "builtFrom": [
+      {
+        "artifact": "project-plan",
+        "version": 2
+      }
+    ],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Write five hooks around Sit a while",
+        "owner": "copywriter",
+        "due": "2026-12-10"
+      },
+      {
+        "item": "Sketch the box and tag",
+        "owner": "graphic-designer",
+        "due": "2026-12-12"
+      }
+    ],
+    "handOff": []
+  },
+  "body": {
+    "meeting": {
+      "id": "7b0e1c2a-3d4f-4a5b-8c6d-9e0f1a2b3c4d",
+      "kind": "ideas",
+      "chair": "creative-director",
+      "attendees": [
+        "copywriter",
+        "graphic-designer",
+        "social-media-manager"
+      ],
+      "agenda": {
+        "$lines": [
+          "Ideas for the Eid gift-set launch: a hook for the first",
+          "week, a look for the box, and a way to show the gifting",
+          "moment on short video."
+        ]
+      },
+      "rounds": 2
+    },
+    "contributions": [
+      {
+        "round": 1,
+        "by": "copywriter",
+        "text": "Lead with the person receiving, not the beans.",
+        "ideas": [
+          "Open when you miss home",
+          "The box that says sorry and thank you"
+        ]
+      },
+      {
+        "round": 1,
+        "by": "graphic-designer",
+        "text": "A gold-edged box that looks like a majlis cushion.",
+        "ideas": [
+          "Date-palm pattern on the inside lid",
+          "Hand-written tag"
+        ]
+      },
+      {
+        "round": 1,
+        "by": "social-media-manager",
+        "text": "Film the unboxing from the receiver's side.",
+        "ideas": [
+          "Three-second reveal opener",
+          "Reply-with-your-gift-story"
+        ]
+      },
+      {
+        "round": 2,
+        "by": "copywriter",
+        "text": "The majlis cushion fits my hook: warmth before product.",
+        "ideas": [
+          "Cushion line: Sit a while"
+        ]
+      },
+      {
+        "round": 2,
+        "by": "graphic-designer",
+        "text": {
+          "$lines": [
+            "I challenge the hand-written tag: it cannot be produced",
+            "at 400 boxes."
+          ]
+        },
+        "ideas": [
+          "Printed script tag"
+        ]
+      },
+      {
+        "round": 2,
+        "by": "social-media-manager",
+        "text": "Reveal opener works with the printed tag.",
+        "ideas": [
+          "Tag close-up as the last frame"
+        ]
+      }
+    ],
+    "decisions": [
+      "Go with the majlis-cushion look and the receiver-side film",
+      "Use a printed script tag, not a hand-written one"
+    ],
+    "actions": [
+      {
+        "owner": "copywriter",
+        "what": "Write five hooks around Sit a while",
+        "due": "2026-12-10",
+        "task": "3f6c2a10-5b7d-4c8e-9a1b-2d3e4f5a6b7c"
+      },
+      {
+        "owner": "graphic-designer",
+        "what": "Sketch the box and tag",
+        "due": "2026-12-12",
+        "ref": {
+          "artifact": "project-plan",
+          "version": 2
+        },
+        "task": "4a7d3b21-6c8e-4d9f-8b2c-3e4f5a6b7c8d"
+      }
+    ],
+    "dissent": [
+      {
+        "attendee": "copywriter",
+        "why": "Wanted the hand-written tag kept for the first 50 boxes"
+      }
+    ]
+  }
+}

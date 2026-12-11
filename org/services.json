@@ -54,7 +54,8 @@
         "client-report",
         "client-update",
         "escalation",
-        "sop"
+        "sop",
+        "meeting-notes"
       ]
     },
     {

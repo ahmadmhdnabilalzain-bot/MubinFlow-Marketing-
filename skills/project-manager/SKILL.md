@@ -160,12 +160,16 @@ to the client. You report to the Operations Manager, who signs off the
   report and alerts.
 - [task-log](templates/task-log.md): read when recording a task state
   change.
+- [meeting-notes](templates/meeting-notes.md): the record the host writes
+  when a meeting closes; read to know its shape.
 
 - [Daleel Home Care plan](examples/daleel-project-plan.md): a plan with
   a real dependency chain across Ramadan.
 - [Rimal Roastery status report](examples/rimal-status-report.md): a
   weekly report with amber and red items.
 - [Daleel task log](examples/daleel-task-log.md): a week of rows.
+- [Rimal ideas session](examples/meeting-notes-rimal.md): the notes of an
+  ideas session of three, two rounds.
 - [Sahaab permit chain](examples/sahaab-permit-chain.md): a regulated
   launch and a change request.
 

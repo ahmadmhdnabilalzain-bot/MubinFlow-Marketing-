@@ -464,7 +464,8 @@
           "escalation",
           "ops-review",
           "sop",
-          "agency-scorecard"
+          "agency-scorecard",
+          "meeting-notes"
         ]
       },
       "__schema2": {"type": "string", "format": "date"},

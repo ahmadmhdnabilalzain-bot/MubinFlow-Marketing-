@@ -47,7 +47,7 @@ async function budgetOk(p: Ports, d: Deps, client: string,
 }
 
 /** The runs made for the tasks of a period: the bound counts these. */
-async function countRuns(p: Ports, client: string, period: string):
+export async function countRuns(p: Ports, client: string, period: string):
   Promise<number> {
   const t = await p.store.list(client, "task", (x) => x.period === period);
   const r = await p.store.list(client, "agent-run");

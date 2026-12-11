@@ -62,7 +62,8 @@
       "templates": [
         "project-plan",
         "status-report",
-        "task-log"
+        "task-log",
+        "meeting-notes"
       ]
     },
     "operations-manager": {

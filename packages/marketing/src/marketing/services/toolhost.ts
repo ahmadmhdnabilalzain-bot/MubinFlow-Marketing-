@@ -42,6 +42,10 @@ import {
   marketingToolModerate, marketingToolReply,
 } from "./toolhost-community";
 import {
+  marketingToolMeetingCall, marketingToolMeetingClose,
+  marketingToolMeetingContribute, marketingToolMeetingRead,
+} from "./toolhost-meeting";
+import {
   marketingNewReads, marketingToolNo, type MarketingToolAnswer,
   type MarketingToolEnv,
   type MarketingToolOptions, type MarketingToolPorts,
@@ -75,6 +79,10 @@ const TOOLS: Record<MarketingToolName,
   ad_math: marketingToolAdMath,
   social_report: marketingToolSocialReport,
   spend_watch: marketingToolSpendWatch,
+  meeting_call: marketingToolMeetingCall,
+  meeting_contribute: marketingToolMeetingContribute,
+  meeting_read: marketingToolMeetingRead,
+  meeting_close: marketingToolMeetingClose,
 };
 
 /** True when any string anywhere in the value could be a card number. */

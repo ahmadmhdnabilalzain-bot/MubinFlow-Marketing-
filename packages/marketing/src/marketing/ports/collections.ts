@@ -43,7 +43,7 @@ import {
   MarketingPostJudgement, MarketingLearningNote, MarketingAlarm,
   marketingAlarmKey, MarketingTargetStanding,
   MarketingSignupOrder, MarketingSignupPayment, MarketingSignupInvoice,
-  MarketingSignupAccount,
+  MarketingSignupAccount, MarketingMeeting,
 } from "@payroll/contract";
 import { MarketingPlanShown } from "../services/plan-shown";
 
@@ -178,6 +178,8 @@ export const MARKETING_COLLECTIONS = {
   alarm: def(MarketingAlarm, marketingAlarmKey),
   standing: def(MarketingTargetStanding,
     (r) => `${r.platform}/${r.measure}`),
+  // An internal meeting (LEDGER 4dr): its call, its words, its close.
+  meeting: def(MarketingMeeting, (r) => r.id),
 } as const;
 
 /** The name of a collection. */
