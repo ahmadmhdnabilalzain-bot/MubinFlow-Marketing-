@@ -271,3 +271,10 @@ export {
 export {
   HF_CONNECTOR_ONLY, HF_TOOLS, isConnectorOnly,
 } from "./hf-tool-index";
+export {
+  currentEstimate, readCurrent, runCurrent,
+} from "./openai-current-run";
+export type { CurrentEnv } from "./openai-current-run";
+export { CurrentInput, currentRefusal } from "./openai-current-spec";
+export { currentBody } from "./openai-current-body";
+export { OPENAI_GAPS } from "./openai-current-gaps";
