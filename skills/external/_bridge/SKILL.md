@@ -75,8 +75,8 @@ over unchanged.
   through `media-generation`. A third party's logo only when supplied.
 - **Arabic** is animated by word, never by letter, and is set by the
   renderer only. A page that shows Arabic needs the Arabic brand sheet
-  and the Arabic editor's review, and waits for a person's look at the
-  frames.
+  and the Arabic editor's review, and the frames pass the machine Arabic
+  check and the reader panel (LEDGER 4er).
 - **Sound.** Do not synthesise music or effects in the page. Name each cue
   by its event and its time (`cues.json`: the event, the second, a short
   note). The host makes the sounds and mixes them. Levels, beats and
