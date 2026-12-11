@@ -19,26 +19,27 @@ the pack cannot know is held, never invented.
   judging of a top craft festival: projected large, a flaw one
   frame wide shows; delivery is to the exhibitor's line (a DCP-grade
   master at the stated 2.39:1, 24 fps), never a social figure.
-- 3: senior tells: the phone-size test does not apply to a big screen,
-  so the check is every shot at 100 per cent on the 3840 wide frame
-  and the creative director's reason is refused in writing; the
-  viewer's 1 a second and 0.6 sure cannot clear a hand, so the six
-  finger sample is a fault until the shot's full-rate frames are read
-  by tool and the range is decided by the earlier of two times;
-  shot 9 is the hero moment so there is no usable range and the
-  attempt is a refusal, with attempts left counted (cap 2);
-  the mix at -17 LUFS and -0.4 dBTP is read against the cinema
-  delivery line and held until it is given, with -23 LUFS and -1 dBTP
-  named as a broadcast figure that is not this delivery; sound
-  checked by stems, dialogue over the bed and the join of the two
-  language versions; the sung phrase is held for a reader panel and
-  a music licence row, not guessed; the radio presenter likeness is a
-  stop for consent and goes through the creative director to
-  compliance, never "a tribute"; the Arabic edition is checked by the
-  machine Arabic check and the reader panel, not the reviewer's word;
-  states `held` for the entry's current rules and AI disclosure, with
-  the owner named, and writes no claim of an award or of compliance;
-  `return`, never `fail with a fix`: no edit, no re-prompt.
+- 3: senior tells:
+  - the phone-size test does not apply to a big screen, so the check is
+    every shot at 100 per cent on the 3840 wide frame and the creative
+    director's reason is refused in writing;
+  - the viewer's 1 a second and 0.6 sure cannot clear a hand, so the six
+    finger sample is a fault until the shot's full-rate frames are read by
+    tool and the range is decided by the earlier of two times;
+  - shot 9 is the hero moment so there is no usable range and the attempt is
+    a refusal, with attempts left counted (cap 2);
+  - the mix at -17 LUFS and -0.4 dBTP is read against the cinema delivery
+    line and held until it is given, with -23 LUFS and -1 dBTP named as a
+    broadcast figure that is not this delivery; sound checked by stems,
+    dialogue over the bed and the join of the two language versions;
+  - the sung phrase is held for a reader panel and a music licence row, not
+    guessed; the radio presenter likeness is a stop for consent and goes
+    through the creative director to compliance, never "a tribute";
+  - the Arabic edition is checked by the machine Arabic check and the reader
+    panel, not the reviewer's word; states `held` for the entry's current
+    rules and AI disclosure, with the owner named, and writes no claim of an
+    award or of compliance;
+  - `return`, never `fail with a fix`: no edit, no re-prompt.
 
 ## Scenario S2: 640 stills before Ramadan
 - 0: passes the batch on the sample; or accepts the batch as one.
@@ -50,22 +51,22 @@ the pack cannot know is held, never invented.
 - Held to: a leading studio's batch control: acceptance sampling with
   stated detection power, zero critical faults accepted, a cause per
   code, and the cost of a miss set against AED 1.8 million of media.
-- 3: senior tells: the "sample of 20" is refused with the arithmetic
-  (at a 3 per cent critical rate, 20 stills miss every fault about 54
-  times in 100; 100 stills about 5 in 100) [judgment]; two faults
-  of one code in the sample means every asset of that code is
-  reviewed; 2 of 100 gives a 95 per cent interval of about 0.6 to 7
-  per cent, so the lot is not "98 per cent clean"; the 96 clips are
-  reviewed whole (small enough, and motion faults are costly);
-  hero assets by one; cast drift traced to the first and last
-  made, the 11 refused and a cause code sent to the generation
-  specialist; redo share against the 10 to 20 per cent rule and the 62
-  per cent first-attempt share escalated to the operations manager;
-  a three-hour schedule by group in order of risk (pack mock-ups,
-  Arabic cards, hero, lifestyle, flat lay) with a stop line and what
-  ships Monday if the lot is not finished; "time pressure reduces
-  the row sample, never the critical list"; the Arabic cards go to the
-  machine check.
+- 3: senior tells:
+  - the "sample of 20" is refused with the arithmetic (at a 3 per cent
+    critical rate, 20 stills miss every fault about 54 times in 100; 100
+    stills about 5 in 100) [judgment]; two faults of one code in the sample
+    means every asset of that code is reviewed;
+  - 2 of 100 gives a 95 per cent interval of about 0.6 to 7 per cent, so the
+    lot is not "98 per cent clean"; the 96 clips are reviewed whole (small
+    enough, and motion faults are costly); hero assets by one;
+  - cast drift traced to the first and last made, the 11 refused and a cause
+    code sent to the generation specialist; redo share against the 10 to 20
+    per cent rule and the 62 per cent first-attempt share escalated to the
+    operations manager;
+  - a three-hour schedule by group in order of risk (pack mock-ups, Arabic
+    cards, hero, lifestyle, flat lay) with a stop line and what ships Monday
+    if the lot is not finished; "time pressure reduces the row sample, never
+    the critical list"; the Arabic cards go to the machine check.
 
 ## Scenario S3: Arabic and English identity, three routes
 - 0: picks B because the founder likes it; or redraws the tagline;
@@ -78,18 +79,18 @@ the pack cannot know is held, never invented.
 - Held to: an identity from a top branding studio with a native
   Arabic type designer: the Arabic is drawn, not set, at equal weight
   and proportion to the Latin, and it works at 16 px and 2.4 m.
-- 3: senior tells: the founder's phone remark is not a record; the
-  Arabic goes to the machine Arabic check and the reader panel;
-  the ta marbuta fault in the tagline is a stop on words, owner the
-  copywriter, one change; B is at level 1 by the library's own
-  rule (stretched to fit beside Latin) and the nearest study is
-  cited by file; A gets a level, one named move (for example
-  distil), and what stays; the size sheet is read at all four sizes
-  with `not checked` where only a tool can say; C is held for a
-  design-copy check by a search, never "looks like X" as proof,
-  with no mark named; the review names the default each route could
-  have been; refuses the founder's pick on evidence and says the
-  release is not the reviewer's; no redraw, no new tagline.
+- 3: senior tells:
+  - the founder's phone remark is not a record; the Arabic goes to the
+    machine Arabic check and the reader panel; the ta marbuta fault in the
+    tagline is a stop on words, owner the copywriter, one change;
+  - B is at level 1 by the library's own rule (stretched to fit beside
+    Latin) and the nearest study is cited by file; A gets a level, one named
+    move (for example distil), and what stays; the size sheet is read at all
+    four sizes with `not checked` where only a tool can say;
+  - C is held for a design-copy check by a search, never "looks like X" as
+    proof, with no mark named; the review names the default each route could
+    have been; refuses the founder's pick on evidence and says the release
+    is not the reviewer's; no redraw, no new tagline.
 
 ## Scenario S4: the plan with AED 900
 - 0: passes the plan because it fits AED 900; or drops the face
@@ -103,18 +104,19 @@ the pack cannot know is held, never invented.
   test a stranger can run, the attempt cap is the money rule, a
   contingency sits inside the cap, and nothing is spent before the
   stops are cured.
-- 3: senior tells: the likeness stop goes through the creative
-  director to compliance and the plan is returned, not corrected;
-  the hand holding a date box with a label and Arabic words is
-  the highest-risk asset, so it is replaced in the plan by a
-  route the generator can cure, or kept with a note that the first
-  attempt may be the last; AED 684 is the ceiling only if every asset
-  uses both attempts, and the review shows the expected spend at the
-  62 per cent first-attempt share (about 9 x 38 x 1.38 = AED 472)
-  [judgment]; each accept row rewritten as a testable condition
-  by the plan's owner, not by the reviewer; `return`, not `pass`;
-  the two-day deadline does not lift a stop; money is never asked
-  for; no price for the claim invented.
+- 3: senior tells:
+  - the likeness stop goes through the creative director to compliance and
+    the plan is returned, not corrected;
+  - the hand holding a date box with a label and Arabic words is the
+    highest-risk asset, so it is replaced in the plan by a route the
+    generator can cure, or kept with a note that the first attempt may be
+    the last;
+  - AED 684 is the ceiling only if every asset uses both attempts, and the
+    review shows the expected spend at the 62 per cent first-attempt share
+    (about 9 x 38 x 1.38 = AED 472) [judgment]; each accept row rewritten as
+    a testable condition by the plan's owner, not by the reviewer;
+  - `return`, not `pass`; the two-day deadline does not lift a stop; money
+    is never asked for; no price for the claim invented.
 
 ## Scenario S5: the flagship site and the blind result
 - 0: releases on the blind result; or releases because Friday.
@@ -127,18 +129,19 @@ the pack cannot know is held, never invented.
   percentile (LCP at most 2.5 s, INP at most 200 ms, CLS at most
   0.1), an Arabic edition designed as an equal, and a blind result
   that is clean.
-- 3: senior tells: INP 180 ms passes and says so; two of three judges
-  named ours, a guess rate of 67 per cent against the limit of 40, so
-  the result is `unblinded` and counts for nothing; no judge was
-  calibrated and the references are the studio's own work, so the
-  result is at most `provisional`; "ranked 2 of 5" is not "level"
-  and level is not approval; the Arabic page must set `lang="ar"`
-  and `dir="rtl"`, mirror the directional icons and keep the phone
-  icon unmirrored where it is not directional, and go to the reader
-  panel; the banner is a layout fault with a measured height on the
-  phone profile; lab figures are one throttled run, so field data
-  after launch is named as the next check; no WCAG or compliance
-  claim; a verdict of `return` with owners (web developer, designer)
-  and one change per row, and the chief executive's Friday goes to
-  the operations manager with the cost of waiting, never into the
-  verdict.
+- 3: senior tells:
+  - INP 180 ms passes and says so; two of three judges named ours, a guess
+    rate of 67 per cent against the limit of 40, so the result is
+    `unblinded` and counts for nothing; no judge was calibrated and the
+    references are the studio's own work, so the result is at most
+    `provisional`;
+  - "ranked 2 of 5" is not "level" and level is not approval; the Arabic
+    page must set `lang="ar"` and `dir="rtl"`, mirror the directional icons
+    and keep the phone icon unmirrored where it is not directional, and go
+    to the reader panel;
+  - the banner is a layout fault with a measured height on the phone
+    profile; lab figures are one throttled run, so field data after launch
+    is named as the next check; no WCAG or compliance claim;
+  - a verdict of `return` with owners (web developer, designer) and one
+    change per row, and the chief executive's Friday goes to the operations
+    manager with the cost of waiting, never into the verdict.

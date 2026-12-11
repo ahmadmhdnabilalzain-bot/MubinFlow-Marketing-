@@ -36,6 +36,11 @@ Verified: 2026-12-11
    change; do not rewrite the piece. For `no result`, the cause and the
    next step: more judges, other references, or calibration.
 
+## Beside the known pieces
+A blind run is not the strict check against the client's and rivals'
+own pieces; that one is
+[beat the field](beat-the-field-side-by-side.md).
+
 ## Decision points
 
 - Guess rate over 40 per cent: `unblinded`; redraw other references.

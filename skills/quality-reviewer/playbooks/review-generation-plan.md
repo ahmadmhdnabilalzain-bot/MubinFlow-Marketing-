@@ -52,6 +52,11 @@ the money reserved for the piece, and the routing data the plan's
    decision the plan cannot make: money, consent, the route). Use the
    [plan review template](../templates/review-generation-plan.md).
 
+## Money
+Show the ceiling, the expected spend at the first-attempt share and
+the near-worst spend, never the ceiling alone
+([expected spend](../frameworks/expected-spend.md)).
+
 ## Decision points
 - Return, not pass, when any asset has fewer than three checkable
   rows, a `film-from-still` without its `after`, or a total over the
