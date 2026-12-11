@@ -28,8 +28,10 @@ what the live schema and the samples show. Bar:
 
 The best viewed clips used labelled blocks. Write:
 
-1. **Format line**: length, ratio, live action or animation, hard cuts or
-   one continuous move. "20 s, 9:16, live action, hard cuts, real time."
+1. **Format line**: length, live action or animation, hard cuts or
+   one continuous move. "20 s, live action, hard cuts, real time." No
+   ratio: it is a plan-block setting in `aspect_ratio`, never prompt
+   words (rule N6, `prompt-method.md`).
 2. **Subject and look**: who and what stays the same, in visible parts;
    one palette line (a leading colour and its ground); film stock or lens.
 3. **Reference map**: "Image 1 is the barista's face and hair: keep it
