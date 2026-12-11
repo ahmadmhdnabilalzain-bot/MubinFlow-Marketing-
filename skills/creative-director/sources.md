@@ -797,3 +797,36 @@
 - tier: S
 - supports: match-cut Ramadan film description; MENA Effie claims, method not
   shown
+## S95
+- title: Define a favicon to show in search results
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/favicon-in-search
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: favicon is square, at least 8x8 px, larger than 48x48 px
+  recommended
+## S96
+- title: prefers-reduced-motion
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: the reduce value is true when the user asks for less motion
+## S97
+- title: Understanding SC 2.3.3: Animation from Interactions
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: non-essential motion can be disabled; vestibular reasons
+## S98
+- title: Hide comments or message requests you don't want to see
+- publisher: Instagram Help Centre
+- url: https://help.instagram.com/700284123459336
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: hiding unwanted comments with filters and custom word lists

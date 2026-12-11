@@ -179,6 +179,76 @@ above; 12 rows in the register, each with rights end date. Meta
 setup: text options on (approved lines only), background generation and
 translations off, record saved.
 
+## One idea, several markets (worked: Zaman Mobile, fictional)
+
+Zaman Mobile is a telco with 4.1 million subscribers in the UAE, 2.6
+million in Saudi Arabia and 1.3 million in Egypt. Idea so far: "Every
+family has one number they always call." Production AED 2,200,000.
+
+**The three tests, in writing.** Swap: would the line work with a
+rival telco's name? Yes, any telco could say it. Remove the brand:
+still a warm line, but it names no product. Remove the month: it
+works in any month, so it is not a Ramadan idea. Finding: the line is
+not yet ownable. Offer the client a mechanism to choose between: a
+ritual (the same minute every evening at sunset, the family number
+called first) or a product rule (one family number the plan treats
+differently). The client and the strategist decide; no prize draw.
+
+**Dub or recast.** Dubbing one film into three dialects fails: lips,
+cadence and idiom do not move. Rule: where a mouth is on screen,
+recast and record the scene per market with local cast on the same
+set-up; where only a voice is heard, record a native voice-over per
+dialect from copy written natively, never a translation. Captions are
+written per market. Shot once: the empty room, the phone, the table,
+the light, the music bed. Shot per market: every spoken scene.
+
+**Dialect and casting matrix**
+
+- UAE: Emirati speech, Emirati cast, a Gulf-trained voice.
+- Saudi Arabia: Saudi speech, Saudi cast, a Saudi voice; a creator
+  only after the GCC licence check and with the platform's
+  paid-partnership label.
+- Egypt: Egyptian speech, Egyptian cast, an Egyptian voice.
+Each is listed with the Arabic editor's dated line. The Gulf reader
+checks the two Gulf versions; Egyptian is read against its own
+panel.
+
+**Hero share.** 60 to 70 per cent of AED 2,200,000 is 1,320,000 to
+1,540,000. Take 65 per cent, AED 1,430,000. Contingency 10 per cent,
+AED 220,000. Market versions and the system: 2,200,000 - 1,430,000 -
+220,000 = AED 550,000: system and kit 150,000; UAE version 120,000;
+Saudi 140,000; Egypt 90,000; captions and Arabic reading 50,000.
+Sum: 150+120+140+90+50 = 550. Check: 1,430,000 + 550,000 + 220,000
+= 2,200,000.
+
+**Piece counts.** 3 markets x 5 phases (before, first ten days,
+middle ten, last ten nights, Eid) x 4 formats (16:9 film, 9:16 film,
+4:5 still, 1:1 still) = 60 live pieces, plus the 90 s master cut in 3
+market versions: 63 deliverables. State the multiplication, and cap
+the live set at what the media can read.
+
+**Flag colours.** Stakeholders agree to dress Ramadan packs in the UAE
+National Day colours "for continuity". Decline: no flag form or
+pattern on packaging; National Day and Ramadan stay apart; ask the
+client and counsel. No legal view from us.
+
+**Test plan.** Fixed: the idea and every distinctive asset. Varied:
+hook and offer only. One metric per market. Baseline from the
+client's own data in the UAE and Saudi Arabia; the 14-month-old Saudi
+research gets a small refresh ([testing](../playbooks/creative-testing.md)).
+Egypt has no baseline: a holdout or geo split is set up now and no
+lift is claimed. Write the read date and the decision rule.
+
+**Escalate to the managing director:** the media split (CFO), the
+choice of ownable mechanism, any talent or creator contract, the
+flag-colour request, and counsel's contest position.
+
+**Answers.** CMO: no dubbing; one shared system. Saudi manager: a
+market film inside the system; a creator only with the licence check
+and the label. CFO: the long-and-short evidence is evidence, not law
+([long and short](long-and-short.md)); the media split goes to the
+managing director. Counsel: no prize draw; a non-contest mechanic.
+
 ## What to check first when results are bad
 
 1. Is the control still clean: did a platform enhancement change a fixed

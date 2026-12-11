@@ -46,6 +46,24 @@ the final check, [video-editing](../../video-editing/SKILL.md).
 11. **Wrap.** Collect consent forms, licences, source files, version log.
     Store with the signed-off files.
 
+## The hero film spec (products that must be exact)
+
+For a hero film of 30 s or more, the shot list is a frame-timed table
+at the delivery frame rate (24 fps for cinema), built by
+[hero film craft](../frameworks/hero-film-craft.md): contiguous in
+and out frames from 1 to the total, no gap or overlap, 10 to 20
+shots for 60 s, one hold of at least 48 frames, an end card of 48 to
+96. On the day:
+
+- Set the product to 10:10 before each take and read the first and
+  last frame on the monitor; count the 12 hour markers.
+- Shoot the dial and any Arabic engraving as real macro plates; they
+  are never generated.
+- Write the cutdown frame counts (720, 360, 144) beside the table so
+  every shot maps to an output (step 1).
+- Log anything generated (animatic, previsualisation, background
+  extension) and inspect it at 200 per cent before it is shown.
+
 ## Ramadan and sensitive shoots
 
 Brief crew on fasting; schedule food shots after sunset or in

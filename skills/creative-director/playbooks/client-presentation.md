@@ -51,6 +51,24 @@ idea serves, the rights and cultural records, the budget.
   director if it is a legal or reputational risk.
 - Never defend by authority ("I have 20 years"); defend by criteria.
 
+## When stakeholders disagree
+
+Several senior people can want opposite things (a founder, a regional
+head, a counsel, a sponsor). Route each disagreement before the
+meeting:
+
+1. **Name each person's ask** in one line and the criterion behind it
+   (brand, cost, law, local fit).
+2. **Sort:** a legal or cultural block is a stop, not a note; a
+   strategy conflict goes back to the brief owner; a craft call is
+   yours; a taste split is the client's to resolve.
+3. **Escalate through the account manager to the managing director**
+   when two senior people conflict on the same decision, or one asks
+   for a stop to be lifted; bring the deadline and the cost of each
+   option, not an opinion.
+4. **In the room,** present one recommendation; do not let the loudest
+   person decide. Write the decision, who made it and the date.
+
 ## Decision points
 
 - The client rejects the whole direction: ask what part of the

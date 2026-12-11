@@ -59,6 +59,39 @@ asset's source log; client contracts.
    terms, human authorship, disclosure, log.
 9. **Record.** Add a "Rights" line to the `review-decision`.
 
+## The founder, family and staff as talent
+
+A small business often films its own people: the founder, a parent in
+the kitchen, the three staff. Each needs consent of their own.
+
+1. **Each person signs for themselves.** The founder cannot sign for a
+   parent, a spouse or a member of staff; a company stamp does not
+   cover a person's face or voice. Done when every person shown has a
+   named form.
+2. **Free, not pressed.** A member of staff who fears for the job has
+   not freely consented. Give a separate form, say in writing that
+   saying no has no effect on work, and offer a role off camera. An
+   employer's request is a reason to be more careful, not less.
+3. **The form states** purpose, media, territory, duration, a fee or
+   none, and the withdrawal route and what withdrawal does: new
+   posts stop at once; paid media stops within a stated number of
+   days; existing organic posts are removed from the accounts, and
+   copies in third-party hands cannot be recalled. Say so before the
+   shoot, not after.
+4. **The person may see the cut** and say no to a version; seeing is
+   not approving the final media plan.
+5. **Voice and likeness are personal data** (see step 5): store the
+   form with the file, keep a register, and delete on request where
+   the law requires.
+6. **No synthetic double** of the founder or anyone else without a
+   signed licence for that exact use; a family member's likeness is
+   never generated.
+7. **Minors and customers.** A guardian signs for a minor; any customer
+   who may be recognised signs a form or is cropped out.
+
+The agency does not sign these forms; the client's authorised user
+and the person do. Guidance for marketers, not legal advice.
+
 ## Decision points
 
 - Unknown source: reject the asset; do not "probably fine" it.

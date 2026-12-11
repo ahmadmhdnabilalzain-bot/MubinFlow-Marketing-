@@ -81,6 +81,8 @@ Playbooks:
 - [Presentation](playbooks/client-presentation.md): read to present creative.
 - [Testing](playbooks/creative-testing.md): read to plan or read a test.
 - [Rights](playbooks/rights-clearance.md): read before third-party rights ship.
+- [Creative crisis](playbooks/creative-crisis.md): read when a live piece
+  is wrong in public (broken Arabic, offence, a boycott call).
 - [Strategy review](playbooks/strategy-brand-review.md): read to review brand.
 - [Ramadan and Eid](playbooks/ramadan-and-eid-creative.md): read for the season.
 - [Creator](playbooks/brief-a-creator.md): read to brief a creator.
@@ -118,7 +120,11 @@ Frameworks:
   [sound](frameworks/ramadan-sound.md).
 - [Pre-testing](frameworks/pre-testing.md): read to plan a test;
   [long and short](frameworks/long-and-short.md) for brand vs sales.
+- [Hero film](frameworks/hero-film-craft.md): read to time a 60 s film
+  frame by frame (24 fps table, holds, 10:10, end card).
 - [Production budgets](frameworks/production-budgets.md): read to scope a shoot.
+- [Small budgets](frameworks/small-budget-ideas.md): read when the budget
+  is under about AED 25,000 and for break-even from margin.
 - [AI assets](frameworks/ai-asset-direction.md): read to direct AI imagery.
 - [Campaign systems](frameworks/campaign-systems.md): read to build a kit.
 - [Client notes](frameworks/handling-client-notes.md): read to answer notes.
@@ -151,6 +157,8 @@ Templates, examples, checklists:
 - [Rimal guidelines](examples/rimal-brand-guidelines.md): bilingual system.
 - [Daleel decision](examples/daleel-review-decision.md): a decline.
 - [Rimal decision](examples/rimal-review-decision.md): scored sign-off.
+- [Suq Hayat crisis](examples/suq-hayat-crisis.md): a day of clock and
+  statement.
 - [Tharwa brief](examples/tharwa-creative-brief.md): a B2B brief.
 - [Pre-handoff](checklists/pre-handoff.md): read before sending an artifact.
 - [Sign-off](checklists/signoff-review.md): read before approving work;

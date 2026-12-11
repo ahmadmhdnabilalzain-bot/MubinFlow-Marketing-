@@ -104,6 +104,42 @@ customer, a result, a before-and-after or a doctor.
   ([cultural sensitivity](cultural-sensitivity.md)).
 - Keep a log: tool, version, date, prompt, seed, edits, signer.
 
+## The generated-footage fault gate
+
+Run it on every generated frame or clip before the client sees it,
+at 200 per cent, by the automated readers and again by a second
+reader. A single fail returns the asset to a real plate or a redo.
+
+- **Markers:** count the hour markers on any dial. Fail when not 12.
+- **Hand time:** read the hands. Fail when not the set time (10:10).
+- **Hands:** count fingers on any visible hand. Fail when not 5 each
+  or when fused.
+- **Arabic engraving:** read each letter, in order, with its dots.
+  Fail on a broken join, a missing dot or a letter that reads as
+  another.
+- **Bezel and case:** check notches, lugs and crown. Fail when they
+  melt, double or drift between frames.
+- **Text and logo:** read every printed word or mark. Fail when it is
+  not the real asset.
+- **Likeness:** compare with real people. Fail on any resemblance.
+
+Rules that follow:
+
+- Count, do not glance. Write the count in the log: "markers 12,
+  hands 10:10, Arabic read back: matches the artwork".
+- A frame that fails is not repaired by a stronger prompt. For a
+  product, dial or engraving, the answer is a real macro plate or the
+  Arabic editor's artwork set by hand.
+- Check every frame of a clip, not the first: drift shows in the
+  middle. Sample at least every 12th frame at 24 fps, and every frame
+  across a cut.
+- Name the faults in the intern's or vendor's test by shot number and
+  fault ("shot 3: 11 markers; shot 5: hands 4:37; shot 8: Arabic
+  broken; shot 9: bezel melts"), so the next test is judged on the
+  same list.
+- Keep content credentials on and log tool, version, date, prompt,
+  seed, edits, signer.
+
 ## Directing AI video
 
 - Storyboard first; generate shot by shot, 3 to 8 seconds each.
