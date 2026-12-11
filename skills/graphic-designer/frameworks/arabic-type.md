@@ -180,6 +180,12 @@ invented souq festival):
   or reversing.
 - "#ليالي_السوق": in its own frame, tested. Prevents the underscore
   joining the words or the tag breaking.
+  Hashtag rule: one tag, one run, no spaces; Arabic words joined by
+  the underscore, never a hyphen or a space; look at the render to see
+  that the hash lands at the start of the tag and the words are in
+  order; keep Arabic and Latin words out of one tag; no tracking; type it in
+  the Arabic face at the paragraph size, and say the exact string back
+  from the export.
 
 How to isolate a run: use directional isolates (U+2066 to U+2069) in
 design tools that take them, `<bdi>` or `dir="ltr"` on the web [S21]

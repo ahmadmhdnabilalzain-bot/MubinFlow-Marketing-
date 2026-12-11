@@ -128,6 +128,26 @@ The designer does not decide what must appear. Before artwork:
 Guidance for marketers, not legal advice; confirm with the regulator
 or counsel before acting.
 
+## The data panel on a small label
+
+Reserve the panel before the art, from the signed label text. Floors
+are design working values [judgment]; `compliance` and the printer set
+the real minimum, and a rule's own limit outranks these.
+- Arabic text 8 pt or more, Latin 6.5 pt or more, on a label up to
+  about 100 mm wide; never below the rule's limit. Arabic has marks
+  above and below the line, so it needs the larger size and leading of
+  1.4 times the point size at least.
+- Small-print x-height: 1.2 mm or more for Latin, the Arabic at the
+  ratio in `arabic-type.md` (about 10 to 15 per cent larger).
+- Dark on light for all panel text; reversed text 1 pt larger and one
+  or two colours behind it.
+- One row per mandatory item (net weight, origin, dates, barcode, the
+  maker's details), each in both scripts, Arabic first and on the
+  right of the pair.
+- Method: count the lines and characters in the real strings, set them
+  at the floor in the live area, and see whether they fit; if not,
+  enlarge the panel or cut the art, never the type below its floor.
+
 ## Worked mini-example
 
 Rimal Roastery (fictional): a gift box for whole beans. Dieline: a

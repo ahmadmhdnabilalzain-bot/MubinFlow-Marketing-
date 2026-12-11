@@ -201,7 +201,7 @@ Templates, checklists, examples:
 - [Pre-hand-off](checklists/pre-handoff.md): read before every submission.
 - [Review check](checklists/review-check.md): read when reviewing others' work.
 - [Tharwa assessment](examples/assessment-design-tharwa.md): read for one.
-- [Fault on live assets](examples/incident-zahra.md): read for the incident.
+- [Fault on live assets](examples/incident-qahwa.md): read for the incident.
 - [Roastery carousel](examples/rimal-carousel.md): read for a bilingual spec.
 - [Clinic variations](examples/sahaab-variations.md): read for a regulated set.
 - [Home care banners](examples/daleel-banners.md): read for animated banners.

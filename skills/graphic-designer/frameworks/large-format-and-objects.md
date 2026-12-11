@@ -65,6 +65,23 @@ size rather than upscale.
   "reserved: operator and engineer", keep art clear of them, and ask
   for their size and position in writing. Do not draw them.
 
+### The painted-object hand-off sheet
+
+One page to the paint shop, from the client's authorised user:
+
+| Item | Entry |
+|---|---|
+| Object and surface | tail fin, side, left and right, with template |
+| Artwork | vector, scale stated (1:10 of 7.2 m is 720 mm) |
+| Colours | one row each: name, paint reference, where used |
+| Reserved zones | marks "reserved: operator and engineer", size from them |
+| Sample | drawdown viewed in daylight and hangar light, signed |
+| Release | the client's authorised user, before any paint |
+
+Method: one row per colour, one zone per regulated mark, and the sample
+signed before the first coat. Done when no row says "to be confirmed"
+without a name against it.
+
 ## A hero picture made by an image tool
 
 If a generated picture has a defect (a sixth finger, garbled letters in

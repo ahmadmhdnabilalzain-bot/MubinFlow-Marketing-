@@ -247,4 +247,4 @@ Shared: [media-generation](../media-generation/SKILL.md),
 [platform-specs](../platform-specs/SKILL.md),
 [uae-market](../uae-market/SKILL.md).
 
-Load [taste](../taste/SKILL.md) when making or checking work (slop lists, scores).
+Load [taste](../taste/SKILL.md) when making or checking work.

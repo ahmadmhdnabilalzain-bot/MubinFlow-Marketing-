@@ -39,6 +39,18 @@ and the name of the client's authorised user (LEDGER 4a).
    asset, channel, placement, language, state (live, queued, printed),
    Arabic shaped or not, price shown, signed price, other copy matches.
    Done when every row is filled; a row not looked at says Not known.
+   Then a scope table keyed by the signed deck, one row per signed
+   token (price, legal or licence line, name, date, contact):
+
+   | Token | Signed | Carry | Right | Wrong | Not known |
+   |---|---|---|---|---|---|
+
+   Method: for each token, count the files that should carry it, those
+   that show it right, those that show another value, and those not
+   looked at. The
+   scope is every file in a wrong or Not known cell, not the file in
+   the report. Done when right + wrong + not known equals the
+   files that should carry it.
 4. Rank by risk, then by reach (decision, not taste):
    1. A wrong price, claim, licence number or legal line: a price claim
       error. Tell `compliance` and the account lead at once, in
@@ -93,7 +105,7 @@ designer; unknowns listed; client note sent once.
 
 ## Worked example
 
-`examples/incident-zahra.md`.
+`examples/incident-qahwa.md`.
 
 ## Failure modes
 
