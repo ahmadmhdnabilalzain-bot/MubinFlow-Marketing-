@@ -120,10 +120,24 @@ test('links: a link to ../other/file.md fails', () => {
   assertFails(out, 'links', 'leaves the pack');
 });
 
-test('links: a link to a non-shared pack entry fails', () => {
+test('links: a deep link into a role pack fails', () => {
+  const { out } = withBreak(ROLE, (k) => {
+    k.write('skills/other-role/extra.md', '# Extra\n');
+    append(k, 'skills/role-pack/tools.md', '\n[x](../other-role/extra.md)\n');
+  });
+  assertFails(out, 'links', 'leaves the pack');
+});
+
+test('links: a deep link to a file in a shared pack passes', () => {
   const { out } = withBreak(ROLE, (k) => append(k,
     'skills/role-pack/tools.md', '\n[x](../shared-pack/topic.md)\n'));
-  assertFails(out, 'links', 'leaves the pack');
+  assert.equal(out.status, 0, out.stdout);
+});
+
+test('links: a link to a missing file in a shared pack fails', () => {
+  const { out } = withBreak(ROLE, (k) => append(k,
+    'skills/role-pack/tools.md', '\n[x](../shared-pack/gone.md)\n'));
+  assertFails(out, 'links', 'broken link');
 });
 
 test('links: inline https link outside sources.md fails', () => {

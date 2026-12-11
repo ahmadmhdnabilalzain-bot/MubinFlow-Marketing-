@@ -49,15 +49,16 @@ function inside(dir, abs) {
 // Generated skills are not packs, yet any pack may link to their entry.
 const GENERATED = ['studio-catalogue'];
 
-// The shared pack id when abs is <skills>/<id>/SKILL.md, else null.
-function sharedEntry(ctx, abs) {
-  const packDir = path.dirname(abs);
-  const id = path.basename(packDir);
-  const ok = path.basename(abs) === 'SKILL.md'
-    && path.dirname(packDir) === path.dirname(ctx.dir)
-    && id !== ctx.id
-    && (ctx.packs[id]?.kind === 'shared' || GENERATED.includes(id));
-  return ok ? id : null;
+// The shared pack id when abs is inside <skills>/<id>/, else null. A
+// shared pack may be linked at any file; a generated skill, entry only.
+function sharedTarget(ctx, abs) {
+  const skills = path.dirname(ctx.dir);
+  const rel = path.relative(skills, abs).split(path.sep);
+  const id = rel[0];
+  if (rel.length < 2 || id === '..' || id === ctx.id) return null;
+  if (ctx.packs[id]?.kind === 'shared') return id;
+  const entry = rel.length === 2 && rel[1] === 'SKILL.md';
+  return entry && GENERATED.includes(id) ? id : null;
 }
 
 function relativeLink(ctx, file, link, target, bad) {
@@ -66,9 +67,12 @@ function relativeLink(ctx, file, link, target, bad) {
     const ok = fs.existsSync(abs) && fs.statSync(abs).isFile();
     return ok ? {} : { problem: bad(`broken link: ${target}`) };
   }
-  const other = sharedEntry(ctx, abs);
+  const other = sharedTarget(ctx, abs);
   if (!other) return { problem: bad(`link leaves the pack: ${target}`) };
   if (fs.existsSync(abs)) return {};
+  if (fs.existsSync(path.join(path.dirname(ctx.dir), other))) {
+    return { problem: bad(`broken link: ${target}`) };
+  }
   return { deferred: `${ctx.show(file.rel)}:${link.n} -> ${other}` };
 }
 
