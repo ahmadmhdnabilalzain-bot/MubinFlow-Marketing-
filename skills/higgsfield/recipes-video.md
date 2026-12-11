@@ -49,6 +49,17 @@ before selling it [judgment]. Clients are fictional (fixture clients).
 - Route: Seedance 2.5 video-edit; one change per pass; source
   framing is kept [S17]. Use for time of day, colour of a prop,
   background clean-up.
+- Other tools (read 2026-12-11, `video-tools-and-editing.md`): Editing
+  Room `videoshop_edit` takes text plus a box (`x`, `y`, `w`, `h`,
+  fractions of the frame); `videoshop_relight` moves or adds lights;
+  Kling 3.0 Omni Edit takes a source, text and up to 4 images;
+  Genjutsu object swap for one prop; Video Deflicker for flicker.
+- Limits: Editing Room clips 0.5 to 30 s, 480p to 1080p. No public
+  sample of a region edit exists: prove it on the failed shot.
+- Cost: Seedance edit bills the whole source length; Kling edit
+  bills input plus output (a 10 s clip is 20 billed seconds, 18
+  Units, against 15 for a fresh 10 s). Edit is not cheaper than a
+  redo: say so. Two faults: repair apart, face first, flicker last.
 
 ## 7. Extend a clip
 

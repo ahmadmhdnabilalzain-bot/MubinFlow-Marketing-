@@ -86,6 +86,13 @@ Avoid it for: Arabic speech or text, voice work, 21:9.
 Use it for: loops, preset-voice speech (not Lite, 4db).
 Avoid it for: edit or extend on 1.5, Arabic (not found stated).
 
+## Length ceilings side by side (read 2026-12-11)
+
+Kling 4.0 and Seedance 2.5 stop at 30 s; Seedance 2.0 Omni and Gemini
+Omni Flash at 15 s; Grok 1.5 at 15 s; Veo 3.1 at 8 s; Happy Wan at
+45 s. Veo 3.1 is gone from the Gemini API. A longer film is shots cut
+in the edit, not one longer request.
+
 ## What to refuse
 
 - Veo 3.1 on the Gemini key; native 4K from Veo Fast or Lite.

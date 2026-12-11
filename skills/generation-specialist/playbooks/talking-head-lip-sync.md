@@ -90,6 +90,32 @@ Arabic sample exists to compare.
 7. Record the sheet: script, voice id, model, attempts, transcript
    diff, scores, cost. Never tell a client a native speaker checked it.
 
+## Sync model, speaker and limits (read 2026-12-11)
+
+Source: `docs/benchmarks/makers/finish-sync.md`; no paid call (4cy).
+
+- Hard shot (hands, microphone, scarf, side or over-shoulder view):
+  `sync-3`, which takes the whole shot at once. `lipsync-2` and
+  `lipsync-2-pro` work in independent 2-second chunks, so a long take
+  can drift between chunks: keep them for plain front-facing heads.
+- Speaker: never let it guess. Use `auto_detect`, or `coordinates`
+  with a `frame_number` to point at the face (a still with several
+  faces needs frame 0), or `segments` with `lipsync` false where the
+  wrong face is on show. Fall-back: crop to one face, or cut away.
+- Cost: per output frame, so the per-second price holds at 25 fps
+  only. A 20 s clip at 25 fps is about USD 2.14 to 2.66 on `sync-3`
+  and USD 0.80 to 1.00 on `lipsync-2`. Run the Estimate Cost call
+  first, with `duration` and `fps`.
+- `NO_OP` (nothing synced, output equals input): lip sync is not
+  charged, but speech made from text and dubbing are. Before 17
+  December 2026 such jobs end `COMPLETED`; whether those are billed
+  is not found: read Get Generation Costs. Retry with the same
+  `Idempotency-Key` returns the same job; fix the input, new key.
+- Refuse: animals and non-human faces; faces too small; a mouth
+  hidden; no real speaking motion (`lipsync-2` and `-pro`). Profile
+  views are fair on `sync-3` only and still need a proof clip.
+- Plan length: 1 minute on Hobbyist, which also watermarks.
+
 ## Decision points
 
 - The line is a price, name or figure: spoken figure checked in the

@@ -84,6 +84,11 @@ Credits per generation (a 5-second film unless stated) [S35]:
   1.5 tries each is 31.5 pictures, 63 credits, then 20 per cent
   reserve, 76 credits, provisional until the quote [judgment]. Every
   picture-cost line in the pack uses these figures.
+- Audio on Higgsfield (read 2026-12-11): Music v2.5 (3 to 600 s),
+  video Dubbing and sound-effect download show no credit cost on the
+  pages read: not found. Do not carry a dollar rate from ElevenLabs
+  direct (`makers-finish-voice-sync.md`) onto the credit route.
+  Licence terms for music: not found; ask in writing before use.
 Worked comparison for Seedance 2.5 720p, 5 s on Plus: 35 credits is
 USD 1.715 at USD 0.049 a credit [S35] (derived); the API console's
 "from USD 0.1177 a second" [S97] would give USD 0.59 for 5 s.
