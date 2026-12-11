@@ -35,8 +35,9 @@ Verified: 2026-12-06.
    mapping.
 3. Build the URL map: every old indexable URL to its new equivalent;
    same content gets the same path where possible; retired content gets
-   the closest relevant page or 410. Mass redirects to the home page may
-   be treated as soft 404. [S12][S5]
+   the closest relevant page or 410
+   (build the map with [site moves](site-move-redirects.md)). Mass
+   redirects to the home page may be treated as soft 404. [S12][S5]
 4. Redirect rules: server-side 301 or 308, one hop, no chains; Googlebot
    follows up to 10 hops but chains should stay near one. [S5][S12]
    Keep redirects at least a year. [S12] A permanent redirect does not

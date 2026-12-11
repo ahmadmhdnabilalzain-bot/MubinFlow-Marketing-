@@ -8,69 +8,81 @@ Trigger: the client's public site has been audited with
 Inputs: `audit.json` and `audit.md`; the client's goals and markets
 from `client-brief`; Search Console access if the client gave it.
 
+## What the audit tells you, and what it cannot
+
+The audit is a visitor's read of up to 30 pages by default. It finds
+facts a crawl can see; it cannot see traffic, rankings or intent.
+
+- **Broken links**: an internal link that answers 4xx or 5xx. Why it
+  matters: it wastes a visitor's click and a crawler's visit. Weigh by
+  where the link sits: a broken link in the main menu is a template
+  fault; one in a 2019 article is a tidy-up.
+- **Soft 404s**: a page that answers 200 but says "not found" or has
+  almost no content. Google may treat these as errors, so the page may
+  not be indexed [S5]. Open each one: a thin but real page is a
+  content job, an empty template is a status-code job.
+- **Orphan pages**: pages the sitemap or analytics knows and no link
+  reaches. An orphan is only a problem if it should rank; a retired
+  campaign page is fine. Ask what the page is for before you link it.
+- **Redirect chains and loops**: more than one hop, or a cycle. A
+  chain slows the visitor and may be dropped by a crawler after about
+  10 hops [S5][S12]. A loop is a live fault: fix it first.
+- **Hreflang**: see [hreflang pairs](hreflang-pairs.md).
+
+A site larger than the crawl limit is sampled. Say "sampled" and never
+state a site-wide count from it.
+
 ## Steps
 
-1. Filter `audit.json` to findings whose owner is `seo-specialist`.
-   Done when the count is written down. Findings owned by other packs
-   go to their owner untouched, with the finding id and URL.
-2. Read the evidence before the title: URL, element, number. Done when
-   each finding you keep has one example you opened yourself.
-3. Group by cause, not by finding. Titles, descriptions and h1 that
-   share a template are one fix. Done when no cause appears twice.
-4. Name the page type for each cause (home, service, article, city
-   page). Done when revenue pages are marked.
-5. Score each cause: impact times confidence, divided by effort in
-   days, as in the [audit run](seo-audit-run.md) [judgment].
-6. Apply the overrides: anything that stops a revenue page being
-   indexed goes first (`noindex-home`, `robots-blocks-all`,
-   `canonical-offsite`); a fix that moves URLs waits for
-   [migration](migration-protection.md).
+1. Filter `audit.json` to findings owned by `seo-specialist`. Write the
+   count down. Findings owned by other packs go to their owner
+   untouched, with the finding id and URL.
+2. Open one example of every finding you keep: the URL, the element,
+   the number. A finding you have not opened is a lead, not a row.
+3. Group by cause, not by finding. A thousand titles from one template
+   are one fix.
+4. Name the page type (home, service, article, city page) and mark
+   revenue pages. Impact lives on revenue pages.
+5. Score each cause: impact times confidence over effort in days
+   [judgment]; say which of the three is a guess.
+6. Overrides: anything that stops a revenue page being indexed goes
+   first (`noindex-home`, `robots-blocks-all`, `canonical-offsite`,
+   a redirect loop on a money page). A fix that moves URLs waits for
+   [site moves](site-move-redirects.md).
 7. Write the fix list: cause, pages, fix, priority (now, next, later),
-   effort (hours or days), owner, how it is checked. Done when each
-   row can be handed to a developer without a question.
-8. Send `hreflang-*` rows to [multilingual](multilingual-seo.md) and
-   check them against
-   [Arabic and English craft](../frameworks/arabic-english-search-craft.md).
+   effort, owner, how it is checked. Each row can go to a developer
+   without a question.
 
 ## Reading it beside Search Console
 
 Only when the client has given access.
-1. Pull clicks and impressions by page for 16 months. Done when the
-   export is saved.
-2. Join to the findings by URL. Done when each finding lists the
-   clicks it touches.
-3. Re-rank by clicks touched: a fault on a page with no impressions
-   waits. Done when the order differs from the audit's, or you say why
-   it does not.
-4. Check the index report against `sitemap-bad-urls` and `noindex`.
-   Done when each URL Google calls excluded is explained or listed.
-5. Without access, say "Search Console not read" and rank by page type
+1. Pull clicks and impressions by page for 16 months; save the export.
+2. Join to the findings by URL; list the clicks each finding touches.
+3. Re-rank by clicks touched. Say why if the order did not change.
+4. Check the index report against sitemap errors and `noindex`; every
+   URL Google calls excluded is explained or listed.
+5. Without access write "Search Console not read" and rank by page type
    alone. Never guess clicks.
 
 ## Decision points
 
-- The audit read 30 pages at most. A larger site is sampled; say so and
-  never state a site-wide count from it.
-- The audit's level is not a priority. A `high` fault on one test page
-  ranks below a `medium` one on the service template.
+- A `high` fault on a test page ranks below a `medium` one on the
+  service template.
 - Titles, descriptions and structured data are checked by length and
-  syntax only; whether they fit the search is your judgment.
+  syntax; whether they fit the search is your judgment.
 - Core Web Vitals here are one lab reading; field data decides
   ([vitals](../frameworks/core-web-vitals.md)).
+- The audit never scores Arabic as read; a person who reads Arabic
+  reads the pages
+  ([Arabic craft](../frameworks/arabic-english-search-craft.md)).
 - No promise of rank or traffic, and no claim of compliance.
-
-## Quality gate
-
-Every row has evidence, a priority, an effort and a check. The count
-in step 1 equals the rows plus the findings sent on. The pre-handoff
-checklist passes ([checklist](../checklists/pre-handoff.md)).
 
 ## Failure modes
 
 - Pasting 40 findings as 40 rows. Detect: rows repeat one cause.
 - Ranking by the tool's level. Detect: no page type in the row.
-- Stating a Search Console figure that was not read. Detect: no
-  export saved.
+- Stating a Search Console figure that was not read. Detect: no export.
+- Linking an orphan nobody wants indexed. Detect: no reason in the row.
 
 ## Effort
 
