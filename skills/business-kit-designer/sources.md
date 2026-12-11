@@ -159,3 +159,117 @@ those opened again for this pack are listed.
 - tier: X
 - supports: Appointment, magnetic, loyalty, QR, NFC, digital, eco and mini
   cards.
+## S60
+- title: Blank Brochure Templates and the Panel Widths That Make a Fold Work
+- publisher: 4OVER4.COM, printer's guide
+- url: https://v2.4over4.com/guide/how-blank-brochure-templates-work
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: trim, 0.125 in bleed and safety; unequal tri-fold panels,
+  flap 1/16 in shorter; text 0.1875 in from a fold; fold tolerance
+  about 1/16 in; build outside and inside as two spreads; fold a dummy
+
+## S61
+- title: Why Booklet Page Counts Come in Fours and What Creep Does
+- publisher: 4OVER4.COM, printer's guide
+- url: https://v2.4over4.com/guide/booklet-page-counts-multiples-of-four-and-creep-explained
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: four pages a sheet, cover counted; creep 0.012 in at 16
+  pages, 0.028 at 32, 0.06 at 64; live content 0.25 in inside trim and
+  0.375 in at the fore edge above 32 pages
+
+## S62
+- title: How to Fold a Brochure, 8 Popular Fold Styles Explained
+- publisher: 4OVER4.COM, printer's guide
+- url: https://v2.4over4.com/guide/how-to-fold-a-brochure
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: tri-fold and roll fold nest a narrower inner panel; Z-fold
+  and accordion panels are equal; gate fold flaps meet in the centre
+
+## S63
+- title: Brochure Folding Guide, 12 Fold Types
+- publisher: GN Print (Gulf News printing)
+- url: https://printing.gulfnews.com/tools/folding-guide
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: tri-fold on A4 as 97, 100, 100 mm with the inner panel 2 mm
+  shorter; score stock over 170 gsm; supply flat spreads; mind the
+  direction of opening, left to right or right to left
+
+## S64
+- title: Book Page Count Planner
+- publisher: GN Print (Gulf News printing)
+- url: https://printing.gulfnews.com/tools/page-planner
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: saddle stitch needs a multiple of four, at most 80 pages
+  recommended; Arabic and bilingual titles imposed right to left in house
+
+## S65
+- title: 32 brochure examples, formats and uses
+- publisher: Figma, resource library
+- url: https://www.figma.com/resource-library/brochure-examples/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: which format and business category each example suits;
+  used for category and format pairing only, no design is copied
+
+## S66
+- title: 17 of The Best Company Profile Templates for InDesign
+- publisher: BrandPacks
+- url: https://brandpacks.com/best-company-profile-templates-for-indesign/
+- published: 2024-05-07
+- retrieved: 2026-12-11
+- tier: S
+- supports: page counts of company profile layouts from 12 to 32 pages,
+  A4 and landscape options, and the tone words (muted, luxury, bold)
+
+## S67
+- title: Envato Elements brochure templates (access record)
+- publisher: Envato
+- url: https://elements.envato.com/graphic-templates/brochure
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: not readable by agents: one ordinary browser load returned
+  403 and a "Just a moment" challenge, as its robots file did; stopped,
+  not solved, not waited out; nothing taken (ledger 4ee)
+
+## S68
+- title: Company profile vectors (access record)
+- publisher: Magnific
+- url: https://www.magnific.com/vectors/company-profile-design
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: robots file allows the path, but the one browser load got a
+  403 security-filter page; stopped; nothing taken (ledger 4ef)
+
+## S69
+- title: Company profile design search (access record)
+- publisher: Behance
+- url: https://www.behance.net/search/projects/company%20profile%20design
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: robots file disallows named AI crawlers entirely, Claude's
+  among them, though it allows plain search paths; not read (ledger 4ef)
+
+## S70
+- title: Company profile tag (access record)
+- publisher: Dribbble
+- url: https://dribbble.com/tags/company_profile
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: the search path was not read as the brief says; the tag page
+  loaded once and showed mostly websites and pitch decks, so no pattern
+  was taken from it
