@@ -1,0 +1,13 @@
+This package calls these projects from its Python job (py/). They are
+installed from PyPI at the versions pinned in py/requirements.txt; none
+of their source is copied into this repository.
+
+- WhisperX (https://github.com/m-bain/whisperX), copyright Max Bain,
+  BSD-2-Clause. Word-level timing by forced alignment.
+- faster-whisper (https://github.com/SYSTRAN/faster-whisper), copyright
+  SYSTRAN, MIT. The fallback engine, with its own word timestamps.
+- Silero VAD (https://github.com/snakers4/silero-vad), copyright Silero
+  Team, MIT. Marks speech and silence.
+
+Model weights have their own licences: see README.md. The job code in
+py/ and the TypeScript in src/ are our own.
