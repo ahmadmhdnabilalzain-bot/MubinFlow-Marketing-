@@ -261,6 +261,15 @@
       "placedBy": "lead"
     },
     {
+      "id": "logo-designer",
+      "title": "Logo and Identity Designer",
+      "group": "creative",
+      "reportsTo": "creative-director",
+      "manages": [],
+      "pipelineAgent": null,
+      "placedBy": "owner"
+    },
+    {
       "id": "quality-reviewer",
       "title": "Quality Reviewer",
       "group": "operations",
@@ -286,15 +295,6 @@
       "manages": [],
       "pipelineAgent": null,
       "placedBy": "lead"
-    },
-    {
-      "id": "logo-designer",
-      "title": "Logo Designer",
-      "group": "creative",
-      "reportsTo": "creative-director",
-      "manages": [],
-      "pipelineAgent": null,
-      "placedBy": "owner"
     }
   ],
   "pipeline": [

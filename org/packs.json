@@ -299,6 +299,17 @@
         "composite-pass"
       ]
     },
+    "logo-designer": {
+      "kind": "role",
+      "minPlaybooks": 8,
+      "minFrameworks": 6,
+      "minExamples": 2,
+      "minSources": 15,
+      "templates": [
+        "logo-brief",
+        "logo-routes"
+      ]
+    },
     "quality-reviewer": {
       "kind": "role",
       "minPlaybooks": 9,
@@ -467,14 +478,6 @@
       "minTopicFiles": 9,
       "minSources": 11,
       "minQuestions": 20
-    },
-    "logo-designer": {
-      "kind": "role",
-      "awaitingPack": true,
-      "templates": [
-        "logo-brief",
-        "logo-routes"
-      ]
     }
   }
 }

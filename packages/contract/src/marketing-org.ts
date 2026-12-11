@@ -30,6 +30,7 @@ export const MarketingAgentId = z.enum([
   "colourist",
   "sound-designer",
   "compositor",
+  "logo-designer",
   "quality-reviewer",
   "trend-analyst",
   "community-manager",
@@ -349,6 +350,13 @@ export const MARKETING_AGENTS = [
   {
     id: "compositor",
     title: "Compositor",
+    group: "creative",
+    reportsTo: "creative-director",
+    manages: [],
+  },
+  {
+    id: "logo-designer",
+    title: "Logo and Identity Designer",
     group: "creative",
     reportsTo: "creative-director",
     manages: [],
