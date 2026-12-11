@@ -166,6 +166,57 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ## Next step
 
+<!-- exam-results:begin -->
+
+### Exam results index (baseline, written screen)
+
+Updated 17:12 UTC. Handed in: 3 of 31.
+
+- Where: private repo `mubinflow-exam-papers`, folder
+  `results/<agent>/` on `main`: `paper.md` (the paper as sat),
+  `written.md` (answers), `sitting.md` (pack files opened, and
+  questions where the packs had nothing). `results/INDEX.md`
+  is the same table with links.
+- Keys: private repo `mubinflow-exams`, `exams/<agent>/`.
+- Not marked. The cause analysis is the owner's, next week
+  (LEDGER 4fi). Nothing from the results enters this repo.
+
+| Group | Agent | Status | Answered | Handed in |
+|---|---|---|---|---|
+| g01 | social-media-manager | sitting | - | - |
+| g02 | seo-specialist | sitting | - | - |
+| g02 | ppc-specialist | sitting | - | - |
+| g03 | web-developer | sitting | - | - |
+| g03 | cro-specialist | sitting | - | - |
+| g04 | copywriter | sitting | - | - |
+| g04 | arabic-editor | sitting | - | - |
+| g04 | gulf-reader | sitting | - | - |
+| g05 | graphic-designer | sitting | - | - |
+| g05 | logo-designer | sitting | - | - |
+| g05 | business-kit-designer | sitting | - | - |
+| g06 | creative-director | sitting | - | - |
+| g06 | quality-reviewer | sitting | - | - |
+| g06 | trend-analyst | sitting | - | - |
+| g07 | film-producer | handed in | 52/52 | 17:04 |
+| g07 | film-editor | handed in | 52/52 | 17:12 |
+| g07 | generation-specialist | handed in | 52/52 | 17:04 |
+| g08 | colourist | sitting | - | - |
+| g08 | sound-designer | sitting | - | - |
+| g08 | compositor | sitting | - | - |
+| g09 | performance-lead | sitting | - | - |
+| g09 | marketing-analyst | sitting | - | - |
+| g09 | costing-analyst | sitting | - | - |
+| g10 | account-manager | sitting | - | - |
+| g10 | client-onboarding | sitting | - | - |
+| g10 | community-manager | sitting | - | - |
+| g11 | managing-director | sitting | - | - |
+| g11 | marketing-strategist | sitting | - | - |
+| g11 | crm-email-specialist | sitting | - | - |
+| g12 | project-manager | sitting | - | - |
+| g12 | operations-manager | sitting | - | - |
+
+<!-- exam-results:end -->
+
 **STATE AT 2026-12-11, 17:05 UTC. This block overrides everything
 below where they differ.**
 

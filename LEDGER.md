@@ -3706,3 +3706,19 @@ The owner's words are in
   passes on its own by the 4fc rule; rounds are never averaged, and
   part weights stay inside the written screen. Answers and marks
   stay in the private exams repository, never in this one.
+
+### 4fi. Exam results saved for the owner's analysis (owner, 2026-12-11)
+
+- **Owner**: "for every exam now that comes with its reply, you save
+  it somewhere in the repo, so that next week I will do the deep
+  analysis of why we got those results. I don't want you to be
+  involved in that [...] save all the results from these exams in
+  the handover, and they should be organized really well."
+- **Means**: each hand-in is saved as it arrives, one folder per
+  agent (paper as sat, answers, sitting notes), in the private repo
+  `mubinflow-exam-papers` under `results/`. HANDOVER.md carries the
+  index: group, agent, status, count answered, time handed in. The
+  answers stay private (LEDGER 4fh): this repository is public, and
+  publishing answers would expose the held-out questions. The lead
+  does not mark or analyse; the cause analysis is the owner's.
+
