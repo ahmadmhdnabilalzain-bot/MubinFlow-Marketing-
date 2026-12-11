@@ -222,7 +222,7 @@ const fils = (m: string) => Number(m.replace(".", ""));
 const MarketingAgencyRecommendationBodyShape = marketingSection({
   summary: marketingNoPromise(1200),
   threeThings: marketingTable(Three, { min: 3, max: 3 }),
-  whatWeSaw: marketingTable(Saw, { min: 9, max: 9 }),
+  whatWeSaw: marketingTable(Saw, { min: 1, max: 9 }),
   diagnosis: marketingTable(Point, { min: 1 }),
   programme: marketingTable(Action, { min: 3 }),
   tiers: marketingTable(Tier, { min: 3, max: 3 }),

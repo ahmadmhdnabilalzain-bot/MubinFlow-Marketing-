@@ -57,9 +57,12 @@ describe("a website-only client, walked with no model", () => {
       expect(of("win-plan")?.envelope.reviews.map((r) => r.by).sort())
         .toEqual(["creative-director", "performance-lead",
           "social-media-manager", "trend-analyst"]);
-      // the nine assessments ran
+      // only the assessments of the services in scope ran: social and
+      // paid, and the copy, design and Arabic that serve them
       expect(all.filter((x) => x.envelope.artifact
-        .startsWith("assessment-"))).toHaveLength(9);
+        .startsWith("assessment-")).map((x) => x.envelope.artifact).sort())
+        .toEqual(["assessment-arabic", "assessment-copy",
+          "assessment-design", "assessment-paid", "assessment-social"]);
       // the recommendation is signed, with tiers and its assumption
       const rec = of("agency-recommendation");
       expect(rec?.envelope.status).toBe("signed-off");

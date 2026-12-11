@@ -67,9 +67,13 @@ Output: `client-brief` using
    links one: the host refuses such a brief.
 7. Add the brand inventory result and the access status. Done when
    missing items have owners.
-8. Add the baseline section once the snapshot is done (see
-   [baseline playbook](baseline-snapshot.md)). Done when numbers carry
-   date, source and window.
+8. Add the baseline section. The snapshot needs access, and access
+   follows the signed brief, so the first version holds only what the
+   client stated, each as "stated" with its date, and the rest as
+   "Not known: taken after access". The snapshot (see the
+   [baseline playbook](baseline-snapshot.md)) comes in the next
+   version of the brief, after the access checklist. Done when numbers
+   carry date, source and window, or say when they will.
 9. Record constraints, permits and risks with owners and dates. Done
    when each flag has a next step.
 10. Write hand-off notes for strategist, analyst and project manager.

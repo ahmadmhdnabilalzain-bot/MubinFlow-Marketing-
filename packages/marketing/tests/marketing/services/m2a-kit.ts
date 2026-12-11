@@ -117,14 +117,25 @@ function unsaid(body: any) {
 
 type Todo = { step: string; artifact: string; version: number };
 
+/** A recommendation says it saw only the assessments its task is built
+ * from: an assessment of a service not sold was never made. */
+function sawOnly<T extends { document: { envelope: { artifact: string };
+  body: any } }>(t: MarketingTask, s: T): T {
+  if (s.document.envelope.artifact !== "agency-recommendation") return s;
+  const have = new Set((t.builtFrom ?? []).map((b) => b.artifact));
+  s.document.body.whatWeSaw = s.document.body.whatWeSaw.filter(
+    (w: { discipline: string }) => have.has(`assessment-${w.discipline}`));
+  return s;
+}
+
 function callsFor(t: MarketingTask, todo: Todo) {
   const row = MARKETING_ARTIFACTS.find((a) => a.id === todo.artifact);
   const ref = { artifact: todo.artifact, version: todo.version };
   const client = t.client;
   switch (todo.step) {
     case "start": return [{ tool: "artifact_submit" as const, input:
-      submission(todo.artifact, todo.version, row?.signOff === null
-        ? "draft" : "for-review") }];
+      sawOnly(t, submission(todo.artifact, todo.version, row?.signOff
+        === null ? "draft" : "for-review")) }];
     case "submit": return [{ tool: "artifact_submit" as const, input:
       submission(todo.artifact, todo.version + 1, "for-review", CLIENT,
         false, answersOf(t.todo)) }];
