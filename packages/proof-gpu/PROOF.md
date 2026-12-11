@@ -51,21 +51,29 @@ tap and a key press):
 
 | rung | lang | LCP ms | CLS | INP ms |
 |---|---|---|---|---|
-| webgl2 | en | 500 | 0.0001 | 72 |
-| webgl2 | ar | 508 | 0.0210 | 64 |
-| webgpu | en | 520 | 0.0001 | 312 |
-| webgpu | ar | 528 | 0.0210 | 240 |
+| webgl2 | en | 508 | 0.0001 | 72 |
+| webgl2 | ar | 508 | 0.0210 | 72 |
+| webgpu | en | 516 | 0.0001 | 96 |
+| webgpu | ar | 532 | 0.0210 | 88 |
 
 ## Pass line
 
-Missed. Mean 2.6 (needs 3.0); lines 7, 8, 9 are under 3.
+Missed: mean 2.7 (needs 3.0); lines 8 and 9 under 3. After the input pass
+(below) line 7 meets every number; worst INP is 96 ms.
 
-- Line 7: LCP 0.5 s and CLS under 0.1 pass. INP on the WebGPU rung is
-  240 to 312 ms against 200, in software Vulkan with the CPU slowed 4x,
-  so the rasteriser and the page fight for the CPU. A real GPU is not
-  measured here. The WebGL2 rung passes (64 to 72 ms). Score 2.
+- Line 7: LCP 0.5 s, CLS 0.021, INP 96 ms worst (limit 200), on both
+  rungs, in software GPU with the CPU slowed 4x. Score 3. A real GPU
+  is not measured here.
 - Line 9: the Arabic has not been read by a person: the stop applies.
 - Line 8: not checked: screen reader, an automated WCAG audit.
+
+The input pass (before it the WebGPU rung had INP 240 to 312 ms):
+a frame is skipped while the last GPU submit is unresolved; nothing
+awaits a buffer map in the frame or input path; the pointer listener
+is passive and only writes numbers read by the next frame; the
+count steps down after 20 frames or 0.6 s over 24 ms; the phone
+starts at 6,000 particles on WebGPU. The judge's fps and LCP tables
+above were measured before this pass and not repeated.
 
 ## Website sheet (maker's score)
 
@@ -77,13 +85,13 @@ Missed. Mean 2.6 (needs 3.0); lines 7, 8, 9 are under 3.
 | 4 | Depth | 3 | WebGPU compute, WebGL2, poster, chosen and logged |
 | 5 | Type | 3 | IBM Plex Sans and Plex Sans Arabic, OFL, matched |
 | 6 | Detail | 2 | hover, focus, 404, skip link; no form or empty states |
-| 7 | Performance | 2 | LCP 0.5 s, CLS 0.02, INP miss on the WebGPU rung |
+| 7 | Performance | 3 | LCP 0.5 s, CLS 0.02, INP 96 ms, page 0.12 MB |
 | 8 | Accessibility | 2 | contrast, keyboard, alt text, pause; no reader |
 | 9 | Arabic | 2 | mirrored, DOM text, loaded face; no reader. Stop applies |
 | 10 | Mobile | 3 | no sideways scroll, 44 px targets, own layout |
 
-Scored 10, mean 2.6. Lines 1, 2, 3 each 3 or more: yes. Lines 7 to 10
-each 3 or more: no. Stops hit: Arabic unread. Verdict: return.
+Scored 10, mean 2.7. Lines 1, 2, 3 each 3 or more: yes. Lines 7 to 10
+each 3 or more: no (8, 9). Stops hit: Arabic unread. Verdict: return.
 
 ## What the brief got wrong or left out
 

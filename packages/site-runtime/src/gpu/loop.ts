@@ -11,7 +11,7 @@ export interface Drive {
   active(): number;
 }
 
-const SLOW_MS = 30, WINDOW = 45;
+const SLOW_MS = 24, WINDOW = 20;
 
 export function drive(el: HTMLElement, canvas: HTMLCanvasElement,
   runner: Runner, env: Env, count: number,
@@ -67,7 +67,7 @@ export function drive(el: HTMLElement, canvas: HTMLCanvasElement,
   const off = () => { st.on = false; };
   size();
   ro.observe(el); io.observe(el);
-  el.addEventListener("pointermove", point);
+  el.addEventListener("pointermove", point, { passive: true });
   el.addEventListener("pointerleave", off);
   document.addEventListener("visibilitychange", onVis);
   schedule();
@@ -89,13 +89,13 @@ export function drive(el: HTMLElement, canvas: HTMLCanvasElement,
   };
 }
 
-// A window of long frames (45 frames, or 1.2 s, whichever is first)
+// A window of long frames (20 frames, or 0.6 s, whichever is first)
 // means fewer particles, never a stall. Very slow frames halve it.
 function slow(st: { dts: number[]; active: number }, ms: number,
   floor: number, log: (s: string, d: string) => void): void {
   st.dts.push(ms);
   const sum = st.dts.reduce((a, b) => a + b, 0);
-  if (st.dts.length < WINDOW && sum < 1200) return;
+  if (st.dts.length < WINDOW && sum < 600) return;
   const mean = sum / st.dts.length;
   st.dts = [];
   if (mean > SLOW_MS && st.active > floor) {

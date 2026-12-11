@@ -27,7 +27,7 @@ export interface Field {
   dispose(): void;
 }
 
-const COUNTS = { webgpu: { full: 40000, phone: 12000 },
+const COUNTS = { webgpu: { full: 40000, phone: 6000 },
   webgl2: { full: 24000, phone: 8000 } };
 
 function ensurePoster(el: HTMLElement, rtl: boolean): void {

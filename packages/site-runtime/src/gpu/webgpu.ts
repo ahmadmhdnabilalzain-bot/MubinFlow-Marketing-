@@ -31,7 +31,7 @@ export const startWebgpu: Start = async (canvas, count, aspect, onLost) => {
   const parts = await build(device, format, count, aspect);
   let h = canvas.height, busy = 0;
   const run = (f: Frame, active: number): boolean => {
-    if (busy >= 2) return false;   // back-pressure: never queue a pile
+    if (busy >= 1) return false;   // skip while the last one is unresolved
     busy++;
     draw(device, ctx, parts, f, active, h);
     void device.queue.onSubmittedWorkDone().then(() => { busy--; });
