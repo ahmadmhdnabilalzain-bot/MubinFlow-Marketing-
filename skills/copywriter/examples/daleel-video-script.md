@@ -42,6 +42,7 @@
 - Placement: vertical 9x16 video, 25 seconds, platform safe zones in
   `platform-specs`; subtitles on; no more than six words per card.
 - Language: en voice-over, Arabic captions.
+- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
 - Headline: on-screen hook card "Cold again."
 - Body: beats as seconds, picture, voice-over, on-screen text:
   - 0 to 3: hand on cold air from a vent; resident smiles. VO: "Cold
@@ -72,6 +73,7 @@
 - Asset id: `dal_c0422_vid_9x16_ar_v1`, the Arabic of V1.
 - Placement: as the English video; Arabic captions right to left.
 - Language: ar voice-over and captions.
+- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
 - Headline: on-screen hook card "بارد من جديد", "Cold again".
 - Body: voice-over, written in Arabic first, with an English gloss:
   1. هواء بارد في الصالة، ولا أحد ينتظر عند الباب. "Cold air in the
@@ -99,6 +101,7 @@
 - Asset id: `dal_c0423_vid_9x16_en_v1`, V2, the challenger.
 - Placement: as V1.
 - Language: en voice-over, Arabic captions.
+- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
 - Headline: on-screen hook card "Waiting all day?"
 - Body: beats 3 to 25 are identical to V1 so the retention curves
   compare fairly; beat 1 differs:
@@ -119,6 +122,7 @@
 - Asset id: `dal_c0423_vid_9x16_ar_v1`, the Arabic of V2.
 - Placement: as V1 Arabic.
 - Language: ar voice-over and captions.
+- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
 - Headline: on-screen hook card "انتظرت طول اليوم؟", "Waited all day?"
 - Body: voice-over line 1 replaces V1 line 1; line 2 becomes "مع دليل،
   الفني يتصل بك قبل أن يأتي" ("With Daleel, the technician calls you
@@ -133,6 +137,8 @@
 ## Attention case
 
 The case is in the `creative-brief`; each row adds the hook as written.
+
+Every Arabic hook below is `[AU pending]` (4cx).
 
 - `dal_c0422_vid_9x16_en_v1`, `dal_c0422_vid_9x16_ar_v1`
   - Case of: `creative-brief` v1.

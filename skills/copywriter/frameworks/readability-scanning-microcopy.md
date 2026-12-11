@@ -78,7 +78,7 @@ read on a phone. Skip for scripts (they are heard, not scanned; see
 ## Worked mini-example
 
 Daleel Home Care quote form. Before: button "Submit", error "Invalid
-input". After: "Get my quote", error "Phone number needs 9 digits
+input". After: "Get my quote", error "Phone number needs 8 digits
 after 05, for example 0501234567" and a line under the phone field:
 "We call to confirm the time, nothing else."
 

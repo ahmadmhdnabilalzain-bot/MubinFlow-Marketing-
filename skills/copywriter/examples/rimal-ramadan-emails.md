@@ -71,6 +71,7 @@
 - Asset id: `rim_flow_ramadan_e1_ar`
 - Placement: Klaviyo email 1; field limits in `platform-specs`.
 - Language: ar.
+- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
 - Headline: Subject "رمضان كريم من رمال" (control); preheader "تحميصة ناعمة
   للأمسيات تصلكم خلال خمسة أيام"
 - Body:
@@ -125,6 +126,7 @@
 - Asset id: `rim_flow_ramadan_e2_ar`
 - Placement: Klaviyo email 2; field limits in `platform-specs`.
 - Language: ar.
+- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
 - Headline: Subject "تنتهي تحميصة السهرة؟", "Running out of the evening roast?";
   preheader "التحميصة نفسها، محمّصة هذا الأسبوع".
 - Body:
@@ -184,6 +186,7 @@
 - Asset id: `rim_flow_ramadan_e3_ar`
 - Placement: Klaviyo email 3; field limits in `platform-specs`.
 - Language: ar.
+- Arabic check: every Arabic line in this asset is `[AU pending]` (4cx).
 - Headline: Subject "صناديق هدايا العيد: اطلبوا قبل الثاني عشر", "Eid gift
   boxes: order before the 12th"; preheader "اختاروا صندوقاً وأضيفوا بطاقة
   بالعربية أو الإنجليزية".
@@ -218,6 +221,8 @@
 ## Attention case
 
 The case is in the `creative-brief`; each row adds the hook as written.
+
+Every Arabic hook below is `[AU pending]` (4cx).
 
 - `rim_flow_ramadan_e1_en`, `rim_flow_ramadan_e1_ar`
   - Case of: `creative-brief` v1.
