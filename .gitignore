@@ -11,3 +11,6 @@ __pycache__/
 
 # asset-pipe fetch cache (CC0 downloads, built samples)
 .asset-cache/
+
+# proof-gpu: judge output (screenshots, videos) stays out of git
+packages/proof-gpu/.cache/

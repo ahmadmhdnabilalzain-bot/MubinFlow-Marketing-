@@ -22,6 +22,7 @@ export interface Field {
   ready(): Promise<void>;
   frames(): number;
   active(): number;
+  pause(on: boolean): void;
   readback(n: number): Promise<Float32Array | null>;
   dispose(): void;
 }
@@ -108,6 +109,10 @@ export function mountField(el: HTMLElement, o: FieldOptions = {},
     rung: () => s.rung, log: () => entries.slice(),
     ready: () => done, frames: () => s.drive?.frames() ?? 0,
     active: () => s.drive?.active() ?? 0,
+    pause: (on) => {
+      el.dataset["gpuPaused"] = String(on);
+      s.drive?.pause(on);
+    },
     readback: async (n) => (s.runner ? s.runner.readback(n) : null),
     dispose: () => { s.gone = true; teardown(); },
   };

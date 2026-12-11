@@ -6,6 +6,7 @@ import type { Frame, LogEntry, Runner } from "./types";
 
 export interface Drive {
   stop(): void;
+  pause(on: boolean): void;
   frames(): number;
   active(): number;
 }
@@ -16,7 +17,8 @@ export function drive(el: HTMLElement, canvas: HTMLCanvasElement,
   runner: Runner, env: Env, count: number,
   log: (step: string, detail: string) => void): Drive {
   const st = { frames: 0, active: count, t: 0, lastDrawn: 0, on: false,
-    px: 0, py: 0, visible: true, raf: 0, gone: false, dts: [] as number[] };
+    px: 0, py: 0, visible: true, paused: false, raf: 0, gone: false,
+    dts: [] as number[] };
   const floor = Math.max(1024, Math.floor(count / 4));
   const size = () => {
     const r = el.getBoundingClientRect(), dpr = pixelRatioCap(env);
@@ -51,7 +53,8 @@ export function drive(el: HTMLElement, canvas: HTMLCanvasElement,
     schedule();
   };
   const schedule = () => {
-    if (!st.raf && !st.gone && st.visible && !document.hidden)
+    const run = !st.gone && !st.paused && st.visible && !document.hidden;
+    if (!st.raf && run)
       st.raf = requestAnimationFrame(tick);
   };
   const ro = new ResizeObserver(size);
@@ -70,6 +73,11 @@ export function drive(el: HTMLElement, canvas: HTMLCanvasElement,
   schedule();
   return {
     frames: () => st.frames, active: () => st.active,
+    pause: (on) => {
+      st.paused = on;
+      st.lastDrawn = 0;
+      if (on) { cancelAnimationFrame(st.raf); st.raf = 0; } else schedule();
+    },
     stop: () => {
       st.gone = true;
       cancelAnimationFrame(st.raf);
