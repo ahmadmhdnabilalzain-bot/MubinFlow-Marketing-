@@ -3244,3 +3244,18 @@ The owner's words are in
   The audit and its weaknesses stay out of the public repository;
   the owner approves the new look before it ships, since it is what
   the public sees under the brand.
+
+### 4ej. The owner is the first real client (owner, 2026-12-11)
+
+- **Owner**: "So once you are done with the build. Actually i am
+  gonna act as a client, and i am expecting mubinflow - marketing to
+  build itself. The main logo is already on the other repo."
+- **Meaning**: when the build is finished, the owner signs up and
+  goes through our own onboarding as a client, and the agency
+  designs and builds the MubinFlow - Marketing app interface (4ei)
+  through its own workflow. The parent brand comes from the
+  MubinFlow repository (`docs/brand/logo/final`): the MubinFlow
+  wordmark, ink and paper colours; the brand accent is not chosen
+  yet and is the owner's choice as the client. Until then, the
+  client-zero audit only prepares; nothing is redesigned outside the
+  workflow.
