@@ -62,9 +62,10 @@ audience, `qa-report` for tool installation checks.
 - Accessibility: [accessibility](../frameworks/accessibility-for-conversion.md).
 
 Who does what: the agent writes the plan, screener, script and note;
-a person recruits, hosts, records and obtains consent; the client
-approves wording and incentives. The agent contacts no one. Say so in
-the research note and name the person.
+`task-visitor` runs the blind task visitors; contact with real people
+is the client's own choice, with the client's consent and wording and
+incentives approved by the client. The agent contacts no one. Say so
+in the research note.
 
 Research cadence for a client with traffic: one round of five
 tests and one set of 15 interviews per quarter, a standing exit

@@ -3,11 +3,13 @@
 Artifact id `experiment-plan`. Producer: `cro-specialist`. Sign-off:
 `performance-lead`. Read the
 [experiment playbook](../playbooks/experiment-plan.md) first. Launching
-a test is prepared for a person's release, and the plan names who makes
-it. When a test changes price, a claim or legal wording, add a header
+a test follows the automated gates (`experiment-stats` for sample,
+ratio check and end rule); a test that spends the client's money or
+changes their live site waits for the client's yes. When a test
+changes price, a claim or legal wording, add a header
 line `- Client approval: name and role, YYYY-MM-DD, where the proof is`.
-Once launched, add `- Release: who, YYYY-MM-DD, level <n> | standing
-release name`. A field with nothing to say reads "Not known:" and how
+Once launched, add `- Release: gate run, YYYY-MM-DD, level <n> |
+programme name`. A field with nothing to say reads "Not known:" and how
 it will be found, or "Not applicable:" and why.
 
 ```

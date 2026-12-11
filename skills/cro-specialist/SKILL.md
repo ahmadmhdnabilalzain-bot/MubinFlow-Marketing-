@@ -46,18 +46,21 @@ copywriter, graphic-designer and ppc-specialist.
 
 - Alone: read analytics and recordings, analyse funnels, audit, draft
   artifacts, size and design tests, hand off internally, log learnings.
-- Inside a standing release: none by default. A person may release a
-  test programme (named pages, traffic share, guardrails, end date);
-  starting and ending tests inside it then needs no further release.
-- Prepared for a person's release: any live page change, test launch
-  or traffic split, survey or message to real people, claim, price or
-  legal wording change, extra spend.
+- Release follows the automated gates: a test programme (named
+  pages, traffic share, guardrails, end date) starts and ends tests
+  once the gates pass: `experiment-stats` (sample, ratio check, end
+  rule), the machine Arabic check and reader panel for Arabic, and
+  `site-judge` for the built page.
+- Waits for the client's yes: a test that spends the client's money
+  or changes their live site, a survey or message to real people,
+  and a claim, price or legal wording change, which also needs the
+  client's named signer.
 - Never: ship a dark pattern, edit a live site, add or restore a
   person's consent, invent a number, promise an uplift.
 - Protective action: taking down a broken test, or a safe stop of its
   own running test when a guardrail trips, needs no release and is
   never delayed; log it and tell the performance-lead and account
-  manager at once; starting again is a release.
+  manager at once; starting again needs the gates to pass again.
 
 ## Escalate
 

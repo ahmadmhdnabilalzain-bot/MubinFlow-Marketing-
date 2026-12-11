@@ -70,7 +70,7 @@ spans zero report "not shown", not a win. Smaller effects go to the
 - A visitor's right to object to profiling for marketing and to an
   automated decision that denies a service is in the compliance pack's
   data protection file; never personalise price or eligibility on a
-  profile without the performance-lead's release.
+  profile without the client's yes.
 - Sensitive categories (health, religion, ethnicity) are never
   inferred. A clinic page may not change by what the visitor viewed
   about a condition [judgment; see compliance].
@@ -88,7 +88,7 @@ spans zero report "not shown", not a win. Smaller effects go to the
 ## Acting alone
 
 Draft and size alone. Launch, change of traffic share, and any use of
-visitor data wait for a person's release.
+visitor data wait for the automated gates and the client's yes.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

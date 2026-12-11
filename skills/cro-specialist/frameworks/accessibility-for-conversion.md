@@ -99,17 +99,18 @@ or the web-developer to run them and paste the output; `site_look` can
 read headings, form labels, links, fonts and colours on one page
 ([tools](../tools.md)). A score of 100 does not mean accessible.
 
-Pass 2, hands (30 minutes). A person on a phone and a laptop: Tab
+Pass 2, hands (30 minutes). The accessibility walk on a throttled
+phone run and a laptop: Tab
 through the whole money path with no mouse; zoom to 200 per cent and
 to 320 px width; switch on the screen's high-contrast or large-text
 setting; complete the form with a wrong value and read the error.
 
-Pass 3, assistive technology (45 minutes). A person turns on
-VoiceOver on iPhone, TalkBack on Android, or NVDA on Windows, and
-completes the booking or checkout. The agent cannot do this; it
-writes the script (task, start page, what the person should hear) and
-reads the notes. Where nobody is available, state "screen reader
-pass not done" in the audit; do not infer it.
+Pass 3, assistive technology. The accessibility walk completes the
+booking or checkout by keyboard alone, reading the accessibility tree
+at each step (role, name, state). The agent writes the task and start
+page and reads the walk's record. It is not a screen reader run:
+state "tree read, no screen reader run" in the audit; do not infer
+more.
 
 ## Arabic and right-to-left
 
@@ -152,5 +153,5 @@ in red. Findings, ranked: button contrast (blocker, 10 minutes,
 web-developer); focus under the bar (blocker); error text naming the
 format "050 123 4567 or +971 50 123 4567" with an icon. The Arabic
 page reads the price "AED 650" in reversed order: bidi defect, fix
-without testing. A screen reader pass is booked with a person; until
-then the audit says "not done". No lift is promised.
+without testing. The accessibility walk runs on the fixed page; the audit
+says "tree read, no screen reader run". No lift is promised.

@@ -138,10 +138,16 @@ Branch `claude/r58-cro-specialist`.
 - Matrix `docs/standards/skill-matrix-cro-specialist.md`: version 3, a
   Taught in field on each of the 17 rows. No state changed, because
   teaching is never proof and no tool run changed.
-- Release gates ("a person releases", "release by a person") remain in
-  `SKILL.md`, `templates/landing-page-spec.md`,
-  `playbooks/usability-tests-and-interviews.md` and
-  `evals/cro-specialist/rubric.md`; reported, not rewritten. No line
-  says a person read, approved or checked the pack.
+- Round 59 (4er): release gates ("a person releases", "release by a
+  person") in `SKILL.md`, `templates/landing-page-spec.md`,
+  `templates/experiment-plan.md`,
+  `playbooks/usability-tests-and-interviews.md` and the evals now
+  follow the automated gates (`experiment-stats`, `site-judge`,
+  `task-visitor`, the accessibility walk, `arabic-check` and
+  `reader-panel`). A test that spends the client's money or changes
+  their live site waits for the client's yes. Screen-reader, usability
+  and reviewer lines in `tools.md`, the accessibility, research and
+  heuristic files and the evals name those tools; no line says a
+  person read, approved or checked the pack.
 - No person has checked this pack; the Arabic review in
   `playbooks/arabic-reader-review.md` uses machine checks only.
