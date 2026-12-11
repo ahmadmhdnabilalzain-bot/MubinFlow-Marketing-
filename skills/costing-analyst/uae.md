@@ -4,7 +4,8 @@
   AED 3.6725 per dollar, so a USD rate moves AED costs one for one
   ([currency](frameworks/currency-and-rounding.md)).
 - **VAT**: the price excludes VAT; the proposal adds it. The sheet
-  never carries VAT.
+  never carries VAT; the rate is 5% [S13]
+  ([client price](frameworks/client-price-and-vat.md)).
 - **Arabic and English**: both languages double the copy, edit and
   read runs and the voice tracks; Arabic text takes more tokens
   [unverified]. A single-language package prices lower, and that is

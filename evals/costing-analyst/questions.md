@@ -96,3 +96,24 @@ A client wants the same film on three platforms. How many generations
 are costed? One; the other platforms are resizes, free when a plain
 crop by our own tools, else priced per resize at the published unit
 price (LEDGER 4df). File: frameworks/deliverable-to-service-map.md.
+
+### Q21
+Where does the owner's discount floor sit against the x 5 rule? The
+rule has no minimum price; the floor in `proposal-discount.ts` is the
+owner's margin floor that limits a discount, never raising a price.
+File: frameworks/price-rule-and-discount-floor.md.
+
+### Q22
+How is VAT taken on the client's price? Once, 5% of the net in whole
+fils, half up; the sheet and the x 5 price exclude it. File:
+frameworks/client-price-and-vat.md.
+
+### Q23
+Can a CPM figure from a vendor page be used as a quote? No: it is a
+dated planning rate, tier X, tagged `[unverified]`; use the
+platform's own estimate. File: frameworks/media-rates.md.
+
+### Q24
+A package prices below a published Gulf range. Do you raise it? No;
+place it below the range with both figures and tell the Managing
+Director; price stays cost x 5. File: frameworks/gulf-benchmarks.md.

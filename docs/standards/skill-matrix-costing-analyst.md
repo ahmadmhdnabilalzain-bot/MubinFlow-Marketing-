@@ -18,7 +18,10 @@ Reference standards are public methods, read for technique only.
 Tools named here:
 
 - **proposal price** (`packages/engine/src/marketing/proposal-price.ts`):
-  the cost sheet times five, pass-through at cost, discount floor.
+  the cost sheet times five, pass-through at cost. It holds no
+  discount floor.
+- **proposal discount** (`proposal-discount.ts`): the owner's margin
+  floor, which limits a discount and never sets a price.
 - **rate table and cost parts** (`rates-table.ts`, `cost-parts.ts`,
   `cost-spread.ts` beside it): dated rate rows, stale-row faults, the
   spread of shared cost by largest remainder.
@@ -39,14 +42,15 @@ and passed; the rows below were re-read against their pass lines.
 
 ## Summary of state
 
-Built: 4 rows. Partly built: 7. Not built: 1. Rows: 12.
+Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
 
 ## Rows
 
 ### K01. Price from cost
 
 - Mastery: the selling price is five times the API cost, in whole
-  fils, with no minimum, and every line of the sheet adds to it.
+  fils, with no minimum, and every line of the sheet adds to it. The
+  owner's discount floor is a separate limit on discounts.
 - Proof task: price a 12 post package from a fixture cost sheet and
   add one resize per extra platform.
 - Measured by: the proposal price function and its tests.
@@ -54,7 +58,8 @@ Built: 4 rows. Partly built: 7. Not built: 1. Rows: 12.
   or gained across lines; a piece with no cost is refused.
 - State: built
 - Taught in: SKILL.md (principle 5), frameworks/method-and-formula.md,
-  frameworks/pass-through-lines.md
+  frameworks/pass-through-lines.md,
+  frameworks/price-rule-and-discount-floor.md
 - Backed by: packages/engine/src/marketing/proposal-price.ts,
   packages/engine/tests/marketing/proposal.test.ts,
   skills/costing-analyst/frameworks/method-and-formula.md
@@ -204,14 +209,13 @@ Built: 4 rows. Partly built: 7. Not built: 1. Rows: 12.
   a double sale
   are each refused.
 - State: partly built
-- Taught in: not taught: playbooks/monthly-variance-check.md does not call
-  the margin function; SKILL.md bars a margin of the agent's own
+- Taught in: frameworks/price-rule-and-discount-floor.md
 - Backed by: packages/engine/src/marketing/agency-margin.ts,
   packages/engine/tests/marketing/agency-margin.test.ts,
   skills/costing-analyst/playbooks/monthly-variance-check.md
-- Gap: no trial on a real month; the pack does not yet tell the
-  costing analyst to call this function, so the proof is the engine's.
-  No agent tool exposes it.
+- Gap: no trial on a real month; no agent tool exposes the margin
+  function, so the pack teaches the reading and the proof is the
+  engine's.
 
 ### K10. What the client is charged: tiers, month and VAT
 
@@ -224,8 +228,7 @@ Built: 4 rows. Partly built: 7. Not built: 1. Rows: 12.
 - Pass line: lines, boosting, services and VAT agree to the fil; no
   float drift; net plus tax equals gross.
 - State: built
-- Taught in: not taught: uae.md says only that VAT is added by the proposal;
-  SKILL.md bars costs and multipliers from client sight
+- Taught in: frameworks/client-price-and-vat.md, uae.md
 - Backed by: packages/signup/src/money.ts,
   packages/signup/src/tiers.ts,
   packages/signup/tests/parts.test.ts,
@@ -245,8 +248,8 @@ Built: 4 rows. Partly built: 7. Not built: 1. Rows: 12.
 - Pass line: impressions work at all three rates; a rate giving neither
   is refused; segments never mix; a lapsed quote is refused.
 - State: partly built
-- Taught in: not taught: frameworks/pass-through-lines.md keeps ad spend at
-  cost and out of the total; rate planning sits in the buying pack
+- Taught in: frameworks/media-rates.md,
+  frameworks/pass-through-lines.md
 - Backed by: packages/engine/src/marketing/rates-reach.ts,
   packages/engine/src/marketing/rates-table.ts,
   packages/engine/tests/marketing/rates-table.test.ts,
@@ -265,8 +268,8 @@ Built: 4 rows. Partly built: 7. Not built: 1. Rows: 12.
 - Measured by: none yet.
 - Pass line: every benchmark has a source, a date and a unit; the
   package is placed above, inside or below the range with the figure.
-- State: not built
-- Taught in: not taught: sources.md lists provider price pages only
+- State: partly built
+- Taught in: frameworks/gulf-benchmarks.md
 - Backed by: skills/costing-analyst/sources.md
-- Gap: the pack lists provider price pages only; no benchmark source,
-  no reading tool, no placement check. M.
+- Gap: taught from two dated tier X pages; no reading tool and no
+  placement check. One page behind a sign-in was not read.
