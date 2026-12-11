@@ -147,7 +147,8 @@ Branch `claude/r58-cro-specialist`.
   (`experiment-stats`, `site-judge`, the accessibility walk,
   `arabic-check`, `reader-panel`). A test that spends the client's
   money or changes their live site always waits for the client's yes.
-  Screen-reader, usability and reviewer lines in `tools.md`, the accessibility, research and
+  Screen-reader, usability and reviewer lines in `tools.md`, the
+  accessibility, research and
   heuristic files and the evals name those tools; no line says a
   person read, approved or checked the pack.
 - No person has checked this pack; the Arabic review in
