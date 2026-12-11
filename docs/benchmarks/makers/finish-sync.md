@@ -118,3 +118,45 @@ reference page and was not read; the rows below say so.
 - Arabic: sync-3 lists 95 or more languages and our file holds Arabic
   as listed, but no page read shows an Arabic sample. Treat Gulf
   speech as untested and judge mouth, teeth and timing on a real clip.
+
+## Billing detail (SY1)
+
+Read on 2026-12-11 from `sync.so/docs/product/billing`,
+`product/generation-times` (the "Finished without lip sync" section),
+`product/billing/v3`, `api-reference/api/generate-api/estimate-cost`
+and `developer-guides/sync-mode`. No sign-up, no paid call.
+
+- NO_OP (finished, no frame lip-synced, output is the input video):
+  lip sync is not charged. Speech made from text and dubbing are
+  charged as usual, because that audio exists in the output. On the
+  free plan a NO_OP does not count toward the 3 monthly jobs. In a
+  batch it counts as a failed item. Four codes say why:
+  `generation_lipsync_skipped_no_face`, `..._speaker_not_found`,
+  `..._no_active_speaker` and `generation_lipsync_skipped`.
+- Rollout date: jobs made through the API end as `COMPLETED` (with the
+  unchanged video as output) until 17 December 2026; from that date
+  they end as `NO_OP`. Whether such a COMPLETED-but-unchanged job is
+  billed before that date: not stated. Read `Get Generation Costs` on
+  it (ask support@sync.so to switch earlier).
+  Retry with the same `Idempotency-Key` returns the same NO_OP job;
+  fix the input and send a new key.
+- FAILED: not charged. A job that came out wrong is credited back to
+  the account, not refunded to the card; refunds go through support.
+- Lip sync is billed as output frames times the model's per-frame
+  rate. Minimum billed length: not found on any page read. Rounding of
+  the frame count (or of the second): not found; no page says frames
+  are rounded. Only dubbing is stated: dubbed audio duration is
+  rounded up to a whole second per job. Text-to-speech: billed per
+  second of audio; rounding not found.
+- The estimate takes `duration` and `fps`; omitted `fps` is 30 on
+  usage billing and 25 on credit billing. The estimate returns
+  `estimatedFrameCount`. It does not read the media, so give it the
+  billable length (the shorter input under `cut_off`).
+- Account type changes the price table. Accounts made through an
+  agent use credit billing (1 credit is USD 0.01; free plan, then
+  Hobby USD 5, Starter 12, Pro 29, Team 99 a month; dated 2026-12-11
+  from `sync.so/llms.txt`). Usage-billed accounts pay a plan fee plus
+  per-frame usage, with no bundled generations.
+- Rule for our system: do not assume a no-face job is free before
+  17 December 2026; read the recorded cost after each job and log it. Refuse the job first if the clip has no visible, speaking
+  face (see UT3 above).
