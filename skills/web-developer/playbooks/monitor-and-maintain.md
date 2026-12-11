@@ -55,6 +55,87 @@ and any alert.
 6. **Record**: cause, timeline, prevention. Done when a note exists
    within one working day.
 
+## The first 90 minutes: an incident clock
+
+Use when a revenue path breaks on a peak day. Mitigate first, find
+the cause second: roll back or switch off the last change, then
+investigate. [S240] Keep a working record from the first minute; it
+becomes the written follow-up. [S240] Roles: the operations-manager
+leads and decides; you are the operator who tests and acts; the
+account-manager speaks to the client. [judgment]
+
+Clock from T0, when you are told (example T0 = 12:30):
+
+- **T+0 to 5 (12:35)**: acknowledge in writing; confirm from two
+  places; open the log; tell the operations-manager and the
+  account-manager at once. Done when the first log line has a time.
+- **T+5 to 20 (12:50)**: list every change in the last 24 h (app
+  update at 11:40, theme, tags, settings). Switch the suspect app off,
+  not deleted, settings kept. Done when "app off" is logged.
+- **T+20 to 35 (13:05)**: test order on a phone: card, Tabby, COD, each
+  region. Done when four results are logged.
+- **T+35 to 60 (13:30)**: recheck order rate, mobile LCP, checkout.
+  Still broken: roll the theme to the last released version, then
+  test again. Done when rate and LCP are read.
+- **T+60 to 90 (14:00)**: duplicate Purchase and consent check (below);
+  send the status note.
+- **Day end**: cause, timeline, proof, prevention, in writing.
+
+One change at a time, each followed by a test; two changes at once
+hide which one worked. Never edit a live theme without a restore
+point, and a staging copy older than 7 days is not a restore point
+for today's theme: duplicate the live theme first, and say why.
+[judgment] Prices, banners, claims and offers are never changed by
+you; a price change is the client's own release, whatever the hurry.
+
+**Proof of fix** (all three): order rate back to the same-hour
+baseline of the same weekday last week; mobile LCP under 2.5 s on a
+throttled phone; exactly one Purchase per order in preview and in the
+platform debug view. [S1] Until then keep the status "mitigated, not
+resolved".
+
+**Spend**: ads keep charging while checkout fails. At AED 14,000 an
+hour, 90 minutes is AED 21,000. Ask the operations-manager to ask the
+owner for the ppc-specialist to cap spend until proof; the cap is the
+owner's decision, never yours. [judgment]
+
+## Sale-day comms plan
+
+- **T+5**: operations-manager and account-manager: what is down, since
+  when, what you do next.
+- **T+15**: client owner, via the account-manager, in plain words:
+  checkout affected, the 11:40 change is being reverted, next update
+  at T+45.
+- **Every 30 minutes**: the same people: done, found, next, next time.
+- **On proof**: the same, plus the ppc-specialist: fixed, the proof
+  numbers, ask to lift the spend cap.
+- **Day end**: the client: cause, timeline, prevention.
+
+Rules: one voice to the client; no guess about cause until it is
+tested; say "mitigated" when it is, "fixed" only with the three
+proofs; and do not hide a consent banner or bypass it to look faster.
+
+## Isolate a duplicate Purchase event
+
+1. Place a test order on the live store with the platform's test mode
+   or a low-value item; open the browser network panel and filter the
+   ad pixel's requests by event name `Purchase`. Count them.
+2. Read the data layer: if the page pushes one `purchase`, the second
+   event comes from a second sender, not a second order. [judgment]
+3. For each request note the initiator (the script URL). Typical
+   senders: the store's own pixel channel, a pixel hard-coded in the
+   theme, an app's injected script, a tag-manager tag.
+4. Check the event identifiers: a browser event and a server event
+   share one `event_id` and the platform keeps one; two browser events
+   with different ids are two events. [S19]
+5. Switch senders off one at a time in preview, starting with the
+   newest change, until the count is one.
+6. Remove only the sender the last release added, by rolling that app
+   back (a rollback inside the limits). Any other tag change is
+   Tier 2: prepare it with a diff for the client's release. [judgment]
+7. Prove: one `Purchase` per order in preview and the debug view; the
+   consent banner shows and no tag fires before consent.
+
 ## Decision points
 
 - Expired certificate: renew at once (Tier 1, inside a mandate; else

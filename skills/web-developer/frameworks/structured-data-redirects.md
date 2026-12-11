@@ -4,7 +4,7 @@ Use when a `seo-change-set` asks for schema, canonicals or redirects, or
 when a site is migrated. The seo-specialist decides what; you decide
 how and prove it.
 
-Verified: 2026-12-06
+Verified: 2026-12-11
 
 ## Structured data
 
@@ -82,6 +82,56 @@ Input: a list of old URLs and new URLs from the seo-specialist.
   content must be in the initial HTML or rendered reliably. [S141]
 - Mobile and desktop versions must carry the same primary content,
   structured data and robots rules. [S142]
+
+## Changing the URL pattern
+
+Rule: a new URL pattern is a second variable. Google advises changing
+one thing at a time and moving only as much as the plan can monitor.
+[S209] So the default is to keep the old pattern on the new build, or
+move the pattern as its own later step. A client who insists accepts
+the risk in writing, countersigned by the performance-lead, with the
+rollback and the numbers below. [judgment]
+
+Size the risk before asking: organic visits a day x expected dip x
+days to recover. Example: 38,000 x 20 % x 21 days = 159,600 lost
+visits; at 41 % of leads from search, that is a large share of a
+month's leads. The figures are illustrative; use the client's own.
+
+If the pattern changes, handle it in rules, not by hand:
+1. Write the pattern as a rule with captures: old
+   `/en/{type}/{area}/` to new `/{city}/{area}/en/`. Check the old and
+   new slugs of every area; a renamed area breaks a pure rule.
+2. Keep an exceptions table for renames, merges and removals, read
+   before the rule. A removed page returns 404 or 410, not the home
+   page. [S209]
+3. One hop only: rules point at the final URL. Google follows long
+   chains but the standard here is one hop. [S209]
+4. Test by crawling the whole old URL list against the new site. Pass:
+   100 % reach a 200 after one hop, zero 404s on pages with traffic
+   or links, canonicals self-referencing on the new URL.
+5. Update sitemaps, internal links, canonicals and hreflang to the new
+   URLs, and keep the redirects at least a year. [S209]
+Done when the crawl report is stored with the date.
+
+## Repairing hreflang
+
+Symptoms in a report such as 600 bad pairs come from a few causes.
+1. Crawl every URL and export its alternates: the page, each alternate
+   it names, the code, and whether the alternate names the page back.
+2. Classify: missing return tag; no self-reference; alternate is a
+   redirect, a 404 or `noindex`; wrong code (`en-UK`, `ar-ae` with the
+   wrong order, `arabic`); alternate points at the home page.
+3. Fix at the source. Generate every set from one table that holds
+   each page's English and Arabic twin, so the tags cannot drift; do
+   not edit by hand. A page with no twin carries a self-reference
+   only; never point to an unrelated page. [S140]
+4. Sets are reciprocal, fully qualified, language first then region,
+   with `x-default` where a chooser exists. [S140]
+5. Test: re-crawl; every alternate returns 200, names the page back,
+   and is the canonical. Done when the error count is zero in the
+   crawl, then watch the Search Console report for two weeks.
+6. After a migration the sets use the new URLs, not the old redirect
+   sources. [S209]
 
 ## When the standard move is wrong
 

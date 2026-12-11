@@ -166,3 +166,73 @@ Pick the lightest option that carries the idea. [judgment]
 - A canvas has a text equivalent: the same claim in HTML, and the
   canvas is `aria-hidden` when it only decorates. [judgment]
 - Done when each state has a screenshot in the `qa-report`.
+
+## 12. The beat table for a scroll film
+
+A scroll film is a list of numbered beats, each with a scroll range,
+one change on screen and one line of words. Write it before any
+build; the table is the contract the designer, the motion maker and
+the QA read. [judgment]
+
+1. **Fix the scroll length first.** Scroll length is section height
+   minus one viewport. A 600 svh section gives 500 svh of travel; 1 %
+   of it is 5 svh.
+2. **Cut the length into 6 to 9 beats that sum to 100 %.** No gaps, no
+   overlaps; each beat is at least 8 % (40 svh here), or a thumb flick
+   skips it. The hero and the end hold are the longest.
+3. **One change per beat**: an object, a camera move, a line of type.
+   If a beat needs two, split it.
+4. **Map each range to frames** for a scrubbed sequence. 60 frames over
+   the whole length is 0.6 frame per 1 %, so a 12 % beat gets about 7;
+   the table shows each frame range.
+5. **Write the still for each beat.** With motion off, the page is the
+   stack of these stills, each with its words in HTML.
+
+Example for a 7-beat perfume film, 60 frames:
+
+| # | Scroll | Frames | Change | Words (live text) |
+|---|--------|--------|--------|-------------------|
+| 1 | 0 to 12 % | 0 to 7 | Bottle in dark, still | Name, one line |
+| 2 | 12 to 30 % | 7 to 18 | Smoke draws the shape | Note one |
+| 3 | 30 to 44 % | 18 to 26 | Camera circles the neck | Note two |
+| 4 | 44 to 58 % | 26 to 35 | Cap lifts, amber light | Note three |
+| 5 | 58 to 72 % | 35 to 43 | Liquid line rises | Craft line |
+| 6 | 72 to 86 % | 43 to 52 | Pull back to the pair | Price, edition |
+| 7 | 86 to 100 % | 52 to 60 | Hold, action appears | Buy, WhatsApp |
+
+Check: the ranges sum to 100 %; the smallest beat is 12 %; every
+frame range is contiguous. Build with `animation-timeline: scroll()`
+and a named `animation-range` where supported, or a scroll listener
+that sets `video.currentTime` or an image index. [S245] Done when the
+page reads correctly with the timeline property ignored.
+
+## 13. Triage of a faulty generated clip
+
+A generated clip is judged before it is graded or compressed.
+Generation work is the generation-specialist's; you judge and ask.
+
+1. **Play it frame by frame at 24 fps.** Log each fault as time,
+   frame number, class and size. Example: flicker from 0:03 to 0:05 is
+   frames 72 to 120, 48 frames or 2 s of a 12 s clip, 17 %.
+2. **Classes**: flicker (brightness or texture jumping between
+   frames), drift (shape or product changing), text artefact (letters
+   in the frame, malformed or not), seam (loop point jump).
+3. **Decide by rule.**
+   - Text burned into the frame: reject the take at once, whatever
+     else is good. Brand and Arabic words are live text on the page.
+   - Flicker or drift inside a hero beat, or over 10 % of the clip:
+     reject; ask for a regeneration with the same prompt, a fixed
+     seed where the tool allows it, and less motion.
+   - A fault under 1 s outside a hero beat: trim or cut around it.
+   - Two failed regenerations: ask for a rebuild by a motion
+     designer, as a render from the 3D model.
+4. **Send the defect note, not a verdict**: the table of faults, the
+   frames, the accepted range, and what the next take must do.
+5. **Deliver at page size, not source size.** A 38 MB 4K clip is a
+   source. A phone loop is 720 by 1280, 6 s, about 2 Mbps: 1.5 MB.
+   Arithmetic: 2 Mbps x 6 s = 12 Mbit = 1.5 MB. Poster from the best
+   frame. 4K is never shipped to a page.
+6. **Model and textures**: a 2.1 million polygon model is a source;
+   retopologise or decimate under 150 000 triangles, Draco or meshopt
+   compression, KTX2 textures at 1024 or 2048 ([3D rules](3d-asset-rules.md)).
+   Aim for about 1.5 MB. Done when the lazy scene is measured.
