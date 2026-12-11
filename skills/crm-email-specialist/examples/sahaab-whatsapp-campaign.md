@@ -84,7 +84,7 @@
   working window, time zone Asia/Dubai; cap of one marketing message a
   week per contact.
 - Release gate: threshold 250 contacts, so every daily batch is released
-  by a person after the previous day's quality rating shows green;
+  by the client after the previous day's quality rating shows green;
   releaser Faisal (operations manager). A new business portfolio starts
   at 250 unique contacts in a rolling 24 hours.
 - Stop rules: quality rating falls to medium, blocks above 2 per cent of

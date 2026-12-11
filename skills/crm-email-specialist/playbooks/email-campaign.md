@@ -33,10 +33,10 @@ calendar, `budget-allocation` (owned-channel spend and pacing).
    attached.
 7. Decide the test: an A/B test only if each arm has enough contacts
    for a large effect; see [testing](../frameworks/testing-small-lists.md).
-8. Name the releaser. A person releases every one-off send at every
-   level; a new segment for a send, and any send above 2,000 recipients
-   or to more than 25 per cent of the list, are never covered by a
-   standing release [judgment]. Done when the name is on the sheet.
+8. Name the releaser. The client releases (release level, LEDGER 4a) every
+   one-off send at every level; a new segment for a send, and any send above
+   2,000 recipients or to more than 25 per cent of the list, are never covered
+   by a standing release [judgment]. Done when the name is on the sheet.
 9. Send in waves for lists over 20,000: 10 per cent first, wait 2
    hours, check bounces and complaints, then the rest. [judgment] Stop
    if complaints exceed 0.1 per cent or hard bounces 2 per cent.

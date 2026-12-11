@@ -36,7 +36,7 @@ the damage.
 4. Find the cause before any restart: source of the list, a segment
    that was not meant to be in it, frequency, a subject that misled.
 5. Restart only through the ramp in [volume ramp](volume-ramp.md),
-   one step back from where it tripped, released by a person.
+   one step back from where it tripped, released by the client (LEDGER 4a).
 
 ## When the standard move is wrong
 

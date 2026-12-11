@@ -19,8 +19,8 @@ in plain text in the spec; write nothing for them.
 
 Limits and platform rules are in
 [DM platform limits](../frameworks/dm-platform-limits.md); read it
-first. The agent cannot run a DM tool. It writes the spec; a person
-builds and tests it
+first. The agent cannot run a DM tool. It writes the spec; the client's
+operator builds it and automated readers test it
 ([build hand-off](platform-build-handoff.md)).
 
 ## Steps
@@ -43,8 +43,8 @@ builds and tests it
    people use anyway (`YES`, `INFO`, `OK`). Add two negative rules:
    skip a comment that is only the keyword in a tag chain, and skip
    accounts that already have the reply. Done when 20 real comments
-   from the client's last posts are run by hand and 18 or more match as
-   intended [judgment].
+   from the client's last posts are replayed against the rules and 18 or more
+   match as intended [judgment].
 4. Write the handshake. A private reply is one message per comment
    [S91], so the first message does three things only: say who is
    writing and that it is automated, say what comes next, and offer a
@@ -99,7 +99,7 @@ builds and tests it
     deleted comment). Read the Arabic thread right to left, with
     numbers and AED amounts correct. Done when all 12 pass with
     screenshots.
-12. Release. A new funnel is prepared for a person's release, with the
+12. Release. A new funnel is prepared for the client's release, with the
     spec, the test screenshots, the consent wording and the capacity
     plan. A standing release covers a repeat of an approved funnel on a
     new post with the same offer and audience, nothing else.

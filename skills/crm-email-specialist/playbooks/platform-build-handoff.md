@@ -15,12 +15,12 @@ go-live checklists.
 - It can read artifacts, search and read public pages, look at the
   client's own site with `site_look`, and send a signed campaign to
   named customers with `message_send` (consent read per customer, one
-  send per key; a one-off send waits for a person).
+  send per key; a one-off send waits for the client's release).
 - It has no connector to a CRM or email platform and no DM tool. It
   does not log in. "Build in draft inside the client's platform" in
   the pack's rules means: where the app gives a seat or a connector at
   the client's switch level, otherwise a measured check does it from the spec.
-- So the build sheet reaches the platform by a person's hands. Three
+- So the build sheet reaches the platform by the operator's hands. Three
   routes, in order of preference:
   1. The client's own operator, working from the spec, with the agent
      answering questions and reading evidence.
@@ -62,8 +62,8 @@ go-live checklists.
    UTMs correct; Arabic reads right to left; tokens render with empty
    values; unsubscribe works in one step; the one-click header is
    present on marketing mail. Done when each seed shows pass.
-8. Go-live is a person's release unless a standing release covers it
-   ([flow go-live](../checklists/flow-go-live.md)). First 10
+8. Go-live is the client's release (LEDGER 4a) unless a standing release covers
+   it ([flow go-live](../checklists/flow-go-live.md)). First 10
    enrolments and the first hour are watched; the pause owner is named.
 9. After a week, a second read: counts in the platform against the
    CRM and the store; the numbers must agree within 2 per cent

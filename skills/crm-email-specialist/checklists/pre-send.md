@@ -33,7 +33,7 @@ evidence to the build sheet.
 - [ ] Arabic version reads right-to-left in the test render; numbers,
       AED amounts and dates read correctly.
 - [ ] Claims, prices, dates and offer end are the approved ones; any
-      sector claim has the client's reviewer sign-off.
+      sector claim has the client's own sign-off.
 - [ ] Alt text on every meaningful image; plain-text part exists.
 
 ## Technical

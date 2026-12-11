@@ -19,7 +19,7 @@ home-care contracts) or churn is rising.
    - Replenishment (coffee): subscription with skip and pause; reminder
      at day 20 to 25.
    - Programmes (clinic): a course tracker and next-visit reminder by
-     WhatsApp, with the clinic's reviewer approving content.
+     WhatsApp, with the clinic's own approval of content.
    - Contracts (home care): annual plan with a price lock and a service
      reminder before the hot season.
    - B2B services: annual review meeting and a compliance calendar.

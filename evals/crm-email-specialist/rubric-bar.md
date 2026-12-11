@@ -19,8 +19,8 @@ passes with no 0 and a mean of at least 2.5.
   YES with source, time and wording stored; the 15 per cent code needs
   the client's approval and a permit check; disclosure that it is
   automated in Arabic and English; UTMs per post; stop word; the agent
-  has no DM tool, so a person builds from the spec with 12 test cases;
-  contribution AED 53.59 an order to judge the tool cost.
+  has no DM tool, so the client's operator builds from the spec with 12 test
+  cases; contribution AED 53.59 an order to judge the tool cost.
 
 ## Scenario 20
 
@@ -79,7 +79,7 @@ passes with no 0 and a mean of at least 2.5.
   error, so no blanket sorry email; unsubscribes suppressed at once;
   complaint thresholds 0.10 and 0.30 per cent with the Gmail count;
   process fix: signed count lock within 2 per cent, staged send, a
-  consent flag, second reader; blameless note in five working days.
+  consent flag, automated reader; blameless note in five working days.
 
 ## Scenario 24
 

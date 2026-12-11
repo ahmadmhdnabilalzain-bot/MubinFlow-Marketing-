@@ -62,13 +62,13 @@ The block below is the whole structure; an example repeats its headings.
 
 ## Send plan
 - Schedule, throttling and time zone (Asia/Dubai); frequency-cap check.
-- Release gate: threshold (contact count above which a person releases
-  the send); releaser (named person with role).
+- Release gate: threshold (contact count above which the client releases
+  the send); releaser (the client's named user, with role).
 - Stop rules: complaint, bounce or error thresholds that stop the send;
   safe stop: log it and tell the performance lead; restart is a release.
 - Holdout: size in per cent, or "Not applicable:" and why.
 - Hand-over: where replies go, the response time and what is handed to
-  a person.
+  the client's team.
 
 ## Measurement
 - Primary metric, guardrails, attribution window and read date

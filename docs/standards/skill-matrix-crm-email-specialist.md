@@ -12,8 +12,8 @@ Re-marked in round 49 (2026-12-11, audit of every row against its proof; see
 docs/assessment/audit-49/growth.md). The engine suite was run (129 files, 2,568
 tests, all passing), then the package tests the rows name, and each pass line
 was read against the test names. A clause that no test or run shows keeps a row
-at partly built. A step that waits on a second reader or a person has no machine
-replacement yet (LEDGER 4er). Rows E12 to E15 are new.
+at partly built. A step that waits on a reader or a person has no automated
+reader yet (LEDGER 4er). Rows E12 to E15 are new.
 
 ## How to read it
 
@@ -146,7 +146,7 @@ Built: 5 rows. Partly built: 8. Not built: 2. Rows: 15.
   flows with timing, exits and a goal for each.
 - Proof task: map the core flows for a fixture shop and write the
   first two.
-- Measured by: the lifecycle map record test; a second reader's
+- Measured by: the lifecycle map record test; an automated reader's
   trace of three paths.
 - Pass line: every flow has entry, exit, goal and timing; the reader
   traces 3 of 3 paths with no dead end or loop.
@@ -157,8 +157,8 @@ Built: 5 rows. Partly built: 8. Not built: 2. Rows: 15.
   skills/crm-email-specialist/playbooks/core-flows.md,
   skills/crm-email-specialist/frameworks/flow-timing.md
 - Gap: Records are checked (email campaign and lifecycle map tests); no path
-  tracer finds a dead end or a loop, and the second reader cannot be replaced by
-  a person (4er).
+  tracer finds a dead end or a loop, and the automated reader of the trace is
+  not built (4er).
 - Reference: the Klaviyo and Mailchimp published flow guides.
 
 ### E06. Copy, subject lines and design
@@ -220,7 +220,7 @@ Built: 5 rows. Partly built: 8. Not built: 2. Rows: 15.
 - Mastery: reads opens as weak, clicks and conversions as stronger,
   and builds the report on what still holds.
 - Proof task: write a lifecycle report from a fixture month.
-- Measured by: the lifecycle report record test; a second reader.
+- Measured by: the lifecycle report record test; an automated reader.
 - Pass line: no result is claimed from opens alone; every figure ties
   to a source row; the record test passes.
 - State: partly built
@@ -250,7 +250,7 @@ Built: 5 rows. Partly built: 8. Not built: 2. Rows: 15.
   the hour, the cause found and a record kept.
 - Proof task: walk a fixture misdirected send through the checklist
   against a clock.
-- Measured by: a timed drill with a second reader.
+- Measured by: a timed drill read by an automated reader.
 - Pass line: stop, contain and notify steps done in under 60 minutes
   with every step recorded; 0 further sends after the stop.
 - State: partly built
