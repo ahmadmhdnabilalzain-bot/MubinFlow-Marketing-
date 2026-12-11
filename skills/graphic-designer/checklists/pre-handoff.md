@@ -2,6 +2,22 @@
 
 Each item passes or fails on evidence. Record the evidence.
 
+Run it once, on the finished pick, after the making. It is a filter,
+not a method: a piece that passes every line can still be the
+category's average. Whether the piece is good is settled earlier, by
+the look and the choice, and afterwards by the `quality-reviewer`.
+
+## The choice note (must be present)
+
+- [ ] The idea sentence is written and a rival's name does not fit it.
+- [ ] The default is named, and struck or kept with the client's
+      reason.
+- [ ] The routes explored are listed; the built candidates are named.
+- [ ] The pick and the runner-up are stated with the question that
+      separated them, and the studied files opened are listed.
+- [ ] Every frame, side or spread was looked at at the size it is
+      met; anything not looked at is marked UNVERIFIED.
+
 ## Message and layout
 
 - [ ] The one message reads at 360 px in under 3 seconds (test log).
