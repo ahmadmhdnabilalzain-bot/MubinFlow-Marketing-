@@ -11,8 +11,10 @@ Attribution describes paths; incrementality estimates cause (see
 
 ## The question
 
-The agency tools are `packages/lift` (matched markets, power, readout)
-and `packages/mix-model`. Pick between them and read their output with
+The agency tools are `packages/lift` (matched markets, power, readout:
+`matchMarkets`, `minimumDetectableLift`, `readout`; a held-out
+audience: `holdoutMdl`, `inHoldout`) and `packages/mix-model`
+(`runMixModel`). Pick between them and read their output with
 [choosing a method](choosing-a-method.md) and
 [reading results](reading-method-results.md).
 
