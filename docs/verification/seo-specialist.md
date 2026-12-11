@@ -4,12 +4,13 @@ Built 2026-12-06 on branch `claude/kb-seo-specialist`. Public record.
 
 ## What was built
 
-A role pack of 42 Markdown files: router, 12 playbooks, 16 frameworks (including
-HTML and CSS basics),
-4 templates (`seo-audit`, `keyword-map`, `seo-change-set`,
-`ranking-report`), 4 worked examples on 4 fixture clients, 2 checklists,
-`uae.md`, `tools.md`, `sources.md` (100 sources), plus evals
-(10 scenarios and a rubric) under `evals/seo-specialist/`.
+A role pack of 70 Markdown files (round 58 count): router, 28 playbooks,
+26 frameworks, 5 templates (`seo-audit`, `keyword-map`, `seo-change-set`,
+`ranking-report`, `assessment-search`), 5 worked examples on fixture
+clients, 2 checklists, `uae.md`, `tools.md` and `sources.md` (134
+sources), plus 10 eval files (four scenario sets and their rubrics)
+under `evals/seo-specialist/`. The counts above are the first build; the
+current state is in the finishing pass at the end.
 
 ## Coverage map
 
@@ -120,3 +121,35 @@ Still to measure:
 - The December 2026 core update was announced and not released at the
   verified date; the note must be refreshed when the dashboard changes.
 - A fresh agent has not yet taken scenarios 14 to 22.
+
+## Finishing pass (round 58, 2026-12-11)
+
+- Router: every one of the 70 files is linked from `SKILL.md`; no link
+  in the pack is dead (a script walked every Markdown link). The router
+  already listed the later playbooks (audit reading, site moves,
+  hreflang pairs, penalty recovery, log files, rendering, digital PR).
+- Files removed: none. No file was found to be covered by a newer
+  judgement file, so none was dropped.
+- Sources: all 134 entries in `sources.md` are cited by at least one
+  file in the pack or its evals; none removed.
+- Matrix: `docs/standards/skill-matrix-seo-specialist.md` is version 3.
+  Each row has a Taught in field; five rows (20 to 24) cover taught work
+  with no tool yet; Backed by and gaps for rows 1, 7 and 10 now name the
+  site-audit orphan, soft 404, redirect mapper and hreflang pair code.
+  No state changed, because no proof was run in this pass.
+- Checks, run by script and read as automated checks only: the pack
+  validator, the line-length check and the tool tests (counts in the
+  round report). Nothing here was checked by a person.
+- Left as found (not rewritten, per the brief): lines that say a person
+  reads or confirms something: `playbooks/hreflang-pairs.md` step 3 (a
+  person who reads Arabic confirms the page is Arabic),
+  `playbooks/read-site-audit.md` (a person who reads Arabic reads the
+  pages), `tools.md` (the same, for the site-look tool),
+  `frameworks/programmatic-seo-guardrails.md` (a human read of every
+  page and an Arabic editor read), `frameworks/seo-test-designs.md`
+  (pair with a human read), `playbooks/penalty-security-recovery.md`
+  (a human reviewer at the search engine, which is not our claim).
+- Still open from earlier notes: working thresholds (30 per cent waste,
+  70 per cent pilot index, 30-day staleness) are unmeasured; the
+  December 2026 update note needs a refresh when the dashboard changes;
+  a fresh agent has not taken the later scenario sets.
