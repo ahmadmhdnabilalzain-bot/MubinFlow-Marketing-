@@ -162,14 +162,15 @@ async function plan(h: ProdHost, svc: Parameters<typeof answerPeople>[1],
     if (e.status !== "signed-off" && e.status !== "released") continue;
     best.set(e.artifact, Math.max(best.get(e.artifact) ?? 0, e.version));
   }
-  if (best.size === 0) return 0;
+  if (best.size === 0) { refusals.push("plan: no plan documents"); return 0; }
   const card = await h.ports.payments.saveCard(client,
     { providerRef: "pm_demo_a1" });
-  if (!card.ok) return 0;
+  if (!card.ok) { refusals.push(`card ${JSON.stringify(card).slice(0, 120)}`); return 0; }
   const a = await svc.plan.approve({ session, client, id: crypto
     .randomUUID(), period, cardRef: card.cardRef,
   documents: [...best].map(([artifact, version]) => ({ artifact,
     version })) });
+  if (!a.ok) refusals.push(`plan ${JSON.stringify(a).slice(0, 200)}`);
   if (a.ok) await svc.plan.settle(h.pg.capabilities.billing,
     { client, period });
   return a.ok ? 1 : 0;
