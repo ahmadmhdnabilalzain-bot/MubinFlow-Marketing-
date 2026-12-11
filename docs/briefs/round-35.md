@@ -369,3 +369,31 @@ redesign goes through the agency's own workflow with the owner as
 client (LEDGER 4ei, 4ej). Files: `apps/web/src/` components, pages
 and `messages/`, `apps/web/tests/` (not `host-prod`, not the operator
 first-shot page QF3 adds).
+
+## WS1. The minimum standard for websites (LEDGER 4el)
+
+The owner set six galleries as the minimum standard:
+`https://www.awwwards.com/websites/3d/`, `https://peachweb.io`,
+`https://dribbble.com/tags/3d-website`,
+`https://webflow.com/made-in-webflow/3d%20animation`,
+`https://www.landing.love/categories/3d-website/`,
+`https://refs.gallery/category/3d`. Read each robots file first
+(named AI crawler rules included: if Claude's crawlers are shut out,
+do not read the site); read allowed pages in the real browser, one
+request a second; a security block or challenge is recorded, not
+worked around. From the sites you can read, take 20 or more
+award-level websites and write what makes each reach that level, in
+technique only: the 3D or motion idea, how it is built with open
+tools (4dx: no GSAP; Three.js, React Three Fiber, Motion, Lenis,
+CSS scroll-driven animations, View Transitions), loading and
+performance tricks, type and layout, interaction details, sound, the
+mobile version, and what an Arabic version would need. Never a copy
+of a site, never a site's code or assets.
+
+Then turn it into the bar: `skills/quality-reviewer/` gets a website
+standard (a scored sheet: concept, craft, motion, 3D, type, detail,
+performance, accessibility, Arabic, mobile), with the pass line set
+at the level of the gallery work and a line that work below it is
+returned; `skills/web-developer/` gets the techniques (new files,
+router lines; WP2's files stay). Files: those two packs only, and
+`evals/web-developer/` if a scenario is added.

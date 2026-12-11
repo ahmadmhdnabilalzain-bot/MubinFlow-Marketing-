@@ -3282,3 +3282,17 @@ The owner's words are in
   and Magnific answer agents with a security block; DesignRush too.
   Visual galleries reach the libraries only through what the owner
   browses and shares as a person.
+
+### 4el. The minimum standard for websites (owner, 2026-12-11)
+
+- **Owner**: shared six galleries of 3D and award-level websites
+  (awwwards.com/websites/3d, peachweb.io, dribbble.com/tags/
+  3d-website, webflow.com/made-in-webflow/3d animation,
+  landing.love/categories/3d-website, refs.gallery/category/3d) and
+  said: "This is the minimum standard"
+- **Meaning**: every website and app interface we make, our own
+  included (4ei), is judged against the level of the work in those
+  galleries; below it, the quality reviewer returns the work (4eb).
+  The galleries are studied for technique only, under the robots and
+  no-copy rules (4ed); a gallery closed to agents is studied through
+  what the owner shares.
