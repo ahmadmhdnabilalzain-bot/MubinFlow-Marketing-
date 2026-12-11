@@ -4,6 +4,7 @@
 import { chooseForm, detectEnv, reveal, scroll, startSmoothScroll,
   type Block } from "@payroll/marketing-site-runtime";
 import { COPY, type Lang } from "./content";
+import { mountStory } from "./story";
 
 const env = detectEnv();
 const root = document.documentElement;
@@ -47,6 +48,10 @@ async function hero(stage: HTMLElement): Promise<void> {
     label: { brand: t.brand, line: t.tagline, rtl,
       face: rtl ? '"Noto Kufi Arabic"' : '"Fraunces"',
       faceBody: rtl ? '"Noto Sans Arabic"' : '"Inter"' },
+    origin: { eyebrow: t.story.originEyebrow, place: t.story.originH,
+      line: t.story.originLine, rows: t.story.originRows, rtl,
+      face: rtl ? '"Noto Kufi Arabic"' : '"Fraunces"',
+      faceBody: rtl ? '"Noto Sans Arabic"' : '"Inter"' },
   });
   w.__cafe.hero = block;
   await block.ready();
@@ -56,6 +61,8 @@ function start(): void {
   reveal(document, env);
   void startSmoothScroll(env);
   filters();
+  const story = document.querySelector<HTMLElement>("[data-story]");
+  if (story) mountStory(story, env);
   document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) =>
     scroll.mountCounter(el, env, { to: Number(el.dataset.count),
       locale: lang }));

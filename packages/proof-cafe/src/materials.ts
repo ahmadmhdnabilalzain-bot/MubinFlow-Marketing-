@@ -7,4 +7,5 @@ export const MATS: Mat[] = [
   { name: "label", colour: [1, 1, 1], metallic: 0, roughness: 0.55 },
   { name: "valve", colour: [0.1, 0.07, 0.05], metallic: 0.2,
     roughness: 0.4 },
+  { name: "origin", colour: [1, 1, 1], metallic: 0, roughness: 0.55 },
 ];

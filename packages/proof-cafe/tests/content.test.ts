@@ -31,7 +31,7 @@ describe("one source, two languages", () => {
     const en = strings(COPY.en).filter((s) => s !== COPY.en.switchTo);
     expect(en.some((s) => ARABIC.test(s))).toBe(false);
     const ar = strings(COPY.ar).filter((s) => s !== COPY.ar.switchTo);
-    expect(ar.filter((s) => !ARABIC.test(s))).toEqual([]);
+    expect(ar.filter((s) => /\p{L}/u.test(s) && !ARABIC.test(s))).toEqual([]);
   });
   it("makes no claim of compliance or certification", () => {
     expect(strings(COPY).join(" ")).not.toMatch(/certif|complian|approved/i);

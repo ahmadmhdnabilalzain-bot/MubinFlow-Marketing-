@@ -31,6 +31,7 @@ export const BASE = `
 --step-0:clamp(1rem,.95rem + .25vw,1.125rem);
 --step-1:clamp(1.25rem,1.1rem + .6vw,1.6rem);
 --step-2:clamp(1.6rem,1.3rem + 1.4vw,2.4rem);
+--step-3:clamp(2rem,1.4rem + 2.4vw,3.4rem);
 --step-4:clamp(2.4rem,1.5rem + 4.2vw,5rem)}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:auto}

@@ -4,8 +4,9 @@ import { BAG, bounds, buildBag, halfWidth, bulge } from "../src/bag-model";
 const bag = buildBag();
 
 describe("the bag model", () => {
-  it("has three parts: kraft, label, valve", () => {
-    expect(bag.map((m) => m.name)).toEqual(["kraft", "label", "valve"]);
+  it("has four parts: kraft, label, valve, origin", () => {
+    expect(bag.map((m) => m.name))
+      .toEqual(["kraft", "label", "valve", "origin"]);
   });
   it("is the size it says it is", () => {
     const { min, max } = bounds(bag);
@@ -42,6 +43,26 @@ describe("the bag model", () => {
     expect(bulge(0.2)).toBeGreaterThan(0.6);
     expect(bulge(0.98)).toBeLessThan(0.1);
     expect(halfWidth(1)).toBeLessThan(halfWidth(0));
+  });
+  it("puts the origin card on the back, reading the right way round", () => {
+    const o = bag[3]!;
+    for (let i = 2; i < o.positions.length; i += 3) {
+      expect(o.positions[i]).toBeLessThan(0);
+    }
+    // u grows towards -x, so uv.x grows as x falls: it is not mirrored.
+    const first = o.positions[0]!, last = o.positions[14 * 3]!;
+    expect(o.uvs[0]).toBe(0);
+    expect(o.uvs[14 * 2]).toBe(1);
+    expect(first).toBeGreaterThan(last);
+  });
+  it("faces every normal out of the bag", () => {
+    for (const idx of [1, 3]) {
+      const m = bag[idx]!;
+      const sign = idx === 1 ? 1 : -1;
+      for (let i = 2; i < m.normals.length; i += 3) {
+        expect(m.normals[i]! * sign).toBeGreaterThan(0);
+      }
+    }
   });
   it("keeps the label on the front of the bag", () => {
     const label = bag[1]!;

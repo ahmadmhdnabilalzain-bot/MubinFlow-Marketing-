@@ -90,6 +90,63 @@ run("the hero forms", () => {
   });
 });
 
+run("the pinned story", () => {
+  const at = async (p: Page, q: number) => {
+    await p.evaluate(`scrollTo(0, Math.round(${q} * (document.querySelector(
+      "[data-story]").offsetHeight - innerHeight)))`);
+    await p.waitForTimeout(700);
+    return p.evaluate(`[document.querySelector("[data-story]").dataset.beat,
+      ...["b1", "b2", "b3"].map((c) => +getComputedStyle(document
+      .querySelector("." + c)).opacity)]`) as Promise<[string, ...number[]]>;
+  };
+  it("shows the hero, then the origin card, then the roast curve", async () => {
+    const p = await open("/");
+    await p.waitForSelector("[data-stage][data-ready]", { timeout: 30000 });
+    expect(await p.evaluate("document.querySelector('[data-story]')" +
+      ".classList.contains('pinned')")).toBe(true);
+    const [b0, a1, a2, a3] = await at(p, 0);
+    expect([b0, a1, a2, a3]).toEqual(["1", 1, 0, 0]);
+    const mid = await at(p, 0.5);
+    expect(mid[0]).toBe("2");
+    expect(mid[2]).toBe(1);
+    expect(mid[1]).toBe(0);
+    const end = await at(p, 1);
+    expect(end[0]).toBe("3");
+    expect(end[3]).toBe(1);
+    await p.context().close();
+  });
+  it("keeps the action clickable while the story is pinned", async () => {
+    const p = await open("/");
+    await p.waitForTimeout(800);
+    await p.click(".btn-primary");
+    await p.waitForURL("**/menu.html");
+    await p.context().close();
+  });
+  it("is not pinned for reduced motion: three plain sections", async () => {
+    const p = await open("/", { reduced: true });
+    await p.waitForTimeout(800);
+    expect(await p.evaluate("document.querySelector('[data-story]')" +
+      ".classList.contains('pinned')")).toBe(false);
+    const o = await p.evaluate("['b1','b2','b3'].map((c) => +" +
+      "getComputedStyle(document.querySelector('.' + c)).opacity)");
+    expect(o).toEqual([1, 1, 1]);
+    await p.context().close();
+  });
+  it("is not pinned on a phone: the same content, stacked", async () => {
+    const p = await open("/", { w: 390, h: 844, mobile: true });
+    await p.waitForTimeout(800);
+    expect(await p.evaluate("document.querySelector('[data-story]')" +
+      ".classList.contains('pinned')")).toBe(false);
+    await p.context().close();
+  });
+  it("shows the same three beats in Arabic", async () => {
+    const p = await open("/ar/index.html");
+    await p.waitForSelector("[data-stage][data-ready]", { timeout: 30000 });
+    expect((await at(p, 0.5))[0]).toBe("2");
+    await p.context().close();
+  });
+});
+
 run("the pages", () => {
   it("the menu filter hides what is not chosen", async () => {
     const p = await open("/menu.html");

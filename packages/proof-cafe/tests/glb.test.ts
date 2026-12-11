@@ -15,6 +15,9 @@ describe("the bag GLB", () => {
     expect(glb.byteLength).toBeLessThan(MODEL_BUDGET);
     expect(glb.byteLength).toBeLessThan(800_000);
   });
+  it("is quantised: under 130 KB raw", () => {
+    expect(glb.byteLength).toBeLessThan(130_000);
+  });
   it("is a well-formed binary glTF 2.0", () => {
     expect(dv.getUint32(0, true)).toBe(0x46546c67);
     expect(dv.getUint32(4, true)).toBe(2);
@@ -24,14 +27,17 @@ describe("the bag GLB", () => {
   });
   it("names a material per part", () => {
     expect(json.materials.map((m: { name: string }) => m.name))
-      .toEqual(["kraft", "label", "valve"]);
-    expect(json.meshes[0].primitives).toHaveLength(3);
+      .toEqual(["kraft", "label", "valve", "origin"]);
+    expect(json.meshes[0].primitives).toHaveLength(4);
+    expect(json.extensionsRequired).toContain("KHR_mesh_quantization");
   });
   it("describes every accessor inside its buffer view", () => {
     for (const a of json.accessors) {
       const v = json.bufferViews[a.bufferView];
-      const size = { VEC3: 12, VEC2: 8, SCALAR: 2 }[a.type as string]!;
-      expect(a.count * size).toBeLessThanOrEqual(v.byteLength);
+      const w = { VEC3: 3, VEC2: 2, SCALAR: 1 }[a.type as string]!;
+      const c = { 5126: 4, 5120: 1, 5123: 2 }[a.componentType as number]!;
+      const stride = v.byteStride ?? w * c;
+      expect(a.count * stride).toBeLessThanOrEqual(v.byteLength);
     }
     const bin = json.buffers[0].byteLength;
     const last = json.bufferViews.at(-1);

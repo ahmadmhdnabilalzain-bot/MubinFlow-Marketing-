@@ -35,6 +35,39 @@ function button(href: string, label: string): string {
   return `<a class="btn btn-primary" href="${href}">${label}${ARROW}</a>`;
 }
 
+function beatHero(h: Copy["home"]): string {
+  return `<div class="beat b1"><p class="eyebrow">${h.eyebrow}</p>` +
+    `<h1>${h.h1}</h1><p class="lead">${h.lead}</p>
+<div class="cta">${button(FILE.menu, h.cta)}</div>
+<p class="hint">${h.hint}</p></div>`;
+}
+
+function beatOrigin(t: Copy): string {
+  const s = t.story;
+  const rows = s.originRows.map(([k, v]) =>
+    `<dt>${k}</dt><dd>${v}</dd>`).join("");
+  return `<div class="beat b2"><p class="eyebrow">${s.originEyebrow}</p>` +
+    `<h2>${s.originH}</h2><p class="lead">${s.originLine}</p>` +
+    `<dl class="rows2">${rows}</dl></div>`;
+}
+
+// The roast curve is data, so it is not mirrored: time runs left to
+// right in both languages. The marks are real text beside it.
+const CURVE = "M8 146 C 50 120, 80 70, 140 50 S 290 28, 392 20";
+function beatRoast(t: Copy): string {
+  const s = t.story;
+  const marks = s.roastMarks.map(([m, l]) =>
+    `<li><b>${m}</b> ${l}</li>`).join("");
+  return `<div class="beat b3"><p class="eyebrow">${s.roastEyebrow}</p>` +
+    `<h2>${s.roastH}</h2><p class="lead">${s.roastP}</p>` +
+    `<svg class="curve" viewBox="0 0 400 160" role="img" ` +
+    `aria-label="${s.curveAlt}"><path d="M8 152H392M8 152V8" ` +
+    `stroke="#c9b9a0" stroke-width="1" fill="none" opacity=".5"/>` +
+    `<path class="line" d="${CURVE}" pathLength="100" fill="none" ` +
+    `stroke="#f06a2c" stroke-width="4" stroke-linecap="round"/></svg>` +
+    `<ol class="marks">${marks}</ol></div>`;
+}
+
 function home(lang: Lang, t: Copy): string {
   const h = t.home;
   const craft = h.craft.map((c, i) => `<div class="craft" data-reveal>` +
@@ -43,13 +76,10 @@ function home(lang: Lang, t: Copy): string {
   const stats = h.stats.map((s) => `<div class="stat" data-reveal>` +
     `<b data-count="${s.n}">${num(lang, s.n)}</b>` +
     `<span>${s.label}</span></div>`).join("");
-  return `<section class="hero dark"><div class="wrap">
-<div><p class="eyebrow">${h.eyebrow}</p><h1>${h.h1}</h1>
-<p class="lead">${h.lead}</p>
-<div class="cta">${button(FILE.menu, h.cta)}</div>
-<p class="hint">${h.hint}</p></div>
+  return `<section class="story dark" data-story>
+<div class="wrap story-pin">${beatHero(h)}
 <div class="stage" data-stage><div class="poster">${posterSvg(lang)}` +
-    `</div></div></div></section>
+    `</div></div>${beatOrigin(t)}${beatRoast(t)}</div></section>
 <section class="sec"><div class="wrap"><h2 data-reveal>${h.craftH}</h2>
 <div class="grid3">${craft}</div></div></section>
 <section class="sec stats"><div class="wrap grid3">${stats}</div></section>

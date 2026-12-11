@@ -20,6 +20,12 @@ export interface Copy {
     stats: { n: number; label: string }[];
     visitH: string; visitP: string; visitCta: string;
   };
+  story: {
+    originEyebrow: string; originH: string; originLine: string;
+    originRows: [string, string][];
+    roastEyebrow: string; roastH: string; roastP: string;
+    roastMarks: [string, string][]; curveAlt: string;
+  };
   menu: {
     h1: string; lead: string; filters: Record<string, string>;
     drinksH: string; beansH: string; roast: string; currency: string;
@@ -68,6 +74,21 @@ const en: Copy = {
     visitP: "The roastery bar is open six days a week, " +
       "with a bench seat by the roaster.",
     visitCta: "Plan your visit",
+  },
+  story: {
+    originEyebrow: "Turn the bag over",
+    originH: "Guji, Ethiopia",
+    originLine: "Ember No. 2, light roast",
+    originRows: [["Altitude", "2,100 m"], ["Process", "Washed"],
+      ["Harvest", "November"], ["Farm visits", "Three"]],
+    roastEyebrow: "Eleven minutes",
+    roastH: "Stopped before the smoke.",
+    roastP: "Every roast follows a curve we write by hand. This one " +
+      "drops early, so the jasmine stays.",
+    roastMarks: [["4:10", "Beans turn yellow"], ["9:40", "First crack"],
+      ["11:20", "Drop at 204 degrees"]],
+    curveAlt: "A roast curve: temperature climbs steeply, then " +
+      "flattens towards the drop at eleven minutes twenty.",
   },
   menu: {
     h1: "Menu and beans",
@@ -157,6 +178,21 @@ const ar: Copy = {
     visitP: "بار المحمصة مفتوح ستة أيام في الأسبوع، " +
       "ومعه مقعد خشبي بجانب المحمصة.",
     visitCta: "خططوا لزيارتكم",
+  },
+  story: {
+    originEyebrow: "اقلبوا الكيس",
+    originH: "غوجي، إثيوبيا",
+    originLine: "إمبر رقم 2، تحميص خفيف",
+    originRows: [["الارتفاع", "2,100 م"], ["المعالجة", "مغسولة"],
+      ["الحصاد", "نوفمبر"], ["زيارات المزرعة", "ثلاث"]],
+    roastEyebrow: "إحدى عشرة دقيقة",
+    roastH: "نوقفها قبل أن يفوح الدخان.",
+    roastP: "لكل تحميصة منحنى نكتبه بأيدينا. هذه تنتهي مبكراً، " +
+      "فيبقى الياسمين.",
+    roastMarks: [["4:10", "تصفرّ الحبوب"], ["9:40", "الفرقعة الأولى"],
+      ["11:20", "الإنزال عند 204 درجات"]],
+    curveAlt: "منحنى تحميص: ترتفع الحرارة بحدة ثم تستقر نحو " +
+      "الإنزال عند الدقيقة الحادية عشرة والعشرين ثانية.",
   },
   menu: {
     h1: "القائمة والبن",

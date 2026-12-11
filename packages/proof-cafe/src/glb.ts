@@ -15,6 +15,27 @@ const pad4 = (b: Uint8Array, fill: number): Uint8Array => {
 const bytes = (a: ArrayBufferView): Uint8Array =>
   new Uint8Array(a.buffer, a.byteOffset, a.byteLength);
 
+// Normals as signed bytes (3 used, 1 pad) and UVs as unsigned shorts,
+// both normalised: KHR_mesh_quantization. Cuts a vertex from 32 bytes
+// to 20.
+function quantNormals(n: Float32Array): Uint8Array {
+  const out = new Int8Array((n.length / 3) * 4);
+  for (let i = 0; i < n.length / 3; i++) {
+    for (let k = 0; k < 3; k++) {
+      out[i * 4 + k] = Math.round(Math.max(-1, Math.min(1,
+        n[i * 3 + k] ?? 0)) * 127);
+    }
+  }
+  return bytes(out);
+}
+function quantUvs(u: Float32Array): Uint8Array {
+  const out = new Uint16Array(u.length);
+  for (let i = 0; i < u.length; i++) {
+    out[i] = Math.round(Math.max(0, Math.min(1, u[i] ?? 0)) * 65535);
+  }
+  return bytes(out);
+}
+
 function minmax(p: Float32Array): { min: number[]; max: number[] } {
   const min = [Infinity, Infinity, Infinity];
   const max = [-Infinity, -Infinity, -Infinity];
@@ -30,10 +51,10 @@ export function writeGlb(meshes: Mesh[], mats: Mat[]): Uint8Array {
   const chunks: Uint8Array[] = [];
   const views: object[] = [], accessors: object[] = [];
   let offset = 0;
-  const view = (data: Uint8Array, target: number): number => {
+  const view = (data: Uint8Array, target: number, stride = 0): number => {
     const d = pad4(data, 0);
     views.push({ buffer: 0, byteOffset: offset, byteLength: data.length,
-      target });
+      target, ...(stride ? { byteStride: stride } : {}) });
     chunks.push(d);
     offset += d.length;
     return views.length - 1;
@@ -48,9 +69,10 @@ export function writeGlb(meshes: Mesh[], mats: Mat[]): Uint8Array {
     };
     const p = at(view(bytes(m.positions), 34962), 5126,
       m.positions.length / 3, "VEC3", mm);
-    const n = at(view(bytes(m.normals), 34962), 5126,
-      m.normals.length / 3, "VEC3");
-    const t = at(view(bytes(m.uvs), 34962), 5126, m.uvs.length / 2, "VEC2");
+    const n = at(view(quantNormals(m.normals), 34962, 4), 5120,
+      m.normals.length / 3, "VEC3", { normalized: true });
+    const t = at(view(quantUvs(m.uvs), 34962, 4), 5123,
+      m.uvs.length / 2, "VEC2", { normalized: true });
     const x = at(view(bytes(m.indices), 34963), 5123, m.indices.length,
       "SCALAR");
     return { attributes: { POSITION: p, NORMAL: n, TEXCOORD_0: t },
@@ -59,6 +81,8 @@ export function writeGlb(meshes: Mesh[], mats: Mat[]): Uint8Array {
   const bin = pad4(Uint8Array.from(chunks.flatMap((c) => [...c])), 0);
   const json = {
     asset: { version: "2.0", generator: "proof-cafe bag model" },
+    extensionsUsed: ["KHR_mesh_quantization"],
+    extensionsRequired: ["KHR_mesh_quantization"],
     scene: 0, scenes: [{ nodes: [0] }], nodes: [{ mesh: 0, name: "bag" }],
     meshes: [{ name: "bag", primitives: prims }],
     materials: mats.map((m) => ({ name: m.name, doubleSided: false,

@@ -7,8 +7,9 @@ export interface LabelText { brand: string; line: string; rtl: boolean;
 
 export function paintLabel(doc: Document, t: LabelText): HTMLCanvasElement {
   const c = doc.createElement("canvas");
-  c.width = 512; c.height = 560;
+  c.width = 768; c.height = 840;
   const g = c.getContext("2d")!;
+  g.scale(1.5, 1.5);
   g.fillStyle = C.cream; g.fillRect(0, 0, 512, 560);
   g.fillStyle = C.ember; g.fillRect(0, 0, 512, 64);
   g.fillStyle = C.ink;
@@ -26,6 +27,44 @@ export function paintLabel(doc: Document, t: LabelText): HTMLCanvasElement {
   }
   g.fillStyle = C.ghafDeep;
   g.fillRect(96, 480, 320, 10);
+  return c;
+}
+
+export interface OriginText { eyebrow: string; place: string;
+  line: string; rows: [string, string][]; rtl: boolean; face: string;
+  faceBody: string }
+
+// The origin card printed on the back of the bag.
+export function paintOrigin(doc: Document, t: OriginText):
+  HTMLCanvasElement {
+  const c = doc.createElement("canvas");
+  c.width = 768; c.height = 840;
+  const g = c.getContext("2d")!;
+  g.scale(1.5, 1.5);
+  g.fillStyle = C.ink; g.fillRect(0, 0, 512, 560);
+  g.fillStyle = C.cream;
+  g.direction = t.rtl ? "rtl" : "ltr";
+  g.textAlign = t.rtl ? "right" : "left";
+  const x = t.rtl ? 456 : 56;
+  g.fillStyle = C.ember;
+  g.font = `600 26px ${t.faceBody}, sans-serif`;
+  g.fillText(t.eyebrow, x, 80, 400);
+  g.fillStyle = C.cream;
+  g.font = `700 64px ${t.face}, serif`;
+  g.fillText(t.place, x, 160, 400);
+  g.font = `500 28px ${t.faceBody}, sans-serif`;
+  g.fillStyle = C.mute;
+  g.fillText(t.line, x, 210, 400);
+  t.rows.forEach(([k, v], i) => {
+    const y = 290 + i * 62;
+    g.fillStyle = C.mute; g.font = `500 26px ${t.faceBody}, sans-serif`;
+    g.fillText(k, x, y, 200);
+    g.fillStyle = C.cream; g.font = `600 30px ${t.faceBody}, sans-serif`;
+    g.textAlign = t.rtl ? "left" : "right";
+    g.fillText(v, t.rtl ? 56 : 456, y, 200);
+    g.textAlign = t.rtl ? "right" : "left";
+    g.fillStyle = C.mute; g.fillRect(56, y + 18, 400, 1);
+  });
   return c;
 }
 

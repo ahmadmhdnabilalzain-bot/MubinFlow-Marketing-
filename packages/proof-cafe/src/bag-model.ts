@@ -68,7 +68,7 @@ function patch(name: string, s: Surf, nu: number, nv: number,
   for (let j = 0; j < nv; j++) {
     for (let i = 0; i < nu; i++) {
       const a = j * (nu + 1) + i, b = a + 1, c = a + nu + 1, d = c + 1;
-      if (flip > 0) idx.push(a, b, c, b, d, c);
+      if ((u1 - u0) * flip > 0) idx.push(a, b, c, b, d, c);
       else idx.push(a, c, b, b, c, d);
     }
   }
@@ -137,15 +137,19 @@ function valve(): Mesh {
 
 export const LABEL = { u: 0.64, v0: 0.2, v1: 0.74 };
 
-// The bag as three meshes: kraft paper, the printed label and the
-// valve. About 4,000 vertices.
+// The bag as four meshes: kraft paper, the printed label, the valve
+// and the origin card on the back. About 4,500 vertices.
 export function buildBag(): Mesh[] {
   const full: [number, number, number, number] = [-1, 1, 0, 1];
-  const front = patch("kraft", face(1), 32, 48, full, 1);
-  const back = patch("kraft", face(-1), 32, 48, full, -1);
-  const label = patch("label", face(1), 20, 24,
+  const front = patch("kraft", face(1), 26, 40, full, 1);
+  const back = patch("kraft", face(-1), 26, 40, full, -1);
+  const label = patch("label", face(1), 14, 16,
     [-LABEL.u, LABEL.u, LABEL.v0, LABEL.v1], 1, 0.003);
-  return [merge("kraft", [front, back, base()]), label, valve()];
+  // The origin card on the back: u runs the other way so that the
+  // picture reads left to right when the bag is turned round.
+  const origin = patch("origin", face(-1), 14, 16,
+    [LABEL.u, -LABEL.u, LABEL.v0, LABEL.v1], -1, 0.003);
+  return [merge("kraft", [front, back, base()]), label, valve(), origin];
 }
 
 export function bounds(ms: Mesh[]): { min: V3; max: V3 } {
