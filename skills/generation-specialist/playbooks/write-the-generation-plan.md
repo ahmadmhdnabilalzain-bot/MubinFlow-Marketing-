@@ -55,6 +55,9 @@ meanings: [generation-plan](../templates/generation-plan.md).
    under the money reserved. Never ask a model for words on screen: no
    `promptData` carries lettering, a logo or Arabic text; where words
    appear in the piece the renderer lays them on and the plan says where.
+   Write each asset's `confirmed` setting and its `size` or `seconds`
+   ([confirm before paid](confirm-before-paid.md)); the host refuses a
+   paid call without them. Done when every asset has both.
 9. Run the [plan review check](../checklists/plan-review.md). Done when it
    passes on evidence.
 10. Send to the `quality-reviewer` and then the `creative-director`. Answer

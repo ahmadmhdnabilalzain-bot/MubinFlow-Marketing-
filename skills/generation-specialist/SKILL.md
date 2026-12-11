@@ -99,10 +99,8 @@ Playbooks, one per job (every prompt is built through the
 - [Speech to camera](playbooks/speech-to-camera.md): read when a person speaks.
 - [Talking head and lip-sync](playbooks/talking-head-lip-sync.md): read
   to build a spoken clip, Arabic included.
-- [References](playbooks/references-and-consistency.md):
-  read to keep things true.
-- [Composite or generate](playbooks/composite-or-generate.md):
-  read for a real product.
+- [References](playbooks/references-and-consistency.md): keep things true.
+- [Composite or generate](playbooks/composite-or-generate.md): real product.
 - [Design a shot](playbooks/design-a-shot.md): read for any shot.
 - [Settings and cost](playbooks/settings-and-cost.md): read to fill settings.
 - [AI characters](playbooks/ai-characters-across-shots.md): read for any
@@ -113,6 +111,8 @@ Playbooks, one per job (every prompt is built through the
   more than one take; the whole route and how long a film can run.
 - [People and consent](playbooks/people-and-consent.md):
   read when a person appears.
+- [Confirm before paid](playbooks/confirm-before-paid.md): read for
+  every asset's `confirmed` setting, before any paid call.
 - [Write the plan](playbooks/write-the-generation-plan.md):
   read to assemble the plan.
 - [After a refusal](playbooks/after-a-refusal.md):

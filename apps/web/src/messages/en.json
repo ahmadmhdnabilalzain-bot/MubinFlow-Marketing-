@@ -140,7 +140,8 @@
       "clients": "Clients",
       "standing": "Standing",
       "health": "Health",
-      "costs": "Costs"
+      "costs": "Costs",
+      "firstShot": "First shot"
     }
   },
   "docKeys": {
@@ -592,7 +593,8 @@
       "title": "Choose a tier, {business}",
       "lead": "Each month's work is paid on a payment page that is not ours.",
       "provider": {
-        "stripe": "Paid through Stripe. Your card goes on its page, not ours."
+        "stripe": "Paid through Stripe. Your card goes on its page, not ours.",
+        "scripted": "Scripted payments: no card, no money moves."
       },
       "pay": "Pay on the payment page",
       "paid": "Paid. Your work has opened.",
@@ -860,5 +862,33 @@
     "clientWaiting": "What waits for me",
     "clientQuestions": "Questions",
     "clientSetup": "Set-up"
+  },
+  "firstShot": {
+    "title": "First shot",
+    "lead": "How often the first paid try is used, and what waste costs.",
+    "count": "{hit} of {n} assets were used on the first try.",
+    "waste": "Waste",
+    "open": "{n} attempts not yet settled",
+    "aims": "Aim {aim}. Alarm below {alarm}. Needs {min} assets to mean much.",
+    "tooFew": "Under {min} assets so far: the rate concludes nothing.",
+    "byAgent": "By agent",
+    "agentHint": "The agent that asked for the paid call.",
+    "byService": "By service",
+    "serviceHint": "The service the client's work is booked to.",
+    "byCause": "Waste by cause",
+    "causeHint": "The cause named when an output was refused.",
+    "name": "Name",
+    "assets": "Assets",
+    "rate": "First shot",
+    "state": "State",
+    "none": "No paid attempt yet.",
+    "noWaste": "No waste yet.",
+    "times": "{n} times",
+    "status": {
+      "meets-aim": "meets the aim",
+      "below-aim": "below the aim",
+      "alarm": "alarm",
+      "too-few": "too few to judge"
+    }
   }
 }

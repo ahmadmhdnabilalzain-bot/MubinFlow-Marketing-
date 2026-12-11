@@ -80,20 +80,20 @@ export async function proposeCause(env: MarketingToolEnv, piece: string,
 }
 
 /** Writes the pending record of a paid attempt. */
-export function recordShot(env: MarketingToolEnv, spec: ShotSpec,
+export async function recordShot(env: MarketingToolEnv, spec: ShotSpec,
   attempt: number, estimate: number, at: string, r?: Redo) {
   const row: ShotRecord = { client: env.run.client, piece: spec.piece,
     asset: spec.asset, attempt, agent: spec.agent, service: spec.service,
     kind: spec.kind, estimate, cost: 0, outcome: "pending", at,
     ...(r?.cause ? { cause: r.cause } : {}),
     ...(r?.fix ? { fix: r.fix } : {}) };
-  env.opts.shotLedger?.put(row);
+  await env.opts.shotLedger?.put(row);
 }
 
 /** Settles a paid attempt: used, or waste with its cause. */
-export function settleShot(env: MarketingToolEnv, piece: string,
+export async function settleShot(env: MarketingToolEnv, piece: string,
   asset: string, attempt: number, cost: number,
   outcome: "used" | "waste", cause?: MarketingWasteCause) {
-  env.opts.shotLedger?.settle(env.run.client, piece, asset, attempt,
+  await env.opts.shotLedger?.settle(env.run.client, piece, asset, attempt,
     { outcome, cost, ...(cause ? { cause } : {}) });
 }
