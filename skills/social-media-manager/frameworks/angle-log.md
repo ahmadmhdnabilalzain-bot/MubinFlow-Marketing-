@@ -28,8 +28,11 @@ did not accept.
 ## One log per client
 
 There is one angle log for each client, across every channel, and
-the Marketing Strategist keeps it. You do not keep a second one.
-Your part:
+the Marketing Strategist keeps it
+(its pack
+holds the log's one set of fields and rules). You do not keep a second
+one. This page is how you read it, what you send to it and the
+working rules you use to propose a verdict. Your part:
 
 - **Read** it before planning. The calendar's idea section names
   the log version you read.
@@ -40,7 +43,9 @@ Your part:
 - **Never plan from memory.** If the log is not available, say so
   in the calendar and rebuild a first version as below.
 
-## What an entry holds
+## What you send for an entry
+
+The strategist's row holds these fields; you supply the social ones.
 
 - Angle id: short and stable, in kebab case, such as
   `freshness-by-date`.

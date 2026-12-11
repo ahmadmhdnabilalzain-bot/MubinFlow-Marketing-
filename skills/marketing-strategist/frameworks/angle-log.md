@@ -23,13 +23,33 @@ project [S72].
 
 Fields, in one row each:
 
-- Angle in one sentence, the audience, the channel and format.
+- Angle id: short, stable, kebab case (`freshness-by-date`), so a
+  report from any pack can name the row.
+- Angle in one sentence, the audience, the pillar, the channel and
+  format.
+- Where it ran: series name or post ids, platforms, period.
 - Dates, spend or reach, and the metric that judges it.
 - Result with the interval or count behind it, from the analyst.
 - Verdict: won, lost, unclear, or untested (never "won" on a day).
 - Reason the strategist believes it, and what would change the
   verdict.
 - Retry rule: the one condition under which it may be tried again.
+- Next: repeat, vary, rest until a date, or retire.
+
+No personal data goes in a row: no commenter names, no customer
+stories that identify a person.
+
+## Who writes and who reads
+
+You write the rows and nobody else keeps a copy. The
+social media manager reads the
+log before planning, names its version in each calendar, and reports
+every social result as a finding in `social-report`, starting with the
+angle id and a proposed verdict; the analyst carries it into the
+`learning-log` and you enter it. For a client with no log, the social
+manager sends a reconstructed first version through the Account
+Manager; mark every reconstructed row "unclear, reconstructed" and
+it becomes the client's one log.
 
 ## Rules
 
