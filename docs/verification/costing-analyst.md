@@ -15,6 +15,15 @@ Pack `skills/costing-analyst` (agent 28, unit CA1).
 Owner rules applied: best model for every step, no 4K without a
 written brief (LEDGER 4db, 4dc).
 
+## Round 58 finishing pass
+
+All 23 pack files read. No file removed. Router reaches every file
+and has no dead link; all 12 sources are cited by at least one file.
+Matrix rewritten with a "Taught in" field per row; rows K09 to K12
+are not taught in the pack (see the matrix). Checked by automated
+readers (validate-pack, line check, tool tests); no claim that a
+person checked anything.
+
 ## What remains
 
 Lines use published unit prices; text runs are counted from playbook
