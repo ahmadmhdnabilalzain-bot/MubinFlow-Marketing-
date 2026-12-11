@@ -40,6 +40,9 @@ import { marketingToolRelease } from "./toolhost-release";
 import { marketingToolRender } from "./toolhost-render";
 import { marketingToolSite } from "./toolhost-site";
 import { marketingToolSurvey } from "./toolhost-survey";
+import {
+  marketingToolWebCapture, marketingToolWebRead,
+} from "./toolhost-web";
 import { marketingToolAd } from "./toolhost-ad";
 import { marketingToolBrandKit } from "./toolhost-brand-kit";
 import { marketingToolHour } from "./toolhost-hour";
@@ -79,6 +82,8 @@ const TOOLS: Record<MarketingToolName,
   site_speed: marketingToolSpeed,
   site_look: marketingToolSite,
   site_survey: marketingToolSurvey,
+  web_read: marketingToolWebRead,
+  web_capture: marketingToolWebCapture,
   brand_kit: marketingToolBrandKit, message_send: marketingToolMessage,
   ad_build: marketingToolAd, reply_send: marketingToolReply,
   comment_moderate: marketingToolModerate, hour_to_post: marketingToolHour,

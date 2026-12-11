@@ -671,6 +671,12 @@ importers:
       '@payroll/marketing-delivery-profiles':
         specifier: workspace:*
         version: link:../delivery-profiles
+      '@payroll/marketing-web-capture':
+        specifier: workspace:*
+        version: link:../web-capture
+      '@payroll/marketing-web-read':
+        specifier: workspace:*
+        version: link:../web-read
       zod:
         specifier: 4.6.7
         version: 4.6.7
@@ -1071,6 +1077,9 @@ importers:
       '@payroll/marketing-site-look':
         specifier: workspace:*
         version: link:../site-look
+      '@payroll/marketing-web-read':
+        specifier: workspace:*
+        version: link:../web-read
       playwright-core:
         specifier: 1.63.0
         version: 1.63.0

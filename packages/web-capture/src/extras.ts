@@ -2,11 +2,14 @@
 // the markdown and the assets, with the files of the assets.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { extname, join } from "node:path";
+import { read } from "@payroll/marketing-web-read";
 import { buildTokens } from "./brand";
 import { readBrandRaw } from "./inpage-brand";
 import { readAssets, readMarkdown, readMeta } from "./inpage-page";
 import type { Kept, Scene } from "./scene";
-import type { AssetItem, Section, ViewResult } from "./types";
+import type {
+  AssetItem, CaptureOptions, Section, ViewResult,
+} from "./types";
 
 const EXT: Record<string, string> = { "image/png": ".png",
   "image/jpeg": ".jpg", "image/gif": ".gif", "image/webp": ".webp",
@@ -64,14 +67,32 @@ export async function readBrand(sc: Scene, out: string,
   return tokens;
 }
 
+/** The page's text as web-read gives it; the page's own plain
+ * extraction stands in when the reader cannot read it. */
+async function pageMarkdown(sc: Scene, o: CaptureOptions):
+  Promise<{ text: string; source: string }> {
+  try {
+    const r = await read(sc.finalUrl, { obeyRobots: true,
+      ...(o.upstream ? { upstream: o.upstream } : {}),
+      ...(o.chromium ? { chromium: o.chromium } : {}),
+      ...(o.allowLocal ? { allowLocal: true, gapMs: 0 } : {}) });
+    if (r.markdown.trim() !== "") {
+      return { text: r.markdown, source: "web-read" };
+    }
+  } catch { /* the plain extraction below stands in */ }
+  return { text: await sc.page.evaluate(readMarkdown),
+    source: "plain extraction" };
+}
+
 /** Metadata, the accessibility tree and the page's text. */
-export async function readStructure(sc: Scene, out: string) {
+export async function readStructure(sc: Scene, out: string,
+  o: CaptureOptions = {}) {
   const meta = await sc.page.evaluate(readMeta);
   const aria = await sc.page.locator("body").ariaSnapshot()
     .catch(() => "");
-  const markdown = await sc.page.evaluate(readMarkdown);
+  const md = await pageMarkdown(sc, o);
   writeFileSync(join(out, "aria.yaml"), aria);
-  writeFileSync(join(out, "page.md"), markdown);
+  writeFileSync(join(out, "page.md"), md.text);
   return { meta, files: { aria: "aria.yaml", markdown: "page.md" },
-    markdownSource: "plain extraction" };
+    markdownSource: md.source };
 }

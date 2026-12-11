@@ -45,7 +45,7 @@ function says(name: string, input: unknown): unknown {
 
 const REFUSED = new Set(["artifact_read", "platform_read",
   "intake_read", "media_render", "public_read", "targets_project",
-  "site_speed"]);
+  "site_speed", "web_read", "web_capture"]);
 
 function issues(error: { issues: { path: PropertyKey[]; code: string;
   message: string }[] }): string {

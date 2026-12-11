@@ -40,4 +40,14 @@ describe("the recording host", () => {
       { client: "c", artifact: "client-brief" });
     expect(r).toMatchObject({ ok: false, code: "unavailable" });
   });
+  it("answers the web tools as unavailable in a test", async () => {
+    const acts: Action[] = [];
+    const r = await recordingHost(acts).call("web_read", { mode: "read",
+      address: "https://example.com/" });
+    expect(r).toMatchObject({ ok: false, code: "unavailable" });
+    const c = await recordingHost(acts).call("web_capture",
+      { address: "https://example.com/" });
+    expect(c).toMatchObject({ ok: false, code: "unavailable" });
+    expect(acts.map((a) => a.name)).toEqual(["web_read", "web_capture"]);
+  });
 });

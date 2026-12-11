@@ -1,21 +1,33 @@
 #!/usr/bin/env node
 // Captures one public page as it looks: pictures, sections, brand
 // tokens, assets, structure. Files go to --out (default a temporary
-// folder), never into the repository. Run with the tsx loader:
-//   node --import tsx tools/capture.mjs <url> [--out dir]
-//     [--phone-only] [--video] [--assets]
-import { capture } from '../packages/web-capture/src/index.ts';
+// folder), never into the repository. It loads TypeScript itself, so
+// it runs with plain node after `pnpm install --frozen-lockfile`:
+//   node tools/capture.mjs <url> [--out dir] [--phone-only] [--video]
+//     [--assets]
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
+const USAGE = 'usage: capture.mjs <url> [--out dir] [--phone-only] '
+  + '[--video] [--assets]';
 const a = process.argv.slice(2);
+if (a.includes('--help') || a.includes('-h')) {
+  console.log(USAGE);
+  process.exit(0);
+}
 const url = a.find((x) => !x.startsWith('--') && a[a.indexOf(x) - 1]
   !== '--out');
 const at = a.indexOf('--out');
 const out = at >= 0 ? a[at + 1] : undefined;
 if (!url) {
-  console.error('usage: capture.mjs <url> [--out dir] [--phone-only] '
-    + '[--video] [--assets]');
+  console.error(USAGE);
   process.exit(2);
 }
+const { register } = await import('tsx/esm/api');
+register();
+const { capture } = await import(pathToFileURL(path.join(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../packages/web-capture/src/index.ts')).href);
 const r = await capture(url, { ...(out ? { out } : {}),
   phoneOnly: a.includes('--phone-only'), video: a.includes('--video'),
   assets: a.includes('--assets') });
