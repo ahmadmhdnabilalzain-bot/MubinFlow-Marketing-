@@ -85,3 +85,21 @@ the maker needs, stop and report.
   that produces a deliverable (`finishing.ts`, `render.ts` and any
   other) and route it through the same gate, with tests. Files:
   `packages/edit/src/` and `packages/edit/tests/`.
+
+## fal.ai (FA), owner `LEDGER.md` 4do
+
+Topaz is dropped. Do not build or study it.
+
+- **FA1 fal.ai catalogue against our gaps.** From fal.ai's own model
+  pages and API reference (read-only; no key, no call that costs),
+  list every model and tool fal.ai serves today for pictures, film,
+  lip-sync, upscaling, frame rate, background removal, voice and
+  sound: endpoint id, inputs, limits and price, each with the page
+  and date read. Then mark, for each of these, whether fal.ai serves
+  it and at what price against the maker's direct price: GPT Image
+  2.6, Nano Banana 3, Seedream 5.5, Seedance, Kling, Veo, Wan and
+  Happy Wan, MiniMax, the Sync lip-sync models, video and image
+  upscalers, background removal. Extend `packages/media-gen/src/`
+  `prices-fal.ts` with the rows you read (rows only, same shape) and
+  its test. Out: `docs/benchmarks/makers/fal-catalogue.md` and
+  `docs/benchmarks/makers/fal-gaps.md`. Do not touch `fal-film.ts`.
