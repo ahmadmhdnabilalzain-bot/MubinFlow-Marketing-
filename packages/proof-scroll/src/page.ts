@@ -14,7 +14,8 @@ const note = (n: Copy["notes"][number], i: number): string =>
   `<h3>${esc(n.name)}</h3><p>${esc(n.text)}</p></div></div>`;
 
 const card = (c: Copy["craft"][number], i: number): string =>
-  `<article class="card" data-card="${i}"><span class="big">${esc(c.big)}</span><h3>${esc(c.h)}</h3>` +
+  `<article class="card" data-card="${i}">` +
+  `<span class="big">${esc(c.big)}</span><h3>${esc(c.h)}</h3>` +
   `<p>${esc(c.p)}</p></article>`;
 
 const HEAD = (c: Copy, font: string): string => `<!doctype html>
