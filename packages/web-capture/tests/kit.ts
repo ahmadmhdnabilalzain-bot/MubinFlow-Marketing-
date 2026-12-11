@@ -84,6 +84,37 @@ document.getElementById("join").addEventListener("click",()=>
 {document.title="JOINED"});</script>
 <p style="margin-top:2500px">Far down the page</p></body></html>`;
 
+const VP = '<meta name="viewport" content="width=device-width">';
+
+/** Pages that gave the capture trouble: a loader that stays, a page
+ * that scrolls one inner box, a page that fills in late, and a page
+ * with an Arabic twin. */
+const LOADER = `<!doctype html><html lang="en"><head><title>Wait</title>${VP}
+<style>body{margin:0}.loader{position:fixed;inset:0;background:#fff}
+.spin{width:40px;height:40px;margin:300px auto;border:4px solid #0aa;
+border-radius:50%}</style></head><body><div class="loader"><div class="spin">
+</div></div></body></html>`;
+const INNER = `<!doctype html><html lang="en"><head><title>Inner</title>${VP}
+<style>html,body{height:100%;margin:0;overflow:hidden}
+#app{height:100%;overflow-y:auto}.blk{height:900px;padding:30px}
+</style></head><body><div id="app"><div class="blk"><h1>First block</h1>
+<p>${"Words in the first block. ".repeat(12)}</p>
+<a href="/a">A</a> <a href="/b">B</a> <a href="/c">C</a></div>
+<div class="blk" style="background:#eee"><h2>Second</h2></div>
+<div class="blk"><h2>Third</h2></div></div></body></html>`;
+const LATE = `<!doctype html><html lang="en"><head><title>Late</title>${VP}
+</head><body><div id="r">Loading</div><script>setTimeout(()=>{
+document.getElementById("r").innerHTML="<h1>Late page</h1><p>"
++"Real words arrive after a short wait. ".repeat(10)+"</p>"
++"<a href=/a>A</a> <a href=/b>B</a> <a href=/c>C</a>";},1500);
+</script></body></html>`;
+const twin = (lang: string, other: string, label: string) =>
+  `<!doctype html><html lang="${lang}"><head><title>${lang}</title>${VP}
+<link rel="alternate" hreflang="${other}" href="/${other}">
+</head><body><h1>${lang} page</h1><p>${"Some words here. ".repeat(12)}</p>
+<a href="/${other}">${label}</a> <a href="/a">A</a> <a href="/b">B</a>
+</body></html>`;
+
 export type Site = { url: string; seen: string[]; server: Server;
   close(): Promise<void> };
 
@@ -98,6 +129,11 @@ export async function site(): Promise<Site> {
     if (u === "/") return send("text/html", HOME(false));
     if (u === "/banner") return send("text/html", HOME(true));
     if (u === "/purple") return send("text/html", PURPLE);
+    if (u === "/loader") return send("text/html", LOADER);
+    if (u === "/inner") return send("text/html", INNER);
+    if (u === "/late") return send("text/html", LATE);
+    if (u === "/en") return send("text/html", twin("en", "ar", "العربية"));
+    if (u === "/ar") return send("text/html", twin("ar", "en", "English"));
     if (u === "/pic.png") return send("image/png", PNG);
     if (u === "/robots.txt") return send("text/plain",
       "User-agent: *\nDisallow: /secret");

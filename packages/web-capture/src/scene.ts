@@ -12,6 +12,7 @@ import {
 } from "../../site-look/src/session";
 import { signInWall, WALL_WORDS } from "../../site-look/src/wall";
 import type { Gate } from "./gate";
+import { followLang } from "./lang";
 import type { CaptureOptions } from "./types";
 
 export const AGENT = "MubinFlow-Capture/1.0";
@@ -26,7 +27,7 @@ const PHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
 
 export type Kept = Map<string, { type: string; bytes: Buffer }>;
 export type Scene = { page: Page; context: BrowserContext; net: Net;
-  status: number; finalUrl: string; kept: Kept };
+  status: number; finalUrl: string; kept: Kept; langNote?: string };
 
 /** The browser and its door, closed together. */
 export type Locked = { browser: Browser; door: Door;
@@ -73,6 +74,10 @@ export async function openPage(l: Locked, o: CaptureOptions, url: string,
     permissions: [], locale: "en-GB",
     ...(video ? { recordVideo: { dir: video.dir,
       size: { width: s.w, height: s.h } } } : {}) });
+  // tsx and vitest wrap functions with __name or __name2; the page
+  // has neither.
+  await context.addInitScript("window.__name = window.__name2 = "
+    + "(f) => f;");
   const page = await context.newPage();
   const net = await watch(context, page, makeGuard(hosts,
     o.allowLocal ? { allowLocal: true } : {}));
@@ -96,6 +101,14 @@ export async function openScene(l: Locked, o: CaptureOptions, url: string,
   const wall = await signInWall(sc.page, sc.status, url);
   if (wall !== null) throw new Refused(`behind a sign-in (${wall}): `
     + WALL_WORDS);
+  if (o.lang && !/\/robots\.txt$/.test(url)) {
+    sc.langNote = await followLang(sc, o.lang, hosts, async (to) => {
+      await gate.wait(new URL(to).hostname);
+      return load(sc.page, to, sc.net, ms); });
+    const end = new URL(sc.page.url()).hostname.toLowerCase();
+    if (!hosts.includes(end)) throw new Refused(
+      "the page left the site it was asked for");
+  }
   return sc;
 }
 

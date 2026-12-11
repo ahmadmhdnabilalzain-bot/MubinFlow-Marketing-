@@ -4,21 +4,27 @@
 // folder), never into the repository. It loads TypeScript itself, so
 // it runs with plain node after `pnpm install --frozen-lockfile`:
 //   node tools/capture.mjs <url> [--out dir] [--phone-only] [--video]
-//     [--assets]
+//     [--assets] [--lang ar|en]
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const USAGE = 'usage: capture.mjs <url> [--out dir] [--phone-only] '
-  + '[--video] [--assets]';
+  + '[--video] [--assets] [--lang ar|en]';
 const a = process.argv.slice(2);
 if (a.includes('--help') || a.includes('-h')) {
   console.log(USAGE);
   process.exit(0);
 }
-const url = a.find((x) => !x.startsWith('--') && a[a.indexOf(x) - 1]
-  !== '--out');
+const url = a.find((x) => !x.startsWith('--')
+  && !['--out', '--lang'].includes(a[a.indexOf(x) - 1]));
 const at = a.indexOf('--out');
 const out = at >= 0 ? a[at + 1] : undefined;
+const lg = a.indexOf('--lang');
+const lang = lg >= 0 ? a[lg + 1] : undefined;
+if (lang !== undefined && lang !== 'ar' && lang !== 'en') {
+  console.error('--lang takes ar or en');
+  process.exit(2);
+}
 if (!url) {
   console.error(USAGE);
   process.exit(2);
@@ -29,6 +35,7 @@ const { capture } = await import(pathToFileURL(path.join(
   path.dirname(fileURLToPath(import.meta.url)),
   '../packages/web-capture/src/index.ts')).href);
 const r = await capture(url, { ...(out ? { out } : {}),
+  ...(lang ? { lang } : {}),
   phoneOnly: a.includes('--phone-only'), video: a.includes('--video'),
   assets: a.includes('--assets') });
 if (!r.ok) {
