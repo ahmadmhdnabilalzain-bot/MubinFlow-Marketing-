@@ -1,4 +1,5 @@
 // Kling dialect as read from its maker. Stand-ins.
+import { LIMITS } from "../src/prompt-limits";
 import { describe, expect, it } from "vitest";
 import { buildPrompt } from "../src/prompt-build";
 import { codes, film, shot } from "./prompt-kit";
@@ -36,9 +37,15 @@ describe("kling, from the maker's guide", () => {
     expect(off.prompt).not.toContain("Audio:");
     expect(off.fields.generate_audio).toBe(false);
   });
-  it("refuses a second shot while the pack allows one", () => {
+  it("takes several shots, each with its numbered head", () => {
     const r = buildPrompt(film({ family: "kling",
-      shots: [shot(), shot()], seconds: 10 }));
-    expect(r.ok).toBe(false);
+      shots: [shot(), shot({ half: true })], seconds: 10 }));
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.prompt).toContain("[Shot 2]");
+  });
+  it("caps the prompt at 3,072 and advises 2,500", () => {
+    expect(LIMITS.kling.hardChars).toBe(3072);
+    expect(LIMITS.kling.advisedChars).toBe(2500);
+    expect(LIMITS.kling.basis).toBe("maker");
   });
 });

@@ -85,7 +85,7 @@ describe("kling, veo and wan", () => {
     expect(r.prompt).toContain("Camera: slow push-in.");
   });
   it("refuses several shots in one clip", () => {
-    const f = film({ family: "wan" });
+    const f = film({ family: "veo", seconds: 8 });
     const r = buildPrompt({ ...f, shots: [f.shots[0]!, f.shots[0]!] });
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.refusals.map((x) => x.code)).toContain("one-shot");

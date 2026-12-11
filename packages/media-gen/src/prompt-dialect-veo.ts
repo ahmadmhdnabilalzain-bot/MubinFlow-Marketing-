@@ -11,9 +11,9 @@
 // and whether audio can be switched off. The Gemini API page says the
 // Veo 3.1 preview there was shut down on 2026-10-22, so this dialect
 // is for the GA model through the host's own route.
-// One gap the types cannot carry: the guide writes speech as `the man
-// says: Where is the rabbit?`; the shot grammar writes `{name: "..."}`
-// and a dialect cannot change that, so a warning is raised.
+// Speech: the guide writes `the man says: Where is the rabbit?`; the
+// shot grammar writes that form for Veo (prompt-grammar-shot.ts), so
+// no warning about the form is raised.
 import type { FilmDialect } from "./prompt-dialect-types";
 import type { FilmSpec } from "./prompt-types";
 
@@ -29,10 +29,6 @@ function sound(s: FilmSpec): string {
 
 const faults: NonNullable<FilmDialect["faults"]> = (s) => {
   const out = [];
-  if (s.shots.some((x) => (x.lines ?? []).length > 0)) out.push({
-    code: "fault-dialogue-form", message: "Veo's guide writes speech "
-    + "as `the man says: ...`; this build writes it in braces, so "
-    + "check the spoken lines on one asset first" });
   if (s.refs !== undefined && s.refs.length > 0 && s.seconds !== 8) {
     out.push({ code: "fault-ref-length", message: "Veo takes "
       + "reference images at 8 seconds only" });
