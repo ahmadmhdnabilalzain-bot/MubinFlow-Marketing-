@@ -9,13 +9,23 @@ Verified: 2026-12-11
 
 ## Steps
 
+Before step 2 measures anything, run steps 1 to 4 of
+[critique rendered work](critique-rendered-work.md): look at the
+page, read the shelf in `skills/taste/library/websites/index.md`
+and write the design director's pass. The numbers below may lower
+that level; they never raise it.
+
 1. **Take the brief and the address.** Done when you hold the staged
    address, the client brief, and the web developer's build file with
    its written budgets and its fallback screenshots.
 2. **Load it three ways**: desktop 1440 by 900, phone 390 by 844, and
    the throttled phone profile. Done when you have one screenshot of
    each first screen and the numbers LCP, INP, CLS, hero KB and page
-   KB for lines 7 and 10. [judgment]
+   KB for lines 7 and 10. [judgment] Then render the page at the
+   eight widths (320, 375, 414, 768, 1024, 1280, 1440, 1920 px) and
+   run the slop checks in `packages/site-judge`; record each check
+   that fired with what it saw, and any sideways scroll or clipped
+   text by width.
 3. **Scroll the whole page at normal speed** on desktop and phone,
    with sound off, then on. Done when you can write the idea in one
    sentence (line 1) and name each moving thing's purpose (line 3).
@@ -41,8 +51,10 @@ Verified: 2026-12-11
 
 ## Limits
 
-- A real-device pass and the Arabic read belong to people; mark them
-  `not checked` and hold, never guess.
-- The build machine has no graphics card, so frame rate is a person's
-  measure; sizes and counts are yours. [judgment]
+- The throttled phone run and the Arabic checks are automated
+  (`docs/standards/automated-review.md`); until they have run, mark
+  them `not checked` and hold, never guess.
+- The build machine has no graphics card, so frame rate is not
+  measured here; sizes and counts are. Write `not checked: frame
+  rate`. [judgment]
 - Never describe a page you did not load as seen.

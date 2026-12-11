@@ -26,8 +26,13 @@ Verified: 2026-12-11
 | 6 | Detail | | |
 | 7 | Performance | | LCP, INP, CLS, hero KB, page KB |
 | 8 | Accessibility | | checks run, keyboard path |
-| 9 | Arabic (N/A only if none asked) | | reader's name |
+| 9 | Arabic (N/A only if none asked) | | check and panel result |
 | 10 | Mobile | | sideways scroll yes or no |
+
+Before line 1, the design director's pass is on record
+([critique](../frameworks/the-critique.md)). Slop checks that fired
+go under line 2 or 6 with what each saw; overflow or clipped text at
+any of the eight widths goes under line 10.
 
 ## Totals
 

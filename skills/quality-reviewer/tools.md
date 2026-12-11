@@ -30,6 +30,41 @@ the viewer; you call no paid generation service yourself.
   (gemini synthid.md); read that file in the
   [gemini](../gemini/SKILL.md) pack before relying on its verdict.
 
+## Tools of the critique
+
+Run these in the mechanical pass, after the design director's pass
+is written ([critique](frameworks/the-critique.md)). None of them
+finds an idea; each finds one kind of fault.
+
+- **The capture tool**: `node tools/capture.mjs <url> --out <dir>
+  [--video]` gives the desktop and phone pictures and a scroll film
+  you judge from. It reads and scrolls; it never clicks, so a gated
+  page is judged at its door.
+- **Slop checks** (`packages/site-judge`): deterministic checks for
+  the generic look of a page (default font stacks, purple-to-blue
+  gradients, a centred hero, three icon cards, glass panels, emoji
+  bullets), with no model in the loop. Each names what it saw. A
+  check that fires is a question, not a verdict: one tell with a
+  reason stands; several together are a habit.
+- **Eight-width render** (same package): 320, 375, 414, 768, 1024,
+  1280, 1440 and 1920 px; flags sideways scroll and clipped text.
+  Sideways scroll at a phone width is a stop in the website
+  standard; clipped text is a fault under line 10 of the sheet.
+- **The size sheet** (`testSheet` in `packages/vector-kit`): one
+  picture of a mark at 16, 24, 32 and 80 px, in one colour,
+  reversed, blurred at two strengths and on a shelf beside up to
+  eight other marks, with the small-size flags. The blur shows
+  whether the silhouette alone is the mark; the shelf shows whether
+  it is the field's picture again.
+- **Automated readers**: the machine Arabic check and the blind
+  reader panel (`docs/standards/automated-review.md`). Cite the
+  verdict word (`passed`, `failed`, `unsure`); `unsure` is not a
+  pass.
+- **The tells list** (`skills/taste/ai-tells.md`): read against
+  every string of copy by eye; there is no meter for it.
+- Pitfall: a tool run before the eye. If it happened, the critique
+  is `degraded: checks seen first`.
+
 ## Measures the host gives
 
 - **Technical data**: size, ratio, format, length, frame rate,
