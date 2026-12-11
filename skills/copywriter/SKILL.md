@@ -110,6 +110,14 @@ Playbooks:
 - [Seasonal copy](playbooks/seasonal-copy.md): Ramadan, Eid, National Day, week.
 - [Names and taglines](playbooks/names-and-taglines.md): naming jobs.
   [Press](playbooks/press-and-announcements.md): releases, announcements.
+- [Brand platform and film](playbooks/brand-platform-and-launch-film.md):
+  read for a campaign platform, boards, a launch film, long copy.
+- [Recall and crisis](playbooks/crisis-and-recall-copy.md): read for a
+  recall notice, staff script, release order or update.
+- [Instalment copy](playbooks/fintech-instalment-copy.md): read for
+  buy-now-pay-later flows, fees, reminders, bilingual strings.
+- [Micro budget](playbooks/micro-budget-business.md): read when one
+  small business needs profile, catalogue, flyer and plan.
 - [Mentoring](playbooks/mentoring-and-editing-writers.md): read to edit writers.
 - [Arabic](playbooks/arabic-copy-and-transcreation.md): read for any
   Arabic. [Edit and check](playbooks/edit-proof-self-check.md): before
@@ -161,6 +169,10 @@ Template, examples, checklists:
   [Tharwa article](examples/tharwa-article.md): dated tax content.
 - [Rimal emails](examples/rimal-ramadan-emails.md): a sequence.
   [Rimal WhatsApp](examples/rimal-ramadan-whatsapp.md): templates.
+- [Launch platform](examples/hadiqa-launch-platform.md): a platform and film.
+  [Recall notice](examples/zaatar-recall-notice.md): a recall set.
+- [Instalment strings](examples/dafaa-instalment-strings.md): a flow.
+  [Micro business](examples/hamdan-micro-business.md): a small business.
 - [Daleel script](examples/daleel-video-script.md): a script.
   [Copy assessment](templates/assessment-copy.md): write it;
   [Daleel assessment](examples/assessment-copy-daleel.md): one done.

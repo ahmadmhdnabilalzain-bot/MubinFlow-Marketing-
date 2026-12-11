@@ -77,10 +77,14 @@ often skipped or rushed [S101].
 2. **Gender**: a UI that says "you" needs the address chosen once
    ([address and gender](arabic-address-gender.md)); for a mixed
    audience prefer nouns and neutral forms ("تم الحجز" for "booked").
-3. **Plurals**: Arabic has more plural forms than English (zero, one,
-   two, few, many, other in the standard locale data) [unverified];
-   write counts as separate keys, or use a neutral line ("المواعيد:
-   3") and let the developer apply the plural rule.
+3. **Plurals**: Arabic has six cardinal forms: zero, one, two, few
+   (3 to 10), many (11 to 99) and other (100 and over, and
+   fractions) [S143]. English needs two. Write each counted string as
+   its own keys per form, with the number as a variable:
+   `plan.left.one` "دفعة واحدة متبقية", `.two` "دفعتان متبقيتان",
+   `.few` "{n} دفعات متبقية", `.many` "{n} دفعة متبقية". Where the
+   developer cannot use plural rules, use a neutral line ("الدفعات
+   المتبقية: 3").
 4. **Numbers and dates**: one digit family in a piece ([S73]); dates
    in the form the audience reads; times in the client's time zone,
    Gulf time, and named.
@@ -89,6 +93,34 @@ often skipped or rushed [S101].
 6. **Names and addresses**: ask the client whether the booking
    system takes names in Arabic script, Latin script or both, and say
    which in the field's helper line.
+
+## Money, reminders, states and direction
+
+1. **Cost before commitment.** For any paid or credit flow, the
+   fee sits where the choice is made, in the same size as the benefit,
+   and again on the confirmation; the terms hold the detail, never the
+   only mention. Say "No interest. A late fee of AED 29 applies" not
+   "no fees" ([instalment copy](../playbooks/fintech-instalment-copy.md)).
+2. **Shame-free reminders.** The sentence is about the payment, not the
+   person: date, amount, consequence in numbers, a route to pay, a
+   route to ask for help. Test: no adjective describes the reader
+   ("overdue", "careless", "failed"); one sentence gives the reason a
+   fee exists [judgment].
+3. **Every string has its states.** Table columns: key, frame, limit
+   (characters, both languages), default, error, empty, loading,
+   success, disabled reason, plural forms. A failed payment string
+   says what happened, the amount and the next step; never a code.
+4. **Direction and digits.** Digits run left to right inside right-to-left
+   text and bind to the words around them, so a number next to a Latin
+   name or a currency can reorder [S144]. Rules: pick one numeral family
+   per product (Western digits for money and phone fields is the common
+   choice [judgment]) and state it; isolate a Latin brand or a number
+   run in an Arabic string (`dir="auto"` or a bidi isolate on the
+   variable) [S144]; test each string with the longest and the
+   shortest value, a negative number and a currency.
+5. **Brand words.** Keep the brand name in Latin; write the product
+   ideas in Arabic words ("ادفع لاحقاً"), not the English sounds in
+   Arabic letters.
 
 ## Tools and how this agent gets the same result
 
