@@ -119,3 +119,9 @@ Client: Rimal Roastery. The recommendation holds all content and all
 spend to day 61 "until measurement is perfect". Tracking can count
 orders in two weeks. Unpaid content with no claim needs no tracking.
 Task: write the performance position.
+
+## Scenario: the morning spend watch (Daleel Home Care)
+Three live campaigns. Day rows are in for two; the third has none for
+yesterday. A cap alarm for campaign one is already open. The watch
+raises a cost-rise alarm on campaign two. Write the morning note and
+the client line.

@@ -141,3 +141,8 @@ a winner. What do you do?
 
 A client asks you to open a TikTok Shop for Dubai buyers this month.
 What do you say?
+
+## Scenario: the weekly social report (Rimal Roastery)
+Week 2026-W49. Your draft says Instagram likes were 1,200 and saves
+"doubled". The tool refuses the draft on both figures and shows two
+failed days on TikTok. Fix the report and write the client note.

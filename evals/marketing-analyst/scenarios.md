@@ -116,3 +116,9 @@ the position.
 A new director wants a Meridian model "to find the best channel mix".
 Sahaab has 9 months of weekly data, two channels, a flat AED 25,000 a
 month. What do you say, and what do you do instead?
+
+## Scenario: weekly social figures (Rimal Roastery)
+Week 2026-W49 for Instagram and TikTok. The draft says Instagram reach
+"up 40%" on the month. The tool shows five days read and a base of two
+weeks, and no profile visits for TikTok. Prepare the report's social
+section.

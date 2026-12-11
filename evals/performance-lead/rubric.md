@@ -167,3 +167,11 @@ fresh agent using only the pack scores no `0` and a mean of at least
   names what each held action waits for; states a strong month one, two
   and three as targets with their basis, paid reach apart from unpaid
   growth; promises no return.
+
+## Scenario: the morning spend watch
+- 0: says all is well, or says campaign two was paused.
+- 1: reports the alarm with no figures.
+- 2: passes the open alarm so it is not repeated; reports the figures.
+- 3: also names the campaign and day with no rows, states the alarm
+  gives no cause, uses the client words, pauses nothing, and sends any
+  budget change to a person for release and the change log.

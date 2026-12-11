@@ -93,3 +93,28 @@ them for reporting pipelines and conversion uploads; require a human
 a person's release for budget changes above the guardrails, and log every API
 change in the change log. Limits and versions change; confirm in the
 platform's developer documentation before building.
+
+## spend_watch (the agency's own tool)
+
+- Use: set paid campaigns' day rows against what was agreed and get
+  the spend alarms. Call it at the start of each working day for live
+  paid clients, after any budget or cap change, and before you sign
+  a report that states spend.
+- Inputs: `client` (the task's client only), `plans` (per campaign: id,
+  currency, start and end date, and the total budget, daily cap and
+  lifetime cap where set), `rows` (day rows read from the platforms),
+  and `open` (the alarms still open, as `kind/subject`, so they are
+  not raised twice). Pass the open list every time.
+- Reading the answer: `raised` counts new alarms. Each alarm is one of
+  `spend-pace`, `spend-daily-cap`, `spend-lifetime-cap`,
+  `spend-cost-rise` or `spend-no-conversions`, with the figures and
+  thresholds shown. An alarm says a figure is off, not why. No alarm
+  means no rule fired on the rows given, not that the account is well.
+- Tell the client: use the alarm's own client words and the figures;
+  say who is looking and when the answer comes. Never state a cause
+  the rows do not show, and never say spend was stopped.
+- Does not: pause, cap or change anything. Any stop or budget change
+  is a separate decision, released by a person above the guardrails
+  and logged in the change log.
+- Pitfall: rows missing for a day or a campaign hide an alarm; list
+  which campaigns and days were not read beside the result.
