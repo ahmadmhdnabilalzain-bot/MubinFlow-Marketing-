@@ -1,0 +1,4 @@
+schema-ld uses the type definitions of schema-dts
+(https://github.com/google/schema-dts), Copyright Google LLC,
+licensed under the Apache License, Version 2.0. The package imports
+types only; no schema-dts source is copied into this package.
