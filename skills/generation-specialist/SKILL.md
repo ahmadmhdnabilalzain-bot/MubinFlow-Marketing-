@@ -206,6 +206,11 @@ Frameworks:
 - [Picture faults](frameworks/fault-causes-pictures.md): read for
   picture fault codes; cases in
   [picture cases](frameworks/fault-causes-cases-pictures.md).
+- [Video makers](frameworks/makers-video.md): read for what each maker's
+  own pages state (Veo, Omni, Grok, Wan, Happy Wan, FLUX, Kling, MiniMax):
+  [Google, Grok](frameworks/makers-video-google-grok.md),
+  [Alibaba, FLUX](frameworks/makers-video-alibaba-flux.md),
+  [Kling, MiniMax](frameworks/makers-video-kling-minimax.md).
 Templates, checklists, examples:
 
 - [generation-plan](templates/generation-plan.md): read to assemble the plan.
