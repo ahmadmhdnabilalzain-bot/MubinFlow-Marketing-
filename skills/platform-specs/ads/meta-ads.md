@@ -99,6 +99,10 @@ ppc-specialist frameworks/meta-automation-controls.md.
 - For 9:16 across Stories, Reels, Feed and in-stream reels, keep all
   four edges clear; the Ads Manager safe zone guardrail shows the
   yellow-bordered area [S15].
+- Meta's advice for 9:16 on a 1,080 x 1,920 canvas: keep the top
+  250 px and the bottom 340 px of the 1,920 free of text and logos
+  [S15]; re-read before quoting (read as a search summary, dated
+  2026-12-11). The percentages above are the earlier line [S12].
 - Instagram Feed 1:1 and 4:5: keep the bottom and sides clear [S15].
 - Reels ads with disclaimers: keep the bottom 40% clear [S15].
 - Taller screens may zoom the creative or add black bars, so stay

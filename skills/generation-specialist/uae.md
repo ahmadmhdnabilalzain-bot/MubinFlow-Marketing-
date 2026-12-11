@@ -17,6 +17,12 @@ generator's craft. Dress, settings and gestures have their own file:
    maker's claim, untested here, so the policy stands. The renderer lays
    Arabic from the `arabic-brand-sheet`; the plan places clean areas on
    the right half of the frame where the eye starts [judgment].
+   The font is named by role: the brand's Arabic text face from the
+   `arabic-brand-sheet` (for example "Arabic body face, regular"),
+   never "any Arabic font". Before delivery a person who reads Arabic
+   reads the laid proof letter by letter (joining, direction, dots,
+   marks) and signs it with name and date; no signed proof, no
+   delivery [judgment].
 2. Arabic speech to camera takes Route A: the voice is made first and the
    clip follows it (see speech to camera). The maker's guide treats Chinese
    as the default dialogue language and shows English and Japanese

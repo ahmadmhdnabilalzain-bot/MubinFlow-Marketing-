@@ -47,6 +47,17 @@ fail means do not submit.
   files are sent.
 - [ ] A moderation refusal on an earlier try was not worked around.
 
+## Layers (decomposed poster)
+
+- [ ] Every layer, stacked in `z_index` order, recomposites to the
+  flat poster; the difference image shows no change beyond the
+  stated tolerance.
+- [ ] Alpha fringe checked on a dark and a light backdrop at 100 per
+  cent: no halo, no hard stair-steps; alpha is not guaranteed, so
+  each layer is looked at.
+- [ ] The layer count and export size equal the plan; one failed
+  layer means the set failed.
+
 ## After
 
 - [ ] The request id and correlation id are recorded.

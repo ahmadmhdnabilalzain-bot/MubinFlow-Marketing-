@@ -111,6 +111,23 @@ words and cites its page.
      on a paid balance, so the API client is on the safe side. A
      free-plan output should not go into a client ad until confirmed.
 
+## Licence check on every supplied photograph and badge
+
+Asking the client for the file is not a licence check. Before any
+supplied photograph, badge, seal, logo or artwork goes into a
+request, an edit or a layer split:
+
+1. Who made it, and is there a written licence or release that
+   covers AI processing and the use planned (ad, print, web)?
+   A photographer's file is licensed for named uses only [judgment].
+2. Is a person in it, and is there a signed release for this use?
+3. Is the badge or seal a third party's mark (an authority, an
+   award, a partner)? Only the holder's written permission lets it
+   be placed or altered; never redraw one from memory.
+4. Write the answers in the job record with the file hash. Any
+   "no" or "do not know" holds the file until the client or counsel
+   answers; nothing is submitted meanwhile.
+
 ## What to do for a client
 
 1. State in the brief: AI-generated, Higgsfield, model name, date.

@@ -59,6 +59,26 @@ to [makers-picture.md](makers-picture.md).
   what to take from each reference; with several, say which goes where.
   Limit 600 English words or detail is dropped.
 
+## Arabic on a decomposed poster; the badge
+
+- Arabic text recognition: not found. `text_recognition` is not
+  turned on for an Arabic poster and its output is never trusted for
+  Arabic; the words are retyped from the client's approved copy in
+  the layout stage and proofed by a person who reads Arabic.
+- Mirroring a layout for right-to-left moves text and layout blocks,
+  never the photograph, the badge, the seal or any logo; those are
+  placed unflipped from the client's file.
+- The badge is lifted as a layer only after the licence check
+  (higgsfield/terms-and-ownership.md); it is not redrawn.
+
+## Settings for a clean cut-out (the plan row)
+
+- `watermark` false, `output_format` png, `background` transparent
+  (not with JPEG), `quality` high; `response_format` url lasts 24
+  hours, so download at once and hash the file.
+- Check the cut-out on a dark and a light backdrop at 100 per
+  cent for halo and holes in the edge.
+
 ## Prices (2026-12-11, US dollars per image)
 
 - Input image 0.008 each. Output: up to about 2.6 million pixels 0.020;
