@@ -71,7 +71,7 @@ From `https://platform.claude.com/docs/en/api/rate-limits`, read on
 Build, Scale), measured in requests, input tokens and output tokens a
 minute for each model class; cache reads do not count towards input
 tokens; the algorithm is a token bucket. The page lists no daily limit
-for the Messages API and a monthly spend cap by tier. All 26 agents
+for the Messages API and a monthly spend cap by tier. All 31 agents
 name `claude-fable-5-2`, whose rows are stored for the three tiers.
 Other vendors (media, platforms): not found in this unit's reading; a
 vendor with no row is not limited and is listed by `limitsKnown` as
