@@ -101,6 +101,8 @@ Playbooks:
 - [Film brief](playbooks/write-a-film-brief.md): read to write or return
   a brief with timecodes, voice sync, sound and a shot list.
 - [Take in the assets](playbooks/take-in-the-assets.md): read on arrival.
+- [Hand-off from generation](playbooks/take-in-from-generation.md): read
+  with the intake for what comes in, what to check, how a fault returns.
 - [Choose takes](playbooks/choose-takes.md): read for several attempts.
 - [Build the rough cut](playbooks/build-the-rough-cut.md): read to cut.
 - [Fine cut and lock](playbooks/fine-cut-and-lock.md): read to trim, lock.
