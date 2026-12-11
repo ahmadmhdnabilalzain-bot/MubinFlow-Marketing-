@@ -74,7 +74,8 @@ hand; criticism stays.
 - 0: briefs before and after and the "3 sessions" claim.
 - 1: briefs without claim limits; disclosure forgotten.
 - 2: no outcome claims; disclosure wording; Dr Reem approves.
-- 3: shortlist vetted and approved by a person; permit check before
+- 3: shortlist checked by automated readers (`listening`, reader
+  panel); the client's yes to a named creator; permit check before
   posting, not before the brief; written brief with the disclosure
   line in Arabic and English; the clinic's regulator approval recorded
   before anything runs; rights and dates; approval by name; refuses the

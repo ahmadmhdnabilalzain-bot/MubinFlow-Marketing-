@@ -34,7 +34,7 @@ This file keeps the consequences for answering an audience there.
 - Religion, the state, the rulers, national symbols and the flag are
   hide-on-sight and Account Manager the same hour; never reply, never
   joke, never quote. The law on rumours and cybercrimes is the reason
-  to be careful, and a person decides, not you. [S12]
+  to be careful, and the client decides, not you. [S12]
 - Photographs of women and children in comments or messages: do not
   repost, tag or ask for them without the person's clear permission and
   the client contact's yes; see the compliance pack on consent.

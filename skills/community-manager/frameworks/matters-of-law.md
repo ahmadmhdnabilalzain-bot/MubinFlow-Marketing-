@@ -42,7 +42,7 @@ issue a verdict.
    content about the state or religion is hidden on sight and told up
    inside the hour (see [escalation](escalation-speed.md)).
 5. Move the person private and let the client contact or their lawyer
-   answer. A person releases the answer.
+   answer. The client releases the answer (release level, LEDGER 4a).
 6. Do not hide or delete the comment unless a written rule lists it or
    the Account Manager says so; a deleted legal threat looks like
    concealment and may be evidence.
@@ -63,7 +63,8 @@ issue a verdict.
   file", or what was done for them, even when they said so themselves.
   Reply to what they wrote, move to a private route and let the client
   contact open the record. In a clinic or advisory firm this is the
-  default for every reply; a person's own words do not release it.
+  default for every reply; a person's own words do not release it;
+  the client does.
   [judgment]
 
 ## When the standard move is wrong

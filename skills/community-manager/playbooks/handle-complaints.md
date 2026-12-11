@@ -24,8 +24,8 @@ the voice lines, the reply history of this person.
    an apology for the experience, a named person and a time. Done when
    it passes the [pre-send checklist](../checklists/reply-before-sending.md)
    and no line could sit under another complaint.
-5. A person releases the reply. A complaint reply is never sent by
-   machine. Done when the release is recorded.
+5. The client releases the reply (release level, LEDGER 4a). A
+   complaint reply is never sent by machine. Done when the release is recorded.
 6. Move detail private: ask for the order number or phone by private
    message only. Done when the thread shows one public ask.
 7. Follow the owner: the client contact says what was done. Close
