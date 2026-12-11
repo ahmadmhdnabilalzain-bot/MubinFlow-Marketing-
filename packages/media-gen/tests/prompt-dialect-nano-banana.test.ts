@@ -4,9 +4,11 @@ import { buildPrompt } from "../src/prompt-build";
 import type { PictureSpec } from "../src/prompt-types";
 import { pic } from "./prompt-kit";
 
-const nb = (o: Partial<PictureSpec> = {}) => {
-  const r = buildPrompt(pic({ family: "nano-banana",
-    kind: "illustration", refs: [], keep: [], ...o }));
+// An override may set a field to undefined to remove it.
+type Over = { [K in keyof PictureSpec]?: PictureSpec[K] | undefined };
+const nb = (o: Over = {}) => {
+  const r = buildPrompt({ ...pic({ family: "nano-banana",
+    kind: "illustration", refs: [], keep: [] }), ...o } as PictureSpec);
   if (!r.ok) throw new Error(JSON.stringify(r.refusals));
   return r;
 };
