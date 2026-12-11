@@ -144,4 +144,26 @@ describe("risk words", () => {
     expect(riskHits(["له قهوة"])).toEqual([]);
     expect(riskHits(["مرحباً بكم"])).toEqual([]);
   });
+  it("lets fixed ordinary phrases through", () => {
+    const ok = ["مكتبنا في شارع الشيخ زايد", "إن شاء الله نراكم",
+      "ما شاء الله على الجودة", "أخبار الوطن العربي", "رمضان كريم",
+      "عيد مبارك وكل عام وأنتم بخير", "صيدلية الدواء في دبي"];
+    for (const t of ok) expect(riskHits([t])).toEqual([]);
+  });
+
+  it("still refuses the same words outside the fixed phrases", () => {
+    expect(riskHits(["قابلنا الشيخ زايد"])[0]?.risk).toBe("royal");
+    expect(riskHits(["الله يحميك"])[0]?.risk).toBe("religious");
+    expect(riskHits(["نحمي الوطن"])[0]?.risk).toBe("national");
+    expect(riskHits(["شارع الشيخ زايد وصاحب السمو"])
+      .map((h) => h.risk)).toContain("royal");
+  });
+
+  it("refuses health claims but not a plain noun", () => {
+    expect(riskHits(["عسلنا يعالج الربو"])[0]?.risk).toBe("health");
+    expect(riskHits(["هذا يشفي الجروح"])[0]?.risk).toBe("health");
+    expect(riskHits(["دواء سحري للجميع"])[0]?.risk).toBe("health");
+    expect(riskHits(["صيدلية الدواء"])).toEqual([]);
+  });
+
 });
