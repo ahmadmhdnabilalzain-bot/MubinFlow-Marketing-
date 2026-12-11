@@ -89,3 +89,17 @@ Pre-publish checklist plus title, thumbnail, captions, end screen.
 ## Effort
 
 Long-form: 6 to 10 hours per video including editing; Short: 2 hours.
+
+## Arabic and dialect: what the platform says (checked 2026-12-11)
+
+- YouTube Help "Use automatic captioning"
+  (support.google.com/youtube/answer/6373554) lists Arabic as a
+  supported automatic caption language and warns that dialects,
+  accents and noise can make captions wrong; edit them. Live
+  captions were English only in the summary read (2026-12-11).
+- Which Arabic dialects are recognised: not found. Captions follow the
+  video's default language, so set it to Arabic.
+
+No platform gives dialect advice; the dialect choice is ours
+(`copywriter` dialect files). Search summaries only; re-read the
+official page before quoting. Arabic lines stay `[4cx pending]`.

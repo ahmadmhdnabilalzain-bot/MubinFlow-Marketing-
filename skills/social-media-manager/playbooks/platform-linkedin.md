@@ -114,3 +114,13 @@ client approval recorded; claims dated.
 
 Three to four hours a week per executive voice for planning,
 commenting and logging.
+
+## Arabic and dialect: what the platform says (checked 2026-12-11)
+
+- LinkedIn's guidance on Arabic or dialect: not found. A search on
+  2026-12-11 returned no LinkedIn Help page; not reached. Use Modern
+  Standard Arabic for formal posts `[judgment]`.
+
+No platform gives dialect advice; the dialect choice is ours
+(`copywriter` dialect files). Search summaries only; re-read the
+official page before quoting. Arabic lines stay `[4cx pending]`.

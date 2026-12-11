@@ -68,3 +68,16 @@ TikTok less well here; read the 6-second window.
 ## Effort
 
 Three hours a week once TikTok masters exist.
+
+## Arabic and dialect: what the platform says (checked 2026-12-11)
+
+- Snap's own written advice on Arabic dialect: not found. A 2020
+  Snap creative lead urged dialect by market (Communicate Online and
+  Campaign ME, second-hand; see WS4 section 2). Snap business pages
+  not reached; the 2026-12-11 search returned agency pages only.
+- Agency guides split Najdi and Hijazi for Saudi and say a Gulf voice
+  fits the UAE. Claimed, not shown.
+
+No platform gives dialect advice; the dialect choice is ours
+(`copywriter` dialect files). Search summaries only; re-read the
+official page before quoting. Arabic lines stay `[4cx pending]`.
