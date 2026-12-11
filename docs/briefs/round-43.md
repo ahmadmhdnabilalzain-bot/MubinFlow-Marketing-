@@ -68,3 +68,18 @@ size masters: the kit picks the master drawn for each output size
 (favicon, app icons, avatars) and records which it used. Tests for
 both. README. Done when typecheck, vitest and check-lines pass.
 90 minutes. Branch `claude/r43-bk1`.
+
+## BK2. brand-kit: master sizes, optional type, arcs
+
+Files: `packages/brand-kit/**` only. Sent to the worker in its
+prompt: a `serves` list per master, vector masters for the SVG
+favicon and icon layers, an optional `type`, and SVG arcs accepted
+as cubics. Branch `claude/r43-bk2`.
+
+## LT2. Load: fewer queries per run, a tick that does not wait
+
+Files: `packages/worker-service/**`, `packages/host-prod/**` and
+the store code in `packages/marketing/**` the cause needs. Sent to
+the worker in its prompt: count queries per agent run and cut them
+below 100; hand units to the queue without waiting; then run the
+load test at speed 100. Branch `claude/r43-lt2`.
