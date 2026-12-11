@@ -41,6 +41,7 @@ import {
   marketingHoldProvisional,
   marketingProvisionalReopens,
 } from "./lifecycle-provisional";
+import { marketingHoldFigures } from "./lifecycle-figures";
 import { MARKETING_TRIGGERED, MarketingTrigger } from "./triggers";
 
 export type { MarketingBlocked, MarketingStep } from "./lifecycle-moves";
@@ -67,6 +68,10 @@ export type MarketingHaveDoc = MarketingHave & {
   waitsForSource?: boolean;
   /** The assumed brief fields the document was written on. */
   provisional?: readonly string[];
+  /** The assumed or not-known money figures still open in the body. */
+  figures?: readonly string[];
+  /** The documents it is built from, as it names them. */
+  builtFrom?: readonly { artifact: string; version: number }[];
 };
 
 const Doc = z.object({
@@ -84,6 +89,9 @@ const Doc = z.object({
   /** The document waits for a source to read the leaders' figures. */
   waitsForSource: z.boolean().optional(),
   provisional: z.array(z.string()).optional(),
+  figures: z.array(z.string()).optional(),
+  builtFrom: z.array(z.strictObject({ artifact: z.string(),
+    version: z.number().int().min(1) })).optional(),
 });
 const Facts = z.object({
   client: MarketingClientId,
@@ -376,10 +384,13 @@ function assemble(have: D[], given: z.output<typeof Facts>):
   const mv = marketingHoldProvisional(moves.flatMap((m) => m.steps),
     live, f);
   const go = marketingHoldProvisional(held.go, live, f);
+  const fm = marketingHoldFigures(mv.steps, live, have);
+  const fg = marketingHoldFigures(go.steps, live, have);
   return { ok: true,
-    steps: [...mv.steps.sort(compare), ...go.steps.sort(compare)],
+    steps: [...fm.steps.sort(compare), ...fg.steps.sort(compare)],
     blocked: [...moves.flatMap((m) => m.blocked), ...t.blocked,
-      ...held.wait, ...mv.blocked, ...go.blocked].sort(compare) };
+      ...held.wait, ...mv.blocked, ...go.blocked, ...fm.blocked,
+      ...fg.blocked].sort(compare) };
 }
 
 /** Starts split by whether the client's answers are all in: a start

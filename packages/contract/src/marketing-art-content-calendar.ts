@@ -49,8 +49,44 @@ const Moment = z.strictObject({
   sourceTags: z.array(text(1, 20)),
 });
 
+/** A calendar that runs across two months, up to six weeks (a
+ * four-week campaign): the first day and the last. */
+const Span = z.strictObject({ from: IsoDate, to: IsoDate });
+const DAY = 86_400_000;
+const MAX_SPAN_DAYS = 42;
+const days = (a: string, b: string) =>
+  (Date.parse(b) - Date.parse(a)) / DAY + 1;
+const monthOf = (d: string) => d.slice(0, 7);
+const nextMonth = (m: string) => {
+  const [y, n] = m.split("-").map(Number) as [number, number];
+  return n === 12 ? `${y + 1}-01` : `${y}-${String(n + 1).padStart(2, "0")}`;
+};
+
+/** The months a calendar covers: its own, and the next when it spans. */
+function monthsOf(h: { month: string; span?: { to: string } | undefined }) {
+  return h.span === undefined ? [h.month] : [h.month, nextMonth(h.month)];
+}
+
+function checkSpan(h: z.infer<typeof Header>, ctx: z.RefinementCtx) {
+  const s = h.span;
+  if (!s) return;
+  const path = ["calendarHeader", "span"];
+  const bad = (message: string) =>
+    ctx.addIssue({ code: "custom", path, message });
+  if (s.to < s.from) bad("the span ends after it starts");
+  else if (days(s.from, s.to) > MAX_SPAN_DAYS) {
+    bad("a span is six weeks at most");
+  }
+  if (monthOf(s.from) !== h.month) bad("the span starts in the month");
+  if (!monthsOf(h).includes(monthOf(s.to))) {
+    bad("the span ends in the month or the one after it");
+  }
+}
+
 const Header = marketingSection({
   month: MarketingPeriod,
+  /** Set only when the calendar runs into the next month. */
+  span: Span.optional(),
   goalOfTheMonth: marketingProse(800),
   platformsAndCadence: marketingTable(Cadence, { min: 1 }),
   pillarMixTarget: marketingTable(Pillar, { min: 1 }),
@@ -148,6 +184,7 @@ export const MarketingContentCalendarBody = z.strictObject({
     ctx.addIssue({ code: "custom", message: "pillar mix sums to 100",
       path: ["calendarHeader", "pillarMixTarget"] });
   }
+  checkSpan(b.calendarHeader, ctx);
   const ids = b.postSlots.map((r) => r.id);
   if (new Set(ids).size !== ids.length) {
     ctx.addIssue({ code: "custom", path: ["postSlots"],
@@ -155,9 +192,15 @@ export const MarketingContentCalendarBody = z.strictObject({
   }
   b.postSlots.forEach((r, i) => {
     const m = /_(\d{4})(\d{2})_/.exec(r.id);
-    if (m && `${m[1]}-${m[2]}` !== b.calendarHeader.month) {
+    if (m && !monthsOf(b.calendarHeader).includes(`${m[1]}-${m[2]}`)) {
       ctx.addIssue({ code: "custom", path: ["postSlots", i, "id"],
         message: "a post id carries the month of the calendar" });
+    }
+    const span = b.calendarHeader.span;
+    const day = r.slot.slice(0, 10);
+    if (span && (day < span.from || day > span.to)) {
+      ctx.addIssue({ code: "custom", path: ["postSlots", i, "slot"],
+        message: "a post is dated inside the span of the calendar" });
     }
   });
   b.postAttentionCase.forEach((r, i) => {

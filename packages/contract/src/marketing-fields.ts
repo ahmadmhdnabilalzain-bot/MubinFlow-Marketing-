@@ -40,12 +40,6 @@ export const MarketingMeasure = z.strictObject({
   { message: "a percent is from 0 to 100", path: ["value"] });
 export type MarketingMeasure = z.infer<typeof MarketingMeasure>;
 
-/** A measured value whose unit MarketingUnit lacks. */
-export const MarketingLooseMeasure = z.strictObject({
-  value: z.number(),
-  unit: text(1, 40),
-});
-export type MarketingLooseMeasure = z.infer<typeof MarketingLooseMeasure>;
 
 /** A whole, non-negative count: `{ value, unit: "count" }`. */
 export const MarketingCount = z.strictObject({
@@ -174,6 +168,23 @@ export function marketingKnownValue<T>(
   return typeof v === "object" && v !== null
     && ("notKnown" in v || "assumed" in v) ? undefined : (v as T);
 }
+
+/** The value of a figure that may be assumed or not known: the number
+ * itself, the assumed number (never the client's word: the host marks
+ * the document provisional), or `undefined` when it is not known. */
+export function marketingFigureValue<T>(
+  v: T | MarketingNotKnown | { assumed: T }): T | undefined {
+  if (typeof v !== "object" || v === null) return v;
+  if ("notKnown" in v) return undefined;
+  if ("assumed" in v && "basis" in v) return (v as { assumed: T }).assumed;
+  return v as T;
+}
+
+/** A measured value whose unit MarketingUnit lacks, or the same
+ * assumed (with its basis) or not known (with who gives it). */
+export const MarketingLooseMeasure = marketingKnownAskedAssumed(
+  z.strictObject({ value: z.number(), unit: text(1, 40) }));
+export type MarketingLooseMeasure = z.infer<typeof MarketingLooseMeasure>;
 
 /** One line of a budget: where the AED goes. */
 export const MarketingBudgetLine = z.strictObject({

@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { marketingArtifact } from "./marketing-envelope";
+import { marketingFigureValue } from "./marketing-fields";
+import { marketingRequireProvisional } from "./marketing-assumed-figures";
 import {
   MarketingStrategyAgenda,
   MarketingStrategyAudience,
@@ -16,6 +18,17 @@ const cents = (money: string) => Number(money.replace(".", ""));
 
 type Bridge = MarketingStrategyBody["budgetAndForecast"]["revenueBridge"];
 
+type Row = Bridge[number];
+
+/** Whether the lines add to the total; a line not known cannot be
+ * added, so it is not held to the sum. */
+function adds(lines: readonly Row[], total: Row): boolean {
+  const parts = lines.map((r) => marketingFigureValue(r.amount));
+  const sum = marketingFigureValue(total.amount);
+  if (sum === undefined || parts.some((p) => p === undefined)) return true;
+  return (parts as number[]).reduce((n, x) => n + x, 0) === sum;
+}
+
 function checkBridge(rows: Bridge, ctx: z.RefinementCtx) {
   const path = ["budgetAndForecast", "revenueBridge"];
   const bad = (message: string) =>
@@ -27,8 +40,7 @@ function checkBridge(rows: Bridge, ctx: z.RefinementCtx) {
     const total = block[block.length - 1];
     if (!total || !/^total/i.test(total.line)) {
       bad(`the ${name} block ends with a total line`);
-    } else if (block.slice(0, -1)
-      .reduce((n, r) => n + r.amount, 0) !== total.amount) {
+    } else if (!adds(block.slice(0, -1), total)) {
       bad(`the ${name} lines add up to its total`);
     }
   }
@@ -59,7 +71,8 @@ export type MarketingStrategyBody = z.infer<typeof MarketingStrategyBody>;
 
 /** The whole marketing strategy: frame and body. */
 export const MarketingStrategy =
-  marketingArtifact("marketing-strategy", MarketingStrategyBody);
+  marketingArtifact("marketing-strategy", MarketingStrategyBody)
+    .superRefine(marketingRequireProvisional);
 export type MarketingStrategy = z.infer<typeof MarketingStrategy>;
 
 /** Template heading -> body key. */

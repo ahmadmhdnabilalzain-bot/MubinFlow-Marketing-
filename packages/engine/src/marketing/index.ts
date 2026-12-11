@@ -39,6 +39,7 @@ export * from "./brief-assumed";
 export * from "./brief-stock";
 export * from "./brief-routes";
 export * from "./lifecycle-provisional";
+export * from "./lifecycle-figures";
 export * from "./generation-rule";
 export * from "./reviewers-when";
 export * from "./measures";
