@@ -7,6 +7,10 @@
 import {
   errorWords, keyRefused, providerWords, scrub, unknownCharge,
 } from "./answer";
+import type { Fault } from "./fault-types";
+import {
+  readStatus, settleJob, submitOnce, type QueueJoin,
+} from "./job-join";
 import type { CallContext, Failure, HttpResponse } from "./types";
 
 /** What a queue service is, as data and two small readers. */
@@ -44,18 +48,15 @@ const onHost = (u: string, hosts: string[]) => {
 };
 
 /** Runs one queued call to its file. */
-export async function runQueued(c: CallContext, s: QueueSpec, name: string):
+export async function runQueued(c: CallContext, s: QueueSpec, name: string,
+  join: QueueJoin | undefined = c.join):
 Promise<{ ok: true; got: Queued } | Failure> {
   const auth = { authorization: `Key ${c.key}` };
-  let sub: HttpResponse;
-  try {
-    sub = await c.http({ method: "POST", url: s.submitUrl,
-      headers: { ...s.headers, ...auth },
-      body: JSON.stringify(s.body) });
-  } catch {
-    return unknownCharge(`${name}: the submit went out and no answer `
-      + "came; whether it was accepted is not known");
-  }
+  const put = await submitOnce(c, { method: "POST", url: s.submitUrl,
+    headers: { ...s.headers, ...auth }, body: JSON.stringify(s.body) },
+  join);
+  if (!put.ok) return submitFailed(name, c.key, put.fault);
+  const sub = put.response;
   if (sub.status === 401 || sub.status === 403) {
     return keyRefused(name, "");
   }
@@ -64,24 +65,39 @@ Promise<{ ok: true; got: Queued } | Failure> {
   if (!a || ![a.status, a.result, a.cancel].every((u) =>
     onHost(u, s.hosts))) return providerWords(
     `${name} ${errorWords(sub, c.key)}`);
-  return waitFor(c, s, name, auth, a);
+  return waitFor(c, s, name, auth, a, join);
+}
+
+/** What a refused or lost submit says; the charge is unknown when
+ * no answer came. */
+function submitFailed(name: string, key: string, f: Fault): Failure {
+  if (f.status === 401 || f.status === 403) return keyRefused(name, "");
+  if (f.status === undefined || f.outcomeUnknown) return unknownCharge(
+    `${name}: the submit went out and no answer came; whether it was `
+    + "accepted is not known");
+  return providerWords(`${name} ${scrub(f.message, key)}`);
 }
 
 type Addr = { id: string; status: string; result: string; cancel: string };
 
 async function waitFor(c: CallContext, s: QueueSpec, name: string,
-  h: Record<string, string>, a: Addr) {
+  h: Record<string, string>, a: Addr, join?: QueueJoin) {
   const tries = Math.ceil(c.timeoutMs / s.pollMs);
   const pending = `${name}: accepted as ${a.id}, charge not known`;
   for (let i = 0; i < tries; i++) {
-    let st: HttpResponse;
-    try { st = await c.http({ method: "GET", url: a.status, headers: h });
-    } catch { return unknownCharge(pending); }
+    if (join?.settled?.(a.id)) {
+      return fetchResult(c, s, name, h, a, join);
+    }
+    const rd = await readStatus(c, name, { method: "GET", url: a.status,
+      headers: h }, join);
+    if (!rd.ok) return unknownCharge(
+      `${pending} (${scrub(rd.fault.message, c.key)})`);
+    const st = rd.response;
     if (st.status >= 400) return unknownCharge(
       `${pending} (${errorWords(st, c.key)})`);
     const j = json(st);
     const state = j ? s.state(j) : "waiting";
-    if (state === "done") return fetchResult(c, s, name, h, a);
+    if (state === "done") return fetchResult(c, s, name, h, a, join);
     if (typeof state === "object") return providerWords(
       `${name}: ${a.id} ended without a ${s.noun ?? "film"}: ${
         scrub(state.failed, c.key)}; its pages say it is not charged`);
@@ -95,7 +111,7 @@ async function waitFor(c: CallContext, s: QueueSpec, name: string,
 }
 
 async function fetchResult(c: CallContext, s: QueueSpec, name: string,
-  h: Record<string, string>, a: Addr) {
+  h: Record<string, string>, a: Addr, join?: QueueJoin) {
   let r: HttpResponse;
   try { r = await c.http({ method: "GET", url: a.result, headers: h });
   } catch { return unknownCharge(`${name}: ${a.id} done, result unread`); }
@@ -111,6 +127,8 @@ async function fetchResult(c: CallContext, s: QueueSpec, name: string,
   }
   if (f.status !== 200 || f.body.length === 0) return unknownCharge(
     `${name}: ${a.id} made a ${noun} that could not be fetched`);
+  await settleJob(join, { requestId: a.id, outcome: "done",
+    status: "completed", fileUrl: url });
   const units = s.unitsHeader ? r.headers[s.unitsHeader.toLowerCase()]
     : undefined;
   return { ok: true as const, got: { bytes: f.body, id: a.id,

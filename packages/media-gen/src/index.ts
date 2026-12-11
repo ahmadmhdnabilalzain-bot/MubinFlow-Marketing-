@@ -12,6 +12,8 @@ import { openKey } from "./keys";
 import { madeRecord } from "./provenance";
 import { prepare } from "./prepare";
 import { readReferences } from "./refs";
+import { retainAfterDelivery } from "./retain-run";
+import { deliveredOf } from "./job-retain";
 import type { CostBasis, GeneratingMediaOptions } from "./types";
 
 export type {
@@ -158,6 +160,7 @@ async function make(o: GeneratingMediaOptions, client: string,
   if (!refs.ok) return refs;
   const timeoutMs = o.timeoutMs ?? 600_000;
   const out = await p.adapter.generate({ client, key: k.key, timeoutMs,
+    ...(o.jobGuard ? { join: o.jobGuard.join } : {}),
     http: withTimeout(o.http ?? fetchHttp, timeoutMs),
     ...(relay === undefined ? {} : { relay }),
     filmDelivery: o.filmDelivery ?? "inline", sleep: o.sleep ?? sleepReal,
@@ -183,9 +186,13 @@ async function store(o: GeneratingMediaOptions, client: string,
   const put = await o.files.put(client, { purpose: "media",
     bytes: made.bytes, extension: made.extension });
   if (!put.ok || !at.ok) return lost;
+  const retention = made.providerRequestId === undefined ? undefined
+    : await retainAfterDelivery(await deliveredOf(o, client, r, p, made,
+      put.ref), o.deleters?.[p.adapter.provider], () => at.instant);
   const rec = madeRecord({ request: r, provider: p.adapter.provider, made,
     sheetHash: p.hash, readAt: p.adapter.table.readAt, at: at.instant,
-    purpose: p.purpose, chosenBy: p.chosenBy });
+    purpose: p.purpose, chosenBy: p.chosenBy,
+    ...(retention ? { retention } : {}) });
   const ev = await o.files.put(client, { purpose: "evidence",
     extension: "json",
     bytes: new TextEncoder().encode(JSON.stringify(rec.record)) });
@@ -251,3 +258,6 @@ export { filmChecks } from "./film-chain-guard";
 export type {
   ChecksOut, FilmChecks, FilmGuard, FilmWarning,
 } from "./film-chain-guard";
+export { jobGuard, readStatus, settleJob, submitOnce } from "./job-join";
+export type { JobGuard, QueueJoin } from "./job-join";
+export { deliveredOf } from "./job-retain";

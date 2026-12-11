@@ -104,12 +104,22 @@ export type GeneratingMediaOptions = {
   /** Seconds Higgsfield keeps a finished file; 3600 (the least the
    * page allows) if unset or lower. */
   keepSeconds?: number;
+  /** Each provider's one deletion call, used only after our stored
+   * copy is read back and matches (see retain-run.ts). */
+  deleters?: Partial<Record<ProviderId,
+    import("./retain-types").Deleter>>;
+  /** Days our store keeps a file, as the host set them; 365 if unset. */
+  storeKeepDays?: number;
+  /** The shared breakers and one settle for callback and poll. */
+  jobGuard?: import("./job-join").JobGuard;
   /** Waits between status reads; real time if unset. */
   sleep?: (ms: number) => Promise<void>;
 };
 
 /** What an adapter is given for one call. */
 export type CallContext = {
+  /** Joins a queued film to the fault and callback parts. */
+  join?: import("./job-join").QueueJoin;
   client: string; key: string; http: Http; timeoutMs: number;
   /** The Gemini relay base, when set: addresses go to it, no key is
    * sent by us (see relay.ts). */
