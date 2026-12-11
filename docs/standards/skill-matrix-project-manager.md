@@ -194,7 +194,7 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
   tasks through two days.
 - Measured by: watch digest and alert tests.
 - Pass line: overdue and at-risk tasks come worst first; one digest a
-  day and one alert per cause; a moved deadline is a new cause; a
+  day and one alert per cause; a moved deadline is a new cause; every
   list that is not connected is said so.
 - State: partly built
 - Backed by: packages/watch/src/digest-build.ts,
@@ -211,9 +211,9 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 - Proof task: queue units for two clients over a provider limit and
   one client's budget; read what runs, waits and is held.
 - Measured by: queue and runner tests.
-- Pass line: a unit that would pass a client's budget is held with
-  the reason; a full limit puts a unit back with its time; a thrown
-  run fails with its cause; a client sees only its rows.
+- Pass line: every unit that would pass a client's budget is held with the
+  reason; a full limit puts a unit back with its time; a thrown run
+  fails with its cause; a client sees only its own rows, never another's.
 - State: partly built
 - Backed by: packages/queue/src/execute.ts,
   packages/queue/src/limits.ts,

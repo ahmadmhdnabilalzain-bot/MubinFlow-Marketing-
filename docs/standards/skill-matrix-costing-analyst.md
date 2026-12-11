@@ -223,8 +223,8 @@ Built: 4 rows. Partly built: 7. Not built: 1. Rows: 12.
 - Proof task: work reach from impressions, from clicks, and from a row
   that gives neither; keep two segments apart.
 - Measured by: engine rates-table tests; the targets tests.
-- Pass line: impressions work at the three rates; a rate giving
-  neither is refused; segments never mix; a lapsed quote is refused.
+- Pass line: impressions work at all three rates; a rate giving neither
+  is refused; segments never mix; a lapsed quote is refused.
 - State: partly built
 - Backed by: packages/engine/src/marketing/rates-reach.ts,
   packages/engine/src/marketing/rates-table.ts,
@@ -242,7 +242,7 @@ Built: 4 rows. Partly built: 7. Not built: 1. Rows: 12.
 - Proof task: place the five-platform retainer against three
   published Gulf price ranges.
 - Measured by: none yet.
-- Pass line: each benchmark has a source, a date and a unit; the
+- Pass line: every benchmark has a source, a date and a unit; the
   package is placed above, inside or below the range with the figure.
 - State: not built
 - Backed by: skills/costing-analyst/sources.md

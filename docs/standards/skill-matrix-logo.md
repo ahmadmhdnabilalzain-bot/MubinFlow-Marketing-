@@ -307,8 +307,8 @@ Built: 1 row. Partly built: 12. Not built: 3. Rows: 16.
 - Proof task: Run the revision playbook on a fixture with three notes, one of
   them a second round.
 - Measured by: A job record that counts revisions (none exists).
-- Pass line: The second round is answered as new scope with its reason on
-  file.
+- Pass line: The second round is answered as new scope with its reason
+  on file; the job record counts exactly 1 revision.
 - State: not built
 - Backed by: skills/logo-designer/playbooks/present-the-routes.md,
   skills/logo-designer/playbooks/run-the-one-revision.md

@@ -296,8 +296,9 @@ Built: 3 rows. Partly built: 10. Not built: 4. Rows: 17.
 - Proof task: Spec the fixture card and letterhead with two finishes each and
   cost both runs.
 - Measured by: A costing function over a printer rate sheet (none exists).
-- Pass line: Each spec names stock, finish and quantity; the quote shows its
-  workings and states it is a request for the printer to confirm.
+- Pass line: Each spec names stock, finish and quantity; the quote shows
+  its workings for all lines and states it is a request for the printer
+  to confirm.
 - State: not built
 - Backed by: skills/business-kit-designer/playbooks/hand-off-to-print.md,
   skills/business-kit-designer/frameworks/kit-spec-table.md
@@ -311,8 +312,8 @@ Built: 3 rows. Partly built: 10. Not built: 4. Rows: 17.
 - Proof task: Edit one fact on the signed fixture, rebuild, and compare the
   two manifests.
 - Measured by: business-kit manifest hashes.
-- Pass line: Only the files holding that fact change hash; the held list is
-  unchanged; the new sign-off is recorded.
+- Pass line: Only the files holding that fact change hash; the held list
+  has zero changes; one new sign-off is recorded.
 - State: partly built
 - Backed by: packages/business-kit/src/kit.ts,
   skills/business-kit-designer/playbooks/take-changes-after-signoff.md
@@ -326,8 +327,9 @@ Built: 3 rows. Partly built: 10. Not built: 4. Rows: 17.
 - Proof task: Open the profile PDF, extract its text and check for tags and a
   document language.
 - Measured by: A PDF text-layer and tag check (none exists).
-- Pass line: The extracted text equals the source text in both scripts; the
-  document language is set; tagged structure is present.
+- Pass line: The extracted text equals the source text in both scripts,
+  with zero characters lost; the document language is set; tagged
+  structure is present on every page.
 - State: not built
 - Backed by: packages/business-kit/src/profile-pdf.ts
 - Gap: The PDF sets text as outlines to keep Arabic joins (README), so it has

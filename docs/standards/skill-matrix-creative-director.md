@@ -282,8 +282,8 @@ Built: 2 rows. Partly built: 15. Not built: 1. Rows: 18.
   advertiser permit, paid labels and usage terms on file.
 - Proof task: Run a creator brief with no permit and an unlabelled paid post.
 - Measured by: engine preflight endorsement gate and rights gate.
-- Pass line: Both faults are held; usage term and fee are on file; nothing is
-  signed for the client.
+- Pass line: Both faults are held; usage term and fee are on file; no
+  signature is made for the client.
 - State: partly built
 - Backed by: packages/engine/src/marketing/preflight-endorsement.ts,
   packages/engine/src/marketing/rights-gate.ts,
@@ -340,8 +340,8 @@ Built: 2 rows. Partly built: 15. Not built: 1. Rows: 18.
   tone, dialect and what each market bars.
 - Proof task: Adapt a UAE Ramadan idea for Saudi and Kuwait.
 - Measured by: gulf calendar data and the Gulf reader.
-- Pass line: Dated beats lie in each market's phase; each market's wording
-  risks are named.
+- Pass line: Every dated beat lies in its market's phase; each of the
+  five markets has its wording risks named.
 - State: partly built
 - Backed by: packages/engine/src/marketing/gulf-calendar-data.ts,
   skills/creative-director/frameworks/cultural-sensitivity.md

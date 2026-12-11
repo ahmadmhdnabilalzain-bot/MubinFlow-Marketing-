@@ -275,8 +275,8 @@ Built: 1 row. Partly built: 14. Not built: 2. Rows: 17.
 - Proof task: Make a roll-up banner and a hoarding at stated viewing
   distances.
 - Measured by: A size and distance check over the artwork (none exists).
-- Pass line: Type height meets the viewing distance; bleed and effective ppi
-  are stated; files open as made.
+- Pass line: Type height meets the viewing distance for every size; bleed
+  and effective ppi are stated; files open as made.
 - State: not built
 - Backed by: skills/graphic-designer/frameworks/screens-at-distance.md,
   skills/graphic-designer/frameworks/print.md
@@ -289,8 +289,8 @@ Built: 1 row. Partly built: 14. Not built: 2. Rows: 17.
 - Proof task: Make a label for a food fixture with a dieline and Arabic and
   English mandatory text.
 - Measured by: A dieline and label-text check (none exists).
-- Pass line: Dieline kept; both languages present; mandatory lines are listed
-  as the client's to confirm.
+- Pass line: Dieline kept; both languages present; every mandatory line
+  is listed as the client's to confirm.
 - State: not built
 - Backed by: skills/graphic-designer/frameworks/packaging-and-finishing.md,
   skills/graphic-designer/frameworks/sector-fmcg.md
@@ -302,8 +302,8 @@ Built: 1 row. Partly built: 14. Not built: 2. Rows: 17.
   artwork, with live type named by font and swatches by name.
 - Proof task: Export the rimal carousel as layered sources and edit one slide.
 - Measured by: An open-and-edit trial in a design application.
-- Pass line: Layers, styles and swatches survive; fonts are named, not
-  embedded.
+- Pass line: All layers, styles and swatches survive; every font is named,
+  not embedded.
 - State: partly built
 - Backed by: packages/studio/src/scene.ts, packages/brand-kit/src/svg.ts,
   packages/business-kit/src/idml/writer.ts

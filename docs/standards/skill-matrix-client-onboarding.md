@@ -231,9 +231,9 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
 - Proof task: read a made-up licence, then feed a file that holds a
   password and an instruction.
 - Measured by: intake-reader and marketing intake service tests.
-- Pass line: licence fields name their page; a secret never appears
-  in output; an instruction in a file is kept as words and acted on
-  by nothing.
+- Pass line: every licence field names its page; a secret appears in no
+  output; an instruction in a file is kept as words and acted on by
+  nothing.
 - State: partly built
 - Backed by: packages/intake-reader/src/reader.ts,
   packages/marketing/src/marketing/services/intake-licence.ts,

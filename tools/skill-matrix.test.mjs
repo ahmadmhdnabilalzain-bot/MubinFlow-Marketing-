@@ -7,7 +7,7 @@ const FIELDS = ['Mastery', 'Proof task', 'Measured by', 'Pass line',
 const STATES = ['built', 'partly built', 'not built'];
 const DIR = 'docs/standards';
 // Fixed counts for the first two files; the rest are found on disk.
-const KNOWN = { web: ['W', 24], logo: ['L', 11] };
+const KNOWN = { web: ['W', 34], logo: ['L', 16] };
 
 export function matrixFiles() {
   return fs.readdirSync(DIR)
