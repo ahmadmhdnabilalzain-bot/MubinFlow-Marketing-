@@ -1088,3 +1088,52 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: cloaking in tests, redirect and canonical use, test duration
+
+## S143
+- title: Indexing API quickstart
+- publisher: Google Search Central
+- url: https://developers.google.com/search/apis/indexing-api/v3/quickstart
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: Indexing API limited to job posting and livestream pages
+
+## S144
+- title: Indexing API quota and pricing
+- publisher: Google Search Central
+- url: https://developers.google.com/search/apis/indexing-api/v3/quota-pricing
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: default quota of 200 publish requests a day, 180 metadata
+  reads and 380 requests a minute
+
+## S145
+- title: Remove a page hosted on your site from Google
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/remove-information
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: Removals tool lasts about 6 months; permanent removal by
+  deleting, login or noindex
+
+## S146
+- title: Manage your service areas
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/9157481
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: up to 20 service areas, about 2 hours' drive, no radius,
+  address removed only if customers do not visit
+
+## S147
+- title: Verify requests from Google crawlers and fetchers
+- publisher: Google Crawling Infrastructure
+- url: https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: reverse and forward DNS by crawler type, published range
+  files

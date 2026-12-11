@@ -182,3 +182,55 @@ expected effect.
 
 Half a day for a clean 30-day extract on a mid-size site, a day for a
 store with facets; plus the wait for the host to send the logs.
+
+## Verify that the hits are Googlebot
+
+A user-agent string proves nothing; anyone can send it. Before any
+count, verify a sample and the top 20 client addresses. [S115][S147]
+1. Reverse DNS on the address: the host must end in `googlebot.com`,
+   `google.com` or `googleusercontent.com`, as the type of crawler
+   requires.
+2. Forward DNS on that host name: it must return the same address.
+3. Or match the address against the published range files for the
+   crawler type (they change; fetch them fresh, do not copy a list).
+Lookups at scale go through the range files, not live DNS. Report the
+share of claimed Googlebot hits that fail: fakes are removed from the
+waste count and handled by a firewall rule, not by robots.txt.
+
+## Edge (CDN) ruleset design
+
+Rules run in a fixed order, and the first match often wins, so write
+the order down and test each rule alone. A ruleset for a large
+marketplace, in the order the request meets it (match, action, risk):
+
+| # | Match | Action | Risk |
+| --- | --- | --- | --- |
+| 1 | Mixed case, double slash | 301 to normal form | loops |
+| 2 | Tracking parameters | 301 to clean URL | analytics query |
+| 3 | Filters past approved set | `X-Robots-Tag: noindex` | needs a crawl |
+| 4 | Other parameters | canonical to clean category | a hint only [S4] |
+| 5 | Expired listing | 301 to parent or 410 | see site moves |
+| 6 | Everything else | pass through | none |
+
+The expiry rule is in [site moves](site-move-redirects.md). Add a
+`Disallow` for a URL space only after the `noindex` has been seen
+for a stated time (for example 4 weeks, and the indexed count has fallen):
+a blocked URL cannot be fetched, so a `noindex` or canonical on it is
+never read, and it can stay in the index. [S110][S4] Keep the rules in
+version control with an owner, a test URL per rule and a one-step
+disable. Serve the same HTML to every crawler: a simplified page for
+bots is cloaking [S26]; fix rendering for all.
+
+Worked sample: of 1.2 million hits, 53 per cent filters and 9 per cent
+tracking, 62 per cent waste; expired listings 11 per cent; so about 73
+per cent is not worth fetching, and a third or more of the crawl can be
+freed before a page is added. If 5xx is 2.2 per cent and the median
+response is 1.1 seconds, fix speed first: slow or failing responses lower
+the crawl rate, so cutting waste on a slow server may not raise useful
+crawling. [S110]
+
+Six-week test: hold out by category (half the categories get the rules,
+half do not), read share of Googlebot hits on clean URLs, indexed share
+of the sitemap, impressions and clicks to listing pages. Win: clean-URL
+share up by 15 points or more with clicks not down. Stop: clicks down
+more than 10 per cent on the treated half for two weeks. [judgment]

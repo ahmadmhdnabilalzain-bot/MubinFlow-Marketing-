@@ -102,6 +102,27 @@ that inventory small and consolidated is the main lever on crawling.
 [S110] Read [log-file analysis](../playbooks/log-file-analysis.md) after
 step 3 on any set above a few thousand pages.
 
+## Threshold rule: which generated pages get indexed
+
+Decide by a rule applied to data, not by a hand-picked list. Example
+for a listing portal's location-and-type pages (a set of 2,400):
+
+1. At least 8 active listings (a page with 2 is thin and changes daily).
+2. At least 5 of them with photos.
+3. Facts the page can state that others cannot: price range, count,
+   average size, newest date, all from live data.
+4. A query seen in Search Console or the live results for that place and
+   type, in the page's language.
+
+A page that passes all four is indexable and in the sitemap; one that
+fails any is `noindex, follow` and out of the sitemap, and is
+re-tested weekly so it can enter when it passes. Count each outcome. An
+AI-written introduction is not required; if one is used it is read for
+facts and checked against the data, since scaled text made mainly to
+rank breaches the spam policy. [S26] Do the arithmetic before release:
+if 2,400 candidates give 900 passing, release 900 in the staged steps
+above, not 2,400.
+
 ## Build rules for templated pages
 
 - One canonical address per page; no parameters in links to the set.

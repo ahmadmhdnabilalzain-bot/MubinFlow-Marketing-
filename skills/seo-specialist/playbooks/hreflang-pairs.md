@@ -74,3 +74,44 @@ For each English and Arabic pair the site-audit check reports:
 A template fix takes hours; a site with hand-made tags takes a day
 per hundred pages [judgment].
 
+
+## Sample test: canonical and hreflang across languages
+
+A template fault shows up in a sample before a full crawl. After any
+release that touches the head, the cache, the router or the sitemap,
+run this on a sample, then confirm with a full crawl.
+
+Sample: 500 URLs, stratified by template (home, category, product or
+listing, article) and by language, taken from the sitemap, with every
+money template present. With zero faults in 500, you can say the true
+fault rate is probably under 0.6 per cent (the rule of three: 3 divided
+by 500); one fault means look for a template cause. [judgment]
+
+For each URL, fetch it as a crawler would (server response, then the
+rendered page) and record:
+
+1. Status 200, no redirect, no `noindex`, not blocked in robots.
+2. The canonical: it is present once, fully qualified, and points at
+   the same URL and the same language. An Arabic page whose canonical is
+   the English one is a cross-language canonical: Google may then drop
+   the Arabic page from the index. [S4] Pass line: zero.
+3. The hreflang set: it lists the page itself and its partner, with
+   the language codes the site uses, fully qualified. [S11]
+4. The return: open the partner and check it lists the first page.
+   If two pages do not point at each other the tags are ignored. [S11]
+5. The language of the visible text matches the code. Google does not
+   read hreflang or `lang` to detect language, it reads the text, so an
+   English page under an Arabic URL is a content fault, not a tag
+   fault. [S11]
+6. The sitemap entry agrees: the same pairs, the true `lastmod`, one
+   method for the tags.
+7. Where a cache or CDN sits in front, request the URL twice, once
+   with an Arabic `Accept-Language` and once without; the answers must
+   not differ for the same URL, and the cache must key on the full
+   URL and not on a header.
+
+Report a table: template, language, sample size, faults by check, the
+worst example URL. Acceptance for a fix: 500 sampled URLs, zero
+cross-language canonicals, return pairs on 100 per cent, then a full
+crawl and URL Inspection on five Arabic URLs showing the Google-selected
+canonical equal to the user-declared one.

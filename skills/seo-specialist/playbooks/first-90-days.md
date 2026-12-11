@@ -88,3 +88,50 @@ clusters, crawl errors, review velocity. Do not promise a ranking.
 
 About 20 to 30 hours in the first two weeks, then 10 to 15 hours a week
 for a mid-size site [judgment].
+
+## Hour-budget plans by spend tier
+
+Plan from the hours the client pays for, not from a checklist. Hours
+are the scarce input; work is chosen by revenue order. [judgment]
+
+| Tier | Hours a month | Over 6 months | What it buys |
+| --- | --- | --- | --- |
+| Micro | 8 to 12 | 48 to 72 | profile, 5 fixes, 4 to 6 pages |
+| Small | 16 to 24 | 96 to 144 | above plus links, reviews, reports |
+| Mid | 32 to 48 | 192 to 288 | full audit, content, tests |
+| Large | 60 or more | 360 or more | programme with owners |
+
+Worked sample, a micro plan of 72 hours (14, 12, 12, 12, 12, 10):
+
+| Month | Hours | Output |
+| --- | --- | --- |
+| 1 | 14 | baseline, tracked number, profile fixed, 5 fixes briefed |
+| 2 | 12 | 5 fixes live, service page 1 written |
+| 3 | 12 | service pages 2 and 3, review routine running |
+| 4 | 12 | service pages 4 and 5, Arabic versions |
+| 5 | 12 | links from real partners, profile posts |
+| 6 | 10 | results report, next plan |
+
+Each plan shows the half-budget version (drop links and posts, keep the
+profile, fixes and 3 pages) and the double-budget version (add Arabic
+research, a second location, a test). Put the hours, the output and the
+named date of the report on one page.
+
+## Triage: from 140 issues to 5
+
+A crawl that lists 140 issues is not a plan. Reduce it in four steps.
+
+1. Group by cause: one template or setting often causes 40 rows.
+2. Score each group: reach (share of money pages touched, 0 to 3),
+   impact on enquiries (0 to 3), effort (1 to 3). Priority is reach
+   times impact divided by effort.
+3. Cut anything that does not change calls, enquiries or sales:
+   missing alt on decorative images, minor length warnings, tag pages
+   nobody visits.
+4. Keep the top five and state the reason for each cut group, so the
+   client sees it was weighed. Typical keep for a small service site:
+   phone as text with click to call, title and heading on the main
+   pages, one page per service, speed on the main page if poor, and
+   profile categories and hours (including the Friday closure).
+
+Say what you did not fix and why. The 135 left are a backlog, not a debt.
