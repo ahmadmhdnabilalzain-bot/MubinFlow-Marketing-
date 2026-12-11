@@ -1599,3 +1599,67 @@ page was opened.
 - supports: survey of 600 plus marketers outside the Gulf, run August 2025;
   format by KPI ranking; weekly active share; growth stage tactics; promotion
   and follower loss; vendor report, not platform data
+
+## S174
+- title: Creative Codes (TikTok for Business blog)
+- publisher: TikTok
+- url: https://ads.tiktok.com/business/en/blog/
+- published: 2022
+- retrieved: 2026-12-11
+- tier: P
+- supports: (read via the WS1 study) opening types suspense,
+  surprise, emotion; 88 per cent call sound vital (Kantar, 2022, self-report);
+  studies run or paid for by the platform
+
+## S175
+- title: YouTube ABCDs of creative
+- publisher: Think with Google
+- url: https://business.google.com/us/think/future-of-marketing/youtube-video-ad-creative/
+- published: 2022-04
+- retrieved: 2026-12-11
+- tier: P
+- supports: start mid-action, brand early, YouTube almost entirely sound on,
+  Shorts audio and real talent; lift figures from Google/Kantar 2021, method
+  not on the page
+
+## S176
+- title: Instagram video ads; Reels ads (Meta help)
+- publisher: Meta
+- url: https://www.facebook.com/business/help
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: feed video design for sound off with first-frame motion; Reels
+  default to sound on; Facebook IQ, Capturing Attention in Feed, 2016-04-20
+  (965 ads, Nielsen join; 2016 feed, correlation)
+
+## S177
+- title: Video tips (LinkedIn Marketing Solutions)
+- publisher: LinkedIn
+- url: https://business.linkedin.com/
+- published: 2025
+- retrieved: 2026-12-11
+- tier: P
+- supports: first 10 seconds, sound off, length bands, call out the audience;
+  300 per cent completion figure is LinkedIn data, method not given
+
+## S178
+- title: Snap ad specs, best practices and 2023-07-24 blog
+- publisher: Snap
+- url: https://forbusiness.snapchat.com/
+- published: 2023-07-24
+- retrieved: 2026-12-11
+- tier: P
+- supports: 3 to 6 second standard ad, 7 to 180 extended with first 6 non-
+  skippable, sound off captions, first-person content; attention claim cites a
+  footnote not shown
+
+## S179
+- title: Shorts: stayed to watch (YouTube Studio help excerpt)
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: stayed to watch is the share who viewed rather than swiped away;
+  excerpt only, page not read in full

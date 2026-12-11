@@ -11,16 +11,20 @@ account [judgment].
 
 1. Write the single message first, then the hook that promises it,
    and fill the case below for it.
-2. Write three hooks in each language the post uses; pick one. Do not
-   translate a hook word for word: Arabic hooks often open with the
-   addressee or a short question and land differently when calqued
-   from English.
-3. Video: the first frame and first second carry the subject; the
-   promise is visible and audible in the first 1 to 2 seconds. The hook
-   is judged on 3-second views, the hook rate in the [measurement
-   pack](../../measurement/SKILL.md). Put the subject, a movement or
-   the on-screen words in frame one. Do not open on a logo, a fade or
-   "hi, I am".
+2. Write the hooks as the copywriter's [hook list][hl]
+   says (its count rule and forms are the one list); pick one per
+   language. Do not translate a hook word for word: Arabic hooks often
+   open with the addressee or a short question and land differently
+   when calqued from English.
+3. Video: the first frame carries the subject; the promise is visible
+   and audible inside the hook window. The window, the muted read and
+   the brand timing are set once in the Creative Director's
+   [platform-native table][pn]
+   and [distinctive assets][da];
+   this file restates no number. The hook is judged on the hook rate in
+   the [measurement pack](../../measurement/SKILL.md). Put the subject,
+   a movement or the on-screen words in frame one; the brand shows as
+   part of the picture, never as a logo card first.
 4. Text and carousel: the first line carries the promise within about
    the first 125 characters, because feeds truncate captions behind a
    "more" cut [judgment]. Check the cut on the platform.
@@ -69,19 +73,18 @@ will trend or reach. Where the client has no identity, the agency makes
 it first (the Creative Director's guidelines playbook) and every case
 rests on it.
 
-## Patterns that work, and when each fails
+## Patterns, and the platforms' own advice
 
-- Result first: show the end state, then how. Fails when the result is
-  unremarkable or unprovable.
-- Contradiction: "Your coffee is not stale, your grinder is." Fails
-  when the claim is wrong or unsafe; check it with the expert.
-- Specific number: "3 mistakes, 20 seconds". Fails when the number is
-  vague or the list is padded.
-- Question the viewer asks themselves: fails when it is generic.
-- Pattern interrupt: unusual shot or sound. Fails if unrelated to the
-  message.
-- Named audience: "If you live in a villa in Abu Dhabi...". Fails
-  when the audience is too narrow to reach.
+The patterns are the copywriter's one list (link above), each with
+when it fails. The platforms name opening types of their own, none
+ranked or measured against retention: suspense, surprise and emotion
+(TikTok Creative Codes [S174]); start mid-action or close up (YouTube
+ABCD [S175]); motion or a striking first frame (Meta [S176]); a real
+person using the product (YouTube Shorts, Snap [S175][S178]); an
+audience call-out (LinkedIn [S177]). Hook lists in vendor blogs are
+claimed, not shown. Check what runs now in TikTok's Creative Center
+Top Ads before copying a form. For LinkedIn, Snapchat and X read the
+hook paragraph in each [platform playbook](../playbooks/platform-strategy.md).
 
 ## Medical, tax and legal hooks
 
@@ -91,11 +94,12 @@ in two weeks". A tax hook states a rule with the date it applies from.
 
 ## Test it
 
-Compare hook variants only across similar posts in the same month.
-Use three-second view rate and watch-through from the platform's own
-insights, and treat a difference under 20% between two single posts as
-noise [judgment]. Detail on reading results is in
-[social metrics](social-metrics.md).
+Compare hook variants only across similar posts in the same month,
+and only above the volume floor and gap in
+[social metrics](social-metrics.md#noise-and-the-sample-floor), the one
+noise rule. Use the hook rate and watch-through from the platform's own
+insights; [retention engineering](retention-engineering.md) reads the
+curve.
 
 ## Carousel order
 
@@ -111,3 +115,7 @@ still getting pigmentation. Here is why." Doctor-approved, because it
 states a common cause without promising a result; the payoff names
 reapplication and indoor light, and the caption states it is general
 information, not a diagnosis.
+
+[da]: ../../creative-director/frameworks/distinctive-assets.md
+[hl]: ../../copywriter/frameworks/verbal-hooks-retention.md
+[pn]: ../../creative-director/frameworks/platform-native-creative.md

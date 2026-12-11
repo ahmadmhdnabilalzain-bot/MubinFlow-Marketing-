@@ -58,3 +58,11 @@ has owner, asset status and time; the queue holds at least a week.
 Rimal Roastery: 16 posts a month. One shoot day (8 reels), one
 design run (4 carousels), 2 text posts, 2 reserve posts. Cards move
 across the board weekly; the roaster is on camera for the day only.
+
+Expert hours, worked [judgment, illustrative figures]: the doctor or
+expert gives 2 hours a week. That is about 8 hours a month. A review
+takes about 15 minutes per script and one shoot day takes 4 hours.
+So 4 hours of shoot leaves 4 hours, which is 16 reviews: 8 reels
+(8 scripts), 4 carousels (4 reviews) and 2 text posts and 2 reserves
+(4 reviews) = 16 slots. Count expert hours in slots before promising
+a calendar; if the slots exceed the hours, cut slots, not review.

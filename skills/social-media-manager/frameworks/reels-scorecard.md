@@ -31,7 +31,8 @@ flatter its rates. [S157] Name the denominator in the report.
 ## Decision rules
 
 Compare each number with the account's median for the same format and
-length band over the last 10 reels [judgment].
+length band over the last 10 reels [judgment]; whether a gap is real is
+the [noise rule](social-metrics.md#noise-and-the-sample-floor).
 
 - Watch time lags, likes and sends normal: the hook or the pace is
   wrong. Rewrite the first 3 seconds and cut dead air; see

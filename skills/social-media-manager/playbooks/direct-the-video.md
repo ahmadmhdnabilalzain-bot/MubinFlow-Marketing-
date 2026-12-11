@@ -43,9 +43,11 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
    room tone. Bad audio loses viewers faster than a plain picture
    [judgment]. Done when the brief lists gear, place, time and who.
 4. On the day: check the first take on the monitor and a phone for
-   focus, sound and light; shoot the hook three ways; collect B-roll
+   focus, sound and light; shoot the hook as the count rule in the
+   [hook list][hl] says; collect B-roll
    (hands, product, place) of 10 seconds each; get releases signed.
-5. Edit brief: hook within 3 seconds, a cut or change every 2 to 4
+5. Edit brief: hook inside the window in the
+   [platform-native table][pn], a cut or change every 2 to 4
    seconds for talking-head [judgment], captions in each language,
    cleared music at low level, sound effects sparing, end card. Done
    when the brief names the master and every export.
@@ -77,6 +79,9 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
 Sahaab, a 35-second doctor reel. Script in spoken Gulf-neutral
 Arabic with English captions. Shoot: window light, doctor at eye
 level, lavalier microphone, 3 hook takes, 8 B-roll shots of the clinic
-(no patient faces). Edit brief: hook in 2 seconds, cut every 3
+(no patient faces). Edit brief: hook inside the window, cut every 3
 seconds, captions in both languages. Dr Reem approves every claim
 before the Creative Director signs the brief.
+
+[hl]: ../../copywriter/frameworks/verbal-hooks-retention.md
+[pn]: ../../creative-director/frameworks/platform-native-creative.md
