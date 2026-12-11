@@ -166,6 +166,26 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ## Next step
 
+**STATE AT 2026-12-11, 16:00 UTC (new account). This block overrides
+everything below where they differ.**
+
+- The owner moved accounts again (weekly limit). The integration
+  branch is now `claude/admiring-turing-39aezv`; it starts from the
+  tip of `claude/gallant-ptolemy-ow2xx9` (cf077c657), which is
+  retired. The previous lead's sessions cannot be reached.
+- Merged and re-checked by the new lead: round 67 D1 (`piece-make`,
+  12 tests pass, Blender test skips without Blender; its first cold
+  run failed three tests and every later run passed) and round 68
+  Z1 (3D scene blocks step quality down when over budget, the fix
+  for the flaky frame-budget test; site-runtime 211 pass).
+- The held-out senior exams and scenarios were in the previous
+  lead's private notes and are not reachable from this account.
+  Owner question open: recover them or have them rewritten.
+- Round 69 (`docs/briefs/round-69.md`): C3 joins `social-chain`,
+  `piece-make` and `piece-post` to the agency as three tools, in
+  flight on `claude/r69-c3`; E1 (the 12 steps as one test in
+  `e2e-agency`) follows C3.
+
 **STATE AT 2026-12-11, AFTERNOON. This block overrides everything
 below where they differ.**
 
