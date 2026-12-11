@@ -19,12 +19,12 @@ saying no. All figures are invented. Follows the
 - Sources read: Google Trends, region UAE, 16 terms in 4 queries,
   English and Arabic, with an everyday anchor term; `public_read`, 6
   accounts (five leaders of the field in Dubai and one nearest-field
-  account), 121 posts since 2026-12-14, all lists complete; a
-  person's reading of the platform's trending hashtag list for beauty
-  and personal care on 2027-01-06 and 2027-01-09; the market pack's
+  account), 121 posts since 2026-12-14, all lists complete; the
+  TikTok region feed and hashtag search for beauty and personal care
+  on 2027-01-06 and 2027-01-09; the market pack's
   calendars, read 2027-01-10.
 - Sources not read: sounds trending for the Emirates (no route);
-  rivals' adverts (a person reads them monthly); comments (read only
+  rivals' adverts (read monthly through the library routes); comments (read only
   to screen; none stored).
 - Rules used: as the standing rules of the pack: search 7 days at
   least 2.0 times the 28 before with three days above; posts at least
@@ -58,8 +58,8 @@ saying no. All figures are invented. Follows the
    - Figures it rests on: 7 posts in 14 days, 0 in the 28 before;
      median views over followers 0.16 against 0.09 for those accounts'
      other reels (7 and 48 posts); likes hidden on 1 account, views
-     used. Second kind: the person's reading of the beauty hashtag
-     list on 2027-01-09 shows its hashtag new on the list.
+     used. Second kind: the TikTok beauty hashtag
+     search on 2027-01-09 shows its hashtag new.
    - First seen: 2026-12-30.
    - Stage: rise.
    - Fit: yes. Voice passes: the doctor speaks plainly.

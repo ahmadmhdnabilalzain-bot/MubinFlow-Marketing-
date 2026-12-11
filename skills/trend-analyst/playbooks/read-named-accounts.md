@@ -29,9 +29,10 @@ The five leaders and the nearest-field accounts from
    a person on camera. Done when the difference is stated.
 
 Replies and creator posts are read as themes and counts: see
-[listen to replies](listen-to-replies.md). Ad libraries are read by a
-person: the agent writes the rival list and what to note (address,
-first seen, hook, offer) in the agency's working paper.
+[listen to replies](listen-to-replies.md). Ad libraries are read
+through ScrapeCreators ([read the Ad Library](read-ad-library.md)):
+the agent notes address, first seen, hook and offer in the agency's
+working paper.
 
 ## Decision points
 

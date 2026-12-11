@@ -18,8 +18,8 @@ dropped? 72 hours from first seen; a site that has not confirmed by hour
 ### QB4
 What are the five places social search reads, and how is a field
 tested? Caption, spoken words, on-screen text, hashtags and sound or
-title; a person searches the next day on a clean account and records
-rank. File: `frameworks/social-search.md`.
+title; the same routes are searched the next day and rank is
+recorded. File: `frameworks/social-search.md`.
 
 ### QB5
 What sixth test does a premium brand add to the five fit tests? The
@@ -54,9 +54,10 @@ How is a ride classed against the median? Beat at least 1.5 times, met
 `playbooks/review-ride-retention.md`.
 
 ### QB11
-Who reads the live trending lists and ad libraries the product cannot
-read? A person, recorded as "read by <role> on <day>" or "not read";
-never a zero. File: `playbooks/daily-scan.md`.
+How are live trending lists and ad libraries read? Through the tool
+reads that exist (ScrapeCreators feeds, search and ad-library routes),
+dated; where none exists, "not read", never a zero. File:
+`playbooks/daily-scan.md`.
 
 ### QB12
 How many days ahead is a watch row's re-read at most? 7 for a seed, 3
