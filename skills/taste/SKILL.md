@@ -94,3 +94,6 @@ agent's own pack for craft detail. The creative director, copywriter,
 graphic designer, Arabic editor, film editor, colourist, compositor,
 sound designer, generation specialist, social media manager, quality
 reviewer and marketing strategist each carry one line pointing here.
+
+- [Business cards by business category](library/cards/index.md): read
+  when designing or judging a business card or a stationery set.

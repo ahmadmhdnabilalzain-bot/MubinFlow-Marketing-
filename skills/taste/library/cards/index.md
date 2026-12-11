@@ -1,0 +1,201 @@
+# Business cards by business category: studied library
+
+Forty-six cards, each looked at in captured pictures on 2026-12-11 and
+written up in our own words: what is on the card, the idea, why it works,
+why it sells, what the average version does, and what our agents can
+reuse. The work belongs to the studios and printers named in each file.
+We describe and learn; we never copy a layout, a line of copy or a mark.
+
+Read this page first, then open the two or three pieces nearest the brief.
+
+## Where the pieces came from
+
+- **B: BP&O** (bpando.org), an open review gallery of brand identities.
+  Each review names the studio; the card is seen inside the identity.
+- **F: FPO, For Print Only** (underconsideration.com/fpo), an open print
+  gallery that lists designer, printer, stock and process.
+- **P: RockDesign** (rockdesign.com), a printer's own public gallery with
+  the print specification beside each card.
+
+All three allow reading in their robots files and were captured with
+`tools/capture.mjs`, one page at a time.
+
+## The pieces
+
+| Piece | Category | From | In short |
+|---|---|---|---|
+| [doctors-studio](doctors-studio.md) | Clinic | B | skin-tone, blind type |
+| [partick-dental](partick-dental.md) | Clinic | B | dyed stocks, foil mark |
+| [messina-law](messina-law.md) | Law | F | two-ink letterpress |
+| [erik-penser-bank](erik-penser-bank.md) | Finance | B | monogram, one ink |
+| [echo-capital](echo-capital.md) | Finance | B | pattern front, plain back |
+| [lux-capital](lux-capital.md) | Finance | B | white card, red edge |
+| [northzone](northzone.md) | Finance | B | masthead and a sentence |
+| [rock-woods-strategy](rock-woods-strategy.md) | Finance | P | gloss rings |
+| [fox-real-estate](fox-real-estate.md) | Property | B | a pun in gold foil |
+| [henshaw-fox](henshaw-fox.md) | Property | B | one green, strict grid |
+| [cooke-curtis](cooke-curtis.md) | Property | B | name taken apart |
+| [stow-brothers](stow-brothers.md) | Property | B | stencil, yellow edge |
+| [varnom-ross](varnom-ross.md) | Property | B | square meets circle |
+| [rock-bushari](rock-bushari.md) | Property | P | silver name on black |
+| [nota-bene](nota-bene.md) | Restaurant | B | paper colours, one ink |
+| [on-rye](on-rye.md) | Restaurant | B | food as pattern |
+| [mere](mere.md) | Restaurant | B | gold pattern, bare face |
+| [kisume](kisume.md) | Restaurant | B | tone-on-tone moiré |
+| [omakase-room](omakase-room.md) | Restaurant | B | card in a vellum veil |
+| [full-of-luck-club](full-of-luck-club.md) | Restaurant | B | two scripts |
+| [rock-chew](rock-chew.md) | Restaurant | P | foil carrot on grey |
+| [little-italy-amman](little-italy-amman.md) | Restaurant | B | blind crest |
+| [golden-hour](golden-hour.md) | Hospitality | B | gold stock, black ink |
+| [broadview-hotel](broadview-hotel.md) | Hospitality | B | huge type, square |
+| [talor-jorgen](talor-jorgen.md) | Coffee | B | illustrated characters |
+| [paulig-kulma](paulig-kulma.md) | Coffee | B | icon tiles, gradient |
+| [hatch-coffee](hatch-coffee.md) | Coffee | B | brown on cream |
+| [summerhill-market](summerhill-market.md) | Retail | B | grocery pastels |
+| [helvetimart](helvetimart.md) | Retail | B | heraldry as tiles |
+| [oteyza](oteyza.md) | Retail | F | cut like cloth |
+| [lov](lov.md) | Beauty | F | black, red edge |
+| [aka-hair](aka-hair.md) | Beauty | B | line-drawn barber pole |
+| [francina-models](francina-models.md) | Beauty | B | a brush stroke |
+| [seegno](seegno.md) | Tech | F | blind name, clear line |
+| [capt](capt.md) | Tech | B | the record dot |
+| [stevenson-systems](stevenson-systems.md) | Tech | B | layers of space |
+| [fracas](fracas.md) | Media | F | hologram, typewriter |
+| [shoparound](shoparound.md) | Creative | B | price-sticker shape |
+| [different-beast](different-beast.md) | Creative | F | neon front, grey back |
+| [zeisner-design](zeisner-design.md) | Creative | F | blind facets, gold Z |
+| [marina-cardoso](marina-cardoso.md) | Creative | F | two-ink risograph |
+| [philip-attar](philip-attar.md) | Creative | F | blind Arabic emblem |
+| [black-sheep-studio](black-sheep-studio.md) | P | F | deep press specimen |
+| [elegante-press](elegante-press.md) | P | F | stamp, seal, red core |
+| [rock-car-dealer](rock-car-dealer.md) | Automotive | P | rounded black suede |
+| [rock-demir-energy](rock-demir-energy.md) | Energy | P | gold and green foil |
+
+The printer pieces (P) show finish at a high level and design at an
+average level. They are kept on purpose as the benchmark of "well printed
+but ordinary"; `rock-demir-energy.md` says so plainly.
+
+## Ten patterns that separate the top from the average
+
+1. **One idea, taken from the name or the trade, said once.** The card
+   is a fabric swatch, a price sticker, a record button, a pun. Seen in
+   `oteyza`, `shoparound`, `capt`, `fox-real-estate`, `golden-hour`,
+   `varnom-ross`, `rock-woods-strategy`. The average card has a logo and
+   no idea.
+2. **Each side has one job.** One side for feeling, one for facts; they
+   are never mixed. Seen in `echo-capital`, `seegno`, `fracas`,
+   `different-beast`, `mere`, `stevenson-systems`, `talor-jorgen`. The
+   average card puts a pattern behind the phone number.
+3. **The stock carries the colour and the meaning.** Dyed board, gold
+   board, vellum, hologram, linen. Seen in `partick-dental`,
+   `doctors-studio`, `nota-bene`, `golden-hour`, `omakase-room`,
+   `fracas`, `summerhill-market`. The average card prints colour on
+   white gloss and shows a white edge.
+4. **Tone on tone, and marks with no ink.** The name is felt before it
+   is read. Seen in `doctors-studio`, `seegno`, `zeisner-design`,
+   `kisume`, `black-sheep-studio`, `cooke-curtis`, `philip-attar`,
+   `rock-woods-strategy`. The average card uses the strongest contrast
+   everywhere, so nothing is discovered.
+5. **The finish budget goes to one place.** An edge, a dot, a few
+   millimetres of foil. Seen in `lux-capital`, `lov`, `stow-brothers`,
+   `zeisner-design`, `capt`, `francina-models`. The average premium card
+   stacks foil, emboss and gloss with no reason; `elegante-press` shows
+   the only case where many finishes work, a printer's specimen held by
+   one theme.
+6. **Few facts, small type, wide margins, a strict grid.** Restraint is
+   the price signal for money, law, clinics and fine dining. Seen in
+   `erik-penser-bank`, `henshaw-fox`, `lux-capital`, `omakase-room`,
+   `hatch-coffee`, `aka-hair`. The average card lists six numbers, every
+   social handle and the staff member's degrees.
+7. **A system that varies inside a rule.** Many fronts, coded colours, a
+   number on every card. Seen in `echo-capital`, `marina-cardoso`,
+   `francina-models`, `full-of-luck-club`, `kisume`, `partick-dental`,
+   `varnom-ross`, `shoparound`. The average card is one fixed design.
+8. **The letters are drawn, not typed.** Custom lettering, a rule inside
+   a logotype, a face cut for the client. Seen in `messina-law`,
+   `erik-penser-bank`, `cooke-curtis`, `golden-hour`, `kisume`,
+   `northzone`, `broadview-hotel`. The average card sets the name in a
+   default face with a bought symbol beside it.
+9. **The category's cliché is refused, and another trade's code is
+   borrowed.** No tooth, gavel, roof or bean; a newspaper for a fund,
+   stencils for an estate agent, heraldry for a grocer. Seen in
+   `partick-dental`, `doctors-studio`, `northzone`, `stow-brothers`,
+   `helvetimart`, `talor-jorgen`, `aka-hair`.
+10. **The card has a second life.** Appointment card, comment card,
+    sticker, coaster, lucky number, print specimen. Seen in
+    `doctors-studio`, `golden-hour`, `shoparound`, `broadview-hotel`,
+    `full-of-luck-club`, `black-sheep-studio`, `on-rye`. The average
+    card is thrown away after the number is saved.
+
+## By business category
+
+- **Law, finance, advice:** one or two inks, heavy uncoated stock, a
+  drawn name or monogram, a single unexpected colour (`messina-law`,
+  `erik-penser-bank`, `lux-capital`). Start-up money can be bolder in
+  copy (`northzone`) or pattern (`echo-capital`), never in clutter.
+- **Clinics:** warmth through stock colour and soft shapes; the card
+  doubles as an appointment card (`doctors-studio`, `partick-dental`).
+- **Property:** one owned colour or one line of wit, carried from sign
+  to card (`henshaw-fox`, `fox-real-estate`, `stow-brothers`,
+  `cooke-curtis`).
+- **Cafés, restaurants, hospitality:** the card is a piece of the room
+  or the food (`mere`, `on-rye`, `nota-bene`, `golden-hour`); formats
+  change for the bar (`broadview-hotel`).
+- **Retail:** the card and the price label are one family
+  (`summerhill-market`), or the card is the trade's own object
+  (`oteyza`).
+- **Beauty:** black, white and one product colour, or near-empty white
+  (`lov`, `aka-hair`, `francina-models`).
+- **Tech:** one clear sentence or one interface shape on warm paper
+  (`seegno`, `capt`, `stevenson-systems`).
+
+## What the Gulf and Arabic pieces do well
+
+This group is thin, and the index says so. No card made by a Gulf studio
+could be studied: the places where that work is posted were closed to
+us (see below), and the leads we did capture showed no card.
+What the library does hold:
+
+- `philip-attar`: Arabic calligraphy by a named calligrapher, composed
+  as an emblem and pressed with no ink on its own side, with the Latin
+  name engraved in colour on the other. One script per side, one
+  technique per script, equal dignity.
+- `little-italy-amman`: a full identity made for a restaurant in Amman.
+  The craft is high, but the card is English only; for our clients the
+  second script must be planned from the first sketch.
+- `full-of-luck-club`: not Arabic, but the best two-script lockup here.
+  English and Chinese share one line weight and one foil and interlock,
+  so neither reads as a translation. The same rule serves Arabic with
+  Latin.
+- `kisume` and `omakase-room`: a non-Latin culture signalled by drawing
+  and material, not by its stock symbols.
+
+Rules to take from these for Arabic and English cards: commission the
+Arabic from a calligrapher or type designer and credit them; give the
+two scripts equal weight and one finish; prefer one script per side
+over two squeezed on one; never stretch or letter-space Arabic to match
+a Latin line; keep numerals and phone formats consistent across sides.
+
+## Not captured, or captured and not studied
+
+- **Dribbble tag pages** (business-card and nearby tags): the site
+  answered every load with a bot challenge. Not solved, no other route
+  tried, nothing taken. This removed the brief's first source.
+- **Two pages returned "not found":** a law firm case study on a
+  studio's own site and a Gulf stationery project on a portfolio site.
+- **Captured and viewed, but no card visible in the pictures, so not
+  studied (10):** three law and dental pages (the card sat in a
+  carousel or was absent), one finance review, four packaging-led
+  reviews, one Cairo café identity, and one project page of a studio
+  that works in Arabic script.
+- **Captured and held back, not viewed (16):** BP&O and FPO pages for
+  architects, a photographer, two recording studios, a bookshop, a
+  coffee brand, tech and co-working brands, a haircare brand, a
+  printer, two more pages of the Arabic-script studio, and a review of
+  a Gulf payments brand whose picture labels name no business card.
+  They can be studied in a later round from fresh captures.
+- One printer page showed the reverse of a card already studied and was
+  folded into `rock-woods-strategy`.
+
+In all, about 75 pages were captured and 46 cards studied against a
+target of about 40.
