@@ -86,6 +86,8 @@ detectors or platform labels; labelling rules live in
   and when a route feels safe.
 - [Score sheet](score-sheet.md): read when judging, and at hand-off.
 - [Sources](sources.md): the sources behind the ideas here.
+- [Social posts and brand campaigns](library/social/index.md):
+  read when planning or judging a post, carousel or campaign.
 
 ## Routing from agents
 
