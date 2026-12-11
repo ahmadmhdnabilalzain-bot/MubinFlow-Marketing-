@@ -2,7 +2,7 @@
 
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2027-02-02
-- Author: `graphic-designer`
+- Author: `film-producer`
 - Status: signed off
 - Built from: `creative-brief` v1, `video-brief` v1 (signed off),
   `arabic-brand-sheet` v1 (signed off), `brand-guidelines` v1
@@ -86,7 +86,7 @@ Mix sheet of c0142, rows M1 to M3.
 | Task | Done by | Owner |
 |---|---|---|
 | Film the roaster, pour and cup shots | person | Layla, founder |
-| Cut, titles and mix | agent | `graphic-designer` |
+| Cut, titles and mix | agent | `film-editor` |
 | Read the Arabic titles for lettering | person | Layla, founder |
 | Release the finished file | person | Layla, founder |
 

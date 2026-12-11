@@ -35,7 +35,13 @@ export interface Handler {
   run(u: Unit, ctx: RunContext): Promise<Outcome>;
 }
 
+/** The payment gate's answer for a unit that would spend. */
+export type SpendAnswer = { ok: true } | { ok: false; reason: string };
+
 export type ExecDeps = {
+  /** Asked before any unit that spends; unpaid holds it with the
+   * reason. Unset: every unit runs (tests of other things). */
+  maySpend?: (u: Unit) => Promise<SpendAnswer>;
   db: SqlRunner; now: Clock; handlers: Record<string, Handler>;
   settings?: QueueSettings; budgetFallback?: number;
   /** Starts a heartbeat for a unit; returns the way to stop it. */
@@ -79,6 +85,14 @@ export async function execute(d: ExecDeps, u: Unit): Promise<Executed> {
     return "failed";
   }
   const plan = h.plan(u), day = gulfDay(d.now());
+  if (d.maySpend && (plan.costCeilingMicros > 0
+    || plan.needs.length > 0)) {
+    const g = await d.maySpend(u);
+    if (!g.ok) {
+      await hold(d.db, u, g.reason);
+      return "held";
+    }
+  }
   const fb = d.budgetFallback ?? DEFAULT_DAILY_MICROS;
   if (plan.costCeilingMicros > 0 && !await reserveBudget(d.db, u.client,
     day, plan.costCeilingMicros, fb)) {

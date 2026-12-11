@@ -1,0 +1,166 @@
+import { describe, expect, it } from "vitest";
+import {
+  marketingChanges, marketingMonthPayment, marketingOrchestrator,
+  marketingRequestRevision, marketingRevisionState,
+} from "../../../src/marketing";
+import { fx, uid } from "../kit";
+import { peopleRig, setSwitch, storePost } from "./people-kit";
+import {
+  CLIENT, PERIOD, askAsClient, m2aRig, walkAll,
+} from "./m2a-kit";
+
+describe("the orchestrator and an unpaid month", () => {
+  async function withPiece() {
+    const r = await m2aRig();
+    await walkAll(r);
+    const piece = fx("piece", CLIENT, { id: uid(1), jobs: [],
+      actualCost: 0, state: "in-production" });
+    const w = await r.ports.store.create(CLIENT, "piece", piece);
+    if (!w.ok) throw new Error(w.message);
+    await askAsClient(r, uid(1));
+    return r;
+  }
+  const walk = (r: Awaited<ReturnType<typeof m2aRig>>, paid: boolean) =>
+    marketingOrchestrator(r.ports, { run: r.host.capabilities.run,
+      tools: r.tools, meter: r.meter,
+      maySpend: async () => paid ? { ok: true }
+        : { ok: false, reason: "payment: not paid" } })
+      .runClient({ client: CLIENT, period: PERIOD });
+
+  it("holds a spending step, with the reason", async () => {
+    const r = await withPiece();
+    const w = await walk(r, false);
+    expect(w.ok && w.walk.ran.some((x) => x.artifact === "work-request"))
+      .toBe(false);
+    expect(w.ok && w.walk.stopped.some((s) => /payment/.test(s.why)))
+      .toBe(true);
+  });
+  it("runs it when the month is paid", async () => {
+    const r = await withPiece();
+    const w = await walk(r, true);
+    expect(w.ok && w.walk.ran.some((x) => x.artifact === "work-request"))
+      .toBe(true);
+  });
+});
+
+describe("is the month paid", () => {
+  it("is unpaid with no approved plan", async () => {
+    const r = await peopleRig();
+    const m = await marketingMonthPayment(r.ports.store as never,
+      r.client, "2026-12");
+    expect(m).toMatchObject({ paid: false, note: "no approved plan" });
+  });
+});
+
+describe("a paid month", () => {
+  async function planned(charge: string | null) {
+    const r = await peopleRig();
+    const store = r.host.ports.store as any;
+    const c = fx("charge", r.client, { id: uid(61),
+      state: charge ?? "succeeded",
+      ...(charge === "succeeded" ? {} : { invoice: undefined }) });
+    if (charge) { const x = await store.create(r.client, "charge", c);
+      if (!x.ok) throw new Error(x.message); }
+    const a = fx("plan-approval", r.client, { id: uid(62),
+      period: "2026-12", ...(charge ? { charge: uid(61) } : {}) });
+    const w = await store.create(r.client, "plan-approval", a);
+    return { r, ok: w.ok, store };
+  }
+  it("is paid when the charge succeeded", async () => {
+    const { r, store } = await planned("succeeded");
+    expect(await marketingMonthPayment(store, r.client, "2026-12"))
+      .toEqual({ month: "2026-12", paid: true });
+  });
+  it("is unpaid while the charge is pending or failed", async () => {
+    for (const st of ["pending", "failed"]) {
+      const { r, store } = await planned(st);
+      expect(await marketingMonthPayment(store, r.client, "2026-12"))
+        .toMatchObject({ paid: false, note: `charge ${st}` });
+    }
+  });
+});
+
+const month = "2026-12";
+async function revRig(posts: number) {
+  const r = await peopleRig();
+  await setSwitch(r, { planApproved: false });
+  const store = r.host.ports.store as any;
+  for (let i = 0; i < posts; i += 1) {
+    const w = await store.create(r.client, "post", fx("post", r.client,
+      { id: uid(700 + i), state: "ready", dueAt: "2026-12-08T06:00:00Z" }));
+    if (!w.ok) throw new Error(w.message);
+  }
+  return { ...r, store, month,
+    changes: marketingChanges(r.ports as any) };
+}
+type R = Awaited<ReturnType<typeof revRig>>;
+
+/** Keeps a revision as the service does, without the queue's action. */
+async function keep(r: R, i: number, piece: number, kind: string) {
+  const w = await r.store.create(r.client, "client-change", {
+    id: uid(300 + i), client: r.client,
+    by: { userId: "u-owner", name: "Owner", role: "client-owner" },
+    about: { type: "piece", post: uid(700 + piece),
+      action: uid(800 + piece) },
+    wordsData: `[${kind}] words`, at: "2026-12-09T06:00:00Z" });
+  if (!w.ok) throw new Error(w.message);
+}
+const ask = (r: R, piece: number, words: string, chosen?: any) =>
+  marketingRequestRevision({ store: r.store, changes: {
+    ask: async () => ({ ok: true }) } as never },
+  { client: r.client, month, piece: uid(700 + piece),
+    action: uid(800 + piece), words, id: uid(400 + piece),
+    session: "s", ...(chosen ? { chosen } : {}) });
+
+describe("revisions of a month", () => {
+  it("reads the package size and what is used", async () => {
+    const r = await revRig(9);
+    await keep(r, 1, 0, "minor");
+    expect(await marketingRevisionState(r.store, r.client, month))
+      .toEqual({ pieces: 9, used: [{ piece: uid(700), kind: "minor" }] });
+  });
+  it("refuses a second minor revision of one piece", async () => {
+    const r = await revRig(9);
+    await keep(r, 1, 0, "minor");
+    expect(await ask(r, 0, "use a female voice")).toMatchObject(
+      { ok: false, code: "change-order" });
+    expect(await ask(r, 1, "use a female voice")).toMatchObject(
+      { ok: true, kind: "minor" });
+  });
+  it("allows a rework for 2 of 9 pieces and refuses the 3rd",
+    async () => {
+      const r = await revRig(9);
+      await keep(r, 1, 0, "full");
+      expect(await ask(r, 1, "a new idea please")).toMatchObject(
+        { ok: true, kind: "full" });
+      await keep(r, 2, 1, "full");
+      expect(await ask(r, 2, "a new idea please")).toMatchObject(
+        { ok: false, code: "change-order" });
+    });
+  it("sends an unclear request back, and writes nothing", async () => {
+    const r = await revRig(9);
+    expect(await ask(r, 0, "hmm, not feeling it")).toMatchObject(
+      { ok: false, code: "ask-client", choices: ["minor", "full"] });
+    expect((await marketingRevisionState(r.store, r.client, month))!
+      .used).toEqual([]);
+  });
+  it("keeps the kind with the words through the real service",
+    async () => {
+      const r = await revRig(0);
+      const w = await r.store.create(r.client, "post", fx("post",
+        r.client, { id: uid(901), state: "ready",
+          dueAt: "2026-12-08T06:00:00Z" }));
+      expect(w.ok).toBe(true);
+      const act = await storePost(r, 1);
+      const go = (id: number) => marketingRequestRevision(
+        { store: r.store, changes: r.changes }, { client: r.client,
+          month, piece: uid(901), action: act.id, words: "female voice",
+          id: uid(id), session: r.owner });
+      expect(await go(500)).toMatchObject({ ok: true, kind: "minor" });
+      const s = await marketingRevisionState(r.store, r.client, month);
+      expect(s).toEqual({ pieces: 1, used: [{ piece: uid(901),
+        kind: "minor" }] });
+      expect(await go(501)).toMatchObject({ ok: false,
+        code: "change-order" });
+    });
+});

@@ -24,6 +24,17 @@ describe("map", () => {
   });
 });
 
+describe("map, sitemaps only", () => {
+  it("leaves out the links of the start page", async () => {
+    forgetRobots();
+    const m = await map(`${base}/article`, { ...o, sitemapOnly: true });
+    expect(m.urls).toContain(`${base}/pricing`);
+    expect(m.urls).not.toContain(`${base}/i.png`);
+    expect(m.urls.every((u) => u === `${base}/article`
+      || /\/(a|b|pricing)$/.test(u))).toBe(true);
+  });
+});
+
 describe("crawl", () => {
   it("stops at the limit", async () => {
     forgetRobots();

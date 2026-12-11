@@ -229,6 +229,16 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/beat-gate:
+    dependencies:
+      '@payroll/marketing-delivery-profiles':
+        specifier: workspace:*
+        version: link:../delivery-profiles
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
   packages/brand-kit:
     dependencies:
       '@jsquash/webp':
@@ -1160,6 +1170,12 @@ importers:
         specifier: 22.20.7
         version: 22.20.7
 
+  packages/package-plan:
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
   packages/pay-stripe:
     dependencies:
       '@payroll/marketing':
@@ -1432,6 +1448,12 @@ importers:
         specifier: 22.20.7
         version: 22.20.7
 
+  packages/rival-find:
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
   packages/road:
     dependencies:
       '@payroll/contract':
@@ -1540,6 +1562,25 @@ importers:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
+
+  packages/shop-read:
+    dependencies:
+      '@payroll/marketing-web-capture':
+        specifier: workspace:*
+        version: link:../web-capture
+      '@payroll/marketing-web-read':
+        specifier: workspace:*
+        version: link:../web-read
+      linkedom:
+        specifier: 0.18.15
+        version: 0.18.15
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
 
   packages/signup:
     dependencies:
@@ -1660,6 +1701,19 @@ importers:
       tsx:
         specifier: 4.23.15
         version: 4.23.15
+
+  packages/spec-cost:
+    dependencies:
+      '@payroll/marketing-delivery-profiles':
+        specifier: workspace:*
+        version: link:../delivery-profiles
+      '@payroll/marketing-media-gen':
+        specifier: workspace:*
+        version: link:../media-gen
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
 
   packages/stranger-test:
     dependencies:

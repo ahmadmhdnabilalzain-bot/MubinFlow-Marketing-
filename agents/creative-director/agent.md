@@ -114,10 +114,10 @@ tools:
                 gulf-reader, social-media-manager, performance-lead,
                 seo-specialist, ppc-specialist, cro-specialist,
                 crm-email-specialist, costing-analyst, web-developer,
-                marketing-analyst, generation-specialist, film-editor,
-                colourist, sound-designer, compositor, logo-designer,
-                business-kit-designer, quality-reviewer, trend-analyst,
-                community-manager]
+                marketing-analyst, generation-specialist, film-producer,
+                film-editor, colourist, sound-designer, compositor,
+                logo-designer, business-kit-designer, quality-reviewer,
+                trend-analyst, community-manager]
             period:
               type: string
               pattern: "^\\d{4}-(0[1-9]|1[0-2])$"
@@ -195,9 +195,9 @@ tools:
                     performance-lead, seo-specialist, ppc-specialist,
                     cro-specialist, crm-email-specialist, costing-analyst,
                     web-developer, marketing-analyst, generation-specialist,
-                    film-editor, colourist, sound-designer, compositor,
-                    logo-designer, business-kit-designer, quality-reviewer,
-                    trend-analyst, community-manager]
+                    film-producer, film-editor, colourist, sound-designer,
+                    compositor, logo-designer, business-kit-designer,
+                    quality-reviewer, trend-analyst, community-manager]
                 status:
                   type: string
                   enum: [draft, in-review, changes-requested, signed-off,
@@ -258,8 +258,8 @@ tools:
                           performance-lead, seo-specialist, ppc-specialist,
                           cro-specialist, crm-email-specialist, costing-analyst,
                           web-developer, marketing-analyst,
-                          generation-specialist, film-editor, colourist,
-                          sound-designer, compositor, logo-designer,
+                          generation-specialist, film-producer, film-editor,
+                          colourist, sound-designer, compositor, logo-designer,
                           business-kit-designer, quality-reviewer,
                           trend-analyst, community-manager]
                       verdict:
@@ -350,10 +350,10 @@ tools:
                         gulf-reader, social-media-manager, performance-lead,
                         seo-specialist, ppc-specialist, cro-specialist,
                         crm-email-specialist, costing-analyst, web-developer,
-                        marketing-analyst, generation-specialist, film-editor,
-                        colourist, sound-designer, compositor, logo-designer,
-                        business-kit-designer, quality-reviewer, trend-analyst,
-                        community-manager]
+                        marketing-analyst, generation-specialist, film-producer,
+                        film-editor, colourist, sound-designer, compositor,
+                        logo-designer, business-kit-designer, quality-reviewer,
+                        trend-analyst, community-manager]
                     date:
                       type: string
                       format: date
@@ -376,10 +376,10 @@ tools:
                         gulf-reader, social-media-manager, performance-lead,
                         seo-specialist, ppc-specialist, cro-specialist,
                         crm-email-specialist, costing-analyst, web-developer,
-                        marketing-analyst, generation-specialist, film-editor,
-                        colourist, sound-designer, compositor, logo-designer,
-                        business-kit-designer, quality-reviewer, trend-analyst,
-                        community-manager]
+                        marketing-analyst, generation-specialist, film-producer,
+                        film-editor, colourist, sound-designer, compositor,
+                        logo-designer, business-kit-designer, quality-reviewer,
+                        trend-analyst, community-manager]
                     date:
                       type: string
                       format: date
@@ -476,10 +476,11 @@ tools:
                               performance-lead, seo-specialist, ppc-specialist,
                               cro-specialist, crm-email-specialist,
                               costing-analyst, web-developer, marketing-analyst,
-                              generation-specialist, film-editor, colourist,
-                              sound-designer, compositor, logo-designer,
-                              business-kit-designer, quality-reviewer,
-                              trend-analyst, community-manager]
+                              generation-specialist, film-producer, film-editor,
+                              colourist, sound-designer, compositor,
+                              logo-designer, business-kit-designer,
+                              quality-reviewer, trend-analyst,
+                              community-manager]
                           - type: object
                             properties:
                               person:
@@ -521,10 +522,11 @@ tools:
                               performance-lead, seo-specialist, ppc-specialist,
                               cro-specialist, crm-email-specialist,
                               costing-analyst, web-developer, marketing-analyst,
-                              generation-specialist, film-editor, colourist,
-                              sound-designer, compositor, logo-designer,
-                              business-kit-designer, quality-reviewer,
-                              trend-analyst, community-manager]
+                              generation-specialist, film-producer, film-editor,
+                              colourist, sound-designer, compositor,
+                              logo-designer, business-kit-designer,
+                              quality-reviewer, trend-analyst,
+                              community-manager]
                           - type: string
                             const: all
                       next:
@@ -579,8 +581,8 @@ tools:
                           performance-lead, seo-specialist, ppc-specialist,
                           cro-specialist, crm-email-specialist, costing-analyst,
                           web-developer, marketing-analyst,
-                          generation-specialist, film-editor, colourist,
-                          sound-designer, compositor, logo-designer,
+                          generation-specialist, film-producer, film-editor,
+                          colourist, sound-designer, compositor, logo-designer,
                           business-kit-designer, quality-reviewer,
                           trend-analyst, community-manager]
                       version:
@@ -621,8 +623,8 @@ tools:
                           performance-lead, seo-specialist, ppc-specialist,
                           cro-specialist, crm-email-specialist, costing-analyst,
                           web-developer, marketing-analyst,
-                          generation-specialist, film-editor, colourist,
-                          sound-designer, compositor, logo-designer,
+                          generation-specialist, film-producer, film-editor,
+                          colourist, sound-designer, compositor, logo-designer,
                           business-kit-designer, quality-reviewer,
                           trend-analyst, community-manager]
                       closedIn:
@@ -871,8 +873,8 @@ tools:
                       social-media-manager, performance-lead, seo-specialist,
                       ppc-specialist, cro-specialist, crm-email-specialist,
                       costing-analyst, web-developer, marketing-analyst,
-                      generation-specialist, film-editor, colourist,
-                      sound-designer, compositor, logo-designer,
+                      generation-specialist, film-producer, film-editor,
+                      colourist, sound-designer, compositor, logo-designer,
                       business-kit-designer, quality-reviewer, trend-analyst,
                       community-manager]
                   - type: object
@@ -1464,10 +1466,10 @@ tools:
                 gulf-reader, social-media-manager, performance-lead,
                 seo-specialist, ppc-specialist, cro-specialist,
                 crm-email-specialist, costing-analyst, web-developer,
-                marketing-analyst, generation-specialist, film-editor,
-                colourist, sound-designer, compositor, logo-designer,
-                business-kit-designer, quality-reviewer, trend-analyst,
-                community-manager]
+                marketing-analyst, generation-specialist, film-producer,
+                film-editor, colourist, sound-designer, compositor,
+                logo-designer, business-kit-designer, quality-reviewer,
+                trend-analyst, community-manager]
             - type: string
               const: person
         reason:
@@ -2838,9 +2840,10 @@ tools:
               gulf-reader, social-media-manager, performance-lead,
               seo-specialist, ppc-specialist, cro-specialist,
               crm-email-specialist, costing-analyst, web-developer,
-              marketing-analyst, generation-specialist, film-editor, colourist,
-              sound-designer, compositor, logo-designer, business-kit-designer,
-              quality-reviewer, trend-analyst, community-manager]
+              marketing-analyst, generation-specialist, film-producer,
+              film-editor, colourist, sound-designer, compositor, logo-designer,
+              business-kit-designer, quality-reviewer, trend-analyst,
+              community-manager]
         artifacts:
           maxItems: 24
           type: array
@@ -2947,9 +2950,9 @@ tools:
             gulf-reader, social-media-manager, performance-lead, seo-specialist,
             ppc-specialist, cro-specialist, crm-email-specialist,
             costing-analyst, web-developer, marketing-analyst,
-            generation-specialist, film-editor, colourist, sound-designer,
-            compositor, logo-designer, business-kit-designer, quality-reviewer,
-            trend-analyst, community-manager]
+            generation-specialist, film-producer, film-editor, colourist,
+            sound-designer, compositor, logo-designer, business-kit-designer,
+            quality-reviewer, trend-analyst, community-manager]
         artifact:
           type: string
           enum: [proposal, security-questionnaire-answers, client-brief,
@@ -3010,9 +3013,10 @@ tools:
               gulf-reader, social-media-manager, performance-lead,
               seo-specialist, ppc-specialist, cro-specialist,
               crm-email-specialist, costing-analyst, web-developer,
-              marketing-analyst, generation-specialist, film-editor, colourist,
-              sound-designer, compositor, logo-designer, business-kit-designer,
-              quality-reviewer, trend-analyst, community-manager]
+              marketing-analyst, generation-specialist, film-producer,
+              film-editor, colourist, sound-designer, compositor, logo-designer,
+              business-kit-designer, quality-reviewer, trend-analyst,
+              community-manager]
         agenda:
           type: string
           minLength: 1
@@ -3172,8 +3176,8 @@ tools:
                       social-media-manager, performance-lead, seo-specialist,
                       ppc-specialist, cro-specialist, crm-email-specialist,
                       costing-analyst, web-developer, marketing-analyst,
-                      generation-specialist, film-editor, colourist,
-                      sound-designer, compositor, logo-designer,
+                      generation-specialist, film-producer, film-editor,
+                      colourist, sound-designer, compositor, logo-designer,
                       business-kit-designer, quality-reviewer, trend-analyst,
                       community-manager]
                   - type: object
@@ -3256,9 +3260,9 @@ tools:
                   performance-lead, seo-specialist, ppc-specialist,
                   cro-specialist, crm-email-specialist, costing-analyst,
                   web-developer, marketing-analyst, generation-specialist,
-                  film-editor, colourist, sound-designer, compositor,
-                  logo-designer, business-kit-designer, quality-reviewer,
-                  trend-analyst, community-manager]
+                  film-producer, film-editor, colourist, sound-designer,
+                  compositor, logo-designer, business-kit-designer,
+                  quality-reviewer, trend-analyst, community-manager]
               why:
                 type: string
                 minLength: 1
@@ -3277,8 +3281,8 @@ tools:
 - Group: creative
 - You report to: `managing-director`
 - You manage: `graphic-designer`, `copywriter`, `arabic-editor`, `gulf-reader`,
-  `generation-specialist`, `film-editor`, `colourist`, `sound-designer`,
-  `compositor`, `logo-designer`, `business-kit-designer`
+  `generation-specialist`, `film-producer`, `film-editor`, `colourist`,
+  `sound-designer`, `compositor`, `logo-designer`, `business-kit-designer`
 - Your pack: `skills/creative-director/SKILL.md`
 - You make: `brand-guidelines`, `creative-direction`, `creative-brief`,
   `review-decision`
@@ -3301,7 +3305,8 @@ tools:
   - needs first when the client bought a logo alone: `logo-routes` (signed-off)
   - hands off to: `graphic-designer`, `copywriter`, `social-media-manager`,
     `web-developer`, `generation-specialist`, `film-editor`, `sound-designer`,
-    `community-manager`, `colourist` (one Hand-off row for each)
+    `community-manager`, `colourist`, `film-producer` (one Hand-off row for
+    each)
   - feeds: `copy-deliverable`
   - released: yes, a person releases this kind of document
 - `creative-direction`: Campaign concepts and creative direction
@@ -3316,8 +3321,8 @@ tools:
     (draft)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - needs first when the client writes Arabic: `arabic-brand-sheet` (signed-off)
-  - hands off to: `copywriter`, `graphic-designer`, `social-media-manager` (one
-    Hand-off row for each)
+  - hands off to: `copywriter`, `graphic-designer`, `social-media-manager`,
+    `film-producer` (one Hand-off row for each)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `creative-brief`: Creative brief for one asset or campaign
@@ -3333,7 +3338,7 @@ tools:
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - needs first when the client writes Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `generation-specialist`,
-    `film-editor`, `sound-designer` (one Hand-off row for each)
+    `film-editor`, `sound-designer`, `film-producer` (one Hand-off row for each)
   - feeds: none
   - released: no, this kind of document is never released
 - `review-decision`: Sign-off or decline note with reasons

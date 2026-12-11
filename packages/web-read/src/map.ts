@@ -44,9 +44,10 @@ export async function map(url: string, o: MapOptions = {}):
       found.add(a);
     }
   }
-  const page = await read(url, { ...o, onlyMain: false })
-    .catch((e: Error) => { notes.push(`start page: ${e.message}`);
-      return null; });
+  const page = o.sitemapOnly ? null
+    : await read(url, { ...o, onlyMain: false })
+      .catch((e: Error) => { notes.push(`start page: ${e.message}`);
+        return null; });
   for (const l of page?.links ?? []) found.add(l.href);
   const w = o.search?.toLowerCase();
   const urls = [...found].filter((a) => {

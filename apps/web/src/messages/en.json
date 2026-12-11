@@ -566,6 +566,30 @@
       "pdf": "Invoice (PDF)",
       "month": "{month}",
       "open": "Lines"
+    },
+    "revise": {
+      "unpaid": "This month is not paid yet. {month} shows once it is.",
+      "minor": "Ask for a small change",
+      "left": "{n} left",
+      "quick": "Quick choices",
+      "q": {
+        "femaleVoice": "Female voice",
+        "maleVoice": "Male voice",
+        "music": "Music",
+        "colour": "A colour",
+        "words": "A word",
+        "cut": "A cut"
+      },
+      "box": "What to change",
+      "boxHint": "What part should we change?",
+      "sendMinor": "Send the change",
+      "minorUsed": "The small change is used. More needs a change order.",
+      "full": "Ask for a full rework",
+      "fullLeft": "{n} left of {of} pieces this month",
+      "fullBox": "What is the new idea?",
+      "fullHint": "Say the new idea, or what new footage you want.",
+      "sendFull": "Ask for a full rework",
+      "fullUsed": "No full rework is left here. More needs a change order."
     }
   },
   "signup": {

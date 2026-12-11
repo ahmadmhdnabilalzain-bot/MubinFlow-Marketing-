@@ -7,7 +7,7 @@ write "Not applicable:" and why; where it is not yet known write "Not
 known:" and how it will be found. A header line that cannot be filled
 yet (the sign-off) is left out, and the matter is a row of Open items.
 Playbook: [plan a media piece before money is
-spent](../playbooks/plan-a-media-piece.md). Examples follow this block
+spent](../playbooks/write-the-production-plan.md). Examples follow this block
 heading for heading.
 
 ```
@@ -15,7 +15,7 @@ heading for heading.
 
 - Client: client name
 - Version: v<n>, YYYY-MM-DD
-- Author: `graphic-designer`
+- Author: `film-producer`
 - Status: draft | in review | changes requested | signed off | superseded
 - Built from: `creative-brief` v<n> (required); `video-brief` v<n>
   (required when the piece is a video, signed off);

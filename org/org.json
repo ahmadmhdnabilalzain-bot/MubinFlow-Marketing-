@@ -84,6 +84,7 @@
         "arabic-editor",
         "gulf-reader",
         "generation-specialist",
+        "film-producer",
         "film-editor",
         "colourist",
         "sound-designer",
@@ -219,6 +220,15 @@
     {
       "id": "generation-specialist",
       "title": "Generation Specialist",
+      "group": "creative",
+      "reportsTo": "creative-director",
+      "manages": [],
+      "pipelineAgent": null,
+      "placedBy": "lead"
+    },
+    {
+      "id": "film-producer",
+      "title": "Producer-Director",
       "group": "creative",
       "reportsTo": "creative-director",
       "manages": [],

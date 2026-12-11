@@ -1,0 +1,31 @@
+# Checklist: production plan
+
+Before a `production-plan` goes to review and to the Creative Director.
+Each item passes or fails on the evidence named. A fail is fixed or
+written in Open items.
+
+## Frame
+1. Every piece has an id, a kind and its destinations. Evidence: the
+   Piece and Destinations rows.
+2. Every part has a route (generate, film, composite) with the reason.
+   Evidence: the route rows.
+3. No part is left to a model that cannot hold it (lettering, logos,
+   Arabic, a product's face). Evidence: the route reasons.
+
+## Money
+4. Every paid step is declared with kind, provider, estimate and request
+   sheet. Evidence: the steps table.
+5. The steps' estimates sum to the piece's estimate. Evidence: the sum.
+6. Every shot class has an attempt budget. Evidence: the budget rows.
+
+## Rights and people
+7. Each person, place, track, font and clip has a rights row. Evidence:
+   the rights table.
+8. Each task has an agent or a person and an owner. Evidence: the
+   Who does what table.
+
+## Score
+9. The plan score is shown with evidence for each line. Evidence: the
+   score table and its gates.
+10. No claim of compliance, certification or regulator acceptance.
+    Evidence: a search of the plan text.

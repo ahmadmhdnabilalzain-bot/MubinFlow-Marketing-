@@ -112,7 +112,8 @@
         "sound-designer",
         "film-editor",
         "community-manager",
-        "generation-specialist"
+        "generation-specialist",
+        "film-producer"
       ],
       "signOff": "creative-director"
     },
@@ -469,7 +470,8 @@
         "film-editor",
         "sound-designer",
         "community-manager",
-        "colourist"
+        "colourist",
+        "film-producer"
       ],
       "signOff": "account-manager",
       "reviewers": [
@@ -485,7 +487,8 @@
       "consumers": [
         "copywriter",
         "graphic-designer",
-        "social-media-manager"
+        "social-media-manager",
+        "film-producer"
       ],
       "signOff": "account-manager"
     },
@@ -500,7 +503,8 @@
         "graphic-designer",
         "generation-specialist",
         "film-editor",
-        "sound-designer"
+        "sound-designer",
+        "film-producer"
       ],
       "signOff": null
     },
@@ -578,7 +582,7 @@
       "name": "Plan for a media piece before money is spent",
       "stage": "production",
       "inProduct": true,
-      "producer": "graphic-designer",
+      "producer": "film-producer",
       "consumers": [
         "social-media-manager",
         "creative-director",
@@ -589,6 +593,7 @@
       "signOff": "creative-director",
       "reviewers": [
         "social-media-manager",
+        "graphic-designer",
         "generation-specialist",
         "film-editor"
       ]
@@ -722,7 +727,8 @@
       "consumers": [
         "graphic-designer",
         "copywriter",
-        "film-editor"
+        "film-editor",
+        "film-producer"
       ],
       "signOff": "creative-director",
       "reviewers": [

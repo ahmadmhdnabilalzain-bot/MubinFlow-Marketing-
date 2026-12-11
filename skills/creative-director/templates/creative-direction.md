@@ -91,6 +91,6 @@ agent id or a named person's role; due YYYY-MM-DD.
 ## Hand-off
 | To | What they do next | By |
 |---|---|---|
-`copywriter`, `graphic-designer`, `social-media-manager`: what each
-does next; YYYY-MM-DD.
+`copywriter`, `graphic-designer`, `social-media-manager`,
+`film-producer`: what each does next; YYYY-MM-DD.
 ```

@@ -33,6 +33,10 @@ export type MarketingOrchestratorDeps = {
   run: MarketingRunCapability;
   tools: MarketingToolHostFactory;
   meter: Pick<MarketingMeter, "mayAttempt" | "recordCost">;
+  /** Asked before a step that spends; unpaid month: the step waits.
+   * Unset: no payment gate (tests of other things). */
+  maySpend?: (client: string, month: string) =>
+    Promise<{ ok: true } | { ok: false; reason: string }>;
   /** Approved lessons shown at a task's start; none if unset. */
   lessons?: MarketingLessonStore;
 };
