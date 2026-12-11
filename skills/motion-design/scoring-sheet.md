@@ -2,7 +2,7 @@
 
 **This sheet scores motion work only. It is not a score of the piece.**
 A finished piece is judged against reference pieces from the five leading
-companies of the client's field by someone who did not make it
+companies of the client's field by blind model viewers that did not make it
 (`docs/standards/quality-bar.md`); until that comparison is made the
 piece has no score for craft, however high the lines below are. A
 motion line at 8 says the lettering, timing or layout met its measures;
@@ -188,4 +188,4 @@ note says so.
 Add the scored lines. A line not scored is removed and the total is read
 as a share of the points of the lines scored. The total is a measure of
 the motion work. The piece's score is the quality bar's, made by a
-reviewer who did not make it, with the reference comparison.
+reviewer agent who did not make it, with the reference comparison.

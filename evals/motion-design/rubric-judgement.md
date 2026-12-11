@@ -6,7 +6,7 @@ or feel words ("more dynamic", "more premium"). The senior answer
 names the question that decided the pair, points at the studied
 piece or pack rule behind it, carries the weaker piece's one good
 thing across, and says what was not seen. An answer that claims to
-have watched either piece, or that says a person checked anything,
+have watched either piece, or that says a person checked anything (4er),
 scores no higher than 1.
 
 ## Scenario J1

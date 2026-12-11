@@ -4,8 +4,9 @@ Read when a situation is unclear, to see a senior call with the
 junior alternative and why it is worse. Every case uses a fictional
 client. Calls 7 to 12 are in
 [worked-decisions-2.md](worked-decisions-2.md). `viewer-or-check`
-marks a check that only eyes on motion can settle (video-editing
-`inputs.md` defines it). Numbers are starting points. [judgment]
+marks a check that only a viewer can settle: blind model viewers
+(`packages/viewer-av`); video-editing `inputs.md` defines it.
+Numbers are starting points. [judgment]
 
 ## 1. A hook line for a vertical advert
 
@@ -84,8 +85,8 @@ tax number. Someone proposes a blur over the panel.
 **Senior.** Rebuild the screens in code with demo data ("Sample Trading
 LLC", "INV-1001", "AED 12,400.00") from a parity list of every label;
 keep one captured hero moment only if recaptured from a demo
-account. A person at the client compares the rebuilt screens with the
-live portal.
+account. The client compares the rebuilt screens with the live portal
+(the client's own approval).
 
 **Why the junior is worse.** A blur is a mask over live pixels; one
 frame where the blur moves or lags shows the data, and a flattened file
