@@ -23,8 +23,9 @@ vec3 n=normalize(vN+vec3((uPointer-.5)*.5*uMotion,0.));
 float f=1.-clamp(dot(n,normalize(vV)),0.,1.);
 float th=f*uShift+fbm(uv*3.+uTime*.05*uMotion)*uSwirl;
 vec3 film=.5+.5*cos(6.28318*(th+vec3(0.,.33,.67)));
+film=mix(vec3(dot(film,vec3(.33))),film,.55);
 float k=pow(f,uPower);
-vec3 c=mix(uBase,film,.35+.65*k);
+vec3 c=mix(uBase,film,.12+.88*k);
 c+=film*pow(f,uPower*2.)*.5;
 return vec4(c,1.);}`,
 });
@@ -50,9 +51,10 @@ float g=step(.985,hash(vec2(floor(uv.y*40.),floor(uTime*6.*uMotion))));
 float x=uv.x+g*uGlitch*.08;
 float ph=(x+uv.y)*uBands*.2+tilt.x*3.+tilt.y*2.+vN.x*1.5;
 vec3 rb=.5+.5*cos(6.28318*(ph+vec3(0.,.33,.67)));
+rb=mix(vec3(dot(rb,vec3(.33))),rb,.6);
 float sc=1.-uScan*(.5+.5*sin(uv.y*uRes.y*1.2));
 float fr=pow(1.-clamp(dot(normalize(vN),normalize(vV)),0.,1.),2.);
-vec3 c=mix(uTint,rb,.55+.4*fr)*sc;
+vec3 c=mix(uTint,rb,.3+.5*fr)*sc;
 c+=vec3(.9)*smoothstep(.96,1.,sin(ph*2.))*.25;
 return vec4(c,1.);}`,
 });
