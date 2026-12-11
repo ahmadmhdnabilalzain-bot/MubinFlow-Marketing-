@@ -231,9 +231,12 @@ describe("3D scene blocks", () => {
     for (const n of live) {
       await p.evaluate((k) => document.getElementById("b-" + k)!
         .scrollIntoView(), n);
-      await p.waitForFunction((k) =>
-        (window as never as { __scenes: Blocks }).__scenes[k]!.frames() > 3,
-      n);
+      // A block that steps down to static stops drawing: that is an
+      // accepted end, so wait for frames or for the step.
+      await p.waitForFunction((k) => {
+        const b = (window as never as { __scenes: Blocks }).__scenes[k]!;
+        return b.frames() > 3 || b.form() !== "full";
+      }, n);
       const r = await p.evaluate((k) => { const b = (window as never as
         { __scenes: Blocks }).__scenes[k]!;
         return { ms: b.frameMs(), budget: b.budgetMs(), steps: b.steps(),
