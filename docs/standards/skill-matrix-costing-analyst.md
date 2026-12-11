@@ -1,14 +1,16 @@
 # Skill matrix: the costing analyst
 
-Version 1, 2026-12-11. Owner directions: `LEDGER.md` 4en (mastery, a
+Version 2, 2026-12-11 (round 58 finishing pass).
+Owner directions: `LEDGER.md` 4en (mastery, a
 measured proof per skill), 4ch (price is five times API cost) and 4cl
 (no minimum price). The shape is the one in `skill-matrix-web.md`;
 read its "How to read it".
 
 ## How to read it
 
-Seven fields per row: Mastery, Proof task, Measured by, Pass line,
-State, Backed by, and Gap for any row not built. `built` means a proof
+Eight fields per row: Mastery, Proof task, Measured by, Pass line,
+State, Taught in (the pack files that teach it), Backed by, and
+Gap for any row not built. `built` means a proof
 could be run today with the tool named and its pass line read from the
 output. Knowledge in a pack alone is at most `partly built`.
 Reference standards are public methods, read for technique only.
@@ -51,6 +53,8 @@ Built: 4 rows. Partly built: 7. Not built: 1. Rows: 12.
 - Pass line: total equals 5 times the sheet to the fil; 0 fils lost
   or gained across lines; a piece with no cost is refused.
 - State: built
+- Taught in: SKILL.md (principle 5), frameworks/method-and-formula.md,
+  frameworks/pass-through-lines.md
 - Backed by: packages/engine/src/marketing/proposal-price.ts,
   packages/engine/tests/marketing/proposal.test.ts,
   skills/costing-analyst/frameworks/method-and-formula.md
@@ -68,6 +72,7 @@ Built: 4 rows. Partly built: 7. Not built: 1. Rows: 12.
 - Pass line: the missing rate answers "not known" with no figure; the
   row older than the stale limit is named as stale; 0 invented rates.
 - State: built
+- Taught in: frameworks/rate-card.md, playbooks/refresh-rate-card.md
 - Backed by: packages/engine/src/marketing/rates-table.ts,
   packages/engine/src/marketing/cost-parts.ts,
   packages/engine/tests/marketing/rates-table.test.ts,
@@ -85,6 +90,7 @@ Built: 4 rows. Partly built: 7. Not built: 1. Rows: 12.
 - Pass line: 5 of 5 rates carry a unit, a date and an address; the
   rates equal the estimate call's figure where one exists.
 - State: partly built
+- Taught in: tools.md, sources.md, playbooks/refresh-rate-card.md
 - Backed by: packages/web-read/src/read.ts,
   skills/costing-analyst/sources.md,
   skills/costing-analyst/playbooks/refresh-rate-card.md
@@ -102,6 +108,8 @@ Built: 4 rows. Partly built: 7. Not built: 1. Rows: 12.
 - Pass line: parts add to the row total with 0 difference; retries
   are shown as their own line; a row with a part missing is refused.
 - State: partly built
+- Taught in: frameworks/retries-and-rejects.md, frameworks/token-budgets.md,
+  frameworks/deliverable-to-service-map.md
 - Backed by: packages/engine/src/marketing/cost-parts.ts,
   packages/engine/tests/marketing/cost-parts.test.ts,
   skills/costing-analyst/frameworks/retries-and-rejects.md,
@@ -120,6 +128,7 @@ Built: 4 rows. Partly built: 7. Not built: 1. Rows: 12.
 - Pass line: shares add to the whole with 0 fils over or short; the
   same input gives the same shares twice; an empty set of lines spreads nothing.
 - State: built
+- Taught in: frameworks/shared-and-fixed-costs.md
 - Backed by: packages/engine/src/marketing/cost-spread.ts,
   packages/engine/tests/marketing/cost-spread.test.ts,
   skills/costing-analyst/frameworks/shared-and-fixed-costs.md
@@ -136,6 +145,10 @@ Built: 4 rows. Partly built: 7. Not built: 1. Rows: 12.
 - Pass line: the second reader's total equals the sheet to the fil
   for 3 of 3 packages; every line names its rate and date.
 - State: partly built
+- Taught in: playbooks/estimate-a-package.md, playbooks/cost-the-post-mix.md,
+  playbooks/estimate-from-an-inquiry.md,
+  frameworks/service-route-lines.md, examples/, templates/,
+  checklists/cost-sheet-checks.md
 - Backed by: skills/costing-analyst/playbooks/estimate-a-package.md,
   skills/costing-analyst/playbooks/cost-the-post-mix.md,
   skills/costing-analyst/examples/package-daily.md,
@@ -154,6 +167,7 @@ Built: 4 rows. Partly built: 7. Not built: 1. Rows: 12.
 - Pass line: rounded once; the two totals differ by 0 fils; the rate
   and its date are on the sheet.
 - State: partly built
+- Taught in: frameworks/currency-and-rounding.md, uae.md
 - Backed by: skills/costing-analyst/frameworks/currency-and-rounding.md,
   packages/engine/src/marketing/money-views.ts
 - Gap: the conversion exists and is exact: `marketingUsdToFils` turns
@@ -171,6 +185,7 @@ Built: 4 rows. Partly built: 7. Not built: 1. Rows: 12.
 - Pass line: the run cost totals by role, document and stage equal the
   log to the micro-dollar; every line over 10 percent is named.
 - State: partly built
+- Taught in: playbooks/monthly-variance-check.md, tools.md
 - Backed by: tools/run-costs.mjs, tools/run-costs.test.mjs,
   skills/costing-analyst/playbooks/monthly-variance-check.md
 - Gap: the tool reads cost; it does not compare with a sheet or flag a
@@ -189,6 +204,8 @@ Built: 4 rows. Partly built: 7. Not built: 1. Rows: 12.
   a double sale
   are each refused.
 - State: partly built
+- Taught in: not taught: playbooks/monthly-variance-check.md does not call
+  the margin function; SKILL.md bars a margin of the agent's own
 - Backed by: packages/engine/src/marketing/agency-margin.ts,
   packages/engine/tests/marketing/agency-margin.test.ts,
   skills/costing-analyst/playbooks/monthly-variance-check.md
@@ -207,6 +224,8 @@ Built: 4 rows. Partly built: 7. Not built: 1. Rows: 12.
 - Pass line: lines, boosting, services and VAT agree to the fil; no
   float drift; net plus tax equals gross.
 - State: built
+- Taught in: not taught: uae.md says only that VAT is added by the proposal;
+  SKILL.md bars costs and multipliers from client sight
 - Backed by: packages/signup/src/money.ts,
   packages/signup/src/tiers.ts,
   packages/signup/tests/parts.test.ts,
@@ -226,6 +245,8 @@ Built: 4 rows. Partly built: 7. Not built: 1. Rows: 12.
 - Pass line: impressions work at all three rates; a rate giving neither
   is refused; segments never mix; a lapsed quote is refused.
 - State: partly built
+- Taught in: not taught: frameworks/pass-through-lines.md keeps ad spend at
+  cost and out of the total; rate planning sits in the buying pack
 - Backed by: packages/engine/src/marketing/rates-reach.ts,
   packages/engine/src/marketing/rates-table.ts,
   packages/engine/tests/marketing/rates-table.test.ts,
@@ -245,6 +266,7 @@ Built: 4 rows. Partly built: 7. Not built: 1. Rows: 12.
 - Pass line: every benchmark has a source, a date and a unit; the
   package is placed above, inside or below the range with the figure.
 - State: not built
+- Taught in: not taught: sources.md lists provider price pages only
 - Backed by: skills/costing-analyst/sources.md
 - Gap: the pack lists provider price pages only; no benchmark source,
   no reading tool, no placement check. M.
