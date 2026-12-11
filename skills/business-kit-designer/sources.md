@@ -106,3 +106,56 @@ those opened again for this pack are listed.
 - tier: P
 - supports: version 1.5.4, licence MIT; one candidate QR encoder, which
   the writer package still has to vet
+
+## S12
+- title: Business cards gallery (DesignRush best designs)
+- publisher: DesignRush
+- url: https://www.designrush.com/best-designs/print/business-cards
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: The gallery answered the real browser and the plain reader with a
+  block page (HTTP 403) on 2026-12-11. Not read, not worked around.
+  Its robots file also disallows its filter queries. No pattern
+  relies on it.
+
+## S13
+- title: Business card design ideas by industry
+- publisher: VistaPrint hub
+- url: https://www.vistaprint.com/hub/business-card-design-ideas
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: Industry techniques: kraft stock, foil, soft-touch, spot gloss,
+  loyalty and appointment cards, QR, mini and square cards, bleed
+  0.125 in.
+
+## S14
+- title: Unique business cards: 38 ideas
+- publisher: VistaPrint hub
+- url: https://www.vistaprint.com/hub/unique-business-cards
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: Mascots, colour rules, shapes, textured stocks, phygital QR and
+  NFC, print rules for emboss and die cut.
+
+## S15
+- title: Business card layout tips
+- publisher: VistaPrint hub
+- url: https://www.vistaprint.com/hub/business-card-layout
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: Hierarchy, contrast ratio 4.5 to 1, QR placement, sizes, bleed and
+  safe zone, CMYK.
+
+## S16
+- title: 10 types of business cards
+- publisher: VistaPrint hub
+- url: https://www.vistaprint.com/hub/best-types-of-business-cards
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: Appointment, magnetic, loyalty, QR, NFC, digital, eco and mini
+  cards.

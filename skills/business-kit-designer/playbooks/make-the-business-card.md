@@ -20,27 +20,31 @@ sheet, the QR choice.
 2. Choose the sides: front in the first language, back in the other; or
    one side in both with the services on the back. Done when each side
    has a job.
-3. Set the parts: name, title, company, phone, email, web, the mark and
+3. Pick two patterns from the client's category in the
+   [card library](../frameworks/card-library.md), before any drawing;
+   they differ in one clear way, and each "Not for" line is read
+   against the client. Done when the two ids are in the job note.
+4. Set the parts: name, title, company, phone, email, web, the mark and
    an optional QR. Done when every line is copied from the sheet with its
    status `confirmed by client`.
-4. Type minimums: contact lines 7 pt, the legal line 6 pt [judgment],
+5. Type minimums: contact lines 7 pt, the legal line 6 pt [judgment],
    and the identity guide's smallest size for the mark. Arabic needs a
    size where dots stay open; test a proof at actual size. Done when a
    printed or 1:1 screen proof reads without effort.
-5. QR, if chosen: follow [vCard and QR](make-the-vcard-and-qr.md);
+6. QR, if chosen: follow [vCard and QR](make-the-vcard-and-qr.md);
    20 mm minimum on a card, quiet zone four modules [judgment]. Done when
    a scan test on two phones passes.
-6. Build one master per language and a data-driven set per person from
+7. Build one master per language and a data-driven set per person from
    the sheet, so a new person is a new row, not a new design. Done when
    the master changes once and every card follows.
-7. Print finish options go to the printer, not a guess: stock 300 to 400
+8. Print finish options go to the printer, not a guess: stock 300 to 400
    gsm, matt or soft-touch, spot UV, foil, edge paint [judgment]. Foil
    or emboss on Arabic under 8 pt is refused. Done when each finish is
    asked of the printer in writing.
-8. Export: print PDF with bleed and marks from the brand kit's print
+9. Export: print PDF with bleed and marks from the brand kit's print
    code, a web PNG for sharing, the vCard, and the editable source. Done
    when the preflight report is saved.
-9. Proof each person's card: every contact line matches the sheet
+10. Proof each person's card: every contact line matches the sheet
    character by character. Done when a second pass, not yours, ticks
    each line.
 
