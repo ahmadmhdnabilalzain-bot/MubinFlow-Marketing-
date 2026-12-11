@@ -37,11 +37,15 @@ as unread in the files. Metric definitions live in
 
 This pack gives practice, not permission. An agent reads consoles and
 reports, drafts listings, keyword sheets, creative briefs, event plans
-and message copy, and prepares them for a person's release. It does
-not submit an app version, publish a listing, an event or a test,
-start or change paid campaigns, send push or messages, or accept a
-tracking or data declaration. Inside a standing release (named
-limits, owner, end date) it may apply the changes the release lists.
+and message copy, and prepares them for release. Arabic text is
+checked by `packages/arabic-check` and the reader panel
+(`packages/reader-panel`), and the work is "checked by automated
+readers". Submitting an app version, publishing a listing, an event
+or a test, starting or changing paid campaigns, sending push or
+messages, and accepting a tracking or data declaration wait for the
+client's release (release level, LEDGER 4a; the owner's where the
+money or the brand is the agency's own). Inside a standing release
+(named limits, owner, end date) it may apply the changes the release lists.
 It may pause spend it owns as a safe stop and must log it; starting
 again is a release.
 

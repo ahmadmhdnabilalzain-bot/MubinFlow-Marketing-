@@ -57,8 +57,13 @@ given its finishing pass in round 58 (2026-12-11).
 - The skill matrix `docs/standards/skill-matrix-app.md` measures the
   MubinFlow web app, not this pack, so it was not rewritten (reported
   to the lead).
-- Lines where the pack says a person reads, releases or reviews
-  something, left as written: `SKILL.md:40` and
-  `launch-and-audit-playbook.md:40` ("a person's release"),
-  `store-listing.md:78` (an Arabic editor reads the title),
-  `uae-app-sectors.md:43` (a compliance owner reviews claims).
+- Round 59: the person lines were reworded under decision 4er:
+  `SKILL.md:40`, `launch-and-audit-playbook.md:40`, `store-listing.md:78`
+  and `uae-app-sectors.md:43` now name `packages/arabic-check`,
+  `packages/reader-panel` or "checked by automated readers". Release of
+  spend, publishing and sends is the client's yes.
+- `docs/standards/skill-matrix-app-marketing.md` now measures this
+  pack (16 rows, each with a "Taught in" field); `skill-matrix-app.md`
+  still measures the web app.
+- Questions Q41 to Q46 added for `aso-keywords.md`, `uae-app-sectors.md`
+  and `launch-and-audit-playbook.md`.

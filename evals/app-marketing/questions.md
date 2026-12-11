@@ -207,3 +207,38 @@ A trial test shows more trial starts and less revenue. What went wrong?
 Starts were read instead of paid conversion and first-renewal rate; a
 trial test is only read after the first charge. File:
 paywalls-and-upgrade-screens.md.
+
+### Q41
+A keyword sheet puts the same word in the name, the subtitle and the 100
+character field. What is wrong and what is the fix?
+Repeated words waste space; assign each term once, highest relevance to name
+and subtitle, the next tier to the field. File: aso-keywords.md.
+
+### Q42
+How long before a rank change after a keyword release is read, and why?
+Read rank and impressions after 14 days; a change inside seven days is
+noise. File: aso-keywords.md.
+
+### Q43
+Which event sets the goal for a fintech app, and which claims may the
+agency not state without a source?
+Install-to-verified account, not install; rates, returns and approval
+times. Claims are checked by automated readers. File: uae-app-sectors.md.
+
+### Q44
+A client asks to aim at iOS because iOS users spend more. What does the
+pack say to do first?
+Statcounter shows Android at 82.04 per cent of November 2026 mobile web
+page views; check the client's own store analytics before choosing a
+platform to lead. File: uae-app-sectors.md.
+
+### Q45
+What must wait for the client's yes in a launch, and what checks Arabic text?
+All spend, publishing and sends wait for the client's yes; Arabic is checked
+by `packages/arabic-check` and `packages/reader-panel`. File:
+launch-and-audit-playbook.md.
+
+### Q46
+Why does soft launch come before scale, and where and how long is it?
+Day-1 and day-7 retention by source must be read first; UAE only, small
+budget, 2 weeks. File: launch-and-audit-playbook.md.
