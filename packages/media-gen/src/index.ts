@@ -271,3 +271,12 @@ export {
 export {
   HF_CONNECTOR_ONLY, HF_TOOLS, isConnectorOnly,
 } from "./hf-tool-index";
+export { BYTEPLUS_PRICES, BYTEPLUS } from "./prices-byteplus";
+export { estimateSeedream, makeSeedream, SeedreamInput }
+  from "./byteplus-image";
+export type { SeedreamRequest } from "./byteplus-image";
+export { estimateSeedance, makeSeedance, SeedanceInput }
+  from "./byteplus-film";
+export type { SeedanceRequest } from "./byteplus-film";
+export { openByteplusKey } from "./byteplus-common";
+export type { ByteplusCall } from "./byteplus-common";
