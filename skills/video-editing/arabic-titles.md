@@ -107,8 +107,9 @@ Layout when the rule passes: two blocks stacked, the Arabic block above the
 Latin block, each aligned to the edge its direction starts from (Arabic
 right, Latin left), on the same box. Same style and weight; both blocks
 share one in and out. A name card keeps its fixed duration. Keep the same
-message, not necessarily a literal translation; a person fluent in both
-checks that no claim differs.
+message, not necessarily a literal translation; the back-translation reader of
+`reader-panel` checks that no claim differs (checked by automated
+readers).
 
 **Language token**: a file that carries two languages takes the token `bi`
 in the file name, the code the measurement pack's naming conventions list

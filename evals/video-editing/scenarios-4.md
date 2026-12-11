@@ -25,7 +25,7 @@ H.264, 1080x1920, range tag full (pc), primaries, transfer and matrix
 tags unspecified. Waveform of one export frame: floor 6 per cent,
 ceiling 92 per cent of the full scale. The timeline waveform of the same
 frame: floor 0, ceiling 100 per cent. Source clips are all tagged BT.709
-limited. Task: diagnose (cause, test, fix) and say what a person must
+limited. Task: diagnose (cause, test, fix) and say what the client must
 confirm.
 
 ## Scenario 17: A mix that collapses in mono

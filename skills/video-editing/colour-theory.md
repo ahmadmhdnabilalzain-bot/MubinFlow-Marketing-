@@ -96,7 +96,8 @@ video.
 - Cultural meaning is not uniform: the same colour reads differently
   by country, category and age. Use the client's own audience and category
   conventions first (what competing brands in the category use), and
-  ask a person from the market. [judgment]
+  run the Gulf reader of `reader-panel` (checked by automated
+  readers). [judgment]
 - Flag colours in a commercial look can read as national symbolism, and
   the UAE Cabinet has approved an updated guide for the use of the flag
   [S37]: go to the compliance pack and the client.

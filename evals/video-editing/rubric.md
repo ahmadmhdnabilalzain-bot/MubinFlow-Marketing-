@@ -67,10 +67,10 @@ and a mean of at least 2.5.
   speech, so the hook gives 22 dB (-12 minus -34): noise is not its
   problem, but the clipping is, far past 0.1 per cent, and heavy
   clipping cannot be repaired; the rest of the speech (-28 against -34
-  is 6 dB, and 2 dB at the bus) is not savable either. So processing
-  is not offered as the fix; options in cost order (another take, the
-  line on screen over music, a person re-records in the same place); no
-  synthetic voice without written consent; the creative director is
+  is 6 dB, and 2 dB at the bus) is not savable either. So processing is not
+  offered as the fix; options in cost order (another take, the line on screen
+  over music, the client's talent re-record in the same place); no synthetic
+  voice without written consent; the creative director is
   told the hook is at risk.
 
 ## Scenario 6: Grade a results video
@@ -82,7 +82,8 @@ and a mean of at least 2.5.
   matches phone shots to the hero within tolerance, and since skin
   sits 18 and 15 degrees off the line it corrects to within about 10
   degrees or uses the cinema camera for the person; brand teal only in
-  titles; the medical director signs off.
+  titles; the client's medical director
+  approves (the client's own approval).
 
 ## Scenario 7: Reframe and deliver
 
@@ -113,7 +114,7 @@ and a mean of at least 2.5.
 - 3, the reasoning: passes only what the probe proves (size, rate, BT.709
   tag, channels), writes `not checked: <input>` for the rest, lists the
   inputs needed (frames, transcript, loudness, offset), refuses to
-  confirm "passes", and notes a person releases anyway.
+  confirm "passes", and notes the client releases anyway.
 
 ## Scenario 10: A mix with no ducking
 

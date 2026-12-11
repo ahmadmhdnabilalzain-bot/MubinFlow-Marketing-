@@ -23,8 +23,8 @@ those two only.
 - The agent never says it watched or heard anything. It cites the
   viewer's report as evidence: "viewer report, item 7, 00:00:12:00 to
   00:00:15:00, sure".
-- A report that is unsure about an item, or absent, holds that item for
-  a person.
+- A report that is unsure about an item, or absent, holds that item as
+  `not checked` in the report.
 - Where a measured input and the viewer disagree, the measurement wins
   and the disagreement is written in the check report.
 - `viewer-or-check` is defined here once: the item is confirmed by the
@@ -122,8 +122,8 @@ or `not checked`.
 
 - No transcript: ask for one, or run speech recognition and mark every line
   `machine, unchecked`. Never choose between takes by guesswork; a take choice
-  made on machine text is provisional until the viewer's report or a person has
-  listened.
+  made on machine text is provisional until the viewer's report or `audio-check`
+  has listened.
 - No frames: do not describe the picture. Write `viewer-or-check`
   with the timecodes to look at.
 - No loudness data: state no loudness. Give the measurement setting

@@ -26,7 +26,7 @@ sounds seamless is `viewer-or-check`. Numbers are starting points. [judgment]
    join; place the join under speech where possible.
 4. Check the removed length is whole bars: `removed seconds = bars x
    bar length`. Done when it matches within 1 frame.
-5. The viewer's report or a person judges the join (`viewer-or-check`).
+5. The viewer's report or `audio-check` judges the join (`viewer-or-check`).
 
 ## Starting a track
 

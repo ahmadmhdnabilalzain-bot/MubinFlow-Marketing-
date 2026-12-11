@@ -58,7 +58,7 @@ S006 R033 sc6 tk1 00:00:05:00-00:00:11:00 handles 24/24
 
 Definition: the edit written as text before any picture is touched:
 the order of selects with the words and the reason for each position.
-Done when a person who has not seen the footage could read it aloud as
+Done when a blind model reader who has not seen the footage could read it aloud as
 the video, and the total of the planned durations is within 5 per cent
 of the target length. [judgment]
 
