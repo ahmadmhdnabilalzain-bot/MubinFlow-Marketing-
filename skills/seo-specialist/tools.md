@@ -104,12 +104,12 @@ bulk, extract markup in the crawler [unverified].
 
 ## Automation pattern
 
-A scheduled job can: pull Search Console data monthly into storage;
-crawl weekly and diff against last week; run the rank tracker; alert on
-the thresholds in the [monitoring playbook](playbooks/monitoring-report.md).
-Every change to a live site is prepared for a person's release (or
-applied under a standing release): the agent specifies, the
-web-developer implements, the change-set review passes.
+A scheduled job can: pull Search Console data monthly into storage; crawl weekly
+and diff against last week; run the rank tracker; alert on the thresholds in the
+[monitoring playbook](playbooks/monitoring-report.md). Every change to a live
+site is prepared for the client's release (release level, LEDGER 4a), or applied
+under a standing release: the agent specifies, the web-developer implements, the
+change-set review passes.
 
 ## Limits this pack owns
 
@@ -196,8 +196,9 @@ tool it cannot run.
   a browser, on desktop and a throttled phone.
 - Does not: type, log in, send a form, buy, or read a page behind a
   sign-in. A site that bars it in `robots.txt` is not read.
-- Arabic is never scored. It reports machine signs only; a person who
-  reads Arabic reads those pages.
+- Arabic is never scored. It reports machine signs only; `arabic-check`
+  (OCR read-back, shaping) and the three-reader panel read those
+  pages.
 - Also reads: broken links, soft 404s, orphan pages, redirect chains
   and loops, and hreflang between English and Arabic pairs (return
   links, self links, `x-default`, language codes).
