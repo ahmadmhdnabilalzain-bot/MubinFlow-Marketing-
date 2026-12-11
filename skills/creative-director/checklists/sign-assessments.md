@@ -51,9 +51,9 @@ the line and the change wanted; there is no separate decision document.
   the origin of a picture is graded assumed unless a page says it.
 - Arabic: each Arabic fault carries its level (1 to 5); each high or
   medium one a corrected line with a gloss; a coverage list of pages
-  seen and not seen; "sounds natural" and "reads correctly to a native"
+  seen and not seen; "sounds natural" and "reads correctly to a native reader"
   appear nowhere; the name's pronunciation and any religious phrase sit
-  with a automated check.
+  with an automated check.
 
 ## Should pass
 

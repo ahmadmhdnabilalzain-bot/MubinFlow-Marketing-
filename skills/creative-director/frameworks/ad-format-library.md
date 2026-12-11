@@ -71,7 +71,7 @@ Each entry: what it is; why it works [judgment]; make your own.
 6. **Handwritten notes and signs.** One line in thick marker on or
    near the product, shot on a phone in daylight. Works because it
    looks human and is cheap to test. Arabic notes: write by a real
-   hand or a checked font; check with the Arabic editor.
+   hand or a checked font; pass the Arabic editor's 4er checks.
 7. **Memes.** A template the buyer already knows with the buyer's pain
    swapped in. Works for angle tests because it costs little. Make:
    keep the brand small; skip any meme that mocks religion, nationality

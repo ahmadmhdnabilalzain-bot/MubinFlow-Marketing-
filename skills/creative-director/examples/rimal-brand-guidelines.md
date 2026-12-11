@@ -9,7 +9,8 @@
 - Sign-off: `account-manager`, 2026-12-17
 - Client approval: Not known: Layla, founder, due 2026-12-20; proof
   will be her written reply, filed in the account folder
-- Release: Not known: a person releases after client approval, level 1
+- Release: Not known: the client releases after its own approval (release
+  level 1, LEDGER 4a)
 
 This is the working summary set; the full file carries the logo files
 and templates. The copywriter drafted the Voice and messaging

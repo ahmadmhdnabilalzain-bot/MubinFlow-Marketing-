@@ -152,8 +152,8 @@ A body of work is built from the first day, not at the end.
 ## Hold the line on claims
 
 - Never write that a piece has won, been shortlisted or is
-  "award-winning" unless the body's own record shows it and a person
-  has checked it.
+  "award-winning" unless the body's own record shows it and an automated
+  reader has matched the claim to that record.
 - Never state a result the client's data does not show.
 - Do not enter work for an award yourself: entering costs money and
   names the client; the managing director and the client decide.
@@ -170,8 +170,8 @@ A body of work is built from the first day, not at the end.
 
 ## Tools
 
-- Entry kits, categories and dates: the bodies' own sites; a person
-  opens them and gives the agent the current text. The agent cannot
+- Entry kits, categories and dates: the bodies' own sites; the agent reads
+  them with `tools/web.mjs` and quotes the current text. The agent cannot
   enter work, pay fees or submit films.
 - Case film: the film editor cuts it from your script; you judge it
   ([imagery and motion](imagery-motion.md)).

@@ -142,3 +142,12 @@ checked anything here.
 - Left as found: `frameworks/freelancers-studios-talent.md` says
   "a person signs" a talent form; that is a signature on a contract,
   not a check, and is reported rather than changed.
+
+## Round 59: person lines (4er, LEDGER 4a)
+
+- Agency-side person reads, checks and confirmations now name the
+  automated reader, the 4er Arabic checks or the compliance pack.
+- Release stays a release rule: the client releases (release level,
+  LEDGER 4a); nothing became automatic.
+- The talent-form signature (a contract) and the client's own
+  approvals stay.
