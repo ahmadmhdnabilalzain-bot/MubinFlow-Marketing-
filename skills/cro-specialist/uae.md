@@ -153,6 +153,14 @@ specific to conversion craft.
   programme](playbooks/experiment-plan.md)).
 - A rate read in an ordinary week does not carry into Ramadan: say so,
   and read the holdback.
+- The stocking-up weeks before Ramadan (from about three weeks
+  before) change baskets, the cash-on-delivery share and substitution
+  demand: name them as a risk to any rate read before them.
+- For a store with cash on delivery, the refusal-at-the-door rate is
+  a guardrail in every checkout test, with its stop line in points
+  over control and the order count that can see it, and it enters
+  the decision metric as contribution per start after refusals.
+  See the [worked plan](playbooks/experiment-plan.md).
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

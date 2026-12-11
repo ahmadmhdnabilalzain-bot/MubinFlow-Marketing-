@@ -56,19 +56,20 @@ Arabic is draft. The samples below are drafts of this kind.
   once, on the real last day.
 - Preheader adds one fact and is not the subject again.
 
-Cut-off email, Noor & Co. (fictional), for the GCC deadline
-Friday 26 February:
-- AR 1: "اطلبوا قبل الجمعة 26 فبراير لتصلكم هداياكم قبل العيد" /
-  "التوصيل داخل الإمارات لطلبات حتى الجمعة 5 مارس"
-- AR 2: "آخر موعد لطلبات الخليج: الجمعة 26 فبراير" /
-  "مجموعة هدايا العيد جاهزة للطلب"
-- AR 3: "هل هديتكم جاهزة؟ طلبات الخليج حتى الجمعة" /
+Cut-off email, Sadaf Oud (fictional), for the Saudi and Kuwait deadline
+Thursday 25 February (UAE orders close Wednesday 3 March). Arabic lines
+are drafts for the Arabic editor, not for release:
+- AR 1: "اطلبوا قبل الخميس 25 فبراير لتصلكم عطوركم قبل العيد" /
+  "الإمارات: الطلبات حتى الأربعاء 3 مارس"
+- AR 2: "آخر موعد لطلبات السعودية والكويت: الخميس 25 فبراير" /
+  "مجموعة عطور العيد جاهزة للطلب"
+- AR 3: "هل عطركم جاهز؟ طلبات السعودية والكويت حتى الخميس" /
   "بعد هذا التاريخ قد لا تصل قبل العيد"
-- EN 1: "Order by Friday 26 February for GCC delivery before Eid" /
-  "UAE orders close Friday 5 March"
-- EN 2: "Eid gifts: the GCC order cut-off is this Friday" /
+- EN 1: "Order by Thursday 25 February for Saudi and Kuwait delivery
+  before Eid" / "UAE orders close Wednesday 3 March"
+- EN 2: "Eid oud: the Saudi and Kuwait cut-off is this Thursday" /
   "The Eid collection is ready to order"
-- EN 3: "Is your Eid gift sorted? GCC orders close Friday" /
+- EN 3: "Is your Eid oud sorted? Orders close Thursday" /
   "After that, delivery may miss Eid; dates are an estimate"
 
 ## Testing

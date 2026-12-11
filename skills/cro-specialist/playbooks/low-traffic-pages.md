@@ -111,7 +111,12 @@ chat notes.
 
 ## Worked case
 
-See [Tharwa example](../examples/low-traffic-plan-tharwa-advisory.md).
+See [Tharwa example](../examples/low-traffic-plan-tharwa-advisory.md)
+for a services page, and the [Falak example](
+../examples/low-traffic-plan-falak-pottery.md) for a one-person site:
+source-tagged chats, hand-counted calls, a small first-click check, two
+pages recorded for two weeks, a chatbot refusal, a budget line and the
+guarantee-clause reply.
 
 ## Failure modes
 

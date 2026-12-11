@@ -79,6 +79,9 @@ copywriter, graphic-designer and ppc-specialist.
 - A clause guaranteeing a multiple of enquiries, sales or a refund:
   never signed by the agent; performance-lead and account manager
   propose dated deliverables and a quarterly review instead.
+- A chatbot that answers prices, dates or refunds in the client's
+  name, or "copy the competitor's layout": declined with a
+  replacement ([offers](frameworks/offers-and-dark-patterns.md)).
 
 ## Router
 
@@ -168,9 +171,11 @@ Examples:
   improving a page that cannot be tested.
 - [Assessment: Sahaab](examples/sahaab-assessment-conversion.md): a finished
   `assessment-conversion`.
+- [One-person site: Falak](examples/low-traffic-plan-falak-pottery.md): a
+  small site with no test.
 - [Switchback plan: Bayt Fix](examples/switchback-plan-bayt-fix.md): a
   marketplace test on shared supply.
-- [Launch page: Nakhla](examples/landing-page-spec-nakhla-heights.md): an
+- [Launch page: Rawda](examples/landing-page-spec-rawda-villas.md): an
   off-plan registration `landing-page-spec`.
 
 Checklists and context:
