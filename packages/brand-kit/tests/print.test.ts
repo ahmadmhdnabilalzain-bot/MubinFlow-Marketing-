@@ -68,7 +68,9 @@ describe("page geometry and marks", () => {
 });
 
 describe.skipIf(!gs)("PDF/X-3 output through Ghostscript", () => {
-  const pdf = makePrintPdf(job(green), "Test card", prof);
+  // A skipped suite's body still runs while tests are collected.
+  const pdf = gs ? makePrintPdf(job(green), "Test card", prof)
+    : Buffer.alloc(0);
   const text = pdf.toString("latin1");
   it("is marked PDF/X-3 with the profile inside as output intent", () => {
     expect(text).toContain("PDF/X-3:2002");
