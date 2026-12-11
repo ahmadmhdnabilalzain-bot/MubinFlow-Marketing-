@@ -74,8 +74,8 @@ export function standIn(clock: ReturnType<typeof speedClock>,
     try {
       await clock.sleepVirtual(sec * 1000);
       const own = { ...r, dispatch: (tool: string, input: unknown) =>
-        r.dispatch(tool, JSON.parse(JSON.stringify(input ?? null)
-          .replaceAll("demo-bakery", t.client))) };
+        r.dispatch(tool, withBudget(JSON.parse(JSON.stringify(input ?? null)
+          .replaceAll("demo-bakery", t.client)))) };
       return await inner(t).run(own as never);
     } finally {
       c.inside -= 1; seen.delete(t.id);
@@ -83,6 +83,21 @@ export function standIn(clock: ReturnType<typeof speedClock>,
         at, end: clock.ms(), sec });
     }
   } };
+}
+
+/** The client's media budget, which a person gives at set-up: put in
+ * the brief the stand-in submits, so the budget step can open. */
+function withBudget(input: unknown) {
+  const b = (input as { document?: { body?: { budget?:
+    Record<string, unknown>; questionsForClient?: { questions?:
+    { field: string }[] } } } })?.document?.body;
+  if (b?.budget) {
+    b.budget["mediaMonthly"] = "500.00";
+    if (b.questionsForClient) b.questionsForClient.questions =
+      (b.questionsForClient.questions ?? []).filter((q) =>
+        q.field !== "budget.mediaMonthly");
+  }
+  return input;
 }
 
 /** The database, timed: each query's real time, and how many were in
