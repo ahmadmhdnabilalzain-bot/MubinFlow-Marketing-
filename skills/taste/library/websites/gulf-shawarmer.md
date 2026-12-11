@@ -1,15 +1,14 @@
 # Shawarmer
 
-- Link: https://www.shawarmer.com/en
+- Link: https://www.shawarmer.com/en (Arabic at /ar)
 - Kind: restaurant chain, ordering home page
 - Business and audience: a Saudi shawarma chain; hungry customers ordering
   for collection or delivery
-- Source: web search for Saudi restaurant brands; studied for round 52
-- Seen: 2026-12-11. Desktop and phone stills and scroll video, English page
-  only. The Arabic page is reached by a language control the capture tool
-  does not press, and both the /ar address and the address without a
-  language led back to the English page, so the Arabic was not seen and
-  nothing is claimed about it.
+- Source: web search for Saudi restaurant brands; studied for round 52,
+  Arabic added in round 59 after the capture tool was fixed
+- Seen: 2026-12-11. Desktop and phone stills in English and Arabic; English
+  scroll video. The Arabic page was reached through the page's own
+  language link and has its own address.
 
 ## What you see
 
@@ -22,18 +21,28 @@
   red, customer quotes, a store finder that states the number of branches,
   and a strip of social photographs.
 - Type: a tall condensed sans in capitals, often drawn as an outline;
-  plain sans for body.
+  plain sans for body. In Arabic the hero line is stretched with long
+  joining strokes until it is as wide as the Latin capitals, and the
+  section headings are an outlined Arabic face that answers the outlined
+  Latin.
 - Colour: deep pomegranate red, white, and a corner pattern of red, orange
   and yellow tiles cut from a geometric motif.
 - Imagery: real dishes in their boxes; young men in white thobes eating in
   the street in the social strip.
 - Motion: the video shows the hero as a flat grey panel for a moment before
   the film appears, then a plain scroll.
-- Arabic: not seen (see above). Arabic appears only in the logo and one
-  social tile of the English page.
+- Arabic: mirrored, with the same two squares in the same place. The copy
+  is Saudi speech, not formal Arabic: the order button says "order now" as
+  it is said in the street, the heading asks "craving shawarma?" in
+  dialect, and customers are addressed by a nickname made from the brand's
+  name. One heading plays a visual joke, a word struck through so that
+  "the perfect shawarma does not exist" becomes "exists". Dish cards count
+  pieces in Eastern Arabic numerals; the branch count, review dates and
+  phone number use Western ones. The app badges and the social handle stay
+  in Latin.
 - Finish: no consent bar. The store finder showed an empty grey box on the
-  desktop and a working map on the phone. On the phone an app prompt sits
-  at the foot of the hero.
+  desktop in both languages and a working map on the phone, labelled in
+  both scripts. On the phone an app prompt sits at the foot of the hero.
 
 ## The idea
 
@@ -49,6 +58,10 @@ The first screen is the first step of the order.
 - The social strip shows the real customer, dressed as the customer
   dresses.
 - A two-script logo carries Arabic into the English page.
+- The Arabic is written for the customer's ear; it sounds like the brand's
+  social posts, so the page and the feed are one voice.
+- Arabic display type was drawn to match the Latin in width and in
+  outline, so neither language looks like the translation.
 
 ## Why it sells
 
@@ -70,3 +83,8 @@ in the navigation.
 - Give every bilingual page its own address, so each language can be
   linked, shared and checked.
 - Put a picture behind any map so a slow load is not a grey box.
+- For a street-food brand, write the Arabic in the dialect of its city
+  and keep formal Arabic for the legal pages.
+- Match display type across scripts by width and treatment, not only by
+  weight.
+- Choose one numeral system for a page; here two are mixed.
