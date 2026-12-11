@@ -54,8 +54,8 @@ assumption marked.
    base the median, high the best, each times delivered recipients
    per tier. Add WhatsApp on its own line from its own sends.
 4. Target against forecast: divide the target by delivered
-   recipients to find the RPR it needs (AED 9,000,000 over 513,000 is
-   AED 17.54) and compare it with the three sends. If it is several
+   recipients to find the RPR it needs (AED 2,000,000 over 260,000 is
+   AED 7.69) and compare it with the three sends. If it is several
    times the best, say so and call the target a target.
 5. Read at 24 hours, 3 days and 7 days; update the range, never the
    past figures. Last-click credit overstates; the holdout does not.

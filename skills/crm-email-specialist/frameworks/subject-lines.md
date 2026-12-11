@@ -35,6 +35,15 @@ Arabic copy is a separate build by a native writer, requested from
 `copy-deliverable`; the agent never machine-translates and does not
 write copy it cannot check. A reply to a client in Arabic is held to
 the same bar.
+
+The rule when a task asks for Arabic anyway (subject lines, a reply,
+a message): the agent may write a draft in natural Arabic, and marks
+it at the top "draft for the Arabic editor, not for release". The
+draft is never sent, scheduled or given to the client as final
+unread; it goes to the Arabic editor, and the client's authorised user
+releases. No line says anyone has checked it until a dated line from
+the editor exists. The English reply to the client always states which
+Arabic is draft. The samples below are drafts of this kind.
 - Write to be read: a natural sentence in clear standard Arabic
   with Gulf courtesy, not an English sentence in Arabic words.
 - Key noun and date first; the deadline in the first words.

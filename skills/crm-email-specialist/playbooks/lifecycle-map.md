@@ -35,6 +35,80 @@ CRM and ad accounts, the last twelve months of customer or lead data.
    run the [flow go-live](../checklists/flow-go-live.md) check on the
    design. Send to the performance lead.
 
+## Worked: a bilingual Ramadan programme map (Sadaf Oud, fictional)
+
+Sadaf Oud, a perfumer, 44,000 contacts: 24,000 chose Arabic, 14,000
+English, 6,000 have no language stored; 9,800 have a WhatsApp opt-in.
+Programme: Mon 8 Feb to Thu 4 Mar 2027. Courier cut-offs: Saudi
+Arabia and Kuwait Thu 25 Feb; UAE Wed 3 Mar. The sale code ends Thu 4
+Mar. Eid al-Fitr is an estimate (Tue 9 or Wed 10 Mar) until
+announced, so copy says "before Eid" and shows the dates.
+
+Method: one row per flow; every row names trigger, delay, exit,
+channel and the language rule; every flow exits on order or opt-out.
+
+Rows: flow; trigger; delay; exit; channel; language rule.
+
+- W Welcome: sign-up; 0 h, 2 d, 5 d; order or opt-out; email;
+  stored choice.
+- G Gift guide: Mon 8 Feb to the list; once; order or opt-out; email;
+  stored choice.
+- C1 Cut-off, Saudi Arabia and Kuwait: Thu 18, Tue 23, Thu 25 Feb;
+  fixed dates; order; email and WhatsApp marketing; stored choice.
+- C2 Cut-off, UAE: Wed 24 Feb, Mon 1 and Wed 3 Mar; fixed dates;
+  order; email and WhatsApp marketing; stored choice.
+- B Basket: basket event; 1 h, 24 h; order; email; stored choice.
+- O Order update: order paid, shipped; at the event; none; WhatsApp
+  utility; stored choice.
+- E Eid greeting: the announcement; day of; none; email; stored
+  choice.
+
+Method for dates: each cut-off flow sends 7 days, 2 days and on the
+last day; "last chance" appears once, on the real last day of each
+cut-off, never daily; the code and the countdown show real dates.
+The code goes only in marketing messages, never in a utility one.
+
+### Send times by channel and day (Gulf time)
+
+Method: sends follow Ramadan life, not one clock. Email after iftar;
+WhatsApp and SMS promotion inside the 09:00 to 18:00 working rule and
+before the iftar approach; none on Friday prayer time; service
+messages at any hour of the open window. [judgment, test per client]
+
+| Day | Email | WhatsApp marketing | SMS marketing |
+|---|---|---|---|
+| Mon to Thu | 20:30 | 15:30 | 15:30 |
+| Fri | 20:30 (nothing 12:00 to 14:00) | 15:30 | 15:30 |
+| Sat | 20:45 | 15:30 | none |
+| Sun | none promotional | none | none |
+
+Order updates and replies: any hour from 08:00 to 21:00. Frequency:
+at most two marketing messages a week per person across all channels.
+
+### Contacts with no stored language
+
+Method: language is a stored choice, never inferred from a name, a
+country code or a guess.
+
+1. Send in the language of the sign-up page or form they used. Of
+   the 6,000: 3,900 signed up on the Arabic page, 2,100 on the
+   English page (3,900 + 2,100 = 6,000).
+2. Where there is none, use the language of their last reply.
+3. Put a one-tap link ("العربية | English") in the footer and top
+   line of the next message they already consented to; store the
+   answer with its date.
+4. Until answered, nothing promotional in the other language. Never
+   message a contact only to ask when there is no consent for that
+   channel.
+
+### Arabic copy in the map
+
+The agent writes the map and the briefs; Arabic subject lines and
+messages are a native build from `copy-deliverable`. Any Arabic the
+agent drafts is marked "draft for the Arabic editor" and is never
+scheduled or released unread; see
+[subject lines](../frameworks/subject-lines.md).
+
 ## Decision points
 
 - Fewer than 1,000 consented contacts: build welcome, post-purchase or
