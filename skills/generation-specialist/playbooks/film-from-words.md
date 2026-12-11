@@ -60,7 +60,7 @@ anatomy](../frameworks/film-prompt-anatomy.md).
 ## Quality gate
 
 Aspect ratio field set; one arc per clip; every stage with an end state;
-audio decision made; the cheap test planned inside the estimate.
+audio decision made; no draft pass planned (4db).
 
 ## Output
 

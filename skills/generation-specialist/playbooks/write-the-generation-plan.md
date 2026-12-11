@@ -46,7 +46,7 @@ meanings: [generation-plan](../templates/generation-plan.md).
    anchor already carries it [judgment]. A third attempt is never planned
    (the operator decides it; the host refuses it).
 7. Write `risks`: for each asset with `attempts` 2, or a risk point, what
-   may fail the first time and the fall-back (a cheaper test, another
+   may fail the first time and the fall-back (another
    model, a composite, a changed shot), with the fall-back's own
    estimate: the signed risk is what lets you use it without a new plan
    version. Done when each fall-back is a concrete action with the asset
