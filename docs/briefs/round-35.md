@@ -295,3 +295,18 @@ listed in the specification; an exported PDF from the existing PDF
 writer matches page count and sizes. Files: `packages/business-kit/`
 (new `idml/` folder and tests), and lines added to
 `skills/business-kit-designer/tools.md`.
+
+## CA1. Cost audit: what we pay for and what we can build (4eh)
+
+List every paid service the code calls or the packs recommend (find
+them in `packages/*/src`, `apps/web` host files, `skills/*/tools.md`
+and `LEDGER.md`): what it is used for, how it is charged, a rough
+monthly cost at 10 clients (marked as an estimate with its basis),
+and a verdict: keep (a model we cannot build: image, video, voice,
+music generation), replace with our own build (name the open method
+or open-licence library: MIT, ISC, BSD or Apache-2.0 only), or
+replace with an official free route. For each "replace", write a
+one-paragraph unit a worker could take, with the quality test it
+must pass to be as good as the paid one (4eb: never a weaker
+result to save money). Write it to `docs/plan/cost-audit.md` (under
+300 lines). No code change, no sign-up, no paid call.
