@@ -182,4 +182,5 @@ engine names it. Nobody is asked what the intake already answers.
 | `cro-specialist` | Read goals and conversion paths | YYYY-MM-DD |
 | `crm-email-specialist` | Read the customer list and consent | YYYY-MM-DD |
 | `web-developer` | Read the site, platform and access | YYYY-MM-DD |
+| `logo-designer` | Names, tone and uses for a logo, if bought | YYYY-MM-DD |
 ```
