@@ -3259,3 +3259,17 @@ The owner's words are in
   yet and is the owner's choice as the client. Until then, the
   client-zero audit only prepares; nothing is redesigned outside the
   workflow.
+
+### 4ek. Client zero tests the design service end to end (owner, 2026-12-11)
+
+- **Owner**: "So basically we will test the app capabilities in
+  designing the website by actually asking it do design MubinFlow -
+  Marketing app. It already knows the logo, the color palette and the
+  font. Also you can tell it about the fields we require. And then we
+  will be able to see what type of design, visuals, animation, and
+  details its creating"
+- **Meaning**: the lead prepares the client's hand-over (requirements
+  screen by screen with every field and action, brief answers, brand
+  files) without any design direction, so the agency's own design,
+  visuals, motion and detail can be judged on their merit. The
+  earlier client-zero audit's direction is not given to the agency.
