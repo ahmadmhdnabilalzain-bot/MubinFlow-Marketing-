@@ -297,3 +297,14 @@ Every source used in this pack, retrieved on the date shown.
 - retrieved: 2026-12-10
 - tier: P
 - supports: a tax group's TIN is not used for e-invoicing; members use their own
+
+## S38
+- title: marketingskills, product-marketing-context skill (method only)
+- publisher: Corey Haines, MIT licence
+- url: https://github.com/coreyhaines31/marketingskills
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: one shared context file read first by every marketing task
+  (product, audience, voice, proof, rivals) is a sound method; our
+  sections and rules are written in our own words

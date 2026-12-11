@@ -19,6 +19,9 @@ and permits), `onboarding-pack` (Project setup and onboarding timeline),
 `roadmap-90d`, the `content-calendar` and the open actions in the last
 `client-update`.
 
+Also read the client's [client context](../frameworks/client-context.md)
+before you brief: it holds voice, proof and off-limits for every agent.
+
 ## Steps
 
 1. **Capture the request verbatim.** Copy the client's words, with date, channel

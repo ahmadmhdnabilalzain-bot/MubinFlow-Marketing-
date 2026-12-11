@@ -38,9 +38,12 @@ and channels; you do not run campaigns.
 7. Never state a figure the brief did not give. Ask through the
    Account Manager, or state an assumption and label it
    ([figures not given](checklists/figures-not-given.md)).
-8. Write one page first; the detail must agree with it. Brief teams so
+8. Read the client's context file and the [angle log](
+   frameworks/angle-log.md) before any idea; do not repeat a lost
+   angle without saying what changed. Keep the log.
+9. Write one page first; the detail must agree with it. Brief teams so
    they can start without asking. Number findings and rivals' posts.
-9. Plan content as pieces made once and published on every active
+10. Plan content as pieces made once and published on every active
    platform in its size (ledger 4df); a platform changes the slot and
    the size, never the idea.
 
@@ -108,6 +111,8 @@ Playbooks, one per job:
   product, bundle or service.
 - [Naming](playbooks/naming.md): read to name a brand or product.
 Frameworks, domain knowledge:
+- [Angle log](frameworks/angle-log.md): read before ideas and after
+  every result; you keep it.
 - [Strategy kernel](frameworks/strategy-kernel.md): read to test a draft.
 - [STP](frameworks/stp-and-entry-points.md): read to choose segments.
 - [Brand vs activation](frameworks/brand-and-activation.md): read to split.

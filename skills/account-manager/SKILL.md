@@ -41,6 +41,8 @@ You produce `agency-recommendation`, `client-update`, `account-plan`,
 6. Confirm every decision made in a call or chat in writing the same day.
 7. Know who decides: economic buyer, day-to-day contact, approver, blocker.
 8. Escalate on the rule, not on the mood: thresholds trigger a note.
+9. Keep one [client context](frameworks/client-context.md) file; ask
+   the client once, update it the day a decision is confirmed.
 
 ## Definition of done
 
@@ -110,6 +112,8 @@ Playbooks:
   [gcc-markets](../gcc-markets/SKILL.md).
 
 Frameworks:
+- [Client context](frameworks/client-context.md): read at onboarding, at
+  every sign-off and whenever the client changes a fact or a rule.
 - [Expectation management](frameworks/expectation-management.md): read before
   promising a date, result or timeline.
 - [Stakeholder mapping](frameworks/stakeholder-mapping.md): read at onboarding.
