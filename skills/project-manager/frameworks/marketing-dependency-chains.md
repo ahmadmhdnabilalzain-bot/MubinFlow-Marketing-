@@ -88,6 +88,18 @@ person (for Sahaab Skin Clinic: Dr Reem) -> permit or licence filing
   figure and add a buffer ([UAE](../uae.md)).
 - Any content change after approval resets the filing step; treat a
   change as a new filing task.
+- A film and a still are separate items, each filed and numbered on
+  its own: plan one filing task per format, never one for the "ad".
+  A film may clear while its stills wait, or the reverse; the post
+  date follows the later of the two for each placement.
+- A price, offer, payment plan or claim that changes after filing
+  refiles that item: new filing task, its lead time again, new number
+  on the material. Put the price list first in the chain with a client
+  owner, a due date and a stop rule, and re-run the date the day it is
+  late ([client input chasing](../playbooks/client-input-chasing.md)).
+- Generated clips are re-run only for the failed items (see
+  [budget](budget-and-commercials.md)); a re-run is a new version, so
+  it refiles if the filed film changes.
 
 ## 6. Creator posts: the permit gate
 

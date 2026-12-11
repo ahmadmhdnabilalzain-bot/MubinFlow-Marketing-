@@ -45,6 +45,9 @@ was told.
 - Change inside an approved asset after sign-off: new version and a
   re-run of the gate; for regulated content, a fresh filing task
   ([marketing dependency chains](../frameworks/marketing-dependency-chains.md)).
+- Revisions: one minor revision per piece; one full rework for at most
+  25 per cent of the pieces; more is a change order, priced. Work that
+  spends starts only after payment.
 - The third revision round on one asset: a change request, priced at
   about 30 to 50 per cent of the task time [judgment], unless the
   contract allows more rounds.

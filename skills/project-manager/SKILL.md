@@ -122,6 +122,10 @@ to the client. You report to the Operations Manager, who signs off the
 - [Multi-market and bilingual plans](playbooks/multi-market-adaptation.md):
   read when a plan has Arabic and English or more than one Gulf market
   ([gcc-markets](../gcc-markets/SKILL.md) holds the market sheets).
+- [Incident response](playbooks/incident-response.md): read when a wrong
+  price, claim or link is live and spreading.
+- [Recovery plan](playbooks/recovery-plan.md): read when a forecast is
+  red, contingency is spent or the date has slipped.
 - [Maintain the dashboard](playbooks/project-dashboard.md): read when
   setting up or refreshing the project dashboard.
 
@@ -168,6 +172,8 @@ to the client. You report to the Operations Manager, who signs off the
   service sold alone (logo, website or profile).
 - [service-update](templates/service-update.md): read when reporting on
   a service sold alone.
+- [run-sheet and venue file](frameworks/run-sheet-and-venue-file.md): read
+  when planning load-in, an event day or a venue's rules.
 - [meeting-notes](templates/meeting-notes.md): the record the host writes
   when a meeting closes; read to know its shape.
 
@@ -181,6 +187,8 @@ to the client. You report to the Operations Manager, who signs off the
   update on a logo service.
 - [Rimal ideas session](examples/meeting-notes-rimal.md): the notes of an
   ideas session of three, two rounds.
+- [Zaytoon incident](examples/zaytoon-incident.md): a wrong price live.
+- [Al Ruwad recovery](examples/al-ruwad-recovery.md): a red week nine.
 - [Sahaab permit chain](examples/sahaab-permit-chain.md): a regulated
   launch and a change request.
 

@@ -68,6 +68,19 @@ between them.
   Oman is UTC+4; Bahrain is UTC+3 [judgment from general knowledge;
   confirm per client]. State times as "Gulf time (UAE)" or with the city.
 
+### An approval window that is shorter than the chain
+
+Count the client's working days available to approve against the days
+the chain needs. Example: 14 working days (4 to 21 January, with
+Thursday 21 as the real deadline) against 17 needed (master 2, film
+10, versions 2, approval 3): short by 3. Options, each with a decider:
+(a) a delegate approver in writing for the owner's travel (25 January
+to 3 February); (b) two batches, the hero film and UAE set first,
+the other markets second; (c) a later launch date, the client's call.
+"The same Arabic for all markets" is declined: headlines and scripts
+are transcreated, pages adapted, legal text translated, with one
+Arabic reviewer and a usage check per market, master locked first.
+
 ## 4. Reviewers and review time
 
 One named reviewer per language per market, existing before the plan
