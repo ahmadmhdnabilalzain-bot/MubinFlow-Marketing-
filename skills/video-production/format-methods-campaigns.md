@@ -98,8 +98,8 @@ the method with no named client.
 - **Delivered**: edited image set in each crop, file list, usage
   notes (who is pictured, licences).
 - **Usual failure**: images that look right but do not match the
-  product's real colour; fix: a reference card and a person checks
-  against the real item. Retouching a result image in a regulated
+  product's real colour; fix: a reference card and `viewer-frames`
+  compares the still against it. Retouching a result image in a regulated
   sector is not allowed ([quality-checklist.md](quality-checklist.md)).
   Carousels and infographics made from the images are the graphic
   designer's craft: pass the images and the claims list.

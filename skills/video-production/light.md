@@ -176,7 +176,7 @@ Reflective products show whatever is in front of them.
 
 ## What to ask a client to do with a phone and a window
 
-A message the agent can send (for a person to release):
+A message the agent can send (for the client to release, LEDGER 4a):
 
 1. "Choose a room with a window. Turn off all lamps and ceiling
    lights."

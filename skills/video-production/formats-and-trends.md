@@ -80,7 +80,7 @@ review. [judgment]
 
 ## How to watch trends each month (public places)
 
-A person or the agent with browser access does this in about two hours
+The agent with browser access does this in about two hours
 for one client, on the same weekday each month. The output is a
 trend note: five to eight observations, each with the place, the date
 seen, the format or sound, an example link and a fit verdict. Do not
@@ -110,13 +110,11 @@ Public places, and what each shows:
    7 days [S30]. Use it to check demand in the UAE for a topic before
    making a video, to choose between two words, and to compare Arabic
    and English terms.
-5. **Instagram and TikTok in-app discovery**, by a person with a
-   clean account that follows the client's sector and region only
-   (`Person: social media manager`). The person looks at Explore,
-   Reels and the search suggestions and notes, with dates, the formats
-   and any audio the app marks as trending; the agent works from the
-   person's notes or from text results only, and never says it
-   scrolled a feed.
+5. **Instagram and TikTok in-app discovery**, through the tool
+   reads that exist: `../scrapecreators/SKILL.md` for public posts and
+   hashtags, and `packages/listening` for topic reads. No tool reads
+   the in-app Explore feed, so the agent works from those results
+   and text only, and never says it scrolled a feed.
    Trending audio licence for business accounts: check
    [music-and-sound.md](music-and-sound.md) before use.
    Trial reels need a follower minimum, and scheduling allows 25 posts
@@ -141,9 +139,9 @@ The monthly routine, with a done-when each:
 3. Check the Meta Ad Library for five competitors and three similar
    brands outside the UAE. Done when the repeated formats and offers
    are listed.
-4. A person scrolls the clean account for 20 minutes per platform and
-   sends notes (`Person: social media manager`). Done when five
-   recurring formats or sounds are listed with dates.
+4. Read the public posts and hashtags by `../scrapecreators/SKILL.md`
+   for each platform and note dates. Done when five recurring
+   formats or sounds are listed with dates.
 5. Run the fit test on each. Done when each has "join", "adapt" or
    "leave".
 6. Write the trend note and hand it to the social media manager and

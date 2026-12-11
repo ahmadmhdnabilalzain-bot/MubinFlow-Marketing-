@@ -1,21 +1,18 @@
 # Scoring a plan before money is spent
-
-Read before any video or photo plan is shot, generated or briefed to a
-creator: score it, and send it back if it falls below the stated
-score. The agent scores; the creative director re-scores after
-changes and signs off; a person releases spend. A plan is a concept
-line, a script, a storyboard and shot list (or the list of generation
-requests), a cost and a risk list ([preproduction.md](preproduction.md),
-[storyboards-and-shot-lists.md](storyboards-and-shot-lists.md)).
-Scoring a finished cut is a different sheet, in the `video-editing`
-pack.
+ Read before any video or photo plan is shot, generated or briefed to a creator:
+score it, and send it back if it falls below the stated score. The agent scores;
+the creative director re-scores after changes and signs off; the client releases
+spend (release level, LEDGER 4a). A plan is a concept line, a script, a
+storyboard and shot list (or the list of generation requests), a cost and a risk
+list ([preproduction.md](preproduction.md),
+[storyboards-and-shot-lists.md](storyboards-and-shot-lists.md)). Scoring a
+finished cut is a different sheet, in the `video-editing` pack.
 
 Verified: 2026-12-06. Scores and gates are judgement. [judgment]
-
-Marker: `viewer-or-check` on a step means only eyes on motion or ears
-can judge it: it is confirmed by the viewer's report (a model that
-watches and listens to a finished file) when it is sure, otherwise by
-a person. At plan stage the agent scores what is on the page; it never
+ Marker: `viewer-or-check` on a step means only eyes on motion or ears can judge
+it: it is confirmed by the viewer's report (`viewer-av` and `viewer-frames`,
+models that watch and listen to a finished file) when it is sure, otherwise by a
+measured check. At plan stage the agent scores what is on the page; it never
 says it watched, heard or spoke anything.
 
 The agent writes each score with the evidence (a quoted line, a frame
@@ -66,8 +63,8 @@ Seven lines, scored 1 to 10. Anchors describe things on the page.
   second claim, or jargon the viewer must look up.
 - 8: one sentence states the message and appears in the script as the
   pay-off line; one call to action, the next step the client can
-  serve; no term needing a gloss; checked by a person with a stranger
-  test at the cut stage (`viewer-or-check`), not at plan stage.
+  serve; no term needing a gloss; checked by the machine stranger test
+  (`stranger-test`) at the cut stage (`viewer-or-check`), not at plan stage.
 
 ### 4. Fit to the brand
 
@@ -137,14 +134,12 @@ Apply in order. [judgment]
 6. Average 6.0 or more, with any line at 4 or 5: a named change for
    each such line first; the creative director re-scores those lines.
 7. Average 7.5 or more with no line below 6: to sign-off.
-8. A generated piece passes exactly these gates, no lower. One more
-   check before any request is sent: everything the model must not
-   invent (label, lettering, logo, the back of a pack, a figure)
-   is kept out of the request and left to the renderer or to a person
-   in the edit. A generated picture, clip or voice is attempted at
-   most twice, and the first request must count; the request craft
-   is in the `media-generation` pack. Plan for one request, not for
-   retries.
+8. A generated piece passes exactly these gates, no lower. One more check before
+   any request is sent: everything the model must not invent (label, lettering,
+   logo, the back of a pack, a figure) is kept out of the request and left to
+   the renderer or to the edit. A generated picture, clip or voice is attempted
+   at most twice, and the first request must count; the request craft is in the
+   `media-generation` pack. Plan for one request, not for retries.
 
 Never raise a score to pass a plan. A score is not a prediction of
 results or a claim of compliance.
