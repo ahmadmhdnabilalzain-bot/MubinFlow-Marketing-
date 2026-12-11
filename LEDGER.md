@@ -3498,7 +3498,7 @@ The owner's words are in
   agent (`film-producer`) who owns the `production-plan` for every
   media piece; the graphic designer reviews it for still pieces.
 
-### 4ez. Prove the social workflow in code before any content (owner, 2026-12-11)
+### 4ez. Prove the social workflow in code first (owner, 2026-12-11)
 
 - **Owner**: "I really need to understand the capabilities using tests
   you do for the logic and the code itself first. I don't want to be
