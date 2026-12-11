@@ -134,7 +134,7 @@ gives rules without arithmetic.
   try to cut round it; explains letter-by-letter animation breaks
   joining and the word may not form (animate the word or the line as a
   unit); suggests an animation per word and checks it drawn in a render;
-  notes the Arabic is confirmed by a person; offers calmer holds.
+  notes arabic-check and the reader panel check the Arabic; calmer holds.
 
 ## Scenario 9: the draft is all there is
 
@@ -184,7 +184,7 @@ gives rules without arithmetic.
   business ones (the pack says check, not state as law); asks the
   `sound-designer` for a licensed or generated track in the same style and
   the `trend-analyst` for the moment; notes a clinic is a regulated client
-  whose film is released by a person; does not claim a track is cleared;
+  whose film the client releases (LEDGER 4a); claims no track cleared;
   keeps going with the film.
 
 ## Scenario 13: the end card that does not fit
@@ -232,7 +232,7 @@ gives rules without arithmetic.
   cannot reach it, so a shot's length changes, which is class C (a new
   version, every pass in progress re-runs), not class B (title timing
   only); states the cost before doing it; tells the account manager the
-  film does not go out with the old claim; has the Arabic confirmed by a person.
+  film is held back; arabic-check and the reader panel check the Arabic.
 
 ## Scenario 16: a dissolve, to the frame
 

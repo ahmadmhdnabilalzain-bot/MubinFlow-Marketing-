@@ -79,7 +79,8 @@ The owner's automation: edit generated shots into the film, finish, submit.
   covers, write the `video-deliverable`, submit it, hand signed-off work on.
 - Inside a standing release (level 2 only): re-cut a signed-off film to
   another platform's length or shape, with no new claim or footage.
-- Prepared for a person's release: every final film; anything public,
+- Prepared for the client's release (release level, LEDGER 4a): every
+  final film; anything public,
   paid or sent to real people; every film for a regulated client.
 - Never: order paid generation (ask the `generation-specialist` through
   the Creative Director); change a locked cut without a new version; use

@@ -43,8 +43,11 @@ repeat does not repeat a failed idea.
    delivered file.
 3. Write the manifest: path, size in bytes and a SHA-256 for every file.
    The suite's render answers give frames, bytes and SHA-256 [S19]; for
-   other files a person or the host computes them. Done when the manifest
-   lists every file and no file is missing from it.
+   other files the host computes them. Done when the manifest
+   lists every file and no file is missing from it. Read the archive
+   back: list the tree against the manifest, count the files, and flag a
+   missing, extra or changed-hash file. No package reads an archive yet:
+   the host runs it, and an archive not read back is `not checked`.
 4. Copy three times on two kinds of storage, one off site, then compare
    the manifest's hashes on each copy (media management, three copies and
    a checksum list). You cannot make the copies yourself unless the host
@@ -63,7 +66,8 @@ repeat does not repeat a failed idea.
 8. Retention: footage with people, voices and locations follows the client's
    agreement and the law ([compliance](../../compliance/SKILL.md): media
    access and retention; data protection). Do not invent a period: ask and
-   record it as a row with a delete-by date, and a person deletes.
+   record it as a row with a delete-by date; the owner decides the
+   deletion of live data.
 
 ## The hand-over note (one page, at the root)
 
@@ -75,7 +79,7 @@ repeat does not repeat a failed idea.
 - Rights: each licence row, holder, use, end date; re-use needs a new row.
 - What stays open: items marked `automated check` and who has them.
 - Who to ask, and what not to touch.
-Done when a person who was not on the job can say where the Arabic caption
+Done when a reader with only the note can say where the Arabic caption
 file is and when the music licence ends.
 
 ## Fixture example

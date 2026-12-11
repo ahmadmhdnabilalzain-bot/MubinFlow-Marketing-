@@ -8,7 +8,8 @@ A launch, trade-show stand, pop-up or brand activation must have a film
 the same day or within hours: a highlights reel, a story set, a live
 cut-down. This needs a person in the room to film and ingest; you cannot
 shoot, be on site or go live. You direct that person before the event,
-cut from what they send, and prepare the release for a person. The live
+cut from what they send, and prepare the release for the client to release. The
+live
 stream itself is planned in the live file of the
 [video-production](../../video-production/SKILL.md) pack: the agent plans
 and a person goes live and moderates.
@@ -17,8 +18,9 @@ and a person goes live and moderates.
 
 1. Is there a person who will film and a way to get files to you? If no,
    say the film cannot be same-day and offer next-day.
-2. Is there a person to approve and release (the client's face, the
-   Creative Director's route)? Same-day does not skip sign-off; it shortens
+2. Is there a named client approver, who also releases (release level,
+   LEDGER 4a), alongside the Creative Director's route? Same-day does not skip
+   sign-off; it shortens
    the turn. Public, paid or sent to real people is prepared for a
    person's release (SKILL.md).
 3. Can the attested-usage check run today? If not, burned Arabic text uses only
@@ -65,9 +67,12 @@ lands.
 3. T+15 to 45: cut to the template: hook by frame 3, a change every 1.5 to
    3 s, 15 to 30 s total, the end card. Voice first, then music.
 4. T+45 to 60: words. Captions by the [auto captions](auto-captions.md)
-   route if there is speech; Arabic read by the person on call.
+   route if there is speech; Arabic checked by `packages/arabic-check` and the
+   reader
+   panel.
 5. T+60 to 75: audit with the [final film audit](
-   ../checklists/final-film-audit.md); cover frame; the Arabic confirmed.
+   ../checklists/final-film-audit.md); cover frame; the Arabic checked by
+   automated readers.
 6. T+75 to 90: the Creative Director's sign-off and the client's approver;
    changes limited to class A.
 7. T+90 to 100: export, probe, loudness on the file.
@@ -97,7 +102,8 @@ Rimal Roastery opens a two-day tasting pop-up. Layla's staff member films;
 you brief her the day before. On day one, 38 clips land in four batches. At
 T+10 you reject six (out of focus, house music). By T+40 you have a 20 s
 cut (480 frames at 24 fps) in a 4-6-2 shape (hook, pours, faces and end).
-Layla confirms the Arabic line; the music row is the licensed bed; the
+the Arabic line is checked by automated readers; the music row is
+the licensed bed; the
 post goes at T+95. The second day's film is cut from the same template in
 60 minutes.
 

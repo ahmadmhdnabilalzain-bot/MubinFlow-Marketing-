@@ -71,15 +71,12 @@ checked any line.
   version 3: a "Taught in" field on every row, the judges in the
   proofs changed to model viewers, and rows F20 to F23 for what the
   pack taught after round 49. No state mark moved; no proof was re-run.
-- Findings, left unchanged as the brief asks (lines where a person
-  reads, approves or confirms): `evals/film-editor/rubric-bar.md` line
-  59 (a person reads Arabic) and line 97 (the film needs the person on
-  site); `checklists/final-film-audit.md` line 36 ("a person's
-  confirmation where the check is judgment"); `playbooks/
-  same-day-event-edit.md` line 20 (a person to approve and release).
-  The `arabic-editor` reading Arabic on screen
-  (`frameworks/picture-side-of-a-dub.md` line 11 and two examples) names
-  a role, not a person.
+- Round 60: the person lines in that finding are reworded. Arabic is
+  checked by `packages/arabic-check` and `packages/reader-panel`;
+  judgement checks by `viewer-av` and `viewer-frames`; the client
+  releases (release level, LEDGER 4a); deleting live data is the
+  owner's. F20 now names `packages/captions` for speech with no script
+  (not run live) and F23 an archive read-back by the host.
 
 ## What remains
 

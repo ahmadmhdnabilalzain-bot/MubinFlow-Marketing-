@@ -59,7 +59,7 @@ judged for fit and logged before it enters a cut or a file.
    content, platform ad policies); state which label each destination
    needs and who sets it. Not a ruling.
 6. Log: one row per AI piece in the `video-deliverable`'s provenance
-   section: asset, tool, prompt or input id, human check, result, label.
+   section: asset, tool, prompt or input id, automated check, result, label.
 7. Test your own detection: on a batch, pick a clip that you passed and ask
    a viewer if any fault was missed; record the count. A pack with no
    recorded test cannot claim its fault eye is reliable.

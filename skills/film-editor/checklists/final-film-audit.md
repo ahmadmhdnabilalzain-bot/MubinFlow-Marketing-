@@ -33,7 +33,8 @@ machine check, automated check, not applicable. A pass needs evidence.
     needs is stated. Evidence: file data and the table.
 13. A13 Culture. Dress, gesture, setting, food and words are right for the
     audience; nothing offends the guide's rules [S16]. Evidence: frames
-    and a person's confirmation where the check is judgment.
+    and the reader panel (`packages/reader-panel`) or `viewer-frames` where
+    the check is judgment; written as `checked by automated readers`.
 14. A14 Passes. Each pass names the signed rough-cut version. Evidence: the
     three version lines.
 
