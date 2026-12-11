@@ -1,0 +1,203 @@
+# Skill matrix: the trend analyst
+
+Version 1, 2026-12-11. Owner directions: `LEDGER.md` 4en (mastery, a
+measured proof per skill) and 4eo (websites only for web work). The
+same shape and the same meaning of `built` as `skill-matrix-web.md`
+and `skill-matrix-logo.md`.
+
+## How to read it
+
+Seven fields per row: Mastery, Proof task, Measured by, Pass line,
+State, Backed by, Gap. A row is `built` only if its proof could be run
+today with the tool named and its pass line read from the output.
+Knowledge in a pack alone is at most `partly built`. Each row names
+its reference standard under Measured by: public work or a published
+method, read for technique only. `built` says the check runs; it does
+not say the owner has seen it work (4en). Today no row has had that
+step, and no row claims compliance or certification.
+
+Tools named: **the engine checks** (`packages/engine`) and **listening**
+  (`packages/listening`), run as their test files; **the connectors**, tested
+  on fakes.
+
+## Summary of state
+
+Built: 5 rows. Partly built: 4. Not built: 1. Rows: 10.
+
+## Rows
+
+### TA01. Rate of rise
+
+- Mastery: says what is rising by the rate against the window before, never by
+  size, and refuses a rate from too few posts.
+- Proof task: feed fixture posts for three topics (one rising, one large and
+  flat, one with 4 posts) into the rate function.
+- Measured by: trend-rate tests in packages/engine. Reference: Google Trends
+  published normalisation notes and the Reuters Institute Digital News Report
+  method, as method.
+- Pass line: the rising topic returns a ratio above 1 with counts and span;
+  the large flat topic returns about 1; the 4-post topic is refused.
+- State: built
+- Backed by: packages/engine/src/marketing/trend-rate.ts,
+  packages/engine/tests/marketing/trend-rate.test.ts,
+  skills/trend-analyst/frameworks/what-rising-means.md
+- Gap: tested on fixtures; never run on live public posts.
+
+### TA02. Sensitivity and fit screen
+
+- Mastery: refuses to ride a trend that touches death, war, faith, politics or
+  a regulated claim, or does not fit the brand.
+- Proof task: screen 40 labelled fixture trends and compare each verdict with
+  its label.
+- Measured by: trend-screen tests in packages/engine. Reference: published
+  brand-safety frameworks from GARM and the IAB, as method.
+- Pass line: all 40 verdicts match their labels; 0 sensitive trends pass;
+  every refusal names its rule.
+- State: built
+- Backed by: packages/engine/src/marketing/trend-screen.ts,
+  packages/engine/src/marketing/trend-screen-data.ts,
+  packages/engine/tests/marketing/trend-screen.test.ts,
+  skills/trend-analyst/frameworks/sensitivity-screen.md,
+  skills/trend-analyst/frameworks/fit-and-risk.md
+- Gap: the labels are the pack's own; no outside review of the word lists.
+
+### TA03. Query building and testing
+
+- Mastery: a listening query that finds the right posts and is tested for
+  precision before any number is trusted.
+- Proof task: build a query for a fixture brand, label exactly 100 hits and
+  run the query test.
+- Measured by: testQuery in packages/listening. Reference: the Wilson score
+  interval (Wilson, 1927) and the published listening-tool precision practice,
+  as method.
+- Pass line: precision at or above 0.80 with its Wilson interval printed; a
+  one-draw sample does not pass.
+- State: built
+- Backed by: packages/listening/src/query-test.ts,
+  packages/listening/src/stats.ts, packages/listening/tests/listening.test.ts,
+  skills/social-listening/query-testing.md,
+  skills/trend-analyst/frameworks/social-search.md
+- Gap: needs 100 hand labels from a person; no Arabic dialect label set yet.
+
+### TA04. Sentiment reading in Arabic and English
+
+- Mastery: reads tone in Gulf Arabic, Arabizi and English without the usual
+  errors on sarcasm and dialect.
+- Proof task: label 200 fixture posts with two labellers and run the sentiment
+  test on the agent's readings.
+- Measured by: testSentiment in packages/listening. Reference: published kappa
+  and macro-F1 method; the SemEval Arabic sentiment task descriptions.
+- Pass line: kappa between labellers at least 0.60; macro-F1 at the pack line;
+  the verdict reads pass, not conditional.
+- State: partly built
+- Backed by: packages/listening/src/sentiment-test.ts,
+  packages/listening/tests/listening.test.ts,
+  skills/social-listening/sentiment-pass-line.md,
+  skills/social-listening/arabic-sentiment-research.md
+- Gap: the test exists; no labelled Gulf set and no two labellers, so it has
+  not been run on real text.
+
+### TA05. Share of voice and rivals
+
+- Mastery: compares a brand with rivals on original posts, with a base on
+  every figure, and calls a small move noise.
+- Proof task: compute share of voice for three fixture brands from tested
+  queries; try an untested rival query.
+- Measured by: shareOfVoice and compareVoice in packages/listening. Reference:
+  the published share-of-voice definitions of Nielsen and Kantar, as method.
+- Pass line: every figure carries its count, query version, period and source;
+  the untested query is refused; a move under 3 points is called noise.
+- State: built
+- Backed by: packages/listening/src/share-of-voice.ts,
+  packages/listening/src/base.ts, packages/listening/tests/listening.test.ts
+- Gap: fixture data only; no live read from a platform.
+
+### TA06. Ride or do not ride: the call
+
+- Mastery: decides in hours whether to join a trend, with a reason, a risk and
+  a time to stop.
+- Proof task: give 10 fixture trends and a fixture brand; write the call for
+  each and compare with three senior planners.
+- Measured by: the trend-call and trend-check code plus agreement with three
+  planners. Reference: Cannes Lions and Effie real-time marketing case
+  summaries, technique only.
+- Pass line: the agent agrees with at least 2 of 3 planners on at least 8 of
+  10 calls; each call names a stop time.
+- State: partly built
+- Backed by: packages/engine/src/marketing/trend-call.ts,
+  packages/engine/src/marketing/trend-check.ts,
+  skills/trend-analyst/playbooks/ride-a-trend.md,
+  skills/trend-analyst/playbooks/when-not-to-follow.md,
+  skills/trend-analyst/frameworks/trend-life.md
+- Gap: no planner panel; the call code has no test of its own.
+
+### TA07. Sound and rights in trends
+
+- Mastery: checks a trending sound, template or format for licence and
+  platform rules before anyone uses it.
+- Proof task: vet 10 fixture sounds and formats; compare with the rights
+  check.
+- Measured by: rights-check in packages/engine and a rights reviewer.
+  Reference: published TikTok Commercial Music Library and Meta Sound
+  Collection terms.
+- Pass line: all 10 verdicts match the reviewer; 0 unlicensed sounds approved
+  for a brand account.
+- State: partly built
+- Backed by: packages/engine/src/marketing/rights-check.ts,
+  packages/engine/tests/marketing/rights-gate.test.ts,
+  skills/trend-analyst/playbooks/vet-a-sound.md,
+  skills/trend-analyst/frameworks/rights-in-trends.md
+- Gap: the check covers permits and renewal dates, not sound licences; terms
+  drift and are read by hand.
+
+### TA08. Ad library reading
+
+- Mastery: reads what competitors run, for how long and in what form, and says
+  what it means for the client.
+- Proof task: read the ad library for three fixture rivals and write the
+  finding; check each claim against the source rows.
+- Measured by: the ad-library connector tests and a source check. Reference:
+  Meta Ad Library published method and the EU transparency rules as read,
+  technique only.
+- Pass line: every claim cites a library row; 0 invented figures; run length
+  is computed from dates.
+- State: partly built
+- Backed by: packages/connect-meta/src/ad-library.ts,
+  packages/connect-meta/tests/ad-library.test.ts,
+  skills/trend-analyst/playbooks/read-ad-library.md,
+  skills/scrapecreators/ad-libraries.md
+- Gap: reads are tested on fakes; insight quality is not scored.
+
+### TA09. The moments ahead
+
+- Mastery: knows what is coming in the next 30 days, with moving dates
+  marked,.
+- Proof task: list the moments for the next 30 days from the calendar code and
+  compare moving dates with the published sources.
+- Measured by: gulf-calendar-dates tests in packages/engine. Reference:
+  official UAE announcements and the Umm al-Qura calendar, as read.
+- Pass line: every fixed date matches the source; every moving date carries a
+  one-day note; the list covers 100 percent of the dated entries in the table.
+- State: built
+- Backed by: packages/engine/src/marketing/gulf-calendar-dates.ts,
+  packages/engine/src/marketing/gulf-calendar-moving.ts,
+  packages/engine/tests/marketing/gulf-calendar-check.test.ts,
+  skills/trend-analyst/playbooks/moments-next-30-days.md
+- Gap: covers dated moments only; search-interest reading has no tool or
+  connector (Google Trends not wired).
+
+### TA10. The weekly trend watch judged blind
+
+- Mastery: the weekly brief is as sharp, early and useful as that of a leading
+  cultural intelligence team.
+- Proof task: run four weeks of fixture data; three strategists rank the
+  agent's watch against a published trend report.
+- Measured by: a blind ranking by three strategists. Reference: public trend
+  reports from Google Year in Search and TikTok Creative Center, technique
+  only.
+- Pass line: the agent's watch is ranked at least equal in 2 of 3 rankings,
+  with every claim sourced.
+- State: not built
+- Backed by: skills/trend-analyst/templates/trend-watch.md,
+  skills/trend-analyst/examples/trend-watch-sahaab.md
+- Gap: no panel, no reference reports, no trial.
