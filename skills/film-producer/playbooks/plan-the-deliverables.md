@@ -1,3 +1,88 @@
-# Plan the deliverables
+# Playbook: plan the deliverables
 
-Being written in round 62.
+Verified: 2026-12-11
+
+## Trigger
+
+A campaign or a piece is to appear in more than one place, length,
+language or shape, and the plan must say every file before a paid call
+is made. Also when a client adds a placement to a signed plan.
+
+## Inputs
+
+`creative-brief` (the destinations and the leading piece);
+`video-brief` when the piece is a video; `arabic-brand-sheet` when the
+piece carries Arabic; the piece's estimate from the host. Craft:
+[durations and versions](../frameworks/durations-and-versions.md).
+Limits: `platform-specs`, delivery ceilings.
+
+## Steps
+
+1. List every destination as one row: id, platform and slot, language.
+   Done when each row is a placement a person could name ("Instagram
+   Reels, vertical short") and none says "social".
+2. For each row read the ceiling in `platform-specs` (delivery ceilings
+   rule) and write the size asked beside it, as a pointer, never a copied
+   figure. Done when the smallest output that serves each row is named.
+3. Give each row a duration from the table in durations and versions,
+   then mark the longest. Done when one row is the master and every
+   other duration is nested inside it.
+4. Give each row a language, `en` or `ar`. A row in both is two rows.
+   Done when no row says "bilingual".
+5. Decide the shape of the master and test each other shape: is the
+   action inside the crop? Done when each reframe is marked free or
+   marked "second composition" with its extra shots counted.
+6. Count the files, the edits and the new shots. Done when the plan
+   states three whole numbers and the new shots are in the steps.
+7. Write each row into the plan: Destinations table (placement carries
+   slot, seconds and ratio, 160 characters at most), Right size (one
+   item per destination), and Piece ratios when the piece is a picture.
+   Done when every destination id has a right size.
+8. Name the hook alternates, if any, and the shots they need. Done when
+   the count is two or fewer.
+9. Send the list to the `film-editor` (cuts and exports) and the
+   `social-media-manager` (slots). Done when both have confirmed a
+   slot for each row or a reason is open in Open items.
+
+## Decision points
+
+- A destination with no published limit: ask for the master's size and
+  length by the nearest placement and mark `[judgment]`; test on the
+  live placement once, in the owner's release step.
+- Five or more durations: refuse; offer 6, 15 and 30 and say why. A
+  campaign that needs five lengths has five pieces.
+- Two destinations whose action zones disagree (a product at the left
+  edge for 16:9, centred for 9:16): plan two compositions, not a crop.
+- A language the contract lacks: say the plan holds `en` and `ar` only;
+  a new language is a new estimate and a new plan.
+- The estimate does not cover the count of new shots: return to the
+  `account-manager`; do not trim attempts to make it fit.
+
+## Quality gate
+
+Every destination has a duration, a language, a shape and a right size;
+one row is the master; the file, edit and new-shot counts are written;
+no row is larger than its ceiling; no row asks for an upscale; every
+new shot is a declared step.
+
+## Output
+
+The Destinations, Right size and Piece sections of a `production-plan`
+([template](../templates/production-plan.md)); no new artifact.
+
+## Failure modes
+
+- Cutting each platform from scratch: cost multiplies. One master, cut
+  down.
+- Copying a ceiling into the plan: it goes stale; point to it.
+- "We will resize later" for a vertical film shot wide: the product is
+  cropped out. Test the reframe now.
+- A version added after the first paid call: the engine refuses a new
+  step; plan every version before sign-off.
+- Arabic as a caption file only when the brief asks for an Arabic read:
+  a voice is a step, a caption is not.
+
+## Effort
+
+Thirty minutes for one piece in two languages and three lengths; two
+hours for a campaign of six pieces.
