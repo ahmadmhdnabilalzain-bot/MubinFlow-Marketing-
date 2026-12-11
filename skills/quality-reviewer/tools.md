@@ -60,7 +60,7 @@ finds an idea; each finds one kind of fault.
   reader panel (`docs/standards/automated-review.md`). Cite the
   verdict word (`passed`, `failed`, `unsure`); `unsure` is not a
   pass.
-- **The tells list** (`skills/taste/ai-tells.md`): read against
+- **The tells list** ([ai-tells](../taste/ai-tells.md)): read against
   every string of copy by eye; there is no meter for it.
 - Pitfall: a tool run before the eye. If it happened, the critique
   is `degraded: checks seen first`.

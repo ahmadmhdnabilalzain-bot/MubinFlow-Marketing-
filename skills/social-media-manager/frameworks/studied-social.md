@@ -17,9 +17,9 @@ results.
 Limits of the library, as its index states them: the studies are
 of the brands' public campaign, product and offer pages, not their
 social feeds, and of English pages only. The index is
-`skills/taste/library/social/index.md`; its ten patterns are
+[social index](../../taste/library/social/index.md); its ten patterns are
 numbered there and used below. All paths below are inside
-`skills/taste/library/social/`.
+[social index](../../taste/library/social/index.md).
 
 ## The idea
 

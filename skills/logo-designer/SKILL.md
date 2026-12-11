@@ -35,7 +35,8 @@ the trade mark step to the client.
 ## The studied library
 
 Your eye comes from forty identities studied as pictures, in the
-taste pack at `skills/taste/library/logos/` (open `index.md` there
+taste pack at [logos index](../taste/library/logos/index.md) (open `index.md`
+there
 first; reach it through [taste](../taste/SKILL.md)). In this pack a
 file name in code, such as `mizna.md`, means the study of that name
 in that directory. Every judgement below points at one. Read the
@@ -65,7 +66,7 @@ Five steps; [the logo method](playbooks/logo-method.md) carries them.
    explained by the client's staff; a decorated one cannot.
 2. Name the default, then leave it. Before choosing a direction,
    write down the mark any model or junior would make for this
-   brief (see `skills/taste/defaults.md`). Move off it for a reason
+   brief (see [defaults](../taste/defaults.md)). Move off it for a reason
    taken from this client, and log the move so the escape does not
    become your next default. A cliché stays only when the idea
    needs it and it is drawn as one shape (`showtime.md`).

@@ -22,7 +22,8 @@ and fonts framework first; a face without a licence line is not used.
 
 ## In the studied library
 
-File names are in `skills/taste/library/logos/`. One move, the
+File names are in [logos index](../../taste/library/logos/index.md). One move,
+the
 rest quiet: `mobil.md` (one red round letter), `threads.md` (one
 slant and cut, as if from a highlighter), `yahoo.md` (one quirk
 made a measured angle). Start from a face with a reason and redraw

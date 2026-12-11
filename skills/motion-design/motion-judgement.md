@@ -9,8 +9,8 @@ The method is drawn from a published motion-direction skill [S83]
 and from the studied pieces in
 [studied-motion.md](studied-motion.md); the words are ours. A file
 name in code, such as `websites/monet-100.md`, is a study in
-`skills/taste/library/` (open it through
-[taste](../taste/SKILL.md)).
+the taste library ([social](../taste/library/social/index.md) or
+[websites](../taste/library/websites/index.md)).
 
 ## Decide the feeling before the property
 
@@ -135,7 +135,7 @@ is not design.
 ## When the standard move is wrong
 
 - A fade-up on everything is the default of this decade
-  (`skills/taste/defaults.md`). It is safe and it is nobody's. Keep
+  ([defaults](../taste/defaults.md)). It is safe and it is nobody's. Keep
   it for support and spend the lead on something taken from the
   client: the product's own movement, the shape of the mark, a
   number.

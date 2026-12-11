@@ -3,7 +3,7 @@
 Verified: 2026-12-06
 
 The shared list of signs, in English and Arabic, with the rule for
-a pass or a fail, is `../../taste/ai-tells.md` in the
+a pass or a fail, is [ai-tells](../../taste/ai-tells.md) in the
 [taste](../../taste/SKILL.md) pack; the final pass of every piece
 runs against it. This file keeps the copywriter's reasons and
 procedure.

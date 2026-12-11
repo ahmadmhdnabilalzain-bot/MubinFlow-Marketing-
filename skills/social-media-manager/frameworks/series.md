@@ -20,8 +20,9 @@ has no second episode.
 - **The product becomes the only variable.** When angle, ground,
   crop and caption order never change, the eye goes to what did.
   This is pattern 2 of the social library; see it in
-  `skills/taste/library/social/damas-festive-collection.md` and
-  `skills/taste/library/social/papajohns-ae-offers.md`.
+  [damas-festive](../../taste/library/social/damas-festive-collection.md)
+  and
+  [papajohns-ae-offers](../../taste/library/social/papajohns-ae-offers.md).
 - **You learn something.** Two single posts differ in ten ways, so
   a good result teaches nothing. Two episodes differ in one, so the
   [angle log](angle-log.md) gets a clean entry.
@@ -39,19 +40,19 @@ that cannot fill them is a label on unrelated posts.
 2. **The fixed part.** Format, opening line or first frame, ground,
    crop, caption order, slot. Fix more than feels comfortable; the
    sameness is the branding
-   (`skills/taste/library/social/puma-ae-speedcat.md`).
+   ([puma-ae-speedcat](../../taste/library/social/puma-ae-speedcat.md)).
 3. **The one variable.** What changes per episode: the product, the
    person, the fault, the number. One, not two
-   (`skills/taste/library/social/apple-watch.md`).
+   ([apple-watch](../../taste/library/social/apple-watch.md)).
 4. **The device.** One small ownable mark, shape or prop that
    brands the episode with the logo covered: a divider curve
-   (`skills/taste/library/social/costa-ae-home.md`), a ribbon
-   (`skills/taste/library/social/damas-home.md`), a bar or a corner
-   (`skills/taste/library/social/ufc-home.md`). The logo is not the
+   ([costa-ae-home](../../taste/library/social/costa-ae-home.md)), a ribbon
+   ([damas-home](../../taste/library/social/damas-home.md)), a bar or a corner
+   ([ufc-home](../../taste/library/social/ufc-home.md)). The logo is not the
    device. The Graphic Designer draws it; you ask for it by job.
 5. **The arc.** The order of episodes and how the run ends. Number
    them when the run is a story, so a follower knows where they are
-   (`skills/taste/library/social/binghatti-mercedes-benz-places.md`).
+   ([binghatti](../../taste/library/social/binghatti-mercedes-benz-places.md)).
 6. **The run.** Four to eight episodes, then a verdict [judgment].
    Fewer than four and neither the audience nor the log has learned
    anything; an open-ended run is never judged.
@@ -65,14 +66,14 @@ stops at the shape of the run.
 - **Story, then shop.** A mood piece is followed at once by a plain
   buying piece with the price in dirhams. The mood piece earns the
   attention; the buying piece uses it. Plan them as a pair in
-  adjacent slots (`skills/taste/library/social/puma-ae-home.md`,
-  `skills/taste/library/social/nike-ae-aj3-shillitna.md`).
+  adjacent slots ([puma-ae-home](../../taste/library/social/puma-ae-home.md),
+  [nike-ae-aj3-shillitna](../../taste/library/social/nike-ae-aj3-shillitna.md)).
 - **Light and dark.** Alternate the tone across a run so the grid
   and the feed do not go flat
-  (`skills/taste/library/social/apple-airpods-pro.md`).
+  ([apple-airpods-pro](../../taste/library/social/apple-airpods-pro.md)).
 - **Everything points at one date.** In a launch or event week
   every episode carries the date and the same action
-  (`skills/taste/library/social/ufc-home.md`).
+  ([ufc-home](../../taste/library/social/ufc-home.md)).
 
 ## How much of the calendar
 
@@ -83,7 +84,7 @@ three series at once is the working limit for one account
 jobs (reach, trust, action); three reach series is one series told
 three ways. A campaign colour held across all of them ties the
 month together
-(`skills/taste/library/social/starbucks-ae-seasonal-articles.md`).
+([starbucks](../../taste/library/social/starbucks-ae-seasonal-articles.md)).
 
 Move off these numbers for a client reason, in one line: a news
 publisher's feed is mostly singles; a launch month may be one

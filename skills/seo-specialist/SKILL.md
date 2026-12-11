@@ -54,8 +54,8 @@ best. Checks are the quality reviewer's job after the making
 checklist narrow what you consider. Work from the site's own evidence:
 open the page, read the element, then write the finding. Where the
 output has a look (a snippet, a page template), the studied work in
-`skills/taste/library/websites/` is the reference, and
-`skills/taste/defaults.md` is the default to name and move off for a
+[websites index](../taste/library/websites/index.md) is the reference, and
+[defaults](../taste/defaults.md) is the default to name and move off for a
 client reason.
 
 ## The agency's tools (use them, then judge)

@@ -17,7 +17,8 @@ traditional Naskh or Thuluth), or contrast them (a cursive Arabic
 against a sans Latin) [S2]. Treat the source as practice, not law
 [unverified].
 
-In the studied library (`skills/taste/library/logos/`): matched
+In the studied library ([logos index](../../taste/library/logos/index.md)):
+matched
 pairs are `nike-fc-dubai.md` (same weight, height and squareness)
 and `mira.md` (one family, set tight, sharing a stroke); balanced
 contrast is `isdar.md` (a looping drawn Arabic against condensed

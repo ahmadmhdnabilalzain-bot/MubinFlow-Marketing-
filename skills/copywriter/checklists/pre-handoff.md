@@ -63,7 +63,7 @@ written in the deliverable with the reason it stands.
 - [ ] British spelling, number and date style applied.
 - [ ] Machine-text marks removed; each paragraph has one concrete
       detail.
-- [ ] The final pass against `../../taste/ai-tells.md` ran after
+- [ ] The final pass against [ai-tells](../../taste/ai-tells.md) ran after
       the last edit, English and Arabic; each sign is quoted with
       its fix or the reason it stays; no sign in a headline, hook
       or first line; no chat residue or bracketed gap.

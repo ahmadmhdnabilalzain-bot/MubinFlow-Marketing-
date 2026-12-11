@@ -6,7 +6,8 @@ Verified: 2026-12-11
 
 Read it before writing concepts and whenever you are unsure what
 good looks like. It is the bar: nine judgements, each shown by
-studied pieces in `skills/taste/library/logos/` (file names below
+studied pieces in [logos index](../../taste/library/logos/index.md) (file names
+below
 are in that directory). Do not use it as a list of tricks to apply;
 each piece solved its own client's problem, and the lesson is how
 the designer looked, never what they drew. Everything here is our

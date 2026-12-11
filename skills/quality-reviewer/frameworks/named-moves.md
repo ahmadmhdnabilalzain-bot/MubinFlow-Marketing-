@@ -6,7 +6,12 @@ a round. A named move is one direction with a known meaning, pointed
 at one part of the piece. [S42]
 
 Studied pieces are named by file in
-`skills/taste/library/<group>/`. Learn the technique; never ask a
+the group indexes ([logos](../../taste/library/logos/index.md),
+[websites](../../taste/library/websites/index.md),
+[social](../../taste/library/social/index.md),
+[cards](../../taste/library/cards/index.md),
+[profiles](../../taste/library/profiles/index.md)). Learn the technique; never
+ask a
 maker to copy the design.
 
 ## How to prescribe
@@ -100,7 +105,7 @@ what to do next, from the first screen or the first second.
   `social/papajohns-ae-rewards.md` shows the need: tiers as a wall
   of text.
 - **For copy,** clarify also means the edit against
-  `skills/taste/ai-tells.md`: cut the stock phrase, put the
+  [ai-tells](../../taste/ai-tells.md): cut the stock phrase, put the
   specific fact in its place.
 - **Wrong when** clarity is already there and the piece is dull.
   Then the move is bolder or delight.
@@ -126,7 +131,7 @@ Each move holds in Arabic, with one caution: the Arabic is not the
 place to be quieter. Where a piece gives Arabic a caption's size,
 the move is bolder for the Arabic (`logos/nike-fc-dubai.md` gives
 it a third of the lockup; `logos/mizna.md` lets it lead). Colourise
-never means gold by reflex; see `skills/taste/gulf-cliches.md`.
+never means gold by reflex; see [gulf-cliches](../../taste/gulf-cliches.md).
 
 ## Worked mini-example
 

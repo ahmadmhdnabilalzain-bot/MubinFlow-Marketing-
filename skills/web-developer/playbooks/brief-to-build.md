@@ -12,7 +12,8 @@ sites they like for feel only), logo and words if they exist.
 The order below is the method: understand the field, make widely and
 cheaply, build little, look at what was built, and only then filter.
 Checks come after the making. Studied pieces are named by file in
-`skills/taste/library/websites/`; the map of which to open is in
+[websites index](../../taste/library/websites/index.md); the map of which to
+open is in
 [studied sites](../frameworks/studied-sites.md).
 
 ## 1. Read the brief and ask once
@@ -46,7 +47,7 @@ request" (`varazdin-novogradnja.md`, weak version).
 
 Write down the site you would build without thinking: its hero, its
 palette, its type, its section order. The shared list of defaults a
-model reaches for is `skills/taste/defaults.md`; add this client's
+model reaches for is [defaults](../../taste/defaults.md); add this client's
 line to its log when the direction is chosen, so that an escape does
 not become the next habit.
 

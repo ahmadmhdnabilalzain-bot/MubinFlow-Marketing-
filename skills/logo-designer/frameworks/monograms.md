@@ -18,7 +18,8 @@ mean either.
 
 ## In the studied library
 
-File names are in `skills/taste/library/logos/`. `mit-media-lab.md`
+File names are in [logos index](../../taste/library/logos/index.md).
+`mit-media-lab.md`
 fuses two letters into one path and proves the rule on more glyphs;
 `culture-pass-club.md` builds a square-grid monogram from one
 stroke, with stroke and gap equal, a strong route for a Gulf

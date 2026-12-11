@@ -10,7 +10,8 @@ roof for the broker. The product's picture belongs to the whole
 category, so it tells no one which business this is. Do not use it
 to ban pictures: a picture is fair when it is already the client's
 own or is cut to one shape with a second meaning. File names below
-are studies in `skills/taste/library/logos/`. The questions are our
+are studies in [logos index](../../taste/library/logos/index.md). The questions
+are our
 method [judgment].
 
 ## Six questions that move an idea off the product

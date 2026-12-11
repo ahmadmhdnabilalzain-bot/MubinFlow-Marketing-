@@ -22,7 +22,8 @@ this one sets how the forms are drawn and tied together.
 
 ## In the studied library
 
-File names are in `skills/taste/library/logos/`. The family is cut
+File names are in [logos index](../../taste/library/logos/index.md). The family
+is cut
 from the mark, never added to it: `mastercard.md` and
 `saks-fifth-avenue.md` take pattern and frames from the logo's own
 geometry; `slack.md` builds the symbol from two parts that make

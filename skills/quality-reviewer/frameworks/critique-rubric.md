@@ -14,7 +14,12 @@ The sheets ([logo](../checklists/logo-sheet.md),
 [social post](../checklists/social-post-sheet.md)) measure the floor
 in the mechanical pass and keep their own pass lines.
 
-Reference pieces are files in `skills/taste/library/<group>/`. The
+Reference pieces are files in the group indexes
+([logos](../../taste/library/logos/index.md),
+[websites](../../taste/library/websites/index.md),
+[social](../../taste/library/social/index.md),
+[cards](../../taste/library/cards/index.md),
+[profiles](../../taste/library/profiles/index.md)). The
 levels given to them here are ours [judgment]; each study says in its
 own words where the piece is strong, ordinary or short.
 

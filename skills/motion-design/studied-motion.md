@@ -2,9 +2,10 @@
 
 Seen: 2026-12-11. Read before writing motion ideas and whenever
 unsure what good looks like. Seventy-six studies in
-`skills/taste/library/` record how a piece moves: thirty-five
-campaign and product pages under `social/` and forty-one sites
-under `websites/`. A name in code below, such as
+the taste library record how a piece moves: thirty-five campaign and
+product pages under [social](../taste/library/social/index.md) and
+forty-one sites under
+[websites](../taste/library/websites/index.md). A name in code below, such as
 `websites/kvart-cafe.md`, is the study of that name; open it
 through [taste](../taste/SKILL.md) and read it before leaning on
 it. Learn why the motion works; never copy the piece.

@@ -46,7 +46,7 @@ limits; the [template](../templates/copy-deliverable.md).
 10. **Final pass against the AI tells.** This is the last edit,
     after every other change, because edits add signs. Read the
     piece as pasted in its placement against the ten families in
-    `../../taste/ai-tells.md` ([taste](../../taste/SKILL.md)),
+    [ai-tells](../../taste/ai-tells.md) ([taste](../../taste/SKILL.md)),
     English first, then Arabic line by line. Quote each sign in
     that file's form (where, family, words). Fix from the facts: a
     claims-log row, a customer phrase, a detail; a synonym leaves

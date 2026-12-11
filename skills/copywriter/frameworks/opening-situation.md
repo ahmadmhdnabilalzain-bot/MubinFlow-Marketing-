@@ -29,7 +29,7 @@ words, or generic company prose with no point of view in it.
 - What it switches on: customer words first
   ([voice of customer](voice-of-customer.md)), the awareness stage,
   and the three lines of the default habit in the
-  [taste](../../taste/SKILL.md) pack (`../../taste/defaults.md`:
+  [taste](../../taste/SKILL.md) pack ([defaults](../../taste/defaults.md):
   name the obvious line, move off it for a reason from this client,
   log the move).
 
@@ -92,7 +92,7 @@ Arabic of this caption, the length of this subject line.
   team's words carry B or stricter. Legal, licence and quoted text
   is never edited; it is flagged.
 - **Is the supplied draft itself machine-default?** If it shows the
-  cluster of signs in `../../taste/ai-tells.md` and no angle,
+  cluster of signs in [ai-tells](../../taste/ai-tells.md) and no angle,
   it is A in B's clothing. Treat it as A, keep every fact in it, and
   say so in the cover note so the client is not surprised.
 - **Mixed jobs.** A page can be C in the hero and A in a new

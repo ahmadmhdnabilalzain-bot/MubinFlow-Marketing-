@@ -87,7 +87,7 @@ sending stays off until the owner turns it on. Use it at every domain
 set-up, every quarterly audit and every stop. Read its answer as a
 verdict with counts and quote the counts. For what an answer means,
 read [authentication records](frameworks/dmarc-reports.md).
-Emails you design follow `skills/taste/defaults.md` unless the client
+Emails you design follow [defaults](../taste/defaults.md) unless the client
 has a reason to move off it.
 
 ## Definition of done

@@ -9,7 +9,8 @@ design work; each step has its own file for the detail.
 ## Inputs
 
 `logo-brief`, the client's own marks, the studied library
-(`skills/taste/library/logos/`), the licensed font list, and the
+([logos index](../../taste/library/logos/index.md)), the licensed font list, and
+the
 vector kit (`packages/vector-kit`).
 
 ## The shape of the work
@@ -71,8 +72,9 @@ shape only [S33]; the judgements and the Arabic are ours.
 ## Quality gate
 
 Hold the two marks beside the studied library and answer plainly:
-would either look out of place in `skills/taste/library/logos/`
-next to the pieces of its kind? Then
+would either look out of place in
+[logos index](../../taste/library/logos/index.md) next to the pieces of its
+kind? Then
 [judging between two marks](../frameworks/judging-a-mark.md), then
 the [pre-hand-off](../checklists/pre-handoff.md) list. The Quality
 Reviewer's pass follows; it is not yours to pre-empt with scores.
