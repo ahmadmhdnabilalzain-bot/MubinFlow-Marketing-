@@ -1,0 +1,119 @@
+{
+ "version": 1,
+ "currency": "AED",
+ "days": 210,
+ "weeks": 30.0,
+ "revenue": 789256.7737022487,
+ "trust": {
+  "level": "usable",
+  "reasons": [
+   "Enough weeks, the sampler settled and spend varied."
+  ]
+ },
+ "fit": {
+  "rhatMax": 1.015,
+  "divergences": 0
+ },
+ "baseline": {
+  "contribution": {
+   "mean": 232819.111490067,
+   "lo": 205609.88004450788,
+   "hi": 261975.41524210045
+  }
+ },
+ "channels": [
+  {
+   "channel": "google",
+   "spend": 30886.208524714773,
+   "contribution": {
+    "mean": 154231.49626242096,
+    "lo": 142967.09055674635,
+    "hi": 166170.1931985553
+   },
+   "roas": {
+    "mean": 4.993539305383072,
+    "lo": 4.628832653329585,
+    "hi": 5.380077424057663
+   },
+   "shareOfRevenue": {
+    "mean": 0.1954135857953442,
+    "lo": 0.18114141724259872,
+    "hi": 0.21054009130524595
+   },
+   "adstockAlpha": {
+    "mean": 0.30297161310731335,
+    "lo": 0.26845767325210473,
+    "hi": 0.3349887726984622
+   }
+  },
+  {
+   "channel": "meta",
+   "spend": 19149.376874020552,
+   "contribution": {
+    "mean": 402206.16594976076,
+    "lo": 378247.9922986351,
+    "hi": 424891.9861799693
+   },
+   "roas": {
+    "mean": 21.00361638897102,
+    "lo": 19.75249611447117,
+    "hi": 22.188293069546763
+   },
+   "shareOfRevenue": {
+    "mean": 0.50960115814159,
+    "lo": 0.47924579794779326,
+    "hi": 0.5383444277416641
+   },
+   "adstockAlpha": {
+    "mean": 0.48940182023849943,
+    "lo": 0.47315026551278894,
+    "hi": 0.5066841223960238
+   }
+  }
+ ],
+ "reallocation": {
+  "action": "shift",
+  "days": 30,
+  "boundsNote": [
+   "Each channel moves between half and double",
+   "its current daily spend; the total is fixed."
+  ],
+  "carryOverNote": [
+   "Steady-state view: it ignores the weeks it",
+   "takes for a new split to settle."
+  ],
+  "current": {
+   "google": 147.07718345102273,
+   "meta": 91.18750892390739
+  },
+  "suggested": {
+   "google": 73.53859172551006,
+   "meta": 164.72610064942006
+  },
+  "expectedGain": {
+   "mean": 21913.13706487014,
+   "lo": 19927.2375205231,
+   "hi": 24385.21623800523
+  },
+  "probabilityOfGain": 1.0,
+  "marginalRoas": {
+   "google": {
+    "mean": 4.815387235871565,
+    "lo": 4.562827034794548,
+    "hi": 5.086404204313138
+   },
+   "meta": {
+    "mean": 18.30008785060459,
+    "lo": 17.766751922379402,
+    "hi": 18.847093638814183
+   }
+  }
+ },
+ "method": [
+  "Bayesian mix model: geometric adstock over 8 days,",
+  "logistic saturation, one baseline.",
+  "Ranges are 90 per cent intervals.",
+  "It reads spend and revenue history: it shows association,",
+  "not cause, and is not a lift test."
+ ]
+}
