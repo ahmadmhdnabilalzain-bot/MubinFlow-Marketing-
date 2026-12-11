@@ -118,6 +118,8 @@ security form: read client assurance.
   set response times, triage tiers, escalation and breach reports.
 - [Client offboarding](playbooks/client-offboarding.md): read when a
   client leaves: handback, access removal, deletion list.
+- [Retrospective meeting](playbooks/meeting-retro.md): read to chair a
+  retro after a close, a red item or an incident.
 - [Team leadership](playbooks/team-leadership.md): read for objectives,
   coaching, underperformance and cover.
 - [Reviews in the room](playbooks/reviews-in-the-room.md): read to

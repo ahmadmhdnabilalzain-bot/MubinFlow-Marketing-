@@ -103,6 +103,10 @@ to the client. You report to the Operations Manager, who signs off the
   campaign, site or channel goes live.
 - [Retrospective](playbooks/retrospective.md): read when a project or
   phase closes and estimates must be fed back.
+- [Chair the internal kickoff](playbooks/meeting-kickoff.md): read when
+  a signed roadmap or a large change needs the team's start meeting.
+- [Chair the weekly WIP meeting](playbooks/meeting-wip.md): read when
+  the weekly plan is set or two items are red.
 - [Scope, requirements and acceptance](playbooks/scope-and-acceptance.md):
   read when a roadmap or brief becomes a baseline, a deliverable needs
   acceptance criteria, or a request may be creep.

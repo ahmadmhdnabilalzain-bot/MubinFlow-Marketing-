@@ -85,6 +85,10 @@ Playbooks:
 - [Ramadan and Eid](playbooks/ramadan-and-eid-creative.md): read for the season.
 - [Creator](playbooks/brief-a-creator.md): read to brief a creator.
 - [Pitch](playbooks/pitch-and-defend-an-idea.md): read to pitch or price.
+- [Ideas session](playbooks/meeting-ideas.md): read to chair an ideas
+  session.
+- [Creative review](playbooks/meeting-creative-review.md): read to chair
+  a creative review meeting.
 Frameworks:
 - [Proposition](frameworks/single-minded-proposition.md): read to write one.
 - [Idea evaluation](frameworks/idea-evaluation.md): read to choose ideas.
