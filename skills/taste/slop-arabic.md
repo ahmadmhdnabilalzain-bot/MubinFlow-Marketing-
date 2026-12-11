@@ -64,11 +64,12 @@ formal Arabic or a mix. Never mix inside one line without a reason.
 
 ## The attested-usage note
 
-Every Arabic piece carries a note from the Arabic editor or Gulf reader:
+Every Arabic piece carries a note from the Arabic editor or Gulf reader
+agent, marked "checked by automated readers":
 register read as, what was changed, what still worries them, and the filed sheet
 of the gulf-reader's attested-usage check
 (`../gulf-reader/frameworks/attested-usage.md`). No note, no hand-off. Done when
-the note names a person role, not only "checked".
+the note names the reader agent, not only "checked".
 
 ## Failure modes
 

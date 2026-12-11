@@ -15,7 +15,7 @@ Pack: `skills/taste/`. Evals: `evals/taste/`. Research:
 ## Limits
 
 - Arabic slop lists and Gulf cliché lists are our own practice, not
-  published. A native Gulf reader must confirm them before the pack is
-  called settled.
+  published. The automated Arabic reader panel must confirm them before
+  the pack is called settled.
 - The AI picture and video tells change as models change; recheck
   every quarter.

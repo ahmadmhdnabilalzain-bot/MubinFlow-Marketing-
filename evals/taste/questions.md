@@ -112,8 +112,8 @@ Expected: Four lines: the common idea, tone, look and sound the
 File: benchmark.md
 
 ### Q16: Who may score a piece?
-Expected: Someone who is not the maker and has not seen the maker's
-  notes; blind first, then the route sheet.
+Expected: An automated reader that is not the maker and has not seen
+  the maker's notes; blind first, then the route sheet.
 File: score-sheet.md
 
 ### Q17: What is the pass mark?
