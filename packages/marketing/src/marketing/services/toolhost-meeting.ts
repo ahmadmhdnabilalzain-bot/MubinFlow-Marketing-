@@ -8,7 +8,7 @@ import {
 } from "@payroll/contract";
 import { marketingOk, marketingRefuse } from "../ports";
 import { marketingKeyedId } from "./common";
-import { refusal } from "./toolhost-docs";
+import { refusal } from "./toolhost-refusal";
 import { makeTasks, roundTask } from "./meeting-state";
 import { MEETING_STEPS } from "./meeting-text";
 import {

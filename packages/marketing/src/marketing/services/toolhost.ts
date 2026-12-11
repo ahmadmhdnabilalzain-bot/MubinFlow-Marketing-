@@ -10,10 +10,9 @@ import { z } from "zod";
 import type { MarketingToolHost } from "../ports";
 import { marketingRefuse } from "../ports";
 import type { MarketingFlagger } from "./flagger";
-import {
-  marketingToolDecide, marketingToolRead, marketingToolReview,
-  marketingToolSubmit,
-} from "./toolhost-docs";
+import { marketingToolDecide, marketingToolReview } from "./toolhost-docs";
+import { marketingToolRead } from "./toolhost-docs-read";
+import { marketingToolSubmit } from "./toolhost-docs-submit";
 import {
   marketingToolEscalate, marketingToolPlatform, marketingToolTask,
 } from "./toolhost-misc";

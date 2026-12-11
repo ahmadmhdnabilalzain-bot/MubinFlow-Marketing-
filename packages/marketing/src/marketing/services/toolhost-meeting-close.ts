@@ -8,7 +8,7 @@ import { MarketingAgentId } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingStoreOps } from "../ports";
 import { actionTask, makeTasks, roundIn } from "./meeting-state";
 import { meetingActionId } from "./meeting-text";
-import { refusal } from "./toolhost-docs";
+import { refusal } from "./toolhost-refusal";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
