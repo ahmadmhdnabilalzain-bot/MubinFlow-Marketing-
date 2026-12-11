@@ -19,11 +19,11 @@ const WEEK = "2026-W49";
 const FIGS = ["reach", "views", "profileVisits", "followers", "likes",
   "comments", "shares", "saves", "interactions", "linkTaps"];
 
-async function as(agent: string) {
+async function as(agent: string, opts: object = {}) {
   const r = await m2aRig();
   const flagger = marketingFlagger({ ...r.ports,
     classifier: marketingScriptedClassifier(() => undefined) });
-  const host = marketingToolHost(r.ports, flagger, {});
+  const host = marketingToolHost(r.ports, flagger, opts);
   const step = { kind: "start", artifact: "paid-media-plan",
     version: 1, period: PERIOD, by: agent } as MarketingStep;
   const task = { id: marketingTaskId(CLIENT, step), client: CLIENT,
@@ -118,11 +118,16 @@ describe("spend_watch", () => {
   const row = (spend: number) => ({ date: "2026-12-05", platform: "tiktok",
     campaignId: "c1", campaignName: "Winter", spend, currency: "AED",
     impressions: 1000, clicks: 40, conversions: 3 });
+  const kept: unknown[] = [];
+  const spend = { lookup: (_p: string, id: string) =>
+    (id === "c1" ? "c1" : undefined),
+    store: { openKeys: async () => ["spend-daily-cap/c9"],
+      save: async (a: readonly unknown[]) => { kept.push(...a); } } };
   const q = (rows: object[], more: object = {}) => ({ client: CLIENT,
     plans: [plan], rows, ...more });
   it("raises the alarm with its figures for its two roles", async () => {
     for (const who of ["performance-lead", "ppc-specialist"]) {
-      const { h } = await as(who);
+      const { h } = await as(who, { spend });
       const a = ask(await h.call("spend_watch", q([row(250)])));
       expect(a.ok, a.message).toBe(true);
       expect(a.output.alarms.map((x: any) => x.kind))
@@ -132,19 +137,38 @@ describe("spend_watch", () => {
   });
   it("raises none when the rows are within the plan, and not again "
     + "an open one", async () => {
-    const { h } = await as("performance-lead");
+    const { h } = await as("performance-lead", { spend });
     expect(ask(await h.call("spend_watch", q([row(50)]))).output.raised)
       .toBe(0);
-    const open = ask(await h.call("spend_watch", q([row(250)],
-      { open: ["spend-daily-cap/c1"] })));
-    expect(open.output.alarms.map((x: any) => x.kind))
+    const again = ask(await h.call("spend_watch", q([row(250)])));
+    expect(again.output.raised).toBe(1);
+    expect(kept.length).toBeGreaterThan(0);
+  });
+  it("does not raise an alarm the store holds open", async () => {
+    const { h } = await as("performance-lead", { spend: {
+      ...spend, store: { ...spend.store,
+        openKeys: async () => ["spend-daily-cap/c1"] } } });
+    const a = ask(await h.call("spend_watch", q([row(250)])));
+    expect(a.output.alarms.map((x: any) => x.kind))
       .not.toContain("spend-daily-cap");
   });
+  it("refuses in plain words when the host gave no store", async () => {
+    const { h } = await as("performance-lead");
+    const a = ask(await h.call("spend_watch", q([row(250)])));
+    expect(a.ok).toBe(false);
+    expect(a.message).toMatch(/^not-connected.*neither/);
+  });
+  it("refuses a platform campaign it cannot place", async () => {
+    const { h } = await as("performance-lead", { spend });
+    const a = ask(await h.call("spend_watch", q([{ ...row(250),
+      campaignId: "zz" }])));
+    expect(a.message).toMatch(/^not-usable.*not linked/);
+  });
   it("refuses another role, another client and a bad row", async () => {
-    const { h } = await as("copywriter");
+    const { h } = await as("copywriter", { spend });
     expect(ask(await h.call("spend_watch", q([row(1)]))).message)
       .toMatch(/^not-your-task/);
-    const own = await as("performance-lead");
+    const own = await as("performance-lead", { spend });
     expect(ask(await own.h.call("spend_watch", q([row(1)],
       { client: "other-co" }))).message).toMatch(/^other-client/);
     expect(ask(await own.h.call("spend_watch", q([{ ...row(1),

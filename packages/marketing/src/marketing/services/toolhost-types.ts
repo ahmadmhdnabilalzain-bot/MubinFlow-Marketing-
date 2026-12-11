@@ -3,7 +3,9 @@ import type { MarketingPricing } from "./plan-sizing";
 import type {
   MarketingAgentId, MarketingTask, MarketingToolName,
 } from "@payroll/contract";
-import type { MarketingStep } from "@payroll/engine/marketing";
+import type {
+  MarketingStep, SpendWatchHost,
+} from "@payroll/engine/marketing";
 import {
   marketingRefuse, type MarketingAnswer, type MarketingPorts,
   type MarketingToolCode,
@@ -74,6 +76,9 @@ export type MarketingToolOptions = {
   parts?: MarketingToolParts;
   /** `film_finish`: the runner of an engine and the job table. */
   finish?: FinishHost;
+  /** `spend_watch`: the lookup of our campaign for a platform's id and
+   * the store of alarms; none: the tool refuses as not connected. */
+  spend?: SpendWatchHost;
 };
 
 /** Everything a tool needs. */
