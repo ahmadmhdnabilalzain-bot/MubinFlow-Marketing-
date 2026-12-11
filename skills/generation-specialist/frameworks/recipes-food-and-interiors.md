@@ -8,6 +8,24 @@ prompt, what to check, and when to composite. Shot ideas by category are
 also in `media-generation`; this file adds the generator's side. Craft
 judgement unless tagged [judgment].
 
+## The method for these subjects
+
+Nothing here is a prompt to reuse. Build each piece through the
+[method](prompt-method.md): intent, beats, shot spec, grammar, dialect,
+check. What these two subjects add:
+
+- Layer 1: the proof of taste or of space is something visible: steam,
+  a glaze catching light, a room's light path.
+- Layer 2: one cause per beat (the lid lifts, the syrup runs, the light
+  patch moves across the floor); a hold on the dish or the room last.
+- Layer 3: the "Shots that land" lists below are camera and action
+  fields already settled for safety; "Shots that fail" are fields to
+  avoid. Subject names the dish or the fixed features in parts.
+- Layer 5: the dialect is the model's reference role and ratio field;
+  see the recipes by model.
+- Layer 6: the accept rows are the check; a fault goes back to a layer,
+  not to a reword.
+
 ## Food and drink
 
 ### Shots that land
@@ -33,7 +51,7 @@ judgement unless tagged [judgment].
 - Cultural food as stereotype: an Emirati breakfast with random props;
   describe the actual dishes and vessels.
 
-### Prompt facts that matter
+### Spec facts that matter (layer 3)
 
 - Name the dish as a person who cooks it would: "luqaimat, golden, glazed
   with date syrup, on a white plate", not "Arabic dessert".
@@ -86,7 +104,7 @@ will be served, since a picture that misleads is a claim for `compliance`
   doors and window frames.
 - A real tower or view from a window: look-alike skylines [judgment].
 
-### Prompt facts that matter
+### Spec facts that matter (layer 3)
 
 - Materials by name (limestone, brushed brass, oak veneer), light direction
   and time, lens feel (wide, level, eye height 1.2 to 1.5 m) [judgment].

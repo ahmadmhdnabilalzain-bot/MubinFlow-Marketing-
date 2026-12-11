@@ -44,30 +44,47 @@ The best viewed clips used labelled blocks. Write:
 7. **Exclusions**: no words on screen, no logos drawn by the model, no
    gore; the things that must not change.
 
-Seen in the top clips and worth copying: a transition rule that every cut
-matches on one colour or one shape; a spatial layout map (the door is
-left, the roaster is right) repeated in each beat; time markers per cut;
-a speed rule per shot ("natural speed, no slow motion") [S89][judgment].
+What the top clips do, read as method (not as wording to reuse):
+a transition rule that every cut matches on one colour or one shape
+(layer 2, the join: SE01); a spatial layout map repeated in each beat
+(layer 3, setting); time markers per cut and a speed rule per shot
+(layer 4, measured quantities) [S89][judgment]. See
+[prompt method](prompt-method.md).
 
-## Filled example: 15 s product film (fictional client)
+## The method at work: a 15 s product film (fictional client)
 
-> 15 s, 9:16, live action, hard cuts, natural speed, sound on.
-> Look: warm 35 mm, dusk window light, copper and cream; one leading colour:
-> copper. Image 1 is the real coffee tin: keep its shape, colour and lid
-> exactly; show its label only as a blurred, side-on shape. Image 2 is the
-> barista: keep face and hair exactly.
-> 0 to 4 s: close-up on the tin on a wooden counter, steam drifting
-> across; the barista's hand lifts the lid. Camera: slow push-in.
-> Sound: the lid's soft click, a low room tone.
-> 4 to 9 s: medium shot, side-on; she scoops beans into a copper roaster;
-> beans bounce once and settle. Camera: locked.
-> Sound: beans on metal, one breath.
-> 9 to 15 s: overhead; she pours the cup and sets it beside the tin;
-> hold three seconds. Sound: pour, then quiet.
-> No words on screen, no logo, no music, no captions.
+Intent: a buyer sees the tin is warm and real, and wants the cup.
+Beats: lid lifts (cause: her hand) then beans fall (cause: the scoop)
+then the pour settles; the last held frame carries the tin.
 
-Then the real packshot or label is composited in the edit if the label
-must be read [judgment].
+Layer 3, the spec, model-free, for beat 2 (the others use the same
+fields):
+
+```
+subject:  barista, face and hair from ref 2 | holds: face, apron
+action:   scoops beans into a copper roaster because the order is up
+camera:   medium, side-on, locked | end: beans settled
+lens:     50 mm, waist height | light: window, left, warm, dusk
+setting:  wooden counter; tin at right is ref 1
+sound:    beans on metal, one breath | silent: music
+end:      beans at rest, her hand leaves frame
+limits:   no words on screen, label only as a blurred side-on shape
+```
+
+Layer 4, the grammar, makes clauses in this order: format and look,
+subject and what holds, action with cause, camera start and end,
+light, sound, end state, exclusions. Rules 4.1 to 4.6 are all that
+decides the wording; the spec's values fill the clauses.
+
+Layer 5, the Seedance dialect, supplies only this: `mode`
+`omni_reference`; `start_image` or `image_references` with the role
+of each stated in a reference map; times in blocks (0 to 4 s, 4 to
+9 s, 9 to 15 s); `aspect_ratio` set in the field; `generate_audio`
+on; 480p for a draft and 1080p to finish.
+
+Layer 6: lint, then the real packshot is composited in the edit if
+the label must be read [judgment]. A different product or a longer
+film changes the spec; the grammar and dialect do not.
 
 ## Edits and extensions
 

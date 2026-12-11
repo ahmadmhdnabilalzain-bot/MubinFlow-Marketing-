@@ -168,6 +168,15 @@ The most common picture fault is hands and limbs (24 of 53 stills).
 - Words on screen garbled: rare because few samples asked for words;
   the rule against asking a model for words stands.
 
+## Where later rows disagree with the figures above
+
+All 216 breakdown rows were re-tallied for
+[the method evidence](prompt-method-evidence.md). Two figures here do
+not hold up on them: faults by prompt length (clip length explains it;
+per second, longer prompts show fewer faults) and hand faults in
+stills (14 of 61 and 3 of 18, not nearly half). Read those figures as
+the older, smaller set.
+
 ## Where this disagrees with the pack
 
 - [Film prompt anatomy](film-prompt-anatomy.md) says detail drops out past

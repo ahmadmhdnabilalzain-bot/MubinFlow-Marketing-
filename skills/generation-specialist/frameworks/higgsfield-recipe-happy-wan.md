@@ -40,26 +40,41 @@ handheld camera, talking-head lines in quotes, physical metaphors for a
 disaster, and a hard turn into a commercial; its fault was a flicker in
 liquid particles [S89]. The lesson is the structure, not the length.
 
-## Filled example: 30 s roastery film, six shots (fictional client)
+## The method at work: a 30 s roastery film, six shots (fictional)
 
-> THE LAST BATCH. INT. A SMALL ROASTERY AT DUSK. 16:9. Six shots, real
-> time, hard cuts, natural speed.
-> DESIGN. The roaster is a copper drum, shoulder-high, with a dented
-> hopper, a brass dial and a glass sight tube. The roaster-woman is in
-> her fifties, grey braid, indigo apron with a leather strap. Warm
-> window light from the left; copper is the only saturated colour; the
-> room is cream and grey. A burlap sack leans on the wall at the right.
-> CAMERA. Handheld, small irregular drift, every move has a cause: her
-> step, a falling bean, the drum's turn. Each recovery finds her hands.
-> SHOT 1. Low, 35 mm, beside the sack: she tips beans into the hopper;
-> they rattle; dust lifts in the window light. Cut on the last bean.
-> SHOT 2. Close, 85 mm, on the sight tube: beans tumble, colour darkens
-> from green to brown. Cut when the dial reaches the mark.
-> ... shots 3 to 6 continue the same way, each ending on a cut cue and
-> each repeating the drum's features.
-> SOUND. Shot 1 beans on metal; 2 the drum's roll and a crackle; 3 her
-> low humming; 6 the room goes quiet, one breath, the cooling tick. No
-> music, no captions, no words on screen.
+Intent: a viewer feels the last batch of the day is made with care.
+Beats (layer 2): beans go in (cause: she tips the sack), colour turns
+(cause: heat), she listens (cause: the crackle), the drum empties,
+the room goes quiet. Each beat is one shot; each ends on a cut cue.
+
+Layer 3, shared across shots (the design block):
+
+```
+subject:  roaster-woman, fifties, grey braid, indigo apron with strap
+          copper drum shoulder-high, dented hopper, brass dial,
+          glass sight tube | holds: all of these, every shot
+light:    window, left, warm; copper is the only saturated colour
+setting:  cream and grey room; burlap sack at right (scale marker)
+camera:   handheld, small drift; each jolt has a cause, each
+          recovery finds her hands
+```
+
+Per shot the spec adds action and cause, lens and height, sound and
+end state: shot 1 is low, 35 mm, beans into the hopper, cut on the
+last bean; shot 2 is a close 85 mm on the sight tube, ends when the
+dial reaches the mark; shots 3 to 6 follow the same fields.
+
+Layer 4 turns the design block into one block read first and the shot
+fields into numbered lines of 80 to 220 words, repeating the drum's
+features in every shot that shows it (rule 4.7).
+
+Layer 5, the Happy Wan dialect, supplies: `mode` `generate`;
+`duration` up to 45 s; 1080p; ratio in `aspect_ratio`, not in words;
+audio on; up to 50 image references. Nothing else differs.
+
+Layer 6: a one-shot proof first; check each shot's first and last
+frame against the design block; redo one shot, not the sequence.
+Changing the product, the room or the length changes the spec only.
 
 ## Faults seen and fixes
 

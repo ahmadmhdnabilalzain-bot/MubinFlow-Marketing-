@@ -18,13 +18,15 @@ colour grade (Cinema Studio), or keyframes in order or a held character
   The best viewed clips opened with "Opening frame: ...", numbered shots
   with times, "exactly like image reference 3", and ended on a static
   wide hold [S89].
-- Filled example (10 s, fictional client): "Opening frame: the barista and
-  the roaster-woman side by side at the copper roaster, as in image 1.
-  Shot 1 (0 to 4 s): low-angle, the drum turns, copper reflections slide
-  across her apron. Shot 2 (4 to 8 s): macro on the sight tube, beans
-  darkening. Shot 3 (8 to 10 s): static wide, both look at the drum and
-  hold. Sound: drum, crackle, then quiet."
-- Controls to choose for that: anamorphic look, a lens one stop wide,
+- The method at work (10 s, fictional): the look is layer 5, not
+  words. Spec: two beats and a hold: the drum turns (cause: her
+  hand on the lever), then macro on the sight tube (beans darken),
+  then a static wide where both look at the drum. Grammar: open on
+  the accepted still ("Opening frame"), then each shot with times,
+  one move and an end state, sound last. Dialect: the controls carry
+  the look; the prompt carries action, references and sound; a
+  reference place is named by number ("as in image 3").
+- Controls that fit that spec: anamorphic look, a lens one stop wide,
   window light preset from the left, warm palette.
 - Faults: a prop shifts position between close-ups (keep each prop's
   position in the line); a prop moves without weight (name the effort).

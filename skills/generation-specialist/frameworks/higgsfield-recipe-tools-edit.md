@@ -22,10 +22,13 @@ be changed. Facts: `docs/benchmarks/higgsfield/video-tools-and-editing.md`,
   across wide and close angles"; frame-by-frame sync of motion; retain
   the art style when the source is 3D or 2D (do not make it
   photoreal) [S89].
-- Filled example: "Replace only the barista in the video with the woman
-  in @Image 1: face, hair, body proportions, apron. Keep the other
-  customer, the counter, the light and the camera move exactly. Keep her
-  identity in every cut. Keep the original sound."
+- The method at work: the edit is a spec of what stays and what
+  changes. Spec: change one subject (the barista) to the person in
+  image 1 (face, hair, proportions, apron); holds: the other customer,
+  the counter, the light, the camera move, the identity in every cut,
+  the original sound. Grammar rule 4.8: say what stays first, then
+  the one change, then what must not bleed in. Dialect: the tool takes
+  a reference tag for the image; the source clip sets length and ratio.
 - Faults: finger warping on fast hands; a black frame at a transition;
   hand and prop clipping; light shifts between shots (shader look in
   stylised clips). Fix: shorter clips, fewer fast hand moves, one

@@ -8,6 +8,22 @@ exact place. In each, the real thing is the product, so the first question
 is always [composite or generate](../playbooks/composite-or-generate.md).
 Craft judgement unless tagged [judgment].
 
+## The method for these subjects
+
+Nothing here is a prompt to reuse. Build each piece through the
+[method](prompt-method.md). What these subjects add:
+
+- Layer 1: a car, a garment or a flat is bought on one proof: its line,
+  its cloth, its light. Name that proof first.
+- Layer 2: one cause per beat (the car arrives because the road curves,
+  the cloth moves because she turns); end on the held product.
+- Layer 3: the real item is a reference with a role and is a "holds"
+  field; an invented side or view is never in the spec.
+- Layer 4: measured quantities (a lens, a height, a road's length)
+  replace "premium" or "sleek".
+- Layer 6: the accept rows below are the check; name the fault, then
+  the layer, never reword and retry.
+
 ## Cars
 
 ### Shots that land
@@ -28,7 +44,7 @@ Craft judgement unless tagged [judgment].
 - The wrong model year or trim: a different car from the one sold.
 - A driver's hands on the wheel, or a face through the windscreen.
 
-### Prompt facts that matter
+### Spec facts that matter (layer 3)
 
 - The exact model, trim and colour name, but only as a check: the car comes
   from the reference, never from the words [judgment].
@@ -67,7 +83,7 @@ Craft judgement unless tagged [judgment].
 - Garments that change cut or colour between frames; a pattern that does
   not repeat.
 
-### Prompt facts that matter
+### Spec facts that matter (layer 3)
 
 - Name the garment as the maker does (kandura with ghutra and agal, an
   abaya with open front, a shayla), its fabric, cut and colour, and bind
@@ -109,7 +125,7 @@ Craft judgement unless tagged [judgment].
   figures are the renderer's.
 - Scale errors: a pool too large, a room too deep.
 
-### Prompt facts that matter
+### Spec facts that matter (layer 3)
 
 - Never describe a specific tower or community by name to the model; give
   the photograph or the developer's render as the reference.
