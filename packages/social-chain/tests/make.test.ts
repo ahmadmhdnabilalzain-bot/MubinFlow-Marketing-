@@ -1,0 +1,61 @@
+import { beforeAll, describe, expect, it } from "vitest";
+import { POSTS } from "@payroll/marketing-package-plan";
+import { makeCost, makePlan, makeSpec, runSocialChain,
+  type BarsOutput, type ChainRecord } from "../src";
+import { pattern } from "./media";
+import { world, writer } from "./world";
+
+let w: ReturnType<typeof world>;
+let rec: ChainRecord;
+
+beforeAll(async () => {
+  w = world({ client: pattern(5, ["pic", "reel", "car"]),
+    rival: pattern(4, ["reel", "pic", "motion", "car"]) });
+  const r = await runSocialChain(w.input, w.seams);
+  if (!r.ok) throw new Error(r.stopped.reason);
+  rec = r.record;
+});
+
+const topics = ["cots"];
+
+describe("the plan, spec and price for each package", () => {
+  it.each([["twice-a-week", 9], ["four-a-week", 17], ["daily", 30]] as const)
+  ("%s: %i pieces, priced from their own cost lines", async (pkg, n) => {
+    const input = { ...w.input, pkg };
+    const p = await makePlan(rec.bars, topics, input, w.seams);
+    expect(p.ok).toBe(true);
+    if (!p.ok) return;
+    expect(p.value.specs).toHaveLength(n);
+    expect(p.value.specs).toHaveLength(POSTS[pkg]);
+    const spec = makeSpec(p.value, w.seams);
+    const { cost, price } = makeCost(p.value, w.seams);
+    expect(spec.pieces).toHaveLength(n);
+    expect(cost.pieces).toHaveLength(n);
+    const sum = cost.pieces.reduce((t, c) => t + c.priceAed, 0);
+    expect(price.priceAed).toBe(sum);
+    expect(price.priceAed).toBeGreaterThan(0);
+  });
+});
+
+describe("a plan that cannot go ahead", () => {
+  it("stops when a kind it needs has nothing to compare with",
+    async () => {
+      const none: BarsOutput = { ...rec.bars, counts: {
+        ...rec.bars.counts, motion: { client: 0, rivals: 0 } } };
+      const wr = writer();
+      const p = await makePlan(none, topics, w.input,
+        { ...w.seams, writer: wr });
+      expect(p).toMatchObject({ ok: false, stopped: true, step: "plan" });
+      if (p.ok) return;
+      expect(p.reason).toMatch(/no motion pieces in the study/);
+      expect(wr.calls).toBe(0);
+    });
+
+  it("stops when the writer's beats are refused", async () => {
+    const p = await makePlan(rec.bars, topics, w.input,
+      { ...w.seams, writer: writer(true) });
+    expect(p).toMatchObject({ ok: false, stopped: true, step: "plan" });
+    if (p.ok) return;
+    expect(p.reason).toMatch(/beats refused for/);
+  });
+});
