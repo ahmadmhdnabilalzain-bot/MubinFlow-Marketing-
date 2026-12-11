@@ -23,7 +23,7 @@ const text = (path: string, s: string): Made =>
 function dataFiles(id: Identity, lockups: Lockup[]): Made[] {
   const fonts = new Set<string>();
   const add = (f?: string) => { if (f) fonts.add(f); };
-  for (const t of [id.type.latin, id.type.arabic]) {
+  for (const t of [id.type?.latin, id.type?.arabic]) {
     add(t?.heading); add(t?.body);
   }
   for (const w of [id.wordmark.latin, id.wordmark.arabic]) {

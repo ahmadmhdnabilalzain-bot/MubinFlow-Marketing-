@@ -11,7 +11,7 @@ import { iconImage } from "./icons";
 import type { Made } from "./kit-files";
 import { type Image, encodePng, render } from "./raster";
 import { groundHex } from "./svg";
-import { masterFor } from "./masters";
+import { MAIN, masterFor, pickVector } from "./masters";
 import type { Identity } from "./types";
 import { palettePng } from "./checks";
 
@@ -60,16 +60,18 @@ export function androidChecks(path: string, im: Image,
 
 function androidFiles(id: Identity): Made[] {
   const s = ANDROID_DP, px = s * DENSITY, out: Made[] = [];
-  const fg = markInCircle(id, R, s);
-  const mono = markInCircle(id, R, s, "black");
+  const fg = markInCircle(id, R, s, "colour", px, true);
+  const mono = markInCircle(id, R, s, "black", px, true);
+  const vm = pickVector(id, [px]).master;
   const bgHex = groundHex(id, "colour");
   const bg = [{ cmds: rectPath(s), hex: bgHex }];
-  const svg = (name: string, ls: typeof fg, t: string): Made =>
-    ({ path: `app/android/${name}.svg`, checks: [],
+  const svg = (name: string, ls: typeof fg, t: string,
+    master = vm): Made =>
+    ({ path: `app/android/${name}.svg`, checks: [], master,
       bytes: Buffer.from(squareSvg(`${id.name} ${t}`, s, ls, toD)) });
   out.push(svg("ic_launcher_foreground", fg, "foreground"),
     svg("ic_launcher_monochrome", mono, "monochrome"),
-    svg("ic_launcher_background", bg, "background"));
+    svg("ic_launcher_background", bg, "background", MAIN));
   const fgPx = markInCircle(id, R, s, "colour", px);
   const monoPx = markInCircle(id, R, s, "black", px);
   const png = (name: string, ls: typeof fg,
@@ -98,12 +100,13 @@ function iosFiles(id: Identity): Made[] {
   }
   const s = 1024;
   const layer = (name: string, ls: ReturnType<typeof markInCircle>,
-    t: string): Made => ({ path: `app/ios/icon-composer/${name}.svg`,
-    checks: [], bytes: Buffer.from(squareSvg(`${id.name} ${t}`, s, ls,
-      toD)) });
+    t: string, master = MAIN): Made => ({
+    path: `app/ios/icon-composer/${name}.svg`, checks: [], master,
+    bytes: Buffer.from(squareSvg(`${id.name} ${t}`, s, ls, toD)) });
   out.push(layer("background", [{ cmds: rectPath(s),
     hex: groundHex(id, "colour") }], "background"),
-  layer("foreground", markInCircle(id, 0.34, s), "foreground"));
+  layer("foreground", markInCircle(id, 0.34, s, "colour", s, true),
+    "foreground", pickVector(id, [s]).master));
   return out;
 }
 

@@ -45,6 +45,10 @@ const master = z.object({
   id, maxPx: z.number().int().positive(),
   grid: z.number().positive(),
   shapes: z.array(shapeSchema).min(1),
+  // Output sizes this master serves, whatever its maxPx says.
+  serves: z.array(z.number().int().positive()).optional(),
+  // May also draw the SVG favicon and the icon SVG layers.
+  vector: z.boolean().optional(),
 }).strict();
 export type Master = z.infer<typeof master>;
 
@@ -78,7 +82,7 @@ export const identitySchema = z.object({
   contrast: z.array(z.object({ text: id, background: id,
     use: z.enum(["text", "large-text", "graphic"]) }).strict()).min(1),
   type: z.object({ latin: typeFamily, arabic: typeFamily.optional() })
-    .strict(),
+    .strict().optional(),     // none: "interface type not chosen yet"
   pngWidths: z.array(z.number().int().positive()).min(1),
 }).strict();
 

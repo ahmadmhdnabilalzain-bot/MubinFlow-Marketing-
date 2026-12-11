@@ -1,6 +1,7 @@
 // A one-page guide built from the decision: lockups, clear space,
 // sizes, colours, type and misuse examples drawn by code.
 import { contrast, hexToRgb, naiveCmyk, normHex, ratioText } from "./colour";
+import { NO_TYPE } from "./data";
 import { toD } from "./geometry";
 import { fontRecord } from "./fonts";
 import { type Lockup } from "./lockups";
@@ -79,14 +80,15 @@ function swatches(id: Identity): string {
 
 function typeBlock(id: Identity): string {
   const rows = (k: "latin" | "arabic") => {
-    const t = id.type[k];
+    const t = id.type?.[k];
     if (!t) return "";
     const f = fontRecord(t.heading), b = fontRecord(t.body);
     return `<p><b>${k === "latin" ? "Latin" : "Arabic"}:</b> ` +
       `${f.family} ${f.style} (headings), ${b.family} ${b.style} (body); ` +
       `licence ${f.licence.name}.</p>`;
   };
-  return rows("latin") + rows("arabic");
+  return id.type ? rows("latin") + rows("arabic") :
+    `<p>${NO_TYPE[0]!.toUpperCase() + NO_TYPE.slice(1)}.</p>`;
 }
 
 export function guideHtml(id: Identity, lockups: Lockup[]): string {

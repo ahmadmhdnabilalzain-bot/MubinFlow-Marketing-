@@ -9,8 +9,8 @@ and checked by code. `buildKit(decision)` returns the kit or throws
   with fontkit (MIT, pinned). No bitmap is traced; no step reads one.
 - Drawn wordmarks: a line may be `{ label, d, capTop, baseline,
   colour }` instead of text and a font. `d` is the designer's SVG path
-  (M L H V C S Q T Z, no arcs; absolute or relative; y down, any
-  units); the kit scales it so `baseline - capTop` equals the cap
+  (M L H V C S Q T A Z; absolute or relative; y down, any units;
+  arcs are converted to cubic curves on input); the kit scales it so `baseline - capTop` equals the cap
   height set by `lockups.wordmarkHeight`, sits it on the baseline and
   uses it in every lockup, file, the guide and every check in place
   of set text. Latin and Arabic are set per line, so one can be drawn
@@ -26,11 +26,21 @@ and checked by code. `buildKit(decision)` returns the kit or throws
   main mark. Each master is checked for legibility at the smallest
   size it serves (`master-legible`); shapes use palette colours and
   never the paper colour; two masters may not share a `maxPx`.
+  `serves: number[]` (optional) lists the output sizes a master draws,
+  whatever its `maxPx`: a listed size uses that master, any other size
+  follows the rule above. Two masters may not list the same size.
+  `vector: true` lets a master also draw the SVG favicon (the first of
+  16, 32 and 48 it is picked for) and the Android (432 px) and iOS
+  (1024 px) SVG layers, when the size rule picks it there; otherwise
+  they use the main mark.
   `manifest.json` gives each such file a `sizeMaster` (`main` or the
   master's id; the `.ico` lists one per size) and a top-level
-  `sizeMasters` list. Vector files (lockups, SVG favicon, Android and
-  iOS SVG layers) use the main mark. `masterFor` and `pickMaster` are
-  exported.
+  `sizeMasters` list. Lockup files always use the main mark; the SVG
+  favicon and icon SVG layers get a `sizeMaster` too. `masterFor` and
+  `pickMaster` are exported.
+- Interface type is optional: without `type`, `type.json`, `tokens.css`
+  and the guide say "interface type not chosen yet" and no font for it
+  is named. Set wordmark fonts are still listed in `licences/`.
 - Outputs: SVG (paths only), vector PDF (RGB), PNG with and without a
   ground, favicon and app icons, four variants (colour, one-colour,
   reversed, black), `colours.json`, `type.json`, `tokens.json`,

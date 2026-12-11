@@ -4,6 +4,8 @@ import { clearUnit } from "./lockups";
 import { fontRecord } from "./fonts";
 import type { Identity } from "./types";
 
+export const NO_TYPE = "interface type not chosen yet";
+
 export const CMYK_NOTE = "CMYK values are a starting point for a " +
   "printer's proof, worked out without a print profile: never exact.";
 
@@ -34,6 +36,7 @@ export function typeFile(id: Identity) {
   const out: Record<string, unknown> = {
     note: "Sizes are screen pixels; leading is a multiple of size." };
   const t = id.type;
+  if (!t) return { note: NO_TYPE };
   out.latin = { heading: family(t.latin.heading),
     body: family(t.latin.body), scale: SCALE };
   if (t.arabic) {
@@ -50,9 +53,12 @@ export function tokens(id: Identity) {
   const color: Record<string, string> = {};
   for (const c of id.palette) color[c.id] = normHex(c.hex);
   const t = id.type;
-  return { name: id.slug, color,
-    font: { latin: fontRecord(t.latin.body).family,
-      ...(t.arabic ? { arabic: fontRecord(t.arabic.body).family } : {}) },
+  const font: { latin?: string; arabic?: string } = t ? {
+    latin: fontRecord(t.latin.body).family,
+    ...(t.arabic ? { arabic: fontRecord(t.arabic.body).family } : {}) } :
+    {};
+  return { name: id.slug, color, font,
+    ...(t ? {} : { note: NO_TYPE }),
     space: { x: clearUnit(id) / id.mark.grid },
     clearSpace: { multiple: id.clearSpace.multiple,
       unit: id.clearSpace.unit },
@@ -63,7 +69,9 @@ export function tokensCss(id: Identity): string {
   const t = tokens(id);
   const lines = Object.entries(t.color).map(
     ([k, v]) => `  --color-${k}: ${v};`);
-  lines.push(`  --font-latin: "${t.font.latin}", sans-serif;`);
+  if (t.font.latin) {
+    lines.push(`  --font-latin: "${t.font.latin}", sans-serif;`);
+  } else lines.push(`  /* ${NO_TYPE} */`);
   if (t.font.arabic) {
     lines.push(`  --font-arabic: "${t.font.arabic}", sans-serif;`);
   }

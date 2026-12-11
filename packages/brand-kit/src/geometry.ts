@@ -1,5 +1,7 @@
-// Path geometry on absolute commands: M L Q C Z. No arcs: a curve that
-// is an arc is written as curves, or as a circle shape.
+// Path geometry on absolute commands: M L Q C Z. Arcs (A, a) are
+// accepted on input and converted to cubic curves.
+import { arcArgs, arcToCubics } from "./arcs";
+
 export type Cmd =
   | { t: "M"; x: number; y: number }
   | { t: "L"; x: number; y: number }
@@ -56,13 +58,24 @@ function advance(c: Cmd, st: St): void {
   st.prev = c.t;
 }
 
+function arcs(out: Cmd[], st: St, list: ReturnType<typeof arcArgs>,
+  rel: boolean): void {
+  for (const a of list) {
+    if (rel) { a[5] += st.cx; a[6] += st.cy; }
+    for (const c of arcToCubics(st.cx, st.cy, a)) {
+      out.push(c); advance(c, st);
+    }
+    st.cx = a[5]; st.cy = a[6]; st.prev = "A";
+  }
+}
+
 export function parsePath(d: string): Cmd[] {
-  if (/[aA]/.test(d)) throw new Error("arc commands are refused: use curves");
   const out: Cmd[] = [];
-  const re = /([MLHVCSQTZmlhvcsqtz])([^MLHVCSQTZmlhvcsqtz]*)/g;
+  const re = /([MLHVCSQTAZmlhvcsqtaz])([^MLHVCSQTAZmlhvcsqtaz]*)/g;
   const st: St = { cx: 0, cy: 0, sx: 0, sy: 0, px: 0, py: 0, prev: "" };
   for (const m of d.matchAll(re)) {
     const raw = m[1] ?? "", up = raw.toUpperCase(), rel = raw !== up;
+    if (up === "A") { arcs(out, st, arcArgs(m[2] ?? ""), rel); continue; }
     const v = ((m[2] ?? "").match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi) ?? [])
       .map(Number);
     const n = ARGS[up] ?? 0;

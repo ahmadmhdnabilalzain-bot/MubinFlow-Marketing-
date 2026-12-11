@@ -65,7 +65,7 @@ describe("drawn wordmarks", () => {
     const bad = (w: object) => buildKit({ ...drawn,
       wordmark: { ...drawn.wordmark, latin: { ...drawn.wordmark.latin,
         ...w } } });
-    expect(() => bad({ d: "M0 0A5 5 0 0 1 10 10Z" })).toThrow(KitRefused);
+    expect(() => bad({ d: "M0 0A5 5 0 0 1" })).toThrow(KitRefused);
     expect(() => bad({ colour: "magenta" })).toThrow(KitRefused);
     expect(() => bad({ baseline: -5 })).toThrow(/baseline/);
   });
