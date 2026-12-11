@@ -1518,6 +1518,25 @@ importers:
         specifier: 22.20.7
         version: 22.20.7
 
+  packages/shop-read:
+    dependencies:
+      '@payroll/marketing-web-capture':
+        specifier: workspace:*
+        version: link:../web-capture
+      '@payroll/marketing-web-read':
+        specifier: workspace:*
+        version: link:../web-read
+      linkedom:
+        specifier: 0.18.15
+        version: 0.18.15
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/signup:
     dependencies:
       '@payroll/contract':

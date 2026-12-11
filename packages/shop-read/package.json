@@ -1,0 +1,22 @@
+{
+  "name": "@payroll/marketing-shop-read",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@payroll/marketing-web-capture": "workspace:*",
+    "@payroll/marketing-web-read": "workspace:*",
+    "linkedom": "0.18.15"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "tsx": "4.23.15"
+  }
+}
