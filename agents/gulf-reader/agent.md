@@ -84,7 +84,8 @@ tools:
           properties:
             kind:
               type: string
-              enum: [sections, reviews, ledger, answers, openItems, handOff]
+              enum: [sections, reviews, ledger, answers, openItems, handOff,
+                effort]
             names:
               minItems: 1
               maxItems: 20
@@ -103,6 +104,9 @@ tools:
                 marketing-analyst, generation-specialist, film-editor,
                 colourist, sound-designer, compositor, quality-reviewer,
                 trend-analyst, community-manager]
+            period:
+              type: string
+              pattern: "^\\d{4}-(0[1-9]|1[0-2])$"
           required: [kind]
           additionalProperties: false
         cursor:

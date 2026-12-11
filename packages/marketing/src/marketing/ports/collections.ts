@@ -43,7 +43,7 @@ import {
   MarketingPostJudgement, MarketingLearningNote, MarketingAlarm,
   marketingAlarmKey, MarketingTargetStanding,
   MarketingSignupOrder, MarketingSignupPayment, MarketingSignupInvoice,
-  MarketingSignupAccount,
+  MarketingSignupAccount, MarketingEffortRow,
 } from "@payroll/contract";
 import { MarketingPlanShown } from "../services/plan-shown";
 
@@ -178,6 +178,8 @@ export const MARKETING_COLLECTIONS = {
   alarm: def(MarketingAlarm, marketingAlarmKey),
   standing: def(MarketingTargetStanding,
     (r) => `${r.platform}/${r.measure}`),
+  // One row for each finished task, written by the host (EF1).
+  effort: def(MarketingEffortRow, (r) => r.task, true),
 } as const;
 
 /** The name of a collection. */

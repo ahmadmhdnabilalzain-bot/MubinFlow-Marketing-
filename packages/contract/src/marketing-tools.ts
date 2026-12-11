@@ -57,8 +57,8 @@ export const MARKETING_ANSWER_CHARS = 24000;
 /** The parts of a document `artifact_read` gives, apart from its body
  * sections: each is paged when it is longer than the bound. */
 export const MARKETING_READ_PARTS =
-  ["sections", "reviews", "ledger", "answers", "openItems", "handOff"] as
-  const;
+  ["sections", "reviews", "ledger", "answers", "openItems", "handOff",
+    "effort"] as const;
 
 const ReadPart = z.strictObject({
   kind: z.enum(MARKETING_READ_PARTS),
@@ -66,7 +66,12 @@ const ReadPart = z.strictObject({
   names: z.array(MarketingSection).min(1).max(20).optional(),
   /** With `reviews`: one reviewer's review; all if absent. */
   by: MarketingAgentId.optional(),
+  /** With `effort`: the month summed, `YYYY-MM`; all if absent. */
+  period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).optional(),
 }).superRefine((v, ctx) => {
+  if (v.period !== undefined && v.kind !== "effort") {
+    fail(ctx, ["period"], "`period` goes with the part `effort`");
+  }
   if ((v.kind === "sections") !== (v.names !== undefined)) {
     fail(ctx, ["names"], "`names` go with the part `sections`, and only it");
   }

@@ -125,6 +125,7 @@ export * from "./marketing-product-class-payloads";
 export * from "./marketing-product-client";
 export * from "./marketing-product-connection";
 export * from "./marketing-product-cost";
+export * from "./marketing-product-effort";
 export * from "./marketing-product-flag";
 export * from "./marketing-product-hash";
 export * from "./marketing-product-ids";
