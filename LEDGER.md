@@ -3549,3 +3549,37 @@ The owner's words are in
   knowledge and what is missing, then builds the missing parts.
   Client names stay out of the repository; the test case is a
   stand-in.
+
+### 4fa. Download studied posts; a report per piece (owner, 2026-12-11)
+
+- **Owner**: "find something from GitHub, reverse engineer it, and
+  then do it", "for every content he reached, there should be a
+  report for that exact content that he watched ... what effects
+  were used? What sound was used? ... with a reference", "we need to
+  download them, because if we don't download them, then it's
+  impossible to actually compare", "We have to be extremely planned
+  about how we do stuff."
+- **Meaning**: the posts of the client and of each rival are
+  downloaded and kept, outside git, so that every generated piece is
+  later compared side by side with the exact pieces it has to beat.
+  Each piece is watched once and gets its own report: the reference
+  (account, post address, date, file fingerprint, stills at
+  timecodes), what it is, shot by shot structure, effects, sound
+  (track, voice, effects, loudness), text on screen, hook, cover,
+  caption, results, what works, what is weak and the direction to
+  beat it. Reports are kept by file fingerprint, so nothing is
+  watched twice. Planning comes from the reports, before anything
+  is generated.
+- **Lead calls**: the downloader is our own code, written after
+  studying Instaloader (MIT licence; credited); GPL downloaders are
+  not copied. It reads public profiles signed out, paced, and backs
+  off when asked; it uses no log-in, no made-up accounts and no
+  workaround of a sign-in wall or block. A wall is recorded, and
+  the paid data service (owner decision later) is the fallback. The
+  client's own posts come through the client's own connection. Files
+  are used for study and comparison only, never republished.
+  Instagram's terms restrict automated collection; this is the
+  owner's call, made here. The live route stays off until the build
+  is done (4ev).
+- **Supersedes**: 4ec and 4ed where they keep Instagram posts out of
+  automated reading, for this study only.
