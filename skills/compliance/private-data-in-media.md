@@ -153,7 +153,8 @@ below is recorded in the frame-check record in section 7.
   the footage is then personal data held by the agency and the owner
   decides whether it is kept (see
   [media access and retention](media-access-and-retention.md)).
-- A person releases. Anything public waits for the client's release.
+- The client releases (release level, LEDGER 4a). Anything public waits
+  for the client's release.
 - When a check finds a leak in published media: take down only on the
   client's instruction, record the time and send it to the managing
   director now. Do not edit the published item to hide the trace.
@@ -197,7 +198,7 @@ rate.
    16:9 master and the 9:16 cut and the cover.
 4. The reviewer repeats steps 1, 3 and 4. Khalid, as data owner, signs
    that the original recording is deleted or held under access limits.
-5. A person at Daleel releases it.
+5. Daleel releases it (release level, LEDGER 4a).
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

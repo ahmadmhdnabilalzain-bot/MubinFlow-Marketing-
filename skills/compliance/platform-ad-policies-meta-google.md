@@ -275,7 +275,7 @@ or older [S91]. Escalate (stop rules).
 
 - Any gambling, crypto, prescription medicine, tobacco or vape
   product, alcohol, or political content.
-- Any "permission from Meta" request: a person submits licences.
+- Any "permission from Meta" request: the client submits licences.
 - A client wants before-and-after imagery or outcome claims.
 - A restricted-category ad account is restricted or disabled.
 

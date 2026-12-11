@@ -3,8 +3,9 @@
 Verified: 2026-12-10
 
 Run before anything is published or bought, and again when a creator,
-site, market or platform changes. The agent fills it in; a named person
-signs it. An agent never signs for a person and never invents a number.
+site, market or platform changes. The agent fills it in; the client's
+named licence-holder signs it. An agent never signs for them and never
+invents a number.
 A blank line is a stop (see [stop-rules.md](stop-rules.md)).
 
 Use one sheet per piece or buy. Record each number, the issuer, the
@@ -59,7 +60,8 @@ the sheet with the licence record (see
 - No number was copied from a source other than the document or the
   regulator's page.
 - Open questions are listed, each with a named person.
-- Signed by (name, role, date). Release stays with a person.
+- Signed by (name, role, date). Release stays with the client (release level,
+  LEDGER 4a).
 
 ## When the standard move is wrong
 

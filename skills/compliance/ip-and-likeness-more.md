@@ -27,7 +27,7 @@ Rules for an agent:
   logo. Say ownership is unsettled and the contract should say who
   carries the risk [judgment].
 - Do not use AI output as the client's logo or core brand asset
-  without a person's sign-off, since it may not be protectable
+  without the client's sign-off, since it may not be protectable
   [S88] [judgment].
 - Never prompt for a named living person, a ruler, a landmark, a
   brand logo or a competitor's product. Check output for any of

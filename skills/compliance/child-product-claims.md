@@ -55,7 +55,8 @@ endorsement or risk-reduction), source, who checked, and expiry.
 6. When a product is sold out or a standard has changed, the old
    record does not clear new copy: check the date.
 7. Arabic wording is checked by the attested-usage check (4cx), not
-   by a native reader; use plain Modern Standard Arabic.
+   by a native reader; it runs the 4er Arabic checks (OCR read-back,
+   shaping check, three-reader panel); use plain Modern Standard Arabic.
 
 ## 4. When none of it is on file
 

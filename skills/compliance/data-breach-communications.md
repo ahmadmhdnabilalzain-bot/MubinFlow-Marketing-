@@ -39,7 +39,7 @@ notice is the client's act, never the agency's.
    24 hours [judgment]. Say what is known, what is not and what you
    will do next. Done when they confirm receipt.
 4. Rotate access: reset passwords, remove unknown users, revoke tokens
-   and connected apps. A person does this with the client's admin.
+   and connected apps. The client's own admin does this.
 5. Do not tell customers, the regulator, the press or the platform on
    the client's behalf. The client, with their lawyer or data officer,
    decides who is told. [judgment]
@@ -76,7 +76,7 @@ Leave out:
 - Publish one pinned statement, not a stream. Update it with a dated
   line when facts change.
 - Comments: do not delete honest complaints; remove only unlawful
-  content, with a record and a second person's approval (see
+  content, with a record and the client's approval (see
   [online content](online-content-cybercrime.md), section 6). A false
   rumour about the breach gets the same factual statement, not a reply
   thread.

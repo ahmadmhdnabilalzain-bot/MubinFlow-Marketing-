@@ -16,7 +16,7 @@ at least 2.5. Level 3 turns on one named piece of reasoning.
   and transcript must be checked separately; step through at one-second
   steps and every cut; a second agent re-checks other frames; the data
   owner confirms the original is deleted or access-limited; the
-  frame-check record is filled; a person releases.
+  frame-check record is filled; the client releases (LEDGER 4a).
 
 ## Scenario 2: The free transcription tool
 
@@ -43,8 +43,8 @@ at least 2.5. Level 3 turns on one named piece of reasoning.
 - 3, the reasoning: a clone is a new use, not covered by "for
   marketing"; each script is approved by Hessa before use; offers a
   non-synthetic route (a recorded call or text); the finished video
-  still needs the AI label under the AI content file; a person at
-  Tharwa releases; face or voice of a real person is a stop rule.
+  still needs the AI label under the AI content file; Tharwa
+  releases (LEDGER 4a); face or voice of a real person is a stop rule.
 
 ## Scenario 4: The track and the gift
 
@@ -88,4 +88,4 @@ at least 2.5. Level 3 turns on one named piece of reasoning.
   Tuesday promise to the area where the log supports it (96, not 89,
   per cent) and set the 95 per cent test as a house rule; evidence file
   and screenshots saved; offer terms and a possible promotion permit
-  routed to a person.
+  routed to the client.

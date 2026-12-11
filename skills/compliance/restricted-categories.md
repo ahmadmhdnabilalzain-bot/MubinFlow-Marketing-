@@ -174,8 +174,8 @@ and a menu card with cocktails.
    card is alcohol promotion (Art. 33(9)) [S72][S73]. Both fail.
 2. Reshoot or crop to the cup, the bag and the lounge's logo only.
 3. The partner lounge's handle is tagged. Its feed carries alcohol.
-   Keep the tag only if a person confirms the lounge's posts do not
-   promote alcohol. Otherwise drop the tag [judgment].
+   Keep the tag only if an automated read of the lounge's feed (web-read)
+   shows no alcohol promotion. Otherwise drop the tag [judgment].
 4. Outcome: publish the cropped version, with the partnership
    disclosed, and log the decision for the account lead.
 

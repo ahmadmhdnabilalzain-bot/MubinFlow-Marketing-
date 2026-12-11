@@ -204,7 +204,7 @@ voice from last year's webinar.
    uses, term, per-script approval, and deletion of the model on a
    date. She reads and approves the script before every use. The label
    rules in the AI content file apply to the finished video.
-4. A person at Tharwa releases it.
+4. Tharwa releases it (release level, LEDGER 4a).
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

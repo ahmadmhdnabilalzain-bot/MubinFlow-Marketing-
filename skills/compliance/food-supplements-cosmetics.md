@@ -168,7 +168,7 @@ on an open page. [unverified]
 
 - For supplements, obesity and metabolic disorders are on the DM
   prohibited list, so "fat burner", "treats obesity" or "melts fat"
-  are out [S46]. "Weight management" style wording needs a person's
+  are out [S46]. "Weight management" style wording needs the client's
   decision. [judgment]
 - Meal replacements and products for energy-restricted weight
   reduction sit outside the supplement category [S46].

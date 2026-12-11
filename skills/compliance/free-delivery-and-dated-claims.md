@@ -187,7 +187,7 @@ How long the advert may run [judgment]:
    remembering.
 3. A live "made today" ad is rebuilt each day or removed at close.
 4. Ads showing a date are not left running over a weekend or a holiday
-   without a person confirming stock for that period.
+   without the client confirming stock for that period.
 
 Evidence the client holds: the roast or production log with batch id,
 date, quantity; the dispatch record linking an order to a batch; the
@@ -239,7 +239,8 @@ Rimal Roastery's TikTok ad: a bag stamped "Roasted 12 Dec", the line
    "Roasted to order" and the line "Roasted within five days of
    delivery", which the roast log supports. The stamped version runs for
    five days, with an end date set.
-4. Layla signs the offer; Omar signs the evidence; a person releases.
+4. Layla signs the offer; Omar signs the evidence; the client
+   releases (release level, LEDGER 4a).
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

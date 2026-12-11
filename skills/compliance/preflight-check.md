@@ -97,8 +97,8 @@ not become a note for later.
   approval is attached with who, when and where the proof is.
 - The item makes no statement that the client is approved, certified
   or compliant, except wording the regulator or client supplies.
-- Arabic and English versions say the same thing. Done when a
-  second reader has compared them.
+- Arabic and English versions say the same thing. Done when the 4er Arabic
+  checks (OCR read-back, shaping check, three-reader panel) pass.
 
 ## Record
 
@@ -122,7 +122,7 @@ Result: pass, prepared for release | stop (rule number) | hold
 ## What to check first when an item is rejected
 
 - A platform disapproval: read the exact policy named, then gate 6.
-  Do not re-submit edited copy more than once without a person.
+  Do not re-submit edited copy more than once without the client's say.
 - A client complaint or regulator letter: stop all related items and
   use rule 1 of [the stop rules](stop-rules.md).
 
