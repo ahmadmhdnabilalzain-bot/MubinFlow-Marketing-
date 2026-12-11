@@ -328,3 +328,25 @@ bottleneck with its cause and a proposed fix. Files: a new
 `packages/worker-service/tests/load-30.test.ts` (skipped unless
 `LOAD_TEST=1`), helpers beside it, and `docs/plan/load-30.md` with
 the results (under 300 lines).
+
+## RF1. Engine fallout of the service routes (urgent)
+
+RO1 (service routes) left 16 engine tests failing, in
+`packages/engine/tests/marketing/chain.test.ts` and
+`walkthrough.test.ts`: `design-deliverable` is no longer made in the
+chain from a released calendar (RO1 added `needsWhen` entries on
+`logo-routes` with `holdsWhen: ["logo-identity"]`, an array, in
+`org/lifecycle/production.json`), and the walk refuses
+`service-update` (and likely `service-plan`, `logo-brief`,
+`logo-routes`, `meeting-notes`) with `no-showing-class`. Make the
+engine read the new condition shape (a condition that holds only
+for a sold route must not hold a marketing client), give each new
+artifact its showing class in `org/release-policy/` as the existing
+ones are, and make all engine tests pass without weakening any
+test. Files: `packages/engine/src/marketing/` (the lifecycle and
+release readers), `org/lifecycle/*.json`, `org/release-policy/*.json`
+(except `logo-designer.json`, which RO2 also edits: add lines only),
+generated output, engine tests. Time limit 90 minutes.
+
+Every other unit: until RF1 is merged, those 16 engine tests fail on
+the base; ignore only those, by name, in your report.
