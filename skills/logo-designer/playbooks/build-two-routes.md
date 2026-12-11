@@ -1,72 +1,115 @@
-# Playbook: build two routes
+# Playbook: build three, show two
 
 ## Trigger
 
-The search sheet is attached and the Arabic name (if any) is a
-confirmed string.
+The concept list holds three picks with reasons
+([write the concepts](write-the-concepts.md)) and the Arabic name is
+a confirmed string.
 
 ## Inputs
 
-`logo-brief`, the search sheet, the Arabic and Latin pairing
-framework, the marks that scale framework, the licensed font list in
-the brand kit registry.
+The three picks, the field sheet, the usage list of the
+`logo-brief`, the licensed font list in the brand kit registry, and
+the vector kit (`packages/vector-kit`): `constructionGrid`,
+`modularGrid`, `outlineText`, `outlineLetter`, `matchWeights`,
+`overshoot`, `centreVisually`, `smallSizeCheck`, `contrastRatio`.
+
+## What building is for
+
+A sentence promises; a drawing proves. You build three because one
+of them will be weaker than its sentence, and you cannot know which
+until it exists. Build all three to the same plain level (black on
+white, both scripts, no colour) before refining any, so the choice
+is between ideas and not between finishes.
 
 ## Steps
 
-1. Write two route ideas, each a different idea in one sentence tied
-   to a brief line: for example a wordmark route and a symbol route.
-   Test: cover the colours; if the two read as one, rebuild the
-   second. At least one route is from the non-literal family (see
-   beyond-the-literal); two literal routes are never shown. Done
-   when each idea names a brief line it answers.
-2. Choose the Arabic route for each (typeset, customised, custom) by
-   the lowest route that passes the 24 px test. Done when the choice
-   is written with the test result.
-3. Draw the mark as shapes on a grid: curves only, holes wound the
-   other way, every shape filled with a palette colour. Draw the
-   Arabic and Latin wordmarks together: weight matched by stroke,
-   shared baseline for side by side, centred axis for stacked. Done
-   when each route has a primary lockup in both orders.
-4. Draw the small form: a heavier, more open mark for 16 and 24 px if
-   the full mark fails. Done when the small form is a separate shape
-   in the decision data.
-5. Pick the palette: two or three colours, each pair measured for
-   WCAG AA contrast; a flat twin for any gradient. Done when every
-   text and ground pair has its ratio recorded.
-6. Run the size test sheet on each route (size test sheet playbook).
-   Done when both pass, or a failing route is rebuilt once.
-7. Prepare the rough mock-ups: card, sign, app icon, avatar. Use
-   the Graphic Designer for scenes; never a generated picture as the
-   mark itself. Done when each route has four settings.
-8. Write `logo-routes` with both routes, the recommendation and the
-   evidence. Done when it carries the checks and the open items.
+1. Start each mark from its hardest placement. Take the smallest
+   or least forgiving use in the usage list (a favicon, a stitched
+   cap, a stamp) and set the module from it: the smallest feature
+   that must survive there is one unit
+   ([construction and grids](../frameworks/construction-and-grids.md)).
+   `harpercollins.md` and `polene.md` in the studied library were
+   drawn this way round. Done when each mark has a module and a
+   frame.
+2. Draw the idea and nothing else. Construct from whole shapes on
+   the grid; keep the parts few and alike (`chase.md`, `slack.md`).
+   For a wordmark, begin from a face chosen for a reason, outline
+   it with `outlineText`, and redraw only the letters that carry
+   the move or break the rhythm (`perfume-palace.md`, `mobil.md`).
+   Done when the concept's sentence can be read off the drawing
+   by someone who has not seen the sentence.
+3. Draw the Arabic and the Latin in the same sitting. Decide the
+   pairing first: a matched pair (same stroke, height and corner,
+   as `nike-fc-dubai.md` and `mira.md`) or balanced opposites
+   (`isdar.md`), and which script leads
+   ([Arabic and Latin pairing](../frameworks/arabic-latin-pairing.md)).
+   Look for the device in the script itself: a join that can
+   lengthen, a dot, a shared stroke (`mizna.md`, `mira.md`). Use
+   `matchWeights(latin, arabic)` to bring the stems together, then
+   trust the eye at 24 px over the number
+   ([matching](../frameworks/arabic-latin-matching.md),
+   [Arabic lettering](../frameworks/arabic-lettering.md)). Done
+   when both lockup orders exist and neither script is whole
+   without the other.
+4. Correct by eye. Overshoot the rounds, thin the horizontals,
+   centre visually, open tight joins
+   ([optical correction](../frameworks/optical-correction.md)). A
+   grid explains a shape; it never excuses one that looks wrong.
+   Done when the mark looks even at 80 px, not only on the grid.
+5. Export each as an SVG of filled paths: curves only, holes wound
+   the other way, no live text, no stroke, no gradient. Done when
+   the file opens and holds paths alone.
+6. Run [the test sheet](size-test-sheet.md) on all three and look.
+   Repair what a small change can fix; draw a small form where
+   only 16 px fails; drop a mark that is still not itself after one
+   repair. Done when each mark is kept or dropped with a reason.
+7. Choose the two to show with
+   [judging between two marks](../frameworks/judging-a-mark.md).
+   Only now give each a colour: one owned hue first
+   (`state-farm.md`, `garde.md`), each pair measured with
+   `contrastRatio` (text 4.5 to 1, the mark 3 to 1), a flat twin
+   for any gradient. Done when two marks have colour and ratios.
+8. Write `logo-routes` with both routes, the recommendation and
+   each route's weakest point. Done when it carries the field
+   sheet, the concept list and both test sheets.
 
 ## Decision points
 
-- Both routes pass but one is clearly weaker: recommend the stronger,
-  show both, and say why. Never pad with a third.
-- A route needs custom calligraphy: we have no calligrapher and no
-  native reader, so it means drawn letterforms plus the
-  attested-usage check and the reader panel; say so in the sheet.
-- The Arabic name changes meaning when dots shift: flag it and stop.
+- Two of the three collapse into the same drawing: they were one
+  idea. Keep the better and build the fourth pick.
+- A mark needs calligraphy beyond drawn letterforms: we have no
+  calligrapher. It means letters you draw from a studied style,
+  plus the attested-usage check and the reader panel; say so on
+  the sheet, and say "checked by automated readers".
+- The Arabic name changes meaning when dots shift: flag it and
+  stop; the wording goes to the `gulf-reader`.
+- The strongest mark is the default after all: show it, and say on
+  the sheet why the plain choice is right for this client
+  (`warner-bros.md`: simplify and keep).
+- Mock-ups are needed for the presentation: the Graphic Designer
+  makes the scenes. The mark in them is always your vector.
 
 ## Quality gate
 
-Two different ideas; both pass the test sheet; Arabic and Latin drawn
-together; palette ratios; fonts with licence lines; no generated
-picture; no traced bitmap.
+Three marks built to the same level; two chosen for a written
+reason; both scripts drawn together; paths only; no generated
+picture and no traced bitmap; fonts carry licence lines
+([rights and fonts](../frameworks/rights-and-fonts.md)).
 
 ## Output
 
-`logo-routes`, with the test sheets attached.
+`logo-routes` ([template](../templates/logo-routes.md)), test sheets
+attached; the third mark kept in the file, not shown.
 
 ## Failure modes
 
-- Two routes that are one idea in two colours.
-- Two routes that are both the product drawn.
-- A symbol that only works large; caught by the test sheet.
+- Refining the first mark to a finish before the others exist.
+- Colour used to make a weak drawing look resolved.
+- Two shown routes that are one idea in two forms.
+- A symbol that is fine at 512 px and a smudge at 16.
 - Arabic added at the end: it looks small and borrowed.
 
 ## Effort
 
-One to two days of agent time.
+Most of a day of agent time.

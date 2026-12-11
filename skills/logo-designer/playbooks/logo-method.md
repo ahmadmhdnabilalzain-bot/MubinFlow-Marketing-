@@ -18,7 +18,10 @@ Wide and cheap first, narrow and careful last: a field read in an
 hour, ten ideas written in sentences, three drawn, two shown, one
 signed. The costly step is drawing, so nothing is drawn until it has
 won as a sentence; and no idea is judged by a check before it
-exists. The checks come once there is a vector to look at.
+exists. The checks come once there is a vector to look at. The
+order (field, one-line concepts, three built, tests, a
+recommendation) follows an open-source logo method read for its
+shape only [S33]; the judgements and the Arabic are ours.
 
 ## Steps
 
@@ -59,7 +62,8 @@ exists. The checks come once there is a vector to look at.
   build the fourth and fifth picks from the concept list.
 - The third built mark is as strong as the two shown: it stays in
   the file. A third route is never shown unasked; if the client
-  asks, it is a change order ([revision rules](../frameworks/revision-rules.md)).
+  asks, it is a change order
+  ([revision rules](../frameworks/revision-rules.md)).
 - The kit lacks a named function on this machine: say so on the
   sheet, render the views another way (the brand kit's renders, a
   browser screenshot) and record how. Never skip the looking.

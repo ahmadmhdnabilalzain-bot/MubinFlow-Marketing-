@@ -1,46 +1,48 @@
-# Template: review of a route's size test sheet
+# Template: record of a mark's test sheet
 
-The record you keep for each route before it is shown, and again on
-the signed mark. It is evidence for the Creative Director's sign-off,
-not a document of the catalogue.
+The note you keep beside each test sheet picture: for the three
+built marks, the two shown routes, and the signed mark. It is
+evidence for the Creative Director's sign-off, not a document of
+the catalogue.
 
 ```
-# Logo size test sheet
+# Logo test sheet record
 
 - Client: client name
 - Version: v<n>, YYYY-MM-DD
 - Author: `logo-designer`
-- Route: A or B, and whether primary or small form
-- Stage: before presentation | after revision | signed mark
+- Mark: the concept line, and whether primary or small form
+- Stage: built | shown route | after revision | signed mark
+- Sheet: the file name of the `testSheet` picture
 
 ## Summary
-Verdict (pass or return), the row that came closest to failing, and
-what was changed after a failure.
+Kept, repaired or dropped, in one sentence with the reason.
 
-## The seven rows
-| Test | Size | Measured | Pass |
-|---|---|---|---|
-One row each: 16 px favicon, 24 px app list, 80 px full lockup, 20 mm
-print, one colour and reversed, 1 m sign from 10 m, greyscale. The
-measured value is a number or a plain observation, and a pass is
-evidence, not opinion.
+## What the sheet showed
+| View | What was seen |
+|---|---|
+One row each, in this order: blurred (is there a silhouette, and
+whose), 16 px (the same mark or a worse one), 24 and 32 px, 80 px
+wide lockup, one colour, reversed, shelf (found in a second or
+not, and the rival it sits nearest). Plain observations.
 
-## Kit checks
-Strokes and counters against one pixel at the smallest stated size,
-clear space, Arabic joined and right to left, palette, WCAG AA ratios
-with the pair and the number. Attach the report.
+## Flags
+The flags `testSheet` returned, by size, and for each whether the
+picture shows it matters.
 
-## Arabic wording
-The attested-usage sheet reference for every Arabic word in or beside
-the mark; `pending` blocks presentation.
+## Arabic
+What the Arabic did at small size (dots, joins, stroke against
+the Latin), and the attested-usage sheet reference for every
+Arabic word in or beside the mark; `pending` blocks presentation.
 
-## Changes made
-What was thickened, opened or dropped after a failure, and the re-run
-result. One fix per row.
+## Repair
+What was thickened, opened or dropped, or the small form drawn,
+and what the re-run showed. One repair, then keep or drop.
 
 ## Open items
 What is unresolved and who holds it.
 
 ## Hand-off
-Where the sheet is stored, who reads it next, and the route's status.
+Where the sheet is stored, who reads it next, and the mark's
+status.
 ```

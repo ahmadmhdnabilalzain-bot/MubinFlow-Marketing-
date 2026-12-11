@@ -17,6 +17,17 @@ traditional Naskh or Thuluth), or contrast them (a cursive Arabic
 against a sans Latin) [S2]. Treat the source as practice, not law
 [unverified].
 
+In the studied library (`skills/taste/library/logos/`): matched
+pairs are `nike-fc-dubai.md` (same weight, height and squareness)
+and `mira.md` (one family, set tight, sharing a stroke); balanced
+contrast is `isdar.md` (a looping drawn Arabic against condensed
+Latin capitals, equal in weight and presence). Choose match when
+the brand should feel like one calm thing, contrast when its voice
+is a conversation between two; write the choice and the reason on
+the route [judgment]. A default Arabic face beside a designed
+Latin one is neither strategy. `mira.md` also warns against
+calligraphy by reflex for a brand that wants to feel current.
+
 1. Draw both in one pass. The Arabic is not the Latin translated and
    dropped below it.
 2. Match visual weight, not point size: set the Arabic stroke equal to

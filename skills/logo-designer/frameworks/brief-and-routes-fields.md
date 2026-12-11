@@ -29,23 +29,30 @@ One approver signs it. Fields:
   languages.
 - Arabic section: the attested-usage record for the Arabic name and
   any wording; attached when done.
-- Search sheet: 10 to 15 marks, three look-alikes, the gap, domain
-  and handle results, and the not-a-search line.
+- Field sheet: the studied pieces to stand beside, the cliché
+  list, three look-alikes, the opening, domain and handle results,
+  and the not-a-search line (read-the-field playbook).
 - Trade mark note: the client's own step, one line pointing to the
   hand-over.
 - Approver: name and contact; the date confirmed.
 
 ## `logo-routes`
 
-Two routes. Each route:
+"Search before drawing" carries the cliché list, the default that
+was named and why it was left, and a line on the concepts written
+and the three built. Then two routes, recommended first. Each
+route:
 
-- Idea in one sentence, tied to a brief line.
+- Idea in one sentence: what the mark is, what it says, and where
+  the idea was found.
 - Construction: grid, geometry, the small form.
 - Arabic and Latin pairing: route chosen (typeset, customised,
   custom), style, lockup orders, numerals.
 - Colour set: palette, pairs and ratios, the flat twin.
-- At-size tests: the seven rows with values.
-- Mono and reverse views.
+- At-size tests: the document records 16, 32, 64, 512 and 2048
+  pixels; the test sheet (16, 24, 32, 80 px, one colour, reversed,
+  blurred, shelf) is attached.
+- The weakest point, stated plainly.
 - Two to four mock-ups (card, sign, app icon, avatar).
 
 Then: the recommendation with its reason; the checks run; the
@@ -61,11 +68,13 @@ test as the mark alone, and B needs the small form to survive.
 
 ## Numbers
 
-Ten to fifteen marks surveyed; two routes; seven test rows; one
-revision (`LEDGER.md` 4ea).
+Twelve to fifteen marks read; 8 to 12 concepts; three built; two
+routes shown; one revision (`LEDGER.md` 4ea).
 
 ## Failure modes
 
 - A brief with two approvers: restart the sign-off with one name.
 - Routes whose "idea" line names a colour or a font only.
-- A search sheet with no look-alike: the survey was too narrow.
+- A field sheet with no look-alike: the reading was too narrow.
+- A routes document with no cliché list: the default was never
+  named, so it was probably drawn.

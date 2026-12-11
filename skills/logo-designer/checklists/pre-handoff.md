@@ -2,17 +2,30 @@
 
 Each item passes or fails on evidence. Record the evidence beside it.
 
-## The brief and the search
+## The brief and the field
 
 - [ ] One named approver confirmed the `logo-brief` (date).
 - [ ] The usage list has a size and a ground for each use.
-- [ ] The search sheet lists 10 to 15 marks, three look-alikes, the
-      gap, domain and handle results, and the not-a-search line.
+- [ ] The field sheet holds a cliché list of six or more drawable
+      lines, three look-alikes, domain and handle results, and the
+      not-a-search line.
+
+## The idea
+
+- [ ] The default is written down, with the reason it was left or
+      kept, taken from this client.
+- [ ] The concept list holds 8 to 12 lines; three were built.
+- [ ] Each shown route states its idea in one line and names the
+      studied piece it was held against.
 
 ## The routes
 
-- [ ] Exactly two routes, each a different idea tied to a brief line.
-- [ ] Both pass all seven rows of the test sheet, with values.
+- [ ] Exactly two routes, each a different idea; the recommended
+      one is first; each states its weakest point.
+- [ ] Each has a test sheet (16, 24, 32, 80 px, one colour,
+      reversed, blurred, shelf) with a written line on each view.
+- [ ] Neither route is on the cliché list, or the sheet says why
+      the idea needs it.
 - [ ] Arabic and Latin were drawn together; both lockup orders exist.
 - [ ] Every text and ground pair is at AA or better, ratio stated.
 - [ ] Each gradient has a flat twin.

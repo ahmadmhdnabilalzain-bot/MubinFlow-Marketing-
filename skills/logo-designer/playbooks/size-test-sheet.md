@@ -1,64 +1,108 @@
-# Playbook: size test sheet
+# Playbook: the test sheet
 
 ## Trigger
 
-Before any route is shown, and again on the signed mark before the
-files are built.
+A mark exists as a vector: each of the three built marks, the two
+shown routes after colour, and the signed mark before files are
+built.
 
 ## Inputs
 
-Route shapes (primary and small form), the usage list, the brand kit
-legibility check (`packages/brand-kit`, `legible.ts`).
+The mark's SVG (primary and any small form), pictures of the three
+look-alikes and up to five more marks from the field sheet, and
+`testSheet(svg, options)` in `packages/vector-kit`. The function is
+built in the same round as this pack; check the package index for
+its exact options before the first call.
+
+## What the sheet is
+
+One picture that shows the mark where marks fail. It is made after
+the mark, to look at; it is never a gate an idea must pass before
+it is drawn. Five views:
+
+- Small: the mark at 16, 24, 32 and 80 px, with the flags of the
+  small-size check (`stem-too-thin`, `marks-fused`,
+  `counters-closed`, `gap-too-thin`, `counter-too-small`).
+- One colour: black on white, nothing but the shape.
+- Reversed: white on dark.
+- Blurred, at two strengths: what is left is the silhouette.
+- The shelf: the mark in a row with up to eight of the field's
+  marks at equal optical size.
 
 ## Steps
 
-1. Render each route at the seven test sizes in the table below, from
-   the brand kit, not by hand. Done when seven images exist per route.
-2. Judge each against its pass line. Done when each row says pass or
-   fail with the measured value.
-3. Run the brand kit checks: strokes and counters against one pixel
-   at the smallest stated size, clear space, Arabic joined and right
-   to left, palette, contrast. Done when the report is attached.
-4. Fix a failing row once: thicken, open the counter, drop detail,
-   or draw the small form. Re-run all seven. Done when all pass.
-5. Record the sheet with the review template. Done when it is saved
-   beside the route.
-
-| Test | Pass line |
-|---|---|
-| 16 px favicon, mark alone | shape still reads |
-| 24 px app list, mark alone | no filled counters |
-| 80 px wide, full lockup | name readable |
-| 20 mm wide print | no stroke under 0.25 pt [judgment] |
-| One colour and reversed | holds without gradient |
-| 1 m sign seen from 10 m | reads in three seconds [judgment] |
-| Greyscale | parts still separate |
+1. Call `testSheet` on the mark, passing the field's marks for the
+   shelf row. Keep the PNG and the flags. Done when the sheet
+   exists for each mark.
+2. Look at the picture itself, fresh, at true size. Read the
+   views in this order and write one line on each:
+   - Blur: is there a silhouette, and is it this mark's? `chase.md`
+     blurred is still a ring with a square gap; a thin wordmark
+     blurred is a grey bar. A grey bar is acceptable only for a
+     wordmark whose one move still shows.
+   - 16 px: is it the same mark, or a different, worse one? Counters
+     filled, dots fused to stems and joins closed are the usual
+     losses; Arabic dots go first.
+   - One colour and reversed: does the idea survive without colour?
+     Does anything swell or vanish on dark? Thin strokes look
+     thinner reversed.
+   - Shelf: find the mark in the row. If your eye does not land on
+     it in a second, it is dressed like its rivals; say which rival
+     and what they share.
+   Done when four lines are written for each mark.
+3. Read the flags as pointers, not verdicts. A flag at 16 px tells
+   you where to look; the picture tells you whether it matters. A
+   clean flag list with a blur that has no shape is still a weak
+   mark.
+4. Repair once. Thicken, open the counter, pull dots off stems,
+   drop a detail, or draw a small form: a heavier, more open
+   version for 16 and 24 px that keeps the one move
+   ([marks that scale](../frameworks/marks-that-scale.md)). Re-run
+   the sheet. Done when the mark holds, or is dropped.
+5. Record what the sheet showed
+   ([test sheet record](../templates/review-logo-test-sheet.md)) and
+   keep the PNG beside the route. Done when both are stored.
+6. On the signed mark, run the sheet again and the brand kit's own
+   checks (clear space, Arabic joined and right to left, palette,
+   contrast) before any file is built. Done when the kit's report
+   is attached.
 
 ## Decision points
 
-- A route fails only at 16 px: draw the small form and keep the full
-  mark for larger uses.
-- The Arabic fails at 80 px but not larger: raise the Arabic stroke
-  or set the lockup stacked.
-- A route fails two rows after one fix: rebuild it as a new idea,
-  not as another tweak.
+- Fails only at 16 px: draw the small form and keep the full mark
+  for larger uses.
+- The Arabic thins or fuses at 80 px wide while the Latin holds:
+  raise the Arabic stroke or stack the lockup
+  ([bilingual lockup at small size](../frameworks/bilingual-lockup-small.md)).
+- No silhouette and no visible move after one repair: the idea is
+  in the detail, not the form. Drop the mark; do not tweak again.
+- Lost on the shelf but strong alone: change form or colour away
+  from the nearest rival, both if it is well known.
+- The usage list has a sign or a print smaller than 20 mm: also
+  view a print at true size, and ask the maker for the minimum
+  line; about 0.25 pt is a common floor for a positive line
+  [judgment].
 
 ## Quality gate
 
-All seven rows pass on both routes, with values; the brand kit report
-is clean.
+Each shown mark has a sheet you looked at, four written lines, and
+the repair or small form it led to. The lines say what was seen;
+none says a person reviewed it.
 
 ## Output
 
-Test sheet per route (template `review-logo-test-sheet`).
+One sheet a mark (PNG, flags and the record).
 
 ## Failure modes
 
-- Judging by eye on a large screen: always view at true size.
-- A gradient hides a failed one-colour test: test the flat twin.
-- Passing the pixel check but failing the blink test: the sign row
-  catches it.
+- Reading the flags and not the picture.
+- Judging the artboard at 800 px and calling it tested.
+- A gradient hiding a failed one-colour view: test the flat twin.
+- A shelf row of famous marks from other fields: the row is this
+  client's rivals.
+- Using the sheet to defend a mark instead of to see it.
 
 ## Effort
 
-Two hours a route.
+Minutes a run; the looking takes longer than the rendering, and
+should.

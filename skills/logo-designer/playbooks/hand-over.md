@@ -8,7 +8,7 @@ Creative Director and approved by the client.
 ## Inputs
 
 The file tree, the manifest, the short guidelines, licence texts, the
-attested-usage sheet, the search sheet, the trade mark hand-over
+attested-usage sheet, the field sheet, the trade mark hand-over
 framework.
 
 ## Steps

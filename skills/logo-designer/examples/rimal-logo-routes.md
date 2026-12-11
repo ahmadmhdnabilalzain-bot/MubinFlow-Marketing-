@@ -2,7 +2,7 @@
 
 Fictional client, made-up marks: Rimal Roastery. A logo sold alone, paid
 in advance, one revision. Arabic below is a draft until its
-attested-usage sheet is attached.
+attested-usage sheet is attached. Rival marks named here are invented.
 
 - Client: Rimal Roastery (fictional)
 - Version: v2, 2027-01-20
@@ -15,45 +15,100 @@ attested-usage sheet is attached.
 
 ## Search before drawing
 
-Twelve marks surveyed (seven from the UAE and Gulf), most with a bean
-or a cup, in brown. Nearest look-alikes: a Sharjah roaster with a bean
-in a circle; a Riyadh chain with a crescent over a cup; a Dubai cafe
-with a sand-dune wave. The gap: a mark about the roast colour, not the
-bean or the cup. Domain `rimalroastery.example` held by the client.
-This is not a trade mark search; the register has not been searched.
 Brief in brief: approver Layla, founder; names Rimal Roastery and
 رمال (Rimal, "sands"); tone warm, small-batch, Gulf-rooted, not
 corporate, rustic or loud; uses bag label (60 mm), shipping box,
-Shopify header, Instagram avatar, favicon, van door.
+store header, Instagram avatar, favicon, van door. Hardest place:
+the 60 mm label on a kraft bag, one colour.
+
+Field: twelve roaster and cafe marks read, seven from the UAE and
+the Gulf. Stand beside: `mobil.md`, `mira.md` and
+`national-geographic.md` in the studied library.
+
+Clichés, written before drawing:
+- a coffee bean, whole or as a centre line;
+- a cup with steam; a pour;
+- brown on cream;
+- a circle badge with a year and "roastery" on a curve;
+- a dune line or wave (two rivals, and the Gulf list);
+- a dallah, a palm, a crescent;
+- the Latin name large, the Arabic typeset small beneath.
+
+Look-alikes: a Sharjah roaster with a bean in a brown circle; a
+Riyadh chain with a crescent over a cup; a Dubai cafe with a dune
+wave. Open: no rival leads with a drawn Arabic word, and none owns
+a colour outside brown. Domain `rimalroastery.example` held by the
+client. A design aid to avoid copying. Not a trade mark search; the
+register has not been searched.
+
+Default named: a bean in a brown circle badge, Arabic typeset
+below. Left because four of the twelve rivals already are that
+mark, two of them on the same delivery apps Rimal sells through.
+
+Ten concepts were written; in short: (1) the closed loop of the م
+in رمال filled solid, one grain of sand that is also a bean seen
+end-on; (2) nine dots, one darker, a batch drawn from the sands;
+(3) the letters stepping from pale to dark like a roast; (4) an
+hourglass, sand as roast time; (5) the dot of the Latin i fallen
+below the line like a grain; (6) one letter split by a hairline,
+the first crack roasters listen for; (7) the drum seen end-on, a
+ring and three vanes; (8) the leg of the Latin R and the Arabic ر
+as one shared stroke; (9) a frame that holds each bag's roast date;
+(10) a cone of ten grains, sand at rest. Picked and built: 1 (found
+in the name, one move), 8 (the scripts share a form) and 9 (says
+fresh, which is what a mail-order roaster sells). Concept 8 was
+dropped after its test sheet: at 24 px it read as an R alone, so
+the Arabic had become a caption. It stays in the file, not shown.
+Moves log: left "bean in a badge" by mining the Arabic name.
 
 ## Routes
 
-- Route A, the cut counter wordmark: the counter of the "a" is cut by
-  a diagonal, like a bean's centre line, so the name carries the
-  product. Construction: rounded sans, tight spacing. Arabic and Latin:
-  customised modern Naskh with the final "ل" echoing the diagonal;
-  Latin left, Arabic right. Colours: roast brown #4A2C1E on cream
-  #F6EFE6, contrast 10.9 to 1; sand #C79A5B for accents only; mono is
-  one-colour brown, reverse tested. Size test: passes at 16 pixels with
-  the small form (counter widened), and at 32, 64, 512 and 2048.
-  Mock-ups: bag label, van door. Weakest point: the Arabic stroke
-  needs the small form below 24 pixels.
-- Route B, the pour curve: a pour curve over a crescent, coffee meeting
-  the dunes. Construction: Latin wordmark under, Arabic centred and
-  stacked on the axis. Colours: as route A, mono and reverse tested.
-  Size test: fails at 16 pixels until the crescent is dropped; passes
-  at 32, 64, 512 and 2048 in the small form. Mock-ups: shipping box,
-  Shopify header. Weakest point: at 24 pixels the crescent closes.
-- Recommendation: route A. It passes as the mark alone with fewer
-  repairs, fits a bag label and a van door in one colour, and says
-  "roast", not "cup". Route B is kept as shown, with its small form.
+- Route A, the grain (recommended): the name in Arabic with the
+  loop of the م filled as one round grain; the dot of the Latin i
+  is the same grain at the same size. Found in the name: sands,
+  and the one closed shape in the word. Held against `mobil.md`
+  (one changed letter) and `mira.md` (the scripts share a form).
+  Construction: 12 unit module, the grain 3 units across, overshot
+  by eye. Arabic and Latin: a matched pair, low-contrast modern
+  Naskh and a rounded sans at one stem weight; Arabic leads, right
+  or stacked above. Colours: ink #1F2D3A on paper #F5F1E8,
+  contrast 12.5 to 1; the grain may take sand #B8772E on ink (3.8
+  to 1, mark only, never text); mono and reverse tested. Test
+  sheet: blurred, a bar with one dark knot, so the move survives;
+  at 16 pixels the lockup is too long and the small form (the م
+  alone on an ink square) is used; found at once on the shelf,
+  the only mark with no badge. Reads at 16 (small form), 32, 64,
+  512 and 2048 pixels. Mock-ups: bag label, van door, avatar.
+  Weakest point: at 24 pixels the filled loop can look like an ink
+  fault until the mark is known.
+- Route B, the date frame: a plain upright frame with both names
+  set along its top edge and an open window that holds each bag's
+  roast date, stamped. The mark is a container; what it says is
+  "roasted on". Held against `national-geographic.md` (a frame as
+  the mark) and `harpercollins.md` (drawn for the narrowest real
+  place, here the 60 mm label). Construction: frame 5 by 7 units,
+  stroke 1 unit, names at cap height 1 unit. Arabic and Latin:
+  the same matched pair, side by side on the top edge, Arabic
+  right. Colours: as route A, one colour only; mono and reverse
+  tested. Test sheet: blurred, an upright rectangle, a shape and
+  not yet this client's; at 16 pixels the names are lost and the
+  small form is the empty frame with a notch; distinct on a shelf
+  of circles. Reads at 16 (small form), 32, 64, 512 and 2048
+  pixels. Mock-ups: bag label with a date, shipping box, store
+  header. Weakest point: with no date inside and no name beside
+  it, the small form is a box.
+- Recommendation: route A. Its idea is in the client's own name,
+  it holds in one colour on kraft, and its small form is a letter
+  of the name and not an empty frame. Route B is sound and suits
+  the bag best; it depends on the date to be itself.
 
 ## Choice
 
 - Chosen: route A. The one revision round is used. Client note: "Make
-  the Arabic a little bolder and the brown warmer." Accepted: Arabic
-  stroke to 1.2 of the Latin stem; brown from #4A2C1E to #53301F,
-  contrast on cream 10.2 to 1.
+  the grain a little larger and the Arabic a little bolder."
+  Accepted, as specific and inside the brief: grain from 3 to 3.5
+  units in both scripts; Arabic stem to 1.1 of the Latin stem. The
+  test sheet was run again; the 24 pixel view improved.
 
 ## Open items
 
