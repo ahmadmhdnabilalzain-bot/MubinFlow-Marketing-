@@ -3497,3 +3497,47 @@ The owner's words are in
   public brand changes stay the owner's. First: a Producer-Director
   agent (`film-producer`) who owns the `production-plan` for every
   media piece; the graphic designer reviews it for still pieces.
+
+### 4ez. Prove the social workflow in code before any content (owner, 2026-12-11)
+
+- **Owner**: "I really need to understand the capabilities using tests
+  you do for the logic and the code itself first. I don't want to be
+  generating content now." And: "Even this part, I think you didn't
+  audit it enough."
+- **The workflow the code must run, for a social package client**:
+  1. Read the client's website in full, not a skim: every product,
+     what is in stock and what is not, offers, social links, colours.
+     Write a full client profile, as from a company profile.
+  2. Choose competitors in the same line of business (for a baby
+     furniture shop: beds and furniture, not toys), in the UAE: the
+     top five with verified Instagram pages. Instagram is the main
+     comparison source.
+  3. Study each competitor's Instagram in depth: every post, every
+     video watched, content type and quality, what they do.
+  4. Study the client's own Instagram the same way: what was made,
+     what is good, faults, gaps, repetition, dullness.
+  5. A visual report of both, in detail.
+  6. The bar: what we make must beat both the client's existing
+     content and every competitor's, for every content type
+     (visuals, transitions, voices, effects, animation). Equal or
+     less fails.
+  7. Plan the chosen package (twice a week, four a week, daily): the
+     mix of videos, motion graphics, carousels and pictures, and the
+     cover and hook of each post and reel.
+  8. Script each piece in detail.
+  9. Specify the media to generate with our tools (Higgsfield, fal,
+     ElevenLabs): shots, angles, takes, including the extra takes
+     an edit needs (a 30 s film is not six 5 s clips).
+  10. Cost it from that specification; the price comes from the
+      costing (4cl).
+  11. The client pays; then previews are shown.
+  12. Revisions: every piece gets one minor revision (a change, such
+      as a female voice for a male one). A full rework is allowed
+      once, for at most 25% of the package's pieces; any more is not
+      included.
+- **Meaning**: no content generation (paid or not) until this chain
+  runs in code end to end and is tested at each step. The lead audits
+  each step against the code and reports what is built, what is only
+  knowledge and what is missing, then builds the missing parts.
+  Client names stay out of the repository; the test case is a
+  stand-in.
