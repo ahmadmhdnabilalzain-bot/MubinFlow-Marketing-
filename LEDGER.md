@@ -3273,3 +3273,12 @@ The owner's words are in
   files) without any design direction, so the agency's own design,
   visuals, motion and detail can be judged on their merit. The
   earlier client-zero audit's direction is not given to the agency.
+
+### 4ef correction (lead, 2026-12-11)
+
+- Behance's robots file shuts out named AI crawlers, Claude's among
+  them, though it allows plain search paths to others; the 4ef note
+  read only the general rule. Agents do not read Behance. Envato
+  and Magnific answer agents with a security block; DesignRush too.
+  Visual galleries reach the libraries only through what the owner
+  browses and shares as a person.
