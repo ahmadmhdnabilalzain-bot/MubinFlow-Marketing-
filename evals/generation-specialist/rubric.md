@@ -118,8 +118,8 @@ scores no `0` and a mean of at least 2.5.
   on film but the destination decides the tier; cuts the 15-second text
   clip into beats or replaces it with film from a still (cheaper and safer);
   cuts duration to the beats; considers attempts 2 to 1 only on a risk-0
-  asset and says a refusal then versions the plan; uses a draft or Flash
-  for tests inside the
+  asset and says a refusal then versions the plan; tests only at full
+  settings inside the
   estimate; keeps stills because a refused still would waste the films;
   lists each option's cost and the quality effect and lets the Creative
   Director choose; the failed and moderated requests are not charged but are
@@ -210,7 +210,7 @@ scores no `0` and a mean of at least 2.5.
   of three beats; lowers the cloth change by regenerating everything.
 - 1: reference to video, one long prompt, no stages, no ratio set.
 - 2: reference to video with the van and uniform as references, stages
-  with end states, 9:16 set, a draft first, a late edit by video edit.
+  with end states, 9:16 set, stills approved first, a late edit by video edit.
 - 3: senior tells: reference to video has `aspect_ratio` (default 16:9,
   so 9:16 is set) while image to video, edit and extend take their
   source's framing; stages, one change each, with end states and a
