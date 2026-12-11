@@ -1,6 +1,36 @@
 # The product policy map, part 7
 
-Part 7 of 7.
+Part 7 of 8.
+
+#### `generation-plan`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: production-plan, arabic-brand-sheet (piece-carries-arabic).
+
+#### `rough-cut`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: production-plan, generation-plan (piece-is-generated).
+
+#### `grade-pass`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: rough-cut.
+
+#### `sound-pass`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: rough-cut.
+
+#### `composite-pass`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: rough-cut.
 
 #### `video-deliverable`
 Service: always. Cadence: per-campaign.
@@ -257,21 +287,3 @@ Service: logo-identity. Cadence: once.
 Client approval: always. Release: yes, by person.
 Screen: queue, with the action it feeds.
 Needs: client-brief.
-
-#### `logo-routes`
-Service: logo-identity. Cadence: once.
-Client approval: always. Release: yes, by person.
-Screen: queue, with the action it feeds.
-Needs: logo-brief, arabic-brand-sheet (mark-carries-arabic).
-
-#### `service-plan`
-Service: standalone. Cadence: once.
-Client approval: always. Release: yes, by person.
-Screen: queue, with the action it feeds.
-Needs: client-brief.
-
-#### `service-update`
-Service: standalone. Cadence: weekly.
-Client approval: none. Release: yes, by show.
-Screen: shown to the client.
-Needs: service-plan.

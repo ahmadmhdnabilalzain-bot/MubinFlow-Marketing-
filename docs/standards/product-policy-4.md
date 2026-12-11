@@ -1,6 +1,12 @@
 # The product policy map, part 4
 
-Part 4 of 7.
+Part 4 of 8.
+
+#### `invoice-chase-release`
+Invoice chase ladder.
+Agent: managing-director. In product: no.
+Based on: none. From level 2.
+Must state: ladder to day 15, wording, recipients, owner, limits, end date.
 
 #### `owner-scorecard-release`
 Monthly scorecard to the owner.
@@ -277,12 +283,3 @@ Look through approved media not yet posted.
 Shows: preview, piece, destination, due.
 Filters: month, platform, kind.
 A piece leaves when: posted on every destination it was made for.
-
-#### `flagged`
-Performed by: the person the held item names.
-Release or refuse one held item, as the named person.
-Held by: never-automatic, platform-rule.
-
-#### `link`
-Performed by: the client.
-Link a platform; stores the consents the platform asks.

@@ -101,6 +101,8 @@ Frameworks:
   date and its source.
 - [Deliverable to services](frameworks/deliverable-to-service-map.md):
   read to map a post type to agents and paid calls.
+- [Service route lines](frameworks/service-route-lines.md): read for
+  the lines of a logo, website or profile order.
 - [Token counts](frameworks/token-budgets.md): read to count Claude
   and Gemini tokens for each run from its playbook steps.
 - [Pass rate](frameworks/retries-and-rejects.md): read to set the

@@ -37,7 +37,8 @@ function lead(r, ctx) {
     if (!ctx.agents.has(r.lead)) {
       return [`${at}: lead "${r.lead}" is not an agent`];
     }
-    return r.available && ctx.packs[r.lead]?.awaitingPack === true
+    const built = ctx.packs[r.lead] && ctx.packs[r.lead].awaitingPack !== true;
+    return r.available && !built
       ? [`${at}: available, but the pack of ${r.lead} is not written`] : [];
   }
   if (r.available) return [`${at}: available with no lead`];

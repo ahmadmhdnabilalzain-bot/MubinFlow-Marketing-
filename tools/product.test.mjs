@@ -4,7 +4,8 @@ import { checkProduct } from './lib/product.mjs';
 
 const ARTS = [{ id: 'calendar', inProduct: true },
   { id: 'post', inProduct: true }, { id: 'brief', inProduct: true },
-  { id: 'price', inProduct: false }];
+  { id: 'price', inProduct: false }, { id: 'service-plan', inProduct: true },
+  { id: 'routes', inProduct: true }, { id: 'update', inProduct: true }];
 const STANDING = [
   { id: 'cal-release', basedOn: 'calendar', inProduct: true },
   { id: 'mandate', basedOn: null, inProduct: true },
@@ -15,14 +16,20 @@ const cls = (id, o = {}) => ({ id, kind: 'public', inProduct: true,
 const CLASSES = [cls('publish'), cls('invoice', { inProduct: false }),
   cls('fix', { kind: 'live-change', level1: 'standing',
     level2: 'standing', standing: 'mandate' }),
-  cls('send', { level1: 'standing', standing: 'cal-release' })];
+  cls('send', { level1: 'standing', standing: 'cal-release' }),
+  cls('hand-over', { kind: 'sent-to-client' })];
 const SERVICES = [{ id: 'always', artifacts: ['post', 'brief', 'price'] },
-  { id: 'social', artifacts: ['calendar'] }];
+  { id: 'social', artifacts: ['calendar'] },
+  { id: 'standalone', artifacts: ['service-plan', 'update'] },
+  { id: 'logo-identity', artifacts: ['routes'] }];
 const LIFE = { artifacts: {
   calendar: { release: true, clientApproval: 'always' },
   post: { release: true, clientApproval: 'always' },
   brief: { release: true, clientApproval: 'none' },
-  price: { release: false, clientApproval: 'none' } } };
+  price: { release: false, clientApproval: 'none' },
+  'service-plan': { release: true, clientApproval: 'always' },
+  routes: { release: true, clientApproval: 'always' },
+  update: { release: true, clientApproval: 'none' } } };
 const doc = (artifact, when = 'always') => ({ artifact, when });
 const scr = (o = {}) => ({ person: 'client', verb: 'release',
   documents: [doc('brief')], ...o });
@@ -50,6 +57,12 @@ const good = () => ({
     'top-up': { person: 'client', charges: 'top-up' },
     switch: { person: 'client', on: 1, off: 2, default: 'on',
       level0: 'no approved plan' },
+    order: scr({ verb: 'approve', documents: [doc('service-plan', 'in-scope')],
+      charges: 'service-price', after: 'terms', starts: 'after-charge',
+      refund: 'none' }),
+    concepts: scr({ verb: 'choose', documents: [doc('routes', 'in-scope')] }),
+    handover: scr({ documents: [doc('post')], actions: ['hand-over'] }),
+    status: { person: 'client', shows: ['update'] },
   } });
 const run = (fn = () => {}) => {
   const p = good();
@@ -199,4 +212,41 @@ test('the switch is on for level 1, off for level 2, default on', () => {
   has(run((s) => { s.switch.off = 1; }), 'off is not level 2');
   has(run((s) => { s.switch.default = 'off'; }), 'default is not');
   has(run((s) => { s.switch.level0 = ''; }), 'level0');
+});
+
+test('the service screens are all required', () => {
+  for (const id of ['order', 'concepts', 'handover', 'status']) {
+    has(run((s) => { delete s[id]; }), `screen ${id}: missing`);
+  }
+});
+
+test('an order is paid before work starts, no refund, after the terms', () => {
+  has(run((s) => { s.order.charges = 'top-up'; }),
+    'order: charges is not "service-price"');
+  has(run((s) => { delete s.order.starts; }),
+    'order: work does not start after the charge');
+  has(run((s) => { s.order.starts = 'on-approval'; }),
+    'order: work does not start after the charge');
+  has(run((s) => { s.order.refund = 'partial'; }),
+    'order: refund is not "none"');
+  has(run((s) => { s.order.after = 'plan'; }),
+    'order: it does not come after the terms');
+});
+
+test('the handover screen lists person cells of known classes', () => {
+  has(run((s) => { s.handover.actions = ['ghost']; }),
+    'handover: "ghost" is not an action class');
+  has(run((s) => { s.handover.actions = []; }), 'handover: no actions');
+  has(run((s) => { s.handover.actions = ['send']; }),
+    'handover: "send" is not a person cell at level 1');
+});
+
+test('the status screen only shows released, unapproved documents', () => {
+  has(run((s) => { s.status.shows = []; }), 'status: shows nothing');
+  has(run((s) => { s.status.shows = ['ghost']; }),
+    'status: "ghost" is not an artifact');
+  has(run((s) => { s.status.shows = ['service-plan']; }),
+    'status: "service-plan" needs approval, so it is not a status');
+  has(run((s) => { s.status.verb = 'release'; }),
+    'status: verb on a screen that only shows');
 });

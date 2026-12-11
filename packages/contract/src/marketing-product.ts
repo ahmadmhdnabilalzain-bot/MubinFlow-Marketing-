@@ -202,7 +202,7 @@ export const MARKETING_ROUTES = [
   {
     id: "logo",
     name: "Logo and identity",
-    available: false,
+    available: true,
     lead: "logo-designer",
     services: ["always", "logo-identity", "standalone"],
     skips: [
@@ -500,6 +500,35 @@ export const MARKETING_SCREENS = {
     off: 2,
     default: "on",
     level0: "No approved plan, or paused by the client or the operator.",
+  },
+  order: {
+    person: "client",
+    verb: "approve",
+    charges: "service-price",
+    after: "terms",
+    starts: "after-charge",
+    refund: "none",
+    gesture: "Approve plan and price; pay before work.",
+    note: "No cancellation and no refund of work in progress (LEDGER 4ea).",
+    documents: [{ artifact: "service-plan", when: "in-scope" }],
+  },
+  concepts: {
+    person: "client",
+    verb: "choose",
+    gesture: "Choose a logo route; one free revision.",
+    documents: [{ artifact: "logo-routes", when: "in-scope" }],
+  },
+  handover: {
+    person: "client",
+    verb: "release",
+    gesture: "Receive signed-off logo files; ask for a re-export.",
+    documents: [{ artifact: "design-deliverable", when: "always" }],
+    actions: ["hand-over-logo-files", "re-export-signed-off-logo"],
+  },
+  status: {
+    person: "client",
+    gesture: "Read the weekly update on a paid order.",
+    shows: ["service-update"],
   },
 } as const;
 

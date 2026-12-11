@@ -13,7 +13,24 @@
       "standing": "template-reexport-rules",
       "person": "client",
       "inProduct": true,
-      "from": ["skills/logo-designer/SKILL.md"]
+      "from": [
+        "skills/logo-designer/SKILL.md"
+      ]
+    },
+    {
+      "id": "hand-over-logo-files",
+      "what": "Hand over the signed-off logo files to the client",
+      "owner": "logo-designer",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "person": "client",
+      "inProduct": true,
+      "from": [
+        "skills/logo-designer/SKILL.md"
+      ]
     }
   ]
 }

@@ -83,6 +83,11 @@ const PRODUCT = {
     link: SIMPLE, 'top-up': { ...SIMPLE, charges: 'top-up' },
     switch: { person: 'client', on: 1, off: 2, default: 'on',
       level0: 'no approved plan' },
+    order: shot({ verb: 'confirm', charges: 'service-price',
+      after: 'terms', starts: 'after-charge', refund: 'none' }),
+    concepts: shot({ verb: 'confirm' }),
+    handover: shot({ actions: ['launch'] }),
+    status: { person: 'client', gesture: 'Read.', shows: ['plan'] },
   } };
 const PACKS = { worker: { templates: ['plan'] }, boss: { templates: [] } };
 

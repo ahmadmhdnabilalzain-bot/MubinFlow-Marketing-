@@ -38,11 +38,12 @@ describe("generated services", () => {
 describe("generated screens", () => {
   const classes: string[] = MARKETING_ACTION_CLASSES.map((c) => c.id);
   const standing: string[] = MARKETING_STANDING_RELEASES.map((s) => s.id);
-  it("has the sixteen screens, each with its person", () => {
+  it("has the twenty screens, each with its person", () => {
     expect(Object.keys(MARKETING_SCREENS).sort()).toEqual(
-      ["batch", "campaign", "change", "flagged", "grant", "intake", "library",
-        "link", "plan", "queue", "recommendation", "setup", "strategy",
-        "switch", "terms", "top-up"]);
+      ["batch", "campaign", "change", "concepts", "flagged", "grant",
+        "handover", "intake", "library", "link", "order", "plan", "queue",
+        "recommendation", "setup", "status", "strategy", "switch", "terms",
+        "top-up"]);
     const named: Record<string, string> = { flagged: "named-on-item",
       queue: "named-on-class", grant: "named-on-grant" };
     for (const [id, s] of Object.entries(MARKETING_SCREENS)) {

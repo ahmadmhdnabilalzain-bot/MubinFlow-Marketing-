@@ -107,6 +107,37 @@ test('a route that is not yet built is not available', () => {
   }
 });
 
+test('the logo route is open, with a built pack behind its lead', () => {
+  const logo = route('logo');
+  assert.equal(logo.available, true);
+  assert.equal(logo.lead, 'logo-designer');
+  assert.ok(packs['logo-designer'], 'the lead has a pack entry');
+  assert.notEqual(packs['logo-designer'].awaitingPack, true);
+  assert.ok(fs.existsSync(path.join(root, 'skills', logo.lead,
+    'SKILL.md')), 'the pack is on disk');
+});
+
+test('an open route whose lead has no pack fails', () => {
+  const routes = structuredClone(file.routes);
+  routeOf(routes, 'logo').lead = 'stand-in-lead';
+  const out = checkRoutes(routes, { services: file.services, life,
+    agents: new Set([...agents, 'stand-in-lead']), packs, always });
+  has(out, 'route logo: available, but the pack of stand-in-lead');
+});
+
+test('an open route whose lead awaits its pack fails', () => {
+  const waiting = structuredClone(packs);
+  waiting['logo-designer'] = { ...waiting['logo-designer'],
+    awaitingPack: true };
+  const out = checkRoutes(file.routes, { services: file.services, life,
+    agents, packs: waiting, always });
+  has(out, 'route logo: available, but the pack of logo-designer');
+  const closed = structuredClone(file.routes);
+  routeOf(closed, 'logo').available = false;
+  assert.deepEqual(checkRoutes(closed, { services: file.services, life,
+    agents, packs: waiting, always }), []);
+});
+
 test('a missing, repeated or unknown route fails', () => {
   has(real(file.routes.slice(1)), 'route marketing: missing');
   has(real([...file.routes, file.routes[0]]), 'duplicate id');
@@ -152,4 +183,26 @@ test('a sold-alone route holds the standalone service', () => {
   has(edit('logo', (r) => {
     r.services = r.services.filter((s) => s !== 'standalone');
   }), 'holds the standalone service');
+});
+
+test('the real order screen is the pay step of a standalone service', () => {
+  const o = read('product.json').screens.order;
+  assert.ok(o.documents.some((d) => d.artifact === 'service-plan'));
+  assert.equal(o.charges, 'service-price');
+  assert.equal(o.starts, 'after-charge');
+  assert.equal(o.refund, 'none');
+});
+
+test('every sold route has a screen for its own document', () => {
+  const screens = read('product.json').screens;
+  const shown = new Set(Object.values(screens)
+    .flatMap((s) => (s.documents ?? []).map((d) => d.artifact)));
+  assert.ok(shown.has('logo-routes'));
+  assert.ok(shown.has('service-plan'));
+  const cls = read('release-policy/logo-designer.json').classes
+    .map((c) => c.id);
+  assert.ok(cls.includes('re-export-signed-off-logo'));
+  assert.ok(cls.includes('hand-over-logo-files'));
+  assert.deepEqual(screens.handover.actions.filter((a) =>
+    !cls.includes(a)), []);
 });

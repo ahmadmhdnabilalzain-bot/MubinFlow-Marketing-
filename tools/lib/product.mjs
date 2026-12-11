@@ -4,7 +4,8 @@ import { OUTWARD } from './release.mjs';
 
 export const SCREEN_IDS = ['intake', 'recommendation', 'setup', 'terms',
   'strategy', 'plan', 'batch', 'campaign', 'queue', 'grant', 'change',
-  'library', 'flagged', 'link', 'top-up', 'switch'];
+  'library', 'flagged', 'link', 'top-up', 'switch', 'order', 'concepts',
+  'handover', 'status'];
 // A read-only screen shows things; it asks for and creates nothing.
 const ACTS = ['documents', 'actions', 'standing', 'grants', 'verb',
   'charges', 'persons'];
@@ -12,7 +13,8 @@ export const WHENS = ['always', 'in-scope', 'new-or-major',
   'first-or-changed', 'new-campaign'];
 export const VERBS = ['confirm', 'approve', 'release', 'choose'];
 const DOC_SCREENS = ['intake', 'recommendation', 'setup', 'strategy', 'plan',
-  'batch', 'campaign', 'change'];
+  'batch', 'campaign', 'change', 'order', 'concepts', 'handover'];
+const ACTION_SCREENS = ['batch', 'campaign', 'handover'];
 const WHO = { flagged: 'named-on-item', queue: 'named-on-class',
   grant: 'named-on-grant' };
 const LIVE = ['public', 'paid', 'sent-to-people', 'live-change'];
@@ -114,6 +116,41 @@ function grantProblems(grant, ctx, planIds) {
   return out;
 }
 
+// A standalone order is paid in full, after the terms and before any
+// work starts; a paid order is not refunded (LEDGER 4ea).
+function orderProblems(order) {
+  const out = [];
+  if (order.charges !== 'service-price') {
+    out.push('order: charges is not "service-price"');
+  }
+  if (order.starts !== 'after-charge') {
+    out.push('order: work does not start after the charge');
+  }
+  if (order.refund !== 'none') out.push('order: refund is not "none"');
+  if (order.after !== 'terms') {
+    out.push('order: it does not come after the terms');
+  }
+  return out;
+}
+
+// What the client only reads: released documents that need no approval.
+function statusProblems(status, ctx) {
+  const out = ACTS.filter((k) => status[k] !== undefined && k !== 'verb')
+    .map((k) => `status: ${k} on a screen that only shows`);
+  if (status.verb !== undefined) {
+    out.push('status: verb on a screen that only shows');
+  }
+  if (list(status.shows).length === 0) out.push('status: shows nothing');
+  for (const id of list(status.shows)) {
+    const row = ctx.life.artifacts?.[id];
+    if (!ctx.arts.has(id)) out.push(`status: "${id}" is not an artifact`);
+    else if (row?.clientApproval !== 'none') {
+      out.push(`status: "${id}" needs approval, so it is not a status`);
+    }
+  }
+  return out;
+}
+
 function libraryProblems(lib) {
   const out = ACTS.filter((k) => lib[k] !== undefined)
     .map((k) => `library: ${k} on a screen that only shows`);
@@ -174,8 +211,8 @@ function personProblems(screens) {
 function reachProblems(screens, ctx, planIds) {
   const grants = new Map(list(screens.grant?.grants)
     .map((g) => [g.standing, g.person]));
-  const shown = new Set([...list(screens.batch?.actions),
-    ...list(screens.campaign?.actions)]);
+  const shown = new Set(ACTION_SCREENS.flatMap((k) =>
+    list(screens[k]?.actions)));
   const queue = list(screens.queue?.persons);
   const out = [];
   for (const c of ctx.classes.values()) {
@@ -214,11 +251,13 @@ function screenProblems(screens, ctx) {
     out.push(...docProblems(id, screens[id], ctx));
   }
   if (screens.plan) out.push(...planProblems(screens.plan, ctx));
-  for (const id of ['batch', 'campaign'].filter((x) => screens[x])) {
+  for (const id of ACTION_SCREENS.filter((x) => screens[x])) {
     out.push(...actionProblems(id, list(screens[id].actions), ctx));
   }
   if (screens.grant) out.push(...grantProblems(screens.grant, ctx, planIds));
   if (screens.switch) out.push(...switchProblems(screens.switch));
+  if (screens.order) out.push(...orderProblems(screens.order));
+  if (screens.status) out.push(...statusProblems(screens.status, ctx));
   if (screens.library) out.push(...libraryProblems(screens.library));
   if (screens['top-up']?.charges !== 'top-up') {
     out.push('top-up: charges is not "top-up"');
