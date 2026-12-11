@@ -18,7 +18,9 @@ assets; the Project Manager reads Post slots and Post assets.
 - Status: draft | in review | changes requested | signed off |
   released | superseded
 - Built from: `brand-guidelines` v<n>, `content-pillars` v<n>,
-  `marketing-strategy` v<n>, last month's `social-report` v<n>
+  `marketing-strategy` v<n>, last month's `social-report` v<n>,
+  `creative-direction` v<n> when a campaign runs, the angle log
+  (version or date read, or "reconstructed")
 - Sign-off: `account-manager`, <YYYY-MM-DD>
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
 - Release: <person's name and role>, <YYYY-MM-DD>, level <0|1|2>,
@@ -40,6 +42,23 @@ assets; the Project Manager reads Post slots and Post assets.
   owner (agent id or named person with role) and end date
   (YYYY-MM-DD); platforms and slots are in the tables below.
 
+## Idea, series and angles
+
+- Idea: one bullet per campaign (a month with no campaign has one):
+  the idea in one sentence; where it came from (`creative-direction`,
+  `content-pillars`, or "proposed here"); the first frame in words;
+  the runner-up and one line on why it lost.
+- Off the default: "No", or the default left and the client reason,
+  in one line.
+- Series: one bullet per series: name; job; the fixed part; the one
+  variable; the device; the arc; the run (episodes and verdict date,
+  YYYY-MM-DD); owner.
+- Angles: one bullet per angle used this month: angle id; the angle
+  in one line; its state in the log (new, won, rested, unclear, or
+  lost with the written reason for running it again); the rows that
+  carry it.
+- Singles: each one-off row and why it is a single.
+
 ## Post slots
 
 | id | slot (YYYY-MM-DD HH:MM) | platform |
@@ -57,8 +76,8 @@ threads, pinterest, whatsapp-channel, google-business-profile.
 
 Content type from: reel, carousel, static, story-set, text, video,
 short, live. Pillar: one pillar from `content-pillars`. Job: reach,
-trust or action. Series: series name or one-off (episode design: the Creative
-Director's story-structures file). Made: from the
+trust or action. Series: a series named in the section above, or one-off
+(episode design: the Creative Director's story-structures file). Made: from the
 creative brief, `studio` (drawn in code, filmed or supplied) or
 `generated` (a model makes it).
 

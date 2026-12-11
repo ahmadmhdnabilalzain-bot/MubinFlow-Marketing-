@@ -10,6 +10,9 @@ Run before sending the weekly `social-report`.
 - [ ] Posts ranked by the metric of their job.
 - [ ] Sample-size warnings where fewer than 10 posts back a number.
 - [ ] Every finding has observation, cause, confidence and evidence.
+- [ ] Every series past its verdict date has a verdict; each angle
+      verdict names the angle id and the sample; no verdict rests on
+      one post or on boosted results.
 - [ ] Every metric in the report links to a decision; others removed.
 - [ ] Changes for next week have owner, date and a judging signal.
 - [ ] Definition changes by platforms noted if any.

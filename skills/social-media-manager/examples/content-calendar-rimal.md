@@ -5,7 +5,9 @@
 - Author: `social-media-manager`
 - Status: released
 - Built from: `brand-guidelines` v1, `content-pillars` v2,
-  `marketing-strategy` v1, `social-report` v4 (week of 2027-01-04)
+  `marketing-strategy` v1, `social-report` v4 (week of 2027-01-04),
+  the angle log as read on 2027-01-08; no `creative-direction` this
+  month
 - Sign-off: `account-manager`, 2027-01-14
 - Client approval: Layla, founder, 2027-01-15, email "Rimal Feb
   calendar"
@@ -41,6 +43,53 @@
   claim beyond the shop sheet; owner `social-media-manager`; ends
   2027-02-28.
 
+## Idea, series and angles
+
+- Idea: "The date on the bag is the whole story: every post shows a
+  roast date and what that week of freshness is for." Proposed here,
+  from the freshness promise in `content-pillars` v2. First frame: a
+  thumb beside the hand-stamped roast date on a kraft bag. Runner-up:
+  "Coffee after iftar"; it lost because every roaster in the Gulf
+  can run it in Ramadan, and it lives on as the series "Evenings"
+  inside this idea.
+- Off the default: No.
+- Series:
+  - "Roast day": trust. Fixed: 4:5 frame, the stamped date in the
+    top third, caption order date, batch, person. Variable: the
+    person who handled the batch. Device: the date stamp, in the
+    brand's rust ink, on every cover. Arc: one batch followed from
+    roast to door. Run: four episodes, verdict 2027-03-01. Owner:
+    `social-media-manager`.
+  - "60-second brew": reach. Fixed: one brewer on the same oak
+    counter, the opening "Your <brewer> is <fault> because of one
+    thing", the fix inside 60 seconds. Variable: the fault. Device:
+    the date stamp on the bag in the first frame. Arc: none; each
+    stands alone. Run: renewed in January (1.8 times the reach
+    median over four episodes); next verdict 2027-03-01. Owner:
+    `social-media-manager`.
+  - "Evenings": reach, then action. Fixed: lamp light, one cup,
+    Arabic voice. Variable: the evening moment. Device: the date
+    stamp, lit by the lamp. Arc: story, then shop: each mood reel is
+    followed by one plain buying post with prices in dirhams. Run:
+    four pairs through Ramadan, verdict 2027-03-08. Owner:
+    `social-media-manager`.
+- Angles:
+  - `freshness-by-date`: "you cannot tell how old your beans are;
+    here you can". Won (January). Rows 001, 005.
+  - `fix-my-cup`: "one change and your cup is better tonight". Won.
+    Rows 002, 004.
+  - `evening-is-yours`: "four minutes after iftar that are only
+    yours". New. Row 006.
+  - `gift-not-the-default`: "a host gift that is not dates or a
+    candle". New. Row 007.
+  - `stock-up-safely`: "pause or skip any time". Unclear (one post
+    in December). Row 003.
+  - Not run: `discount-first` (10% off the first bag) lost in
+    November, three posts below the link-tap median with full
+    watch-through; no row opens on a discount.
+- Singles: 003, a dated stock-up before the month changes; 004, a
+  TikTok test of a longer cut, judged apart from the series.
+
 ## Post slots
 
 | id | slot (YYYY-MM-DD HH:MM) | platform |
@@ -61,9 +110,9 @@
 | rim_202702_002 | reel | craft | reach | 60-second brew | generated |
 | rim_202702_003 | story-set | subscription | action | one-off | studio |
 | rim_202702_004 | video | craft | reach | one-off | studio |
-| rim_202702_005 | static | roastery | trust | one-off | generated |
-| rim_202702_006 | reel | craft | reach | Slow evenings | studio |
-| rim_202702_007 | carousel | subscription | action | one-off | studio |
+| rim_202702_005 | static | roastery | trust | Roast day | generated |
+| rim_202702_006 | reel | craft | reach | Evenings | studio |
+| rim_202702_007 | carousel | subscription | action | Evenings | studio |
 
 ## Post message
 
