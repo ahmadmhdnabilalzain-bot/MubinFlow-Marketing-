@@ -11,9 +11,10 @@ import { MarketingPieceKey } from "./marketing-tools-media";
 export const MARKETING_FINISH_CALLERS = {
   conform: ["film-editor"], grade: ["colourist"],
   mix: ["sound-designer"], composite: ["compositor"],
-  export: ["film-editor"], "export-picture": ["graphic-designer"],
+  export: ["film-editor"],
+  "export-picture": ["graphic-designer", "generation-specialist"],
   wait: ["film-editor", "colourist", "sound-designer", "compositor",
-    "graphic-designer"],
+    "graphic-designer", "generation-specialist"],
 } as const;
 
 /** The pass (a document of the roster) each act belongs to. */

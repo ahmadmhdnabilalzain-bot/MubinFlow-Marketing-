@@ -29,10 +29,12 @@ describe.each([false, true])("with the store %s", (store) => {
       expect(said(ask(await h.call("media_make",
         make("shot-one", "key-still-1"))))).toMatch(/^key-used/);
     });
-    it("is the generation specialist's alone to make", async () => {
+    it("is the maker's, in the task of the piece, to make", async () => {
       const r = await mkRig();
-      for (const who of ["quality-reviewer", "film-editor",
-        "graphic-designer"]) {
+      const own = await r.run("graphic-designer");
+      expect(said(ask(await own.call("media_make",
+        make("still-one", "key-still-1"))))).not.toMatch(/not-your-task/);
+      for (const who of ["quality-reviewer", "film-editor"]) {
         const h = await r.run(who);
         expect(said(ask(await h.call("media_make",
           make("still-one", "key-still-1"))))).toMatch(/^not-your-task/);
@@ -41,7 +43,7 @@ describe.each([false, true])("with the store %s", (store) => {
         "generation-plan", "k2");
       expect(said(ask(await other.call("media_make",
         make("still-one", "key-still-1"))))).toMatch(/^not-your-task/);
-      expect(r.media.log).toHaveLength(0);
+      expect(r.media.log).toHaveLength(1); // the designer's, only
     });
     it("refuses a plan that is not signed, or not there", async () => {
       for (const plan of ["in-review", "none"] as const) {

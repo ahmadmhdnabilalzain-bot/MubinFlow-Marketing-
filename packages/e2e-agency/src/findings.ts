@@ -7,9 +7,6 @@ const arabic = (s: string) => /[؀-ۿ]/.test(s);
 
 type Check = [string, (e: Evidence) => boolean];
 const CHECKS: Check[] = [
-  ["E2E-01", (e) => e.waitingBefore.some((w) => has(w, "no file is "
-    + "exported")) && has(e.said("finish"), "refused")
-    && has(e.said("make"), "refused")],
   ["E2E-02", (e) => e.reports.before.length === 0
     && e.reports.after.length > 0],
   ["E2E-03", (e) => e.first.ok && e.first.results.every((r) =>

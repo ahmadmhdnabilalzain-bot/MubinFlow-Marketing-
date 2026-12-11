@@ -962,6 +962,9 @@ importers:
       '@payroll/marketing-field-library':
         specifier: workspace:*
         version: link:../field-library
+      '@payroll/marketing-finish':
+        specifier: workspace:*
+        version: link:../finish
       '@payroll/marketing-host-file':
         specifier: workspace:*
         version: link:../host-file
