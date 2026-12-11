@@ -1,15 +1,17 @@
-# Verbal hooks and retention
+# Hooks: words for the first seconds and the first line
 
-Verified: 2026-12-10
+Verified: 2026-12-11
 
-Use when you write the first one to three seconds of a video, reel,
-story or voice-over, or the first line of a caption, and when a
-retention report says viewers left early. Skip for pages (see
-[headlines, hooks and CTAs](headlines-hooks-ctas.md)). The picture,
-pace and cuts belong to the Film Editor; the concept to the Creative
-Director; the brief's case for attention to the Social Media Manager.
-You own the words: the first spoken line, the first on-screen line,
-the first caption line.
+This is the one owner of hook words: the forms, how many to write,
+the tests, the Arabic points and the rewrite rule. Use it when you
+write the first seconds of a video, reel, story or voice-over, the
+first line of a caption, or when a retention report says viewers left
+early. Page headlines are in [headlines](headlines-hooks-ctas.md).
+The picture, pace and cuts belong to the Film Editor; the concept to
+the Creative Director; the case for attention to the Social Media
+Manager (its hooks framework, which owns the six fields). You own the
+words: the first spoken line, the first on-screen line, the first
+caption line.
 
 ## What the first seconds must do
 
@@ -18,64 +20,139 @@ the first caption line.
 2. **Open a gap the viewer wants closed**: a result, a question in
    their words, a contrast, a number that is true. Never a gap the
    video does not close.
-3. **Work muted.** Most viewers meet a post without sound; the muted
-   read (picture plus on-screen text plus the caption's first line)
-   must say what is offered and for whom within five seconds
-   ([video scripts](../playbooks/video-and-reel-scripts.md)).
+3. **Work muted, then reward sound.** The muted read (picture plus
+   on-screen text plus the caption's first line) must say what is
+   offered and for whom inside the hook window. The window is one
+   table, owned by the Creative Director
+   (`platform-native-creative.md` in the
+   Creative Director pack).
+   This file restates no number from it. Sound differs by surface:
+   see "Sound by platform" below.
 4. **Match the stage.** A cold viewer needs the problem first; a
    warm viewer the offer ([awareness stages](awareness-stages.md)).
+5. **Show the brand as part of the picture, never as the opening
+   card.** The brand is present from the opening as an asset (voice,
+   colour, product, face); a logo card is never the opening and never
+   the only appearance. The rule is owned by
+   `distinctive-assets.md` in the
+   Creative Director pack.
+
+## The hook list (one list, one count rule)
+
+One list replaces the eight page forms, seven video forms, six
+social patterns and five creator types that used to sit in four
+files. The Creative Director's brief names a hook by these words.
+
+| Form | Shape | Condition |
+|---|---|---|
+| Question | in the viewer's words | the answer is not "call us" |
+| Result plus time | "Cool again in two hours" | a time you can meet |
+| True number | dated, counted | a source in the claims log |
+| Objection first | "No lock-in contract" | stage 4 to 5 |
+| Contrast | before and after, or two things side by side | both true |
+| Demonstration | the act, picture first | the picture does the work |
+| Identity | "for people who ..." or a named audience | narrow, real |
+| Pattern break | contradiction, wrong-footing frame | the body resolves it |
+| Confession | "I did not believe this" | the speaker did |
+| Greeting or "you" | face, direct address | audience expects it |
+| News or date | new item, deadline, season | a true date |
+
+Page-only forms (how-to, guide) stay in the headlines file. A hook
+list from a vendor blog is claimed, not shown: no platform page ranks
+openings by measured effect [S111][S113], and the large open headline
+set found that past advice did not always point the right way
+[S122][S123]. So the list generates options; only a test picks.
+
+**Count rule.** Write **seven** to think with, one per distinct form,
+then cut. Test **three**, one variable each. Brief a creator **five**,
+one per type, marked by who would own it
+([creator scripts](../playbooks/creator-scripts.md)). The editor
+shoots or cuts the chosen hook **two or three ways** when the take is
+cheap. "Three hooks" in another file means the test set.
 
 ## Method (about 30 minutes per script)
 
 1. **Read the brief's case for attention** and the one action. Done
    when you can say what the viewer gets by staying.
-2. **Write seven openings**, one per form, then choose by the test:
-   question in the viewer's words; result plus time; true number;
-   objection first; contrast; "watch this" demonstration line (the
-   picture does the work); identity ("for people who...").
-3. **Cut each to six words or fewer on screen and about eight spoken**
-   (2.5 words a second in English, a little slower in Arabic
-   [judgment]; the first spoken line must end before second three).
-   Done when the spoken line ends inside the hook window.
+2. **Write seven openings**, one per form from the list, then choose
+   by the tests below.
+3. **Cut each to six words or fewer on screen and about eight
+   spoken** (2.5 words a second in English, a little slower in Arabic
+   [judgment]). Done when the spoken line ends inside the hook
+   window.
 4. **Apply three tests**: muted (does the on-screen text carry it),
    stranger (would someone not following the account stop), honest
-   (does the video deliver what the line promised). A hook that fails
-   one is rewritten.
-5. **Write the first caption line** to stand alone before the cut,
-   and not repeat the on-screen line word for word; it adds the
-   reason or the place.
+   (does the video deliver what the line promised). A hook that
+   fails one is rewritten.
+5. **Write the first caption line** to stand alone before the cut.
+   It is a different job from the on-screen hook: the on-screen line
+   stops the thumb; the caption line is read by someone already
+   watching, so it adds the reason, the place or the proof and never
+   repeats the card word for word [judgment].
 6. **Write three variants for a test**, one variable each (the form,
    not the topic), labelled ([testing copy](testing-copy.md)). Done
-   when the matrix names the metric: hook rate on 3-second views, or
-   the platform's shortest threshold, named in the report.
+   when the matrix names the metric: hook rate on the platform's
+   window, named in the report.
 7. **Route the rest**: ask the Film Editor for the visual match (the
    first frame already shows the subject) and for caption placement
    inside safe zones.
 
+## Sound by platform
+
+Muted viewing is not universal: platform pages differ. Write for
+muted and add sound as the reward.
+
+- **Sound off assumed**: Instagram and Facebook feed, LinkedIn,
+  Snapchat all say to design for off, with captions [S112][S116][S117].
+- **Sound on assumed**: YouTube calls itself almost entirely sound-on
+  [S115]; TikTok reports 88 per cent of its users call sound vital
+  (Kantar, 2022, self-report) [S111]; Reels default to sound on
+  unless the viewer has turned it off [S112].
+- **Gulf**: no platform source gives the Gulf sound-off share;
+  viewing in cars, queues and majlis settings is [judgment].
+  Caption in the language of the audience anyway.
+
 ## Reading retention and rewriting the line
 
-- **Hook rate low** (fewer people pass the first seconds): the first
-  line or first frame does not stop the scroll. Change the line, not
-  the whole video [judgment].
-- **Hold rate low** (people pass three seconds, leave before fifteen):
-  the opening promised more than the next beat delivers, or the
-  middle explains before it shows. Move the proof earlier; cut the
-  first beat of set-up.
-- **Late drop at the CTA**: the ask came with no reason; move the
-  reason before the ask.
-- Read hook rate and hold rate as defined in the measurement pack
-  ([measurement](../../measurement/SKILL.md)); compare only inside the
-  same length band and threshold. A drop is a lead, not a verdict:
-  check the audience and placement first, unless hold is equal across
+The diagnosis table (early, middle, late, spike) is owned by the
+Social Media Manager's
+`retention-engineering.md` in the
+Social Media Manager pack.
+Here is only what you rewrite, by where the drop falls:
+
+- **Hook rate low** (few pass the first seconds): the first line or
+  first frame does not stop the scroll. Change the line, not the
+  whole video [judgment].
+- **Drop after the hook, before the proof** (hold low): the opening
+  promised more than the next beat delivers, or the middle explains
+  before it shows. Move the proof earlier; cut the first set-up beat.
+- **Drop at the call to action**: the ask came with no reason; move
+  the reason before the ask.
+- **Drop before the end with the call to action still ahead**: the
+  story payoff came early and nothing is left to wait for; move the
+  last beat later or cut the tail. "Payoff" is two things: the
+  **hook payoff** (the promise delivered soon after the hook) and the
+  **story payoff** (the last beat). Name which one you mean.
+- Hook rate and hold rate are defined in the measurement pack
+  ([measurement](../../measurement/SKILL.md)). Platforms report the
+  same family under other names: YouTube long-form shows "Intro", the
+  share still watching at 30 seconds, and Shorts shows "stayed to
+  watch" against swiped away [S114]. Compare only inside the same
+  length band, window and platform. A drop is a lead, not a verdict:
+  check audience and placement first, unless hold is equal across
   variants (next section), where the shared body is the fault.
-- With under about 1,000 impressions per variant the difference is
-  noise [judgment]; say "too few to read".
+- Noise: the one rule is in the Social Media Manager's
+  `social-metrics.md` in the
+  Social Media Manager pack
+  (a volume floor first, then a stated gap in points). Below the
+  floor, say "too few to read".
 
 ## Worked read: near-equal hooks, equal hold
 
 Three reels share one body. Hook rate (3-second views): A 24 per
 cent, B 11, C 25. Hold rate (15 seconds over 3 seconds): 18 per cent
-for all three. About 800 impressions each.
+for all three. About 800 impressions each, under the 1,000 floor this
+read uses [judgment]; the metrics file holds the current rule.
 
 - A (24) and C (25) cannot be separated: one point on 800 impressions
   is noise. Say "too few to read" for any winner between them.
@@ -99,10 +176,18 @@ for all three. About 800 impressions each.
    translated question as foreign in the first second.
 2. Address gender is decided before the first word
    ([address and gender](arabic-address-gender.md)).
-3. Sound: on-camera creator hooks need the creator's own words; give
+3. Voice: on-camera creator hooks need the creator's own words; give
    the beat and the must-say, not a script they will not say
    ([creator scripts](../playbooks/creator-scripts.md)).
-4. In Ramadan evening viewing and buying rise; the Social Media
+4. A greeting is a legitimate opening only when the speaker's own
+   audience expects it (a creator's usual "السلام عليكم", a majlis-style
+   address). Then the greeting is the hook, and it carries a "you" or
+   the face in the first frame. TikTok reports higher recall for
+   creators who greet and higher intent for "you" in the first five
+   seconds; US, sample not shown, so use as direction [S111]. A
+   proverb as an opener must pass the attested-usage check; Arabic
+   lines in this file are marked for it.
+5. In Ramadan evening viewing and buying rise; the Social Media
    Manager chooses the time ([seasonal copy](../playbooks/seasonal-copy.md)).
 
 ## Who does the in-person part
@@ -135,7 +220,7 @@ quote".
   line; passes. Honest test: the next beat shows a technician, a
   two-hour window and the fix; passes.
 - Variants: A question, B result plus time ("Cool again in two
-  hours"), C contrast. Metric: hook rate on 3-second views, same
-  audience, same length band; one variable, the form.
+  hours"), C contrast. Metric: hook rate on the platform's window,
+  same audience, same length band; one variable, the form.
 - Arabic: "بارد من جديد؟" passes the attested-usage check; the household address
   needs no gendered verb.

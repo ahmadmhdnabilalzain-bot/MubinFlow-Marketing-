@@ -1,6 +1,6 @@
 # Persuasion and manipulation
 
-Verified: 2026-12-06
+Verified: 2026-12-11
 
 Use when copy leans on urgency, scarcity, social proof, authority,
 guarantees or reciprocity. Persuasion helps a reader decide with true
@@ -57,6 +57,49 @@ Never write:
 
 Say instead what is true and specific: "Slots for 14 December: 6 left"
 only if the booking system shows it.
+
+## The evidence, and the working test
+
+- **Manipulation works, and the mild kind hides.** A nationally
+  representative US experiment (Luguri and Strahilevitz, 2021)
+  randomised people to no, mild or aggressive dark patterns when
+  declining an enrolled plan: mild patterns more than doubled the
+  share who stayed enrolled, aggressive almost quadrupled it;
+  aggressive ones caused backlash, mild ones did not, and less-educated
+  people were more susceptible to the mild ones [S125]. A crawl of
+  about 11,000 shopping sites found 1,818 dark-pattern instances on
+  1,254 sites, about 11 per cent, and 22 third parties selling them
+  as a service [S126]. So the line is set by our rule, not by whether
+  readers complain.
+- **A real fact beats a general appeal.** In a one-hotel field
+  experiment a descriptive-norm message reused towels 44.1 per cent
+  against 35.1 per cent for the standard message (N=433) [S124]: one
+  hotel, a small ask, no purchase. Use a true count ("most guests") in
+  place of "everyone is doing it".
+- **UAE.** Federal Law No. 15 of 2020 on consumer protection treats
+  advertising untrue prizes or discounts as misleading, and its
+  executive regulation (Cabinet Decision 66 of 2023, in force 14
+  October 2023) sets advertising and price duties on suppliers
+  (law-firm summaries; the official text was not opened) [S127].
+  Check the text through the [compliance](../../compliance/SKILL.md)
+  pack before relying on it.
+
+**The four-question test** [judgment]. A "no" on any one makes it
+manipulation:
+
+1. Is every fact in the line true today?
+2. Would the reader feel tricked if shown how the line was built?
+3. Is leaving or cancelling as easy as joining?
+4. Is the pressure the real size of the real limit?
+
+## In creator and founder work
+
+Also manipulation: a scripted experience the creator has not had; a
+"review" with no label, or the label only in a hashtag pile; gifted
+product treated as free speech (Meta counts free gifts as exchange of
+value [S118]); pods, bought comments or follow swaps; a synthetic
+creator giving a testimonial; a founder fronting a claim they cannot
+prove ([creator scripts](../playbooks/creator-scripts.md)).
 
 ## Procedure
 

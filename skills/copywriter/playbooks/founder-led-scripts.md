@@ -1,0 +1,81 @@
+# Playbook: founder-led video scripts
+
+## Trigger
+
+The client's founder or an owner will speak to camera for the brand,
+on the brand's own account or their own. For a creator's own account
+use [creator scripts](creator-scripts.md); for brand-voiced video use
+[video scripts](video-and-reel-scripts.md). Inputs: `creative-brief`,
+the founder's last posts or a voice note, claims the client approved,
+the platform format.
+
+## The principle
+
+A founder is a reason to believe: the audience wants to see who
+stands behind the product [judgment]. A founder reading an ad script
+loses viewers. Write beats and capture the voice first.
+
+## Steps
+
+1. **Capture the voice before you write.** Ask for a ten-minute voice
+   note or call on the one point. Gulf founders often speak a
+   Khaleeji mix with English business words: do not write modern
+   standard Arabic for them to read; edit what they said
+   [judgment].
+2. **Three beats**: the point, the story behind it, what to do. One
+   point only.
+3. **Choose a story that is specific and costly to tell**: a mistake,
+   a number the founder changed their mind on, a customer who was
+   right when they were wrong [judgment]. A brand history is not a
+   story.
+4. **Hook** from the list in
+   [hooks](../frameworks/verbal-hooks-retention.md): confession,
+   contrast and true number suit a founder; a greeting is right only
+   if their audience expects it.
+5. **Keep the claims the lawyers own out of the founder's mouth.** An
+   off-the-cuff line is a claim. A person reads the take against the
+   claims log before it runs.
+6. **Own-product rule.** In the UAE a person promoting their own or
+   their company's product may be exempt from an advertiser permit,
+   but the platform label still applies where the company pays or
+   tags, and sector approvals apply. Confirm in the
+   [compliance](../../compliance/SKILL.md) pack, not this note
+   [unverified].
+7. **LinkedIn.** A company can sponsor an eligible public post from a
+   founder or employee only with that person's approval; the author
+   can stop it. Several guides say to boost posts that already earn
+   organic engagement and not prop up weak ones [unverified].
+8. **Give the founder an edit note**: lines that may be cut, the one
+   that must stay, the proof shot.
+
+## Worked example (Tharwa Advisory, fictional)
+
+Beat 1, the point: "Most small firms file late because nobody owns
+the date." Beat 2, the story: the founder missed a date in the first
+year and what it cost, in their own words. Beat 3: book a calendar
+review. The hook is a confession. Claims: no figure unless the claims
+log holds it. Arabic: Khaleeji with English terms kept as spoken,
+marked for the attested-usage check.
+
+## Quality gate
+
+One point; the story is the founder's own and true; the voice note
+was used; no unlogged claim; the label and any permit are checked in
+the compliance pack; each language written from the beats.
+
+## Output
+
+`copy-deliverable`: the beats, the hook options, the edit note and the
+claims log.
+
+## Failure modes
+
+- A founder reading a brand script.
+- A history lesson in place of a story.
+- A founder fronting a claim they cannot prove.
+- Arabic written in a register the founder never speaks.
+
+## Effort
+
+One founder script, two languages, with a voice-note session: two
+hours.

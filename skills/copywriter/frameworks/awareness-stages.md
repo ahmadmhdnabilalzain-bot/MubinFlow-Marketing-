@@ -44,6 +44,24 @@ a practitioner model, not a law [S37].
 - Move the reader one stage at a time. A cold ad should not ask for a
   booking; it should earn the click that a landing page converts.
 
+## Market sophistication: what the headline claims
+
+Awareness says how much the reader knows. Sophistication says how
+many rivals have made the claim before you, and it decides whether
+the line claims, enlarges or explains [S37]. In our words, a
+condensed model [judgment]:
+
+1. First to make the claim: state it plainly.
+2. The claim is crowded: enlarge it with a bigger or more specific
+   result.
+3. Still crowded: explain the mechanism, why it works.
+4. The mechanism is copied: improve or rename the mechanism.
+5. The market is sceptical: lead with identification and proof.
+
+Dubai villa sales, clinics and AC repair are late-stage markets: "the
+best" is dead; a mechanism and proof are the lever. Write the stage
+beside the awareness stage in the deliverable header.
+
 ## Worked mini-example
 
 Sahaab Skin Clinic, laser hair removal. Search "laser hair removal
