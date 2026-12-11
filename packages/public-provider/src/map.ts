@@ -50,7 +50,8 @@ function raw(p: Served, b: Item, count: unknown): Fig[] {
       at(u, "following_count")))],
     ["postCount", num(count ?? at(u, "edge_owner_to_timeline_media",
       "count"))],
-    ["verified", bool(at(u, "is_verified"))]];
+    ["verified", bool(first(at(u, "is_verified"), at(u, "verified"),
+      at(b, "data", "is_verified")))]];
 }
 
 /** Instagram's post count, from its own endpoint when that gave one
