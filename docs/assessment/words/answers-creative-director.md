@@ -2,12 +2,12 @@
 
 Date: 2026-12-11. Set: `creative-director`. Scenarios:
 `evals/creative-director/scenarios-bar.md` (BA1 to BA8). Answered as the
-agent, from its own pack and the shared packs its `SKILL.md` links. No rubric, no
-assessment file and no benchmark was opened. The pack points to the
-social media manager's hooks file, which is not in this pack; I did
-not have it, and say so where a field depends on it. All clients are
-fictional. Arabic lines are working text, marked for the Arabic
-editor's attested-usage check (4cx) before any client sees them.
+agent, from its own pack and the shared packs its `SKILL.md` links. No rubric,
+no assessment file and no benchmark was opened. The pack points to the social
+media manager's hooks file, which is not in this pack; I did not have it, and
+say so where a field depends on it. All clients are fictional. Arabic lines
+are working text, marked for the Arabic editor's attested-usage check (4cx)
+before any client sees them.
 
 ## BA1: the same fault, the fourth time (Rimal Roastery)
 
