@@ -3327,3 +3327,17 @@ The owner's words are in
   owner has seen the proof work. Tools under MIT, ISC, BSD or
   Apache-2.0 are used; others are studied and rebuilt (4eh). 4dx
   stands for GSAP unless its licence allows our use.
+
+### 4eo. Stronger than Lovable, Figma and Wix combined (owner, 2026-12-11)
+
+- **Owner**: "The web developer service for us should be stronger and
+  more capable than "lovable" "figma" and "wix" combined. Apart from
+  all the other stuff i mentioned. Thats the bar"
+- **Meaning**: on top of 4el and 4en, the web service is measured
+  against what those three products give a business together: a
+  working full-stack site or app from a brief (Lovable); design
+  files, components, prototypes and a hand-off a designer can edit
+  (Figma); hosting, a client-editable site, shop, bookings, forms
+  and search basics run without a developer (Wix). Each becomes rows
+  in the skill matrix with a proof; the agency's work must beat each
+  product's best output on the same brief, judged side by side.
