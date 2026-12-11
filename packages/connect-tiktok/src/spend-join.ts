@@ -12,8 +12,16 @@ import { openSession } from "./session";
 import { entriesOf, type SpendEntry } from "./spend-join-map";
 import type { AdSpendInput, createTikTokAdSpend } from "./ads-read";
 
-/** The scope that says a link holds ad reporting. */
-export const ADS_GRANT = "ad.report";
+// Source: TikTok API for Business, "Permission scope" appendix
+// (business-api.tiktok.com/portal/docs/permission-scope/v1.3), read
+// 2026-12-11. The docs name no string such as "ad.report": scopes are
+// numeric IDs. Reporting is first-level ID 4, and a first-level grant
+// covers every endpoint under it. /report/integrated/get/ is listed
+// under second-level ID 44 (Consolidated Report), child of 4.
+/** Scope IDs that say a link holds ad reporting: 4, or 44. */
+export const ADS_GRANTS: readonly string[] = ["4", "44"];
+/** First-level Reporting, the grant the docs list first. */
+export const ADS_GRANT = ADS_GRANTS[0];
 export const NO_ADS = "this link does not include ad reporting; "
   + "reconnect with ad access";
 
@@ -30,7 +38,8 @@ export function tiktokReadSpend(ctx: TtCtx,
       "platform");
     const o = await openSession(ctx, client);
     if (!o.ok) return o;
-    if (o.session.scopes && !o.session.scopes.includes(ADS_GRANT)) {
+    const held = o.session.scopes;
+    if (held && !ADS_GRANTS.some((g) => held.includes(g))) {
       return marketingRefuse("not-permitted", NO_ADS);
     }
     const r = await reader.readAdSpend(client, { from: i.from,
