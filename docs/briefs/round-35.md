@@ -105,7 +105,9 @@ preflight-terms.ts` and its test, a line in
 ## RO2. Routes: what RO1 left
 
 The logo route is still `available: false`, though the logo pack now
-exists: flip it and make the route check prove it. Add the product
+exists: flip it and make the route check prove it (the lead removed
+the old "pack not written" case from `tools/routes.test.mjs`; restore
+that case with a stand-in lead that has no pack). Add the product
 screens for the service routes, the release classes for logo files
 (use `re-export-signed-off-logo` already in
 `org/release-policy/logo-designer.json`), the pay step SO1 needs in
