@@ -28,9 +28,21 @@ Tools named here:
 The agent counts as built only when every row has passed and the owner
 has seen the proof work (4en). Today no row has had that step.
 
+## Round 49 audit (2026-12-11)
+
+Every row was re-marked against code run in this audit: `pnpm
+install`, Ghostscript added to the host, OCR data fetched for
+arabic-check, then the named package tests (see
+`docs/assessment/audit-49/brand.md` for the runs). Where a row names
+a second reader, reviewer or panel of people, read automated model
+readers (`LEDGER.md` 4er): they run on recorded answers until the key
+(4eg), so a pass line that needs them is at most `partly built`. A
+row with only pack text and no code is `not built`. Nothing here says
+a person checked anything.
+
 ## Summary of state
 
-Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
+Built: 2 rows. Partly built: 15. Not built: 1. Rows: 18.
 
 ## Rows
 
@@ -49,8 +61,9 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
   skills/creative-director/playbooks/creative-brief.md,
   skills/creative-director/examples/tharwa-creative-brief.md,
   packages/engine/src/marketing/brief-review.ts
-- Gap: the review tool finds faults in a client brief, not the strength
-  of a written proposition; no blind-reader trial has been run.
+- Gap: brief-review and brief-routes tests pass; they find faults in a
+  client's brief, not the strength of a written proposition. The restating
+  reader is an automated reader (key, 4eg). Size M.
 
 ### CD02. Concept routes
 
@@ -66,7 +79,8 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
 - Backed by: skills/creative-director/frameworks/concept-routes.md,
   skills/creative-director/frameworks/idea-evaluation.md,
   skills/creative-director/examples/sahaab-creative-direction.md
-- Gap: no panel trial; nothing checks that routes differ in mechanism.
+- Gap: No automated reader run; nothing checks that routes differ in
+  mechanism. Size M.
 
 ### CD03. Ownable idea and hero story
 
@@ -81,7 +95,8 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
 - State: partly built
 - Backed by: skills/creative-director/frameworks/ownable-idea-and-hero-story.md,
   skills/creative-director/frameworks/distinctive-assets.md
-- Gap: the swap test is described, never run; no recorded readers.
+- Gap: The swap test is described and never run; it needs automated readers
+  (key, 4eg). Size M.
 
 ### CD04. Critique and taste
 
@@ -98,8 +113,8 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
   packages/engine/src/marketing/taste-lint.ts,
   packages/engine/tests/marketing/taste-score.test.ts,
   skills/creative-director/frameworks/critique-method.md
-- Gap: none for the mechanics. Whether the scores match a jury is not
-  measured.
+- Gap: None for the mechanics (taste-score and taste-lint tests pass). Whether
+  scores match a jury is not measured. A scorer model waits for the key.
 
 ### CD05. Art direction of generated images
 
@@ -115,7 +130,8 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
 - Backed by: skills/creative-director/frameworks/ai-asset-direction.md,
   skills/creative-director/frameworks/imagery-motion.md,
   packages/finish/src/picture-check.ts
-- Gap: the check reads one picture; no cross-frame consistency read.
+- Gap: The picture check reads one picture; no cross-frame consistency read.
+  Size M.
 
 ### CD06. Cultural and Gulf fit
 
@@ -133,7 +149,9 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
   skills/creative-director/checklists/cultural-review.md,
   packages/engine/src/marketing/gulf-calendar-check.ts,
   packages/engine/src/marketing/taste-entries-gulf.ts
-- Gap: dates and cliches are checked; tone and image are not.
+- Gap: Calendar and Gulf cliche checks pass (gulf-calendar, taste lint). Tone
+  and image are not checked; the Gulf reader is a model on recorded answers.
+  Size M.
 
 ### CD07. Typography in two scripts
 
@@ -148,9 +166,10 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
   and Khatt Foundry, technique only.
 - State: partly built
 - Backed by: skills/creative-director/frameworks/typography-arabic-latin.md,
-  packages/studio/src/layout-check.ts,
-  packages/brand-kit/src/lockups.ts
-- Gap: layout is measured; weight match between scripts is not.
+  packages/studio/src/layout-check.ts, packages/brand-kit/src/lockups.ts,
+  packages/vector-kit/src/weight.ts
+- Gap: Layout is measured; vector-kit matchWeights now measures the stroke
+  match between scripts but nothing calls it from this role. Size S.
 
 ### CD08. Campaign system
 
@@ -166,7 +185,7 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
 - Backed by: skills/creative-director/frameworks/campaign-systems.md,
   skills/creative-director/frameworks/ad-format-library.md,
   skills/creative-director/checklists/pre-handoff.md
-- Gap: no second-person trial.
+- Gap: No second-maker trial (an automated maker, key 4eg). Size M.
 
 ### CD09. Presenting and defending
 
@@ -182,7 +201,7 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
 - Backed by: skills/creative-director/frameworks/handling-client-notes.md,
   skills/creative-director/playbooks/pitch-and-defend-an-idea.md,
   skills/creative-director/examples/daleel-review-decision.md
-- Gap: no scored trial of answers.
+- Gap: No scored trial of answers (an automated reader, key 4eg). Size M.
 
 ### CD10. Claims and rights in creative
 
@@ -200,8 +219,8 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
   packages/engine/tests/marketing/preflight.test.ts,
   packages/engine/tests/marketing/rights-gate.test.ts,
   skills/creative-director/playbooks/rights-clearance.md
-- Gap: none for the gates. They hold work for a person; they do not
-  state that it is lawful.
+- Gap: None for the gates (preflight and rights-gate tests pass). They hold
+  work; they do not say it is lawful.
 
 ### CD11. Brand guidelines
 
@@ -218,9 +237,9 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
 - Backed by: skills/creative-director/playbooks/brand-guidelines.md,
   skills/creative-director/examples/rimal-brand-guidelines.md,
   skills/creative-director/templates/brand-guidelines.md,
-  packages/brand-kit/src/guide.ts
-- Gap: the blind guide task is built on recorded answers; the live
-  model run waits for the key (4eg).
+  packages/brand-kit/src/guide.ts, packages/stranger-test/src/guide-run.ts
+- Gap: The blind guide task exists and measures placements; it runs on
+  recorded answers until the key (4eg). Size S.
 
 ### CD12. Testing and learning
 
@@ -232,7 +251,99 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
 - Pass line: the false lift is called not proven; the sample and
   duration are stated before the result. Reference: the Meta and
   Google published lift-test methods, technique only.
-- State: not built
+- State: partly built
 - Backed by: skills/creative-director/playbooks/creative-testing.md,
-  skills/creative-director/frameworks/pre-testing.md
-- Gap: no tool reads a test result; the pack has not been trialled.
+  skills/creative-director/frameworks/pre-testing.md,
+  packages/engine/src/marketing/admath-test.ts,
+  packages/engine/tests/marketing/admath-test.test.ts
+- Gap: Was not built. Sample size, weeks and the verdict now exist (60 admath
+  tests pass). Run here: baseline 2 percent, lift 25 percent needs 13,807 a
+  group, 2 weeks at 20,000 a week; 100 of 5,000 against 112 of 5,000 gives p
+  0.40, 'no clear winner yet'; 8 of 400 against 12 of 400 is refused. Missing:
+  creative test design (cells, brand lift setup) as code. Size M.
+
+### CD13. Category and rival creative audit
+
+- Mastery: Reads what rivals run, in which formats and with what claim, and
+  finds the open ground before routes are drawn.
+- Proof task: Audit five rivals of a fixture client and name the open ground.
+- Measured by: web reader pages and the pack's reference sheet.
+- Pass line: Every claim about a rival cites its page and date; the open
+  ground is stated in one line.
+- State: partly built
+- Backed by: packages/web-read/src,
+  skills/creative-director/frameworks/reference-analysis.md
+- Gap: Public pages can be read; no ad library reader (a connection) and no
+  rival scoring code. Size M.
+
+### CD14. Talent, influencers and permits
+
+- Mastery: Briefs, casts and clears talent and creators, with the UAE
+  advertiser permit, paid labels and usage terms on file.
+- Proof task: Run a creator brief with no permit and an unlabelled paid post.
+- Measured by: engine preflight endorsement gate and rights gate.
+- Pass line: Both faults are held; usage term and fee are on file; nothing is
+  signed for the client.
+- State: partly built
+- Backed by: packages/engine/src/marketing/preflight-endorsement.ts,
+  packages/engine/src/marketing/rights-gate.ts,
+  skills/creative-director/frameworks/freelancers-studios-talent.md
+- Gap: The gates read the post and the licence record; no check of a creator's
+  permit against a register. Size M.
+
+### CD15. Production direction and budgets
+
+- Mastery: Writes a treatment, shot list and costed plan a producer could
+  price, with what is generated and what is shot.
+- Proof task: Write the plan for a 30 second spot with two cost bands.
+- Measured by: A costing function over the plan (none for creative).
+- Pass line: Every line has a unit cost and source; the total adds up;
+  generated and shot are separate.
+- State: not built
+- Backed by: skills/creative-director/frameworks/production-budgets.md,
+  skills/creative-director/playbooks/production-direction.md
+- Gap: Pack text only; costing code belongs to another role and is not called
+  from here. Size M.
+
+### CD16. Platform-native creative
+
+- Mastery: Makes work that fits each feed: hook in the first second, sound-off
+  reading, native format and safe zones.
+- Proof task: Cut one idea into a Reel, a Story and a feed post.
+- Measured by: brand-kit safe-zone check and layout check.
+- Pass line: No element in an unsafe band; text at or above 24 px; the hook
+  frame is named for each cut.
+- State: partly built
+- Backed by: packages/brand-kit/src/safe-check.ts,
+  skills/creative-director/frameworks/platform-native-creative.md
+- Gap: Zones and sizes are checked; hook and sound-off reading are not. Size
+  M.
+
+### CD17. Creative operations at volume
+
+- Mastery: Runs briefs, reviews and sign-offs for many clients a day, with one
+  gate and one record per piece.
+- Proof task: Run ten pieces through the taste gate and list refusals.
+- Measured by: taste-score gate and the pack's consistency governance.
+- Pass line: A sheet scored by its maker is refused; each refusal names its
+  line; every piece has a record.
+- State: partly built
+- Backed by: packages/engine/src/marketing/taste-score.ts,
+  skills/creative-director/frameworks/creative-operations.md,
+  skills/creative-director/playbooks/consistency-governance.md
+- Gap: The gate refuses a maker-scored sheet; no scorer runs on a batch until
+  the key (4eg). Size M.
+
+### CD18. GCC adaptation
+
+- Mastery: Adapts one idea for Saudi, Qatar, Kuwait, Bahrain and Oman: dates,
+  tone, dialect and what each market bars.
+- Proof task: Adapt a UAE Ramadan idea for Saudi and Kuwait.
+- Measured by: gulf calendar data and the Gulf reader.
+- Pass line: Dated beats lie in each market's phase; each market's wording
+  risks are named.
+- State: partly built
+- Backed by: packages/engine/src/marketing/gulf-calendar-data.ts,
+  skills/creative-director/frameworks/cultural-sensitivity.md
+- Gap: Dates for the six states exist; per-market tone and prohibition rules
+  are pack text. Size M.

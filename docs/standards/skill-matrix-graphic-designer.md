@@ -27,9 +27,21 @@ Tools named here:
 The agent counts as built only when every row has passed and the owner
 has seen the proof work (4en). Today no row has had that step.
 
+## Round 49 audit (2026-12-11)
+
+Every row was re-marked against code run in this audit: `pnpm
+install`, Ghostscript added to the host, OCR data fetched for
+arabic-check, then the named package tests (see
+`docs/assessment/audit-49/brand.md` for the runs). Where a row names
+a second reader, reviewer or panel of people, read automated model
+readers (`LEDGER.md` 4er): they run on recorded answers until the key
+(4eg), so a pass line that needs them is at most `partly built`. A
+row with only pack text and no code is `not built`. Nothing here says
+a person checked anything.
+
 ## Summary of state
 
-Built: 2 rows. Partly built: 10. Not built: 0. Rows: 12.
+Built: 1 row. Partly built: 14. Not built: 2. Rows: 17.
 
 ## Rows
 
@@ -47,7 +59,9 @@ Built: 2 rows. Partly built: 10. Not built: 0. Rows: 12.
   skills/graphic-designer/playbooks/banners.md,
   packages/studio/src/layout-check.ts,
   skills/graphic-designer/examples/daleel-banners.md
-- Gap: layout faults are measured; hierarchy is judged by people only.
+- Gap: The layout check finds cut or colliding words, small text and a weak
+  ground (13 tests pass). Which element is seen first needs automated viewers
+  (key, 4eg), none wired. Size M.
 
 ### G02. Type and scales
 
@@ -62,7 +76,8 @@ Built: 2 rows. Partly built: 10. Not built: 0. Rows: 12.
 - Backed by: skills/graphic-designer/frameworks/type.md,
   skills/graphic-designer/frameworks/tokens.md,
   packages/studio/src/layout-check.ts
-- Gap: minimum size is checked; no scale generator or off-scale test.
+- Gap: The 24 px floor is checked. No scale generator and no off-scale test
+  found in studio, brand-kit or engine. Size S.
 
 ### G03. Arabic and Latin layout
 
@@ -79,8 +94,11 @@ Built: 2 rows. Partly built: 10. Not built: 0. Rows: 12.
 - Backed by: skills/graphic-designer/frameworks/arabic-type.md,
   skills/graphic-designer/playbooks/bilingual.md,
   packages/engine/src/marketing/arabic-copy-direction.ts,
-  packages/studio/src/layout-check.ts
-- Gap: both checks run on text and boxes; no joined-letter render test.
+  packages/studio/src/layout-check.ts, packages/arabic-check/src/shape.ts
+- Gap: arabic-check now shapes each Arabic run glyph by glyph and reads the
+  render back by OCR (48 tests pass); it takes a page, text with a font, or a
+  PNG with the words typed in. Not joined to the layout check or to studio
+  stills. Size M.
 
 ### G04. Colour and contrast
 
@@ -97,8 +115,8 @@ Built: 2 rows. Partly built: 10. Not built: 0. Rows: 12.
   packages/brand-kit/src/safe-contrast.ts,
   packages/brand-kit/tests/safe-check.test.ts,
   skills/graphic-designer/frameworks/colour.md
-- Gap: none for contrast. Colour for colour-blind readers is not
-  simulated.
+- Gap: None for contrast (safe-check tests pass). Colour for colour-blind
+  readers is not simulated.
 
 ### G05. Social and ad sets
 
@@ -116,8 +134,8 @@ Built: 2 rows. Partly built: 10. Not built: 0. Rows: 12.
   packages/brand-kit/src/safe-zone.ts,
   packages/brand-kit/src/safe-check.ts,
   skills/platform-specs/SKILL.md
-- Gap: zones are checked as listed; the lists are read by hand, and
-  no first-frame test exists.
+- Gap: Safe zones and avatars are checked as listed; the lists are kept by
+  hand and dated; no first-frame test. Size M.
 
 ### G06. Data charts and infographics
 
@@ -132,8 +150,8 @@ Built: 2 rows. Partly built: 10. Not built: 0. Rows: 12.
 - Backed by: skills/graphic-designer/frameworks/data-charts.md,
   skills/graphic-designer/examples/tharwa-data-post.md,
   packages/studio/src/families/graphics/chart.ts
-- Gap: no automatic figure-to-source comparison; the chart family
-  draws, it does not verify.
+- Gap: The chart family draws bars, lines and donuts. Nothing compares each
+  plotted value with its source. Size M.
 
 ### G07. Print files
 
@@ -145,13 +163,16 @@ Built: 2 rows. Partly built: 10. Not built: 0. Rows: 12.
 - Pass line: preflight reports zero blocking faults; bleed 3 mm;
   PDF/X profile recorded; every font embedded. Reference: ISO 15930
   (PDF/X) and the Fogra print standards.
-- State: built
+- State: partly built
 - Backed by: packages/brand-kit/src/print-preflight.ts,
   packages/brand-kit/src/print-pdfx.ts,
   packages/brand-kit/tests/print.test.ts,
   packages/business-kit/src/file-checks.ts,
   skills/graphic-designer/playbooks/prepare-print-files.md
-- Gap: none for the file checks. A press proof is not made here.
+- Gap: Was built. With Ghostscript the preflight reads resolution, ink
+  coverage, structure, bleed and marks (18 print tests pass). Its pass line
+  also names fonts embedded and a PDF/X profile: text is outlined, so no font
+  check exists; there is no overprint check and no PDF/X validator. Size M.
 
 ### G08. Image craft and AI images
 
@@ -170,7 +191,8 @@ Built: 2 rows. Partly built: 10. Not built: 0. Rows: 12.
   skills/graphic-designer/frameworks/licensing.md,
   packages/finish/src/picture-check.ts,
   packages/asset-pipe/src/licences.ts
-- Gap: no garble detector; no cross-image look check.
+- Gap: Picture checks pass (8 tests); asset-pipe keeps licences. No garble
+  detector and no cross-image look check. Size M.
 
 ### G09. Brand systems and templates
 
@@ -188,8 +210,8 @@ Built: 2 rows. Partly built: 10. Not built: 0. Rows: 12.
   packages/brand-kit/src/file-matrix.ts,
   packages/brand-kit/tests/files.test.ts,
   skills/graphic-designer/examples/sahaab-variations.md
-- Gap: files are checked; no second-maker trial and no token-break
-  test.
+- Gap: The file matrix is tested; no token-break test and no second-maker run
+  (needs an automated maker, key 4eg). Size M.
 
 ### G10. Accessibility in design
 
@@ -206,8 +228,8 @@ Built: 2 rows. Partly built: 10. Not built: 0. Rows: 12.
   skills/graphic-designer/frameworks/accessibility.md,
   skills/graphic-designer/playbooks/usability-check.md,
   packages/brand-kit/src/safe-contrast.ts
-- Gap: contrast and size are measured; order, alt text and motion are
-  checked by hand only.
+- Gap: Contrast and size are measured for designs. site-judge reads alt text
+  and motion on web pages only; for designs they stay by hand. Size M.
 
 ### G11. Logo and identity work
 
@@ -224,7 +246,8 @@ Built: 2 rows. Partly built: 10. Not built: 0. Rows: 12.
   skills/graphic-designer/frameworks/naming.md,
   skills/logo-designer/frameworks/file-matrix.md,
   packages/brand-kit/src/file-matrix.ts
-- Gap: no end-to-end run of the hand-off.
+- Gap: Hand-off rules are in packs; no run of the hand-off to the logo
+  designer, and nothing checks the returned set against L11. Size S.
 
 ### G12. Present, review and hand off
 
@@ -242,4 +265,78 @@ Built: 2 rows. Partly built: 10. Not built: 0. Rows: 12.
   skills/graphic-designer/playbooks/export-handoff.md,
   skills/graphic-designer/frameworks/dev-handoff.md,
   skills/graphic-designer/checklists/pre-handoff.md
-- Gap: no developer trial has been run.
+- Gap: Hand-off rules are in packs; no automated developer or printer trial
+  exists. Size M.
+
+### G13. Big format and out of home
+
+- Mastery: Sets artwork for roll-ups, hoardings, vehicles and exhibition
+  stands: scale, bleed at size, viewing distance, low-resolution limits.
+- Proof task: Make a roll-up banner and a hoarding at stated viewing
+  distances.
+- Measured by: A size and distance check over the artwork (none exists).
+- Pass line: Type height meets the viewing distance; bleed and effective ppi
+  are stated; files open as made.
+- State: not built
+- Backed by: skills/graphic-designer/frameworks/screens-at-distance.md,
+  skills/graphic-designer/frameworks/print.md
+- Gap: Pack text only; print preflight is built for card and A4 sizes. Size M.
+
+### G14. Packaging and labels
+
+- Mastery: Lays out a pack, label or sticker with dielines, bilingual
+  mandatory text and finishing marks.
+- Proof task: Make a label for a food fixture with a dieline and Arabic and
+  English mandatory text.
+- Measured by: A dieline and label-text check (none exists).
+- Pass line: Dieline kept; both languages present; mandatory lines are listed
+  as the client's to confirm.
+- State: not built
+- Backed by: skills/graphic-designer/frameworks/packaging-and-finishing.md,
+  skills/graphic-designer/frameworks/sector-fmcg.md
+- Gap: Pack text only; no dieline or label writer. Size L.
+
+### G15. Editable layered sources
+
+- Mastery: A client's own designer can open and edit the social and ad
+  artwork, with live type named by font and swatches by name.
+- Proof task: Export the rimal carousel as layered sources and edit one slide.
+- Measured by: An open-and-edit trial in a design application.
+- Pass line: Layers, styles and swatches survive; fonts are named, not
+  embedded.
+- State: partly built
+- Backed by: packages/studio/src/scene.ts, packages/brand-kit/src/svg.ts,
+  packages/business-kit/src/idml/writer.ts
+- Gap: SVG masters and IDML (print only) exist; studio scenes are our own
+  format. No layered social file; no design application here to open one. Size
+  L.
+
+### G16. Mandatory marks and disclosures on artwork
+
+- Mastery: Places the permit number, licence line, advertiser mark or paid
+  label the audience and channel need, large enough to read.
+- Proof task: Run a real estate ad and an influencer post with and without
+  their marks.
+- Measured by: engine preflight consent and endorsement gates.
+- Pass line: The missing mark is held with its place; present marks are at the
+  stated size; no claim of legal compliance.
+- State: partly built
+- Backed by: packages/engine/src/marketing/preflight-consent.ts,
+  packages/engine/src/marketing/preflight-endorsement.ts,
+  skills/graphic-designer/frameworks/consent-and-disclosure-design.md
+- Gap: The gates read copy; nothing measures a mark's size or place on the
+  artwork. Size M.
+
+### G17. Batch production with automated checks
+
+- Mastery: Turns one approved master into the whole weekly set for many
+  clients, each checked before preview.
+- Proof task: Render a set of ten pieces and write one report of every fault.
+- Measured by: studio render and layout check, safe-zone and contrast checks.
+- Pass line: Every piece is rendered and checked; one report lists faults by
+  piece; none leaves with a fault.
+- State: partly built
+- Backed by: packages/studio/src/measure.ts,
+  packages/brand-kit/src/safe-check.ts, packages/studio/src/cli.ts
+- Gap: Each check runs on one piece; no runner found that applies layout,
+  safe-zone and contrast over a set and writes one report. Size M.

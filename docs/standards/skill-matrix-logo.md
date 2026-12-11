@@ -16,9 +16,11 @@ Tools named here:
 
 - **brand-kit** (`packages/brand-kit/`): builds a mark, lockups and the
   file set from a decision; checks them as code.
-- **vector-kit** (`packages/vector-kit/`, round 38, VK1): construction
-  grids, optical correction, outlines, small-size check. Not merged
-  when this file was written, so it never counts as backing.
+- **vector-kit** (`packages/vector-kit/`): construction grids, optical
+  correction, outlines, weight match, offset, small-size check. Merged;
+  49 tests pass. Brand-kit does not call it yet.
+- **stranger-test**, **arabic-check**, **reader-panel**: the machine
+  checks and automated readers of `LEDGER.md` 4er.
 - **The logo review sheet**:
   `skills/logo-designer/templates/review-logo-test-sheet.md` and
   `skills/logo-designer/checklists/review-check.md`.
@@ -28,9 +30,21 @@ Tools named here:
 The agent counts as built only when every row has passed and the
 owner has seen the proof work (4en). Today no row has had that step.
 
+## Round 49 audit (2026-12-11)
+
+Every row was re-marked against code run in this audit: `pnpm
+install`, Ghostscript added to the host, OCR data fetched for
+arabic-check, then the named package tests (see
+`docs/assessment/audit-49/brand.md` for the runs). Where a row names
+a second reader, reviewer or panel of people, read automated model
+readers (`LEDGER.md` 4er): they run on recorded answers until the key
+(4eg), so a pass line that needs them is at most `partly built`. A
+row with only pack text and no code is `not built`. Nothing here says
+a person checked anything.
+
 ## Summary of state
 
-Built: 1 row. Partly built: 8. Not built: 2. Rows: 11.
+Built: 1 row. Partly built: 12. Not built: 3. Rows: 16.
 
 ## Rows
 
@@ -47,8 +61,12 @@ Built: 1 row. Partly built: 8. Not built: 2. Rows: 11.
 - State: partly built
 - Backed by: skills/logo-designer/playbooks/build-two-routes.md,
   skills/logo-designer/templates/logo-brief.md,
-  skills/logo-designer/examples/tamar-logo-routes.md
-- Gap: no blind-reader trial; no idea-to-geometry link.
+  skills/logo-designer/examples/tamar-logo-routes.md,
+  packages/stranger-test/src/viewers.ts
+- Gap: stranger-test blind viewers read name, sector and feeling from a mark
+  (35 tests pass) but on recorded answers until the key (4eg). Nothing reads a
+  route's idea or compares the ideas of two routes, and no code ties an idea
+  to its geometry. Size M.
 
 ### L02. Geometry and grids
 
@@ -63,9 +81,12 @@ Built: 1 row. Partly built: 8. Not built: 2. Rows: 11.
 - State: partly built
 - Backed by: packages/brand-kit/src/geometry.ts,
   packages/brand-kit/src/shapes.ts,
-  skills/logo-designer/frameworks/marks-that-scale.md
-- Gap: path maths exist; no grid builder, no overlay, no anchor test
-  until vector-kit lands.
+  skills/logo-designer/frameworks/marks-that-scale.md,
+  packages/vector-kit/src/grid.ts, packages/vector-kit/tests/grid.test.ts
+- Gap: vector-kit builds circle, golden and modular grids, crossings, snap and
+  an overlay SVG (6 tests pass). Missing: a test that every anchor of a mark
+  lies on a grid point or circle, the redraw from the overlay, and any call
+  from brand-kit (it does not import vector-kit). Size M.
 
 ### L03. Optical correction
 
@@ -77,9 +98,15 @@ Built: 1 row. Partly built: 8. Not built: 2. Rows: 11.
   review by two people.
 - Pass line: round forms overshoot by 1 to 3 percent; corrected shapes
   look equal to both reviewers; no measured size is claimed as proof.
-- State: not built
-- Backed by: skills/logo-designer/frameworks/marks-that-scale.md
-- Gap: no correction code at all in the repository.
+- State: partly built
+- Backed by: skills/logo-designer/frameworks/marks-that-scale.md,
+  packages/vector-kit/src/optical.ts,
+  packages/vector-kit/tests/optical.test.ts
+- Gap: Was marked not built; vector-kit now has overshoot (round 1.5 percent,
+  inside the 1 to 3 line), thin-stroke lift, ink traps and visual centring (11
+  tests pass, one against a real font). Missing: the equal-looking test by an
+  automated viewer, and use on a real mark (brand-kit does not import
+  vector-kit). Size M.
 
 ### L04. Lettering and custom letterforms
 
@@ -93,9 +120,12 @@ Built: 1 row. Partly built: 8. Not built: 2. Rows: 11.
 - State: partly built
 - Backed by: packages/brand-kit/src/fonts.ts,
   packages/brand-kit/src/shapes.ts,
-  skills/logo-designer/frameworks/rights-and-fonts.md
-- Gap: text to outlines works; no per-letter edit and no area-based
-  spacing check.
+  skills/logo-designer/frameworks/rights-and-fonts.md,
+  packages/vector-kit/src/text.ts, packages/vector-kit/src/offset.ts
+- Gap: outlineText shapes Latin (kerned) and Arabic (joined); outlineLetter
+  draws one Arabic letter in each form; offsetOutline thickens or thins
+  outlines; font licences are written to a cache file (tests pass). Missing:
+  editing one letter's terminal or join, and the spacing-by-area test. Size M.
 
 ### L05. Arabic and Latin pairing
 
@@ -109,9 +139,11 @@ Built: 1 row. Partly built: 8. Not built: 2. Rows: 11.
 - State: partly built
 - Backed by: packages/brand-kit/src/lockups.ts,
   packages/brand-kit/src/fonts.ts,
-  skills/logo-designer/frameworks/arabic-latin-pairing.md
-- Gap: lockups place both scripts; no measured weight or x-height
-  match check.
+  skills/logo-designer/frameworks/arabic-latin-pairing.md,
+  packages/vector-kit/src/weight.ts, packages/vector-kit/tests/weight.test.ts
+- Gap: matchWeights brought Noto Kufi within 5 percent of Noto Sans in its
+  test (the line is 10). Missing: the shared-baseline (1 unit) and x-height
+  checks; brand-kit lockups.ts does not call matchWeights. Size M.
 
 ### L06. Small sizes
 
@@ -126,8 +158,13 @@ Built: 1 row. Partly built: 8. Not built: 2. Rows: 11.
 - State: partly built
 - Backed by: packages/brand-kit/src/legible.ts,
   skills/logo-designer/playbooks/size-test-sheet.md,
-  skills/logo-designer/frameworks/marks-that-scale.md
-- Gap: one stroke-and-gap rule; no render set at four sizes.
+  skills/logo-designer/frameworks/marks-that-scale.md,
+  packages/vector-kit/src/small.ts, packages/stranger-test/src/gray.ts
+- Gap: smallSizeCheck reads thinnest stroke, narrowest gap and smallest
+  counter at 16, 24, 32 and 80 px (the row said 96) and at set widths;
+  stranger-test hashes the mark at 16 to 64 px and blurred. Missing: a smaller
+  version made when the full one fails, and the check run on every kit mark.
+  Size M.
 
 ### L07. Monogram
 
@@ -141,8 +178,9 @@ Built: 1 row. Partly built: 8. Not built: 2. Rows: 11.
 - State: not built
 - Backed by: packages/brand-kit/src/app-icons.ts,
   packages/brand-kit/src/social.ts
-- Gap: the icons and avatars are placed; no monogram derivation or
-  reader trial.
+- Gap: No code derives a monogram from a wordmark. Placers exist (brand-kit
+  social.ts and app-icons.ts, safe-zone checks pass) and the stranger test
+  could read a derived one at 32 px. Pack text only. Size L.
 
 ### L08. Colour
 
@@ -158,7 +196,9 @@ Built: 1 row. Partly built: 8. Not built: 2. Rows: 11.
   packages/brand-kit/src/print-cmyk.ts,
   packages/brand-kit/src/checks.ts,
   skills/logo-designer/frameworks/colour-and-print.md
-- Gap: pairs are checked; no palette building from a brief.
+- Gap: Contrast pairs and a CMYK build through a profile run (18 print tests
+  pass with Ghostscript). Missing: a palette built from a brief with roles,
+  and every one-colour and reversed form checked pair by pair. Size M.
 
 ### L09. Logo system
 
@@ -173,8 +213,8 @@ Built: 1 row. Partly built: 8. Not built: 2. Rows: 11.
 - Backed by: packages/brand-kit/src/lockups.ts,
   packages/brand-kit/tests/kit.test.ts,
   skills/logo-designer/frameworks/file-matrix.md
-- Gap: the systems are built from a decision, not yet from a
-  designed route for a real brand.
+- Gap: Lockups are built and checked from a decision (78 brand-kit tests
+  pass); none yet from a designed route for a real brand. Size S.
 
 ### L10. Guidelines
 
@@ -188,9 +228,12 @@ Built: 1 row. Partly built: 8. Not built: 2. Rows: 11.
   3 situations on the first attempt, using the guide alone.
 - State: partly built
 - Backed by: packages/brand-kit/src/guide.ts,
-  skills/logo-designer/playbooks/short-guidelines.md
-- Gap: the page is drawn by code; the blind guide task runs on
-  recorded answers until the key is set (4eg).
+  skills/logo-designer/playbooks/short-guidelines.md,
+  packages/stranger-test/src/guide-run.ts
+- Gap: guide.html is drawn by code. The stranger test's guide task places the
+  mark on a light, a dark and a photo layout and measures each placement; it
+  runs on recorded answers, so 3 of 3 has not been read from a live model
+  (4eg). Size S once the key is set.
 
 ### L11. File set
 
@@ -205,4 +248,85 @@ Built: 1 row. Partly built: 8. Not built: 2. Rows: 11.
   packages/brand-kit/src/kit-files.ts,
   packages/brand-kit/tests/files.test.ts,
   skills/logo-designer/frameworks/file-matrix.md
-- Gap: none for the file set. Native AI files are listed as not made.
+- Gap: None for the file set (files test passes). Native AI files are listed
+  as not made; the PDF/X-3 files say no validator has passed them.
+
+### L12. Originality and confusion screen
+
+- Mastery: Shows the mark is not a near copy of a known mark, and hands the
+  client the search steps; claims nothing about registration.
+- Proof task: Run a fixture mark and a planted copy of a generic mark through
+  the screen; list what each was compared with.
+- Measured by: stranger-test confusion check; the trade mark hand-over note.
+- Pass line: The planted copy is flagged within 10 bits; the clean mark
+  passes; the note makes no claim of availability or registrability.
+- State: partly built
+- Backed by: packages/stranger-test/src/confusion.ts,
+  packages/stranger-test/src/generic.ts,
+  skills/logo-designer/frameworks/trade-mark-hand-over.md
+- Gap: It compares with five plain generic marks only. No search of the UAE
+  trade mark register or of public marks (a connection, not found in
+  packages). Size L.
+
+### L13. Arabic calligraphic and custom letterform
+
+- Mastery: Chooses and draws an Arabic mark in a named style (geometric Kufic,
+  Naskh, Thuluth, Diwani, Ruqaa) that a calligrapher would not fault.
+- Proof task: Draw the Arabic wordmark of the parent brand in two styles and
+  read each back.
+- Measured by: arabic-check read-back and shaping; stranger-test blind
+  viewers.
+- Pass line: Both read back at 32 px; letters join; the style is named with
+  its source; fonts' licences are on file.
+- State: not built
+- Backed by: skills/logo-designer/frameworks/arabic-calligraphic-styles.md,
+  skills/logo-designer/frameworks/arabic-lettering.md
+- Gap: Pack text only. Code outlines font letters and one letter per form;
+  nothing draws or edits a calligraphic stroke. Size L.
+
+### L14. One-colour and production surfaces
+
+- Mastery: Knows how the mark is made on a stamp, embossing, foil, engraving,
+  embroidery, vehicle and signage, and keeps the form that survives.
+- Proof task: Make the one-colour, reversed and minimum-line forms and test
+  each against a stated production limit.
+- Measured by: brand-kit file matrix and legibility checks.
+- Pass line: Each form passes its pair and size test; every limit is stated
+  with its source; none is promised that is not made.
+- State: partly built
+- Backed by: packages/brand-kit/src/file-matrix.ts,
+  packages/brand-kit/src/legible.ts,
+  skills/logo-designer/frameworks/colour-and-print.md
+- Gap: One-colour and reversed files are made; no rule set for a process
+  (minimum line for foil or embroidery) and no mock-up. Size M.
+
+### L15. Presenting routes and the one revision
+
+- Mastery: Presents two routes on the idea, takes one revision without
+  folding, and refuses a second as new work.
+- Proof task: Run the revision playbook on a fixture with three notes, one of
+  them a second round.
+- Measured by: A job record that counts revisions (none exists).
+- Pass line: The second round is answered as new scope with its reason on
+  file.
+- State: not built
+- Backed by: skills/logo-designer/playbooks/present-the-routes.md,
+  skills/logo-designer/playbooks/run-the-one-revision.md
+- Gap: Pack text only. No code counts rounds or holds a second one. Size S.
+
+### L16. Arabic name and transliteration
+
+- Mastery: Settles how a Latin brand name is written in Arabic, and the
+  reverse, with one agreed spelling across the mark, the kit and the site.
+- Proof task: Take a Latin name with two common Arabic spellings; choose one
+  with reasons and lock it in the brand sheet.
+- Measured by: engine brand-sheet and Arabic term checks; reader-panel.
+- Pass line: One spelling in every file; the Gulf reader raises no unresolved
+  finding; the choice and reasons are recorded.
+- State: partly built
+- Backed by: packages/engine/src/marketing/arabic-text-brand.ts,
+  packages/engine/src/marketing/arabic-terms.ts,
+  packages/reader-panel/src/panel.ts
+- Gap: The brand sheet and term checks run; the reader panel runs on recorded
+  answers (4eg). No check that the mark's Arabic equals the sheet's spelling.
+  Size S.
