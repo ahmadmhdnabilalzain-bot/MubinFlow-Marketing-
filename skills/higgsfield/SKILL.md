@@ -107,6 +107,17 @@ Models
 - [Other picture models](other-picture-models.md): read when using
   Recraft, Qwen Image, Ideogram, Z-Image or Grok Image.
 
+Apps, presets and studios
+- [Viral presets](apps-viral-presets.md): read when picking or
+  refusing a Viral Hub preset for a subject photo.
+- [Marketing Studio presets](apps-marketing-studio-presets.md): read
+  when making product stills or hooks from one packshot.
+- [Match Cut and Tracelab app](apps-match-cut-tracelab.md): read when
+  a short kinetic-word or styled-image clip is needed.
+- [Genjutsu presets and studio tools](apps-genjutsu-and-studios.md):
+  read when using Genjutsu presets, Isekai, Soul styles, Reframe,
+  Outpaint, Upscale or the studios.
+
 Craft
 - [Choosing a model](choosing-a-model.md): read when a brief must be
   mapped to a model, a tier, a length and a draft-to-final path.
