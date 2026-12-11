@@ -8,3 +8,13 @@ export { runPairwise, type PairOptions, type PairFile } from "./pairwise";
 export { settlePair, judgePair, pairPrompt } from "./pairwise-judge";
 export { bandOf, plain } from "./style";
 export { pairReport, tally, writePair } from "./pairwise-report";
+export {
+  gradeOnce, gradePrompt, type Descriptions, type GradeItem, type Grade,
+  type Graded,
+} from "./graded";
+export {
+  shapeOf, lengthNote, lengthLine, type Shape, type LengthNote,
+} from "./length-control";
+export {
+  agreement, agreementMd, gradeTwice, type Agreement, type Split,
+} from "./agreement";
