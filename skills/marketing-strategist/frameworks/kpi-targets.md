@@ -34,6 +34,20 @@ and at every reset.
    improve over the quarter, not flat.
 6. **Write the basis** beside each number.
 
+## Break-even return and allowable cost
+
+Every cost-per-result target sits under a break-even. For a sale: the
+most you can pay to win one is its contribution (revenue times margin
+after variable costs); for a return on spend the break-even incremental
+return is 1 over the margin (margin 41 per cent: 2.44). Set the target
+below break-even by the margin you want, and state which margin
+(gross or contribution). A platform-reported return is not an
+incremental return. Cuts, brand search and test design:
+[incrementality and budget cuts](incrementality-and-budget-cuts.md).
+Where a booking replaces another booking (a direct stay that displaces
+an agent stay), the gain is only the cost saved: see
+[uncertain-date launches](../playbooks/launch-with-uncertain-date.md).
+
 ## Volume thresholds for reading results
 
 - Platform learning-phase and bidding volumes: the ppc-specialist pack

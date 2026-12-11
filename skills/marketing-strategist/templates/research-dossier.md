@@ -66,6 +66,10 @@ client figure, and never refuse to start for want of one.
 
 ## Competitors
 - Set: name, why included, offer, price signal.
+- For a social client: the five UAE rivals in the same line of
+  business, with the evidence rank (first-page presence, reviews,
+  search interest, active ads), the verified Instagram address and the
+  date read.
 - Websites: a rival's own address, if it has one, one line each. Only
   a signed dossier lets `site_look` open it.
 - Positioning map: two axes, the open space and why it is open.
