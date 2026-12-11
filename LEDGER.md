@@ -3468,3 +3468,16 @@ The owner's words are in
   the quality reviewer's look at rendered work, and client visual
   output. Every other build or pack unit runs on Sonnet. A Fable
   unit costs about six to ten times a Sonnet one.
+
+### 4ex. A tough test for every agent (owner, 2026-12-11)
+
+- **Owner**: "I need similar tough tests to the code of every agent,
+  otherwise you cant confirm they are good enough." (After the lead
+  read the film editor against a cinema-style trailer cut from
+  generated clips and found gaps.)
+- **Meaning**: every agent gets a stretch test: flagship jobs at the
+  top of its trade, each with hard limits and a trap, scored on the
+  0 to 3 ladder. Writing the tests and a free in-session read of each
+  pack against them is review under 4eu; the gaps found are built
+  before any paid or scored run (4ev, 4eg stand). Clients in the
+  tests are invented; no third-party franchise or character is used.
