@@ -6,6 +6,8 @@ import { run } from "./ff";
 import type { PieceStudy } from "./piece";
 import type { Findings } from "./findings";
 import type { Listing } from "./list";
+import { directionLines } from "./direction";
+import type { PieceDossier } from "./dossier-types";
 
 const COLS = 3;
 const MAX_STILLS = 6;
@@ -65,14 +67,34 @@ function findingLines(f: Findings) {
 }
 
 export interface Account { handle: string; role: "client" | "rival";
-  listing: Listing; pieces: PieceStudy[]; findings: Findings }
+  listing: Listing; pieces: PieceStudy[]; findings: Findings;
+  dossiers?: PieceDossier[] }
+
+/** The estimated cost of the describe calls this run made. */
+export function describeTotal(ds: PieceDossier[]) {
+  const paid = ds.filter((d) => !d.cost.cacheHit && d.cost.seconds > 0);
+  return { calls: paid.length,
+    cached: ds.filter((d) => d.cost.cacheHit).length,
+    estimate: paid.reduce((a, d) => a + d.cost.estimate, 0) };
+}
+
+function dossierLines(a: Account): string[] {
+  const ds = a.dossiers;
+  if (!ds) return [];
+  const t = describeTotal(ds);
+  return ["", "## Dossiers", "",
+    `${ds.length} pieces: ${t.calls} described this run, ${t.cached} from `
+    + `the cache; estimated describe cost ${t.estimate.toFixed(4)}.`,
+  ...directionLines(ds), ""];
+}
 
 /** Writes report.md and sheets/<id>.png under `dir`; returns the path. */
 export async function writeReport(a: Account, dir: string):
 Promise<string> {
   mkdirSync(path.join(dir, "sheets"), { recursive: true });
   const lines = [...head(a.handle, a.role, a.listing, a.findings),
-    ...findingLines(a.findings), "", "## Every post", ""];
+    ...findingLines(a.findings), ...dossierLines(a),
+    "", "## Every post", ""];
   for (const p of a.pieces) {
     const sheet = await contactSheet(p,
       path.join(dir, "sheets", `${p.post.id}.png`));
@@ -87,6 +109,9 @@ Promise<string> {
     for (const s of p.shots) if (s.description) {
       lines.push(`  - shot ${s.span.index}: ${s.description}`);
     }
+    const dos = a.dossiers?.find((d) => d.reference.postId === p.post.id);
+    if (dos) lines.push(`- dossier: [${p.post.id}](${path.relative(dir,
+      dos.paths.markdown)})`);
     if (p.faults.length) lines.push(`- faults: ${p.faults.join(", ")}`);
     lines.push("");
   }

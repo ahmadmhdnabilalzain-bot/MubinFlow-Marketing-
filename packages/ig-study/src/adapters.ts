@@ -1,8 +1,9 @@
 // Two adapters for every outside service: a recorded one (tests, no
 // network) and a live one that is off unless it is switched on.
 import { copyFileSync, writeFileSync } from "node:fs";
+import type { PieceDetail } from "@payroll/marketing-viewer-av";
 import type {
-  AudioReader, AudioReading, Describer, MediaFetcher, OcrReader,
+  AudioReader, DetailContext, AudioReading, Describer, MediaFetcher, OcrReader,
   OcrReading, Post, PostSource, ShotSpan,
 } from "./types";
 
@@ -41,10 +42,32 @@ export function recordedOcr(by: Record<string, OcrReading>): OcrReader {
   } };
 }
 
-export function recordedDescriber(text = "a shot"): Describer {
-  return { async describe(_f, shots) {
+/** `calls` counts the paid detail calls, so a test can see them. */
+export function recordedDescriber(text = "a shot",
+  detail?: (ctx: DetailContext) => PieceDetail):
+  Describer & { calls: string[] } {
+  const calls: string[] = [];
+  return { calls, async describe(_f, shots) {
     return shots.map((s) => `${text} ${s.index + 1}`);
+  }, async describeDetail(file, ctx) {
+    calls.push(file);
+    return (detail ?? recordedDetail)(ctx);
   } };
+}
+
+/** A plain recorded detail: one entry per measured shot. */
+export function recordedDetail(ctx: DetailContext): PieceDetail {
+  const last = ctx.shots.length - 1;
+  return { topic: "a nursery product", offer: "none", callToAction: null,
+    hook: { what: "the first shot appears at once" },
+    shots: ctx.shots.map((s, i) => ({ from: s.startS, to: s.endS,
+      framing: "medium", cameraMove: "static", subject: "product",
+      action: "shown", text: "", origin: "filmed" as const,
+      transitionOut: i === last ? "none" : "hard cut" })),
+    effects: [],
+    sound: { music: { present: false, mood: "" },
+      voice: { kind: "none", language: "", dialect: "", transcript: [] },
+      effects: [] } };
 }
 
 /** Live media fetch: off unless `enabled` is true. */
@@ -57,6 +80,10 @@ export function liveFetcher(enabled: boolean): MediaFetcher {
   } };
 }
 
+/** viewer-av's `askDetail` bound to its seams, over a local file. */
+export type Detailer = (file: string) => Promise<
+  { ok: true; detail: PieceDetail } | { ok: false; why: string }>;
+
 /** What viewer-av's describe returns, as far as this needs. */
 export interface FilmDescriber {
   describe(client: string, src: { file: string }): Promise<{
@@ -68,8 +95,14 @@ export interface FilmDescriber {
  * model reads the whole film; each shot gets the segments that
  * overlap it. Off unless the host built the viewer with a key. */
 export function liveDescriber(av: FilmDescriber | null, client: string,
-  refOf: (file: string) => string): Describer {
-  return { async describe(file: string, shots: ShotSpan[]) {
+  refOf: (file: string) => string, detailer: Detailer | null = null):
+  Describer {
+  return { async describeDetail(file) {
+    if (!detailer) throw new Error("live detail describer is off");
+    const r = await detailer(file);
+    if (!r.ok) throw new Error(`detail failed: ${r.why}`);
+    return r.detail;
+  }, async describe(file: string, shots: ShotSpan[]) {
     if (!av) throw new Error("live describer is off");
     const r = await av.describe(client, { file: refOf(file) });
     if (!r.ok) throw new Error("the film could not be described");
