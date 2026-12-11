@@ -5,7 +5,7 @@ import { contrast, hexToRgb, normHex, ratioText } from "./colour";
 import { shape } from "./fonts";
 import type { Lockup } from "./lockups";
 import { BLACK, WHITE, hexOf } from "./svg";
-import type { Identity } from "./types";
+import { type Identity, isDrawn } from "./types";
 import { decodePng, type Image } from "./raster";
 
 export type Check = { name: string; ok: boolean; detail: string[] };
@@ -120,9 +120,24 @@ export function contrastCheck(id: Identity): Check {
   return done("contrast-wcag-aa", bad, good);
 }
 
+// A drawn Arabic wordmark is not shaped by code: its joins and
+// direction are the designer's drawing. What code can check is that it
+// is not mirrored by transform and that the lockup order is right.
+function drawnArabic(lk: Lockup, svg: string): Check {
+  const bad: string[] = [];
+  if (/transform\s*=|scale\(/i.test(svg)) bad.push("mirrored by transform");
+  const m = lk.boxes.mark, a = lk.boxes.arabic;
+  if (lk.name === "arabic" && m && a && m.x0 < a.x1) {
+    bad.push("in the Arabic lockup the mark is not to the right");
+  }
+  return done("arabic-rtl-joined", bad, ["drawn wordmark: joins and " +
+    "direction are the designer's drawing, not shaped by the kit"]);
+}
+
 export function arabicCheck(id: Identity, lk: Lockup, svg: string): Check {
   const w = id.wordmark.arabic, bad: string[] = [];
   if (!w) return done("arabic", ["no Arabic wordmark"]);
+  if (isDrawn(w)) return drawnArabic(lk, svg);
   const s = shape(w.font, w.text);
   if (s.direction !== "rtl") bad.push("the Arabic line is not right to left");
   if (s.glyphIds.includes(0)) bad.push("the font lacks a letter used");

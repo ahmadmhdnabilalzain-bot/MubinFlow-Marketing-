@@ -7,6 +7,30 @@ and checked by code. `buildKit(decision)` returns the kit or throws
 - The mark is shapes on a grid, the wordmark text in a registered font
   that the package shapes (Arabic joins, right to left) and outlines
   with fontkit (MIT, pinned). No bitmap is traced; no step reads one.
+- Drawn wordmarks: a line may be `{ label, d, capTop, baseline,
+  colour }` instead of text and a font. `d` is the designer's SVG path
+  (M L H V C S Q T Z, no arcs; absolute or relative; y down, any
+  units); the kit scales it so `baseline - capTop` equals the cap
+  height set by `lockups.wordmarkHeight`, sits it on the baseline and
+  uses it in every lockup, file, the guide and every check in place
+  of set text. Latin and Arabic are set per line, so one can be drawn
+  and the other typed. A drawn Arabic line is not shaped by the kit:
+  its joins and direction are the drawing's, and the Arabic check
+  says so; it still refuses a mirroring transform and a lockup with
+  the mark on the wrong side. Drawn lines name no font, so none is
+  listed in `licences/`.
+- Size masters: `masters: [{ id, maxPx, grid, shapes }]`, marks drawn
+  for small sizes. For an icon, favicon (16, 32, 48 and `.ico`), iOS
+  size, Android PNG layer or avatar of `px` wide, the kit uses the
+  master with the smallest `maxPx` that is at least `px`, else the
+  main mark. Each master is checked for legibility at the smallest
+  size it serves (`master-legible`); shapes use palette colours and
+  never the paper colour; two masters may not share a `maxPx`.
+  `manifest.json` gives each such file a `sizeMaster` (`main` or the
+  master's id; the `.ico` lists one per size) and a top-level
+  `sizeMasters` list. Vector files (lockups, SVG favicon, Android and
+  iOS SVG layers) use the main mark. `masterFor` and `pickMaster` are
+  exported.
 - Outputs: SVG (paths only), vector PDF (RGB), PNG with and without a
   ground, favicon and app icons, four variants (colour, one-colour,
   reversed, black), `colours.json`, `type.json`, `tokens.json`,

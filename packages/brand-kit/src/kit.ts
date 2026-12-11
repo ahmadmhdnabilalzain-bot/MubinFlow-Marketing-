@@ -11,7 +11,7 @@ import { type Made, iconFiles, logoFiles, sizeChecks } from "./kit-files";
 import { type Lockup, layout, lockupNames } from "./lockups";
 import { lockupSvg } from "./svg";
 import { KitRefused, refuseIfBroken } from "./refs";
-import { type Identity, parseIdentity } from "./types";
+import { type Identity, isDrawn, parseIdentity } from "./types";
 
 export type Kit = { identity: Identity; files: Made[]; checks: Check[];
   kitChecks: Check[]; manifest: string };
@@ -26,7 +26,9 @@ function dataFiles(id: Identity, lockups: Lockup[]): Made[] {
   for (const t of [id.type.latin, id.type.arabic]) {
     add(t?.heading); add(t?.body);
   }
-  add(id.wordmark.latin.font); add(id.wordmark.arabic?.font);
+  for (const w of [id.wordmark.latin, id.wordmark.arabic]) {
+    if (w && !isDrawn(w)) add(w.font);
+  }
   const recs = [...fonts].map(fontRecord);
   const out = [text("colours.json", json(colourFile(id))),
     text("type.json", json(typeFile(id))),
@@ -56,7 +58,10 @@ export function manifestOf(id: Identity, files: Made[],
   return json({ brand: id.name, readOn: "2026-12-07",
     files: files.map((f) => ({ path: f.path, bytes: f.bytes.length,
       sha256: createHash("sha256").update(f.bytes).digest("hex"),
-      checks: f.checks.map((c) => c.name) })),
+      checks: f.checks.map((c) => c.name),
+      ...(f.master ? { sizeMaster: f.master } : {}) })),
+    sizeMasters: (id.masters ?? []).map((m) => ({ id: m.id,
+      maxPx: m.maxPx })),
     kitChecks: kitChecks.map((c) => ({ name: c.name, ok: c.ok,
       detail: c.detail })), ...extra });
 }
