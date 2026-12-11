@@ -11,11 +11,11 @@ describe("one invented client through the whole agency", () => {
     const reached = (n: string) => ev.c.trace.stages.find((s) =>
       s.name === n)?.reached;
     for (const n of ["site", "intake", "onboarding", "strategy",
-      "calendar", "post", "post-made", "approval", "publish",
+      "calendar", "post", "post-production", "post-made", "approval", "publish",
       "arabic-review", "report", "report-sent"]) {
       expect(reached(n), n).toBe(true);
     }
-    expect(reached("post-production")).toBe(false);
+    expect(reached("post-production")).toBe(true);
     expect(ev.posts.map((p) => p.state)).toEqual(["public", "public"]);
     expect(ev.posts.every((p) => typeof p.platformPostId === "string"))
       .toBe(true);

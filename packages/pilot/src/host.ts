@@ -14,6 +14,7 @@ import {
   type MarketingViewer, type MarketingGateConfig,
   marketingScreenFromClassifier, type MarketingClassifier,
   type MarketingIntakeScreen, type MarketingIntakeSorter,
+  type FinishRunner,
 } from "@payroll/marketing/marketing";
 import { openFileHost } from "@payroll/marketing-host-file";
 import { openPgHost, type SqlRunner } from "@payroll/marketing-host-pg";
@@ -21,6 +22,7 @@ import {
   createRunner, modelSorter, sdkAsk, sdkSession, type ModelSession,
   type RunLimits,
 } from "@payroll/marketing-runner";
+import { finishRunner } from "@payroll/marketing-finish";
 import { createStudioMedia } from "@payroll/marketing-media-studio";
 import { createSiteLook } from "@payroll/marketing-site-look";
 import {
@@ -101,6 +103,9 @@ export type PilotOptions = {
   /** Keeps the records, trail and files in this database instead of
    * the folder (`@payroll/marketing-host-pg`). Off by default. */
   database?: SqlRunner;
+  /** The runner of `film_finish`; the finishing package's own (its
+   * FFmpeg draft path for pictures) over this host's files if unset. */
+  finishRunner?: FinishRunner;
   /** Only for tests: lets the folder lie inside the repository. */
   allowInsideRepository?: boolean;
 };
@@ -198,6 +203,8 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
   const flagger = marketingFlagger({ ...ports, classifier });
   const tools = withPictures(marketingToolHost(ports, flagger,
     { pricing: pricingOf(ports, read, clock),
+      finish: { runner: o.finishRunner
+        ?? finishRunner({ files: ports.files }) },
       ...(src.speed ? { speed: src.speed } : {}) }), ports.files,
     o.folder);
   const cap = host.capabilities;

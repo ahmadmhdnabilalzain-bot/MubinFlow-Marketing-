@@ -40,7 +40,7 @@ function calendar(body: any) {
       slot: `2026-12-11 ${i === 0 ? "12:30" : "14:30"}` })),
     postContent: cut("postContent", (r, i) => ({ ...r,
       contentType: i === 0 ? "static" : "carousel",
-      made: i === 0 ? "generated" : "studio" })),
+      made: "generated" })),
     postMessage: cut("postMessage", (r, i) => ({ ...r,
       hook: i === 0 ? POST.hookEn : POST.hookAr,
       language: i === 0 ? "both" : "ar" })),
@@ -86,6 +86,13 @@ function copyAssets(assets: any[]) {
   return [block(en, "en"), block(ar, "ar")];
 }
 
+/** The plan of a post's picture: a picture designed for one ratio,
+ * generated, which is what the calendar said of the piece. */
+function picturePlan(body: any) {
+  return { ...body, piece: { ...body.piece, kind: "picture",
+    declares: ["piece-is-generated"], ratios: ["1:1"] } };
+}
+
 /** The recorded body of a document, for the client. */
 export function recordedDocument(d: Doc): Doc {
   const a = d.envelope["artifact"] as string;
@@ -93,6 +100,7 @@ export function recordedDocument(d: Doc): Doc {
   r.envelope["client"] = CLIENT;
   if (a === "content-calendar") r.body = calendar(r.body);
   if (PIECE_ARABIC.has(a)) r.body = arabise(r.body);
+  if (a === "production-plan") r.body = picturePlan(r.body);
   if (a === "copy-deliverable") r.body.assets = copyAssets(r.body.assets);
   return r;
 }
@@ -100,7 +108,9 @@ export function recordedDocument(d: Doc): Doc {
 /** A call the recorded model makes besides its script, to see what a
  * tool answers; the answer is kept, never acted on. */
 export type Probe = { id: string; after?: boolean;
-  when: (t: MarketingTask) => boolean; tool: string; input: unknown };
+  when: (t: MarketingTask) => boolean; tool: string;
+  /** The call's input, or a function that makes it when called. */
+  input: unknown | (() => Promise<unknown>) };
 export type Probed = { id: string; task: string; text: string };
 
 type Door = { dispatch: (n: string, x: unknown) => Promise<{
@@ -118,7 +128,9 @@ export function recordedSession(probes: Probe[] = [],
       for (const p of probes) {
         if (done.has(p.id) || !p.when(t) || !!p.after !== after) continue;
         done.add(p.id);
-        const a = await door.dispatch(p.tool, p.input);
+        const input = typeof p.input === "function"
+          ? await (p.input as () => Promise<unknown>)() : p.input;
+        const a = await door.dispatch(p.tool, input);
         heard.push({ id: p.id, task: t.id, text: a.text });
       }
     };

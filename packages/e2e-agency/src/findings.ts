@@ -6,9 +6,6 @@ const has = (s: string, w: string) => s.includes(w);
 
 type Check = [string, (e: Evidence) => boolean];
 const CHECKS: Check[] = [
-  ["E2E-01", (e) => e.waitingBefore.some((w) => has(w, "no file is "
-    + "exported")) && has(e.said("finish"), "refused")
-    && has(e.said("make"), "refused")],
   ["E2E-05", (e) => e.gates.length === 0],
   ["E2E-06", (e) => e.jobs.some((j) => has(JSON.stringify(j),
     "no figures"))],
