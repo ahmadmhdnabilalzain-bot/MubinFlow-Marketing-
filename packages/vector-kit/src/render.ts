@@ -23,7 +23,10 @@ export async function renderPng(svg: string, heightPx: number,
   const img = await loadImage(Buffer.from(sized));
   const canvas = createCanvas(width, heightPx);
   const ctx = canvas.getContext("2d");
-  if (background) { ctx.fillStyle = background; ctx.fillRect(0, 0, width, heightPx); }
+  if (background) {
+    ctx.fillStyle = background;
+    ctx.fillRect(0, 0, width, heightPx);
+  }
   ctx.drawImage(img, 0, 0, width, heightPx);
   const data = ctx.getImageData(0, 0, width, heightPx).data;
   return { png: canvas.toBuffer("image/png"), rgba: data,

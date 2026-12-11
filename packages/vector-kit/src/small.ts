@@ -16,7 +16,9 @@ type Grid = { w: number; h: number; ink: Uint8Array };
 
 function binary(r: Raster, cut = 128): Grid {
   const ink = new Uint8Array(r.width * r.height);
-  for (let i = 0; i < ink.length; i++) ink[i] = r.rgba[i * 4 + 3]! >= cut ? 1 : 0;
+  for (let i = 0; i < ink.length; i++) {
+    ink[i] = r.rgba[i * 4 + 3]! >= cut ? 1 : 0;
+  }
   return { w: r.width, h: r.height, ink };
 }
 
@@ -51,7 +53,8 @@ function flood(g: Grid, seen: Uint8Array, start: number, v: number): boolean {
 }
 
 /** Stem width in px: the 10th percentile of horizontal ink run lengths,
- *  read from the antialiased coverage so sub-pixel stems register. */
+ *  read from the antialiased coverage. Only trusted on a large render,
+ *  where edge fringes are small against the stem. */
 function minStem(r: Raster): number {
   const runs: number[] = [];
   for (let y = 0; y < r.height; y++) {
@@ -78,6 +81,7 @@ export async function smallSizeCheck(svg: string,
   const ref = ms[ms.length - 1]!;
   return ms.map((m) => {
     const flags: Flag[] = [];
+    m.minStemPx = (ref.minStemPx * m.size) / ref.size;
     if (m.minStemPx < minStemPx) flags.push("stem-too-thin");
     if (m.marks < ref.marks) flags.push("marks-fused");
     if (m.counters < ref.counters) flags.push("counters-closed");

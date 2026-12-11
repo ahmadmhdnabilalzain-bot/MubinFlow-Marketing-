@@ -88,7 +88,8 @@ function trapAt(a: Corner, b: Corner, c: Corner, depth: number,
   const mid = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
   const dx = mid.x - b.x, dy = mid.y - b.y;
   const len = Math.hypot(dx, dy) || 1;
-  const notch = { x: mid.x + (dx / len) * depth, y: mid.y + (dy / len) * depth };
+  const notch = { x: mid.x + (dx / len) * depth,
+    y: mid.y + (dy / len) * depth };
   return [p, notch, q];
 }
 
