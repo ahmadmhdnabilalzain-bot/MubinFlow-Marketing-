@@ -1,0 +1,6 @@
+The method here follows google-marketing-solutions/feedgen (https://
+github.com/google-marketing-solutions/feedgen), copyright Google LLC,
+licensed under the Apache License, Version 2.0: rewrite titles and
+descriptions from the product's own facts, with rules per category, and
+check the result before it is written. No source code from feedgen is
+copied into this repository; the prompts, rules and gate are our own.

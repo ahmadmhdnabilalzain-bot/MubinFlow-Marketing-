@@ -1,0 +1,25 @@
+[
+  {
+    "id": "p1", "category": "apparel", "brand": "Nila",
+    "name": "Linen Shirt", "nameAr": "قميص كتان",
+    "description": "Short sleeve shirt.",
+    "attributes": [
+      {"key": "colour", "value": "White", "valueAr": "أبيض"},
+      {"key": "size", "value": "M"},
+      {"key": "gender", "value": "Men", "valueAr": "رجالي"},
+      {"key": "material", "value": "Linen", "valueAr": "كتان"}
+    ]
+  },
+  {
+    "id": "p2", "category": "apparel", "brand": "Nila",
+    "name": "Linen Shirt", "description": "Short sleeve shirt.",
+    "attributes": [{"key": "size", "value": "M"}]
+  },
+  {
+    "id": "p3", "category": "home", "brand": "Dar",
+    "name": "Serving Tray", "nameAr": "صينية تقديم",
+    "description": "Tray for serving.",
+    "attributes": [{"key": "material", "value": "Wood", "valueAr": "خشب"}],
+    "claims": ["handmade in the best traditional way"]
+  }
+]
