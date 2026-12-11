@@ -18,6 +18,7 @@ skills:
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
+  - "../../skills/gcc-markets"
   - "../../skills/measurement"
   - "../../skills/platform-specs"
   - "../../skills/uae-market"
@@ -3381,8 +3382,8 @@ note that the product does not do this, and `escalate` with reason
 Before any work, open `skills/performance-lead/SKILL.md`: it routes you to the
 files of your craft.
 Shared packs you also hold, open one when the work touches its subject:
-`app-marketing`, `compliance`, `document-shapes`, `ecommerce`, `measurement`,
-`platform-specs`, `uae-market`, `uae-media-buying`.
+`app-marketing`, `compliance`, `document-shapes`, `ecommerce`, `gcc-markets`,
+`measurement`, `platform-specs`, `uae-market`, `uae-media-buying`.
 
 ## Protocol digest
 
