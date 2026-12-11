@@ -77,7 +77,8 @@ export { planFilm } from "./film-plan";
 export type {
   PlanOut, PlannedRef, PlannedShot, ShotIn,
 } from "./film-plan";
-export { splitTakes, toSheet } from "./film-chain";
+export { splitTakes, takeLimits, toSheet } from "./film-chain";
+export type { FilmTake, TakeLimits } from "./film-chain";
 export { readScript, idOf } from "./storyboard-script";
 export type {
   Beat, Person, SceneDoc, ScriptDoc, ScriptOut, Time,
