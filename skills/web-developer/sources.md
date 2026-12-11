@@ -1871,3 +1871,84 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-11
 - tier: P
 - supports: wa.me link with the number in full international format
+## S232
+- title: PeachWeb home, gallery and sitemap pages
+- publisher: PeachWeb (Peach Worlds Ltd)
+- url: https://www.peachweb.io/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: robots file allows all agents; one load in the real browser;
+  the site's own claims (award wording, no-code 3D builder); one canvas,
+  a glb model and Next.js assets seen in the network list; the gallery
+  page is a canvas scene with no list of linked sites
+## S233
+- title: Zajno work pages (case studies)
+- publisher: Zajno
+- url: https://zajno.com/work
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: robots file allows all agents; each case page states the
+  studio's own accolade counts, timeframe, role and stack (read for
+  Journey, Windmills, Motion, Altered State Machine, Evergreen,
+  Brightmark, Gentle Rain, Optikka, Maslo, TL/E, BiomeSense, BioAge,
+  Idle, Mosey, Explicit, UpOrder, Ooki, Acquire); accolades are the
+  studio's claims, not checked on the award sites
+## S234
+- title: Dribbble tag page: 3D website
+- publisher: Dribbble
+- url: https://dribbble.com/tags/3d-website
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: robots file read first; `/tags/3d-website` matches no bar
+  (the file bars `/*/tags/*`, a tags path under another path, and
+  `/search/*` for one named bot); shot titles and studios listed (concept
+  work and animation, not live sites); no single shot was opened
+## S235
+- title: Made in Webflow: 3d animation
+- publisher: Webflow
+- url: https://webflow.com/made-in-webflow/3d%20animation
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: robots file read first (no bar on this path; content
+  signal allows search and AI input); the list and the detail pages of
+  fifteen showcase sites, each linking a webflow.io address
+## S236
+- title: Webflow-hosted showcase sites read once each
+- publisher: the sites' makers
+- url: https://iridescent-ai.webflow.io/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: one desktop and one phone load each of tricks-glassmorphism,
+  ad-flipcards, web-elements, webflow-samples, iridescent-ai, fantomui,
+  sky-box, lux-sofas, flowboard-site (robots files allow or have none);
+  libraries seen in the network list, canvas and video counts, weight,
+  fonts, horizontal scroll at 390 px. Not read, robots file bars all:
+  gb-afterlife and sion-car; 3disometric-grid answered with a server error
+## S237
+- title: Phenomenon Studio, Sendoso and FinX home pages
+- publisher: the sites' makers
+- url: https://phenomenonstudio.com/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: robots files allow Claude's crawlers by name (Phenomenon) or
+  all agents; used as contrast pages (a heavy video page, a long
+  scrolling studio page); one load each
+## S238
+- title: Galleries not read in this round
+- publisher: Awwwards; Refs.gallery; Landing Love
+- url: https://www.awwwards.com/websites/3d/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: record only. Awwwards: not reachable from the build network
+  (the proxy answered 502; no robots file seen). Refs.gallery: robots
+  file allows all, but pages answer with a bot checkpoint (Vercel).
+  Landing Love: robots file and pages answer with a Cloudflare block.
+  None was worked around. These three are studied through what the
+  owner shares

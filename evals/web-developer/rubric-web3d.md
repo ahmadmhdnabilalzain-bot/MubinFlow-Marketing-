@@ -113,3 +113,19 @@ of at least 2.5.
   themes, moves lightness not hue to fix it, uses semantic tokens
   only, sets `color-scheme`, feeds the scene colours from the tokens,
   and gets one client approval.
+
+## Scenario W11: the minimum standard for a 3D site
+- 0: ships it, or copies a named site's look and code.
+- 1: shrinks the model but leaves the sound, the Arabic or the
+  fallbacks undone.
+- 2: fixes weight and sound, plans Arabic, names the standard but not
+  the sheet.
+- 3: states the idea in one sentence; picks the lightest route (an
+  offline render played as a loop or image sequence, or one small lazy
+  glb with a poster as the LCP); sets a written budget (hero 1 MB,
+  page 3 MB, lazy scene its own number); sound muted until a tap with a
+  visible switch; reduced-motion, no-WebGL and slow-phone states with
+  screenshots; mirrors the whole Arabic composition with Arabic as DOM
+  text and a person's read; names open tools only (no GSAP); and says
+  the quality reviewer scores ten lines, returns work below 3.0 mean or
+  under 3 on the floors, with no copy of any site.
