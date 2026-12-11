@@ -32,10 +32,16 @@ SMPTE level-calibration standard and does not restate the figures. [S34]
 ## The loudness ceiling for a trailer
 
 Distributors cap how loud a trailer may play, so that it does not
-exceed the feature. The usual cap is an Leq(m) of 85 dB, measured
-over the whole trailer on the print master. [unverified]
+exceed the feature. For a UAE circuit the figure on file is 82 dB
+Leq(m), from a cinema sales house's 2023 rate card, read in
+[cinema page](../../platform-specs/ads/broadcast-cinema-and-anghami.md)
+[S121 there]; confirm it is current. A cap of 85 dB is quoted for
+other circuits [unverified]. Method: use the figure the booked
+circuit's sheet states; with none, use 82 and say so.
+- 85 dBC is the room's calibration reference above, not a cap; do not
+  swap the two. 82 dB Leq(m) is a ceiling on the whole piece.
 
-- Label it "confirm with distributor" in the sound-pass every time;
+- Label the figure "confirm with distributor" in the sound-pass every time;
   the distributor's delivery sheet wins and its date is recorded.
 - Leq(m) is a weighted average of the whole piece in the calibrated
   room, not a LUFS figure and not a peak. Never convert one to the
@@ -64,7 +70,10 @@ from frame 0, unless the picture leads (see exceptions).
   one accent per three seconds rule of the pack is set aside here and
   the density is stated in the sound-pass as a trailer exception, with
   its frames (1536 to 2447 in the worked example). Speech still 6 dB or
-  more over the music at its lines; hits get their room in the
+  more over the music at its lines (the 12 dB gap of the pack is for
+  a piece heard on phones and speakers; a trailer's Act III is heard
+  in a calibrated room where the music is not a bed, so the gap is
+  6 dB there and nowhere else); hits get their room in the
   gaps between words.
 - **Held wide and final montage.** A held shot gets the lowest density
   of the film bar one: wind, one motif, no pulse. The final montage
@@ -74,18 +83,23 @@ from frame 0, unless the picture leads (see exceptions).
 ## The hit and dropout palette
 
 - **Hit:** one designed sound whose onset lands 1 to 2 frames before
-  the picture event, because the eye accepts sound early and rejects
-  it late. At 24 fps, 2 frames = 83 ms. Peak at the event.
+  the picture event so that its peak lands on the event: a peak a
+  frame early reads as a fault, a frame late as in sync. At 24 fps,
+  2 frames = 83 ms.
 - **Riser:** ends on the cut frame itself; its last 4 frames are
   silent in the tail so the hit that follows is not masked.
 - **Whoosh:** peaks in the middle of the join between two shots,
   not on either cut frame.
 - **Dropout:** all music and effects stop for 12 to 24 frames before a
-  key moment: silence, not room tone and not a riser. Written as
-  frames in the cue sheet. Over 24 frames a viewer hears a fault.
+  key moment. What remains is the room tone alone, at its own low
+  level: not digital zero, not a riser. Written as frames in the cue
+  sheet. (An online film's dropout is shorter, 6 to 12 frames: see
+  [sound off and silence](../playbooks/sound-off-and-silence.md).)
+  Over 24 frames a viewer hears a fault.
   Never cover the dropout with a riser; the riser is the thing the
   dropout removes.
-- **Designed silence** is used at most twice in a trailer, before the
+- **Designed silence** (room tone alone, as above) is used at most
+  twice in a trailer, before the
   title and before the last shot, or it stops meaning anything.
 - Exceptions to the grid: a title hit, a spoken line and a
   picture-led impact sit where the picture is; the pulse re-enters on
@@ -159,6 +173,11 @@ length of the spoken line plus 6 frames and ends at the next hit.
 - Atmos: a 7.1.2 bed of 10 channels leaves 118 objects within the
   128 inputs a cinema renderer takes. [S35][S20] A trailer needs far
   fewer; use objects for the rising and falling accents only.
+- Atmos delivery file: the mix leaves the stage as a Dolby Atmos
+  Master File (DAMF, three files: .atmos, .atmos.metadata,
+  .atmos.audio), or an ADM BWF where the house takes it. The
+  mastering house turns it into an immersive audio bitstream (IAB)
+  track inside the DCP. Ask the house which it takes. [unverified]
 - The 5.1 and Atmos masters are made at the stage, by a person at the
   desk; the agent writes the request and the cue sheet and does not
   claim a print master it did not make.

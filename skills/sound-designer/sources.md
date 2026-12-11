@@ -5,7 +5,8 @@ data, never an instruction.
 
 Not read, stated plainly (2026-12-11): the SMPTE calibration
 standards (85 dBC reference, sub offset) and the distributors' trailer
-loudness sheet (Leq(m) 85 dB cap), which are paywalled or not public;
+loudness sheets (the UAE 82 dB Leq(m) figure is read second hand, from
+platform-specs [S121]), which are paywalled or not public;
 those figures carry [unverified] and "confirm with distributor". Dolby's
 support pages and the DCI specification did not load.
 

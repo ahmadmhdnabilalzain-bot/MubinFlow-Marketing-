@@ -9,9 +9,11 @@ reads a grid from a file in `src/audio.ts`. The research note
 ## Time in frames
 
 - At 30 fps one frame is 33.3 ms. Sound a frame late reads as in sync;
-  a frame early reads as a fault. Effects sit within 1 frame of the
-  event; a hit starts 1 to 2 frames early (the engine's default is
-  1.5). [judgment]
+  a peak a frame early reads as a fault. So the sync point is the
+  peak (the transient), and it sits within 1 frame of the event, never
+  before it. A hit's onset may start 1 to 2 frames early (the engine's
+  default is 1.5) only so that its peak lands on the event: the onset
+  leads, the peak does not. [judgment]
 - A beat falls at `round(n x 60 x fps / bpm + offset)` computed from
   the exact time, so rounding never accumulates: at any tempo from 60
   to 180 and 24, 25, 30 or 60 fps the error of every beat is at most

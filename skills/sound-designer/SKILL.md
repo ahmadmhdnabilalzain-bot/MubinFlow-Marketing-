@@ -53,7 +53,8 @@ automated listening check (`packages/audio-check`).
 ## Definition of done
 The sound-pass lists every voice, effect and music item with its asset
 and right; the mix meets the platform's loudness and peak, measured on
-the export; the voice stays 12 dB or more over the music in speech;
+the export; the voice stays 12 dB or more over the music in speech (a cinema
+trailer's Act III is the one 6 dB case: levels file);
 the muted film still carries its message; Arabic lines are reviewed by
 the `arabic-editor`; stems are named and referenced; the pre-hand-off
 checklist passes on evidence; what was not heard is stated.

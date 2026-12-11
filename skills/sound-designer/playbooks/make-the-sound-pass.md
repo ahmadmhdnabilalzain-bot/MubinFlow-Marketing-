@@ -46,6 +46,38 @@ models, seeds and `accept` rows); `creative-brief`; `brand-guidelines`;
     run the [pre-hand-off check](../checklists/pre-handoff.md); hand to
     the `film-editor`.
 
+## When a sound budget is stated: price the lines, hold a reserve
+
+Method, in order:
+
+1. List the lines the job can need: repair, recording, cast voice,
+   licence, generated audio, mix. One row each, with its basis.
+2. Price each from a source or mark it [unverified]. Never fill a row
+   from memory; a row with no source is a quote to ask for.
+3. Reserve rule: the lines add to at most 85 per cent of the budget;
+   at least 15 per cent stays unspent for a remake, a late consent
+   change or a re-fit. Spend the reserve only on a written reason.
+4. Order the work against the days, with each decision a person must
+   make dated first.
+
+Worked example, invented: a bakery in Ajman, AED 3,200, two Reels,
+one voice line from the owner's mother, a recorded phone clip.
+
+| Line | Basis | AED |
+|---|---|---|
+| Repair of the phone clip | a person's 4 hours at AED 150 [unverified] | 600 |
+| Recording a cast voice | half-day studio quote [unverified] | 900 |
+| Cast voice fee, two lines | agent quote [unverified] | 700 |
+| Library music licence, online | licence price [unverified] | 450 |
+| Generated effects, 10 of 10 s | USD 0.12 a minute [rate card] | 5 |
+| Generated speech, 6 takes of 400 chars | USD 0.08 per 1,000 [rate card] | 7 |
+| Total of lines | at most 85 per cent of 3,200 = 2,720 | 2,662 |
+| Reserve | 3,200 - 2,662; 17 per cent | 538 |
+
+Check: lines 2,662 are under 2,720, so the reserve (538) is over 480.
+If a quote lifts a line, take it from the next line and say so; never
+from the reserve. The rate card is `skills/costing-analyst`; AED 3.6725 a USD.
+
 ## Decision points
 
 - A line overruns its slot by more than 4 per cent: ask the copywriter

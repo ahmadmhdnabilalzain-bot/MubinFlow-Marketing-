@@ -85,6 +85,16 @@ real recorded speech was not tested. [engine note]
   apply only to a cinema job. A social piece takes its network's own
   loudness and delivery profile from `packages/delivery-profiles`.
 
+## Which gap applies
+
+- 12 dB or more, voice over music in speech: every film, spot and
+  audio ad meant for phones, speakers, radio or a lobby, where the
+  music is a bed. Check it at low volume. [judgment]
+- 6 dB or more: only a cinema trailer's Act III, in a calibrated
+  room, at the lines (see the trailer file). Act I keeps 12 to 18 dB.
+- Method: name where it plays first; a piece that can reach a phone
+  takes 12.
+
 ## When asked for louder
 
 A request to mix hotter "to stand out" (say -9 LUFS) is declined with
