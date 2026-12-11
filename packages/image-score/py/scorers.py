@@ -53,4 +53,22 @@ def imagereward(path, prompt=None):
             "fit": round(10 * _scale(raw, -2.0, 2.0), 2)}
 
 
-SCORERS = {"heuristic": heuristic, "imagereward": imagereward}
+def aesthetic(path, prompt=None):
+    """Aesthetic head over CLIP ViT-L/14. Falls back to the statistics
+    scorer, and says so, when the weights or packages are absent."""
+    import aesthetic as head
+    try:
+        if not head.head_available():
+            raise FileNotFoundError("weights-absent")
+        raw = head.score(path)
+    except (FileNotFoundError, ImportError) as e:
+        why = "weights-absent" if isinstance(
+            e, FileNotFoundError) else "packages-absent"
+        return {**heuristic(path), "scorer": "heuristic",
+                "fallback": why}
+    return {"aesthetic": round(float(np.clip(raw, 0.0, 10.0)), 2),
+            "fit": None}
+
+
+SCORERS = {"heuristic": heuristic, "imagereward": imagereward,
+           "aesthetic": aesthetic}

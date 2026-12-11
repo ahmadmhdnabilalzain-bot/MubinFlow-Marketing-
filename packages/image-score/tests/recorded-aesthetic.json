@@ -1,0 +1,9 @@
+{"note": "Real head, recorded once on generated fixtures.",
+ "results": [
+  {"file": "noise.png", "scorer": "aesthetic", "aesthetic": 3.41,
+   "fit": null},
+  {"file": "grad.png", "scorer": "aesthetic", "aesthetic": 4.49,
+   "fit": null},
+  {"file": "flat.png", "scorer": "aesthetic", "aesthetic": 4.33,
+   "fit": null}
+]}

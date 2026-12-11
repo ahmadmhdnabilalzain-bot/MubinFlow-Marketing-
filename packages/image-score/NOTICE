@@ -5,3 +5,14 @@ code is copied; the method is followed in our own words and code.
   an aesthetic score from CLIP image embeddings.
 - zai-org/ImageReward (Apache-2.0): a prompt-fit score. The optional
   `imagereward` scorer calls the published `image-reward` package.
+
+Model weights used by the optional `aesthetic` scorer, each under
+its own licence:
+
+- `sac+logos+ava1-l14-linearMSE.pth`, from
+  christophschuhmann/improved-aesthetic-predictor, whose LICENSE is
+  Apache-2.0. The weights come under it. Fetched on request into a
+  cache folder outside the repository; never committed. Pinned by
+  SHA-256 in `py/aesthetic.py`.
+- CLIP ViT-L/14 image backbone (OpenAI), MIT licence, loaded through
+  open_clip_torch (MIT).

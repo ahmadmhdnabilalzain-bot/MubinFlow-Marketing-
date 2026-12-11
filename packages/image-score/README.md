@@ -18,6 +18,7 @@ only; the quality reviewer still judges every picture that is kept.
   contrast, colourfulness, exposure) into 0..10. It is not a model and
   gives no prompt fit. It catches blank, flat, blurred and badly
   exposed pictures; it cannot tell a good picture from a busy one.
+- `aesthetic` scorer (optional): the licensed head above.
 - `imagereward` scorer (optional, `requirements-model.txt`): prompt fit
   after ImageReward. Weights download on first use; tests never call
   it.
@@ -26,16 +27,26 @@ only; the quality reviewer still judges every picture that is kept.
 
 - ImageReward code and weights (`zai-org/ImageReward`): Apache-2.0.
   Used, for prompt fit.
-- CLIP ViT-L/14 backbone (OpenAI): MIT. Not needed yet.
-- improved-aesthetic-predictor code: Apache-2.0. Method only.
-- improved-aesthetic-predictor head weights: no licence stated.
-  **Not used.**
+- Aesthetic head `sac+logos+ava1-l14-linearMSE.pth`, distributed
+  inside christophschuhmann/improved-aesthetic-predictor, whose
+  LICENSE is Apache-2.0; the weights come under it. Used.
+- CLIP ViT-L/14 image backbone (OpenAI), via open_clip_torch: MIT.
+  Used.
 
-The head was trained on AVA, SAC and LAION-logos data, and no
-commercial licence is stated for its weights. Because that cannot be
-confirmed, the aesthetic score here is the `heuristic` stand-in
-behind the same interface. If a head with a clear commercial licence
-is found, it is added as another entry in `py/scorers.py`.
+**What the aesthetic score means.** The head was trained on AVA and
+on LAION-derived data (SAC and logos). It scores average liking: how
+much people on average like a picture. It does not score brand fit,
+and a high score is not a reason to pass work.
+
+The `aesthetic` scorer: `python3 py/score.py --download` fetches the
+head into a cache folder outside the repository
+(`IMAGE_SCORE_CACHE`, default `~/.cache/mubinflow/image-score`) and
+keeps it only if its SHA-256 matches the pinned value. Nothing is
+downloaded unless asked. Install `py/requirements-aesthetic.txt` in
+a venv and set `IMAGE_SCORE_PYTHON` to that venv's python. When the
+weights or packages are absent, `aesthetic` returns the statistics
+scorer's numbers and marks them `scorer: "heuristic"` with
+`fallback: "weights-absent"` (or `"packages-absent"`).
 
 ## Use
 
@@ -48,3 +59,6 @@ A picture with no score is kept and ranked last, never dropped.
 
 Tests: `pnpm --filter @payroll/marketing-image-score test` (vitest and
 Python `unittest` on generated fixture images with recorded scores).
+
+One optional test runs the real head when `IMAGE_SCORE_PYTHON`
+points at a venv with the weights; otherwise it is skipped.

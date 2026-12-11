@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import type { Scored } from "./screen";
 
-export type ScorerName = "heuristic" | "imagereward";
+export type ScorerName = "heuristic" | "imagereward" | "aesthetic";
 
 export type PyResult = {
   file: string;
@@ -12,6 +12,8 @@ export type PyResult = {
   aesthetic: number | null;
   fit: number | null;
   error?: string;
+  /** Set when a requested scorer fell back to the statistics one. */
+  fallback?: string;
 };
 
 /** Runs the Python job; tests hand in recorded output instead. */
@@ -25,7 +27,8 @@ const exec = promisify(execFile);
 export const pythonRunner: Runner = async (files, scorer, prompt) => {
   const args = ["-I", join(PY, "score.py"), "--scorer", scorer,
     ...(prompt ? ["--prompt", prompt] : []), ...files];
-  const { stdout } = await exec("python3", args, {
+  const python = process.env.IMAGE_SCORE_PYTHON || "python3";
+  const { stdout } = await exec(python, args, {
     maxBuffer: 16 * 1024 * 1024,
   });
   return (JSON.parse(stdout) as { results: PyResult[] }).results;
@@ -39,5 +42,6 @@ export async function scoreFiles(
   const rows = await run(files, opts.scorer ?? "heuristic", opts.prompt);
   return rows.map((r) => ({
     id: r.file, aesthetic: r.aesthetic, fit: r.fit,
+    scorer: r.scorer, ...(r.fallback ? { fallback: r.fallback } : {}),
   }));
 }

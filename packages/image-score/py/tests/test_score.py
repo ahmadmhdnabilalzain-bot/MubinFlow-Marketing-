@@ -52,5 +52,29 @@ class ScoreTests(unittest.TestCase):
         self.assertIn("error", r)
 
 
+class AestheticTests(unittest.TestCase):
+    def test_falls_back_when_weights_absent(self):
+        with tempfile.TemporaryDirectory() as d:
+            os.environ["IMAGE_SCORE_CACHE"] = os.path.join(d, "none")
+            try:
+                p = fixtures(d)["grad"]
+                r = run([p], "aesthetic", None)["results"][0]
+            finally:
+                del os.environ["IMAGE_SCORE_CACHE"]
+        self.assertEqual(r["scorer"], "heuristic")
+        self.assertEqual(r["fallback"], "weights-absent")
+        self.assertIsNotNone(r["aesthetic"])
+
+    def test_wrong_hash_is_not_accepted(self):
+        import aesthetic
+        with tempfile.TemporaryDirectory() as d:
+            os.environ["IMAGE_SCORE_CACHE"] = d
+            try:
+                open(aesthetic.head_path(), "wb").write(b"not it")
+                self.assertFalse(aesthetic.head_available())
+            finally:
+                del os.environ["IMAGE_SCORE_CACHE"]
+
+
 if __name__ == "__main__":
     unittest.main()
