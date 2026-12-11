@@ -94,11 +94,37 @@ only. The profile pages here are not yet wired into `buildBusinessKit`
 (the outline profile stays the kit's default). Nothing says a native
 speaker checked the Arabic.
 
+## Repeatable print forms (pdfme)
+
+`renderForm({ identity, sheet, lang, data })` writes one A4 PDF with
+pdfme (pdfme/pdfme, MIT): quotation, invoice, letterhead with a text
+block, certificate. `lang` is `en`, `ar` (the layout mirrors, so the
+lockup, columns and text sit from the right) or `both` (labels in both
+languages, English at the start and Arabic at the end). Colours, type
+and lockup come from the brand-kit identity; the sender's lines come
+from the gated data sheet, so a sheet or identity with no Arabic is
+refused for an Arabic edition. Data is checked by `parseForm` (up to 12
+rows). Files: `forms*.ts`; tests: `tests/forms*.test.ts`.
+
+- Arabic: pdfme joins the letters and sets a line right to left, but
+  it reverses the whole line, so digits and Latin words in an Arabic
+  field would read backwards. `visual()` turns each such run first.
+  Write one language per field where you can.
+- Labels name fields only ("Tax", "Total"). No tax or legal wording,
+  and no claim that a form meets any authority's rules. The Arabic
+  labels are listed by `formArabicLines()` for the attested-usage
+  check; nobody has told a client a native speaker checked them.
+- Read-back: the Arabic strings pass arabic-check's shaping rules; the
+  PDF is rasterised with pdftoppm (skipped where it is missing) and the
+  baseline of a joined word is measured against the same word with
+  joins cut; OCR read-back runs when its data is fetched.
+- Fonts are the registry's, Bold only. Not yet wired into
+  `buildBusinessKit`; no landscape certificate.
+
 ## Not done
 
 - No IDML, INDD, AI or EPS; no PDF/X-1a or X-4 (the brand kit's X-3
-  only); no spot-colour layers; no stamp or seal artwork; no invoice or
-  quotation template; no brochure, folder, roll-up or social kit.
+  only); no spot-colour layers; no stamp or seal artwork; no brochure, folder, roll-up or social kit.
 - The registered fonts are Bold only, so body text is set in Bold.
 - DOCX and PPTX were read back as files, not opened in Word, Google
   Docs or PowerPoint; the Arabic slide still needs that check.

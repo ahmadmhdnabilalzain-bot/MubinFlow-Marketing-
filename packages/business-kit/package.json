@@ -13,6 +13,9 @@
   },
   "dependencies": {
     "@payroll/marketing-brand-kit": "workspace:*",
+    "@pdfme/common": "6.2.8",
+    "@pdfme/generator": "6.2.8",
+    "@pdfme/schemas": "6.2.8",
     "@takumi-rs/core": "2.22.1",
     "@takumi-rs/helpers": "2.22.1",
     "docx": "9.16.2",
