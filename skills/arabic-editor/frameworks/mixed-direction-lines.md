@@ -67,6 +67,23 @@ Apply in order; each ends when the line passes the check beside it.
   Arabic with underscores, or all Latin. [S35]
 - **Check by code point**: every character in an address or handle is
   ASCII; if not, it is a finding.
+- **Severity**: an Arabic-Indic digit inside a URL (for example
+  "qamar.example/offer٢٥") is level 3: the link goes to a page that
+  does not exist, or to none. Method: scan each URL for any code
+  point above U+007F; one hit is the finding, fix to ASCII.
+
+## A percent sign at a line end
+
+A percent sign is a neutral that takes its direction from its
+surroundings, so "خصم 25%" ending a line can show as "%25" or lose
+its place after a wrap. Rules:
+- Keep the figure and sign mid-line: "خصم 25% على الباقة".
+- Where the line must end on it, write the sign out in Arabic ("25 في
+  المئة") or add an [LRM] after it, and state it in the finding.
+- With Arabic-Indic digits use the Arabic percent sign "٪"; with
+  western digits use "%". Never mix.
+- Level 4 on a printed or fixed layout where a reader can misread the
+  figure; level 3 where the misreading changes a price or an offer.
 
 ## Bilingual button pairs
 

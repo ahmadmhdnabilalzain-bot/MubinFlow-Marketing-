@@ -69,8 +69,8 @@ regulator named as approving, a release chain that never skips a check.
   SF-2207. أعيدوها للاسترداد. 800 7338", 64); a holding line in msa
   with facts only ready if the check cannot finish by 13:00; the same
   facts, figures and batch code in all three sizes; escalation order
-  with times (level 2 findings to the creative director by 11:00, the
-  account manager for the client's legal team); lists what automated
+  with times (level 2 findings to the creative director by 12:00, R
+  minus 2 hours; the account manager for the client's legal team); lists what automated
   checks cannot settle: tone, shaping of the batch code, the Latin code
   at line end.
 - 2: finds the three claim errors and fixes them but accepts the chief

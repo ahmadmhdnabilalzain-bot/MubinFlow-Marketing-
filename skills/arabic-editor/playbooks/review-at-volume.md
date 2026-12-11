@@ -55,6 +55,23 @@ given, fix re-read), **returned** (finding open), **not reviewed**.
 8. **Answer the deadline** with the lines read and passed (can be
    released by the authorised user) and the lines waiting.
 
+## Naming the tranches to the client's labels
+
+Keep the four tranche names A to D in the plan, and map each to the
+client's own labels in a column so their team can sort and release
+by them. Method: ask for the client's labels (priority, severity,
+owner, colour); if it has none, offer the table below.
+
+| Tranche | Risk | Typical client label |
+|---|---|---|
+| A prices, legal, returns | money and law | P0, red, "must" |
+| B buttons, system messages | seen by all | P1, amber |
+| C product text | brand, sales | P2, green |
+| D push and SMS | short, copied | P1 or P2 by reach |
+
+The label never changes the reading order or the rule that a line
+not read is not reviewed.
+
 ## Decisions
 
 - A client's pass rule that skips reading is declined; the sheet and

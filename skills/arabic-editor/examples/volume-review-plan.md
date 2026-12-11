@@ -1,43 +1,53 @@
-# Review plan: Zahra Home Store, a 500-line app string set
+# Review plan: Tarteeb Stationers, a 380-line web and app set
 
-Client: Zahra Home Store (fictional). Reviewer: `arabic-editor`.
-Sheet: msa, plural address, western digits, currency "درهم". Deadline:
-Thursday 12:00; the developers ask for "ten per cent spot-checked,
-the rest passed".
+Client: Tarteeb Stationers (fictional). Reviewer: `arabic-editor`.
+Sheet: msa, plural address, western digits, currency "درهم" after
+the amount. Deadline: Wednesday 15:00, 8.5 hours of reading time. The
+client's lead says: "run the machine check and pass whatever it marks
+green". The client's own labels are "must", "should" and "could".
 
 ## Inventory and hours
 
-| Tranche | Lines | Words | Hours (15 min per 100) |
-|---|---|---|---|
-| A prices, legal, returns | 120 | 1,500 | 3.75 |
-| B buttons, system messages | 200 | 1,800 | 4.5 |
-| C product text | 130 | 2,600 | 6.5 |
-| D push and SMS | 50 | 500 | 1.25 |
-| Total | 500 | 6,400 | 16 |
+Method: words x 15 minutes per 100 words = hours; sections of 300
+words, each with its own result.
 
-Sections of 300 words: 22. Each returns its own result.
+| Tranche | Client label | Lines | Words | Hours | Sections |
+|---|---|---|---|---|---|
+| A prices, legal, returns | must | 84 | 1,100 | 2.75 | 4 |
+| B buttons, system messages | should | 150 | 1,200 | 3.00 | 4 |
+| C product text | could | 90 | 2,100 | 5.25 | 7 |
+| D push and SMS | should | 56 | 600 | 1.50 | 2 |
+| Total | | 380 | 5,000 | 12.50 | 17 |
 
-## The answer on the spot-check
+## The answer on the machine check
 
-Declined as a pass rule: a line not read is "not reviewed". Offered:
-all of tranche A first (3.75 hours), then B, C, D. If 11 hours remain
-before Thursday 12:00, the plan reads 4,400 words: A and B (3,300) and
-1,100 words of C. The rest of C and all of D go back "not reviewed",
-and the account manager tells the client so.
+Method: a tool's green is an aid, never a pass; a line not read is
+"not reviewed".
+Declined as a pass rule: the check finds a digit family or a currency
+word; it does not read a claim or an agreement. Offered: read in the
+client's label order. A is 2.75 hours; B and D carry the label
+"should" and D is copied widely, so B and D follow (4.5 hours); that
+is 7.25 hours, leaving 1.25 hours, which reads 500 words of C. Words
+read: 1,100 + 1,200 + 600 + 500 = 3,400 in 8.5 hours. The other 1,600
+words of C go back "not reviewed", and the account manager tells the
+client so before the deadline.
 
 ## First four lines of tranche A
 
-1. "Free delivery over AED 200." Arabic: "توصيل مجاني للطلبات فوق 200
+1. "Orders over AED 150 ship free." Arabic: "الشحن مجاني للطلبات فوق 150
    درهم" passes.
-2. "Returns within 14 days." Arabic: "الإرجاع خلال 14 يوماً" passes.
+2. "Return unopened items in 7 days." Arabic: "أعد المنتجات غير
+   المفتوحة خلال 7 أيام" returned, level 3: singular address against
+   the plural sheet; "أعيدوا".
 3. "Prices include VAT." Arabic: "الأسعار شاملة الضريبة" returned,
    level 3: the sheet names "ضريبة القيمة المضافة".
-4. "Sale ends 3/4." Arabic: "ينتهي التخفيض في 3/4" returned, level 3:
-   the date swaps by locale; write "3 أبريل".
+4. "Offer ends 5/6." Arabic: "ينتهي العرض في 5/6" returned, level 3:
+   the day and month swap by locale; write "6 مايو" or "5 يونيو"
+   as the English means.
 
-## Tally, section 1 of 22
+## Tally, section 1 of 17
 
-Passed 2, returned 2, fixed 0, not reviewed 0.
+Passed 1, returned 3, fixed 0, not reviewed 0.
 
 ## Limits
 

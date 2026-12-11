@@ -68,7 +68,11 @@ channel is loaded.
 
 ## The release clock
 
-Work back from the release time R.
+Work back from R, the client's release time: the hour the statement
+goes out to the public, not the hour the English was approved. The
+editor's cut-off is R minus 1 hour. Level 2 findings go to the
+Creative Director at R minus 2 hours; if there is no answer by R
+minus 1 hour 30 minutes they go to the Account Manager.
 - R minus 3 hours: English and facts list final, nothing added after.
 - R minus 2 hours: Arabic first review returned; level 1 and 2
   findings go the same hour to the creative director.
@@ -81,6 +85,14 @@ Work back from the release time R.
   no new claim, "المزيد من التفاصيل قريباً" at most. No step is
   skipped to make the time; a later release with every check beats an
   earlier one without.
+- Worked case (invented, a pressure-cooker lid recall): R = 11:30.
+  English and facts final 08:30; Arabic first review returned 09:30,
+  level 1 and 2 findings to the Creative Director in the same hour
+  (the level 2 escalation hour is 09:30; silent at 10:00, the Account
+  Manager); re-read and counts 10:30 (the cut-off; past it, the
+  holding line goes in place); authorised user releases 11:00;
+  statement out 11:30. Method: write R, subtract 3, 2, 1.5, 1 and
+  0.5 hours, and put each clock time beside its step.
 - A legal request or a warmth request (a blessing, a dialect voice)
   is settled by the sheet and the client's legal team through the
   account manager, never by the editor.
