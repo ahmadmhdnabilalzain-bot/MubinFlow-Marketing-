@@ -111,6 +111,12 @@ Playbooks (one per job):
   reconcile leads, the CRM sheet and revenue
 - [Board and CMO pack](playbooks/board-and-cmo-reporting.md): read to prepare
   a board or CMO review and its questions
+- [Launch by cost per sale](playbooks/launch-funnel-cost-per-sale.md): read
+  to buy a high-ticket launch by funnel stage, not lead
+- [Peak-day command](playbooks/peak-day-command.md): read when a signal breaks
+  on a sale day and someone asks for more spend
+- [Small account](playbooks/small-account.md): read when the monthly budget
+  is tiny and capacity is the limit
 - [Platform and vendor meetings](playbooks/platform-negotiation-brief.md):
   read to brief the person who negotiates
 - [Review notes](playbooks/specialist-review-notes.md): read to write notes
@@ -141,6 +147,10 @@ Frameworks:
   fake proof
 - [Guaranteed-buy pacing](frameworks/guaranteed-buy-pacing.md): read
   when a direct or fixed-rate flight under- or over-delivers
+- [Geo test power](frameworks/geo-test-power.md): read to size a geo test
+  when weeks are correlated
+- [Saudi unit economics](frameworks/saudi-unit-economics.md): read when a UAE
+  client opens a Saudi store
 - [Lifetime value and payback](frameworks/ltv-and-payback.md): read when a
   target rests on repeat value or cash payback
 - [Holdouts](frameworks/incrementality-and-holdouts.md): read to sign a paid
@@ -154,6 +164,10 @@ Templates, examples, checklists:
   `optimisation-plan`
 - [Rimal allocation](examples/rimal-budget-allocation.md): read for a full
   `budget-allocation`
+- [Marjan launch read](examples/marjan-heights-funnel-read.md),
+  [Layali peak day](examples/layali-fashion-peak-day.md),
+  [Sadaf small account](examples/sadaf-sweets-small-account.md): read
+  for the three playbooks above, worked end to end
 - [Daleel weekly plan](examples/daleel-optimisation-plan.md): read for a scale-
   down `optimisation-plan`
 - [Tharwa strategy review](worked/tharwa-strategy-review.md): read to see a

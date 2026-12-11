@@ -49,6 +49,9 @@ reports disagree by over 30 per cent.
 2. Write the hypothesis, metric, duration (at least two full
    conversion cycles), minimum detectable effect, and the spend at
    risk. Done when the plan says what result moves what money.
+   Size a weekly-sales geo test with
+   [geo test power](../frameworks/geo-test-power.md): correlated weeks
+   count as fewer looks.
 3. Run it without other big changes in the test regions; log
    promotions.
 4. Read on business-side outcomes. Decide in advance what lift

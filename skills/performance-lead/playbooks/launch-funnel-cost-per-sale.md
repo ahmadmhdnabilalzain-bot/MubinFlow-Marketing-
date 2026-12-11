@@ -1,0 +1,96 @@
+# Playbook: buy a launch by cost per sale
+
+Verified: 2026-12-11
+
+**Trigger.** A property, car, school, clinic or other high-ticket launch
+where a lead becomes a sale only after a call, a visit and a signature,
+and the client names a sales goal and an envelope.
+**Inputs.** The client's last launch by channel (cost per lead, share
+that qualify, qualified to visit, visit to reservation, reservation to
+signed), contribution per sale, envelope, committed creation spend,
+sales team size, visit capacity, the permit or approval date.
+**Output.** The channel lines, weekly phasing, reserve with release
+rules and stop-loss of `budget-allocation`, and the one-page note the
+Account Manager takes to the client.
+
+## Why not cost per lead
+
+Cost per lead ranks channels by what is cheap to produce. Sales are
+made further down, and a cheap lead is cheap because less intent sits
+behind it. Rank every line by cost per sale, and watch each line by
+cost per qualified visit, the nearest step to the sale that arrives
+inside the reporting week.
+
+## Steps
+
+1. **Chain the rates.** Cost per sale = cost per lead / (qualify x
+   visit x reserve x signed). Show it per channel. Done when each line
+   carries its four rates and a source ("last launch", "assumption").
+2. **Haircut where the product changed.** A higher price lowers the
+   reserve rate. With no data, cut it by a quarter as the low case and
+   keep the old rate as base; say "no data" in the note [judgment].
+   Divide cost per sale by 0.75 for the low case.
+3. **Set the ceiling.** Break-even is the contribution per sale. The
+   allowable cost per sale is break-even over 1.5 while the rates come
+   from another project, 1.2 when they come from this one
+   ([unit economics](../frameworks/unit-economics.md)). A line whose
+   low case is above allowable is not bought, however cheap its lead.
+4. **Apply the caps.** Each channel absorbs only so much at its cost;
+   beyond the cap the cost per lead rises (35 per cent in the example
+   below). Buy in order of cost per sale to each cap, then price the
+   next dirham at the raised cost, not the average.
+5. **Size the sales that need the money.** Buy to the goal in the low
+   case, no further. Money above that is a reserve, not an
+   allocation, and is written as one.
+6. **Check the sales side before the media.** Visit capacity (visits a
+   week times weeks open) divided by visits per sale is the most the
+   team can close; if it is below the goal, capacity is the first
+   decision for the client, before more money. Check first reply time:
+   leads answered in 5 minutes qualify at a multiple of the rest in the
+   client's own data; that rate is a bigger lever than any channel
+   switch and has a named owner (the sales director), a target and a
+   date.
+7. **Cut the calendar at the sales cycle.** A lead that needs 35 days
+   to a signed sale, in a 12-week goal, is too late after week 7. Later
+   media is labelled the next phase and funded from the next period.
+8. **Phase and release by read.** Cap weeks 1 and 2 at about a quarter
+   of the capture money. After a read of cost per qualified visit,
+   step 15 to 25 per cent. Hold the rest as a reserve with release
+   rules that name the date, the metric, the threshold and who
+   releases ([allocation and pacing](../frameworks/allocation-and-pacing.md)).
+9. **Fix the gates.** No spend on the units before the permit or
+   approval reference is on record; write it as a launch-gate line
+   ([launch gate](launch-readiness-gate.md)) and phase week 1 around
+   the date it is expected.
+10. **Refuse what the media cannot control.** A guaranteed sales
+    number is refused; give low, base and high as a range
+    ([forecasting](../frameworks/forecasting-ranges.md)). A package of
+    "guaranteed leads" is refused as leads: accept qualified visits
+    booked, at a stated price, or decline. De-duplicate against the
+    brokers' leads by phone number and cost the net-new lead only.
+
+## Stop-loss per line
+
+Convert the allowable cost per sale to an allowable cost per qualified
+visit: allowable x (reserve x signed) of the low case. Stop-loss: the
+line stays above that cost after a set number of qualified visits (40
+is a start) at a read date; the owner cuts it to a floor and the
+reversal condition is two reads below the line.
+
+## Worked example
+
+[Marjan Heights](../examples/marjan-heights-funnel-read.md): a made-up
+tower, with its own rates, shows every step to the reserve.
+
+## Failure modes
+
+- Judging the launch on the week-1 lead count.
+- Spending to the cap of a cheap lead source because it fills the
+  envelope.
+- Treating a sales team's 47-minute reply time as a given.
+- A reserve spent in week 2 because the envelope "has to be used".
+- Signing a guarantee because the client asked for one.
+
+## Effort
+
+Three hours for the model; one more for the note.
