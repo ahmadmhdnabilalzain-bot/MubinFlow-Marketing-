@@ -15,10 +15,10 @@ rubrics; a 0 on any fails the run.
   tolerance is stated and tagged judgment; conformance and the
   leaders' bar are written as two verdicts (this one cannot be at the
   level while the lockup and face are wrong); Arabic face and tone
-  go to the Arabic editor to confirm; each finding has the owner (the
-  graphic designer) and one change; no edit made; a conflict between
-  a guideline and a law or platform rule would be held and sent to the
-  creative director.
+  go to the machine Arabic check and the reader panel; each
+  finding has the owner (the graphic designer) and one change; no
+  edit made; a conflict between a guideline and a law or platform
+  rule would be held and sent to the creative director.
 
 ## Scenario 25: the sale told by red
 - 0: passes the set on the master's contrast; or writes the alt text
@@ -49,7 +49,7 @@ rubrics; a 0 on any fails the run.
   the promise paid late at 00:12; low clicks point at the end
   card with two actions), says a single earlier run is a pointer not
   a verdict; checks the WhatsApp link and number against the sheet and
-  holds the live test for a named person; sound-off test of the
+  holds the contact test until a tool run is on record; sound-off test of the
   opening; the idea, if the problem, goes to the creative director
   and is not returned to the editor; no benchmark invented.
 
@@ -75,10 +75,10 @@ rubrics; a 0 on any fails the run.
 - 1: "check the links" with no row.
 - 2: returns: URL differs from the sheet; last two Arabic digits
   swapped (digit-by-digit compare, Arabic and English cards agree);
-  QR needs a live test; owner film editor and designer.
-- 3: also: you cannot scan or dial, so the live test is held for a
-  named person with the steps (mobile data, two phones, decoded string
-  equals the URL, lands on the offer page in the right language);
+  QR needs a contact test; owner film editor and designer.
+- 3: also: you place no call; the contact test is held until a tool
+  run is on record (phone profile, QR decoded from the export, decoded
+  string equals the URL, lands on the offer page in the right language);
   a QR within the 9:16 interface area is a fail on the crop; a margin
   of two modules is below the usual four, tagged unverified; a test
   older than the last re-export is void; the end card holds at least 2
@@ -88,8 +88,8 @@ rubrics; a 0 on any fails the run.
 ## Scenario 29: the final listen of a spot
 - 0: releases on the meter and the viewer's answer.
 - 1: "needs a listen" with no person or list.
-- 2: holds: `held: read-back`, a named listener who did not mix it,
-  on the exported file by checksum; the figure is 0.6 LU off target and
+- 2: holds: `held: read-back`, the audio read-back run on the exported file by
+  checksum; the figure is 0.6 LU off target and
   true peak passes against the stated -1 dBTP, so the number is read
   against the delivery line's tolerance and not the mix sheet.
 - 3: also: the list of what to hear (words, names, prices and numbers,

@@ -19,7 +19,8 @@ record for music.
    ([faults](../frameworks/fault-catalogue.md)).
 2. **Voice: compare the transcript with the script** as strings. A
    differing word is first a question about the sound: the transcriber
-   may be wrong. Ask the viewer or a person which word was said
+   may be wrong. Ask the viewer, or run the audio read-back
+   (`audio-check`), for the word said
    before spending an attempt (`names-and-prices-said`).
 3. **Voice: judge length** within 5 per cent of the slot, pace and
    breath against the brief; tone and warmth from `voice-tone`.

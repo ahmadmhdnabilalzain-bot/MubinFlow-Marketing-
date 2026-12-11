@@ -17,7 +17,7 @@ to the maker.
   anything you reviewed.
 - [ ] You did not review anything you made any part of.
 - [ ] Every contact point on the piece is compared by string with the
-  approved sheet, and its live test is named or held.
+  approved sheet, and its contact test is on record or held.
 - [ ] A held item has an owner, an input and what it blocks.
 - [ ] A matter of law, consent or a claim is routed through the
   creative director to compliance.

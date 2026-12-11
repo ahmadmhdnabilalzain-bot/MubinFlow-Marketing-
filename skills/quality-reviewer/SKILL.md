@@ -87,7 +87,7 @@ name the move.
 - Prepared for the client: any item only the client can answer or
   approve (their own approval, a sign-in to link an account). A
   paid spot's read-back
-  ([read-back](checklists/final-listen.md)) and the live test of a
+  ([read-back](checklists/final-listen.md)) and the contact test of a
   link or QR are automated, not on this list. Arabic is not either:
   the machine Arabic check and the reader panel decide them
   (`docs/standards/automated-review.md`).
@@ -155,7 +155,7 @@ Frameworks, by topic:
 - [Reference sets](frameworks/reference-sets.md): read to build or
   refresh the pieces we compare with, by kind of work.
 - [Blind comparison](frameworks/blind-comparison.md): read to compare
-  ours with references unseen, with AI or paid human judges.
+  ours with references unseen, with blind model judges.
 - [Judge calibration](frameworks/judge-calibration.md): read before a
   judge's score counts, and when it drifts.
 

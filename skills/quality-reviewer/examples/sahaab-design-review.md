@@ -73,8 +73,8 @@ Re-review scope: sah-f3 and the Arabic story only.
 ## Held items
 - sah-s1-ar lettering: the machine read-back and the reader panel;
   blocks sign-off of the Arabic story until both pass.
-- Regulator approval number: a person (Faisal, operations manager)
-  to confirm one is on file; blocks any paid use.
+- Regulator approval number: the client supplies the reference (their
+  own approval) to confirm one is on file; blocks any paid use.
 
 ## Hand-off
 | To | What they do next | By |

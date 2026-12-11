@@ -48,7 +48,7 @@ reading order: pass, fail or `not checked: <input>`.
 ## Regulator and contact points
 Approval ref, licence or permit number against the record; each phone
 number, URL, handle and QR code against the approved sheet, and the
-live test (name, date) or `held`.
+contact test (tool, date) or `held`.
 
 ## System and rights
 Two languages equal; the source log complete (yes or no, what is

@@ -31,7 +31,7 @@ report where the host gives one, and the reference sheet.
    "below" or "not judged". Done when one is written.
 6. **Decide** ([severity](../frameworks/severity-and-the-budget.md)):
    accept; accept with a note for the grade or the layout; refuse with
-   one change; hold for a person. Count the attempt.
+   one change; hold for an automated check. Count the attempt.
 7. **Write the review** ([attempt template](../templates/review-attempt.md))
    and, for a refusal, the refusal
    ([refusal](write-a-refusal.md)).

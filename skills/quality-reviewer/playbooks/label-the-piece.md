@@ -2,7 +2,8 @@
 
 Read for any piece that a generator, an AI edit or a synthetic voice
 touched, before it is released. You write the `disclosure-record`;
-a person sets the toggles and releases.
+the client's authorised user sets the toggles and releases (release
+level, `LEDGER.md` 4a).
 
 ## Trigger
 
@@ -59,7 +60,7 @@ the piece will run on.
 7. **Read the marks.** Fill the mark ledger
    ([marks](../frameworks/marks-through-the-chain.md)). Done when every
    hop says kept, dropped or `assumed`.
-8. **Set the platform actions for a person.** List the native
+8. **Set the platform actions for the client.** List the native
    toggles and the caption line for each platform. You set none of
    them. Done when each platform row names who sets it and when.
 9. **Watch for a change.** List the pages you read and the day you
@@ -68,15 +69,16 @@ the piece will run on.
    releases of every affected piece the same day, compare the change
    with each record row, list the live pieces it touches, issue a new
    version of the record, and send both to the creative director and
-   compliance. A person decides whether a live piece is edited or
-   taken down.
+   compliance. The client decides whether a live piece is edited or
+   taken down (release level, `LEDGER.md` 4a).
 
 ## Decision points
 
 - Class `minor` for every asset: record `no label due`, with the
   evidence, and still list the pages read. Not a skipped record.
 - Realistic person who never existed, in an ad for health or finance:
-  stop and ask a person, whatever the platform rule says.
+  hold it and tell the client why; it is avoided, not escalated,
+  whatever the platform rule says.
 - The platform says it labels paid media itself: still put our
   visible label on a photorealistic person [judgment]; the platform
   may miss it and the viewer should not depend on it.
@@ -85,7 +87,8 @@ the piece will run on.
 ## Quality gate
 
 The record has no blank field. Every action cites a page and a date.
-The label passed both tests. A person is named for each toggle.
+The label passed both tests. The client's authorised user is named
+for each toggle.
 
 ## Output
 

@@ -47,12 +47,12 @@ and the destination it matches, results with threshold or `results:
 none yet`. Access: meaning not by sound or colour alone; motion on
 text. Regulator: approval ref, licence or permit number against the
 record. Contact points: each number, URL, handle and QR against the
-approved sheet, the live test (name, date) or `held`. Brand: logo,
+approved sheet, the contact test (tool, date) or `held`. Brand: logo,
 colour, type and tone against a cited rule.
 
 ## Final listen
-For a paid or broadcast spot: listener's name and role, checksum
-heard, devices, result by item, or `held: read-back`.
+For a paid or broadcast spot: checksum read, the audio read-back
+passes run, result by item, or `held: read-back`.
 
 ## Shots
 | Shot | Asset | Attempt | Range used | Within clean range |
@@ -69,7 +69,7 @@ Numbered, ranked. Each: timecode, item, seen, owner (`film-editor`,
 change, re-review scope.
 
 ## Held items
-Each with the input, owner (a person's role) and what it blocks;
+Each with the input, owner (an agent's or the client's role) and what it blocks;
 Arabic lettering stays here until the machine read-back and the
 reader panel pass.
 

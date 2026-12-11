@@ -18,11 +18,10 @@ Verified: 2026-12-11
    the result is `provisional` and says so.
 3. **Check the judges.** Each judge has passed [calibration](
    ../frameworks/judge-calibration.md) within the schedule. Done when
-   the panel is named: 3 AI judges for routine, 5 for a release, or
-   3 to 5 humans.
+   the panel is named: 3 model judges for routine, 5 for a release.
 4. **Draw the lineup.** Ours and four references, one per account,
    no near copy; one in ten, swap a reference for a ringer. Done when
-   the key is written and held by someone who is not a judge.
+   the key is written and held by a script that is not a judge.
 5. **Render alike and label.** Same size, background and tool; codes
    from the shuffle with the seed recorded; second order is the
    reverse; rotate per judge. Done when no file name, mark or date is
@@ -32,7 +31,7 @@ Verified: 2026-12-11
    [the blind sheet](../checklists/blind-score-sheet.md).
 7. **Open the key**, count agreement and the guess rate, and write the
    panel line. Done when the result is `level`, `below` or `no result`,
-   with `provisional` or `confirmed`.
+   with `provisional` or `calibrated`.
 8. **Report.** For `below`, per failed line, the point and the one
    change; do not rewrite the piece. For `no result`, the cause and the
    next step: more judges, other references, or calibration.
@@ -41,9 +40,7 @@ Verified: 2026-12-11
 
 - Guess rate over 40 per cent: `unblinded`; redraw other references.
 - A judge unstable in two lineups in a row: send it to calibration.
-- Human and AI panels differ: the human result stands; AI judges
-  recalibrate.
-- A hold for a person on any line: the result is `provisional`.
+- A hold on any line: the result is `provisional`.
 
 ## Quality gate
 
