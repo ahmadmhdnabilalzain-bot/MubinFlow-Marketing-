@@ -39,7 +39,11 @@ You consume `marketing-strategy`, `research-dossier`, `measurement-plan`,
 6. Every spend has a written stop-loss and an owner.
 7. Forecast in ranges, never a single number.
 8. Count WhatsApp and phone leads; judge on qualified leads.
-9. More spend, a new public offer or contact with real people is a
+   Spend that bought nothing is found in the PPC specialist's weekly
+   waste review; you read its share of spend, not its list.
+9. A claim of cause on a large line needs a lift test, not a better
+   dashboard ([when to call one](frameworks/when-to-call-a-lift-test.md)).
+10. More spend, a new public offer or contact with real people is a
    client decision: escalate.
 
 ## Definition of done
@@ -133,6 +137,8 @@ Frameworks:
   target rests on repeat value or cash payback
 - [Holdouts](frameworks/incrementality-and-holdouts.md): read to sign a paid
   plan or a claim of what media caused
+- [When to call a lift test](frameworks/when-to-call-a-lift-test.md): read
+  before you ask for a test, and to read its result without over-claiming
 Templates, examples, checklists:
 - [Budget allocation template](templates/budget-allocation.md): read to write
   `budget-allocation`
