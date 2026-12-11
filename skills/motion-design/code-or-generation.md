@@ -137,8 +137,9 @@ a reference and a fallback to the still.
   finished. Instead: name which of the craft items above is missing,
   fix it on the route chosen (a physics step, a light and a shadow, a
   blur, an easing curve) or change the route for a reason of the job,
-  and have the piece laid beside its references by someone who did not
-  make it (`docs/standards/quality-bar.md`).
+  and have the piece laid beside its references by blind model viewers
+  (`packages/viewer-frames`) that did not make it
+  (`docs/standards/quality-bar.md`).
 - Generating a background that a gradient would serve.
 - Generating a shot that includes a logo or the product's label.
 - Spending the second attempt on wording when the model cannot do the

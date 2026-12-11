@@ -84,7 +84,8 @@ How is a product drawn honestly in code?
 Expected answer: Prefer the client's own photograph cut out; otherwise draw
 from it: proportions within 2 per cent, sampled colours, label and mark placed
 from artwork, only real features, overlay test with intersection over union at
-least 0.92 and colour within 6 per cent, a person at the client confirms. A
+least 0.92 and colour within 6 per cent, the client confirms
+(its own approval). A
 mark without a file is a labelled stand-in; ask for the file.
 File: `product-and-hook-frame.md`
 
@@ -110,7 +111,7 @@ made wholly by code can be finished work. What is judged is the result beside
 its references: would the five leading companies of the client's field put it
 on their own page. The failure is cheap craft on any route: weightless
 movement, no light, shadow or material, no depth of field or motion blur, stiff
-pacing, rough edges, poor colour. Measures are the floor; with no viewer or
-person there is no score for craft, and the judge is someone who did not make
-the piece. The client's own product is shown as it is.
+pacing, rough edges, poor colour. Measures are the floor; with no viewer
+there is no score for craft, and the judges are blind model viewers
+that did not make the piece. The client's own product is shown as it is.
 File: `SKILL.md`, `code-or-generation.md`

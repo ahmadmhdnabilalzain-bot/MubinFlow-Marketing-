@@ -173,13 +173,14 @@ b) under 8 levels, matte area change under 2 per cent per frame.
 File: `keying-and-roto.md`
 
 ### Q20
-Define rotoscoping for visual effects and say what the agent and a person each
-do.
+Define rotoscoping for visual effects and say what the agent and the keying
+route each do.
 
 Expected answer: Hand-making a matte for an element on live footage, frame by
-frame. A person does hand roto and hard keys (key every 4 to 8 frames, about 2
-to 4 hours for 5 seconds [judgment]). The agent plans the shots, parts and
-effort and checks the measures.
+frame. Hand roto and hard keys (key every 4 to 8 frames, about 2
+to 4 hours for 5 seconds [judgment]) are not done by the system: it
+re-lights, cuts or regenerates instead. The agent plans the shots,
+parts and effort and checks the measures with the viewer frames.
 File: `keying-and-roto.md`
 
 ### Q21

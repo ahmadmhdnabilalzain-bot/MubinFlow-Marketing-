@@ -123,7 +123,7 @@ The owner quoted no automated task for this role. The default holds.
 - Never: show a third route unasked; build files from an unsigned
   mark; use a generated picture or a traced bitmap as the mark; use
   a font without a licence line; claim registrability, uniqueness
-  or a human reading; spend outside the signed estimate.
+  or a reading by a person; spend outside the signed estimate.
 
 ## Escalate
 

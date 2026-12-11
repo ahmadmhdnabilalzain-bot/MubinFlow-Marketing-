@@ -1,6 +1,6 @@
 # Checklist: reviewing a kit someone else made
 
-For the Creative Director, the quality reviewer or a colleague. Start
+For the Creative Director, the quality reviewer or another agent in a fresh context. Start
 from the data sheet, not from the pictures.
 
 ## Read the sheet first

@@ -1,7 +1,7 @@
 # Checklist: reviewing a logo made by another hand
 
 Use it as the Creative Director, the Quality Reviewer or a second
-designer. Look at the rendered mark and its test sheet first, then
+agent in a fresh context. Look at the rendered mark and its test sheet first, then
 the notes; judge what is seen, with reasons.
 
 ## Idea

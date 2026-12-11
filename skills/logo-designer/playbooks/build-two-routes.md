@@ -38,7 +38,8 @@ is between ideas and not between finishes.
    it with `outlineText`, and redraw only the letters that carry
    the move or break the rhythm (`perfume-palace.md`, `mobil.md`).
    Done when the concept's sentence can be read off the drawing
-   by someone who has not seen the sentence.
+   by a blind model reader (`packages/stranger-test`) that has not
+   seen the sentence.
 3. Draw the Arabic and the Latin in the same sitting. Decide the
    pairing first: a matched pair (same stroke, height and corner,
    as `nike-fc-dubai.md` and `mira.md`) or balanced opposites

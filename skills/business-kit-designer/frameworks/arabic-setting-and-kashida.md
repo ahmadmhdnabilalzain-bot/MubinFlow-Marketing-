@@ -81,7 +81,8 @@ joins instead of spreading the stretch across all of them [S71]. The
 writer's kashida routine follows the method of an open library that
 finds candidate points and gives each a priority from the text
 alone, before any font is involved; the caller then decides how many
-to use [S73]. The rules of the craft, which you check by eye:
+to use [S73]. The rules of the craft, which the shaping check and OCR read-back test
+(`packages/arabic-check`):
 
 - Only at a real connection: never after a letter that does not join
   forward (such as dal, reh and waw), and never across a zero-width
