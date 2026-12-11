@@ -14,6 +14,8 @@ export const MARKETING_HIDDEN_MODELS: readonly string[] = [
   "nano-banana", "omni", "omni flash", "seedance", "bytedance",
   "kling", "veo", "sora", "runway", "midjourney", "imagen", "flux",
   "stable diffusion", "anthropic", "claude", "higgsfield", "openart",
+  "minimax", "mini max", "hailuo", "alibaba", "happy wan", "happy-wan",
+  "happywan", "bria",
 ];
 
 /** The tools' own names, as written with their underscore and nothing
