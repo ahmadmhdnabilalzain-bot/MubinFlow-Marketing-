@@ -1,6 +1,8 @@
 # Skill matrix: the community manager
 
-Version 2, 2026-12-11 (re-marked in round 49).
+Version 3, 2026-12-11 (round 58: a Taught in field per row from the
+finished pack; no state changed, since no tool run changed. Version 2:
+re-marked in round 49).
 Owner directions: `LEDGER.md` 4en (mastery, a
 measured proof per skill) and 4eo (websites only for web work). The
 same shape and the same meaning of `built` as `skill-matrix-web.md`
@@ -44,6 +46,10 @@ Built: 2 rows. Partly built: 13. Not built: 1. Rows: 16.
 - Pass line: zero faults on the reply-faults list; the reader names the right
   brand for at least 8 of 10 replies.
 - State: partly built
+- Taught in: frameworks/voice-by-brand.md, frameworks/reply-faults.md,
+  checklists/reply-before-sending.md, playbooks/answer-questions.md,
+  playbooks/write-reply-sets-and-holding-line.md,
+  examples/replies-worked-tharwa.md
 - Backed by: skills/community-manager/frameworks/voice-by-brand.md,
   skills/community-manager/frameworks/reply-faults.md,
   skills/community-manager/checklists/reply-before-sending.md,
@@ -63,6 +69,8 @@ Built: 2 rows. Partly built: 13. Not built: 1. Rows: 16.
 - Pass line: zero faults from the checks; the Gulf reader marks 0 replies as
   stiff or machine-made.
 - State: partly built
+- Taught in: frameworks/arabic-english-mixed.md, uae.md,
+  playbooks/write-reply-sets-and-holding-line.md
 - Backed by: skills/community-manager/frameworks/arabic-english-mixed.md,
   packages/engine/src/marketing/arabic-copy-check.ts,
   packages/engine/tests/marketing/arabic-copy.test.ts,
@@ -83,6 +91,10 @@ Built: 2 rows. Partly built: 13. Not built: 1. Rows: 16.
 - Pass line: share inside window, median and 90th percentile match hand
   calculation to the item; under 20 items the percentile is labelled indicative.
 - State: built
+- Taught in: frameworks/measuring-answers.md, frameworks/response-windows.md,
+  playbooks/log-and-measure.md, templates/engagement-log.md,
+  checklists/engagement-log-review.md, examples/engagement-log-rimal.md,
+  examples/engagement-log-sahaab.md
 - Backed by: packages/engine/src/marketing/community-metrics.ts,
   packages/engine/src/marketing/community-record.ts,
   packages/engine/tests/marketing/community-metrics.test.ts,
@@ -103,6 +115,8 @@ Built: 2 rows. Partly built: 13. Not built: 1. Rows: 16.
 - Pass line: at least 90 percent of messages in the right class and 100 percent
   of the urgent ones in the first order of work.
 - State: partly built
+- Taught in: frameworks/intent-classes.md, playbooks/triage-the-shift.md,
+  playbooks/handle-praise-and-mentions.md
 - Backed by: skills/community-manager/frameworks/intent-classes.md,
   skills/community-manager/playbooks/triage-the-shift.md,
   packages/engine/src/marketing/community-check.ts,
@@ -122,6 +136,10 @@ Built: 2 rows. Partly built: 13. Not built: 1. Rows: 16.
 - Pass line: every action has a logged reason; 0 honest criticisms hidden; each
   hide is reversible and read back.
 - State: partly built
+- Taught in: frameworks/moderation-ladder.md,
+  playbooks/moderate-spam-and-abuse.md,
+  checklists/moderation-action.md, frameworks/platform-report-steps.md,
+  frameworks/instagram-controls-and-spam-folder.md
 - Backed by: skills/community-manager/frameworks/moderation-ladder.md,
   skills/community-manager/playbooks/moderate-spam-and-abuse.md,
   skills/community-manager/checklists/moderation-action.md,
@@ -143,6 +161,8 @@ Built: 2 rows. Partly built: 13. Not built: 1. Rows: 16.
 - Pass line: every reply posts and reads back; 0 replies argue with the
   customer; each complaint has an owner and a next step.
 - State: partly built
+- Taught in: playbooks/handle-complaints.md, playbooks/reply-to-reviews.md,
+  frameworks/reply-faults.md
 - Backed by: skills/community-manager/playbooks/handle-complaints.md,
   skills/community-manager/playbooks/reply-to-reviews.md,
   packages/connect-gbp/src/reviews.ts,
@@ -163,6 +183,9 @@ Built: 2 rows. Partly built: 13. Not built: 1. Rows: 16.
   note carries who, what, evidence and deadline; 0 replies decide a matter of
   law.
 - State: partly built
+- Taught in: frameworks/escalation-speed.md, frameworks/holding-statement.md,
+  frameworks/holding-lines.md, frameworks/matters-of-law.md,
+  playbooks/pass-a-matter-up.md
 - Backed by: skills/community-manager/frameworks/escalation-speed.md,
   skills/community-manager/frameworks/holding-statement.md,
   skills/community-manager/frameworks/matters-of-law.md,
@@ -181,6 +204,10 @@ Built: 2 rows. Partly built: 13. Not built: 1. Rows: 16.
 - Pass line: all 8 leftOut people are named with a reason; 0 messages go to a
   person without valid consent; a bought list is refused whole.
 - State: built
+- Taught in: playbooks/run-dm-funnels-and-shop-questions.md,
+  frameworks/whatsapp-economics-and-policy.md,
+  frameworks/whatsapp-message-count-design.md,
+  frameworks/platform-reply-rules.md
 - Backed by: packages/connect-whatsapp/src/rules.ts,
   packages/connect-whatsapp/tests/proof.test.ts,
   packages/connect-whatsapp/tests/edges.test.ts,
@@ -201,6 +228,13 @@ Built: 2 rows. Partly built: 13. Not built: 1. Rows: 16.
   reader applies the rules to 10 cases with the same result as the author in 9
   or more.
 - State: partly built
+- Taught in: templates/community-rules.md, playbooks/write-community-rules.md,
+  checklists/community-rules-review.md,
+  playbooks/run-an-advocate-programme.md,
+  playbooks/source-and-brief-ugc-creators.md,
+  playbooks/warm-up-and-follow-through.md,
+  examples/community-rules-daleel.md,
+  frameworks/building-a-brand-community.md
 - Backed by: skills/community-manager/templates/community-rules.md,
   skills/community-manager/checklists/community-rules-review.md,
   skills/community-manager/playbooks/run-an-advocate-programme.md,
@@ -218,6 +252,8 @@ Built: 2 rows. Partly built: 13. Not built: 1. Rows: 16.
 - Pass line: the incident is picked up inside the stated window in the replay; 0
   non-urgent items wake anyone.
 - State: partly built
+- Taught in: frameworks/out-of-hours-and-night-cover.md,
+  frameworks/response-windows.md
 - Backed by: 
   skills/community-manager/frameworks/out-of-hours-and-night-cover.md,
   skills/community-manager/frameworks/response-windows.md,
@@ -234,6 +270,8 @@ Built: 2 rows. Partly built: 13. Not built: 1. Rows: 16.
 - Pass line: the agent's mean score is within 0.5 points of the exemplars on a
   5-point scale, with 0 serious faults.
 - State: not built
+- Taught in: SKILL.md, frameworks/reply-faults.md,
+  checklists/reply-before-sending.md
 - Backed by: skills/community-manager/SKILL.md
 - Gap: no exemplar set, no judge run (the key waits, 4eg). The existing eval
   rubric is a proxy judged by an agent.
@@ -249,6 +287,8 @@ Built: 2 rows. Partly built: 13. Not built: 1. Rows: 16.
 - Pass line: only unanswered items are listed under made ids; a reply is sent
   once; a repeat sends nothing; a rejected reply is not called sent.
 - State: partly built
+- Taught in: tools.md, frameworks/platform-reply-rules.md,
+  frameworks/platform-report-steps.md
 - Backed by: packages/connect-meta/src/comments.ts,
   packages/connect-meta/src/dm-read.ts,
   packages/connect-gbp/src/reviews.ts,
@@ -269,6 +309,7 @@ Built: 2 rows. Partly built: 13. Not built: 1. Rows: 16.
 - Pass line: at least 19 of 20 routed right; every Latin-letter Arabic message
   routed to an Arabic reply.
 - State: partly built
+- Taught in: frameworks/arabic-english-mixed.md, uae.md
 - Backed by: packages/engine/src/marketing/arabic-normalise.ts,
   packages/engine/tests/marketing/arabic-detect.test.ts,
   skills/community-manager/frameworks/arabic-english-mixed.md
@@ -285,6 +326,8 @@ Built: 2 rows. Partly built: 13. Not built: 1. Rows: 16.
 - Pass line: the kappa gate and the verdict are the tool's own; a query with an
   untested rival is refused; a move under 3 points is noise.
 - State: partly built
+- Taught in: playbooks/turn-comments-into-ideas.md,
+  frameworks/measuring-answers.md
 - Backed by: packages/listening/src/sentiment-test.ts,
   packages/listening/src/share-of-voice.ts,
   skills/community-manager/playbooks/turn-comments-into-ideas.md
@@ -301,6 +344,8 @@ Built: 2 rows. Partly built: 13. Not built: 1. Rows: 16.
 - Pass line: the spike is flagged inside the fixture window by the stated
   thresholds; every scheduled reply in the window is held.
 - State: partly built
+- Taught in: playbooks/run-a-comment-crisis.md, frameworks/holding-statement.md,
+  frameworks/escalation-speed.md
 - Backed by: packages/engine/src/marketing/spike-detect.ts,
   packages/engine/tests/marketing/spike.test.ts,
   skills/community-manager/playbooks/run-a-comment-crisis.md
@@ -316,6 +361,8 @@ Built: 2 rows. Partly built: 13. Not built: 1. Rows: 16.
 - Pass line: each lead is created once; a repeat creates none; a lead with no
   consent basis is refused.
 - State: partly built
+- Taught in: playbooks/turn-messages-into-leads.md,
+  playbooks/run-dm-funnels-and-shop-questions.md
 - Backed by: packages/connect-crm/src/lead.ts,
   packages/connect-crm/tests/rules.test.ts,
   skills/community-manager/playbooks/turn-messages-into-leads.md
