@@ -157,3 +157,102 @@ thin the sentence also carries `[unverified]`.
 - retrieved: 2026-12-11
 - tier: P
 - supports: that fees exist and changed; no figure is used here
+
+## S18
+- title: Overshoot (typography)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Overshoot_(typography)
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: overshoot of round forms, typical 1 to 3 per cent, squeezed squares
+
+## S19
+- title: Ink trap
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Ink_trap
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: ink traps for small printed sizes, often absent on screen versions
+
+## S20
+- title: Naskh (script)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Naskh_(script)
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: Naskh legibility, early use, default on screens
+
+## S21
+- title: Kufic
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Kufic
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: angular style, architecture, square floriated knotted variants
+
+## S22
+- title: Thuluth
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Thuluth
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: curved cursive, headings and mosque inscriptions, name meaning
+
+## S23
+- title: Diwani
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Diwani
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: Ottoman court hand, plain and jeli forms, hard to read
+
+## S24
+- title: Ruqʿah script
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Ruq%CA%BFah_script
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: plain quick handwriting, short straight strokes, signs
+
+## S25
+- title: Requirements for Arabic Text Layout
+- publisher: W3C (Arabic Layout Task Force)
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: joining with ZWJ over tatweel, multi-level baselines
+
+## S26
+- title: Arabic typography
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Arabic_typography
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: monolinear and calligraphic fonts, bold and spacing not usual
+
+## S27
+- title: Monogram
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Monogram
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: a monogram overlaps letters; separate initials are a cypher
+
+## S28
+- title: harfbuzzjs
+- publisher: HarfBuzz project (GitHub)
+- url: https://github.com/harfbuzz/harfbuzzjs
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: HarfBuzz shaping for JavaScript, MIT licence
