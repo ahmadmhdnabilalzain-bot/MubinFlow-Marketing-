@@ -209,8 +209,9 @@ Evals live outside the pack so the agent under test cannot read them.
 ## 8. Shared packs you may link to
 
 Role packs link to these for cross-cutting facts instead of restating
-them. Link to the entry file only: `../<pack-id>/SKILL.md` from your
-pack root, `../../<pack-id>/SKILL.md` from a file one directory down.
+them. You may link to any existing file in a shared pack, such as
+`../<pack-id>/SKILL.md` from your pack root or
+`../../<pack-id>/library/index.md` from one directory down.
 Until a shared pack is merged, the checker defers such links. A pack
 never links into another role pack: name the artifact id instead.
 
