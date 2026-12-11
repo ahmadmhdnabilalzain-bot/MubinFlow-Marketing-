@@ -28,7 +28,10 @@ talks about the brand ([social-listening](../../social-listening/SKILL.md)).
    Vet each: audience in the UAE or the client's markets, past posts in
    the category, past brand clashes, comment quality, any fake-engagement
    signs ([S31]), language fit. Done when each has a one-line verdict
-   and a person approves the shortlist.
+   and the shortlist is checked by automated readers: the `listening`
+   package for mentions and comment quality, and a reader panel
+   against this vetting list. The client's yes to any named creator
+   stays the client's.
 3. Check permits before the first message: a UAE creator who promotes
    needs the National Media Authority advertiser permit the compliance
    pack names (paid or unpaid promotion; NMA pages, read 11 Dec 2026)
@@ -46,7 +49,8 @@ talks about the brand ([social-listening](../../social-listening/SKILL.md)).
    Editor has read any Arabic. [judgment]
 5. Contract in writing: usage rights (where, how long, paid use),
    exclusivity, edits, takedown, payment date. A person on the
-   agency or client side signs; you never promise money or rights.
+   agency or client side signs; the signature is theirs, and you
+   never promise money or rights.
 6. Manage: acknowledge in 4 hours in duty hours, send the product or
    access, track delivery, read the draft against the brief with the
    [reply before sending](../checklists/reply-before-sending.md) eye
