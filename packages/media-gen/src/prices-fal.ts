@@ -53,6 +53,25 @@ export const FAL_PRICES: PriceTable = {
     "alibaba/happy-wan/text-to-video": sec(
       "alibaba/happy-wan/text-to-video", 100_000,
       "720p, USD 0.10 a second; 480p 0.05, 1080p 0.20; prime 720p 0.14" ),
+    // Wan 3.0 and Seedance 2.5 rows read on 2026-12-11 from the fal
+    // catalogue (docs/benchmarks/makers/fal-catalogue.md); pages give
+    // 480p, 720p and 1080p; the 720p row is held, 480p is not client work.
+    "alibaba/wan-3.0/text-to-video": sec("alibaba/wan-3.0/text-to-video",
+      100_000, "720p, USD 0.10 a second; 480p 0.05, 1080p 0.20" ),
+    "alibaba/wan-3.0/image-to-video": sec("alibaba/wan-3.0/image-to-video",
+      100_000, "720p, USD 0.10 a second; 480p 0.05, 1080p 0.20" ),
+    "alibaba/wan-3.0-prime/text-to-video": sec(
+      "alibaba/wan-3.0-prime/text-to-video", 140_000,
+      "720p, USD 0.14 a second; 480p 0.068, 1080p 0.28" ),
+    "alibaba/wan-3.0-prime/image-to-video": sec(
+      "alibaba/wan-3.0-prime/image-to-video", 140_000,
+      "720p, USD 0.14 a second; 480p 0.068, 1080p 0.28" ),
+    "bytedance/seedance-2.5/reference-to-video": sec(
+      "bytedance/seedance-2.5/reference-to-video", 473_000,
+      "720p, roughly USD 0.4730 a second; 480p 0.2205, 1080p 1.164" ),
+    "bytedance/seedance-2.5/us/text-to-video": sec(
+      "bytedance/seedance-2.5/us/text-to-video", 473_000,
+      "720p, roughly USD 0.4730 a second; 480p 0.2205" ),
     "bria/video/background-removal": sec("bria/video/background-removal",
       140_000, "USD 0.14 a second of film" ),
     "bytedance/seedream/v5.5/text-to-image": { micros: 30_000,

@@ -12,6 +12,9 @@ describe("what a client never reads", () => {
     ["Alibaba's film model", "alibaba"],
     ["the Happy Wan route", "happy wan"],
     ["cut out with Bria", "bria"],
+    ["the Wan 3.0 route", "wan 3.0"],
+    ["a wan-3.0 clip", "wan 3.0"],
+    ["Wan 3 films", "wan 3"],
   ])("finds a name in %s", (text, name) => {
     expect(marketingHiddenNameIn(text)).toBe(name);
   });

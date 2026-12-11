@@ -34,6 +34,15 @@ describe("the fal.ai price table", () => {
     expect(priceOf(FAL_PRICES, "bria/video/background-removal", 10))
       .toBe(1_400_000);
   });
+  it("prices Wan 3.0 and Seedance 2.5 rows from the 2026-12-11 pages",
+    () => {
+      expect(priceOf(FAL_PRICES, "alibaba/wan-3.0/text-to-video", 5))
+        .toBe(500_000);
+      expect(priceOf(FAL_PRICES, "alibaba/wan-3.0-prime/text-to-video", 5))
+        .toBe(700_000);
+      expect(priceOf(FAL_PRICES,
+        "bytedance/seedance-2.5/reference-to-video", 10)).toBe(4_730_000);
+    });
   it("states fal's token rates, dearer than Google's direct ones", () => {
     const fal = FAL_PRICES.rows["google/nano-banana-3:out-image"]!.micros;
     expect(fal).toBeCloseTo(35.294, 3);
