@@ -79,7 +79,7 @@ Dec 2026).
 ## Free versus paid
 
 - Free tier content is used to improve Google's products and may be read
-  by human reviewers; paid tier is not (`terms-and-rights.md`) [S12][S3].
+  by Google's own reviewers; paid tier is not (`terms-and-rights.md`) [S12][S3].
 - A key is free or paid by project. Upgrading does not unlock free quota
   and a new key in a restricted project does not lift a restriction [S10].
 

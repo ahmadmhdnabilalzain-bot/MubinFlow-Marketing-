@@ -6,8 +6,8 @@ What the provider states: Eleven v4 and v3 list Arabic (`ar`);
 Multilingual v2 lists "Arabic (Saudi Arabia, UAE)" and Flash v2.5
 carries the same set [S6]. No Gulf-dialect selector for speech was
 found on the pages read. Gulf (Khaleeji) delivery must come from the
-voice itself, confirmed by a person (dialect is not left to the
-viewer's report). [judgment]
+voice itself, confirmed by the three-reader panel (the Gulf reader
+must pass) and the viewer's report. [judgment]
 
 ## Choosing the Arabic register
 
@@ -72,13 +72,13 @@ product, area and staff names, each entry confirmed by the client.
 Uploading is free of generation but the file is the client's data:
 the host handles it. [judgment]
 
-Place names to cover on Gulf scripts: Dubai, Abu Dhabi, Sharjah,
-Ajman, Ras Al Khaimah, Fujairah, Umm Al Quwain, Al Ain, Jumeirah,
-Deira, Al Barsha, Khalifa. [judgment] The agent cannot hear whether
-a name is right. How an Arabic name is said stays with a person even
-when the viewer's report is sure, unless the brand sheet the client
-confirmed covers that exact word. Prices read aloud are a viewer
-question; an automated check confirms a price the viewer is unsure of.
+Place names to cover on Gulf scripts: Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al
+Khaimah, Fujairah, Umm Al Quwain, Al Ain, Jumeirah, Deira, Al Barsha, Khalifa.
+[judgment] The agent cannot hear whether a name is right. How an Arabic name is
+said is judged by the reader panel (back-translation and Gulf readers) even when
+the viewer's report is sure, unless the brand sheet the client confirmed covers
+that exact word. Prices read aloud are a viewer question; an automated check
+confirms a price the viewer is unsure of.
 
 ## Text normalisation
 
@@ -142,7 +142,7 @@ spoken right (judging.md).
   priming cannot prove pronunciation.
 - Missing transcript: write "speech not checked" and do not accept.
 - Stress and MSA correctness: the viewer's report if sure,
-  otherwise a measured check. Arabic names and dialect: a person.
+  otherwise a measured check. Arabic names and dialect: the reader panel.
 - A word that differs between transcript and script: do not retry
   until the sound is confirmed; the transcriber may be wrong.
 

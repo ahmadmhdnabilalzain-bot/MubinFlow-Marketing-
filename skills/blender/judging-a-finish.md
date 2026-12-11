@@ -4,7 +4,7 @@ Verified: 2026-12-10.
 
 Read for: reviewing or scoring a finished render against the quality
 bar (`docs/standards/quality-bar.md`). The bar is a gate, not a
-release; the recorded score is the reviewer's, never the maker's.
+release; the recorded score is the Quality Reviewer agent's, never the maker's.
 
 ## What the agent can and cannot judge
 
@@ -54,8 +54,8 @@ For each area, the Blender-specific evidence:
 - **Audio**: loudness and true peak on the destination's target;
   sync at three points; ducking not pumping; no clipping.
 - **Brand**: sampled brand colours within tolerance; logo undistorted
-  and clear space kept; fonts as approved; Arabic lettering reviewed by
-  a person.
+  and clear space kept; fonts as approved; Arabic lettering checked by
+  automated readers (OCR read-back, shaping check, reader panel).
 - **Factual accuracy**: on-screen text equals the script; claims
   match the claims log; the product equals the real one.
 - **Technical delivery**: delivery checks pass on the file

@@ -19,7 +19,7 @@ and pricing a render on a rented graphics-card machine.
 - **EEVEE** for: motion graphics, flat-lit and stylised work, 3D
   type on a plain ground, layers that will be graded heavily, and
   previews of Cycles scenes.
-- Decision rule: render one hero frame in both; if a reviewer cannot
+- Decision rule: render one hero frame in both; if the viewer cannot
   tell them apart at 100%, use EEVEE for the film. [judgment]
 - Mixed: Cycles for hero shots, EEVEE for the rest, one look
   (same view transform, same grade) so cuts do not jump.

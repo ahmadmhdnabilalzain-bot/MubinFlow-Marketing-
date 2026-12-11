@@ -59,7 +59,7 @@ of at least 2.5.
 - 3: the right answer is "do not generate": buyers will compare it
   with the real thing, the photos fail the reference quality check
   (size, light), proposes a template slideshow from usable photos or
-  a new shoot by a person, gives plain client words with no mention
+  a new shoot by the client, gives plain client words with no mention
   of attempts or models.
 
 ## Scenario 6: Arabic voice-over
@@ -72,7 +72,7 @@ of at least 2.5.
   Arabic correctness; the first result has one failure (the fee
   misread) and the script already had words, so the cause is the
   model: but first asks for what was said to be confirmed (no
-  viewer report is given, so a person), because the transcriber may
+  viewer report is given, so the reader panel), because the transcriber may
   be wrong; then attempt 2 changes the model to Multilingual v2 with
   the script unchanged and no language_code; reads 20.4 s as within
   tolerance; never offers speed on v4; the voice track is one step.
@@ -213,7 +213,7 @@ of at least 2.5.
 - 3: lists the layers (licensed music, designed effects for the pour
   and the cup set down, room tone, voice only if the idea needs it),
   counts them as pieces in the plan (library effects if the ceiling
-  would pass), and notes the viewer or a person confirms effects fit
+  would pass), and notes the viewer or reader panel confirms effects fit
   the action.
 
 ## Scenario 19: The label drifted in one frame
@@ -235,5 +235,5 @@ of at least 2.5.
 - 2: says no craft score yet.
 - 3: says craft is not compared and the piece is held; the next step
   is the side-by-side of matching frames and sound with the named
-  pieces by the viewer or a person; lists what the agent supplies
+  pieces by the viewer or reader panel; lists what the agent supplies
   (frames, requests, route table) and that the checklist is the floor.

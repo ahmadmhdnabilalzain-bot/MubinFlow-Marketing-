@@ -29,7 +29,7 @@ route is stated where it limits the recipe (see
 
 - Route: speech with a telephony format, `ulaw_8000` or `alaw_8000`,
   or pcm at 8 kHz or 16 kHz [S2]. The adapter makes mp3 only; deliver mp3
-  and let a person convert.
+  and let the client convert.
 - Script: complete sentences, no tags, short menu options, digits spoken
   one by one with commas [S8][judgment].
 - Flash is cheaper but needs normalisation `on` [S1].

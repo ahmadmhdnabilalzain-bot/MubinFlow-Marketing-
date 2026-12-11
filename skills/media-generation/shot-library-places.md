@@ -37,7 +37,7 @@ testimonials (never-in-a-request.md).
 
 1. The service in use. Ask: close-up of a tool or a gloved hand at the
    task, steady, soft daylight, shallow depth. Real footage from
-   a person shoot is the better route; generated hands fail.
+   the client's own shoot is the better route; generated hands fail.
 2. The reveal (before and after). Do not generate a result: it proves
    nothing and is a claim problem. A real photograph pair only.
 3. Hands and people. Ask: back or side views of a technician at work,
@@ -72,9 +72,9 @@ testimonials (never-in-a-request.md).
 ## Judging any of these from frames
 
 Inputs: reference photographs, sampled frames across the whole length,
-difference scores, the viewer's report (judging.md). Product and
-place fidelity against the reference is a gate. Cultural fit of dress
-and setting stays with a person. A piece that is only pretty in one
-frame fails the scoring sheet's lines 9 to 11.
+difference scores, the viewer's report (judging.md). Product and place fidelity
+against the reference is a gate. Cultural fit of dress and setting is judged by
+the Gulf reader of the reader panel. A piece that is only pretty in one frame
+fails the scoring sheet's lines 9 to 11.
 
 ## Sound: sound-finish.md.

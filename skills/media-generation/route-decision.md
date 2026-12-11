@@ -133,7 +133,7 @@ pictures. The account manager sends it (the agent drafts):
 - File rules: original files at full size, not screenshots or
   messaging-app copies; at least a few of each; nobody identifiable
   unless consent is arranged.
-- A phone shoot is a person's job: the agent gives the list, does
+- A phone shoot is the client's own job: the agent gives the list, does
   not shoot, and does not proceed until the host reports the files
   and the analysis measures them (references-consistency.md).
 

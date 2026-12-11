@@ -114,7 +114,7 @@ scene; for turning points cut separate clips (segmented stitching)
    analysis samples frames, and a change between samples is
    invisible. Ask for the difference scores at full frame rate, and
    accept only when the viewer's report is sure about continuity or
-   a person has confirmed it (judging.md).
+   the reader panel has confirmed it (judging.md).
 5. Cut and join in editing (video-production pack).
 
 ## Worked piece: the Reel clip (fictional client Rimal Roastery)

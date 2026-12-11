@@ -71,8 +71,8 @@ Sound: no `prompt_influence`, no wav, no seeds.
 
 ## How to plan around the gaps
 
-1. Anything the adapter refuses is an explicit job for a person or a
-   change request; never route around the adapter by hand-calling the
+1. Anything the adapter refuses is an explicit change request to the
+   product; never route around the adapter by hand-calling the
    platform with a key.
 2. Need stability control or pronunciation dictionaries: record the
    need, call it a gap, and use script edits (spelling, tags,
@@ -84,8 +84,8 @@ Sound: no `prompt_influence`, no wav, no seeds.
 4. A music track beyond 300 seconds or a stem: not possible; build from
    several tracks.
 5. Voices: the adapter takes a voice id the provider gave; the agent
-   cannot list or audition voices. A person chooses voices in the app
-   and passes the id.
+   cannot list or audition voices. The client names the voice id (their
+   brand voice or a shortlisted one); the agent does not pick by ear.
 6. Price drift: `prices-eleven.ts` was read on 2026-12-06; the pack's
    figures are from 2026-12-10. If they differ, report the delta.
 

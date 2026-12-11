@@ -15,7 +15,7 @@ host's list or that file.
 
 1. Ask first whether a free route does it: a crop, a render from the
    client's files, a template move, a real photograph or a new shoot
-   by a person (fallbacks.md). Write the answer on the sheet.
+   by the client (fallbacks.md). Write the answer on the sheet.
 2. The input is an accepted file. Never transform an unaccepted
    result: the cost then pays for the first step's fault.
 3. State on the sheet what must remain unchanged. Transformations
@@ -29,7 +29,7 @@ host's list or that file.
 Right step when motion or timing in an accepted clip is good and one
 thing about it must change: the look, an object, the performer, or
 the motion applied to a different subject. Cheaper routes: grade or
-crop in the edit; a template move; a re-shoot by a person.
+crop in the edit; a template move; a re-shoot by the client.
 
 What the providers offer today:
 - Genjutsu restyle: changes the style of a source video, keeping its
@@ -67,7 +67,7 @@ Right step: almost never. A real product photograph already exists
 for any product the client owns, and the renderer composites a clean
 cut-out of it; that is the first route for a pack with print
 (still-requests.md). Cheaper routes: ask the host for a cut-out of
-the client's own photo, or a person masks it.
+the client's own photo, or the asset pipe masks it (`packages/asset-pipe`).
 
 Providers: no background-removal endpoint was found on the
 Higgsfield or ElevenLabs pages read. An image-edit model can be
@@ -143,7 +143,7 @@ Sheet fields: `source_file`, `language`, `key_terms` (brand and
 place names), `diarisation`, `timestamps`. Usual failures: names
 and numbers misheard, dialect words dropped, speakers merged,
 a transcript primed with key terms showing a name as written that was
-said otherwise (judging.md). A person or the viewer confirms names.
+said otherwise (judging.md). The viewer or reader panel confirms names.
 
 ## Failure modes
 

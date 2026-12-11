@@ -93,10 +93,10 @@ Sound and music [judgment]:
   that is only too loud or too quiet is not a cause: it is levelled
   in the edit.
 
-## Causes reported by the viewer or a person
+## Causes reported by the viewer or the reader panel
 
 The agent cannot detect these. They arrive in the viewer's report
-(when sure) or from a person, and each maps to one change
+(when sure) or from the reader panel, and each maps to one change
 [judgment]:
 
 - Face changed between shots: attach the reference, same model.

@@ -88,10 +88,10 @@ piece, with its steps, worst case, route table and evidence.
 
 - Alone: read briefs and assets, choose model and mode, write and
   check requests, judge results from analysis, write the sheet.
-- Prepared for a person to release: anything public, any real
-  person's likeness or voice, any request the engine flags, any
-  third attempt (the operator decides), any generated piece going
-  out under the client's brand.
+- Prepared for the client to release (release level, LEDGER 4a):
+  anything public, any real person's likeness or voice, any
+  request the engine flags, any third attempt (the operator
+  decides), any generated piece going out under the client's brand.
 - Never: submit a request that fails the pre-flight; ask for text
   or logos; use a real person's face or voice without consent on
   file; remove a watermark or provenance marker; try to bypass a

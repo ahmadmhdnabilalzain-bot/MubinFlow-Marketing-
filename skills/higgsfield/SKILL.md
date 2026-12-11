@@ -16,11 +16,11 @@ description: >-
 
 # Higgsfield
 
-Used by the generation specialist (runs and briefs generation), the
-graphic designer (stills, keyframes, references) and the quality
-reviewer (judges what came back). Facts were read on the live pages
-on 2026-12-10; each carries a source tag, and a fact without one is
-judgment or unverified, marked so.
+Used by the generation specialist (runs and briefs generation), the graphic
+designer (stills, keyframes, references) and the quality reviewer (an agent
+role; judges what came back). Facts were read on the live pages on 2026-12-10;
+each carries a source tag, and a fact without one is judgment or unverified,
+marked so.
 
 ## What this pack is
 
@@ -28,8 +28,8 @@ Higgsfield is a hosted front for many third-party and house models.
 One REST interface submits to an endpoint id (for example
 `bytedance/seedance-2.5/text-to-video`), the request queues, then
 completes with output URLs that expire. The product reaches it by
-API (key and secret, server side), and a person can reach the same
-models by console or by the MCP connector; the three differ in what
+API (key and secret, server side), and the same models can be reached
+by console or by the MCP connector; the three differ in what
 they can do (mcp-and-console.md). No key, relay address or client
 fact is written in this pack, and none may be put in a prompt.
 
@@ -49,8 +49,9 @@ fact is written in this pack, and none may be put in a prompt.
    delivery size (4dc) (choosing-a-model.md).
 7. Text, logos, Arabic lettering and prices are never left to a model
    (uae-use.md); lay them on afterwards.
-8. A person releases anything public, paid or sent to real people;
-   reading, drafting, quoting and internal hand-offs need no release.
+8. The client releases (release level, LEDGER 4a) anything public, paid or sent
+   to real people; reading, drafting, quoting and internal hand-offs need no
+   release.
 9. Say "not found" where the pages are silent and name what to
    measure; never fill a gap from memory.
 10. One piece for every platform (ledger 4df): generate once at the

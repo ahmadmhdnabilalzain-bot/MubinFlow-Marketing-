@@ -5,8 +5,8 @@ Verified: 2026-12-10
 Read when a brief arrives with a recording rather than a script, and
 you must pick between cleaning it, changing the voice, or dubbing it.
 The product's adapter calls none of the three (see
-[adapter and gaps](adapter-and-gaps.md)): a person runs the job from
-the app or the API, and the agent writes the job sheet. Facts are in
+[adapter and gaps](adapter-and-gaps.md)): the job runs from the app
+or the API by a change request, and the agent writes the job sheet. Facts are in
 [isolation, changer and effects](audio-isolation-and-effects.md) and
 [dubbing](dubbing.md); this file chooses.
 
@@ -22,7 +22,7 @@ the app or the API, and the agent writes the job sheet. Facts are in
    names none [S43]. For a Gulf read, record a Gulf speaker and
    change only the voice, or use a human voice artist.
 3. The piece exists and must exist in other languages with the same
-   voices: dubbing. Scope with a person first: languages, duration,
+   voices: dubbing. Scope with the client first: languages, duration,
    whether Arabic dialect is needed (no dialect tag on v1 [S44]),
    Enterprise-only editing [S44].
 4. There is no recording yet: not these tools; use speech

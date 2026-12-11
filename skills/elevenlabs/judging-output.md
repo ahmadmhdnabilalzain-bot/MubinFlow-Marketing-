@@ -77,14 +77,17 @@ word error rates must be within 2 points. Then check:
 - Voice Design voices on v4: may be less performative [S10].
 - Reproducing a deterministic take: seed is best effort only [S2].
 - Cross-language accent carry-over on v4: not available by default [S10].
-- Gulf accent quality: no figure; measure by ear [S1].
+- Gulf accent quality: no figure; measure by the reader panel (Gulf reader) and
+  `packages/audio-check` [S1].
 - Mark of AI origin: not guaranteed [S12].
 
 ## Verdict language
 
-Report each file as one of: `passes measures, needs listener`,
+Report each file as one of: `passes measures, needs listening check`,
 `fails measure: <which>`, or `rejected: <reason>`. Never write
-"sounds natural" or "approved" without a person's name beside it.
+"sounds natural" or "approved" unless the automated listening
+check (`packages/audio-check`, `packages/captions` read-back and the
+reader panel on the transcript) names its result beside it.
 
 ## What to check first when results are bad
 

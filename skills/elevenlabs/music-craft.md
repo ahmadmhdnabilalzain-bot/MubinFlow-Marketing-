@@ -47,9 +47,9 @@ mood, warm analog glue" [S20].
 5. Branded sonic motif: use a finetune on the client's own tracks (see
    below), not a prompt copied from a famous song.
 
-Never name an artist, song, label or publisher in a prompt; the terms
-forbid it [S12]. "Arabic Groove" is a curated finetune in the app [S4];
-whether it fits a client is a listener's call.
+Never name an artist, song, label or publisher in a prompt; the terms forbid it
+[S12]. "Arabic Groove" is a curated finetune in the app [S4]; whether it fits a
+client is for the reader panel and `packages/audio-check` to judge.
 
 ## Making room for a voice
 
@@ -77,9 +77,9 @@ use the API flag.
 ## Cheap tells
 
 - Mushy transients and smeared cymbals on sustained hi-hat patterns.
-- Vocals that slur or invent words, especially in Arabic or mixed
-  language lyrics (judge by ear; the platform states no quality figure
-  for Arabic singing).
+- Vocals that slur or invent words, especially in Arabic or mixed language
+  lyrics (judge by audio-check and the reader panel; the platform states no
+  quality figure for Arabic singing).
 - Endless building with no payoff; sections that repeat identically.
 - Generic "corporate" feel with stock brightness: the five answers were
   not decided.
