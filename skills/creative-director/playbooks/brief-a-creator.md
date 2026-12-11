@@ -110,7 +110,8 @@ or the client's own account). It adds to the steps above.
 1. **Brief three to five creators on one angle.** Several voices give
    the system distinct concepts, and one miss does not sink the test
    [judgment]. Done when each creator has the same problem line.
-2. **Open on the problem** in the first three seconds [S77]; one
+2. **Open on the problem** inside the hook window (the table in
+   [platform-native](../frameworks/platform-native-creative.md)); one
    moment of use; the benefit in the creator's words, not the brand's.
 3. **Shoot vertical, burn in captions**, and keep the face and key
    words clear of the platform interface zones (sizes and safe zones

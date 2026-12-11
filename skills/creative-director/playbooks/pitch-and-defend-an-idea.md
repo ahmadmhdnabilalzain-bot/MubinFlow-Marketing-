@@ -66,10 +66,11 @@ session with the client turns a taste note into a stage-gate: agree in
 writing that approval at tissue is for territory only, not for craft.
 [judgment]
 
-## The story arc of a big idea
+## The pitch arc of a big idea
 
 A big idea is presented as a short argument. Six beats; each under a
-minute.
+minute. This is the arc of a presentation, not of a film; film shape is
+in [story structures](../frameworks/story-structures.md).
 
 1. **The business problem,** in the client's numbers.
 2. **The human truth** from the dossier or the audience.

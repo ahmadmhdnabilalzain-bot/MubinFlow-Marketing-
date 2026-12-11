@@ -43,6 +43,45 @@ current entry kit before any entry.
 
 Use the bodies' language for the questions below, not for a promise.
 
+## What documented award work does (read 2026-12-11)
+
+Described by what the work does, from the sources named; our reading of
+coverage, not of the films unless stated. Every figure is claimed by the
+agency, brand or body, method not shown. This pack claims no award for
+anyone [S92] [S93] [S94].
+
+- **Dubai Lynx 2026** (ceremony 8 Oct 2026; Campaign Middle East, 9 Oct
+  2026). A luxury tableware Ramadan film took the Film Craft Grand Prix:
+  no plot; the ritual is the story and the rhythm of match cuts,
+  symmetry and sound is the turn; the jury praised familiar rituals made
+  fresh from inside. Lesson: craft carries a film only for a brand whose
+  product is the object on screen.
+- **Same festival, effectiveness.** A biscuit brand's Ramadan microsite
+  gave parents and children a story for each moon phase and a value for
+  the month. Jury: strategic clarity, natural link to the occasion. A
+  calendar series; results not found.
+- **Same festival, media.** An airline's luggage stickers turned
+  souvenirs into extra baggage allowance: a product rule that is the
+  story, no film needed.
+- **Cannes Lions.** A soap brand's sketch film (Titanium Grand Prix,
+  June 2013): an artist draws one woman twice, from her words and from a
+  stranger's; the gap between drawings is the turn and the brand owns
+  the idea, not the product. A pad brand's phrase film (PR Grand Prix,
+  June 2015): people act a phrase, then young girls refuse its insult;
+  the turn is the contrast between ages. Reported views and shifts
+  (tens of millions of views; a 1.4 point share gain) are agency
+  claims and sources disagree on dates.
+- **MENA Effie.** A post (undated) credits a biscuit and a chocolate
+  brand with 42M+ views, a 60% rise in family appeal and a 33% sales
+  uplift in Ramadan; not split by brand, method not shown.
+- **Pattern across the documented work:** one mechanism (a contrast, a
+  ritual, a rule, a calendar) a viewer retells in a sentence, tied to
+  the product or the occasion. Use it as the hero test's second test
+  ([hero story](ownable-idea-and-hero-story.md)).
+- **Not found:** story descriptions for two other Grands Prix cases.
+  Watch the work before citing any of these. Arabic copy from these
+  cases is not quoted here (attested-usage check, 4cx).
+
 ## The three standards as questions you ask of a piece
 
 Ask in this order; stop at the first "no" and fix it.

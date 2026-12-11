@@ -719,3 +719,79 @@
 - tier: P
 - supports: from Marketing API v22.0 enhancements are opted in or out by sub-
   feature; image and video variants shown per account
+## S87
+- title: Peak-end: preference for episodes of pain (Kahneman, Fredrickson,
+  Schreiber,
+  Redelmeier)
+- publisher: Psychological Science 4(6)
+- url: https://doi.org/10.1111/j.1467-9280.1993.tb00589.x
+- published: 1993-11
+- retrieved: 2026-12-11
+- tier: P
+- supports: peak-end effect: ending weighs more than length; lab study, not ads
+## S88
+- title: The emotional arcs of stories are dominated by six basic shapes
+  (Reagan and
+  others)
+- publisher: EPJ Data Science 5, 31
+- url: https://arxiv.org/abs/1606.07772
+- published: 2016
+- retrieved: 2026-12-11
+- tier: P
+- supports: six core arcs in 1,327 fiction texts; not ad evidence
+## S89
+- title: Memorable characters in ads boost chances of profit by 30%
+- publisher: LBB Online, citing System1 and IPA data
+- url: https://lbbonline.com
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: fluent-device figures 37, 27, 30 per cent; method not shown
+## S90
+- title: Lemon (IPA, Oct 2019) and Look Out (2021), Orlando Wood
+- publisher: IPA and System1
+- url: https://ipa.co.uk
+- published: 2019-10
+- retrieved: 2026-12-11
+- tier: S
+- supports: character, place, incident, humour and music hold attention;
+  figures not on
+  pages read
+## S91
+- title: Capturing Attention in Feed: the Science Behind Effective Video
+  Creative
+- publisher: Facebook IQ (Meta)
+- url: https://www.facebook.com/business
+- published: 2016-04-20
+- retrieved: 2026-12-11
+- tier: P
+- supports: 965 video ads, Nielsen Brand Effect joins; recall and the 1.7
+  second feed
+  figure
+## S92
+- title: Dubai Lynx 2026: all the Grands Prix
+- publisher: Campaign Middle East
+- url: https://campaignme.com
+- published: 2026-10-09
+- retrieved: 2026-12-11
+- tier: S
+- supports: Dubai Lynx 2026 Grands Prix; ceremony 8 Oct 2026
+## S93
+- title: Dove Real Beauty Sketches and Always LikeAGirl coverage
+- publisher: Adweek, MediaPost, PR Newswire, Holmes Report
+- url: https://www.adweek.com
+- published: 2013-06
+- retrieved: 2026-12-11
+- tier: S
+- supports: Cannes Grand Prix 2013 and 2015 case descriptions; view counts
+  differ by
+  source
+## S94
+- title: Shareet Studios WABA Ramadan film; MENA Effie winners
+- publisher: LBB Online; MENA Effie
+- url: https://menaeffie.com
+- published: 2026-01
+- retrieved: 2026-12-11
+- tier: S
+- supports: match-cut Ramadan film description; MENA Effie claims, method not
+  shown

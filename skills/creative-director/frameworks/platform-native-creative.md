@@ -26,25 +26,77 @@ creative consequences.
    action are the same everywhere. A resize is a reframe, not a new
    idea. Copy changes only where a platform forces it (length limit,
    hashtags, link field).
-3. **Hook early, in the measured window.** Hook rate counts 3-second
-   views over impressions, so the hook must land by second 3
-   ([measurement](../../measurement/SKILL.md), reach and engagement
-   file). TikTok asks for the proposition in the first 3 seconds and a
-   hook in the first 6 [S15]. Show the hook by second 2 and design the
-   first frame as a thumbnail.
+3. **Hook early: one window table, below.** Do not restate a number
+   elsewhere; cite the table. Done when the brief names the surface and
+   the table row it is built to.
 4. **Sound on, designed for off.** Use sound or music and a caption
-   layer that works without it [S15].
+   layer that works without it. The per-surface sound line is in the
+   table.
 5. **Vertical master by default for video.** 9:16 at 720p or better
    [S15]; extend or crop to the other ratios from that master, and
    plan the extension at the shoot (spare image around the frame).
-6. **Brand early and often.** YouTube's ABCD guidance asks for the
-   brand in the opening, repeated, with a clear next step [S14]; see
-   [distinctive assets](distinctive-assets.md).
-7. **Text on screen is short.** TikTok suggests about 5 to 10 words
-   per second of overlay [S15]; treat as a ceiling.
+6. **Brand early and often, never as a logo card first.** The rule
+   and its reasons are in [distinctive assets](distinctive-assets.md).
+7. **Text on screen is short.** One line, about six words a card
+   [judgment]; the copywriter owns the rule. No pack figure for
+   "words per second of overlay": the TikTok pages read on 2026-12-11
+   do not carry one, so the old ceiling is removed [S15].
 8. **Refresh on decline.** Rotate in new creative when performance
    falls steadily [S15]; plan it with the performance team
    ([creative testing](../playbooks/creative-testing.md)).
+
+## The hook window table (owner: this file)
+
+Three words, three jobs; keep them apart.
+
+- **Measured window: 3 seconds.** Hook rate counts 3-second views over
+  impressions ([measurement](../../measurement/SKILL.md), reach and
+  engagement file). It fits Meta and TikTok; it does not fit YouTube
+  long form (30 s) or Snapchat (6 s), so read those on their own row.
+- **Work target: 2 seconds.** Subject, motion and the first line are in
+  frame one and land by second 2, so a viewer who leaves at 3 s still
+  met the promise [judgment].
+- **Muted read: the same window.** The first line shows as text inside
+  the 3 seconds. There is no separate "five second" muted rule.
+
+| Surface | Window the platform names | Sound |
+|---|---|---|
+| TikTok ads | proposition by 3 s | on |
+| Meta feed, Stories | message by 3 s | feed off, Reels on |
+| YouTube Shorts | viewed, not swiped | on |
+| YouTube long form | first 30 s | on |
+| LinkedIn | main content in 10 s | off |
+| Snapchat | whole ad 5 to 6 s | off |
+
+Notes on the rows, each from a page read 2026-12-11:
+
+- **TikTok.** The 3 second proposition is from a help-centre excerpt,
+  to re-check [S15]. "90% of recall in the first 6 s" is TikTok's own
+  2020 analysis: claimed, not shown, and a recall figure, not a hook
+  rate. Sound: 88% of users call it vital (Kantar, 2022, self-report).
+- **Meta.** Feed under 15 s, Stories under 10 s, message in the first
+  3 s, no method on the page [S77]. Reels play with sound unless the
+  viewer turned it off, so "muted" is true of feed, not of Reels.
+- **YouTube.** Almost wholly sound on [S14]. Long form: the Intro share
+  still watching at 30 s is explained by the opening matching the title
+  and thumbnail. Shorts: "Stayed to watch" is the metric; no platform
+  threshold exists, and forum figures are unsourced.
+- **LinkedIn.** Tips page gives no method. Burn in subtitles.
+- **Snapchat.** First 6 s cannot be skipped; blog of 24 Jul 2023.
+
+Sources for the rows: the platform pages named, read 2026-12-11 in the
+words study (`docs/benchmarks/words/ws1-hooks-first-seconds.md`). The
+page-reading gaps are marked; a figure a platform gives without a
+method is "claimed, not shown". Gulf sound-off share: no platform
+source found; plan for both states [judgment].
+
+The Meta and Nielsen 2016 study (965 video ads, Facebook IQ, 20 Apr
+2016) is the only open method behind "early seconds matter": recall
+was strongest where the ad showed the product, had conversation and
+brand links, and gave the message briefly; mobile feed viewers spent
+1.7 seconds on an item. It is a 2016 feed study by the platform, a
+correlation, so it argues for the 3 second window, not for a hook
+alone making the ad [S91].
 
 ## What may differ between sizes
 

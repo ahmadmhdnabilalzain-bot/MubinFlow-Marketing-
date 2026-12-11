@@ -35,7 +35,9 @@ piece is a short film with:
 
 - **One opening image** that is not steam, hands or long light unless
   the idea earns it.
-- **One turn**: a surprise or reversal at about two thirds.
+- **One turn**: a surprise or reversal, usually in the last third
+  [judgment; no source fixes the point]. Work built on a ritual or a
+  rule has no plot turn: use the second test below.
 - **One line**, said or on screen, that carries the act.
 - **One person we follow**, an AI character (the client has accepted
   that), held the same across every shot: same face, age, clothes,
@@ -45,6 +47,35 @@ piece is a short film with:
 Reject a hero that could be recut as an ad for any brand in the
 sector. Ask: if the logo were removed, would the viewer name the
 brand?
+
+## The second test, for work with no plot
+
+A ritual, a mechanism or a calendar can carry the work (a luxury
+tableware film built on match cuts and sound; a luggage sticker that
+turns souvenirs into baggage allowance; a story for each moon phase).
+The "turn at two thirds" test is wrong for these. Ask instead:
+
+1. **One mechanism** the viewer can retell in a sentence (a contrast,
+   a ritual, a rule, a calendar).
+2. **Tied to the product or the occasion**, so removing the brand
+   removes the mechanism. Craft alone only works where the product is
+   the object on screen.
+3. **Rhythm or repeat is the turn**: say where it lands.
+
+## The character test (from Wood [S90])
+
+For work that follows a person: does the character have life (they
+speak, they act, they get it wrong), a place, an incident and some
+humour? Static, symmetrical, voice-over-led work holds attention less.
+A claim from a book, not a rule: the figures behind it were not on the
+pages read. Add the fluent-device check across a year: one device that
+returns in each piece ([story structures](story-structures.md), series).
+
+## Swap test, one line
+
+If a rival's logo on the cut leaves it working, the brand is not in the
+story. Taste and the Social Media Manager link to the five-part test
+above and keep this one line.
 
 ## Record
 

@@ -25,7 +25,9 @@ when they differ on at least two of these levers:
 - **Role of the product**: hero, tool, proof, witness, or absent.
 - **Feeling sought**: relief, pride, belonging, curiosity, amusement.
 - **Device**: demonstration, story, contrast, confession, ritual,
-  series, a person speaking.
+  series, a person speaking. A series route names its type (calendar,
+  character, mechanism) and its episode design in
+  [story structures](story-structures.md), series section.
 - **Format world**: where it lives and how a viewer meets it.
 
 Test: say each route in one sentence to someone who has not read the
