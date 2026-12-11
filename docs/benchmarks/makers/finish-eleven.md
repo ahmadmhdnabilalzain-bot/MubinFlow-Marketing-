@@ -46,8 +46,15 @@ were read for comparison; this file adds, it does not edit them.
 - Money: the dubbing API page says Dubbing v2 starts at USD 2.20 a
   minute of source, per target language. The app uses credits (2,000 a
   minute with watermark, 3,000 without, on v1). Failed v2 jobs are not
-  charged. `eleven-prices.ts` holds 2.20 for v2 and 0.33 for v1: v2
-  agrees with this read; the v1 figure was not seen again.
+  charged.
+- Re-read 2026-12-11 (`elevenlabs.io/pricing/api`, card and FAQ):
+  Dubbing v2 USD 2.20 a minute; Dubbing v1 automatic USD 0.33 a
+  minute with a watermark and USD 0.50 without; Dubbing Studio USD
+  0.50 a minute and legacy. Billing is per source minute per target
+  language (10 minutes in 3 languages is 30 minutes). So the earlier
+  0.33 was the watermarked rate only. `eleven-prices.ts` now holds
+  `dubbing_v1` at 0.50 (no watermark, never low), `dubbing_v1_watermark`
+  at 0.33 and `dubbing_v2` at 2.20. Part-minute rounding: not found.
 - The signed output link lasts about an hour; fetch the target again
   for a new one.
 
@@ -73,8 +80,28 @@ were read for comparison; this file adds, it does not edit them.
 - Languages: the page lists 29 for the v1 multilingual model, among
   them Arabic (Saudi Arabia, UAE). The language list for v2: not found.
 - Money: 1,000 characters of credit for each minute of audio on both
-  generations. The dollar rate for the API: not read; our adapter holds
-  USD 0.12 a minute and should be checked against `pricing/api`.
+  generations. Dollar rate, confirmed 2026-12-11 on
+  `elevenlabs.io/pricing/api` (Voice Changer card and FAQ): USD 0.12 a
+  minute, the same as Voice Isolator and Sound Effects. Matches
+  `eleven-prices.ts`. Part-minute rounding: not found.
+
+## Gulf Arabic availability (read 2026-12-11)
+
+- Text to speech: Eleven v4 and v4 Turbo list Arabic as `ar` among 90+
+  languages; v3 lists Arabic too; Multilingual v2 lists "Arabic (Saudi
+  Arabia, UAE)" (help page "What languages do you support?"). A
+  separate Gulf or Emirati dialect tag: not found. Whether a given
+  voice speaks Gulf dialect rather than Modern Standard: not found;
+  listen first.
+- Dubbing: v1 lists `ar` only (docs, dubbing capabilities page). v2
+  lists `ar` and `ar-EG` (Egyptian), read 2026-12-11 earlier; no Gulf
+  tag. Gulf dialect output: not found.
+- Voice changer: the 29-language list for the multilingual model names
+  "Arabic (Saudi Arabia, UAE)". The language list for
+  `eleven_voice_changer_v2`: not found. No Arabic accent control
+  (`target_accent` has none).
+- Rule: never promise a Gulf accent from any of the three; plan a
+  native listen.
 
 ## Voice isolator
 

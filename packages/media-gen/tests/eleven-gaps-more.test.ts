@@ -6,6 +6,8 @@ import {
   isolateVoice, pollDub, readFormat,
 } from "../src";
 import type { CallContext, HttpResponse } from "../src";
+import { ELEVEN_MORE_PRICES } from "../src/eleven-prices";
+import { priceOf } from "../src/prices";
 import { audio, dec, enc, json, MP3, scripted } from "./kit";
 
 const ctx = (http: CallContext["http"], sleeps: number[] = []):
@@ -214,6 +216,10 @@ describe("dubbing", () => {
   });
   it("estimates by the minute of source and the languages", () => {
     expect(dubEstimate("dubbing_v2", 90, 3)).toBe(2 * 3 * 2_200_000);
-    expect(dubEstimate("dubbing_v1", 30, 0)).toBe(330_000);
+    expect(dubEstimate("dubbing_v1", 30, 0)).toBe(500_000);
+    expect(priceOf(ELEVEN_MORE_PRICES, "dubbing_v1_watermark", 1))
+      .toBe(330_000);
+    expect(priceOf(ELEVEN_MORE_PRICES, "voice_changer", 2))
+      .toBe(240_000);
   });
 });
