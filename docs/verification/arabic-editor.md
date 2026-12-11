@@ -2,13 +2,14 @@
 
 ## What was built
 
-- `skills/arabic-editor/`: `SKILL.md` (router), 9 playbooks, 13
-  frameworks, 1 template (`arabic-brand-sheet`), 3 examples (the Rimal
-  and Sahaab brand sheets, a ranked review of a bilingual Daleel
-  advert), 8 checklists, `uae.md`, `tools.md` and `sources.md` (26
-  sources).
+- `skills/arabic-editor/`: `SKILL.md` (router), 14 playbooks, 17
+  frameworks, 2 templates (`arabic-brand-sheet`, `assessment-arabic`),
+  4 examples (the Rimal and Sahaab brand sheets, the Rimal assessment,
+  a ranked review of a bilingual Daleel advert), 9 checklists,
+  `uae.md`, `tools.md` and `sources.md` (37 sources).
 - `evals/arabic-editor/`: `scenarios.md`, `scenarios-2.md` and
-  `scenarios-3.md` (19 scenarios) and `rubric.md`.
+  `scenarios-3.md` (19 scenarios) and `rubric.md`; later scenario and
+  rubric files are listed under the later builds below.
 
 ## Coverage map
 
@@ -27,13 +28,13 @@
 
 - `node tools/validate-pack.mjs skills/arabic-editor`: PASS.
 - `node tools/check-lines.mjs`: PASS.
-- `npm run check`: PASS.
+- `node --test tools/*.test.mjs`: PASS.
 
 ## What remains
 
 - All Arabic in the pack, the examples and the evals was written and
-  checked by a model. A native reader's pass is still needed before it
-  is relied on.
+  checked by automated readers only. No person has read it, and a
+  native reader's pass is still needed before it is relied on.
 - Checked on 2026-12-10: Meta's personal-attributes rule (read), the
   dirham symbol (Central Bank release and Unicode 18.0), the Netflix
   general requirements page (does not say whether spaces count), and
@@ -47,7 +48,8 @@
   `[judgment]`; Arabic-Arabic dictionaries are listed in `tools.md` for
   checking a word.
 - The agent cannot hear: no check in the pack confirms how a voice
-  sounds; each is handed to a person.
+  sounds; the system uses a plain line or leaves it out, and the client is told
+  through the Account Manager.
 - The contract's rule that written formats use one digit family does
   not allow the exception in the Sahaab example (a tappable phone
   number, a price on a button and codes in Western digits).
@@ -74,3 +76,16 @@ figure in ordinals, which the pack's marks framework does not allow in
 client copy; the playbook says which rule governs. The Arabic in the
 playbook, its example and the scenarios was written by a model and needs
 a native reader's pass.
+
+## Finishing pass (round 58)
+
+- Router: every file in the pack is linked from `SKILL.md`; no link is
+  dead; every source in `sources.md` is cited by a file. No file was
+  removed.
+- Matrix `docs/standards/skill-matrix-arabic-editor.md`: a Taught in
+  field added to each of the 15 rows. No state changed.
+- Counts above brought to the pack as it stands (50 files, 37 sources).
+- Pack text where a person acts, reported and not rewritten: `SKILL.md`
+  says a client setting for Arabic "adds the client's own look at an
+  Arabic piece before it goes public"; the sheet is "signed off" by the
+  Creative Director and confirmed by the client.
