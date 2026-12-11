@@ -109,7 +109,7 @@ in a tool of its own. Part of the [cookbook](higgsfield-cookbook.md).
   faces, several settings in one clip, split screens [S83].
 - Price: ask for the estimate; some schema versions said no estimate for
   this model, so confirm with the transaction list afterwards [S83].
-- DTC ad images: a format is mandatory and is chosen by name by a person
+- DTC ad images: a format is mandatory and is chosen by name in the plan
   (no auto pick); resolution 1k, 2k or 4k; quality low, medium, high;
   batch 1 to 20; up to 14 media, one avatar, one product; the brand kit
   must be complete before use [S80].
@@ -192,7 +192,7 @@ in a tool of its own. Part of the [cookbook](higgsfield-cookbook.md).
   referenced face; a style reference is analysed, never passed as an
   image; at most 16 generations [S81].
 - Brand identity: lock supplied official logos, colours and fonts first;
-  build only missing slots; wait for a person's approval at each step
+  build only missing slots; wait for the client's approval at each step
   [S81]. Our graphic-designer route owns this; see its pack.
 - Scroll-scrub sites: see the motion-design pack's repository patterns
   file (`repo-patterns.md`) [S81].

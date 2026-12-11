@@ -11,14 +11,16 @@ the Gulf does at each layer, so a prompt is derived, never copied. Detail:
 [Arabic voice and the calendar](gulf-method-voice-calendar.md). Dress,
 settings and gestures stay in
 [emirates dress](emirates-dress-settings.md). The legal rules are in
-`compliance`; the final cultural check is a person's [judgment].
+`compliance`; the final cultural check is the Gulf reader's blind
+panel read [judgment].
 
 ## The principle
 
 The Gulf does not add a style. It adds constraints at five layers, and
 most of them remove something from the model's job: words, numbers and
-brand names are laid by the renderer, the voice is chosen by a person,
-and the model is left the picture, the light and the movement [judgment].
+brand names are laid by the renderer, the voice is chosen from the
+Gulf reader's shortlist, and the model is left the picture, the light and
+the movement [judgment].
 A model's default for the region is a stereotype (desert, costume,
 skyline, a "calligraphy" swirl); the method never asks for the default
 and never relies on a model's silence to avoid it.

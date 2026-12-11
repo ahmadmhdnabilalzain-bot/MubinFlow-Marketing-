@@ -178,7 +178,7 @@ it is marked unknown, never filled by a guess.
   a small action of the body (a thumb on a latch), and one sound or
   visual motif that returns. Why: facts steer the model; adjectives
   do not. From RP4; [to test], the repositories give no proof.
-- **N8 Lines checkable on the output.** Write each line so a person
+- **N8 Lines checkable on the output.** Write each line so a reader
   can answer yes or no on the finished clip: "calm" becomes "the
   hand moves under half a metre in the shot"; "fast" becomes "a cut
   every 1 to 2 s"; "consistent" becomes the end state of each stage.

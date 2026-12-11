@@ -47,8 +47,8 @@ Example details are not defaults.
   video, with frames of the accepted master and the changed item as
   references, each with a role [judgment; planned free, no proof clip].
 - It regenerates the clip, so nothing is guaranteed: accept rows name
-  frame 0 and the last frame as unchanged against the master, and a
-  person checks both. Keep the accepted master; if neither lane
+  frame 0 and the last frame as unchanged against the master, and
+  `viewer-frames` checks both. Keep the accepted master; if neither lane
   holds, cut the changed region as a composite in the edit.
 - Tell the Account Manager the cost is the source length, not the
   size of the change.

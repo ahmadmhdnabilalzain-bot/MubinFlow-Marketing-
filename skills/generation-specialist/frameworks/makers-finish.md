@@ -41,4 +41,4 @@ promises a Gulf-quality result: every Arabic claim below is untested.
 2. Dub or change the voice, then run the speech-to-text read-back and the reader
   panel.
 3. Lip-sync last, on the final audio, one job per scene.
-4. Re-check the whole piece by eye and ear before release.
+4. Re-check the whole piece with `viewer-av` and `audio-check` before release.

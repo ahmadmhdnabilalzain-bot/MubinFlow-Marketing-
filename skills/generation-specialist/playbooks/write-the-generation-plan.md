@@ -83,7 +83,7 @@ total within reserve; no asset asks for words.
 
 ## Output
 
-A `generation-plan`, signed off by the Creative Director after the Quality
+A `generation-plan`, signed off by the Creative Director agent after the Quality
 Reviewer's review.
 
 ## Failure modes

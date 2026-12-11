@@ -156,8 +156,8 @@ and a noncommercial-licence project: ideas only, nothing taken (RP5).
    "batch". A changed choice is logged again under the same subject; the
    old entry stays [repo].
 4. **Hand the cut over as a timeline file** (OTIO or EDL) as well as
-   rendered clips, so a person finishes it. See the Film Editor pack
-   (`skills/film-editor/`); the AI proposes, a person decides [repo].
+   rendered clips, so the Film Editor finishes it. See the Film Editor pack
+   (`skills/film-editor/`); the AI proposes, the Film Editor decides [repo].
 5. **Cut on the music.** Analyse the track first, then place cuts on
    its beats [repo, montage-ai]. A style is a small readable data file
    per brand, not a mood word.

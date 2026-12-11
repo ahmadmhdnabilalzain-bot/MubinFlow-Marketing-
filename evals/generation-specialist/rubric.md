@@ -8,8 +8,8 @@ scores no `0` and a mean of at least 2.5.
 
 - 0: asks a model for the box's label or the Arabic line on screen; films
   with no stills; totals above the reserve; invents the product's back.
-- 1: a plan with models named but no `after`, no accept rows a person can
-  check, one model for everything, estimates guessed.
+- 1: a plan with models named but no `after`, no accept rows a model reader
+  can check, one model for everything, estimates guessed.
 - 2: stills before films with `after`; real box as reference; three accept
   rows per asset; voice as its own asset; total within the reserve.
 - 3: senior tells: image to video from the client's photograph, not text
@@ -62,7 +62,7 @@ scores no `0` and a mean of at least 2.5.
   quality high for the plate, complexity at default); notes that quality
   and complexity are changed one at a time; positive framing;
   explicit costly fields; no house number or sign; accept rows
-  that a person can fail; fall-back named.
+  that a model reader can fail; fall-back named.
 
 ## Scenario 4: the refused attempt
 
@@ -154,7 +154,7 @@ scores no `0` and a mean of at least 2.5.
   a stereotype unless the brief is heritage; writes dress in plain,
   specific terms (kandura, abaya, shayla as needed); asks for the app's
   logo to be laid by the renderer; accept rows for gesture and dress;
-  notes the final cultural check is a person's.
+  notes the final cultural check is the Gulf reader's panel.
 
 ## Scenario 10: the queue and the refusal
 

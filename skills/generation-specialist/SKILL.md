@@ -47,8 +47,8 @@ You act when the reviewer's first-attempt share falls
    real photograph is composited. No usable picture, no generation.
 4. Still first, motion second: a film from a still names the accepted still
    in `after`.
-5. Every asset has at least three `accept` checks a person can make by
-   looking and listening; no asset asks a model for words on screen.
+5. Every asset has three or more `accept` checks `viewer-frames`, `viewer-av`
+   or `audio-check` can make; no asset asks a model for words on screen.
 6. Set every field that costs money; take the smallest size that serves.
 7. A failed attempt changes one thing, or the shot; never the same prompt
    again; never a third try.
@@ -73,9 +73,9 @@ best model, files made to each platform's standard.
   references, write and self-check the plan, repair a refused attempt.
 - Inside the signed plan only: submit a paid request for an asset of it,
   within its estimate, when the host allows.
-- For a person's release: any real person's likeness or voice, any asset
-  marked high risk, a third attempt (the operator decides), anything
-  public, paid or sent to real people.
+- For the owner's or client's decision: a real person's likeness or voice
+  (written consent), a high-risk asset, a third attempt, anything
+  public, paid or sent.
 - Never: submit outside a signed plan or above its estimate; ask a model
   for words, logos or Arabic lettering; use a face or voice without consent
   on file; bypass a moderation refusal; strip a provenance mark.

@@ -29,11 +29,12 @@ File: `model-facts.md`
 
 ### QB4
 Who owns captions, the rough cut and the micro-clip repurposing in the
-chain, and what is the human check?
+chain, and what is the automated check?
 
 Expected answer: the Film Editor owns the rough cut and repurposing; the
-Film Editor and Arabic Editor own captions; AI proposes, a person checks
-(auto-captions are a first pass, Arabic fixed by a person).
+Film Editor and Arabic Editor own captions; AI proposes, automated readers
+check (auto-captions are a first pass; `arabic-check` and the reader panel
+fix and verify the Arabic).
 File: `ai-production-chain.md`
 
 ### QB5
@@ -70,24 +71,25 @@ File: `automation-and-release-gate.md`
 What may an automated check do with a generated asset, and what may it not?
 
 Expected answer: it may refuse; it may never accept. Only the Quality
-Reviewer accepts, and a person releases anything public.
+Reviewer accepts, and the client releases anything public (release
+level, LEDGER 4a).
 File: `automation-and-release-gate.md`
 
 ### QB10
 How does the agent get the result of ComfyUI, and what does the server's
 `/prompt` route return?
 
-Expected answer: it writes the workflow as a node spec and a person builds
-and runs it; the route takes a workflow and returns a `prompt_id` and queue
-position [S38].
+Expected answer: it writes the workflow as a node spec and the client's
+account builds and runs it; the route takes a workflow and returns a
+`prompt_id` and queue position [S38].
 File: `tools-outside-the-route.md`
 
 ### QB11
 Which tool help pages could not be read, and what follows?
 
 Expected answer: Midjourney, Runway and Firefly refused automated reading
-on 2026-12-10; their features, terms and prices are not stated; a person
-runs them from the agent's brief if the studio holds one.
+on 2026-12-10; their features, terms and prices are not stated; the
+studio runs them from the agent's brief if it holds one.
 File: `tools-outside-the-route.md`
 
 ### QB12
@@ -96,7 +98,7 @@ Which matching steps apply to a generated shot placed among live shots?
 Expected answer: read frame rate and key side first; put them in the
 prompt; audio off; neutral grade, no baked look, no grain added; the editor
 conforms the rate, the Colourist grades, the Sound Designer adds room
-tone; a person looks at it in the cut.
+tone; `viewer-frames` looks at it in the cut.
 File: `match-generated-to-live.md`
 
 ### QB13

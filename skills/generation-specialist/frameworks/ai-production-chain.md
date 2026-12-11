@@ -15,7 +15,8 @@ upscale last [S23]. Each row: the step, who owns it, the AI tool the host
 offers, the check, and who confirms.
 
 1. Idea, script, claims: Copywriter and the Creative Director; compliance
-   for claims. AI may draft options; a person approves the words. Check:
+   for claims. AI may draft options; the copy-lint check and the Arabic editor's
+   reader panel approve the words, the client confirms. Check:
    claims log, sources. Not yours.
 2. Stills and anchors: you. GPT Image 2.6, Soul 2.0, Seedream 5.5 per
    [choose the model](../playbooks/choose-the-model.md) [S31]. Check:
@@ -36,11 +37,12 @@ offers, the check, and who confirms.
    find selects in long footage; the editor decides. You deliver clips
    named by shot id, with the accepted still, never a finished cut.
 7. Captions and on-screen words: the Film Editor and the Arabic Editor.
-   Auto-captions are a first pass only; a person fixes Arabic. Never ask a
+   Auto-captions are a first pass; the `arabic-check` package and the reader
+   panel (4er) fix and verify the Arabic. Never ask a
    generation model for letters (`video-production`, `captions.md`).
 8. Repurposing long form into micro-clips: the Film Editor, with the
    Social Media Manager's hooks (`video-production`, `repurposing.md`:
-   3 to 8 clips from 30 minutes). AI picks candidate moments; a person
+   3 to 8 clips from 30 minutes). AI picks candidate moments; `viewer-av`
    checks that each clip stands alone and is true to the speaker.
 9. Grade, composite, relight: Colourist and Compositor. You supply
    plates and a note of light direction; you do not grade.
@@ -55,8 +57,9 @@ offers, the check, and who confirms.
 
 ## The rule for every row
 
-A named human check on each AI step: the plan row names who (role) and
-what they look at. "AI-checked" is not a check. If the owner cannot be
+A named automated check on each AI step: the plan row names the reader
+or tool (a pack role, `viewer-frames`, `viewer-av`, `arabic-check`) and
+what it looks at. An unnamed "AI-checked" is not a check. If the owner cannot be
 named, the step is not in the plan [judgment].
 
 ## What the agent cannot do in the chain
