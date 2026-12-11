@@ -118,6 +118,14 @@ Frameworks:
 - [Hospitality](frameworks/sector-hospitality.md): read for hotels,
   restaurants, venues and events.
 - [Health](frameworks/sector-health.md): read for clinics, labs, wellness.
+- [Card library](frameworks/card-library.md): read before drawing a
+  card; pick two patterns from the client's category.
+- [Library: UAE sectors](frameworks/card-library-uae-sectors.md):
+  contracting, health, hospitality, professional services, trade.
+- [Library: commerce](frameworks/card-library-commerce.md): shops, food,
+  beauty, fitness.
+- [Library: studios](frameworks/card-library-studios-and-services.md):
+  studios, property, field services, tech, eco.
 - [Bilingual options](frameworks/bilingual-options.md): read to pick the
   edition type and its rules.
 - [Spec table](frameworks/kit-spec-table.md): read for sizes, stock,
