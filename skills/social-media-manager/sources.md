@@ -970,7 +970,7 @@ page was opened.
 
 ## S108
 - title: Advertising Guide (National Media Council, legacy NMC guide, PDF)
-- publisher: UAE Media Council / NMC via u.ae
+- publisher: UAE Media Council (now the NMA) / NMC via u.ae
 - url: https://assets.u.ae/api/public/content/895e103ca19241ba9cf15cbad70e86de?v=4ee13341
 - published: 2018-10
 - retrieved: 2026-12-06

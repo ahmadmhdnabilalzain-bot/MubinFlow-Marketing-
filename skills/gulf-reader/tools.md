@@ -28,7 +28,7 @@ limits and its pitfalls.
 - Arabic-Arabic dictionaries for a word's meaning, not a bilingual
   one; an entry cites a dictionary and the word.
 - The UAE government portal for the Ramadan and holiday announcements,
-  and the Media Council's published standards. [S11][S12]
+  and the National Media Authority's (NMA) published standards. [S11][S12]
 
 ## What no tool gives the agent
 

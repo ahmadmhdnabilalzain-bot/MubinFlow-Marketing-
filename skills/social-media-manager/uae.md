@@ -40,9 +40,9 @@ consequences for a social media manager.
   advertising, to be in Arabic, with other languages allowed
   alongside. [S133] Check the compliance pack before relying on it for
   a given ad; organic captions are not ads, but offers and prices are.
-- A 2013 report of a National Media Council rule asked advertisers for
-  Modern Standard Arabic or the local dialect; treat it as historic.
-  [S134]
+- A 2013 report of a National Media Council (now the NMA) rule asked
+  advertisers for Modern Standard Arabic or the local dialect; treat it
+  as historic. [S134]
 - Traders must give accurate product and service information and
   avoid misleading practice. [S110]
 - Decide one caption, two captions or two accounts with

@@ -130,7 +130,7 @@ Every source used in this pack. Tags in the pack are source ids.
 - supports: a shot takes meaning from its neighbour
 ## S16
 - title: Advertising Guide
-- publisher: UAE National Media Council
+- publisher: UAE National Media Council (now the NMA)
 - url: https://assets.u.ae/api/public/content/895e103ca19241ba9cf15cbad70e86de?v=4ee13341
 - published: n.d.
 - retrieved: 2026-12-06

@@ -196,8 +196,8 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: P
 - supports: Firefly indemnity conditions and exclusions
 ## S42
-- title: UAE Media Council advertising guide
-- publisher: National Media Council via u.ae
+- title: UAE Media Council advertising guide (now the NMA)
+- publisher: National Media Council (now the NMA) via u.ae
 - url: https://assets.u.ae/api/public/content/895e103ca19241ba9cf15cbad70e86de?v=4ee13341
 - published: n.d.
 - retrieved: 2026-12-06

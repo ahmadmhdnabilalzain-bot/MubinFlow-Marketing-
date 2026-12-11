@@ -235,7 +235,7 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - supports: media content standards on religion and state symbols
 ## S51
 - title: Advertising Guide
-- publisher: National Media Council, via u.ae
+- publisher: National Media Council (now the NMA), via u.ae
 - url: https://assets.u.ae/api/public/content/895e103ca19241ba9cf15cbad70e86de?v=4ee13341
 - published: n.d.
 - retrieved: 2026-12-06
