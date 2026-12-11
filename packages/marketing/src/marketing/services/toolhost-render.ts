@@ -33,7 +33,8 @@ function mayRender(env: MarketingToolEnv, piece: string):
   MarketingToolAnswer | null {
   const { run } = env;
   const made: readonly string[] = MARKETING_RENDER_ARTIFACTS;
-  const row = marketingCatalogueEntry(run.task.artifact);
+  const row = run.task.artifact === "consult" ? undefined
+    : marketingCatalogueEntry(run.task.artifact);
   const mine = made.includes(run.task.artifact) && row?.producer
     === run.agent && run.task.agent === run.agent
     && run.task.key === piece && run.step.key === piece

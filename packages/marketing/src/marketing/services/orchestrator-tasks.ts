@@ -86,8 +86,13 @@ export async function marketingEnsureTask(store: MarketingStore,
       const runs = await tx.list(client, "agent-run",
         (x) => x.task === id);
       if (!runs.ok) return marketingRefuse("store-failed", runs.message);
+      const back = await tx.list(client, "consult", (c) =>
+        c.askerTask === id && c.state === "answered");
+      // A run that ended in a consult is no failed try: each answered
+      // consult gives the task its next run.
+      const given = back.ok ? back.records.length : 0;
       return decide(tx, client, got.record, got.version,
-        runs.records.length, retries, now);
+        Math.max(0, runs.records.length - given), retries, now);
     }
     const figures = await marketingFigureTodo(tx, client, s);
     const task: MarketingTask = { id, client, agent, artifact: s.artifact,

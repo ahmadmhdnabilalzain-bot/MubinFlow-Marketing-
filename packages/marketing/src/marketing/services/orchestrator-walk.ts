@@ -13,6 +13,7 @@ import {
 } from "./orchestrator-facts";
 import { marketingTakeBatch } from "./orchestrator-batch";
 import { marketingExpertApprovals } from "./queue-expert";
+import { marketingConsultSteps } from "./orchestrator-consult";
 import { marketingFigureSteps } from "./orchestrator-figures";
 import { marketingRoundsHold } from "./rounds-meter";
 import { marketingStepsOf, marketingTriggers } from "./orchestrator-steps";
@@ -81,6 +82,8 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
         s.steps.push(...await marketingFigureSteps(ports.store, client,
           period, at.instant));
       }
+      s.steps.push(...await marketingConsultSteps(ports.store, client,
+        period));
       const only = options.only;
       const inside = (x: { artifact: string }) =>
         only === undefined || only.includes(x.artifact);

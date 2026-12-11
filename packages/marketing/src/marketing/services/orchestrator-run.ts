@@ -71,6 +71,14 @@ async function failedRun(p: Ports, task: MarketingTask, why: string):
   await p.store.create(task.client, "agent-run", run);
 }
 
+/** A task that asked a colleague stays blocked on the consult: its run
+ * ending does not close it; the answer queues it again. */
+async function waitsForColleague(p: Ports, client: string, id: string) {
+  const t = await p.store.get(client, "task", id);
+  return t.ok && t.record.state === "blocked"
+    && t.record.blockedReason === "consult";
+}
+
 async function ask(p: Ports, tools: ReturnType<Deps["tools"]["forRun"]>,
   task: MarketingTask) {
   try {
@@ -107,7 +115,9 @@ async function run(p: Ports, d: Deps, s: MarketingStep,
     if (!c.ok) await tellOnce(p, client, r.run.id, "cost-not-kept");
   }
   const state = r.run.state === "done" ? "done" : "failed";
-  await marketingSetTask(p.store, client, task.id, state);
+  if (!await waitsForColleague(p, client, task.id)) {
+    await marketingSetTask(p.store, client, task.id, state);
+  }
   if (state === "failed") await tellOnce(p, client, task.id, "failed");
   return state;
 }

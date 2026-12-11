@@ -16,6 +16,9 @@ import {
 import {
   marketingToolEscalate, marketingToolPlatform, marketingToolTask,
 } from "./toolhost-misc";
+import {
+  marketingToolConsult, marketingToolConsultAnswer,
+} from "./toolhost-consult";
 import { marketingMemoryMakeAttempts } from "./make-attempts";
 import { MARKETING_MAKE_ROUTES } from "./make-routes";
 import { marketingToolAlarm, marketingToolNote } from "./toolhost-figures";
@@ -60,6 +63,8 @@ const TOOLS: Record<MarketingToolName,
   artifact_read: marketingToolRead, artifact_submit: marketingToolSubmit,
   review_record: marketingToolReview, signoff_decide: marketingToolDecide,
   release_request: marketingToolRelease, task_update: marketingToolTask,
+  consult: marketingToolConsult,
+  consult_answer: marketingToolConsultAnswer,
   escalate: marketingToolEscalate, platform_read: marketingToolPlatform,
   intake_read: marketingToolIntake, media_render: marketingToolRender,
   media_make: marketingToolMake, film_finish: marketingToolFinish,
