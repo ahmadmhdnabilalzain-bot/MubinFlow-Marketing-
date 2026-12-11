@@ -1,9 +1,8 @@
 # AI-generated video, voice and avatars
-
-Read when generating or cloning video, voice or presenters, or
-when a client asks for AI content. The agent can generate drafts and
-final clips with approved tools; a person gives consent for likeness, checks
-rights and makes the release.
+ Read when generating or cloning video, voice or presenters, or when a client
+asks for AI content. The agent can generate drafts and final clips with approved
+tools; the person pictured gives consent for likeness; rights are checked
+against the client's records; the client releases (release level, LEDGER 4a).
 
 Verified: 2026-12-06
 
@@ -44,7 +43,7 @@ count ([media-generation](../media-generation/SKILL.md), its
    others; the output is not a copy of existing work.
 6. **Disclose** as required (below).
 7. **Sign-off, then prepare for release**: the creative director signs it off;
-a person releases.
+the client releases (release level, LEDGER 4a).
 
 ## Disclosure and labels
 
@@ -89,12 +88,12 @@ policy only.
   scope, languages, length and ads. ElevenLabs lets people report
   voices used without consent and enforces its prohibited-use
   policy [S22].
-- Regulated sectors: for clinics, tax, finance and similar clients,
-  do not generate doctors, advisers, treatment results or
-  before-and-after images. Follow the order in SKILL.md: creative director
-  sign-off, client approval, regulator approval where the compliance pack says
-  so, then release by a person; escalate to the creative director and the
-  account manager (see [compliance](../compliance/SKILL.md)).
+- Regulated sectors: for clinics, tax, finance and similar clients, do not
+  generate doctors, advisers, treatment results or before-and-after images.
+  Follow the order in SKILL.md: creative director sign-off, client approval,
+  regulator approval where the compliance pack says so, then the client releases
+  (LEDGER 4a); escalate to the creative director and the account manager (see
+  [compliance](../compliance/SKILL.md)).
 - Avatar presenters: label them as AI; never present an AI avatar as
   a doctor, adviser or customer. Healthcare and tax clients: no
   AI person gives advice or a testimonial. [judgment]

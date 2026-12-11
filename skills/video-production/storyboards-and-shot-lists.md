@@ -93,8 +93,9 @@ consent ([ai-video.md](ai-video.md)).
 - Numbers: write the form the viewer will see (Western or Arabic-Indic
   digits) and keep one form per piece. [judgment]
 - Whether the lettering is shaped correctly on the finished frame is
-  `viewer-or-check`; the agent can check the stored text, a person
-  who reads Arabic confirms the picture.
+  `viewer-or-check`; the agent can check the stored text; the machine Arabic
+  check (`arabic-check`: OCR read-back, glyph shaping) and the
+  reader panel (`reader-panel`) check the picture.
 
 ### Motion graphics and animated text
 

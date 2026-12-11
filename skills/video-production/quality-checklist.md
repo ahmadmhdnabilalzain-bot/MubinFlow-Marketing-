@@ -78,7 +78,7 @@ client. Each item passes or fails on evidence; write the evidence
       posting time set.
 - [ ] Paid-partnership label set where a creator or sponsor applies.
 - [ ] UTM and tracking per the measurement pack.
-- [ ] Release by a named person, or the standing release that covers it,
+- [ ] Release by the client (LEDGER 4a), or the standing release that covers it,
 recorded; the agent has not posted
       alone unless the client's wider level allows it.
 

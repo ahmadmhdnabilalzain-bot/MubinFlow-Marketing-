@@ -36,7 +36,8 @@ Why: platform guidance is to test several hooks and to make the first
 seconds work without sound [S24][S25]. A gap hook suits a viewer with
 no reason to care; a direct claim suits a viewer who already buys
 ([decision-frameworks.md](decision-frameworks.md)). The date on the
-bag must be true on the shoot day: a person checks the object.
+bag must be true on the shoot day: the client confirms the date in
+writing, or the date is left off.
 
 ## 2. Frame once for two shapes (Daleel Home Care, website and Reel)
 
@@ -138,7 +139,7 @@ fps a 1/100 exposure fits. The 24 fps film look is a choice, not a
 need. Slow motion is its own clip, conformed, and the project does not
 mix rates. Turn Auto FPS off so the phone does not drop to 24 [S27].
 The mains frequency is [unverified]; a test clip settles it, checked by
-`viewer-or-check`.
+`viewer-av`.
 
 ## 7. Generate or shoot, from one photograph (Rimal Roastery)
 
@@ -194,7 +195,7 @@ process video may help.
 
 Why: a public apology video amplifies the complaint and ties the brand
 to facts not yet checked; the agent does not reply to a complaint
-without a person's release ([SKILL.md](SKILL.md), acting alone).
+without the client's release ([SKILL.md](SKILL.md), acting alone).
 Done when the customer has a named person and a time.
 
 ## 10. One cut or two for an English and Arabic audience (Rimal Roastery)

@@ -80,8 +80,8 @@ rule is stated flatly it is judgement from working practice.
 - Duplicates: for a product used up on camera (a pour, a cut, a
   spray), have three of the same, a clean one for each take.
   [judgment]
-- Hero props are checked by a person the day before: working,
-  clean, right version.
+- Hero props are checked the day before from a still read by
+  `viewer-frames`: working, clean, right version.
 
 ## Wardrobe and grooming
 
@@ -96,10 +96,10 @@ rule is stated flatly it is judgement from working practice.
 - Uniforms and name tags: current, clean, the right company name; a
   worn or old uniform on a brand-new campaign is a continuity
   fault.
-- Grooming: a person checks hair, hands and nails (clean hands carry
-  food, product and service videos), skin shine (matte powder for
-  hot lights and heat), and glasses (a reflection of the lamp; tilt
-  or change the lamp angle).
+- Grooming: a still read by `viewer-frames` checks hair, hands and nails (clean
+  hands carry food, product and service videos), skin shine (matte powder for
+  hot lights and heat), and glasses (a reflection of the lamp; tilt or change
+  the lamp angle).
 - Do two photographs of the final look (front, side) at the start; they
   are the reference for every later take.
 
@@ -117,8 +117,8 @@ they see.
   gets (sealed, or opened, not half).
 - **Labels and packaging**: the current version, with the correct
   lettering, claims and legal lines; no old stock; no mock-up. Check
-  the label text against the client's current artwork (a person
-  with the pack in hand, the agent against the file). Do not let a
+  the label text against the client's current artwork (`viewer-frames`
+  reads a still of the pack against the file). Do not let a
   generation model invent label lettering
   (`media-generation`, its `never-in-a-request.md`).
 - **State**: say whether the product is new, in use, half full or
@@ -166,7 +166,7 @@ Reflective surfaces show what is around them; control the surroundings.
 - Check each of these on a still at full size, not on the phone's
   small screen.
 
-## The set-and-product checklist (a person ticks, the agent reads it)
+## The set-and-product checklist (the crew ticks, the agent reads it)
 
 - Frame edge to edge: nothing unplanned; bins, wires, sockets gone.
 - Background: nothing touching the head; no readable private or
