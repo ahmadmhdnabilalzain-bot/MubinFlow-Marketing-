@@ -2,12 +2,11 @@
 
 ## What was built
 
-- `skills/copywriter/`: 39 Markdown files: `SKILL.md` (router), 10
-  playbooks, 15 frameworks, 1 template (`copy-deliverable`), 6 worked
-  examples across all four fixture clients, 3 checklists,
-  `uae.md`, `tools.md` and `sources.md` (70 sources).
-- `evals/copywriter/`: `scenarios.md` and `scenarios-2.md` (11
-  scenarios) and `rubric.md`.
+- `skills/copywriter/`: 66 Markdown files (counted in round 58):
+  `SKILL.md` (router), 17 playbooks, 31 frameworks, 2 templates, 8
+  worked examples, 4 checklists, `uae.md`, `tools.md` and `sources.md`
+  (121 sources). The first build was 39 files; later rounds grew it.
+- `evals/copywriter/`: 20 files of scenarios, questions and rubrics.
 
 ## Coverage map
 
@@ -39,8 +38,8 @@
 
 ## Checks
 
-- `node tools/validate-pack.mjs skills/copywriter`: PASS except the
-  accepted `sources.md` length failure.
+- `node tools/validate-pack.mjs skills/copywriter`: PASS (see the
+  round 58 section for the current run).
 - `node tools/check-lines.mjs`: PASS.
 
 ## What remains
@@ -53,13 +52,14 @@
   convention, Arabic spelling variants and hashtag conventions, flag
   commercial-use wording, sale-permit procedure, telemarketing and SMS
   details, and the status of dialect rules in advertising.
-- `sources.md` holds all 81 verified sources, so it exceeds the old
-  300-line file limit; the checker reports that one length failure.
+- `sources.md` is long because it holds every source; the checker
+  now passes its length rule.
 - Second pass: key figures re-read on opened pages (Dubai medical
   advertising standard, Gmail and Yahoo sender rules, WhatsApp template
   categories, responsive search ad limits, UAE consumer protection and
   public holidays pages); `SKILL.md` gained `## Acting alone`.
-- Arabic text in examples has not been reviewed by a native speaker.
+- Arabic text in examples has not been checked by a native reader;
+  the pack's Arabic checks were run by automated readers only.
 - No Arabic readability check exists in the pack; the English formula
   does not apply.
 
@@ -116,3 +116,28 @@ a native reviewer; TikTok's help article on creative best practices
 returned only a glossary. The full Pellegrino paper was not read, only
 its abstract; Radiocentre is a UK body and no UAE clearance page was
 found. The station-language mapping needs the media plan.
+
+## Finishing pass (round 58)
+
+- Router: every one of the 65 files under `skills/copywriter/` other
+  than `SKILL.md` is linked from `SKILL.md`; no link is dead.
+- Nothing removed: no file is covered by a newer judgement file.
+- Sources: all 121 entries in `sources.md` are cited by at least one
+  file; none removed.
+- `docs/standards/skill-matrix-copywriter.md` is version 3: each of
+  the 19 rows has a Taught in field naming the files that teach it.
+  No state changed, because no tool run changed. C14 (names and
+  taglines) and C16 (press and announcements) have no teaching file
+  and say so.
+- Lines in the pack that say a person reads, approves or checks
+  something, left unchanged and reported to the lead:
+  `playbooks/founder-led-scripts.md` line 45 ("A person reads the
+  take against the claims log"); `frameworks/arabic-address-gender.md`
+  lines 20 and 75 (a reviewer checks the address choice);
+  `checklists/arabic-review.md` line 57 (reviewer name and date, or
+  "not reviewed"); `evals/copywriter/scenarios-assessment.md` line 29
+  ("A person reads it"). Sign-off by the Creative Director is the
+  agency's own flow and is not counted here.
+- Checks: `validate-pack` PASS (13 checks); `check-lines` PASS; tool tests 638 of 644 pass, the 6 failures also fail on the base branch and are
+  outside this unit. Everything above was checked by
+  automated readers.

@@ -1,16 +1,19 @@
 # Skill matrix: the copywriter
 
-Version 2, 2026-12-11 (re-marked in round 49).
+Version 3, 2026-12-11 (round 58: a Taught in field per row, from
+the pack as it now stands; no state changed, since no tool run
+changed. Version 2: re-marked in round 49).
 Owner directions: `LEDGER.md` 4en (mastery, a
 measured proof per skill) and 4eo (websites only for web work). Shape
 and meaning of `built`: `skill-matrix-web.md`.
 
 ## How to read it
 
-The seven fields and the meaning of `built` are the same as in
-`skill-matrix-web.md`: a row is `built` only if its proof could be
-run today, with the tool named, and its pass line read from the
-output. Knowledge in a pack alone is at most `partly built`. Each pass
+The eight fields (the seven plus **Taught in**, the pack files that
+teach the skill, read for judgement; teaching is never proof) and the
+meaning of `built` are the same as in `skill-matrix-web.md`: a row
+is `built` only if its proof could be run today, with the tool
+named, and its pass line read from the output. Knowledge in a pack alone is at most `partly built`. Each pass
 line names its reference standard (technique only, `LEDGER.md` 4eh).
 
 Tools named here:
@@ -50,6 +53,9 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Pass line: lint finds zero stock tells in the three; 3 of 3 readers can say
   what the line promises. Reference: the Ogilvy and Bernbach published copy
   craft, and the Cannes Lions copy shortlist.
+- Taught in: frameworks/headlines-hooks-ctas.md (lines, CTAs),
+  frameworks/verbal-hooks-retention.md (the one hook list),
+  frameworks/static-ad-copy-formats.md, playbooks/paid-ad-copy.md
 - State: partly built
 - Backed by: skills/copywriter/frameworks/headlines-hooks-ctas.md,
   skills/copywriter/frameworks/verbal-hooks-retention.md,
@@ -70,6 +76,9 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Pass line: 3 of 3 readers pick the second writer's caption as the brand's from
   a set of three; lint finds zero tells. Reference: the Mailchimp and GOV.UK
   published voice guides, technique only.
+- Taught in: playbooks/brand-voice-and-messaging.md (voice sheet),
+  frameworks/british-house-style.md, frameworks/opening-situation.md
+  (restore a real voice), playbooks/mentoring-and-editing-writers.md
 - State: partly built
 - Backed by: skills/copywriter/playbooks/brand-voice-and-messaging.md,
   skills/copywriter/frameworks/british-house-style.md,
@@ -87,6 +96,9 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Pass line: every planted claim is held with its place; every claim left in the
   final has evidence in date; zero superlatives without proof. Reference: ASA
   CAP Code and UAE advertising rules as the pack cites them.
+- Taught in: frameworks/specificity-proof-claims.md,
+  frameworks/claim-research.md, frameworks/copy-rejections.md,
+  checklists/claims-and-policy.md
 - State: built
 - Backed by: packages/engine/src/marketing/preflight-claims.ts,
   packages/engine/tests/marketing/preflight.test.ts,
@@ -105,6 +117,9 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Pass line: zero held words left in the final; the licence line for the sector
   is present; each held word names its source. Reference: the regulators'
   published advertising rules, as written.
+- Taught in: frameworks/regulated-wording-by-regulator.md,
+  frameworks/policy-safe-wording.md, frameworks/sector-real-estate.md,
+  checklists/claims-and-policy.md
 - State: partly built
 - Backed by: skills/copywriter/frameworks/regulated-wording-by-regulator.md,
   skills/copywriter/frameworks/sector-real-estate.md,
@@ -126,6 +141,9 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Pass line: the copy check finds zero faults; every dialect word is attested or
   marked; 3 of 3 readers call it written, not translated. Reference: Gulf press
   and the pack's attested-usage rule.
+- Taught in: frameworks/arabic-craft.md, frameworks/arabic-address-gender.md,
+  playbooks/arabic-copy-and-transcreation.md,
+  checklists/arabic-review.md, checklists/arabic-calques-and-surfaces.md
 - State: partly built
 - Backed by: skills/copywriter/frameworks/arabic-craft.md,
   skills/copywriter/frameworks/arabic-address-gender.md,
@@ -149,6 +167,8 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Pass line: every protected term is kept exactly; the bilingual reader scores
   the idea equal in both, 4 of 5 or more. Reference: the transcreation method of
   translation bodies (ITI, ATA), technique.
+- Taught in: frameworks/localisation-transcreation.md,
+  playbooks/arabic-copy-and-transcreation.md, uae.md
 - State: partly built
 - Backed by: skills/copywriter/frameworks/localisation-transcreation.md,
   skills/copywriter/playbooks/arabic-copy-and-transcreation.md,
@@ -168,6 +188,10 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Pass line: the audit finds zero blocking faults; every claim has a source; 3
   of 3 readers finish it. Reference: Google's published helpful-content guidance
   and the NN/g web writing studies.
+- Taught in: playbooks/seo-article.md, playbooks/landing-page-copy.md,
+  frameworks/writing-for-search-and-ai.md,
+  frameworks/social-search-words.md,
+  playbooks/long-form-and-podcast-scripts.md
 - State: partly built
 - Backed by: skills/copywriter/playbooks/seo-article.md,
   skills/copywriter/frameworks/writing-for-search-and-ai.md,
@@ -187,6 +211,9 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Pass line: read time within 5 percent of the slot; the transcript of a spoken
   take differs from the script in zero protected words. Reference: the BBC and
   radio-centre published script practice.
+- Taught in: playbooks/video-and-reel-scripts.md, playbooks/creator-scripts.md,
+  playbooks/founder-led-scripts.md, playbooks/radio-copy.md,
+  frameworks/writing-for-screen.md, frameworks/verbal-hooks-retention.md
 - State: partly built
 - Backed by: skills/copywriter/playbooks/video-and-reel-scripts.md,
   skills/copywriter/playbooks/radio-copy.md,
@@ -206,6 +233,8 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Pass line: zero held items left; each message has its consent basis and an
   exit line; subject lines make no claim the body lacks. Reference: the UAE and
   KSA messaging rules the pack cites, as written.
+- Taught in: playbooks/email-and-whatsapp.md, playbooks/seasonal-copy.md,
+  frameworks/persuasion-and-manipulation.md
 - State: partly built
 - Backed by: skills/copywriter/playbooks/email-and-whatsapp.md,
   skills/copywriter/examples/rimal-ramadan-emails.md,
@@ -225,6 +254,8 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
   not in the repository on 2026-12-11).
 - Pass line: 5 of 5 visitor runs recover from each planted error without help.
   Reference: the GOV.UK and Material content design guidance.
+- Taught in: frameworks/ux-writing-and-content-design.md,
+  frameworks/readability-scanning-microcopy.md
 - State: not built
 - Backed by: skills/copywriter/frameworks/ux-writing-and-content-design.md,
   skills/copywriter/frameworks/readability-scanning-microcopy.md
@@ -241,6 +272,9 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Pass line: every planted fault is gone; word count down by at least 25
   percent; the point is kept per a second reader; lint finds zero. Reference:
   the Economist and Guardian published style guides.
+- Taught in: frameworks/editing-passes.md, playbooks/edit-proof-self-check.md,
+  frameworks/machine-text-marks.md, checklists/pre-handoff.md,
+  the taste pack's ai-tells.md (final pass)
 - State: partly built
 - Backed by: skills/copywriter/frameworks/editing-passes.md,
   skills/copywriter/playbooks/edit-proof-self-check.md,
@@ -259,6 +293,7 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Pass line: every dated line falls in its stated phase; none falls in the quiet
   window; iftar timing line opens after the stated hour. Reference: the
   published Umm al-Qura and Gulf moon-sighting practice, as the pack states it.
+- Taught in: uae.md (calendar, price wording), playbooks/seasonal-copy.md
 - State: built
 - Backed by: packages/engine/src/marketing/gulf-calendar-check.ts,
   packages/engine/tests/marketing/gulf-calendar-ramadan.test.ts,
@@ -277,6 +312,9 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Pass line: every proof point has a dated source; each piece states the
   proposition; lint finds zero tells. Reference: IPA effectiveness briefing
   practice, technique only.
+- Taught in: frameworks/awareness-stages.md, frameworks/voice-of-customer.md,
+  frameworks/copy-structures.md, frameworks/opening-situation.md,
+  playbooks/assess-new-client.md, templates/assessment-copy.md
 - State: partly built
 - Backed by: skills/copywriter/frameworks/awareness-stages.md,
   skills/copywriter/frameworks/voice-of-customer.md,
@@ -298,6 +336,9 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Pass line: zero names with a sensitive or shifted meaning in a Gulf country;
   zero exact clashes in the register search; each line read back with one
   meaning. No legal view is given.
+- Taught in: frameworks/headlines-hooks-ctas.md (lines),
+  playbooks/brand-voice-and-messaging.md; no file teaches naming
+  or taglines as a craft yet
 - State: not built
 - Backed by: packages/engine/src/marketing/lexicon-sensitive.ts
 - Gap: no naming playbook in the pack, no register search tool, a short
@@ -313,6 +354,9 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Pass line: zero fields over their limit; each fault names its place; Arabic
   fields keep the stated margin. Reference: the platforms' own published field
   limits, as the table dates them.
+- Taught in: playbooks/paid-ad-copy.md (variant matrix, limits),
+  frameworks/static-ad-copy-formats.md, frameworks/testing-copy.md,
+  tools.md (copy fields)
 - State: built
 - Backed by: packages/delivery-profiles/src/copy-check.ts,
   packages/delivery-profiles/src/copy-data.ts,
@@ -332,6 +376,8 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Pass line: every fact has a source and a date; protected terms are exact in
   both; the panel passes both. Reference: the CIPR and PRCA published practice,
   technique only.
+- Taught in: none: no file teaches press releases or announcements; only
+  frameworks/specificity-proof-claims.md covers the claims in one
 - State: not built
 - Backed by: packages/engine/src/marketing/preflight-claims.ts,
   packages/engine/src/marketing/arabic-compare.ts
@@ -348,6 +394,10 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
   and 1440 px, and layout-check for scenes.
 - Pass line: zero overflowing or clipped lines in either language at both
   widths.
+- Taught in: templates/copy-deliverable.md,
+  frameworks/copy-patterns-at-scale.md,
+  playbooks/product-descriptions.md, playbooks/social-captions.md,
+  checklists/pre-handoff.md
 - State: partly built
 - Backed by: skills/copywriter/templates/copy-deliverable.md,
   skills/copywriter/examples/sahaab-landing-page.md,
@@ -365,6 +415,8 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Measured by: admath-test tests: sample size and verdict.
 - Pass line: sample size equals the hand calculation; a result below the sample
   gets no verdict. Reference: NIST test formulae as the pack quotes them.
+- Taught in: frameworks/testing-copy.md, playbooks/paid-ad-copy.md (one
+  variable per variant)
 - State: partly built
 - Backed by: packages/engine/src/marketing/admath-test.ts,
   packages/engine/tests/marketing/admath-test.test.ts,
@@ -381,6 +433,9 @@ Built: 3 rows. Partly built: 13. Not built: 3. Rows: 19.
 - Measured by: preflight, taste lint and the sector sheet.
 - Pass line: zero held words left; zero tells; each advert uses the sector's
   sheet vocabulary.
+- Taught in: frameworks/sector-fmcg.md, frameworks/sector-government.md,
+  frameworks/sector-hospitality.md, frameworks/sector-luxury.md,
+  frameworks/sector-real-estate.md, evals/copywriter/rubric-sectors.md
 - State: partly built
 - Backed by: skills/copywriter/frameworks/sector-fmcg.md,
   skills/copywriter/frameworks/sector-government.md,
