@@ -7,13 +7,23 @@ import { ocrWords } from "./ocr";
 import { tokenise } from "./normalise";
 import { readBackImage } from "./readback";
 import { scanPage, type Block, type ScanResult } from "./page-scan";
+import { blur, bringIn, capture, focusIn, readyToCapture,
+  settle } from "./page-settle";
 import type { Finding, SizeResult } from "./types";
 
 export type PageInput = { url?: string; html?: string; file?: string };
 export type PageCheck = {
   findings: Finding[]; sizes: SizeResult[]; crops: Map<string, Buffer>;
   blocks: number; texts: string[];
+  /** Option, placeholder and control text, read from the DOM. */
+  formTexts: string[];
+  /** Blocks found past the cap, and so not read. */
+  cut: number;
+  /** Plain-words notes on what could not be read, for the report. */
+  notes: string[];
 };
+
+export const DEFAULT_MAX_BLOCKS = 40;
 
 /** `expectedFamily` is the font's own family name (what the browser
  *  reports for the face it drew with), not the CSS alias. */
@@ -21,6 +31,10 @@ export type PageOptions = {
   expectedFamily?: string; images?: boolean;
   /** Read each block back by OCR; off when no OCR data is cached. */
   read?: boolean;
+  /** Most blocks read on a page; the rest are counted, not read. */
+  maxBlocks?: number;
+  /** Wait after fonts load, for entry animations, in ms. */
+  settleMs?: number;
 };
 
 const AR_WORD = /[ء-ي]{2,}/;
@@ -33,7 +47,6 @@ async function load(page: Page, i: PageInput): Promise<void> {
     assertLocal(i.url as string);
     await page.goto(i.url as string, { waitUntil: "load" });
   }
-  await page.evaluate("document.fonts.ready.then(() => true)");
 }
 
 function signFindings(b: Block): Finding[] {
@@ -75,9 +88,28 @@ async function faceFindings(page: Page, b: Block,
       selector: `[data-ac-id="${b.id}"]` } }];
 }
 
+type Read = { s?: SizeResult; f: Finding[]; note?: string };
+
+/** Put the block where a screenshot can see it; null when it is
+ *  not shown (off screen and nothing focuses it into view). */
+async function reveal(page: Page, b: Block): Promise<boolean> {
+  const sel = `[data-ac-id="${b.id}"]`;
+  if (b.off) return b.focusable && await focusIn(page, sel);
+  await bringIn(page, sel);
+  return true;
+}
+
 async function readBlock(page: Page, b: Block,
-  crops: Map<string, Buffer>): Promise<{ s: SizeResult; f: Finding[] }> {
-  const png = await page.locator(`[data-ac-id="${b.id}"]`).screenshot();
+  crops: Map<string, Buffer>): Promise<Read> {
+  if (!await reveal(page, b)) return { f: [],
+    note: `block ${b.id} is not shown (off screen, not focusable)` };
+  let png: Buffer;
+  try {
+    png = await capture(page, `[data-ac-id="${b.id}"]`);
+  } catch {
+    return { f: [], note: `block ${b.id} could not be captured` };
+  }
+  if (b.off) await blur(page);
   const size = Math.round(b.fontSize);
   const rb = await readBackImage(png, b.text, size, crops);
   for (const f of rb.findings) {
@@ -113,27 +145,51 @@ async function imageFindings(page: Page, scan: ScanResult,
   return out;
 }
 
+/** The same page gives the same findings: order never depends on
+ *  where a block sits in the source. */
+function canonical(res: PageCheck): void {
+  const key = (f: Finding) => `${f.kind}|${f.where.span}|`
+    + `${f.where.size ?? 0}|${f.message}`;
+  res.findings.sort((a, b) => key(a).localeCompare(key(b)));
+  res.sizes.sort((a, b) => a.size - b.size || a.words - b.words
+    || a.read - b.read);
+  res.texts.sort();
+  res.formTexts.sort();
+}
+
+async function checkBlock(page: Page, b: Block, o: PageOptions,
+  res: PageCheck): Promise<void> {
+  res.findings.push(...signFindings(b));
+  if (b.form) { res.formTexts.push(b.text); return; }
+  res.texts.push(b.text);
+  if (b.off && !b.focusable) { res.notes.push(
+    `block ${b.id} is not shown (off screen, not focusable)`); return; }
+  if (!b.off) res.findings.push(...await faceFindings(page, b, o));
+  if (o.read === false) return;
+  const r = await readBlock(page, b, res.crops);
+  if (r.note) res.notes.push(r.note);
+  if (r.s) res.sizes.push(r.s);
+  res.findings.push(...r.f);
+}
+
 export async function checkPage(i: PageInput,
   o: PageOptions = {}, shared?: Browser): Promise<PageCheck> {
   const browser = shared ?? await launch();
   try {
     const page = await browser.newPage();
     await load(page, i);
-    const scan = await page.evaluate(scanPage);
+    await settle(page, o.settleMs);
+    const scan = await page.evaluate(scanPage,
+      { max: o.maxBlocks ?? DEFAULT_MAX_BLOCKS });
     const res: PageCheck = { findings: [], sizes: [],
-      crops: new Map(), blocks: scan.blocks.length,
-      texts: scan.blocks.map((b) => b.text) };
-    for (const b of scan.blocks) {
-      res.findings.push(...signFindings(b),
-        ...await faceFindings(page, b, o));
-      if (o.read === false) continue;
-      const r = await readBlock(page, b, res.crops);
-      res.sizes.push(r.s);
-      res.findings.push(...r.f);
-    }
+      crops: new Map(), blocks: scan.blocks.length, texts: [],
+      formTexts: [], cut: scan.cut, notes: [] };
+    await readyToCapture(page);
+    for (const b of scan.blocks) await checkBlock(page, b, o, res);
     if (o.images !== false && o.read !== false) {
       res.findings.push(...await imageFindings(page, scan, res.crops));
     }
+    canonical(res);
     return res;
   } finally {
     if (!shared) await browser.close();

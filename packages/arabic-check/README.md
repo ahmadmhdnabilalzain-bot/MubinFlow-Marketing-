@@ -89,3 +89,19 @@ OCR language data (`tessdata_fast`, Apache-2.0) is fetched by the
 `data` script into `.cache/`, which git ignores. Fonts come from
 vector-kit's loader into its own `.cache/`. A test that needs either
 skips with a reason when it is absent; the rest run.
+
+## Page reading (round 51)
+
+- A page is settled before it is read: fonts, reduced motion, a timed
+  settle (`settleMs`, 600 ms), then finite animations are finished.
+  Each block is scrolled into view before its picture is taken.
+- Blocks placed off screen until focused (skip links) are focused,
+  read, then released. An off-screen block that cannot be focused is
+  not shown, and is listed under Limits, not reported as unread.
+- At most `maxBlocks` blocks are read a page (default 40,
+  `--max-blocks` on the command line). Blocks past it are counted and
+  stated under Limits.
+- Options, placeholders and control text are read from the DOM and
+  checked by shaping (give `font`), not by OCR.
+- OCR learning is off and findings are put in a fixed order, so the
+  same page gives the same findings in any source order.

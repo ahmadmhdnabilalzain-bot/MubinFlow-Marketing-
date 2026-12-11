@@ -2,7 +2,8 @@
 import { readFileSync } from "node:fs";
 import { ensureFont } from "@payroll/marketing-vector-kit";
 import { hasOcrData, missingReason } from "./data";
-import { checkPage, type PageInput, type PageOptions } from "./page";
+import { checkPage, DEFAULT_MAX_BLOCKS, type PageInput,
+  type PageOptions } from "./page";
 import { readBackImage, readBackText, DEFAULT_SIZES } from "./readback";
 import { digitFindings, directionFindings,
   punctuationFindings } from "./rules";
@@ -67,7 +68,7 @@ export function decide(findings: Finding[], sizes: SizeResult[],
 }
 
 type Acc = { findings: Finding[]; sizes: SizeResult[];
-  crops: Map<string, Buffer> };
+  crops: Map<string, Buffer>; limits: string[] };
 
 async function addText(i: CheckInput, a: Acc, ocr: boolean,
   digits: DigitSet): Promise<void> {
@@ -87,7 +88,15 @@ async function addPage(i: CheckInput, a: Acc, ocr: boolean,
   digits: DigitSet): Promise<void> {
   const pc = await checkPage(i.page as PageInput,
     { ...i.pageOptions, read: ocr });
+  const shaper = i.font ? await loadShaper(i.font) : undefined;
   pc.texts.forEach((t) => a.findings.push(...textFindings(t, digits)));
+  // Controls are not drawn for a screenshot: shape their text instead.
+  pc.formTexts.forEach((t) => a.findings.push(
+    ...textFindings(t, digits, shaper)));
+  if (pc.cut > 0) a.limits.push(`${pc.cut} block(s) past the cap of `
+    + `${i.pageOptions?.maxBlocks ?? DEFAULT_MAX_BLOCKS} were not read; `
+    + `raise pageOptions.maxBlocks (--max-blocks) to read them`);
+  a.limits.push(...pc.notes);
   a.findings.push(...pc.findings);
   a.sizes.push(...pc.sizes);
   pc.crops.forEach((v, k) => a.crops.set(k, v));
@@ -95,7 +104,8 @@ async function addPage(i: CheckInput, a: Acc, ocr: boolean,
 
 export async function runCheck(i: CheckInput): Promise<Checked> {
   const digits = i.digits ?? "western";
-  const a: Acc = { findings: [], sizes: [], crops: new Map() };
+  const a: Acc = { findings: [], sizes: [], crops: new Map(),
+    limits: [...LIMITS] };
   const ocr = hasOcrData();
   if (i.text !== undefined) await addText(i, a, ocr, digits);
   if (i.png && ocr) {
@@ -107,5 +117,5 @@ export async function runCheck(i: CheckInput): Promise<Checked> {
   if (i.page) await addPage(i, a, ocr, digits);
   const { verdict, reasons } = decide(a.findings, a.sizes, ocr);
   return { result: { verdict, reasons, findings: a.findings,
-    readBack: a.sizes, limits: LIMITS }, crops: a.crops };
+    readBack: a.sizes, limits: a.limits }, crops: a.crops };
 }
