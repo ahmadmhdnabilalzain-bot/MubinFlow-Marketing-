@@ -43,8 +43,8 @@ back-translation and two dated Gulf sources are on the sheet.
   test: passes at 16 pixels with the dot placed apart, and at 24, 32
   and 80. Views: one colour holds; reversed holds; blurred keeps
   the shared stem; found on the shelf. Mock-ups: proposal cover,
-  email signature, glass door vinyl. Weakest point: the vinyl maker's minimum line weight is not
-  yet known.
+  email signature, glass door vinyl. Weakest point: the vinyl maker's minimum line
+  weight is not yet known.
 - Route B, the plain monogram: a "T" monogram in a square with the
   Arabic wordmark beside it. Cleaner, but more common. Colours: navy
   on cream, mono and reverse tested, contrast 14.1 to 1. Size test:
