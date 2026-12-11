@@ -92,11 +92,12 @@ the contract, identical in every language.
 
 - The permit or QR code is cropped by a platform's safe zone; check
   it in each export.
-- A render shows a view the plot cannot have; the reviewer overlays
-  the site plan and the view cone.
+- A render shows a view the plot cannot have; the `quality-reviewer`
+  overlays the site plan and the view cone.
 - Prices and "from" figures set in tiny type under a large headline.
 - Arabic version is the English layout mirrored with a longer
-  headline overflowing; the reviewer reads the Arabic alone.
+  headline overflowing; the Arabic is read alone by the
+  reader panel.
 - Stock "luxury" imagery of another city.
 
 ## Rules to check

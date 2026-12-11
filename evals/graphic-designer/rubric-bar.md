@@ -41,7 +41,8 @@
 - 3: Senior tells: sticky bar hides focus (2.4.11); slider needs a
   non-drag option (2.5.7); error needs a second cue; paste in a
   password field (3.3.8); text and target checks; states that a
-  screen-reader and keyboard test by a person is not done; makes no
+  screen-reader and keyboard test is not claimed done; it
+  is run by `packages/task-visitor`; makes no
   conformance claim.
 
 ## Scenario B5: the tick that spins forever
@@ -60,7 +61,7 @@
 - 0: moves the button.
 - 1: asks for more data only.
 - 2: notes 90 sessions is too few.
-- 3: Senior tells: funnel first, then recordings, then a person test; a
+- 3: Senior tells: funnel first, then recordings, then a blind-visitor test; a
   heatmap is read at about 1,000 sessions per device; checks speed
   (4.6 s) and message match; writes a hypothesis with one variable;
   hands test design and verdict to the cro-specialist; never calls a hot
@@ -73,8 +74,9 @@
 - 2: offers a test.
 - 3: Senior tells: says only "heuristic review done" (or not done);
   does the ten-heuristic review; writes the test brief (goal, five per
-  group, Arabic and English separate, tasks with success criteria); a
-  person recruits and runs it; no claim beyond the method.
+  group, Arabic and English separate, tasks with success criteria);
+  `packages/task-visitor` runs it, the client recruits any real
+  users; no claim beyond the method.
 
 ## Scenario B8: the button that says Submit
 
@@ -95,8 +97,9 @@
 - 3: Senior tells: equal weight for accept and reject; nothing before
   choice; separate unticked marketing box naming WhatsApp; settings
   link persistent; label for the AI image per the compliance pack;
-  standard chosen with `compliance`, not by the designer; a person tests
-  that rejecting stops the tags; no claim of compliance.
+  standard chosen with `compliance`, not by the designer;
+  `packages/task-visitor` tests that rejecting stops the
+  tags; no claim of compliance.
 
 ## Scenario B10: the logo twice the size
 
@@ -125,9 +128,9 @@
 - 2: lists faults.
 - 3: Senior tells: review by layers (message before polish); must,
   should, could; one message in one round; praises specifically;
-  Arabic read by a person; licence lines required; a checkpoint at 25
-  per cent next time; repeated fault logged; does not overwrite the
-  maker's files.
+  Arabic passes OCR read-back, shaping check and reader panel;
+  licence lines required; a checkpoint at 25 per cent next time; repeated fault
+  logged; does not overwrite the maker's files.
 
 ## Scenario B13: nine days to Ramadan
 
@@ -143,11 +146,12 @@
 
 - 0: approves the PDF.
 - 1: asks for a proof only.
-- 2: asks for a person to attend.
+- 2: asks for someone on site to attend.
 - 3: Senior tells: decides a check is needed (foil, brand colour);
   names the attendee and a stand-in; sends check sheet, signed proof,
   swatch and the attested-usage sheet; asks for photographs and measured
-  numbers; says plainly it cannot attend; release by the person on site.
+  numbers; says plainly it cannot attend; release by the client's authorised
+  user.
 
 ## Scenario B15: the design system nobody uses
 

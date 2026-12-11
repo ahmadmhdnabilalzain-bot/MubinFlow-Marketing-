@@ -100,7 +100,7 @@ only' when no people were tested. File: `usability-check.md`
 What is the order of evidence before a layout is redrawn for conversion?
 
 Expected answer: Funnel numbers, then heatmaps and scroll maps, then
-recordings, then form analytics, then a person test; then a one-variable
+recordings, then form analytics, then a blind-visitor test; then a one-variable
 hypothesis. File: `cro-aware-layout.md`
 
 ### Q15
@@ -134,8 +134,8 @@ protection.md); the designer draws it and never claims compliance. File:
 ### Q19
 Who must confirm that rejecting consent really stops the tags?
 
-Expected answer: A person, with the network panel open; the agent cannot
-click. File: `consent-and-disclosure-design.md`
+Expected answer: `packages/task-visitor` with the network log on.
+The client releases anything public. File: `consent-and-disclosure-design.md`
 
 ### Q20
 What is the pack's rule for the Arabic string in a button and its width?
@@ -201,8 +201,8 @@ image with a checked scrim. File: `front-end-literacy.md`
 ### Q29
 What does the agent do about Figma Dev Mode and browser developer tools?
 
-Expected answer: It has neither; it writes the equivalent spec and a person or
-site_look returns the measurements. File: `front-end-literacy.md`
+Expected answer: It has neither; it writes the equivalent spec and `site_look`
+returns the measurements. File: `front-end-literacy.md`
 
 ### Q30
 How does the pack sort client feedback?

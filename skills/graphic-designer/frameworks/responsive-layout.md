@@ -96,11 +96,12 @@ is the layout system the designer hands over.
   variants hold the band changes.
 - Canva: no real breakpoints; make one template per ratio
   (`template-system.md`). Do not claim responsive behaviour in Canva.
-- The agent: writes the table and the frames' specification; a person
-  or a builder runs the design tool; `site_look` (view `mobile`) reads
+- The agent: writes the table and the frames' specification; a builder
+  runs the design tool; `site_look` (view `mobile`) reads
   a live page at phone width and reports weight, load and layout facts.
-- Not available: a real-device lab. Ask the web-developer pack or the
-  client for a person to check on two phones and one tablet.
+- Not available: a real-device lab. Use `site_look` at phone, tablet
+  and desktop widths and `packages/site-judge`; say the real-device
+  gap in the report.
 
 ## Worked example (Sahaab Skin Clinic booking page)
 

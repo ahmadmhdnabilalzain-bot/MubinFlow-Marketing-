@@ -59,8 +59,9 @@ printer's spec sheet.
 12. Send with a cover note: files, size, quantity, finish list,
     profile used and anything unusual. Ask for a proof before the run.
 13. Check the proof against the file: colour, finish, trim, panel
-    order. Done when the person releasing prints their name on the
-    proof record. Nothing goes to press without a person's release.
+    order. Done when the client's authorised user releases (release
+    level, LEDGER 4a) and prints their name on the proof record.
+    Nothing goes to press without the client's release.
 
 ## The ten questions for the printer
 
@@ -90,9 +91,10 @@ printer's spec sheet.
 ## Quality gate
 
 Preflight clean; ten answers in writing; converted colours recorded;
-Arabic read by a person; finishes layered; proof signed against the
-file; job folder holds the PDF, the report, the printer's reply and the
-proof record. Use the pre-hand-off checklist.
+Arabic passes OCR read-back, shaping check and reader panel; finishes
+layered; proof released by the client against the file; job folder
+holds the PDF, the report, the printer's reply and the proof record.
+Use the pre-hand-off checklist.
 
 ## Output
 

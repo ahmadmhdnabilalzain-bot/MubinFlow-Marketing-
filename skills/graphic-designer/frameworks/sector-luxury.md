@@ -84,7 +84,7 @@ the Loro Piana case [S83].
 - Clutter: three claims, a badge and an offer around a hero product.
 - Discount language or flash colours in a gifting layout.
 - Stock "Arabian" ornament: arches, lanterns and gold stars on any
-  brand. Reviewer asks: whose idea is this?
+  brand. The `quality-reviewer` asks: whose idea is this?
 - Calligraphy used as a pattern without credit or meaning.
 - A low-resolution product cut-out on a boutique screen.
 - Pale type on cream passing the eye but not the 4.5:1 test.

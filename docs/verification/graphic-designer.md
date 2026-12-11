@@ -129,3 +129,10 @@ contract's template and example map tests, all by automated readers
 and tools; no claim is made that a person checked anything. The two
 content-calendar map tests fail before and after this change and
 belong to another unit.
+
+## Round 60 person-line sweep
+
+Checks that waited for a person now name an automated reader or tool
+(`arabic-check`, `reader-panel`, `task-visitor`, `site-look`,
+`image-score`). Releases are the client's (LEDGER 4a). Checked by
+automated readers; no claim is made that a person checked anything.
