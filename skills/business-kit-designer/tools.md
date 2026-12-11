@@ -34,21 +34,33 @@ Libraries are only those under MIT, ISC, BSD or Apache-2.0.
   bidirectional text ordered by the renderer. This is the route for
   the two builds in [find the direction](playbooks/find-the-direction.md)
   and for the final profile and card.
-- Which renderer: the build plan trials Takumi, a layout engine that
-  renders HTML and CSS to images and paged PDF without a headless
-  browser and shapes text with HarfRust [S72]; if the trial fails,
-  the fallback is Paged.js, which turns an HTML document into
-  print-ready PDF in our own Chromium [S74]. The package README
-  states which one shipped and what it cannot do. Read it before
-  the first render on a job; do not assume from this file.
-- Print step: the renderer gives pages; CMYK, bleed and crop marks
-  come from the print step (`pdf-lib` and the brand kit's print
-  code) unless the README says the renderer now does them. A PNG or
-  an RGB PDF from the renderer is a proof, never a print file.
-- Justified Arabic: the writer can fill a justified Arabic column by
-  kashida at ranked joins, a method taken from an open library and
-  written in our own code [S73]. It is off unless you ask for it per
-  block. When to ask, the limits and how to read the page are in
+- Which renderer: Takumi, a layout engine that renders HTML and CSS
+  to images and paged PDF without a headless browser and shapes text
+  with HarfRust [S72]. The package README records the trial as
+  passed, with Paged.js in our own Chromium as the route had it
+  failed [S74]. Re-read the README before the first render on a job:
+  it lists what shipped and the limits found.
+- What it exposes: `bilingualProfile` (a two-page A4 profile PDF,
+  English then Arabic), `cardPdf`, `cardPng`, `letterheadPdf`,
+  `withBleedAndMarks`, and `justify` and `justifyParagraph` for
+  kashida.
+- Print step: the renderer has no bleed, crop marks or CMYK.
+  `withBleedAndMarks` (pdf-lib) adds bleed in the ground colour and
+  crop marks. No CMYK file comes from this path: a piece that must
+  go to press in CMYK goes through the brand kit's print code and
+  the outline route, or the printer converts by its own sheet. Say
+  which in the hand-off; a PNG or RGB PDF is a proof.
+- Limits recorded by the trial: one Latin face and one Arabic face
+  per piece; the registered fonts are Bold only, so a direction that
+  needs a light or regular weight must have the font added first;
+  `align-items: flex-end` lays out differently in the PNG and PDF
+  engines, so pieces use `stretch` and `text-align`; the HTML profile
+  pages are not yet the kit's default profile writer.
+- Justified Arabic: `justifyParagraph` fills a justified Arabic
+  column by kashida at ranked joins, a method taken from an open
+  library and written in our own code [S73]. It runs only where you
+  call it. When to call it, its `bars` and `short` results and the
+  limits are in
   [Arabic setting and kashida](frameworks/arabic-setting-and-kashida.md).
 - How to read its result: open the rendered file, not the HTML.
   Look for an unshaped or fallback-font run, a mixed line in the

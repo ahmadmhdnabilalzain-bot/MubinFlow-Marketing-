@@ -81,7 +81,7 @@ joins instead of spreading the stretch across all of them [S71]. The
 writer's kashida routine follows the method of an open library that
 finds candidate points and gives each a priority from the text
 alone, before any font is involved; the caller then decides how many
-to use [S73]. The rules it works from, and that you check by eye:
+to use [S73]. The rules of the craft, which you check by eye:
 
 - Only at a real connection: never after a letter that does not join
   forward (such as dal, reh and waw), and never across a zero-width
@@ -101,22 +101,42 @@ to use [S73]. The rules it works from, and that you check by eye:
 Our working limits, to be judged on the rendered page [judgment]:
 at most one kashida in a word; none in a word of two letters; none
 in the company's name, a person's name or any word of the mark;
-no single kashida longer than about one and a half times the width
-of the widest letter in the line; fill what remains with word
-spaces, and if the spaces then exceed about one and a half times
-their normal width, set that paragraph ragged instead.
+what the bars cannot fill is left short, never forced by wide
+spaces or tracking; a paragraph that needs forcing is set ragged.
 
-## Tatweel is a character, kashida is a drawing
+## How our writer does it, and what that costs
 
-The tatweel (U+0640) is a letter-like character of fixed width that
-sits in the text between two joined letters [S71]. Typing it changes
-the text itself: search, copy and a data-sheet comparison then see a
-different word. So:
+The kashida routine in `packages/business-kit` (`justifyParagraph`)
+wraps the paragraph, leaves the last line alone, and stretches each
+other line by adding tatweel characters at ranked joins: after
+seen-family letters first, then the join before a word's last
+letter, then toothed letters, then the rest; never inside lam-alef;
+every word gets one before any word gets a second. It returns, per
+line, the text, the number of bars added and a `short` flag when the
+allowed joins could not reach the measure. It does not fake the
+rest.
 
+The tatweel (U+0640) is a character of fixed width that sits in the
+text between two joined letters [S71]. Using it has consequences:
+
+- Stretch comes in steps of one bar, so a line can end slightly
+  under the measure. A `short` line is honest; many of them in one
+  column mean the measure is wrong for the text. Set it ragged.
+- The routine does not know a name from any other word. If the
+  rendered line shows a bar in the company's name, a person's name
+  or a word of the mark, take that paragraph out of justification
+  or re-break it so the name sits on the last line.
+- It may give a word a second or third bar when a line is very
+  loose. Two bars in one word is the sign: narrow the gap by
+  re-breaking or set the paragraph ragged.
+- The PDF's text now holds tatweel. Copying or searching a
+  stretched word in the PDF can miss. Keep kashida out of any line
+  a reader may copy: names, addresses, numbers, email.
 - The data sheet and `copy-deliverable` hold clean text with no
-  tatweel. Elongation is added at layout time only.
-- A name copied from a licence that already contains a tatweel is
-  kept exactly as the licence shows it, and the status notes it.
+  tatweel; stretch is added at layout time only, never typed into
+  the source. A name whose licence spelling already contains a
+  tatweel is kept exactly as the licence shows it, and the status
+  notes it.
 - The read-back strips tatweel before comparing, so a justified
   column still matches its source. A contact line is compared to
   the sheet character for character, tatweel included.
@@ -133,6 +153,9 @@ at thumbnail size.
   the measure [S71].
 - Find every kashida in a heading or a name. There should be none
   that the identity did not draw.
+- Read the routine's own result: the bars per line and each `short`
+  flag. No word with two bars; no more than one line in four short
+  [judgment].
 - Check each mixed line (digits, Latin words, brackets, a
   percentage sign) for order.
 - Read the `arabic-check` report. "Passed" means the words came
