@@ -71,9 +71,10 @@ describe("held leads", () => {
     expect(l.held).toHaveLength(1);
     expect(l.held[0].reasons[0]).toMatch(/disposable/);
     const id = a.id;
-    expect(await r.crm.releaseLead(CLIENT, id)).toMatchObject({ ok: true });
+    expect(await r.crm.releaseLead(r.cap, CLIENT, id))
+      .toMatchObject({ ok: true });
     expect((await r.crm.heldLeads(CLIENT) as any).held).toEqual([]);
-    expect(await r.crm.releaseLead(CLIENT, id))
+    expect(await r.crm.releaseLead(r.cap, CLIENT, id))
       .toMatchObject({ ok: false, code: "not-found" });
     expect(r.seen).toHaveLength(0);
   });

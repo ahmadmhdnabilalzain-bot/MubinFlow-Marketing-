@@ -4,11 +4,13 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import {
-  marketingOk, marketingParse, marketingRefuse,
+  marketingHolds, marketingOk, marketingParse, marketingRefuse,
 } from "@payroll/marketing/marketing";
 import type { Ans } from "./call";
 import type { CrmCtx } from "./ctx";
+import { LeadInput } from "./lead";
 import { screen } from "./screen";
+import { send } from "./write";
 
 const Plain = z.string().max(120).regex(/^[^\r\n]*$/);
 const Input = z.strictObject({
@@ -43,10 +45,20 @@ export async function heldLeads(ctx: CrmCtx, client: string):
     lead: h.lead })) });
 }
 
-/** The client's decision: the lead leaves the held list, whole. */
-export async function releaseLead(ctx: CrmCtx, client: string,
-  id: string): Ans<object> {
+/** The client's decision: the lead leaves the held list, whole. A
+ * lead that `writeLead` held is written now, with the worker
+ * capability; one that was only screened is handed back. */
+export async function releaseLead(ctx: CrmCtx, cap: unknown,
+  client: string, id: string): Ans<object> {
+  if (!marketingHolds(cap, "worker")) return marketingRefuse(
+    "not-permitted", "the action worker alone releases");
   const h = await ctx.held.take(client, id);
-  return h ? marketingOk({ id, lead: h.lead })
-    : marketingRefuse("not-found", "no held lead with that id");
+  if (!h) return marketingRefuse("not-found",
+    "no held lead with that id");
+  if (h.write === undefined) return marketingOk({ id, lead: h.lead });
+  const p = marketingParse(LeadInput, h.write, "invalid-input");
+  if (!p.ok) return p;
+  const a = await send(ctx, client, p.value, h.write);
+  if (!a.ok) await ctx.held.add(h);
+  return a.ok ? marketingOk({ ...a, heldId: id, released: true }) : a;
 }
