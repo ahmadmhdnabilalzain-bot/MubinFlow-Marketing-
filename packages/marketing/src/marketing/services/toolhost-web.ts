@@ -15,7 +15,12 @@ import {
   marketingOk, marketingRefuse, type MarketingStoreOps,
 } from "../ports";
 import { marketingAuditMove } from "./toolhost-moves";
-import { marketingWebWhy, MARKETING_WEB_HOW } from "./toolhost-web-allow";
+import {
+  marketingWebOwnSite, marketingWebWhy, MARKETING_WEB_HOW,
+} from "./toolhost-web-allow";
+import {
+  marketingWebGlance, marketingWebGlanceWhy, marketingWebSocialSeen,
+} from "./toolhost-web-glance";
 import {
   marketingWebKeep, marketingWebRefs,
 } from "./toolhost-web-keep";
@@ -44,7 +49,7 @@ function said(status: string, why: string, extra: object = {}) {
 /** Counts the call against the task, in one transaction so that two
  * calls at once cannot both pass the limit. */
 async function reserve(env: MarketingToolEnv, tool: Tool, address: string,
-  at: string) {
+  at: string, extra: { glance?: true } = {}) {
   const { run, ports, opts } = env;
   const limit = tool === "web_read"
     ? opts.webReads ?? MARKETING_WEB_LIMITS.readsPerTask
@@ -63,7 +68,7 @@ async function reserve(env: MarketingToolEnv, tool: Tool, address: string,
       }
       n = all.records.length + 1;
       return tx.create(run.client, "web-use", { client: run.client,
-        task: run.task.id, n, tool, address, at });
+        task: run.task.id, n, tool, address, at, ...extra });
     });
   if (!r.ok) return over ? marketingToolNo("over-quota", over)
     : marketingToolNo("store-failed", r.message);
@@ -72,14 +77,15 @@ async function reserve(env: MarketingToolEnv, tool: Tool, address: string,
 
 /** Books the machine time the call took on its record, and writes its
  * audit entry. A failure to book is told, never hidden. */
-async function settle(env: MarketingToolEnv, n: number, started: number):
-  Promise<MarketingToolAnswer | null> {
+async function settle(env: MarketingToolEnv, n: number, started: number,
+  seen: string[] = []): Promise<MarketingToolAnswer | null> {
   const { run, ports } = env;
   const key = `${run.task.id}/${n}`;
   const g = await ports.store.get(run.client, "web-use", key);
   if (g.ok) {
     await ports.store.replace(run.client, "web-use", { ...g.record,
-      ms: Date.now() - started }, g.version);
+      ms: Date.now() - started, ...(seen.length ? { seen } : {}) },
+    g.version);
   }
   const m = await marketingAuditMove(ports, run.client, run.agent,
     ["web-use", run.task.id, String(n)]);
@@ -88,12 +94,13 @@ async function settle(env: MarketingToolEnv, n: number, started: number):
 
 /** The first step of both tools: the address, the clock and the
  * count. A refusal is returned as an answer to act on. */
-async function begin(env: MarketingToolEnv, tool: Tool, address: string) {
+async function begin(env: MarketingToolEnv, tool: Tool, address: string,
+  extra: { glance?: true } = {}) {
   const a = marketingSiteAddressCheck(address);
   if (!a.ok) return { no: said("refused", a.why) };
   const now = await env.ports.clock.now();
   if (!now.ok) return { no: marketingToolNo("facts-unreadable", "no clock") };
-  const got = await reserve(env, tool, a.url, now.instant);
+  const got = await reserve(env, tool, a.url, now.instant, extra);
   return got.ok ? { url: a.url, n: got.n } : { no: got };
 }
 
@@ -155,14 +162,26 @@ export async function marketingToolWebRead(env: MarketingToolEnv,
   if ("no" in b) return b.no;
   const started = Date.now();
   let out: MarketingToolAnswer;
+  let seen: string[] = [];
   try {
     const r = await readOne(env, b.url, i);
+    seen = await linked(env, b.url, r);
     out = marketingOk({ output: { asData: true, notice: NOTICE,
       mode: i.mode, ...r } });
   } catch (e) {
     out = failed(e);
   }
-  return (await settle(env, b.n, started)) ?? out;
+  return (await settle(env, b.n, started, seen)) ?? out;
+}
+
+/** The social profiles a page of the client's own site linked: the
+ * only ones a glance may later look at (LEDGER 4ec). */
+async function linked(env: MarketingToolEnv, url: string, r: object) {
+  if (!(await marketingWebOwnSite(env, url))) return [];
+  const x = r as { links?: { href: string }[];
+    pages?: { links?: { href: string }[] }[] };
+  return marketingWebSocialSeen([...(x.links ?? []),
+    ...(x.pages ?? []).flatMap((p) => p.links ?? [])]);
 }
 
 /** The pictures of a capture are kept as the client's files and the
@@ -190,6 +209,23 @@ async function captured(env: MarketingToolEnv, url: string, why: string,
   }
 }
 
+/** `web_capture` with `glance`: one look at a linked social page. */
+async function glanced(env: MarketingToolEnv, url: string,
+  address: string): Promise<MarketingToolAnswer> {
+  const no = await marketingWebGlanceWhy(env, url);
+  if (no !== null) return said("refused", no);
+  const b = await begin(env, "web_capture", address, { glance: true });
+  if ("no" in b) return b.no;
+  const started = Date.now();
+  let out: MarketingToolAnswer;
+  try {
+    out = await marketingWebGlance(env, b.url, NOTICE);
+  } catch (e) {
+    out = failed(e);
+  }
+  return (await settle(env, b.n, started)) ?? out;
+}
+
 /** `web_capture`: seven roles may see how an allowed page looks. */
 export async function marketingToolWebCapture(env: MarketingToolEnv,
   i: MarketingWebCaptureInput): Promise<MarketingToolAnswer> {
@@ -201,6 +237,7 @@ export async function marketingToolWebCapture(env: MarketingToolEnv,
   }
   const a = marketingSiteAddressCheck(i.address);
   if (!a.ok) return said("refused", a.why);
+  if (i.glance) return glanced(env, a.url, i.address);
   const why = await marketingWebWhy(env, a.url);
   if (why === null) {
     return said("refused", `this host is not one the client's own, a `

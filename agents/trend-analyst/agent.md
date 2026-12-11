@@ -2247,6 +2247,8 @@ tools:
           type: boolean
         video:
           type: boolean
+        glance:
+          type: boolean
       required: [address]
       additionalProperties: false
   - type: custom
