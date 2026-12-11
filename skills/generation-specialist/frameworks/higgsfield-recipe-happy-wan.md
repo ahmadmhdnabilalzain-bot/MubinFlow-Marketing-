@@ -24,8 +24,9 @@ Example details are not defaults.
 - References: up to 50 images, 10 videos (45 s in all), 10 audio clips
   (2 to 45 s each). A first frame cannot be mixed with references.
 - Price: from USD 0.050 a second is the 480p row; the maker lists
-  0.20 at 1080p (a 45 s clip USD 9.00). Quote first. Four free 1080p
-  generations on every plan (public pricing page) [S91].
+  0.20 at 1080p (a 45 s clip USD 9.00). Quote first. See
+  `../../higgsfield/pricing-and-estimates.md` for the credit rows.
+  Four free 1080p generations on every plan (public pricing page) [S91].
 
 ## Prompt structure (the anchor's, and the 45 s mockumentary's)
 
@@ -102,6 +103,27 @@ Changing the product, the room or the length changes the spec only.
 
 ## Prime
 
-The pages do not say how Prime differs. Treat it as the higher tier,
-prove one shot on each, and keep the cheaper if the shot passes
-[judgment].
+Prime is unproven. The Higgsfield pages do not say how it differs, and
+the connector shows the same schema for both ids (happy-wan-api.md,
+2026-12-11). On the maker's page Prime has the same abilities, and
+under load a Prime task may run on the standard model and be billed at
+the standard price; the reply's `served_model` says which ran
+(`makers/video-alibaba.md`, 2026-12-11; re-read before quoting, and
+whether Higgsfield passes `served_model` through is not found). So:
+read `served_model` on every Prime clip before judging it, never
+credit a Prime result to Prime without it, and run a one-shot test on
+each tier; keep the cheaper if the shot passes [judgment].
+
+## Joining clips: `video_extend`
+
+- `mode` `video_extend` continues the first reference video; any other
+  video references are references only. A first frame cannot join
+  reference media, so a clip opened on a start image carries no
+  references (happy-wan-api.md, 2026-12-11).
+- Beyond 45 s, or when one shot fails, extend from the accepted clip
+  rather than stitching from a last frame; Seedance 2.5 has its own
+  `video_extension`, backward or forward (`video-seedance.md`).
+- After each join compare the first and last frame against the
+  accepted still and repeat the cast's references; identity falls away
+  past about 30 s [judgment]. Whether extend keeps a face is unproven:
+  test two shots at delivery settings first (4db).

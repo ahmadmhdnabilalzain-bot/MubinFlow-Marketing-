@@ -45,6 +45,31 @@ Credits per generation (a 5-second film unless stated) [S35]:
   (1080p), 30 (4K). Kling 4.0: 12.5 (720p), 18.75 (1080p); Flash 7.5.
 - Genjutsu 720p 35, 1080p 60; Lite 10 and 20.
 - Veo 3.1 about 16 or 40 for 4 s; Hailuo 2.3 about 6 to 10 for 6 s.
+- Kling 4.0 in Units (maker's page; no input video), a second:
+  720p 1.0, 1080p 1.5, 4K 3.5; HDR adds 0.3 at 1080p and 0.5 at 4K
+  (`makers/video-kling.md`, read 2026-12-11). One Unit is 2.5 credits
+  on Higgsfield (37.5 credits for 10 s at 1080p is 15 Units, derived).
+  A Unit's money is not on the page; a reseller's USD 0.126 a second
+  at 720p implies about USD 0.126 a Unit (inferred, third party), so
+  1080p is about USD 0.189 a second:
+  - 1080p SDR: 30 s is 45 Units (about USD 5.67); 10 s is 15 Units,
+    37.5 credits (USD 1.84 at USD 0.049 a credit).
+  - 1080p HDR: 1.8 Units a second, 10 s is 18 Units (about USD 2.27).
+  - 4K needs a written ask (4dc): 3.5 a second, 30 s is 105 Units
+    (about USD 13.23). 4K HDR is 4.0 a second, 12 s is 48 Units
+    (about USD 6.05). Never price either as the default.
+  - With input video (edit): 0.6, 0.9, 2.1 a second, billed on input
+    plus output seconds (output twice if input is no longer): a 10 s
+    edit at 1080p is 18 Units against 15 for a fresh 10 s.
+  - Flash (0.6 at 720p) is a motion-test tool, never client work (4db).
+  - The credit price is a range, not one figure: USD 0.030 to 0.070 a
+    credit across plans and top-ups [judgment]; quote the plan's own.
+- Happy Wan, 5 s, auto ratio, 1080p, sound on: 33.75 credits (Prime
+  46.25) (credits-at-defaults.md, 2026-12-11), so 45 s is about 304
+  credits, USD 9.1 to 21.3 across that credit range. Maker API a
+  second: USD 0.05, 0.10, 0.20 (480p, 720p, 1080p), Prime 0.068, 0.14,
+  0.28, so 45 s at 1080p is USD 9.00, Prime USD 12.60 (alibaba page).
+  Under load Prime may bill as the standard model (`served_model`).
 - Pictures, the Generate button at default settings on the public
   model pages, read 2026-12-11 (the button, nothing generated; the
   host's quote at plan time decides): GPT Image 2.6 2 at 2K `high`

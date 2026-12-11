@@ -12,10 +12,13 @@ and are being re-read; quote them as estimates. Back to
   (BCP-47 tags), background sound kept. Avoid it for live dubbing (not
   available), 5.1 audio (not kept; stereo at most on v2) and Gulf
   dialect.
-- Arabic: `ar` and one dialect, `ar-EG` (Egyptian). No Gulf, Emirati or
-  Saudi tag. Treat a Gulf dub as untested: plan a native listen before
+- Arabic: v1 lists `ar` only; v2 lists `ar` and one dialect, `ar-EG`
+  (Egyptian) (finish-eleven.md, 2026-12-11). No Gulf, Emirati or Saudi
+  tag. Treat a Gulf dub as untested: plan a native listen before
   delivery. Hindi, Urdu, Persian, Tagalog and English variants are
-  listed, useful for UAE audiences.
+  listed, useful for UAE audiences; each language needs its own
+  listener. The page lists 90 or more languages: read the live list
+  before promising a language beyond these (re-read before quoting).
 - Flow (v2): create a project with one source, wait for the source to be
   `ready`, add one target per language, poll, download. One language is
   charged on creation; if a language fails, add it again to the same
@@ -25,6 +28,13 @@ and are being re-read; quote them as estimates. Back to
   concurrent_requests`). The output link lasts about an hour.
 - Output is a preview, usually 1080p: download the dubbed audio and lay
   it over the original film.
+- Higgsfield alternative: the connector lists video `dubbing`, by
+  ElevenLabs or Seed Audio 1.5, 30 languages including Arabic (`ara`)
+  (`higgsfield/audio-models.md`, read 2026-12-11). Seed Audio 1.5
+  `video_translation` also takes glossaries and a custom SRT. Credit
+  cost: not found. Arabic is listed, never heard on a Gulf voice:
+  prove one clip, then a native listen. Brand voice still goes direct
+  to ElevenLabs [judgment].
 - Cloning strength 0 to 10 (app default 7); higher can carry the source
   accent into the new language.
 - Price: USD 2.20 a minute of source per target language (v2, API page,
@@ -44,7 +54,8 @@ and are being re-read; quote them as estimates. Back to
   semitones` (singing), `accent_strength`, `melody_strength`,
   `cadence_strength` (cadence changes length). A control for the wrong
   mode is an error.
-- Segment at most 5 minutes; copyrighted music is rejected (400).
+- Segment at most 5 minutes; copyrighted music in the file is
+  rejected (400): strip the track or clear it first.
 - Credits: 1,000 characters a minute. Dollar rate for the API: not read;
   USD 0.12 a minute (pricing page, 2026-12-11).
 - Languages: Arabic (Saudi Arabia, UAE) is on the v1 list of 29; the v2
@@ -67,23 +78,37 @@ and are being re-read; quote them as estimates. Back to
 - Models: `sync-3` (default for organisations made from 6 April 2026;
   whole shot, handles hands and microphones, profiles, 95 or more
   languages), `lipsync-2` (plain talking heads), `lipsync-2-pro`
-  (beards, teeth), `lipsync-1.9.0-beta`, `react-1`.
+  (beards, teeth; both work in independent 2-second chunks),
+  `lipsync-1.9.0-beta`, `react-1`.
 - Prices per second at 25 fps, range by plan (Sync docs): lipsync-1.9
   0.02 to 0.025; lipsync-2 0.04 to 0.05; lipsync-2-pro 0.067 to 0.083;
   sync-3 0.107 to 0.133. Use the Estimate Cost endpoint before a call.
-  Failed jobs are not charged; with `cut_off` the shorter of video and
-  audio is billed.
+  Prices hold at 25 fps only: they are per output frame, so a 20 s
+  clip at 25 fps is about USD 2.14 to 2.66 on sync-3 and USD 0.80 to
+  1.00 on lipsync-2 (derived from the rates above). Failed jobs are
+  not charged; with `cut_off` the shorter of video and audio is billed.
+- Speaker choice: never let it guess. Use `auto_detect`, or
+  `coordinates` with a `frame_number` to point at the face (a still
+  with several faces needs `coordinates` at frame 0), or `segments`
+  with `lipsync` false for the span where the wrong face is on show.
+  Fall-back: crop to one face or cut away (finish-sync.md, 2026-12-11).
 - Options: `temperature`, occlusion and `reasoning_enabled` apply to the
   lipsync-2 family only; `reasoning_enabled` true on sync-3 returns 400.
   `sync_mode` `cut_off` trims audio; `bounce` loops the video.
 - Final states: COMPLETED, NO_OP (nothing synced; output equals input),
   FAILED, REJECTED. Treat NO_OP as a fault to inspect, not a delivery.
+  Lip sync on a NO_OP is not charged; speech made from text and
+  dubbing are. Before 17 December 2026 API jobs end COMPLETED with the
+  video unchanged: whether those are billed is not found, so read
+  Get Generation Costs on one (finish-sync.md).
 - Limits: video 1 minute (Hobbyist) up to 30 minutes (Scale); free
   account 3 video jobs a month at 15 seconds. Hobbyist output is
   watermarked. Long video on lipsync-2 splits into 30 to 40 second
   parts; cut at scene changes first.
 - lipsync-2 and -pro need real speaking motion in the source; still
-  frames get nothing. Dubbing inside Sync (`dubParams`) takes one video
+  frames get nothing; animals, non-human faces and a face too small
+  are limits, and profile views suit sync-3 only.
+  Dubbing inside Sync (`dubParams`) takes one video
   only; whether `ar` is in its list: not found. For Arabic, make the
   audio elsewhere and send it as plain audio.
 

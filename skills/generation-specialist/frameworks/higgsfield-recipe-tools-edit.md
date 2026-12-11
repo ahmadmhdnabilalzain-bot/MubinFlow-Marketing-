@@ -55,11 +55,29 @@ Example details are not defaults.
 
 ## Editing Room (clips 0.5 to 30 s)
 
-- Edit: say what changes and what stays; draw a box (fractions of the
-  frame) round the sign you want gone. Relight: place 1 to 4 lights or
-  give an image; nudge brighter, darker, warmer, cooler. Camera move: a
-  move preset or an angle (azimuth, elevation, shot size); `edit` render
-  stays closer to the clip.
+- Edit (`videoshop_edit`): say what changes and what stays; the
+  optional box is four fields, `x`, `y`, `w`, `h`, each a fraction of
+  the frame (x, y the top-left corner [judgment]); draw it round the
+  sign you want gone. 480p to 1080p, so 1080p holds. No public sample
+  of a region edit was found: prove it on our own failed shot, before
+  and after (video-tools-and-editing.md, read 2026-12-11).
+  Relight (`videoshop_relight`; flicker goes to Deflicker): place 1
+  to 4 lights or give an image; nudge brighter, darker, warmer,
+  cooler. Camera move: a move preset or an angle (azimuth, elevation,
+  shot size); `edit` render stays closer to the clip.
+- Omni edit, the alternative: Kling 3.0 Omni Edit takes a source video,
+  text and up to 4 images (`std`, `pro`, `4k`); Gemini Omni Flash edit
+  works on video up to 15 s and does best with short prompts and
+  "keep everything else the same" (`makers/video-google.md`; re-read
+  before quoting). A 4k setting needs a written ask (4dc).
+- Kling edit billing: input plus output. At 1080p an edit with input
+  video is 0.9 Units a second, and the billed seconds are the output
+  twice over when input is no longer than output. A 10 s clip in and
+  10 s out is 20 billed seconds, 18 Units, against 15 Units for a
+  fresh 10 s at 1.5 (`makers/video-kling.md`, read 2026-12-11; Unit
+  money value inferred). Seedance edit is billed by source length, so
+  edit is not cheaper than a redo: say so to the Account Manager.
+- Limits: clips 0.5 to 30 s; cut a longer film first.
 - Order: try the edit before a redo; keep the original and the edit as
   proof. If the edit changes the face or the hands, redo the shot.
 
