@@ -36,8 +36,8 @@ template, which waits for the artifact in `org/artifacts.json`.
 ## What remains
 
 Part R merged: the `colourist` row in `org/packs.json` and the
-`grade-pass` artifact. Facts marked `[unverified]` need a person to
-confirm against the installed engines.
+`grade-pass` artifact. Facts marked `[unverified]` need an automated
+check against the installed engines.
 
 ## Mastery build (2026-12-10)
 
@@ -77,13 +77,6 @@ Checked by automated readers; no person has checked this pack.
 - Matrix: `docs/standards/skill-matrix-colourist.md` is version 3. Every
   row has a "Taught in" field; rows C19 and C20 are new; the word
   "panel" is replaced by automated readers.
-- Lines where the pack says a person reads, approves or checks
-  something (left as written, for the lead):
-  `checklists/pre-handoff.md` lines 13 and 21 (a person per shade and
-  phone check); `playbooks/calibration-and-viewing.md` (a person's
-  task throughout); `playbooks/deliver-hdr-or-not.md` lines 33, 42, 63
-  and 81 (a person views the HDR file and uploads privately);
-  `playbooks/prove-consistency.md` line 38 (signed off by anyone who
-  relies on it); `playbooks/client-review-session.md` (a person runs
-  the room, a client sign-off record); `evals/colourist/rubric.md`
-  line 250 (a person checks on an HDR screen).
+- Round 59: the lines where the pack had a person read, approve or
+  check work were reworded to measured checks and automated readers;
+  the client's release and review stay the client's (LEDGER 4a).

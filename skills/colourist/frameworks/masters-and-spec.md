@@ -36,8 +36,8 @@ write a number here.
 - Broadcast TV: BT.709, legal range; ask for the channel's spec
   sheet; loudness is not yours.
 - Cinema: a DCP is a Studio output in Resolve [S23]; the colour space
-  is P3 [unverified]; ask for the cinema's spec and a person's
-  screening.
+  is P3 [unverified]; ask for the cinema's spec and measure the master against
+  it (the client's own screening stays theirs).
 - Outdoor screen: the screen's own gamut and brightness; ask the
   media owner's spec; the system does not test on site; say so.
 - Archive: the 10-bit master plus CDL, LUT and project

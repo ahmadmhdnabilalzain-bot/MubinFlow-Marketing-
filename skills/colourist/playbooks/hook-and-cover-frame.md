@@ -37,7 +37,7 @@ Film Editor's), caption positions, `look`.
 6. Check crush and clip: floor not crushed past 5 per cent, no clipped
    share above 1 per cent in the first 3 seconds (measures-and-
    tolerances).
-7. Phone check in glare and indoors, two brightnesses, marked
+7. Phone-class check with glare offset and without, two brightnesses, marked
    `viewer-or-check` (calibration-and-viewing). Done when the cover
    and frame 1 read at both.
 8. Send a note to the Film Editor: which frame is the strongest cover

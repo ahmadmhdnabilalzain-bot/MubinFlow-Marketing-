@@ -30,7 +30,7 @@ are already accepted.
 6. Check every person (skin-and-dress) and every product
    (keep-the-product-true). Done when each passes or is listed.
 7. Fix generated faults the grade can cure; list the rest
-   (grade-generated-footage). Done when the list names a person for
+   (grade-generated-footage). Done when the list names an agent for
    each remaining fault.
 8. Build the look and apply it last (build-a-look). Done when it is a
    CDL plus at most one LUT, switchable, in a named space.

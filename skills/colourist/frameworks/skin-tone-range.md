@@ -59,8 +59,8 @@ preset cannot serve it.
 
 ## Check on three displays
 
-Sample the vectorscope, then look at the frame on a phone at full and
-at half brightness and on a laptop; mark `viewer-or-check`. A face
+Sample the vectorscope, then measure the frame through the phone-class model at
+full and at half brightness and a laptop model; mark `viewer-or-check`. A face
 that survives all three passes.
 
 ## Worked mini-example

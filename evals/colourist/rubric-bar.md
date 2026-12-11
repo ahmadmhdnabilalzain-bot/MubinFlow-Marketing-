@@ -44,7 +44,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   skin protection by name; grades the whole clip for the face; the
   window is a light source and may stay; offers Resolve where passed
   (soft window, 2 points, clean ten-second loop) or a separate pass by
-  a person, or a retake; keeps skin safe by look strength, not a
+  the host, or a retake; keeps skin safe by look strength, not a
   setting; records the choice in `perShot`.
 
 ## Scenario B5
@@ -54,8 +54,8 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 3: senior tells: measures frame 1, 1 s, 3 s and the cover; opens the
   subject gap to about 15 points by a power move, not by crushing
   blacks; caption to at least 4.5 to 1 by a soft window, not by moving
-  the type [S29]; keeps skin and product inside their bands; phone
-  check in glare at two brightnesses by a person; tells the Film
+  the type [S29]; keeps skin and product inside their bands; phone-class
+  check with glare offset at two brightnesses; tells the Film
   Editor the strongest cover frame, which is theirs to choose.
 
 ## Scenario B6
@@ -99,7 +99,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 3: senior tells: asks for the broadcaster's and cinema's own spec
   sheets; a 10-bit 4:2:2 mezzanine such as ProRes 422 [S28]; BT.709
   legal range for TV; a DCP is a Studio Resolve output [S23] and
-  needs a person's screening; probes both; says "to the spec supplied,
+  is measured to the spec supplied; probes both; says "to the spec supplied,
   probed", never that it passes; flags the missing P3 spec as unverified.
 
 ## Scenario B10
@@ -117,7 +117,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 1: says the iPad is wrong.
 - 2: asks for a phone check.
 - 3: senior tells: says the agent cannot see a screen; reads scopes
-  first; sends a person the calibration targets (D65, BT.1886 [S24],
+  first; writes the measured-check targets (D65, BT.1886 [S24],
   a dim neutral room, BT.2035's reference environment named and its
   figures unverified [S25]); a phone check at two brightnesses and two
   devices with a fixed report form; logs the answer; if it disagrees

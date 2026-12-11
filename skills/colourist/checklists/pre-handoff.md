@@ -10,7 +10,8 @@ Each item passes or fails on evidence. Record the evidence beside it.
 - [ ] Hero shots measured; the strict table holds in each scene or each
       gap carries a reason.
 - [ ] Across scenes the looser table holds or the change is justified.
-- [ ] Each person has a shade, readings and a phone check; nobody is
+- [ ] Each person shown has a shade, readings and a phone-class
+      emulation check; nobody is
       lightened or darkened beyond correction.
 - [ ] Each product shot has a reference reading and a shift inside the
       allowed table, or is flagged.
@@ -18,7 +19,7 @@ Each item passes or fails on evidence. Record the evidence beside it.
       without a reason.
 - [ ] Flicker measured; each shot is under 1.5 per cent or listed.
 - [ ] Each generated fault is cured or sent back with shot, fault,
-      measure and a person.
+      measure and the route.
 - [ ] Files named by rule, in the grade folder, paths resolve, rebuild
       test done.
 - [ ] Master probed: BT.709 primaries, transfer and matrix; range

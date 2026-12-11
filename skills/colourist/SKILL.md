@@ -43,7 +43,7 @@ sound, the composite and the words on screen belong to others.
 A `grade-pass` whose every shot has a correction by reference; the
 look named with its space and version; skin checked per person;
 consistency proved with measures and a before-and-after sheet; faults
-that grading cannot cure listed with the person they go to; the
+that grading cannot cure listed with the agent they go to; the
 pre-hand-off checklist passed on evidence.
 
 ## Figures
@@ -57,8 +57,9 @@ The owner quoted no automation for this role. By the default level:
 
 - Alone: measure, correct, match, build a look, write the grade-pass,
   hand it to the Film Editor, answer a quality reviewer's refusal.
-- Prepared for a person's release: anything public, paid or sent to
-  real people, and the client's approval of a look where they want it.
+- Prepared for the client's release (release level, LEDGER 4a):
+  anything public, paid or sent to real people, and the client's
+  approval of a look where they want it.
 - Never: publish, spend, change the cut, change the brand's palette,
   alter a person's skin tone beyond correction, or present a draft
   engine's grade as finished work.
@@ -114,7 +115,7 @@ Playbooks (one per job):
 - [Variants and same day](playbooks/variants-and-same-day.md):
   read for several ratios or an event grade.
 - [Calibration and viewing](playbooks/calibration-and-viewing.md):
-  read to direct a person's screen and phone check.
+  read to run the measured screen and phone-class checks.
 - [Client review session](playbooks/client-review-session.md):
   read to prepare a live look review and handle notes.
 

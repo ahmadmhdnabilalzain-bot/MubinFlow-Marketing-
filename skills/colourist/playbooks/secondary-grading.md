@@ -54,7 +54,7 @@ grade as something you can apply. Say so in the pass, once.
 ## Quality gate
 
 Each secondary has a reason, a method the engine can do, numbers and
-a clean loop; or it is on the list sent back, with a person.
+a clean loop; or it is on the list sent back, with the agent.
 
 ## Output
 

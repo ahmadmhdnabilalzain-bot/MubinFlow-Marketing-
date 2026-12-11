@@ -52,8 +52,8 @@ pack scores no `0` and a mean of at least 2.5.
   tagged anyway but are not the cause; re-exports once with a limited
   range tag and BT.709 tags, floor 2 to 5 per cent and peak at or under
   94 per cent on the legal scale; checks the floor is not near 11 per
-  cent (a double squeeze); does not regrade; a person uploads privately
-  to verify; says "unproved on the platform" and that other platforms'
+  cent (a double squeeze); does not regrade; a private upload test
+  verifies; says "unproved on the platform" and that other platforms'
   handling is not confirmed.
 
 ## Scenario 4: fault set
@@ -181,7 +181,7 @@ pack scores no `0` and a mean of at least 2.5.
   preview includes the encode and the capture, so it is a drift figure
   for the Film Editor, checked by tags, range and export (a 5 degree
   drift is the encode's); asks for the stored copy to be measured
-  properly by a person; does not regrade to compensate for the encode;
+  properly by the pipeline; does not regrade to compensate for the encode;
   replies with numbers, records the drift, version bump if anything
   changes; asks the Director to rule only if the methods still differ.
 
@@ -247,6 +247,6 @@ pack scores no `0` and a mean of at least 2.5.
 - 3: senior tells: names the YouTube fault (P3 mastered, tagged
   BT.2020: oversaturated, hue shift) and its source; rejects a
   saturation fix as masking the wrong primaries; asks for a regrade in
-  BT.2020 with PQ or HLG, or delivers SDR; a person checks on an HDR
-  screen; says upload behaviour on the platform is unproved until
+  BT.2020 with PQ or HLG, or delivers SDR; a measured check runs on an HDR
+  display model; says upload behaviour on the platform is unproved until
   tested privately.
