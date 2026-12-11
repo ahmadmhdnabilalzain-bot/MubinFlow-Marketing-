@@ -1,0 +1,99 @@
+# Playbook: a small printed piece
+
+## Trigger
+
+A campaign or identity job needs something small that is handed
+over and kept: a business card for a new mark, a voucher, a loyalty
+card, a swing tag, an invitation, a menu card, a thank-you slip.
+
+A full business kit sold alone is not this playbook: it goes to the
+`business-kit-designer`, who lays it out from the signed data sheet.
+
+## Inputs
+
+`creative-brief`, `creative-direction`, `brand-guidelines` (the
+signed mark and colours), `copy-deliverable` (the exact lines and
+facts, both languages), `review-decision`. The printer's
+specification where one is chosen.
+
+## Steps
+
+1. Ask what the piece is for after it is handed over: saved, pinned
+   up, stamped, redeemed, thrown away. Done when one sentence says
+   so; it decides the size, the stock and which side matters.
+2. Write the idea sentence: what the piece is, taken from the name
+   or the trade. Done when it passes the swap test in [make first,
+   then filter](../frameworks/make-then-filter.md).
+3. Write the category's default and strike it. The weak version in
+   the nearest study is the quickest source. Done when it is on the
+   note.
+4. Open the client's category and one distant category in the
+   [studied cards](../frameworks/studied-cards.md). Done when you
+   can name the move each makes.
+5. Write eight to twelve routes in words [judgment], varying the
+   object borrowed, the job of each side, the stock and where the
+   one finish goes. Done when at least two routes would need no
+   special finish at all.
+6. Build three at print size, both sides, with the real name and
+   facts. Print them on any office printer, cut them out and hold
+   them. Done when three paper dummies exist; a card judged only on
+   a screen has not been judged.
+7. Choose. Ask in order: which has an idea; which gives each side
+   one job; which spends on one place; which holds up with the
+   Arabic; which is furthest from the weak version. Done when a
+   pick and a runner-up are named with the reason.
+8. Set the two scripts: one per side where there are two sides, an
+   equal-weight lock-up where there is one. Arabic is never
+   stretched or letter-spaced to fit. Done when both scripts were
+   looked at on the dummy at arm's length.
+9. Cost the finish before showing it: stock, one special process,
+   quantity. Done when the note says what the pick costs to print
+   against a plain version, from the printer's quote or marked
+   UNVERIFIED.
+10. Hand the pick to print preparation (print-files playbook) and
+    run the pre-handoff checklist once. Done when the file and the
+    note are attached.
+
+## Decision points
+
+- The client asks for more on the front: check what the back is
+  doing first; usually the facts move there.
+- Budget allows no special stock or finish: put the idea in the
+  copy, the crop or the shape of the layout. Finish cannot rescue a
+  generic design and its absence cannot sink a good one.
+- The facts run past four lines: ask the Creative Director which
+  lines the client will give up. Do not shrink the type below what
+  a person reads at arm's length, and do not drop a fact alone.
+- A mark is missing a variant the piece needs (one colour, Arabic):
+  it goes to the `logo-designer` through the Creative Director; you
+  do not redraw it.
+- Quantity in the thousands each month: no special finish; choose
+  a standard size the printer runs daily.
+
+## Quality gate
+
+The paper dummy, held in a hand, in ordinary room light: the idea
+is clear, each side does one job, the line that must be read can be
+read. Then the measured checks, once.
+
+## Output
+
+`design-deliverable` ([template](../templates/design-deliverable.md))
+with the choice note, both sides at print size, the stock and
+finish stated with their cost status, and the print-ready file from
+the print-files playbook.
+
+## Failure modes
+
+- A pattern behind the contact lines, so neither side is clear.
+- Foil, emboss and spot gloss together with no reason.
+- Colour printed on white coated stock, showing a white edge.
+- The category's symbol (tooth, roof, bean, gavel) as the idea.
+- Arabic typed small under each English line as a caption.
+- Six numbers and every handle, because nobody chose.
+- Approved on a screen at four times its size.
+
+## Effort
+
+Routes and three dummies: 2 to 3 hours. Final artwork in two
+scripts: a further 1 to 2 hours, plus the printer's proof.

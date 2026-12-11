@@ -14,64 +14,95 @@ story, reel cover or carousel in a `content-calendar` slot.
 
 ## Steps
 
-1. Read the brief and write the one message and one action in a
-   sentence. Done when both fit in 20 words.
-2. Choose the format: single image for one idea; carousel for a
-   sequence, steps, list or story of 3 to 10 slides [judgment]; story
-   frames for time-boxed offers.
-3. List the placements and pull sizes and safe zones from
-   `platform-specs`. Design the piece once; each placement gets
-   its size by reframing, cropping or extending the same piece, not a
-   new layout idea. Done when each placement has a canvas size.
-4. Choose the thumb-stop device (small-screen framework) and write it
-   into the deliverable.
-5. Carousel structure: slide 1 hook (stands alone as an ad); slides 2
-   to n-1 one idea each; last slide action. Use the same grid, margin
-   and type scale on every slide, with a visible progress cue (number,
-   arrow or continuing shape that bleeds across the edge to pull the
-   swipe). Done when slide 1 passes the first-frame rule.
-6. Build in the brand template if one exists (template system
-   playbook); otherwise on the hierarchy grid.
-7. Set the real copy at phone size; check contrast pairs and record
-   them (colour framework).
-8. Arabic and English: follow the bilingual playbook; both versions
-   built in the same pass.
-9. Write alt text per slide and per language.
-10. Run the self-check playbook; export per the export playbook.
+The order matters more than the steps: sentence, routes, three first
+frames, a look, a choice, and only then the build-out and the
+checks. The reasoning is in [make first, then
+filter](../frameworks/make-then-filter.md).
+
+1. Write the idea sentence and the one action. If the
+   `creative-direction` gives the idea, write how the frame acts it
+   out. Done when the sentence passes the swap test and the picture
+   test.
+2. Write the default for this category and strike it, or keep it
+   with the client's reason. Done when it is on the note.
+3. Open the nearest two or three studies and one from another row
+   ([which to open](../frameworks/studied-social.md)). Done when you
+   can say what kind of move each makes.
+4. Write eight to twelve routes as one-liners [judgment]. Done when
+   they differ in hero, device or borrowed code, not in colour.
+5. Decide the form from the content, not from habit: one frame for
+   one idea; a carousel when the content is a sequence, a range or a
+   story of 3 to 10 slides [judgment]; story frames for something
+   time-boxed. Done when the form has a reason.
+6. Build three first frames at real size with the real copy. For a
+   carousel build slide 1 only. Done when three exist side by side
+   at 360 px wide.
+7. Look, and choose with the six questions. Done when a pick and a
+   runner-up are named with the question that separated them.
+8. Build out the pick. A carousel is a recipe: one grid, one
+   margin, one type scale, one ground and one crop rule, with the
+   product, step or chapter as the only variable; slide 1 stands
+   alone as a post, the last slide carries the only action. For
+   more than five slides also read [pieces with
+   pages](../frameworks/studied-profiles.md) for pace. Done when the
+   slides in a row read as one set.
+9. Make the Arabic beside the English, composed and not mirrored
+   (bilingual playbook). Done when both exist and were looked at
+   together.
+10. Reframe the piece to each placement from `platform-specs`: one
+    piece, cropped or extended, never a new idea per platform. Done
+    when each placement has a file.
+11. Look at every frame at the size it is met. Done when nothing
+    is unlooked-at, or it is marked UNVERIFIED.
+12. Now run the floor, the design slop file in the taste pack and
+    the pre-handoff checklist, write alt text per slide and
+    language, and export (export playbook). Done when the note and
+    the checklist results are attached.
 
 ## Decision points
 
-- Cover vs content: if a slide would be understood without slide 1, it
-  can be a standalone post; split the carousel.
-- Slide count: 5 to 7 for how-to; 3 to 4 for offers; over 10 only for
-  genuine reference material [judgment].
-- Text amount: more than 40 words on a slide moves to the caption.
-- Carousel vs single image for ads: test, do not assume (variations
-  framework).
+- Pick fails a filter in step 12: go to the runner-up before
+  patching, when the fix would take more than one change.
+- A slide that is understood without slide 1 can be a post of its
+  own; say so to the Social Media Manager instead of padding a set.
+- More than about 40 words on a slide [judgment]: the words move to
+  the caption or the slide splits. A smaller font is never the fix.
+- Copy too weak to be set large: back to the Copywriter through the
+  Creative Director; do not hide it under a picture.
+- Carousel or single image for a paid placement: a test, not an
+  opinion (variations framework).
 
 ## Quality gate
 
-Squint test, 360 px preview, contrast ratios recorded, safe zones
-clear, same grid across slides, copy exactly as signed off (a changed
-word goes back to the Copywriter via the Creative Director).
+Your own gate is the look in step 7 and step 11: the idea is
+visible with the words covered, and each frame does one thing. The
+measured checks (contrast pairs, safe zones, copy diff) are run
+once in step 12 and recorded. The `quality-reviewer` then judges
+the frames in a fresh context.
 
 ## Output
 
 `design-deliverable` ([template](../templates/design-deliverable.md)):
-exports per placement, source file, alt text, rights table, contrast
-table, variation notes, changelog.
+the choice note first (idea, default, routes, built, pick and
+runner-up, studies opened), then exports per placement, source
+file, alt text, rights table, contrast table, variation notes and
+changelog.
 
 ## Failure modes
 
 - Slide 1 relies on slide 2: viewers who do not swipe see nothing.
-- Text on last slide below the platform's UI overlay.
-- Inconsistent margins between slides cause visible jumps.
-- Arabic carousel built left-to-right: slide order and swipe cue point
-  the wrong way. In an Arabic carousel the sequence still advances by
-  swiping in the platform's direction; place the cue arrows so they
-  read correctly in Arabic, and number slides to avoid doubt
-  [judgment].
+- Every slide individually composed, so the set has no recipe.
+- The accent colour on four elements; the action is no longer
+  findable.
+- A festive post dressed in borrowed crescents and lanterns instead
+  of the brand's own colours and one prop.
+- Text on the last slide under the platform's interface overlay.
+- Arabic carousel built left to right: slide order and swipe cue
+  point the wrong way. The sequence still advances in the
+  platform's direction; place cues so they read correctly in Arabic
+  and number the slides to remove doubt [judgment].
 
 ## Effort
 
-One post: 1 to 2 hours; 7-slide bilingual carousel: half a day.
+One post with routes and three first frames: 2 to 3 hours. A
+7-slide bilingual carousel: half a day to a day.
