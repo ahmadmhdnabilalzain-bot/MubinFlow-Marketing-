@@ -18,6 +18,19 @@ export async function renderPng(svg: string, heightPx: number,
   background?: string): Promise<Raster> {
   const { w, h } = sizeSvg(svg);
   const width = Math.max(1, Math.round((w / h) * heightPx));
+  return draw(svg, width, heightPx, background);
+}
+
+/** Render an SVG to a PNG whose width is `widthPx` (height follows). */
+export async function renderPngWidth(svg: string, widthPx: number,
+  background?: string): Promise<Raster> {
+  const { w, h } = sizeSvg(svg);
+  const height = Math.max(1, Math.round((h / w) * widthPx));
+  return draw(svg, widthPx, height, background);
+}
+
+async function draw(svg: string, width: number, heightPx: number,
+  background?: string): Promise<Raster> {
   const sized = svg.replace("<svg ",
     `<svg width="${width}" height="${heightPx}" `);
   const img = await loadImage(Buffer.from(sized));

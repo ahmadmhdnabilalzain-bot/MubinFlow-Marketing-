@@ -31,4 +31,25 @@ describe("matchWeights", () => {
       ascent: 0, descent: 0, glyphs: 1, contextual: 0 } as never;
     expect(measureStem(bar)).toBeCloseTo(0.1, 1);
   });
+
+  it("refuses outlines set at different ems", async () => {
+    const latin = await outlineText("noto-sans-bold", "Mubin", 100);
+    const arabic = await outlineText("noto-kufi-arabic-bold", "مبين", 60);
+    expect(() => matchWeights(latin, arabic)).toThrow(/different ems/);
+  });
+
+  it("scales one outline to the other's em with the em option",
+    async () => {
+      const latin = await outlineText("noto-sans-bold", "Mubin", 100);
+      const same = await outlineText("noto-kufi-arabic-bold", "مبين", 100);
+      const small = await outlineText("noto-kufi-arabic-bold", "مبين", 50);
+      const a = matchWeights(latin, same);
+      const b = matchWeights(latin, small, 0.05, { em: "latin" });
+      expect(b.em).toBe(100);
+      expect(b.offsetEm).toBeCloseTo(a.offsetEm, 2);
+      expect(b.within).toBe(true);
+      const c = matchWeights(latin, small, 0.05, { em: 200 });
+      expect(c.em).toBe(200);
+      expect(c.offset).toBeCloseTo(c.offsetEm * 200, 9);
+    });
 });
