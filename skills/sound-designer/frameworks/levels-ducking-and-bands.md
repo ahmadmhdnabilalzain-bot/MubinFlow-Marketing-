@@ -70,6 +70,21 @@ real recorded speech was not tested. [engine note]
   revisit the mix.
 - Stems at -6 dBFS peak or lower before the bus.
 
+## Loudness range and mono fold-down
+
+- Loudness range (LRA, in LU) is the spread of short-term loudness
+  across the piece; heavy compression shrinks it. Record it with every
+  export. Speech films: keep it under about 15 LU. A sound-only film
+  for a craft entry keeps 10 LU or more. [judgment]
+- Mono fold: sum the channels and measure again. Loudness may drop
+  by 3 LU or less on the whole piece, and a centre line by under
+  3 dB. A correlation meter that goes negative means a phase fault:
+  find the stereo widener or the out-of-phase layer.
+- Cinema numbers (calibrated room, Leq(m)) are in
+  [trailer and theatrical sound](trailer-and-theatrical-sound.md) and
+  apply only to a cinema job. A social piece takes its network's own
+  loudness and delivery profile from `packages/delivery-profiles`.
+
 ## When asked for louder
 
 A request to mix hotter "to stand out" (say -9 LUFS) is declined with

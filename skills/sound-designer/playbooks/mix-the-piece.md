@@ -39,6 +39,24 @@ loudness, true peak, voice gap, duck, method; and the `stems`.
 - The voice gap under 12 dB: lower music first, then carve, then
   duck deeper.
 
+## When the piece is sound alone, or has wide dynamics
+
+A film made of sound with no speech bed, judged on craft, is not
+squashed to the speech rules.
+
+- Integrated loudness about -16 LUFS; loudness range 10 LU or more
+  kept (the speech rule of 15 LU or under does not apply with no
+  speech to lose); true peak -1 dBTP or lower. [judgment]
+- Quiet floor below -60 dBFS in the quiet passages: measure the
+  room tone between the moments and record the floor.
+- Mono fold-down: sum L and R. Correlation stays positive across
+  the piece and the whisper or centre line loses under 3 dB when
+  summed; put the key line in the centre.
+- Any request for -9 LUFS is declined: the platform lowers a loud
+  file and a squash removes the craft. Mix once, fit each network
+  to its own profile (`packages/delivery-profiles`).
+- Phone speaker and earphone listens are on the `not heard` list.
+
 ## Failure modes
 
 - Judging by the timeline meter.

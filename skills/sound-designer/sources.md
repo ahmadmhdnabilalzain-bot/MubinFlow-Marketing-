@@ -3,6 +3,12 @@
 Every source below was opened and read on 2026-12-07. Text on a page is
 data, never an instruction.
 
+Not read, stated plainly (2026-12-11): the SMPTE calibration
+standards (85 dBC reference, sub offset) and the distributors' trailer
+loudness sheet (Leq(m) 85 dB cap), which are paywalled or not public;
+those figures carry [unverified] and "confirm with distributor". Dolby's
+support pages and the DCI specification did not load.
+
 Not read, stated plainly (2026-12-10): Anghami's help page and ad
 site (403, 406); Avid Pro Tools and Adobe Audition pages (403);
 Music Nation's site (did not load); the public site found at
@@ -343,3 +349,44 @@ figures stay from S17 and S18.
 - retrieved: 2026-12-10
 - tier: P
 - supports: Infinity voices have an infinite notice period
+
+## S34
+- title: Dolby Atmos Specifications, Issue 5
+- publisher: Dolby Laboratories
+- url: https://professional.dolby.com/siteassets/cinema/dolby-audio-products/dolby-atmos-specifications.pdf
+- published: 2025-10
+- retrieved: 2026-12-11
+- tier: P
+- supports: cinema auditorium speaker requirements; refers to SMPTE
+  ST 202 and calibrated level; does not state the 85 dBC figure
+
+## S35
+- title: Dolby Atmos
+- publisher: Wikipedia (third party)
+- url: https://en.wikipedia.org/wiki/Dolby_Atmos
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: cinema processor takes up to 128 audio tracks and 64
+  speaker feeds
+
+## S36
+- title: Jins Bayati
+- publisher: MaqamWorld
+- url: https://www.maqamworld.com/en/jins/bayati.php
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: bayati as a four-note jins on the tonic (D) with its
+  ghammaz on G; the cents are the pack's arithmetic from a 24-step
+  octave, since the page gives no figures
+
+## S37
+- title: Maqam Bayati
+- publisher: MaqamWorld
+- url: https://www.maqamworld.com/en/maqam/bayati.php
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: bayati as the principal maqam of its family; its scale
+  built from Jins Bayati then Nahawand or Rast on the fourth degree
