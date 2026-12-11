@@ -3218,3 +3218,18 @@ The owner's words are in
 - **Meaning**: no live pilot run with the real agents for now. Case
   studies keep using a stand-in walk; the key question returns when
   the build is finished.
+
+### 4eh. Build what we need instead of paying for others (owner, 2026-12-11)
+
+- **Owner**: "No need for envato elements. From now on we build what
+  we need instead of paying for others. Thats why there is something
+  called reverse engineering"
+- **Meaning**: no template or asset subscriptions. Where a paid
+  product gives us something we can make ourselves at the same or
+  better quality (templates, layouts, file writers, checkers,
+  scrapers of open pages), we study how it works and build our own.
+  Reverse engineering here means learning the technique, the file
+  format and the method, then writing our own: never copying a
+  protected design, code or text, never working around a block, a
+  sign-in or a licence key. Paid model calls we cannot build (image,
+  video, voice generation) stay paid under 4db and 4eb.

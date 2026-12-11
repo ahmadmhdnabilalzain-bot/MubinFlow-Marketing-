@@ -279,3 +279,19 @@ calendar months (a 4-week campaign) up to 6 weeks. Files: the
 contract files of those artifacts and of the claims input, their
 fixtures and tests, the engine hold in `packages/engine/`, generated
 shapes. Not `preflight-*` (CF3).
+
+## TP1. Our own print templates (LEDGER 4eh)
+
+We build templates instead of buying them. In `packages/business-kit/`
+add a writer for IDML (InDesign's open XML package format: write it
+from the published specification, no copied files) and five of our
+own templates built from code: two business cards (one per BC1
+pattern family), one tri-fold, one A4 company profile of 8 pages, one
+letterhead. Each in English and Arabic (RTL page order and mirrored
+folds), with bleed, safe area, CMYK swatches and paragraph styles
+named, fonts by name only (licensed fonts are never bundled). Test:
+each opens as a valid zip with the required parts, styles and pages
+listed in the specification; an exported PDF from the existing PDF
+writer matches page count and sizes. Files: `packages/business-kit/`
+(new `idml/` folder and tests), and lines added to
+`skills/business-kit-designer/tools.md`.
