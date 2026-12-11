@@ -3130,3 +3130,23 @@ The owner's words are in
   hot list and rounds meter flag any job at risk before its date.
   No agent may close a paid job as undeliverable; only the operator
   can act on a stuck job, and the job stays open until delivered.
+
+### 4eb. Right first time; weak quality forbidden (owner, 2026-12-11)
+
+- **Owner's words**: "Weak quality is strictly forbidden. We are
+  building things perfectly to avoid any api cost wastage. We do
+  stuff perfectly from the first shot. You need to make sure that is
+  in the code. We cant tolerate loses so make sure you are building
+  things that way. This applies to every service we do"
+- **Meaning**: for every service, the code makes the first paid call
+  the right one. No paid call runs until its spec is complete and
+  confirmed (brief, colours, words, sizes, rights), every free check
+  has passed (rules, prompt lint, locks, preflight, ceilings) and
+  the best route is chosen (4db). A cheap paid draft is not the
+  answer (4db); free checks, plans and stills from our own tools
+  are. Before delivery the quality reviewer scores the work against
+  the brief, and weak work never reaches the client. Any paid call
+  whose output is not used is recorded as waste with its cause; a
+  second paid attempt needs a named cause and fix, and the cause
+  becomes a lesson (4dt) so it is not repeated. The first-shot rate
+  and the waste are shown to the operator. The tests prove it.
