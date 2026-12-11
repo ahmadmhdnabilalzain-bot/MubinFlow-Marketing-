@@ -28,6 +28,12 @@ export function marketingAlarmWords(kind: MarketingAlarmKind,
       + `the usual level (${what}). Your account manager is reviewing it.`;
     case "spend-no-conversions": return `Ads spent money with no `
       + `conversions recorded (${what}). We are checking the ads and tracking.`;
+    case "rounds-near": return "A piece is close to the number of "
+      + `feedback rounds in your proposal (${what}). Your account manager `
+      + "will tell you what a further round costs.";
+    case "rounds-limit": return "A piece has used the feedback rounds in "
+      + `your proposal (${what}). A further round needs a signed change `
+      + "order first; your account manager will send it.";
   }
 }
 

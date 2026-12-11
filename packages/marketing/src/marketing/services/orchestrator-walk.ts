@@ -14,6 +14,7 @@ import {
 import { marketingTakeBatch } from "./orchestrator-batch";
 import { marketingExpertApprovals } from "./queue-expert";
 import { marketingFigureSteps } from "./orchestrator-figures";
+import { marketingRoundsHold } from "./rounds-meter";
 import { marketingStepsOf, marketingTriggers } from "./orchestrator-steps";
 
 /** What a walk is made of. */
@@ -90,7 +91,8 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       w.held = ex.held;
       if (ex.approved > 0) continue;
       const todo = (options.order ?? ((x) => [...x]))(
-        s.steps.filter((x) => isAgent(x) && inside(x)));
+        marketingRoundsHold(v.view.docs,
+          s.steps.filter((x) => isAgent(x) && inside(x))));
       if (await marketingTakeBatch(e, v.view, todo, w, batch) !== "went") {
         return marketingOk({ walk: w });
       }

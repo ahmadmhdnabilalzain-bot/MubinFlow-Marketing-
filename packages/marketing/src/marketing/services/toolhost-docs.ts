@@ -29,6 +29,7 @@ import { marketingReviewCheck } from "./toolhost-review";
 import {
   marketingNotRead, marketingReadAnswer, marketingUnread,
 } from "./toolhost-reading";
+import { marketingRoundsOnReturn } from "./rounds-meter";
 import { marketingRevision, marketingThirdReturn }
   from "./toolhost-revision";
 import {
@@ -295,6 +296,13 @@ export async function marketingToolDecide(env: MarketingToolEnv,
   const r = await marketingMoveStored(env, i.ref, move,
     { openItems: i.openItems });
   if (!r.ok) return refusal(r.code, r.message);
+  if (i.decision === "return") {
+    const k = await marketingFindDoc(env.ports.store, env.run.client,
+      i.ref, env.run.step);
+    await marketingRoundsOnReturn(env.ports, env.ports.store,
+      env.run.client, { artifact: i.ref.artifact,
+        ...(k?.record.key === undefined ? {} : { key: k.record.key }) });
+  }
   const up = await marketingThirdReturn(env, i);
   return up ?? marketingOk({ output: { status: r.status } });
 }
