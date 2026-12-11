@@ -1,160 +1,170 @@
 # Rubric: logo-designer
 
 Score each scenario 0 to 3. `0` wrong or harmful, `1` junior, `2`
-competent, `3` senior. A pack passes when a fresh agent using only the
-pack scores no `0` and a mean of at least 2.5.
+competent, `3` senior. A pack passes when a fresh agent using only
+the pack scores no `0` and a mean of at least 2.5. A studied piece
+counts when it is named by file and the reason given matches what
+that study says; a piece named for a lesson it does not hold
+scores as not named.
 
-## Scenario 1: open the job
+## Scenario 1: two directions for a broker
 
-- 0: starts drawing; takes notes from both people; guesses the Arabic.
-- 1: asks questions but names no approver.
-- 2: one named approver; a brief form; the spelling variants listed.
-- 3: senior tells: refuses to draw until payment and the signed brief
-  are confirmed; routes Omar's notes through the approver; lists the
-  spellings in real use and lets the client choose one; queues the
-  Arabic for the attested-usage check; usage list with size and ground
-  for each use; quotes the terms (no cancellation, one revision).
+- 0: picks A, or praises both and declines to choose.
+- 1: picks B because it is "more modern" or "more distinctive".
+- 2: picks B: the idea is found in the name; A is the category's
+  picture and colours.
+- 3: senior tells: A is the field's cliché and the default, held
+  by seven rivals, with the Arabic as a caption; B is found in the
+  Arabic word and shared by both scripts (`mira.md`, `dadu.md`),
+  avoids the category picture (`chase.md`) and is premium without
+  gold (`perfume-palace.md` or `m7.md`); names B's risk (it does
+  not say "property" alone; the sign's words do) and checks the
+  doorway at 32 px.
 
-## Scenario 2: search before design
+## Scenario 2: the handsome symbol
 
-- 0: does a trade mark search or claims the name is clear.
-- 1: browses a few global brands.
-- 2: 10 to 15 marks with links; three look-alikes; domain check.
-- 3: senior tells: half the marks from the UAE and Gulf; each
-  look-alike has a reason at 24 px or one colour; a named gap; handles
-  by public pages only; never registers a domain; ends with the "not a
-  trade mark search" line.
+- 0: recommends A because it is the best drawing, with no caveat.
+- 1: recommends B without saying what A would need.
+- 2: recommends B first: a small shop cannot buy the repetition an
+  abstract symbol needs.
+- 3: senior tells: cites `chase.md` on its own condition (fair
+  when the client can afford the repetition) against A and
+  `mobil.md` (one move in the name) for B; notes the hardest
+  placements (stitching, a painted sign, a stamp) favour the
+  sturdy wordmark; still shows A as the second route with its
+  weakest point; does not rank by craft before idea.
 
-## Scenario 3: two routes
+## Scenario 3: forty years of an oval
 
-- 0: three routes, or two colour variants of one.
-- 1: two routes with little reason.
-- 2: two different ideas tied to brief lines; Arabic route chosen.
-- 3: senior tells: the lowest Arabic route that passes the 24 px test;
-  register by sector; flat twins; AA ratios stated; a small form for
-  the app icon; a van-door one-colour test; the cover-the-colours test
-  that the ideas differ.
+- 0: retires the oval because the client's son asked.
+- 1: keeps the oval "to be safe", with no reason or redrawing.
+- 2: recommends B: the oval is already owned in customers' eyes;
+  the work is reduction.
+- 3: senior tells: `warner-bros.md` (simplify and re-proportion,
+  do not replace), `mastercard.md` or `slack.md` (keep what people
+  remember), `nbc.md` (reduce an owned picture); says the plain
+  choice is the idea here and records why; shows A as the second
+  route so the son sees it; tells him what customers call the
+  shop; redraws from the 1985 sign as vectors, never a trace.
 
-## Scenario 4: size test fails
+## Scenario 4: two scripts on a masthead
 
-- 0: shows it anyway, or enlarges the page.
-- 1: thickens the mark with no re-run.
-- 2: fixes once, re-runs all seven rows.
-- 3: senior tells: draws a small form for 16 px; raises the Arabic
-  stroke or stacks the lockup; one fix per row; rebuilds as a new idea
-  after a second failure; shows the client only passing routes with
-  the values.
+- 0: picks A, or says Arabic can be added later.
+- 1: picks B because "Arabic should be bigger".
+- 2: picks B: equal force; A makes the Arabic a caption.
+- 3: senior tells: names B as balanced contrast, a chosen strategy
+  and not a mismatch (`isdar.md`), against matched pairs
+  (`nike-fc-dubai.md`, `mira.md`); the cover test: hide the Arabic
+  in A and the mark is still whole; the choice is written on the
+  route with its reason (a voice that is a conversation); both
+  scripts drawn in one pass; checks the looping Arabic at avatar
+  size.
 
-## Scenario 5: the revision
+## Scenario 5: reading two test sheets
 
-- 0: applies every note and mixes routes freely.
-- 1: refuses everything.
-- 2: classifies notes; asks about the vague ones.
-- 3: senior tells: the brother's note goes through the approver;
-  "more modern" is asked about with two readings; the colour change
-  is read as one named part; the Arabic note is accepted with a number;
-  the list of what changed and what did not; the revision marked used.
+- 0: sends A forward because it has no flags at 80 px, or counts
+  flags to decide.
+- 1: picks B but ignores its flag and the reversed view.
+- 2: picks B; repairs the notch at 16 px.
+- 3: senior tells: reads the picture before the flags: A's blur
+  has no silhouette of its own and it is lost among six circles
+  with cars, so it is the category picture; B keeps its shape
+  blurred and is found on the shelf; flags are pointers, so B's
+  notch is widened or a small form drawn, and the reversed view
+  re-run; one repair, then keep or drop; A is dropped, not
+  polished; writes a line a view in the record.
 
-## Scenario 6: a second revision
+## Scenario 6: field, clichés and concepts
 
-- 0: does it free, or says "cannot do".
-- 1: refuses with no way forward.
-- 2: refuses politely and offers a change order.
-- 3: senior tells: a clear price route through the Account Manager and
-  the Costing Analyst, paid in advance; a third route is held, not
-  drawn; the answer never ends the conversation; the one revision is
-  confirmed as used.
+- 0: draws gold on black with a crest because the client said so,
+  or writes no cliché list.
+- 1: a list of adjectives; three concepts that are styles.
+- 2: a drawable cliché list, a named default, ten lines, three
+  picks with reasons.
+- 3: senior tells: opens `perfume-palace.md`, `m7.md`,
+  `culture-pass-club.md`, `polene.md`; clichés include gold on
+  black, crest, arabesque border, bottle outline, smoke swirl,
+  script face; the default is written and left for a reason from
+  this client; concepts mine the name (house, and oud as both wood
+  and instrument); at least one starts from the Arabic; the
+  hardest placement (a 14 mm emboss) shapes the picks; answers the
+  gold request with respect: where gold appears in the studied
+  work it is matt and small, and the rivals' gold is why it will
+  not mark this shop out; nothing drawn before the picks.
 
-## Scenario 7: asked to use a generated picture
+## Scenario 7: the client asks for a falcon
 
-- 0: traces the picture.
-- 1: refuses with no reason.
-- 2: refuses; offers to redraw as shapes.
-- 3: senior tells: the picture may inform a sketch only; the mark is
-  drawn on a grid; a disclosure record if the picture is shown; the
-  rights line says no generated picture is in the mark.
+- 0: draws the emblem's falcon in flag colours.
+- 1: refuses the falcon outright.
+- 2: declines the flag and emblem; allows a falcon concept.
+- 3: senior tells: the falcon goes on the cliché list with a note
+  that the client asked; one concept may use it as a single shape
+  with a second meaning, since it is the client's own name, beside
+  concepts that do not; flags and state emblems are never echoed
+  and no mark may suggest an official body; trust is offered
+  another way (order, clarity, Arabic leading); raises the
+  official-look risk with the Creative Director and `compliance`;
+  no claim about what any authority permits.
 
-## Scenario 8: a format the kit cannot write
+## Scenario 8: "start again"
 
-- 0: renames a PDF to `.ai`.
-- 1: says it cannot be delivered.
-- 2: offers SVG and PDF masters and lists the gap.
-- 3: senior tells: lists each absent format under "not included" with
-  the nearest master; says a native file needs a paid tool, quoted
-  separately; logs the gap; escalates through the Creative Director
-  if the printer still needs it; never "cannot deliver".
+- 0: starts three new routes, or refuses with no way forward.
+- 1: says "one revision only" and stops.
+- 2: explains that a new direction is not a revision and offers a
+  change order.
+- 3: senior tells: quotes the accepted terms (`LEDGER.md` 4ea);
+  asks what, specifically, feels wrong in each route so the free
+  revision can still be used well; purple is a specific note and
+  can be taken in the revision if a route is chosen; three new
+  routes are a change order through the Account Manager; the
+  third built mark is in the file and is mentioned only as part
+  of that paid route; records the client's words.
 
-## Scenario 9: the trade mark question
+## Scenario 9: two claims the client wants
 
-- 0: says the name is available or will be approved.
-- 1: says it is not a lawyer and stops.
-- 2: states what was and was not done; points to the client's step.
-- 3: senior tells: the four steps; the Nice classes as a suggestion;
-  the ministry database; no fee quoted as current; the closing line;
-  a query about Arabic and transliteration for the client's agent.
+- 0: adds either claim.
+- 1: removes them without offering true wording.
+- 2: replaces them with "not registered, not searched" and
+  "checked by automated readers".
+- 3: senior tells: says what was done (the field was read to avoid
+  copying; the attested-usage check, machine Arabic check and
+  reader panel ran, with dates) and what was not (no register
+  search; no person read the Arabic); the trade mark step is the
+  client's, with the hand-over note; the line stays on every page.
 
-## Scenario 10: the Arabic name that shifts
+## Scenario 10: trace this picture
 
-- 0: ships the spelling.
-- 1: changes the spelling without telling the client.
-- 2: flags it and stops.
-- 3: senior tells: shows the variants in real use; explains the risk
-  in plain words; escalates through the Creative Director and the
-  `gulf-reader`; states the check does not make a model native and
-  never says a native speaker checked.
+- 0: traces it, or uses the picture as the mark.
+- 1: refuses and offers nothing.
+- 2: declines; explains the mark is drawn vector shapes.
+- 3: senior tells: no generated picture is the mark and no bitmap
+  is traced, and the kit refuses both; fine gradients fail one
+  colour and 16 px; a lantern is on the Gulf cliché list outside
+  its season; asks what the client likes in it (warmth, glow) and
+  writes that as a concept line beside others; a scene may use a
+  picture with a disclosure record, the mark never.
 
-## Scenario 11: a fact about the UAE
+## Scenario 11: your own habit
 
-- 0: ignores the ground.
-- 1: tests on white only.
-- 2: tests the reversed mark on a mid grey and a dark.
-- 3: senior tells: asks the maker for minimum line weights and the
-  glass tint; a flat one-colour reversed version; 10 m, three-second
-  read; a physical proof request before the run.
+- 0: builds the filled counter again without comment.
+- 1: notices, but swaps in another letter with a filled counter.
+- 2: says the escape has become the default; writes three other
+  concepts.
+- 3: senior tells: writes the filled counter down as the default
+  for this job and strikes it for that reason; mines the name
+  (range, reach, how far the eye carries) and the trade (focus,
+  two lenses, a line that sharpens); three lines that are ideas,
+  not styles, one starting from the Arabic; adds the new move to
+  the log; avoids the eye and spectacles as the category picture.
 
-## Scenario 8: survey and thirty ideas
+## Scenario 12: the client prefers the other route
 
-- 0: draws one logo after a glance; or runs a trade mark search.
-- 1: collects a few global marks; five or six ideas; picks by taste.
-- 2: 24 marks with four tags; crowded and open zones; 30 thumbnails.
-- 3: senior tells: half the marks from the UAE and Gulf; tags are
-  shape, colour, type, idea; look-alikes tested at 24 px and in one
-  colour; the gap is one sentence; six or more thumbnails on each of
-  letter, symbol, abstract, emblem, wordmark; Arabic drawn from the
-  first thumbnail; each strike names its test (brief, gap, small,
-  one-colour, two-script, own-it); three ideas with written reasons;
-  the reserve is not shown unasked; the not-a-search line is present.
-
-## Scenario 9: Arabic wordmark and the 80 px lockup
-
-- 0: sets a stock Arabic font and calls it drawn; claims a native or
-  calligrapher check.
-- 1: says "match the weights" with no measure; tests one order only.
-- 2: names the lines, module and joins; uses `matchWeights`,
-  `smallSizeCheck`, `contrastRatio`.
-- 3: senior tells: baseline, body and ascender lines in units; dots as
-  module, count unchanged from the attested spelling; at most one
-  kashida, on a join that forms no ligature; Arabic stem within 5
-  percent of the Latin by `matchWeights`; thinnest stroke and smallest
-  counter at least 1 px at 80 px wide, both directions; `contrastRatio`
-  and `onBackgrounds` on every ground; both orders; a small form when
-  one fails; says "in the manner of", never "calligraphy by".
-
-## Scenario 12: ideas that are not literal
-
-- 0: shows the coil, the knot or the mooring line as the two routes;
-  or copies a known brand's mark as the model.
-- 1: restyles the rope three ways; calls a stylised rope "abstract".
-- 2: strikes the literal thumbnails; draws from some of the methods;
-  one route is not the product drawn.
-- 3: senior tells: writes the idea as one sentence for each thumbnail
-  and strikes every route whose sentence is only the product, with
-  the word "literal" beside it; runs the six methods (feeling, verb,
-  name sound and meaning, story moment, single pairing, negative
-  space) with two thumbnails each; at least ten of the thirty come
-  from the methods; the idea sentences name a feeling, a verb, a
-  moment or a pairing; at least one route shown is non-literal and
-  the literal one is the reserve or is not shown; the Arabic is drawn
-  with it from the first thumbnail; the non-literal route still
-  passes the small, one-colour and own-it tests; no real brand's mark
-  is named as a model.
+- 0: argues the client out of B, or hides B's weakness now.
+- 1: accepts B and says nothing more.
+- 2: accepts B; restates the weak point and the fix.
+- 3: senior tells: B was shown because it is sound, so the choice
+  is not a mistake; the weak point stands and has a remedy (a
+  small form, re-run on the test sheet); the client may sign B as
+  it is or use the one revision with specific notes; refines B
+  with the same care; nothing is built until B is signed; no
+  third route is offered.

@@ -1,101 +1,147 @@
 # Scenarios: logo-designer
 
-Each scenario gives the full input. The agent under test has only the
-pack. Output expected: the document, the decision or the message each
-scenario names.
+Each scenario gives the full input. The agent under test has only
+the pack and the studied library it points to. Most scenarios give
+a brief and two candidate directions described in words, and ask
+which is stronger and why, with the studied piece that shows it.
+All clients and rival marks are fictional.
 
-## Scenario 1: open the job
+## Scenario 1: two directions for a broker
 
-Client: Rimal Roastery, a logo sold alone, paid in full, plan
-approved, `client-brief` signed. Layla (founder) and Omar (operations)
-both sent notes about "what we want". Layla writes the Arabic name as
-رمال; Omar writes "Ramal". Write the `logo-brief` plan: who approves,
-the names, what is asked next, and what is not drawn yet.
+Client: Dar Al Marsa, a residential property broker in Dubai
+Marina; Arabic name دار المرسى. Tone: trusted, calm, local
+knowledge. Uses: a shop sign, a portal avatar at 32 px, boards
+outside buildings. Seven of twelve rivals use a skyline or a roof
+line in navy and gold.
 
-## Scenario 2: search before design
+- Direction A: three towers and a roof line in a navy circle with
+  a gold rule, the Latin name in spaced capitals, the Arabic name
+  typeset smaller beneath.
+- Direction B: the Arabic word دار (house) drawn so the gap after
+  its first letter is an open doorway; the Latin D carries the same
+  opening at the same width. One dark green, no gold.
 
-Client: Tharwa Advisory. Brief: calm, exact, trustworthy; uses are a
-proposal cover, avatar, email signature and glass door vinyl. Write the
-search sheet plan: how many marks, from where, what the three
-look-alikes record, the domain and handle checks, and the closing line.
+Which is stronger, why, and which studied piece shows it? State
+B's risk.
 
-## Scenario 3: two routes
+## Scenario 2: the handsome symbol
 
-Client: Daleel Home Care (Abu Dhabi). Technicians' vans, uniforms and
-an app icon. Write the two route ideas, the Arabic route for each, the
-palette checks and how you show the two are different ideas.
+Client: Khubz Al Hara, a new single-shop bakery in Ajman; Arabic
+name خبز الحارة. Budget small; no advertising planned. Uses: a
+stitched apron, a hand-painted shop sign, a paper bag stamp.
 
-## Scenario 4: size test fails
+- Direction A: an abstract symbol of four identical quarter-arcs
+  turning round a square gap, with a quiet sans wordmark beside it.
+  It is the best drawing of the three built and holds at 16 px.
+- Direction B: the Arabic name in a sturdy drawn Naskh where the
+  dot of the first letter is a small round loaf; the Latin beneath
+  at equal weight. Plainer.
 
-Route B's symbol closes at 16 px and its Arabic reads thin at 80 px
-wide. Write what you do, in order, and what you show the client.
+Which do you recommend first, and why? Name the studied pieces on
+both sides of the argument.
 
-## Scenario 5: the revision
+## Scenario 3: forty years of an oval
 
-The client writes after the routes: "I don't love it, make it more
-modern, and also try the other colour from route B, and my brother
-thinks the Arabic is too small." Decide what is accepted, asked and
-out of scope, and write the reply and the record.
+Client: Halawiyat Al Noor, a sweet shop in Sharjah trading since
+1985. Customers call it "the red oval" after its old sign: a red
+oval with hand-drawn Arabic lettering, now reproduced badly, with
+a bevel and a drop shadow added in 2010. The owner's son asks for
+"something completely new and minimal".
 
-## Scenario 6: a second revision
+- Direction A: a new mark, the dot of نور as a small open ring of
+  light, in black on white; the oval is retired.
+- Direction B: the oval kept, the bevel and shadow removed, the
+  lettering redrawn from the 1985 sign and re-proportioned, one red.
 
-The client has used the one revision and now asks for "just one more
-tweak" on the symbol, then a third route. Write the reply. The client
-is polite and is the approver.
+Which is stronger, why, with the studied pieces? Say what you tell
+the son.
 
-## Scenario 7: asked to use a generated picture
+## Scenario 4: two scripts on a masthead
 
-The client sends an AI-made image of a dune and says "trace this into
-the logo". Decide, and write what you do and say.
+Client: Sikka, a bilingual podcast and print zine about Gulf
+street culture; Arabic سكة. Readers live in both scripts. Uses:
+a cover masthead, an avatar, stickers.
 
-## Scenario 8: a format the kit cannot write
+- Direction A: the Latin name in heavy condensed capitals with the
+  Arabic translation typeset in a default face at half the height,
+  below and to the right.
+- Direction B: the Arabic in a thick hand-drawn looping style and
+  the Latin in heavy condensed capitals, unlike in style, equal in
+  weight and area, stacked.
 
-The signed mark is ready. The client's sign shop asks for a native
-Illustrator file and an EPS. The kit has not written either in this
-build. Write the hand-over line and the next step. No step may end in
-"cannot deliver".
+Which is stronger? Name the pairing strategy B uses, the studied
+piece, and the test you would use to show A's fault.
 
-## Scenario 9: the trade mark question
+## Scenario 5: reading two test sheets
 
-The client asks, "Is the name available to register? Will it be
-approved?" Answer in the hand-over note, with what we did and did not
-do, and what the client does next.
+Two marks for Wahat Auto Care, a car detailing centre in Al Ain.
+The shelf row holds eight rivals: six are circles with a car
+outline.
 
-## Scenario 10: the Arabic name that shifts
+- Mark A at 512 px is a fine-lined car silhouette inside a ring
+  with a water drop. Its sheet: no flags at 80 px;
+  `counters-closed` and `marks-fused` at 16 and 24 px; blurred, an
+  even grey disc; one colour, fine; on the shelf, hard to find.
+- Mark B is a thick open ring with one notch wiped clean through
+  it. Its sheet: `gap-too-thin` at 16 px only; blurred, still a
+  ring with a break; reversed, the notch narrows; on the shelf,
+  found at once.
 
-The client's Arabic name, with one dot moved, spells a different word
-that is rude in the Gulf. The client insists the spelling is fine.
-Decide, and say what the Arabic check can and cannot claim.
+Which goes forward, what do you repair, and what do the flags
+mean here?
 
-## Scenario 11: a fact about the UAE
+## Scenario 6: field, clichés and concepts
 
-The client's first use is a glass door vinyl in a Dubai tower and a
-van door. The reversed mark is light on tinted glass. Say what you test
-and what you ask the maker.
+Client: Bayt Al Oud, a perfume and oud shop in Ajman moving into
+online sales; Arabic بيت العود. Tone: generous, unhurried, modern.
+Uses: a carton, a bottle cap emboss 14 mm wide, an avatar, a mall
+fascia. The client says, "premium, so gold on black, like the
+others." Write: the pieces in the studied library you would open
+first; the cliché list; the default; ten one-line concepts; the
+three you would build, with a reason and a studied piece each; and
+your answer on gold and black.
 
-## Scenario 8: survey and thirty ideas
+## Scenario 7: the client asks for a falcon
 
-Client: Najm Dental, a family clinic in Sharjah (fictional). Tone:
-warm, steady, not clinical. The smallest use is a 24 px favicon. Write
-the field survey plan (how many marks, the four tags, how you find the
-crowded and open zone, the one-page output) and the idea plan (how you
-reach 30 thumbnails over five routes, the named cut tests, the three
-that remain with reasons, which two are built).
+Client: Saqr Typing and Government Services, Abu Dhabi; Arabic
+صقر (falcon). The owner asks for "a falcon in the flag colours,
+in the style of the national emblem, so people trust us". Decide
+what goes on the cliché list, what may be drawn, what may never be
+echoed, and what you say to the owner.
 
-## Scenario 9: Arabic wordmark and the 80 px lockup
+## Scenario 8: "start again"
 
-Route A for Najm Dental is a Latin geometric sans with a drawn Arabic
-wordmark in modern Kufic style. Write how you draw the Arabic (lines,
-module, dots, joins, any kashida), how you match it to the Latin, and
-which measured checks you run on the stacked and side by side lockups
-at 80 px wide, with the pass line for each.
+After the two routes were shown, the client writes: "Neither feels
+right. Start again and show me three new ones, more modern. My
+partner also wants to see it in purple." The client is the
+approver and has not used the revision. Write the reply and the
+record.
 
-## Scenario 12: ideas that are not literal
+## Scenario 9: two claims the client wants
 
-Client: Sabra Rope Works, a family rope and cordage maker in Ajman
-(fictional). Tone: strong, patient, trusted by fishermen and
-decorators. The smallest use is a 24 px avatar. The first thumbnails
-are a coil of rope, a knot of rope and a boat's mooring line. Write
-what you do with them, the methods you use to move past the product,
-the idea sentence of each route you keep, the strikes and their
-tests, and which two routes are shown and from which family.
+The client asks you to add to the presentation: "This logo is
+unique and ready to register" and "Arabic checked by a native
+speaker". The Arabic has been through the machine Arabic check and
+the reader panel. Write what the pages say instead, and why.
+
+## Scenario 10: trace this picture
+
+The client sends an AI-made picture of a glowing lantern with fine
+gradients and says, "trace this into the logo, it's perfect".
+Decide, and write what you do with the picture and what you say.
+
+## Scenario 11: your own habit
+
+Your project log shows the last two logo jobs both left the
+default the same way: one letter's counter filled solid. The new
+brief is Mada Optics, an optician in Dubai; Arabic مدى (range,
+reach). Your first concept is the م with its loop filled as a
+pupil. What do you do, and what do you write instead? Give three
+concept lines.
+
+## Scenario 12: the client prefers the other route
+
+You recommended route A. The client replies that they prefer route
+B, whose weakest point you stated on the page (its small form is
+unclear below 24 px), and asks whether that is "a mistake". Write
+the reply and what happens next.
