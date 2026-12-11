@@ -11,9 +11,9 @@ Per-repository notes sit beside this file.
 | wuyoscar/GPT-Image2-Skill | 6,331 | 2026-11-09 | MIT | adapt |
 | UzenUPoZiTiV4ik/gpt-image-2-skill | 435 | 2026-05-01 | MIT | skip |
 | buluslan/gpt-image2-ecommerce | 472 | 2026-09-17 | MIT | adapt |
-| Evolink-AI/GPT-Image-2-Seedance-2.5-Workflow | 628 | 2026-10-23 | unclear | adapt (ideas) |
+| Evolink-AI/GPT-Image-2-Seedance-2.5-Workflow | 628 | 2026-10-23 | ? | ideas |
 
-Reuse: all three MIT repositories may give code as well as ideas, with
+Reuse (the "?" licence is explained below): all three MIT repositories may give code as well as ideas, with
 the licence text kept, but none has code we need; our adapter already
 covers the endpoints. The gallery prompts in the first are credited to
 outside authors, so ideas only. The fourth has a contradictory licence
