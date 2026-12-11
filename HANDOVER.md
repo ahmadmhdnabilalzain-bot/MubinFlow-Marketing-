@@ -181,6 +181,13 @@ everything below where they differ.**
 - The held-out senior exams and scenarios were in the previous
   lead's private notes and are not reachable from this account.
   Owner question open: recover them or have them rewritten.
+- 16:20 UTC: 15 Sonnet sub-sessions run (LEDGER 4ff): round 69 C3,
+  D1F (cause found: studio fonts not fetched on a clean checkout),
+  T1 (timing tests); and 12 exam writers (groups g01 to g12, all 31
+  roles) working in the owner's private exams repository, never
+  this one. The lead reviews and merges only.
+- Full check on the merged tip: one engine timing test failed under
+  load (passes alone); a second full run is in progress.
 - Round 69 (`docs/briefs/round-69.md`): C3 joins `social-chain`,
   `piece-make` and `piece-post` to the agency as three tools, in
   flight on `claude/r69-c3`; E1 (the 12 steps as one test in
