@@ -4,6 +4,22 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { PairFile } from "./pairwise";
 import { refuseInside } from "./result";
+import { lengthLine, lengthNoteOf, type Shape } from "./length-control";
+
+/** The length line for one run: pack is A, bare is B. Files from
+ * before the shapes were kept give words only, with no flag marks. */
+export function pairLength(r: PairFile["runs"][number]): string {
+  const w: "A" | "B" | "tie" = r.settled.winner === "pack" ? "A"
+    : r.settled.winner === "bare" ? "B" : "tie";
+  if (!r.packShape || !r.bareShape) {
+    const s = (n: number): Shape => ({ words: n, marks: 0, density: 0 });
+    const n = lengthNoteOf(s(r.band.lenA), s(r.band.lenB), w);
+    return lengthLine(n).replace(/, 0 marks per 100 words/g, "")
+      .replace(/^A:/, "Pack:").replace("; B:", "; bare:");
+  }
+  return lengthLine(lengthNoteOf(r.packShape, r.bareShape, w))
+    .replace(/^A:/, "Pack:").replace("; B:", "; bare:");
+}
 
 export type Tally = { win: number; tie: number; loss: number;
   weighted: number; longerWon: number; decided: number;
@@ -47,7 +63,8 @@ export function pairReport(f: PairFile): string {
     out.push(`## Scenario ${r.scenario}, run ${r.run}: `
       + `${r.settled.winner}${r.settled.agreed ? "" : " (orders differ)"}`,
     "", `Words: pack ${r.band.lenA}, bare ${r.band.lenB}; shown `
-    + `${r.band.shownA} and ${r.band.shownB}.`, "");
+    + `${r.band.shownA} and ${r.band.shownB}.`, "",
+    `Length: ${pairLength(r)}`, "");
     if (r.failed) out.push(`Failed: ${r.failed}.`, "");
     r.settled.reasons.forEach((x, i) => out.push(
       `- Order ${i + 1}: ${x}`));

@@ -118,6 +118,38 @@ describe("the pairwise run", () => {
     expect(md).toContain("Words: pack 61, bare 4");
     expect(md).toContain("1 of 1 decided went to the longer");
   });
+  it("keeps words and marks and flags a win by the longer answer",
+    async () => {
+      const long = `PACKED **bold** ${"word ".repeat(60)}`;
+      const f = await go(long, "bare short text here",
+        prefers("PACKED"), { only: [1] });
+      const run = f.runs[0]!;
+      expect(run.packShape).toMatchObject({ words: 62, marks: 1 });
+      expect(run.bareShape).toMatchObject({ words: 4, marks: 0 });
+      const md = pairReport(f);
+      expect(md).toContain("Length: Pack: 62 words, 1.6 marks per 100");
+      expect(md).toContain("bare: 4 words");
+      expect(md).toContain("Flag: the win went to the longer answer");
+    });
+  it("does not flag a win by the shorter answer", async () => {
+    const f = await go("PACKED short", `bare ${"word ".repeat(60)}`,
+      prefers("PACKED"), { only: [1] });
+    expect(pairReport(f)).not.toContain("Flag:");
+  });
+  it("still reads an old pair file with no shapes", () => {
+    const old = JSON.parse(JSON.stringify({
+      format: "marketing-pairwise-result/1", pack: "p", at: "t", n: 1,
+      agentModel: "m", judgeModel: "j", ratio: 1.25,
+      runs: [{ scenario: 1, run: 1, judged: [],
+        band: { a: "x", b: "y", lenA: 60, lenB: 40, shownA: 50,
+          shownB: 40, trimmed: true },
+        settled: { winner: "pack", weight: 2, reasons: ["r"],
+          agreed: true } }] }));
+    const md = pairReport(old);
+    expect(md).toContain("Length: Pack: 60 words; bare: 40 words.");
+    expect(md).toContain("Flag: the win went to the longer answer");
+    expect(md).not.toContain("marks");
+  });
   it("calls a run with no output a tie, never a win", async () => {
     const f = await go("", "bare", prefers("bare"), { only: [1] });
     expect(f.runs[0]!.failed).toContain("pack run");

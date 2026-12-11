@@ -23,7 +23,12 @@ export type LengthNote = { a: Shape; b: Shape; ratio: number;
  * length preference alone could explain. A tie is never flagged. */
 export function lengthNote(a: string, b: string,
   winner: "A" | "B" | "tie", ratio = 1.3): LengthNote {
-  const [sa, sb] = [shapeOf(a), shapeOf(b)];
+  return lengthNoteOf(shapeOf(a), shapeOf(b), winner, ratio);
+}
+
+/** The same note from shapes already measured and kept. */
+export function lengthNoteOf(sa: Shape, sb: Shape,
+  winner: "A" | "B" | "tie", ratio = 1.3): LengthNote {
   const lo = Math.max(1, Math.min(sa.words, sb.words));
   const r = Math.round(Math.max(sa.words, sb.words) * 100 / lo) / 100;
   const longer = sa.words === sb.words ? "same"
