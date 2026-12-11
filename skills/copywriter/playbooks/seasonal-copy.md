@@ -53,7 +53,22 @@ working week and tone-and-imagery page
      short, quiet message or silence [judgment].
    - *Flag Day (3 November)*: a content moment, not a day off.
    Done when the asset's one job is a line in the deliverable.
-4. **Write the offer without the cliché.** Remove: crescent-and-lantern
+   *Timing in Ramadan [judgment, to test]*: one report puts UAE
+   digital activity at its peak from 8pm to 2am [S131]. Treat it as a
+   hypothesis, not a rule: test evening against pre-suhoor and a payday week per
+   client, and log the result. Plan the first Eid-gift demand in
+   the last third of the month with a delivery cut-off set from the
+   confirmed date.
+   *Series*: each episode stands alone, so a viewer who sees only
+   the fourth still gets one hook, one idea and the end card.
+   *Filming rule*: no eating or drinking in public view is the
+   client's brand rule for the shoot, set in the brief; it is not
+   stated as a law.
+4. **Write the offer without the cliché, and ask for the offer.**
+   Ask the client for the offer, the stock and the delivery
+   cut-off before drafting; never invent a discount. Write the
+   cut-off line as its own asset ("order by [date] for Eid
+   delivery"), dated from the confirmed date. Remove: crescent-and-lantern
    puns, "Ramadan sale" as the whole idea, "Eid special" with no
    specific, "feast" for a snack, any religious verse or sacred phrase
    as a hook, "worth AED X" unless true. Replace with a plain

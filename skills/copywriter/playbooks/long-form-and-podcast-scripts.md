@@ -59,6 +59,28 @@ unscripted, write the cold open, the chapter questions and the
 sponsor read; leave the middle as questions, not lines. Arabic lines
 are marked for the attested-usage check.
 
+## Measures and test plan (every plan names them)
+
+A long-form plan lists, before filming [judgment]:
+
+- **Measures**: click rate on the thumbnail and title (the
+  impressions report), average view duration, the Intro measure
+  (share watching at 30 seconds [S114]) and retention by chapter.
+  For a podcast: completion and drop-off by chapter where the host
+  gives them.
+- **Test plan**: one variable at a time, run in turn because a
+  title or thumbnail swap cannot be run at once with a viewer
+  seeing both: title, then thumbnail, then cold open. Read at a
+  fixed window (for example 7 days), against the channel's own last
+  ten videos, not a published benchmark. Under about 1,000
+  impressions, say "too few to read".
+  ([testing](../frameworks/testing-copy.md))
+- **Place the hardest question mid-way**, not at the start: the
+  question the audience fears most goes after the second chapter,
+  where retention dips and a pull is needed. Count promises: if the
+  open says "three answers in the next minute", the minute holds
+  three.
+
 ## Reading retention
 
 Spikes in a long-form retention report mean rewatch or share (or

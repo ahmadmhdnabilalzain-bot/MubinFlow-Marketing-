@@ -1001,3 +1001,21 @@
 - supports: Saudi show Fnjan, 110,789,073 views verified 20 August
   2024; a long Arabic talk can travel; the producer's own audience
   share claim was not verified
+## S130
+- title: RERA Circular 02-2025, compliance with Law 8 of 2007 on marketing
+- publisher: Dubai Land Department (RERA)
+- url: https://dubailand.gov.ae/media/ekpflxkw/compliance-with-law-no-8-of-2007-regarding-the-marketing-of-real-estate-projects.pdf
+- published: 2025-03-19
+- retrieved: 2026-12-11
+- tier: P
+- supports: no marketing before registration, escrow, permit; read by
+  the compliance pack 2026-12-06, not re-read here
+## S131
+- title: Ramadan 2026 marketing viewing trends
+- publisher: Think with Google
+- url: https://business.google.com/en-all/think/consumer-insights/ramadan-2026-marketing-viewing-trends-ctv/
+- published: 2026-02
+- retrieved: 2026-12-11
+- tier: X
+- supports: Ramadan digital activity peaks 8pm to 2am; read by the
+  market pack 2026-12-06, not re-read here
