@@ -41,13 +41,16 @@ back-translation and two dated Gulf sources are on the sheet.
   #14284B on cream, contrast 14.1 to 1; gold #B58A2E for rules only
   (3.1 to 1 on cream, never for text); mono and reverse tested. Size
   test: passes at 16 pixels with the dot placed apart, and at 24, 32
-  and 80. Mock-ups: proposal cover, email signature, glass door
-  vinyl. Weakest point: the vinyl maker's minimum line weight is not
-  yet known.
+  and 80. Views: one colour holds; reversed holds; blurred keeps
+  the shared stem; found on the shelf. Mock-ups: proposal cover,
+  email signature, glass door vinyl. Weakest point: the vinyl
+  maker's minimum line weight is not yet known.
 - Route B, the plain monogram: a "T" monogram in a square with the
   Arabic wordmark beside it. Cleaner, but more common. Colours: navy
   on cream, mono and reverse tested, contrast 14.1 to 1. Size test:
-  passes at 16, 24, 32 and 80 pixels. Mock-ups: LinkedIn
+  passes at 16, 24, 32 and 80 pixels. Views: one colour and reversed
+  hold; blurred is a square with a smudge; lost among squares on the
+  shelf. Mock-ups: LinkedIn
   avatar, invoice head. Weakest point: the monogram in a square is
   the look of many firms in the search.
 - Recommendation: route A. It is the only route that is not a
