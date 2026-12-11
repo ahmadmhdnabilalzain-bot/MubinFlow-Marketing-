@@ -11,6 +11,7 @@ import {
 } from "../ports";
 import { marketingReadView } from "./orchestrator-facts";
 import { marketingCalendarCheck } from "./toolhost-calendar";
+import { marketingChainCheck } from "./toolhost-chain-check";
 import { marketingSizeCheck } from "./toolhost-size";
 import { marketingRecommendCheck } from "./toolhost-recommend";
 import { marketingLeadersCheck } from "./toolhost-leaders";
@@ -100,6 +101,9 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
         .replace(/^over-size: /, ""));
       const cal = await marketingCalendarCheck(env, tx, i);
       if (cal) return marketingRefuse("not-ready", cal.message
+        .replace(/^not-ready: /, ""));
+      const chain = await marketingChainCheck(env, tx, i);
+      if (chain) return marketingRefuse("not-ready", chain.message
         .replace(/^not-ready: /, ""));
       const rec = await marketingRecommendCheck(env, tx, i);
       if (rec) return marketingRefuse("not-ready", rec.message

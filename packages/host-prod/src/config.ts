@@ -137,6 +137,13 @@ export const HostConfigSchema = z.strictObject({
     /** The engine that makes a final; the first professional one on. */
     final: z.enum(["blender", "resolve"]).default("blender"),
   }).default({ engines: ["blender", "draft"], final: "blender" }),
+  /** The chain's three services (round 69): the run of steps 1 to 10,
+   * the maker of pieces and the poster. Off unless switched on; with no
+   * live adapter built, a switched-on part reports "not connected". */
+  chain: z.strictObject({ run: Switch.default({ on: false }),
+    make: Switch.default({ on: false }),
+    post: Switch.default({ on: false }) }).default({
+    run: { on: false }, make: { on: false }, post: { on: false } }),
   /** The application's public origin, from which each connector's
    * return address `<origin>/client/connect/<connector>/return` is
    * derived and handed to its sign-in as the one allowed address. */

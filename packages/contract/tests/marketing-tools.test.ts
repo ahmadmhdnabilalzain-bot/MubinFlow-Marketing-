@@ -39,10 +39,11 @@ describe("MARKETING_TOOLS", () => {
       "intake_read", "learning_note", "lesson_decide", "lesson_list",
       "lesson_propose", "media_make", "media_render",
       "meeting_call", "meeting_close", "meeting_contribute",
-      "meeting_read", "message_send", "platform_read", "public_read",
-      "release_request",
+      "meeting_read", "message_send", "piece_make", "piece_post",
+      "platform_read", "public_read", "release_request",
       "reply_send", "review_record", "signoff_decide", "site_look",
-      "site_speed", "site_survey", "social_report", "spend_watch",
+      "site_speed", "site_survey", "social_chain", "social_report",
+      "spend_watch",
       "targets_project", "task_update", "web_capture", "web_read"]);
     for (const [name, t] of Object.entries(MARKETING_TOOLS) as
       [string, ToolRow][]) {
@@ -224,7 +225,7 @@ describe("signoff_decide", () => {
   });
 });
 
-describe("release_request", () => {
+describe("piece_make", "piece_post", "release_request", () => {
   const pickClass = (kind: string): string => {
     const c = MARKETING_ACTION_CLASSES.find(
       (x: { kind: string }) => x.kind === kind);

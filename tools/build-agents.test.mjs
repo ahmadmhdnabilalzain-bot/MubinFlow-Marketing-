@@ -287,10 +287,11 @@ test('the real files carry the tools and no shell', () => {
       'intake_read', 'learning_note', 'lesson_decide', 'lesson_list',
       'lesson_propose',
       'media_make', 'media_render', 'meeting_call', 'meeting_close',
-      'meeting_contribute', 'meeting_read', 'message_send', 'platform_read',
+      'meeting_contribute', 'meeting_read', 'message_send', 'piece_make',
+      'piece_post', 'platform_read',
       'public_read', 'release_request', 'reply_send', 'review_record',
       'signoff_decide', 'site_look', 'site_speed', 'site_survey',
-      'social_report', 'spend_watch', 'targets_project',
+      'social_chain', 'social_report', 'spend_watch', 'targets_project',
       'task_update', 'web_capture', 'web_read']);
     assert.ok(!/name: bash|name: write|name: edit/.test(text));
   }

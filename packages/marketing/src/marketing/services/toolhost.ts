@@ -31,6 +31,9 @@ import { marketingMemoryLessonStore } from "./lesson-store";
 import { marketingToolIntake } from "./toolhost-intake";
 import { marketingMemoryFinishJobs } from "./finish-types";
 import { marketingToolFinish } from "./toolhost-finish";
+import { marketingToolChain } from "./toolhost-chain";
+import { marketingToolPieceMake } from "./toolhost-chain-make";
+import { marketingToolPiecePost } from "./toolhost-chain-post";
 import { marketingToolMake } from "./toolhost-make";
 import { marketingToolPublic } from "./toolhost-public";
 import { marketingToolSpeed } from "./toolhost-speed";
@@ -86,6 +89,8 @@ const TOOLS: Record<MarketingToolName,
   site_speed: marketingToolSpeed,
   site_look: marketingToolSite,
   site_survey: marketingToolSurvey,
+  social_chain: marketingToolChain, piece_make: marketingToolPieceMake,
+  piece_post: marketingToolPiecePost,
   web_read: marketingToolWebRead,
   web_capture: marketingToolWebCapture,
   brand_kit: marketingToolBrandKit, message_send: marketingToolMessage,

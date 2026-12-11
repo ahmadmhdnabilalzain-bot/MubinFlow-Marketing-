@@ -38,6 +38,7 @@ import { buildVendors, type Vendors } from "./vendors";
 import { registry } from "./registry";
 import { siteOf, type SiteWiring } from "./site";
 import { termsCell, type TermsCell } from "./terms";
+import type { ChainDeps } from "./chain-part";
 import { buildEngines, type Finishing, type FinishingDeps }
   from "./finishing";
 import { buildQueue, kindTable, type HostQueue } from "./queue";
@@ -58,6 +59,9 @@ export type HostDeps = {
   Promise<{ ok: boolean }>;
   /** The agents' model session when no metered key is stored. */
   session?: ModelSession;
+  /** The chain's seams (recorded ones in tests): the run, the maker and
+   * the poster. A part left out is off. */
+  chain?: ChainDeps;
   /** Seams for the finishing engines (a Resolve session, a Python). */
   finishing?: FinishingDeps;
   /** The repository root that holds `agents/` and `skills/`. */
@@ -285,7 +289,7 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
     sftp: d.http?.sftp });
   ports.people = storePeople(ports.store);
   const queue = buildQueue({ config, db, ports, cap: pg.capabilities,
-    tools: toolParts(config, d, db, ports, pg, vendors),
+    tools: toolParts(config, d, db, ports, pg, vendors, parts),
     alerts, settings: operator.read, session: model.session,
     ...(d.root ? { root: d.root } : {}), ids: pg.ids, parts,
     now: d.time.ms, time: d.time,

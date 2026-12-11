@@ -27,6 +27,8 @@ import {
   MarketingRelease,
   MarketingScope, MarketingSiteLook, MarketingSpendEntry, MarketingWebUse,
   MarketingSitePage, MarketingSiteReading, MarketingSiteSurvey,
+  MarketingChainRecord, MarketingPieceApproval, MarketingPieceJob,
+  marketingChainKey,
   MarketingLinkedAccount, MarketingProfileReading, marketingAddressKey,
   MarketingStandingRelease,
   MarketingStandingUsage, MarketingSwitch, MarketingTask,
@@ -194,6 +196,12 @@ export const MARKETING_COLLECTIONS = {
     (r) => `${r.platform}/${r.measure}`),
   // One row for each finished task, written by the host (EF1).
   effort: def(MarketingEffortRow, (r) => r.task, true),
+  // The chain inside the agency (round 69): a month's whole record,
+  // the client's approval of one exact file, and a piece's make job.
+  "chain-record": def(MarketingChainRecord, marketingChainKey),
+  "piece-approval": def(MarketingPieceApproval,
+    (r) => `${r.month}/${r.piece}`),
+  "piece-job": def(MarketingPieceJob, (r) => r.id),
   // An internal meeting (LEDGER 4dr): its call, its words, its close.
   meeting: def(MarketingMeeting, (r) => r.id),
 } as const;

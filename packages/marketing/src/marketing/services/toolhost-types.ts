@@ -15,6 +15,7 @@ import type { MakeAttempts } from "./make-attempts";
 import type { MakeRoute } from "./make-routes";
 import type { MarketingToolParts } from "./toolhost-parts-types";
 import type { FinishHost } from "./finish-types";
+import type { ChainHost } from "./chain-types";
 import type { MarketingLessonStore } from "./lesson-store";
 import type { MarketingWebTools } from "./toolhost-web-types";
 import type {
@@ -81,6 +82,9 @@ export type MarketingToolOptions = {
   parts?: MarketingToolParts;
   /** `film_finish`: the runner of an engine and the job table. */
   finish?: FinishHost;
+  /** The chain tools (round 69): the run, the maker and the poster;
+   * what is left out answers "not switched on". */
+  chain?: ChainHost;
   /** `spend_watch`: the lookup of our campaign for a platform's id and
    * the store of alarms; none: the tool refuses as not connected. */
   spend?: SpendWatchHost;

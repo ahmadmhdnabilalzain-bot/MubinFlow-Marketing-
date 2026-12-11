@@ -927,3 +927,33 @@ service). The first paid call must be the right one.
 - **Before delivery.** Work the quality reviewer returned, or whose
   score sheet is under the pass mark, is not sent to a client: it goes
   back to its maker with the reviewer's points.
+
+## 18. The social chain
+
+`social_chain` (account manager, social media manager) reads the
+client's shop, finds and studies five rivals and the client's own
+account, sets the bar for each kind of piece, plans the month and
+costs it. Run it once a month, after intake and before the proposal.
+The host takes the site and the handle from the intake: ask the
+client for them if they are missing, never type them in.
+
+- **Its answer is data** (section 10): a summary, with the rivals and
+  their evidence, the bars, the mix, the cost and the price. The
+  whole record stays with the host. A second run of the month
+  answers from the store and spends nothing.
+- **A stop is the answer.** It names the step and the reason. Send it
+  to the account manager as an `escalate`; do not go around it, and
+  invent no rival, figure or bar to get past it.
+- **The documents agree with it.** A calendar holds the package's
+  number of pieces and the plan's mix of kinds; a proposal and a
+  recommendation state its price for social; a research dossier's
+  competitor set holds the five rivals studied. The host refuses a
+  document that does not, naming the field.
+- `piece_make` (film producer for reels and films, graphic designer
+  for carousels and pictures) makes one piece of the plan, only once
+  the month is paid and never past its cost sheet. A make answers
+  with a job; wait for it. A piece whose gate failed spent money:
+  another try is the account manager's call.
+- `piece_post` (social media manager) schedules the piece the client
+  approved, by its slot, from the client's stored approval of that
+  exact file. A file changed after approval is refused.

@@ -56,7 +56,7 @@ export type QueueDeps = { config: HostConfig; db: SqlRunner;
   /** The real parts the tools reach: brand kit, senders, finishing,
    * the speed test. */
   tools?: Pick<Parameters<typeof marketingToolHost>[2], "parts" | "finish"
-    | "speed" | "firstShot"> };
+    | "speed" | "firstShot" | "chain"> };
 
 /** What one agent run may take from the vendor, before it starts; the
  * cost ceiling is the configuration's (`queue.runCeilingMicros`). */

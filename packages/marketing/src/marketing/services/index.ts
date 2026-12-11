@@ -12,6 +12,8 @@ export * from "./make-attempts";
 export * from "./make-attempts-store";
 export * from "./make-routes";
 export * from "./finish-types";
+export * from "./chain-types";
+export { marketingChainSummary } from "./chain-summary";
 export { marketingFinishAct } from "./toolhost-finish";
 export { redoCount as marketingMakeRedoCount } from "./toolhost-make-view";
 export * from "./orchestrator";

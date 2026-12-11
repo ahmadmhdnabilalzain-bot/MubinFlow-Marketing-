@@ -956,6 +956,12 @@ importers:
       '@payroll/marketing-pay-telr':
         specifier: workspace:*
         version: link:../pay-telr
+      '@payroll/marketing-piece-make':
+        specifier: workspace:*
+        version: link:../piece-make
+      '@payroll/marketing-piece-post':
+        specifier: workspace:*
+        version: link:../piece-post
       '@payroll/marketing-public-provider':
         specifier: workspace:*
         version: link:../public-provider
@@ -974,6 +980,9 @@ importers:
       '@payroll/marketing-site-look':
         specifier: workspace:*
         version: link:../site-look
+      '@payroll/marketing-social-chain':
+        specifier: workspace:*
+        version: link:../social-chain
       '@payroll/marketing-watch':
         specifier: workspace:*
         version: link:../watch
@@ -1080,12 +1089,18 @@ importers:
       '@payroll/marketing-delivery-profiles':
         specifier: workspace:*
         version: link:../delivery-profiles
+      '@payroll/marketing-piece-post':
+        specifier: workspace:*
+        version: link:../piece-post
       '@payroll/marketing-reader-panel':
         specifier: workspace:*
         version: link:../reader-panel
       '@payroll/marketing-runner':
         specifier: workspace:*
         version: link:../runner
+      '@payroll/marketing-social-chain':
+        specifier: workspace:*
+        version: link:../social-chain
       '@payroll/marketing-stranger-test':
         specifier: workspace:*
         version: link:../stranger-test

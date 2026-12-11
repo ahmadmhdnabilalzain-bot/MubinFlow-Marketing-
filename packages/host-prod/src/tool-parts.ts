@@ -12,15 +12,18 @@ import type { HostConfig } from "./config";
 import type { HostClock } from "./clock";
 import { layoutOver } from "./picture-layout";
 import { brandKitPart } from "./kit-part";
+import { chainPart, type ChainDeps } from "./chain-part";
+import type { PartBook } from "./parts";
 import { messagesPart } from "./messages-part";
+import { pgKeyValue } from "./kv";
 import type { QueueDeps } from "./queue";
 import type { Vendors } from "./vendors";
 
 type D = { finishing?: { python?: string | undefined;
-  runner?: FinishRunner }; time: HostClock };
+  runner?: FinishRunner }; chain?: ChainDeps; time: HostClock };
 
 export function toolParts(config: HostConfig, d: D, db: SqlRunner,
-  ports: MarketingPorts, pg: PgHost, vendors: Vendors):
+  ports: MarketingPorts, pg: PgHost, vendors: Vendors, parts: PartBook):
 NonNullable<QueueDeps["tools"]> {
   const at = d.time.iso;
   return {
@@ -31,6 +34,9 @@ NonNullable<QueueDeps["tools"]> {
     finish: { runner: d.finishing?.runner ?? finishRunner({
       files: ports.files, layout: layoutOver(ports),
       ...(d.finishing?.python ? { python: d.finishing.python } : {}) }) },
+    chain: chainPart(config, parts, d.chain && !d.chain.log
+      ? { ...d.chain, log: pgKeyValue(db, "publishing-log", d.time.iso) }
+      : d.chain, ports, d.time.ms),
     firstShot: vendors.firstShot,
     ...(vendors.speed ? { speed: vendors.speed as never } : {}),
   };
