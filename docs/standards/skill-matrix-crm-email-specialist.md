@@ -4,6 +4,10 @@ Version 1, 2026-12-11. Owner directions: `LEDGER.md` 4en (mastery, a
 measured proof per skill). The shape is the one in
 `skill-matrix-web.md`; read its "How to read it".
 
+Re-read in round 56 against the pack as it now stands; row E03 lists
+where each deliverability rule is taught. No state changed without a
+new run.
+
 Re-marked in round 49 (2026-12-11, audit of every row against its proof; see
 docs/assessment/audit-49/growth.md). The engine suite was run (129 files, 2,568
 tests, all passing), then the package tests the rows name, and each pass line
@@ -97,12 +101,23 @@ Built: 5 rows. Partly built: 8. Not built: 2. Rows: 15.
   all 3 cases give the stated verdict.
 - State: partly built
 - Backed by: packages/connect-email/src/domain.ts,
-  packages/connect-email/src/suppress.ts,
+  packages/connect-email/src/auth-dns.ts,
+  packages/connect-email/src/rates.ts,
+  packages/connect-email/src/ramp.ts,
+  packages/connect-email/src/dmarc-report.ts,
   packages/connect-email/tests/rules.test.ts,
-  skills/crm-email-specialist/playbooks/deliverability.md
-- Gap: Sandbox, missing DMARC and a verified domain are asserted, but no warm-up
-  plan exists in code, no complaint-rate rule at the 0.3 percent line and the
-  complaint list is not read. No run on a live domain.
+  packages/connect-email/tests/deliver.test.ts,
+  skills/crm-email-specialist/playbooks/deliverability.md,
+  skills/crm-email-specialist/frameworks/stop-rules.md,
+  skills/crm-email-specialist/frameworks/volume-ramp.md,
+  skills/crm-email-specialist/frameworks/dmarc-reports.md
+- Taught in: the stop lines (complaints 0.1 and 0.3, hard bounces 2
+  per cent) in `stop-rules.md`; the ramp in `volume-ramp.md`; reading
+  the three records and aggregate reports in `dmarc-reports.md`;
+  one-click unsubscribe, streams, size and BIMI in the playbook.
+- Gap: Records, rates, ramp and report reading are code with tests;
+  none has run on a live domain or a real aggregate report, and the
+  complaint list from a provider is not read.
 - Reference: Google and Yahoo bulk sender guidance on spam rates.
 
 ### E04. CRM data and lead record
@@ -241,6 +256,7 @@ Built: 5 rows. Partly built: 8. Not built: 2. Rows: 15.
 - State: partly built
 - Backed by: skills/crm-email-specialist/checklists/incident-containment.md,
   skills/crm-email-specialist/playbooks/incident-misend-deliverability.md,
+  skills/crm-email-specialist/frameworks/stop-rules.md,
   packages/connect-email/src/once.ts
 - Gap: No timed drill has run; the once-only guard stops a repeat send but the
   connector has no stop-all control.
