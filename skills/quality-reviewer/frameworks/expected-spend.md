@@ -26,14 +26,20 @@ r = 1 - s, two attempts allowed:
   n x r x (1 - r). Near-worst redos = mean + 1.645 x deviation,
   rounded up.
 
-Worked (Kharaz Dates, invented): 9 assets, AED 38 an attempt, s 0.62.
-- Ceiling: 9 x 2 x 38 = AED 684. Room under AED 900: AED 216.
-- Expected: 9 x 38 x 1.38 = AED 472 (about 12.4 attempts).
-- Redos: mean 3.42, deviation 1.46, near-worst 5.8, so 6 redos: 15
-  attempts, AED 570.
-- Room: AED 900 - 472 = AED 428 expected; AED 900 - 570 = AED 330 at
-  the near-worst; AED 216 at the ceiling.
-The plan fits the money. Fitting the money is not a pass.
+Worked (Hamra Spices, invented): 7 assets, AED 52 an attempt, s 0.70,
+budget AED 700.
+- Ceiling: 7 x 2 x 52 = AED 728. Over the budget by AED 28: the plan
+  is returned to its owner to cut an attempt or an asset.
+- Expected: 7 x 52 x 1.30 = AED 473 (about 9.1 attempts).
+- Redos: mean 2.1, deviation 1.21, near-worst 4.1, so 5 redos: 12
+  attempts, AED 624.
+- Room: AED 700 - 473 = AED 227 expected; AED 700 - 624 = AED 76 at
+  the near-worst; the ceiling does not fit.
+Method: ceiling = n x 2 x c; expected = n x c x (1 + r); redos mean
+n x r, deviation root of n x r x (1 - r), add 1.645 deviations, round
+up; compare each with the money, in that order.
+Fitting the money is not a pass, and a ceiling over the money is a
+return on its own.
 
 ## The share is not one number
 
@@ -41,10 +47,10 @@ An average share hides the hard assets. Hands holding a labelled box,
 fine drawn words, Arabic on a pack and crowds fall well under the
 plan's average; plain product on a plain ground sits above it
 [judgment]. Price the hard asset on its own share:
-- 8 ordinary assets at s 0.62: 8 x 38 x 1.38 = AED 419.5.
-- 1 hard asset (hands, label and Arabic) at s 0.30: 38 x 1.70 =
-  AED 64.6.
-- Total AED 484. Almost every redo is bought by the one asset.
+- 6 ordinary assets at s 0.70: 6 x 52 x 1.30 = AED 405.6.
+- 1 hard asset (hands, label and Arabic) at s 0.30: 52 x 1.70 =
+  AED 88.4.
+- Total AED 494. Almost every redo is bought by the one asset.
 The cure is in the plan: replace the asset with a route the model can
 make (a composite of a clean hand and a separate label), or keep it
 and write that the first attempt may be the last, so the attempt that

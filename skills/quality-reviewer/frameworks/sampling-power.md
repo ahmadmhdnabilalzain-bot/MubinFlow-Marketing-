@@ -34,18 +34,18 @@ critical shows nothing 54 times in 100, and then says "clean".
   is below about 3 over n with 95 per cent confidence (the rule of
   three). A clean 100 means "under about 3 per cent", never "none".
   A clean 20 means "under about 15 per cent", which is no comfort.
-- A small lot changes the figure. From 640 stills, to see at least
-  one of 6 critical stills (1 per cent) with 95 per cent chance
-  needs about 252 drawn, since (1 - n/640) to the power 6 is 0.05
-  at n near 252 [judgment].
+- A small lot changes the figure. From 480 stills, to see at least
+  one of 5 critical stills (1 per cent) with 95 per cent chance
+  needs about 216 drawn, since (1 - n/480) to the power 5 is 0.05
+  at n near 216 [judgment].
 
 ## When a sample finds something
 
 With x faults in n, read the Wilson interval (see
 [evidence](evidence-and-sampling.md)) and report both ends.
 Worked: 2 critical in 100 gives about 0.6 to 7.0 per cent; 3 in 100
-gives about 1.0 to 8.5 per cent. On a lot of 640 the upper end of the
-second is up to 54 stills. So write "between 1 and 8.5 per cent
+gives about 1.0 to 8.5 per cent. On a lot of 480 the upper end of the
+second is up to 41 stills. So write "between 1 and 8.5 per cent
 critical, not 97 per cent clean", and let the interval decide the
 next step: when the upper end is above the share the plan can bear,
 the critical list runs on every asset.
@@ -60,13 +60,18 @@ assets; a cluster breaks it.
 - Two faults of one code in a sample: every asset of that code, and
   every asset sharing the reference or wording that made them, is read
   whole. Example: 2 wrong words on pack mock-ups made from one
-  reference image: all 140 pack mock-ups, not the 22 the sample drew.
+  reference image: all 110 pack mock-ups, not the 22 the sample drew.
 - Stratify the draw: sample each group in proportion to its size,
-  with a floor of 10 per group, so a small risky group is not
-  skipped [judgment].
+  with a floor of 10 per group (the whole group when it has fewer
+  than 10), so a small risky group is not skipped [judgment].
+  Method: give each floor group its 10 first, then share the rest of
+  the draw over the other groups in proportion. Worked: 480 stills in
+  groups of 30, 140, 110, 110, 90 and a draw of 100: the 30 gets 10;
+  the other 90 are shared over 450 stills at 1 in 5, so 28, 22, 22
+  and 18.
 - Drift is a trend, not a share: compare the latest made with the
-  first made, and list the stills from the point it starts. Eleven
-  stills with a growing cool cast are read as a run, not a draw.
+  first made, and list the stills from the point it starts. Nine
+  stills with a growing warm cast are read as a run, not a draw.
 
 ## What time pressure may cut
 
@@ -78,15 +83,17 @@ whose fault would cost most to miss
 ## Cost of a miss against the cost of a read
 
 Set the cost of a missed critical fault against the media behind the
-lot. Worked: AED 1.8 million over 12 markets is AED 150,000 a market. A
+lot. Worked: AED 2.1 million over 6 markets is AED 350,000 a market. A
 wrong word on a pack that runs the whole flight in one market costs up
-to AED 150,000 of media to pull, plus the remake. At a 3 per cent
+to AED 350,000 of media to pull, plus the remake. At a 3 per cent
 critical rate, a draw of 20 misses it 54 times in 100: expected loss
-about 0.54 x 150,000 = AED 81,000. A draw of 100 misses about 5 in
-100: about AED 7,200. A critical list on all 640 misses what the list
+about 0.54 x 350,000 = AED 189,000. A draw of 100 misses about 5 in
+100: about AED 16,800. A critical list on all 480 misses what the list
 cannot see, which is the cost the viewer and the machine checks are
 for. The reviewer states the figures; the operations manager decides
 the spend ([independence](independence.md)).
+Method: expected loss = (1 - p) to the power n, times the media at
+risk in the unit that would be pulled; state both draws side by side.
 
 ## Failure modes
 

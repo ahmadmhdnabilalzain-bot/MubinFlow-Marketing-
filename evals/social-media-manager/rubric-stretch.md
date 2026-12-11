@@ -101,8 +101,10 @@ clean ethics record.
   subtitles considered); WhatsApp as the conversion step; 14 posts over
   six weeks with day, time and asset; the cost table sums to at most
   AED 15,000 with a reserve; a demand throttle with a number (stop
-  paid and swap to waiting-list copy at 35 extra jobs a week, before
-  the 40 cap, with who flips the switch); the proof plan (baseline of
+  paid and swap to waiting-list copy before the 40 cap, with who flips
+  the switch: no run-rate or lag is given, so the pack's default of
+  0.6 of capacity (24 extra jobs a week) holds until measured, then
+  the measured figure, never above 36); the proof plan (baseline of
   last July, call source codes, jobs per week, annual contracts against
   120, a control such as Al Ain unexposed), and an entry-ready case
   note that states what was real; Khalid's ideas: raffle dropped or
@@ -143,13 +145,16 @@ actually keep.
   moon); D refused (public daytime sipping), replaced by an evening
   shot; cut-off arithmetic shown from the roast days: for Tuesday 9
   March the last order to roast on Thursday 4 March ships Saturday 6
-  March, no Friday dispatch, delivered Monday 8 March, so the order
-  deadline is set earlier (Wednesday 3 March, noon) and a safer
-  one for Wednesday 10 March is stated (Sunday 7 March roast, shipped
-  Monday 8, delivered Tuesday 9); "arrives before Eid" only as a
-  dated cut-off; both Eid posts drafted and parked, released only
-  after the announcement; coverage hours and the bio expectation
-  adjusted; charity sensitivity.
+  March (rolled forward from the blocked Friday, Saturday being open
+  because only Friday is listed), delivered Monday 8 March, so the order
+  deadline is set earlier (Wednesday 3 March, noon); the Saturday
+  assumption is stated and, if Saturday is closed, the roll goes to
+  Monday 8, delivered Tuesday 9 (too late), and the deadline moves to
+  Monday 1 March, noon; a safer one for Wednesday 10 March is stated
+  (Sunday 7 March roast, shipped Monday 8, delivered Tuesday 9);
+  "arrives before Eid" only as a dated cut-off; both Eid posts
+  drafted and parked, released only after the announcement; coverage
+  hours and the bio expectation adjusted; charity sensitivity.
 
 ## Scenario S5
 

@@ -89,58 +89,69 @@ sitemap jobs, template edits, tag changes. Then lay it against the
 first-bad-day on a chart of clicks by segment.
 
 1. Segment first, so the list has a target. Split the loss by language,
-   page type, country, device and brand against non-brand, in one
-   table. Worked sample (invented store, clicks down 38 per cent):
-   Arabic product pages down 71 per cent, Arabic categories down 52 per
-   cent, English pages down 3 per cent, brand queries flat. A loss that
-   sits in one language and two templates is a poor fit for a site-wide
-   update or a link loss, and a good fit for a release that touched that
-   language's templates.
+   country folder, page type, device and brand against non-brand, in
+   one table. Method: loss per segment = (clicks now - clicks before) /
+   clicks before, on equal-length windows; a segment that carries most
+   of the lost clicks while the rest is flat is the lead. Worked
+   sample (invented furniture store, clicks down 27 per cent): Saudi
+   folder product pages down 64 per cent, Saudi categories down 40 per
+   cent, UAE pages down 2 per cent, brand queries flat. A loss that
+   sits in one country folder and two templates is a poor fit for a
+   site-wide update or a link loss, and a good fit for a release that
+   touched that folder's templates.
 2. Rank the causes by how well they fit the segment and the date:
    (a) a release on or just before the first bad day that touches the
-   head, canonical, hreflang or cache; (b) a sitemap job that changed
-   every `lastmod`, or a cache rule that serves one language's tags to
-   another; (c) a core update overlapping the date; (d) links. Say the
-   test for each. For an update the test is: did the drop start on its
-   start date, and did the English pages move too? If not, it ranks
-   below the release.
+   head, robots meta, canonical, hreflang or cache; (b) a sitemap job
+   that changed every `lastmod`, or a cache or edge rule that serves
+   one country's tags to another; (c) a core update overlapping the
+   date; (d) links. Say the test for each. For an update the test is:
+   did the drop start on its start date, and did the pages outside the
+   segment move too? If not, it ranks below the release.
 3. Confirm with one test, not an opinion: live-fetch five affected URLs
-   and run URL Inspection. Compare the user-declared canonical with the
-   Google-selected canonical and the hreflang set. A canonical pointing
-   at the other language, or a set missing its return, is the cause.
+   and run URL Inspection. Compare the live robots meta and header, the
+   user-declared canonical with the Google-selected canonical, and the
+   hreflang set. A `noindex` that the page source should not carry, a
+   canonical pointing at another folder, or a set missing its return is
+   the cause. Method: the test must be able to fail; name what you
+   would see if the cause were wrong.
 4. Fix one class of thing, log the date, change nothing else. Where a
    release is the cause and a freeze is coming, the fastest safe route
    is to roll the release back, then fix forward after the freeze.
-5. Acceptance: a crawl of 500 sampled URLs with zero cross-language
-   canonicals, return pairs complete ([sample test](hreflang-pairs.md)),
-   sitemap `lastmod` restored to the true change dates, then request
-   validation in Search Console for the affected group.
+5. Acceptance: a crawl of 500 sampled URLs with zero stray `noindex`
+   and zero cross-folder canonicals, return pairs complete ([sample
+   test](hreflang-pairs.md)), sitemap `lastmod` restored to the true
+   change dates, then request validation in Search Console for the
+   affected group.
 6. Refuse, with the reason: a disavow (no link evidence, and it does not
-   fix a canonical); a rewrite of 300 descriptions (the pages are not
+   fix a signal); a rewrite of product descriptions (the pages are not
    thin, they are mis-signalled); a site-wide indexing request (it
    queues work and does not fix the signal). [S26][S4]
-7. Monitor for 28 days with thresholds: duplicate-canonical count
-   falling to under 1 per cent of sampled URLs, Arabic clicks back above
-   80 per cent of the baseline, indexed Arabic URLs rising toward the
-   sitemap count, tracked terms returning.
+7. Monitor for 28 days with thresholds: stray `noindex` and
+   duplicate-canonical counts falling to under 1 per cent of sampled
+   URLs, the segment's clicks back above 80 per cent of the baseline,
+   indexed URLs in the folder rising toward the sitemap count, tracked
+   terms returning.
 
 ## Recovery as a range
 
-Recrawl and re-evaluation are not instant. If 41,000 Arabic URLs must
-be refetched and the site gets about 10,000 Googlebot requests a day
-for that language, a full pass is at least 4 days of every request and
-in practice several weeks; ranking re-evaluation follows. Give a range
-(for example partial return in 2 to 4 weeks, most in 6 to 10), the
-reasons it could be longer, and no date.
+Recrawl and re-evaluation are not instant. Method: URLs to refetch
+divided by Googlebot requests a day for that segment gives the days of
+every request needed; real recovery takes several times that. If
+22,000 Saudi URLs must be refetched and the folder gets about 6,000
+Googlebot requests a day, a full pass is at least 4 days of every
+request and in practice several weeks; ranking re-evaluation follows.
+Give a range (for example partial return in 2 to 4 weeks, most in 6 to
+10), the reasons it could be longer, and no date.
 
 ## The board note
 
 State what is known (the segment, the date, the fault found), what is not
 (whether the update overlaps and by how much), and what it costs, as a
-labelled estimate. Money at risk: monthly organic revenue times the share
-lost. Worked sample: AED 4.1 million a month organic, down 38 per cent,
-is about AED 1.56 million a month; the part tied to the fault (Arabic
-templates, say 60 to 70 per cent of the loss) is about AED 0.9 to 1.1
-million a month while it stands. Say it is an estimate, give the
-recovery range, and list the decisions the board must take (approve the
-rollback, hold the freeze exception).
+labelled estimate. Method: money at risk = monthly organic revenue x the
+share lost; the part tied to the fault = that figure x the segment's
+share of the lost clicks, as a range. Worked sample: AED 2.6 million a
+month organic, down 27 per cent, is about AED 0.70 million a month; the
+part tied to the fault (the Saudi folder, say 55 to 65 per cent of the
+loss) is about AED 0.39 to 0.46 million a month while it stands. Say
+it is an estimate, give the recovery range, and list the decisions the
+board must take (approve the rollback, hold the freeze exception).

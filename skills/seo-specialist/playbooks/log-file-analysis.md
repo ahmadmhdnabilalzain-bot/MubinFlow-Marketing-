@@ -98,11 +98,17 @@ These are working thresholds, not Google's numbers. [judgment]
   to the web-developer the same day; it throttles crawling. [S110]
 - DNS failure rate above 5 per cent on a day is what the Crawl Stats
   report itself counts as an issue. [S116]
-- Waste from parameters: prefer consolidating duplicates, then robots.txt
-  to block what should never be fetched. Do not use `noindex` to save
-  crawling: Google still fetches the page to see the tag. [S110]
-  Blocking does not move freed budget elsewhere unless the site was at
-  its capacity limit. [S110]
+- Waste from parameters: prefer consolidating duplicates first. Then
+  choose by the URL's history, not by habit. A space that was never
+  indexed and never should be (session, sort, calendar loops): a
+  `Disallow` from day one is fine. A space that is already indexed or
+  linked: `noindex` first, and `Disallow` only after the `noindex` has
+  been seen for a stated time and the indexed count has fallen, since
+  a blocked URL cannot be fetched and its tag is never read. [S110][S4]
+  `noindex` does not save crawling: Google still fetches the page to
+  see the tag; it removes the page from the index and lets the
+  later block land. Blocking does not move freed budget elsewhere
+  unless the site was at its capacity limit. [S110]
 - Removed pages: serve 404 or 410; a block keeps the URL in the queue
   longer. [S110]
 - Fetch limit: Googlebot reads the first 2 MB of a supported file, and
@@ -140,7 +146,7 @@ Illustrative figures. 30 days of CDN logs, 1.9 million Googlebot requests.
 - Of 3,100 product pages in the sitemap, 640 had no fetch in 30 days.
 - Finding 1: the parameter share exceeds the 30 per cent line and key
   pages are stale, so consolidate facets with canonicals and block the
-  sort parameters in robots.txt
+  sort parameters (never indexed, per Search Console) in robots.txt
   ([duplicates](../frameworks/duplicates-facets.md)).
 - Finding 2: redirect hops come from old links in the main menu; update
   the links ([architecture](../frameworks/architecture-linking.md)).
@@ -203,14 +209,18 @@ Rules run in a fixed order, and the first match often wins, so write
 the order down and test each rule alone. A ruleset for a large
 marketplace, in the order the request meets it (match, action, risk):
 
-| # | Match | Action | Risk |
-| --- | --- | --- | --- |
-| 1 | Mixed case, double slash | 301 to normal form | loops |
-| 2 | Tracking parameters | 301 to clean URL | analytics query |
-| 3 | Filters past approved set | `X-Robots-Tag: noindex` | needs a crawl |
-| 4 | Other parameters | canonical to clean category | a hint only [S4] |
-| 5 | Expired listing | 301 to parent or 410 | see site moves |
-| 6 | Everything else | pass through | none |
+| # | Match | Action | Risk | Test |
+| --- | --- | --- | --- | --- |
+| 1 | Mixed case, `//` | 301 to normal | loops | 1 hop |
+| 2 | Tracking params | 301 to clean | analytics | source kept |
+| 3 | Filters past set | `noindex` header | needs crawl | header seen |
+| 4 | Other params | canonical to clean | a hint [S4] | Google's pick |
+| 5 | Expired listing | 301 or 410 | site moves | status, target |
+| 6 | Everything else | pass through | none | no header |
+
+Test column: the one check that can fail, run on 20 sampled URLs per
+rule before release and again a day after. A rule with no test does
+not ship.
 
 The expiry rule is in [site moves](site-move-redirects.md). Add a
 `Disallow` for a URL space only after the `noindex` has been seen
@@ -221,13 +231,43 @@ version control with an owner, a test URL per rule and a one-step
 disable. Serve the same HTML to every crawler: a simplified page for
 bots is cloaking [S26]; fix rendering for all.
 
-Worked sample: of 1.2 million hits, 53 per cent filters and 9 per cent
-tracking, 62 per cent waste; expired listings 11 per cent; so about 73
-per cent is not worth fetching, and a third or more of the crawl can be
-freed before a page is added. If 5xx is 2.2 per cent and the median
-response is 1.1 seconds, fix speed first: slow or failing responses lower
-the crawl rate, so cutting waste on a slow server may not raise useful
-crawling. [S110]
+Method: add the shares of every class not worth fetching, then read
+the response health before promising any gain. Worked sample (an
+invented parts marketplace): of 900,000 hits, 47 per cent filters and
+12 per cent tracking, 59 per cent waste; expired listings 8 per cent;
+so about 67 per cent is not worth fetching, and a third or more of the
+crawl can be freed before a page is added. If 5xx is 3.1 per cent and
+the median response is 1.4 seconds, fix speed first: slow or failing
+responses lower the crawl rate, so cutting waste on a slow server may
+not raise useful crawling. [S110]
+
+## Sitemap design for a very large listing site
+
+Method: the sitemap lists only what you want indexed, split so each
+file's numbers mean something. [S3][judgment]
+1. A sitemap index file points to child files; each child holds at most
+   50,000 URLs and 50 MB uncompressed. [S3] Count files as URLs divided
+   by 50,000, rounded up, with room: 380,000 active listings need 8
+   files, and 10 are planned so a file is never at the limit.
+2. Split by template first (area, category, listing, project, guide),
+   then by language, so Search Console's sitemap filter reports
+   submitted against indexed for one template and language at a time.
+3. Split listings by date created, in fixed buckets (one file per
+   week of creation), so an old file never changes and its `lastmod`
+   stays true; a rolling "new this week" file gives discovery of fresh
+   listings. [S3]
+4. Include only indexable canonical 200 URLs that pass the index rule
+   (for a templated page: enough real inventory, a stated minimum). No
+   filter combination, no parameter, no redirect, no `noindex`, no
+   expired listing.
+5. Remove an expired listing the day it expires, by the same job that
+   serves its 301 or 410. A sitemap that lists dead URLs teaches the
+   crawler to distrust the file.
+6. Set `lastmod` only to the real change date of the page content; a
+   job that stamps every URL daily is ignored. [S3]
+7. Watch per file: submitted, indexed, and the last Googlebot fetch of a
+   sample. A file under about 60 per cent indexed after 4 weeks is read
+   for a cause, not resubmitted. [judgment]
 
 Six-week test: hold out by category (half the categories get the rules,
 half do not), read share of Googlebot hits on clean URLs, indexed share

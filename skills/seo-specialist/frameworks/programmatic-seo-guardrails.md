@@ -105,10 +105,10 @@ step 3 on any set above a few thousand pages.
 ## Threshold rule: which generated pages get indexed
 
 Decide by a rule applied to data, not by a hand-picked list. Example
-for a listing portal's location-and-type pages (a set of 2,400):
+for a listing portal's location-and-type pages (a set of 1,500):
 
-1. At least 8 active listings (a page with 2 is thin and changes daily).
-2. At least 5 of them with photos.
+1. At least 6 active listings (a page with 2 is thin and changes daily).
+2. At least 4 of them with photos.
 3. Facts the page can state that others cannot: price range, count,
    average size, newest date, all from live data.
 4. A query seen in Search Console or the live results for that place and
@@ -120,8 +120,9 @@ re-tested weekly so it can enter when it passes. Count each outcome. An
 AI-written introduction is not required; if one is used it is read for
 facts and checked against the data, since scaled text made mainly to
 rank breaches the spam policy. [S26] Do the arithmetic before release:
-if 2,400 candidates give 900 passing, release 900 in the staged steps
-above, not 2,400.
+if 1,500 candidates give 520 passing, release 520 in the staged steps
+above, not 1,500. Method: set the numbers from the site's own data,
+count the candidates that pass all four, release that count.
 
 ## Build rules for templated pages
 

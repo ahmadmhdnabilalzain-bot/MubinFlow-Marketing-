@@ -180,6 +180,8 @@ Templates (one per kind of review) and examples:
 - [Rimal logo critique](examples/rimal-logo-critique.md): read for
   two routes, one returned with a move and one rerouted.
 - [Rimal plan](examples/rimal-plan-review.md): read for a plan returned.
+- [Jazeel plan](examples/jazeel-plan-review.md): likeness stop, hand,
+  claim with no row.
 - [Daleel picture](examples/daleel-picture-attempt.md): picture refused.
 - [Rimal shot](examples/rimal-shot-attempt.md): shot accepted with a range.
 - [Sahaab design](examples/sahaab-design-review.md): regulated design set.
@@ -190,11 +192,11 @@ Templates (one per kind of review) and examples:
   film and a rule that moved.
 - [Disclosure, voice](examples/disclosure-record-voice.md): read for a
   synthetic voice.
-- [Najma film](examples/najma-cinema-review.md): frame level, consent.
-- [Rimal batch](examples/rimal-batch-under-deadline.md): 640 stills.
-- [Khayal routes](examples/khayal-routes-review.md): Arabic, look-alike.
+- [Wahat film](examples/wahat-cinema-review.md): frame level, consent.
+- [Zahra batch](examples/zahra-batch-under-deadline.md): 480 stills.
+- [Hayat routes](examples/hayat-routes-review.md): Arabic, look-alike.
 - [Nakhla reel](examples/nakhla-reel-beats-field.md): rated beside six.
-- [Marsa site](examples/marsa-site-verdict.md): lab, Arabic page, blind.
+- [Qamar site](examples/qamar-site-verdict.md): lab, Arabic page, blind.
 
 Checklists:
 - [Plan](checklists/plan-review.md): read before a plan verdict.

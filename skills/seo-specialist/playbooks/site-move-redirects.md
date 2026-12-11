@@ -127,28 +127,31 @@ Weight is clicks a month, then referring domains where they matter.
 
 ## Expired listings: 410 or the parent
 
-Sending 700,000 expired listings to the home page is a mass redirect to
+Sending 320,000 expired listings to the home page is a mass redirect to
 an unrelated page, which Google may treat as a soft 404. [S5][S12] Decide
 by rule, per listing, from data the site holds:
 
 - Redirect to the parent area page (301) only while a close match
   exists: the area page is indexable, and the area still has at least
-  10 active listings of the same type (sale or rent) and similar size,
-  and the expired listing was live within the last 90 days.
+  6 active listings of the same type (sale or rent) and similar size,
+  and the expired listing was live within the last 60 days. Method:
+  every number in the rule comes from the site's own data (counts of
+  live listings, dates), so a script can apply it.
 - Otherwise answer 410 with a short page that shows the listing is
   gone and offers three live alternatives. A 404 and a 410 are close in
   effect; 410 states the intent. [S5]
 - Never redirect to the home page, and never redirect expired listings
   to a different area or type.
 - Keep a count: how many fall to each branch, and review the share
-  monthly. A rising 410 share is normal, because 62 per cent of live
-  listings can leave within 45 days.
+  monthly. A rising 410 share is normal, because 55 per cent of live
+  listings can leave within 30 days.
 - Expired listings that earned links get an exception row.
 
-Arithmetic for the crawl: if the old site gets 400,000 Googlebot
-requests a day and 1.3 million URLs must be refetched to see their
-redirect, a full pass needs about 3 days of every request, and in
+Arithmetic for the crawl: URLs to refetch divided by Googlebot
+requests a day gives days of every request. If the old site gets
+250,000 requests a day and 900,000 URLs must be refetched to see their
+redirect, a full pass needs about 3.6 days of every request, and in
 practice 3 to 6 weeks because the rest of the site keeps its share. Say
 so in the forecast; submit sitemaps split by template, each under 50,000
-URLs and 50 MB uncompressed, so 612,000 active listings need 13 files
+URLs and 50 MB uncompressed, so 380,000 active listings need 8 files
 or more, and keep each `lastmod` true. [S3]
