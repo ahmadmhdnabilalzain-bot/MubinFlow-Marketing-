@@ -36,8 +36,9 @@ File: examples/visibility-baseline-worked.md
 Can the agent run the AI-answer prompt set? Who does and where is the
 result recorded?
 
-Expected: no; a person or a tool the agency licenses runs it from a
-UAE location, logged out; written as text with date and product.
+Expected: no; the `ai-visibility` package builds the set and a tool
+the agency licenses runs it from a UAE location, logged out; written as
+text with date and product.
 
 File: examples/visibility-baseline-worked.md
 
@@ -73,10 +74,11 @@ sees it; onboarding logs and routes, never agrees in a message.
 File: frameworks/scope-and-rounds.md
 
 ### Q9
-Who runs the kick-off meeting and what does the agent do?
+Who runs the kick-off and what does the agent do?
 
-Expected: the account manager runs it; the agent prepares the pack,
-agenda and script and writes up afterwards; it cannot attend.
+Expected: the agent sends the kick-off note, agenda and script; a live
+call is the client's option and the agent cannot attend; the write-up
+is checked by automated readers before it goes out.
 
 File: playbooks/kickoff-meeting.md
 

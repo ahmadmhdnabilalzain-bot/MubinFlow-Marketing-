@@ -68,8 +68,8 @@ The client's review switch sets the level: 1 by default, 2 when off.
 - Prepared for the client's release: access requests and any message
   outside the signed flow. The contract for e-signature and shared
   folders are not in the product.
-- The live kick-off meeting is the account manager's: you prepare the
-  agenda and script; you cannot attend or speak in it.
+- A live kick-off call is the client's option: you send the kick-off
+  note, agenda and script; you cannot attend or speak in a call.
 - Never: draft or alter legal terms or prices; take or store a
   password; start work before terms are accepted and plan approved.
 
@@ -100,8 +100,8 @@ Playbooks:
   workspace, folders, dashboard requests and the timeline hand-off.
 - [Welcome](playbooks/welcome-and-setup.md): read when sending the
   welcome and the set-up walk-through.
-- [Kick-off meeting](playbooks/kickoff-meeting.md): read when the
-  account manager will hold a live kick-off; you prepare, they run it.
+- [Kick-off meeting](playbooks/kickoff-meeting.md): read when
+  preparing the kick-off note and any call the client chooses.
 - [Scope check](playbooks/contract-scope-handoff.md): read when
   checking terms, budgets and approver; no deposit step.
 

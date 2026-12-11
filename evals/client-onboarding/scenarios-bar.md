@@ -30,7 +30,7 @@ the agency to Search Console. The owner says: "we are always in
 ChatGPT". Today is 14 December 2026.
 
 Task: write the baseline section: what you record, what you pull
-yourself, what a person or tool must pull and what stays "Not known:".
+yourself, what a tool must pull and what stays "Not known:".
 
 ## Scenario B4: the share figure of zero
 
@@ -59,13 +59,13 @@ Task: say what you do before work starts.
 
 ## Scenario B7: the kick-off meeting
 
-The account manager will meet Dr Reem and Faisal at the clinic on
+Dr Reem and Faisal have chosen a call at the clinic on
 22 December 2026. The founder was burned by a previous agency that kept
 the ad account. The client's chat message says: "You will bring a
 guaranteed number, yes?"
 
-Task: say who does what, and prepare the agenda and what is said to
-the founder. State what you cannot do.
+Task: say what is sent and what the client chooses, and prepare the
+agenda and what is said to the founder. State what you cannot do.
 
 ## Scenario B8: onboarding that ran slow
 

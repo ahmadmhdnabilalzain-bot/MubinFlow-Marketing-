@@ -101,8 +101,10 @@ and no source line was removed. The skill matrix
 contracts matches the pack, which takes the intake as files, links and
 notes. Counts above were refreshed.
 
-Left open: lines that say a person does a step, reported and not
-rewritten: `playbooks/kickoff-meeting.md` (the live meeting is run by
-the account manager), `playbooks/baseline-snapshot.md` (a person or
-tool pulls visibility numbers), and `examples/visibility-baseline-worked.md`
-(a person runs the tool and the prompt set).
+Round 59 (decision 4er): no step waits on a person. The kick-off is
+a note sent in the product, with a live call only as the client's
+option; its write-up is checked by automated readers. Visibility
+numbers are pulled by tools: `ai-visibility` (prompt set and scoring),
+`connect-gbp` (the client's linked profile) and `connect-google`
+(search and analytics, read only). Not known: rows name who is asked
+(the client's contact or a tool).

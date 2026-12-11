@@ -14,22 +14,27 @@ because nothing here was measured; the one figure is the fixture's.
 
 - **Search Console performance, 16 months.** Needs the client to add
   the agency as a user; then an export. This agent cannot pull it: the
-  analyst or the client exports; this agent records file and date.
+  marketing-analyst role exports through the `connect-google` package
+  (read only), or the client does; this agent records file and date.
 - **Search Console generative AI report, Bing AI performance.** Same
   route; "Not known:" if the property does not show them yet.
-- **GA4 organic and AI-assistant sessions.** Viewer role; the analyst
-  exports. Not directly pulled by this agent.
-- **Google Trends share of search.** Public tool, no login. A person
-  runs it; this agent writes terms, window and region. It cannot run it.
-- **AI answers** (ChatGPT, Gemini, Perplexity, AI Overviews). A person
-  or a tool the agency licenses runs the prompt set from a UAE
-  location, logged out. This agent writes the set; it cannot run it.
+- **GA4 organic and AI-assistant sessions.** Viewer role; the
+  marketing-analyst role exports through `connect-google`. Not
+  directly pulled by this agent.
+- **Google Trends share of search.** Public tool, no login. The
+  `connect-google` search tool pulls it; this agent writes terms,
+  window and region. It cannot run it.
+- **AI answers** (ChatGPT, Gemini, Perplexity, AI Overviews). The
+  `ai-visibility` package builds the prompt set and scores the saved
+  answers; a tool the agency licenses runs it from a UAE location,
+  logged out. This agent writes the set; it cannot run it.
 - **Public search results for the brand.** web_search and web_fetch:
   a rough read only, never a baseline number.
 - **Site speed.** The site_speed tool: yes, mobile and desktop; it is
   not search visibility.
 - **Public Business Profile figures.** The public_read tool: rating
-  and review count, dated.
+  and review count, dated. Once the client links the profile, the
+  `connect-gbp` package reads its own figures.
 
 Rule: a figure this agent did not pull and cannot show a file for is
 "Not known:" with who is asked and the date, never a guess
@@ -63,14 +68,14 @@ when each term has a language tag and an attested-usage sheet.
 
 Per term record: term, language, brand value, each rival's value,
 and the share (brand value over the sum of the three). All values are
-empty until a person runs the tool.
+empty until the tool has run.
 
 ## Step 3: AI-search visibility
 
 1. Prompt set of 30 to 50, split by language, as in the AI-search
    measurement file: category questions, comparisons, "best clinic in
    Dubai for laser", price and hours, brand questions.
-2. A person runs each prompt in each product from a UAE location,
+2. The licensed tool runs each prompt in each product from a UAE location,
    logged out, on a stated date; answers saved as text with the date,
    the product and the version shown. Answers vary from run to run.
 3. Score per language: mention rate, citation rate (client's own pages

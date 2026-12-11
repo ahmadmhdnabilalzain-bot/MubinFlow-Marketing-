@@ -47,7 +47,7 @@ nothing can be proven later without a starting number.
 5. Take the search-visibility baseline before any content, tag or
    profile change; the
    [worked example](../examples/visibility-baseline-worked.md) shows
-   which pulls need a tool or a person. Record three numbers, each
+   which pulls each tool makes. Record three numbers, each
    with window, tool, date
    and the terms used in English and Arabic [judgment]:
    - Share of search: the brand's search interest against each named
@@ -99,10 +99,12 @@ meanwhile.
 
 - Search Console clicks: agency not yet added; Faisal; 2026-12-14;
   2026-12-17; public pulls only.
-- "Always in ChatGPT": client belief; a person runs the prompt set;
-  2026-12-14; 2026-12-18; logged "stated", untested.
+- "Always in ChatGPT": client belief; the `ai-visibility` package
+  runs the prompt set; 2026-12-14; 2026-12-18; logged "stated",
+  untested.
 
-Every Not known: row has a person and two dates. A row with no date
+Every Not known: row names who is asked (the client's contact or a
+named tool) and two dates. A row with no date
 is not finished.
 
 ## Quality gate

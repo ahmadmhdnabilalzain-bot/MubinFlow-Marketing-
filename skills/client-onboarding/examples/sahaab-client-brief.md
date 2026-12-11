@@ -209,4 +209,4 @@ trusts.
 | `seo-specialist` | Goals, Dubai market, two languages | 2026-12-16 |
 | `operations-manager` | Arabic copy, doctor review hours | 2026-12-14 |
 | `managing-director` | Read: regulated sector, first strategy | 2026-12-14 |
-| `arabic-editor` | Build the Arabic sheet; Dr Reem reads it | 2026-12-10 |
+| `arabic-editor` | Arabic sheet, 4er panel; Dr Reem may read | 2026-12-10 |
