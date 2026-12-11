@@ -94,6 +94,28 @@ status, `budget-allocation` (message spend and pacing).
   `correct_category` audit in the cost model and treat a mismatch as a
   price change [S76].
 
+## Utility or marketing: cut-off reminders
+
+The category follows the content, not the cost [S11][S76].
+- Utility: a reminder to a person who has placed or started an order
+  that names that order and the date it needs paying or completing, with
+  no offer, no code and no other product.
+- Marketing: a reminder sent to a list ("delivery cut-off is Friday")
+  with no order of the person's own, any reminder that carries a
+  discount code, and cart or abandoned-checkout nudges [S76].
+- Worked sums, 14,500 opted in: one marketing reminder is 14,500 x
+  AED 0.2115 = AED 3,066.75; three are AED 9,200.25. A utility
+  reminder to all 14,500 would be AED 835.20, but it is only lawful as
+  utility for people with an order; the others get marketing.
+  Mixed content is marketing. Never put a code inside a utility
+  template to make it cheaper: it is recategorised after one day's
+  notice or at once after a warning [S76].
+- One or two marketing messages a person a week; send at 15:30 in
+  Ramadan, inside the 09:00 to 18:00 working rule.
+- Separate Arabic and English templates, not a translated paragraph;
+  language from the stored choice, with a one-tap choice for contacts
+  with none (see [UAE](../uae.md)).
+
 ## Quality gate
 
 Proof of opt-in, template category reason, cost line, window map, tier

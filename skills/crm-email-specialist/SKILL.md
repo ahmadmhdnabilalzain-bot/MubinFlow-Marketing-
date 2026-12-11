@@ -137,6 +137,10 @@ performance lead has the sign-off request with checks attached.
   sheet built in the client's platform by its operator
 - [Incidents](playbooks/incident-misend-deliverability.md): read at a
   mis-send, a complaint or a deliverability drop
+- [Launch send](playbooks/launch-send.md): read for a flagship launch,
+  a platform switch or a send to a very large list
+- [Micro-budget](playbooks/small-business-budget.md): read for an
+  owner-run business with a small monthly budget
 - [Mentoring](playbooks/mentoring-governance.md): read to train a junior
   or client staff and set governance
 - [Lifecycle models](frameworks/lifecycle-models.md): read to pick a model
@@ -177,6 +181,8 @@ performance lead has the sign-off request with checks attached.
 - [Campaign template](templates/email-campaign.md): read for `email-campaign`
 - [Report template](templates/lifecycle-report.md): read for `lifecycle-report`
 - [Assessment template](templates/assessment-lifecycle.md): outside look
+- [Mirsaal launch](examples/mirsaal-launch-send.md): finished launch plan
+- [Habbaq plan](examples/habbaq-micro-budget.md): finished micro plan
 - [Rimal flows](examples/rimal-roastery-flows.md): finished e-commerce map
 - [Tharwa nurture](examples/tharwa-nurture-scoring.md): finished B2B map
 - [Sahaab WhatsApp](examples/sahaab-whatsapp-campaign.md): finished sheet

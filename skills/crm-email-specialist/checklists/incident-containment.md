@@ -28,6 +28,18 @@ a time; a gap is written as "not known".
 - [ ] Personal data exposed to others: yes / no
 - [ ] Fault class named with evidence
 
+## Personal data in the wrong message
+
+- [ ] Sync or import jobs stopped on their schedule, not re-run
+- [ ] Profile snapshot taken before any repair
+- [ ] Recipient export joined on profile key: affected ____ of ____;
+      unaffected group joined too: mismatches ____
+- [ ] Items that are health or financial counted: ____
+- [ ] Customer asking for advice referred to the named professional
+- [ ] Owner told with the filled message in the playbook
+- [ ] Holding statement is facts only; no "no personal data"
+- [ ] Counsel reached for notification duties; no contact before
+
 ## Tell and decide
 
 - [ ] Client contact told within the hour (S1 or S2), no blame, no

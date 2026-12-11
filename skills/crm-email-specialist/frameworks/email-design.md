@@ -46,6 +46,22 @@ an email. Do not use for web pages; email is a hostile renderer.
 - Use a font with Arabic support and web-safe fallbacks (for example
   Tahoma, Arial); custom fonts fall back often. [judgment]
 
+### Arabic build spec for the operator
+
+- `lang="ar"` and `dir="rtl"` on the document; separate template.
+- Arabic font with fallbacks (for example Tahoma then Arial).
+- Latin brand names, discount codes and numbers inside the Arabic
+  text sit in left-to-right spans (`<bdi>` or `dir="ltr"`); the
+  discount code text stays copyable.
+- One numeral system in the whole message.
+- Unsubscribe in Arabic ("إلغاء الاشتراك"), one step, with the
+  one-click header present.
+- HTML under 102 KB.
+- Seed test on Gmail, Outlook, Apple Mail and a phone set to
+  Arabic; read bullets, punctuation and buttons on the right side.
+- Reply to a client in Arabic and English: lead with what changed
+  and one reason each, in natural Arabic written by a native writer.
+
 ## Accessibility
 
 - Text contrast at least 4.5:1 (WCAG 2.2 success criterion 1.4.3).
