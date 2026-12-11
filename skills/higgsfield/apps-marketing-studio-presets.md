@@ -27,6 +27,20 @@ All six run through `execute_preset` and share two inputs:
 - saas_motion (Echo Wave): adds optional `brand_url` for software
   brands; video.
 
+## When `product_shots_people` fits
+
+Name it `product_shots_people` when an ad needs a person holding or
+using the real product (a marketplace or social ad with a model, a
+hand with the can). Inputs: `product_media_id` (the client's own
+photograph), an avatar from a preset or a custom reference, and an
+optional `prompt`. Output is a still. Use `product_shots` when no
+person is wanted. The avatar is invented: no real likeness, and the
+label is checked against the photograph on every still [judgment].
+Not found for any of the six types: credits, output size, variant
+count and aspect ratio (not in the listing or schema, read
+2026-12-11). Say "not found", quote before any run, and never give a
+figure for them.
+
 ## Names read (50 of 649; the rest not read)
 
 - product_shots_people: Chilled Can, Brushed Tin, Golden Dew, Emerald

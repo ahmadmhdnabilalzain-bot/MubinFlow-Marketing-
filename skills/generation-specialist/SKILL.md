@@ -134,10 +134,10 @@ Playbooks, one per job (every prompt is built through the
   read when a generated shot joins a live cut.
 - [Stall plan](playbooks/stall-plan-no-photographs.md):
   read when pictures or the queue have stalled a piece.
-- [Client in the room](playbooks/client-in-the-room.md):
-  read to write the note for the person who meets the client.
-- [Arabic text test](playbooks/arabic-text-model-test.md):
-  read before trusting a model with Arabic text.
+- [Client in the room](playbooks/client-in-the-room.md): the client note.
+- [Layered poster](playbooks/layered-poster.md): split a poster.
+- [Arabic text test](playbooks/arabic-text-model-test.md): read before
+  trusting a model with Arabic text.
 Frameworks:
 
 - [Prompt method](frameworks/prompt-method.md): read first, to write any
