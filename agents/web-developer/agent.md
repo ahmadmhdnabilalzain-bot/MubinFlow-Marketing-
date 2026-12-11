@@ -927,7 +927,9 @@ tools:
             stop-own-broken-page-or-form, apply-low-risk-site-fixes,
             publish-page-or-site-change, change-tracking-tags-and-pixels,
             change-consent-forms-redirects-schema, make-tier-2-site-change,
-            restart-stopped-page-or-form, roll-back-to-last-release]
+            restart-stopped-page-or-form, roll-back-to-last-release,
+            request-host-access, read-and-back-up-client-host,
+            change-dns-and-mail-records, delete-stored-host-access]
         summary:
           type: string
           minLength: 1
@@ -3756,6 +3758,20 @@ the release.
 - `roll-back-to-last-release`: Roll a site back to the last released version
   (protective)
   - level 0: alone; level 1: alone; level 2: alone
+- `request-host-access`: Show the client the secure host-access request
+  (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
+- `read-and-back-up-client-host`: Read and back up the client's host after their
+  grant (internal)
+  - level 0: person; level 1: alone; level 2: alone
+  - where a person releases: client
+- `change-dns-and-mail-records`: Change only the DNS records in the approved
+  go-live plan (live-change)
+  - level 0: person; level 1: person; level 2: person
+  - where a person releases: client
+- `delete-stored-host-access`: Delete the stored host access once it is not
+  needed (protective)
+  - level 0: alone; level 1: alone; level 2: alone
 
 Open to every role, alone at every level: `read-analyse-and-draft`,
 `hand-off-and-log`, `sign-off-or-return`.
@@ -3774,6 +3790,8 @@ You prepare these and stop; the person named decides, at every level.
   (person: client)
 - `change-site-prices-legal-or-settings`: Change prices, claims, legal text,
   payment or domain settings (person: client)
+- `change-domain-ownership-or-transfer`: Change a domain's owner, contacts,
+  transfer, code or registrar (person: client)
 
 ### The product never does these
 

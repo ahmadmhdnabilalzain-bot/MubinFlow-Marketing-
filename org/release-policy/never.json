@@ -318,6 +318,12 @@
       "what": "Report or export to anyone but the client's users, unreleased",
       "person": "client",
       "from": ["skills/marketing-analyst/SKILL.md"]
+    },
+    {
+      "id": "change-domain-ownership-or-transfer",
+      "what": "Change a domain's owner, contacts, transfer, code or registrar",
+      "person": "client",
+      "from": ["skills/web-developer/SKILL.md"]
     }
   ]
 }

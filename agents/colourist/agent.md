@@ -931,7 +931,9 @@ tools:
             stop-own-broken-page-or-form, apply-low-risk-site-fixes,
             publish-page-or-site-change, change-tracking-tags-and-pixels,
             change-consent-forms-redirects-schema, make-tier-2-site-change,
-            restart-stopped-page-or-form, roll-back-to-last-release]
+            restart-stopped-page-or-form, roll-back-to-last-release,
+            request-host-access, read-and-back-up-client-host,
+            change-dns-and-mail-records, delete-stored-host-access]
         summary:
           type: string
           minLength: 1

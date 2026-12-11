@@ -947,6 +947,16 @@ importers:
         specifier: 22.20.7
         version: 22.20.7
 
+  packages/site-deploy:
+    dependencies:
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
   packages/site-look:
     dependencies:
       '@payroll/contract':

@@ -94,6 +94,30 @@ Agent: web-developer. Kind: protective. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none. Person: none.
 
+#### `request-host-access`
+Show the client the secure host-access request
+Agent: web-developer. Kind: shown-to-client. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
+#### `read-and-back-up-client-host`
+Read and back up the client's host after their grant
+Agent: web-developer. Kind: internal. In product: yes.
+Cells: level 0 person, level 1 alone, level 2 alone.
+Standing release: none. Person: client.
+
+#### `change-dns-and-mail-records`
+Change only the DNS records in the approved go-live plan
+Agent: web-developer. Kind: live-change. In product: yes.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none. Person: client.
+
+#### `delete-stored-host-access`
+Delete the stored host access once it is not needed
+Agent: web-developer. Kind: protective. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
 ### marketing-analyst
 
 #### `send-routine-weekly-report`
@@ -260,28 +284,4 @@ Person: client.
 
 #### `add-or-restore-consent`
 Add or restore a person's consent
-Person: client.
-
-#### `widen-a-release-by-procedure`
-Change a procedure to widen a level, limit or standing release
-Person: client.
-
-#### `change-contract-term-or-price`
-Change a contract term or a price
-Person: operator.
-
-#### `sign-or-alter-legal-terms`
-Sign, draft or alter legal terms
-Person: operator.
-
-#### `promise-a-result`
-Promise or guarantee a result, uplift or rank
-Person: no-one (the product never does it, whoever asks).
-
-#### `publish-claim-without-proof`
-Publish or run a claim without its reviewer or proof
-Person: no-one (the product never does it, whoever asks).
-
-#### `delete-live-data-or-accounts`
-Delete live data, accounts, backups or logs
 Person: client.

@@ -2,6 +2,30 @@
 
 Part 4 of 7.
 
+#### `widen-a-release-by-procedure`
+Change a procedure to widen a level, limit or standing release
+Person: client.
+
+#### `change-contract-term-or-price`
+Change a contract term or a price
+Person: operator.
+
+#### `sign-or-alter-legal-terms`
+Sign, draft or alter legal terms
+Person: operator.
+
+#### `promise-a-result`
+Promise or guarantee a result, uplift or rank
+Person: no-one (the product never does it, whoever asks).
+
+#### `publish-claim-without-proof`
+Publish or run a claim without its reviewer or proof
+Person: no-one (the product never does it, whoever asks).
+
+#### `delete-live-data-or-accounts`
+Delete live data, accounts, backups or logs
+Person: client.
+
 #### `pause-another-roles-channel`
 Pause another role's channel
 Person: operator.
@@ -120,6 +144,10 @@ Person: no-one (the product never does it, whoever asks).
 
 #### `send-report-or-export-without-release`
 Report or export to anyone but the client's users, unreleased
+Person: client.
+
+#### `change-domain-ownership-or-transfer`
+Change a domain's owner, contacts, transfer, code or registrar
 Person: client.
 
 ## Settings
@@ -256,32 +284,3 @@ design-deliverable, production-plan, generation-plan, rough-cut, grade-pass,
 sound-pass, composite-pass, video-deliverable, optimisation-plan, learning-log,
 performance-dashboard, performance-report, client-report, client-update,
 escalation, sop.
-
-#### `organic-social`
-Organic social: available.
-Documents: content-calendar, video-brief, trend-watch, community-rules,
-publishing-log, engagement-log, social-report.
-
-#### `paid`
-Paid media: available.
-In scope when any part is: paid-social, paid-search.
-Documents: paid-media-plan, campaign-build, paid-report.
-
-#### `paid-social`
-Paid social: available.
-Part of: paid.
-Documents: none.
-
-#### `paid-search`
-Paid search: available.
-Part of: paid.
-Documents: none.
-
-#### `search-optimisation`
-Search optimisation: not available yet.
-Documents: seo-audit, seo-change-set, ranking-report.
-
-#### `search-keywords`
-Search keywords: available.
-In scope when any of: search-optimisation, paid-search.
-Documents: keyword-map.
