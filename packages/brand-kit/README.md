@@ -21,3 +21,12 @@ and checked by code. `buildKit(decision)` returns the kit or throws
   Sans Arabic 2.013, both SIL OFL 1.1, licence text beside each file.
 - `pnpm --filter @payroll/marketing-brand-kit proof <dir>` builds a
   made-up brand's kit and its contact sheets.
+- More logo files: `buildKitFull` (async) adds EPS (own writer, flat
+  RGB), JPG (jpeg-js, BSD-3-Clause, quality 90, on the ground), WebP
+  (`@jsquash/webp`, Apache-2.0, libwebp inside, quality 82), an SVG
+  favicon with a dark-mode rule, `site.webmanifest`, Android adaptive
+  layers, iOS icon sizes, social avatar sets, PDF/X-3 and PDF/X-4 (the
+  last two need Ghostscript as a separate program; without it they are
+  listed in `pending` with the next step). One table, `file-matrix.ts`,
+  names every file. No native `.ai` is written: SVG and PDF masters
+  open in Illustrator (see `notes/hand-over.md` in the kit).

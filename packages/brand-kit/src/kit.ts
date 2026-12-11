@@ -14,7 +14,7 @@ import { KitRefused, refuseIfBroken } from "./refs";
 import { type Identity, parseIdentity } from "./types";
 
 export type Kit = { identity: Identity; files: Made[]; checks: Check[];
-  manifest: string };
+  kitChecks: Check[]; manifest: string };
 
 const json = (v: unknown) => JSON.stringify(v, null, 2) + "\n";
 const text = (path: string, s: string): Made =>
@@ -51,6 +51,16 @@ function earlyChecks(id: Identity): Check[] {
     ...lks.map((l) => clearSpaceCheck(id, l, lockupSvg(id, l, "colour")))];
 }
 
+export function manifestOf(id: Identity, files: Made[],
+  kitChecks: Check[], extra: Record<string, unknown> = {}): string {
+  return json({ brand: id.name, readOn: "2026-12-07",
+    files: files.map((f) => ({ path: f.path, bytes: f.bytes.length,
+      sha256: createHash("sha256").update(f.bytes).digest("hex"),
+      checks: f.checks.map((c) => c.name) })),
+    kitChecks: kitChecks.map((c) => ({ name: c.name, ok: c.ok,
+      detail: c.detail })), ...extra });
+}
+
 export function buildKit(raw: unknown): Kit {
   const id = parseIdentity(raw);
   refuseIfBroken(id);
@@ -67,13 +77,8 @@ export function buildKit(raw: unknown): Kit {
       c.detail.map((d) => `${c.name}: ${d}`)));
   }
   files.push(...dataFiles(id, lockups));
-  const manifest = json({ brand: id.name, readOn: "2026-12-07",
-    files: files.map((f) => ({ path: f.path, bytes: f.bytes.length,
-      sha256: createHash("sha256").update(f.bytes).digest("hex"),
-      checks: f.checks.map((c) => c.name) })),
-    kitChecks: kitChecks.map((c) => ({ name: c.name, ok: c.ok,
-      detail: c.detail })) });
-  return { identity: id, files, checks, manifest };
+  const manifest = manifestOf(id, files, kitChecks);
+  return { identity: id, files, checks, kitChecks, manifest };
 }
 
 export function writeKit(kit: Kit, dir: string): void {
