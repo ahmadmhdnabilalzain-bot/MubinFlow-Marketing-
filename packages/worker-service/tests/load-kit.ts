@@ -2,6 +2,7 @@
 // model with a drawn duration, the people's answers, and the counters.
 // No paid call is made anywhere: the model is a function that waits and
 // then submits the scripted documents of the pilot.
+import { createHash } from "node:crypto";
 import { AsyncLocalStorage } from "node:async_hooks";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import type { MarketingTask } from "@payroll/contract";
@@ -166,6 +167,14 @@ export async function answerPeople(h: ProdHost, svc: {
   return n;
 }
 
+/** One uuid for each client's plan, so a second answer is the same
+ * act, as the pilot's decision id makes it. */
+function stableId(client: string) {
+  const h = createHash("sha256").update(`load:${client}`).digest("hex");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${
+    h.slice(17, 20)}-${h.slice(20, 32)}`;
+}
+
 async function plan(h: ProdHost, svc: Parameters<typeof answerPeople>[1],
   client: string, period: string, session: string) {
   const l = await h.ports.store.list(client, "document");
@@ -181,8 +190,7 @@ async function plan(h: ProdHost, svc: Parameters<typeof answerPeople>[1],
   const card = await h.ports.payments.saveCard(client,
     { providerRef: "pm_demo_a1" });
   if (!card.ok) { refusals.push(`card ${JSON.stringify(card).slice(0, 120)}`); return 0; }
-  const a = await svc.plan.approve({ session, client, id: crypto
-    .randomUUID(), period, cardRef: card.cardRef,
+  const a = await svc.plan.approve({ session, client, id: stableId(client), period, cardRef: card.cardRef,
   documents: [...best].map(([artifact, version]) => ({ artifact,
     version })) });
   if (!a.ok) refusals.push(`plan ${JSON.stringify(a).slice(0, 200)}`);
