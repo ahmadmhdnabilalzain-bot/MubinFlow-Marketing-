@@ -4,7 +4,8 @@
 // refused in words before any call (a bare token names none, and is
 // let through to TikTok's own answer, as the reads do).
 import {
-  marketingOk, marketingRefuse, type MarketingAnswer, type MarketingConnectorCode,
+  marketingOk, marketingRefuse, type MarketingAnswer,
+  type MarketingConnectorCode,
 } from "@payroll/marketing/marketing";
 import type { TtCtx } from "./ctx";
 import { openSession } from "./session";

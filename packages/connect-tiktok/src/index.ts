@@ -49,7 +49,8 @@ export function createTikTokConnector(o: TikTokOptions): {
           + "release"));
   };
   const others = [...new Set([...NOT_OFFERED, "handleCallback",
-    ...MARKETING_WRITING_METHODS])].filter((n) => !["publish", "readSpend"].includes(n));
+    ...MARKETING_WRITING_METHODS])].filter((n) =>
+    !["publish", "readSpend"].includes(n));
   const port = { ...Object.fromEntries(others.map((n) =>
     [n, refused(n)])), ...tiktokLinks(ctx), ...tiktokReads(ctx),
   ...tiktokWrites(ctx),

@@ -2,7 +2,8 @@
 // the connector names the ad account in the input (`account`), the
 // reader does the reading, and the rows come back as spend entries.
 import {
-  marketingOk, marketingRefuse, type MarketingAnswer, type MarketingConnectorCode,
+  marketingOk, marketingRefuse, type MarketingAnswer,
+  type MarketingConnectorCode,
 } from "@payroll/marketing/marketing";
 import { entriesOf, type SpendEntry } from "./spend-join-map";
 import type { AdSpendInput, createLinkedInAdSpend } from "./ads-read";
