@@ -1,0 +1,6 @@
+This package calls pymc-marketing (https://github.com/pymc-labs/
+pymc-marketing), copyright PyMC Labs, licensed under the Apache License,
+Version 2.0. It is installed from PyPI at the version pinned in
+py/requirements.txt; none of its source is copied into this repository.
+The adstock and saturation forms (geometric adstock, logistic
+saturation) follow its documented model. The job code in py/ is our own.
