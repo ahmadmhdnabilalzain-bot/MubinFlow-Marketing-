@@ -59,8 +59,8 @@ The agent reads the string, not the screen. Check the code points:
 the first strong character, the last strong character before the line
 end, each Latin or digit run's neighbours, and whether isolate or
 direction marks are present and paired. The rendering of a given
-platform is confirmed by a person from its preview; say so in the
-finding. [judgment]
+platform is confirmed by the machine render and shaping check; say so in
+the finding. [judgment]
 
 ## Worked mini-example
 

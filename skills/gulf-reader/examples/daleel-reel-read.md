@@ -9,7 +9,7 @@ An example for the fixture client Daleel Home Care. Fictional.
   white-dialect; Gulf word allowed: `الحين`)
 - Reader: Abu Dhabi householder, 40, phone, midday
 - Countries in the buy: UAE, Kuwait, Bahrain
-- Verdict: unsure (a pun and a sound only a person can settle)
+- Verdict: unsure (a pun and a sound the text cannot settle)
 - Limits: a model's read of text; it cannot hear the reel
 - Release: none beyond the gate
 
@@ -53,5 +53,6 @@ Address (masculine singular to a general audience, normal on a
 reel), religion, royalty, nation, season (summer, no Eid), names,
 numerals.
 
-## For a person
-F3: one listening by a Gulf reader before the reel runs.
+## Left out or avoided
+F3: the pun is rewritten out, or the line is left out and the
+client told, before the reel runs.

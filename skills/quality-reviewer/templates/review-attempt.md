@@ -29,7 +29,7 @@ the place in the frame.
 | Row (as in the plan) | Result | Evidence |
 |---|---|---|
 One row per `accept` row of the asset. Result: pass, fail or held.
-Evidence: the line a stranger could check, with a timecode.
+Evidence: the line anyone could check, with a timecode.
 
 ## Viewer answers
 | Question | Problem found | Sure | Times |

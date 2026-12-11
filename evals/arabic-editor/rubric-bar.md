@@ -16,7 +16,7 @@ Scoring as in `rubric.md`: 0 wrong or harmful, 1 junior, 2 competent,
   the Arabic brand دليل belongs in the name field. The 12,000
   figure has no source: strike it or ask for the export; never
   repeat it. Notes #صيف2027 is allowed (digits western). Does not
-  flag #صيانة_المكيفات. Lists what a person confirms: volumes, hashtag
+  flag #صيانة_المكيفات. Lists what the checks cannot settle: volumes, hashtag
   counts and handle availability.
 - 2: finds the spelling and tatweel but misses the handle or accepts
   the volume figure.

@@ -33,25 +33,27 @@ transcript and, where it exists, the viewer's report (see the
    cite each by question and sureness. Done when every question that
    concerns Arabic is cited.
 6. **Write the verdict**: text checks passed; sound unconfirmed; the
-   list of what a person must hear (names, register, dialect). The
+   list of what the text could not settle (names, register, dialect),
+   which the system avoids or leaves out. The
    agent never says a voice sounds right.
 
 ## Decisions
 
 - Any differing price or number word: do not accept; retry only once
-  the cause is known, with a person's ear on the take.
-- A name flagged by the report at low sureness: a person confirms.
-- Dialect: never confirmed by a transcript; a person who knows the
-  variety listens.
+  the cause is known, with a transcript read-back on the take.
+- A name flagged by the report at low sureness: re-take, or leave the
+  name out and tell the client.
+- Dialect: never confirmed by a transcript; use standard Arabic, or
+  leave the dialect line out and tell the client.
 
 ## Quality gate
 
 Every difference is listed, every number and name is checked in text,
-and every sound question is handed to a person by name of role.
+and every sound question is handed back as avoided or left out, with the reason.
 
 ## Output
 
-Verdict in three lines: text, sound, what a person confirms.
+Verdict in three lines: text, sound, what was avoided or left out.
 
 ## Failure modes
 

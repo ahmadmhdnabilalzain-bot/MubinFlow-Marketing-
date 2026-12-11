@@ -68,9 +68,9 @@ Offence: religious, royal, national, tribal or sectarian. Level 1,
 same-day Creative Director. File: frameworks/sensitivities.md.
 
 ### Q13
-What must the report say about a launch, legal, religious or royal
-line, even when the verdict is passed?
-That a person releases the line. Files: SKILL.md,
+What must the report say about a legal, religious, royal, national or
+health line?
+That it is `refused-risky`: avoided or left out, never passed. Files: SKILL.md,
 frameworks/sensitivities.md.
 
 ### Q14

@@ -166,11 +166,11 @@ Built: 1 row. Partly built: 7. Not built: 1. Rows: 9.
   terms, numerals and direction right, not a translation.
 - Proof task: write the same memo in both languages and have a Gulf
   reader mark both.
-- Measured by: a native reader; engine Arabic copy tests.
+- Measured by: the reader panel; engine Arabic copy tests.
 - Pass line: reader accepts both with no change; copy tests find no
   direction, numeral or term fault.
 - State: not built
 - Backed by: skills/account-manager/frameworks/bilingual-memo.md,
   packages/engine/tests/marketing/arabic-copy.test.ts
 - Gap: faults are detected by code; no memo is drafted by the agent
-  and read by a native reader.
+  and read by the reader panel.

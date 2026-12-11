@@ -25,7 +25,7 @@ remove ads it called contrary to Islamic and societal values. [S15]
    used to sell, mis-spelt, split across lines, set on a product or a
    discount, or placed where it can be stepped on. Greeting formulas
    used by a brand are acceptable when exact and fitting; a verse in
-   an ad is a finding for a person. Level 1. [judgment]
+   an ad is a finding: avoid or leave it out. Level 1. [judgment]
 2. **Royal and rulers.** Full title in every mention; no nickname, no
    joke, no product. A ruler's name or portrait in an ad needs the
    approvals named in the compliance pack; read it there. Level 1.
@@ -47,7 +47,7 @@ remove ads it called contrary to Islamic and societal values. [S15]
 
 1. Quote the line, name the area and the reader who reacts.
 2. Rank it level 1 on the editor's scale; message the Creative
-   Director the same day; a person releases it; the
+   Director the same day; the result is `refused-risky`; the
    attested-usage check runs first and is no release.
 3. Suggest a plain neutral line that keeps the commercial point.
 4. Never write the sacred or royal wording yourself: name the
@@ -57,8 +57,9 @@ remove ads it called contrary to Islamic and societal values. [S15]
 ## What you never decide
 
 A verdict of `passed` is never a release for a religious, royal,
-national or legal line. State: "Passed on the text read; a person
-releases this line." That sentence is in the report.
+national or legal line. State: "Refused as risky: avoided or left out." That
+sentence is
+in the report, with the span, and the client is told.
 
 ## Failure modes
 

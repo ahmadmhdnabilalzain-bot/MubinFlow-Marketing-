@@ -41,20 +41,21 @@ Done when every field is filled; a finding with no reason is withdrawn.
 
 ## The verdict
 
-1. `passed`: no finding above level 5, and no line left to a person
-   except those the report names for release.
+1. `passed`: no finding above level 5, and no line left unsettled
+   except those the report names as avoided or left out.
 2. `passed` with fixes: one or two level 4 findings and nothing
    higher. Say it in the verdict line, list each fix, and say the gate
    holds release until the editor takes or declines each one.
 3. `failed`: any level 1, 2 or 3 finding, or more than two level 4.
    The piece returns to the author through the editor.
 4. `unsure`: the piece cannot be judged from text for a reason you
-   name: sound (voice-over, radio), a local meaning only a person
-   holds, a pun, a religious or royal line. The report names who
-   confirms and what they are asked, and the gate treats `unsure` as
-   not ready.
-5. A "passed" with the words "a person releases this" on a launch
-   line or on law, religion or royalty. It is a read, not a release.
+   name: sound (voice-over, radio), a local meaning the text
+   cannot settle, a pun, a religious or royal line. The report names
+   the line to rewrite out or leave out, and the gate treats `unsure`
+   as not ready.
+5. A "passed" on law, religion, royalty, the nation or health. It is
+   never given: the result is `refused-risky`, and the system avoids
+   the wording or leaves it out and tells the client.
 
 ## When to say unsure, not pass
 

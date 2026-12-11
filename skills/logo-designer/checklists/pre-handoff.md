@@ -20,7 +20,13 @@ Each item passes or fails on evidence. Record the evidence beside it.
 ## Words and rights
 
 - [ ] The attested-usage sheet is attached for each Arabic word in or
-      beside the mark; no line says a native speaker checked it.
+      beside the mark; no line says a native speaker or a person checked it.
+- [ ] The machine Arabic check read every Arabic word back at 16,
+      24, 32 and 64 px and the reader panel passed.
+- [ ] The machine stranger test passed: name read by 4 of 5 viewers
+      at full size and 3 of 5 at 32 px, sector placed by 3 of 5.
+- [ ] The blind guide task placed the mark right 3 times in 3.
+- [ ] The words are "checked by automated readers", with dates.
 - [ ] Every face has a licence line that allows logo use.
 - [ ] No generated picture or traced bitmap is in the mark.
 - [ ] No sheet claims the mark is registrable, available or unique.

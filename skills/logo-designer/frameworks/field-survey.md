@@ -36,8 +36,9 @@ copies, never a trade mark search and never a source of style to copy.
    is open. Done when each axis lists its crowded and open tags.
 5. Place the three nearest look-alikes: marks sharing the shape, the
    colour and the idea with the client's likely mark. Confusion test:
-   shrink both to 24 px and to one colour; if a stranger could swap
-   them, the mark is a look-alike. Done when each has a one-line
+   shrink both to 24 px and to one colour; if the machine stranger test could
+   confuse them (hash distance, blind viewers), the mark is a look-alike. Done
+   when each has a one-line
    reason.
 6. Name the gap: one open tag on at least two axes that also fits the
    brief (for example "no one uses a serif Naskh pair with a single

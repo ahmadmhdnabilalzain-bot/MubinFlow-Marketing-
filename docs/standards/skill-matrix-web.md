@@ -287,7 +287,7 @@ Built: 0 rows. Partly built: 16. Not built: 8. Rows: 24.
   Arabic type with its own scale, numerals chosen, no broken joins.
 - Proof task: the same site in English and Arabic from one source,
   with logical properties and bidi-safe numbers and links.
-- Measured by: site-judge in both languages; a native-reader pass;
+- Measured by: site-judge in both languages; a reader-panel pass;
   a test for physical left and right in CSS.
 - Pass line: zero physical left or right in layout CSS; no clipped or
   overlapping text in Arabic at three widths; reader signs off.
@@ -295,7 +295,7 @@ Built: 0 rows. Partly built: 16. Not built: 8. Rows: 24.
 - Backed by: skills/web-developer/playbooks/bilingual-rtl-pages.md,
   skills/web-developer/frameworks/scene-fallbacks-and-rtl.md,
   skills/web-developer/uae.md
-- Gap: no CSS scan, no Arabic screenshot run, no native-reader trial.
+- Gap: no CSS scan, no Arabic screenshot run, no reader-panel trial.
 
 ### W17. Phone
 

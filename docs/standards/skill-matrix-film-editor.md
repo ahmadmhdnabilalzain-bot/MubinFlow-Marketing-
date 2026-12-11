@@ -144,7 +144,7 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
 - Proof task: caption a bilingual film and run the caption check.
 - Measured by: the caption checks in edit and delivery-profiles.
 - Pass line: no word under 0.15 s; words in order; runs split at a
-  language change; a native reader finds 0 misreadings. Reference:
+  language change; the reader panel finds 0 misreadings. Reference:
   published caption standards for reading speed and line length.
 - State: partly built
 - Backed by: skills/film-editor/checklists/caption-check.md,
@@ -153,7 +153,7 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
   packages/delivery-profiles/src/captions-check.ts,
   packages/delivery-profiles/tests/captions.test.ts,
   packages/edit/tests/captions-beat.test.ts
-- Gap: timing rules are tested; no native-reader trial on a render.
+- Gap: timing rules are tested; no reader-panel trial on a render.
 
 ### F08. Picture lock and change control
 

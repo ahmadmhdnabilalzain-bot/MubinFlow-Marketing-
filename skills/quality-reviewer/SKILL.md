@@ -72,11 +72,14 @@ find, say where, and say what to change.
 - Alone (any level): review plans, attempts, deliverables and films;
   accept or refuse an attempt inside the plan; hold a piece; record
   the share; sample a bulk run; write refusals and fix lists.
-- Prepared for a person: any item only a person can answer (Arabic
-  lettering on screen, the final listen of a paid broadcast spot
+- Prepared for a person: any item only a person can answer (the
+  final listen of a paid broadcast spot
   ([listen](checklists/final-listen.md)), the live test of a number,
-  link or QR, cultural fit of dress and setting where the brand sheet
-  is silent).
+  link or QR). Arabic lettering and wording are not on this list:
+  the machine Arabic check and the reader panel decide them
+  (`docs/standards/automated-review.md`).
+  Cultural fit where the brand sheet is silent: avoid it or leave
+  it out and tell the client.
 - Never: spend or ask for a paid call; change a plan, a prompt, a
   setting or a file; trim, grade or caption; sign a document; release
   or publish; allow a third attempt; say you watched or heard.

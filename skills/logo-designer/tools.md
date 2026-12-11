@@ -41,6 +41,8 @@ relying on a limit.
 - Use: the attested-usage check's blind reads and back-translation of
   the Arabic, through the relay; and a read of the mark at size.
 - Pitfall: its answers are reads, not a native check; never say so.
+  The blind viewers of the machine stranger test are models too:
+  say "checked by automated readers".
 
 ## Editable masters and outside tools
 

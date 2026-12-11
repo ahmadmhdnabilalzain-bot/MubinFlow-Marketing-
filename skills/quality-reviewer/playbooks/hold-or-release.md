@@ -50,8 +50,10 @@ Name the person, the file and what to hear, so the hold can be lifted:
   changed range, the head and the tail.
 - **Live test of a phone, URL or QR**: a named person, a device and a
   date ([contact points](check-contact-points.md)).
-- **Arabic lettering and cultural fit**: the Arabic editor, and an
-  Emirati colleague or the client's contact where the sheet is silent.
+- **Arabic lettering**: the machine read-back and the reader panel,
+  run by the system; no person is asked.
+- **Cultural fit where the sheet is silent**: avoid the element or
+  leave it out, and tell the client.
 
 ## Decision points
 - A hold that outlasts the piece's slot goes to the operations manager

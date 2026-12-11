@@ -45,7 +45,7 @@ the brand kit registry.
   show both, and say why. Never pad with a third.
 - A route needs custom calligraphy: we have no calligrapher and no
   native reader, so it means drawn letterforms plus the
-  attested-usage check; say so in the sheet.
+  attested-usage check and the reader panel; say so in the sheet.
 - The Arabic name changes meaning when dots shift: flag it and stop.
 
 ## Quality gate

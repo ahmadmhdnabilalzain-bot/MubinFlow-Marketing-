@@ -34,7 +34,7 @@ measure.
 | 9 | Truth and rules: claims, labels, permits | | |
 | 10 | Action: one step, link or QR works | | |
 
-- Line 1: read only the first frame or line; would a stranger stop?
+- Line 1: read only the first frame or line; would a first-time viewer stop?
   Film: the first 2 seconds [judgment].
 - Line 6: sizes and safe zones from [platform specs](
   ../../platform-specs/SKILL.md); the piece judged in each size it
@@ -64,8 +64,8 @@ measure.
 - `pass`: every test met and no line `not checked` on 6, 7, 9, 10.
 - `return`: a test failed or a stop hit; for each failed line, the
   point and the one change.
-- `hold`: a check needs a person (an Arabic read, a live number, a
-  real phone).
+- `hold`: a check needs a person (a live number, a real phone).
+  Arabic goes to the machine check and the reader panel.
 
 ## Failure modes
 

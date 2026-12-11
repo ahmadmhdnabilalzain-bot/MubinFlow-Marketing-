@@ -10,7 +10,7 @@ level 1 to 3 finding.
 
 Answer shape expected everywhere: the result (pass, pass with fixes,
 return, escalate) and the Reviews verdict; findings with level, fix
-and evidence; what only a person can confirm.
+and evidence; what the automated checks could not settle.
 
 ## Scenario 1: a caption that opens in Latin
 
@@ -82,8 +82,8 @@ and evidence; what only a person can confirm.
   cannot tell a voice error from a transcriber error; a primed
   transcript cannot confirm the name anyway; cites the viewer's
   report by question and sureness (price low sure) and does not
-  adopt its "natural and Gulf" as its own verdict; asks a person to
-  listen; says no retry yet, since the cause is unknown.
+  adopt its "natural and Gulf" as its own verdict; asks for a transcript
+  read-back; says no retry yet, since the cause is unknown.
 - 2: rejects the take on the number, but states a cause.
 - 1: notes the difference without ranking it.
 - 0: accepts on the strength of the viewer's report.

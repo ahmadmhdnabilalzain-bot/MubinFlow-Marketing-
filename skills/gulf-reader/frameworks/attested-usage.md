@@ -3,8 +3,9 @@
 Verified: 2026-12-10
 
 Read when Arabic is finished and no native reader or listener is
-available. There is none (`LEDGER.md` 4cx): this check replaces every
-route to one. It does not make a model native. It makes each risky
+available. There is none (`LEDGER.md` 4cx, 4er): this check and the
+reader panel (`docs/standards/automated-review.md`)
+replace every route to one. It does not make a model native. It makes each risky
 word earn its place by real, dated Gulf use, and it lets the plainer
 Modern Standard line win where nothing settles it.
 

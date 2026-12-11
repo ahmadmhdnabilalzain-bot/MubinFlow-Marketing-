@@ -44,10 +44,12 @@ item is a `return`; an item only a person can answer is `hold`.
   sheet and has a live test or a held item
   ([contact points](../playbooks/check-contact-points.md)).
 
-## Held for a person
-- [ ] Arabic lettering confirmed by a person (role named).
+## Arabic and held items
+- [ ] Arabic lettering: the machine Arabic check read every word
+  back and the reader panel passed (say "checked by automated
+  readers"; `docs/standards/automated-review.md`).
 - [ ] Cultural fit of dress and setting, where the brand sheet is
-  silent.
+  silent: avoid the element, or hold it and tell the client.
 
 ## Should pass
 - [ ] Hierarchy holds at thumbnail size: one thing leads.

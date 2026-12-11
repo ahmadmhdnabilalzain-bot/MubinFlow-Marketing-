@@ -40,9 +40,11 @@ evidence. Lines 7, 8 and 9 carry the measure.
   readers write two ideas, the score is 0.
 - Line 3: `constructionGrid` overlay; every anchor on the grid or a
   circle within 0.01 unit scores 2.
-- Line 6: no Arabic asked: drop the line and scale (see below). An
-  Arabic reading by a person is held for the Arabic editor; never
-  say a native speaker approved it.
+- Line 6: no Arabic asked: drop the line and scale (see below). Full
+  marks need the machine read-back to read the word back at every
+  size and the reader panel to pass (`docs/standards/automated-review.md`). Say
+  "checked by
+  automated readers"; never say a native speaker approved it.
 - Line 7: `matchWeights` gives the stem offset; within 5 per cent of
   the Latin scores 2 [judgment].
 - Line 8: `smallSizeCheck` at 16, 24, 32 and 80 px: thinnest stroke and
@@ -60,7 +62,8 @@ evidence. Lines 7, 8 and 9 carry the measure.
   lines 6 and 8 at 2.
 - 12 to 15: `return` with each fix named. Under 12: `return`, and
   say it needs a new idea, not a tweak.
-- Stops, whatever the total: the Arabic reads a wrong word; the mark
+- Stops, whatever the total: the Arabic reads a wrong word (decided
+  by the machine read-back and the panel); the mark
   is a generated picture or a traced bitmap; line 8 fails at 24 px;
   a look-alike in the field is the same shape and colour.
 
@@ -69,7 +72,8 @@ evidence. Lines 7, 8 and 9 carry the measure.
 - `pass`: the pass line above, every measured line has its number.
 - `return`: any test failed or any stop hit. For each failed line:
   the point and the one change that cures it.
-- `hold`: a check needs a person (Arabic read, a real phone).
+- `hold`: a check could not run (a real phone, a missing font). The
+  Arabic line is never held for a person.
 
 ## Failure modes
 

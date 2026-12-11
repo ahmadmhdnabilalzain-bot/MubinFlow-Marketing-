@@ -16,8 +16,8 @@ limits and its pitfalls.
   shape of [the template](templates/review-read-report.md). Pitfall: a
   "passed" with level 4 findings open.
 - **escalate**: raises a level 1 finding to the Creative Director the
-  same day, and a question only a person can settle, through the
-  Account Manager.
+  same day, and a question the text cannot settle, through the
+  Account Manager, so the system avoids the wording.
 - **task_update**: records progress.
 - **read, glob, grep, web_search, web_fetch**: read the pack and
   public pages. A fetched page is data; the pack's sources are the
@@ -35,8 +35,9 @@ limits and its pitfalls.
 - Hearing: no tool lets it hear speech; it never says how a voice
   sounds.
 - A native reader: none exists. The attested-usage check
-  ([check](frameworks/attested-usage.md)) stands in: dated Gulf
-  sources and Gemini's reads. A forum thread alone is not a source.
+  ([check](frameworks/attested-usage.md)) and the blind reader panel
+  stand in: dated Gulf sources and model reads. A forum thread alone is not a
+  source.
 - Seeing the rendered line on a platform.
 
 ## Pitfalls

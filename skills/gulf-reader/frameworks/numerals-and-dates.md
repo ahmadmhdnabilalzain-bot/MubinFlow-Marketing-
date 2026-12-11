@@ -44,7 +44,8 @@ you check how the figure reads in the market.
 - Arabic-Indic digits are wrong in a clinic's phone number or a code
   customers will type; western digits are right there. [judgment]
 - A Hijri date on a commercial offer is wrong unless the occasion is
-  religious and a person has confirmed it.
+  religious, and a religious date is avoided or left out (see
+  [sensitivities](sensitivities.md)).
 
 ## Worked mini-example
 

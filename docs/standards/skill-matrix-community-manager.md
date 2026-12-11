@@ -59,7 +59,7 @@ Built: 2 rows. Partly built: 8. Not built: 1. Rows: 11.
 - Backed by: skills/community-manager/frameworks/arabic-english-mixed.md,
   packages/engine/src/marketing/arabic-copy-check.ts,
   packages/engine/tests/marketing/arabic-copy.test.ts
-- Gap: no Arabizi test set; no native-reader trial recorded.
+- Gap: no Arabizi test set; no reader-panel trial recorded.
 
 ### CM03. Response time and its measure
 

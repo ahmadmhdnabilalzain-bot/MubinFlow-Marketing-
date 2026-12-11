@@ -49,16 +49,18 @@ person's clothing or badge, or in the first two seconds are critical.
   forms where joined forms belong), direction (right to left), no
   letter-spacing, digits as the brand's rule, diacritics only where
   the copy has them.
-- **Always a person**: Arabic lettering on screen is confirmed by a
-  person (`docs/standards/quality-bar.md`, section 3). Write
-  `person to confirm: Arabic lettering at 00:12` and hold the area
-  until answered. The Arabic editor reviews every piece with Arabic.
+- **Always the automated checks**: Arabic lettering on screen is
+  rendered, read back by OCR at the sizes shown and shaped glyph by
+  glyph, then read by the panel (`docs/standards/automated-review.md`). Write
+  `machine check pending: Arabic lettering at 00:12` and hold the
+  area until both pass. Never say a person confirmed it.
 
 ## Arabic text mixed with other text
 
 Where Arabic and Latin text or digits share a line, the layout tool
 decides the order, and many tools get it wrong without a warning.
-Look for these, each on the export and by a person's eye:
+Look for these, each on the export, by the machine read-back and the shaping
+check:
 
 - A Latin brand name or "AED 290" inside an Arabic sentence that
   reads in the wrong order, or a price whose number and currency

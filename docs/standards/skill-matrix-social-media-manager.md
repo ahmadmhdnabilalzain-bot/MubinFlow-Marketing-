@@ -144,7 +144,7 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
   packages/engine/tests/marketing/arabic-copy.test.ts,
   skills/social-media-manager/frameworks/bilingual-posting.md,
   skills/social-media-manager/frameworks/localisation.md
-- Gap: the check finds faults but cannot judge voice; no native-reader trial
+- Gap: the check finds faults but cannot judge voice; no reader-panel trial
   recorded.
 
 ### SM07. Pre-publish gate

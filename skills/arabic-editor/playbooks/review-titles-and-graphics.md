@@ -30,10 +30,11 @@ graphic's text layer.
    matched to a row; a word that differs, or a row not shown, is a
    finding. A read from a picture can be wrong, so say "read from the
    frame" in the finding.
-5. **Mark what only a person can confirm**: that letters connect, that
-   marks sit right, that brackets and punctuation fall on the correct
-   side, that nothing is clipped. The agent cannot judge shaping.
-   Write each as "person to confirm", with the row id.
+5. **Send what shaping decides to the machine check**: that letters
+   connect, that marks sit right, that brackets and punctuation fall
+   on the correct side, that nothing is clipped. The agent cannot
+   judge shaping; the machine read-back and shaping check do. Write
+   each as "machine check pending", with the row id.
 6. **Rank and write**, row by row.
 
 ## Decisions
@@ -54,8 +55,8 @@ settles it.
 
 ## Output
 
-Findings per title-sheet row or graphic, then the list of confirmations
-a person must make.
+Findings per title-sheet row or graphic, then the list of machine checks
+pending.
 
 ## Failure modes
 

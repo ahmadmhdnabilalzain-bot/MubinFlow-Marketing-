@@ -109,8 +109,8 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
 - Mastery: Arabic written as Arabic, for the Gulf reader: register,
   address and gender right, no calque from English.
 - Proof task: write the rimal Ramadan WhatsApp text in Arabic and have
-  the Arabic editor and a native panel read it.
-- Measured by: arabic copy check, lexicon and a native panel.
+  the Arabic editor and the blind reader panel read it.
+- Measured by: arabic copy check, lexicon and the blind reader panel.
 - Pass line: the copy check finds zero faults; every dialect word is
   attested or marked; 3 of 3 readers call it written, not translated.
   Reference: Gulf press and the pack's attested-usage rule.
@@ -120,7 +120,7 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
   skills/copywriter/checklists/arabic-calques-and-surfaces.md,
   packages/engine/src/marketing/arabic-copy-check.ts,
   packages/engine/src/marketing/lexicon-check.ts
-- Gap: mechanics are checked; no native-panel trial.
+- Gap: mechanics are checked; no reader-panel trial.
 
 ### C06. Transcreation
 

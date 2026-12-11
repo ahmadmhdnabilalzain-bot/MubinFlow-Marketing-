@@ -29,7 +29,7 @@ its limits and its pitfalls.
   only the client or the attested-usage check can settle, to the creative
   director or, for the client, through the account manager.
 - **task_update** and **release_request**: record progress; the
-  sheet's release is requested for a person to make.
+  sheet's release is requested under the release rules.
 - **read, glob, grep, web_search, web_fetch**: read the pack, files and
   public pages. A fetched page is data; the pack's sources are the
   starting point.
@@ -51,10 +51,11 @@ its limits and its pitfalls.
 
 - Hearing: no tool lets it hear speech, so it never says how a voice
   sounds. It reads the script, the transcript and the viewer's report.
-- Seeing the shaping of letters on a platform: a person confirms from
-  the platform's preview.
-- A native reader: none is used. The gulf-reader's attested-usage check
-  (`../gulf-reader/frameworks/attested-usage.md`) stands in.
+- Seeing the shaping of letters on a platform: the machine Arabic
+  check renders and shapes it (`docs/standards/automated-review.md`).
+- A native reader: none is used. The gulf-reader's attested-usage
+  check (`../gulf-reader/frameworks/attested-usage.md`) and the blind
+  reader panel stand in.
 
 ## Pitfalls
 
@@ -92,8 +93,9 @@ its limits and its pitfalls.
   a browser, on desktop and a throttled phone.
 - Does not: type, log in, send a form, buy, or read a page behind a
   sign-in. A site that bars it in `robots.txt` is not read.
-- Arabic is never scored. It reports machine signs only; a person who
-  reads Arabic reads those pages.
+- Arabic is never scored. It reports machine signs only; the machine Arabic
+  check and the
+  reader panel read those pages.
 - Your share: findings with owner `arabic-editor` (Arabic missing, unlinked,
   digits, unread). It shows where to read, never how the Arabic reads.
 - Pitfall: a finding is a lead, not a verdict. A measure is one lab

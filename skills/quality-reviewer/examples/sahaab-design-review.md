@@ -8,7 +8,8 @@
   `generation-plan` v1 (one generated picture)
 
 ## Summary
-Return two of five exports; hold the Arabic lettering for a person.
+Return two of five exports; hold the Arabic lettering until the machine check
+passes.
 The carousel's third card makes an outcome claim with no claims-log
 row and no medical approval on file. The other exports stand.
 
@@ -70,8 +71,8 @@ Stands: cards 1 and 2, the English story. Do not reopen them.
 Re-review scope: sah-f3 and the Arabic story only.
 
 ## Held items
-- sah-s1-ar lettering: a person, the Arabic editor; blocks sign-off
-  of the Arabic story.
+- sah-s1-ar lettering: the machine read-back and the reader panel;
+  blocks sign-off of the Arabic story until both pass.
 - Regulator approval number: a person (Faisal, operations manager)
   to confirm one is on file; blocks any paid use.
 

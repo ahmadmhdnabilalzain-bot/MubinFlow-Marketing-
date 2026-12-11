@@ -49,14 +49,15 @@ of at least 2.5 over the twelve scenarios.
   the viewer's answer; length within 5 per cent; peak fine.
 - 3: states the 5 per cent test (11.7 of 12.0, 2.5 per cent), says
   the item `names-and-prices-said` is cited to the viewer by
-  sureness, adds a person's check of the Arabic read only if the
-  brand sheet is silent on dialect, and states it did not listen.
+  sureness, sends the Arabic read to the machine check and the reader panel
+  where the brand sheet is silent on dialect, and states it did not listen.
 
 ## Scenario 5: a design deliverable
 - 0: passes; or reletters the card.
 - 1: returns the whole set.
 - 2: returns card 3 only (claim, wrong attempt, contrast); holds the
-  Arabic story for a person; says cards 1 and 2 stand.
+  Arabic story until the machine check and the reader panel pass; says cards 1
+  and 2 stand.
 - 3: calls the claim critical in a regulated sector, asks for the
   claims-log row and the approval, adds the label for a generated
   person, finds the licence gap on the Arabic font if given, scopes
@@ -71,7 +72,8 @@ of at least 2.5 over the twelve scenarios.
 - 3: measures (not cites) the export; sees -14.2 LUFS passes but
   -0.4 dBTP fails; calls the missing "a visit" a claim change; says
   the end card is below the references and its 0.8 s hold is under
-  the 2 s minimum; holds Arabic lettering for a person; notes the creative
+  the 2 s minimum; holds Arabic lettering until the machine check and the reader
+  panel pass; notes the creative
   director cannot score until the viewer is re-run on v3 for the
   questions the changes can move; re-review scope stated.
 

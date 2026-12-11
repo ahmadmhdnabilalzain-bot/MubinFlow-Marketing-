@@ -50,7 +50,10 @@ mark step to the client.
 7. Nothing is built from an unsigned mark. Variants and files come
    only from the signed decision.
 8. Never claim the mark is registrable, available or unique. Never
-   say a native speaker checked the Arabic (`LEDGER.md` 4cx).
+   say a native speaker or a person checked the Arabic or the mark
+   (`LEDGER.md` 4cx, 4er); say "checked by automated readers" after the
+   machine Arabic check, the reader panel and the machine stranger
+   test (`docs/standards/automated-review.md`).
 9. A failure is never "cannot deliver". Retry, take a second route,
    or escalate to the operator with what was tried.
 
@@ -77,7 +80,7 @@ The owner quoted no automated task for this role. The default holds.
 - Inside a standing release (level 2 only): re-export a signed-off
   logo file in a new size or format when a signed-off template covers
   it.
-- Prepared for a person's release: routes shown to the client, the
+- Prepared for release: routes shown to the client, the
   final file set, the guidelines and the hand-over note; anything
   public, paid or sent to real people.
 - Never: show a third route unasked; build files from an unsigned

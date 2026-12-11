@@ -49,7 +49,9 @@ events fire once and carry the right values (see
 [measurement](../../measurement/SKILL.md)); consent notice present
 where required; speed within the agreed budget; accessibility
 basics; Arabic and English parity and right-to-left layout where
-Arabic is shown; no staging links; backups and rollback ready.
+Arabic is shown; the machine Arabic check and the reader panel have
+passed (`docs/standards/automated-review.md`); no staging links;
+backups and rollback ready.
 
 ## qa-report
 

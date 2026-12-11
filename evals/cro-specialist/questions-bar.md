@@ -62,15 +62,15 @@ specifies. File: playbooks/wireframe-and-component-rules.md.
 ### Q15: what counts as an Arabic review?
 The arabic-editor pass plus a filed attested-usage sheet; not a
 translator or a bilingual colleague alone. File:
-playbooks/arabic-native-review.md.
+playbooks/arabic-reader-review.md.
 
 ### Q16: how many audience readers add evidence to the check, and what if fewer?
 Five to six [S74][S75]; fewer is a lead, and they never replace it. File:
-playbooks/arabic-native-review.md.
+playbooks/arabic-reader-review.md.
 
 ### Q17: how is a single-period Arabic gap graded?
 A lead; two matched periods or one valid test is evidence for this
-client only. File: playbooks/arabic-native-review.md.
+client only. File: playbooks/arabic-reader-review.md.
 
 ### Q18: who recruits and hosts a usability round?
 A person; the agent writes the plan, screener, script and note and

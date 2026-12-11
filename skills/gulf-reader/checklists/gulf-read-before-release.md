@@ -22,4 +22,5 @@ this on each launch set, then return the usual
       if it is not, say "do not release".
 - [ ] You state what you could not confirm; the attested-usage sheet
       ([check](../frameworks/attested-usage.md)) is filed, and no one
-      tells the client a native speaker checked it.
+      tells the client a native speaker or a person checked it; the
+      words are "checked by automated readers".

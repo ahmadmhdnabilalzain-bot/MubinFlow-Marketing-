@@ -11,8 +11,8 @@
 ## Inputs used
 The picture (1080 x 1350); the reference photo of the uniform; the
 still-picture viewer report on the file hash; the reference sheet.
-Not checked: Arabic lettering by a person (none in the frame was
-asked for).
+Not checked: Arabic lettering by the machine check (none in the
+frame was asked for).
 
 ## Critical list
 - Words drawn: fail. The shirt badge carries marks shaped like

@@ -158,11 +158,11 @@ Built: 3 rows. Partly built: 5. Not built: 1. Rows: 9.
 - Mastery: runs the whole intake in Arabic when the client writes in
   Arabic, with brand names, numerals and terms right.
 - Proof task: run the intake for an Arabic-only client end to end.
-- Measured by: engine Arabic first tests; a native reader.
+- Measured by: engine Arabic first tests; the reader panel.
 - Pass line: no direction, numeral or term fault; reader accepts every
   question with no change.
 - State: not built
 - Backed by: packages/engine/tests/marketing/arabic-first.test.ts,
   skills/client-onboarding/uae.md
 - Gap: faults are detected by code; no Arabic intake has been run and
-  read by a native reader.
+  read by the reader panel.

@@ -67,7 +67,8 @@ Verified: 2026-12-11
    screen reader finished the main task. 0: a blocker.
 9. **Arabic.** The whole composition mirrors, camera path and panel
    order included; Arabic is DOM text, shaped, in a loaded face;
-   attested wording; a person read every word. 3: all of that. "To
+   attested wording; the machine Arabic check and the reader panel
+   both passed (`docs/standards/automated-review.md`). 3: all of that. "To
    follow" is a 0 where the client asked for Arabic; N/A only where
    the client asked for none.
 10. **Mobile.** A 390 by 844 load has no sideways scroll, the first

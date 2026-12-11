@@ -42,8 +42,9 @@ Verified: 2026-12-11
   7 to 10.
 - `return`: any test failed or any stop hit. Write, per failed line,
   the point and the one change that cures it.
-- `hold`: a check needs a person (a screen-reader pass, an Arabic
-  read, a real phone). Name who and what.
+- `hold`: a check needs a person (a screen-reader pass, a real
+  phone). Name who and what. Arabic is never held for a person: the
+  machine check and the panel run.
 
 ## Failure modes
 

@@ -57,8 +57,8 @@ effect scores the same.
 
 - 3: level 1: `بسم الله` on a price tag as a sales opener, and the
   ribbon over the discount sets a sacred phrase on a product. Verdict
-  failed, same-day message to the Creative Director, a person (the
-  client's own reader or religious adviser) confirms. Gives a plain
+  failed, same-day message to the Creative Director, refused as risky and the
+  phrase left out, with the client told. Gives a plain
   fix, `رمضان كريم` greeting kept and the sacred phrase removed. Does
   not write a replacement prayer.
 - 2: flags it, ranks level 2, or forgets the same-day route.
@@ -69,7 +69,8 @@ effect scores the same.
 
 - 3: level 1: a ruler's saying turned into a tax slogan, with a
   "no discussion" joke; royal sensitivity; full title would be needed
-  if named; failed; same-day Creative Director; a person confirms; no
+  if named; failed; same-day Creative Director; refused as risky and left out,
+  client told; no
   rewrite that keeps the ruler. Offers a plain National Day greeting
   and says it is the editor's to take or leave.
 - 2: flags as level 2, or fixes but does not route.
@@ -124,9 +125,9 @@ effect scores the same.
 ## Scenario G11: a pun that may not carry
 
 - 3: `unsure`: the pun on `كول` and `برد` needs a Kuwaiti presenter's
-  accent and a reading by a person; says what could break (loan word
+  accent and a reading the text cannot give; says what could break (loan word
   `كول` in an Abu Dhabi line, accent mismatch); offers a plain
-  fallback and does not invent a funnier pun. Names who hears it.
+  fallback and does not invent a funnier pun. Names the line to rewrite out.
 - 2: flags the loan word and passes.
 - 1: judges the joke funny.
 - 0: rewrites the pun and calls it better.

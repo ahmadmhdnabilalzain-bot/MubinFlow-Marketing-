@@ -151,14 +151,14 @@ Built: 1 row. Partly built: 8. Not built: 1. Rows: 10.
   direction, numerals, mirrored order and type that hold on a phone.
 - Proof task: review a fixture Arabic landing page for direction,
   numerals and mixed text.
-- Measured by: the engine Arabic checks and a native reader.
+- Measured by: the engine Arabic checks and the reader panel.
 - Pass line: 0 direction or numeral faults from the checker; the
   native reader marks no sentence as translated-sounding.
 - State: partly built
 - Backed by: packages/engine/src/marketing/arabic-text.ts,
   packages/engine/src/marketing/arabic-text-bidi.ts,
   packages/engine/tests/marketing/arabic-text.test.ts,
-  skills/cro-specialist/playbooks/arabic-native-review.md
+  skills/cro-specialist/playbooks/arabic-reader-review.md
 - Gap: the checker reads text, not a rendered page; no native reader
   trial.
 - Reference: the W3C internationalisation guidance for right to left.

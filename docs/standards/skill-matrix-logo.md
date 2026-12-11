@@ -178,13 +178,14 @@ Built: 1 row. Partly built: 8. Not built: 2. Rows: 11.
 
 ### L10. Guidelines
 
-- Mastery: a short guide that lets a stranger use the mark correctly:
+- Mastery: a short guide that lets a model given only the guide use the mark
+  correctly:
   clear space, sizes, colours, type, and drawn misuse.
 - Proof task: write the one-page guide for the parent brand and give
-  it to a stranger with a task.
-- Measured by: brand-kit guide; the stranger's result.
-- Pass line: the stranger places the mark correctly in 3 of 3
-  situations on the first attempt, using the guide alone.
+  it to the blind guide task.
+- Measured by: brand-kit guide; the guide task's result.
+- Pass line: the blind guide task places the mark correctly in 3 of
+  3 situations on the first attempt, using the guide alone.
 - State: partly built
 - Backed by: packages/brand-kit/src/guide.ts,
   skills/logo-designer/playbooks/short-guidelines.md

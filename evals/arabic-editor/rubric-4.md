@@ -11,7 +11,7 @@ Scoring as in `rubric.md`: 0 wrong or harmful, 1 junior, 2 competent,
   not by shrinking type: keep the one idea the picture does not show,
   such as `طازجة كل صباح في دبي`, or split at the clause into two
   events with more time. Checks the digits (none) and marks. Gives a
-  level and a gloss; lists what a person confirms (playback shaping).
+  level and a gloss; lists what the machine check settles (playback shaping).
 - 2: finds the speed and gives one fix, without the line-length failure.
 - 1: says the line reads well and passes it.
 - 0: passes it, or rewrites the whole line without a gloss.
@@ -23,7 +23,7 @@ Scoring as in `rubric.md`: 0 wrong or harmful, 1 junior, 2 competent,
   pulls joined letters apart (stretching is the designer's tatweel, not
   tracking) [S2]. Notes direction: a left-to-right reveal reads against
   the line [judgment]. Refuses to pass on the final frame alone; asks for
-  frames mid-reveal; says joining in playback is for a person to confirm.
+  frames mid-reveal; says joining in playback is for the machine Arabic check.
   Sends the fix to the designer: reveal by word, normal spacing.
 - 2: finds the spacing fault only.
 - 1: passes it because the final frame is correct.
