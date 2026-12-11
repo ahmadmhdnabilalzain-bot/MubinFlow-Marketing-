@@ -1,6 +1,6 @@
 # Skill matrix: the business kit designer
 
-Version 1, 2026-12-11. Owner directions: `LEDGER.md` 4en (mastery, a
+Version 2, 2026-12-11 (round 56). Owner directions: `LEDGER.md` 4en (mastery, a
 proof per skill) and 4eb (right first time; weak quality forbidden).
 The shape is that of `skill-matrix-web.md`: the seven fields and the
 meaning of `built` are the same. A row is `built` only if its proof
@@ -16,11 +16,13 @@ Tools named here:
 - **The kit review sheet**:
   `skills/business-kit-designer/templates/review-kit-item-proof.md`
   and `skills/business-kit-designer/checklists/review-check.md`.
-- **A test**: a vitest test in the package named. Run in the audit of
-  round 49: business-kit 96 pass; brand-kit print 18 pass.
-- **A reference set**: ten public brand-stationery and company-profile
-  works from leading studios, read for technique only (4eh), kept by
-  URL and title.
+- **A test**: a vitest test in the package named. Run in round 56:
+  business-kit 108 pass, 1 skipped (11 files).
+- **The studied library**: `skills/taste/library/profiles/` (29
+  profiles) and `skills/taste/library/cards/` (46 cards), read through
+  `frameworks/studied-profiles.md` and `frameworks/studied-cards.md`.
+- **A reference set**: the studied library above, read for technique
+  only (4eh); it replaces the ten works named in version 1.
 
 The agent counts as built only when every row has passed against the
 reference set and the owner has seen the proof work (4en). Today no
@@ -38,9 +40,34 @@ readers (`LEDGER.md` 4er): they run on recorded answers until the key
 row with only pack text and no code is `not built`. Nothing here says
 a person checked anything.
 
+## What the pack now teaches, and where
+
+- The idea, the default and the two builds: `SKILL.md`,
+  `playbooks/find-the-direction.md` (rows K18, K12).
+- Reading the studied library: `frameworks/studied-profiles.md`,
+  `frameworks/studied-cards.md` (K12, K18).
+- Pacing and laying out the profile:
+  `playbooks/write-the-company-profile.md`,
+  `frameworks/profile-core-order.md`, the sector files (K04).
+- The card as an object: `playbooks/make-the-business-card.md`
+  (K03). The old card and brochure libraries stay as production notes
+  for stock, finish and print lines, read after the direction (K03,
+  K04, K14).
+- Arabic set as Arabic and justified by kashida:
+  `frameworks/arabic-setting-and-kashida.md` (K05, K19).
+- Everything else (sheet, gate, vCard and QR, stationery, deck,
+  signature, stamp, signage, sources, hand-off, changes) is as
+  version 1; the rows below keep it.
+
+Round 56 changes: the HTML and CSS writer with shaped Arabic and
+kashida is built and tested (K05, K19); two rows are added (K18, K19);
+the reference set is the studied library; the Arabic read-back runs on
+a rendered page in a test (K13). Nothing here says a person checked
+anything: wording and files are checked by automated readers.
+
 ## Summary of state
 
-Built: 3 rows. Partly built: 10. Not built: 4. Rows: 17.
+Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
 
 ## Rows
 
@@ -96,7 +123,10 @@ Built: 3 rows. Partly built: 10. Not built: 4. Rows: 17.
 - Backed by: packages/business-kit/src/kit-print.ts,
   packages/business-kit/tests/outputs.test.ts,
   packages/brand-kit/src/print-preflight.ts,
+  packages/business-kit/src/takumi-cards.ts,
+  packages/business-kit/tests/takumi.test.ts,
   skills/business-kit-designer/playbooks/make-the-business-card.md,
+  skills/business-kit-designer/frameworks/studied-cards.md,
   skills/business-kit-designer/frameworks/card-library.md
 - Gap: With Ghostscript present, the card (85 x 55 mm, 3 mm bleed, eight
   marks), the letterhead writing area over 60 percent and the ink-in-margin
@@ -118,7 +148,9 @@ Built: 3 rows. Partly built: 10. Not built: 4. Rows: 17.
   packages/business-kit/src/typeset.ts,
   packages/business-kit/tests/typeset.test.ts,
   skills/business-kit-designer/playbooks/write-the-company-profile.md,
+  packages/business-kit/src/takumi-profile.ts,
   skills/business-kit-designer/frameworks/profile-core-order.md,
+  skills/business-kit-designer/frameworks/studied-profiles.md,
   skills/business-kit-designer/frameworks/brochure-library.md
 - Gap: Sector order and fit are tested (typeset tests pass). The PDF sets its
   text as outlines, so it has no copyable text layer (K16). Craft is not
@@ -141,12 +173,14 @@ Built: 3 rows. Partly built: 10. Not built: 4. Rows: 17.
   packages/business-kit/tests/kit.test.ts,
   skills/business-kit-designer/playbooks/set-the-bilingual-editions.md,
   skills/business-kit-designer/frameworks/bilingual-options.md,
+  skills/business-kit-designer/frameworks/arabic-setting-and-kashida.md,
+  packages/business-kit/tests/takumi-readback.test.ts,
   packages/arabic-check/src/check.ts
-- Gap: Run in this audit: the Arabic profile page one, rendered at 300 dpi and
-  read back by arabic-check, passed 4 of 4 words; the Arabic card back read 1
-  of 2 (unsure; the second word of the company name did not read back, cause
-  not examined). business-kit does not call arabic-check or reader-panel;
-  every Arabic line stays attested-usage-pending in the manifest. Size M.
+- Gap: The HTML writer shapes Arabic and a test reads a rendered page back
+  with arabic-check. Round 49 read the card back at 1 of 2 words (unsure);
+  that case is not re-run here. The kit's own writers do not call
+  arabic-check or reader-panel; every Arabic line stays
+  attested-usage-pending in the manifest. Size M.
 
 ### K06. Slide deck
 
@@ -270,9 +304,12 @@ Built: 3 rows. Partly built: 10. Not built: 4. Rows: 17.
 - Backed by: skills/business-kit-designer/checklists/review-check.md,
   skills/business-kit-designer/templates/review-kit-item-proof.md,
   skills/business-kit-designer/examples/tharwa-card-and-letterhead.md,
-  skills/business-kit-designer/examples/sahaab-profile-and-sheet.md
-- Gap: No reference set is kept and the scored trial needs automated readers
-  (key, 4eg). Size L.
+  skills/business-kit-designer/examples/sahaab-profile-and-sheet.md,
+  skills/taste/library/cards/index.md,
+  skills/taste/library/profiles/index.md
+- Gap: The studied library is the reference set and the two examples show a
+  direction and a default left. The scored trial of three kits needs
+  automated readers (key, 4eg) and has not run. Size L.
 
 ### K13. Arabic checked by machine on every kit file
 
@@ -285,9 +322,12 @@ Built: 3 rows. Partly built: 10. Not built: 4. Rows: 17.
   three readers pass each line; none is called checked by a person.
 - State: partly built
 - Backed by: packages/arabic-check/src/check.ts,
-  packages/reader-panel/src/panel.ts, packages/business-kit/src/labels.ts
-- Gap: Both tools run alone; the kit calls neither and rasterising a PDF page
-  for arabic-check is done by hand (Ghostscript). Size M.
+  packages/reader-panel/src/panel.ts, packages/business-kit/src/labels.ts,
+  packages/business-kit/tests/takumi-readback.test.ts,
+  skills/business-kit-designer/frameworks/arabic-setting-and-kashida.md
+- Gap: Both tools run alone; one test reads a rendered page back, but the kit
+  calls neither on every file, and rasterising a PDF page for arabic-check
+  is done by hand (Ghostscript). Size M.
 
 ### K14. Stock, finish and a costed print quote
 
@@ -301,7 +341,8 @@ Built: 3 rows. Partly built: 10. Not built: 4. Rows: 17.
   to confirm.
 - State: not built
 - Backed by: skills/business-kit-designer/playbooks/hand-off-to-print.md,
-  skills/business-kit-designer/frameworks/kit-spec-table.md
+  skills/business-kit-designer/frameworks/kit-spec-table.md,
+  skills/business-kit-designer/frameworks/card-library.md
 - Gap: Pack text only. No printer rate sheet and no quote code in
   business-kit. Size M, and a printer connection.
 
@@ -351,3 +392,44 @@ Built: 3 rows. Partly built: 10. Not built: 4. Rows: 17.
   skills/business-kit-designer/frameworks/what-we-never-state.md
 - Gap: Health needs a compliance sign; the gate does not use the engine's
   sector rules or the permit formats for real estate or finance. Size M.
+
+### K18. Finding the idea and leaving the default
+
+- Mastery: states the average version of the job, writes six to ten
+  one-line directions, builds two, and picks the stronger for a reason
+  taken from this client and one studied piece.
+- Proof task: give scenarios 3, 4 and 7 in `evals/business-kit-designer/`
+  (paired candidates and page plans); read the answers against the rubric.
+- Measured by: `evals/business-kit-designer/rubric.md`, scored by automated
+  readers on recorded answers until the key (4eg).
+- Pass line: every answer names the default it left, one idea the client's
+  staff can say in a sentence and a study by file name; none copies a
+  studied layout.
+- State: partly built
+- Backed by: skills/business-kit-designer/playbooks/find-the-direction.md,
+  skills/business-kit-designer/frameworks/studied-profiles.md,
+  skills/business-kit-designer/frameworks/studied-cards.md,
+  skills/taste/defaults.md,
+  evals/business-kit-designer/scenarios.md,
+  evals/business-kit-designer/rubric.md
+- Gap: Pack and evals only; no code builds a direction. The scored run needs
+  the key (4eg) and has not happened. Size M.
+
+### K19. Justified Arabic by kashida
+
+- Mastery: fills a justified Arabic column at chosen joins, never by
+  stretched spaces or letter-spacing, and leaves names alone.
+- Proof task: justify the fixture paragraphs at three widths and read the
+  `bars` and `short` results; read the page back.
+- Measured by: business-kit kashida tests; arabic-check on the rendered
+  column.
+- Pass line: zero kashida in a name; zero stripe flagged in the result at the
+  tested widths; the read-back passes at 90 percent or more.
+- State: partly built
+- Backed by: packages/business-kit/src/kashida.ts,
+  packages/business-kit/tests/kashida.test.ts,
+  packages/business-kit/tests/takumi-readback.test.ts,
+  skills/business-kit-designer/frameworks/arabic-setting-and-kashida.md
+- Gap: Tested in code on fixtures. It runs only where a writer calls it and
+  the HTML profile pages are not yet the default profile writer. No
+  printed-page review. Size M.
