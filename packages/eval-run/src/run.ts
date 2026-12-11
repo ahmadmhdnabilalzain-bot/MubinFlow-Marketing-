@@ -14,7 +14,9 @@ export type EvalOptions = {
   root: string; pack: string; agentSession: ModelSession;
   judgeSession: ModelSession;
   /** How many scenarios, from the first by number. Default 2. */
-  first?: number; only?: number[];
+  first?: number; only?: string[];
+  /** One scenario set only: "stretch" for scenarios-stretch.md. */
+  set?: string;
   /** Runs of each scenario. Default 1. */
   n?: number; model?: string; judgeModel?: string;
   /** Most model calls (agent runs and judgings). Default 12. */
@@ -62,10 +64,10 @@ const failedAnswer = (reason: string): Answered => ({ model: "",
 
 /** Runs an eval; returns the result, ready to write. */
 export async function runEval(o: EvalOptions): Promise<ResultFile> {
-  const { scenarios, unrated } = loadPack(o.root, o.pack);
+  const { scenarios, unrated } = loadPack(o.root, o.pack, o.set);
   const agent = readAgentFile(o.root, o.pack);
   const pick = o.only ? scenarios.filter((s) => o.only!
-    .includes(s.number)) : scenarios.slice(0, o.first ?? 2);
+    .includes(s.id)) : scenarios.slice(0, o.first ?? 2);
   const agentModel = o.model ?? agent.model;
   const judgeModel = judgeModelFor(agentModel, o.judgeModel);
   const b = new Budget(o.maxCalls ?? 12, o.maxSpendMicros ?? 4_000_000);
@@ -78,13 +80,13 @@ export async function runEval(o: EvalOptions): Promise<ResultFile> {
       if (r.stop) stop = r.stop;
       if (r.run) runs.push(r.run);
     }
-    out.push({ number: s.number, title: s.title, runs });
+    out.push({ id: s.id, title: s.title, runs });
   }
   const n = o.n ?? 1;
   const left = out.flatMap((r) => r.runs.length < n
-    ? [`scenario ${r.number}: ${n - r.runs.length} run(s)`]
+    ? [`scenario ${r.id}: ${n - r.runs.length} run(s)`]
     : r.runs.some((x) => x.judgings.length < 2)
-      ? [`scenario ${r.number}: judging unfinished`] : []);
+      ? [`scenario ${r.id}: judging unfinished`] : []);
   return { format: "marketing-eval-result/1", pack: o.pack,
     agent: o.pack, at: new Date().toISOString(), n, unrated,
     agentModel, judgeModels: [judgeModel], scenarios: out,

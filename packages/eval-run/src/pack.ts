@@ -5,28 +5,32 @@ import path from "node:path";
 /** One thing the judge scores: the level, or one senior tell. */
 export type RubricLine = { id: string; text: string };
 
-/** A scenario, its rubric text and the lines the judge scores. */
+/** A scenario, its rubric text and the lines the judge scores.
+ * `id` is unique per pack: the key alone for `scenarios.md`, else
+ * `<set>:<key>` (for `scenarios-stretch.md`, `stretch:S1`). */
 export type Scenario = {
-  number: number; title: string; input: string;
+  id: string; set: string; key: string; title: string; input: string;
   rubric: string; lines: RubricLine[];
 };
 
-const HEAD = /^## Scenario (\d+)\b[:.]?[ \t]*(.*)$/;
+type Part = { title: string; body: string };
 
-/** Splits markdown into `## Scenario N` sections by number. */
-export function sections(text: string):
-  Map<number, { title: string; body: string }> {
-  const out = new Map<number, { title: string; body: string }>();
-  let cur: { n: number; title: string; body: string[] } | undefined;
+// `## Scenario 3: t`, `## Scenario B1`, `## SB1: t`, `## CU-O1`, `## 4K-1`
+const HEAD = /^## (?:Scenario[ \t]+)?([A-Z0-9]+(?:-[A-Z0-9]+)*)\b:?[ \t]*(.*)$/;
+
+/** Splits markdown into scenario sections, by id as written. */
+export function sections(text: string): Map<string, Part> {
+  const out = new Map<string, Part>();
+  let cur: { k: string; title: string; body: string[] } | undefined;
   const close = () => {
-    if (cur) out.set(cur.n, { title: cur.title,
+    if (cur) out.set(cur.k, { title: cur.title,
       body: cur.body.join("\n").trim() });
   };
   for (const line of text.split("\n")) {
     const m = HEAD.exec(line);
-    if (m) {
+    if (m && /\d/.test(m[1]!)) {
       close();
-      cur = { n: Number(m[1]), title: (m[2] ?? "").trim(), body: [] };
+      cur = { k: m[1]!, title: (m[2] ?? "").trim(), body: [] };
     } else if (line.startsWith("## ")) {
       close();
       cur = undefined;
@@ -55,28 +59,46 @@ export function rubricLines(rubric: string): RubricLine[] {
   return lines;
 }
 
-/** Loads `evals/<name>`: scenarios in number order, with rubrics.
- * A scenario with no rubric section is left out and named. */
-export function loadPack(root: string, name: string):
-  { scenarios: Scenario[]; unrated: number[] } {
+const setOf = (f: string) => /^scenarios(?:-(.+))?\.md$/.exec(f)?.[1];
+const natural = (a: string, b: string) =>
+  a.localeCompare(b, "en", { numeric: true });
+
+/** The sets a pack has: "" for `scenarios.md`, else the suffix. */
+export function setsOf(root: string, name: string): string[] {
   const dir = path.join(root, "evals", name);
   if (!existsSync(dir)) throw new Error(`no evals for ${name}`);
-  const files = readdirSync(dir).sort();
-  const read = (f: string) => readFileSync(path.join(dir, f), "utf8");
-  const rubric = sections(files.includes("rubric.md")
-    ? read("rubric.md") : "");
-  const all = new Map<number, { title: string; body: string }>();
-  for (const f of files.filter((x) => /^scenarios.*\.md$/.test(x))) {
-    sections(read(f)).forEach((v, k) => all.set(k, v));
+  return readdirSync(dir).filter((f) => /^scenarios(-.+)?\.md$/.test(f))
+    .map((f) => setOf(f) ?? "").sort(natural);
+}
+
+/** Loads `evals/<name>`: every `scenarios[-x].md` paired with its
+ * `rubric[-x].md`, in set then natural id order. `only` keeps one set
+ * (`""` for the plain file). A scenario with no rubric section is left
+ * out and named in `unrated` by id. */
+export function loadPack(root: string, name: string, only?: string):
+  { scenarios: Scenario[]; unrated: string[] } {
+  const dir = path.join(root, "evals", name);
+  const read = (f: string) => existsSync(path.join(dir, f))
+    ? readFileSync(path.join(dir, f), "utf8") : "";
+  const sets = setsOf(root, name);
+  if (only !== undefined && !sets.includes(only)) {
+    throw new Error(`no set "${only}" for ${name}: has `
+      + `${sets.map((s) => s || "(plain)").join(", ")}`);
   }
   const scenarios: Scenario[] = [];
-  const unrated: number[] = [];
-  for (const n of [...all.keys()].sort((a, b) => a - b)) {
-    const s = all.get(n)!;
-    const r = rubric.get(n);
-    if (!r) { unrated.push(n); continue; }
-    scenarios.push({ number: n, title: s.title, input: s.body,
-      rubric: r.body, lines: rubricLines(r.body) });
+  const unrated: string[] = [];
+  for (const set of sets.filter((s) => only === undefined || s === only)) {
+    const sfx = set ? `-${set}` : "";
+    const all = sections(read(`scenarios${sfx}.md`));
+    const rub = sections(read(`rubric${sfx}.md`));
+    for (const key of [...all.keys()].sort(natural)) {
+      const s = all.get(key)!;
+      const id = set ? `${set}:${key}` : key;
+      const r = rub.get(key);
+      if (!r) { unrated.push(id); continue; }
+      scenarios.push({ id, set, key, title: s.title, input: s.body,
+        rubric: r.body, lines: rubricLines(r.body) });
+    }
   }
   return { scenarios, unrated };
 }
