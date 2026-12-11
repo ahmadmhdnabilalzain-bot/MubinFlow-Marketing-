@@ -125,6 +125,14 @@ Playbooks (one per job):
   before a model cut-out, for the place and the price.
 - [Client in the room](playbooks/client-in-the-room.md): read to prepare
   a live review for the person who attends.
+- [Action effects](playbooks/action-effects-and-the-hit-frame.md):
+  read for fire, explosions, sparks, flashes timed to a sound hit.
+- [Deadline clock](playbooks/deadline-clock.md): read when air time
+  is fixed and desk hours are few.
+- [Glass and hero finish](playbooks/glass-caustics-and-hero-finish.md):
+  read to place a real bottle or glass in a hero shot.
+- [Run many vendors](playbooks/run-many-vendors.md): read for a film
+  with many shots, several vendors and a signed estimate.
 
 Frameworks:
 
@@ -147,12 +155,32 @@ Frameworks:
   the provenance state of each output.
 - [Encode and phone test](frameworks/phone-and-encode-test.md): read
   before hand-off for a platform.
+- [Cinema delivery](frameworks/cinema-delivery-exr-acescg.md): read for
+  a cinema job only: sizes, EXR, ACEScg.
+- [Licensed elements](frameworks/licensed-element-log.md): read to log
+  each element not shot for the job.
+- [Landmarks, the dead](frameworks/landmarks-and-the-dead.md): read
+  before damage to a real building or the likeness of the dead.
+- [Safe areas](frameworks/safe-areas-and-bands.md): read for 90 and
+  93 per cent broadcast areas and platform bands.
+- [Crop arithmetic](frameworks/crop-arithmetic-phone-footage.md): read
+  to crop, stabilise or reframe phone footage.
+- [Reply in Arabic](frameworks/owner-reply-in-arabic.md): read to
+  answer an Arabic-writing owner at once.
+- [Vendor package](frameworks/vendor-package-form.md): read to issue
+  one pipeline, return note and delivery matrix.
 
 Templates, examples, checklists:
 - [composite-pass](templates/composite-pass.md): read to write the pass.
 - [Roastery pass](examples/rimal-composite-pass.md): read for a pack in a scene.
 - [Home care pass](examples/daleel-composite-pass.md): read for removal, size.
 - [Clinic decline](examples/sahaab-declined-composite.md): read to refuse one.
+- [Trailer effects](examples/sarab-trailer-effects.md): read for a
+  hit-frame effects plan.
+- [Iftar clock](examples/tamr-iftar-clock.md): read for a clock table.
+- [Hero bottle](examples/rasha-oud-hero.md): read for a glass shot.
+- [Vendor package](examples/mawj-vendor-package.md): read for quotes
+  against a signed estimate.
 - [Pre-hand-off check](checklists/pre-handoff.md): read before hand-off.
 - [Review check](checklists/review-check.md): read to check a pass.
 

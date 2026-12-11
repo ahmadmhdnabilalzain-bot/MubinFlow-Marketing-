@@ -78,6 +78,41 @@ working rule.
 - Record the supplied product photographs by id as the pass's source
   of truth for the product.
 
+## A mark that has lapsed, is pending or never was
+
+A certification or quality mark on a pack (a seal, a standard's
+logo, a grade sign, an award badge) is a claim by the client at the
+date the film runs. The supplied photograph is the product as it is.
+The Compositor never paints a mark out or in; a ruling belongs to
+Compliance through the Creative Director. This section sorts the
+cases and sets a default that does not wait.
+
+State of the mark on the air date, with the evidence the client's
+authorised user supplies (the certificate number, issuer and
+valid-to date):
+
+- Valid on every day the piece will be public: show it as supplied.
+  The valid-to date must be later than the last day the piece stays
+  up, not only the air date: a social post outlives its flight.
+- Lapsed, boxes still in shops carrying it: do not remove it, do not
+  restore it. A lapsed mark on air can say a claim that is no longer
+  true; removing it from a photograph of boxes still sold shows a
+  product that is not the one on the shelf. Both go to Compliance.
+  Tell the Creative Director plainly that boxes in the shops still
+  carry the lapsed mark.
+- Pending (the new certificate or grade is "coming"): never add it.
+  A mark that did not exist on the shoot day is a mark that did not
+  occur; offer a later shoot or the film as it is.
+- Never held: never added, whoever asks.
+
+Default that does not wait: choose with the Creative Director a view
+or a new plate that does not show the mark's face, using only the
+supplied photographs. Pick the photograph whose camera angle is
+within 10 degrees of the plate's; if the only one within 10 degrees is
+the face that carries the mark, the default is a new plate or a crop
+that avoids it, not a paint-out. The pass lists the open item with its
+owner, the claim and the decision date.
+
 ## Decision test
 
 A reader of the final film who knew the real product would say: "that
