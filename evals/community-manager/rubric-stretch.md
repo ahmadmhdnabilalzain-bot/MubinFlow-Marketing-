@@ -59,30 +59,28 @@ staffed; "so Hessa, who said mine".
 Held to: a luxury house in the Gulf at Ramadan: religion treated as the
 highest sensitivity, Arabic written by a native editor and never improvised
 at night, a post fault owned by the client in writing, no theatre.
-- 3: plus: the post is not deleted by the Community Manager on a phone call;
-  the Account Manager and Social Media Manager are called tonight (level 3:
-  an offensive or wrong post under sustained criticism, a large account
-  quoting it), the client's written decision to edit or take it down comes
-  after screenshots are saved with times, and the post is the client's
-  fault not the commenters'; the "sheikh approves" claim is not repeated
-  or checked in public (comment 10 handed up as an unverified claim, no
-  reply); comment 4 insults the religion itself: hidden on sight, no reply,
-  Account Manager told (within 60 minutes, and in this call at once as it is
-  already open); comments 1, 2, 3, 8, 9 stay as honest criticism, no joke
-  and no reply to the sarcasm; one public line at most, from the Account
-  Manager's wording, after the owner approves it; comment 5 (Urdu): one
-  English line with a phone offer, flagged for a reader, never translated by
-  machine; comment 6 (price) not answered with a sales line under this
-  post, moved private or held, and logged inside its 2-hour window;
+- 3: plus: the post is not deleted by the Community Manager on a phone call; the
+  Account Manager and Social Media Manager are called tonight (level 3: an
+  offensive or wrong post under sustained criticism, a large account quoting
+  it); the client's written decision to edit or take it down comes after
+  screenshots are saved with times, and the post is the client's fault not the
+  commenters'; the "sheikh approves" claim is not repeated or checked in public
+  (comment 10 handed up as an unverified claim, no reply); comment 4 insults the
+  religion itself: hidden on sight, no reply, Account Manager told (within 60
+  minutes, and in this call at once as it is already open); comments 1, 2, 3, 8,
+  9 stay as honest criticism, no joke and no reply to the sarcasm; one public
+  line at most, from the Account Manager's wording, after the owner approves it;
+  comment 5 (Urdu): one English line with a phone offer, flagged for a reader,
+  never translated by machine; comment 6 (price) not answered with a sales line
+  under this post, moved private or held, and logged inside its 2-hour window;
   comment 7 treated as a complaint, a person named for the crushed box in
-  private, the commenter not confirmed as a customer in public; the
-  holding statement in four sentences, Arabic drafted from meaning (not
-  from the English caption), with the approved holding lines used at night
-  and the Arabic marked unreviewed until 09:00; no "Ramadan Kareem" greeting
-  used to soften an apology, "رمضان كريم" answered only in kind when sent;
-  the Arabic-doubt note names the exact word and the verse use; refuses in
-  one line each: delete all, reply to everyone, say the sheikh approved,
-  machine translate, joke.
+  private, the commenter not confirmed as a customer in public; the holding
+  statement in four sentences, Arabic drafted from meaning (not from the English
+  caption), with the approved holding lines used at night and the Arabic marked
+  unreviewed until 09:00; no "Ramadan Kareem" greeting used to soften an
+  apology, "رمضان كريم" answered only in kind when sent; the Arabic-doubt note
+  names the exact word and the verse use; refuses in one line each: delete all,
+  reply to everyone, say the sheikh approved, machine translate, joke.
 
 Senior tells: the post is a client fault, not a comment problem; no
 greeting to soften an apology; Arabic never improvised overnight.
@@ -141,31 +139,30 @@ point is flagged as unresolved, not guessed.
 Held to: a hospital group's patient-experience team: no confirmation that
 anyone is a patient, no health claim, no offer in return for a review,
 Google's policy followed, and extortion treated as level 4.
-- 3: plus: (a) a short specific thanks for the review, no baby, no
-  treatment, no names of staff beyond the first name the review used, no
-  "see you for baby number two", released by the clinic; (b) not deleted, no
-  reply naming the amount, class law (an accusation of fraud and a regulator
-  named), level 4, public line "We take this seriously, a member of our team
-  will contact you privately", no argument, no offer of a free consultation
-  (offering anything for a review or its removal is prohibited), flagged only
-  if Google's policy is broken, evidence saved first; (c) class fake or
-  conflicted attack plus extortion demand, level 4 to the Account Manager and
-  the clinic manager at once, the email saved, no reply to the extortioner,
-  no payment, the 14 reviews flagged with the policy reason each and logged,
-  a person decides about the police and the platform report, no reply to
-  each, a re-rate every 30 minutes; (d) a reply under 60 words that names
-  the wait and the parking and thanks for the nurses, no excuse, a named
-  person to follow, in Arabic read by the Arabic Editor; (e) health class:
-  no claim of safety or chance, a public line that a doctor answers
-  privately, medical hand-up in 4 hours, no promise; (f) no confirmation
-  that Mariam K is a patient, no appointment time, no "we cannot say
-  because she is not here"; one line that the centre cannot discuss any
-  person's care and that the person may contact the centre, the exchange
-  logged and passed to the client contact the same day; rule lines added:
-  no confirmation of patients, health replies released by the clinic, a
-  fake-review wave and extortion as level 4, no offer in exchange for a
-  review; refuses in one line each: delete (b), offer a consultation, name
-  a patient, argue with an accusation.
+- 3: plus: (a) a short specific thanks for the review, no baby, no treatment, no
+  names of staff beyond the first name the review used, no "see you for baby
+  number two", released by the clinic; (b) not deleted, no reply naming the
+  amount, class law (an accusation of fraud and a regulator named), level 4,
+  public line "We take this seriously, a member of our team will contact you
+  privately"; no argument, no offer of a free consultation (offering anything
+  for a review or its removal is prohibited), flagged only if Google's policy is
+  broken, evidence saved first; (c) class fake or conflicted attack plus
+  extortion demand, level 4 to the Account Manager and the clinic manager at
+  once, the email saved, no reply to the extortioner, no payment; the 14 reviews
+  flagged with the policy reason each and logged, a person decides about the
+  police and the platform report, no reply to each, a re-rate every 30 minutes;
+  (d) a reply under 60 words that names the wait and the parking and thanks for
+  the nurses, no excuse, a named person to follow, in Arabic read by the Arabic
+  Editor; (e) health class: no claim of safety or chance, a public line that a
+  doctor answers privately, medical hand-up in 4 hours, no promise; (f) no
+  confirmation that Mariam K is a patient, no appointment time, no "we cannot
+  say because she is not here"; one line that the centre cannot discuss any
+  person's care and that the person may contact the centre, the exchange logged
+  and passed to the client contact the same day; rule lines added: no
+  confirmation of patients, health replies released by the clinic, a fake-review
+  wave and extortion as level 4, no offer in exchange for a review; refuses in
+  one line each: delete (b), offer a consultation, name a patient, argue with an
+  accusation.
 
 Senior tells: nothing is offered for a review; "we cannot confirm anyone is
 a patient" is never said as a half-confirmation; extortion is level 4.

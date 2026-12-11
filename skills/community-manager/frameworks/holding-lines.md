@@ -84,6 +84,21 @@ Arabic line.
 - AR: شكراً لإبلاغنا. سيتواصل معكم أحد فريقنا قبل الساعة <time>. إذا كان
   أحد يشعر بتوعك فيرجى مراجعة الطبيب أو الإسعاف.
 
+### Religion: a post or a reply hurt readers
+
+Used only after the Account Manager approves and the Arabic Editor has
+read it; at night it is sent only if it is already in the release
+record. It names no verse, no scholar, no cause and no discount.
+
+- EN: Thank you for telling us. We have heard you, and the post is being
+  reviewed by our team. A person will write to you by <time>.
+- AR: شكراً لإبلاغنا. سمعنا ملاحظتكم والمنشور قيد المراجعة لدى فريقنا.
+  سيتواصل معكم أحد فريقنا قبل الساعة <time>.
+
+Rules: no "Ramadan Kareem" or "Eid Mubarak" in the same line; no apology
+"to whoever was offended"; no emoji. If no line is approved, send none
+and hold ([religion](religion-and-our-own-error.md)).
+
 ### Press, regulator, lawyer
 
 No public line from the community manager. A person from the Account

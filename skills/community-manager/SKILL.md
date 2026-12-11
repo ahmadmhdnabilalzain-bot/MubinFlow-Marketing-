@@ -140,7 +140,25 @@ Specialist.
 - [WhatsApp economics](frameworks/whatsapp-economics-and-policy.md): read
   for what a WhatsApp reply costs, AI rules and billing lapse.
 - [Message count](frameworks/whatsapp-message-count-design.md): read to
-  design a cheap fast bilingual WhatsApp flow.
+  design a cheap fast bilingual WhatsApp flow and cost two numbers.
+- [Incident run sheet](frameworks/incident-run-sheet.md): read at the
+  start of a level 3 or 4 incident, minute by minute.
+- [Impersonators](frameworks/impersonators-and-fraud-accounts.md): read
+  when a fake account asks for money or bank details.
+- [Personal data in a crisis](frameworks/personal-data-in-a-crisis.md):
+  read when a thread shows other people's details.
+- [Families script](frameworks/affected-families-script.md): read to
+  write to people who fear for a relative.
+- [Religion and our own error](frameworks/religion-and-our-own-error.md):
+  read when a post uses scripture or a scholar is named, at any hour.
+- [Clinic review replies](frameworks/clinic-review-replies.md): read for
+  health and clinic reviews, in Arabic and English.
+- [Patient enquiries](frameworks/patient-enquiries-and-privacy.md): read
+  when anyone asks whether a person is a patient.
+- [Review attacks and extortion](frameworks/review-attacks-and-extortion.md):
+  read for a wave of reviews or a demand for money.
+- [Cover budget](frameworks/cover-budget-and-honest-figure.md): read to
+  split a few hours of cover and report the honest figure.
 
 ## Templates
 - [engagement-log](templates/engagement-log.md): read to log a week.
@@ -153,6 +171,14 @@ Specialist.
 - [Log, Rimal](examples/engagement-log-rimal.md): read for a shop log.
 - [Replies, Tharwa](examples/replies-worked-tharwa.md): read for worked
   replies in Arabic and English.
+- [Run sheet, Rihla](examples/incident-run-sheet-rihla.md): read for a
+  worked incident.
+- [Religion, Nahla](examples/religion-error-post-nahla.md): read for a
+  verse on a sale post.
+- [Clinic replies, Al Sahra](examples/clinic-replies-sahra.md): read for
+  clinic reviews and privacy.
+- [Cover budget, Hibr](examples/cover-budget-hibr.md): read for a week's
+  figures and the split.
 
 ## Checklists
 - [Before sending a reply](checklists/reply-before-sending.md): read at

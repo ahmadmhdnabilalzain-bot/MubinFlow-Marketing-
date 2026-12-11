@@ -60,6 +60,48 @@ Reading for the client: the first 1,000 messages are free, so a client
 below about 220 chats a month at 4.5 messages pays nothing for service
 replies; the design matters from there up. [judgment]
 
+## Costing two numbers, current flow against redesigned
+
+Method, one table per business number, each line stated:
+
+1. Conversations started by customers in the month, per number.
+2. Subtract ad-origin conversations (free entry window), shown apart.
+3. Business messages per conversation: count them from the flow, not
+   from a vendor's slide. Two languages sent as two messages double it.
+4. Messages = conversations x messages per conversation.
+5. Chargeable = messages less 1,000 for that number (never below zero).
+6. Cost = chargeable x AED 0.0576 (rate card read 11 December 2026
+   [S19]; see the unresolved price point in
+   [economics](whatsapp-economics-and-policy.md)).
+7. Total the numbers; the saving is current less redesigned.
+
+The 1,000 is per number: two numbers earn 2,000, not 1,000, and one
+client with three numbers earns 3,000. Round to the fils.
+
+Worked, Bayt Lights (fictional): Number A, online, 20,000 conversations,
+25% from ads; Number B, showroom, 4,000, none from ads. Current flow 5
+business messages a conversation, redesigned 3.
+
+| | Conv. | Ads | Msgs | Chargeable | AED |
+|---|---|---|---|---|---|
+| A now | 15,000 | 5,000 free | 75,000 | 74,000 | 4,262.40 |
+| B now | 4,000 | 0 | 20,000 | 19,000 | 1,094.40 |
+| Total now | | | | | 5,356.80 |
+| A new | 15,000 | 5,000 free | 45,000 | 44,000 | 2,534.40 |
+| B new | 4,000 | 0 | 12,000 | 11,000 | 633.60 |
+| Total new | | | | | 3,168.00 |
+
+Saving AED 2,188.80 a month. Assumption: the ad-origin conversations do
+not use up Number A's 1,000. If the price point turns out to be "service
+messages are not charged", the whole table is AED 0 and the design still
+saves the customer time; re-check on the first of the next quarter.
+
+Redesigned flow, three messages: (1) one bilingual first message that
+answers or names a person and a time, Arabic and English in two
+paragraphs; (2) one message that gathers every detail at once or gives
+the link; (3) one confirming the step and who follows. The closing line
+is dropped; a complaint keeps its closing line with the next step.
+
 ## Check it
 
 - Count business messages per chat in the log weekly

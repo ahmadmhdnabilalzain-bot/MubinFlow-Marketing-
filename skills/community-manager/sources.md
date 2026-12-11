@@ -412,3 +412,55 @@ bot wall), so the law's articles were not read there.
 - tier: X
 - supports: method for launching and keeping a community (read for coverage;
   numbers and wording ours)
+
+## S44
+- title: Impersonation accounts
+- publisher: Instagram Help Centre
+- url: https://help.instagram.com/446663175382270
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: a report route for accounts pretending to be a person or
+  brand; only the index of the help topic was read, not each step
+
+## S45
+- title: Report negative review extortion scams on your Business Profile
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/16404809
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: extortion pattern; do not engage or pay; merchant extortion
+  form; what evidence to prepare
+
+## S46
+- title: Business Platform Pricing
+- publisher: WhatsApp Business
+- url: https://business.whatsapp.com/products/platform-pricing
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: free entry points across all categories; this page says 3
+  days (72 hours) and no charge for service messages, which differs from
+  S18; the rate table did not load as text
+
+## S47
+- title: Percentiles (e-Handbook of Statistical Methods)
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/prc/section2/prc262.htm
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: percentile definitions; interpolation methods; no single
+  universal method (nearest rank is our stated choice)
+
+## S48
+- title: General Authority of Islamic Affairs, Endowments and Zakat
+- publisher: UAE government
+- url: https://www.awqaf.gov.ae/en
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: that religious rulings in the UAE are the matter of a state
+  authority; the fatwa pages did not load as text and nothing more is
+  claimed
