@@ -3366,3 +3366,34 @@ The owner's words are in
   (LC1) are merged, the logo designer runs on the case-study client
   and makes three routes in different styles; the owner sees them.
   Output stays outside the repository with the other case-study work.
+
+### 4er. No people in the loop: automated readers and strangers (owner, 2026-12-11)
+
+- **Owner**: "There is no human involvement since the app is fully
+  automated. Find a solution for that"
+- **Meaning**: the paid judge panel and the paid stranger test are
+  dropped. Every check that waited for a person becomes an automated
+  check, run by the system on every job:
+  - **Arabic, by machine**: the real page or mark is rendered with its
+    real fonts and read back by OCR; the words read back must match
+    the source. Shaping is checked glyph by glyph (no missing glyph,
+    joins right, direction right, digits as chosen).
+  - **Arabic, by a reader panel**: three blind model readers (the
+    Arabic editor, the Gulf reader and a back-translation reader)
+    read every word apart; all three must pass. A disagreement goes
+    back for a rewrite, at most twice, then the piece is refused.
+  - **Risky Arabic is avoided, not escalated**: legal, religious,
+    royal, national and health wording is never published on the
+    machine's say-so; the system rewrites to avoid it or leaves it out
+    and tells the client.
+  - **A stranger, by machine**: the mark is shown once, with no brief,
+    to several blind model viewers, at full size, at 16 to 32 px and
+    blurred; they must read the name and place the sector. A model
+    given only the short guide must place the mark right 3 times in 3.
+- **Honesty (4cx stands)**: nothing says a native speaker or a person
+  checked it. What the client sees says "checked by automated readers".
+- **Scores**: the website standard's Arabic line and the logo sheet's
+  Arabic line can reach full marks when every automated check passes.
+- **Live model calls** (the reader panel, the blind viewers) wait for
+  the key under 4eg; they are built and tested on recorded answers
+  now. The machine checks (OCR, shaping, small sizes) run now.
