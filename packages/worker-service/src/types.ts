@@ -26,6 +26,12 @@ export interface ServiceHost {
    * holds answers `skipped`. */
   walk(r: WalkRequest): Promise<
     { ok: true; walk: MarketingWalk } | { ok: false; message: string }>;
+  /** Keeps what the runs placed earlier made, once they have ended;
+   * absent when walks wait for their runs. */
+  collect?(client: string, period: string): Promise<void>;
+  /** The clients whose agent runs are still in the queue, which a tick
+   * leaves alone until they end; absent when the host cannot say. */
+  busy?(): Promise<string[]>;
   /** Runs what the action worker has due, for every client; absent
    * when the host has no worker. */
   runDue?(): Promise<

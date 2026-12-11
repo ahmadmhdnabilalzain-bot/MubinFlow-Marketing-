@@ -21,7 +21,9 @@ export interface MarketingToolHost {
 export type MarketingRunnerCode =
   | "invalid-input" | "client-mismatch" | "no-script" | "unavailable"
   /** The run never left the queue: no run exists, nothing failed. */
-  | "not-started";
+  | "not-started"
+  /** The run is placed and still going: a later pass takes it up. */
+  | "pending";
 
 /** Runs agents. */
 export interface MarketingRunner {
@@ -31,4 +33,11 @@ export interface MarketingRunner {
     task: MarketingTask; tools: MarketingToolHost;
   }): Promise<MarketingAnswer<{ run: MarketingAgentRun },
     MarketingRunnerCode>>;
+  /** What became of the run already placed for a task, without placing
+   * one: its run, `pending` while it goes on, a refusal when it ended
+   * without one. Nothing when no run was placed. Hosts that wait for
+   * runs inside `run` need not have it. */
+  collect?(client: string, task: MarketingTask): Promise<
+    MarketingAnswer<{ run: MarketingAgentRun }, MarketingRunnerCode>
+    | undefined>;
 }

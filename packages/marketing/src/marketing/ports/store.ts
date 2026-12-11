@@ -66,6 +66,12 @@ export interface MarketingStoreOps {
     client: string, collection: C,
     q: { from: string; to: string; limit: number },
   ): R<{ records: MarketingVersioned<C>[] }>;
+  /** Reads whole collections of one client at once, as `list` with no
+   * filter would each: one round trip in place of one for each.
+   * A store without it is read collection by collection. */
+  many?(client: string, collections: readonly MarketingCollection[]):
+  R<{ byCollection: Record<string,
+    (MarketingVersioned<MarketingCollection> & { key: string })[]> }>;
   /** Removes a record; the caller states the version it read. */
   remove(
     client: string, collection: MarketingCollection, key: string,

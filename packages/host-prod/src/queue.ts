@@ -13,7 +13,7 @@ import {
   type MarketingCapabilities, type MarketingPorts, type MarketingRunner,
 } from "@payroll/marketing/marketing";
 import {
-  enqueue, getUnit, limitRowsFor, setLimits, QUEUE_DEFAULTS,
+  enqueue, getUnit, unitByKey, limitRowsFor, setLimits, QUEUE_DEFAULTS,
   PRIORITY, type Handler, type QueueSettings, type Unit,
 } from "@payroll/marketing-queue";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
@@ -154,7 +154,8 @@ export function buildQueue(d: QueueDeps) {
   const model = d.config.vendors.model;
   return { settings, kinds, bounds, handlers, enqueue: push, tools,
     runner: queuedRunner(d.db, push, d.now, { tools: RUN,
-      waitMs: d.config.queue.runWaitMs }),
+      waitMs: d.config.queue.runWaitMs,
+      background: d.config.queue.background }),
     /** The vendor limits and budgets the queue binds the kinds by. */
     init: async () => {
       if (model.on) await setLimits(d.db, limitRowsFor(model.name,
@@ -168,8 +169,8 @@ export function buildQueue(d: QueueDeps) {
  * `agent-run`; this waits for it and hands back the run it made. */
 export function queuedRunner(db: SqlRunner,
   push: (w: NewWork) => Promise<{ unit: Unit }>, now: () => number,
-  o: { pollMs?: number; waitMs?: number; tools?: symbol } = {}):
-MarketingRunner {
+  o: { pollMs?: number; waitMs?: number; tools?: symbol;
+    background?: boolean } = {}): MarketingRunner {
   return { run: async (client, { task, tools }) => {
     const run = o.tools ? (tools as unknown as Record<symbol, unknown>)
       ?.[o.tools] : undefined;
@@ -177,17 +178,11 @@ MarketingRunner {
     const until = now() + (o.waitMs ?? 30 * MIN);
     for (;;) {
       const u = await getUnit(db, unit.id);
-      if (u?.state === "done") {
-        const run = (u.result as { run?: unknown } | null)?.run;
-        return run ? marketingOk({ run: run as never })
-          : marketingRefuse("unavailable", "the run left no record");
-      }
-      const budgetHeld = u?.state === "held"
-        && (u.heldReason ?? "").startsWith("budget:");
-      if (u?.state === "failed" || (u?.state === "held" && !budgetHeld)) {
-        return marketingRefuse("unavailable", `the run did not finish: `
-          + `${u.state === "held" ? u.heldReason : u.lastCause}`);
-      }
+      const ended = endOf(u);
+      if (ended) return ended;
+      // the run goes on in the queue; a later pass takes it up
+      if (o.background) return marketingRefuse("pending", "the run is "
+        + "in the queue");
       if (now() > until) return u && u.startedMs === null
         ? marketingRefuse("not-started", "the run is still waiting in "
           + "the queue")
@@ -195,7 +190,40 @@ MarketingRunner {
           + "finish in time");
       await new Promise((r) => setTimeout(r, o.pollMs ?? 250));
     }
+  },
+  /** What became of the run placed for a task; the unit that `place`
+   * would take, found without placing one. */
+  collect: async (client, task) => {
+    let u: Unit | null = null;
+    for (let i = 0; i < 5; i++) {
+      const found = await unitByKey(db, client, i === 0 ? `run:${task.id}`
+        : `run:${task.id}:r${i}`);
+      if (!found) break;
+      u = found;
+      if (u.state !== "failed" && u.state !== "held") break;
+    }
+    if (u === null) return undefined;
+    return endOf(u) ?? marketingRefuse("pending", "the run is in the queue");
   } };
+}
+
+type Ended = ReturnType<MarketingRunner["run"]> extends Promise<infer A>
+  ? A : never;
+
+/** A unit's end as the runner answers it, or nothing while it goes on. */
+function endOf(u: Unit | null): Ended | undefined {
+  if (u?.state === "done") {
+    const run = (u.result as { run?: unknown } | null)?.run;
+    return run ? marketingOk({ run: run as never })
+      : marketingRefuse("unavailable", "the run left no record");
+  }
+  const budgetHeld = u?.state === "held"
+    && (u.heldReason ?? "").startsWith("budget:");
+  if (u?.state === "failed" || (u?.state === "held" && !budgetHeld)) {
+    return marketingRefuse("unavailable", `the run did not finish: `
+      + `${u.state === "held" ? u.heldReason : u.lastCause}`);
+  }
+  return undefined;
 }
 
 /** The unit of a task: a failed or held one is not reused, a new one

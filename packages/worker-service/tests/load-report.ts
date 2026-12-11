@@ -8,7 +8,8 @@ type Unit = { client: string; kind: string; state: string;
 type In = { ids: string[]; intake: Map<string, number>; counters: Counters;
   reports: { ran: number; waiting: { client: string; why: string }[];
     clients: number }[];
-  units: Unit[]; db: { n: number; ms: number[]; peak: number;
+  units: Unit[]; db: { n: number; people: number; ms: number[]; peak: number;
+    callers?: Map<string, number>;
     byKind: Map<string, { n: number; ms: number; max: number }> };
   speed: number; slots: number; procs: number; answers: number;
   clockEnd: number; t0: number; realMs: number };
@@ -72,11 +73,18 @@ export function summarise(i: In) {
     attemptsOver1: i.units.filter((u) => Number(u.attempts) > 1).length,
     serviceWaits: Object.fromEntries(why),
     ticks: i.reports.length,
-    store: { queries: i.db.n, p50Ms: Math.round(pct(i.db.ms, 0.5) * 10)
+    store: { queries: i.db.n, peopleQueries: i.db.people,
+    perRun: Math.round(i.db.n
+      / Math.max(1, runs.length)),
+    byStatement: Object.fromEntries([...i.db.byKind].sort((a, b) =>
+      b[1].n - a[1].n).slice(0, 25).map(([k, v]) => [k, v.n])),
+    p50Ms: Math.round(pct(i.db.ms, 0.5) * 10)
       / 10, p95Ms: Math.round(pct(i.db.ms, 0.95) * 10) / 10,
     maxMs: Math.round(i.db.ms.reduce((a, b) => Math.max(a, b), 0)),
     peakInFlight: i.db.peak,
     totalSec: Math.round(i.db.ms.reduce((a, b) => a + b, 0) / 1000),
+    callers: Object.fromEntries([...(i.db.callers ?? [])].sort((a, b) =>
+      b[1] - a[1]).slice(0, 120)),
     slowestKinds: [...i.db.byKind].sort((a, b) => b[1].ms - a[1].ms)
       .slice(0, 8).map(([k, v]) => ({ k, n: v.n, totalSec: Math.round(
         v.ms / 1000), maxMs: Math.round(v.max) })) },

@@ -50,8 +50,11 @@ export async function marketingTakeBatch(e: MarketingWalkEnv,
     ready.push(r);
   }
   if (bound) w.boundReached = true;
-  await Promise.all(ready.map((r) => marketingExecuteStep(e.ports, e.deps,
-    r, w, batch)));
-  if (ready.length > 0 && !bound) return "went";
+  const ended = await Promise.all(ready.map((r) => marketingExecuteStep(
+    e.ports, e.deps, r, w, batch)));
+  // runs only placed, none ended: nothing changed for another batch
+  if (ready.length > 0 && !bound) {
+    return ended.some((x) => x !== "pending") ? "went" : "none";
+  }
   return bound ? "bound" : "none";
 }

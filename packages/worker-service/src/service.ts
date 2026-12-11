@@ -130,7 +130,14 @@ export function createService(o: ServiceOptions) {
   }
 
   async function perClient(client: string, period: string, now: {
-    at: string; date: string }, report: TickReport) {
+    at: string; date: string }, report: TickReport, busy: Set<string>) {
+    if (busy.has(client)) {
+      // its runs are in the queue: nothing to take up or to place yet
+      await keep.client(client, now.at, { state: "waiting", why:
+        "its agent runs are in the queue", open: 0 });
+      return undefined;
+    }
+    await host.collect?.(client, period);
     let r = await readWork(host.ports, client, period);
     if (!r.ok) {
       await keep.client(client, now.at, { state: "unreadable",
@@ -183,9 +190,10 @@ export function createService(o: ServiceOptions) {
     }
     report.clients = all.clients.length;
     const work: ClientWork[] = [];
+    const busy = new Set(await host.busy?.().catch(() => []) ?? []);
     for (const c of await order(all.clients)) {
       try {
-        const w = await perClient(c, periodOf(now.date), now, report);
+        const w = await perClient(c, periodOf(now.date), now, report, busy);
         if (w) work.push(w);
       } catch (x) {
         log(`${c}: ${String((x as Error)?.message ?? x)}`);
