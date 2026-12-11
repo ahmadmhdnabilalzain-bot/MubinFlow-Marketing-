@@ -7,6 +7,8 @@ import { withoutBase } from "../../lib/base-path";
 import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
 import { POSTING } from "../../lib/platforms";
+import { marketingRequestRevision } from
+  "@payroll/marketing/marketing";
 import { composeNotes, parseNotes } from "../../server/data/mine-notes";
 import { kit } from "../../server/host";
 import { requireClientPerson } from "../../server/seat";
@@ -176,6 +178,34 @@ export async function sayNo(f: FormData) {
       ...(text(f, "period") ? { period: text(f, "period") } : {}) };
   back(to, await s.changes.ask({ ...base, id: randomUUID(), about,
     wordsData: words.slice(0, 2000) }));
+}
+
+const QUICK_WORDS: Record<string, string> = {
+  femaleVoice: "Please use a female voice.",
+  maleVoice: "Please use a male voice.", music: "Change the music.",
+  colour: "Change a colour.", words: "Change a word.",
+  cut: "Change a cut." };
+
+/** Asks for a change to a piece: a minor change, or a full rework. The
+ * rules count them; one past the allowance says a change order is
+ * needed, and an unclear free text goes back with the two choices. */
+export async function askRevision(f: FormData) {
+  const { seat, base } = await seatOf();
+  const to = text(f, "to") || "/client/waiting";
+  const kind = text(f, "kind");
+  const quick = QUICK_WORDS[text(f, "quick")] ?? "";
+  const words = [quick, text(f, "comment")].filter(Boolean).join(" ");
+  if (!words) back(to, { ok: false, code: "bad-input",
+    message: "say what to change" });
+  const k = await kit();
+  const r = await marketingRequestRevision({ store: k.ports.store,
+    changes: (await services()).changes }, { client: seat.client,
+    month: text(f, "month"),
+    piece: text(f, "post"), action: text(f, "action"), id: randomUUID(),
+    session: base.session, words: words.slice(0, 1900),
+    ...(kind === "minor" || kind === "full" ? { chosen: kind } : {}) });
+  back(to, r.ok ? { ok: true } : { ok: false, code: r.code,
+    message: r.message });
 }
 
 /** Releases one piece exactly as it was shown (by its hash). */

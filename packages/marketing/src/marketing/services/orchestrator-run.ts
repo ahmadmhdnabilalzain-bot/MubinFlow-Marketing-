@@ -198,6 +198,16 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
     await tellOnce(p, v.client, o.task.id, "budget");
     return "stopped";
   }
+  if (money === "paid" && d.maySpend) {
+    const g = await d.maySpend(v.client, v.period);
+    if (!g.ok) {
+      await marketingSetTask(p.store, v.client, o.task.id, "blocked",
+        { reason: "budget", at: now.instant });
+      w.stopped.push({ task: o.task.id, why: g.reason });
+      await tellOnce(p, v.client, o.task.id, "unpaid");
+      return "stopped";
+    }
+  }
   return { step: s, task: o.task, paid: money === "paid" };
 }
 

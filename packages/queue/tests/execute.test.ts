@@ -101,3 +101,36 @@ describe("running units", () => {
     expect((await getUnit(db, "u1"))!.lastCause).toBe("boom");
   });
 });
+
+describe("the payment gate", () => {
+  it("holds a spending unit with the reason while unpaid, runs it "
+    + "once paid", async () => {
+    let paid = false, ran = 0;
+    const { db, now, o } = await rig(() => { ran += 1;
+      return { ok: true }; });
+    await setLimits(db, lim(1000));
+    const gate = { ...o, maySpend: async () => paid ? { ok: true as const }
+      : { ok: false as const, reason: "payment: 2026-12 is not paid" } };
+    await add(db, now, "u1");
+    expect(await workRound(gate)).toBe(1);
+    const u = (await getUnit(db, "u1"))!;
+    expect(u.state).toBe("held");
+    expect(u.heldReason).toMatch(/payment/);
+    expect(ran).toBe(0);
+  });
+
+  it("does not ask for a unit that spends nothing", async () => {
+    let asked = 0;
+    const db = await freshQueue(), now = hand();
+    const free: Handler = { plan: () => ({ costCeilingMicros: 0,
+      needs: [] }), run: async () => ({ ok: true }) };
+    const o = { db, now, id: "w1", slots: 3, settings: QUEUE_DEFAULTS,
+      handlers: { work: free },
+      maySpend: async () => { asked += 1; return { ok: false as const,
+        reason: "no" }; } };
+    await add(db, now, "u1");
+    await workRound(o);
+    expect((await getUnit(db, "u1"))!.state).toBe("done");
+    expect(asked).toBe(0);
+  });
+});
