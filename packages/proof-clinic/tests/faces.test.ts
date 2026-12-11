@@ -1,13 +1,13 @@
 // Every Arabic letter on every Arabic page is drawn by a face the page
 // loads, never by a system fallback (round 51, PF1).
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { buildSite, start } from "./serve";
+import { start } from "./serve";
 
 const PAGES = ["/ar/", "/ar/services/", "/ar/doctors/", "/ar/book/"];
 let site: Awaited<ReturnType<typeof start>>;
 
-beforeAll(async () => { buildSite(); site = await start(); });
-afterAll(() => site.close());
+beforeAll(async () => { site = await start(); });
+afterAll(() => site?.close());
 
 interface Used { text: string; fonts: { name: string; custom: boolean }[] }
 

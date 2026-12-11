@@ -1,14 +1,14 @@
 // The one-action rule: exactly one primary action in the first
 // screen of every page, in both languages, at 390 and 1440 px.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { buildSite, start } from "./serve";
+import { start } from "./serve";
 
 const PAGES = ["", "services/", "doctors/", "book/"];
 const SIZES = [{ width: 390, height: 844 }, { width: 1440, height: 900 }];
 let site: Awaited<ReturnType<typeof start>>;
 
-beforeAll(async () => { buildSite(); site = await start(); });
-afterAll(() => site.close());
+beforeAll(async () => { site = await start(); });
+afterAll(() => site?.close());
 
 interface Seen { primary: number; other: number; tall: boolean;
   scrollX: number; dir: string }
