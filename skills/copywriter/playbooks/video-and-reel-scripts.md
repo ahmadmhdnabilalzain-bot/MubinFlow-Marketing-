@@ -25,7 +25,10 @@ Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
    `platform-native-creative.md`). The first frame and the first
    second already carry the subject; open on it, not on a build-up.
    Write the hook as the visual and the first spoken or on-screen
-   line, each strong alone. Done when a muted viewer understands the
+   line, each strong alone. Open on the viewer's pain (the late
+   report, the wrong total), not on the result or the fix; the result
+   is the payoff, later. A set of three scripts opens three
+   different pains. Done when a muted viewer understands the
    promise. Hook rate is defined in
    [measurement](../../measurement/SKILL.md).
 3. **Outline in beats and budget the seconds.** The five beats are:
@@ -52,6 +55,14 @@ Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
    pages [S111], so it is not a permission to write more.
    Hold times and spoken wording:
    [screen writing](../frameworks/writing-for-screen.md).
+   **Zones, card by card.** For every card, Arabic cards included,
+   check the text against the platform's top, caption and button
+   zones in `platform-specs` for the placement (the 9:16 zone
+   figures there are dated and marked to re-read; open the live
+   page before release). A card in the zone is moved or cut. Arabic
+   lines run wider and sit right-aligned, so check them as their own
+   frame, not by mirroring the English card. Record the check per
+   card in the script table.
 6. **Subtitles**: write them for sound-off viewing; break by meaning,
    not by character count; both languages if the audience is mixed.
 7. **Ending and call to action.** One rule, chosen by job. Short
@@ -61,6 +72,14 @@ Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
    ([calls to action](../frameworks/headlines-hooks-ctas.md)). In both,
    the last words and sound carry the proposition line, not the logo
    alone. A logo card is never the only appearance of the brand.
+   **Keep the final seconds clear.** A loop needs the last second or
+   two free of the action line, end card and any new card, so the
+   cut back to the first frame reads as continuous. The tension is
+   named: the action wants the last seconds, the loop needs them
+   clear. Resolve it by job: organic loop, put the action earlier
+   (in the caption or a mid-film beat) and end on the first frame's
+   image; paid, keep the end card and accept no loop [judgment].
+   Write the choice in the script.
 8. **Format the script in a two-column table**: visual | audio, with
    timecodes. Add camera notes only where the words depend on them.
 9. **Claims and policy**: demonstration scenes are claims too (a "5

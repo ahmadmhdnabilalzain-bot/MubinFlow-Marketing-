@@ -17,13 +17,22 @@ loses viewers. Write beats and capture the voice first.
 
 ## Steps
 
-1. **Capture the voice before you write.** Ask for a ten-minute voice
-   note or call on the one point. Gulf founders often speak a
+1. **Capture the voice before you write.** Record ten minutes of the
+   founder talking on the one point (a call, or a voice note they
+   record), get a transcript, and write from the transcript, using
+   their own words and order. Ten short messages are not a
+   substitute. Gulf founders often speak a
    Khaleeji mix with English business words: do not write modern
    standard Arabic for them to read; edit what they said
    [judgment].
 2. **Three beats**: the point, the story behind it, what to do. One
    point only.
+   **Length from words.** A founder speaks about 2.2 to 2.5 words a
+   second on camera, so 100 to 110 words fills 45 seconds
+   [judgment]; the 2.5 figure is in the
+   [video playbook](video-and-reel-scripts.md). Count the words
+   in each language after writing; time the founder's own read, which
+   decides. Gaps for B-roll or a pause count as time, not words.
 3. **Choose a story that is specific and costly to tell**: a mistake,
    a number the founder changed their mind on, a customer who was
    right when they were wrong [judgment]. A brand history is not a
