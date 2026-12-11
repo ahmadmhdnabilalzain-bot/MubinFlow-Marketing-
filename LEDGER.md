@@ -3023,3 +3023,37 @@ The owner's words are in
     access.
   - Built on the knowledge we already have. Studies in
     `docs/briefs/round-29.md`, builds after.
+
+### 4dw. Award-level websites from a short brief (owner, 2026-12-11)
+
+- **Owner's words**: "Our website builder should be easily able to
+  generate any website like these:" (twenty sites: Lando Norris,
+  Igloo Inc., Messenger by abeto, Lusion, Active Theory, Zentry, Apple
+  AirPods Pro, Stripe, Linear, Raycast, Vercel, Shopify Editions,
+  Dropbox Brand Guidelines, Stripe Press, Monument by SERIOUS.BUSINESS,
+  Cartier, Locomotive, Unseen Studio, OFF+BRAND., Rive) "Apart from
+  that, he should have the ability to go even further when it comes
+  to 3d websites and animated content. The client will select the
+  colors and tell us briefly what he wants and the agent will do the
+  whole thing. Payment will be taken in advance once the client
+  shares the inquiry so that can estimate the cost. Integrations with
+  shopify and typical stuff that clients might ask about should be
+  available too"
+- **Meaning**:
+  - The web developer reaches the craft level of those sites and goes
+    further in 3D and animation. "Like these" means the same level of
+    technique and finish, never a copy of their design, code, assets
+    or brand: each client site is original.
+  - The twenty sites are studied for technique (stack, scenes,
+    motion, sections, speed) with our own capture tools; pictures
+    taken for study are never committed.
+  - The client picks colours and writes a short brief; the agent and
+    the team do the rest, from design to live site.
+  - Inquiry, then an automatic estimate (API cost times five, 4ch),
+    then the client pays in full before work starts. Work beyond the
+    estimate goes through a change order.
+  - Integrations clients ask for are ready: Shopify first, then UAE
+    payment gateways and buy-now-pay-later, WhatsApp, booking, CRM,
+    email lists, analytics and pixels, maps, chat, content systems.
+    Keys come from the client through the secure form.
+  - Brief `docs/briefs/round-30.md`.
