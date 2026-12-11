@@ -20,8 +20,17 @@ describe("account-plan", () => {
     ["a total that is not the sum", "body.health.total", 75],
     ["a review not 120 days before renewal",
       "body.nextQuarter.reviewDate", "2026-05-02"],
+    ["a quarterly review with no rows", "body.quarterlyReview.objectives", []],
+    ["an objective with no name",
+      "body.quarterlyReview.objectives.0.objective", undefined],
+    ["a row with no next-quarter change",
+      "body.quarterlyReview.objectives.1.nextQuarterChange", undefined],
     ["a sign-off by someone else", "envelope.signOff.by", "account-manager"],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
+  });
+  it("rejects a roadmap objective left out of the rows", () => {
+    const p = "body.quarterlyReview.objectiveCount";
+    expect(path(p, 4)).toBe("body.quarterlyReview.objectives");
   });
 });

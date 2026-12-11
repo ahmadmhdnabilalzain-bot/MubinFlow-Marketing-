@@ -70,6 +70,21 @@ orders: none.
   so growth offers go ahead; below 90 percent of target or below 60 health a
   diagnostic is the only offer.
 
+## Quarterly review
+
+Last signed `roadmap-90d`: v1, 3 objectives, one row each.
+
+- Calls and forms tracked end to end: measure share of calls and forms
+  tracked; target 100 percent; result 100 percent; source `client-report` v8;
+  next quarter: keep the monthly tracking test.
+- Booked jobs a month, at least 470: measure booked jobs a month; target 470;
+  result 512; source `client-report` v8; next quarter: raise the target to 560
+  and hold the bookings cap.
+- New annual contracts sold, 40: measure contracts signed; target 40; result
+  Not known: the 2026-05 count waits for the dispatcher's list, asked of Khalid;
+  source `engagement-log` v8; next quarter: offer page and a second client
+  contact.
+
 ## Next quarter
 
 Stop: absorbing tweak requests without a note. Start: the offer page and a

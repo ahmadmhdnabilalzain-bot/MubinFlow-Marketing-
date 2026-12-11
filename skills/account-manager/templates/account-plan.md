@@ -47,6 +47,12 @@ probability (low | medium | high); date to raise (YYYY-MM-DD). Apply the
 stop rule: none while the primary goal is under 90 percent of target or
 health is under 60.
 
+## Quarterly review
+The last signed `roadmap-90d` (id and version) and its objective count. One
+row for every objective of it, none left out: objective; measure; target;
+result (or "Not known:" and how it is found); source of the result (a
+document and version); what changes next quarter.
+
 ## Next quarter
 What we stop, start and continue; the renewal proof pack; the review date
 (YYYY-MM-DD, 120 days before renewal); what we trade in negotiation.

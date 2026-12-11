@@ -316,6 +316,65 @@
         ]
       }
     },
+    "quarterlyReview": {
+      "roadmap": {
+        "artifact": "roadmap-90d",
+        "version": 1
+      },
+      "objectiveCount": 3,
+      "objectives": [
+        {
+          "objective": "Calls and forms tracked end to end",
+          "measure": "share of calls and forms tracked",
+          "target": {
+            "value": 100,
+            "unit": "percent"
+          },
+          "result": {
+            "value": 100,
+            "unit": "percent"
+          },
+          "source": "client-report v8",
+          "nextQuarterChange": "keep the monthly tracking test."
+        },
+        {
+          "objective": "Booked jobs a month, at least 470",
+          "measure": "booked jobs a month",
+          "target": {
+            "value": 470,
+            "unit": "count"
+          },
+          "result": {
+            "value": 512,
+            "unit": "count"
+          },
+          "source": "client-report v8",
+          "nextQuarterChange": {
+            "$lines": [
+              "raise the target to 560 and hold the bookings cap."
+            ]
+          }
+        },
+        {
+          "objective": "New annual contracts sold, 40",
+          "measure": "contracts signed",
+          "target": {
+            "value": 40,
+            "unit": "count"
+          },
+          "result": {
+            "notKnown": {
+              "$lines": [
+                "the 2026-05 count waits for the dispatcher's list, asked of",
+                "Khalid"
+              ]
+            }
+          },
+          "source": "engagement-log v8",
+          "nextQuarterChange": "offer page and a second client contact."
+        }
+      ]
+    },
     "nextQuarter": {
       "stop": "absorbing tweak requests without a note.",
       "start": "the offer page and a second client contact.",
