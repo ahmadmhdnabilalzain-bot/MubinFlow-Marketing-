@@ -213,8 +213,9 @@ sub-session of 11 December has finished; none runs now.
 
 The owner's direction is `LEDGER.md` 4fj: fix everything exam 1
 found (the itemised fix list is private:
-`mubinflow-exams/results/_plan-next-week.md`); then exam 2 (technical, standards-based); then exam 3 (the
-organisation). Paid generation stays off until all three pass.
+`mubinflow-exams/results/_plan-next-week.md`); then exam 2
+(technical, standards-based); then exam 3 (the organisation). Paid
+generation stays off until all three pass.
 
 ### Step 1: read and mark exam 1 (Monday)
 
