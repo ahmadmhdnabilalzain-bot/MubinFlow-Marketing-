@@ -3341,3 +3341,11 @@ The owner's words are in
   and search basics run without a developer (Wix). Each becomes rows
   in the skill matrix with a proof; the agency's work must beat each
   product's best output on the same brief, judged side by side.
+- **Owner, correction**: "No i dont want full softwares. The
+  expectation is websites only"
+- **Meaning, corrected**: the service makes websites, not apps or
+  full software. From Lovable it takes only what serves a website
+  (a working site from a brief, its forms); from Figma, design files,
+  prototypes and hand-off; from Wix, hosting, client editing, shop,
+  bookings and forms on a website. No accounts, databases of users or
+  app back ends beyond what a website needs.
