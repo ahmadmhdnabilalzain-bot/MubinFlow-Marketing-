@@ -80,7 +80,8 @@ describe("step 6: the bar comes from the dossiers", () => {
         .map((r) => r.study)];
       const score = (a: typeof accs[number]) => a.account.pieces
         .map((p, i) => ({ id: `${a.account.handle}:${p.post.id}`,
-          owner: a.account.handle, measures: { ...p.measures,
+          owner: a.account.handle,
+          evidence: { files: [], stills: [] }, measures: { ...p.measures,
             judged: Object.fromEntries(Object.entries(
               a.account.dossiers![i]!.scores).map(([d, s]) =>
               [d, s.score])) as never } }))
@@ -97,6 +98,10 @@ describe("step 6: the bar comes from the dossiers", () => {
   it("holds the pieces for the gate to compare with", () => {
     expect(rec.bars.comparison.client).toHaveLength(30);
     expect(rec.bars.comparison.rivals).toHaveLength(5);
+    for (const s of rec.bars.comparison.client) {
+      expect(s.evidence.files.length).toBeGreaterThan(0);
+      expect(s.evidence.stills.length).toBeGreaterThan(0);
+    }
     expect(rec.bars.counts.carousel.client).toBe(0);
     expect(rec.bars.counts.carousel.rivals).toBeGreaterThan(0);
   });

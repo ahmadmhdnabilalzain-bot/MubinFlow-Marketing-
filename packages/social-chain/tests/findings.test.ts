@@ -5,7 +5,9 @@ import { studyFindings, type BarsOutput } from "../src";
 const dims = { visual: 0.5, transitions: 0.5, voice: 0.5, effects: 0.5,
   animation: 0.5, hook: 0.5, cover: 0.5 };
 const piece = (id: string, kind: Sample["measures"]["kind"],
-  score: number): Sample => ({ id, owner: "x", measures: {
+  score: number): Sample => ({ id, owner: "x",
+  evidence: { files: [], stills: [] },
+  measures: {
   kind, durationS: null, width: 1, height: 1, shots: 1, cutsPerMin: null,
   transitionKinds: [], voice: "none", music: false, lufs: null,
   textOnScreen: false, arabicText: false, hookChangeBy2s: false,

@@ -15,16 +15,19 @@ export const DIMENSIONS: Dimension[] = ["visual", "transitions", "voice",
 /** The studied pieces of one account as samples; ids carry the handle
  * so two accounts can never share one. */
 export function samplesOf(a: StudiedAccount): Sample[] {
-  const scores = new Map((a.account.dossiers ?? []).map((d) =>
-    [d.reference.postId, d.scores]));
+  const dos = new Map((a.account.dossiers ?? []).map((d) =>
+    [d.reference.postId, d]));
   return a.account.pieces.flatMap((p) => {
-    const sc = scores.get(p.post.id);
-    if (sc === undefined) return [];
+    const d0 = dos.get(p.post.id);
+    if (d0 === undefined) return [];
+    const sc = d0.scores;
     const judged = Object.fromEntries(DIMENSIONS.map((d) =>
       [d, sc[d].score])) as Record<Dimension, number>;
     return [{ id: `${a.account.handle}:${p.post.id}`,
       owner: a.account.handle,
-      measures: { ...p.measures, judged } }];
+      measures: { ...p.measures, judged },
+      evidence: { files: d0.reference.files.map((f) => f.path),
+        stills: d0.reference.stills.map((x) => x.path) } }];
   });
 }
 
