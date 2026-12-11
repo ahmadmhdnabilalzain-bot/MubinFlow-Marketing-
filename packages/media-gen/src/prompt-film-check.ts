@@ -16,7 +16,15 @@ export const MODES: Record<FilmFamily, FilmMode[]> = {
   kling: ["text", "image", "references", "edit"],
   veo: ["text", "image"],
   wan: ["text", "image", "references"],
+  "happy-wan": ["text", "image", "references", "edit", "extend"],
+  "cinema-studio": ["text", "references", "edit", "extend"],
+  "minimax": ["text", "image", "frames"],
 };
+
+/** Families that take several shots in one clip (maker guides and
+ * the samples' shot lists). The rest take one shot per clip. */
+export const MULTI_SHOT = new Set<FilmFamily>(["seedance",
+  "happy-wan", "cinema-studio", "minimax"]);
 
 export type Canon = {
   size: string; angle?: string | undefined; move: string;
@@ -95,7 +103,7 @@ function shape(spec: FilmSpec, r: Issue[]): void {
     "an edit names its change in `edit`, not in shots"));
   if (spec.mode !== "edit" && n === 0) r.push(issue("no-shots",
     "a clip needs at least one shot"));
-  if (spec.family !== "seedance" && n > 1) r.push(issue("one-shot",
+  if (!MULTI_SHOT.has(spec.family) && n > 1) r.push(issue("one-shot",
     `${spec.family}: one shot per clip; make each shot its own clip`));
 }
 
