@@ -55,6 +55,23 @@ words, timings and spectra. Reader panel on the transcript. Write
 each answer on the [final listen](final-listen.md) list; a quality a
 machine cannot read stays `not heard`.
 
+## A late or absent speaker's recording
+
+- A recording of a person who has died (a voicemail) is repaired and
+  used only as it is: no new words, no clone, no stretch. Consent
+  comes from the heirs; see
+  [sound rights](../frameworks/sound-rights-and-consent.md).
+- Clip at a word (say 0:21): de-clip first; if the word cannot be
+  recovered, keep it as heard, never rebuild it.
+- Order stays: de-clip, then hum or wind, then broadband, with a cap
+  of 12 dB on noise cut; the work is run by a person or the client's
+  own user; the original is kept untouched.
+- If the file was uploaded to a free site "to test", follow the
+  leaked-upload steps in the rights file: the uploader deletes the
+  file and the account, the family is told, no test output is used.
+- If the heirs do not agree, the file is not used: plan the
+  film without it.
+
 ## When to stop
 
 If the cure needs more than 12 dB of noise cut, or the transcript still

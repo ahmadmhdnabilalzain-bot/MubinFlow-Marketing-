@@ -39,6 +39,35 @@ with the regulator or counsel before acting.
 - Prices: the unit agrees with the number (3 to 10 "دراهم", 11 to 99
   "درهماً", 100 and over "درهم"); the rule is in the registers file.
 
+## Maqam and recitation in a sound identity
+
+- Maqam bayati is a tuning, not a mood word. Its root is a four-note
+  jins on the tonic, with the second note a half-flat: on D, the notes
+  D, E half-flat, F, G. [S36][S37] Divide the octave into 24 equal
+  steps and a step is 50 cents, so the half-flat is three steps,
+  150 cents above the tonic; F is 300 and G is 500. Players
+  and regions differ by about 15 cents either way. [judgment]
+- Generated music is equal-tempered: its second note lands at 100
+  or 200 cents, 50 off, which turns bayati into a minor or major
+  scale. Check on the export with a pitch tracker: the note must sit
+  within 20 cents of the target the client's player chose.
+- Frequencies for D4 (293.66 Hz): 100 cents is 311.1 Hz, 150 cents
+  is 320.2 Hz, 200 cents is 329.6 Hz. The gap from 311 to 320 is 9
+  Hz and is heard.
+- So: the oud line of a bayati identity is recorded by a player
+  (a person), with the generated version held as the sketch. A
+  quarter-tone line is never sent as final from a generated file.
+- Recitation (the Quran, a supplication, a call to prayer) is not
+  part of a brand mnemonic or a bed: it would be cut to 2 seconds,
+  looped, played in a lift or a queue. Decline it inside the logo.
+  A travel supplication, if the client wants one, is separate
+  content: recited by a qualified person, reviewed by the
+  `arabic-editor`, whole and uncut, in a place the client decides,
+  never as a sales line. The client decides; the agent does not.
+- A sound mark may be registered in principle (see compliance); the
+  agent never says the mnemonic is protected or protectable. Counsel
+  decides whether it qualifies.
+
 ## Calendar and tone
 
 - Ramadan: viewing moves to the evening and the tone moves to family,

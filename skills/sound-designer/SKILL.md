@@ -120,6 +120,10 @@ Playbooks (one per job):
   read before music in paid, broadcast or venue use.
 - [Client feedback repair](playbooks/client-feedback-repair.md):
   read when a client says the sound is wrong.
+- [Cinema trailer sound](playbooks/cinema-trailer-sound.md):
+  read for a trailer or film that plays in a cinema.
+- [Live failure incident](playbooks/live-failure-incident.md):
+  read when a film on air fails on loudness, licence or voice.
 
 Frameworks:
 - [Speech models and settings](frameworks/speech-models-and-settings.md):
@@ -141,6 +145,8 @@ Frameworks:
   read for Atmos, spatial or many-destination delivery.
 - [Sound rights and consent](frameworks/sound-rights-and-consent.md):
   read for consent, music and disclosure.
+- [Trailer and theatrical sound](frameworks/trailer-and-theatrical-sound.md):
+  read for cinema acts, calibrated room, stems and the trailer ceiling.
 - [Gulf voice shortlist](frameworks/gulf-voice-shortlist.md):
   read, dated, to cast a Gulf Arabic voice.
 - [DAW and tool map](frameworks/daw-and-tool-map.md):
@@ -156,6 +162,10 @@ Templates, checklists, examples:
   read for a film with voice, music, effects.
 - [Home care Arabic spot](examples/sound-pass-daleel-arabic.md):
   read for a Gulf Arabic voice and a bed.
+- [Cinema trailer example](examples/cinema-trailer-sound-example.md):
+  read for a cinema cue sheet by frame.
+- [Live failure example](examples/live-failure-incident-example.md):
+  read for an incident plan with gain arithmetic.
 - [Worked decisions](examples/worked-decisions.md): read for judgement calls.
 
 Role files:
