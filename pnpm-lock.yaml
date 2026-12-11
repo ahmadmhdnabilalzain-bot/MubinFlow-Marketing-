@@ -1389,6 +1389,25 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/task-visitor:
+    dependencies:
+      '@payroll/marketing-runner':
+        specifier: workspace:*
+        version: link:../runner
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/vector-kit:
     dependencies:
       '@napi-rs/canvas':
