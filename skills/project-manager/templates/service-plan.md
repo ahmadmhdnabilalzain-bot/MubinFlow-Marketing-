@@ -1,0 +1,55 @@
+# Template: service-plan
+
+Artifact id `service-plan`. Producer: Project Manager. Sign-off: `account-
+manager`. One plan for one service sold alone; the client approves it and the
+terms before any paid work. Never a cost, model or multiplier: the price is
+one figure and counts of pieces.
+
+```
+# Service plan (`service-plan`)
+
+- Client: client name
+- Version: v<n> (a whole number), YYYY-MM-DD
+- Author: `project-manager`
+- Status: draft | in review | signed off | released
+- Built from: `client-brief` v<n>
+- Sign-off: `account-manager`, YYYY-MM-DD
+- Release: who, YYYY-MM-DD, level <n>, standing release name when one
+
+- Route: logo, website or profile
+- Contact: name and role of the client's contact
+- Host type: website plans only (shared, managed WordPress, own server, other)
+
+## Scope
+- Languages: ar, en or both
+- Deliverables: kind, count, note; counts only
+- Rounds sold: 1 (one free revision of clear, workable feedback)
+- Exclusions: what is not sold; more rounds or routes are a change order
+
+## Milestones
+- Milestone and date (YYYY-MM-DD), in date order; at least two
+
+## Approvals
+- Document, who approves (client or client owner), what they approve
+
+## Price
+- Amount in AED with two decimals, sheet date, paid in full before any
+  paid work, date the terms were shown (on or after the sheet date)
+
+## Paid by the client
+- Items the client pays direct, never through us: host, domain,
+  licences, printing; one line each, with a note
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+- One row per open item; Owner is an agent id or a named person with
+  a role; Due is YYYY-MM-DD
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| `account-manager` | What they do next | YYYY-MM-DD |
+| `operations-manager` | What they do next | YYYY-MM-DD |
+| `costing-analyst` | What they do next | YYYY-MM-DD |
+| `logo-designer` | What they do next | YYYY-MM-DD |
+```

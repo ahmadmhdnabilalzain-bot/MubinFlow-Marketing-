@@ -18,6 +18,17 @@ function serviceRow(s) {
   return { ...row, artifacts: s.artifacts };
 }
 
+function routeRow(r) {
+  need(typeof r.available === 'boolean', `route ${r.id}: available is `
+    + 'not true or false');
+  need(Array.isArray(r.services), `route ${r.id}: no services list`);
+  const row = { id: r.id, name: r.name, available: r.available };
+  if (r.lead !== undefined) row.lead = r.lead;
+  return { ...row, services: r.services, skips: r.skips ?? [],
+    conditional: r.conditional ?? [], roles: r.roles ?? {},
+    rounds: r.rounds };
+}
+
 function screensRow(p) {
   const s = p.screens ?? {};
   for (const k of ['intake', 'setup', 'terms', 'strategy', 'plan', 'batch',
@@ -48,6 +59,9 @@ export function generateProduct(services, product, artifactIds) {
       'The id of one service a client may have in scope.'),
     '/** The services and the documents that belong to each. */',
     constant('MARKETING_SERVICES', rows),
+    '/** What a client buys: the services in scope, the documents a route',
+    ' * skips and the roles it changes. Data of org/services.json. */',
+    constant('MARKETING_ROUTES', (services.routes ?? []).map(routeRow)),
     '/** The client\'s screens and what one gesture on each performs. */',
     constant('MARKETING_SCREENS', screensRow(product)),
     '/** Settings the client chooses; replies has no default, Arabic is on. */',

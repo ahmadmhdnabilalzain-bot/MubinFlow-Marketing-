@@ -1,0 +1,65 @@
+{
+  "_from": "skills/project-manager/examples/tamar-service-update.md",
+  "envelope": {
+    "artifact": "service-update",
+    "client": "Tamar Bakery (fictional)",
+    "version": 1,
+    "date": "2027-02-01",
+    "author": "project-manager",
+    "status": "draft",
+    "builtFrom": [
+      {
+        "artifact": "service-plan",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "openItems": [],
+    "handOff": [
+      {
+        "to": "account-manager",
+        "next": "Send the update to the client",
+        "by": "2027-02-13"
+      }
+    ]
+  },
+  "body": {
+    "route": "logo",
+    "week": "2027-W06",
+    "stage": "Routes shown",
+    "headline": "Two logo routes are ready and waiting for your choice.",
+    "done": [
+      {
+        "what": "Brief confirmed",
+        "date": "2027-02-05"
+      },
+      {
+        "what": "Two routes drawn and tested at 16 pixels and up",
+        "date": "2027-02-12"
+      }
+    ],
+    "next": [
+      {
+        "what": "Refine the chosen route",
+        "date": "2027-02-17"
+      }
+    ],
+    "neededFromClient": [
+      {
+        "item": "Choose route one or route two",
+        "due": "2027-02-15"
+      }
+    ],
+    "approvalsWaiting": [
+      {
+        "document": "logo-routes",
+        "by": "client"
+      }
+    ],
+    "rounds": {
+      "used": 0,
+      "left": 1
+    },
+    "changeOrdersOpen": 0
+  }
+}

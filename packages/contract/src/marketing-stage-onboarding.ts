@@ -90,6 +90,11 @@ import {
   MarketingWinPlan,
 } from "./marketing-art-win-plan";
 
+import {
+  MARKETING_LOGO_BRIEF_HEADER,
+  MARKETING_LOGO_BRIEF_SECTIONS,
+  MarketingLogoBrief,
+} from "./marketing-art-logo-brief";
 // Artifact ids that belong in this map:
 // proposal, security-questionnaire-answers, client-brief,
 // access-checklist, onboarding-pack,
@@ -97,6 +102,11 @@ import {
 // the agency recommendation.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_ONBOARDING = {
+  "logo-brief": {
+    schema: MarketingLogoBrief,
+    sections: MARKETING_LOGO_BRIEF_SECTIONS,
+    header: MARKETING_LOGO_BRIEF_HEADER,
+  },
   "proposal": {
     schema: MarketingProposal,
     sections: MARKETING_PROPOSAL_SECTIONS,

@@ -2,6 +2,39 @@
 
 Part 7 of 7.
 
+#### `content-calendar`
+Service: organic-social. Cadence: monthly.
+Client approval: always. Release: yes, by person.
+Screen: plan.
+Needs: content-pillars, marketing-strategy, brand-guidelines, arabic-brand-sheet
+(piece-carries-arabic), arabic-brand-sheet (client-writes-arabic).
+
+#### `video-brief`
+Service: organic-social. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: content-calendar, content-pillars, brand-guidelines, creative-brief,
+copy-deliverable, arabic-brand-sheet (piece-carries-arabic).
+
+#### `trend-watch`
+Service: organic-social. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: research-dossier.
+
+#### `community-rules`
+Service: organic-social. Cadence: quarterly.
+Client approval: always. Release: yes, by person.
+Screen: plan.
+Needs: brand-guidelines, marketing-strategy, arabic-brand-sheet
+(piece-carries-arabic).
+
+#### `publishing-log`
+Service: organic-social. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: content-calendar, copy-deliverable, design-deliverable.
+
 #### `engagement-log`
 Service: organic-social. Cadence: weekly.
 Client approval: none. Release: no.
@@ -153,3 +186,27 @@ Service: agency-only. Cadence: quarterly.
 Client approval: none. Release: no.
 Screen: not in the product.
 Needs: measurement-plan, client-report.
+
+#### `logo-brief`
+Service: logo-identity. Cadence: once.
+Client approval: always. Release: yes, by person.
+Screen: queue, with the action it feeds.
+Needs: client-brief.
+
+#### `logo-routes`
+Service: logo-identity. Cadence: once.
+Client approval: always. Release: yes, by person.
+Screen: queue, with the action it feeds.
+Needs: logo-brief, arabic-brand-sheet (mark-carries-arabic).
+
+#### `service-plan`
+Service: standalone. Cadence: once.
+Client approval: always. Release: yes, by person.
+Screen: queue, with the action it feeds.
+Needs: client-brief.
+
+#### `service-update`
+Service: standalone. Cadence: weekly.
+Client approval: none. Release: yes, by show.
+Screen: shown to the client.
+Needs: service-plan.

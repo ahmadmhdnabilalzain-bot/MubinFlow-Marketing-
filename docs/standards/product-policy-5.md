@@ -19,6 +19,14 @@ The agency's own work: not available yet.
 Documents: proposal, security-questionnaire-answers, resource-confirmation,
 ops-review, agency-scorecard, account-plan, effectiveness-case.
 
+#### `logo-identity`
+Logo and identity: not available yet.
+Documents: logo-brief, logo-routes.
+
+#### `standalone`
+One service sold alone: not available yet.
+Documents: service-plan, service-update.
+
 ## Conditional needs
 
 #### `piece-carries-arabic`
@@ -101,6 +109,16 @@ Row: optimisation-plan needs ranking-report (signed-off).
 When: the client runs that channel.
 Holds when in scope: search-optimisation.
 
+#### `service-sold-alone`
+Row: change-order needs service-plan (signed-off).
+When: the client bought one service alone.
+Holds when in scope: standalone.
+
+#### `mark-carries-arabic`
+Row: logo-routes needs arabic-brand-sheet (signed-off).
+When: the mark carries Arabic.
+Holds when in scope: the released plan says so.
+
 #### `piece-carries-arabic`
 Row: brand-guidelines needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
@@ -110,6 +128,16 @@ Holds when in scope: the released plan says so.
 Row: brand-guidelines needs arabic-brand-sheet (signed-off).
 When: the client writes Arabic.
 Holds when in scope: the client's profile says so.
+
+#### `logo-sold-alone`
+Row: brand-guidelines needs logo-brief (signed-off).
+When: the client bought a logo alone.
+Holds when in scope: logo-identity.
+
+#### `logo-sold-alone`
+Row: brand-guidelines needs logo-routes (signed-off).
+When: the client bought a logo alone.
+Holds when in scope: logo-identity.
 
 #### `work-from-request`
 Row: creative-brief needs work-request (draft).
@@ -160,6 +188,11 @@ Holds when in scope: the producing agent only.
 Row: design-deliverable needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
+
+#### `logo-sold-alone`
+Row: design-deliverable needs logo-routes (signed-off).
+When: the client bought a logo alone.
+Holds when in scope: logo-identity.
 
 #### `piece-is-video`
 Row: production-plan needs video-brief (signed-off).
@@ -249,36 +282,6 @@ Screen: none.
 Needs: client-brief.
 
 #### `assessment-copy`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `assessment-design`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `assessment-arabic`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `assessment-search`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `assessment-paid`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `assessment-conversion`
 Service: always. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.

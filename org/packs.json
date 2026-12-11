@@ -62,7 +62,9 @@
       "templates": [
         "project-plan",
         "status-report",
-        "task-log"
+        "task-log",
+        "service-plan",
+        "service-update"
       ]
     },
     "operations-manager": {
@@ -465,6 +467,14 @@
       "minTopicFiles": 9,
       "minSources": 11,
       "minQuestions": 20
+    },
+    "logo-designer": {
+      "kind": "role",
+      "awaitingPack": true,
+      "templates": [
+        "logo-brief",
+        "logo-routes"
+      ]
     }
   }
 }

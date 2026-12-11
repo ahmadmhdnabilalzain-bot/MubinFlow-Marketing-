@@ -27,8 +27,10 @@ test('a consistent set passes', () => {
 });
 
 test('a missing service fails', () => {
-  has(run((s) => { s.services.pop(); s.services[0].artifacts.push('price'); }),
-    'service agency-only: missing');
+  has(run((s) => {
+    s.services = s.services.filter((x) => x.id !== 'agency-only');
+    s.services[0].artifacts.push('price');
+  }), 'service agency-only: missing');
 });
 
 test('an unknown or repeated service fails', () => {
@@ -39,7 +41,7 @@ test('an unknown or repeated service fails', () => {
 test('available must be true or false; agency-only is never available', () => {
   has(run((s) => { delete s.services[1].available; }), 'available');
   has(run((s) => {
-    s.services[SERVICE_IDS.length - 1].available = true;
+    s.services.find((x) => x.id === 'agency-only').available = true;
   }), 'never available');
 });
 

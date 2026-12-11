@@ -32,9 +32,26 @@
     "composite-pass",
     "video-deliverable",
     "review-decision",
-    "disclosure-record"
+    "disclosure-record",
+    "logo-routes"
   ],
   "artifacts": {
+    "logo-routes": {
+      "needs": [{ "artifact": "logo-brief", "status": "signed-off" }],
+      "needsWhen": [
+        {
+          "artifact": "arabic-brand-sheet",
+          "status": "signed-off",
+          "when": "the mark carries Arabic",
+          "whenId": "mark-carries-arabic",
+          "holdsWhen": "plan"
+        }
+      ],
+      "cadence": "once",
+      "clientApproval": "always",
+      "release": true,
+      "releasedBy": "person"
+    },
     "brand-guidelines": {
       "needs": [
         { "artifact": "marketing-strategy", "status": "signed-off" },
@@ -54,6 +71,20 @@
           "when": "the client writes Arabic",
           "whenId": "client-writes-arabic",
           "holdsWhen": "client"
+        },
+        {
+          "artifact": "logo-brief",
+          "status": "signed-off",
+          "when": "the client bought a logo alone",
+          "whenId": "logo-sold-alone",
+          "holdsWhen": ["logo-identity"]
+        },
+        {
+          "artifact": "logo-routes",
+          "status": "signed-off",
+          "when": "the client bought a logo alone",
+          "whenId": "logo-sold-alone",
+          "holdsWhen": ["logo-identity"]
         }
       ],
       "cadence": "once",
@@ -196,6 +227,13 @@
           "when": "the piece carries Arabic",
           "whenId": "piece-carries-arabic",
           "holdsWhen": "plan"
+        },
+        {
+          "artifact": "logo-routes",
+          "status": "signed-off",
+          "when": "the client bought a logo alone",
+          "whenId": "logo-sold-alone",
+          "holdsWhen": ["logo-identity"]
         }
       ],
       "cadence": "per-campaign",

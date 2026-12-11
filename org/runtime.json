@@ -28,6 +28,7 @@
     "compositor": "claude-fable-5-2",
     "quality-reviewer": "claude-fable-5-2",
     "trend-analyst": "claude-fable-5-2",
-    "community-manager": "claude-fable-5-2"
+    "community-manager": "claude-fable-5-2",
+    "logo-designer": "claude-fable-5-2"
   }
 }

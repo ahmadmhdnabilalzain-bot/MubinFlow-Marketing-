@@ -1,0 +1,145 @@
+{
+  "_from": "skills/logo-designer/examples/tamar-logo-brief.md",
+  "envelope": {
+    "artifact": "logo-brief",
+    "client": "Tamar Bakery (fictional)",
+    "version": 1,
+    "date": "2027-02-01",
+    "author": "logo-designer",
+    "status": "in-review",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Confirm the Arabic name spelling",
+        "owner": {
+          "person": "Huda, owner"
+        },
+        "due": "2027-02-04"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "creative-director",
+        "next": "Sign off the brief",
+        "by": "2027-02-05"
+      }
+    ]
+  },
+  "body": {
+    "business": {
+      "$lines": [
+        "A family bakery in Sharjah selling dates bread, pastries",
+        "and cakes to households and offices."
+      ]
+    },
+    "names": {
+      "english": "Tamar Bakery",
+      "arabic": "مخبز تمر",
+      "tagline": {
+        "notKnown": "The client has no tagline; none is written here"
+      }
+    },
+    "uses": [
+      {
+        "use": "signage",
+        "smallest": "30 cm wide",
+        "largest": "4 m wide"
+      },
+      {
+        "use": "app-icon",
+        "smallest": "48 pixels",
+        "largest": "1024 pixels"
+      },
+      {
+        "use": "favicon",
+        "smallest": "16 pixels",
+        "largest": "32 pixels"
+      }
+    ],
+    "references": [
+      {
+        "mark": "Bakery mark A (fictional)",
+        "category": "bakery",
+        "learn": "One shape that reads at 16 pixels.",
+        "avoid": "Thin wheat lines that vanish small."
+      },
+      {
+        "mark": "Bakery mark B (fictional)",
+        "category": "bakery",
+        "learn": "Arabic and Latin share one baseline.",
+        "avoid": "Two scripts at different weights."
+      },
+      {
+        "mark": "Dates brand C (fictional)",
+        "category": "food",
+        "learn": "A single warm colour carries the mark.",
+        "avoid": "A gradient that fails in print."
+      },
+      {
+        "mark": "Cafe mark D (fictional)",
+        "category": "cafe",
+        "learn": "A stamp form that works on packaging.",
+        "avoid": "Fine detail inside the stamp."
+      },
+      {
+        "mark": "Pastry mark E (fictional)",
+        "category": "pastry",
+        "learn": "Generous clear space.",
+        "avoid": "A script too ornate to read."
+      },
+      {
+        "mark": "Bread mark F (fictional)",
+        "category": "bakery",
+        "learn": "A mono version that still reads.",
+        "avoid": "Colour doing all the work."
+      }
+    ],
+    "colours": [
+      {
+        "name": "Date brown",
+        "value": "#5B3A1E",
+        "ownedBy": "client"
+      }
+    ],
+    "constraints": {
+      "$lines": [
+        "One colour must print on bags. The mark sits on a white",
+        "and a dark ground. No wheat or crescent cliches."
+      ]
+    },
+    "arabic": {
+      "attested": [
+        {
+          "line": "مخبز",
+          "sources": [
+            {
+              "source": "Public shop sign in Sharjah (fictional record)",
+              "date": "2027-01-20"
+            },
+            {
+              "source": "Municipal trade list, public page (fictional record)",
+              "date": "2027-01-22"
+            }
+          ]
+        }
+      ],
+      "pairing": "Arabic and Latin share a baseline and a stroke weight."
+    },
+    "tradeMark": {
+      "searchedBy": "client",
+      "note": {
+        "$lines": [
+          "We do not search or register marks. The client, or an",
+          "adviser they choose, searches the UAE register and any",
+          "export markets before use. This is not legal advice."
+        ]
+      }
+    }
+  }
+}

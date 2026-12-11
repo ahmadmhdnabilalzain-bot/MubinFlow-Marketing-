@@ -50,10 +50,15 @@ const POLICY = {
 };
 const SERVICES = { services: ['always', 'organic-social', 'paid',
   'paid-social', 'paid-search', 'search-optimisation', 'search-keywords',
-  'email-and-messaging', 'conversion', 'website', 'agency-only'].map(
+  'email-and-messaging', 'conversion', 'website', 'agency-only',
+  'logo-identity', 'standalone'].map(
   (id) => ({ id, available: id !== 'agency-only',
     ...(id === 'always' ? { artifacts: ['plan'] }
-      : { artifacts: [], partOf: 'always' }) })) };
+      : { artifacts: [], partOf: 'always' }) })),
+  routes: ['marketing', 'website', 'logo', 'profile'].map((id) => ({
+    id, name: id, available: false, pendingLead: 'boss', rounds: 1,
+    services: id === 'marketing' ? ['always'] : ['always', 'standalone'],
+    skips: [], conditional: [], roles: { producers: {}, signers: {} } })) };
 const doc = { artifact: 'plan', when: 'always' };
 const shot = (o = {}) => ({ person: 'client', verb: 'release',
   gesture: 'Do.', documents: [doc], ...o });

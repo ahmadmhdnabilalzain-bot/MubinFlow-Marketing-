@@ -9,9 +9,17 @@
     "client-report",
     "effectiveness-case",
     "client-update",
-    "account-plan"
+    "account-plan",
+    "service-update"
   ],
   "artifacts": {
+    "service-update": {
+      "needs": [{ "artifact": "service-plan", "status": "signed-off" }],
+      "cadence": "weekly",
+      "clientApproval": "none",
+      "release": true,
+      "releasedBy": "show"
+    },
     "paid-report": {
       "needs": [{ "artifact": "measurement-plan", "status": "signed-off" }],
       "cadence": "weekly",

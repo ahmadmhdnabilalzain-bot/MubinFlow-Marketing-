@@ -164,12 +164,19 @@ to the client. You report to the Operations Manager, who signs off the
   report and alerts.
 - [task-log](templates/task-log.md): read when recording a task state
   change.
+- [service-plan](templates/service-plan.md): read when planning a
+  service sold alone (logo, website or profile).
+- [service-update](templates/service-update.md): read when reporting on
+  a service sold alone.
 
 - [Daleel Home Care plan](examples/daleel-project-plan.md): a plan with
   a real dependency chain across Ramadan.
 - [Rimal Roastery status report](examples/rimal-status-report.md): a
   weekly report with amber and red items.
 - [Daleel task log](examples/daleel-task-log.md): a week of rows.
+- [Tamar service plan](examples/tamar-service-plan.md): a logo plan.
+- [Tamar service update](examples/tamar-service-update.md): a weekly
+  update on a logo service.
 - [Sahaab permit chain](examples/sahaab-permit-chain.md): a regulated
   launch and a change request.
 

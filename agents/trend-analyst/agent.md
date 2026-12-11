@@ -78,7 +78,8 @@ tools:
             performance-dashboard, performance-report, social-report,
             ranking-report, paid-report, lifecycle-report, client-report,
             effectiveness-case, client-update, account-plan, escalation,
-            ops-review, sop, agency-scorecard]
+            ops-review, sop, agency-scorecard, service-plan, service-update,
+            logo-brief, logo-routes]
         version:
           type: integer
           minimum: 1
@@ -107,7 +108,7 @@ tools:
                 crm-email-specialist, costing-analyst, web-developer,
                 marketing-analyst, generation-specialist, film-editor,
                 colourist, sound-designer, compositor, quality-reviewer,
-                trend-analyst, community-manager]
+                trend-analyst, community-manager, logo-designer]
             period:
               type: string
               pattern: "^\\d{4}-(0[1-9]|1[0-2])$"
@@ -157,7 +158,8 @@ tools:
                     social-report, ranking-report, paid-report,
                     lifecycle-report, client-report, effectiveness-case,
                     client-update, account-plan, escalation, ops-review, sop,
-                    agency-scorecard]
+                    agency-scorecard, service-plan, service-update, logo-brief,
+                    logo-routes]
                 client:
                   type: string
                   minLength: 1
@@ -185,7 +187,8 @@ tools:
                     cro-specialist, crm-email-specialist, costing-analyst,
                     web-developer, marketing-analyst, generation-specialist,
                     film-editor, colourist, sound-designer, compositor,
-                    quality-reviewer, trend-analyst, community-manager]
+                    quality-reviewer, trend-analyst, community-manager,
+                    logo-designer]
                 status:
                   type: string
                   enum: [draft, in-review, changes-requested, signed-off,
@@ -223,7 +226,8 @@ tools:
                           social-report, ranking-report, paid-report,
                           lifecycle-report, client-report, effectiveness-case,
                           client-update, account-plan, escalation, ops-review,
-                          sop, agency-scorecard]
+                          sop, agency-scorecard, service-plan, service-update,
+                          logo-brief, logo-routes]
                       version:
                         type: integer
                         minimum: 1
@@ -247,7 +251,7 @@ tools:
                           web-developer, marketing-analyst,
                           generation-specialist, film-editor, colourist,
                           sound-designer, compositor, quality-reviewer,
-                          trend-analyst, community-manager]
+                          trend-analyst, community-manager, logo-designer]
                       verdict:
                         type: string
                         enum: [agree, change, object]
@@ -338,7 +342,7 @@ tools:
                         crm-email-specialist, costing-analyst, web-developer,
                         marketing-analyst, generation-specialist, film-editor,
                         colourist, sound-designer, compositor, quality-reviewer,
-                        trend-analyst, community-manager]
+                        trend-analyst, community-manager, logo-designer]
                     date:
                       type: string
                       format: date
@@ -363,7 +367,7 @@ tools:
                         crm-email-specialist, costing-analyst, web-developer,
                         marketing-analyst, generation-specialist, film-editor,
                         colourist, sound-designer, compositor, quality-reviewer,
-                        trend-analyst, community-manager]
+                        trend-analyst, community-manager, logo-designer]
                     date:
                       type: string
                       format: date
@@ -462,7 +466,7 @@ tools:
                               costing-analyst, web-developer, marketing-analyst,
                               generation-specialist, film-editor, colourist,
                               sound-designer, compositor, quality-reviewer,
-                              trend-analyst, community-manager]
+                              trend-analyst, community-manager, logo-designer]
                           - type: object
                             properties:
                               person:
@@ -506,7 +510,7 @@ tools:
                               costing-analyst, web-developer, marketing-analyst,
                               generation-specialist, film-editor, colourist,
                               sound-designer, compositor, quality-reviewer,
-                              trend-analyst, community-manager]
+                              trend-analyst, community-manager, logo-designer]
                           - type: string
                             const: all
                       next:
@@ -563,7 +567,7 @@ tools:
                           web-developer, marketing-analyst,
                           generation-specialist, film-editor, colourist,
                           sound-designer, compositor, quality-reviewer,
-                          trend-analyst, community-manager]
+                          trend-analyst, community-manager, logo-designer]
                       version:
                         type: integer
                         minimum: 1
@@ -604,7 +608,7 @@ tools:
                           web-developer, marketing-analyst,
                           generation-specialist, film-editor, colourist,
                           sound-designer, compositor, quality-reviewer,
-                          trend-analyst, community-manager]
+                          trend-analyst, community-manager, logo-designer]
                       closedIn:
                         type: integer
                         minimum: 1
@@ -679,7 +683,8 @@ tools:
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                ops-review, sop, agency-scorecard, service-plan, service-update,
+                logo-brief, logo-routes]
             version:
               type: integer
               minimum: 1
@@ -794,7 +799,8 @@ tools:
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                ops-review, sop, agency-scorecard, service-plan, service-update,
+                logo-brief, logo-routes]
             version:
               type: integer
               minimum: 1
@@ -830,7 +836,7 @@ tools:
                       costing-analyst, web-developer, marketing-analyst,
                       generation-specialist, film-editor, colourist,
                       sound-designer, compositor, quality-reviewer,
-                      trend-analyst, community-manager]
+                      trend-analyst, community-manager, logo-designer]
                   - type: object
                     properties:
                       person:
@@ -966,7 +972,8 @@ tools:
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                ops-review, sop, agency-scorecard, service-plan, service-update,
+                logo-brief, logo-routes]
             version:
               type: integer
               minimum: 1
@@ -1384,7 +1391,8 @@ tools:
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                ops-review, sop, agency-scorecard, service-plan, service-update,
+                logo-brief, logo-routes]
             version:
               type: integer
               minimum: 1
@@ -1416,7 +1424,7 @@ tools:
                 crm-email-specialist, costing-analyst, web-developer,
                 marketing-analyst, generation-specialist, film-editor,
                 colourist, sound-designer, compositor, quality-reviewer,
-                trend-analyst, community-manager]
+                trend-analyst, community-manager, logo-designer]
             - type: string
               const: person
         reason:
@@ -1456,7 +1464,8 @@ tools:
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                ops-review, sop, agency-scorecard, service-plan, service-update,
+                logo-brief, logo-routes]
             version:
               type: integer
               minimum: 1
@@ -1530,7 +1539,8 @@ tools:
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                ops-review, sop, agency-scorecard, service-plan, service-update,
+                logo-brief, logo-routes]
             version:
               type: integer
               minimum: 1
@@ -1648,7 +1658,8 @@ tools:
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                ops-review, sop, agency-scorecard, service-plan, service-update,
+                logo-brief, logo-routes]
             version:
               type: integer
               minimum: 1
@@ -1786,7 +1797,8 @@ tools:
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                ops-review, sop, agency-scorecard, service-plan, service-update,
+                logo-brief, logo-routes]
             version:
               type: integer
               minimum: 1
@@ -2171,7 +2183,8 @@ tools:
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                ops-review, sop, agency-scorecard, service-plan, service-update,
+                logo-brief, logo-routes]
             version:
               type: integer
               minimum: 1
@@ -2243,7 +2256,8 @@ tools:
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                ops-review, sop, agency-scorecard, service-plan, service-update,
+                logo-brief, logo-routes]
             version:
               type: integer
               minimum: 1
@@ -2321,7 +2335,8 @@ tools:
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                ops-review, sop, agency-scorecard, service-plan, service-update,
+                logo-brief, logo-routes]
             version:
               type: integer
               minimum: 1
@@ -2390,7 +2405,8 @@ tools:
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                ops-review, sop, agency-scorecard, service-plan, service-update,
+                logo-brief, logo-routes]
             version:
               type: integer
               minimum: 1
@@ -2456,7 +2472,8 @@ tools:
                 performance-dashboard, performance-report, social-report,
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                ops-review, sop, agency-scorecard, service-plan, service-update,
+                logo-brief, logo-routes]
             version:
               type: integer
               minimum: 1
@@ -2706,7 +2723,7 @@ tools:
               crm-email-specialist, costing-analyst, web-developer,
               marketing-analyst, generation-specialist, film-editor, colourist,
               sound-designer, compositor, quality-reviewer, trend-analyst,
-              community-manager]
+              community-manager, logo-designer]
         artifacts:
           maxItems: 24
           type: array
@@ -2733,7 +2750,8 @@ tools:
               performance-dashboard, performance-report, social-report,
               ranking-report, paid-report, lifecycle-report, client-report,
               effectiveness-case, client-update, account-plan, escalation,
-              ops-review, sop, agency-scorecard]
+              ops-review, sop, agency-scorecard, service-plan, service-update,
+              logo-brief, logo-routes]
         trigger:
           type: string
           enum: [return, client-amend, failed-check, retro, consult]
@@ -2813,7 +2831,8 @@ tools:
             ppc-specialist, cro-specialist, crm-email-specialist,
             costing-analyst, web-developer, marketing-analyst,
             generation-specialist, film-editor, colourist, sound-designer,
-            compositor, quality-reviewer, trend-analyst, community-manager]
+            compositor, quality-reviewer, trend-analyst, community-manager,
+            logo-designer]
         artifact:
           type: string
           enum: [proposal, security-questionnaire-answers, client-brief,
@@ -2837,7 +2856,8 @@ tools:
             performance-dashboard, performance-report, social-report,
             ranking-report, paid-report, lifecycle-report, client-report,
             effectiveness-case, client-update, account-plan, escalation,
-            ops-review, sop, agency-scorecard]
+            ops-review, sop, agency-scorecard, service-plan, service-update,
+            logo-brief, logo-routes]
         status:
           type: string
           enum: [proposed, approved, retired]
