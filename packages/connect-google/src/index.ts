@@ -42,3 +42,14 @@ export { ADS_VERSION, ADS_SEARCH, ADS_SCOPE, ADS_MAX_DAYS, adsBase }
 export { GAQL } from "./gads-query";
 export { figures, byDay } from "./gads-map";
 export type { Figures } from "./gads-map";
+
+// Google Ads build plan (a dry run, never sent) and waste report.
+export { planWhy, AD_LIMITS } from "./gads-plan";
+export type { Plan, PlanAd, PlanAdGroup, PlanKeyword, Match }
+  from "./gads-plan";
+export { buildPlan, keywordOp } from "./gads-build";
+export type { Change, DryRun } from "./gads-build";
+export { printDryRun } from "./gads-print";
+export { wasteReport, UNWANTED_DEFAULT } from "./gads-waste";
+export type { TermRow, WasteContext, WasteReport, Proposal }
+  from "./gads-waste";

@@ -41,3 +41,14 @@ developer token (`developerTokenRef`) and an optional
 a manager's client tree, campaigns, ad groups, keywords, search terms,
 and spend and conversions by day. Money is in whole micros and in
 currency units; the by-day totals are summed in micros.
+
+### Build plan and search-term waste (data only)
+
+`gads-plan.ts` checks a search campaign plan (Google's ad limits);
+`gads-build.ts` turns a ready plan into the ordered operations it would
+make, campaign and ads PAUSED, `applied: false`; `gads-print.ts` prints
+each one. `gads-waste.ts` reads search-term rows and proposes negatives
+for spend with no conversion, unwanted intent and brand leaking outside
+the brand campaign. None of it sends: the gate in `gads-auth.ts` still
+allows only the two read calls, so a write needs a separately approved
+writer. Written in our own code; no dependency added.
