@@ -69,6 +69,60 @@ or principal; the ANA's 2026 guidance says the same [S49].
 - Show fees and media on separate lines in proposals, invoices and
   reports.
 
+## Float calculator
+
+Use when a buyer asks the agency to buy media on its own credit, or to
+be paid after a delay. Float is the media the agency has paid, or owes
+a platform, before the client has paid it.
+
+1. Monthly media, in AED.
+2. Days from the media running to the agency's invoice (a month in
+   arrears is up to 30).
+3. Payment days after the invoice.
+4. Peak float = monthly media times (step 2 plus step 3) over 30.
+5. Cost of float a year = peak float times the cost of funds. Use the
+   agency's borrowing rate, or 8% if it has none. [judgment]
+6. Compare: peak float against one year of fee revenue and against
+   cash in the bank. Over a third of a year's fee, refuse.
+
+Worked: AED 2.0m of media a month, up to 30 days to invoice, 120 days
+to pay: 2.0 times 150 over 30 is AED 10.0m at the peak (about 8m at
+120 days alone). A year's fee revenue is AED 6.0m. At 8% the float
+costs AED 800,000 a year, more than a 4% fee on AED 24m of media
+earns after cost. Answer: client-owned accounts paid direct, or
+pre-funded monthly; never agency cash.
+
+If the owner insists on credit, set a written cap of one month's
+media (the exception row above), a stop on spend at 30 days overdue,
+and a guarantee or deposit. Price the cost of float into the fee as
+a separate line, never inside the multiplier.
+
+## Rebate disclosure form
+
+Complete before any client signs and again each year. One row per
+payer. A blank row is not a "none"; write "none" in it.
+
+Fields, one line each:
+
+- Payer (platform, publisher, vendor): name.
+- What is paid (volume rebate, incentive, free credits): description.
+- Linked to which client's spend: client and period.
+- Basis and rate: per cent, or fixed AED.
+- Amount received to date: AED.
+- Treatment agreed in writing: passed on, credited, or kept by
+  agreement.
+- Date the client was told.
+- Signed by: the client's authorised user.
+
+The ANA's own transparency pages rank rebates second among marketers'
+concerns [S68].
+
+Rules: platform credits given to the agency's account for a
+client's spend are the client's unless the contract says otherwise;
+agency-held rebates need the client's written opt-in; an audit right
+for the client on this form is offered, not resisted. Stating the
+treatment later than the money arrives is a disclosure failure.
+
 ## Worked mini-example
 
 Rimal Roastery (fictional) spends AED 35,000 a month on Meta. The agency

@@ -38,6 +38,8 @@ Inputs: the enquiry, any brief, catalogue and rate card, capacity view,
 
 - A tender: bid if the cost sheet times five can win, the scoring rewards
   quality, and registration is in place (see [UAE angle](../uae.md)).
+  Method, contact rules and the clarification letter:
+  [tender response](tender-response.md).
 - Government-linked clients: expect longer cycles and payment terms
   than private clients; price the financing cost.
 - Referral partners: reply to the partner within a day and tell them

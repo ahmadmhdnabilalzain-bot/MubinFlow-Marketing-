@@ -12,6 +12,39 @@ is "approve with changes".
 - [ ] One of the five major conditions in `org/org.json` holds; if none
       does, the Account Manager's sign-off is the last internal step.
 
+## Goal against stock and capacity
+
+Run first; a fail returns the strategy.
+
+- [ ] Ceiling on sales: units available times price. Stock of 4,000 at
+      AED 640 caps sales at AED 2,560,000; a goal of AED 6,000,000 is
+      beyond it. Same test for appointments (chairs times hours),
+      deliveries (vehicles times slots) and seats.
+- [ ] Goal is at or under the ceiling, with a sell-through the
+      baseline supports; if not, cut the goal, not the test.
+- [ ] Stock and capacity dates are written, with the date stock lands.
+
+## Sell-out payback
+
+Method: contribution if everything sells, against the media.
+
+1. Contribution per unit after goods and fulfilment, before media.
+2. Contribution at sell-out = units times that figure.
+3. Media needed to sell out = units times the planned cost per sale
+   (the cost per order the plan itself states).
+4. Pass only if contribution at sell-out exceeds media by a margin the
+   owner sets (default: contribution at least 1.5 times media).
+5. Ceiling on cost per result = contribution per unit; stop-loss:
+   pause at 1.5 times the ceiling for 14 days, applied by the channel
+   owner.
+
+Worked: 4,000 bottles, AED 359 contribution: AED 1,436,000 at
+sell-out. Media of AED 1,500,000 exceeds it. At the plan's AED 85 a
+sale, selling out needs 4,000 times 85, AED 340,000; AED 1.5m is
+about 4.4 times that. A defended range is AED 340,000 to 450,000, the
+upper end covering a cost per sale of about AED 112 (450,000 over
+4,000), still under the AED 359 ceiling.
+
 ## Brief and evidence
 
 - [ ] Goal in numbers, with deadline and cost-per-result ceiling.

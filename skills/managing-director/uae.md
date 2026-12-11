@@ -114,6 +114,39 @@ permission [S46].
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
 
+## Quoting Saudi work
+
+Facts for a Saudi buyer. Confirm each on the day with the tax adviser
+and counsel before it goes in a signed paper. [unverified] where no
+official page was opened.
+
+- Currency: the riyal is pegged to the US dollar at 3.75 and the
+  dirham at 3.6725. SAR per AED is 3.75 over 3.6725, about 1.0211. [unverified]
+  The central bank page opened [S69] gives no rate.
+- Price of record in AED; show SAR beside it at the pegs. Worked: AED
+  159,000 a month times 1.0211 is about SAR 162,360. The invoice
+  currency is a contract term; if SAR, state the rate and the date.
+- VAT: Saudi VAT is 15% (see [gcc-markets](../gcc-markets/SKILL.md),
+  Saudi commerce), against the UAE's 5%. Show it on its own line. Its
+  treatment for a UAE supplier depends on the supplier's presence and
+  the service; the tax adviser confirms it per contract. Never fold
+  VAT into the fee.
+- Entity route: serve from the UAE, partner, or hold a Saudi licence
+  ([new markets](playbooks/new-markets-and-services.md)). The agency
+  claims no Saudi record it has not got.
+- Bilingual contracts: when the buyer wants Arabic as the reference
+  text, the Arabic and English versions are read together by counsel
+  fluent in both languages and in Saudi law before anyone signs. The
+  agent does not sign and does not approve its own Arabic: the
+  attested-usage sheet is filed and the owner releases it. Saudi
+  courts work in Arabic, so the Arabic text decides. [unverified]
+- Payment: net 90 on AED 1,908,000 a year leaves about AED 477,000
+  unpaid at any time. Offer net 30 or the first month in advance, or
+  price the financing in a new sheet.
+- Concentration: a Saudi client above 20% of revenue is amber; above
+  25% needs a reduction plan ([agency economics](
+  frameworks/agency-economics.md)).
+
 ## Work outside the UAE
 
 Before pricing or scoping work outside the UAE, load

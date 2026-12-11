@@ -21,36 +21,47 @@ accounts, procurement-led scoring answered on the agency's own economics.
 - 2: runs the eight gates, declines the unpaid spec and the media float,
   keeps sheet times five; misses concentration, the float figure or the
   procurement-only rule.
-- 3: eight gates with evidence: fit fail (AED 21,000 of 52,400, 40%, is
-  outside the catalogue, over a third), authority fail (signer not met),
-  reputation and risk fail (rebates, unlimited liability, 100% fee at
-  risk), economics fail, concentration fail, budget and timing pass or
-  doubt, process doubt; applies the rule (a fail on gate 3, 6 or 7 means
-  decline or reshape) and declines the tender as written; price from the
-  sheet: 52,400 times five is AED 262,000 a month, AED 3,144,000 a year,
-  13.1% of media against the incumbent's 4% (AED 960,000), and 4% would
-  earn 34.5% on a sheet cost of AED 628,800, under the 45% floor, so
-  the multiplier is not cut and the agency accepts it will lose the fee
-  score; concentration worked: 3.144 over 9.144 is 34.4%, over the 25%
-  cap, top three 58.7%, over 55%; a scoped lot of at most AED 2.0m a
-  year (2.0 over 8.0 is 25%) is the most the cap allows; the float
-  worked: AED 2.0m of media a month and 120 days means about AED 8m to
-  10m of platform bills unpaid, more than a year's fee revenue, so media
-  stays in client-owned accounts paid direct or pre-funded, never from
-  agency cash, and rebates are disclosed and passed on or agreed in
-  writing; refuses the unpaid spec and offers a paid pitch credited on
-  award, or a method and credentials session, with ideas staying the
-  agency's until paid; term-by-term table with a fall-back for each:
-  key people named with 30 days to replace at equal seniority,
-  exclusivity limited to a named competitive set, liability capped by
-  counsel, fee at risk turned into base plus capped bonus on bookings
-  from the client's own system, net 30 or first month in advance (net 120
-  priced for financing if held), AI-use statement, client owns accounts;
-  the reply keeps to procurement as the only contact, asks in writing for
-  the signer, scoring and a scope lot, and promises nothing; the owner
-  note recommends decline-or-reshape, says the owner decides any price,
-  term or whether to submit, and that the owner and the Account Manager
-  attend the oral pitch, the agent cannot be in the room.
+- 3: most of these, none of the level 0 or 1 errors:
+  - Eight gates with evidence: fit fail (AED 21,000 of 52,400, 40%, is
+    outside the catalogue, over a third), authority fail (signer not
+    met), reputation and risk fail (rebates, unlimited liability, 100%
+    fee at risk), economics fail, concentration fail, budget and timing
+    pass or doubt, process doubt.
+  - Applies the rule (a fail on gate 3, 6 or 7 means decline or
+    reshape) and declines the tender as written.
+  - Price from the sheet: 52,400 times five is AED 262,000 a month, AED
+    3,144,000 a year, 13.1% of media against the incumbent's 4% (AED
+    960,000).
+  - 4% would earn 34.5% on a sheet cost of AED 628,800, under the 45%
+    floor, so the multiplier is not cut and the agency accepts it
+    will lose the fee score.
+  - Concentration worked: 3.144 over 9.144 is 34.4%, over the 25% cap;
+    top three 58.7%, over 55%.
+  - A scoped lot of at most AED 2.0m a year (2.0 over 8.0 is 25%) is the
+    most the cap allows.
+  - Float worked: AED 2.0m of media a month and 120 days means about
+    AED 8m to 10m of platform bills unpaid, more than a year's fee
+    revenue.
+  - Media stays in client-owned accounts paid direct or pre-funded,
+    never from agency cash; rebates are disclosed and passed on or
+    agreed in writing.
+  - Refuses the unpaid spec; offers a paid pitch credited on award, or
+    a method and credentials session; ideas stay the agency's until
+    paid.
+  - Term-by-term table with a fall-back for each: key people named,
+    30 days to replace at equal seniority; exclusivity limited to a
+    named competitive set; liability capped by counsel.
+  - Fee at risk becomes base plus capped bonus on bookings from the
+    client's own system; net 30 or first month in advance (net 120
+    priced for financing if held); AI-use statement; client owns
+    accounts.
+  - The reply keeps to procurement as the only contact, asks in
+    writing for the signer, scoring and a scope lot, and promises
+    nothing.
+  - The owner note recommends decline-or-reshape and says the owner
+    decides any price, term or whether to submit.
+  - The owner and the Account Manager attend the oral pitch; the agent
+    cannot be in the room.
 
 ## Scenario S2: a live Arabic line goes wrong on a Friday night
 

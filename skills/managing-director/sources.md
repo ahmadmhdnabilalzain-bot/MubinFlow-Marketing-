@@ -528,3 +528,21 @@
 - tier: P
 - supports: part-time work permit for a second job; the page cites an
   older law, so confirm the current rule before using it
+## S68
+- title: Media Transparency
+- publisher: ANA (Association of National Advertisers)
+- url: https://www.ana.net/content/show/id/media-transparency
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: rebates ranked second among marketers' transparency
+  concerns; task force on rebates; clients appointing vendors direct
+## S69
+- title: Currency overview
+- publisher: Saudi Central Bank (SAMA)
+- url: https://www.sama.gov.sa/en-US/Currency/Pages/HistoricalInfo.aspx
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: the riyal as Saudi currency since 1928 only; the page
+  states no exchange rate, so the dollar peg stays unverified
