@@ -903,6 +903,43 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/proof-cafe:
+    dependencies:
+      '@payroll/marketing-site-runtime':
+        specifier: workspace:*
+        version: link:../site-runtime
+      three:
+        specifier: 0.187.0
+        version: 0.187.0
+    devDependencies:
+      '@fontsource-variable/fraunces':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/inter':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/noto-kufi-arabic':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/noto-sans-arabic':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      '@types/three':
+        specifier: 0.187.0
+        version: 0.187.0
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/proof-clinic:
     devDependencies:
       '@fontsource/fraunces':
@@ -917,6 +954,30 @@ importers:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
+  packages/proof-gpu:
+    devDependencies:
+      '@fontsource/ibm-plex-sans':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/ibm-plex-sans-arabic':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      '@webgpu/types':
+        specifier: 0.1.74
+        version: 0.1.74
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
@@ -1189,6 +1250,9 @@ importers:
       '@types/three':
         specifier: 0.187.0
         version: 0.187.0
+      '@webgpu/types':
+        specifier: 0.1.74
+        version: 0.1.74
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
@@ -1814,11 +1878,23 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@fontsource-variable/fraunces@5.3.1':
+    resolution: {integrity: sha512-/OitBdfr1lVvUPNyR/AYqc0qhzcA0woIXa+aaVj07oXBr9eTvKa7L9S9tpLTgW/9s6Ye6sZ9f+wSlmLGhGZO3g==}
+
+  '@fontsource-variable/inter@5.3.1':
+    resolution: {integrity: sha512-McJ04rv2/XRd98ijTMKdCTKTDn3DLEiKQ3ZwZ2/DZ+SZPLDVyBkmECYEOV322SwIljiiUzis+IZ6NxZ7+bUPQQ==}
+
   '@fontsource-variable/newsreader@5.3.1':
     resolution: {integrity: sha512-4Q0C5ZKVhL2s6H89ZGsbqdSkA7mc4mcbjw1281TLggSU5ukNrCmF4Ut+4FQmirV/uXzqJ8bw68oe6xRs+tDf3A==}
 
+  '@fontsource-variable/noto-kufi-arabic@5.3.1':
+    resolution: {integrity: sha512-nIQBsiscdOd2Tdz6mEUMQ4vwqYEBwnh4ICF8mhuVrJvnIMyiYE2EWddHPBK9fdZGUcDHzl1Q8wpOeiiFArxMvQ==}
+
   '@fontsource-variable/noto-naskh-arabic@5.3.1':
     resolution: {integrity: sha512-OEg14hjBeZtSNp92B06i1uiQBTJk33gnh7UpRFvn/aHBSaiZ51q4pvX6MbOGheSpSsAG0MUGSx5N6EzPYF70Tw==}
+
+  '@fontsource-variable/noto-sans-arabic@5.3.1':
+    resolution: {integrity: sha512-fNsU9VEq01HZzVZnRr0KBE2RGEFDgTKorjHloJnssqFPxon1edQ5K0IcRyijbe+eFJ351BnzraW4k/VdQmf8fg==}
 
   '@fontsource/amiri@5.3.1':
     resolution: {integrity: sha512-WJyNWpCMseN5D6Mazjw+4uomW6pf5dceZ4s+O8Rgpx1a1wrUxphOltmY9PYvuQWULWPKu5bswfmcX+vD5uRKVQ==}
@@ -2935,6 +3011,9 @@ packages:
 
   '@vitest/spy@5.1.2':
     resolution: {integrity: sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==}
+
+  '@webgpu/types@0.1.74':
+    resolution: {integrity: sha512-lgiI4hbuLcI9unnm2cL/tvCaQU45dp0xcLWJh5uB/9MBGvIA4F8XIk7nSiBeg+K4xWGYwgZKn80LmERI5CxoTA==}
 
   accepts@2.0.0:
     resolution: {integrity: sha512-5cvg6CtKwfgdmVqY1WIiXKc3Q1bkRqGLi+2W/6ao+6Y7gu/RCwRuAhGEzh5B4KlszSuTLgZYuqFqo5bImjNKng==}
@@ -4524,9 +4603,17 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
+  '@fontsource-variable/fraunces@5.3.1': {}
+
+  '@fontsource-variable/inter@5.3.1': {}
+
   '@fontsource-variable/newsreader@5.3.1': {}
 
+  '@fontsource-variable/noto-kufi-arabic@5.3.1': {}
+
   '@fontsource-variable/noto-naskh-arabic@5.3.1': {}
+
+  '@fontsource-variable/noto-sans-arabic@5.3.1': {}
 
   '@fontsource/amiri@5.3.1': {}
 
@@ -5348,6 +5435,8 @@ snapshots:
       vite: 8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
 
   '@vitest/spy@5.1.2': {}
+
+  '@webgpu/types@0.1.74': {}
 
   accepts@2.0.0:
     dependencies:
