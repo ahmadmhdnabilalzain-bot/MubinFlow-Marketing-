@@ -1,12 +1,17 @@
 # Sample patterns: what the best public Higgsfield work does
 
-Verified: 2026-12-10
+Verified: 2026-12-11
 
 Use when planning, prompting or reviewing a film shot, a film sequence or
 a picture, and you want the bar the owner set: one public Higgsfield film
 [S88] is the standard, and every attempt is held against it. This adds to
 [film prompt anatomy](film-prompt-anatomy.md) (mode by mode) and does not
 replace it. Evidence and rows: `docs/benchmarks/higgsfield-samples.md`.
+Figures marked [rows] are tallies of all 216 breakdown rows (137 film,
+animation and motion rows, 79 stills) in
+[the method evidence](prompt-method-evidence.md); read there how they
+were counted. A viewer (Gemini, strict) named every fault, so each
+figure counts noticed faults, not all faults.
 
 ## The anchor: the owner's reference film
 
@@ -76,7 +81,9 @@ The eight traits (we count them in the plan and in the attempt):
 7. Resolution at the delivery size or above.
 8. Sound present on the attempt.
 
-Across 355 public clips viewed, the average clip had two of eight [S89].
+The average count of traits per clip was last tallied on an older,
+smaller set (two of eight, [S89]); the 216 rows were not re-scored on
+the eight traits. Treat that average as not current.
 
 ## Patterns by piece type
 
@@ -89,9 +96,16 @@ Across 355 public clips viewed, the average clip had two of eight [S89].
 - Write it like the anchor: plan, scale and design, camera and impact,
   numbered shots, one cut cue each. The anchor's shot lines run 117 to
   223 words.
-- Length alone does not help. Faults the viewer named rose with prompt
-  length: about 1.5 a clip under 1,000 characters (22 clips), about 2.3
-  over 2,000 (40 clips) [S89]. Structure helps; padding does not [judgment].
+- Long multi-shot clips (15 s or more, five or more shots, 29 rows) were
+  marked 8.51 against 7.57 for 46 shorter rows, with 2.21 faults a clip
+  against 1.67 [rows]. A long plan is not a bad plan; it has more faults
+  to find, so check every shot.
+- Prompt length does not drive faults. Faults a clip by prompt length:
+  1.36 under 1,000 characters (44 rows), 1.53 at 1,000 to 2,000 (30),
+  1.50 at 2,000 to 5,000 (28), 2.15 over 5,000 (13). Clip length
+  explains it: 1.75 faults under 8 s, 2.36 over 30 s. Per second of
+  clip, longer prompts show fewer faults [rows]. Write one line per
+  field; length follows shots and parts [judgment].
 
 ### One shot, one move (5 to 10 s)
 
@@ -107,8 +121,13 @@ Across 355 public clips viewed, the average clip had two of eight [S89].
   the beat it belongs to: a cry before the picture, a half-beat of silence
   when the cry stops, the line of dialogue in quotes [S89].
 - Where speech is in the prompt, say who is on screen and who is only heard.
-- Clips with sound named in the prompt scored 5.6 on sound; clips without
-  scored 3.4 (65 against 18) [S89]. Name the sound.
+- On an older set, clips with sound named in the prompt scored 5.6 on
+  sound; clips without scored 3.4 (65 against 18) [S89]. The 216 rows
+  cannot repeat the test: 79 of 83 first-set film rows have sound in
+  every shot [rows]. Name the sound anyway [judgment].
+- Pace: the best-marked rows cut 0.4 to 0.7 times a second (8.59, 20
+  rows); under 0.4 a second they score 7.7. Faults do not rise with the
+  cut rate [rows]. State the shot count.
 
 ### Reference-led continuity (people, places, objects)
 
@@ -118,6 +137,10 @@ Across 355 public clips viewed, the average clip had two of eight [S89].
   must match.
 - Open on the accepted still ("Opening frame: ...") and write each shot
   after it. Faults seen even so: face drift in close-ups after a cut.
+- A reference keeps what it looks like but is not always used: identity
+  faults in 14 of 62 rows with references and 26 of 106 without. One
+  row with three references (mark 1) never did the swap [rows]. Give
+  each reference one role and prove an unusual swap on one test clip.
 - Check by comparing the first and last frame of every shot with the
   reference, not by watching once [judgment].
 
@@ -152,30 +175,31 @@ Five patterns seen in the best viewed stills [S89]:
 4. Identity from a reference: "the same model, identical face" plus the
    parts that must stay (hair, glasses), not a description of a new face.
 5. A closing "no" list: no text, no signature, no frame, no watermark.
-   One painting still showed a signature although told none: check corners.
+   Stray seals, signatures and signs still appeared in four rows (a seal,
+   a signature, a store sign, an exit sign) when none was asked: check
+   the corners [rows].
 
-The most common picture fault is hands and limbs (24 of 53 stills).
+Picture faults, 79 stills [rows]: physics 27 per cent and edge or pasted
+look 27; identity 24; hands or limbs 22 (14 of 61 first-set stills, 3
+of 18 second-set); light or shadow 19; garbled words 6. For light, name
+which way shadows fall and the ground colour that bounces into them.
 
-## First-check list (faults the viewer named: 355 clips, 53 stills) [S89]
+## First-check list (faults the viewer named: 83 film rows, 79 stills) [rows]
 
-- Texture warping or flicker on a moving subject: about 4 clips in 10.
-- Impossible contact or clipping (feet in sand, a hand through glass):
-  about 1 in 3 in film.
-- Floaty, weightless motion: about 1 in 4.
-- Hands, fingers, limbs: about 1 in 4 in film; nearly half of stills.
-- Mouth and teeth on speech: about 1 in 4 film clips.
-- Face or identity drift after a cut: about 1 in 7.
-- Words on screen garbled: rare because few samples asked for words;
-  the rule against asking a model for words stands.
-
-## Where later rows disagree with the figures above
-
-All 216 breakdown rows were re-tallied for
-[the method evidence](prompt-method-evidence.md). Two figures here do
-not hold up on them: faults by prompt length (clip length explains it;
-per second, longer prompts show fewer faults) and hand faults in
-stills (14 of 61 and 3 of 18, not nearly half). Read those figures as
-the older, smaller set.
+- Physics or impossible contact (feet in sand, a hand through glass,
+  floaty weight): 50 per cent of film rows.
+- Flicker, warping or smear on a moving subject: 44 per cent.
+- Hands, fingers, limbs: 30 per cent of film rows.
+- Face or identity drift, often after a cut or in a close-up: 28 per
+  cent. Writing the parts out cut it from 38 to 26 per cent; it did not
+  remove it.
+- Edge or pasted look: 15 per cent. Light mismatch: 12 per cent.
+- Mouth and teeth on speech: 1 per cent of film rows; few rows had
+  speech, so do not read this as safe.
+- Words on screen garbled: 4 of 144 first-set rows and 7 of 72
+  second-set rows. The rule against asking a model for words stands.
+- Cause order in the prompt helps the story but does not remove physics
+  faults: smaller, slower action does [rows][judgment].
 
 ## Where this disagrees with the pack
 
