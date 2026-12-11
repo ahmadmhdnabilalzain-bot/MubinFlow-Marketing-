@@ -1,0 +1,107 @@
+// `artifact_read`: what a caller may read of the task's client, and the
+// views that plan the work. Who calls is the run's, never the input's.
+import type {
+  MarketingAgentId, MarketingArtifactReadInput,
+} from "@payroll/contract";
+import { marketingCatalogueEntry } from "@payroll/engine/marketing";
+import { marketingOk } from "../ports";
+import { MARKETING_ARABIC_EDITOR } from "./orchestrator-reviewers";
+import {
+  MARKETING_EFFORT_READERS, marketingEffortView,
+} from "./effort";
+import { marketingCapacityView, MARKETING_CAPACITY_READERS }
+  from "./capacity";
+import { marketingHotList, MARKETING_HOT_READERS } from "./hot-list";
+import { marketingReadAnswer } from "./toolhost-reading";
+import {
+  marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
+} from "./toolhost-types";
+
+function mayRead(agent: MarketingAgentId, artifact: string): boolean {
+  const e = marketingCatalogueEntry(artifact as never);
+  if (!e) return false;
+  const who: readonly string[] = [e.producer, e.signOff ?? "",
+    e.approval?.by ?? "", ...e.reviewers, ...e.consumers];
+  return who.includes(agent);
+}
+
+/** What the Arabic editor may read for a review it is asked to make: the
+ * version under review, and what that version is built from where the
+ * document's other reviewers may read it. Only inside that task. */
+async function editorMayRead(env: MarketingToolEnv,
+  i: MarketingArtifactReadInput): Promise<"own" | "built" | null> {
+  const { run, ports } = env;
+  const s = run.step;
+  if (run.agent !== MARKETING_ARABIC_EDITOR || s.kind !== "review"
+    || s.by !== run.agent || s.artifact !== run.task.artifact
+    || s.version !== run.task.version) return null;
+  if (i.artifact === s.artifact) {
+    return i.version === undefined || i.version === s.version ? "own" : null;
+  }
+  const row = marketingCatalogueEntry(s.artifact as never);
+  const l = await ports.store.list(run.client, "document", (d) =>
+    d.envelope.artifact === s.artifact
+    && d.envelope.version === s.version);
+  const from = l.ok ? l.records[0]?.record.envelope.builtFrom : undefined;
+  return row !== undefined && (from ?? []).some((b) => b.artifact
+    === i.artifact) && row.reviewers.some((r) => mayRead(r, i.artifact))
+    ? "built" : null;
+}
+
+/** The effort view, for the agents who plan the work. */
+async function effortRead(env: MarketingToolEnv,
+  i: MarketingArtifactReadInput): Promise<MarketingToolAnswer> {
+  if (!MARKETING_EFFORT_READERS.includes(env.run.agent)) {
+    return marketingToolNo("not-your-document", "not yours to read");
+  }
+  const v = await marketingEffortView(env, i.part?.period);
+  return v === null ? marketingToolNo("store-failed", "no rows read")
+    : marketingOk({ output: { part: "effort", ...v } });
+}
+
+/** The capacity and hot-list views, for the agents who plan the work. */
+async function planRead(env: MarketingToolEnv,
+  i: MarketingArtifactReadInput): Promise<MarketingToolAnswer> {
+  const hot = i.part?.kind === "hot-list";
+  const who = hot ? MARKETING_HOT_READERS : MARKETING_CAPACITY_READERS;
+  if (!who.includes(env.run.agent)) {
+    return marketingToolNo("not-your-document", "not yours to read");
+  }
+  if (hot) {
+    const h = await marketingHotList(env.ports.store, [env.run.client]);
+    return !h.ok || h.unread.length > 0 ? marketingToolNo("store-failed",
+      "no tasks read") : marketingOk({ output: { part: "hot-list",
+      rows: h.rows } });
+  }
+  const v = await marketingCapacityView(env, i.part?.period);
+  return v === null ? marketingToolNo("store-failed", "no rows read")
+    : marketingOk({ output: { part: "capacity", ...v } });
+}
+
+/** `artifact_read`: a document of the task's client that the caller
+ * produces, reviews, signs or consumes. */
+export async function marketingToolRead(env: MarketingToolEnv,
+  i: MarketingArtifactReadInput): Promise<MarketingToolAnswer> {
+  const { run, ports } = env;
+  if (i.client !== run.client) {
+    return marketingToolNo("other-client", "not the task's client");
+  }
+  if (i.part?.kind === "effort") return effortRead(env, i);
+  if (i.part?.kind === "capacity" || i.part?.kind === "hot-list") {
+    return planRead(env, i);
+  }
+  const via = mayRead(run.agent, i.artifact) ? null
+    : await editorMayRead(env, i);
+  if (!mayRead(run.agent, i.artifact) && via === null) {
+    return marketingToolNo("not-your-document", "not yours to read");
+  }
+  const version = via === "own" ? run.step.version : i.version;
+  const l = await ports.store.list(run.client, "document", (d) =>
+    d.envelope.artifact === i.artifact
+    && (version === undefined || d.envelope.version === version));
+  if (!l.ok) return marketingToolNo("store-failed", l.message);
+  const top = l.records.map((r) => r.record)
+    .sort((a, b) => b.envelope.version - a.envelope.version)[0];
+  if (!top) return marketingToolNo("no-such-document", "none stored");
+  return marketingReadAnswer(env, top, i);
+}

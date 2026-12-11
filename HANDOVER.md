@@ -156,7 +156,7 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
   has not been run on them.
 - The rules assume things only a runtime can do (store whether a
   strategy is major, keep a person's release queue, deliver an
-  escalation as a task): `docs/link/mubinflow.md` lists them.
+  escalation as a task): `docs/link/mubinflow-host.md` lists them.
 - The shape files tell an agent the fields of a document but not the
   rules across fields (rows that must add up); the host's refusal
   names those.
