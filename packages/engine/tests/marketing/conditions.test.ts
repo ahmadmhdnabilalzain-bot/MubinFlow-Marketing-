@@ -85,7 +85,18 @@ describe("marketingConditions", () => {
       planIds: [...planned, "made-up"], declared: [...declared, "x"],
       clientFacts: ["client-writes-arabic", "came-by-proposal",
         "made-up"] });
-    expect(all).toEqual([...MARKETING_CONDITIONS.keys()].sort());
+    const routeOnly = [...MARKETING_CONDITIONS].filter(([, r]) =>
+      Array.isArray(r) && r.every((x) => ["logo-identity", "standalone"]
+        .includes(x))).map(([id]) => id);
+    expect(routeOnly).toContain("logo-sold-alone");
+    expect(all).toEqual([...MARKETING_CONDITIONS.keys()]
+      .filter((id) => !routeOnly.includes(id)).sort());
+  });
+  it("a sold route's condition holds for that route alone", () => {
+    expect(held({ inScope: ["always", "logo-identity"] }))
+      .toContain("logo-sold-alone");
+    expect(held({ inScope: ["always", "organic-social", "logo-identity"] }))
+      .not.toContain("logo-sold-alone");
   });
   it("refuses an input that is not valid", () => {
     for (const bad of [null, {}, { inScope: ["nowhere"], planIds: [],

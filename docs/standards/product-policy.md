@@ -215,6 +215,12 @@ Agent: project-manager. Kind: shown-to-client. In product: no.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none. Person: none.
 
+#### `show-service-update`
+Show the client an update on the one service they bought
+Agent: project-manager. Kind: shown-to-client. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
 ### operations-manager
 
 #### `adjust-internal-workflow`
