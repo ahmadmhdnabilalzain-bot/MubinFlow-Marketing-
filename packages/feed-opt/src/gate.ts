@@ -1,4 +1,5 @@
 import { bannedIn, type LintFn } from "./banned";
+import { copyLint } from "./copylint";
 import { conceptsIn } from "./lexicon";
 import { LIMITS } from "./limits";
 import type {
@@ -103,8 +104,9 @@ export type GateInput = {
 };
 
 /** Every reason this answer may not be written. Empty means it passes. */
-export function gate(input: GateInput): Finding[] {
-  const { answer, product, channel, rule, lint } = input;
+export async function gate(input: GateInput): Promise<Finding[]> {
+  const { answer, product, channel, rule } = input;
+  const lint = input.lint ?? copyLint;
   const out: Finding[] = [];
   for (const lang of ["en", "ar"] as const) {
     const c = answer[lang];
@@ -112,7 +114,7 @@ export function gate(input: GateInput): Finding[] {
     out.push(...lengths(c, channel, lang), ...shape(c, lang));
     out.push(...invented(c, product, lang), ...ruleChecks(c, rule, lang));
     out.push(...bannedIn(text, lang, product.claims));
-    if (lint) out.push(...lint(text, lang));
+    out.push(...(await lint(text, lang, product.claims)));
   }
   return out;
 }

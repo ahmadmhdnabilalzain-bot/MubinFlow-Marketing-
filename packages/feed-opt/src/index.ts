@@ -1,6 +1,7 @@
 export * from "./schema";
 export { LIMITS } from "./limits";
-export { BANNED, bannedIn, loadCopyLint, type LintFn } from "./banned";
+export { BANNED, bannedIn, type LintFn } from "./banned";
+export { copyLint } from "./copylint";
 export { gate, type GateInput } from "./gate";
 export { DEFAULT_RULES, ruleFor } from "./rules";
 export {

@@ -8,12 +8,13 @@ import {
 
 const port = recordedPort(answers);
 const run = (ps: Product[], channels?: ("google" | "meta")[]) =>
-  rewriteFeed(ps, port, { lint: undefined, ...(channels && { channels }) });
+  rewriteFeed(ps, port, { lint: () => [], ...(channels && { channels }) });
 const facts = (i: number) => productSchema.parse(products[i]);
 const good = answers["p1:google"] as Answer;
 
-const codes = (a: Answer, i = 0, ch: "google" | "meta" = "google") =>
-  gate({ answer: a, product: facts(i), channel: ch }).map((f) => f.code);
+const codes = async (a: Answer, i = 0, ch: "google" | "meta" = "google") =>
+  (await gate({ answer: a, product: facts(i), channel: ch }))
+    .map((f) => f.code);
 const edit = (en: Partial<Answer["en"]>, ar: Partial<Answer["ar"]> = {}) =>
   ({ en: { ...good.en, ...en }, ar: { ...good.ar, ...ar } }) as Answer;
 
@@ -49,7 +50,7 @@ describe("rewriteFeed", () => {
 
   it("reports a port with no answer, not a crash", async () => {
     const r = await rewriteFeed([products[0] as Product], recordedPort({}), {
-      lint: undefined, channels: ["google"],
+      lint: () => [], channels: ["google"],
     });
     expect(r.rejected[0]?.reasons[0]?.code).toBe("port_error");
   });
@@ -57,7 +58,7 @@ describe("rewriteFeed", () => {
   it("rejects an answer that is not a pair", async () => {
     const odd = recordedPort({ "p1:google": { en: { title: "x" } } });
     const r = await rewriteFeed([products[0] as Product], odd, {
-      lint: undefined, channels: ["google"],
+      lint: () => [], channels: ["google"],
     });
     expect(r.rejected[0]?.reasons[0]?.code).toBe("bad_answer");
   });
@@ -75,71 +76,109 @@ describe("rewriteFeed", () => {
 });
 
 describe("gate", () => {
-  it("passes the clean pair", () => {
-    expect(codes(good)).toEqual([]);
+  it("passes the clean pair", async () => {
+    expect(await codes(good)).toEqual([]);
   });
 
-  it("flags an invented number, also in Arabic digits", () => {
-    expect(codes(edit({ description: "A linen shirt in size 40 for men." })))
+  it("flags an invented number, also in Arabic digits", async () => {
+    const en = edit({ description: "A linen shirt in size 40 for men." });
+    expect(await codes(en))
       .toContain("invented_number");
     const ar = edit({}, {
       description: "قميص كتان رجالي أبيض مقاس ٤٠ من Nila",
     });
-    expect(codes(ar)).toContain("invented_number");
+    expect(await codes(ar)).toContain("invented_number");
   });
 
-  it("flags a Latin name in the Arabic copy that is not a fact", () => {
+  it("flags a Latin name in the Arabic copy that is not a fact", async () => {
     const ar = edit({}, { title: "Zara قميص كتان رجالي أبيض مقاس M" });
-    expect(gate({ answer: ar, product: facts(0), channel: "google" })
-      .find((f) => f.code === "invented_name")?.words).toBe("zara");
+    const got = await gate({
+      answer: ar, product: facts(0), channel: "google",
+    });
+    expect(got.find((f) => f.code === "invented_name")?.words).toBe("zara");
   });
 
-  it("flags a material that is not in the facts", () => {
+  it("flags a material that is not in the facts", async () => {
     const en = edit({ title: "Nila Men's Cotton Shirt, White, Size M" });
-    expect(codes(en)).toContain("invented_attribute");
+    expect(await codes(en)).toContain("invented_attribute");
   });
 
-  it("enforces length limits per channel", () => {
+  it("enforces length limits per channel", async () => {
     const long = edit({ title: "Nila " + "Linen ".repeat(30) });
-    expect(codes(long)).toContain("title_too_long");
+    expect(await codes(long)).toContain("title_too_long");
     const mid = edit({ title: "Nila Linen ".repeat(16).trim() });
-    expect(codes(mid, 0, "google")).toContain("title_too_long");
-    expect(codes(mid, 0, "meta")).not.toContain("title_too_long");
-    expect(codes(edit({ description: "Short" })))
+    expect(await codes(mid, 0, "google")).toContain("title_too_long");
+    expect(await codes(mid, 0, "meta")).not.toContain("title_too_long");
+    expect(await codes(edit({ description: "Short" })))
       .toContain("description_too_short");
   });
 
-  it("flags capitals, emoji and the wrong language", () => {
-    expect(codes(edit({ title: "NILA MEN LINEN SHIRT WHITE M" })))
+  it("flags capitals, emoji and the wrong language", async () => {
+    expect(await codes(edit({ title: "NILA MEN LINEN SHIRT WHITE M" })))
       .toContain("all_caps");
-    expect(codes(edit({ title: "Nila Men's Linen Shirt 🔥, White M" })))
+    expect(await codes(edit({ title: "Nila Men's Linen Shirt 🔥, White M" })))
       .toContain("decoration");
-    expect(codes(edit({}, { title: "Nila linen shirt white M" })))
+    expect(await codes(edit({}, { title: "Nila linen shirt white M" })))
       .toContain("wrong_language");
-    expect(codes(edit({ title: "Nila قميص كتان رجالي أبيض" })))
+    expect(await codes(edit({ title: "Nila قميص كتان رجالي أبيض" })))
       .toContain("wrong_language");
   });
 
-  it("flags offers and certification words in both languages", () => {
+  it("flags offers and certification words in both languages", async () => {
     const en = edit({ description: "Certified linen shirt for men, on sale." });
     const ar = edit({}, { description: "قميص كتان رجالي أبيض مع خصم كبير." });
-    const words = (a: Answer) => gate({
+    const words = async (a: Answer) => (await gate({
       answer: a, product: facts(0), channel: "google",
-    }).filter((f) => f.code === "banned_claim").map((f) => f.words);
-    expect(words(en)).toEqual(expect.arrayContaining(["certified", "sale"]));
-    expect(words(ar)).toContain("خصم");
+    })).filter((f) => f.code === "banned_claim").map((f) => f.words);
+    expect(await words(en))
+      .toEqual(expect.arrayContaining(["certified", "sale"]));
+    expect(await words(ar)).toContain("خصم");
   });
 
-  it("does not flag a banned word inside a longer word", () => {
+  it("does not flag a banned word inside a longer word", async () => {
     const en = edit({
       description: "A white linen shirt for men from Nila, an unsalable M.",
     });
-    expect(codes(en)).toEqual([]);
+    expect(await codes(en)).toEqual([]);
+  });
+});
+
+describe("copy-lint", () => {
+  const rules = async (a: Answer) => (await gate({
+    answer: a, product: facts(0), channel: "google",
+  })).filter((f) => f.code.startsWith("claim-"));
+
+  it("catches an English claim through copy-lint", async () => {
+    const en = edit({ description: "A compliant linen shirt for men, white." });
+    const got = await rules(en);
+    expect(got.map((f) => f.lang)).toContain("en");
+    expect(got.map((f) => f.words.toLowerCase())).toContain("compliant");
+  });
+
+  it("catches an Arabic claim through copy-lint", async () => {
+    const ar = edit({}, { description: "قميص كتان رجالي أبيض معتمد." });
+    const got = await rules(ar);
+    expect(got.map((f) => f.lang)).toContain("ar");
+    expect(got.map((f) => f.words)).toContain("معتمد");
+  });
+
+  it("is the default; a given function replaces it", async () => {
+    const en = edit({ description: "A compliant linen shirt for men, white." });
+    const r = recordedPort({ "p1:google": en });
+    const def = await rewriteFeed([products[0] as Product], r, {
+      channels: ["google"],
+    });
+    expect(def.accepted).toHaveLength(0);
+    const off = await rewriteFeed([products[0] as Product], r, {
+      lint: () => [], channels: ["google"],
+    });
+    expect(off.rejected[0]?.reasons.map((x) => x.code))
+      .not.toContain("claim-compliance");
   });
 });
 
 describe("prompt and output", () => {
-  it("builds a prompt from the facts only", () => {
+  it("builds a prompt from the facts only", async () => {
     const p = buildPrompt(facts(0), "google", undefined);
     expect(p).toContain("Brand: Nila");
     expect(p).toContain("- colour: White / أبيض");
