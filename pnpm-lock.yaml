@@ -981,6 +981,16 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/ig-fetch:
+    dependencies:
+      '@payroll/marketing-ig-study':
+        specifier: workspace:*
+        version: link:../ig-study
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
   packages/ig-study:
     dependencies:
       '@payroll/marketing':
