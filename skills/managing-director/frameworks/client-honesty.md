@@ -43,7 +43,8 @@ page. A partner badge that has lapsed is removed within a week.
 ## AI use
 
 Tell the client in the proposal and the monthly report which work is
-produced by AI agents, which human reviews it and where a human decides.
+produced by AI agents, which automated readers check it and where the client
+decides.
 See [AI-operated agency](ai-operated-agency.md).
 
 ## When the standard move is wrong

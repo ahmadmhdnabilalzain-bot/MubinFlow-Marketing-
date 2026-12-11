@@ -54,8 +54,8 @@ bank account unless counsel has set up a client-money arrangement.
 | Agency buys as principal | Yes | Only if disclosed |
 
 Exception rule: use the third row only for clients with a clean payment
-record and a written cap of one month's media; you sign off, and a
-person releases it. Principal buying needs the client to opt in on
+record and a written cap of one month's media; you sign off, and the
+owner releases it. Principal buying needs the client to opt in on
 paper. The client should always know whether the agency acts as agent
 or principal; the ANA's 2026 guidance says the same [S49].
 

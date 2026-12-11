@@ -33,7 +33,7 @@ Inputs: the Costing Analyst's cost sheet for the exact package,
 8. **Check media and honesty.** Bonus not based on spend; fees and
    media on separate lines. Done when [proposal checks](
    ../checklists/proposal-checks.md) pass.
-9. **Prepare for release.** A person releases any price or contract
+9. **Prepare for release.** The owner decides any price or contract
    term. Done when the sheet is attached to the internal note.
 
 ## Decision points

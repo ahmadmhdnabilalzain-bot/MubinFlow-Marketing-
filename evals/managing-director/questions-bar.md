@@ -39,7 +39,7 @@ File: checklists/uae-hiring-and-exit-steps.md
 What must the agent never claim to have done in a hiring
 case?
 
-Expected: Any filing, permit or visa step; a person does them and the
+Expected: Any filing, permit or visa step; the owner does them and the
 agent drafts the list.
 
 File: checklists/uae-hiring-and-exit-steps.md
@@ -94,7 +94,8 @@ What review does every Arabic piece get, and does any step wait for a
 native reader?
 
 Expected: The gulf-reader's attested-usage check on every piece; no step
-waits for a native reader; a person releases.
+waits for a native reader; the `arabic-check` package and the
+three-reader panel run (4er); the client releases.
 
 File: frameworks/arabic-and-gcc-leadership.md
 
@@ -111,7 +112,7 @@ File: playbooks/coaching-and-storytelling.md
 What is the entry test for a regulated or luxury sector?
 
 Expected: Six yes or no checks (paying clients or request, margin at or
-above 45%, named reviewer, compliance tested on one brief, concentration
+above 45%, `compliance` checks, compliance tested on one brief, concentration
 under the cap, approval time fits); enter on at least five.
 
 File: frameworks/sector-choice-and-advice.md

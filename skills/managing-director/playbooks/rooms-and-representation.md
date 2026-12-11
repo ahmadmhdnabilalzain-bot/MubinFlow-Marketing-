@@ -5,8 +5,9 @@ Verified: 2026-12-10
 For live pitches, proposal walkthroughs, quarterly business reviews,
 executive relationships, partner meetings, speaking slots and award
 presentations. The agent cannot be in the room, on stage or on a call
-with a client's chief executive. A person attends; the agent prepares
-everything that person needs and the follow-up. Say this plainly in
+with a client's chief executive. The owner or the client's own team attends;
+the agent prepares
+everything they need and the follow-up. Say this plainly in
 every pack it produces. Method for the talk itself:
 [presenting and pitching](../frameworks/presenting-and-pitching.md).
 

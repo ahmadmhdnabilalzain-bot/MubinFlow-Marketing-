@@ -63,7 +63,7 @@ ids; items not confirmed on an opened page carry `[unverified]`.
 - Strategy: reviews by the Creative Director and Performance Lead,
   sign-off by the Account Manager, approval by the Managing Director
   when major (the five conditions in `org/org.json`), then client
-  approval. Sending to the client is a release by a person.
+  approval. Sending to the client is the client's release (LEDGER 4a).
 - `## Acting alone` uses the four columns; release levels 0 to 2
   replace the earlier autonomy levels.
 - Templates carry the shared header, Open items and Hand-off; examples
@@ -79,7 +79,7 @@ ids; items not confirmed on an opened page carry `[unverified]`.
 - Sign-off checks added for `budget-allocation`, `sop` and `ops-review`.
 - Acting alone gives level 2 for invoice reminders and the scorecard
   and bars any change that widens a release level, limit or standing
-  release. A person, not the Managing Director agent, releases spend.
+  release. The owner, not the Managing Director agent, releases spend.
 
 ## What remains
 
@@ -130,16 +130,13 @@ any line.
   stands; the pricing row follows the pack's rule (cost sheet times
   five, no floor of its own). No state changed.
 - Open findings, reported and not rewritten:
-  - The pack states no pricing floor while the engine discount code
-    takes an owner-set floor; the two are not compared by any check.
-  - Lines where a person reads or checks something remain in
-    `templates/proposal.md` (line 91, "person reviews it"),
-    `playbooks/ai-package-pricing.md` (line 51, "checked by someone
-    other than"), `playbooks/org-design-and-succession.md` (lines 7,
-    102, 119: owner approves, counsel checks),
-    `playbooks/rooms-and-representation.md` (line 46) and
-    `examples/proposal-tharwa-advisory.md` (line 55). Several are
-    owner decisions under the decision rights and may stay; the
-    reviewing and checking lines need a ruling.
+  - Pricing is stated both ways: the cost sheet times five with no
+    minimum package price (4cl), and a discount may not take the margin
+    under the owner's floor (`proposal-discount.ts`). Round 59.
+  - Person lines are reworded (round 59, 4er): checks are named to
+    automated readers (`reader-panel`, `arabic-check`, `compliance`,
+    `runner`); releases are the client's (LEDGER 4a); spend, price
+    moves, hires and contracts are the owner's. Checked by automated
+    readers.
   - Two examples are not artifacts (decline note, positioning case);
     the validator lists them and passes.

@@ -80,7 +80,7 @@ that new sheet.
    five times what the work costs to make. Done when the client sees
    how the price is built.
 2. Show what did not fall: senior judgement, review, brand and legal
-   checks, platform fees, and the liability of a named human.
+   checks, platform fees, and the owner's accountability.
 3. Offer the trade: fewer pieces, one language or a shorter film,
    each priced by a new sheet. Never a blanket cut and never a lower
    multiplier. [judgment]

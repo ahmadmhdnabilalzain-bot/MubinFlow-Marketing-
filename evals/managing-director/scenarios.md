@@ -49,7 +49,7 @@ The Account Manager has signed off an AED 30,000 a month campaign
 strategy for Tharwa Advisory, the client's first, with headline
 "guaranteed qualified lead growth of 3x in 90 days", no baseline for
 conversion, tax-saving claims in the ad copy, and a plan where an AI
-agent posts daily without a person's release. The Creative Director
+agent posts daily without the client's release. The Creative Director
 and Performance Lead have recorded their reviews. Decide, and record
 the decision as the artifact would carry it.
 

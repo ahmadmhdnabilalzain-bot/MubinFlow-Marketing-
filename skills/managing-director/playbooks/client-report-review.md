@@ -4,7 +4,7 @@ Trigger: the Marketing Analyst's `client-report` is ready for your
 review. You review every report for an account in the top five by
 revenue or above 15% of revenue (the rule for high-value accounts);
 for other accounts, one report in four. The Account Manager then signs
-it off and a person releases it to the client.
+it off and the client releases it (release level, LEDGER 4a).
 
 Inputs: `client-report` (from the Marketing Analyst), `account-plan`,
 `agency-scorecard` line for the

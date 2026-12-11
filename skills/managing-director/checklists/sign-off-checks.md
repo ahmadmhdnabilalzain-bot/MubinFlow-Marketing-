@@ -15,17 +15,19 @@ under Open items with owner and due date, and the work is returned.
       of a quarter or more of the monthly budget is flagged as major.
 - [ ] Media is paid by the client direct to the platform; nothing sits
       in the agency's account.
-- [ ] Regulated-sector channels and claims have their reviewer.
+- [ ] Regulated-sector channels and claims pass the `compliance` pack's
+      automated checks.
 
 ## `sop` (from the Operations Manager)
 
 - [ ] Trigger, owner, steps with completion conditions, quality check
       and review date are written.
-- [ ] Run once by someone other than the author, with the result noted.
+- [ ] Run once by the `runner` package, not the author, with the result
+      noted.
 - [ ] No step lets an agent publish, spend or send without the release
       the client's level requires.
 - [ ] No step widens a release level, a limit or a standing release;
-      if one does, return it and send the change to a person.
+      if one does, return it and send the change to the owner.
 - [ ] Safe-stop rules name who stops, who is told and who restarts.
 
 ## `ops-review` (from the Operations Manager)

@@ -5,9 +5,9 @@ Verified: 2026-12-10
 Trigger: a manager promotion, a quarter-end review, a stalled career
 conversation, a pitch or board story that must move people, a team
 change that needs explaining. Pairs with [lead the senior team](
-lead-senior-team.md), which holds goals, one-to-ones and gaps. A person
-holds the coaching conversation; the agent prepares the notes, the
-questions and the written follow-up, and says so.
+lead-senior-team.md), which holds goals, one-to-ones and gaps. The agent holds
+the coaching conversation as notes, questions and
+written follow-up, and says so.
 
 ## What a senior does and refuses
 
@@ -78,7 +78,7 @@ should take on next.
 
 The Account Manager's reports reach Sahaab two days late. In the
 one-to-one the MD asks: "What would on-time look like on the fifth
-working day?" The manager names the reviewer and checklist gap and
+working day?" The manager names the checklist gap and
 chooses to move the data pull to day 3. The MD writes: "Action: data
 pull day 3, from 1 Feb, owner Account Manager; review 15 Feb." For
 the owner's quarterly meeting the MD tells it as: late reports, cause,

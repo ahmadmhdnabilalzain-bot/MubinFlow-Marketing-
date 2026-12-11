@@ -26,12 +26,15 @@ file is what the Managing Director does with them.
 ## Steps
 
 1. **Set the language policy per client**: Arabic first, English
-   first or both, who writes, who reviews, who the client's Arabic
-   reader is. Record it in the client's `arabic-brand-sheet`. Done when
+   first or both, who writes, which automated readers check it, and whether the
+   client wants its own look (the client's option). Record it in the client's
+   `arabic-brand-sheet`. Done when
    each channel has a register named.
 2. **Staff for it.** Run the gulf-reader's attested-usage check
    (`../../gulf-reader/frameworks/attested-usage.md`) on every Arabic piece; no
-   step waits for a native reader. Name one person who releases. [judgment] Keep
+   step waits for a native reader: use the `arabic-check` package (OCR
+   read-back, shaping check) and the three-reader panel (4er). The
+   client releases. [judgment] Keep
    a cover (a freelancer) ([org
    design](../playbooks/org-design-and-succession.md)).
 3. **Write leadership messages in both languages** when a client

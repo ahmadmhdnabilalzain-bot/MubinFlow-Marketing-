@@ -12,10 +12,10 @@ briefs rarely name the Arabic caption owner. Decide and write the plan.
 
 ## Scenario 16: a key editor resigns
 
-The agency's only senior Arabic editor, who reviews every Sahaab and
+The agency's only senior Arabic editor, who checks every Sahaab and
 Rimal piece, hands in a resignation with a 60-day notice. You have a
 freelancer who has worked twice for the agency. Write the plan, the
-cover, the hiring approach and what the person who does the paperwork
+cover, the hiring approach and what the owner, who does the paperwork,
 must do.
 
 ## Scenario 17: hire and exit paperwork
