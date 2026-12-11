@@ -1,0 +1,105 @@
+# Playbook: render and look at eight widths
+
+**Trigger**: a page is built on staging and is about to be filtered
+and handed on; or any change to layout, type or a hero on a page
+already handed on.
+**Inputs**: the staging address of each page in each language; the
+material sheet and the idea in one sentence.
+**Output**: eight pictures per page per language, with notes, linked
+from the [`qa-report`](../templates/qa-report.md).
+
+## The widths
+
+320, 375, 414, 768, 1024, 1280, 1440 and 1920 CSS px. [judgment]
+The same eight are used by the page checks in `packages/site-judge`,
+so a finding here and a finding there name the same picture.
+
+Why these: 320 is the reflow floor that accessibility rules test
+against and the width of a zoomed phone [S10]; 375 and 414 are the
+common small and large phones; 768 and 1024 are where two-column
+layouts are born and usually break; 1280 is the small laptop where
+most clients will open the link; 1440 is the width most designs are
+drawn at; 1920 is where a page that was only drawn at 1440 falls
+apart into a thin column or a stretched picture. [judgment]
+
+Breakpoints are still set where the content breaks, never at these
+numbers ([responsive layout](../frameworks/responsive-layout.md)).
+The eight are where you look, not where you switch.
+
+## Steps
+
+1. **Render.** Full-page pictures at each width, English and Arabic,
+   with fonts loaded and consent already answered, plus the first
+   screen alone at each width. Use the site-judge sheet where it is
+   available; otherwise the pre-installed browser with a short
+   script. Pictures go to a working folder outside the repository.
+   Done when sixteen full-page pictures per page exist.
+2. **Look at the first screen in all eight, side by side.** At each
+   width, is the idea still on the screen: the headline dominant,
+   the object or image whole, the action visible without scrolling?
+   `the-great-harvest.md` holds its poster at 390; `estheet.md`
+   recrops to a detail on the phone instead of shrinking the frame.
+   Done when each of the eight has a yes or a note.
+3. **Walk down each picture.** Look for what a script does not see:
+   - a headline that breaks on a weak word, or one word alone on the
+     last line;
+   - a band that was half empty by design at 1440 and is merely
+     empty at 1920, or crowded at 1024;
+   - an image whose subject is cropped out;
+   - the accent colour appearing on something that is not the
+     action;
+   - a section that has lost its job at this width and reads as
+     filler;
+   - the rhythm: do bands alternate with intent, as in
+     `woodbase.md`, or has the page become one long same-sized
+     stack?
+4. **Look at Arabic separately.** Not as a mirror of English: its own
+   line breaks, the calligraphic or emphasised word, numerals, the
+   direction of arrows, sliders and progress, and the header order.
+   Joined letters are never spaced or split. Done when a native
+   reader's pass and the automated readers' pass are both on file
+   for the Arabic pictures.
+5. **Check the two things that must be measured.** Sideways scroll at
+   any width, and text clipped or overlapped by its box. Both are
+   never-ship. Done when each width reads zero overflow.
+6. **Fix the cause, then render all eight again.** A fix at 768 often
+   breaks 1024. Use fluid sizes (`clamp()`), container queries and
+   logical properties before adding a breakpoint. Done when a full
+   second set exists after the last change.
+7. **Hand the pictures on.** The quality reviewer judges these
+   pictures in a fresh context, never the maker's notes on them.
+
+## Decision points
+
+- **A layout cannot hold at one width.** Change the layout at that
+  width (stack, reorder, recrop); never shrink type below 16 px body
+  or hide content that the desktop shows. [judgment]
+- **The hero object does not fit a phone.** Recrop or replace it with
+  its poster detail; do not scale it to a thumbnail.
+- **1920 looks thin.** Let the ground and the frame grow and cap the
+  text measure at about 75 characters; do not stretch the type.
+  [judgment]
+- **A 3D scene or film is too heavy for the small widths.** Serve the
+  poster there ([fallbacks](../frameworks/scene-fallbacks-and-rtl.md)).
+
+## Quality gate
+
+Two full sets of pictures exist (before and after fixes), zero
+overflow at every width in both languages, and each first screen
+still says the idea. Anything not looked at is written UNVERIFIED in
+the `qa-report`, never passed.
+
+## Failure modes
+
+- Resizing one browser window by hand. Scrollbars, loaded state and
+  consent differ each time; the pictures are not comparable.
+- Looking at 390 and 1440 only. The breaks live at 768 to 1280.
+- Trusting the scan. A page can have zero overflow and still be a
+  different, worse design at 1024.
+- Checking English at eight widths and Arabic at one.
+- Pictures committed to the repository. They stay out of git.
+
+## Effort
+
+Twenty to forty minutes per page for both languages, including one
+round of fixes. [judgment]

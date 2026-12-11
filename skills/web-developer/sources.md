@@ -1952,3 +1952,14 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
   Landing Love: robots file and pages answer with a Cloudflare block.
   None was worked around. These three are studied through what the
   owner shares
+## S239
+- title: Hallmark: a design skill (README)
+- publisher: Hallmark contributors (GitHub, MIT licence)
+- url: https://github.com/Nutlope/hallmark
+- published: 2026
+- retrieved: 2026-12-11
+- tier: X
+- supports: method only, nothing copied: a theme as a material and
+  not a page plan; rules split into a floor that never ships and
+  reflex defaults a build may overrule on the record; the hero built
+  alone and reviewed cold; the page checked at eight widths

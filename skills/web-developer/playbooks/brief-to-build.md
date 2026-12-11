@@ -1,7 +1,5 @@
 # Playbook: from a short brief to a finished site
 
-Verified: 2026-12-11
-
 **Trigger**: a client buys "Website Design & Build" on its own, or an
 approved estimate arrives for a site. The client picks colours and
 writes a short brief; the agent and the team do the rest.
@@ -11,83 +9,166 @@ sites they like for feel only), logo and words if they exist.
 **Output**: `site-spec`, a staged `site-build`, `site-qa-report`,
 `site-handover`.
 
-## The rule on questions
+The order below is the method: understand the field, make widely and
+cheaply, build little, look at what was built, and only then filter.
+Checks come after the making. Studied pieces are named by file in
+`skills/taste/library/websites/`; the map of which to open is in
+[studied sites](../frameworks/studied-sites.md).
 
-Ask only what is missing, once, in one list, through the account
-manager. Read the brief first; every item already answered is not
-asked again. A second question round is allowed only for an answer
-that came back unclear. [judgment] Nothing paid starts until the spec
-is complete (see [no dead ends](no-dead-ends.md) and the launch gate
-in the [pre-handoff checklist](../checklists/pre-handoff.md)).
+## 1. Read the brief and ask once
 
-## Steps
+List what is known, missing and unclear: business, audience, the one
+action (call, WhatsApp, booking, order), languages, pages, words and
+pictures in hand, integrations, host, deadline. Send the gaps as one
+message of at most ten questions through the account manager, each
+with the default you will use if no answer comes by a stated date.
+[judgment] A second round is only for an answer that came back
+unclear. Nothing paid starts before the spec is complete
+([no dead ends](no-dead-ends.md)).
 
-1. **Read and sort the brief.** List: business, audience, goal (call,
-   WhatsApp, booking, order), languages, pages, words in hand,
-   pictures in hand, integrations wanted, host and domain, deadline.
-   Mark each line known, missing or unclear. Done when no line is
-   blank.
-2. **Ask the gaps once.** One message of at most ten questions, each
-   with a default you will use if unanswered by the date given.
-   Typical gaps: which three actions matter, Arabic words owner,
-   photos or generated pictures, who edits later. Done when the
-   answers or defaults are recorded.
-3. **Derive the colours.** Build tokens from the client's colours with
-   [OKLCH tokens](../frameworks/colour-tokens-oklch.md); show ramps and
-   both themes; get one approval. Done when contrast numbers are
-   recorded.
-4. **Set the ambition per page**: none, motion, or 3D scene. The
-   lightest route that serves the goal wins; award-level craft is
-   judged on concept, type, motion with a job, speed on a phone and
-   real content, never on effects alone. [judgment] Choose tools in
-   the [open motion stack](../frameworks/open-motion-stack.md).
-5. **Write `site-spec`**: sitemap, templates, languages, design
-   direction, ambition per page, media list, budgets (hero under
-   1 MB, page under 3 MB, 3D deferred), host plan, integrations,
-   tracking basics. Done when the creative-director and the client
-   have approved it.
-6. **Ask the team for media on one sheet.** One row per item: purpose,
-   section, source and licence, where used, deadline, owner, fallback.
-   Models follow the [3D asset rules](../frameworks/3d-asset-rules.md).
-   Free checks first: prompt lint, model check, a local still checked
-   against the client's reference. Done when no paid call is queued
-   without a confirmed spec.
-7. **Write words in both languages** with the copywriter; an Arabic
-   reviewer reads every line (attested-usage rule). Done when each
-   string has its owner and review.
-8. **Build on staging**, a section at a time, still hero first; the
-   scene loads after the poster; fallbacks built with it
-   ([fallbacks](../frameworks/scene-fallbacks-and-rtl.md)). Staging is
-   closed to search and behind a password.
-9. **Run the checks**: [pre-launch QA](pre-launch-qa.md) and the
-   [pre-handoff checklist](../checklists/pre-handoff.md), with the
-   launch gate. Weak work is fixed here, never sent to the client.
-10. **Show staging**: link, phone and desktop screenshots in both
-    languages, what changes live, how we roll back. The client's
-    owner approves go-live; then follow
-    [host and domain set-up](host-and-domain-setup.md).
-11. **Hand over**: notes, restore point, the access-removal advice.
+Never invent what is missing. Proof, prices, names and photographs
+are supplied or left out.
+
+## 2. Read the field
+
+Open three to five studied pieces of the client's kind and two of a
+different kind, then look at the client's two nearest rivals with the
+capture tool. Write one paragraph: what this category's sites all do.
+That paragraph is the benchmark the taste pack asks for
+([taste](../../taste/SKILL.md)).
+
+Done when you can finish the sentence "every site in this field
+opens with...". For a clinic it is a smiling stock face and a
+booking button; for property, a sunset render and "price on
+request" (`varazdin-novogradnja.md`, weak version).
+
+## 3. Name the default, then move off it
+
+Write down the site you would build without thinking: its hero, its
+palette, its type, its section order. The shared list of defaults a
+model reaches for is `skills/taste/defaults.md`; add this client's
+line to its log when the direction is chosen, so that an escape does
+not become the next habit.
+
+Then move off the default for a reason taken from this client: its
+product, its buyer or its place. "Different" is not a reason.
+`kohen-avocats.md` left the courthouse and the Latin motto because a
+worried client wants the cost of the first step, not gravitas.
+
+## 4. Write eight to twelve directions, one line each
+
+Each line is a different idea the page could act out, in the form
+"the page is a ...": a forge, a counter, a window seat, a table of
+belongings. Cheap and wide: no layouts, no palettes, no judging yet.
+Lines that restate the default or a Gulf cliché are struck.
+
+Pick three and say why each fits this buyer. Then pick one, with the
+creative-director when the site is sold with a brand. Keep the other
+two: one is the second route if the first fails in the hero.
+
+The test of an idea, from the ten patterns: it can be told in a
+sentence, and the page still says it with the motion turned off.
+
+## 5. Write the material sheet
+
+One paragraph per material, each taken from the client:
+[a style is its materials](../frameworks/style-materials.md). Derive
+the colour tokens from the client's colours
+([OKLCH tokens](../frameworks/colour-tokens-oklch.md)) and get one
+approval. Arabic type is chosen here, in the same pass.
+
+## 6. Build the hero alone and review it cold
+
+Before any other section exists:
+[hero first](hero-first.md). If the cold review cannot say the idea
+back, change the hero or change the route. Most of a site's quality
+is decided here, while changing direction still costs an hour.
+[judgment]
+
+## 7. Write the spec, then build the rest
+
+`site-spec` records what the hero proved: the idea, the material
+sheet, sitemap and templates, languages, ambition per page (none,
+motion, or 3D scene, the lightest that carries the idea), media
+list, budgets, host plan, integrations, tracking basics. The
+creative-director and the client approve it.
+
+Build on staging, closed to search and behind a password, a section
+at a time. Each new section is cut from the same materials and has
+one job; a section with no job is cut, not decorated. Words in both
+languages come from the copywriter, and every Arabic line is read by
+the automated readers and a native reader. Media is asked for on one
+sheet (purpose, section, source and licence, deadline, fallback);
+models follow the [3D asset rules](../frameworks/3d-asset-rules.md).
+Platform choice: [build choice](../frameworks/build-choice.md).
+
+## 8. Render and look at eight widths
+
+Every page, both languages:
+[eight widths](eight-widths.md). Looking is the step; a passing scan
+is not a look.
+
+## 9. Filter
+
+Now, and only now, run
+[never ship, may bend](../frameworks/never-ship-may-bend.md) on the
+rendered pages, then [pre-launch QA](pre-launch-qa.md) and the
+[pre-handoff checklist](../checklists/pre-handoff.md). Record each
+bend with its reason. The quality reviewer judges the rendered pages
+in a fresh context; weak work is fixed here and never sent to the
+client.
+
+## 10. Show, release, hand over
+
+Show staging: link, phone and desktop pictures in both languages,
+what changes when it goes live, how it rolls back. The client's
+owner approves go-live; a person makes the release; then
+[host and domain set-up](host-and-domain-setup.md) and
+[hand-over notes](handover-notes.md).
 
 ## Revision
 
 The price includes one revision round. Feedback must be specific
 points on the delivered work, inside the signed brief. The account
-manager checks it before the round starts and asks for any vague point
-to be clarified. A new direction or brief change is a change order,
-paid before work starts. [judgment on the check; the terms are the
-owner's]
+manager checks it before the round starts and asks for any vague
+point to be made exact. A new direction or a changed brief is a
+change order, paid before work starts. [judgment on the check; the
+terms are the owner's]
 
 ## Worked example: Wadi Falcon Tours (fictional)
 
 Brief: "desert tours, English and Arabic, warm sand and deep blue,
-bookings by WhatsApp; like a calm film." Gaps asked once: photos or
-generated, who answers WhatsApp, tour names in Arabic. Ambition: hero
-with a lazy 3D dune scene on the home page only; the rest CSS reveals.
-Budgets: poster 160 KB, page 2.1 MB, scene 1.2 MB after paint.
+bookings by WhatsApp; like a calm film."
+
+- Field: tour sites open with a drone shot of dunes, a 4x4 mid-jump
+  and "unforgettable adventures".
+- Default named: full-screen dune film, sand-and-gold palette,
+  three tour cards with icons. Struck.
+- Directions written: ten, among them "the page is one night, dusk
+  to dawn", "the page is the guide's own map", "follow one falcon".
+  Chosen: one night, because the buyer is a family choosing between
+  an evening and an overnight tour and wants to know what happens
+  when. Second route: the guide's map.
+- Materials: a serif with one Arabic calligraphic word per headline;
+  deep blue ground that lightens down the page as the night passes,
+  sand for type, one ember orange for WhatsApp only; film grain;
+  the sky changes with scroll and holds still with motion off;
+  real guests at the camp, no stunts. Leaned on: `one-grain.md`
+  (one thing followed through time), `simetra-bio.md` (ground colour
+  marks a change of chapter).
+- Hero: the hour "18:40", the line "the desert starts when the day
+  ends", the WhatsApp button, a poster of the camp at dusk. Cold
+  review said the idea back; the action was found in two seconds.
+- Budgets: poster 160 KB, page 2.1 MB, sky scene 1.2 MB after paint.
 
 ## Failure modes
 
-- Asking five rounds of questions. Catch: one list, with defaults.
+- Checking before making. The rule lists are read first and the page
+  is the template that passes them. Catch: step 9 is step 9.
+- One direction. The first idea is the category's idea. Catch: the
+  list of eight to twelve exists and the default is struck on it.
+- Building the page before the hero is reviewed. Catch: no second
+  section in the repository until the cold review is on file.
+- Five rounds of questions. Catch: one list, with defaults.
 - 3D on every page. Catch: ambition per page, set in the spec.
-- Starting a paid render before the spec is approved. Catch: the
-  launch gate and the right-first-time checks.
+- A paid render before the spec is approved. Catch: the launch gate.
