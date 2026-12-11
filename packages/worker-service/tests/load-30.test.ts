@@ -17,7 +17,7 @@ import { createService } from "../src";
 import { readWork } from "../src/work";
 import { memoryRecords } from "../src/records";
 import {
-  answerPeople, drawSeconds, knowTask, seeded, speedClock, standIn, timed,
+  answerPeople, drawSeconds, refusals, knowTask, seeded, speedClock, standIn, timed,
   type Counters,
 } from "./load-kit";
 import { summarise } from "./load-report";
@@ -87,7 +87,7 @@ describe.skipIf(!ON)("thirty clients at once", () => {
         settings: h.queue.settings }, stop.signal),
       (async () => { while (!stop.signal.aborted) {
         reports.push(await s.tick());
-        await new Promise((f) => setTimeout(f, 50)); } })()]);
+        await new Promise((f) => setTimeout(f, 500)); } })()]);
     const done = () => new Set(counters.runs.filter((x) =>
       x.artifact === "content-calendar").map((x) => x.client)).size;
     let answers = 0;
@@ -104,7 +104,7 @@ describe.skipIf(!ON)("thirty clients at once", () => {
         const w = await Promise.all(ids.slice(0, 3).map(async (c) =>
           (await readWork(h.ports as never, c, periods.get(c)!) as any)
             .work?.waiting.map((x: any) => `${x.kind}:${x.artifact}`)));
-        progress(`runs ${counters.runs.length} calendars ${done()} `
+        progress(`refused ${[...new Set(refusals)].slice(0, 2).join(' | ')}\nruns ${counters.runs.length} calendars ${done()} `
           + `answers ${answers} ticks ${reports.length} waiting ${
             JSON.stringify(w)} arts ${[...new Set(counters.runs.map(
             (x) => x.artifact))].length}`);

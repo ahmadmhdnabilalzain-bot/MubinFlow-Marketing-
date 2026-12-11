@@ -118,6 +118,8 @@ export const pct = (xs: number[], p: number) => {
   return s[Math.min(s.length - 1, Math.floor(p * s.length))]!;
 };
 
+export const refusals: string[] = [];
+
 /** What a person at a client would do next, done at once: the client
  * approves, the access list is released, the plan is approved. The
  * count of answers made. */
@@ -144,6 +146,7 @@ export async function answerPeople(h: ProdHost, svc: {
       ...(s.period ? { period: s.period } : {}),
       ...(s.key ? { key: s.key } : {}) });
     if (a.ok) n += 1;
+    else refusals.push(`${s.artifact} ${s.kind}: ${JSON.stringify(a).slice(0, 160)}`);
   }
   return n;
 }
