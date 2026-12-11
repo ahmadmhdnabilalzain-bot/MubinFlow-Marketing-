@@ -198,6 +198,12 @@ tool it cannot run.
   sign-in. A site that bars it in `robots.txt` is not read.
 - Arabic is never scored. It reports machine signs only; a person who
   reads Arabic reads those pages.
+- Also reads: broken links, soft 404s, orphan pages, redirect chains
+  and loops, and hreflang between English and Arabic pairs (return
+  links, self links, `x-default`, language codes).
+- Redirect mapper: for a site move it proposes the best new URL for
+  each old one by path and content, with a confidence; you review it
+  ([site moves](playbooks/site-move-redirects.md)).
 - Your share: findings with owner `seo-specialist` (crawl, index, titles,
   structured data, hreflang).
 - Pitfall: a finding is a lead, not a verdict. A measure is one lab

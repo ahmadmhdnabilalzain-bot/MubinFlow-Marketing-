@@ -53,9 +53,10 @@ the US. [S41] See [UAE](../uae.md) for `.ae` notes.
    [judgment].
 9. Same-language regional duplicates (en-AE and en-GB): choose a
    preferred version with canonical plus hreflang. [S41]
-10. Verify: crawl with hreflang extraction; every reciprocal pair must
-    return 200; Search Console properties per language folder for
-    separate reporting.
+10. Verify with the [hreflang pairs](hreflang-pairs.md) check: crawl
+    with hreflang extraction; every reciprocal pair must return 200;
+    Search Console properties per language folder for separate
+    reporting.
 
 ## Translation versus localisation: rule
 
