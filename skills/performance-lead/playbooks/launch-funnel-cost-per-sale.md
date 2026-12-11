@@ -42,17 +42,26 @@ inside the reporting week.
 5. **Size the sales that need the money.** Buy to the goal in the low
    case, no further. Money above that is a reserve, not an
    allocation, and is written as one.
-6. **Check the sales side before the media.** Visit capacity (visits a
-   week times weeks open) divided by visits per sale is the most the
-   team can close; if it is below the goal, capacity is the first
-   decision for the client, before more money. Check first reply time:
-   leads answered in 5 minutes qualify at a multiple of the rest in the
-   client's own data; that rate is a bigger lever than any channel
-   switch and has a named owner (the sales director), a target and a
-   date.
-7. **Cut the calendar at the sales cycle.** A lead that needs 35 days
-   to a signed sale, in a 12-week goal, is too late after week 7. Later
-   media is labelled the next phase and funded from the next period.
+6. **Check the sales side before the media.** Count the weeks the
+   centre can still close a sale: first viewing day (the day adverts
+   go live, once the permit is on record, plus the days a lead takes
+   to book) to the last useful viewing day, which is the goal day
+   minus reservation-to-signed days. Weeks open = (last day - first
+   day) / 7, rounded down. Capacity = visits a week x weeks open;
+   most sales = capacity / visits per sale. If that is below the
+   goal, capacity is the first decision for the client, before more
+   money. Method: write the dates, then the sum. Check first reply
+   time: leads answered in 5 minutes qualify at a multiple of the rest
+   in the client's own data; that rate is a bigger lever than any
+   channel switch and has a named owner (the sales director), a target
+   and a date.
+7. **Cut the calendar at the sales cycle.** Cycle = median lead to
+   reservation + median reservation to signed. Last useful lead day =
+   goal day - cycle. A lead that needs 21 + 14 = 35 days, in a 12-week
+   (84-day) goal, must arrive by day 84 - 35 = 49, the end of week 7.
+   Later media is labelled the next phase and funded from the next
+   period. A median means half the leads take longer: treat week 7
+   as the edge, not the safe point.
 8. **Phase and release by read.** Cap weeks 1 and 2 at about a quarter
    of the capture money. After a read of cost per qualified visit,
    step 15 to 25 per cent. Hold the rest as a reserve with release

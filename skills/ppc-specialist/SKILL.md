@@ -226,11 +226,11 @@ Templates, examples, checklists, context:
 - [Daleel assessment](examples/daleel-assessment-paid.md): a look from outside
 - [Daleel AI Max test](examples/daleel-ai-max-test.md): read for AI Max
 - [Rimal Meta concepts](examples/rimal-meta-concepts.md): read for Meta
-- Examples: [Najma incident](examples/najma-tracking-incident.md),
-  [Badr geo test](examples/badr-geo-test.md),
-  [Lagoon Court](examples/hadiqa-lagoon-court.md),
-  [Noor](examples/noor-small-budget.md),
-  [Majlis](examples/majlis-bilingual-academy.md)
+- Examples: [Fanar incident](examples/fanar-tracking-incident.md),
+  [Khayal geo test](examples/khayal-geo-test.md),
+  [Sidra Heights](examples/mirsal-sidra-heights.md),
+  [Rakan](examples/rakan-small-budget.md),
+  [Tamkeen](examples/tamkeen-bilingual-institute.md)
 - [Pre-launch checklist](checklists/pre-launch.md): read before go-live
 - [Sign-off checklist](checklists/sign-off.md): read before hand-off
 - [UAE angle](uae.md): read for language, Ramadan, sector, billing

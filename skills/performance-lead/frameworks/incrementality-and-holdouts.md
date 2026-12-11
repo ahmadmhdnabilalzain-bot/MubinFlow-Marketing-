@@ -23,6 +23,11 @@ read what the spend added. "Needs the media agency" is not a design.
 4. **Before and after against last year.** The baseline, only where
    history exists; say what else changed.
 
+A platform lift study and a year-on-year comparison are supporting
+evidence, never proof: the vendor sells the media and picks the
+method, and last year differs in price, stock, calendar and
+competitors. Use them to corroborate a design, not to replace one.
+
 ## Write down
 
 - Owner (a named person), start date, end date, who reads it.
@@ -31,6 +36,16 @@ read what the spend added. "Needs the media agency" is not a design.
   ../../ppc-specialist/SKILL.md)).
 - What decision it changes and the threshold.
 - What it cannot read (brand search, view-through, other channels).
+
+## Fit the window to the decision date
+
+Work back from the date the money is decided. Last data day =
+decision date - the days the analyst needs (about 10). Window end =
+last data day - post-weeks x 7. Window start = window end - window
+weeks x 7. Window: long enough to pass the power check; post-weeks
+(carry-over) 2 to 4, read as a separate result. If the dates do not
+fit, shorten the post-weeks first, then say what the board will not
+know on the day. Never cut the power.
 
 ## Size a geo test
 

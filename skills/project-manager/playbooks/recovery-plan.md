@@ -11,25 +11,28 @@ Manager decides; the Account Manager carries anything the client holds.
 
 1. **Forecast from work left.** Run the four numbers and the date
    forecast ([budget](../frameworks/budget-and-commercials.md),
-   sections 8 and 9). Example: baseline 60 days; PV 46, EV 41, AC 52,
-   ETC 26. Forecast 78, 18 over, 30 per cent; CPI 0.79, SPI 0.89.
-2. **Split the overrun by cause.** 6 late client approvals plus 3 for
-   a third round is 9, client-caused: a change request through the
-   Account Manager, sized in days. 5 rework (9 of 24 generated images
-   failed the gate) plus 4 for an under-estimated page is 9,
-   agency-caused: equals the 9-day contingency, used and logged, said
-   plainly. Never relabel agency days as client days.
+   sections 8 and 9). Example: baseline 50 days; PV 38, EV 33, AC 41,
+   ETC 22. Forecast = AC + ETC = 63, 13 over, 26 per cent; CPI =
+   EV / AC = 0.80; SPI = EV / PV = 0.87.
+2. **Split the overrun by cause.** 5 late client approvals plus 3 for
+   a further round is 8, client-caused: a change request through the
+   Account Manager, sized in days. 3 rework (7 of 20 generated videos
+   failed the gate) plus 2 for an under-estimated page is 5,
+   agency-caused: inside the 7.5-day contingency, used and logged, said
+   plainly, 2.5 left. Never relabel agency days as client days. Method:
+   list every overrun day under one cause; the totals must equal the
+   forecast gap.
 3. **Find the date.** The scarcest person's days plus fixed steps:
-   13 + 3 + 1 + 2 = 19 against 14 available: about 5 working days
-   late (Thursday 28 January against 21 January); buffer 5 of 6 used;
-   the developer at 96 per cent load goes to the Operations Manager.
-4. **A new request on top.** A 7-day feature promised to a board is a
-   major change: forecast moves to about Monday 8 February, the
-   estimated first day of Ramadan. Refuse it as an add; offer it as a
-   signed change with its date.
+   6 + 3 + 1 + 2 = 12 against 9 available (12 to 22 April): about 3
+   working days late (Tuesday 27 April against 22 April); buffer 4 of 5
+   used; the designer at 95 per cent load goes to the Operations
+   Manager.
+4. **A new request on top.** A 6-day feature promised to a board is a
+   major change: 12 + 6 = 18 days, about Wednesday 5 May. Refuse it
+   as an add; offer it as a signed change with its date.
 5. **Cost the options in days.** (a) defer the feature to a later
-   phase: 0 days now; (b) launch on 28 January: 5 days; (c) cut a
-   named lower-value item to hold 21 January: days saved named;
+   phase: 0 days now; (b) launch on 27 April: 3 days; (c) cut a
+   named lower-value item to hold 22 April: days saved named;
    (d) a second developer for splittable pages only: briefing cost
    stated, rarely recovers a short slip; (e) weekend work: an
    exception that signals a wrong plan. Each with decider and day.
@@ -37,7 +40,7 @@ Manager decides; the Account Manager carries anything the client holds.
    (including the client's board date), no green to keep things calm:
    early truth gives the client options. The baseline stays at the
    signed version until a change is signed.
-7. **Close the loop.** First-shot rate (15 of 24, 62.5 per cent) with
+7. **Close the loop.** First-shot rate (13 of 20, 65 per cent) with
    cause and fix before any second paid attempt; the under-estimate
    goes into the reference class
    ([estimation norms](../frameworks/estimation-norms.md)).
@@ -50,4 +53,4 @@ and capacity: the Operations Manager.
 
 ## Worked example
 
-[Al Ruwad recovery](../examples/al-ruwad-recovery.md).
+[Bahar recovery](../examples/bahar-recovery.md).
