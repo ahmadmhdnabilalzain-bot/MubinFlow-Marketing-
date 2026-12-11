@@ -54,7 +54,9 @@ policy and follow-up items cannot be waived.
 
 - [ ] At least three angles per channel are live.
 - [ ] Formats fit every enabled placement.
-- [ ] Arabic and English variants are checked by a fluent reader.
+- [ ] Arabic variants pass the machine check (`packages/arabic-check`:
+  OCR read-back and shaping) and the three-reader panel
+  (`packages/reader-panel`); English is read by the panel too.
 - [ ] Final URLs load, are correct language and show the offer.
 
 ## Landing page and follow-up (must pass)

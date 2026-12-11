@@ -84,7 +84,8 @@ A platform rule may pause an ad above a cost ceiling or step a budget
 up after a sustained return. Write every rule with: the metric and
 window, the cap on one action (no budget step above 20 per cent), a
 daily action limit of one, a floor and ceiling the rule cannot pass,
-an alert to a person, and the owner. A rule never changes a budget
+an alert through `packages/watch` to the client's named contact, and
+the owner. A rule never changes a budget
 inside the learning window and never lifts spend above the signed
 envelope.
 
@@ -103,7 +104,7 @@ Automation is the wrong tool when: conversions are fewer than about
 15 a month per campaign; the product is capacity-bound and demand
 must be throttled; the business changes offer weekly; or tracking
 cannot be made trustworthy. Use manual or capped bids, tight match
-types and daily human review instead.
+types and a daily `packages/watch` read of spend instead.
 
 ## Fully automated campaign types, on any platform
 

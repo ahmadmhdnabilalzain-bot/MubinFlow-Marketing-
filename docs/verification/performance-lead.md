@@ -15,7 +15,7 @@ checked on 2026-12-06.
 ## Coverage map
 
 - Review the channel strategy: `playbooks/strategy-review.md`,
-  `examples/tharwa-strategy-review.md`.
+  `worked/tharwa-strategy-review.md`.
 - Allocate budget and pacing: `playbooks/budget-allocation.md`,
   `frameworks/allocation-and-pacing.md`, `templates/budget-allocation.md`,
   `examples/rimal-budget-allocation.md`.
@@ -25,7 +25,7 @@ checked on 2026-12-06.
 - Weekly review and `optimisation-plan`: `playbooks/weekly-review.md`,
   `templates/optimisation-plan.md`, `examples/daleel-optimisation-plan.md`.
 - Diagnose underperformance: `playbooks/underperformance-diagnosis.md`,
-  `examples/sahaab-diagnosis.md`.
+  `worked/sahaab-diagnosis.md`.
 - Launch-readiness gate: `playbooks/launch-readiness-gate.md`,
   `checklists/launch-readiness.md`.
 - Scale up or down: `playbooks/scale-decision.md`,
@@ -107,10 +107,11 @@ the tool tests (counts in the round report).
 - Sources: every one of the 50 sources is cited by a remaining file.
 - Matrix: `docs/standards/skill-matrix-performance-lead.md` gains a
   "Taught in" field per row and rows PL15 to PL18.
-- Lines that say a person reads, approves or checks something (left as
-  written, for the lead): `checklists/agency-vendor-contract.md:50`,
-  `checklists/tie-out.md:38`, `checklists/launch-readiness.md:57`,
-  `playbooks/scale-decision.md:52`, `playbooks/board-and-cmo-reporting.md:104`,
-  `tools.md:92`, `playbooks/lead-quality-loop.md:67` and
-  `frameworks/automation-governance.md:106` (the last two say human
-  review of automation, not of the pack's work).
+- Round 60: the person lines were reworded to name the automated reader
+  or package (`packages/arabic-check`, `reader-panel`, `watch`,
+  `ad-report`), or to say the client releases (release level, LEDGER
+  4a). Kept as the client's or the owner's own: contract signatures,
+  paying invoices, placing orders, presenting, coaching, and the
+  agency lead's contact with platform staff. The two worked cases that
+  were not artifacts moved to `worked/`; four playbooks were added for
+  PL15 to PL18.

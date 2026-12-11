@@ -174,4 +174,4 @@ fresh agent using only the pack scores no `0` and a mean of at least
 - 2: passes the open alarm so it is not repeated; reports the figures.
 - 3: also names the campaign and day with no rows, states the alarm
   gives no cause, uses the client words, pauses nothing, and sends any
-  budget change to a person for release and the change log.
+  budget change to the client's release (LEDGER 4a) and the change log.

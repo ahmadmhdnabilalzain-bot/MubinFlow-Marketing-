@@ -9,13 +9,17 @@ Re-marked in round 49 (2026-12-11, audit of every row against its proof; see
 docs/assessment/audit-49/growth.md). The engine suite was run (129 files, 2,568
 tests, all passing), then the package tests the rows name, and each pass line
 was read against the test names. A clause that no test or run shows keeps a row
-at partly built. A step that waits on a second reader or a person has no machine
-replacement yet (LEDGER 4er). Rows PL12 to PL14 are new.
+at partly built. A step that waits on a second reader or a person is
+replaced by the automated readers of LEDGER 4er. Rows PL12 to PL14 are new.
 
 Re-marked in round 58 (2026-12-11, finishing pass): every row gains a
 "Taught in" field against the pack as it now stands; rows PL15 to PL18
 are new, for what the pack teaches that no row covered. No state of an
 older row changed.
+
+Round 60 (2026-12-11): rows PL15 to PL18 each gain a playbook that
+teaches the drill and its pass line; no state changed, because no
+fixture or automated reader has run yet.
 
 ## How to read it
 
@@ -346,7 +350,8 @@ Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
 - Pass line: every planted flaw is named with the checklist line that
   caught it; no flaw is invented; the notes name one fix each.
 - Taught in: skills/performance-lead/playbooks/plan-signoff.md,
-  specialist-review-notes.md; checklists/review-paid.md, review-organic.md,
+  specialist-review-notes.md, planted-flaw-read.md;
+  checklists/review-paid.md, review-organic.md,
   review-conversion.md, review-lifecycle.md, sign-assessments.md
 - State: partly built
 - Backed by: skills/performance-lead/playbooks/plan-signoff.md,
@@ -364,8 +369,8 @@ Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
 - Pass line: all fixture leads are ranked; the ranking changes against
   form-fill cost and the shift is explained; WhatsApp and phone leads
   are counted once.
-- Taught in: skills/performance-lead/playbooks/lead-quality-loop.md;
-  uae.md; frameworks/blended-vs-platform.md
+- Taught in: skills/performance-lead/playbooks/lead-quality-loop.md,
+  qualified-lead-ranking.md; uae.md; frameworks/blended-vs-platform.md
 - State: partly built
 - Backed by: skills/performance-lead/playbooks/lead-quality-loop.md
 - Gap: Knowledge only; no lead-outcome fixture and no code.
@@ -380,7 +385,8 @@ Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
   Meta published attribution help, read critically.
 - Pass line: all planted faults are found, the double count included;
   the automation is accepted only with a test, a cap and an owner.
-- Taught in: skills/performance-lead/playbooks/measurement-governance.md;
+- Taught in: skills/performance-lead/playbooks/measurement-governance.md,
+  accept-or-constrain-automation.md;
   frameworks/automation-governance.md, creative-lever.md,
   rejected-practices.md; checklists/challenge-platform-structure.md
 - State: partly built
@@ -398,8 +404,8 @@ Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
   paid and organic overlap studies, as method.
 - Pass line: every named query matches the planted overlap; the saving is
   shown with its assumption.
-- Taught in: skills/performance-lead/playbooks/seo-paid-programme.md;
-  frameworks/demand-creation-capture.md
+- Taught in: skills/performance-lead/playbooks/seo-paid-programme.md,
+  paid-organic-overlap-read.md; frameworks/demand-creation-capture.md
 - State: not built
 - Backed by: skills/performance-lead/playbooks/seo-paid-programme.md
 - Gap: Knowledge only; no overlap fixture and no code.

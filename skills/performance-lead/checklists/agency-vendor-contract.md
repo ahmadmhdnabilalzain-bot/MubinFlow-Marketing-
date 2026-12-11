@@ -3,11 +3,12 @@
 Verified: 2026-12-10. Use it when the client or the agency signs or
 renews a contract with a media agency, a creative or production
 partner, an ad-tech or tracking vendor, a data provider or a platform
-reseller, or when you review a contract summary a person brings. You
-read and flag; a person with the authority reads the full text and
-signs, and the client's counsel or the agency's legal adviser gives
-legal advice. This is guidance for marketers, not legal advice; the
-agency does not claim any contract is compliant.
+reseller, or when you review a contract summary the client brings. You
+read and flag; the contract signature stays with the client's or the
+agency's own authorised signatory, and the client's counsel or the
+agency's legal adviser gives legal advice. This is guidance for
+marketers, not legal advice; the agency does not claim any contract is
+compliant.
 
 Marks: `[M]` must be settled before signing; the rest are notes.
 
@@ -47,7 +48,8 @@ Marks: `[M]` must be settled before signing; the rest are notes.
 - Payment terms, deposit, late fees, who pays if a platform charges
   late or a payment fails; credit limit; budget cap in writing
   (monthly maximum, daily limit, approval above it).
-- Invoices reconcile to platform billing monthly; a person signs off.
+- Invoices reconcile to platform billing monthly, joined by
+  `packages/ad-report`; paying them is the client's own decision.
 
 ## Performance and reporting
 
@@ -71,8 +73,8 @@ Marks: `[M]` must be settled before signing; the rest are notes.
 - Security: who holds logins, two-step verification on, access
   removed on exit within a stated time.
 - Use of AI tools: what is allowed, what client data may enter,
-  review by a person before anything public (compliance pack: AI
-  generated content and third-party tools).
+  checked by automated readers before anything public (compliance
+  pack: AI generated content and third-party tools).
 - Subcontractors named, with the same terms.
 
 ## Risk, term and exit
