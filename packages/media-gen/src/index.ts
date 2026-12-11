@@ -28,7 +28,8 @@ export { HIGGSFIELD_PRICES } from "./prices-higgsfield";
 export {
   HF_LISTED, HF_MODELS, HF_NOT_SERVED, hfModel,
 } from "./hf-catalogue";
-export { HF_ROUTES, chooseHiggsfield } from "./hf-routing";
+export { HF_ROUTES, chooseHiggsfield, chooseShotModels }
+  from "./hf-routing";
 export type {
   HfJob, HfKind, HfListed, HfModel, HfRouteRow,
 } from "./hf-types";
@@ -246,3 +247,7 @@ export type { Refused as TakeRefused, TakeIn } from "./takes-types";
 export * from "./takes-log";
 export * from "./takes-ladder";
 export * from "./takes-rate";
+export { filmChecks } from "./film-chain-guard";
+export type {
+  ChecksOut, FilmChecks, FilmGuard, FilmWarning,
+} from "./film-chain-guard";
