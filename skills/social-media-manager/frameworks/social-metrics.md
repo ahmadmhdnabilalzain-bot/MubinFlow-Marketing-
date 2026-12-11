@@ -32,9 +32,33 @@ of them and says which metric answers which question.
 5. A single post above three times the median is an outlier; do not
    rebuild a strategy on it. Wait for three repeats.
 6. Mark samples: fewer than 10 posts in a window means low confidence.
+   Whether two posts differ is the noise rule below.
 7. Platform insights can change definitions; for example YouTube
    changed what a Shorts view counts as on 2025-03-31. [S38] Note
    definition changes in the report.
+
+## Noise and the sample floor
+
+One rule for every file in the pack: a volume floor, then a stated gap
+in percentage points. A relative gap ("under 20 per cent") is not
+used, because it means different things at 5 and at 50 per cent.
+
+1. Floor: each side has at least 1,000 views (or impressions for the
+   rate used) [judgment]. Under it, give no verdict; say "too few".
+2. Gap: a rate difference counts only above about twice its standard
+   error, which is 2 x sqrt(p1(1-p1)/n1 + p2(1-p2)/n2). Working: two
+   posts with 1,000 views each and rates near 30 per cent need a gap of
+   about 4 points (2 x 2.0); at 10,000 views each, about 1.3 points.
+   Arithmetic, not a platform figure.
+3. Posts are not a random split (different days, audiences), so ask
+   for a repeat on a second post before changing the plan [judgment].
+4. Say the gap in points and the two view counts in the report.
+
+Triggers such as "a third leave early" mean nothing without the
+account's own median for the format: always state the baseline.
+Hook, hold and watch-through are one family: hook rate is 3-second
+views over impressions, hold rate is the share still there later, and
+watch-through is the share who finish (definitions: measurement pack).
 
 ## Instagram definitions to name in the report
 

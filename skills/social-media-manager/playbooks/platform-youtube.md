@@ -29,6 +29,20 @@ explainers) or wants search-driven discovery; or wants Shorts.
   subscriptions, likes, dislikes, "not interested" and surveys; AI-made
   video can be recommended as widely as other video. [S40]
 
+## The hook and the first 30 seconds
+
+Long form: the report's "Intro" is the share still watching after 30
+seconds, and the first leak is an opening that does not match the title
+and thumbnail, so open on what the title promised. Move the best
+content earlier because audiences shrink with length. For a talk or
+podcast, give a cold open (the best line first), chapters, the
+sponsor mention placed on purpose and clip hooks cut for Shorts
+[judgment]. Shorts: "jump in", tight framing, audio that announces
+itself, a real person using the product. [S175] The paid-promotion
+mark shows viewers a message; its length was not read, so state none.
+Published "good" retention values conflict: compare with the channel's
+own videos of the same length. [S153]
+
 ## Steps
 
 1. Choose the role: search library (long-form, evergreen) or short-form

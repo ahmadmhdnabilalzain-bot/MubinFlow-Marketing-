@@ -30,9 +30,10 @@ regularly, or that sits in a prohibited paid category (see below).
 
 1. Set the job: discovery of new buyers, not a catalogue. Done when
    the platform strategy says so.
-2. Brief with the [video brief playbook](video-brief.md): hook in the
-   first second, one idea, finishable length; shorter is safer until
-   completion rate is known [judgment]. Done when the brief is signed off.
+2. Brief with the [video brief playbook](video-brief.md): hook inside the
+   window in the [platform-native table][pn], one idea, finishable
+   length; shorter is safer until completion rate is known
+   [judgment]. Done when the brief is signed off.
 3. Write a search-led caption: what the video is, in the words the
    viewer would type, in the language of the voice. [S79]
 4. Use sounds from the Commercial Music Library for a business
@@ -108,3 +109,5 @@ confirmed, send UAE buyers to the client's site or marketplace link
 ## Effort
 
 Three to four videos a week is 10 to 14 hours including editing.
+
+[pn]: ../../creative-director/frameworks/platform-native-creative.md

@@ -28,6 +28,20 @@ audience data first.
   ahead. [S96] Access is for approved partners; confirm before
   promising automation. [S97]
 
+## The hook on Snapchat
+
+Snap's ad specs give a standard commercial of 3 to 6 seconds,
+non-skippable, and an extended 7 to 180 seconds with only the first 6
+non-skippable; its best-practice page says to mirror the short, linear
+telling of Snaps, "around 5 to 6 seconds". [S178] Its 2023 blog says to
+pack a punch in the first few seconds, shoot vertical, caption for
+sound off, always include a call to action and favour first-person,
+UGC-style content. [S178] The whole message therefore sits inside
+about 6 seconds: hook and promise together, not a slow build. A Snap
+claim that full-screen ads win more attention cites a footnote not
+shown: claimed, not shown. The 3-second hook rate fits Meta and
+TikTok less well here; read the 6-second window.
+
 ## Inputs
 
 `content-pillars`, `design-deliverable` and TikTok masters,

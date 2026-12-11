@@ -33,6 +33,21 @@ of executives who will post, with their consent in writing.
   inputs. [S26] It publishes no weights and no Page versus profile
   reach figure; treat claims about either as [judgment].
 
+## The hook on LinkedIn
+
+LinkedIn's video tips say to show what you want seen in the first 10
+seconds, because attention drops after that; many members watch with
+sound off, so burn in subtitles; 7 to 15 second videos saw up to a
+300 per cent lift in completion (LinkedIn's own data, 2025, method not
+given). It suggests testing one variable at a time: length bands (short
+with a loop or cliffhanger; about 30 seconds with the point in the
+first 5; a minute or more for story or teaching) and an introductory
+line that calls out the audience. [S177] For text, the hook is the two
+lines above the "see more" cut. A named audience ("If you run a
+finance team in DIFC...") is the opening LinkedIn itself suggests, fit
+for B2B only. The 10-second window is the platform's, not the hook
+rate window; read both. [judgment]
+
 ## Steps
 
 1. Split the work: the company page publishes proof and news; each

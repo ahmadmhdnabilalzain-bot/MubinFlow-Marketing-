@@ -73,7 +73,9 @@ medians in two steps including the last (taps). With no median given,
 say the winner rule cannot be run yet and list the pulls.
 
 Next reel: keep B's narrow promise, its payoff and its call to action.
-Change only the first frame and first line, to fix the 3-second drop
-(45 per cent of A leave); never widen B's promise: wider appeal bought
+Change only the first frame and first line, to fix A's early drop
+(read A's curve against the account's median for reels; the gap must
+pass the [noise rule](social-metrics.md#noise-and-the-sample-floor));
+never widen B's promise: wider appeal bought
 A its reach without the value. Test one hook change at a time, read
 it after the read date. A is entertainment: keep one a month.

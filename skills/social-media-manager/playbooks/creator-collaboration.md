@@ -21,6 +21,12 @@ approvers, compliance notes, the [UAE file](../uae.md).
    proof of an exemption, under the compliance pack's rules (its
    advertiser and creator permits file). Done when the number is in
    the file. For Abu Dhabi, check the current ADDED requirement. [S124]
+   The brand contracts only a holder on the regulator's public list,
+   under a written agreement, and records are kept for three years
+   (compliance pack, its permits file, which cites the authority's
+   guide). A founder or owner posting about their own business on a
+   personal account falls under the exemption there; a brand account,
+   an employee and a post for another brand do not: stop and ask.
 4. Check platform rules: TikTok prohibits branded content in some
    categories [S86]; medical products cannot be promoted by
    influencers per the drug regulator [S122]; clinics need medical
@@ -37,10 +43,16 @@ approvers, compliance notes, the [UAE file](../uae.md).
 7. Sign off drafts against the brief and the claims list, get the
    client's approval, and log both. The creator posts only after a
    person's release.
-8. Disclose: the platform paid-partnership tool plus a clear word in
-   the caption first lines; TikTok commercial content setting. [S87]
-   [S44] Disclosure should be clear and close to the claim, in the video
-   itself for video. [S16]
+8. Disclose twice: the platform's tool and the word "Ad" or "إعلان"
+   first in the caption and on the video, as the compliance pack's
+   media content standards file says (no official wording is
+   prescribed there; the word is the agency's rule [judgment]).
+   Meta: the paid partnership label, switched on by the creator or by
+   the brand's partnership approval. TikTok: the commercial content
+   disclosure setting. [S87] YouTube: the paid promotion disclosure in
+   Studio. [S44] Disclosure sits close to the claim, in the video
+   itself for video. [S16] Read each platform's page again before
+   quoting a label name; they change.
 9. Publish, then measure with a tracked link or code; compare with the
    brief at 7 and 30 days.
 10. Close: pay on delivery, log learning, decide on repeat.
