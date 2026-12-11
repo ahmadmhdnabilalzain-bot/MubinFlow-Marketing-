@@ -2,11 +2,11 @@
 
 ## What was built
 
-A role pack at `skills/generation-specialist/`: a router, fourteen
-playbooks, ten frameworks, one template (`generation-plan`), two
-checklists, three worked examples, and the UAE, tools and sources files.
-Evals at `evals/generation-specialist/`: ten scenarios, a rubric and
-twenty-three questions.
+A role pack at `skills/generation-specialist/`: a router, 29
+playbooks, 56 frameworks, one template (`generation-plan`), two
+checklists, four worked examples, and the UAE, tools and sources files
+(96 files). Evals at `evals/generation-specialist/`: 29 files of
+scenarios, rubrics and questions.
 
 ## Coverage map
 
@@ -79,3 +79,17 @@ an Arabic claim for GPT Image or Nano Banana. Nano Banana 3 (Higgsfield
 model families file. One tag remains: the Seedream 5.0 Pro Arabic claim, seen
 on the changelog on 2026-12-06, is on no page now and no maker page
 states it.
+
+## Finishing pass (2026-12-11, round 58)
+
+Checked by automated readers; no person checked anything.
+
+- Router: every file in the pack is linked from `SKILL.md` and no
+  link is dead. No file was removed; no source line was removed.
+- Matrix: `docs/standards/skill-matrix-generation-specialist.md` is
+  version 3, with a "Taught in" field on all 19 rows. Every named file
+  exists. No state changed, since no tool run changed.
+- Counts above are re-taken from the tree; the earlier ones
+  (fourteen playbooks, ten frameworks) were stale.
+- Checks: `node tools/validate-pack.mjs skills/generation-specialist`
+  passes (96 files); line-length and tool tests are in the report.
