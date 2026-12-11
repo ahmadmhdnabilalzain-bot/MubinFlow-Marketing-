@@ -117,12 +117,14 @@ Read 2026-12-11 from `docs/benchmarks/makers/video-kling.md` and
 - A Kling edit bills input plus output seconds at the lower rate (0.9
   at 1080p): 10 s in and 10 s out is 20 billed seconds, 18 Units,
   against 15 for a fresh 10 s clip.
-- Flash (720p, 3 to 20 s) is for motion tests only, never delivery:
-  find the move on Flash, then render once on Kling 4.0.
+- Flash (720p, 3 to 20 s) is not used, not even for tests (4db, 4eb):
+  settle the move free on the storyboard and stills, then render once
+  on Kling 4.0.
 - HDR is `dynamic_range` hdr at 1080p or 4K only: +0.3 or +0.5 Units a
   second on top of the rate.
 - When a written brief asks for 4K, record it as the client's written
-  ask (4dc), quote 1080p and 4K, and proof at 1080p first.
+  ask (4dc), quote 1080p and 4K, and render once at the size asked
+  (no paid 1080p proof first, 4eb).
 
 ## Failure modes
 
