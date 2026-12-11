@@ -40,7 +40,7 @@ edited by part: move a headline, swap a language, change a badge.
    in `z_index` order at the original size, subtract from the flat
    original, and inspect the difference image. Done when the
    difference is zero or each remaining patch is named and
-   accepted by a person. Hash the original and the stack.
+   accepted by `viewer-frames`. Hash the original and the stack.
 6. Look at each layer's alpha edge at 100 per cent on white and on
    black for fringes and halos. Alpha is not guaranteed: a layer
    without a clean edge is cut again by hand.
@@ -49,5 +49,5 @@ edited by part: move a headline, swap a language, change a badge.
 
 ## Rows the accept list holds
 
-- Every file has a licence row. Arabic lines read by a person.
+- Every file has a licence row. Arabic lines read back by `arabic-check`.
 - Recomposite equals the flat poster. No fringe at 100 per cent.

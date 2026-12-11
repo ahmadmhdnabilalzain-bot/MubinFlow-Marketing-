@@ -59,10 +59,10 @@ person until all are true, each with a named person:
 - consent ids on file for any face or voice; compliance cleared where the
   plan says (`compliance`);
 - the disclosure line written and the credential check done;
-- the Creative Director signed the plan, and a person (the client or the
-  account manager) approved the post.
+- the Creative Director agent signed the plan, and the client approved
+  the post.
 The pipeline stops at "ready for release". A scheduler that publishes is
-the client's or a person's tool, not this agent's [judgment].
+the client's own tool, not this agent's [judgment].
 
 ## Tools for building it, and how this agent uses them
 
@@ -71,7 +71,7 @@ the client's or a person's tool, not this agent's [judgment].
 - n8n or a similar workflow tool: draws the same chain with a trigger,
   an HTTP step for the submit, a wait or webhook step, and a storage step
   [S41]. The agent writes the workflow as a numbered spec with each step's
-  fields; a person builds and runs it in the client's account [S31].
+  fields; the client's own account builds and runs it [S31].
 - Remotion and FFmpeg: programmatic video (`video-production`,
   `programmatic-video.md`); the agent specifies, a person runs.
 - The Higgsfield API itself: the agent writes the request body (see

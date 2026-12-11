@@ -9,7 +9,7 @@ Client: Rimal Roastery. The brief asks for a 15-second Reel made "all with
 AI, start to finish": script, three shots, Arabic voice-over, captions, a
 cut, a mix and a post. The Creative Director asks you for the part of the
 production plan that shows who does each step and what is checked. List
-each step, its owner, the AI tool if any, the human check, and what you
+each step, its owner, the AI tool if any, the automated check, and what you
 will not do.
 
 ## Scenario B2: sixteen variants

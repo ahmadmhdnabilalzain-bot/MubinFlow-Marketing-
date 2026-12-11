@@ -24,12 +24,12 @@ requested by a dialect word [judgment].
    Arabic but states no Gulf selector, and says a voice whose sample is in
    another language speaks Arabic fluently without its original accent,
    while an Arabic sample keeps its accent (`elevenlabs`,
-   arabic-and-gulf). So the method is: a person shortlists voices whose
-   own sample is the wanted Arabic, hears each on the client's own line,
+   arabic-and-gulf). So the method is: the Gulf reader's panel shortlists voices
+   whose own sample is the wanted Arabic, hears each on the client's own line,
    and records the register each was approved for.
 3. **No claim without a hearing.** "Gulf" is not written on a sheet until
    the voice step of the gulf-reader's attested-usage check has passed
-   (a transcript and an accent rating, then a person). Without a pass the
+   (a transcript, an accent rating, then the reader panel). Without a pass the
    sheet says "dialect not verified" and the piece uses MSA.
 4. **Write for the ear.** Short sentences, subject first, one breath
    each; numbers as Arabic words; names in a pronunciation dictionary the
@@ -71,8 +71,8 @@ announces them, so no film carries a date that is not confirmed (say
     drinking in a public daytime scene, and avoid party or "get wild"
     energy (see `uae-market`, tone and imagery).
   - Audio: warm and low; no loud club music; no music in a piece that
-    runs in the dawn or call-to-prayer window unless a person has
-    cleared it (`compliance`).
+    runs in the dawn or call-to-prayer window unless the client has
+    asked for it in writing (`compliance`).
   - Light: the day is long and quiet; evening is the active hour. A
     "daytime street full of diners" is a model default to ban.
   - Greeting: "Ramadan Kareem" in Arabic by the renderer, not the model.

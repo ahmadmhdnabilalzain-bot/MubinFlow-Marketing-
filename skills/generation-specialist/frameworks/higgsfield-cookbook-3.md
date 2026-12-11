@@ -192,7 +192,7 @@ in a tool of its own. Part of the [cookbook](higgsfield-cookbook.md).
   referenced face; a style reference is analysed, never passed as an
   image; at most 16 generations [S81].
 - Brand identity: lock supplied official logos, colours and fonts first;
-  build only missing slots; wait for a person's approval at each step
+  build only missing slots; wait for the client's approval at each step
   [S81]. Our graphic-designer route owns this; see its pack.
 - Scroll-scrub sites: see the motion-design pack's repository patterns
   file (`repo-patterns.md`) [S81].

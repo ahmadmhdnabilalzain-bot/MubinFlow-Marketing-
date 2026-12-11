@@ -53,7 +53,7 @@ our own test, never a promise.
    and 10,000 characters in all; the adapter gap is listed in
    `../../elevenlabs/adapter-and-gaps.md`.
 3. An existing film into Arabic: dubbing (ElevenLabs or Seed Audio 1.5),
-   then a listen by a person; see
+   then a read-back by the `audio-check` package and the reader panel; see
    `../../sound-designer/playbooks/dub-an-arabic-film.md`.
    Direct route (2026-12-11): speech is ElevenLabs direct, from our
    code, not a Higgsfield wrapper whose Arabic is not stated. Dubbing
@@ -131,8 +131,9 @@ run starts only then.
   and `../../gulf-reader/frameworks/ramadan-and-eid-tone.md`.
 - A prayer call heard in a shot is a real-world sound with a meaning:
   never a decoration, never over a product line, never a generated
-  voice reciting; ask the client and the reviewer. A call to prayer
-  far away as ambience is a choice a person approves [judgment].
+  voice reciting; ask the client and the Quality Reviewer. A call to prayer
+  far away as ambience is avoided (4er: religious sound is not escalated);
+  the client may choose it in writing [judgment].
 - Quran, religious verse, family and honour themes: no generated
   recitation of scripture; route to the Arabic editor and compliance.
 - Music with a regional character (oud, qanun, riq, khaleeji rhythms):
@@ -200,4 +201,5 @@ separate voice, standard Arabic with one colloquial closing phrase;
 price spoken as words after a test of one price; a 76 bpm instrumental
 bed with oud and soft percussion, set 16 dB under the voice; proof of 12
 s checked by transcript and accent rating; the Arabic editor attests the
-line; the film is released only after a person has listened.
+line; the film is released only after the automated readers have
+listened.

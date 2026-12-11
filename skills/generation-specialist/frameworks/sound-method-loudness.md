@@ -85,7 +85,8 @@ file. Two choices:
   isolation (`../../elevenlabs/audio-isolation-and-effects.md`). A
   separated stem carries artefacts: listen for watery highs and for
   music bleeding into the voice before using it. Quality of separation
-  is not stated on either page [not found]; it is a listen by a person.
+  is not stated on either page [not found]; it is a listen by
+  `audio-check` and `viewer-av`.
 
 Plan the stems before the clip if a mix is expected: audio field off
 and music and voice laid, or native effects only.
@@ -98,8 +99,8 @@ and music and voice laid, or native effects only.
   effects on a small speaker; an impact built on sub-bass vanishes. Add
   the 1 to 4 kHz transient that carries it
   (`../../sound-designer/frameworks/phone-playback.md`).
-- A listen on the phone, on earphones and in a noisy room is a person's;
-  report `not heard` until one has done it.
+- A listen on the phone, on earphones and in a noisy room is run by
+  `audio-check` (phone-speaker profile); report `not heard` until it has run.
 
 ## When the standard move is wrong
 
@@ -129,4 +130,4 @@ Mini-example: a 20 s social film, native Seedance track with peak at 0
 dB, a laid voice at -14.5 LUFS, bed at -28 LUFS ducked to -31. The native
 track is dropped (audio field off on remake), the bed is set 16 dB
 under the voice, the export measures -14.2 LUFS and -1.4 dBTP, and the
-phone listen is recorded as `not heard` until a person has done it.
+phone listen is recorded as `not heard` until `audio-check` has run it.

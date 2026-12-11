@@ -23,10 +23,10 @@ Tools named here:
   planner, fault classifier, price tables. Run with
   `cd packages/media-gen && npx vitest run` (635 tests passed on
   2026-12-11, 7 skipped; the skipped ones need a live key).
-- **A reviewer panel**: two people who did not write the prompts, who
-  score each output against its accept rows. `LEDGER.md` 4er drops
-  people from the loop: the reviewer is a model reader, and no row
-  below claims a person scored anything.
+- **A reviewer panel**: two blind model readers that did not write the
+  prompts and score each output against its accept rows. `LEDGER.md`
+  4er drops people from the loop: no row below claims a person scored
+  anything; the client sees "checked by automated readers".
 - **viewer-av / viewer-frames**: a model looks at a film or frames and
   answers fixed questions. Paid; a second opinion, never the verdict.
 
@@ -161,7 +161,7 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   composites instead of generating when the product must be exact.
 - Proof task: take three supplied products and decide, per piece,
   generate or composite; check labels and shape against the photo.
-- Measured by: the decision sheet and a person's check against the
+- Measured by: the decision sheet and a `viewer-frames` check against the
   supplied photograph.
 - Pass line: no label, logo or shape differs from the photograph in 3
   of 3 pieces; every decision cites the playbook rule. Reference:

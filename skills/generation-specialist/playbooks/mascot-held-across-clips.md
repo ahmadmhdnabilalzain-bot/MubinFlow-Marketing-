@@ -89,7 +89,7 @@ start stills, drift rows, and the voice id.
 
 - Describing the mascot afresh, or shortening the descriptor, in a prompt.
 - Inventing sides the artwork does not show.
-- Colour judged by eye.
+- Colour judged by eye, not measured.
 - A long take where cuts would hold.
 - Training a likeness of a real person into a mascot without consent.
 

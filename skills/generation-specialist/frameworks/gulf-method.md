@@ -11,7 +11,8 @@ the Gulf does at each layer, so a prompt is derived, never copied. Detail:
 [Arabic voice and the calendar](gulf-method-voice-calendar.md). Dress,
 settings and gestures stay in
 [emirates dress](emirates-dress-settings.md). The legal rules are in
-`compliance`; the final cultural check is a person's [judgment].
+`compliance`; the final cultural check is the Gulf reader's blind
+panel read [judgment].
 
 ## The principle
 
