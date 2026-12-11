@@ -9,6 +9,8 @@ Nano Banana 2.1 (cartoon characters only) reads a described scene with a
 strong verb. Writing one
 model's habit into the other is the commonest wasted attempt [judgment].
 
+See also: [picture lessons](picture-lessons.md).
+
 ## What both want
 
 1. The use first: "a product photograph", "an advertisement", "a poster

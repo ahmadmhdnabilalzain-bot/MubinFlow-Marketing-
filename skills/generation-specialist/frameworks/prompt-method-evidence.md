@@ -188,6 +188,10 @@ rows found; the count here is what the files hold.
   whole prompt not executed. Rule: prove an unusual ask (a frozen
   moment, a swap on a moving object) on one test clip before a plan.
 
+- **N6 Ratio is a setting.** The ratio sits in the plan block as a
+  field with length, resolution and mode, never as words in the prompt
+  (rule N6 in [part 1](prompt-method.md)).
+
 ## What changed in the method files
 
 - Rule 4.10 reworded, rule 2.3 and rule 3.10 and rule 4.4 and rule 4.8

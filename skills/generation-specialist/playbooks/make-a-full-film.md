@@ -231,6 +231,8 @@ listening at matched levels. Hand the editor a spotting list.
 
 The continuity sheet, the shot list by entity, the chain plan, and
 `generation-plan` rows with start still, references, drift accept rows.
+Each row's ratio is a setting in the plan block, never words in the
+prompt ([method N6](../frameworks/prompt-method.md)).
 
 ## Failure modes
 
