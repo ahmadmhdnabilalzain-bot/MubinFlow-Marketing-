@@ -4,10 +4,10 @@ Artifact id `landing-page-spec`. Producer: `cro-specialist`. Sign-off:
 `performance-lead`. Read the
 [spec playbook](../playbooks/landing-page-spec.md) first. The client
 approval line is for claims, prices and legal wording on the page; the
-page goes live once the automated gates pass (`site-judge`, the
-accessibility walk, and the machine Arabic check with the reader
-panel), and a change to the client's live site waits for the client's
-yes. The header `Release` line records the gate run. A field with
+page goes live only when the client releases it (release level,
+LEDGER 4a), after the automated gates pass (`site-judge`, the
+accessibility walk, the machine Arabic check and reader panel). The
+header `Release` line records who released. A field with
 nothing to say reads "Not known:" and how it will be found, or "Not
 applicable:" and why.
 
@@ -23,8 +23,8 @@ applicable:" and why.
   `performance-report` v<n>, `optimisation-plan` v<n>
 - Sign-off: `performance-lead`, YYYY-MM-DD
 - Client approval: name and role, YYYY-MM-DD, where the proof is
-- Release: gate run, YYYY-MM-DD, level <n> | programme name
-  (the client's yes, where the proof is, for a live-site change)
+- Release: the client's authorised user, YYYY-MM-DD, level <n> |
+  standing release name
 
 ## Purpose
 - Offer: one line.
@@ -96,8 +96,8 @@ applicable:" and why.
 
 ## Launch and test plan
 - QA steps and launch date YYYY-MM-DD.
-- Page release: the gates that release the built page, and at which
-  level, 0 | 1 | 2; the client's yes where the live site changes.
+- Page release: the client releases the built page (name and role),
+  at which level, 0 | 1 | 2, once the automated gates have passed.
 - Rollback condition.
 - First test queued, or why the page cannot be tested.
 

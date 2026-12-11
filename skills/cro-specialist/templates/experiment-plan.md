@@ -3,14 +3,16 @@
 Artifact id `experiment-plan`. Producer: `cro-specialist`. Sign-off:
 `performance-lead`. Read the
 [experiment playbook](../playbooks/experiment-plan.md) first. Launching
-a test follows the automated gates (`experiment-stats` for sample,
-ratio check and end rule); a test that spends the client's money or
-changes their live site waits for the client's yes. When a test
-changes price, a claim or legal wording, add a header
-line `- Client approval: name and role, YYYY-MM-DD, where the proof is`.
-Once launched, add `- Release: gate run, YYYY-MM-DD, level <n> |
-programme name`. A field with nothing to say reads "Not known:" and how
-it will be found, or "Not applicable:" and why.
+a test passes the automated gates first (`experiment-stats` for
+sample, ratio check and end rule); the client releases it (release
+level, LEDGER 4a), never automatically, and a test that spends the
+client's money or changes their live site always waits for the
+client's yes. When a test changes price, a claim or legal wording,
+add a header line `- Client approval: name and role, YYYY-MM-DD,
+where the proof is`. Once launched, add `- Release: the client's
+authorised user, YYYY-MM-DD, level <n> | standing release name`. A
+field with nothing to say reads "Not known:" and how it will be
+found, or "Not applicable:" and why.
 
 ```
 # Test plan (`experiment-plan`)

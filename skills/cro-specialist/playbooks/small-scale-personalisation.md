@@ -88,7 +88,7 @@ spans zero report "not shown", not a win. Smaller effects go to the
 ## Acting alone
 
 Draft and size alone. Launch, change of traffic share, and any use of
-visitor data wait for the automated gates and the client's yes.
+visitor data wait for the automated gates and the client's release.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

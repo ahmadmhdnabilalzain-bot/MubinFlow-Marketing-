@@ -129,4 +129,4 @@ how to ask for help". Finding: 4 of 5 English and 3 of 5 Arabic
 participants did not find the free-call route below the fold; 3 of 5
 Arabic participants called the form "official" and delayed. Hypotheses
 (grade B): move the WhatsApp route up; shorten the form. The agent
-sends the note; changes follow the automated gates.
+sends the note; the client releases changes (LEDGER 4a).

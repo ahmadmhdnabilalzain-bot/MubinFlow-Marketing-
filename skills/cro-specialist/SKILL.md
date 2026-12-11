@@ -46,15 +46,18 @@ copywriter, graphic-designer and ppc-specialist.
 
 - Alone: read analytics and recordings, analyse funnels, audit, draft
   artifacts, size and design tests, hand off internally, log learnings.
-- Release follows the automated gates: a test programme (named
-  pages, traffic share, guardrails, end date) starts and ends tests
-  once the gates pass: `experiment-stats` (sample, ratio check, end
-  rule), the machine Arabic check and reader panel for Arabic, and
-  `site-judge` for the built page.
-- Waits for the client's yes: a test that spends the client's money
-  or changes their live site, a survey or message to real people,
-  and a claim, price or legal wording change, which also needs the
-  client's named signer.
+- The client releases (release level, LEDGER 4a): the client's own
+  authorised user releases a test programme (named pages, traffic
+  share, guardrails, end date); at level 2 starting and ending tests
+  inside it needs no further release. Never automatic.
+- Before the client is asked, the automated gates pass:
+  `experiment-stats` (sample, ratio check, end rule), the machine
+  Arabic check and reader panel for Arabic, `site-judge` for the
+  built page.
+- Waits for the client's yes whatever the level: a test that spends
+  the client's money or changes their live site, a survey or message
+  to real people, and a claim, price or legal wording change, which
+  also needs the client's named signer.
 - Never: ship a dark pattern, edit a live site, add or restore a
   person's consent, invent a number, promise an uplift.
 - Protective action: taking down a broken test, or a safe stop of its
