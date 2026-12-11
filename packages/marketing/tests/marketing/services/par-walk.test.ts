@@ -51,3 +51,39 @@ describe("a walk that loses its lease", () => {
     }
   });
 });
+
+describe("a run placed and not waited for", () => {
+  it("is left running by the walk and kept by a later take-up",
+    async () => {
+      const r = await m2aRig();
+      await askAsClient(r, "00000000-0000-4000-8000-0000000000a1");
+      const real = r.ports.runner;
+      const ended = new Map<string, unknown>();
+      let placed = 0;
+      const runner = { run: async (c: string, i: Parameters<
+        typeof real.run>[1]) => {
+        placed += 1;
+        ended.set(i.task.id, await real.run(c, i));
+        return marketingRefuse("pending", "in the queue");
+      }, collect: async (_c: string, t: { id: string }) =>
+        ended.get(t.id) as never } as typeof real;
+      const o = marketingOrchestrator({ ...r.ports, runner },
+        { run: r.host.capabilities.run, tools: r.tools, meter: r.meter },
+        { owner: "x", parallel: 2 });
+      const w = await o.runClient({ client: CLIENT, period: PERIOD });
+      expect(w.ok && w.walk.ran.length).toBe(0);
+      expect(placed).toBeGreaterThan(0);
+      const t = await r.ports.store.list(CLIENT, "task");
+      expect(t.ok && t.records.every((x) => x.record.state
+        === "running")).toBe(true);
+      const runs = await r.ports.store.list(CLIENT, "agent-run");
+      expect(runs.ok && runs.records.length).toBe(0);
+      const up = await o.takeUp({ client: CLIENT, period: PERIOD });
+      expect(up.ok && up.taken).toBe(placed);
+      const after = await r.ports.store.list(CLIENT, "agent-run");
+      expect(after.ok && after.records.length).toBe(placed);
+      const done = await r.ports.store.list(CLIENT, "task");
+      expect(done.ok && done.records.every((x) => x.record.state
+        === "done")).toBe(true);
+    });
+});

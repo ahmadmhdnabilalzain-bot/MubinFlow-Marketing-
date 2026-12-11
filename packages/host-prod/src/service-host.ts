@@ -17,6 +17,10 @@ import { studyJobs } from "./study";
 /** The service's host: walks use the host's queued runner. */
 export function serviceHost(h: ProdHost): ServiceHost {
   const meter = marketingMeter(h.ports, h.operator.read);
+  const orchestrator = (owner: string, maxRuns: number, parallel: number) =>
+    marketingOrchestrator(h.ports, { run: h.capabilities.run,
+      tools: h.queue.tools, meter }, { owner, maxRuns, leaseSeconds: 60,
+      parallel, quietBound: true });
   return {
     ports: h.ports, run: h.capabilities.run,
     walk: async (r) => {
@@ -26,23 +30,37 @@ export function serviceHost(h: ProdHost): ServiceHost {
       if (wait) return { ok: false, message: wait };
       // an answer that replaced an assumed fact reopens what rests on it
       await assumptionReopens(h, r.client).catch(() => []);
-      const o = marketingOrchestrator(h.ports, { run: h.capabilities.run,
-        tools: h.queue.tools, meter }, { owner: r.owner, maxRuns:
-          r.maxRuns, leaseSeconds: 60, parallel: r.parallel,
-        quietBound: true });
+      const o = orchestrator(r.owner, r.maxRuns, r.parallel);
       const w = await o.runClient({ client: r.client, period: r.period });
       return w.ok ? { ok: true, walk: w.walk }
         : { ok: false, message: w.message };
     },
+    collect: async (client, period) => {
+      const open = await opened(h, client);
+      if (!open.ok) return;
+      await orchestrator(`collect-${process.pid}`, 1, 1)
+        .takeUp({ client, period });
+    },
+    busy: async () => (await h.db.query("select distinct client from "
+      + "queue_units where kind = 'agent-run' and (state in ('queued', "
+      + "'running') or (state = 'held' and held_reason like 'budget:%'))"))
+      .rows.map((x) => String(x.client)),
     runDue: async () => {
       const all = await h.ports.store.operatorViewClientIds();
       if (!all.ok) return { ok: false, message: all.message };
       const slot = h.time.iso().slice(0, 16);
+      // a client with no action waiting costs no unit, but every tenth
+      // minute all are asked, so what is owed to the audit is paid
+      const live = Number(slot.slice(14)) % 10 === 0 ? undefined
+        : new Set((await h.db.query("select distinct client from records "
+          + "where collection = 'action' and state in ('stored', 'held', "
+          + "'leased')")).rows.map((x) => String(x.client)));
       for (const client of all.clients) {
+        if (live && !live.has(client)) continue;
         await h.queue.enqueue({ client, kind: "due-action",
           key: `due:${slot}` });
       }
-      return { ok: true, ran: all.clients.length };
+      return { ok: true, ran: live ? live.size : all.clients.length };
     },
   };
 }
