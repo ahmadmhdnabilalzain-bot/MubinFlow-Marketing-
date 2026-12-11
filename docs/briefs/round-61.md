@@ -89,3 +89,15 @@ and conventions of that top tier) in the rubric's level 3.
 The branch and commit; the five challenge titles; per challenge your
 self-score and why; the gap list (gap, why it costs a point, file it
 belongs in); checks run with counts.
+
+## Unit EVR: the runner reads every test file
+
+`packages/eval-run/src/pack.ts` reads `rubric.md` only and numeric
+headings only, so `scenarios-bar.md`, `scenarios-stretch.md` and
+their rubrics never run. Make `loadPack` pair each `scenarios-<x>.md`
+with `rubric-<x>.md` (and `scenarios.md` with `rubric.md`), accept
+ids with a letter prefix (`S1`, `B1`, `F2`) as well as numbers, keep
+ids unique per file pair (`stretch:S1`), and let the CLI pick one
+set (`--set stretch`). List every pack whose files leave a scenario
+without a rubric. Tests in vitest; typecheck; no paid calls. Files:
+`packages/eval-run/**` only. Report the per-pack counts loaded.
