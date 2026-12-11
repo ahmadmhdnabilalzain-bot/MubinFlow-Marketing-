@@ -170,7 +170,7 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ### Exam results index (baseline, written screen)
 
-Updated 17:18 UTC. Handed in: 14 of 31.
+Updated 17:18 UTC. Handed in: 16 of 31.
 
 - Where: private repo `mubinflow-exams`, branch `main`, folder
   `results/`. Start with `results/README.md` (how the exam was
@@ -203,7 +203,7 @@ Updated 17:18 UTC. Handed in: 14 of 31.
 | g07 | film-producer | handed in | 52/52 | 17:04 |
 | g07 | film-editor | handed in | 52/52 | 17:12 |
 | g07 | generation-specialist | handed in | 52/52 | 17:04 |
-| g08 | colourist | sitting | - | - |
+| g08 | colourist | handed in | 52/52 | 17:18 |
 | g08 | sound-designer | sitting | - | - |
 | g08 | compositor | sitting | - | - |
 | g09 | performance-lead | handed in | 52/52 | 17:18 |
@@ -213,7 +213,7 @@ Updated 17:18 UTC. Handed in: 14 of 31.
 | g10 | client-onboarding | sitting | - | - |
 | g10 | community-manager | sitting | - | - |
 | g11 | managing-director | sitting | - | - |
-| g11 | marketing-strategist | sitting | - | - |
+| g11 | marketing-strategist | handed in | 52/52 | 17:18 |
 | g11 | crm-email-specialist | sitting | - | - |
 | g12 | project-manager | sitting | - | - |
 | g12 | operations-manager | sitting | - | - |
