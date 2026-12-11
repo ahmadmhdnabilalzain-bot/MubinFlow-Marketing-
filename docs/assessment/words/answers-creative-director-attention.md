@@ -1,8 +1,8 @@
 # Blind answers: creative director, attention set (WB2)
 
 Date: 2026-12-11. Set: `creative-director`. Scenarios:
-`evals/creative-director/scenarios-attention.md` (15 to 19). Answered as the agent, from its
-own pack and the shared packs its `SKILL.md` links. No rubric, no
+`evals/creative-director/scenarios-attention.md` (15 to 19). Answered as
+the agent, from its own pack and the shared packs its `SKILL.md` links. No rubric, no
 assessment file and no benchmark was opened. The pack points to the
 social media manager's hooks file, which is not in this pack; I did
 not have it, and say so where a field depends on it. All clients are
