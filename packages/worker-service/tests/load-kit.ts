@@ -7,6 +7,8 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import type { SqlRunner } from "../../host-pg/src";
 import type { MarketingTask } from "@payroll/contract";
 import { marketingScreenOf } from "@payroll/engine/marketing";
+import { marketingDemoCapabilities, marketingFixture }
+  from "@payroll/marketing/marketing";
 import { scripted } from "../../pilot/tests/kit";
 import type { ProdHost } from "../../host-prod/src";
 import type { ServicePorts } from "../src/types";
@@ -74,9 +76,13 @@ export function standIn(clock: ReturnType<typeof speedClock>,
     c.inside += 1; c.peak = Math.max(c.peak, c.inside);
     try {
       await clock.sleepVirtual(sec * 1000);
-      const own = { ...r, dispatch: (tool: string, input: unknown) =>
-        r.dispatch(tool, withBudget(JSON.parse(JSON.stringify(input ?? null)
-          .replaceAll("demo-bakery", t.client)))) };
+      const own = { ...r, dispatch: async (tool: string, input: unknown) => {
+        const out = await r.dispatch(tool, withNotRead(withBudget(JSON.parse(
+          JSON.stringify(input ?? null).replaceAll("demo-bakery", t.client)))));
+        if (!/"ok":\s*true/.test(out.text)) refusals.push(
+          `${t.artifact} ${tool}: ${out.text.slice(0, 900)}`);
+        return out;
+      } };
       return await inner(t).run(own as never);
     } finally {
       c.inside -= 1; seen.delete(t.id);
@@ -84,6 +90,23 @@ export function standIn(clock: ReturnType<typeof speedClock>,
         at, end: clock.ms(), sec });
     }
   } };
+}
+
+/** What a model does when a dossier is refused for want of a source
+ * that reads the linked platform: it writes "figures not read" for the
+ * platform and keeps the open item that brings the strategist back. */
+const NOT_READ = "figures not read: no source connected";
+const ITEM = "read the leaders' figures when a source is connected";
+function withNotRead(input: unknown) {
+  const d = (input as { document?: { envelope?: { artifact?: string;
+    openItems?: unknown[] }; body?: { competitors?: { leaders?:
+    Record<string, unknown> } } } })?.document;
+  const L = d?.body?.competitors?.leaders;
+  if (d?.envelope?.artifact !== "research-dossier" || !L) return input;
+  L["notRead"] = [{ platform: "instagram", line: NOT_READ }];
+  (d.envelope.openItems ??= []).push({ item: ITEM,
+    owner: "marketing-strategist" });
+  return input;
 }
 
 /** The client's media budget, which a person gives at set-up: put in
@@ -214,4 +237,43 @@ async function plan(h: ProdHost, svc: Parameters<typeof answerPeople>[1],
   if (a.ok) await svc.plan.settle(h.pg.capabilities.billing,
     { client, period });
   return a.ok ? 1 : 0;
+}
+
+export const T0 = Date.UTC(2026, 11, 7, 6);
+export const OP = { userId: "u-op", name: "Op", role: "operator" };
+export const OWNER = { userId: "u-owner", name: "Owner", role: "client-owner" };
+const own = (c: string, name: string, extra: object = {}) =>
+  ({ ...marketingFixture(name), client: c, ...extra });
+
+/** The step a real client takes after sign-up: links a publishing
+ * account (here the demo Instagram) and so gives the platform's
+ * capability rows. Without it no platform carries content, the content
+ * service is out of scope and no calendar is ever made. */
+async function linkPlatform(h: ProdHost, c: string) {
+  for (const row of marketingDemoCapabilities({})
+    .filter((x) => x.platform === "instagram")) {
+    const w = await h.ports.store.create(c, "capability", row);
+    if (!w.ok) throw new Error(`${c} capability: ${w.message}`);
+  }
+  const w = await h.ports.store.create(c, "connection", { client: c,
+    platform: "instagram", wayIn: "operator-app", state: "linked",
+    secretRef: "secret:demo:instagram-0001", accountLabelData: "demo",
+    consents: [], updatedAt: new Date(T0).toISOString() } as never);
+  if (!w.ok) throw new Error(`${c} connection: ${w.message}`);
+}
+
+export async function setUp(h: ProdHost, c: string) {
+  const rec = own(c, "period-budget") as unknown as { period: string };
+  for (const [col, r] of [["period-budget", rec],
+    ["content-choice", own(c, "content-choice")],
+    ["scope", own(c, "scope", { period: rec.period })],
+    ["settings", own(c, "client-settings")],
+    ["profile", own(c, "client-profile")]] as const) {
+    const w = await h.ports.store.create(c, col, r as never);
+    if (!w.ok) throw new Error(`${c} ${col}: ${w.message}`);
+  }
+  await linkPlatform(h, c);
+  const o: any = await h.openClient(c, OWNER);
+  if (!o.ok) throw new Error(`${c}: ${o.message}`);
+  return rec.period;
 }
