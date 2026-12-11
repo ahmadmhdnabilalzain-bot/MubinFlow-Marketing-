@@ -149,6 +149,12 @@ Frameworks:
   effect is known by a GSAP name, or a client site uses GSAP.
 - [3D asset rules](frameworks/3d-asset-rules.md): read before any model,
   texture or environment goes on a page.
+- [Video-led pages](frameworks/video-led-pages.md): read for a hero
+  loop, a scrubbed clip, offline renders, or reduced-motion video.
+- [Scene craft](frameworks/scene-craft-techniques.md): read before a
+  live 3D page: canvas, shaders, sound, device tiers, loaders.
+- [Page patterns](frameworks/page-patterns-from-teardown.md): read for
+  a sticky bar, snap carousel, big numerals, collage, locale twin.
 - [Colour tokens](frameworks/colour-tokens-oklch.md): read to build
   light and dark colours from the client's colours.
 - [Scene fallbacks and RTL](frameworks/scene-fallbacks-and-rtl.md): read
