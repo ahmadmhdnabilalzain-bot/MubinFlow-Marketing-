@@ -9,3 +9,7 @@ export { signature } from "./signature";
 export { sections, allText } from "./content";
 export * as idml from "./idml";
 export { LABELS, arabicLines, type ArabicLine } from "./labels";
+export { bilingualProfile, type Profile } from "./takumi-profile";
+export { cardPdf, cardPng, letterheadPdf } from "./takumi-cards";
+export { withBleedAndMarks } from "./takumi-print";
+export { justify, justifyParagraph, TATWEEL } from "./kashida";
