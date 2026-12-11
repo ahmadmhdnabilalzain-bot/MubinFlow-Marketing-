@@ -40,8 +40,9 @@ One approver signs it. Fields:
 
 "Search before drawing" carries the cliché list, the default that
 was named and why it was left, and a line on the concepts written
-and the three built. Then two routes, recommended first. Each
-route:
+and the three built. Then "Built and dropped": the three marks
+built by name, the one dropped, and why. Then exactly two routes,
+recommended first. Each route:
 
 - Idea in one sentence: what the mark is, what it says, and where
   the idea was found.
@@ -49,11 +50,13 @@ route:
 - Arabic and Latin pairing: route chosen (typeset, customised,
   custom), style, lockup orders, numerals.
 - Colour set: palette, pairs and ratios, the flat twin.
-- At-size tests: the document records 16, 32, 64, 512 and 2048
-  pixels; the test sheet (16, 24, 32, 80 px, one colour, reversed,
-  blurred, shelf) is attached.
+- At-size tests: the document records 16, 24, 32 and 80 pixels,
+  then the views block: one colour, reversed, blurred and shelf,
+  each with whether it holds and a note. The test sheet is
+  attached. (Icon sizes for a build, 192 and 512, are the file
+  matrix's business, not this document's.)
 - The weakest point, stated plainly.
-- Two to four mock-ups (card, sign, app icon, avatar).
+- Two or three mock-ups (card, sign, app icon, avatar).
 
 Then: the recommendation with its reason; the checks run; the
 attested-usage sheet; the single choice asked of the client; open

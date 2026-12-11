@@ -46,6 +46,29 @@ a person checked anything.
 
 Built: 1 row. Partly built: 12. Not built: 3. Rows: 16.
 
+## Where the pack now teaches each row
+
+The pack shows two routes, built from three marks with one dropped.
+Its `logo-routes` entry records the three built and the one dropped,
+tests 16, 24, 32 and 80 px, and adds the views block (one colour,
+reversed, blurred, shelf). Manifest icon sizes (192, 512) belong to
+the file matrix.
+
+- L01, L12: `playbooks/write-the-concepts.md`, `read-the-field.md`,
+  `frameworks/judging-a-mark.md`, `beyond-the-literal.md`.
+- L02, L03: `frameworks/construction-and-grids.md`,
+  `optical-correction.md`, `playbooks/build-two-routes.md`.
+- L04, L13, L16: `frameworks/lettering-and-letterforms.md`,
+  `arabic-lettering.md`, `arabic-calligraphic-styles.md`.
+- L05: `frameworks/arabic-latin-pairing.md`, `arabic-latin-matching.md`,
+  `bilingual-lockup-small.md`.
+- L06: `playbooks/size-test-sheet.md`, `frameworks/marks-that-scale.md`.
+- L07: `frameworks/monograms.md`.
+- L08, L14: `frameworks/colour-and-print.md`.
+- L09, L11: `frameworks/logo-system.md`, `file-matrix.md`.
+- L10: `playbooks/short-guidelines.md`.
+- L15: `playbooks/present-the-routes.md`, `run-the-one-revision.md`.
+
 ## Rows
 
 ### L01. Brief to concept
@@ -149,8 +172,8 @@ Built: 1 row. Partly built: 12. Not built: 3. Rows: 16.
 
 - Mastery: a mark holds at 16 px and on a stamp; detail is dropped
   by rule, and a smaller version exists if the full one fails.
-- Proof task: render the mark at 16, 24, 32 and 96 px and list lost
-  detail.
+- Proof task: render the mark at 16, 24, 32 and 80 px, then one colour,
+  reversed, blurred and on a shelf, and list lost detail.
 - Measured by: packages/brand-kit legibility check; vector-kit small
   size check (planned).
 - Pass line: strokes and gaps at least 1 px at the smallest stated
