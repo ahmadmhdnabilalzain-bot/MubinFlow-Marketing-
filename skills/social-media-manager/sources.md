@@ -131,7 +131,8 @@ page was opened.
 - supports: Index 2025, Pulse
 
 ## S15
-- title: Influencer Marketing Benchmark Report 2026
+- title: Influencer Marketing Benchmark Report 2026 (not the creative
+  director pack's S15, a TikTok help page)
 - publisher: Influencer Marketing Hub
 - url: https://influencermarketinghub.com/influencer-marketing-benchmark-report/
 - published: 2026-05-04

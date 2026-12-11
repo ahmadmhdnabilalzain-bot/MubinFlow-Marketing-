@@ -107,6 +107,9 @@ Slide 1 holds the whole promise; slide 2 holds a second, different
 hook in case the carousel is shown again from a later slide. See
 [format by KPI](format-by-kpi.md) for the unverified claim.
 
+Brand timing: see [distinctive assets][da]. For a hero piece, the
+five-part hero story test is in [the hero story test][own].
+
 ## Worked mini-example
 
 Sahaab Skin Clinic, a reel about sunscreen in Dubai summer. Weak hook:
@@ -117,5 +120,6 @@ reapplication and indoor light, and the caption states it is general
 information, not a diagnosis.
 
 [da]: ../../creative-director/frameworks/distinctive-assets.md
+[own]: ../../creative-director/frameworks/ownable-idea-and-hero-story.md
 [hl]: ../../copywriter/frameworks/verbal-hooks-retention.md
 [pn]: ../../creative-director/frameworks/platform-native-creative.md
