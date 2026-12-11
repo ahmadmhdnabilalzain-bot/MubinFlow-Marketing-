@@ -27,8 +27,9 @@ Verified: 2026-12-10
 6. **Plan the thumb zone.** Primary action in the lower half of a
    phone screen, as a fixed bar only if it never covers the form or
    the consent banner. [judgment]
-7. **Test at the extremes.** 320 px wide, 200% text, landscape, a 1440
-   desktop, and a foldable-width 700 px.
+7. **Look at eight widths.** Render and look at 320 to 1920 px in
+   both languages ([eight widths](../playbooks/eight-widths.md));
+   add 200% text and landscape on a phone.
 
 ## Numbers that decide pass or fail
 
