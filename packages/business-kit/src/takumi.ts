@@ -63,3 +63,15 @@ export async function htmlToPng(html: string, fonts: FontData[],
   return r.render(node, { width: widthPx, height: heightPx,
     devicePixelRatio: scale, format: "png", css });
 }
+
+/** The height the HTML needs at this width, in CSS px, when its own
+ *  fixed height is taken off: more than the page means it overflows. */
+export async function measureHeight(html: string, fonts: FontData[],
+  widthPx: number): Promise<number> {
+  const r = new Renderer();
+  for (const f of fonts) await r.registerFont(f.data);
+  const open = html.replace(/height:[\d.]+px;/, "");
+  const { node, css } = fromHtml(open);
+  const m = await r.measure(node, { width: Math.round(widthPx), css });
+  return m.height;
+}

@@ -21,7 +21,21 @@ function mark(id: Identity, v: View, hPx: number): string {
   return svgOf(k.items, k.width, hPx);
 }
 
-export function cardHtml(id: Identity, v: View, i: number): string {
+export type CardQr = { svg: string; sideMm: number };
+
+/** The QR as an inline SVG sized in CSS px, in the corner opposite
+ *  the text. */
+function qrBox(v: View, q: CardQr): string {
+  const px = Math.round(pxOfMm(q.sideMm)), at = pxOfMm(5);
+  const side = v.dir === "rtl" ? "left" : "right";
+  const svg = q.svg.replace(/ width="[\d.]+" height="[\d.]+"/,
+    ` width="${px}" height="${px}"`);
+  return `<div style="position:absolute;bottom:${at}px;${side}:${at}px;` +
+    `width:${px}px;height:${px}px;display:flex">${svg}</div>`;
+}
+
+export function cardHtml(id: Identity, v: View, i: number,
+  qr?: CardQr): string {
   const t = tokensOf(id), p = v.people[i]!;
   const side = v.dir === "rtl" ? "right" : "left";
   const [w, h] = CARD_MM.map(pxOfMm) as [number, number];
@@ -37,7 +51,7 @@ export function cardHtml(id: Identity, v: View, i: number): string {
     `<div style="font-size:15px;color:${t.primary};margin-top:14px">` +
     `${esc(p.name)}</div>` +
     `<div style="font-size:10px;margin-bottom:8px">${esc(p.title)}</div>` +
-    `${rows}</div>`;
+    `${rows}${qr ? qrBox(v, qr) : ""}</div>`;
 }
 
 export function letterheadHtml(id: Identity, v: View): string {
@@ -61,9 +75,9 @@ export function letterheadHtml(id: Identity, v: View): string {
 }
 
 export async function cardPdf(id: Identity, v: View,
-  i: number): Promise<Uint8Array> {
+  i: number, qr?: CardQr): Promise<Uint8Array> {
   const t = tokensOf(id);
-  return htmlToPdf(cardHtml(id, v, i), fontsFor(t.body, t.heading),
+  return htmlToPdf(cardHtml(id, v, i, qr), fontsFor(t.body, t.heading),
     CARD_MM[0], CARD_MM[1]);
 }
 

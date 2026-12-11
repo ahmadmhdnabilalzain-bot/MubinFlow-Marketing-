@@ -25,6 +25,8 @@ export async function withBleedAndMarks(art: Uint8Array,
       height: h + 2 * b, color: rgb(channel(paperHex, 1),
         channel(paperHex, 3), channel(paperHex, 5)) });
     sheet.drawPage(emb, { x: s, y: s });
+    sheet.setTrimBox(s, s, w, h);
+    sheet.setBleedBox(s - b, s - b, w + 2 * b, h + 2 * b);
     cropMarks(sheet, s, w, h);
   }
   return Buffer.from(await out.save());

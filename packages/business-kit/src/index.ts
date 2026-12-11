@@ -1,5 +1,5 @@
 export { buildBusinessKit, writeBusinessKit, type BusinessKit,
-  type Input } from "./kit";
+  type Input, type Writer } from "./kit";
 export { KitRefused, parseSheet, sheetSchema, type DataSheet, type Lang,
   type Sector, type Status } from "./types";
 export { viewOf, sheetGaps, type View } from "./gate";
