@@ -225,7 +225,7 @@ describe("signoff_decide", () => {
   });
 });
 
-describe("piece_make", "piece_post", "release_request", () => {
+describe("release_request", () => {
   const pickClass = (kind: string): string => {
     const c = MARKETING_ACTION_CLASSES.find(
       (x: { kind: string }) => x.kind === kind);
