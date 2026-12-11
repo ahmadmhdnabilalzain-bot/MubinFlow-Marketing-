@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { pages } from "./demo-pages";
+import { scenePages } from "./demo-scenes";
 import { makeGlb } from "./make-glb";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -25,11 +26,12 @@ function video(file: string): void {
 export async function buildDemo(): Promise<string> {
   mkdirSync(OUT, { recursive: true });
   await build({
-    entryPoints: [join(root, "demo", "main.ts")], outdir: OUT,
+    entryPoints: [join(root, "demo", "main.ts"),
+      join(root, "demo", "scenes.ts")], outdir: OUT,
     bundle: true, format: "esm", splitting: true, minify: true,
     target: "es2022", platform: "browser", logLevel: "error",
   });
-  for (const [n, html] of Object.entries(pages)) {
+  for (const [n, html] of Object.entries({ ...pages, ...scenePages })) {
     writeFileSync(join(OUT, n), html);
   }
   writeFileSync(join(OUT, "poster.svg"), POSTER);

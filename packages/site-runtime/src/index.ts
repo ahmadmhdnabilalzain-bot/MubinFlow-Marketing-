@@ -19,3 +19,22 @@ export {
   FRAGMENT, VERTEX, gradientCss, mountShaderBg, type ShaderBg,
 } from "./shader-bg";
 export { mountHero, type Hero, type HeroOptions } from "./hero3d";
+
+// WR1: 3D scenes
+export {
+  chooseForm, FrameMeter, qualityFor, type Form, type FormChoice, type Quality,
+} from "./scenes/form";
+export { mountBlock, type Block, type Built, type Ctx } from "./scenes/mount";
+export {
+  BUDGET, mountTurntable, type TurntableOptions,
+} from "./scenes/turntable";
+export { mountParticles, type ParticleOptions } from "./scenes/particles";
+export { glassSettings, mountGlass, type GlassOptions } from "./scenes/glass";
+export {
+  DEFAULT_PATH, mountCameraPath, type PathOptions,
+} from "./scenes/camera-path";
+export { mountGrid, type GridOptions } from "./scenes/grid";
+export {
+  pathPoint, sectionProgress, withinBudget, type Vec3,
+} from "./scenes/math";
+export { shapePoints, scatter, type ShapeName } from "./scenes/shapes";

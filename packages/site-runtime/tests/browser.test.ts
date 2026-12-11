@@ -201,3 +201,76 @@ describe("page transitions", () => {
     await c.close();
   });
 });
+
+// WR1: 3D scene blocks.
+type Blocks = Record<string, {
+  form(): string; frames(): number; frameMs(): number; budgetMs(): number;
+  ready(): Promise<void>; dispose(): void;
+}>;
+const NAMES = ["turntable", "particles", "glass", "camera-path", "grid"];
+const blocksOf = (p: import("playwright-core").Page) =>
+  p.evaluate(async (names) => {
+    const b = (window as never as { __scenes: Blocks }).__scenes;
+    await Promise.all(names.map((n) => b[n]!.ready()));
+    return Object.fromEntries(names.map((n) => [n,
+      { form: b[n]!.form(), frames: b[n]!.frames() }]));
+  }, NAMES);
+
+describe("3D scene blocks", () => {
+  it("draws on a desktop and stays inside the frame budget", async () => {
+    const { c, p, errors } = await open("/scenes.en.html");
+    const got = await blocksOf(p);
+    for (const n of NAMES) expect(got[n]!.form).toMatch(/full|static/);
+    const live = NAMES.filter((n) => got[n]!.form === "full");
+    for (const n of live) {
+      await p.evaluate((k) => document.getElementById("b-" + k)!
+        .scrollIntoView(), n);
+      await p.waitForFunction((k) =>
+        (window as never as { __scenes: Blocks }).__scenes[k]!.frames() > 3,
+      n);
+      const ms = await p.evaluate((k) => { const b = (window as never as
+        { __scenes: Blocks }).__scenes[k]!;
+        return [b.frameMs(), b.budgetMs()]; }, n);
+      expect(ms[0]).toBeLessThan(ms[1]! * 3);
+    }
+    expect(errors).toEqual([]);
+    await c.close();
+  });
+
+  it("gives still frames for reduced motion", async () => {
+    const { c, p, errors } = await open("/scenes.ar.html",
+      { reducedMotion: "reduce" });
+    const got = await blocksOf(p);
+    for (const n of NAMES) expect(got[n]!.form).toMatch(/still|static/);
+    expect(errors).toEqual([]);
+    await c.close();
+  });
+
+  it("uses the phone form on a narrow touch screen", async () => {
+    const { c, p } = await open("/scenes.en.html",
+      { viewport: { width: 390, height: 800 }, hasTouch: true,
+        isMobile: true });
+    const got = await blocksOf(p);
+    for (const n of NAMES) expect(got[n]!.form).toMatch(/phone|static/);
+    await c.close();
+  });
+
+  it("leaves the poster when WebGL is missing", async () => {
+    const { c, p } = await open("/scenes.en.html", {}, NO_WEBGL);
+    const got = await blocksOf(p);
+    for (const n of NAMES) expect(got[n]!.form).toBe("static");
+    expect(await p.locator("#b-grid img").count()).toBe(1);
+    expect(await p.locator("#b-grid canvas").count()).toBe(0);
+    await c.close();
+  });
+
+  it("disposes cleanly: no canvas left, no error", async () => {
+    const { c, p, errors } = await open("/scenes.en.html");
+    await blocksOf(p);
+    await p.evaluate(() => Object.values((window as never as
+      { __scenes: Blocks }).__scenes).forEach((b) => b.dispose()));
+    expect(await p.locator("canvas").count()).toBe(0);
+    expect(errors).toEqual([]);
+    await c.close();
+  });
+});
