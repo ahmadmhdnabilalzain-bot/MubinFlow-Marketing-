@@ -67,3 +67,10 @@ Severity rules (outside the block):
 - Amber: a risk to a date or a result with a recovery plan, or a dispute between
   roles after one conversation.
 - No blame in the note. Update it when facts change and raise the version.
+- Cover: in Open items, the decision row names who decides, how they are
+  reached and the hour the note must be read by; when that person cannot
+  be reached, name the next person who may decide, or write "contain
+  only", and the call you will hold.
+- Cap and evidence: in Known and unknown, quote the liability wording and
+  its figure, say "no lawyer has read it for this event" when true, and
+  say where the evidence copies are kept.

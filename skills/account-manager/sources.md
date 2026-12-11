@@ -328,3 +328,25 @@ Every source used in this pack, retrieved on the date shown.
 - tier: P
 - supports: an account-level administrator deletes users; the last
   administrator cannot delete themselves
+## S41
+- title: Licensing for advertising content on social media (Mawthoq)
+- publisher: General Authority of Media Regulation, Saudi Arabia
+- url: https://gmedia.gov.sa/en/services/licensing-for-providing-advertising-content-through-social-media-platforms-trusted
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: a licence is needed to provide advertising content on social
+  platforms; conditions include account description and ownership proof
+  and any other authority's approval; the fee, term and processing time
+  are held in the gcc-markets pack
+
+## S42
+- title: Standards for Medical Advertisement Content on Social Media v1.1
+- publisher: Dubai Health Authority
+- url: https://www.dha.gov.ae/uploads/042022/Standards%20for%20Medical%20Advertisement%20Content%20in%20Social%20Media2022433965.pdf
+- published: 2022-08-03
+- retrieved: 2026-12-11
+- tier: P
+- supports: medical advertising content on social media falls under the
+  health regulator's standards; approval and claims are for the
+  regulator and the licensed facility, not the agency

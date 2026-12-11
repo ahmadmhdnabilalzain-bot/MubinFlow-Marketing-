@@ -110,6 +110,10 @@ Playbooks:
   become assets and when assets are delivered.
 - [Offboarding](playbooks/offboarding.md): read when a client pauses,
   cancels or leaves: open work, money, access, files, data, last report.
+- [Regulated launch](playbooks/regulated-launch.md): read when a fixed
+  launch carries claims that need approval; verdicts, critical path.
+- [Roster review](playbooks/roster-review.md): read when a new sponsor
+  or a review asks for a lower fee, notice, ownership or reporting.
 - [Partnerships and GCC programmes](playbooks/partnerships-and-gcc.md): read
   for multi-market accounts, sponsorship and ministry work; see also
   [gcc-markets](../gcc-markets/SKILL.md).
@@ -154,6 +158,9 @@ Examples:
 - [Home care account plan](examples/account-plan-daleel.md): an `account-plan`.
 - [Coffee roaster escalation](examples/escalation-rimal.md): an `escalation`.
 - [Advisory change order](examples/change-order-tharwa.md): a `change-order`.
+- [Clinic launch verdicts](examples/regulated-launch-marjan.md): a
+  regulated launch.
+- [Auto group roster review](examples/roster-review-dunes.md): a review.
 - [Roaster work request](examples/work-request-rimal.md): a `work-request`.
 - [Roaster recommendation](examples/agency-recommendation-rimal.md): the
   `agency-recommendation`.
@@ -172,6 +179,8 @@ Checklists, context:
 - [Dashboard review](checklists/dashboard-review.md): read for dashboards.
 - [Social assessment](checklists/signoff-assessment-social.md): read to sign it.
 - [Recommendation](checklists/recommendation-checks.md): read before review.
+- [Asset verdicts](checklists/asset-verdicts.md): read before a launch
+  with claims; live, held or returned for each asset.
 - [Brief coverage](checklists/brief-coverage.md): read before sign-off of a
   set; every service the brief asked for has a plan.
 - [Client-facing pages](checklists/client-facing-pages.md): read before any

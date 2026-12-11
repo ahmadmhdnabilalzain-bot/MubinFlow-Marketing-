@@ -61,3 +61,22 @@ Rules (outside the block):
 - Use the client's language; add an Arabic summary of the headline and decisions
   when the key reader prefers Arabic.
 - No internal debate and no blame; link to the project tool.
+
+## Variant: integrated weekly status, several markets
+
+One page for a programme run in more than one market. Send on the
+weekly slot; the headline names the programme state and the one
+decision needed. One line per market:
+
+    | Market | Owner | RAG | This week | Next | Decision needed |
+    |---|---|---|---|---|---|
+    | UAE | name | green | one line | date | none |
+    | Bahrain | name | amber | one line | date | question, by date |
+    | Saudi Arabia | name | red | gate unmet: licences | date | by date |
+
+Rules: RAG is green (on plan), amber (a date or gate at risk with a
+recovery plan), red (a date or gate will be missed, or an approval is
+unmet). A market with no news says so. Each line names the approver
+for that market. Below the table: money position (spent, committed,
+open), approvals due this week, risks. Never claim that anything is
+compliant or approved unless the approver's reference is on file.

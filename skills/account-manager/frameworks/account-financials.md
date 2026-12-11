@@ -72,6 +72,65 @@ Three months of flags: show the client the hours by task, the extras,
 and three options (reduce scope, re-price, phase). Go through the
 Managing Director; present with the data, in writing.
 
+## Cost to serve, floor and option arithmetic
+
+Use before any price talk. Inputs: fee per month (ex VAT), hours per
+month, internal cost per hour, rate card per hour.
+
+1. Cost to serve = hours x cost per hour.
+2. Margin = fee less cost; margin per cent = margin / fee.
+3. Effective rate = fee / hours; gap to card = 1 less rate / card.
+4. Floor fee = cost / (1 less the target margin). Target margin comes
+   from the agency-economics framework; 20 per cent is used below.
+5. For each option: new fee, new hours, cost, margin, effective rate.
+
+Worked example (invented): fee AED 62,000, 215 hours, cost AED 190,
+card AED 320.
+- Cost 215 x 190 = AED 40,850; margin AED 21,150 (34 per cent);
+  effective rate AED 288 (10 per cent below the card).
+- 25 per cent off: fee AED 46,500; margin AED 5,650 (12 per cent);
+  rate AED 216 (32 per cent below the card). Below the floor.
+- Floor at 20 per cent margin: 40,850 / 0.8 = AED 51,063, shown as
+  "near AED 51,000". Shown to the Managing Director only.
+- Trade: 185 hours at AED 52,700 (15 per cent off): cost AED 35,150;
+  margin AED 17,550 (33 per cent); rate AED 285. The hours fall
+  because reporting and call cadence change; the fee falls because the
+  hours do. A discount with the same hours is a gift.
+- Term trade: a lower fee for 24 months needs the floor to hold for
+  the whole term; add a rate review at month 12.
+
+The Managing Director prices; you bring the sums and the trades.
+
+## Contract before booking, float and deposits
+
+Media is booked against a signed schedule, never against a promise.
+
+1. **Contract first**: nothing is booked in the agency's name before
+   the contract and a purchase order, or a signed letter of intent and
+   a signed media schedule, exist.
+2. **Float**: the agency pays media owners before the client pays the
+   agency. Exposure = booking deposit + balance due before the first
+   invoice is paid. Compare it with the Managing Director's float
+   limit for that client. Over the limit, the Managing Director
+   decides in writing; the account manager never does.
+3. **Exposure example** (invented): media AED 5.8 million; owners
+   want 40 per cent on booking = AED 2.32 million against a float
+   limit of AED 300,000. Add: the client's purchase order comes three
+   to six weeks after signature; payment is 90 days after invoice.
+   Signature on 2027-01-29 puts the PO between Fri 2027-02-19 and Fri
+   2027-03-12, and cash after that.
+4. **Routes that keep the agency out of the float**, in order: the
+   client signs the insertion orders itself; the client pays deposits
+   direct to the owners; a signed letter of intent plus a signed
+   schedule lets the owner hold; a short written hold extension from
+   each owner; a smaller first booking inside the limit.
+5. **Client-signed insertion orders**: the client's authorised
+   signatory signs; the order names the client as the buyer; the
+   agency is its agent for placement only; the schedule, payment
+   dates and cancellation terms are attached.
+6. **Deposits**: who pays, to whom, by when, and whether refundable.
+   Record each in the billing calendar with the purchase order.
+
 ## Worked example: Daleel Home Care, April
 
 Fee AED 9,000 ex VAT (assumed for this example); hours 41; effective
