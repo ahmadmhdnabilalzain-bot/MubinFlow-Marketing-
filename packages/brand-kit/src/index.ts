@@ -5,6 +5,7 @@ export { layout, lockupNames, type Lockup } from "./lockups";
 export { lockupSvg } from "./svg";
 export { contrast } from "./colour";
 export { loadRegistry } from "./fonts";
+export { masterFor, pickMaster } from "./masters";
 export type { Check } from "./checks";
 export { shape, fontRecord, type Shaped } from "./fonts";
 export { place, type Cmd } from "./geometry";

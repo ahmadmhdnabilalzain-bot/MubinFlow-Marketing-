@@ -20,6 +20,7 @@ Options:
                                 instead of the `?lang=ar` switch
     --no-throttle               skip the throttled phone runs
     --no-video  --frames n  --out dir
+    --chromium-args "<args>"   extra browser arguments
 
 Every run also drives a click, a key press and (on the phone) a tap,
 and reads event timing (durationThreshold 16 ms) to report Interaction
@@ -31,6 +32,19 @@ the unthrottled numbers. Run ids carry the page: `phone-ar-book`,
 `phone-ar-book-throttled`. `pack.json` has `runs` and `throttled`.
 
 No request leaves the machine: every non-local address is aborted.
+Browser arguments: `--chromium-args "<args>"` (or the environment
+variable `SITE_JUDGE_CHROMIUM_ARGS`) is added to the browser launch,
+after the defaults. A WebGPU build can be judged without a wrapper:
+
+    --chromium-args "--enable-unsafe-webgpu --enable-features=Vulkan
+      --use-vulkan=swiftshader --use-angle=vulkan
+      --enable-unsafe-swiftshader"
+
+WebGPU bytes are the sizes asked of `createBuffer` and `createTexture`
+(texture size is width, height, layers and an approximate bytes per
+pixel, with mip levels added); the sheet shows them beside the WebGL
+upload size, with the buffer and texture counts under the 3D heading.
+
 WebGL size is the bytes the page uploads (buffers, textures), an
 estimate, not driver memory. Frame rate under software GL is lower than
 on a phone: read it as a comparison between builds.

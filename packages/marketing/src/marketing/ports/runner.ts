@@ -19,7 +19,9 @@ export interface MarketingToolHost {
 
 /** Why Runner refused. */
 export type MarketingRunnerCode =
-  | "invalid-input" | "client-mismatch" | "no-script" | "unavailable";
+  | "invalid-input" | "client-mismatch" | "no-script" | "unavailable"
+  /** The run never left the queue: no run exists, nothing failed. */
+  | "not-started";
 
 /** Runs agents. */
 export interface MarketingRunner {

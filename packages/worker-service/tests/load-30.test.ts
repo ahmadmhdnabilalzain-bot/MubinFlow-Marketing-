@@ -13,12 +13,13 @@ import { freshDb, host } from "../../host-prod/tests/kit";
 import {
   hostServices, serviceHost, serviceJobs,
 } from "../../host-prod/src";
+import { releaseBudgetHeld } from "../../host-prod/src/budget";
 import { createService } from "../src";
 import { readWork } from "../src/work";
 import { memoryRecords } from "../src/records";
 import {
-  answerPeople, drawSeconds, refusals, knowTask, seeded, speedClock,
-  standIn, timed,
+  answerPeople, drawSeconds, refusals, knowTask, OP, OWNER, seeded,
+  setUp, speedClock, standIn, T0, timed,
   type Counters,
 } from "./load-kit";
 import { summarise } from "./load-report";
@@ -28,27 +29,6 @@ const N = Number(process.env.LOAD_CLIENTS ?? 30);
 const SPEED = Number(process.env.LOAD_SPEED ?? 40);
 const SLOTS = Number(process.env.LOAD_SLOTS ?? 4);
 const PROCS = Number(process.env.LOAD_PROCS ?? 1);
-const T0 = Date.UTC(2026, 11, 7, 6);
-const OP = { userId: "u-op", name: "Op", role: "operator" };
-const OWNER = { userId: "u-owner", name: "Owner", role: "client-owner" };
-const own = (c: string, name: string, extra: object = {}) =>
-  ({ ...marketingFixture(name), client: c, ...extra });
-
-async function setUp(h: Awaited<ReturnType<typeof host>>, c: string) {
-  const rec = own(c, "period-budget") as unknown as { period: string };
-  for (const [col, r] of [["period-budget", rec],
-    ["content-choice", own(c, "content-choice")],
-    ["scope", own(c, "scope", { period: rec.period })],
-    ["settings", own(c, "client-settings")],
-    ["profile", own(c, "client-profile")]] as const) {
-    const w = await h.ports.store.create(c, col, r as never);
-    if (!w.ok) throw new Error(`${c} ${col}: ${w.message}`);
-  }
-  const o: any = await h.openClient(c, OWNER);
-  if (!o.ok) throw new Error(`${c}: ${o.message}`);
-  return rec.period;
-}
-
 describe.skipIf(!ON)("thirty clients at once", () => {
   it("runs them to the content calendar and reports", async () => {
     const clock = speedClock(T0, SPEED);
@@ -85,7 +65,11 @@ describe.skipIf(!ON)("thirty clients at once", () => {
     const loops = services.flatMap((s, i) => [
       runWorker({ db: h.db, now: h.time.ms, handlers: h.queue.handlers,
         id: `worker-${i}`, slots: SLOTS, idleMs: 100,
+        budgetFallback: h.config.queue.dailyBudgetMicros,
         settings: h.queue.settings }, stop.signal),
+      (async () => { while (!stop.signal.aborted) {
+        await releaseBudgetHeld(h);
+        await new Promise((f) => setTimeout(f, 1000)); } })(),
       (async () => { while (!stop.signal.aborted) {
         reports.push(await s.tick());
         await new Promise((f) => setTimeout(f, 500)); } })()]);
@@ -116,6 +100,34 @@ describe.skipIf(!ON)("thirty clients at once", () => {
           x.record.envelope.clientApproval ? "+ca" : ""}`).join(" "));
         progress("STEPS " + JSON.stringify(((await readWork(h.ports as never,
           ids[0]!, periods.get(ids[0]!)!)) as any).work?.waiting));
+        { const w0: any = (await readWork(h.ports as never, ids[0]!,
+            periods.get(ids[0]!)!) as any).work;
+          const { marketingStepsOf, marketingTriggers } = await import(
+            "@payroll/marketing/marketing");
+          const st: any = marketingStepsOf(w0.view, await marketingTriggers(
+            h.ports.store as never, w0.view));
+          progress("BLOCKED " + JSON.stringify((st.blocked ?? []).map(
+            (b: any) => `${b.artifact}: ${b.why}`)).slice(0, 3000));
+          progress("LEVEL " + JSON.stringify({ level: w0.view.level,
+            hold: w0.view.hold, scope: w0.view.scope })); }
+        { const tl: any = await h.ports.store.list(ids[0]!, "task");
+          const rl: any = await h.ports.store.list(ids[0]!, "agent-run");
+          progress("TASKS " + (tl.records ?? []).map((x: any) =>
+            `${x.record.artifact}:${x.record.state ?? x.record.status}`)
+            .join(" "));
+          progress("RUNS " + JSON.stringify((rl.records ?? []).map(
+            (x: any) => [x.record.artifact ?? x.record.task,
+              x.record.state ?? x.record.status, x.record.outcome ??
+              x.record.reason ?? x.record.stopped])).slice(0, 1500)); }
+        { const tl: any = await h.ports.store.list(ids[0]!, "task");
+          const rl: any = await h.ports.store.list(ids[0]!, "agent-run");
+          const bad = (tl.records ?? []).filter((x: any) =>
+            x.record.state === "blocked" || x.record.status === "blocked");
+          progress("BLOCKEDTASKS " + JSON.stringify(bad.map(
+            (x: any) => x.record)).slice(0, 2500));
+          progress("FAILEDRUNS " + JSON.stringify((rl.records ?? []).filter(
+            (x: any) => x.record.state === "failed" || x.record.status
+              === "failed").map((x: any) => x.record)).slice(0, 2500)); }
         progress("LAST " + JSON.stringify(reports.at(-1)?.waiting));
         progress(`refused ${[...new Set(refusals)].slice(0, 2).join(" | ")}\n`
           + `runs ${counters.runs.length} calendars ${done()} `
@@ -126,6 +138,13 @@ describe.skipIf(!ON)("thirty clients at once", () => {
     }
     stop.abort();
     await Promise.all(loops);
+    const got = new Set(counters.runs.filter((x) =>
+      x.artifact === "content-calendar").map((x) => x.client));
+    const held = await h.db.query("select client, held_reason, "
+      + "count(*) n from queue_units where state <> 'done' "
+      + "group by 1, 2");
+    progress("MISSING " + JSON.stringify(ids.filter((c) => !got.has(c))));
+    progress("NOTDONE " + JSON.stringify(held.rows));
     const units = await h.db.query("select client, kind, state, "
       + "created_ms, started_ms, finished_ms, attempts, lease_losses "
       + "from queue_units");

@@ -12,13 +12,13 @@
   `docs/handover/2026-12-06-session-summary.md` (the conversation so
   far, the owner's turn on media, what is in flight);
   `LEDGER.md` (every owner decision; later sections override
-  earlier ones; 4ce to 4cw are the newest);
+  earlier ones; 4em to 4eq are the newest);
   `docs/briefs/s3-media-in-flight.md`.
 - The integration branch is `claude/gallant-ptolemy-ow2xx9`. `main` holds
   the work: the lead opens a pull request from the integration
   branch and merges it once its own checks and the pull request's
-  quick check pass (`LEDGER.md` 4bb, 4co). Pull request 6 is the
-  current one; after a merge the integration branch is moved forward
+  quick check pass (`LEDGER.md` 4bb, 4co). Pull request 9 is the
+  next one; after a merge the integration branch is moved forward
   to `main`.
 - The way of working is in `CLAUDE.md`: a lead session plans, briefs,
   monitors, reviews and merges; Sonnet 5.5 sub-sessions build.
@@ -165,6 +165,39 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
   to limit the sites.
 
 ## Next step
+
+**STATE AT 2026-12-11, MORNING. This block overrides the items
+below where they differ.**
+
+- Main holds rounds 14 to 43 up to pull request 8 (merged). The
+  integration branch adds CS1, SJ3, CS2 and BK1 on top; its pull
+  request is next.
+- Owner decisions since the block below: 4cx to 4eq in `LEDGER.md`.
+  Newest: client zero waits until the build is done (4em); mastery
+  for the web developer and logo designer (4en); websites stronger
+  than the leading site builders combined (4eo); no GSAP, Motion and
+  Lenis by default (4ep); the minimum website standard is the six
+  galleries (4el).
+- Website standard: `skills/quality-reviewer/frameworks/
+  website-standard.md`. Arabic scores 3 only when a person read
+  every word; unread Arabic is a hard stop. No proof site passes
+  yet for that reason alone (scroll story, clinic, law firm, cafe,
+  WebGPU: makers' means 2.7 to 3.2).
+- Logo: the method is in `skills/logo-designer/`, the tools in
+  `packages/vector-kit` (smallSizeCheck widths, gap measure,
+  offsetOutline, matchWeights em) and `packages/brand-kit` (drawn
+  wordmarks, size masters). A private case study (not in the
+  repository) reached 15 of 20 against a pass of 16; the Arabic
+  line holds it at the floor until a person reads it.
+- Load: `packages/worker-service/tests/load-30.test.ts` and
+  `calendar-walk.test.ts`. 30 of 30 clients reach an approved
+  content calendar (speed 400, 4 slots); a run still waiting for a
+  slot is "not started", not failed (CS2, `queue.runWaitMs`).
+- Site judge: INP, several pages, an Arabic path, a throttled phone
+  and `--chromium-args` for WebGPU (`packages/site-judge`).
+- Open owner question: a small paid panel of human judges,
+  including native Gulf Arabic readers, and a stranger test for
+  logos. Recommended yes; nothing with Arabic can pass without it.
 
 **STATE AT 2026-12-10, LATE. This block overrides the items below
 where they differ.**

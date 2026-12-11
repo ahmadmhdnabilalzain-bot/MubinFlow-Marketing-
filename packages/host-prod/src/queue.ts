@@ -153,7 +153,8 @@ export function buildQueue(d: QueueDeps) {
     ...(d.callback ? { callback: d.callback } : {}) });
   const model = d.config.vendors.model;
   return { settings, kinds, bounds, handlers, enqueue: push, tools,
-    runner: queuedRunner(d.db, push, d.now, { tools: RUN }),
+    runner: queuedRunner(d.db, push, d.now, { tools: RUN,
+      waitMs: d.config.queue.runWaitMs }),
     /** The vendor limits and budgets the queue binds the kinds by. */
     init: async () => {
       if (model.on) await setLimits(d.db, limitRowsFor(model.name,
@@ -187,8 +188,11 @@ MarketingRunner {
         return marketingRefuse("unavailable", `the run did not finish: `
           + `${u.state === "held" ? u.heldReason : u.lastCause}`);
       }
-      if (now() > until) return marketingRefuse("unavailable",
-        "the run is still waiting in the queue");
+      if (now() > until) return u && u.startedMs === null
+        ? marketingRefuse("not-started", "the run is still waiting in "
+          + "the queue")
+        : marketingRefuse("unavailable", "the run started and did not "
+          + "finish in time");
       await new Promise((r) => setTimeout(r, o.pollMs ?? 250));
     }
   } };

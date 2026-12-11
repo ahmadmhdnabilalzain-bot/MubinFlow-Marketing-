@@ -5,6 +5,7 @@
 import { type Check, palettePng } from "./checks";
 import { hexToRgb } from "./colour";
 import { markInCircle } from "./art";
+import { masterFor } from "./masters";
 import type { Made } from "./kit-files";
 import { type Image, encodePng, render } from "./raster";
 import { groundHex } from "./svg";
@@ -49,12 +50,12 @@ export function socialFiles(id: Identity): Made[] {
   const out: Made[] = [];
   for (const a of AVATARS) for (const v of SIDES) {
     const ground = groundHex(id, v);
-    const im = render(markInCircle(id, REL, a.px, v), a.px, a.px, a.px,
+    const im = render(markInCircle(id, REL, a.px, v, a.px), a.px, a.px, a.px,
       a.px, ground);
     const png = encodePng(im);
     const path = `social/${id.slug}-${a.platform}-${a.px}-` +
       `${v === "colour" ? "light" : "dark"}.png`;
-    out.push({ path, bytes: png, checks: [
+    out.push({ path, bytes: png, master: masterFor(id, a.px), checks: [
       palettePng(id, path, png, { w: a.px, h: a.px, ground: true }),
       avatarCheck(path, im, ground, a.px)] });
   }

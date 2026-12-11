@@ -1,13 +1,15 @@
 // Favicon and app icon sets from the mark alone.
 import { bbox, place, union } from "./geometry";
 import { layout } from "./lockups";
+import { pickMaster } from "./masters";
 import { type Image, encodePng, render } from "./raster";
 import { groundHex, variantHex } from "./svg";
 import type { Identity } from "./types";
 
 // The mark on the paper colour, centred, with `inset` of the side as
 // margin (a maskable icon keeps its art inside the central 80%).
-export function iconImage(id: Identity, px: number, inset: number): Image {
+export function iconImage(full: Identity, px: number, inset: number): Image {
+  const id = pickMaster(full, px).identity;
   const lk = layout(id, "mark");
   const box = union(lk.items.map((i) => bbox(i.cmds)));
   const side = Math.max(box.x1 - box.x0, box.y1 - box.y0);
@@ -15,9 +17,9 @@ export function iconImage(id: Identity, px: number, inset: number): Image {
   const dx = (1 - (box.x1 - box.x0) * k) / 2 - box.x0 * k;
   const dy = (1 - (box.y1 - box.y0) * k) / 2 - box.y0 * k;
   const layers = lk.items.map((i) => ({
-    cmds: place(i.cmds, k, dx, dy), hex: variantHex(id, i.colour,
+    cmds: place(i.cmds, k, dx, dy), hex: variantHex(full, i.colour,
       "colour") }));
-  return render(layers, 1, 1, px, px, groundHex(id, "colour"));
+  return render(layers, 1, 1, px, px, groundHex(full, "colour"));
 }
 
 export const ICON_SIZES: { name: string; px: number; inset: number }[] = [
