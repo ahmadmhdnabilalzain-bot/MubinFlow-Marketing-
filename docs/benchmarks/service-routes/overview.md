@@ -12,6 +12,8 @@ Files in this folder:
 - `website-route.md`, `logo-route.md`, `profile-kit-route.md`: one
   route each.
 - `host-access-flow.md`: the website host access flow and approvals.
+- `inquiry-and-payment.md`: inquiry, estimate, pay first, change
+  orders, billing files, integration keys (LEDGER 4dw addition).
 - `build-changes.md`: exactly which files the build changes, new
   artifact fields, new action classes, order of work, open decisions.
 
