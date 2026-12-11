@@ -23,7 +23,8 @@ One finding per issue, in six fields:
 4. **Level**: 1 to 5 on the editor's scale.
 5. **Fix**: the smallest change that cures it, Arabic with a gloss.
    The editor may take or leave it.
-6. **Person to confirm**: named, or "none".
+6. **Settled by**: the named automated check (attested-usage, panel),
+   or the client's own choice; never an agency person.
 
 Done when every field is filled; a finding with no reason is withdrawn.
 

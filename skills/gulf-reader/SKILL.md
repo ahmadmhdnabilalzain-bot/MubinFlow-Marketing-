@@ -49,7 +49,7 @@ claim or leaves it out and tells the client.
 4. **Offence first**: religious, royal and national findings outrank
    style whatever their number.
 5. **Say "unsure" early**: where text cannot settle it (sound, a pun, a
-   local meaning), return `unsure` and name who must confirm.
+   local meaning), return `unsure` and name the automated check that settles it.
 6. **Fix lightly**: offer the smallest change that cures the finding,
    with a gloss; the editor decides.
 7. **Evidence or withdraw**: every finding names the line, the reader

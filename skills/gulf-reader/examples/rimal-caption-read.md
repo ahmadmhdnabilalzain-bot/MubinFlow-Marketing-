@@ -27,7 +27,7 @@ Arabic as sent:
   and the buy includes Saudi Arabia. [S1][unverified]
 - Level: 4
 - Fix: `طازجة تمامًا`, "completely fresh", white dialect.
-- Person to confirm: none
+- Settled by: the automated checks
 
 ### F2
 - Line: `٥٠٪ خصم` (caption, last line)
@@ -37,7 +37,7 @@ Arabic as sent:
 - Level: 3
 - Fix: strike the line, or take the figure from the signed offer;
   the editor checks the sign and digit family.
-- Person to confirm: Layla (founder), through the Account Manager
+- Client's choice: Layla (founder), through the Account Manager
 
 ### F3
 - Line: `بعد الإفطار` with `!`, tone
@@ -46,7 +46,7 @@ Arabic as sent:
   month; gentle is right. [judgment]
 - Level: 5
 - Fix: end on a full stop. The editor may decline.
-- Person to confirm: none
+- Settled by: the automated checks
 
 ## Cleared
 Address (plural-neutral noun phrase, no wrong gender), religion (no

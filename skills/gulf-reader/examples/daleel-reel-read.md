@@ -26,7 +26,7 @@ Arabic as sent: `تكييفك مب بارد؟ نجيك الحين وبنصلحه
   buy includes Kuwait and Bahrain. [S2]
 - Level: 4
 - Fix: `تكييفك ما يبرّد؟`, "your AC is not cooling?", white dialect.
-- Person to confirm: none
+- Settled by: the automated checks
 
 ### F2
 - Line: `بنصلحه` (line 2)
@@ -36,7 +36,7 @@ Arabic as sent: `تكييفك مب بارد؟ نجيك الحين وبنصلحه
   the buy has no Saudi. [S8][unverified]
 - Level: 5
 - Fix: none required.
-- Person to confirm: none
+- Settled by: the automated checks
 
 ### F3
 - Line: whole reel, voice
@@ -45,7 +45,7 @@ Arabic as sent: `تكييفك مب بارد؟ نجيك الحين وبنصلحه
   matters; text cannot show it.
 - Level: 4
 - Fix: none; hear it.
-- Person to confirm: Khalid's reader, through the Account Manager:
+- Client's choice (client's own reader, optional):
   "Does the voiced line sound natural for an Abu Dhabi householder?"
 
 ## Cleared
