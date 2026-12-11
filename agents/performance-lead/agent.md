@@ -2432,7 +2432,7 @@ tools:
           pattern: "^[a-z0-9][a-z0-9-]{1,62}$"
         week:
           type: string
-          pattern: "^\\d{4}-W\\d{2}$"
+          pattern: "^\\d{4}-W(0[1-9]|[1-4]\\d|5[0-3])$"
         platforms:
           minItems: 1
           maxItems: 11

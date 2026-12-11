@@ -33,7 +33,7 @@ import {
 } from "./marketing-tools-figures";
 import {
   MarketingSocialReportInput, MarketingSpendWatchInput,
-} from "./toolhost-report-input";
+} from "./marketing-toolhost-report-input";
 import { MarketingSiteLookInput } from "./marketing-tools-site";
 import { MarketingSiteSurveyInput } from "./marketing-site-survey";
 import {
