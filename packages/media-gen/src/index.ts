@@ -261,3 +261,13 @@ export type {
 export { jobGuard, readStatus, settleJob, submitOnce } from "./job-join";
 export type { JobGuard, QueueJoin } from "./job-join";
 export { deliveredOf } from "./job-retain";
+export {
+  estimateHfTool, hfToolBody, runHfTool,
+} from "./hf-tool-common";
+export type { HfTool } from "./hf-tool-common";
+export {
+  GENJUTSU_MOTION, GENJUTSU_RESTYLE, GENJUTSU_SWAP, listRestylePresets,
+} from "./hf-tool-genjutsu";
+export {
+  HF_CONNECTOR_ONLY, HF_TOOLS, isConnectorOnly,
+} from "./hf-tool-index";
