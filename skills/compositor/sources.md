@@ -427,3 +427,110 @@
 - supports: the 24 GB serverless class at 0.75 USD an hour, as read
   into `matte-prices.ts` on 2026-12-10; a dated figure, read again
   before any quote
+
+## S46
+- title: OpenEXR technical introduction
+- publisher: OpenEXR (Academy Software Foundation)
+- url: https://openexr.com/en/latest/TechnicalIntroduction.html
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: half and float channels; colour premultiplied by convention;
+  lossless ZIP and PIZ; lossy B44 and DWA
+
+## S47
+- title: ACEScg specification
+- publisher: Academy of Motion Picture Arts and Sciences (ACES docs)
+- url: https://docs.acescentral.com/encodings/acescg/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: AP1 primaries and white; 16 or 32-bit float; values above
+  1.0 not clamped; negatives may be set to zero
+
+## S48
+- title: EBU R 95, Safe areas for 16:9 television production
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/r/r095.pdf
+- published: 2017-06
+- retrieved: 2026-12-11
+- tier: P
+- supports: action safe 3.5 per cent and graphics safe 5 per cent in
+  from each edge; 67 pixels at the side of a 1920 raster
+
+## S49
+- title: Digital Cinema Package
+- publisher: Wikipedia, reading the DCI container sizes
+- url: https://en.wikipedia.org/wiki/Digital_Cinema_Package
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: 2K and 4K containers; scope 2048 x 858 and 4096 x 1716;
+  JPEG 2000 pictures, XYZ at gamma 2.6, 24-bit PCM sound
+
+## S50
+- title: Colour temperature
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Color_temperature
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: match flame 1700 K, candle flame 1850 K, studio lamps
+  3200 K, daylight 5000 to 6500 K
+
+## S51
+- title: Caustic (optics)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Caustic_%28optics%29
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: a drinking glass casts a shadow and a curved bright region
+
+## S52
+- title: EBU R 37, relative timing of sound and vision
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/r/r037.pdf
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: sound before picture up to 40 ms, after up to 60 ms at an
+  emission output
+
+## S53
+- title: List of refractive indices
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/List_of_refractive_indices
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: window glass about 1.52, pure glass 1.50, water about 1.33
+
+## S54
+- title: Personality rights
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Personality_rights
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: personality rights survive death or pass to heirs in some
+  places and not in others; says nothing of the UAE (not read)
+
+## S55
+- title: Unicode Standard Annex 9, bidirectional algorithm
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/reports/tr9/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: isolates for names and numbers inside right-to-left text
+
+## S56
+- title: Freedom of panorama
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Freedom_of_panorama
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: the right to show a building's image differs by country;
+  the UAE entry was not found in the page [unverified]
