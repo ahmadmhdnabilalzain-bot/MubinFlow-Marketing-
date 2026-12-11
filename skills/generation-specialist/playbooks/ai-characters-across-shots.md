@@ -92,8 +92,9 @@ Source: `docs/research/ai-film-1.md`. For the whole film route see
      expression, one person throughout, no tiny or blurred faces;
      the dataset matters more than rank or steps; identity first,
      outfit later. Train I2V where drift under motion is the fault.
-   Done when the id is on the sheet and three test pictures agree on
-   the six markers. Training needs consent rows if the face is real,
+   Done when the id is on the sheet and the first delivery pictures
+   agree on the six markers; a miss is a named cause and a lesson. Training
+   needs consent rows if the face is real,
    and it is a paid step the plan declares.
 3. Which holds better: a reference picture anchors one angle in one
    light and weakens as the scene changes; a trained identity holds

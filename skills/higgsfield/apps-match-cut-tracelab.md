@@ -72,8 +72,8 @@ schema before filling one, as ranges differ.
   are fixed templates of about three to ten seconds, with no camera
   plan and no model choice.
 - Avoid it for Arabic or right-to-left text until proven: the schema
-  names only Latin-style fonts and gives no language note. Test one
-  short line and view it before client use.
+  names only Latin-style fonts and gives no language note. Plan the line
+  as a post step; no paid test line.
 - Avoid it for a film shot that needs direction: use a film model.
 
 ## Refuse

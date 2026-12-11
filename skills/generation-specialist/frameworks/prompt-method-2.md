@@ -119,10 +119,10 @@ limits (words, seconds, references), reference syntax (an `@Image 1`
 tag, a role field, "exactly like image reference 3"), and what it
 ignores (a ratio in words; a style word beside a control that sets
 it). Add the known faults. Where two sources disagree on a limit, keep
-the narrower and prove it with a test clip [judgment].
+the narrower; no test clip is paid for it [judgment].
 
 A new or unseen model: write the spec and grammar first; read the
-maker's guide for field names and limits only; test one clip.
+maker's guide for field names and limits only; no test clip.
 
 ## Layer 6: check
 

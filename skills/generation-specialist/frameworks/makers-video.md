@@ -61,7 +61,7 @@ judging how a clip will look (no maker page says) and for prompt craft
 No maker page read states Arabic text or Arabic speech quality. Omni
 says only English is fully evaluated; Kling gives non-English prompts
 less room (11,000 against 26,000 characters). Treat Arabic as untested
-until a proof clip says otherwise (source: video-index.md, 2026-12-11).
+until a dated source says otherwise (source: video-index.md, 2026-12-11).
 Never promise Arabic on-screen text or Arabic speech from a video
 model; plan it as a post step, see
 [Gulf pictures](gulf-method-pictures.md) and

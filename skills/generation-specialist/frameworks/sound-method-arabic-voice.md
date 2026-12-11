@@ -63,7 +63,8 @@ our own test, never a promise.
    Intone (a still and one to six recordings) or Sync lip-sync
    (`sync_so`, modes bounce, loop, cut_off, silence, remap) on the clip
    [video-tools file]. Lip-sync to Arabic phonemes is not stated by
-   either page [not found]; run a proof clip and look at the mouth on
+   either page [not found]; make no proof clip; read the delivery clip's mouth
+   on
    the long vowels, the emphatic consonants and the pharyngeal sounds
    (ayn and ha): the mouth is read on those, and no sample page
    shows any of them settled [best-tools-2, 2026-12-10].
@@ -88,8 +89,8 @@ register and the reviewer who will attest it.
 4. Brand names: test the Latin spelling inside the Arabic sentence; if
    wrong, respell in Arabic letters as the client says it, or use an
    alias in a pronunciation dictionary. Whether a dictionary works with
-   Arabic-script entries on v4 is not stated: test one word and record
-   it [normalisation file; unverified].
+   Arabic-script entries on v4 is not stated: plan it as a respelling, no
+   paid test [normalisation file; unverified].
 5. Short sentences, one breath each, no long relative clauses; keep an
    English audio tag on its own, spaced from Arabic text, so the
    direction marks do not swallow it.

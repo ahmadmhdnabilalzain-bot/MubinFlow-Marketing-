@@ -64,12 +64,12 @@ the real product before promising [judgment].
 
 ## Quality setting: draft against client
 
-- `low` is the draft setting: use it to test a layout or a prompt,
-  never for a picture the client sees or a file that is delivered
-  (LEDGER 4db). The client setting is `high`, at the size ordered
+- `low` is the draft setting: a fact, not a route. Never use it to
+  test a layout or a prompt (free mock-ups and the prompt lint do
+  that), nor for a picture the client sees (LEDGER 4db, 4eb). The client setting
+  is `high`, at the size ordered
   (GPT Image 2.6 `quality` `high` at 2K).
-- A draft that looks right is not accepted: repeat it at `high`,
-  then run the checks below on that one.
+- Make the picture once at `high`, then run the checks below on it.
 
 ## First test: what each recipe must measure
 

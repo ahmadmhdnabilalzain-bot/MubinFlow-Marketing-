@@ -45,7 +45,7 @@ Routing notes (lead's decisions, 2026-12-11):
 
 - Happy Wan is the first model to prove for a piece with no held real
   product and for a sequence over 30 s. It becomes the default only
-  after a proof clip.
+  when a dated source and our free checks support it; no proof clip.
 - Pictures: GPT Image 2.6 stays for product fidelity, exact text and
   edits. Seedream 5.5 and Nano Banana 3 are candidates to prove for
   looks-led stills.
@@ -56,8 +56,8 @@ Routing notes (lead's decisions, 2026-12-11):
 
 1. Mode first, then settings, then the prompt; settings are fields, not
    words (ratio, resolution, duration, sound).
-2. No drafts: render once with the chosen model at delivery size; one
-   proof shot before a long sequence is a real, counted attempt.
+2. No drafts: render once with the chosen model at delivery size; the
+   first shot of a long sequence is a delivery shot, never a proof.
 3. Name the sound; name what must not appear; no words, logos or Arabic
    from a model.
 4. Write the design as visible parts and repeat it; reference roles
@@ -73,8 +73,8 @@ Routing notes (lead's decisions, 2026-12-11):
   list 480p, 720p, 1080p; the connector schema and the app changelog
   (4K added 2026-11-11) list `4k`; the pages disagree, so 4K is
   unproven. Never set it unless the client asks in writing
-  (`LEDGER.md` 4dc), and then only after a proof clip on that door
-  [S92][S91].
+  (`LEDGER.md` 4dc), and then only after a dated source settles that
+  door, not a proof clip [S92][S91].
 - Seedance 2.5 480p: on the connector it always makes a draft. This
   pack does not use 480p, drafts or Flash on client work (4db).
 - Happy Wan: the ratio is a field (it worked for 21:9); the prompt line

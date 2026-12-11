@@ -139,7 +139,8 @@ Read 2026-12-11 from `docs/benchmarks/makers/video-kling.md` and
   `native` or `original` (a source clip's own sound); an off value:
   not found, so mute its track in the edit when a bed is laid.
 - A prompt line such as "no dialogue, no music" is weaker than a
-  field. Test one clip, then listen with the bed muted.
+  field. Listen to the delivery clip with the bed muted; a second clip
+  needs a named cause.
 
 ## When the standard move is wrong
 

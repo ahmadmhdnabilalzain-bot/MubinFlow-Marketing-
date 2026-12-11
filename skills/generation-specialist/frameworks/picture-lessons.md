@@ -120,7 +120,8 @@ The model-side tips for each picture model sit in
 Source: sprite-sheet-creator note in RP4 (no licence: method only,
 nothing copied). A cheap stills route to a short loop for a mascot in
 stickers, animated posts or a seasonal character, without a film
-model. Not tested by us yet: try it on our own character first.
+model. Not tested by us yet: plan it free (the sheet and a storyboard) and make
+it once at delivery size on the client's own character.
 
 1. Start from the approved character picture. Pass it as the
    reference on every call, with any earlier sheet.

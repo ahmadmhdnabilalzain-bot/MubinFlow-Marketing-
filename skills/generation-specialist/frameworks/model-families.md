@@ -125,8 +125,8 @@ Read on 2026-12-11 (`docs/benchmarks/makers/routing-refresh.md`).
 - Status: the maker page calls it "in preview". Prime may run on the
   standard model under load; `served_model` shows which. Maker and key
   must sit in one region. No Arabic note and no prompt guide are read.
-- Until one proof clip passes on fal (a future proof, not run now:
-  `LEDGER.md` 4cy), film from words falls back to Seedance 2.5.
+- Until a dated source settles fal (no proof clip is run: `LEDGER.md`
+  4cy, 4eb), film from words falls back to Seedance 2.5.
 
 ## Seedance 2.5 (ByteDance)
 

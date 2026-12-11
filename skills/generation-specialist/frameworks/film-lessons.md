@@ -70,8 +70,9 @@ Use when any person speaks.
 ## 3. Banned-wording list for Seedance
 
 Each word is from a third party, with the fault it caused. **[to test]**
-each once on our route. Until a test passes, words marked "to test" are
-not in the lint list: the list holds only words our own runs or a
+only against our own delivery runs, never a paid test run. Until a
+delivery run's recorded result confirms them, words marked "to test"
+are not in the lint list: the list holds only words our own runs or a
 maker page confirm. Do not apply them to other models.
 
 | Wording | Fault reported | Write instead |
@@ -185,7 +186,10 @@ Our rule stands in both rows until a run settles it.
   runs on 2.5 at 15 s, a beat at 5 s and at 10 s.
 - **Claim:** segments must add up to the stated length, or the last
   beat stretches (RP1). **Our rule today:** beats are counted in the
-  duration. **Test:** the same runs, sum short against sum exact.
+  duration. **Check:** the delivery runs' recorded results, sum short against
+  sum
+exact; no extra paid run.
 
-Until a test passes, do not lengthen or remove any beat time in a client
+Until a recorded result confirms it, do not lengthen or remove any beat time in
+a client
 prompt on the strength of a repository alone.

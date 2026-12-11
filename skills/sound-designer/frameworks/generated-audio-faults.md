@@ -18,8 +18,8 @@ is the generation specialist's to estimate, inside the signed plan.
   remove the bracketed text, or describe a voice quality; remake. [S3]
 - **A brand name or place mispronounced.** Detect: listen to the name
   alone; transcript spelling. Cure: pronunciation dictionary alias,
-  IPA in slashes for v4, or a respelling; test the name alone before
-  the line. [S3][S4]
+  IPA in slashes for v4, or a respelling; settle it in the dictionary
+  before the line, with no paid test of the name alone. [S3][S4]
 - **A number read digit by digit or in the wrong form.** Cure: write
   it in words; set normalisation `on` only as a back-up. [S3][S4]
 - **Drift: energy, pitch or accent changes across lines.** Cure: same
