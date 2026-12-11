@@ -14,8 +14,9 @@ what the live schema and the samples show. Bar:
 
 1. `mode`: `t2v` (words only), `omni_reference` (any image, video or
    audio reference, first or last frame), `video_edit`, `video_extension`.
-2. Draft first: `resolution` 480p makes a draft; finish within seven
-   days at 1080p (or 4k) with the draft's job id. Do not generate a
+2. Draft then finish, as a cost saver (unproven here): `resolution` 480p
+   makes a draft; finish within seven days at 1080p with the draft's
+   job id. No 4K unless the client asks in writing. Do not generate a
    client shot at 720p and hope.
 3. `duration` 4 to 30 s, whole seconds. One clip, one place, one cast.
 4. `bitrate_mode` high for delivery. `generate_audio` on.

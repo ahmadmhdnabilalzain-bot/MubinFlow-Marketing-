@@ -29,6 +29,9 @@ never asked of a model (house rule); Arabic is set by the designer.
 
 ## By model
 
+GPT Image 2.6 is the default; Seedream 5.5 and Nano Banana 3 are
+candidates to prove for looks-led stills, not defaults [judgment].
+
 - GPT Image 2.6 (`quality` high for delivery, `resolution` 2k or 4k):
   the default; products, edits, exact layouts, hex codes, material
   behaviour; the best-marked maker in the viewed set. Fault: shadows

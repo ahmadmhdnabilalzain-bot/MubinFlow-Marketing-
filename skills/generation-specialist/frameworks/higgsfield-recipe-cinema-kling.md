@@ -33,8 +33,8 @@ colour grade (Cinema Studio), or keyframes in order or a held character
 
 - Up to six shots by `multi_prompt` (prompt and seconds each); one
   `camera_style`, `light_scheme`, `color_grading` from the lists; a
-  style prompt up to 2,000 characters; set `prompt_language` to `en`
-  (it defaults to `zh`) [S92].
+  style prompt up to 2,000 characters; always set `prompt_language`
+  explicitly (it defaults to `zh`) [S92].
 - Use when one sequence needs named camera, light and grade.
 
 ## Kling 3.0

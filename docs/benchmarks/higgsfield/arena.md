@@ -34,17 +34,17 @@ beside the independent board in `../best-tools.md` section 3.
   second (1032) and Seedream 5.0 Pro third (1008); the page does not
   say what the panel splits on.
 
-## What this means for our picks (flagged, not applied)
+## What this means for our picks (decided by the lead)
 
 - Film: the host's own voters rank Happy Wan above Seedance 2.5 by a
-  clear margin, and the owner's reference was made with it. Our film
-  route names Seedance 2.5 and MAGI-2. Candidate change: add Happy Wan as
-  the first model to prove for any piece without a held real product,
-  and the default for sequences over 30 s. The lead decides; routing
-  code is not changed here.
+  clear margin, and the owner's reference was made with it. Decision
+  (lead, 2026-12-11): Happy Wan is the first model to prove for pieces
+  with no held real product and for sequences over 30 s; it becomes the
+  default only after a proof clip. Caveats stay: the seller runs the
+  board, one prompt per vote, modes not split.
 - Pictures: voters put GPT Image 2.6 fifth. Our default stays for
   product fidelity, exact text and edits, which a general-preference
-  vote does not test; Seedream 5.5 and Nano Banana 3 earn a proof on
+  vote does not test; Seedream 5.5 and Nano Banana 3 are candidates to prove on
   looks-led stills.
 - Our own viewed samples did not separate makers (marks 5.5 to 5.9), so
   the arena is the only first-party ranking found; its voters judged

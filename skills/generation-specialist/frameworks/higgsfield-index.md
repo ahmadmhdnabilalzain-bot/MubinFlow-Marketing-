@@ -40,9 +40,17 @@ Higgsfield's blind-vote Arena ranks video Happy Wan 1204, Seedance 2.5
 1145, Seedance 2.0 1041, MAGI-2 1037, Wan 3.0 966, FLUX 3.1 Video 911,
 Kling 4.0 886, MiniMax H3 810; pictures Seedream 5.5 and Nano Banana 3
 first, GPT Image 2.6 fifth (`docs/benchmarks/higgsfield/arena.md`).
-One board, run by the seller, one prompt at a time: it earns Happy Wan
-a proof clip on any piece without a held real product, and changes no
-default until the lead says so [S93][judgment].
+One board, run by the seller, one prompt per vote, modes not split.
+Routing notes (lead's decisions, 2026-12-11):
+
+- Happy Wan is the first model to prove for a piece with no held real
+  product and for a sequence over 30 s. It becomes the default only
+  after a proof clip.
+- Pictures: GPT Image 2.6 stays for product fidelity, exact text and
+  edits. Seedream 5.5 and Nano Banana 3 are candidates to prove for
+  looks-led stills.
+- No 4K unless a client asks in writing (LEDGER 4dc); Seedance 2.5 at 4K
+  stays unproven [S93][judgment].
 
 ## Rules that hold for every model
 
@@ -69,6 +77,7 @@ default until the lead says so [S93][judgment].
   The cookbook does not describe this.
 - Happy Wan: the ratio is a field (it worked for 21:9); the prompt line
   alone did not set the frame in the owner's reference [S88][S89].
-- Cinema Studio 3.5 defaults the prompt language to `zh`; set `en`.
+- Cinema Studio 3.5 defaults the prompt language to `zh`: always set
+  `prompt_language` explicitly.
 - Property Studio, Ad Multiplier and DTC Ads models are not general
   models; they run only in their flows.
