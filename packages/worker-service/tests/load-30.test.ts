@@ -13,6 +13,7 @@ import { freshDb, host } from "../../host-prod/tests/kit";
 import {
   hostServices, serviceHost, serviceJobs,
 } from "../../host-prod/src";
+import { releaseBudgetHeld } from "../../host-prod/src/budget";
 import { createService } from "../src";
 import { readWork } from "../src/work";
 import { memoryRecords } from "../src/records";
@@ -64,7 +65,11 @@ describe.skipIf(!ON)("thirty clients at once", () => {
     const loops = services.flatMap((s, i) => [
       runWorker({ db: h.db, now: h.time.ms, handlers: h.queue.handlers,
         id: `worker-${i}`, slots: SLOTS, idleMs: 100,
+        budgetFallback: h.config.queue.dailyBudgetMicros,
         settings: h.queue.settings }, stop.signal),
+      (async () => { while (!stop.signal.aborted) {
+        await releaseBudgetHeld(h);
+        await new Promise((f) => setTimeout(f, 1000)); } })(),
       (async () => { while (!stop.signal.aborted) {
         reports.push(await s.tick());
         await new Promise((f) => setTimeout(f, 500)); } })()]);
@@ -133,6 +138,13 @@ describe.skipIf(!ON)("thirty clients at once", () => {
     }
     stop.abort();
     await Promise.all(loops);
+    const got = new Set(counters.runs.filter((x) =>
+      x.artifact === "content-calendar").map((x) => x.client));
+    const held = await h.db.query("select client, held_reason, "
+      + "count(*) n from queue_units where state <> 'done' "
+      + "group by 1, 2");
+    progress("MISSING " + JSON.stringify(ids.filter((c) => !got.has(c))));
+    progress("NOTDONE " + JSON.stringify(held.rows));
     const units = await h.db.query("select client, kind, state, "
       + "created_ms, started_ms, finished_ms, attempts, lease_losses "
       + "from queue_units");
