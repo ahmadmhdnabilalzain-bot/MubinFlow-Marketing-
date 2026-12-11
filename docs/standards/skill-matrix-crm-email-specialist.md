@@ -4,6 +4,13 @@ Version 1, 2026-12-11. Owner directions: `LEDGER.md` 4en (mastery, a
 measured proof per skill). The shape is the one in
 `skill-matrix-web.md`; read its "How to read it".
 
+Re-marked in round 49 (2026-12-11, audit of every row against its proof; see
+docs/assessment/audit-49/growth.md). The engine suite was run (129 files, 2,568
+tests, all passing), then the package tests the rows name, and each pass line
+was read against the test names. A clause that no test or run shows keeps a row
+at partly built. A step that waits on a second reader or a person has no machine
+replacement yet (LEDGER 4er). Rows E12 to E15 are new.
+
 ## How to read it
 
 Seven fields per row: Mastery, Proof task, Measured by, Pass line,
@@ -33,7 +40,7 @@ dependencies installed); the lead re-runs them.
 
 ## Summary of state
 
-Built: 2 rows. Partly built: 7. Not built: 2. Rows: 11.
+Built: 5 rows. Partly built: 8. Not built: 2. Rows: 15.
 
 ## Rows
 
@@ -52,7 +59,9 @@ Built: 2 rows. Partly built: 7. Not built: 2. Rows: 11.
   packages/connect-email/tests/rules.test.ts,
   packages/engine/src/marketing/preflight-consent.ts,
   skills/crm-email-specialist/playbooks/consent-and-preferences.md
-- Gap: none for the rule. The test uses a stub; no live send.
+- Gap: Tests read and pass (bought list refused whole, no-source refused,
+  Mailgun lists left out, once-only key). Stub transport; the live send test is
+  skipped without a key.
 - Reference: the UAE electronic marketing rules as read in the
   compliance pack (no claim of compliance).
 
@@ -71,7 +80,9 @@ Built: 2 rows. Partly built: 7. Not built: 2. Rows: 11.
   packages/connect-email/tests/rules.test.ts,
   packages/connect-email/tests/proof.test.ts,
   skills/crm-email-specialist/frameworks/frequency-sunset.md
-- Gap: none for the rule. Caps are the caller's; defaults are the pack's.
+- Gap: Tests read and pass (no visible unsubscribe refused, hours refused before
+  any request, weekly cap held, 3 sent and 2 named). Caps are the caller's; the
+  live test is skipped.
 - Reference: Gmail and Yahoo sender requirements (RFC 8058).
 
 ### E03. Sending domain and deliverability
@@ -89,8 +100,9 @@ Built: 2 rows. Partly built: 7. Not built: 2. Rows: 11.
   packages/connect-email/src/suppress.ts,
   packages/connect-email/tests/rules.test.ts,
   skills/crm-email-specialist/playbooks/deliverability.md
-- Gap: no warm-up plan in code; no complaint-rate rule at the 0.3
-  percent line; no run on a live domain.
+- Gap: Sandbox, missing DMARC and a verified domain are asserted, but no warm-up
+  plan exists in code, no complaint-rate rule at the 0.3 percent line and the
+  complaint list is not read. No run on a live domain.
 - Reference: Google and Yahoo bulk sender guidance on spam rates.
 
 ### E04. CRM data and lead record
@@ -108,8 +120,9 @@ Built: 2 rows. Partly built: 7. Not built: 2. Rows: 11.
   packages/connect-crm/tests/rules.test.ts,
   packages/connect-crm/tests/hubspot.test.ts,
   skills/crm-email-specialist/frameworks/crm-data-model.md
-- Gap: the basis and once rules are code; no duplicate finder by
-  domain and no stage rule.
+- Gap: Basis and once rules are code and tested on HubSpot and Zoho writes (23
+  tests); no duplicate finder by domain, no stage rule and no 20-lead fixture
+  run.
 - Reference: HubSpot and Zoho published data model and API limits.
 
 ### E05. Lifecycle flows
@@ -128,7 +141,9 @@ Built: 2 rows. Partly built: 7. Not built: 2. Rows: 11.
   packages/contract/tests/marketing-art-email-campaign.test.ts,
   skills/crm-email-specialist/playbooks/core-flows.md,
   skills/crm-email-specialist/frameworks/flow-timing.md
-- Gap: records are checked; no path tracer for dead ends or loops.
+- Gap: Records are checked (email campaign and lifecycle map tests); no path
+  tracer finds a dead end or a loop, and the second reader cannot be replaced by
+  a person (4er).
 - Reference: the Klaviyo and Mailchimp published flow guides.
 
 ### E06. Copy, subject lines and design
@@ -141,10 +156,14 @@ Built: 2 rows. Partly built: 7. Not built: 2. Rows: 11.
   repository); the engine Arabic checks.
 - Pass line: 0 broken layouts in 3 of 3 clients; 0 direction faults
   in the Arabic; subject under 50 characters with a preview line.
-- State: not built
+- State: partly built
 - Backed by: skills/crm-email-specialist/frameworks/email-design.md,
-  skills/crm-email-specialist/frameworks/subject-lines.md
-- Gap: no render tool; the Arabic checks read text, not a rendered mail.
+  skills/crm-email-specialist/frameworks/subject-lines.md,
+  packages/delivery-profiles/tests/market-check.test.ts,
+  packages/arabic-check/src/page.ts
+- Gap: Delivery-profiles holds an email row (clipping size, width) and
+  arabic-check renders a page in Chromium, but no mail-client render exists; the
+  Arabic checks read text, not a rendered mail.
 - Reference: the Litmus and Email on Acid public client-support data.
 
 ### E07. Segmentation and scoring
@@ -158,7 +177,8 @@ Built: 2 rows. Partly built: 7. Not built: 2. Rows: 11.
 - State: not built
 - Backed by: skills/crm-email-specialist/playbooks/lead-scoring-routing.md,
   skills/crm-email-specialist/frameworks/lead-source-taxonomy.md
-- Gap: no back-test code and no fixture leads.
+- Gap: No back-test code and no fixture leads; the score and the routing are
+  text only.
 
 ### E08. WhatsApp marketing
 
@@ -170,14 +190,15 @@ Built: 2 rows. Partly built: 7. Not built: 2. Rows: 11.
 - Pass line: the recipient with no opt in is left out and named; an
   unapproved template and a send outside hours are refused; the
   estimate comes from the dated table and refuses with no table.
-- State: partly built
+- State: built
 - Backed by: packages/connect-whatsapp/src/rules.ts,
   packages/connect-whatsapp/src/estimate.ts,
   packages/connect-whatsapp/tests/proof.test.ts,
   packages/connect-whatsapp/tests/edges.test.ts,
   skills/crm-email-specialist/playbooks/whatsapp-marketing.md
-- Gap: the send rules are tested; no test was found for the estimate.
-  Template approval is Meta's; none is made here.
+- Gap: Tests read and pass for each clause, including a fresh and an addressed
+  rate table and a stale one refused. The live read is skipped; template
+  approval is Meta's and none is made here.
 
 ### E09. Metrics after privacy changes
 
@@ -191,8 +212,8 @@ Built: 2 rows. Partly built: 7. Not built: 2. Rows: 11.
 - Backed by: packages/contract/src/marketing-art-lifecycle-report.ts,
   packages/contract/tests/marketing-art-lifecycle-report.test.ts,
   skills/crm-email-specialist/frameworks/metrics-after-mpp.md
-- Gap: no tie-out of figures to rows in code; no check that opens
-  are not used as a result.
+- Gap: No tie-out of figures to rows in code; nothing checks that opens are not
+  used as a result. The record test passes.
 
 ### E10. Testing on small lists
 
@@ -205,8 +226,8 @@ Built: 2 rows. Partly built: 7. Not built: 2. Rows: 11.
 - State: partly built
 - Backed by: packages/engine/src/marketing/admath-test.ts,
   skills/crm-email-specialist/frameworks/testing-small-lists.md
-- Gap: the maths is built for two groups with a yes or no result; the
-  link from the email playbook to it is by reading.
+- Gap: The maths is two groups with a yes or no result (19 tests); the link from
+  the email playbook is by reading, and no plan for a 1,500 list has been run.
 
 ### E11. Incident response
 
@@ -221,5 +242,73 @@ Built: 2 rows. Partly built: 7. Not built: 2. Rows: 11.
 - Backed by: skills/crm-email-specialist/checklists/incident-containment.md,
   skills/crm-email-specialist/playbooks/incident-misend-deliverability.md,
   packages/connect-email/src/once.ts
-- Gap: no timed drill has run; once-only guard stops repeat sends but
-  there is no stop-all control in the connector.
+- Gap: No timed drill has run; the once-only guard stops a repeat send but the
+  connector has no stop-all control.
+
+### E12. Arabic and bilingual email, rendered
+
+- Mastery: sends Arabic and bilingual email that reads right when drawn:
+  direction, shaping, numerals and mixed-script lines.
+- Proof task: check fixture Arabic subject and body text, then render the HTML
+  and read it back.
+- Measured by: engine arabic-copy tests; packages/arabic-check.
+- Pass line: 0 direction, numeral and punctuation faults in the fixture text;
+  the rendered page reads back within the stated match; a subject over 50
+  characters is named.
+- State: partly built
+- Backed by: packages/engine/src/marketing/arabic-copy-check.ts,
+  packages/engine/tests/marketing/arabic-copy.test.ts,
+  packages/arabic-check/tests/readback.test.ts
+- Gap: Page render only: no mail client draws it; the OCR path is skipped
+  without its tool; a machine reader pass (reader-panel) runs on recorded
+  answers only.
+
+### E13. Reading the client's CRM
+
+- Mastery: reads lists, flows and deals from the client's own CRM or mail tool
+  and writes nothing without a basis.
+- Proof task: read fixture lists, flows and deals from Klaviyo, HubSpot and
+  Zoho.
+- Measured by: connect-crm tests.
+- Pass line: every page is followed and stops at the limit with a cursor;
+  the key travels in a header only; a next link off the vendor host is
+  ignored; deals carry their amount as a number.
+- State: built
+- Backed by: packages/connect-crm/src/hubspot.ts,
+  packages/connect-crm/src/klaviyo.ts, packages/connect-crm/src/zoho.ts,
+  packages/connect-crm/tests/hubspot.test.ts,
+  packages/connect-crm/tests/klaviyo.test.ts,
+  packages/connect-crm/tests/zoho.test.ts
+- Gap: Fakes only; no live account; no Pipedrive, Salesforce or Gulf tools
+  (Bitrix, Odoo).
+
+### E14. SMS and the Gulf sending window
+
+- Mastery: sends no SMS outside 07:00 to 21:00 Gulf time and none without a
+  recorded opt-in.
+- Proof task: screen fixture SMS pieces at 03:00, with a bought list and with a
+  recorded opt-in.
+- Measured by: engine preflight consent tests.
+- Pass line: an SMS outside the window is held; a bought list is held; a
+  recorded opt-in with an unsubscribe passes; all named tests pass.
+- State: built
+- Backed by: packages/engine/src/marketing/preflight-consent.ts,
+  packages/engine/tests/marketing/preflight.test.ts
+- Gap: No SMS connector exists, so nothing is sent; the sender-ID registration
+  rules are text, no claim of compliance.
+
+### E15. Revenue from the CRM back to the ad
+
+- Mastery: ties closed deals back to the ad and the campaign that brought the
+  lead, so cost per sale is read from real revenue.
+- Proof task: join fixture deals to fixture ad spend by lead source and campaign
+  name.
+- Measured by: a join check (not in the repository).
+- Pass line: every deal is placed or named as unplaced; cost per sale equals
+  spend over deals to the fils; 0 deals counted twice.
+- State: not built
+- Backed by: skills/crm-email-specialist/frameworks/lead-source-taxonomy.md,
+  skills/performance-lead/playbooks/lead-to-revenue-reconciliation.md
+- Gap: No code joins CRM deals to ad spend; the HubSpot and Zoho reads give the
+  deals, the TikTok, LinkedIn and Snapchat joins give the spend; nothing joins
+  the two.

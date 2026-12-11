@@ -5,6 +5,13 @@ measured proof per skill) and 4eo (websites only for web work). The
 same shape and the same meaning of `built` as `skill-matrix-web.md`
 and `skill-matrix-logo.md`.
 
+Re-marked in round 49 (2026-12-11, audit of every row against its proof; see
+docs/assessment/audit-49/growth.md). The engine suite was run (129 files, 2,568
+tests, all passing), then the package tests the rows name, and each pass line
+was read against the test names. A clause that no test or run shows keeps a row
+at partly built. A step that waits on a second reader or a person has no machine
+replacement yet (LEDGER 4er). Rows TA11 to TA13 are new.
+
 ## How to read it
 
 Seven fields per row: Mastery, Proof task, Measured by, Pass line,
@@ -22,7 +29,7 @@ Tools named: **the engine checks** (`packages/engine`) and **listening**
 
 ## Summary of state
 
-Built: 5 rows. Partly built: 4. Not built: 1. Rows: 10.
+Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
 
 ## Rows
 
@@ -41,7 +48,8 @@ Built: 5 rows. Partly built: 4. Not built: 1. Rows: 10.
 - Backed by: packages/engine/src/marketing/trend-rate.ts,
   packages/engine/tests/marketing/trend-rate.test.ts,
   skills/trend-analyst/frameworks/what-rising-means.md
-- Gap: tested on fixtures; never run on live public posts.
+- Gap: Six tests read and pass (ratio with counts and span, too few, new from
+  nothing, repeats and the client dropped). Never run on live public posts.
 
 ### TA02. Sensitivity and fit screen
 
@@ -53,13 +61,15 @@ Built: 5 rows. Partly built: 4. Not built: 1. Rows: 10.
   brand-safety frameworks from GARM and the IAB, as method.
 - Pass line: all 40 verdicts match their labels; 0 sensitive trends pass;
   every refusal names its rule.
-- State: built
+- State: partly built
 - Backed by: packages/engine/src/marketing/trend-screen.ts,
   packages/engine/src/marketing/trend-screen-data.ts,
   packages/engine/tests/marketing/trend-screen.test.ts,
   skills/trend-analyst/frameworks/sensitivity-screen.md,
   skills/trend-analyst/frameworks/fit-and-risk.md
-- Gap: the labels are the pack's own; no outside review of the word lists.
+- Gap: Twenty-three tests read and pass, about 16 labelled cases in English and
+  Arabic, not 40; the labels and word lists are the pack's own; no outside
+  review.
 
 ### TA03. Query building and testing
 
@@ -72,12 +82,14 @@ Built: 5 rows. Partly built: 4. Not built: 1. Rows: 10.
   as method.
 - Pass line: precision at or above 0.80 with its Wilson interval printed; a
   one-draw sample does not pass.
-- State: built
+- State: partly built
 - Backed by: packages/listening/src/query-test.ts,
   packages/listening/src/stats.ts, packages/listening/tests/listening.test.ts,
   skills/social-listening/query-testing.md,
   skills/trend-analyst/frameworks/social-search.md
-- Gap: needs 100 hand labels from a person; no Arabic dialect label set yet.
+- Gap: testQuery is built and its tests pass (80 of 100, one draw refused). The
+  100 hand labels have no source: a person is out (4er) and no machine labeller
+  exists; only fixtures run.
 
 ### TA04. Sentiment reading in Arabic and English
 
@@ -94,8 +106,8 @@ Built: 5 rows. Partly built: 4. Not built: 1. Rows: 10.
   packages/listening/tests/listening.test.ts,
   skills/social-listening/sentiment-pass-line.md,
   skills/social-listening/arabic-sentiment-research.md
-- Gap: the test exists; no labelled Gulf set and no two labellers, so it has
-  not been run on real text.
+- Gap: The test exists and passes on its worked example; no labelled Gulf set
+  and no two machine labellers exist, so it has not been run on real text.
 
 ### TA05. Share of voice and rivals
 
@@ -110,7 +122,9 @@ Built: 5 rows. Partly built: 4. Not built: 1. Rows: 10.
 - State: built
 - Backed by: packages/listening/src/share-of-voice.ts,
   packages/listening/src/base.ts, packages/listening/tests/listening.test.ts
-- Gap: fixture data only; no live read from a platform.
+- Gap: Fixture data only; no live read from a platform. The tests assert the
+  base on every share, the refusal of an untested rival query and the noise
+  call.
 
 ### TA06. Ride or do not ride: the call
 
@@ -128,8 +142,10 @@ Built: 5 rows. Partly built: 4. Not built: 1. Rows: 10.
   packages/engine/src/marketing/trend-check.ts,
   skills/trend-analyst/playbooks/ride-a-trend.md,
   skills/trend-analyst/playbooks/when-not-to-follow.md,
-  skills/trend-analyst/frameworks/trend-life.md
-- Gap: no planner panel; the call code has no test of its own.
+  skills/trend-analyst/frameworks/trend-life.md,
+  packages/engine/tests/marketing/trend-rules.test.ts
+- Gap: trend-rules tests cover the call and its stop; no planner panel exists
+  and, under 4er, none can be paid.
 
 ### TA07. Sound and rights in trends
 
@@ -147,8 +163,8 @@ Built: 5 rows. Partly built: 4. Not built: 1. Rows: 10.
   packages/engine/tests/marketing/rights-gate.test.ts,
   skills/trend-analyst/playbooks/vet-a-sound.md,
   skills/trend-analyst/frameworks/rights-in-trends.md
-- Gap: the check covers permits and renewal dates, not sound licences; terms
-  drift and are read by hand.
+- Gap: The check covers permits and renewal dates (11 tests), not sound
+  licences; terms drift and are read by hand; no TikTok sound library is read.
 
 ### TA08. Ad library reading
 
@@ -166,7 +182,8 @@ Built: 5 rows. Partly built: 4. Not built: 1. Rows: 10.
   packages/connect-meta/tests/ad-library.test.ts,
   skills/trend-analyst/playbooks/read-ad-library.md,
   skills/scrapecreators/ad-libraries.md
-- Gap: reads are tested on fakes; insight quality is not scored.
+- Gap: Reads are tested on fakes; insight quality is not scored; no run-length
+  check from dates is asserted.
 
 ### TA09. The moments ahead
 
@@ -183,8 +200,9 @@ Built: 5 rows. Partly built: 4. Not built: 1. Rows: 10.
   packages/engine/src/marketing/gulf-calendar-moving.ts,
   packages/engine/tests/marketing/gulf-calendar-check.test.ts,
   skills/trend-analyst/playbooks/moments-next-30-days.md
-- Gap: covers dated moments only; search-interest reading has no tool or
-  connector (Google Trends not wired).
+- Gap: Table and moving-date tests read and pass; the index runs over any date
+  range. It covers dated moments only; search-interest reading is not wired
+  (Google Trends).
 
 ### TA10. The weekly trend watch judged blind
 
@@ -200,4 +218,53 @@ Built: 5 rows. Partly built: 4. Not built: 1. Rows: 10.
 - State: not built
 - Backed by: skills/trend-analyst/templates/trend-watch.md,
   skills/trend-analyst/examples/trend-watch-sahaab.md
-- Gap: no panel, no reference reports, no trial.
+- Gap: No panel, no reference reports, no trial; a machine panel (reader-panel)
+  could rank on recorded answers but none has been built for trend watches.
+
+### TA11. Spike and crisis detection
+
+- Mastery: sees a volume or negativity spike on a client's comments early and
+  routes it to the right level.
+- Proof task: run fixture comment counts through the spike detector with a
+  baseline, a safety word and a media voice.
+- Measured by: engine spike tests.
+- Pass line: quiet at normal volume; negativity needs 30 negatives and 15 points
+  over baseline; a media voice is level 2 at any volume; an alarm raises once,
+  then only raises its level; all named tests pass.
+- State: built
+- Backed by: packages/engine/src/marketing/spike-detect.ts,
+  packages/engine/src/marketing/spike-alarm.ts,
+  packages/engine/tests/marketing/spike.test.ts
+- Gap: Thresholds are the pack's, marked as judgement; no live comments read;
+  Arabic trigger words are the pack's own list.
+
+### TA12. Reading public trends from the platforms
+
+- Mastery: reads rising tags, sounds, the region's feed and news results from
+  public sources, within a stated cost.
+- Proof task: read a fixture region through the trend reader with and without a
+  key.
+- Measured by: public-provider trend tests.
+- Pass line: off unless a key is stored; a read whose worst case passes a bound
+  is refused before it starts; every item names its source and age.
+- State: partly built
+- Backed by: packages/public-provider/src/trend-read.ts,
+  packages/public-provider/tests/trend.test.ts
+- Gap: Tested on recorded answers; the live test is skipped without a key (4eg);
+  no Google Trends read.
+
+### TA13. Arabic and dialect in trend reading
+
+- Mastery: reads a trend in Gulf Arabic as it is said: prefixes, marks, spelling
+  variants, Arabic in Latin letters.
+- Proof task: screen fixture Arabic captions with variants and Latin-letter
+  Arabic.
+- Measured by: engine trend-screen tests.
+- Pass line: the screen sees through the article, prefixes and diacritics;
+  Arabic in Latin letters stops and is never read as a pass; a plain Arabic
+  caption passes with a note that it is no clearance.
+- State: partly built
+- Backed by: packages/engine/src/marketing/trend-screen.ts,
+  packages/engine/tests/marketing/trend-screen.test.ts
+- Gap: Word lists only; no dialect label set; sentiment is not read in Arabic
+  dialect (see TA04).

@@ -4,6 +4,13 @@ Version 1, 2026-12-11. Owner directions: `LEDGER.md` 4en (mastery, a
 measured proof per skill). The shape is the one in
 `skill-matrix-web.md`; read its "How to read it".
 
+Re-marked in round 49 (2026-12-11, audit of every row against its proof; see
+docs/assessment/audit-49/growth.md). The engine suite was run (129 files, 2,568
+tests, all passing), then the package tests the rows name, and each pass line
+was read against the test names. A clause that no test or run shows keeps a row
+at partly built. A step that waits on a second reader or a person has no machine
+replacement yet (LEDGER 4er). Rows M13 to M16 are new.
+
 ## How to read it
 
 Seven fields per row: Mastery, Proof task, Measured by, Pass line,
@@ -31,7 +38,7 @@ wrote this file (no dependencies installed); the lead re-runs them.
 
 ## Summary of state
 
-Built: 5 rows. Partly built: 5. Not built: 2. Rows: 12.
+Built: 7 rows. Partly built: 7. Not built: 2. Rows: 16.
 
 ## Rows
 
@@ -50,8 +57,9 @@ Built: 5 rows. Partly built: 5. Not built: 2. Rows: 12.
   packages/connect-google/tests/gtm.test.ts,
   skills/marketing-analyst/playbooks/tracking-audit.md,
   skills/marketing-analyst/playbooks/measurement-plan.md
-- Gap: the container is read; no rule finds a double or a consent-blind
-  tag, and no fixture container exists.
+- Gap: The container is read (5 tests), but no rule finds a double or a
+  consent-blind tag and no fixture container exists; the measurement-plan record
+  test passes.
 - Reference: Google's GA4 and Tag Manager documentation; the published
   measurement-planning method (Simo Ahava, Analytics Mania guides).
 
@@ -65,11 +73,13 @@ Built: 5 rows. Partly built: 5. Not built: 2. Rows: 12.
 - Pass line: 30 of 30 links built from the rule with source and medium
   from the channel; the 10 faulty links are each named with the
   parameter at fault; personal data in a link is refused.
-- State: built
+- State: partly built
 - Backed by: packages/engine/src/marketing/utm-build.ts,
   packages/engine/tests/marketing/utm-build.test.ts,
   skills/marketing-analyst/frameworks/analytics-data-model.md
-- Gap: none for the rule.
+- Gap: Rules are proven (16 tests: channels, faults, personal data), but the
+  pass line's 30-link and 10-fault sets are not on file; the tests hold fewer
+  cases.
 - Reference: Google's campaign URL parameter documentation.
 
 ### M03. Reading GA4 correctly
@@ -86,8 +96,9 @@ Built: 5 rows. Partly built: 5. Not built: 2. Rows: 12.
   packages/connect-google/src/ga4-standard.ts,
   packages/connect-google/tests/ga4.test.ts,
   skills/marketing-analyst/frameworks/analytics-data-model.md
-- Gap: a stub test; no run on a live property; no check of sampling or
-  threshold notes in the answer.
+- Gap: Seven tests read and pass (standard names, token stop, 429 memory,
+  AI-referral filter). No run on a live property; the answer does not carry
+  sampling or threshold notes.
 - Reference: the GA4 Data API quotas and report documentation.
 
 ### M04. Data cleaning and quality checks
@@ -120,7 +131,8 @@ Built: 5 rows. Partly built: 5. Not built: 2. Rows: 12.
   packages/engine/tests/marketing/admath-pacing.test.ts,
   packages/engine/tests/marketing/admath-forecast.test.ts,
   skills/marketing-analyst/playbooks/forecast-and-pacing.md
-- Gap: none for the arithmetic. Seasonality is the agent's judgement.
+- Gap: Pacing (10) and forecast (7) tests read and pass; every clause of the
+  pass line is asserted. Seasonality is the agent's judgement.
 - Reference: the pacing method in the measurement pack.
 
 ### M06. Unit economics
@@ -136,7 +148,8 @@ Built: 5 rows. Partly built: 5. Not built: 2. Rows: 12.
 - Backed by: packages/engine/src/marketing/admath-economics.ts,
   packages/engine/tests/marketing/admath-economics.test.ts,
   skills/measurement/unit-economics.md
-- Gap: none for the arithmetic.
+- Gap: Nine tests read and pass; the ROAS 3 and 2 cases and the refusal are
+  asserted. A fixture price and margin only.
 - Reference: the contribution margin and break-even ROAS method.
 
 ### M07. Targets that add up
@@ -153,8 +166,8 @@ Built: 5 rows. Partly built: 5. Not built: 2. Rows: 12.
 - Backed by: packages/engine/src/marketing/kpi-tree.ts,
   packages/engine/tests/marketing/kpi-tree.test.ts,
   skills/marketing-analyst/playbooks/measurement-plan.md
-- Gap: it checks arithmetic only; whether the targets are sensible is
-  the strategist's and the analyst's judgement.
+- Gap: Seven tests read and pass, all 3 cases asserted. It checks arithmetic
+  only; whether the targets are sensible is judgement.
 
 ### M08. Experiment analysis
 
@@ -168,8 +181,9 @@ Built: 5 rows. Partly built: 5. Not built: 2. Rows: 12.
 - Backed by: packages/engine/src/marketing/admath-test.ts,
   packages/engine/tests/marketing/admath-test.test.ts,
   skills/marketing-analyst/playbooks/experiment-analysis.md
-- Gap: two groups and a yes or no result only. Revenue tests and
-  more than two arms are not covered.
+- Gap: Nineteen tests read and pass (clear, no clear winner, under ten events
+  refused). Two groups and a yes or no result only; revenue tests and more than
+  two arms are not covered.
 - Reference: the two proportion test; Evan Miller's published method.
 
 ### M09. Attribution and incrementality
@@ -202,8 +216,11 @@ Built: 5 rows. Partly built: 5. Not built: 2. Rows: 12.
   packages/contract/src/marketing-art-client-report.ts,
   packages/contract/tests/marketing-art-performance-report.test.ts,
   packages/contract/tests/marketing-art-client-report.test.ts,
-  skills/marketing-analyst/checklists/report-review.md
-- Gap: records are checked for shape; the tie-out is by a reader.
+  skills/marketing-analyst/checklists/report-review.md,
+  packages/engine/src/marketing/community-metrics.ts
+- Gap: Records are checked for shape (124 contract files pass). The tie-out of
+  10 figures to rows has no code; the engine compares written figures to
+  computed ones for community and trend notes only.
 
 ### M11. Dashboards
 
@@ -217,8 +234,9 @@ Built: 5 rows. Partly built: 5. Not built: 2. Rows: 12.
 - Backed by: packages/contract/src/marketing-art-performance-dashboard.ts,
   skills/marketing-analyst/frameworks/chart-choice.md,
   skills/marketing-analyst/playbooks/dashboard-build.md
-- Gap: the record is checked; the dashboard itself is built in the
-  client's tool by hand; no chart checker.
+- Gap: The record is checked. The dashboard is built by hand in the client's
+  tool; no chart checker; the daily dashboard the owner asked for (4bd) has no
+  built screen in this repository.
 - Reference: Stephen Few and Edward Tufte on chart integrity.
 
 ### M12. Insight and challenge
@@ -234,5 +252,70 @@ Built: 5 rows. Partly built: 5. Not built: 2. Rows: 12.
 - Backed by: skills/marketing-analyst/frameworks/insight-writing.md,
   skills/marketing-analyst/frameworks/stakeholder-challenge.md,
   skills/marketing-analyst/checklists/review-recommendation.md,
-  packages/contract/src/marketing-art-learning-log.ts
-- Gap: no reader trial has run; the log record is shape only.
+  packages/contract/src/marketing-art-learning-log.ts,
+  packages/engine/src/marketing/figures-note.ts
+- Gap: No reader trial has run; the learning-log record is shape only. The
+  week's note is held to its evidence in code (figures-note.ts, 4 tests).
+
+### M13. Targets against actuals, daily
+
+- Mastery: shows the client every day how the chosen target is doing against the
+  path, from their own figures.
+- Proof task: draw the path of a chosen target and read fixture days with gaps
+  through the engine.
+- Measured by: engine figures tests.
+- Pass line: the path is 91 daily lines; a day not read is never 0; a failed day
+  is left out of the rate; a week under the low line is found; all named tests
+  pass.
+- State: built
+- Backed by: packages/engine/src/marketing/figures-path.ts,
+  packages/engine/tests/marketing/figures.test.ts,
+  packages/contract/src/marketing-art-performance-dashboard.ts
+- Gap: Fixture days only; no read through live access yet, and no screen shows
+  it (see M11).
+
+### M14. The 72-hour judgement of a post
+
+- Mastery: judges each post against the client's own last posts of the same
+  kind, not against a benchmark, and says too few when there are too few.
+- Proof task: judge fixture posts with fewer than five earlier ones, with no
+  figure given and with a median to beat.
+- Measured by: engine figures tests.
+- Pass line: below 5 earlier posts the answer is too few to judge; a figure the
+  platform did not give says why and is never 0; ahead, as expected and behind
+  are each shown with the median; all named tests pass.
+- State: built
+- Backed by: packages/engine/src/marketing/figures-judge.ts,
+  packages/engine/tests/marketing/figures.test.ts
+- Gap: Fixture posts; the platform answers are read on fakes only.
+
+### M15. Reading the AI-referral traffic
+
+- Mastery: tells how much of the client's traffic comes from AI answer products
+  and where it lands.
+- Proof task: run the named ai-referrals report for a fixture property.
+- Measured by: the GA4 report adapter and its tests.
+- Pass line: the report is built from standard names only; AI referrers are
+  filtered by the named list; a bad request is refused before any call.
+- State: built
+- Backed by: packages/connect-google/src/ga4-report.ts,
+  packages/connect-google/tests/ga4.test.ts
+- Gap: Stub transport; no run on a live property; the referrer list drifts and
+  is read by hand.
+
+### M16. Reports in Arabic and in Gulf time
+
+- Mastery: writes a report the Arabic-reading owner can read: right-to-left,
+  Arabic digits as chosen, Gulf week, Hijri dates beside the Gregorian, AED.
+- Proof task: render a fixture report page in Arabic and read it back.
+- Measured by: packages/arabic-check on the rendered page; the Gulf calendar
+  tests.
+- Pass line: 0 shaping or direction faults on the rendered page; the weekend is
+  the country's own; every figure keeps its base and currency.
+- State: partly built
+- Backed by: packages/arabic-check/src/check.ts,
+  packages/arabic-check/tests/page.test.ts,
+  packages/engine/tests/marketing/gulf-calendar-dates.test.ts
+- Gap: The checker reads a page, not the client's report tool; no report
+  template is rendered and run through it yet; the live OCR path is skipped
+  without its tool.
