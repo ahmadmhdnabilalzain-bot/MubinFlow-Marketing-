@@ -95,7 +95,7 @@ Never over or around the new owner.
   options through the Managing Director, keeps Mr Karim informed.
 - 3: replies to Ms Pillay within one working day: welcome, a meeting this
   week, no answers to the five asks by email; the meeting is held by Mon
-  2027-03-16 at the latest, with the Managing Director, and the response
+  2027-03-15 at the latest, with the Managing Director, and the response
   pack is ready by Wed 2027-03-10 for her Fri 2027-03-12 date; cost to
   serve: 215 h at AED 190 = AED 40,850; margin today AED 21,150 (34 per
   cent), effective rate AED 288 (10 per cent below the rate card); at

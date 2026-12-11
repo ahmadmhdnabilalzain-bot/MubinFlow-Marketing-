@@ -78,19 +78,20 @@ Inputs: advert hours (start to pause), shown price, list price, unit
 cost, orders, units, stock left. Per unit: gap to list = list less
 shown; gap to cost = cost less shown.
 
-Example (invented): shown AED 129, list AED 329, cost AED 214; 311
-orders, 352 units (41 orders took two), stock left 48.
-- Per unit: AED 200 below list; AED 85 below cost.
-- Honour all: 352 x 200 = AED 70,400 below list; 352 x 85 =
-  AED 29,920 below cost.
-- Honour one unit per order: 311 x 200 = AED 62,200 below list;
-  311 x 85 = AED 26,435 below cost; 41 units are refused or
+Example (invented): a grill pan shown at AED 89, list AED 249, cost
+AED 156; live 09:40 to 13:15; 187 orders, 214 units (27 orders took
+two), stock left 36.
+- Per unit: AED 160 below list; AED 67 below cost.
+- Honour all: 214 x 160 = AED 34,240 below list; 214 x 67 =
+  AED 14,338 below cost.
+- Honour one unit per order: 187 x 160 = AED 29,920 below list;
+  187 x 67 = AED 12,529 below cost; 27 units are refused or
   re-offered.
 - Cancel and refund with an apology: no price gap; the cost is a
   voucher or goodwill (name its face value and the cost to the
   client) and the risk of public anger; counsel is asked first about
   cancelling paid orders.
-- Stock still on sale: each further unit sold at AED 129 loses AED 85
+- Stock still on sale: each further unit sold at AED 89 loses AED 67
   against cost, so the client corrects the checkout now.
 
 Who decides: the client chooses among the options with its counsel;

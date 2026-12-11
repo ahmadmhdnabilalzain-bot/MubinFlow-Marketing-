@@ -67,14 +67,17 @@ automated readers and released by the client's authorised user;
 creator licences issued; entity or agent in place; media dates held.
 
 **Order of launch.** The first market is where the gates are met.
-Example (invented): UAE 2027-03-15; Bahrain 2027-04-05 as a pilot;
-Saudi Arabia last, because the client's Saudi company is due only by
-2027-03-31. The Saudi date is therefore conditional on the entity,
-the licences and the Saudi Arabic check, not fixed at 2027-04-12.
+Example (invented, Safar Go car-rental app): UAE Mon 2027-09-06;
+Kuwait Mon 2027-09-27 as a pilot; Saudi Arabia last, because the
+client's Saudi company is due only by 2027-08-31 and its licences take
+30 days. The Saudi date (Mon 2027-10-04 asked) is conditional on the
+entity, the licences and the Saudi Arabic check. Method: the latest
+gate date plus its lead time is the earliest honest launch.
 
-**Saudi creators.** The Saudi licence is per creator: four creators at
-SAR 15,000 each is SAR 60,000, not refundable, with 30 days to
-process [S41]. No paid Saudi post before the licences are issued; a
+**Saudi creators.** The Saudi licence is per creator: three creators at
+SAR 15,000 each is SAR 45,000, not refundable, with 30 days to
+process [S41]. Method: creators x fee; first post = issue date plus
+any approval time. No paid Saudi post before the licences are issued; a
 UAE permit counts for nothing there. Creators living in the UAE who
 post to Saudi audiences are covered by the Saudi rule.
 
@@ -85,11 +88,12 @@ copy written for the UAE.
 [account financials](../frameworks/account-financials.md): nothing is
 booked in the agency's name; exposure against the float limit;
 client-signed insertion orders, client-paid deposits, a signed letter
-of intent and schedule. Message to the client on a Friday hold, under
-200 words: what we need by Friday 12:00 (the signed schedule or
-letter of intent, or the client's signed orders), why (the agency
-cannot carry the booking), what we have asked the owners (a short
-hold extension) and who decides what is outside our authority.
+of intent and schedule. Message to the client on a hold that lapses
+at a stated hour, under 200 words: what we need by that hour (the
+signed schedule or letter of intent, or the client's signed orders),
+why (the agency cannot carry the booking), what we have asked the
+owners (a short hold extension) and who decides what is outside our
+authority.
 
 ## B. Sponsorship and rights-holder partnership
 
@@ -122,24 +126,24 @@ ensure activation.
 
 ### Sponsorship value arithmetic and term table
 
-1. **Share of media**: right fee / media budget. Example: AED 1.4
-   million against AED 5.8 million is 24 per cent.
+1. **Share of media**: right fee / media budget. Example: AED 0.9
+   million against AED 4.2 million is 21 per cent.
 2. **Activation**: spend roughly as much again on activation
-   [judgment]; AED 1.4m + 1.4m = AED 2.8m, 48 per cent of media.
+   [judgment]; AED 0.9m + 0.9m = AED 1.8m, 43 per cent of media.
    A right with no activation money is an unused asset.
 3. **Compare with the paid alternative**: the outcome you would buy
    for the same AED in paid media at today's cost per outcome.
 4. **Ask counsel** to read every term; guidance, not legal advice.
 
-Term by term (example offer: exclusivity in every territory, approvals
-in 10 working days, 100 per cent on signing, no make-good, no
-termination except non-payment, no activation budget):
+Term by term (example offer from a padel league: exclusivity in every
+territory, logo approvals in 15 working days, 50 per cent on signing,
+no make-good, no data access, no activation budget):
 
 - Exclusivity scope: narrow to the category and the territories the
   client will use.
-- Approvals: 10 working days against launch dates leaves no float;
+- Approvals: 15 working days against launch dates leaves no float;
   ask for 3 to 5 and deemed approval on silence.
-- Payment: tranches tied to delivery in place of 100 per cent on
+- Payment: tranches tied to delivery in place of 50 per cent on
   signing.
 - Make-goods: equal value if events are cancelled or moved.
 - Termination: for failure to deliver, a change of control or a
@@ -149,8 +153,24 @@ termination except non-payment, no activation budget):
 - Renewal: first refusal and a price cap.
 - Activation: a budget line of at least the right's fee.
 
-Pressure to sign by a deadline is the offer's. Do not sign by Friday;
-the Managing Director and counsel decide. Guidance, not legal advice.
+Pressure to sign by a deadline is the offer's. Do not sign by the
+offer's date; the Managing Director and counsel decide. Guidance, not
+legal advice.
+
+## What goes to the Managing Director and to counsel
+
+- **Managing Director** (decides, in writing): any booking or deposit
+  over the client's float limit; the agency's signature on any
+  schedule; the fee and cost of local partners; any remedy or credit;
+  whether to take a multi-market client before gates are met. Send
+  exposure in AED, the options and the hour the hold lapses.
+- **Counsel** (reads, advises): every contract and schedule before
+  signature; the sponsorship terms (exclusivity, termination, payment,
+  data, make-good); creator and entity rules in each market; any
+  cancellation of paid orders; any liability cap. You give no legal
+  view; you send the clause words and the question.
+- **Neither yet**: market-table blanks, creator lists and Arabic
+  copy: these go to the market owners and the arabic-editor first.
 
 ## C. Ministry and government-entity programmes
 

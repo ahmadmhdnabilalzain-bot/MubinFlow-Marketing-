@@ -89,6 +89,42 @@ Managing Director before they land or wake; written recap; options
 with owners; follow-ups booked (day 7, day 30); review inside five
 working days.
 
+## Clock targets
+
+Write each as a clock time in the log, counted from the minute you
+know (K).
+- Holding line in the group: K + 10 minutes, with a call time inside
+  the hour.
+- Escalation note to the Managing Director: K + 45 minutes, or before
+  the client call, whichever comes first; the Managing Director reads
+  it on landing, so it must stand alone.
+- Written recap to the client: within an hour of the call ending and
+  the same evening; never later than 22:00. A call that ends after
+  21:00 gets a one-line message that night and the recap by 09:00.
+- Review: inside five working days of K.
+
+## Follow-ups on working days
+
+Day 7 and day 30 are counted from K. Where the date falls on a
+weekend or a public holiday, move it to the next working day and
+write the new date in the log. Example: K on Fri 2027-04-09 gives
+day 7 Fri 2027-04-16 and day 30 Sun 2027-05-09, moved to Mon
+2027-05-10. Each follow-up carries proof: the fix in place, the
+check that now runs.
+
+## Prevention list for a money error in a live advert
+
+Name an owner and a date for each; the review decides which stay.
+1. A second person checks every price, date and claim against the
+   client's source before an offer ad is booked or published.
+2. A locked price feed: the ad reads the figure from the client's
+   system, not from a typed or pasted cell.
+3. The source sheet is read-only to the team; a change is logged
+   with who and when.
+4. A new offer runs first at a small budget until the checkout is
+   confirmed to match the ad.
+5. A written pause rule: who may pause at once, and who is told.
+
 ## Holding lines
 
 A holding line is under 45 words, names no one, says what you are

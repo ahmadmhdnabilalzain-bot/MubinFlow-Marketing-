@@ -105,6 +105,26 @@ decides; write "subject to moon sighting"); check "Sunday" or
 market's. A date too near to prepare is shown as not possible, with
 the nearest feasible date.
 
+Worked case (invented): a florist's owner writes at 22:10 on Thu
+2027-08-12 asking to launch on "Sunday" instead of Thursday
+2027-08-26, because the owner travels. Poster print cut-off is Mon
+2027-08-16 12:00.
+1. Resolve "Sunday": the next is Sun 2027-08-15 (too near: the cut-off
+   comes first); the one meant is Sun 2027-08-29, three days after
+   the Thursday. Check it against the client's week and our own:
+   Sunday is a weekend day for our team and the media buyers.
+2. Offer dated options, each with its trade: A, keep Thursday
+   2027-08-26 (artwork and print as planned); B, Sunday 2027-08-29
+   (event staffing and ad approvals booked for a weekend; media
+   owners asked by Fri 2027-08-13 14:00); C, Monday 2027-08-30, the
+   first working day after.
+3. Plan to the cut-off: Fri 2027-08-13 09:00 memo, in both languages
+   with the same weekday and ISO date; 10:00 call to confirm which
+   date; Mon 2027-08-16 09:00 last reminder; 12:00 print releases
+   with the confirmed date. No reply: print holds, we do not guess.
+4. Say it once in each language: "Sunday 2027-08-29 / الأحد
+   2027-08-29", with the weekday written out, never "Sunday" alone.
+
 ## Cover shape for many asks
 
 When a note holds several asks, the memo takes one decision. Order:

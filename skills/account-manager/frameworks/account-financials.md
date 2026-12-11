@@ -113,12 +113,14 @@ Media is booked against a signed schedule, never against a promise.
    invoice is paid. Compare it with the Managing Director's float
    limit for that client. Over the limit, the Managing Director
    decides in writing; the account manager never does.
-3. **Exposure example** (invented): media AED 5.8 million; owners
-   want 40 per cent on booking = AED 2.32 million against a float
-   limit of AED 300,000. Add: the client's purchase order comes three
-   to six weeks after signature; payment is 90 days after invoice.
-   Signature on 2027-01-29 puts the PO between Fri 2027-02-19 and Fri
-   2027-03-12, and cash after that.
+3. **Exposure example** (invented): media AED 4.2 million; owners
+   want 30 per cent on booking = AED 1.26 million against a float
+   limit of AED 250,000, AED 1.01 million over. Add: the client's
+   purchase order comes three to six weeks after signature; payment
+   is 60 days after invoice. Signature on Thu 2027-07-15 puts the PO
+   between Thu 2027-08-05 and Thu 2027-08-26, and cash after that.
+   Method: deposit share x media = exposure; exposure less float =
+   what the Managing Director must decide or the client must carry.
 4. **Routes that keep the agency out of the float**, in order: the
    client signs the insertion orders itself; the client pays deposits
    direct to the owners; a signed letter of intent plus a signed

@@ -158,9 +158,9 @@ Examples:
 - [Home care account plan](examples/account-plan-daleel.md): an `account-plan`.
 - [Coffee roaster escalation](examples/escalation-rimal.md): an `escalation`.
 - [Advisory change order](examples/change-order-tharwa.md): a `change-order`.
-- [Clinic launch verdicts](examples/regulated-launch-marjan.md): a
+- [Clinic launch verdicts](examples/regulated-launch-rawda.md): a
   regulated launch.
-- [Auto group roster review](examples/roster-review-dunes.md): a review.
+- [Auto group roster review](examples/roster-review-basma.md): a review.
 - [Roaster work request](examples/work-request-rimal.md): a `work-request`.
 - [Roaster recommendation](examples/agency-recommendation-rimal.md): the
   `agency-recommendation`.
