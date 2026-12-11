@@ -17,6 +17,8 @@ Tools verdicts against our builds: `../higgsfield-tools.md`.
   upscale, FPS boost, reframe, lip-sync, dubbing, Marketing Studio video.
 - `image-main-models.md`, `image-other-models.md`,
   `image-tools-and-studios.md`: pictures, edits, enlargement.
+- `arena.md`: the host's blind-vote rankings, video and image.
+- `coverage.md`: what was read, what was viewed, what is missing.
 - `audio-models.md`: speech, music, effects, dubbing.
 - `tools-and-apps.md`: 3D, apps, presets, studios.
 

@@ -34,6 +34,16 @@ they differ.
   [tools recipe](higgsfield-recipe-tools-edit.md).
 - By piece type: [piece types](higgsfield-recipe-piece-types.md).
 
+## The host's own ranking
+
+Higgsfield's blind-vote Arena ranks video Happy Wan 1204, Seedance 2.5
+1145, Seedance 2.0 1041, MAGI-2 1037, Wan 3.0 966, FLUX 3.1 Video 911,
+Kling 4.0 886, MiniMax H3 810; pictures Seedream 5.5 and Nano Banana 3
+first, GPT Image 2.6 fifth (`docs/benchmarks/higgsfield/arena.md`).
+One board, run by the seller, one prompt at a time: it earns Happy Wan
+a proof clip on any piece without a held real product, and changes no
+default until the lead says so [S93][judgment].
+
 ## Rules that hold for every model
 
 1. Mode first, then settings, then the prompt; settings are fields, not
@@ -48,3 +58,17 @@ they differ.
 6. Say "not proven" where the pages disagree (Seedance 2.5 and 4K) and
    test before promising.
 7. A model with one or two public samples is a hint, not a ranking.
+
+## Where the live catalogue differs from the cookbook (read 2026-12-10)
+
+- Seedance 2.5 resolution: the live schema lists 480p, 720p, 1080p and
+  `4k`; the cookbook lists no 4K; the API price page says up to 1080p.
+  Treat 4K as unproven until a proof clip is made [S92][S91].
+- Seedance 2.5 drafts: 480p always creates a draft; finishing uses
+  `draft_job_id` and bills the draft's full length; 4K only if chosen.
+  The cookbook does not describe this.
+- Happy Wan: the ratio is a field (it worked for 21:9); the prompt line
+  alone did not set the frame in the owner's reference [S88][S89].
+- Cinema Studio 3.5 defaults the prompt language to `zh`; set `en`.
+- Property Studio, Ad Multiplier and DTC Ads models are not general
+  models; they run only in their flows.

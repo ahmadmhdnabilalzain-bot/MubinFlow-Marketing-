@@ -536,3 +536,13 @@ automated reading and are not sources.
 - supports: modes, durations, resolutions, ratios, reference roles and
   limits, settings and the host's purpose lines for 70 video, 50 picture,
   15 audio and the first 20 3D entries; read free, nothing generated
+
+## S93
+- title: Higgsfield Arena, blind head-to-head ranking of video and image models
+- publisher: Higgsfield
+- url: https://higgsfield.ai/arena
+- published: 2026-12-10
+- retrieved: 2026-12-11
+- tier: P
+- supports: video board (Happy Wan 1204 first) and picture board (Seedream
+  5.5 and Nano Banana 3 first); run by the seller of the models
