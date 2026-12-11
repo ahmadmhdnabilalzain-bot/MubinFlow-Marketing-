@@ -118,6 +118,13 @@ Frameworks:
 - [Hospitality](frameworks/sector-hospitality.md): read for hotels,
   restaurants, venues and events.
 - [Health](frameworks/sector-health.md): read for clinics, labs, wellness.
+- [Brochure library](frameworks/brochure-library.md): read before any
+  brochure or profile is drawn, to pick two patterns by category; it
+  routes to four files by category group:
+  [built environment](frameworks/brochure-library-built-environment.md),
+  [services and technology](frameworks/brochure-library-services.md),
+  [people and place](frameworks/brochure-library-people.md) and
+  [commerce](frameworks/brochure-library-commerce.md).
 - [Bilingual options](frameworks/bilingual-options.md): read to pick the
   edition type and its rules.
 - [Spec table](frameworks/kit-spec-table.md): read for sizes, stock,

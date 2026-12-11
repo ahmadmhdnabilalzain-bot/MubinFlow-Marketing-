@@ -1,0 +1,123 @@
+# Framework: brochure and company profile library
+
+Verified: 2026-12-11
+
+## When to use it
+
+Before any drawing of a brochure, folder insert or company profile
+(playbooks [brochures](../playbooks/make-brochures-and-folders.md) and
+[profile](../playbooks/write-the-company-profile.md)). Pick two patterns
+from the client's category, state why, then lay out. The page order of a
+profile stays the rule in [profile order](profile-core-order.md); a
+pattern changes grid, fold, type, colour, imagery, paper and finish
+only. Do not use it to copy a layout: see "Rules" below.
+
+## What is in the library
+
+Fifty-five patterns, five to a category, in eleven categories:
+
+- [Built environment](brochure-library-built-environment.md): contracting
+  and construction (CON), real estate and developers (RES), industrial
+  and manufacturing (IND).
+- [Services and technology](brochure-library-services.md): professional
+  services (PRO), finance and insurance (FIN), technology and agencies
+  (TEC).
+- [People and place](brochure-library-people.md): health and wellness
+  (HEA), education and training (EDU), hospitality and events (HOS).
+- [Commerce](brochure-library-commerce.md): trade, import, export and
+  wholesale (TRD), retail, fashion, beauty and food (RTL).
+
+If the client fits no category, take the nearest two from different
+groups and say so in the job note. A pattern is a family of layouts, not
+one design.
+
+## Formats (codes used in every pattern)
+
+- BF: bi-fold, A4 flat opening to A3, closed A5.
+- TF: tri-fold roll, A4 landscape, three panels. Panels are unequal so
+  the inside flap closes: 97, 100, 100 mm on 297 mm, the flap 2 mm
+  shorter [S63]; on US letter 3.625 and two at 3.6875 in [S60]. On the
+  outside the order runs flap, back panel, front cover; the inside
+  mirrors it [S60]. Take the numbers from the printer's template.
+- ZF: Z-fold, three equal panels that open like a concertina [S62].
+- GF: gate fold, two short flaps that meet in the middle [S62].
+- BK: saddle-stitched booklet, A4 or A5 portrait, 8 to 48 pages.
+- PB: perfect-bound profile, A4 portrait, over 48 pages [judgment].
+- LP: landscape A4 bound profile, 12 to 32 pages.
+- DP: digital PDF profile, landscape 16:9 or A4, under 10 MB.
+- OS: one sheet, two sides, A4.
+
+## Print classes (the print line of each pattern names one)
+
+- P1, any piece: bleed 3 mm (the printer's own sheet wins; one source
+  shows 0.125 in) [S60]. Live type 3 mm inside trim at least [S60].
+- P2, folded pieces (BF, TF, ZF, GF): keep text 5 mm from any fold
+  (0.1875 in) and never centre a rule, logo or butt two flat colours on a
+  fold; a folding machine is only good to about 1.5 mm [S60]. Score stock
+  over 170 gsm before folding [S63]. Build outside and inside as two
+  flat spreads [S60]. Fold a printed dummy by hand before the run [S60].
+- P3, saddle stitch (BK): pages in multiples of four, covers counted
+  [S61]; creep pushes middle pages out about 0.3 mm at 16 pages, 0.7 mm
+  at 32 and 1.5 mm at 64 on a middle-weight text stock [S61]. Keep live
+  content 6 mm inside trim and 9.5 mm at the fore edge above 32 pages;
+  page numbers there too [S61]. A planner recommends no more than 80
+  pages stitched [S64].
+- P4, perfect bound (PB, LP): ask for the spine width from the printer's
+  paper and page count; no creep, but a 10 to 12 mm gutter allowance and
+  a spine text only above about 5 mm of spine [judgment].
+- P5, digital (DP): RGB for screen, no bleed, links live, fonts embedded,
+  a second print version when the client asks [judgment].
+
+## Arabic modes (the Arabic line of each pattern names one)
+
+The four options in [bilingual options](bilingual-options.md), made
+concrete for a brochure. Every Arabic line is marked `[AU pending]` until
+the attested-usage check passes (ledger 4cx); this library prints no
+Arabic wording and no pattern needs a native reader.
+
+- A1, two editions: the Arabic edition is built from the same grid; the
+  page order, the fold order and the binding edge reverse. The spine and
+  the first page sit on the right [judgment]. Ask the printer which edge
+  it expects; printers of Arabic work impose in house [S64].
+- A2, back-to-back: one object, two covers, English from one side and
+  Arabic from the other; a booklet only, even page count, the printer
+  confirms the binding.
+- A3, facing pages: English on the left page, Arabic on the right of
+  each spread; up to 12 pages only.
+- A4, digital only: one PDF, a language switch on page one, or two files.
+
+For a roll or Z-fold in Arabic, mirror the whole panel plan, cover on the
+right outside, flap order reversed, and prove it with a hand-folded dummy
+from the printed template. Numbers, charts and logos do not mirror.
+
+## Rules
+
+- Each pattern is our own description of a technique seen in many
+  places; it never describes one design closely enough to rebuild it and
+  never says a design is ours. No image is kept in the repository.
+- The link on each pattern is where the technique or format was seen, and
+  the date is the day the page was read. A link is not an endorsement.
+- Read and used: printers' guides [S60] to [S64], the Figma examples
+  list [S65] for format and category pairing, and the BrandPacks list
+  [S66] for page counts and tones. Not readable by agents, so nothing
+  was taken: Envato Elements [S67], Magnific [S68], Behance [S69]; the
+  Dribbble tag page [S70] held few print pieces. Pattern lines marked
+  [judgment] are our own craft, not from a page.
+- A pattern is a proposal. The client's identity, data sheet and the
+  confirm gate decide every fact on it.
+
+## Picking two patterns
+
+1. Name the reader and the moment: a tender office reading at a desk, a
+   buyer at a stand, a patient at a desk, an investor by email.
+2. Pick the category, then one pattern for the main piece and one that
+   gives the contrast (a different format or tone). Done when the job
+   note holds both ids and one sentence for each.
+3. Check each "not when" line against the client; drop a pattern whose
+   line applies. Done when two remain.
+
+## When the standard move is wrong
+
+A client with thin proof, few photographs and a budget for 4 pages should
+not take a 32-page pattern with the images removed. Use OS or BF and say
+the shorter band is deliberate.
