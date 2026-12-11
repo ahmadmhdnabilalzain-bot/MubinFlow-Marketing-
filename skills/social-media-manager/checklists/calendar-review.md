@@ -2,6 +2,23 @@
 
 Run before sending a `content-calendar` for sign-off.
 
+## Must pass: idea, series and angles
+
+- [ ] Each campaign has one idea in one sentence with a verb; a
+      rival's name cannot be swapped into it; the first frame is
+      described; the runner-up and why it lost are written.
+- [ ] An idea given in `creative-direction` or `content-pillars` is
+      carried, not replaced.
+- [ ] Each series has name, job, fixed part, one variable, device,
+      arc, run and a verdict date; its device is not the logo.
+- [ ] No two series share a job unless the header says why.
+- [ ] Each one-off row has its reason for being a single.
+- [ ] The angle log version read is in Built from; every row's
+      angle is in the Angles list with its state.
+- [ ] No row runs an angle the log calls lost without the written
+      reason.
+- [ ] A default that was left names the client reason.
+
 ## Must pass: the case for attention
 
 - [ ] Every post and every reserve post has a short case: hook in each

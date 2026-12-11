@@ -71,6 +71,7 @@ Fewer than 10 posts a week on every platform, so medians are rough.
 | Reel: reach, few DMs | no offer | medium | 0.17 vs 0.76 per 1,000 views |
 | Afternoon DMs | heat peak | medium | 5 of 6 after 12:00 |
 | Facebook reach fell | fewer reels | high | 0 reels vs 2 |
+| `the-unit-tells-you`: won, 3 reels | known sign | medium | 1.4, 1.9, 1.5x |
 
 ## Changes for next week
 

@@ -7,7 +7,9 @@ added. Output: `content-calendar`, signed off by the Account Manager.
 
 ## Inputs
 
-signed `brand-guidelines`, `content-pillars`,
+signed `brand-guidelines`, `content-pillars`, `creative-direction`
+when a campaign runs, the client's angle log (kept by the Marketing
+Strategist), the `learning-log`,
 platform strategy, last month's `social-report`,
 this month's `competitor-watch`,
 approved offers and events, `copy-deliverable` and
@@ -18,38 +20,52 @@ approved offers and events, `copy-deliverable` and
 1. List fixed dates: client events, offers, launches, public holidays,
    religious and national moments (see the [UAE file](../uae.md)).
    Done when each has a decision: post, adapt, or stay silent.
-2. Read last month's report; take the three best and three worst posts
-   and the series verdicts. Done when keep, change and drop lists exist.
+2. Read last month's report and the [angle log](../frameworks/angle-log.md);
+   take the three best and three worst posts, the series verdicts and
+   the angles won, lost and rested. Done when keep, change and drop
+   lists exist and the log version is noted.
 3. Read the intake sizing (`intake_read`, part `sizing`) first: plan no more
    pieces and no more days than it gives; when it is not available, say so in
    the calendar and ask through the Account Manager, never guess a count. Set
    slot count per platform from the platform strategy, then subtract: holidays,
    shoot days and designer capacity. Done when the slot count equals what the
    team can deliver.
-4. Fill slots from the [content matrix](../frameworks/content-matrix.md):
-   pillar, job, format, series. Done when the mix is within 5 points of
-   the target.
-5. Write the hook and the one-line message for each slot, and its short
+4. Settle the idea before any row
+   ([the idea](../frameworks/campaign-idea.md)): carry the campaign
+   idea you were given, or make one: ten lines, three built, one shown
+   with its runner-up. Done when the calendar holds one sentence per
+   campaign that passes the four tests.
+5. Give the idea its [series](../frameworks/series.md): two or three,
+   with different jobs, each with its six lines and a verdict date;
+   name the singles and the reason each is a single. Done when about
+   two thirds of feed slots sit inside a series, or the header says
+   why not.
+6. Fill slots from the [content matrix](../frameworks/content-matrix.md):
+   pillar, job, format, series, angle id. Done when the mix is within
+   5 points of the target and no row runs a lost angle without its
+   written reason.
+7. Write the hook and the one-line message for each slot, and its short
    case for attention (hook in each language, who stops, the finding by
    artifact, version and place), with the
    [hooks framework](../frameworks/hooks.md); the same for each reserve
    post. The full case is written in the creative brief. Done when no
    slot says "tbc", no field is a generality and the Creative Director
    has reviewed the cases.
-6. Choose times from the account's own data
+8. Choose times from the account's own data
    ([best time](../frameworks/best-time-to-post.md)). Done when each
    slot has a day and time with the reason in the header.
-7. Mark dependencies: copy due, visual due, client approval of
+9. Mark dependencies: copy due, visual due, client approval of
    claims, permit; each with a date five working days before
    publication. [judgment]
-8. Add two reserve posts and a safe-stop note. Done when the client
+10. Add two reserve posts and a safe-stop note. Done when the client
    has approved the reserve posts.
-9. Run the [calendar review checklist](../checklists/calendar-review.md)
+11. Run the [calendar review checklist](../checklists/calendar-review.md)
    and send to the Account Manager. Done when sign-off is logged and a
    person has released the calendar (a standing release for its
    posts, with an end date at month end).
-10. After sign-off, brief the Copywriter, Graphic Designer and
-    video work from the calendar rows.
+12. After sign-off, brief the Copywriter, Graphic Designer and
+    video work from the calendar rows: each series is briefed once,
+    as a recipe, then per episode.
 
 ## Goal-backward planning
 
@@ -83,6 +99,13 @@ client reports), as targets with their basis, never as a promise.
 - A promotion in Ramadan: shift the time to after iftar and use
   evening slots; see the [UAE file](../uae.md).
 - Not enough assets: cut slots, never lower quality to fill them.
+  Cut singles before episodes; a series with a hole loses its run.
+- The client asks for an angle the log calls lost: keep the request,
+  show the entry to the Account Manager, and plan the offer on an
+  angle that won. See the [angle log](../frameworks/angle-log.md).
+- No idea passes the four tests by the due date: send the calendar
+  with the best two and say so; a month of rows with no idea is not
+  sent as finished.
 
 ## Quality gate
 
@@ -96,6 +119,8 @@ post has a reviewed Arabic caption.
 - Calendar full on day one, empty by week three: assets late. Detect
   with the five-day asset-status check and cut early.
 - All posts on the same weekday: reach clusters; spread.
+- Rows first, idea last: the idea line is written to fit the rows.
+  Detect: the idea is a list of the month's topics.
 
 ## Effort
 
