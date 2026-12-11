@@ -2949,3 +2949,18 @@ The owner's words are in
   GitHub are studied for method; only permissively licensed libraries
   are used, as dependencies; no code is copied. Brief
   `docs/briefs/round-25.md`.
+
+### 4dt. Agents learn over time (owner, 2026-12-11)
+
+- **Owner's words**: "Also our agents should develop with time. So
+  mistakes are not repeated and knowledge is growing. A loop is
+  needed for sure"
+- **Meaning**: a learning loop in our own code. Every return in
+  review, client amend, failed check and retro finding can become a
+  short written lesson. A named role approves it before it counts.
+  Approved lessons are put in front of the right agent at the start
+  of each matching task. A repeated mistake is counted and sent up.
+  Lessons that hold across clients are collected for the lead to
+  turn into pack changes, which go through the normal checks and
+  tests, so the packs grow. One client's lessons never reach another
+  client or the public repository. Brief `docs/briefs/round-27.md`.
