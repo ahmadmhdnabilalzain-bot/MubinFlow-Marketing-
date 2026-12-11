@@ -3639,3 +3639,27 @@ The owner's words are in
   follow-ups that push 5 answers further. The owner's web questions
   are used as written in the web-developer exam. Held out and marked
   as in 4fb and 4fc.
+
+### 4fe. Fix the cause of a wrong answer, not the answer (owner, 2026-12-11)
+
+- **Owner**: every agent gets its own exam for its role. The point is
+  not to note the mistakes and feed in the correct replies; reverse
+  engineer what led the agent to that reply and fix that. The agent
+  may hold the knowledge and not reach it; may lack the knowledge;
+  or may lack the reasoning and be repeating memorised answers. Each
+  is a different fix, so the cause of every miss must be known.
+- **Meaning**: the marker diagnoses every answer below 3 before any
+  fix is written, by these tests in order. Wrong in the pack: the
+  pack states something false; correct the source. Not in the pack:
+  a knowledge gap; build the knowledge. In the pack but the sitting's
+  record shows the file was not opened, or opened and passed over: an
+  access gap; fix the route (index, triggers, file names, the
+  agent's own lookup steps), not the content; confirmed when the
+  agent answers right once pointed to the file. Read and still
+  wrong, or right on a question and wrong on its twin (same
+  principle, new surface): a reasoning gap; teach the method, the
+  decision rule and why it holds, with practice on varied cases.
+  Misread or ignored the question: an instruction gap in the
+  protocol. Exam answers are never copied into a pack. The final run
+  uses questions the agent has not seen, so a fix that only taught
+  the answer fails it.
