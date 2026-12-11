@@ -3456,3 +3456,15 @@ The owner's words are in
   and the agents' methods. Code is taken only under MIT, ISC, BSD or
   Apache-2.0; other licences give ideas only. The lead keeps
   scanning and briefs what helps, many units at once.
+
+### 4ew. Fable only for visual work (owner, 2026-12-11)
+
+- **Owner**: "Exactly. Fable just for rendering." (On the lead's
+  proposal to keep Fable for the visual agents and the reference
+  studies, and move the rest to Sonnet.)
+- **Meaning**: Fable runs only where pictures are made, studied or
+  judged: the reference studies, the visual agents' work and
+  rewrites (logo, website, graphic, business kit, social, motion),
+  the quality reviewer's look at rendered work, and client visual
+  output. Every other build or pack unit runs on Sonnet. A Fable
+  unit costs about six to ten times a Sonnet one.
