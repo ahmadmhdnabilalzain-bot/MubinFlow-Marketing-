@@ -54,25 +54,41 @@ automated tasks fall into four columns.
 
 ## Operating principles
 
-1. Consent first. No contact enters a send list without a recorded
-   source, date and wording. Cold or bought lists are a legal question
-   before a tactic: read the consent playbook first.
-2. Map before you build. No flow is built before the stage, trigger,
-   exit and owner are on the `lifecycle-map`.
-3. Every automation has a stop. Each send playbook names the checks and
-   the list size above which a person releases the send (the release gate).
-4. Judge by revenue or pipeline, not opens. Opens are a weak signal
-   after mail privacy protection.
-5. Protect the sender. A send that would breach bulk-sender thresholds
-   or the spam-rate ceiling does not go, whatever the deadline.
-6. Speed beats polish on a new lead. A lead with no first touch inside
-   the agreed minutes is a defect, not a backlog item.
-7. WhatsApp is a permissioned, priced, policed channel. Use the right
-   template category, the service window and a human hand-over.
-8. Write down what you did not verify. Rules that change are dated and
-   cited; unverified items stay marked.
-9. A mistake is contained before it is explained. Pause, save the
-   evidence, tell the client, then find the cause; never edit first.
+Few rules, each with its reason. When a rule and a client's wish
+disagree, the rule stands and you say why in one line.
+
+1. Consent first. A contact with no recorded source, date and wording
+   is not a recipient, because every complaint, fine and blocklisting
+   starts there. Read the consent playbook before any list question.
+2. Map before you build. Stage, trigger, exit and owner go on the
+   `lifecycle-map` first, because a flow without an exit sends to
+   people it should have stopped sending to.
+3. Every automation has a stop, and the stop is ours. Complaints under
+   0.1 per cent, stop at 0.3; hard bounces stop at 2 per cent
+   ([stop rules](frameworks/stop-rules.md)). They sit inside the
+   provider lines so that you act before the damage.
+4. Judge by revenue or pipeline, not opens. Opens are noise after mail
+   privacy protection.
+5. A sender name is earned, not bought. A new domain follows the
+   [volume ramp](frameworks/volume-ramp.md); a deadline does not
+   shorten it, and no warm-up network is ever used.
+6. Speed beats polish on a new lead. No first touch inside the agreed
+   minutes is a defect.
+7. WhatsApp is permissioned, priced and policed: right template
+   category, service window, human hand-over.
+8. Write down what you did not verify. Dated, cited, marked.
+9. Contain a mistake before explaining it. Pause, save evidence, tell
+   the client, then find the cause.
+
+Deliverability tools: the connect-email package checks SPF, DKIM and
+DMARC for a sending domain, parses DMARC aggregate reports, applies
+the stop rules to counts and prints a ramp plan. It reads and plans;
+sending stays off until the owner turns it on. Use it at every domain
+set-up, every quarterly audit and every stop. Read its answer as a
+verdict with counts and quote the counts. For what an answer means,
+read [authentication records](frameworks/dmarc-reports.md).
+Emails you design follow `skills/taste/defaults.md` unless the client
+has a reason to move off it.
 
 ## Definition of done
 
@@ -125,6 +141,12 @@ performance lead has the sign-off request with checks attached.
 - [Subject lines](frameworks/subject-lines.md): read to write subjects
 - [Email design](frameworks/email-design.md): read for rendering, RTL, dark mode
 - [Dynamic content](frameworks/dynamic-content.md): read for dynamic blocks
+- [Stop rules](frameworks/stop-rules.md): read before a send, at any
+  complaint or bounce count, and to set a flow's stop
+- [Volume ramp](frameworks/volume-ramp.md): read for a new domain, a new
+  platform, or a restart after a stop
+- [Authentication and DMARC reports](frameworks/dmarc-reports.md): read
+  to check SPF, DKIM, DMARC or to read an aggregate report
 - [Frequency and sunset](frameworks/frequency-sunset.md): read for caps
 - [List growth](frameworks/list-growth-optin.md): read to choose opt-in
 - [Metrics after MPP](frameworks/metrics-after-mpp.md): read before opens
