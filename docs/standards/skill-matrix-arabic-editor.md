@@ -13,8 +13,8 @@ The eight fields (the seven plus **Taught in**: the pack files that
 teach the skill, read for judgement; teaching is never proof) and
 the meaning of `built` are the same as in `skill-matrix-web.md`: a
 row is `built` only if its proof could be run today, with the tool
-named, and its pass line read from the output. Knowledge in a pack alone is at most `partly built`. Each pass
-line names its reference standard (technique only, `LEDGER.md` 4eh).
+named, and its pass line read from the output. Knowledge in a pack
+alone is at most `partly built`. Each pass line names its reference standard (technique only, `LEDGER.md` 4eh).
 
 Tools named here:
 
