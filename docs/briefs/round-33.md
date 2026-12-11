@@ -114,3 +114,20 @@ merge it) and close its open lines, from sources you read and date
 `skills/generation-specialist/frameworks/makers-video-google-grok.md`
 Report a list: line, gap, file changed, what now covers it.
 Do not edit the scores file; the lead joins the lists.
+
+## QF2. Packs say "right first time"
+
+Owner rule 4eb (with 4db and 4dc): the first paid call is the right
+one. Sweep every pack under `skills/` except `web-developer`,
+`quality-reviewer`, `project-manager`, `blender`, `logo-designer`
+and `business-kit-designer` (other units own those now). Find every
+line that tells an agent to make a paid test, draft, proof, preview,
+side-by-side comparison, cheaper-tier pass (Flash, Lite, Mini, Turbo,
+480p or 720p first) or "try and see" before the real call. Rewrite
+each so the choice is settled free first (dated sources, the route
+table, storyboards and stills from our own tools, the free checks)
+and the paid call is made once; a second paid attempt needs a named
+cause and fix and becomes a lesson (4dt). Keep facts about cheaper
+tiers as facts; only the advice changes. Do not weaken any quality
+step: a free check replaces a paid one, never nothing. Report a list:
+file, line before, line after. Files: the pack files you change.
