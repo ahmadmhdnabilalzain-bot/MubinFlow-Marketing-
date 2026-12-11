@@ -3606,3 +3606,20 @@ The owner's words are in
   then a final run on questions the builders never saw (4eu, 4ev).
   "Local rules" are taught as what the published rules say, with
   sources, routed to `compliance`; no claim of compliance (4er).
+
+### 4fc. A senior screening exam for every role (owner, 2026-12-11)
+
+- **Owner**: gave a second sample exam, for the SEO agent, in four
+  weighted parts (technical SEO and crawling 30, on-page and search
+  intent 25, off-page and links 20, analytics, Search Console and AI
+  search 25), then: "I seriously want tough exams that usually are
+  requested in screening of top senior level grades in the relative
+  roles we have."
+- **Meaning**: 4fb is extended to every agent. Each role gets an exam
+  at the level of a senior screening at a top firm in that trade, in
+  weighted parts, with a marking key and sources. The owner's samples
+  are used as written for the content and SEO agents; for the other
+  roles the writer sets the parts and weights. Exams are held out as
+  in 4fb, sat by a session set up as the agent and marked by a
+  separate reader. Pass: no part below 2.0 mean, exam mean at least
+  2.5 on the 0 to 3 ladder.
