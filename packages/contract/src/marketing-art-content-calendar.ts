@@ -112,6 +112,32 @@ const Header = marketingSection({
   }).optional(),
 });
 
+/** An angle id from the strategist's angle log, kebab-case. */
+const AngleId = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+
+const Series = z.strictObject({
+  name: text(1, 80),
+  job: z.enum(["reach", "trust", "action"]),
+  line: text(1, 600),
+  verdictDate: IsoDate,
+  owner: MarketingOwner,
+});
+
+const AngleUse = z.strictObject({
+  angleId: AngleId,
+  line: text(1, 300),
+  state: z.enum(["new", "won", "rested", "unclear", "lost"]),
+});
+
+/** The idea, series and angles of the month (round 53). */
+const IdeaSeriesAngles = marketingSection({
+  campaignIdea: marketingProse(800),
+  offTheDefault: marketingProse(300),
+  series: marketingTable(Series),
+  angles: marketingTable(AngleUse),
+  singles: marketingProse(500),
+});
+
 const Slot = z.strictObject({
   id: MarketingPostId,
   slot: MarketingGulfTime,
@@ -171,6 +197,7 @@ const Reserve = marketingSection({
 /** The body of a monthly content calendar, one key per template section. */
 export const MarketingContentCalendarBody = z.strictObject({
   calendarHeader: Header,
+  ideaSeriesAndAngles: IdeaSeriesAngles,
   postSlots: marketingTable(Slot, { min: 1 }),
   postContent: marketingTable(Content, { min: 1 }),
   postMessage: marketingTable(Message, { min: 1 }),
@@ -254,6 +281,7 @@ export type MarketingContentCalendar =
 /** Template heading -> body key. */
 export const MARKETING_CONTENT_CALENDAR_SECTIONS = {
   "Calendar header": "calendarHeader",
+  "Idea, series and angles": "ideaSeriesAndAngles",
   "Post slots": "postSlots",
   "Post content": "postContent",
   "Post message": "postMessage",
