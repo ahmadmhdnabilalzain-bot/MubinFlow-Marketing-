@@ -3349,3 +3349,11 @@ The owner's words are in
   prototypes and hand-off; from Wix, hosting, client editing, shop,
   bookings and forms on a website. No accounts, databases of users or
   app back ends beyond what a website needs.
+
+### 4ep. GSAP stays out (owner, 2026-12-11)
+
+- **Owner**: "Keep gsap out"
+- **Meaning**: 4dx stands after the licence review: GSAP is free but
+  not open source, under terms its owner can change and with a bar on
+  competing builders. Motion and Lenis (MIT) are the default; a site
+  that uses GSAP is rebuilt on open tools.
