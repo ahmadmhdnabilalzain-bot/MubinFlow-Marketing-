@@ -10,9 +10,9 @@ const P = "https://fal.ai/docs/model-api-reference/video-generation-api/";
 const M = "https://fal.ai/models/";
 // Rows below with a model-page source were read on 2026-12-11 from the
 // page's own price text (and the model list https://fal.ai/api/models).
-// Not here though read: MiniMax, Happy Wan (Alibaba) and Bria film
-// rows, because the contract's hidden-name list does not hold their
-// names yet (see docs/benchmarks/makers/fal-gaps.md).
+// MiniMax H3, Happy Wan (Alibaba) and Bria film rows were added once
+// the contract's hidden-name list held their names (see
+// docs/benchmarks/makers/fal-gaps.md, read 2026-12-11).
 const sec = (id: string, micros: number, note: string) =>
   ({ micros, unit: "second", source: `${M}${id}`, note });
 
@@ -48,6 +48,13 @@ export const FAL_PRICES: PriceTable = {
       "per output second; v3, v2/pro and react-1 pages state no price" ),
     "fal-ai/sync-lipsync/v2": sec("fal-ai/sync-lipsync/v2", 50_000,
       "the page states USD 3 a minute of video" ),
+    "minimax/h3-max/text-to-video": sec("minimax/h3-max/text-to-video",
+      80_000, "768p, USD 0.08 a second; other sizes: not recorded here" ),
+    "alibaba/happy-wan/text-to-video": sec(
+      "alibaba/happy-wan/text-to-video", 100_000,
+      "720p, USD 0.10 a second; 480p 0.05, 1080p 0.20; prime 720p 0.14" ),
+    "bria/video/background-removal": sec("bria/video/background-removal",
+      140_000, "USD 0.14 a second of film" ),
     "bytedance/seedream/v5.5/text-to-image": { micros: 30_000,
       unit: "picture", source: `${M}bytedance/seedream/v5.5/text-to-image`,
       note: "1K or 1.5K; 2K 0.0525, 4K 0.1185" },

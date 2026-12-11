@@ -26,6 +26,14 @@ describe("the fal.ai price table", () => {
     expect(priceOf(FAL_PRICES, "fal-ai/sync-lipsync/v2", 60))
       .toBe(3_000_000);
   });
+  it("prices MiniMax H3, Happy Wan and Bria film by the second", () => {
+    expect(priceOf(FAL_PRICES, "minimax/h3-max/text-to-video", 5))
+      .toBe(400_000);
+    expect(priceOf(FAL_PRICES, "alibaba/happy-wan/text-to-video", 5))
+      .toBe(500_000);
+    expect(priceOf(FAL_PRICES, "bria/video/background-removal", 10))
+      .toBe(1_400_000);
+  });
   it("states fal's token rates, dearer than Google's direct ones", () => {
     const fal = FAL_PRICES.rows["google/nano-banana-3:out-image"]!.micros;
     expect(fal).toBeCloseTo(35.294, 3);

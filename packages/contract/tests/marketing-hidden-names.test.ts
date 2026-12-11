@@ -8,6 +8,10 @@ describe("what a client never reads", () => {
     ["voice from ElevenLabs", "elevenlabs"],
     ["the intake_read tool", "intake_read"],
     ["a GPT image render", "gpt image"],
+    ["clips from MiniMax", "minimax"],
+    ["Alibaba's film model", "alibaba"],
+    ["the Happy Wan route", "happy wan"],
+    ["cut out with Bria", "bria"],
   ])("finds a name in %s", (text, name) => {
     expect(marketingHiddenNameIn(text)).toBe(name);
   });
