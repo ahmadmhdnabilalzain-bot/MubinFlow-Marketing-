@@ -19,8 +19,11 @@ How to read the columns:
 
 ## Plans and free allowances (public pricing page)
 
-- Starter USD 19, Plus USD 45 (list 59), Ultra USD 90 (list 129) a
-  month, billed yearly; 270, 1,200 and 3,000 credits a month.
+- Plan page read 2026-12-11: Plus USD 49 a month for 1,000 credits
+  (0.049 a credit); Ultra USD 129 for 3,000 (0.043). Starter not
+  re-read. Superseded 2026-12-11: the earlier reading of Starter USD
+  19, Plus USD 45 (list 59), Ultra USD 90 (list 129) billed yearly
+  with 270, 1,200 and 3,000 credits.
 - Free generations on all plans: Happy Wan 1080p (4), Genjutsu 720p
   (3), Soul V2 and Cinema (300 on Starter, 5,000 on Plus).
 - Seedance 2.5 and all Seedance models from Plus; Starter gets
