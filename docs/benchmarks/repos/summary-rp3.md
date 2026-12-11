@@ -13,12 +13,12 @@ Per-repository notes sit beside this file.
 | buluslan/gpt-image2-ecommerce | 472 | 2026-09-17 | MIT | adapt |
 | Evolink-AI/GPT-Image-2-Seedance-2.5-Workflow | 628 | 2026-10-23 | ? | ideas |
 
-Reuse (the "?" licence is explained below): all three MIT repositories may give code as well as ideas, with
-the licence text kept, but none has code we need; our adapter already
-covers the endpoints. The gallery prompts in the first are credited to
-outside authors, so ideas only. The fourth has a contradictory licence
-(Apache text in the file, another licence on the badge, none asserted by
-GitHub) and unlicensed community prompts: ideas only. No GPL or AGPL.
+Reuse ("?" is explained below): all three MIT repositories may give code as
+well as ideas, with the licence text kept, but none has code we need; our
+adapter already covers the endpoints. The gallery prompts in the first are
+credited to outside authors, so ideas only. The fourth has a contradictory
+licence (Apache text in the file, another licence on the badge, none asserted
+by GitHub) and unlicensed community prompts: ideas only. No GPL or AGPL.
 
 ## Top three lessons
 
