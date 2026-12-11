@@ -7,7 +7,8 @@ import { findChromium } from "../../site-look/src/chromium";
 import { OUT, buildDemo } from "../scripts/build-demo";
 
 const TYPES: Record<string, string> = {
-  ".html": "text/html", ".js": "text/javascript", ".svg": "image/svg+xml",
+  ".html": "text/html", ".css": "text/css",
+  ".js": "text/javascript", ".svg": "image/svg+xml",
   ".glb": "model/gltf-binary", ".webm": "video/webm",
 };
 
