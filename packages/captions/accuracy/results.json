@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "source": "recorded answers written for the test, not a real engine run",
+  "rows": [
+    {
+      "clip": "en-offer",
+      "language": "en",
+      "engine": "whisperx",
+      "words": 10,
+      "errors": 1,
+      "rate": 0.1
+    },
+    {
+      "clip": "en-offer",
+      "language": "en",
+      "engine": "faster-whisper",
+      "words": 10,
+      "errors": 2,
+      "rate": 0.2
+    },
+    {
+      "clip": "ar-offer",
+      "language": "ar",
+      "engine": "whisperx",
+      "words": 9,
+      "errors": 1,
+      "rate": 0.1111
+    },
+    {
+      "clip": "ar-offer",
+      "language": "ar",
+      "engine": "faster-whisper",
+      "words": 9,
+      "errors": 1,
+      "rate": 0.1111
+    }
+  ]
+}

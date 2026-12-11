@@ -1,0 +1,6 @@
+# Pinned for the captions job. whisperx is BSD-2-Clause, faster-whisper
+# and silero-vad are MIT; see ../NOTICE. These pull in torch.
+whisperx==3.8.6
+faster-whisper==1.2.1
+silero-vad==6.3
+pytest==9.0.0
