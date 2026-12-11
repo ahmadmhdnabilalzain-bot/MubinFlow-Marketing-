@@ -141,18 +141,24 @@ Here is only what you rewrite, by where the drop falls:
   length band, window and platform. A drop is a lead, not a verdict:
   check audience and placement first, unless hold is equal across
   variants (next section), where the shared body is the fault.
-- Noise: the one rule is in the Social Media Manager's
-  `social-metrics.md` in the
-  Social Media Manager pack
-  (a volume floor first, then a stated gap in points). Below the
-  floor, say "too few to read".
+- Noise: a gap counts only when it is clearly larger than its sampling
+  error. Quick estimate [judgment]: error in points is about
+  100 x sqrt(p(1-p)/n) for each variant (p the rate, n the
+  impressions); the error of the gap is about 1.4 times that, and the
+  gap should be about twice the gap's error. At 24 per cent on 800
+  impressions the error is about 1.5 points, the gap's about 2, so a
+  gap under about 4 points is noise (24 against 25 is); 24 against 11
+  is far outside it. Even then it is a lead only until confirmed on
+  more impressions or a repeat. The Social Media Manager's
+  `social-metrics.md` holds the volume floor; below it, say "too few
+  to read".
 
 ## Worked read: near-equal hooks, equal hold
 
 Three reels share one body. Hook rate (3-second views): A 24 per
 cent, B 11, C 25. Hold rate (15 seconds over 3 seconds): 18 per cent
-for all three. About 800 impressions each, under the 1,000 floor this
-read uses [judgment]; the metrics file holds the current rule.
+for all three. About 800 impressions each, so the sampling-error
+rule above applies.
 
 - A (24) and C (25) cannot be separated: one point on 800 impressions
   is noise. Say "too few to read" for any winner between them.

@@ -13,7 +13,7 @@ Skip for text with no "you" and no "I". General Arabic craft is in
    the brief says so.** A women-only clinic list, a ladies' salon, a
    women's gym, a maternity service, a women-only session, a campaign
    whose audience line reads "women": write "احجزي", "اتصلي",
-   "تواصلي معنا", "هل تعانين". Never "احجز" to a woman: it reads as
+   "تواصلي معنا", "احجزي موعدك". Never "احجز" to a woman: it reads as
    written for someone else [judgment].
 2. **State it.** The first line of the Arabic block in the
    deliverable reads: `Address: feminine singular (audience: women
@@ -39,7 +39,7 @@ Skip for text with no "you" and no "I". General Arabic craft is in
 Arabic script without vowel marks hides the gender in some forms:
 
 - **Shows**: the imperative ending ـي (احجزي، تعرّفي، جرّبي), the
-  present-tense ending ـين (تعانين، تبحثين), the pronoun "أنتِ", the
+  present-tense ending ـين (تحجزين، تبحثين), the pronoun "أنتِ", the
   address words "عزيزتي" and "سيدتي".
 - **Hides**: the suffix ـك on a noun ("موعدك", "بشرتك") is the same
   letters for a man or a woman; only a kasra mark (ـكِ) tells them
@@ -78,18 +78,19 @@ Arabic script without vowel marks hides the gender in some forms:
 ## Worked example (Sahaab Skin Clinic)
 
 Brief: a women's laser evening, Arabic Instagram story and landing
-section. A draft reads "هل تعاني من الشعر الزائد؟ احجز موعدك الآن".
+section. A draft reads "احجز موعدك الآن لجلسة الليزر".
 
-- Fault: masculine verb ("تعاني") and imperative ("احجز") to a women's
-  audience. Hidden form "موعدك" does not help.
-- Fix: "هل تعانين من الشعر الزائد؟ احجزي موعدك الآن" (Do you suffer
-  from excess hair? Book your appointment now).
+- Fault: the masculine imperative ("احجز") to a women's audience. The
+  hidden form "موعدك" does not help. The line states no personal
+  condition, as [copy refusals](copy-rejections.md) requires.
+- Fix: "احجزي موعدك الآن لجلسة الليزر" (Book your appointment now for
+  a laser session). Marked for the attested-usage check.
 - Deliverable line: `Address: feminine singular (women's evening, per
   brief)`. The male laser audience gets its own asset: "الليزر للرجال:
   احجز استشارتك" with `Address: masculine singular`.
 - Health wording still follows [policy wording](policy-safe-wording.md):
-  "excess hair" is a plain description, not a claim, and no outcome
-  is promised.
+  the line names the service, not the reader's body, and promises no
+  outcome.
 
 ## One page, two audiences: two assets, never a default
 
