@@ -2978,6 +2978,8 @@ The owner's words are in
   (`docs/link/mubinflow.md`). Until then the path is set by one
   setting, so the app also runs on its own for testing. Brief
   `docs/briefs/round-28.md`.
+- **Owner, same day**: "MubinFlow - Marketing This way": the name is
+  confirmed with these capitals.
 
 ### 4dv. Standalone services and two new agents (owner, 2026-12-11)
 
