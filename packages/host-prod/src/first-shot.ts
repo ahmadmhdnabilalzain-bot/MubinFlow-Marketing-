@@ -1,0 +1,107 @@
+// The shared first-shot gate of the host (LEDGER 4eb): the media
+// package's gate, given the three things only a host holds: the rule
+// table for the model a spec names, the client's asset locks, and the
+// best route of each kind (4db). Every paid call passes it, in the
+// tools and in the media adapters, because both take the one gate.
+import {
+  checkRules, createFirstShot, HF_ROUTES, latest, RULES_TABLE,
+  type FirstShotDeps, type FirstShotGate, type HfJob, type Registry,
+  type RulesRequest,
+} from "@payroll/marketing-media-gen";
+import type { ShotSpec } from "@payroll/marketing/marketing";
+import type { KeyValue } from "@payroll/marketing-watch";
+
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "_")
+  .replace(/^_|_$/g, "");
+
+/** The settings a spec's size line states: a resolution, a ratio, a
+ * length in seconds. Whatever it does not state is not sent. */
+function fieldsOf(size: string | undefined): RulesRequest["fields"] {
+  const t = size ?? "";
+  const res = /\b(480p|720p|1080p|4k)\b/i.exec(t)?.[1]?.toLowerCase();
+  const ratio = /\b\d{1,2}:\d{1,2}\b/.exec(t)?.[0];
+  const secs = /\b(\d{1,3})\s*s(?:ec(?:onds?)?)?\b/i.exec(t)?.[1];
+  return { ...(res ? { resolution: res } : {}),
+    ...(ratio ? { ratio } : {}),
+    ...(secs ? { duration: Number(secs) } : {}) };
+}
+
+/** The rule request of a film spec, where the rule table has the model;
+ * undefined for everything else (a picture, a voice, an unknown model). */
+export function rulesOf(s: ShotSpec): RulesRequest | undefined {
+  if (!s.kind.startsWith("film-")) return undefined;
+  const m = RULES_TABLE.find((r) => r.id === norm(s.model));
+  if (!m) return undefined;
+  const modes = Object.keys(m.modes);
+  const mode = s.kind === "film-from-words" && modes.includes("t2v")
+    ? "t2v" : modes.includes("default") ? "default" : undefined;
+  if (!mode) return undefined;
+  return { model: m.id, mode, media: { images: s.references.length },
+    fields: fieldsOf(s.size) ?? {} };
+}
+
+/** The best model of a kind on the Higgsfield route table (4db): the
+ * first row the interface serves. Only a spec routed there is judged. */
+export function bestOf(s: ShotSpec):
+{ provider: string; model: string } | undefined {
+  if (s.provider !== "higgsfield") return undefined;
+  const rows = HF_ROUTES[s.kind as HfJob]?.rows ?? [];
+  const best = rows.find((r) => !r.model.startsWith("not-served:"));
+  return best ? { provider: "higgsfield", model: best.model } : undefined;
+}
+
+/** The lock book: each client's registry, kept in the database and read
+ * into memory before a gate looks at it (the gate itself is sync). */
+export function lockBook(kv: KeyValue) {
+  const seen = new Map<string, Registry>();
+  return {
+    /** Reads the client's registry; call before `admit`. */
+    async load(client: string): Promise<void> {
+      const v = await kv.get(client);
+      seen.set(client, v ? JSON.parse(v) as Registry : []);
+    },
+    /** Stores a new registry for a client. */
+    async save(client: string, reg: Registry): Promise<void> {
+      await kv.put(client, JSON.stringify(reg));
+      seen.set(client, reg);
+    },
+    get: (client: string) => seen.get(client),
+  };
+}
+export type LockBook = ReturnType<typeof lockBook>;
+
+/** The shots of a spec for the lock gate: each reference that is a
+ * registered asset, by the kind the registry gives it. A reference that
+ * names no asset is a file and is not a lock matter. */
+function locksOf(book: LockBook, client: string, s: ShotSpec) {
+  const registry = book.get(client);
+  if (!registry) return undefined;
+  const of = (kind: string) => s.references.filter((r) =>
+    latest(registry, r)?.kind === kind);
+  const shot = { id: s.piece, prompt: s.prompt, seconds: 0,
+    characters: of("character"), products: of("product") };
+  const place = of("place")[0];
+  return { registry, shots: [{ ...shot, ...(place ? { place } : {}) }] };
+}
+
+/** The rule check, in words, that a spec would meet: free. */
+export const ruleWords = (s: ShotSpec): string[] => {
+  const q = rulesOf(s);
+  const v = q ? checkRules(q) : undefined;
+  return v && !v.ok ? v.breaks.map((b) => `rule ${b.rule}: ${b.said}`)
+    : [];
+};
+
+/** The host's gate: the media package's, with the host's checks, and
+ * the client's locks read before each admission. */
+export function hostFirstShot(book: LockBook,
+  written4k?: FirstShotDeps["written4k"]): FirstShotGate {
+  const deps: FirstShotDeps = { rules: rulesOf, best: bestOf,
+    locks: (client, s) => locksOf(book, client, s),
+    ...(written4k ? { written4k } : {}) };
+  const gate = createFirstShot(deps);
+  return { ...gate, admit: async (client, spec) => {
+    await book.load(client);
+    return gate.admit(client, spec);
+  } };
+}

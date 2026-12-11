@@ -4,7 +4,7 @@
 // sign-up, and the tools with their real parts. The application and the
 // road take this; neither makes services of its own.
 import {
-  marketingFlagger, marketingScreenFromClassifier,
+  marketingBilling, marketingFlagger, marketingScreenFromClassifier,
   marketingScriptedClassifier, marketingServices,
   type MarketingIntakeScreen, type MarketingIntakeSorter,
 } from "@payroll/marketing/marketing";
@@ -34,7 +34,13 @@ export function hostServices(h: ProdHost, o: ServicesOptions = {}) {
       sorter: o.sorter ?? modelSorter(sdkAsk(undefined, o.claude)),
       screen: o.screen ?? marketingScreenFromClassifier(classifier) } });
   let world: ReturnType<typeof signupOf> | undefined;
-  return { ...s, openClient: h.openClient, tools: h.queue.tools,
+  // the same billing, with the service terms the operator has set; it
+  // reads them at each call and refuses `no-terms` while there are none
+  const terms = h.terms.get as unknown as NonNullable<
+    Parameters<typeof marketingBilling>[3]>["serviceTerms"];
+  const billing = marketingBilling(h.ports, h.capabilities.billing,
+    h.operator.read, { serviceTerms: terms });
+  return { ...s, billing, openClient: h.openClient, tools: h.queue.tools,
     flagger: marketingFlagger({ ...h.ports, classifier }),
     figures: figuresJobs({ store: h.ports.store, read: (c, i) =>
       h.ports.connector.read(c, i), now: async () =>
