@@ -3408,3 +3408,36 @@ The owner's words are in
   case-study or client-zero test. Build workers that write code and
   packs stay on Sonnet (4bd). The Adam's World logo is re-run on
   Fable in three styles.
+
+### 4et. Find out what is wrong; study the references (owner, 2026-12-11)
+
+- **Owner**: every agent tested is far below the standard; the
+  knowledge was built badly or is used badly; the references shared
+  were walked through, not studied for why they are good and why
+  they sell. "You gotta check what's wrong." Then: "you have to
+  always find a way ... Such process need to be automated"; the
+  owner takes no screenshots.
+- **Meaning**: the references are captured by our own browser
+  (`packages/web-capture`) and studied by eye, piece by piece, into
+  a studied library in the taste pack (round 50). Studies run on
+  Fable (lead call: judging design is the work being fixed). Sites
+  that shut out AI agents (Behance, Envato, DesignRush, Magnific,
+  Dribbble search, Instagram behind sign-in) are not read by any
+  route; the same work is studied where its makers publish it and
+  their robots file allows us. The creative packs are rewritten
+  around the studied work, with fewer rules.
+
+### 4eu. Built right first; tests only confirm (owner, 2026-12-11)
+
+- **Owner**: "We don't do trial and error. ... It has to be built
+  perfectly. Testing is a matter of confirmation, not for us just
+  to know, oh, what did we miss?" No paid test until the lead
+  confirms the build is complete.
+- **Meaning**: the lead finds what is missing by review, not by
+  paid runs: each agent is checked against what a top agency person
+  does, step by step, and against the studied library; the gaps are
+  built. Creative work is accepted when its output stands beside the
+  references, not when its tests pass. Runs that cost nothing (our
+  own renders, in-session Fable work) are part of that review. Paid
+  model or media runs wait until the lead can show, per agent, that
+  every row of its standard is built.
