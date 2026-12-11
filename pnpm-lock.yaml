@@ -1137,6 +1137,12 @@ importers:
         specifier: 22.20.7
         version: 22.20.7
 
+  packages/package-plan:
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
   packages/pay-stripe:
     dependencies:
       '@payroll/marketing':
