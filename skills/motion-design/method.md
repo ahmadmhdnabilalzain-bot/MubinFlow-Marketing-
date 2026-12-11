@@ -1,8 +1,8 @@
 # The method for motion and type
 
-Read first when a motion piece or a kinetic-type piece is to be made,
-by code or by a film model, and you need to know not only what to do
-but why it works. This file is the spine. The detail sits in the
+Read once an idea is chosen and a motion piece or a kinetic-type piece
+is to be made, by code or by a film model, and you need to know not
+only what to do but why it works. This file is the spine. The detail sits in the
 files it names; none of their numbers is restated here. Companions:
 [method-type.md](method-type.md) (the type method),
 [method-routes-and-faults.md](method-routes-and-faults.md) (who draws
@@ -18,14 +18,16 @@ and `higgsfield-samples-animation.md` (dated 2026-12-10), and
 prompt, the sample row says so, and nothing here claims what was
 asked. The viewer's marks in those files are a model's; no person marked them.
 
-## Why a method and not a library
+## Where the method sits
 
-A library of finished pieces fails on the first brief that differs
-from it: another word count, another language, another length. A method
-fails less, because each step is a question with a reason, and the
-answers change with the brief while the questions do not. Motion work
-goes wrong in five layers, always the same five; the method is the
-order in which they are closed.
+The idea comes first and comes from looking: the studied pieces
+([studied-motion.md](studied-motion.md)), the judgement rules
+([motion-judgement.md](motion-judgement.md)) and the wide list of
+ideas ([ideas-then-builds.md](ideas-then-builds.md)). This method is
+the order of craft once an idea is chosen. Studied work shows what
+good looks like; it does not say how to carry a new brief with another
+word count, language or length. Motion work goes wrong in five layers,
+always the same five; the method is the order in which they are closed.
 
 ## The five layers
 
