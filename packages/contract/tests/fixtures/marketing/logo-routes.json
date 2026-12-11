@@ -35,9 +35,23 @@
     "search": {
       "$lines": [
         "Fifty bakery and dates marks were read before drawing;",
-        "the category leans on wheat and crescent shapes, so both",
-        "routes avoid them."
+        "the category leans on wheat and crescent shapes, so all",
+        "three built marks avoid them."
       ]
+    },
+    "built": {
+      "names": [
+        "Date and loaf",
+        "Tamar stamp",
+        "Oven arch"
+      ],
+      "dropped": "Oven arch",
+      "droppedBecause": {
+        "$lines": [
+          "It read as a doorway at 16 pixels",
+          "and lost on the shelf."
+        ]
+      }
     },
     "routes": [
       {
@@ -50,8 +64,6 @@
             "#5B3A1E",
             "#F4EBDD"
           ],
-          "mono": true,
-          "reverse": true,
           "contrastRatio": 9.2
         },
         "sizeTests": [
@@ -61,31 +73,44 @@
             "note": "shape alone, no text"
           },
           {
+            "pixels": 24,
+            "reads": true,
+            "note": "shape alone"
+          },
+          {
             "pixels": 32,
             "reads": true,
             "note": "shape alone"
           },
           {
-            "pixels": 64,
+            "pixels": 80,
             "reads": true,
             "note": "shape with short name"
-          },
-          {
-            "pixels": 512,
-            "reads": true,
-            "note": "full lockup"
-          },
-          {
-            "pixels": 2048,
-            "reads": true,
-            "note": "full lockup, sign"
           }
         ],
         "mockups": [
           "Shop sign",
           "Paper bag"
         ],
-        "weakestPoint": "The stone reads as an olive at 16 pixels."
+        "weakestPoint": "The stone reads as an olive at 16 pixels.",
+        "views": {
+          "oneColour": {
+            "holds": true,
+            "note": "One shape, nothing but the curve."
+          },
+          "reversed": {
+            "holds": true,
+            "note": "Holds on dark, the stroke reads a little thinner."
+          },
+          "blurred": {
+            "holds": true,
+            "note": "A loaf-shaped silhouette remains."
+          },
+          "shelf": {
+            "holds": true,
+            "note": "Found in a second beside the nearest rival."
+          }
+        }
       },
       {
         "name": "Tamar stamp",
@@ -96,8 +121,6 @@
           "hex": [
             "#5B3A1E"
           ],
-          "mono": true,
-          "reverse": true,
           "contrastRatio": 8.1
         },
         "sizeTests": [
@@ -107,24 +130,19 @@
             "note": "letter only"
           },
           {
-            "pixels": 32,
+            "pixels": 24,
             "reads": true,
             "note": "letter only"
           },
           {
-            "pixels": 64,
+            "pixels": 32,
             "reads": true,
             "note": "letter and ring"
           },
           {
-            "pixels": 512,
+            "pixels": 80,
             "reads": true,
             "note": "full stamp"
-          },
-          {
-            "pixels": 2048,
-            "reads": true,
-            "note": "full stamp, sign"
           }
         ],
         "mockups": [
@@ -132,7 +150,25 @@
           "App icon",
           "Shop sign"
         ],
-        "weakestPoint": "The ring is busy at 32 pixels."
+        "weakestPoint": "The ring is busy at 32 pixels.",
+        "views": {
+          "oneColour": {
+            "holds": true,
+            "note": "The ring and letter both survive."
+          },
+          "reversed": {
+            "holds": true,
+            "note": "Holds on dark."
+          },
+          "blurred": {
+            "holds": false,
+            "note": "A ring with a smudge where the letter was."
+          },
+          "shelf": {
+            "holds": true,
+            "note": "Found in a second, apart from the round rivals."
+          }
+        }
       }
     ],
     "choice": {

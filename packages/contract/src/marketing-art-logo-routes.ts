@@ -7,8 +7,10 @@ import {
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 
-/** The sizes every concept is tested at, in pixels across. */
-export const MARKETING_LOGO_TEST_SIZES = [16, 32, 64, 512, 2048] as const;
+/** The small sizes of the test sheet, in pixels across. Large sizes
+ *  are not recorded here: no later step in this document needs them,
+ *  and the file build checks the signed mark at final size itself. */
+export const MARKETING_LOGO_TEST_SIZES = [16, 24, 32, 80] as const;
 
 const SizeTest = z.strictObject({
   pixels: z.number().int().min(8).max(8192),
@@ -16,12 +18,23 @@ const SizeTest = z.strictObject({
   note: text(1, 300),
 });
 
+const View = marketingSection({
+  holds: z.boolean(),
+  note: text(1, 300),
+});
+
+/** The other views of the test sheet, besides the small sizes. */
+const Views = marketingSection({
+  oneColour: View,
+  reversed: View,
+  blurred: View,
+  shelf: View,
+});
+
 const Hex = z.string().regex(/^#[0-9A-Fa-f]{6}$/);
 
 const Colours = marketingSection({
   hex: z.array(Hex).min(1).max(6),
-  mono: z.boolean(),
-  reverse: z.boolean(),
   contrastRatio: z.number().min(1).max(21),
 });
 
@@ -31,7 +44,8 @@ const Route = z.strictObject({
   construction: marketingProse(800),
   pairing: marketingProse(800),
   colours: Colours,
-  sizeTests: marketingTable(SizeTest, { min: 5 }),
+  sizeTests: marketingTable(SizeTest, { min: 4 }),
+  views: Views,
   mockups: z.array(text(1, 200)).min(2).max(3),
   weakestPoint: marketingProse(400),
 }).superRefine((r, ctx) => {
@@ -48,6 +62,13 @@ const Route = z.strictObject({
   }
 });
 
+/** Three marks are built; two are shown. */
+const Built = marketingSection({
+  names: z.array(text(1, 80)).length(3),
+  dropped: text(1, 80),
+  droppedBecause: marketingProse(300),
+});
+
 const Choice = marketingSection({
   chosen: text(1, 80).nullable(),
   revisionRoundUsed: z.boolean(),
@@ -56,13 +77,30 @@ const Choice = marketingSection({
 /** The body of the logo concept routes. */
 export const MarketingLogoRoutesBody = z.strictObject({
   search: marketingProse(1200),
-  routes: marketingTable(Route, { min: 2, max: 3 }),
+  built: Built,
+  routes: marketingTable(Route, { min: 2, max: 2 }),
   choice: Choice,
 }).superRefine((b, ctx) => {
   const names = b.routes.map((r) => r.name);
   if (new Set(names).size !== names.length) {
     ctx.addIssue({ code: "custom", path: ["routes"],
       message: "route names differ" });
+  }
+  const built = b.built.names;
+  if (new Set(built).size !== built.length) {
+    ctx.addIssue({ code: "custom", path: ["built", "names"],
+      message: "built names differ" });
+  }
+  const shown = new Set(names);
+  if (!built.includes(b.built.dropped) || shown.has(b.built.dropped)) {
+    ctx.addIssue({ code: "custom", path: ["built", "dropped"],
+      message: "the dropped mark is a built mark that is not shown" });
+  }
+  for (const n of names) {
+    if (!built.includes(n)) {
+      ctx.addIssue({ code: "custom", path: ["routes"],
+        message: `${n} is shown but was not built` });
+    }
   }
   const c = b.choice.chosen;
   if (c !== null && !names.includes(c)) {
@@ -80,6 +118,7 @@ export type MarketingLogoRoutes = z.infer<typeof MarketingLogoRoutes>;
 /** Template heading -> body key. */
 export const MARKETING_LOGO_ROUTES_SECTIONS = {
   "Search before drawing": "search",
+  "Built and dropped": "built",
   "Routes": "routes",
   "Choice": "choice",
 } as const;
