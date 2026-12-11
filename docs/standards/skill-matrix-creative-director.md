@@ -43,7 +43,8 @@ a person checked anything.
 
 ## Summary of state
 
-Built: 1 row. Partly built: 8. Not built: 0. Rows: 9 (CD01 to CD09).
+Built: 1 row. Partly built: 8. Not built: 0. Rows: 9.
+These are rows CD01 to CD09.
 Part 2 (CD10 to CD18): Built: 1, partly built 7, not built 1.
 All 18 rows: Built: 2. Partly built: 15. Not built: 1.
 
