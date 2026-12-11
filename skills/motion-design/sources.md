@@ -804,3 +804,16 @@ pages refused automated access; every Adobe fact is tagged
 - retrieved: 2026-12-10
 - tier: P
 - supports: collage and product-motion template samples
+
+## S83
+- title: motion-design-skill (director, patterns and reference files)
+- publisher: LottieFiles
+- url: https://github.com/LottieFiles/motion-design-skill
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: method only, MIT licence, read from the copy in
+  `skills/external/lottiefiles-motion-design`: intent before property,
+  prepare-act-settle shares, three motion layers and the attention
+  budget, four motion characters with their ranges, three brand
+  constants, direction meanings, the six jobs of a move, frequency rule
