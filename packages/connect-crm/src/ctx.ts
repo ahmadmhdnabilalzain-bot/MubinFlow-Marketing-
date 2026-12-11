@@ -4,7 +4,9 @@ import type {
   MarketingAdapterCapability, MarketingClock, MarketingSecrets,
 } from "@payroll/marketing/marketing";
 import type { Http } from "./http";
+import type { HeldStore } from "./held";
 import type { CrmLedger } from "./ledger";
+import type { Seen } from "./screen";
 
 export type Provider = "hubspot" | "zoho" | "klaviyo";
 export const DEFAULT_PURPOSE = "platform-token";
@@ -43,6 +45,10 @@ export type CrmOptions = {
   http?: Http; timeoutMs?: number; maxBytes?: number;
   /** What each key has done; memory if unset (a restart forgets). */
   ledger?: CrmLedger;
+  /** Where flagged leads wait for the client; memory if unset. */
+  held?: HeldStore;
+  /** Earlier sightings for the repeat check; memory if unset. */
+  seen?: Seen;
   /** Wait after a 429, ours: used when the provider names none. */
   waitMs?: number;
   /** Most pages followed in one read; 20 if unset. */
@@ -56,4 +62,5 @@ export type CrmCtx = {
   /** Every secret seen, so none can appear in a message. */
   known: Set<string>;
   flying: Map<string, Promise<unknown>>;
+  held: HeldStore; seen: Seen;
 };
