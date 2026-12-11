@@ -79,8 +79,8 @@ ensure activation.
    emblems, titles or imagery without written permission; the
    entity's guidelines override agency preference [judgment].
 4. **Protocol**: titles, seniority and gifting etiquette as in
-   [UAE considerations](../uae.md); a person from the agency attends
-   official meetings; the agent prepares the agenda, the briefing note
+   [UAE considerations](../uae.md); the owner or the Account Manager
+   attends official meetings; the agent prepares the agenda, the briefing note
    and the follow-up in both languages.
 5. **Timing**: national and Islamic calendar dates, Friday prayers
    and Ramadan hours decide the run; add a week for approvals.

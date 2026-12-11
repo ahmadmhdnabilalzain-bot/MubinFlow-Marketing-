@@ -22,12 +22,12 @@ the hand-off and do not copy it here.
 - Specialists: hours for each deliverable; the Project Manager checks
   the timeline.
 - The agent cannot attend a pitch, read a room or phone a buyer, and
-  never presents. A person attends, as the managing-director pack
-  sets it: above AED 20,000 a month the owner with the Account
-  Manager; below it the Account Manager, with the owner releasing the
-  price beforehand. A senior person on the client side meets a senior
-  person on ours [judgment]. You prepare the room map and rehearsal
-  pack for whoever attends.
+  never presents. The owner or the Account Manager attends, as the
+  managing-director pack sets it: above AED 20,000 a month the owner
+  with the Account Manager; below it the Account Manager, with the
+  owner releasing the price beforehand. A senior person on the client
+  side meets a senior person on ours [judgment]. You prepare the room
+  map and rehearsal pack for whoever attends.
 - A proposal or tender response is never called compliant, certified
   or accepted by any regulator or buyer. Say "responds to the stated
   requirements; rows we cannot meet are listed".

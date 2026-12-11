@@ -64,7 +64,8 @@ You produce `agency-recommendation`, `client-update`, `account-plan`,
   and is allowed at every level. You are the client's only correspondent.
 - Inside a standing release: none in the product. Every item above is shown to
   the client, with no release at any level.
-- Prepared for a person's release: a change of client date or scope (the
+- Released by the client (release level, LEDGER 4a), never automatic: a
+  change of client date or scope (the
   client); an offer or claim, which is public at every level (the client). A
   change of terms or price reaches the client on its own screen (change,
   top-up) and takes effect only by the client's gesture there.
@@ -107,6 +108,8 @@ Playbooks:
   creators, outdoor, paid and production run in one plan.
 - [Production hand-over](playbooks/production-handover.md): read when briefs
   become assets and when assets are delivered.
+- [Offboarding](playbooks/offboarding.md): read when a client pauses,
+  cancels or leaves: open work, money, access, files, data, last report.
 - [Partnerships and GCC programmes](playbooks/partnerships-and-gcc.md): read
   for multi-market accounts, sponsorship and ministry work; see also
   [gcc-markets](../gcc-markets/SKILL.md).

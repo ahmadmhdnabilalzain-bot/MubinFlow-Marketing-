@@ -308,3 +308,23 @@ Every source used in this pack, retrieved on the date shown.
 - supports: one shared context file read first by every marketing task
   (product, audience, voice, proof, rivals) is a sound method; our
   sections and rules are written in our own words
+
+## S39
+- title: Manage access to your Google Ads account
+- publisher: Google
+- url: https://support.google.com/google-ads/answer/6372672
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: an administrator grants, edits and removes users; an account
+  with one administrator can lose tag access if that user goes
+
+## S40
+- title: Add, edit, and delete Analytics users and user groups
+- publisher: Google
+- url: https://support.google.com/analytics/answer/9305788
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: an account-level administrator deletes users; the last
+  administrator cannot delete themselves

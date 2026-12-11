@@ -26,7 +26,7 @@ on WhatsApp get a short written recap in this shape the next morning.
    our own default. With none stated, write "we will call you at
    <time> to confirm" and keep the work held.
 8. Client-facing text carries no internal tags: no [judgment],
-   [unverified] or reviewer notes. Keep them in the hand-off note.
+   [unverified] or reader-panel notes. Keep them in the hand-off note.
 9. Send a dated PDF as the record; the chat message only points to it.
 
 ## Shape
@@ -83,6 +83,6 @@ written agreement; the attested-usage sheet for the memo is in the ticket.
 
 - Figures differ between the two versions. Detect: read both against a
   single table before sending.
-- Machine-literal Arabic that sounds foreign. Detect: reviewer note.
+- Machine-literal Arabic that sounds foreign. Detect: reader-panel note.
 - A deadline stated without a weekday; the weekend differs by entity
   (see [working week](../../uae-market/SKILL.md)).
