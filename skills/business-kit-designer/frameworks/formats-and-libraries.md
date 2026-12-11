@@ -58,8 +58,9 @@ the package's own licence file. Read on the registry 2026-12-11:
 
 Client asks for "the InDesign files". Answer: we deliver PDF, SVG, DOCX,
 PPTX, fonts and licences, which Illustrator and InDesign can place; an
-IDML file needs an outside designer with InDesign and is a separate decision for the
-owner. The reply is in the hand-off note, in plain words.
+IDML file needs an outside designer with InDesign and is a
+separate decision for the owner. The reply is in the hand-off note,
+in plain words.
 
 ## When the standard move is wrong
 

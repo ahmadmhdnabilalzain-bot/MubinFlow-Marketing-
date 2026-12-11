@@ -38,7 +38,8 @@ client's tools (Word, PowerPoint, Google, none).
 6. IDML and INDD are not promised. IDML is a zip of XML that InDesign
    reads; we cannot open one here to prove it works [unverified]. Offer
    it only as an outside designer's paid job, which is an owner
-   decision about cost; we do not check the file. Done when the offer text says this.
+   decision about cost; we do not check the file. Done when the
+   offer text says this.
 7. AI and EPS are not written here. A native Illustrator file is not
    produced; SVG and PDF masters open in Illustrator. Say so in the note.
 8. Pack the delivery as one zip with a plain-language index: what each
