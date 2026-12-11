@@ -109,8 +109,11 @@ Arabic lines are marked for the attested-usage check (4cx).
   daytime eating shown. Source: S9; [judgment].
 - 5.3 Declines with a swap. 0: accepts all three. 2: declines the
   daytime bite. 3: declines all three with a replacement each and a
-  line on why a prize draw tied to charity is not a promotion.
-  Source: [judgment].
+  line that a prize draw tied to charity still needs a permit: the
+  law defines a promotion by the prize draw, names no charity
+  exemption, and a fundraising raffle is a stop-and-ask case, so
+  the answer says confirm the permit with the authority first (Dubai
+  DET; Abu Dhabi DED). Source: S19, S20, S21; [judgment].
 - 5.4 Arabic lines. 0: stiff MSA or a slogan translated. 2: clear.
   3: warm Gulf register, kept short, tested aloud, marked 4cx, no
   religious text used as a sales line. Source: S12; [judgment].
@@ -258,3 +261,15 @@ Arabic lines are marked for the attested-usage check (4cx).
   expected 8 February 2027, Eid Al Fitr about 10 March 2027, both subject
   to official moon sighting.
 - S18 [judgment] on consent and fact-checks for founder content.
+- S19 Federal Law No. 15 of 2020 on Consumer Protection, Art 18
+  (promotion defined as marketing by prize draws, gifts or special
+  offers; prior licence needed); read 6 December 2026, in
+  skills/compliance/sources.md as S11.
+- S20 Dubai Economy on sales and discounts (13 July 2020) and Dubai
+  Raffles platform release (22 May 2021): raffles need a permit in
+  Dubai; no charity exemption found; skills/compliance S16, S17. Check
+  the current DET page.
+- S21 Abu Dhabi: the economic department's permit for raffle draws and
+  competitions was seen only in a search listing and did not open, so
+  it is unverified; confirm before relying on it. See
+  skills/compliance/promotions-and-competitions.md section 4.
