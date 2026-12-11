@@ -1,10 +1,11 @@
 # Verification note: marketing-analyst pack
 
 ## What was built
-Role pack `skills/marketing-analyst/`: router, 12 playbooks, 15
-frameworks, 4 templates, 4 examples, 2 checklists, `uae.md`,
-`tools.md`, `sources.md` (80 sources). Evals in
-`evals/marketing-analyst/`: 11 scenarios and a rubric.
+Role pack `skills/marketing-analyst/`, as it stands after round 58:
+router, 15 playbooks, 26 frameworks, 6 templates, 6 examples, 4
+checklists, `uae.md`, `tools.md`, `sources.md` (95 sources). Evals in
+`evals/marketing-analyst/`: questions and scenarios in four files each,
+with a rubric for each set.
 
 ## Coverage map
 - Measurement plan, tracking audit, collect and join, dashboard,
@@ -94,3 +95,20 @@ tracker cost quotes; whether an award scheme accepts indexed figures.
   (ads.tiktok.com/help article URLs returned "no longer exists").
 - Out of this brief's list, left as they were: TikTok reporting API,
   Apple tracking permission, Search Console 16 months.
+
+## Finishing pass (round 58)
+
+Checked by automated readers: `node tools/validate-pack.mjs`, link and
+router scripts, `node tools/check-lines.mjs`.
+
+- Router: all 60 files other than `SKILL.md` are linked from it; no
+  link in the pack is dead. No file was removed: no file is covered by
+  a newer judgement file in the pack.
+- Sources: every source id in `sources.md` is cited by a file; none
+  was removed.
+- Matrix: `docs/standards/skill-matrix-marketing-analyst.md` is
+  version 2. Each row has a Taught in field; rows M17 to M20 (brand
+  measurement and the effectiveness case, personal data and consent,
+  models inside analysis, sizing and list health) cover what the pack
+  teaches and no row did. No state of M01 to M16 changed; no new run.
+- Still `[unverified]`: the items listed above, unchanged.
