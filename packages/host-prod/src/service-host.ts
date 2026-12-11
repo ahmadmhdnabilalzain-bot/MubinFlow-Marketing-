@@ -49,12 +49,15 @@ export function serviceHost(h: ProdHost): ServiceHost {
       const all = await h.ports.store.operatorViewClientIds();
       if (!all.ok) return { ok: false, message: all.message };
       const slot = h.time.iso().slice(0, 16);
-      // a client with no action waiting costs no unit, but every tenth
-      // minute all are asked, so what is owed to the audit is paid
-      const live = Number(slot.slice(14)) % 10 === 0 ? undefined
+      // a client with no action due costs no unit, but in the first
+      // minute of each hour all are asked, so what is owed to the audit
+      // is paid
+      const at = h.time.ms();
+      const live = slot.slice(14) === "00" ? undefined
         : new Set((await h.db.query("select distinct client from records "
-          + "where collection = 'action' and state in ('stored', 'held', "
-          + "'leased')")).rows.map((x) => String(x.client)));
+          + "where collection = 'action' and ((state = 'stored' and "
+          + "due_ms <= $1) or (state = 'leased' and lease_ms <= $1) "
+          + "or state = 'held')", [at])).rows.map((x) => String(x.client)));
       for (const client of all.clients) {
         if (live && !live.has(client)) continue;
         await h.queue.enqueue({ client, kind: "due-action",
