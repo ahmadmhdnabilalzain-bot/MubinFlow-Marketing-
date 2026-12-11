@@ -53,7 +53,9 @@ access gaps: `docs/benchmarks/best-tools.md` and `best-tools-2.md`
 differs, say so in `why`.
 
 - Photographic still (product, place, food, interior), a layout, a
-  series, an edit: GPT Image 2.6 Sunburst at quality max, at delivery size.
+  series, an edit: GPT Image 2.6 Sunburst, at delivery size. Quality
+  `high` first; `max` only when `high` fails the accept rows, and the
+  `why` names the row that failed.
   First on the text to image board by 39 Elo, tied first for editing
   [S42][S1]. Fall-back: Nano Banana 3, named by us, not only on request.
 - Size: never generate or upscale to 4K unless the client's brief
@@ -81,7 +83,10 @@ differs, say so in `why`.
   reference to video, a role for every reference [S12][S7]. Fall-back
   for a product: MAGI-2; for a person: Kling 4.0 elements.
 - A clip from an accepted still: Seedance 2.5 image to video, with an
-  end image when the ending is fixed [S11]. Fall-back: MAGI-2.
+  end image when the ending is fixed [S11]. The field is
+  `end_image_url` on the API's image-to-video page and `end_image` in
+  `omni_reference` on the host (`seedance-2-5.md`, 2026-12-10).
+  Fall-back: MAGI-2.
 - A clip where no still can exist: Wan 3.0 text to video; fall-back
   Seedance 2.5. One proof clip before the first client use.
 - A fix to an accepted clip: Seedance 2.5 video edit with the scope

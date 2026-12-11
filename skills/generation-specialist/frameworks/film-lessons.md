@@ -70,8 +70,9 @@ Use when any person speaks.
 ## 3. Banned-wording list for Seedance
 
 Each word is from a third party, with the fault it caused. **[to test]**
-each once on our route; until then they sit in a lint list as warnings,
-not bans. Do not apply them to other models.
+each once on our route. Until a test passes, words marked "to test" are
+not in the lint list: the list holds only words our own runs or a
+maker page confirm. Do not apply them to other models.
 
 | Wording | Fault reported | Write instead |
 |---|---|---|

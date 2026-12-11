@@ -21,7 +21,9 @@ what the live schema and the samples show. Bar:
 3. `duration` 4 to 30 s, whole seconds. One clip, one place, one cast.
 4. `bitrate_mode` high for delivery. `generate_audio` on.
 5. `aspect_ratio` set in the field, never only in words.
-6. References by role: `start_image`, `end_image` (omni only),
+6. References by role: `start_image`, `end_image` (on the host, in
+   `omni_reference` only; the API's image-to-video page names the same
+   last frame `end_image_url`, schema note in `seedance-2-5.md`, 2026-12-10),
    `image_references` (30 in all with the frames), 10 video, 10 audio.
 
 ## Prompt structure (labelled blocks beat one paragraph)
