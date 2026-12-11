@@ -230,6 +230,10 @@ importers:
         version: 4.23.15
 
   packages/beat-gate:
+    dependencies:
+      '@payroll/marketing-delivery-profiles':
+        specifier: workspace:*
+        version: link:../delivery-profiles
     devDependencies:
       '@types/node':
         specifier: 22.20.7

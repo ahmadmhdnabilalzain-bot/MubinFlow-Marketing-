@@ -1,12 +1,11 @@
 import { applies, hasSound } from "./applies";
 import { barFor } from "./bar";
 import type { Comparison, Dimension, DimensionResult, GateOptions,
-  GateResult, Judge, PieceKind, PieceMeasures, Sample,
+  GateResult, Judge, PieceKind, PieceMeasures, Sample, Size,
   TechnicalResult } from "./types";
 
 const LUFS_MIN = -14;
 const LUFS_MAX = -9;
-const MIN_WIDTH = 1080;
 
 const ofKind = (l: Sample[], k: PieceKind) =>
   l.filter((s) => s.measures.kind === k);
@@ -45,14 +44,22 @@ const tech = (measure: TechnicalResult["measure"], pass: boolean,
   ours: number | null, needed: string, fix: string): TechnicalResult =>
   ({ measure, pass, ours, needed, fix: pass ? null : fix });
 
+function size(ours: PieceMeasures, d: Size): TechnicalResult {
+  const pass = ours.width === d.w && ours.height === d.h;
+  const above = ours.width > d.w || ours.height > d.h;
+  return tech("size", pass, ours.width, `exactly ${d.w}x${d.h}`,
+    above ? `export at ${d.w}x${d.h}: the network compresses a `
+      + "larger file, so extra resolution earns nothing"
+      : `export at ${d.w}x${d.h}`);
+}
+
 function technical(ours: PieceMeasures, kind: PieceKind,
-  set: Sample[]): TechnicalResult[] {
+  set: Sample[], d: Size): TechnicalResult[] {
   const best = Math.max(0, ...set.map((s) => s.measures.sharpness));
   const out = [
     tech("sharpness", ours.sharpness >= best, ours.sharpness,
       `at least ${best}`, "re-render sharper or fix focus"),
-    tech("width", ours.width >= MIN_WIDTH, ours.width,
-      `at least ${MIN_WIDTH} wide`, "export at 1080 wide or more"),
+    size(ours, d),
   ];
   if (hasSound(kind, ours)) {
     const l = ours.lufs;
@@ -65,7 +72,7 @@ function technical(ours: PieceMeasures, kind: PieceKind,
 
 /** Our piece must beat the bar on every dimension that applies. */
 export function gate(ours: PieceMeasures, c: Comparison,
-  judge: Judge, opts: GateOptions = {}): GateResult {
+  judge: Judge, opts: GateOptions): GateResult {
   const kind = ours.kind;
   const why = missing(c, kind, opts.minRivals ?? 5);
   if (why !== null) {
@@ -76,7 +83,7 @@ export function gate(ours: PieceMeasures, c: Comparison,
     .map((d) => dimension(ours, kind, c, judge, d));
   const set = [...ofKind(c.client, kind),
     ...c.rivals.flatMap((r) => ofKind(r.pieces, kind))];
-  const technicals = technical(ours, kind, set);
+  const technicals = technical(ours, kind, set, opts.deliver);
   const pass = dims.every((d) => d.pass)
     && technicals.every((t) => t.pass);
   return { pass, kind, cannotPass: null, dimensions: dims,

@@ -44,7 +44,12 @@ export interface Judge {
     dimension: Dimension): Pick;
 }
 
+/** The network's best upload size, from delivery-profiles. */
+export interface Size { w: number; h: number }
+
 export interface GateOptions {
+  /** Exactly this size passes; below fails; above is not rewarded. */
+  deliver: Size;
   /** Rivals that must have data (default 5, step 2 of the workflow). */
   minRivals?: number;
 }
@@ -62,7 +67,7 @@ export interface DimensionResult {
 }
 
 export interface TechnicalResult {
-  measure: "sharpness" | "loudness" | "width";
+  measure: "sharpness" | "loudness" | "size";
   pass: boolean;
   ours: number | null;
   needed: string;
