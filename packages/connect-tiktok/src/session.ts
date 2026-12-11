@@ -27,6 +27,21 @@ export const missingOf = (s: Session): string[] => s.scopes
   ? [...NEEDS_READ, ...NEEDS_WRITE].filter((n) => !s.scopes!.includes(n))
   : [];
 
+// Source: content API scope string, comma-separated; API for Business,
+// "Marketing API Authentication" (business-api.tiktok.com/portal/docs/
+// marketing-api-authentication/v1.3), read 2026-12-11: `scope` is
+// number[] (for example [4]), the IDs of the "Permission scope"
+// appendix. Both forms are kept as strings.
+/** Scopes from either form; undefined when none is named. */
+export function scopesOf(raw: unknown): string[] | undefined {
+  const list = typeof raw === "string" ? raw.split(",")
+    : Array.isArray(raw) ? raw : undefined;
+  if (!list) return undefined;
+  return list.filter((x) => typeof x === "string"
+    || (typeof x === "number" && Number.isFinite(x)))
+    .map((x) => String(x).trim()).filter(Boolean);
+}
+
 /** Renew when the access token has less than this to live. */
 const MARGIN_MS = 120_000;
 
@@ -116,14 +131,14 @@ export async function tokenCall(ctx: TtCtx, client: string,
     return marketingRefuse("platform-error", "TikTok gave no usable "
       + "token");
   }
+  const sc = scopesOf(j.scope);
   const secs = (n: unknown) => Number(n) > 0 ? at + Number(n) * 1000
     : undefined;
   const a = secs(j.expires_in), f = secs(j.refresh_expires_in);
   return marketingOk({ s: { v: 1, access: j.access_token,
     openId: j.open_id, ...(typeof j.refresh_token === "string"
       ? { refresh: j.refresh_token } : {}),
-    ...(typeof j.scope === "string" ? { scopes: j.scope.split(",")
-      .map((x: string) => x.trim()).filter(Boolean) } : {}),
+    ...(sc ? { scopes: sc } : {}),
     ...(a ? { accessAt: a } : {}), ...(f ? { refreshAt: f } : {}) } });
 }
 
