@@ -159,6 +159,8 @@ Frameworks:
 - [Picture prompts](frameworks/picture-prompt-anatomy.md):
   read to structure a still.
 - [Film prompts](frameworks/film-prompt-anatomy.md): read to structure a clip.
+- [Film lessons](frameworks/film-lessons.md): read for stand-in rehearsal,
+  exact-words dialogue, banned wording, clip scoring and edit rules.
 - [Sample patterns](frameworks/sample-patterns.md): read for the bar set by
   the best public films and the plan of a long sequence.
 - [Higgsfield index](frameworks/higgsfield-index.md): read to pick a model
