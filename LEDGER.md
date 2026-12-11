@@ -2885,3 +2885,13 @@ The owner's words are in
   maps fal.ai's current catalogue against the gaps in Higgsfield's
   public API (unit FA1 in `docs/briefs/round-10.md`) before
   recommending whether a fal.ai key replaces any direct key.
+
+### 4dp. Study the repositories the owner sent (owner, 2026-12-11)
+
+- **Owner's words**: "check all these", with nineteen GitHub links:
+  Seedance and GPT Image prompt collections and skills, film and
+  montage tools, fal.ai studios and picture workflows.
+- **Meaning**: each repository is read, its licence noted and its
+  method compared with our pack; the verdict is adopt, adapt or skip.
+  Nothing is installed or run from them and no code or prompt is
+  copied (units RP1 to RP6 in `docs/briefs/round-12.md`).
