@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
-  batchPlan, groupShots, planStoryboard, readScript, runTime, shotCsv,
-  shotTable, storyboard, toSheet, Sheet, type Storyboard, type Supply,
+  addDraft, batchPlan, groupShots, lockAsset, planStoryboard, readScript,
+  runTime, shotCsv, shotTable, storyboard, toSheet, Sheet,
+  type Registry, type Storyboard, type Supply,
 } from "../src";
+import type { FilmGuard } from "../src/film-chain-guard";
 
 const SCRIPT = `Title: The Date Jar
 Outline: A baker finds her grandmother's jar.
@@ -30,6 +32,36 @@ function board(o = {}): Storyboard {
   const r = storyboard(SCRIPT, { supply, ...o });
   if (!r.ok) throw new Error(r.message);
   return r.board;
+}
+
+const dims = ["angle", "shot-size", "scene-light", "two-shot"] as const;
+const tries = Array.from({ length: 10 }, (_, i) => ({
+  dimension: dims[i % 4]!, file: `t${i}.png`, matches: true }));
+const AT = "2026-12-10T10:00:00Z";
+
+function locked(ids: [string, "character" | "place"][]): Registry {
+  let reg: Registry = [];
+  for (const [id, kind] of ids) {
+    const a = addDraft(reg, id, kind, id);
+    if (!a.ok) throw new Error(a.message);
+    const l = lockAsset(a.registry, id, kind === "character"
+      ? { kind: "tries", tries, at: AT }
+      : { kind: "person", reviewer: "Lead", passed: true, at: AT });
+    if (!l.ok) throw new Error(l.message);
+    reg = l.registry;
+  }
+  return reg;
+}
+const ALL = locked([["noor", "character"], ["sami", "character"],
+  ["shop", "place"], ["rooftop", "place"]]);
+
+function guard(over: Partial<FilmGuard> = {}): FilmGuard {
+  return { registry: ALL,
+    request: (s) => ({ model: "wan_3_0", mode: "default",
+      fields: { duration: s.seconds, ratio: "16:9" } }),
+    need: (s) => ({ shot: s.id, needs: ["text-to-video"],
+      seconds: s.seconds, ratio: "16:9" }),
+    estimate: () => 10, ...over };
 }
 
 describe("reading a script", () => {
@@ -92,7 +124,7 @@ describe("the shot list", () => {
 
 describe("the planned film", () => {
   it("is accepted by the film planner", () => {
-    const r = planStoryboard(board());
+    const r = planStoryboard(board(), guard());
     if (!r.ok) throw new Error(r.message);
     expect(r.shots).toHaveLength(board().film.length);
     const s = r.shots.find((x) => x.id === "s1-2")!;
@@ -100,7 +132,7 @@ describe("the planned film", () => {
     expect(s.looks.some((l) => l.startsWith("grade:"))).toBe(true);
   });
   it("chains shots inside a scene, not across scenes", () => {
-    const r = planStoryboard(board());
+    const r = planStoryboard(board(), guard());
     if (!r.ok) throw new Error(r.message);
     const by = (id: string) => r.shots.find((x) => x.id === id)!;
     expect(by("s1-1").firstFrameOf).toBeNull();
@@ -118,15 +150,19 @@ describe("the planned film", () => {
       "place:rooftop"]);
     expect(b.gaps).toContain("Sami:face");
     expect(b.gaps).not.toContain("Noor:face");
-    const r = planStoryboard(b);
+    const r = planStoryboard(b, guard());
     expect(r.ok).toBe(false);
   });
   it("splits a long beat into chained takes", () => {
-    const b = board({ maxTake: 2 });
+    const b = board({ maxTake: 3 });
     const t = b.film.filter((s) => s.id.startsWith("s1-4-t"));
     expect(t.length).toBeGreaterThan(1);
     expect(t.every((s) => s.chain)).toBe(true);
-    expect(planStoryboard(b).ok).toBe(true);
+    const g = guard({ request: () => ({ model: "wan_3_0",
+      mode: "default", fields: {} }) });
+    expect(planStoryboard(b, g).ok).toBe(true);
+    const short = planStoryboard(b, guard());
+    expect(!short.ok && short.message).toMatch(/t\d.*duration/);
   });
   it("refuses an unknown style, in words", () => {
     const r = storyboard(SCRIPT, { style: "oil" });
@@ -143,7 +179,7 @@ describe("the planned film", () => {
     expect(r.ok).toBe(false);
   });
   it("makes a request sheet a provider call can take", () => {
-    const r = planStoryboard(board());
+    const r = planStoryboard(board(), guard());
     if (!r.ok) throw new Error(r.message);
     const sh = toSheet(r.shots[0]!);
     if (typeof sh === "string") throw new Error(sh);
@@ -151,32 +187,80 @@ describe("the planned film", () => {
   });
 });
 
+function planned(b: Storyboard, g = guard()) {
+  const r = batchPlan(b, g, { parallel: 3 });
+  if (!r.ok) throw new Error(r.message);
+  return r;
+}
+
 describe("the batch plan", () => {
-  it("makes reference jobs first and waits chains on the shot before", () => {
+  it("sends only reference jobs while pictures are due", () => {
     const b = board({ supply: { Noor: supply.Noor! } });
-    const plan = batchPlan(b, { parallel: 3 });
-    const ids = plan.jobs.map((j) => j.id);
-    expect(ids).toContain("ref-sami");
-    expect(plan.waves.flat()).toHaveLength(ids.length);
+    const plan = planned(b);
+    expect(plan.jobs.map((j) => j.id)).toEqual(["ref-sami", "ref-shop",
+      "ref-rooftop"]);
+    expect(plan.held).toEqual(b.film.map((s) => s.id));
+    expect(plan.checks).toBeUndefined();
+  });
+  it("waits chains on the shot before, after the checks", () => {
+    const plan = planned(board());
     const v = plan.jobs.find((j) => j.id === "video-s1-2")!;
     expect(v.needs).toContain("video-s1-1");
-    expect(v.needs).toContain("ref-shop");
+    expect(plan.checks?.models["s1-1"]).toBeTruthy();
     const wave = (id: string) =>
       plan.waves.findIndex((w) => w.includes(id));
-    expect(wave("ref-sami")).toBeLessThan(wave("frame-s1-1"));
     expect(wave("video-s1-1")).toBeLessThan(wave("video-s1-2"));
+    expect(plan.waves.flat()).toHaveLength(plan.jobs.length);
     expect(plan.waves.every((w) => w.length <= 3)).toBe(true);
   });
   it("needs no reference jobs when pictures are supplied", () => {
-    const plan = batchPlan(board());
+    const plan = planned(board());
     expect(plan.jobs.some((j) => j.stage === "reference")).toBe(false);
     expect(plan.jobs.every((j) => j.tries === 2)).toBe(true);
+  });
+  it("returns no jobs when an asset is not locked", () => {
+    const r = batchPlan(board(), guard({ registry: [] }));
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.message).toContain("refused before spend");
+  });
+  it("returns no jobs when a shot breaks a rule", () => {
+    const g = guard({ request: () => ({ model: "seedance_2_5",
+      mode: "t2v", fields: { duration: 99 } }) });
+    const r = batchPlan(board(), g);
+    expect(!r.ok && r.message).toMatch(/shot "s1-1".*duration/);
+  });
+});
+
+describe("the checks on the storyboard path", () => {
+  it("refuses an unlocked asset before planning", () => {
+    const r = planStoryboard(board(), guard({ registry: [] }));
+    expect(!r.ok && r.message).toContain("refused before spend");
+  });
+  it("refuses a shot shorter than the model takes, in words", () => {
+    const g = guard({ request: (s) => ({ model: "seedance_2_0",
+      mode: "default", fields: { duration: s.seconds } }) });
+    const r = planStoryboard(board(), g);
+    expect(!r.ok && r.message).toMatch(/shot "s1-1".*duration/);
+  });
+  it("keeps the chosen models and lint warnings on the plan", () => {
+    const r = planStoryboard(board(), guard());
+    if (!r.ok) throw new Error(r.message);
+    expect(Object.keys(r.checks!.models)).toHaveLength(r.shots.length);
+  });
+  it("does not reach the checks while pictures are due", () => {
+    let called = 0;
+    const g = guard({ request: (s) => { called++; return {
+      model: "seedance_2_5", mode: "t2v",
+      fields: { duration: s.seconds } }; } });
+    const b = board({ supply: { Noor: supply.Noor! } });
+    expect(planStoryboard(b, g).ok).toBe(false);
+    expect(called).toBe(0);
   });
 });
 
 describe("clips of several shots", () => {
   it("groups within a scene and the limits", () => {
-    const r = planStoryboard(board());
+    const r = planStoryboard(board(), guard());
     if (!r.ok) throw new Error(r.message);
     const g = groupShots(r.shots);
     if (!g.ok) throw new Error(g.message);
@@ -189,7 +273,7 @@ describe("clips of several shots", () => {
     expect(g.groups[0]!.prompt).toContain("Shot 1 (0-");
   });
   it("refuses a shot that cannot fit a clip", () => {
-    const r = planStoryboard(board());
+    const r = planStoryboard(board(), guard());
     if (!r.ok) throw new Error(r.message);
     const g = groupShots(r.shots, { seconds: 1, pictures: 9,
       promptChars: 5000 });
