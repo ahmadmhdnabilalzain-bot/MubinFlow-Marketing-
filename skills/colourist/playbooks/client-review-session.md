@@ -1,12 +1,13 @@
-# Playbook: look review with the client (a person runs the room)
+# Playbook: look review with the client
 
 Read when a client wants to see looks, give notes or approve. The
-agent has no room. The Account Manager (`account-manager`) or the
-Creative Director (`creative-director`) runs any live session; you
-prepare it, and you handle the notes after. The app's release and
-sign-off steps (`release_request`, `signoff_decide`, `escalate`) carry
-a person's decision; use them, and never write that a client approved
-unless that record exists.
+review stays the client's: they look, they note, they decide. The
+agency side is automated: the Account Manager (`account-manager`)
+agent sends the pack and the Creative Director (`creative-director`)
+agent rules on taste; you prepare the pack and handle the notes. The
+app's release and sign-off steps (`release_request`, `signoff_decide`,
+`escalate`) carry the client's decision; use them, and never write
+that a client approved unless that record exists.
 
 ## Trigger
 
@@ -24,13 +25,14 @@ frames, the measures, the brief, the brand palette.
    difference between any two is a number and a sentence.
 2. Make a before-and-after pair at the same crop and the same grade,
    with an unlabelled flip (the client sees B then A).
-3. Write the person's script: what each look says in one line, what
+3. Write the cover note for the client: what each look says in one line, what
    it does to skin and product, the one you recommend and why.
 4. Put the viewing method in the invite: on a phone at full
    brightness first (that is where it will be seen), then a larger
    screen (calibration-and-viewing).
 5. Ask for the decision in a form: pick one, with a sign-off recorded
    in the app. Done when the pass shows who, when and which version.
+   Where the client has not answered, the status stays "in review".
 
 ## Steps (after)
 

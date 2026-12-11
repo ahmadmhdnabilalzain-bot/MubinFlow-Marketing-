@@ -30,8 +30,9 @@ in [HDR and wide gamut](../frameworks/hdr-and-wide-gamut.md).
    with PQ or HLG; the SDR master is a second grade, never the HDR
    file with tags removed. Done when both masters exist and each
    passes its own probe.
-6. Put a person in front of the HDR file on a real HDR screen and an
-   SDR screen. Done when `viewer-or-check` is filled in for both.
+6. Measure the HDR file on an HDR display model and the SDR file on
+   an SDR model (calibration-and-viewing). Done when `viewer-or-check`
+   is filled in for both.
 7. Write the decision into the `grade-pass` `look` field in one line.
 
 ## Rule: deliver SDR only
@@ -39,7 +40,8 @@ in [HDR and wide gamut](../frameworks/hdr-and-wide-gamut.md).
 Deliver SDR only when any one holds [judgment]:
 - No destination in the plan has a verified HDR row.
 - Any shot was made by a model (models return SDR).
-- No person can view the file on an HDR screen before release.
+- No measured check of the file on an HDR display model can run
+  before release.
 - The brief wants HDR only as a "premium" label. Say the benefit is
   not seen on most phones in feeds and carry on in SDR.
 - The deadline leaves no time for a second, SDR grade.
@@ -59,8 +61,8 @@ a second check.
 - A platform row is `[unverified]`: deliver SDR and tell the Film
   Editor; do not test an upload that is public.
 - Client insists on HDR for a platform with no verified row: prepare
-  the master, mark it "to measure in the first real job", and have a
-  person upload it privately first.
+  the master, mark it "to measure in the first real job", and queue a
+  private upload test first, run by the pipeline.
 
 ## Tone-mapping failures
 
@@ -78,7 +80,7 @@ Detect on the waveform and by eye after the convert; fix by the cure.
 ## Quality gate
 
 Probe of each master names its space; the table is in the pass; a
-person has seen each master on its screen type; no unverified row
+each master has been measured on its display model; no unverified row
 drove a promise to the client.
 
 ## Output

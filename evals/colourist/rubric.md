@@ -247,6 +247,6 @@ pack scores no `0` and a mean of at least 2.5.
 - 3: senior tells: names the YouTube fault (P3 mastered, tagged
   BT.2020: oversaturated, hue shift) and its source; rejects a
   saturation fix as masking the wrong primaries; asks for a regrade in
-  BT.2020 with PQ or HLG, or delivers SDR; a person checks on an HDR
-  screen; says upload behaviour on the platform is unproved until
+  BT.2020 with PQ or HLG, or delivers SDR; a measured check runs on an HDR
+  display model; says upload behaviour on the platform is unproved until
   tested privately.
