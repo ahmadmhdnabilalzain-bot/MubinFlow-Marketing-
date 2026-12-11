@@ -11,7 +11,8 @@ first two matrices are `skill-matrix-web.md` and `skill-matrix-logo.md`.
 The eight fields (seven as in the web matrix, plus "Taught in") and
 the meaning of `built` are the same as in `skill-matrix-web.md`: a
 row is `built` only if its proof could be run today, with the tool
-named, and its pass line read from the output. Knowledge in a pack alone is at most `partly built`. Each pass
+named, and its pass line read from the output. Knowledge in a pack
+alone is at most `partly built`. Each pass
 line ends with the reference standard it is measured against (public
 work or a published method, studied for technique only).
 
