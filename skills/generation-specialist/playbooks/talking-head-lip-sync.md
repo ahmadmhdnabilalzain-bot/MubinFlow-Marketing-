@@ -62,7 +62,12 @@ Arabic sample exists to compare.
    language `ar` or `en`; a finished film in another language is
    dubbed there (`../../elevenlabs/dubbing.md`) before Sync. Gulf voices:
    Hamad, Dana, Yousuf (narrator), Mohammed (Modern Standard with a
-   Gulf tone). Not Khalifa: robotic rhythm. Numbers as words. Make 3
+   Gulf tone). Not Khalifa: Gemini heard a robotic rhythm on one
+   preview line, 3 of 5, 2026-12-10 (a screen, not a native
+   listener; see the sound-designer's
+   `gulf-voice-shortlist.md`). Any other Gulf voice is "to test":
+   listen for rhythm, number reading and the brand name on the
+   client's own line. Numbers as words. Make 3
    takes with 2 voices; keep the take whose transcript matches.
 4. Make the mouth, one of two ways: audio into a film model
    (Seedance 2.5, MAGI-2, Grok Video 1.5, Intone), or a silent clip of
