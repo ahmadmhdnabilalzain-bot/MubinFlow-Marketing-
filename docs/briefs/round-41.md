@@ -95,3 +95,20 @@ an editorial type system (a modular scale and a 12-column grid from
 two numbers), an article page set in English and Arabic with matched
 weights, and quiet, exact motion. A test that every text pair meets
 WCAG AA contrast.
+
+## Added: SJ2. site-judge, second version
+
+Files: `packages/site-judge/**` only.
+The proof builders found four gaps. (1) Interaction to Next Paint is
+not measured: drive a click, a key press and a tap, read event timing
+(PerformanceObserver `event`, durationThreshold 16) and report the
+worst and the 75th percentile. (2) Only the root page is opened: take
+a list of paths (`--pages / /services /book`) and judge each. (3)
+Arabic is opened as `?lang=ar` only: accept `--ar-path /ar` so a site
+with Arabic under its own path is judged there. (4) No throttled phone
+run: add the phone profile from the website standard (CPU slowed 4
+times, 1.6 Mbps down, 150 ms round trip, 390 by 844) and report LCP,
+CLS and INP under it beside the unthrottled numbers. Keep the CLI
+backward compatible; update README and tests. Done when typecheck,
+vitest and check-lines pass and a run on
+`packages/site-runtime/demo` shows all four. 90 minutes.
