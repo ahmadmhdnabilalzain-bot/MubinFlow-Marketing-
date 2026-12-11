@@ -39,3 +39,25 @@ export function decide(raw: unknown, platform: Platform): Decision {
 export function mayShareContact(c: Consent): boolean {
   return c.ad_user_data === "granted";
 }
+
+/** The part of the site banner's state this package reads. Typed here
+ * so the server never imports the browser runtime. */
+export interface SiteConsent {
+  decided: boolean;
+  categories: Record<string, boolean>;
+}
+
+/** The four Google names from the site's stored choice. Undecided or
+ * missing is denied. */
+export function fromSiteConsent(
+  state: SiteConsent | null | undefined,
+): Consent {
+  const on = (k: string): "granted" | "denied" =>
+    !!state && state.decided && state.categories?.[k] === true
+      ? "granted" : "denied";
+  const ads = on("marketing");
+  return {
+    analytics_storage: on("analytics"),
+    ad_storage: ads, ad_user_data: ads, ad_personalization: ads,
+  };
+}

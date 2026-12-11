@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { consent } from "@payroll/marketing-site-runtime";
 import {
   sendConversion, sha256, email, phoneDigits, metaEvent, ga4Request,
-  decide, type Http, type Consent,
+  decide, fromSiteConsent, type Http, type Consent,
 } from "../src";
 
 const NOW = 1_800_000_000;
@@ -107,5 +108,39 @@ describe("gates", () => {
     expect(o[0]).toMatchObject({ status: "failed", http: 400 });
     expect(JSON.stringify(o)).not.toContain("sec");
     expect(JSON.stringify(o)).not.toContain("tok");
+  });
+});
+
+describe("site consent", () => {
+  const cookie = (c: Record<string, boolean>) =>
+    `a=1; ${consent.COOKIE_NAME}=${consent.encode(consent.decide(c))}`;
+  const gate = (header: string, p: "meta" | "ga4") =>
+    decide(fromSiteConsent(consent.fromCookieHeader(header)), p);
+  it("maps analytics and marketing to the Google names", () => {
+    const a = fromSiteConsent(consent.decide({ analytics: true }));
+    expect(a).toEqual({ analytics_storage: "granted",
+      ad_storage: "denied", ad_user_data: "denied",
+      ad_personalization: "denied" });
+    const m = fromSiteConsent(consent.decide({ marketing: true }));
+    expect(m).toEqual({ analytics_storage: "denied",
+      ad_storage: "granted", ad_user_data: "granted",
+      ad_personalization: "granted" });
+  });
+  it("denies undecided, missing and malformed", () => {
+    const none = { analytics_storage: "denied", ad_storage: "denied",
+      ad_user_data: "denied", ad_personalization: "denied" };
+    expect(fromSiteConsent(consent.undecided())).toEqual(none);
+    expect(fromSiteConsent(null)).toEqual(none);
+    expect(fromSiteConsent(undefined)).toEqual(none);
+    expect(fromSiteConsent(consent.fromCookieHeader("mf_consent=%7B")))
+      .toEqual(none);
+  });
+  it("runs cookie header to the gate's decision", () => {
+    expect(gate(cookie({ analytics: true }), "ga4").ok).toBe(true);
+    expect(gate(cookie({ analytics: true }), "meta").ok).toBe(false);
+    expect(gate(cookie({ marketing: true }), "meta").ok).toBe(true);
+    expect(gate(cookie({ marketing: true }), "ga4").ok).toBe(false);
+    expect(gate("", "meta").ok).toBe(false);
+    expect(gate("", "ga4").ok).toBe(false);
   });
 });
