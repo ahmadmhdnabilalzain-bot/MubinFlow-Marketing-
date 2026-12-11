@@ -39,12 +39,12 @@ answer with a stated default.
 ## Model reply (Arabic, with the English copy under it)
 
 ```
-الأخ الفاضل السيد حمدان، تحية طيبة وبعد،
+الأخ الفاضل السيد ناصر، تحية طيبة وبعد،
 شكرًا لرسالتكم. هذا ما سننفّذه قبل موعد البث:
-1. اللقطة الثانية: لن نعدّل صورة العلبة بأي شكل. ننتظر رأي مكتب
-   الامتثال لدينا، وحتى ذلك نعدّ لقطة بديلة لا تُظهر الختم.
-2. اللقطة الرابعة: سنعيد كتابة اللافتة بحروف عربية سليمة من نصّ حيّ.
-   نرجو تأكيد العبارة المطلوبة قبل الساعة 12 ظهرًا.
+1. اللقطة الأولى: سنكتب السعر على اللافتة بنصّ حيّ. نرجو تأكيد السعر
+   المعتمد كتابةً قبل الساعة 12 ظهرًا، وحتى ذلك نعدّ لقطة بديلة
+   لا تُظهر السعر.
+2. اللقطة الثالثة: سنزيل انعكاس معدّات التصوير من الزجاج.
 3. اللقطة الخامسة: نجهّز مشهدًا ليليًا جديدًا بإضاءة المصابيح.
 نرجو تأكيدكم على النقاط أعلاه.
 مع خالص التقدير، فريق الإنتاج
@@ -53,12 +53,12 @@ answer with a stated default.
 English copy, line for line:
 
 ```
-Dear Mr Hamdan, greetings.
+Dear Mr Nasser, greetings.
 Thank you for your message. This is what we will do before air time:
-1. Shot 2: we will not alter the box picture. We await our compliance
-   desk's view; meanwhile we prepare a shot that hides no seal by paint.
-2. Shot 4: we will rewrite the sign in correct Arabic letters from
-   live text. Please confirm the wording by 12 noon.
+1. Shot 1: we will write the price on the sign from live text. Please
+   confirm the approved price in writing by 12 noon; until then we
+   prepare a fallback shot that shows no price.
+2. Shot 3: we will remove the camera gear's reflection from the glass.
 3. Shot 5: we prepare a new night scene lit by lamps.
 Please confirm the points above.
 With kind regards, the production team

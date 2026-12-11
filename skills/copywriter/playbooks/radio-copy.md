@@ -103,13 +103,40 @@ ask the strategist and name no listening figure that you were not given.
 
 | Spot | English words | Arabic words (MSA or Gulf) |
 |---|---|---|
-| :30 | about 65 (ceiling 75) | about 52 [judgment] |
-| :15 | about 33 | about 26 [judgment] |
+| :30 | about 65 (ceiling 75) | unproven: 52 from one untimed example |
+| :15 | about 33 | unproven: 26 from one untimed example |
 
-The Arabic row is a working budget from the worked example below. It
-is not a measurement. Measure it in the first real job: have the
-talent read the finished script at the pace of the brief, time it, and
-record words per second for each language in the sheet below.
+The English row rests on [S84] and [judgment]. The Arabic row is a
+guess taken from the worked example below, which nobody timed: treat it
+as unproven and replace it with a timed budget on each job:
+
+1. **Pace sample.** The talent reads 60 to 90 seconds of ordinary
+   script in the language, at the brief's pace, with natural pauses,
+   to a stopwatch. Words a second (wps) = words / seconds. Record it
+   per language and talent; do not carry an English wps to Arabic [S89].
+2. **Time inventory.** Seconds of speech = length - opening sound (2 to
+   3) - tag and music (1 to 2) - legal line (4, if spoken) - spare (1)
+   - pauses (0.4 each) [judgment].
+3. **Words** = seconds of speech x wps, rounded down. Write to it.
+4. **Re-time** the finished script aloud; adjust the budget, not the
+   stopwatch. One timed read replaces the table row for that talent.
+
+Worked arithmetic with a pace you measure, here assumed at 2.0 wps for
+illustration only: :30 with a 2.5 s sound, a 1.5 s tag, a 4 s legal
+line, 1 s spare and five pauses (2 s) leaves 30 - 2.5 - 1.5 - 4 - 1
+- 2 = 19 s of speech: 19 x 2.0 = 38 words. The 65 words above are an
+untimed figure for a spot with no spoken legal line.
+
+**The spoken legal line, last 4 seconds.** Fit it first, before the
+script. Read the legal line alone at the pace the talent uses for a
+legal read (usually faster than the ad read; measure it, wps-legal).
+It fits when words / wps-legal <= 3.5 s, leaving half a second of
+air; at an assumed 3.0 wps that is 10 words. If it does not fit, in
+this order: shorten the line to the client's required wording (never
+drop a required word); cut a scene line, not the idea; move the tag
+before it; if it still does not fit, the claim is too heavy for radio
+and moves to another medium. Time the whole spot again with the legal
+line read last.
 
 ## Timing record sheet (to measure in the first real job)
 
@@ -156,7 +183,7 @@ ANNOUNCER: Daleel. Air conditioning, plumbing, electrical and
   cleaning, in Abu Dhabi and Al Ain. WhatsApp Daleel. Daleel Home Care.
 ```
 
-Arabic, :30, 52 words:
+Arabic, :30, 52 words (untimed):
 
 ```
 SFX: جرس الباب، ثانية ونصف.

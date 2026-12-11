@@ -47,8 +47,10 @@ publish and does not reply to complaints.
    seriously". Done when a reader who stops at line one can act.
 4. **Write what to do.** Do not eat it; return it for a refund, no
    receipt needed (if the client confirms); if you have eaten it and
-   feel unwell, call 999 first (UAE emergency line; the client confirms the
-   number, and 998 is the ambulance line [unverified]). Give one named contact.
+   feel unwell, say "call 998 for an ambulance" (the UAE number for an
+   ambulance; 999 is police and 997 fire [S146]). The client confirms
+   which number the notice carries before release; the agency does not
+   give medical advice. Give one named contact.
    Done when each action is a verb.
 5. **Write one wording for all channels** and cut it three ways:
    full notice, the 60-word WhatsApp, the till and shelf card. Done
@@ -88,25 +90,26 @@ who can see the public channels.
 
 ## The 60-word WhatsApp
 
-> Important: our sesame-seed loaf, sold Monday to Friday this week,
-> may contain nuts that the label does not show. Do not eat it. Return
-> it to any branch for a full refund, or call 800 000 0000 (as at
-> 17:30, Friday). If you have eaten it and feel unwell, call 999
-> first. Details: example.example/recall
+> Important: our strawberry cups, date code ending 14, may contain
+> small pieces of hard plastic. Do not eat them. Return them to the
+> shop where you bought them for a full refund, or call 800 000 0000
+> (as at 20:30, Thursday). If anyone is hurt, call 998 for an
+> ambulance. Details: example.example/recall
 
 (An invented number and address.) Sixty words or fewer, the hazard
 first, one route to a refund.
 
 ## Staff phone script, 40 seconds
 
-1. "Thank you for calling. This is about the sesame-seed loaf sold
-   Monday to Friday. It may contain nuts that the label does not
-   show. Please do not eat it."
-2. Caller says they have a reaction: "If you feel unwell, call 999
-   now. I will stay on the line if you wish." Give no medical advice
+1. "Thank you for calling. This is about the strawberry cups with a
+   date code ending 14. They may contain small pieces of hard
+   plastic. Please do not eat them."
+2. Caller says someone is hurt: "Please call 998 for an ambulance now.
+   I will stay on the line if you wish." Give no medical advice
    beyond that.
-3. "You can return it to any branch for a full refund. I will take
-   your name and number so our manager can call you."
+3. "You can return them to the shop where you bought them for a full
+   refund. I will take your name and number so our manager can call
+   you."
 4. Anything else: "I will pass that to our manager today." Do not
    speculate, do not promise compensation, do not say who is to blame.
 
@@ -124,17 +127,18 @@ first, one route to a refund.
 
 ## Decision points
 
-- **Counsel asks for "As a precaution".** Keep their care, change the
-  words: it hides the hazard. Say why in one sentence: "Opening on the
-  hazard is what a reader who has a nut allergy needs first."
+- **Counsel asks for a softening opener ("As a precaution").** Keep
+  their care, change the words: it hides the hazard. Say why in one
+  sentence: "Opening on the hazard is what the person at risk needs
+  first."
 - **Counsel asks for "no illnesses reported".** Allowed with date and
   time and the client's confirmation; otherwise out.
 - **Counsel asks for "approved by the authority".** Replace with "we
   have informed [authority]" if true.
-- **A 20 per cent voucher in the notice.** Out of the notice; the
+- **A voucher in the notice.** Out of the notice; the
   client decides a gesture later, in a separate message.
-- **Marketing wants all 310,000 app users on WhatsApp.** Send
-  WhatsApp only to the opted-in; the rest get the in-app notice.
+- **Marketing wants every app user on WhatsApp.** Send WhatsApp only
+  to the opted-in; the rest get the in-app notice.
 - **The facts change.** Update at once with the template; never
   rewrite the first notice in place.
 
