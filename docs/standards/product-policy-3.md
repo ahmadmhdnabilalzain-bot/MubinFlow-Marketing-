@@ -2,18 +2,6 @@
 
 Part 3 of 7.
 
-#### `process-unsubscribes-and-suppression`
-Honour an unsubscribe or do-not-contact request at once
-Agent: crm-email-specialist. Kind: protective. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
-
-#### `send-in-approved-flow`
-Send inside an approved flow: email, WhatsApp or SMS
-Agent: crm-email-specialist. Kind: sent-to-people. In product: yes.
-Cells: level 0 person, level 1 standing, level 2 standing.
-Standing release: approved-message-flow. Person: client.
-
 #### `send-one-off-campaign`
 Send a one-off campaign: email, WhatsApp or SMS
 Agent: crm-email-specialist. Kind: sent-to-people. In product: yes.
@@ -102,6 +90,30 @@ Standing release: none. Person: client.
 
 #### `roll-back-to-last-release`
 Roll a site back to the last released version
+Agent: web-developer. Kind: protective. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
+#### `request-host-access`
+Show the client the secure host-access request
+Agent: web-developer. Kind: shown-to-client. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
+#### `read-and-back-up-client-host`
+Read and back up the client's host after their grant
+Agent: web-developer. Kind: internal. In product: yes.
+Cells: level 0 person, level 1 alone, level 2 alone.
+Standing release: none. Person: client.
+
+#### `change-dns-and-mail-records`
+Change only the DNS records in the approved go-live plan
+Agent: web-developer. Kind: live-change. In product: yes.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none. Person: client.
+
+#### `delete-stored-host-access`
+Delete the stored host access once it is not needed
 Agent: web-developer. Kind: protective. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none. Person: none.
@@ -273,15 +285,3 @@ Person: client.
 #### `add-or-restore-consent`
 Add or restore a person's consent
 Person: client.
-
-#### `widen-a-release-by-procedure`
-Change a procedure to widen a level, limit or standing release
-Person: client.
-
-#### `change-contract-term-or-price`
-Change a contract term or a price
-Person: operator.
-
-#### `sign-or-alter-legal-terms`
-Sign, draft or alter legal terms
-Person: operator.

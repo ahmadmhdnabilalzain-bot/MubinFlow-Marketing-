@@ -2,6 +2,19 @@
 
 Part 7 of 7.
 
+#### `video-brief`
+Service: organic-social. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: content-calendar, content-pillars, brand-guidelines, creative-brief,
+copy-deliverable, arabic-brand-sheet (piece-carries-arabic).
+
+#### `trend-watch`
+Service: organic-social. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: research-dossier.
+
 #### `community-rules`
 Service: organic-social. Cadence: quarterly.
 Client approval: always. Release: yes, by person.

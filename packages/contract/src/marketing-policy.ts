@@ -116,6 +116,10 @@ export const MarketingActionClassId = z.enum([
   "make-tier-2-site-change",
   "restart-stopped-page-or-form",
   "roll-back-to-last-release",
+  "request-host-access",
+  "read-and-back-up-client-host",
+  "change-dns-and-mail-records",
+  "delete-stored-host-access",
 ]);
 export type MarketingActionClassId = z.infer<typeof MarketingActionClassId>;
 
@@ -1473,6 +1477,54 @@ export const MARKETING_ACTION_CLASSES = [
     person: null,
     inProduct: true,
   },
+  {
+    id: "request-host-access",
+    what: "Show the client the secure host-access request",
+    owner: "web-developer",
+    kind: "shown-to-client",
+    level0: "alone",
+    level1: "alone",
+    level2: "alone",
+    standing: null,
+    person: null,
+    inProduct: true,
+  },
+  {
+    id: "read-and-back-up-client-host",
+    what: "Read and back up the client's host after their grant",
+    owner: "web-developer",
+    kind: "internal",
+    level0: "person",
+    level1: "alone",
+    level2: "alone",
+    standing: null,
+    person: "client",
+    inProduct: true,
+  },
+  {
+    id: "change-dns-and-mail-records",
+    what: "Change only the DNS records in the approved go-live plan",
+    owner: "web-developer",
+    kind: "live-change",
+    level0: "person",
+    level1: "person",
+    level2: "person",
+    standing: null,
+    person: "client",
+    inProduct: true,
+  },
+  {
+    id: "delete-stored-host-access",
+    what: "Delete the stored host access once it is not needed",
+    owner: "web-developer",
+    kind: "protective",
+    level0: "alone",
+    level1: "alone",
+    level2: "alone",
+    standing: null,
+    person: null,
+    inProduct: true,
+  },
 ] as const;
 
 /** The id of one kind of standing release. */
@@ -1769,6 +1821,7 @@ export const MarketingNeverId = z.enum([
   "contact-client-or-regulator-by-ops",
   "switch-off-a-safeguard",
   "send-report-or-export-without-release",
+  "change-domain-ownership-or-transfer",
 ]);
 export type MarketingNeverId = z.infer<typeof MarketingNeverId>;
 
@@ -1960,6 +2013,11 @@ export const MARKETING_NEVER = [
   {
     id: "send-report-or-export-without-release",
     what: "Report or export to anyone but the client's users, unreleased",
+    person: "client",
+  },
+  {
+    id: "change-domain-ownership-or-transfer",
+    what: "Change a domain's owner, contacts, transfer, code or registrar",
     person: "client",
   },
 ] as const;

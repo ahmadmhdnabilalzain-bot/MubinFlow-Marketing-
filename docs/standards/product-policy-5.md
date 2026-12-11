@@ -2,6 +2,21 @@
 
 Part 5 of 7.
 
+#### `organic-social`
+Organic social: available.
+Documents: content-calendar, video-brief, trend-watch, community-rules,
+publishing-log, engagement-log, social-report.
+
+#### `paid`
+Paid media: available.
+In scope when any part is: paid-social, paid-search.
+Documents: paid-media-plan, campaign-build, paid-report.
+
+#### `paid-social`
+Paid social: available.
+Part of: paid.
+Documents: none.
+
 #### `paid-search`
 Paid search: available.
 Part of: paid.
@@ -263,24 +278,6 @@ Screen: none.
 Needs: client-brief.
 
 #### `assessment-copy`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `assessment-design`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `assessment-arabic`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `assessment-search`
 Service: always. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
