@@ -211,30 +211,50 @@ refusal.
 
 ## 8. Sources
 
-| Id | Source | Date | Label |
-|---|---|---|---|
-| R1 | Shinn et al., Reflexion, arXiv 2303.11366 | 2023-03-20 | abstract |
-| R2 | Park et al., Generative Agents, 2304.03442 | 2023-04-07 | abstract |
-| R3 | Wang et al., Voyager, 2305.16291 | 2023-05-25 | abstract |
-| R4 | Zhao et al., ExpeL, 2308.10144 | 2023-08-20 | abstract |
-| R5 | Packer et al., MemGPT, 2310.08560 | 2023-10-12 | abstract |
-| R6 | Mem0, 2504.19413; docs.mem0.ai overview | 2025-04-28 | abstract |
-| R7 | A-MEM, 2502.12110 | 2025-02-17 | abstract |
-| R8 | LangMem concepts guide (langchain-ai.github.io/langmem) | read 2026-12-11 | read |
-| R9 | Letta docs (docs.letta.com) | read 2026-12-11 | read |
-| R10 | Agent Workflow Memory, 2409.07429 | 2024-09-11 | abstract |
-| R11 | How memory management impacts LLM agents, 2505.16067 | 2025-05-21 | abstract |
-| R12 | TAME, 2602.03224 | 2026-02-03 | abstract |
-| R13 | Your Agent May Misevolve, 2509.26354 | 2025-09-30 | abstract |
-| R14 | Safety in Self-Evolving Agents: a Survey, 2610.00093 | 2026-09-08 | abstract |
-| R15 | AgentPoison, 2407.12784 | 2024-07-17 | abstract |
-| R16 | MINJA, 2503.03704 | 2025-03-05 | abstract |
-| R17 | MemoryDojo, 2611.09721 | 2026-11-06 | abstract |
-| R18 | Insider memory poisoning in multi-agent systems, 2611.31307 | 2026-11-22 | abstract |
-| R19 | Google SRE book, ch. 15 Postmortem Culture (sre.google) | 2017; read 2026-12-11 | read |
-| R20 | Atlassian, Incident postmortem guide | read 2026-12-11 | read |
-| R21 | Scrum Guide 2020 (scrumguides.org), Sprint Retrospective | 2020; read 2026-12-11 | read |
-| R22 | PMI lessons-learned register page | request refused (403) | not read |
+- **R1** Shinn et al., Reflexion, arXiv 2303.11366.
+  Date: 2023-03-20. Label: abstract.
+- **R2** Park et al., Generative Agents, 2304.03442.
+  Date: 2023-04-07. Label: abstract.
+- **R3** Wang et al., Voyager, 2305.16291.
+  Date: 2023-05-25. Label: abstract.
+- **R4** Zhao et al., ExpeL, 2308.10144.
+  Date: 2023-08-20. Label: abstract.
+- **R5** Packer et al., MemGPT, 2310.08560.
+  Date: 2023-10-12. Label: abstract.
+- **R6** Mem0, 2504.19413; docs.mem0.ai overview.
+  Date: 2025-04-28. Label: abstract.
+- **R7** A-MEM, 2502.12110.
+  Date: 2025-02-17. Label: abstract.
+- **R8** LangMem concepts guide (langchain-ai.github.io/langmem).
+  Date: read 2026-12-11. Label: read.
+- **R9** Letta docs (docs.letta.com).
+  Date: read 2026-12-11. Label: read.
+- **R10** Agent Workflow Memory, 2409.07429.
+  Date: 2024-09-11. Label: abstract.
+- **R11** How memory management impacts LLM agents, 2505.16067.
+  Date: 2025-05-21. Label: abstract.
+- **R12** TAME, 2602.03224.
+  Date: 2026-02-03. Label: abstract.
+- **R13** Your Agent May Misevolve, 2509.26354.
+  Date: 2025-09-30. Label: abstract.
+- **R14** Safety in Self-Evolving Agents: a Survey, 2610.00093.
+  Date: 2026-09-08. Label: abstract.
+- **R15** AgentPoison, 2407.12784.
+  Date: 2024-07-17. Label: abstract.
+- **R16** MINJA, 2503.03704.
+  Date: 2025-03-05. Label: abstract.
+- **R17** MemoryDojo, 2611.09721.
+  Date: 2026-11-06. Label: abstract.
+- **R18** Insider memory poisoning in multi-agent systems, 2611.31307.
+  Date: 2026-11-22. Label: abstract.
+- **R19** Google SRE book, ch. 15 Postmortem Culture (sre.google).
+  Date: 2017; read 2026-12-11. Label: read.
+- **R20** Atlassian, Incident postmortem guide.
+  Date: read 2026-12-11. Label: read.
+- **R21** Scrum Guide 2020 (scrumguides.org), Sprint Retrospective.
+  Date: 2020; read 2026-12-11. Label: read.
+- **R22** PMI lessons-learned register page.
+  Date: request refused (403). Label: not read.
 
 Research projects named in the brief (Letta, mem0, LangMem) are used
 for method only. No library is proposed as a dependency by this study.
