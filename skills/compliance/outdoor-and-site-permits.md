@@ -69,11 +69,11 @@ the legal layer.
   4,000 and 8,000 for a missing or expired permit; quote none.
 - Which DMT unit permits road-network sites is disputed in trade
   sources [unverified]. Ask the DMT in writing before a road buy.
-- Food and drink: a Department of Health (DoH) outdoor food and drink
-  policy is reported to allow SEHHI grades A and B only from the end of
-  2025, from one news report. The DoH site refused the connection and
-  no primary text was read. [unverified] Stop and ask a person for any
-  Abu Dhabi outdoor food, sweets or soft-drink campaign; see
+- Food and drink: a Department of Health (DoH) outdoor food and drink policy is
+  reported to allow SEHHI grades A and B only from the end of 2025, from one
+  news report. The DoH site refused the connection and no primary text was read.
+  [unverified] Hold the item and ask the client in writing for any Abu Dhabi
+  outdoor food, sweets or soft-drink campaign; see
   [food-supplements-cosmetics.md](food-supplements-cosmetics.md).
 
 ## 3. Northern emirates
@@ -101,7 +101,7 @@ the legal layer.
 - Record in the buy sheet: emirate, exact site, permit holder, permit
   number, expiry, approval route, date approval must be in hand.
 
-## 5. Stop and ask a person when
+## 5. Hold the item and ask the client in writing when
 
 - The media owner cannot give a permit number and expiry.
 - A site is a road, bridge, metro, airport or free-zone site and the
@@ -111,5 +111,5 @@ the legal layer.
 - A food, health, finance or property sector rule applies to the copy.
 - Any fine, fee or deadline is quoted by anyone but the authority.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

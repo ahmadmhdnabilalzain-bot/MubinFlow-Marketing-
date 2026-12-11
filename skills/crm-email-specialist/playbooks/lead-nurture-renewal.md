@@ -90,5 +90,5 @@ Flow blocks in the `lifecycle-map`; build sheets.
 
 Three to five days.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

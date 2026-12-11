@@ -30,8 +30,8 @@ footage goes after editing is in
   personal data law at all. It is protected by the client's own
   confidentiality duties, which is why it is on the list below.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.
 
 ## 2. What must be removed (the inventory)
 
@@ -199,5 +199,5 @@ rate.
    that the original recording is deleted or held under access limits.
 5. A person at Daleel releases it.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

@@ -84,5 +84,5 @@ Flow blocks in the `lifecycle-map`; a build sheet per message.
 
 Welcome and basket: three days. Whole core set: two weeks.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

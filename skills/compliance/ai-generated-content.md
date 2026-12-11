@@ -48,9 +48,9 @@ Rule for the agent
   landmark of state, or a named public figure as a STOP case.
 - Treat any AI depiction of a real private person as a STOP case
   until written consent exists.
-- Treat "does the UAE require an AI label on this ad?" as unresolved:
-  apply the strictest platform rule and ask counsel if the ad is
-  political, financial, medical or uses a recognisable person.
+- Treat "does the UAE require an AI label on this ad?" as unresolved: apply the
+  strictest platform rule and ask the client for their lawyer's written answer
+  if the ad is political, financial, medical or uses a recognisable person.
 
 ## 2. Platform rules by platform
 
@@ -160,7 +160,7 @@ Label when any of these is true [judgment, aligned to S101][S108]
 Do not label for: grammar or caption help, resizing, colour
 correction, background clean-up [S101][S108].
 
-When to stop and ask a person
+When to hold the item and ask the client in writing
 - The face or voice belongs to a real, identifiable person who has no
   signed consent covering AI and paid advertising.
 - A public figure, politician, clergy, athlete or influencer is shown,
@@ -178,9 +178,9 @@ Likeness and voice consent
   the permits file.
 
 Copyright of AI output
-- No UAE primary source on ownership of AI output was opened.
-  Treat output as possibly unprotected and tell the client the
-  generator's terms decide commercial use. Ask counsel before using
+- No UAE primary source on ownership of AI output was opened. Treat output as
+  possibly unprotected and tell the client the generator's terms decide
+  commercial use. Ask the client for their lawyer's written answer before using
   AI output as a trade mark or core brand asset. [judgment]
 
 Health and finance claims
@@ -250,5 +250,5 @@ file, public figure rule [S101], and a possible UAE approval issue
 (see section 1). Offer a synthetic, non-identifiable barista labelled
 as such, or a real photoshoot.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

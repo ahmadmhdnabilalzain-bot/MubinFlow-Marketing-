@@ -76,8 +76,8 @@ or older [S91]. Escalate (stop rules).
   what was read) [S92]. Gambling is heavily restricted under UAE law,
   so a missing UAE listing is not permission. [judgment]
 - No gambling targeting to under-18s [S92].
-- Stop rule: any gambling, lottery, raffle with paid entry or
-  "prediction" product aimed at UAE residents goes to a person.
+- Stop rule: any gambling, lottery, raffle with paid entry or "prediction"
+  product aimed at UAE residents is left out and the client is asked in writing.
 
 ### Health, weight loss, cosmetic procedures
 - Dietary, health and weight-loss products and services, and
@@ -108,7 +108,7 @@ or older [S91]. Escalate (stop rules).
   not list countries for ordinary products [S93].
 - Tharwa Advisory (bookkeeping, VAT, corporate tax) is not a
   financial product advertiser. [judgment] If Hessa adds investment
-  or loan introductions, stop and ask.
+  or loan introductions, hold the item and ask the client in writing.
 
 ### Crypto and virtual assets
 - Exchanges, trading platforms, lending, wallets with swap or
@@ -146,7 +146,7 @@ or older [S91]. Escalate (stop rules).
   countries; the list is on a Help Centre page and the UAE was not
   named on the policy page [S91]. The Help Centre list was not
   opened [unverified]. UAE political advertising is also a legal
-  matter: stop and ask.
+  matter: hold the item and ask the client in writing.
 
 ## 5. Personal-attributes rule
 
@@ -271,7 +271,7 @@ or older [S91]. Escalate (stop rules).
   special ad category flag, restricted-category age setting, pixel
   or page ownership change.
 
-## 12. Stop and ask a person
+## 12. Hold the item and ask the client in writing
 
 - Any gambling, crypto, prescription medicine, tobacco or vape
   product, alcohol, or political content.
@@ -279,5 +279,5 @@ or older [S91]. Escalate (stop rules).
 - A client wants before-and-after imagery or outcome claims.
 - A restricted-category ad account is restricted or disabled.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

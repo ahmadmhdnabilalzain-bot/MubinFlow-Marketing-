@@ -103,10 +103,11 @@ Method
 
 Who is told
 - The account manager, for any change that touches a live client.
-- The managing director, for a change to a stop rule or a regulator.
+- The client, in writing, for a change to a stop rule or a regulator.
 - The client's licence-holder, through the account manager, for a
   sector change.
-- Anything about a penalty, fine or deadline goes to a person first.
+- Anything about a penalty, fine or deadline goes to the client in
+  writing first; the system does not act on it.
 
 Open items still to read at the primary source
 - Dubai guidelines text; Mada Media page; Abu Dhabi Law 2/2012 and DoH
@@ -114,5 +115,5 @@ Open items still to read at the primary source
   session; Google and Microsoft help pages on AI-answer ads; Meta help
   on Advantage+ generative features for finance and health ads.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

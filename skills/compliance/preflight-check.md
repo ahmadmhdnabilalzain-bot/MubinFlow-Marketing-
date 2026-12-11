@@ -126,5 +126,5 @@ Result: pass, prepared for release | stop (rule number) | hold
 - A client complaint or regulator letter: stop all related items and
   use rule 1 of [the stop rules](stop-rules.md).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

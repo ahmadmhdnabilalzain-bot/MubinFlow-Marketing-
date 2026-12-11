@@ -95,5 +95,5 @@ have their own rules; treat any silent failure as possible billing.
 3. Replies sent twice by a tool and a person.
 4. Which numbers: the 1,000 is per business number, not per client.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

@@ -74,12 +74,12 @@ This file keeps the consequences for answering an audience there.
 ## 5. Law, referred and never judged
 
 - Personal data: Decree-Law 45 of 2021 came into force on 2 January
-  2022. [S12] The government portal says the law bars processing
-  personal data without the owner's consent, with exceptions for a public
-  interest or legal procedures, and gives the owner a right to correct
-  data and to restrict or stop its processing. [S12] Which exception
-  applies is for counsel, not you. Honour "stop messaging" at once and
-  hand the rest up.
+  2022. [S12] The government portal says the law bars processing personal data
+        without the owner's consent, with exceptions for a public interest or
+        legal procedures, and gives the owner a right to correct data and to
+        restrict or stop its processing. [S12] Which exception applies is for
+        the client's lawyer, not you. Honour "stop messaging" at once and hand
+        the rest up.
 - Online content: Decree-Law 34 of 2021 on combatting rumours and
   cybercrimes exists [S12]; do not repeat
   an accusation about a person or company as fact, and do not reply to a
@@ -90,8 +90,8 @@ This file keeps the consequences for answering an audience there.
 - A customer's refund right is the client's decision under the law as
   advised; quote the client's own dated policy and nothing more.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.
 
 ## 6. Buying behaviour that touches replies
 

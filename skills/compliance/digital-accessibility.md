@@ -37,11 +37,11 @@ marketing agency can claim.
   (the legislation page did not load) [unverified]. Vendor pages say
   it requires WCAG; none quoted an article. Do not tell a client it
   does.
-- No UAE rule that fixes a WCAG level for a private-sector site was
-  found in the policy or on the government pages read. State that, and
-  that the policy only encourages the private sector [S154]. This is the
-  position at the date above; a Dubai or sector rule may exist. A
-  person checks with the client's regulator or counsel. [judgment]
+- No UAE rule that fixes a WCAG level for a private-sector site was found in the
+  policy or on the government pages read. State that, and that the policy only
+  encourages the private sector [S154]. This is the position at the date above;
+  a Dubai or sector rule may exist. A system asks the client for their
+  regulator's or lawyer's written answer. [judgment]
 - A client that is a federal entity, or a contractor to one, is bound by
   contract and policy. Ask for the entity's accessibility statement and
   its Digital Accessibility Officer before scoping. [judgment]
@@ -109,5 +109,5 @@ marketing agency can claim.
   opinion on accessibility duties, or when a public-sector contract
   names a conformance level.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

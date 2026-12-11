@@ -168,5 +168,5 @@ timestamp.
 - A spec that gives screen paths that moved last month.
 - No evidence step, so the agent signs off what it never saw.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

@@ -77,12 +77,12 @@ Consent proof, sender ID, hour control, opt-out test, release gate.
 - Gateway sends outside hours because the schedule used the wrong time
   zone: set the zone to Asia/Dubai explicitly.
 - Reusing an old event attendee list as consent.
-- Reading the regulator's page for a penalty figure: none is given in
-  the pages used here; state none and refer to counsel [S47].
+- Reading the regulator's page for a penalty figure: none is given in the pages
+  used here; state none and ask the client for their lawyer's answer [S47].
 
 ## Effort
 
 One day to register and set up; half a day per send.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

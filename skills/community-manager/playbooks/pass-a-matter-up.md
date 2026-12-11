@@ -2,9 +2,12 @@
 
 ## Trigger
 
-An item that is not yours to answer: law, health, money, safety,
-press, a threat, a complaint over the rules' limit, a rumour, a person
-in distress, anything the class table sends to a person.
+An item that is not yours to answer: law, health, money, safety, press, a
+threat, a complaint over the rules' limit, a rumour, a person in distress,
+anything the class table sends up. Law, a regulator or a legal letter: the
+system leaves the claim or post out, tells the client in plain words what is
+needed (their permit number, written approval or their lawyer's answer) and
+resumes only on it in writing.
 
 ## Inputs
 

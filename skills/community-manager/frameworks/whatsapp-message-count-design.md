@@ -69,5 +69,5 @@ replies; the design matters from there up. [judgment]
   most two business messages to book. Record the count in the test
   sheet; the result is "to measure in the first real job".
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

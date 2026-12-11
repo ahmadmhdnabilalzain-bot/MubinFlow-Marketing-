@@ -96,5 +96,5 @@ A dated deliverability note in the client file, attached to the
 Half a day for a clean set-up; three to five days to recover a damaged
 domain.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

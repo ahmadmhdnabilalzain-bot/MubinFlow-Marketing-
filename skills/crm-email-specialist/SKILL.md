@@ -42,7 +42,7 @@ automated tasks fall into four columns.
 - Inside a standing release: only a flow a person approved. The release
   covers its triggers, follow-up workflows and sends, and the segments it
   uses, inside its audience, hours, frequency cap, stop rules, owner and
-  end date. Anything outside it goes to a person.
+  end date. Anything outside it waits for the client's written release.
 - Prepared for a person's release: every one-off send to a list (email,
   WhatsApp, SMS) at every level, with its build sheet, seed test and
   counts; each flow's go-live; a new segment used for a send; any send

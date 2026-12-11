@@ -30,9 +30,9 @@ anything else.
   Emirates Drug Establishment (EDE), see "Medical products" below
   [S43].
 
-When two regimes could apply (a Dubai clinic with an Abu Dhabi
-branch, a doctor who also works abroad), apply the stricter rule to
-the shared content and stop to ask a person about the rest.
+When two regimes could apply (a Dubai clinic with an Abu Dhabi branch, a doctor
+who also works abroad), apply the stricter rule to the shared content and hold
+the item and ask the client in writing about the rest.
 
 ## What needs prior approval
 
@@ -152,7 +152,7 @@ font size" intent. Put the disclaimer on the same image. [judgment]
   information [S41]. Use a generic reply and move the chat offline.
   [judgment]
 - Reposting patient stories, DMs and WhatsApp screenshots: stop and
-  ask a person (see Stop rules).
+  ask the client in writing (see Stop rules).
 
 ## Doctors, influencers and creators
 
@@ -199,7 +199,7 @@ posting. [S41][judgment]
 - Botulinum toxin products are prescription-only medicines in the
   UK; I found no UAE text that names botox or fillers. [unverified]
 
-Working rule until a person confirms otherwise: advertise the
+Working rule until the client confirms in writing otherwise: advertise the
 consultation and the clinician, not a branded injectable. No brand
 names of toxins or fillers, no unit or vial pricing, no "botox
 offer" hooks, no influencer posts about them. [judgment] Sahaab Skin
@@ -226,7 +226,7 @@ only if the checks pass. Ask Faisal for the consent record and the
 licence number. Send the claim list to Dr Reem for signature; ten
 working days to publish.
 
-## Stop rules (send to a person)
+## Stop rules (ask the client in writing)
 
 - The regulator, licence number or approval status is unknown.
 - A medical product is named, priced or pictured.
@@ -254,5 +254,5 @@ Never paste patient details into an AI tool or ad platform audience.
 - DHA August 2026 circular and any change to the 2022 standard
   (revision due 2027-08-03 per the document) [S41]: not opened.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

@@ -79,5 +79,5 @@ geo test or buy a lift study [S12].
 - Say no when the route does not fit; give the reason in the
   client's terms.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

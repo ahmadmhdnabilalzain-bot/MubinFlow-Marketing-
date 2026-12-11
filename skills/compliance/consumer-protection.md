@@ -16,12 +16,12 @@ comparisons and testimonials are in
 - Executive regulation: Cabinet Decision 66 of 2023, issued 3 July
   2023. It holds the detailed price, invoice, warranty, discount and
   e-commerce rules. [S12]
-- The Ministry of Economy and Tourism lists newer instruments: a 2026
-  Cabinet Resolution 166 amending Decision 66/2023, a 2025 Cabinet
-  Resolution 200 on e-commerce penalties and Decree-Law 42 of 2023 on
-  anti-commercial fraud. I could read none of their text. Treat
-  every article number and fine below as the 2023 position and
-  have counsel confirm it against the 2026 amendment. [S13]
+- The Ministry of Economy and Tourism lists newer instruments: a 2026 Cabinet
+  Resolution 166 amending Decision 66/2023, a 2025 Cabinet Resolution 200 on
+  e-commerce penalties and Decree-Law 42 of 2023 on anti-commercial fraud. I
+  could read none of their text. Treat every article number and fine below as
+  the 2023 position and hold it until the client's lawyer confirms it against
+  the 2026 amendment. [S13]
 - Scope: the law covers goods and services, and e-commerce when the
   supplier is registered in the State. [S11]
 - "Advertiser" is a legal term: any juristic person that advertises,
@@ -101,7 +101,7 @@ Decision rules:
 - Basic goods (cooking oil, eggs, dairy, rice, sugar, poultry,
   legumes, bread, wheat) cannot rise in price without prior Ministry
   approval under Cabinet Decision 120 of 2022. I read this only in
-  the Ministry's listing, not the decision text; flag to a person
+  the Ministry's listing, not the decision text; ask the client in writing
   for any grocery client. [S13][unverified]
 
 ## 4. Discounts, "was/now" and clearance
@@ -230,16 +230,15 @@ or your money back."
 5. "Fresh or money back": a warranty; state window and claim route
    (Reg Art 12). Put the roast-date promise in the terms. [S12]
 6. Card fee: none may be added at checkout (Reg Art 5 cl 3). [S12]
-   Cash-on-delivery fee: the regulation text read bars an added amount
-   only for credit-card use; it does not mention a cash-on-delivery
-   fee [S12]. Not stated either way: open. Ask the client's counsel
-   or the Ministry before advertising "COD +AED x"; if the client
-   insists, show the fee beside the price, never at the last step
-   [judgment].
+   Cash-on-delivery fee: the regulation text read bars an added amount only for
+   credit-card use; it does not mention a cash-on-delivery fee [S12]. Not stated
+   either way: open. Ask the client for their lawyer's written answer or the
+   Ministry before advertising "COD +AED x"; if the client insists, show the fee
+   beside the price, never at the last step [judgment].
 
 Result: ad held until the permit number is in hand.
 
-## 10. Stop and ask a person when
+## 10. Hold the item and ask the client in writing when
 
 - No permit reference for any discount, raffle or offer.
 - Health, food-grade, cosmetic or financial result claims.
@@ -248,5 +247,5 @@ Result: ad held until the permit number is in hand.
 - The client wants Arabic left out of consumer material.
 - A regulator letter or complaint has arrived.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

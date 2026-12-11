@@ -96,9 +96,9 @@ Pages carry no "last updated" date unless stated.
 - Certification is applied for per country, with local licence
   evidence; landing pages need age warnings, addiction resources,
   terms and licence details; ads never target minors [S99].
-- Reading note: only operators licensed by that regulator qualify.
-  An agency or affiliate cannot apply on a client's behalf without
-  the licence. [judgment] Stop and ask a person every time.
+- Reading note: only operators licensed by that regulator qualify. An agency or
+  affiliate cannot apply on a client's behalf without the licence. [judgment]
+  Hold the item and ask the client in writing every time.
 
 ### Alcohol (answer 6012382)
 - Alcohol ads may only target listed countries; the UAE is not
@@ -205,9 +205,9 @@ Pages carry no "last updated" date unless stated.
 - From 2026-07-21, in-account appeals do not cover decisions over
   six months old [S99].
 - Account suspension appeals are on separate pages not opened
-  [unverified]. Escalate to a person.
+  [unverified]. Leave it out and ask the client in writing.
 
-## 11. Stop and ask a person
+## 11. Hold the item and ask the client in writing
 
 - Gambling, crypto exchanges, CFDs, prescription or telehealth,
   alcohol, tobacco and vape, political content.
@@ -217,5 +217,5 @@ Pages carry no "last updated" date unless stated.
 - Any request to use a different business name, hide a landing
   page or "rotate" accounts: refuse and escalate.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

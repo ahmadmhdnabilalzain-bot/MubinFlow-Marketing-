@@ -63,5 +63,5 @@ delivery apps. For product feeds and store practice see
 - Cash-on-delivery refusals inflate attributed sales on marketplaces
   that count orders placed; check refused orders.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

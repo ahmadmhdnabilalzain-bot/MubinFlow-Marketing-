@@ -34,7 +34,7 @@ the sheet with the licence record (see
    - Exempt cases are claimed in writing and tested: own products on a
      personal account, or under-18 educational, sport, cultural or
      awareness activity [S4]. Employees and brand accounts: stop and
-     ask a person.
+     ask the client in writing.
    - Reaching Saudi, Kuwaiti or Omani audiences: the licence for that
      market, from [gulf-markets.md](gulf-markets.md).
    - Where it is recorded: the creator contract schedule.
@@ -70,5 +70,5 @@ the sheet with the licence record (see
 - A permit lapses mid-campaign: diarise each expiry; pause the post
   until a renewed number is seen.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

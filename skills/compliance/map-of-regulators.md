@@ -83,7 +83,7 @@ competent authority specifies [S2].
   names the authority and the approval route.
 - The regulation names the sectors, not the approving body. Never
   invent an authority name. If the topic file does not name it, stop
-  and ask a person (stop rule below).
+  and ask the client in writing (stop rule below).
 
 ## Layer 5: financial free zones
 
@@ -98,7 +98,7 @@ competent authority specifies [S2].
   not authorised or exempt, unless the person is licensed by a UAE
   financial regulator, an authorised person approves the content, or
   an exempt-communication rule applies [S111]. Route any
-  ADGM financial promotion to a person.
+  ADGM financial promotion: leave it out and ask the client in writing.
 - Media content in DIFC still falls under the Dubai Media Council as
   competent authority [S6]. DIFC and ADGM have their own data
   protection laws; the personal-data file covers the federal law and
@@ -151,15 +151,14 @@ promise "zero corporate tax risk" to mainland SMEs.
 2. Content: the media content standards apply to the post wherever the
    firm is licensed [S1]. "Zero risk" is an exaggerated claim; Article
    33 bars exaggeration and exclusivity claims [S2].
-3. Sector: tax advice is not on the Article 33(10) list [S2]. The
-   Federal Tax Authority registers tax agents, the people appointed to
-   represent a taxpayer before it; registration needs a qualification,
-   three years' experience, an examination, a fee and indemnity
-   insurance [S115]. I found no FTA or other rule on advertising tax
-   advice. So: ask the client for its FTA tax-agent registration
-   before the posts say it "represents" clients before the FTA, and
-   name no sector permit rule for advertising itself [judgment]. If
-   the client cannot show registration, stop and ask a person.
+3. Sector: tax advice is not on the Article 33(10) list [S2]. The Federal Tax
+   Authority registers tax agents, the people appointed to represent a taxpayer
+   before it; registration needs a qualification, three years' experience, an
+   examination, a fee and indemnity insurance [S115]. I found no FTA or other
+   rule on advertising tax advice. So: ask the client for its FTA tax-agent
+   registration before the posts say it "represents" clients before the FTA, and
+   name no sector permit rule for advertising itself [judgment]. If the client
+   cannot show registration, hold the item and ask the client in writing.
 4. Output: rewrite the claim, date the tax statements, hand off with
    the registration evidence named.
 
@@ -170,8 +169,8 @@ promise "zero corporate tax risk" to mainland SMEs.
 - Abu Dhabi and other emirates: only partly covered.
 - Sector authority names: left to the sector files.
 
-Not covered here, carried by other packs; ask a person before relying
-on them [unverified]:
+Not covered here, carried by other packs; ask the client in writing before
+relying on them [unverified]:
 - Health advertisements under a 2007 Cabinet resolution: the older
   Advertising Guide numbers it 4 and the industry-playbooks pack
   numbers it 7; see the media content standards file for the guide.
@@ -186,5 +185,5 @@ on them [unverified]:
 - Unlicensed internet calling: see the uae-market pack, media and
   platforms file.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

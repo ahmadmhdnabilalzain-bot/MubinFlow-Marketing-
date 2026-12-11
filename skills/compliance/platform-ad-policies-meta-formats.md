@@ -93,8 +93,8 @@ names influencer marketing and AI use as core areas [S170].
   regulation [S12] Art 8(2). A time-limited discount also needs its
   permit and dates ([free and dated claims](
   free-delivery-and-dated-claims.md)).
-- Stop and ask a person when the client cannot show the stock or the
-  end date.
+- Hold the item and ask the client in writing when the client cannot show the
+  stock or the end date.
 
 ## 4. Meta's automatic changes
 
@@ -102,7 +102,7 @@ Advantage+ creative can create variants of an ad and show each person
 a version [S169]. For a regulated ad, switch off features that change
 the picture or the words, and check the preview. Record the setting.
 
-## 5. Stop and ask a person
+## 5. Hold the item and ask the client in writing
 
 - A before-and-after for a clinic or cosmetic product with no
   regulator approval on file.
@@ -110,5 +110,5 @@ the picture or the words, and check the preview. Record the setting.
 - A mock-up that resembles a real outlet or a real person's words.
 - An urgency or stock claim with no data behind it.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

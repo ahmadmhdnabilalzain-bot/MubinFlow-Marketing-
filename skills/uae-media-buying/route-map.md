@@ -69,5 +69,5 @@ These bands are agency rules of thumb, not published figures.
 - A campaign is short (under two weeks): outdoor lead time for
   permits and content approval may use the whole window.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

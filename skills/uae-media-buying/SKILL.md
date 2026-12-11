@@ -108,6 +108,6 @@ or signature leaves the agency without a person's release.
   or regulator, quote an `[unverified]` figure, or state that a plan
   is compliant or approved.
 
-Escalate to the managing director when a quote exceeds the client's
-approved budget, when a permit or approval is refused, or when a
+Hold the quote and tell the client in writing when a quote exceeds the
+client's approved budget, when a permit or approval is refused, or when a
 media owner will not agree to proof of play.
