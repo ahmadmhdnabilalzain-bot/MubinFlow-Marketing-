@@ -64,7 +64,9 @@ pass has an end condition.
 
 - Run the claims log against the copy; fix mismatches.
 - Apply [British house style](british-house-style.md).
-- Run the [machine-text marks](machine-text-marks.md) pass.
+- Run the [machine-text marks](machine-text-marks.md) pass. After
+  every other edit is in, read once more against the shared list
+  (`../../taste/ai-tells.md`); nothing is edited after that read.
 - Proofread last, at a different viewport or in a different font; read
   backwards by sentence for typos; check every number, date, price,
   link, name and phone number against the source.
@@ -72,6 +74,10 @@ pass has an end condition.
   passes.
 
 ## Editing someone else's draft
+
+First name the situation: a real voice to keep, or a point edit
+([opening situation](opening-situation.md)). It decides how far the
+five passes may reach.
 
 1. Keep their voice unless it breaks the voice guide.
 2. Mark changes with a reason, not a taste: "cut: repeats line 2".

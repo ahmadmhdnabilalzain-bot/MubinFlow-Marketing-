@@ -21,7 +21,10 @@ log (below).
    editing. Write the intended reader, action and message in three
    lines. Done when the writer would agree with your three lines; if
    the draft has no discernible centre, that is the first note.
-2. **Choose the level of edit** before touching a word [judgment]:
+2. **Choose the level of edit** before touching a word [judgment].
+   The [opening situation](../frameworks/opening-situation.md) sets
+   the ceiling: a real voice is restored, a point edit stays inside
+   the named lines.
    - *Light*: fix errors and house style only; the draft works.
    - *Medium*: rewrite sentences for clarity, move the strongest line
      up, cut; the structure stands.

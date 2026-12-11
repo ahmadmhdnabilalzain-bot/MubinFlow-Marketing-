@@ -7,6 +7,9 @@ written in the deliverable with the reason it stands.
 ## Brief and fit
 
 - [ ] The deliverable names the brief version and inputs used.
+- [ ] The situation (blank brief, real voice to keep, point edit)
+      is written with its evidence; on a point edit, nothing
+      outside the named lines changed.
 - [ ] Reader, stage and single action are written in the header.
 - [ ] The text answers the brief's message and does not add a second
       action.
@@ -60,6 +63,10 @@ written in the deliverable with the reason it stands.
 - [ ] British spelling, number and date style applied.
 - [ ] Machine-text marks removed; each paragraph has one concrete
       detail.
+- [ ] The final pass against `../../taste/ai-tells.md` ran after
+      the last edit, English and Arabic; each sign is quoted with
+      its fix or the reason it stays; no sign in a headline, hook
+      or first line; no chat residue or bracketed gap.
 - [ ] Arabic passed the Arabic review checklist, or its status is
       stated.
 - [ ] Arabic and English carry the same facts and version.

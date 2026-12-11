@@ -1019,3 +1019,14 @@
 - tier: X
 - supports: Ramadan digital activity peaks 8pm to 2am; read by the
   market pack 2026-12-06, not re-read here
+## S132
+- title: coreyhaines31/marketingskills, copywriting and copy-editing
+  skills (MIT licence)
+- publisher: Corey Haines, GitHub
+- url: https://github.com/coreyhaines31/marketingskills
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: diagnose the input before drafting (blank, real voice,
+  point edit), read taste out of the input, match a writing sample;
+  method only, no text copied
