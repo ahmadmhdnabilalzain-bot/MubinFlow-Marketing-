@@ -107,3 +107,32 @@ each 3 or more: no (8, 9). Stops hit: Arabic unread. Verdict: return.
 - Edited outside the listed files: `site-runtime/package.json`,
   both tsconfigs (WebGPU types), `.gitignore`, `pnpm-lock.yaml`.
 - Screenshots and videos are in `.cache/` (ignored).
+
+## Round 51 (PF1)
+
+Fault: the Arabic home page mixed Western digits (`2`, `24`, `000`)
+into Arabic runs. The status line took its count from the browser
+(`toLocaleString(lang)`, Western grouped digits) and the line named
+`WebGL2`, whose trailing `2` fell into the next Arabic run.
+
+Fix, one digit set per run by the site's own rule (Arabic-Indic, as
+`b1_n` to `b3_n` already use): `src/count.ts` formats the count with
+`ar-u-nu-arab` in Arabic and `en` in English, and the Arabic WebGL
+line now reads `WebGL` then the version in words and Arabic-Indic
+(`الإصدار ٢`). Test: `tests/digits.test.ts` (3 tests; it fails on the
+old line and the old formatter).
+
+`packages/arabic-check` on `/ar/` of the built site, `--digits
+arabic-indic`:
+
+| build | verdict | digit findings | other errors |
+|---|---|---|---|
+| before | failed | 3 (`2`, `24`, `000`) | 1 `arabic-as-image` |
+| after | failed | 0 | 1 `arabic-as-image` |
+
+`arabic-as-image` is the checker's OCR reading the particle poster as
+words that are not in the page text (it reads different noise on each
+run); it is not a digit or font fault here, and it belongs to the
+checker's repeatability work (AC2, item 6). The run used the checker
+with the inline-SVG text fix (AC2, item 1) applied locally, because
+the checker as committed stops on a page with Arabic inside SVG.
