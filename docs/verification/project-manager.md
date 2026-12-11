@@ -109,7 +109,13 @@ rule were on no page opened, so they stay [unverified].
   cited by a file and every cited tag is defined.
 - Skill matrix rewritten with a "Taught in" field per row.
 - No file removed; no judgement content changed.
-- Lines that say a person acts: `uae.md` line 139 (the client's owner
+- Round 60: the PM08 cross-document read is worded as an automated
+  read (engine figure log plus a weekday table); the `uae.md` and
+  `supplier-booking.md` person lines are reworded as the client's
+  approval, the owner's decision on money, and the signatory's
+  signature.
+- Lines that said a person acts (round 58): `uae.md` line 139 (the
+  client's owner
   often approves personally) and `playbooks/supplier-booking.md` line
   11 (a limit holder approves a booking). Both describe the client or
   a booking limit, not a person checking the agency's work, so they
