@@ -2908,3 +2908,16 @@ The owner's words are in
   social media manager with blind answers and independently written
   questions, score strictly, then close every gap and make the packs
   agree. Units WS, WB, WQ and WC in `docs/briefs/round-16.md`.
+
+### 4dr. Work the way a real agency works (owner, 2026-12-11)
+
+- **Owner's words**: "You have to build their workflow the same way a
+  real human marketing agency would operate. So create whatever
+  environment is needed for them to actually do so."
+- **Meaning**: the agents run the rituals and flow of a real agency,
+  not only documents and sign-offs: internal meetings (kick-off,
+  ideas session, creative review, weekly work-in-progress, retro), a
+  quick question to a colleague (consult, round 19), client amend
+  rounds, traffic and capacity, and a standing rhythm per client.
+  The lead builds the environment for this in our own code (4dg).
+  Study and units in `docs/briefs/round-20.md`.
