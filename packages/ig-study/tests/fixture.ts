@@ -77,7 +77,9 @@ export function makeAccount(root: string, handle: string): Fixture {
   let vi = 0;
   let ii = 0;
   for (let n = 0; n < 40; n++) {
-    const takenAt = new Date(Date.UTC(2026, 8, 1) + n * 3 * 86_400_000)
+    // Newest first, as Instagram lists: post 0 is the most recent.
+    const takenAt = new Date(Date.UTC(2026, 7, 1)
+      + (39 - n) * 3 * 86_400_000)
       .toISOString();
     const id = `${handle}_${String(n).padStart(2, "0")}`;
     const base = { id, takenAt, likes: 10 + n, comments: n % 5,

@@ -3,7 +3,15 @@
 Steps 3, 4 and 5 of LEDGER 4ez: study an Instagram account in depth
 (a rival's or the client's own) and report on it.
 
-- `listPosts` pages to the end; a safety cap of 2,000 is reported when
+- The study covers each account's 30 most recent posts by date, reels
+  included (`STUDY_LIMIT`; LEDGER 4ez/4fa, owner 2026-12-11). Pinned
+  posts older than those 30 are left out. `listPosts` with a `limit`
+  pages only until it holds the limit plus 3 extra (room for pinned
+  posts shown first), sorts newest first and keeps the limit. The
+  report says how many posts were studied ("the 30 most recent posts
+  (from ... to ...)", or "all 12 posts" for a smaller account).
+  `studyAccount` takes `limit` to change it. Without a limit
+  `listPosts` pages to the end; a safety cap of 2,000 is reported when
   hit (`capped`), and a repeated cursor stops it (`stalled`).
 - `studyPiece` downloads each media file, watches each video (shots by
   ffmpeg's scene filter, a still per shot plus the first 2 s, loudness

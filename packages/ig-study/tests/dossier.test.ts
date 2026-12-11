@@ -17,7 +17,7 @@ let callsAfterFirst = 0;
 let text1 = "";
 let text2 = "";
 const opts = () => ({ handle: "rivala", role: "rival" as const,
-  workDir: r.work, now: NOW, cap: 15, topics: ["cot"],
+  workDir: r.work, now: NOW, limit: 15, topics: ["cot"],
   dossier: { ratePerSecond: 0.01 } });
 
 beforeAll(async () => {

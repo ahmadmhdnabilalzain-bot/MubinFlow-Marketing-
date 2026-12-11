@@ -30,10 +30,20 @@ Promise<string | null> {
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
+/** Plain statement of how many posts the study covers. */
+export function studied(l: Listing): string {
+  const n = l.posts.length;
+  if (l.all) return `all ${n} post${n === 1 ? "" : "s"}`;
+  const day = (p: Listing["posts"][number]) => p.takenAt.slice(0, 10);
+  const range = n ? ` (from ${day(l.posts[n - 1]!)} to ${day(l.posts[0]!)})`
+    : "";
+  return `the ${n} most recent posts${range}`;
+}
+
 function head(handle: string, role: string, l: Listing, f: Findings) {
   const r = f.rhythm;
   const lines = [`# Instagram study: @${handle} (${role})`, "",
-    `Posts read: ${l.posts.length} in ${l.pages} pages.`];
+    `Posts studied: ${studied(l)}, read in ${l.pages} pages.`];
   if (l.capped) lines.push("**The safety cap was hit: the list is partial.**");
   if (l.stalled) lines.push("**The source repeated a cursor: stopped.**");
   lines.push("", "## Rhythm", "",

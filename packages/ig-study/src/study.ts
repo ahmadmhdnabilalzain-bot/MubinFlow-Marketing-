@@ -5,7 +5,7 @@ import { accountMedians } from "./dossier-parts";
 import type { PieceDossier } from "./dossier-types";
 import { writeDossier } from "./dossier-write";
 import { findings } from "./findings";
-import { listPosts } from "./list";
+import { listPosts, STUDY_LIMIT } from "./list";
 import { dirName, studyPiece } from "./piece";
 import { writeReport, type Account } from "./report";
 import type { Seams } from "./types";
@@ -15,7 +15,9 @@ export interface StudyOptions {
   /** Where files are kept; must be outside git. */
   workDir: string;
   /** Client product words: topics the account may leave unused. */
-  topics?: string[]; now: Date; cap?: number;
+  topics?: string[]; now: Date;
+  /** Most recent posts to study; default STUDY_LIMIT (30). */
+  limit?: number;
   /** Write a dossier per piece; the rate is the estimated cost of one
    * second of film described. Off when absent. */
   dossier?: { ratePerSecond: number };
@@ -23,7 +25,8 @@ export interface StudyOptions {
 
 export async function studyAccount(seams: Seams, o: StudyOptions):
 Promise<Account> {
-  const listing = await listPosts(seams.source, o.handle, o.cap);
+  const listing = await listPosts(seams.source, o.handle,
+    { limit: o.limit ?? STUDY_LIMIT });
   const pieces = [];
   const dossiers: PieceDossier[] = [];
   const medians = accountMedians(listing.posts);

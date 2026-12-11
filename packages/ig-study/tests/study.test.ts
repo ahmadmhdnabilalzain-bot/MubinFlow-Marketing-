@@ -8,7 +8,8 @@ let run: Run;
 beforeAll(async () => {
   const r = rig();
   run = await studyAndReport(r.seams, { handle: "rivala", role: "rival",
-    workDir: r.work, now: NOW, topics: ["crib", "cot", "mattress"] });
+    workDir: r.work, now: NOW, limit: 40,
+    topics: ["crib", "cot", "mattress"] });
 }, 240000);
 
 const piece = (id: string) =>
