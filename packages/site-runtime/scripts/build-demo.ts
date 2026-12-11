@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { pages } from "./demo-pages";
 import { scenePages } from "./demo-scenes";
+import { interactPages } from "./interact-page";
 import { makeGlb } from "./make-glb";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -28,11 +29,13 @@ export async function buildDemo(): Promise<string> {
   await build({
     entryPoints: [join(root, "demo", "main.ts"),
       join(root, "demo", "scenes.ts"),
-      join(root, "demo", "scroll.ts")], outdir: OUT,
+      join(root, "demo", "scroll.ts"),
+      join(root, "demo", "interact.ts")], outdir: OUT,
     bundle: true, format: "esm", splitting: true, minify: true,
     target: "es2022", platform: "browser", logLevel: "error",
   });
-  for (const [n, html] of Object.entries({ ...pages, ...scenePages })) {
+  const all = { ...pages, ...scenePages, ...interactPages };
+  for (const [n, html] of Object.entries(all)) {
     writeFileSync(join(OUT, n), html);
   }
   writeFileSync(join(OUT, "poster.svg"), POSTER);

@@ -43,3 +43,21 @@ near-view loading, pause off screen and a phone budget.
 Real-device frame rates (needs a phone), KTX2 and Draco tooling for
 client models, post-processing, React Three Fiber sections. The demo's
 Arabic lines are layout text; the attested-usage check (4cx) is pending.
+
+## Interaction blocks (`src/interact/`)
+
+Each block has a typed `mount*` function that returns a handle with
+`dispose()`, or `null` when its form does not apply. Each times its own
+frame work against a budget (`budget.ts`) and steps down if a phone is
+slow. Demo: `/interact.en.html` and `/interact.ar.html`.
+
+- `mountCursor` (magnetic targets): none for reduced motion or touch
+  (native cursor stays); coordinates are physical, so RTL is unchanged.
+- `mountHoverDistort`: plain image for reduced motion, touch or no WebGL.
+- `mountPageTransitions`: plain change without support or with reduced
+  motion; slide direction mirrors in RTL.
+- `mountPreloader`: goes at once for reduced motion; locale digits,
+  Arabic-Indic opt-in.
+- `mountSound` (off by default): 44px toggle at the inline end; not drawn
+  without Web Audio.
+- `mountTilt`: flat for reduced motion and touch.
