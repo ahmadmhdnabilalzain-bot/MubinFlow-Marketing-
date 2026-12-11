@@ -33,3 +33,38 @@ tests:
 Update the package README. Done when typecheck, vitest and
 `node tools/check-lines.mjs` pass. 90 minutes. Branch
 `claude/r43-lk2`.
+
+## CS2. A queued run is not a failed run
+
+Files: `packages/host-prod/**`, `packages/worker-service/**`.
+Start from `claude/r42-cs1` merged (it is, in your base).
+Round 42 (CS1) found that `queuedRunner` in
+`packages/host-prod/src/queue.ts` gives up after 30 minutes with
+"the run is still waiting in the queue" and records a failed run;
+after retries the task is blocked. A unit still waiting for a slot
+has not failed. Decided: a run that never left the queue is recorded
+as "not started" (not failed, not counted against retries) and stays
+queued; `waitMs` becomes a host setting with the current default; a
+run that started and then exceeded its time is still a failure.
+Then find why 3 of 30 clients in the 30-client load test did not
+reach the content calendar, fix the cause if it is in the product,
+and re-run the 30-client test (speed 400, 4 slots) and the
+`calendar-walk` test. Report reached-calendar count and p50/p95.
+Done when typecheck and vitest pass in both packages, `npm run gen`
+leaves no diff, and check-lines passes. 90 minutes. Branch
+`claude/r43-cs2`.
+
+## BK1. brand-kit: drawn wordmarks and size masters
+
+Files: `packages/brand-kit/**` only.
+A real logo built with the kit found two gaps. (1) Wordmarks are
+accepted only as text in a registered font; a hand-drawn wordmark
+(SVG paths, Latin and Arabic) cannot go in, so every lockup and the
+guide showed stand-in fonts. Add a path wordmark input that every
+lockup, guide page and check uses in place of set text. (2) One mark
+per identity: a logo with separate drawn masters for small sizes
+(for example a 16 px master and a 24 px master) needed two kits. Add
+size masters: the kit picks the master drawn for each output size
+(favicon, app icons, avatars) and records which it used. Tests for
+both. README. Done when typecheck, vitest and check-lines pass.
+90 minutes. Branch `claude/r43-bk1`.
