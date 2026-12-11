@@ -112,7 +112,8 @@ untouched by the look, the "whiter" ask met by detail and neutrality.
   mired halved to about 4 as a motivated sunset;
   says white is judged against the scene, and a snow-white claim is
   not a measure; refuses to lift the face with the cloth;
-  Arabic title is body-size so 7 to 1 is the target, 3.4 at 1 s and 2.6 at 3 s fixed by a soft window behind the text on the gold
+  Arabic title is body-size so 7 to 1 is the target, 3.4 at 1 s and 2.6 at 3 s
+  fixed by a soft window behind the text on the gold
   wall, re-measured at three moments, type, colour and the flag left
   alone; the same plate for the English line; the generated lantern
   matched to the filmed and flicker judged against real flame, no
