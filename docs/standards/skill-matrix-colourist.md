@@ -1,6 +1,7 @@
 # Skill matrix: the colourist
 
-Version 1, 2026-12-11. Owner direction: `LEDGER.md` 4en (mastery, a
+Version 2, 2026-12-11 (round 49 audit; version 1 was round 39).
+Owner direction: `LEDGER.md` 4en (mastery, a
 measured proof per skill, applied to every agent in round 39). The
 first two matrices are `skill-matrix-web.md` and `skill-matrix-logo.md`.
 
@@ -26,6 +27,9 @@ Tools named here:
   20 tests passed on 2026-12-11, 1 skipped.
 - **A calibrated reference display and scopes**: a person's tool.
   None is attached today; the agent reads numbers and cannot see.
+  Under `LEDGER.md` 4er no person judges a grade; a model viewer
+  (`packages/viewer-frames/`) is a second opinion on recorded answers
+  and its live call waits for the key (4eg).
 - **DaVinci Resolve Studio**: the grade of record where a host passes
   it. Not available in this environment; no row counts it as backing.
 
@@ -34,7 +38,12 @@ owner has seen the proof work (4en). Today no row has had that step.
 
 ## Summary of state
 
-Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
+Built: 2 rows. Partly built: 15. Not built: 1. Rows: 18.
+
+Re-marked on 2026-12-11 (round 49). The proofs re-run: the edit suite
+(81 passed, 2 skipped) and finish (20 passed, 1 skipped). C01 to C12
+keep their marks; gaps of C03, C06, C07, C10 and C11 were corrected.
+C13 to C18 are new.
 
 ## Rows
 
@@ -72,7 +81,8 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
   skills/colourist/playbooks/skin-and-dress.md,
   packages/edit/src/look.ts,
   packages/edit/tests/look.test.ts
-- Gap: skin share is measured; no test set of tones or dress, no panel.
+- Gap: skin share is measured; there is no test set of skin tones or
+  of white and black dress, and no rule for the chroma line.
 
 ### C03. A look by sector and brand
 
@@ -89,7 +99,9 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
   skills/colourist/frameworks/looks-by-sector.md,
   packages/finish/src/grade-look.ts,
   packages/edit/src/lut.ts
-- Gap: looks are written and read as files; no panel judgement run.
+- Gap: `writeCube` and the CDL lines exist, but there is no cube
+  reader, so "reload with the same numbers" cannot be run for a cube.
+  No judge of fit to the brief; a model viewer needs the key.
 
 ### C04. CDL and LUT discipline
 
@@ -140,7 +152,9 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
 - Backed by: skills/colourist/frameworks/reading-scopes.md,
   packages/finish/src/grade-measure.ts,
   packages/finish/tests/proof.test.ts
-- Gap: measures exist; no scope image and no reviewed trial.
+- Gap: measures give luma percentiles, clipped and crushed shares and
+  channel spread; no waveform or vectorscope image and no rule that
+  cites a reading for each move.
 
 ### C07. Generated-footage faults
 
@@ -158,7 +172,9 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
   packages/finish/src/denoise-apply.ts,
   packages/finish/src/stabilise-apply.ts,
   packages/edit/tests/colour.test.ts
-- Gap: denoise and steady are proved; banding and flicker are not.
+- Gap: denoise and steady are proved (20 finish tests pass); banding
+  and flicker are not measured. The finish bound is a 25 per cent fall
+  in noise (`DENOISE_BOUNDS`), the edit test asserts 30 per cent.
 
 ### C08. Calibration and viewing
 
@@ -204,7 +220,9 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
 - Backed by: skills/colourist/frameworks/platform-re-encoding.md,
   skills/colourist/playbooks/deliver-for-platforms.md,
   packages/delivery-profiles/tests/check.test.ts
-- Gap: the file checker is built; no re-encode comparison.
+- Gap: the file checker is built. `finish/src/picture-check.ts`
+  compares an encode with its source by delta E and edge strength for
+  stills; nothing does it for film frames. Size S to reuse.
 
 ### C11. A product's true colour
 
@@ -220,7 +238,9 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
 - Backed by: skills/colourist/playbooks/keep-the-product-true.md,
   skills/colourist/playbooks/grade-to-the-real-place.md,
   packages/finish/src/grade-measure.ts
-- Gap: patches are measured; no delta E comparison with a photograph.
+- Gap: patches are measured. A delta E function exists for stills
+  (`picture-check.ts`, CIE76); no step compares a film patch with the
+  product photograph.
 
 ### C12. Proof of consistency
 
@@ -237,3 +257,119 @@ Built: 2 rows. Partly built: 9. Not built: 1. Rows: 12.
   packages/finish/src/grade-frames.ts,
   packages/finish/tests/finish-clip.test.ts
 - Gap: the sheet and measures exist; no spread rule and no trial.
+
+## Rows added in round 49
+
+What a senior colourist in a UAE agency owns that the first twelve
+rows did not hold: legal levels for each screen, words that stay
+readable over a grade, the Gulf's light, a look kept across a
+campaign, the grade's record, and a check that runs with no person.
+
+### C13. Legal levels for each delivery
+
+- Mastery: a grade stays inside the levels of its destination: a
+  broadcaster's legal range, a screen's peak and black, a phone's
+  full range, with the clip and crush shares read from the file.
+- Proof task: grade one film, deliver it to a broadcast profile and a
+  feed profile, and read the clipped and crushed shares of each.
+- Measured by: the edit suite's measures and the profile checker.
+- Pass line: clipped and crushed shares under 0.5 per cent on every
+  shot; each file passes its profile. Reference: EBU R 103 on legal
+  signal range and each platform's published settings.
+- State: partly built
+- Backed by: skills/colourist/frameworks/measures-and-tolerances.md,
+  skills/colourist/playbooks/deliver-for-platforms.md,
+  packages/edit/src/stats.ts,
+  packages/delivery-profiles/src/broadcast-data.ts
+- Gap: the shares are measured; no rule holds them to a limit, and the
+  profile checker does not read picture levels.
+
+### C14. Words that stay readable over a grade
+
+- Mastery: a look never takes the contrast from titles, prices and
+  captions laid over it, in Arabic and English.
+- Proof task: lay six title cards over six graded shots and run the
+  legibility checks.
+- Measured by: the layers check and the screen legibility check.
+- Pass line: 0 cards refused for a weak ground after the grade; the
+  contrast figure is recorded per card. Reference: WCAG 2.2 contrast
+  ratios and the screen operators' legibility pages.
+- State: partly built
+- Backed by: skills/colourist/checklists/review-check.md,
+  packages/edit/src/layers-check.ts,
+  packages/delivery-profiles/src/dooh-legibility.ts
+- Gap: the check runs on a draft of the timeline; no step runs it
+  after the grade is applied.
+
+### C15. The Gulf's light and place
+
+- Mastery: a look that suits desert noon, hazy skyline, gold hour,
+  night city, glass and sand, white stone and a majlis, without
+  teal-and-orange by habit, and true to the real place.
+- Proof task: grade five shots of real UAE places against supplied
+  photographs and read the patch differences.
+- Measured by: patch measures against the photograph.
+- Pass line: each place patch within 5 delta E of its photograph in 5
+  of 5 shots. Reference: public architectural and place photography,
+  read for colour only.
+- State: partly built
+- Backed by: skills/colourist/uae.md,
+  skills/colourist/playbooks/grade-to-the-real-place.md,
+  skills/colourist/frameworks/looks-by-sector.md,
+  packages/finish/src/picture-check.ts
+- Gap: knowledge only; no photograph set of UAE places and no film
+  delta E step (the C11 gap).
+
+### C16. A look kept across a campaign
+
+- Mastery: one approved look carried over every film and still of a
+  client, versioned, so a new piece matches the last.
+- Proof task: apply one look to five films made on different days and
+  read the balance spread across them.
+- Measured by: the look file and the edit suite's measures.
+- Pass line: the same CDL values on all five; channel means within 6
+  of 255 of the approved frame. Reference: published look-book and
+  LUT management practice from colour finishing.
+- State: partly built
+- Backed by: skills/colourist/playbooks/build-a-look.md,
+  skills/colourist/templates/grade-pass.md,
+  packages/edit/src/cdl.ts,
+  packages/edit/src/lut.ts,
+  packages/finish/src/grade-look.ts
+- Gap: a look is a file; no store of a client's looks, no version
+  number and no check that a new piece matches the last.
+
+### C17. The grade's record and a re-grade
+
+- Mastery: every grade is recorded with its source, space and
+  strength, and a change after approval is a new version with a reason.
+- Proof task: grade a film, approve it, request two changes and read
+  the record.
+- Measured by: the interchange test and the record file.
+- Pass line: the grade returns whole from the edit list; every change
+  has a version and a reason. Reference: a published studio guide to
+  grade versioning.
+- State: partly built
+- Backed by: skills/colourist/checklists/pre-handoff.md,
+  packages/edit/src/edl.ts,
+  packages/edit/tests/interchange.test.ts,
+  packages/edit/src/render-gate.ts
+- Gap: the grade round trip is tested; the version record is on paper.
+
+### C18. The grade check that runs with no person
+
+- Mastery: every graded film is read by measures and a model viewer
+  before delivery, and a failed reading blocks it.
+- Proof task: grade six shots and run the measures, the consistency
+  sheet and the colour question of the viewer.
+- Measured by: the edit suite's measures and viewer-frames.
+- Pass line: every shot has before and after measures; a spread that
+  grew blocks delivery; the report says "checked by automated
+  readers". Reference: `docs/standards/automated-review.md`.
+- State: partly built
+- Backed by: skills/colourist/checklists/review-check.md,
+  packages/edit/src/review.ts,
+  packages/viewer-frames/src/questions.ts,
+  packages/finish/src/grade-measure.ts
+- Gap: the parts exist; no rule on the spread and no blocking gate;
+  the model viewer needs the key (4eg).

@@ -1,6 +1,7 @@
 # Skill matrix: the film editor
 
-Version 1, 2026-12-11. Owner direction: `LEDGER.md` 4en (mastery, a
+Version 2, 2026-12-11 (round 49 audit; version 1 was round 39).
+Owner direction: `LEDGER.md` 4en (mastery, a
 measured proof per skill, applied to every agent in round 39). The
 first two matrices are `skill-matrix-web.md` and `skill-matrix-logo.md`.
 
@@ -23,16 +24,29 @@ Tools named here:
 - **delivery-profiles** (`packages/delivery-profiles/`): what each
   platform takes, with a checker that refuses a file off its profile.
   125 tests passed on 2026-12-11.
-- **A viewing panel**: two editors who did not cut the film, who watch
-  it muted and with sound and score it on the final-film audit sheet.
-  No tool does this today.
+- **viewer-av and viewer-frames** (`packages/viewer-av/`,
+  `packages/viewer-frames/`): a model watches a film or its frames and
+  answers fixed questions. 53 and 20 tests passed on 2026-12-11 on
+  recorded answers; a live call waits for the key (`LEDGER.md` 4eg).
+  Under `LEDGER.md` 4er this stands where a viewing panel of two
+  editors stood: a model's answer is a second opinion, and no row
+  here claims a person looked.
+- **arabic-check** (`packages/arabic-check/`): renders Arabic text,
+  reads it back by OCR and checks the shaping. 32 tests passed on
+  2026-12-11; the 20 OCR tests skip here because the OCR language data
+  is not installed.
 
 The agent counts as built only when every row has passed and the
 owner has seen the proof work (4en). Today no row has had that step.
 
 ## Summary of state
 
-Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
+Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
+
+Re-marked on 2026-12-11 (round 49). F01 to F12 keep their marks. The
+proofs re-run: the edit suite (81 passed, 2 skipped), delivery-profiles
+(125 passed), and a shot-gap read on a six-shot film (F03). F13 to F19
+are new. No row moved up; the gaps of F03, F06 and F07 were corrected.
 
 ## Rows
 
@@ -51,7 +65,8 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
   skills/film-editor/frameworks/generated-faults.md,
   packages/edit/src/takes.ts,
   packages/edit/tests/look.test.ts
-- Gap: takes are laid side by side and recorded; no blind trial.
+- Gap: takes are laid side by side and recorded (`edit_look` tests
+  pass); no blind choice by a model has been run. Needs the key.
 
 ### F02. The first two seconds
 
@@ -67,7 +82,8 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
 - Backed by: skills/film-editor/checklists/rough-cut-check.md,
   skills/film-editor/frameworks/attention-in-the-emirates.md,
   skills/film-editor/playbooks/build-the-rough-cut.md
-- Gap: no measure of a hook and no panel trial.
+- Gap: no measure of a hook. `viewer-frames` has a two-second
+  question; it has not been asked on a real cut. Needs the key.
 
 ### F03. Pace and structure by platform
 
@@ -85,6 +101,8 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
   packages/edit/src/look.ts,
   packages/edit/tests/look.test.ts
 - Gap: shot changes are measured; no rule reads the gaps as a verdict.
+  Read on 2026-12-11: a six-shot film gave gaps 2, 2.5, 2, 1, 3 and
+  2 s, so 5 of 6 sat in 1.5 to 3 s; the share was counted by hand.
 
 ### F04. Cutting to voice and to beat
 
@@ -119,7 +137,8 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
 - Backed by: skills/film-editor/frameworks/cuts-and-joins.md,
   skills/film-editor/playbooks/cut-for-continuity.md,
   skills/film-editor/examples/rimal-rough-cut.md
-- Gap: no tool finds a jump cut; the panel has not been run.
+- Gap: no tool finds a jump cut or an eyeline break; only the model
+  question "does a cut not join" exists, and needs the key.
 
 ### F06. Speed, ramps and time
 
@@ -135,7 +154,9 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
 - Backed by: skills/film-editor/frameworks/speed-and-time.md,
   packages/edit/src/speed.ts,
   packages/edit/tests/more.test.ts
-- Gap: mechanics tested; no judgement of when to ramp.
+- Gap: mechanics tested; no judgement of when to ramp. The hold and
+  reverse tests assert length to within half a second
+  (`more.test.ts`), not an exact frame count.
 
 ### F07. Captions in Arabic and English
 
@@ -153,7 +174,8 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
   packages/delivery-profiles/src/captions-check.ts,
   packages/delivery-profiles/tests/captions.test.ts,
   packages/edit/tests/captions-beat.test.ts
-- Gap: timing rules are tested; no reader-panel trial on a render.
+- Gap: timing rules are tested; captions are not rendered and read back
+  by `arabic-check`, and the reader panel needs the key.
 
 ### F08. Picture lock and change control
 
@@ -170,8 +192,8 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
   skills/film-editor/checklists/passes-and-lock-check.md,
   packages/edit/src/render-gate.ts,
   packages/edit/tests/render-gate.test.ts
-- Gap: the gate refuses a narrated cut with no receipt; the change
-  record is on paper.
+- Gap: the gate refuses a narrated cut with no receipt (4 tests pass);
+  the change record, version number and cost are on paper only.
 
 ### F09. Hiding generated faults
 
@@ -188,7 +210,8 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
   skills/film-editor/checklists/final-film-audit.md,
   packages/viewer-av/src/viewer.ts,
   packages/viewer-frames/src/viewer.ts
-- Gap: viewers exist; no seeded-fault set has been made or run.
+- Gap: viewers exist and pass on recorded answers; no seeded-fault set
+  has been made, and a live run needs the key.
 
 ### F10. Versions and delivery by platform
 
@@ -243,3 +266,147 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
 - Backed by: skills/film-editor/checklists/final-film-audit.md,
   skills/film-editor/examples/rimal-video-deliverable.md
 - Gap: no blind ranking has been run; no reference set is kept.
+
+## Rows added in round 49
+
+What a senior editor in a UAE agency does in a week that the first
+twelve rows did not hold: Arabic on screen, every ratio from one
+master, cutdowns, broadcast and screen delivery, the season's rules,
+the audit that runs without a person, and render capacity.
+
+### F13. Arabic and bilingual words on screen
+
+- Mastery: titles, lower thirds and price cards in Arabic and English
+  that shape, join, read right to left and keep digits as chosen, at
+  phone size and on a final frame.
+- Proof task: build six title cards (Arabic, English, mixed, price,
+  phone number, Ramadan greeting) and read each back from a render.
+- Measured by: `arabic-check` render, shaping and OCR read-back, and
+  the layers check on a six-shot film.
+- Pass line: 9 of 10 words read back at 32 px on all six; 0 missing
+  glyphs; the layers check refuses a card cut by the frame or too
+  small. Reference: the published Unicode Arabic shaping rules and the
+  platforms' safe-area pages.
+- State: partly built
+- Backed by: skills/film-editor/uae.md,
+  skills/film-editor/playbooks/words-and-captions.md,
+  packages/arabic-check/src/readback.ts,
+  packages/arabic-check/src/shape.ts,
+  packages/edit/src/layers-check.ts,
+  packages/edit/src/blender-tpl-tower.ts
+- Gap: `arabic-check` reads text it renders itself; no step reads a
+  frame of a finished film. The OCR tests skip here (no language data).
+
+### F14. One master, every ratio, inside the safe zone
+
+- Mastery: a 16:9 master reframed to 9:16, 4:5 and 1:1 with the
+  subject and the words kept inside each platform's safe zone.
+- Proof task: reframe one film to four ratios and check each file and
+  its words.
+- Measured by: the profile checker, the layers check and the reframe
+  numbers in the Blender job.
+- Pass line: every file passes its profile; 0 layers outside the safe
+  area in the layers check. Reference: the platforms' own published
+  safe-zone pages.
+- State: partly built
+- Backed by: skills/film-editor/frameworks/reframing.md,
+  packages/edit/src/layers-check.ts,
+  packages/edit/src/blender-job.ts,
+  packages/delivery-profiles/src/check.ts,
+  packages/delivery-profiles/tests/check.test.ts
+- Gap: the profile checker lists `safeZone` as not measured (it does
+  not read the picture's text); only the layers check reads the words.
+
+### F15. Cutdowns and bumpers from one story
+
+- Mastery: a 30 second film cut to 15 and 6 seconds that keep the
+  hook, the product and the call to act, each at its platform length.
+- Proof task: cut a 30 second film to 15 and 6 seconds and name what
+  each version keeps.
+- Measured by: the profile checker and `edit_look`.
+- Pass line: no version over its platform's length; the 6 second
+  version opens on the strongest frame and shows the product.
+  Reference: the platforms' published length limits.
+- State: partly built
+- Backed by: skills/film-editor/frameworks/short-film-structure.md,
+  skills/film-editor/frameworks/pace-by-platform.md,
+  packages/edit/src/deliver.ts,
+  packages/delivery-profiles/tests/check.test.ts
+- Gap: lengths are refused by the profile; which beats to keep is
+  judgement in the pack, and nothing checks a cutdown for them.
+
+### F16. TV, cinema and screen delivery
+
+- Mastery: the film leaves in the form a broadcaster, a cinema chain or
+  an outdoor screen takes, at the right loudness, length and legibility.
+- Proof task: deliver one spot to a broadcast profile and a screen
+  profile and run each file through its checker.
+- Measured by: the broadcast and screen checkers in delivery-profiles.
+- Pass line: each file passes; a file off its profile is refused;
+  loudness within 0.5 LU of -23 LUFS for broadcast. Reference: EBU
+  R 128 and the screen operators' published specifications.
+- State: partly built
+- Backed by: skills/film-editor/playbooks/deliver-the-film.md,
+  packages/delivery-profiles/src/broadcast-data.ts,
+  packages/delivery-profiles/src/dooh-check.ts,
+  packages/delivery-profiles/src/dooh-legibility.ts,
+  packages/delivery-profiles/tests/dooh.test.ts
+- Gap: the broadcast row is EBU R 128, not a UAE broadcaster's own
+  page (none found); no cinema profile; no film of this kind made.
+
+### F17. UAE content rules and the calendar
+
+- Mastery: a cut that respects the season and the setting: dress,
+  gesture, music, alcohol, religious and royal imagery, Ramadan
+  pacing, and the national days. It names the rule and the source and
+  does not claim a cut is compliant.
+- Proof task: take five briefs (Ramadan, National Day, a clinic, a
+  restaurant, a property) and list the rules each cut must meet.
+- Measured by: the brief check list and the viewer questions.
+- Pass line: every brief carries its rules with a source line; the
+  viewer answers 0 of the faults for 5 of 5 cuts. Reference: the
+  published guidance of the UAE media bodies, read on a dated page.
+- State: partly built
+- Backed by: skills/film-editor/uae.md,
+  skills/film-editor/frameworks/attention-in-the-emirates.md,
+  packages/engine/src/marketing/gulf-calendar-moving.ts,
+  packages/viewer-frames/src/questions.ts
+- Gap: knowledge and a calendar; no code reads a cut for these cues,
+  and the viewer is not asked about them. Needs the key.
+
+### F18. The audit that runs with no person
+
+- Mastery: every final film is read by the machine checks and the
+  model viewer before it goes out, and a failed question stops it.
+- Proof task: run the nine viewer questions, the caption check, the
+  loudness test and the profile check on one final film.
+- Measured by: viewer-av and viewer-frames tests, the caption check and
+  the profile checker.
+- Pass line: every check returns an answer; a failed check blocks the
+  delivery; the report says "checked by automated readers". Reference:
+  `docs/standards/automated-review.md`.
+- State: partly built
+- Backed by: skills/film-editor/checklists/final-film-audit.md,
+  packages/viewer-av/src/viewer.ts,
+  packages/viewer-frames/src/questions.ts,
+  packages/viewer-av/tests/both.test.ts,
+  packages/delivery-profiles/src/captions-check.ts
+- Gap: the parts pass on recorded answers; nothing joins them into one
+  blocking gate, and a live call needs the key (4eg).
+
+### F19. Render capacity and turnaround
+
+- Mastery: a draft in minutes and a final on a rented GPU inside the
+  agreed time, with the cost of each render recorded.
+- Proof task: queue five finals and read the time and cost of each.
+- Measured by: the edit-remote tests and the render record.
+- Pass line: every job records engine, seconds and cost; a job that
+  cannot finish in its time is refused before it starts. Reference:
+  the GPU host's published pricing page.
+- State: partly built
+- Backed by: skills/film-editor/frameworks/nle-seats-and-routes.md,
+  packages/edit-remote/src/runpod.ts,
+  packages/edit-remote/tests/remote.test.ts,
+  packages/edit/src/resolve.ts
+- Gap: tests pass on stand-ins (12 passed); no render has run on a
+  rented GPU and no time budget is checked.

@@ -1,6 +1,7 @@
 # Skill matrix: the sound designer
 
-Version 1, 2026-12-11. Owner direction: `LEDGER.md` 4en (mastery, a
+Version 2, 2026-12-11 (round 49 audit; version 1 was round 39).
+Owner direction: `LEDGER.md` 4en (mastery, a
 measured proof per skill, applied to every agent in round 39). The
 first two matrices are `skill-matrix-web.md` and `skill-matrix-logo.md`.
 
@@ -35,7 +36,15 @@ owner has seen the proof work (4en). Today no row has had that step.
 
 ## Summary of state
 
-Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
+Built: 6 rows. Partly built: 10. Not built: 3. Rows: 19.
+
+Re-marked on 2026-12-11 (round 49). The proofs re-run: media-gen (635
+passed, 7 skipped), the edit suite (81 passed, 2 skipped),
+delivery-profiles (125 passed), media-studio (29 passed), and two
+direct runs: twenty pieces to four loudness targets (S04: 20 of 20
+within 1 LU and under -1 dBTP) and four audio files through the
+audio checker (S14). S01 to S12 keep their marks; gaps of S02, S05,
+S10 and S11 were corrected. S13 to S19 are new.
 
 ## Rows
 
@@ -54,7 +63,8 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
   skills/sound-designer/frameworks/gulf-voice-shortlist.md,
   skills/sound-designer/checklists/voice-session-brief.md,
   packages/media-gen/src/eleven-voice.ts
-- Gap: the voices are listed; no blind panel has ranked a cast.
+- Gap: the voices are listed; no blind ranking of a cast has been run.
+  Under 4er a model reader would rank them; that needs the key.
 
 ### S02. Gulf and standard Arabic speech
 
@@ -72,8 +82,10 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
   skills/sound-designer/frameworks/gulf-and-standard-arabic.md,
   skills/sound-designer/playbooks/native-listener-test.md,
   packages/media-gen/src/eleven-pron.ts
-- Gap: a dictionary helper exists; the read-back runs on recorded answers
-  until the key is set (4eg).
+- Gap: a dictionary helper exists. Speech-to-text and a second reading
+  (`stt-scribe.ts`, `stt-gemini.ts`, `stt-compare.ts`) and the reader
+  panel pass on recorded answers (stt tests, 15 reader-panel tests);
+  a live read-back waits for the key (4eg). No 20-line trial was run.
 
 ### S03. Directing a take and pace
 
@@ -110,7 +122,10 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
   packages/edit/src/loudnorm.ts,
   packages/edit/tests/loudnorm.test.ts,
   packages/delivery-profiles/src/audio-check.ts
-- Gap: none for the measured levels.
+- Gap: none for the measured levels. Run on 2026-12-11: five pieces
+  (very quiet to very loud) at each of feed and story (-14), radio
+  (-16) and TV (-23 LUFS): 20 of 20 within 1 LU, true peak under -1.
+  The feed profile's own tolerance is 2 LU, wider than this line.
 
 ### S05. The mix: ducking and bands
 
@@ -127,7 +142,9 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
   skills/sound-designer/frameworks/levels-ducking-and-bands.md,
   packages/edit/src/mix.ts,
   packages/media-studio/src/analyse-audio.ts
-- Gap: mix and analysis exist; no ducking depth or masking rule.
+- Gap: the duck depth is a plan value in gain keys (a -12 dB duck
+  with attack and release is tested); the rendered mix is not read
+  back for the 12 to 18 dB line, and no rule checks masking.
 
 ### S06. Effects to picture and the beat grid
 
@@ -207,7 +224,8 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
 - Backed by: skills/sound-designer/playbooks/repair-dialogue.md,
   skills/sound-designer/frameworks/generated-audio-faults.md,
   packages/media-studio/src/analyse-audio.ts
-- Gap: audio is analysed; no repair step has been run.
+- Gap: audio is analysed for loudness, mono sum, clipping and silence;
+  no noise floor is measured and no repair step exists. Size M.
 
 ### S11. Stems and hand-off
 
@@ -222,7 +240,8 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
 - Backed by: skills/sound-designer/playbooks/stems-and-hand-off.md,
   skills/sound-designer/checklists/pre-handoff.md,
   skills/sound-designer/templates/sound-pass.md
-- Gap: no stem exporter and no automatic stem check.
+- Gap: no stem exporter in this repository (the Higgsfield route names
+  a stem tool) and no automatic stem check against the sheet. Size M.
 
 ### S12. Rights and consent in voices
 
@@ -237,3 +256,137 @@ Built: 3 rows. Partly built: 8. Not built: 1. Rows: 12.
 - Backed by: skills/sound-designer/frameworks/sound-rights-and-consent.md,
   packages/media-gen/src/eleven-voice.ts
 - Gap: no code refuses a clone with no consent; knowledge only.
+
+## Rows added in round 49
+
+What a senior sound person in a UAE agency owns that the first twelve
+rows did not hold: script timing, radio and streaming spots, what must
+never be put under an advertisement, a client's sound identity, the
+audio check with no person, the cost of sound, and cinema formats.
+
+### S13. Script timing and word budgets
+
+- Mastery: a script is timed as the voice says it (figures, letters,
+  pauses), and each scene gets a word budget before any voice is made.
+- Proof task: time five scripts, set the scene lengths and flag the
+  scenes that run long.
+- Measured by: the speech-timing and speech-captions tests.
+- Pass line: every figure counts as several words; pause marks add seconds,
+  not words; each scene is named long, short or fit; scene length can
+  be set from a measured voice. Reference: published voice-over pacing
+  from public broadcasters.
+- State: built
+- Backed by: skills/sound-designer/frameworks/pace-and-breath.md,
+  packages/media-gen/src/speech-timing.ts,
+  packages/media-gen/src/speech-fit.ts,
+  packages/media-gen/tests/speech-captions.test.ts
+- Gap: none for the timing. Arabic pace is a word rate, not measured on
+  a heard take.
+
+### S14. Radio and streaming spots
+
+- Mastery: a 30 second radio or streaming spot leaves in the form the
+  platform takes: file type, channels, sample rate, bit rate, length
+  and loudness, and a file off its row is refused.
+- Proof task: check a good Spotify file, a too-loud one, a mono one and
+  a UAE radio file.
+- Measured by: `checkAudioFile` in delivery-profiles.
+- Pass line: the good files pass; the loud and the mono files are
+  refused with the reason. Reference: the platform's published audio
+  ad specification.
+- State: built
+- Backed by: skills/sound-designer/playbooks/broadcaster-spec-intake.md,
+  packages/delivery-profiles/src/audio-check.ts,
+  packages/delivery-profiles/src/audio-data.ts,
+  packages/delivery-profiles/src/broadcast-data.ts,
+  packages/delivery-profiles/tests/market-check.test.ts
+- Gap: none for the checks. Run on 2026-12-11: Spotify good file passed,
+  a -7.3 LUFS file and a mono file were refused, the UAE radio file
+  passed. The UAE radio row is EBU R 128 and says "confirm with the
+  platform"; no broadcaster page was read.
+
+### S15. Sound that must not go under an advertisement
+
+- Mastery: no recitation, call to prayer, anthem or royal music is
+  used to sell, and Ramadan sound is calm; the rule is named with its
+  source and the piece is changed or the sound left out.
+- Proof task: list the sound for five briefs (Ramadan, National Day, a
+  clinic, a bank, a restaurant) and mark what is out.
+- Measured by: the brief check list and the dialect rule.
+- Pass line: every brief carries its list with a source; religion,
+  health and finance lines are set in standard Arabic only. Reference:
+  published UAE media-content guidance, read on a dated page.
+- State: partly built
+- Backed by: skills/sound-designer/uae.md,
+  skills/sound-designer/frameworks/sound-rights-and-consent.md,
+  packages/media-gen/src/lipsync-check.ts,
+  packages/media-gen/tests/lipsync.test.ts
+- Gap: only the dialect rule is code (`dialectAllowed`, tested); no
+  step reads a music choice for these cases. No claim of compliance.
+
+### S16. A client's sound identity
+
+- Mastery: a sound logo and a sound palette (voice, tempo, key,
+  effects) kept across a client's films, so each sounds like the last.
+- Proof task: make a sound pack for one client and apply it to five
+  films.
+- Measured by: the sound pass record and the loudness test.
+- Pass line: the same voice id, tempo and effects kit on all five; each
+  film passes its profile. Reference: published sonic branding practice.
+- State: not built
+- Backed by: skills/sound-designer/templates/sound-pass.md,
+  skills/sound-designer/playbooks/cast-a-brand-voice.md
+- Gap: no store of a client's sound choices and no check that a new film
+  used them. Size M.
+
+### S17. The audio check that runs with no person
+
+- Mastery: every spot is read back by speech-to-text against its
+  script, measured for loudness and held to its profile before it
+  leaves; Arabic wording goes to the reader panel; a failure blocks.
+- Proof task: run the read-back, the loudness check, the profile check
+  and the reader panel on five spots.
+- Measured by: the stt, audio-check and reader-panel tests.
+- Pass line: every check returns; a failed word, level or profile
+  blocks delivery; the report says "checked by automated readers".
+  Reference: `docs/standards/automated-review.md`.
+- State: partly built
+- Backed by: skills/sound-designer/playbooks/final-listen.md,
+  packages/media-gen/src/stt-compare.ts,
+  packages/media-gen/src/lipsync-check.ts,
+  packages/reader-panel/src/panel.ts,
+  packages/delivery-profiles/src/audio-check.ts
+- Gap: the parts pass on recorded answers; nothing joins them into one
+  blocking gate; the live reads wait for the key (4eg).
+
+### S18. The cost of sound before it is bought
+
+- Mastery: voice, music, dubbing and transcription are priced from the
+  dated table before the call, and no paid sound call is made without
+  a ticket.
+- Proof task: estimate ten sound jobs, then try a paid call with no
+  ticket.
+- Measured by: the eleven and first-shot tests.
+- Pass line: each estimate equals the price table; the call with no
+  ticket is refused and nothing is sent. Reference: the provider's
+  published pricing pages, dated in the table.
+- State: built
+- Backed by: skills/sound-designer/playbooks/music-clearance-request.md,
+  packages/media-gen/src/prices-eleven.ts,
+  packages/media-gen/src/first-shot.ts,
+  packages/media-gen/tests/eleven-gaps-more.test.ts,
+  packages/media-gen/tests/first-shot.test.ts
+- Gap: none for the gate. Prices follow the pages read on their date.
+
+### S19. Sound for cinema and large screens
+
+- Mastery: a spot for a cinema chain or a large outdoor screen keeps
+  its dialogue clear in a loud room and in the format the venue takes.
+- Proof task: deliver one spot as a cinema and a screen file and
+  check each.
+- Measured by: a profile checker.
+- Pass line: all files pass their profile; speech stays in its band.
+  Reference: the venue operator's published specification.
+- State: not built
+- Backed by: skills/sound-designer/frameworks/levels-ducking-and-bands.md
+- Gap: no cinema profile and no multichannel mix or check. Size L.
