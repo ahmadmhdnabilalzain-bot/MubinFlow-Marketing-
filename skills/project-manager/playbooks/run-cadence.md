@@ -13,6 +13,11 @@ it creates), `content-calendar` (publish dates) and `client-update`
 
 ## Daily check (about 15 minutes, 09:00 Gulf Standard Time)
 
+Start from the hot list, the host's one page of open tasks across
+your clients: blocked tasks first with their reason, then by due
+date, then the client's status colour, then age. The host writes it;
+you do not. Weekly planning starts from it too.
+
 1. **Today's due list**: tasks due today and tomorrow with state.
    Done when each has an owner confirmation or an alert.
 2. **Age scan**: items older than the 85th percentile for their
