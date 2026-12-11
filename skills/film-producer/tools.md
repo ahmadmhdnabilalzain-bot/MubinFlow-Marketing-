@@ -1,3 +1,95 @@
 # Tools
 
-Being written in round 62.
+Verified: 2026-12-11
+
+What the Producer-Director reads, what it plans around, and what each
+tool lets a program do. The producer orders no paid call: the
+`generation-specialist` and the host run them after sign-off. This file
+records what a plan must know of each tool so a shot row is possible.
+
+## The generation interface (Higgsfield)
+
+- Use: the main route for footage. The plan reads the model list for
+  each shot's duration range, ratios and reference caps, then names a
+  model per row. The facts and the date are in
+  `generation-specialist`, `frameworks/model-facts.md` (a snapshot:
+  re-read before you size a plan). The API, idempotency keys, limits
+  and retention are in `generation-specialist`, `tools.md`.
+- Settings that matter for a plan: a clip's length range (Seedance 2.5
+  and Kling 4.0 run 3 to 30 s; Veo 3.1 runs 4, 6 or 8 s and only 16:9
+  and 9:16), the resolution, the references allowed, and whether audio
+  is made with the picture (model-facts, 2026-12-10).
+- Limits: one clip is one take. A frame is the model's own ratio. A
+  Scope 2.39:1 frame is cut from a 16:9 frame: 1920 wide gives 803
+  high, 74 per cent of the pixels [judgment], so plan the safe area
+  in the shot row. A face, lettering and a logo are not held.
+- Pitfall: planning to a model that has changed. A model's absence from
+  the snapshot is not proof it is gone; the host's purpose line wins.
+
+## Blender (previs and the finishing engine)
+
+- Use: greybox previs: simple blocks, a camera set to a real focal
+  length and a depth of field, and the move [S10]. The result is a
+  frame or a short reference video the generation-specialist may use
+  for camera and layout (`generation-specialist`,
+  `frameworks/film-lessons.md`, section 1). Blender is also the
+  finishing engine (`blender` pack; `film_finish`).
+- Settings that matter: the camera's focal length in mm or its field
+  of view, its focal point and aperture for depth of field, the
+  render resolution matching the look block's ratio [S10].
+- Limits: a greybox shows layout, never the look; do not send it as a
+  look reference. A reference video copies bodies as well as the
+  camera: use flat labelled stand-ins.
+- Pitfall: setting focal length in the greybox that the model cannot
+  honour; the prompt carries the lens as words
+  (`generation-specialist`, `camera-and-motion-words.md`).
+
+## FFmpeg and probes
+
+- Use: free local checks on a made clip: size, rate, length, audio
+  levels, and a quick animatic of the shot order (`xfade`, `scale`,
+  `pad`) [S9]. The `loudnorm` and `ebur128` filters measure loudness
+  by the ITU algorithm [S9][S8].
+- Limits: FFmpeg is the edit suite's draft engine only (LEDGER 4av);
+  the finished cut and grade are made in the finishing engine.
+- Pitfall: reading a measure as a target. The target is the profile's
+  or the exhibitor's, not the tool's default.
+
+## The edit suite and the cost sheet
+
+- `packages/edit`: the timeline as a document, shots, takes, beats,
+  conform and mix, with a draft render and a final. Use: the plan's
+  edit list and beat grid are written for it, so the Film Editor
+  cuts to the plan.
+- `packages/spec-cost`: from a spec to a shot list, takes and a cost
+  sheet. Use: coverage ratios (hero and product 3:1, people 4:1,
+  plates 2:1) over a first-pass aim of 0.9, and the price as cost
+  times 5. A shot over 8 s is cut into clips first. The plan quotes
+  these rules; it never invents a price (the host's estimate does).
+- `packages/delivery-profiles`: each destination's size, rate and
+  loudness as data, and the file checker. The plan names a profile
+  id, never a copied figure.
+- `packages/beat-gate`: the check that a piece beats the client's own
+  and the rivals' work; it applies to the social workflow's pieces.
+
+## The finishing and mixing tools
+
+- Grade and cinema master: the `colourist` pack (DaVinci Resolve where
+  the host passes it; Blender by default). A cinema master is its own
+  render (`cinema-and-hdr-finishing.md`).
+- Sound: the `sound-designer` pack; `packages/audio-check` reads a
+  voice back against its script and measures loudness against the
+  profile's target. A DCP's picture is JPEG 2000 and its audio 24-bit
+  PCM [S5]; the Film Editor builds the package.
+- Pitfall: a plan that makes the cinema file first and the social
+  versions from it: the social versions are made from the master at
+  the destination's size.
+
+## What no tool does for the plan
+
+- It does not tell you what the audience should feel. That is the log
+  line and the three acts.
+- It does not make a model hold a face, lettering or a logo. Change
+  the route to film or composite before sign-off.
+- It does not clear a film, a track or a face. The rights table and
+  the client's release do (LEDGER 4a).
