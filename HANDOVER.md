@@ -12,12 +12,12 @@
   `docs/handover/2026-12-06-session-summary.md` (the conversation so
   far, the owner's turn on media, what is in flight);
   `LEDGER.md` (every owner decision; later sections override
-  earlier ones; 4em to 4eq are the newest);
+  earlier ones; 4er to 4ew are the newest);
   `docs/briefs/s3-media-in-flight.md`.
 - The integration branch is `claude/gallant-ptolemy-ow2xx9`. `main` holds
   the work: the lead opens a pull request from the integration
   branch and merges it once its own checks and the pull request's
-  quick check pass (`LEDGER.md` 4bb, 4co). Pull request 9 is the
+  quick check pass (`LEDGER.md` 4bb, 4co). Pull request 10 is the
   next one; after a merge the integration branch is moved forward
   to `main`.
 - The way of working is in `CLAUDE.md`: a lead session plans, briefs,
@@ -166,6 +166,47 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ## Next step
 
+**STATE AT 2026-12-11, MIDDAY. This block overrides everything
+below where they differ.**
+
+- Owner decisions 4er to 4ew: no people in the loop, checked by
+  automated readers only (4er); Fable makes client work, builders run
+  on Sonnet (4es), and Fable runs only where pictures are made,
+  studied or judged (4ew); every agent was below standard and the
+  references are now studied, not walked through (4et); built right
+  first, a test only confirms (4eu); no test run, paid or live, until
+  the build is complete, and open work on GitHub is used across every
+  agent group (4ev). The capped live test is closed: no.
+- Rounds 45 to 56 (briefs in `docs/briefs/round-*.md`) rebuilt the
+  creative and measurement agents around judgement and the studied
+  library (`skills/taste/library/`: logos, websites with 15 Gulf
+  studies, social, cards, profiles; `skills/taste/defaults.md` and
+  `ai-tells.md`), and added packages from seven GitHub scans:
+  measurement (mix-model, lift, attribution, experiment-stats, clv),
+  ads and email (connect-google build and waste, connect-email
+  deliverability, email-build), search (site-audit, ai-visibility,
+  schema-ld), copy (copy-lint, topics, arabic-nlp), video and sound
+  (captions, video-tools, audio-check separation, motion-html),
+  design (vector-kit test sheet, vectorise, brand-kit colour and
+  DESIGN.md, business-kit Arabic print and PDF forms, site-shaders),
+  tracking (conversions, consent banner in site-runtime), feeds
+  (feed-opt), judging (eval-run pairwise, graded, agreement;
+  image-score) and leads (connect-crm screening).
+- Python jobs live in each package's `py/` with pinned requirements;
+  their end-to-end tests skip without a venv (`*_PYTHON` variables).
+  Model weights are used only with a commercial-use licence: the
+  image aesthetic head and an Arabic forced aligner have none yet,
+  so image-score uses a statistics stand-in and Arabic alignment is
+  unchanged.
+- Known after merge: tests that time a run (engine round4,
+  site-runtime 3D frame budget, brand-kit) can fail on a loaded
+  machine and pass alone; host-prod's picture test needs
+  `npm run assets` first (the full check runs it).
+- Still to build before the confirm run: business-kit forms and the
+  Takumi profile wired into `buildBusinessKit`; the remaining pack
+  finishes of round 56. Then the confirm runs: the logo agent against
+  a bare Fable logo, and the evals of the rebuilt packs.
+
 **STATE AT 2026-12-11, MORNING. This block overrides the items
 below where they differ.**
 
@@ -179,25 +220,23 @@ below where they differ.**
   Lenis by default (4ep); the minimum website standard is the six
   galleries (4el).
 - Website standard: `skills/quality-reviewer/frameworks/
-  website-standard.md`. Arabic scores 3 only when a person read
-  every word; unread Arabic is a hard stop. No proof site passes
-  yet for that reason alone (scroll story, clinic, law firm, cafe,
-  WebGPU: makers' means 2.7 to 3.2).
+  website-standard.md`. (The rule that Arabic scores 3 only when a
+  person read every word is withdrawn by 4er: no people in the loop;
+  Arabic is checked by automated readers.)
 - Logo: the method is in `skills/logo-designer/`, the tools in
   `packages/vector-kit` (smallSizeCheck widths, gap measure,
   offsetOutline, matchWeights em) and `packages/brand-kit` (drawn
   wordmarks, size masters). A private case study (not in the
   repository) reached 15 of 20 against a pass of 16; the Arabic
-  line holds it at the floor until a person reads it.
+  line was held at the floor by the person-read rule, now withdrawn.
 - Load: `packages/worker-service/tests/load-30.test.ts` and
   `calendar-walk.test.ts`. 30 of 30 clients reach an approved
   content calendar (speed 400, 4 slots); a run still waiting for a
   slot is "not started", not failed (CS2, `queue.runWaitMs`).
 - Site judge: INP, several pages, an Arabic path, a throttled phone
   and `--chromium-args` for WebGPU (`packages/site-judge`).
-- Open owner question: a small paid panel of human judges,
-  including native Gulf Arabic readers, and a stranger test for
-  logos. Recommended yes; nothing with Arabic can pass without it.
+- The paid human panel question is closed by 4er: no people in the
+  loop.
 
 **STATE AT 2026-12-10, LATE. This block overrides the items below
 where they differ.**
