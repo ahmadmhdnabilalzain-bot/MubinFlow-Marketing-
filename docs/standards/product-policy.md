@@ -131,6 +131,12 @@ Agent: account-manager. Kind: public. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none. Person: client.
 
+#### `pay-for-service`
+Pay in full, in advance, for a standalone service
+Agent: account-manager. Kind: paid. In product: yes.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none. Person: client.
+
 ### client-onboarding
 
 #### `onboarding-internal-setup`
@@ -282,11 +288,3 @@ Start a stopped automation again
 Agent: operations-manager. Kind: live-change. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none. Person: operator.
-
-### creative-director
-
-#### `create-creative-inside-released-calendar`
-Creative inside a released content calendar or campaign
-Agent: creative-director. Kind: internal. In product: yes.
-Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: released-content-calendar. Person: client.

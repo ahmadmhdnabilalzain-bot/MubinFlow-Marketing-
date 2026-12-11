@@ -874,8 +874,8 @@ tools:
             send-change-order-to-client, present-to-client,
             send-strategy-to-client,
             send-reminder-or-invitation-from-signed-template,
-            release-offer-or-claim, read-analyse-and-draft, hand-off-and-log,
-            sign-off-or-return, onboarding-internal-setup,
+            release-offer-or-claim, pay-for-service, read-analyse-and-draft,
+            hand-off-and-log, sign-off-or-return, onboarding-internal-setup,
             send-onboarding-message-in-signed-flow,
             send-onboarding-message-outside-flow, send-contract-for-e-signature,
             share-folder-with-client, send-reply-in-listed-classes,
@@ -3878,6 +3878,9 @@ the release.
   meeting invitation from a template (shown-to-client)
   - level 0: alone; level 1: alone; level 2: alone
 - `release-offer-or-claim`: Release an offer or a claim (public)
+  - level 0: person; level 1: person; level 2: person
+  - where a person releases: client
+- `pay-for-service`: Pay in full, in advance, for a standalone service (paid)
   - level 0: person; level 1: person; level 2: person
   - where a person releases: client
 

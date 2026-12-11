@@ -88,6 +88,8 @@ Playbooks:
   approval.
 - [Feedback and revisions](playbooks/feedback-rounds.md): read on feedback.
 - [Scope and change control](playbooks/scope-change.md): read for extra asks.
+- [Standalone service orders](playbooks/standalone-service-orders.md): read
+  for an inquiry, the terms, the payment and the one revision.
 - [Monthly report review](playbooks/monthly-report.md): read for a report.
 - [Account health and growth](playbooks/account-health.md): read monthly, before
   a QBR, renewal or upsell.

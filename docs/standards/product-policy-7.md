@@ -2,6 +2,19 @@
 
 Part 7 of 7.
 
+#### `community-rules`
+Service: organic-social. Cadence: quarterly.
+Client approval: always. Release: yes, by person.
+Screen: plan.
+Needs: brand-guidelines, marketing-strategy, arabic-brand-sheet
+(piece-carries-arabic).
+
+#### `publishing-log`
+Service: organic-social. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: content-calendar, copy-deliverable, design-deliverable.
+
 #### `engagement-log`
 Service: organic-social. Cadence: weekly.
 Client approval: none. Release: no.

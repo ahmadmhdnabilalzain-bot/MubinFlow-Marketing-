@@ -1,6 +1,8 @@
 // What billing answers with, the ports it is built over, and the
 // helpers every billing path shares.
-import type { MarketingOperatorSettings } from "@payroll/contract";
+import type {
+  MarketingCharge, MarketingOperatorSettings,
+} from "@payroll/contract";
 import type {
   MarketingAnswer, MarketingBillingCapability, MarketingIdentityCode,
   MarketingPorts, MarketingRefusal,
@@ -21,6 +23,10 @@ export type MarketingBillingCode =
   | "not-found" | "not-refundable" | "above-charge"
   | "half-recorded" // a refund the provider made is not yet recorded
   | "bad-signature" | "bad-event" | "unknown-charge"
+  | "no-estimate" | "estimate-changed" | "order-not-open"
+  | "inquiry-thin" // the inquiry cannot be counted yet: questions first
+  | "terms-not-accepted" | "terms-changed" | "no-terms"
+  | "no-change" // no change order of that id on the order
   | "no-owner" | "audit-failed" | "store-failed" | "internal-error";
 
 /** An answer of billing. */
@@ -40,7 +46,17 @@ export type MarketingBillingEnv = {
   /** The age at which a claim the provider knows nothing of is given
    * up; five minutes unless set. */
   claimMinutes?: number | undefined;
+  /** The service terms now in force: their version and wording hash. */
+  serviceTerms?: (() => { version: string; wordingHash: string })
+    | undefined;
 };
+
+/** What a charge is for: its plan approval, top-up, change order or
+ * service order. */
+export const marketingApprovalOf = (c: MarketingCharge): string =>
+  c.for.kind === "plan" ? c.for.planApproval
+    : c.for.kind === "top-up" ? c.for.topUp
+      : c.for.change ?? c.for.order;
 
 /** A refusal of billing. */
 export const marketingBillingRefuse = (

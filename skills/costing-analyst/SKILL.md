@@ -88,6 +88,8 @@ Playbooks:
   when a package is offered; it sets the steps.
 - [Cost the post mix](playbooks/cost-the-post-mix.md): read when a
   client's plan has pictures, carousels, stories and films together.
+- [Estimate from an inquiry](playbooks/estimate-from-an-inquiry.md):
+  read when a standalone service is asked for and nothing is paid.
 - [Refresh the rate card](playbooks/refresh-rate-card.md): read when a
   card line is older than 30 days or a provider changes a price.
 - [Monthly variance check](playbooks/monthly-variance-check.md): read
