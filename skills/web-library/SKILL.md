@@ -150,3 +150,17 @@ Layout and system:
 
 - [Sources](sources.md): read to see which galleries were studied, what
   each robots file allowed, and what was readable.
+- [PeachWeb: agency and studio](peachweb-agency.md): read when the brief
+  is for an agency, studio, portfolio or a showreel product page.
+- [PeachWeb: product and retail](peachweb-product.md): read when the
+  brief is a product, car, fashion, jewellery or retail launch.
+- [PeachWeb: storytelling](peachweb-story.md): read when the brief is
+  an exhibition, history, explainer or wellness story.
+- [PeachWeb: AI and tech](peachweb-tech.md): read when the brief is AI,
+  software or fintech.
+
+Entries from the other galleries sit in files named
+`<source>-<sector>.md` beside these; the router gains one line per file
+when each lands. Sources read: peachweb.io and its showcase hosts
+[S1][S2]. Sources blocked or unreadable are listed in `sources.md`
+[S3][S4][S5].

@@ -13,3 +13,44 @@ practitioner material.
 - tier: X
 - supports: the file allows every crawler, Claude's and Anthropic's
   included; the sitemap is at www.peachweb.io/sitemap.xml
+
+## S2
+- title: PeachWeb showcase hosts (*.peachworlds.com) robots files
+- publisher: Peach Worlds
+- url: https://bmw.peachworlds.com/robots.txt
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: fifteen showcase hosts allow every crawler; each page, its
+  asset list and its published scene settings were readable
+
+## S3
+- title: PeachWeb builder templates (builder.peachworlds.com)
+- publisher: Peach Worlds
+- url: https://builder.peachworlds.com/templates
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: the template list sits behind a sign-in; not worked around,
+  so the templates were not read; robots file was not served as text
+
+## S4
+- title: PeachWeb marketplace (marketplace.peachworlds.com)
+- publisher: Peach Worlds
+- url: https://marketplace.peachworlds.com/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: the host refused the secure connection from the sandbox; no
+  page was read
+
+## S5
+- title: Showcase hosts not readable
+- publisher: various
+- url: https://ruinspire.designmadecool.com/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: this host was blocked by the sandbox network (502); the
+  terranest.space page is a domain-for-sale notice marked noindex; the
+  goodboy-onsol.com host timed out (522)

@@ -1,0 +1,28 @@
+# PeachWeb: AI and tech sites
+
+Read from page text, asset lists and published scene settings; the
+effects are inferred, not seen running. Technique only.
+
+### Sodium AI (https://joyful-84thiv6s.peachworlds.com/)
+- Sector: fintech
+- Idea: an AI and blockchain landing page where abstract tiles and a
+  pyramid animate as sections change ("scroll to begin")
+- Techniques: 3d-hero, glb-model, scroll-pinned, smooth-scroll,
+  dark-ui
+- Built with: Three.js, Lenis on desktop and native scroll on mobile
+- Speed: smooth scroll only on desktop; native scroll on phones
+- Phone: native scroll, simpler tiles
+- Arabic: mirror; keep the demo button first in reading order
+- Use for: AI, software and fintech landing pages
+
+### Lithium AI (https://superb-1wacbayr.peachworlds.com/)
+- Sector: fintech
+- Idea: an AI agency page with a neon virtual stage, floating hex
+  tiles and a particle model behind pricing and demo sections
+- Techniques: 3d-hero, particles, dark-ui, smooth-scroll,
+  scroll-scrub
+- Built with: Three.js, Lenis (likely)
+- Speed: stage models are large; load the neon stage last
+- Phone: particles cut, stage becomes a gradient
+- Arabic: mirror pricing cards; keep a contrast ratio of 4.5 to 1
+- Use for: AI agencies and B2B software
