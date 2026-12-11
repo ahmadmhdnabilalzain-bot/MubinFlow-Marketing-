@@ -1,8 +1,8 @@
 # Skill matrix: the account manager
 
-Version 1, 2026-12-11. Owner directions: `LEDGER.md` 4en (mastery, a
-measured proof per skill). Round 39, unit MX1. The shape is that of
-`skill-matrix-web.md`: seven fields per row, and `built` means a proof
+Version 2, 2026-12-11 (round 58: "Taught in" per row). Owner
+directions: `LEDGER.md` 4en (mastery, a measured proof per skill).
+Round 39, unit MX1. The shape is that of `skill-matrix-web.md`: seven fields per row, and `built` means a proof
 could be run today with the tool named and its pass line read from
 the output. Knowledge in a pack alone is at most `partly built`.
 
@@ -48,6 +48,9 @@ Built: 2 rows. Partly built: 10. Not built: 1. Rows: 13.
   packages/engine/tests/marketing/brief-routes.test.ts,
   skills/account-manager/playbooks/request-to-brief.md,
   skills/account-manager/checklists/brief-standard.md
+- Taught in: the steps in `request-to-brief.md`; the pass list in
+  `brief-standard.md`; coverage of every asked service in `brief-coverage.md`;
+  the shape in `work-request.md`.
 - Gap: field routing is proven; no blind trial that a specialist can
   start from the brief alone.
 - Reference: IPA creative brief practice; APG planning briefs.
@@ -82,6 +85,9 @@ Built: 2 rows. Partly built: 10. Not built: 1. Rows: 13.
   packages/engine/tests/marketing/proposal.test.ts,
   skills/account-manager/playbooks/scope-change.md,
   skills/account-manager/templates/change-order.md
+- Taught in: the order of steps in `scope-change.md`; trades in
+  `negotiation-scope.md`; the document in `change-order.md` and the
+  `change-order-tharwa.md` example.
 - Gap: the sums are proven; the conversation has no scored run.
   `marketingChangeOrderPrice` is called by no service or agent tool,
   only by tests, so a client change cannot reach it yet.
@@ -99,6 +105,8 @@ Built: 2 rows. Partly built: 10. Not built: 1. Rows: 13.
 - Backed by: packages/marketing/tests/marketing/services/rounds-meter.test.ts,
   skills/account-manager/playbooks/feedback-rounds.md,
   skills/account-manager/frameworks/feedback-translation.md
+- Taught in: rounds in `feedback-rounds.md`; reading vague or opposed comments
+  in `feedback-translation.md`.
 - Gap: counting is proven; no scored translation run.
 
 ### AM05. Client updates and reports
@@ -116,6 +124,9 @@ Built: 2 rows. Partly built: 10. Not built: 1. Rows: 13.
   skills/account-manager/playbooks/monthly-report.md,
   skills/account-manager/checklists/client-report-review.md,
   skills/account-manager/examples/client-update-sahaab.md
+- Taught in: the weekly slot in `weekly-meeting.md` and `client-update.md`; the
+  monthly review in `monthly-report.md`, `client-report-review.md` and
+  `dashboard-review.md`; money lines in `account-financials.md`.
 - Gap: no reader trial; figures are proven, writing is not.
 - Reference: Google Analytics reporting practice; IPA Effectiveness
   case-writing for the story of a result. Technique only.
@@ -133,6 +144,8 @@ Built: 2 rows. Partly built: 10. Not built: 1. Rows: 13.
   packages/engine/tests/marketing/flags.test.ts,
   skills/account-manager/frameworks/bad-news-recovery.md,
   skills/account-manager/templates/escalation.md
+- Taught in: thresholds and talks in `escalation-talks.md`; wording in
+  `bad-news-recovery.md`; the note in `escalation.md` and `escalation-rimal.md`.
 - Gap: routing is proven; wording has no scored run. The matrix
   said a person receives the flag: that is the owner (4er).
 
@@ -149,6 +162,9 @@ Built: 2 rows. Partly built: 10. Not built: 1. Rows: 13.
 - Backed by: packages/engine/src/marketing/health-score.ts,
   packages/engine/tests/marketing/health.test.ts,
   skills/account-manager/frameworks/account-health-metrics.md
+- Taught in: scoring in `account-health-metrics.md`; the monthly routine in
+  `account-health.md`; the plan in `account-plan.md`; money in
+  `account-financials.md`.
 - Gap: the score is proven; response time and mood are not measured by
   any tool, and no renewal case has been run.
 
@@ -165,6 +181,8 @@ Built: 2 rows. Partly built: 10. Not built: 1. Rows: 13.
 - Backed by: skills/account-manager/frameworks/stakeholder-mapping.md,
   skills/account-manager/frameworks/negotiation-scope.md,
   skills/account-manager/examples/account-plan-daleel.md
+- Taught in: who decides in `stakeholder-mapping.md`; trades in
+  `negotiation-scope.md`; the worked plan in `account-plan-daleel.md`.
 - Gap: no scored run; no live negotiation trial.
 - Reference: Harvard Program on Negotiation method; Cialdini on
   commitment. Technique only.
@@ -183,6 +201,8 @@ Built: 2 rows. Partly built: 10. Not built: 1. Rows: 13.
   packages/engine/tests/marketing/arabic-copy.test.ts,
   packages/reader-panel/tests/panel.test.ts,
   packages/arabic-check/tests/check.test.ts
+- Taught in: the fixed shape and both-language rules in `bilingual-memo.md`;
+  culture and numerals in `uae.md`.
 - Gap: faults are detected by code (run, pass); the reader panel
   passes on recorded answers (15 tests) and the machine Arabic checks
   run keyless (32 pass, 20 skipped: browser and OCR). No memo is
@@ -206,6 +226,9 @@ Built: 2 rows. Partly built: 10. Not built: 1. Rows: 13.
   packages/engine/tests/marketing/silence.test.ts,
   packages/engine/tests/marketing/silence-action.test.ts,
   packages/marketing/tests/marketing/services/rounds-meter.test.ts
+- Taught in: sign-off in `deliverable-signoff.md` and the review checklists;
+  response windows and the trail in `approvals-trail.md`; strategy approval in
+  `present-strategy.md`.
 - Gap: the rule is proven; the words that ask the client are not.
 
 ### AM11. Invoice, VAT and payment chase
@@ -224,6 +247,9 @@ Built: 2 rows. Partly built: 10. Not built: 1. Rows: 13.
   packages/engine/tests/marketing/billing-rules.test.ts,
   packages/signup/src/invoice.ts,
   packages/pay-telr/src/verify.ts
+- Taught in: terms, invoices and late payment in `commercial-basics.md`; payment
+  customs in `uae.md`; the day-15 escalation in `escalation-talks.md`. The chase
+  wording itself is not taught.
 - Gap: arithmetic and states are proven (signup 21, pay-telr 28
   tests pass, 1 skipped); no payment was taken on a live account; no
   tool writes the chase wording; the day-15 link to AM07 is by hand.
@@ -246,6 +272,9 @@ Built: 2 rows. Partly built: 10. Not built: 1. Rows: 13.
   packages/engine/tests/marketing/gulf-calendar-check.test.ts,
   packages/engine/tests/marketing/gulf-calendar-ramadan.test.ts,
   skills/account-manager/playbooks/partnerships-and-gcc.md
+- Taught in: the calendar steps in `partnerships-and-gcc.md`; Ramadan and
+  payment timing in `uae.md`; the shared GCC pack for markets. A note to the
+  client is not templated.
 - Gap: dates are proven; the note to the client has no scored run;
   the calendar tool is not offered to the agent as a tool.
 
@@ -261,6 +290,8 @@ Built: 2 rows. Partly built: 10. Not built: 1. Rows: 13.
   recorded with its date.
 - State: not built
 - Backed by: skills/account-manager/frameworks/account-health-metrics.md
+- Taught in: not taught: no playbook covers a close. Only the health signals in
+  `account-health-metrics.md` bear on it.
 - Gap: the pack has no offboarding playbook; the engine has the month
   position (money-views) but no close. Needs a playbook, a close
   check and a record of access revoked.
