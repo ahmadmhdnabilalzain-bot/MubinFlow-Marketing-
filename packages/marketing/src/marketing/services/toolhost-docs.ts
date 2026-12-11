@@ -29,7 +29,9 @@ import { marketingReviewCheck } from "./toolhost-review";
 import {
   marketingNotRead, marketingReadAnswer, marketingUnread,
 } from "./toolhost-reading";
-import { marketingLessonOnReturn } from "./toolhost-lesson";
+import {
+  marketingLessonOnReturn, marketingLessonOnSignoff,
+} from "./toolhost-lesson";
 import { marketingRevision, marketingThirdReturn }
   from "./toolhost-revision";
 import {
@@ -297,6 +299,7 @@ export async function marketingToolDecide(env: MarketingToolEnv,
   const r = await marketingMoveStored(env, i.ref, move,
     { openItems: i.openItems });
   if (!r.ok) return refusal(r.code, r.message);
+  await marketingLessonOnSignoff(env, i);
   const up = await marketingThirdReturn(env, i);
   return up ?? marketingOk({ output: { status: r.status } });
 }

@@ -2678,6 +2678,14 @@ tools:
           maxLength: 300
           pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u\
             2069]*$"
+        rule:
+          type: string
+          minLength: 1
+          maxLength: 300
+          allOf:
+            - pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066\
+                -\\u2069]*$"
+            - pattern: "^Do(?: not)? \\S"
       required: [client, id, decision, reason]
       additionalProperties: false
   - type: custom

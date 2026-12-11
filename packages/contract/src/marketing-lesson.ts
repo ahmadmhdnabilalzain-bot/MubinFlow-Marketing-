@@ -16,9 +16,10 @@ export const MARKETING_LESSON_TRIGGERS = ["return", "client-amend",
  * more that only a lesson may name. */
 export const MARKETING_LESSON_GROUNDS = ["fact", "rule", "figure",
   "harm", "delivery", "brief", "taste"] as const;
-/** The longest rule, and the longest quotation a rule may hold. */
+/** The longest rule, and the longest quotation a rule may hold: a
+ * quotation of 25 characters or more is refused. */
 export const MARKETING_LESSON_RULE_CHARS = 300;
-export const MARKETING_LESSON_QUOTE_CHARS = 60;
+export const MARKETING_LESSON_QUOTE_CHARS = 24;
 /** Days an approved lesson may go unshown before it is due a review. */
 export const MARKETING_LESSON_REVIEW_DAYS = 180;
 /** The most lessons one task shows, and the most characters. */
@@ -43,7 +44,7 @@ export const MarketingLessonRule = text(1,
   MARKETING_LESSON_RULE_CHARS).regex(/^Do(?: not)? \S/,
   "a rule starts \"Do ...\" or \"Do not ...\"").refine((r) =>
   marketingLongestQuote(r) <= MARKETING_LESSON_QUOTE_CHARS,
-{ message: "a rule quotes more than 60 characters: client words are "
+{ message: "a rule quotes 25 characters or more: client words are "
   + "data, not rules" });
 
 export const MarketingLessonStatus = z.enum(["proposed", "approved",
@@ -70,7 +71,16 @@ export const MarketingLesson = z.strictObject({
   createdAt: Timestamp,
   hits: z.number().int().min(0),
   repeats: z.number().int().min(0),
+  /** Tasks shown the lesson that were signed off with no return on
+   * its ground. */
+  held: z.number().int().min(0),
+  /** How many distinct clients it was shown to. */
+  reach: z.number().int().min(0).optional(),
   lastHitAt: Timestamp.optional(),
+  /** A return's own words, kept only as quoted evidence. */
+  quotes: z.array(text(1, 300)).max(10).optional(),
+  /** Ids of later returns that added to an open proposal. */
+  also: z.array(text(1, 160)).max(20).optional(),
 });
 export type MarketingLesson = z.infer<typeof MarketingLesson>;
 
@@ -94,6 +104,8 @@ export const MarketingLessonDecideInput = z.strictObject({
   id: MarketingId,
   decision: z.enum(["approve", "retire"]),
   reason: text(1, 300),
+  /** With approve: the rule the decider writes or rewrites. */
+  rule: MarketingLessonRule.optional(),
 });
 export type MarketingLessonDecideInput =
   z.infer<typeof MarketingLessonDecideInput>;

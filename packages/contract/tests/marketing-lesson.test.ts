@@ -28,7 +28,8 @@ describe("the lesson record", () => {
   it("keeps the counters whole numbers", () => {
     const l = { ...base, id: "5f1d0c7e-3a52-4b8a-9c11-0a1b2c3d4e5f",
       status: "proposed", proposedBy: "creative-director",
-      createdAt: "2026-12-06T09:00:00.000Z", hits: 0, repeats: 0 };
+      createdAt: "2026-12-06T09:00:00.000Z", hits: 0, repeats: 0,
+      held: 0 };
     expect(MarketingLesson.safeParse(l).success).toBe(true);
     expect(MarketingLesson.safeParse({ ...l, hits: -1 }).success)
       .toBe(false);

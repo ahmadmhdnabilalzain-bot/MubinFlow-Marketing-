@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // Reads a lessons JSON file (an array of lessons, or {items: [...]})
 // and writes pack-change candidates: agency scope, approved, with a
-// repeat or at least three hits, each with the target pack. Client
-// scope and client ids are dropped. The lead turns candidates into
+// repeat or at least three hits, shown to two or more distinct
+// clients, each with the target pack and marked as a rule to be
+// rewritten by the lead. Client scope, client ids and evidence are
+// dropped. The lead turns candidates into
 // briefs; a pack changes only through the pack checks and review.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -14,17 +16,23 @@ const HELP = `Usage: node tools/lessons-export.mjs LESSONS.json [--out FILE]
 Writes pack-change candidates as JSON. Default output is outside the
 repository (the temporary directory); an --out inside it is refused.`;
 
+const MIN_CLIENTS = 2;
+
 export function candidates(lessons) {
   const list = Array.isArray(lessons) ? lessons : (lessons?.items ?? []);
   const out = [];
   for (const l of list) {
     if (l?.scope !== 'agency' || l.status !== 'approved') continue;
     if (!(l.repeats >= 1 || l.hits >= 3)) continue;
+    // It must hold across two or more distinct clients.
+    if (!(l.reach >= MIN_CLIENTS)) continue;
     for (const role of l.roles ?? []) {
       out.push({
-        pack: `skills/${role}/`, rule: l.rule, ground: l.ground,
+        pack: `skills/${role}/`, rule: l.rule,
+        note: 'to be rewritten by the lead', ground: l.ground,
         trigger: l.trigger, artifacts: l.artifacts ?? [],
-        hits: l.hits, repeats: l.repeats,
+        hits: l.hits, repeats: l.repeats, held: l.held ?? 0,
+        clients: l.reach,
       });
     }
   }

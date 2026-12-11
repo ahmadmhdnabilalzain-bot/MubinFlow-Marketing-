@@ -2,8 +2,8 @@
 // files a proposed lesson, and it counts a repeat. Who calls, for
 // which client, is the run's, never the input's. A lesson is data.
 import {
-  MARKETING_LESSON_GROUNDS, marketingLongestQuote,
-  type MarketingLesson, type MarketingLessonDecideInput,
+  MARKETING_LESSON_GROUNDS, type MarketingLesson,
+  type MarketingLessonDecideInput,
   type MarketingLessonListInput, type MarketingLessonProposeInput,
   type MarketingReviewRecordInput,
 } from "@payroll/contract";
@@ -12,7 +12,11 @@ import { marketingOk } from "../ports";
 import { marketingKeyedId } from "./common";
 import {
   marketingLessonDue, marketingMayDecide, marketingMayPropose,
+  marketingRuleRefusal, marketingTemplateRule,
 } from "./lesson-match";
+import { marketingLessonKey } from "./lesson-store";
+import type { MarketingSignoffDecideInput } from "@payroll/contract";
+import { marketingFindDoc } from "./toolhost-moves";
 import { marketingAuditMove } from "./toolhost-moves";
 import { marketingToolEscalate } from "./toolhost-misc";
 import {
@@ -33,20 +37,39 @@ export async function marketingToolLessonPropose(env: MarketingToolEnv,
   if (i.client !== run.client) {
     return marketingToolNo("other-client", "not the task's client");
   }
-  const why = marketingMayPropose(run.agent, i);
+  const why = marketingMayPropose(run.agent, i)
+    ?? marketingRuleRefusal(i.rule, i.client);
   if (why) return no(why);
   const now = await ports.clock.now();
   if (!now.ok) return marketingToolNo("internal", "no clock");
+  const open = lessons.open(run.client, marketingLessonKey(i));
+  if (open) return addTo(env, open, i.evidence);
   const id = marketingKeyedId("lesson", run.client, i.trigger, i.evidence,
     i.rule);
   const w = lessons.put({ ...i, id, status: "proposed",
-    proposedBy: run.agent, createdAt: now.instant, hits: 0, repeats: 0 });
+    proposedBy: run.agent, createdAt: now.instant, hits: 0, repeats: 0,
+    held: 0 });
   if (!w.ok) return w.code === "exists"
     ? no("that lesson is already filed") : no(w.message);
   const a = await marketingAuditMove(ports, run.client, run.agent,
     ["lesson", id, "propose"]);
   return a.ok ? marketingOk({ output: { id, status: "proposed",
     notice: NOTICE } }) : marketingToolNo("store-failed", a.message);
+}
+
+/** Adds a later return's evidence to the open proposal; no second. */
+async function addTo(env: MarketingToolEnv, open: MarketingLesson,
+  evidence: string, quote?: string): Promise<MarketingToolAnswer> {
+  const lessons = store(env)!;
+  const also = [...(open.also ?? [])];
+  if (evidence !== open.evidence && !also.includes(evidence)) {
+    also.push(evidence);
+  }
+  const quotes = [...(open.quotes ?? []), ...(quote ? [quote] : [])];
+  const w = lessons.replace({ ...open, also: also.slice(-20),
+    ...(quotes.length > 0 ? { quotes: quotes.slice(-10) } : {}) });
+  return w.ok ? marketingOk({ output: { id: open.id, status: "proposed",
+    merged: true, notice: NOTICE } }) : no(w.message);
 }
 
 /** `lesson_decide`: approve or retire, by who may. */
@@ -60,7 +83,12 @@ export async function marketingToolLessonDecide(env: MarketingToolEnv,
   }
   const l = lessons.get(run.client, i.id);
   if (!l) return marketingToolNo("no-such-document", "no such lesson");
-  const why = marketingMayDecide(run.agent, l, i.decision);
+  if (i.rule !== undefined && i.decision !== "approve") {
+    return no("a rule is written only with an approval");
+  }
+  const why = marketingMayDecide(run.agent, l, i.decision)
+    ?? (i.decision === "approve"
+      ? marketingRuleRefusal(i.rule ?? l.rule, l.client) : null);
   if (why) return no(why);
   if (i.decision === "approve" ? l.status !== "proposed"
     : l.status === "retired") return no(`the lesson is ${l.status}`);
@@ -69,7 +97,8 @@ export async function marketingToolLessonDecide(env: MarketingToolEnv,
   const status = i.decision === "approve" ? "approved" as const
     : "retired" as const;
   const w = lessons.replace({ ...l, status, decidedBy: run.agent,
-    decidedAt: now.instant, reason: i.reason });
+    decidedAt: now.instant, reason: i.reason,
+    ...(i.rule === undefined ? {} : { rule: i.rule }) });
   if (!w.ok) return no(w.message);
   const a = await marketingAuditMove(ports, run.client, run.agent,
     ["lesson", l.id, i.decision]);
@@ -77,11 +106,21 @@ export async function marketingToolLessonDecide(env: MarketingToolEnv,
     notice: NOTICE } }) : marketingToolNo("store-failed", a.message);
 }
 
+const DAY = 86_400_000;
+const OLD_PROPOSAL_DAYS = 14;
+
 function viewOf(l: MarketingLesson, now: string, own: boolean) {
   const { client: _c, evidence: _e, ...rest } = l;
+  const age = Math.floor((Date.parse(now) - Date.parse(l.createdAt)) / DAY);
   return { ...(own ? l : rest), ...(own ? {} : { fromAnotherClient: true }),
-    dueForReview: marketingLessonDue(l, now) };
+    dueForReview: marketingLessonDue(l, now),
+    ...(l.status === "proposed" ? { ageDays: age,
+      proposedBy: l.proposedBy, overdue: age > OLD_PROPOSAL_DAYS } : {}) };
 }
+
+/** Proposals older than 14 days first, the oldest of them first. */
+const late = (x: { overdue?: boolean; ageDays?: number }) =>
+  x.overdue ? 0 : 1;
 
 /** `lesson_list`: the client's lessons, narrowed, and the agency's
  * approved ones from other clients without their client or evidence. */
@@ -102,19 +141,34 @@ export async function marketingToolLessonList(env: MarketingToolEnv,
     && (i.status === undefined || l.status === i.status);
   const items = [...mine.filter(keep).map((l) =>
     viewOf(l, now.instant, true)), ...others.filter(keep).map((l) =>
-    viewOf(l, now.instant, false))];
+    viewOf(l, now.instant, false))].sort((a, b) => late(a) - late(b)
+    || (late(a) === 0 ? (b.ageDays ?? 0) - (a.ageDays ?? 0) : 0));
   return marketingOk({ output: { notice: NOTICE, items } });
 }
 
-const ESCALATION = "A lesson was named in a return a second time by "
+const ESCALATION = "A lesson was named in a return a second time for "
   + "the same role: the same fault came back after the lesson was "
   + "shown. Decide whether to keep, rewrite or retire the lesson.";
-const draft = (t: string) => `Do not repeat this return: "${t.replace(
-  /["']/g, "").slice(0, 60)}" (draft from a return; rewrite or retire).`;
 
-/** What a return does to lessons: files a proposed lesson from its
- * first blocking point, and counts a repeat of one it names. Returns
- * a refusal only when an escalation could not be raised. */
+/** The approved lesson a return is about: the one it names, or the
+ * client's approved one with the same ground for this role. */
+function targetOf(env: MarketingToolEnv, i: MarketingReviewRecordInput,
+  role: string, ground: string | undefined): MarketingLesson | null {
+  const l = store(env)!;
+  const named = i.lesson === undefined ? null : l.find(i.lesson);
+  if (named) return named;
+  if (!ground) return null;
+  const hit = l.shownIds(env.run.client, role, i.ref.artifact).map((id) =>
+    l.find(id)).find((x) => x?.status === "approved"
+    && x.ground === ground);
+  return hit ?? null;
+}
+
+/** What a return does to lessons: counts a repeat of the approved
+ * lesson it is about, or adds to the open proposal for its key, or
+ * files one from a fixed template. The reviewer's words are kept only
+ * as quoted evidence, never as the rule. Returns a refusal only when
+ * an escalation could not be raised. */
 export async function marketingLessonOnReturn(env: MarketingToolEnv,
   i: MarketingReviewRecordInput): Promise<MarketingToolAnswer | null> {
   const lessons = store(env);
@@ -126,27 +180,65 @@ export async function marketingLessonOnReturn(env: MarketingToolEnv,
     && x.ground !== undefined && grounds.includes(x.ground));
   const now = await ports.clock.now();
   if (!now.ok) return null;
-  if (p && p.ground) {
-    const evidence = `${i.ref.artifact}-v${i.ref.version}-${p.id}`;
-    const rule = draft(p.text);
-    const id = marketingKeyedId("lesson", run.client, "return", evidence,
-      rule);
-    const w = marketingLongestQuote(rule) > 60 ? null : lessons.put({ id,
-      client: run.client, scope: "client", roles: [row.producer],
-      artifacts: [i.ref.artifact], trigger: "return", ground: p.ground,
-      rule, evidence, status: "proposed", proposedBy: run.agent,
-      createdAt: now.instant, hits: 0, repeats: 0 });
-    if (w?.ok) {
-      await marketingAuditMove(ports, run.client, run.agent,
-        ["lesson", id, "propose"]);
-    }
+  const hit = targetOf(env, i, row.producer, p?.ground);
+  if (hit) return repeatOf(env, i, hit, row.producer);
+  if (!p || !p.ground) return null;
+  const evidence = `${i.ref.artifact}-v${i.ref.version}-${p.id}`;
+  const quote = p.text.slice(0, 300);
+  const fresh = { roles: [row.producer], artifacts: [i.ref.artifact],
+    ground: p.ground };
+  const open = lessons.open(run.client, marketingLessonKey(fresh));
+  if (open) {
+    await addTo(env, open, evidence, quote);
+    return null;
   }
-  if (i.lesson === undefined || !lessons.wasShown(run.client, row.producer,
-    i.ref.artifact, i.lesson)) return null;
-  if (lessons.repeat(i.lesson, row.producer) !== 2) return null;
+  const rule = marketingTemplateRule(p.ground, i.ref.artifact);
+  const id = marketingKeyedId("lesson", run.client, "return", evidence,
+    rule);
+  const w = lessons.put({ id, client: run.client, scope: "client",
+    roles: [row.producer], artifacts: [i.ref.artifact],
+    trigger: "return", ground: p.ground, rule, evidence,
+    quotes: [quote], status: "proposed", proposedBy: run.agent,
+    createdAt: now.instant, hits: 0, repeats: 0, held: 0 });
+  if (w.ok) {
+    await marketingAuditMove(ports, run.client, run.agent,
+      ["lesson", id, "propose"]);
+  }
+  return null;
+}
+
+async function repeatOf(env: MarketingToolEnv,
+  i: MarketingReviewRecordInput, l: MarketingLesson, role: string):
+  Promise<MarketingToolAnswer | null> {
+  const { run } = env;
+  if (!store(env)!.wasShown(run.client, role, i.ref.artifact, l.id)) {
+    return null;
+  }
+  if (store(env)!.repeat(l.id, role) !== 2) return null;
   const r = await marketingToolEscalate(env, { client: run.client,
     to: run.agent === "operations-manager" ? "person"
       : "operations-manager", reason: "other", ref: i.ref, urgent: false,
     summary: ESCALATION });
   return r.ok ? null : r;
+}
+
+/** A sign-off with no return on a shown lesson's ground holds it:
+ * `held` goes up by one for each lesson shown to the producer's task. */
+export async function marketingLessonOnSignoff(env: MarketingToolEnv,
+  i: MarketingSignoffDecideInput): Promise<void> {
+  const lessons = store(env);
+  const row = marketingCatalogueEntry(i.ref.artifact as never);
+  if (!lessons || !row || i.decision !== "pass") return;
+  const got = await marketingFindDoc(env.ports.store, env.run.client,
+    i.ref, env.run.step);
+  if (!got) return;
+  const back = new Set((got.record.envelope.ledger ?? []).flatMap((p) =>
+    p.ground === undefined ? [] : [p.ground]));
+  for (const id of lessons.shownIds(env.run.client, row.producer,
+    i.ref.artifact)) {
+    const l = lessons.find(id);
+    if (l && !(back as Set<string>).has(l.ground)) {
+      lessons.hold(id, `${i.ref.artifact}-${i.ref.version}`);
+    }
+  }
 }

@@ -5,6 +5,13 @@
 // only; every other read names its client.
 import { MarketingLesson } from "@payroll/contract";
 
+/** What one open proposal is per client: the roles, the artifacts and
+ * the ground. A later return adds to it; it does not open another. */
+export const marketingLessonKey = (l: { roles: readonly string[];
+  artifacts: readonly string[]; ground: string }) =>
+  [[...l.roles].sort().join(","),
+  [...l.artifacts].sort().join(","), l.ground].join("|");
+
 export type MarketingLessonAnswer<T extends object> =
   ({ ok: true } & T) | { ok: false; code: string; message: string };
 
@@ -35,6 +42,12 @@ export type MarketingLessonStore = {
    * artifact for this client. */
   wasShown(client: string, role: string, artifact: string,
     id: string): boolean;
+  /** The ids of lessons shown to tasks of this role on this artifact. */
+  shownIds(client: string, role: string, artifact: string): string[];
+  /** The open proposal of a client under one key, if any. */
+  open(client: string, key: string): MarketingLesson | null;
+  /** Counts one held lesson, once for each tag. */
+  hold(id: string, tag: string): boolean;
   /** Counts a repeat by a role; says how many that role has made. */
   repeat(id: string, role: string): number;
 };
@@ -44,6 +57,8 @@ export function marketingMemoryLessonStore(): MarketingLessonStore {
   const rows = new Map<string, MarketingLesson>();
   const key = (c: string, id: string) => `${c}\u0000${id}`;
   const shown = new Set<string>();
+  const reach = new Map<string, Set<string>>();
+  const held = new Set<string>();
   const roleRepeats = new Map<string, number>();
   const get = (c: string, id: string) => rows.get(key(c, id)) ?? null;
   const parse = (raw: unknown) => MarketingLesson.safeParse(raw);
@@ -81,12 +96,30 @@ export function marketingMemoryLessonStore(): MarketingLessonStore {
         const k = key(l.client, l.id);
         const now = rows.get(k);
         if (!now) continue;
-        rows.set(k, { ...now, hits: now.hits + 1, lastHitAt: at });
+        const who = reach.get(l.id) ?? new Set<string>();
+        who.add(to.client);
+        reach.set(l.id, who);
+        rows.set(k, { ...now, hits: now.hits + 1, lastHitAt: at,
+          reach: who.size });
         shown.add([to.client, to.role, to.artifact, l.id].join("\u0000"));
       }
     },
     wasShown: (client, role, artifact, id) =>
       shown.has([client, role, artifact, id].join("\u0000")),
+    shownIds: (client, role, artifact) => [...shown].map((s) =>
+      s.split("\u0000")).filter((s) => s[0] === client && s[1] === role
+      && s[2] === artifact).map((s) => s[3] as string),
+    open: (client, key) => [...rows.values()].find((r) =>
+      r.client === client && r.status === "proposed"
+      && marketingLessonKey(r) === key) ?? null,
+    hold(id, tag) {
+      const l = [...rows.values()].find((r) => r.id === id);
+      const k = `${id}\u0000${tag}`;
+      if (!l || held.has(k)) return false;
+      held.add(k);
+      rows.set(key(l.client, l.id), { ...l, held: l.held + 1 });
+      return true;
+    },
     repeat(id, role) {
       const l = [...rows.values()].find((r) => r.id === id);
       if (!l) return 0;
