@@ -113,8 +113,12 @@ export const HostConfigSchema = z.strictObject({
     runCeilingMicros: z.number().int().min(1).default(5_000_000),
     slots: z.number().int().min(1).max(64).default(4),
     idleMs: z.number().int().min(50).default(2000),
+    /** How long a caller waits for a run to leave the queue before it
+     * records "not started" (the run stays queued). */
+    runWaitMs: z.number().int().min(1000).default(30 * 60_000),
   }).default({ leaseMs: 120_000, dailyBudgetMicros: 20_000_000,
-    runCeilingMicros: 5_000_000, slots: 4, idleMs: 2000 }),
+    runCeilingMicros: 5_000_000, slots: 4, idleMs: 2000,
+    runWaitMs: 30 * 60_000 }),
   notifier: z.discriminatedUnion("kind", [
     z.strictObject({ kind: z.literal("off") }),
     z.strictObject({ kind: z.literal("scripted") }),

@@ -99,6 +99,11 @@ async function run(p: Ports, d: Deps, s: MarketingStep,
   const tools = d.tools.forRun({ client, agent: task.agent, task: live,
     step: s });
   const r = await ask(p, tools, live);
+  if (!r.ok && "code" in r && r.code === "not-started") {
+    // never began: no run is kept, so no retry is used up
+    await marketingSetTask(p.store, client, task.id, "queued");
+    return "not-started";
+  }
   if (!r.ok) {
     await failedRun(p, task, r.message);
     await marketingSetTask(p.store, client, task.id, "failed");

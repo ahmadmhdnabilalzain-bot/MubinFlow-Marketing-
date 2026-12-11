@@ -71,6 +71,28 @@ describe("every agent run is a unit", () => {
   });
 });
 
+describe("a run that never left the queue", () => {
+  it("is not started; one that began and ran long is a failure",
+    async () => {
+      const db = await freshDb();
+      const h = await host(db, { now: hand(undefined, 50) });
+      const q = await h.queue.enqueue({ client: CLIENT, kind: "agent-run",
+        key: "run:t3", payload: { task: { id: "t3" } } });
+      const runner = queuedRunner(db, h.queue.enqueue, h.time.ms,
+        { pollMs: 10, waitMs: 100 });
+      const go = () => runner.run(CLIENT, { task: { id: "t3" } as never,
+        tools: undefined as never }) as Promise<any>;
+      const r = await go();
+      expect(r.ok === false && r.code).toBe("not-started");
+      expect((await getUnit(db, q.unit.id))!.state).toBe("queued");
+      await db.query("update queue_units set state = 'running', "
+        + "started_ms = 1 where id = $1", [q.unit.id]);
+      const r2 = await go();
+      expect(r2.ok === false && r2.code).toBe("unavailable");
+      await h.close();
+    });
+});
+
 describe("the passes by the clock", () => {
   it("an alert pass for the host, an alarm pass for each client once",
     async () => {
