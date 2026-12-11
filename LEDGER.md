@@ -3183,3 +3183,17 @@ The owner's words are in
   the repository, and names no designer's work as ours. The site is
   read as a person browses it: allowed paths only, one request a
   second, no log-in, no forms.
+
+### 4ee. Brochure templates as a second inspiration source (owner, 2026-12-11)
+
+- **Owner**: shared the Envato Elements brochure templates gallery
+  (elements.envato.com/graphic-templates/brochure) as "Another useful
+  source for inspiration".
+- **Meaning**: as 4ed, for brochures and company profiles: patterns
+  in our own words with links, no copying, no downloads kept. The
+  site sits behind a bot challenge that even its robots file
+  answers with; agents do not solve or work around it. A worker
+  tries one ordinary browser load; if the challenge stays, the
+  source is recorded as not readable by agents and the library is
+  built from open sources (printers' guides, open galleries,
+  Envato's own public articles), with no dead end.

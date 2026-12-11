@@ -217,3 +217,22 @@ SKILL.md, and a playbook step in the card brief that picks two
 patterns from the client's category before any drawing. Files:
 `skills/business-kit-designer/` only, and `evals/business-kit-
 designer/` if a scenario is added.
+
+## BR1. A brochure and company profile library (LEDGER 4ee)
+
+As BC1, for brochures and company profiles (bi-fold, tri-fold,
+booklet, A4 profile, digital PDF profile), grouped by business
+category and by fold. Source named by the owner: the Envato Elements
+brochure gallery. It sits behind a bot challenge: try one ordinary
+load of `https://elements.envato.com/graphic-templates/brochure` in
+the real browser; if a challenge page shows, stop, do not solve or
+wait it out, record that in `sources.md`, and build from open
+sources instead (printers' guides, open galleries, Envato's own
+public articles where readable). Each pattern: grid and fold, cover
+approach, page order for a company profile (the pack's
+`profile-core-order.md` stays the rule), type, colour, imagery,
+paper and finish, Arabic edition (RTL page order, mirrored folds,
+attested Arabic only, 4cx), print needs (bleed, creep, panel widths
+for tri-fold). Files: `frameworks/brochure-library*.md` in
+`skills/business-kit-designer/` (BC1 owns `card-library*`; add lines
+only to SKILL.md and `sources.md`).
