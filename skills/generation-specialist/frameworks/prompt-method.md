@@ -129,10 +129,17 @@ it is marked unknown, never filled by a guess.
    beside a small figure).
 7. **Sound.** What is heard in this shot, what is silent, any line in
    quotes with who speaks. Rule 3.7: sound inside the beat it belongs
-   to. Why: clips naming sound scored 5.6 on sound against 3.4 for
-   clips that did not (`sample-patterns.md`). Rows: SE01 and OT06
+   to. Rule 3.7a: every spoken line names its language, and for Arabic
+   the dialect (Gulf, Egyptian, Levantine or standard), in the same
+   line as the quote; a bare "Arabic" is an unfinished field
+   (`scores-hs-method.md` PM3, PM5). Why: clips naming sound scored 5.6 on sound
+   against 3.4 for clips that did not (`sample-patterns.md`). Rows: SE01 and OT06
    give a sound per cut.
-8. **End state.** The last frame, in words. Rule 3.8 as 2.6.
+8. **End state.** The last frame, in words. Rule 3.8 as 2.6. Rule
+   3.8a: for a shot with a high point, name two frames: the peak (the
+   instant of most change) and the final image (what is left when it
+   settles); the model then has both a target and a stop
+   (`summary-rp1.md`, RP4 lesson 2) [to test on our samples].
 9. **Constraints.** Brand, text, culture, rights, exclusions. Rule 3.9:
    no words, logos or Arabic lettering asked of a model; the clean
    area for them is stated instead.
@@ -160,6 +167,31 @@ it is marked unknown, never filled by a guess.
   (P14, P18, P32, P40); ask for none, then look.
 - **N5 Prove the unusual.** A frozen moment or a swap on moving
   objects can fail whole (A18, VI10); test one clip first.
+- **N6 Ratio is a setting.** The plan block lists the ratio as a
+  field with the other settings (length, resolution, mode); the
+  prompt text never carries it, not even as "2.39:1" or "vertical".
+  One rule, one reason: the field sets the ratio and the words are
+  ignored or fight the field (`scores-hs-method.md` HS1: the plan
+  said both).
+- **N7 Three physical facts a shot.** Each shot carries three facts
+  the eye can check: a pressure from the space (a narrow aisle, wind),
+  a small action of the body (a thumb on a latch), and one sound or
+  visual motif that returns. Why: facts steer the model; adjectives
+  do not. From RP4; [to test], the repositories give no proof.
+- **N8 Lines checkable on the output.** Write each line so a person
+  can answer yes or no on the finished clip: "calm" becomes "the
+  hand moves under half a metre in the shot"; "fast" becomes "a cut
+  every 1 to 2 s"; "consistent" becomes the end state of each stage.
+  A line that cannot be checked is rewritten before launch (RP1).
+
+### A sensory product: texture and hand-off beats
+
+A scent, a taste or a fabric cannot be drawn, so beats make it visible
+(`scores-hs-method.md` PM3). Give three: light (a window blind opens,
+a beam crosses the glass), texture (smoke thins, oil beads, cloth
+folds under a thumb), and hand-off (the last shot passes the eye to the
+real packshot, composited, label readable). A scent film with light
+only has no texture beat and no hand-off, and loses the sale.
 
 ### Spec as data
 
@@ -193,5 +225,8 @@ refs:     <role: item>
   lens or light; the fields become voice (age, register, pace),
   space (room, distance), sound bed, effects with their causes, and
   the end (a silence length). Spoken Arabic needs a dialect named.
+
+A multi-clip piece also needs the sequence check, in
+[part 2](prompt-method-2.md), layer 6.
 
 Next: [part 2](prompt-method-2.md).

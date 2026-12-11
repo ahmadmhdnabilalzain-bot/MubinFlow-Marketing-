@@ -29,7 +29,11 @@ dropping a layer hands that decision to the model's default [S8].
 - No subtitles: the model may caption dialogue on its own, so end the
   prompt with "no subtitles, no on-screen text" [S8].
 - Generation parameters (ratio, length, resolution) are fields, not words
-  in the prompt [S7].
+  in the prompt [S7]. The plan block lists the ratio as a setting; the
+  prompt never carries it (one rule: [method N6](prompt-method.md)).
+- Speech: every spoken line is in quotes with its language, and for
+  Arabic the dialect named in the same line (Gulf, Egyptian,
+  Levantine or standard) [judgment; `scores-hs-method.md` PM3].
 - The guide's marks, when sound must be told apart from picture: music in
   round brackets, a sound effect in angle brackets, dialogue in braces,
   an on-screen caption in square corner brackets [S7]. Use the brackets
@@ -72,7 +76,9 @@ consistency" for identity, number of characters, clothing, prop ownership
 and direction [S7]. Time ranges allocate pacing, one-second granularity,
 continuous, no overlaps; they are budgets, not edit points; too little in a
 range leaves the model free, too much cuts hard or drops a beat [S7][S8].
-Do not ask for "three actions in one second" [S7].
+Do not ask for "three actions in one second" [S7]. For a stage with a
+high point, state the peak frame and the final image as two lines, so
+the model has a target and a stop [to test; RP1, RP4].
 
 ## Edit and extend
 
