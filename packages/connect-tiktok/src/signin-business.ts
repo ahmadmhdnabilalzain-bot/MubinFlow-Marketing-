@@ -17,7 +17,7 @@ import {
 } from "@payroll/marketing/marketing";
 import { scrub, send, type Json } from "./api";
 import type { TikTokOptions, TtCtx } from "./ctx";
-import { fetchHttp, withTimeout } from "./http";
+import { fetchHttp, quoteBigIds, withTimeout } from "./http";
 import { memoryLedger } from "./ledger";
 import { nowMs, scopesOf } from "./session";
 
@@ -48,11 +48,6 @@ const isAdvertiser = (v: unknown): v is string =>
   typeof v === "string" && /^\d{1,30}$/.test(v);
 const present = (v: unknown) => typeof v === "string" && v.length > 0
   && v.length <= 512;
-
-/** Scope ids can pass 2^53 (7043626160646946818): quote any long
- * whole number before the answer is read, so none loses a digit. */
-const quoteBig = (t: string) =>
-  t.replace(/(?<=[[,:]\s*)(\d{16,})(?=\s*[,\]}])/g, '"$1"');
 
 function grantOf(j: Json, at: number): BusinessGrant | undefined {
   const d = j.data as Json | undefined;
@@ -85,7 +80,7 @@ export async function exchangeBusinessCode(
     o.timeoutMs ?? 30_000), blocked: new Map(), known: new Set(),
   ledger: memoryLedger(), flying: new Map() } as unknown as TtCtx;
   const r = await send(ctx, { client: i.client }, "", { method: "POST",
-    url: BUSINESS_TOKEN_URL, noAuth: true, text: quoteBig,
+    url: BUSINESS_TOKEN_URL, noAuth: true, text: quoteBigIds,
     json: { app_id: i.appId,
       secret: i.appSecret, auth_code: i.authCode,
       return_advertiser_ids: true,

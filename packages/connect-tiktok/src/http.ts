@@ -63,3 +63,14 @@ export function withTimeout(http: Http, ms: number): Http {
       (e) => { clearTimeout(t); reject(e); });
   });
 }
+
+/** TikTok ids (scope, advertiser, campaign, ad) can pass 2^53, such
+ * as 7043626160646946818, and `JSON.parse` would round them. Quotes
+ * any whole number of 16 digits or more, before the text is parsed,
+ * so each id stays a string. */
+export const quoteBigIds = (t: string): string =>
+  t.replace(/(?<=[[,:]\s*)(\d{16,})(?=\s*[,\]}])/g, '"$1"');
+
+/** Parses TikTok JSON with its long ids kept as strings. */
+export const parseTikTok = (t: string): any =>
+  JSON.parse(quoteBigIds(t));

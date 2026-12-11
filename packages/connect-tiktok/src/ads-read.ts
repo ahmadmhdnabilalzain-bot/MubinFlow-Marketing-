@@ -17,7 +17,9 @@ import {
 } from "@payroll/marketing/marketing";
 import { scrub, type Json } from "./api";
 import type { TikTokOptions, TtCtx } from "./ctx";
-import { DEFAULT_MAX_BYTES, fetchHttp, withTimeout } from "./http";
+import {
+  DEFAULT_MAX_BYTES, fetchHttp, parseTikTok, withTimeout,
+} from "./http";
 import { memoryLedger } from "./ledger";
 import { AD_METRICS, tiktokAdRows, type NotRead } from "./ads-read-rows";
 import { isDay, daysBetween } from "./days";
@@ -67,7 +69,7 @@ async function page(ctx: TtCtx, token: string, key: string,
       + `answer: ${(e as Error).message}`, ctx.known));
   }
   let j: Json;
-  try { j = JSON.parse(new TextDecoder().decode(res.body)); } catch {
+  try { j = parseTikTok(new TextDecoder().decode(res.body)); } catch {
     return marketingRefuse("platform-error", "TikTok's answer was not "
       + "JSON");
   }
