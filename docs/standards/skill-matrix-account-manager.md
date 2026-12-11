@@ -1,10 +1,11 @@
 # Skill matrix: the account manager
 
 Version 2, 2026-12-11 (round 58: "Taught in" per row). Owner
-directions: `LEDGER.md` 4en (mastery, a measured proof per skill).
-Round 39, unit MX1. The shape is that of `skill-matrix-web.md`: seven fields per row, and `built` means a proof
-could be run today with the tool named and its pass line read from
-the output. Knowledge in a pack alone is at most `partly built`.
+directions: `LEDGER.md` 4en (mastery, a measured proof per skill). Round 39,
+unit MX1. The shape is that of `skill-matrix-web.md`: seven fields per row,
+and `built` means a proof could be run today with the tool named and its pass
+line read from the output. Knowledge in a pack alone is at most `partly
+built`.
 
 ## How to read it
 
