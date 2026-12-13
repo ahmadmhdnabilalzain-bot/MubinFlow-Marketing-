@@ -233,3 +233,11 @@ Blender Studio characters (CC-BY [S736]). Check each page before use.
 - headless in 5.3: needs an account
 - verdict: REJECT: not open, terms not read
 
+
+## 27. CloudRig (Blender Studio)
+- link: https://gitlab.com/blender/CloudRig
+- licence: file not read (the host rate-limited the request)
+- last activity: not read
+- gives: studio rig generator on top of Rigify [S757]
+- headless in 5.3: unverified
+- verdict: STUDY ONLY until its licence file is read

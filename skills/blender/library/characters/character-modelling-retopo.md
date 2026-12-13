@@ -85,6 +85,9 @@ Rules the best riggers ask for [judgment]:
 7. UVs and normals before rigging; a topology change after shape
    keys breaks them [S708].
 
+- Mark Seam edges along the sculpted strokes to guide retopology of
+  hair shapes [S759].
+
 ## Scale, units and cleanup
 
 - Rigify assumes 1 unit is 1 metre, so a human is about 2 units
@@ -111,6 +114,28 @@ for ob in bpy.context.scene.objects:
 
 Result [S755]: a UV sphere reported 960 triangles, 0 open edges and
 scale (1, 1, 1).
+
+## Characters for a UAE audience
+
+All of this is [judgment]; the client's own guidance wins.
+- Dress is part of the design: a kandura and ghutra with igal, an
+  abaya and shayla, or business and uniform wear. Model each as a
+  separate piece so it can be swapped, and give long garments the
+  cloth treatment in
+  [character-hair-cloth-crowds.md](character-hair-cloth-crowds.md).
+- Keep a modest, friendly default for mascots and guides; ask the
+  client before showing hair, arms or legs in a way their audience
+  may not expect.
+- Show a range of skin tones and ages across a family of characters,
+  and check the lighting on each (see
+  [character-looks-photoreal.md](character-looks-photoreal.md)).
+- Arabic text on a character's clothing or props goes through the
+  shaped-text route in [three-d-arabic-text.md](../../three-d-arabic-text.md).
+- Settings from the UAE (a majlis, a souq, a mall atrium, a villa
+  street) come from the client's own photographs, never from another
+  country's reference.
+- No real person, no religious figure, and no national symbol used as
+  a joke.
 
 ## Cost on the rented GPU
 

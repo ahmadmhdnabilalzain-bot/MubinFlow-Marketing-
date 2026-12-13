@@ -1101,3 +1101,50 @@
   Shader to RGB toon in EEVEE; Freestyle needs a line style; Line Art
   radius; inverted hull recipe; shape key job output; object info
   instances move in step
+
+## S756
+- title: Sprite Fright: Illusion of Simplicity
+- publisher: Blender Studio blog (Julien Kaspar)
+- url: https://studio.blender.org/blog/sprite-fright-the-illusion-of-simplicity/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: no hair simulation, hair rigged for animator control; thick simple
+  strands; minimal noisy surfaces; avoid glossy surfaces, one animated eye
+  highlight; keep one shape language; add complexity selectively
+
+## S757
+- title: Rigging In Sprite Fright: A Video Introduction
+- publisher: Blender Studio blog
+- url: https://studio.blender.org/blog/rigging-sprite-fright-video-introduction/
+- published: 2021-05
+- retrieved: 2026-12-13
+- tier: P
+- supports: CloudRig on Rigify; stretch controls for rubber-hose limbs; quick
+  selection sets; teeth that follow the mouth; squash controls for faces;
+  lattices; naming conventions; set the model to subdivide before rigging;
+  a face can deform too fast for a design
+
+## S758
+- title: Proposal: Facial Rigging with shape keys
+- publisher: Blender Studio blog
+- url: https://studio.blender.org/blog/proposal-facial-rigging-with-shape-keys/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: recent studio facial rigs mix bones, corrective shape keys and
+  extra deformers; control bones drive shape keys through drivers; shapes
+  split by weights; about 85 per cent of the shapes from a temporary armature;
+  shape keys slow sculpting
+
+## S759
+- title: Production Logs, November 2020 (Sprite Fright)
+- publisher: Blender Studio
+- url: https://studio.blender.org/projects/sprite-fright/production-logs/2020/nov/
+- published: 2020-11
+- retrieved: 2026-12-13
+- tier: P
+- supports: no cloth simulation, so body parts hidden under clothing were
+  deleted; bendy bones for eyelids after expression tests; Mark Seam edges
+  guide retopology along sculpted strokes; line-up lit uniformly to compare
+  shading

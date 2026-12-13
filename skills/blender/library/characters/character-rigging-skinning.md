@@ -123,6 +123,25 @@ aimed live.
 - Interop (names like ARKit's 52 blendshapes) is only needed if a
   phone face capture feeds the rig [unverified].
 
+## What the studios do
+
+- Blender Studio rigs Sprite Fright with CloudRig on top of Rigify:
+  stretch controls for rubber-hose limbs, quick selection sets, teeth
+  that follow the mouth, squash controls for faces and lattices; the
+  model is set to subdivide before rigging and bones follow a naming
+  convention [S757]. Its licence file could not be read (rate limit),
+  so it is study only (see [repos-b3.md](repos-b3.md)).
+- Recent studio faces mix bones, corrective shape keys and extra
+  deformers; control bones can drive shape keys through drivers, and
+  shape keys are split by weights from a temporary armature that gets
+  the first 85 per cent [S758]. Shape keys slow sculpting [S758].
+- Eyelids went back to bendy bones after expression tests [S759]. A
+  face can deform faster than the design wants; test extremes early
+  [S757].
+- Decision rule: choose by who animates. Animators want few, named,
+  mirrored controls; a rig with 700 bones is for a hero, not a mascot
+  [judgment].
+
 ## Pose library
 
 A pose asset is a one-frame action marked as an asset; poses live in

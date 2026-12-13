@@ -94,6 +94,15 @@ vertex group makes lines thin at the nose and thick at the jaw.
 Cheap and clean; it fails on very thin parts and sharp corners; add
 bevels.
 
+## What the studio does
+
+Sprite Fright keeps one shape language across modelling, shading,
+grooming and animation, adds complexity only where it makes the
+simple form believable, avoids glossy surfaces and noisy textures, and
+gives the eyes one animated highlight [S756]. For any toon film
+write the shape language in one line on the style sheet and reject
+a shot that breaks it [judgment].
+
 ## Anime-style recipe
 
 Decision: copy the *conventions*, never a named game or series'

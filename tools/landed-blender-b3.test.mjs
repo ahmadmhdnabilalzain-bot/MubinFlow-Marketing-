@@ -37,10 +37,10 @@ test('1b. the lip sync file links the ElevenLabs pack', () => {
   assert.match(read(`${DIR}/character-lipsync.md`), /elevenlabs\//);
 });
 
-test('2. sources S700 to S755 are in sources.md and used', () => {
+test('2. sources S700 to S759 are in sources.md and used', () => {
   const src = read(`${PACK}/sources.md`);
   const used = NEW.map((f) => read(`${DIR}/${f}`)).join('\n');
-  for (let n = 700; n <= 755; n++) {
+  for (let n = 700; n <= 759; n++) {
     const block = src.split(`## S${n}\n`)[1];
     assert.ok(block, `S${n} missing`);
     const head = block.split('\n## ')[0];

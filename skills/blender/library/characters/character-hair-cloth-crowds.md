@@ -55,6 +55,21 @@ Cost [judgment]: strands drive memory and time. A full head at
 hundred megabytes; the 24 GB card is enough; test the hair-heavy
 closeup first.
 
+## What the studios do
+
+Blender Studio's rules for Sprite Fright show where not to spend
+[S756][S759]:
+- No hair simulation: hair was rigged so animators keep control
+  [S756]. Strands were first ruled out, then used but kept thick and
+  simple [S756].
+- No cloth simulation: body parts hidden under clothing were deleted
+  [S759].
+- Minimal noisy surfaces and no glossy surfaces; even the eyes had one
+  animated highlight [S756].
+Default for a marketing mascot: copy them. Simulate only what the shot
+needs to swing, and only when the rigged version cannot do it
+[judgment].
+
 ## Cloth
 
 - Cloth is a modifier in the stack; the result is cached; it is
