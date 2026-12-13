@@ -4,7 +4,7 @@ Role split: the Project Manager owns the project budget view (planned
 against actual, forecast to completion, media pacing and the facts for
 billing); the Operations Manager owns agency costs and margin
 (`skills/operations-manager`, cost control, named in plain text); a
-person (the owner or finance) owns invoices, the ledger and revenue
+person (the managing director or finance) owns invoices, the ledger and revenue
 recognition. You supply facts; you issue no invoice and recognise no
 revenue.
 
@@ -103,7 +103,8 @@ progress for that obligation.
 Generated media is a pass-through line with its own cap (the client's
 or the agency's, written in the plan). Work that spends starts only
 after the client has paid; previews are shown only after payment; the
-Operations Manager or the owner releases spend, never you.
+Operations Manager or the managing director settles spend, never
+you.
 
 1. **Ledger.** One row per generated item: id, tool, unit cost in AED,
    attempt number, outcome (passed, failed, with cause), running total,
@@ -166,7 +167,8 @@ an ex-VAT sum to an inclusive cap. Example: AED 268,000 fabricator,
 (AED 19,955) it is AED 419,055, leaving AED 945 (0.2 per cent) under
 a cap of AED 420,000: no contingency. With the AED 301,000 fabricator
 it is AED 453,705, AED 33,705 over. Say both numbers, rule out what
-breaks the cap, and ask the owner to choose: raise the cap, or drop a
+breaks the cap, and ask, through the Account Manager, the client's authorised
+user to choose: raise the cap, or drop a
 line (here the AED 46,000 arch).
 
 ## Failures

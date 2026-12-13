@@ -138,4 +138,5 @@ first (step 11 of [estimate and schedule](
    [--buffer-days n]`: it prints the product, the lower of the two and
    the date shift if a buffer is added.
 
-Worked case: [Al Ain launch](../examples/alain-launch-independence.md).
+Worked case: [Al Ain launch](
+../library/worked-examples/alain-launch-independence.md).

@@ -65,9 +65,9 @@ accepted [S24]. Write criteria so two people reach the same verdict.
   design (sizes, formats, brand check); email (render in the named
   clients, links, send slot); ad (policy review passed, permit number
   where one applies); report (metrics named, source named, date range).
-- Include who accepts and the response time: "Hessa accepts within one
-  working day; silence is chased on day 2 by the Account Manager,
-  never treated as acceptance".
+- Include who accepts and the response time: "Hessa accepts within 48
+  hours; after hour 48 with no answer the preview is approved and
+  goes out as it stands (final preview: 24 hours)".
 - A criterion that cannot be tested ("modern", "engaging") is turned
   into a reference (a named example) or a review step (the Creative
   Director signs).
@@ -90,7 +90,9 @@ accepted [S24]. Write criteria so two people reach the same verdict.
 ## Common failures and how to catch them
 
 - Deliverable named, quantity not: plan review lists every verb.
-- Acceptance by silence: reject; the rule is a named person and date.
+- Acceptance with no named approver: name the approver and the
+  48-hour rule; silence after hour 48 is approval (a regulated review
+  has no silence rule).
 - Assumption never confirmed: weekly review lists assumptions past date.
 - Exclusion told only on a call: write it into the next status report.
 - Creep by revision: count rounds against the cap

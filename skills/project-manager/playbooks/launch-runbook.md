@@ -54,6 +54,20 @@ Tracks the status of (does not read): `campaign-build`,
    team starts at 07:00 reaches parents before the school run, but the
    team is not in; move it to 07:30 or name an early watcher, and
    judge the first count against the hours that were live [judgment].
+   **Time from own data.** Set each channel's time by these steps
+   (worked case: [Dubai grocery push](
+../library/worked-examples/dubai-grocery-push-hour.md)):
+   1. Pull four weeks of the client's own sends, orders or sessions
+      by hour; in Ramadan use the Ramadan weeks only.
+   2. For every channel (push, email, message, paid start, public
+      opening) pick two possible windows and test them on the
+      client's list or history before the full send. Done when a test
+      is planned with its read time.
+   3. Write the chosen time as an assumption until the test is read.
+   4. A vendor's "best time" figure is a starting hypothesis only: it
+      can pick a window to test, and is never promised.
+   5. No channel starts in the audience's quietest hours. The
+      agency's working window for messages is a limit, not a target.
 7. **Launch hour: production check on the live address.** Staging
    passing is not the live site passing. The web developer's `qa-report`
    and `landing-page-build` are staging evidence; they are not this
@@ -82,6 +96,15 @@ the method in [small-sample decisions](
 ../../measurement/intervals.md). Say the count, the
 window and what it can and cannot tell. Next check at 72 hours and at
 30 events, owner Marketing Analyst.
+
+## Hand-in check
+
+- Is each channel's time from the client's own hours, two windows
+  tested, written as an assumption until read?
+- Is no start inside the audience's quietest hours?
+- Is no vendor figure promised to the client?
+- Does the client's own team, never the agency, answer replies to
+  the push, email and message?
 
 ## Decision points
 

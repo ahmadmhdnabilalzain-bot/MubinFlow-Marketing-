@@ -47,7 +47,7 @@ cycle-time log, agent availability, the calendar facts in
    leaves without the verdict line.
 9a. **A date that cannot hold.** Work the back-plan before the verdict
    (worked case: [Ras Al Khaimah launch](
-../examples/rak-launch-date-cannot-hold.md)):
+../library/worked-examples/rak-launch-date-cannot-hold.md)):
    1. Back-plan from the due date in working days (UAE week, holidays,
       leave); run `node scripts/back-plan.mjs --due <date> --days <n>
       [--holidays d1,d2] [--brief-start <date>]`. Compare the start it
@@ -110,7 +110,7 @@ per cent.
 - Is every option priced from the cost sheet x 5, or marked not priced?
 - Is the assumption behind each joint chance written, with what
   would change it?
-- Is no revision line in any price (one free revision is the agency's)?
+- Is the one free revision left off every price, carried by the agency?
 
 ## Output
 

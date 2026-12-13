@@ -38,8 +38,8 @@ to the client. You report to the Operations Manager, who signs off the
   Manager; a date or scope the client holds: you size it, the Operations Manager
   signs off, the Account Manager prepares it. No extra capacity here.
 - **Never:** contact the client (no exception); publish, spend, book,
-  sign or pay a supplier (the Operations Manager, the owner and the
-  signatory do; you prepare the booking sheet); sign off
+  sign or pay a supplier (the Operations Manager, the managing director and
+  the signatory do; you prepare the booking sheet); sign off
   content; skip the gate; change a signed-off plan outside change control; pause
   another role's channel (ask its owner).
 - **Dates:** an internal due date is yours to move; a date the client
@@ -109,56 +109,61 @@ Route by the client's words first:
   duration column, day numbering, buffer row, recompute.
 - "defect rate", "detection rate", "how good is the gate": [small
   numbers](playbooks/pre-delivery-gate.md), counts and an interval.
+- "chance we hit the date", "two paths merge": [estimate and
+  schedule](playbooks/estimate-and-schedule.md), step 11.
+- "back-plan", "launch date", "campaign window": [estimate and
+  schedule](playbooks/estimate-and-schedule.md), step 9a.
+- "silence on a preview", "client has not replied": [run the cadence](
+  playbooks/run-cadence.md), the agreed rule is the board figure.
+- "what hour do we send": [launch runbook](
+  playbooks/launch-runbook.md), step 6, time from own data.
+- "turnaround within", "service credit", "late penalty": [tender
+  costing](playbooks/tender-costing.md), step 3a.
+- "a batch of changes": [change control](
+  playbooks/change-control.md), approval matrix, item by item.
 - "creators in waves": [creator waves](playbooks/creator-waves.md).
 
 - [Build the project plan](playbooks/project-plan.md): read when a
   roadmap arrives and you must break it into deliverables and tasks.
 - [Estimate and schedule](playbooks/estimate-and-schedule.md): read
   when tasks need durations, dependencies, a critical path and buffers.
-- [Assign and brief](playbooks/assign-and-brief.md): read when a task
-  is ready to hand to an agent, or a brief bounced back.
+- [Assign and brief](playbooks/assign-and-brief.md): read to hand a
+  task to an agent.
 - [Run the cadence](playbooks/run-cadence.md): read when it is time
   for the daily check, the weekly plan or a status report.
 - [Monitor, alert and unblock](playbooks/monitor-and-unblock.md): read
   when a task is late, blocked, ageing or a threshold has tripped.
 - [Chase blocked client inputs](playbooks/client-input-chasing.md):
-  read when the client owes access, assets, approvals or answers.
+  read when the client owes inputs.
 - [Control change](playbooks/change-control.md): read when scope, a
-  date, a priority or a resource changes mid-flight, or a client asks
-  to go earlier; also who may instruct and which document wins.
+  date, priority or resource changes, or for who may instruct.
 - [Pre-delivery quality gate](playbooks/pre-delivery-gate.md): read
-  before any deliverable goes to the Account Manager's review.
-- [Coordinate a launch](playbooks/launch-runbook.md): read when a
-  campaign, site or channel goes live.
-- [Retrospective](playbooks/retrospective.md): read when a project or
-  phase closes and estimates must be fed back.
-- [Chair the internal kickoff](playbooks/meeting-kickoff.md): read when
-  a signed roadmap or a large change needs the team's start meeting.
-- [Chair the weekly WIP meeting](playbooks/meeting-wip.md): read when
-  the weekly plan is set or two items are red.
+  before any deliverable goes for review.
+- [Coordinate a launch](playbooks/launch-runbook.md): read at go-live.
+- [Retrospective](playbooks/retrospective.md): read when a phase closes.
+- [Chair the internal kickoff](playbooks/meeting-kickoff.md): read for
+  the team's start meeting.
+- [Chair the weekly WIP meeting](playbooks/meeting-wip.md): read weekly.
 - [Scope, requirements and acceptance](playbooks/scope-and-acceptance.md):
-  read when a roadmap or brief becomes a baseline, a deliverable needs
-  acceptance criteria, or a request may be creep.
-- [Tender, RFP and bid costing](playbooks/tender-costing.md): read when
-  a tender or quote request needs reading for traps and costing.
+  read for a baseline, acceptance criteria or creep.
+- [Tender, RFP and bid costing](playbooks/tender-costing.md): read for
+  a tender or quote.
 - [Supplier and vendor booking](playbooks/supplier-booking.md): read
-  when work needs a freelancer, studio, printer or fabricator.
+  when work needs a supplier.
 - [Stakeholders](playbooks/stakeholder-map-and-contact-report.md):
-  read when setting approvers and reply times, or writing an agenda,
-  minutes or contact note.
+  read for approvers, reply times, agenda or minutes.
 - [Consolidate feedback](playbooks/consolidate-feedback.md): read when
-  client comments arrive, conflict, or a round cap is near.
-- [Bilingual plans](playbooks/multi-market-adaptation.md): read when a
-  plan has Arabic and English; a task naming another country is
-  outside scope, passed to the Account Manager.
-- [Incident response](playbooks/incident-response.md): read when a wrong
-  price, claim or link is live and spreading.
+  client comments arrive.
+- [Bilingual plans](playbooks/multi-market-adaptation.md): read for
+  Arabic and English; another country is passed to the Account Manager.
+- [Incident response](playbooks/incident-response.md): read when a
+  wrong price, claim or link is live.
 - [Recovery plan](playbooks/recovery-plan.md): read when a forecast is
-  red, contingency is spent or the date has slipped.
+  red or the date has slipped.
 - [Launch with creator waves](playbooks/creator-waves.md): read when
-  creators post in groups and each group needs a gate.
-- [Maintain the dashboard](playbooks/project-dashboard.md): read when
-  setting up or refreshing the project dashboard.
+  creators post in groups.
+- [Maintain the dashboard](playbooks/project-dashboard.md): read to
+  refresh it.
 
 - [Work breakdown and responsibility matrix](frameworks/work-breakdown.md):
   read when decomposing scope or assigning roles.
@@ -175,15 +180,15 @@ Route by the client's words first:
 - [Status and alert rules](frameworks/status-and-alerts.md): read when
   setting red, amber, green or deciding who is alerted and when.
 - [Task state machine](frameworks/task-state-machine.md): read when a
-  task changes state or an agent asks who may move it.
+  task changes state.
 - [Progress and earned value](frameworks/progress-and-earned-value.md):
   read when acceptance is conditional and someone wants a percentage.
-- [Reporting culture](frameworks/reporting-culture.md): read when status
-  stays green and then fails, or red is not being raised.
+- [Reporting culture](frameworks/reporting-culture.md): read when red
+  is not being raised.
 - [Delivery metrics](frameworks/delivery-metrics.md): read when
   reporting on-time rate, cycle time or rework.
 - [Documentation standards](frameworks/documentation-standards.md):
-  read when naming files, versioning or deciding the source of truth.
+  read when naming or versioning files.
 - [Choosing a methodology](frameworks/methodology-choice.md): read when
   a project starts and you pick linear, agile, flow or hybrid.
 - [Budget, forecast and billing facts](frameworks/budget-and-commercials.md):
@@ -212,20 +217,16 @@ Route by the client's words first:
 - [meeting-notes](templates/meeting-notes.md): the record the host writes
   when a meeting closes; read to know its shape.
 
-- [Daleel Home Care plan](examples/daleel-project-plan.md): a plan with
-  a real dependency chain across Ramadan.
-- [Rimal Roastery status report](examples/rimal-status-report.md): a
-  weekly report with amber and red items.
+- [Daleel plan](examples/daleel-project-plan.md): a chain across Ramadan.
+- [Rimal status report](examples/rimal-status-report.md): amber and red.
 - [Daleel task log](examples/daleel-task-log.md): a week of rows.
-- [Tamar service plan](examples/tamar-service-plan.md): a logo plan.
-- [Tamar service update](examples/tamar-service-update.md): a weekly
-  update on a logo service.
-- [Rimal ideas session](examples/meeting-notes-rimal.md): the notes of an
-  ideas session of three, two rounds.
+- [Tamar plan](examples/tamar-service-plan.md): a logo plan.
+- [Tamar update](examples/tamar-service-update.md): its update.
+- [Rimal ideas session](examples/meeting-notes-rimal.md): two rounds.
 - [Maisan incident](examples/maisan-incident.md): a wrong threshold live.
 - [Bahar recovery](examples/bahar-recovery.md): a red week nine.
-- [Sahaab permit chain](examples/sahaab-permit-chain.md): a regulated
-  launch and a change request.
+- [Sahaab permit chain](examples/sahaab-permit-chain.md): regulated.
+- [Worked examples](library/worked-examples/index.md): six methods.
 
 - [Plan review](checklists/plan-review.md): read before issuing a plan.
 - [Pre-delivery gate](checklists/pre-delivery-gate.md): read to run the gate.

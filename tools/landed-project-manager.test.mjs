@@ -8,13 +8,15 @@ const { earnedValue } = await import(`${S}/earned-value.mjs`);
 const { backPlan } = await import(`${S}/back-plan.mjs`);
 
 const ROOT = "skills/project-manager";
+const WE = "library/worked-examples/";
 const read = (f) => {
   const p = path.join(ROOT, f);
   assert.ok(fs.existsSync(p), `${p} is missing`);
   return fs.readFileSync(p, "utf8");
 };
+const flat = (t) => t.toLowerCase().replace(/\s+/g, " ");
 const has = (file, phrase) => assert.ok(
-  read(file).toLowerCase().includes(phrase.toLowerCase()),
+  flat(read(file)).includes(flat(phrase)),
   `${ROOT}/${file} lacks "${phrase}"`);
 const mdFiles = (d) => fs.readdirSync(d, { withFileTypes: true })
   .flatMap((e) => e.isDirectory() ? mdFiles(path.join(d, e.name))
@@ -35,7 +37,7 @@ test("F1 independence test: playbook, framework, router, example", () => {
   has("frameworks/critical-path-and-buffers.md", "## Independence test");
   router("chance we hit the date", "playbooks/estimate-and-schedule.md");
   router("two paths merge", "playbooks/estimate-and-schedule.md");
-  has("examples/alain-launch-independence.md", "independence test");
+  has(WE + "alain-launch-independence.md", "independence test");
 });
 
 test("F2 agreed rule is the board figure, silence rule, status set", () => {
@@ -46,7 +48,7 @@ test("F2 agreed rule is the board figure, silence rule, status set", () => {
   has("playbooks/run-cadence.md", "estimate to complete");
   router("silence on a preview", "playbooks/run-cadence.md");
   router("client has not replied", "playbooks/run-cadence.md");
-  has("examples/sharjah-furniture-earned-value.md",
+  has(WE + "sharjah-furniture-earned-value.md",
     "agreed rule is the board figure");
 });
 
@@ -57,14 +59,14 @@ test("F3 a date that cannot hold: step 9a, router, example", () => {
   router("back-plan", "playbooks/estimate-and-schedule.md");
   router("launch date", "playbooks/estimate-and-schedule.md");
   router("campaign window", "playbooks/estimate-and-schedule.md");
-  has("examples/rak-launch-date-cannot-hold.md", "date that cannot hold");
+  has(WE + "rak-launch-date-cannot-hold.md", "date that cannot hold");
 });
 
 test("F4 time from own data in launch runbook step 6", () => {
   has("playbooks/launch-runbook.md", "time from own data");
   has("playbooks/launch-runbook.md", "two possible windows");
   router("what hour do we send", "playbooks/launch-runbook.md");
-  has("examples/dubai-grocery-push-hour.md", "time from own data");
+  has(WE + "dubai-grocery-push-hour.md", "time from own data");
 });
 
 test("F5 turnaround term and approval matrix", () => {
@@ -76,8 +78,8 @@ test("F5 turnaround term and approval matrix", () => {
   router("service credit", "playbooks/tender-costing.md");
   router("late penalty", "playbooks/tender-costing.md");
   router("a batch of changes", "playbooks/change-control.md");
-  has("examples/retainer-turnaround-clause.md", "service remedy");
-  has("examples/fujairah-change-batch.md", "item by item");
+  has(WE + "retainer-turnaround-clause.md", "service remedy");
+  has(WE + "fujairah-change-batch.md", "item by item");
 });
 
 test("stale phrases are gone from every pack file", () => {
@@ -89,7 +91,7 @@ test("stale phrases are gone from every pack file", () => {
     "revision fee", "revision line", "add us as a partner",
     "share your login"];
   for (const f of mdFiles(ROOT)) {
-    const t = fs.readFileSync(f, "utf8").toLowerCase();
+    const t = flat(fs.readFileSync(f, "utf8"));
     for (const s of stale) {
       assert.ok(!t.includes(s), `${f} still says "${s}"`);
     }
