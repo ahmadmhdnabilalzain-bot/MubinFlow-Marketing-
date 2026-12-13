@@ -8,6 +8,19 @@ variant of engagement rate. Other KPI files:
 [traffic and conversion](kpi-traffic-conversion.md),
 [cost, revenue and retention](kpi-cost-revenue-retention.md).
 
+## Map
+
+- Lines 24-31: why a metric name is not a definition.
+- Lines 32-46: reach against impressions and views.
+- Lines 47-90: each platform's definitions.
+- Lines 91-116: view and attention metrics.
+- Lines 117-126: what counts as engagement.
+- Lines 127-162: which engagement rate.
+- Lines 163-179: a worked engagement case.
+- Lines 180-199: share of voice.
+- Lines 200-207: what to do when figures differ.
+- Lines 208-218: what usually goes wrong.
+
 ## Rule 0: a metric name is not a definition
 
 The same word means different things on different platforms, and the
@@ -183,6 +196,14 @@ Require a minimum reach (for example 500 accounts) before ranking
 - **Net promoter score** = percentage of promoters (9 to 10) minus
   percentage of detractors (0 to 6) on the 0 to 10 recommend question
   [S41]. Passives count in the base only [S41].
+
+## When two figures disagree
+
+Before comparing figures from two reports, follow [reconciling
+reports](reconciling-reports.md): same definition, period, zone,
+scope, window and counting rule first; totals of unique counts (reach,
+frequency) never add up across levels. Tolerances are in the
+[data-quality checklist](data-quality-checklist.md).
 
 ## Failure modes and what to check first
 

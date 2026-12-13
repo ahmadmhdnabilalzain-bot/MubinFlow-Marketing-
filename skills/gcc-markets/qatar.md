@@ -33,9 +33,10 @@ Qatar. Population and platform reach are in
   Tuesday 17 to Monday 23 March, back on Tuesday 24 [S24].
 - The central bank and financial institutions set their own dates
   [S24]. Use the longest of the two for payments.
-- National Day is 18 December and the working week is Sunday to
-  Thursday with a Friday-Saturday weekend [unverified]; confirm before
-  fixing dates.
+- National Day is 18 December [S40]; the Amiri Diwan announces the
+  holiday days shortly before, see [national days](national-days.md).
+  The working week is Sunday to Thursday with a Friday-Saturday
+  weekend [unverified]; confirm before fixing dates.
 
 ## Language and tone [judgment]
 

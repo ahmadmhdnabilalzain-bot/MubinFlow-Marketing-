@@ -10,9 +10,10 @@ events and retail seasons. Islamic dates are in
 
 - New Year, 1 Jan: an official holiday for public and private
   sectors [S1].
-- National Day (Eid Al Etihad), 2 to 3 Dec: an official two-day holiday
-  [S1]. In 2026 federal staff got Wed 2 to Fri 4 Dec, so the break can
-  be longer than the official two days [S6].
+- National Day (Eid Al Etihad), 2 and 3 Dec: an official two-day
+  holiday for public and private sectors [S1]. In 2026 federal staff
+  got Wed 2 to Fri 4 Dec, so the break can be longer than the two
+  official days [S6].
 - Flag Day, 3 Nov: an annual national occasion [S21]. It is not on
   the u.ae public holiday list, so it is not a day off [S1].
   Plan it as a content moment, not a closure.
@@ -20,6 +21,12 @@ events and retail seasons. Islamic dates are in
   programme [S20]. Check the year's programme before planning.
 - Commemoration Day, 30 Nov [S79]: not on the u.ae public holiday
   list, so plan it as a content moment [S1].
+
+Official days a year, as the u.ae list reads on 2026-12-13 [S1]: New
+Year 1; Eid Al Fitr listed as 4 (1 to 3 Shawwal, plus day 30 of
+Ramadan when Ramadan has 30 days); Arafah Day 1; Eid Al Adha 3;
+Hijri New Year 1; Prophet's birthday 1; National Day 2. That sums to
+13 days as listed. The Islamic days follow the moon sighting [S1].
 
 Rule: when a client asks "is X a day off?", answer from the u.ae list
 [S1] and the latest Cabinet announcement, never from last year.

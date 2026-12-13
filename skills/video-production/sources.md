@@ -504,3 +504,55 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: TV Masthead autoplays without sound, no call to action
+
+## S4001
+- title: Arabic Timed Text Style Guide
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215517947
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Arabic subtitles: 42 characters a line, 2 lines, adult 20 and
+  children's 17 characters a second; hard-of-hearing text adult 23 and
+  children's 20
+
+## S4002
+- title: English (USA) Timed Text Style Guide
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: US English: 42 characters a line, adult 20 and children's 17
+  characters a second
+
+## S4003
+- title: Timed Text Style Guide: General Requirements
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: minimum 5/6 second (20 frames at 24 fps), maximum 7 seconds, 2
+  lines maximum
+
+## S4004
+- title: Prime Video Subtitling Guidelines
+- publisher: Prime Video Tech Docs
+- url: https://videocentral.amazon.com/support/delivery-specifications/prime-video-subtitling-guidelines
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: adult 17 and children's 13 characters a second, 42 characters a
+  line, 2 lines, minimum 5/6 second, maximum 7 seconds, 2-frame gap; language
+  guides override
+
+## S4005
+- title: Timed Text Requirements
+- publisher: Paramount Operations Portal
+- url: https://pop.paramount.com/?p=1015
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 18 characters a second unless noted; event 20 frames to 6 seconds;
+  IMSC1.1 37 characters a row, 2 rows; closed captions 32 a row

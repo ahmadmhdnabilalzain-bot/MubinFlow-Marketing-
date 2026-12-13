@@ -21,7 +21,7 @@ deal; consent lives on the contact with channel, date and wording.
 
 ## Field groups a senior sets up first
 
-- Identity: name, email, mobile in international format (+971...),
+- Identity: name, email, mobile in E.164 (+ then country code, digits only),
   preferred language, company link.
 - Consent per channel: status, date, source, wording version, proof
   link. Never one global "subscribed" flag.
@@ -43,7 +43,8 @@ Keep to five to seven open stages. [judgment]
 
 - Match key: normalised email first; then mobile in E.164; then
   name plus company. Normalise before matching: lower-case email,
-  strip spaces and leading zeros, add +971.
+  strip spaces, hyphens and brackets; drop the leading 0 of a UAE
+  national number and add +971; keep any other country code as given.
 - Merge keeps the oldest creation date, the earliest source, the
   strictest consent state (an opt-out wins), and all activity.
 - Never auto-merge on name alone. Review queue for fuzzy matches.

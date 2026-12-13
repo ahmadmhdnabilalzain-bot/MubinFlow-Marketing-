@@ -599,14 +599,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: learning phase
-## S76
-- title: Learning phase FAQ
-- publisher: TikTok Ads Help
-- url: https://ads.tiktok.com/resources/help/article/learning-phase-faq
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: 50 conversions indicator
 ## S77
 - title: Choose the right objective
 - publisher: TikTok Ads Help
@@ -1842,3 +1834,45 @@
 - retrieved: 2026-12-11
 - tier: P
 - supports: advert approval service for training institutes
+
+## S4003
+- title: Learning Phase
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/learning-phase
+- published: 2026-06
+- retrieved: 2026-12-13
+- tier: P
+- supports: volatility declines after about 25 results or 7 days; no
+  50-conversion figure on the page; the FAQ URL returned the same page
+
+## S4004
+- title: Import conversions from ad clicks using files (legacy)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7014069
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Conversion Time is when the conversion occurred, with time zone;
+  upload an extra day each import; 24 to 48 hours to process; duplicates by
+  action name, time and identifier; Google points to Data Manager
+
+## S4005
+- title: About Target ROAS bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6268637
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: requirements by campaign type: Search and Shopping 15 conversions
+  in 30 days; Demand Gen 50 in 35 days or 100 account-wide; Video action 30 in
+  30; Hotel 50 a week
+
+## S4006
+- title: About conversion windows
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/3123169
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: click-through window set from 1 to 30, 60 or 90 days by conversion
+  source; 7 days or more recommended

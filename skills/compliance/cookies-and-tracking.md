@@ -209,8 +209,9 @@ hidden, which invites complaints. Fix (a) to (c) first [judgment].
 
 - I read the full PDPL text and searched the DIFC law text: neither
   contains a child-specific article or age threshold. [S21][S23]
-- A child digital safety law was reported in 2025 under federal
-  legislation. I did not open it: [unverified].
+- Federal Decree-Law No. 26 of 2025 on child digital safety bars
+  collecting or using under-13 personal data unless strict conditions
+  are met [S200]. Detail: [children's data](children-data.md).
 - Rule [judgment]: do not set tracking pixels on sites or pages
   aimed at under-18s, do not build retargeting or lookalike audiences
   from under-18s, and exclude under-18s from interest targeting where

@@ -1,6 +1,6 @@
 # Playbook: set up and clean a CRM
 
-Verified: 2026-12-06
+Verified: 2026-12-13
 
 Trigger: no CRM, a spreadsheet, a CRM nobody trusts, or a migration.
 Choose the tool in [tools](../tools.md); model data per
@@ -22,9 +22,13 @@ Inputs: current lists, sales process, forms, access, `access-checklist`
    charges 1 credit per 10 records written [S32].
 4. De-duplicate before and after import using the rules in the data
    model; hold fuzzy matches for the client's operator to confirm.
-5. Normalise: mobiles to +971 format, emails lower-case, country and
-   city picklists, company names trimmed. Done when a sample of 100
-   rows shows under 2 per cent errors.
+5. Normalise: mobiles to E.164 (a plus sign, country code and number,
+   digits only, 15 at most [S4011]; for a UAE mobile 05x xxx xxxx
+   becomes +9715xxxxxxxx, the leading 0 dropped [S4012]), keeping the
+   country code a contact gave, never forcing +971 on a foreign
+   number; emails lower-case, country and city picklists, company
+   names trimmed. Done when a sample of 100 rows shows under 2 per
+   cent errors.
 6. Connect sources: web forms, WhatsApp, calls, store, ad lead forms.
    Each writes the lead-source fields; no source writes free text.
 7. Automate hygiene: weekly task for stale deals, deals with no

@@ -45,7 +45,7 @@ client need one?
   holds data the client cannot get otherwise, the lawful basis covers
   the join, and scale justifies it; otherwise first-party lists,
   Conversions API and lift tests.
-- File: first-party-data-stack.md
+- File: clean-rooms-and-tag-gateway.md
 
 ### Q48
 Is there a BigQuery region in the UAE? What follows for the data law?
@@ -60,7 +60,7 @@ setup does Google recommend?
 - Answer: same-origin paths on the client's domain, two different paths
   (scripts and data); CDN plus server-side tagging is the recommended
   option.
-- File: first-party-data-stack.md
+- File: clean-rooms-and-tag-gateway.md
 
 ### Q50
 Sahaab Skin Clinic asks to upload its patient list for lookalikes. What

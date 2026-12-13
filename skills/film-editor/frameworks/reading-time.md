@@ -1,6 +1,6 @@
 # Reading time and timing words with the voice
 
-Verified: 2026-12-06
+Verified: 2026-12-13
 
 Read to time any words that appear on screen: a headline, a caption, a
 price, a legal line, a name. How a title is styled and set in Arabic
@@ -32,8 +32,13 @@ pack; this file is the timing.
 
 Netflix's guides set a floor of 5/6 of a second and a ceiling of 7
 seconds for a subtitle, two lines at most [S4]; its Arabic guide sets 42
-characters to a line and 20 characters a second for adults [S3]; that is
-a television limit for a viewer with nothing else to watch. A short
+characters to a line, and 20 characters a second for adults and 17 for
+children's programmes [S3][S4001]; US English 20 and 17 [S4002];
+Prime Video's general guidance is 17 and 13 [S4004]; Paramount caps
+18 [S4005]. The 5/6 second floor and 7 second ceiling are general to
+Netflix [S4003]. The dated table is in the video-production
+`captions.md`. These are television limits for a viewer with nothing
+else to watch. A short
 vertical film is read on a phone, so keep to:
 
 - one or two lines; 24 to 28 characters a line for Arabic and 28 to 32

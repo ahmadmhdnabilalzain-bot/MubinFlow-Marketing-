@@ -1,0 +1,144 @@
+# Reading test data: in flight, unequal audiences, split data
+
+Verified: 2026-12-13. Method is stable; platform delivery behaviour is
+not, so check the split-test help page of the platform in use.
+
+Use when a test is still running and someone wants a look, when the
+two arms did not reach the same kind of people, when the metrics point
+different ways, when a result needs repeating, or when a result is
+split by device, market or segment. Sizing and stopping are in
+[small and noisy results](small-sample-decisions.md); the formulas are
+in [test statistics](test-statistics.md).
+
+## Map
+
+- Lines 22-37: a test still running.
+- Lines 38-71: arms that reached unequal audiences.
+- Lines 72-91: metrics that disagree.
+- Lines 92-110: replications, winner's curse.
+- Lines 111-138: split results, Simpson's paradox.
+- Lines 139-144: what usually goes wrong.
+
+## Reading a test in flight
+
+Allowed at any time: allocation (is the split what was planned),
+delivery and spend per arm, errors, tracking firing in both arms, the
+sample-ratio check. Not allowed as a basis for action: the result
+metric, any p-value, any "so far B leads" line [S103].
+
+If a client insists on a status, give the plan, not the score: "day 9
+of 28, sample 34 percent, tracking and split healthy, no reading until
+the planned size." Where an early reading is unavoidable, report it
+with its interval and the label "provisional, not a result".
+
+Early gaps shrink: the first days overstate effects, because small
+samples are extreme [S112] and novelty can lift a new design before
+it fades [S98]. Run whole weeks so each weekday appears equally.
+
+## Arms that reached unequal audiences
+
+A test compares two things only when the arms differ in one thing.
+Ad platforms break this when the delivery system, not the analyst,
+decides who sees which ad: each ad is shown to the people it expects
+to respond, so the arms hold different audiences. A gap between them
+then mixes the effect of the creative with the effect of who was
+reached. Delivery shifts toward the apparent winner within days
+[S98][judgment].
+
+Check first, before any reading:
+1. Are the audiences the same definition and the same size? Compare
+   age, gender, device, placement, new against returning, and
+   past-buyer share across arms.
+2. Are impressions within about 10 percent of each other [judgment]?
+3. Did the platform use a randomised split tool, or two ordinary ads
+   in one ad set? Only the first randomises people.
+
+If the arms differ, there is no test. Options in order of strength:
+- Re-run with the platform's split-test tool, or equal-budget
+  separate ad sets with disjoint audiences, one variable changed.
+- Compare within matched segments (past buyers with past buyers) and
+  report each segment on its own, if each holds at least 30 events.
+- Report the result as an observation about delivery, not about the
+  creative, and do not scale on it.
+
+Worked case (fictional café group): variant B converts at 6.0 percent,
+A at 2.0 percent. B was shown 70 percent to returning customers, A 15
+percent. Returning customers convert at about 8 percent whatever they
+see, new at 1.5 percent. Expected rate if the creative did nothing: B
+0.7 x 8 + 0.3 x 1.5 = 6.05 percent; A 0.15 x 8 + 0.85 x 1.5 = 2.48
+percent. The three-fold gap is explained by audience mix; the creative
+effect is not shown.
+
+## Metrics that disagree
+
+Typical: click-through rate up, conversion rate down; reach up,
+revenue flat; platform conversions up, orders flat. Handle in order:
+1. Return to the primary metric written in the plan. It decides. The
+   other metrics are guardrails or diagnostics, not second votes.
+2. A leading metric (clicks) that rises while the primary (orders per
+   visit) falls usually means the ad attracted the wrong people or the
+   promise does not match the page. Report both and recommend the
+   primary.
+3. Metrics on different bases (per impression, per click, per session)
+   can move in opposite directions without conflict. Convert to one
+   chain: impressions, click-through, conversion, value per
+   conversion; see [KPIs by funnel stage](funnel-metrics.md).
+4. If two sources disagree on the same metric, go to
+   [reconciling reports](reconciling-reports.md) before reading either.
+5. Twelve metrics checked give a false positive by chance; label
+   post-hoc findings exploratory ([test statistics](
+   test-statistics.md), multiple comparisons).
+
+## Replications and the winner's curse
+
+The arm picked because it looks best is likely to have had good luck;
+the selected effect overstates the true one, and the next run reads
+smaller [S112][judgment]. So:
+1. Treat a first win as a hypothesis when the interval's low end is
+   below the lift that pays.
+2. Plan the confirmation at least as large as the first test, and size
+   it on the low end of the first interval, not the point estimate.
+3. Pre-register the same metric and rule. A confirmation that changes
+   the rule is a new test.
+4. Scale in steps while confirming: ship to a share of traffic and
+   keep the holdout.
+5. Combine repeats of the same test by pooling the counts and
+   recomputing the interval; do not average the p-values.
+
+Two tests that disagree are one test with a wide interval. Pool them
+before concluding either way.
+
+## Split data
+
+A result can be split by device, market, language, new against
+returning, or time. Splits are useful for diagnosis and risky for
+conclusions.
+
+Simpson's paradox: an arm can lead in every segment and trail in the
+total, when the arms hold different segment mixes [S111]. Worked case
+(fictional): A got 400 mobile visitors and 1,600 desktop; B got 1,600
+mobile and 400 desktop. A converts 6 percent on mobile (24) and 10
+percent on desktop (160): 184 of 2,000, 9.2 percent. B converts 7
+percent on mobile (112) and 11 percent on desktop (44): 156 of 2,000,
+7.8 percent. B wins in both segments and loses overall because most of
+its traffic was mobile, which converts less. Compare like with like:
+weight both arms to the same mix (half mobile, half desktop): A 8.0
+percent, B 9.0 percent. Report the weighted figure and say that the
+raw totals are driven by mix.
+
+Rules for split results:
+1. Choose the splits before the test; any other split is exploratory.
+2. Each cell needs the same sample discipline as the whole: under 30
+   events, direction only.
+3. A segment that "wins" while the total is flat is a search for noise
+   until a second test repeats it.
+4. If the arms' segment mixes differ materially, the sample-ratio
+   check is the first thing to examine inside the segment.
+5. Report the total, the segments and the mix together.
+
+## Failure modes
+
+- Looking at the result "just to check" and then changing the plan.
+- Comparing arms that reached different people.
+- Choosing the one favourable segment from a flat test.
+- Shipping the first winner without a confirmation.

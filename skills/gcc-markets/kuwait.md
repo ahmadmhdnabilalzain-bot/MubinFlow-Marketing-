@@ -47,8 +47,9 @@ deadline without a licence clause [judgment].
 
 ## Calendar
 
-- National Day 25 February and Liberation Day 26 February; weekend
-  Friday and Saturday [unverified]; confirm each year.
+- National Day 25 February and Liberation Day 26 February; closed
+  both days in 2026 [S42]; weekend Friday and Saturday [unverified];
+  see [national days](national-days.md).
 - Eid dates are announced by government notice; do not copy UAE or
   Saudi dates [judgment].
 

@@ -80,6 +80,9 @@ general facts and keep only their role-specific consequences.
 - [Money](money.md): read when showing prices, VAT or currency.
 - [Arabic address forms](arabic-address-forms.md): read when writing
   Arabic "you", titles, names or CRM greetings for a Gulf audience.
+- [Digits and bidi](digits-and-bidi.md): read when numbers, prices, phone
+  numbers or percentages sit in Arabic layout, when asked which digit
+  form to use, "does the layout flip numbers" or a sign jumps sides.
 - [Arabic web typography](arabic-web-typography.md): read when choosing
   or setting an Arabic font, or checking a font licence.
 - [Phone numbers](phone-numbers.md): read when a form, list or import

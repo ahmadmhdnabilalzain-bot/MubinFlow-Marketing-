@@ -1,6 +1,6 @@
 # Colour in OpenColorIO and ACES
 
-Verified: 2026-12-10 (Blender 5.3).
+Verified: 2026-12-13 (Blender 5.3).
 
 Read for: colour management, view transforms, HDR, intermediate files,
 and the order of a grade. The finishing engine's own grade is in
@@ -67,10 +67,26 @@ asked. The requirements [S10]:
 - codec H.265 or AV1, bit depth 10 or 12;
 - 10-bit PQ is the safest default.
 
-HDR video is written with 100 nits diffuse white; HDR stills with
-203 nits [S10]. Mastering views exist for 500, 1000, 2000 and 4000
-nits [S10]. When the platform or the client's screens are SDR, deliver
-SDR and say so: an HDR file shown on an SDR path looks flat.
+Two sources, two numbers (read 2026-12-13):
+- Blender writes HDR video with 100 nits diffuse white, "to match the
+  convention in most video players and browsers", and HDR stills (AVIF
+  or PNG) with 203 nits [S10][S4002].
+- ITU-R BT.2408-9 (03/2026), a Report on HDR television production,
+  sets HDR Reference White, the diffuse white of a 100 per cent white
+  card, at 203 cd/m2 on a PQ display (58 per cent PQ, 75 per cent
+  HLG on a 1,000 cd/m2 display), with graphics white at the same
+  level; it gives one level for video, none for stills [S4001].
+
+So stills agree. A Blender video places the same white at 100 nits,
+about half the BT.2408 level (203 / 100 = the report's 2.03 scale
+factor [S4001]). Rule: for a broadcast-style HDR master, raise the
+exposure of a Blender HDR video by 2.03 times, about one stop, or
+regrade the white to 203 in the finishing tool; for web delivery to
+players that follow the 100-nit convention, leave it, and state which
+white the file carries [judgment on the choice]. Mastering views exist
+for 500, 1000, 2000 and 4000 nits [S10]. When the platform or the
+client's screens are SDR, deliver SDR and say so: an HDR file shown on
+an SDR path looks flat.
 
 ## Configuration in a headless run
 
