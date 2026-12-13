@@ -9,9 +9,10 @@ unit. Lead: `session_01CnH9wt6XhAcUhHV3HNiWX3`. Branch
 every 30 minutes. Open no pull request. Time limit 210 minutes;
 check `date -u`. Progress lines to the lead at 90 and 180 minutes,
 report at the end, all with `send_message`. Run `pnpm install
---frozen-lockfile` once. Useful installed skills: `animatedwebs:*`,
-`21st:21st-ui`, `remotion:*`, `frontend-design:frontend-design`
-(read them for method; nothing they publish is used).
+--frozen-lockfile` once. Skills or plugins installed in your
+session are not knowledge (4gw): anything of value from them is
+written into the pack with its source and licence, and no pack file
+depends on a session skill or plugin.
 
 ## Why
 
@@ -133,3 +134,73 @@ existing files (name any you think wrong in your report).
 Branch and tip; files added; libraries by verdict; sources read;
 what could not be read or run and why; each check's last line; what
 the brief got wrong.
+
+## W5. Design foundations (new shared pack `skills/design-foundations/`)
+
+The craft every designer and front-end builder needs, held once and
+shared (4gw). Read first what exists, and extend by reference:
+`skills/graphic-designer/frameworks/` (arabic-type, font-governance,
+licensing, accessibility), `skills/web-developer/frameworks/`
+(media-and-fonts, responsive-layout, design-system-and-tokens,
+colour-tokens-oklch, html-css-foundations), `skills/taste/`.
+
+- Typography: scales and ratios, measure (line length), leading and
+  tracking by size, hierarchy, pairing Arabic with Latin, numerals,
+  variable fonts, loading and fallback metrics.
+- A free-font catalogue for commercial use: at least 60 families
+  (at least 20 Arabic), each with its licence read from the source
+  (SIL OFL, Apache and so on; what the licence allows for web, print,
+  logos and apps), foundry, styles and axes, Arabic support, where it
+  works (luxury, food, tech, government-style, playful, editorial)
+  and where it fails, and tested pairings. No font whose licence was
+  not read.
+- Space and layout: spacing scales, grids and columns, content
+  widths, breakpoints and container queries, density, alignment,
+  optical adjustments, right-to-left mirroring.
+- Phone first: thumb zones, tap-target sizes, safe areas and notches,
+  viewport units, keyboard and form behaviour, one-hand flows, how a
+  desktop composition becomes a phone composition.
+- Interface craft: buttons, forms, navigation, cards, tables,
+  modals, empty, loading and error states, icon sizes, shadows,
+  radii, borders, colour roles, dark mode, focus states.
+- Experience: the heuristics of the best practitioners, information
+  architecture, flows, friction, feedback, trust signals, and the
+  checks a senior reviewer runs on a page.
+
+Every rule has numbers where numbers exist. Script: a checker that
+reads a CSS file and flags type, spacing and tap-target values off
+the pack's scale. Evals: at least 40. Holders: add the pack to the
+"Shared" list in the SKILL.md of web-developer, graphic-designer,
+creative-director, logo-designer, business-kit-designer and
+cro-specialist (one item each), and an entry in `org/packs.json`
+(kind shared, minTopicFiles 20, minSources 30, minQuestions 40).
+Evals in `evals/design-foundations/`. Sources ids start at S1.
+Landed test `tools/landed-web-w5.test.mjs`.
+
+## W6. The motion catalogue (`skills/motion-design/catalogue/`)
+
+Read every file of `skills/motion-design/` and
+`skills/web-library/` first; do not repeat them, link to them.
+Build a named catalogue of at least 80 motion techniques across:
+interface motion (hover, press, toggles, menus, page and route
+transitions, shared-element moves, list and grid reorder, loaders),
+scroll motion (reveal, pin, scrub, parallax, horizontal scroll,
+image sequence, mask and clip reveals), type motion (split, stagger,
+scramble, variable-axis, kinetic type, Arabic-safe), 3D and canvas
+(tilt, orbit, particle, shader distortion, image hover warp), and
+video motion for social posts and ads (made with Remotion,
+HyperFrames, Lottie, Rive or FFmpeg as `tool-*.md` already describe).
+For each: name, what it looks like, when it fits and when it does
+not, duration and easing numbers, the code (CSS, the Web Animations
+API, GSAP or Motion, or a Remotion or HyperFrames component) run here
+and checked by screenshot or rendered frame, reduced-motion
+fallback, phone cost. Group into files of 10 to 15 techniques, an
+`index.md`, one line in the motion-design SKILL.md Router. Script: a
+checker that reads a motion spec and flags durations and easings
+outside the catalogue's ranges. Evals: at least 40 in
+`evals/motion-design/catalogue-questions.md`. Sources added to
+`skills/motion-design/sources.md` from S900. Landed test
+`tools/landed-web-w6.test.mjs`.
+
+W5 and W6 replace the common items 1, 3, 6 and 7 with the above where
+they differ; the rest of the common done-when applies.

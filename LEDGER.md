@@ -4490,3 +4490,26 @@ The owner's words are in
     fallback, because search ranking and conversion depend on it.
   - The agency's own website stays after the gate (4fj); this is the
     agent's capability, built now.
+
+### 4gw. Knowledge lives in the repository, every aspect (owner, 13 Dec)
+
+- **Owner**: skills and plugins loaded in a working session do not
+  reach the repository and give the agents nothing. The agents must
+  know what to build from their own packs: the whole range of motion
+  (there are 50 or 60 kinds and more, Remotion, HyperFrames and the
+  rest), smoothness, design, interface and experience, spacing,
+  fonts (free for commercial use, and where each is used), widths and
+  dimensions, how it looks on a phone, every aspect. The owner will
+  not name them one by one.
+- **Lead's reading (technical)**:
+  - A session's installed skills are reading material for a worker
+    at most. Whatever is of value is written into a pack with its
+    source and licence; no pack depends on a session skill or plugin.
+  - The lead finds the gaps, not the owner: a craft map per agent
+    lists every area a top practitioner covers, marks each as held,
+    thin or missing in the pack, and the missing and thin areas
+    become units without waiting to be named.
+  - Design foundations (type and a licensed free-font catalogue,
+    spacing, grids, widths, breakpoints, phone layouts, interface
+    and experience craft) and a named motion catalogue with code run
+    here are built now.
