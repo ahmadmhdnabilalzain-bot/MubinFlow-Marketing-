@@ -830,3 +830,19 @@
 - retrieved: 2026-12-11
 - tier: P
 - supports: hiding unwanted comments with filters and custom word lists
+## S99
+- title: Window: devicePixelRatio property
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: ratio of physical to CSS pixels; basis of the density table
+## S100
+- title: Embroidery best practices
+- publisher: Fourthwall Help Centre
+- url: https://help.fourthwall.com/create-and-sell-products/best-practices/embroidery-best-practices.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: detail at least 0.05 in (1.3 mm); capitals 0.3 in, lowercase 0.25 in

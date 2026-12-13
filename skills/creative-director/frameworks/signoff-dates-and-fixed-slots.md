@@ -1,0 +1,100 @@
+# Sign-off dates across closures, and swap rights on a fixed slot
+
+Verified: 2026-12-13
+
+## When to use it
+
+Use it when a film or print asset must go live on a date that is
+fixed by a seller (a TV or screen slot, a press insertion, a launch
+event) and the client's sign-off must fit before it, with public
+holidays or office closures in between. For the sellers' terms in
+full, read the negotiation checklist and buying procedure in
+[uae-media-buying](../../uae-media-buying/SKILL.md).
+
+## Map
+
+- Counting back from the live date, lines 19-64.
+- Asking the seller for swap rights, lines 65-94.
+
+## Counting back: one calendar, the brief's
+
+1. **Use the calendar the brief supplies** for closures and
+   holidays: the planner, the client's list, the seller's list. Do
+   not add dates from memory, and do not drop one because it looks
+   odd. If a closure in it looks wrong for this client, ask the
+   account manager and keep the date until they answer. Done when
+   every closure used names the calendar and its version.
+2. **A moving date is a range.** An estimated holiday (Eid, Ramadan
+   start) carries a flexible slot of three days either side
+   ([2027 planner](../../uae-market/planner-2027.md)); count the
+   worst case of the range.
+3. **List three working patterns:** the client approver's, the
+   seller's and your own producer's. A private firm picks its own
+   week, so ask the approver, never assume
+   ([working week](../../uae-market/working-week.md)).
+4. **Walk back from the live date** with each step on its owner's
+   calendar: live date, seller's material deadline (in working days
+   before, as the seller states it), end of the approver's sign-off
+   window (N working days as the approver states it), the day the
+   cut reaches them. Count only days both open. Done when each step
+   shows a date and a weekday.
+5. **Add one working day** of slack before the approver's window
+   [judgment], and a second where the window falls in Ramadan: ask
+   the approver for N during that month, since private hours are cut
+   there ([working week](../../uae-market/working-week.md)).
+6. **Write the date on the schedule with its basis:** "Cut due Mon
+   10 May: calendar v2, closure 17 to 19 May". Rerun when the
+   calendar changes.
+
+Worked case (Wadi Home, fictional; the calendar is the brief's and
+its Eid dates are estimates): live Tue 25 May 2027. The seller wants
+material 5 working days before. The approver signs off in 3 working
+days. The brief's calendar shows a closure Mon 17 to Wed 19 May for
+all parties.
+- Material deadline: working days back from Tue 25 are Mon 24, Fri
+  21, Thu 20, Fri 14 and Thu 13 (17 to 19 May closed), so the
+  deadline is Thu 13 May.
+- Sign-off must end by Thu 13: Tue 11, Wed 12, Thu 13. The cut
+  reaches the approver by close of Mon 10 May.
+- Without the closure the deadline is Tue 18 May and the cut is due
+  Thu 13 May: the closure costs three working days. Take the earlier
+  date to the client in writing and ask them to confirm the approver
+  is reachable on 11 to 13 May.
+Add the slack day: ask for the cut ready on Fri 7 May.
+
+## Asking the seller for swap rights on a fixed slot
+
+A fixed slot (a named programme break, a homepage takeover, an
+insertion date) is priced for the position, so its terms are cheapest
+to agree before the order, not after you slip. Ask in writing, at
+the quote, for each of these, and keep the reply with the order
+[judgment]:
+
+1. **Material deadline and spec**, and the last day for a late file.
+2. **Hold:** is the slot held if material is late, and for how long?
+3. **Creative swap:** the right to replace the film with another
+   version up to a stated day, and its cost.
+4. **Date move:** the right to move to a named alternative slot or
+   take a credit, the notice needed and any penalty
+   ([negotiation checklist](../../uae-media-buying/negotiation-checklist.md),
+   cancellation and change).
+5. **Make-good:** what the seller gives if the spot runs wrong, late
+   or not at all: equal or better, in the same period.
+6. **Pre-emption:** whether the seller may bump you for a higher
+   bidder, and what you receive.
+
+Decision rule: a seller who refuses every swap and date-move right on
+a slot your own schedule cannot hold gets a lower priority in the
+plan; price the risk (a missed slot costs the whole fee) before you
+accept the position. A slot with no written swap term is treated as
+non-swappable [judgment].
+
+Asking for terms never commits the client; the order and its payment
+stay with the client's release
+([buying procedure](../../uae-media-buying/buying-procedure.md)).
+
+## Failure modes
+
+- A holiday from memory that the brief's calendar does not show.
+- Counting calendar days when the approver counts working days.
+- Asking for swap rights after the file is already late.

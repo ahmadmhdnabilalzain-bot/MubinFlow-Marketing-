@@ -17,8 +17,11 @@ apply.
   `video-brief` v<n> or `video-deliverable` v<n>, and `creative-brief` v<n>
 
 ## Decision
-One of: sign off, sign off with changes, decline. The asset id, version,
-placement and language reviewed.
+One of: sign off, sign off with changes, decline. The Status line is
+fixed by the platform's word list, so map the decision to it: sign off
+= signed off; sign off with changes = signed off, the mechanical
+fixes listed under Issues; decline = changes requested. The asset id,
+version, placement and language reviewed.
 
 ## What works
 One specific element that must survive the next round.

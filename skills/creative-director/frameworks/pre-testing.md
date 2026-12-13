@@ -1,5 +1,8 @@
 # Framework: pre-testing creative
 
+Map: what a test measures, line 14; reading a result, 32; checking an
+audience decision with real buyers, 59; pass line and record, 100.
+
 ## When to use it
 
 Use it before a large spend, when two routes are close, or when a
@@ -52,6 +55,47 @@ informs the director's decision; it never makes it.
   brief.
 - **Seasonal work.** Ramadan tone is judged by cultural readers, not
   only by a panel (see the Ramadan playbook).
+
+## Checking an audience decision with real buyers
+
+Use it when the campaign was built on a data-led audience ("women 25
+to 34") and someone on the client side says the people who pay are
+different. The decision stands until evidence beats it; this is the
+way to get evidence before the shoot.
+
+1. **State both claims as testable sentences** and the rule that
+   settles them, before asking anyone: "if most of the last 30
+   full-price orders are gifts bought by men, we change the hero
+   cast." Write the rule in the `review-decision`. Done when the rule
+   has a number and a date.
+2. **Read the client's own records first** (orders, delivery names,
+   gift flags, loyalty data): they cost nothing and cover everyone who
+   paid, not the keen. Under about 10 matching records say the count,
+   not a percentage ([small and noisy results](
+   ../../measurement/small-sample-decisions.md)).
+3. **Then ask real buyers**, drawn from the client's customer list,
+   never friends, staff or the person who raised the doubt. Ask what
+   they bought, for whom, what made them pay full price and what they
+   saw first. Five to eight per claimed group is a hunch, to steer the
+   questions, not a measure [judgment].
+4. **To state a share, count and give a range.** A proportion from a
+   small panel is read with the interval in
+   [intervals](../../measurement/intervals.md), "A proportion from a
+   small panel": about 100 buyers settle a two-way split to plus or
+   minus 10 points.
+5. **Decide against the rule from step 1.** If records and buyers
+   disagree, the records win on who pays and the buyers on why.
+6. **Protect the shoot:** while the check runs, plan the film so the
+   cast can change in the edit (a cast-neutral hook, a second cast on
+   the same day) rather than reshooting.
+
+Worked case (Sahaab Skin Clinic, fictional): the data team says 25 to
+34 women; the clinic's front desk says men pay for partners. Rule
+written first: "if over 40 per cent of the last 60 full-price
+bookings are paid by a different person from the patient, add a
+second cast." Records: 21 of 60 (35 per cent), below the rule; six
+buyer calls explain why. Decision: keep the audience, add a
+gift-giver line to the end card, and note the share with its range.
 
 ## Pass line and record
 

@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10
 
+Map: sorting a note, line 19; stakeholders who contradict, 56; the
+conflict log, 75; weak notes, 112; rounds of notes, 148.
+
 ## When to use it, and when not
 
 Use it when a client or a client's senior gives feedback on creative:
@@ -68,6 +71,43 @@ separate ask with its own type:
 5. Reply to each person in their own terms, the same facts to all.
 Never settle a conflict between two senior stakeholders by guessing
 who is more senior.
+
+## The conflict log: two notes that cannot both be done
+
+When two notes cannot both be true in one cut (show the product in
+the first two seconds, and show no product until the end), open one
+entry in the conflict log the day the second arrives. A note on a
+chat app counts as a note: log it, marked "informal, confirm in
+writing". Done when both notes sit in one entry.
+
+Fields, one line each:
+1. **Entry id and date** the conflict was found.
+2. **Note A and note B**: who, channel, date, the words as sent.
+3. **Type** of each (fact, strategy, craft, taste, risk).
+4. **Criterion** behind each: what should happen that is not.
+5. **What each costs**: hours, money, what moves, in writing.
+6. **Owner of the decision**: the brief owner, named, not the
+   louder voice.
+7. **Ask and answer date**: one question to the owner, with a date.
+8. **Outcome and date closed**, and the brief change if any.
+
+Rules: send both people the same facts in one message; do not start
+work on either note until the owner answers; if the date passes with
+no answer, work from the signed brief and say so in writing; close the
+entry only when the owner's answer is in writing. A risk-type note
+(rights, law, a sacred symbol) leaves the log and goes to the managing
+director at once. [judgment]
+
+Worked case (Daleel Home Care, fictional): the operations head asks
+for the call-out price on the van wrap; the founder, by voice note,
+asks for no price anywhere on it. Entry C-04, 9 March. Both are
+strategy notes (what the wrap promises). Criteria: "a passer-by
+knows the cost" and "the wrap does not date when prices change".
+Cost: a second artwork, 6 hours. Owner: the head of marketing who
+signed the brief. Ask: "Does the brief put a price on the wrap?",
+answer by 11 March. Result: the owner chooses "from AED" with the
+phone number and no figure; the log entry closes with the brief
+amended.
 
 ## Weak notes and what to do
 

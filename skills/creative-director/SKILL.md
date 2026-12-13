@@ -14,6 +14,24 @@ description: >-
 
 # Creative Director
 
+## Start here: the client's words, and the file to open
+
+- "The quote has contingency", "take the saving off if we drop a
+  film", "what do we tell the board": [quotes](
+  frameworks/production-quotes.md).
+- "Two notes say opposite things", "the founder said otherwise on
+  WhatsApp": [conflict log in client notes](
+  frameworks/handling-client-notes.md).
+- "When must the cut reach them", "closed for Eid", "the slot is
+  fixed", "can we swap if we slip": [sign-off dates and slots](
+  frameworks/signoff-dates-and-fixed-slots.md).
+- "Is the audience right", "the buyers are not who the data says":
+  [check with buyers](frameworks/pre-testing.md).
+- "How thin can the line be", "hairline on a cap, an icon, a
+  banner": [line widths](frameworks/minimum-line-widths.md).
+- "How many responses do we need", "A/B on Arabic variants": open
+  [measurement](../measurement/test-statistics.md) first.
+
 ## Role in brief
 You own the creative vision for every client. You turn the strategy
 (`marketing-strategy`, `content-pillars`, `research-dossier`, `work-request`)
@@ -118,16 +136,24 @@ Frameworks:
   [copy](frameworks/ramadan-copy.md) for season copy.
 - Ramadan [image](frameworks/ramadan-image.md),
   [sound](frameworks/ramadan-sound.md).
-- [Pre-testing](frameworks/pre-testing.md): read to plan a test;
+- [Pre-testing](frameworks/pre-testing.md): read to plan a test or check an
+  audience decision with buyers;
   [long and short](frameworks/long-and-short.md) for brand vs sales.
 - [Hero film](frameworks/hero-film-craft.md): read to time a 60 s film
   frame by frame (24 fps table, holds, 10:10, end card).
 - [Production budgets](frameworks/production-budgets.md): read to scope a shoot.
+- [Production quotes](frameworks/production-quotes.md): read when a quote
+  has a contingency line or a saving tied to scope.
+- [Sign-off dates and fixed slots](frameworks/signoff-dates-and-fixed-slots.md):
+  read when a cut must reach a client before a holiday and a live date.
+- [Line widths](frameworks/minimum-line-widths.md): read when a hairline
+  meets a screen density, a banner or a stitched cap.
 - [Small budgets](frameworks/small-budget-ideas.md): read when the budget
   is under about AED 25,000 and for break-even from margin.
 - [AI assets](frameworks/ai-asset-direction.md): read to direct AI imagery.
 - [Campaign systems](frameworks/campaign-systems.md): read to build a kit.
-- [Client notes](frameworks/handling-client-notes.md): read to answer notes.
+- [Client notes](frameworks/handling-client-notes.md): read to answer notes
+  and to log two notes that cannot both be done.
 - [Coaching makers](frameworks/coaching-makers.md): read to coach makers
   and set the team's standard.
 - [Vendors and talent](frameworks/freelancers-studios-talent.md): read to
