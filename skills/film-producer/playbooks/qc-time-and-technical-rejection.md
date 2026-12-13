@@ -25,6 +25,21 @@ the delivery spec. Loudness and caption figures are not here: read
    peak, caption safe area, slate, format), 10 minutes for a social
    file. Replace them with the studio's own record as soon as it
    exists. Done when every file has a figure.
+   Group the files first. (a) Sort them into single versions and
+   packages (a cinema package, a broadcast bundle). (b) A package's
+   fixed check replaces the per-version fixed check for the files
+   inside it: count singles x the single rate plus packages x the
+   package rate, never both on the same file. (c) Fix one reading, say
+   it in a line ("package replaces the version check"), and keep it
+   through the sum. (d) Run `scripts/qc-minutes.mjs <spec.json>`: files
+   with runtime and package, the single fixed check, each package's
+   fixed check, and it returns the total. Done when the line is written
+   and the total is the script's.
+   Worked case, Sahm Furniture (fictional): ten 15 s social versions
+   and three broadcast bundles of two 30 s files. Single fixed check 10
+   minutes; bundle fixed check 60. Real time 10 x 0.25 + 6 x 0.5 = 5.5.
+   Fixed 10 x 10 + 3 x 60 = 280, not 280 plus 6 x 60 again. Total 285.5
+   minutes, 0.79 of a 6-hour day.
 2. Total, then divide by productive hours, not clock hours: one QC
    person gives 6 productive hours a day [judgment]. Worked case, Wahaj
    Auto (fictional): 5 broadcast and cinema files x 60 min = 300; 6
@@ -43,28 +58,40 @@ the delivery spec. Loudness and caption figures are not here: read
    files, or move the lock earlier, or deliver the broadcast files
    first and QC social last. Say which, in hours saved.
 
+6. Send a draft package before the final is approved, when the calendar
+   allows: a draft package check at the automated technical check, or
+   the exhibitor's pre-check where offered. It absorbs one rejection
+   while the picture is still open. Compute the days with and without
+   one rejection: without = delivery + one turnaround; with = delivery
+   + two turnarounds + the fix. Say who can stop the release (the
+   automated check, then the log) and the hold rule: a package that
+   fails the draft check does not ship until it passes. Done when both
+   day counts and the hold rule are written. If the calendar does not
+   allow a draft, say so and name the date the second bounce loses.
+
 ## Part B: after a technical rejection
 
-6. Name what changed, in one line: "mix gain only", "re-encode only",
+7. Name what changed, in one line: "mix gain only", "re-encode only",
    "new music", "picture". Everything below depends on that line.
-7. Apply the rule: an approval is an approval of specific content. It
+8. Apply the rule: an approval is an approval of specific content. It
    stands for what did not change and falls for what did.
    - Container, codec, loudness by gain or limiter, slate, captions
      file format: picture, words and sound content are unchanged. The
      picture approval, the script approval and the plan sign-off
      stand. The file is new: new version, new checksum, a changelog
      line. The approval log shows the approver; re-approval is
-     requested by message and the file waits only on a recorded reply.
+     requested by message: the client has 48 hours, and silence is
+     approval (4ft). Done when the request and its time are logged.
    - A mix change that alters balance audibly (a voice lost under
      music), new music or a changed read: request re-approval of the
      sound from the approver in the log by message (never "listen
      again" to a person), and re-run the music clearance record.
    - Any picture or word change: client approval and, for a claim,
      legal again.
-8. Inform every approver in one message, whether or not they re-sign:
+9. Inform every approver in one message, whether or not they re-sign:
    what was bounced, what changed, what did not. Done when the log
    shows each approver informed and each re-approval requested.
-9. Pilot first (many versions, a late error). Stop uploads now and
+10. Pilot first (many versions, a late error). Stop uploads now and
    tell the client now, in one message. Confirm the error by an
    automated check. Fix one version end to end through the full chain
    (export, measure, upload check); only when the pilot passes does the
@@ -76,9 +103,19 @@ the delivery spec. Loudness and caption figures are not here: read
    the first versions to drop. What cannot be re-checked in the window
    (a cinema package) is recalled, not shipped. No step waits for a
    person: the check is automated and the log is the record.
-10. Measure the fix before resubmitting: re-measure the export, then the
+11. Measure the fix before resubmitting: re-measure the export, then the
    delivered file after upload, because an export step can move
    loudness.
+12. One shot changed after approval: segment render, once. (a) Render
+   only the changed segment, one time, and insert it; do not re-render
+   the film. (b) Run every check in parallel on the affected files
+   (picture, loudness, captions, format). (c) Fix a stop time: if a
+   check has not passed by then, stop and hold. (d) List the package
+   pieces that must be replaced: the supplement, the new composition,
+   the new keys, and the withdrawal of the old. (e) The agency pays;
+   the client sees no revision line. (f) Hold what cannot be
+   re-checked in the window, never ship it. Done when the stop time,
+   the replaced pieces and the held files are written.
 
 ## Decision points
 
@@ -88,9 +125,13 @@ the delivery spec. Loudness and caption figures are not here: read
   writing today, and ask for a pre-check of the fixed file if offered.
 - Other files from the same mix chain: check them before the same
   reject comes back.
-- A re-approval that the client takes longer than the slack: tell the
-  client the date risk the same day, with the choice (hold the old
-  file if the spec allows, or move the slot).
+- A re-approval inside the slack: the client has 48 hours and silence
+  is approval (4ft); the log records the request and the lapse. If 48
+  hours is longer than the slack, tell the client the date risk the
+  same day, with the choice (hold the old file if the spec allows, or
+  move the slot).
+- First preview of any new file: at least five days before the due
+  date (4ft). A date that leaves fewer is a date risk, said at once.
 
 ## Quality gate
 

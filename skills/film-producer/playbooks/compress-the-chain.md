@@ -71,6 +71,28 @@ sheet, `compliance` (`outdoor-and-site-permits.md`).
    written consent is enough; (c) drop the shot; (d) refuse the date.
    Staff is never the answer to a wait.
 
+7. When the observed waits run past the plan, fix the decision rule
+   today: "if the external answer is not back by day X, release the
+   digital first or move the dependent date." (a) Compute X: run
+   `scripts/trigger-date.mjs <spec.json>` with the deadline, the steps
+   left (working days of work after the answer), today, the best,
+   likely and worst waits in working days, and any days off. X is the
+   deadline minus the steps left. (b) Show the float for the best,
+   likely and worst waits: working days between the answer's arrival
+   and X; negative means the rule fires. (c) Never ask the client to
+   wait on silence: the rule and X go to the client today as a date,
+   and on X the action follows without a new ask. (d) The parallel
+   check starts today: the digital versions are checked and packaged
+   while the answer is awaited. Done when X, three floats, the one-line
+   rule and the parallel start date are written.
+   Worked case, Qaryat Spices (fictional): the broadcaster's answer is
+   awaited; deadline Thu 13 May 2027, 6 working days of work after the
+   answer, today Mon 26 April. X is Wed 5 May. Waits of 5, 9 and 14
+   working days arrive on 3, 7 and 14 May: float +2, -2 and -7. The
+   likely wait already misses, so the rule is: if no answer by Wed 5
+   May, release the digital versions on 6 May and move the broadcast
+   date; the digital check runs from today.
+
 ## Decision points
 
 - Working days left are less than the lead time plus the five-day
@@ -90,7 +112,7 @@ sheet, `compliance` (`outdoor-and-site-permits.md`).
 
 ## Worked case: a rooftop shot (fictional)
 
-Dune Ridge Realty wants a rooftop shot in 15 working days; the permit
+Dune Ridge Resort wants a rooftop shot in 15 working days; the permit
 window is 15 working days plus the five-day margin, and a fixer says it
 is fine. Margin is gone, so: apply by today (day 1); fallback is a
 generated rooftop plate from a greybox reference, ready by day 6, built

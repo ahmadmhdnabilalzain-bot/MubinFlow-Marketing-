@@ -50,6 +50,28 @@ the voice rule in `media-generation` (`voice.md`: one script, one step).
    ceiling = estimate x 2 (the product's rule). Never "use the
    ceiling to fit". Done when both are written.
 
+7. When the client names a budget and unit rates (a rate per edit
+   minute, per shot, per voice read), price the scope at the client's
+   rates. Do not decline to put a rate on it. (a) Price every row:
+   quantity x the client's rate. (b) Sum the rows that are editing and
+   the rows that make new media; give each as a share of the budget.
+   (c) Show which rows the client's "just editing" covers and which it
+   does not, and what remains after the new media. (d) Label every
+   figure "at the client's rates"; the agency price still follows 4ch
+   and is quoted separately. Done when every row has a price, both
+   shares and the remainder are written, and each is labelled.
+   Worked case, Hayat Family Clinic, Abu Dhabi (fictional): budget
+   AED 30,000; the client's rates are 1,500 per edit minute, 2,400 per
+   new shot, 800 per voice read. Rows: hero film 90 s cut from supplied
+   footage, 1.5 min = 2,250; 30 s cut-down, 0.5 min = 750; two 15 s
+   cut-downs, 0.5 min = 750; six new waiting-room shots = 14,400; four
+   new voice reads (two lines, two languages) = 3,200. Editing is
+   3,750 (12.5% of the budget); new media is 17,600 (58.7%); together
+   21,350 (71.2%), at the client's rates. Left: 8,650 (28.8%). "Just
+   editing" covers the 3,750 only; the 17,600 is new pictures and
+   voices. The sector document held from intake stands, and the reply
+   claims nothing is cleared.
+
 ## Decision points
 
 - Sum inside the estimate with at least 10 per cent spare [judgment]:
