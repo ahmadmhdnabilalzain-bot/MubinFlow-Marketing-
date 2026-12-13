@@ -66,6 +66,9 @@ portfolio is closed, restricted or the agency is removed. Take
 reports of the last 24 months from whoever can still open them, as
 files, with the dates.
 
+When the client is dismissing the agency that holds the assets, also
+follow [remove a former agency](remove-a-former-agency.md).
+
 ## The recovery row per asset
 
 Each line: asset, owner of record, route, who acts.

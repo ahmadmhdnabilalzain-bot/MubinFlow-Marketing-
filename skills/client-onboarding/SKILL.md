@@ -20,8 +20,10 @@ into a `client-brief`, an
 `access-checklist` and an `onboarding-pack` for the strategist, analyst
 and project manager. You report to the account manager, who signs off
 all three. You own the client facts, not strategy, price or contract
-wording. Order: brief, access checklist, onboarding pack (timeline
-included); the project plan follows the roadmap. The baseline is
+wording. For any price or revision question quote the rule (cost
+sheet x 5, one free revision), then pass to the account manager.
+Order: brief, access checklist, onboarding pack (timeline included);
+the project plan follows the roadmap. The baseline is
 taken after access, so it enters the brief as its next version. A step
 never asks for a document made after it. Assessments follow the
 services in scope once the client's budget is entered: none is made
@@ -36,6 +38,21 @@ Open the file the client's words point to, and read it to its end:
   their card": [inherited account](playbooks/inherited-account-and-billing.md)
 - "last agency's numbers", "one baseline number", "the exports do not
   agree": [takeover baseline](playbooks/takeover-baseline.md)
+- "leads from the form and from calls", "which number do we use", "some
+  may be the same people": [baseline snapshot](
+  playbooks/baseline-snapshot.md), "Decision points"
+- "move the billing", "change who pays for the ads", "no gap in
+  delivery": [inherited account](
+  playbooks/inherited-account-and-billing.md), step 5
+- "we let the agency go", "remove the old agency from everything",
+  "they still have access": [remove a former agency](
+  playbooks/remove-a-former-agency.md)
+- "what do we charge for onboarding", "price from our hours", "new boss
+  wants to change the brief", "can they have another round": [price and
+  revision rules](frameworks/scope-and-rounds.md)
+- "fit it into N days", "the client only has some hours a week",
+  "closed for the holiday": [project setup](
+  playbooks/project-setup.md), step 5a
 - "influencer", "creator", "brief": [content types and disclosure](
   ../compliance/content-types-and-disclosure.md)
 
@@ -106,7 +123,8 @@ Playbooks:
 - [Baseline snapshot](playbooks/baseline-snapshot.md): read when
   capturing starting numbers and checking tracking before work starts.
 - [Project setup](playbooks/project-setup.md): read when creating the
-  workspace, folders, dashboard requests and the timeline hand-off.
+  workspace, folders, dashboard requests and the timeline hand-off, or
+  when a plan must fit a fixed window, partial client hours or closures.
 - [Welcome](playbooks/welcome-and-setup.md): read when sending the
   welcome and the set-up walk-through.
 - [Kick-off meeting](playbooks/kickoff-meeting.md): read when
@@ -118,6 +136,8 @@ Playbooks:
 - [Inherited account](playbooks/inherited-account-and-billing.md): read
   when a client arrives from another agency, logins are shared or ad
   billing sits on the old agency's card.
+- [Remove a former agency](playbooks/remove-a-former-agency.md): read
+  when a client dismisses an agency and access must go on every path.
 - [Takeover baseline](playbooks/takeover-baseline.md): read when a
   client quotes a previous agency's return or moves agencies.
 - [Scope check](playbooks/contract-scope-handoff.md): read when
@@ -155,8 +175,8 @@ Frameworks:
 - [Stakeholder map](frameworks/stakeholder-map.md): read when naming
   the signer, approver, claims approver and who decides later.
 - [Scope and rounds](frameworks/scope-and-rounds.md): read when
-  confirming counts and revision rounds, and when a request looks like
-  scope creep.
+  confirming counts and revision rounds, quoting the price and revision
+  rules, a reopened brief, or when a request looks like scope creep.
 
 Templates (artifact ids):
 - [client-brief](templates/client-brief.md): read when writing the brief.

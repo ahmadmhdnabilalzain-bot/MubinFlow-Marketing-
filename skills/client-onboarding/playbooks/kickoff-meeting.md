@@ -87,8 +87,8 @@ never skip the scope and approver block [judgment].
 - Goal: "We understood you want [number] by [date], starting from
   [baseline]. Is that right, and is anything missing?"
 - Scope: "Here is what we deliver each month, in each language, and
-  how many rounds of changes each piece has. When the rounds are used,
-  more rounds are a quote, not a refusal. Faisal, is that how you read
+  that each piece has one free revision with clear feedback; anything
+  beyond is a change order, paid first. Faisal, is that how you read
   it?"
 - Approver: "Who says yes to a post? How long do you need? If we hear
   nothing, nothing goes out."

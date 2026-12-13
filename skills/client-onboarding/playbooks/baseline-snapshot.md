@@ -95,6 +95,14 @@ to arithmetic and sets the exports for the week.
   zero is valid only after the full prompt set ran; before that, write
   "Not known:". Share of search with no searches in the window is
   "Not known:", not zero [judgment].
+- Sources overlap by an unknown amount: the baseline is the proven
+  floor (the deduplicated count you can verify). The sum of the sources
+  is the ceiling, labelled "ceiling, overlap unknown". Show cost per
+  lead and rates on the floor first, the ceiling in brackets. Ask who
+  can say how many people appear twice, and by when. Reason: a target
+  set on the ceiling flatters the start, and the later gain is smaller
+  than it looks. Dedupe method: [data quality checklist](
+  ../../measurement/data-quality-checklist.md) [judgment].
 - Share tools differ in scale: never compare one tool's index with
   another's; use one tool per client for the whole series [judgment].
 
@@ -115,10 +123,23 @@ is not finished.
 
 ## Quality gate
 
-Every number has value, window, source and date; every tracking claim was
+Every number has value, window, source and date; overlapping sources
+show floor first, ceiling labelled; every tracking claim was
 tested, not assumed; exports exist for every retention-limited source.
 Share of search and AI-search visibility carry their terms, prompt set
 and tool, and the analyst can re-run them.
+
+## Worked case: two lead lists that overlap
+
+Invented client: a tile supplier. The form list has 140 leads in the
+window; the call log has 85. Matching on phone number proves 12
+people in both. The floor is 140 + 85 - 12 = 213 verified distinct
+leads. The ceiling is 225, "ceiling, overlap unknown", because the
+call log has 30 callers with no number and some may be on the form.
+Ad spend AED 9,000: cost per lead AED 42 on the floor (AED 40 on the
+ceiling, in brackets). The baseline row says 213. Ask the shop
+manager, by 2026-12-20, who can say how many callers also filled the
+form. Later targets are set on 213, never on 225.
 
 ## Failure modes
 
