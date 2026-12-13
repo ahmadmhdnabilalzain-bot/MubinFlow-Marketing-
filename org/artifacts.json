@@ -33,22 +33,7 @@
       "inProduct": true,
       "producer": "client-onboarding",
       "consumers": [
-        "marketing-strategist",
-        "marketing-analyst",
-        "project-manager",
-        "account-manager",
-        "seo-specialist",
-        "operations-manager",
-        "managing-director",
-        "arabic-editor",
-        "copywriter",
-        "graphic-designer",
-        "social-media-manager",
-        "ppc-specialist",
-        "cro-specialist",
-        "crm-email-specialist",
-        "web-developer",
-        "logo-designer"
+        "all"
       ],
       "signOff": "account-manager"
     },
@@ -98,7 +83,7 @@
     {
       "id": "arabic-brand-sheet",
       "name": "Arabic brand sheet",
-      "stage": "onboarding",
+      "stage": "strategy",
       "inProduct": true,
       "producer": "arabic-editor",
       "consumers": [
@@ -113,7 +98,10 @@
         "film-editor",
         "community-manager",
         "generation-specialist",
-        "film-producer"
+        "film-producer",
+        "cro-specialist",
+        "logo-designer",
+        "marketing-analyst"
       ],
       "signOff": "creative-director"
     },
@@ -274,6 +262,22 @@
       "approval": null
     },
     {
+      "id": "cost-model",
+      "name": "Cost model: what the package costs to make and sell",
+      "stage": "onboarding",
+      "inProduct": false,
+      "producer": "costing-analyst",
+      "consumers": [
+        "account-manager",
+        "managing-director",
+        "project-manager"
+      ],
+      "reviewers": [
+        "operations-manager"
+      ],
+      "signOff": "managing-director"
+    },
+    {
       "id": "research-dossier",
       "name": "Market, competitor, audience and keyword research",
       "stage": "strategy",
@@ -323,7 +327,8 @@
         "cro-specialist",
         "crm-email-specialist",
         "marketing-analyst",
-        "community-manager"
+        "community-manager",
+        "arabic-editor"
       ],
       "reviewers": [
         "creative-director",
@@ -471,7 +476,9 @@
         "sound-designer",
         "community-manager",
         "colourist",
-        "film-producer"
+        "film-producer",
+        "creative-director",
+        "business-kit-designer"
       ],
       "signOff": "account-manager",
       "reviewers": [
@@ -504,7 +511,8 @@
         "generation-specialist",
         "film-editor",
         "sound-designer",
-        "film-producer"
+        "film-producer",
+        "social-media-manager"
       ],
       "signOff": null
     },
@@ -517,7 +525,12 @@
       "consumers": [
         "copywriter",
         "graphic-designer",
-        "social-media-manager"
+        "social-media-manager",
+        "film-producer",
+        "film-editor",
+        "colourist",
+        "sound-designer",
+        "compositor"
       ],
       "signOff": null
     },
@@ -588,7 +601,10 @@
         "creative-director",
         "account-manager",
         "compositor",
-        "colourist"
+        "colourist",
+        "generation-specialist",
+        "film-editor",
+        "sound-designer"
       ],
       "signOff": "creative-director",
       "reviewers": [
@@ -638,7 +654,8 @@
       "inProduct": true,
       "producer": "colourist",
       "consumers": [
-        "film-editor"
+        "film-editor",
+        "quality-reviewer"
       ],
       "signOff": null
     },
@@ -661,7 +678,8 @@
       "inProduct": true,
       "producer": "compositor",
       "consumers": [
-        "film-editor"
+        "film-editor",
+        "quality-reviewer"
       ],
       "signOff": null
     },
@@ -860,7 +878,9 @@
         "web-developer",
         "ppc-specialist",
         "crm-email-specialist",
-        "marketing-analyst"
+        "marketing-analyst",
+        "copywriter",
+        "graphic-designer"
       ],
       "signOff": "performance-lead"
     },
@@ -873,7 +893,8 @@
       "consumers": [
         "web-developer",
         "copywriter",
-        "graphic-designer"
+        "graphic-designer",
+        "operations-manager"
       ],
       "signOff": "performance-lead",
       "reviewers": [
@@ -890,7 +911,8 @@
         "ppc-specialist",
         "seo-specialist",
         "cro-specialist",
-        "marketing-analyst"
+        "marketing-analyst",
+        "performance-lead"
       ],
       "reviewers": [
         "cro-specialist",
@@ -908,7 +930,8 @@
         "ppc-specialist",
         "cro-specialist",
         "marketing-analyst",
-        "seo-specialist"
+        "seo-specialist",
+        "performance-lead"
       ],
       "reviewers": [
         "seo-specialist",
@@ -1022,7 +1045,8 @@
       "inProduct": true,
       "producer": "seo-specialist",
       "consumers": [
-        "marketing-analyst"
+        "marketing-analyst",
+        "performance-lead"
       ],
       "signOff": "performance-lead"
     },
@@ -1033,7 +1057,8 @@
       "inProduct": true,
       "producer": "ppc-specialist",
       "consumers": [
-        "marketing-analyst"
+        "marketing-analyst",
+        "performance-lead"
       ],
       "reviewers": [
         "marketing-analyst"
@@ -1081,7 +1106,7 @@
       "reviewers": [
         "quality-reviewer"
       ],
-      "signOff": null
+      "signOff": "managing-director"
     },
     {
       "id": "client-update",
@@ -1207,7 +1232,8 @@
       "producer": "logo-designer",
       "consumers": [
         "creative-director",
-        "graphic-designer"
+        "graphic-designer",
+        "business-kit-designer"
       ],
       "signOff": "creative-director",
       "reviewers": [
@@ -1215,6 +1241,21 @@
         "gulf-reader",
         "quality-reviewer"
       ]
+    },
+    {
+      "id": "business-kit",
+      "name": "Business kit: cards, letterhead and printed items",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "business-kit-designer",
+      "consumers": [
+        "account-manager",
+        "graphic-designer"
+      ],
+      "reviewers": [
+        "creative-director"
+      ],
+      "signOff": "creative-director"
     },
     {
       "id": "meeting-notes",

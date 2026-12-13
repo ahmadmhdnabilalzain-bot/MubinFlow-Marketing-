@@ -69,7 +69,7 @@ tools:
             arabic-brand-sheet, assessment-social, assessment-copy,
             assessment-design, assessment-arabic, assessment-search,
             assessment-paid, assessment-conversion, assessment-lifecycle,
-            assessment-website, win-plan, agency-recommendation,
+            assessment-website, win-plan, agency-recommendation, cost-model,
             research-dossier, competitor-watch, marketing-strategy, roadmap-90d,
             content-pillars, measurement-plan, budget-allocation, project-plan,
             status-report, task-log, work-request, change-order,
@@ -86,7 +86,7 @@ tools:
             ranking-report, paid-report, lifecycle-report, client-report,
             effectiveness-case, client-update, account-plan, escalation,
             ops-review, sop, agency-scorecard, service-plan, service-update,
-            logo-brief, logo-routes, meeting-notes]
+            logo-brief, logo-routes, business-kit, meeting-notes]
         version:
           type: integer
           minimum: 1
@@ -148,16 +148,16 @@ tools:
                     assessment-design, assessment-arabic, assessment-search,
                     assessment-paid, assessment-conversion,
                     assessment-lifecycle, assessment-website, win-plan,
-                    agency-recommendation, research-dossier, competitor-watch,
-                    marketing-strategy, roadmap-90d, content-pillars,
-                    measurement-plan, budget-allocation, project-plan,
-                    status-report, task-log, work-request, change-order,
-                    brand-guidelines, creative-direction, creative-brief,
-                    review-decision, disclosure-record, copy-deliverable,
-                    design-deliverable, production-plan, generation-plan,
-                    rough-cut, grade-pass, sound-pass, composite-pass,
-                    video-deliverable, content-calendar, trend-watch,
-                    video-brief, community-rules, publishing-log,
+                    agency-recommendation, cost-model, research-dossier,
+                    competitor-watch, marketing-strategy, roadmap-90d,
+                    content-pillars, measurement-plan, budget-allocation,
+                    project-plan, status-report, task-log, work-request,
+                    change-order, brand-guidelines, creative-direction,
+                    creative-brief, review-decision, disclosure-record,
+                    copy-deliverable, design-deliverable, production-plan,
+                    generation-plan, rough-cut, grade-pass, sound-pass,
+                    composite-pass, video-deliverable, content-calendar,
+                    trend-watch, video-brief, community-rules, publishing-log,
                     engagement-log, seo-audit, keyword-map, seo-change-set,
                     paid-media-plan, campaign-build, cro-audit, experiment-plan,
                     landing-page-spec, landing-page-build, qa-report,
@@ -167,7 +167,7 @@ tools:
                     lifecycle-report, client-report, effectiveness-case,
                     client-update, account-plan, escalation, ops-review, sop,
                     agency-scorecard, service-plan, service-update, logo-brief,
-                    logo-routes, meeting-notes]
+                    logo-routes, business-kit, meeting-notes]
                 client:
                   type: string
                   minLength: 1
@@ -215,7 +215,7 @@ tools:
                           assessment-arabic, assessment-search, assessment-paid,
                           assessment-conversion, assessment-lifecycle,
                           assessment-website, win-plan, agency-recommendation,
-                          research-dossier, competitor-watch,
+                          cost-model, research-dossier, competitor-watch,
                           marketing-strategy, roadmap-90d, content-pillars,
                           measurement-plan, budget-allocation, project-plan,
                           status-report, task-log, work-request, change-order,
@@ -235,7 +235,7 @@ tools:
                           lifecycle-report, client-report, effectiveness-case,
                           client-update, account-plan, escalation, ops-review,
                           sop, agency-scorecard, service-plan, service-update,
-                          logo-brief, logo-routes, meeting-notes]
+                          logo-brief, logo-routes, business-kit, meeting-notes]
                       version:
                         type: integer
                         minimum: 1
@@ -704,7 +704,7 @@ tools:
                 arabic-brand-sheet, assessment-social, assessment-copy,
                 assessment-design, assessment-arabic, assessment-search,
                 assessment-paid, assessment-conversion, assessment-lifecycle,
-                assessment-website, win-plan, agency-recommendation,
+                assessment-website, win-plan, agency-recommendation, cost-model,
                 research-dossier, competitor-watch, marketing-strategy,
                 roadmap-90d, content-pillars, measurement-plan,
                 budget-allocation, project-plan, status-report, task-log,
@@ -722,7 +722,7 @@ tools:
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
                 ops-review, sop, agency-scorecard, service-plan, service-update,
-                logo-brief, logo-routes, meeting-notes]
+                logo-brief, logo-routes, business-kit, meeting-notes]
             version:
               type: integer
               minimum: 1
@@ -820,7 +820,7 @@ tools:
                 arabic-brand-sheet, assessment-social, assessment-copy,
                 assessment-design, assessment-arabic, assessment-search,
                 assessment-paid, assessment-conversion, assessment-lifecycle,
-                assessment-website, win-plan, agency-recommendation,
+                assessment-website, win-plan, agency-recommendation, cost-model,
                 research-dossier, competitor-watch, marketing-strategy,
                 roadmap-90d, content-pillars, measurement-plan,
                 budget-allocation, project-plan, status-report, task-log,
@@ -838,7 +838,7 @@ tools:
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
                 ops-review, sop, agency-scorecard, service-plan, service-update,
-                logo-brief, logo-routes, meeting-notes]
+                logo-brief, logo-routes, business-kit, meeting-notes]
             version:
               type: integer
               minimum: 1
@@ -919,27 +919,27 @@ tools:
         action:
           type: string
           enum: [move-client-date-or-scope, send-client-update,
-            send-report-cover-note, reply-to-client-feedback,
-            send-change-order-to-client, present-to-client,
-            send-strategy-to-client,
+            send-report-cover-note, send-monthly-client-report,
+            reply-to-client-feedback, send-change-order-to-client,
+            present-to-client, send-strategy-to-client,
             send-reminder-or-invitation-from-signed-template,
             release-offer-or-claim, pay-for-service, read-analyse-and-draft,
             hand-off-and-log, sign-off-or-return, re-export-signed-off-kit-item,
             onboarding-internal-setup, send-onboarding-message-in-signed-flow,
             send-onboarding-message-outside-flow, send-contract-for-e-signature,
-            share-folder-with-client, send-reply-in-listed-classes,
-            send-reply-outside-listed-classes,
+            share-folder-with-client, pause-own-replies,
+            send-reply-in-listed-classes, send-reply-outside-listed-classes,
             moderate-comment-in-listed-classes,
             write-copy-inside-released-calendar,
             write-copy-inside-approved-flow,
             write-copy-inside-released-paid-plan,
-            create-creative-inside-released-calendar, send-creative-to-client,
-            send-decline-to-client, publish-copy-or-creative,
-            run-creative-in-paid, send-creative-to-people,
-            build-flows-and-segments-in-draft, pause-own-sends,
-            process-unsubscribes-and-suppression, send-in-approved-flow,
-            send-one-off-campaign, go-live-flow, send-above-release-gate,
-            restart-sends-or-flows, use-new-segment-for-send,
+            create-creative-inside-released-calendar, send-decline-to-client,
+            publish-copy-or-creative, run-creative-in-paid,
+            send-creative-to-people, build-flows-and-segments-in-draft,
+            pause-own-sends, process-unsubscribes-and-suppression,
+            send-in-approved-flow, send-one-off-campaign, go-live-flow,
+            send-above-release-gate, restart-sends-or-flows,
+            use-new-segment-for-send,
             upload-audience-or-outcomes-to-ad-platform, stop-own-running-test,
             run-tests-in-test-programme, launch-test-outside-programme,
             send-survey-or-message, change-claim-price-or-legal-wording,
@@ -949,9 +949,9 @@ tools:
             send-proposal-price-or-contract-term, send-invoice-reminder,
             send-monthly-scorecard-to-owner, spend-above-client-budget,
             issue-partner-or-press-statement, send-routine-weekly-report,
-            send-monthly-client-report, share-live-dashboard-with-client,
-            run-research-pulls, contact-customers-for-research,
-            propose-budget-change, send-claims-register-to-compliance-owner,
+            share-live-dashboard-with-client, run-research-pulls,
+            contact-customers-for-research, propose-budget-change,
+            send-claims-register-to-compliance-owner,
             change-strategy-or-roadmap, adjust-internal-workflow,
             re-run-failed-internal-automation, stop-own-automation,
             set-wip-caps-and-queue-rules, adopt-signed-off-sop,
@@ -996,7 +996,7 @@ tools:
                 arabic-brand-sheet, assessment-social, assessment-copy,
                 assessment-design, assessment-arabic, assessment-search,
                 assessment-paid, assessment-conversion, assessment-lifecycle,
-                assessment-website, win-plan, agency-recommendation,
+                assessment-website, win-plan, agency-recommendation, cost-model,
                 research-dossier, competitor-watch, marketing-strategy,
                 roadmap-90d, content-pillars, measurement-plan,
                 budget-allocation, project-plan, status-report, task-log,
@@ -1014,7 +1014,7 @@ tools:
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
                 ops-review, sop, agency-scorecard, service-plan, service-update,
-                logo-brief, logo-routes, meeting-notes]
+                logo-brief, logo-routes, business-kit, meeting-notes]
             version:
               type: integer
               minimum: 1
@@ -1417,7 +1417,7 @@ tools:
                 arabic-brand-sheet, assessment-social, assessment-copy,
                 assessment-design, assessment-arabic, assessment-search,
                 assessment-paid, assessment-conversion, assessment-lifecycle,
-                assessment-website, win-plan, agency-recommendation,
+                assessment-website, win-plan, agency-recommendation, cost-model,
                 research-dossier, competitor-watch, marketing-strategy,
                 roadmap-90d, content-pillars, measurement-plan,
                 budget-allocation, project-plan, status-report, task-log,
@@ -1435,7 +1435,7 @@ tools:
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
                 ops-review, sop, agency-scorecard, service-plan, service-update,
-                logo-brief, logo-routes, meeting-notes]
+                logo-brief, logo-routes, business-kit, meeting-notes]
             version:
               type: integer
               minimum: 1
@@ -1491,7 +1491,7 @@ tools:
                 arabic-brand-sheet, assessment-social, assessment-copy,
                 assessment-design, assessment-arabic, assessment-search,
                 assessment-paid, assessment-conversion, assessment-lifecycle,
-                assessment-website, win-plan, agency-recommendation,
+                assessment-website, win-plan, agency-recommendation, cost-model,
                 research-dossier, competitor-watch, marketing-strategy,
                 roadmap-90d, content-pillars, measurement-plan,
                 budget-allocation, project-plan, status-report, task-log,
@@ -1509,7 +1509,7 @@ tools:
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
                 ops-review, sop, agency-scorecard, service-plan, service-update,
-                logo-brief, logo-routes, meeting-notes]
+                logo-brief, logo-routes, business-kit, meeting-notes]
             version:
               type: integer
               minimum: 1
@@ -1568,16 +1568,16 @@ tools:
                     assessment-design, assessment-arabic, assessment-search,
                     assessment-paid, assessment-conversion,
                     assessment-lifecycle, assessment-website, win-plan,
-                    agency-recommendation, research-dossier, competitor-watch,
-                    marketing-strategy, roadmap-90d, content-pillars,
-                    measurement-plan, budget-allocation, project-plan,
-                    status-report, task-log, work-request, change-order,
-                    brand-guidelines, creative-direction, creative-brief,
-                    review-decision, disclosure-record, copy-deliverable,
-                    design-deliverable, production-plan, generation-plan,
-                    rough-cut, grade-pass, sound-pass, composite-pass,
-                    video-deliverable, content-calendar, trend-watch,
-                    video-brief, community-rules, publishing-log,
+                    agency-recommendation, cost-model, research-dossier,
+                    competitor-watch, marketing-strategy, roadmap-90d,
+                    content-pillars, measurement-plan, budget-allocation,
+                    project-plan, status-report, task-log, work-request,
+                    change-order, brand-guidelines, creative-direction,
+                    creative-brief, review-decision, disclosure-record,
+                    copy-deliverable, design-deliverable, production-plan,
+                    generation-plan, rough-cut, grade-pass, sound-pass,
+                    composite-pass, video-deliverable, content-calendar,
+                    trend-watch, video-brief, community-rules, publishing-log,
                     engagement-log, seo-audit, keyword-map, seo-change-set,
                     paid-media-plan, campaign-build, cro-audit, experiment-plan,
                     landing-page-spec, landing-page-build, qa-report,
@@ -1587,7 +1587,7 @@ tools:
                     lifecycle-report, client-report, effectiveness-case,
                     client-update, account-plan, escalation, ops-review, sop,
                     agency-scorecard, service-plan, service-update, logo-brief,
-                    logo-routes, meeting-notes]
+                    logo-routes, business-kit, meeting-notes]
                 version:
                   type: integer
                   minimum: 1
@@ -1690,7 +1690,7 @@ tools:
                 arabic-brand-sheet, assessment-social, assessment-copy,
                 assessment-design, assessment-arabic, assessment-search,
                 assessment-paid, assessment-conversion, assessment-lifecycle,
-                assessment-website, win-plan, agency-recommendation,
+                assessment-website, win-plan, agency-recommendation, cost-model,
                 research-dossier, competitor-watch, marketing-strategy,
                 roadmap-90d, content-pillars, measurement-plan,
                 budget-allocation, project-plan, status-report, task-log,
@@ -1708,7 +1708,7 @@ tools:
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
                 ops-review, sop, agency-scorecard, service-plan, service-update,
-                logo-brief, logo-routes, meeting-notes]
+                logo-brief, logo-routes, business-kit, meeting-notes]
             version:
               type: integer
               minimum: 1
@@ -1829,7 +1829,7 @@ tools:
                 arabic-brand-sheet, assessment-social, assessment-copy,
                 assessment-design, assessment-arabic, assessment-search,
                 assessment-paid, assessment-conversion, assessment-lifecycle,
-                assessment-website, win-plan, agency-recommendation,
+                assessment-website, win-plan, agency-recommendation, cost-model,
                 research-dossier, competitor-watch, marketing-strategy,
                 roadmap-90d, content-pillars, measurement-plan,
                 budget-allocation, project-plan, status-report, task-log,
@@ -1847,7 +1847,7 @@ tools:
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
                 ops-review, sop, agency-scorecard, service-plan, service-update,
-                logo-brief, logo-routes, meeting-notes]
+                logo-brief, logo-routes, business-kit, meeting-notes]
             version:
               type: integer
               minimum: 1
@@ -2284,7 +2284,7 @@ tools:
                 arabic-brand-sheet, assessment-social, assessment-copy,
                 assessment-design, assessment-arabic, assessment-search,
                 assessment-paid, assessment-conversion, assessment-lifecycle,
-                assessment-website, win-plan, agency-recommendation,
+                assessment-website, win-plan, agency-recommendation, cost-model,
                 research-dossier, competitor-watch, marketing-strategy,
                 roadmap-90d, content-pillars, measurement-plan,
                 budget-allocation, project-plan, status-report, task-log,
@@ -2302,7 +2302,7 @@ tools:
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
                 ops-review, sop, agency-scorecard, service-plan, service-update,
-                logo-brief, logo-routes, meeting-notes]
+                logo-brief, logo-routes, business-kit, meeting-notes]
             version:
               type: integer
               minimum: 1
@@ -2357,7 +2357,7 @@ tools:
                 arabic-brand-sheet, assessment-social, assessment-copy,
                 assessment-design, assessment-arabic, assessment-search,
                 assessment-paid, assessment-conversion, assessment-lifecycle,
-                assessment-website, win-plan, agency-recommendation,
+                assessment-website, win-plan, agency-recommendation, cost-model,
                 research-dossier, competitor-watch, marketing-strategy,
                 roadmap-90d, content-pillars, measurement-plan,
                 budget-allocation, project-plan, status-report, task-log,
@@ -2375,7 +2375,7 @@ tools:
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
                 ops-review, sop, agency-scorecard, service-plan, service-update,
-                logo-brief, logo-routes, meeting-notes]
+                logo-brief, logo-routes, business-kit, meeting-notes]
             version:
               type: integer
               minimum: 1
@@ -2436,7 +2436,7 @@ tools:
                 arabic-brand-sheet, assessment-social, assessment-copy,
                 assessment-design, assessment-arabic, assessment-search,
                 assessment-paid, assessment-conversion, assessment-lifecycle,
-                assessment-website, win-plan, agency-recommendation,
+                assessment-website, win-plan, agency-recommendation, cost-model,
                 research-dossier, competitor-watch, marketing-strategy,
                 roadmap-90d, content-pillars, measurement-plan,
                 budget-allocation, project-plan, status-report, task-log,
@@ -2454,7 +2454,7 @@ tools:
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
                 ops-review, sop, agency-scorecard, service-plan, service-update,
-                logo-brief, logo-routes, meeting-notes]
+                logo-brief, logo-routes, business-kit, meeting-notes]
             version:
               type: integer
               minimum: 1
@@ -2506,7 +2506,7 @@ tools:
                 arabic-brand-sheet, assessment-social, assessment-copy,
                 assessment-design, assessment-arabic, assessment-search,
                 assessment-paid, assessment-conversion, assessment-lifecycle,
-                assessment-website, win-plan, agency-recommendation,
+                assessment-website, win-plan, agency-recommendation, cost-model,
                 research-dossier, competitor-watch, marketing-strategy,
                 roadmap-90d, content-pillars, measurement-plan,
                 budget-allocation, project-plan, status-report, task-log,
@@ -2524,7 +2524,7 @@ tools:
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
                 ops-review, sop, agency-scorecard, service-plan, service-update,
-                logo-brief, logo-routes, meeting-notes]
+                logo-brief, logo-routes, business-kit, meeting-notes]
             version:
               type: integer
               minimum: 1
@@ -2573,7 +2573,7 @@ tools:
                 arabic-brand-sheet, assessment-social, assessment-copy,
                 assessment-design, assessment-arabic, assessment-search,
                 assessment-paid, assessment-conversion, assessment-lifecycle,
-                assessment-website, win-plan, agency-recommendation,
+                assessment-website, win-plan, agency-recommendation, cost-model,
                 research-dossier, competitor-watch, marketing-strategy,
                 roadmap-90d, content-pillars, measurement-plan,
                 budget-allocation, project-plan, status-report, task-log,
@@ -2591,7 +2591,7 @@ tools:
                 ranking-report, paid-report, lifecycle-report, client-report,
                 effectiveness-case, client-update, account-plan, escalation,
                 ops-review, sop, agency-scorecard, service-plan, service-update,
-                logo-brief, logo-routes, meeting-notes]
+                logo-brief, logo-routes, business-kit, meeting-notes]
             version:
               type: integer
               minimum: 1
@@ -2853,7 +2853,7 @@ tools:
               arabic-brand-sheet, assessment-social, assessment-copy,
               assessment-design, assessment-arabic, assessment-search,
               assessment-paid, assessment-conversion, assessment-lifecycle,
-              assessment-website, win-plan, agency-recommendation,
+              assessment-website, win-plan, agency-recommendation, cost-model,
               research-dossier, competitor-watch, marketing-strategy,
               roadmap-90d, content-pillars, measurement-plan, budget-allocation,
               project-plan, status-report, task-log, work-request, change-order,
@@ -2870,7 +2870,7 @@ tools:
               ranking-report, paid-report, lifecycle-report, client-report,
               effectiveness-case, client-update, account-plan, escalation,
               ops-review, sop, agency-scorecard, service-plan, service-update,
-              logo-brief, logo-routes, meeting-notes]
+              logo-brief, logo-routes, business-kit, meeting-notes]
         trigger:
           type: string
           enum: [return, client-amend, failed-check, retro, consult]
@@ -2959,7 +2959,7 @@ tools:
             arabic-brand-sheet, assessment-social, assessment-copy,
             assessment-design, assessment-arabic, assessment-search,
             assessment-paid, assessment-conversion, assessment-lifecycle,
-            assessment-website, win-plan, agency-recommendation,
+            assessment-website, win-plan, agency-recommendation, cost-model,
             research-dossier, competitor-watch, marketing-strategy, roadmap-90d,
             content-pillars, measurement-plan, budget-allocation, project-plan,
             status-report, task-log, work-request, change-order,
@@ -2976,7 +2976,7 @@ tools:
             ranking-report, paid-report, lifecycle-report, client-report,
             effectiveness-case, client-update, account-plan, escalation,
             ops-review, sop, agency-scorecard, service-plan, service-update,
-            logo-brief, logo-routes, meeting-notes]
+            logo-brief, logo-routes, business-kit, meeting-notes]
         status:
           type: string
           enum: [proposed, approved, retired]
@@ -3037,24 +3037,25 @@ tools:
                   assessment-design, assessment-arabic, assessment-search,
                   assessment-paid, assessment-conversion, assessment-lifecycle,
                   assessment-website, win-plan, agency-recommendation,
-                  research-dossier, competitor-watch, marketing-strategy,
-                  roadmap-90d, content-pillars, measurement-plan,
-                  budget-allocation, project-plan, status-report, task-log,
-                  work-request, change-order, brand-guidelines,
-                  creative-direction, creative-brief, review-decision,
-                  disclosure-record, copy-deliverable, design-deliverable,
-                  production-plan, generation-plan, rough-cut, grade-pass,
-                  sound-pass, composite-pass, video-deliverable,
-                  content-calendar, trend-watch, video-brief, community-rules,
-                  publishing-log, engagement-log, seo-audit, keyword-map,
-                  seo-change-set, paid-media-plan, campaign-build, cro-audit,
-                  experiment-plan, landing-page-spec, landing-page-build,
-                  qa-report, lifecycle-map, email-campaign, optimisation-plan,
-                  learning-log, performance-dashboard, performance-report,
-                  social-report, ranking-report, paid-report, lifecycle-report,
-                  client-report, effectiveness-case, client-update,
-                  account-plan, escalation, ops-review, sop, agency-scorecard,
-                  service-plan, service-update, logo-brief, logo-routes,
+                  cost-model, research-dossier, competitor-watch,
+                  marketing-strategy, roadmap-90d, content-pillars,
+                  measurement-plan, budget-allocation, project-plan,
+                  status-report, task-log, work-request, change-order,
+                  brand-guidelines, creative-direction, creative-brief,
+                  review-decision, disclosure-record, copy-deliverable,
+                  design-deliverable, production-plan, generation-plan,
+                  rough-cut, grade-pass, sound-pass, composite-pass,
+                  video-deliverable, content-calendar, trend-watch, video-brief,
+                  community-rules, publishing-log, engagement-log, seo-audit,
+                  keyword-map, seo-change-set, paid-media-plan, campaign-build,
+                  cro-audit, experiment-plan, landing-page-spec,
+                  landing-page-build, qa-report, lifecycle-map, email-campaign,
+                  optimisation-plan, learning-log, performance-dashboard,
+                  performance-report, social-report, ranking-report,
+                  paid-report, lifecycle-report, client-report,
+                  effectiveness-case, client-update, account-plan, escalation,
+                  ops-review, sop, agency-scorecard, service-plan,
+                  service-update, logo-brief, logo-routes, business-kit,
                   meeting-notes]
               version:
                 type: integer
@@ -3216,26 +3217,27 @@ tools:
                       assessment-arabic, assessment-search, assessment-paid,
                       assessment-conversion, assessment-lifecycle,
                       assessment-website, win-plan, agency-recommendation,
-                      research-dossier, competitor-watch, marketing-strategy,
-                      roadmap-90d, content-pillars, measurement-plan,
-                      budget-allocation, project-plan, status-report, task-log,
-                      work-request, change-order, brand-guidelines,
-                      creative-direction, creative-brief, review-decision,
-                      disclosure-record, copy-deliverable, design-deliverable,
-                      production-plan, generation-plan, rough-cut, grade-pass,
-                      sound-pass, composite-pass, video-deliverable,
-                      content-calendar, trend-watch, video-brief,
-                      community-rules, publishing-log, engagement-log,
-                      seo-audit, keyword-map, seo-change-set, paid-media-plan,
-                      campaign-build, cro-audit, experiment-plan,
-                      landing-page-spec, landing-page-build, qa-report,
-                      lifecycle-map, email-campaign, optimisation-plan,
-                      learning-log, performance-dashboard, performance-report,
-                      social-report, ranking-report, paid-report,
-                      lifecycle-report, client-report, effectiveness-case,
-                      client-update, account-plan, escalation, ops-review, sop,
-                      agency-scorecard, service-plan, service-update,
-                      logo-brief, logo-routes, meeting-notes]
+                      cost-model, research-dossier, competitor-watch,
+                      marketing-strategy, roadmap-90d, content-pillars,
+                      measurement-plan, budget-allocation, project-plan,
+                      status-report, task-log, work-request, change-order,
+                      brand-guidelines, creative-direction, creative-brief,
+                      review-decision, disclosure-record, copy-deliverable,
+                      design-deliverable, production-plan, generation-plan,
+                      rough-cut, grade-pass, sound-pass, composite-pass,
+                      video-deliverable, content-calendar, trend-watch,
+                      video-brief, community-rules, publishing-log,
+                      engagement-log, seo-audit, keyword-map, seo-change-set,
+                      paid-media-plan, campaign-build, cro-audit,
+                      experiment-plan, landing-page-spec, landing-page-build,
+                      qa-report, lifecycle-map, email-campaign,
+                      optimisation-plan, learning-log, performance-dashboard,
+                      performance-report, social-report, ranking-report,
+                      paid-report, lifecycle-report, client-report,
+                      effectiveness-case, client-update, account-plan,
+                      escalation, ops-review, sop, agency-scorecard,
+                      service-plan, service-update, logo-brief, logo-routes,
+                      business-kit, meeting-notes]
                   version:
                     type: integer
                     minimum: 1
@@ -3365,8 +3367,8 @@ words to its Router lines, open the file that fits. Shared packs
   - reviewed by: none
   - signed off by: none
   - client approval: none
-  - needs first: `publishing-log` (draft); `engagement-log` (draft);
-    `measurement-plan` (signed-off)
+  - needs first: `publishing-log` (draft); `measurement-plan` (signed-off)
+  - needs first when the agency handles the replies: `engagement-log` (draft)
   - hands off to: `marketing-analyst`, `account-manager` (one Hand-off row for
     each)
   - feeds: none
@@ -3377,7 +3379,7 @@ words to its Router lines, open the file that fits. Shared packs
 - You consume: `client-brief`, `access-checklist`, `arabic-brand-sheet`,
   `competitor-watch`, `marketing-strategy`, `content-pillars`,
   `measurement-plan`, `project-plan`, `brand-guidelines`, `creative-direction`,
-  `review-decision`, `disclosure-record`, `copy-deliverable`,
+  `creative-brief`, `review-decision`, `disclosure-record`, `copy-deliverable`,
   `design-deliverable`, `production-plan`, `video-deliverable`, `trend-watch`,
   `engagement-log`, `learning-log`, `sop`, `meeting-notes`.
 - You review: `win-plan`, `copy-deliverable`, `design-deliverable`,
@@ -3392,6 +3394,10 @@ words to its Router lines, open the file that fits. Shared packs
   - social-media-manager schedules posts
 - execution
 - reporting
+
+### Tools of your own
+
+- `hour_to_post`: read the hours to post on for a platform
 
 ### Action classes you own
 
@@ -3452,7 +3458,8 @@ You prepare these and stop; the person named decides, at every level.
 - `spend-above-a-limit`: Spend above a limit (person: client)
 - `reply-to-complaint-or-regulated-question`: Reply to a complaint or a medical,
   legal or financial question (person: client)
-- `alter-a-post-after-sign-off`: Alter a post after sign-off (person: client)
+- `alter-a-post-after-sign-off`: Alter a signed-off post in place, with no new
+  signed version (person: client)
 - `engage-strangers-or-argue`: Like, follow, message strangers or argue (person:
   client)
 - `contact-creators-or-press`: Contact creators or press (person: client)
@@ -3476,8 +3483,8 @@ stricter, follow your pack.
   so, then `escalate` (section 2). Finish with `task_update` (`done`) and the
   artifact you made.
 - Review and sign-off are separate acts by separate roles; you never sign off
-  your own work (section 5). Work the quality reviewer returned goes back to its
-  maker, not to a client (section 17).
+  your own work (section 5). Work the quality reviewer reviewed and asked to
+  change goes back to its maker, not to a client (section 17).
 - A complaint, a regulated question, consent, a price, a contract term or spend
   above a limit is prepared, then stopped: `escalate` to `person` (sections 8
   and 9). Items marked `no-one` are never done.

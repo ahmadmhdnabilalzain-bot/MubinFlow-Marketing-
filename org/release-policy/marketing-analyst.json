@@ -16,19 +16,6 @@
       "from": ["skills/marketing-analyst/SKILL.md"]
     },
     {
-      "id": "send-monthly-client-report",
-      "what": "Send the monthly client report",
-      "owner": "marketing-analyst",
-      "kind": "shown-to-client",
-      "level0": "alone",
-      "level1": "alone",
-      "level2": "alone",
-      "standing": null,
-      "person": null,
-      "inProduct": true,
-      "from": ["skills/marketing-analyst/SKILL.md"]
-    },
-    {
       "id": "share-live-dashboard-with-client",
       "what": "Give the client a live dashboard link",
       "owner": "marketing-analyst",

@@ -2,10 +2,11 @@
   "note": "Needs, cadence and order of work; rules: hand-offs.md s4.",
   "stage": "strategy",
   "order": [
-    "measurement-plan",
     "research-dossier",
+    "measurement-plan",
     "competitor-watch",
     "marketing-strategy",
+    "arabic-brand-sheet",
     "budget-allocation",
     "roadmap-90d",
     "content-pillars"
@@ -101,6 +102,22 @@
         "goalTargetCeilingLeadDefinition.baselineValue",
         "goalTargetCeilingLeadDefinition.targetValue",
         "goalTargetCeilingLeadDefinition.targetDate"
+      ],
+      "cadence": "once",
+      "clientApproval": "always",
+      "release": true,
+      "releasedBy": "person"
+    },
+    "arabic-brand-sheet": {
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off"
+        }
       ],
       "cadence": "once",
       "clientApproval": "always",

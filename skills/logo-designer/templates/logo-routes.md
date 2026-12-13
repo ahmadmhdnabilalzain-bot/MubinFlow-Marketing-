@@ -44,4 +44,5 @@ to choose from.
 |----|-------------------|----|
 | `creative-director` | What they do next | YYYY-MM-DD |
 | `graphic-designer` | What they do next | YYYY-MM-DD |
+| `business-kit-designer` | What they do next | YYYY-MM-DD |
 ```

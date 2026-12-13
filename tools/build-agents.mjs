@@ -159,7 +159,7 @@ function fileText(id, data, ctx, root) {
   const { shared } = sharedPacks(id, data, root);
   const lines = [...front, '',
     ...routerLines(id, shared), '', ...habitLines(), '',
-    ...roleLines(id, data), '',
+    ...roleLines(id, { ...data, callers: ctx.callers ?? [] }), '',
     ...digestLines(), ''];
   return lines.join('\n');
 }
@@ -251,7 +251,16 @@ export async function loadContext(root) {
   const shapes = Object.fromEntries(
     Object.entries(contract.MARKETING_REGISTRY).map(([id, e]) => [id,
       { sections: e.sections, header: e.header, body: bodySchema(z, e) }]));
-  return { tools, shapes };
+  return { tools, shapes, callers: callersOf(contract) };
+}
+
+// Who may call each act or tool of their own, from the contract.
+function callersOf(contract) {
+  const make = Object.entries(contract.MARKETING_MAKE_CALLERS)
+    .map(([act, roles]) => ({ tool: 'media_make', act, roles }));
+  const parts = Object.entries(contract.MARKETING_PARTS_CALLERS)
+    .map(([tool, roles]) => ({ tool, roles }));
+  return [...parts, ...make];
 }
 
 export async function main(argv) {

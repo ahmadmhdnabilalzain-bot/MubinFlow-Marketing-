@@ -48,12 +48,13 @@ async function rig() {
 }
 
 describe("the win plan", () => {
-  it("is needed by the recommendation, and needs the nine and the "
-    + "dossier", () => {
+  it("is needed by the recommendation, and needs the nine "
+    + "assessments, not the dossier", () => {
     const need = (id: string) => (MARKETING_LIFECYCLE as any)[id].needs
       .map((n: any) => n.artifact);
     expect(need("agency-recommendation")).toContain("win-plan");
-    expect(need("win-plan")).toContain("research-dossier");
+    expect(need("win-plan")).not.toContain("research-dossier");
+    expect(need("agency-recommendation")).not.toContain("research-dossier");
     expect(need("win-plan").filter((n: string) =>
       n.startsWith("assessment-"))).toHaveLength(9);
     expect((MARKETING_LIFECYCLE as any)["win-plan"].release).toBe(false);

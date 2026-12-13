@@ -149,30 +149,53 @@ function actionSection(id, classes, shared) {
   return lines;
 }
 
-function standingLines(s) {
+// The first level at which one of the role's own classes that name the
+// record has a cell that is not `person`; the record's own level if none.
+function roleLevel(id, s, classes) {
+  const levels = classes.filter((c) => c.owner === id && c.standing === s.id)
+    .map((c) => [c.level0, c.level1, c.level2]
+      .findIndex((cell) => cell !== 'person'))
+    .filter((lv) => lv >= 0);
+  return Math.max(s.fromLevel, levels.length ? Math.min(...levels) : 0);
+}
+
+function standingLines(id, s, classes) {
   const lines = bullet(`${code(s.id)}: ${s.name}`);
   const base = s.basedOn ? `based on ${code(s.basedOn)}; ` : '';
-  lines.push(...bullet(`${base}from level ${s.fromLevel}`, 1));
+  lines.push(...bullet(`${base}from level ${roleLevel(id, s, classes)}`, 1));
   lines.push(...bullet(`it must state: ${s.mustState.join(', ')}`, 1));
   return lines;
 }
 
+// A record that is not in the product is never listed as available.
 function standingSection(id, classes, standing) {
   const used = new Set(classes.filter((c) => c.owner === id && c.standing)
     .map((c) => c.standing));
   const mine = standing.filter((s) => s.owner === id || used.has(s.id));
+  const here = mine.filter((s) => s.inProduct !== false);
+  const gone = mine.filter((s) => s.inProduct === false);
   const lines = ['### Standing releases you may work inside', ''];
-  if (mine.length === 0) lines.push('None.');
-  for (const s of mine) lines.push(...standingLines(s));
+  if (here.length === 0) lines.push('None.');
+  for (const s of here) lines.push(...standingLines(id, s, classes));
+  if (gone.length > 0) {
+    lines.push('', ...wrap('Not in the product, so never request them: '
+      + `${codes(gone.map((s) => s.id))}.`, ''));
+  }
   return lines;
 }
 
 const NO_ONE = 'no-one';
+// A never item with a route of its own: not `outside-policy`.
+const OWN_ROUTE = {
+  'sign-off-own-work': 'Do not sign it. `escalate` to your manager with'
+    + ' reason `conflict`; they name another signer.',
+};
 
 function neverSection(id, never) {
   const mine = never.filter((n) => n.from.includes(`skills/${id}/SKILL.md`));
   const asks = mine.filter((n) => n.person !== NO_ONE);
-  const none = mine.filter((n) => n.person === NO_ONE);
+  const routed = mine.filter((n) => OWN_ROUTE[n.id]);
+  const none = mine.filter((n) => n.person === NO_ONE && !OWN_ROUTE[n.id]);
   const who = (n) => (n.person ? ` (person: ${n.person})` : '');
   const lines = ['### Never, for your role', '',
     'You prepare these and stop; the person named decides, at every level.',
@@ -188,7 +211,37 @@ function neverSection(id, never) {
         + ' this, and `escalate` with reason `outside-policy`.', ''), '');
     for (const n of none) lines.push(...bullet(`${code(n.id)}: ${n.what}`));
   }
+  if (routed.length > 0) {
+    lines.push('', '### Never, with a route of its own', '');
+    for (const n of routed) {
+      lines.push(...bullet(`${code(n.id)}: ${n.what}. ${OWN_ROUTE[n.id]}`));
+    }
+  }
   return lines;
+}
+
+const TOOL_NOTE = {
+  brand_kit: 'build the brand kit under the signed `brand-guidelines`',
+  'media_make:make': 'make each asset of a signed generation plan',
+  'media_make:judge': 'accept or refuse each attempt of a generated asset',
+  message_send: 'send a signed `email-campaign` to customers who consented',
+  ad_build: 'build a campaign of a signed `paid-media-plan`, paused',
+  reply_send: 'reply under the signed `community-rules`',
+  comment_moderate: 'hide or delete a comment under the signed rules',
+  hour_to_post: 'read the hours to post on for a platform',
+};
+
+// The tools and acts only some roles may call, for this role.
+function toolSection(id, callers) {
+  const mine = callers.filter((c) => c.roles.includes(id));
+  if (mine.length === 0) return [];
+  const lines = ['### Tools of your own', ''];
+  for (const c of mine) {
+    const key = c.act ? `${c.tool}:${c.act}` : c.tool;
+    const act = c.act ? `, act ${code(c.act)}` : '';
+    lines.push(...bullet(`${code(c.tool)}${act}: ${TOOL_NOTE[key]}`));
+  }
+  return [...lines, ''];
 }
 
 function headLines(id, org) {
@@ -255,6 +308,7 @@ export function roleLines(id, data) {
     ...summaryLines(id, data), '',
     ...artifactsSection(id, arts, life), '',
     ...stageSection(id, org, arts), '',
+    ...toolSection(id, data.callers ?? []),
     ...actionSection(id, classes, shared), '',
     ...standingSection(id, classes, standing), '',
     ...neverSection(id, never)];

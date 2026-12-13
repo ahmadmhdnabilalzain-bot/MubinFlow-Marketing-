@@ -235,12 +235,16 @@ Templates, checklists, examples:
   record the sheet and its statuses.
 - [Item proof review](templates/review-kit-item-proof.md): read to proof
   one kit item.
+- [Business kit](templates/business-kit.md): read to write the kit
+  document that the creative director signs.
 - [Pre-hand-off](checklists/pre-handoff.md): read before every submission.
 - [Review check](checklists/review-check.md): read when checking a kit.
 - [Clinic profile](examples/sahaab-profile-and-sheet.md): a health
   profile with a data sheet.
 - [Advisory stationery](examples/tharwa-card-and-letterhead.md): a
   bilingual card and letterhead.
+- [Business kit example](examples/tharwa-business-kit.md): the signed
+  kit document for the advisory stationery.
 Role files: [UAE angle](uae.md) (licence, emirate, language, signage),
 [Tools](tools.md) (code and apps), [Sources](sources.md) (provenance).
 Shared: [uae-market](../uae-market/SKILL.md) (business landscape,

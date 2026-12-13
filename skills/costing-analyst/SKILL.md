@@ -165,8 +165,12 @@ Frameworks:
 Template, checklist, examples:
 - [Cost sheet template](templates/review-cost-sheet.md): read to write
   the result.
+- [Cost model template](templates/cost-model.md): read to write the
+  signed document the proposal and recommendation take their price from.
 - [Sheet checks](checklists/cost-sheet-checks.md): read before handing
   over a sheet.
+- [Cost model example](examples/tamar-cost-model.md): read for the
+  signed document of a 12-post package.
 - [Twice a week](examples/package-twice-a-week.md): read for the
   9-post sheet.
 - [Four times a week](examples/package-four-times-a-week.md): read for

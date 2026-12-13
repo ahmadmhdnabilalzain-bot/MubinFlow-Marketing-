@@ -112,7 +112,7 @@
       "id": "maintenance-mandate",
       "name": "Maintenance mandate for a site",
       "owner": "web-developer",
-      "basedOn": null,
+      "basedOn": "seo-change-set",
       "mustState": ["sites", "listed fixes", "limits", "owner", "end date"],
       "fromLevel": 2,
       "inProduct": true
@@ -152,7 +152,7 @@
       "id": "test-programme",
       "name": "Test programme",
       "owner": "cro-specialist",
-      "basedOn": "experiment-plan",
+      "basedOn": "landing-page-spec",
       "mustState": [
         "named pages",
         "traffic share",
@@ -231,7 +231,7 @@
       "id": "template-reexport-rules",
       "name": "Template re-export rules",
       "owner": "graphic-designer",
-      "basedOn": null,
+      "basedOn": "brand-guidelines",
       "mustState": [
         "templates",
         "sizes",

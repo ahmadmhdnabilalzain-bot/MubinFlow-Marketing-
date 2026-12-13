@@ -20,15 +20,15 @@ import {
   MarketingResourceConfirmation,
 } from "./marketing-art-resource-confirmation";
 import {
-  MARKETING_ARABIC_BRAND_SHEET_HEADER,
-  MARKETING_ARABIC_BRAND_SHEET_SECTIONS,
-  MarketingArabicBrandSheet,
-} from "./marketing-art-arabic-brand-sheet";
-import {
   MARKETING_SECURITY_QUESTIONNAIRE_ANSWERS_HEADER,
   MARKETING_SECURITY_QUESTIONNAIRE_ANSWERS_SECTIONS,
   MarketingSecurityQuestionnaireAnswers,
 } from "./marketing-art-security-questionnaire-answers";
+import {
+  MARKETING_COST_MODEL_HEADER,
+  MARKETING_COST_MODEL_SECTIONS,
+  MarketingCostModel,
+} from "./marketing-art-cost-model";
 import {
   MARKETING_PROPOSAL_HEADER,
   MARKETING_PROPOSAL_SECTIONS,
@@ -98,10 +98,15 @@ import {
 // Artifact ids that belong in this map:
 // proposal, security-questionnaire-answers, client-brief,
 // access-checklist, onboarding-pack,
-// resource-confirmation, arabic-brand-sheet, the nine assessments and
+// resource-confirmation, cost-model, the nine assessments and
 // the agency recommendation.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_ONBOARDING = {
+  "cost-model": {
+    schema: MarketingCostModel,
+    sections: MARKETING_COST_MODEL_SECTIONS,
+    header: MARKETING_COST_MODEL_HEADER,
+  },
   "logo-brief": {
     schema: MarketingLogoBrief,
     sections: MARKETING_LOGO_BRIEF_SECTIONS,
@@ -131,11 +136,6 @@ export const MARKETING_STAGE_ONBOARDING = {
     schema: MarketingResourceConfirmation,
     sections: MARKETING_RESOURCE_CONFIRMATION_SECTIONS,
     header: MARKETING_RESOURCE_CONFIRMATION_HEADER,
-  },
-  "arabic-brand-sheet": {
-    schema: MarketingArabicBrandSheet,
-    sections: MARKETING_ARABIC_BRAND_SHEET_SECTIONS,
-    header: MARKETING_ARABIC_BRAND_SHEET_HEADER,
   },
   "assessment-social": {
     schema: MarketingAssessmentSocial,

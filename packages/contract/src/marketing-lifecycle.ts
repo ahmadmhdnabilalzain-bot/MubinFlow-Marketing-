@@ -287,6 +287,14 @@ export const MARKETING_LIFECYCLE = {
     releasedBy: "person",
     feeds: [],
   },
+  "cost-model": {
+    stage: "onboarding",
+    needs: [],
+    cadence: "on-event",
+    clientApproval: "none",
+    release: false,
+    feeds: ["proposal", "agency-recommendation", "change-order"],
+  },
   "logo-brief": {
     stage: "onboarding",
     needs: [{ artifact: "client-brief", status: "signed-off" }],
@@ -349,18 +357,6 @@ export const MARKETING_LIFECYCLE = {
     ],
     cadence: "once",
     clientApproval: "none",
-    release: true,
-    releasedBy: "person",
-    feeds: [],
-  },
-  "arabic-brand-sheet": {
-    stage: "onboarding",
-    needs: [
-      { artifact: "client-brief", status: "signed-off" },
-      { artifact: "marketing-strategy", status: "signed-off" },
-    ],
-    cadence: "once",
-    clientApproval: "always",
     release: true,
     releasedBy: "person",
     feeds: [],
@@ -454,7 +450,6 @@ export const MARKETING_LIFECYCLE = {
     stage: "onboarding",
     needs: [
       { artifact: "client-brief", status: "signed-off" },
-      { artifact: "research-dossier", status: "signed-off" },
       { artifact: "assessment-social", status: "signed-off" },
       { artifact: "assessment-copy", status: "signed-off" },
       { artifact: "assessment-design", status: "signed-off" },
@@ -476,7 +471,6 @@ export const MARKETING_LIFECYCLE = {
     stage: "onboarding",
     needs: [
       { artifact: "client-brief", status: "signed-off" },
-      { artifact: "research-dossier", status: "signed-off" },
       { artifact: "assessment-social", status: "signed-off" },
       { artifact: "assessment-copy", status: "signed-off" },
       { artifact: "assessment-design", status: "signed-off" },
@@ -548,11 +542,36 @@ export const MARKETING_LIFECYCLE = {
   },
   "performance-report": {
     stage: "optimisation",
-    needs: [
-      { artifact: "paid-report", status: "signed-off" },
-      { artifact: "social-report", status: "draft" },
-      { artifact: "ranking-report", status: "signed-off" },
-      { artifact: "lifecycle-report", status: "signed-off" },
+    needs: [],
+    needsWhen: [
+      {
+        artifact: "paid-report",
+        status: "signed-off",
+        when: "the client runs that channel",
+        whenId: "channel-runs-paid",
+        holdsWhen: ["paid-social", "paid-search"],
+      },
+      {
+        artifact: "social-report",
+        status: "draft",
+        when: "the client runs that channel",
+        whenId: "channel-runs-organic-social",
+        holdsWhen: ["organic-social"],
+      },
+      {
+        artifact: "ranking-report",
+        status: "signed-off",
+        when: "the client runs that channel",
+        whenId: "channel-runs-organic-search",
+        holdsWhen: ["search-optimisation"],
+      },
+      {
+        artifact: "lifecycle-report",
+        status: "signed-off",
+        when: "the client runs that channel",
+        whenId: "channel-runs-lifecycle",
+        holdsWhen: ["email-and-messaging"],
+      },
     ],
     cadence: "weekly",
     clientApproval: "none",
@@ -596,10 +615,22 @@ export const MARKETING_LIFECYCLE = {
   },
   "learning-log": {
     stage: "optimisation",
-    needs: [
-      { artifact: "performance-report", status: "draft" },
-      { artifact: "paid-report", status: "signed-off" },
-      { artifact: "lifecycle-report", status: "signed-off" },
+    needs: [{ artifact: "performance-report", status: "draft" }],
+    needsWhen: [
+      {
+        artifact: "paid-report",
+        status: "signed-off",
+        when: "the client runs that channel",
+        whenId: "channel-runs-paid",
+        holdsWhen: ["paid-social", "paid-search"],
+      },
+      {
+        artifact: "lifecycle-report",
+        status: "signed-off",
+        when: "the client runs that channel",
+        whenId: "channel-runs-lifecycle",
+        holdsWhen: ["email-and-messaging"],
+      },
     ],
     cadence: "monthly",
     clientApproval: "none",
@@ -707,11 +738,42 @@ export const MARKETING_LIFECYCLE = {
   },
   "brand-guidelines": {
     stage: "production",
-    needs: [
-      { artifact: "marketing-strategy", status: "signed-off" },
-      { artifact: "research-dossier", status: "signed-off" },
-    ],
+    needs: [],
     needsWhen: [
+      {
+        artifact: "marketing-strategy",
+        status: "signed-off",
+        when: "the client did not buy a logo alone",
+        whenId: "logo-not-sold-alone",
+        holdsWhen: [
+          "organic-social",
+          "paid",
+          "paid-social",
+          "paid-search",
+          "search-optimisation",
+          "search-keywords",
+          "email-and-messaging",
+          "conversion",
+          "website",
+        ],
+      },
+      {
+        artifact: "research-dossier",
+        status: "signed-off",
+        when: "the client did not buy a logo alone",
+        whenId: "logo-not-sold-alone",
+        holdsWhen: [
+          "organic-social",
+          "paid",
+          "paid-social",
+          "paid-search",
+          "search-optimisation",
+          "search-keywords",
+          "email-and-messaging",
+          "conversion",
+          "website",
+        ],
+      },
       {
         artifact: "arabic-brand-sheet",
         status: "signed-off",
@@ -847,12 +909,8 @@ export const MARKETING_LIFECYCLE = {
     releasedBy: "person",
     feeds: [
       "content-calendar",
-      "keyword-map",
       "landing-page-spec",
       "lifecycle-map",
-      "research-dossier",
-      "content-pillars",
-      "brand-guidelines",
       "video-brief",
       "paid-media-plan",
     ],
@@ -1015,7 +1073,8 @@ export const MARKETING_LIFECYCLE = {
       },
     ],
     cadence: "per-campaign",
-    clientApproval: "always",
+    clientApproval: "unless-standing",
+    waivedBy: ["released-content-calendar", "released-paid-plan"],
     release: true,
     releasedBy: "person",
     feeds: ["social-report"],
@@ -1089,6 +1148,19 @@ export const MARKETING_LIFECYCLE = {
     release: false,
     feeds: [],
   },
+  "business-kit": {
+    stage: "production",
+    needs: [
+      { artifact: "brand-guidelines", status: "signed-off" },
+      { artifact: "logo-routes", status: "signed-off" },
+    ],
+    cadence: "once",
+    clientApproval: "unless-standing",
+    waivedBy: ["template-reexport-rules"],
+    release: true,
+    releasedBy: "person",
+    feeds: [],
+  },
   "service-update": {
     stage: "reporting",
     needs: [{ artifact: "service-plan", status: "signed-off" }],
@@ -1111,8 +1183,16 @@ export const MARKETING_LIFECYCLE = {
     stage: "reporting",
     needs: [
       { artifact: "publishing-log", status: "draft" },
-      { artifact: "engagement-log", status: "draft" },
       { artifact: "measurement-plan", status: "signed-off" },
+    ],
+    needsWhen: [
+      {
+        artifact: "engagement-log",
+        status: "draft",
+        when: "the agency handles the replies",
+        whenId: "agency-handles-replies",
+        holdsWhen: "plan",
+      },
     ],
     cadence: "weekly",
     clientApproval: "none",
@@ -1143,11 +1223,7 @@ export const MARKETING_LIFECYCLE = {
   },
   "client-report": {
     stage: "reporting",
-    needs: [
-      { artifact: "performance-report", status: "draft" },
-      { artifact: "paid-report", status: "signed-off" },
-      { artifact: "lifecycle-report", status: "signed-off" },
-    ],
+    needs: [{ artifact: "performance-report", status: "draft" }],
     needsWhen: [
       {
         artifact: "arabic-brand-sheet",
@@ -1155,6 +1231,20 @@ export const MARKETING_LIFECYCLE = {
         when: "the piece carries Arabic",
         whenId: "piece-carries-arabic",
         holdsWhen: "plan",
+      },
+      {
+        artifact: "paid-report",
+        status: "signed-off",
+        when: "the client runs that channel",
+        whenId: "channel-runs-paid",
+        holdsWhen: ["paid-social", "paid-search"],
+      },
+      {
+        artifact: "lifecycle-report",
+        status: "signed-off",
+        when: "the client runs that channel",
+        whenId: "channel-runs-lifecycle",
+        holdsWhen: ["email-and-messaging"],
       },
     ],
     cadence: "monthly",
@@ -1173,7 +1263,7 @@ export const MARKETING_LIFECYCLE = {
     clientApproval: "none",
     release: true,
     releasedBy: "show",
-    feeds: ["client-update"],
+    feeds: [],
   },
   "effectiveness-case": {
     stage: "reporting",
@@ -1190,13 +1280,21 @@ export const MARKETING_LIFECYCLE = {
     stage: "reporting",
     needs: [
       { artifact: "client-report", status: "signed-off" },
-      { artifact: "engagement-log", status: "draft" },
       { artifact: "agency-scorecard", status: "draft" },
+    ],
+    needsWhen: [
+      {
+        artifact: "engagement-log",
+        status: "draft",
+        when: "the agency handles the replies",
+        whenId: "agency-handles-replies",
+        holdsWhen: "plan",
+      },
     ],
     cadence: "quarterly",
     clientApproval: "none",
     release: false,
-    feeds: ["account-plan"],
+    feeds: [],
   },
   "measurement-plan": {
     stage: "strategy",
@@ -1259,6 +1357,18 @@ export const MARKETING_LIFECYCLE = {
       "goalTargetCeilingLeadDefinition.baselineValue",
       "goalTargetCeilingLeadDefinition.targetValue",
       "goalTargetCeilingLeadDefinition.targetDate",
+    ],
+    cadence: "once",
+    clientApproval: "always",
+    release: true,
+    releasedBy: "person",
+    feeds: [],
+  },
+  "arabic-brand-sheet": {
+    stage: "strategy",
+    needs: [
+      { artifact: "client-brief", status: "signed-off" },
+      { artifact: "marketing-strategy", status: "signed-off" },
     ],
     cadence: "once",
     clientApproval: "always",
@@ -1335,12 +1445,12 @@ export const MARKETING_ORDER = {
     "email-campaign",
   ],
   onboarding: [
+    "cost-model",
     "proposal",
     "security-questionnaire-answers",
     "client-brief",
     "access-checklist",
     "onboarding-pack",
-    "arabic-brand-sheet",
     "assessment-social",
     "assessment-copy",
     "assessment-design",
@@ -1394,6 +1504,7 @@ export const MARKETING_ORDER = {
     "review-decision",
     "disclosure-record",
     "logo-routes",
+    "business-kit",
   ],
   reporting: [
     "paid-report",
@@ -1407,10 +1518,11 @@ export const MARKETING_ORDER = {
     "service-update",
   ],
   strategy: [
-    "measurement-plan",
     "research-dossier",
+    "measurement-plan",
     "competitor-watch",
     "marketing-strategy",
+    "arabic-brand-sheet",
     "budget-allocation",
     "roadmap-90d",
     "content-pillars",
@@ -1469,7 +1581,7 @@ export const MARKETING_PIECE_STARTS_WHEN = {
 /** What a document that has reached a status starts, by its key. */
 export const MARKETING_STARTS_ON = {
   "landing-page-build": [{ when: "submitted", starts: ["qa-report"] }],
-  "landing-page-spec": [{ when: "released", starts: ["landing-page-build"] }],
+  "landing-page-spec": [{ when: "signed-off", starts: ["landing-page-build"] }],
   "lifecycle-map": [
     {
       when: "signed-off",

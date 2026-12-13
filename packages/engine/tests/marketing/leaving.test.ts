@@ -89,7 +89,7 @@ describe("level 0 holds back, and says what", () => {
   it("no plan: a document no opening screen lists still waits", () => {
     const other = MARKETING_ARTIFACTS.find((a) => a.inProduct
       && a.signOff !== null && marketingScreenOf(a.id) === "batch"
-      && rowOf(a.id)!.clientApproval === "always")!.id;
+      && rowOf(a.id)!.clientApproval !== "none")!.id;
     const r = marketingNextSteps([docOf(other, { status: "signed-off" })],
       facts({ level: 0, hold: "no-plan" }));
     expect(r.ok && r.steps.filter((s) => s.kind !== "start")).toEqual([]);

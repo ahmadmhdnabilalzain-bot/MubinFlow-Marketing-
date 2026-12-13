@@ -107,4 +107,7 @@ One block per word or phrase:
 | `film-editor` | Captions and on-screen words | YYYY-MM-DD |
 | `community-manager` | Reply register and handle rules | YYYY-MM-DD |
 | `account-manager` | Chase the client | YYYY-MM-DD |
+| `cro-specialist` | Page words and forms as written | YYYY-MM-DD |
+| `logo-designer` | Names and marks as written | YYYY-MM-DD |
+| `marketing-analyst` | Report words and digits as written | YYYY-MM-DD |
 ```

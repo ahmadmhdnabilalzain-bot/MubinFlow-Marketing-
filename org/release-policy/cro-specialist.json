@@ -43,7 +43,7 @@
     },
     {
       "id": "send-survey-or-message",
-      "what": "Survey or message to real people",
+      "what": "On-site survey; never to anyone who opted out",
       "owner": "cro-specialist",
       "kind": "sent-to-people",
       "level0": "person",

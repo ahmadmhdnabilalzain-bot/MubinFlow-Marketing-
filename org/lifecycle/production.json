@@ -33,7 +33,8 @@
     "video-deliverable",
     "review-decision",
     "disclosure-record",
-    "logo-routes"
+    "logo-routes",
+    "business-kit"
   ],
   "artifacts": {
     "logo-routes": {
@@ -53,11 +54,42 @@
       "releasedBy": "person"
     },
     "brand-guidelines": {
-      "needs": [
-        { "artifact": "marketing-strategy", "status": "signed-off" },
-        { "artifact": "research-dossier", "status": "signed-off" }
-      ],
+      "needs": [],
       "needsWhen": [
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off",
+          "when": "the client did not buy a logo alone",
+          "whenId": "logo-not-sold-alone",
+          "holdsWhen": [
+            "organic-social",
+            "paid",
+            "paid-social",
+            "paid-search",
+            "search-optimisation",
+            "search-keywords",
+            "email-and-messaging",
+            "conversion",
+            "website"
+          ]
+        },
+        {
+          "artifact": "research-dossier",
+          "status": "signed-off",
+          "when": "the client did not buy a logo alone",
+          "whenId": "logo-not-sold-alone",
+          "holdsWhen": [
+            "organic-social",
+            "paid",
+            "paid-social",
+            "paid-search",
+            "search-optimisation",
+            "search-keywords",
+            "email-and-messaging",
+            "conversion",
+            "website"
+          ]
+        },
         {
           "artifact": "arabic-brand-sheet",
           "status": "signed-off",
@@ -190,12 +222,8 @@
       "releasedBy": "person",
       "feeds": [
         "content-calendar",
-        "keyword-map",
         "landing-page-spec",
         "lifecycle-map",
-        "research-dossier",
-        "content-pillars",
-        "brand-guidelines",
         "video-brief",
         "paid-media-plan"
       ]
@@ -362,7 +390,8 @@
       ],
       "cadence": "per-campaign",
       "perPiece": ["video"],
-      "clientApproval": "always",
+      "clientApproval": "unless-standing",
+      "waivedBy": ["released-content-calendar", "released-paid-plan"],
       "release": true,
       "releasedBy": "person",
       "feeds": ["social-report"]
@@ -431,6 +460,17 @@
       "perPiece": ["video"],
       "clientApproval": "none",
       "release": false
+    },
+    "business-kit": {
+      "needs": [
+        { "artifact": "brand-guidelines", "status": "signed-off" },
+        { "artifact": "logo-routes", "status": "signed-off" }
+      ],
+      "cadence": "once",
+      "clientApproval": "unless-standing",
+      "waivedBy": ["template-reexport-rules"],
+      "release": true,
+      "releasedBy": "person"
     }
   }
 }

@@ -133,7 +133,9 @@
       "minFrameworks": 8,
       "minExamples": 3,
       "minSources": 11,
-      "templates": []
+      "templates": [
+        "cost-model"
+      ]
     },
     "gulf-reader": {
       "kind": "role",
@@ -471,7 +473,9 @@
       "minFrameworks": 7,
       "minExamples": 2,
       "minSources": 10,
-      "templates": []
+      "templates": [
+        "business-kit"
+      ]
     },
     "app-marketing": {
       "kind": "shared",

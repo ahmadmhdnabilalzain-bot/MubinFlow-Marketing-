@@ -109,4 +109,5 @@ will be found. The automated UX check report is the last section.
 | `cro-specialist` | read the speed and accessibility results | YYYY-MM-DD |
 | `seo-specialist` | read the search basics and crawl results | YYYY-MM-DD |
 | `marketing-analyst` | use the tracking test log | YYYY-MM-DD |
+| `performance-lead` | read the result before the launch | YYYY-MM-DD |
 ```

@@ -197,7 +197,7 @@
           "holdsWhen": "plan"
         }
       ],
-      "startsOn": [{ "when": "released", "starts": ["landing-page-build"] }],
+      "startsOn": [{ "when": "signed-off", "starts": ["landing-page-build"] }],
       "cadence": "per-campaign",
       "perCampaignStart": true,
       "clientApproval": "always",

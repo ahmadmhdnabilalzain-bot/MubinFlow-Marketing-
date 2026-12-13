@@ -78,5 +78,6 @@ role; due YYYY-MM-DD.
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-`film-editor` (takes the graded shots into the final).
+`film-editor` (takes the graded shots into the final);
+`quality-reviewer` (reads the grade for the review of the film).
 ```
