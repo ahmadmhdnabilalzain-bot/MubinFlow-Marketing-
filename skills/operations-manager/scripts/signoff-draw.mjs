@@ -17,7 +17,7 @@ export function draw({ stageHours, available, signoffs }) {
   const newLoad = r3(newHours / available);
   const oldLoad = r3(stageHours / available);
   return { perApprover, drawHours, newHours, oldLoad, newLoad,
-    over100: newLoad > 1 };
+    over100: newLoad >= 1 };
 }
 
 export function report(d) {
@@ -27,7 +27,7 @@ export function report(d) {
     `draw ${d.drawHours} h; stage hours now ${d.newHours}`,
     `load ${(d.oldLoad * 100).toFixed(1)}% -> `
       + `${(d.newLoad * 100).toFixed(1)}%`
-      + (d.over100 ? " (over 100%: the queue grows)" : "")].join("\n");
+      + (d.over100 ? " (at or over 100%: the queue grows)" : "")].join("\n");
 }
 
 function parse(argv) {

@@ -168,7 +168,7 @@ anything. Fixed shape, one page, in this order:
 Add steps 7 to 10 to any margin memo; a memo without them is not
 complete.
 
-7. **Check row in the model.** A row that recomputes the total two
+7. **Put a check row in the model.** A row that recomputes the total two
    ways (by line and by client) and the margin two ways. A mismatch
    stops the memo. Done when the row shows zero difference.
 8. **Dependency risk.** Name any line resting on one supplier, one

@@ -87,7 +87,7 @@ queue"). Do not press "replay all" first.
 
 1. Freeze the replay. List every queued item with its original time.
    Done when the list is complete and nothing has been sent.
-2. Replay classification: label each item already done (a duplicate
+2. Do a replay classification: label each item already done (a duplicate
    if replayed), expired (its valid time or date has passed), or
    still valid. Done when every item has one label.
 3. Wrong if replayed = duplicates + expired. Give the exact count and

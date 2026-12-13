@@ -177,7 +177,7 @@ Illustrative numbers invented for this example; the client is a fixture.
 
 When an adjusted margin is asked for, the page prints the delivery margin
 by the method above, then shows the difference as a labelled bridge. The
-bridge is a reconciliation for the owner, never the margin.
+bridge is a reconciliation for the Managing Director, never the margin.
 
 | Step | AED | Points |
 |---|---|---|

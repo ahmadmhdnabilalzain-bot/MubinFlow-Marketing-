@@ -114,7 +114,8 @@ quality-system (chance-corrected agreement in the error log), then
 continuous-improvement (root cause before fix);
 "dashboard", "what should we measure", "utilisation of a shared
 designer", "load looks fine but work is late": flow-metrics (dashboard
-section) and utilisation-queues (which hours is the percentage of);
+section), playbooks/bottleneck.md (sign-off draw, step 4a) and
+utilisation-queues (which hours is the percentage of);
 "agent that changes budgets", "auto-adjust bids", "let the agent move
 money": ai-agent-operations, before an agent may change spend, and
 automation-management, before activation;
@@ -194,6 +195,18 @@ read client assurance.
   30 minutes.
 - [Sahaab resources](examples/resource-confirmation-sahaab.md): read for one.
 - [Tharwa bottleneck](examples/bottleneck-tharwa.md): read for the method.
+- [Najma capacity](examples/capacity-bias-abu-dhabi.md): read for the
+  estimating-bias check.
+- [Burj Lane kappa](examples/kappa-dubai-agency.md): read for
+  chance-corrected agreement.
+- [Sharjah change price](examples/change-price-sharjah.md): read to price
+  out-of-scope hours.
+- [Ajman margin memo](examples/margin-memo-ajman.md): read for a memo
+  with a check row.
+- [Clinic replay](examples/replay-dubai-clinic.md): read to classify a
+  queue after an outage.
+- [Video sign-off draw](examples/signoff-draw-video.md): read to load a
+  constraint with its sign-offs.
 - [Tharwa questionnaire](examples/questionnaire-tharwa.md): read for one.
 - [Assurance review](checklists/client-assurance-review.md): read to sign.
 - [Pre-handoff](checklists/pre-handoff.md): read before sending an artifact.
