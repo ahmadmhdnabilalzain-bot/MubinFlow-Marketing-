@@ -1,0 +1,150 @@
+# Materials at city scale
+
+Verified: 2026-12-13 (bpy 5.3.1, run headless; manual 5.3).
+
+Read for: giving thousands of buildings, a street and a skyline
+believable surfaces without a texture per object: trim sheets,
+procedural grime, glass towers, wet streets and texture memory. The
+general PBR rules are in three-d-materials.md.
+
+## 1. Few materials, many looks
+
+- **Decision rule**: a city uses a handful of shared materials, and
+  each building varies them through a per-instance random value, an
+  attribute or its world position. Never a material per building.
+  [judgment]
+- The Object Info node's Random output is a number unique to one
+  object instance, between 0 and 1, for material shading only [S4031].
+  The Attribute node with type Instancer reads Geometry Nodes
+  instance attributes, searching from the innermost instancing layer
+  outward [S4031]. Store a tint or a seed with Store Named
+  Attribute on the instances, read it in the shader.
+- **Default**: base colour in a narrow band (a few concrete, glass and
+  stone tints), a per-tower roughness offset of plus or minus 0.1,
+  window grid from world position (city-buildings-procedural.md).
+- **Trap**: Object Info Random does nothing in light or world shading
+  [S4031].
+- **Trap**: every building identical in tint. A skyline's variety is
+  mostly colour and value, not shape; set the tint range before the
+  shapes.
+
+## 2. Trim sheets and tiling textures
+
+- **Decision rule**: one trim sheet per material family (podium
+  stone, cladding panel, curtain-wall frame, roof membrane), UV
+  mapped by the generator to strips of the sheet. Tiling textures for
+  ground. [judgment]
+- Free sources of scanned, tileable materials: Poly Haven and ambientCG
+  assets are CC0 [S4019][S4027]. Read each asset's page for its
+  scan resolution before choosing a size.
+- **Default**: 2K for hero buildings, 1K for the mid-ground, 512 for
+  far; share one image across every building of a family. [judgment]
+- **Trap**: UVs from a generator that uses the whole tile for every
+  face. Use a UV rule that reads the face's height and width in
+  metres, so a stone course is the same size on a podium and a tower.
+- **Trap**: normal maps on a tower seen at grazing angles from 400 m
+  shimmer in animation; at that range, fade the normal to zero and
+  let roughness carry the surface. [judgment]
+
+## 3. Texture memory
+
+- Out of memory on the GPU: first lower texture resolution; each step
+  from 8K to 4K to 2K to 1K cuts pixels by four times [S4011].
+- The Texture Cache stores images as tiled, mipmapped `.tx` files in
+  a `blender_tx/` folder beside the image, so only the tiles and
+  resolutions needed are loaded; it reduces memory and start time on
+  scenes with many image textures, with a small speed cost and more
+  disk used [S4005]. Generate them before the render:
+  `blender scene.blend --command maketx` for every image in the
+  file [S4005].
+- Cycles limits texture size from a setting: `texture_limit_render`
+  and `texture_resolution_render` exist on 5.3.1 [S40]. Use them to
+  test how a scene looks at half size before committing the art.
+- **Decision rule**: texture memory budget is a number in the job
+  note, not a feeling: sum of image width times height times four
+  bytes per colour image, mipmapped adds a third. [judgment]
+- **Trap**: a procedural material that evaluates five noise layers
+  for every pixel of a tower fills nothing in memory and everything
+  in time. Move expensive procedural detail to a bake when it does
+  not change.
+
+## 4. Procedural grime, dust and weathering
+
+- **Decision rule**: grime is a mask multiplied into base colour and
+  roughness: streaks below ledges, darker at the base, lighter on
+  upper surfaces where rain washes. [judgment]
+- **Default**: a Noise Texture (distortion on) in world position,
+  stretched in z to make streaks, mapped through a Color Ramp, mixed
+  at 10 to 25 per cent. Dust in the Gulf collects on horizontal
+  surfaces: drive a lighter, rougher layer by the normal's z. [judgment]
+- The Principled BSDF Sheen layer simulates very small fibres, and
+  the manual notes it can stand for dust on any material [S4030].
+- **Trap**: the same noise scale on a podium and a tower. Weathering
+  is larger on tall surfaces; scale it by height. [judgment]
+- **Trap**: grime so strong it hides the facade grid from the first
+  100 m. Cap its effect on window glass at a small amount; glass is
+  washed.
+
+## 5. Glass towers and reflections
+
+- **Decision rule**: a distant tower's glass is an opaque, glossy,
+  tinted surface that reflects the sky and its neighbours. Real
+  refraction is for towers under about 150 m from camera; there
+  the viewer sees through the glass to floors, lifts and ceilings.
+  [judgment]
+- Transmission renders glass and liquids; the surface both reflects
+  and transmits [S4030]. **Thin Wall** switches the surface to a
+  slab of zero thickness, intended for thin structures such as
+  window sheets; a window should be thin-walled so the ray does not
+  refract through a closed volume [S4030].
+- Transmission bounces default to 12 on 5.3.1 [S40]; the number of
+  bounces a ray needs through a double-glazed wall is small, and
+  each costs time. Set it to 4 to 6 for a city and compare. [judgment]
+- Reflections in a glass tower are mostly of the sky and of the next
+  tower; a curved facade stretches them. A flat tower with a
+  perfectly mirror sky looks like a screen: add a little roughness
+  and a slight tilt in the panel normals (0.5 to 1 degree) so each
+  panel catches a different part of the sky. [judgment]
+- **Trap**: the tower shows nothing but the sky. Put a gradient and a
+  few buildings in the reflection: a real environment map,
+  or let ray tracing do it from the neighbouring towers (it does
+  in Cycles; it does not in a plain EEVEE reflection).
+- **Trap**: interior cards. A view into lit floors from 40 m needs
+  floor and ceiling slabs behind the glass; empty windows read as
+  paper. Add a cheap interior shader (a few random room colours
+  from the cell hash) behind the glass before any geometry. [judgment]
+
+## 6. Wet streets and rain
+
+- **Decision rule**: wet is three changes: base colour darker by 30
+  to 50 per cent, roughness near 0.05 in puddles and 0.2 on damp
+  asphalt, and a coat so a thin reflective layer sits over a darker
+  base [S4030]. [judgment]
+- The Principled Coat layer simulates a clear coat or lacquer on top
+  of the base, with its own weight, roughness and tint [S4030]; it
+  is the right model for a water film. Typically weight is 0 or 1
+  for physically based materials [S4030].
+- Puddles: a low-frequency noise mask on the road's z, thresholded;
+  deeper where the terrain is lower. A flat road with uniform wet
+  looks like glass.
+- Reflections of lights on wet roads are the signature of a night
+  city. They also cost: every lit window and lamp is reflected. Check
+  noise on the road first, because that is where fireflies show.
+  [judgment]
+- **Trap**: Gulf cities are mostly dry. Wet roads belong to a rain
+  shot or to a washed street, not to the default night. Say so in
+  the brief.
+
+## 7. Clean EEVEE or Cycles for materials
+
+A material that relies on a ray-traced reflection of other towers is a
+Cycles material (render-engines-and-cost.md). EEVEE's screen-space
+reflections only see what is in view [S25]; a tower reflecting a
+building behind the camera shows nothing.
+
+## Quality gate
+
+The job note lists each shared material, the textures and sizes,
+the memory budget against the card, the glass method per distance
+band, and a 100 per cent crop of one glass facade and one road
+patch.
