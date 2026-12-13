@@ -23,7 +23,7 @@ const LANGS = new Set(("aa ab af ak am an ar as av ay az ba be bg bh bi bm "
   + "yi yo za zh zu").split(" "));
 /** Region mistakes seen often: the code people write, the right one. */
 const REGION_FIX: Record<string, string> = { uk: "GB", uae: "AE",
-  ksa: "SA", eu: "(no region: use the language alone)" };
+  eu: "(no region: use the language alone)" };
 const SHAPE = /^([a-z]{2,3})(?:-([a-z]{2}|\d{3}|[a-z]{4}))?$/i;
 
 /** Why a code is wrong, or null if it is a valid shape and language. */

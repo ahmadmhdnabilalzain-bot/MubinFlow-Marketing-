@@ -75,8 +75,8 @@ export const handleOf = (name: string) =>
 const sites: SiteFacts[] = [
   ...RIVALS.map((r) => site(r.host, r.name, GOOD)),
   site("tinytoys.example", "Tiny Toys", ["Baby toys", "Plush"]),
-  { ...site("riyadh.example", "Riyadh Cribs", GOOD),
-    text: "Call +966 11 555 0102. Prices in SAR. Riyadh." },
+  { ...site("dubaicribs.example", "Dubai Cribs", GOOD),
+    text: "Cribs and cots, shipped worldwide. Prices on request." },
 ];
 
 export interface Shape {

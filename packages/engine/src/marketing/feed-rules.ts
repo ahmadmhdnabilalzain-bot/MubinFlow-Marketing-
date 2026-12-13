@@ -23,8 +23,8 @@ export const MARKETING_FEED_TARGETS = ["google", "meta"] as const;
 /** A catalogue a feed is checked against. */
 export type MarketingFeedTarget = (typeof MARKETING_FEED_TARGETS)[number];
 
-/** The currency each Gulf target country sells in. */
-export const MARKETING_FEED_CURRENCY = { AE: "AED", SA: "SAR" } as const;
+/** The currency the target country sells in. */
+export const MARKETING_FEED_CURRENCY = { AE: "AED" } as const;
 
 /** Limits and lists of one target. */
 export type MarketingFeedRule = {

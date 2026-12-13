@@ -7,8 +7,8 @@
 // with "paid", `cpc` is paid search.
 
 /** The markets of a campaign name. */
-export const MARKETING_UTM_MARKETS = ["uae", "dxb", "auh", "aln", "shj",
-  "gcc", "ksa"] as const;
+export const MARKETING_UTM_MARKETS = ["uae", "dxb", "auh", "aln",
+  "shj"] as const;
 /** The objectives of a campaign name. */
 export const MARKETING_UTM_OBJECTIVES = ["awr", "trf", "eng", "lgn",
   "sal", "app", "ret"] as const;
