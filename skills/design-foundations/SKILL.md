@@ -1,0 +1,129 @@
+---
+name: design-foundations
+description: >-
+  Shared knowledge pack on the craft every designer and front-end
+  builder needs, held once: type scales, measure, leading, Arabic and
+  Latin pairing, a catalogue of 100-plus free fonts for commercial use
+  with licences read from source, spacing, grids, breakpoints and
+  right-to-left mirroring, phone-first layout (thumb zones, targets,
+  safe areas, forms), interface craft (buttons, forms, navigation,
+  states, icons, colour roles, dark mode, focus), and the experience
+  heuristics and page-review checks of senior practitioners. Load before
+  choosing fonts, sizes or spacing, laying out a phone screen, or
+  reviewing a page.
+---
+
+# Design foundations
+
+## What this pack is for
+
+Used by the web developer, graphic designer, creative director, logo
+designer, business-kit designer and CRO specialist. One shelf for the
+rules every screen and sheet obeys, so no pack repeats them. Every rule
+has numbers where numbers exist; a number with a tag was read on a page
+named in `sources.md`, a number marked judgment is the pack's own call,
+and a pattern marked "built and run" was run in Chromium here with a
+clean console. UAE only: Arabic and English, right-to-left, the dirham.
+
+## Operating principles
+
+1. Start from the scales: type 12 to 72 px list, space on a 4 px base
+   ([type scales](type/type-scales.md), [spacing](
+   space/spacing-scale.md)).
+2. Body is 16 px or more on a phone, at 45 to 90 characters a line,
+   with Arabic leading 0.2 taller and tracking 0 ([measure](
+   type/measure-leading-tracking.md)).
+3. Choose fonts only from the catalogue, whose licences were read; record
+   the licence line in the job notes ([licences](
+   fonts/licences-in-practice.md)).
+4. Pair Arabic and Latin by alef-to-cap size match and restrict each face
+   to its script ([pairing](type/arabic-latin-pairing.md)).
+5. Design the phone first: 44 px targets, the lower third for actions,
+   `svh` heroes, 16 px inputs ([phone](phone/thumb-zones-and-targets.md)).
+6. Write flow-relative CSS so one stylesheet serves RTL and LTR
+   ([mirroring](space/rtl-mirroring.md)).
+7. Every control has states, focus and a reason to exist ([interface](
+   interface/buttons-and-forms.md)); every screen has empty, loading
+   and error states ([states](interface/modals-and-states.md)).
+8. Explain decisions by heuristic and task, then run the senior review
+   ([review](experience/senior-page-review.md)).
+
+## Checker
+
+`node skills/design-foundations/scripts/check-scale.mjs page.css` flags
+font sizes, spacing and tap-target values off the scale, Arabic
+tracking, input fonts under 16 px, removed focus rings and physical
+properties. Errors exit 1.
+
+## Router
+
+- [Type scales](type/type-scales.md): read when sizing headings, body
+  and captions, or making type fluid.
+- [Measure, leading, tracking](type/measure-leading-tracking.md): read
+  when lines are too long, tight or loose.
+- [Hierarchy and numerals](type/hierarchy-and-numerals.md): read when
+  a page is flat, or prices, digits and the dirham sign appear.
+- [Pairing Arabic with Latin](type/arabic-latin-pairing.md): read when
+  a page mixes scripts, or Arabic looks small or low.
+- [Variable fonts and loading](type/variable-fonts-and-loading.md):
+  read when picking formats, weights, font-display or fallbacks.
+- [Font licences](fonts/licences-in-practice.md): read when a client
+  asks if a font may be used, or a font goes in a logo, PDF or app.
+- [Arabic sans fonts](fonts/catalogue-arabic-sans.md): read when
+  choosing Arabic type for UI, body or forms.
+- [Arabic display fonts](fonts/catalogue-arabic-display-serif.md): read
+  when choosing Arabic for headlines, luxury, books or play.
+- [Latin sans fonts](fonts/catalogue-latin-sans.md): read when
+  choosing a Latin sans.
+- [Latin serif and display](fonts/catalogue-latin-serif-display.md):
+  read when choosing a serif, display, script or mono face.
+- [Tested pairings](fonts/pairings-tested.md): read when you need a
+  font pair and its `size-adjust`.
+- [Fonts by register](fonts/choose-by-register.md): read when a brief
+  names luxury, food, tech, government-style, playful or editorial.
+- [Spacing scale](space/spacing-scale.md): read when setting padding,
+  margins, gaps and rhythm.
+- [Grids and widths](space/grids-and-widths.md): read when laying out
+  columns, content width and card grids.
+- [Breakpoints and containers](space/breakpoints-and-containers.md):
+  read when picking breakpoints or using container queries.
+- [Density, alignment, optical](space/density-alignment-optical.md):
+  read when text looks off-centre or a screen is too dense.
+- [RTL mirroring](space/rtl-mirroring.md): read when building or
+  reviewing any Arabic layout.
+- [Thumb zones and targets](phone/thumb-zones-and-targets.md): read
+  when placing buttons and menus or sizing targets.
+- [Safe areas and viewport](phone/safe-areas-and-viewport.md): read
+  when a bar sits under the notch or a hero is cut off.
+- [Forms and keyboards](phone/forms-and-keyboards.md): read when
+  building a form, booking or checkout on a phone.
+- [Desktop to phone](phone/desktop-to-phone.md): read when a desktop
+  design must be re-composed for a phone.
+- [Buttons and forms](interface/buttons-and-forms.md): read when
+  designing controls and their states.
+- [Navigation, cards, tables](interface/navigation-cards-tables.md):
+  read when designing menus, cards, lists or tables.
+- [Modals and states](interface/modals-and-states.md): read when a
+  flow interrupts, is empty, loads or fails.
+- [Icons, shadows, radii](interface/icons-shadows-radii-borders.md):
+  read when styling the details of components.
+- [Colour roles and focus](interface/colour-roles-dark-focus.md): read
+  when naming colours, adding dark mode or fixing focus.
+- [Heuristics](experience/heuristics.md): read when reviewing a page
+  or explaining a choice to a client.
+- [Architecture and flows](experience/architecture-and-flows.md): read
+  when planning a sitemap, a flow or finding friction.
+- [Feedback and trust](experience/feedback-and-trust.md): read when a
+  page must earn trust or give clearer feedback.
+- [Senior page review](experience/senior-page-review.md): read before
+  handing over any page, screen or deck.
+- [Checker script](scripts/check-scale.mjs): run on a CSS file.
+- [Sources](sources.md): read when tracing any tag [S..].
+
+## Extends, by reference
+
+Graphic designer: `arabic-type`, `font-governance`, `licensing`,
+`accessibility`. Web developer: `media-and-fonts`, `responsive-layout`,
+`design-system-and-tokens`, `colour-tokens-oklch`, `html-css-foundations`.
+Taste: the `taste` pack. This pack holds the numbers; those hold the
+workflows.

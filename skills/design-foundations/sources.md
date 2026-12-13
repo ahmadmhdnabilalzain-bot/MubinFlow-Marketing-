@@ -1,0 +1,761 @@
+# Sources
+
+Every page below was opened and read on the retrieval date.
+The font facts come from each family's own files in S3, read by
+script and measured with fontTools on the downloaded files.
+
+## S1
+- title: OFL 1.1 licence text (Cairo OFL.txt, as shipped)
+- publisher: Google Fonts repository (google/fonts)
+- url: https://github.com/google/fonts/blob/main/ofl/cairo/OFL.txt
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: permission, five conditions, termination, Reserved Font Name rule
+
+## S2
+- title: OFL FAQ 1.1-update8
+- publisher: SIL Open Font License site
+- url: https://openfontlicense.org/ofl-faq/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: print, logos, WOFF, embedding, selling alone, RFN questions
+
+## S3
+- title: Google Fonts repository: METADATA.pb and OFL.txt per family
+- publisher: Google Fonts (google/fonts)
+- url: https://github.com/google/fonts
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence, designer, axes, styles and subsets per family
+
+## S4
+- title: Understanding SC 2.5.8: Target Size (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 24 by 24 CSS px floor and spacing exception
+
+## S5
+- title: Understanding SC 2.5.5: Target Size (Enhanced)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 44 by 44 CSS px level AAA
+
+## S6
+- title: Understanding SC 1.4.12: Text Spacing
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 1.5 line height, 0.12 letter spacing, no loss of content
+
+## S7
+- title: Understanding SC 1.4.10: Reflow
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 320 CSS px width and 256 CSS px height
+
+## S8
+- title: Understanding SC 1.4.11: Non-text Contrast
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 3:1 for controls, states and graphics
+
+## S9
+- title: Understanding SC 2.4.11: Focus Not Obscured (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: focused item not entirely hidden by sticky content
+
+## S10
+- title: Understanding SC 2.4.13: Focus Appearance
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 2 CSS px indicator and 3:1 change of contrast
+
+## S11
+- title: Understanding SC 1.4.3: Contrast (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 4.5:1 text and 3:1 large text
+
+## S12
+- title: env()
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/env
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: safe-area-inset-top, right, bottom, left and fallback value
+
+## S13
+- title: CSS length units (viewport units)
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/length
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: svh, lvh, dvh; vh equals lvh
+
+## S14
+- title: size-adjust
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/size-adjust
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: scaling glyph outlines of a face
+
+## S15
+- title: font-display
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: swap and optional behaviour
+
+## S16
+- title: Container queries
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: container-type and @container
+
+## S17
+- title: :focus-visible
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: focus ring only when the browser judges it helpful
+
+## S18
+- title: prefers-color-scheme
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: dark and light user preference query
+
+## S19
+- title: font-size-adjust
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/font-size-adjust
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: matching x-height across fonts
+
+## S20
+- title: text-wrap
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: balance and pretty
+
+## S21
+- title: CSS logical properties and values
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: inline and block flow-relative properties
+
+## S22
+- title: inputmode
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inputmode
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: numeric and decimal keyboards
+
+## S23
+- title: autocomplete
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: autofill tokens
+
+## S24
+- title: Variable fonts guide
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_fonts/Variable_fonts_guide
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: variation axes
+
+## S25
+- title: font-variant-numeric
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: tabular-nums and lining-nums
+
+## S26
+- title: Viewport meta tag
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: width=device-width and initial-scale
+
+## S27
+- title: unicode-range
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/unicode-range
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: loading a face only for the characters used
+
+## S28
+- title: ascent-override
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/ascent-override
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: fallback face metric overrides
+
+## S29
+- title: Best practices for fonts
+- publisher: web.dev
+- url: https://web.dev/articles/font-best-practices
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: preload caution, font-display, subsetting
+
+## S30
+- title: CSS size-adjust for @font-face
+- publisher: web.dev
+- url: https://web.dev/articles/css-size-adjust
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: metric-matched fallback to stop shift
+
+## S31
+- title: Web Vitals
+- publisher: web.dev
+- url: https://web.dev/articles/vitals
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: LCP 2.5 s, INP 200 ms, CLS 0.1
+
+## S32
+- title: Accessible tap targets
+- publisher: web.dev
+- url: https://web.dev/articles/accessible-tap-targets
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 48 px tap target, about 9 mm
+
+## S33
+- title: prefers-color-scheme: Hello darkness, my old friend
+- publisher: web.dev
+- url: https://web.dev/articles/prefers-color-scheme
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: dark mode implementation
+
+## S34
+- title: Line length
+- publisher: Butterick's Practical Typography
+- url: https://practicaltypography.com/line-length.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: 45 to 90 characters
+
+## S35
+- title: Line spacing
+- publisher: Butterick's Practical Typography
+- url: https://practicaltypography.com/line-spacing.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: 120 to 145 per cent of point size
+
+## S36
+- title: Letterspacing
+- publisher: Butterick's Practical Typography
+- url: https://practicaltypography.com/letterspacing.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: 5 to 12 per cent extra for capitals, none for lowercase
+
+## S37
+- title: Point size
+- publisher: Butterick's Practical Typography
+- url: https://practicaltypography.com/point-size.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: 15 to 25 px body on the web
+
+## S38
+- title: 10 Usability Heuristics for User Interface Design
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/ten-usability-heuristics/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: the ten heuristics
+
+## S39
+- title: Modal and Nonmodal Dialogs: When (and When Not) to Use Them
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/modal-nonmodal-dialog/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: modal interrupts and demands an action
+
+## S40
+- title: Skeleton Screens 101
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/skeleton-screens/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: spinners 2 to 10 s, none under 1 s
+
+## S41
+- title: Designing Empty States in Complex Applications
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/empty-state-interface-design/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: empty state guidelines
+
+## S42
+- title: 10 Design Guidelines for Reporting Errors in Forms
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/errors-forms-design-guidelines/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: form error reporting
+
+## S43
+- title: F-Shaped Pattern of Reading on the Web
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: scanning pattern
+
+## S44
+- title: Response Times: The 3 Important Limits
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/response-times-3-important-limits/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: 0.1 s, 1 s, 10 s limits
+
+## S45
+- title: Fitts's Law
+- publisher: Laws of UX
+- url: https://lawsofux.com/fittss-law/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: target time depends on distance and size
+
+## S46
+- title: Hick's Law
+- publisher: Laws of UX
+- url: https://lawsofux.com/hicks-law/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: decision time grows with choices
+
+## S47
+- title: Jakob's Law
+- publisher: Laws of UX
+- url: https://lawsofux.com/jakobs-law/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: users expect familiar patterns
+
+## S48
+- title: Miller's Law
+- publisher: Laws of UX
+- url: https://lawsofux.com/millers-law/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: 7 plus or minus 2 and its limits
+
+## S49
+- title: How Do Users Really Hold Mobile Devices?
+- publisher: UXmatters (Steven Hoober)
+- url: https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php
+- published: 2013-02
+- retrieved: 2026-12-13
+- tier: S
+- supports: 49 per cent one hand, 36 cradled, 15 two hands
+
+## S50
+- title: Designing with fluid type scales
+- publisher: Utopia
+- url: https://utopia.fyi/blog/designing-with-fluid-type-scales/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: two scales interpolated with clamp
+
+## S51
+- title: Spacing
+- publisher: GOV.UK Design System
+- url: https://design-system.service.gov.uk/styles/spacing/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: responsive and static spacing scales in px
+
+## S52
+- title: Button
+- publisher: GOV.UK Design System
+- url: https://design-system.service.gov.uk/components/button/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: button guidance
+
+## S53
+- title: Layout
+- publisher: GOV.UK Design System
+- url: https://design-system.service.gov.uk/styles/layout/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: default maximum page width 1020 px
+
+## S54
+- title: Text input
+- publisher: GOV.UK Design System
+- url: https://design-system.service.gov.uk/components/text-input/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: labels, hints and errors
+
+## S55
+- title: Spacing
+- publisher: Carbon Design System
+- url: https://carbondesignsystem.com/elements/spacing/overview/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 2x grid, multiples of 2, 4 and 8
+
+## S56
+- title: Typography overview
+- publisher: Carbon Design System
+- url: https://carbondesignsystem.com/elements/typography/overview/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: type scale 12, 14, 16, 18, 20, 24, 28 px
+
+## S57
+- title: Arabic Layout Requirements (ALReq)
+- publisher: W3C
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: numerals, kashida, line height, baselines
+
+## S58
+- title: Inline markup and bidirectional text in HTML
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/articles/inline-bidi-markup/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: dir, bdi and isolation of mixed runs
+
+## S59
+- title: Structural markup and right-to-left text in HTML
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-html-dir
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: dir attribute on the page
+
+## S60
+- title: Make apps more accessible: touch targets
+- publisher: Google Accessibility Help
+- url: https://support.google.com/accessibility/android/answer/7101858
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 48 dp touch target
+
+## S61
+- title: Checkout optimisation: minimise form fields
+- publisher: Baymard Institute
+- url: https://baymard.com/blog/checkout-flow-average-form-fields
+- published: 2024
+- retrieved: 2026-12-13
+- tier: S
+- supports: 5.1 steps and 11.3 fields on average, 8 needed
+
+## S62
+- title: Usability testing of inline form validation
+- publisher: Baymard Institute
+- url: https://baymard.com/blog/inline-form-validation
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: 31 per cent of sites have none
+
+## S63
+- title: font-size
+- publisher: Tailwind CSS documentation
+- url: https://tailwindcss.com/docs/font-size
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: xs 12 to 9xl and paired line heights
+
+## S64
+- title: Theme variables
+- publisher: Tailwind CSS documentation
+- url: https://tailwindcss.com/docs/theme
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: spacing base 4 px token
+
+## S65
+- title: 16px or larger text prevents iOS form zoom
+- publisher: CSS-Tricks
+- url: https://css-tricks.com/16px-or-larger-text-prevents-ios-form-zoom/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: Safari on iOS zooms inputs under 16 px
+
+## S66
+- title: Optimize Cumulative Layout Shift
+- publisher: web.dev
+- url: https://web.dev/articles/optimize-cls
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: fonts and layout shift
+
+## S67
+- title: clamp()
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/clamp
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: min, preferred and max value
+
+## S68
+- title: unicode-bidi
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/unicode-bidi
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: isolate and bidi-override
+
+## S69
+- title: prefers-reduced-motion
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: reduce motion query
+
+## S70
+- title: color-scheme
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: telling the browser which schemes a page supports
+
+## S71
+- title: outline
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/outline
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: outline-style defaults to none
+
+## S72
+- title: UAE dirham sign (U+20C3): copy, web font and React
+- publisher: dirham.js.org
+- url: https://dirham.js.org/
+- published: 2026-10
+- retrieved: 2026-12-13
+- tier: X
+- supports: Unicode 18.0, 16 September 2026, fonts lack the glyph
+
+## S73
+- title: UAE DIRHAM SIGN U+20C3
+- publisher: UnicodePlus
+- url: https://unicodeplus.com/U+20C3
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: code point and block
+
+## S74
+- title: text-box-trim
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/text-box-trim
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: trimming half-leading to cap and alphabetic edges
+
+## S75
+- title: touch-action
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/touch-action
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: manipulation value
+
+## S76
+- title: enterkeyhint
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/enterkeyhint
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: label on the virtual keyboard action key
+
+## S77
+- title: hover media feature
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/hover
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: hover capability query
+
+## S78
+- title: pointer media feature
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/pointer
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: coarse and fine pointer query
+
+## S79
+- title: aspect-ratio
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: reserving a box ratio
+
+## S80
+- title: dialog element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: showModal, autofocus, focus handling
+
+## S81
+- title: scroll-padding
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-padding
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: offset for anchored and focused scroll
+
+## S82
+- title: overscroll-behavior
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: stopping scroll chaining from modals
+
+## S83
+- title: prefers-contrast
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-contrast
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: more-contrast preference
+
+## S84
+- title: forced-colors
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: forced colours mode
