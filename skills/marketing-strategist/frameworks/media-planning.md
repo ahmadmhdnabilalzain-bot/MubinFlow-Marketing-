@@ -76,3 +76,29 @@ Trends index for "Rimal", three local rivals and a generic brand term
 over 12 months gives Rimal 14% of the five-term total, rising from 9%.
 Plan: keep the current share-of-voice level in the winter gifting peak,
 add Arabic brand terms, and review at day 90.
+
+## Rival spend against share
+
+Use when a client says "they outspend us" or asks to match a rival.
+No UAE ad library gives spend, so the answer is a range, not "not
+proven".
+
+1. Take the rival's estimated spend from the rate card of what is
+   seen (placements x rate) and convert to a realistic fraction: UAE
+   buyers rarely pay card, so use 40 to 70 per cent of card as a
+   range. [judgment] State both ends.
+2. Compare spend share (rival range over category total) with market
+   share, from the market read or share of search.
+3. Say which side is outspending its share: spend share above market
+   share is buying growth; below it is coasting or efficient.
+4. Recommend a focused test (one segment or one area, a stated
+   budget, a read date), never matching the rival.
+
+Worked case (made-up): three brands hold the market, A 40 per cent,
+B 30, the client 30. Card value seen: A AED 4.0m, B AED 1.0m a year;
+the client spends AED 0.6m. At 40 to 70 per cent of card: A AED 1.6m
+to 2.8m (mid 2.2m), B AED 0.4m to 0.7m (mid 0.55m). At midpoints the
+three spend 3.35m: A 66 per cent of spend on 40 of share, B 16 on 30,
+the client 18 on 30. A outspends its share; B and the client do not.
+Do not match A: test one segment where A is thin, AED 0.2m, read in
+8 weeks. [judgment]

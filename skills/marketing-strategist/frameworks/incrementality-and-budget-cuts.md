@@ -125,6 +125,37 @@ with a 95 per cent range of minus 8 to plus 2.
   month; read at the test's end; decide next year's mix then. A full
   immediate percentage cut is a bet that average r is below r*.
 
+### Cut order, dependency, repeat value, revisit trigger
+
+1. **Order.** Cut by incremental return, lowest first, adjusted for
+   seasonality and lag (a line feeding a peak is cut after it). Set a
+   floor per line below which it is not cut (a minimum that keeps the
+   audience and the learning). Write the decision record: who decided,
+   the date, the rule used. [judgment]
+2. **Dependency chain.** Prospecting feeds retargeting and branded
+   search. After a cut, expect those lines to fall after a lag, about
+   2 to 6 weeks for a short purchase cycle, longer for a long one
+   [judgment]. Read them only after it. Do not credit them with a
+   saving that is really a delayed loss.
+3. **Optimal spend.** Count repeat purchases (lifetime contribution),
+   not first-order return only: a line below r* on the first order may
+   clear it over the customer's life. Beyond the range already tested
+   the extrapolation is unsafe: say where the tested range ends.
+4. **Revisit trigger.** If the client refuses the test, write the
+   trigger that reopens it: a date or a signal and threshold (for
+   example, new customers below the pre-cut band for three weeks).
+
+Worked case (made-up, a language school, margin 55 per cent, r* 1.8):
+cut AED 90,000 over three lines: prospecting video (r 1.2, repeat
+adds 40 per cent of first-order value, so r 1.7 with life value),
+retargeting (platform 9, fed by video), brand search (platform 14).
+Order: cut brand search by a tested share only after a holdout;
+retargeting follows video down after about 4 weeks, so its cut waits;
+video has a floor of AED 30,000 to keep the audience. Cut AED 40,000
+from the other two lines now, hold the rest; read retargeting at week
+6. Test refused: reopen on 1 June or if enrolments fall 10 per cent
+below the band for three weeks. Record: owner, date, rule. [judgment]
+
 ## Mix models
 
 A mix model on 31 months (about 134 weeks) is below the three years
@@ -159,6 +190,9 @@ figure; a line held to 7 May saves 7.8 / 12 of it, less the test.
 Show the saving by the year end as a range under the requested cut, net
 of the tests' own cost (test areas that go dark lose sales at r).
 Brand effects lag: read them over about six months, not six weeks.
+Geo tests are weak where shoppers cross emirate lines; where leakage
+is likely use a time-based on/off or a customer-level holdout
+([geo test power](geo-test-power.md)).
 
 Tripwires that reverse a cut: store traffic in test areas down more
 than a stated percentage for three weeks (set the percentage from the

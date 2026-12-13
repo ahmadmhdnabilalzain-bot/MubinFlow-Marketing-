@@ -158,7 +158,9 @@ thresholds the move waits for the monthly note.
 ## Decision points
 
 - A rival's ad count jumps: read it as more creative variants first. An
-  ad library gives no spend in the UAE; never write "spends more".
+  ad library gives no spend in the UAE; never write "spends more". To
+  size a rival's spend, use the range method in [rival spend against
+  share](../frameworks/media-planning.md), labelled `[judgment]`.
 - An ad has run a long time: label it inference; it may be profitable
   or simply not switched off.
 - A share-of-search move of under 3 points, or index values under 10,

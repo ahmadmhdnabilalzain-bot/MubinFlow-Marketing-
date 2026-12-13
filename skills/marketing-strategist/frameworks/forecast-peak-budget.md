@@ -14,6 +14,8 @@ from the rate card or the account.
 - A year of peaks: "Seasonal budget".
 - A discount: "Discount depth and pull-forward".
 - "Our cost per customer is AED 85": "Marginal cost".
+- A sale or Ramadan window running week by week: "Weekly rules in the
+  window".
 
 ## Funnel with cost inflation and click loss
 
@@ -115,3 +117,26 @@ average is AED 87 but the last 120 cost AED 125 each.
 Compare the marginal figure with first-order contribution and payback;
 stop adding spend where it passes the allowable cost. Done when the
 plan names the spend level where marginal cost meets the allowable.
+
+## Weekly rules in the window
+
+Set before the window opens, written in the plan, never changed
+mid-window without a log line.
+
+1. Each week compare three things: spend against plan, cost per result
+   against the plan band, and results against the band's low end.
+2. Thresholds for pause, shift or hold are stated before the window,
+   set from the noise of the account's weekly cost per result
+   [judgment]: hold inside the band; shift budget to the better line
+   when a line is above band for two weeks; pause when cost is above
+   1.5 times the band top for one week with 30 or more conversions.
+3. Who decides (a named role) and the log line: date, figures, rule
+   applied, action.
+
+Worked case (made-up, a 4-week sale for a furniture shop): plan AED
+60,000, cost per order AED 120, band AED 100 to 140 (the weekly noise
+is about 15 per cent). Week 2: spend AED 15,500 against 15,000, cost
+AED 152, above band for the first week: hold, watch. Week 3: AED 158,
+above band twice: shift AED 3,000 from the weaker line. Week 4: AED
+215 (1.5 x 140 = 210) with 34 orders: pause that line. Log: "Wk 4,
+Perf Lead, rule 2, paused line B". [judgment]

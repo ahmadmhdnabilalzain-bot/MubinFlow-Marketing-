@@ -36,7 +36,13 @@ benchmark ranges, capacity, seasonality index.
    least certain rates (landing conversion, CPC, close rate) by the
    ranges in the sources, not all together. Done when the output shows
    spend, customers and cost per customer for each, and the budget
-   fits only some scenarios.
+   fits only some scenarios. One cell selects the scenario and every
+   output recomputes from it; no output is typed over.
+4b. **Rank the sensitivities.** Move each input by the same share
+   (10 per cent) and rank by effect on the main output; see
+   [Sensitivity](../frameworks/decide-under-uncertainty.md). Done when
+   the table names the top two inputs to test first. Low, base, high
+   answers "how sure are we": the range and the input that decides it.
 5. **Apply seasonality.** Multiply by the monthly index
    ([seasonality](../frameworks/seasonality-planning.md)) so spend follows
    demand and capacity. Done when the monthly plan sums to the budget.
@@ -48,6 +54,17 @@ benchmark ranges, capacity, seasonality index.
    cost per customer over monthly contribution per customer. Gross
    margin is not used for break-even, target cost or payback. Done when
    break-even, target cost and payback appear next to each scenario.
+6b. **End unit economics with a decision.** Give the ceiling cost per
+   customer (contribution per customer over the target ratio), the gap
+   to today's cost, the monthly cash effect of continuing at that gap
+   (gap x customers a month), and the action: cap, fix, stop or test.
+   Worked (made-up): a subscription box earns AED 62 contribution per
+   customer a month, target ratio 3 to 1 over a 6-month life of
+   AED 372; ceiling = 372 / 3 = AED 124. Today's cost AED 170: gap
+   AED 46; at 400 customers a month, AED 18,400 a month of cash
+   over the ceiling. Action: cap bids at AED 124 and test the
+   cheapest channel first. Done when ceiling, gap, cash and action
+   are written. [judgment]
 7. **Find the binding constraint.** Is it budget, capacity, conversion or
    creative? State it with the number. Done when the plan names what,
    if relaxed, lifts results most.
@@ -77,9 +94,16 @@ benchmark ranges, capacity, seasonality index.
 
 A reader can change one input and see the output change; no cell
 holds a pasted number without a source note; the totals match the
-budget; scenarios are not all optimistic.
+budget; scenarios are not all optimistic. One cell selects the
+scenario; the file states how to recompute in two minutes (change
+the cell, read the output tab); a ranked sensitivity table is on a
+tab; flat or long-format files carry formulas as live formulas or
+name the script that makes them. A calendar effect (a peak, Ramadan)
+appears as a stated shift with its size, never hidden in a rate.
 
 ## Failure modes
+
+- Model with no scenario cell or no ranked sensitivity table.
 
 - One scenario presented as a forecast.
 - Platform ROAS used as the conversion rate. Detect: revenue in model
