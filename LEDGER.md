@@ -4463,3 +4463,8 @@ The owner's words are in
     code is not copied. Each is listed with its licence and what it
     gives. Blender's output is the client's work whatever the add-on
     licence; the add-on's own code keeps its licence.
+- **Owner, after**: cities were one example, not the only gap. Car
+  films, shooter-style action and much more are made in Blender; with
+  FFmpeg beside it the agents must do all of it professionally. If a
+  creator posts a different such video every day, the agents can.
+  How is the lead's call.
