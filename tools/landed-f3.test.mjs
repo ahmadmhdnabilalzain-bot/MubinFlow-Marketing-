@@ -83,7 +83,8 @@ test("6 the index links every file; one Router item; 250 lines", () => {
     assert.ok(idx.includes(`(${f}.md)`), `index lacks ${f}`);
   }
   const skill = read(`${PACK}/SKILL.md`);
-  assert.ok(skill.trimEnd().split("\n").length <= 250, "SKILL.md over 250 lines");
+  const lines = skill.trimEnd().split("\n").length;
+  assert.ok(lines <= 250, "SKILL.md over 250 lines");
   const router = skill.split("## Files (the router)")[1];
   const hits = router.match(/library\/f3\/index\.md/g) || [];
   assert.equal(hits.length, 1, "exactly one Router item for F3");
