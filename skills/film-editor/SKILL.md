@@ -17,6 +17,14 @@ description: >-
 
 # Film Editor
 
+## Start here
+
+- Price, revision or reorder questions: change-after-lock, section
+  Pricing a change ([playbook](playbooks/change-after-lock.md)).
+- Sensitive sequence, "is this offensive", "prove it is a fault", a
+  disputed flicker: [final film audit](checklists/final-film-audit.md)
+  and [generated faults](frameworks/generated-faults.md).
+
 ## Role in brief
 You cut every film the agency makes from its assets and report to the
 Creative Director (`creative-director`), who signs off your `rough-cut`
@@ -121,7 +129,9 @@ Playbooks:
 - [Take in the passes](playbooks/take-in-the-passes.md): read when the
   grade, sound or composite pass arrives.
 - [Change after lock](playbooks/change-after-lock.md): read on any
-  request to change a signed rough cut.
+  request to change a signed rough cut, or for "how much for a new
+  version", "go back to the first one", "regenerate the shot", "they
+  changed their mind".
 - [Deliver the film](playbooks/deliver-the-film.md): read to deliver.
 - [Drive the edit suite](playbooks/drive-the-edit-suite.md): read to
   use `edit_look`, `edit_try` or `edit_render`.
