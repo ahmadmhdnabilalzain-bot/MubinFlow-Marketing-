@@ -12,9 +12,9 @@ rate from this pack; the figures below are invented to show the sum.
 
 ## Map
 
-- Contingency: what it applies to, lines 19-54.
-- A saving that depends on scope, lines 55-81.
-- What to take to the client, lines 82-91.
+- Contingency: what it applies to, lines 19-57.
+- A saving that depends on scope, lines 58-84.
+- What to take to the client, lines 85-94.
 
 ## Contingency: apply it to the cost that can still move
 
@@ -23,6 +23,9 @@ reshoot, an extra post round, a location that falls through. So its
 base is the lines still open to change, not the whole total
 [judgment].
 
+0. Ask whether the headline total already includes contingency. If it
+   does, take it out first, then re-apply it to the open base. Done
+   when the quote shows a pre-contingency total.
 1. Split every line of the quote into **committed** (signed talent
    fee, paid licence, fixed-price item, deposit already taken) and
    **open** (crew days, equipment hire, location, travel, post

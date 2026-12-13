@@ -846,3 +846,11 @@
 - retrieved: 2026-12-13
 - tier: X
 - supports: detail at least 0.05 in (1.3 mm); capitals 0.3 in, lowercase 0.25 in
+## S101
+- title: <length>
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/length
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 1in = 96px = 72pt; absolute CSS length units

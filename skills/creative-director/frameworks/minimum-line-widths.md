@@ -12,15 +12,19 @@ can the line be". For the full size ladder and the logo checks, read
 
 ## Map
 
-- The rule and the density table, lines 19-56.
-- Print and banner, lines 57-74.
-- Stitch, lines 75-100.
+- The rule and the density table, lines 19-60.
+- Print and banner, lines 61-78.
+- Stitch, lines 79-104.
 
 ## The rule: the limit is the device pixel
 
 A line cannot be drawn thinner than one physical pixel. The browser
 reports the ratio of physical pixels to CSS pixels for the display
 [S99]. So a stroke of w CSS pixels is w x ratio device pixels.
+
+One CSS point is 1/72 inch and one CSS pixel is 1/96 inch [S101], so
+1 pt = 1.33 CSS px and 1 pt = 0.353 mm. A 0.4 pt stroke is 0.53 CSS
+px, or 0.14 mm.
 
 Two floors, both in device pixels:
 

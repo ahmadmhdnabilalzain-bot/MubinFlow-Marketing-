@@ -13,8 +13,8 @@ full, read the negotiation checklist and buying procedure in
 
 ## Map
 
-- Counting back from the live date, lines 19-64.
-- Asking the seller for swap rights, lines 65-94.
+- Counting back from the live date, lines 19-66.
+- Asking the seller for swap rights, lines 67-97.
 
 ## Counting back: one calendar, the brief's
 
@@ -36,8 +36,10 @@ full, read the negotiation checklist and buying procedure in
    calendar: live date, seller's material deadline (in working days
    before, as the seller states it), end of the approver's sign-off
    window (N working days as the approver states it), the day the
-   cut reaches them. Count only days both open. Done when each step
-   shows a date and a weekday.
+   cut reaches them. A closure counts on the calendar of the party
+   who owns that step: a client closure shortens the sign-off window,
+   not the seller's count; the hand-over of the cut falls on a day
+   both are open. Done when each step shows a date and a weekday.
 5. **Add one working day** of slack before the approver's window
    [judgment], and a second where the window falls in Ramadan: ask
    the approver for N during that month, since private hours are cut
@@ -47,10 +49,10 @@ full, read the negotiation checklist and buying procedure in
    calendar changes.
 
 Worked case (Wadi Home, fictional; the calendar is the brief's and
-its Eid dates are estimates): live Tue 25 May 2027. The seller wants
-material 5 working days before. The approver signs off in 3 working
-days. The brief's calendar shows a closure Mon 17 to Wed 19 May for
-all parties.
+its Eid dates are estimates; here the closure binds all parties): live
+Tue 25 May 2027. The seller wants material 5 working days before. The
+approver signs off in 3 working days. The brief's calendar shows a
+closure Mon 17 to Wed 19 May for all parties.
 - Material deadline: working days back from Tue 25 are Mon 24, Fri
   21, Thu 20, Fri 14 and Thu 13 (17 to 19 May closed), so the
   deadline is Thu 13 May.

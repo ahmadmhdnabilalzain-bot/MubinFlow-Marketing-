@@ -9,11 +9,12 @@ file holds only the consequences for reading Arabic as a Gulf reader.
 
 ## Language facts
 
-- Emirati speakers see their variety as distinct from Qatari or Kuwaiti;
-  `مب` is the Emirati negator; area variants (`مش`, `ما`) are unattested. [S2]
-- Gulf Arabic is a continuum; Kuwaiti, Qatari and Emirati can differ
-  enough, especially in sound, to hinder understanding. [S1]
-- Most Saudis speak Najdi or Hijazi, not Gulf Arabic proper. [S1][S5]
+- `مب` is the Emirati negator; area variants (`مش`, `ما`) are
+  unattested. [S2]
+- Emirati is one variety in a Gulf continuum; the reader judges the
+  Emirati voice only, and a word that is not Emirati is a finding of
+  its own ([dialect markers](frameworks/dialect-markers-by-country.md)).
+  [S1]
 - The UAE has about 200 nationalities among its residents, so an
   Emirati line is read by many who are not Emirati. [S2]
 
@@ -24,18 +25,14 @@ file holds only the consequences for reading Arabic as a Gulf reader.
   for religion, the state's symbols and heritage, and bar sectarian,
   regional or tribal strife. [S11] Read the
   [sensitivities](frameworks/sensitivities.md) file for what follows.
-- In Saudi Arabia the audiovisual regulator has pressed a platform to
-  remove ads it found contrary to Islamic and societal values. [S15]
-  Read a Saudi-reach piece with extra care on custom.
 
 ## Calendar
 
 - Ramadan starts with the moon-sighting announcement by the committee
   under the UAE Council for Fatwa; never write a start date from
   memory. [S12]
-- Eid, National Day (UAE, Saudi, Kuwait, Oman and others differ) and
-  Hijri references are checked in the calendar files of
-  [UAE market](../uae-market/SKILL.md).
+- Eid, UAE National Day and Hijri references are checked in the
+  calendar files of [UAE market](../uae-market/SKILL.md).
 
 ## Habits of the market [judgment]
 
