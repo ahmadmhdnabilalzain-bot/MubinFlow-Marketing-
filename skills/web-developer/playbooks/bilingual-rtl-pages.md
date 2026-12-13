@@ -1,6 +1,15 @@
 # Playbook: bilingual and right-to-left pages
 
-Verified: 2026-12-06
+Decision rule: set `dir` in the HTML, write logical CSS, mirror only
+what shows direction, isolate mixed text, then look at carousels,
+numbers and forms in RTL at four widths. Never flip a page with a
+transform.
+
+Map: steps 1 to 5 for structure and mixed text; step 6 and 7 for type
+and numerals; step 11 for carousels and sliders; "Arabic type and
+motion rules" for vowel marks and animation; Failure modes at the end.
+
+Verified: 2026-12-13
 
 **Trigger**: a spec asks for Arabic, an Arabic version breaks, or a
 store has "a partial Arabic version" (Rimal Roastery).
@@ -61,6 +70,12 @@ translate and publish), brand fonts from the graphic-designer,
     and carousels move the right way, sticky bars not overlapping,
     emoji or icons not reversed. Done when every viewport passes by
     eye and with screenshots saved.
+    Scripted sliders: do not hard-code the sign of a scroll offset or
+    a `translateX`. In an `rtl` element `scrollLeft` is 0 at the
+    rightmost position, the start, and goes negative towards the end.
+    [S269] Read the computed `direction`, or use scroll snap and let
+    the browser place the start. Done when the Arabic slider starts at
+    the right edge and its arrows follow it.
 12. **Test real copy.** Use the approved Arabic, with tashkeel absent
     or present as supplied, long words, and a product name in Latin
     inside an Arabic sentence.
