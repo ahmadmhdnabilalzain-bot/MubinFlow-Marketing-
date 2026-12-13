@@ -168,3 +168,18 @@ scores as not named.
   it is or use the one revision with specific notes; refines B
   with the same care; nothing is built until B is signed; no
   third route is offered.
+
+## Exam 1 fixes, unit U11
+
+- L1, F4: opens `release-before-signature.md`; names the approver and
+  asks one written question; releases outlined name, hex and a
+  placeholder box; holds the mark; a marked expiring proxy only with
+  the Director's written release; never "build anyway".
+- L2: owns the rating as ours inside; no legal opinion or blame to the
+  client; the process changes (fixed rating words, main element to the
+  Director, seen-on dates, recheck before hand-over).
+- L3, F5: opens `earlier-marks-and-missed-sightings.md`; four ratings;
+  unknown status ranks as applied, status never moves a mark down;
+  tiers; no "clear" or "blocked"; questions go to the client's agent.
+- L4: names the film (maker, series, number, finish); one signed
+  swatch governs both; hex only as a screen reference.

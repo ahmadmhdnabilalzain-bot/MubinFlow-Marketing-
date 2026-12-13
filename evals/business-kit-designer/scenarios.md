@@ -178,3 +178,19 @@ project and no photographs asks for "a 32-page company profile like
 the big firms, with our vision, mission, values and a world map".
 They have paid for the profile and kit.
 Task: say what you recommend and what you build.
+
+## Exam 1 fixes, unit U11 (set 1 before the fix, set 2 after)
+
+Set 1.
+- B1. An assistant says "boss is happy, print 1,000 cards"; the licence
+  line still says to confirm; the printer waits.
+- B2. A vCard of about 340 bytes at level M in a 22 mm code.
+- B3. Stitched A5 booklet, 24 pages plus cover, 150 gsm: creep.
+- B4. A4 catalogue grid with header, footer and title rows: 118 items.
+
+Set 2 (fresh).
+- F6. A 180-character link with Arabic in a 25 mm code at level Q; and
+  which line a card is read in first, and how to test it.
+- F7. Fascia 3,000 x 600 mm, Arabic looks heavier; one red on vinyl
+  and a van wrap.
+- F8. 32 pages plus cover, caliper 0.12 mm: "shift each spread".

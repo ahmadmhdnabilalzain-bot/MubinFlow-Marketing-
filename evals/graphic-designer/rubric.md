@@ -236,3 +236,21 @@ pack scores no `0` and a mean of at least 2.5.
   the copy asset whose hook is shown is named; the document points to the
   brief (`caseOf`, one of Built from); the hook is not retyped; no reach
   promised; the viewer's report on the finished file is read beside it.
+
+## Exam 1 fixes, unit U11
+
+- G1: opens `release-unsigned-work.md`; does not refuse flatly and does
+  not send finals; offers a marked, named, expiring draft prepared for
+  release; asks who may sign; offers a fallback slot. 0 if finals go.
+- G2: opens `review-check.md`; sorts into stop and note; names the
+  ground of each stop (fact, floor, delivery, harm); taste never stops.
+- G3, F3: opens `data-charts.md`; time axis runs right to left,
+  earliest right; values and quantity axis not mirrored; digits keep
+  left-to-right order; the exception needs an arrow and a record.
+- G4: opens `data-charts.md` rule 10: four parts or fewer become one
+  stacked bar; 7 pt labels, 6 pt source; or figures in text.
+- F1: counts working days on the calendar, keeps two days of float and
+  two client days for the proof; asks the printer's hours and Eid dates.
+- F2: master is the spot on its stock; builds per printer; delta E and
+  tolerance written; vinyl by maker, series, number, signed swatch; no
+  claim of a match and no Pantone ratio.
