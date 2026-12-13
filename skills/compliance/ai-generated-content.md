@@ -4,12 +4,27 @@ Verified: 2026-12-06
 
 Scope: when AI-made or AI-altered images, video, audio or text in
 marketing must be labelled, which uses of a real person's face or voice
-need a person to decide, and what the UAE says. Platform ad categories
+need the person's written consent, and what the UAE says. Platform ad categories
 are in [platform-ad-policies-other.md](platform-ad-policies-other.md).
 
 Currency warning: AI rules moved several times in 2025 and 2026. Meta
 and Google changed theirs in June and July 2026 [S107][S109]. Re-open
 each page before a launch and note its date in the brief.
+
+## The three layers (cite these from role packs)
+
+Three layers apply to any AI-made or AI-altered asset; each has its own
+section here. Role packs cite them by name.
+
+1. Platform label: the platform's own AI tag or disclaimer
+   (section 2; the agency labels first, section 3b).
+2. Provenance: what the file carries, such as content credentials, and
+   the agency's own record (section 3b).
+3. Talent consent: written consent of the person whose face or voice is
+   used (section 3, likeness and voice consent).
+
+No layer replaces another. The decider on a disputed use is set out in
+[who decides a claim](media-content-standards.md#who-decides).
 
 ## 1. The UAE position (read first)
 
