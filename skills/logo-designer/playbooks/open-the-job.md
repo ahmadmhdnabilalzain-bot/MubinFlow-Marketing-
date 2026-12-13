@@ -89,6 +89,40 @@ one mark, two routes, one revision. Then scope, and hand off.
 5. Ask for the parts that must be settled first (names, spellings)
    in writing.
 
+## Fee below cost
+
+Use it when the fee the client offers or paid is far under the cost
+sheet for the scope asked, or the client says "the budget is half",
+"too cheap" or "below cost". The owner's rule (`LEDGER.md` 4ch):
+
+1. Price = cost sheet x 5, in AED. There is no floor, no discount, no
+   margin rule and no retention offer. You set no number; the
+   Costing Analyst quotes from the cost sheet. A change order is
+   priced the same way.
+2. A shortfall is a fact to raise, not a figure to fix. Send it via
+   the Account Manager to the Managing Director, with the numbers:
+   fee, cost sheet total, price at x 5, the gap. State that the price
+   stays cost sheet x 5. Do not raise it with the Creative Director
+   as a price call, and never write that a cost floor governs.
+3. Cut scope in this order, and stop when it fits the fee: guidelines
+   depth (four pages, not eight), extra rounds beyond the one free
+   revision (none offered), extra sibling marks (held for a change
+   order).
+4. Never cut: the search of the field, the size checks, the
+   attested-usage check and the one free revision. The free revision
+   is part of the price; re-scoping never turns it into a change order
+   ([revision rules](../frameworks/revision-rules.md)).
+
+Worked case (Zahra Florist, fictional): paid AED 4,000; the scope asked
+(the mark, three sibling marks, eight-page guidelines) has a cost
+sheet total of AED 2,400, so the price is 2,400 x 5 = AED 12,000 and
+the gap is 8,000. Send the Managing Director, via the Account Manager,
+the four numbers and "price stays cost sheet x 5". Meanwhile cut in
+order: guidelines to four pages, the three siblings held as a change
+order priced by the Costing Analyst at x 5 and paid first. The search,
+size checks, attested-usage check and the one free revision stay in the
+AED 4,000 job.
+
 ## A generated picture from the client
 
 A picture made by an image generator, sent as "refine this", is not a

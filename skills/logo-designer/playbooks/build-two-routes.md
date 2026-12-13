@@ -72,8 +72,11 @@ is between ideas and not between finishes.
    `contrastRatio` (text 4.5 to 1, the mark 3 to 1), a flat twin
    for any gradient. Done when two marks have colour and ratios.
 8. Write `logo-routes` with both routes, the recommendation and
-   each route's weakest point. Done when it carries the field
-   sheet, the concept list and both test sheets.
+   each route's weakest point. A route without a small form is not
+   shown: state a small form for each route (the 16 and 24 px
+   master, or the line that says why the one drawing holds). Done
+   when it carries the field sheet, the concept list and both test
+   sheets.
 
 ## Decision points
 
@@ -94,8 +97,9 @@ is between ideas and not between finishes.
 ## Quality gate
 
 Three marks built to the same level; two chosen for a written
-reason; both scripts drawn together; paths only; no generated
-picture and no traced bitmap; fonts carry licence lines
+reason, each with a stated small form; both scripts drawn together;
+paths only; no generated picture and no traced bitmap; fonts carry
+licence lines
 ([rights and fonts](../frameworks/rights-and-fonts.md)).
 
 ## Output

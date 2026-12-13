@@ -30,6 +30,11 @@ Feedback passes when all four hold:
 5. After the revision, the next change is a change order, priced by
    the Costing Analyst and paid first.
 
+The free revision is part of the price: re-scoping never converts it
+into a change order. When a job is cut to fit a low fee, the revision
+stays; what is cut is in [open the job](../playbooks/open-the-job.md)
+("Fee below cost").
+
 ## Rules of thumb [judgment]
 
 - A note that breaks a size test is refused with the test result.
