@@ -20,8 +20,8 @@ Tools named here:
 - **proposal price** (`packages/engine/src/marketing/proposal-price.ts`):
   the cost sheet times five, pass-through at cost. It holds no
   discount floor.
-- **proposal discount** (`proposal-discount.ts`): the owner's margin
-  floor, which limits a discount and never sets a price.
+- **proposal discount** (`proposal-discount.ts`): refuses every
+  discount (`no-discount`); the margin is a measure, never a price.
 - **rate table and cost parts** (`rates-table.ts`, `cost-parts.ts`,
   `cost-spread.ts` beside it): dated rate rows, stale-row faults, the
   spread of shared cost by largest remainder.
@@ -50,7 +50,7 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
 
 - Mastery: the selling price is five times the API cost, in whole
   fils, with no minimum, and every line of the sheet adds to it. The
-  owner's discount floor is a separate limit on discounts.
+  engine refuses every discount; there is no floor.
 - Proof task: price a 12 post package from a fixture cost sheet and
   add one resize per extra platform.
 - Measured by: the proposal price function and its tests.
