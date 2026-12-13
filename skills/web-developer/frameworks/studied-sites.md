@@ -61,15 +61,15 @@ contrast.
 - **Contrast pieces, to see the average**: `wf-samples.md`, and the
   weak-version paragraph of every file.
 
-## Gulf and Arabic
+## UAE and Arabic
 
-The first forty-one pieces hold no Gulf site and no right-to-left
-layout; the index says so. Studies of Gulf and Arabic-first sites
-are filed in the same folder as `gulf-*.md` and listed in the Gulf
+The first forty-one pieces hold no UAE site and no right-to-left
+layout; the index says so. Studies of UAE and Arabic-first sites
+are filed in the same folder as `gulf-*.md` and listed in that
 section of `index.md`. Open them first for any bilingual build, and
 look at both language versions described there.
 
-Until a Gulf piece shows a decision, treat what follows as transfer,
+Until a UAE piece shows a decision, treat what follows as transfer,
 not evidence [judgment]: the sun slider for towers
 (`varazdin-novogradnja.md`); one thing followed from source to
 product for heritage and materials (`one-grain.md`); film inside a

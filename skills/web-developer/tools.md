@@ -135,7 +135,7 @@ reads, web search and fetch, and artifacts.
   agent reviews exported screens. See
   [design system](frameworks/design-system-and-tokens.md).
 
-### Webflow, Framer, WordPress, Shopify, Salla, Zid
+### Webflow, Framer, WordPress, Shopify
 - Use: build and edit the site; plan limits and theme systems differ.
   [S199][S200][S201][S202][S203]
 - Agent: the client or their builder builds from the agent's spec; the

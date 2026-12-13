@@ -97,7 +97,7 @@ the source row, never a person's name.
   is a trap on a service for women; the copywriter and arabic-editor
   packs hold the rule for address by audience, so ask them, and state
   the address form in the spec.
-- Gulf register for a casual brand, plainer standard Arabic for a
+- Khaleeji register for a casual brand, plainer standard Arabic for a
   bank, clinic or government-linked client; the arabic-editor sets it.
 - Digits: follow the client's sheet; Latin digits inside prices and
   phone fields are the safe default; check with the editor.

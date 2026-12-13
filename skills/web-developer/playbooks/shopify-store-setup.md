@@ -31,9 +31,9 @@ payment decisions from the client, `measurement-plan`.
    (Settings > Taxes and duties) [S81]; shipping zones by emirate;
    policies pages (returns, shipping, privacy) from the client.
    Done when a test cart shows the VAT-inclusive total. See
-   [Gulf commerce](../frameworks/gulf-commerce.md).
+   [UAE commerce](../frameworks/gulf-commerce.md).
 2. **Payments**: Shopify Payments lists the United Arab Emirates among
-   supported countries [S79]; add pay-later and COD per Gulf commerce.
+   supported countries [S79]; add pay-later and COD per UAE commerce.
    Done when each method completes a test order.
 3. **Theme.** Start from a maintained theme; duplicate the live theme
    before editing; work in a development theme via the CLI:

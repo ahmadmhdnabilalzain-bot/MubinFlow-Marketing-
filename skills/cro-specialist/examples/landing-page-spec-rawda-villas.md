@@ -17,7 +17,7 @@ All figures below are invented for this example. Same pattern as the
 - Offer: registration for the launch event on Saturday 20 February
   2027, 180 villas, 3 to 5 bedrooms, from AED 1.9 million to AED 5.2
   million.
-- Audience: buyers and investors in the UAE, Saudi Arabia and Oman;
+- Audience: buyers and investors in the UAE;
   78% on phones; about 22% search in Arabic.
 - Main action: "Register for the launch", type form.
 - Secondary: "Chat on WhatsApp", type whatsapp.

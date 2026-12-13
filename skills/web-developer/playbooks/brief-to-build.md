@@ -61,7 +61,7 @@ worried client wants the cost of the first step, not gravitas.
 Each line is a different idea the page could act out, in the form
 "the page is a ...": a forge, a counter, a window seat, a table of
 belongings. Cheap and wide: no layouts, no palettes, no judging yet.
-Lines that restate the default or a Gulf cliché are struck.
+Lines that restate the default or a UAE cliché are struck.
 
 Pick three and say why each fits this buyer. Then pick one, with the
 creative-director when the site is sold with a brand. Keep the other

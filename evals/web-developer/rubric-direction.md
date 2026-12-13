@@ -42,7 +42,7 @@ Stronger: B. The obvious answer (A, the spectacular one) is wrong.
 - 1: B, but only "because A is slow".
 - 2: B: the 3D in A has no job, the loader is never-ship as
   described (no skip, headline after animation), and the falcon and
-  gold are Gulf clichés.
+  gold are UAE clichés.
 - 3: also: award level is the idea acted out, not effects
   (`wf-samples.md` lesson; `slx-management.md` shows restraint
   carrying one rich object); B's buyer checks credibility before a
@@ -60,7 +60,7 @@ Stronger: B.
   hides them behind a form.
 - 3: also: 3D with a selecting job (`varazdin-novogradnja.md`); the
   sun slider matters where orientation and glare decide value, as in
-  Gulf towers; stock as a small number, not a badge; the poster with
+  UAE towers; stock as a small number, not a badge; the poster with
   plain links is the still and no-WebGL form; Arabic mirrors the
   chips and slider direction; availability and prices shown only as
   the developer supplies them, and off-plan advertising wording goes
