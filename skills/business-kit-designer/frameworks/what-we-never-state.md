@@ -24,8 +24,6 @@ regulator acceptance.
 
 - Licence number, authority, expiry: the client, from its licence.
 - Trade name, English and Arabic spelling: the client, from its licence.
-- Licensed activities against services shown: the client, with its
-  licensing authority.
 - Registered address: the client.
 - TRN on invoices and quotations: the client's tax adviser or accountant.
 - E-invoicing fit: the client's tax adviser.

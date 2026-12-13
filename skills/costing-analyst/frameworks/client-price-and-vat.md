@@ -39,6 +39,12 @@ at cost to the platform or supplier and change with them; as of
 [date] they are [list]. I keep them apart so the figure you plan
 with stays true."
 
+## The client's particulars on a quotation
+Each quotation carries the client's legal name, registered address,
+licence number, issuing authority and TRN (where VAT-registered), as
+on the licence the client gave. Use none of it to judge the request.
+A field not given reads "Not known:"; never invent a number.
+
 ## Rate and registration
 The UAE standard rate is 5% [S13]. A client below the registration
 threshold may not charge VAT; that is the client's tax position, so

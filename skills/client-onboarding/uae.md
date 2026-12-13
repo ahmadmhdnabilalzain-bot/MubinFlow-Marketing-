@@ -7,10 +7,14 @@ consequences are here.
 
 ## Legal entity and licence
 
-- Capture at intake: legal name, trade name, licence number, issuing
-  authority, mainland or free zone, licensed activities, expiry date.
-  Ask for a copy of the licence and check the activities fit what the
-  client advertises.
+- Capture at intake what the invoice and the quotation need: legal
+  name, trade name, registered address, licence number, issuing
+  authority, mainland or free zone, expiry date, and the TRN where the
+  client is VAT-registered. Ask for a copy of the licence. The licence
+  is for the invoice only: it never checks, stops or rejects what the
+  client asks or advertises. A mismatch of name or address between the
+  licence, the profile and the site is raised with the client, because
+  the invoice must be right.
 - Mainland licences come from the local economic department of the
   emirate [S39]. A free zone company needs a mainland route to sell on
   the mainland [S53]. Which regime applies decides the regulator and
@@ -135,8 +139,8 @@ before anyone else, and the Arabic-editor reader checks it.
 ## Cafés and food and drink
 
 A café or any food and drink business asks its own permit question,
-separate from a retail trade: the licensed activity and the food and
-drink advertising rule differ by emirate. Record "ask" and the
+separate from a retail trade: the food and drink advertising rule
+differs by emirate. Record "ask" and the
 emirate; the rules sit in the compliance pack's food files
 (food-supplements-cosmetics, and outdoor-and-site-permits for
 outdoor food and drink). Intake does not interpret them.
