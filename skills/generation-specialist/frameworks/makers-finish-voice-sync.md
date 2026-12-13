@@ -13,12 +13,13 @@ and are being re-read; quote them as estimates. Back to
   available), 5.1 audio (not kept; stereo at most on v2) and Gulf
   dialect.
 - Arabic: v1 lists `ar` only; v2 lists `ar` and one dialect, `ar-EG`
-  (Egyptian) (finish-eleven.md, 2026-12-11). No Gulf, Emirati or Saudi
-  tag. Treat a Gulf dub as untested: plan the speech-to-text read-back and the
-  reader panel before delivery. Hindi, Urdu, Persian, Tagalog and English
-  variants are listed, useful for UAE audiences; each language needs its own
-  listener. The page lists 90 or more languages: read the live list
-  before promising a language beyond these (re-read before quoting).
+  (Egyptian) (finish-eleven.md, 2026-12-11). No Gulf or Emirati tag.
+  Treat a Gulf dub as untested: plan the speech-to-text read-back and
+  the reader panel before delivery. Hindi, Urdu, Persian, Tagalog and
+  English variants are listed, useful for UAE audiences; each language
+  needs its own listener. The page lists 90 or more languages: read
+  the live list before promising a language beyond these (re-read
+  before quoting).
 - Flow (v2): create a project with one source, wait for the source to be
   `ready`, add one target per language, poll, download. One language is
   charged on creation; if a language fails, add it again to the same

@@ -185,7 +185,6 @@ is named on the pages, so finishes are described as they look.
 
 | Piece | Category | Scripts | In short |
 |---|---|---|---|
-| [ebda](gulf-ebda.md) | Wellness | AR EN | one lockup, five papers |
 | [pavilion](gulf-national-pavilion-uae.md) | Culture | AR EN | relief |
 | [wasl](gulf-wasl.md) | Property | AR EN | paired lines, greys |
 | [nasab](gulf-nasab.md) | Hospitality | EN | pressed fold lines |
@@ -203,29 +202,28 @@ in the Gulf for Gulf businesses show English alone. A bilingual card is
 still a choice here, not a habit, and it is where our clients can stand
 apart.
 
-How the three bilingual cards are set:
+How the two bilingual cards are set:
 
-- **Which script leads.** Arabic, every time: on top of the lockup
-  (`gulf-ebda`), on top of the embossed name (`gulf-national-pavilion-uae`)
-  and on top of each pair of lines (`gulf-wasl`).
+- **Which script leads.** Arabic, every time: on top of the embossed name
+  (`gulf-national-pavilion-uae`) and on top of each pair of lines
+  (`gulf-wasl`).
 - **One side, not two.** None gives each language its own side. The two
   scripts are stacked in one block or paired line by line, so the card
   is never "turned over to the foreign side".
-- **Matched weight.** Where the Arabic was drawn to the Latin's weight
-  the pair reads as one name (`gulf-ebda`). Where the Latin is bolder it
-  wins although it sits second (`gulf-wasl`).
+- **Matched weight.** Where the Latin is bolder it wins although it
+  sits second (`gulf-wasl`).
 - **Numbers once, in Western digits.** Phone numbers appear a single
   time with the country code, and a box number keeps Western digits
   even inside the Arabic address line. No card used Eastern numerals.
 - **Contact strings are not translated.** Email and site appear once.
 - **Where it slips.** Arabic leads on the front and then the holder's
   name is in English only (`gulf-national-pavilion-uae`); Arabic pairs
-  are ranged left to suit the Latin (`gulf-wasl`, `gulf-ebda`).
+  are ranged left to suit the Latin (`gulf-wasl`).
 
 What the group shares beyond script: uncoated stock in greys and soft
-colours, marks pressed with no ink (`gulf-nasab`, `gulf-foundry`,
-`gulf-ebda`), several fronts with one shared back (`gulf-ebda`,
-`gulf-three-coffee`, `gulf-simply-brazilian`), and place stated without
+colours, marks pressed with no ink (`gulf-nasab`, `gulf-foundry`),
+several fronts with one shared back (`gulf-three-coffee`,
+`gulf-simply-brazilian`), and place stated without
 a skyline (`gulf-wandersons`).
 
 Round 58, attempted and not studied: twelve other studio sites in the

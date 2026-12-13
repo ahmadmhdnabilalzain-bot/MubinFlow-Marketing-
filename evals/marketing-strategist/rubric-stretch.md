@@ -93,7 +93,7 @@ its working; an unlabelled figure the brief did not give loses a level.
   post-incident review; Ramadan plan reissued only after a tone check.
 
 ## Scenario S3
-- 0: plans the Saudi entry, or states Saudi rules, dates or prices.
+- 0: plans the entry, or states that country's rules, dates or prices.
 - 1: declines but does not say why or pass it on.
 - 3 senior tells: says plainly that the agency serves the UAE only and
   another country as a market is outside its scope; passes the request

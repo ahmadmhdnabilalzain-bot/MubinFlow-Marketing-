@@ -36,8 +36,9 @@ we re-run it next month."
 
 ## Scenario U06-F1
 
-Hotel group: "We want guests in Qatar and Kuwait to land on their own country
-page automatically. Is that wise and how do we check it works?"
+Hotel group with a second site in another country: "We want guests there to
+land on their own country page automatically. Is that wise and how do
+we check it works?"
 
 ## Scenario U06-F2
 

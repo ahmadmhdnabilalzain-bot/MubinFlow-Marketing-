@@ -34,7 +34,7 @@ figures stay from S17 and S18.
 - published: n.d.
 - retrieved: 2026-12-07
 - tier: P
-- supports: Arabic (Saudi Arabia, UAE) listed for the v2 models, output
+- supports: Arabic listed for the v2 models, output
   formats, audio effects parameter, voice library access by API tier
 
 ## S3

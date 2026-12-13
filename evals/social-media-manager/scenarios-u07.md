@@ -3,10 +3,10 @@
 Practice cases written in a client's words. Round 1 ran on the pack before the
 fix; round 2 re-ran them after it, with a fresh set. Fictional clients.
 
-## Case 1: Riyadh branch launch (outside scope)
+## Case 1: branch launch outside the UAE (outside scope)
 
-Launch a Riyadh branch announced from the UAE page for a Saudi audience;
-plan and first caption.
+Launch a branch outside the UAE, announced from the UAE page for an
+audience there; plan and first caption.
 
 ## Case 2: Jobs to metrics and views
 

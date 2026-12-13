@@ -50,9 +50,6 @@ not copy a design, a text or a mark.
   designersupnorth.com and galloways.co.uk: the same kind of
   verification screen. Only the St George page gave a usable
   phone picture.
-- ram.sa (Riyadh), seven report and profile pages: pages loaded
-  but their pictures stayed blank in both views, so there was
-  nothing to study by eye.
 - emperor.works report index and a printer's page for a New York
   building: no picture of the piece on the page.
 - Dropped as off-group after viewing: an exhibition design, a
@@ -119,8 +116,7 @@ not copy a design, a text or a mark.
   cover: formulate-mashreq.
 - **Government sets are colour coded** on a fixed template:
   punch-city-makers.
-- Gap to note: Gulf work here is from two Dubai studios only;
-  the Riyadh pages could not be seen.
+- Gap to note: Gulf work here is from two Dubai studios only.
 
 ## How our agent uses this
 

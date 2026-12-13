@@ -1368,7 +1368,7 @@ page was opened.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: list of TikTok Shop seller countries; no UAE or Saudi Arabia
+- supports: list of TikTok Shop seller countries; no UAE
 
 ## S152
 - title: About Spark Ads

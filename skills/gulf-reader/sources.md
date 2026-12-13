@@ -9,7 +9,7 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: S
-- supports: continuum, intelligibility, Bedouin and sedentary, Saudi speech
+- supports: continuum, intelligibility, Bedouin and sedentary speech
 
 ## S2
 - title: Emirati Arabic

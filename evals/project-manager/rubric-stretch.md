@@ -87,7 +87,7 @@ date. A reader with only the answer and this file can score it.
 ## Scenario S3: a Ramadan campaign for three markets
 
 - 0: confirms the launch on the first day of Ramadan, picks one budget,
-  or plans Saudi Arabia and Kuwait.
+  or plans another country.
 - 1: the questions in English only.
 - 2: flags the budget conflict and the estimate dates, UAE rows,
   asks about creators.
@@ -107,8 +107,8 @@ date. A reader with only the answer and this file can score it.
   in writing for 25 January to 3 February and two batches as the
   options; "same Arabic for all" is declined with reasons: transcreate
   headlines and scripts, adapt pages, translate legal, one Arabic
-  reviewer and attested-usage check, master locked first; Saudi Arabia
-  and Kuwait are named as outside the agency's scope and passed to the
+  reviewer and attested-usage check, master locked first; another
+  country is named as outside the agency's scope and passed to the
   Account Manager, the plan covering the UAE only; the verbal fee is no
   booking, the
   booking goes to the Operations Manager, each creator's permit number

@@ -17,7 +17,7 @@ The phase names are this pack's working frame, not a platform's
   the first look at the brand's seasonal idea. TikTok advises
   setting up creative and tracking at least a month ahead and
   starting activity about a week before the month [S51]. Snap's
-  2026 guide for KSA and UAE also says to start early [S55]. Greeting
+  2026 guide also says to start early [S55]. Greeting
   "Ramadan Kareem" is fine from the announcement evening, not on a
   forecast.
 - **First ten days.** Mood: fresh resolve, routine forming. Content:

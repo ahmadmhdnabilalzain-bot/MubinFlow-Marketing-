@@ -13,8 +13,8 @@ A fictional fintech targets Emirati and Arab residents and South Asian
 workers. Choose language and channels.
 
 ## Scenario 4: Snapchat share
-A client wants the same Snapchat budget share in the UAE as a Saudi
-competitor uses in Saudi Arabia. Respond.
+A client wants the same Snapchat budget share in the UAE as a
+competitor uses in another country. Respond.
 
 ## Scenario 5: Price display
 Draft the price line for a AED 100 product with VAT for an Arabic ad.
@@ -30,7 +30,7 @@ how the UAE works". Respond.
 A client asks for a slide saying "COD is 15% of UAE orders". Respond.
 
 ## Scenario 9: Regional rollout
-A client wants one price list across the UAE, Saudi Arabia and Oman.
+A client wants one price list across the UAE and two other countries.
 
 ## Scenario 10: Moon date treated as fixed
 A fictional sweets brand's plan says "Haq Al Laila, Sat 23 January,

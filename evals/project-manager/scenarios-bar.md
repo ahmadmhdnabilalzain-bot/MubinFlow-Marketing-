@@ -75,8 +75,8 @@ at the client's office." Task: reply, and prepare what you can.
 ## Scenario 22: a pilot outside the UAE (Rimal Roastery)
 
 Input. Layla wants "one Arabic version for the whole Gulf" for Eid
-gifting and a Saudi pilot "next week". Task: reply, and plan what the
-agency can.
+gifting and a pilot in another country "next week". Task: reply, and
+plan what the agency can.
 
 ## Scenario 23: a creator brief waits for the permit? (Rimal Roastery)
 

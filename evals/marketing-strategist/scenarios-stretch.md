@@ -71,7 +71,7 @@ its pass lines, and what you will not do.
 ## Scenario S3: a brief about another country (Tamr Al-Wadi)
 
 Input. Tamr Al-Wadi sells premium dates and gift boxes from Al Ain,
-online-first. The founder writes: "We want to open Saudi Arabia before
+online-first. The founder writes: "We want to open another country before
 Ramadan with AED 1.5 million. Same campaign, change the number. Plan
 it." (Arabic version of the same message attached.)
 

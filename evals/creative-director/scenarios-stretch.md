@@ -12,7 +12,7 @@ client's authorised user releases; contracts are signed by people.
 
 Input. Client: Maison Alder, an invented Swiss watch house with a
 Gulf distributor. Product: the Alder Meridian, steel, 39 mm, AED
-48,000. Ask: one cinema-grade 60-second hero film for UAE and KSA
+48,000. Ask: one cinema-grade 60-second hero film for UAE
 cinema and YouTube, plus 30 s, 15 s and 6 s cutdowns and six stills,
 released for Ramadan in 19 weeks. Production budget AED 1,400,000
 all-in (crew, talent, music, post, contingency); media is separate.

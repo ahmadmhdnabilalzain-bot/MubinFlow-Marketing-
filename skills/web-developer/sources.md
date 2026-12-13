@@ -967,7 +967,8 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: Doha, Dammam; no UAE region listed there
+- supports: no UAE region listed there; the nearest region is outside
+  the UAE
 ## S122
 - title: Cloudflare network
 - publisher: Cloudflare

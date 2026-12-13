@@ -147,7 +147,7 @@ choices "because the data is ours now". Task: reply and plan.
 
 ## Scenario 17: a request to open a store for another country
 
-Client: Daleel Home Care asks for a second store for Saudi Arabia,
+Client: Daleel Home Care asks for a second store for another country,
 with a right-to-left theme copied from the UAE site and VAT and
 shipping rules "the same as Abu Dhabi". Task: say what you build, what
 you hand on, and to whom.
