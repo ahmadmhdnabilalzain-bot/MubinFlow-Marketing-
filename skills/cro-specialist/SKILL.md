@@ -236,3 +236,4 @@ Checklists and context:
   [app-marketing](../app-marketing/SKILL.md).
 - For fonts, type, spacing, phone layout and page review, read
   [design-foundations](../design-foundations/SKILL.md).
+- [Research, test, page craft](library/f5/index.md): read for F5 methods.
