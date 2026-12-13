@@ -59,7 +59,8 @@ on record, a change to consent records, deletion of data or accounts.
 
 In the proposal and in each monthly report: which outputs are produced
 by AI agents, which automated readers check them, what the release level is, and
-that the client may ask for a human-only route on any item. A clause in
+that no person works in the loop and the client may hold any
+item before release. A clause in
 the proposal template carries it ([anatomy](
 proposal-and-sow-anatomy.md)).
 

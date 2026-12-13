@@ -90,7 +90,8 @@ how often.
 Report date and escalation route.
 AI use: which work AI agents do, that automated readers check it
 (the `reader-panel` package), the release level for this client, and
-the client's option of a human-only route.
+that no person works in the loop: the client may hold any item
+before release.
 
 ## Terms
 Term in months; no auto-renewal; no cancellation or client notice

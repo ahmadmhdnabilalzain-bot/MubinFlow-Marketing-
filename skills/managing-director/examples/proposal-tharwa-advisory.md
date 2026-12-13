@@ -105,7 +105,7 @@ Report date and escalation: fifth working day; escalation to
 AI use: AI agents draft posts, emails and reports; automated
 readers check every item before it goes out and Hessa, the client,
 approves every tax statement. Release level 0 for 30 days, then 1.
-Human-only route at the client's option.
+No person in the loop; the client may hold any item before release.
 
 ## Terms
 Term: six months, fixed, no auto-renewal; payment in advance is final
