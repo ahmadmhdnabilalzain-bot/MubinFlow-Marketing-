@@ -6,6 +6,19 @@ Read for: a car, van, bus or bike film for a client: a rental or
 dealer reel, a launch teaser, a chase, a road-trip ad. All vehicles
 are invented designs.
 
+## Choosing
+
+Kind of brief: what fits, what does not, and why. Say in the job note
+why the chosen approach fits this brief and why its near alternatives
+do not (LEDGER 4gx).
+
+- Rental, dealer or launch reel with a hero car: this playbook fits.
+- A static product turntable of a car: it does not fit; use the 3D
+  routes playbook.
+- Crash or burn: use the destruction playbook first, this for the drive.
+- Game-style chase: this plus the shooter playbook for hits.
+- Footage already filmed: it does not fit; use live-action playbooks.
+
 ## Trigger and inputs
 
 Trigger: a brief that needs a moving vehicle. Inputs: the brief and
@@ -109,5 +122,9 @@ Arabic and English.
 - End card text: "سيارتك جاهزة. الطريق مفتوح." (Your car is ready.
   The road is open.) Arabic set outside Blender or per
   [three-d-arabic-text.md](../../three-d-arabic-text.md).
+- Why this fits: the film needs one hero car on a road with a camera
+  that follows it, so path animation with a Cycles hero look fits; a
+  physics car would not hit its marks, and EEVEE-only would flatten the
+  paint the client is selling.
 - Gate: wheel check on shots 2 and 3; no real plate; audio: engine
   and wind only, music added at the edit.

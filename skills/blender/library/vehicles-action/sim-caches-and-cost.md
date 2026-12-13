@@ -9,6 +9,27 @@ and card prices are in
 [render-engines-and-cost.md](../../render-engines-and-cost.md); cloth
 and particles in [three-d-simulations.md](../../three-d-simulations.md).
 
+## Choosing
+
+Kind of brief: what fits, what does not, and why. Say in the job note
+why the chosen approach fits this brief and why its near alternatives
+do not (LEDGER 4gx).
+
+- Gas or liquid job: the full Blender binary fits; the bpy module does
+  not (bake fails).
+- Hero shot needing noise later: Modular cache fits; All does not allow
+  a noise-only rebake.
+- Quick job: All fits; Modular adds steps.
+- Bake and render on one pod: only if cores and card both suit; a
+  card-priced pod wastes money on a CPU-bound bake.
+- Rigid bodies: baked frames or bake to keyframes; the world cache is
+  lost if the file was not saved.
+
+Run here: `tools/blender/b2-proofs.py` in the official 5.3.1 binary
+passed a 6-frame fire bake at 32 divisions, a rigid body drop, a
+breakable constraint, Calculate Mass (1 m concrete cube 2,320 kg), the
+coat and volume material inputs, and the simulation and bake node types.
+
 ## Map
 
 When a bake will not start, read "Baking from a script". For disk and

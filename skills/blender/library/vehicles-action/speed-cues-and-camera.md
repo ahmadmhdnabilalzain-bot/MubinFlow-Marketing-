@@ -6,6 +6,22 @@ commands run here on test frames).
 Read for: making a car, a bullet or a debris cloud look fast, setting
 the shutter, adding camera shake, and slowing or speeding a shot.
 
+## Choosing
+
+Kind of brief: what fits, what does not, and why. Say in the job note
+why the chosen approach fits this brief and why its near alternatives
+do not (LEDGER 4gx).
+
+- Hero shot with real blur: Cycles motion blur fits; vector blur does
+  not (smears edges, fails on spinning wheels).
+- Cheap background streaks: vector blur fits; rendered blur costs more.
+- Slow motion of a simulated event: real high-rate frames fit; FFmpeg
+  interpolation does not (warps edges and spokes).
+- Mild 1.5x ramp on smooth content: minterpolate fits; on cars it does
+  not.
+- Handheld feel: a capture add-on fits; hand-keyed noise does not
+  match real shake. Locked-off hero shots need neither.
+
 ## Map
 
 When a shot looks slow, read from "Cues that make speed". For blur
@@ -36,7 +52,7 @@ Speed is read from the background, not the car. In order of effect:
   curve [S609]. In the script: `render.motion_blur_shutter` and
   `render.motion_blur_position` [S620].
 - Shutter 0.5 frame is a 180 degree shutter, the film default;
-  1.0 is a 360 degree shutter. Default 0.5. Depart when: a hard,
+  1.0 is a 360 degree shutter. Starting point 0.5. Depart when: a hard,
   staccato action look (0.25 to 0.35); a dreamy night drive (0.7 to
   1.0). [judgment]
 - Limits: not for orthographic cameras; the movement of lights is
@@ -64,7 +80,7 @@ Speed is read from the background, not the car. In order of effect:
 
 ## Shake
 
-- Default: the Camera Shakify extension (code GPL-3.0, the shake data
+- Starting point: the Camera Shakify extension (code GPL-3.0, the shake data
   CC0; Blender 4.4 and later, version 0.5.1) [S614][S623]; or the
   Handheld Loop extension (loop-perfect handheld, GPL-3.0) [S614].
   Use the F-curves they make; do not hand-key shake.
@@ -111,7 +127,7 @@ Speed is read from the background, not the car. In order of effect:
 - Interpolation: `minterpolate` makes new frames by blending,
   duplicating, or motion compensation (`mi_mode=mci`) [S617]. Tested
   `fps=48:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1` on a 24
-  fps test; it doubled the frames. Default: do not use it on cars or
+  fps test; it doubled the frames. Starting point: do not use it on cars or
   wheels; it warps spokes and edges. Use it only for 1.5x or less
   on smooth clouds or text. Check frame by frame before delivery.
 - Audio during a ramp: `atempo` accepts 0.5 to 100; above 2 it skips

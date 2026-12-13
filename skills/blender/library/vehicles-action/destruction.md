@@ -7,6 +7,23 @@ Read for: breaking walls, glass, cars, props or towers, and keeping the
 simulation stable and affordable. Smoke and fire from the same event
 are in fire-smoke-explosions.md; caches and cost in sim-caches-and-cost.md.
 
+## Choosing
+
+Kind of brief: what fits, what does not, and why. Say in the job note
+why the chosen approach fits this brief and why its near alternatives
+do not (LEDGER 4gx).
+
+- Art-directed break at a chosen moment: pre-fracture with glue fits;
+  free collapse does not (cannot hit the beat).
+- Earthquake or long fall: free collapse with tuned glue fits;
+  hand-keyed pieces do not.
+- Glass: radial fracture with thin convex shards fits; Voronoi blocks
+  do not.
+- Car crumple: a crumpled shape key plus broken-off parts fits; rigid
+  bodies alone do not deform.
+- Whole city: simulate the hero area only; a full simulation does not
+  fit any budget.
+
 ## Map
 
 When something must break, read from "Method". For settings, read
@@ -30,7 +47,7 @@ glue, which gives full control of piece shape and where it breaks
 4. Drive the break: an impact from a moving body, or animate the
    constraint's enabled flag or threshold on the frame you want.
 5. Bake, then add secondary: dust, small debris, sparks.
-- Default: art-directed break. Animate the hit object (Animated on),
+- Starting point: art-directed break. Animate the hit object (Animated on),
   and only the broken part is physical. Depart when: a natural
   collapse is wanted (an earthquake, a long fall); then let gravity
   decide and tune glue strength.
@@ -64,7 +81,7 @@ bounciness 0, margin 0.04 m, convex hull shape [S620].
 - Bodies under 20 cm are unstable; scale the whole scene up or merge
   tiny pieces into their neighbours [S606].
 - Split Impulse limits the extra speed built up in collisions and makes
-  results nicer, but lowers stability in stacks [S607]. Default off;
+  results nicer, but lowers stability in stacks [S607]. Starting point off;
   turn on only for popping pieces.
 - Sleeping: `use_deactivation` and `use_start_deactivated` put still
   pieces to sleep, which saves time on large piles [S620].
@@ -78,7 +95,7 @@ bounciness 0, margin 0.04 m, convex hull shape [S620].
 - Breakable plus a threshold is the glue: the impulse needed to break
   [S608]. Houdini's guide says a threshold that is too high keeps the
   model together under impact, too low makes it fall apart alone: tune
-  until it stands by itself and breaks on the hit [S619]. Default:
+  until it stands by itself and breaks on the hit [S619]. Starting point:
   start at a value that stands under gravity, then raise by 2x steps
   until the impact frame breaks 30 to 60 per cent of links. [judgment]
 - Disable Collisions lets joined bodies pass through each other; use it

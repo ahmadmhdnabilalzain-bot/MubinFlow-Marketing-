@@ -7,6 +7,23 @@ flash, tracers, sparks, impacts, game cameras and slow motion. No real
 weapon, brand or person is copied; props are invented designs (a toy
 blaster, a laser-tag emitter, a sci-fi rifle).
 
+## Choosing
+
+Kind of brief: what fits, what does not, and why. Say in the job note
+why the chosen approach fits this brief and why its near alternatives
+do not (LEDGER 4gx).
+
+- Stylised game look: EEVEE, emissive streaks and compositor glow fit;
+  Cycles volumes do not pay off.
+- Photoreal action: Cycles with real smoke fits; EEVEE does not hold
+  glass and volumes at hero size.
+- Under 50 sparks: particle system fits; a hundred or more need
+  geometry-nodes simulation.
+- First-person film: 90 degree lens and a second weapon camera fit;
+  one wide camera distorts the weapon.
+- Bullet time: real high-rate frames and a camera curve fit; a speed
+  ramp of finished footage does not give new parallax.
+
 ## Map
 
 When a flash or tracer looks fake, read from "Flash and tracers". For
@@ -44,7 +61,7 @@ third-person views, read from "Game cameras". For bullet time, read from
   0.8 s, emission strength 20 to 200, and bounce on the ground. Two
   routes: a particle system (hair-type render shows lines), or a
   geometry-nodes simulation zone with the Bake node (both exist in
-  5.3.1) [S620]. Default: the particle route for 50 sparks or fewer;
+  5.3.1) [S620]. Starting point: the particle route for 50 sparks or fewer;
   geometry nodes for hundreds. [judgment]
 - Sparks need motion blur to read as streaks [S609]. Trap: bake
   particles before render or blur is wrong [S609].
@@ -61,7 +78,7 @@ third-person views, read from "Game cameras". For bullet time, read from
 - First person: horizontal field of view 90 to 110 degrees is common in
   games. With Blender's default 36 mm sensor width, focal length =
   18 / tan(FOV / 2): 75 degrees is 23.5 mm, 90 is 18.0 mm, 100 is 15.1
-  mm, 110 is 12.6 mm [S620][S613]. Default: 90 degrees (18 mm).
+  mm, 110 is 12.6 mm [S620][S613]. Starting point: 90 degrees (18 mm).
 - The weapon in view: render the weapon with a narrower lens (about 54
   to 70 degrees) in a second camera layer and composite it over the
   world, as games do, or the weapon distorts. [judgment]

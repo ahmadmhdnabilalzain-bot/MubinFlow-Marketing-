@@ -6,6 +6,23 @@ Read for: moving a car along a road or by physics, building a chase,
 and placing a camera car, rail or drone camera. Speed cues are in
 speed-cues-and-camera.md; the script is `tools/blender/vehicle-path-rig.py`.
 
+## Choosing
+
+Kind of brief: what fits, what does not, and why. Say in the job note
+why the chosen approach fits this brief and why its near alternatives
+do not (LEDGER 4gx).
+
+- Art-directed drive on a road: Follow Path fits; physics does not
+  (cannot be directed to hit a mark).
+- A crash: path then physics hand-off fits; a fully physical car does
+  not (no vehicle solver; it tumbles unpredictably).
+- Chase with a rival: two paths on one clock fits; one path with a
+  copy does not (no gap or overtake can be timed).
+- Rigid camera car: parented camera fits tracking shots; it does not fit
+  a floaty drone look (use a rail curve with lag).
+- Drone or crane: separate curve with lag fits; a parented camera
+  inherits body roll and does not.
+
 ## Map
 
 When a car must follow a road, read from "On a path". For a skid or
@@ -16,7 +33,7 @@ camera that rides or flies, read from "Camera cars and drones".
 
 - Follow Path positions an object on a curve by Evaluation Time or by
   Offset Factor (0 to 1); Follow Curve makes it turn with the curve
-  [S612]. Default: Fixed Position on, Offset Factor driven by the
+  [S612]. Starting point: Fixed Position on, Offset Factor driven by the
   `travelled` number divided by the curve length, so speed is in
   metres per second and retiming is one edit.
 - The constraint adds the owner's own world position and rotation to
@@ -45,7 +62,7 @@ camera that rides or flies, read from "Camera cars and drones".
   "real" driven car is built from a chassis,
   wheels as cylinders and hinge or motor constraints [S608]; it is
   unstable and hard to art-direct. [judgment]
-- Default: keyframe the car on the path (art-directed), and use physics
+- Starting point: keyframe the car on the path (art-directed), and use physics
   only for what the car hits or sheds (crash, debris, cones).
 - Hand-off trick: animate the car with Animated ticked, then untick
   it on the impact frame; the physics takes over with the last
@@ -66,7 +83,7 @@ camera that rides or flies, read from "Camera cars and drones".
   (`travelled` per car). Gap in metres = speed x time gap; a one
   second gap at 25 m/s is 25 m. Overtakes need the faster car's
   `travelled` curve to cross the other's.
-- Default cuts: wide establishing (2 s), side tracking (1.5 s), low
+- Starting point cuts: wide establishing (2 s), side tracking (1.5 s), low
   front wheel (1 s), driver cutaway, chase-camera over the roof, wide
   again. Cut on a speed cue (a passing post), not on the beat. [judgment]
 - Add oncoming and parked traffic as instances on parallel curves

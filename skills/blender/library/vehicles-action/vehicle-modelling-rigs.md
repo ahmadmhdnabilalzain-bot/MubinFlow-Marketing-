@@ -8,6 +8,27 @@ wheels, steering and body motion, and which add-ons are safe to use.
 Driving the rig is in vehicle-motion-paths.md; paint and glass in
 vehicle-materials-lighting.md.
 
+## Choosing
+
+Kind of brief: what fits, what does not, and why. Say in the job note
+why the chosen approach fits this brief and why its near alternatives
+do not (LEDGER 4gx).
+
+- Hero close-up of paint and reflections: subdivision model fits; bevel
+  plus weighted normals does not (facets show in mirror reflections).
+- Car under 5% of frame or moving fast: bevel kit-bash fits; a
+  subdivision hero wastes modelling time nobody sees.
+- Straight driving, no skid: one-number wheel driver fits; physics
+  wheels do not (unstable, hard to art-direct).
+- Skid, drift or burn-out: driver with a slip factor fits; a plain
+  no-slip driver does not (wheels cannot turn faster than the ground).
+- Add-on rig (Rigacar) fits a game export; it does not fit a headless
+  job until tested on 5.3. The script rig fits every headless job.
+
+Run here: the rig was built and checked in Blender 5.3.1 (wheel angle
+equals -distance / radius at frame 48; frames rendered at 320 x 180 and
+encoded by FFmpeg); the proofs are `tools/blender/b2-proofs.py`.
+
 ## Map
 
 When you need a car model, read from "Model or kit-bash". When the
@@ -16,7 +37,7 @@ from "Steering and body". For add-ons, read from "Add-ons".
 
 ## Model or kit-bash
 
-- Default: a proxy first (box body, four cylinders) to prove the move
+- Starting point: a proxy first (box body, four cylinders) to prove the move
   and the cost, then the hero model. The proxy in
   `tools/blender/vehicle-path-rig.py` is the template. [judgment]
 - Work in metres at real size: a saloon is about 4.5 m long, a wheel
@@ -42,7 +63,7 @@ from "Steering and body". For add-ons, read from "Add-ons".
 
 - Wheel mesh axis along X (apply rotation so the object rotation is
   zero). Rolling without slip: angle = distance travelled / radius.
-- Default: one animated number, `travelled` (metres), on a root empty,
+- Starting point: one animated number, `travelled` (metres), on a root empty,
   linear interpolation; every wheel's X rotation is a driver
   `-dist / radius`; the path position is a driver on the Follow Path
   offset. One value means wheels cannot slip and retiming the shot
@@ -66,10 +87,10 @@ from "Steering and body". For add-ons, read from "Add-ons".
 - Front-wheel steering angle for a turn of radius R and wheelbase L:
   angle = atan(L / R) (the bicycle model). With a path, R is the
   path radius at that point, so bake the heading to keyframes and set
-  steering = atan(L x heading change per metre). Default: bake with a
+  steering = atan(L x heading change per metre). Starting point: bake with a
   script, then smooth the F-curve. [judgment]
 - Body roll and pitch: lean away from the turn and nose-dive under
-  braking. A readable default is 1 to 3 degrees of roll for hard
+  braking. A readable starting point is 1 to 3 degrees of roll for hard
   cornering and 1 to 2 degrees of pitch for braking, driven from the
   second difference of `travelled` and the heading change. Too much
   reads as a toy. [judgment]

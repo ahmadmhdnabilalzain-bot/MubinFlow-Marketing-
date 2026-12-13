@@ -29,7 +29,7 @@ test('every unit file exists, within length limits', () => {
 test('topic files carry rules, traps, cost and an FFmpeg route', () => {
   for (const t of TOPICS) {
     const s = inDir(`${t}.md`);
-    assert.match(s, /Default|Rule|rule/, `${t} default or rule`);
+    assert.match(s, /Starting point|Rule|rule/, `${t} default or rule`);
     assert.match(s, /Trap|trap|Pass when/, `${t} trap or gate`);
     assert.match(s, /\[judgment\]|\[S\d+\]/, `${t} tags`);
   }
@@ -41,6 +41,13 @@ test('topic files carry rules, traps, cost and an FFmpeg route', () => {
   for (const t of ['vehicle-materials-lighting', 'shooter-style-action',
     'sim-caches-and-cost']) {
     assert.match(inDir(`${t}.md`), /render-engines-and-cost\.md/, t);
+  }
+});
+
+test('every file opens with a Choosing section (4gx)', () => {
+  for (const f of [...TOPICS, ...PLAYBOOKS]) {
+    assert.ok(inDir(`${f}.md`).includes('## Choosing'), f);
+    assert.doesNotMatch(inDir(`${f}.md`), /^- Default:/m, f);
   }
 });
 
@@ -75,14 +82,18 @@ test('the repositories file gives licence, activity and a verdict', () => {
 test('the script and its test exist', () => {
   assert.ok(fs.existsSync('tools/blender/vehicle-path-rig.py'));
   assert.ok(fs.existsSync('tools/vehicle-path-rig.test.mjs'));
+  assert.ok(fs.existsSync('tools/blender/b2-proofs.py'));
 });
 
 test('questions: at least 30, a third at expert depth, with keys', () => {
-  const s = rd('evals/blender/b2-questions.md');
+  const s = rd('evals/blender/b2-questions.md') + '\n'
+    + rd('evals/blender/b2-questions-2.md');
   const qs = s.split('\n### ').slice(1);
   assert.ok(qs.length >= 30, `${qs.length} questions`);
   const expert = qs.filter((q) => q.split('\n')[0].includes('(expert)'));
   assert.ok(expert.length * 3 >= qs.length, `${expert.length} expert`);
+  assert.ok(qs.filter((q) => /Choose|choose/.test(q)).length >= 5,
+    'selection questions');
   for (const q of qs) {
     assert.match(q, /Expected answer:/);
     assert.match(q, /File: `skills\/blender\/library\/vehicles-action\//);

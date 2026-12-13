@@ -6,6 +6,19 @@ Read for: a game-style trailer, an arcade or laser-tag promo, a
 first-person run, an action teaser. Props are invented (blasters,
 emitters, armour); no real weapon, brand, game or person is copied.
 
+## Choosing
+
+Kind of brief: what fits, what does not, and why. Say in the job note
+why the chosen approach fits this brief and why its near alternatives
+do not (LEDGER 4gx).
+
+- Laser-tag, arcade or game promo: this playbook fits.
+- Realistic combat: it does not fit; invented props and stylised
+  hits only, and the brief must stay non-graphic.
+- Car-based action: the car playbook first, this for hits and flashes.
+- Heavy smoke and debris: add the destruction playbook.
+- A calm brand film: it does not fit; the look is loud on purpose.
+
 ## Trigger and inputs
 
 Trigger: a brief that wants a first- or third-person action look.
@@ -99,6 +112,9 @@ final score board.
 - Cost (example): EEVEE 3 s a frame; frames: 125 + 125 + 250 + 100 =
   600; 1,800 s, 0.5 h, USD 0.55, plus 20% USD 0.66, about AED 3
   rounded up. [judgment]
+- Why this fits: a bright stylised look on a small budget, so EEVEE
+  with emissive streaks fits; Cycles volumes would cost far more for a
+  look the brief does not ask for.
 - Arabic line on the score board: "جولة جديدة تبدأ الآن" (A new
   round starts now), set in the edit.
 - Gate: invented emitters; no real person; no gunfire sound; flash

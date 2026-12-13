@@ -6,6 +6,22 @@ Blender 5.3.1 Linux build on 4 CPU cores, no graphics card).
 Read for: building a gas simulation, shading it, baking and caching
 it, scaling an explosion to its size, and choosing another tool.
 
+## Choosing
+
+Kind of brief: what fits, what does not, and why. Say in the job note
+why the chosen approach fits this brief and why its near alternatives
+do not (LEDGER 4gx).
+
+- Hero fireball near camera: Mantaflow gas with noise fits; a baked
+  library clip does not (cannot match the camera and scale).
+- Distant plume or smoke: low divisions without noise fits; high
+  divisions waste time.
+- Product-scale flame (lighter, candle): small domain, fine cells fits;
+  a large-blast recipe does not.
+- Fast approval: no-noise bake first fits; baking noise first does not.
+- Liquids and splashes belong to another file; gas settings do not
+  apply.
+
 ## Map
 
 When you start a gas sim, read "Set up the domain". For flames, read
@@ -30,7 +46,7 @@ every new image or machine. The lead's engine owner should know. [S620]
   and longer bakes [S600].
 - Resolution Divisions are the cells along the longest side. A 1 m
   cube at 64 divisions needs 128 for a 2 m cube to match [S600].
-  Default: size the cell, not the count. Cell size 2 to 5 cm for a hero
+  Starting point: size the cell, not the count. Cell size 2 to 5 cm for a hero
   fireball close to camera, 10 to 20 cm for a distant plume. [judgment]
 - Time Scale: below 1 is slow motion; above 1 faster [S600]. Adaptive
   time steps and CFL: a higher CFL means fewer steps and faster bakes
@@ -49,7 +65,7 @@ every new image or machine. The lead's engine owner should know. [S620]
 
 - A flow object has a type (Smoke, Fire plus Smoke, Fire) and a
   behaviour (Inflow adds, Outflow removes, Geometry turns the mesh into
-  fluid) [S602]. Default for a burst: Fire plus Smoke, Inflow, with
+  fluid) [S602]. Starting point for a burst: Fire plus Smoke, Inflow, with
   "Use Flow" keyed on for 3 to 8 frames (a source left on is a
   burner, not a blast).
 - Fuel amount: larger gives bigger flames; Density: smoke [S602].
@@ -74,7 +90,7 @@ every new image or machine. The lead's engine owner should know. [S620]
   plumes [S603].
 - Measured price of noise: fire and smoke, 24 frames, base 64 and the
   default Upres, 55.7 s and 253 MB against 15.3 s and 91 MB without
-  [S621]. Default: bake without noise, approve the motion, then bake
+  [S621]. Starting point: bake without noise, approve the motion, then bake
   noise (Modular cache) only for the shots that need it.
 
 ## Explosion recipe
@@ -111,11 +127,11 @@ distortion [S627]):
 - Principled Volume: scattering, absorption and blackbody emission in
   one node; Density Attribute "density", Colour Attribute "color",
   Temperature Attribute "temperature"; Blackbody Intensity 1 is
-  physically accurate [S611]. Default for fire: blackbody 1, then adjust
+  physically accurate [S611]. Starting point for fire: blackbody 1, then adjust
   Temperature or exposure.
 - Cycles uses null scattering by default (unbiased, noisier); Biased
   uses ray marching with Step Rate and Max Steps, which trade detail
-  for time [S635]. Volume bounces in Light Paths [S634]. Default:
+  for time [S635]. Volume bounces in Light Paths [S634]. Starting point:
   unbiased for hero shots; Biased with step rate 2 to 4 for previews.
 - Fireballs need highlight roll-off: use AgX or ACES so the core burns
   to white instead of a flat orange (colour-ocio-aces.md). [judgment]
@@ -127,12 +143,12 @@ distortion [S627]):
 ## Caches
 
 - Cache type: Replay, Modular (bake base, noise, mesh, particles
-  separately) or All [S601]. Default: Modular for hero shots (so noise
+  separately) or All [S601]. Starting point: Modular for hero shots (so noise
   can be rebaked), All for fast jobs. Bake All cannot be paused; the
   Resumable option writes extra data, so avoid it at high resolution
   [S601].
 - Format: OpenVDB (one .vdb per frame, with compression Zip or Blosc
-  and precision Full, Half or Mini) or Uni [S601]. Default: OpenVDB, Half
+  and precision Full, Half or Mini) or Uni [S601]. Starting point: OpenVDB, Half
   precision, Blosc. Measured: fire and smoke at 64, 24 frames: 91 MB;
   at 128: 423 MB, bake 161 s against 15 s [S621].
 - Trap: render machines need the same cache path; use relative paths

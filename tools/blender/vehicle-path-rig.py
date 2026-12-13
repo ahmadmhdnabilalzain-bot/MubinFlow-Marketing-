@@ -130,6 +130,18 @@ def make_camera(root, kind):
     bpy.context.scene.camera = cam
 
 
+def add_light():
+    sun = bpy.data.objects.new("Sun", bpy.data.lights.new("Sun", "SUN"))
+    sun.rotation_euler = (math.radians(50), 0, math.radians(30))
+    sun.data.energy = 4.0
+    bpy.context.scene.collection.objects.link(sun)
+    world = bpy.data.worlds.new("Sky")
+    world.use_nodes = True
+    world.node_tree.nodes["Background"].inputs[0].default_value = \
+        (0.45, 0.6, 0.85, 1.0)
+    bpy.context.scene.world = world
+
+
 def set_render(args):
     sc = bpy.context.scene
     sc.render.fps = args.fps
@@ -148,6 +160,7 @@ def main(argv):
     root = make_car(args.radius)
     length = animate(root, road, args.frames, args.fps, args.speed_kmh)
     make_camera(root, args.camera)
+    add_light()
     set_render(args)
     bpy.ops.wm.save_as_mainfile(filepath=args.out)
     print(f"road {length:.1f} m, {args.speed_kmh} km/h, saved {args.out}")
