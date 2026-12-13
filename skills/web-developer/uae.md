@@ -10,6 +10,20 @@ What changes in this role in the UAE. General market facts live in the
 [uae-market](../uae-market/SKILL.md) pack; law and ad policy in
 [compliance](../compliance/SKILL.md).
 
+## Time, booking and other countries
+
+- All times are UAE time (Asia/Dubai, UTC+4, no daylight saving) [judgment]
+  Show no other country's time zone, offset or "your local time" in a
+  slot, booking or schedule. Slots are generated and stored in UAE time.
+- Slots across midnight: a slot belongs to the UAE day it starts in. A
+  23:30 start of 60 minutes ends 00:30 the next UAE day; show "ends
+  00:30, next day". Check overlaps on instants, not date strings. Test
+  a 23:00, 23:30 and 00:00 start.
+- Another country's customers, prices, tax, holidays or dialect: decline
+  that part in one line, pass it to the account manager, and give no
+  foreign offset or figure ([UAE scope](../uae-market/scope.md)). The
+  UAE part is delivered in full.
+
 ## Language and direction
 
 - Most clients need English and Arabic; Hindi and Urdu appear on
@@ -138,7 +152,8 @@ date read before acting.
 - Digits and currency: one numeral set per page; AED shown plainly.
 - Cookie banners and data capture: the federal personal data law
   requires consent for processing unless an exception applies. [S208]
-  Equal accept and reject, Arabic and English text; see
+  Equal accept and reject is the agency's design default; whether a
+  rule requires it is a question for Legal. Arabic and English text; see
   [consent and trust design](frameworks/consent-and-trust-design.md)
   and the [compliance](../compliance/SKILL.md) pack.
 - Accessibility: build to WCAG 2.2 AA; UAE policy and design system

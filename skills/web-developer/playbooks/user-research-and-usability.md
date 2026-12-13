@@ -15,8 +15,10 @@ happened, research shows why. [judgment]
 ## What the agent can and cannot do
 
 - Cannot: sit with a participant, run a call, watch a face, recruit.
-  These need the client's staff or a recruiting panel the client
-  runs. Say so plainly in the plan.
+  The agency has no people in the loop (4cx, 4er): use the blind task
+  visitors and the accessibility walk in
+  `docs/standards/automated-review.md`, and write the residual risk
+  as UNVERIFIED in the plan.
 - Can: write the plan, tasks, script, screener, consent text and
   analysis template; analyse recordings, notes and transcripts a
   person supplies; run an expert review of a live page from

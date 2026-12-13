@@ -1,7 +1,8 @@
 # Playbook: scope, estimate and prioritise a web project
 
 Decision rule: estimate in hours as a range, show the base and each
-overhead, and leave price to the operations-manager.
+overhead. Price is cost sheet x 5, no discount; hours are only a
+delivery plan.
 
 Map: sizing from "A sizing scale"; overheads and contingency from step
 5 and "Contingency base and price against cost"; a fixed launch date
@@ -17,8 +18,9 @@ operations-manager; the agent invents no figures).
 **Output**: scope in three bands (MVP, next, later), an estimate with
 a range and assumptions, risks, and the acceptance list.
 
-The agent estimates effort and gives a range. Price, discounts,
-contracts and deadlines are the operations-manager's and the owner's.
+The agent estimates effort and gives a range. Price is the cost
+sheet x 5, with no discount (4ch); hours are only a delivery plan.
+Contracts and deadlines are the operations-manager's and the owner's.
 [judgment]
 
 ## Steps
@@ -112,22 +114,20 @@ change request. [judgment]
    the hours as a reserve line, not spread through items.
 3. **Total hours** = base plus overheads. Low case uses the low end of
    each range, high case the high end.
-4. **Cost** = total hours times the cost rate per hour, which the
-   operations-manager supplies (read the rate card that day; the
-   agent prints none).
-5. **Price against cost** [judgment]: a margin is a share of price, so
-   price = cost divided by (1 minus margin). A mark-up is a share of
-   cost; 30% mark-up is a 23% margin, not 30%. Ask which the agency
-   uses. The operations-manager sets the margin and the price; the
-   agent shows cost, low and high.
+4. **Price is cost sheet x 5; hours are only a delivery plan.** The
+   price is the costing analyst's API cost sheet x 5 in AED, with no
+   discount (4ch); one free revision, then a change order (4ea). Hours
+   size the delivery plan and the contingency reserve; they are never
+   multiplied by a rate or a margin to make a price. If a brief gives
+   hours or people costs, quote sheet x 5, name the gap, raise it with
+   the operations-manager.
 
 Invented worked case: base 120 hours. Low case: meetings 18, QA 24,
-management 12, contingency 18, so 72 more and 192 in all. High case:
-24, 30, 18, 30, so 102 more and 222 in all. With a cost rate of AED
-100 an hour (invented to show the sum, not a rate), cost is 19,200 to
-22,200. At a 30% margin, price is cost divided by 0.7: about 27,400 to
-31,700. At a 30% mark-up it would be cost times 1.3: 24,960 to 28,860.
-The two differ, so ask which the agency means.
+management 12, contingency 18, so 72 more and 192 hours in all. High
+case: 24, 30, 18, 30, so 102 more and 222 in all. These are the
+delivery plan: 192 to 222 hours. The price is the cost sheet x 5 for
+the stated scope, whatever the hours; if the sheet says AED 4,000 the
+price is AED 20,000 (invented). The hours do not change it.
 
 ## The usual bottlenecks
 

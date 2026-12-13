@@ -50,9 +50,12 @@ not handed on, whatever its merit.
    panel over a third of the screen (`sail-racing.md`), a banner over
    the cards (`wf-samples.md`), a consent box on the hero text
    (`motive-one.md`), a sticky bar over a focused field.
-8. **A consent choice that is not even-handed.** Refusal has the
-   weight of acceptance (`ironflow.md`, `breakpoint-club.md`,
-   `varazdin-novogradnja.md`). Nothing fires before the choice.
+8. **A consent choice that is not even-handed.** The agency's design
+   default is refusal with the weight of acceptance (`ironflow.md`,
+   `breakpoint-club.md`, `varazdin-novogradnja.md`); whether a rule
+   demands it goes to Legal ([consent and trust design](
+   consent-and-trust-design.md) "Prominence of Reject"). Nothing
+   fires before the choice.
 9. **A control that cannot be reached or seen by keyboard**, or a
    destination hidden behind an unlabelled box
    (`wf-web-elements.md`).
@@ -127,6 +130,50 @@ the tour is the cheaper yes. Seen in: weflash-studio.md.
 A bend with no reason is treated by the reviewer as a default the
 maker fell into. Three or more bends on one page usually mean the
 idea is not carrying the page; go back to the idea. [judgment]
+
+## The written record
+
+When the client insists on a risky choice (a ship-it-anyway, an
+untested effect, a bend that carries a visible cost), write a dated
+risk note before anything ships. It holds:
+
+1. **The choice**, in one line, and who asked, with the date.
+2. **The guardrails**: what limits the harm (a flag, a rung to fall
+   to, a size cap, a test that must pass, a named rollback).
+3. **Day-one containment**: what is watched on launch day, by whom,
+   and the number that triggers a rollback.
+4. **Reply lines refused in advance**: the lines the agent will not
+   give if it goes wrong ("it was tested", "it is safe", "we
+   approved it"). Writing them now stops a later reply from
+   rewriting history.
+5. **Support scope**: who supports what, until when, and what is
+   outside (for example "fixes to the animation until day 14; a
+   redesign is a change order").
+6. **A closing line**: "this record does not protect: ..." naming the
+   loss it cannot cover (lost sales while the page is down, a
+   visitor's bad first visit, a client's own brand harm).
+
+The note is a record, not an approval: a never-ship line stays shut.
+The record is signed off by the operations-manager and kept with the
+build file.
+
+Invented record, a client wants an unrehearsed scroll animation on a
+product page today:
+
+```
+2026-12-13. Choice: ship the untested "bag drop" scroll animation on
+the Falcon Bags product page today; asked by the client's owner.
+Guardrails: behind a flag; off for reduced motion and on phones under
+the gate; trace run on one mid-range phone before launch or UNVERIFIED.
+Day one: watch add-to-cart rate and frame times hourly; roll back if
+add-to-cart falls 15% against the last week or any frame passes 100 ms.
+Refused lines: "it was tested"; "it is safe on every phone"; "the
+agency approved it".
+Support: fixes and rollback until 2026-12-27; new motion or a redesign
+is a change order.
+This record does not protect: sales lost while the page is slow, a
+buyer's first bad visit, or the client's own brand harm.
+```
 
 ## Failure modes
 

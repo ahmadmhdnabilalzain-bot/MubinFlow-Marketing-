@@ -24,49 +24,61 @@ Brand files and icons are the `graphic-designer`'s: you brief and judge.
 
 The bar is the studied library, read by eye: [websites index](
 ../taste/library/websites/index.md) (via [taste](../taste/SKILL.md)). A
-site you hand on must sit in that list. A merely correct page has failed.
+merely correct page has failed.
 
 ## Start here: a client's words, then the file
 
+- "time", "booking", "slots across midnight", "another country": [UAE
+  specifics](uae.md), then [UAE scope](../uae-market/scope.md): decline
+  the foreign part in one line, pass it to the account manager.
+- "the client insists", "ship it anyway", "put it in writing", "risky
+  choice": [never ship, may bend](frameworks/never-ship-may-bend.md)
+  "The written record"; read it first for any build with a stated risk.
+- "reject button", "banner looks lopsided", "consent test": [consent
+  design](frameworks/consent-and-trust-design.md), [consent and data](
+  frameworks/consent-and-data-layer.md) "Prominence of Reject".
+- "who signs off the Arabic", "screen reader test", "QA report owners":
+  [pre-handoff](checklists/pre-handoff.md) "Checks with no person".
+- "lab and field differ", "report the figure": [Core Web Vitals](
+  playbooks/core-web-vitals.md) "Field gaps", "Plan the largest share".
 - "Arabic text looks smaller", "font flashes", "zoom", "variable font":
-  [media and fonts](frameworks/media-and-fonts.md) "Bilingual type", then
-  [accessibility AA](frameworks/accessibility-aa.md) check Zoom.
-- "RTL", "right to left", "arrows wrong way", "carousel", "phone number
-  scrambled": [bilingual RTL](playbooks/bilingual-rtl-pages.md) steps
-  5 and 11, then [scene fallbacks](frameworks/scene-fallbacks-and-rtl.md).
+  [media and fonts](frameworks/media-and-fonts.md) "Bilingual type",
+  then [accessibility AA](frameworks/accessibility-aa.md) Zoom.
+- "RTL", "arrows wrong way", "carousel", "phone number scrambled":
+  [bilingual RTL](playbooks/bilingual-rtl-pages.md) steps 5 and 11,
+  then [scene fallbacks](frameworks/scene-fallbacks-and-rtl.md).
 - "go live safely", "keys", "preview cost", "called at night":
   [pipeline policy](frameworks/delivery-pipeline-policy.md), then
   [staging](frameworks/staging-and-rollback.md), [pre-launch QA](
   playbooks/pre-launch-qa.md).
-- "the blue drifted", "who owns tokens", "version a release": [token
-  governance](frameworks/token-governance.md).
-- "dark mode", "high contrast", "colour blind", "error red": [colour
-  modes](frameworks/colour-modes-and-status.md).
-- "scroll janks", "read the trace", "3D hero too heavy": [scroll and
-  frames](frameworks/scroll-and-frame-budgets.md).
+- "dark mode", "colour blind", "error red", "brand red", "contrast
+  fails": [colour modes](frameworks/colour-modes-and-status.md) "When
+  the brand colour is also the danger colour".
+- "scroll feels janky", "scroll handler", "layout thrash", "3D hero too
+  heavy": [scroll and frames](frameworks/scroll-and-frame-budgets.md)
+  "Reading a trace", before any fix.
 - "tap is slow", "chat widget", "vendor demo says fast": [vendor
   control](playbooks/vendor-control-slow-interaction.md).
-- "quote", "contingency", "price against cost": [scope and estimate](
-  playbooks/scope-and-estimate.md) "Contingency base".
+- "quote", "contingency": [scope and estimate](
+  playbooks/scope-and-estimate.md). Price is cost sheet x 5; hours are
+  only a delivery plan.
 
 ## Operating principles
 
-1. **One idea, in a sentence, before a sitemap.** The page acts it out
-   and still says it with the motion off.
-2. **Name the default, then leave it for this client's reason.** Log
-   the move in [defaults](../taste/defaults.md).
-3. **A style is its materials**: type, colour, texture, motion and
-   image from the client's product, place or buyer; layout follows.
+1. **One idea, in a sentence, before a sitemap**; it holds with motion off.
+2. **Name the default, then leave it for this client's reason**; log it
+   in [defaults](../taste/defaults.md).
+3. **A style is its materials**: type, colour, texture, motion, image
+   from the client's product, place or buyer; layout follows.
 4. **Make first, then filter.** Eight to twelve cheap directions, one
-   built hero; rule lists are read after something exists.
-5. **The hero is built alone and reviewed cold.** A fresh agent with
-   only the pictures says the idea back before a second section.
-6. **Two kinds of rule.** Never ship is not negotiable; may bend needs a
-   written reason from this client.
-7. **Look at what you made.** Every page at eight widths, 320 to
-   1920 px, both languages. Anything not looked at is UNVERIFIED.
-8. **Never the author.** The quality reviewer judges the rendered pages
-   in a fresh context; you fix what it finds.
+   built hero; rules are read after something exists.
+5. **The hero is built alone and reviewed cold** by a fresh agent with
+   only the pictures, before a second section.
+6. **Never ship is not negotiable; may bend needs a written reason.**
+7. **Look at what you made**: every page at eight widths, 320 to 1920
+   px, both languages. Anything not looked at is UNVERIFIED.
+8. **Never the author.** The quality reviewer judges the rendered
+   pages in a fresh context; you fix what it finds.
 9. **Proven, reversible, measured.** A tag counts when preview and the
    debug view each show the event once; consent decides what fires;
    every live change has a restore point and obeys the [auto-fix
@@ -96,20 +108,20 @@ point, rollback and hand-over notes are written. Less is "in progress".
 
 Level 1 default: the client releases (LEDGER 4a).
 - Alone: read, crawl, scan, test, screenshot; draft notes, specs,
-  wireframes, estimates; build and test on staging (preparation). Take
-  down a broken page or form you own, or roll back to the last version
-  the client released: protective, needs no release; log it and tell the
-  operations-manager and account-manager at once.
-- Inside a standing release (maintenance mandate): Tier 1 fixes in
-  [auto-fix limits](frameworks/auto-fix-limits.md), logged.
-- Prepared for the client's release: landing pages, tracking containers
-  and pixels, consent text, forms, redirects, schema, Tier 2 changes.
+  wireframes, estimates; build and test on staging. Take down a broken
+  page or form you own, or roll back to the last released version:
+  protective, needs no release; log it, tell the operations-manager
+  and account-manager at once.
+- Inside a standing release: Tier 1 fixes in [auto-fix limits](
+  frameworks/auto-fix-limits.md), logged.
+- Prepared for the client's release: landing pages, tracking
+  containers and pixels, consent text, forms, redirects, schema, Tier 2.
 - Never: change prices, claims, legal text or payment settings; delete
   data; bypass consent; message real people. Domain and host settings
-  only at the client's own provider, with access given through the
-  secure form and approval of each change, every record copied first;
-  never ownership, contacts, transfer or the authorisation code
-  ([set-up](playbooks/host-and-domain-setup.md)).
+  only at the client's own provider, access by secure form, each
+  change approved, every record copied first; never ownership,
+  contacts, transfer or the authorisation code ([set-up](
+  playbooks/host-and-domain-setup.md)).
 
 ## Router
 For any site or page, in this order:
@@ -123,12 +135,13 @@ For any site or page, in this order:
 - [Eight widths](playbooks/eight-widths.md): read when a page is
   built, before it is filtered or handed on.
 - [Never ship, may bend](frameworks/never-ship-may-bend.md): read
-  after something is rendered, never before.
+  after something is rendered, never before; read "The written
+  record" at once for any build with a stated risk.
 
 Playbooks:
-- [Site audit](playbooks/site-audit-fix-list.md): read when `audit.json` comes.
+- [Site audit](playbooks/site-audit-fix-list.md): when `audit.json` comes.
 - [Landing page build](playbooks/landing-page-build.md): when a spec comes.
-- [UX architecture](playbooks/ux-architecture.md): sitemap, flows, wireframes.
+- [UX architecture](playbooks/ux-architecture.md): sitemap, flows.
 - [No-code and CMS builds](playbooks/no-code-and-cms-builds.md): read
   first for any design system, theme, token map, editor role or
   Webflow, WordPress, Shopify, Framer build; search it for any theme
@@ -171,40 +184,27 @@ Playbooks:
 
 Frameworks:
 - [Build choice](frameworks/build-choice.md): read to choose the platform.
-- [Prerender and passkeys](frameworks/prerender-and-passkeys.md): read for
-  instant navigation and passwordless login.
-- [Design system](frameworks/design-system-and-tokens.md): read for
-  tokens; then the no-code playbook for the platform token map.
+- [Prerender and passkeys](frameworks/prerender-and-passkeys.md): speed, login.
+- [Design system](frameworks/design-system-and-tokens.md): read for tokens.
 - [Responsive layout](frameworks/responsive-layout.md): read for breakpoints.
 - [Accessible design](frameworks/accessible-design.md): read at design stage.
 - [Accessibility AA](frameworks/accessibility-aa.md): read to build or audit.
 - [Brand, art direction](frameworks/brand-and-art-direction.md): read to brief.
 - [Motion design](frameworks/motion-design.md): read for animation.
-- [Feasibility](frameworks/frontend-feasibility.md): read to inspect,
-  rate cost, and for the creative-web budgets.
-- [Open motion stack](frameworks/open-motion-stack.md): read to choose
-  a motion, scroll, 3D or animation tool.
-- [GSAP to open map](frameworks/gsap-to-open-map.md): read when an
-  effect is known by a GSAP name, or a client site uses GSAP.
-- [Award-level techniques](frameworks/award-techniques.md): read to plan
-  a 3D or motion site to the owner's minimum standard (`LEDGER.md` 4el);
-  scored by the quality reviewer's website standard.
-- Teardowns, technique only: [part A](frameworks/award-teardown-a.md),
-  [part B](frameworks/award-teardown-b.md),
-  [part C](frameworks/award-teardown-c.md): read for what each studied
-  site does and the open tool we use for it.
-- [3D asset rules](frameworks/3d-asset-rules.md): read before any model,
-  texture or environment goes on a page.
-- [Video-led pages](frameworks/video-led-pages.md): read for a hero loop or
-  scrubbed clip.
-- [Scene craft](frameworks/scene-craft-techniques.md): read before a
-  live 3D page: canvas, shaders, sound, device tiers, loaders.
-- [Page patterns](frameworks/page-patterns-from-teardown.md): read for
-  a sticky bar, snap carousel, big numerals, collage, locale twin.
-- [Colour tokens](frameworks/colour-tokens-oklch.md): read to build
-  light and dark colours from the client's colours.
-- [Scene fallbacks and RTL](frameworks/scene-fallbacks-and-rtl.md): read
-  for no-WebGL, slow phones, reduced motion, Arabic in motion.
+- [Feasibility](frameworks/frontend-feasibility.md): read to rate cost.
+- [Open motion stack](frameworks/open-motion-stack.md): choose a motion tool.
+- [GSAP to open map](frameworks/gsap-to-open-map.md): a GSAP effect or site.
+- [Award-level techniques](frameworks/award-techniques.md): plan a 3D or
+  motion site to the owner's standard (`LEDGER.md` 4el).
+- Teardowns, technique only: [A](frameworks/award-teardown-a.md),
+  [B](frameworks/award-teardown-b.md), [C](frameworks/award-teardown-c.md):
+  what each studied site does and the open tool for it.
+- [3D asset rules](frameworks/3d-asset-rules.md): read before any 3D asset.
+- [Video-led pages](frameworks/video-led-pages.md): hero loop, scrubbed clip.
+- [Scene craft](frameworks/scene-craft-techniques.md): read before live 3D.
+- [Page patterns](frameworks/page-patterns-from-teardown.md): sticky bar, snap.
+- [Colour tokens](frameworks/colour-tokens-oklch.md): light and dark colours.
+- [Scene fallbacks and RTL](frameworks/scene-fallbacks-and-rtl.md): fallbacks.
 - [CRO page design](frameworks/cro-page-design.md): read for conversion.
 - [UX writing](frameworks/ux-writing-and-content.md): read for microcopy.
 - [AI-assisted design](frameworks/ai-assisted-design.md): read when using AI.
@@ -222,28 +222,24 @@ Frameworks:
 - [Schema, redirects](frameworks/structured-data-redirects.md): read for them.
 - [UAE commerce](frameworks/gulf-commerce.md): read for payments, COD.
 - [Auto-fix limits](frameworks/auto-fix-limits.md): read for a live change.
-- [Token governance](frameworks/token-governance.md): read for token owner,
-  review, drift, visual regression, release versions.
-- [Colour modes](frameworks/colour-modes-and-status.md): read for dark mode,
-  forced colours, colour-blind checks, status and error colours.
-- [Scroll and frames](frameworks/scroll-and-frame-budgets.md): read for
-  jank, reading a trace, budgets and fallbacks for a heavy visual.
-- [Pipeline policy](frameworks/delivery-pipeline-policy.md): read for
-  secrets, environments, preview cost and the owner of a deploy.
+- [Token governance](frameworks/token-governance.md): token owner, drift.
+- [Colour modes](frameworks/colour-modes-and-status.md): dark mode, error red.
+- [Scroll and frames](frameworks/scroll-and-frame-budgets.md): jank, traces.
+- [Pipeline policy](frameworks/delivery-pipeline-policy.md): secrets, deploys.
 
 Templates, examples, checklists, reference:
-- [Build template](templates/landing-page-build.md): read to write the build.
-- [QA template](templates/qa-report.md): read to write the qa-report.
-- [Assessment](templates/assessment-website.md): read to write one.
+- [Build template](templates/landing-page-build.md): write the build.
+- [QA template](templates/qa-report.md): write the qa-report.
+- [Assessment](templates/assessment-website.md): write one.
 - [Clinic build](examples/clinic-landing-page-build.md): a finished build.
 - [Store QA](examples/coffee-store-qa-report.md): a finished QA.
-- [Tracking repair](examples/home-care-tracking-repair.md): a tracking fix.
-- [Clinic assessment](examples/assessment-website-sahaab.md): a finished one.
+- [Tracking repair](examples/home-care-tracking-repair.md): a fix.
+- [Clinic assessment](examples/assessment-website-sahaab.md): finished.
 - [Cut-over](examples/site-migration-cutover-marsa.md): a finished plan.
-- [Pre-handoff](checklists/pre-handoff.md): read when handing a build over.
-- [Design review](checklists/design-review.md): read to review rendered work.
-- [Assessment checks](checklists/assessment-checks.md): read before handing on.
-- [Review](checklists/review.md): read to review others' builds.
+- [Pre-handoff](checklists/pre-handoff.md): handing a build over.
+- [Design review](checklists/design-review.md): rendered work.
+- [Assessment checks](checklists/assessment-checks.md): before handing on.
+- [Review](checklists/review.md): review others' builds.
 - [UAE specifics](uae.md): read for Arabic, phones, VAT, .ae.
 - [Tools](tools.md): read to check what a tool can do.
 - [Sources](sources.md): read when tracing any tag [S..].

@@ -22,6 +22,8 @@ Verified: 2026-12-13
    neighbouring colour (1.4.11). [S10][S255]
 3. Fix a failing pair by moving lightness; if the brand red cannot
    pass on dark, the dark `danger` is a lighter step of the same hue.
+   If the brand red is also the buy colour, see "When the brand colour
+   is also the danger colour" below.
 
 ## Status and error colours
 
@@ -36,6 +38,42 @@ Verified: 2026-12-13
   simulation, not a test with people; write that in the `qa-report`.
 - Error text sits next to its field, names the fix, and keeps 4.5 to 1
   on the field's own background in both themes.
+
+## When the brand colour is also the danger colour
+
+A brand red often means three things at once: the brand, "buy" on the
+main button and "danger" in error text. Fixing its contrast on a dark
+surface with a neutral text colour hides that. Instead:
+
+1. **Name the collision** in the colour note: a red buy button beside
+   red error text teaches the visitor the wrong signal, so a red
+   "Pay now" and a red "Card declined" read as the same thing.
+2. **Keep two tokens.** An error-text token per mode, picked to meet
+   contrast on its own surface, and a separate brand-action token for
+   the button. Never one token for both. Thresholds from the WCAG text
+   read: 4.5 to 1 for text, 3 to 1 for large text (18 point, or 14
+   point bold) [S270]; 3 to 1 for the visual parts of a control and its
+   states, against adjacent colours [S255].
+3. **Check the focus ring** against both surfaces it meets (the page
+   and the control) in both modes: 3 to 1 on each, drawn with
+   `outline`, not `box-shadow`. [S255]
+4. **Send the colour-pair table with ratios to the brand owner** as the
+   decision record (through the account-manager): each pair, mode,
+   foreground, background, ratio, pass or fail. The brand owner decides
+   if a distinct error hue is wanted; the developer does not choose the
+   brand's meaning alone.
+
+Invented case: Oasis Pharmacy's brand red is #C8102E. On a dark surface
+(#14161A) error text in it measures 3.1 to 1 and fails 4.5. Fix: dark
+error-text token #FF8A8F (8.0 to 1 on that surface), light token
+#A30D25 (7.9 to 1 on white); the brand-action token stays #C8102E on
+its button. Focus ring #7FB2FF is 8.4 to 1 on the page but only 2.7 to 1
+against the red button, so it sits in a 2 px gap on the page surface
+instead of touching the button. The pair table (each pair, mode and
+ratio) goes to the brand owner, with the note that the red buy button
+and the error text now differ in lightness and error text carries an
+icon and words. Ratios come from a contrast tool in Chromium, then
+the table.
 
 ## Forced colours and high contrast
 

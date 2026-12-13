@@ -57,14 +57,25 @@ that a banner makes a site compliant.
 
 1. Load the banner script first and without waiting for the tag
    manager. Done when it appears before any tag fires.
-2. Offer accept and reject with equal visual weight and Arabic and
-   English text; the banner follows the page `dir`.
+2. Offer accept and reject with equal visual weight by default [judgment]
+   and Arabic and English text; the banner follows the page `dir`.
 3. Store the choice in a first-party cookie or storage; replay it
    with an `update` before the tag manager reads state on later pages.
 4. Provide a link to change the choice from every page's footer.
 5. If Google tags will not load until the banner is answered, Google
    may be unable to verify consent and data can be lost; use consent
    mode so tags load with denied states. [S70]
+
+## Prominence of Reject
+
+Whether Reject must match Accept is a published-rules question for the
+client's legal adviser; the developer asserts no rule. Flag a weaker
+Reject to Legal with the page and the observed difference (size,
+colour, position, clicks to refuse). Write a test that records the
+clicks to accept and to refuse and fails on any difference the client
+has not agreed in writing. Cite the regulator's guidance only after
+reading it, else `[unverified]`. Full steps and an invented case:
+[consent and trust design](consent-and-trust-design.md).
 
 ## The data layer
 

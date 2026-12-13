@@ -4,32 +4,28 @@ Use when scrolling or an animation drops frames, before a page with
 parallax, a scroll scene, video or 3D goes to a client, and when a
 heavy visual needs a budget and fallbacks written before it is built.
 
-Decision rule: find the frame that missed, then name what ran in it.
-Fix that one cause, re-record, and stop when no scroll frame runs long
-on a mid-range phone. A heavy feature ships only with a written budget
-and a rung to fall to.
+Decision rule: no fix is written until a trace on a real mid-range
+phone (or, if none is held, the nearest throttled profile, labelled as
+such) shows the long task and its cause. A fix without the trace is a
+guess, even when the numbers point at a cause. Find the frame that
+missed, name what ran in it, fix that one cause, re-record, and stop
+when no scroll frame runs long. A heavy feature ships only with a
+written budget and a rung to fall to.
 
 Verified: 2026-12-13
 
-- Frame budget, and what to read in a trace: lines below.
+- Reading a trace comes first; the frame budget follows it.
 - A budget and fallback ladder for a heavy visual: from "Heavy visual".
 - A slow tap rather than a slow scroll: [vendor control](
   ../playbooks/vendor-control-slow-interaction.md).
 
-## The frame budget
-
-A 60 Hz screen refreshes 60 times a second, so the browser has about
-16.66 ms per frame; with its own overhead, your work should finish
-inside about 10 ms. [S256] At 90 Hz or 120 Hz the same sum gives about
-11 ms and 8 ms before overhead: arithmetic, not a source [judgment].
-Chromium tries to scroll on the compositor thread, so a page can
-still scroll while the main thread is busy; jank appears when scroll
-handlers, layout or paint must run on the main thread. [S256]
-
 ## Reading a trace
 
-Record in Chrome DevTools, Performance panel, on a throttled profile
-and, for a verdict, a real mid-range Android phone (say which). [S264]
+Record in Chrome DevTools, Performance panel, on a real mid-range
+Android phone for a verdict; with none, on a throttled profile, and
+write "throttled profile, not a phone" beside every number. [S264]
+Ask for the trace before touching code. Done when a trace file or its
+screenshots are attached to the ticket.
 
 1. **Find the long frames.** The Frames section shows how long each
    frame took; the FPS meter gives a live estimate. [S264] Done when
@@ -49,8 +45,38 @@ and, for a verdict, a real mid-range Android phone (say which). [S264]
    same-origin frames, not cross-origin frames or workers. [S258] A
    vendor script in the list is a [vendor-control](
    ../playbooks/vendor-control-slow-interaction.md) case.
-6. **Re-record.** One change, one new trace. Done when the range that
+6. **Write what the trace showed** before the fix: the range, the
+   widest block, the initiator and the frame times. The code change is
+   then the smallest one that removes that block.
+7. **Re-record.** One change, one new trace. Done when the range that
    failed shows no frame over budget.
+
+### What the trace must show
+
+For a scroll handler doing layout work: inside the failing range,
+frames over 16.66 ms; under each, a scroll event handler running as
+script; inside it, Recalculate styles and Layout (forced reflow) after a
+layout read such as `offsetHeight`; the initiator pointing at one line
+in that handler. Without the layout block inside the handler, the
+cause is not shown, whatever the numbers suggest.
+
+Invented read: a trace of the Pearl Optics page on a mid-range phone,
+scroll from 2 s to 4 s. Frames in that range take 34 to 52 ms. The
+widest block is a `scroll` handler of 22 ms; inside it Layout takes
+17 ms, started by reading `offsetTop` after writing `style.top`.
+Frame times and initiator are written down. Only then the fix: read
+once per frame, write with `transform`, and re-record. If the trace had
+shown a vendor script, the case would go to vendor control instead.
+
+## The frame budget
+
+A 60 Hz screen refreshes 60 times a second, so the browser has about
+16.66 ms per frame; with its own overhead, your work should finish
+inside about 10 ms. [S256] At 90 Hz or 120 Hz the same sum gives about
+11 ms and 8 ms before overhead: arithmetic, not a source [judgment].
+Chromium tries to scroll on the compositor thread, so a page can
+still scroll while the main thread is busy; jank appears when scroll
+handlers, layout or paint must run on the main thread. [S256]
 
 ## Heavy visual: budget and fallback ladder
 
@@ -74,6 +100,7 @@ and the weights in [frontend feasibility](frontend-feasibility.md).
 
 ## Failure modes
 
+- Writing the fix from the numbers and reading the trace afterwards.
 - Judging by a fast laptop: the trace passes, the phone does not.
 - Fixing the first long task seen, not the one in the failing range.
 - A scroll listener doing layout reads and writes together.
