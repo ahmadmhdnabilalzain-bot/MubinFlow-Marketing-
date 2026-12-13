@@ -101,6 +101,24 @@ per cent, a lift of nearly half. A smaller difference is noise: carry
 the angle forward as direction rather than declaring a winner on the
 first send.
 
+## When the test cannot decide
+
+Fix the decision rule before the send, in the plan: the smallest lift
+worth acting on, and what is done if the result lands inside the noise.
+
+- Inside the noise means "no evidence either way", not "no difference".
+- Then keep the control; or ship the variant that is cheaper or safer
+  if the brief says cost or risk decides. Record it as direction, not a
+  winner.
+- Next step, with its cost: a larger send; repeating the same variable
+  on the next send; pooling only sends under equal conditions (same
+  list, season, channel). Name the cost of each in time and money.
+- A list too small to test is said so before the send, with the
+  option of picking by the brief's rule and saying that it is a pick.
+
+The interval and sample arithmetic are in [test statistics](
+../../measurement/test-statistics.md); do not copy it here.
+
 ## When results are bad
 
 - Test returns "no difference": the variants were too close. Test a

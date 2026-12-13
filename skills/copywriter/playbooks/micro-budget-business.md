@@ -80,10 +80,9 @@ the customers speak. The owner releases everything.
    the next customer: [link]"), sent only to people who have chatted with
    the business, with no reward. Done when the owner can do it in
    two minutes.
-8. **Brief the native check** for each outside language: the English
-   text, the facts that must not change, the register, and what to
-   return (corrected text and a one-line confirmation). Done when the
-   cost is a line in the budget.
+8. **Outside languages are not offered** (as [UAE](../uae.md) says):
+   write none, say so in one line and tell the account manager. Done
+   when the plan names English and Arabic only.
 9. **Set the first week** in order: Profile, catalogue, ten phrases,
    review cards, flyer to print, captions begin.
 10. **Set the plan with three numbers**, each from a source the owner
@@ -140,7 +139,7 @@ not written; metrics with sources the owner can read.
 ## Output
 
 `copy-deliverable`: Profile text, captions with order, catalogue,
-flyer, phrase collection sheet, native-check brief, budget, first-week
+flyer, phrase collection sheet, budget, first-week
 order and the three-number plan.
 
 ## Failure modes
@@ -149,7 +148,7 @@ order and the three-number plan.
 - A flyer with four actions.
 - Reviews bought or invented.
 - A catalogue item with a made-up price.
-- Text in a language outside the checked set that no native has read.
+- Text in a language outside English and Arabic, which is not offered.
 
 ## Effort
 

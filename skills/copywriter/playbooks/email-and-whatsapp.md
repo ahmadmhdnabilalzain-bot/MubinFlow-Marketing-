@@ -23,6 +23,19 @@ each list, send tool.
    unsubscribe; see `compliance` ([compliance](../../compliance/SKILL.md)).
    Done when each segment has a permission note; if it lacks one,
    stop and escalate to the Account Manager.
+1a. **Check each promise against operations.** For every promise of
+   speed, hours, stock, price, eligibility or channel in the sequence,
+   compare it with the client's policy or support document. Number each
+   conflict in the change log (the "Open items" table of the
+   [template](../templates/copy-deliverable.md)) with the line, the
+   source, what differs and the safe wording. Never resolve one
+   silently, and never ship a promise the source contradicts. Words to
+   watch: "reply now", "within the hour", "24/7", "same day". Worked
+   case (invented): a template promises delivery "today" for orders
+   placed before dusk; the policy page sets the cut-off at 2 pm.
+   Conflict 1: the line, the policy page, the hours that differ,
+   safe wording "Order before 2 pm for same-day delivery". Done when
+   every promise is ticked against a source or logged.
 2. **Map the sequence.** From the `lifecycle-map`, list each message:
    trigger, delay, goal, one action. Done when no two messages share
    a goal.
