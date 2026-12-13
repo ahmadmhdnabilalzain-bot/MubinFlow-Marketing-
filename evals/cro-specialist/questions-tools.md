@@ -51,10 +51,13 @@ event.
 File: playbooks/clarity-settings.md 4
 
 ### Q7
-Which regions does Clarity's Consent Mode default apply to?
+A UAE client turns on Clarity's Consent Mode. What decides whether
+Clarity sets cookies for a UAE visitor?
 
-Expected: Visits from the EEA, UK and Switzerland, enforced from 31 October
-2025; the client's own banner governs UAE visitors.
+Expected: with Consent Mode on, Clarity sets cookies only after a valid
+consent signal; for UAE visitors that signal comes from the client's
+own consent banner and privacy notice, which the agency sets up with
+the compliance pack.
 
 File: playbooks/clarity-settings.md 3
 
