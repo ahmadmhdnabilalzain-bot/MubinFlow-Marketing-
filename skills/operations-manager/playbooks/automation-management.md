@@ -43,6 +43,16 @@ approval step (rung 3 or 4 on the
 8. Roll back: switch off, undo effects where possible, return to the
    SOP. Keep the previous version exported so rollback takes minutes.
 
+## Before activation
+
+An automation that changes spend or any live setting passes the seven
+gates in [AI agent operations](../frameworks/ai-agent-operations.md),
+"Before an agent may change spend": dry run, data-quality gate on
+inputs, step size and daily cap before the call, pace alarm, rollback
+(settings exported, restorable in minutes), a log of every change with
+its reason, demotion to level 0 on a material error. A failed gate
+stops the run; it does not only alert.
+
 ## Monitoring thresholds [judgment]
 
 - Failure rate above 2 per cent in a week: investigate.

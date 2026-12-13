@@ -40,8 +40,9 @@ aspiration, not an SLA [S83].
 3. **Triage tiers** (starting values [judgment]; calibrate on three
    months of the log):
 
-   - Tier 1, live harm (wrong or non-compliant post, site or form
-     down, account suspended, data incident): acknowledge in 30
+   - Tier 1, live harm (a wrong post or a post that breaks a stated
+     rule, site or form down, account suspended, data incident):
+     acknowledge in 30
      minutes; update every 2 hours; contain the same day.
    - Tier 2, blocks a live campaign or a date within 48 hours:
      acknowledge in 2 service hours; update in 1 working day; answer
@@ -97,8 +98,10 @@ Monthly, per client, from the log:
 - A breach that repeats twice in three months gets a change in the log
   (see [continuous improvement](../frameworks/continuous-improvement.md))
   and, if capacity is the cause, a capacity fix before the next signing.
-- Remedies (credits, extra hours) are in the contract only; operations
-  prices them and the Managing Director decides.
+- Remedies are in the contract only. We offer no credit or discount
+  (4ch, 4ea): a miss is redone within the one free revision, or priced
+  as a change order, cost sheet x 5. Operations prices; the Managing
+  Director decides.
 
 ## Set each target from the log, and name its attainment
 
@@ -140,10 +143,15 @@ A target and the percentile it came from are one number. State both.
 - Acknowledge 30 minutes and update every 2 hours for tier 1; tier 2
   acknowledge in 2 service hours (8 of 9 met).
 
-## Price the remedy before it is offered
+## What we refuse to offer: a credit clause, and the cost of one
 
-A credit clause is a cost line. Operations prices it from the log; the
-Managing Director and counsel decide.
+We offer no credit, no discount and no refund for a service miss (4ch,
+4ea). A service miss is cured by redoing the work within the one free
+revision (4ea), or priced as a change order when it is a new
+direction; the price is a new cost sheet x 5. The arithmetic below
+shows why a buyer's credit clause is declined: it is a cost line that
+Operations prices from the log so the Managing Director can say no with
+numbers. Counsel reads any clause a buyer proposes.
 
 - Expected misses a month = volume a month x (1 - attainment). Tier 3:
   46 over three months is 15.3 a month; at 85 per cent about 2.3
@@ -152,10 +160,10 @@ Managing Director and counsel decide.
   is AED 5,500; 2.3 x 5,500 is about AED 12,800 a month: 23 per cent
   of the fee. At a 48 per cent delivery margin, margin is AED 26,400, so
   the credit takes about half of it.
-- Propose a total cap (for example 10 per cent of one month's fee, AED
-  5,500) and credit as a discount on the next invoice, the sole remedy
-  for that miss. The clause, and any wording that the Arabic text
-  prevails, go to counsel [S83].
+- Do not propose a cap or a credit. The remedy is the redo inside the
+  one free revision (4ea), or a change order priced cost sheet x 5. No
+  credit or discount. A clause a buyer insists on, and any wording that
+  the Arabic text prevails, goes to counsel [S83].
 - Never write "guarantee", "99.9 per cent" or "no cap". 99.9 per cent
   availability of a 30-day month is about 43 minutes of failure a month,
   which a people-and-agents service cannot promise [S88].

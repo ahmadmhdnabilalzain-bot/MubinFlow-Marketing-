@@ -87,6 +87,8 @@ sign-off says accepted or declined, with the failed check named.
 - Managing Director (escalate): spend above limits, client at risk, ad
   account suspension, data incident, staffing, SOPs that change client
   promises. Account manager (hand to): anything a client must be told.
+- A task naming another country: decline in one line, pass to the
+  account manager; read `../uae-market/scope.md`.
 - Direct reports (hand to): project manager for schedules, owners and
   dates; web developer for site builds, tracking, speed, hosting.
 
@@ -94,10 +96,22 @@ sign-off says accepted or declined, with the failed check named.
 
 Route by task first: "switch tool", "contract renews", "notice period",
 "keeps our archive": read tool-selection, the notice and records parts;
-"left without handover", "only admin gone", "locked out of the client's
-account": read access-management, urgent recovery, then incident-response;
+"left without handover", "only admin gone", "left without notice",
+"resigned today", "last day was yesterday", "last day", "locked out of
+the client's account": read access-management, urgent recovery (revoke
+first, hand over second), then incident-response;
 new client, read confirm-resources then capacity-planning step 7;
-scope change, read scope-and-change-orders; client leaving, read
+"everyone is booked", "we are at full load", "over capacity", over 100
+per cent: capacity-planning, demand above capacity;
+"dashboard", "what should we measure", "utilisation of a shared
+designer", "load looks fine but work is late": flow-metrics (dashboard
+section) and utilisation-queues (which hours is the percentage of);
+"agent that changes budgets", "auto-adjust bids", "let the agent move
+money": ai-agent-operations, before an agent may change spend, and
+automation-management, before activation;
+scope change or "memo on margin loss", "memo", "why did margin fall",
+"explain the overrun to the MD": read scope-and-change-orders, the
+memo to the Managing Director; client leaving, read
 client-offboarding; money, read agency-financials; filing dates, read
 corporate-admin-calendar. Data, contract, freelancer or tool: read
 uae.md first, then vendors or tool governance. Buyer security form:

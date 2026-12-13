@@ -15,10 +15,11 @@ signed off by the Managing Director.
 
 1. Fix the period and the sample. Done when start and end dates and the
    item count are stated, and any missing log days are listed.
-2. Compute the flow metrics (see [flow metrics](../frameworks/flow-metrics.md)):
+2. Compute the flow metrics (see [flow metrics](../frameworks/flow-metrics.md)
+   and its [dashboard section][dash]):
    lead time, cycle time, throughput, WIP, flow efficiency, first-pass
    yield, rework rate. Done when each has n, median and 85th
-   percentile, and last period's value.
+   percentile, last period's value and its guard metric.
 3. Compute load per person and agent against the 80 per cent line (see
    [utilisation](../frameworks/utilisation-queues.md)). Done when every
    named resource has a percentage and a four-week forecast.
@@ -79,3 +80,5 @@ recommendation has a metric; no finding rests on one item.
 
 **Effort:** two to four hours of agent time and one hour of a
 person's reading.
+
+[dash]: ../frameworks/flow-metrics.md#design-a-dashboard-from-a-log

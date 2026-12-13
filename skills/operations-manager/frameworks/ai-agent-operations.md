@@ -131,6 +131,37 @@ send, and report both to the account manager.
   with dated actions [S52]. Log what was stopped; tell the manager and
   account manager at once.
 
+## Before an agent may change spend
+
+An agent that moves money (raises or lowers a budget, changes a bid,
+shifts spend between campaigns) passes every gate below, in order,
+before it runs live. Rule: a failed gate stops the agent; it does not
+alert and carry on. An alert is for a human to read later; a stop
+holds the money where it is.
+
+1. **Dry run:** the agent writes the change it intends, without
+   applying it, and the run is compared with a human-readable expected
+   change (campaign, from, to, reason). Mismatch means no live run.
+2. **Input data-quality gate:** data is fresh (stated maximum age),
+   the conversion feed has no gap, currency and time zone are stated
+   (AED, UAE time). Fail means no change this run.
+3. **Step size and daily cap,** enforced before the call, not only
+   alerted: for example no single move above the stated share of a
+   daily budget, and a cap on the total moved in a day.
+4. **Pace alarm:** spend against the expected curve for the day; alert
+   at a set share, stop at the cap.
+5. **Rollback:** the previous settings are exported and restorable in
+   minutes; test the restore once before go-live.
+6. **Log of every change** with its reason, the inputs read and the
+   gate results (see "Audit trail").
+7. **Demotion to level 0** on a material error (see "Controls that
+   stop a run").
+
+The release level, limits, owner and end date come from the standing
+release (LEDGER 4a). The performance side of the same question is in
+`skills/performance-lead/playbooks/accept-or-constrain-automation.md`
+(named only; this pack does not copy it).
+
 ## Release queue
 
 Every agent output that leaves the agency or touches a client system

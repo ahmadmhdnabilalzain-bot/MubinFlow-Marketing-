@@ -7,6 +7,9 @@ signed scope; revision rounds pass the count; a client asks for a date
 earlier than planned; margin on a client falls under the floor
 (a measure, not a price).
 
+Price is the cost sheet x 5 (4ch). Hours are a delivery plan and a burn
+measure only; they never set or discount a price.
+
 **Who owns what.** The account manager owns the client conversation and
 the `change-order` artifact (method: the account-manager pack's
 scope-change playbook and negotiation-scope framework; the Managing
@@ -17,7 +20,7 @@ rule that work does not start before the signature.
 **Inputs:** `proposal` (scope, exclusions, rounds, change control),
 `resource-confirmation`, `task-log`, the effort record (one host row
 for each finished task: `kind`, `jobRef`, `runs`, `cost`), approvals trail,
-`project-plan`, rate card, capacity table.
+`project-plan`, cost sheet, capacity table.
 
 **Output:** a creep finding with numbers, a priced change, and a hold
 or release for the work. Never contact the client; hand to the account
@@ -40,7 +43,8 @@ Weekly, per client, from the log and the effort record (read with
 `artifact_read`, `ops-review`, part `effort`):
 
 - **Burn**: hours logged to date / hours sold to date (pro rata by
-  working days). Amber at 1.10, red at 1.20 [judgment].
+  working days). Amber at 1.10, red at 1.20 [judgment]. Hours are a
+  burn measure only; they never set or discount a price (4ch).
 - **Rounds**: count review-to-rework returns per deliverable from the
   approvals trail. Over the proposal's round count is a change, whatever
   the reason; under it with rising hours is a quality problem, not
@@ -110,9 +114,12 @@ cap, a different delivery model).
 - Approvals trail: 5 of 8 articles had 3 or 4 rounds; the client's
   dispatcher and the owner reviewed in turn. Rounds, not volume, caused
   the leak: 9 extra rounds at about 1.2 hours = 10.8 of the 11 hours.
-- Price: 11 hours at AED 130 loaded = AED 1,430 cost; at the rate card
-  AED 250 = AED 2,750. Margin on the line fell from 48.0 to 28.9 per
-  cent (cost 3,900 then 5,330 against AED 7,500).
+- Price: the extra work gets a new cost sheet (the 11 hours at AED 130
+  loaded = AED 1,430 of cost, plus any tool or model spend); the client
+  price is that cost sheet x 5 (4ch), AED 7,150 for this change. The
+  hours table is the delivery plan, not the price. Margin on the line,
+  measured only, fell from 48.0 to 28.9 per cent (cost 3,900 then 5,330
+  against AED 7,500).
 - Action: a request for Urdu versions arrived in week 4; operations
   tells the project manager to hold it. The account manager gets the
   rounds table and a draft `change-order` for the Urdu versions and a
@@ -120,13 +127,46 @@ cap, a different delivery model).
   Managing Director signs. Owner and date go in the change log; review
   next month's rounds.
 
+## The memo to the Managing Director
+
+Use when margin fell, a client is over hours, or the Managing Director
+asks why. A memo that states a loss without a cause and a check cannot
+be acted on: the reader learns what happened and cannot decide
+anything. Fixed shape, one page, in this order:
+
+1. **Finding:** the number and its n (client, period, hours sold, hours
+   logged, margin before and after; items counted).
+2. **Cause:** which change was taken without an order, and in which
+   round or week. Name the approvals-trail rows, not a person.
+3. **Effect:** extra hours and AED (cost of the hours, and the price a
+   signed order would have carried, cost sheet x 5).
+4. **Prevention:** the one change to the process, with owner and date.
+   One change only, so the result can be read.
+5. **Check row:** the metric that shows it worked, its baseline, the
+   target and the read date. Same row goes in the `ops-review` change
+   log.
+6. **What we are not doing:** the options set aside and why (for
+   example, no discount, no work for free to keep the client).
+
+Worked case (invented agency, fixed fee AED 9,000 a month, 40 hours
+sold, 3 clients over). Client X: 52 hours logged, burn 1.30; 5 of 6
+deliverables had 4 rounds against 2 sold; approvals trail from three
+reviewers. Memo: finding, margin 46 per cent down to 31 per cent
+(n = 6 deliverables, one month); cause, the third and fourth rounds
+were taken on a verbal yes with no order; effect, 12 hours, AED 1,560
+cost, and AED 7,800 of work a signed order would have priced; prevention,
+from 1 next month one consolidated round from one named approver, no
+third round starts without an order, owner the project manager; check
+row, rounds per deliverable, baseline 4, target 2, read after four
+weeks; not doing, no discount and no free round. One change, one check.
+
 ## Failure modes
 
 - Apology after the work: the hours are sunk and the client now expects
   them free. Catch with the weekly burn.
 - Counting hours without rounds: the cause is lost. Always split.
 - A change priced at cost: the margin on the extra work is zero. Price
-  at the rate card, then discount as a visible decision.
+  by a new cost sheet x 5 (4ch). No discount.
 - Starting work "to keep the client happy" on a verbal yes: a verbal yes
   is not a signature (see the account-manager pack on approvals).
 

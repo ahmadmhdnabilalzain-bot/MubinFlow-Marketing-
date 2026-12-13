@@ -58,7 +58,9 @@ scenarios, shadow mode, supervised, then autonomy by the rules in
 
 Use the mover and leaver steps in access management the same day;
 hand over open tasks with a written note; keep working files in
-agency storage; reassign scheduled posts and automations.
+agency storage; reassign scheduled posts and automations. Leaver note:
+revoke now; handover is not a precondition. Access closes in the first
+hour of the exit, on any day, and the handover follows.
 
 ## Decision points
 
