@@ -161,7 +161,8 @@ Frameworks:
 - [Cinema and HDR finishing](frameworks/cinema-and-hdr-finishing.md):
   read only for a cinema master or an HDR wall (cinema job only).
 - [Arabic and bilingual](frameworks/arabic-and-bilingual.md):
-  read when text sits on the grade or versions exist in two languages.
+  read when text sits on the grade or versions exist in two languages,
+  or for an Arabic title or caption whose letters look broken.
 
 Template, examples, checklists:
 

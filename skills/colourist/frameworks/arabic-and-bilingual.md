@@ -81,6 +81,32 @@ Example, in the form to use:
 > folds stay; the peak goes from 97 to 94 or lower by a soft shoulder;
 > the cast of 6 mired is halved to about 3.
 
+## Checking Arabic title letterforms
+
+Contrast numbers and the plate do not show a broken join or an
+unjoined letter. Check the letterforms by automated read; nobody
+reads it.
+
+1. Render the graded frame at delivery size (the title as the viewer
+   gets it, after the plate and the grade).
+2. Run the OCR read-back and the shaping check (`arabic-check`), then
+   the model reader panel (`reader-panel`); see the Gulf reader's
+   [tools](../../gulf-reader/tools.md) for the readers' limits and
+   [attested usage](../../gulf-reader/frameworks/attested-usage.md)
+   for the wording.
+3. Compare the text read back with the supplied copy, letter by
+   letter, in order. Any mismatch, broken join or reversed order is
+   an open item for the Film Editor or the maker of the type, never a
+   grade move: the colourist does not redraw or edit the type.
+4. Record in the pass the tool, its version and the date, beside the
+   frame id. Where a tool is missing, write "unproved" and what would
+   settle it (the tool run on this frame). Do not substitute a person.
+
+A soft plate or a heavy grain can make a join read broken: re-run on
+the ungraded frame too. If only the graded frame fails, the grade
+caused it and the plate or grain is the colourist's to fix; if both
+fail, it is the type's.
+
 ## Title contrast, solved from the ratio
 
 The ratio is (L text + 0.05) divided by (L wall + 0.05), with L the
