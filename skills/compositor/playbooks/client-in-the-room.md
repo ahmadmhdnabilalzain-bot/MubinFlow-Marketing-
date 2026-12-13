@@ -55,7 +55,8 @@ Hold the line kindly and offer an honest option every time.
 
 1. Turn the sheet into the change list, one row per change, with kind,
    owner, hours and a due date in UAE time.
-2. Truth changes go to the Creative Director and `compliance` first.
+2. Truth changes go to the `compliance` pack first; note the open claim for the
+   account manager.
 3. Look changes are done within the rung; scope changes go back through
    the change-order route of the account manager.
 4. Update the pass version; send before and after; record who approved.

@@ -84,8 +84,9 @@ The owner quoted no automated task for this role. The default holds.
   a shot that cannot be saved; a change to the look; a missing
   generation-plan asset for paid work.
 - Film Editor (by the pass): a shot to re-cut or replace.
-- Compliance (via the Director): a mark added or removed, a likeness,
-  a claim shown, a regulated sector.
+- Compliance pack: read `../compliance/SKILL.md`; note the open claim for
+  the account manager; no person is waited for. Covers a mark added or
+  removed, a likeness, a claim shown, a regulated sector.
 
 ## Router
 
@@ -99,7 +100,11 @@ Playbooks (one per job):
 - [Clean up and remove](playbooks/clean-up-and-remove.md):
   read to take something out of a shot.
 - [Track and attach](playbooks/track-and-attach.md):
-  read when something must stay on a moving feature.
+  read when something must stay on a moving feature, to convert a
+  tolerance between frame sizes ("2 px at 1080p", "tolerance at 4K",
+  "the proxy measured", "convert the slip"), or to report a track
+  ("track report", "RMS", "drift", "jitter", "frame repeated", "how do
+  we know the track is right").
 - [Graphics over film](playbooks/graphics-over-film.md):
   read to lay type or logos over moving picture, or when a designer
   says the text "passes" a contrast check.
@@ -112,7 +117,8 @@ Playbooks (one per job):
 - [Write the composite pass](playbooks/write-the-composite-pass.md):
   read to record, measure and hand off.
 - [Brief the desk](playbooks/brief-the-desk.md): read to brief a person
-  for roto, moving clean-up or relight.
+  for roto, moving clean-up or relight, or to estimate a list of shots
+  ("estimate", "how many hours", "quote the shots", "extra round").
 - [Brief enlargement and repair](playbooks/brief-enlarge-and-repair.md):
   read to brief enlargement, added frames, a repair or a face.
 - [Accept returned work](playbooks/accept-returned-work.md): read when
@@ -141,10 +147,12 @@ Frameworks:
 - [Light, shadow, reflection](frameworks/light-shadow-reflection.md):
   read to match an insert to a plate.
 - [Perspective, scale, lens](frameworks/perspective-scale-and-lens.md):
-  read to place an insert in space.
+  read to place an insert in space, or when it "looks like a toy", "looks
+  like a model", is "miniature" or has a "tilt-shift look".
 - [Grain, sharpness, colour](frameworks/grain-sharpness-and-colour-match.md):
   read to finish a match, or when an enlarged still has a glowing
-  halo from sharpening.
+  halo from sharpening; a toy-like insert goes to the perspective
+  framework.
 - [Alpha, colour, bit depth](frameworks/alpha-colour-and-bit-depth.md):
   read when files pass between tools.
 - [Enlargement and frames](frameworks/enlargement-and-added-frames.md):

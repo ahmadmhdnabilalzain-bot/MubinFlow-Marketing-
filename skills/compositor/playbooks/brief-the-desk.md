@@ -10,6 +10,9 @@ shot is marked `held for machine check`. This playbook writes the brief that
 person (a desk compositor, in house or freelance, found by the Creative
 Director) works from. You cannot do the desk work and say so in the pass.
 
+Nothing else in the film waits for the desk: the pass row stays `held
+for machine check` and the rest ships.
+
 ## Order of work
 
 1. Confirm the rung first ([when not to composite](when-not-to-composite.md)):
@@ -117,6 +120,47 @@ neighbours match at the cut; skin tone moves by less than a delta E
 
 Hours [judgment]: painted edge light on a cut-out 1 to 2; relight of a
 moving person 4 to 8, or a new shot.
+
+## Estimating a list of shots
+
+Use this when a brief hands you several shots and asks for hours or a
+quote. The hours below are your internal measure and never the price.
+
+1. **Tier by what the work demands, not by the label the brief
+   gave.** Easy: a still patch, a static graphic. Medium: a moving
+   removal, a roto of a clean subject. Hard: the thing moves in a
+   way the patch must follow (rotates, reflects, crosses a hand or
+   face), hair, glass, occlusion. A removal of something that
+   rotates or reflects is hard even if the brief says easy. Say
+   which fact moved the tier. [judgment]
+2. **Hours per 5 s from the tables above**, scaled by duration
+   (seconds / 5) and rounded up to a whole hour. A hard removal is
+   priced from the 4 to 8 row. [judgment]
+3. **List exclusions and assumptions:** what is not in the hours
+   (grade, new takes, clean plates not supplied), the frame size, the
+   frame rate.
+4. **Give a range, not a point:** the sum of the low ends to the sum
+   of the high ends.
+5. **Review rounds.** One free revision on clear, workable feedback
+   within the signed brief (4ea; the wording is in the account
+   manager's [standalone orders](
+   ../../account-manager/playbooks/standalone-service-orders.md)). A
+   later round, a new direction, or feedback that is really rework
+   is a change order, priced from the cost sheet x 5 (4ch), paid
+   first, raised with the account manager with the reason. Never
+   price a round as a percentage of the hours: hours are your
+   internal measure, never the price (4ch).
+
+Worked case (invented): six shots. A 5 s still patch (1 to 2 h); a
+5 s moving cable removal (2 to 6 h); an 8 s removal of a crew
+reflection from a glass shopfront, labelled "easy" by the brief: it
+reflects, so hard, 4 to 8 per 5 s x 8 / 5 = 6.4 to 12.8, so 7 to 13
+h; a 5 s clean roto (2 to 4 h); a 10 s hair roto on a busy plate (4
+to 8 x 2 = 8 to 16 h); a 5 s still patch (1 to 2 h). Total 21 to 43
+h, assumptions listed. The client asks for a third round after one
+free revision: the free one is spent, so rounds two and three are
+change orders at the cost sheet x 5, paid first, through the account
+manager.
 
 ## Worked example (Rimal Roastery)
 

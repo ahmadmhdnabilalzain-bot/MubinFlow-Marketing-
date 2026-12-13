@@ -72,9 +72,10 @@ data", or that a trailer or film carry no AI label. The Compositor
 never strips a manifest, a watermark or generated-image metadata, and
 never asks a desk person to.
 
-1. Reply the same day, kindly and in one line: the request goes to
-   Compliance through the Creative Director; nothing is stripped
-   meanwhile.
+1. Reply the same day, kindly and in one line: the compliance
+   pack is read, the open claim is noted for the account manager and
+   no person is waited for;
+   nothing is stripped meanwhile.
 2. Say what is known: the state of each output is "Not known" until a
    verifier reads the file. Do not say "kept" or "removed" unread.
 3. Separate three things the client may mean: (a) personal data in the

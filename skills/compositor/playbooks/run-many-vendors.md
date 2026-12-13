@@ -20,7 +20,13 @@ checks every return and reports to the Creative Director. Read after
    and background shot: a crop, a hold or another take; then a
    composite. Shots that fall to a crop or to no work come out of the
    quote. Count them.
-3. Check each quote for sense: price per shot is quote / shots. If
+3. Tier by what the work demands, not by the brief's label: a removal
+   of something that rotates or reflects is hard. Scale hours by
+   duration. Review rounds: one free revision on clear, workable
+   feedback (4ea); later rounds are change orders priced from the
+   cost sheet x 5 (4ch), paid first; hours are never the price (see
+   [estimating a list of shots](brief-the-desk.md)).
+4. Check each quote for sense: price per shot is quote / shots. If
    the background price per shot is more than half the mid price per
    shot, the background is over-priced for clean-up.
 
