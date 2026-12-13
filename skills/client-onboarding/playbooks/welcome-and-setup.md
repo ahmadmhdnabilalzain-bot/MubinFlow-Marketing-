@@ -25,9 +25,13 @@ client's release or sent through the account manager.
    copied. Content: what happens next, the three things we need, the
    date the set-up should be done by. Done when it is in the inbox in
    the client's preferred language(s).
-2. Day 0, second message: the access list with each platform's click
-   path and the line "we never ask for passwords". Done when each
-   platform has steps.
+2. Day 0, second message: for a package that needs access, the
+   Connect button for each platform and the line "we never ask for
+   passwords". A content-package client gets no access message; say
+   instead that the agency makes the posts and reels, the client
+   downloads them as one zip once paid, and the agency does not post.
+   Done when each platform has its Connect step, or the content
+   client has the no-posting line.
 3. Day 1: the draft brief for factual confirmation on the intake
    screen, and two warm-up questions in the same message ("what would
    make this a success by day 90", "what would worry you"), answered
@@ -52,10 +56,12 @@ each step with the time it takes and what it ends with.
 2. Terms: accept the terms of service. Ends with acceptance on record.
 3. Set-up, budgets: set the content creating budget and the boosting
    and others budget. Ends with a figure and a cap for each.
-4. Link: link each platform the client ticked, on the platform's own
-   page. Ends with each linked or blocked, with a reason.
-5. Set-up, access: confirm access for each item on the checklist. Ends
-   with each row granted, dated or blocked.
+4. Link: press Connect for each platform the client ticked, say yes
+   on the platform's own page and pick the assets. Ends with each
+   connected or blocked, with a reason. Skipped for the content
+   package.
+5. Set-up, access: confirm each connected item on the checklist. Ends
+   with each row connected, dated or blocked.
 6. Set-up, brand sheet: confirm the client's brand sheet. Ends with
    the sheet confirmed or corrected.
 7. Dates: read the first 14 days and the decision points (day 14, 30,

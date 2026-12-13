@@ -19,8 +19,9 @@ policy and follow-up items cannot be waived.
 ## Account and signal hygiene (must pass for Meta)
 
 - [ ] Business portfolio, ad account, Page and dataset sit under the
-  client's own business; billing is the client's; partner access is
-  shared, not password-sharing.
+  client's own business; billing is the client's; access came from
+  the client's Connect and yes, never a partner add, admin invite or
+  shared login.
 - [ ] Two-factor sign-in is on for every admin; roles are least
   privilege; the domain is verified.
 - [ ] The optimisation event is the deepest one that fires often

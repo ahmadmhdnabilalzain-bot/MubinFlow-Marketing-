@@ -6,6 +6,12 @@ A new DM, a private reply to a comment, a WhatsApp message, or an ad
 that sends people to a chat. Output: `engagement-log` entries and
 hand-offs to the client's booking or sales system.
 
+Owner rule: the agency never answers DMs or WhatsApp. It directs
+people to the client's booking link or WhatsApp, and it replies to
+comments only if the client said yes, within the details the client
+confirmed; a general comment ("great video") needs no reply. The
+steps below are for the client's own team to follow.
+
 ## Inputs
 
 `community-rules`, FAQ, price and slot rules, booking system access,

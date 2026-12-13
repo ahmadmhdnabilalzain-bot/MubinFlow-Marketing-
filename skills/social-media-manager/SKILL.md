@@ -121,6 +121,8 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Monthly calendar](playbooks/monthly-calendar.md): read to build the month.
 - [Video brief](playbooks/video-brief.md): read to brief a reel or short.
 - [Schedule and publish](playbooks/schedule-and-publish.md): read to publish.
+- [Content package hand-off](playbooks/content-package-handoff.md): read
+  to pack the zip.
 - [Sign-off workflow](playbooks/signoff-workflow.md): read before going live.
 - [Community management](playbooks/community-management.md): read to moderate.
 - [Inbox and DMs](playbooks/inbox-and-dms.md): read for messages.

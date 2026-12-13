@@ -116,8 +116,8 @@ week, including a weekend or a public holiday):
 2. Record the time and the assets: id, platform, who is listed, daily
    spend, and what is scheduled. Done when one list exists.
 3. Account Manager reaches the client's authorised person the same day
-   (Operations never contacts a client) with one ask: "add us as an
-   admin from your own login", or, if no admin of theirs exists, they
+   (Operations never contacts a client) with one ask: "press Connect
+   in the app and say yes", or, if no admin of theirs exists, they
    open a request with the platform as the owner of the business.
 4. Spend: the Performance Lead pauses only where its own channel
    access works. If nobody on our side can reach the account, the
@@ -142,8 +142,8 @@ Worked case (invented). A freelancer who is sole admin of a client's
 page stops answering on a Friday at 18:00. The weekend follows. Plan:
 18:30 close our side (sessions, tokens, rotate the shared secrets, list
 the scheduler posts on their token); 19:00 write the asset list; the
-Account Manager asks the client's owner to add us as admin from their
-own login; the scheduler is reconnected on a new token only when a
+Account Manager asks the client's owner to press Connect in the
+app; the scheduler is reconnected on a new token only when a
 second admin exists, so scheduled posts get a manual weekend check by a
 named person. The handover message to the freelancer goes after 19:00.
 Monday is not the start of this plan; it is the review of it.

@@ -26,8 +26,15 @@ creative that worked; audiences already tested; how leads are
 followed up; who approves creative.
 SEO: pages that bring customers today; terms you want to own; site
 platform and who edits it; Arabic version status; past migrations.
-Social media: tone examples; what staff can appear on camera; content
-you can show; approval needed per post; comments and message handling.
+Social media content package: tone examples; what staff can appear on
+camera; content you can show; any special offer this month and its
+price; approval needed per post. No account is connected and the
+agency does not post.
+Social media campaigns package: something in mind to promote, else the
+agency picks the post or reel and the aim; booking through Instagram
+or WhatsApp, so the right link goes on each reel; reply to comments
+(yes or no) and, if yes, which details may be confirmed, such as the
+location. The agency never answers DMs or WhatsApp.
 Email and CRM: size and source of the list; consent record; platform;
 what is sent today; unsubscribe handling; segments known.
 Web and CRO: where visitors leave (if known); form length; booking

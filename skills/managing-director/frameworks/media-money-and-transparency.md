@@ -126,8 +126,8 @@ treatment later than the money arrives is a disclosure failure.
 ## Worked mini-example
 
 Rimal Roastery (fictional) spends AED 35,000 a month on Meta. The agency
-sets up the ad account inside the client's Business Manager, adds
-agency users as partners, and the client's card is on the account. The
+has the client connect its own ad account with one click,
+and the client's card is on the account. The
 agency invoices AED 9,500 in fees. When the client's card fails, ads
 pause; the agency tells Omar the same day. The agency lent nothing.
 
