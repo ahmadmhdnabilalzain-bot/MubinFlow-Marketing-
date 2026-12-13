@@ -35,6 +35,15 @@ agency picks the post or reel and the aim; booking through Instagram
 or WhatsApp, so the right link goes on each reel; reply to comments
 (yes or no) and, if yes, which details may be confirmed, such as the
 location. The agency never answers DMs or WhatsApp.
+Social media scheduling (the agency posts the client's content):
+which platforms; is the content the agency's package or the client's
+own files; who releases each month's grid; reply to comments (yes or
+no, as for campaigns); the connection allows posting only. Stated as
+straight questions, never an open chat (LEDGER 4gj, 4gq).
+All in one (SEO, website, scheduling, content, campaigns): answer the
+question of each of its services above, once. All in one plus full
+rework (all in one plus logo and brand identity, a full rebrand): add
+the logo and identity questions; what stays of the current brand.
 Email and CRM: size and source of the list; consent record; platform;
 what is sent today; unsubscribe handling; segments known.
 Web and CRO: where visitors leave (if known); form length; booking

@@ -52,6 +52,12 @@ Re-map to the UAE week: the weekend is Saturday and Sunday (Friday is
 a half day). Use it only as a hypothesis for the first two weeks, then
 replace it with the account's own data.
 
+## Posting for a client's own content
+
+The [scheduling service](../playbooks/scheduling-service.md) uses
+these as its starting hours (add S190, Buffer 2026, read 2026-12-13)
+until the account has four weeks of its own insights.
+
 ## Worked mini-example
 
 Rimal Roastery, 62 posts in 90 days. Reach per follower median 4.1%.

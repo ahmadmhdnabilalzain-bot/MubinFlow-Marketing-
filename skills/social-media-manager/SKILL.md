@@ -123,6 +123,8 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Schedule and publish](playbooks/schedule-and-publish.md): read to publish.
 - [Content package hand-off](playbooks/content-package-handoff.md): read
   to pack the zip.
+- [Scheduling service](playbooks/scheduling-service.md): read when a
+  client asks the agency to post its content; posting rights only.
 - [Sign-off workflow](playbooks/signoff-workflow.md): read before going live.
 - [Community management](playbooks/community-management.md): read to moderate.
 - [Inbox and DMs](playbooks/inbox-and-dms.md): read for messages.

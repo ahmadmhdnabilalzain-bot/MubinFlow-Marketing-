@@ -124,7 +124,8 @@ Playbooks:
   a request for another country goes to [uae](uae.md), "Another country",
   and [scope](../uae-market/scope.md): one line of decline, no option.
 - [Standalone service orders](playbooks/standalone-service-orders.md): read
-  for an inquiry, the terms, the payment and the one revision.
+  for the service list (scheduling, all in one, all in one plus full
+  rework), an inquiry, the terms, the payment and the one revision.
 - [Monthly report review](playbooks/monthly-report.md): read for a report.
 - [Account health and growth](playbooks/account-health.md): read monthly, before
   a QBR, renewal or upsell.

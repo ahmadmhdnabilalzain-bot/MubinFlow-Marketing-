@@ -26,7 +26,8 @@ One block per platform:
 - Platform and asset (page, ad account, property, store, domain).
 - Owner of record (client entity; never the agency or an employee).
 - Method: Connect (the platform's own consent page; the default) |
-  none (content package, no account connected). Where the app has no
+  Connect, posting only (scheduling service) | none (content package,
+  no account connected). Where the app has no
   Connect button yet, the platform's own named-user route, signed off
   by the account manager; never a partner add, an admin invite or a
   shared login for Meta.

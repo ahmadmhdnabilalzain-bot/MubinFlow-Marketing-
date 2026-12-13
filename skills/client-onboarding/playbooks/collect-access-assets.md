@@ -8,7 +8,8 @@ social accounts and say plainly that the agency does not post. For the
 on the `link` screen, says yes on the platform's own page and picks
 the assets; `setup` confirms the result against the access checklist.
 The client is never asked to add a partner, invite an admin, open
-Business Manager or share a login.
+Business Manager or share a login. For the **scheduling** service the
+Connect asks for posting rights only (see the access models).
 
 Inputs: the intake's list of accounts that exist; the
 [platform access models](../frameworks/platform-access-models.md).

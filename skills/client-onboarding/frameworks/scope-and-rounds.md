@@ -17,7 +17,10 @@ and report differences.
 media is two packages: content (posts and reels, delivered as one zip
 once paid; the agency does not post) and campaigns (the client
 connects its accounts; the agency sets the profile and runs the
-campaigns; ad spend stays on the client's own ad account).
+campaigns; ad spend stays on the client's own ad account). Posting is
+its own service, scheduling (posting rights only). All in one is SEO,
+website, scheduling, content and campaigns; all in one plus full
+rework adds logo and brand identity.
 - Refuses to settle a mismatch in a message. A difference goes to the
   account manager with the quoted lines from each document.
 - Never reads a client's "just one more thing" as agreement; it is a
