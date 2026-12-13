@@ -82,7 +82,17 @@ is version 12, 65 modules, 0.34 mm.
 In a stitched booklet each folded sheet has two leaves, four pages
 [S61]. The middle sheets push out at the fore edge, and the flush trim
 takes it off their outside margin [S61].
-1. Sheets: total pages, cover included, divided by 4. Done when it
+0. Read the unit. A caliper may be quoted per leaf, per sheet or per
+   page. A leaf is one sheet of paper with two pages (front and back);
+   a folded sheet has two leaves and four pages. Write every reading
+   with its sum: per leaf, c is the leaf; per folded sheet, the leaf is
+   c / 2; per page, the leaf is 2c. If the stem or the printer does not
+   say, show all the results, say which one the printer's own stock
+   sheet supports, and ask the account manager to confirm with the
+   printer before the margin is fixed [judgment].
+1. Sheets: total pages, cover included, divided by 4. A count not
+   divisible by 4 is rounded up to the next multiple and the blank
+   pages are named (step 6 of the catalogue grid above). Done when it
    is a whole number.
 2. Creep at the innermost sheet = (sheets - 1) x the caliper of one
    leaf of the text stock [judgment]. It reproduces the printer's
@@ -93,6 +103,14 @@ takes it off their outside margin [S61].
    the pages, and a shift by you stacks on top [S61]. Use the sum to
    check the outside margin: it must exceed creep by 3 mm or more
    [judgment]; 6 mm live margin is the pack's default.
+Worked, ambiguous unit (fictional): "caliper 0.12 mm", 22 pages, no
+cover. Round 22 up to 24: 2 blank pages, 6 sheets, 5 steps inward.
+- Per leaf: creep = 5 x 0.12 = 0.60 mm; margin needed 3.6 mm.
+- Per folded sheet (leaf 0.06): 5 x 0.06 = 0.30 mm; margin 3.3 mm.
+- Per page (leaf 0.24): 5 x 0.24 = 1.20 mm; margin 4.2 mm.
+The 6 mm default holds in all three, so the sum does not block the
+layout; the answer still names the reading used and asks for the
+printer's confirmation.
 Worked (fictional): 24 pages plus a 4-page cover on the same 150 gsm
 stock, printer's caliper 0.15 mm a leaf. 28 / 4 = 7 sheets.
 Creep = 6 x 0.15 = 0.9 mm. Margin needed 3.9 mm; the 6 mm default holds.

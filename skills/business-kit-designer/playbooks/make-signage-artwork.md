@@ -26,7 +26,9 @@ authority notes.
    first and the direction of travel; both languages must read
    correctly from outside. Phone numbers keep Western digits in both
    languages unless the client says otherwise. Done when a mock-up of
-   each side is checked by two people.
+   each side is checked by script and by the automated read (the render
+   at distance size read by model readers, [panel](make-the-business-card.md);
+   text compared character by character).
 5. Wording and trade name on a shop or street sign may need an
    authority's approval before fitting; the rule differs by emirate.
    Mark it `to confirm` and ask the client to check with their landlord

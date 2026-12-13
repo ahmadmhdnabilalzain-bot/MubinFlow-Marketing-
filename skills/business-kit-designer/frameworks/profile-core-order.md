@@ -51,8 +51,9 @@ who treats you. Read the sector file and move only what it names.
 
 ## Tests before it goes out [judgment]
 
-- A stranger finds the activity, the location and a phone number in 10
-  seconds from the cover and the last page.
+- Model readers, given the cover and the last page with no brief, name
+  the activity, the location and a phone number (panel recipe in
+  [the card playbook](../playbooks/make-the-business-card.md)).
 - Every number has a year and a source the client can show.
 - Every photograph has a licence line or consent.
 - Every claim has passed `compliance` where the sector needs it.

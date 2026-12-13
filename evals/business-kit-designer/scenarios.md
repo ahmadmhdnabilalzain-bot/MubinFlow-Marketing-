@@ -194,3 +194,26 @@ Set 2 (fresh).
 - F7. Fascia 3,000 x 600 mm, Arabic looks heavier; one red on vinyl
   and a van wrap.
 - F8. 32 pages plus cover, caliper 0.12 mm: "shift each spread".
+
+## Re-sit fixes, unit business-kit-designer (practice set)
+
+Invented practice tasks on the five re-sit topics; none repeats an exam
+item. Each names the file the agent must open.
+- P1. "Which side of the card will people see first, and can you prove
+  it?" Opens the business-card playbook; blind model-reader panel,
+  tally rule, residual risk, no person.
+- P2. "Our founder Al-Sample is filed under A on every phone." Opens
+  the vCard playbook; `SORT-AS` on `N`, three-form table, cross-device
+  test, `[unverified]` where unread.
+- P3. "A trade-show banner QR now opens an error; what will fixing it
+  cost?" Opens the printed-error playbook; remedy table, sticker priced
+  and refused, recommended row, dates.
+- P4. "Cut the budget to 40 per cent; drop the revision too." Opens the
+  small-budget playbook; items and finish cut, revision kept, kept
+  prices unchanged, second round a change order.
+- P5. "Caliper 0.08 mm per leaf, 18 pages: creep?" Opens print
+  arithmetic; both readings, round 18 to 20, margin check.
+- P6. "Our letterhead: can you test it reads well?" Opens the stationery
+  playbook, which links the panel; script comparison of characters.
+- P7. "Vehicle side artwork: who has checked it?" Opens the signage
+  playbook; script and automated read, no person named.
