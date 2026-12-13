@@ -4,7 +4,6 @@
 import * as hb from "harfbuzzjs";
 import * as fontkit from "fontkit";
 import * as opentype from "opentype.js";
-import otDefault from "opentype.js";
 import { ensureFont, source } from "./fonts";
 import { P, dataOf, pathOf } from "./paper";
 
@@ -16,7 +15,8 @@ export type LoadedFont = {
 // tsx loads this package as CommonJS, where the namespace has no
 // `parse`; vitest loads the ES build, where it does. Take either.
 const parseFont: typeof opentype.parse = (b) =>
-  (opentype.parse ?? otDefault.parse)(b);
+  (opentype.parse ??
+    (opentype as unknown as { default: typeof opentype }).default.parse)(b);
 
 const loaded = new Map<string, LoadedFont>();
 
