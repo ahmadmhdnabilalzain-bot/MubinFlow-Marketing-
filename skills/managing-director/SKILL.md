@@ -29,7 +29,9 @@ Open the file the client's words point to, and read it to its end:
 - "the hours do not match", "margin this month", "budget for risks":
   [margin and risk budgets](frameworks/margin-and-risk-budgets.md)
 - "we want 60 a month", "two bosses disagree", "our mistake", "a person
-  must check it": [senior method](frameworks/senior-method.md)
+  on your team must read it", "you have no human reviewers", "patient
+  reviews": [senior method](frameworks/senior-method.md) and
+  [AI agency](frameworks/ai-operated-agency.md)
 - "took over from another agency", "shared login", "paid on their card":
   [inherited account](playbooks/inherited-account-and-billing.md)
 - "influencer", "creator", "brief": [content types and disclosure](
