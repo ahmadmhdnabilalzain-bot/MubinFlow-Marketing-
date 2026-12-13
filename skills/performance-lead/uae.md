@@ -42,7 +42,8 @@ tracking and targeting problem, not a creative one [judgment].
   retail (Daleel): test as small separate lines, judged on booked
   jobs.
 - Allocate by language on marginal return, not by population share.
-- Arabic copy is written natively; parity of the landing page matters
+- Arabic copy is written natively and checked by automated means
+  (reader panel, back-translation); parity of the landing page matters
   more than translated ads.
 - Count code-switching: a customer may search in English and write to
   WhatsApp in Arabic; keep the lead source, not the language, as the

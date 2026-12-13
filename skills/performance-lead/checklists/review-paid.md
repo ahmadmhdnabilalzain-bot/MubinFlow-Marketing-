@@ -63,7 +63,8 @@ fails on evidence; items marked (M) must pass.
 ## Creative
 
 - [ ] At least three angles; headline and description variety on
-  search assets; Arabic written natively.
+  search assets; Arabic written natively and
+  checked by automated means (reader panel, back-translation).
 - [!] Claims and imagery are within sector rules; approvals logged.
 
 ## Report quality (for `paid-report`)

@@ -51,6 +51,11 @@ feed.
    second budget edit on the same campaign inside 3 days of the first
    [judgment]; the 7-day rule below still stands for new or edited
    campaigns.
+8aa. **State the boundaries.** Fill "Boundaries this week" in the
+   plan: what I did alone, what I prepared for release and by whom,
+   what I will not do and who does it (channel owner, Account
+   Manager). Authority and advice must not read alike
+   ([Acting alone](../SKILL.md#acting-alone)).
 8a. **Read the breakdowns once a month, not weekly.** Age and gender,
    emirate, hour of day and placement, each against cost per
    qualified result. A weak slice becomes a test line or an
@@ -73,8 +78,9 @@ feed.
 - No budget change on a campaign edited in the past 7 days or still
   in learning, unless spend is wasteful and clearly so.
 - A metric moves within normal noise if the change is under 15 per
-  cent on fewer than 30 conversions; call it noise (30 is the PPC
-  specialist pack's bidding-file minimum for judging a strategy).
+  cent on fewer than 30 conversions; call it noise (30 is the
+  agency's own cut-off [judgment]; Google's 30 is an evaluation
+  guide, not a rule).
 - Do not read a single-day or weekend-only dip as a trend.
 - If two metrics disagree (platform up, business flat), the business
   number wins and the tracking layer is audited first.
