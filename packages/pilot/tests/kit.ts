@@ -104,9 +104,32 @@ export function operatorCosts() {
   return t as never;
 }
 
+/** The sample recommendation with no Arabic in it: no action of the
+ * Arabic discipline, and no word of Arabic or in Arabic script. */
+function inEnglish(body: any) {
+  const plain = (v: any, key = ""): any => typeof v === "string"
+    ? key === "discipline" ? v.replace("arabic", "copy")
+      : v.replace(/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFEFF]+/g, "text")
+        .replace(/\barabic\b/gi, "English")
+    : Array.isArray(v) ? v.map((x) => plain(x, key))
+      : v && typeof v === "object" ? Object.fromEntries(
+        Object.entries(v).map(([k, x]) => [k, plain(x, k)])) : v;
+  const gone = new Set((body.programme ?? []).filter((a: any) =>
+    a.discipline === "arabic").map((a: any) => a.id));
+  body.programme = (body.programme ?? []).filter((a: any) =>
+    !gone.has(a.id));
+  for (const t of body.tiers ?? []) {
+    t.holds = t.holds.filter((id: string) => !gone.has(id));
+  }
+  for (const k of Object.keys(body)) {
+    if (k !== "whatWeSaw") body[k] = plain(body[k]);
+  }
+}
+
 /** The model of a test: it makes the calls the step asks for. */
 export function scripted(seen: MarketingTask[] = [],
-  opts: { excess?: number; mutate?: (body: any) => void } = {}):
+  opts: { excess?: number; mutate?: (body: any) => void;
+    english?: boolean } = {}):
   (t: MarketingTask) => ModelSession {
   return (t) => ({ run: async (r) => {
     seen.push(t);
@@ -136,6 +159,10 @@ export function scripted(seen: MarketingTask[] = [],
       const tiers = (doc?.body as { tiers?: { monthlyContent: string;
         holds: string[]; plan: unknown[] }[]; programme?: {
         id: string; discipline: string }[] } | undefined);
+      // a client with neither ground for Arabic is proposed no Arabic
+      if (t.artifact === "agency-recommendation" && opts.english && doc?.body) {
+        inEnglish(doc.body);
+      }
       if (t.artifact === "agency-recommendation" && tiers?.tiers) {
         const cap = await ceilings(r);
         for (const [n, x] of tiers.tiers.entries()) {

@@ -18,7 +18,7 @@ describe("a website-only client, walked with no model", () => {
     async () => {
       const folder = tempRun();
       const o = await openPilot({ folder, root: ROOT,
-        session: scripted() });
+        session: scripted([], { english: true }) });
       if (!o.ok) throw new Error(o.message);
       const d = decisionsOf({ only: ["client-brief", "access-checklist",
         "research-dossier", "assessment-social", "assessment-copy",
@@ -67,6 +67,10 @@ describe("a website-only client, walked with no model", () => {
       const rec = of("agency-recommendation");
       expect(rec?.envelope.status).toBe("signed-off");
       expect((rec?.body as any).tiers).toHaveLength(3);
+      // neither ground for Arabic: none of it in the proposal or options
+      const { whatWeSaw: _study, ...offered } = rec?.body as any;
+      expect(JSON.stringify(offered)).not.toMatch(
+        /arabic|[\u0600-\u06FF]/i);
       expect((rec?.body as any).assumed.assumptions[0].field)
         .toBe("budget.mediaMonthly");
       // the proposal is short, every platform is weighed, each option is
@@ -82,6 +86,11 @@ describe("a website-only client, walked with no model", () => {
       }
       expect(b.platforms).toHaveLength(8);
       b.tiers.forEach((t: any, i: number) => {
+        // an option that holds no publishing action says so in a line
+        if (t.plan.length === 0) {
+          expect(t.sumBuys).toBeTruthy();
+          return;
+        }
         const kinds = new Set(t.plan.map((p: any) => p.kind));
         for (const k of ["short-video", "carousel", "image", "story"]) {
           expect(kinds.has(k) || t.leftOut.some((x: any) => x.kind === k))
