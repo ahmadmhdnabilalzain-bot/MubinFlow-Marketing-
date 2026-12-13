@@ -34,6 +34,13 @@ job is not on the list, name the decision the number will change.
   later-use measure from the app pack's reading, not the install.
 - Enquiries or sales: cost per qualified enquiry or order; guardrail:
   the rate at which they close.
+- Filling seats or places (a class, an event): cost per booked seat
+  against the seats left; guardrail: the rate of enquiries booking.
+- Sign-ups (a newsletter, a list): cost per confirmed sign-up;
+  guardrail: first-month unsubscribes.
+- No-shows: social rarely moves them alone; the primary is the
+  practice's own no-show rate from its booking system, with reminder
+  opens as a guardrail.
 - Done when the report's headline is that metric, not views.
 
 ## Restate a view count like for like

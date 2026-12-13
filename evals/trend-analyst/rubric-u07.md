@@ -38,3 +38,17 @@ by hour or owner).
 - Right file: series-join-and-post-mortem.md.
 - Senior tells: Peak sign (five or more accounts), Friday half day, pass or
   calendar, say why.
+
+## Results
+
+Round 1 (before, cases 1 to 4): right file 3 of 4, line used 1 of 4,
+answer complete 1 of 4. Misses: no method for a series with two
+changes and an unequal window; no fund rule; a rival move had no
+route.
+
+Round 2 (after, cases 1 to 6, two fresh): right file 6 of 6, line
+used 6 of 6, answer complete 6 of 6.
+
+Test agent: Sonnet in-session subagent given only its agent file and
+the packs it lists. Worked cases in the new files were replaced with
+different figures after round 2 and not re-run.

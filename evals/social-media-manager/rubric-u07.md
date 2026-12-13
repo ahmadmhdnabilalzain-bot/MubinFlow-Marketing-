@@ -45,3 +45,17 @@ by hour or owner).
 
 - Right file: social-metrics.md.
 - Senior tells: Job mapping; 2.4 is not a like-for-like gain.
+
+## Results
+
+Round 1 (before, cases 1 to 4): right file 3 of 4, line used 1 of 4,
+answer complete 1 of 4. Misses: the ladder and the matrix disagreed on
+an illness report; no job-to-metric map; no like-for-like rule for the
+views label; no urgent rival-move method.
+
+Round 2 (after, cases 1 to 7, three fresh): right file 7 of 7, line
+used 7 of 7, answer complete 7 of 7.
+
+Test agent: Sonnet in-session subagent given only its agent file and
+the packs it lists. Worked cases in the new files were replaced with
+different figures after round 2 and not re-run.

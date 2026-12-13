@@ -39,15 +39,14 @@ others: the raw ratio is not a finding. Do these in order.
 6. **Call it** with the figure that would change the call and a "by"
    hour for the re-read, in Gulf time.
 
-Worked case, Bahar Tea House, "iced karak": weeks 1 to 3 read 120,
-130, 150 (mean 133); weeks 4 and 5 read 480 and 520, but the query
-gained an Arabic spelling and the platform changed sampling in
-week 4, and week 5 ran 9 days. Per day: week 5 is 57.8 against a
-base of 19 a day, a raw ratio of 3.0, not 3.9. The query change and
-the sampling change share a date, so the lowest honest ratio is not
-known. Call: `watch`; re-run the new query over weeks 1 to 3 by Mon
-14:00 Gulf; ride only if the like-for-like ratio is 2.0 or more and
-a second kind agrees.
+Worked case, Bahar Tea House, "cold brew": weeks 1 to 4 read 80, 85,
+90, 83 (mean 84.5, 12.1 a day); weeks 5 and 6 read 210 and 190, but
+the query gained an Arabic spelling and the platform changed sampling
+in week 5, and week 6 ran 10 days. Per day: week 6 is 19 against 12.1,
+a raw ratio of 1.6, not 2.25. The two changes share a date, so the
+lowest honest ratio is not known. Call: `watch`; re-run the new query
+over weeks 1 to 4 by Mon 14:00 Gulf; ride only if the like-for-like
+ratio is 2.0 or more and a second kind agrees.
 
 ## Time the join
 
@@ -67,11 +66,14 @@ Join where the expected gain beats the cost of being late.
    say what the client must release and by when. It is the client's
    decision; recommend `pass` unless the release is already in hand.
 
-Worked case: a sound, 3, 11, 40 posts on three days. Growth is about
-3.6 times a day, so the day-3 count may be Peak within 48 hours. A
-make chain of 2 days plus a 1-day approval ends after the window:
-`pass`, re-look Mon 10:00 Gulf for a format spin-off with a cleared
-sound.
+Worked case, Lamsa Furniture: a sound seen Wed 09:00 at 6 posts, up
+from 2 a day earlier (about 3 times a day, two accounts the client
+follows, none the field's leaders). Stage Rise. Row and screen to 12:00,
+a still from a template 6 hours (Wed 12:00 to 18:00), check 4 hours
+(Thu 09:00 to 13:00): `ride`, by Thu 13:00 Gulf, sound
+cleared for paid use or a substitute named. Had it been seen on Thu
+14:00 the make would meet Friday's half day and the by hour would fall
+on Monday; if that is past the window end, `pass`.
 
 ## Post-mortem and the fund
 
@@ -86,15 +88,16 @@ sound.
    weak hook or pace (a craft miss). One ride proves nothing about a
    type; retire or widen only on three of a kind.
 4. **The fund decision.** Release a fund in tranches, one per called
-   ride; hold a reserve of at least 10 per cent for a ride that
-   passes every gate late. Do not set the media sum: recommend it to
+   ride; hold a reserve, at least 5 per cent as in the [budget
+   playbook](../playbooks/budget-and-measure-a-trend.md), for a ride
+   that passes every gate late. Do not set the media sum: recommend it to
    the Account Manager with the reason and the stop point.
 5. End on a decision: the tranche size for the next called ride, the
    rule that unlocks it (two kinds, four fit tests, no red gate), and
    the review hour.
 
-Worked case: AED 30,000 for a quarter after one beat (2.1), one met
-(1.0), one miss (0.5, released at Peak). Decision: three tranches of
-AED 9,000 and a reserve of AED 3,000; the miss was speed, so the type
+Worked case: AED 18,000 for a quarter after rides at 1.8 (beat), 0.9
+(met) and 0.6 (missed, released at Fade). Decision: three tranches of
+AED 5,000 and a reserve of AED 3,000; the miss was speed, so the type
 stays and the chain is cut by one day before the next release; review
 Wed 15:00 Gulf.

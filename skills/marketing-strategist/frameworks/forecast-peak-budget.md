@@ -32,12 +32,11 @@ from the rate card or the account.
 5. Done when the output shows bookings and cost per booking for the
    base and the pessimistic end, and the one input that decides.
 
-Worked case, Tharwa Clinics: AED 120,000 over 13 weeks, cost per click
-AED 3.40, 4 per cent to enquiry, 22 per cent to booking, AED 2,100 a
-booking. Flat, with 15 per cent click loss: 35,294 clicks, 30,000
-sessions, 264 bookings, AED 455 each. With weeks 6 to 10 at +25 per
-cent: 243.7 bookings, AED 492 each; a Ramadan week costs AED 568 a
-booking against AED 455 outside it.
+Worked case, Sahaab Skin Clinic: AED 90,000 over 10 weeks, cost per
+click AED 2.80, 3 per cent enquire, 30 per cent book, AED 1,500 a
+booking, 10 per cent of clicks lost. Flat: 260 bookings, AED 346
+each. With weeks 4 to 6 at +30 per cent: 242 bookings, AED 371 each;
+a peak week costs AED 449 a booking against AED 346 outside it.
 
 ## Order of cuts into a peak
 
@@ -56,11 +55,16 @@ A cut cannot touch spend already made. Count from the cut date.
 4. Cut at a week boundary, once. Say what the cut costs in bookings and
    restate the target in the document; never move it silently.
 
-Worked case, same client, 25 per cent cut at week 6: AED 30,000 of the
-AED 73,846 left (41 per cent of it). Cut weeks 11 to 13 (AED 27,692)
-and AED 2,308 of Ramadan: about 65 bookings fewer, 243.7 down to 178.7.
-Decision: send the Account Manager the table, protect weeks 6 to 10,
-and read conversion on Sunday of week 6.
+Worked case, same client, 20 per cent cut after week 3: AED 18,000 of
+the AED 63,000 left (29 per cent of it). Cut weeks 9 and 10: about 52
+bookings fewer, 242 down to 190. Protect weeks 4 to 6, read conversion
+on the Sunday of week 4, and move the cut into the peak only if the
+lift is under 1.3. Send the Account Manager the table.
+
+If every week is peak (a one-month Eid push), there is no cheap tail:
+compare weeks by conversion index, cut the weeks with the lowest
+index, stage the cut after the first week's read, and ask whether cash
+truly binds: a cut of a line above break-even loses money.
 
 ## Seasonal budget: cost index and date reserve
 
@@ -85,14 +89,17 @@ and read conversion on Sunday of week 6.
    2.5 times, 40 per cent 5 times.
 2. Subtract pull-forward: buyers who would have bought later at full
    price. Take it from the client's last sale (the dip after it); with
-   none, assume 30 per cent of the lift until measured.
+   none, assume 30 per cent of the lift until measured. With a share f
+   of the lift pulled forward, the multiple becomes
+   m (1 - f) / (m - d - f m). At m 0.5, d 0.2, f 0.3: 2.33 times,
+   not 1.67.
 3. Add the subsidy: baseline buyers now paying less.
-4. Decide on the month and the eight weeks after it together. A
-   gift shop at AED 400 order value, AED 200 contribution, 1,000 orders:
-   at 40 per cent off an order earns AED 40, so 2,200 orders earn
-   AED 88,000 against AED 200,000; with 420 orders pulled forward the
-   offer loses about AED 196,000. Decline; offer 10 to 15 per cent on
-   chosen lines or a bundle, and test it.
+4. Decide on the month and the eight weeks after it together. Habbat
+   Bakery gift boxes: AED 220, contribution AED 121, 800 orders a
+   month. At 30 per cent off an order earns AED 55; 1,500 orders earn
+   AED 82,500 against AED 96,800, and 300 orders pulled forward cost
+   AED 36,300 later: about AED 50,600 lost. Decline; offer 10 to 15
+   per cent on chosen lines or a bundle, and test it.
 
 ## Marginal cost of the next customer
 
@@ -102,9 +109,9 @@ a target needs is in [spend for a target](
 ../../measurement/spend-for-target.md). This section adds the decision.
 
 Average cost per customer is spend over customers. The next customer
-costs the change in spend over the change in customers. At AED 50,000
-for 588 customers the average is AED 85; at AED 80,000 for 800 the
-average is AED 100 but the last 212 cost AED 141 each. Compare the
-marginal figure with first-order contribution and payback; stop adding
-spend where it passes the allowable cost. Done when the plan names
-the spend level where marginal cost meets the allowable.
+costs the change in spend over the change in customers. At AED 30,000
+for 400 customers the average is AED 75; at AED 45,000 for 520 the
+average is AED 87 but the last 120 cost AED 125 each.
+Compare the marginal figure with first-order contribution and payback;
+stop adding spend where it passes the allowable cost. Done when the
+plan names the spend level where marginal cost meets the allowable.

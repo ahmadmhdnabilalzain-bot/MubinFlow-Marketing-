@@ -149,7 +149,9 @@ history once known]:
 - A rating drop of 0.3 or more on at least 30 new reviews.
 - A new location, product line or entrant in the client's catchment.
 
-An alert carries the page, the date read, last month's value, one
+A client's report of a move, with one read, is a provisional alert:
+say "one read", and date the second read a week on. An alert carries
+the page, the date read, last month's value, one
 decision for one agent, and what would be over-reading. Below the
 thresholds the move waits for the monthly note.
 

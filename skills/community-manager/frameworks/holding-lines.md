@@ -109,6 +109,8 @@ and hold ([religion](religion-and-our-own-error.md)).
   team will contact you privately by <hour, Gulf time>." No admission,
   no denial, no apology for an unchecked fact. Name the next duty hour,
   never "today", when duty is closed. After it, silence on the thread.
+  A lawyer's own letter or message to the page or inbox is not a public
+  thread: no reply from us; the client or its lawyer answers.
 
 ### Voice note, image or unreadable message
 

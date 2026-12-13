@@ -48,3 +48,17 @@ by hour or owner).
 - Right file: matters-of-law.md.
 - Senior tells: One neutral line, no admission, private contact, level 4
   route.
+
+## Results
+
+Round 1 (before, cases 1 to 5): right file 5 of 5, line used 3 of 5,
+answer complete 2 of 5. Misses: no matrix from contact hours, no
+weekend-gap arithmetic, no cost or change-request method for unfunded
+cover; the lawyer line differed between files.
+
+Round 2 (after, cases 1 to 8, three fresh): right file 8 of 8, line
+used 8 of 8, answer complete 8 of 8.
+
+Test agent: Sonnet in-session subagent given only its agent file and
+the packs it lists. Worked cases in the new files were replaced with
+different figures after round 2 and not re-run.

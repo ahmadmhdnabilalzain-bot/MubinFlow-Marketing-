@@ -30,12 +30,12 @@ the result.
 4. Grade each chance: measured, benchmarked, inferred or assumed. An
    assumed chance is a risk-log line with its test.
 
-Worked case, Sidra Padel, a second court complex. Build AED 1.2m. Fills
-to plan 45 per cent, AED 2.6m contribution over three years; half
-full 35 per cent, AED 1.0m; dud 20 per cent, AED 0.2m. Expected
-contribution: 1.17 + 0.35 + 0.04 = AED 1.56m, net +0.36m. Even yearly
+Worked case, Hibr Stationery, a second print press. Outlay AED 500k.
+Strong demand 40 per cent, AED 1.1m contribution over three years;
+modest 40 per cent, AED 0.5m; weak 20 per cent, AED 0.1m. Expected
+contribution: 0.44 + 0.20 + 0.02 = AED 0.66m, net +0.16m. Even yearly
 flows at 10 per cent are worth 0.829 of the undiscounted sum (2.487
-over three years, divided by 3): 1.56m becomes 1.29m, net +0.09m. The
+over three years, divided by 3): 0.66m becomes 0.55m, net +0.05m. The
 sign holds but the margin is thin; discounting is not optional.
 
 ## Break-even chance
@@ -43,17 +43,17 @@ sign holds but the margin is thin; discounting is not optional.
 The chance of the good state at which expected value equals the
 outlay; the other states keep their relative weights.
 
-1. Value the rest at their weighted mean: half 35 and dud 20 weigh
-   0.636 and 0.364: 0.636 x 1.0 + 0.364 x 0.2 = AED 0.709m.
-2. Solve p x 2.6 + (1 - p) x 0.709 = outlay. Undiscounted outlay 1.2:
-   p = 26 per cent. On the discounted basis the outlay is 1.2 / 0.829 =
-   1.447: p = 39 per cent.
-3. Compare with the grade of the estimate. A 45 per cent chance that is
-   assumed, against a 39 per cent floor, is six points of cushion on a
-   guess: not enough to commit the whole build.
+1. Value the rest at their weighted mean: modest 40 and weak 20 weigh
+   0.667 and 0.333: 0.667 x 0.5 + 0.333 x 0.1 = AED 0.367m.
+2. Solve p x 1.1 + (1 - p) x 0.367 = outlay. Undiscounted outlay 0.5:
+   p = 18 per cent. On the discounted basis the outlay is 0.5 / 0.829 =
+   0.603: p = 32 per cent.
+3. Compare with the grade of the estimate. A 40 per cent chance that is
+   assumed, against a 32 per cent floor, is eight points of cushion on
+   a guess: not enough to commit the whole outlay.
 4. Decide: commit in stages. Release the first part of the outlay, name
-   the signal that moves the chance (founding memberships sold before
-   the fit-out), and the number at which the next stage is released.
+   the signal that moves the chance (print orders pre-booked before
+   the press is bought), and the number at which the next stage is released.
 
 ## Sensitivity
 
@@ -89,8 +89,8 @@ a good decision. Judge the decision by what was known then.
 4. Change something: an [angle log](angle-log.md) entry, a test, or a
    rule. A post-mortem that changes nothing is not finished.
 
-Worked case, Rimal Roastery, "win on delivery speed" flopped. Evidence
-then: two reviews mentioning speed (inferred). Measured: repeat order
-rate flat, delivery time was not why lapsed customers left. Cause:
-wrong diagnosis. Change: log the angle as lost, test "freshness date
-on the bag" in two cells next quarter.
+Worked case, Daleel Home Care, "same-day visit" promise flopped.
+Evidence then: three reviews asking for speed (inferred). Measured:
+bookings flat; dispatch met same day on 45 per cent of requests. Cause:
+execution, not diagnosis: capacity was never checked. Change: a
+capacity gate before any speed claim, logged in the angle log.

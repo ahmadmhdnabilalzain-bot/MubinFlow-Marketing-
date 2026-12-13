@@ -56,11 +56,11 @@ every row of the roadmap, budget and calendar against each one.
    writing with the owner's name and the arithmetic. Never leave both.
 3. Done when the list has no open break.
 
-Worked case, Rimal: the strategy caps discounts at 15 per cent; the
-roadmap has 30 per cent off in week 3. At 38 per cent margin 15 per
-cent off needs 1.65 times the orders and 30 per cent needs 4.75
+Worked case, Hibr Stationery: the strategy caps discounts at 12 per
+cent; the roadmap has 25 per cent off in week 2. At 40 per cent margin
+12 per cent off needs 1.43 times the orders and 25 per cent needs 2.67
 times ([discount depth](forecast-peak-budget.md)). Return the roadmap
-row; if the client wants 30, it is a written change to the signed
+row; if the client wants 25, it is a written change to the signed
 strategy.
 
 ## Unfunded duty

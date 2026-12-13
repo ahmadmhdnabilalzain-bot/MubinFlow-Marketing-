@@ -70,3 +70,17 @@ by hour or owner).
 - Right file: forecast-peak-budget.md; read-the-evidence-and-keep-promises.md.
 - Senior tells: Rule clash named and settled one way; volume multiple 62/27 =
   2.3 times; pull-forward from last year's dip; decision.
+
+## Results
+
+Round 1 (before the fix, first six cases): right file 1 of 6, line
+used 0 of 6, answer complete 0 of 6. Misses: no expected-value or
+break-even method, no cost inflation or click-loss method, no alert
+thresholds, pretext treated as a release path, no post-mortem shape.
+
+Round 2 (after the fix, cases 1 to 10, four of them fresh): right file
+10 of 10, line used 10 of 10, answer complete 10 of 10.
+
+Test agent: Sonnet in-session subagent given only its agent file and
+the packs it lists. Worked cases in the new files were replaced with
+different figures after round 2 and not re-run.
