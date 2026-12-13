@@ -243,6 +243,20 @@ fix units; Sonnet sub-sessions build the fixes in parallel.
   items in four kinds (long material with false flags penalised, the
   pack's own rule, a rare exact limit, a three-fact calculation);
   W5 found public-standard items stay near 2.8 for a no-pack reader.
+- State at 13:50 UTC: U09, U10, U13 and U14 merged (gcc-markets
+  retired; tip 7f4d1a4f2; tool tests 647 pass, 2 known fails). Still
+  building: U11 (brand and print), U12 (language and creative
+  direction). The exam 3 org review found 54 faults in the protocol
+  and org data (list kept in the private exams repo); U15a (protocol)
+  and U15b (org data) fix them from decisions in their briefs. Next:
+  U16, a sweep for foreign regulators cited as rules, the engine's
+  calendar and rights data, and `docs/verification/gcc-markets.md`.
+  Exams repo main now holds exam 3 (validator: 60 tests pass) and the
+  first exam 2 folders. Exam 2 hardening is one round per agent plus
+  up to five K2 items, then stop; W9 hardens costing, strategist,
+  director and four performance-lead items. Careful no-pack Sonnet
+  still solves most material-bound items on design and copy roles;
+  there the practicals carry the bar.
 - The "native Gulf Arabic reviewer" open point below is closed: 4cx
   and 4er rule out a native speaker and a person in the loop; those
   two agents' dialect marks are flagged as less certain.
