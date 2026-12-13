@@ -34,13 +34,20 @@ fixed reply; complaints always get a written, specific answer.
   reply says a professional will contact them privately, and gives
   no opinion. Never L0 or L1.
 - Allergy, illness or food-safety report (a café, a restaurant, a
-  roaster, a hotel): level 2 at most for the acknowledgement, never a
-  machine answer beyond "we are sorry; a named person will contact you
-  today". Route to the named person the same day, ask for details
-  privately, give no cause or reassurance in public, keep the batch
-  details and date, and log it. A second report of the same product
-  within seven days is level 3 [judgment]; safe-stop your related
-  posts and ask the PPC Specialist about paid promotion.
+  roaster, a hotel, a cream or any product people use): handler L2 at
+  most for the acknowledgement, never a machine answer beyond "we are
+  sorry; a named person will contact you by <hour>". Rate it on the
+  [crisis severity ladder](crisis-severity.md): a first report is
+  ladder level 2; a second report of the same product or place within
+  seven days is level 3; a child, a hospital visit, or a press,
+  regulator or lawyer word is level 4 [judgment]. Minutes from the
+  first report (T0): safe-stop your posts and paid at T0+5; call the
+  client contact and the Account Manager inside 2 hours at level 2,
+  30 minutes at level 3, 15 minutes at level 4 (then also the managing
+  director); details are asked privately, never in public; no cause,
+  no reassurance, no refund in public; keep the batch details and
+  date; log it. Handler levels (L0 to L4) and ladder levels are
+  different scales: write which.
 - Rumour or false claim about the client: L3 decides; if the claim is
   false and checkable, one factual public reply with evidence, then
   stop.

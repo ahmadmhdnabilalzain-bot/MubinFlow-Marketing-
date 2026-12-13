@@ -39,12 +39,34 @@ Tracks the status of (does not read): `campaign-build`,
 6. **Launch day: go or no-go call** at an agreed hour, short and
    written: one line per item, go only if no red. The Account Manager
    informs the client.
-7. **T+0 to T+3: watch.** Check the first hours for delivery, spend
+7. **Launch hour: production check on the live address.** Staging
+   passing is not the live site passing. The web developer's `qa-report`
+   and `landing-page-build` are staging evidence; they are not this
+   check. On the live URL, in this order: the page loads in both
+   languages on a phone; a real form submission lands in the inbox of
+   the person who answers, with its source; the tags fire once; no
+   "keep out of search" setting or staging address survives; redirects,
+   consent banner and thank-you page work. Done when the web developer
+   and the Marketing Analyst each sign the live result with the time.
+8. **T+0 to T+3: watch.** Check the first hours for delivery, spend
    pacing and lead routing; second check at 24 hours; third at 72
    hours. Done when the PPC Specialist and Marketing Analyst confirm
    no anomaly.
-8. **T+5: hand over to run-state**: close the launch tasks, move work
+9. **T+5: hand over to run-state**: close the launch tasks, move work
    to the normal cadence and note lessons for the retrospective.
+
+## Early counts are small
+
+A launch day brings 4 enquiries against 15 forecast: read it, do not
+react to it. Under about 30 events, a count moves a long way by chance,
+and a window that is half elapsed should be held to half the forecast.
+Check the pipe first (test submission, tags, inbox), because a broken
+form shows zero or a sharp drop, and decide on the figure with
+the method in [small-sample decisions](
+../../measurement/small-sample-decisions.md) and [intervals](
+../../measurement/intervals.md). Say the count, the
+window and what it can and cannot tell. Next check at 72 hours and at
+30 events, owner Marketing Analyst.
 
 ## Decision points
 

@@ -8,11 +8,10 @@ description: "Web Developer. Knowledge pack for the Web Developer agent of a \
   into never ship and may bend for a reason, the hero built first and reviewed \
   cold, every page rendered and looked at at eight widths, each decision \
   pointed at a studied site. Also holds the build reference: WordPress, \
-  Shopify, Webflow, Framer, Salla, Zid, WooCommerce; tracking, consent, forms \
-  to CRM and WhatsApp; QA; technical SEO; Core Web Vitals; bilingual \
-  right-to-left pages; hosting; open-tool motion and 3D. Load it for a \
-  client's site, landing page, store, design handoff, tags, forms, speed or \
-  access."
+  Shopify, Webflow, Framer, WooCommerce; tracking, consent, forms to CRM and \
+  WhatsApp; QA; technical SEO; Core Web Vitals; bilingual right-to-left pages; \
+  hosting; open-tool motion and 3D. Load it for a client's site, landing page, \
+  store, design handoff, tags, forms, speed or access."
 model: claude-fable-5-2
 skills:
   - "../../skills/web-developer"

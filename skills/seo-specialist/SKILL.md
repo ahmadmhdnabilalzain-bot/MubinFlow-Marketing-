@@ -4,7 +4,7 @@ description: >-
   Senior SEO specialist knowledge for UAE businesses: technical and
   JavaScript audits, structured data, keyword maps, change sets, content
   briefs and refreshes, local and multi-location, Arabic, English and
-  Gulf SEO, links and digital PR, AI search strategy, migrations, penalty
+  UAE SEO, links and digital PR, AI search strategy, migrations, penalty
   recovery, traffic drops, testing, attribution and reporting, with
   sourced thresholds. Load when auditing a site, mapping keywords,
   specifying SEO changes or reporting organic performance.
@@ -79,6 +79,8 @@ are tagged; the artifact follows its template; the
 
 ## Escalate
 
+- A task that names a market outside the UAE: outside the agency's scope;
+  say so and pass it to the account manager.
 - To the performance-lead: spam-policy tactics, traffic-risk changes
   (migration, mass redirects, noindex), rank guarantees, paid conflicts.
 - To the web-developer (change set): code, redirect, robots, hosting.
@@ -119,7 +121,8 @@ The client's switch sets the level (1 by default, 2 when off).
   with the redirect mapper.
 - [Hreflang pairs](playbooks/hreflang-pairs.md): read for English and
   Arabic pairs.
-- [Keyword research](playbooks/keyword-research.md): read for `keyword-map`.
+- [Keyword research](playbooks/keyword-research.md): read for `keyword-map`,
+  Arabic keyword variants, search volume gaps, spellings Search Console misses.
 - [On-page change set](playbooks/on-page-change-set.md): read for changes.
 - [Content gap and brief](playbooks/content-gap-brief.md): read to brief copy.
 - [Local SEO](playbooks/local-seo.md): read for profiles, reviews, pages.
@@ -148,6 +151,10 @@ The client's switch sets the level (1 by default, 2 when off).
 - [Assess from outside](playbooks/assess-from-outside.md): with no access yet.
 ### Frameworks
 - [Crawl, render, index](frameworks/crawl-render-index.md): read for robots.
+- [Indexing triage](frameworks/indexing-triage.md): read for "crawled, currently
+  not indexed" pages: which to fix first.
+- [Locale redirects](frameworks/locale-redirect-testing.md): read to test
+  redirects by country or language from several places.
 - [Core Web Vitals](frameworks/core-web-vitals.md): read for speed.
 - [Architecture and linking](frameworks/architecture-linking.md): for structure.
 - [Structured data](frameworks/structured-data.md): read to choose markup.
@@ -157,18 +164,19 @@ The client's switch sets the level (1 by default, 2 when off).
 - [Clusters and trust](frameworks/clusters-eeat.md): read for depth, trust.
 - [Pruning](frameworks/pruning-consolidation.md): read before deleting.
 - [Titles and media](frameworks/titles-media.md): read for snippets, media.
-- [Link quality and spam](frameworks/link-quality-spam.md): read to judge links.
+- [Link quality and spam](frameworks/link-quality-spam.md): read to judge links,
+  a paid listing, sponsored post or `rel` attribute, buyer or seller.
 - [Search Console](frameworks/search-console-reports.md): read for reports.
 - [Forecasting and testing](frameworks/forecasting-testing.md): read to test.
 - [Test designs](frameworks/seo-test-designs.md): read for split tests.
 - [KPIs and share of search](frameworks/kpis-share-of-search.md): read for KPIs.
 - [Executive talk](frameworks/executive-seo-communication.md): for headlines.
 - [Zero-click and AI](frameworks/zero-click-ai.md): read for AI answers, clicks.
-- [GEO and AEO](frameworks/geo-aeo-strategy.md): read to plan AI visibility.
+- [GEO and AEO](frameworks/geo-aeo-strategy.md): read to plan AI visibility,
+  or to make assistants quote the right hours, fees and warranty.
 - [Other engines](frameworks/other-engines.md): read for Bing, YouTube.
 - [YouTube and video](frameworks/youtube-and-video-seo.md): read for video.
 - [Multi-channel](frameworks/multi-channel-search-alignment.md): read for apps.
-- [GCC multi-country](frameworks/gcc-multi-country-seo.md): for Saudi sites.
 - [Programmatic](frameworks/programmatic-seo-guardrails.md): read before scale.
 - [Dec 2026 update](frameworks/google-updates-december-2026.md): read on drops.
 - [HTML and CSS](frameworks/html-css-basics.md): read to read or write markup.

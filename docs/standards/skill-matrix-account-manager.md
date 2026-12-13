@@ -272,10 +272,10 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 - Backed by: packages/engine/src/marketing/gulf-calendar-check.ts,
   packages/engine/src/marketing/gulf-calendar-ramadan.ts,
   packages/engine/tests/marketing/gulf-calendar-check.test.ts,
-  packages/engine/tests/marketing/gulf-calendar-ramadan.test.ts
-- Taught in: Ramadan and payment timing in `uae.md`; the shared
-  `uae-market` pack for the calendar. A note to the client is not
-  templated.
+  packages/engine/tests/marketing/gulf-calendar-ramadan.test.ts,
+  skills/account-manager/playbooks/partnerships-and-sponsorship.md
+- Taught in: the timing step in `partnerships-and-sponsorship.md`; Ramadan
+  and payment timing in `uae.md`. A note to the client is not templated.
 - Gap: dates are proven; the note to the client has no scored run;
   the calendar tool is not offered to the agent as a tool.
 

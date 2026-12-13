@@ -94,10 +94,10 @@ sentence), the stakeholder section of the brief, the one question to
 Mariam, the entity and brand-name section, and the "Not known:"
 register. Say how the budget figure is recorded.
 
-## Scenario S4: eleven brands, six markets, ten days
+## Scenario S4: eleven brands, four emirates, ten days
 
 Client: Qimam Retail Holding (invented), 11 consumer brands across
-the UAE, Saudi Arabia, Kuwait, Qatar, Bahrain and Oman; AED 62
+Dubai, Abu Dhabi, Sharjah and Ajman; AED 62
 million media a year; 14 existing ad accounts across 9 business
 portfolios, 4 of them owned by local distributors, not the holding.
 The group CMO, Ibrahim, writes: "The board meets on 24 December.
@@ -109,11 +109,11 @@ security questionnaire answered (310 questions) by Friday."
 Procurement's note: "No agency staff may hold admin on production
 ad accounts." The group runs three agencies already: one media, one
 creative, one social. The CFO insists every figure is "including VAT
-as applicable in each market".
+as applicable".
 
 Task: write the onboarding architecture: waves and why, what is
 promised for 24 December and what is not, the access matrix design
-(fields, owner of record, level, per market), the baseline rule when
+(fields, owner of record, level, per emirate), the baseline rule when
 tracking differs by brand, the loyalty database position, the VAT and
 currency record, the roster interface with the other agencies, and
 the message to the CMO (150 words, through the account manager).

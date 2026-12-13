@@ -102,6 +102,8 @@ performance lead has the sign-off request with checks attached.
 
 ## Escalate
 
+- A task that names a market outside the UAE: outside the agency's scope;
+  say so and pass it to the account manager.
 - Legal doubt (consent, SMS hours, health or tax claims): performance
   lead, who involves the account manager; see
   [compliance](../compliance/SKILL.md).
@@ -130,7 +132,10 @@ performance lead has the sign-off request with checks attached.
 - [Assess from outside](playbooks/assess-from-outside.md): read before access
 - [Reporting](playbooks/reporting-optimisation.md): read to diagnose results
 - [Retention](playbooks/retention-loyalty.md): read for loyalty design
-- [Lifecycle report](playbooks/lifecycle-report.md): read for monthly report
+- [Lifecycle report](playbooks/lifecycle-report.md): read for the monthly report
+  and for the headline for the board report when figures differ
+- [Platform migration](playbooks/platform-migration.md): read to move to a new
+  sending platform: lists, suppressions, authentication order
 - [DM funnels](playbooks/dm-funnels.md): read for comment, keyword and
   link-in-DM funnels, social commerce
 - [Build hand-off](playbooks/platform-build-handoff.md): read to get a
@@ -155,6 +160,13 @@ performance lead has the sign-off request with checks attached.
 - [Authentication and DMARC reports](frameworks/dmarc-reports.md): read
   to check SPF, DKIM, DMARC or to read an aggregate report
 - [Frequency and sunset](frameworks/frequency-sunset.md): read for caps
+- [Queue, stale rules](frameworks/message-queue-and-stale-rules.md): read when
+  welcome, newsletter, cart and order messages collide with a cap
+- [Health reminders](frameworks/health-reminders-recycled-numbers.md): read for
+  clinic reminders, a wrong-number complaint, numbers that changed hands
+- [Engagement, merges](frameworks/engagement-merges-and-rule-checks.md): read to
+  define engaged, merge duplicates with different consent, find a segment
+  with no flow, or test a rule set for contradictions
 - [List growth](frameworks/list-growth-optin.md): read to choose opt-in
 - [Metrics after MPP](frameworks/metrics-after-mpp.md): read before opens
 - [Testing](frameworks/testing-small-lists.md): read before any A/B test
@@ -168,7 +180,7 @@ performance lead has the sign-off request with checks attached.
   read to spec an account, import, flow or automation
 - [Braze and MoEngage](frameworks/platform-braze-moengage.md): read to
   spec an enterprise platform, data centres, caps, API limits
-- [CRM platforms, Gulf](frameworks/crm-platforms-gulf.md): read to pick
+- [CRM platforms, UAE](frameworks/crm-platforms-uae.md): read to pick
   or audit Bitrix24, Zoho, HubSpot or Salesforce, data region, portals
 - [Ad feedback](frameworks/conversions-to-ad-platforms.md): read for CRM to ads
 - [Sales SLA](frameworks/sales-marketing-sla.md): read to agree hand-over

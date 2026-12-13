@@ -72,7 +72,7 @@ pictures on desktop and mobile, record each issue as page, heuristic,
 evidence, severity, fix. State that it is an expert review; the blind
 task run is the user-facing evidence, and it is by models.
 
-## Arabic and Gulf points
+## Arabic and UAE points
 
 - Test in the visitor's language; Arabic visitors; note
   dialect and register in the labels.

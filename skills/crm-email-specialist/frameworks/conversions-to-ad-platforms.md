@@ -68,9 +68,9 @@ client's regulated system.
 ## Data region and minimising
 
 Ask first for the contract or regulator duty that fixes where
-data sits. HubSpot lists no UAE region; the Gulf options are Salesforce
+data sits. HubSpot lists no UAE region; the UAE options are Salesforce
 Hyperforce in the UAE and Zoho's UAE centres
-([CRM platforms](crm-platforms-gulf.md)) [S82][S83][S84].
+([CRM platforms](crm-platforms-uae.md)) [S82][S83][S84].
 Store only what the next step needs. No upload or build without the
 client's release and an operator build from the spec with test cases.
 

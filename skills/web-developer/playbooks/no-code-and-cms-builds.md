@@ -3,7 +3,7 @@
 Verified: 2026-12-10
 
 **Trigger**: the client's site runs on, or will run on, Webflow,
-WordPress, Framer, Shopify, Salla or Zid, and design must reach the
+WordPress, Framer or Shopify, and design must reach the
 platform intact and stay editable.
 **Inputs**: signed design (tokens, components), `landing-page-spec`,
 `access-checklist`, plan name and renewal date.
@@ -13,8 +13,7 @@ component map, editor roles, limits, restore point; attached to the
 
 Tracking, limits and API facts per builder are in
 [site builders](site-builders.md), [Shopify](shopify-store-setup.md),
-[WordPress](wordpress-build-maintain.md) and
-[Salla and Zid](salla-and-zid.md); choose the platform with
+[WordPress](wordpress-build-maintain.md); choose the platform with
 [build choice](../frameworks/build-choice.md).
 
 ## Steps
@@ -60,10 +59,6 @@ Tracking, limits and API facts per builder are in
   merchant can edit; `config/settings_schema.json` holds theme-wide
   settings such as colours and type. Put tokens in theme settings so
   merchants cannot break them. [S199]
-- **Salla and Zid:** theme-based storefronts with Arabic-first
-  merchants; use the platform's current theme system and settings, and
-  its app model for logic. See
-  [Salla and Zid](salla-and-zid.md) for versions and API limits.
 
 ## Decide: build, configure or leave it
 
@@ -80,7 +75,7 @@ Tracking, limits and API facts per builder are in
 
 ## How this agent gets the result
 
-- The agent has no Webflow, WordPress, Framer, Shopify, Salla or Zid
+- The agent has no Webflow, WordPress, Framer or Shopify
   editor. Builds are made by the client's staff, an agency
   developer, or the web-developer's staging environment where one
   exists, working from the agent's written spec: token map, section

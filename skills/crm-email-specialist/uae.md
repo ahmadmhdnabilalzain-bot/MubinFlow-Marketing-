@@ -50,7 +50,7 @@ for this craft.
   adjust copy tone; avoid daytime food imagery in consumer sends.
   [judgment]
 - Ramadan channel and time table [judgment, test per client]:
-  - Email: after iftar, about 20:30 to 22:30 Gulf time; a second
+  - Email: after iftar, about 20:30 to 22:30 UAE time; a second
     window shortly before suhoor is a test, not a default.
   - WhatsApp promotion: inside the 09:00 to 18:00 working rule, for
     example 15:30; never 10:00 for every channel at once.
@@ -73,7 +73,7 @@ for this craft.
 - The rules for marketing SMS, calls and social-app messages sit in the
   compliance pack's electronic marketing file (consent, sender names,
   the Do Not Call register, the windows). Working rule here: promotional
-  SMS and WhatsApp between 09:00 and 18:00 Gulf time. A wider window
+  SMS and WhatsApp between 09:00 and 18:00 UAE time. A wider window
   is not confirmed unless the client's own written material or an
   automated check confirms it; the shorter window is the safe
   default [judgment]; screen every promotional list against
@@ -95,7 +95,7 @@ for this craft.
   2026 [S82][S33]; Salesforce offers UAE storage on Hyperforce [S84];
   HubSpot has no UAE region [S83]; Bitrix24's UAE site is hosted in
   Europe [S85]. Platform detail in the
-  [Gulf CRM framework](frameworks/crm-platforms-gulf.md).
+  [UAE CRM framework](frameworks/crm-platforms-uae.md).
 
 ## WhatsApp specifics
 

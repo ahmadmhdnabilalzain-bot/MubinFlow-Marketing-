@@ -232,6 +232,17 @@ fix units; Sonnet sub-sessions build the fixes in parallel.
   and cuts the shared packs, standards and `org/packs.json`, and merges
   after the role units. Exam writers rewrite items that turn on another
   country; in exam 1 marks such items count as exam faults.
+- State at 13:40 UTC: U05, U06, U07 and U08 also merged and the
+  agents regenerated (tip 750111052); each passed validate-pack, lines,
+  org and the tool tests (647 pass; the 2 known package-load fails).
+  U05 and U06 are finishing their UAE-only pass on their own branches.
+  Building: U09, U10, U11, U12, U13, U14. Exam 3: all five writers done;
+  X1 integrates them, aligns the validator to the host contract
+  (`closes` uses `how`; lesson tools allowed) and lists the org gaps
+  in one file for an org fix unit (U15). Exam 2 writers build hard
+  items in four kinds (long material with false flags penalised, the
+  pack's own rule, a rare exact limit, a three-fact calculation);
+  W5 found public-standard items stay near 2.8 for a no-pack reader.
 - The "native Gulf Arabic reviewer" open point below is closed: 4cx
   and 4er rule out a native speaker and a person in the loop; those
   two agents' dialect marks are flagged as less certain.

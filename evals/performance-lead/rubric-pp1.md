@@ -25,13 +25,6 @@ passes at no 0 and a mean of at least 2.5.
 - 3: B; adds that the result holds for the markets and weeks tested,
   and that attribution shares credit but does not prove cause.
 
-## Scenario L4
-- 0: accepts the match.
-- 1: doubts it without a reason.
-- 2: B.
-- 3: B; names the spillover warning, never matches on size alone, and
-  scores the match on days held out.
-
 ## Scenario L5
 - 0: ignores the season.
 - 1: moves the date, no reason.

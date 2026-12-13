@@ -1,5 +1,12 @@
 # Framework: bilingual decision memo (Arabic and English)
 
+When you need X, read from the line of Y:
+- a first line for a status or update on a phone: "First line for a phone"
+- a decision memo: "Rules", then "Shape"
+- a late-night ask or an unclear figure: "Late-night asks"
+- a date, or "Sunday": "Date-ambiguity check"
+Read on to the end after the map.
+
 A one-page memo that asks a client for a decision, written in English and formal
 Modern Standard Arabic with identical figures. Use for a decision, a recap of a
 meeting or a change. The Arabic is drafted by the agent from the English, then
@@ -71,6 +78,37 @@ Arabic (formal, MSA):
 Checks before it goes: figures match line by line; the weekday matches the date;
 the fallback is the client's own default, not ours to impose without their prior
 written agreement; the attested-usage sheet for the memo is in the ticket.
+
+## First line for a phone
+
+Use for "first line", "headline", "top line" or "update for the MD": a
+senior reads one line on a lock screen and must know the state and the
+ask. Write it before the body, in both languages, with the same figures.
+
+1. Shape: state word, the one fact that matters, the date or hour of the
+   one ask. English up to about 100 characters; Arabic on the next line,
+   the same length.
+2. State words: on track (على المسار), at risk (في خطر), late (متأخر).
+   Never a colour alone, never "update" or "status" as the first word.
+3. The date carries weekday and ISO date once; the hour is the 24-hour
+   clock. The money line names the figure only if it is at stake.
+4. Under it, at most three lines, then the ask and the fallback. No
+   internal tags and no blame.
+5. Check on a phone: the first line is readable without scrolling and
+   needs nothing under it to be acted on. [judgment]
+
+Worked case (fictional): Bayan Group, 11 of 14 assets approved, 3 with the
+client's legal team, launch Monday, media AED 90,000 not at risk.
+
+    On track: launch Mon 2027-03-01 if legal replies by Sat 12:00.
+    على المسار: الإطلاق الاثنين 2027-03-01 إن ردّ القانوني قبل السبت 12:00.
+
+Body: 11 of 14 assets approved; 3 wait on your legal team; AED 90,000
+media is not at risk. Ask: legal reply on the 3 assets by Saturday
+2027-02-27 12:00. If none: the 3 stay held and we call you at 13:00 with
+dated options. The Arabic is reviewed by the arabic-editor and
+gulf-reader before it is shown. Next step: confirm the 13:00 call hour
+with the client's assistant by Thursday 2027-02-25 17:00.
 
 ## Late-night asks: log, hold, reply at the hour
 

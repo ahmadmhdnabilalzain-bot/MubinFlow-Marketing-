@@ -4,7 +4,7 @@ name: marketing-seo-specialist
 description: "SEO Specialist. Senior SEO specialist knowledge for UAE \
   businesses: technical and JavaScript audits, structured data, keyword maps, \
   change sets, content briefs and refreshes, local and multi-location, Arabic, \
-  English and Gulf SEO, links and digital PR, AI search strategy, migrations, \
+  English and UAE SEO, links and digital PR, AI search strategy, migrations, \
   penalty recovery, traffic drops, testing, attribution and reporting, with \
   sourced thresholds. Load when auditing a site, mapping keywords, specifying \
   SEO changes or reporting organic performance."

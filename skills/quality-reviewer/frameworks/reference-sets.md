@@ -25,7 +25,7 @@ It also gives the owner a reason: "level with these" can be checked.
 | Film | 10 | 5 of the sector, 5 craft leaders from any |
 | Print | 12 | 6 of the sector, 6 craft leaders from any |
 
-- At least half of each set comes from the UAE and the Gulf, and at
+- At least half of each set comes from the UAE, and at
   least a quarter has Arabic set with care. A set with no Arabic
   cannot judge a bilingual piece. [judgment]
 - The counts are the smallest that let a lineup of five (ours and four

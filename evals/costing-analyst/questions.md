@@ -116,4 +116,4 @@ platform's own estimate. File: frameworks/media-rates.md.
 ### Q24
 A package prices below a published Gulf range. Do you raise it? No;
 place it below the range with both figures and tell the Managing
-Director; price stays cost x 5. File: frameworks/gulf-benchmarks.md.
+Director; price stays cost x 5. File: frameworks/uae-benchmarks.md.

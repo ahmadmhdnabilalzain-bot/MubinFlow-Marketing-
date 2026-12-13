@@ -34,7 +34,8 @@ issue a verdict.
 1. Do not argue the point, agree to it or correct a legal statement.
 2. One public line: "We take this seriously. A member of our team will
    contact you privately today." No admission, no denial, no apology
-   for an unchecked fact.
+   for an unchecked fact. When duty is closed, say "by <next duty
+   hour>" in place of "today".
 3. Preserve the thread: screenshot with time, handle and link.
 4. Hand up inside the time the class sets (see
    [escalation](escalation-speed.md)): level 2 for a named authority or

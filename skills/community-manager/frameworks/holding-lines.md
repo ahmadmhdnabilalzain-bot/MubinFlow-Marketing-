@@ -101,8 +101,16 @@ and hold ([religion](religion-and-our-own-error.md)).
 
 ### Press, regulator, lawyer
 
-No public line from the community manager. A person from the Account
-Manager's side writes any line (level 4).
+- Press or regulator: no public line from the community manager; the
+  Account Manager's side writes any line (level 4).
+- A lawyer or a legal threat from a customer: one neutral public line,
+  then private contact and the level 4 route ([matters of
+  law](matters-of-law.md)): "We take this seriously. A member of our
+  team will contact you privately by <hour, Gulf time>." No admission,
+  no denial, no apology for an unchecked fact. Name the next duty hour,
+  never "today", when duty is closed. After it, silence on the thread.
+  A lawyer's own letter or message to the page or inbox is not a public
+  thread: no reply from us; the client or its lawyer answers.
 
 ### Voice note, image or unreadable message
 

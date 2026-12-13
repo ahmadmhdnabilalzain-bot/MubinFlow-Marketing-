@@ -111,6 +111,35 @@ evidence.
   sheet. Restart is the client's release.
 - Hour 48: written timeline, exposure against cap, credit position.
 
+### A cultural error in a sensitive season
+
+Use when a live item breaks a norm in Ramadan, around Eid, the National
+Day or a period of mourning (daytime food shown in Ramadan, music or a
+joke in a mourning week, a greeting with the wrong occasion).
+
+1. Unpublish at once through the organic owner; check the queue and any
+   paid boost for the same item or its siblings. Done when none is live.
+2. Preserve first (screenshots, ids, times); never delete.
+3. Do not argue with commenters and do not reply in the thread. The
+   client's authorised user releases any apology.
+4. Draft one short apology line in Arabic and English for the client's
+   release; the arabic-editor and gulf-reader checks come first. No
+   excuse, no reason that sounds like blame.
+5. Pull every scheduled item for the season and re-check each against the
+   calendar. Done when each has a verdict. [judgment]
+6. Root cause: the calendar check was skipped or the dates were
+   unconfirmed (Ramadan and Eid follow the moon sighting).
+
+### An agent's wrong offer, live
+
+Treat as the agency's failure: say so plainly, once. Unpublish. Size the
+offer: units claimed times unit cost, with the cap. Give the client three
+options with sums: honour as posted, honour only for those already in the
+queue then correct, or end now with a correction. The client decides how
+guests are treated; any credit is yours or the owner's, later. The same
+hour, reset the release level and look back 30 days (next heading).
+Worked case: [senior method](../frameworks/senior-method.md), section 2.
+
 ### Release level and the 30-day look-back
 
 When the item went out under the client's release (a standing release

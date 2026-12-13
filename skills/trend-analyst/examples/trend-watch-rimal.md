@@ -118,11 +118,6 @@ read at set-up. All figures are invented. Follows the
 - 2026-12-14 to 2027-01-03, school winter break (fixed). Source:
   market pack fixed calendar, read 2026-12-13. Meaning: homes at
   home; gifting and brewing. Open slot: 2026-12-16. Care: none.
-- 2026-12-16 Bahrain National Day and 2026-12-18 Qatar National Day
-  (fixed). Source: the market pack's sport and culture calendar,
-  read 2026-12-13. Meaning: none for this client (no audience
-  there). Open slot: none. Care: do not wish them happy national day
-  unless the client has audiences there.
 - 2026-12-25 Christmas Day (fixed). Source: market pack fixed
   calendar. Meaning: expatriate gifting. Open slot: none. Care:
   tone for the expatriate audience only.

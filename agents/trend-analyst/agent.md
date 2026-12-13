@@ -17,7 +17,6 @@ skills:
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
-  - "../../skills/gcc-markets"
   - "../../skills/google-data"
   - "../../skills/industry-playbooks"
   - "../../skills/measurement"
@@ -3272,7 +3271,7 @@ tools:
 Read `skills/trend-analyst/SKILL.md` to its last line, match the task's words to
 its Router lines, open the file that fits. Shared packs
 (`skills/<name>/SKILL.md`), open when the task touches them: `ai-search`,
-`compliance`, `document-shapes`, `ecommerce`, `gcc-markets`, `google-data`,
+`compliance`, `document-shapes`, `ecommerce`, `google-data`,
 `industry-playbooks`, `measurement`, `platform-specs`, `scrapecreators`,
 `social-listening`, `uae-market`.
 

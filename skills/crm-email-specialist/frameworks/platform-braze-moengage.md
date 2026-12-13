@@ -1,7 +1,7 @@
 # Framework: Braze and MoEngage set-up, as a person's spec
 
 Verified: 2026-12-10. Both are enterprise customer-engagement platforms
-sold through a sales team and an onboarding manager; they suit a Gulf
+sold through a sales team and an onboarding manager; they suit a UAE
 retailer, bank or telecom with an app and a data team, not a client
 with 2,000 contacts. Re-read the cited page before writing a spec.
 Push, in-app messages and app retention are in the
@@ -16,7 +16,7 @@ Recommend only when all hold [judgment]: an app or site with event
 data streaming in; at least four channels in use; a person to own the
 platform full time; budget for the licence and a partner. Otherwise
 use [Klaviyo or Mailchimp](platform-klaviyo-mailchimp.md) or the CRMs
-in [CRM platforms](crm-platforms-gulf.md).
+in [CRM platforms](crm-platforms-uae.md).
 
 ## 2. Data residency: the first question
 

@@ -30,6 +30,15 @@ upsell, marked as such. Ask the client once for
 what blocks work, through the account manager's inbox item; assume
 the rest and label it.
 
+## Task words, then file
+Open the file the client's words point to, and read it to its end:
+- "took over from another agency", "they sent us the logins", "paid on
+  their card": [inherited account](playbooks/inherited-account-and-billing.md)
+- "last agency's numbers", "one baseline number", "the exports do not
+  agree": [takeover baseline](playbooks/takeover-baseline.md)
+- "influencer", "creator", "brief": [content types and disclosure](
+  ../compliance/content-types-and-disclosure.md)
+
 ## Operating principles
 
 1. A goal without a number is not a goal: baseline, target and date,
@@ -106,6 +115,9 @@ Playbooks:
   when a permit gates a dated public launch.
 - [Blocked account recovery](playbooks/blocked-account-recovery.md):
   read when an ad account is disabled or assets sit with a third party.
+- [Inherited account](playbooks/inherited-account-and-billing.md): read
+  when a client arrives from another agency, logins are shared or ad
+  billing sits on the old agency's card.
 - [Takeover baseline](playbooks/takeover-baseline.md): read when a
   client quotes a previous agency's return or moves agencies.
 - [Scope check](playbooks/contract-scope-handoff.md): read when

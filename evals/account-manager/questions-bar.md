@@ -86,21 +86,22 @@ attested-usage check runs before it is shown.
 File: frameworks/bilingual-memo.md
 
 ### Q15
-May a creator licence from one Gulf market be used as evidence in another?
-Expected: no.
-File: playbooks/partnerships-and-gcc.md
+A client asks for a campaign for another country. What does the agent say?
+Expected: it is outside the agency's scope (UAE only); say so and tell the
+client; plan nothing for it.
+File: playbooks/partnerships-and-sponsorship.md
 
 ### Q16
 In a sponsorship, what rule of thumb is given for activation spend?
 Expected: about as much again as the cost of the right [judgment].
-File: playbooks/partnerships-and-gcc.md
+File: playbooks/partnerships-and-sponsorship.md
 
 ### Q17
 In a ministry programme, who approves public messages, and what is never used
 without written permission?
 Expected: one named approver on the entity's side, in writing; emblems, titles
 and imagery.
-File: playbooks/partnerships-and-gcc.md
+File: playbooks/partnerships-and-sponsorship.md
 
 ### Q18
 How does a tier's plan state its pieces, and how are the platforms and

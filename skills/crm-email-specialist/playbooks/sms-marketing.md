@@ -29,7 +29,7 @@ Inputs: consent records, sender-ID status, SMS gateway account, approved copy,
    and message-type labels need pre-approval, both through the
    licensed operator or the gateway [S20]. Done when the sender ID is
    approved on the gateway for the UAE routes.
-5. Schedule promotional SMS only between 09:00 and 18:00 Gulf time: the
+5. Schedule promotional SMS only between 09:00 and 18:00 UAE time: the
    agency's working rule. A wider window is not confirmed without
    the client's own written material or an automated check, so the
    shorter window is the safe default [judgment].
@@ -52,6 +52,8 @@ Inputs: consent records, sender-ID status, SMS gateway account, approved copy,
    the client's own domain (no public shorteners, which filters flag
    [judgment]), the opt-out. Arabic text uses Unicode, so a message
    holds fewer characters per segment: cost it. [judgment]
+   Digits: choose the form per
+   [digits and bidi](../../uae-market/digits-and-bidi.md).
 9. Pass the [pre-send checklist](../checklists/pre-send.md). The client
    releases (release level, LEDGER 4a) every one-off SMS send, and any send
    above 300 recipients [judgment].

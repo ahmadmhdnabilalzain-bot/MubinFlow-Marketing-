@@ -14,7 +14,7 @@
 ## Campaign
 - Campaign S-03, "Laser hair removal, winter booking window".
 - Channel: mixed
-- Send: 2026-12-17 11:00 Gulf time on WhatsApp with an email twin, in
+- Send: 2026-12-17 11:00 UAE time on WhatsApp with an email twin, in
   daily batches of 250 for four days.
 - Objective: 40 booked laser consultations in 14 days at no more than
   AED 260 each.

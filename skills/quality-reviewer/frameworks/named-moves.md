@@ -125,7 +125,7 @@ and comes from this client's world.
   decoration from outside the brand. Delight is the last move,
   never the first.
 
-## Gulf and Arabic
+## The UAE and Arabic
 
 Each move holds in Arabic, with one caution: the Arabic is not the
 place to be quieter. Where a piece gives Arabic a caption's size,

@@ -69,14 +69,6 @@ a marketplace; a mall-screen burst runs in December. The founder asks
 whether paid search "caused" the lift. Task: say how you set up the
 read, what you do about brand terms and who owns each part.
 
-## Scenario 28: a media plan with no numbers (flowchart)
-
-Client: Northline Foods. The brief asks for a paid plan for a 30-night
-Ramadan push in the UAE and Saudi, a hero film on 1 February, AED
-2,000,000. The draft has pause rules and no cost figures: "Forecast:
-none offered." Task: say what the plan must add and write the first
-three rows of the flowchart with their stated assumptions.
-
 ## Scenario 29: a Meta build the platform would refuse
 
 Client: Northline Foods. The build lists objectives "Video views" and

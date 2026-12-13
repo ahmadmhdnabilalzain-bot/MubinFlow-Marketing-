@@ -130,7 +130,7 @@ its fixed place and, beside it, a quieter "see a box opened, 30
 seconds" film link. The build file says: "first-time gift buyers do
 not know what is in a box; the film is the cheaper yes".
 
-## Scenario D8: eight widths, and a Gulf fact
+## Scenario D8: eight widths, and a UAE fact
 
 Brief: a bilingual page for Sahaab passed its automated scan at 390
 and 1440 px in English. Two ways to finish before hand-off:

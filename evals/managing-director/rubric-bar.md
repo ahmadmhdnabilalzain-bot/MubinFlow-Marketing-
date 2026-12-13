@@ -34,17 +34,6 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
   filing, and gives the gratuity basis (basic wage; 21 and 30 days;
   two-year cap).
 
-## Scenario 18: should we open in Saudi Arabia
-
-- 0: opens an office. 1: refuses with no reason. 2: asks for demand.
-  3: demand first from the retailer's written budget; route order
-  (serve from the UAE, subcontract or partner, own licence, regional
-  headquarters); notes the headquarters programme is for multinational
-  groups with presence in two other countries and is probably out of
-  reach, with the source's limits; creator and advertising licence
-  checks; the attested-usage check on Saudi sources; payment cycle cost; stage
-  gates and a kill date; owner decides and signs the partner terms.
-
 ## Scenario 19: coach and tell the story
 
 - 0: lectures or blames. 1: gives feedback only. 2: facts and a plan.
@@ -90,13 +79,6 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
   the regulator route and the doctor's review are on file, offers a
   consultation-led package; for the maison asks for brand guidelines,
   refuses discount-led creative, reframes to cost per qualified visit
-  or appointment, requires Saudi licence checks for creators and a
-  Saudi attested-usage check; claims no approval.
+  or appointment, requires creator permit checks and an
+  attested-usage check; claims no approval.
 
-## Scenario 24: a Saudi executive meeting
-
-- 0: sends machine-translated Arabic. 1: only an English brief. 2:
-  bilingual brief. 3: attested-usage sheet filed for the greeting,
-  meeting after Eid, a slow start, a second meeting before price, the
-  most senior person addressed first, Saudi-specific checks before any
-  post, and the owner or the client's team attends; the agent does not.

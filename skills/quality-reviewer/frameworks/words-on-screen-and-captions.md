@@ -36,10 +36,61 @@ person's clothing or badge, or in the first two seconds are critical.
   social captions are read on a small screen with the sound often
   off, so hold them to 17 a second and a two-second minimum for a
   full line [judgment]. A title of a few words needs at least 1.5
-  seconds [judgment]. An end card with a price needs time to read
-  the price and its period: at least 2 seconds, more if it carries
-  a second language [judgment]. The film editor owns the timing; you
+  seconds [judgment]. An end card's hold follows the end-card rule
+  below. The film editor owns the timing; you
   report text that cannot be read, with its timecode and the rate.
+
+## Counting Arabic captions, and the order of fixes
+
+The streamer's guide gives the limit per line; it does not say how
+vowel marks or digits are counted [S18]. The rule the pack uses
+[judgment]:
+
+- Count every letter, space, punctuation mark and digit as one.
+- Do not count Arabic vowel and other marks: they are combining marks
+  drawn on the letter and take no width [S64]. A line "46 with marks"
+  that is 40 without them is 40.
+- A Latin brand name or digits inside an Arabic line count one each,
+  but measure the rendered line: if it is wider than a full line of
+  Arabic letters at the same size and font, treat it as over.
+- The reading rate uses the same count: counted characters divided by
+  seconds on screen.
+
+When a line is over, fix in this order, stopping when it passes:
+
+1. Re-count by the rule on the export; many "over" lines are not.
+2. Break the line at a phrase boundary into two lines (two is the
+   limit). No word changes.
+3. Give it more time if the cut allows (the film editor).
+4. Split it into two captions at a sentence boundary.
+5. Shorten the words last: the copywriter and the Arabic editor, with
+   the changed copy approved again and the claims log checked.
+Never shrink the type below the legibility measure, and never strip
+vowel marks the approved copy has; both change what was approved.
+
+## End cards: hold by language
+
+A leading UK broadcaster's rule for text that must be read is a
+recognition period plus time per word (16 words: 3.2 s plus 3 s, then 2 s
+more for significant information) [S60]. It is a UK television rule;
+for a UAE channel or cinema, the channel's own sheet governs. The
+pack borrows the method [judgment]:
+
+- Reading time = counted characters (rule above) divided by 17 for
+  social, or the platform's rate if it states one.
+- Add 2 seconds for recognition; add 2 more for the price, the
+  offer terms or a number a viewer must copy.
+- A card with two languages holds for the longer of the two, not the
+  sum, plus a phone number or web address held at least 4 seconds on
+  its own [judgment].
+- Arabic is counted in characters, never in words: a word can carry a
+  whole English phrase.
+
+Worked case (invented): the Arabic tagline is 28 counted characters
+and the phone number is 13. Reading 41 / 17 = 2.4 s, plus 2 for
+recognition, plus 2 for the number = 6.4 s. A 2-second hold fails with
+a gap of 4.4 s; the film editor lengthens the card or drops the
+tagline from it, one change.
 
 ## Arabic lettering
 

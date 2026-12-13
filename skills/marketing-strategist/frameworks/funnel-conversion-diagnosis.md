@@ -21,7 +21,7 @@ step is wasted: fix the biggest leak first.
 2. **Page match.** Does the page repeat the ad's promise in the first
    screen, in the visitor's language, with proof and one action?
 3. **The form or checkout.** Count fields and steps; list payment
-   options a Gulf buyer expects (card, wallet, cash on delivery, tabby
+   options a UAE buyer expects (card, wallet, cash on delivery, tabby
    or tamara where the client offers them); delivery date and fee shown
    early; guest checkout; Arabic and right-to-left layout that works.
 4. **Call and chat handling.** Phone and WhatsApp are often the real

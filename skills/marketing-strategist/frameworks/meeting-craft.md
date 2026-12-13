@@ -48,7 +48,7 @@ has a favourite idea; a board meets; a number is disputed.
 - Record decisions and owners in the Open items; correct the artifact.
 - If someone objected, offer a one-to-one before the next meeting.
 
-## UAE and Gulf points
+## UAE points
 
 - Founders are often the brand owner; direct challenge in a group can
   cost face. Raise hard points in private first [judgment, from

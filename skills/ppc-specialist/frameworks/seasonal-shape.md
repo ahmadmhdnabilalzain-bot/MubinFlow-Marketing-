@@ -83,3 +83,51 @@ unchanged: price AED 110.40, contribution AED 25.99 an order (138 - 27.6
 Normal-week target was 3.47, so the sale target is above 4.25, or the
 sale loses money. The agent shows the founder this before the sale,
 caps the daily budget, and reads delivered orders after 14 days.
+
+## Peak-event bidding: watch, thresholds, rollback
+
+Use for a 1 to 7 day Search event (a sale, National Day, White
+Friday). The performance lead's peak-day command playbook covers a
+signal that breaks mid-day; this is the plan that sits before it.
+
+Before the event:
+1. Seasonality adjustment, only for a short event. Google says use it
+   only if you expect a major conversion-rate change, because Smart
+   Bidding already manages seasonal events; it suits events of 1 to 7
+   days and works less well past 14 days; it applies to Target CPA and
+   Target ROAS Search, Shopping and Demand Gen campaigns [S4105].
+   Size it from last year's conversion-rate index for the same window,
+   then halve the uplift if the offer is new [judgment]. Done when the
+   adjustment covers the event dates only.
+2. Fix the rollback numbers in the plan: daily cap, the break-even
+   return for the sale price ([break-even](break-even.md)), stock
+   limit, refusal rate. Record who may stop what.
+3. Freeze other changes from 7 days before (see step 5 above).
+
+During the event, a fixed check rhythm [judgment]:
+- Hourly in trading hours, UAE time: spend against the hourly share of
+  the day's plan; platform results against store or CRM orders;
+  impression share lost to budget; disapprovals; stock.
+- Alert at spend above 130% of the day's plan by mid-day, platform
+  results above 1.5 times orders (a doubled tag), a rolling 3-hour
+  delivered return under break-even, or any disapproval on a hero ad.
+- Do not read cost per result before 30 conversions or 3 hours of
+  steady data; judge on delivered orders.
+
+Rollback ladder, one rung at a time, each logged:
+1. Cap the daily budget to the plan. Budget edits move pace without
+   restarting learning, unlike target edits.
+2. Remove the seasonality adjustment if the conversion-rate uplift did
+   not appear after the first half day, since bids then overpay [S4105].
+3. Tighten the target by one step (about 10%) only on campaigns past
+   learning; never mid-event on a new automated campaign.
+4. Stop the campaign that tripped the stop rule (safe stop; restart is
+   a release).
+5. After the event: delete the adjustment if it is still on, step
+   budgets down within 3 days, and read delivered orders at 14 days.
+
+Worked case: Rimal Roastery National Day. Sale price AED 110.40,
+break-even return 4.25. At 13:00 spend is 140% of plan and platform
+purchases are 1.9 times orders: tag doubled. Cap budgets to plan,
+no target edit, tell the performance lead, and run its peak-day
+steps.

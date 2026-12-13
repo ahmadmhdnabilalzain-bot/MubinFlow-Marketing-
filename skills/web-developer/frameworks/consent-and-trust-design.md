@@ -65,7 +65,7 @@ Verified: 2026-12-10
 
 - Show the final payable amount, with VAT and delivery, before the
   last step; no fee appears for the first time at payment. See
-  [Gulf commerce](gulf-commerce.md).
+  [UAE commerce](gulf-commerce.md).
 - Prices in AED; "excl. VAT" shown for business buyers.
 - Countdowns must be true; no "only 2 left" unless stock is that low;
   no pre-selected add-ons; one-click cancel as easy as sign-up.

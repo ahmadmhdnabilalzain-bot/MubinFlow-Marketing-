@@ -47,8 +47,8 @@ Arabic is draft. The samples below are drafts of this kind.
 - Write to be read: a natural sentence in clear standard Arabic
   with Gulf courtesy, not an English sentence in Arabic words.
 - Key noun and date first; the deadline in the first words.
-- One numeral system through the message; Western digits for prices
-  and dates unless the client style says otherwise.
+- One numeral system through the message; choose the form by
+  [digits and bidi](../../uae-market/digits-and-bidi.md) and the client style.
 - Arabic punctuation (، ؟ ؛); a Latin brand name or code goes at the
   end or in its own left-to-right span.
 - Gender-neutral plural address ("اطلبوا") unless gender is stored.
@@ -56,20 +56,19 @@ Arabic is draft. The samples below are drafts of this kind.
   once, on the real last day.
 - Preheader adds one fact and is not the subject again.
 
-Cut-off email, Sadaf Oud (fictional), for the Saudi and Kuwait deadline
-Thursday 25 February (UAE orders close Wednesday 3 March). Arabic lines
-are drafts for the Arabic editor, not for release:
-- AR 1: "اطلبوا قبل الخميس 25 فبراير لتصلكم عطوركم قبل العيد" /
-  "الإمارات: الطلبات حتى الأربعاء 3 مارس"
-- AR 2: "آخر موعد لطلبات السعودية والكويت: الخميس 25 فبراير" /
+Cut-off email, Sadaf Oud (fictional), for the UAE deadline Wednesday
+3 March. Arabic lines are drafts for the Arabic editor, not for release:
+- AR 1: "اطلبوا قبل الأربعاء 3 مارس لتصلكم عطوركم قبل العيد" /
   "مجموعة عطور العيد جاهزة للطلب"
-- AR 3: "هل عطركم جاهز؟ طلبات السعودية والكويت حتى الخميس" /
+- AR 2: "آخر موعد لطلبات الإمارات: الأربعاء 3 مارس" /
+  "اطلبوا الآن ليصلكم عطركم في الوقت"
+- AR 3: "هل عطركم جاهز؟ الطلبات تغلق الأربعاء" /
   "بعد هذا التاريخ قد لا تصل قبل العيد"
-- EN 1: "Order by Thursday 25 February for Saudi and Kuwait delivery
-  before Eid" / "UAE orders close Wednesday 3 March"
-- EN 2: "Eid oud: the Saudi and Kuwait cut-off is this Thursday" /
+- EN 1: "Order by Wednesday 3 March for delivery before Eid" /
   "The Eid collection is ready to order"
-- EN 3: "Is your Eid oud sorted? Orders close Thursday" /
+- EN 2: "Eid oud: the UAE cut-off is this Wednesday" /
+  "Order now so it arrives in time"
+- EN 3: "Is your Eid oud sorted? Orders close Wednesday" /
   "After that, delivery may miss Eid; dates are an estimate"
 
 ## Testing

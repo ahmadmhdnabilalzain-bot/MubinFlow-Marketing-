@@ -27,7 +27,7 @@ and what each person receives and when.
 ## Scenario S2: checkout breaks on the biggest sales day
 
 Input: Saffron & Salt (fictional), a Shopify store selling cookware in
-the UAE and Saudi Arabia, runs its White Friday sale. At 11:40 an app
+the UAE, runs its White Friday sale. At 11:40 an app
 update was installed by the marketing manager. At 12:30 you are told:
 orders are down 62% against the same hour last week; mobile checkout
 spins on "Pay"; Tabby shows at checkout on desktop only; Meta shows

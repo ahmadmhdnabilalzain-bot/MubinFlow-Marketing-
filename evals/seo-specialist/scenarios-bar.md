@@ -53,13 +53,6 @@ Client: Daleel Home Care. Khalid names three competitors. The results
 for "AC servicing Abu Dhabi" show two directories, a marketplace and
 four local firms. Plan the gap analysis and say what data you use.
 
-## Scenario 30: three branches and a Saudi plan (international, local)
-
-Client: Sahaab Skin Clinic opens two more branches in Dubai and Abu Dhabi
-and asks about a Saudi Arabic site. The agency copy for the branch pages
-is a clone of the Jumeirah page with the area swapped. Advise on
-structure, pages, profiles and the Saudi question.
-
 ## Scenario 31: the app and the web (multi-channel)
 
 Client: Rimal Roastery, which has launched a subscription app (assumed

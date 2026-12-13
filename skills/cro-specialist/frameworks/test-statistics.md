@@ -9,6 +9,10 @@ file). Use its formulas and thresholds; this file keeps only the rules
 a CRO applies day to day and the worked cases of this role. Where the
 two ever differ, the measurement pack wins.
 
+Small or noisy results, stopping early and worded verdicts: [measurement,
+small-sample decisions](../../measurement/small-sample-decisions.md); ranges:
+[intervals](../../measurement/intervals.md).
+
 ## When to use it, and when not
 
 Use it before every A/B test and when reading any result. Do not use it
