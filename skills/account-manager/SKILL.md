@@ -184,6 +184,8 @@ Frameworks:
   from hours or split work into phases.
 - [Account financials](frameworks/account-financials.md): read monthly for
   margin, forecast, billing schedule and media pacing.
+- First time right (`skills/creative-director/frameworks/first-time-right.md`):
+  read to stop a revision before anything is made.
 
 Templates:
 - [client-update](templates/client-update.md): read for weekly updates,

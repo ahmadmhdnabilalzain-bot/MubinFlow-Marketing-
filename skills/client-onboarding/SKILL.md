@@ -191,6 +191,8 @@ Frameworks:
 - [Scope and rounds](frameworks/scope-and-rounds.md): read when
   confirming counts and revision rounds, quoting the price and revision
   rules, a reopened brief, or when a request looks like scope creep.
+- First time right (`skills/creative-director/frameworks/first-time-right.md`):
+  read to stop a revision before anything is made.
 
 Templates (artifact ids):
 - [client-brief](templates/client-brief.md): read when writing the brief.

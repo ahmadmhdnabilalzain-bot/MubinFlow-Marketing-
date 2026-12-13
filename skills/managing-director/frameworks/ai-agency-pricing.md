@@ -124,9 +124,10 @@ serve (review-heavy packages, many rounds, Arabic checks).
 
 1. **Cost to serve** = the sheet's API cost plus the automated review
    and re-run cost the package really triggers: re-runs after the one
-   free revision, automated reader panels, OCR round trips. Take it from
-   the Costing Analyst's sheet, or mark the missing line as a gap for the
-   Costing Analyst. A human reviewer rate is never used.
+   free revision (on the agency, never a sheet line: take them from
+   the run log), automated reader panels, OCR round trips. Take the
+   rest from the Costing Analyst's sheet, or mark the missing line as
+   a gap for the Costing Analyst. A human reviewer rate is never used.
 2. **Compare** with the price for the agreed count, per month.
 3. **If cost to serve exceeds sheet x 5**, do not change the multiplier
    or add a fee. Flag it, show the gap per month, raise it with the

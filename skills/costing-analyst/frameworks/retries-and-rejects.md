@@ -21,12 +21,22 @@ Claude and Gemini text runs are counted once from their steps
   ([media generation](../../media-generation/SKILL.md)); the 90% plan
   sits inside that cap.
 
-## Client revision rounds
-If the package includes revision rounds, add a line per round type
+## The free revision: on the agency, never a line (LEDGER 4gg)
+Every piece carries one free minor revision. It is on the agency:
+the cost x 5 is what covers it. So the sheet and the quotation hold
+no revision line, no allowance for it and no multiplier. Do not add
+it to the 1 / 0.9 allowance either: that stays as the pass-rate plan
+for the first delivery. The agency's job is to avoid the revision
+(`skills/creative-director/frameworks/first-time-right.md`);
+a reshoot is never in it, it is a change order, paid first.
+
+## Paid revision rounds beyond the free one
+If the package sells more rounds, add a line per round type
 with its own count: rounds x the runs and generations a round
 repeats, priced like the original. Default sheets show "none". The
 default of two rounds in a proposal is a package term; when it is
-sold, the sheet carries it as its own line.
+sold, the sheet carries it as its own line. Only a sold round is a
+line; the free one never is.
 
 ## When the standard move is wrong
 - A hard subject (food, hands, crowds) with a measured pass rate under
@@ -36,3 +46,6 @@ sold, the sheet carries it as its own line.
 ## Failure modes
 - Applying 1.11 to text runs, which double counts.
 - Folding revision rounds into the allowance.
+- Wrong answer: "a free-revision line on the sheet". The free
+  revision is on the agency, covered by the x 5; a line, a factor or
+  a quotation row for it is a mistake.

@@ -60,6 +60,8 @@ Total AED 439.88; x 5 = 2,199.40; rounded up to 2,200.
   a stated assumption (the 90% pass rate), so the client's price
   moves only when the package does.
 - Floors a small package: a small mix prices small.
+- Adds a line for the one free revision: it is on the agency and the
+  x 5 covers it (LEDGER 4gg); only a sold extra round is a line.
 - Prices on a stated average post: a film costs about five times a
   picture on the worked sheets; use the mix.
 
@@ -84,7 +86,8 @@ Total AED 439.88; x 5 = 2,199.40; rounded up to 2,200.
   field-work-card.md), shooter's price + 20%, never x 5.
 
 ## Check first when a sheet looks wrong
-Mix typed wrongly (films counted as pictures); Claude tokens at the
+A free-revision line (remove it); mix typed wrongly (films counted
+as pictures); Claude tokens at the
 wrong model's rate; a resolution tier below delivery size;
 a shared line charged in full to one client.
 

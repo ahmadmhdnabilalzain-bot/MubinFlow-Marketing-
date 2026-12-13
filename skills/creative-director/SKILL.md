@@ -146,6 +146,8 @@ Frameworks:
   pair type.
 - [Imagery and motion](frameworks/imagery-motion.md): read to set photo style.
 - [Operations](frameworks/creative-operations.md): read to set rounds, records.
+- [First time right](frameworks/first-time-right.md): read to stop a revision
+  before anything is made.
 - [Cultural sensitivity](frameworks/cultural-sensitivity.md): read to
   review religion, symbols and representation.
 - [Ramadan phases](frameworks/ramadan-phases.md): read for tone by phase;
