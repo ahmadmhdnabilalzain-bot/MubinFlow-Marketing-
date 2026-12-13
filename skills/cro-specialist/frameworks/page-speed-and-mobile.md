@@ -38,6 +38,41 @@ throttled connection.
   big defects without testing. Do not forecast a lift from published
   numbers. The size of the effect depends on how slow you start.
 
+## Pricing a speed penalty
+
+When mobile converts below desktop, or a slow band converts below a
+fast one, turn it into leads and AED before asking for the fix:
+
+1. Split the client's own conversion by load band (LCP at or under
+   2.5 s against over) or by device, from the same period and source.
+2. Leads lost = visits in the slow band x (conversion in the fast band
+   less conversion in the slow band).
+3. Money = leads lost x lead-to-sale rate x contribution per sale
+   (the method in [valuing a change in AED](
+   ../playbooks/hypotheses-and-backlog.md#valuing-a-change-in-aed)).
+4. Give a range: the interval on each conversion rate and on the
+   lead-to-sale rate (measurement pack,
+   [intervals](../../measurement/intervals.md)); state the low, middle
+   and high figures, never one number.
+5. Grade it observational: grade D, correlation and not a lift
+   forecast. Slow sessions differ (older phones, weak networks,
+   other sources), so treat the figure as a ceiling; do not forecast
+   from published numbers.
+6. Compare with the cost of the fix (developer days, any tool
+   cost). Recommend the fix when the low figure beats the cost.
+
+Worked case (fictional bookings page, one month, mobile only): 24,000
+visits; 14,400 in the fast band convert at 3.6% to a booking enquiry,
+9,600 in the slow band at 2.1%. Gap 1.5 points, interval 1.1 to 1.9
+points. Leads lost = 9,600 x 0.015 = 144 (range 104 to 184). Of the
+enquiries 40% become paid bookings (interval 36% to 44%, 500
+enquiries) at AED 220 contribution: 144 x 0.40 x 220 = about AED
+12,700 a month, range about AED 8,200 to AED 17,900. Grade D,
+observational, a ceiling. Fix: compress and size the hero image and
+defer two scripts, three developer days at AED 3,000 in all. The low
+figure is nearly three times the cost: fix first, then read the band
+split again after four weeks.
+
 ## Procedure
 
 1. Run PageSpeed Insights on the page; record field and lab values.

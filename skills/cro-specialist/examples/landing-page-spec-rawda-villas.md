@@ -128,7 +128,7 @@ First form, name and mobile on screen one:
   section.
 - Mirrored layout in Arabic; digits, the phone field and amounts stay
   left to right inside the line; Arabic numerals not forced.
-- Arabic copy source: written natively by the `copywriter`, never a
+- Arabic copy source: written in Arabic by the `copywriter`, never a
   translation of the English; reviewed by the `arabic-editor`.
 - Fonts: one Arabic family and one Latin family, two weights each,
   under 120 KB in all.

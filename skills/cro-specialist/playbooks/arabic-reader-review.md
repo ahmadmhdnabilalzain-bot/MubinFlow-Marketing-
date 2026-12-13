@@ -45,7 +45,8 @@ is an attested-usage review plus the client's own results, kept in one log.
    action. If the client puts the page before its own audience, log
    that as research; it does not replace the checks.
 5. Ask about cost, trust and tone in the audience's words; note
-   dialect cues (Emirati, Levantine, Egyptian) without ranking dialects.
+   dialect cues heard in the client's own UAE audience without ranking
+   dialects.
 6. Record: each finding with severity, owner, fix and status. Send
    defects to the web-developer, language to the arabic-editor.
 7. After the fix, run the attested-usage check again on the changed

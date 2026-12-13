@@ -4,6 +4,17 @@ Scope: the agency serves the UAE only. A task about another country
 is outside the agency's scope; say so in one line and pass it to the
 account manager.
 
+Scope test, run first on every task that names visitors, segments,
+markets or a plan:
+
+1. Is the buyer in the UAE? 2. Is the platform or channel one the
+UAE client uses for UAE buyers? 3. Does UAE law govern the sale?
+UAE residents of any nationality are in scope; another country as a
+market is not. If any answer is no: write one line ("outside the
+UAE scope; passed to the account manager"), give no numbers, no
+copy, no prices, no segments, no rules and no calendar for that
+country, and carry on with the UAE part of the task.
+
 Verified: 2026-12-06.
 
 General market, culture and calendar facts live in the
@@ -37,7 +48,7 @@ specific to conversion craft.
   on Android; check line height and diacritics on the real devices.
 - Copy: Modern Standard Arabic suits UAE readers; Khaleeji touches suit
   social proof and chat. Do not translate calls to action word for
-  word; write them natively with the copywriter.
+  word; write them in Arabic, not translated, with the copywriter.
 
 ## Phone-first browsing
 

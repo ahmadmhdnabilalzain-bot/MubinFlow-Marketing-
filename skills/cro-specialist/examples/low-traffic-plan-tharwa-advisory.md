@@ -23,16 +23,17 @@ managers and founders into booked discovery calls.
 
 ## 2. Evidence plan (two weeks)
 
-1. Five moderated tests with finance managers or founders of companies
-   with AED 3 million or more turnover, recruited through the client's
-   own contacts, thinking aloud on the page; five users find most
-   issues for one audience group; two groups need their own users
-   [S75]. Task: "You need to register for corporate tax. Find out what
-   it costs and what happens next."
+1. A blind task-visitor round: five to six `task-visitor` runs per
+   language, clean sessions, on the page, task: "You need to register
+   for corporate tax. Find out what it costs and what happens next."
+   Model-run evidence: a lead until a second source agrees; five runs
+   find most issues for one audience group; two languages need their
+   own runs [S75].
 2. Twenty recordings of the page, filtered to sessions of at least
    30 seconds, to see where readers stop.
 3. Read 12 of Arjun's discovery-call notes for the first question
-   asked and the reason a prospect did not proceed. Names are not
+   asked and the reason a prospect did not proceed (existing notes only; no new
+   calls). Names are not
    recorded in any file.
 4. One-question exit survey for 4 weeks: "What would you want to know
    before you book a call?" [judgment].
@@ -40,7 +41,7 @@ managers and founders into booked discovery calls.
 ## 3. Expected findings and how to read them
 
 Findings are labelled B only when two methods agree. If, for example,
-four of five testers cannot find a price range and the call notes show
+four of five runs cannot find a price range and the call notes show
 cost as the first question, grade B: ship a "typical fees" section.
 A finding seen in one method only is a lead.
 
@@ -80,7 +81,7 @@ only ones whose effect can be seen on this traffic [S77]:
 
 ## 6. Learning record
 
-Entry written at the end: what the testers said, what changed, the
+Entry written at the end: what the task-visitor runs showed, what changed, the
 before and after with the control, the grade (B for the research,
 C for the before-and-after) and the review date six months out.
 

@@ -14,6 +14,11 @@ the page under test, `performance-report` for the baseline, and
 
 ## Steps
 
+0. Scope test ([UAE specifics](../uae.md), scope test): buyer,
+   platform and law all UAE? If not, write one line, give no numbers
+   or copy for that country, pass it to the account manager and plan
+   the UAE part only. Segments are UAE segments (language, device,
+   source, city, nationality group of UAE residents).
 1. State the hypothesis and primary metric; one metric only. Done
    when the metric has an exact event definition.
 2. Pull the baseline: last 8 weeks, same traffic, same device mix.

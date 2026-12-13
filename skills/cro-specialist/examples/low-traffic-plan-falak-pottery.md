@@ -58,7 +58,8 @@ one bundle, and measure before and after.
 - Fixed now (no test): the first screen says what is taught, the
   place, the price from AED 380 and one button, "WhatsApp us";
   prices shown in AED with VAT status stated; next dates visible;
-  the Arabic page written natively; the tap target at least 44 px.
+  the Arabic page written in Arabic, not translated; the tap target
+  at least 44 px.
 - Not tested: button colour, headline, hero photo, price display.
   Reason: effect too small for the traffic; the bundle goes together.
 - Decision rule written before the block: a 4-week block per change;

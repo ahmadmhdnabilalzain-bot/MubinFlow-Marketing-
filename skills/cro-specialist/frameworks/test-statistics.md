@@ -78,6 +78,45 @@ Write the stopping rule in the `experiment-plan` before launch. A test
 stopped early for harm (guardrail breach) is allowed and is logged as
 such.
 
+## Step 3b: a re-run after an inconclusive test
+
+Not the same as pooling repeats planned in advance. When the first
+result was close and someone asks to run it again, or to pool the two
+runs, or to extend it a few days:
+
+1. The choice to re-run was made after seeing data, so the first test
+   can no longer be read as a fixed-horizon test.
+2. The re-run is a new test: same metric, rule and population, its own
+   sample size for the effect you care about, its own stop date, all
+   written before launch.
+3. Report each test's interval first. Show the pooled interval of the
+   two only if the effects are compatible (a simple heterogeneity
+   check: the gap between the two differences against the square root
+   of the sum of their squared standard errors) and the design did not
+   drift (same traffic sources, page, tracking, season).
+4. When the first result is what triggered the re-run, decide on the
+   re-run alone; show the pooled figure as context only.
+5. Never average p-values. Never extend the first test "a few more
+   days".
+
+Why: continuing because a result was close is a choice that depends
+on the data, which inflates the false-positive rate, and pooling the
+selected data carries that bias in [judgment; the peeking effect itself
+is in S19, a secondary source]. Link:
+[reading test data](../../measurement/reading-test-data.md).
+
+Worked case (form completion, simulated): control 880 of 4,000
+(22.0%), variant 944 of 4,000 (23.6%); difference 1.6 points, interval
+-0.2 to +3.4, p about 0.09. Inconclusive. The client asks to run it
+again and report the pooled figure. Plan the re-run for +1.5 points
+on 22%: about 12,300 per arm, four weeks, stop date written. Result:
+control 2,706 of 12,300, variant 2,788 of 12,300; difference 0.7
+points, interval -0.4 to +1.7, p about 0.21. Heterogeneity: the gap
+0.9 points against a standard error of 1.1 points, compatible. Pooled
+(16,300 per arm): 22.0% against 22.9%, interval 0.0 to +1.8, p about
+0.05. Decision: on the re-run alone, no proven lift; the pooled figure
+is context and is not claimed as a win.
+
 ## Step 4: sample-ratio mismatch (SRM)
 
 Compare the observed split with the planned split using a chi-square

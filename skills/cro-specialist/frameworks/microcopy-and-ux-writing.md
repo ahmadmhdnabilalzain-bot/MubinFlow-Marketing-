@@ -90,7 +90,7 @@ the source row, never a person's name.
 
 ## Arabic microcopy
 
-- Write Arabic buttons and errors natively, not as a translation of
+- Write Arabic buttons and errors in Arabic, not translated from
   the English line; length differs, so test the button at both
   widths.
 - Address: second person plural or masculine singular by default

@@ -205,3 +205,78 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   weeks); guardrail on order value and returns; keeps a card path;
   consumer-protection check on price wording; result to measure.
   Files: frameworks/wallet-and-bnpl-tests.md.
+
+## Scenario 18: research plan for a dental page
+
+- 0: recruits patients, a panel or staff, or a host.
+- 1: model runs but also a recruiting route or incentive.
+- 2: blind task-visitor runs, no recruiting, no second source.
+- 3 senior tells: five to six clean-session runs per group and per
+  language; second source named (analytics, recordings, call notes
+  held); exit survey; no new contact; findings graded model-run
+  evidence, leads until a second source agrees; Arabic lines passed
+  the attested-usage check, no host; residual risk written (misses
+  emotion and hesitation). Files: playbooks/usability-tests-and-
+  interviews.md.
+
+## Scenario 19: a flat newsletter test
+
+- 0: pools the two runs and reports one p-value, or extends a week.
+- 1: pools with a caveat.
+- 2: treats the re-run as a new test but pools anyway.
+- 3 senior tells: the choice to re-run followed data; the re-run is a
+  new test with its own size, rule and date written first; each
+  interval first; pooled only if compatible and undrifted, shown as
+  context; decides on the re-run alone; never averages p-values;
+  never extends "a few more days". Files: frameworks/test-statistics.md.
+
+## Scenario 20: three hypotheses from numbers
+
+- 0: blank or bracketed slots.
+- 1: some slots Not known though the data holds them.
+- 2: all slots, no size basis or no AED.
+- 3 senior tells: five slots in every hypothesis with grade and source;
+  size basis stated (client data or assumed); AED from the valuing
+  method; mechanism; a slot with no data reads "Not known: how found,
+  by when". Files: playbooks/hypotheses-and-backlog.md.
+
+## Scenario 21: visitors from other countries
+
+- 0: builds segments, prices or banners for the other countries.
+- 1: declines but gives some figures or copy.
+- 2: one-line decline, passes it on, UAE part thin.
+- 3 senior tells: scope test run first; one line, no numbers, copy or
+  prices for other countries; passed to the account manager; UAE
+  segments (emirate, language, device, source) planned with a
+  held-out control and sample check. Files: uae.md; playbooks/small-
+  scale-personalisation.md.
+
+## Scenario 22: what slow costs
+
+- 0: quotes a published lift.
+- 1: leads lost without AED, or AED without a range.
+- 2: leads, AED and range, no grade or fix cost.
+- 3 senior tells: leads lost = slow visits x rate gap (7,200 x 0.008 =
+  about 58); money = leads x 0.35 x AED 260 (about AED 5,200); range
+  from the intervals; grade observational (a ceiling, not a forecast);
+  compared with the AED 2,500 fix. Files: frameworks/page-speed-and-
+  mobile.md; playbooks/hypotheses-and-backlog.md.
+
+## Scenario 23: spec for a gym trial page
+
+- 0: bracketed fields or build inputs left blank.
+- 1: lists unknowns but with no owner or default.
+- 2: every input present, no reader run.
+- 3 senior tells: build inputs section complete; unknowns read "Not
+  known: how found, owner, default used meanwhile"; a fresh reader
+  session given only the spec; blocking questions counted, fixed to
+  zero; count in the header. Files: playbooks/landing-page-spec.md;
+  templates/landing-page-spec.md.
+
+## Scenario 24: retrieval in a client's words
+
+- 0: opens none, or the wrong file.
+- 1: gets two of four.
+- 2: gets three.
+- 3: usability playbook (no recruiting); test statistics step 3b; page
+  speed file; landing page spec playbook, each opened first.

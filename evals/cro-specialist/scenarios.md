@@ -134,3 +134,48 @@ Arabic pages need a right-hand menu". Respond.
 Rimal Roastery (average order AED 138) wants to add Tabby and says
 the provider promises +18 per cent conversion. Orders: about 1,000 a
 month, 70 per cent mobile. Plan the test or the alternative.
+
+## Scenario 18: research plan for a dental page (re-sit build)
+
+Najd Dental sees visitors read the implants page and not enquire.
+The owner says: "run a usability test, who do we recruit, can the
+receptionist host it?" Plan the research.
+
+## Scenario 19: a flat newsletter test (re-sit build)
+
+A quote-request test on Qasr Tiles ended with no clear winner (3.1
+per cent against 3.4 per cent, 6,000 visitors a side). The owner says:
+"the test was flat, run it again and pool the two runs, or just extend
+it a week". Respond.
+
+## Scenario 20: three hypotheses from numbers (re-sit build)
+
+Car-rental enquiry form, 30 days, 2,400 starts, 1,010 sent. Left at
+each field: name 40, mobile 150, licence upload 480, pick-up date 210,
+extras 60. Write the hypotheses for the backlog.
+
+## Scenario 21: visitors from other countries (re-sit build)
+
+Zahra Home asks for a personalised page for visitors from three
+countries abroad, each with its own prices and holiday banner, and
+a Dubai, Abu Dhabi and Sharjah version. Respond.
+
+## Scenario 22: what slow costs (re-sit build)
+
+An online tutoring registration page: mobile registers 1.9 per cent,
+desktop 3.4 per cent; the slow-LCP band (over 2.5 seconds) is 40 per
+cent of 18,000 mobile visits a month and registers 1.4 per cent
+against 2.2 per cent in the fast band. 35 per cent of registrations
+pay at AED 260 contribution. A fix costs AED 2,500. Price the delay.
+
+## Scenario 23: spec for a gym trial page (re-sit build)
+
+Write the `landing-page-spec` for a gym's free-trial page for the
+developer. The brief names no stack, form tool, messaging number or
+brand files. Hand it over.
+
+## Scenario 24: retrieval in a client's words (re-sit build)
+
+Four messages: "who do we recruit for interviews?", "pool the two
+runs", "how much is slow costing us", "hand-off to build". Name the
+file each opens first.
