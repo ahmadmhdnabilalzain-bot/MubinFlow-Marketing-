@@ -2,12 +2,6 @@
 
 Part 7 of 8.
 
-#### `change-order`
-Service: always. Cadence: on-event.
-Client approval: always. Release: yes, by person.
-Screen: change.
-Needs: proposal, roadmap-90d, work-request, service-plan (service-sold-alone).
-
 #### `brand-guidelines`
 Service: always. Cadence: once.
 Client approval: always. Release: yes, by person.
@@ -284,3 +278,9 @@ Service: conversion. Cadence: quarterly.
 Client approval: none. Release: no.
 Screen: none.
 Needs: marketing-strategy, performance-report.
+
+#### `experiment-plan`
+Service: conversion. Cadence: monthly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: cro-audit, optimisation-plan.

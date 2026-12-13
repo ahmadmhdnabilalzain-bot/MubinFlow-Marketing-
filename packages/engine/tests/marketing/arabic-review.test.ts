@@ -177,15 +177,14 @@ describe("the list asks for the editor's review", () => {
   });
   it("with Arabic, the editor too, and sign-off waits for them", () => {
     const doc = docOf(e.id, { status: "in-review", carriesArabic: true });
-    expect(kinds(ask(doc))).toEqual([...rows.map((r) => `review:${r}`),
-      `review:${ED}`]);
+    expect(kinds(ask(doc))).toEqual(e.reviewers.map((r) => `review:${r}`));
     const done = { ...doc, reviewedBy: rows };
     expect(kinds(ask(done))).toEqual([`review:${ED}`]);
     expect(kinds(ask({ ...doc, reviewedBy: [...rows, ED] })))
       .toEqual([`sign-off:${signer(e)}`]);
   });
   it("the facts' list is per document", () => {
-    const one = [e.reviewers[0]] as never[];
+    const one = [rows[0]] as never[];
     const doc = docOf(e.id, { status: "in-review", requiredReviewers: one });
     expect(kinds(ask(doc))).toEqual([`review:${one[0]}`]);
     const other = docOf(e.id, { status: "in-review" });

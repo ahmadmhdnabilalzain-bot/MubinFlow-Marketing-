@@ -120,12 +120,6 @@ Agent: web-developer. Kind: protective. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none. Person: none.
 
-#### `request-host-access`
-Show the client the secure host-access request
-Agent: web-developer. Kind: shown-to-client. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
-
 #### `read-and-back-up-client-host`
 Read and back up the client's host after their grant
 Agent: web-developer. Kind: internal. In product: yes.
@@ -283,3 +277,9 @@ Reminder and invitation templates.
 Agent: account-manager. In product: no.
 Based on: none. From level 2.
 Must state: signed wording, recipients, limits, owner, end date.
+
+#### `invoice-chase-release`
+Invoice chase ladder.
+Agent: managing-director. In product: no.
+Based on: none. From level 2.
+Must state: ladder to day 15, wording, recipients, owner, limits, end date.

@@ -79,5 +79,6 @@ owner an agent id or a named person and role; due a date or a dash.
 |----|-------------------|----|
 One row for `marketing-analyst` (what to take into the client report and
 which figures to reconcile); one row for `performance-lead` (what moves in
-the optimisation plan); by a date.
+the optimisation plan); one row for `account-manager` (what to show
+the client, from the signed report); by a date.
 ```

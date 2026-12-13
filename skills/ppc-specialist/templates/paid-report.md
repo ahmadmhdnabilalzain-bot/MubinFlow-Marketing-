@@ -68,4 +68,5 @@ test) gets every field on every item. The structure is the fenced block.
 | --- | --- | --- |
 | `marketing-analyst` | use the reconciliation in the review | date |
 | `performance-lead` | use the figures in the optimisation plan | date |
+| `account-manager` | show the client the signed report | date |
 ```

@@ -2,11 +2,6 @@
 
 Part 6 of 8.
 
-#### `work-from-request`
-Row: creative-direction needs work-request (draft).
-When: the work is asked for by a client's request.
-Holds when in scope: the producing agent only.
-
 #### `piece-carries-arabic`
 Row: creative-direction needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
@@ -285,3 +280,9 @@ Service: always. Cadence: on-event.
 Client approval: none. Release: no.
 Screen: none.
 Needs: client-brief, proposal, roadmap-90d.
+
+#### `change-order`
+Service: always. Cadence: on-event.
+Client approval: always. Release: yes, by person.
+Screen: change.
+Needs: proposal, roadmap-90d, work-request, service-plan (service-sold-alone).

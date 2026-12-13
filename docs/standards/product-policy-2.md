@@ -2,6 +2,12 @@
 
 Part 2 of 8.
 
+#### `adopt-signed-off-sop`
+Adopt a new or changed SOP after sign-off
+Agent: operations-manager. Kind: internal. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
 #### `re-run-failed-outward-automation`
 Re-run a failed automation that writes, posts, emails or spends
 Agent: operations-manager. Kind: live-change. In product: yes.

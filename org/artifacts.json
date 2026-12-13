@@ -482,7 +482,8 @@
       ],
       "signOff": "account-manager",
       "reviewers": [
-        "arabic-editor"
+        "arabic-editor",
+        "gulf-reader"
       ]
     },
     {
@@ -1053,7 +1054,8 @@
       "producer": "seo-specialist",
       "consumers": [
         "marketing-analyst",
-        "performance-lead"
+        "performance-lead",
+        "account-manager"
       ],
       "signOff": "performance-lead"
     },
@@ -1065,7 +1067,8 @@
       "producer": "ppc-specialist",
       "consumers": [
         "marketing-analyst",
-        "performance-lead"
+        "performance-lead",
+        "account-manager"
       ],
       "reviewers": [
         "marketing-analyst"

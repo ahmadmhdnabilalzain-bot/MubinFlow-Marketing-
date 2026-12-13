@@ -961,8 +961,9 @@ tools:
             share-live-dashboard-with-client, send-roi-report-to-client,
             send-ranking-report-to-client, send-social-report-to-client,
             show-service-update, send-decline-to-client,
-            send-onboarding-message-outside-flow, read-analyse-and-draft,
-            hand-off-and-log, sign-off-or-return, re-export-signed-off-kit-item,
+            send-onboarding-message-outside-flow, send-project-plan-to-client,
+            request-host-access, read-analyse-and-draft, hand-off-and-log,
+            sign-off-or-return, re-export-signed-off-kit-item,
             onboarding-internal-setup, send-onboarding-message-in-signed-flow,
             send-contract-for-e-signature, share-folder-with-client,
             pause-own-replies, send-reply-in-listed-classes,
@@ -1000,9 +1001,9 @@ tools:
             pause-own-campaign, optimise-bids-and-budgets,
             run-ab-tests-in-test-reserve, launch-or-unpause-campaign,
             auto-create-ads-or-targeting, change-above-ppc-limits,
-            add-overtime-or-capacity, send-project-plan-to-client,
-            edit-live-site-for-seo, seo-outreach-and-link-work,
-            edit-business-profile, pause-own-social-schedule-and-replies,
+            add-overtime-or-capacity, edit-live-site-for-seo,
+            seo-outreach-and-link-work, edit-business-profile,
+            pause-own-social-schedule-and-replies,
             publish-post-in-released-calendar,
             publish-post-made-after-calendar-release,
             publish-post-outside-calendar, send-boost-brief, send-creator-brief,
@@ -1012,8 +1013,8 @@ tools:
             change-tracking-tags-and-pixels,
             change-consent-forms-redirects-schema, make-tier-2-site-change,
             restart-stopped-page-or-form, roll-back-to-last-release,
-            request-host-access, read-and-back-up-client-host,
-            change-dns-and-mail-records, delete-stored-host-access]
+            read-and-back-up-client-host, change-dns-and-mail-records,
+            delete-stored-host-access]
         summary:
           type: string
           minLength: 1
@@ -3460,9 +3461,6 @@ the release.
   - where a person releases: client
 - `roll-back-to-last-release`: Roll a site back to the last released version
   (protective)
-  - level 0: alone; level 1: alone; level 2: alone
-- `request-host-access`: Show the client the secure host-access request
-  (shown-to-client)
   - level 0: alone; level 1: alone; level 2: alone
 - `read-and-back-up-client-host`: Read and back up the client's host after their
   grant (internal)

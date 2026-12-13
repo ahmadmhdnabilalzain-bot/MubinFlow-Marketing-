@@ -191,6 +191,18 @@ Agent: account-manager. Kind: sent-to-client. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none. Person: client.
 
+#### `send-project-plan-to-client`
+Send the project plan to the client
+Agent: account-manager. Kind: shown-to-client. In product: no.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
+#### `request-host-access`
+Show the client the secure host-access request
+Agent: account-manager. Kind: shown-to-client. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
 ### client-onboarding
 
 #### `onboarding-internal-setup`
@@ -257,12 +269,6 @@ Agent: project-manager. Kind: paid. In product: no.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none. Person: operator.
 
-#### `send-project-plan-to-client`
-Send the project plan to the client
-Agent: project-manager. Kind: shown-to-client. In product: no.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
-
 ### operations-manager
 
 #### `adjust-internal-workflow`
@@ -288,9 +294,3 @@ Set WIP caps and queue rules
 Agent: operations-manager. Kind: internal. In product: yes.
 Cells: level 0 person, level 1 person, level 2 standing.
 Standing release: ops-queue-rules. Person: operator.
-
-#### `adopt-signed-off-sop`
-Adopt a new or changed SOP after sign-off
-Agent: operations-manager. Kind: internal. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.

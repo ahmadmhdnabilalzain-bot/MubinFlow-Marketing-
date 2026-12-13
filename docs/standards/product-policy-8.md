@@ -2,12 +2,6 @@
 
 Part 8 of 8.
 
-#### `experiment-plan`
-Service: conversion. Cadence: monthly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: cro-audit, optimisation-plan.
-
 #### `landing-page-spec`
 Service: conversion. Cadence: per-campaign.
 Client approval: always. Release: yes, by person.
