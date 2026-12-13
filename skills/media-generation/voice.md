@@ -30,8 +30,8 @@ first call: two calls per step.
   and Speed controls are not available and SSML is not supported
   [S2]. `language_code` takes ISO 639-1 codes [S2].
 - Eleven v3: 70+ languages, 5,000 characters [S6].
-- Multilingual v2: 29 languages, Arabic listed as Saudi Arabia and
-  UAE, 10,000 characters; reads numbers and currency more
+- Multilingual v2: 29 languages, Arabic listed with a UAE
+  variant, 10,000 characters; reads numbers and currency more
   naturally than Flash v2.5 [S1][S6]. `language_code` is not
   supported for multilingual_v2 models [S9].
 - Flash v2.5: 32 languages, 40,000 characters, smaller and faster,
@@ -118,6 +118,45 @@ first call: two calls per step.
 - Tolerance: accept a read within about 5 per cent of the slot, and
   trim or pad in editing; outside that, rewrite the script, which
   is attempt 2 of the same step. [judgment]
+
+## One voice across a series or several clips
+
+Trigger: "the voice changes between clips", "part 3 sounds older",
+"part 5 is faster", the same voice name in every request. A voice name
+is a label, not a performance: each request is a new read, so sameness
+has to be set and then measured.
+
+1. Pin, and write on the sheet for every part: voice id, model id,
+   settings (stability, similarity, speed where the model has it),
+   `apply_text_normalization`, output format, seed if used. Done when
+   no field differs between parts without a written reason. A part
+   made on another model than its neighbours is the first suspect: a
+   call that names no model gets whatever the host defaults to.
+2. Diff the record of the odd part against a good one, field by field.
+   Common differences: model, a changed stability value, a script
+   with other punctuation or tags, a part split at a different place,
+   a clone re-trained between parts. Done when the one difference is
+   named.
+3. Measure what can be measured. Words per minute per part from the
+   timed transcript (judging.md): a part more than about 10 per cent
+   off the series median is a pace fault [judgment]. Loudness per part
+   from the measured values: more than about 1 LU between parts is a
+   level fault to fix in the mix, not by a new read [judgment]. "Sounds
+   older" cannot be measured: the viewer's report if sure, otherwise
+   hold the part and compare it blind against a good one.
+4. Change one thing in the odd part: restore the pinned model and
+   settings, then re-read. A pace fault on v4 is cured in the script
+   (shorter or longer sentences, pauses), never by a speed value the
+   model lacks. Seed makes a comparison fairer but does not guarantee
+   the same audio [S9].
+5. For a long script cut into parts, give each the `previous_text` and
+   `next_text` fields so the read carries across the join [S9], and cut
+   at sentence ends. Done when parts joined in the edit show no change
+   of voice at the join.
+6. Only the odd parts are re-read, each with a named cause; a re-read is
+   attempt 2 of its step (attempt-budget.md). A part still odd after
+   that is the operator's decision, with the option of re-reading the
+   whole series on one model.
 
 ## Cloning
 

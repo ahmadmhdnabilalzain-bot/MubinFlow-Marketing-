@@ -86,7 +86,7 @@ One row per shot, one block per scene. Fields:
   use a second glass).
 - Time of day in a story of one day: dawn, noon and dusk look
   different; plan three light states, or shoot all in one band.
-- Weather: heat shimmer and haze change between hours; for the Gulf's
+- Weather: heat shimmer and haze change between hours; for the UAE's
   midday haze see [light.md](light.md).
 
 ## For a sequence of generated shots

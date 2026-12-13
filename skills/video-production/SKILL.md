@@ -149,5 +149,9 @@ public, paid or sent to people waits for the client's release.
 - [Campaigns](format-methods-campaigns.md): read for ads, property, fashion.
 - [Scoring a plan](plan-scoring.md): read before a plan is shot.
 - [Performance creative](performance-creative.md): read for ad batches.
+  When results split by platform, length or audience disagree with the
+  total ("each platform says 30 s wins, the total says 15 s"), open
+  [choosing a method](../measurement/choosing-a-method.md) first, then
+  [split results](../measurement/reading-test-data.md).
 - [Rights, screens](performance-rights-and-screens.md): read for Spark, TV.
 - [Worked decisions](worked-decisions.md): read when a plan hits a fork.

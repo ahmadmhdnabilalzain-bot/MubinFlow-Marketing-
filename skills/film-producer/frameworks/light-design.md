@@ -83,7 +83,7 @@ Mood by temperature, when the brief does not say:
   white card to keep 3:1; back light a warm lamp for depth.
 - Interior night, a lamp: 2,700 K motivated practical, 4:1; a cool
   6,000 K moonlight through the window as a rim.
-- Exterior day in the Gulf: the sun at midday is top and hard; shoot
+- Exterior day in the UAE: the sun at midday is top and hard; shoot
   from 6:00 to 9:00 or from 16:00 to 18:00, or use a 4 x 4 m
   diffusion over the subject. Open shade is the cheap fix. [judgment]
 - Night exterior, city: practicals and reflections; a wet or watered
