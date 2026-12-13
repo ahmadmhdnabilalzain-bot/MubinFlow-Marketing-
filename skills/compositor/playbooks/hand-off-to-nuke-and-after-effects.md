@@ -67,13 +67,13 @@ desk person which version they have.
 - Source assets carrying Content Credentials listed ([provenance
   framework](../frameworks/content-credentials-handback.md)).
 
-## Gulf and agency specifics
+## UAE and agency specifics
 
 - Arabic titles: live text from the type engine in the tool; no model
   letters; a reader of Arabic confirms ([UAE angle](../uae.md)).
 - Frames on a phone in sun: deliver the version for the platform bands
   ([platform specs](../../platform-specs/SKILL.md)).
-- Freelancers on a Friday or Saturday: state the deadline in Gulf time
+- Freelancers on a Friday or Saturday: state the deadline in UAE time
   (UTC plus 4) and the hour.
 
 ## Worked example (Daleel Home Care)

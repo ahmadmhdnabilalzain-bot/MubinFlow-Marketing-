@@ -51,6 +51,46 @@ per cent, except a visible light source or true black on purpose
 ceiling: a full-range file read as limited looks crushed, the reverse
 looks milky.
 
+## Flat, harsh or crushed: symptom to test
+
+Read when a clip "looks flat", "washed out", "crushed" or "harsh" and
+you must say which fault it is before any grade move. Legal range is
+16 to 235 in 8 bits and 64 to 940 in 10 bits (16 and 235 times 2 per
+extra bit) [S36]. Read the code values of a black and a white patch
+with a scope or `signalstats` (tools.md), then:
+
+- Black near 64 and white near 940 (10-bit; 16 and 235 in 8-bit), and
+  it looks grey: legal data shown as full. Black lands at 6 per cent
+  and white at 92 per cent of the full scale. Set the clip's data
+  levels to video, once.
+- Black at 0 and white at 1023 (255 in 8-bit), and it looks harsh:
+  full-range data shown as legal. The bottom 7 per cent and top 7 per
+  cent of the scale are cut off (code 0 reads as minus 7 per cent).
+  Set the data levels to full, once, then convert to legal at export.
+- Floor near 11 per cent of full scale after export: the squeeze was
+  done twice. Export once from the right range.
+- Both patches right and it still looks flat: not a range fault.
+  Check the transfer (an HLG or log clip on an SDR path) in
+  [HDR and wide gamut](hdr-and-wide-gamut.md), then the grade.
+- Tag and data disagree (the file says `pc`, the codes sit at 64 to
+  940): trust the data, fix the tag, and say so in the pass.
+
+The 6 and 7 per cent figures are arithmetic on [S36], not a reading.
+Percent of range for a 10-bit code c is (c - 64) / 876; for 8-bit,
+(c - 16) / 219. A target of 2 per cent is code 82 (10-bit) or 20
+(8-bit); 94 per cent is 887 or 222 [judgment].
+
+Prove the fix on the export, not in the timeline:
+
+1. `ffprobe -show_entries stream=pix_fmt,color_range,color_space,`
+   `color_transfer,color_primaries` names `tv` and BT.709.
+2. `ffmpeg -i out.mov -vf signalstats,metadata=print:file=- -f null -`
+   prints YMIN and YMAX per frame [S8]; read them in the file's own
+   scale (YBITDEPTH). Done when the black patch reads 64 and the white
+   patch 940 (10-bit), or 16 and 235 (8-bit), within 2 codes.
+3. Put the numbers before and after in the grade-pass. A client's
+   view on their own player is a note until these agree.
+
 ## Transfer and the display
 
 BT.709 defines an encoding curve, not a display gamma [S10]. A

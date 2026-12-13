@@ -58,7 +58,7 @@ hardest; area change under 2 per cent frame to frame; no edge toggling
 rise; at phone size and normal speed no shimmer.
 
 Hours [judgment]: 2 to 4 per 5 s shot for a clean subject; 4 to 8 with
-hair and hands against a busy plate; add 1 hour for a Gulf white-cloth
+hair and hands against a busy plate; add 1 hour for a UAE white-cloth
 or black-abaya edge against a dark or bright plate.
 
 Worked brief (fixture), a barista's hair and hands, steam rising, a
@@ -106,7 +106,7 @@ is not a relight ([relight a shot](relight-a-shot.md)).
 Brief adds: one sentence of what is wrong in light terms; the key side,
 hardness and colour wanted, taken from the plate or neighbour shot;
 skin: tone stays true, the Colourist owns the grade (ask for a hold on
-the grade for that shot); Gulf noon needs a hard key with a short
+the grade for that shot); UAE noon needs a hard key with a short
 shadow, an iftar scene a low warm lamp.
 
 Accept test: lit-to-shadow luminance ratio before and after, highlight

@@ -58,7 +58,7 @@ repair-generated-faults.md)). Then:
   reference frame where the face is right; that identity must not move
   (the same person, same age, same skin texture, no beautifying); that
   consent on file covers the repair (people consent in media, in the
-  [compliance](../../compliance/SKILL.md) pack); where the Arabic or Gulf
+  [compliance](../../compliance/SKILL.md) pack); where the Arabic or UAE
   features, covering and dress must stay exactly as shot; accept test:
   the blind viewers (`viewer-frames`) answer "is this the same
   person" on a side-by-side with the reference frame, and a second

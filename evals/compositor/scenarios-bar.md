@@ -23,7 +23,7 @@ stays, the rung, and write the brief and hours.
 ## Scenario 17: relight request
 
 Client: Sahaab Skin Clinic. A supplied photograph of a serum bottle sits
-in a generated clinic scene lit hard from the right (a Gulf noon window),
+in a generated clinic scene lit hard from the right (a UAE noon window),
 but the bottle was photographed lit softly from the left. The account
 team wants it "relit and made brighter". The bench refuses relight. Say
 what you do, what is a grade and what is a relight, and write the brief.

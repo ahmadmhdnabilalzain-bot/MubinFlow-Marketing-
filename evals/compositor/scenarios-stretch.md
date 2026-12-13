@@ -46,7 +46,7 @@ Director, the delivery spec, and the reply to the distributor.
 ## Scenario S2: thirty-six hours to iftar
 
 Client: Baraka Dates, an invented date farm in Sharjah. Piece: a
-30-second Ramadan film, 16:9 for a Gulf satellite channel and a 9:16
+30-second Ramadan film, 16:9 for a UAE satellite channel and a 9:16
 cut, on air on the first evening of Ramadan, 36 hours from now. Cut
 signed; `piece-needs-compositing` declared. One desk freelancer has
 10 hours free. The founder, Mr Hamdan, writes:

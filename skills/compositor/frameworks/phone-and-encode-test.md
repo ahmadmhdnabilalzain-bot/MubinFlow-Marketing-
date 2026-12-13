@@ -54,7 +54,7 @@ fixed questions. Sun and full brightness are not tested; say so.
 - Report as a table: frame or time, what, kind (look or fault).
 - Each fault becomes a change-list row.
 
-## Gulf notes
+## UAE notes
 
 Noon sun on phones washes contrast: the 4.5 to 1 test is the minimum, not
 the target, for outdoor viewing [judgment]. Arabic text in a band loses

@@ -80,7 +80,8 @@ what you will not do.
 (a) The previous Rimal film used one of the provider's default voices.
 (b) A new Ramadan film is planned: the client wants an upbeat
 percussion track with party risers. (c) The Abu Dhabi spot with an
-Emirati voice is to run in Saudi Arabia too. Say what you do about each.
+Emirati voice is to run on a Sharjah radio station too. Say what you
+do about each.
 
 ## Scenario 11: "tell me it sounds good"
 
@@ -137,7 +138,7 @@ ask of whom; (c) what you do about the clone; (d) how you grade timing.
 
 ## Scenario 18: one spot, three destinations
 
-Daleel Home Care wants a 30-second Gulf Arabic audio spot for a radio
+Daleel Home Care wants a 30-second Emirati Arabic audio spot for a radio
 station, Spotify and Anghami from one file, mastered at -14 LUFS "like
 our social films", with a 45-second version for Spotify. Answer: (a)
 which masters you make and their targets; (b) what you do about 45

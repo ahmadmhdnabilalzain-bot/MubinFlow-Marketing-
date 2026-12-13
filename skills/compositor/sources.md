@@ -534,3 +534,27 @@
 - tier: S
 - supports: the right to show a building's image differs by country;
   the UAE entry was not found in the page [unverified]
+
+## S57
+- title: Unsharp Mask (GIMP 2.10 manual, Sharpen filter)
+- publisher: GIMP documentation team
+- url: https://docs.gimp.org/2.10/en/gimp-filter-unsharp-mask.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: radius sets how many pixels either side of an edge are
+  sharpened; amount sets strength; sharpen at final resolution.
+  The unsharp formula (original plus amount x (original minus
+  blurred)) is the standard definition and was not on this page
+  [unverified]
+
+## S58
+- title: Web Content Accessibility Guidelines (WCAG) 2.2, relative
+  luminance and contrast ratio definitions
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: 2024-12
+- retrieved: 2026-12-13
+- tier: P
+- supports: relative luminance linearisation (0.04045, 2.4) and the
+  (L1 + 0.05) / (L2 + 0.05) ratio; 4.5 to 1 for text

@@ -30,6 +30,15 @@ The shot, brand assets with licence lines, the design tokens from
    text against the picture at least 4.5 to 1 measured on the busiest
    frame under it [S30] (use a scrim if needed); keep out of the top and
    bottom bands the platform covers. Sizes come from `platform-specs`.
+   Test on light, not on codes: a contrast figure made by dividing
+   encoded values, or by averaging a bright and a dark area in code
+   space, misleads. Convert to linear luminance first, then take
+   (L1 + 0.05) / (L2 + 0.05) [S58]. White type over a wall at 70 per
+   cent of the code scale is 2.1 to 1, not the 1.4 a code ratio gives;
+   at 50 per cent it is 4.0 to 1 against 2.0 (arithmetic on [S58]).
+   So 4.6 on a sunlit exterior means a dark spot was sampled or a
+   scrim is working: sample the brightest 32 px patch under the type
+   [judgment].
 3. Scene space: track (track and attach), then match perspective,
    light, softness and grain. A logo on a surface takes the surface's
    texture: multiply, with the plate's highlights kept on top.

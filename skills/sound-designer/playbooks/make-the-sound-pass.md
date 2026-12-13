@@ -78,6 +78,22 @@ Check: lines 2,662 are under 2,720, so the reserve (538) is over 480.
 If a quote lifts a line, take it from the next line and say so; never
 from the reserve. The rate card is `skills/costing-analyst`; AED 3.6725 a USD.
 
+### When the budget is cut
+
+Cut in this order and stop when the lines fit 85 per cent of the new
+figure [judgment]:
+
+1. Reuse before you remake: one music bed cut to each film, one
+   effects set, one locked voice across the series.
+2. Drop what no listener misses: custom stings, extra stems, a
+   studio session where a library voice serves.
+3. Cut revision rounds, and say each remake is a paid line.
+
+Never cut: a rights row, the `arabic-editor` read of every spoken
+line, the measured mix on the export, the reserve. If the cut leaves
+a film without one of these, say which film and send the choice to
+the Creative Director. Tell the client what changes and what is kept.
+
 ## Decision points
 
 - A line overruns its slot by more than 4 per cent: ask the copywriter

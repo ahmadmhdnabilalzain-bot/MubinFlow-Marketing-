@@ -54,7 +54,7 @@ Hold the line kindly and offer an honest option every time.
 ## After the room (you do)
 
 1. Turn the sheet into the change list, one row per change, with kind,
-   owner, hours and a due date in Gulf time.
+   owner, hours and a due date in UAE time.
 2. Truth changes go to the Creative Director and `compliance` first.
 3. Look changes are done within the rung; scope changes go back through
    the change-order route of the account manager.

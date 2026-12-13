@@ -351,3 +351,36 @@ and loudness are in the shared packs and are not repeated here.
 - tier: P
 - supports: LogC4 is exposure-index independent; scene-linear 0.18
   encodes to 0.2784; 10-bit LogC4 is not for archival or interchange
+
+## S36
+- title: Recommendation ITU-R BT.709-6, parameter values for HDTV
+- publisher: ITU-R
+- url: https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.709-6-201506-I!!PDF-E.pdf
+- published: 2015-06
+- retrieved: 2026-12-13
+- tier: P
+- supports: luma Y' is formed from non-linear signals (0.2126, 0.7152,
+  0.0722); n-bit coding puts black at 16 x 2^(n-8) and white at
+  235 x 2^(n-8), so 64 and 940 in 10 bits
+
+## S37
+- title: Web Content Accessibility Guidelines (WCAG) 2.2, relative
+  luminance and contrast ratio definitions
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: 2024-12
+- retrieved: 2026-12-13
+- tier: P
+- supports: relative luminance formula with the 0.04045 and 2.4
+  linearisation and the (L1 + 0.05) / (L2 + 0.05) ratio
+
+## S38
+- title: Recommendation ITU-R BT.1886, reference EOTF for flat panel
+  displays used in HDTV studio production
+- publisher: ITU-R
+- url: https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1886-0-201103-I!!PDF-E.pdf
+- published: 2011-03
+- retrieved: 2026-12-13
+- tier: P
+- supports: the reference screen curve carries a black level (L_B)
+  term, so black is not zero light

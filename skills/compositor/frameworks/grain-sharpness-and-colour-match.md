@@ -40,6 +40,31 @@ Colourist's.
 - An enlarged plate is softer than its size suggests; match to what is
   seen after the enlargement.
 
+## Sharpening halo: how wide, and what to set
+
+Read when a designer sharpened an enlarged still and an edge glows.
+An unsharp mask adds amount times (original minus blurred) to the
+picture [S57]. Treat the radius as the blur's sigma (tools differ:
+GIMP says radius is how many pixels either side of an edge change
+[S57]; test yours on a step chart). On a step edge:
+
+- Peak overshoot beside the edge = amount x step height / 2. Radius
+  6 px, amount 150 per cent, a dark bottle (0.1) on a pale ground
+  (0.9): 1.5 x 0.8 / 2 = 0.6 of the range, so the bright side clips.
+- Width of the halo, taken as the band still more than 2 codes of 255
+  over the true level: about 2 to 2.5 x the radius on each side, so
+  12 to 15 px for radius 6; 1.9 x at amount 50 per cent on a
+  half-height step (arithmetic, [judgment]).
+- So the width follows the radius and the height follows the amount.
+  A bigger enlargement needs a smaller radius at the final size.
+
+Set radius 1 px or less at final size and amount 60 per cent or less,
+or no sharpening; then read the 2 px band beside the edge on black,
+grey and white grounds (matte-quality): within 6 levels of the plate
+[judgment]. Tell the designer: the halo is the filter, not the
+photograph; resize first, sharpen last and once, and keep the
+unsharpened original.
+
 ## Colour
 
 - **Black and white points**: the insert's blacks within 3 per cent of

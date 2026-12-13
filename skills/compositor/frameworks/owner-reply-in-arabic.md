@@ -13,7 +13,7 @@ answer with a stated default.
 
 ## Rules of the form
 
-1. Courteous, plain, modern standard Arabic, the register of a Gulf
+1. Courteous, plain, modern standard Arabic, the register of a UAE
    business letter. No machine-flat phrasing, no slang, no English
    words inside the Arabic except a brand or a file name.
 2. Shape and direction: the Arabic is live text, joined, right to
@@ -22,7 +22,7 @@ answer with a stated default.
    OCR and by the blind readers, three of three must pass
    (the Arabic editor, the Gulf reader and a back-translation reader).
 3. Digits: Western digits (1, 2, 3) for dates, hours and counts, the
-   usual choice in Gulf business mail; state the choice if the client
+   usual choice in UAE business mail; state the choice if the client
    used Arabic-Indic digits.
 4. Order of the reply: greeting and thanks; what we will do (one line
    each); what we will not do and why, kindly; what waits for someone

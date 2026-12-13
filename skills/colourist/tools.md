@@ -73,8 +73,10 @@ in resolve-node-finishing; other tools in tool-fluency.
   `color_space` and `color_range` [unverified]. Done when they name
   BT.709 for all three [S3] and the range is `tv`.
 - Measure the data, not the tag: the `signalstats` filter prints YMIN,
-  YLOW, YAVG, YHIGH and YMAX per frame on a 0 to 255 scale [S8];
-  convert to per cent of range (measures-and-tolerances). A tag of full
+  YLOW, YAVG, YHIGH and YMAX per frame [S8]. The page says 0 to 255;
+  a 10-bit file printed 0 to 1023 codes in a test here (ffmpeg 6.1.1,
+  2026-12-13), so read YBITDEPTH and convert by it; then to per cent
+  of range (measures-and-tolerances). A tag of full
   range over data that sits at 16 to 235 is the mismatch to look for.
 - Draft cures: `deflicker` smooths frame luminance with a moving
   average of 2 to 129 frames [S8]; `deband` removes banding and can add
