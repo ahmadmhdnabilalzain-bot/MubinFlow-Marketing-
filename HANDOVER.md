@@ -59,10 +59,11 @@ step is done (4fo).
 - **Exams reframed** (owner, 13 December, `LEDGER.md` 4gd): no more
   hardening; exam 1 re-sit now, then exam 2, then exam 3 as one
   whole-agency loop on invented client cases. e1-r3 papers are final
-  and five Sonnet sitters are running (pin: main `7a2ffb18`). Open:
-  unit U-free-revision is pushed but not merged; it waits for the
-  owner's choice on how the free revision is costed. U-org-4 (org
-  files agree with the protocol) is running.
+  and five Sonnet sitters are running (pin: main `7a2ffb18`). The
+  free revision is on the agency (4gg): U-revision-on-us merged (no
+  revision line; first-time-right framework); U-free-revision
+  dropped. U-org-4 (org files agree with the protocol) is running.
+  Exam 3 loop (harness and three cases) is being written on Sonnet.
 
 - **Step 0 done** (13 December, unit U-4fy-4fz, brief
   `docs/briefs/u-4fy-4fz.md`): plain-word intake, media source per
