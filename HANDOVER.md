@@ -174,20 +174,48 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 find the cause of every miss; planning sessions turn the causes into
 fix units; Sonnet sub-sessions build the fixes in parallel.
 
-- Marking: one Sonnet session per exam group (g01 to g12), brief in
-  the private repo (`mubinflow-exams/marking/BRIEF.md`), each on
-  branch `marks/gNN` of that repo. Output per agent:
-  `results/<agent>/marks.md` and `causes.json`, plus key corrections.
+- **Marking is done and accepted.** Twelve Sonnet markers (g01 to
+  g12) marked all 31 written screens; `marking/check.py` passes for
+  all 31; a blind second marking on Opus agreed with the marks.
+  Merged on `main` of the private repo `mubinflow-exams`.
+- **Read the owner summary first**:
+  `mubinflow-exams/results/_marking/OWNER-SUMMARY.md`. Every agent
+  passes the written screen, but the pass is not readiness: the
+  papers did not separate pack knowledge from general reasoning,
+  the practical and panel were not sat, and the marking confirmed
+  real gaps by cause (knowledge missing, knowledge held and not
+  reached, wrong in the pack, reasoning one step short). Plan 4fj
+  is unchanged: fix every gap, then exams 2 and 3, then the gate.
+- Synthesis done and merged (private repo `results/_marking/`:
+  `SUMMARY.md`, `fix-plan.md`, `fix-units.json`). 13 fix units; the
+  public briefs are `docs/briefs/exam1-fixes/U01` to `U13` (topic and
+  cause only, no exam content). Wave 1: U01 protocol and router, U02
+  measurement, U03 Gulf law and tax, U04 platform facts to settle,
+  U07 strategy and social, U08 leadership and accounts, U12 language
+  and creative. Wave 2: U05, U06, U09, U10, U11, U13. Merge order
+  U01, U03, U02, U04, then the rest; builders restore generated files
+  and the lead regenerates once per merge. Lead's calls: the
+  community pack's one public line on a legal threat stays (the key
+  had two defensible readings); the repurposing rule is an owner rule
+  and stays (the key item is an exam fault).
+- Running in parallel (4fn, at most 20 at once): exam 1 repair
+  (practical and panel ready to sit, `marking/REPAIR-BRIEF.md`);
+  exam 2 on Opus, 8 writers W1 to W8 (`exam2/BRIEF.md`, branches
+  `exam2/w1` to `exam2/w8`); exam 3 on Opus, 5 writers X1 to X5
+  (`exam3/BRIEF.md`, branches `exam3/x1` to `exam3/x5`; X1 also
+  writes the core and the hand-in validator). Candidates sit on
+  Sonnet; each paper is hardened against a Sonnet reader with no
+  packs. Fix builds take free slots first: they are the critical
+  path. Lead's call: exams 2 and 3 are marked by Opus, because the
+  Sonnet markers of exam 1 were measured lenient (17% of sampled 3s
+  were a 2). The sitting order is unchanged: no agent sits exam 2 until every
+  exam 1 fix is merged into `main` and the exam 1 re-sit passes (4fp).
 - The "native Gulf Arabic reviewer" open point below is closed: 4cx
   and 4er rule out a native speaker and a person in the loop; those
   two agents' dialect marks are flagged as less certain.
 - Code: round 69 C3, Z2 and T1 restarted by fresh workers on their
   own branches (the 11 December sessions are archived). E1 follows
   C3; then pull request 10 to `main`.
-- Next: when the marks are in, a synthesis session groups the causes
-  across all 31 agents; the lead turns them into fix units (routing,
-  pack corrections, shared packs, depth, boundaries, protocol) and
-  starts the builds.
 
 ## State at the end of 11 December 2026
 

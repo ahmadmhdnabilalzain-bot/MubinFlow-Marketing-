@@ -3781,3 +3781,74 @@ The owner's words are in
   by the 4cx and 4er route (no native speaker, no person in the
   loop); their dialect marks are flagged as less certain. The owner
   can read every mark and cause in the private repository.
+
+### 4fl. Use the installed skills and plugins without asking (owner, 2026-12-13)
+
+- **Owner**: "Run skills and plugins that would [help] you always
+  automatically. We have plenty".
+- **Means**: the lead and every worker use the installed skills and
+  plugins that fit the task, every time, without asking first
+  (CLAUDE.md lead step 2 made standing). Each brief names the skills
+  its worker should load. A skill whose engine would send private
+  material to an outside service, or that spends money or contacts
+  people, is used for its method only; its engine is not run (4fj,
+  CLAUDE.md "The owner"). Applied first on 13 December: context
+  degradation and reasoning-trace patterns in the cause analysis; the
+  evaluation skill's self-grading check (the lead audits a sample of
+  every marker's marks); test-first skill writing for every pack fix.
+
+### 4fm. Ten sub-sessions at once; the app soon (owner, 2026-12-13)
+
+- **Owner**: "You can have up to 10 parallel sub sessions. We need to
+  have the app ready as soon as possible".
+- **Means**: at most 10 sub-sessions run at once (replaces the 15 of
+  4ff and 4fk). Speed comes first: work that does not depend on
+  another unit runs in parallel instead of in sequence. Exams 2 and 3
+  are written now, alongside the exam 1 fixes, by writers who never
+  see the packs or the fixes; the order of sitting is unchanged
+  (4fj): exam 2 is sat after exam 1's gaps are closed, then exam 3,
+  then the gate.
+
+### 4fn. Opus writes exams 2 and 3; up to 20 sessions (owner, 2026-12-13)
+
+- **Owner**: "Exam 2 and 3 will be written by Opus, and the agents
+  that will do the test, they will do it with Sonnet. [...] So the
+  questions will be tougher, and Sonnet will have to develop a lot
+  to actually solve them." And: "when I say we need to finish
+  quickly, I mean you open more parallel sessions. I didn't say you
+  activate the speed mode, because that burns tokens for nothing. So
+  have more sessions in parallel, even up to 20".
+- **Means**: exams 2 and 3 are written by Opus sub-sessions; the
+  candidates sit on Sonnet 5.5, the model the agents run on (4bd).
+  Each paper is checked by a Sonnet reader with no packs: an item it
+  answers well is hardened. The writers first started on Sonnet were
+  stopped before they had pushed anything and restarted on Opus. Up
+  to 20 sub-sessions run at once (replaces the 10 of 4fm). Finishing
+  quickly means more sessions in parallel, never the fast output
+  mode: no session uses it. All other work stays on Sonnet 5.5 (4bd).
+  Papers and keys stay in the private repository (4fh).
+
+### 4fo. Report only when it is fully done (owner, 2026-12-13)
+
+- **Owner**: "you don't have to keep on writing a lot of messages
+  here with me. [...] Just make sure it's done. Update me when it's
+  fully done. I don't need partial updates because also you're
+  burning a lot of tokens in the messages."
+- **Means**: the lead works through the plan (4fj) without progress
+  messages to the owner: exam 1 gaps closed, exams 2 and 3 written,
+  sat, marked and their gaps closed. The owner hears at the end, or
+  earlier only for a decision that is theirs (CLAUDE.md "The owner")
+  or a blocker only they can clear. The 5-minute worker checks go on,
+  silently. Progress is kept in `HANDOVER.md`.
+
+### 4fp. Exam 2 waits for every exam 1 fix, merged (owner, 2026-12-13)
+
+- **Owner**: "Dont start exam 2 unless all issues related to exam 1
+  are fixed and merged."
+- **Means**: no agent sits exam 2 until every exam 1 issue is closed:
+  all fix units of both waves, and the fixes for the gaps the exam 1
+  practical and panel find, are merged into `main`, and the exam 1
+  re-sit on new questions passes (4fd). Read as the sitting, not the
+  writing: the Opus writers keep writing the papers now, because
+  they never see the packs or the fixes (4fm, 4fn). Exam 3 follows
+  exam 2 as before (4fj).
