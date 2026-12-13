@@ -220,6 +220,22 @@ Never property (4gk).
 - Failure modes: Smart+ with a dirty pixel (it optimises the noise);
   a retargeting list under 1,000 users [S4214]; editing in week one.
 
+## Which approach fits (none is a default)
+
+State why the chosen one fits this brief and why the near ones do not.
+
+- Smart+ Web: fits a shop with a clean pixel, a purchase event and a
+  catalogue. Does not fit a clinic, a first-week account with few events,
+  or a brand needing placement or exclusion control.
+- Manual with Maximum Results: fits learning the price with no CPA known.
+  Does not fit a fixed cost ceiling.
+- Target Cost per Result: fits a known break-even and 5 conversions in 3
+  days. Does not fit a budget under 10 times the CPA.
+- Spark Ads: fits a creator or organic post that already earns saves.
+  Does not fit a Smart+ Web campaign that also needs non-Spark ads.
+- Instant form: fits a reply owner inside 5 minutes. Does not fit a
+  client with no staff to answer.
+
 ## Quality gate
 
 Pixel and API both fire, one event seen once; budget at least 10 times

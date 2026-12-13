@@ -34,6 +34,7 @@ test('each playbook has numbered settings with the four labels', () => {
     for (const h of ['## Advanced methods', '## Quality gate',
       '## Output']) assert.ok(text.includes(h), `${f}: ${h}`);
     assert.match(text, /check-platform-build\.mjs/, f);
+    assert.ok(text.includes('## Which approach fits'), f);
     assert.ok(text.split('\n').length < 300, f);
   }
 });
@@ -82,7 +83,7 @@ test('the checker and its test exist; the pre-launch list runs it', () => {
 });
 
 test('30 or more questions with keys, a third at expert depth', () => {
-  const text = ['a', 'b'].map((x) => fs.readFileSync(
+  const text = ['a', 'b', 'c'].map((x) => fs.readFileSync(
     `evals/ppc-specialist/questions-t3-${x}.md`, 'utf8')).join('\n');
   const qs = text.split(/^### Q\d+$/m).slice(1);
   assert.ok(qs.length >= 30, `${qs.length} questions`);
@@ -91,7 +92,9 @@ test('30 or more questions with keys, a third at expert depth', () => {
     const file = q.match(/^File: (.+)$/m);
     assert.ok(file && fs.existsSync(path.join(PACK, file[1])), q);
   }
-  const expert = qs.filter((q) => q.includes('EXPERT')).length;
+  assert.ok((text.match(/SELECTION\./g) || []).length >= 5);
+  const deep = (q) => q.includes('EXPERT') || q.includes('SELECTION');
+  const expert = qs.filter(deep).length;
   assert.ok(expert * 3 >= qs.length, `${expert} expert of ${qs.length}`);
 });
 

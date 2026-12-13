@@ -179,6 +179,20 @@ offer uses the regulated-content flag
 - Failure modes: placeholder ids; goal and objective mismatch; a stale
   CAPI batch past 37 days [S4233]; building on `MIN_ROAS` [S4230].
 
+## Which approach fits (none is a default)
+
+State why the chosen one fits this brief and why the near ones do not.
+
+- `AUTO_BID`: fits a new account with no known cost. Does not fit a
+  fixed cost ceiling.
+- `TARGET_COST`: fits a cost seen over a week. Does not fit a target far
+  under the bid estimate.
+- Lead form: fits a client who answers in 5 minutes. Does not fit a
+  purchase journey with a working pixel; use Sales.
+- Pixel plus CAPI: fits web goals. Does not fit a goal with no site.
+- Always-on broad campaign: fits data gathering. Does not fit a tiny
+  budget that cannot fund two ad sets.
+
 ## Quality gate
 
 Pixel and CAPI both fire with one id; bid type written; one 9:16 asset

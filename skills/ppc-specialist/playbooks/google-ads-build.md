@@ -196,6 +196,20 @@ services, B2B. Never property (4gk).
   conversions [S4260]; a Target ROAS on equal values; a stale offline
   import path after June 2026 [S4261].
 
+## Which approach fits (none is a default)
+
+State why the chosen one fits this brief and why the near ones do not.
+
+- Exact and phrase: fits a small budget and clear intent. Does not fit
+  an account with 30 or more conversions a month and good negatives.
+- Broad with Smart Bidding: fits that richer account. Does not fit a
+  manual bid or no negative list.
+- Maximise conversions: fits under 30 conversions. Target CPA fits 30 or
+  more in 30 days; it does not fit a target under market cost.
+- Target ROAS: fits trusted values and 15 or more conversions. Does not
+  fit equal-value leads.
+- Editor CSV: fits bulk builds. Does not fit a 5-row change.
+
 ## Quality gate
 
 One primary action per outcome; enhanced conversions on and one method;

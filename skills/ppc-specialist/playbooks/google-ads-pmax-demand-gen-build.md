@@ -151,6 +151,18 @@ English copy, a customer list if consented. Never property (4gk).
   URL expansion sending traffic to a page with no tag; assets with
   claims a clinic cannot make.
 
+## Which approach fits (none is a default)
+
+State why the chosen one fits this brief and why the near ones do not.
+
+- Performance Max: fits tracked sales with a feed. Does not fit a
+  clinic, a brand with no brand exclusion plan, or under AED 3,000.
+- Search: fits stated demand. Does not fit a launch with no search volume.
+- Demand Gen: fits 9:16 video and a lookalike seed. Does not fit
+  last-click judgment or a sensitive category off YouTube.
+- YouTube video views: fits a story. Does not fit a conversion goal.
+- URL expansion: fits wide catalogues. Does not fit exact claims.
+
 ## Quality gate
 
 Conversion set-up passes; every asset slot filled or reason written;
