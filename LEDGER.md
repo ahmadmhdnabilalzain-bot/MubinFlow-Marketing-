@@ -4407,3 +4407,23 @@ The owner's words are in
     conflicting or weak settings. Exams 2 and 3 test it hard.
   - In the all-in-one packages (4gq) the campaigns service is priced
     at x 20 inside the sum.
+
+### 4gs. Expertise lives in the packs; no hands-on tests (owner, 13 Dec)
+
+- **Owner**: no practical test is set just to prove a skill (for
+  example, asking an agent to render a clip in Blender). Expertise
+  must be in the knowledge packs, the code and the reasoning,
+  accessible to the agent. A test does not justify development:
+  first the pack must be right. A senior who claims to know a tool is
+  asked technical questions about it; one who cannot answer needs no
+  practical.
+- **Lead's reading (technical)**:
+  - Exams 2 and 3 ask deep technical questions on each tool an agent
+    claims (Blender, FFmpeg, Meta settings and the rest), as an
+    interviewer would; they set no render or hands-on practical to
+    prove a tool skill.
+  - Before an exam, each tool an agent uses must be covered in a pack
+    it loads, to the depth a senior would answer from. Where a pack
+    is thin for a tool, a mastery unit closes it first (as 4gr did
+    for Meta). FFmpeg has no pack of its own today, only one file in
+    the motion-design pack; an FFmpeg mastery unit comes first.
