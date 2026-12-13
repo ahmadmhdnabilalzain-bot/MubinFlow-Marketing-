@@ -107,12 +107,13 @@ Documents: landing-page-build, qa-report.
 
 #### `agency-only`
 The agency's own work: not available yet.
-Documents: proposal, security-questionnaire-answers, resource-confirmation,
-ops-review, agency-scorecard, account-plan, effectiveness-case.
+Documents: proposal, cost-model, security-questionnaire-answers,
+resource-confirmation, ops-review, agency-scorecard, account-plan,
+effectiveness-case.
 
 #### `logo-identity`
 Logo and identity: not available yet.
-Documents: logo-brief, logo-routes.
+Documents: logo-brief, logo-routes, business-kit.
 
 #### `standalone`
 One service sold alone: not available yet.
@@ -185,6 +186,26 @@ Row: client-brief needs proposal (draft).
 When: the client came by a proposal.
 Holds when in scope: the client's profile says so.
 
+#### `channel-runs-paid`
+Row: performance-report needs paid-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: paid-social, paid-search.
+
+#### `channel-runs-organic-social`
+Row: performance-report needs social-report (draft).
+When: the client runs that channel.
+Holds when in scope: organic-social.
+
+#### `channel-runs-organic-search`
+Row: performance-report needs ranking-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: search-optimisation.
+
+#### `channel-runs-lifecycle`
+Row: performance-report needs lifecycle-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: email-and-messaging.
+
 #### `channel-runs-lifecycle`
 Row: optimisation-plan needs lifecycle-report (signed-off).
 When: the client runs that channel.
@@ -200,6 +221,16 @@ Row: optimisation-plan needs ranking-report (signed-off).
 When: the client runs that channel.
 Holds when in scope: search-optimisation.
 
+#### `channel-runs-paid`
+Row: learning-log needs paid-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: paid-social, paid-search.
+
+#### `channel-runs-lifecycle`
+Row: learning-log needs lifecycle-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: email-and-messaging.
+
 #### `service-sold-alone`
 Row: change-order needs service-plan (signed-off).
 When: the client bought one service alone.
@@ -209,6 +240,18 @@ Holds when in scope: standalone.
 Row: logo-routes needs arabic-brand-sheet (signed-off).
 When: the mark carries Arabic.
 Holds when in scope: the released plan says so.
+
+#### `logo-not-sold-alone`
+Row: brand-guidelines needs marketing-strategy (signed-off).
+When: the client did not buy a logo alone.
+Holds when in scope: organic-social, paid, paid-social, paid-search,
+search-optimisation, search-keywords, email-and-messaging, conversion, website.
+
+#### `logo-not-sold-alone`
+Row: brand-guidelines needs research-dossier (signed-off).
+When: the client did not buy a logo alone.
+Holds when in scope: organic-social, paid, paid-social, paid-search,
+search-optimisation, search-keywords, email-and-messaging, conversion, website.
 
 #### `piece-carries-arabic`
 Row: brand-guidelines needs arabic-brand-sheet (signed-off).
@@ -244,43 +287,3 @@ Holds when in scope: the released plan says so.
 Row: creative-brief needs arabic-brand-sheet (signed-off).
 When: the client writes Arabic.
 Holds when in scope: the client's profile says so.
-
-#### `work-from-request`
-Row: creative-direction needs work-request (draft).
-When: the work is asked for by a client's request.
-Holds when in scope: the producing agent only.
-
-#### `piece-carries-arabic`
-Row: creative-direction needs arabic-brand-sheet (signed-off).
-When: the piece carries Arabic.
-Holds when in scope: the released plan says so.
-
-#### `client-writes-arabic`
-Row: creative-direction needs arabic-brand-sheet (signed-off).
-When: the client writes Arabic.
-Holds when in scope: the client's profile says so.
-
-#### `piece-carries-arabic`
-Row: copy-deliverable needs arabic-brand-sheet (signed-off).
-When: the piece carries Arabic.
-Holds when in scope: the released plan says so.
-
-#### `asset-carries-copy`
-Row: design-deliverable needs copy-deliverable (draft).
-When: the asset carries copy.
-Holds when in scope: the producing agent only.
-
-#### `piece-is-generated`
-Row: design-deliverable needs generation-plan (signed-off).
-When: the piece is generated.
-Holds when in scope: the producing agent only.
-
-#### `piece-carries-arabic`
-Row: design-deliverable needs arabic-brand-sheet (signed-off).
-When: the piece carries Arabic.
-Holds when in scope: the released plan says so.
-
-#### `logo-sold-alone`
-Row: design-deliverable needs logo-routes (signed-off).
-When: the client bought a logo alone.
-Holds when in scope: logo-identity.

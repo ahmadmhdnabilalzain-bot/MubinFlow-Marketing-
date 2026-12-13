@@ -110,4 +110,6 @@ found, or "Not applicable:" and why.
 | `ppc-specialist` | holds ad and budget changes on tested pages | date |
 | `crm-email-specialist` | holds sends that touch the test | date |
 | `marketing-analyst` | confirms events; runs sample-ratio check | date |
+| `copywriter` | writes the variant copy | date |
+| `graphic-designer` | makes the variant design | date |
 ```

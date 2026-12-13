@@ -3,6 +3,19 @@
   "agent": "community-manager",
   "classes": [
     {
+      "id": "pause-own-replies",
+      "what": "Pause own replies and moderation when a stop rule trips",
+      "owner": "community-manager",
+      "kind": "protective",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "person": null,
+      "inProduct": true,
+      "from": ["skills/community-manager/SKILL.md"]
+    },
+    {
       "id": "send-reply-in-listed-classes",
       "what": "Send a reply of a listed class",
       "owner": "community-manager",

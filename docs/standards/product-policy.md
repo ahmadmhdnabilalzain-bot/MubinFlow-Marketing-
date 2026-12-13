@@ -78,19 +78,25 @@ Standing release: none. Person: operator.
 ### account-manager
 
 #### `move-client-date-or-scope`
-Move a date or scope the client holds
+Send the signed change order that moves a date or scope
 Agent: account-manager. Kind: sent-to-client. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none. Person: client.
 
 #### `send-client-update`
-Send a routine client update or status report
+Send a routine client update
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none. Person: none.
 
 #### `send-report-cover-note`
 Send a report cover note to the client
+Agent: account-manager. Kind: shown-to-client. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
+#### `send-monthly-client-report`
+Send the signed monthly client report
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none. Person: none.
@@ -114,7 +120,7 @@ Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none. Person: none.
 
 #### `send-strategy-to-client`
-Send the signed-off strategy or content plan to the client
+Show a document needing client approval, a film included
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none. Person: none.
@@ -286,11 +292,5 @@ Standing release: none. Person: operator.
 #### `hire-or-exit`
 Hire, engage or exit a person
 Agent: operations-manager. Kind: paid. In product: no.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: operator.
-
-#### `restart-stopped-automation`
-Start a stopped automation again
-Agent: operations-manager. Kind: live-change. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none. Person: operator.

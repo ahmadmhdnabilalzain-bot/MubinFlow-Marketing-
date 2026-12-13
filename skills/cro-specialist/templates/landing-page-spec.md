@@ -113,4 +113,5 @@ applicable:" and why.
 | `copywriter` | writes the copy for each section | date |
 | `graphic-designer` | produces the hero and proof visuals | date |
 | `ppc-specialist` | points ad groups to the page once live | date |
+| `operations-manager` | signs the build against the spec | date |
 ```

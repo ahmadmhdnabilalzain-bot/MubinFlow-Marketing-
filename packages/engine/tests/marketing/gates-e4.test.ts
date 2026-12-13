@@ -4,6 +4,7 @@ import type { MarketingArtifactId } from "@payroll/contract";
 import { marketingCanStart } from "../../src/marketing/gates";
 import type { MarketingHave } from "../../src/marketing/gates";
 import {
+  marketingCatalogueEntry,
   marketingLifecycleRow,
   marketingServiceOf,
 } from "../../src/marketing/common";
@@ -54,12 +55,18 @@ describe("scope in the gates", () => {
       code: "not-in-product" });
   });
   it("a need on a document out of scope is no gate", () => {
-    const gated = ids.find((x) => row(x).needs.some((n) =>
-      marketingServiceOf(n.artifact) === "organic-social")
-      && marketingServiceOf(x) === "always")!;
+    const apart = (x: Id, n: MarketingNeed) => {
+      const s = marketingServiceOf(n.artifact);
+      return s !== marketingServiceOf(x) && s !== "always"
+        && s !== "agency-only";
+    };
+    const gated = ids.find((x) => marketingCatalogueEntry(x)?.inProduct
+      && row(x).needs.some((n) => apart(x, n)))!;
+    const out = marketingServiceOf(
+      row(gated).needs.find((n) => apart(gated, n))!.artifact);
     const rest = row(gated).needs.filter((n) =>
-      marketingServiceOf(n.artifact) !== "organic-social");
-    const scope = FULL.filter((s) => s !== "organic-social");
+      marketingServiceOf(n.artifact) !== out);
+    const scope = FULL.filter((s) => s !== out);
     const h = rest.map((n) => have(n));
     expect(can(gated, h, { scope }).ok).toBe(true);
     expect(can(gated, h).ok).toBe(false);
@@ -140,37 +147,46 @@ describe("cadence in the gates", () => {
 });
 
 describe("weekly needs", () => {
+  // A channel report is a need only where the client runs the channel:
+  // the need is conditional, and its id holds.
   const rule = (consumer: Id, need: Id) => {
-    const n = row(consumer).needs.find((x) => x.artifact === need)!;
+    const all = [...row(consumer).needs, ...(row(consumer).needsWhen ?? [])];
+    const n = all.find((x) => x.artifact === need)!;
     const others = row(consumer).needs.filter((x) => x.artifact !== need)
       .map((x) => have(x, { key: "2026-W51" }));
-    return { n, others };
+    return { n, others, held: [(n as { whenId?: string }).whenId ?? ""] };
   };
   const go = (consumer: Id, others: MarketingHave[], mine: MarketingHave[],
-    week = "2026-W51") => marketingCanStart(consumer,
-    [...others, ...mine], { scope: FULL, period: PERIOD, conditions: [],
+    held: string[], week = "2026-W51") => marketingCanStart(consumer,
+    [...others, ...mine], { scope: FULL, period: PERIOD, conditions: held,
       week });
   it("a weekly document's need is met by a version of its own week", () => {
-    const { n, others } = rule("performance-report" as Id, "paid-report" as Id);
+    const { n, others, held } =
+      rule("performance-report" as Id, "paid-report" as Id);
     const same = have(n, { key: "2026-W51" });
     const other = have(n, { key: "2026-W50" });
-    expect(go("performance-report" as Id, others, [same]).ok).toBe(true);
-    expect(go("performance-report" as Id, others, [other]).ok).toBe(false);
+    expect(go("performance-report" as Id, others, [same], held).ok)
+      .toBe(true);
+    expect(go("performance-report" as Id, others, [other], held).ok)
+      .toBe(false);
   });
   it("any version of the week counts, not only the newest", () => {
-    const { n, others } = rule("performance-report" as Id, "paid-report" as Id);
+    const { n, others, held } =
+      rule("performance-report" as Id, "paid-report" as Id);
     const good = have(n, { key: "2026-W51", version: 1 });
     const newest = have(n, { key: "2026-W51", version: 2, status: "draft" });
-    expect(go("performance-report" as Id, others, [good, newest]).ok)
+    expect(go("performance-report" as Id, others, [good, newest], held).ok)
       .toBe(true);
   });
   it("a monthly document takes any week of the period", () => {
-    const { n, others } = rule("learning-log" as Id, "paid-report" as Id);
+    const { n, others, held } =
+      rule("learning-log" as Id, "paid-report" as Id);
     const early = have(n, { key: "2026-W49", version: 1 });
     const late = have(n, { key: "2026-W51", version: 2, status: "draft" });
-    expect(go("learning-log" as Id, others, [early, late]).ok).toBe(true);
+    expect(go("learning-log" as Id, others, [early, late], held).ok)
+      .toBe(true);
     expect(go("learning-log" as Id, others, [have(n, { period: "2026-11",
-      key: "2026-W49" })]).ok).toBe(false);
+      key: "2026-W49" })], held).ok).toBe(false);
   });
 });
 

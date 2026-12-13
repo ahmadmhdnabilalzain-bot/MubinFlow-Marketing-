@@ -59,5 +59,6 @@ YYYY-MM-DD or a dash.
 | To | What they do next | By |
 |----|-------------------|----|
 `film-editor` places the changed files by shot and frame range;
-`creative-director` is told of any held shot that blocks the film.
+`creative-director` is told of any held shot that blocks the film;
+`quality-reviewer` reads the composite for the review of the film.
 ```

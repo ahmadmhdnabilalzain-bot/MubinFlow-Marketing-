@@ -6,6 +6,7 @@ Illustrative figures for a fictional client; no real data.
 - Version: v1, 2027-10-04
 - Status: signed off
 - Author: `marketing-analyst`
+- Sign-off: `managing-director`, 2027-10-06
 - Use: monthly report
 - Period: 2027-06-01 to 2027-09-15; results window 2027-07-01 to
   2027-09-15 (the first month was set-up and learning)

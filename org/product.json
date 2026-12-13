@@ -56,10 +56,6 @@
         {
           "artifact": "onboarding-pack",
           "when": "always"
-        },
-        {
-          "artifact": "arabic-brand-sheet",
-          "when": "always"
         }
       ]
     },
@@ -79,6 +75,10 @@
         {
           "artifact": "brand-guidelines",
           "when": "first-or-changed"
+        },
+        {
+          "artifact": "arabic-brand-sheet",
+          "when": "always"
         }
       ]
     },

@@ -337,14 +337,18 @@
       "id": "onboarding",
       "steps": [
         "account-manager collects requirements with client-onboarding",
+        "client-onboarding produces the onboarding pack",
         "marketing-strategist and marketing-analyst review the data",
-        "project-manager sets the onboarding timeline in the onboarding pack",
-        "operations-manager confirms resources"
+        "project-manager sets the timeline from the pack in the project plan",
+        "costing-analyst prices the package in the cost model",
+        "operations-manager reviews the cost model and confirms resources",
+        "managing-director signs the cost model"
       ]
     },
     {
       "id": "strategy",
       "steps": [
+        "marketing-strategist writes the research dossier",
         "marketing-analyst records what can be measured and the baseline",
         "marketing-strategist builds the plan",
         "creative-director reviews brand direction",
@@ -352,6 +356,7 @@
         "account-manager signs off",
         "managing-director approves major strategies",
         "account-manager presents to the client",
+        "arabic-editor writes the Arabic brand sheet for sign-off",
         "performance-lead allocates the budget",
         "marketing-analyst completes the measurement plan",
         "marketing-strategist writes the roadmap and the content pillars",
@@ -362,13 +367,15 @@
       "id": "production",
       "steps": [
         "copywriter writes content",
+        "arabic-editor and gulf-reader review the Arabic copy",
         "graphic-designer creates visuals",
+        "business-kit-designer makes the business kit",
         "creative-director signs off or declines",
         "generation-specialist plans each generated asset",
         "quality-reviewer accepts or refuses each generated asset",
         "film-editor cuts the rough cut and locks the picture",
         "colourist, sound-designer and compositor finish the film in passes",
-        "quality-reviewer audits the finished film",
+        "quality-reviewer reviews the finished film",
         "social-media-manager schedules posts"
       ]
     },
@@ -397,7 +404,8 @@
       "id": "reporting",
       "steps": [
         "marketing-analyst prepares the monthly report",
-        "account-manager reviews and sends it to the client",
+        "managing-director and arabic-editor review the monthly report",
+        "account-manager signs the monthly report and sends it to the client",
         "managing-director reviews high-value accounts"
       ]
     }

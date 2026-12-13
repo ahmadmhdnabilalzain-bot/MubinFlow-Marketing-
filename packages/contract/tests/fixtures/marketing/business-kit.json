@@ -1,0 +1,110 @@
+{
+  "_from": "skills/business-kit-designer/examples/tharwa-business-kit.md",
+  "envelope": {
+    "artifact": "business-kit",
+    "client": "Tharwa Advisory (fictional)",
+    "version": 1,
+    "date": "2027-03-01",
+    "author": "business-kit-designer",
+    "status": "draft",
+    "builtFrom": [
+      {
+        "artifact": "brand-guidelines",
+        "version": 1
+      },
+      {
+        "artifact": "logo-routes",
+        "version": 1
+      },
+      {
+        "artifact": "client-brief",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Send the printer's dieline sheet",
+        "owner": {
+          "person": "Hessa, managing partner"
+        },
+        "due": "2027-03-05"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "account-manager",
+        "next": "Show the kit to the client for approval",
+        "by": "2027-03-08"
+      },
+      {
+        "to": "graphic-designer",
+        "next": "Read the sizes before any re-export",
+        "by": "2027-03-08"
+      }
+    ]
+  },
+  "body": {
+    "idea": {
+      "$lines": [
+        "The ledger rule from the mark runs across the card and onto",
+        "the letterhead as one fine line. The default we left is navy",
+        "and gold with foil. The reason: an adviser sells calm and",
+        "exactness, and one ink shows both."
+      ]
+    },
+    "items": [
+      {
+        "item": "Business card",
+        "edition": "both",
+        "size": "85 x 55 mm",
+        "quantity": 200
+      },
+      {
+        "item": "Letterhead",
+        "edition": "both",
+        "size": "A4",
+        "quantity": 500
+      },
+      {
+        "item": "Envelope",
+        "edition": "english",
+        "size": "DL 110 x 220 mm",
+        "quantity": 500
+      },
+      {
+        "item": "Compliment slip",
+        "edition": "english",
+        "size": "210 x 99 mm",
+        "quantity": 500
+      }
+    ],
+    "proofs": [
+      {
+        "item": "Business card",
+        "result": "pass",
+        "note": {
+          "$lines": [
+            "Contacts matched to the data sheet; the Arabic face read back",
+            "at actual size; QR scanned on two phones."
+          ]
+        }
+      },
+      {
+        "item": "Letterhead",
+        "result": "pass",
+        "note": "Styles hold in Word; fonts embedded; preflight saved."
+      },
+      {
+        "item": "Envelope",
+        "result": "pending",
+        "note": "The window position waits for the printer's sheet."
+      },
+      {
+        "item": "Compliment slip",
+        "result": "pending",
+        "note": "Waits for the envelope."
+      }
+    ]
+  }
+}

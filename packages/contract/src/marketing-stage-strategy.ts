@@ -31,15 +31,26 @@ import {
   MarketingBudgetAllocation,
 } from "./marketing-art-budget-allocation";
 import {
+  MARKETING_ARABIC_BRAND_SHEET_HEADER,
+  MARKETING_ARABIC_BRAND_SHEET_SECTIONS,
+  MarketingArabicBrandSheet,
+} from "./marketing-art-arabic-brand-sheet";
+import {
   MARKETING_STRATEGY_SECTIONS,
   MarketingStrategy,
 } from "./marketing-art-marketing-strategy";
 
 // Artifact ids that belong in this map:
 // research-dossier, competitor-watch, marketing-strategy, roadmap-90d,
-// content-pillars, measurement-plan, budget-allocation.
+// content-pillars, measurement-plan, budget-allocation,
+// arabic-brand-sheet.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_STRATEGY = {
+  "arabic-brand-sheet": {
+    schema: MarketingArabicBrandSheet,
+    sections: MARKETING_ARABIC_BRAND_SHEET_SECTIONS,
+    header: MARKETING_ARABIC_BRAND_SHEET_HEADER,
+  },
   "research-dossier": {
     schema: MarketingResearchDossier,
     sections: MARKETING_RESEARCH_DOSSIER_SECTIONS,

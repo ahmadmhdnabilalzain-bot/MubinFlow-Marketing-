@@ -151,6 +151,7 @@ export const MARKETING_SERVICES = [
     available: false,
     artifacts: [
       "proposal",
+      "cost-model",
       "security-questionnaire-answers",
       "resource-confirmation",
       "ops-review",
@@ -163,7 +164,7 @@ export const MARKETING_SERVICES = [
     id: "logo-identity",
     name: "Logo and identity",
     available: false,
-    artifacts: ["logo-brief", "logo-routes"],
+    artifacts: ["logo-brief", "logo-routes", "business-kit"],
   },
   {
     id: "standalone",
@@ -388,7 +389,6 @@ export const MARKETING_SCREENS = {
     documents: [
       { artifact: "access-checklist", when: "always" },
       { artifact: "onboarding-pack", when: "always" },
-      { artifact: "arabic-brand-sheet", when: "always" },
     ],
   },
   terms: { person: "client", gesture: "Accept the terms of service." },
@@ -399,6 +399,7 @@ export const MARKETING_SCREENS = {
     documents: [
       { artifact: "marketing-strategy", when: "new-or-major" },
       { artifact: "brand-guidelines", when: "first-or-changed" },
+      { artifact: "arabic-brand-sheet", when: "always" },
     ],
   },
   plan: {

@@ -116,4 +116,5 @@ dependencies. One row each, each with a date.
 `seo-specialist`, `ppc-specialist`, `cro-specialist` and
 `crm-email-specialist`: channel sections for their own plans.
 `community-manager`: voice and boundaries for replies.
+`arabic-editor`: writes the Arabic brand sheet from the signed strategy.
 ```

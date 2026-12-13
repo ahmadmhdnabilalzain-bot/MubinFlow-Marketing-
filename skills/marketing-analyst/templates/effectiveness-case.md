@@ -18,6 +18,7 @@ Example: [Daleel summer peak](../examples/effectiveness-case-daleel.md).
 - Client: <client name>
 - Version: v<n>, YYYY-MM-DD
 - Author: `marketing-analyst`
+- Sign-off: `managing-director`, <YYYY-MM-DD>
 - Status: draft | in review | changes requested | signed off | released |
   superseded
 - Use: monthly report | award entry | pitch credential
