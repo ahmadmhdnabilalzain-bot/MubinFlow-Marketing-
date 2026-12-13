@@ -215,13 +215,37 @@ function summaryLines(id, data) {
   return lines;
 }
 
-// The pack router: where to look, own pack first.
+// The pack router: where to look, own pack first. It leads the body.
 export function routerLines(id, shared) {
   return ['## Pack router', '',
-    ...wrap(`Before any work, open \`skills/${id}/SKILL.md\`: it routes`
-      + ' you to the files of your craft.', ''),
-    ...wrap('Shared packs you also hold, open one when the work touches'
-      + ` its subject: ${codes(shared)}.`, '')];
+    ...wrap(`Read \`skills/${id}/SKILL.md\` to its last line, match the task's`
+      + ' words to its Router lines, open the file that fits. Shared packs'
+      + ' (`skills/<name>/SKILL.md`), open when the task touches them:'
+      + ` ${codes(shared)}.`, '')];
+}
+
+const HABITS = [
+  ['Read', 'Call `read` with the path alone, no offset or limit, one file a'
+    + ' call; read on past a cut. A search finds the place; reading is what'
+    + ' you rely on. Reopen for each new question.'],
+  ['Sources', 'Use the facts of the brief and the signed sheets; the rest is'
+    + ' "not known", with who is asked. Date a ranking or version, or'
+    + ' drop it.'],
+  ['Close by shape', 'A number: what it changes in the plan. A diagnosis:'
+    + ' next action, owner, record, date. A period: restate every window'
+    + ' first. A limit: count against it. Several asks: list the clauses,'
+    + ' answer each. A recommendation: how tested, who pays, what is'
+    + ' monitored.'],
+  ['Before sending', 'Recompute each figure; check each recommendation'
+    + ' against your own stated rules and pack; tag or drop an unsourced'
+    + ' figure. Sources disagree: name it, say which governs and why, offer'
+    + ' options.'],
+];
+
+// The habits that shape every answer; the long form is section 3a.
+export function habitLines() {
+  return ['## House habits (full text: protocol section 3a)', '',
+    ...HABITS.flatMap(([k, t]) => wrap(`${k}: ${t}`, '- '))];
 }
 
 // All of the section, as lines; `data` holds the parsed org files.
