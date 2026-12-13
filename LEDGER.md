@@ -4192,3 +4192,14 @@ The owner's words are in
   Every worker is Sonnet or Haiku. Only the lead uses Opus, as leader
   and reviewer who assigns the tasks. This replaces the Opus writers
   and repairers of 4fn.
+
+### 4gf. Every exam sits in one shot, in parallel (owner, 13 Dec)
+
+- **Owner**: each agent sits in parallel, in one go, up to the limit
+  of sub-sessions (two batches if needed, for example 16 then the
+  rest). Then the results are analysed together: compare the answers,
+  why each agent replied as it did, what the issue was, whether it is
+  fine; then the fixes start.
+- **Lead's reading (technical)**: exam 2 runs one Sonnet sub-session
+  per agent, 16 then 15 (the limit is 20 at once, 4fn). Exam 3 runs
+  one loop per client case, all cases at once.
