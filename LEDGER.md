@@ -4445,3 +4445,21 @@ The owner's words are in
     unit (U-ffmpeg-mastery and U-meta-mastery are the first two) and
     a lead audit before exam 2; exam 2's technical questions are set
     at that bar (4gs).
+
+### 4gu. Blender at the top, using open repositories (owner, 13 Dec)
+
+- **Owner**: Blender is very strong: people build whole imagined
+  cities with towers, rendered at the level of the newest open-world
+  games, all in Blender. Many GitHub repositories can be used, either
+  commercially or studied to reach that output. There is no excuse.
+- **Lead's reading (technical)**:
+  - The Blender pack must reach 4gt's bar, including procedural
+    cities and large environments (geometry nodes, generators,
+    instancing, street and map data), photoreal lighting, atmosphere
+    and materials at scale, and flythrough camera work, with render
+    cost on the rented GPU stated.
+  - Open repositories and add-ons are used where their licence allows
+    commercial use; others are studied for method only and their
+    code is not copied. Each is listed with its licence and what it
+    gives. Blender's output is the client's work whatever the add-on
+    licence; the add-on's own code keeps its licence.
