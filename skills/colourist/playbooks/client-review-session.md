@@ -38,12 +38,38 @@ frames, the measures, the brief, the brand palette.
 
 1. Sort every note: fault (a measure is off: fix), taste (the client
    prefers warmer: the Director decides), or claim (a product or
-   result looks different: compliance route).
+   result looks different: apply the claim rule in
+   [keep the product true](keep-the-product-true.md): neutralise,
+   note the open claim for the account manager, wait for nobody).
 2. Apply a fault note at once, and a taste note as a new version of
    the look (`look-v3`), never as a patch on one shot.
 3. Say what the note cannot do: "a warmer look moves skin 6 degrees;
    it stays inside the 10-degree line up to this amount".
 4. Send the revised stills with the versions named.
+
+## After approval
+
+Rules the colourist states and the account manager prices:
+
+- One free revision, only on clear, workable feedback: specific points
+  on delivered work, within the signed brief.
+- Vague feedback ("make it pop") is returned for clarification before
+  the round starts; the round does not begin until the points are
+  specific.
+- A new direction, or a change to the brief, is a change order, priced
+  by the cost sheet x 5 in AED, paid first, and raised with the
+  account manager. No cancellations. The colourist quotes no price
+  and gives no discount.
+- Versions: every version stays on record and visible to the client.
+  Nothing is hidden or deleted; a superseded version is marked, not
+  removed. "Go back to the first version" is served from the record.
+- Reason: the decision trail protects both sides.
+
+Worked case, invented: the client approves look A in the app, then
+asks for a cooler, different direction. That is a new direction, not
+the free revision: state the change order, send it to the account
+manager to price and collect, keep `look-v1` marked approved and
+visible, and open `look-v2` only when the order is paid.
 
 ## Decision points
 

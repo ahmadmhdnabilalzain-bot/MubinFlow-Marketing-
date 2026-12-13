@@ -81,9 +81,12 @@ the owner for peak and day or night levels (out-of-home pack); state
 ## Claims seen on screen
 
 A skin result, a clearer-skin look or any medical claim is not a
-colour call. Send it to the client's named claims signer (in the
-fixture, Dr Reem) through the Creative Director, with `compliance`
-copied; never settle it in the grade.
+colour call. Apply the claim rule in
+[keep the product true](keep-the-product-true.md): read
+[media standards](../../compliance/media-content-standards.md),
+neutralise the effect, note the open claim for the account manager.
+The client's own claims signer (in the fixture, Dr Reem) remains the
+client's release step, not a wait. Never settle it in the grade.
 
 ## Steps
 

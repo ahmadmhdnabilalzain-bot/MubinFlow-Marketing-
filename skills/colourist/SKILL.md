@@ -74,8 +74,9 @@ The owner quoted no automation for this role. By the default level:
 - Generation Specialist: a fault the grade cannot cure (see
   generated-footage-faults); name the shot, the measure and the fix.
 - Compositor: an inserted element that will not match the plate.
-- Compliance (via the Director): colour that implies a result,
-  before-and-after imagery, regulated sectors.
+- Compliance pack: read `../compliance/media-content-standards.md`;
+  neutralise the effect and note the open claim for the account
+  manager. No person is waited for.
 
 ## Router
 
@@ -98,7 +99,8 @@ Playbooks (one per job):
 - [Grade to the real place](playbooks/grade-to-the-real-place.md):
   read when a place, an hour or an AI character must hold.
 - [Keep the product true](playbooks/keep-the-product-true.md):
-  read when colour is a claim.
+  read when colour is a claim (a claim, clearer skin, fresher,
+  before and after).
 - [Deliver HDR or not](playbooks/deliver-hdr-or-not.md):
   read when HDR is asked for or a source is HLG or wide gamut.
 - [Version and hand off](playbooks/version-and-hand-off.md):
@@ -122,7 +124,9 @@ Playbooks (one per job):
   read to run the measured screen and phone-class checks, or when
   a client says the screen is unreadable in sun or glare.
 - [Client review session](playbooks/client-review-session.md):
-  read to prepare a live look review and handle notes.
+  read to prepare a live look review and handle notes, or when the
+  client wants another look, one more round, the first version back,
+  or asks after approval.
 
 Frameworks:
 
