@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { marketingPiecePriceFils } from "../../src/marketing/cost-parts";
 import { marketingOptionFigures } from "../../src/marketing/option-figures";
 import { marketingRateScaled } from "../../src/marketing/plan-size";
 import { RATE, TABLE } from "./e6-kit";
@@ -49,5 +50,25 @@ describe("the figures of an option", () => {
       presents: "reel", perWeek: 1 }] }))).toBeNull();
     expect(marketingOptionFigures(input({ services: ["nope"] })))
       .toBeNull();
+  });
+  it("is five times the whole cost, passes the boosting sum at cost, "
+    + "and gives no discount", () => {
+    const f = marketingOptionFigures(input({ boostingFils: 123_400 }))!;
+    // the price of a piece is its cost times five, in whole dirhams
+    for (const [n, l] of f.lines.entries()) {
+      const row = TABLE.rows.find((r) => r.kind === lines[n]!.kind)!;
+      expect(l.priceEachFils).toBe(marketingPiecePriceFils(row as never,
+        lines[n]!.lengthSeconds, 5, rate));
+      expect(l.priceEachFils % 100).toBe(0);
+      expect(l.priceEachFils * l.monthlyCount).toBe(l.monthFils);
+    }
+    // the boosting sum is the client's money: in the total as entered
+    expect(f.totalFils - f.contentFils).toBe(123_400);
+    // no discount for more: twice the pieces cost twice the price
+    const twice = marketingOptionFigures(input({ lines: lines.map((x) =>
+      ({ ...x, perWeek: x.perWeek * 2 })) }))!;
+    for (const [i, l] of twice.lines.entries()) {
+      expect(l.priceEachFils).toBe(f.lines[i]!.priceEachFils);
+    }
   });
 });
