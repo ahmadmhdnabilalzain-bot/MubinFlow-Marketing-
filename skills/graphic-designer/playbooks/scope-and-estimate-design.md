@@ -43,10 +43,15 @@ reviewers.
    - Arabic as a designed layout (not a mirror): plus 30 to 50 per cent on
      layout; plus the attested-usage check.
    - No templates or tokens: plus 50 per cent on the first job.
-   - Client with many reviewers: plus 1 round per two extra
-     reviewers; each round 10 to 20 per cent of layout time.
+   - Client with many reviewers: extra reviewers feed one
+     consolidated list in the one free revision; more rounds are
+     change orders, priced at cost sheet x 5 and paid first.
    - Regulated sector (healthcare, real estate, finance): plus the
      time for compliance review and waiting (1 to 3 working days).
+   - Arabic meaning check: automated (read-back, shaping, reader
+     panel, attested-usage sheet, back-translation); it takes no
+     waiting day and has no outside-reader line item. Residual risk
+     is written in the review note.
    - Ramadan and National Day weeks: plus a buffer of 20 per cent;
      response time and approvals slow down (`uae.md`).
 5. Include review: the Creative Director's sign-off, the attested-usage check,
@@ -83,6 +88,36 @@ reviewers.
 The agent's time is short; the waits are the long part. Tell the client
 in working days, not hours.
 
+## Reconcile with the table
+
+Compare your total with the working hours in Method step 3 for the
+same units. Inside the range: say so. Outside it: explain the gap
+line by line (checks, review days, rounds, hand-off, Arabic) or move
+into the range; a total far under the table with no explanation is
+wrong, not efficient. Hours built from scripted builds alone leave out
+the looking, the checks and the rounds. Never state a price from an
+hourly rate; the price is cost sheet x 5, in AED, no discount.
+
+## Scope floor
+
+When the client says "can we do it in five days", "halve the fee" or
+"we need it cheaper" [judgment]:
+1. The floor = the checks that are never cut (contrast, rights,
+   Arabic read, compliance flag) + one hero asset + the template +
+   the one free revision. Add its hours from the table: that number
+   is the minimum scope, in hours.
+2. Cut in this order: extras, then variants, then contingency. The
+   floor itself is never cut.
+3. The price does not change with the scope cut: cost sheet x 5, no
+   discount, no margin floor change. Say what is removed and what
+   remains.
+4. Hold the floor through repeated pushes: same answer, same reason,
+   with the next step.
+5. Ask the client which audience split matters most (language,
+   channel or city), so the hero asset serves it.
+Done when the floor is in hours, the cut list is ordered, and the
+question is asked.
+
 ## Output
 
 An estimate table (task, unit, best, likely, worst, owner), the critical
@@ -95,10 +130,11 @@ Request: a bilingual carousel (7 slides), 3 story frames, 2 banner sizes and a
 bag insert for a Ramadan offer, in nine days. Likely: carousel 4 h, stories 3 h,
 banners 3 h, insert 6 h (with printer proof), direction 1 h, export and hand-off
 2 h: 19 h. Arabic multiplier 40 per cent on layout (about 6 h): 25 h. Review:
-Creative Director 1 day, attested-usage check half a day, `compliance` 1 day,
-client 2 days. Ramadan buffer: plus 20 per cent. Critical path: client copy,
-then approval, then printer (3 working days from signed proof). Phase 1:
-carousel and one banner by day 3; phase 2: stories and banner by day 5; phase 3:
+Creative Director 1 day, attested-usage check half a day (automated, no
+waiting day), `compliance` 1 day, client 2 days. Ramadan buffer: plus 20
+per cent. Critical path: client copy, then approval, then printer (3
+working days from signed proof). Phase 1: carousel and one banner by
+day 3; phase 2: stories and banner by day 5; phase 3:
 insert on day 6 to the printer.
 
 Best, likely and worst per task, then the verdict against the
@@ -124,7 +160,8 @@ does not fit. Say "fits if", "does not fit if", and what to cut
 
 ## Worked example: a hard cap (Sidr Honey, invented)
 
-Fee AED 3,600 at AED 200 an hour is 18 hours (method: fee / rate). A
+A budget of 18 hours (the price is set by the cost sheet x 5, never
+by an hourly rate; the hours are the plan). A
 jar label, a shelf card, a catalogue image and five posts in four
 working days. Plan 15 hours and hold 3 as the buffer. Order: what the
 shop cannot sell without comes first.
@@ -143,7 +180,7 @@ shop cannot sell without comes first.
 | | Total | 18.0 |
 
 Check: 1.0 + 3.5 + 1.0 + 1.5 + 4.0 + 1.5 + 2.5 = 15.0; 15.0 + 3.0 =
-18.0; 18 x 200 = 3,600. If the hours run out, build three posts from
+18.0. If the hours run out, build three posts from
 the template, not five, and say so plainly (each post saved is 0.5 h,
 so a short week still holds the buffer).
 

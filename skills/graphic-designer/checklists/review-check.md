@@ -6,6 +6,15 @@ figure with no basis, harm to the client, or your own department
 unable to deliver what the document commits it to. A failure of a
 line marked `[ ]` is a note: advice that never holds the document.
 
+## Protocol, step 1: the Arabic check
+
+Arabic check, always automated and never a person's wait: OCR
+read-back, shaping check (`packages/arabic-check`), three-reader panel
+(`packages/reader-panel`), attested-usage sheet, back-translation to
+English. Residual risk (model readers can miss dialect nuance) is
+written in the review note; it is never escalated to a person. Run it
+before any other comment; a failed read-back is a stop (floor).
+
 ## The stops that never ship
 
 Sort every comment before you send the round [judgment]. A comment
@@ -54,13 +63,15 @@ fail or query each item; failing items go back with the fix named.
 
 - [ ] Arabic passes the OCR read-back, the shaping check
       (`packages/arabic-check`) and the three-reader panel
-      (`packages/reader-panel`): order, joins and numerals.
+      (`packages/reader-panel`): order, joins and numerals; the
+      attested-usage sheet and back-translation agree; the residual
+      risk is in the review note.
 - [ ] Arabic carries the same brand feeling as the Latin.
 - [ ] Nothing is merely mirrored that should be redesigned.
 
 ## Risk
 
-- [!] Claims, imagery and sector rules are cleared by compliance.
+- [!] Claims, imagery and sector rules are flagged to compliance.
 - [!] Rights table complete; AI labels flagged.
 - [!] Cultural and religious sensitivities checked against the UAE file.
 - [ ] Variation set tests one variable.

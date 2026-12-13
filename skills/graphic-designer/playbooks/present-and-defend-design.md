@@ -58,6 +58,12 @@ Sort every comment into one of four kinds and answer each:
 4. Taste ("more modern", "bolder", "I prefer red"): ask what the
    change should do for the audience; restate the brief; offer a
    small test if time permits; do not change by default.
+Check the evidence first when the objection is a measurement or a
+screenshot ("on my screen it looks", "taller than ours"): ask which
+file, app, font and zoom produced it. A substituted font, a scaled
+export or a screenshot at another density changes the proportions.
+Then overlay and measure against the signed file, concede on the
+evidence, and refuse horizontal scaling of type or logo.
 Say yes to a request that serves the brief, "yes, and here is the
 cost" to a request that adds scope, and "not yet, here is why" to
 one that breaks a floor (contrast, a legal line, a platform rule).
@@ -66,8 +72,8 @@ Never say "you are wrong"; say "this serves your goal because...".
 ## Step 4: close the loop
 
 1. Log the decision: what changed, who decided, when, why.
-2. Rounds: the plan states the number of review rounds (two is usual
-   [judgment]); a third is scoped and priced by the account lead.
+2. Rounds: one free revision with clear, workable feedback; anything
+   more is a change order at cost sheet x 5, paid first.
 3. Final approval: one named person, in writing, for the exact file
    and version.
 4. After launch: report results against the brief, so the next

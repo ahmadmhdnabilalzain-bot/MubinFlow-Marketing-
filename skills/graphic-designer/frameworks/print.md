@@ -233,6 +233,42 @@ Worked: 7 normal days of print and bind, on days of 0.75: 7 / 0.75
 is 9.3 days, so 10 working days, plus two floating. A 5-day quote
 becomes about 7 by the same count.
 
+## QR codes
+
+Size the symbol from how far the viewer stands, not from the print
+spec [S120] [S121].
+1. Symbol width = viewing distance / 10 [judgment]. The divisor is a
+   rule of thumb for a phone camera; no primary source gives it, so
+   state it as a rule. Use a smaller factor (distance / 8) when the
+   light is poor or the surface curved. Standard: ISO/IEC 18004.
+2. Modules across = 17 + 4 x version (version 1 is 21, version 2 is
+   25, version 7 is 45) [S121]. Module size = symbol width / modules
+   across. Check it against print: at least 4 printer dots per module
+   [S120] (at 300 dpi a dot is 0.085 mm, so 0.34 mm).
+3. Short beats long. More characters mean a higher version, more
+   modules and smaller modules at the same width. Replace a long link
+   with a short redirect you control (a page path of about 20
+   characters); keep the tracking in the redirect, not in the code.
+4. Quiet zone: keep a clear margin on all four sides, 4 modules
+   wide [unverified; the margin is required by the standard, its
+   width is from ISO/IEC 18004, not read here] [S121].
+5. Dark modules on a light ground, no logo, no rounded or recoloured
+   modules, no distortion; error correction M by default.
+6. Test: decode the file at final size and at reduced size (about
+   half, as it may be seen on a screen proof). If no decoder is
+   available, write "decode NOT VERIFIED" and name the tool needed
+   (a decoder library or a phone scan); never claim a scan.
+Worked case 1 (fictional): a Wadi Bakery poster seen from 2 m. Width
+= 2000 mm / 10 = 200 mm. A 120-character link with tracking is
+version 7 (45 modules): module 200 / 45 = 4.4 mm. The short redirect
+of 21 characters is version 2 (25 modules): 200 / 25 = 8.0 mm, nearly
+double and far safer. Ship the short one, 200 mm wide plus 4 modules
+(32 mm) of quiet zone on each side.
+Worked case 2 (fictional): a flyer read in the hand at 30 cm. Width
+= 300 mm / 10 = 30 mm; with 25 modules that is 1.2 mm a module, well
+over 4 dots at 300 dpi (0.34 mm). The long link would be 0.67 mm a
+module and still print, but is a worse scan for no gain.
+
 ## Critical path by working day
 
 Count working days, not calendar days. 16 days from a Monday on a

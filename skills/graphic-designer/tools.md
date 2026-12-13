@@ -198,6 +198,9 @@ decision: each gives a measurement or a draft that you look at.
   the screen gamut runs out, so a vivid brand colour can give dull
   light tints. Choose the steps you will use (usually three or four)
   and ignore the rest.
+- Use for a pair that fails by a little: move one lightness step,
+  read the ratio again, repeat; report the step actually taken (the
+  colour framework, "Smallest passing step").
 - Does not: choose the palette, or replace the 4.5:1 floor in this
   pack; APCA is read beside WCAG, never instead of it.
 - Pitfall: a pair that passes for `large` used at caption size.
