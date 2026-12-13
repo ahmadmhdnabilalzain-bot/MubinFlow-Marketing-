@@ -35,7 +35,7 @@ the date, the brand kit, the supplier's artwork sheet per product.
    - UV digital print: any hard flat surface, full colour, small runs.
    - Embroidery or deboss: textiles, leather, PU covers; see
      [uniform marks](make-uniform-marks.md) and
-     [finishes](../frameworks/finishes-reference.md).
+     [finishes](finishes-reference.md).
    Done when each product has a method and a why-not.
 4. Artwork: vector, the logo in one colour and a reversed version;
    Pantone for pad and screen; the supplier's flat template with the
@@ -43,13 +43,13 @@ the date, the brand kit, the supplier's artwork sheet per product.
    artwork sits inside the imprint area with 2 mm spare.
 5. Arabic on a curved or small surface: use the heavier cut, 7 pt at
    minimum, no hairlines; ask for a sample (see
-   [Arabic setting](../frameworks/arabic-setting-and-kashida.md)).
+   [Arabic setting](../../frameworks/arabic-setting-and-kashida.md)).
 6. Colour: a swatch of the supplier's ink on the product's colour, not
-   on white (see [colour and proofs](../frameworks/colour-and-proofs.md)).
+   on white (see [colour and proofs](colour-and-proofs.md)).
    Metallic items change laser and ink looks.
 7. Gift sets: an outer box, an insert, a card. Size the box to the
    items; print the card at the sheet's best yield (see
-   [imposition](../frameworks/imposition.md)).
+   [imposition](imposition.md)).
 8. Lead time and minimums: imports run weeks; local branding runs
    days; each method has a minimum run and a set-up fee per colour
    [judgment; the supplier's quote governs]. Done when each product

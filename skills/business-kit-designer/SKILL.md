@@ -247,3 +247,4 @@ culture), [compliance](../compliance/SKILL.md) (claims, likeness,
 sector rules), [platform-specs](../platform-specs/SKILL.md) (social
 sizes), [media-generation](../media-generation/SKILL.md) (generated
 pictures, only where the client has none).
+- [Print and kit items](library/f2/index.md): paper, colour, IDs, bags.

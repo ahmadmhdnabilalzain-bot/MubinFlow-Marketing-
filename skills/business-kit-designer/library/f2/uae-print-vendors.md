@@ -25,7 +25,7 @@ spends no money (owner decisions).
    booklets, proofs. Weak at: special inks, heavy foil, big runs.
 3. Large-format and signage shop. Inkjet, vinyl cutting, flatbed,
    fabrication, installation. Good for: banners, vehicles, facades.
-   See [large format](../playbooks/plan-large-format-and-fleet.md).
+   See [large format](../../playbooks/plan-large-format-and-fleet.md).
 4. Specialist finisher. Foil, emboss, die cutting, laminating, edge
    painting; many commercial presses outsource to one.
 5. Labels and flexible packaging converter. Roll labels, stickers,
@@ -34,7 +34,7 @@ spends no money (owner decisions).
    transfer, screen print on textiles.
 7. Promotional-products supplier. Imports, branding by pad print,
    laser, sublimation or UV; long lead on imports. See
-   [promo products](../playbooks/make-promo-products.md).
+   [promo products](make-promo-products.md).
 8. ID card and lanyard supplier. Printers, PVC stock, chips, lanyards.
 9. Exhibition contractor. Builds stands, prints graphics, installs.
 
@@ -57,7 +57,19 @@ spends no money (owner decisions).
 5. Ask for a sample of the exact stock and finish before approval.
 6. Record the choice and why in the job note; the client's name goes
    on the order, not ours (see
-   [hand off to print](../playbooks/hand-off-to-print.md)).
+   [hand off to print](../../playbooks/hand-off-to-print.md)).
+
+## Rule, starting point, departure, trap
+
+Rule: compare vendors on one spec and three quantities, never on a
+headline price. Starting point: two vendors of the type that fits, a
+third of the next type if the job sits on a border (a 1,000-card run
+with foil sits between a digital shop and a commercial press). Depart
+when: one vendor owns the only machine for the job (a foil die, a flatbed
+for rigid board); quote that one and name why no other can. Trap: a
+quote that leaves out a line, usually the die, the proof, the
+delivery or the VAT, so the cheapest sheet is the dearest job. Ask for
+each line by name.
 
 ## Lead time and the UAE calendar
 
@@ -67,7 +79,8 @@ spends no money (owner decisions).
   time for the signed proof.
 - Islamic holidays follow moon sighting, so a date may move a day
   [S5221]; ask for a delivery date a working week clear of Eid and plan
-  earlier (see Ramadan in [print arithmetic](print-arithmetic.md)).
+  earlier (see Ramadan in [print
+  arithmetic](../../frameworks/print-arithmetic.md)).
 - Lead time is working days from the signed proof, not from the order.
   Imports (promo, lanyards, packaging) run weeks; a local digital job
   runs days [judgment]; write each vendor's own figure.

@@ -39,10 +39,10 @@ starts).
    possible"; `stitch 12` returned 12 pages, 3 sheets, none blank.
 4. Cover: board 300 to 400 gsm wrapped in a paper or PU material, or a
    printed soft cover; foil or deboss on a PU cover (see
-   [finishes](../frameworks/finishes-reference.md)); a ribbon, an
+   [finishes](finishes-reference.md)); a ribbon, an
    elastic band, a pen loop. Done when each extra has a cost line.
 5. Inside: paper 80 to 100 gsm uncoated for pen and fountain pen
-   (check show-through, see [paper stocks](../frameworks/paper-stocks.md));
+   (check show-through, see [paper stocks](paper-stocks.md));
    ruling at 6 to 8 mm pitch in a light grey, 30 to 40 per cent [judgment].
    Page header: the year, the month, the week. Done when a sample
    page was written on with the client's pen.
@@ -58,13 +58,13 @@ starts).
    holiday names with a footer line "Islamic holidays follow the moon
    sighting; the date may move by a day". Never claim the dates are
    official. Done when the footer is on every page that shows them.
-   Gregorian dates come first (see [UAE angle](../uae.md)).
+   Gregorian dates come first (see [UAE angle](../../uae.md)).
 8. Arabic or bilingual: an Arabic diary opens from the right; a
    bilingual one is two books back to back, or one book with
    mirrored pages. Choose by
-   [bilingual options](../frameworks/bilingual-options.md). Day names
+   [bilingual options](../../frameworks/bilingual-options.md). Day names
    and numbers shape and order correctly in the setting check (see
-   [Arabic setting](../frameworks/arabic-setting-and-kashida.md)).
+   [Arabic setting](../../frameworks/arabic-setting-and-kashida.md)).
 9. Company dates (anniversary, launch): confirm with the client and
    mark "to confirm" until signed.
 10. Proof a physical dummy: a white dummy with the real stock and

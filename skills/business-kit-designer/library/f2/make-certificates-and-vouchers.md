@@ -19,7 +19,7 @@ variable), quantities, the sign-off person, the stock and process from
    payment instrument, a ticket is not a booking. Done when the job note
    carries the client's own wording and nothing from us implies
    accreditation or legal effect (see
-   [what we never state](../frameworks/what-we-never-state.md)).
+   [what we never state](../../frameworks/what-we-never-state.md)).
 2. Build a frame, not a fill-in: size (A4 landscape for a certificate,
    99 x 210 mm for a voucher, 90 x 50 mm to 148 x 105 mm for a ticket
    or invitation [judgment]), a seal area, signature lines, a serial.
@@ -29,7 +29,7 @@ variable), quantities, the sign-off person, the stock and process from
    shortest name, a name with a hamza, an "Al-" or "bin" name and a
    mixed Arabic-Latin name all fit on one line or wrap by a rule you
    wrote down. Arabic names go through the
-   [read-back](../frameworks/arabic-setting-and-kashida.md); every
+   [read-back](../../frameworks/arabic-setting-and-kashida.md); every
    Arabic line is `[AU pending]` until it passes.
 4. Serial and code. A sequential number is guessable and a copier makes
    a fake with the next one. Starting point: a random code of 8
@@ -59,11 +59,11 @@ variable), quantities, the sign-off person, the stock and process from
 7. Stock and finish: 300 gsm uncoated for a certificate you sign by pen
    (laminate blocks ink), 350 gsm for a voucher; foil on the title or seal
    at 8 pt and over; an embossed seal needs soft stock (see
-   [finishes](../frameworks/finishes-reference.md)). Done when the
+   [finishes](finishes-reference.md)). Done when the
    signature area is not laminated.
 8. Digital twin: a PDF certificate for email, with the name as live text
    and the code as a QR. Done when the QR scans from the printout on two
-   phones (see [vCard and QR](make-the-vcard-and-qr.md)).
+   phones (see [vCard and QR](../../playbooks/make-the-vcard-and-qr.md)).
 9. Proof three samples, not one: the longest name, an Arabic name, and a
    first and last serial. Done when each is signed.
 

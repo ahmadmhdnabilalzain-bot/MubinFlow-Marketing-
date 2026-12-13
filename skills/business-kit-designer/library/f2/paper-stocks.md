@@ -19,7 +19,8 @@ sheet override every figure here; the figures are the questions to ask.
    stock of 80 lb is 0.0075 in (190 microns) gloss coated and 0.0115 in
    (292 microns) uncoated [S5227]. The uncoated sheet is about 1.5
    times thicker at the same weight. Check the unit; sums in
-   [print arithmetic](print-arithmetic.md) say which caliper is quoted.
+   [print arithmetic](../../frameworks/print-arithmetic.md) say which caliper
+   is quoted.
 4. Grain: the direction the fibres lie, long or short, set by the
    paper machine, so every machine-made sheet has it [S5201].
 5. Surface and shade: coated (gloss, silk, matt), uncoated, textured,
@@ -67,7 +68,7 @@ run against the fold", and write it on the spec. A book spine wants
 the grain parallel to the spine, or the pages fan and ripple.
 Run here (13 Dec 2026): `print-checks.mjs grain long long` returned
 parallel true; with `--rotated` it returned parallel false. See
-[the script](../scripts/print-checks.mjs).
+[the script](../../scripts/print-checks.mjs).
 
 ## Coated or uncoated
 

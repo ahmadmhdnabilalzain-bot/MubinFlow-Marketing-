@@ -52,7 +52,7 @@ colours and finishes.
   possible (3 mm is the working floor [judgment]).
 - Creep: inner pages push out in a stitched booklet; the imposition
   software shingles them, so the designer does not move artwork; see
-  [print arithmetic](print-arithmetic.md).
+  [print arithmetic](../../frameworks/print-arithmetic.md).
 
 ## Gang runs
 
@@ -94,8 +94,8 @@ one.
 Scribus (open source) can make a PDF with bleed and marks and set page
 boxes; it was not installed here and its exports were not tested
 [unverified]. For checking: Ghostscript and qpdf were installed here
-and used above. Paid InDesign and imposition tools are "needs the
-owner"; nothing is bought.
+and used above. Paid InDesign and imposition tools are marked
+"needs the owner"; nothing is bought.
 
 ## Choosing
 

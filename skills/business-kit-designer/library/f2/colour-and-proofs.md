@@ -7,7 +7,7 @@ Verified: 2026-12-13
 Use it when a brand colour must match across card, letterhead, folder,
 sign, uniform and screen; when a printer asks "which profile, which
 proof"; and when a client says "the red looks different". It extends
-the colour step of [hand off to print](../playbooks/hand-off-to-print.md).
+the colour step of [hand off to print](../../playbooks/hand-off-to-print.md).
 
 ## The profile rule
 
@@ -46,7 +46,7 @@ peak. The peak came from a raster: `gs -q -o t.tif -r72
 -sDEVICE=tiff32nc file.pdf`, then the largest sum of the four channels
 of any pixel (Python with Pillow), which returned 400.0. Check the
 peak against the printer's limit: `print-checks.mjs tac 80 70 70 90`
-gives 310, over 300 by 10. See [the script](../scripts/print-checks.mjs).
+gives 310, over 300 by 10. See [the script](../../scripts/print-checks.mjs).
 
 ## Spot colours
 
@@ -78,6 +78,9 @@ more reads as a different colour [judgment]. A printer reads it; we ask
 for the reading and compare it.
 Light matters: judge under a standard daylight (5000 K, D50) booth, not
 a window or an office tube [judgment: ISO 3664, not opened].
+Paid items: a spectrophotometer, a Pantone swatch book, the ISO
+standards and a D50 booth are paid; each is marked "needs the owner" and
+nothing is bought; the printer's readings and swatches stand in.
 Trap: a colour looks right on one monitor, wrong on another. Never
 approve colour from a screen; approve a print.
 

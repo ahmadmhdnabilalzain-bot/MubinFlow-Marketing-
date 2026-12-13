@@ -26,8 +26,10 @@ the date, the supplier's template per element.
    message: the name and the one-line offer far away, the proof near,
    the contact at the counter.
 3. Size type for distance with
-   [large format](plan-large-format-and-fleet.md) and the two-script
-   parity in [sign arithmetic](../frameworks/sign-arithmetic.md). Starting point: a name legible at 10
+   [large format](../../playbooks/plan-large-format-and-fleet.md) and the
+   two-script
+   parity in [sign arithmetic](../../frameworks/sign-arithmetic.md).
+   Starting point: a name legible at 10
    m wants capitals of at least 100 mm [judgment]. Done when the sum is
    on the spec.
 4. Roll-up and pull-up banners: a standard 800 x 2000 mm banner is set
@@ -46,14 +48,15 @@ the date, the supplier's template per element.
    reads right to left, so the second face is not a mirror). Done when
    each element has a method and a weight.
 7. Colour: a spot colour printed on fabric looks different from paper
-   (see [colour and proofs](../frameworks/colour-and-proofs.md)); a
+   (see [colour and proofs](colour-and-proofs.md)); a
    swatch of the fabric or vinyl, approved. Hall lighting: matt
    surfaces over gloss to avoid glare.
 8. Language: bilingual stands put the first-read language toward the
    main aisle and give the second the same weight at the counter; see
-   [bilingual options](../frameworks/bilingual-options.md).
+   [bilingual options](../../frameworks/bilingual-options.md).
 9. QR and contact: one QR per element at least 40 mm, dark on light,
-   tested at the stand distance (see [vCard and QR](make-the-vcard-and-qr.md)).
+   tested at the stand distance (see [vCard and
+   QR](../../playbooks/make-the-vcard-and-qr.md)).
 10. Pack list: tubes and cases for roll-ups, a bag of spare clips,
     a count of each element, a stand drawing with element numbers.
     Done when each file name carries the element number.

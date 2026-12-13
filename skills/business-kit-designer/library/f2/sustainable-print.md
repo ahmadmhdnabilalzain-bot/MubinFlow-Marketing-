@@ -25,10 +25,22 @@ trace to a certificate or a maker's declaration.
   the claim only with the maker's declaration of the recycled share,
   and name the share, in the client's wording. The agency states no
   compliance, certification or acceptance (see
-  [what we never state](what-we-never-state.md)).
+  [what we never state](../../frameworks/what-we-never-state.md)).
 - Plain words that stay true: "printed on recycled paper" only when the
   sheet is; "printed on paper from certified sources" only with a
   certificate; otherwise say nothing.
+
+## The method, as a rule
+
+Rule: a claim follows a document, never a feeling. Starting point: for
+every green line the client wants, ask for the paper maker's declaration
+and the printer's certificate number; write the claim in their words
+and name the share. Depart when: the client wants a quiet commitment, no
+label; then choose the stock and say nothing. Trap: a stock called
+"eco" in a printer's list with no declaration behind it; the claim then
+belongs to nobody, and a tender that checks it fails the bid.
+Starting point for waste: size to the sheet first, then quantity, then
+material; each costs nothing in claims.
 
 ## Choices that cut waste without a claim
 
@@ -54,7 +66,7 @@ material are named as exempt in one press report [S5209]. Abu Dhabi
 has its own policy document [S5210]. Rule: read the current text; state
 nothing about what a bag spec must be until the client has seen the
 emirate's current rule. For printed bags see
-[labels and bags](../playbooks/make-labels-and-bags.md).
+[labels and bags](make-labels-and-bags.md).
 
 ## Trade-offs the agent states
 

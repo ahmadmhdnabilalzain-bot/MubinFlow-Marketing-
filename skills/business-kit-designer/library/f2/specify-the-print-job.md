@@ -4,7 +4,8 @@
 
 Any printed item whose stock, process, finish or vendor is not yet
 decided: a card, a brochure, a certificate, a bag, a banner. It sits
-between the direction and the [print hand-off](hand-off-to-print.md):
+between the direction and the [print
+hand-off](../../playbooks/hand-off-to-print.md):
 the hand-off sends files, this playbook decides what the files are
 for. The client orders and pays the printer; the agency specifies.
 
@@ -20,46 +21,49 @@ date from the job note, the client's quantity range, the data sheet.
    item has a use. Nothing downstream is chosen from a catalogue before
    this line exists (4gx).
 2. Choose the process with
-   [print processes](../frameworks/print-processes.md): ask for the
+   [print processes](print-processes.md): ask for the
    three quantity points; write the crossover as the quotes show it.
    Done when the process is named with the reason and the nearest
    alternative is named with why not.
-3. Choose stock with [paper stocks](../frameworks/paper-stocks.md):
+3. Choose stock with [paper stocks](paper-stocks.md):
    weight, coated or not, grain against each fold, opacity, the UAE
    humidity note. Done when the spec says "grain parallel to the fold"
    or "no fold".
 4. Choose finishes with
-   [finishes](../frameworks/finishes-reference.md): pass order, the
+   [finishes](finishes-reference.md): pass order, the
    smallest line, the clearance, the die. Done when each finish has a
    cost driver and a line size that passes.
-5. Fix colour with [colour and proofs](../frameworks/colour-and-proofs.md):
+5. Fix colour with [colour and proofs](colour-and-proofs.md):
    the profile in writing, spot or CMYK, the proof type. Done when
    one master colour and one swatch book are named.
-6. Size to the sheet with [imposition](../frameworks/imposition.md); run
+6. Size to the sheet with [imposition](imposition.md); run
    `scripts/print-checks.mjs fit` for each size under consideration, and
    `stitch` or `spine` for a booklet. Done when the yield and the sheets
    for the quantity are on the spec, with the printer's spoilage left as
    "to ask".
-7. Run the [sustainable print](../frameworks/sustainable-print.md)
+7. Run the [sustainable print](sustainable-print.md)
    lines: any claim traced to a certificate or left off. Done when no
    claim is unproven.
-8. Quote with [vendor map](../frameworks/uae-print-vendors.md): one
+8. Quote with [vendor map](uae-print-vendors.md): one
    spec, three quantities, one comparison sheet. The client picks.
    Done when the choice and the why not are in the job note.
-9. Hand over to [hand off to print](hand-off-to-print.md) with the
+9. Hand over to [hand off to print](../../playbooks/hand-off-to-print.md) with
+   the
    spec attached. Done when the cover note lists process, stock, grain,
    finishes, profile, proof, yield and sustainability lines.
 
 ## Decision points
 
-- Budget below the quote: [small budget](triage-a-small-budget.md);
+- Budget below the quote: [small
+  budget](../../playbooks/triage-a-small-budget.md);
   do not drop the proof first.
 - Brand colour critical on a ganged job: dedicated run or digital proof
   (see imposition).
 - A finish the stock refuses (emboss on a laminated sheet): change the
   stock or the finish; say which and why.
 - A printer who will not state grain or profile: another printer.
-- A fact the client has not confirmed: [confirm gate](run-the-confirm-gate.md).
+- A fact the client has not confirmed: [confirm
+  gate](../../playbooks/run-the-confirm-gate.md).
 
 ## Quality gate
 

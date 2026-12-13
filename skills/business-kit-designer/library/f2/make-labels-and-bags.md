@@ -32,7 +32,7 @@ method (hand or machine), the client's legal text, the barcode data.
    applying machine needs; ask for the unwind number on the converter's
    chart. Hand-applied labels: any.
 5. Process: digital for under 1,000 or many versions, flexo for long
-   runs [judgment], see [print processes](../frameworks/print-processes.md).
+   runs [judgment], see [print processes](print-processes.md).
    Done when the process is chosen against the quantity points.
 6. Barcode: the data is the client's GTIN; check the digits with the
    graphic-designer pack's `gtin-check` script before the barcode is
@@ -46,12 +46,12 @@ method (hand or machine), the client's legal text, the barcode data.
    confirms the ingredient order, allergens, dates, net content and
    origin. Done when each legal field is marked "to confirm: client".
    Halal and municipality wording follow
-   [halal claims](../frameworks/halal-and-municipality-claims.md).
+   [halal claims](../../frameworks/halal-and-municipality-claims.md).
 8. Bags: size is width x gusset x height; the printed face is the
    front, the side gusset gets a small mark or a line of text; handles
    twisted, flat, ribbon or die-cut. Stock: kraft 100 to 150 gsm, or
    coated paper with film lamination; film lamination blocks recycling
-   (see [sustainable print](../frameworks/sustainable-print.md)).
+   (see [sustainable print](sustainable-print.md)).
 9. Bag rules: single-use bags under 50 microns are banned from 1 January
    2024, any material, paper included, with paper and recycled materials
    named as exempt in a press report [S5209]; Abu Dhabi has its own

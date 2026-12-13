@@ -39,7 +39,7 @@ the names to print if any.
    beyond that ask a re-digitise at the final size [S5215]. Done when
    one file exists per placement and size, labelled.
 7. Colour: thread matched to a Pantone chip or the thread maker's chart
-   (see [colour and proofs](../frameworks/colour-and-proofs.md)). Dark
+   (see [colour and proofs](colour-and-proofs.md)). Dark
    garment, dark logo: a border or a light patch. Done when a thread
    swatch is checked on the garment colour, not on white.
 8. Heat and use in the UAE: outdoor crew in summer wear polyester

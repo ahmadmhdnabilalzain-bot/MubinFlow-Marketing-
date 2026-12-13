@@ -44,7 +44,7 @@ contactless chip), the printer or supplier's template.
    organisation mark, the ID number or code, validity. Name at 8 pt
    or more on a 54 mm card; role at 6 pt or more [judgment]. Arabic
    names go through the Arabic read-back in
-   [Arabic setting](../frameworks/arabic-setting-and-kashida.md); both
+   [Arabic setting](../../frameworks/arabic-setting-and-kashida.md); both
    names on the face if the client wants both.
 7. Photo rule: plain background, face centred, head about two thirds of
    the photo height, 300 ppi at final size, same crop on every card
@@ -53,7 +53,8 @@ contactless chip), the printer or supplier's template.
    letter or icon, because colour alone fails for colour-blind staff
    and in poor light. Done when each level has colour and letter.
 9. Barcode or QR: dark on light, quiet zone, module size tested on the
-   real card (see [vCard and QR](make-the-vcard-and-qr.md)). The code
+   real card (see [vCard and QR](../../playbooks/make-the-vcard-and-qr.md)).
+   The code
    holds an ID the client's system looks up, never personal data.
 10. Back: return address or phone, "if found", the validity line; no
     statement of legal status. Done when the back says "staff badge".
@@ -73,7 +74,7 @@ contactless chip), the printer or supplier's template.
 - Emirates ID imagery, a government crest, a regulator's logo on the
   card: restricted; `compliance` first.
 - Staff photos from social media: refused; use only supplied photos
-  with consent (see [UAE angle](../uae.md)).
+  with consent (see [UAE angle](../../uae.md)).
 - A client asks for the agency to hold the staff list: no; the list
   stays with the client, deleted from our working files at hand-off.
 - Security-grade features (hologram overlay, UV): the supplier's; needs
