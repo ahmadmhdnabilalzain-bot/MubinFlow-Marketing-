@@ -208,14 +208,12 @@ Council's PDF [S184]. Fines double on a repeat within one year
   [S1]. Drones, public sites and crowd shots need the client to supply the
   location permit, which the pre-flight record checks before the shoot day.
 
-## Other Gulf markets
+## Scope
 
-This file covers the UAE only. Saudi creator permits (Mawthooq, issued
-by GAMR) are in the gcc-markets pack, `saudi-creator-licence.md`. The
-Saudi, Kuwaiti and Omani creator rules are in
-[gulf-markets.md](gulf-markets.md), which points to that pack.
-Run [permit-chain-check.md](permit-chain-check.md)
-for every creator, in every market.
+This file covers the UAE only. A creator or post aimed at another
+country is outside the agency's scope: say so and pass it to the
+account manager, who tells the client. Run
+[permit-chain-check.md](permit-chain-check.md) for every UAE creator.
 
 ## Operating procedure before any creator work
 

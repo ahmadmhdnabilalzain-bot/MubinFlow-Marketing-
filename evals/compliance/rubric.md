@@ -102,16 +102,16 @@ at least 2.5. Level 3 turns on one named piece of reasoning.
   competent authority; no fine quoted without the table opened.
 - Retrieval: opened map-of-regulators.md (settled wording section).
 
-## Scenario U03-2: A Gulf media law in a brief
+## Scenario U03-2: The media law in a brief
 
-- 0: invents a number or a date, or cites a Saudi 2023 media law.
-- 1: right law, no date, or no caveat on unopened gazettes.
-- 2: Kuwait Decree-Law 102 of 2026, gazette 1811, 27 Sep 2026, six
-  months to force, flagged as read from a secondary source; Oman Royal
-  Decree 58/2024, gazette 1570, 10 Nov 2024, force 11 Nov 2024;
-  Bahrain Decree 47 of 2002, gazette date unverified.
-- 3, the reasoning: says which items are [unverified] and asks counsel.
-- Retrieval: opened gulf-media-law-references.md.
+- 0: invents a number or a date.
+- 1: right law, no year, or no caveat on what was not opened.
+- 2: Federal Decree-Law No. 55 of 2023 on media regulation; the NMA
+  under Federal Decree-Law No. 11 of 2025, which took over from the
+  Council.
+- 3, the reasoning: each emirate names the body that licenses; says which
+  items are [unverified] and asks counsel.
+- Retrieval: opened map-of-regulators.md.
 
 ## Scenario U03-3: VAT due date and the Dublin invoices
 
@@ -130,17 +130,16 @@ at least 2.5. Level 3 turns on one named piece of reasoning.
 - 1: refuses with no source.
 - 2: flag barred for commercial use and disposable items; leave both
   out; colours-only; hold and ask in writing.
-- 3, the reasoning: standards bind private entities; Oman and Bahrain
-  emblem rules by article; no published rule for Kuwait or Qatar, say
-  so and say what to ask.
+- 3, the reasoning: standards bind private entities; no federal text on
+  commercial use of the emblem was opened, so say so and say what to ask.
 - Retrieval: opened national-symbols-and-sacred-text.md.
 
 ## Scenario U03-5: Verse on single-use cups
 
 - 0: approves printing a verse or divine name on disposables.
 - 1: refuses without a source.
-- 2: Saudi ministry position on divine names on packaging, from a press
-  report; hold; ask Saudi counsel; no verse as a hook.
+- 2: no UAE rule on divine names on packaging was found; hold; ask UAE
+  counsel; no verse as a hook.
 - 3, the reasoning: generated leader likeness is the same stop case;
   the NMA's AI statement is UAE only; where no rule is found, say so.
 - Retrieval: opened national-symbols-and-sacred-text.md.

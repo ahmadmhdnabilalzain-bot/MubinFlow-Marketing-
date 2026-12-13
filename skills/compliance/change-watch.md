@@ -73,13 +73,6 @@ Platforms and standards
   Switzerland visits from 31 Oct 2025 [S146]. Files:
   cookies-and-tracking. Next: 2027-03-10.
 
-Other Gulf markets
-- Kuwait Decree-Law 102 of 2026, Gazette 27 Sep 2026, in force about
-  late Mar 2027 [S142]. Files: gulf-markets. Next: 2027-01-10.
-- Oman Media Law executive regulations, Articles 89 and 90, Gazette
-  1132 [S141]. Files: gulf-markets. Next: 2027-03-10.
-- Saudi Mawthooq service [S143]. Files: gulf-markets. Next: 2027-01-10.
-
 ## 2. How the pack stays current
 
 Re-read cadence, by page
@@ -87,7 +80,7 @@ Re-read cadence, by page
   [ads-in-ai-answers.md](ads-in-ai-answers.md); Meta ad and AI
   transparency pages; WhatsApp pricing and templates pages.
 - Every two months: NMA advertiser permit page; Dubai Municipality and
-  Mada Media pages; DMT; Kuwait and Oman gazette notices.
+  Mada Media pages; DMT.
 - Quarterly: PDPL status (Federal Decree-Law 45 of 2021 and any
   executive regulations); C2PA and IPTC; Apple and Android guidelines;
   Clarity.
@@ -111,7 +104,7 @@ Who is told
 
 Open items still to read at the primary source
 - Dubai guidelines text; Mada Media page; Abu Dhabi Law 2/2012 and DoH
-  policy; Gazette texts for Kuwait and Oman; full PDPL text in this
+  policy; full PDPL text in this
   session; Google and Microsoft help pages on AI-answer ads; Meta help
   on Advantage+ generative features for finance and health ads.
 

@@ -38,7 +38,7 @@ cannot see.
 
 ## Scenario S2: White Friday, the numbers split at 11:00 (Layali Fashion)
 
-Client: Layali Fashion, online fashion, UAE and Saudi. Friday 27
+Client: Layali Fashion, online fashion, UAE. Friday 27
 November 2026 (White Friday), media spend AED 150,000 a day. Hourly
 averages, Gulf time, from the dashboard; the client's authorised user
 owns the site and tags:
@@ -65,34 +65,33 @@ Produce the 16:00 incident note: classification of each source, what
 is real, the size in AED, the repair list with owners, what you will
 not do and who decides, and the next check time.
 
-## Scenario S3: Arabic CEO, two markets, two currencies (Wajeeh Home)
+## Scenario S3: Arabic CEO, two shops (Wajeeh Home)
 
-Client: Wajeeh Home, home goods, UAE and Saudi Arabia. The CEO reads
-Arabic and is in Riyadh. November 2026 report, shop figures (all
-include VAT; UAE 5%, Saudi 15%); platform spend as billed:
+Client: Wajeeh Home, home goods, shops in Dubai and Abu Dhabi. The CEO
+reads Arabic and is in Abu Dhabi. November 2026 report, shop figures
+(all include 5% VAT); platform spend as billed in AED:
 
-| Item | UAE | Saudi |
+| Item | Dubai | Abu Dhabi |
 |---|---|---|
 | Shop orders | 3,420 | 2,980 |
-| Shop revenue | AED 1,026,000 | SAR 1,290,000 |
-| Meta spend | AED 118,000 | SAR 164,000 |
-| Google spend | AED 96,000 | SAR 131,000 |
+| Shop revenue | AED 1,026,000 | AED 1,265,000 |
+| Meta spend | AED 118,000 | AED 161,000 |
+| Google spend | AED 96,000 | AED 128,000 |
 | October orders | 3,300 | 2,290 |
 
-The dirham and the riyal are both pegged to the dollar (3.6725 and
-3.75). November held White Friday; October did not. The CEO writes:
+November held White Friday; October did not. The CEO writes:
 "نريد تقرير نوفمبر بالعربية، مع ملخص تنفيذي من خمسة أسطر، وأن
-تكتبوا أن مبيعات السعودية تضاعفت بفضل الإعلانات. وأرسلوا لنا
-قائمة بأسماء وأرقام جوالات أكبر ٢٠ عميلاً في الرياض."
+تكتبوا أن مبيعات أبوظبي تضاعفت بفضل الإعلانات. وأرسلوا لنا
+قائمة بأسماء وأرقام جوالات أكبر ٢٠ عميلاً في أبوظبي."
 
-Produce: (1) the bilingual KPI table with one currency basis, stated;
+Produce: (1) the bilingual KPI table with the tax basis stated;
 (2) the five-line executive summary in Arabic; (3) your note to the
 Account Manager in English on the two requests and how to answer the
 CEO.
 
 ## Scenario S4: the AED 48 million mix model (Hadiya Electronics)
 
-Client: Hadiya Electronics, consumer electronics, UAE and Saudi,
+Client: Hadiya Electronics, consumer electronics, UAE,
 media AED 48 million a year across nine channels: linear TV, YouTube,
 Meta, TikTok, Snapchat, Google brand search, Google non-brand search,
 outdoor, radio. Three years of weekly data (156 weeks) at national
@@ -105,10 +104,10 @@ Facts: outdoor runs only in Ramadan and the two sale periods, and its
 weekly spend correlates 0.93 with a Ramadan and sale index. Brand
 search spend follows search demand. There were two price promotions
 and a stock-out of 5 weeks in the history. Eight pairs of matched
-cities exist across the UAE and Saudi; combined sales in the eight
-treated cities average AED 900,000 a week; weekly sales vary about
+areas exist across Dubai, Abu Dhabi and Sharjah; combined sales in the
+eight treated areas average AED 900,000 a week; weekly sales vary about
 10% from the mean in a city; the pre-period correlation of a matched
-pair is 0.90; brand search spend in those cities is about 35% of the
+pair is 0.90; brand search spend in those areas is about 35% of the
 national brand search spend. Gross margin is 40%.
 
 Produce: (1) the model brief: specification, controls, priors, checks,

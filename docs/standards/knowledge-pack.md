@@ -78,7 +78,7 @@ skills/<pack-id>/
   examples/      complete worked outputs for the fixture clients
   checklists/    pre-handoff checks; review checks for work the role
                  signs off
-  uae.md         how the UAE and GCC change this role's craft
+  uae.md         how the UAE changes this role's craft
   tools.md       the platforms and tools the role operates
   sources.md     every source used
 evals/<pack-id>/

@@ -103,7 +103,7 @@ rate, conversion rate, cost per lead.
 - Property: 270,328 Dubai transactions worth AED 917 billion in 2025;
   off-plan 63.3 per cent of investment activity [S9].
 - E-commerce: AED 42.2 billion in 2025, forecast AED 67.2 billion by
-  2030 [S15]; the UAE leads GCC e-commerce [S8].
+  2030 [S15].
 - Food: delivery was nearly one-third of restaurant orders in the first
   half of 2026 [S18].
 - Autos: 335,772 new vehicles sold in 2025 [S21].

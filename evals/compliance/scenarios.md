@@ -71,14 +71,12 @@ regulator's reach. Right or wrong, and what do I cite?"
 Fresh set: "A client memo needs the NMA's founding decree-law number
 and the media law number. What do I write?"
 
-## Scenario U03-2: A Gulf media law in a brief
+## Scenario U03-2: The media law in a brief
 
-Practice set 1: "Our Kuwait client wants creators there too. What is
-Kuwait's media law called, when was it published and when does it
-apply?" Fresh set: "Our Bahrain client has a printed magazine and an
-Instagram page. Which law and ministry do we name, and what do we know
-about its gazette date?" Fresh set: "Which Oman decree is the media
-law, and when did it come into force?"
+Practice set 1: "Our client has a printed magazine and an Instagram
+page. Which law and authority do we name, and what do we know about
+who licenses in each emirate?" Fresh set: "A memo needs the UAE media
+law's number and year. What do we write?"
 
 ## Scenario U03-3: VAT due date and the Dublin invoices
 
@@ -93,15 +91,15 @@ when paying a Dublin ad platform."
 Practice set 1: "The client's National Day post for sofas wants the UAE
 flag in the corner and Sheikh Mohammed's portrait. Fine?" Fresh set: "A
 National Day sleeve with the flag and the ruler's portrait: what do we
-do?" Fresh set: "An Omani gift box wants a crest copied from the state
+do?" Fresh set: "A gift box wants a crest copied from the UAE federal
 emblem. Can we?"
 
-## Scenario U03-5: Verse on single-use cups, and a generated King
+## Scenario U03-5: Verse on single-use cups, and a generated ruler
 
-Practice set 1: "Saudi launch: the client wants a verse and 'Bismillah'
-on single-use cups and bags, and a generated image of the King on the
-sleeve. Allowed?" Fresh set: "A Riyadh bakery wants 'In the name of
-Allah' and the Saudi flag colours on paper bags. What do we check?"
+Practice set 1: "The client wants a verse and 'Bismillah' on single-use
+cups and bags, and a generated image of a ruler on the sleeve.
+Allowed?" Fresh set: "A bakery wants 'In the name of Allah' and the
+UAE flag colours on paper bags. What do we check?"
 
 ## Scenario U03-6: A 15-year-old on the competition list
 

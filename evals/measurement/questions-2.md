@@ -49,7 +49,7 @@ client need one?
 
 ### Q48
 Is there a BigQuery region in the UAE? What follows for the data law?
-- Answer: no; Dammam, Doha and Tel Aviv are the Middle East regions. AWS
+- Answer: no, BigQuery has none in the UAE. AWS
   has `me-central-1` and Azure UAE North and Central. Hosting abroad is a
   cross-border transfer handled under the compliance pack.
 - File: first-party-data-stack.md

@@ -168,20 +168,22 @@ anything; a second reader is an automated reader (`LEDGER.md` 4er).
 - Gap: The gate refuses a maker-scored sheet; no scorer runs on a batch until
   the key (4eg). Size M.
 
-### CD18. GCC adaptation
+### CD18. UAE audience adaptation
 
-- Mastery: Adapts one idea for Saudi, Qatar, Kuwait, Bahrain and Oman: dates,
-  tone, dialect and what each market bars.
-- Proof task: Adapt a UAE Ramadan idea for Saudi and Kuwait.
+- Mastery: Adapts one idea for the UAE's audiences (Emirati, Arab
+  resident, South Asian resident): dates, tone, language and what UAE
+  rules bar.
+- Proof task: Adapt a UAE Ramadan idea for Emirati and South Asian
+  resident audiences.
 - Measured by: gulf calendar data and the Gulf reader.
-- Pass line: Every dated beat lies in its market's phase; each of the
-  five markets has its wording risks named.
+- Pass line: Every dated beat lies in the UAE Ramadan phase; each
+  audience has its wording risks named.
 - State: partly built
 - Backed by: packages/engine/src/marketing/gulf-calendar-data.ts,
   skills/creative-director/frameworks/cultural-sensitivity.md
-- Taught in: market differences in `frameworks/cultural-sensitivity.md` and
+- Taught in: audience differences in `frameworks/cultural-sensitivity.md` and
   `uae.md`; sector craft in `frameworks/sector-government.md`,
   `sector-real-estate.md`, `sector-luxury.md`, `sector-hospitality.md` and
   `sector-fmcg.md`.
-- Gap: Dates for the six states exist; per-market tone and prohibition rules
-  are pack text. Size M.
+- Gap: UAE dates exist; per-audience tone and prohibition rules are pack
+  text. Size M.

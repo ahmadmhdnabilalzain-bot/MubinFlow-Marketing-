@@ -58,8 +58,7 @@ or older [S91]. Escalate (stop rules).
 
 ### Alcohol
 - Meta's alcohol page lists the UAE among the places where alcohol
-  ads are not allowed, alongside Kuwait, Saudi Arabia, Yemen, Egypt,
-  Turkey and Libya [S91]. Treat as UAE-specific: do not boost venue,
+  ads are not allowed [S91]. Treat as UAE-specific: do not boost venue,
   brand, event or "alcohol-free evening" posts that show alcohol.
 - Alcohol ads may never target under-18s anywhere [S91].
 - Failure mode: a hotel promotes a brunch whose image shows wine.

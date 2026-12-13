@@ -43,7 +43,7 @@ Identity
 Scope
 - **Scope of use**: what exactly is licensed (this edit, this
   campaign, one finished product, all uses, one seat or many).
-- **Territory**: UAE, GCC, worldwide. A UAE campaign seen abroad by
+- **Territory**: UAE, worldwide. A UAE campaign seen abroad by
   boosted reach or a global platform may need more than UAE.
 - **Duration**: start date, end date or perpetual; whether the clock
   runs from purchase or first publication; what happens to items

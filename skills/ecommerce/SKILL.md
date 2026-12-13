@@ -1,12 +1,12 @@
 ---
 name: ecommerce
 description: >-
-  Shared knowledge pack on e-commerce practice for UAE and GCC online
+  Shared knowledge pack on e-commerce practice for UAE online
   sellers: the market landscape, store platforms (Shopify, WooCommerce),
   payments and pay-later, store structure, product pages, marketplace
   listings and ads, product feeds, pricing and promotions, checkout,
-  delivery and returns, retention, store unit economics, selling across
-  the Gulf, seasonal playbooks, reviews and customer service. Load it
+  delivery and returns, retention, store unit economics, seasonal
+  playbooks, reviews and customer service. Load it
   when planning, building, auditing or advertising an online store or
   a marketplace presence, or when any task turns on how UAE shoppers
   buy, pay, receive and return goods.
@@ -14,8 +14,8 @@ description: >-
 
 # E-commerce (shared pack)
 
-Scope: the practice of selling physical goods online in the UAE and
-the wider Gulf, for the strategist, CRO, PPC, SEO, CRM, web developer
+Scope: the practice of selling physical goods online in the UAE,
+for the strategist, CRO, PPC, SEO, CRM, web developer
 and analyst agents. Flows themselves (email, WhatsApp automations)
 live in the CRM role pack; metric definitions live in
 [measurement](../measurement/SKILL.md); marketplace and platform ad
@@ -87,8 +87,6 @@ terms and returns decisions are never automatic.
 - [Measuring marketplace and retail media](retail-media-measurement.md):
   read when comparing platform, marketplace and blended return, setting
   up an incrementality check, or judging off-site retail media.
-- [Selling across the Gulf](gcc-selling.md): read when shipping
-  beyond the UAE, especially to Saudi Arabia.
 - [Seasonal playbooks](seasonal-playbooks.md): read when planning
   Ramadan, Eid, November sales, shopping festivals or gifting.
 - [Reviews and user content](reviews-ugc.md): read when collecting,

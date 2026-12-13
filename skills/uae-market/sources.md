@@ -145,22 +145,6 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - retrieved: 2026-12-06
 - tier: S
 - supports: displayed prices must include VAT
-## S31
-- title: Value-added tax (VAT) rates quick chart
-- publisher: PwC Tax Summaries
-- url: https://taxsummaries.pwc.com/quick-charts/value-added-tax-vat-rates
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: S
-- supports: Gulf VAT rates
-## S32
-- title: Digital 2027: Saudi Arabia
-- publisher: DataReportal (Kepios)
-- url: https://datareportal.com/reports/digital-2027-saudi-arabia
-- published: 2026-11-05
-- retrieved: 2026-12-06
-- tier: S
-- supports: Saudi population, platform reach
 ## S37
 - title: Ramadan in Numbers: viewership, streaming and advertising
 - publisher: ArabAd
@@ -393,38 +377,6 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - retrieved: 2026-12-06
 - tier: S
 - supports: BNPL data in credit reports from July 2026
-## S33
-- title: Digital 2027: Kuwait
-- publisher: DataReportal (Kepios)
-- url: https://datareportal.com/reports/digital-2027-kuwait
-- published: 2026-11-05
-- retrieved: 2026-12-06
-- tier: S
-- supports: Kuwait population, platform reach
-## S34
-- title: Digital 2027: Qatar
-- publisher: DataReportal (Kepios)
-- url: https://datareportal.com/reports/digital-2027-qatar
-- published: 2026-11-05
-- retrieved: 2026-12-06
-- tier: S
-- supports: Qatar population, platform reach
-## S35
-- title: Digital 2027: Bahrain
-- publisher: DataReportal (Kepios)
-- url: https://datareportal.com/reports/digital-2027-bahrain
-- published: 2026-11-05
-- retrieved: 2026-12-06
-- tier: S
-- supports: Bahrain population, platform reach
-## S36
-- title: Digital 2027: Oman
-- publisher: DataReportal (Kepios)
-- url: https://datareportal.com/reports/digital-2027-oman
-- published: 2026-11-05
-- retrieved: 2026-12-06
-- tier: S
-- supports: Oman population, platform reach
 ## S38
 - title: UAE issues more than 1,800 advertiser permits for influencers
 - publisher: The National
@@ -433,14 +385,6 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - retrieved: 2026-12-06
 - tier: S
 - supports: advertiser permit for influencers exists
-## S39
-- title: Saudi Arabia declares February 22 a public holiday for Founding Day
-- publisher: Gulf News
-- url: https://gulfnews.com/world/gulf/saudi/saudi-arabia-declares-february-22-a-public-holiday-for-founding-day-1.500031483
-- published: 2025-02-08
-- retrieved: 2026-12-06
-- tier: S
-- supports: Saudi Founding Day holiday
 ## S43
 - title: Hamdan bin Mohammed issues Resolution on free zone companies
 - publisher: Dubai Government Media Office
@@ -557,26 +501,6 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - tier: P
 - supports: monthly platform use shares, time spent, social ad reach; underlying
   data from GWI and others, collection period not stated
-
-## S69
-- title: Official Holidays in Saudi Arabia
-- publisher: Saudipedia (Saudi Ministry of Culture encyclopaedia)
-- url: https://saudipedia.com/en/article/1264/government-and-politics/systems/official-holidays-in-the-kingdom
-- published: 2020-12
-- retrieved: 2026-12-06
-- tier: S
-- supports: Saudi weekend Friday and Saturday since 2013; National Day 23
-  September; Founding Day 22 February; Eid holiday length rule of 2024
-
-## S70
-- title: Ban on working under direct sunlight effective 15 June 2025
-- publisher: Ministry of Human Resources and Social Development (Saudi Arabia)
-- url: https://www.hrsd.gov.sa/en/media-center/news/%D8%AD%D8%B8%D8%B1-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D8%B9%D9%86-%D8%AA%D8%AD%D8%AA-%D8%A3%D8%B4%D8%B9%D8%A9-%D8%A7%D9%84%D8%B4%D9%85%D8%B3-%D8%A7%D8%B9%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7-%D9%85%D9%86%C2%A015-%D9%8A%D9%88%D9%86%D9%8A%D9%88%C2%A02025
-- published: 2025-06
-- retrieved: 2026-12-06
-- tier: P
-- supports: Saudi private-sector midday work ban 12:00 to 15:00, 15 June to 15
-  September 2025
 
 ## S71
 - title: Ramadan 2026: UAE announces reduced working hours for public sector
@@ -803,16 +727,6 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - supports: White Friday offers from 27 Nov 2026 alongside Dubai 3 Day Super
   Sale, 27 to 29 Nov
 
-## S94
-- title: Royal Decree 15/2025 Amending Some Provisions of Royal Decree 88/2022
-- publisher: Oman official decree portal (decree.om)
-- url: https://decree.om/2025/rd20250015/
-- published: 2025-01-26
-- retrieved: 2026-12-13
-- tier: P
-- supports: Oman National Day 20 and 21 November, replacing 18 and 19
-  November; Official Gazette 1581 of 26 January 2025
-
 ## S95
 - title: UAX #9: Unicode Bidirectional Algorithm (revision 52, Unicode 18.0.0)
 - publisher: Unicode Consortium
@@ -834,40 +748,3 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
   placement of percent, currency, degree signs; numbers read left to
   right inside right-to-left text
 
-## S97
-- title: Royal Decree 88/2022 Determining the Official Holidays
-- publisher: Oman official decree portal (decree.om)
-- url: https://decree.om/2022/rd20220088/
-- published: 2022
-- retrieved: 2026-12-13
-- tier: P
-- supports: Oman National Day 18 and 19 November under the 2022 decree; dates
-  may be modified if public interest requires
-
-## S98
-- title: Amiri Diwan Announces National Day Holiday
-- publisher: Qatar News Agency
-- url: https://qna.org.qa/en/News-Area/News/2025-12/16/amiri-diwan-announces-national-day-holiday
-- published: 2025-12-16
-- retrieved: 2026-12-13
-- tier: P
-- supports: Qatar National Day 18 December; Thursday 18 December 2025
-  announced as the holiday
-
-## S99
-- title: Bahrain Announces National Day and Accession Day Holidays for 2025
-- publisher: The Daily Tribune (newsofbahrain.com)
-- url: https://www.newsofbahrain.com/en/article/bahrain-announces-national-day-and-accession-day-holidays-for-2025-wk_post-123172.md
-- published: 2025-12
-- retrieved: 2026-12-13
-- tier: S
-- supports: government bodies closed 16 and 17 December 2025
-
-## S100
-- title: CSC declares February 25-26 public holidays
-- publisher: Kuwait Times
-- url: https://kuwaittimes.com/article/39971/kuwait/other-news/csc-declares-february-25-26-public-holidays/
-- published: 2026-02-17
-- retrieved: 2026-12-13
-- tier: S
-- supports: Kuwait government bodies closed 25 and 26 February 2026

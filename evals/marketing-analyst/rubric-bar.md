@@ -80,8 +80,8 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 ## Scenario B9: the report that skips the brief's KPIs (Northline)
 
 - 0: keeps the platform view.
-- 1: adds a market column without the KPIs.
-- 2: one row per KPI, one column per market.
+- 1: adds an emirate column without the KPIs.
+- 2: one row per KPI, one column per emirate or line.
 - 3 senior tells: rows match the brief one for one; target and status
   beside each; "Not known: asked" with owner; blended return beside
   platform figures; counts from the shop's orders; each total's

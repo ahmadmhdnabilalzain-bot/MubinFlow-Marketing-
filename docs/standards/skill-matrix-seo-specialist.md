@@ -191,24 +191,23 @@ Built: 2 rows. Partly built: 13. Not built: 9. Rows: 24.
 
 - Mastery: language and country versions that search engines pair correctly,
   with Arabic content written to be searched and not translated word for word.
-- Proof task: set up a bilingual fixture site (UAE English, UAE Arabic, Saudi
+- Proof task: set up a bilingual fixture site (UAE English and UAE
   Arabic) and check the annotations.
 - Measured by: a hreflang checker (not in the repository).
 - Pass line: every page has return links and a self reference; 0 wrong codes;
   each Arabic page has its own title and heading.
 - Taught in: `playbooks/hreflang-pairs.md`, `multilingual-seo.md`,
-  `frameworks/gcc-multi-country-seo.md`, `arabic-english-search-craft.md`,
+  `arabic-english-search-craft.md`,
   `uae.md`.
 - State: partly built
 - Backed by: skills/seo-specialist/playbooks/multilingual-seo.md,
-  skills/seo-specialist/frameworks/gcc-multi-country-seo.md,
   packages/site-look/src/audit-hreflang.ts, packages/site-audit/src/arabic.ts,
   packages/site-audit/src/hreflang-pairs.ts,
   skills/seo-specialist/playbooks/hreflang-pairs.md
 - Gap: site-look checks hreflang codes, return links, relative addresses and
   duplicates (tested), and site-audit reads lang and dir on Arabic pages. Not
   checked: a self reference on each page, a distinct title and heading per
-  Arabic page, Saudi against UAE Arabic variants. No sample bilingual fixture
+  Arabic page. No sample bilingual fixture
   beyond the test pages.
 - Reference: Google's localised versions documentation.
 

@@ -179,7 +179,7 @@ on an open page. [unverified]
 
 ## Energy drinks
 
-- GCC technical regulation GSO 1926 reportedly caps caffeine at
+- A UAE-applied standard (GSO 1926) reportedly caps caffeine at
   14.5 to 32 mg per 100 ml, requires a warning for children under 16,
   pregnant women and heart patients, and bans sale in school
   canteens. Sources are secondary and from 2010 to 2015.
@@ -211,7 +211,7 @@ Products, version 2.1, 15 September 2025 [S48].
   bodies in the country of origin [S48].
 - Organic, vegan and halal claims need certificates [S48].
 - Claims such as "treats acne" or "stops ageing" are described as
-  unacceptable under the GCC claims regulation by a consultancy page;
+  unacceptable under the cosmetics claims standard by a consultancy page;
   I did not open the standard itself. [unverified]
 - Pictures inconsistent with prevailing social customs are barred
   from labels [S48].

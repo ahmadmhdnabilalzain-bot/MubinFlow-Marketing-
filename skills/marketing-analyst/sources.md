@@ -905,15 +905,6 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - supports: the same event_id on browser and server events is how
   duplicates are removed
 
-## S230
-- title: Saudi riyal
-- publisher: Wikipedia
-- url: https://en.wikipedia.org/wiki/Saudi_riyal
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: X
-- supports: riyal fixed at 3.75 to the US dollar
-
 ## S231
 - title: Poisson distribution, confidence interval
 - publisher: Wikipedia

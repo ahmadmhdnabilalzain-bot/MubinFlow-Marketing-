@@ -256,13 +256,13 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   tests pass, 1 skipped); no payment was taken on a live account; no
   tool writes the chase wording; the day-15 link to AM07 is by hand.
 
-### AM12. The Gulf campaign calendar with the client
+### AM12. The UAE campaign calendar with the client
 
 - Mastery: plans the year around Ramadan, Eid, National Day, White
   Friday and the shopping festivals, and tells the client what to
   move and why.
 - Proof task: check a three-month plan across Ramadan and Eid for the
-  UAE and Saudi Arabia and write the note of what moves.
+  UAE and write the note of what moves.
 - Measured by: engine gulf-calendar tests (check, dates, ramadan,
   work).
 - Pass line: all named tests pass, and: a post on a wrong day or in a
@@ -272,11 +272,10 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 - Backed by: packages/engine/src/marketing/gulf-calendar-check.ts,
   packages/engine/src/marketing/gulf-calendar-ramadan.ts,
   packages/engine/tests/marketing/gulf-calendar-check.test.ts,
-  packages/engine/tests/marketing/gulf-calendar-ramadan.test.ts,
-  skills/account-manager/playbooks/partnerships-and-gcc.md
-- Taught in: the calendar steps in `partnerships-and-gcc.md`; Ramadan and
-  payment timing in `uae.md`; the shared GCC pack for markets. A note to the
-  client is not templated.
+  packages/engine/tests/marketing/gulf-calendar-ramadan.test.ts
+- Taught in: Ramadan and payment timing in `uae.md`; the shared
+  `uae-market` pack for the calendar. A note to the client is not
+  templated.
 - Gap: dates are proven; the note to the client has no scored run;
   the calendar tool is not offered to the agent as a tool.
 

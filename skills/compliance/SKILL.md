@@ -1,14 +1,14 @@
 ---
 name: compliance
 description: >-
-  Shared UAE and Gulf marketing-compliance pack. Load before publishing,
+  Shared UAE marketing-compliance pack. Load before publishing,
   advertising, messaging or handling client data. Covers who regulates
   media and advertising (NMA), creator and influencer permits and #ad
   disclosure, children and under-18 data, personal data, SMS and email
   consent, consumer claims, sector rules (health, property, finance,
   food, education), promotions, IP and likeness, flags, emblems and
   sacred text, platform ad policies, AI content, outdoor permits,
-  Gulf media laws, VAT return and reverse charge, stop rules.
+  VAT return and reverse charge, stop rules.
 ---
 
 # Compliance (shared pack)
@@ -38,8 +38,6 @@ Find the client's words, open that file first, then the pre-flight check.
 - "flag", "emblem", "the ruler's photo", "AI image of the King",
   "Bismillah on cups": [symbols and sacred
   text](national-symbols-and-sacred-text.md).
-- "Kuwait media law", "Oman media law", "decree number":
-  [Gulf media law references](gulf-media-law-references.md).
 
 ## How to use it
 
@@ -115,8 +113,6 @@ The legal map:
   SMS, email, WhatsApp or call campaign.
 - [Online content and cybercrime](online-content-cybercrime.md): read
   when moderating comments or posting about people or events.
-- [Gulf media law references](gulf-media-law-references.md): read to
-  name a Gulf state's media law, its gazette date and who licenses.
 - [Flag, emblem, leaders and sacred text](national-symbols-and-sacred-text.md):
   read for flags, emblems, a ruler's or leader's likeness (generated
   too) and verses or divine names on packaging.
@@ -144,9 +140,9 @@ Sector rules:
   tobacco, vaping, betting, gaming licences, pork, weapons, CBD, hotels.
 - New areas: [ads in AI answers](ads-in-ai-answers.md),
   [outdoor permits](outdoor-and-site-permits.md),
-  [Gulf markets](gulf-markets.md), [permit chain](permit-chain-check.md)
-  and [change watch](change-watch.md): read for AI-answer buys, outdoor,
-  Gulf creators, sign-off before release, and dated rule changes.
+  [permit chain](permit-chain-check.md) and
+  [change watch](change-watch.md): read for AI-answer buys, outdoor,
+  sign-off before release, and dated rule changes.
 
 Rights, platforms and technology:
 

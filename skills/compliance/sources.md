@@ -1228,35 +1228,6 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: PDPL summary: no processing without consent save listed cases
 
-## S141
-- title: What are the regulations for practising media activities in Oman
-- publisher: Oman Observer
-- url: https://www.omanobserver.om/article/1176517/oman/community/what-are-the-regulations-for-practising-media-activities-in-oman
-- published: 2025-09-14
-- retrieved: 2026-12-10
-- tier: S
-- supports: Gazette issue 1132, Articles 89 and 90, 144 articles
-
-## S142
-- title: Kuwait's new media law: a comprehensive overhaul
-- publisher: Al Tamimi and Co
-- url: https://www.tamimi.com/law-update/the-technology-issue-2026/articles/kuwaits-new-media-law-a-comprehensive-overhaul-of-the-media-regulatory-framework/
-- published: 2026
-- retrieved: 2026-12-10
-- tier: S
-- supports: Decree-Law 102 of 2026, Gazette 1811, entry into force, licensing,
-  disclosure, sanctions
-
-## S143
-- title: Licensing for providing advertising content through social media
-  platforms (Mawthooq)
-- publisher: General Authority for Media Regulation (Saudi Arabia)
-- url: https://gmedia.gov.sa/en/services/licensing-for-providing-advertising-content-through-social-media-platforms-trusted
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: service name and purpose; terms not visible to a plain fetch
-
 ## S144
 - title: App Store Review Guidelines, 4.5.4
 - publisher: Apple Developer
@@ -1683,61 +1654,6 @@ Every source used in this pack. Tags such as [S12] point here.
   self-issued tax invoice for concerned goods and services imported from 1
   January 2026
 
-## S191
-- title: Royal Decree 58/2024 Issuing the Media Law
-- publisher: Oman official decree portal (decree.om)
-- url: https://decree.om/?p=27024
-- published: 2024-11-10
-- retrieved: 2026-12-13
-- tier: P
-- supports: published in Official Gazette 1570 on 10 November 2024; in force
-  the day after publication
-
-## S192
-- title: Law of Audiovisual Media, Royal Decree No. M/33 of 13 December 2017
-  (official translation)
-- publisher: Bureau of Experts, Council of Ministers (Saudi Arabia), hosted by
-  MISA
-- url: https://misa.gov.sa/app/uploads/2025/07/Law-of-Audiovisual-Media.pdf
-- published: 2017-12-13
-- retrieved: 2026-12-13
-- tier: P
-- supports: Saudi audiovisual media law; licence needed before audiovisual
-  media activity; 2019 amendment renames the ministry
-
-## S193
-- title: Legislative Decree No. (47) of 2002 regulating the press, printing
-  and publications (English guidance text)
-- publisher: Legislation and Legal Opinion Commission (Bahrain)
-- url: https://www.lloc.gov.bh/FullEn/L4702.docx
-- published: 2024-05
-- retrieved: 2026-12-13
-- tier: P
-- supports: Bahrain press law: licence from the Ministry for printing and
-  publishing; the Arabic gazette text governs; gazette date not shown
-
-## S194
-- title: Royal Decree 28/2018 Amending the Law of the Flag, Emblem and
-  National Anthem
-- publisher: Oman official decree portal (decree.om)
-- url: https://decree.om/2018/rd20180028/
-- published: 2018
-- retrieved: 2026-12-13
-- tier: P
-- supports: Article 12: emblem barred as trade mark or for commercial
-  advertising or promotion; permission needed to place it on products
-
-## S195
-- title: Law No. (72) of 2006 regarding the Emblem of the Kingdom of Bahrain
-  (English guidance text)
-- publisher: Legislation and Legal Opinion Commission (Bahrain)
-- url: https://lloc.gov.bh/FullEn/K7206.docx
-- published: 2025-04
-- retrieved: 2026-12-13
-- tier: P
-- supports: Article 4: emblem barred for commercial and industrial purposes
-  and from advertisements except by royal order; issued 15 October 2006
-
 ## S196
 - title: UAE Flag and Official Portraits Guideline (copy hosted by the
   Ministry of Higher Education)
@@ -1760,28 +1676,6 @@ Every source used in this pack. Tags such as [S12] point here.
 - supports: NMA post: AI images or video of national symbols or public figures
   without prior official approval breach the Media Content Standards
 
-## S198
-- title: Interior Ministry: It is prohibited to use Saudi flag as a trademark
-  or for commercial purposes
-- publisher: Saudi Gazette
-- url: https://saudigazette.com.sa/article/655199/SAUDI-ARABIA/Interior-Ministry-It-is-prohibited-to-use-Saudi-flag-as-a-trademark-or-for-commercial-purposes
-- published: 2025-09-22
-- retrieved: 2026-12-13
-- tier: S
-- supports: Ministry of Interior statement: flag not part of a trade mark or
-  for commercial purposes
-
-## S199
-- title: Saudi Arabia bans use of divine names of Allah on commercial packaging
-- publisher: Gulf News
-- url: https://gulfnews.com/world/gulf/saudi/saudi-arabia-bans-use-of-divine-names-of-allah-on-commercial-packaging-1.500408094
-- published: 2026-01-14
-- retrieved: 2026-12-13
-- tier: S
-- supports: Ministry of Commerce spokesperson: restriction covers printed
-  bags, packaging, promotional materials, especially short-term or disposable
-  use
-
 ## S200
 - title: Children's digital safety
 - publisher: UAE Government portal (u.ae)
@@ -1793,14 +1687,3 @@ Every source used in this pack. Tags such as [S12] point here.
   barred; under-13 personal data barred unless strict conditions; Cabinet
   Resolution 106 of 2026
 
-## S201
-- title: Kuwait's new media law: a comprehensive overhaul of the media
-  regulatory framework
-- publisher: Al Tamimi & Co
-- url: https://www.tamimi.com/law-update/the-technology-issue-2026/articles/kuwaits-new-media-law-a-comprehensive-overhaul-of-the-media-regulatory-framework/
-- published: 2026
-- retrieved: 2026-12-13
-- tier: S
-- supports: Decree-Law 102 of 2026 published in Gazette issue 1811 on 27
-  September 2026; six months to force; the official gazette page was not
-  opened

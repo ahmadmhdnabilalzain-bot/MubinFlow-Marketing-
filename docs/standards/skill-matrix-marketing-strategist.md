@@ -350,29 +350,27 @@ Built: 4 rows. Partly built: 16. Not built: 1. Rows: 21.
 - Gap: Recorded callers only: no live answer-engine call runs without keys
   (4eg). The prompt set is the pack's, not read from the client's buyers.
 
-### MS15. The Gulf states as separate markets
+### MS15. The UAE market plan
 
-- Mastery: plans one offer for the UAE and Saudi Arabia (and the other four
-  states) with their own week, language, licence and creator rules, each with a
-  source.
-- Proof task: write the market note for one offer in the UAE and in Saudi Arabia
-  and run the plan dates through the calendar check for each country.
+- Mastery: plans one offer for the UAE with its own week, language,
+  licence and creator rules, each with a source.
+- Proof task: write the market note for one offer in the UAE and run
+  the plan dates through the calendar check.
 - Measured by: engine gulf-calendar-check tests; a machine reader on the note.
-- Pass line: a Saudi plan is checked against its own week and days; every rule
-  named cites a source in the gcc-markets sources file; 0 claims of licence
-  clearance.
+- Pass line: the plan is checked against the UAE week and days; every rule
+  named cites a source in the uae-market or compliance sources file; 0 claims
+  of licence clearance.
 - State: partly built
 - Backed by: packages/engine/src/marketing/gulf-calendar-check.ts,
   packages/engine/tests/marketing/gulf-calendar-check.test.ts,
-  skills/gcc-markets/SKILL.md, skills/gcc-markets/saudi-licence-check.md,
-  skills/gcc-markets/sources.md
+  skills/uae-market/SKILL.md, skills/compliance/permit-chain-check.md
 - Taught in: skills/marketing-strategist/uae.md,
   skills/marketing-strategist/playbooks/annual-plan-360.md,
-  ../gcc-markets/SKILL.md (shared pack),
+  ../uae-market/SKILL.md (shared pack),
   skills/marketing-strategist/frameworks/seasonality-planning.md
 - Gap: Dates are code; licence, creator-licence and language rules are text with
-  no checker. Kuwait, Qatar, Bahrain and Oman have notes but no calendar proof
-  beyond the week.
+  no checker. A request for another country is declined and passed to the
+  account manager.
 
 ### MS16. Creators and partnerships
 

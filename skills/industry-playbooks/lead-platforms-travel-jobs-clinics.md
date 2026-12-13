@@ -116,7 +116,7 @@ The client is the employer; the "lead" is an application.
 - What was read: LinkedIn lets an employer set a daily or total budget
   for a job post; a total budget is spread over about 30 days and the
   promotion pauses when it is spent; charges vary with views [S183].
-  GulfTalent lists jobs for the UAE and other Gulf countries and links
+  GulfTalent lists jobs including UAE roles and links
   to recruitment solutions [S185]. Bayt and other boards returned
   access errors on 2026-12-10, so their products and prices are
   [unverified].
