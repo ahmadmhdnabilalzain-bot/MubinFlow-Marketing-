@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   marketingCardNumberSpans as spans, marketingLooksLikeCardNumber as looks,
 } from "../src/marketing-product-card";
+import { guard } from "./support/speed";
 
 const CARDS = ["4111111111111111", "4242424242424242",
   "5555555555554444", "378282246310005", "6011111111111117"];
@@ -125,11 +126,9 @@ describe("no false refusals, in both modes", () => {
 });
 
 describe("speed", () => {
-  const timed = (t: string, mode: "note" | "document") => {
-    const a = performance.now();
-    spans(t, { mode });
-    return performance.now() - a;
-  };
+  // idle ratio of the time for 300,000 characters to the time for 30,000:
+  // ten times the text took 11.5 to 12.7 times as long, for every kind
+  const IDLE = 12.3;
   it.each([
     ["words", "lorem ipsum 2026 dolor | sit "],
     ["short digit groups", "1 | 1 | 1 "],
@@ -138,15 +137,14 @@ describe("speed", () => {
   ])("stays near linear for 300,000 characters of %s", (_n, unit) => {
     const make = (n: number) => unit.repeat(Math.ceil(n / unit.length))
       .slice(0, n);
-    const best = (t: string, mode: "note" | "document") => {
-      timed(t, mode);
-      return Math.min(...[1, 2, 3, 4, 5].map(() => timed(t, mode)));
-    };
     for (const mode of both) {
-      const small = Math.max(best(make(30_000), mode), 5);
-      const big = best(make(300_000), mode);
-      expect(big).toBeLessThan(10_000);
-      expect(big).toBeLessThan(60 * small);
+      const small = make(30_000), big = make(300_000);
+      // timed against a tenth of the text in this run, on CPU time; a
+      // path twice as slow on the big text must go over the limit
+      const g = guard(() => spans(small, { mode }),
+        () => spans(big, { mode }), IDLE);
+      expect(g.ratio).toBeLessThan(g.limit);
+      expect(g.planted).toBeGreaterThan(g.limit);
     }
   }, 60_000);
 });
