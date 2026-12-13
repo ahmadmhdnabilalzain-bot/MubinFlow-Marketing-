@@ -209,10 +209,10 @@ Recorded so that no one asks again (4fs, 4ft, 4fu, 4fx, 4fy, 4fz, 4ga to 4gc):
 - **Real-world work (4fz)**: the intake settles, for every piece,
   where its media comes from: the client's own (quality and right to
   use checked), AI-made from the client's material (website, menu,
-  photos), or a shoot. Shoots go on the quotation as stated, not x 5:
-  a 2-hour Dubai venue session with video and photos AED 2,000; a
-  product studio set (such as jewellery: 20 items photographed, 5 with
-  a 360-degree video) AED 4,000. Any other real-world service
+  photos), or a shoot. Shoots are priced as in 4gc (the shooter's
+  price + 20%, not x 5), checked against AED 2,000 for a 2-hour Dubai
+  venue session and AED 4,000 for a product studio set (such as
+  jewellery: 20 items, 5 with a 360-degree video). Any other real-world service
   (models, voice artists, stylists, drone, permits, travel outside
   Dubai, extra hours, licences, printing) is priced from current Dubai
   market rates (three UAE sources, dated, the higher end) and added on
