@@ -84,7 +84,8 @@ Playbooks (one per job):
 - [Grade a film](playbooks/grade-a-film.md): read to run the whole pass.
 - [Match shots](playbooks/match-shots.md): read when shots disagree.
 - [Grade generated footage](playbooks/grade-generated-footage.md):
-  read when shots were made by a model.
+  read when shots were made by a model, or a card appears in one
+  (grey card in frame, chart in frame, balance from the card).
 - [Skin and dress](playbooks/skin-and-dress.md):
   read when a person is on screen.
 - [Build a look](playbooks/build-a-look.md):

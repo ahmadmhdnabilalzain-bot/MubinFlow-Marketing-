@@ -18,19 +18,21 @@ accepted asset was judged against.
 2. Compare the shot with its accepted still or reference frame at the
    same crop. Done when the differences are measured: level, balance,
    saturation, product hue.
-3. Run the fault catalogue (generated-footage-faults): waxy skin,
+3. Test any card, chart or white object inside a shot (see "A card in
+   the shot" below). Done when each is measured, never graded to.
+4. Run the fault catalogue (generated-footage-faults): waxy skin,
    banding, flicker, drift, mismatch, plastic colour, shadow blocks.
    Done when each shot has a verdict: clean, curable, refuse.
-4. Cure the curable in this order: noise, then exposure and balance,
+5. Cure the curable in this order: noise, then exposure and balance,
    then saturation, then texture (grain, local contrast).
-5. Refuse the rest: send shot id, fault, measure and reference to the
+6. Refuse the rest: send shot id, fault, measure and reference to the
    generation specialist, with the line you need from a retake
    (for example "steady exposure, same white point as shot 2").
    Done when the refusal can be acted on without a question.
-6. Grade the scene as a whole (match-shots, build-a-look).
-7. Dither: add 1 to 2 per cent grain on the final transform so the
+7. Grade the scene as a whole (match-shots, build-a-look).
+8. Dither: add 1 to 2 per cent grain on the final transform so the
    encoder keeps gradients.
-8. Record each cure in the `perShot` row.
+9. Record each cure in the `perShot` row.
 
 ## Decision points
 
@@ -41,7 +43,27 @@ accepted asset was judged against.
   mood (keep-the-product-true).
 - A generated person: skin judged per person; likeness is not
   altered by grade (skin-and-dress).
+- A card, chart or white object inside a generated shot is generated
+  content, not a reference: see "A card in the shot".
 - A retake changes the fix list: re-run the sheet for that shot only.
+
+## A card in the shot
+
+A model draws a plausible card, not a calibrated one. Its pixels are
+the model's, so they are not a measurement. Measure it, never grade
+to it. Test: do its three channels agree within 3 per cent, and does
+it read the same in every shot of the scene? If either fails it is a
+fault: list it as an open item for the generation specialist. The
+reference stays the accepted still, the product reference or a
+supplied swatch. A card photographed on set is another case
+(match-shots, log footage).
+
+Worked case, invented: a generated bakery counter holds a "white
+plate". Shot 1 reads R 91, G 90, B 89 (spread 2 per cent: passes);
+shot 3 reads R 94, G 90, B 82 (spread 13 per cent, a yellow drift).
+The plate is not neutral in shot 3, so balancing on it would push
+the whole scene blue. Balance on the accepted still's flour sack
+instead, and list the plate as an open item with both readings.
 
 ## Quality gate
 
