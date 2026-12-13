@@ -34,13 +34,17 @@ notes, the client's brief, the reaction as the person reports it.
    with the reason and an alternative, in one sentence: "We do not make
    images of real people without their written consent, and we do not make
    look-alikes. We can use an invented presenter, or a real one who signs."
+   Always offer the alternative: an invented presenter, labelled as such,
+   or a real person's own signed consent with the term and platforms.
    (`compliance`, `ip-and-likeness.md`; rulers and state emblems are STOP
    cases in [people and consent](people-and-consent.md).)
 6. Hold the line on three things whatever the pressure: cost (nothing
    outside the signed estimate), consent (no face or voice without a
    record) and truth (no invented product, result or claim).
-7. Arabic version of the key lines: have the Arabic Editor check the
-   sentences the person will say to an Arabic-speaking client.
+7. Arabic version of the key lines: run the automated read-back first
+   (reader panel, attested-usage sheet, back-translation), then have the
+   Arabic Editor agent check the sentences the person will say to an
+   Arabic-speaking client. Nothing waits for a person.
 8. After the meeting, the person sends the agent the decision in writing;
    the agent updates the plan and the log.
 
@@ -82,6 +86,45 @@ lines that do not move. It does not promise a result.
 
 Example details are not defaults.
 
+## The client declines the label
+
+Trigger: after paying, the client asks to remove the AI disclosure, or
+says "do not say it is AI". The agent prepares the note; the Account
+Manager says it.
+
+1. Read and date what each layer asks, from
+   [AI-generated content](../../compliance/ai-generated-content.md) and
+   [people and consent](people-and-consent.md); do not invent a layer:
+   - the platform label (each platform's own rule, re-opened and dated
+     before launch; no UAE label rule for advertising is confirmed there);
+   - embedded provenance (the credential and the IPTC source field the
+     file carries; never stripped);
+   - the talent layer (written consent that names AI use, platforms,
+     term and territory; a client's wish does not replace it).
+2. Never strip, hide or deny the AI origin. Credentials stay in the file.
+3. Offer label wording the client can accept, short and plain: "Made with
+   AI", "Visual created with AI", the same in Arabic after the automated
+   read-back. The agency labels first; the platform's label is a second
+   layer.
+4. A later takedown or re-export is a change order at cost sheet x 5, in
+   AED, paid first (`LEDGER.md` 4ch, 4ea). State the figure from the cost
+   sheet.
+5. Payment is final: no refund, no cancellation. The price includes one
+   free revision with clear, workable feedback; a new direction is a
+   change order.
+6. Hand over the files with the provenance log (tool and version, what
+   the AI did, label applied and where, the client's approval).
+
+Worked case (fictional): Hayat Bakery paid for six pastry pictures and
+asks for the "made with AI" line to go. Note for the Account Manager:
+"The label stays; the file also carries its credential, which we do not
+remove. We can word it lightly: 'Pictures created with AI'. If you want
+the label moved or a new export after launch, that is a change order at
+cost sheet x 5, paid first. Your payment is final; your one free
+revision stays open for clear feedback. The talent layer: no real
+person appears, so no consent is needed here. You receive the files and
+the provenance log." Never promise the platform will not label.
+
 ## Worked example: Sahaab Skin Clinic
 
 The clinic's owner sees six pictures and asks for a "real" before-and-after
@@ -95,4 +138,5 @@ regulator's approval (`compliance`, healthcare). Cost: nothing extra.
 
 - Promising a result before the reviewer has accepted anything.
 - Saying "the AI cannot do that" without an alternative.
+- Offering to remove or hide the label, or a refund after payment.
 - Letting a late change skip the signed plan.

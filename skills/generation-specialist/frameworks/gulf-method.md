@@ -25,6 +25,9 @@ A model's default for the region is a stereotype (desert, costume,
 skyline, a "calligraphy" swirl); the method never asks for the default
 and never relies on a model's silence to avoid it.
 
+Scope: no other country's dialect, dress or law (see
+[UAE angle](../uae.md), Scope).
+
 ## Layer by layer
 
 1. **Intent.** Ask first who sees it, where, in which language, and in
@@ -35,9 +38,12 @@ and never relies on a model's silence to avoid it.
    before any beat, because it fixes the voice, the type and the words
    (see `arabic-editor`, registers).
 2. **Beats.** Reading direction and the calendar change the order.
-   - A right-to-left viewer scans a frame from the right; a beat that
-     reveals left to right (a bar filling, a line of icons, a "before to
-     after" wipe) is mirrored for the Arabic cut [judgment].
+   - A right-to-left viewer may scan a frame from the right, so a beat
+     that reveals left to right (a bar filling, a line of icons, a
+     "before to after" wipe) may be mirrored for the Arabic cut. It is an
+     untested convention [unverified]: test it before committing, by the
+     [direction procedure](../uae.md) (one version against a mirrored
+     version, same readers, stated threshold).
    - A beat that is spoken and shown at once needs the Arabic line length,
      which is not the English length (see the voice file, timing).
    - Ramadan, Eid and National Day change what a beat may show and when

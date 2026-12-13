@@ -73,6 +73,12 @@ Add to every generated shot placed beside live footage:
 - Audio-off test: the shot still reads with the sound muted; and its
   sound, if any, is replaced by the Sound Designer's ambience.
 
+## A pass rule on a small sample
+
+A rule such as "five of six shots pass" supports a small claim only: see
+[how much can a small test show](../playbooks/choose-the-model.md)
+for the interval, and state the claim as "passed this sample".
+
 ## Mistakes
 
 - Taste rows ("elegant"): turn into a visible cause: "one light source, no
