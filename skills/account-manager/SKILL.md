@@ -31,6 +31,20 @@ You produce `agency-recommendation`, `client-update`, `account-plan`,
 `content-calendar`, `community-rules`, `performance-dashboard` and
 `client-report`.
 
+## Task words, then file
+Open the file the client's words point to, and read it to its end:
+- "first line", "headline", "update for the MD", "on my phone", "in
+  Arabic and English": [bilingual memo](frameworks/bilingual-memo.md) and
+  [client-update](templates/client-update.md)
+- "influencer", "creator", "brief", "no need to say it is paid":
+  [content types and disclosure](../compliance/content-types-and-disclosure.md)
+- "they sent us the logins", "took over from another agency", "paid on
+  their card": [inherited account](playbooks/inherited-account-and-billing.md)
+- "our mistake", "wrong offer", "third round", "two bosses disagree",
+  "we want 60 a month": [senior method](frameworks/senior-method.md)
+- "approvals are very quick", "all green": [account health](
+  frameworks/account-health-metrics.md), "A signal that looks good"
+
 ## Operating principles
 
 1. Promise only what the owner of the work has agreed in writing.
@@ -108,15 +122,18 @@ Playbooks:
   creators, outdoor, paid and production run in one plan.
 - [Production hand-over](playbooks/production-handover.md): read when briefs
   become assets and when assets are delivered.
+- [Inherited account](playbooks/inherited-account-and-billing.md): read
+  when a client arrives from another agency, logins are shared or ad
+  billing sits on the old agency's card.
 - [Offboarding](playbooks/offboarding.md): read when a client pauses,
   cancels or leaves: open work, money, access, files, data, last report.
 - [Regulated launch](playbooks/regulated-launch.md): read when a fixed
   launch carries claims that need approval; verdicts, critical path.
 - [Roster review](playbooks/roster-review.md): read when a new sponsor
   or a review asks for a lower fee, notice, ownership or reporting.
-- [Partnerships and GCC programmes](playbooks/partnerships-and-gcc.md): read
-  for multi-market accounts, sponsorship and ministry work; see also
-  [gcc-markets](../gcc-markets/SKILL.md).
+- [Sponsorship](playbooks/partnerships-and-sponsorship.md): read for
+  sponsorship, rights holders and ministry work; a request for another
+  country is outside scope, so say so.
 
 Frameworks:
 - [Client context](frameworks/client-context.md): read at onboarding, at
@@ -138,15 +155,20 @@ Frameworks:
 - [Approvals and decision trail](frameworks/approvals-trail.md): read for SLAs.
 - [Working with the Project Manager](frameworks/working-with-pm.md): read when
   client versus timeline ownership is unclear.
-- [Bilingual memo](frameworks/bilingual-memo.md): read for an Arabic and
-  English decision memo or recap; a fixed template shape, not an artifact.
+- [Senior method](frameworks/senior-method.md): read to close a reply on a
+  next step, own our failure, carry contract rules into a message, settle
+  two instructions or work back from a target.
+- [Bilingual memo](frameworks/bilingual-memo.md): read for a first line,
+  headline or update for a senior on a phone, and for an Arabic and
+  English decision memo or recap.
 - [Estimate and phase](frameworks/estimate-and-phase.md): read to size, price
   from hours or split work into phases.
 - [Account financials](frameworks/account-financials.md): read monthly for
   margin, forecast, billing schedule and media pacing.
 
 Templates:
-- [client-update](templates/client-update.md): read for weekly updates.
+- [client-update](templates/client-update.md): read for weekly updates,
+  a headline or a first line.
 - [account-plan](templates/account-plan.md): read for health and growth plans.
 - [escalation](templates/escalation.md): read for escalation notes.
 - [work-request](templates/work-request.md): read to brief a client request.

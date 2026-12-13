@@ -85,6 +85,19 @@ and propose a reset only after the baseline, labelled assumed with a replace-by
 date. Changes to campaign structure wait for the dated baseline;
 give the date they can start and one sentence why.
 
+## Keep unmatched sources beside the baseline
+
+The baseline comes from the system of record: the shop's orders, the
+clinic's booking system, the CRM. Platform counts and the "how did you
+hear" column are not added to it and not discarded. Park each one in a
+row beside the baseline with its definition, window and the ratio to
+the record (platform claims over record; over 1.3 needs two checks
+first [judgment]). A row that cannot be matched is labelled "unmatched",
+with the question that would match it and who is asked. Next step: the
+analyst re-pulls the record on the dated window and tests the
+platform windows; the client sees one baseline number and the rows
+beside it.
+
 ## Step 6: seasonal and windows
 
 Same month last year where history exists. Ramadan is an estimate

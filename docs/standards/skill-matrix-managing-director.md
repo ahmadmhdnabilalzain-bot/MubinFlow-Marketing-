@@ -211,13 +211,13 @@ checklists/strategy-approval-checks.md, frameworks/quality-governance.md,
 - Measured by: the reader panel; engine Gulf calendar tests for dates.
 - Pass line: the reader accepts tone and terms with no change; dates
   and working days match the calendar test.
-- Taught in: frameworks/arabic-and-gcc-leadership.md,
+- Taught in: frameworks/arabic-and-uae-leadership.md,
   playbooks/rooms-and-representation.md, playbooks/coaching-and-storytelling.md,
-  playbooks/new-markets-and-services.md
+  playbooks/new-services.md
 - State: partly built
 - Backed by: packages/engine/src/marketing/gulf-calendar-work.ts,
   packages/engine/tests/marketing/gulf-calendar-work.test.ts,
-  skills/managing-director/frameworks/arabic-and-gcc-leadership.md
+  skills/managing-director/frameworks/arabic-and-uae-leadership.md
 - Gap: dates are proven; the reader-panel trial has not been run and
   tone has no tool.
 

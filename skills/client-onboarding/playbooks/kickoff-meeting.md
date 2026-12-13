@@ -76,7 +76,7 @@ client's own notes or recording.
 | 30-40 | Their worries and our red flags | Open items logged |
 | 40-45 | Next steps, who writes to whom | Owners and dates |
 
-Rooms in the Gulf run long and start late; hold the agenda loosely, but
+Rooms in the UAE run long and start late; hold the agenda loosely, but
 never skip the scope and approver block [judgment].
 
 ## The script (the note's words, or the call's; tune to the reader)
@@ -150,7 +150,7 @@ outcome is promised anywhere in it.
 ## Worked example: Sahaab Skin Clinic
 
 Client-chosen call in Jumeirah on Tuesday 22 December 2026 at 11:00
-Gulf time. In the room: Dr Reem, Faisal. Confirm: goal 95
+UAE time. In the room: Dr Reem, Faisal. Confirm: goal 95
 consultations a month within six months at no more than AED 260 each;
 Dr Reem, the client's approver, approves every claim within 24
 hours; before-and-after images are outside what the agency may use

@@ -45,7 +45,7 @@ partners). [judgment]
 A related-party payment is not made safe by being legal on paper. If
 the intermediary is owned by a relative of the buyer, treat it as a
 red flag even where the service looks real. Ask for the beneficial
-owner. Where a legitimate local partner is needed (a licensed Saudi
+owner. Where a legitimate local partner is needed (a licensed UAE
 partner, for example), it is chosen, paid and contracted by the agency
 under counsel's terms, at a market rate for a named service, never by
 the buyer's side.

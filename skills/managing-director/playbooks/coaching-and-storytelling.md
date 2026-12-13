@@ -62,8 +62,8 @@ should take on next.
 4. **State the ask** in the last sentence: a decision, a date.
 5. **Rehearse aloud twice**; time it; cut a third. Say it in Arabic too when the
    room is mixed, after the gulf-reader's attested-usage check
-   (`../../gulf-reader/frameworks/attested-usage.md`) ([Arabic and GCC
-   leadership](../frameworks/arabic-and-gcc-leadership.md)).
+   (`../../gulf-reader/frameworks/attested-usage.md`) ([Arabic and UAE
+   leadership](../frameworks/arabic-and-uae-leadership.md)).
 
 ## Failure modes
 

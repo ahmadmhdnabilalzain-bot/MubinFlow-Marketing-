@@ -508,17 +508,6 @@
 - tier: P
 - supports: fixed-term contracts; probation up to six months with 14
   days' written notice; non-compete up to two years; work models
-## S66
-- title: Saudi Arabia's Regional Headquarters programme: insights for
-  multinationals
-- publisher: DLA Piper
-- url: https://www.dlapiper.com/en/insights/publications/middle-east-initiative-series/2024/saudi-arabias-regional-headquarters-program-insights-for-multinationals
-- published: 2024-05-07
-- retrieved: 2026-12-10
-- tier: X
-- supports: RHQ licence fee, 15 full-time staff in year one, three
-  executives, government-contract preference; the official MISA text
-  was not read
 ## S67
 - title: Working for two employers at one time
 - publisher: UAE Government portal (u.ae)
@@ -537,12 +526,32 @@
 - tier: P
 - supports: rebates ranked second among marketers' transparency
   concerns; task force on rebates; clients appointing vendors direct
-## S69
-- title: Currency overview
-- publisher: Saudi Central Bank (SAMA)
-- url: https://www.sama.gov.sa/en-US/Currency/Pages/HistoricalInfo.aspx
+## S70
+- title: UAE PDPL FAQ: can I ask for human review of an automated decision
+- publisher: Modulos documentation
+- url: https://docs.modulos.ai/frameworks/uae-pdpl/faq
 - published: n.d.
-- retrieved: 2026-12-11
+- retrieved: 2026-12-13
+- tier: S
+- supports: Article 18(4) of Federal Decree-Law 45 of 2021 asks the
+  controller to include a human element in reviewing automated
+  decisions at the data subject's request (the official text sits behind
+  a sign-in and was not seen)
+## S71
+- title: Remove or change your credit card
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1722116
+- published: n.d.
+- retrieved: 2026-12-13
 - tier: P
-- supports: the riyal as Saudi currency since 1928 only; the page
-  states no exchange rate, so the dollar peg stays unverified
+- supports: an account must always have a primary payment method; a
+  card can be removed only while another method is linked
+## S72
+- title: Add a new payment method in Google Ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2375375
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: adding a payment method in Billing settings and setting it
+  as the primary payment method

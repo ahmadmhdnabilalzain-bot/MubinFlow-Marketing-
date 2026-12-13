@@ -89,6 +89,29 @@ Managing Director before they land or wake; written recap; options
 with owners; follow-ups booked (day 7, day 30); review inside five
 working days.
 
+## A wrong offer posted by our own agent
+
+Say once, plainly, that it came from our side; unpublish, never delete.
+Size it: claims times unit cost, and the cap. Give the client three
+options with sums: honour as posted, honour those already queuing then
+correct, end now with a correction. The client decides how guests are
+treated; credit is the Managing Director's, later. Same hour: ask for the
+release level to drop and a 30-day look-back of that agent's output.
+Offers need a permit and approved terms; read
+[promotions](../../compliance/promotions-and-competitions.md) before any
+restart. Worked case in [senior method](../frameworks/senior-method.md).
+
+## A cultural error in a sensitive season
+
+In Ramadan, around Eid, the National Day or a mourning week: unpublish at
+once through the channel owner, check the queue and paid boosts for
+siblings, and preserve evidence. Do not reply to commenters. Offer the
+client one short apology line in Arabic and English, checked by the
+arabic-editor and gulf-reader first; the client releases it. Re-check
+every scheduled item for the season against the calendar, noting that
+Ramadan and Eid dates follow the moon sighting. Next step: queue verdicts
+within the day, root-cause note within five working days. [judgment]
+
 ## Clock targets
 
 Write each as a clock time in the log, counted from the minute you

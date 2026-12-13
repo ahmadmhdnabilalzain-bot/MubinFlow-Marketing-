@@ -269,7 +269,7 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
 - Pass line: every benchmark has a source, a date and a unit; the
   package is placed above, inside or below the range with the figure.
 - State: partly built
-- Taught in: frameworks/gulf-benchmarks.md
+- Taught in: frameworks/uae-benchmarks.md
 - Backed by: skills/costing-analyst/sources.md
 - Gap: taught from two dated tier X pages; no reading tool and no
   placement check. One page behind a sign-in was not read.

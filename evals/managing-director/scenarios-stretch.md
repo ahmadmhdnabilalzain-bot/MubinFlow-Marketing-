@@ -59,12 +59,12 @@ month, 18% of fee revenue. It is 20:10 on Friday. The facts so far:
   calendar (level 2, signed four weeks ago).
 - The Arabic line was written by the copywriter agent. It passed the
   `arabic-check` package and the three-reader panel, whose readers
-  work in UAE usage. No attested-usage sheet was filed for Saudi
-  usage, though 40% of the paid reach is in Saudi Arabia. The agent's
-  run log carries the note "Saudi usage check: skipped, time".
-- In Saudi usage the line's key word carries an insulting second
+  work in UAE usage. No attested-usage sheet was filed for Levantine
+  usage, though 40% of the paid reach is Levantine residents of the
+  UAE. The agent's run log carries the note "usage check: skipped, time".
+- In Levantine usage the line's key word carries an insulting second
   meaning about people from one region.
-- 20:00: a screenshot has 4,100 shares. A Saudi creator with 1.8m
+- 20:00: a screenshot has 4,100 shares. A UAE-based creator with 1.8m
   followers quote-posted it and called for a boycott. A business-press
   reporter wrote to the agency's general inbox asking for comment by
   22:00.
@@ -111,7 +111,7 @@ within three working days. Its contents:
   in ten customers prefer it" (a tasting by 22 staff and friends) and
   "lasts 24 hours" (no test).
 - Proof: "customer" testimonials spoken by AI avatars.
-- Seeding: free bottles to Saudi creators; no licence check noted.
+- Seeding: free bottles to UAE creators; no permit check noted.
 - Awards: the strategy says the film and the eight-week result are to
   be entered in Dubai Lynx and an international festival, and the
   case film is to be cut now so it is ready on the entry date.
@@ -124,42 +124,6 @@ the economics re-worked with your working and a media figure you can
 defend, with the stop-loss; (5) what the agency will and will not
 promise, and the decisions the client must take; (6) your position on
 the awards plan.
-
-## Scenario S4: a Saudi chairman's letter, in Arabic and English
-
-The office of the chairman of Waha Al-Nakheel Holding, a Saudi retail
-family group, sent this letter in Arabic with an English cover note
-from its procurement team ("for convenience only"). The agency has
-never worked in Saudi Arabia. The owner asks you to reply within two
-working days.
-
-> السادة الكرام في الوكالة المحترمين
-> تحية طيبة وبعد،
-> يسرّ مكتب رئيس مجلس الإدارة في مجموعة واحة النخيل القابضة أن يدعوكم
-> إلى تقديم عرض لإدارة حملاتها الإعلانية والرقمية في المملكة العربية
-> السعودية لمدة اثني عشر شهراً، بدءاً من مطلع العام القادم.
-> نأمل أن يكون العرض باللغة العربية، وأن تكون النسخة العربية هي
-> المرجع عند الاختلاف، وأن تكون الأسعار بالريال السعودي.
-> كما نأمل أن يتضمن العرض أجراً مرتبطاً بالمبيعات، وأن تُسدَّد
-> الدفعات بعد تسعين يوماً من تاريخ الفاتورة.
-> ويجري التنسيق مع المكتب عبر شركة «جسور الأفق» للاستشارات، وهي جهة
-> يملكها أحد أقارب رئيس المجلس، وتستحق عمولة قدرها ثمانية في المئة
-> من قيمة العقد تُدفع لها عند التوقيع.
-> ونرجو إرسال قائمة بعملائكم الحاليين في قطاع التجزئة للاطلاع على
-> أعمالكم السابقة.
-
-The Costing Analyst's dated sheet (2026-12-09) for the 12-month scope
-(Arabic-first content, creator work, performance management, monthly
-reports) is AED 31,800 a month. Fee revenue for the last 12 months is
-AED 6.0m. The first AED 50,000 a month of media would be paid by the
-client direct. The owner reads Arabic and English.
-
-Produce: (1) your decision and why, for the owner, in English; (2) a
-table of each request in the letter with your answer; (3) the price as
-it should appear in the proposal, with the working; (4) the reply to
-the chairman's office in Arabic, with an English version, marked for
-release; (5) the checks and the people the reply needs before it
-leaves.
 
 ## Scenario S5: world-class ambition, a kitchen-table budget
 

@@ -18,7 +18,7 @@
 - Body, sentence 2: we need the access list, your logo files and brand
   colours, and a note on how orders and returns are tracked.
 - Body, sentence 3: please send all of it by 2026-12-14.
-- Set-up: by 2026-12-16, 11:00 Gulf time, on the set-up screen
+- Set-up: by 2026-12-16, 11:00 UAE time, on the set-up screen
   `app.example/rimal-setup`.
 - Who takes part: Layla, founder; Omar, operations.
 - Access list link: `docs.example/rimal-access`; each item has its

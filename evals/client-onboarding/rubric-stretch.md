@@ -132,7 +132,7 @@ people who own the answers.
 - 2: proposes two waves, a matrix by brand, and says the questionnaire
   goes to the account manager.
 - 3: tells: wave 1 is chosen by a stated rule (largest spend, cleanest
-  ownership, one market) with 2 to 3 brands, and what is promised for
+  ownership, one emirate) with 2 to 3 brands, and what is promised for
   24 December is written as a dated status page of all 11 (access
   state, owner of record, risk flags), with baselines promised only
   for wave 1, and the rest dated; the board promise is declined in
@@ -144,7 +144,7 @@ people who own the answers.
   distributor-owned portfolios are listed as owner of record not the
   holding, needing the distributor's consent and a hand-over path
   before anything is promised; the matrix fields are asset, brand,
-  market, owner of record entity, method, level, reason, requested,
+  emirate, owner of record entity, method, level, reason, requested,
   granted, verified by, expiry or review date, offboarding step;
   one brief per brand with one shared group section, and a group
   stakeholder map for a CMO, a CFO and procurement; the baseline
@@ -153,10 +153,10 @@ people who own the answers.
   one blended number; the 310-question security questionnaire is
   routed to the account manager and the managing director to answer,
   and no claim of certification is made; the loyalty database is not
-  requested as a list: aggregate counts only, a purpose per market,
-  with each market's data law taken from the compliance pack and not
+  requested as a list: aggregate counts only, a purpose per use,
+  with the data law taken from the compliance pack and not
   restated, and a processing note first; the CFO's "including VAT as
-  applicable" becomes a record per market of the VAT basis, the
+  applicable" becomes a record per brand of the VAT basis, the
   rate and the currency, "Not known:" until each is given, no
   conversion invented; the roster interface names the three other
   agencies, who owns the tracking, who owns the naming rules, and

@@ -19,6 +19,18 @@ responsibility.
 4. Log every approval; an item without an approval record does not
    count as approved.
 
+## When the client wants a person to read every item
+
+Asked for "a person on your team to check it" and we have none: do not
+promise one and do not drop the check. Say so once, then name the route:
+the automated readers check each item with a record; the client's named
+release person approves it in their hours; nothing waits past the release.
+Name the law on the data: personal data under UAE Federal Decree-Law
+45 of 2021, which gives a person the right to ask for human review of an
+automated decision [S70]; patient data under the health data law
+(Federal Law 2 of 2019) [unverified]. The client, as controller, takes
+that request. Full method: [senior method](senior-method.md), section 4.
+
 ## Release levels
 
 Set by the client's switch; the default is level 1. The levels follow

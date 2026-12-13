@@ -83,7 +83,7 @@ slot with nothing in it.
 - No "ضمان", "معتمد", "مطابق" or any claim of compliance or
   approval; no cost, model, multiplier or sheet.
 - Apart lines are named as separate and unmixed with the price.
-- Tone: short, courteous, the register of a Gulf business message;
+- Tone: short, courteous, the register of a UAE business message;
   no slogans, no exclamation.
 
 Guidance for the agency's wording, not legal advice.
