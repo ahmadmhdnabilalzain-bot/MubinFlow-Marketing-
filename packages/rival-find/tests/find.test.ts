@@ -33,7 +33,7 @@ describe("UAE signals", () => {
       .toEqual(["phone", "aed", "address"]);
     expect(uaeSignals(sites["cotandcrib.ae"]!))
       .toEqual(["phone", "address", "domain"]);
-    expect(uaeSignals(sites["riyadhcribs.example"]!)).toEqual([]);
+    expect(uaeSignals(sites["dubaicribs.example"]!)).toEqual([]);
   });
 });
 
@@ -45,7 +45,7 @@ describe("findRivals", () => {
     const why = Object.fromEntries(r.rejected.map((x) =>
       [x.host, x.reason]));
     expect(why["tinytoys.example"]).toMatch(/different line/);
-    expect(why["riyadhcribs.example"]).toMatch(/not clearly UAE/);
+    expect(why["dubaicribs.example"]).toMatch(/not clearly UAE/);
     expect(why["unverified.example"]).toMatch(/not verified/);
     expect(why["unknownv.example"]).toMatch(/status unknown/);
     expect(why["nohandle.example"]).toMatch(/no Instagram handle/);

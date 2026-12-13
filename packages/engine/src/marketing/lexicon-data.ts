@@ -1,5 +1,5 @@
 /**
- * Gulf and Saudi usage list: the shapes, and a small seed.
+ * Emirati usage list: the shapes, and a small seed.
  *
  * Why it exists: there is no native reader (`LEDGER.md` 4cx), so the
  * attested-usage check stands in (`skills/gulf-reader/frameworks/
@@ -8,15 +8,15 @@
  * country, show it used in the same sense.
  *
  * Sources read 2026-12-10 (the pack's own list, `skills/gulf-reader/
- * sources.md`): Emirati Arabic, Najdi Arabic and Hejazi Arabic pages
- * of Wikipedia, and Gulf News on Emirati dialect. They are REFERENCE
+ * sources.md`): the Emirati Arabic page of
+ * Wikipedia, and Gulf News on Emirati dialect. They are REFERENCE
  * sources (a page about the language), not USE sources (a post or page
  * that uses the word), so the seed entries below stay "reference only"
  * and no seed entry passes the check by itself. Adding use sources,
  * with the link and the date read, is what promotes an entry.
  */
 
-export const LEXICON_COUNTRIES = ["ae", "sa", "kw", "qa", "bh", "om"] as const;
+export const LEXICON_COUNTRIES = ["ae"] as const;
 export type LexiconCountry = (typeof LEXICON_COUNTRIES)[number];
 
 export type LexiconSource = {
@@ -50,12 +50,6 @@ export const LEXICON_SEED: readonly LexiconEntry[] = [
   { id: "mb-negator", word: "مب", gloss: "not (Emirati negator)",
     register: "slang", claimed: ["ae"], sources: [
       ref(WIKI, "https://en.wikipedia.org/wiki/Emirati_Arabic", "ae")] },
-  { id: "wsh-what", word: "وش", gloss: "what (Najdi)", register: "slang",
-    claimed: ["sa"], sources: [
-      ref(WIKI, "https://en.wikipedia.org/wiki/Najdi_Arabic", "sa")] },
-  { id: "eish-what", word: "إيش", gloss: "what (Hejazi)",
-    register: "slang", claimed: ["sa"], sources: [
-      ref(WIKI, "https://en.wikipedia.org/wiki/Hejazi_Arabic", "sa")] },
   { id: "shu-what", word: "شو", gloss: "what (Emirati)", register: "slang",
     claimed: ["ae"], sources: [
       ref("Gulf News", "https://gulfnews.com/amp/story/uae%2Funique-dialect"

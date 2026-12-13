@@ -31,11 +31,11 @@ describe("audience holdout", () => {
 });
 
 describe("geographies and helpers", () => {
-  it("lists seven emirates and six GCC countries", () => {
+  it("lists seven emirates and the UAE", () => {
     expect(DEFAULT_GEOGRAPHIES.filter((g) => g.level === "emirate"))
       .toHaveLength(7);
     expect(DEFAULT_GEOGRAPHIES.filter((g) => g.level === "country"))
-      .toHaveLength(6);
+      .toHaveLength(1);
   });
 
   it("flags Dubai and Sharjah as leaking", () => {

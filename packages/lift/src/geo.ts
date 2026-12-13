@@ -1,4 +1,4 @@
-// Default geography list: the seven emirates, then the GCC countries.
+// Default geography list: the seven emirates, then the UAE as a country.
 // Codes follow ISO 3166. `near` marks markets whose people cross over
 // each day, which leaks a test into its control (a judgement, not data).
 
@@ -26,11 +26,6 @@ export const UAE_EMIRATES: readonly Geo[] = [
 
 export const GCC_COUNTRIES: readonly Geo[] = [
   C("AE", "United Arab Emirates"),
-  C("SA", "Saudi Arabia"),
-  C("QA", "Qatar"),
-  C("KW", "Kuwait"),
-  C("BH", "Bahrain"),
-  C("OM", "Oman"),
 ];
 
 export const DEFAULT_GEOGRAPHIES: readonly Geo[] =
