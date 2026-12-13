@@ -65,17 +65,36 @@ vowel marks or digits are counted [S18]. The rule the pack uses
   written until a primary source settles it; the lead decides the
   official counting rule.
 
-When a line is over, fix in this order, stopping when it passes:
+Two speed guides can disagree (17 and 20 characters a second). Apply
+the `stricter guide` (17) until the client rules in writing; do not
+rule one guide away by destination. Run `node
+skills/quality-reviewer/scripts/caption-timing.mjs caption <shot_s>
+<text>`; it prints both counts and both rates.
+
+When a line is over, the order of fixes follows the limit it breaks:
 
 1. Re-count by the rule on the export; many "over" lines are not.
-2. Break the line at a phrase boundary into two lines (two is the
-   limit). No word changes.
-3. Give it more time if the cut allows (the film editor).
-4. Split it into two captions at a sentence boundary.
-5. Shorten the words last: the copywriter and the Arabic editor, with
-   the changed copy approved again and the claims log checked.
+2. Seconds needed = counted characters / rate. Compare with the time
+   on screen. Show the needed seconds against the shot seconds.
+3. A limit per second (the speed) is not cured by a line break: a
+   break fixes a per-line limit only. If the shot cannot be longer
+   (the film editor says so), shortening the copy comes first: the
+   copywriter and the Arabic editor, with the changed copy approved
+   again and the claims log checked.
+4. A per-line limit: break the line at a phrase boundary into two
+   lines (two is the limit), no word changes; else split into two
+   captions at a sentence boundary.
+5. Give it more time if the cut allows (the film editor).
 Never shrink the type below the legibility measure, and never strip
 vowel marks the approved copy has; both change what was approved.
+
+Worked (invented): a caption for a Ras Al Khaimah tile brand, 51
+counted characters over a 2.5 s shot. At 17 a second it needs 3.0 s;
+at 20, 2.55 s. Stricter guide: 3.0 s needed against 2.5 s on screen,
+`fail`, 0.5 s short. The shot cannot lengthen (it is the pack shot on
+the beat), and a line break would not change the speed. First fix:
+shorten to 42 characters (2.5 s at 17), copywriter and Arabic editor,
+approved again. Do not fix by breaking the line.
 
 ## End cards: hold by language
 
@@ -94,11 +113,28 @@ or cinema gives its own sheet, that sheet governs.
 - Arabic is counted in characters, never in words: a word can carry a
   whole English phrase.
 
+- Give the hold for a single-language reader and for a bilingual
+  reader; the bilingual card holds for the longer, not the sum.
+- Check a Latin URL or number inside Arabic text for direction on the
+  export (the bidi check above): "092" for 290 is a fail whatever the
+  hold.
+- Check the music tail ends inside the card: a bed that runs past
+  the last frame is cut, a bed that stops before the card leaves a
+  dead hold. The sound designer owns the tail.
+- State the card's share of the film and weigh it against the story:
+  `end-card share` = hold / film length. A hold that fits the reading
+  can still take a fifth of a short film; say so, and name the choice
+  (shorter copy, the number alone, or a longer film) with its owner.
+  Run `caption-timing.mjs endcard <chars> [<chars2>] [--number]
+  [--price] --film <seconds>`; it prints both holds and the share.
+
 Worked case (invented): the Arabic tagline is 28 counted characters
 and the phone number is 13. Reading 41 / 17 = 2.4 s, plus 2 for
 recognition, plus 2 for the number = 6.4 s. A 2-second hold fails with
 a gap of 4.4 s; the film editor lengthens the card or drops the
-tagline from it, one change.
+tagline from it, one change. In a 30 s film the end-card share is
+21 per cent of the film: weigh it against the story before the card
+takes a fifth of the time.
 
 ## Arabic lettering
 

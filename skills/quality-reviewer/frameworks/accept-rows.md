@@ -61,6 +61,10 @@ and end, the licence recorded.
 
 ## At attempt review
 
+A row that has failed is fixed, refused, or changed first in writing
+with the spec owner (by role); never "accept with a note". A note
+does not make a failed row pass.
+
 Answer every row with `pass`, `fail` or `held`, then the evidence in
 one line with its timecode or sample. A row that passes with no
 evidence did not pass. A row you cannot answer becomes `held` with
@@ -94,7 +98,8 @@ platform page. They can disagree. The method [judgment]:
 2. Measure the file (integrated loudness and true peak, BS.1770 [S3]).
 3. A file inside every window passes. A file outside one is
    re-mastered to the centre of the overlap of the windows: a small
-   job, inside the one free revision when the feedback is clear
+   job, a small job; the one free revision is on the agency, with
+   no revision line, and the agency works to avoid it
    ([owner terms](../owner-terms.md)).
 4. A contract figure is the client's own target. Record it; never
    defend it as a platform rule.

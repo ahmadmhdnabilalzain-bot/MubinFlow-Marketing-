@@ -107,22 +107,28 @@ Playbooks, one per job:
 - [Critique rendered work](playbooks/critique-rendered-work.md): read
   first for any finished mark, page, post, card, profile or film.
 - [Review a plan](playbooks/review-generation-plan.md): read before
-  money, and the hand-in checklist at the end of [expected
+  money; every plan gets a nine-in-ten budget and at most five ranked
+  questions; hand-in list at the end of [expected
   spend](frameworks/expected-spend.md) ("is the budget right").
 - [Accept a picture](playbooks/accept-a-picture.md): a still.
   [Accept a shot](playbooks/accept-a-shot.md): film.
   [Voice, effects, music](playbooks/accept-voice-effects-music.md): sound
-  and the match test of a generated music bed before spend.
-- [Design deliverable](playbooks/review-design-deliverable.md): print ppi.
+  and the match test of a generated music bed before spend; a
+  "call to prayer" or "recitation" (sacred audio route).
+- [Design deliverable](playbooks/review-design-deliverable.md): print ppi;
+  "two instruments", "colour reading" (measurement conditions first).
 - [Audit a film](playbooks/audit-finished-film.md): read for a cut;
   loudness: windows first ("the client's contract says", "what
-  loudness", "re-master", "which number is right").
+  loudness", "re-master", "which number is right"); a size cap
+  (size to bitrate); flash on a platform's re-encode (platform
+  re-encode flash test).
 - [Write a refusal](playbooks/write-a-refusal.md): read before any one.
   [Bulk](playbooks/sample-in-bulk.md): many assets arrive.
   [Share](playbooks/first-attempt-share.md): read to count and to act.
 - [Hold or release](playbooks/hold-or-release.md): read when unsure,
   and when a record field is blank ("the log has a blank", "attempt
-  number missing", "hold the clean ones", "cannot place the attempt").
+  number missing", "hold the clean ones", "cannot place the attempt");
+  "disagree", "known failure", "bleed" (readers disagree).
 - [Label the piece](playbooks/label-the-piece.md): an AI tool touched it.
 - [Hook and journey](playbooks/hook-and-journey.md): opening, promise,
   the one action, results (film audit).
@@ -137,29 +143,22 @@ Playbooks, one per job:
 - [Under a deadline](playbooks/review-under-deadline.md): big lots, and
   after a re-render ("one fix and a re-render", "only the end card
   changed", "last-minute change"): re-measure the whole file.
-- [Beat the field](playbooks/beat-the-field-side-by-side.md): rate a
-  piece beside the client's and rivals'; equal fails.
+- [Beat the field](playbooks/beat-the-field-side-by-side.md): beside rivals.
 
 Frameworks, by topic:
-- [The critique](frameworks/the-critique.md): the order of a review:
-  the director's three questions, then the checks.
-- [Critique rubric](frameworks/critique-rubric.md): a level, 1 to 5,
-  with a studied piece per level and kind.
-- [Named moves](frameworks/named-moves.md): bolder, quieter, distil,
-  colourise, clarify or delight.
-- [The bar](frameworks/the-bar-at-the-reviewers-desk.md): judge against
-  the leaders without rubber-stamping or perfectionism.
-- [Severity and budget](frameworks/severity-and-the-budget.md): refuse,
-  accept with a range, or accept.
+- [Critique](frameworks/the-critique.md): director's questions, then checks.
+- [Rubric](frameworks/critique-rubric.md): level 1 to 5, a studied piece each.
+- [Moves](frameworks/named-moves.md): bolder, quieter, distil, colourise.
+- [Bar](frameworks/the-bar-at-the-reviewers-desk.md): judge against the leaders.
+- [Severity](frameworks/severity-and-the-budget.md): refuse, range, or accept.
 - [Faults](frameworks/fault-catalogue.md): name a fault, see its input.
-- [The viewer](frameworks/reading-the-viewer.md): before citing a report.
+  [Viewer](frameworks/reading-the-viewer.md): before citing a report.
 - [Accept rows](frameworks/accept-rows.md): judge a row, return a plan
   whose rows cannot be checked; a loudness row: windows first.
-- [Evidence](frameworks/evidence-and-sampling.md): samples, intervals,
-  agreement.
+- [Evidence](frameworks/evidence-and-sampling.md): samples, agreement.
 - [Words](frameworks/words-on-screen-and-captions.md): lettering,
   Arabic caption counts (which count: both; "characters per second"),
-  fix order, end-card hold.
+  stricter guide, fix order, end-card hold, end-card share.
 - [Independence](frameworks/independence.md): read for never mending.
   [Marks](frameworks/marks-through-the-chain.md): which marks survive.
 - [Brand conformance](frameworks/brand-conformance.md): logo, colour,
@@ -210,10 +209,11 @@ Checklists:
   [attempt](checklists/attempt-acceptance.md),
   [design](checklists/design-review.md), [film](checklists/film-audit.md);
   [pre-handoff](checklists/pre-handoff.md) before sending.
-- [Set consistency](checklists/set-consistency.md) (a set of plans
-  sent together), [Creator piece](checklists/creator-piece.md),
-  [Regulator rows](checklists/regulator-rows.md) (approval, licence and
-  permit numbers).
+- [Set consistency](checklists/set-consistency.md) (plans sent together).
+  [Creator piece](checklists/creator-piece.md): "creator price",
+  "payout" (creator margin tiers).
+  [Regulator rows](checklists/regulator-rows.md): approval, licence and
+  permit numbers.
 - [Read-back](checklists/final-listen.md): route a paid or broadcast
   spot to the automated read-back.
 - [Website sheet](checklists/website-sheet.md): score a site; below the

@@ -13,8 +13,8 @@ when the share falls.
   decided (list them separately); a request that ended `failed` or
   `nsfw` (not charged [S15][S16]; count it as "no result" and report
   the number); attempts the host cancelled.
-- The share is of the plan and the maker, not of you: an accepted
-  attempt with a note counts as accepted.
+- The share is of the plan and the maker, not of you: an
+  attempt accepted with a point for its owner counts as accepted.
 - **Unplaced**: an asset accepted on its measured rows whose attempt
   number is blank. Never hold it for the blank
   ([hold](hold-or-release.md), "A field is missing"). Report the

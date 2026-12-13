@@ -47,7 +47,13 @@ passed, with the evidence. Shared method: the
 
 ## Row 3: reduced motion and safe motion
 - Flash: nothing flashes more than three times in any second [S1];
-  this stays in the film checklist.
+  this stays in the film checklist. Run the `platform re-encode flash
+  test` on the platform's own processed file (a private test
+  upload), not a conversion you made: the general-flash and the
+  red-flash tests, counting flashes in any one-second window with
+  `scripts/flash-window.mjs <fps> <frames...>`; over three fails.
+  No test upload possible: `not checked: platform re-encode`, hold
+  ([audit a film](../playbooks/audit-finished-film.md)).
 - Moving content that starts by itself and lasts more than five
   seconds in a web or app placement needs a pause, stop or hide
   control [S30]. A looping banner on the client's own site is the

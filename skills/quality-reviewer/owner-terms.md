@@ -4,17 +4,18 @@ Verified: 2026-12-13
 
 Read when a client says "one more round", "refund", "cancel" or "we
 will not pay", asks for a third look, or when you write a refusal or
-offer a re-review. These are the owners' rules (`LEDGER.md` 4ch, 4ea);
+offer a re-review. These are the owner's rules (`LEDGER.md` 4ch, 4ea, 4gg);
 they leave no lever, so any concession is your own invention [judgment].
 
 ## The terms
 1. **Payment in advance is final** on the standalone services: no
    cancellation, no refund, no prorated settlement, no goodwill
    credit, no discount to keep a client.
-2. **The price includes one revision round.** Its feedback must be
+2. **One free revision, on the agency.** It has no revision line on
+   the quote, and the agency works to avoid it. Its feedback must be
    clear and workable: specific points on the delivered work, inside
    the signed brief. A vague point is returned to the client for
-   clarification before the round starts.
+   clarification before the revision starts.
 3. **A full rework, a new direction, a second round or a second
    version** of a deliverable is a change order, priced at cost sheet
    x 5 (AED) and paid before work starts.
