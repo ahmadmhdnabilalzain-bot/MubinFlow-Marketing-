@@ -210,6 +210,21 @@ fix units; Sonnet sub-sessions build the fixes in parallel.
   Sonnet markers of exam 1 were measured lenient (17% of sampled 3s
   were a 2). The sitting order is unchanged: no agent sits exam 2 until every
   exam 1 fix is merged into `main` and the exam 1 re-sit passes (4fp).
+- State at 13:25 UTC, 13 December. Merged into the integration
+  branch: U01 (router and house habits now lead every agent), U03,
+  U02, U04 (tip b9ea00efb). Building: U07, U08, U12, U05, U06, U09;
+  U10, U11, U13 start as slots free. Exam 1 practical and panel are
+  repaired and merged in the private repo (the platform-price cap
+  stands; the performance fee follows the owner price rule); the
+  baseline sitting of both runs on the pre-fix pin e515596c1, from a
+  papers-only branch with no keys, and its causes feed a second fix
+  wave. Exam 2 writers: a single-fact item a generalist knows is
+  rebuilt to turn on the paper's material; hardness bar 1.5 for a
+  no-pack Sonnet. Exam 3: X5 done (8 agents); the validator allows
+  `escalate` to the account manager to pass a client's words (protocol
+  s11 names no tool; an org gap). Round 69: T1 now owns check
+  determinism (browser packages run one at a time, contract speed test
+  on the ratio method, the consent-test flake); C3 and Z2 wait on it.
 - The "native Gulf Arabic reviewer" open point below is closed: 4cx
   and 4er rule out a native speaker and a person in the loop; those
   two agents' dialect marks are flagged as less certain.
