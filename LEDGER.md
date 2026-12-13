@@ -4310,3 +4310,16 @@ The owner's words are in
 - **Open (owner)**: who pays the ad spend: the client's own card, or
   the client pays the agency and the agency's account pays the
   platform.
+
+### 4gm. Access is one click: connect, then yes (owner, 13 Dec)
+
+- **Owner**: every access the agency asks for is a single "Connect"
+  button. It sends the client to the platform (Meta or another), the
+  client presses yes, and that is all. The client is never asked to
+  go into Meta, add the agency as a partner or change settings.
+- **Lead's reading (technical)**: this is the platforms' own sign-in
+  consent (for Meta, Facebook Login for Business with the agency's
+  app): on yes the client picks the Page, Instagram account and ad
+  account, and the agency's app receives the access it needs. Every
+  pack that asks a client to add a partner, invite an admin or share a
+  login is changed to this.
