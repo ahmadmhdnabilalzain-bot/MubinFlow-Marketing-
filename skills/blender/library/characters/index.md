@@ -43,7 +43,9 @@ Only invented characters; no real person's likeness (4fq).
   reject.
 - Script: `scripts/viseme-keys.mjs` plans shape key keyframes from
   Rhubarb cues and writes the headless bpy job; its test is
-  `scripts/viseme-keys.test.mjs`.
+  `scripts/viseme-keys.test.mjs`. `scripts/alignment-cues.mjs` turns
+  ElevenLabs character timings into those cues (its test is
+  `scripts/alignment-cues.test.mjs`).
 - Questions with keys: `evals/blender/b3-questions.md`.
 - Landing test: `tools/landed-blender-b3.test.mjs`.
 - Sources S700 to S759: [sources](../../sources.md).

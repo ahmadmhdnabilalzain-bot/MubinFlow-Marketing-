@@ -61,10 +61,17 @@ every line [judgment]. Decision rule:
 - Short lines (under 10 seconds, mascots): run Rhubarb phonetic,
   then edit by eye.
 - Hero lines: derive cues from the character timings of the
-  alignment and a letter-to-shape table, then edit [judgment]:
-  - م ب → A; ف → G; ل → H; و as a consonant or long u/o → F;
-  - long ā, short a, ع → D (open); long ī and ي → B; kasra → B;
-  - other consonants (ت د ط س ص ز ش ج ك ق ن) → B; pauses → X.
+  alignment with `scripts/alignment-cues.mjs` and its letter-to-shape
+  table, then edit [judgment]. It reads either the forced-alignment
+  `characters` list or the speech-with-timestamps `alignment` object
+  (field names from memory, [unverified]) and writes Rhubarb-style
+  cues for `viseme-keys.mjs`. The table:
+  - م ب → A; ف → G; ل → H; و ؤ and damma → F;
+  - ا آ أ إ ى ع → D (open); ه ح ء and fatha → C;
+  - other consonants, ي ئ and kasra → B; spaces and pauses → X.
+  - Latin letters get a rough English table; prefer Rhubarb for English.
+  Run: `node scripts/alignment-cues.mjs --in alignment.json --out
+  cues.json`; a gap over 0.12 s between letters becomes a rest.
 - Never judge Arabic sync by ear alone; a native speaker watches the
   clip once, muted and unmuted.
 

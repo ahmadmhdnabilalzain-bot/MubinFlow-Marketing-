@@ -42,6 +42,13 @@ person without consent.
    card as in
    [tool-ffmpeg-assembly.md](../../../motion-design/tool-ffmpeg-assembly.md).
 
+Smoke test, run on 5.3.1 [S755]: a bean body, two eyes, a lattice with
+squash keys and a hop over 24 frames rendered in Cycles on the build
+machine's 4 processor cores at 270 x 480, 24 samples with denoising, in
+0.64 to 0.74 seconds a frame. A 1080 x 1920 frame has 16 times the
+pixels, so roughly 11 seconds a frame on that processor [judgment];
+the card's time must still be measured on three frames.
+
 ## Decision points
 
 - Cycles or EEVEE: render one hero frame in both; if they look alike

@@ -25,7 +25,10 @@ has not confirmed.
 2. **Convert** for Rhubarb: `ffmpeg -i voice.mp3 -ar 44100 -ac 1
    voice.wav` [S728].
 3. **Cues.** `rhubarb -f json -r phonetic -d script.txt -o cues.json
-   voice.wav` for Arabic; `-r pocketSphinx` for English [S728].
+   voice.wav` for Arabic; `-r pocketSphinx` for English [S728]. For a
+   hero Arabic line use the alignment route instead:
+   `node scripts/alignment-cues.mjs --in alignment.json --out
+   cues.json`.
 4. **Check the plan.** `node scripts/viseme-keys.mjs --cues cues.json
    --fps 24 --dry-run`; read the event count; fix odd cues by hand.
 5. **Key** in Blender: write the job with `node scripts/viseme-keys.mjs

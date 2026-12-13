@@ -93,9 +93,12 @@ test('5. the script plans cues and writes a bpy job', () => {
   const bad = spawnSync('node', [s, '--cues', cues, '--fps', '0',
     '--dry-run'], { encoding: 'utf8' });
   assert.notEqual(bad.status, 0);
-  const t = spawnSync('node', ['--test', s.replace('.mjs', '.test.mjs')],
-    { encoding: 'utf8' });
-  assert.equal(t.status, 0, t.stdout);
+  for (const name of ['viseme-keys', 'alignment-cues']) {
+    const file = `${PACK}/scripts/${name}.test.mjs`;
+    assert.ok(fs.existsSync(file), file);
+    const t = spawnSync('node', ['--test', file], { encoding: 'utf8' });
+    assert.equal(t.status, 0, t.stdout);
+  }
 });
 
 test('6. at least 30 questions, a third at expert depth, keyed', () => {

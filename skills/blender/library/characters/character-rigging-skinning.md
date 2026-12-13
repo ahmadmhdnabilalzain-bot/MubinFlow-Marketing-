@@ -29,6 +29,11 @@ use it, and generated rather than hand-built unless it is unusual.
 
 - Depart from Rigify when a shot needs only a head turn or a wave;
   a three-bone rig and a shape key are faster and cannot break.
+- Lattice squash and stretch, run on 5.3.1 [S755]: one lattice
+  (2 x 2 x 3 points) with a Lattice modifier on the body, scale keyed
+  on the lattice, gave a clean hop with squash on landing. Trap: eyes
+  parented to the body did not follow the lattice and floated off the
+  squashed body; give every part the same Lattice modifier.
 - Paid auto-riggers are out: no purchases (brief rules).
 
 ## Rigify, step by step
