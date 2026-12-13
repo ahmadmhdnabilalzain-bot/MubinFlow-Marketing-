@@ -40,7 +40,13 @@ each for the reading direction and text length.
 6. Numbers: Western digits by default in UAE work [unverified]; keep digit
    order intact [S24]. A price or phone number beside a sign, currency
    or Latin name gets its own isolate and a `tel:` link: see Numerals
-   in the Arabic typography framework (bidi classes) [S118].
+   in the Arabic typography framework (bidi classes) [S118]. The note
+   names the weak number classes of each digit set in use: European
+   (0 to 9) and Eastern Arabic-Indic (۰ to ۹) digits are class EN;
+   Arabic-Indic digits (٠ to ٩) are class AN; both are weak. It says
+   which set the asset uses and why, and sets each price or phone
+   number as one isolate. Done when the note lists set, class, reason
+   and each isolate. Example: `../examples/arabic-price-poster.md`.
 7. Mixed runs: Latin brand names inside Arabic lines get the isolate
    treatment (Arabic typography framework) [S21] [S22].
 8. Bilingual stacked mode: Arabic first when the audience is

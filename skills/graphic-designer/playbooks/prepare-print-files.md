@@ -25,7 +25,8 @@ printer's spec sheet.
 2. Set up the document at trim plus bleed, with the dieline layer if
    a pack. Done when trim, bleed and safe lines show on screen.
 3. Place content: live text inside the safe margin, background inside
-   the bleed. Done when no text can be cut in a 1 mm shift.
+   the bleed; on a bound spread, hold the spread loss (`print.md`,
+   Signatures and binding). Done when no text can be cut in a 1 mm shift.
 4. Colour: build in the printer's CMYK profile; convert RGB images
    once, in one place. A UAE printer states that it converts RGB and
    spot to CMYK itself, which shifts colour [S18]. Check brand
@@ -53,10 +54,12 @@ printer's spec sheet.
    a written tolerance on the job stock, is decided here (`print.md`).
    Done when the preflight shows no text under the rule in four-colour
    black and the limit is on file.
-9. Export PDF/X as the printer prefers: X-1a for CMYK with flattened
-   transparency, X-4 for live transparency [S13]. Done when the
-   printer's profile is embedded or declared and the preflight report
-   passes.
+9. Export PDF/X: supply the flavour the printer names (X-1a for CMYK
+   with flattened transparency, X-4 for live transparency) [S13].
+   When the printer is silent, send X-1a with the transparency
+   flattened by you and say so in the cover note; X-4 only when the
+   printer asks. Done when the printer's profile is embedded or
+   declared and the preflight report passes.
 10. Preflight with a profile that checks fonts, images, ink limits,
     bleed and overprint. Done when the report is saved to the job
     folder.
@@ -90,8 +93,9 @@ printer's spec sheet.
 
 ## Decision points
 
-- No reply from the printer by the deadline: send PDF/X-4 with the
-  paper's profile and say so in the cover note (`print.md` rule).
+- No reply from the printer by the deadline: send PDF/X-1a with the
+  transparency flattened by you and the paper's profile, and say so
+  in the cover note (`print.md` rule).
 - RGB-only brand colour in print: ask the Creative Director whether a
   spot or a CMYK equivalent is brand-correct.
 - Proof off-colour: do not nudge values blind. Ask for the printed

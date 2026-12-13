@@ -56,19 +56,50 @@ unreleased work), the deadline and who is waiting.
    link off, and log who signed, when and in which words. Done when
    no draft is still reachable.
 
-## Rules for the copy and the dates [judgment]
+## Conflicts, season and claims [judgment]
 
-- When supplied copy conflicts (two prices, two loyalty figures, the
-  brief says X but the copy says Y): show both values in the notes
-  and leave the layout slot marked "CONFLICT: A or B". Never pick.
-- Date-check every offer window ("offer runs until") against the
-  moving calendar (`../uae-market/calendar-moving.md`), the fixed
-  calendar (`calendar-fixed.md`) and the working week
-  (`working-week.md`); a window that overlaps Ramadan, Eid or a public
-  holiday is flagged in the notes, with the dates it touches.
-- State carousel order and swipe direction in the hand-off notes
-  (see the social playbook, Direction).
-- List each unavailable brand font and the stand-in used.
+Work these steps before building and again before the notes go out.
+
+1. Write the conflict register before you build: every place two
+   values differ (language against language, brief against copy, two
+   prices, offer terms, size or volume, a claim stronger in one
+   language). Done when each row shows both values, where each came
+   from, and the file and language it touches.
+2. Hold both values. The layout slot carries a visible placeholder
+   "CONFLICT: A or B" in every file and in both languages. Never
+   overwrite one language to match the other and never pick: the copy
+   is the client's. Done when no file shows a single value for a row
+   in the register.
+3. Check claim strength. A claim worded more strongly in one language
+   than its twin ("free of" against "no added") is a conflict, not a
+   translation choice; the stronger wording needs the client's
+   evidence, and `compliance` reads it for what to ask. Done when
+   each claim pair is marked equal or entered in the register.
+4. Season check. Read the offer window and each hand-off date, then
+   the ranges from `../uae-market/calendar-moving.md`,
+   `calendar-fixed.md` and `working-week.md`, and run
+   `node skills/graphic-designer/scripts/window-clash.mjs <start> <end>
+   <name:start:end>...`. A range sharing one day counts. For every
+   overlap list the consequences with the dates: the opening-hours
+   line, daytime eating or drinking pictures in the fasting month, a
+   sale ending inside a closure, delivery cut-offs. Moving dates are
+   estimates until announced; say so. Done when each overlap has its
+   dates and its consequences in the notes.
+5. State the carousel order and the swipe direction in the notes (see
+   the social playbook, Direction). Done when both are written.
+6. List each unavailable brand font and the stand-in used.
+7. A client change to an approved claim. Hold the files. Question the
+   supplied figure against the client's own document. Offer the
+   unchanged signed claim. Price the change as a change order, paid
+   first (4ea). Ask the client's authorised user for written
+   confirmation that the client holds whatever approval the claim
+   needs. The agency neither holds nor judges that approval;
+   compliance is read for what to ask. A matter the protocol sends
+   upward is settled by the managing director, never sent to the
+   owner (4gi). Done when the held files, the offer, the change-order
+   price and the request for confirmation sit in one note.
+
+Worked example: `examples/mazaya-sale-conflicts.md`.
 
 ## Decision points
 

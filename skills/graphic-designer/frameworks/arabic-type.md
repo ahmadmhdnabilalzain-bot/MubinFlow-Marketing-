@@ -85,6 +85,12 @@ behaves differently" below.
   digits for prices, phone numbers and dates; use
   Arabic-Indic digits only where the client's own Arabic style uses
   them, and be consistent within an asset [judgment].
+- Name the weak number classes in the hand-off note: European digits
+  and Eastern Arabic-Indic digits are EN, Arabic-Indic digits are AN;
+  both are weak, so neither fixes its own side. Say which set the
+  asset uses and why, and set each price or phone number as one
+  isolate (`<bdi dir="ltr">` or the tool's left-to-right isolate)
+  [S118]. Worked case: `../examples/arabic-price-poster.md`.
 - Never reverse the digit order within a number [S24]. A phone number
   in an Arabic sentence stays left-to-right as a unit.
 - Percent, currency and degree signs move with the language: in
