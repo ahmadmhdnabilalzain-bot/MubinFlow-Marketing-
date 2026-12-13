@@ -58,7 +58,8 @@ Done when 12 or fewer screenshots per arm are in the sheet.
    the observed split passes the check in [test
    statistics](../../frameworks/test-statistics.md) or the script
    [check-test-build.mjs](../../scripts/check-test-build.mjs). Stop at p below
-   0.001.
+   0.001. A sample-ratio warning means the observed split differs from the
+   planned one [S5541].
 3. Check that conversions record in both arms.
 4. Raise exposure only after both pass. Record the time and cache purge.
 
