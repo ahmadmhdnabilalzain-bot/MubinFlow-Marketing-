@@ -3827,3 +3827,16 @@ The owner's words are in
   quickly means more sessions in parallel, never the fast output
   mode: no session uses it. All other work stays on Sonnet 5.5 (4bd).
   Papers and keys stay in the private repository (4fh).
+
+### 4fo. Report only when it is fully done (owner, 2026-12-13)
+
+- **Owner**: "you don't have to keep on writing a lot of messages
+  here with me. [...] Just make sure it's done. Update me when it's
+  fully done. I don't need partial updates because also you're
+  burning a lot of tokens in the messages."
+- **Means**: the lead works through the plan (4fj) without progress
+  messages to the owner: exam 1 gaps closed, exams 2 and 3 written,
+  sat, marked and their gaps closed. The owner hears at the end, or
+  earlier only for a decision that is theirs (CLAUDE.md "The owner")
+  or a blocker only they can clear. The 5-minute worker checks go on,
+  silently. Progress is kept in `HANDOVER.md`.
