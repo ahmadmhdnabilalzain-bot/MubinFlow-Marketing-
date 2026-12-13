@@ -70,11 +70,10 @@ vowel marks the approved copy has; both change what was approved.
 
 ## End cards: hold by language
 
-A leading UK broadcaster's rule for text that must be read is a
-recognition period plus time per word (16 words: 3.2 s plus 3 s, then 2 s
-more for significant information) [S60]. It is a UK television rule;
-for a UAE channel or cinema, the channel's own sheet governs. The
-pack borrows the method [judgment]:
+The hold is worked from the reading speed the pack already uses for
+captions (17 characters a second for social, 20 for adult programmes
+[S18]) plus a recognition allowance [judgment]. Where the UAE channel
+or cinema gives its own sheet, that sheet governs.
 
 - Reading time = counted characters (rule above) divided by 17 for
   social, or the platform's rate if it states one.
