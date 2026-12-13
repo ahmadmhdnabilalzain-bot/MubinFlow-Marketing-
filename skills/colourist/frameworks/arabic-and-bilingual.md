@@ -94,7 +94,9 @@ display luma). A soft window that deep shows,
 so use a wide feather, or ask the Film Editor for a plate behind the
 text at about 72 per cent opacity. Re-measure at three moments. The
 type, its colour and the flag are not touched. The English line gets
-the same plate.
+the same plate. If the pair fails because of the type's own colour,
+see "Coloured type" in [reading scopes](reading-scopes.md): the
+cure on the type side is the designer's.
 
 ## Candle flicker against a fault
 

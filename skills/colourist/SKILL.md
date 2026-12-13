@@ -134,7 +134,9 @@ Frameworks:
   read when writing or reading either.
 - [Reading scopes](frameworks/reading-scopes.md):
   read to judge a frame by its measures, or when a client says the
-  text "is hard to read" though the scope shows a gap.
+  text "is hard to read" though the scope shows a gap, or for
+  coloured type (gold on beige, a brand-colour title, a caption on
+  the wall).
 - [Skin tone range](frameworks/skin-tone-range.md):
   read to set skin targets for a person.
 - [Generated-footage faults](frameworks/generated-footage-faults.md):
