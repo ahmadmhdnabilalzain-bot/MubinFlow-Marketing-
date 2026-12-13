@@ -64,8 +64,9 @@ machine cannot read stays `not heard`.
 - Clip at a word (say 0:21): de-clip first; if the word cannot be
   recovered, keep it as heard, never rebuild it.
 - Order stays: de-clip, then hum or wind, then broadband, with a cap
-  of 12 dB on noise cut; the work is run by a person or the client's
-  own user; the original is kept untouched.
+  of 12 dB on noise cut; the work is a supplier's or the client's own
+  user's job and nothing waits for a person's judgment; the original
+  is kept untouched.
 - If the file was uploaded to a free site "to test", follow the
   leaked-upload steps in the rights file: the uploader deletes the
   file and the account, the family is told, no test output is used.

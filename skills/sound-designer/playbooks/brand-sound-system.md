@@ -72,7 +72,7 @@ palette, tempo and key, loudness profile, what is never done.
   named from the same notes.
 - Test by survival: the 1 s cut must still be named as the brand's.
 - Quarter tones (a maqam line) are checked in cents on the export;
-  the line is played by a person and the generated version stays the
+  the line is played by a supplier and the generated version stays the
   sketch ([UAE angle](../uae.md)).
 - No recitation in the mnemonic; no claim it is registered or
   protectable; counsel decides on a sound mark.

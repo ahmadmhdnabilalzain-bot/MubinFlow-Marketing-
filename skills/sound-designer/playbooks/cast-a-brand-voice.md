@@ -10,6 +10,11 @@ where Arabic is spoken; the client's past films if any.
 the `generation-specialist` (voice, language, register, model,
 settings, seed, sample line).
 
+The reader panel is a run of model readers (editor, Gulf reader,
+back-translation): never a recruited or paid panel and never a person;
+its limit is that it can miss dialect nuance, so risky wording is
+avoided and the risk is written down.
+
 ## Steps
 
 1. Write the brand's voice in six words and three "never" words from

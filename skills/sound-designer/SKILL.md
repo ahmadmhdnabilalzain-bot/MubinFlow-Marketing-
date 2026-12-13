@@ -80,16 +80,26 @@ or the owner.
 - Generation specialist: a voice, effect or music asset to remake.
 - Arabic editor: every Arabic line, name and number to be spoken.
 - Quality reviewer: the listen of the finished film.
-- Compliance (via the Director): likeness, AI disclosure, music rights.
+- Compliance: read `skills/compliance`; write the risk; the client's
+  legal adviser decides the claim (likeness, AI disclosure, music
+  rights).
+- The reader panel is a run of model readers (editor, Gulf reader,
+  back-translation): never a recruited or paid panel and never a
+  person; its limit is that it can miss dialect nuance, so risky
+  wording is avoided and the risk is written down.
 
 ## Router
 Playbooks (one per job):
 
+- [Owner terms](owner-terms.md): read for "one more master", "cut the
+  sound budget", "client wants another version" or "refund".
 - [Make the sound-pass](playbooks/make-the-sound-pass.md): read first;
-  also when the client "cut the sound budget".
+  also for "cut the sound budget" (then Owner terms) and any level
+  script ("script to level these", "normalise the clips", "loudness
+  script", "gain to the target").
 - [Dub an Arabic film](playbooks/dub-an-arabic-film.md):
-  read when a film needs a second-language voice, or to ask who signs
-  off a dubbed film before it ships.
+  read when a film needs a second-language voice, or for sign-offs,
+  "who signs", "approvals for the dub".
 - [Radio and audio spot](playbooks/radio-and-audio-spot.md):
   read for a sound-only spot on radio or streaming.
 - [Brand sound system](playbooks/brand-sound-system.md):
@@ -104,6 +114,8 @@ Playbooks (one per job):
 - [Work to the beat grid](playbooks/work-to-the-beat-grid.md):
   read when cut to music.
 - [Mix the piece](playbooks/mix-the-piece.md): read to balance, set loudness.
+  For "level plan", "voice over music", "how loud is the mix" or "duck
+  the music" read [levels](frameworks/levels-ducking-and-bands.md) too.
 - [Sound off and silence](playbooks/sound-off-and-silence.md):
   read for muted viewing or silence.
 - [Final listen](playbooks/final-listen.md): read before handing over.
@@ -113,7 +125,8 @@ Playbooks (one per job):
 - [Stems and hand-off](playbooks/stems-and-hand-off.md):
   read to name and hand over stems.
 - [Voice attestation test](playbooks/native-listener-test.md):
-  read before an Arabic voice reaches a market.
+  read before an Arabic voice reaches a market, or for "native
+  listener", "Gulf listeners", "test with listeners".
 - [Broadcaster and radio spec intake](playbooks/broadcaster-spec-intake.md):
   read before any station, platform or venue master.
 - [Foley and ADR request](playbooks/foley-and-adr-request.md):
