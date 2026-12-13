@@ -8,6 +8,7 @@ description: >-
   motion tracking and stabilisation, 3D for product and type (modelling,
   materials, light, animation, geometry nodes, simulation, grease
   pencil, Arabic text in 3D), Cycles and EEVEE choices and render cost,
+  procedural cities and large environments,
   sound and where it must leave
   Blender, headless bpy, what the product's engine supports today, a
   playbook per film type and how to judge a Blender finish. Load before
@@ -107,6 +108,25 @@ compliance owner before any render is paid for.
 - [3D light, camera](three-d-lighting-camera.md): read for lights, lenses.
 - [3D animation, rigs](three-d-animation-rigging.md): read for keyframes, rigs.
 - [Geometry nodes](three-d-geometry-nodes.md): read for scatter, arrays.
+- [City and environment playbook](playbook-city-and-environment.md): read
+  first for a city, skyline or large environment.
+- [Procedural buildings](city-buildings-procedural.md): read for towers,
+  facades, LOD, seeds.
+- [Streets, terrain, water](city-streets-blocks-terrain.md): read for layout,
+  OSM data, roads.
+- [City scatter](city-scatter-and-instancing.md): read for instances, memory.
+- [City sky and light](city-sky-light-atmosphere.md): read for sky, haze,
+  night.
+- [City materials](city-materials-at-scale.md): read for trim sheets, glass,
+  wet roads.
+- [Traffic and crowds](city-traffic-and-crowds.md): read for moving cars,
+  people.
+- [Flythrough camera](city-flythrough-camera.md): read for paths, lens,
+  blur.
+- [City render cost](city-render-cost.md): read to set and price a city
+  render.
+- [Open repositories](repos-and-add-ons.md): read before using any add-on
+  or library.
 - [Simulations](three-d-simulations.md): read for cloth, fluid, cost.
 - [Grease pencil](three-d-grease-pencil.md): read for drawn strokes and draw-on.
 - [Arabic text in 3D](three-d-arabic-text.md): read for shaped Arabic in 3D.

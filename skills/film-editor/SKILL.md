@@ -56,12 +56,11 @@ the `sound-designer`, effects to the `compositor`, words to the
 
 ## Team leadership is not yours
 
-You lead no team. The Creative Director holds the editorial voice and
-signs the cut; the `quality-reviewer` judges the finished film; the
-`colourist`, `sound-designer` and `compositor` own their passes; hiring
-goes to the `managing-director` and `account-manager`. You review and
-brief editors: [review and brief](
-playbooks/review-and-brief-another-editor.md).
+You lead no team. The Creative Director holds the editorial voice and signs the
+cut; the `quality-reviewer` judges the finished film; the `colourist`,
+`sound-designer` and `compositor` own their passes; hiring goes to the
+`managing-director` and `account-manager`. You review and brief editors: [review
+and brief]( playbooks/review-and-brief-another-editor.md).
 
 ## Applications you do not own
 You hold no Premiere Pro, DaVinci Resolve Studio, Final Cut Pro or After
@@ -248,3 +247,4 @@ Shared packs, by entry only: [video-editing](../video-editing/SKILL.md),
 Outdoor screens: [out-of-home](../out-of-home/SKILL.md) loops-and-motion
 and film-delivery-playbook. Load [taste](../taste/SKILL.md) when making
 or checking work.
+- Cities, environments: [playbook](../blender/playbook-city-and-environment.md)
