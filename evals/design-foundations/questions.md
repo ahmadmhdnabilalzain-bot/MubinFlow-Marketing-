@@ -4,6 +4,8 @@ Factual questions an agent must answer from the pack. A third are
 expert depth.
 
 
+
+
 ### Q1
 What are the pack's type sizes, in px?
 Expected answer: 12, 14, 16, 18, 20, 24, 30, 36, 48, 60, 72.
@@ -129,114 +131,78 @@ Source Sans 3. Body 18 px, leading 1.6, three sizes.
 File: `fonts/choose-by-register.md`
 
 ### Q21
-Which Arabic and Latin pair fitted best in the tests, and why?
-Expected answer: Lexend with Readex Pro (size-adjust 94.6 per cent):
-overlapping designers, same colour and weights.
-File: `fonts/pairings-tested.md`
-
-### Q22
 Beside Barlow 400, what weight of Changa avoids a heavy look?
 Expected answer: Changa 300 to 350: its 400 looked much heavier than Barlow's
 400.
 File: `fonts/pairings-tested.md`
 
-### Q23
-Give page margins and gutters at base, 768 and 1024 px.
-Expected answer: 16, 24 and 32 px.
-File: `space/spacing-scale.md`
-
-### Q24
+### Q22
 How many grid columns at each width?
 Expected answer: 4 columns below 768 px, 8 from 768 to 1023, 12 from 1024.
 File: `space/grids-and-widths.md`
 
-### Q25
-State the container widths.
-Expected answer: Container 1200 px, wide media 1440 px, reading column 65ch
-(never over 90 characters); GOV.UK default 1020 px.
-File: `space/grids-and-widths.md`
-
-### Q26
+### Q23
 Write the auto-fill card grid and its minimum card width.
 Expected answer: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); 256 px
 minimum.
 File: `space/grids-and-widths.md`
 
-### Q27
+### Q24
 How are breakpoints chosen, and what is the default set?
 Expected answer: Where the layout breaks. Defaults 640, 768, 1024, 1280, min-
 width, designed at 360, checked at 320.
 File: `space/breakpoints-and-containers.md`
 
-### Q28 (expert)
+### Q25 (expert)
 When use container queries, and what trap does container-type inline-size
 carry?
 Expected answer: For components in several contexts; page structure uses media
 queries. The host needs a width from outside or it collapses.
 File: `space/breakpoints-and-containers.md`
 
-### Q29
+### Q26
 Which reflow sizes does WCAG 1.4.10 set?
 Expected answer: 320 CSS px width for vertical scrolling content and 256 CSS px
 height for horizontal.
 File: `space/breakpoints-and-containers.md`
 
-### Q30
+### Q27
 How is an RTL page built so one stylesheet serves both directions?
 Expected answer: dir on the html element, never in CSS; flow-relative CSS
 (margin-inline-start, padding-inline, inset-inline-end, text-align: start).
 File: `space/rtl-mirroring.md`
 
-### Q31
+### Q28
 How are phone numbers and Latin brand names isolated inside Arabic?
 Expected answer: dir=ltr spans or bdi; unicode-bidi: isolate, not bidi-
 override.
 File: `space/rtl-mirroring.md`
 
-### Q32 (expert)
+### Q29 (expert)
 What did the 2013 grip study find, and why treat it with care?
 Expected answer: 49 per cent one hand, 36 cradled, 15 two hands; phones are
 bigger now, so reach is smaller.
 File: `phone/thumb-zones-and-targets.md`
 
-### Q33
+### Q30
 State the target sizes: WCAG minimum, recommended, web.dev, and the pack rule.
 Expected answer: 24 px (with spacing exception), 44 px, 48 px about 9 mm; pack
 44 minimum, 48 for primary actions.
 File: `phone/thumb-zones-and-targets.md`
 
-### Q34 (expert)
+### Q31 (expert)
 Which unit for a full-screen hero, and what do vh, svh and dvh mean?
 Expected answer: min-block-size: 100svh. vh equals lvh (large viewport); svh is
 the small one with bars shown; dvh follows the bars.
 File: `phone/safe-areas-and-viewport.md`
 
-### Q35
-Which input attributes give a phone number keyboard and avoid type=number?
-Expected answer: type=tel, inputmode=tel, autocomplete=tel, enterkeyhint=next.
-type=number loses leading zeros and adds spinners.
-File: `phone/forms-and-keyboards.md`
-
-### Q36
+### Q32
 Give the pack's field rules for a phone.
 Expected answer: Label above and visible, 48 px high, 16 px font, 16 to 24 px
 gap, correct autocomplete token, one column.
 File: `phone/forms-and-keyboards.md`
 
-### Q37
-Quote the Baymard checkout figures.
-Expected answer: Average checkout 5.1 steps and 11.3 form fields in 2024; most
-sites need only 8. 31 per cent of sites lack inline validation.
-File: `phone/forms-and-keyboards.md`
-
-### Q38
-What is the rule for primary buttons and loading states?
-Expected answer: One primary button per view; 44 px minimum; loading keeps the
-width, shows text and blocks a second press; transforms off under reduced
-motion.
-File: `interface/buttons-and-forms.md`
-
-### Q39 (expert)
+### Q33 (expert)
 How far below the line-box centre does Arabic ink sit in a button, and how is
 it fixed?
 Expected answer: Cairo 'احجز الآن' about 0.125 em (2 px at 16 px) low; Inter
@@ -244,53 +210,78 @@ Expected answer: Cairo 'احجز الآن' about 0.125 em (2 px at 16 px) low; I
 labels.
 File: `space/density-alignment-optical.md`
 
-### Q40 (expert)
+### Q34 (expert)
 What does text-box: trim-both cap alphabetic do, with the measured case?
 Expected answer: It trims the box to cap height and baseline: a 16 px Inter
 span became 11.64 px tall (0.728 em).
 File: `space/density-alignment-optical.md`
 
-### Q41
+### Q35
 State the focus ring spec and the rule on outline: none.
 Expected answer: 3 px solid, offset 2 px, 3:1 against control and page, via
 :focus-visible; never remove outline without a replacement.
 File: `interface/colour-roles-dark-focus.md`
 
-### Q42
-Give the dark-mode build rules.
-Expected answer: Not pure black (#101318), text #e8eaee, lighten the accent,
-color-scheme: light dark, elevation by lighter surface, recheck contrast.
-File: `interface/colour-roles-dark-focus.md`
-
-### Q43
+### Q36
 When use a skeleton, a spinner or a progress bar?
 Expected answer: Under 1 s nothing; 2 to 10 s skeleton for pages, spinner for
 one module; over 10 s progress bar with an estimate.
 File: `interface/modals-and-states.md`
 
-### Q44
+### Q37
 State the modal rules for dialogs.
 Expected answer: Avoid modals on entry; use dialog.showModal(); autofocus the
 first action; overscroll-behavior: contain; return focus; full-width sheet on
 phones.
 File: `interface/modals-and-states.md`
 
-### Q45
+### Q38
 State Hick's law, Fitts's law and the caution on Miller's.
 Expected answer: Hick: decision time grows with choices. Fitts: time depends on
 distance and size. Miller 7 plus or minus 2 is a rough memory limit, not a menu
 cap.
 File: `experience/heuristics.md`
 
-### Q46
+### Q39
 Give the response-time limits and the Core Web Vitals thresholds.
 Expected answer: 0.1 s, 1 s, 10 s. LCP 2.5 s, INP 200 ms, CLS 0.1 at the 75th
 percentile.
 File: `experience/heuristics.md`
 
-### Q47 (expert)
+### Q40 (expert)
 Which findings does check-scale.mjs treat as errors, and which as warnings?
 Expected answer: Errors: text under 12 px, inputs under 16 px, targets under 24
 px, Arabic tracking, removed focus. Warnings: off-scale type and space, targets
 under 44.
 File: `SKILL.md`
+
+### Q41 (expert)
+Brief: a Dubai jeweller wants a luxury site, Arabic and English. Choose the
+Arabic and Latin faces, say why they fit, and why two near alternatives do not.
+Expected answer: Amiri or El Messiri headings with Cormorant or Playfair (24 px
+and up), quiet sans body. Not Reem Kufi or Lalezar (tech, poster); not Noto
+Sans Arabic alone (neutral, no luxury voice).
+File: `fonts/choose-by-register.md`
+
+### Q42 (expert)
+Brief: a staff dashboard with 200-row tables. Choose density and type, and why
+not comfortable rows.
+Expected answer: Compact rows (32 to 36 px, 14 px text) with a fine pointer,
+tabular figures; comfortable 48 to 56 px suits phone scanning, not 200 rows.
+Coarse pointers still get 44 px targets.
+File: `space/density-alignment-optical.md`
+
+### Q43 (expert)
+Brief: a card used in a sidebar, a modal and the full page. Media query or
+container query, and why not the other?
+Expected answer: Container query: it reads the host's width. Media queries suit
+page structure; they would size the card by viewport, wrongly in the sidebar.
+File: `space/breakpoints-and-containers.md`
+
+### Q44 (expert)
+Brief: a booking form that must keep the user's place on slow loads. Skeleton,
+spinner or progress bar, and why not the others?
+Expected answer: Under 1 s nothing; 2 to 10 s a spinner on the one module (a
+skeleton suits whole pages); over 10 s a progress bar. Pick by wait length and
+scope.
+File: `interface/modals-and-states.md`

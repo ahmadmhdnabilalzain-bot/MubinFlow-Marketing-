@@ -47,6 +47,8 @@ clean console. UAE only: Arabic and English, right-to-left, the dirham.
    and error states ([states](interface/modals-and-states.md)).
 8. Explain decisions by heuristic and task, then run the senior review
    ([review](experience/senior-page-review.md)).
+9. No method here is a default: each has fits and fails lines. Say why
+   the chosen one fits this brief and why near alternatives do not.
 
 ## Checker
 
