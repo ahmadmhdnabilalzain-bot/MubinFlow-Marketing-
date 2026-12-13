@@ -149,3 +149,11 @@ compliance owner before any render is paid for.
 - [Playbook: motion-led](playbook-motion-led.md): read for graphics-led films.
 - [Judging a finish](judging-a-finish.md): read before scoring a render.
 - [Sources](sources.md): read when a claim needs checking.
+- [B4 index](b4-index.md): read for product, loops, 3D logos, daily line:
+  [product films](b4-product-films.md), [liquids](b4-liquids-and-sims.md),
+  [loops](b4-abstract-loops.md), [3D logos](b4-logo-and-type-3d.md),
+  [generated hybrids](b4-generated-hybrid.md),
+  [daily line](b4-daily-production-line.md), [repos](repos-b4.md),
+  playbooks: [product](b4-playbook-product.md),
+  [liquid](b4-playbook-liquid.md), [loop](b4-playbook-loop.md),
+  [logo](b4-playbook-logo.md).

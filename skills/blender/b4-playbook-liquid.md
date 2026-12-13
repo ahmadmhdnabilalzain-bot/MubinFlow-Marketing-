@@ -1,0 +1,77 @@
+# Playbook: liquid, steam and splash shot
+
+Verified: 2026-12-13 (a design from the manual and the B4 files; the
+worked example is a calculation, not a bake).
+
+Read for: a pour, a splash or steam over a drink or product, from
+brief to FFmpeg finish. Methods: `b4-liquids-and-sims.md`.
+
+## Trigger
+
+A liquid hero (coffee, water, syrup, juice), a vessel or product, a
+length, and the look: calm pour, big splash, fizz or steam.
+
+## Steps
+
+1. **Pick the physics.** Liquid pour, drop and splash, steam, fizz
+   (secondary particles). Done when each shot has one solver.
+2. **Scale and domain.** Model in metres; fit the domain to vessel
+   plus splash; choose divisions so the voxel is about 2 mm for a
+   cup (`b4-liquids-and-sims.md` section 2).
+3. **Liquid and effectors.** Spout or geometry flow; glass as an
+   effector with fractional obstacles; viscosity from the table
+   [S804].
+4. **Test bake at 64 to 96** divisions, 30 frames, time scale final.
+   Done when the motion reads; fix motion before resolution.
+5. **Final bake** on a machine chosen by core count; cache All, mesh
+   upres 2, speed vectors on [S802]; stop the machine after.
+6. **Look.** Material, absorption, a backlight, panels for glass.
+7. **Render** from the cache on a card machine; PNG sequence.
+8. **Check** and **finish**.
+
+## FFmpeg finish
+
+- Encode from the sequence at 24 fps; the slow motion is already in the
+  solver, so no retime.
+- Speed ramp only between two baked clips, with a short dissolve; or
+  frame blend as a fallback, judged on screen.
+- Grade for warm highlights; sound: a pour and a clink from the sound
+  pack (`../elevenlabs/sound-effects.md`).
+
+## Quality gate
+
+- No liquid through glass; no leaked volume; liquid meets glass cleanly.
+- Mesh smooth at 100%, drops not erased, no ragged outlines.
+- Cache complete: every frame present, count equals the range.
+- Motion blur on the mesh from speed vectors, not smeared.
+- Steam not cut flat at the domain top.
+- Render and bake cost within budget; machine stopped.
+
+## Worked example (invented business)
+
+Qahwa Hour, an invented cafe in Al Ain, wants a 6-second vertical film
+of Arabic coffee poured from a dallah into a finjan, 1080 x 1920.
+- Solver: APIC, liquid inflow from the spout, glass as effector,
+  time scale 0.3, 150 frames at 24 fps, 128 divisions on a 0.25 m
+  domain (voxel about 2 mm), mesh upres 2.
+- Look: amber absorption, a warm rim, a little steam from a gas domain
+  at 64 divisions with low vorticity.
+- Cost, example figures to be timed: bake 30 min on an 8-core machine
+  (USD 0.55 at 1.09 an hour), render 150 frames at 25 s on the card:
+  3,750 s = 1.04 h, USD 1.14. Total USD 1.69, plus 20% is USD 2.03,
+  about AED 8 [S23][judgment].
+- Finish: 24 fps encode, a soft cardamom-gold grade, the pour sound,
+  a 1-second end frame with the cafe name in shaped Arabic
+  (`three-d-arabic-text.md`, flat).
+- Gate: liquid sits inside the finjan, the Arabic reads right to left.
+- Why it fits: a calm pour into a vessel suits APIC; FLIP would be noisier, a
+  displacement shader cannot touch glass, a particle scatter cannot form a
+  surface.
+
+## Failure modes
+
+- Surface stepping: resolution too low or mesh smoothing too low.
+- Volume loss: raise particle radius [S800]; keep the narrow band thin.
+- Pour looks like jelly: viscosity too high; check the table [S804].
+- Liquid vanishes at a wall: obstacle distance and threshold
+  [S800]; the domain edge cuts it.

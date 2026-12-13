@@ -1,0 +1,72 @@
+# Playbook: abstract and satisfying loop
+
+Verified: 2026-12-13 (a design from the manual and the B4 files; the
+worked example is a calculation, not a render).
+
+Read for: a silent or music-timed loop for daily posting, from brief
+to FFmpeg finish. Methods: `b4-abstract-loops.md`; the line:
+`b4-daily-production-line.md`.
+
+## Trigger
+
+A subject or brand mood, a platform and length, a loop yes or no, and
+music if the loop is timed to it.
+
+## Steps
+
+1. **Pick the motion**: ripple grid, morphing form, spinning object,
+   audio-reactive, soft-body squish. One idea.
+2. **Fix the period**: loop length N frames; for music, N = whole
+   beats (frames per beat = fps x 60 / BPM).
+3. **Build periodic**: every motion a function of frame with integer
+   cycles; noise on a circle; linear keys (`b4-abstract-loops.md`
+   sections 1 to 2). Done when frame N+1 matches frame 1.
+4. **Light and material**: one hero light, an HDRI, a limited palette;
+   depth haze and bloom in the compositor.
+5. **Draft** at a third of the size; look at frames 1, 2, N and the
+   middle.
+6. **Estimate** and render (`render-engines-and-cost.md`).
+7. **Seam check**: render N+1 and score against frame 1; then finish.
+
+## FFmpeg finish
+
+- Encode the sequence; repeat the clip for length with `-stream_loop`
+  on the encoded file, not by re-rendering.
+- Music: a loop-friendly bed trimmed to N frames; if the music is
+  longer, do not stretch it; fade it on the final repeat.
+- Vertical and square versions rendered, not cropped, where the
+  subject is centred in the safe area.
+- If a seam fails and cannot be fixed, the crossfade fallback
+  (`b4-abstract-loops.md` section 8) with a flash hiding it.
+
+## Quality gate
+
+- Seam SSIM score above 0.999 against frame N+1 (fixed seed).
+- Nothing pops at the seam; no flicker or shimmer in the phone crop.
+- Highlights not clipped on brand colours; palette within five hexes.
+- Cost and time logged; machine stopped.
+
+## Worked example (invented business)
+
+Marsa Heights, an invented Dubai developer, wants an 8-second vertical
+loop for its feed: a ripple of tower-shaped columns across a grid,
+timed to a 120 BPM bed, 1080 x 1920.
+- N = 192 frames (16 beats at 12 frames a beat, 24 fps).
+- Grid 30 by 50 instances of invented column shapes, phase delay by
+  distance from the centre, spiral variant for day 2; period 96 frames
+  so the loop holds two ripples.
+- Look: dark teal ground, one warm key, an HDRI for gloss, bloom and
+  grain, EEVEE.
+- Cost: 192 frames at 2 s is 384 s, 0.107 h, USD 0.116 on an L40S;
+  plus 20% about USD 0.14, AED 0.5, so AED 1 [S23][judgment].
+- Gate: seam 1.000; no real tower shape; no price or claim in frame.
+- Why it fits: a grid of towers suits a kinetic grid with periodic phase; noise
+  on a circle would blur the geometry, a single hero spin would not carry a
+  development.
+
+## Failure modes
+
+- A hitch each cycle: Bezier ease or an extra frame rendered.
+- Drift: a noise offset that never returns; use the circle.
+- Memory blow-up: realised instances; keep instances.
+- Beat misaligned: wrong BPM or fps; recompute frames per beat.
