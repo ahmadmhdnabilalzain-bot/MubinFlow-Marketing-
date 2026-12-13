@@ -69,8 +69,8 @@ logs, satisfaction pulse results, stakeholder map, margin on the account.
   30 days by inviting the next level to the review.
 - Champion leaves: meet the successor within 10 working days, re-pitch the value
   with the results record; see [roster review](roster-review.md).
-- Client asks for a discount to renew: trade for term and prepayment, never for
-  nothing (see
+- Client asks for a discount to renew: none is given; renew at the new sheet x 5
+  or a smaller package (see
   [Negotiation and scope economics](../frameworks/negotiation-scope.md)).
 - Upsell while results are behind: fix first; offer only a diagnostic.
 

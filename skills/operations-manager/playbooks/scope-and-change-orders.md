@@ -4,7 +4,8 @@ Verified: 2026-12-10
 
 **Trigger:** logged hours pass hours sold; a request arrives outside the
 signed scope; revision rounds pass the count; a client asks for a date
-earlier than planned; margin on a client falls under the floor.
+earlier than planned; margin on a client falls under the floor
+(a measure, not a price).
 
 **Who owns what.** The account manager owns the client conversation and
 the `change-order` artifact (method: the account-manager pack's
@@ -66,8 +67,8 @@ would have stopped it [S82].
    estimate.
 2. Cost = hours x loaded rate (see
    [agency financials](../frameworks/agency-financials.md)) plus tools,
-   model spend and freelancers. Price is the rate-card figure; the
-   account manager sets the commercial position.
+   model spend and freelancers. Price is the new cost sheet x 5 (4ch); the
+   account manager carries it to the client.
 3. Capacity: does the added load keep every person, agent and
    releaser at or under 80 per cent in each affected week? If not,
    state the fix (later start, freelancer, agent) and its approver.

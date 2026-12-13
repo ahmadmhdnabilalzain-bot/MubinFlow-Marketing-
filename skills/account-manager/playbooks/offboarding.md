@@ -43,8 +43,8 @@ onboarding, and the licence record for assets
    with the contract line it comes from.
 2. **Hold the tone.** Reply the same day: thank them, confirm the
    date, say you will close cleanly. Never argue or sell in this
-   message. Offer one retention conversation only if the health score
-   suggests it; otherwise do not. Done when the reply is logged.
+   message. Make no retention offer and no discount (4ch). Done when the
+   reply is logged.
 3. **List open work.** Each live piece, request and change order with
    status: finished, finishing before the end date, stopped. For each
    stopped piece say what is owed and what the client keeps. Done when

@@ -51,7 +51,7 @@ and receive more reporting. You do not agree terms; you hold a
 position for the Managing Director and counsel.
 
 - **Notice**: a longer notice protects both sides. Hold 90 days;
-  move toward 60 as a trade (for a term or a fee), not to 30, and
+  move toward 60 as a trade (for a term), never for a lower fee, not to 30, and
   make it mutual: the agency gives the same notice. Notice is
   in writing from a named person.
 - **Intellectual property**: commissioned creative, once paid for,

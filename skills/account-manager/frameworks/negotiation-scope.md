@@ -17,21 +17,21 @@ Procedure:
 
 1. Ask "what would that give you?" until you hear the interest (cost control, a
    launch date, looking good to a boss, risk cover).
-2. State your own interests (a fair margin, a team that can deliver, a long
+2. State your own interests (the price rule, a team that can deliver, a long
    relationship).
 3. List at least three options that serve both.
 4. Choose by an objective yardstick: the rate card, benchmark price, the hours,
    the client's own goal metric.
-5. Know your walk-away before you start: the lowest margin and the scope you
-   will not cut.
+5. Know your walk-away before you start: the price rule (sheet x 5) and the
+   scope you will not cut.
 
 ## Trade, never concede
 
 Every give has a get. A concession without a return teaches the client that the
 first price was padded.
 
-- Discount for term: a longer commitment or prepayment.
-- Scope for price: fewer deliverables for a lower fee.
+- No discount for term or any other give: the price stays sheet x 5.
+- Scope for price: fewer deliverables, each package at its own sheet x 5.
 - Speed for premium: rush work priced at 25 to 50 percent more [judgment].
 - Extra channel for budget: a new channel gets budget or an equal-size swap.
 - Payment extension for a cheque on file or a deposit.
@@ -68,7 +68,7 @@ cost shows as hidden hours.
 ## Performance-fee design
 
 A performance fee pays for a result the agency does not control
-alone. Offer it only as a bonus over a floor above cost, never as
+alone. Offer it only as a bonus over the sheet x 5 base, never as
 fee at risk.
 
 1. **Floor**: the base fee covers cost to serve plus a margin (see

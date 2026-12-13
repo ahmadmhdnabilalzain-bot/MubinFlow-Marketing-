@@ -26,7 +26,7 @@ You own the estimate you give the client and the phasing you propose.
    Estimate = (best + 4 x likely + worst) / 6 (a three-point estimate)
    [judgment]. Done when each task has hours and a name.
 3. **Add the invisible hours**: project management and account time
-   (10 to 15 per cent), revisions that the contract allows (two rounds),
+   (10 to 15 per cent), the one free revision of clear feedback,
    approvals waiting, and client-owned inputs [judgment]. Never zero.
 4. **Price from the rate card** (hours x rate), then compare with the
    fee: an effective rate below the card by more than 15 per cent is a

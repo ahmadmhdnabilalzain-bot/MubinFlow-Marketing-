@@ -22,8 +22,7 @@ day 10 Mon 2027-03-15.
    by email ("we will bring a response to the meeting"). Copy the
    Managing Director.
 2. **Day 1 to 2: internal brief.** Managing Director, finance lead and
-   the account lead agree who attends, the evidence pack, the floor
-   and the options (see
+   the account lead agree who attends, the evidence pack and the options (see
    [account financials](../frameworks/account-financials.md)).
 3. **Day 2 to 5: the first meeting** with the Managing Director, held
    no later than day 10 and before the client's own deadline. Listen
@@ -55,16 +54,15 @@ the sales operations lead.
 
 ## The position paper (for the Managing Director)
 
-- Cost to serve today and under each ask; the floor; shown in AED and
-  per cent.
-- Three options, each a trade, never a bare discount: fewer hours with
-  a changed reporting rhythm; a longer term for a lower fee; a
-  performance bonus over a floor above cost.
+- Cost to serve today and under each ask, shown in AED and per cent.
+- Options, each a trade, never a discount or a fee review: fewer pieces with
+  a changed reporting rhythm, each package at its own sheet x 5; a
+  performance bonus over the sheet x 5 base.
 - How to shape an at-risk fee: see
   [performance-fee design](../frameworks/negotiation-scope.md).
 - Positions on notice, intellectual property and reporting: see
   [commercial basics](../frameworks/commercial-basics.md).
-- A recommendation and the walk-away, derived from cost.
+- A recommendation and the walk-away: the price rule, sheet x 5.
 
 ## Working with the former sponsor
 
@@ -76,4 +74,4 @@ owner. See [stakeholder mapping](../frameworks/stakeholder-mapping.md).
 - Answering five asks by email. Detect: figures in the first reply.
 - Price before value. Detect: no evidence page in the pack.
 - Going over the new owner. Detect: a message to her sponsor's office.
-- Floor shown to the client. Detect: the floor in a client file.
+- Cost sheet shown to the client. Detect: the sheet in a client file.

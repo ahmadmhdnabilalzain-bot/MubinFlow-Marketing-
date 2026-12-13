@@ -130,7 +130,12 @@ test('the body is router, habits, role, then the digest', () => {
   const body = bodyOf(text);
   const at = (h) => body.indexOf(h);
   assert.ok(at('## Pack router') < at('## House habits'));
-  assert.ok(at('## House habits') < at('## Your role'));
+  assert.ok(at('## House habits') < at('## Owner rules'));
+  assert.ok(at('## Owner rules') < at('## Your role'));
+  assert.match(body, /Price = the costing analyst's API cost sheet x 5/);
+  assert.match(body, /\[4ea\]/);
+  assert.match(body, /\[4fq\]/);
+  assert.match(body, /open the playbook for this task\s+type/);
   assert.ok(at('## Your role') < at('## Protocol digest'));
   assert.match(body, /to its last\s+line/);
   assert.match(body, /Close by shape: A number: what it changes/);
@@ -152,7 +157,7 @@ test('the body is router, habits, role, then the digest', () => {
 
 test('the role comes first: who, reports to, makes, must never', () => {
   const body = bodyOf(generate(fixture(), CTX)['agents/aide/agent.md']);
-  const head = body.split('\n').slice(0, 40).join('\n');
+  const head = body.split('\n').slice(0, 60).join('\n');
   assert.match(head, /## Your role/);
   assert.match(head, /Title: Aide/);
   assert.match(head, /You report to: `boss`/);
@@ -523,9 +528,9 @@ function realFile(id) {
   return { text, body: lines.slice(end + 1) };
 }
 
-test('real files: the role is in the first 40 lines of the body', () => {
+test('real files: the role is in the first 60 lines of the body', () => {
   for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
-    const head = realFile(id).body.slice(0, 40).join('\n');
+    const head = realFile(id).body.slice(0, 60).join('\n');
     assert.match(head, /## Your role/, id);
     assert.match(head, /You report to:|a person is above you/, id);
     assert.match(head, /- You make: /, id);

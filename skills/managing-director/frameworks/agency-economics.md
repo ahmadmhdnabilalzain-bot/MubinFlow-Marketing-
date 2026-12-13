@@ -46,7 +46,8 @@ These are judgement calls built on the sources above. [judgment]
 ## Floors and targets for this agency
 
 - Delivery margin floor: 45% of fees; target 55%. It is measured, not
-  used to set a price: the price is the Costing Analyst's sheet times
+  used to set or change a price (no discount, floor or fee review does):
+  the price is the Costing Analyst's sheet times
   five ([AI agency pricing](ai-agency-pricing.md)). A margin under 45%
   means the sheet missed a cost or review time is too high: fix the
   sheet or the process. [judgment]

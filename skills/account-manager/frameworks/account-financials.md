@@ -23,7 +23,7 @@ One row per account, six lines, same dates as the report:
 6. Receivables: invoiced, paid, overdue, days late.
 
 Flags: effective rate below the card by more than 15 per cent; margin
-below the floor in the agency-economics framework for three months;
+below the measured 45 per cent in agency economics for three months;
 absorbed extras above 10 per cent of fee; any invoice over 30 days
 late [judgment]. A flag gets a note and an action, never silence.
 

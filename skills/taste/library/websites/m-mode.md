@@ -60,5 +60,5 @@ A gradient page with three tilted phone mock-ups, five-star quotes and
 - Typeset a tool's site in the visual language of the tool.
 - Put the main objection-killer in the header.
 - Pair a feature list with a live screen that changes on selection.
-- A second script used as texture must be correct and meaningful: have a
-  native reader check it, as with Arabic.
+- A second script used as texture must be correct and meaningful: check it
+  by machine, as with Arabic.

@@ -69,9 +69,8 @@ was told.
 - Revisions: one minor revision per piece; one full rework for at most
   25 per cent of the pieces; more is a change order, priced. Work that
   spends starts only after payment.
-- The third revision round on one asset: a change request, priced at
-  about 30 to 50 per cent of the task time [judgment], unless the
-  contract allows more rounds.
+- The second revision round on one asset: a change order at sheet x 5,
+  paid first (4ea); one free revision is all the price includes.
 - Urgent client request on the critical path: do it only with the
   trade-off agreed; urgency does not remove cost.
 - "Small" changes that add up: three small changes to one deliverable

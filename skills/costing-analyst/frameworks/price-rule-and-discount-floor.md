@@ -8,17 +8,13 @@ is no minimum package price (owner, LEDGER 4ch, 4cl). The costing
 analyst sets no margin of its own and adds no floor to a sheet. A
 small package prices small.
 
-## 2. The discount floor (the engine, the owner's number) [S14]
-`packages/engine/src/marketing/proposal-discount.ts` holds something
-else: a margin floor that the owner sets, in basis points of price
-over cost. A discount is refused when the new price would put the
-margin under that floor, and the refusal names the most that could be
-given. The engine invents no floor; with none set it refuses. The
-floor limits a discount the owner allows. It is not a minimum price
-and it never raises a price.
+## 2. No discount, no floor (owner, LEDGER 4ch, 4bh)
+No margin floor, discount, fee review or retention offer changes a
+price. `packages/engine/src/marketing/proposal-discount.ts` holds an
+older margin-floor check on discounts [S14]; treat it as a refusal of
+any discount, never as a limit to discount up to. It never raises a price.
 
-At x 5 the margin is 80% of price (cost is one fifth of price), so a
-floor only bites when a discount is large.
+At x 5 the margin is 80% of price (cost is one fifth of price).
 
 ## Reading the margin afterwards
 Margin = price minus cost, over price. The engine's

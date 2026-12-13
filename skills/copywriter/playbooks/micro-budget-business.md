@@ -40,8 +40,8 @@ the customers speak. The owner releases everything.
 - **Languages outside the checked set.** This pack writes and checks
   English and Arabic. Urdu, Hindi, Tagalog and others are outside it:
   write nothing publishable in them. Write the English and Arabic,
-  brief a native reader to write or check the other languages from the
-  English facts, and budget the check ([UAE](../uae.md)).
+  say the other languages are not offered, and tell the account
+  manager ([UAE](../uae.md)).
 
 ## Steps
 
@@ -113,10 +113,9 @@ Method: before writing an asset, find its limit in this table; a
 |---|---|
 | A5 flyer, 400, both sides, to quote | 400 |
 | Review cards with QR, 200, to quote | 120 |
-| Native reader check, two languages, to quote | 350 |
 | Door and window vinyl, to quote | 500 |
 | Reserve for a reprint | 300 |
-| Total | 1,670 |
+| Total | 1,320 |
 
 The rest of the budget stays unspent. Nothing buys media: AED 2,800
 cannot buy a campaign, a video shoot or a reliable review count, so
@@ -129,15 +128,14 @@ none is bought [judgment].
   ([copy refusals](../frameworks/copy-rejections.md)). Offer the real
   route.
 - **"Add other languages, you can write them".** Urdu, Hindi, Tagalog
-  and Malayalam are not in the checked set;
-  brief a native reader and pay for the check.
+  and Malayalam are not in the checked set; say they are not offered.
 - **A price in the Profile.** Out: put it in the catalogue.
 
 ## Quality gate
 
 Budget at most the total; Profile within its limit and facts only; one
 action per asset; no invented price, time or review; outside languages
-checked by a native reader; metrics with sources the owner can read.
+not written; metrics with sources the owner can read.
 
 ## Output
 

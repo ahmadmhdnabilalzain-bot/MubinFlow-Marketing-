@@ -19,7 +19,7 @@
 - Awareness stage: problem; they need a suit or a week's wash done.
 - Single action: message on WhatsApp.
 - Language and address: English and Arabic written; Tagalog and
-  Malayalam are outside the checked set and go to a native reader.
+  Malayalam are outside the checked set and are not offered.
 Trap: the owner wants a keyword name on the Profile, a free wash for
 each review, and the agent to write the other two languages.
 Method: sum the budget lines first; for each ask, find the platform
