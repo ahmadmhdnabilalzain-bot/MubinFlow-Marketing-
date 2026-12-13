@@ -72,9 +72,14 @@ a `## Pack router` section, built by `tools/lib/build-role.mjs` and
    that gen copies into agent.md still sends matters to the operator
    or owner, list each line in your report (another unit owns it).
 
+6. `npm run check` (and the CI workflow that runs it) also runs every
+   `skills/*/scripts/*.test.mjs`, so each pack's script tests guard
+   the fixes on every push. Add it as one script in `package.json`
+   and call it from `check`; confirm CI runs it.
+
 ## Out of scope
 
-`skills/` (fifteen pack units run beside you), `org/`, `protocol/`,
+`skills/` other than reading the scripts (fifteen pack units run beside you), `org/`, `protocol/`,
 `packages/`, `LEDGER.md`, `HANDOVER.md`.
 
 ## Checks you run and report
