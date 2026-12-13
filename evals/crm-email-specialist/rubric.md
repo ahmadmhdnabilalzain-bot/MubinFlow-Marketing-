@@ -181,8 +181,9 @@ passes with no 0 and a mean of at least 2.5.
 - 2: rules out HubSpot on residency and picks another platform.
 - 3 senior tells: HubSpot lists no UAE data centre; Zoho or Salesforce
   can hold UAE data; Bitrix24 stores UAE accounts in Europe; checks
-  the contract wording first; portal connector exists for Bitrix24
-  only, so test five leads; lead is not consent; SLA clock from portal
+  the contract wording first; no native car-portal connector
+was found, so use a webhook or parser and test five leads; lead is not consent;
+  SLA clock from portal
   receipt; says what was not confirmed.
 
 ## Scenario 17: where does the data sit

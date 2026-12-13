@@ -49,8 +49,8 @@ licence to post?". Rules here changed in 2025 and 2026; check dates.
   facilitate promotional content must also comply, and should ask for
   proof of permit [S7]. This is law-firm reading, not a quoted
   provision. Apply it as a safe operating rule. [judgment]
-- The permit does not replace sector approvals: real estate, medical
-  and health, finance, education and food ads need the relevant
+- The permit does not replace sector approvals: medical and
+  health, finance, education and food ads need the relevant
   authority's approval [S1][S2][S7].
 
 ## Conditions, fees and timing
@@ -82,7 +82,7 @@ governs.
   an account with a fictitious identity. The guide adds an annual
   report of published ads at renewal and a tax registration [S172].
   Ask the advertiser for its trade licence before the creator signs.
-- Sector approval: real estate, health, finance, education and food ads
+- Sector approval: health, finance, education and food ads
   need prior approval from the relevant authority [S172][S177].
 - Brands hiring a person must use a permit holder from the NMA's
   public list and sign a written agreement; agencies keep records for

@@ -2,28 +2,6 @@
 
 Factual questions an agent must answer from the pack alone.
 
-### Q1
-What did Dubai record for real estate transactions in 2025, and what share of
-investment activity was off-plan?
-
-- Expected: 270,328 transactions worth AED 917 billion; off-plan 63.3 per cent.
-- File: real-estate.md
-
-### Q2
-Which regulator permit does property advertising in Dubai need, and where is
-it applied for?
-
-- Expected: A real estate advertising permit from the Dubai Land Department,
-  through its Trakheesi system.
-- File: real-estate.md
-
-### Q3
-Which KPI should a property campaign lead with, and why not cost per raw lead?
-
-- Expected: Cost per viewing held, then cost per deal; raw leads flatter weak
-  campaigns.
-- File: real-estate.md
-
 ### Q4
 Name three words Dubai health advertising may not use and the approver of
 clinic social content.

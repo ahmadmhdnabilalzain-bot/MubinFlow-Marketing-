@@ -38,7 +38,7 @@ client. Each item passes or fails on evidence; write the evidence
 ## D. Claims and compliance
 
 - [ ] Every claim has a source or client approval on record.
-- [ ] Regulated content (health, finance, real estate, education)
+- [ ] Regulated content (health, finance, education)
       checked by the named expert, with client approval and regulator approval
       where compliance says so
       (compliance pack).

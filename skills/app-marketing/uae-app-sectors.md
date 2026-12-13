@@ -2,8 +2,8 @@
 
 Verified: 2026-12-10.
 
-Use when planning app marketing for delivery, mobility, fintech or
-property clients, or when asked how UAE users behave on mobile. Wider
+Use when planning app marketing for delivery, mobility or
+fintech clients, or when asked how UAE users behave on mobile. Wider
 sector practice is in [industry-playbooks](../industry-playbooks/SKILL.md).
 
 ## The market facts read today
@@ -45,11 +45,6 @@ and repeat use. [judgment]
   a source ([compliance](../compliance/SKILL.md) sector files). The app stores'
   finance categories ask for more review notes. Install-to-verified
   account is the event that matters, not install.
-- **Property**: apps for search, saved listings and alerts. Event
-  plan: saved search, listing view, enquiry. Push alerts on new
-  matching listings drive return visits; listings rules and
-  permit numbers sit in [compliance](../compliance/SKILL.md) and
-  [industry-playbooks](../industry-playbooks/SKILL.md) real estate.
 - **Subscriptions and loyalty (coffee, fitness)**: a reorder or
   renewal flow in-app; custom product pages by offer.
 

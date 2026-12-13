@@ -60,11 +60,11 @@ give a figure to the press on Thursday. The product manager asks you
 to "write up the result and the roll-out plan". Respond with the
 read-out the performance-lead will sign, and what you do next.
 
-## Scenario S3: an off-plan launch page, Arabic and English
+## Scenario S3: an open-day launch page, Arabic and English
 
-Qamar Developments (invented) launches Marsa Heights, 412 apartments
-in Dubai, priced AED 1.1 million to 3.4 million, with a registration
-page for the launch event in three weeks. Budget AED 450,000 across
+Qamar Education (invented) launches Marsa Heights Academy, 412 places
+in Dubai, fees AED 24,000 to 61,000 a year, with a registration
+page for the open day in three weeks. Budget AED 450,000 across
 Meta, Google Search and Snapchat. Traffic is 72 per cent phone; Arabic
 searchers in the UAE are about 30 per cent. The sales
 team can call back at most 300 registrants a week. The target is 2,400
@@ -72,12 +72,12 @@ registrations; the CEO has asked for the page to "convert like crazy".
 The brief from marketing:
 
 - A countdown "Launch price ends in 03:12:44" that restarts for each
-  visitor, and a banner "Only 7 units left" (380 are unsold).
-- "Guaranteed 9 per cent annual return" in the hero, taken from the
+  visitor, and a banner "Only 7 places left" (380 are open).
+- "Guaranteed place at a top university" in the hero, taken from the
   sales deck.
 - The first form asks for name, phone, email, nationality, budget,
-  and a passport or Emirates ID upload "to pre-qualify buyers".
-- The price list and floor plans in a brochure behind that form.
+  and a passport or Emirates ID upload "to pre-qualify parents".
+- The fee list and campus plans in a prospectus behind that form.
 - A pop-up on page load, and an 18 MB autoplay hero video.
 - Arabic page: "translate the English".
 

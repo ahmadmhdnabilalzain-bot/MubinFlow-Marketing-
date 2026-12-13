@@ -1,12 +1,21 @@
 # Playbook: a permit-gated launch, worked backward
 
 Verified: 2026-12-11. Trigger: the client has a fixed public date
-and a sector permit is outstanding (an off-plan sale, a clinic, a
-financial offer). Inputs: intake, licence copy, the permit rules in
-the compliance pack (files real-estate-advertising, permit-chain-check,
-healthcare-advertising). Output: one dated path, a gate list and a
-risk register in Open items of the brief. This file teaches the
+and a sector permit is outstanding (a clinic, a financial offer, a
+supplement). Inputs: intake, licence copy, the permit rules in the
+compliance pack (files permit-chain-check, healthcare-advertising). Output: one
+dated path, a gate list and a risk register in Open items of the
+brief. This file teaches the
 sequence; the compliance pack holds the rules and is not restated.
+
+## Before the path: the one sector document
+
+At intake the client attaches the one document that settles the
+sector (the advertising approval, the permit or the regulator
+licence the compliance pack names for it). The path starts once it is
+attached; nothing else is invented. A property business is not
+served and never reaches this path (see [triage](triage-qualify-enquiry.md),
+step 1).
 
 ## The rule that governs everything
 
@@ -24,23 +33,22 @@ before Y". Write all five on the first page of the path.
 1. Permit gate: no live advert, teaser, boost, landing page with a
    call to act, or paid post before the permit number for this
    project exists and the advertiser name on the advert equals the
-   name on the permit. A master developer's or a sales agency's
-   permit does not stand in for the advertiser's own.
+   name on the permit. A group's, a sister branch's or a previous
+   agency's permit does not stand in for the advertiser's own.
 2. Element gate: the advert carries every element the permit rules
-   require. For an off-plan Dubai project: permit number, the QR code
-   linked to the permit, the developer's name, project name, project
-   number, location and the approved escrow account number (details
-   in the compliance file real-estate-advertising [S55]). Price,
-   payment plan, handover date and unit counts equal what the permit
-   approved.
+   require. For a Dubai clinic: the regulator's licence number on
+   the account, titles that match each professional's licence, and
+   Arabic or English wording for any other language (details in the
+   compliance file healthcare-advertising [S55]). Prices, offers and
+   named treatments equal what was approved.
 3. Claims gate: no yield, return, rank or "guaranteed" line without
    the claims approver's written yes. Record who raised the line (a
    person who likes it) apart from who approves it (the person
    charged with saying no).
-4. Money gate: no page or message asks for a deposit to an account
-   other than the project's escrow account. An "expression of
-   interest" form collects contact details only until the
-   compliance pack's permit check says otherwise.
+4. Money gate: no page or message asks for a deposit or payment
+   the client's own approved route has not cleared. An enquiry form
+   collects contact details only until the compliance pack's permit
+   check says otherwise.
 5. Draft gate: work marked "not for publication" in the file name,
    the watermark and the folder goes ahead at once. Gates stop
    publishing, never preparation.
@@ -60,15 +68,15 @@ careful desk plans, not what a regulator promises.
 | Baseline, exports taken | 12 working days | Folder dated, before any change |
 | Access granted, verified | 14 working days | Each row read back |
 
-The permit line carries a buffer. The regulator's own page states a
-turnaround of one working day for the e-service [S55]; the desk plans
-five, because a query, a missing document or a payment step moves
-it. Write both numbers and label the five as judgment.
+The permit line carries a buffer. The regulator's own page lists a
+turnaround of three working days [S55]; the desk plans five,
+because a query, a missing document or a payment step moves it.
+Write both numbers and label the five as judgment.
 
 Holiday gap: list every public holiday and the Friday between the
 first teaser and the go-live date, and add the days to the buffer
-(count each; New Year's Day 2027 falls on a Friday). Write the gap as a line of
-the path, never as a footnote.
+(count each; New Year's Day 2027 falls on a Friday). Write the gap
+as a line of the path, never as a footnote.
 
 ## Step 3: move the wished date, in words
 
@@ -102,7 +110,7 @@ one item. Do not decide who signs.
   the domain moved to the client as registrant; the previous
   agency's removal done by the client; the agency at standard level,
   never owner.
-- A buyers' list from earlier projects is not opened. Ask its
+- A customer list from earlier work is not opened. Ask its
   purpose and whether consent covered this use; the client uploads or
   hashes it into the platform; the list waits until the processing
   note exists (see data protection at intake).

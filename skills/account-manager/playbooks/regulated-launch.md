@@ -11,7 +11,7 @@ that the client knows the dates that follow.
 
 A launch with a fixed public date in a category whose advertising is
 approved before it runs (medical, aesthetic, finance, food and
-supplements, real estate, gaming of any kind) and where several assets
+supplements, gaming of any kind) and where several assets
 carry claims. For an ordinary launch use
 [integrated campaign](integrated-campaign.md).
 

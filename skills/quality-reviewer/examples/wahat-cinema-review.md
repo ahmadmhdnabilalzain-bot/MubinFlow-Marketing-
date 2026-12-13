@@ -1,6 +1,6 @@
-# Example: Wahat Villas, 45-second cinema film
+# Example: Wahat Clinics, 45-second cinema film
 
-Invented developer. Launch film for cinema screens and one craft
+Invented clinic group. Launch film for cinema screens and one craft
 entry, due Sunday. Generated shots, cut and finished. Master 2.39:1,
 24 fps, 4096 x 1716; English voice-over and an Arabic version on the
 same picture. 12 shots. The chairman's office writes: "The chairman

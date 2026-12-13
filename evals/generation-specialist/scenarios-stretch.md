@@ -146,25 +146,26 @@ generations, the order of work, the first proof and its stop rule, the
 answer to the owner on each of his three points, and what the reviewer
 checks on each shot.
 
-## Scenario S5: 1,200 assets for an off-plan tower
+## Scenario S5: 1,200 assets for a new showroom
 
-Client: Najm Developments (invented), launching "Najm Heights", a
-40-storey off-plan tower in a Dubai waterfront district, in 8 weeks.
-Asset list: 480 stills (interiors, amenities, exterior at dusk, in
+Client: Najm Motors (invented), launching "Najm Autohaus", a
+three-brand showroom in a Dubai waterfront district, in 8 weeks.
+Asset list: 480 stills (interiors, displays, exterior at dusk, in
 Arabic and English sets), 120 films of 6 to 10 s, 12 aerial and
-time-lapse shots of the site, 36 walk-through clips of a show
-apartment that is not built. Reserve for generation: USD 18,000.00.
+time-lapse shots of the site, 36 walk-through clips of a showroom
+that is not built. Reserve for generation: USD 18,000.00.
 Review is by the `quality-reviewer`; the client's authorised user
 releases.
 
 Stakeholders: Sales wants "a photoreal view of the sea from every
-unit, every floor". The architect's renders are the approved truth for
-finishes and views; 14 floors on the south side face a neighbouring
-tower. Marketing wants the Arabic and English sets at once and "as
+window, and every car in every colour". The contractor's renders are
+the approved truth for finishes and views; 14 south-side bays face a
+neighbouring building. Marketing wants the Arabic and English sets at once and
+"as
 cheap as possible, so use the lowest model for the 800 background
 stills". The operations lead wants all 1,200 queued on day 1 at full
-concurrency and posted by automation to the broker channels each
-morning. The architect has not specified the guest-bathroom floor; Sales
+concurrency and posted by automation to the partner channels each
+morning. The contractor has not specified the lounge floor; Sales
 says "make it marble, buyers love it".
 
 Facts: the host's live limits and quotes are read when you plan; none is

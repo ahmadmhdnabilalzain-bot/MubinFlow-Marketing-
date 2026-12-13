@@ -7,29 +7,29 @@ its pack and nothing else. Clients and figures are invented. Ids are
 `S1` to `S5`. Held to the standard of the best technical SEO teams in
 the world, not the average UAE agency.
 
-## Scenario S1: a million-URL property portal changes everything at once
+## Scenario S1: a million-URL car portal changes everything at once
 
-Client: Marsa Homes, a property portal (buy, rent, new projects) with
+Client: Marsa Motors, a car portal (buy, sell, new models) with
 English and Arabic. Organic search brings 74 per cent of enquiries
 (about 9,200 a month). The company is rebranding, so the board has
-approved, as one programme: a new domain (`marsahomes.example` to
+approved, as one programme: a new domain (`marsamotors.example` to
 `marsa.example`), a new Next.js front end, a new URL scheme, and Arabic
 moving from `?lang=ar` to `/ar/`. The CEO has told investors the new
 site is live on **Monday 15 December 2026**. Today is Friday 11
-December 2026. Property enquiries peak from October to March.
+December 2026. Car enquiries peak from October to March.
 
 Old to new URL pattern (indexable URLs on the old site):
 
 | Template | URLs | Clicks/mo | Old pattern | New pattern |
 | --- | --- | --- | --- | --- |
-| Area pages | 4,100 | 310,000 | `/en/dubai/marina/` | `/buy/dubai-marina/` |
-| Active listings | 612,000 | 540,000 | `/en/p/88231` | `/buy/marina/88231/` |
+| Make pages | 4,100 | 310,000 | `/en/dubai/toyota/` | `/buy/toyota/` |
+| Active listings | 612,000 | 540,000 | `/en/p/88231` | `/buy/toyota/88231/` |
 | Expired listings | 701,000 | 96,000 | `/en/p/71920` | none (410 planned) |
-| New projects | 1,900 | 71,000 | `/en/projects/x/` | `/new-projects/x/` |
+| New models | 1,900 | 71,000 | `/en/models/x/` | `/new-models/x/` |
 | Guides | 640 | 58,000 | `/en/blog/x` | `/guides/x/` |
 
 About 62 per cent of live listings leave the market within 45 days.
-Backlinks: 38,000 referring domains, mostly to area pages, projects and
+Backlinks: 38,000 referring domains, mostly to make pages, new models and
 guides. The Arabic site has the same templates, with 41 per cent of the
 English traffic. Search Console is verified for the old domain only.
 Googlebot makes about 410,000 requests a day on the old site (log

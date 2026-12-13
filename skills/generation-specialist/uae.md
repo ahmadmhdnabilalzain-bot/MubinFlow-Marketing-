@@ -91,14 +91,14 @@ Procedure [judgment]:
   generation by name; an invented person is recorded for compliance review
   and marked in the plan (see people and consent).
 - Rulers, national figures, flags, emblems and religious subjects are not
-  generated; sector rules (health, finance, property, alcohol) hold the
+  generated; sector rules (health, finance, alcohol) hold the
   piece until the compliance review is recorded.
 - Healthcare in the Emirates: the regulator's approval before advertising and
   limits on before-and-after images and outcome claims bind a clinic piece
   (the fixture client Sahaab; see `compliance`). A generated before-and-after
   is never made [judgment].
-- Real estate and car pieces: a generated picture of a unit, a view or a
-  vehicle is a claim about the thing sold; the real photograph is the
+- Car pieces: a generated picture of a vehicle is a claim about the thing sold;
+  the real photograph is the
   source and a visualisation is labelled [judgment].
 - Provenance: Google's models mark every output with C2PA and SynthID [S3];
   keep every mark. Whether and how a piece is labelled as AI is decided by

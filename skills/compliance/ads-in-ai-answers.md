@@ -93,7 +93,7 @@ Destination and advertiser rules that bite UAE work [S127]
 1. Name the category. If it is alcohol, gambling, adult, political,
    government or drug-related, stop: OpenAI bars it [S127], and the
    Google and Microsoft rules were not read [unverified].
-2. If it is health, finance, legal, real estate or jobs, hold the item and ask
+2. If it is health, finance, legal or jobs, hold the item and ask
    the client in writing. OpenAI bars or gates these outside its named markets,
    and the UAE
    sector approvals still apply (see the sector files).

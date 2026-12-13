@@ -193,7 +193,6 @@ Frameworks:
 - [Craft standards](frameworks/craft-standards-awards.md): read to hold
   work to D&AD, Cannes Lions and Effie yardsticks and keep a credit log.
 - Sector craft, load the client's sector (a second if it straddles two):
-  [real estate](frameworks/sector-real-estate.md),
   [government](frameworks/sector-government.md),
   [luxury](frameworks/sector-luxury.md),
   [hospitality](frameworks/sector-hospitality.md),

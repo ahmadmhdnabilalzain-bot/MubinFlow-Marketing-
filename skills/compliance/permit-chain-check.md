@@ -21,7 +21,7 @@ the sheet with the licence record (see
      decides what the client may ask or advertise; the agency's own
      rules do.
    - Sector licence or approval where the sector file asks for one
-     (clinic, property, finance, food, education). Number on file.
+     (clinic, finance, food, education). Number on file.
    - Where it is recorded: the client file, and the licence record.
 2. Agency
    - The agency's own trade licence names media or advertising

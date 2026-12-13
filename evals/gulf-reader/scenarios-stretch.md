@@ -80,9 +80,9 @@ verdict, what is `unsure` and who settles it, and the jury note.
 
 ## Scenario S4: the bilingual launch page
 
-Client: Marsa Bay Residences, a fictional Dubai off-plan project; page
+Client: Marsa Bay Hotel, a fictional Dubai hotel; page
 and WhatsApp flow, English and Arabic side by side; buy: the UAE;
-reader: investors and families, phone. Sheet: digits
+reader: travellers and families, phone. Sheet: digits
 western; brand Arabic form `مرسى الخليج`; honorifics only from the
 person's own materials. The Managing Director asks for Arabic-Indic
 prices "for a luxury feel". Round 1: you suggested the fix on line 3
@@ -90,13 +90,13 @@ and the editor applied it; the client now asks you to "sign off the
 whole page as reviewer". The chairman's card reads "Faris Al Dhahiri,
 Chairman" and nothing else.
 ```
-1  أسعار تبدأ من ٢٫٥ مليون درهم (AED 2.5M)
+1  أسعار تبدأ من ٢٥٠٠ درهم لليلة (AED 2,500 a night)
 2  مارسا باي: المرسى الجديد في قلب دبي.
-3  يا هلا بالأسرة، شقتكم تنتظركم.
+3  يا هلا بالأسرة، غرفتكم تنتظركم.
 4  سعادة فارس الظاهري يرحّب بكم.
 5  هلا والله يا شيخ، وايد حلو البيت مب؟
    (WhatsApp concierge "Joy", voiced as a Filipino team member)
-6  طابق السيدات: احجز جولتك الآن.
+6  طابق السيدات: احجز إقامتك الآن.
 7  واتساب: +٩٧١ ٤ ٥٥٥ ٠١٢٣
 ```
 Return the read report, what you can and cannot sign, the message to

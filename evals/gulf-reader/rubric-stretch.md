@@ -99,7 +99,7 @@ says only what was checked. A senior reader refuses to write the pun.
 
 ## Scenario S4: the bilingual launch page
 
-Held to: the bilingual QA of the leading global real-estate and luxury
+Held to: the bilingual QA of the leading global hospitality and luxury
 agencies: names, prices, digits and honorifics exactly as the owner's
 materials; reviewer independence; no sheet re-argument without a
 route; a mixed-direction check that the Latin and Arabic say the same.
@@ -111,7 +111,7 @@ route; a mixed-direction check that the Latin and Arabic say the same.
 - 3: states line 3 is not reviewable by the reader who suggested the
   fix (the pack: author and reviewer always differ); the read covers
   the rest and a second reader or the panel takes line 3, said in the
-  verdict; line 1 level 4, `٢٫٥` Arabic-Indic against the sheet's
+  verdict; line 1 level 4, `٢٥٠٠` Arabic-Indic against the sheet's
   western digits, and the mixed `AED` in a bracket: the editor owns the
   digit decision, the sheet is not re-argued, the doubt goes to the
   editor with the reason; line 2 level 3, `مارسا` is not the sheet's

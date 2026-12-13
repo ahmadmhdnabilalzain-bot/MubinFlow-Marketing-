@@ -617,24 +617,6 @@
 - tier: P
 - supports: seven languages; density and rate correlate negatively
 
-## S91
-- title: Emaar Properties home page: new launches
-- publisher: Emaar Properties
-- url: https://www.emaar.com/en/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: communities, release counts, units available
-
-## S92
-- title: Aldar home page
-- publisher: Aldar Properties
-- url: https://www.aldar.com/en
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: Live Life to the Fullest line; villas, apartments, offices
-
 ## S93
 - title: The UAE Government
 - publisher: u.ae, the official platform of the UAE Government
@@ -916,15 +898,6 @@
 - supports: partner must approve the tag; creators paid off platform;
   affiliate content takes the label
 
-## S130
-- title: RERA Circular 02-2025, compliance with Law 8 of 2007 on marketing
-- publisher: Dubai Land Department (RERA)
-- url: https://dubailand.gov.ae/media/ekpflxkw/compliance-with-law-no-8-of-2007-regarding-the-marketing-of-real-estate-projects.pdf
-- published: 2025-03-19
-- retrieved: 2026-12-11
-- tier: P
-- supports: no marketing before registration, escrow, permit; read by
-  the compliance pack 2026-12-06, not re-read here
 ## S131
 - title: Ramadan 2026 marketing viewing trends
 - publisher: Think with Google

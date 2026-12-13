@@ -42,9 +42,9 @@ routing from "Route".
 
 ## Worked case (invented)
 
-Hilal Villas' page says "free consultation" in the hero, the form asks
-for a booking deposit, and the terms call it refundable after a site
-visit. Hero against form: hidden condition. The Arabic page omits the
+Hilal Dental's page says "free consultation" in the hero, the form asks
+for a booking deposit, and the terms call it refundable after the
+consultation. Hero against form: hidden condition. The Arabic page omits the
 deposit line: contradiction between languages. "Only 10 slots left"
 appears with no calendar behind it: no record. "4.9 from 2,000 reviews"
 against a profile showing 4.4 from 212: contradiction with the record.

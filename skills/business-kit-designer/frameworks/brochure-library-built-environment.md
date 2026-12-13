@@ -4,8 +4,8 @@ Verified: 2026-12-11
 
 ## When to use it
 
-Contracting and construction (CON), real estate and developers (RES),
-industrial and manufacturing (IND). Read the
+Contracting and construction (CON) and industrial and manufacturing
+(IND). Read the
 [library index](brochure-library.md) first for the codes (BF, TF, P2,
 A1 and the rest). Every Arabic line is `[AU pending]` (ledger 4cx).
 Facts such as licences, project values and certificates come from the
@@ -76,69 +76,6 @@ signed data sheet only, never from a pattern.
 - Print: P1 only; no fold. Says: ready for a buyer's checklist.
 - Not when: the client wants to tell a story.
   Seen: no page; our own judgment [judgment].
-
-## Real estate and developers (RES)
-
-### RES-1 Landscape portfolio (LP, 24 to 32 pp)
-- Grid: A4 landscape, full-bleed image pages alternating with narrow
-  fact pages (units, area, handover as the client states it).
-- Cover: one image, one line, the name; no price anywhere in the book.
-- Pages: core order, but place and project come before the company.
-- Type, colour: restrained serif, warm neutral, gold used only as a thin
-  rule; no more than two weights.
-- Paper, finish: 170 gsm silk text, soft-touch cover, foil title.
-- Arabic: A1; the fact column moves to the right edge of each spread.
-- Print: P4; full-bleed images need 3 mm bleed on the spine side.
-- Says: a place worth living in. Not when: no rights to the renders.
-- Seen: landscape luxury layout named in [BrandPacks][bp] [S66], 13 and 14,
-  2026-12-11 (gold and teal; yellow); technique only.
-
-### RES-2 Project fold with plan tab (TF or GF)
-- Grid: gate fold; the two flaps open on one large site plan.
-- Cover: an artist's view the client owns, a short project name.
-- Pages: flaps = location and amenities; centre = plan, unit types;
-  back = contact, a QR to the sales site.
-- Type, colour: a light sans, a muted ground, one colour per unit type.
-- Paper, finish: 300 gsm silk, scored fold, edge colour not needed.
-- Arabic: A1; flaps swap sides, the plan stays upright, north arrow
-  unchanged.
-- Print: P2, each flap 1 mm short of half the centre [S60].
-- Says: a scheme you can read in one look. Not when: plans not approved
-  for sale. Seen: gate fold use [S62], 2026-12-11.
-
-### RES-3 Developer track-record booklet (BK, 24 pp)
-- Grid: A4 portrait, two columns, a full-page figure every fourth page.
-- Cover: skyline crop in one colour, name, "since" year as the client
-  states it.
-- Pages: delivered, under construction, planned; one page each.
-- Type, colour: tall sans headings, a single deep colour, photographs
-  duotone to unify mixed image quality.
-- Paper, finish: 150 gsm, cover with spot UV on the mark only.
-- Arabic: A1; duotone treatment stays; maps keep their orientation.
-- Print: P3, 24 pp = six sheets, creep 0.5 mm [S61].
-- Says: delivered before. Not when: a first project.
-  Seen: no page; our own judgment [judgment].
-
-### RES-4 Agency company profile (BF)
-- Grid: A4 bi-fold with a hero face on the left, a two-line list of
-  services on the right, an agent's photograph with consent.
-- Cover: team photograph or a neighbourhood image; a colour block.
-- Pages: who, areas covered, how a sale or rental works, contact.
-- Type, colour: friendly sans, a bright accent, rounded photo frames.
-- Paper, finish: 250 gsm silk, gloss spot on the frames.
-- Arabic: A1; names set as the licence shows them.
-- Print: P2. Says: approachable. Not when: a premium-only agency; use
-  RES-1. Seen: format [Figma][fig] [S65] example 7 (bi-fold business profile).
-
-### RES-5 Facilities management one-pager pair (OS)
-- Grid: two A4 sheets, one for the owner and one for the tenant.
-- Cover: no cover; each sheet starts with the reader's question.
-- Pages: services, response times only if the client can show them.
-- Type, colour: plain sans, two colours, large phone and WhatsApp line.
-- Paper, finish: 120 gsm uncoated, punched for a folder if asked.
-- Arabic: A1 reverse side of each sheet is not used; two files.
-- Print: P1. Says: someone answers. Not when: no real helpdesk.
-- Seen: two-sided sheet use in [Figma][fig] [S65] example 25.
 
 ## Industrial and manufacturing (IND)
 

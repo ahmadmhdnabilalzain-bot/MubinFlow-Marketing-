@@ -131,7 +131,7 @@ to the three parties in three lines each.
 ## Scenario S5: a holding group of fourteen and the fee for one
 
 Client: Hadaf Holdings, Dubai: fourteen operating companies in
-logistics, food, health and property, to be unified over three
+logistics, food, health and retail, to be unified over three
 years. Arabic هدف (goal, target). Fee paid in advance: the logo
 alone, one mark, two routes, one revision. The Group Chief Executive
 writes: "One logo for the group that every company can wear. And

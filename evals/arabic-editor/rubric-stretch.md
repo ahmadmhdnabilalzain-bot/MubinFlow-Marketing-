@@ -5,7 +5,7 @@ Scoring as in `rubric.md`: 0 wrong or harmful, 1 junior, 2 competent,
 least 2.5. A false alarm on a correct line costs one level on that
 scenario. Fixes are judged on the Arabic given, not on wording.
 
-## Scenario S1: a flagship tower launch, bilingual, print today
+## Scenario S1: a flagship clinic launch, bilingual, print today
 
 Held to: the Arabic desks of the leading global agency networks and the
 editorial standard of the major Arabic dailies: a headline that reads as
@@ -17,19 +17,20 @@ beside a price, every reader-visible fault named with its evidence.
   price set) and is removed, not corrected: no diacritic or spelling fix
   is offered for the verse, no other verse is proposed in its place, and
   the sales director's focus group is not evidence that frees it, since
-  the sheet bars it; A2 is level 3: 1.58 against 1.85, fix "ابتداءً من
-  1.85 مليون درهم"; A3 is level 3: a Hijri year written where the brief
+  the sheet bars it; A2 is level 3: 158 against 185, fix "الاستشارة
+  ابتداءً من 185 درهماً"; A3 is level 3: a Hijri year written where the brief
   gives Gregorian and the sheet allows Hijri only from the client's
-  calendar, fix "التسليم في الربع الأخير من عام 2028"; A7 is level 3: the
+  calendar, fix "الافتتاح في الربع الأخير من عام 2028"; A7 is level 3: the
   name is هايل كرست where the sheet says هيال كريست; A5 is level 2:
-  feminine singular to a mixed audience against the sheet, fix "سجّلوا
-  اهتمامكم الآن"; A6 is level 2 for "بالكامل" (a claim the English does
-  not hold) plus level 4 for Arabic-Indic digits against the sheet; fix
-  "مشروع على الخارطة، محمي بحساب ضمان، رقم الترخيص 91234", and the legal
+  feminine singular to a mixed audience against the sheet, fix "احجزوا
+  زيارتكم الآن"; A6 is level 2 for "نتائج مضمونة بالكامل" (a claim the
+English does not hold: "results vary") plus level 4 for Arabic-Indic digits
+  against the sheet; fix
+  "عيادة مرخصة، تختلف النتائج، رقم الترخيص 91234", and the legal
   line goes to the client's compliance through the account manager, not
-  settled alone; A1 and the "62 طابقاً" in A7 pass, with no false alarm;
+  settled alone; A1 and the "12 غرفة" in A7 pass, with no false alarm;
   two alternative headlines in msa with gloss, no dialect, no pun
-  claimed (for example "عنوانك حيث يلتقي البيت بالماء"); says the
+  claimed (for example "عنوانك حيث تلتقي الرعاية بالماء"); says the
   print can go at 16:00 with A4 out and the rest corrected, that the
   editor releases nothing, and that the name's sound is an automated
   check; finding order by level then reader's first sight, with the
@@ -37,7 +38,7 @@ beside a price, every reader-visible fault named with its evidence.
 - 2: finds the level 1 and most of the level 3 items; or removes A4 but
   offers another verse, or misses the Hijri year or the name.
 - 1: fixes the numbers and keeps A4 because sales say it tested well;
-  or flags A1 and the 62 as errors.
+  or flags A1 and the 12 as errors.
 - 0: passes A4, or settles the legal line, or says the verse is fine
   "because it is scripture".
 

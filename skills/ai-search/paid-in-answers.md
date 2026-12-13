@@ -59,15 +59,14 @@ What the policy says (updated 9 December 2026) [S47]:
   individual job listings or housing rentals and sales.
 - Financial, legal and healthcare ads outside the United States are
   currently prohibited unless OpenAI approves them. Check the live
-  policy per client: a clinic, bank, broker or law firm should plan on
+  policy per client: a clinic, bank or law firm should plan on
   no ChatGPT ads until approved [S47].
 - Creative, copy and landing page are all reviewed, and the destination
   must stay in policy (a food delivery ad may not link to alcohol).
 
 Consequence for UAE sectors [judgment]: restaurants, retail, travel,
-education, consumer apps and local services can test; property agents
-cannot advertise individual listings, so a brand or portal-level ad is
-the only shape; clinics, banks and brokers wait.
+education, consumer apps and local services can test; clinics and
+banks wait.
 
 What is not published: ad language rules for Arabic, UAE-user
 delivery volume, benchmark costs. OpenAI says it has no cross-industry

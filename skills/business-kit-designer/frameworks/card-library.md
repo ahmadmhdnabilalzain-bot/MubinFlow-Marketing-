@@ -21,12 +21,12 @@ as a design.
 - [Shops, food and personal care](card-library-commerce.md): retail and
   online shops, food and cafe, beauty and wellness, fitness and
   coaching (20 patterns).
-- [Studios, property, services, tech](card-library-studios-and-services.md):
-  creative studios, property and advisory, home and field services,
+- [Studios, advisory, services, tech](card-library-studios-and-services.md):
+  creative studios, advisory, home and field services,
   technology, eco brands (25 patterns).
 
 Ids: C contracting, H health, O hospitality, P professional services,
-T trade, R retail, F food, B beauty, G fitness, D studios, A property,
+T trade, R retail, F food, B beauty, G fitness, D studios, A advisory,
 M field services, K technology, E eco.
 
 ## How to use a pattern

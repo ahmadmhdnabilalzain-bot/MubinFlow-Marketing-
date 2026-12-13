@@ -74,7 +74,7 @@ open the live policy for each placement.
 - [ ] No banned absolute wording in healthcare copy [S67].
 - [ ] Tax or finance: no outcome promise; rates and dates checked and
       dated; managing partner approved.
-- [ ] Real estate, education, food and other approval-needed sectors:
+- [ ] Education, food and other approval-needed sectors:
       permit confirmed with the client.
 
 ## Culture and symbols

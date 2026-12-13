@@ -86,7 +86,7 @@ headings and one real paragraph in each language.
   profile: name what works in it as a technique, find the nearest
   study, and build your own. A studied or supplied design is never
   rebuilt.
-- A regulated sector (health, finance, legal, property, education):
+- A regulated sector (health, finance, legal, education):
   the direction may be as bold as any other in form; it is the
   claims and pictures that are governed. Route those through
   `compliance`, not the idea.

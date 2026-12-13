@@ -116,7 +116,7 @@ permits file).
   without it.
 - Creator content makes a claim the client cannot back: do not
   authorise; send back for a re-film.
-- A health, finance or property client: the claim must carry the
+- A health or finance client: the claim must carry the
   client expert's approval on record before authorisation
   ([regulated ads](../frameworks/regulated-ads-routing.md)).
 - Fatigue: a creator ad that is stable in week 1 and falls 30% in

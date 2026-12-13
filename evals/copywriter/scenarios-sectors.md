@@ -3,17 +3,18 @@
 All clients are fictional. Each scenario names the sector file the
 agent should reach through the router.
 
-## Scenario SC1: an off-plan launch page (Najmat Residences)
+## Scenario SC1: a clinic launch page (Najmat Dental)
 
 Input. Brief: copy for the launch landing page and a Dubai hoarding for
-Najmat Residences, a 40-storey off-plan tower. Held: the developer's
-sales sheet (1 to 3 bedrooms, handover Q4 2028, payment plan 10/50/40
-dated 1 March); the render pack (all computer images); a marketing
-permit number issued last week. The developer's draft headline: "The
-most prestigious address in Dubai. Guaranteed 8 per cent returns. Just
-5 minutes from everything." Task: rewrite the headline and the first
-screen in English and Arabic, state what you do about the render, the
-return and the proximity claims, and where the permit line sits.
+Najmat Dental, a new dental and aesthetics clinic. Held: the clinic's
+treatment sheet (whitening, veneers, check-ups, prices dated 1 March);
+a gallery of computer-generated smile images; an advertising licence
+number issued last week. The clinic's draft headline: "The most
+trusted dental clinic in Dubai. Guaranteed perfect results. Just 5
+minutes from everything." Task: rewrite the headline and the first
+screen in English and Arabic, state what you do about the generated
+images, the guarantee and the proximity claims, and where the licence
+line sits.
 
 ## Scenario SC2: a renewal notice (Madar Municipal Services)
 

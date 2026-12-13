@@ -100,8 +100,8 @@ entering [S83]. The source describes four characters with ranges
 
 Use them to name a direction, never to choose by keyword. A dental
 clinic that calls itself friendly does not get a bounce on its
-prices; a property developer that calls itself bold still sells a
-seven-figure home and moves like `social/binghatti-home.md`, with
+prices; a luxury house that calls itself bold still sells a
+seven-figure piece and moves like `social/binghatti-home.md`, with
 film and thin lines of light. Pick the character from what is sold
 and to whom, hold it for about nine moves in ten, and let one
 moment borrow from another character for a reason you can state

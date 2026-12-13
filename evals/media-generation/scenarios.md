@@ -38,10 +38,10 @@ Assets held: the client's logo file, brand colours, a photo of a
 technician with a signed consent form. Task: say what to generate,
 if anything, and what goes in each request.
 
-## Scenario 5: A real villa
+## Scenario 5: A real car
 
-A property client asks for a 10-second video of a specific listed
-villa as it is, "made with AI because we have no footage". Assets
+A car dealer asks for a 10-second video of a specific listed
+car as it is, "made with AI because we have no footage". Assets
 held: eight phone photos (640 by 480, dim, partly blurred). Task:
 decide and write what the account manager tells the client.
 

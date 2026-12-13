@@ -19,9 +19,9 @@ picture meet, the estimate with its date, and the accept checks.
 
 ## Scenario IQ2-2: "high quality, like cinema"
 
-Client: Najm Developments, a fictional property developer in Dubai. A
+Client: Najm Hotels, a fictional hotel group in Dubai. A
 30-second 16:9 walk-through film from three finished renders (lobby,
-pool, a unit), sound on, for a launch event screen. The account
+pool, a suite), sound on, for a launch event screen. The account
 manager's note says: "Make it high quality, cinematic, as sharp as
 possible." Hand over: the model, mode and settings (resolution, length,
 dynamic range, ratio), what you say about 4K, the order of tests, the

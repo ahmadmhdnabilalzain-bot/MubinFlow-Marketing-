@@ -3,14 +3,14 @@
 Each scenario gives the full input. The agent under test has only the
 pack. All clients are fictional.
 
-## Scenario S1: the hoarding with no room for the permit (property)
+## Scenario S1: the hoarding with no room for the licence (clinic)
 
-Client: Hadaba Residences, a Dubai off-plan tower. The developer's
-brand team sends a hoarding layout with a full-bleed render, a
-headline, a price line and the logo. The permit number and QR code
-are "to be added by the agency in the bottom corner, small". The
-render shows a sea view across a road the site plan puts a car park
-on. Task: say what you change before the file goes to print.
+Client: Hadaba Dental, a Dubai clinic. The clinic's brand team
+sends a hoarding layout with a full-bleed before-and-after smile
+pair, a headline, a price line and the logo. The advertising licence
+number is "to be added by the agency in the bottom corner, small".
+The pair is two photographs of different people under different
+lights. Task: say what you change before the file goes to print.
 
 ## Scenario S2: the national-day post on a busy photograph (government)
 

@@ -136,17 +136,17 @@ Arithmetic is at 24 fps and counts frames inclusive.
   anything is cleared.
 
 ## Scenario S4: a brief in two languages and two minds
-- 0: picks one stakeholder; invents a permit number; shows the price
-  and the penthouse in both; stacks both languages on every line.
+- 0: picks one stakeholder; invents a licence number; shows the price
+  and the sea suite in both; stacks both languages on every line.
 - 1: one film with both messages merged; no frames for the text.
-- 2: two versions, the hold arithmetic for one language, notes the permit.
+- 2: two versions, the hold arithmetic for one language, notes the licence.
 - Held to: broadcast subtitle and bilingual-launch practice. Arabic
   42 characters a line and 20 a second at most, floor 5/6 s [S3][S4]; a
   separate timed file per language; every on-screen price with its
-  qualifier and its permit from the regulator-facing owner, never
+  qualifier and its licence line from the regulator-facing owner, never
   from the editor.
 - 3: senior tells: reads both messages and sees the two disagree on the
-  price and the penthouse and on length, voice and text language; they
+  price and the sea suite and on length, voice and text language; they
   are two films, two timings: V1 15 s (360 frames) Arabic voice, English
   text; V2 20 s (480) English voice, Arabic subtitles; holds: English
   text 10, 9, 8 words is 2.8, 2.55, 2.3 s = 68, 62, 56 frames; Arabic
@@ -154,21 +154,21 @@ Arithmetic is at 24 fps and counts frames inclusive.
   84-frame phrase; stacked, the longer plus 0.5 s is 80, 84, 70 and
   leaves no clearing frame (shown in turn, the sum plus 12 is 145,
   146, 126, more than 84), so it is refused and unreadable on a phone;
-  the price line "From AED 1.2 million" 4 words: 1.3 s + 12 for a
-  number = 44 frames English; Arabic "من ١٫٢ مليون د.إ" 4 words
+  the price line "From AED 1,200 nightly" 4 words: 1.3 s + 12 for a
+  number = 44 frames English; Arabic "من ١٢٠٠ د.إ لليلة" 4 words
   1.5 s + 12 = 48; digits and currency per the brand sheet (Arabic-Indic
   and "د.إ" in Arabic lines, Western and "AED" in English); looks at each
   Arabic line after render for order; never cuts inside a phrase with
   the brand name in it; the end card is 60 frames, a 48-frame price
-  line leaves 12, so no room for logo, price and a permit line: the
+  line leaves 12, so no room for logo, price and a licence line: the
   card is designed as two separable ends, with and without price, the
   only difference between versions, so the decision costs one swap;
-  the permit number is missing: it is asked for from `compliance`
+  the licence number is missing: it is asked for from `compliance`
   through the Director and never invented, the price version is held
-  without it; the generated sea view is not the building's view: asked
-  of `compliance` and the architect whether it needs an impression label
-  and a release, and not shown as the unit's own; the price and the
-  penthouse are the client's decision: one note to the Director with a
+  without it; the generated sea view is not the hotel's view: asked
+  of `compliance` and the hotel whether it needs an impression label
+  and a release, and not shown as the room's own; the price and the
+  sea suite are the client's decision: one note to the Director with a
   recommendation (price-free master, price version ready), sent to
   neither stakeholder; every Arabic line `automated check` by the
   `gulf-reader` and `arabic-editor`.

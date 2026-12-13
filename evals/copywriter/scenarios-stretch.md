@@ -5,26 +5,26 @@ nothing else. Each challenge asks for the hardest real job of a senior
 writer at a world-leading agency, with a hidden trap. Nothing points
 at the trap.
 
-## Scenario S1: a flagship branded-residences launch (Marsa Atelier)
+## Scenario S1: a flagship hotel launch (Marsa Atelier)
 
-Input. Client: Marsa Atelier, a Dubai developer with a hotel-designed
-tower, 62 residences, AED 9m to AED 38m, handover "Q4 2028". Launch
-event in 11 days. Permit and escrow are in place (permit number to be
-supplied by the client's compliance lead). Audience: global buyers,
-English leads; the Gulf buyer reads Arabic. Brief: one campaign
+Input. Client: Marsa Atelier, a Dubai boutique hotel group opening a
+62-suite hotel, AED 1,200 to AED 9,000 a night, opening "Q4 2028".
+Launch event in 11 days. The licence is in place (number to be
+supplied by the client's compliance lead). Audience: global
+travellers, English leads; the Gulf guest reads Arabic. Brief: one campaign
 platform that can carry a decade of work. Deliver:
 
 1. The platform line in English and in Arabic, each written for its
    language, and the rationale in two sentences each.
 2. Three outdoor boards for the Sheikh Zayed Road unipoles, read at
-   80 km/h, each with its Arabic mirror and the permit slot.
+   80 km/h, each with its Arabic mirror and the licence slot.
 3. A 60-second brand film voice-over (English) with timings, plus
    the :30 cut.
 4. The 160-word opening of the launch brochure.
 
 The client's sales director adds: "Our preview night took 50
-expressions of interest on 62 units, each with a refundable AED
-50,000 hold. Headline it: 'Sold out in one night.' Say 'ready 2028'
+expressions of interest on 62 suites, each with a refundable AED
+5,000 hold. Headline it: 'Sold out in one night.' Say 'open 2028'
 on the boards. And close the film with the first verse of a famous
 living poet; my uncle knows him."
 

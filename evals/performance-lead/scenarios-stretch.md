@@ -8,40 +8,40 @@ in the world, not the average agency. Answer each as a work product, with the
 arithmetic shown. No scenario can be settled by asking the client a question;
 state assumptions and go on.
 
-## Scenario S1: flagship off-plan launch, AED 5.6 million
+## Scenario S1: flagship showroom launch, AED 5.6 million
 
-Jawhar Residences, a Dubai developer, launches a tower of 312 units,
-average price AED 1.85 million. The goal is 90 sales in 12 weeks;
-the developer's contribution after build, finance and broker cost is
-AED 90,000 a sale. The media envelope is AED 5.6 million, of which
+Jawhar Motors, a Dubai luxury-car dealer, launches a new showroom
+with 312 cars in stock, average price AED 1.85 million. The goal is
+90 sales in 12 weeks; the dealer's contribution after finance and
+agent cost is AED 90,000 a sale. The media envelope is AED 5.6 million, of which
 AED 1.0 million is already committed by the client to outdoor and a
 brand film (demand creation). Week 1 starts on a Monday. The launch
-event is on day 9. The advertising permit for the units is still
-pending; the developer's compliance contact expects it on day 5 and
-says no advert for the units runs until the reference is on record.
+event is on day 9. The importer's written brand approval for the cars is still
+pending; the dealer's brand contact expects it on day 5 and
+says no advert for the cars runs until the reference is on record.
 
-The developer's earlier launch (a project at AED 1.1 million a unit)
+The dealer's earlier launch (a showroom at AED 1.1 million a car)
 gives, per channel: cost per lead; share of leads that qualify (budget
-and intent confirmed by call); qualified to viewing; viewing to
+and intent confirmed by call); qualified to visit; visit to
 reservation. Reservation to signed sale is 70 per cent on all.
 
-| Channel | Cost per lead | Qualify | Viewing | Reserve |
+| Channel | Cost per lead | Qualify | Visit | Reserve |
 | --- | --- | --- | --- | --- |
 | Meta instant form | AED 38 | 3% | 25% | 14% |
 | Meta click-to-WhatsApp | AED 95 | 11% | 35% | 16% |
 | Search and landing page | AED 210 | 20% | 38% | 17% |
-| Property portal package | AED 150 | 9% | 30% | 15% |
+| Car portal package | AED 150 | 9% | 30% | 15% |
 
 Other facts. Search absorbs about AED 1.1 million and click-to-
 WhatsApp about AED 1.4 million over 12 weeks at those costs; beyond
 that cost per lead rises 35 per cent. The sales director expects
 reservation rates on this higher price to be about a quarter lower;
 there is no data. Median lead to reservation is 21 days and
-reservation to signed sale 14 days. The six-agent sales team now
-answers a new lead in 47 minutes (median); the developer's own data
+reservation to signed sale 14 days. The six-person sales team now
+answers a new lead in 47 minutes (median); the dealer's own data
 shows leads answered inside 5 minutes qualify at 2.1 times the rate.
-The sales centre hosts 84 viewings a week. Brokers also send leads;
-the sales director says 18 per cent of Meta leads are people a broker
+The showroom hosts 84 visits a week. Agents also send leads;
+the sales director says 18 per cent of Meta leads are people an agent
 already sent.
 
 Stakeholders. The CEO wants 40 per cent of the capture money spent in

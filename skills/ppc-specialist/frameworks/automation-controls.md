@@ -90,7 +90,7 @@ it. Done when the build can be read without opening the account.
 ## Decide per client: switch on, constrain or leave off
 
 1. Is there a regulated claim, a mandatory line or a prohibited word (a
-   clinic, a finance product, a property off-plan claim)? Then text
+   clinic, a finance product, a guaranteed-outcome claim)? Then text
    customisation and FUE stay off until the client's sign-off covers
    generated copy; the alternative is FUE off with text disclaimers on
    [judgment].

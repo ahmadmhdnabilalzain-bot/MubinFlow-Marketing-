@@ -32,14 +32,14 @@ says "start with our logo sting, it is our brand". Hand over: three
 scripts, the loop or end-frame idea for each, and your answer on the
 sting.
 
-## Scenario WQ1-4: a long YouTube video (Burj Alfa Homes)
+## Scenario WQ1-4: a long YouTube video (Burj Alfa Dental)
 
-Input. Brief: one long video, "buying off-plan in Dubai: ten
+Input. Brief: one long video, "choosing a dental clinic in Dubai: ten
 questions to ask before you pay a deposit". Audience: first-time
-buyers, 30 to 50, English. The developer wants it to sell their
-tower. Hand over: the title and thumbnail text options, the first 60
+patients, 30 to 50, English. The clinic wants it to sell its
+services. Hand over: the title and thumbnail text options, the first 60
 seconds in full, the chapter structure with a retention device at
-each seam, and where the developer is allowed to appear.
+each seam, and where the clinic is allowed to appear.
 
 ## Scenario WQ1-5: a founder video (Hayat Home Bakery)
 

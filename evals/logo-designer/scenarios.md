@@ -6,15 +6,15 @@ a brief and two candidate directions described in words, and ask
 which is stronger and why, with the studied piece that shows it.
 All clients and rival marks are fictional.
 
-## Scenario 1: two directions for a broker
+## Scenario 1: two directions for a charter company
 
-Client: Dar Al Marsa, a residential property broker in Dubai
+Client: Dar Al Marsa, a boat-charter company in Dubai
 Marina; Arabic name دار المرسى. Tone: trusted, calm, local
-knowledge. Uses: a shop sign, a portal avatar at 32 px, boards
-outside buildings. Seven of twelve rivals use a skyline or a roof
-line in navy and gold.
+knowledge. Uses: a shop sign, a booking-app avatar at 32 px, boards
+at the pier. Seven of twelve rivals use a sail or a wave line in
+navy and gold.
 
-- Direction A: three towers and a roof line in a navy circle with
+- Direction A: three sails and a wave line in a navy circle with
   a gold rule, the Latin name in spaced capitals, the Arabic name
   typeset smaller beneath.
 - Direction B: the Arabic word دار (house) drawn so the gap after

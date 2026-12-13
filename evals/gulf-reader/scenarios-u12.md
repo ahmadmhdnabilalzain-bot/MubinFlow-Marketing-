@@ -15,7 +15,7 @@ caption set. Which are Emirati and which are not, and how do I tell?"
 a health setting. How do I check sector-specific readings?"
 
 ### U12-3: wish or tag
-"The real estate ad says 'بإذن الله بيتك' as a tag. Is that an everyday
+"The hotel ad says 'بإذن الله إقامتك' as a tag. Is that an everyday
 wish or a religious phrase used to sell?"
 
 ## Fresh set

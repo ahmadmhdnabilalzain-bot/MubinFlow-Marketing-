@@ -9,16 +9,6 @@
 - supports: private-sector Ramadan hours cut by two hours a day; flexible or
   remote work allowed
 
-## S2
-- title: Real Estate Ad Permit
-- publisher: Dubai Land Department
-- url: https://dubailand.gov.ae/en/eservices/real-estate-ad-permit/
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: Trakheesi permit scope, one working day completion, fees, broker
-  documents
-
 ## S3
 - title: Issue License / Renew License for a Health Advertisement
 - publisher: Ministry of Health and Prevention (UAE)

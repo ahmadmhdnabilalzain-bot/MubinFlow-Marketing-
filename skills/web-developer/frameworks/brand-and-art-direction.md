@@ -39,7 +39,7 @@ Verified: 2026-12-10
    line height and a slightly larger size, since Arabic at the same
    point size looks smaller than Latin. [judgment]
 5. **Set imagery rules:** subject, crop, treatment, and what never
-   appears. Healthcare, finance and real estate have claim limits;
+   appears. Healthcare and finance have claim limits;
    see [compliance](../../compliance/SKILL.md).
 6. **Brief iconography** (below), then review what comes back.
 7. **Write the digital story of each page:** the one promise in the

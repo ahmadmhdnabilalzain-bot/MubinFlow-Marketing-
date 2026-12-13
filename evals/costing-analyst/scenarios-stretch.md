@@ -8,8 +8,8 @@ fictional. The Managing Director writes in English.
 
 ## Scenario S1: the three-month flagship launch
 
-Wadi Crest Residences, a fictional off-plan developer, launches a
-tower in three months. The Managing Director asks for one costed
+Wadi Crest Hotel, a fictional hotel group, opens a hotel in
+three months. The Managing Director asks for one costed
 package, a sheet for each month, and a price the owner can sign this
 week. Rate card as in the pack; USD 1 = AED 3.6725; 1080p unless a
 line below says otherwise; Arabic and English throughout; three

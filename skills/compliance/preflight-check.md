@@ -23,7 +23,7 @@ not become a note for later.
   zone, or financial free zone (DIFC, ADGM)? Read
   [the map](map-of-regulators.md). Done when the regime is named.
 - Is the client's activity regulated by a sector authority (health,
-  finance, real estate, education, food, gaming, tobacco)? Done when
+  finance, education, food, gaming, tobacco)? Done when
   the authority and the licence evidence are on file, or the answer
   is "none, general trade".
 - Who is the audience: UAE residents or someone outside the UAE? Done
@@ -35,14 +35,14 @@ not become a note for later.
 - Does the item touch a restricted category? Read
   [restricted categories](restricted-categories.md). If yes and no
   written permission from a named person exists, stop.
-- Sector content (health, property, finance, education, food,
+- Sector content (health, finance, education, food,
   cosmetics)? Open the matching file and list the approvals it
   demands. Done when each approval is attached or marked missing.
 
 ## Gate 3: permits and approvals
 
 - Does the item need a permit: advertiser or creator permit, sales
-  promotion or raffle permit, real-estate advertising permit,
+  promotion or raffle permit,
   health-ad approval, regulator pre-approval? See
   [permits](advertiser-and-creator-permits.md) and
   [promotions](promotions-and-competitions.md).

@@ -5,26 +5,26 @@ Each challenge gives the agent its full input. The agent has only the
 holiday, so work starts Monday 4 January) unless stated. All clients are
 invented. Times are Gulf time. Figures in AED exclude VAT unless stated.
 
-## Scenario S1: a flagship launch that does not fit (Sadaf Developments)
+## Scenario S1: a flagship launch that does not fit (Sadaf Hotels)
 
-Input. Sadaf Developments opens the sales gallery for its waterfront
-tower, Marsa Gate, on Thursday 4 February 2027, with press and 800
+Input. Sadaf Hotels opens its waterfront
+hotel, Marsa Gate, on Thursday 4 February 2027, with press and 800
 invited guests. The date is the client's and the invitations are out.
 The brief: a 60-second Arabic and English hero film made from generated
 clips, six static ads, Arabic and English landing pages, and ads live
-the morning of 4 February. Prices and payment plan come from the client's
+the morning of 4 February. Prices and offers come from the client's
 price list, due Monday 4 January.
 Owners' estimates in working days. Master lock (claims, offer, price
 list, legal line) by the client: 2. Film, cut and sound: three-point O 7,
 M 10, P 15. Arabic and English versions with Arabic review: 3. Client
-approval: 3 (agreed in the proposal as 2). Property ad permit: 1 working
-day plus 1 as buffer, and a changed ad needs a new permit. Platform
+approval: 3 (agreed in the proposal as 2). Advertising approval: 1 working
+day plus 1 as buffer, and a changed ad needs a new approval. Platform
 review and trafficking: 2. Each re-run of failed generated clips: 2.
 First batch of 14 generated clips cost AED 220 each (AED 3,080) against a
 generation cap of AED 6,000. Five failed: three show garbled Arabic
-signage on the tower, two show a tower that is the wrong shape.
+signage on the hotel, two show a hotel that is the wrong shape.
 Stakeholders. The Sales Director wants the full 60-second film in the
-gallery. The Marketing Director says the date cannot move. The CFO will
+lobby. The Marketing Director says the date cannot move. The CFO will
 not lift the AED 6,000 cap. The CEO's office asks the Account Manager to
 "confirm 4 February today". The Account Manager asks you for a plan
 before the call.

@@ -198,7 +198,7 @@ Frameworks:
 - Recipes: [fragrance](frameworks/recipes-fragrance.md),
   [Ramadan back-schedule](frameworks/ramadan-back-schedule.md),
   [food, interiors](frameworks/recipes-food-and-interiors.md),
-  [cars, fashion, property](frameworks/recipes-cars-fashion-property.md);
+  [cars, fashion](frameworks/recipes-cars-fashion.md);
   [dress and settings](frameworks/emirates-dress-settings.md): any person.
 - [UAE method](frameworks/gulf-method.md); Arabic:
   [pictures](frameworks/gulf-method-pictures.md),
