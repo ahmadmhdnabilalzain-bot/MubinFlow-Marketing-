@@ -177,7 +177,7 @@ The procedures exist; reuse them, changing only the pin and ids.
 
 ### What comes after the gate (for later; do not build now)
 
-Recorded so that no one asks again (4fs, 4ft, 4fu, 4fx, 4fy, 4fz, 4ga):
+Recorded so that no one asks again (4fs, 4ft, 4fu, 4fx, 4fy, 4fz, 4ga, 4gb):
 
 - **Three sides**: the owner's dashboard (clients, invoices, every
   figure an owner needs); the prospect's intake chat; the paying
@@ -225,9 +225,18 @@ Recorded so that no one asks again (4fs, 4ft, 4fu, 4fx, 4fy, 4fz, 4ga):
   accept the job, then the client gets their address and ships the
   product. Client price = creator price + margin: under AED 500,
   margin equal to the price; 500-2,500 flat AED 500; 2,500-5,000 20%;
-  5,000-10,000 flat AED 1,000; over 10,000 10%. Creator paid after
-  delivery and check; a no-show is replaced free. Paid-ad use of a
+  5,000-10,000 flat AED 1,000; over 10,000 10%. Paid-ad use of a
   clip is its own price line.
+- **UGC jobs (4gb)**: a service client (a clinic) books a visit
+  instead of shipping. All talk goes through the monitored in-app
+  chat; numbers and emails are hidden. The agency holds the money; the
+  job goes to several matching creators and the first to accept gets
+  it; the creator is paid in full only after posting and the agent's
+  check. No response in 3 working days: full refund to the client
+  (the one exception to no refunds), a warning, then a ban. Advertiser
+  permit uploaded at sign-up, or no sign-up. Clips up to one minute;
+  the agency's standard UGC brief goes to every creator (the full
+  list of clocks and the brief is in `LEDGER.md` 4gb).
 - **Think as a real agency**: the owner will not list every case. For
   any situation, do what a top UAE agency would do, put it on the
   quotation and in the plan, and record it; never wait for the owner.

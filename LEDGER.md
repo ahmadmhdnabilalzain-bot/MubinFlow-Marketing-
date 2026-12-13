@@ -4071,11 +4071,62 @@ The owner's words are in
     where needed. A creator accepts each job before the client gets
     the address; if none accepts in time, the next best match is
     offered.
-  - The client pays first (4fs). The creator is paid after the
-    content is delivered and passes the agency's check; a creator who
-    does not deliver is replaced at no cost to the client.
+  - The client pays first (4fs); payouts as in 4gb (no advance,
+    paid after posting and the agent's check).
   - Creator prices include whether the client may use the clip in
     paid ads, and for how long; that is a separate price line.
-  - Each creator gives the UAE advertiser permit number they hold, if
-    any; posts carry the advertising label. Neither is a claim that
-    anything is compliant.
+  - Each creator gives the UAE advertiser permit they hold
+    (mandatory, 4gb); posts carry the advertising label. Neither is a
+    claim that anything is compliant.
+
+### 4gb. UGC: services, the chat, deadlines and payouts (owner, 13 Dec)
+
+- **Owner**: the client may sell a service (a clinic, say), not a
+  product: then nothing is shipped; the creator books a visit. Client
+  and creator agree the date and how it will go in a chat inside the
+  app that the agency monitors and keeps (owner's answer: in-app chat
+  only; phone numbers and emails are not exchanged).
+- **Owner**: a creator who does not respond within 3 working days:
+  the client is refunded in full; the creator gets a first warning; a
+  second time, a ban from working with the agency. (This full refund
+  is the one exception to the no-refund rule.)
+- **Owner**: the UAE advertiser permit is uploaded at sign-up; no
+  sign-up without it.
+- **Owner** (answer, 13 December): no advance to the creator. The
+  agency holds the client's money. The job goes to several matching
+  creators in the chosen group; the first to accept gets it. Once the
+  content is done and posted, an agent verifies it, then the creator
+  is paid. Creators sign up for clips of up to one minute (not a
+  fixed 30 seconds).
+- **Owner**: the agency sends every creator a standard UGC brief
+  (dress, make-up where it fits, set-up, how to shoot), written by
+  the agency as the expert.
+- **Lead's reading (technical)**, for the build after the gate:
+  - The chat hides phone numbers, emails and links typed in it, and
+    every clock below runs on it.
+  - Clocks, in UAE working days: the creator accepts and proposes a
+    date within 3 (else refund, warning, ban as above); a shipped
+    product is confirmed received with a tracking number, and the
+    shoot clock starts on receipt; the creator delivers within 5 of
+    the visit or receipt; a client who goes silent for 3 when asked
+    for a date loses the slot, with no refund.
+  - The agent checks the clip against the brief and the order. One
+    reshoot if it fails; a second failure goes to the next creator at
+    no cost to the client, and the first creator gets a warning.
+  - A late cancellation by the creator counts as a warning; by the
+    client, the job is paid as booked.
+  - The standard brief covers: up to 60 seconds, vertical 9:16,
+    1080 x 1920 or better, clean audio, daylight or soft light,
+    tidy plain background, no other brands in frame, a hook in the
+    first 3 seconds, the product or service shown in real use, the
+    agreed language and dialect, no claims the client has not
+    approved, no copyrighted music (the agency adds it), no children
+    or third parties without their written consent, captions not
+    burned in, the raw file delivered too.
+  - Health and medical clients state they hold any advertising
+    approval their regulator requires before a creator is booked;
+    the clip makes no medical claim the client has not approved.
+  - The permit's number and expiry are stored; an expired permit
+    suspends the creator until renewed.
+  - Clients rate each creator after the job; ratings rank the offer
+    order next time.
