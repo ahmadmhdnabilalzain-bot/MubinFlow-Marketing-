@@ -1,8 +1,8 @@
 # Example: Tamkeen Institute, bilingual plan (fictional)
 
 Author: `ppc-specialist`. Method:
-[bilingual tests and KHDA](../frameworks/bilingual-tests-and-khda.md) and
-[claim words](../frameworks/claim-words.md). Invented figures: a 10-week
+[bilingual tests and KHDA](../../frameworks/bilingual-tests-and-khda.md) and
+[claim words](../../frameworks/claim-words.md). Invented figures: a 10-week
 Project Management Certificate, AED 9,800, contribution 60%, intake
 Sunday 6 June 2027, AED 24,000 a month for March to May, target 30
 enrolments, allowed AED 2,500 each.

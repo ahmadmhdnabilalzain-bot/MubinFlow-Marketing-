@@ -14,7 +14,7 @@ to AI Max in stages [S115]; the agency chooses the moment and the baseline.
 - Budget limit: Abu Dhabi English at AED 220 a day was limited by budget on
   3 of the last 10 days, so AI Max waits until that clears; Al Ain (AED 90)
   is under the 30-conversion floor, so it stays out
-  ([playbook](../playbooks/ai-max-and-search-automation.md)).
+  ([playbook](../../playbooks/ai-max-and-search-automation.md)).
 - Language: Arabic and English ads sit in separate ad groups with pages in
   the same language [S120].
 - Tracking template: one expanded URL loaded and kept its UTM [S116].

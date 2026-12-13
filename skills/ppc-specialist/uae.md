@@ -109,8 +109,9 @@ in paid campaigns.
 - Clinics: the Dubai Health Authority standard requires the facility's
   federal licence number on its official social accounts and bans
   absolute claims such as "best" or "only" [unverified]. Before-and-
-  after imagery and outcome claims are restricted. A doctor reviews
-  every claim. Get the written advertising approval before launch.
+  after imagery and outcome claims are restricted. The client supplies
+  the practitioner's written approval and advertising approval before
+  launch; we do not wait on or arrange a review.
 - Property: Dubai needs a Trakheesi permit number for advertising,
   with fees stated by the Land Department [S96]. Abu Dhabi has its
   own permit (Madhmoun), described in the real-estate advertising file

@@ -49,6 +49,14 @@ verification reports, optimisation log, invoices, tracking data.
 - Brand lift missing: do not assert lift; report reach and
   frequency and say lift was not measured.
 
+## Worked case: a renewal due after a quiet quarter
+
+A client with a quiet quarter says they leave unless the fee drops.
+1. No counter, no review of the fee; say the price is fixed.
+2. Send a read of the quarter: spend, results, causes, with windows.
+3. List the next three actions with dates; add the tracking fixes.
+4. Pass the fee request unchanged to the account manager.
+
 ## Quality gate
 
 Each number has a source, a window and a count basis. No claim of

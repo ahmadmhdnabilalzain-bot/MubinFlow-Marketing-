@@ -82,12 +82,32 @@ Done when every client with an import shows an upload in the last 7 days.
   [unverified: the page names no late-upload rule]. Upload an extra
   day's data each time; reports take 24 to 48 hours [S4004].
 
+## A file's time zone
+
+A column name is a label from whoever built the export; the owner of
+the data says what the times are.
+1. Where header and owner disagree, hold both readings; do not pick
+   the header by default.
+2. Test with an anchor: a known test lead, a booked slot or the call
+   centre's opening hours. Times that fall at night under one reading
+   are evidence against it [judgment].
+3. Say which reading was used and show the effect: conversions land in
+   the wrong day or are rejected. Ask the account manager to get the
+   owner to confirm in writing.
+4. Set the import's time zone to match the reading. Google asks for it
+   in the "Parameters:TimeZone" row, the Conversion Time column, or
+   both, as an ID such as Asia/Dubai or an offset such as +0400
+   [S4004]. Missing or wrong zone data is a frequent cause of upload
+   errors [S4004]. Whether the account default applies when neither is
+   set [unverified].
+
 ## Failure modes
 
 - Importing every form fill as "qualified": the system learns to find form
   fills, and cost per booked job rises.
 - Two stages bid in one strategy.
 - Import time zone wrong: conversions fail to match or land on the wrong
-  day. Use the account's time zone in the file [judgment].
+  day. Use the zone the data owner confirms, tested with an anchor
+  (see "A file's time zone") [judgment].
 - Hashing an email that was changed in case or spacing: normalise first
   [judgment].

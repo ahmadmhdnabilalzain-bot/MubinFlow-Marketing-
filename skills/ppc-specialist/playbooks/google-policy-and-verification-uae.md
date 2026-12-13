@@ -43,7 +43,8 @@ ad disapproval handling is in [disapproval](disapproval.md).
 
 From 21 October 2026, Google allows ads for crypto exchanges and
 software wallets aimed at the UAE only when the advertiser holds a licence
-from one of CMA, DFSA, FSRA or VARA and is certified by Google. For CFDs
+from one of CMA, DFSA, FSRA or VARA and is certified by Google (Google's
+own process, not a claim by us). For CFDs
 and rolling spot forex the list is CMA, DFSA and FSRA, with Google
 certification [S814]. Local law must also be met. Google says breaches
 will not lead to immediate suspension without a warning of at least 7

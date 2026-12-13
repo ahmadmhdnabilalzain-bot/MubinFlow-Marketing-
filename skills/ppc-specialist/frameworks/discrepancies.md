@@ -14,7 +14,9 @@ tolerance. Data-quality tolerances for analytics are in the
 Do these before anything else; most "discrepancies" end here.
 
 1. Same date range, same time zone (set both to Gulf Standard Time),
-   same line items or placements [S300][S301].
+   same line items or placements [S300][S301]. For an imported file,
+   the data owner's statement of its time zone beats the column name
+   ([file time zone](google-lead-signals.md)).
 2. Compare generated reports, not the live screen: the last 48 to 72
    hours of a platform screen are preliminary and may lack full
    invalid-traffic filtering [S301].
@@ -87,6 +89,9 @@ Do these before anything else; most "discrepancies" end here.
 
 ## Failure modes
 
+- A reconcile report that mixes breaches with observations: split
+  findings from a capped watch list
+  ([rule design](api-automation.md)).
 - Disputing a 6% gap on 5,000 units: the cost of argument is more than
   the value. Pay the billed count within tolerance and move on.
 - Choosing the lower count when the contract names the publisher's.

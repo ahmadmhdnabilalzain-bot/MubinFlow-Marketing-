@@ -98,7 +98,7 @@ rise. Brief: Budget AED 18,000 a month, 46% of leads booked, AED
 (illustrative).
 Our
 reply: test AI Max on the English ad group only (see
-[AI Max test](../examples/daleel-ai-max-test.md)), budget raised only
+[AI Max test](../library/examples/daleel-ai-max-test.md)), budget raised only
 inside the plan's 20% weekly summer rule, read on booked jobs at 30
 days. Log: claim, source "up to" figure with no sample asked for in
 writing, read date 2027-01-14, tell Khalid through the account manager.

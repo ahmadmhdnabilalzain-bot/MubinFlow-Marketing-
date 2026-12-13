@@ -4,7 +4,8 @@ Verified: 2026-12-11
 
 Use when a Dubai training or education client runs Arabic and English
 ads, a founder wants one language first, and a regulator approves ads.
-Example: [Tamkeen institute](../examples/tamkeen-bilingual-institute.md).
+Example:
+[Tamkeen institute](../library/examples/tamkeen-bilingual-institute.md).
 
 ## 1. KHDA filing: what runs, waits, is refused
 

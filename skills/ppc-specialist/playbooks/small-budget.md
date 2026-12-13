@@ -6,7 +6,7 @@ Verified: 2026-12-11
 
 A local owner with AED 1,500 to 5,000 a month in total, no conversion
 history, and a wish to be "everywhere". Example:
-[Rakan carpet cleaning](../examples/rakan-small-budget.md).
+[Rakan carpet cleaning](../library/examples/rakan-small-budget.md).
 
 ## 1. One channel, a measured step
 
