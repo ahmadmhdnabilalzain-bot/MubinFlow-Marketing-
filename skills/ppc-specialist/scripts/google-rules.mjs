@@ -77,7 +77,8 @@ export function googleConversions(b) {
 }
 
 export function googleSearch(b) {
-  const s = b.search || {};
+  if (!b.search) return [];
+  const s = b.search;
   const out = [];
   if ((s.matchTypes || []).includes('broad') && !s.negatives) {
     out.push(flag('negatives', 'error', 'Broad match with no negative '

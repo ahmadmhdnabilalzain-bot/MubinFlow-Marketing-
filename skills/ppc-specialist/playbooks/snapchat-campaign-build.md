@@ -21,7 +21,8 @@ centre would settle a point it is marked `[unverified]`; read Ads Manager.
 Intake answers, break-even cost per result, monthly cap, 9:16 video,
 the site and pixel status, who answers leads. Sectors: cafes, salons,
 retail, fitness, events. Never property (4gk). A clinic or credit
-offer uses the regulated-content flag ([regulated](../frameworks/regulated-ads-routing.md)).
+offer uses the regulated-content flag
+([regulated](../frameworks/regulated-ads-routing.md)).
 
 ## 1. Goal, objective and optimisation goal
 

@@ -4,13 +4,13 @@ Verified: 2026-12-13
 
 ## Trigger
 
-Any TikTok Ads Manager build for a UAE client in the campaigns package
-(LEDGER 4gr): read this first, then [TikTok and Snapchat](tiktok-snapchat.md)
-for the plan-level choices and [creator and Spark](creator-spark-partnership-ads.md)
-for creators. It walks Ads Manager in order. Each setting has a Decision
-rule, the Default for a small UAE budget, when to Depart, and the Trap.
-The client's own ad account and card carry the spend (4gr); the client
-changes nothing by hand.
+Any TikTok Ads Manager build for a UAE client in the campaigns package (LEDGER
+4gr): read this first, then [TikTok and Snapchat](tiktok-snapchat.md) for the
+plan-level choices and [creator and Spark](creator-spark-partnership-ads.md)
+for creators. It walks Ads Manager in order. Each setting has a Decision rule,
+the Default for a small UAE budget, when to Depart, and the Trap. The client's
+own ad account and card carry the spend (4gr); the client changes nothing by
+hand.
 
 ## Inputs
 
@@ -115,7 +115,8 @@ Never property (4gk).
 - Age: 18+ by default; under-18 targeting has limits for age-restricted
   products [S4216]. A minimum age of 18 to 25 is the Smart+ control.
 - Language: Arabic and English as separate ads with the language field
-  left open, so no reader is cut off ([Arabic copy](../frameworks/arabic-ad-copy.md)).
+  left open, so no reader is cut off
+  ([Arabic copy](../frameworks/arabic-ad-copy.md)).
 - Default: UAE or the emirate, 18+, all genders, language open.
 - Depart when: a women-only class or a sector age limit; write why.
 - Trap: "women 25 to 34" while a fifth of buyers sit outside it.
@@ -131,7 +132,8 @@ Never property (4gk).
   Bundle where available [S4271]. The newer page governs; read the
   account.
 - Default: TikTok only for a small UAE budget; add Pangle after a
-  month if frequency and cost allow ([frequency](../frameworks/frequency-placements.md)).
+  month if frequency and cost allow
+  ([frequency](../frameworks/frequency-placements.md)).
 - Trap: Pangle on for a clinic; brand control is lost.
 
 ## 7. Bid strategy and cost controls

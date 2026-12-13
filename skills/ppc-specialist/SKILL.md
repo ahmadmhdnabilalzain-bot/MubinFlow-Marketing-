@@ -122,6 +122,11 @@ lead signals. "reconcile script", "anomaly report": API and automation.
 
 Playbooks:
 - [Paid media plan](playbooks/paid-media-plan.md): read to write the plan
+- [TikTok campaigns build](playbooks/tiktok-campaign-build.md): read first
+- [Snapchat campaigns build](playbooks/snapchat-campaign-build.md): read first
+- [Google Ads campaigns build](playbooks/google-ads-build.md): read first
+- [PMax, Demand Gen campaigns](playbooks/google-ads-pmax-demand-gen-build.md):
+  read first
 - [Google Search](playbooks/google-search.md): read to build Search
 - [Build from the plan](playbooks/build-from-plan.md): read to build as data
 - [Waste review](playbooks/search-term-waste-review.md): read weekly
@@ -198,20 +203,15 @@ Frameworks:
   disagree
 - [Make-goods](frameworks/make-goods.md): read for shortfalls, credits
 - [Pacing](frameworks/delivery-pacing.md): read when a buy under-delivers
-- [Media maths](frameworks/media-maths.md): read to check rates,
-  invoices and forecasts
-- [Fraud ladder](frameworks/fraud-response-ladder.md): read for suspect
-  delivery
-- [Ad-ops glossary](frameworks/ad-ops-glossary.md): read to decode
-  publisher paperwork
-- [WhatsApp message costs](frameworks/whatsapp-message-costs.md): read
-  to price chat messages, the free window or a bot
+- [Media maths](frameworks/media-maths.md): read to check rates
+- [Fraud ladder](frameworks/fraud-response-ladder.md): read for fraud
+- [Ad-ops glossary](frameworks/ad-ops-glossary.md): read to decode terms
+- [WhatsApp costs](frameworks/whatsapp-message-costs.md): read to price chats
 - [Google lead signals](frameworks/google-lead-signals.md): read for
   lead bidding, offline imports, enhanced conversions, a file's time zone
 - [Google scaling rules](frameworks/google-scaling-rules.md): read to
   judge, scale or test Smart Bidding, PMax or Demand Gen
-- [Geo test design](frameworks/geo-test-design.md): read to size and date a
-  geography test
+- [Geo test design](frameworks/geo-test-design.md): read to size a geo test
 - [Break-even share](frameworks/break-even-incremental-share.md): a test
 - [Bilingual tests, KHDA](frameworks/bilingual-tests-and-khda.md): read
   for Arabic and English tests

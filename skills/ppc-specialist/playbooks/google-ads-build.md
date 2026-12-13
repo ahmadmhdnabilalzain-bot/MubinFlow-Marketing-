@@ -4,13 +4,13 @@ Verified: 2026-12-13
 
 ## Trigger
 
-Any Google Ads Search build, with its conversion set-up, for a UAE
-client in the campaigns package (LEDGER 4gr). Read this first, then
-[Google Search](google-search.md) for the steps around it and
-[Performance Max, Demand Gen and YouTube build](google-ads-pmax-demand-gen-build.md)
-for the other types. Each setting has a Decision rule, the Default for a
-small UAE budget, when to Depart, and the Trap. The client's own account
-and card carry the spend (4gr).
+Any Google Ads Search build, with its conversion set-up, for a UAE client in
+the campaigns package (LEDGER 4gr). Read this first, then [Google
+Search](google-search.md) for the steps around it and [Performance Max, Demand
+Gen and YouTube build](google-ads-pmax-demand-gen-build.md) for the other
+types. Each setting has a Decision rule, the Default for a small UAE budget,
+when to Depart, and the Trap. The client's own account and card carry the
+spend (4gr).
 
 ## Inputs
 
@@ -67,7 +67,8 @@ services, B2B. Never property (4gk).
 - Values: give a lead a value from break-even, then refine with
   conversion value rules (multiply by place, audience or device)
   [S4268]. Target ROAS needs a value on every conversion [S4256].
-- Calls: count calls over a set length ([lead signals](../frameworks/google-lead-signals.md)).
+- Calls: count calls over a set length
+  ([lead signals](../frameworks/google-lead-signals.md)).
 - Bid status: conversion-based strategies need the right actions or they
   limit themselves [S4277].
 - Trap: two primary actions for the same sale; double counting.
@@ -104,7 +105,8 @@ services, B2B. Never property (4gk).
   capture the narrower ones [S4253]. Broad needs Smart Bidding, since
   every query is different [S4253].
 - Decision rule: exact and phrase on the intent list; broad only with a
-  conversion bid and negatives, after a test ([match types](../frameworks/match-negatives.md)).
+  conversion bid and negatives, after a test
+  ([match types](../frameworks/match-negatives.md)).
 - Priority: an identical exact keyword beats other keywords and
   Performance Max; phrase and broad share priority with search themes
   [S4253].

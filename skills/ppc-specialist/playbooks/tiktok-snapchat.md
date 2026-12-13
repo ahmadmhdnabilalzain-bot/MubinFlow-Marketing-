@@ -7,6 +7,9 @@ Verified: 2026-12-10
 The plan reaches younger or video-first audiences (consumer brands,
 food, retail, events).
 
+Setting by setting: [TikTok build](tiktok-campaign-build.md) and
+[Snapchat build](snapchat-campaign-build.md).
+
 ## Inputs
 
 `paid-media-plan`, `design-deliverable` (vertical video),

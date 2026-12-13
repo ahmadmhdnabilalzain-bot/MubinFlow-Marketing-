@@ -125,6 +125,9 @@ Task words, then file (client words first; open every file named):
   "learning phase": [automation governance](
   frameworks/automation-governance.md): a start condition and an
   evaluation guide are different; cite the page.
+- "tiktok campaigns", "snapchat campaigns", "google ads build", "pmax":
+  rerun `ppc-specialist/scripts/check-platform-build.mjs` on the build,
+  then [review: paid](checklists/review-paid.md); no ERROR may remain.
 - "weekly plan", "optimisation plan", "what did you do alone":
   [template](templates/optimisation-plan.md), with its "Boundaries
   this week" section ([Acting alone](#acting-alone)).
@@ -162,12 +165,9 @@ Playbooks (one per job):
   to buy a high-ticket launch by funnel stage, not lead
 - [Peak-day command](playbooks/peak-day-command.md): read when a signal breaks
   on a sale day and someone asks for more spend
-- [Small account](playbooks/small-account.md): read when the monthly budget
-  is tiny and capacity is the limit
-- [Platform and vendor meetings](playbooks/platform-negotiation-brief.md):
-  read to brief the person who negotiates
-- [Review notes](playbooks/specialist-review-notes.md): read to write notes
-  that coach and the monthly pattern sheet
+- [Small account](playbooks/small-account.md): read for a tiny budget
+- [Vendor meetings](playbooks/platform-negotiation-brief.md): read to brief
+- [Review notes](playbooks/specialist-review-notes.md): read to coach
 Frameworks:
 - [Unit economics](frameworks/unit-economics.md): read for break-even and
   allowable cost
