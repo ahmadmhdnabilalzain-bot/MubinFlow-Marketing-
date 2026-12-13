@@ -140,15 +140,6 @@ page was opened.
 - tier: P
 - supports: fraud, cost bands
 
-## S16
-- title: Disclosures 101 for Social Media Influencers
-- publisher: US FTC
-- url: https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers
-- published: 2019-11
-- retrieved: 2026-12-06
-- tier: P
-- supports: disclosure practice (non-UAE; general practice only)
-
 ## S17
 - title: Social media crisis plan
 - publisher: Sprout Social

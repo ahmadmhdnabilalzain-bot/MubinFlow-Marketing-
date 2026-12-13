@@ -17,7 +17,7 @@ and when choosing where a brand's content and comments appear.
 - US regulator guidance (non-UAE, as general practice) says
   disclosure must be clear, close to the claim, not behind "more", in
   the video itself for video, and use words such as "ad" or
-  "sponsored"; platform tools alone are not enough. [S16]
+  "sponsored"; platform tools alone are not enough. [judgment]
 - UAE: see the [UAE file](../uae.md) for the permit, the legacy
   "Advertisement" wording and sector rules. [S108]
 

@@ -71,8 +71,6 @@ proposal-and-sow-anatomy.md)).
   with any rule [S55]. YouTube requires creators to disclose realistic
   AI-generated or altered content [S56]. Read the live page before each
   launch; keep page and date in the approval record.
-- The EU AI Act's Article 50 transparency duties apply from 2 August
-  2026; relevant to any client who markets into the EU [S23].
 - Platform wording changes often; the Creative Director checks the live
   page before each launch for a new client or format.
 

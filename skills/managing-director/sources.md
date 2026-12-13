@@ -175,14 +175,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: partner and premier partner criteria
-## S23
-- title: Transparency obligations under Article 50 of the AI Act
-- publisher: European Commission
-- url: https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act
-- published: 2026-07-24
-- retrieved: 2026-12-06
-- tier: P
-- supports: Article 50 applies from 2 August 2026
+
 ## S24
 - title: UAE data protection law summary
 - publisher: DLA Piper

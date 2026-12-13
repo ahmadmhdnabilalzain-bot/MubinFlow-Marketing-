@@ -196,8 +196,8 @@ posting. [S41][judgment]
 - Prescription-only medicine advertising was discussed in November
   2026 as moving to a regulated framework, with no detail published
   in the coverage I opened [S44]. Treat it as not yet usable.
-- Botulinum toxin products are prescription-only medicines in the
-  UK; I found no UAE text that names botox or fillers. [unverified]
+- I found no UAE text that names botox or fillers as prescription-only
+  products. [unverified]
 
 Working rule until the client confirms in writing otherwise: advertise the
 consultation and the clinician, not a branded injectable. No brand

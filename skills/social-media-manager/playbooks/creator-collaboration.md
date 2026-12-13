@@ -53,7 +53,7 @@ approvers, compliance notes, the [UAE file](../uae.md).
    the brand's partnership approval. TikTok: the commercial content
    disclosure setting. [S87] YouTube: the paid promotion disclosure in
    Studio. [S44] Disclosure sits close to the claim, in the video
-   itself for video. [S16] Read each platform's page again before
+   itself for video [judgment]. Read each platform's page again before
    quoting a label name; they change.
 9. Publish, then measure with a tracked link or code; compare with the
    brief at 7 and 30 days.
@@ -61,7 +61,7 @@ approvers, compliance notes, the [UAE file](../uae.md).
 
 ## Decision points
 
-- Gifted product only: still disclose as a relationship. [S16]
+- Gifted product only: still disclose as a relationship. [judgment]
 - Fee basis: pay for deliverables and expected views; avoid
   pay-per-follower. Cost bands in one 2026 survey show most UGC under
   US$500 and about 55% of nano creators under US$500; use as context

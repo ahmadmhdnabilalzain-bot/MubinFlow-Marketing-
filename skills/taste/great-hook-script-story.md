@@ -63,7 +63,7 @@ the film must give. Mark the Arabic for the attested-usage check
 - **A claim nobody can check.** A founder's off-the-cuff "the best"
   is a claim; send it to [compliance](../compliance/SKILL.md).
 - **Pressure that is not real.** False urgency is a dark pattern
-  (FTC staff report, 14 September 2022). Use the four-question test
+  (`[judgment]`). Use the four-question test
   in the copywriter pack's persuasion file.
 
 ## 3. The story: weak signs

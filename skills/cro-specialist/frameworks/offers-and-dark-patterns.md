@@ -24,11 +24,11 @@ whenever a requester asks for a tactic that feels manipulative.
 
 ## What this agent does not do
 
-The FTC's catalogue of dark patterns includes: false activity messages
+The agency's list of dark patterns [judgment]: false activity messages
 ("24 others viewing"), false low stock, baseless countdown timers,
 false limited-time messages, false discount claims, hidden costs and
 drip pricing, sneak-into-basket (pre-ticked add-ons), confirm shaming,
-forced registration, and obstruction of cancellation [S55]. This
+forced registration, and obstruction of cancellation. This
 agent does not build any of them. Specifically:
 
 - Countdown timers that reset or are not tied to a real deadline.

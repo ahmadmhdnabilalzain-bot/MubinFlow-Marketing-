@@ -489,15 +489,6 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - tier: P
 - supports: mirroring layouts for right-to-left readers
 
-## S55
-- title: Bringing dark patterns to light (staff report)
-- publisher: US Federal Trade Commission
-- url: https://www.ftc.gov/reports/bringing-dark-patterns-light
-- published: 2022-09
-- retrieved: 2026-12-06
-- tier: P
-- supports: catalogue of dark pattern types incl. fake timers and drip pricing
-
 ## S56
 - title: Manipulative online practices found on 148 out of 399 online shops
   screened
@@ -714,7 +705,6 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - retrieved: 2026-12-06
 - tier: X
 - supports: vendor claims about accelerated checkout
-
 
 ## S80
 - title: Why multi-step forms can increase conversions (examples and data)
