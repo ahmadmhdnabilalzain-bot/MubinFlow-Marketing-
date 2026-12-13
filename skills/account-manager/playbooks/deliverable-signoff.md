@@ -41,7 +41,11 @@ Director's sign-off on copy and design).
    questions, with answers in the document.
 5. **Check the facts and claims.** Every number has a source or a system; every
    claim has the evidence the compliance pack requires; names, prices, dates and
-   Arabic text are right. Done when each claim is ticked or removed.
+   Arabic text are right. Arabic that is disputed goes through the
+   automated route only: arabic-editor review, attested-usage sheet,
+   machine checks; no native or human reader is
+   offered (see [bilingual memo](../frameworks/bilingual-memo.md), "A line the
+   client disputes"). Done when each claim is ticked or removed.
 6. **Decide: sign off, sign off with conditions, or return.** Conditions are
    allowed only for items the specialist can fix without a new review (typos, a
    swapped image). Done when the decision is chosen with a reason for each

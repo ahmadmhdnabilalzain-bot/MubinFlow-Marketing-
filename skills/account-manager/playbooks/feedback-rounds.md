@@ -11,7 +11,7 @@ Artifact ids consumed: the deliverable under review (its Open items),
 `client-brief` (Brand and assets), `creative-direction`, `brand-guidelines`.
 
 The deliverable version, the brief and the approved earlier decisions, the
-revision rounds included in the scope, all feedback received from every client
+one free revision in the scope, all feedback received from every client
 contact, the stakeholder map.
 
 ## Steps
@@ -30,7 +30,7 @@ contact, the stakeholder map.
    preference within the brief), contradiction (against the brief or strategy),
    out of scope (new work). Done when every item has exactly one label.
 5. **Decide the response per class.** Fixes: do, no round counted. Changes: do
-   and count the round. Contradictions: push back with the brief and the
+   and count the free revision. Contradictions: push back with the brief and the
    evidence, offer a test. Out of scope: go to
    [Scope and change control](scope-change.md).
 6. **Brief the specialist** with the interpreted list, not the client's words,
@@ -45,9 +45,9 @@ contact, the stakeholder map.
 
 ## Decision points
 
-- Round count: two rounds are included unless the scope says otherwise
-  [judgment]. On the third, state that it is a paid round, once, kindly, before
-  starting it, with the price.
+- Round count: one free revision with clear, workable feedback is included;
+  the next round is a change order, paid first (4ea). State it once, kindly,
+  before starting it, with the sheet x 5 price.
 - Taste versus brief: if a request follows the brief, do it; if it contradicts
   the brief, ask whether the brief changed. Offer a one-variant test where data
   can settle it.
@@ -61,22 +61,52 @@ contact, the stakeholder map.
 - Legal, medical or regulated claim feedback: stop and route to the owner of the
   claim (see [compliance](../../compliance/SKILL.md)).
 
-## The package allowance: minor revision, full rework, change order
+## The free revision, and what comes after
 
-Say this at kick-off and again in the first brief, in writing:
-1. Each piece in the package has **one minor revision**: wording,
-   colour, order, a swap of an image, a correction.
-2. A **full rework** (a new idea, a new structure, a re-shoot) is
-   allowed **once**, for **at most 25 per cent of the pieces** in the
-   package. For a package of 20 pieces, that is five pieces in all;
-   the sixth is a change order.
-3. Anything more is a [change order](scope-change.md): hours, price
-   and dates, priced by the Managing Director, released by the client.
-4. Count aloud: keep a table of piece, minor used, rework used, and
-   show it with every round.
-5. Say it kindly: "Your package covers one adjustment for each piece
-   and a full rework for up to a quarter of them. This would be the
-   sixth rework, so I will send a change order for your approval."
+Say this at kick-off and again in the first brief, in writing (4ea):
+1. Each piece has **one free revision**, on clear, workable feedback:
+   wording, colour, order, a swap of an image, a correction.
+2. A **rework or a new direction** (a new idea, a new structure, a
+   re-shoot) is a [change order](scope-change.md): price from the cost
+   sheet x 5, paid first, work starts after payment.
+3. Feedback that is not clear or workable is sent back with the questions
+   that would make it so; it does not use the free revision.
+4. Keep a table of piece and revision used, and show it with every round.
+5. Say it kindly: "Your package covers one revision for each piece. A new
+   direction is a change order; I will send it for your approval, and work
+   starts when it is paid."
+
+## Two ideas, one day
+
+Use when the client cannot choose between two ideas and must decide by
+tomorrow. With one day the only honest test is a pre-test on the brief's
+criterion; a split test cannot be powered.
+1. Write the one criterion from the signed brief (for example "which idea
+   makes a new parent understand the offer in five seconds").
+2. Agree the decision rule and who decides before looking: the client's
+   named approver. Write both in the client's inbox.
+3. Run both ideas through the same blind scoring sheet with the automated
+   readers: the reader panel prompted as the buyer, back-translation for the
+   Arabic, and the attention-case fields from the creative director's
+   review. Record every score.
+4. A live A/B cannot reach a decision in a day. Show the sample size the
+   test would need, using
+   [test statistics](../../measurement/test-statistics.md), and say so
+   in one sentence.
+5. If the margin is inside the panel's noise, decide on brief fit and record
+   that the tie was broken by the brief.
+6. Write the decision and the deadline in the client's inbox the same hour.
+7. Name the cheap post-launch check that would show it was wrong (one
+   metric, one date, who reads it).
+
+Worked case (invented): Najm Bakery has two names for a loaf line, "Hearth"
+and "Saj". Criterion: which reads as home baking to a family buyer. Rule:
+the owner decides by 17:00 on the higher mean; a gap under 0.3 on a five
+point sheet is a tie. Panel of 12 buyer personas: Hearth 3.9, Saj 3.7;
+Arabic back-translation clean for both. Gap 0.2, inside noise, so the brief
+(home baking) decides: Hearth. A live test would need about 3,000 views a
+variant; not available by tomorrow. Check after launch: saves per post on
+day 7, read by the analyst.
 
 ## Quality gate
 
@@ -95,7 +125,7 @@ person; the approval or next-round note goes on the artifact's header.
 
 - Relaying feedback word for word. Detect: the specialist asks "what do they
   mean?". Fix: step 3.
-- Endless rounds. Detect: round four with no declared charge. Fix: count aloud
+- Endless rounds. Detect: a second round with no change order. Fix: count aloud
   and in writing.
 - Death by committee. Detect: contradictory comments from several people. Fix:
   step 2.

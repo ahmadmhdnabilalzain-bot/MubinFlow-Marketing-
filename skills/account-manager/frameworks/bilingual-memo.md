@@ -5,6 +5,8 @@ When you need X, read from the line of Y:
 - a decision memo: "Rules", then "Shape"
 - a late-night ask or an unclear figure: "Late-night asks"
 - a date, or "Sunday": "Date-ambiguity check"
+- Arabic the client doubts, "can a native check it": "A line the client
+  disputes" (no person is used as a reader: see that section)
 Read on to the end after the map.
 
 A one-page memo that asks a client for a decision, written in English and formal
@@ -198,6 +200,37 @@ Short, one page, sent with the draft.
 - Both: "checked by automated readers" is the record; the agent does
   not release its own Arabic; the client's authorised user releases.
 - Return needed by: hour and date.
+
+## A line the client disputes
+
+Use when the client or a relative says an Arabic line "sounds odd", asks
+"is the Arabic right", or wants a native speaker to check it. No person is
+used as a reader (4cx, 4er): nothing waits for a person.
+1. Never propose a native or human reader, a cousin, a friend or a staff
+   member as judge. Decline it in one line.
+2. Route: the arabic-editor review, the gulf-reader attested-usage check
+   (`../../gulf-reader/frameworks/attested-usage.md`) and the machine checks:
+   reader panel, back-translation, and an OCR read-back of the rendered
+   asset. Each gives a written result.
+3. Write the evidence rule before testing: the line stands if the sheet
+   shows it as attested in formal use and the panel and back-translation
+   agree with the English; it changes if any of them flags it. Date it.
+4. Tell the client the limit honestly: "checked by automated readers; no
+   person has read it", and that a human read is not offered.
+5. Where the client insists, raise it with the owner in writing, with the
+   evidence and your recommendation; the line stays held meanwhile and
+   nothing else waits on it.
+
+Worked case (invented): the founder of Noor Gardens says the pun on
+"zaraa" (plant and sow) in a spring banner "sounds odd" and wants her
+cousin to read it. Reply: "We do not use a personal reader. The line is
+tested three ways: the arabic-editor review, the attested-usage sheet and
+back-translation, against this rule: it stands if all three agree it reads
+as formal, warm and the same promise as the English. Checked by automated
+readers; no person has read it, and a human read is not offered. Result by
+15:00." The sheet attests the verb in garden trade use; back-translation
+returns "we grow your spring"; the panel scores it clear. It stands, and
+the reply shows each result.
 
 ## Terms and recap lines (reuse)
 

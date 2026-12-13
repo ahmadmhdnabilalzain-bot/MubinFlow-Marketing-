@@ -51,7 +51,8 @@ route. Never a bare discount.
 
 ## Notice, ownership, reporting
 
-Notice toward 60 days mutual, not 30. The client owns commissioned
+No notice period or cancellation right is offered or traded; payment in
+advance is final. The client owns commissioned
 creative; the agency keeps templates and tools under a licence.
 Reporting: live view plus a monthly call, or weekly with hours priced.
 
