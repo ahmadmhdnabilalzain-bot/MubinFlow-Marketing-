@@ -95,7 +95,9 @@ Playbooks (one per job):
 - [Deliver for platforms](playbooks/deliver-for-platforms.md):
   read before the grade leaves your hands.
 - [Prove consistency](playbooks/prove-consistency.md):
-  read to build the evidence sheet.
+  read to build the evidence sheet, to test which look is
+  preferred (A/B the grade), or when a reviewer says "you're wrong,
+  it reads..." or "the scope shows".
 - [Grade to the real place](playbooks/grade-to-the-real-place.md):
   read when a place, an hour or an AI character must hold.
 - [Keep the product true](playbooks/keep-the-product-true.md):
