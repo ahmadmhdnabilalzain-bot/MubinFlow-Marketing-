@@ -228,6 +228,18 @@ After the piece exists:
   to ten with anchors.
 - [Feedback notes](feedback-notes.md): read to write review notes.
 - [Sources](sources.md): read when a claim needs checking.
+- [Motion catalogue](catalogue/index.md): read to pick a named technique with
+  numbers, code and a reduced-motion fallback, or to check a spec. Files:
+  [interface-controls-1](catalogue/interface-controls-1.md),
+  [interface-controls-2](catalogue/interface-controls-2.md),
+  [routes-and-lists-1](catalogue/routes-and-lists-1.md),
+  [routes-and-lists-2](catalogue/routes-and-lists-2.md),
+  [scroll-1](catalogue/scroll-1.md), [scroll-2](catalogue/scroll-2.md),
+  [scroll-3](catalogue/scroll-3.md), [type-1](catalogue/type-1.md),
+  [type-2](catalogue/type-2.md),
+  [canvas-and-3d-1](catalogue/canvas-and-3d-1.md),
+  [canvas-and-3d-2](catalogue/canvas-and-3d-2.md),
+  [video-1](catalogue/video-1.md), [video-2](catalogue/video-2.md).
 
 Pointed to, never restated: title timing and Arabic lettering
 ([video-editing](../video-editing/SKILL.md)); flashing and screen
