@@ -22,6 +22,23 @@ gross / 1.05, floored to the fil; the price must land at or under
 the net, rounded down to AED 10 for the ceiling
 ([reverse costing](reverse-costing-and-vat.md)).
 
+## When the client asks for one figure
+"Just give me one total including the ad budget", "all-in", "everything
+included". Do not give one. Show three labelled lines:
+1. Package price, net (sheet x 5, rounded up to AED 10).
+2. VAT, its own line, on the package price only (5%, once).
+3. Apart items at cost, listed and dated: ad spend, permits,
+   licences, printing, each as quoted on its date.
+Show gross for the package only (line 1 + line 2). Never add apart
+items into any total, gross or net: they move with the platform and
+are not ours to quote. Why: a combined figure is read as a quote and
+survives in the client's budget after the apart items change.
+Reply, polite and short: "Here is the package: AED [net] plus VAT
+AED [VAT], AED [gross] in all. Ad spend and the other items are paid
+at cost to the platform or supplier and change with them; as of
+[date] they are [list]. I keep them apart so the figure you plan
+with stays true."
+
 ## Rate and registration
 The UAE standard rate is 5% [S13]. A client below the registration
 threshold may not charge VAT; that is the client's tax position, so

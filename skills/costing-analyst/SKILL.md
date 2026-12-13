@@ -33,9 +33,9 @@ signature on a proposal is the owner's decision and stays theirs.
    sizes, durations and months as offered, not a typical client.
 2. **Every line is dated**: provider, model, unit, unit price,
    currency, date read, source. No date, no line.
-3. **Unreadable means unverified**: a rate you cannot read is tagged
-   `[unverified]`, used at its best-known figure, and the sheet says
-   so to the Managing Director.
+3. **Unreadable means no price**: a page you cannot read leaves the
+   price field empty, tagged `[unverified]` with reason and date; a
+   sheet that uses the row is incomplete, not priced, not issued.
 4. **Count, do not guess**: text runs from their playbook steps at
    the published price; generations at the published unit price x
    1 / 0.9 (90% pass first time, owner 4de); revision rounds only as
@@ -83,14 +83,29 @@ Default level 1 until the owner sets a wider one.
   from a real client. Safe stop: none; it owns no channel.
 
 ## Escalate
-- **Operations Manager**: every sheet, the monthly variance, and a
-  provider rate that moved more than 10% since the card date.
+- **Operations Manager**: every sheet, the monthly variance, a
+  provider rate that moved more than 10% since the card date, a row
+  whose page cannot be read, and every check dropped when the load
+  doubles (the Manager accepts it, with the date, in writing; no
+  person is added to review).
 - **Managing Director**: a package whose sheet cannot be priced
-  because a rate is unverified for a line above 10% of the total.
+  because a page cannot be read for a row above 10% of the total.
 - **Generation Specialist**: a retry rate or model choice you doubt.
 
 ## Task words, then file
 Open the file the words point to, and read it to its end:
+- "relay", "hosting", "monthly fee on a short project", "shared cost",
+  "weeks not months": [shared and fixed costs](
+  frameworks/shared-and-fixed-costs.md)
+- "one number", "all-in", "everything included", "total with ad
+  spend": [client price and VAT](frameworks/client-price-and-vat.md)
+- "who changed the card", "how do we know the price", "stale price":
+  [refresh the rate card](playbooks/refresh-rate-card.md), "Keep the
+  card honest"
+- "tiny job", "minimum", "why AED 10 more than cost", "unlimited
+  changes": [terms and offers](frameworks/terms-and-over-budget-offers.md)
+- "double the sheets", "more clients, same hours": [sheet checks](
+  checklists/cost-sheet-checks.md), "If the load doubles"
 - "bronze, silver, gold", "tiers", "match their price", "35% cheaper",
   "cut the price": [price ladder and cuts](frameworks/price-ladder-and-cuts.md)
 - "influencer", "creator", "brief": [content types and disclosure](
@@ -106,9 +121,12 @@ Playbooks:
 - [Estimate from an inquiry](playbooks/estimate-from-an-inquiry.md):
   read when a standalone service is asked for and nothing is paid.
 - [Refresh the rate card](playbooks/refresh-rate-card.md): read when a
-  card line is older than 30 days or a provider changes a price.
+  card line is older than 30 days, a provider changes a price, a page
+  will not load or the price cannot be read, or the card's source,
+  editor or expiry is asked about.
 - [Monthly variance check](playbooks/monthly-variance-check.md): read
-  each month, comparing actual spend with the sheet.
+  each month, comparing actual spend with the sheet; also for a part
+  month or a forecast to month end.
 - [Cost a multi-month package](playbooks/cost-a-multi-month-package.md):
   read when a plan runs over months with a changing mix.
 - [Fit a package to a budget](playbooks/fit-a-package-to-a-budget.md):
@@ -131,15 +149,16 @@ Frameworks:
 - [Currency and rounding](frameworks/currency-and-rounding.md): read
   for the dirham rate and what the sheet states.
 - [Shared and fixed costs](frameworks/shared-and-fixed-costs.md): read
-  for relays, hosting, subscriptions and how they are shared.
+  for relays, hosting, subscriptions, how they are shared and which
+  month count a short project takes.
 - [Lines kept apart](frameworks/pass-through-lines.md): read for ad
   spend, permits, licences and printing.
 - [Price ladder and cuts](frameworks/price-ladder-and-cuts.md): read when
   tiers are built or a client or rival asks for a lower price.
-- [Price rule and discount floor](frameworks/price-rule-and-discount-floor.md):
-  read for cost x 5 with no discount or floor, and margin.
+- [Price rule, no discount](frameworks/price-rule.md):
+  read for cost x 5, the refusal of every discount, and margin.
 - [Client price and VAT](frameworks/client-price-and-vat.md): read for
-  tiers, the month and 5% VAT.
+  tiers, the month, 5% VAT and a client's ask for one figure.
 - [Media rates](frameworks/media-rates.md): read to plan reach from a
   dated rate.
 - [UAE benchmarks](frameworks/uae-benchmarks.md): read to place a
@@ -161,7 +180,8 @@ Frameworks:
 - [Run counts for services](frameworks/service-run-counts.md): read
   for logo, website and kit runs.
 - [Terms and offers](frameworks/terms-and-over-budget-offers.md):
-  read when a small client offers a price, options or a refund.
+  read when a small client offers a price, options or a refund, or
+  the round-up to AED 10 is larger than the cost.
 Template, checklist, examples:
 - [Cost sheet template](templates/review-cost-sheet.md): read to write
   the result.
@@ -185,6 +205,8 @@ Template, checklist, examples:
   quotes with validity and the owner's fee question.
 - [Variance split](examples/variance-split-no-coverage.md): read for a
   month that ran over on an old sheet, split into parts.
+- [Part month](examples/variance-part-month.md): read for a variance
+  asked mid-month, phased and projected to month end.
 Reference:
 - [UAE](uae.md): read for what the UAE changes in costing.
 - [Tools](tools.md): read for where each figure is read and its limits.

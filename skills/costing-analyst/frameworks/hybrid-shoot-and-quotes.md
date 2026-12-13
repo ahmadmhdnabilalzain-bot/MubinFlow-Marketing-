@@ -44,13 +44,12 @@ overrun on a supplier's quote is a change order against that quote,
 raised before the work, at the supplier's new figure. The sheet and
 the proposal carry no allowance for it.
 
-## The 15% handling fee
-A handling or production fee on shoot lines is a new pricing rule
-the owner alone can make (LEDGER 4ch). The costing desk does not add
-it, does not leave a line for it, and puts the decision to the
-owner with its size: 15% of the four shoot lines (production house,
-permit, access, talent) is shown as a number beside the apart lines,
-"for the owner's decision, not added". The sheet stays cost x 5.
+## No handling fee
+A handling or production fee on shoot lines is a margin by another
+name, and the price rule is sheet x 5 with nothing added (LEDGER
+4ch). The costing desk adds no fee, leaves no line for one and works
+out no figure for one. A client who asks why: the shoot lines are
+passed on at cost. The sheet stays cost x 5.
 
 ## One price on the sheet
 The sheet is internal and the price is the agency's cost x 5. The
@@ -66,7 +65,7 @@ and the proposal shows the two parts.
   supplier quotes at cost.
 - The price covers only what the agency makes; the shoot lines are
   quotes that lapse; the permit and releases are Compliance's.
-- The handling fee is a decision for the owner, with its figure.
+- No handling fee is added; the price rule has none.
 
 ## Steps
 1. Split the film seconds into plates and generated.
@@ -75,7 +74,7 @@ and the proposal shows the two parts.
    date.
 4. Sum the apart lines; do not multiply.
 5. Show both months and the net total with the apart lines under it.
-6. Send the owner the handling figure as a question.
+6. Hand the sheet up with the apart lines listed; no fee line.
 
 ## Failure modes
 - Pricing all 40 seconds as generated.

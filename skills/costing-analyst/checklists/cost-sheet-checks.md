@@ -28,7 +28,8 @@ Each item passes or fails on evidence in the sheet.
       contingency or handling fee on the sheet.
 - [ ] No cheap, fast or draft model on any line.
 - [ ] Every `[unverified]` rate and every assumption is listed at the
-      end.
+      end; no price field holds a figure from a page that could not be
+      read (the sheet is incomplete, not priced, not issued).
 - [ ] The sheet's total equals the sum of its lines.
 - [ ] AED = USD x the stated rate, with the rate's date.
 - [ ] Price = AED x 5, rounded up to the next AED 10; no floor, no
@@ -38,3 +39,19 @@ Each item passes or fails on evidence in the sheet.
 - [ ] The all-pictures and all-films prices are shown.
 - [ ] No client name, figure or secret from a real client.
 - [ ] Nothing here is worded for the client: no multiplier or cost.
+
+## If the load doubles
+No human review is added (owner 4cx, 4er). Three lists:
+- **Stop**: what is no longer done, and why. Only work that changes no
+  price: a second read of a line already read in the last 30 days,
+  prose polish on notes, a re-count of a run whose playbook did not
+  change.
+- **Automate**: every check becomes a script. The script lists are the
+  checks above: the total equals the sum of the lines; every line has
+  provider, model, unit, price, currency, date, source; no line is
+  older than 30 days; price = AED x 5 rounded up to AED 10; apart
+  lines are outside the total; no price field is empty or untagged.
+- **Refuse to drop**: the price rule (sheet x 5, no discount), the
+  date and source on every line, the total equals the lines.
+Record each dropped check with the role that accepted it (Operations
+Manager) and the date. A drop with no record is not allowed.

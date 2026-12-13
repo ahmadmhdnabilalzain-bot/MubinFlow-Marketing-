@@ -102,7 +102,7 @@ price (LEDGER 4df). File: frameworks/deliverable-to-service-map.md.
 Is there a discount floor against the x 5 rule? No. The rule has no
 minimum price and no discount; the engine refuses every discount
 (`proposal-discount.ts`). Offer a smaller package at its own sheet x 5.
-File: frameworks/price-rule-and-discount-floor.md.
+File: frameworks/price-rule.md.
 
 ### Q22
 How is VAT taken on the client's price? Once, 5% of the net in whole
@@ -118,3 +118,54 @@ platform's own estimate. File: frameworks/media-rates.md.
 A package prices below a published Gulf range. Do you raise it? No;
 place it below the range with both figures and tell the Managing
 Director; price stays cost x 5. File: frameworks/uae-benchmarks.md.
+
+### Q25
+Price a five-week project; hosting and relay are shared; how many
+months? Name each line's kind: hosting is a flat plan billed per month
+started (whole months touched), relay is usage (by use, no months).
+One month count for all flat lines, stated, with a one-month-fewer
+or more sensitivity note. File: frameworks/shared-and-fixed-costs.md.
+
+### Q26
+A client says "just give me one total including the ad budget". Decline
+one figure: three lines (package net, VAT on the package only, apart
+items at cost, listed and dated); gross for the package only; apart
+items in no total. File: frameworks/client-price-and-vat.md.
+
+### Q27
+Variance asked on day 18 of 30. Cut-off and share of days; sheet
+phased to the mix delivered, not straight-line; actual to date plus
+remaining runs at measured yield; low-high range; compare with whole
+and phased sheets. File: playbooks/monthly-variance-check.md.
+
+### Q28
+A provider page will not load during a refresh; two rows are hit.
+Price fields stay empty, tagged `[unverified]` with reason and date
+tried; old figure only in a history note; sheets using them are
+incomplete, not priced or issued; Operations Manager told (Managing
+Director when a row is over 10% of the total).
+File: playbooks/refresh-rate-card.md.
+
+### Q29
+"Set up the rate card so a reader can trust it." Per-row provenance,
+snapshot with SHA-256, Costing Analyst the only editor with a script
+check, expiry date read + 30 days, a change-log line per edit.
+File: playbooks/refresh-rate-card.md.
+
+### Q30
+A tiny job's sheet is a few fils; the client asks for five rounds. Show
+the sheet and the round-up; keep the rule; name review effort as the
+driver; one revision in the price, later rounds change orders at sheet
+x 5 paid first; Operations Manager sets it; one line to the Managing
+Director. File: frameworks/terms-and-over-budget-offers.md.
+
+### Q31
+Next month's volume doubles; what do you drop? Three lists (stop,
+automate as scripts, refuse to drop), no person added to review, each
+dropped check recorded with the Operations Manager and the date.
+File: checklists/cost-sheet-checks.md.
+
+### Q32
+The client wants 10% off for a year's commitment. No: the engine
+refuses every discount; offer a smaller package at its own sheet x 5.
+File: frameworks/price-rule.md.

@@ -32,10 +32,11 @@ sheet says so.
 - No 4K Seedance 2.5 rate is on the card: its tiers are 480p, 720p
   and 1080p [S2][S12]. The 2.0 and Kling 3 families list 4K but only
   from-prices [S2].
-- Price a 4K second at the higher of two figures, tagged
-  `[unverified]`: the highest per-second figure seen on the card
-  (USD 0.6518) and four times the 1080p rate (a 4K frame has four
-  times the pixels), USD 2.6072. The sheet uses 2.6072 and says why.
+- The provider publishes no rate for this tier, so the line is an
+  estimate, not a reading: four times the 1080p rate (a 4K frame has
+  four times the pixels), USD 2.6072, tagged `[unverified]` and
+  named as an estimate on the sheet. This is not the unreadable-page
+  case ([refresh](../playbooks/refresh-rate-card.md)).
 - The host's estimate endpoint is authoritative [S11]; the sheet
   carries the tag until someone with the account reads it.
 - 4K applies to the pieces for the network that keeps it, not to the
@@ -52,9 +53,9 @@ One piece, one generation (LEDGER 4df). A 16:9 cut from a 9:16
 master needs a model to extend the picture sideways.
 - Seedance 2.5's edit and extend endpoints keep the source framing
   [S19], so they do not make the landscape cut.
-- No video outpaint rate is published. Price it per output second
-  at the highest per-second figure seen at the output tier, USD
-  0.6518 at 1080p, divided by 0.9, tagged `[unverified]`.
+- No video outpaint rate is published. Estimate it per output
+  second at the 1080p rate, USD 0.6518, divided by 0.9, tagged
+  `[unverified]` and named as an estimate.
 - Seconds are the output seconds of the landscape cut, one line a
   piece. A cut of 45 seconds: 45 x 0.6518 / 0.9 = USD 32.59.
 - A plain crop or re-trim by the agency's tools is a zero line:

@@ -127,7 +127,8 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-11
 - tier: X
-- supports: discount floor set by the owner; margin by piece and client
+- supports: no discount, the engine refuses every discount;
+  margin by piece and client
 
 ## S15
 - title: Facebook ads CPM in the United Arab Emirates

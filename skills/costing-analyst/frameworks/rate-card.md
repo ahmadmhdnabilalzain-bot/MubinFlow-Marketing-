@@ -4,7 +4,10 @@ Rates read: 2026-12-10, from each provider's own published page or
 price response. Re-read a line when it is older than 30 days
 ([refresh](../playbooks/refresh-rate-card.md)). USD unless stated; the
 dirham rate is in [currency](currency-and-rounding.md). Columns per
-line: provider, model, unit, unit price, currency, date, source.
+line: provider, model, unit, unit price, currency, date, source, page
+address, time read, role that read it, SHA-256 of the page text, expiry
+(date + 30 days) ([keep the card honest](
+../playbooks/refresh-rate-card.md)).
 Owner rules: best model for the kind of step (4db); platform delivery
 size, never 4K without a written brief (4dc).
 
@@ -89,5 +92,9 @@ size, never 4K without a written brief (4dc).
 
 ## Lines with no rate read
 A service added later: read its page, write the line with its unit
-price and date. A price that cannot be read is `[unverified]`, used at
-the highest figure seen, and named on the sheet.
+price and date. A page that cannot be read leaves the price empty, tagged
+`[unverified]` with the reason and the date tried; the old figure
+stays in a history note only. A sheet using the row is incomplete: not
+priced, not issued, listed to the Operations Manager (Managing
+Director when the row is above 10% of the total)
+([refresh](../playbooks/refresh-rate-card.md)).

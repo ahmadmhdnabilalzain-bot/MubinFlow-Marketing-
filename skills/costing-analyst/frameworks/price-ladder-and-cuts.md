@@ -4,8 +4,8 @@ Verified: 2026-12-13. Use when the Managing Director asks for tiers
 (bronze, silver, gold), for reduced variants of a package, or for a price
 that a cheaper rival or a client's procurement has challenged. The price
 rule does not move: sheet total x 5, rounded up to AED 10, no minimum
-price, no margin of your own ([price rule](price-rule-and-discount-floor.md)).
-The discount floor is the owner's number in the engine; you do not set it.
+price, no margin of your own ([price rule](price-rule.md)).
+No discount is given: the engine refuses every discount.
 
 ## A ladder of tiers
 

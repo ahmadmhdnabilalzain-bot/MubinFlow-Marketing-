@@ -27,6 +27,23 @@ owns the check ([financials](
 7. If the cause is lasting, issue a new sheet. A price changes only by
    a new sheet and the Managing Director's quote.
 
+## If the month is not complete
+Asked part-way through a month, or for a month the brief leaves open,
+do not treat it as finished and do not project the next month.
+1. State the cut-off date and the share of days elapsed.
+2. Phase the sheet: planned spend to the cut-off from the mix
+   delivered so far, not straight-line, because launches and shoots
+   are uneven. Shared lines billed per month stay whole.
+3. Project actual to month end = actual to date + remaining planned
+   runs at the measured yield.
+4. Give a low-high range from the two assumptions that matter most
+   (yield and one-offs) and say so.
+5. Compare with the whole-month sheet and with the phased sheet; flag
+   against the whole-month sheet at 20% [judgment].
+Where the brief does not say whether the month is complete, state both
+readings in one line and answer the one the dates support. A worked
+case: [a part month](../examples/variance-part-month.md).
+
 ## Decision points
 - Volume from posts added with no change order: the Account Manager
   raises one; the new sheet prices the change.
