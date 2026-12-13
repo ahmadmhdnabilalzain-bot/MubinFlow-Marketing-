@@ -6,9 +6,11 @@ description: >-
   the fixed and the moving (Islamic) calendar with a month-by-month 2027
   planner, working week and Ramadan hours, media and platforms, buying
   behaviour, business landscape, geography and place names, money and
-  VAT display, tone and imagery, and the UAE-only scope rule. Load it
-  before planning, writing, scheduling or targeting anything for UAE
-  audiences, and when a brief names another country.
+  VAT display, tone and imagery, and the UAE-only scope rule
+  with a decline test and worked cases. Load it before planning,
+  writing, scheduling or targeting anything for UAE audiences. If a
+  brief names another country, a regional bloc or a foreign currency,
+  tax, time zone or holiday, read scope first.
 ---
 
 # UAE market
@@ -19,6 +21,7 @@ general facts and keep only their role-specific consequences.
 
 ## How to use this pack
 
+0. If the brief names another country, read [scope](scope.md) first.
 1. Find the topic in the router and read that file, not the whole pack.
 2. Treat every tagged fact as dated: `[unverified]` points to `sources.md`,
    where the retrieval date is. Re-check anything marked `Verified:`
@@ -47,6 +50,12 @@ general facts and keep only their role-specific consequences.
 
 ## Router
 
+- [Scope](scope.md), read first, before any other file: the brief names
+  "Saudi", "Kuwait", "Qatar", "Bahrain", "Oman", "GCC", "Gulf-wide",
+  "regional", "another country", "export", "abroad", any non-UAE city,
+  currency, time zone, VAT, public holiday or dialect, or "one plan for
+  several markets". Holds the UAE-only rule, a decline test and worked
+  cases.
 - [People](people.md): read when sizing an audience, choosing which
   group to target, or comparing emirates.
 - [Languages](languages.md): read when choosing Arabic, English or both,
@@ -59,8 +68,8 @@ general facts and keep only their role-specific consequences.
   Ramadan, either Eid, the Islamic new year or any date that is
   announced late.
 - [Sport, culture and community calendar](calendar-sport-culture.md):
-  read when a plan needs sport, culture, food, Gulf national days or
-  community seasons, and to see which dates are still to confirm.
+  read when a plan needs sport, culture, food or community seasons,
+  and to see which dates are still to confirm.
 - [2027 planner](planner-2027.md): read when drafting an annual or
   quarterly plan for 2027.
 - [Working week](working-week.md): read when scheduling posts, calls,
@@ -89,7 +98,6 @@ general facts and keep only their role-specific consequences.
 - [Tone and imagery](tone-imagery.md): read when writing or reviewing
   copy, visuals, video or influencer briefs, with right and wrong
   examples.
-- [Scope](scope.md): read when a brief names another country or a regional bloc.
 - [Sources](sources.md): read when a client asks where a fact comes
   from or when a fact needs re-checking.
 
