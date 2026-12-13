@@ -3781,3 +3781,18 @@ The owner's words are in
   by the 4cx and 4er route (no native speaker, no person in the
   loop); their dialect marks are flagged as less certain. The owner
   can read every mark and cause in the private repository.
+
+### 4fl. Use the installed skills and plugins without asking (owner, 2026-12-13)
+
+- **Owner**: "Run skills and plugins that would [help] you always
+  automatically. We have plenty".
+- **Means**: the lead and every worker use the installed skills and
+  plugins that fit the task, every time, without asking first
+  (CLAUDE.md lead step 2 made standing). Each brief names the skills
+  its worker should load. A skill whose engine would send private
+  material to an outside service, or that spends money or contacts
+  people, is used for its method only; its engine is not run (4fj,
+  CLAUDE.md "The owner"). Applied first on 13 December: context
+  degradation and reasoning-trace patterns in the cause analysis; the
+  evaluation skill's self-grading check (the lead audits a sample of
+  every marker's marks); test-first skill writing for every pack fix.
