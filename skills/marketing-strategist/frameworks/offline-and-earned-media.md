@@ -36,7 +36,7 @@ local social instead. [judgment]
    municipal permits; the media owner normally holds the site permit,
    and content approval has lead time. Ask for the lead time in
    writing; plan with the slower of the owner's and the authority's.
-   [unverified] Sector content (health, finance, property) needs the
+   [unverified] Sector content (health, finance, food, education) needs the
    sector approval first ([compliance](../../compliance/SKILL.md)).
 6. Flight: two to four weeks, not one; avoid a start in the last week
    before a holiday when site sets are full.

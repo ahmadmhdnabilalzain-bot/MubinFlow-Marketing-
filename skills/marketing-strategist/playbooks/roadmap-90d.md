@@ -30,6 +30,14 @@ client approval times, access status.
    optimise: read results, cut, scale, plan the next quarter. Done when
    each phase has a goal stated as an outcome, not a task list, and a
    growth action starts in week one.
+2b. **Calendar shift check.** The fasting month starts about eleven days
+   earlier each year, so its days fall in different months. Compare
+   days per month inside the window this year and last
+   (`node scripts/window-overlap.mjs`, four dates), then re-weight each
+   month's phasing by the change instead of copying last year's
+   shape; scale the other months so the year still sums to the
+   budget. Done when a changed month shows before and after. Worked
+   case: [Nujum Tutoring](../examples/calendar-shift-nujum-tutoring.md).
 3. **Order by dependency.** Mark what blocks what (access before
    tracking; tracking before paid; approvals before creative). Find the
    critical path. Done when no task starts before its blocker.
@@ -66,7 +74,8 @@ waits for its proof; content that makes no such claim does not wait.
 
 - Growth work starting in week one: the business's story and people,
   how it works, what it knows (customers' questions, answered), its
-  craft, replies to people who already write in.
+  craft, and replies to comments only if the client said yes, within
+  the details the client confirmed.
 - Held, with the proof named: results, before-and-after, endorsements,
   regulated claims, paid reach, platform numbers.
 - Decision rule: when every audience task sits after day 30, write the

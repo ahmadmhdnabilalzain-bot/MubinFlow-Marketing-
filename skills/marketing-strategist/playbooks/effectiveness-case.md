@@ -39,6 +39,27 @@ guide before an award entry [unverified, entry guide not readable on
    a time-series with the other causes removed. Say which. Platform
    reported conversions alone are not proof [S12; measurement pack,
    attribution file].
+4b. **Sums before the test.** A proposed test or survey is
+   unfinished without the power sum, the leakage line and the stop
+   rule. Run `node scripts/test-math.mjs` for the arithmetic.
+   1. Power sum. Geo test: standard error = weekly area noise x
+      square root of 2 over the square root of (areas per arm x
+      weeks), from the client's own noise; the smallest effect seen
+      is 2.8 times that; area-weeks needed for the effect wanted
+      (see [geo test power](../frameworks/geo-test-power.md)).
+   2. Leakage line. Where shoppers cross emirate lines a geo split
+      leaks: use a time-based on-and-off or a customer-level
+      holdout, and say so.
+   3. Stop rule. The date, the sample or the result at which the
+      test ends, written before it starts.
+   4. A claim that rests on a survey: who was asked, how many, how
+      chosen. Give the margin for that n and the n for the margin
+      wanted. Name selection bias (who answered) and survivorship
+      (who is no longer there to ask).
+   5. Propose the cheapest test that can fail.
+   Done when each proposed test shows its sum, its leakage line and
+   its stop rule. Worked case:
+   [Safar Luggage](../examples/test-sums-safar-luggage.md).
 5. **Report results as a ladder**: reach, behaviour, business result,
    return. Give the figure, the period, the method and the grade.
    Show negatives too (a metric that fell).

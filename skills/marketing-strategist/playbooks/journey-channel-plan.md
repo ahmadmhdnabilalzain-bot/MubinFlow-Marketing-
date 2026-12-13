@@ -42,6 +42,21 @@ positioning, baseline funnel, channel audit, budget, capacity.
    adjust. Typical start for a small account: 60 to 80% to demand
    capture, 15 to 30% to reach, 5 to 10% to test. Done when the split
    sums to the budget and shows the monthly pacing. [judgment]
+6b. **Borrowed ratio check.** A split borrowed from a study (60:40,
+   a share for reach) is a benchmark, not a pack fact. Before it sets
+   the split, work these steps
+   ([brand and activation](../frameworks/brand-and-activation.md)).
+   1. Name the study, market, years, sample and what it counted.
+   2. Grade it benchmarked, never measured here.
+   3. List the confounders it cannot rule out: entries chosen by who
+      submits, category, budget size, period, how "activation" was
+      defined.
+   4. Keep the study's detail the study's: do not carry its second
+      figures, labels or thresholds into this client's plan.
+   5. Shift spend in stages with a test and a read date.
+   Done when the split cites its study with the grade and the
+   confounders, and the first shift has a test and a date. Worked
+   case: [Khayal Furniture](../examples/borrowed-ratio-khayal-furniture.md).
 7. **Set channel KPIs and the next test.** One leading and one lagging
    KPI each, with floor, target and stretch from the tree. Done when
    each channel's first test is named.

@@ -30,6 +30,18 @@ conversion tracking; fix that first.
 - What it is not: a proven law for any given business, a UAE finding,
   or a rule for small local firms.
 
+## Borrowed ratio check
+
+Before any ratio from a study sets this client's split, run the
+check; the steps live in the
+[channel plan](../playbooks/journey-channel-plan.md) (6b). In short: name
+the study, market, years, sample and what it counted; grade it benchmarked,
+never measured here; list what it cannot rule out (entries chosen by who
+submits, category, budget size, period, how "activation" was defined, as in
+the critics' point above); keep the study's detail the study's; shift in
+stages with a test and a read date. A ratio quoted without these is a
+failure mode below.
+
 ## Using it with a small client
 
 Treat 60:40 as a prior for brands with enough budget to buy reach at

@@ -18,7 +18,7 @@ guests or press.
   Calendar files in [seasonality planning](seasonality-planning.md).
 - Commerce: the large Dubai shopping season, Dubai Food Festival-type
   events, trade shows in the business calendar (technology, health,
-  property, food) [unverified].
+  food, education) [unverified].
 - Sport and culture: look up the year's list in the planner.
 
 ## Decide in order

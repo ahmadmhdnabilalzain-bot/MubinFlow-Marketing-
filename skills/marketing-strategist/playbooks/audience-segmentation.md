@@ -42,6 +42,21 @@ data, platform audience reports, sales or front-desk conversations.
    fit with what the client does best. Pick one primary and at most
    one secondary segment. Done when the choice and the rejected
    segments are written with reasons.
+6b. **Odds from the mix.** Use when you know a trait's share among
+   lapsed customers and among active ones and must say what drives
+   the lapse, or where to put test money.
+   1. Odds = share over (1 minus share), for each group. The ratio of
+      the two odds says how much likelier the trait is among the
+      lapsed. Check n for each group; under 60, or fewer than 10
+      people with the trait, is direction only.
+   2. Split the test budget across the causes in proportion to
+      likelihood, with a floor so each cell reaches its minimum
+      conversions. Write cell size and AED. A cause that cannot
+      reach the floor is dropped, not starved.
+   Run it: `node scripts/test-math.mjs odds` and `... cells` (see the
+   top of the script). Done when the ratio, the n check and the cell
+   table with AED exist. Worked case:
+   [Badiya Tours](../examples/odds-and-reach-badiya-tours.md).
 7. **Map what the segment knows.** Using
    [audience knowledge](../frameworks/audience-knowledge.md), mark each
    fact needed to act as knows, partly, does not know or unknown, with

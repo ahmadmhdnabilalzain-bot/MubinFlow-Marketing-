@@ -23,7 +23,7 @@ whether it earns a place; the specialist pack holds the method.
   feed it. Never promise a citation. Load the
   [ai-search](../../ai-search/SKILL.md) pack for the audit method and
   read its evidence table; the SEO specialist runs it. Use it when the
-  category is researched by questions (clinics, advisory, property).
+  category is researched by questions (clinics, advisory, schools).
 - **Arabic social listening**: what people say, in dialect, about the
   client and category; crisis thresholds. Load
   [social-listening](../../social-listening/SKILL.md). Tools read public

@@ -38,11 +38,26 @@ benchmark ranges, capacity, seasonality index.
    spend, customers and cost per customer for each, and the budget
    fits only some scenarios. One cell selects the scenario and every
    output recomputes from it; no output is typed over.
-4b. **Rank the sensitivities.** Move each input by the same share
-   (10 per cent) and rank by effect on the main output; see
-   [Sensitivity](../frameworks/decide-under-uncertainty.md). Done when
-   the table names the top two inputs to test first. Low, base, high
-   answers "how sure are we": the range and the input that decides it.
+4b. **Three cases and a ranked table.** Low, base, high with a
+   ranked table; never a base and a naive case only.
+   1. Each input gets a pessimistic and an optimistic end, with its
+      basis (account history, tool range, benchmark). A cost input's
+      pessimistic end is the higher number.
+   2. Three cases: all pessimistic, base, all optimistic.
+   3. Move one input at a time to each end; rank by the swing in the
+      main output. See
+      [Sensitivity](../frameworks/decide-under-uncertainty.md).
+   4. Name the top two inputs to test first, and any input that
+      flips the decision.
+   5. Say which case the budget survives: the cases whose output
+      meets the target.
+   Run it: `node scripts/sensitivity.mjs model.json` (formula,
+   inputs, target; prints the cases, the ranked swings and what
+   survives). Done when the three cases and the ranked table sit
+   side by side and the top two inputs are named. Low, base, high
+   answers "how sure are we": the range and the input that decides
+   it. Worked case:
+   [Tamr Meal Box](../examples/forecast-gates-tamr-meal-box.md).
 5. **Apply seasonality.** Multiply by the monthly index
    ([seasonality](../frameworks/seasonality-planning.md)) so spend follows
    demand and capacity. Done when the monthly plan sums to the budget.
@@ -65,6 +80,20 @@ benchmark ranges, capacity, seasonality index.
    over the ceiling. Action: cap bids at AED 124 and test the
    cheapest channel first. Done when ceiling, gap, cash and action
    are written. [judgment]
+6c. **Ceiling from life value.** When life value comes in two
+   versions (net of returns or not, an early or a later cohort),
+   work the ceiling for each.
+   1. Ceiling = life contribution per customer over the target ratio,
+      once per version. Cap at the lower of the two until a cohort
+      read settles which holds.
+   2. State today's cost, the gap to the cap, payback in months
+      (cost per customer over monthly contribution) and the action.
+   3. In a cut or a pause, show first-order return and life-value
+      return side by side against break-even: a line below it on the
+      first order may clear it over life
+      ([cuts](../frameworks/incrementality-and-budget-cuts.md)).
+   Done when both ceilings, the cap, the gap, payback and the action
+   are written, and any cut shows both returns. [judgment]
 7. **Find the binding constraint.** Is it budget, capacity, conversion or
    creative? State it with the number. Done when the plan names what,
    if relaxed, lifts results most.
@@ -72,6 +101,28 @@ benchmark ranges, capacity, seasonality index.
    holds or stops (for example scale if cost per customer is below target
    for two consecutive weeks with 30 or more conversions). Done when the
    triggers are in the roadmap.
+9. **Release by gate.** A seasonal budget is set on the plan and
+   the seasonality index, never on an announcement or a rival's
+   move. Hold part (a reserve, 15 to 25 per cent [judgment]) and
+   release it by gate. Each gate has four fields: signal,
+   threshold, date and owner. Add weekly bands per metric: green,
+   amber, red, set from about twice the weekly standard error (see
+   [seasonality](../frameworks/seasonality-planning.md)), with the
+   action for each. Done when every gate and band is in the
+   roadmap with its owner and an action.
+10. **Effective date against the peak calendar.** A change shows up
+   after a lag. Read the lag from the client's own series (the last
+   change of this line and how many days passed before the metric
+   moved); effect date = start + lag. List gifting, festival and
+   sale dates after it (Ramadan, Eid, the sale peaks; dates are
+   estimates until announced, [uae-market](../../uae-market/SKILL.md)).
+   Move the start so the effect never lands on a peak. Where a
+   feeder line shrinks, the pool of the line it feeds shrinks after
+   the lag: write the rule that sets that line's budget and
+   frequency cap from the pool
+   ([dependency chain](../frameworks/incrementality-and-budget-cuts.md)).
+   Done when each change shows start, lag, effect date and the
+   nearest peak, and none lands on one.
 
 ## Decision points
 
@@ -100,6 +151,8 @@ the cell, read the output tab); a ranked sensitivity table is on a
 tab; flat or long-format files carry formulas as live formulas or
 name the script that makes them. A calendar effect (a peak, Ramadan)
 appears as a stated shift with its size, never hidden in a rate.
+Three cases and a ranked table are present; every reserve has a gate
+and every change an effect date clear of the peaks.
 
 ## Failure modes
 
