@@ -95,7 +95,7 @@ counsel before acting. See [compliance](../../compliance/SKILL.md).
    - Google Ads Transparency Center: advertisers and the ads they served
      on Search, Display, Gmail and YouTube, filtered by date and place;
      extra targeting data is shown only in certain countries, and the
-     page lists none in the Gulf [S5].
+     page lists none in the UAE [S5].
    - TikTok Commercial Content Library: ads shown to a user in the last
      year, kept a year after the last showing; the extra detail it
      describes is for the EEA, the United Kingdom, Turkey and

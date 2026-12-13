@@ -24,9 +24,9 @@ Community Manager's, with `community-rules`). Media:
 [motion](../motion-design/SKILL.md).
 
 ## Start here: task words that lead to a file
-- [Saudi language](../gcc-markets/saudi-language.md): read when a client
-  says launch in Saudi, a Riyadh or Jeddah branch, a Saudi audience;
-  then [Saudi calendar](../gcc-markets/saudi-calendar.md) for dates.
+- [Localisation](frameworks/localisation.md): read when a client names
+  another country (a Riyadh branch, a Saudi audience): outside scope,
+  passed to the Account Manager; also for UAE variants.
 - [Crisis severity](frameworks/crisis-severity.md): read when a customer
   is ill, got a rash, or says a product hurt them; the minutes are in
   the [response matrix](frameworks/response-matrix.md) illness row.
@@ -223,7 +223,7 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Brief review](checklists/video-brief-review.md): read before it goes.
 - [Report review](checklists/report-review.md): read before the report goes.
 - [Permits](checklists/creator-and-shoot-permits.md): read before a shoot.
-- [UAE](uae.md): read for what the UAE and GCC change.
+- [UAE](uae.md): read for what the UAE changes.
 - [Tools](tools.md): read for schedulers, listening, inbox tools.
 - [Sources](sources.md): read to check where a fact came from.
 

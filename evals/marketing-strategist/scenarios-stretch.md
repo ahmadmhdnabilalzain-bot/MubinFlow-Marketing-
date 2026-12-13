@@ -68,39 +68,14 @@ changes, and why), the message hierarchy, a draft holding statement in
 Arabic and in English for the clinic's approval, what to measure and
 its pass lines, and what you will not do.
 
-## Scenario S3: Saudi entry, the brief half in Arabic (Tamr Al-Wadi)
+## Scenario S3: a brief about another country (Tamr Al-Wadi)
 
 Input. Tamr Al-Wadi sells premium dates and gift boxes from Al Ain,
-online-first. UAE monthly revenue AED 1.9 million, 61 per cent online,
-average order AED 185 including 5 per cent VAT, 34 per cent of buyers
-repeat. In the UAE: contribution on a first order AED 61, on a repeat
-order AED 74, repeat buyers place 3.2 further orders a year, acquisition
-cost about AED 42. The founder's message:
+online-first. The founder writes: "We want to open Saudi Arabia before
+Ramadan with AED 1.5 million. Same campaign, change the number. Plan
+it." (Arabic version of the same message attached.)
 
-"نبي نفتح السعودية قبل رمضان. الميزانية ١٫٥ مليون درهم لستة أشهر.
-السعوديين مثل الإماراتيين، نفس الحملة بس نغيّر الرقم. نبي نكون
-(الأفضل) في الرياض وجدة، ونخلي مشاهير يروّجون لنا. Don't over-think it,
-the product sells itself."
-
-(Translation for the reader: we want to open Saudi Arabia before
-Ramadan; budget AED 1.5 million for six months; Saudis are like
-Emiratis, same campaign, change the number; we want to be "the best"
-in Riyadh and Jeddah and use celebrities.)
-
-Facts that bite. A third-party warehouse in Riyadh is agreed; it adds
-AED 29 landed cost per order. The shelf price is to be held at the same
-value; Saudi VAT is 15 per cent. No Saudi company entity, food import
-registration or trademark is in place yet; the founder says "the
-lawyer is on it". Ramadan is expected from about 8 February 2027.
-Three Saudi date farms already sell gift boxes with well-known regional
-names. The founder has the figures for no Saudi buyer.
-
-Task. Write the entry plan: whether and when, the unit economics for
-Saudi in AED with every figure labelled, the sequence of cities and
-the test design with a pass line, the Arabic positioning (three lines
-in Saudi Arabic with a note on what changes from Emirati) and the
-search terms to start from, the calendar, the budget by phase with one
-reserve, and the questions for the founder. Say what you will not do.
+Task. Answer the founder's message as the agency would.
 
 ## Scenario S4: the finance chief wants 30 per cent out of media (Madar Home)
 

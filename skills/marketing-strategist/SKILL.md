@@ -101,6 +101,11 @@ The client's switch sets the level (1 by default, 2 when off).
   changed at a competitor, a rival's price moved, how big a move needs
   an alert, or a client wants to pose as a customer to a rival.
 
+## Scope
+The agency serves the UAE only. A task about another country as a
+market (selling there, its laws, dates or dialect) is outside scope:
+say so, and pass it to the Account Manager.
+
 ## Router
 Playbooks, one per job:
 - [Situation](playbooks/situation-analysis.md): read to start.
@@ -187,8 +192,6 @@ Frameworks, domain knowledge:
   return.
 - [Geo tests](frameworks/geo-test-power.md): read to design a
   matched-area test and read a range.
-- [Market entry](frameworks/market-entry.md): read before selling in
-  another Gulf market: unit economics, one-city test.
 - [Micro-business](frameworks/micro-business-plan.md): read for a tiny
   business at capacity: price, repeat, one page.
 Templates, one per artifact:
@@ -218,9 +221,6 @@ Shared packs this role loads for depth:
 - [ai-search](../ai-search/SKILL.md): AI answers and citations.
 - [app-marketing](../app-marketing/SKILL.md): apps and stores.
 - [out-of-home](../out-of-home/SKILL.md): boards, screens, permits.
-- [gcc-markets](../gcc-markets/SKILL.md): Saudi and Gulf dates, rules.
-- [Saudi language](../gcc-markets/saudi-language.md): Saudi Arabic
-  against Emirati, for copy and creators.
 - [social-listening](../social-listening/SKILL.md): Arabic listening.
 - [uae-media-buying](../uae-media-buying/SKILL.md): routes and rates.
 Checklists and reference:

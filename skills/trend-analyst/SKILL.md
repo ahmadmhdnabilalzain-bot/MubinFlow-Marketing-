@@ -28,7 +28,7 @@ permits, claims), [platform-specs](../platform-specs/SKILL.md),
 [social-listening](../social-listening/SKILL.md) (queries, news),
 [ai-search](../ai-search/SKILL.md),
 [industry-playbooks](../industry-playbooks/SKILL.md) (luxury, hotels),
-[measurement](../measurement/SKILL.md), [gcc-markets](../gcc-markets/SKILL.md).
+[measurement](../measurement/SKILL.md).
 
 ## Operating principles
 
@@ -148,7 +148,7 @@ Frameworks (domain knowledge):
 - [Noise and the tiny base](frameworks/noise-and-tiny-base.md): thin
   search series; ratios from a handful.
 - [Dialect checklist](frameworks/dialect-checklist.md): an Arabic
-  trend from another region, made Gulf.
+  trend from another region, made Emirati.
 - [Answer a senior](frameworks/answer-a-senior.md): an order to ride,
   boost or buy.
 - [Series, join, post-mortem](frameworks/series-join-and-post-mortem.md):

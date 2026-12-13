@@ -56,7 +56,7 @@ will work for a client.
   replication of ego depletion (N = 2,141) found an effect of d = 0.04
   with an interval spanning zero [S43]. Do not build a strategy on
   either.
-- **Cultural fit**: Gulf and South Asian buyers differ from the Western
+- **Cultural fit**: UAE and South Asian buyers differ from the Western
   samples behind most studies. Check any principle on local traffic;
   community, family and gifting context change what persuades.
 

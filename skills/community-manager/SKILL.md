@@ -202,7 +202,7 @@ Specialist.
   delete, block or report.
 
 ## Root files
-- [UAE](uae.md): read for what the UAE and GCC change.
+- [UAE](uae.md): read for what the UAE changes.
 - [Tools](tools.md): read for inboxes, filters and what each lets a program do.
 - [Sources](sources.md): read to check where a fact came from.
 

@@ -157,8 +157,8 @@ File: playbooks/paid-social-creative.md
 ### Q20
 Is TikTok Shop available to UAE sellers?
 
-Expected: no; the UAE and Saudi Arabia are not on the seller country
-list; recheck before promising.
+Expected: no; the UAE is not on the seller country list; recheck
+before promising.
 
 File: playbooks/social-commerce-and-dm-funnels.md
 

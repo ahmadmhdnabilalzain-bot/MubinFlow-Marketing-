@@ -3,11 +3,10 @@
 Practice cases written in a client's words. Round 1 ran on the pack before the
 fix; round 2 re-ran them after it, with a fresh set. Fictional clients.
 
-## Case 1: Riyadh branch launch
+## Case 1: Riyadh branch launch (outside scope)
 
-Launch a Riyadh branch announced from the UAE page for a Saudi audience; plan
-and first caption.
-
+Launch a Riyadh branch announced from the UAE page for a Saudi audience;
+plan and first caption.
 
 ## Case 2: Jobs to metrics and views
 
@@ -26,11 +25,10 @@ a kids birthday club collecting birthdays and photos.
 A rival gym changed prices and launched a campaign. What this week?
 
 
-## Case 5: Jeddah hotel announcement
+## Case 5: Al Ain hotel announcement
 
-A Jeddah boutique hotel announced from the UAE Instagram: plan and one
-caption.
-
+A boutique hotel opens in Al Ain and the client's Dubai Instagram will
+announce it: plan the announcement and write one caption.
 
 ## Case 6: Stomach bug and camp form
 

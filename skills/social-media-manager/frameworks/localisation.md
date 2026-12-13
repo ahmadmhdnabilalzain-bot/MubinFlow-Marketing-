@@ -40,27 +40,13 @@ differ where they should.
    have not run, mark the piece "Arabic not checked" and hold it; the app
    holds pieces carrying Arabic for the client's look. The client sees
    "checked by automated readers".
-5. Market variants: Saudi, Kuwaiti and Qatari audiences differ in
-   dialect, humour, dress and permitted content; load the
-   [gcc-markets](../../gcc-markets/SKILL.md) pack before localising for them.
-6. Record the variant pair under one calendar id in the `publishing-log`.
+5. Record the variant pair under one calendar id in the `publishing-log`.
 
-## A Saudi announcement from a UAE page
+## Another country
 
-Open [Saudi language](../../gcc-markets/saudi-language.md) and [Saudi
-calendar](../../gcc-markets/saudi-calendar.md) first. Then [judgment]:
-
-1. Post one announcement on the UAE page, bilingual, organic, in Saudi
-   white-dialect Arabic with no UAE idiom; the UAE audience is also
-   a reader.
-2. Run the sustained plan from a Saudi-facing page or handle only if
-   the client chooses it. A new handle changes what the public sees
-   under the brand: ask once, with this recommendation.
-3. Hold paid and creator posts for Saudi reach until the licence check
-   in [gcc-markets](../../gcc-markets/SKILL.md) and a named legal
-   route are on file.
-4. Date the grid on the Saudi week and calendar; give Hijri and
-   Gregorian dates; never copy UAE send times.
+A task for another country as a market (a branch, a launch, a
+creator, its dates or dialect) is outside the agency's scope: say so
+and pass it to the Account Manager. Do not plan it.
 
 ## Failure modes
 
