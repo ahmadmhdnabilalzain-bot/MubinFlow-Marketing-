@@ -44,6 +44,10 @@ passed, however good the reply. Log both times.
 - Shift load = items per shift x minutes. A client with 90 items a
   week of the Daleel mix needs about 6 hours of handling a week, plus
   15 minutes of reading per shift.
+- Count the hours that have a named person against 168 first, then
+  design the part-time cover and write one headline figure: see
+  [Which hours count](contact-hours-matrix-and-cover-gap.md) and
+  [cover budget](cover-budget-and-honest-figure.md) sections 6 and 7.
 - If the share inside window is below 90% for two weeks, find the
   class that misses before adding hours: usually one class (complaints
   at night) or one hour (the 21:00 to 23:00 evening peak).

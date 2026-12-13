@@ -30,24 +30,39 @@ you own the conversation after a post is live.
 - [Matters of law](frameworks/matters-of-law.md): read when a lawyer, a
   threat or "I will sue" appears; the one neutral line is in
   [holding lines](frameworks/holding-lines.md).
-- [Contact hours](frameworks/contact-hours-matrix-and-cover-gap.md):
-  read when a client gives its hours, wants night or 24/7 cover, or the
-  cover is not funded; "how many will arrive when nobody is on", "share
-  outside hours", "168": count the hours first, then the matrix, the
-  lapsed windows, the change request.
-- [Intent classes](frameworks/intent-classes.md): read for "sarcastic",
+- [Contact hours](playbooks/write-community-rules.md): read when a
+  client gives its hours, wants night or 24/7 cover, the cover is not
+  funded, or the budget is part-time; "on-call", "how many agents",
+  "how many will arrive when nobody is on", "share outside hours",
+  "168": then the [matrix](frameworks/contact-hours-matrix-and-cover-gap.md)
+  ("Which hours count" first, then the urgent route), the
+  [part-time design and headline](frameworks/cover-budget-and-honest-figure.md).
+- [Intent classes](playbooks/triage-the-shift.md): read for "copied
+  from", "new account", "same words as an order", a surge of mentions
+  after a fault; then the [classes](frameworks/intent-classes.md).
+  Also for "sarcastic",
   "'sure it is'", "expert says this is false", "they quote our caption
   back", "someone replied with medical advice", "another customer says
   it is safe": sarcasm at our claim and peer advice are classes there.
 - [Arabic, English, mixed](frameworks/arabic-english-mixed.md): read for
   "how to address her", "wrote in the feminine": the form follows the
-  person's own words.
+  person's own words; "Arabizi", "who checks the Arabic", "who reads
+  Arabic": a complaint in Latin-script Arabic goes first to
+  [handle complaints](playbooks/handle-complaints.md).
+- [Reviews from a patient](playbooks/reply-to-reviews.md): read for
+  "review from a patient", "the wait", "rude reception"; then
+  [clinic review replies](frameworks/clinic-review-replies.md).
+- [Measuring answers](playbooks/log-and-measure.md): read for "sample",
+  "hidden comments", "9 in 60", "what share of the day"; then the
+  [measures](frameworks/measuring-answers.md).
 - [Write the rules](playbooks/write-community-rules.md): read for "new
   client, no history", "write the rules", "which comments can we
   answer alone": route each comment R, S or C.
-- [Conflicting orders](frameworks/incident-conflicting-orders.md): read
-  for "owner says say nothing", "two bosses disagree", "delete
-  everything", then the [run sheet](frameworks/incident-run-sheet.md).
+- [Conflicting orders](playbooks/run-a-comment-crisis.md): read for
+  "owner says say nothing", "two bosses disagree", "delete everything",
+  "hide by keyword", "hide the criticism"; then
+  [conflicting orders](frameworks/incident-conflicting-orders.md) and
+  the [run sheet](frameworks/incident-run-sheet.md).
 - [Child data](../compliance/stop-rules.md): read when a parent, club
   or contest touches a child's photo, name or birthday.
 
@@ -204,16 +219,17 @@ Specialist.
 - [Rules, Daleel](examples/community-rules-daleel.md): read for service rules.
 - [Log, Sahaab](examples/engagement-log-sahaab.md): read for a clinic log.
 - [Log, Rimal](examples/engagement-log-rimal.md): read for a shop log.
-- [Replies, Tharwa](examples/replies-worked-tharwa.md): read for worked
-  replies in Arabic and English.
-- [Run sheet, Rihla](examples/incident-run-sheet-rihla.md): read for a
-  worked incident.
-- [Religion, Nahla](examples/religion-error-post-nahla.md): read for a
-  verse on a sale post.
-- [Clinic replies, Al Sahra](examples/clinic-replies-sahra.md): read for
-  clinic reviews and privacy.
-- [Cover budget, Hibr](examples/cover-budget-hibr.md): read for a week's
-  figures and the split.
+- [Replies, Tharwa](examples/replies-worked-tharwa.md): worked replies.
+- [Run sheet, Rihla](examples/incident-run-sheet-rihla.md): an incident.
+- [Religion, Nahla](examples/religion-error-post-nahla.md): a verse.
+- [Clinic, Al Sahra](examples/clinic-replies-sahra.md): reviews, privacy.
+- [Cover budget, Hibr](examples/cover-budget-hibr.md): figures, split.
+- [Cover hours, Nadra](examples/cover-hours-nadra-optics.md): hours.
+- [Review strike, Lulu](examples/review-strike-dental.md): dental review.
+- [Arabizi, Wardah](examples/arabizi-refund-complaint.md): refund, Arabic.
+- [Orders, Souq](examples/conflicting-orders-night-delivery.md): orders.
+- [Copied post, Zahra](examples/copied-post-surge-zahra.md): surge.
+- [Sample, Farha](examples/sample-hidden-comments-farha.md): sample.
 
 ## Checklists
 - [Before sending a reply](checklists/reply-before-sending.md): read at

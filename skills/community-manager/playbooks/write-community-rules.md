@@ -39,6 +39,18 @@ contacts and phone numbers, last quarter's `engagement-log`.
    limits, owner and end date; what it never does; how an automated
    reply says a person follows; who may stop it and how that is logged.
    Done when every class has an end date at the next review.
+7a. Cover. Which hours count: count the hours of the contact list (who
+   can be reached to decide a case), not the reception's or another
+   team's, against 168 (`node scripts/rates.mjs cover`). A regulated
+   or fraud event never waits for a duty start: phone alert to the
+   named person inside 15 minutes, a holding line in the window, the
+   case to the next duty start. For a part-time budget design the
+   staffed band, an on-call route and a weekend check, and write one
+   headline figure:
+   [contact hours](../frameworks/contact-hours-matrix-and-cover-gap.md),
+   [cover budget](../frameworks/cover-budget-and-honest-figure.md).
+   Done when the off-hours events
+   are a whole number and the gap is stated in hours.
 8. Run the [rules review](../checklists/community-rules-review.md), fix
    and send to the Account Manager. Done when the checklist passes.
 9. After the release, brief the Social Media Manager so posts carry
@@ -74,6 +86,14 @@ C (client decides); method and a ten-comment table in
   promise 24 hours.
 - A class the client will not approve: leave it out and route it to the
   client, never guess.
+
+## Hand-in check
+
+Did the hour count use the contact list, not another team's hours? Is
+the off-hours figure a whole number of events? Does a regulated or fraud
+event have a phone route inside 15 minutes at any hour? Is the gap
+stated in hours, and the headline one figure? Is nothing in the rules
+promising cover that has not been priced?
 
 ## Quality gate
 

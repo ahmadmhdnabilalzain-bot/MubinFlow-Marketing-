@@ -59,6 +59,26 @@ number with its basis; none here is a promise of a result.
    [messages to leads](../playbooks/turn-messages-into-leads.md); check
    the gap between the question and the first answer.
 
+## Reading a sample against the population
+
+A sample is what you read; the population is the day. Use it as follows.
+
+1. A share found in a sample is that share: 9 in 60 is 15 per cent. Do
+   not argue it down from another source, and never write "if the other
+   figure were right". Done when the share is written first.
+2. Apply it to the population: share x daily volume = expected items,
+   with a range from the interval. Run `node scripts/rates.mjs sample
+   --hit 9 --of 60 --volume 600`. Done when the estimate and the range
+   are both in the report.
+3. A safety class is level 3 whatever the share. One in 60 is still
+   level 3 ([escalation speed](escalation-speed.md)); a low share does
+   not lower it.
+4. Say what the sample could not see: the hidden items, the other
+   language, the days not drawn. Done when one line says it.
+
+Worked case:
+[hidden comments](../examples/sample-hidden-comments-farha.md).
+
 ## What not to claim
 
 - A rise in comments is not a result of the community work; it follows

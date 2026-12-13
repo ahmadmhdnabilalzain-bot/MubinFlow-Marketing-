@@ -65,8 +65,9 @@ Windows are set in [response windows](response-windows.md).
 - Transliterated Arabic: "kam el se3r", "wen el location", "shukran":
   read as Arabic. Criticism is left; a routine class is answered in
   Arabic script from an approved line or in English as the brand sheet
-  allows; a sensitive class needing an answer gets one English line
-  with a phone offer
+  allows; a sensitive class needing an answer gets the approved
+  Arabic holding line in Arabic script with a phone offer, and the
+  full reply waits for the Arabic Editor
   ([Arabic, English, mixed](arabic-english-mixed.md), rule 2).
 - Mixed: "Hi, ابغى order بكرة": class by the verb (order: buying
   intent), reply in the language the person led with.
@@ -175,3 +176,31 @@ Ten comments for a swimming-lesson club:
 | "Call me 050 000 0000" (own number) | S | hide by rule; ask in private |
 | "شكراً، ممتاز" | R | praise; automated check |
 | "Cheaper at the other club" | C | rumour or competitor; client |
+
+## A copied post, and bystanders
+
+In a surge after a fault, not every post is a customer's. Count by class
+before you report a number.
+
+1. Check each item for five flags: wording or order details copied from
+   another account's post; an account new to the page; few followers;
+   timing inside the surge; text identical to another item. Run
+   `node scripts/coordination-flags.mjs <file>` with the rows (id,
+   account age, followers, minute, text) and the order wording on file.
+   Two or more flags and no order on file is coordinated: report it
+   by the platform steps, do not reply, and keep it out of the customer
+   count. Done when each id has its flags.
+2. Class labels: **customer** (a person with an order or service on
+   file); **coordinated**; **other** (a bystander, a second-hand story,
+   a remark about another business). A bystander is not answered as a
+   customer and is not counted as one.
+3. A place name that exists in more than one emirate ("Al Nahda",
+   "Al Khan", "Muwaileh"): ask the client which before attributing the
+   complaint to a branch or a route. Done when the client has said
+   which.
+4. Report the counts by class: "30 mentions: 14 customers, 9
+   coordinated, 7 other", never one total. Done when the three figures
+   sum to the whole.
+
+Worked case:
+[a surge after a product fault](../examples/copied-post-surge-zahra.md).

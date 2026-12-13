@@ -11,8 +11,8 @@ released rules; the clinic releases every health reply. Method:
   law and health, 4; Reply: "We take this seriously. A member of our team will
   contact you privately." Copy saved; no amount, no offer, not deleted)
 - Arabic 3 stars: waiting room cold, staff polite (Class, level: mixed, 1;
-  Reply: "شكراً لملاحظاتكم. نأسف أن غرفة الانتظار لم تكن مريحة، ويسعدنا أن
-  الفريق كان مهذباً. يتابع فريق تجربة المرضى الأمر، ويسعدنا أن تتصلوا على
+  Reply: "شكراً لملاحظاتكم. راحة غرفة الانتظار ولطف الفريق يهمان لنا.
+  يتابع فريق تجربة المرضى الأمر، ويسعدنا أن تتصلوا على
   <number>." (read by the Arabic Editor))
 - Instagram: "Can I whiten with braces?" (Class, level: health, 2; Reply: "A
   dentist can answer this properly; our team will message you privately. We do
