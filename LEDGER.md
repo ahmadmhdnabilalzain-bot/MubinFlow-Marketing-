@@ -4130,3 +4130,32 @@ The owner's words are in
     suspends the creator until renewed.
   - Clients rate each creator after the job; ratings rank the offer
     order next time.
+
+### 4gc. Photographers and videographers sign up too (owner, 13 Dec)
+
+- **Owner**: the platform is fully automated, so photographers and
+  videographers sign up like UGC creators. An agent asks them every
+  question needed for the agency to know their prices for any client
+  request. Each uploads sample photos and videos by category; clients
+  see that work on the platform, choose the shooter they like, and
+  the same procedure as UGC follows (4ga, 4gb).
+- **Owner** (answer, 13 December): the agency's margin on a shoot is
+  a fixed 20% of the shooter's own price. This replaces the fixed AED
+  2,000 and 4,000 of 4fz, which stay only as the agent's sanity check
+  on a quote. The UGC tiers of 4ga are unchanged.
+- **Lead's reading (technical)**, for the build after the gate:
+  - Sign-up asks: categories (food, venue, product, jewellery, fashion,
+    real estate, events, people), photo and/or video, editing
+    included or not, price per session length (1, 2, 4, 8 hours) and
+    per product item, extras (360-degree video, drone, retouching per
+    image, rush delivery, extra location), travel by emirate,
+    equipment and lighting, delivery days, revisions included,
+    licence for the client's use, availability, IBAN, trade licence
+    or freelance permit.
+  - The agent turns the client's request into the shooter's price
+    lines, picks the cheapest shooters whose samples match the
+    category, and offers the client a short list with samples; the
+    client picks; the price is the shooter's lines + 20%.
+  - Money, chat, clocks, warnings, bans and the agent's check before
+    payout follow 4gb. No shooter available in time: the next on the
+    list; none at all: the market-rate route of 4fz.

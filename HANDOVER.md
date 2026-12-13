@@ -177,7 +177,7 @@ The procedures exist; reuse them, changing only the pin and ids.
 
 ### What comes after the gate (for later; do not build now)
 
-Recorded so that no one asks again (4fs, 4ft, 4fu, 4fx, 4fy, 4fz, 4ga, 4gb):
+Recorded so that no one asks again (4fs, 4ft, 4fu, 4fx, 4fy, 4fz, 4ga to 4gc):
 
 - **Three sides**: the owner's dashboard (clients, invoices, every
   figure an owner needs); the prospect's intake chat; the paying
@@ -237,6 +237,11 @@ Recorded so that no one asks again (4fs, 4ft, 4fu, 4fx, 4fy, 4fz, 4ga, 4gb):
   permit uploaded at sign-up, or no sign-up. Clips up to one minute;
   the agency's standard UGC brief goes to every creator (the full
   list of clocks and the brief is in `LEDGER.md` 4gb).
+- **Shooters (4gc)**: photographers and videographers sign up like
+  creators, with prices per session, item and extra, and sample work
+  by category that clients browse and choose from. Client price = the
+  shooter's price + 20%. The AED 2,000 and 4,000 of 4fz are now only a
+  sanity check. Same money, chat and clocks as UGC.
 - **Think as a real agency**: the owner will not list every case. For
   any situation, do what a top UAE agency would do, put it on the
   quotation and in the plan, and record it; never wait for the owner.
