@@ -3808,3 +3808,22 @@ The owner's words are in
   see the packs or the fixes; the order of sitting is unchanged
   (4fj): exam 2 is sat after exam 1's gaps are closed, then exam 3,
   then the gate.
+
+### 4fn. Opus writes exams 2 and 3; up to 20 sessions (owner, 2026-12-13)
+
+- **Owner**: "Exam 2 and 3 will be written by Opus, and the agents
+  that will do the test, they will do it with Sonnet. [...] So the
+  questions will be tougher, and Sonnet will have to develop a lot
+  to actually solve them." And: "when I say we need to finish
+  quickly, I mean you open more parallel sessions. I didn't say you
+  activate the speed mode, because that burns tokens for nothing. So
+  have more sessions in parallel, even up to 20".
+- **Means**: exams 2 and 3 are written by Opus sub-sessions; the
+  candidates sit on Sonnet 5.5, the model the agents run on (4bd).
+  Each paper is checked by a Sonnet reader with no packs: an item it
+  answers well is hardened. The writers first started on Sonnet were
+  stopped before they had pushed anything and restarted on Opus. Up
+  to 20 sub-sessions run at once (replaces the 10 of 4fm). Finishing
+  quickly means more sessions in parallel, never the fast output
+  mode: no session uses it. All other work stays on Sonnet 5.5 (4bd).
+  Papers and keys stay in the private repository (4fh).

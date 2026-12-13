@@ -191,12 +191,17 @@ fix units; Sonnet sub-sessions build the fixes in parallel.
   `marks/synthesis`: at most 14 fix units and draft public briefs
   (no exam content). The lead leak-checks them, copies them into
   `docs/briefs/` and starts the builds (test-first, 4fl skills).
-- Running in parallel (4fm, at most 10 at once): exam 1 repair
-  (practical and panel ready to sit, `marking/REPAIR-BRIEF.md`),
-  exam 2 writers A, B, C (`exam2/BRIEF.md`, branches `exam2/<id>`;
-  writers D and E for the remaining 14 agents follow when slots
-  free), exam 3 writer (`exam3/BRIEF.md`). Session ids in the
-  private repo's briefs' reports. The sitting order is unchanged.
+- Running in parallel (4fn, at most 20 at once): exam 1 repair
+  (practical and panel ready to sit, `marking/REPAIR-BRIEF.md`);
+  exam 2 on Opus, 8 writers W1 to W8 (`exam2/BRIEF.md`, branches
+  `exam2/w1` to `exam2/w8`); exam 3 on Opus, 5 writers X1 to X5
+  (`exam3/BRIEF.md`, branches `exam3/x1` to `exam3/x5`; X1 also
+  writes the core and the hand-in validator). Candidates sit on
+  Sonnet; each paper is hardened against a Sonnet reader with no
+  packs. Fix builds take free slots first: they are the critical
+  path. Lead's call: exams 2 and 3 are marked by Opus, because the
+  Sonnet markers of exam 1 were measured lenient (17% of sampled 3s
+  were a 2). The sitting order is unchanged.
 - The "native Gulf Arabic reviewer" open point below is closed: 4cx
   and 4er rule out a native speaker and a person in the loop; those
   two agents' dialect marks are flagged as less certain.
