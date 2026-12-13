@@ -4,6 +4,11 @@ Read when footage or photographs are cut, graded, joined, mixed and
 encoded; when graphics rendered elsewhere are composited; or when a
 whole simple piece is to be drawn with filters or with editly.
 
+FFmpeg itself (commands, cutting, joining, encoding, colour, loudness,
+captions, analysis) is in the [ffmpeg](../ffmpeg/SKILL.md) pack, run on
+the same build. This file keeps the editly route and the pieces drawn
+with filters; where the two overlap, the ffmpeg pack governs.
+
 Verified: 2026-12-06: FFmpeg 6.1.1 (system build) and editly 0.14.2,
 rendered here [S54][S57][S65]
 
@@ -12,7 +17,8 @@ rendered here [S54][S57][S65]
 FFmpeg is LGPL 2.1 or later, and GPL for all of it if its GPL parts are
 used; the build here has `--enable-gpl` and x264, so check the build's
 licence before it ships inside a product or is handed to a client
-[S54]. Which build a service must use, and the reading that a service
+[S54] (see [licence](../ffmpeg/hardware-encoders-and-licence.md)). Which build a
+service must use, and the reading that a service
 only running it is a different case from shipping it, is in
 [toolbox.md](toolbox.md). editly is MIT [S57]. No legal advice.
 
@@ -102,9 +108,14 @@ Why each part is there:
 - Loudness: `loudnorm=I=-16:TP=-1.5:LRA=11` in one pass gave -16.1 LUFS
   measured with `ebur128` on the output [S65]. One pass is an
   estimate; use two passes (measure, then apply) for delivery
-  (video-editing).
-- Not rendered here: `concat`, `xfade`, subtitles through libass,
-  ProRes or WebM export from FFmpeg itself. Test a frame before use.
+  (video-editing; [loudnorm two-pass](../ffmpeg/audio-loudness.md)).
+- `concat`, `xfade`, subtitles through libass and ProRes or WebM export
+  from FFmpeg were not rendered for this file; they are run and
+  checked in the [ffmpeg](../ffmpeg/SKILL.md) pack
+  ([joining](../ffmpeg/joining-concat.md),
+  [transitions](../ffmpeg/transitions-xfade-acrossfade.md),
+  [captions](../ffmpeg/arabic-captions-libass.md),
+  [masters](../ffmpeg/encoding-prores-and-masters.md)).
 
 ## Compositing graphics rendered elsewhere
 
@@ -248,12 +259,15 @@ source [S65].
   107.7, 139.0), within 3 levels. Tags found in the other tools' files:
   HyperFrames BT.709 limited; Remotion default BT.470BG full range
   (JPEG frames) or none (PNG); Revideo, Motion Canvas, editly, FFmpeg
-  defaults: none [S65].
+  defaults: none [S65]. The full tagging rule is in
+  [colour tags and range](../ffmpeg/colour-tags-and-range.md).
 - **Easing and overlap.** FFmpeg filters take expressions of `t`; write
   the curve once, `e = 1 - pow(1 - u, 3)` for an ease-out, and reuse it
   (the skeleton's counter and fades). Stagger by changing the offset in
   each expression.
-- **Frame pacing.** `-r 30` with `-vsync cfr` gives a constant rate. A
+- **Frame pacing.** `-r 30` with `-fps_mode cfr` (the older name is
+  `-vsync`) gives a constant rate; see
+  [frame rate](../ffmpeg/frame-rate-conversion.md). A
   24 fps source converted with `fps=30` repeated every fifth frame
   (45, 75, 75, 0, 75 px steps for a linear mover): render at 30. Check
   `nb_frames` against seconds times rate, and audio against video length
@@ -267,4 +281,5 @@ source [S65].
 `ffprobe` for frames, size, rate, pixel format and both stream lengths;
 a patch of colour against the source; loudness with `ebur128`; frames
 at each text entrance; Arabic joined, ordered and uncut; two renders
-compared by checksum.
+compared by checksum. The full hand-off check is in
+[judging an FFmpeg output](../ffmpeg/judging-an-ffmpeg-output.md).

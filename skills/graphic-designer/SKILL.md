@@ -240,11 +240,11 @@ Shared: [specs](../platform-specs/SKILL.md) (sizes, safe zones),
 [compliance](../compliance/SKILL.md) (claims, policy),
 [measurement](../measurement/SKILL.md) (test statistics),
 [video-production](../video-production/SKILL.md) (shoots),
-[video-editing](../video-editing/SKILL.md) (titles, motion),
-[media-generation](../media-generation/SKILL.md) (generated pictures),
+[editing](../video-editing/SKILL.md) (titles, motion),
+[media](../media-generation/SKILL.md) (generated pictures),
 [higgsfield](../higgsfield/SKILL.md) (Higgsfield pictures),
-[motion](../motion-design/SKILL.md) (motion),
-[out-of-home](../out-of-home/SKILL.md) (outdoor, screens).
+[motion](../motion-design/SKILL.md) (motion), [ffmpeg](../ffmpeg/SKILL.md)
+(encode, captions), [out-of-home](../out-of-home/SKILL.md) (outdoor, screens).
 
 Load [taste](../taste/SKILL.md) when making or checking work: slop lists, UAE
 clichés, benchmark and score sheet.

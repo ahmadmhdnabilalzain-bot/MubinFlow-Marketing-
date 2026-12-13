@@ -238,13 +238,13 @@ When the voice changes between clips or parts, open
 [voice](../media-generation/voice.md) in `media-generation` first: the fix
 is at the request, not in the edit.
 
-Shared packs, by entry only: [video-editing](../video-editing/SKILL.md),
-[video-production](../video-production/SKILL.md),
+Shared packs, by entry only: [editing](../video-editing/SKILL.md),
+[production](../video-production/SKILL.md),
 [motion-design](../motion-design/SKILL.md), [blender](../blender/SKILL.md),
-[gemini](../gemini/SKILL.md), [platform-specs](../platform-specs/SKILL.md),
-[uae-market](../uae-market/SKILL.md), [compliance](../compliance/SKILL.md),
-[media-generation](../media-generation/SKILL.md),
-[elevenlabs](../elevenlabs/SKILL.md) (speech timing for captions).
-Outdoor screens: [out-of-home](../out-of-home/SKILL.md) loops-and-motion
+[ffmpeg](../ffmpeg/SKILL.md), [gemini](../gemini/SKILL.md),
+[specs](../platform-specs/SKILL.md), [uae-market](../uae-market/SKILL.md),
+[compliance](../compliance/SKILL.md), [media](../media-generation/SKILL.md),
+[elevenlabs](../elevenlabs/SKILL.md) (speech timing for captions). Outdoor
+screens: [out-of-home](../out-of-home/SKILL.md) loops-and-motion
 and film-delivery-playbook. Load [taste](../taste/SKILL.md) when making
 or checking work.

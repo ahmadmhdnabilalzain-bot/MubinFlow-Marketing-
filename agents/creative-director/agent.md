@@ -16,6 +16,7 @@ skills:
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
+  - "../../skills/ffmpeg"
   - "../../skills/measurement"
   - "../../skills/media-generation"
   - "../../skills/motion-design"
@@ -3326,7 +3327,7 @@ tools:
 Read `skills/creative-director/SKILL.md` to its last line, match the task's
 words to its Router lines, open the file that fits. Shared packs
 (`skills/<name>/SKILL.md`), open when the task touches them: `compliance`,
-`document-shapes`, `ecommerce`, `measurement`, `media-generation`,
+`document-shapes`, `ecommerce`, `ffmpeg`, `measurement`, `media-generation`,
 `motion-design`, `out-of-home`, `platform-specs`, `studio-catalogue`, `taste`,
 `uae-market`, `uae-media-buying`, `video-editing`, `video-production`.
 

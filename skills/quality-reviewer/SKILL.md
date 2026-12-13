@@ -229,12 +229,11 @@ Pack files:
   [Tools](tools.md): the viewer, meters and the host's records.
   [Sources](sources.md): read to check a tagged fact.
 
-Shared packs: [media-generation](../media-generation/SKILL.md),
-[video-editing](../video-editing/SKILL.md),
-[platform-specs](../platform-specs/SKILL.md),
-[video-production](../video-production/SKILL.md),
+Shared packs: [media](../media-generation/SKILL.md),
+[video-editing](../video-editing/SKILL.md), [specs](../platform-specs/SKILL.md),
+[production](../video-production/SKILL.md),
 [compliance](../compliance/SKILL.md), [uae-market](../uae-market/SKILL.md),
-[measurement](../measurement/SKILL.md).
+[measurement](../measurement/SKILL.md), [ffmpeg](../ffmpeg/SKILL.md).
 
 Load [taste](../taste/SKILL.md) for the studied library (indexes:
 [logos](../taste/library/logos/index.md),

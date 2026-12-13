@@ -21,6 +21,7 @@ skills:
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
+  - "../../skills/ffmpeg"
   - "../../skills/gemini"
   - "../../skills/higgsfield"
   - "../../skills/measurement"
@@ -3322,7 +3323,7 @@ tools:
 Read `skills/quality-reviewer/SKILL.md` to its last line, match the task's words
 to its Router lines, open the file that fits. Shared packs
 (`skills/<name>/SKILL.md`), open when the task touches them: `blender`,
-`compliance`, `document-shapes`, `ecommerce`, `gemini`, `higgsfield`,
+`compliance`, `document-shapes`, `ecommerce`, `ffmpeg`, `gemini`, `higgsfield`,
 `measurement`, `media-generation`, `platform-specs`, `taste`, `uae-market`,
 `video-editing`, `video-production`.
 
