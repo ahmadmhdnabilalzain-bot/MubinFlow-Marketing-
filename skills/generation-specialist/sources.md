@@ -568,18 +568,6 @@ automated reading and are not sources.
 - supports: a buyer's own statement that 2.39 content can sit in a 2048 by
   858 container; search result only, page not opened in full
 
-## S96
-- title: Real Estate Ad Permit (Trakheesi service page)
-- publisher: Dubai Land Department
-- url: https://dubailand.gov.ae/en/eservices/real-estate-ad-permit/
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: advertising kinds covered by the permit, the documents asked
-  for, permit through the Trakheesi system, and the rule that off-plan
-  projects not registered with the Escrow Account Department are not
-  shown at exhibitions for Dubai properties
-
 ## S97
 - title: FFmpeg Filters Documentation (ssim, psnr, libvmaf)
 - publisher: FFmpeg

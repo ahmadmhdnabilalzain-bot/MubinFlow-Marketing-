@@ -618,17 +618,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - supports: palettegen makes one palette for a stream; paletteuse applies
   a palette and can encode a GIF; reserve_transparent for GIF
 
-## S77
-- title: Dubai Land Department provides 'Madmoun' service to verify validity of
-  real estate ads via QR codes
-- publisher: Government of Dubai Media Office
-- url: https://mediaoffice.ae/en/news/2023/april/18-04/dubai-land-department-barcode-check
-- published: 2023-04-18
-- retrieved: 2026-12-10
-- tier: P
-- supports: QR code on real estate permits expected on print and audiovisual
-  adverts from 24 April 2023; code lets the public verify the advert
-
 ## S79
 - title: UAE announces Eid Al Etihad 2025 logo guidelines: dos and don'ts
 - publisher: Gulf News
@@ -726,16 +715,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-10
 - tier: X
 - supports: Talabat relaunch of its private brand; quick commerce platform
-
-## S89
-- title: DESIGN QUARTER AT D3 X STEVEN HARRINGTON (RE Worldwide, Dubai, Meraas)
-- publisher: LIONS (Dubai Lynx entry)
-- url: https://www.lovethework.com/work-awards/entries/design-quarter-at-d3-x-steven-harrington-702056
-- published: 2024
-- retrieved: 2026-12-10
-- tier: S
-- supports: entry credited to RE Worldwide, Dubai for Meraas, 2024, shortlisted
-  Dubai Lynx, Industry Craft Illustration
 
 ## S90
 - title: Packaging is more than a pretty face, it's the product's first promise

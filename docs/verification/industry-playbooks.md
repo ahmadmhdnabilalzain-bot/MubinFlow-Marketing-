@@ -54,7 +54,8 @@ Built 2026-12-10 on branch `claude/mb-industry-playbooks`.
 
 - Unit: lead platforms. Files: `lead-platforms.md` (hub, rate-card
   questions, speed rule, CRM routing, 90-day judgement),
-  `lead-platforms-car.md` (DubiCars, YallaMotor, dubizzle motors), `lead-platforms-travel-jobs-clinics.md`
+  `lead-platforms-car.md` (DubiCars, YallaMotor, dubizzle motors),
+  `lead-platforms-travel-jobs-clinics.md`
   (Google hotel booking links, online travel agents, metasearch, job
   boards, clinic booking). Each sector playbook gained a short "Lead
   platforms" pointer.
@@ -62,7 +63,8 @@ Built 2026-12-10 on branch `claude/mb-industry-playbooks`.
   `questions-3.md`, Q55 to Q62.
 - Checks: validate-pack, check-lines pass.
 
-Coverage map: car portals, `lead-platforms-car.md`; hotel metasearch, free booking links, online
+Coverage map: car portals, `lead-platforms-car.md`;
+hotel metasearch, free booking links, online
 agents, direct booking, `lead-platforms-travel-jobs-clinics.md`; job
 boards and clinic aggregators, same file; CRM routing and speed rule,
 `lead-platforms.md`.

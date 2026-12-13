@@ -152,8 +152,6 @@ Playbooks, one per job (every prompt is built through the
   ([example](examples/dar-al-hilwa-sweets-film.md)),
   [bulk](playbooks/bulk-programme.md)
   ([example](examples/sidra-court-programme.md)),
-  [true views](playbooks/true-views-and-impressions.md)
-  ([example](examples/sidra-court-true-views.md)),
   [shot plan from reports](playbooks/shot-plan-from-reports.md)
   ([example](examples/shot-plan-from-reports.md)).
 - [Audit](playbooks/audit-first-attempt.md): monthly;
