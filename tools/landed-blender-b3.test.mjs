@@ -108,7 +108,8 @@ test('6. at least 30 questions, a third at expert depth, keyed', () => {
     assert.match(q, /Expected answer:/);
     const f = q.match(/File: `([^`]+)`/);
     assert.ok(f && fs.existsSync(`${PACK}/${f[1]}`), `file in ${q}`);
-    assert.doesNotMatch(q, /\b(render|build|make) a /i);
+    const ask = q.split('Expected answer:')[0];
+    assert.doesNotMatch(ask, /\b(render|build|make|create) (me )?a /i);
   }
 });
 

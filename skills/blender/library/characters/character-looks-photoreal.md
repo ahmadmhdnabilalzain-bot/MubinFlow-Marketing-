@@ -63,7 +63,8 @@ that is nearly right looks wrong [judgment].
   position of the key light; 3 per cent of frame width in size
   [judgment].
 - Eyes follow with a Track To or Damped Track constraint on a
-  target; add a little saccade noise [judgment].
+  target (`DAMPED_TRACK` with `track_axis = 'TRACK_Y'` was accepted on
+  5.3.1 [S755]); add a little saccade noise [judgment].
 
 ## Light for faces
 

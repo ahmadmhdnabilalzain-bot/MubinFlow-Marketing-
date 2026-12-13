@@ -79,11 +79,17 @@ Facts that bite:
   rig active), and call `bpy.ops.object.parent_set(
   type='ARMATURE_AUTO')`. A 24-segment cylinder body got 160
   vertex groups, one per deforming bone, and an Armature modifier.
+- Clean-up operators exist on 5.3.1 [S755]: `vertex_group_normalize_all`,
+  `vertex_group_limit_total`, `vertex_group_mirror`, `vertex_group_smooth`
+  and `vertex_group_clean` (all under `bpy.ops.object`).
 - Trap: scale not applied, or open edges in the mesh. Fix the mesh,
   then skin again; do not paint around bad geometry.
 - Corrective shapes: when a joint pinches, add a shape key and a
   driver on the bone angle [S711][S707]. Drivers link one property to
-  another [S711].
+  another [S711]. Run on 5.3.1 [S755]: `kb.driver_add('value')` with a
+  Transforms variable on a bone (`ROT_X`, `LOCAL_SPACE`) and the
+  expression `max(0, ang) / 1.5` gave a key value of 0.5 for a
+  bone turned 0.75 radian.
 
 ## IK, FK and the first frames
 

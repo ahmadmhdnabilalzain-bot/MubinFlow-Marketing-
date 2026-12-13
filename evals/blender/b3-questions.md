@@ -282,3 +282,15 @@ normals; the shader shows emission where Backfacing is 0 and transparent where
 it is 1.
 File: `library/characters/character-looks-toon-npr.md`
 
+### Q-B3-41
+Depth: expert
+How do you generate hair on a mesh from a script on 5.3.1, and how do you set
+its density?
+
+Expected answer: Append Generate Hair Curves from the bundled
+procedural_hair_node_assets.blend, make a hair_curves object with surface and
+surface_uv_map set, add a NODES modifier with that group, and set inputs
+through modifier.properties.inputs[identifier]['value']; item assignment
+raises a TypeError. Density is per square metre.
+File: `library/characters/character-hair-cloth-crowds.md`
+

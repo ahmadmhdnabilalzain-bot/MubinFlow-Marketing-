@@ -30,6 +30,34 @@ shot.
   surface transforms must match the modifier object's, or hair lands
   in the wrong place [S719]. For hair that follows guide curves, use
   Interpolate instead [S719].
+- The hair node groups ship inside Blender 5.3.1 as the asset file
+  `procedural_hair_node_assets.blend` (Generate, Interpolate, Clump,
+  Braid, Curl, Frizz, Smooth, Trim and more) [S755]. Headless recipe,
+  run on 5.3.1 [S755]:
+  ```python
+  import bpy, os
+  d = bpy.utils.system_resource('DATAFILES', path='assets')
+  f = os.path.join(d, 'nodes', 'procedural_hair_node_assets.blend')
+  with bpy.data.libraries.load(f, link=False) as (src, dst):
+      dst.node_groups = ['Generate Hair Curves', 'Clump Hair Curves']
+  c = bpy.data.hair_curves.new('hair')
+  c.surface = body                      # the mesh object
+  c.surface_uv_map = body.data.uv_layers[0].name
+  hair = bpy.data.objects.new('hair', c)
+  bpy.context.collection.objects.link(hair)
+  m = hair.modifiers.new('gen', 'NODES')
+  m.node_group = bpy.data.node_groups['Generate Hair Curves']
+  m.properties.inputs['Input_15']['value'] = 1000.0   # Density
+  ```
+  Inputs and defaults found: Hair Length 1.0, Control Points 12,
+  Density 10 per square metre, Viewport Amount 1.0, Seed 0 [S755].
+  Set them through `m.properties.inputs[identifier]['value']`;
+  `m['Input_15'] = ...` raises a TypeError [S755]. Density 1000 on a
+  sphere of area 12.6 m2 gave 12,483 curves; Hair Length 0.3 shortened
+  them; the default gave 123 to 132 curves on the same sphere (the
+  scatter is random) [S755]. `bpy.ops.object.curves_empty_hair_add()`
+  makes a CURVES object whose first modifier is the Hair Dynamics
+  group [S755].
 - Groom recipe [judgment]: 2,000 to 5,000 guide strands, interpolate
   to 50,000 to 150,000 render strands, add Clump and Frizz at two
   scales, a little Noise, Smooth last, Trim the tips.
@@ -81,6 +109,12 @@ needs to swing, and only when the rigged version cannot do it
   cloth; colliders must be meshes; set Quality, Distance and Impulse
   Clamping; turn on Self Collisions [S716]. Higher quality means
   fewer tears and slower runs [S716].
+- Headless bake, run on 5.3.1 [S755]: set `point_cache.frame_start` and
+  `frame_end`, then call `bpy.ops.ptcache.bake(bake=True)` inside
+  `bpy.context.temp_override(point_cache=cloth_modifier.point_cache)`;
+  it returned FINISHED and `is_baked` was true (a memory cache; the
+  disk cache was off, so save the blend file with the cache or turn on
+  `use_disk_cache` and keep the cache folder).
 - Bake: set start and end, Bake; clear the cache after moving or
   editing the object; use equal subdivision for render and preview
   because each level is cached [S717].

@@ -60,11 +60,17 @@ it. Keep the sheet open beside each shot and compare before render.
 4. Hold poses on twos (12 drawings per second) and on threes for
    slow action; render the same way (see the "twos" note in
    [character-looks-toon-npr.md](character-looks-toon-npr.md)).
-5. Mouths as a separate set: nine mouth drawings (A to H and X, as
+5. Run on 5.3.1 [S755]: a Grease Pencil object can be parented to a
+   bone (`parent_type = 'BONE'`, `parent_bone = name`); layers are made
+   with `data.layers.new('line')` and frames with `layer.frames.new(n)`;
+   `layer.use_onion_skinning` is a per-layer switch. Keys on
+   `hide_render` of a mouth object come out CONSTANT, so a mouth shows
+   or hides exactly on its frame.
+6. Mouths as a separate set: nine mouth drawings (A to H and X, as
    in the Rhubarb set [S728]) on a mouth layer or nine small objects
    shown and hidden by keys [judgment]; the voice drives which shows
    (see [character-lipsync.md](character-lipsync.md)).
-6. Save a turnaround sheet and a palette per character.
+7. Save a turnaround sheet and a palette per character.
 
 ## Line Art: a 3D body drawn as 2D
 

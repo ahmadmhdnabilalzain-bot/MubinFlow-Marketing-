@@ -1100,7 +1100,9 @@
   frames; Principled Hair on scripted curves; subsurface enum values;
   Shader to RGB toon in EEVEE; Freestyle needs a line style; Line Art
   radius; inverted hull recipe; shape key job output; object info
-  instances move in step
+  instances move in step; hair node assets appended and run (Density, Hair
+  Length, modifier inputs by identifier); cloth cache bake by operator;
+  shape key driver; vertex group operators; Grease Pencil bone parent
 
 ## S756
 - title: Sprite Fright: Illusion of Simplicity
