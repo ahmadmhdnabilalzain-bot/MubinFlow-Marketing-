@@ -61,18 +61,19 @@ release levels and words are in the hand-offs standard; the
   date moves). Safe stop is a protective action: needs no release at
   any level; stop an automation we own, log it, tell the manager and
   account manager at once.
-- **Inside a standing release** (the owner signs it once for agency money, or
-  the client's authorised user releases it for client work, release level,
-  LEDGER 4a; limits, owner and end date named): `ops-queue-rules` (WIP caps
-  and queue rules); `freelancer-roster`, at level 2 only (names the
-  freelancers, the rate, the monthly hour limit and the end date); temporary
-  extra checks after an error.
-- **Prepared for the owner's or the client's release:** setting WIP caps and
-  queue rules at levels 0 and 1; moving work to a freelancer at levels 0 and
-  1; tool purchases, upgrades, cancellations; access changes; automations that
-  write, post, email or spend, and re-running one; starting a stopped
-  automation again; any client-facing date; hires; the release of a page to
-  the public.
+- **Inside a standing release** (the Managing Director settles it once
+  for agency money, or the client's authorised user releases it for
+  client work, release level, LEDGER 4a; limits, owner and end date
+  named): `ops-queue-rules` (WIP caps and queue rules);
+  `freelancer-roster`, at level 2 only (names the freelancers, the rate,
+  the monthly hour limit and the end date); temporary extra checks after
+  an error.
+- **Prepared for the Managing Director or the client's release:** setting
+  WIP caps and queue rules at levels 0 and 1; moving work to a freelancer
+  at levels 0 and 1; tool purchases, upgrades, cancellations; access
+  changes; automations that write, post, email or spend, and re-running
+  one; starting a stopped automation again; any client-facing date;
+  hires; the release of a page to the public.
 - **Never:** delete client data, accounts, backups or logs; contact a
   client or regulator; switch off a safeguard; pause another role's
   channel (ask its owner); spend or pay; change a procedure so that it
@@ -96,6 +97,8 @@ sign-off says accepted or declined, with the failed check named.
 
 Route by task first: "switch tool", "contract renews", "notice period",
 "keeps our archive": read tool-selection, the notice and records parts;
+"tool was down", "replay", "catch up the queue": incident-response
+(replay after an outage);
 "left without handover", "only admin gone", "left without notice",
 "resigned today", "last day was yesterday", "last day", "locked out of
 the client's account": read access-management, urgent recovery (revoke
@@ -103,12 +106,21 @@ first, hand over second), then incident-response;
 new client, read confirm-resources then capacity-planning step 7;
 "everyone is booked", "we are at full load", "over capacity", over 100
 per cent: capacity-planning, demand above capacity;
+"can we take this client", "load plan", "is the team over":
+capacity-planning (the estimating-bias check, step 3a), then
+utilisation-queues;
+"two people coded the causes", "agreement between coders", "kappa":
+quality-system (chance-corrected agreement in the error log), then
+continuous-improvement (root cause before fix);
 "dashboard", "what should we measure", "utilisation of a shared
 designer", "load looks fine but work is late": flow-metrics (dashboard
-section) and utilisation-queues (which hours is the percentage of);
+section), playbooks/bottleneck.md (sign-off draw, step 4a) and
+utilisation-queues (which hours is the percentage of);
 "agent that changes budgets", "auto-adjust bids", "let the agent move
 money": ai-agent-operations, before an agent may change spend, and
 automation-management, before activation;
+"margin memo", "order limit", "approval limit": scope-and-change-orders,
+the memo to the Managing Director (steps 7 to 10);
 scope change or "memo on margin loss", "memo", "why did margin fall",
 "explain the overrun to the MD": read scope-and-change-orders, the
 memo to the Managing Director; client leaving, read
@@ -183,6 +195,18 @@ read client assurance.
   30 minutes.
 - [Sahaab resources](examples/resource-confirmation-sahaab.md): read for one.
 - [Tharwa bottleneck](examples/bottleneck-tharwa.md): read for the method.
+- [Najma capacity](examples/capacity-bias-abu-dhabi.md): read for the
+  estimating-bias check.
+- [Burj Lane kappa](examples/kappa-dubai-agency.md): read for
+  chance-corrected agreement.
+- [Sharjah change price](examples/change-price-sharjah.md): read to price
+  out-of-scope hours.
+- [Ajman margin memo](examples/margin-memo-ajman.md): read for a memo
+  with a check row.
+- [Clinic replay](examples/replay-dubai-clinic.md): read to classify a
+  queue after an outage.
+- [Video sign-off draw](examples/signoff-draw-video.md): read to load a
+  constraint with its sign-offs.
 - [Tharwa questionnaire](examples/questionnaire-tharwa.md): read for one.
 - [Assurance review](checklists/client-assurance-review.md): read to sign.
 - [Pre-handoff](checklists/pre-handoff.md): read before sending an artifact.

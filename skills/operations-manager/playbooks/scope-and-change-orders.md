@@ -83,6 +83,23 @@ would have stopped it [S82].
    is priced by a new cost sheet; the Managing Director gets the
    margin number.
 
+6. **State the price of the out-of-scope hours as a figure,** not only
+   a share.
+   1. Split the logged hours line by line against the signed scope: in
+      scope, in scope but over volume, out of scope. Done when each
+      hour has one label and the scope line it rests on.
+   2. Out-of-scope hours x the loaded hourly cost, plus model and
+      freelancer cost, is the cost sheet; the price is the cost sheet
+      x 5, in AED (4ch). Done when an AED figure stands next to the
+      hours. Show the margin lost at cost only as contrast.
+   3. Hours in scope but over a volume cap are priced the same way;
+      say which part is which.
+   4. Run `node skills/operations-manager/scripts/change-price.mjs
+      --rate AED --in H --over H --out H --extras AED`. Never
+      discount (4ch).
+
+   Worked example: [Sharjah retail](../examples/change-price-sharjah.md).
+
 ## Hold and release
 
 - No signature, no start. There is no goodwill cap and no free extra:
@@ -147,6 +164,28 @@ anything. Fixed shape, one page, in this order:
    log.
 6. **What we are not doing:** the options set aside and why (for
    example, no discount, no work for free to keep the client).
+
+Add steps 7 to 10 to any margin memo; a memo without them is not
+complete.
+
+7. **Put a check row in the model.** A row that recomputes the total two
+   ways (by line and by client) and the margin two ways. A mismatch
+   stops the memo. Done when the row shows zero difference.
+8. **Dependency risk.** Name any line resting on one supplier, one
+   creator network or one shooter, the day it fails, and the
+   fall-back with its cost.
+9. **One change-order trigger.** A stated, measurable condition (for
+   example burn at amber, a third pass on one piece) that opens a
+   change order without a meeting.
+10. **Order limit.** When the client's own control caps a single
+   order, never split one piece of work into two orders to stay
+   under it. Show the real value, hand the approval to the account
+   manager for the client's authorised approver, and offer the
+   nearest route inside the control (a staged order with the
+   approver's written yes). Done when no recommendation depends on a
+   split.
+
+Worked example: [Ajman fit-out](../examples/margin-memo-ajman.md).
 
 Worked case (invented agency, fixed fee AED 9,000 a month, 40 hours sold, 3
 clients over). Client X: 52 hours logged, burn 1.30; 5 of 6 deliverables had 4
