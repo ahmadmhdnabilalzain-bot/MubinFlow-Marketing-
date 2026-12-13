@@ -93,8 +93,9 @@ legitimate routine: ask each patient after the visit, a card with a QR
 code at the desk, reply to every review within two days, never offer a
 reward for a review. Target about 6 to 10 new reviews a month, stated
 as a range, not a promise. Four to six pages of facts the clinic
-knows (conditions, costs, doctors, insurance, with Arabic written by a
-native writer) beat thirty posts.
+knows (conditions, costs, doctors, insurance, with Arabic written
+natively and checked by the automated read (reader panel,
+back-translation)) beat thirty posts.
 
 ## Measure and report
 
