@@ -63,6 +63,17 @@ work item age and cycle time [S4]. Add three agency measures.
 - Cycle time long but on-time high: estimates are padded; tighten
   after a month.
 
+## Committing a turnaround term
+
+A contract that says "turnaround within n days" is a commitment
+made on this log. Commit at the 85th percentile of agency time, with
+the clock stopped while the client holds the item. Check the load
+(items a week times days each against 90 per cent of capacity). The
+remedy for a late item is a service remedy: a redo inside the free
+revision, or a priority slot. No money credit, no fee refund; the
+managing director settles any term outside this. Worked case:
+[two-day clause](../library/worked-examples/retainer-turnaround-clause.md).
+
 ## Failure modes
 
 - Gaming: moving the commit date to hit on-time. Count the first

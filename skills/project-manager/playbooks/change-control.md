@@ -102,11 +102,30 @@ the supplier implements a change only once the buyer authorises it
   round cap), or new pieces (priced change). Ask the client which they
   mean, in writing, before work. Until answered, do neither.
 - **Acknowledge, do not agree.** One line: "received, we will confirm
-  scope and cost by Tuesday". Silence is read as yes.
+  scope and cost by Tuesday". This acknowledgement does not agree to
+  scope or cost; nothing moves until the approver says yes in writing.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting. Contract wording is for the Managing Director
 and counsel.
+
+## Approval matrix
+
+When one message carries several requests, do not answer it as one.
+Work item by item:
+
+1. For each item ask who may approve it by written scope, and until
+   when. Done when each row names a person and a date.
+2. An item outside that person's authority waits for the right
+   approver, in writing; the other items go on.
+3. Work the agency did wrongly is remade at the agency's cost.
+4. A first clear revision is free, on the agency, with no line on the
+   quote. A new direction or a second revision is a change order at
+   cost sheet x 5, paid first (4gg, 4ea).
+5. Answer in one reply that lists each item and its treatment.
+
+Worked case: [Fujairah batch](
+../library/worked-examples/fujairah-change-batch.md).
 
 ## Quality gate
 

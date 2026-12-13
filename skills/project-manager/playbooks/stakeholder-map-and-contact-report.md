@@ -75,7 +75,7 @@ can cite "D14". Copy each decision to the decision log the same day.
 Say "per our call" only in internal notes; the client minutes say what
 was agreed. Send the minutes through the Account Manager; if no reply
 in 24 hours, they stand as the record [judgment: wording agreed at
-kick-off, never silence as approval of a deliverable].
+kick-off; a preview follows the 48-hour rule, not this one].
 
 ## 5. Bilingual minutes
 
