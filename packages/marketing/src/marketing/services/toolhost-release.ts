@@ -8,7 +8,7 @@ import {
 } from "@payroll/contract";
 import {
   marketingAsksPerson, marketingCatalogueEntry, marketingDecideAction,
-  marketingLifecycleRow, type MarketingActionDecision,
+  marketingLifecycleRow, marketingShowerOf, type MarketingActionDecision,
 } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingStoreOps,
@@ -213,7 +213,8 @@ async function showIfShown(env: MarketingToolEnv, i: Input,
   if (c?.kind !== "shown-to-client" || ref === undefined) return false;
   const row = marketingLifecycleRow(ref.artifact);
   const e = marketingCatalogueEntry(ref.artifact);
-  if (row?.releasedBy !== "show" || e?.producer !== env.run.agent) {
+  if (row?.releasedBy !== "show" || e === undefined
+    || marketingShowerOf(e) !== env.run.agent) {
     return false;
   }
   const day = await env.ports.clock.localDate();

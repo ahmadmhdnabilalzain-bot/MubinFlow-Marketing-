@@ -308,10 +308,13 @@ const OWNER_RULES = [
   'Price = the costing analyst\'s API cost sheet x 5, in AED. No margin'
     + ' floor, discount, fee review or retention offer changes it. If a'
     + ' brief gives other costs (people, hours), quote sheet x 5, name the'
-    + ' gap, raise it with the owners. [4ch, 4bh]',
+    + ' gap, raise it with the owners. Except real-world work and'
+    + ' creators, priced by the field-work card (LEDGER 4fz, 4ga, 4gc).'
+    + ' [4ch, 4bh]',
   'No cancellations; one free revision with clear, workable feedback; a'
     + ' rework or new direction is a change order at sheet x 5, paid'
-    + ' first. [4ea]',
+    + ' first, except real-world work and creators, priced by the'
+    + ' field-work card (LEDGER 4fz, 4ga, 4gc). [4ea]',
   'No people in the loop: no step waits for a person, a native speaker or'
     + ' a human reviewer. Arabic is checked by machine and by the model'
     + ' reader panel; risky wording is avoided, not escalated. [4er, 4cx]',

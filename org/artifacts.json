@@ -482,7 +482,8 @@
       ],
       "signOff": "account-manager",
       "reviewers": [
-        "arabic-editor"
+        "arabic-editor",
+        "gulf-reader"
       ]
     },
     {
@@ -530,7 +531,8 @@
         "film-editor",
         "colourist",
         "sound-designer",
-        "compositor"
+        "compositor",
+        "account-manager"
       ],
       "signOff": null
     },
@@ -567,7 +569,8 @@
         "ppc-specialist",
         "crm-email-specialist",
         "social-media-manager",
-        "arabic-editor"
+        "arabic-editor",
+        "gulf-reader"
       ],
       "signOff": "creative-director"
     },
@@ -587,6 +590,7 @@
       "reviewers": [
         "social-media-manager",
         "arabic-editor",
+        "gulf-reader",
         "quality-reviewer"
       ]
     },
@@ -699,7 +703,8 @@
       "reviewers": [
         "quality-reviewer",
         "social-media-manager",
-        "arabic-editor"
+        "arabic-editor",
+        "gulf-reader"
       ]
     },
     {
@@ -717,6 +722,7 @@
       "reviewers": [
         "creative-director",
         "arabic-editor",
+        "gulf-reader",
         "trend-analyst"
       ]
     },
@@ -898,7 +904,8 @@
       ],
       "signOff": "performance-lead",
       "reviewers": [
-        "arabic-editor"
+        "arabic-editor",
+        "gulf-reader"
       ]
     },
     {
@@ -963,7 +970,8 @@
       ],
       "signOff": "performance-lead",
       "reviewers": [
-        "arabic-editor"
+        "arabic-editor",
+        "gulf-reader"
       ]
     },
     {
@@ -1046,7 +1054,8 @@
       "producer": "seo-specialist",
       "consumers": [
         "marketing-analyst",
-        "performance-lead"
+        "performance-lead",
+        "account-manager"
       ],
       "signOff": "performance-lead"
     },
@@ -1058,7 +1067,8 @@
       "producer": "ppc-specialist",
       "consumers": [
         "marketing-analyst",
-        "performance-lead"
+        "performance-lead",
+        "account-manager"
       ],
       "reviewers": [
         "marketing-analyst"
@@ -1089,7 +1099,8 @@
       ],
       "reviewers": [
         "managing-director",
-        "arabic-editor"
+        "arabic-editor",
+        "gulf-reader"
       ],
       "signOff": "account-manager"
     },
@@ -1254,6 +1265,7 @@
       ],
       "reviewers": [
         "arabic-editor",
+        "gulf-reader",
         "quality-reviewer"
       ],
       "signOff": "creative-director"

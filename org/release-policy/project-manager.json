@@ -14,32 +14,6 @@
       "person": "operator",
       "inProduct": false,
       "from": ["skills/project-manager/SKILL.md"]
-    },
-    {
-      "id": "send-project-plan-to-client",
-      "what": "Send the project plan to the client",
-      "owner": "project-manager",
-      "kind": "shown-to-client",
-      "level0": "alone",
-      "level1": "alone",
-      "level2": "alone",
-      "standing": null,
-      "person": null,
-      "inProduct": false,
-      "from": ["skills/project-manager/SKILL.md"]
-    },
-    {
-      "id": "show-service-update",
-      "what": "Show the client an update on the one service they bought",
-      "owner": "project-manager",
-      "kind": "shown-to-client",
-      "level0": "alone",
-      "level1": "alone",
-      "level2": "alone",
-      "standing": null,
-      "person": null,
-      "inProduct": true,
-      "from": ["skills/project-manager/SKILL.md"]
     }
   ]
 }

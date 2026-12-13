@@ -92,19 +92,6 @@
       "person": "client",
       "inProduct": true,
       "from": ["skills/ppc-specialist/SKILL.md"]
-    },
-    {
-      "id": "send-roi-report-to-client",
-      "what": "Send the ROI report to the client",
-      "owner": "ppc-specialist",
-      "kind": "shown-to-client",
-      "level0": "alone",
-      "level1": "alone",
-      "level2": "alone",
-      "standing": null,
-      "person": null,
-      "inProduct": true,
-      "from": ["skills/ppc-specialist/SKILL.md"]
     }
   ]
 }

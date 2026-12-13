@@ -1,3 +1,4 @@
+import { marketingShowerOf } from "../../src/marketing/shower";
 import { marketingCanStart } from "../../src/marketing/gates";
 import { marketingNextSteps } from "../../src/marketing/lifecycle";
 import {
@@ -103,7 +104,7 @@ function outward(e: ReturnType<typeof catalogue> & object,
   r: NonNullable<ReturnType<typeof lifecycle>>, date: string,
   level: 0 | 1 | 2): Parameters<typeof applyOrStop>[1] {
   return r.releasedBy === "show"
-    ? { kind: "show", by: e.producer, date, level }
+    ? { kind: "show", by: marketingShowerOf(e)!, date, level }
     : releaseMove(e, r, date, level);
 }
 

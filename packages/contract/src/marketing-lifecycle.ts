@@ -1366,9 +1366,25 @@ export const MARKETING_LIFECYCLE = {
   },
   "arabic-brand-sheet": {
     stage: "strategy",
-    needs: [
-      { artifact: "client-brief", status: "signed-off" },
-      { artifact: "marketing-strategy", status: "signed-off" },
+    needs: [{ artifact: "client-brief", status: "signed-off" }],
+    needsWhen: [
+      {
+        artifact: "marketing-strategy",
+        status: "signed-off",
+        when: "the client did not buy a logo alone",
+        whenId: "logo-not-sold-alone",
+        holdsWhen: [
+          "organic-social",
+          "paid",
+          "paid-social",
+          "paid-search",
+          "search-optimisation",
+          "search-keywords",
+          "email-and-messaging",
+          "conversion",
+          "website",
+        ],
+      },
     ],
     cadence: "once",
     clientApproval: "always",

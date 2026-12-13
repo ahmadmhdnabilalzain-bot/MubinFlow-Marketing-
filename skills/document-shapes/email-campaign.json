@@ -60,7 +60,7 @@
               {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema21"}
+                "items": {"$ref": "#/$defs/__schema22"}
               },
               {
                 "type": "object",
@@ -83,12 +83,12 @@
       "audience": {
         "type": "object",
         "properties": {
-          "segment": {"$ref": "#/$defs/__schema22"},
-          "exclusions": {"$ref": "#/$defs/__schema23"},
-          "finalCount": {"$ref": "#/$defs/__schema24"},
-          "consentBasis": {"$ref": "#/$defs/__schema25"},
-          "consentProof": {"$ref": "#/$defs/__schema26"},
-          "seedList": {"$ref": "#/$defs/__schema27"}
+          "segment": {"$ref": "#/$defs/__schema23"},
+          "exclusions": {"$ref": "#/$defs/__schema24"},
+          "finalCount": {"$ref": "#/$defs/__schema25"},
+          "consentBasis": {"$ref": "#/$defs/__schema26"},
+          "consentProof": {"$ref": "#/$defs/__schema27"},
+          "seedList": {"$ref": "#/$defs/__schema28"}
         },
         "required": [
           "segment",
@@ -116,7 +116,7 @@
           "versions": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema29"}
+            "items": {"$ref": "#/$defs/__schema30"}
           },
           "body": {
             "type": "object",
@@ -159,7 +159,7 @@
               "languages": {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema30"}
+                "items": {"$ref": "#/$defs/__schema31"}
               },
               "arabicRightToLeft": {"type": "boolean"},
               "variant": {"type": "string", "minLength": 1, "maxLength": 200}
@@ -181,7 +181,7 @@
       "buildChecks": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema31"}
+        "items": {"$ref": "#/$defs/__schema32"}
       },
       "sendPlan": {
         "type": "object",
@@ -254,8 +254,8 @@
               "responseTime": {
                 "type": "object",
                 "properties": {
-                  "value": {"$ref": "#/$defs/__schema32"},
-                  "unit": {"$ref": "#/$defs/__schema33"}
+                  "value": {"$ref": "#/$defs/__schema33"},
+                  "unit": {"$ref": "#/$defs/__schema34"}
                 },
                 "required": ["value", "unit"],
                 "additionalProperties": false
@@ -466,11 +466,17 @@
             "items": {"$ref": "#/$defs/__schema18"}
           },
           "returns": {"type": "integer", "minimum": 0, "maximum": 20},
+          "fixes": {
+            "minItems": 1,
+            "maxItems": 30,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema19"}
+          },
           "provisional": {
             "minItems": 1,
             "maxItems": 40,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema19"}
+            "items": {"$ref": "#/$defs/__schema20"}
           },
           "changed": {
             "maxItems": 100,
@@ -740,13 +746,22 @@
       "__schema19": {
         "type": "object",
         "properties": {
+          "artifact": {"$ref": "#/$defs/__schema1"},
+          "point": {"$ref": "#/$defs/__schema6"}
+        },
+        "required": ["artifact", "point"],
+        "additionalProperties": false
+      },
+      "__schema20": {
+        "type": "object",
+        "properties": {
           "field": {"type": "string", "minLength": 1, "maxLength": 120},
           "basis": {"type": "string", "minLength": 1, "maxLength": 300}
         },
         "required": ["field", "basis"],
         "additionalProperties": false
       },
-      "__schema21": {
+      "__schema22": {
         "type": "object",
         "properties": {
           "item": {"type": "string", "minLength": 1, "maxLength": 200},
@@ -756,7 +771,7 @@
         "required": ["item", "requestedFrom", "date"],
         "additionalProperties": false
       },
-      "__schema22": {
+      "__schema23": {
         "type": "object",
         "properties": {
           "rule": {"type": "string", "minLength": 1, "maxLength": 500},
@@ -770,7 +785,7 @@
         "required": ["rule", "source", "count"],
         "additionalProperties": false
       },
-      "__schema23": {
+      "__schema24": {
         "type": "array",
         "items": {
           "type": "object",
@@ -786,19 +801,19 @@
           "additionalProperties": false
         }
       },
-      "__schema24": {
+      "__schema25": {
         "type": "integer",
         "minimum": 0,
         "maximum": 9007199254740991
       },
-      "__schema25": {"type": "string", "minLength": 1, "maxLength": 500},
       "__schema26": {"type": "string", "minLength": 1, "maxLength": 500},
-      "__schema27": {
+      "__schema27": {"type": "string", "minLength": 1, "maxLength": 500},
+      "__schema28": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema28"}
+        "items": {"$ref": "#/$defs/__schema29"}
       },
-      "__schema28": {
+      "__schema29": {
         "type": "object",
         "properties": {
           "recipient": {"type": "string", "minLength": 1, "maxLength": 120},
@@ -807,7 +822,7 @@
         "required": ["recipient", "device"],
         "additionalProperties": false
       },
-      "__schema29": {
+      "__schema30": {
         "type": "object",
         "properties": {
           "language": {"type": "string", "enum": ["en", "ar"]},
@@ -861,8 +876,8 @@
         "required": ["language", "delivery", "text"],
         "additionalProperties": false
       },
-      "__schema30": {"type": "string", "enum": ["en", "ar"]},
-      "__schema31": {
+      "__schema31": {"type": "string", "enum": ["en", "ar"]},
+      "__schema32": {
         "type": "object",
         "properties": {
           "check": {"type": "string", "minLength": 1, "maxLength": 80},
@@ -871,8 +886,8 @@
         "required": ["check", "detail"],
         "additionalProperties": false
       },
-      "__schema32": {"type": "number"},
-      "__schema33": {
+      "__schema33": {"type": "number"},
+      "__schema34": {
         "type": "string",
         "enum": [
           "count",

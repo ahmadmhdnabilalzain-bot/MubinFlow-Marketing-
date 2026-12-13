@@ -134,6 +134,7 @@ test('the body is router, habits, role, then the digest', () => {
   assert.ok(at('## Owner rules') < at('## Your role'));
   assert.match(body, /Price = the costing analyst's API cost sheet x 5/);
   assert.match(body, /\[4ea\]/);
+  assert.match(body, /field-work card \(LEDGER 4fz, 4ga,\s+4gc\)/);
   assert.match(body, /\[4fq\]/);
   assert.match(body, /open the playbook for this task\s+type/);
   assert.ok(at('## Your role') < at('## Protocol digest'));

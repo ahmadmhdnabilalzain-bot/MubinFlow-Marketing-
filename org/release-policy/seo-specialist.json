@@ -40,19 +40,6 @@
       "person": "client",
       "inProduct": true,
       "from": ["skills/seo-specialist/SKILL.md"]
-    },
-    {
-      "id": "send-ranking-report-to-client",
-      "what": "Send the ranking report to the client",
-      "owner": "seo-specialist",
-      "kind": "shown-to-client",
-      "level0": "alone",
-      "level1": "alone",
-      "level2": "alone",
-      "standing": null,
-      "person": null,
-      "inProduct": true,
-      "from": ["skills/seo-specialist/SKILL.md"]
     }
   ]
 }
