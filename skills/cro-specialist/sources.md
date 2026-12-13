@@ -1098,3 +1098,83 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - tier: P
 - supports: advertisers must follow local rules in each targeted
   location; product-specific disclosure rules for loans
+
+## S4201
+- title: Clarity overview
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/clarity/setup-and-installation/about-clarity
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: free forever, recordings, heatmaps, filters, Copilot, integrations,
+  consent and data retention areas
+
+## S4202
+- title: Masking content
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-masking
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: three masking modes strict balanced relaxed, default balanced,
+  inputs and dropdowns always masked, admins only, up to one hour, not
+  retroactive
+
+## S4203
+- title: Heatmaps overview
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/clarity/heatmaps/heatmaps-overview
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: click, scroll, area, conversion and attention maps, no minimum
+  traffic, built from collected sessions with filters
+
+## S4204
+- title: Clarity client API
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-api
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: window.clarity calls: consent, identify, set tags, event
+
+## S4205
+- title: Consent Mode
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/clarity/setup-and-installation/cookie-consent
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: consent signal required for EEA, UK and Switzerland visits from 31
+  October 2025, cookies only after consent when enabled
+
+## S4206
+- title: GrowthBook statistics overview
+- publisher: GrowthBook documentation
+- url: https://docs.growthbook.io/statistics/overview
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Bayesian default with uninformative prior, frequentist option,
+  chance to win, relative uplift
+
+## S4207
+- title: Sequential testing
+- publisher: GrowthBook documentation
+- url: https://docs.growthbook.io/statistics/sequential
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: peeking problem, sequential testing keeps false positives under
+  alpha when looking repeatedly, tuning parameter
+
+## S4208
+- title: CUPED and post-stratification
+- publisher: GrowthBook documentation
+- url: https://docs.growthbook.io/statistics/cuped
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: pre-experiment data reduces variance, Netflix about 40 percent on
+  some metrics, Microsoft about 20 percent more traffic equivalent
