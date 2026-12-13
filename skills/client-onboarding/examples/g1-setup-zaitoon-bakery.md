@@ -8,7 +8,7 @@ newsletter. Files used: [Meta](../frameworks/setup-meta.md),
 [domain and email](../frameworks/setup-domain-email.md),
 [tracking audit](../checklists/tracking-audit.md).
 
-## Route chosen, with reasons
+## Choosing, written down (route chosen, with reasons)
 
 - Store plugins for the Meta and TikTok pixels: the store has no
   developer and a supported connector. Why not Tag Manager: one more
