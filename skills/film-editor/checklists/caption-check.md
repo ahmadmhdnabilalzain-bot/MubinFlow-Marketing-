@@ -13,8 +13,8 @@ render is `not checked`.
   read-back of the render matches it (item 22). Render, OCR round trip
   against the approved string, read-back: a mismatch fails; no person is
   asked.
-- Muted, the captions carry the message ([sound off](../frameworks/sound-off.md),
-  item 23).
+- Muted, the captions carry the message (item 23, [sound
+  off](../frameworks/sound-off.md)).
 - One digit family per film; Arabic number runs isolated; no figure
   changed from the approved copy (item 7, 12).
 - No added claim and no word of compliance, certification or approval.
