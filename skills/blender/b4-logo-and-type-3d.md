@@ -131,3 +131,17 @@ Prices and the formula: `render-engines-and-cost.md`.
   Arabic read back by the Arabic editor, not by the render.
 - No claim in the clip of a licence, award or approval that the client
   has not given.
+
+## 9. Choosing: what fits, what does not (4gx)
+
+Defaults above are starting values. Say why the choice fits and why the
+near alternatives do not.
+- **3D sting**: fits a hero intro, an event or product film. Not for
+  captions, lower thirds or a fast reel, where flat is sharper.
+- **Assembly**: fits a logo of 3 to 5 distinct pieces. Not for a single
+  solid shape; use a wipe or a swing.
+- **Swing**: fits flat brand marks. Not for coin or gem forms.
+- **Chrome or glass**: fits metal or glass identities. Not for matte
+  brands, and costs Cycles time.
+- **Per-letter motion**: fits short Latin words. Not for joined Arabic
+  (animate by whole word) or long lines.

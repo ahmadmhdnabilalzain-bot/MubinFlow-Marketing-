@@ -56,6 +56,9 @@ with English and Arabic lock-ups, as alpha clips.
 - Finish: ProRes 4444 masters, WebM alpha, MP4 preview over the dark
   brand backdrop.
 - Gate: overlap 99% or better; Arabic read right to left.
+- Why it fits: a three-piece symbol suits assembly; a swing suits only a flat
+  mark, chrome suits no matte studio identity, flat motion would lose the depth
+  the intro needs.
 
 ## Failure modes
 

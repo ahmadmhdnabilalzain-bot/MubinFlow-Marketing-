@@ -147,3 +147,20 @@ Each method: rule, default, depart, trap.
   quiet bed; the sound unit decides.
 - Gate: seam score, no flicker (view frames 1, 2, N), no clipped
   highlights on the brand colour.
+
+## 11. Choosing: what fits, what does not (4gx)
+
+Defaults above are starting values. Say why the choice fits and why the
+near alternatives do not.
+- **Sine and linear periodic motion**: fits geometric loops that must
+  be exact. Not for organic motion; use noise on a circle.
+- **Noise on a circle**: fits drift, boil, breathing. Not for precise
+  mechanical motion.
+- **Swing**: fits flat marks and brand pieces. Not for gems or balls,
+  which spin.
+- **Kinetic grid**: fits architecture and tile themes. Not for a single
+  hero object.
+- **Audio-reactive**: fits music-led posts. Not for silent brand loops
+  or any client without a licensed track.
+- **Crossfade seam**: fits an unavoidable physics clip. Not when an
+  exact seam is possible; a seam proven by score beats a hidden one.

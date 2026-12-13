@@ -64,6 +64,9 @@ of Arabic coffee poured from a dallah into a finjan, 1080 x 1920.
   a 1-second end frame with the cafe name in shaped Arabic
   (`three-d-arabic-text.md`, flat).
 - Gate: liquid sits inside the finjan, the Arabic reads right to left.
+- Why it fits: a calm pour into a vessel suits APIC; FLIP would be noisier, a
+  displacement shader cannot touch glass, a particle scatter cannot form a
+  surface.
 
 ## Failure modes
 

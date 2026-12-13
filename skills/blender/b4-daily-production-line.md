@@ -141,3 +141,16 @@ Time each step, keep the slowest, and fix it in the template: a slow
 step that recurs is a template fault, not a daily task. Retire a
 format when its views fall for three posts in a row, using the
 analyst's numbers, not a feeling (`../marketing-analyst/SKILL.md`).
+
+## 9. Choosing: what fits, what does not (4gx)
+
+The line is a design, not a default. For each film state why the
+format and settings fit this brief and why the near alternatives do not.
+- **Template and variant**: fits repeatable series. Not for a one-off
+  film with a new idea; build it fresh.
+- **EEVEE draft then Cycles final**: fits glass or gloss work. Not for
+  flat stylised pieces, which stay in EEVEE.
+- **Frame ranges over machines**: fits long sequences. Not for a short
+  clip, where boot cost outweighs the saving.
+- **One axis a day**: fits a series with identity. Not for a campaign
+  that needs a coordinated set.

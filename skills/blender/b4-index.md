@@ -34,7 +34,7 @@ the FFmpeg finish (`../motion-design/tool-ffmpeg-assembly.md`).
 - [Repositories and libraries](repos-b4.md): verdicts and licences.
 - [Turntable loop script](scripts/turntable-loop.mjs) (holds the bpy
   script; `node turntable-loop.mjs --write f.py`) and its test.
-- Questions with keys: `evals/blender/b4-questions.md`.
+- Questions with keys: `evals/blender/b4-questions.md` and `-2`.
 - Sources S800 onward: [sources](sources.md).
 
 ## Neighbours

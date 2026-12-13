@@ -154,3 +154,21 @@ small and far is hard [S817].
 - Gate: first frame equals the frame after the last (see script);
   brand colour of the pack checked in the grade; no visible light
   panel in a reflection that should not be there.
+
+## 8. Choosing: what fits, what does not (4gx)
+
+Defaults above are starting values, not choices. State why the chosen
+one fits this brief and why the near alternatives do not.
+- **Turn the product**: fits glossy or metal products and "premium
+  and slow". Not for matte products or a brand that wants a camera
+  move; use the orbit.
+- **Orbit the camera**: fits matte products, packs and reveals. Not for
+  chrome or glass, where fixed highlights look painted on.
+- **Half-turn swing**: fits a product with a dull back. Not for a loop
+  that must read as a continuous spin.
+- **Exploded view**: fits products whose inner parts are the benefit.
+  Not for solid or sealed items (a bottle, a bar).
+- **Macro**: fits a texture or detail that sells (grain, brushed metal).
+  Not for a shape-led product at small size on a phone.
+- **Cycles with panels**: fits glass, liquid, gloss. Not for flat,
+  stylised work, where EEVEE is as good and far cheaper.

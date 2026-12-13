@@ -60,6 +60,9 @@ timed to a 120 BPM bed, 1080 x 1920.
 - Cost: 192 frames at 2 s is 384 s, 0.107 h, USD 0.116 on an L40S;
   plus 20% about USD 0.14, AED 0.5, so AED 1 [S23][judgment].
 - Gate: seam 1.000; no real tower shape; no price or claim in frame.
+- Why it fits: a grid of towers suits a kinetic grid with periodic phase; noise
+  on a circle would blur the geometry, a single hero spin would not carry a
+  development.
 
 ## Failure modes
 

@@ -179,3 +179,21 @@ Each method: rule, default, depart, trap.
   (`minterpolate`) as a fallback, judged on screen [judgment].
 - Gate: no liquid through glass, no leaked volume, no flat-topped
   steam, no cache gap (a missing `.vdb` frame is a black frame).
+
+## 11. Choosing: what fits, what does not (4gx)
+
+Defaults above are starting values. Say why the choice fits the brief
+and why the near alternatives do not.
+- **Mantaflow liquid (APIC)**: fits a pour or a vessel fill. Not for a
+  huge splash (use FLIP) or a thin film or ripples on a flat surface
+  (use displacement or a simple shader).
+- **FLIP**: fits splashes with air spray. Not for a gentle pour, where
+  it is noisier.
+- **Gas smoke**: fits steam, haze and fire. Not for a thin wisp seen
+  for one second; a volume shader with animated noise costs less.
+- **Soft body**: fits jelly, gummy, a squeezed pack. Not for fabric
+  (cloth) or hard impacts (rigid body).
+- **Particles or geometry-nodes scatter**: fits dust, confetti, sparks.
+  Not for liquid that must touch glass.
+- **Third-party solver**: fits only when a test bake beats the
+  built-in on this shot; otherwise not.

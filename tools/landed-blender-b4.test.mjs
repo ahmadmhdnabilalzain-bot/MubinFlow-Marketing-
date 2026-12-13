@@ -73,7 +73,8 @@ test('5 the script exists with its test', () => {
 });
 
 test('6 at least 30 questions, a third expert, files exist', () => {
-  const t = read(path.join(ROOT, 'evals', 'blender', 'b4-questions.md'));
+  const t = ['b4-questions.md', 'b4-questions-2.md'].map((f) => read(
+    path.join(ROOT, 'evals', 'blender', f))).join('\n');
   const qs = t.split(/\n(?=### B4-Q)/).slice(1);
   assert.ok(qs.length >= 30, `questions ${qs.length}`);
   const expert = qs.filter((q) => q.includes('(expert)')).length;

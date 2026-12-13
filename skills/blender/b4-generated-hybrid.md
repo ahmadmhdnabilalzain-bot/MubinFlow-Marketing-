@@ -114,3 +114,17 @@ Fidelity of the product checked against the client's picture; generated
 parts marked; seams, grain and grade matched; no generated text kept;
 no real person or real brand look-alike; the render and the plate in
 the same frame rate.
+
+## 9. Choosing: what fits, what does not (4gx)
+
+Say why the choice fits this brief and why the near alternatives do not.
+- **CC0 texture**: fits any ordinary surface. Generated texture fits
+  only a pattern that does not exist; not for lettering.
+- **Footage as plate**: fits a real or generated setting behind a CG
+  product. Not when the camera moves unmatched.
+- **Footage on a screen plane**: fits screens inside a set. Not as a
+  full-frame background.
+- **2.5D parallax**: fits a still with depth and a small move. Not for
+  large moves or objects needing true sides; build them in 3D.
+- **Blender structure for generation**: fits shots needing an exact
+  camera path. Not for anything whose label or logo must be exact.

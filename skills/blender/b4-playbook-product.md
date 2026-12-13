@@ -70,6 +70,9 @@ film of a new 50 ml bottle, 9:16 and 4:5.
   target (`../sound-designer/SKILL.md`).
 - Gate: the label text read back correctly in the macro; seam score
   1.000 on the turn.
+- Why it fits: a glossy bottle suits a turned product and Cycles with panels; an
+  orbit would freeze the glass highlights, EEVEE would lose the glass, an
+  exploded view has no inner parts to show.
 
 ## Failure modes
 
