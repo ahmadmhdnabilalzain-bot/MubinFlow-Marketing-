@@ -109,46 +109,52 @@ variations, auto-export in correct formats, submit to the Director.
 ## Router
 Task words, then file:
 - "Arabic numerals", "digits", "price in an Arabic line", "phone number":
-  `frameworks/arabic-type.md` (Numerals), `playbooks/bilingual.md` step 6.
+  `frameworks/arabic-type.md` (Numerals), `playbooks/bilingual.md` step 6,
+  [example](examples/arabic-price-poster.md).
 - "darker", "just enough", "smallest change", "fails contrast by a little":
   `frameworks/colour.md`, then Colour ramps in `tools.md`.
 - "post", "carousel", "panorama", "swipe", "Arabic carousel":
   `playbooks/social-carousel.md` (Direction).
 - "cost per purchase fell", "CTR looks too good", "numbers changed
-  overnight", "story clicks": `playbooks/paid-ads.md`, then
-  `../measurement/data-quality-checklist.md`.
-- "branch templates", "every office has its own version", "drift":
-  `frameworks/design-system-governance.md`, `playbooks/template-system.md`.
+  overnight", "story clicks", "leads", "platform says", "server log",
+  "iOS": `playbooks/paid-ads.md`, then
+  `../measurement/data-quality-checklist.md`,
+  `../measurement/consent-and-privacy.md`,
+  [example](examples/fujairah-dive-leads.md).
+- "branch templates", "every office has its own version", "drift",
+  "letterhead", "forms", "every branch", "fonts missing on some Macs":
+  `playbooks/template-system.md`, then
+  `frameworks/design-system-governance.md`.
 - "Arabic check", "native reader", "who checks the Arabic":
   `checklists/review-check.md`, `playbooks/bilingual.md`.
-- "the brief says X but the copy says Y", "offer runs until":
-  `playbooks/release-unsigned-work.md`.
+- "the brief says X but the copy says Y", "offer runs until",
+  "two prices", "offer window", "claim changed after approval":
+  `playbooks/release-unsigned-work.md`,
+  [example](examples/mazaya-sale-conflicts.md).
 - "QR", "scan from", "poster", "link is long": `frameworks/print.md`.
+- "spread", "PDF flavour", "24-page": `playbooks/prepare-print-files.md`,
+  then `frameworks/print.md`, [example](examples/brochure-24-page.md).
+- "barcode", "GTIN", "check digit", "bottle label", "curved":
+  `frameworks/packaging-and-finishing.md`,
+  [example](examples/tea-tin-barcode.md).
+- "the print looks different", "the proof was fine":
+  `playbooks/press-and-screen-on-site.md` (A colour complaint).
 - "can we do it in five days", "halve the fee", "we need it cheaper",
   "how many hours": `playbooks/scope-and-estimate-design.md`.
 - "on my screen it looks", "I sent a screenshot", "taller than ours":
   `playbooks/present-and-defend-design.md`.
 Judgement, read first:
-- [Make first, then filter](frameworks/make-then-filter.md): read at
-  the start of every piece and when choosing between candidates.
-- [Studied social work](frameworks/studied-social.md): read for a
-  post, carousel, offer, launch or campaign set.
-- [Studied cards](frameworks/studied-cards.md): read for a card or any
-  small printed piece: voucher, tag, invitation, menu card.
-- [Studied profiles](frameworks/studied-profiles.md): read for a
-  brochure, report, deck or long carousel.
+- [Make first, then filter](frameworks/make-then-filter.md): every piece.
+- [Studied social work](frameworks/studied-social.md): post, carousel, offer.
+- [Studied cards](frameworks/studied-cards.md): card, voucher, tag, menu.
+- [Studied profiles](frameworks/studied-profiles.md): brochure, report, deck.
 
 Playbooks (one per job):
-- [Release unsigned work](playbooks/release-unsigned-work.md): read when
-  drafts are asked for before sign-off, or "the boss likes it".
-- [Shot list per frame](playbooks/shot-list-per-frame.md): read for any
-  design with a picture: lens, light, look, headline position.
-- [Social post](playbooks/social-carousel.md): read for a post, carousel,
-  panorama, swipe or Arabic carousel.
-- [Small printed piece](playbooks/small-printed-piece.md): read for a card,
-  voucher, tag or invitation inside a campaign or identity job.
-- [Piece with pages](playbooks/piece-with-pages.md): read for a brochure,
-  report, deck or document carousel.
+- [Release unsigned work](playbooks/release-unsigned-work.md): drafts early.
+- [Shot list per frame](playbooks/shot-list-per-frame.md): any picture.
+- [Social post](playbooks/social-carousel.md): post, carousel, panorama.
+- [Small printed piece](playbooks/small-printed-piece.md): card, voucher, tag.
+- [Piece with pages](playbooks/piece-with-pages.md): brochure, report, deck.
 - [Paid ads](playbooks/paid-ads.md): read when building ads or a test set.
 - [Banners](playbooks/banners.md): read for static or animated banners.
 - [Logo and identity](playbooks/logo-identity.md): read for a logo.
@@ -161,15 +167,13 @@ Playbooks (one per job):
 - [On-site](playbooks/press-and-screen-on-site.md): read for a press check.
 - [Export](playbooks/export-handoff.md), [self-check](playbooks/self-check.md):
   read to finish assets, then before sending to the Director.
-- [Plan a media piece](playbooks/plan-a-media-piece.md): read to review a
-  plan; the `film-producer` writes it.
+- [Plan a media piece](playbooks/plan-a-media-piece.md): review the plan.
 - [Deliver a video](playbooks/deliver-and-check-a-video.md): read to check one.
 - [Assess a client](playbooks/assess-new-client.md): read to assess a client.
 - [Flows](playbooks/flows-and-wireframes.md): read to design a page or flow.
 - [Usability](playbooks/usability-check.md): read to test your own design.
 - [Defend](playbooks/present-and-defend-design.md): read to answer feedback.
-- [Art direction](playbooks/art-direction-and-junior-review.md): read to
-  review juniors.
+- [Art direction](playbooks/art-direction-and-junior-review.md): juniors.
 - [Estimate](playbooks/scope-and-estimate-design.md): read to size, date, cut.
 - [Incident](playbooks/incident-response.md): read when a live asset is wrong.
 Craft reference, read on need:
@@ -180,10 +184,8 @@ Craft reference, read on need:
 - [Formats](frameworks/formats.md), [Print](frameworks/print.md): read for
   each; Print also holds matching one brand colour across offset, digital
   and screen, vinyl colour, and Ramadan print lead times.
-- [Large format](frameworks/large-format-and-objects.md): read for a
-  bulletin, a painted object, one art on many sizes.
-- [Photo release](frameworks/photo-release.md): read before a real person
-  appears in a picture.
+- [Large format](frameworks/large-format-and-objects.md): bulletin, objects.
+- [Photo release](frameworks/photo-release.md): a real person in a picture.
 - [Accessibility](frameworks/accessibility.md): read for alt text and motion.
 - [WCAG 2.2](frameworks/wcag-22-design.md): read for the 2.2 design tests.
 - [Responsive](frameworks/responsive-layout.md): read for breakpoints, targets.
@@ -224,8 +226,7 @@ Templates, checklists, examples:
 - [design-deliverable](templates/design-deliverable.md): read for any output.
 - [assessment-design](templates/assessment-design.md): read to write it.
 - [Pre-hand-off](checklists/pre-handoff.md): read before every submission.
-- [Review check](checklists/review-check.md): read when reviewing others'
-  work, and to sort comments into stops and notes.
+- [Review check](checklists/review-check.md): reviewing others' work.
 - [Tharwa assessment](examples/assessment-design-tharwa.md): read for one.
 - [Fault on live assets](examples/incident-qahwa.md): read for the incident.
 - [Roastery carousel](examples/rimal-carousel.md): read for a bilingual spec.

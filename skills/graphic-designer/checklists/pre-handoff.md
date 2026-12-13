@@ -58,6 +58,8 @@ the look and the choice, and afterwards by the `quality-reviewer`.
 - [ ] Arabic designed as its own layout; joins intact; no tracking.
 - [ ] Digits follow the client convention; digit order intact.
 - [ ] Punctuation and brackets correct in export.
+- [ ] The Arabic text layer was extracted and read in logical order;
+      where a viewer stores it in visual order, the notes say so.
 - [ ] Alt text exists in each language.
 
 ## Rights and AI
