@@ -24,7 +24,11 @@ gone or dimmed before the next begins.
   brand palette; the accent contrasts 3 to 1 with what is behind it
   and text on it 4.5 to 1. [judgment]
 
-## Types and numbers (30 fps, 1080-pixel width)
+## Types and numbers (30 fps, measured on a frame 1080 pixels wide)
+
+Pixel values below sit on a frame 1080 pixels wide (a 1920 x 1080 frame
+is 1.78 times that); scale each by actual width over 1080
+([principles-as-numbers.md](principles-as-numbers.md)).
 
 - **Spotlight**: a scrim of black at 40 to 60 per cent opacity over the
   rest of the frame, a clear cut-out around the target with a feather of
@@ -46,7 +50,7 @@ gone or dimmed before the next begins.
 - **Magnifier or zoom-in**: the region scales 1.6 to 2.5 times over 18
   to 24 frames. The source must be sharp enough: the cropped width
   times the scale may not exceed the source's pixel width (a 540-pixel
-  crop at 2 times from a 1080-pixel capture is full resolution; at
+  crop at 2 times from a capture 1080 pixels wide is full resolution; at
   3 times it is soft).
 - **Leader line with label**: line draws in 9 frames, label rises 6
   frames after it starts; both sit inside the platform safe zone and
@@ -62,7 +66,8 @@ gone or dimmed before the next begins.
   product does not have is a critical failure.
 - Anchor the callout to the feature. On a locked shot, place it by
   pixel. On a moving shot, use the track; the anchor must stay within 2
-  px of the feature on a 1080-pixel frame at the three sampled frames
+  px of the feature (on a frame 1080 pixels wide; scale by width over
+  1080) at the three sampled frames
   (first, middle, last of the shot). [judgment]
 - Callouts belong on the supplied product shot or the client's own
   artwork. Where a feature cannot be seen, draw an inset (a magnified

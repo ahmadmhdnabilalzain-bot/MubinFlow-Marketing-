@@ -60,7 +60,10 @@ Plate requirements the agent checks in sampled frames and file data:
    at the edge at 5 to 15 per cent, so the subject sits in the scene.
 8. **Match** blacks, whites, grain.
 
-## Measures and targets (1080 pixels wide)
+## Measures and targets (measured on a frame 1080 pixels wide)
+
+A 1920 x 1080 frame is 1.78 times that: scale each pixel value by actual
+width over 1080 ([principles-as-numbers.md](principles-as-numbers.md)).
 
 All starting values. [judgment]
 

@@ -92,8 +92,8 @@ shows them; the machine Arabic check and the reader panel check the screens.
 
 From sampled frames:
 
-1. Screen corners coincide with tracked corners within 2 px at 1080
-   width at three samples.
+1. Screen corners coincide with tracked corners within 2 px on a frame 1080
+   pixels wide (scale by width over 1080) at three samples.
 2. Mean luminance of the new screen within 15 per cent of the old
    one's.
 3. No pixels of the old screen visible at the edge (edge strip check).

@@ -29,7 +29,8 @@ hold must differ from the next by more than the repeat threshold
 (0.0005 of full scale) and by less than a move (0.01). [judgment] A
 hold with `d` between 0.001 and 0.004 passes and still looks calm.
 
-Starting values, for a 1080 x 1920 frame at 30 fps. [judgment] Pick
+Starting values, for a frame 1080 pixels wide (1080 x 1920) at 30 fps;
+scale pixel values by width over 1080. [judgment] Pick
 one or two; the more you stack the busier the hold.
 
 - **Slow push-in**: scale 1.00 to 1.04 over the hold's length (60 to 90

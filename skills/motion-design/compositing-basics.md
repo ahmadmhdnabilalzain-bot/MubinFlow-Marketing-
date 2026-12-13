@@ -40,7 +40,9 @@ A **matte** is an alpha taken from another layer or channel.
 - **Garbage matte**: a rough shape to drop whole areas (crew, rig).
 - **Core and edge**: a hard inner matte for the body, a soft edge
   matte for hair and glass, combined. Edges are the work.
-- Edge treatment on a 1080-pixel frame, starting values: shrink
+- Edge treatment, measured on a frame 1080 pixels wide (a 1920 x 1080
+  frame is 1.78 times that; scale each pixel value by actual width over
+  1080), starting values: shrink
   (choke) 0.5 to 1 px, feather 0.5 to 1.5 px, then match the plate's
   softness. [judgment]
 

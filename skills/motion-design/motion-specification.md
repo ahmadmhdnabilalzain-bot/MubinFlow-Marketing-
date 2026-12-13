@@ -102,7 +102,7 @@ Reasons (selected):
   minus 2 (the title sheet rule), the two lines stagger by 3 frames. The
   mask rise (the line comes up from a clipped box) is the house style;
   77 px is the line height. Check: largest step `77 x 0.41` = 32 px, under
-  the 43 px unblurred limit (4 per cent of 1080).
+  the 43 px unblurred limit (4 per cent of 1080 pixels wide).
 - E04, E05: hook rests at frame 19. Seven words: reading time 0.3 + 7 x
   0.25 = 2.05 s = 62 frames, so exit at 81 or later; exit at 84 holds it
   65 frames.
