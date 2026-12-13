@@ -243,3 +243,4 @@ Templates, examples, checklists, reference:
 - [UAE specifics](uae.md): read for Arabic, phones, VAT, .ae.
 - [Tools](tools.md): read to check what a tool can do.
 - [Sources](sources.md): read when tracing any tag [S..].
+- [Design foundations](../design-foundations/SKILL.md): type, fonts, UI.

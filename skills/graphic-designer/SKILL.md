@@ -244,7 +244,7 @@ Shared: [specs](../platform-specs/SKILL.md) (sizes, safe zones),
 [media-generation](../media-generation/SKILL.md) (generated pictures),
 [higgsfield](../higgsfield/SKILL.md) (Higgsfield pictures),
 [motion](../motion-design/SKILL.md) (motion),
-[out-of-home](../out-of-home/SKILL.md) (outdoor, screens).
+[out-of-home](../out-of-home/SKILL.md) (outdoor, screens),
+[design-foundations](../design-foundations/SKILL.md) (type, fonts, space, UI).
 
-Load [taste](../taste/SKILL.md) when making or checking work: slop lists, UAE
-clichés, benchmark and score sheet.
+Load [taste](../taste/SKILL.md) when making or checking work: slop, clichés.

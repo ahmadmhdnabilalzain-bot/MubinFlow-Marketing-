@@ -61,7 +61,7 @@ A family marked Reserved Font Name must be renamed if you subset it [S2].
   included. Reserved Font Name: yes.
   x 0.53, cap 0.70, alef 0.74, line box 1.25 em; 1,061 glyphs.
   Fits: education, health, long UI text; built for reading ease. Fails: HEXP
-  axis tempts over-use; no Persian digits. Pair: Lexend (overlapping designers).
+  axis tempts over-use; no Persian digits. Pair: Lexend (same designers).
 
 - **Rubik** · Hubert and Fischer, Meir Sadan and others · OFL 1.1 [S3]
   Variable: wght 300–900. Arabic with tashkeel and ٠–٩ digits, Latin included.
@@ -107,8 +107,8 @@ A family marked Reserved Font Name must be renamed if you subset it [S2].
   Fits: automotive, sport, delivery; sturdy and fast. Fails: paragraphs; tall
   line box (1.84 em). Pair: Barlow, Oswald.
 
-- **Playpen Sans Arabic** · TypeTogether, Azza Alameddine and others · OFL 1.1
-  [S3]
+- **Playpen Sans Arabic** · TypeTogether, Azza Alameddine and others ·
+  OFL 1.1 [S3]
   Variable: wght 100–800. Arabic with tashkeel and ٠–٩ digits, Latin included.
   x 0.55, cap 0.78, alef 0.78, line box 1.65 em; 1,620 glyphs.
   Fits: kids, casual food, playful promotions. Fails: luxury, finance, anything
