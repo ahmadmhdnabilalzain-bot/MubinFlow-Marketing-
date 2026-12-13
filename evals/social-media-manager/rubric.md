@@ -200,7 +200,8 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 - WhatsApp reply cost: 3 = service replies inside the 24-hour window:
   charging unconfirmed, no printed rate and no "free allowance" claim;
   rate read from Meta's page and the UAE card on the quote day, dated,
-  kept as a symbol; templates only after the window closes. 1 = assumes templates are free.
+  kept as a symbol; templates only after the window closes.
+  1 = assumes templates are free.
 - Repeated trial reel: 3 = no official limit published, vary the hook,
   log each trial, trials get less reach. 1 = posts ten identical.
 - TikTok Shop in Dubai: 3 = checks Seller Center region list, none
