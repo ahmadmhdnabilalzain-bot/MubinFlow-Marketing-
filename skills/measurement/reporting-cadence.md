@@ -8,6 +8,17 @@ Artifact ids: `performance-dashboard`, `performance-report`,
 `paid-report`, `social-report`, `ranking-report`, `client-report`,
 `client-update` (see `org/artifacts.json`).
 
+## Map
+
+- Lines 22-28: principle.
+- Lines 29-44: what is reviewed daily.
+- Lines 45-62: what is reviewed weekly.
+- Lines 63-78: the monthly client report.
+- Lines 79-96: the quarterly review.
+- Lines 97-104: seasonality rule.
+- Lines 105-115: report design.
+- Lines 116-127: what usually goes wrong.
+
 ## Principle
 
 Review frequency follows how fast the number can change a decision and

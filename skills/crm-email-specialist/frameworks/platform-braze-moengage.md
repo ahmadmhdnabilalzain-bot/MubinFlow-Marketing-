@@ -78,8 +78,8 @@ Journeys and sending
 Identity and data
 - Pick the data centre first (section 2). A workspace per brand.
   Attributes for the WhatsApp number and the opt-in status are set in
-  channel settings; the number format must be +971 with no spaces so
-  the provider accepts it [S111].
+  channel settings; the number format must be E.164 (+971 for a UAE
+  number, no spaces) so the provider accepts it [S111].
 - API limits per workspace [S109]: track user 10,000 user updates a
   minute; track event 30,000 events a minute; bulk import 60,000 users
   and 60,000 events a minute; file-import trigger once every five

@@ -56,9 +56,9 @@ Oman. Oman has two overlapping regimes: read both.
 
 ## Calendar and language
 
-- The working week and National Day dates were not confirmed on an
-  official page; Oman's National Day is commonly given as 20 November
-  [unverified]. Check each year's royal decree before dating a launch.
+- National Day is 20 and 21 November since Royal Decree 15/2025
+  [S39]; see [national days](national-days.md). The working week was
+  not confirmed on an official page [unverified].
 - Omani Arabic is Gulf Arabic with its own markers; white dialect for
   national copy; creator scripts pass the Arabic checks
   (OCR read-back, shaping check, three-reader panel; LEDGER 4er)

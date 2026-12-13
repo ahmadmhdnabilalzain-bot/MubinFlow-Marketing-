@@ -34,7 +34,8 @@ proof; see [consent](../playbooks/consent-and-preferences.md).
 ## Protect the form
 
 Use bot protection and rate limits on forms; M3AAWG notes list-bombing
-defences such as CAPTCHA [S27]. Validate mobile format +971.
+defences such as CAPTCHA [S27]. Validate mobile format as E.164
+(UAE mobiles +9715x); accept other country codes.
 
 ## Failure modes
 

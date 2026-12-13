@@ -120,7 +120,7 @@ Salesforce
 - A portal enquiry reaches the CRM within a minute or it is late: the
   [sales-marketing SLA](sales-marketing-sla.md) clock starts at portal
   receipt, not at CRM entry.
-- De-duplicate by normalised phone first (+971, no spaces), then email;
+- De-duplicate by normalised phone first (E.164, no spaces), then email;
   a portal lead who is already a deal is attached to it, not a new lead.
 - Store the portal name, the listing reference and the agent as
   fields; they feed the [lead-source taxonomy](lead-source-taxonomy.md).

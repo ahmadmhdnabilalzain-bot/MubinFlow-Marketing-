@@ -236,3 +236,16 @@ count?
 ### Q51. What is the Facebook Page API scheduling window?
 - answer: Between 10 minutes and 30 days from the request.
 - file: skills/platform-specs/api-limits.md
+
+### Q52
+How many characters in a joined Arabic SMS part, and which document says so?
+
+Expected: 67 UCS2 characters per part; 3GPP TS 23.040.
+File: sms-segments.md
+
+### Q53
+Why does a euro sign cost two characters in a 7-bit SMS?
+
+Expected: It sits in the extension table; each use reduces the count by one
+  (TS 23.038).
+File: sms-segments.md

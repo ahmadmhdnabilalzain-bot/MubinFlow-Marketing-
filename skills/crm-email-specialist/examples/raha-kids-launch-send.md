@@ -114,7 +114,8 @@ Method: budget to messages (budget / rate), audience to cost, tier to
 days; one message a person.
 
 - 120,000 opted in; tier 10,000 unique recipients a day.
-- AED 18,000 at AED 0.2115 [S79] buys at most 85,106 delivered
+- AED 18,000 at the snapshot rate AED 0.2115 [S79] (read the card
+  that day) buys at most 85,106 delivered
   marketing messages. One message to all 120,000 is AED 25,380, over
   by AED 7,380, and takes 12 days at 10,000 a day.
 - Plan about 30,000 in the sale week (10,000 a day for three days,

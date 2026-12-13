@@ -8,6 +8,16 @@ when browser and server counts disagree, or when a platform shows more
 conversions than the order system. Stack context:
 [tracking stack](tracking-stack.md).
 
+## Map
+
+- Lines 21-31: why both browser and server.
+- Lines 32-68: de-duplication, platform by platform.
+- Lines 69-105: how to test.
+- Lines 106-121: match quality.
+- Lines 122-135: where server events run.
+- Lines 136-145: what server-side does not do.
+- Lines 146-158: what usually goes wrong.
+
 ## Why both
 
 - The browser pixel sees the page but is blocked or shortened by

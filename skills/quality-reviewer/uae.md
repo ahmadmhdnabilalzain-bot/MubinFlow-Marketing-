@@ -1,14 +1,16 @@
 # The UAE and GCC angle for the Quality Reviewer
 
-Verified: 2026-12-06
+Verified: 2026-12-13
 
 People, calendar and language in general are in
 [uae-market](../uae-market/SKILL.md); advertising law and platform
 policy in [compliance](../compliance/SKILL.md). This file holds what
 changes when you review a generated picture, shot, design or film for
-an audience in the Emirates. Rules of thumb here are [judgment]
-unless a tag says otherwise; where the brand sheet or the client's
-person says otherwise, theirs governs.
+an audience in the Emirates. Each custom below carries its own tag:
+a source, [judgment] or [unverified]. Where the brand sheet or the
+client's person says otherwise, theirs governs. The official pages
+read (Abu Dhabi's tourism site, 2026-12-13) describe visitor courtesy,
+not a rule for advertising; a stricter client brief wins.
 
 ## The cultural check, in four questions
 
@@ -17,8 +19,10 @@ Ask them of every asset that shows a person or a place. A "no" or an
 
 1. **Dress**: is it right for the person's role and the setting? A
    technician, a clinician, a barista and a customer each have a
-   public-facing norm; shoulders, knees and sleeves covered is the
-   safe default for a mass audience.
+   public-facing norm. Shoulders and knees covered is the courtesy the
+   official page gives for city settings, "respectful but not
+   mandatory" [S4002]; covered sleeves too is the safe default for a
+   mass audience [judgment].
 2. **National dress, if shown**: a man's kandura with a ghutra held by
    an agal, or a woman's abaya with a sheyla, is drawn correctly. The
    tells to look at [judgment; unverified against a page]: the agal
@@ -34,20 +38,27 @@ Ask them of every asset that shows a person or a place. A "no" or an
    failing that, leave national dress out.
 3. **Gesture and contact**: no public intimacy between a man and a
    woman; no pointing the sole of a foot at a person; a left hand
-   offering or taking food or a gift is avoided where the shot allows;
-   no touch between a man and a woman who are not family, a handshake
-   included: some people decline it and the client's brand may too.
-   Show a greeting with a hand on the chest, a nod or a word, unless
-   the brand sheet or the client's person says a handshake is right.
+   offering or taking food or a gift is avoided where the shot allows
+   [unverified: no page read]; no pointing the sole of a foot [unverified:
+   no page read]. Contact between a man and a woman is more
+   conservative than between two men or two women; a male visitor does
+   not offer his hand to an Emirati woman, and some Arab men may not
+   shake a woman's hand [S4001]. So for a mixed pair show a smile, a
+   nod, a hand on the chest or a word [judgment]; show a handshake
+   only where the brand sheet or the client's person says it is right.
+   Public intimacy: leave it out of a mass-audience shot [judgment].
 4. **Setting**: no alcohol, pork or gambling in a mass-audience shot
    for a brand that is not in those trades; a prayer space is not
-   used as a backdrop; a mosque is not used as set dressing.
+   used as a backdrop; a mosque is not used as set dressing
+   [judgment]. Alcohol, gambling and religious content also meet the
+   law and platform rules: route to compliance.
 
 ## Symbols and text
 
 - No flag, emblem, ruler's image or religious text without written
-  permission; a model may draw one without being asked, so look for
-  them in backgrounds, jewellery and patterns.
+  permission [judgment; the legal basis is compliance's to state]; a
+  model may draw one without being asked, so look for them in
+  backgrounds, jewellery and patterns.
 - Arabic lettering is never accepted from a model and is always
   passed by the machine Arabic check and the reader panel
   ([words](frameworks/words-on-screen-and-captions.md)). Digits follow
@@ -87,16 +98,19 @@ Ask them of every asset that shows a person or a place. A "no" or an
   dated source; no promise of an outcome.
 - **Food and drink**: no pork or alcohol in a halal-minded audience's
   shot unless the brand trades in it; a sacred or festive object is
-  not a prop.
+  not a prop [judgment].
 - **Home and property**: a family's private rooms are shown with care
   (no women's dress in disarray; no private spaces opened to a
-  stranger's camera).
+  stranger's camera) [judgment].
 
 ## Calendar and timing
 
-- Ramadan and the two Eids change what an audience accepts: daytime
-  eating and drinking on screen is avoided in Ramadan for a mass
-  audience; check the dates for the year in the uae-market pack.
+- Ramadan and the two Eids change what an audience accepts. Official
+  advice is to dress more conservatively in Ramadan [S4002]; the
+  Abu Dhabi guide says eating in malls is allowed and restaurants
+  reopen by iftar [S4003]. So no page read bars daytime eating; leaving
+  it off screen in a mass-audience piece is a choice [judgment]; check
+  the dates for the year in the uae-market pack.
 - A piece in the live calendar's slot is reviewed before the slot,
   not on the day: a refusal needs a day for a second attempt.
 - Friday and the weekend change who is watching; this belongs to the
@@ -105,7 +119,8 @@ Ask them of every asset that shows a person or a place. A "no" or an
 ## Language and voice
 
 - Gulf dialect and standard Arabic carry different tones; the brand
-  sheet names which. A voice in the wrong register is `VOICE-REG`.
+  sheet names which [judgment]. A voice in the wrong register is
+  `VOICE-REG`.
 - Names of people and places: where the brand sheet does not give the
   pronunciation, an automated check confirms it. A transcript shows the
   transcriber's reading, not the voice's.

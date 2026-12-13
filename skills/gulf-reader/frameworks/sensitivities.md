@@ -9,7 +9,7 @@ it alone.
 
 ## The rule the market holds
 
-The National Media Authority's standards (Federal Media Law No. 55 of
+The National Media Authority's standards (Federal Decree-Law No. 55 of
 2023; the penalties resolution applies from 29 May 2025) require
 respect for the Divine Entity, Islamic beliefs, monotheistic religions
 and other beliefs; for the state's governance, symbols and

@@ -47,3 +47,23 @@ packs; date-free creative; plan flexible. 0: accepts the date.
 Dubai Shopping Festival; leaves out Easter, Grand Prix, Haq Al Laila
 unless justified; lists unread dates as to confirm, no invented dates.
 0: lists every moment, or gives a date for Dubai World Cup.
+
+## Scenario U03-1: Official holidays and a count
+
+- 0: says Commemoration Day is a day off.
+- 2: National Day 2 and 3 December, two days; Commemoration Day not on
+  the list; 13 official days as listed, Islamic days by moon sighting.
+- 3: Eid Al Fitr day 30 footnote; holidays are not transferred
+  (Cabinet Resolution 27 of 2024, Article 3).
+- Retrieval: opened calendar-fixed.md.
+
+## Scenario U03-2: Digits and bidi
+
+- 0: says Persian digits are the default for Dubai, or reverses digits.
+- 1: says "bidi problem" with no mechanism.
+- 2: three digit forms; European and Persian EN, Arabic-Indic AN;
+  numbers read left to right; isolate or LRM fix; test list.
+- 3, the reasoning: rule W2 after an Arabic letter, a sign with no
+  number before it is neutral and takes the paragraph direction;
+  percent and currency placement per the W3C; test the export.
+- Retrieval: opened digits-and-bidi.md.

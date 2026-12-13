@@ -24,8 +24,9 @@ Read first: [consent](consent-and-preferences.md),
    domain, authenticated (see the
    [platform page](../frameworks/platform-klaviyo-mailchimp.md)).
 3. Write the budget line by line in AED:
-   - Meta messages: delivered messages times the rate card (marketing
-     AED 0.2115, utility AED 0.0576) [S79].
+   - Meta messages: delivered messages times the rate card read that day
+     (snapshot of 1 Oct 2026: marketing AED 0.2115, utility
+     AED 0.0576) [S79].
    - Provider, email tool, domain and mailbox: from each provider's
      quote, written as "unverified" until the quote is read.
    - Reserve: at least a quarter of the budget stays unspent.

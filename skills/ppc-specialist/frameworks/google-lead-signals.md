@@ -1,6 +1,6 @@
 # Google lead signals: offline imports and enhanced conversions
 
-Verified: 2026-12-10
+Verified: 2026-12-13
 
 Search, Performance Max and Demand Gen all optimise to the conversion you
 give them. For a call-led or WhatsApp-led UAE business the form fill is a
@@ -16,8 +16,10 @@ duplicative and weakens the result [S804].
 3. Booked job, visit or order.
 4. Won deal or delivered order with value.
 
-Bid on the deepest stage that gives at least 15 conversions in 30 days
-when using value bidding [S804]; below that, bid on the stage above and
+Bid on the deepest stage that gives at least 15 conversions in the
+last 30 days: Google's tip for Performance Max lead goals [S804]; the
+entry rules for Target ROAS differ by campaign type (see
+[bidding](bidding.md)) [S4005]. Below 15, bid on the stage above and
 import the deeper stage as a secondary, non-bid goal
 ([signals](conversion-signals.md)).
 Google's own lead guidance names Qualified Lead and Converted Lead as
@@ -72,8 +74,13 @@ Done when every client with an import shows an upload in the last 7 days.
 - Currency: import value in AED; keep one value rule per client so
   Maximise conversion value learns one scale.
 - Weekend: the UAE weekend is Saturday and Sunday. Leads that arrive then
-  are often qualified on Monday; import them with the original click
-  time, not the qualify time [judgment].
+  are often qualified on Monday. Google's import asks for the date and
+  time the conversion occurred, with its time zone, and a click ID
+  that matches [S4004]: send the qualify time, not a backdated click
+  time. A late upload is allowed; one past the action's conversion
+  window (1 to 90 days, set per action [S4006]) is not counted
+  [unverified: the page names no late-upload rule]. Upload an extra
+  day's data each time; reports take 24 to 48 hours [S4004].
 
 ## Failure modes
 

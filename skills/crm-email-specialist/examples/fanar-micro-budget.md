@@ -22,7 +22,8 @@ stored wording are recipients. Every figure below starts from these.
 Method: contacts x messages x rate, per category; then the provider
 items from quotes only; then a reserve.
 
-- WhatsApp marketing: 320 people twice a month is 640 messages x
+- Snapshot rates (card of 1 Oct 2026; read the card that day):
+  WhatsApp marketing: 320 people twice a month is 640 messages x
   0.2115 = 135.36 [S79].
 - WhatsApp utility, fitting and pick-up updates: 320 x 0.0576 =
   18.43 [S79].

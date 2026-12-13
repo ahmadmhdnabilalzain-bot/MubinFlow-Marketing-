@@ -1,6 +1,6 @@
 # Framework: structured data
 
-Verified: 2026-12-06.
+Verified: 2026-12-13.
 
 Use when: choosing markup for a page type. Not for: expecting markup to
 raise rankings; it enables rich results and helps machines read the
@@ -40,14 +40,21 @@ page, and Google lists no special markup for its AI features. [S30]
 
 ## What no longer earns anything
 
-- FAQ rich results stopped appearing from 7 May 2026 and the guidance
-  was removed in June 2026; do not sell FAQ schema as a visibility
-  tactic. Keep an on-page FAQ for users if it answers real questions.
-  [S36]
-- HowTo rich results no longer appear and their guidance was removed.
-  [S36]
-- Special announcement, course info, vehicle listing and several other
-  features were removed in September 2025. [S36]
+- FAQ rich results (Google's changelog, read 2026-12-13): since
+  September 2023 shown only for well-known, authoritative government
+  and health sites; deprecation notice 8 May 2026, with the feature
+  gone from results from 7 May 2026; documentation removed 15 June
+  2026 [S4001]. No site of any kind gets the result now.
+- What to tell a client who asks for FAQ markup: it will not produce
+  a rich result in Google on any site; do not pay for it as a
+  visibility tactic. Keep a visible on-page FAQ for readers if it
+  answers real questions. Whether other engines read the markup is
+  [unverified]; markup already live is not a Google risk [judgment].
+- HowTo rich results were dropped in September 2023 on desktop and
+  mobile and the guidance removed [S4001].
+- Course info, estimated salary, learning video, special announcement
+  and vehicle listing: documentation removed 9 September 2025 because
+  they no longer show in results [S4001].
 - Check the changelog and the supported-features gallery before promising
   any rich result; the list changes. [S36][S60]
 
