@@ -186,11 +186,18 @@ fix units; Sonnet sub-sessions build the fixes in parallel.
   real gaps by cause (knowledge missing, knowledge held and not
   reached, wrong in the pack, reasoning one step short). Plan 4fj
   is unchanged: fix every gap, then exams 2 and 3, then the gate.
-- Synthesis: session `session_01MHFn2qC1GqAyxDWkkoLTHd`, brief
-  `mubinflow-exams/marking/SYNTHESIS-BRIEF.md`, branch
-  `marks/synthesis`: at most 14 fix units and draft public briefs
-  (no exam content). The lead leak-checks them, copies them into
-  `docs/briefs/` and starts the builds (test-first, 4fl skills).
+- Synthesis done and merged (private repo `results/_marking/`:
+  `SUMMARY.md`, `fix-plan.md`, `fix-units.json`). 13 fix units; the
+  public briefs are `docs/briefs/exam1-fixes/U01` to `U13` (topic and
+  cause only, no exam content). Wave 1: U01 protocol and router, U02
+  measurement, U03 Gulf law and tax, U04 platform facts to settle,
+  U07 strategy and social, U08 leadership and accounts, U12 language
+  and creative. Wave 2: U05, U06, U09, U10, U11, U13. Merge order
+  U01, U03, U02, U04, then the rest; builders restore generated files
+  and the lead regenerates once per merge. Lead's calls: the
+  community pack's one public line on a legal threat stays (the key
+  had two defensible readings); the repurposing rule is an owner rule
+  and stays (the key item is an exam fault).
 - Running in parallel (4fn, at most 20 at once): exam 1 repair
   (practical and panel ready to sit, `marking/REPAIR-BRIEF.md`);
   exam 2 on Opus, 8 writers W1 to W8 (`exam2/BRIEF.md`, branches
