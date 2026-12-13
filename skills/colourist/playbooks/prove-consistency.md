@@ -59,13 +59,14 @@ test runs on the machine's reader panel.
 5. Write down what the machine panel cannot judge: taste in a
    culture, how a face feels, glare in a real room.
 
-Worked case, invented: 14 of 20 reads prefer B, and B is 6 points
+Worked case, invented: 16 of 24 reads prefer B, and B is 5 points
 brighter. Equalise the two to the same mean luma, then re-run both
-orders. Raw test on the 14 of 20: exact two-sided p = 0.115, 95 per
-cent interval for the win rate 0.46 to 0.88, power at a true 70 per
-cent about 0.42. Not significant, and confounded: record "no evidence
-either way" until the equalised re-run, and say that 20 reads are
-too few to settle a 70 per cent preference.
+orders. Raw test on the 16 of 24: exact two-sided p = 0.152, 95 per
+cent interval for the win rate 0.45 to 0.84, power at a true 70 per
+cent about 0.39 (it takes 18 of 24 to pass). Not significant, and
+confounded: record "no evidence either way" until the equalised
+re-run, and say that 24 reads are too few to settle a 70 per cent
+preference.
 
 ## When a reading is challenged
 
@@ -83,10 +84,10 @@ scope shows crushed". Do not concede or defend from memory.
    prove it (the region, the frame, the tool).
 
 Worked case, invented: a reviewer cites a clipped share of 4.2 per
-cent, measured on the title bar. Re-measure on the picture region at
+cent, measured on a lower-third graphic. Re-measure on the picture region at
 the same frame: 0.6 per cent, under the 1 per cent limit. Defend the
-grade, show both readings (title bar 4.2, picture 0.6, boxes
-recorded), and note that the white type sets the bar's figure. Had
+grade, show both readings (graphic 4.2, picture 0.6, boxes
+recorded), and note that the white type sets the graphic's figure. Had
 the picture region read 4.2 too, concede and fix it.
 
 ## Quality gate
