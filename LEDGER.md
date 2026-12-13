@@ -3878,3 +3878,29 @@ The owner's words are in
   exam writers (4fn) only. One fresh session per task; units sized to
   about an hour so context stays small; lead checks read only what
   they need.
+
+### 4fs. Exam 2 on another account; the app's shape (owner, 2026-12-13)
+
+- **Owner**: before exam 2 starts, tell the owner. The lead prepares a
+  full handover in the repository and a prompt to paste, and another
+  account runs exam 2 and its fixes, then exam 3 and its fixes.
+- **Then visuals**: once exam 3 is fixed, the agency's own web
+  developer agent designs the app's layout, visuals and controls, as a
+  test of that agent. It must look advanced (animation, 3D), and in
+  time follow the MubinFlow website theme.
+- **Owner side**: a dashboard of clients, invoices and every figure
+  an owner needs.
+- **Prospect side**: from the website a prospect enters a chat with
+  one agent, not a drag-and-drop form. The agent asks for each
+  document, footage and image it needs, checks uploads are good enough
+  to make content from, and asks every question, because after payment
+  there is no back-and-forth.
+- **Client side**: after paying a month in advance (Stripe), the
+  client signs in by email with a one-time code and sees insights,
+  engagement, the calendar and every scheduled piece. A piece goes for
+  preview at least three days before it is due; the client has 48
+  hours and one revision; the second preview is final. A final "no"
+  takes the piece off the schedule, with no refund.
+- **Proof**: the owner's other products will be clients of the
+  agency, to judge it; the owner will also sign up as a normal client
+  to test the journey and payment.
