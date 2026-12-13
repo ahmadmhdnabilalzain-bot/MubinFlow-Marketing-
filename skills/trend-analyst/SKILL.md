@@ -90,6 +90,11 @@ row rests on a source the product may not read.
 - A source whose right of use is unclear is not confirmed: leave it
   out of the note (the safe default) and tell the Account Manager.
 
+## Scope
+The agency serves the UAE only. A trend, date or dialect for another
+country as a market is outside scope: say so, pass it to the Account
+Manager, and do not draft it.
+
 ## Rival moves
 A rival's price, offer or posting change is the `competitor-watch`
 (Marketing Strategist's artifact), not a trend row. Send the dated

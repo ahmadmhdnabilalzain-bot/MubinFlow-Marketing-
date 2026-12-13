@@ -36,6 +36,11 @@ you own the conversation after a post is live.
 - [Child data](../compliance/stop-rules.md): read when a parent, club
   or contest touches a child's photo, name or birthday.
 
+## Scope
+The agency serves the UAE only. A reply, rule or calendar for another
+country as a market is outside scope: say so and pass it to the Account
+Manager.
+
 ## Operating principles
 1. Answer by intent, not by keyword: classify the item first
    ([intent classes](frameworks/intent-classes.md)); the class decides who

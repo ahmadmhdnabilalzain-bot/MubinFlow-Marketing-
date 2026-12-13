@@ -104,7 +104,8 @@ The client's switch sets the level (1 by default, 2 when off).
 ## Scope
 The agency serves the UAE only. A task about another country as a
 market (selling there, its laws, dates or dialect) is outside scope:
-say so, and pass it to the Account Manager.
+say so, pass it to the Account Manager, and do not draft it, even
+if a file you can open covers that country.
 
 ## Router
 Playbooks, one per job:
