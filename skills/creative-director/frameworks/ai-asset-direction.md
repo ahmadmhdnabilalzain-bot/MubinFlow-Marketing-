@@ -67,8 +67,8 @@ position). Consequences for a client [judgment]:
 - UAE position on AI output copyright is not confirmed in this pack
   [unverified]; ask counsel before a client relies on exclusivity.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Disclosure and labels
 

@@ -66,5 +66,5 @@ payment method. Definitions: [measurement](../measurement/SKILL.md).
 One-page checkout is not always better: for large baskets with address
 books a two-step flow can convert equally. Test; do not assume.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

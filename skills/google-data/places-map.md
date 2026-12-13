@@ -73,5 +73,5 @@ not mix field names (`place_id` is legacy, `id` is New).
   error. Use the names in places-fields-and-skus.md.
 - Reading a result list as a market size. See places-recipes.md.
 
-Guidance for marketers, not legal advice; confirm with the
-regulator or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

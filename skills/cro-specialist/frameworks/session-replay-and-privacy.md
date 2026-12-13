@@ -76,5 +76,5 @@ Read recordings the client has already consented to and masked. Install
 or change any tool, setting or retention only once the automated
 gates pass and the client releases it.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

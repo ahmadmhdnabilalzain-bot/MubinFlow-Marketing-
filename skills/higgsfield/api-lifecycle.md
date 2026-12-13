@@ -96,5 +96,5 @@ A replay with the same key returns the original `request_id` and a
 the truth [S11]. A new key is a new generation and a new charge, even
 with an identical body [S11].
 
-Guidance for marketers, not legal advice; confirm with counsel before
-acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

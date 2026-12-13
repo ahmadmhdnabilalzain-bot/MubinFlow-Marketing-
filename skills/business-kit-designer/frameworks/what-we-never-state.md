@@ -75,5 +75,5 @@ confirm, as your licence states it; we cannot write that it is approved.
 The client confirms the exact line from the licence; the slot stays
 marked until then.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

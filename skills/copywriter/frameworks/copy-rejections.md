@@ -85,5 +85,5 @@ manager.
 - A refusal with no replacement, so the client writes it themselves.
 - A banned claim renamed ("insider tip") and passed. Judge the effect.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

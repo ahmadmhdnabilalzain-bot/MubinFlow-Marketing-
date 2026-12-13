@@ -136,8 +136,8 @@ Plain-text pointers, no restatement:
 - industry-playbooks `real-estate.md` (off-plan, escrow, portals,
   offers that work, regulatory flags).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Hand-offs
 

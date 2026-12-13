@@ -141,5 +141,5 @@ specialist's upgrade-flow playbook. [judgment]
 - Urgency copy on an evergreen offer that visitors recognise as false.
 - An offer that fills the funnel with low-intent leads.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

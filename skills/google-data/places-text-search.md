@@ -111,5 +111,5 @@ drop the rating fields: `places.id,places.displayName` is Pro
 (USD 32 per 1,000) and `places.id` alone is free and unlimited
 [S6].
 
-Guidance for marketers, not legal advice; confirm with the
-regulator or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

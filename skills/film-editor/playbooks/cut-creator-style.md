@@ -224,8 +224,8 @@ cut, since the log holds no superlative. The label is set on the post
 and the line "إعلان" ("advertisement") is carried on the end card per the
 approved copy; Arabic caption blocks are marked `automated check`.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Effort
 

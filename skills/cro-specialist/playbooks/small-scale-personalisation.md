@@ -95,5 +95,5 @@ spans zero report "not shown", not a win. Smaller effects go to the
 Draft and size alone. Launch, change of traffic share, and any use of
 visitor data wait for the automated gates and the client's release.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

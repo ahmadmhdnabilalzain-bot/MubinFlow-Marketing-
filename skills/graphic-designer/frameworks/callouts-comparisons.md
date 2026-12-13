@@ -100,5 +100,5 @@ Ask: could a careful viewer, with only this picture, state what was
 compared, on what basis, and on what date? If not, the graphic misleads
 whatever the copy says.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -42,7 +42,8 @@ early.
   from 2027; one report gives 1 January 2027 for the largest businesses and 1
   July 2027 for those with revenue under AED 50 million [S32]. Check which phase
   the client and the agency fall in; Finance owns this. Guidance for marketers,
-  not legal advice; confirm with the regulator or counsel before acting.
+  not legal advice; check the primary source and note the date read before
+  acting.
 
 ## Notice, intellectual property and reporting positions
 
@@ -85,8 +86,8 @@ Post-dated cheques are a normal UAE way to secure payment.
   the agreement and the current law; no statutory cap is confirmed here
   [unverified]. Put a late-payment clause in the contract and let the Managing
   Director and counsel decide whether to use it.
-- Guidance for marketers, not legal advice; confirm with the regulator or
-  counsel before acting.
+- Guidance for marketers, not legal advice; check the primary source and note
+  the date read before acting.
 
 ## Chasing late payment without losing the client
 

@@ -112,8 +112,8 @@ copywriter and graphic-designer files named `frameworks/sector-fmcg.md`.
 - Comparisons and creators: `comparative-and-endorsements.md`,
   `advertiser-and-creator-permits.md`.
 - Children and health claims: `media-content-standards.md`.
-- Guidance for marketers, not legal advice; confirm with the regulator
-  or counsel before acting.
+- Guidance for marketers, not legal advice; check the primary source and note
+  the date read before acting.
 
 ## Worked case (fictional): Hayat Dairy Labneh
 

@@ -68,8 +68,8 @@ Vector artwork files and the cover note in `design-deliverable`.
 - A sign fitted before the authority approved the wording; the client
   carries the risk, so mark this clearly in the note.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Effort
 

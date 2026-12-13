@@ -77,5 +77,5 @@ types, or one of `(cities)` or `(regions)`), `locationBias` or
   by relevance, are not a sample. Do not infer sentiment.
 - Storing `photoUri` or photos: see places-terms.md.
 
-Guidance for marketers, not legal advice; confirm with the
-regulator or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

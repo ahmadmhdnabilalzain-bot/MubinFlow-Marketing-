@@ -70,5 +70,5 @@ Rimal Roastery app: day-7 retention 14 per cent for Meta installs and
 third and moved to creative that shows the reorder feature; the
 cohort is re-read after four weeks. [judgment]
 
-Guidance for marketers, not legal advice; confirm with the platform or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

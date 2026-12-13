@@ -101,9 +101,9 @@ not quoted. Windows and limits are in
   reply) or `message` and `how` (a moderation).
 - Limits: a reply of a class the rules list may stand alone, or by a
   standing release; any other reply, and a moderation the rules do
-  not list, waits for a person. While the client handles replies,
-  both are refused.
+  not list, is held for the client's release. While the client
+  handles replies, both are refused.
 - Does not: argue, answer a complaint or a regulated question, or
   reply to a stranger outside the rules.
-- Pitfall: a reply that is held is not sent; tell the person who
+- Pitfall: a reply that is held is not sent; tell the client who
   releases it what it says and why it was held.

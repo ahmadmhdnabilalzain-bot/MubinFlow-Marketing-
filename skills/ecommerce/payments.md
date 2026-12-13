@@ -68,5 +68,5 @@ frameworks/wallet-and-bnpl-tests.md.
   and issuer declines. [judgment]
 - Settlement lag: confirm payout days before planning cash flow.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

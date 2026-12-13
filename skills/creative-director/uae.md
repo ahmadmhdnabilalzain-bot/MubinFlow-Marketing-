@@ -52,8 +52,8 @@ changes in the craft.
   personal data [S32]. See
   [rights clearance](playbooks/rights-clearance.md).
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## 3. Ramadan, Eid and National Day
 
@@ -126,5 +126,5 @@ or counsel before acting.
 - Working rule of this pack: get a signed release for every
   identifiable person, whatever the intent [judgment].
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

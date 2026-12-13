@@ -176,8 +176,8 @@ cost per activated card rises past the AED 450 ceiling when spend grows.
 - Platforms and creators are drawn in; a creator also needs the
   advertiser permit: see [compliance](../compliance/SKILL.md), file
   `advertiser-and-creator-permits.md`, and the finfluencer rule above.
-- Guidance for marketers, not legal advice; confirm with the regulator
-  or counsel before acting.
+- Guidance for marketers, not legal advice; check the primary source and note
+  the date read before acting.
 
 ## The first 90 days
 

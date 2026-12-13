@@ -138,8 +138,8 @@ technicians in Abu Dhabi and Al Ain.
 - Sharjah and the northern emirates: no different rule found, not
   checked.
 - Review requests must not be incentivised against platform policy.
-- Guidance for marketers, not legal advice; confirm with the regulator
-  or counsel before acting.
+- Guidance for marketers, not legal advice; check the primary source and note
+  the date read before acting.
 
 ## Unit economics: cost per booked job [judgment]
 

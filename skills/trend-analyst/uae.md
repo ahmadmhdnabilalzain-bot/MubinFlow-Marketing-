@@ -72,8 +72,8 @@ UAE, and treat Gulf and other dialects as different
   produce their own formats each year; the analyst reads last year's
   shape and this year's difference.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Another country
 
@@ -110,5 +110,5 @@ Worked cases (fictional; each struck leg is never written as a number):
 - Bought engagement is barred by platforms [S18][S19]; do not use such
   figures to call a trend.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

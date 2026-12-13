@@ -124,5 +124,5 @@ setup so the system prompt stays on the server [S35].
    `server_content.interaction_status`, not only `turnComplete` [S32].
 5. A key found in page source: use ephemeral tokens [S35].
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

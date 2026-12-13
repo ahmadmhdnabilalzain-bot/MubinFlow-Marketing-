@@ -74,5 +74,5 @@ the other mark with a soft rating, or missed it.
 5. Add the changed lines to [read the field](../playbooks/read-the-field.md)
    at the next review. Done when the playbook carries them.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

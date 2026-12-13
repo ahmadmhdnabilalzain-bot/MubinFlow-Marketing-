@@ -53,5 +53,5 @@ the client's adviser.
    and the multiplier are not read from each other by any check, so
    compare by hand.
 
-Guidance for the agency's pricing, not legal or tax advice; confirm
-with the Federal Tax Authority or counsel before acting.
+Guidance for the agency's pricing, not legal or tax advice; check the primary
+source and note the date read before acting.

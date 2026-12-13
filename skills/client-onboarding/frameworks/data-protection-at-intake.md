@@ -19,8 +19,8 @@ not restate them. Intake rules that follow from it:
 - Never tell a client the law is not enforced; build to the strictest
   workable standard and record it.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## What intake may collect
 

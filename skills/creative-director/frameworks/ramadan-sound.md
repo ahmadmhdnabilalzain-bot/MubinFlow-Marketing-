@@ -91,5 +91,5 @@ off-screen; Eid cut adds a light oud motif under a licence.
   plan lists a genre labelled party.
 - Religious audio as a gimmick. Detect: any recitation file.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

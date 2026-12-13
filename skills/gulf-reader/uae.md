@@ -42,5 +42,5 @@ file holds only the consequences for reading Arabic as a Gulf reader.
 - Gulf humour is warm and family-led; edges are tight on religion,
   rulers, tribe and family honour.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

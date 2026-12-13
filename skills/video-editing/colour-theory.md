@@ -101,8 +101,8 @@ video.
 - Flag colours in a commercial look can read as national symbolism, and
   the UAE Cabinet has approved an updated guide for the use of the flag
   [S37]: go to the compliance pack and the client.
-  Guidance for marketers, not legal advice; confirm with the regulator or
-  counsel before acting.
+  Guidance for marketers, not legal advice; check the primary source and note
+  the date read before acting.
 
 ## Building a look from a brand's palette
 

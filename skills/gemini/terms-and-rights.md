@@ -97,5 +97,5 @@ resold, analysed or used to train; displayed text may be kept up to two
 years for display evaluation and chat history; Maps data may not be
 used for training [S12]. Do not use grounding to build a data set.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

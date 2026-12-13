@@ -64,5 +64,5 @@ WhatsApp number marked confirmed.
 A trade client that sells on exclusive terms may not want customer types
 shown at all. Ask; show nothing rather than guess.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

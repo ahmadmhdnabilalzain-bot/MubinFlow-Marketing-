@@ -122,5 +122,5 @@ If the client says a rival does it and wins, answer with the account
 risk and the proof trail; a rival's live ad is not proof of a win
 [S76].
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

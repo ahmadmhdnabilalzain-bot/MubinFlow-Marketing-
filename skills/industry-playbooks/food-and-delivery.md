@@ -170,8 +170,8 @@ One Dubai kitchen, no dine-in. All figures are assumptions [judgment].
   grading: not opened [unverified].
 - Sharjah and northern emirates: no difference found; the municipality
   of the outlet licenses food [unverified].
-- Guidance for marketers, not legal advice; confirm with the regulator
-  or counsel before acting.
+- Guidance for marketers, not legal advice; check the primary source and note
+  the date read before acting.
 
 ## What a monthly budget buys [judgment]
 

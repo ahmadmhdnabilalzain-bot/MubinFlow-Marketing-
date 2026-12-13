@@ -55,5 +55,5 @@ accept YouTube [S4][S1].
 3. Large uploads time out on slow links: use resumable and retry the
    chunk, not the request.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

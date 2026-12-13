@@ -108,8 +108,8 @@ what the advert must show), `media-content-standards.md`,
 industry-playbooks `real-estate.md` (regulatory flags, creative
 angles) and `lead-platforms-property-auto.md`.
 
-Guidance for marketers, not legal advice; confirm with the
-regulator or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Hand-offs
 

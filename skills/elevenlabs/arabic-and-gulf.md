@@ -116,5 +116,5 @@ subdued in Ramadan pieces and avoid party sounds in daytime messaging
   [transcription-and-alignment.md](transcription-and-alignment.md)); the
   check finds wrong words, not wrong accent.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

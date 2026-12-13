@@ -150,8 +150,8 @@ must pass there and under the platform's policy [S47].
 
 Rules for ads inside AI answers are in compliance ads-in-ai-answers.md.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Failure modes
 

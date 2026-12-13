@@ -253,8 +253,8 @@ Any answer that is not a clear yes returns the cut with notes
   machine checks (`automated check`).
 - Where a measured input and the viewer disagree, the measurement wins
   and the disagreement is written in the check report.
-- Guidance for marketers, not legal advice; confirm with the regulator
-  or counsel before acting.
+- Guidance for marketers, not legal advice; check the primary source and note
+  the date read before acting.
 
 ## Failure modes
 

@@ -95,5 +95,5 @@ page; never reuse the search tiers.
 - Reading `places.name` as the business name: it is the resource
   path `places/ID` [S1]. Business name is `displayName`.
 
-Guidance for marketers, not legal advice; confirm with the
-regulator or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -70,5 +70,5 @@ retention-uninstalls.md.
 - Every flow has a holdout and a margin per recipient.
 - Done when repeat rate and subscription churn are reported by cohort.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -60,8 +60,8 @@ SVG and PDF stamp artwork in `design-deliverable`, with the cover note.
 - Artwork redrawn from a scan with a changed spelling.
 - A stamp artwork placed on a contract by the agency; never do this.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Effort
 

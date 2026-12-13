@@ -109,5 +109,5 @@ then is it removed (5c). Ads never paused.
 Next step: send the sharing steps today; chase on day 3; the account
 manager signs the checklist when every row shows verified.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

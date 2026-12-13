@@ -175,5 +175,5 @@ floor gap; end holds at least 24 frames; every mouth shot synced to the
 working rule or hidden; every Arabic line looked at in a render; Arabic
 confirmed or `automated check`; stems equal the film's frames.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

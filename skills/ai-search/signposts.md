@@ -72,5 +72,5 @@ signal means in law is for the [compliance](../compliance/SKILL.md)
 pack and counsel, not this file. A blank `ai-input` value means
 "no preference stated", not "no preference held" [S22].
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

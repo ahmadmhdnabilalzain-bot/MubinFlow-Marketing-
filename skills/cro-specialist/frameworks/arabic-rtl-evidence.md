@@ -82,5 +82,5 @@ Arabic names), then test the Arabic first screen against the English
 translation within Arabic-browser visitors. No Arabic-conversion
 figure is quoted.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

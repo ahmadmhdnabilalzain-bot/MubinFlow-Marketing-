@@ -90,5 +90,5 @@ used; it refuses a table older than 45 days (adapter-today.md).
 - A table of prices copied into a quote and left to age: re-read
   the pricing page before a client quote (the page changes).
 
-Guidance for marketers, not legal advice; confirm with the
-regulator or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

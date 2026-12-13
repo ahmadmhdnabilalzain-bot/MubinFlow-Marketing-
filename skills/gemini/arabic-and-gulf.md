@@ -58,5 +58,5 @@ what changes for Gemini [judgment unless tagged].
 Record each as a dated row in `omni-faults.md`; until then every
 Arabic claim above is unproven.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

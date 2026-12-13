@@ -107,5 +107,5 @@ Procedure [judgment]:
   setting is confirmed before any are sent [S22]; where the client's data
   may be held is the owner's and `compliance`'s decision, not found here.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

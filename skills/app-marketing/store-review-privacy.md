@@ -72,5 +72,5 @@ law and consent rules are in [compliance](../compliance/SKILL.md).
 - Label says "no data collected" while an SDK collects device data.
 - Data safety form not updated after adding an SDK. [S30]
 
-Guidance for marketers, not legal advice; confirm with the platform or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

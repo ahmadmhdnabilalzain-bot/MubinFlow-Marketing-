@@ -145,5 +145,5 @@ not write a licensed field's details from a feed or a post.
 - Applying an expatriate-market playbook: a joke that works in the
   home market can offend here.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

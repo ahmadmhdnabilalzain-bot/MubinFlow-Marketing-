@@ -84,5 +84,5 @@ delivery capacity at minus 2, brief customer service at minus 1.
 - Hold a debrief within 10 days: sales, margin, returns, service
   contacts. Done when learnings feed next year's calendar.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

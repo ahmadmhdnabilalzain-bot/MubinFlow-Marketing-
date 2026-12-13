@@ -121,5 +121,5 @@ cleared sound). The sound is quickest to fix and still last.
 - A paid boost of an organic post that used a general-library sound:
   the boost is a commercial use. Re-check at boost time.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

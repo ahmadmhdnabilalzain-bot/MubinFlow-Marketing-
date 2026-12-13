@@ -93,5 +93,5 @@ transfer a recognisable person's motion onto another's likeness.
 - Limbs melt on fast spins; re-shoot the source slower.
 - Face drifts from the picture: add a second, closer reference.
 
-Guidance for marketers, not legal advice; confirm with counsel before
-acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

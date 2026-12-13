@@ -89,5 +89,5 @@ under UAE Federal Decree-Law 45 of 2021 [S43], which lets a person ask
 for human review of an automated decision; patient data under the health
 data law [unverified]. Say what waits meanwhile.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

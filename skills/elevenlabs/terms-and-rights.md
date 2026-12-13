@@ -114,5 +114,5 @@ that misleads [S12].
 4. Where the terms are silent, the agent says so and refuses the use; the
    client's own authorised user decides what to do next.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

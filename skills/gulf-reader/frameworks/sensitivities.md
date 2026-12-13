@@ -162,5 +162,5 @@ another country's colours in the image is a level 2 finding of
 symbols mixed. A line that turns a ruler's saying into a tax slogan is a
 level 1 finding; return to the editor with the same-day note.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

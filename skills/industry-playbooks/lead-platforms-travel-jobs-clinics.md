@@ -168,7 +168,7 @@ The client is the employer; the "lead" is an application.
 - Profile content is advertising. A doctor must review it and the
   regulator's rules apply: see [compliance](../compliance/SKILL.md),
   file `healthcare-advertising.md`. Guidance for marketers, not legal
-  advice; confirm with the regulator or counsel before acting.
+  advice; check the primary source and note the date read before acting.
 
 ### Judging it: worked example on Sahaab (fictional numbers)
 

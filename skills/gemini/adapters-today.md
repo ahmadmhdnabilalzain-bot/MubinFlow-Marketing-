@@ -117,5 +117,5 @@ When a row here is fixed in code, edit this file the same day. When the
 price table is re-read, change the date in this file and in
 `prices-and-quotas.md`.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

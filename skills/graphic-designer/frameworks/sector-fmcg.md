@@ -100,8 +100,8 @@ marks), `consumer-protection.md`, `promotions-and-competitions.md`,
 `retail-and-online-stores.md` and `food-and-delivery.md`. There is no
 FMCG file in industry-playbooks at the time of writing.
 
-Guidance for marketers, not legal advice; confirm with the
-regulator or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Hand-offs
 

@@ -92,8 +92,8 @@ sell, pun on a sacred name) is level 1 in the severity framework and
 goes to the creative director the same day. An unusual but harmless
 phrase is level 5.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Worked mini-example
 

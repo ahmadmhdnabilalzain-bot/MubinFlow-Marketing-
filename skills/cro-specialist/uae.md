@@ -177,8 +177,8 @@ specific to conversion craft.
   the decision metric as contribution per start after refusals.
   See the [worked plan](playbooks/experiment-plan.md).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 Evidence grades for Arabic and RTL claims:
 [Arabic and RTL evidence](frameworks/arabic-rtl-evidence.md).

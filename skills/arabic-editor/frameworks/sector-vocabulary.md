@@ -150,8 +150,8 @@ date go to the client's compliance through the account manager.
 3. Send the finding with the English and the compliance concern to the
    account manager; the client's sector approver answers.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Government lines and luxury wordmarks
 

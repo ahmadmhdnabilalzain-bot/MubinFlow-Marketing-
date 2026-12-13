@@ -77,5 +77,5 @@ planning budget. [unverified]
 - Counting reinstalls as new users: the Attribution API reports
   downloads and redownloads separately. [S21]
 
-Guidance for marketers, not legal advice; confirm with the platform or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

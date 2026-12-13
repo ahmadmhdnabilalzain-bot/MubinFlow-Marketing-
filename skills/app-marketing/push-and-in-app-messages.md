@@ -70,5 +70,5 @@ purchases, not opens. [judgment]
 WhatsApp platform changes are in compliance electronic-marketing.md,
 section 6b.
 
-Guidance for marketers, not legal advice; confirm with the platform or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

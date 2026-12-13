@@ -125,8 +125,8 @@ The designer does not decide what must appear. Before artwork:
    when the answer is in the file and the space is reserved.
 3. If the rule changes during the job, re-open the panel layout.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## The data panel on a small label
 

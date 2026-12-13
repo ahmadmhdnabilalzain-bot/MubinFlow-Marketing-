@@ -107,5 +107,5 @@ lists to third parties is the "redistribute" case the page lists
 - Dropping the Google attribution to make a slide cleaner.
 - Paraphrasing reviews: still a copy of user reviews for storage.
 
-Guidance for marketers, not legal advice; confirm with the
-regulator or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

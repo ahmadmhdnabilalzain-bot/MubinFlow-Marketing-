@@ -102,5 +102,5 @@ Content Credentials kept; the logo is hand-built, not AI.
 A takedown or claim: pull the asset, find the rights line, and tell the
 Creative Director the same day.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

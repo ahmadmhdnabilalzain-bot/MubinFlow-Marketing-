@@ -106,5 +106,5 @@ Artwork brief, mock-ups and the back-timed schedule in `design-deliverable`.
 
 One to three days for a fleet and a facade.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

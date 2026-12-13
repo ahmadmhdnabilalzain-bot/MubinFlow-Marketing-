@@ -149,5 +149,5 @@ good, the brochure's opening is the weak step.
 
 Platform with boards, film and opening: two days.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

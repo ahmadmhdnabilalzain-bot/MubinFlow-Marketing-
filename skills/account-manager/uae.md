@@ -97,8 +97,8 @@ move decisions to email or the project tool the same day.
   ladder at onboarding. Do not wait until day 60.
 - Relationship pressure comes before legal pressure: the owner-to-owner
   conversation resolves most cases.
-- Guidance for marketers, not legal advice; confirm with the regulator or
-  counsel before acting.
+- Guidance for marketers, not legal advice; check the primary source and note
+  the date read before acting.
 
 ## Multinational client teams
 
@@ -119,7 +119,7 @@ client contact lists, call recordings and meeting notes as personal data: keep
 them in approved tools, share only with named people and delete when the
 engagement ends. For the rules on marketing consent see
 [compliance](../compliance/SKILL.md). Guidance for marketers, not legal advice;
-confirm with the regulator or counsel before acting.
+check the primary source and note the date read before acting.
 
 ## Regulated clients
 

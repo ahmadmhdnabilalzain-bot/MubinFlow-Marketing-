@@ -108,5 +108,5 @@ handle in a client deck.
 - Comment pulls on a client's film with comments disabled: handle
   `commentsDisabled`, report "comments off".
 
-Guidance for marketers, not legal advice; confirm with the
-regulator or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

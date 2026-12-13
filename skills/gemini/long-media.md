@@ -105,5 +105,5 @@ over a few minutes [S4].
 - Raw footage of a real person sent to Google without the client's
   record allowing it (`terms-and-rights.md`).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

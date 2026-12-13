@@ -95,5 +95,5 @@ permission to create additional metrics or store statistics
 - Assuming an unused key is a fresh quota: the quota belongs to the
   Cloud project, shared by every key in it.
 
-Guidance for marketers, not legal advice; confirm with the
-regulator or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

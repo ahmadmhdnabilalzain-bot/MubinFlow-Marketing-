@@ -71,5 +71,5 @@ only lever with a published mechanism is paid placement: see
   before the long-term fee date. [S7]
 - Price mismatch with the own store: shoppers screenshot both.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

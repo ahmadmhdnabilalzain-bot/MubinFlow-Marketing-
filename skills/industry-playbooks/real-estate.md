@@ -228,8 +228,8 @@ break-even rule, not forecasts; cost per lead rises as spend scales.
   not confirmed there either; get written proof of what the local
   registry requires [unverified]. See [compliance](../compliance/SKILL.md),
   file `real-estate-advertising.md`.
-- Guidance for marketers, not legal advice; confirm with the regulator
-  or counsel before acting.
+- Guidance for marketers, not legal advice; check the primary source and note
+  the date read before acting.
 
 ## The first 90 days
 

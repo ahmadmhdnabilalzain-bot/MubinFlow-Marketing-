@@ -85,8 +85,8 @@ period use stated). Day 3: no new holder found. The reel goes out on
 the replacement; the song is noted for a later request if the family
 changes its mind.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Quality gate
 

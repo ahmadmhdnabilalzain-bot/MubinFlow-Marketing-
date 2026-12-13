@@ -241,5 +241,5 @@ rewrite rules are in [hooks](../frameworks/verbal-hooks-retention.md).
 Five hooks and one script for one creator, two languages: two hours;
 a three-creator set with edit notes: half a day.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

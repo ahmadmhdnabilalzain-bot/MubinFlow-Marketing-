@@ -82,5 +82,5 @@ less the value of stock resold.
 - Damaged-in-transit: change the pack, not the carrier first.
 - Failed delivery loops: confirm by WhatsApp the day before.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

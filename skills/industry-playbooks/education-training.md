@@ -169,8 +169,8 @@ application 45; application to enrolment 70.
   `advertiser-and-creator-permits.md`.
 - Photos of pupils need consent: see
   data protection ([compliance](../compliance/SKILL.md), `data-protection.md`).
-- Guidance for marketers, not legal advice; confirm with the regulator
-  or counsel before acting.
+- Guidance for marketers, not legal advice; check the primary source and note
+  the date read before acting.
 
 ## What a monthly budget buys [judgment]
 

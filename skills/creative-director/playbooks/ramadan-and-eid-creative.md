@@ -106,5 +106,5 @@ by the copywriter and checked by the arabic-editor, not translated.
 A seasonal brief and review: one working day for the director's
 part; the production plan is separate.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -69,8 +69,8 @@ answered, date, document. Held in the job record.
 - A slot note leaks into a print file; check the final PDF for the word
   "confirm".
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Effort
 

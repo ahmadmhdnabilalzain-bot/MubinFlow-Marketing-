@@ -48,5 +48,5 @@ To the Creative Director, on shot 4 of the rough cut.
 - It records that "a light touch-up" was heard and what it means: a
   person's skin made to show a result.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

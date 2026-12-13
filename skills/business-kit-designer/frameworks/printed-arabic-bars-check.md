@@ -66,5 +66,5 @@ of the first word; sheet has the same letters without a bar. Result:
 differs. Cause in the record: the stretch routine ran on a display
 line. The file is rebuilt from the signed version with no bars in names.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

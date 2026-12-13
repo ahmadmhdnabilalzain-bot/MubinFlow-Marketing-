@@ -34,5 +34,5 @@ Seedance and voice lines are unchanged.
 Ad spend in the package fee (a managed-spend retainer): still listed
 apart; the fee is not on the sheet.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

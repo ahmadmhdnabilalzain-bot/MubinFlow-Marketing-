@@ -104,5 +104,5 @@ missing key as 403 `PERMISSION_DENIED` [S34].
 - Assuming a "not found" is a ban; it is often a wrong handle.
 - Retrying `quotaExceeded`: each retry costs a unit.
 
-Guidance for marketers, not legal advice; confirm with the
-regulator or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

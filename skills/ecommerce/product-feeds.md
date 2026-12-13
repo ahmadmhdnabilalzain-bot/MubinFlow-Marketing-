@@ -72,5 +72,5 @@ B 50 to 60, C under 50). Subscription sets get label A and a separate
 campaign. Titles lead with origin and roast. Beans are weight-priced
 variants: submit each as its own item with an `item_group_id`.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

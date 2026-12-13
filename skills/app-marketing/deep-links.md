@@ -65,5 +65,5 @@ specific screen of the app, or when a link opens the wrong place.
   (deferred route not wired).
 - Link parameters lost, so the partner records organic. 
 
-Guidance for marketers, not legal advice; confirm with the platform or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -70,5 +70,5 @@ Arabic copy in health, finance and tax, and food carries the same
 limits as English. A claim that Arabic words make sound softer is
 still a claim; see the sector vocabulary framework.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

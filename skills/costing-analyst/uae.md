@@ -27,5 +27,5 @@
   customers in the United States and may differ elsewhere [S3]; the
   price the agency's account shows governs.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -186,8 +186,8 @@ A four-star, 120 rooms, Dubai. Assumptions [judgment] unless sourced.
   Authority applies; the deadline was 31 January 2026 [S17]. See
   [compliance](../compliance/SKILL.md), file
   `advertiser-and-creator-permits.md`.
-- Guidance for marketers, not legal advice; confirm with the regulator
-  or counsel before acting.
+- Guidance for marketers, not legal advice; check the primary source and note
+  the date read before acting.
 
 ## What a monthly budget buys [judgment]
 

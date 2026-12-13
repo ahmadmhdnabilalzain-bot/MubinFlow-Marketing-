@@ -98,5 +98,5 @@ beans pouring, 720p, with two edits each: 3 x USD 0.70 + 6 edits x USD
 0.70 = USD 6.30 (AED 23.14), 9 calls against a Tier 1 limit of 8 a
 minute and 40 a day [S3][S7].
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

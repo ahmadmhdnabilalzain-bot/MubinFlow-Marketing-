@@ -114,8 +114,8 @@ creators), `people-consent-in-media.md` (residents in film). Sector
 facts: industry-playbooks `real-estate.md` and `lead-platforms-
 property-auto.md`.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Hand-offs
 

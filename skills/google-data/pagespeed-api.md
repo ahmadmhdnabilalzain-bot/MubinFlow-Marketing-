@@ -120,5 +120,5 @@ The same run reported Lighthouse 13.7.0, no run warnings, a
 - A site on a non-default port is refused by the adapter.
 - Treating the sample JSON in the docs as the current shape.
 
-Guidance for marketers, not legal advice; confirm with the
-regulator or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

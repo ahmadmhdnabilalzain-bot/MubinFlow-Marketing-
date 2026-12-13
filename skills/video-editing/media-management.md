@@ -118,8 +118,8 @@ file lands in its place.
 - Delete proxies and caches at close.
 - Anything with a legal hold, a dispute or a regulated-sector
   claim is kept until the client's counsel releases it.
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Licence records
 

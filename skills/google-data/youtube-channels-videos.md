@@ -123,5 +123,5 @@ viewers are. Viewer geography is not in the public API.
 - Reporting an engagement rate with a rounded subscriber figure
   as the denominator; use views.
 
-Guidance for marketers, not legal advice; confirm with the
-regulator or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -71,5 +71,5 @@ model made no image [S14].
 - A blocked output on a client's own footage: report it to the client; do not
   change the material.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -54,5 +54,5 @@ changes in a logo job.
 The Ministry of Economy and Tourism registers marks and offers a
 public database [S15]; the law is Federal Decree-Law No. 36 of 2021
 [S14]. The client's own step; see the trade mark hand-over framework.
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

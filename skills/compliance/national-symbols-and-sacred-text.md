@@ -49,5 +49,5 @@ UAE
 - Is the item single-use, and does a UAE rule on sacred text name
   packaging, print or promotional material?
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

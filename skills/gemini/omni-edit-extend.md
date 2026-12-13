@@ -73,5 +73,5 @@ promise the same room, face or grade across separate calls [S1]
 Each edit or extension turn bills a full generation at the turn's
 duration and resolution (`prices-and-quotas.md`) [S3][judgment].
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -111,5 +111,5 @@ values yourself; valid JSON can still be wrong [S16].
 3. A pinned model that Google routes answers under another model name:
    store the answer's `model`.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

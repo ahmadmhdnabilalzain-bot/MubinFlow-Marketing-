@@ -141,5 +141,5 @@ Nothing here is a prompt to reuse. Build each piece through the
 - The label "illustrative" or "visualisation" is planned where the picture is
   not the real photograph.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

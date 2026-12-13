@@ -173,8 +173,8 @@ Abu Dhabi, 5,000 capacity, average ticket AED 250. Assumptions
   2026-12-06: DCT circulars [S75][S76] on DCT's own site; Dubai [S86]
   [S87] and Abu Dhabi fees [S77] on vendor or press pages, so those
   statements are [unverified] against the issuer.
-- Guidance for marketers, not legal advice; confirm with the regulator
-  or counsel before acting.
+- Guidance for marketers, not legal advice; check the primary source and note
+  the date read before acting.
 
 ## What a monthly budget buys [judgment]
 

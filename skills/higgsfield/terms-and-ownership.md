@@ -139,5 +139,5 @@ request, an edit or a layer split:
 4. Where a client forbids training use, enable the opt-out and send a
    short `Hf-Expires-After` (files-and-retention.md).
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

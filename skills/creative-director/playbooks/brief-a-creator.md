@@ -38,8 +38,8 @@ Do not restate or paraphrase rules in the brief. Cite them.
 - A person other than the creator on screen: `people-consent-in-media.md`.
 - AI use anywhere in the piece: `ai-generated-content.md`.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Steps
 

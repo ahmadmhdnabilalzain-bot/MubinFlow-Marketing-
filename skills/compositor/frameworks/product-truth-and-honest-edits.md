@@ -130,5 +130,5 @@ it is does not.
   at what a retoucher would do for a printed page and never changes
   texture away from human.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

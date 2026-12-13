@@ -64,8 +64,8 @@ the trade, and only at the stage where they would want to talk.
   without it [S115].
 - Keep the consent time, wording version and page with each lead; the
   [compliance pack](../../compliance/SKILL.md) holds the detail.
-- Guidance for marketers, not legal advice; confirm with the regulator
-  or counsel before acting.
+- Guidance for marketers, not legal advice; check the primary source and note
+  the date read before acting.
 
 ## Worked mini-example
 

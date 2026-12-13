@@ -160,5 +160,5 @@ A lead from a portal arrives under the portal's notice, not the
 client's. Check [compliance](../compliance/SKILL.md), files
 `data-protection.md` and `electronic-marketing.md`, before the client
 adds portal leads to a marketing list or messages them beyond the
-enquiry. Guidance for marketers, not legal advice; confirm with the
-regulator or counsel before acting.
+enquiry. Guidance for marketers, not legal advice; check the primary source and
+note the date read before acting.

@@ -130,8 +130,8 @@ client's analytics. [judgment]
   screen. Design for it first.
 - Where the offer is a regulated service, such as a clinic, do not
   use a price-led overlay; see the compliance pack for advertising
-  limits. Guidance for marketers, not legal advice; confirm with the
-  regulator or counsel before acting.
+  limits. Guidance for marketers, not legal advice; check the primary source and
+  note the date read before acting.
 
 ## When the standard move is wrong
 
