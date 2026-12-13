@@ -56,6 +56,11 @@ A pack is an Agent Skill: the directory `skills/<pack-id>/` with
   in `SKILL.md`: each `library/<group>/index.md` is linked from
   `SKILL.md`, and that index links every file in its group. A library
   file that no index links fails the router check.
+- Write each router condition in the words a client or colleague would
+  use (`read when a client says the spot got no response`): the job, the
+  object, the symptom, so the task's own words lead to the file.
+- A file over 100 lines opens with a map of up to six lines, `When you
+  need X, read from the line of Y`; after the map, read on to the end.
 - Links are relative Markdown links. A link to another pack points only
   at an entry named in section 8.
 - British spelling.
