@@ -14,6 +14,9 @@ evidence.
 - [ ] The Arabic gloss was written before the English was read again.
 - [!] No qualifier is dropped in either language.
 - [!] Every number, price, date and name is the same in both.
+- [!] Every rate, price, fee or allowance has its unit, period and
+      payment frequency in both languages; a period moved onto the
+      rate is a blocker, with the arithmetic shown.
 - [ ] Each difference is explained by a label (transcreated) or is a
       finding.
 - [ ] Tone and call to action carry the same intent.

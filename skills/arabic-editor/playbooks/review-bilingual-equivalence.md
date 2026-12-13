@@ -25,6 +25,17 @@ carries the other.
    is marked same, shifted or different.
 4. **Test the qualifiers.** A qualifier dropped in either language is a
    level 2 finding; a number or name that differs is level 3.
+4a. **Test the basis.** Any rate, price, fee or allowance needs its
+   unit, its period (per year, per month, per day) and its payment
+   frequency in both languages. A period moved from the payment to the
+   rate changes the claim by the count of periods: a monthly rate is
+   about twelve times an annual one (show the arithmetic). That is a
+   blocker. "Up to", "from", an asterisk and the terms link are
+   qualifiers (step 4); a dropped one is level 2. Where two true
+   readings of the terms exist (part true, part not), write to the
+   client through the account manager and never pick one. Done when
+   each rate has a unit, a period and a frequency on both sides, or a
+   finding.
 5. **Test the tone.** The same intent: promise, warmth, urgency. A
    shift is allowed only where the label says transcreated, with the
    reason; otherwise it is a finding.
@@ -40,6 +51,22 @@ carries the other.
 - Different by accident: finding, level by what changed.
 - The English is the weak side (ambiguous or wrong): do not align
   the Arabic to it; raise it with the copywriter, who owns the English.
+
+## Worked case (fictional)
+
+Sidra Furniture. English: "Own it with finance at up to 3.5% flat*.
+*Terms apply." Arabic: "تمويل بمعدل ٣٫٥٪ شهرياً*. *تطبق الشروط."
+Gloss: "Finance at a rate of 3.5% monthly. Terms apply."
+
+- "Up to" is dropped: level 2. "Flat", the basis, is dropped: level 2.
+- The English names no period. The Arabic puts "monthly" on the rate,
+  not on a payment: 3.5 per cent a month is 3.5 x 12 = 42 per cent a
+  year, against 3.5 per cent a year: twelve times. Blocker, level 2.
+- Nothing supports 3.5: no terms link or rate card is given.
+- Client query, in writing, through the account manager: "Is 3.5 per
+  cent the ceiling or the rate, per year or per month, on a flat or a
+  reducing balance? Please send the terms page." Neither reading is
+  picked; the line is held until the answer comes.
 
 ## Quality gate
 
@@ -57,6 +84,8 @@ then the findings in the severity shape.
   pass.
 - Aligning the Arabic to an English line that is itself an error.
 - Missing a dropped qualifier because the rest reads well.
+- A rate with no period, or a period moved from the payment onto the
+  rate, passed because the digits match.
 
 ## Effort
 

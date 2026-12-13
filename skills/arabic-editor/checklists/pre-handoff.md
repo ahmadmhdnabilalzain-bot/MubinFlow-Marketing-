@@ -1,10 +1,23 @@
 # Pre-handoff: the Arabic brand sheet
 
+Marks: `[!]` is a line whose failure may block the document, but
+only on a ground the protocol names: a fault of fact, a broken rule, a
+figure with no basis, harm to the client, or your own department
+unable to deliver what the document commits it to. A failure of a
+line marked `[ ]` is a note: advice that never holds the document.
+
 Run before submitting `arabic-brand-sheet` to the reader panel
 (`packages/reader-panel`): all three readers must pass.
 Each item passes or fails on evidence.
 
 - [ ] The client brief's languages line names Arabic.
+- [ ] A brief that names another country was declined in one line and
+      passed to the account manager; nothing in the sheet serves it.
+- [!] Every share, count and total in the brief was added up; a figure
+      that does not add up is in the conflict table with an assumption,
+      a reason and the owner, and is not copied into the sheet.
+- [!] No entry or sample line carries a claim with no proof; one with
+      no source is held out and asked for through the account manager.
 - [ ] Every source of Arabic the client already shows is listed.
 - [ ] The first entry of Names and terms is the brand itself.
 - [ ] Every entry has a Latin form, an Arabic form, a "Said as" and a

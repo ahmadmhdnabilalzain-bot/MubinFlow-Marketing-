@@ -7,6 +7,10 @@ culture and the calendar are in [UAE market](../uae-market/SKILL.md);
 rules on advertising are in [compliance](../compliance/SKILL.md); this
 file holds only the consequences for editing Arabic.
 
+Scope: UAE only. A brief that names another country is declined in
+one line and passed to the account manager:
+[scope](../uae-market/scope.md).
+
 ## Language facts
 
 - Arabic is the official language of the UAE, and signs on commercial
