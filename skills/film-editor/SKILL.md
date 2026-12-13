@@ -156,7 +156,9 @@ Playbooks:
 - [Captions across shapes and languages](playbooks/captions-by-shape.md):
   read when Arabic wraps badly or its letters look broken in 9:16, or one
   language runs longer than the window in a locked cut.
-- [Claims and small samples](playbooks/review-claims-and-samples.md): read
+- [Claims and small samples](playbooks/review-claims-and-samples.md)
+  (also "we put their artwork over it", "real photo on the generated
+  shot", "licence", with [rights scope](checklists/rights-scope-check.md)): read
   when the client wants "fully AI-generated" after a composite or stock fix,
   or a reviewer wants a hard limit from a few clips.
 - [Close out and archive](playbooks/close-out-and-archive.md): read when a
@@ -190,7 +192,8 @@ Frameworks:
 - [Pace](frameworks/pace-by-platform.md): read to set shot length.
 - [One cut-point rule](frameworks/cut-point-rule.md): read when cuts feel
   jerky or random, or land on the beat in some places and on the action in
-  others.
+  others; for "the generated shot looks slow beside the filmed one" or
+  "speeds do not match" too.
 - [Cuts and joins](frameworks/cuts-and-joins.md): read to choose a join.
 - [Speed and time](frameworks/speed-and-time.md): read before a retime.
 - [Faults](frameworks/generated-faults.md): read to name a fault.

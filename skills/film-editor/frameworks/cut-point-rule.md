@@ -38,6 +38,27 @@ usually a driver that changes join by join [judgment].
 6. Write the driver in the rhythm field of every row: "beat", "action",
    "speech", "hold". Done when no row is blank.
 
+## Joining real and generated action
+
+Read when a filmed clip meets a generated one on the same movement (a
+pour, a reach, a step) and they differ in pace. [judgment] No primary
+editing text is in `sources.md` for this method; it stays `[judgment]`
+until one is added.
+
+1. Match speed first: retime the generated clip to the filmed clip's
+   pace, within the speed limits of
+   [speed and time](speed-and-time.md) (90 to 125 per cent freely; a
+   clip below 80 per cent shows stutter). Beyond the limit, choose a
+   different take, not a bigger retime.
+2. Put the join at the peak of the movement, where motion blur and the
+   eye hide small differences in pose and speed; not at the start of the
+   movement and not at the rest pose, where every difference shows.
+3. Check the two frames either side of the cut at the same position and
+   scale in the frame; if the subject jumps, move the cut a few frames
+   along the movement or re-frame, never both clips at once.
+4. Write in the `rough-cut` row: retime applied, cut frame, the two
+   frames checked.
+
 ## Audit order for a cut that is already made
 
 Check these joins first, in order; stop at the first that explains it.
@@ -50,6 +71,7 @@ Check these joins first, in order; stop at the first that explains it.
    30 degrees): a jump cut.
 5. The first cut: the first two seconds decide, so the driver must be
    clear by the first join.
+6. Mismatched speed across a join (filmed against generated action).
 
 ## Worked case: Eid film, 12 clips, 11 cuts (fictional brand)
 
