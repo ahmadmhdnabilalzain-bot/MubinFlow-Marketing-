@@ -87,6 +87,43 @@ x-height impression at the sizes you set.
 - Currency: write "AED 290" or "٢٩٠ د.إ"; choose one form and keep to
   it; the Arabic text usually follows the number "290 د.إ" [judgment].
 
+### Why a number run behaves differently [S118] [S119]
+
+Unicode gives every character a bidirectional class. Checked with
+`unicodedata.bidirectional()` and the annex (UAX #9):
+
+| Characters | Class | Meaning |
+|---|---|---|
+| European digits 0 to 9 | EN | weak number |
+| Arabic-Indic digits ٠ to ٩ | AN | weak number |
+| Eastern Arabic-Indic digits ۰ to ۹ | EN | weak number |
+| plus and minus signs | ES | separator |
+| percent and currency signs | ET | terminator |
+| Arabic letters | AL | strong right-to-left |
+| Latin letters | L | strong left-to-right |
+
+A letter run is strong: it fixes its own direction. A digit run is
+weak: it keeps its own digits in left-to-right order, but anything
+beside it that is not a letter takes its side from the neighbours or
+the paragraph, which is right-to-left in an Arabic line. So the digits
+hold their order while a plus, a percent sign, a currency code or a
+Latin name next to them jumps to the far end. The fix is to give the
+number its own run: wrap it in a left-to-right isolate (`<bdi>` or
+`dir="ltr"` on the web; U+2066 and U+2069 in a design tool) or add
+a left-to-right mark beside the sign. A phone number also gets an
+explicit link, `tel:+9714...` (digits only, no spaces), so the
+dialler never reads the display. Check each case on screen [judgment].
+
+Worked case (fictional): a line for "Wadi Bakery", price and phone.
+Typed as one flat string, "للحجز اتصل على +971 4 000 0000 بسعر AED 75",
+the plus (ES) has no number on its left, so it takes the line's
+right-to-left direction and lands at the far end of the number, and
+the Latin "AED" and the figure swap sides, so the price shows as
+"75 AED". Fixed: the phone and the price are each a left-to-right
+isolate, "للحجز اتصل على <bdi>+971 4 000 0000</bdi>
+بسعر <bdi>AED 75</bdi>", and the link reads `tel:+97140000000`.
+Done when the screen shows the sign first and the digits in order.
+
 ## Mixing scripts in one line
 
 1. Prefer separate lines per language. Mixing is a last resort for

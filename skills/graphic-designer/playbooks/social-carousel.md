@@ -46,22 +46,31 @@ filter](../frameworks/make-then-filter.md).
    more than five slides also read [pieces with
    pages](../frameworks/studied-profiles.md) for pace. Done when the
    slides in a row read as one set.
-9. Make the Arabic beside the English, composed and not mirrored
+9. Direction [judgment]. The platform's swipe direction does not
+   follow the language: do not assert that an Arabic account's
+   slides reverse. Number the slides, place cues (arrow, dots, "2/7")
+   so they read correctly in Arabic, and design the set to work
+   either way (slide 1 stands alone, each slide ends on a clear next
+   cue). Verify on a device: open a test post in the Arabic account
+   and check which edge slide 1 starts on, which way the swipe
+   moves, and where the dots sit. Done when the note states the
+   direction seen, or "direction UNVERIFIED".
+10. Make the Arabic beside the English, composed and not mirrored
    (bilingual playbook). Done when both exist and were looked at
    together.
-10. Reframe the piece to each placement from `platform-specs`: one
+11. Reframe the piece to each placement from `platform-specs`: one
     piece, cropped or extended, never a new idea per platform. Done
     when each placement has a file.
-11. Look at every frame at the size it is met. Done when nothing
+12. Look at every frame at the size it is met. Done when nothing
     is unlooked-at, or it is marked UNVERIFIED.
-12. Now run the floor, the design slop file in the taste pack and
+13. Now run the floor, the design slop file in the taste pack and
     the pre-handoff checklist, write alt text per slide and
     language, and export (export playbook). Done when the note and
     the checklist results are attached.
 
 ## Decision points
 
-- Pick fails a filter in step 12: go to the runner-up before
+- Pick fails a filter in step 13: go to the runner-up before
   patching, when the fix would take more than one change.
 - A slide that is understood without slide 1 can be a post of its
   own; say so to the Social Media Manager instead of padding a set.
@@ -91,10 +100,10 @@ filter](../frameworks/make-then-filter.md).
 
 ## Quality gate
 
-Your own gate is the look in step 7 and step 11: the idea is
+Your own gate is the look in step 7 and step 12: the idea is
 visible with the words covered, and each frame does one thing. The
 measured checks (contrast pairs, safe zones, copy diff) are run
-once in step 12 and recorded. The `quality-reviewer` then judges
+once in step 13 and recorded. The `quality-reviewer` then judges
 the frames in a fresh context.
 
 ## Output
@@ -114,10 +123,8 @@ changelog.
 - A festive post dressed in borrowed crescents and lanterns instead
   of the brand's own colours and one prop.
 - Text on the last slide under the platform's interface overlay.
-- Arabic carousel built left to right: slide order and swipe cue
-  point the wrong way. The sequence still advances in the
-  platform's direction; place cues so they read correctly in Arabic
-  and number the slides to remove doubt [judgment].
+- Arabic carousel built left to right, or reversed on an assumption:
+  see step 9; check the device, never assume the order.
 
 ## Effort
 

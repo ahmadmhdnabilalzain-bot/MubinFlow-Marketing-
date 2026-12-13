@@ -56,6 +56,20 @@ unreleased work), the deadline and who is waiting.
    link off, and log who signed, when and in which words. Done when
    no draft is still reachable.
 
+## Rules for the copy and the dates [judgment]
+
+- When supplied copy conflicts (two prices, two loyalty figures, the
+  brief says X but the copy says Y): show both values in the notes
+  and leave the layout slot marked "CONFLICT: A or B". Never pick.
+- Date-check every offer window ("offer runs until") against the
+  moving calendar (`../uae-market/calendar-moving.md`), the fixed
+  calendar (`calendar-fixed.md`) and the working week
+  (`working-week.md`); a window that overlaps Ramadan, Eid or a public
+  holiday is flagged in the notes, with the dates it touches.
+- State carousel order and swipe direction in the hand-off notes
+  (see the social playbook, Direction).
+- List each unavailable brand font and the stand-in used.
+
 ## Decision points
 
 - The deadline cannot move and no signature will come: offer the

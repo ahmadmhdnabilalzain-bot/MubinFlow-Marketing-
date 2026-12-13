@@ -33,6 +33,27 @@ needs ad creative for a campaign, or a test set for one.
 9. Name and export every variant in every placement.
 10. Self-check, then submit.
 
+## Before you read a change
+
+A fall in a cost per purchase, a click rate that looks too good or
+numbers that changed overnight are read in this order, and only then
+is noise computed [judgment]:
+1. Was an event, tag, window or attribution setting changed or
+   renamed (a purchase event moved, a new tag, a new attribution
+   window)? Ask who changed what and when; a changed definition moves
+   the number with no change in the ads.
+2. Does one placement show a click or event count about double its
+   siblings (a double-fire: a tag firing twice, or a story tap counted
+   as a click and again as a view)? A doubled count halves the cost
+   per result on paper.
+3. Do impressions, clicks and conversions agree in order of size
+   (conversions never above clicks, clicks never above impressions)?
+4. Then compute the noise (`measurement` pack, intervals), and report
+   the change with its interval, not as a win.
+The full lists: [data quality](../../measurement/data-quality-checklist.md)
+and `playbooks/tracking-check.md` in the `ppc-specialist` pack. Do not
+copy them here.
+
 ## Decision points
 
 - Cold audience: lead with the hook and benefit; no heavy offer
