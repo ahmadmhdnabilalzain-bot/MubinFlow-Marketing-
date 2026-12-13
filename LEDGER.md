@@ -3939,3 +3939,11 @@ The owner's words are in
   revision, as cost, because both can happen; prices are read from
   the supplier on the day and dated; a quote carries the date its
   prices were read.
+
+### 4fv. Order of work: agents first, the app after (owner, 2026-12-13)
+
+- **Owner**: the app is not built out or launched until the agents
+  are proven good enough to run the best marketing agency in the UAE:
+  exams 1, 2 and 3 passed with their gaps closed. Only then come the
+  app features of 4fs, 4ft and 4fu and the visuals; the owner calls
+  those the easy part. The handover states this order.
