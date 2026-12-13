@@ -102,11 +102,11 @@ The category follows the content, not the cost [S11][S76].
 - Marketing: a reminder sent to a list ("delivery cut-off is Friday")
   with no order of the person's own, any reminder that carries a
   discount code, and cart or abandoned-checkout nudges [S76].
-- Worked sums at the snapshot rate of 1 Oct 2026 (read the card
-  that day), 14,500 opted in: one marketing reminder is 14,500 x
-  AED 0.2115 = AED 3,066.75; three are AED 9,200.25. A utility
-  reminder to all 14,500 would be AED 835.20, but it is only lawful as
-  utility for people with an order; the others get marketing.
+- Worked sums with the rate read that day, 14,500 opted in: one
+  marketing reminder is 14,500 x `m`; three are 43,500 x `m`. A
+  utility reminder to all 14,500 would be 14,500 x `u`, but it counts
+  as utility only when the person has an order and the text names it;
+  no claim of legal compliance. The others get marketing.
   Mixed content is marketing. Never put a code inside a utility
   template to make it cheaper: it is recategorised after one day's
   notice or at once after a warning [S76].

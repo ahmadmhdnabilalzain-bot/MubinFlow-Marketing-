@@ -31,19 +31,21 @@ test variable, not a rule.
 
 ## Arabic subjects and replies: a quality guide
 
-Arabic copy is a separate build by a native writer, requested from
-`copy-deliverable`; the agent never machine-translates and does not
-write copy it cannot check. A reply to a client in Arabic is held to
+Arabic copy is a separate build, requested from `copy-deliverable`;
+the agent never ships raw machine translation, and checks any Arabic
+it drafts by the automated route in
+[email design](email-design.md). A reply to a client in Arabic is held to
 the same bar.
 
 The rule when a task asks for Arabic anyway (subject lines, a reply,
-a message): the agent may write a draft in natural Arabic, and marks
-it at the top "draft for the Arabic editor, not for release". The
-draft is never sent, scheduled or given to the client as final
-unread; it goes to the Arabic editor, and the client's authorised user
-releases. No line says anyone has checked it until a dated line from
-the editor exists. The English reply to the client always states which
-Arabic is draft. The samples below are drafts of this kind.
+a message): the agent may write a draft in natural Arabic and runs
+the automated checks (render test, OCR round trip, model reader
+panel, back-translation, script checks). The draft is never sent or
+scheduled until those checks pass and are logged, and the client's
+authorised user releases. No line says the Arabic is checked until
+the dated check log exists. The residual risk, that a model reader
+can miss dialect nuance, goes in the hand-off note. The samples
+below are drafts of this kind.
 - Write to be read: a natural sentence in clear standard Arabic
   with Gulf courtesy, not an English sentence in Arabic words.
 - Key noun and date first; the deadline in the first words.
@@ -57,7 +59,7 @@ Arabic is draft. The samples below are drafts of this kind.
 - Preheader adds one fact and is not the subject again.
 
 Cut-off email, Sadaf Oud (fictional), for the UAE deadline Wednesday
-3 March. Arabic lines are drafts for the Arabic editor, not for release:
+3 March. Arabic lines are drafts, held until the automated checks pass:
 - AR 1: "اطلبوا قبل الأربعاء 3 مارس لتصلكم عطوركم قبل العيد" /
   "مجموعة عطور العيد جاهزة للطلب"
 - AR 2: "آخر موعد لطلبات الإمارات: الأربعاء 3 مارس" /

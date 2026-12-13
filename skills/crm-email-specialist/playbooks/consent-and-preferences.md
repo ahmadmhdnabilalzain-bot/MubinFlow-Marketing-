@@ -45,7 +45,7 @@ suppression lists, `lifecycle-map`.
    date, verify identity, answer inside the client's stated period and
    record the outcome. See [privacy duties](../frameworks/privacy-duties.md).
 8. Treat the free zones separately: DIFC and ADGM have their own regimes
-   with a legitimate-interests basis [S19]. Ask which regime applies
+   with a legitimate-interests basis [unverified]. Ask which regime applies
    before applying onshore rules or exceptions.
 
 ## Decision points

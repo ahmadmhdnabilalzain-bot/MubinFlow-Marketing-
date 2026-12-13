@@ -114,15 +114,16 @@ Method: budget to messages (budget / rate), audience to cost, tier to
 days; one message a person.
 
 - 120,000 opted in; tier 10,000 unique recipients a day.
-- AED 18,000 at the snapshot rate AED 0.2115 [S79] (read the card
-  that day) buys at most 85,106 delivered
-  marketing messages. One message to all 120,000 is AED 25,380, over
-  by AED 7,380, and takes 12 days at 10,000 a day.
+- AED 18,000 divided by `m`, the rate read that day [S79], is the
+  most delivered marketing messages. One message to all 120,000 is
+  120,000 x `m`; check it against the budget, and it takes 12 days at
+  10,000 a day.
 - Plan about 30,000 in the sale week (10,000 a day for three days,
-  most recent buyers first): AED 6,345 if all are delivered; AED
-  5,393.25 at 85 per cent delivered (25,500 messages) [judgment].
-- Reserve AED 11,655; provider fees from the provider's quote (not
-  yet read). A code in a reminder is marketing, not utility.
+  most recent buyers first): 30,000 x `m` if all are delivered;
+  25,500 x `m` at 85 per cent delivered [judgment].
+- Reserve: AED 18,000 less the plan; provider fees from the
+  provider's quote (not yet read). A code in a reminder is marketing,
+  not utility.
 
 ## 6. Forecast: a range from the client's own history
 

@@ -1,16 +1,14 @@
 # Framework: WhatsApp cost model
 
-Verified: 2026-12-13 (rules); rates read 2026-12-10. Meta changes
+Verified: 2026-12-13 (rules; no rate is printed). Meta changes
 prices only on 1 January, 1 April, 1 July and 1 October, with at least
 one month's notice for a rate change [S10][S4010]. Re-read the rate
 card on each of those dates.
 
-Owner rule: a rate is never printed as current. Every figure in this
-file, and in any file that quotes it, is a dated snapshot of the card
-effective 1 October 2026. Before a quote, a budget or an invoice
-check, read the rate card that day and write the figure and the date
-on the build sheet. The rules, categories and the pricing model below
-hold between card changes; the numbers do not.
+Owner rule: no messaging rate is printed in this pack. Read the rate
+card on the day, write the rate and the date on the build sheet, and
+quote nothing from memory. The rules, categories and the pricing model
+below hold between card changes; rates do not.
 
 Use it to price a campaign or a month before the client agrees a
 budget, and to check an invoice. Do not use it for provider fees (the
@@ -32,37 +30,36 @@ own quote and are added as a separate line.
   on the card, and AED is a billing currency fixed at account creation
   [S10].
 
-## 2. UAE rate card in AED: dated snapshot
+## 2. Where the rates come from
 
-Snapshot, not current. Rates per delivered message to a +971 number,
-from Meta's AED card effective 1 October 2026 [S79]; the card
-effective 1 January 2027 showed the same UAE rates when read [S80].
-Read the rate card that day before using any of them.
+No rate is quoted from this file. On the day you price, open the
+provider's current rate card, the UAE row, in AED [S10], and:
 
-- Marketing: AED 0.2115
-- Utility: AED 0.0576
-- Authentication: AED 0.0576
-- Service: AED 0.0576 (unresolved: the website says service messages
-  are not charged, read 11 Dec 2026; the developer pricing page of
-  13 Dec 2026 says service messages are charged after the first
-  1,000 a month per number [S4010]; trust the developer page and the
-  card file, and check before relying on either)
-- Authentication-international: AED 0.1872, which applies only to
-  businesses based outside the UAE that send over 750,000 messages in
-  30 days to such markets; a UAE SME never meets it [S79][S81].
-- Meta Business Agent: no per-message rate; USD 2.00 per million
-  tokens, input and output only [S10].
+- read the marketing rate `m`, the utility rate `u`, the
+  authentication rate and the service rate `s`;
+- write each rate, the card's effective date and the day you read it
+  on the build sheet [S79];
+- if the card cannot be opened, say so and give the sum in symbols
+  only. Never fill a gap from memory.
 
-Volume tiers (a lower rate above a monthly volume) exist only for
-utility and authentication. The AED tier file lists one band for the
-UAE (to 100,000 utility and 300,000 authentication messages a month)
-and no lower-rate band, so assume no discount [S79].
+Every sum below uses `m`, `u` and `s`, so it shows its structure and
+no figure. Ratio: marketing costs several times utility; read both
+rates before saying how many [S79][judgment].
 
-Read the figures again before quoting a client: open the AED
-list-rates file on the pricing page, write the figure and the date on
-the build sheet [S10]. The AED file itself was not re-opened on
-2026-12-13; the developer page of that date still names the 1 October
-2026 card as current and shows no later change [S4010].
+Other lines on the card, in words:
+
+- The international authentication rate applies only to businesses
+  based outside the UAE that send very large volumes to such markets;
+  a UAE SME never meets it [S79][S81].
+- Service: the website and the developer pricing page have disagreed
+  on whether service messages are charged after the free tier
+  [S4010]; trust the developer page and the card, and check before
+  relying on either.
+- Meta Business Agent has no per-message rate; it is charged by
+  tokens, input and output only [S10]. Read the token price that day.
+- Volume tiers (a lower rate above a monthly volume) exist only for
+  utility and authentication, and the UAE file shows no lower-rate
+  band, so assume no discount [S79].
 
 ## 3. What changed on 1 October 2026
 
@@ -98,13 +95,13 @@ the build sheet [S10]. The AED file itself was not re-opened on
   [judgment].
 - Rule: put the confirmation, the deposit link and the reminder
   schedule inside the seven days where the process allows; they are
-  utility messages that cost AED 0.0576 each outside it [judgment].
+  utility messages that cost `u` each outside it [judgment].
 - Free windows do not count towards utility volume tiers [S10].
 
 ## 5. Category policing
 
-The category decides the price: marketing costs 3.7 times utility in
-the UAE (0.2115 against 0.0576) [S79].
+The category decides the price: marketing costs several times
+utility in the UAE; read `m` and `u` that day [S79].
 
 - Marketing covers promotion, awareness, retargeting and relationship
   messages. A template mixing utility and promotion, or one with
@@ -133,23 +130,20 @@ Weekly audit (done when the list is attached to the report):
 3. For each mismatch, rewrite the text to meet the category or accept
    marketing in the budget; never argue a promotional line into utility.
 
-Cost of getting it wrong, in AED: 1,050 reminders a month filed as
-utility but billed as marketing cost 1,050 x (0.2115 - 0.0576) =
-AED 161.60 more than planned [S79]. Repeated misuse can also draw a
+Cost of getting it wrong: n reminders a month filed as utility but
+billed as marketing cost n x (`m` - `u`) more than planned [S79].
+Worked: n = 1,050 gives 1,050 x (`m` - `u`). Repeated misuse can also draw a
 warning and the end of advance notice [S76].
 
 ## 6. AI agents inside the window
 
 - A person-written or third-party-AI reply inside the window is a
-  service message: AED 0.0576, the first 1,000 a month per number
-  free [S10]. The AI vendor's own fee is separate and usually larger
-  than the message fee: Meta's comparison puts a third-party agent at
-  about 9 US cents a message against 0.68 cents for delivery in Brazil
-  [S10]. Treat that as vendor-side evidence, not a UAE figure.
+  service message: rate `s`, the first 1,000 a month per number free
+  [S10]. The AI vendor's own fee is separate and usually larger than
+  the message fee [S10]; get it from the vendor's quote.
 - Meta Business Agent: one token charge covers AI and delivery; a
-  message uses about 20,000 to 25,000 tokens, so roughly 4 to 5 US
-  cents each; a simple four-message enquiry is 16 to 20 cents, a
-  ten-message walkthrough 40 to 50 cents [S10]. It is always charged,
+  message uses tens of thousands of tokens, so cost per message =
+  tokens x the token price read that day [S10]. It is always charged,
   even in a free entry-point window [S10].
 - Cost per resolved conversation, not per message, is the number to
   compare: a bot that needs six messages and then a person costs the
@@ -195,57 +189,55 @@ warning and the end of advance notice [S76].
 
 ## 9. Worked month: Sahaab Skin Clinic (fictional)
 
-Uses the snapshot rates of section 2; on the day, replace them with
-the rate card read that day.
+Rates are symbols: `m`, `u`, `s`, read from the card on the day.
 
 Inputs from the campaign sheet: one number, AED billing, no Meta
 Business Agent. Month plan:
 
-- Marketing templates requested 2,400 (laser offer 1,140 contacts,
-  plus a skincare re-engagement); 85 per cent delivered = 2,040
-  delivered x AED 0.2115 = AED 431.46.
+- Marketing templates requested 2,400; 85 per cent delivered = 2,040
+  delivered, so 2,040 x `m`.
 - Utility: 1,200 delivered (confirmation and reminder for 600
   bookings). 150 fall inside free entry-point windows, so 1,050
-  charged x AED 0.0576 = AED 60.48.
+  charged x `u`.
 - Service: 3,000 delivered replies by staff. 1,100 fall in free
   entry-point windows; of the other 1,900, the first 1,000 are the
-  free tier, so 900 charged x AED 0.0576 = AED 51.84. Assumption:
-  free-window messages do not use up the free tier; confirm on the
-  first invoice with the pricing analytics [judgment].
-- Total Meta message cost: AED 543.78 a month; marketing is 79 per
-  cent of it.
+  free tier, so 900 charged x `s`. Assumption: free-window messages do
+  not use up the free tier; confirm on the first invoice with the
+  pricing analytics [judgment].
+- Total Meta message cost = 2,040`m` + 1,050`u` + 900`s`. Marketing
+  dominates because `m` is several times `u` and `s`.
 
-Read against the objective (40 bookings at no more than AED 260 each):
-the laser campaign's messages cost 1,140 x 0.85 x 0.2115 = about
-AED 205, roughly AED 5 a booking. The channel's real cost is the
-provider fee and staff time; a cost model that stops at Meta's line
-understates it. Add both before the client sees a total.
+Read against the objective (bookings at a set cost each): the laser
+campaign's messages cost 1,140 x 0.85 x `m`, divided by the bookings
+it produces. The channel's real cost is the provider fee and staff
+time; a cost model that stops at Meta's line understates it. Add both
+before the client sees a total.
 
 ## 10. Pricing a launch against a tier and a budget
 
-Do three sums in this order and write each on the build sheet. The
-rate is the snapshot of section 2: read the card that day first.
+Do three sums in this order and write each on the build sheet, after
+reading `m` from the card that day.
 
-1. Budget to messages: budget divided by AED 0.2115 is the most
-   delivered marketing messages. AED 40,000 buys 189,125 [S79].
-2. Audience to cost: contacts times AED 0.2115. One message to
-   240,000 opted-in contacts is AED 50,760, which is AED 10,760
-   over a AED 40,000 line. Never send to all to see what happens.
+1. Budget to messages: budget divided by `m` is the most delivered
+   marketing messages.
+2. Audience to cost: contacts times `m`. Compare it with the budget;
+   if it is over, cut the audience, never send to all to see what
+   happens.
 3. Tier to days: contacts divided by the daily unique-recipient cap
-   [S14]. On the 10,000 tier, 240,000 contacts take 24 days; the
-   launch week has five working days, so at most 50,000 people.
+   [S14]. A 240,000 audience on a 10,000 cap takes 24 days; a launch
+   week has five working days, so at most 50,000 people.
 
 Plan from those three: choose the most recent buyers first, one
 message a person in the launch week, a second only to people who
 replied or clicked (a reply opens a free service window, so the
 answer costs less than a fresh marketing template) [S10].
 
-- 50,000 delivered marketing messages is AED 10,575, a ceiling.
+- 50,000 delivered marketing messages cost 50,000 x `m`, a ceiling.
 - Requests run 10 to 20 per cent higher than delivered: 50,000
-  requests at 85 per cent delivered is 42,500 x 0.2115 = AED
-  8,988.75 [judgment]. Budget the ceiling, report the actual.
-- The rest of the AED 40,000 (29,425) stays in reserve for the weeks
-  after, utility order updates and a second wave.
+  requests at 85 per cent delivered is 42,500 x `m` [judgment].
+  Budget the ceiling, report the actual.
+- The rest of the budget stays in reserve for the weeks after,
+  utility order updates and a second wave: budget - 50,000`m`.
 - Ask for the tier rise early (see the ramp page) [S14]; provider
   fees and seats come from the provider's own quote, added as their
   own line and marked unverified until the quote is read.

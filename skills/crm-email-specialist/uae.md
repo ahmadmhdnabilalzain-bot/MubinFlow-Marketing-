@@ -84,10 +84,10 @@ for this craft.
 
 - The federal personal-data law is in force; as at 2026-11-25 a law
   firm reports its executive regulations are still unpublished, so
-  re-check before advising on deadlines [S18][S19]. The detail lives in
+  re-check before advising on deadlines [S18][unverified]. The detail lives in
   the compliance pack's data-protection file
   ([compliance](../compliance/SKILL.md)). DIFC and ADGM clients follow
-  their own regimes [S19].
+  their own regimes [unverified].
 - Do not store health or tax details in marketing tools; keep them in
   the client's regulated systems. Sector rules (healthcare advertising
   approval) come from [compliance](../compliance/SKILL.md).
@@ -100,11 +100,9 @@ for this craft.
 ## WhatsApp specifics
 
 - The UAE is a named market on Meta's rate card and AED is a billing
-  currency [S10]; read the rate card that day, every quarter. Dated
-  snapshot, not current: the card effective 1 October 2026 priced a
-  delivered marketing message to a UAE number at AED 0.2115 and
-  utility, authentication and service at AED 0.0576 [S79]; the full
-  model and the snapshot rule are in the
+  currency [S10]; read the rate card that day, every quarter, and
+  quote no remembered rate [S79]; marketing costs several times
+  utility, so read both. The full model and the rule are in the
   [cost model](frameworks/whatsapp-cost-model.md).
 - Click-to-WhatsApp ads are common; a first reply opens a free entry
   window of up to seven days (not for Meta Business Agent messages)

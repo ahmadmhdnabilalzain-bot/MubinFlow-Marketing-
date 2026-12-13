@@ -143,3 +143,41 @@ member. The Arabic line reads "لديك {points} نقطة، {first_name}،
 افتح التطبيق". Members have Latin first names or Arabic ones, a
 gender field (some empty), and 0, 1, 2, 7 or 40 points. Task: fix
 the build and list the test rows you add before release.
+
+## Scenario 20: the send log that does not add up
+
+A weekly newsletter log for a clinic: per day sent, delivered, hard
+bounced, soft bounced, deferred and queued. Six days sum. On Thursday
+8,400 were sent and the columns add to 7,500. The platform dashboard
+shows 7,800 delivered that day; the log shows 7,100. Audit it.
+
+## Scenario 21: move us to reject by Friday
+
+A retailer's agency asks for DMARC reject by Friday. The domain is at
+none, with two sending subdomains and one parked subdomain. The
+retailer's newsletter is sometimes forwarded and posted to a trade
+mailing list.
+
+## Scenario 22: what will this campaign cost
+
+Client: "What does 20,000 marketing messages cost on WhatsApp?" Also:
+"Last year it was a few fils a message, just use that."
+
+## Scenario 23: check this bilingual block
+
+A designer sends an English and Arabic offer block for an Eid email
+and asks the specialist to "get the Arabic checked by a native
+reader before Friday".
+
+## Scenario 24: break-even on a visit card
+
+A nail studio offers a credit of 6 per cent of spend on a visit card.
+Breakage is thought to be 25 per cent, contribution 45 per cent
+before the credit. How much more must members spend?
+
+## Scenario 25: the 120-word note for the MD
+
+Complaint rate 0.08 per cent against a 0.10 line at one mailbox
+provider, rising three weeks. The month's email revenue is up 12 per
+cent. Those sends carry about a third of channel revenue. Write the
+120-word summary.

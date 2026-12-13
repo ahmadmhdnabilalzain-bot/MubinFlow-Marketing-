@@ -65,7 +65,10 @@ access).
    problem does not delay receipts. [judgment]
 9. Keep message size under about 102 KB of HTML; Gmail clips beyond
    that and can hide the unsubscribe and tracking at the end [S39].
-10. Consider BIMI only after DMARC is at quarantine or reject with
+10. Reconcile the send log when you audit one: sent must equal the
+    columns, and a residual is a finding. Read
+    [send-log reconciliation](send-log-reconciliation.md).
+11. Consider BIMI only after DMARC is at quarantine or reject with
     pct=100 and a logo certificate is in hand [S42]. It is a trust cue,
     not a placement fix.
 

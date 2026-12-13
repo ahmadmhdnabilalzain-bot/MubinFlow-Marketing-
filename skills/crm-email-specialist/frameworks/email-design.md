@@ -60,7 +60,12 @@ an email. Do not use for web pages; email is a hostile renderer.
 - Seed test on Gmail, Outlook, Apple Mail and a phone set to
   Arabic; read bullets, punctuation and buttons on the right side.
 - Reply to a client in Arabic and English: lead with what changed
-  and one reason each, in natural Arabic written by a native writer.
+  and one reason each. Arabic is drafted by the copywriter and
+  checked by machine: render test in the client matrix, OCR round
+  trip of the rendered image, model reader panel, back-translation,
+  and script checks of `dir`, `lang`, numeral system and the font
+  fallback. The residual risk (a model reader can miss dialect
+  nuance) is written in the hand-off note. No person is waited for.
 
 ## Accessibility
 
@@ -90,8 +95,9 @@ named.
 
 Spec lines for the operator: document `lang="ar"` and `dir="rtl"`;
 separate Arabic template, not a translated paragraph in the English
-one; Arabic subject and preview text written by the arabic-editor's
-route, not machine-translated; button text "تسوّق الآن" aligned right,
+one; Arabic subject and preview text drafted by the copywriter and
+passed through the automated checks below, not raw machine
+translation; button text "تسوّق الآن" aligned right,
 44 px high; Latin numerals in prices ("AED 138"), consistent with the
 client's style sheet; Tahoma then Arial as fonts. Seed test: Gmail
 app on an Arabic phone and Outlook on Windows, since Outlook can
@@ -103,3 +109,20 @@ header of the Gmail one.
 - Pretty image-only email: scores low on blocked-image clients and
   hides the offer from screen readers.
 - Untested Arabic: bullets and punctuation jump to the wrong side.
+
+## Arabic test matrix (no native reader)
+
+Run every row, log the result, and schedule nothing until all pass.
+
+| Client | Check | Tool | Pass rule |
+|---|---|---|---|
+| Gmail app, Arabic phone | render, bullets | client matrix | right side |
+| Outlook, Windows | links, buttons | client matrix | links in place |
+| Apple Mail | `dir`, `lang` | header script | `rtl`, `ar` set |
+| All | image text | OCR round trip | text read back equal |
+| All | meaning | model reader panel | no flag; flags logged |
+| All | meaning | back-translation | same offer, date, price |
+| All | numerals, font | script check | one system; fallback set |
+
+Residual risk, written in the hand-off note: a model reader can miss
+dialect nuance [judgment].
