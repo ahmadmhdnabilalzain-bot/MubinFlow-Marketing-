@@ -12,12 +12,12 @@ interval behind a figure see [intervals](intervals.md).
 
 ## Map
 
-- Lines 22-52: can we stop or call it.
-- Lines 53-79: how to word the verdict.
-- Lines 80-102: how big, and a test that cannot be sized.
-- Lines 103-114: noise in counts and ratios.
-- Lines 115-142: why automatic rules misfire.
-- Lines 143-149: what usually goes wrong.
+- Lines 22-57: can we stop or call it.
+- Lines 58-84: how to word the verdict.
+- Lines 85-107: how big, and a test that cannot be sized.
+- Lines 108-119: noise in counts and ratios.
+- Lines 120-147: why automatic rules misfire.
+- Lines 148-154: what usually goes wrong.
 
 ## Can we stop or call it
 
@@ -44,6 +44,11 @@ Permitted early stops, each decided before launch:
   [S103].
 - **Budget cap**: the plan names a spend ceiling. State that the test
   then ends "not shown", not "lost".
+
+A tool's "chance to win" figure (a Bayesian readout) does not replace
+the plan: reading it daily and stopping at a threshold is peeking in
+another form and inflates false wins unless the stopping rule was set
+and tested beforehand [S103][judgment].
 
 A founder who says "B is ahead, switch A off" is asking for a decision,
 not a test. The cheap move that keeps the test valid is to keep both
