@@ -19,7 +19,9 @@ fewer. Process: [Weekly update](../playbooks/weekly-meeting.md).
 
 ## Headline
 One sentence: position against the goal and the one thing the client must
-know. A senior reads this alone and knows if the week is on track.
+know. A senior reads this alone and knows if the week is on track. For a
+phone, add the first line in both languages: [bilingual memo](
+../frameworks/bilingual-memo.md), "First line for a phone".
 
 ## Meeting
 Date (YYYY-MM-DD) and length in minutes; attendees as agent ids or named

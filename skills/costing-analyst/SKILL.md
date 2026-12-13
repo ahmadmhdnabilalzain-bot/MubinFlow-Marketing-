@@ -89,6 +89,13 @@ Default level 1 until the owner sets a wider one.
   because a rate is unverified for a line above 10% of the total.
 - **Generation Specialist**: a retry rate or model choice you doubt.
 
+## Task words, then file
+Open the file the words point to, and read it to its end:
+- "bronze, silver, gold", "tiers", "match their price", "35% cheaper",
+  "cut the price": [price ladder and cuts](frameworks/price-ladder-and-cuts.md)
+- "influencer", "creator", "brief": [content types and disclosure](
+  ../compliance/content-types-and-disclosure.md)
+
 ## Router
 
 Playbooks:
@@ -127,6 +134,8 @@ Frameworks:
   for relays, hosting, subscriptions and how they are shared.
 - [Lines kept apart](frameworks/pass-through-lines.md): read for ad
   spend, permits, licences and printing.
+- [Price ladder and cuts](frameworks/price-ladder-and-cuts.md): read when
+  tiers are built or a client or rival asks for a lower price.
 - [Price rule and discount floor](frameworks/price-rule-and-discount-floor.md):
   read for cost x 5 against the owner's discount floor, and margin.
 - [Client price and VAT](frameworks/client-price-and-vat.md): read for

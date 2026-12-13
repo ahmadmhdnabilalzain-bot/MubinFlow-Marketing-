@@ -350,3 +350,32 @@ Every source used in this pack, retrieved on the date shown.
 - supports: medical advertising content on social media falls under the
   health regulator's standards; approval and claims are for the
   regulator and the licensed facility, not the agency
+## S43
+- title: UAE PDPL FAQ: can I ask for human review of an automated decision
+- publisher: Modulos documentation
+- url: https://docs.modulos.ai/frameworks/uae-pdpl/faq
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: Article 18(4) of Federal Decree-Law 45 of 2021 asks the
+  controller to include a human element in reviewing automated
+  decisions at the data subject's request (official text behind a
+  sign-in, not seen)
+## S44
+- title: Remove or change your credit card
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1722116
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: an account must always have a primary payment method; a
+  card can be removed only while another method is linked
+## S45
+- title: Add a new payment method in Google Ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2375375
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: adding a payment method in Billing settings and setting it
+  as the primary payment method

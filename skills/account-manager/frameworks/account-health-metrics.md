@@ -59,6 +59,26 @@ Count these; two or more means treat as amber at least [judgment]:
 - Complaints about the team rather than the work.
 - Requests for data exports or account access transfers.
 
+## A signal that looks good
+
+Approvals that arrive too smoothly can be a warning, not a win. Treat
+as amber when two or more hold for four weeks [judgment]:
+
+- Approval comes in minutes, faster than the file can be read.
+- No edit, question or comment on any item, though earlier weeks had some.
+- The approver changed to a delegate, or approvals come in one batch at
+  the end of the day or from a phone at night.
+- Approval replies are one word, with no reference to the content.
+
+Why it matters: the client may have stopped reading, so an error reaches
+the public with a "yes" on file, and the first-time approval rate says
+nothing about quality. Check: pick three approved items, ask the approver
+one question about a detail in each, and compare approval time with the
+length of the file. Action: a call, not a note; agree who reads what and
+a minimum review time for claims and offers; log it in the trail
+([approvals](approvals-trail.md)). Next step: the call, within five working
+days, with the answer in the account plan.
+
 ## Save plays
 
 - **Results problem**: bring a recovery plan, a new test and a date; involve the

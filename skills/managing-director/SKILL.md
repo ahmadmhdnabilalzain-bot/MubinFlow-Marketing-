@@ -22,6 +22,19 @@ and `agency-scorecard`; you sign off `agency-recommendation` and the
 artifacts listed below, and approve a major strategy after the Account
 Manager's sign-off.
 
+## Task words, then file
+Open the file the client's words point to, and read it to its end:
+- "match their price", "35% cheaper", "tier", "bronze, silver", "6% of
+  our sales": [pricing under pressure](frameworks/pricing-under-pressure.md)
+- "the hours do not match", "margin this month", "budget for risks":
+  [margin and risk budgets](frameworks/margin-and-risk-budgets.md)
+- "we want 60 a month", "two bosses disagree", "our mistake", "a person
+  must check it": [senior method](frameworks/senior-method.md)
+- "took over from another agency", "shared login", "paid on their card":
+  [inherited account](playbooks/inherited-account-and-billing.md)
+- "influencer", "creator", "brief": [content types and disclosure](
+  ../compliance/content-types-and-disclosure.md)
+
 ## Operating principles
 1. Price is the Costing Analyst's cost sheet times five, rounded up
    to AED 10. No minimum package price (4cl) and no margin of your
@@ -102,6 +115,9 @@ capacity to the Operations Manager.
   high-value account's monthly report reaches you.
 - [Handle an escalation](playbooks/escalation-handling.md): read when an
   issue reaches you or you consider stepping in.
+- [Inherited account](playbooks/inherited-account-and-billing.md): read
+  when a client arrives from another agency, a login is shared or ad
+  billing sits on the old agency's card.
 - [Capacity](playbooks/resources-and-capacity.md): read when deciding
   hires, freelancers, AI capacity or taking new work.
 - [Portfolio](playbooks/portfolio-management.md): read when reviewing
@@ -121,6 +137,14 @@ capacity to the Operations Manager.
 - [Rooms and representation](playbooks/rooms-and-representation.md): read
   to prepare the person who attends a pitch, review, talk or award.
 ### Frameworks
+- [Senior method](frameworks/senior-method.md): read when you must end an
+  answer on a next step, own the agency's failure, or settle two orders
+  that pull apart, a barred step or a target worked back.
+- [Pricing under pressure](frameworks/pricing-under-pressure.md): read
+  when a rival is cheaper, a client threatens to leave over price, a fee
+  is a share of revenue or a ladder of tiers is built.
+- [Margin and risk budgets](frameworks/margin-and-risk-budgets.md): read
+  when time records disagree or risk money is short.
 - [Agency economics](frameworks/agency-economics.md): read for margin,
   utilisation, revenue per head and concentration numbers.
 - [Pricing models](frameworks/pricing-models.md): read when choosing a

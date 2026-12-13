@@ -546,3 +546,32 @@
 - tier: P
 - supports: the riyal as Saudi currency since 1928 only; the page
   states no exchange rate, so the dollar peg stays unverified
+## S70
+- title: UAE PDPL FAQ: can I ask for human review of an automated decision
+- publisher: Modulos documentation
+- url: https://docs.modulos.ai/frameworks/uae-pdpl/faq
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: Article 18(4) of Federal Decree-Law 45 of 2021 asks the
+  controller to include a human element in reviewing automated
+  decisions at the data subject's request (the official text sits behind
+  a sign-in and was not seen)
+## S71
+- title: Remove or change your credit card
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1722116
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: an account must always have a primary payment method; a
+  card can be removed only while another method is linked
+## S72
+- title: Add a new payment method in Google Ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2375375
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: adding a payment method in Billing settings and setting it
+  as the primary payment method

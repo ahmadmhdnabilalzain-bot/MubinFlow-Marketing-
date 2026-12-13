@@ -308,3 +308,21 @@
 - retrieved: 2026-12-11
 - tier: P
 - supports: VAT is a consumption tax; the authority's guides sit here
+## S57
+- title: Remove or change your credit card
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1722116
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: an account must always have a primary payment method; a
+  card can be removed only while another method is linked
+## S58
+- title: Add a new payment method in Google Ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2375375
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: adding a payment method in Billing settings and setting it
+  as the primary payment method
