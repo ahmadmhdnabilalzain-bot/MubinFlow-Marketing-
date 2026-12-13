@@ -46,6 +46,22 @@ order records for lead outcomes,
 - A weekly number the tool and the log disagree on: the log wins; say
   why.
 
+## Reading a sample against the population
+
+When the week's figure comes from a sample, read "Reading a sample
+against the population" in
+[measuring answers](../frameworks/measuring-answers.md): the sample
+share is that share, apply it to the day's volume with a range (`node
+scripts/rates.mjs sample`), rate a safety class level 3 whatever the
+share, and say what the sample could not see.
+
+## Hand-in check
+
+Is the share written as found, not argued down? Are the estimate and
+its range both given? Is any safety class rated level 3? Does a line
+say what the sample missed (hidden items, other language)? Are all the
+times in the log, and the percentile marked indicative under 20 items?
+
 ## Quality gate
 
 Rows equal items; times recorded at the time; no personal data; the summary

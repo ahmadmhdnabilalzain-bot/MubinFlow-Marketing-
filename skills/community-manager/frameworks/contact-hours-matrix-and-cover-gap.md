@@ -6,7 +6,43 @@ answers, or asks for 24/7 cover it has not funded. It extends
 are working rules [judgment] and every price is the costing analyst's
 cost sheet x 5, in AED, never a client rate card or a discount.
 
-## Do this first: count the hours, then the share outside them
+## Step 0: Which hours count
+
+The hours that count are the hours of the contact list: the list that
+names who can be reached, by phone, when a case must be decided (the
+client's named people). They are not the hours of the reception desk,
+the agency's agents or any other team. Each person on the list gives
+the hours they will pick up; write the union as one weekly figure.
+
+1. Ask the client for the contact list and the hours each person
+   answers. Done when every hour has a name against it or is marked
+   "nobody".
+2. Count the hours with a name against 168. Done when the figure is
+   written, with the list it came from.
+3. Run it: `node scripts/rates.mjs cover --hours 4,4,4,4,4,4,0 --events
+   7-9` (hours per day on the list, events a week of the class). Done
+   when the off-hours share and the whole events are in the note.
+4. Write the figure as whole events: "6 to 8 a week arrive with nobody
+   on the list". Never "some at night".
+
+Worked case: [Nadra Optics](../examples/cover-hours-nadra-optics.md).
+
+## A regulated event does not wait
+
+A regulated or fraud event (a health claim, a fraud account asking for
+money, a legal threat) never waits for the next duty start, whatever
+the hour.
+
+1. Alert the client's named person by phone inside 15 minutes, at any
+   hour; a second number after 5 minutes without an answer.
+2. Put the holding line in the platform window, with the next duty
+   hour named ([holding lines](holding-lines.md)).
+3. Leave the case itself to the next duty start; do not answer it in
+   public at night.
+
+Done when the log shows the phone alert time and the holding line time.
+
+## Then: count the hours, and the share outside them
 
 Before any tier or matrix, write four numbers. Without them the matrix
 is an opinion; the share is the evidence that justifies the tiers and
@@ -20,6 +56,7 @@ the fall-through.
    at night".
 4. Only then build the matrix below.
 
+Run `node scripts/rates.mjs cover` to check the arithmetic below.
 Worked case, a dental practice open six half-days: Sat to Thu, 09:00
 to 13:00, 4 hours x 6 = 24 hours on duty. Off duty: 168 - 24 = 144
 hours, 86 per cent of the week. The practice logs 7 to 9 regulated

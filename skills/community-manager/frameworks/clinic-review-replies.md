@@ -28,14 +28,49 @@ This file gives the set; the method is in
 
 ## The set
 
+## Strike the reviewer's own account
+
+A reply that repeats the reviewer's account confirms that the writer
+was seen, which the clinic may not do. "We are sorry the wait was
+longer" says there was a wait; "your visit" says there was a visit.
+
+1. Strike every phrase that adopts the reviewer's own account: "your
+   visit", "your experience", "your time with us", "the wait you had",
+   "sorry for the wait". In Arabic: زيارتكم، تجربتكم، وقتكم معنا،
+   انتظاركم، نأسف لطول الانتظار. Done when none is left.
+2. Speak of the topic in general ("waiting times matter to us") and
+   name a role and a route (the patient experience team, the number).
+   Done when the reply would read the same under any review on the
+   topic.
+3. A hygiene or safety sentence ("the instruments were not clean") is
+   not answered in the thread. It goes up by the
+   [pass-a-matter-up](../playbooks/pass-a-matter-up.md) route, and the
+   public reply is the serious-accusation line below. Done when the
+   hand-up is logged.
+4. Run the script on the English and the Arabic reply:
+   `node scripts/reply-lint.mjs "<reply>"`. Done when it prints
+   `clean` for both.
+
+Before and after (a review: "Waited 50 minutes, reception was rude"):
+
+- Before: "We are sorry for the wait you had and for the way you were
+  treated at reception."
+- After: "Thank you for your feedback. Waiting times and courtesy at
+  reception both matter to us. Our patient experience team is looking
+  at both; please call <number>."
+- After (AR): "شكراً لملاحظاتكم. أوقات الانتظار وحسن الاستقبال يهمان
+  لنا، ويتابع فريق تجربة المرضى الأمرين؛ نرجو الاتصال على <number>."
+
+Worked case: [a dental review](../examples/review-strike-dental.md).
+
 ### Praise that names treatment (5 stars)
 
 Review: thanks for a treatment outcome, naming staff.
 
-- EN: Thank you for taking the time to write. We are glad your time with
-  us was a good one, and we will share your kind words with the team.
-- AR: شكراً لوقتكم وكلماتكم الطيبة. يسعدنا أن تجربتكم معنا كانت جيدة،
-  وسننقل ما كتبتم إلى فريقنا.
+- EN: Thank you for taking the time to write. Kind words like these
+  mean a great deal, and we will share them with the team.
+- AR: شكراً لوقتكم وكلماتكم الطيبة. نقدّر مثل هذه الكلمات كثيراً،
+  وسننقل ما كُتب إلى فريقنا.
 
 Never repeat the treatment, the outcome, or a congratulation on a
 birth, a recovery or a result. "Congratulations on your baby" confirms
@@ -44,17 +79,16 @@ sheet allows; do not tag staff.
 
 ### Mixed review, with a wait and parking
 
-- EN: Thank you for your honest feedback. We are sorry the wait was
-  longer than it should have been and that parking was difficult.
-  We are glad the nurses were kind. Our patient experience team is
-  looking at both points; please call <number> if you would like to
-  tell us more.
-- AR: شكراً لملاحظاتكم الصريحة. نأسف لطول الانتظار وصعوبة موقف
-  السيارات، ويسعدنا أن الممرضات كنّ لطيفات. يدرس فريق تجربة المرضى
-  الأمرين، ويسعدنا أن تتصلوا على <number> لمشاركتنا المزيد.
+- EN: Thank you for your honest feedback. Waiting times and parking
+  both matter to us, and so does kindness from the nursing team. Our
+  patient experience team is looking at both points; please call
+  <number> if you would like to tell us more.
+- AR: شكراً لملاحظاتكم الصريحة. أوقات الانتظار وموقف السيارات يهمان
+  لنا، وكذلك لطف فريق التمريض. يدرس فريق تجربة المرضى الأمرين،
+  ويسعدنا أن تتصلوا على <number> لمشاركتنا المزيد.
 
-(About 55 words in English. Names the two points, thanks for the one
-good thing, gives no excuse, offers a route.) Do not say "as you were a
+(About 50 words in English. Speaks of the topics, not of the visit;
+gives no excuse; offers a route.) Do not say "as you were a
 patient of Dr X".
 
 ### Serious accusation (fraud, wrong treatment, a fee)
