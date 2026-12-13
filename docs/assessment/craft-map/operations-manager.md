@@ -27,7 +27,7 @@ pack's `sources.md`.
 depth. THIN: present but missing the stated part. MISSING: no text.
 Judged by file names, sizes and text search of the loaded packs.
 
-Topics: 62. Held: 36. Thin: 23. Missing: 3.
+Topics: 66. Held: 38. Thin: 25. Missing: 3.
 
 ## 1 Capacity, flow and improvement
 
@@ -157,6 +157,20 @@ Topics: 62. Held: 36. Thin: 23. Missing: 3.
 - THIN: Contractor and freelancer legal status in the UAE
   (~playbooks/vendors-freelancers.md). Lacks: permit and invoicing rules for
   freelancers
+
+## Choosing the approach
+
+Does the pack teach how to pick between options for a given brief
+(fit, misfit, why not the alternatives)? Rule: `LEDGER.md` 4gx,
+techniques are never defaults.
+
+- HELD: Choosing tools (~frameworks/tool-selection.md)
+- HELD: Choosing what to automate and how far
+  (~frameworks/auto-adjust-ladder.md)
+- THIN: Choosing SOP or judgement for a task (~playbooks/sop-writing.md). Lacks:
+  a rule for when a rule fits
+- THIN: Choosing freelancer, vendor or agent for capacity
+  (~playbooks/vendors-freelancers.md). Lacks: a decision table with why-not
 
 ## Tools a top operations manager uses
 

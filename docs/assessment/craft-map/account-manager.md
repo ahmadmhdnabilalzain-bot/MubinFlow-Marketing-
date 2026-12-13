@@ -25,7 +25,7 @@ account leadership, client health and retention.
 depth. THIN: present but missing the stated part. MISSING: no text.
 Judged by file names, sizes and text search of the loaded packs.
 
-Topics: 61. Held: 35. Thin: 20. Missing: 6.
+Topics: 65. Held: 36. Thin: 23. Missing: 6.
 
 ## 1 Brief and request handling
 
@@ -164,6 +164,23 @@ Topics: 61. Held: 35. Thin: 20. Missing: 6.
   handling for AI-made work
 - MISSING: Learning loop after each account year ( ). Lacks: post-project review
   method and case-write-up
+
+## Choosing the approach
+
+Does the pack teach how to pick between options for a given brief
+(fit, misfit, why not the alternatives)? Rule: `LEDGER.md` 4gx,
+techniques are never defaults.
+
+- THIN: Choosing how to present or escalate by client type
+  (~playbooks/escalation-talks.md). Lacks: a fit table by client size, sector
+  and decision style
+- HELD: Offering options with a recommendation
+  (~playbooks/recommend-after-assessment.md)
+- THIN: Choosing a report format by audience (~playbooks/monthly-report.md).
+  Lacks: options per reader with why-not
+- THIN: Choosing the scope option in a change
+  (~frameworks/negotiation-scope.md). Lacks: a trade-off table with rejected
+  options recorded
 
 ## Tools a top account manager uses
 

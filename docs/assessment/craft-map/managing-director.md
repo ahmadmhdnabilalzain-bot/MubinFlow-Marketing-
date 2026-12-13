@@ -31,7 +31,7 @@ HELD means a dedicated file or section covers it to working depth.
 THIN means it appears but misses stated parts. MISSING means no
 usable text. Judged by reading file names, sizes and searching text.
 
-Topics: 80. Held: 33. Thin: 37. Missing: 10.
+Topics: 84. Held: 34. Thin: 39. Missing: 11.
 
 ## 1 Agency strategy
 
@@ -243,6 +243,22 @@ Topics: 80. Held: 33. Thin: 37. Missing: 10.
 - THIN: Marketing effectiveness evidence for clients
   (measurement/incrementality.md). Lacks: case design that holds up in an
   effectiveness award
+
+## Choosing the approach
+
+Does the pack teach how to pick between options for a given brief
+(fit, misfit, why not the alternatives)? Rule: `LEDGER.md` 4gx,
+techniques are never defaults.
+
+- HELD: Choosing a pricing model for a client (~frameworks/pricing-models.md)
+- THIN: Choosing the service mix and package for a brief
+  (~playbooks/pricing-and-packaging.md). Lacks: a fit and misfit table per
+  client type, with why-not-the-alternatives
+- THIN: Choosing between pitch, tender and decline
+  (~frameworks/pitch-qualification.md). Lacks: a recorded why-not for the
+  options not taken
+- MISSING: Choosing a contract structure for a brief ( ). Lacks: fit rules
+  between fixed, retainer and framework terms
 
 ## Tools a top managing director uses
 

@@ -26,7 +26,7 @@ firms (licence, tax number, authorised signatory, data terms).
 depth. THIN: present but missing the stated part. MISSING: no text.
 Judged by file names, sizes and text search of the loaded packs.
 
-Topics: 61. Held: 34. Thin: 26. Missing: 1.
+Topics: 65. Held: 36. Thin: 28. Missing: 1.
 
 ## 1 Intake and qualification
 
@@ -159,6 +159,21 @@ Topics: 61. Held: 34. Thin: 26. Missing: 1.
   catalogue, feed, payment and delivery inputs at intake
 - THIN: App client onboarding (app-marketing/launch-and-audit-playbook.md).
   Lacks: SDK, attribution and store-account inputs
+
+## Choosing the approach
+
+Does the pack teach how to pick between options for a given brief
+(fit, misfit, why not the alternatives)? Rule: `LEDGER.md` 4gx,
+techniques are never defaults.
+
+- HELD: Choosing intake depth by client type (~frameworks/plain-word-intake.md,
+  ~frameworks/enterprise-onboarding.md)
+- HELD: Choosing an access model (~frameworks/platform-access-models.md)
+- THIN: Choosing the package that fits an enquiry
+  (~frameworks/qualification-and-budget-ratios.md). Lacks: fit and misfit cases
+  with why-not
+- THIN: Choosing kickoff format and timing (~playbooks/kickoff-meeting.md).
+  Lacks: options by client type
 
 ## Tools a top onboarding lead uses
 

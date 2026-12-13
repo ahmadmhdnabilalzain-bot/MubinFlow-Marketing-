@@ -28,7 +28,7 @@ descriptions; UAE VAT and currency rules from the pack's sources.
 depth. THIN: present but missing the stated part. MISSING: no text.
 Judged by file names, sizes and text search of the loaded packs.
 
-Topics: 70. Held: 29. Thin: 33. Missing: 8.
+Topics: 74. Held: 31. Thin: 35. Missing: 8.
 
 ## 1 Estimating method
 
@@ -187,6 +187,21 @@ Topics: 70. Held: 29. Thin: 33. Missing: 8.
   reverse-charge on vendor bills and recoverability
 - THIN: Documents: cost-sheet and client price page (~templates/cost-model.md,
   ~templates/review-cost-sheet.md)
+
+## Choosing the approach
+
+Does the pack teach how to pick between options for a given brief
+(fit, misfit, why not the alternatives)? Rule: `LEDGER.md` 4gx,
+techniques are never defaults.
+
+- HELD: Fitting a package to a budget with options
+  (~playbooks/fit-a-package-to-a-budget.md)
+- HELD: Offering over-budget alternatives
+  (~frameworks/terms-and-over-budget-offers.md)
+- THIN: Choosing the model or vendor by cost and quality
+  (~frameworks/token-budgets.md). Lacks: a per-task fit table with why-not
+- THIN: Choosing the price ladder shape for a client
+  (~frameworks/price-ladder-and-cuts.md). Lacks: fit rules by client size
 
 ## Tools a top costing analyst uses
 

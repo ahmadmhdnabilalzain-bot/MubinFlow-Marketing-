@@ -27,7 +27,7 @@ viewability and invalid-traffic standards.
 depth. THIN: present but missing the stated part. MISSING: no text.
 Judged by file names, sizes and text search of the loaded packs.
 
-Topics: 69. Held: 36. Thin: 27. Missing: 6.
+Topics: 73. Held: 38. Thin: 29. Missing: 6.
 
 ## 1 Allocation and economics
 
@@ -194,6 +194,23 @@ Topics: 69. Held: 36. Thin: 27. Missing: 6.
   types, performance-fee terms, conflicts
 - THIN: Competitive and auction intelligence (~tools.md). Lacks: auction
   insights reading, rival ad monitoring
+
+## Choosing the approach
+
+Does the pack teach how to pick between options for a given brief
+(fit, misfit, why not the alternatives)? Rule: `LEDGER.md` 4gx,
+techniques are never defaults.
+
+- HELD: Choosing a measurement method (~frameworks/when-to-call-a-lift-test.md,
+  measurement/choosing-a-method.md)
+- THIN: Choosing automation or manual control per account
+  (~playbooks/accept-or-constrain-automation.md). Lacks: per-platform fit and
+  misfit with why-not records
+- HELD: Choosing channel roles and rejecting poor practices
+  (~frameworks/channel-roles.md, ~frameworks/rejected-practices.md)
+- THIN: Choosing campaign type and bidding for a brief
+  (~frameworks/automation-governance.md). Lacks: a decision table by goal, data
+  volume and sector
 
 ## Tools a top performance lead uses
 

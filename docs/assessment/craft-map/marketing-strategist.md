@@ -22,7 +22,7 @@ Christensen on jobs to be done; Ansoff, Porter, Kim and Mauborgne.
 it to working depth. THIN: present but missing the stated part.
 MISSING: no usable text. Judged by file names, sizes and text search.
 
-Topics: 73. Held: 44. Thin: 24. Missing: 5.
+Topics: 77. Held: 46. Thin: 26. Missing: 5.
 
 ## 1 Strategic thinking
 
@@ -180,6 +180,23 @@ Topics: 73. Held: 44. Thin: 24. Missing: 5.
   Lacks: a strategy routine per regulator that sets claims space first
 - MISSING: Public-sector and government campaign strategy ( ). Lacks:
   behaviour-change campaigns, public-awareness method
+
+## Choosing the approach
+
+Does the pack teach how to pick between options for a given brief
+(fit, misfit, why not the alternatives)? Rule: `LEDGER.md` 4gx,
+techniques are never defaults.
+
+- HELD: Choosing a research method for a brief (~frameworks/research-methods.md
+  (choosing section))
+- HELD: Choosing strategy depth for a non-marketer
+  (~playbooks/choose-for-a-non-marketer.md)
+- THIN: Choosing the channel mix and why not the others
+  (~frameworks/media-planning.md, ~frameworks/named-rejections.md). Lacks: a
+  per-brief fit and misfit table for each channel
+- THIN: Choosing between brand, activation and offer levers
+  (~frameworks/brand-and-activation.md). Lacks: a decision rule keyed to the
+  brief
 
 ## Tools a top strategist uses
 

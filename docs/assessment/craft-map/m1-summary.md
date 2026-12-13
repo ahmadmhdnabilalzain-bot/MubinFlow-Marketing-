@@ -10,16 +10,22 @@ this file.
 
 Topics, then held, thin, missing.
 
-- managing-director: 80 topics; 33 held, 37 thin, 10 missing.
-- marketing-strategist: 73 topics; 44 held, 24 thin, 5 missing.
-- performance-lead: 69 topics; 36 held, 27 thin, 6 missing.
-- account-manager: 61 topics; 35 held, 20 thin, 6 missing.
-- client-onboarding: 61 topics; 34 held, 26 thin, 1 missing.
-- project-manager: 66 topics; 39 held, 24 thin, 3 missing.
-- operations-manager: 62 topics; 36 held, 23 thin, 3 missing.
-- costing-analyst: 70 topics; 29 held, 33 thin, 8 missing.
+- managing-director: 84 topics; 34 held, 39 thin, 11 missing.
+- marketing-strategist: 77 topics; 46 held, 26 thin, 5 missing.
+- performance-lead: 73 topics; 38 held, 29 thin, 6 missing.
+- account-manager: 65 topics; 36 held, 23 thin, 6 missing.
+- client-onboarding: 65 topics; 36 held, 28 thin, 1 missing.
+- project-manager: 70 topics; 40 held, 27 thin, 3 missing.
+- operations-manager: 66 topics; 38 held, 25 thin, 3 missing.
+- costing-analyst: 74 topics; 31 held, 35 thin, 8 missing.
 
-Total: 542 topics; 286 held, 214 thin, 42 missing.
+Total: 574 topics; 299 held, 232 thin, 43 missing.
+
+Each map has a "choosing the approach" domain (`LEDGER.md` 4gx): four topics per
+agent on picking between options for a brief. Across the eight, 11 are held and
+21 thin; none is missing. The common gap is a written fit, misfit and why-not
+table per brief type, so a technique is chosen, not defaulted. Unit M1-15 below
+closes it.
 
 ## How to read the result
 
@@ -179,6 +185,13 @@ approved. Files: `tools/` pages in each role's pack.
 
 Sizes run from 10 to 31 topics, as the brief asks, with M1-11 and M1-08
 at the lower edge and M1-06 at the upper.
+
+15. **M1-15 Choosing the approach (21 topics).** All eight agents.
+One fit, misfit and why-not frameworks file per agent, for the
+thin topics in its "choosing the approach" domain, for example
+`performance-lead/frameworks/campaign-choice.md`,
+`managing-director/frameworks/package-fit.md`,
+`project-manager/frameworks/recovery-options.md`.
 
 ## Held in full across the eight
 

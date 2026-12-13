@@ -24,7 +24,7 @@ UAE and international).
 depth. THIN: present but missing the stated part. MISSING: no text.
 Judged by file names, sizes and text search of the loaded packs.
 
-Topics: 66. Held: 39. Thin: 24. Missing: 3.
+Topics: 70. Held: 40. Thin: 27. Missing: 3.
 
 ## 1 Initiating and scoping
 
@@ -157,6 +157,20 @@ Topics: 66. Held: 39. Thin: 24. Missing: 3.
   handoff windows, async rhythm
 - THIN: Project communications management (~frameworks/reporting-culture.md).
   Lacks: communications matrix and escalation timing
+
+## Choosing the approach
+
+Does the pack teach how to pick between options for a given brief
+(fit, misfit, why not the alternatives)? Rule: `LEDGER.md` 4gx,
+techniques are never defaults.
+
+- HELD: Choosing a delivery method (~frameworks/methodology-choice.md)
+- THIN: Choosing a recovery option (~playbooks/recovery-plan.md). Lacks: an
+  options table with costs and why-not
+- THIN: Choosing agent or human supplier for a task
+  (~playbooks/supplier-booking.md). Lacks: a fit rule by task risk and cost
+- THIN: Choosing meeting and report cadence by project
+  (~playbooks/run-cadence.md). Lacks: fit table by size and risk
 
 ## Tools a top project manager uses
 
