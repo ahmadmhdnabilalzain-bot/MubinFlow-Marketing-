@@ -36,6 +36,16 @@ fields, past tests.
 7. **Run, read, and convert** to an incremental CPA per channel with an
    interval. Done when the budget recommendation uses incremental, not
    attributed, CPA.
+7a. **Write the Limits section.** Name every limit of the design once,
+   and for each say which way it pushes the result: each limit names
+   its direction ("this makes the result higher", "lower" or "of
+   unknown direction", and why), with its size if it can be
+   estimated. Typical limits: a campaign running wider than the
+   tested geos; spill from the test geo into the control; a repeat
+   rate or return assumed beyond the window; an event inside the
+   window. An unknown direction is stated, not left out. Done when no
+   limit lacks a direction. Worked:
+   [Qasr Furniture](../examples/geo-limits-qasr.md).
 8. **Document the stance** in the measurement plan.
 
 ## Decision points
@@ -59,6 +69,8 @@ Performance Lead's `optimisation-plan`.
 - Deciding from last-click ROAS.
 - Averaging platform and analytics numbers.
 - Reading a short holdout across a seasonal peak.
+- A readout whose limits are listed with no direction: the reader
+  cannot tell whether the true figure is above or below the one shown.
 
 ## Effort
 One to two days including a test design.

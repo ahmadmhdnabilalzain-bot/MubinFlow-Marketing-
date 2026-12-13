@@ -48,8 +48,13 @@ ids or named roles); how a client link is released (the client's release, LEDGER
 - Personal-data rule: aggregate only, groups under the stated size merged.
 
 ## Quality rules
-- Reconciliation to each platform (tolerances linked to the measurement
-  pack); each health tile by name and what turns it red.
+- Health tile, four parts. (a) A reconciliation line with bands for
+  each pair of sources: green, amber and red limits quoted from
+  "Tolerances" in the measurement pack's data-quality checklist (a link,
+  never retyped values). (b) One revenue basis line: with or without
+  VAT. (c) Maturity share and range. (d) Freshness time, Gulf time.
+- Test list: one case per rule, each with trigger, expected result and
+  the checking script (`scripts/pull-checks.mjs`).
 
 ## Maintenance
 - Refresh owner, review cadence (monthly), change log location, retirement

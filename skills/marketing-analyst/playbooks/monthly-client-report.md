@@ -26,10 +26,22 @@ client's mood and questions.
    unadjusted.
 5. **Explain causes honestly.** Separate what we did, what the market
    did and what we do not know. Done when unknowns are named.
+5a. **Bridge from the figure quoted before.** When a figure differs
+   from the one quoted before (a corrected month, a restated total),
+   show a bridge from the figure quoted before: the figure quoted,
+   each cause as its own line with its effect in the same unit, the
+   new figure. One basis throughout (with or without VAT, one
+   window, one source); a cause not yet sized is a line marked "Not
+   known:" with the date it will be. Done when the lines sum to the
+   new figure. Worked:
+   [Dibba Cove Hotel](../examples/report-bridge-dibba.md).
 6. **Report tests and misses.** Include nulls and failures with the
    learning. Done when every miss has a next step.
 7. **Rank next-month recommendations** with cost, expected effect and
    a decision date. Done when the client's decisions are explicit.
+   Every next step on the page has a role and a date; a step missing
+   either is struck out before hand-off. Done when no step lacks an
+   owner or a date.
 8. **Write the executive summary last,** five lines, then the Arabic
    summary if the client reads Arabic (natural Modern Standard
    Arabic, glossed in the file for review).
@@ -64,6 +76,8 @@ Account Manager has the cover note.
 ## Failure modes
 - Activity report: lists posts and spend without outcomes.
 - Vanity lead: impressions or followers on page one.
+- A corrected figure with no bridge: the client sees two numbers and
+  no reason.
 - Hidden definition change between months. Detect: metric dictionary
   diff against last month.
 

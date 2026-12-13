@@ -80,6 +80,25 @@ AED 96 (21,900 / 228) beside it. A quoted booking rate of 31% from
 124 bookings on 410 leads gives 30.2%: do not restate; ask finance
 on the date, with both figures.
 
+## A figure that feeds a third party
+When a figure goes to a lender or a board on a basis that differs from
+the agreed headline (a shorter window, no VAT, one channel), the
+analyst does not argue and does not leave the gap open: draft the
+caveat. The Account Manager sends it, in writing, by a named date.
+1. **Keep the agreed headline** in every document the agency writes.
+2. **Draft the caveat** yourself: one paragraph with the basis, the
+   window, and what the figure does not show (what is excluded, and
+   which way the shorter basis pushes the figure).
+3. **Refuse an unrecorded side agreement:** a different basis is
+   used only if the client's own written instruction is on file, and
+   it travels with the caveat.
+4. **File a note of any call** the same day: who, when, what was
+   said, what was agreed.
+5. **Hand off:** the draft is a line in the hand-off table, with the
+   Account Manager as owner and a date.
+Done when the draft is in the hand-off table with a date. Worked:
+[Khazna Dates](../examples/caveat-khazna.md).
+
 ## Worked example: Daleel Home Care
 Khalid says the ads "doubled" bookings and wants it on the report.
 Facts: Google Ads conversions 48 last month, 96 this month, after call
