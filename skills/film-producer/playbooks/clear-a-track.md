@@ -23,7 +23,7 @@ licence row, `licence-record.md`. This file is the sequence.
    found, refused; untraceable; deceased with heirs unknown. Done when
    no holder has a blank status.
 3. Read the statuses by one rule: only a holder who controls the right
-   can license it [S13]; so a refusal, silence and an untraceable
+   can license it [judgment]; so a refusal, silence and an untraceable
    holder are all "not cleared". A closed publisher does not end the
    right: ownership passes to someone, or stays with the writers
    [judgment]. A joint work needs written agreement among its authors
@@ -47,11 +47,10 @@ licence row, `licence-record.md`. This file is the sequence.
    edit the song to disguise it, never use a sound-alike made to evade
    the refusal. A no from one co-owner ends this song for this
    use, unless that holder agrees later in writing [judgment].
-7. An untraceable holder: UK law has an orphan-works licence for UK use
-   only, non-exclusive, up to seven years, and needs a diligent search
-   [S14]; no equivalent for a UAE advert was found [unverified]. Do not
-   plan on one. Take the song out, or ask the client's lawyer in
-   writing.
+7. An untraceable holder: no UAE route to license the work of a holder
+   who cannot be found was found [unverified]. A track whose holder
+   cannot be found and cleared is not used: replace it (step 8), or ask
+   the client's lawyer in writing.
 8. Replace: in order of speed, (a) a library track whose licence names
    the channels, territory and term; (b) a track from the platform's
    commercial library for that platform only; (c) a commissioned track

@@ -142,17 +142,6 @@ the files of the units that cite them.
 - published: 2014-09-17
 - retrieved: 2026-12-13
 - tier: P
-- supports: only the right holder who controls the relevant right can
-  license a use; a work and a recording are identified by different
-  codes (ISWC, ISRC); societies, credits, metadata and catalogues as
-  search sources; a search is reported with the sources checked
-
-## S14
-- title: Copyright: orphan works
-- publisher: UK Intellectual Property Office, GOV.UK
-- url: https://www.gov.uk/guidance/copyright-orphan-works
-- published: 2015-05-12
-- retrieved: 2026-12-13
-- tier: P
-- supports: the UK orphan works licence applies to UK use only, is
-  non-exclusive, can last up to 7 years, and needs a diligent search
+- supports: where to search for a holder: credits, metadata,
+  catalogues, collecting societies, and the ISWC (work) and ISRC
+  (recording) identifiers; no rule of law is taken from it
