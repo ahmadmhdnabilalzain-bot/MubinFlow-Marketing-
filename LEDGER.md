@@ -3904,3 +3904,15 @@ The owner's words are in
 - **Proof**: the owner's other products will be clients of the
   agency, to judge it; the owner will also sign up as a normal client
   to test the journey and payment.
+
+### 4ft. Silence approves; email code only (owner, 2026-12-13)
+
+- **Owner**: silence on a preview counts as approval. Client sign-in
+  is the email address and a one-time code sent to it; no password.
+- **Lead's call, inside 4fs's "at least three days"**: the first
+  preview goes out at least five days before the piece is due; the
+  client has 48 hours; a revision comes back within 24 hours; the
+  client has 24 hours on the final preview. No reply at either step
+  is approval, and the piece goes out as it stands.
+- **To change**: the app's sign-in sends a link today; it must send a
+  one-time code instead.
