@@ -4532,3 +4532,23 @@ The owner's words are in
     states fit and misfit for each technique.
   - Exams ask the selection question: given a brief, which approach
     and why not the others.
+
+### 4gy. Overnight: carry on to perfection (owner, 13 Dec, 03:40 UAE)
+
+- **Owner**: the lead carries on without the owner as agreed: build
+  the gaps found, keep finding the gaps that improve the work, and
+  proceed with the exam too. The aim is perfection, not something
+  merely operational; the owner will not keep naming items. From
+  04:00 UAE time, the lead updates `HANDOVER.md` in the repository
+  every 30 minutes with what was done and what remains, so the work
+  survives a disconnection. Sub-sessions run Haiku or Sonnet as the
+  task needs, never more than 20 at once.
+- **Lead's reading (technical)**:
+  - The step plan stands: mastery and gap units first, then exam 2
+    without waiting for the owner's go-ahead (this replaces "tell me
+    before it starts" for exam 2), then exam 3, then the gate.
+  - Exam 2 starts once the units now running are merged and its
+    materials are re-keyed to 4gg-4gy, with technical questions only
+    (4gs) and selection questions (4gx).
+  - HANDOVER entries are kept public-safe: no exam content or marks
+    detail beyond what earlier entries hold.
