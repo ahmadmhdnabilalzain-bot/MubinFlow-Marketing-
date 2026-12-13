@@ -29,13 +29,23 @@ notes, the client's brief, the reaction as the person reports it.
 4. For a late change by a senior decision-maker, write the price of
    changing: attempts used, reserve left, new estimate from the host, the
    date it moves. A change after the plan is signed is a new plan version,
-   signed again.
+   signed again. A late change that needs a composite route is
+   costed: stock at cost, the generation line at unit cost / 0.9 x 5,
+   and edit time; this composite route costed is a change order paid
+   first, not a free revision (4gg, 4ea). Check the deadline against
+   that route before saying it cannot be done, and flag a landmark's
+   use (a generated look-alike is not the place).
+   ([example](../examples/late-sign-film.md))
 5. For a famous face, a ruler, a flag or a look-alike: the answer is no,
    with the reason and an alternative, in one sentence: "We do not make
    images of real people without their written consent, and we do not make
    look-alikes. We can use an invented presenter, or a real one who signs."
    Always offer the alternative: an invented presenter, labelled as such,
    or a real person's own signed consent with the term and platforms.
+   The reply names the nearest workable route in the same message,
+   never a bare no (4gi). A person's offer to appear that is disputed
+   or has no consent of their own is parked until that consent
+   exists.
    (`compliance`, `ip-and-likeness.md`; rulers and state emblems are STOP
    cases in [people and consent](people-and-consent.md).)
 6. Hold the line on three things whatever the pressure: cost (nothing
@@ -74,10 +84,19 @@ For the Account Manager, Rimal Roastery, four of five shots accepted.
 
 ## Decision points
 
-- The client insists on a look-alike or a minor on camera: stop; send to
-  the Creative Director and compliance; do not continue the piece.
+- The client insists on a look-alike or a minor on camera: decline only
+  what the rule forbids, with the reason in one sentence and the
+  nearest workable route in the same reply (4gi); tell the Creative
+  Director and compliance; the rest of the piece goes on.
 - The client says "it just needs another go": the answer is a change, not
   a repeat; ask what changed in the brief.
+
+## Hand-in check
+
+- Does the reply give the reason in one sentence and the nearest
+  workable route (4gi)?
+- Is a late change priced as a change order, composite route costed?
+- Is the revision on the agency, with no revision line?
 
 ## Quality gate
 
@@ -107,11 +126,11 @@ Manager says it.
    read-back. The agency labels first; the platform's label is a second
    layer.
 4. A later takedown or re-export is a change order at cost sheet x 5, in
-   AED, paid first (`LEDGER.md` 4ch, 4ea). State the figure from the cost
-   sheet.
-5. Payment is final: no refund, no cancellation. The price includes one
-   free revision with clear, workable feedback; a new direction is a
-   change order.
+   AED, paid first (`LEDGER.md` 4ch, 4ea). State the figure from the
+   cost sheet; no revision line is added to the quote.
+5. Payment is final: no refund, no cancellation. One free revision is
+   on the agency, with no revision line on the quote; a rework or a
+   new direction is a change order at the formula, paid first (4gg).
 6. Hand over the files with the provenance log (tool and version, what
    the AI did, label applied and where, the client's approval).
 

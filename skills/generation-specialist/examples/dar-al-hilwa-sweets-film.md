@@ -27,7 +27,7 @@ Reserve USD 16.00. Prices [provisional]: still 0.40, Happy Wan 1080p
 3. The remaining shots, paid. Money written after each.
 4. The designer sets the Arabic name دار الحلوى and the end card.
 
-## To the owner
+## To the Creative Director
 
 - One long pass, trimmed: made seconds are not usable seconds; one fault
   spends 36 per cent of the limit.

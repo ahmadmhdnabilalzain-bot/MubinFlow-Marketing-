@@ -5,7 +5,9 @@ Verified: 2026-12-10
 ## Trigger
 
 A piece shows one room, flat, villa, shop or lobby in more than one
-shot or angle, or a walk-through of a property the client sells or lets.
+shot or angle, or a walk-through of a venue (hotel, showroom, shop). Property
+businesses are not served (4gk); decline a listing in one line with
+the nearest route, a venue film.
 Gap G12; route file `docs/benchmarks/routes/g12-*.md`. Built on
 [make a full film](make-a-full-film.md) and
 [product and place fidelity](product-and-place-fidelity.md).
@@ -58,7 +60,7 @@ characters ([AI characters](ai-characters-across-shots.md)).
 - The photographs differ in hour or white balance: grade the stills to
   one light before they are references; do not mix them as they came.
 - The client wants rooms to look larger or brighter than they are:
-  refuse the change; it is a misleading claim about the property.
+  refuse the change; it is a misleading claim about the venue.
 - Model does not hold: lower the number of references on the shot to the
   locked photograph and one angle; more is not better past 8 subjects.
 

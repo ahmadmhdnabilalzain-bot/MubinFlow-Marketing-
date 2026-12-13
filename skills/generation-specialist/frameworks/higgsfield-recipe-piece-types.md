@@ -36,11 +36,11 @@ the recipes beside this file; the bar is
   Cinema Studio 4.0, MAGI-2, MiniMax H3 (paper cut-out), Kling 4.0
   (engine look). Words and marks set in code. See `motion-design`.
 
-## Property film or walk-through
+## Venue film or walk-through
 
 - Property Studio flow for generated clips; a real-photo start frame
   with Kling 3.0 Turbo for a drone-style walk. Mark it as illustration.
-  Never invent rooms the property does not have.
+  Never invent rooms the venue does not have.
 
 ## Portrait or campaign still
 
