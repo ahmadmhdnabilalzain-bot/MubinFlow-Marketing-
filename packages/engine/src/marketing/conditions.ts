@@ -71,9 +71,13 @@ export type MarketingClientProfileFacts = { cameBy?: string | undefined;
  * ground (`LEDGER.md` 4bm). */
 export function marketingClientFacts(profile: MarketingClientProfileFacts):
   string[] {
-  return [...(marketingArabicGround(profile).allowed
-    ? ["client-writes-arabic"] : []),
-  ...(profile.cameBy === "proposal" ? ["came-by-proposal"] : [])];
+  try {
+    return [...(marketingArabicGround(profile).allowed
+      ? ["client-writes-arabic"] : []),
+    ...(profile.cameBy === "proposal" ? ["came-by-proposal"] : [])];
+  } catch {
+    return []; // a record that cannot be read gives no fact
+  }
 }
 
 /** Services sold as a route of their own, not part of the marketing
