@@ -3796,3 +3796,15 @@ The owner's words are in
   degradation and reasoning-trace patterns in the cause analysis; the
   evaluation skill's self-grading check (the lead audits a sample of
   every marker's marks); test-first skill writing for every pack fix.
+
+### 4fm. Ten sub-sessions at once; the app soon (owner, 2026-12-13)
+
+- **Owner**: "You can have up to 10 parallel sub sessions. We need to
+  have the app ready as soon as possible".
+- **Means**: at most 10 sub-sessions run at once (replaces the 15 of
+  4ff and 4fk). Speed comes first: work that does not depend on
+  another unit runs in parallel instead of in sequence. Exams 2 and 3
+  are written now, alongside the exam 1 fixes, by writers who never
+  see the packs or the fixes; the order of sitting is unchanged
+  (4fj): exam 2 is sat after exam 1's gaps are closed, then exam 3,
+  then the gate.
