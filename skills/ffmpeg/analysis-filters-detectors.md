@@ -69,7 +69,8 @@ ffmpeg -loglevel info -i b.mp4 -i a.mp4 -filter_complex \
 metadata=print:file=/dev/stdout" -an -f null - | grep -c pts_time
 ```
 
-Prints 1: the cut between the two clips. `scene` scores the change between frames from 0 to 1; 0.3 to 0.5 finds
+Prints 1: the cut between the two clips. `scene` scores the change between
+frames from 0 to 1; 0.3 to 0.5 finds
 hard cuts, lower values find dissolves and false hits on motion
 [S2][judgment]. The `scdet` filter (also in this build) writes its
 score into frame metadata as `lavfi.scd.score` [S2].

@@ -6,7 +6,8 @@ Read for: bringing a file to a loudness target, measuring a file, and
 checking a delivery before hand-off.
 
 The targets are not set here. Read them from the sound designer's pack:
-[levels, ducking and bands](../sound-designer/frameworks/levels-ducking-and-bands.md)
+[levels, ducking and
+bands](../sound-designer/frameworks/levels-ducking-and-bands.md)
 and, for broadcast and cinema, its [spatial and delivery
 formats](../sound-designer/frameworks/spatial-and-delivery-formats.md)
 and the destination's written spec. The pack's own rule applies:
@@ -47,7 +48,8 @@ The JSON lists `input_i`, `input_tp`, `input_lra`, `input_thresh`,
 `output_*`, `normalization_type` and `target_offset`. Run it on the
 final mix (after music and voice are summed), never on a stem. A
 steady 440 Hz tone of the test file reads -21.8 LUFS; real speech with
-music varies and has a loudness range above 0. Trap: measuring in one run and applying in
+music varies and has a loudness range above 0. Trap: measuring in one run and
+applying in
 another on a file that changed in between.
 
 ## Two-pass loudnorm

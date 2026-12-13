@@ -58,7 +58,8 @@ function limits(section, got, spec) {
       const v = got[name];
       const bad = key.startsWith('max_') ? v > want : v < want;
       if (Number.isNaN(v) || bad) {
-        out.push({ field: `${section}.${name}`, got: v, want: key + ' ' + want });
+        out.push({ field: `${section}.${name}`, got: v,
+          want: `${key} ${want}` });
       }
     } else if (key === 'format_contains') {
       if (!got.format.split(',').includes(want)) {
@@ -90,8 +91,9 @@ export function checkProbe(probe, spec) {
 
 export function format(fails) {
   if (fails.length === 0) return 'PASS';
-  return fails.map((f) => `FAIL ${f.field}: got ${JSON.stringify(f.got)}, `
-    + `want ${JSON.stringify(f.want)}`).join('\n');
+  const show = (v) => (v === undefined ? 'missing' : JSON.stringify(v));
+  return fails.map((f) => `FAIL ${f.field}: got ${show(f.got)}, `
+    + `want ${show(f.want)}`).join('\n');
 }
 
 if (process.argv[1] && process.argv[1].endsWith('check-probe-spec.mjs')) {

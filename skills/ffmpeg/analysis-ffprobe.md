@@ -34,7 +34,8 @@ duration; they can be estimated (below).
 |---|---|
 | Is the picture right? | width, height, pix_fmt, sample_aspect_ratio |
 | Is the rate right? | r_frame_rate, avg_frame_rate, nb_frames |
-| Are colours tagged? | color_space, color_transfer, color_primaries, color_range |
+| Are colours tagged? | color_space, color_transfer, color_primaries,
+color_range |
 | Will it play? | codec_name, profile, level, pix_fmt |
 | Is the audio right? | codec_name, sample_rate, channels, channel_layout |
 | Which language? | stream_tags=language, disposition |

@@ -126,14 +126,14 @@ PlayResY: 1080
 WrapStyle: 0
 
 [V4+ Styles]
-Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
-Style: AR,DejaVu Sans,64,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,3,0,2,120,120,150,1
-Style: EN,DejaVu Sans,46,&H00D8F0FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,3,0,2,120,120,70,1
+Format: Name,Fontname,Fontsize,PrimaryColour,Outline,Alignment,MarginV
+Style: AR,DejaVu Sans,64,&H00FFFFFF,3,2,150
+Style: EN,DejaVu Sans,46,&H00D8F0FF,3,2,70
 
 [Events]
-Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
-Dialogue: 0,0:00:00.50,0:00:03.00,AR,,0,0,0,,‫مرحباً بكم في مقهى النخلة‬
-Dialogue: 0,0:00:00.50,0:00:03.00,EN,,0,0,0,,Welcome to Al Nakhla Café
+Format: Start,End,Style,Text
+Dialogue: 0:00:00.50,0:00:03.00,AR,‫مرحباً بكم في مقهى النخلة‬
+Dialogue: 0:00:00.50,0:00:03.00,EN,Welcome to Al Nakhla Café
 S
 ffmpeg -i in.mp4 -vf \
   "ass=bi.ass:fontsdir=/usr/share/fonts/truetype/dejavu" \

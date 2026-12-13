@@ -16,7 +16,8 @@ marked `[not in this build]` with the source that documents it.
 
 `in.mp4`: 10 s, 1920x1080, 25 fps, `testsrc2` picture with a counter
 burnt in and a 440 Hz `sine` tone, H.264 with a keyframe every 2 s
-and AAC at 48 kHz, the tone copied to both stereo channels. `a.mp4` and `b.mp4`: 5 s each of the same
+and AAC at 48 kHz, the tone copied to both stereo channels. `a.mp4` and `b.mp4`:
+5 s each of the same
 shape with a different pattern, for joins. `logo.png`: a 200x80
 translucent red rectangle. Everything below builds from nothing.
 

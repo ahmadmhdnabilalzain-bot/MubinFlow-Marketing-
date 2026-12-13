@@ -30,7 +30,8 @@ ffmpeg -nostdin -loglevel error -i in.mp4 -vf nosuchfilter -f null - \
 ```
 
 A missing input exits 254 and a bad filter 8 here: the number varies
-with the cause, but any non-zero value is a failure [S1]. A decode problem alone does not stop
+with the cause, but any non-zero value is a failure [S1]. A decode problem alone
+does not stop
 the run: `-max_error_rate` sets the fraction of failing frames above
 which FFmpeg exits 69; the default is 2/3, which is far too tolerant,
 so a script sets `-max_error_rate 0.01` for a file that must be clean

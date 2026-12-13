@@ -99,7 +99,8 @@ social-ratios.md.
 ffmpeg -i in.mp4 -vf "crop=1440:810:240:135" -c:v libx264 -crf 20 \
   -an crop.mp4
 ffmpeg -loglevel info -i in.mp4 -vf cropdetect=limit=24:round=2 \
-  -an -f null - 2>&1 | grep -o "crop=[0-9:]*" | sort | uniq -c | sort -rn | sed -n 1,1p
+  -an -f null - 2>&1 | grep -o "crop=[0-9:]*" | sort | uniq -c \
+  | sort -rn | sed -n 1,1p
 ```
 
 `crop=w:h:x:y` takes the size first and the top-left corner after
