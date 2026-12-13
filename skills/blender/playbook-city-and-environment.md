@@ -9,7 +9,7 @@ finished file are in playbook-3d-routes.md and judging-a-finish.md.
 
 The order follows a practitioner's own: layout and terrain first,
 buildings grown from the ground up, props, then procedural shading
-[S4033].
+[S431].
 
 Each step names the file that holds the rules; this page holds the
 order, the numbers to write down and the stop points.
@@ -85,7 +85,7 @@ python -I skills/blender/scripts/build-tower-block.py \
   by distance band, wet roads only where the brief asks
   (city-materials-at-scale.md).
 - Generate `.tx` texture cache files before the render if textures
-  are many [S4005].
+  are many [S403].
 
 ## Step 7. Camera and shot
 
@@ -132,6 +132,25 @@ blender -b city.blend -E CYCLES -s 1 -e 375 -a \
 - Add the OpenStreetMap credit (if used) and the Poly Haven and
   ambientCG file names to the delivery notes
   (repos-and-add-ons.md).
+
+## Say why this approach
+
+At each step, the job note names the approach chosen, why it fits this
+brief, and why the near alternatives do not; each city file ends its
+rules with a "Which approach fits" list (LEDGER 4gx). The example script
+`build-tower-block.py` is one approach (node-group towers on a grid,
+shader windows, instances); it fits a distant skyline and does not fit
+a landmark, a real district or a street-level shot.
+
+## What was run
+
+Run on bpy 5.3.1 headless (Python 3.13, four CPU cores, no GPU):
+`build-tower-block.py` (day and night, two seeds, rendered at 640 by
+360), the instance against realize memory test, the light-tree noise
+test, the distance LOD test, the curve traffic test, the library link
+test and the Ocean modifier property read. Not run: any render on a
+rented GPU, any add-on, any frame at city scale. Renders are not
+committed.
 
 ## Failure modes
 

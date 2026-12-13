@@ -33,11 +33,11 @@ say, source, and the file that now holds it.
 1. **Procedural cities and large environments** were outside the
    pack's scope. A practitioner's order of work is layout and
    terrain, then buildings grown from the ground up, then props, then
-   procedural shading [S4033]. Closed: playbook-city-and-environment.md
+   procedural shading [S431]. Closed: playbook-city-and-environment.md
    and the eight city files.
 2. **Instancing and memory at scale.** Instances share one copy of the
    geometry; nested instancing holds to eight levels; processing is
-   per unique geometry [S4008]. The pack held the scatter recipe but
+   per unique geometry [S406]. The pack held the scatter recipe but
    not the decision between instance and realize. Measured on 5.3.1:
    2 MB instanced against 858 MB realized for 10,000 copies of a
    1,280-face sphere [S40]. Closed: city-scatter-and-instancing.md.
@@ -47,38 +47,38 @@ say, source, and the file that now holds it.
    city-buildings-procedural.md.
 4. **Sky models.** The sky node's Multiple Scattering model is the
    most accurate; the others are legacy; the sky is very bright and
-   needs lower exposure [S4003]. The pack named the node but gave no
+   needs lower exposure [S401]. The pack named the node but gave no
    rule. Closed: city-sky-light-atmosphere.md.
 5. **Many lights and the light tree**, with the cases it cannot
-   handle [S4004], and **light linking** with shadow blockers
-   [S4010]. Measured: error 0.0421 with the tree against 0.0542
+   handle [S402], and **light linking** with shadow blockers
+   [S408]. Measured: error 0.0421 with the tree against 0.0542
    without at 16 samples, 400 point lights [S40]. Closed:
    city-sky-light-atmosphere.md.
 6. **Volumes.** Null-scattering default, biased ray marching and step
-   rate [S4007]; volume bounces default to 0 on 5.3.1 [S40]. Closed:
+   rate [S405]; volume bounces default to 0 on 5.3.1 [S40]. Closed:
    city-sky-light-atmosphere.md.
 7. **Memory controls as decision rules**: tile size, the `.tx` texture
    cache and the `maketx` command, persistent data, compact BVH and
-   spatial splits [S4005]; smaller textures first for GPU memory
-   [S4011]. The settings were listed, the order of use was not.
+   spatial splits [S403]; smaller textures first for GPU memory
+   [S409]. The settings were listed, the order of use was not.
    Closed: city-scatter-and-instancing.md, city-materials-at-scale.md,
    city-render-cost.md.
 8. **Animation denoising and the animated seed.** The manual advises
-   the animated seed for animations [S4004]; it is off by default
+   the animated seed for animations [S402]; it is off by default
    [S40]. Closed: city-render-cost.md.
 9. **Camera traps at scale.** The clip end defaults to 1,000 m
    [S40], so a far skyline is cut; lens shift keeps verticals
    parallel; shallow depth of field reads as a miniature
-   [S4014]. Closed: city-flythrough-camera.md.
+   [S412]. Closed: city-flythrough-camera.md.
 10. **Materials at scale**: per-instance random and instancer
-    attributes [S4031], thin wall for window sheets and the coat
-    layer for water films [S4030]. Closed: city-materials-at-scale.md.
-11. **Map data.** OpenStreetMap licence duties [S4015], the height and
-    level tags a generator reads [S4016], and the limits of the
-    public query servers [S4018]. Closed: city-streets-blocks-terrain.md.
+    attributes [S429], thin wall for window sheets and the coat
+    layer for water films [S428]. Closed: city-materials-at-scale.md.
+11. **Map data.** OpenStreetMap licence duties [S413], the height and
+    level tags a generator reads [S414], and the limits of the
+    public query servers [S416]. Closed: city-streets-blocks-terrain.md.
 12. **Free assets and add-ons with licences.** Poly Haven and
-    ambientCG are CC0 [S4019][S4027]; fourteen repositories read for
-    licence and activity [S4029][S4032]. Closed: repos-and-add-ons.md.
+    ambientCG are CC0 [S417][S425]; fourteen repositories read for
+    licence and activity [S427][S430]. Closed: repos-and-add-ons.md.
 13. **Traffic and crowds**, and what is too costly to simulate. A
     tested curve-sampling recipe for cars [S40]. Closed:
     city-traffic-and-crowds.md.
@@ -91,6 +91,21 @@ say, source, and the file that now holds it.
     shallow water, mostly dry roads, a white-heavy car mix flagged
     unverified. Closed in the city files, marked as judgment or
     unverified where no source was read.
+
+## Gaps in other genres (listed, no files written here)
+
+Seen while comparing the pack with the manual; the genre units own them.
+- Vehicles and action: rigid-body and vehicle motion, destruction
+  caches, speed ramps and motion blur on fast objects, camera shake
+  for impact. The pack's simulation file holds cloth, fluid and cost
+  only.
+- Characters and animation: the pack has rigs and keyframes but no
+  retargeting, facial animation, crowd-quality walk cycles or
+  character shading (hair, skin, eyes) beyond one grease pencil file.
+- Product, motion design and the daily-creator workflow: turntable and
+  packshot lighting rigs, caustics and glass studies, reusable
+  templates and batch rendering of many cut-downs, a fast daily route
+  from brief to post. The pack's product playbook is one file.
 
 ## Gaps left open
 

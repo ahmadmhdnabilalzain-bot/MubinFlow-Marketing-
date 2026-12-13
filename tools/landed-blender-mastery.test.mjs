@@ -18,6 +18,12 @@ const REPOS = 'repos-and-add-ons.md';
 const HOLDERS = ['film-editor', 'compositor', 'film-producer',
   'generation-specialist'];
 
+test('every city file says which approach fits and which does not', () => {
+  for (const f of CITY) {
+    assert.match(pack(f), /## Which approach fits/, f);
+  }
+});
+
 test('every city file has the four parts of a rule', () => {
   for (const f of CITY) {
     const t = pack(f);
@@ -118,7 +124,7 @@ function findBlender(o) {
 }
 
 test('thirty technical questions, a third at expert depth', () => {
-  const qs = ['questions-4.md', 'questions-5.md']
+  const qs = ['questions-4.md', 'questions-5.md', 'questions-6.md']
     .map((f) => read(path.join('evals/blender', f)))
     .flatMap((t) => t.split(/^### Q\d+$/m).slice(1));
   assert.ok(qs.length >= 30, `${qs.length} questions`);
@@ -136,7 +142,7 @@ test('thirty technical questions, a third at expert depth', () => {
 test('every new source is cited in the pack', () => {
   const src = pack('sources.md');
   const body = CITY.concat([PLAYBOOK, REPOS]).map(pack).join('\n');
-  for (const id of src.match(/^## S40(0[3-9]|[1-3]\d)$/gm) || []) {
+  for (const id of src.match(/^## S4(0[1-9]|[12]\d|3[01])$/gm) || []) {
     const sid = id.slice(3);
     assert.ok(body.includes(`[${sid}]`), `${sid} is not cited`);
   }
