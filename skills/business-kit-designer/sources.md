@@ -21,7 +21,8 @@ those opened again for this pack are listed.
 - retrieved: 2026-12-11
 - tier: P
 - supports: VERSION 4.0, FN may repeat, ALTID and LANGUAGE parameters,
-  75-octet line folding
+  75-octet line folding, SORT-AS parameter (section 5.9) allowed on N
+  and ORG
 
 ## S3
 - title: Vector devices: creating a PDF/X document

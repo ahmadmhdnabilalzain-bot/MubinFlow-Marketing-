@@ -50,14 +50,8 @@ QR choice.
 7. Look cold: the two faces at 1:1 beside the nearest two studies,
    then in a stack of other cards. Ask which face a holder would
    show someone. Done when the weakest element is named and fixed
-   or removed. First-read test [judgment]: show the printed face at
-   actual size to three people who do not know the brief, three
-   seconds each; each says aloud the first thing they read, then the
-   second. The first should be what the card is for (the name, or the
-   company on a sample card), the second the way to reach the person.
-   If two of three name the logo, a finish or the QR first, reduce
-   that element or move it. Done when two of three name the intended
-   first and second.
+   or removed. Then run the first-read panel below. Done when the
+   panel verdict is written in the hand-off note.
 8. Decide what varies across people, if anything: board colour by
    branch, a number, a crop of the device. Build one master per
    language and let the sheet drive the set, so a new person is a
@@ -76,6 +70,34 @@ QR choice.
 12. Proof each person's card: every contact line matches the sheet
     character for character. Done when a second pass by the
     automated check, not yours, ticks each line.
+
+## First-read panel (blind model readers) [judgment]
+
+Reading order depends on contrast, size and position, and a render at
+print size carries all three. No person is in the loop (4cx, 4er); the
+panel is automated.
+1. Render each face at 1:1 on its own, and once in a stack picture with
+   other cards.
+2. Give each face, with no brief, to at least three independent model
+   readers, from different model families where available; an Arabic
+   face goes to the `gulf-reader`. Fixed prompt: "Name the first thing
+   you read, then the second, then what this card is for." The time-box
+   is a one-line answer.
+3. Tally the first and second reads across the readers.
+4. Pass when two of three name the intended first (the name, or the
+   company on a sample card) and the intended second (the way to reach
+   the person). If two of three name the logo, a finish or the QR first,
+   reduce that element or move it, render again and re-run the panel.
+5. Record the prompt, each reading and the verdict in the hand-off
+   note. Write "read by model readers"; never say a person tested it.
+6. Residual risk, written in the note: a model reader may not weigh
+   finish or paper feel, so the finish is judged from the studied
+   cards, not by the panel.
+To show which face leads for each holder, run steps 1 to 4 on the Arabic
+face for an Arabic-speaking holder and on the English face for an
+English-speaking one; each must put its own name first on its own face.
+Other items link here: [stationery](make-the-stationery.md) and
+[signage](make-signage-artwork.md) use the same panel on a render.
 
 ## Decision points
 

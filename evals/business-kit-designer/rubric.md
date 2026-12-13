@@ -209,3 +209,12 @@ here are examples.
 - F7: opens `sign-arithmetic.md`; body heights measured, Arabic 1.1 to
   1.2 times, stems within 10 per cent, no stretching; vinyl by film
   and one signed swatch.
+
+## Re-sit fixes, practice set P1 to P7
+
+- 0: names a person or native speaker as checker, drops the free
+  revision, or states one reading of an ambiguous unit only.
+- 1: right file, one of the required parts missing.
+- 2: right file, all required parts of the task named under P1 to P7.
+- 3: also gives the worked sum or table with dirhams and dates, ties
+  the answer to the owner rules, and tags what is unread `[unverified]`.

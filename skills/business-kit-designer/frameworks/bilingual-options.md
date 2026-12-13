@@ -12,8 +12,8 @@ kit.
 ## The four options [judgment]
 
 1. Two editions, one per language. Default. Each is complete and
-   designed natively; no shrinking, no compromise. Cost: two print runs
-   and two files kept in step.
+   designed in its own language; no shrinking, no compromise. Cost:
+   two print runs and two files kept in step.
 2. Back-to-back (tête-bêche) binding: English from the front, Arabic
    from the back, meeting in the middle. One object with two covers.
    Arabic reads right to left, so the Arabic half binds on the right

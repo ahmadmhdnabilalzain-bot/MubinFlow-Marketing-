@@ -5,10 +5,11 @@ description: >-
   for UAE companies, built on a studied library of 29 profiles and
   reports and 46 business cards. Covers finding the kit's one idea and
   leaving the default, the profile as a paced book, the card as an
-  object, two native editions with shaped Arabic and justified Arabic
-  by kashida, the client data sheet with a status per field, the
-  confirm gate, vCard and QR, stationery, decks, brochures, invoice
-  templates, signage artwork, editable sources and print hand-off.
+  object, each edition designed in its own language with shaped
+  Arabic and justified Arabic by kashida, the client data sheet with a
+  status per field, the confirm gate, vCard and QR, stationery, decks,
+  brochures, invoice templates, signage artwork, editable sources and
+  print hand-off.
   Load to plan, lay out, compare two directions, check or hand off any
   kit item, or when a client buys a profile and kit alone.
 ---
@@ -144,54 +145,60 @@ signed templates, check them, and hand them to the Creative Director.
 - Creative Director: a missing mark variant, every direction on the
   average, more than the sold scope, work ready for sign-off.
 - `compliance` (via the Director): regulated sectors, claims, awards,
-  likeness, national emblems.
-- `arabic-editor` and `gulf-reader` (via the Director): any Arabic
-  wording, and a read-back that fails twice.
+  likeness, national emblems. `arabic-editor` and `gulf-reader` (via
+  the Director): any Arabic wording, a read-back that fails twice.
+  These are agent routes, not people; no step waits for a person.
 - Account Manager: vague or beyond-brief feedback, scope change, a
-  change order, another country.
+  change order, another country (decline in one line; see
+  [scope](../uae-market/scope.md)).
 - Operator, with the case written down: a failure no route cures.
   There is no "cannot deliver": retry, second route, or escalate.
 
 ## Router
 The method (read in this order on a new job):
 - [Open the job](playbooks/open-the-kit-job.md): read first, any kit job.
-- [Find the direction](playbooks/find-the-direction.md): read before
-  any layout, to write directions, build two and choose.
-- [Studied profiles](frameworks/studied-profiles.md): nearest profile study.
-- [Studied cards](frameworks/studied-cards.md): nearest card study.
+- [Find the direction](playbooks/find-the-direction.md): before any layout.
+- Nearest study: [profiles](frameworks/studied-profiles.md),
+  [cards](frameworks/studied-cards.md).
 - [Arabic setting and kashida](frameworks/arabic-setting-and-kashida.md):
   read before setting any Arabic text, and to read the read-back.
 Playbooks, by job:
-- [Data sheet](playbooks/build-the-data-sheet.md): read to collect facts.
-- [Confirm gate](playbooks/run-the-confirm-gate.md): before any governed fact.
-- [Release before signature](playbooks/release-before-signature.md): the
-  boss "is happy" by message, the printer waits, drafts wanted unsigned.
+- [Data sheet](playbooks/build-the-data-sheet.md): collect facts.
+  [Confirm gate](playbooks/run-the-confirm-gate.md): any governed fact.
+- [Release before signature](playbooks/release-before-signature.md): boss
+  "is happy" by message, printer waits, drafts wanted unsigned.
 - [Company profile](playbooks/write-the-company-profile.md): plan and pace.
 - [Bilingual editions](playbooks/set-the-bilingual-editions.md): build both.
 - [Business card](playbooks/make-the-business-card.md): read for a card,
-  and for which line is read first.
-- [vCard and QR](playbooks/make-the-vcard-and-qr.md): read for either.
-- [Stationery](playbooks/make-the-stationery.md): letterhead, envelope, slip.
-- [Email signature](playbooks/make-the-email-signature.md): read for one.
-- [Stamp artwork](playbooks/make-the-stamp-artwork.md): read for a stamp.
-- [Deck](playbooks/make-the-deck.md): read for a presentation or pitch.
+  and for which line is read first; "reading order", "which side
+  first", "what do they see first", "test the card" (blind panel).
+- [vCard and QR](playbooks/make-the-vcard-and-qr.md): read for either;
+  "contacts sort wrongly", "alphabetical order", "Al before the name",
+  "passport spelling", "three spellings" (sorting section, `SORT-AS`).
+- [Stationery](playbooks/make-the-stationery.md): letterhead, envelope,
+  slip. [Email signature](playbooks/make-the-email-signature.md).
+  [Stamp artwork](playbooks/make-the-stamp-artwork.md).
+- [Deck](playbooks/make-the-deck.md): a presentation or pitch.
 - [Print pieces](playbooks/make-brochures-and-folders.md): brochure, folder.
-- [Social and WhatsApp](playbooks/make-social-and-whatsapp-kit.md): kit.
-- [Invoice and quotation](playbooks/make-invoice-and-quotation.md): both.
+  [Social and WhatsApp](playbooks/make-social-and-whatsapp-kit.md): kit.
+  [Invoice and quotation](playbooks/make-invoice-and-quotation.md).
 - [Signage](playbooks/make-signage-artwork.md): office and vehicle artwork.
 - [Editable sources](playbooks/deliver-editable-sources.md): packing files.
 - [Print hand-off](playbooks/hand-off-to-print.md): before any file leaves.
 - [After sign-off](playbooks/take-changes-after-signoff.md): late changes.
 - [Plan the book](playbooks/plan-the-book-print.md): a sewn book.
   Example: [Hadaf Foundation](examples/hadaf-book-plan.md).
-- [Printed error](playbooks/handle-a-printed-error.md): a recall.
+- [Printed error](playbooks/handle-a-printed-error.md): a recall; "QR
+  does not work", "wrong number printed", "what will it cost to fix",
+  "costed options".
   Example: [Lamsa Vet](examples/lamsa-printed-error.md).
 - [Large format](playbooks/plan-large-format-and-fleet.md): vans, facades.
   Example: [Wahat](examples/wahat-fleet-and-facade-sizing.md).
-- [Small budget](playbooks/triage-a-small-budget.md): a tiny budget.
+- [Small budget](playbooks/triage-a-small-budget.md): a tiny budget;
+  "budget halved", "can you do it cheaper", "take the revision out".
   Example: [Warda Bakes](examples/warda-small-budget-triage.md).
 Frameworks:
-- [Profile order](frameworks/profile-core-order.md): read to order pages.
+- [Profile order](frameworks/profile-core-order.md): order pages.
 - [Trade](frameworks/sector-trade.md): read for import, export, wholesale.
 - [Contracting](frameworks/sector-contracting.md): read for construction.
 - [Professional services](frameworks/sector-professional-services.md):
@@ -201,12 +208,9 @@ Frameworks:
 - [Health](frameworks/sector-health.md): read for clinics, labs, wellness.
 - [Card production notes](frameworks/card-library.md): read after the
   direction is chosen, for stock, finish and print lines by category.
-- [Notes: UAE sectors](frameworks/card-library-uae-sectors.md):
-  contracting, health, hospitality, professional services, trade.
-- [Notes: commerce](frameworks/card-library-commerce.md): shops, food,
-  beauty, fitness.
-- [Notes: studios](frameworks/card-library-studios-and-services.md):
-  studios, property, field services, tech, eco.
+- Card notes by category: [UAE sectors](frameworks/card-library-uae-sectors.md),
+  [commerce](frameworks/card-library-commerce.md),
+  [studios](frameworks/card-library-studios-and-services.md).
 - [Brochure production notes](frameworks/brochure-library.md): read
   after the direction is chosen, for folds, binding and print classes;
   it routes to four files by category group:
@@ -214,33 +218,28 @@ Frameworks:
   [services and technology](frameworks/brochure-library-services.md),
   [people and place](frameworks/brochure-library-people.md) and
   [commerce](frameworks/brochure-library-commerce.md).
-- [Bilingual options](frameworks/bilingual-options.md): read to pick the
-  edition type and its rules.
-- [Printed Arabic bars](frameworks/printed-arabic-bars-check.md): kashida.
-- [Halal claims](frameworks/halal-and-municipality-claims.md): badges.
-- [Spec table](frameworks/kit-spec-table.md): read for sizes, stock,
-  finishes and type minimums by item.
+- [Bilingual options](frameworks/bilingual-options.md): pick the edition type.
+- [Printed Arabic bars](frameworks/printed-arabic-bars-check.md): kashida;
+  [halal claims](frameworks/halal-and-municipality-claims.md): badges.
+- [Spec table](frameworks/kit-spec-table.md): sizes, stock, finishes, type.
 - [Print arithmetic](frameworks/print-arithmetic.md): read for products per
-  catalogue page, QR version and module size, booklet creep, Ramadan dates.
-- [Sign arithmetic](frameworks/sign-arithmetic.md): read for Arabic and
-  Latin heights on a fascia, one brand colour on vinyl, spot to CMYK.
-- [Charts on a card or sheet](frameworks/data-charts.md): read for a chart,
-  timeline or pie in a layout, a price sheet or a report page.
-- [Formats and libraries](frameworks/formats-and-libraries.md): read for
-  what each file type is and what may be a dependency.
-- [What we never state](frameworks/what-we-never-state.md): read for
-  wording about licences, certificates and the client's duties.
+  catalogue page, QR version and module size, booklet creep, Ramadan
+  dates; "creep", "caliper", "stitched booklet", "page count".
+- [Sign arithmetic](frameworks/sign-arithmetic.md): fascia heights, vinyl, CMYK.
+- [Charts](frameworks/data-charts.md): a chart, timeline or pie in a layout.
+- [Formats and libraries](frameworks/formats-and-libraries.md): file types
+  and dependencies.
+- [What we never state](frameworks/what-we-never-state.md): wording about
+  licences, certificates and the client's duties.
 Templates, checklists, examples:
-- [Data sheet review](templates/review-client-data-sheet.md): read to
-  record the sheet and its statuses.
-- [Item proof review](templates/review-kit-item-proof.md): read to proof
-  one kit item.
-- [Business kit](templates/business-kit.md): read to write the kit.
-- [Pre-hand-off](checklists/pre-handoff.md): read before every submission.
-- [Review check](checklists/review-check.md): read when checking a kit.
-- [Clinic profile](examples/sahaab-profile-and-sheet.md): with a sheet.
-- [Stationery](examples/tharwa-card-and-letterhead.md): card, letterhead.
-- [Kit example](examples/tharwa-business-kit.md): a signed kit.
+- [Data sheet review](templates/review-client-data-sheet.md): record statuses.
+- [Item proof review](templates/review-kit-item-proof.md): proof one item.
+- [Business kit](templates/business-kit.md): write the kit.
+- [Pre-hand-off](checklists/pre-handoff.md): before every submission;
+  [review check](checklists/review-check.md): when checking a kit.
+- Examples: [clinic profile](examples/sahaab-profile-and-sheet.md),
+  [stationery](examples/tharwa-card-and-letterhead.md),
+  [signed kit](examples/tharwa-business-kit.md).
 Role files: [UAE angle](uae.md) (licence, emirate, language, signage),
 [Tools](tools.md) (code and apps), [Sources](sources.md) (provenance).
 Shared: [uae-market](../uae-market/SKILL.md) (business landscape,
