@@ -15,6 +15,15 @@ render is `not checked`.
   asked.
 - Muted, the captions carry the message (item 23, [sound
   off](../frameworks/sound-off.md)).
+- The digit pass, before anything else is read: read the brand sheet's
+  digit family for each language; run
+  `scripts/caption-digits.mjs <file>` (it lists every digit, every
+  separator and every cue, and exits non-zero on mixed digits or mixed
+  Latin and Arabic signs); convert the file, not the note, and log it
+  "form only"; take out any cue the approved copy and the claims log do
+  not support and send the claim to `compliance`; re-run until it exits
+  zero. Done when the output is clean and the removed cues are listed
+  ([words and captions](../playbooks/words-and-captions.md), digit pass).
 - One digit family per film; Arabic number runs isolated; no figure
   changed from the approved copy (item 7, 12).
 - No added claim and no word of compliance, certification or approval.

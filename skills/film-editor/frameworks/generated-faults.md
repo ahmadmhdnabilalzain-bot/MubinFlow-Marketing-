@@ -82,6 +82,12 @@ band, per venue) and someone wants a hold-length limit from it. [judgment]
 3. Multiply down the branches. Rates in layers are conditional, not
    additive: clean in the band times clean in the venue given the band.
    Never add them, and never average a venue split into one number.
+3b. When the bands are lengths they are nested, not additive.
+   A clip clean at a longer length is clean at every shorter one, so
+   the bands are not layers and are never added. Build the cumulative
+   table from the longest band down, split by venue. The limit is the
+   longest band whose cumulative clean share meets the aim, per model
+   version. Done when each venue has its own limit and its model version.
 4. Show the venue split as a second table, not a blended number.
 5. Only then set a hold-length limit, as a trigger for a check (frame
    by frame at the joins), not a ban; see
@@ -95,6 +101,31 @@ of 15 on phone and 12 of 15 on a screen. Two tables, one per venue and
 band. For a 6-second phone shot: 9 of 15 is 0.6 per clip, not the mean
 of the two venues. Trigger: any phone shot over 4 seconds gets the
 frame check; the screen rate is reported beside it, not merged.
+
+Worked case for step 3b (invented, model version v2, aim 90 per cent
+clean, 40 clips a venue). Clean through the length, longest band first:
+
+| Hold | Phone | Screen |
+|---|---|---|
+| through 8 s | 24 of 40, 60% | 31 of 40, 77.5% |
+| through 6 s | 32 of 40, 80% | 36 of 40, 90% |
+| through 4 s | 37 of 40, 92.5% | 39 of 40, 97.5% |
+
+Phone limit: 4 s (the longest band at or above 90 per cent). Screen
+limit: 6 s. Adding the phone counts, 37 + 32 + 24 = 93 of 120, gives
+77.5 per cent, which describes no length at all. State the limits as
+triggers for the frame check, for model v2 only; a new model version
+starts a new table.
+
+## Texture across a merge
+
+A generated clip carries baked noise and sharpening. When it joins real
+footage: denoise the generated clip lightly, then lay one grain over
+the whole merge, the real and the generated together. Do not add grain
+to both clips: two grains stack, show at the join and read as a
+filter. Done when the join shows no change of texture at full size.
+The grain is the `colourist`'s pass; ask for it in the `grade-pass`
+request, naming one grain over the merge.
 
 ## Evidence for a disputed fault
 
@@ -115,6 +146,17 @@ reader is asked; state the residual risk in a line.
 
 A Gemini viewer reading a cut cannot judge whether footage is real or
 synthetic; see gemini synthid.md. Take the origin from the asset record.
+
+Real lettering or design over a generated shot: for every real element
+in frame (lettering, a logo, a product design, a person's artwork) write
+a rights row: owner, use, territory, dates, media. Do it even when the
+question is about a claim, a cost or a cover. Worked case (invented): a
+real shop sign for Dukkan Al Nakheel set over a generated street. The
+sign is real lettering, not generated: rights row for real lettering
+(owner: the shop; use: this film; territory: UAE; dates: the campaign;
+media: social, paid). With no row, replace the sign with a title the
+agency owns. The film is not "fully generated" either (see [claims and
+samples](../playbooks/review-claims-and-samples.md)).
 
 ## Return it or cut it
 
