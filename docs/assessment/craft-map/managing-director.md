@@ -31,7 +31,7 @@ HELD means a dedicated file or section covers it to working depth.
 THIN means it appears but misses stated parts. MISSING means no
 usable text. Judged by reading file names, sizes and searching text.
 
-Topics: 80. Held: 33. Thin: 36. Missing: 11.
+Topics: 80. Held: 33. Thin: 37. Missing: 10.
 
 ## 1 Agency strategy
 
@@ -82,8 +82,7 @@ Topics: 80. Held: 33. Thin: 36. Missing: 11.
 - HELD: Pipeline stages, sources and conversion
   (~frameworks/pipeline-and-cash-flow.md, ~playbooks/win-new-business.md)
 - HELD: Pitch qualification and go / no-go (~frameworks/pitch-qualification.md)
-- HELD: Declining work and walk-away rules (~frameworks/pitch-qualification.md,
-  ~examples/decline-note-sahaab.md)
+- HELD: Declining work and walk-away rules (~frameworks/pitch-qualification.md)
 - THIN: Inbound authority: content, speaking, referrals
   (~playbooks/win-new-business.md). Lacks: an expertise-led selling plan (Enns)
   and a referral programme
@@ -139,14 +138,14 @@ Topics: 80. Held: 33. Thin: 36. Missing: 11.
 - THIN: Termination, notice and handover (~checklists/proposal-checks.md).
   Lacks: exit-assistance terms and data return
 - THIN: Payment terms, deposits and collections
-  (~frameworks/pipeline-and-cash-flow.md). Lacks: legal route for non-payment in
-  the UAE
+  (~frameworks/pipeline-and-cash-flow.md, ~uae.md (payment section)). Lacks:
+  demand-letter and enforcement steps; cheque and court routes beyond the notes
 - THIN: Data processing terms with clients (compliance/data-protection.md).
   Lacks: processor terms, sub-processor list, cross-border transfer wording
 - MISSING: Confidentiality, non-solicit and non-compete terms ( ). Lacks: what
   UAE courts hold; staff and client clauses
-- MISSING: Dispute resolution, arbitration and mediation ( ). Lacks: routes and
-  costs before escalation
+- THIN: Dispute resolution, arbitration and mediation (~uae.md (forum note)).
+  Lacks: routes and costs by forum, marked unverified
 
 ## 4 Finance
 
@@ -167,11 +166,12 @@ Topics: 80. Held: 33. Thin: 36. Missing: 11.
   compliance/vat-filing-and-reverse-charge.md,
   compliance/e-invoicing-agency-invoices.md). Lacks: invoicing practice checks
   across mixed supplies
-- THIN: UAE corporate tax for a services firm (~uae.md). Lacks: small-business
-  relief, free-zone qualifying income, transfer pricing basics
-- THIN: Licence, mainland, free zone and permitted activity (~uae.md,
-  compliance/advertiser-and-creator-permits.md). Lacks: a decision guide for the
-  agency's own set-up
+- THIN: UAE corporate tax for a services firm (~uae.md (rates and relief held)).
+  Lacks: qualifying-income tests, deductible costs, registration and records,
+  transfer pricing
+- THIN: Licence, mainland, free zone and permitted activity (~uae.md (entity and
+  licence section), compliance/advertiser-and-creator-permits.md). Lacks: the
+  activity code for an agency, marked unverified in the pack; a decision guide
 - MISSING: Funding, banking and payment-processor set-up ( ). Lacks: bank KYC,
   card acceptance, multi-currency
 - THIN: Media float, pass-through and credit risk
@@ -276,7 +276,7 @@ Not one tool is taught to vendor-documentation depth in this pack.
 
 Ranked by how often a UAE client's work needs them.
 
-- U-M1a Contract and commercial terms (rank 1, 14 topics): MSA
+- MD-1 Contract and commercial terms (rank 1, 14 topics): MSA
 structure, liability and insurance, IP and AI-output rights,
 termination and handover, collections and the legal route, DPAs,
 confidentiality and non-compete, disputes, negotiation craft,
@@ -285,27 +285,27 @@ rises, change-order discipline. Adds `frameworks/contract-terms.md`,
 `frameworks/negotiation.md`, `frameworks/liability-and-insurance.md`,
 `frameworks/collections-and-disputes.md`,
 `checklists/msa-review.md`, `templates/client-ai-policy.md`.
-- U-M1b Agency finance in the UAE (rank 2, 12 topics): 13-week cash,
+- MD-2 Agency finance in the UAE (rank 2, 12 topics): 13-week cash,
 client profitability method, valuation, VAT practice, corporate
 tax for a services firm, licence choice, banking and processors,
 media float and credit, pay bands, funding. Adds
 `frameworks/cash-model.md`, `frameworks/uae-agency-tax.md`,
 `frameworks/valuation-and-exit.md`, `frameworks/banking-and-credit.md`,
 `scripts/cash-13-week.mjs`.
-- U-M1c Strategy and competitors (rank 3, 10 topics): rival-agency
+- MD-3 Strategy and competitors (rank 3, 10 topics): rival-agency
 watch, strategy-kernel test, build-partner-buy, scenarios, annual
 plan, agency brand and case-study method, inbound authority,
 credentials, partner tiers. Adds `frameworks/rival-watch.md`,
 `frameworks/strategy-test.md`, `frameworks/scenarios.md`,
 `playbooks/annual-plan.md`, `playbooks/agency-brand.md`.
-- U-M1d People, culture and continuity (rank 4, 11 topics): pay and
+- MD-4 People, culture and continuity (rank 4, 11 topics): pay and
 incentives, culture, remote and visas, freelancer contracts,
 business continuity, insurance, cybersecurity, conflicts,
 client due diligence, Emiratisation detail, exit. Adds
 `frameworks/pay-and-incentives.md`, `frameworks/culture.md`,
 `frameworks/continuity-and-security.md`,
 `checklists/client-due-diligence.md`.
-- U-M1e Tool depth (rank 5, 10 tools): vendor-level settings for the
+- MD-5 Tool depth (rank 5, 10 tools): vendor-level settings for the
 finance, CRM, project and signature tools the agency can run
 free; a tool register with decisions. Adds
 `tools/finance-open-source.md`, `tools/crm.md`, `tools/projects.md`.

@@ -25,7 +25,7 @@ account leadership, client health and retention.
 depth. THIN: present but missing the stated part. MISSING: no text.
 Judged by file names, sizes and text search of the loaded packs.
 
-Topics: 61. Held: 33. Thin: 22. Missing: 6.
+Topics: 61. Held: 35. Thin: 20. Missing: 6.
 
 ## 1 Brief and request handling
 
@@ -83,17 +83,16 @@ Topics: 61. Held: 33. Thin: 22. Missing: 6.
   scope; walk-away rules
 - MISSING: Handling a hostile, shifting or unreasonable client ( ). Lacks: a
   method for abuse, scope bullying, and payment pressure
-- THIN: UAE business etiquette: meetings, hierarchy, names, hospitality
-  (~uae.md, uae-market/culture.md). Lacks: Gulf meeting protocol, prayer and
-  Friday timing, gift and hospitality rules, majlis-style relationship pace
+- THIN: UAE business etiquette: meetings, hierarchy, names, hospitality (~uae.md
+  (relationship and hierarchy section), uae-market/culture.md). Lacks: a worked
+  meeting protocol, names and titles by background, hospitality and gift rules
 - THIN: Cross-cultural client teams (Gulf, South Asian, Western, Levant)
-  (uae-market/culture.md). Lacks: communication style by client background,
-  using the culture-map method
-- THIN: WhatsApp and voice-note client norms (~uae.md, ~tools.md). Lacks:
-  response expectations, records of approval, group-chat rules
-- THIN: Ramadan, Eid and summer rhythm in the account calendar
-  (uae-market/calendar-moving.md). Lacks: an account plan that shifts reviews
-  and approvals around them
+  (~uae.md (multinational teams section)). Lacks: communication style by client
+  background, using the culture-map method
+- HELD: WhatsApp and messaging-app client norms (~uae.md (messaging section),
+  ~tools.md)
+- HELD: Ramadan, Eid and summer rhythm in the account calendar (~uae.md (working
+  week section), uae-market/calendar-moving.md)
 - MISSING: Gifts, hospitality and conflicts at client level ( ). Lacks: a gift
   register rule with the MD's anti-bribery framework
 
@@ -142,9 +141,9 @@ Topics: 61. Held: 33. Thin: 22. Missing: 6.
 - THIN: Crisis communication with the client (~frameworks/bad-news-recovery.md,
   marketing-strategist/frameworks/crisis-and-complaint-response.md). Lacks: a
   client-side crisis desk method and approvals clock
-- THIN: Invoicing queries and overdue-payment conversations
-  (~frameworks/account-financials.md). Lacks: chase scripts and legal-route
-  steps (links to MD collections)
+- THIN: Invoicing queries and overdue-payment conversations (~uae.md (payment
+  customs), ~frameworks/account-financials.md). Lacks: chase scripts and
+  legal-route steps (links to MD collections)
 - THIN: Contract awareness: SLAs, IP, liability as the client sees them
   (~frameworks/commercial-basics.md). Lacks: a reading of the clauses clients
   push back on
@@ -188,25 +187,25 @@ No tool is taught to vendor-documentation depth here.
 
 ## Ranked gaps and units of work
 
-- U-M1o Gulf client craft (rank 1, 9 topics): meeting etiquette,
-hierarchy, cross-cultural teams, Ramadan and summer rhythm, gifts,
-WhatsApp norms, government and large-buyer procurement,
+- AM-1 Gulf client craft (rank 1, 7 topics): meeting protocol with
+worked cases, names and titles, cross-cultural teams in depth,
+gifts and hospitality, government and large-buyer procurement,
 group-structure clients, hostile clients. Adds
 `frameworks/gulf-meeting-protocol.md`,
 `frameworks/cross-cultural-teams.md`,
 `frameworks/large-buyer-procurement.md`,
 `playbooks/difficult-client.md`.
-- U-M1p Growth and retention (rank 2, 7 topics): upsell method,
+- AM-2 Growth and retention (rank 2, 7 topics): upsell method,
 renewal motion, NPS, QBR, price-rise talk, year-end learning loop,
 CRM log. Adds `playbooks/renewal.md`, `playbooks/qbr.md`,
 `frameworks/client-satisfaction.md`, `templates/qbr.md`.
-- U-M1q Persuasion craft (rank 3, 8 topics): negotiation,
+- AM-3 Persuasion craft (rank 3, 8 topics): negotiation,
 presenting creative, creative briefs with insight, numbers
 storytelling, executive notes, remote meetings, hypothesis
 from vague asks, industry fluency. Adds
 `frameworks/negotiation-moves.md`, `playbooks/present-creative.md`,
 `frameworks/creative-brief-craft.md`.
-- U-M1r Money and contract talk (rank 4, 4 topics): invoicing
+- AM-4 Money and contract talk (rank 4, 4 topics): invoicing
 queries, overdue chase, contract clauses as the client sees them,
 AI talk-tracks. Adds `playbooks/chase-payment.md`,
 `frameworks/clause-reading.md`.

@@ -203,24 +203,24 @@ templates. Pack: not taught.
 
 ## Ranked gaps and units of work
 
-- U-M1f Brand strategy depth (rank 1, 12 topics): brand architecture,
+- MS-1 Brand strategy depth (rank 1, 12 topics): brand architecture,
 purpose and identity brief, tracker design, distinctive assets,
 tone-of-voice strategy, sustainability claims, cause marketing,
 extensions, naming tests in Arabic, brand audit, brand valuation,
 new-product stage gate. Adds `frameworks/brand-architecture.md`,
 `frameworks/brand-tracking.md`, `frameworks/voice-strategy.md`,
 `playbooks/brand-audit.md`.
-- U-M1g Research craft (rank 2, 11 topics): sampling, questionnaires,
+- MS-2 Research craft (rank 2, 11 topics): sampling, questionnaires,
 interviews, conjoint and price research, Arabic fielding, small
 sample rules, MMM scoping, CLV segments, culture segments,
 customer-synthesis tools. Adds `frameworks/survey-design.md`,
 `frameworks/price-research.md`, `frameworks/mmm-scoping.md`,
 `frameworks/interview-method.md`.
-- U-M1h Classic strategy toolkit (rank 3, 9 topics): SWOT, PESTLE,
+- MS-3 Classic strategy toolkit (rank 3, 9 topics): SWOT, PESTLE,
 five forces, Ansoff, blue ocean, category design, board memo,
 budgeting method, OKRs. Adds `frameworks/strategy-tools.md`,
 `frameworks/category-design.md`, `playbooks/board-memo.md`.
-- U-M1i B2B, retail and PR (rank 4, 10 topics): account-based
+- MS-4 B2B, retail and PR (rank 4, 10 topics): account-based
 marketing, sales alignment, trade and shopper marketing, PR and
 corporate comms, multi-location, loyalty design, government
 campaigns, regulated-sector routine, operating model. Adds

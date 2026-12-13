@@ -215,25 +215,25 @@ the owner. Pack: none.
 
 ## Ranked gaps and units of work
 
-- U-M1j Platform mechanics mastery (rank 1, 14 topics): Google Ads
+- PL-1 Platform mechanics mastery (rank 1, 14 topics): Google Ads
 campaign types, bidding, Performance Max, search structure,
 shopping feeds; Meta structure and Advantage+; TikTok, Snap and
 LinkedIn; Microsoft and Apple; YouTube and CTV. Adds
 `frameworks/google-ads-mechanics.md`, `frameworks/bidding.md`,
 `frameworks/pmax.md`, `frameworks/meta-structure.md`,
 `frameworks/short-video-and-b2b-platforms.md`.
-- U-M1k Tracking and data (rank 2, 10 topics): CAPI and enhanced
+- PL-2 Tracking and data (rank 2, 10 topics): CAPI and enhanced
 conversions, offline upload, attribution windows by platform,
 consent modelling, warehouse queries, anomaly alerts, dashboards.
 Adds `frameworks/conversion-setup-by-platform.md`,
 `frameworks/bigquery-ad-data.md`, `playbooks/alert-rules.md`.
-- U-M1l Causal methods in practice (rank 3, 7 topics): MMM set-up,
+- PL-3 Causal methods in practice (rank 3, 7 topics): MMM set-up,
 experiments at scale, Bayesian reading, test prioritisation.
 Adds `frameworks/mmm-in-practice.md`, `frameworks/experiments.md`.
-- U-M1m Programmatic and verification (rank 4, 5 topics): DSP buying,
+- PL-4 Programmatic and verification (rank 4, 5 topics): DSP buying,
 supply paths, brand safety, viewability, invalid traffic. Adds
 `frameworks/programmatic.md`, `frameworks/verification.md`.
-- U-M1n Account safety and billing (rank 5, 6 topics): account roles,
+- PL-5 Account safety and billing (rank 5, 6 topics): account roles,
 appeals, billing and credit lines, certification routes. Adds
 `playbooks/account-recovery.md`, `frameworks/billing.md`.
 
