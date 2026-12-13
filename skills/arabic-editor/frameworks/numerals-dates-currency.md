@@ -10,8 +10,9 @@ departs from it.
 
 - Three families exist: European (0 to 9), Arabic-Indic (٠ to ٩) and
   Eastern Arabic-Indic (۰ to ۹, used in Iran and Afghanistan). [S2]
-- For Arabic in the UAE the Unicode locale data sets Western digits as
-  the default and Arabic-Indic as the native alternative. [S7]
+- Which family is the default for UAE work is set in one place:
+  [digits and bidi](../../uae-market/digits-and-bidi.md). The sheet
+  fixes one family for the client; this pack does not restate the default.
 - Persian and Urdu forms of four, five and six (۴ ۵ ۶) differ from the
   Arabic ones (٤ ٥ ٦). [S2][S6] A ٤ typed as ۴ is a finding: it looks
   almost right and reads wrong to a Gulf reader. [judgment]

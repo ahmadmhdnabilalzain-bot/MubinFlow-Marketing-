@@ -21,4 +21,5 @@ Run on the Arabic assets of an advert that derives from English.
       headline: address, gender and number agree and nothing repeats.
 - [!] The landing page's Arabic shows the same names, price and
       qualifier.
-- [ ] Each asset has pass or fail, with findings in the severity shape.
+- [ ] Each asset has a result (pass, pass with fixes, return or
+      escalate), with findings in the severity shape.

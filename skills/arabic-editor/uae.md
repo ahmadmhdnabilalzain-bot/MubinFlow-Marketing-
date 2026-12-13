@@ -35,9 +35,9 @@ file holds only the consequences for editing Arabic.
 
 ## Digits and the calendar
 
-- The locale data sets Western digits as the default for Arabic in the
-  UAE; Arabic-Indic digits are the native alternative. [S7] Neither is
-  wrong; the sheet fixes one.
+- The default digit family and the alternative are in
+  [digits and bidi](../uae-market/digits-and-bidi.md); neither is wrong,
+  and the sheet fixes one.
 - Gulf month names, not the Levantine ones (numerals framework).
 - Ramadan and Eid dates depend on announcements: never write one in
   advance from memory. [judgment]
