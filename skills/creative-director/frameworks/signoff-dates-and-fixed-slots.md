@@ -95,6 +95,28 @@ Asking for terms never commits the client; the order and its payment
 stay with the client's release
 ([buying procedure](../../uae-media-buying/buying-procedure.md)).
 
+## Scheduling inside stated hours
+
+When a client or vendor states the hours it works ("Sunday to Thursday,
+10 to 14"), the schedule is built from those windows, not from days.
+Run `node skills/creative-director/scripts/hours-fit.mjs <plan.json>`
+for the earliest finish or the fail.
+
+1. **List each party's windows:** day, open, close.
+2. **Place every step,** QC and export included, only inside a
+   window; sum the hours needed against the hours open. Done when the
+   table shows each step in a window.
+3. **If it does not fit,** name the honest date or the overtime, with
+   its cost on the cost sheet.
+4. **The message to the client must match the table line for line.**
+
+Worked case (invented, Najm Pools): the approver is open Mon 1 March
+10:00 to 12:00 and Tue 2 March 10:00 to 14:00. The edit takes 3
+hours, QC and export 1. Hours open from Mon 09:00: 6; needed: 4. Edit
+Mon 10:00 to 12:00 (2 hours), the last edit hour and QC and export
+Tue 10:00 to 12:00. Finish Tue 2 March 12:00. A 7-hour job would be
+1 hour short: say so, with the next window or the overtime price.
+
 ## Failure modes
 
 - A holiday from memory that the brief's calendar does not show.

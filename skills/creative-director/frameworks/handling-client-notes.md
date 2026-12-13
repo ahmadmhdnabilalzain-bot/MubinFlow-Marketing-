@@ -134,7 +134,9 @@ amended.
   Move: ask for two examples liked and one disliked; list the
   attributes; propose one change.
 - **Silence:** no note after a long meeting. Move: ask the decision
-  question again in writing with a date.
+  question again in writing with a date. On a preview the client's
+  window is 48 hours; after it, silence is approval and the piece goes
+  out as it stands (4ft).
 
 ## Protect the idea in three places
 
@@ -154,6 +156,19 @@ defends nothing. [judgment]
   date waits for the next round.
 - A change of direction after approval resets the scope with the
   account manager (`change-order`).
+
+### A change order priced after the free revision
+
+1. **Check the revision log first.** Done when the log shows whether
+   the one free revision is spent.
+2. **If it is spent, price the change:** list the cost-sheet lines it
+   touches (the writing call, each automated reader, the OCR check,
+   at most two attempts per line, 4k), multiply the sum by 5, state it
+   in AED and have it paid first (4ea, 4ch). Done when the quote shows
+   each line and the total. No discount.
+3. **Write Arabic directly;** never test a founder's own translation
+   unedited. Write the line, then run the checks on it. Done when the
+   test line is ours.
 - Log every round in `review-decision`.
 
 ## Worked example: Sahaab Skin Clinic (fictional)
