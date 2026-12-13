@@ -69,6 +69,15 @@ Tick each; a "no" goes to the editor with the line.
     found and the choice made. Nothing is released as read until the
     editor says so; the client's authorised user releases.
 
+## The reader panel for a doubtful phrase
+
+A doubtful phrase is tested by automated readers only: model readers
+set to Gulf, Levantine and Egyptian, a word-list script and a dated
+read of public first-use text, as defined in the
+[sensitivity screen](sensitivity-screen.md#the-reader-panel). It can
+miss nuance, so a phrase it splits on is avoided or geo-limited. No
+recruited panel of Gulf readers is asked for.
+
 ## Worked example
 
 Invented client Dar Nakheel Furnishings, audience Emirati families.

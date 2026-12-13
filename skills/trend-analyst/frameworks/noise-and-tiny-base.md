@@ -35,7 +35,8 @@ figure in the row.
    rise.
 5. **Second source**: a thin series is never one of the two kinds of
    source. It may be a sign; the second kind must be posts or a list
-   read by a person.
+   read by the reader panel or a script
+   ([sensitivity screen](sensitivity-screen.md)).
 
 Verdict, written in the row: `trusted` (none of the flags),
 `met on paper, not trusted` (the rule is met and a flag stands), or
@@ -86,6 +87,63 @@ reset": 2 accounts, 6 posts in 14 days, none in the 28 before; search
 needed, days 2 of 3 needed: both rules unmet. Tiny base. `watch`, Seed,
 re-read Thu 10:00 Gulf, moved by a third account or a third day above
 the earlier mean. Never "3.6 times, ride".
+
+## How often does the rule fire by chance
+
+Read when asked "how many false alarms", "is the rule noisy" or
+"should we pay for the bigger sample". The decision rests on flags a
+week, not on whether the rule looks sensible.
+
+1. Take the mean m the series would have if nothing changed. For
+   sampled counts use the sampled mean (true daily mean times the
+   sample rate); the rule reads sampled counts, so so does the chance.
+2. For a window of d days the count is Poisson with mean m x d. Old
+   and new windows are independent draws from it.
+3. The rule fires when new over old reaches the ratio (an old count
+   of 0 is read as 1) and the new count reaches the minimum. Sum the
+   chance of every such pair exactly; do not judge it by eye. This
+   check is short enough to run:
+
+```
+from math import exp, lgamma, log
+def pm(l, k): return exp(-l + k*log(l) - lgamma(k+1))
+def fire(l, ratio=2, mn=6, top=150):
+    return sum(pm(l, o) * pm(l, n) for o in range(top)
+        for n in range(top) if n >= mn and n >= ratio*max(o, 1))
+```
+
+4. Flags a week = chance x checks a week x terms watched. Rolling
+   windows overlap, so this is an upper bound; say so.
+5. Set it against the price of the upgrade: false flags cost reading
+   time and a spoilt re-read; a bigger sample multiplies m.
+
+Table (fictional): 3-day windows, ratio 2, new count at least 6,
+one check a day, seven a week, one term.
+
+| Daily mean | Chance per check | Flags a week |
+|---|---|---|
+| 3 | 0.097 | 0.68 |
+| 5 | 0.042 | 0.29 |
+| 10 | 0.006 | 0.04 |
+
+The false rate falls steeply as the mean rises: doubling 5 to 10
+cuts it about seven times. Worked: a term of 50 a day sampled at 10
+per cent has m = 5; the rule fires by chance about 4 checks in 100,
+about 0.3 flags a week per term, 6 a week over 20 terms. A sample of
+one in five makes m = 10: 0.8 a week over 20 terms. State the
+upgrade as flags removed, not as "better data" [judgment].
+
+## Unequal windows
+
+A week of eight days (an export that ran one day long, a holiday
+shift) is not a week. Divide each period by its own days first, then
+compare, then read the ratio. Say it on the row.
+
+Worked case (fictional): a term read 280 over an 8-day window and 196
+over the 7 days before. Raw ratio 1.43; per day 35 against 28, ratio
+1.25, under the 2.0 floor: `watch`. If the stem does not say which
+window is meant, give both readings (raw and per day) and say which
+decides: per day.
 
 ## Failure modes
 

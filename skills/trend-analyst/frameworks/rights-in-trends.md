@@ -81,12 +81,39 @@ brand's material as part of a ride.
 - YouTube API data is kept at most 30 calendar days, then deleted or
   refreshed; consent revoked means deletion within 7 days [S4].
 
+## Rank by harm, then by fix
+
+Read when asked to "rank the risks", "which first" or about "rights
+and consent". Order the rows by these keys, in this order [judgment]:
+
+1. **Harm to a person if it goes wrong**: a private identifiable
+   person comes first. Their own post is not consent for a brand's
+   use of it.
+2. **Legal exposure**: permit, data law, claims.
+3. **Licence terms**: sound, picture, trademark.
+
+Fixability is a separate column (`fix: consent in writing`,
+`fix: swap the sound`). It is never the sort key: a risk that is easy
+to fix still stands first if a person is hurt when it fails. A
+public figure acting in public is read under
+[public figures](reading-public-figures.md), after the private
+person. Certainty on this order is low; write that on the row.
+
+Worked case (fictional): three rows for a hardware client's ride: a
+member of the public pictured in a storm clip, an athlete's likeness
+in a meme, a library sound not named in the business list. Order:
+the member of the public (harm to a person; the post is not consent;
+fix: written consent, or drop the clip), the athlete (legal
+exposure; fix: drop the likeness), the sound (licence; fix: a
+cleared sound). The sound is quickest to fix and still last.
+
 ## Decision rules
 
 - A row recommends a ride only when sound, picture and people are
   each `cleared`, or the ride is changed to make them so.
-- Raise to a person: any sound `not known` on a paid post; any
-  creator without a permit number; any picture of a private person.
+- Write as a named risk with the substitute: any sound `not known`
+  on a paid post; any creator without a permit number; any picture
+  of a private person.
 
 ## Failure modes
 

@@ -9,6 +9,9 @@ It ends in a call with a "by" hour, never a number alone.
 
 - A series with a query change, a sampling change or a short window:
   "Rebuild the series".
+- Daily counts joined from several exports, a column that looks like a
+  running total, a "post-mortem on the series": "Cumulative columns",
+  "Rebucket to UAE local days" and the hand-in checklist.
 - "When do we join, is it too late": "Time the join".
 - A quarter of rides, a fund to set: "Post-mortem and the fund".
 
@@ -47,6 +50,59 @@ a raw ratio of 1.6, not 2.25. The two changes share a date, so the
 lowest honest ratio is not known. Call: `watch`; re-run the new query
 over weeks 1 to 4 by Mon 14:00 Gulf; ride only if the like-for-like
 ratio is 2.0 or more and a second kind agrees.
+
+## Cumulative columns
+
+Read when daily counts come from more than one export, or a column
+"looks too big". A running total read as a one-day figure stops a
+series early or invents a spike.
+
+1. **Detect**: it never decreases; its last value is close to a total
+   held elsewhere (a month figure, another export); the sum of the
+   column is far above that total. Any one is enough to suspect it.
+2. **Difference before use**: day n is the value on n less the value
+   on n - 1. Say in the row that the column was differenced.
+3. **Check the first row**: it has no earlier value. Keep it only if
+   the export says the total began at zero that day; else drop it and
+   log the drop. A negative difference means a reset or a restated
+   total: do not use it, log it.
+4. **Give the figures**: the differenced daily series and its sum,
+   which must equal the last value less the first kept base.
+
+## Rebucket to UAE local days before comparing
+
+Exports stamp in UTC, in the platform's own zone or at a cut-off the
+platform picks. Convert every stamp to Gulf time (UTC+4) and cut the
+day at local midnight before joining. A series left in its source
+zone puts four hours of one day into the day before: an evening post
+lands in the wrong bucket and a two-series ratio moves. Say the zone
+of each source on the row.
+
+## Use the supplied table for an expiry before the format rule
+
+When the client or the export supplies a table of expiry dates (a
+sound's licence end, a window's close), read the date from the table.
+The format rule (a default life for the type) is the fallback only
+when no table covers the row; say which one you used.
+
+## Hand-in checklist for a series read
+
+- Every column checked for cumulative; the result written.
+- The window, its days and the time zone stated for each source.
+- A log of every row dropped, with the reason.
+- Equal windows ([unequal windows](noise-and-tiny-base.md)).
+- One query across all weeks, or the bracket.
+
+Worked case (fictional): two daily exports for one term, A reading
+12, 15, 14, 18 and B reading 40, 55, 70, 90. B never decreases and
+its last value, 90, matches a month total of 90 held in a third
+sheet: cumulative. Differenced: 40 (first row, kept because the sheet
+says the total began at zero that day), 15, 15, 20; sum 90, equal to
+the last value. Both exports are stamped UTC and hold daily totals only, so
+the zone is named and logged as a gap. Log: no row dropped; one note, "B first
+row kept on the sheet's word". Figures: A 59 over 4 days, B 90 over 4
+days. The ratio of B read raw (90 over 40, 2.25) was an artefact of
+the running total; per day B is 40, 15, 15, 20 and shows no rise.
 
 ## Time the join
 
