@@ -60,7 +60,8 @@ ffprobe -v error -select_streams v:0 -skip_frame nokey \
 ```
 
 This prints one time per keyframe: 0, 2, 4, 6 and 8 s on the test
-source, whose keyframe interval is 50 frames. Real films vary: a libx264 file made without a `-g` has a
+source, whose keyframe interval is 50 frames. Real films vary: a libx264 file
+made without a `-g` has a
 keyframe at most every 250 frames, 10 s at 25 fps [S10]. A phone clip
 may have one every second; a screen recording may have one per scene.
 

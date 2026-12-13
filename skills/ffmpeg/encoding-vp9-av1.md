@@ -1,0 +1,108 @@
+# Encoding VP9 and AV1
+
+Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
+
+Read for: a WebM or AV1 file for the web, a transparent WebM, or a
+client who asks for either.
+
+## VP9 (libvpx-vp9)
+
+VP9 is the royalty-free WebM codec; it saves 20 to 50% of H.264's
+rate but encodes slowly [S14]. In FFmpeg its constant-quality mode
+needs `-b:v 0` with `-crf`; omitting `-b:v 0` gives constrained
+quality with the default bit rate [S14]. CRF runs 0 to 63; 31 is the
+wiki's value for 1080p HD and 15 to 35 the usual range [S14][S32].
+
+```sh
+ffmpeg -i in.mp4 -t 3 -c:v libvpx-vp9 -b:v 0 -crf 32 \
+  -row-mt 1 -deadline good -cpu-used 4 -pix_fmt yuv420p \
+  -c:a libopus -b:a 128k vp9.webm
+ffprobe -v error -show_entries stream=codec_name -of csv=p=0 vp9.webm
+```
+
+The probe prints `vp9` and `opus`. Rules:
+- `-row-mt 1` turns on row-based multithreading, off by default [S14].
+- `-deadline good` is the setting for files; `best` is rarely worth
+  the time, `realtime` is for live [S14].
+- `-cpu-used` 0 to 5 with `good`; the default 0 is very slow; 2 to 4
+  is the practical range [S14][judgment].
+- Two-pass improves VP9 and the wiki recommends it [S14]:
+
+```sh
+ffmpeg -i in.mp4 -t 3 -c:v libvpx-vp9 -b:v 0 -crf 32 -pass 1 \
+  -passlogfile vp -an -f null /dev/null
+ffmpeg -i in.mp4 -t 3 -c:v libvpx-vp9 -b:v 0 -crf 32 -pass 2 \
+  -passlogfile vp -row-mt 1 -c:a libopus vp9-2p.webm
+```
+
+Rule: VP9 only when WebM is required (a web background video, alpha
+WebM, a site that specifies it). Default CRF 32 for 1080p, preset
+`-deadline good -cpu-used 2`.
+Trap: `-crf 32` without `-b:v 0`: quality falls to the default bit
+rate (constrained quality) and the CRF is a cap, not a target [S14].
+
+## AV1
+
+AV1 beats HEVC and VP9 on size at the cost of encode time and weaker
+hardware decode on older phones. In this build two encoders exist:
+`libsvtav1` (fast, the practical choice) and `libaom-av1` (the
+reference, slow); `librav1e` is also compiled [S15].
+
+SVT-AV1: CRF 0 to 63, default 35; presets 0 to 13, higher is faster;
+13 is for debugging [S15][S31].
+
+```sh
+ffmpeg -i in.mp4 -t 3 -c:v libsvtav1 -preset 8 -crf 34 \
+  -pix_fmt yuv420p10le -svtav1-params tune=0 -c:a libopus \
+  -b:a 128k av1-svt.mp4
+ffprobe -v error -select_streams v:0 -show_entries \
+  stream=codec_name,pix_fmt -of csv=p=0 av1-svt.mp4
+```
+
+The probe prints `av1,yuv420p10le`. Preset 4 to 6 for a delivery
+file, 8 to 10 for proofs [judgment]. `-svtav1-params film-grain=8`
+synthesises grain at decode for grainy content; the wiki warns the
+denoise step can remove detail at high values [S15].
+
+libaom: CRF 1 to 63 (0 lossless); `-cpu-used` 0 to 8, default 1; a CRF
+of 23 matches roughly an x264 CRF of 19 per the wiki [S15]. Use
+`-cpu-used 6` or higher for any file you do not wait a day for:
+
+```sh
+ffmpeg -i in.mp4 -t 2 -vf scale=640:360 -c:v libaom-av1 -crf 34 \
+  -b:v 0 -cpu-used 8 -row-mt 1 -an av1-aom.mkv
+```
+
+Rule: AV1 only on stated need; prefer H.264 for delivery, because a
+platform re-encodes the upload and viewers' devices decide the
+playback format (platform-handoff.md).
+Depart when: a site serves AV1 to modern browsers with a H.264
+fallback: encode both.
+Trap: AV1 in MP4 on a phone that decodes it only in software: stutter
+and heat. Test on the oldest device the audience has.
+
+## Alpha in WebM
+
+VP9 carries an alpha channel in WebM; it needs the `yuva420p` pixel
+format and `-auto-alt-ref 0` [judgment]:
+
+```sh
+ffmpeg -f lavfi -i "color=c=black@0.0:s=640x360:r=25:d=2,format=rgba" \
+  -vf "drawbox=x=100:y=80:w=200:h=120:color=red@0.8:t=fill" \
+  -c:v libvpx-vp9 -pix_fmt yuva420p -auto-alt-ref 0 -b:v 1M \
+  alpha.webm
+ffprobe -v error -select_streams v:0 -show_entries \
+  stream=pix_fmt:stream_tags=alpha_mode -of csv=p=0 alpha.webm
+```
+
+The probe prints `yuv420p,1`: the decoder reports `yuv420p` with an
+`alpha_mode` tag of 1. See alpha-and-sequences.md for how to check
+and use it.
+
+## Decision rules
+
+- Rule: H.264 first; VP9 for WebM and alpha; AV1 on request.
+- Default: VP9 CRF 32 `-b:v 0 -row-mt 1`; SVT-AV1 preset 6 CRF 34.
+- Depart when: a platform states the codec.
+- Trap: believing the smaller file is the better delivery: playback
+  support decides.
