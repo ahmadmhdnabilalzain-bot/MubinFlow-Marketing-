@@ -14,9 +14,9 @@ collateral designer job descriptions.
 
 ## Counts
 
-- Topics: 64
-- Held: 33
-- Thin: 20
+- Topics: 67
+- Held: 35
+- Thin: 21
 - Missing: 11
 
 Held means a dedicated file with decision rules; thin means a file or paragraph
@@ -161,6 +161,16 @@ searches, not from every line.
 - InDesign alternatives: Scribus: missing. Not taught
 - Ghostscript and PDF preflight: thin (tools.md). Listed; no preflight profile
   teaching
+
+### Choosing
+**Choosing the approach**
+- Choosing items and formats for a budget and sector: held
+  (playbooks/find-the-direction.md, triage-a-small-budget.md,
+  frameworks/kit-spec-table.md)
+- Choosing print process and finish for an item: thin
+  (frameworks/card-library-*.md). Seen in libraries; no decision rule with
+  misfits
+- Choosing bilingual layout option: held (frameworks/bilingual-options.md)
 ## Tools a top practitioner uses
 
 Usable: yes means open-source, free, or already in LEDGER.md; owner means paid,

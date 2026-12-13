@@ -14,9 +14,9 @@ creative director job descriptions (Gulf agencies).
 
 ## Counts
 
-- Topics: 71
-- Held: 43
-- Thin: 20
+- Topics: 74
+- Held: 45
+- Thin: 21
 - Missing: 8
 
 Held means a dedicated file with decision rules; thin means a file or paragraph
@@ -162,6 +162,16 @@ searches, not from every line.
   in media-generation
 - Review, annotation and checkers: held (tools.md, scripts/*.mjs)
 - Machine Arabic check: held (tools.md)
+
+### Choosing
+**Choosing the approach**
+- Choosing route and idea for a brief: held (frameworks/concept-routes.md,
+  idea-evaluation.md)
+- Choosing format, platform and production route: thin
+  (frameworks/ad-format-library.md, production-direction.md). Libraries list
+  options; no brief-to-route choice with misfits
+- Choosing real shoot, generated or hybrid: held
+  (frameworks/ai-asset-direction.md, honest-picture.md)
 ## Tools a top practitioner uses
 
 Usable: yes means open-source, free, or already in LEDGER.md; owner means paid,

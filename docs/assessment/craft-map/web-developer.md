@@ -15,9 +15,9 @@ descriptions.
 
 ## Counts
 
-- Topics: 78
-- Held: 38
-- Thin: 28
+- Topics: 81
+- Held: 40
+- Thin: 29
 - Missing: 12
 
 Held means a dedicated file with decision rules; thin means a file or paragraph
@@ -205,6 +205,16 @@ searches, not from every line.
 **UAE**
 - UAE law on websites (disclosures, cookies, licence): held (uae.md, compliance
   pack)
+
+### Choosing
+**Choosing the approach**
+- Choosing the build path (code, CMS, no-code, headless): held
+  (frameworks/build-choice.md, playbooks/site-builders.md)
+- Choosing whether a live 3D scene or motion is justified: held
+  (frameworks/open-motion-stack.md, scene-craft-techniques.md)
+- Choosing the 3D or motion technique for a brief (WebGL, video, Rive, CSS):
+  thin (frameworks/gsap-to-open-map.md, motion-design.md). Maps libraries; no
+  brief-to-technique decision table with misfits
 ## Tools a top practitioner uses
 
 Usable: yes means open-source, free, or already in LEDGER.md; owner means paid,

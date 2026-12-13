@@ -12,15 +12,15 @@ checked tool by tool against LEDGER.md.
 
 | Agent | Topics | Held | Thin | Missing |
 |---|---|---|---|---|
-| social-media-manager | 80 | 48 | 27 | 5 |
-| community-manager | 67 | 33 | 18 | 16 |
-| cro-specialist | 70 | 40 | 19 | 11 |
-| web-developer | 78 | 38 | 28 | 12 |
-| graphic-designer | 68 | 42 | 18 | 8 |
-| logo-designer | 63 | 36 | 17 | 10 |
-| business-kit-designer | 64 | 33 | 20 | 11 |
-| creative-director | 71 | 43 | 20 | 8 |
-| Total | 561 | 313 | 167 | 81 |
+| social-media-manager | 83 | 49 | 29 | 5 |
+| community-manager | 70 | 34 | 19 | 17 |
+| cro-specialist | 73 | 42 | 19 | 12 |
+| web-developer | 81 | 40 | 29 | 12 |
+| graphic-designer | 71 | 43 | 20 | 8 |
+| logo-designer | 66 | 37 | 19 | 10 |
+| business-kit-designer | 67 | 35 | 21 | 11 |
+| creative-director | 74 | 45 | 21 | 8 |
+| Total | 585 | 325 | 177 | 83 |
 
 ## Reading the result
 
@@ -36,6 +36,17 @@ checked tool by tool against LEDGER.md.
 - Paid tools are named "owner". Open-source replacements for the
   Adobe suite (Inkscape, Krita, GIMP, Scribus, FontForge) are taught
   nowhere and are the quickest win for the design agents.
+
+## Choosing the approach (LEDGER 4gx)
+
+Each map has a domain "Choosing" with three topics. Most agents hold the
+choice for their main job (platform and format, test method, build path,
+route and idea). Thin everywhere: choosing between whole families of
+technique for a brief with misfits and why-not-the-alternatives, for
+example 3D versus video versus Rive, print process and finish, organic
+versus paid versus creator, mark type. Missing: research method to
+question (CRO) and channel or tool to community need. A decision-table
+file per agent would close these: about 1 file each.
 
 ## Ranked units across the eight agents
 

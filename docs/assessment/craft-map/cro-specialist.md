@@ -15,10 +15,10 @@ manager job descriptions.
 
 ## Counts
 
-- Topics: 70
-- Held: 40
+- Topics: 73
+- Held: 42
 - Thin: 19
-- Missing: 11
+- Missing: 12
 
 Held means a dedicated file with decision rules; thin means a file or paragraph
 exists but not to the 4gt bar (every setting, advanced methods, traps, a
@@ -168,6 +168,15 @@ searches, not from every line.
   Sources only
 - Figma prototyping for tests: missing. Not taught
 - Own tools: site_look, site-audit: held (tools.md)
+
+### Choosing
+**Choosing the approach**
+- Choosing test method by traffic and risk (A/B, before-after, switchback,
+  none): held (playbooks/low-traffic-pages.md, frameworks/test-statistics.md,
+  marketplace-and-interference-tests.md)
+- Choosing the fix by business model: held
+  (frameworks/business-models-compared.md)
+- Choosing research method for a question: missing. No method-to-question map
 ## Tools a top practitioner uses
 
 Usable: yes means open-source, free, or already in LEDGER.md; owner means paid,
