@@ -132,7 +132,7 @@ test('the body is router, habits, role, then the digest', () => {
   assert.ok(at('## Pack router') < at('## House habits'));
   assert.ok(at('## House habits') < at('## Your role'));
   assert.ok(at('## Your role') < at('## Protocol digest'));
-  assert.match(body, /read it to its last\s+line/);
+  assert.match(body, /to its last\s+line/);
   assert.match(body, /Close by shape: A number: what it changes/);
   assert.match(body, /- You report to: `boss`/);
   assert.match(body, /`brief`: A brief/);
@@ -146,7 +146,7 @@ test('the body is router, habits, role, then the digest', () => {
   assert.match(body, /### Never, for your role[\s\S]*`no-lies`: Tell a lie/);
   assert.match(body, /`no-price`: Change a price \(person: operator\)/);
   assert.ok(!body.includes('`no-theft`'));
-  assert.match(body, /Start: open `skills\/aide\/SKILL.md`/);
+  assert.match(body, /Read `skills\/aide\/SKILL.md`/);
   assert.ok(body.trimEnd().endsWith('(section 17).'));
 });
 
