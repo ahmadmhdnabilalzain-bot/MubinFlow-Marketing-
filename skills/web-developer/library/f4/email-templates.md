@@ -3,11 +3,10 @@
 Verified: 2026-12-13 (MJML, Google sender, Gmail CSS pages read; MJML
 compiled here).
 
-Use when: a site sends order, booking or lead emails, or a client wants
-a branded newsletter or transactional template built and tested. Not
-for: campaign strategy, lists and flows (see the email-marketing
-agent's pack), domain records (see
-[domains and DNS](../../playbooks/domains-dns-hosting.md)).
+Use when: a site sends order, booking or lead emails, or a client wants a
+branded newsletter or transactional template built and tested. Not for: campaign
+strategy, lists and flows (see the email-marketing agent's pack), domain records
+(see [domains and DNS](../../playbooks/domains-dns-hosting.md)).
 
 Map: markup from "Build for the client you cannot see"; MJML from
 "MJML"; rendering from "Test in clients"; delivery from "Authentication
@@ -32,10 +31,9 @@ and bulk rules"; the choice from "Choosing".
   picture.
 - Size: Gmail clips long messages. The usual figure is 102 KB of HTML;
   keep the HTML under about 80 KB for margin and measure it. [unverified]
-- Arabic: set `dir="rtl"` and `lang="ar"` on the container, align text
-  right, mirror columns, and test Arabic in Outlook, which handles
-  `dir` unevenly. Use a system Arabic font stack; web fonts do not
-  load in most clients (see
+- Arabic: set `dir="rtl"` and `lang="ar"` on the container, align text right,
+  mirror columns, and test Arabic in Outlook, which handles `dir` unevenly. Use
+  a system Arabic font stack; web fonts do not load in most clients (see
   [bilingual and RTL pages](../../playbooks/bilingual-rtl-pages.md)).
 - Trap: background images and video. Outlook for Windows renders with
   Word's engine and ignores many properties; use a solid colour
@@ -95,13 +93,13 @@ and bulk rules"; the choice from "Choosing".
   reports, move to quarantine once reports are clean. [judgment]
 - Trap: sending from the client's main domain through a new tool with
   no DKIM. The first campaign lands in spam and damages the domain.
-- Trap: buying a list. Consent and the UAE rules for marketing
-  messages apply; see the compliance pack and
-  [consent and data layer](../../frameworks/consent-and-data-layer.md).
-  Guidance for marketers, not legal advice; confirm with the regulator
-  or counsel before acting.
-- DNS changes are made only at the client's own provider, each
-  approved (see [domains and DNS](../../playbooks/domains-dns-hosting.md)).
+- Trap: buying a list. Consent and the UAE rules for marketing messages apply;
+  see the compliance pack and
+  [consent and data layer](../../frameworks/consent-and-data-layer.md). Guidance
+  for marketers, not legal advice; confirm with the regulator or counsel before
+  acting.
+- DNS changes are made only at the client's own provider, each approved (see
+  [domains and DNS](../../playbooks/domains-dns-hosting.md)).
 
 ## Choosing
 

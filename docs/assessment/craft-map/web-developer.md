@@ -33,9 +33,7 @@ searches, not from every line.
 - Semantic HTML, forms and document structure: held
   (frameworks/html-css-foundations.md)
 - Modern CSS (container queries, subgrid, @layer, :has, logical properties):
-  thin (frameworks/responsive-layout.md, html-css-foundations.md). Container
-  queries named once; subgrid, cascade layers, :has, nesting, anchor positioning
-  absent
+  held (library/f4/modern-css.md)
 - Responsive layout, breakpoints and the eight widths: held
   (playbooks/eight-widths.md, frameworks/responsive-layout.md)
 - Typography, variable fonts and font loading: thin
@@ -46,21 +44,21 @@ searches, not from every line.
 - Design tokens and design systems: held
   (frameworks/design-system-and-tokens.md, token-governance.md)
 **JavaScript**
-- JavaScript and TypeScript language craft: missing. Not taught: modules, async,
-  types, tooling
-- Frameworks: React, Next.js, Astro, Svelte, Vue: thin
-  (frameworks/build-choice.md, headless-and-spa.md). Choice rules only; no
-  component, routing, data-loading or hydration teaching; Svelte and Vue absent
-- State, data fetching and caching: missing. Not taught
-- Build tools, bundlers and package management: missing. Not taught (Vite,
-  esbuild, npm hygiene)
-- Testing (unit, component, end-to-end): thin
-  (playbooks/automated-ux-checks.md). Playwright named; no test design, visual
-  regression or CI wiring
-- Version control, branching and CI/CD: thin
-  (frameworks/delivery-pipeline-policy.md, staging-and-rollback.md). Policy
-  held; no GitHub Actions or preview-deploy recipes
-- Docker, environments and secrets: missing. Not taught
+- JavaScript and TypeScript language craft: thin
+  (library/f4/typescript-for-sites.md). TypeScript settings and data edges
+  held; plain JavaScript language teaching (modules, async) absent
+- Frameworks: React, Next.js, Astro, Svelte, Vue: held
+  (library/f4/react-and-nextjs.md, astro-and-svelte.md). Vue absent
+- State, data fetching and caching: thin
+  (library/f4/react-and-nextjs.md, astro-and-svelte.md). Effects, server
+  data and Next.js caching held; client data libraries absent
+- Build tools, bundlers and package management: held
+  (library/f4/build-tools.md)
+- Testing (unit, component, end-to-end): held (library/f4/testing-and-ci.md)
+- Version control, branching and CI/CD: held
+  (library/f4/testing-and-ci.md, frameworks/delivery-pipeline-policy.md)
+- Docker, environments and secrets: thin (library/f4/build-tools.md).
+  Environment variables and secrets held; Docker absent
 
 ### Experience
 **Interaction**
@@ -147,28 +145,31 @@ searches, not from every line.
 **CMS**
 - WordPress build, themes, plugins and security: held
   (playbooks/wordpress-build-maintain.md)
-- WordPress theme and block development in code: missing. No PHP, block editor
-  or theme.json depth
+- WordPress theme and block development in code: held
+  (library/f4/wordpress-theme-code.md)
 - Shopify store set-up: held (playbooks/shopify-store-setup.md)
-- Shopify themes, Liquid and Hydrogen: missing. Not taught
+- Shopify themes, Liquid and Hydrogen: held
+  (library/f4/shopify-liquid-hydrogen.md)
 - WooCommerce set-up: held (playbooks/woocommerce-setup.md)
 - Webflow, Framer and no-code builds: held (playbooks/no-code-and-cms-builds.md,
   site-builders.md)
-- Headless CMS (Sanity, Strapi, Payload): thin (frameworks/headless-and-spa.md).
-  Concept; no content modelling or preview set-up
+- Headless CMS (Sanity, Strapi, Payload): held
+  (library/f4/headless-cms-modelling.md)
 **Backend**
-- APIs, webhooks and integrations: thin (playbooks/integrations.md,
-  integrations-more.md). Integration list; no API design or webhook reliability
-- Databases and server code (Node, serverless, Supabase): missing. Not taught
-- Authentication and user accounts: missing. Not taught
+- APIs, webhooks and integrations: held (library/f4/api-and-webhooks.md,
+  playbooks/integrations.md, integrations-more.md)
+- Databases and server code (Node, serverless, Supabase): held
+  (library/f4/serverless-and-databases.md)
+- Authentication and user accounts: held (library/f4/auth.md)
 - Payments in the UAE (Telr, Network, Stripe, Tabby, Tamara): held
   (frameworks/gulf-commerce.md, playbooks/integrations-more.md)
 - Forms, CRM and WhatsApp: held (playbooks/forms-crm-whatsapp.md,
   frameworks/form-spam-controls.md)
-- Email templates and transactional mail: missing. No MJML, rendering or
-  deliverability set-up
-- AI features on sites (chat, search, assistants): missing. Not taught
-- PWA, service workers and offline: missing. Not taught
+- Email templates and transactional mail: held
+  (library/f4/email-templates.md)
+- AI features on sites (chat, search, assistants): held
+  (library/f4/ai-features.md)
+- PWA, service workers and offline: held (library/f4/pwa-and-offline.md)
 
 ### Quality
 **Performance**

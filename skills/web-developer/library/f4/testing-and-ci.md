@@ -3,11 +3,11 @@
 Verified: 2026-12-13 (Playwright, Vitest, GitHub Actions pages read;
 Vitest run here).
 
-Use when: a build has logic worth protecting (prices, forms, filters),
-a flow must not break (checkout, booking, lead form), or a repository
-needs a pipeline. Not for: manual pre-launch checks (see
-[pre-launch QA](../../playbooks/pre-launch-qa.md)), accessibility scans
-(see [automated UX checks](../../playbooks/automated-ux-checks.md)).
+Use when: a build has logic worth protecting (prices, forms, filters), a flow
+must not break (checkout, booking, lead form), or a repository needs a pipeline.
+Not for: manual pre-launch checks (see
+[pre-launch QA](../../playbooks/pre-launch-qa.md)), accessibility scans (see
+[automated UX checks](../../playbooks/automated-ux-checks.md)).
 
 Map: what to test from "The test pyramid for a site"; Playwright from
 "End-to-end with Playwright"; visual tests from "Visual regression";
@@ -67,8 +67,8 @@ the pipeline from "GitHub Actions"; the choice from "Choosing".
   [S5423]
 - Trap: updating snapshots blindly (`--update-snapshots`) turns the
   test into a rubber stamp. Review the image diff in the pull request.
-- Depart when: the design is changing weekly (baselines churn) or the
-  page is mostly motion; check by eye at the
+- Depart when: the design is changing weekly (baselines churn) or the page is
+  mostly motion; check by eye at the
   [eight widths](../../playbooks/eight-widths.md) instead.
 
 ## GitHub Actions
@@ -87,9 +87,9 @@ the pipeline from "GitHub Actions"; the choice from "Choosing".
   built output; upload the Playwright report and trace on failure.
 - Add `concurrency` so a new push cancels the older run, and a
   `timeout-minutes` on every job. [S5427]
-- Deploys: preview per pull request on the host's own integration;
-  production only from the main branch, behind an environment with a
-  required reviewer (see [staging and rollback](../../frameworks/staging-and-rollback.md)).
+- Deploys: preview per pull request on the host's own integration; production
+  only from the main branch, behind an environment with a required reviewer (see
+  [staging and rollback](../../frameworks/staging-and-rollback.md)).
 - Trap: caching `node_modules` instead of the npm cache hides lock
   drift. Cache `~/.npm` and still run `npm ci`.
 

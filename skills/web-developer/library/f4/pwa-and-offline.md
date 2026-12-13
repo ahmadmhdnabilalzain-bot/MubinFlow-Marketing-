@@ -3,10 +3,10 @@
 Verified: 2026-12-13 (MDN, Workbox, Cloudflare pages read; a service
 worker run here in Chromium).
 
-Use when: a client asks for "an app" without the app stores, an
-installable site, offline pages, or faster repeat visits; or a service
-worker is already causing stale pages. Not for: native app builds, push
-campaign strategy, or CDN cache rules for ordinary pages (see
+Use when: a client asks for "an app" without the app stores, an installable
+site, offline pages, or faster repeat visits; or a service worker is already
+causing stale pages. Not for: native app builds, push campaign strategy, or CDN
+cache rules for ordinary pages (see
 [server-side and dedup](../../frameworks/server-side-and-dedup.md)).
 
 Map: whether from "Does this need a PWA"; the manifest from "Manifest";

@@ -2,12 +2,12 @@
 
 Verified: 2026-12-13 (MDN pages read; features run in Chromium 158).
 
-Use when: writing or reviewing the CSS of a build, fixing a cascade
-fight, making a component work in any column, or deciding whether a new
-CSS feature is safe for a client's visitors. Not for: layout widths and
-breakpoints (see [responsive layout](../../frameworks/responsive-layout.md)), colour
-(see [colour tokens](../../frameworks/colour-tokens-oklch.md)), motion (see the motion
-catalogue and [motion design](../../frameworks/motion-design.md)).
+Use when: writing or reviewing the CSS of a build, fixing a cascade fight,
+making a component work in any column, or deciding whether a new CSS feature is
+safe for a client's visitors. Not for: layout widths and breakpoints (see
+[responsive layout](../../frameworks/responsive-layout.md)), colour (see
+[colour tokens](../../frameworks/colour-tokens-oklch.md)), motion (see the
+motion catalogue and [motion design](../../frameworks/motion-design.md)).
 
 Map: cascade layers from "Layers"; container queries from
 "Container queries"; subgrid from "Subgrid"; :has from "The :has

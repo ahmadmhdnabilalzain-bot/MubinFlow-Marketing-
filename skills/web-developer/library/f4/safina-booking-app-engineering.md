@@ -23,8 +23,8 @@ English). A small team (one marketer, no developer) will own it.
   ship it.
 - Not Next.js: no need for per-route server caching on a site this
   small, and the marketer cannot maintain a heavier toolchain.
-- Not a booking plugin on WordPress: seat counts per departure and the
-  offline check-in were not met by the plugins reviewed (method in
+- Not a booking plugin on WordPress: seat counts per departure and the offline
+  check-in were not met by the plugins reviewed (method in
   [vet a plugin](../../playbooks/vet-app-or-plugin.md)).
 - Not a spreadsheet: bookings carry deposits and personal data.
 

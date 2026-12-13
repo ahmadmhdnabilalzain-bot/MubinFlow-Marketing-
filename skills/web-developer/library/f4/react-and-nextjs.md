@@ -2,11 +2,10 @@
 
 Verified: 2026-12-13 (React and Next.js documentation read).
 
-Use when: a brief needs an app-like site (account area, configurator,
-dashboard, large catalogue) and the choice is React, Next.js or
-something lighter; or when reviewing a Next.js build for speed,
-caching or security. Not for: brochure sites (see
-[Astro and Svelte](astro-and-svelte.md)), rendering choices for
+Use when: a brief needs an app-like site (account area, configurator, dashboard,
+large catalogue) and the choice is React, Next.js or something lighter; or when
+reviewing a Next.js build for speed, caching or security. Not for: brochure
+sites (see [Astro and Svelte](astro-and-svelte.md)), rendering choices for
 crawling (see [headless and SPA](../../frameworks/headless-and-spa.md)).
 
 Map: component rules from "React rules that matter"; Next.js from
@@ -88,9 +87,9 @@ functions are public"; the choice from "Choosing".
   store front end on a headless back end, a site that needs per-route
   caching and previews. Misfit: a ten-page brochure (the framework's
   weight and caching rules cost more than they return).
-- React with Vite (client rendered): fits an internal tool or a
-  widget behind a login. Misfit: any page that must rank or be quoted
-  (see [headless and SPA](../../frameworks/headless-and-spa.md)).
+- React with Vite (client rendered): fits an internal tool or a widget behind a
+  login. Misfit: any page that must rank or be quoted (see
+  [headless and SPA](../../frameworks/headless-and-spa.md)).
 - Astro with React islands: fits content sites with one or two
   interactive parts. Misfit: an app where most of the page is state.
 - Shopify Hydrogen: fits a headless Shopify store (see

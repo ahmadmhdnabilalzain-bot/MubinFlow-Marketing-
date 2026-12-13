@@ -2,11 +2,11 @@
 
 Verified: 2026-12-13 (Cloudflare, Supabase, PostgreSQL pages read).
 
-Use when: a site needs small server code (a form handler, a price
-lookup, a webhook receiver) or a small database (bookings, leads, a
-catalogue) and the choice is a function, a managed database or a
-server. Not for: payments rules (see [UAE commerce](../../frameworks/gulf-commerce.md)),
-cache rules (see [server-side and dedup](../../frameworks/server-side-and-dedup.md)).
+Use when: a site needs small server code (a form handler, a price lookup, a
+webhook receiver) or a small database (bookings, leads, a catalogue) and the
+choice is a function, a managed database or a server. Not for: payments rules
+(see [UAE commerce](../../frameworks/gulf-commerce.md)), cache rules (see
+[server-side and dedup](../../frameworks/server-side-and-dedup.md)).
 
 Map: functions from "Functions"; data from "Choosing a database";
 safety from "Row-level security"; speed from "Indexes and queries";
@@ -53,11 +53,11 @@ the choice from "Choosing".
 - A spreadsheet or Airtable-like base: fits a client who edits rows by
   hand and has under a few thousand records; no transactions, weak
   limits. Misfit: orders and personal data at scale.
-- Personal data: collect the least; store phone numbers and IDs only
-  if needed; keep a deletion path; the client decides the region and
-  retention (see [consent and data layer](../../frameworks/consent-and-data-layer.md)).
-  Guidance for marketers, not legal advice; confirm with the regulator
-  or counsel before acting.
+- Personal data: collect the least; store phone numbers and IDs only if needed;
+  keep a deletion path; the client decides the region and retention (see
+  [consent and data layer](../../frameworks/consent-and-data-layer.md)).
+  Guidance for marketers, not legal advice; confirm with the regulator or
+  counsel before acting.
 
 ## Row-level security
 

@@ -2,11 +2,10 @@
 
 Verified: 2026-12-13 (Astro and Svelte documentation read).
 
-Use when: a content-led or campaign site should ship the least script,
-or a team wants a small, fast interactive front end without React.
-Not for: choosing a platform at all (see
-[choosing the build](../../frameworks/build-choice.md)); React apps (see
-[React and Next.js](react-and-nextjs.md)).
+Use when: a content-led or campaign site should ship the least script, or a team
+wants a small, fast interactive front end without React. Not for: choosing a
+platform at all (see [choosing the build](../../frameworks/build-choice.md));
+React apps (see [React and Next.js](react-and-nextjs.md)).
 
 Map: Astro from "Astro: islands and collections"; Svelte from "Svelte
 5 state"; SvelteKit from "SvelteKit rendering"; the choice from

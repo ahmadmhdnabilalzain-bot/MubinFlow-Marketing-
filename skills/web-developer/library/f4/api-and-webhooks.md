@@ -3,9 +3,9 @@
 Verified: 2026-12-13 (Stripe, GitHub, IETF and RFC pages read; HMAC
 checked here).
 
-Use when: a site calls a payment, CRM, WhatsApp or shipping API; a
-provider calls the site (a webhook); or an integration "sometimes
-loses" an order or lead. Not for: which integrations to choose (see
+Use when: a site calls a payment, CRM, WhatsApp or shipping API; a provider
+calls the site (a webhook); or an integration "sometimes loses" an order or
+lead. Not for: which integrations to choose (see
 [integrations](../../playbooks/integrations.md)), form spam (see
 [form spam controls](../../frameworks/form-spam-controls.md)).
 
@@ -56,8 +56,8 @@ Map: outbound calls from "Calling an API"; inbound hooks from
 - Trap: a framework that parses JSON before your code sees it.
   Stripe says it needs the raw request body for verification, and a
   parser that changes it breaks the check. [S5440]
-- Monitor: alert when no event has arrived for the expected interval
-  and when the dead-letter table has rows (see
+- Monitor: alert when no event has arrived for the expected interval and when
+  the dead-letter table has rows (see
   [monitor and maintain](../../playbooks/monitor-and-maintain.md)).
 
 ## Signatures

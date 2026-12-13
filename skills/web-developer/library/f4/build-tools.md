@@ -2,10 +2,10 @@
 
 Verified: 2026-12-13 (Vite, npm documentation read; builds run here).
 
-Use when: setting up or reviewing a project's build, dependencies and
-secrets; a bundle is large; a secret may have reached the browser; an
-install behaves differently on two machines. Not for: delivery policy
-(see [delivery pipeline policy](../../frameworks/delivery-pipeline-policy.md)), image
+Use when: setting up or reviewing a project's build, dependencies and secrets; a
+bundle is large; a secret may have reached the browser; an install behaves
+differently on two machines. Not for: delivery policy (see
+[delivery pipeline policy](../../frameworks/delivery-pipeline-policy.md)), image
 and font weight (see [media and fonts](../../frameworks/media-and-fonts.md)).
 
 Map: bundler from "Vite"; secrets from "Environment variables"; packages
@@ -67,8 +67,8 @@ from "Dependencies"; size from "Bundle size"; the choice from "Choosing".
 - Trap: a "left-pad" style tiny dependency for a one-line job. Each
   dependency is code you ship and patch. Prefer the platform feature
   (`fetch`, `structuredClone`, `Intl`) first. [judgment]
-- Trap: install scripts run code. Review a new package's maintainers,
-  downloads and last release before adding it; see
+- Trap: install scripts run code. Review a new package's maintainers, downloads
+  and last release before adding it; see
   [vet an app or plugin](../../playbooks/vet-app-or-plugin.md).
 
 ## Bundle size
@@ -81,9 +81,8 @@ from "Dependencies"; size from "Bundle size"; the choice from "Choosing".
   route or interaction that needs them; import the function, not the
   library (`import debounce from "lodash-es/debounce"`).
 - Budget: compare against the script budget in the
-  [performance budget](../../frameworks/performance-budget.md); a marketing page that
-  ships more script than that has a design problem, not a bundler
-  problem.
+  [performance budget](../../frameworks/performance-budget.md); a marketing page
+  that ships more script than that has a design problem, not a bundler problem.
 - Trap: a barrel file (`index.ts` re-exporting everything) can pull
   the whole package into a chunk. Import from the module path when the
   analyser shows it.

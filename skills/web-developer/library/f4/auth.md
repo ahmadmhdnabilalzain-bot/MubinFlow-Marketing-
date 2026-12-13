@@ -3,10 +3,9 @@
 Verified: 2026-12-13 (OWASP, NIST, RFC 9700, MDN, UAE PASS pages read;
 scrypt timed here).
 
-Use when: a site needs sign-in (a customer area, bookings, members,
-an editor login), a social or UAE PASS login, passkeys, or a review of
-how a build handles sessions. Not for: CMS roles inside a platform
-(use the platform), consent (see
+Use when: a site needs sign-in (a customer area, bookings, members, an editor
+login), a social or UAE PASS login, passkeys, or a review of how a build handles
+sessions. Not for: CMS roles inside a platform (use the platform), consent (see
 [consent and data layer](../../frameworks/consent-and-data-layer.md)).
 
 Map: whether to build from "Do not build it"; passwords from
@@ -92,9 +91,9 @@ passkeys from "Passkeys"; UAE PASS from "UAE PASS"; the choice from
   `navigator.credentials.create()`; the signature is bound to the
   site's origin, so a fake site cannot reuse it, which stops phishing.
   [S5453]
-- Starting point: offer passkeys beside email or phone sign-in; keep a
-  recovery route (email link, support) because a lost device must not
-  lock the customer out. See also
+- Starting point: offer passkeys beside email or phone sign-in; keep a recovery
+  route (email link, support) because a lost device must not lock the customer
+  out. See also
   [prerender and passkeys](../../frameworks/prerender-and-passkeys.md).
 - Trap: registering a passkey with no fallback, then the customer
   changes phone. Allow several credentials per account.

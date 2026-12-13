@@ -2,11 +2,11 @@
 
 Verified: 2026-12-13 (Payload and Astro documentation read).
 
-Use when: a client wants editors to manage content separately from the
-front end (a framework site, an app, several channels), or a headless
-CMS must be chosen and modelled. Not for: rendering and crawling
-choices (see [headless and SPA](../../frameworks/headless-and-spa.md)), WordPress as
-the CMS (see [WordPress theme code](wordpress-theme-code.md)).
+Use when: a client wants editors to manage content separately from the front end
+(a framework site, an app, several channels), or a headless CMS must be chosen
+and modelled. Not for: rendering and crawling choices (see
+[headless and SPA](../../frameworks/headless-and-spa.md)), WordPress as the CMS
+(see [WordPress theme code](wordpress-theme-code.md)).
 
 Map: modelling from "Model the content, not the page"; bilingual
 fields from "Arabic and English"; previews from "Preview and publish";
@@ -26,9 +26,9 @@ access from "Access and hooks"; the choice from "Choosing".
   where each is shown. A client with ten types or fewer needs no more.
 - Reference fields over copied text: an author, a branch, an offer are
   records others point to, so one edit updates every page.
-- Slugs: one unique, lowercase slug per entry per language, generated
-  from the title and then locked after publish; changing a live slug
-  needs a redirect (see [schema and redirects](../../frameworks/structured-data-redirects.md)).
+- Slugs: one unique, lowercase slug per entry per language, generated from the
+  title and then locked after publish; changing a live slug needs a redirect
+  (see [schema and redirects](../../frameworks/structured-data-redirects.md)).
 - Trap: a rich-text field used as a page builder. Editors then break
   the layout. Use structured blocks (a limited list of block types
   with fixed fields) for flexible pages. [judgment]
@@ -49,9 +49,9 @@ access from "Access and hooks"; the choice from "Choosing".
   page for how it stores fallbacks. [S5439]
 - Starting point: field-level for service pages and offers; document
   level for a blog whose Arabic posts are written, not translated.
-- Trap: a fallback that silently shows English on the Arabic page.
-  Prefer "not published in Arabic" and hide the language switch for
-  that page. See [bilingual and RTL pages](../../playbooks/bilingual-rtl-pages.md).
+- Trap: a fallback that silently shows English on the Arabic page. Prefer "not
+  published in Arabic" and hide the language switch for that page. See
+  [bilingual and RTL pages](../../playbooks/bilingual-rtl-pages.md).
 - Trap: Arabic search and sorting. Arabic text has normalisation
   issues (alef variants, diacritics); test the CMS search with them.
 - Set `dir` and `lang` per entry in the front end, not per site.
@@ -86,16 +86,16 @@ access from "Access and hooks"; the choice from "Choosing".
   audit entries. Keep hooks fast; slow work goes to a queue.
 - Trap: the public API exposes drafts or internal fields. Test as an
   anonymous caller.
-- Trap: media. Set size and type limits, require alt text, and serve
-  through a CDN with resized variants (see
+- Trap: media. Set size and type limits, require alt text, and serve through a
+  CDN with resized variants (see
   [media and fonts](../../frameworks/media-and-fonts.md)).
 
 ## Choosing
 
-- Payload, Strapi or Directus (self-hosted, code-first): fits a client
-  with a developer, custom fields and data ownership concerns. Misfit:
-  a client with no one to patch and host a server. Hosting in the UAE
-  and data location are decisions for the client (see [uae](../../uae.md)).
+- Payload, Strapi or Directus (self-hosted, code-first): fits a client with a
+  developer, custom fields and data ownership concerns. Misfit: a client with no
+  one to patch and host a server. Hosting in the UAE and data location are
+  decisions for the client (see [uae](../../uae.md)).
 - Sanity, Contentful or similar (hosted): fits a team that wants
   maintained infrastructure and live collaboration; has a usage price
   that needs the owner's approval. Misfit: tight budgets with many

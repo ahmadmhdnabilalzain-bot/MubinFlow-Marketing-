@@ -2,14 +2,12 @@
 
 Verified: 2026-12-13
 
-**Trigger**: a brief needs code beyond a theme or builder: a custom
-front end, a function, a database, sign-in, a webhook, an email
-template or an AI feature.
-**Inputs**: the signed brief or `landing-page-spec`, the client's
-access list, `measurement-plan`, design and copy in both languages,
-the budget and who maintains the site after hand-over.
-**Output**: an engineering note (format below) beside the
-`landing-page-build` or the site's hand-over notes
+**Trigger**: a brief needs code beyond a theme or builder: a custom front end, a
+function, a database, sign-in, a webhook, an email template or an AI feature.
+**Inputs**: the signed brief or `landing-page-spec`, the client's access list,
+`measurement-plan`, design and copy in both languages, the budget and who
+maintains the site after hand-over. **Output**: an engineering note (format
+below) beside the `landing-page-build` or the site's hand-over notes
 ([hand-over](../../playbooks/handover-notes.md)), plus a `qa-report`
 ([QA](../../playbooks/pre-launch-qa.md)).
 
@@ -22,15 +20,13 @@ build from step 5; the gate from "Quality gate"; the note from
 1. **Read the brief for risk, not features.** List every place money,
    personal data, a third party or an Arabic variant is involved. Done
    when each has a line in a risk list (what breaks, who is hurt).
-2. **Choose the stack.** Start from the smallest option that meets the
-   brief: platform and theme first
-   ([build choice](../../frameworks/build-choice.md)); then a static or
-   island framework ([Astro and Svelte](astro-and-svelte.md));
-   then an app framework
-   ([React and Next.js](react-and-nextjs.md)).
-   Write why the chosen one fits this brief and why each near
-   alternative does not. Done when the note holds the reason and the
-   hand-over test passes: a named person can edit and deploy in a year.
+2. **Choose the stack.** Start from the smallest option that meets the brief:
+   platform and theme first ([build choice](../../frameworks/build-choice.md));
+   then a static or island framework ([Astro and Svelte](astro-and-svelte.md));
+   then an app framework ([React and Next.js](react-and-nextjs.md)). Write why
+   the chosen one fits this brief and why each near alternative does not. Done
+   when the note holds the reason and the hand-over test passes: a named person
+   can edit and deploy in a year.
 3. **Model data and edges.** List content types
    ([headless CMS](headless-cms-modelling.md)), tables
    and policies ([databases](serverless-and-databases.md)),
@@ -43,28 +39,26 @@ build from step 5; the gate from "Quality gate"; the note from
    ([modern CSS](modern-css.md)), the
    [build tool](build-tools.md) choice. Done when a clean
    clone builds with two commands.
-5. **Build the hero path first**, then the money path, then the rest.
-   Render and look at each at the [eight widths](../../playbooks/eight-widths.md).
-   Done when the money path works end to end in a sandbox.
+5. **Build the hero path first**, then the money path, then the rest. Render and
+   look at each at the [eight widths](../../playbooks/eight-widths.md). Done
+   when the money path works end to end in a sandbox.
 6. **Add tests where the risk is**
    ([testing and CI](testing-and-ci.md)):
    unit tests for maths and validators, one end-to-end test per money
    path, the webhook check script on a captured delivery. Done when CI
    is green on a clean branch.
-7. **Secure it.** Sign-in rules ([auth](auth.md)),
-   row-level security with a cross-user test, secrets in a store,
-   `dist/` grep for secret values,
-   [security basics](../../frameworks/security-basics.md).
-   Done when a list of what an anonymous caller can read matches the
-   intended list.
+7. **Secure it.** Sign-in rules ([auth](auth.md)), row-level security with a
+   cross-user test, secrets in a store, `dist/` grep for secret values,
+   [security basics](../../frameworks/security-basics.md). Done when a list of
+   what an anonymous caller can read matches the intended list.
 8. **Add the optional layers only if the brief needs them**: email
    ([email templates](email-templates.md)), AI
    ([AI features](ai-features.md)), offline
    ([PWA](pwa-and-offline.md)). Done when each has its
    own gate passed.
 9. **QA and rehearse the rollback.** Run
-   [pre-launch QA](../../playbooks/pre-launch-qa.md) on staging; rehearse the rollback
-   ([staging and rollback](../../frameworks/staging-and-rollback.md)).
+   [pre-launch QA](../../playbooks/pre-launch-qa.md) on staging; rehearse the
+   rollback ([staging and rollback](../../frameworks/staging-and-rollback.md)).
    Done when the rollback time is measured.
 10. **Hand in.** Write the engineering note, the hand-over notes and
     the monitoring list. Going live is a release by a person; you
@@ -80,8 +74,8 @@ build from step 5; the gate from "Quality gate"; the note from
   rules fail the client. Any recurring price needs the owner's
   approval.
 - Cache or live: money, stock and personal data live; content caches.
-- Rewrite or repair an old build: repair when the defects are under
-  about a third of the pages; otherwise price a rebuild
+- Rewrite or repair an old build: repair when the defects are under about a
+  third of the pages; otherwise price a rebuild
   ([scope and estimate](../../playbooks/scope-and-estimate.md)). [judgment]
 
 ## Engineering note (format)

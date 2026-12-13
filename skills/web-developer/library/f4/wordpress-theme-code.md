@@ -2,9 +2,9 @@
 
 Verified: 2026-12-13 (WordPress developer handbooks read).
 
-Use when: a WordPress build needs a custom theme, a block, a pattern or
-a security review of code. Not for: site set-up, plugins and hosting
-(see [WordPress build and maintain](../../playbooks/wordpress-build-maintain.md)),
+Use when: a WordPress build needs a custom theme, a block, a pattern or a
+security review of code. Not for: site set-up, plugins and hosting (see
+[WordPress build and maintain](../../playbooks/wordpress-build-maintain.md)),
 builder work (see
 [no-code and CMS builds](../../playbooks/no-code-and-cms-builds.md)).
 
@@ -18,16 +18,16 @@ from "Choosing".
   palette, font sizes, spacing, layout widths, and per-block styles.
   The file configures both the editor and the front end, so a setting
   appears once. [S5435]
-- Starting point: define the palette, a fluid type scale and a spacing
-  scale as presets; set `layout.contentSize` and `wideSize`; turn off
-  custom colours and sizes the client should not use (`custom: false`).
-  Map the presets to the brand tokens (see
+- Starting point: define the palette, a fluid type scale and a spacing scale as
+  presets; set `layout.contentSize` and `wideSize`; turn off custom colours and
+  sizes the client should not use (`custom: false`). Map the presets to the
+  brand tokens (see
   [design system and tokens](../../frameworks/design-system-and-tokens.md)).
 - Trap: hard-coded hex values in block CSS. Use the preset variables
   (`var(--wp--preset--color--primary)`) so a palette change is one edit.
-- Trap: Arabic. Declare `lang` and `dir` through the site language;
-  use logical properties in the CSS; test a block with long Arabic
-  titles (see [bilingual and RTL pages](../../playbooks/bilingual-rtl-pages.md)).
+- Trap: Arabic. Declare `lang` and `dir` through the site language; use logical
+  properties in the CSS; test a block with long Arabic titles (see
+  [bilingual and RTL pages](../../playbooks/bilingual-rtl-pages.md)).
 - Starting point for templates: HTML templates in `/templates` and
   parts in `/parts`; patterns in `/patterns` for reusable layouts
   that editors insert.

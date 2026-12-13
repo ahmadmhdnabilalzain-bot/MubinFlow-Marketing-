@@ -2,10 +2,10 @@
 
 Verified: 2026-12-13 (Shopify developer documentation read).
 
-Use when: a Shopify store needs a custom section, a theme change in
-code, a speed fix in Liquid, an app-free feature, or a decision between
-the theme and a headless front end. Not for: store set-up, payments
-and markets (see [Shopify set-up](../../playbooks/shopify-store-setup.md),
+Use when: a Shopify store needs a custom section, a theme change in code, a
+speed fix in Liquid, an app-free feature, or a decision between the theme and a
+headless front end. Not for: store set-up, payments and markets (see
+[Shopify set-up](../../playbooks/shopify-store-setup.md),
 [UAE commerce](../../frameworks/gulf-commerce.md)).
 
 Map: Liquid from "Liquid"; sections and blocks from "Sections and
@@ -27,10 +27,9 @@ Storefront API"; the choice from "Choosing".
   (`{% paginate collection.products by 24 %}`), avoid nested
   `for` over all products, and never fetch all products to find one.
   [judgment]
-- Trap: images. Use `image_url` with a width and the `image_tag`
-  filter with `sizes` and `loading`; a hero image keeps
-  `fetchpriority="high"` and no lazy-loading (see
-  [media and fonts](../../frameworks/media-and-fonts.md)).
+- Trap: images. Use `image_url` with a width and the `image_tag` filter with
+  `sizes` and `loading`; a hero image keeps `fetchpriority="high"` and no
+  lazy-loading (see [media and fonts](../../frameworks/media-and-fonts.md)).
 - Trap: Arabic and English. Put every visible string in the locale
   files and read it with `{{ 'key' | t }}`; never hard-code text in a
   section. Use `request.locale.iso_code` and `dir` on `<html>`.
@@ -70,10 +69,10 @@ Storefront API"; the choice from "Choosing".
 - Starting point: `shopify theme check` in CI, fail on errors, review
   warnings in the pull request. Use `shopify theme dev` against a
   development store, never the live theme.
-- Trap: editing the live theme directly. Duplicate it, work on the
-  copy, preview, then publish; keep the old theme as the rollback (see
-  [staging and rollback](../../frameworks/staging-and-rollback.md)). Publishing is the
-  client's or owner's decision.
+- Trap: editing the live theme directly. Duplicate it, work on the copy,
+  preview, then publish; keep the old theme as the rollback (see
+  [staging and rollback](../../frameworks/staging-and-rollback.md)). Publishing
+  is the client's or owner's decision.
 
 ## Hydrogen and the Storefront API
 
@@ -112,8 +111,7 @@ Storefront API"; the choice from "Choosing".
 
 ## Quality gate
 
-Done when Theme Check passes with no errors; every string is in a
-locale file in both languages; sections cap their blocks; the work was
-done on a duplicate theme and previewed at the
-[eight widths](../../playbooks/eight-widths.md); and the rollback theme is
-named in the hand-over.
+Done when Theme Check passes with no errors; every string is in a locale file in
+both languages; sections cap their blocks; the work was done on a duplicate
+theme and previewed at the [eight widths](../../playbooks/eight-widths.md); and
+the rollback theme is named in the hand-over.

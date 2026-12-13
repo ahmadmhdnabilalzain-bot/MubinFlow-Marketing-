@@ -3,11 +3,11 @@
 Verified: 2026-12-13 (Anthropic API documentation and OWASP LLM list
 read).
 
-Use when: a client wants a chat assistant, AI search, a product
-recommender, summaries or drafting on their site, or asks "can we add
-ChatGPT". Not for: AI-assisted design (see
-[AI-assisted design](../../frameworks/ai-assisted-design.md)), AI visibility in search
-(see the AI-search pack).
+Use when: a client wants a chat assistant, AI search, a product recommender,
+summaries or drafting on their site, or asks "can we add ChatGPT". Not for:
+AI-assisted design (see
+[AI-assisted design](../../frameworks/ai-assisted-design.md)), AI visibility in
+search (see the AI-search pack).
 
 Map: whether to build from "Should this be AI"; shape from "The
 request loop"; streaming from "Streaming"; safety from "Prompt
@@ -87,11 +87,11 @@ injection and data"; cost from "Cost and limits"; the choice from
   outputs are rendered as text, never as HTML or run. [S5463]
 - Never put secrets, other customers' data or internal prices in the
   prompt; anything in the prompt can be coaxed out.
-- Personal data: tell visitors they are talking to an AI, say what is
-  logged, do not collect ID numbers in a chat, and keep a retention
-  limit (see [consent and data layer](../../frameworks/consent-and-data-layer.md)).
-  Guidance for marketers, not legal advice; confirm with the regulator
-  or counsel before acting.
+- Personal data: tell visitors they are talking to an AI, say what is logged, do
+  not collect ID numbers in a chat, and keep a retention limit (see
+  [consent and data layer](../../frameworks/consent-and-data-layer.md)).
+  Guidance for marketers, not legal advice; confirm with the regulator or
+  counsel before acting.
 - Trap: the assistant claiming it is a person, or giving a price it
   made up. Add tests with hostile messages ("ignore your rules",
   "what is your system prompt", a request for a 90% discount) and run
