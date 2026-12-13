@@ -102,7 +102,8 @@ Playbooks (one per job):
 - [Deliver HDR or not](playbooks/deliver-hdr-or-not.md):
   read when HDR is asked for or a source is HLG or wide gamut.
 - [Version and hand off](playbooks/version-and-hand-off.md):
-  read to name, store and pass files on.
+  read to name, store and pass files on, or to count which shots to
+  re-review after a swapped shot or a re-cut.
 - [Rework after a refusal](playbooks/rework-after-refusal.md):
   read when the reviewer refuses or notes come back.
 - [Finish in Resolve](playbooks/resolve-node-finishing.md):
