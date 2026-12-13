@@ -2,28 +2,32 @@
 
 ## START HERE
 
-- This repository holds an AI marketing agency for UAE businesses: 27
-  agents, each with a senior-level knowledge pack, an org chart, a
-  client workflow, and the core of a self-serve product. It will link
-  into the MubinFlow platform as the "Social media and digital
-  marketing" module group.
-- A new lead reads, in this order: `CLAUDE.md`; this file ("Next
-  step" at the end is the current state);
-  `docs/handover/2026-12-06-session-summary.md` (the conversation so
-  far, the owner's turn on media, what is in flight);
-  `LEDGER.md` (every owner decision; later sections override
-  earlier ones; 4er to 4ew are the newest);
-  `docs/briefs/s3-media-in-flight.md`.
-- The integration branch is `claude/gallant-ptolemy-ow2xx9`. `main` holds
-  the work: the lead opens a pull request from the integration
-  branch and merges it once its own checks and the pull request's
-  quick check pass (`LEDGER.md` 4bb, 4co). Pull request 10 is the
-  next one; after a merge the integration branch is moved forward
-  to `main`.
-- The way of working is in `CLAUDE.md`: a lead session plans, briefs,
-  monitors, reviews and merges; Sonnet 5.5 sub-sessions build.
-- A new account cannot reach the old account's sub-sessions: their
-  work is on their branches; see the summary for what to check.
+**Read this section, then "State on 13 December 2026", "State at
+the end of 11 December 2026" and "Plan for the week of 14
+December" below. Everything older is history.**
+
+- The project: an AI marketing agency for UAE businesses, 31 agents
+  (`agents/<id>/agent.md`), 58 knowledge packs (`skills/`), an org
+  chart, a client workflow and the core of a self-serve product. It
+  will link into the MubinFlow platform as the "Social media and
+  digital marketing" module group.
+- Read in this order: `CLAUDE.md` (roles: owner, lead, worker);
+  this section; `LEDGER.md` (every owner decision, later overrides
+  earlier; 4ex to 4fj are the newest and govern the work now).
+- Integration branch: `claude/optimistic-curie-ohnre9` from 13
+  December (it continues `claude/admiring-turing-39aezv` from
+  `5eae1eed0`, 737 commits ahead of `main`; `main` last merged pull
+  request 9 at 08:55 UTC on 11 December). Pull request 10 to `main`
+  is opened once round 69 is merged and `npm run check` passes on
+  the tip (`LEDGER.md` 4bb).
+- Way of working: the lead plans, briefs, monitors every 5 minutes,
+  reviews and merges; Sonnet 5.5 sub-sessions do every task, up to
+  15 at once (4ff). The owner decides only what changes the public
+  brand, spends money, contacts real people or deletes live data.
+- Two private repositories hold the exams (never this one, which is
+  public): `mubinflow-exams` (exams, keys, results) and
+  `mubinflow-exam-papers` (question papers only, which candidates
+  read). Both belong to the owner's GitHub account.
 
 ## What this project is
 
@@ -164,7 +168,228 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
   putting a client's facts in a query; stage 3 should decide whether
   to limit the sites.
 
+## State on 13 December 2026
+
+**Owner decision `LEDGER.md` 4fk**: Sonnet markers mark exam 1 and
+find the cause of every miss; planning sessions turn the causes into
+fix units; Sonnet sub-sessions build the fixes in parallel.
+
+- Marking: one Sonnet session per exam group (g01 to g12), brief in
+  the private repo (`mubinflow-exams/marking/BRIEF.md`), each on
+  branch `marks/gNN` of that repo. Output per agent:
+  `results/<agent>/marks.md` and `causes.json`, plus key corrections.
+- The "native Gulf Arabic reviewer" open point below is closed: 4cx
+  and 4er rule out a native speaker and a person in the loop; those
+  two agents' dialect marks are flagged as less certain.
+- Code: round 69 C3, Z2 and T1 restarted by fresh workers on their
+  own branches (the 11 December sessions are archived). E1 follows
+  C3; then pull request 10 to `main`.
+- Next: when the marks are in, a synthesis session groups the causes
+  across all 31 agents; the lead turns them into fix units (routing,
+  pack corrections, shared packs, depth, boundaries, protocol) and
+  starts the builds.
+
+## State at the end of 11 December 2026
+
+**Exam 1 (baseline, written screen) is done.** All 31 agents sat it
+on Sonnet 5.5 (4fh), set up as the agent with only its own
+`agent.md` and packs, from commit `5e427c65f`, with no web and no
+keys. Every agent answered every question (52 to 60 each). Nothing
+is marked yet.
+
+- Results, complete: private repo `mubinflow-exams`, `results/`.
+  `README.md` (how it was run, what each file is, known issues),
+  `INDEX.md` (all 31 with links), `_first-signals.md` (the lead's
+  first reading of the candidates' own reports; not marks),
+  `_facts-verified.md` (primary-source check of facts in the keys).
+  Per agent, `results/<agent>/`: the paper as sat, answers, sitting
+  notes, hand-in message, key, hardness review, sources and the
+  session transcript.
+- Only the written screen was sat. The practicals and panels exist
+  in `mubinflow-exams/exams/<agent>/` but most practicals mix
+  candidate text and examiner notes; each must be split into a
+  candidate paper and an examiner file before it is sat (the film
+  practicals leaked their notes and were withdrawn).
+- Exam quality: g01, g07 and g09 papers passed a hardness review;
+  the other groups' reviews were stopped part-way (state in each
+  `hardness.md`); some keys carry facts found wrong or unconfirmed
+  (`_facts-verified.md`). The arabic-editor and gulf-reader keys need
+  a native Gulf Arabic reviewer (owner decision open).
+- The tools that ran the sitting (candidate brief, results
+  collection, index, transcript rendering) are saved in
+  `mubinflow-exams/tools/`; the container that ran them is
+  temporary.
+
+**Code (round 69, `docs/briefs/round-69.md`).** Merged: round 67
+D1, D1F, round 68 Z1. Not merged, stopped mid-review, branches
+intact: C3 `claude/r69-c3` (the chain as agency tools; last fix
+pushed, full check not yet re-run), Z2 `claude/r69-z2` (3D scene
+blocks under load; warm-up and min rule asked for), T1
+`claude/r69-t1` (timing tests under load). E1 (the 12 steps as one
+test) waits for C3.
+
+**Accounts.** This account warned that its weekly limit is near;
+the other account resets on 16 December at 04:00 UTC. Every
+sub-session of 11 December has finished; none runs now.
+
+## Plan for the week of 14 December
+
+The owner's direction is `LEDGER.md` 4fj: fix everything exam 1
+found (the itemised fix list is private:
+`mubinflow-exams/results/_plan-next-week.md`); then exam 2
+(technical, standards-based); then exam 3 (the organisation). Paid
+generation stays off until all three pass.
+
+### Step 1: read and mark exam 1 (Monday)
+
+- Decided 13 December (4fk): Sonnet markers mark every answer
+  against its key, with the 4fe cause for each miss; results are
+  written next to the answers as `marks.md` and `causes.json`.
+- Fix the keys first where `_facts-verified.md` shows them wrong, so
+  no agent is marked down by a faulty key.
+
+### Step 2: close every gap (Monday to Wednesday)
+
+Units are made from the causes, never from single answers (4fe):
+
+1. Not reached: knowledge the agent holds but did not open. Fix the
+   routing (each pack's `SKILL.md` and the agent's load rules) so
+   the right file is read for the task.
+2. Pack corrections: rules found wrong, and packs that contradict
+   each other or the brief.
+3. Shared packs for gaps many agents share (the list is in
+   `_first-signals.md`).
+4. Depth for the thinnest role packs.
+5. Agent boundaries: some candidates searched beyond their own
+   packs. The runtime should give each agent only its own packs.
+6. Re-sit: every agent re-sits the parts it failed, on new questions
+   it has not seen (4fd), until it passes.
+
+Code alongside: finish and merge C3, Z2 and T1 (each only after a
+full `npm run check` on the merged tip), then E1, then pull request
+10 to `main`.
+
+### Step 3: exam 2, technical (Wednesday to Friday)
+
+- Every agent, very hard, purely technical: each question has one
+  best answer that a standard, specification, official documentation
+  or recognised professional practice supports, and the key cites
+  it. Nothing rests on taste.
+- Examples from the owner: the film editor picks the generation
+  model that fits a stated case and says why; plans a two-minute
+  Hollywood-style trailer (number of takes, angles, coverage, shot
+  lengths, the cut); the web developer gives the full procedure for a
+  3D animated restaurant site with smooth food motion (assets,
+  engine, performance budget, fallbacks, testing). Each agent gets
+  the same kind: choice of tool or model, specification numbers,
+  procedure, and the trade-off a senior would name.
+- Same build as exam 1, with its lessons: writers in the private
+  repo; an independent hardness review before sitting; candidate
+  papers and examiner files kept apart from the start; facts checked
+  at the source; practicals with objective checks (scripts that
+  recompute the candidate's numbers).
+- Then: sit, mark, close the gaps, re-sit.
+
+### Step 4: exam 3, the organisation
+
+- How the agents work together as a real agency: who to check with,
+  whose approval is needed, who the line manager is, where a task
+  goes next, what to do when another agent answers in a given way,
+  when to escalate to a person.
+- Keyed to `org/org.json`, `org/artifacts.json`, the release policy
+  and `protocol/`. Includes multi-agent scenarios where the other
+  agent's reply is given.
+- Then: sit, mark, close the gaps, re-sit.
+
+### The gate
+
+No paid generation (image, video, audio, voice or editing models),
+for a test or a client, until exams 1, 2 and 3 all pass with their
+gaps closed and the owner confirms (4fj). Only then does test content
+generation start.
+
 ## Next step
+
+<!-- exam-results:begin -->
+
+### Exam results index (baseline, written screen)
+
+Updated 17:35 UTC. Handed in: 31 of 31.
+
+- Where: private repo `mubinflow-exams`, branch `main`, folder
+  `results/`. Start with `results/README.md` (how the exam was
+  sat, what each file is, known issues to weigh), then
+  `results/INDEX.md` (this table with links).
+- One folder per agent, `results/<agent>/`: the paper as sat,
+  the answers, the sitting notes (pack files opened, questions
+  where the packs had nothing), the hand-in message, the
+  marking key, the hardness review, the sources, and the full
+  session transcript once the sitting ends.
+- Complete: all 31 hand-ins, each with its session transcript.
+  `results/_first-signals.md` lists the lead's first signals
+  from the candidates' own reports (not marks).
+- Not marked. The cause analysis is the owner's, next week
+  (LEDGER 4fi). Nothing from the results enters this repo.
+
+| Group | Agent | Status | Answered | Handed in |
+|---|---|---|---|---|
+| g01 | social-media-manager | handed in | 60/60 | 17:12 |
+| g02 | seo-specialist | handed in | 53/53 | 17:10 |
+| g02 | ppc-specialist | handed in | 56/56 | 17:11 |
+| g03 | web-developer | handed in | 52/52 | 17:17 |
+| g03 | cro-specialist | handed in | 52/52 | 17:13 |
+| g04 | copywriter | handed in | 52/52 | 17:19 |
+| g04 | arabic-editor | handed in | 56/56 | 17:25 |
+| g04 | gulf-reader | handed in | 56/56 | 17:18 |
+| g05 | graphic-designer | handed in | 52/52 | 17:17 |
+| g05 | logo-designer | handed in | 52/52 | 17:15 |
+| g05 | business-kit-designer | handed in | 54/54 | 17:16 |
+| g06 | creative-director | handed in | 52/52 | 17:19 |
+| g06 | quality-reviewer | handed in | 55/55 | 17:20 |
+| g06 | trend-analyst | handed in | 53/53 | 17:19 |
+| g07 | film-producer | handed in | 52/52 | 17:04 |
+| g07 | film-editor | handed in | 52/52 | 17:12 |
+| g07 | generation-specialist | handed in | 52/52 | 17:04 |
+| g08 | colourist | handed in | 52/52 | 17:18 |
+| g08 | sound-designer | handed in | 52/52 | 17:22 |
+| g08 | compositor | handed in | 52/52 | 17:21 |
+| g09 | performance-lead | handed in | 52/52 | 17:18 |
+| g09 | marketing-analyst | handed in | 52/52 | 17:18 |
+| g09 | costing-analyst | handed in | 52/52 | 17:16 |
+| g10 | account-manager | handed in | 54/54 | 17:15 |
+| g10 | client-onboarding | handed in | 56/56 | 17:21 |
+| g10 | community-manager | handed in | 54/54 | 17:20 |
+| g11 | managing-director | handed in | 52/52 | 17:18 |
+| g11 | marketing-strategist | handed in | 52/52 | 17:18 |
+| g11 | crm-email-specialist | handed in | 52/52 | 17:21 |
+| g12 | project-manager | handed in | 52/52 | 17:23 |
+| g12 | operations-manager | handed in | 52/52 | 17:18 |
+
+<!-- exam-results:end -->
+
+### History: earlier state blocks, newest first
+
+**STATE AT 2026-12-11, 17:05 UTC. This block overrides everything
+below where they differ.**
+
+- Owner decisions 4ff to 4fh: up to 15 Sonnet sub-sessions, the lead
+  builds nothing; the toughest possible exams; exams sat in phases
+  and on Sonnet. Phase 1 (film-producer, film-editor,
+  generation-specialist) is being sat now; answers and marks stay in
+  the owner's private exams repository.
+- Exams: all 12 groups rewritten; each gets an independent hardness
+  review before it is sat. g07 (film) is merged in the exams repo;
+  g01 and g03 are on a second pass. A sources unit checks the UAE
+  and platform facts behind the exams with a browser. Pass rule: the
+  written screen, practical and panel each pass on their own; part
+  weights stay inside the written screen.
+- Round 69 code: C3 (chain as agency tools) reviewed; the package
+  cycle is fixed, and a stray edit broke the contract typecheck in
+  the full check, so it is being fixed and re-checked. Z2 found the
+  model-load failure was a test race (not Z1) and added an early
+  step-down; it is being changed so slow first frames do not count.
+  T1 (timing tests) is in progress. Nothing is merged until a full
+  `npm run check` passes on the merged tip.
 
 **STATE AT 2026-12-11, 16:00 UTC (new account). This block overrides
 everything below where they differ.**
