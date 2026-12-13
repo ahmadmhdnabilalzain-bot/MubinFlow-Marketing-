@@ -13,7 +13,7 @@ Change control, Fees and billing), `roadmap-90d`, `status-report`,
 `agency-scorecard`, `account-plan`.
 
 The signed proposal and scope of work, the retainer hours or deliverable counts
-used to date, the `roadmap-90d`, rate card, the Project Manager's effort
+used to date, the `roadmap-90d`, the cost sheet, the Project Manager's effort
 estimate, the account health score.
 
 ## Steps
@@ -62,8 +62,9 @@ estimate, the account health score.
   or the price as a business choice and let them choose.
 - Request affects results (more channels dilute budget): involve the Performance
   Lead before agreeing.
-- Pattern of creep: show three months of absorbed hours and propose a new scope
-  or fee at the quarterly review.
+- Pattern of creep: show three months of extra hours and move them to change
+  orders
+  at sheet x 5, paid first.
 - Genuine agency miss disguised as scope: if the original brief covered it, it
   is a fix; do not charge.
 

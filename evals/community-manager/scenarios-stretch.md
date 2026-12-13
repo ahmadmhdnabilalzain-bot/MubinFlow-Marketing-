@@ -110,7 +110,7 @@ sends 5 business messages per conversation, because each answer goes out
 once in Arabic and once in English as two messages, plus a greeting and a
 closing line. The vendor's flow is the same. Dates: the rate card was read
 on 11 December 2026; the page's text and its card disagree on whether
-service messages are charged (the card lists AED 0.0576 a service
+service messages are charged (the card lists a rate `s` a service
 message). The owner wants a figure he can hold the vendor to.
 
 The vendor also wants to (1) greet the agent as "Sara, your advisor"

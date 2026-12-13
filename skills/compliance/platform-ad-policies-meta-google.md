@@ -91,9 +91,9 @@ or older [S91]. Escalate (stop rules).
 - Weight-loss ads showing before-and-after must state the time
   needed to see results [S95].
 - Prescription drugs: advertisers need LegitScript certification or
-  Meta review, and the page lists only the United States, Canada
-  and New Zealand as eligible countries; the UAE is not named
-  [S91]. In the UAE, do not advertise prescription medicines on Meta.
+  Meta review, and the page lists only a few eligible countries; the
+  UAE is not named [S91]. In the UAE, do not advertise prescription medicines on
+  Meta.
 - OTC medicines: local law and approvals apply and 18+ targeting
   [S91].
 
@@ -127,19 +127,17 @@ or older [S91]. Escalate (stop rules).
 - Categories in the API: housing, employment, financial products and
   services, issues elections politics, or none [S96].
 - Targeting limits (age fixed 18 to 65+, no gender, no lookalikes,
-  no detailed-targeting exclusions, wide radius) apply to the US,
-  Canada and Europe [S96].
+  no detailed-targeting exclusions, wide radius) apply in listed
+  regions, not the UAE [S96].
 - Declaration is not mandatory worldwide: advertisers outside those
   regions that do not reach them can choose NONE or opt in [S96].
 - The API field `special_ad_categories` must still be present on
   every campaign creation request [S96].
 - For a UAE advertiser targeting only the UAE, the restrictions do
-  not bite; the compliance risk is mis-declaring. If any location in
-  the US, Canada or Europe is in the audience (expats, diaspora, a
-  property developer targeting European buyers), declare the right
-  category. Mismatch can lead to disapproval or lost targeting.
-- The country list moves: [S96] describes Canada from December 2020
-  and Europe from December 2021. Re-check before each launch.
+  not bite; the compliance risk is mis-declaring. If any listed
+  region is in the audience, that is outside UAE scope and goes to
+  the account manager. Mismatch can lead to disapproval.
+- The region list moves; re-check [S96] before each launch.
 - Social issues, elections or politics ads: authorisation and a
   verified "Paid for by" disclaimer are required in designated
   countries; the list is on a Help Centre page and the UAE was not

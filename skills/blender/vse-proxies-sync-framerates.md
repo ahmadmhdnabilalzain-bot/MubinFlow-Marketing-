@@ -23,7 +23,7 @@ Read for: heavy footage, mixed frame rates, and audio drift.
 ## Frame rates
 
 - Set the project rate first, from the destination: 25 fps for
-  UAE broadcast and most European content, 30 fps for social,
+  UAE broadcast, 30 fps for social,
   24 fps for a film look; keep one rate through the film.
   [judgment]
 - Footage at another rate: re-time in the sequencer only when

@@ -13,7 +13,7 @@ Read on to the end.
 1. **Do not use the shared login.** Do not open, copy or store the
    document. A login used by a team hides who changed what and leaves
    unknown people inside the account; use named users and delegation
-   instead [S18]. Tell the client the same day, in one sentence, and give
+   instead [judgment]. Tell the client the same day, in one sentence, and give
    the sharing steps from [platform access models](
    ../frameworks/platform-access-models.md). Done when the client has the
    steps and an `Exceptions` row reads "offered, declined, platform route

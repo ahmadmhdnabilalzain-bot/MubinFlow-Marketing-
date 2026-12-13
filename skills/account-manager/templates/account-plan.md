@@ -36,9 +36,9 @@ Each person: role (economic buyer | day-to-day contact | approver | blocker),
 attitude (champion | neutral | sceptic), last contact (YYYY-MM-DD); gaps.
 
 ## Commercial position
-Invoiced (AED); paid (AED); overdue days; effective hourly rate against target
-(percent); absorbed hours a month; account margin against target (percentage
-points); pending `change-order` ids, or "none".
+Invoiced (AED); paid (AED); overdue days; hours worked against hours on the
+cost sheet (percent); extra hours a month (each a change order at sheet x 5);
+pending `change-order` ids, or "none".
 
 ## Growth
 Each opportunity naming: trigger; business case in the client's goal metric;

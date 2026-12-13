@@ -75,9 +75,9 @@ Apply in order; each ends when the line passes the check beside it.
 ## A percent sign at a line end
 
 A percent sign is a neutral that takes its direction from its
-surroundings, so "خصم 25%" ending a line can show as "%25" or lose
+surroundings, so "نمو 25%" ending a line can show as "%25" or lose
 its place after a wrap. Rules:
-- Keep the figure and sign mid-line: "خصم 25% على الباقة".
+- Keep the figure and sign mid-line: "نمو 25% في الطلب".
 - Where the line must end on it, write the sign out in Arabic ("25 في
   المئة") or add an [LRM] after it, and state it in the finding.
 - With Arabic-Indic digits use the Arabic percent sign "٪"; with

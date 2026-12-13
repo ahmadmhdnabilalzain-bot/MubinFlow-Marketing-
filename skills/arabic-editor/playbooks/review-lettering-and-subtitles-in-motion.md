@@ -166,15 +166,15 @@ verdict as in the other playbooks.
 ## Worked example (fictional)
 
 Rimal Roastery's 15-second Ramadan film, Arabic burned-in track, sheet:
-Western digits. Event 3, shown 1.8 seconds: `خصم ٢٠٪ على القهوة المحمّصة
-حتى ١٥ رمضان` (20% off the roasted coffee until 15 Ramadan).
+Western digits. Event 3, shown 1.8 seconds: `هيل ٢٠٪ في القهوة المحمّصة
+حتى ١٥ رمضان` (20% cardamom in the roasted coffee until 15 Ramadan).
 
 - Words: Arabic-Indic digits and ٪ against a Western sheet: level 4; the
-  fix `خصم 20٪ ...` is wrong too, as the sheet's sign is the Latin `%`
-  beside Western digits: `خصم 20% على القهوة المحمّصة حتى 15 رمضان`.
-- Speed: the corrected line is 40 characters with spaces; over 1.8
-  seconds that is 22 per second, over the 20 ceiling [S27]. Fix: `خصم 20%
-  على القهوة حتى 15 رمضان` (31 characters, 17 a second); the picture
+  fix `هيل 20٪ ...` is wrong too, as the sheet's sign is the Latin `%`
+  beside Western digits: `هيل 20% في القهوة المحمّصة حتى 15 رمضان`.
+- Speed: the corrected line is 39 characters with spaces; over 1.8
+  seconds that is 22 per second, over the 20 ceiling [S27]. Fix: `هيل 20%
+  في القهوة حتى 15 رمضان` (30 characters, 17 a second); the picture
   already shows the roasted beans.
 - Break: one line fits; no break needed.
 - Person to confirm: that the Latin `%` does not jump to the left end in the

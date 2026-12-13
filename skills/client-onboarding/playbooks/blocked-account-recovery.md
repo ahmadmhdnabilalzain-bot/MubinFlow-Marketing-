@@ -27,7 +27,7 @@ enforcement that disabled the first [judgment].
 
 - Take a login passed on by a relative or a former supplier: a
   shared login is a password, and it breaks the platform's own
-  record of who did what [S18][S19].
+  record of who did what [judgment].
 - Open a new ad account under the agency's portfolio for the client.
 - Promise ads on a day the platform controls.
 - Judge, negotiate or mention a money dispute to the other party:

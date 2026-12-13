@@ -87,9 +87,11 @@ days, with the answer in the account plan.
   named irritant first.
 - **Sponsor change**: meet the new person in 10 working days, bring the results
   record, ask for their goals.
-- **Price pressure**: offer a scope cut or a term trade, never a bare discount
+- **Price pressure**: offer a scope cut priced from a new sheet x 5, never a
+  discount
   (see [Negotiation and scope economics](negotiation-scope.md)).
-- **Payment problem**: a payment plan and stop non-essential work; keep
+- **Payment problem**: payment is in advance; stop non-essential work
+  until paid; keep
   results-driving work running.
 - **Silent client**: go to the premises; one week of focused effort; ask
   directly what would make this a yes next quarter.

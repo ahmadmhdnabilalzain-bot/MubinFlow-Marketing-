@@ -238,7 +238,7 @@ loop. The agency makes no compliance claim and has no reviewer, so
 - A disputed element stays out until the client's written answer is on
   file. If the answer never comes, the neutral version ships.
 
-## Hold the item and ask the client in writing when
+## Neutralise the element and tell the client in writing when
 
 - The creative uses national symbols, rulers' images, religious text
   or places, or a real person without a release.

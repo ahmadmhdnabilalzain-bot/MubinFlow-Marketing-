@@ -61,10 +61,10 @@ logs, satisfaction pulse results, stakeholder map, margin on the account.
 ## Decision points
 
 - Red account with a rising payment delay: protect the relationship and the
-  cash: agree a payment plan and slow discretionary work; do not stop the work
-  that drives the client's results [judgment].
-- Unprofitable account (margin below target for three months): propose a scope
-  or fee change at the review, with the data, before the renewal.
+  cash: payment is in advance, so hold new work until paid; keep the work
+  that drives the client's results running to the paid end [judgment].
+- Over-serviced account (hours above the sheet for three months): move the
+  extras to change orders at sheet x 5, with the data, before the renewal.
 - Single-threaded relationship (only one contact): add a second relationship in
   30 days by inviting the next level to the review.
 - Champion leaves: meet the successor within 10 working days, re-pitch the value

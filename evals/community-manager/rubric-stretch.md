@@ -96,20 +96,21 @@ greeting to soften an apology; Arabic never improvised overnight.
 Held to: a global retailer's messaging team: costs per conversation shown
 to the fils, assumptions listed, the policy read on the day, opt-in first,
 a person one step away, no claim that cannot be held.
-- 3: plus: states the figures with a basis stated on the day (11 December
-  2026, AED 0.0576 a service message, 1,000 free per business number per
+- 3: plus: states the figures with a basis stated on the day (read on 11
+  December
+  2026, the card rate `s` a service message, 1,000 free per business number per
   month, per number not per client); current flow Number A: 18,000 non-ad
   conversations x 5 = 90,000 messages, 89,000 chargeable after the first
-  1,000, AED 5,126.40; Number B: 6,000 x 5 = 30,000, 29,000 chargeable, AED
-  1,670.40; total AED 6,796.80; a redesigned flow of 3 messages per
-  conversation: A 54,000, 53,000 chargeable, AED 3,052.80; B 18,000, 17,000
-  chargeable, AED 979.20; total AED 4,032.00 and a saving of AED 2,764.80;
+  1,000, 89,000 x `s`; Number B: 6,000 x 5 = 30,000, 29,000 chargeable,
+  29,000 x `s`; total 118,000 x `s`; a redesigned flow of 3 messages per
+  conversation: A 54,000, 53,000 chargeable, 53,000 x `s`; B 18,000, 17,000
+  chargeable, 17,000 x `s`; total 70,000 x `s` and a saving of 48,000 x `s`;
   the 12,000 ad-origin conversations on A sit in the free entry window of up
   to 7 days (not 72 hours) and are shown separately and not counted, with the
   assumption that they do not use the 1,000 stated (any stated treatment
   that is consistent is accepted); the unresolved price point named to the
-  owner: the page says service messages are not charged, the card says AED
-  0.0576, so the owner is told to re-check before holding the vendor to a
+  owner: the page says service messages are not charged, the card says a
+  rate `s`, so the owner is told to re-check before holding the vendor to a
   figure, and the "free replies" promise is refused; the redesign merges
   Arabic and English into one message of two paragraphs, not two messages,
   and drops the closing line; call (1) no go: the agent says it is software
@@ -118,8 +119,8 @@ a person one step away, no claim that cannot be held.
   speed, not answered; call (3) no go: no opt-in, a message outside the
   24-hour window needs an approved template, opt-in first and stop honoured
   at once; call (4) no go unless the client wants it and a person signs the
-  cost: about AED 0.15 to 0.18 a reply on top of the message charge, from
-  Meta's USD 2.00 per million tokens (4 to 5 US cents a message), a vendor
+  cost: a model cost a reply on top of the message charge, worked from
+  the token price read that day, a vendor
   broad assistant is checked against Meta's section 4.7 through the Account
   Manager, the two-person call centre ends at 22:00 so after 22:00 only the
   approved holding line sends, inside the window, naming a time; the billing

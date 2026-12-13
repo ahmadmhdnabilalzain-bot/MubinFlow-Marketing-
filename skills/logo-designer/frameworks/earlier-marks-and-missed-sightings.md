@@ -22,14 +22,14 @@ Give each earlier mark four ratings, then sort.
 2. Trade: `same goods or services`, `neighbouring`, `other`. The
    client's agent names the classes; the studio does not guess them.
 3. Market: `same city or street`, `same emirate`, `elsewhere`.
-4. Status as the person supplying it gives it: `registered`,
-   `applied`, `lapsed`, `unregistered use`, `unknown`.
+4. Status as the person supplying it gives it: `listed`,
+   `applied`, `lapsed`, `unlisted use`, `unknown`.
 
 Sort by picture, then trade, then market. Status moves a mark up,
 never down: `unknown` ranks as `applied` until the agent says
 otherwise, and a status we cannot read is a question to the agent,
 not a reason to drop the mark. Record the date the status was read
-and by whom. Unregistered use (a business-name licence, a logo on
+and by whom. Unlisted use (a business-name licence, a logo on
 a social page) ranks on picture, trade and market, and says so in
 the table.
 
@@ -46,8 +46,8 @@ a listed flour-mill mark with a wheat ear and arc is Tier 1
 application from last year with unreadable status and a crescent in
 a circle is Tier 1 too (unknown ranks as applied; same trade). A
 Dubai bakery licence with a crescent in its Instagram logo is Tier 1
-on picture and market though unregistered, and the table says
-unregistered. None is "cleared" or "blocked"; the agent decides.
+on picture and market though unlisted, and the table says
+unlisted. None is "cleared" or "blocked"; the agent decides.
 
 ## Owning a missed sighting
 

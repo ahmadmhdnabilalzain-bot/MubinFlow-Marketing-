@@ -70,8 +70,8 @@ Recovery ladder:
 
 A retail advert showed the wrong price and orders were taken. Do the
 sums before the call; the figures are the client's, the decision is
-the client's, and counsel reads cancellation (see the
-[compliance](../../compliance/SKILL.md) pack for consumer-offer
+the client's, and the compliance pack's checks read cancellation
+(see [compliance](../../compliance/SKILL.md) for consumer-offer
 rules; you give no legal view).
 
 Inputs: advert hours (start to pause), shown price, list price, unit
@@ -88,8 +88,8 @@ two), stock left 36.
   187 x 67 = AED 12,529 below cost; 27 units are refused or
   re-offered.
 - Cancel and refund with an apology: no price gap; the cost is
-  the cost sheet's, not a voucher, and the risk of public anger; counsel
-  is asked first about cancelling paid orders.
+  the client's own cost, not a voucher, and the risk of public anger;
+  the compliance checks read cancelling paid orders first.
 - Stock still on sale: each further unit sold at AED 89 loses AED 67
   against cost, so the client corrects the checkout now.
 
