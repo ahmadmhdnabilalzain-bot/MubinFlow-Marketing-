@@ -150,7 +150,8 @@ Playbooks:
 - [Hand over to a person](playbooks/hand-over-to-a-person.md): read
   before sending a cut to anyone working in an editing application.
 - [Auto captions](playbooks/auto-captions.md): read for speech to timed
-  words in Arabic or English.
+  words in Arabic or English; for "just type them", "is auto-caption
+  worth it" too.
 - [Keep generated sources](playbooks/keep-generated-sources.md): read when
   someone wants to delete the generated clips because the master is safe.
 - [Captions across shapes and languages](playbooks/captions-by-shape.md):
@@ -162,7 +163,8 @@ Playbooks:
   when the client wants "fully AI-generated" after a composite or stock fix,
   or a reviewer wants a hard limit from a few clips.
 - [Close out and archive](playbooks/close-out-and-archive.md): read when a
-  film is signed and delivered.
+  film is signed and delivered; for "hand-over", "archive", "package",
+  "which stems" too.
 - [Review and brief an editor](playbooks/review-and-brief-another-editor.md):
   read to judge a cut made by others or to brief one.
 - [Same-day event edit](playbooks/same-day-event-edit.md): read for a

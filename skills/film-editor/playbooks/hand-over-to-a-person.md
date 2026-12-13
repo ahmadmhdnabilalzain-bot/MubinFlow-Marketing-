@@ -49,6 +49,9 @@ returns.
    to return (a new interchange file plus a render, never an overwrite of
    the sent file), and who to ask. One owner for questions.
 8. Record the hand-over in the changelog: version, to whom, form, date.
+   Add the version matrix and the stems by name, as in [close out and
+   archive](close-out-and-archive.md); a hash is never invented: write
+   `not computed: no render in this session` where none was made.
    Done when the sent files carry a version and a checksum.
 
 ## Taking it back
