@@ -89,9 +89,9 @@ limits; paid plans need the owner. Maze and Lyssna offer tree tests
 on paid plans: needs the owner. Free route: paper cards and a shared
 sheet, or a spreadsheet of tree tasks answered by 15 people by form.
 Nothing was bought. The scoring script
-[score-tree-test.mjs](../../scripts/score-tree-test.mjs) was run on a 20-
-response sample; see "Quality gate" in
-[research sprint](research-sprint.md).
+[score-tree-test.mjs](../../scripts/score-tree-test.mjs) was run on
+2026-12-13 on an invented 30-response sample; the output is in the
+[Noor Dental example](research-sprint-noor-dental.md).
 
 Failure modes: tasks that contain the label text; 5 participants; a
 tree with 4 levels deep for a 20-page site; calling 60 percent success
