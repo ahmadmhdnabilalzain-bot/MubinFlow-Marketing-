@@ -1037,3 +1037,266 @@ Every source used in this pack. Tags in the pack are source ids.
   modules a side up to Version 40 (177 x 177); more data needs more
   modules; a margin is required around the symbol (its width is in
   ISO/IEC 18004, not read here)
+
+## S5100
+- title: Inkscape man page: command line options and export types
+- publisher: Inkscape
+- url: https://inkscape.org/doc/inkscape-man.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: --export-type, --export-area-drawing, --export-id, --export-dpi,
+  --export-text-to-path, --export-pdf-version, --export-plain-svg, --export-
+  margin
+
+## S5101
+- title: Using the command line (Inkscape wiki)
+- publisher: Inkscape project
+- url: https://wiki.inkscape.org/wiki/Using_the_Command_Line
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: every export option has a matching action; actions can be mixed
+  with options; --action-list lists them; --query-id reads geometry
+
+## S5102
+- title: Color models (Krita Manual 5.3)
+- publisher: Krita Foundation
+- url: https://docs.krita.org/en/general_concepts/colors/color_models.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: RGB working space recommended even for print; convert to the
+  printer's CMYK profile afterwards with perceptual or relative colorimetric
+  intent; CMYK editing in Krita is unreliable
+
+## S5103
+- title: Bit depth (Krita Manual 5.3)
+- publisher: Krita Foundation
+- url: https://docs.krita.org/en/general_concepts/colors/bit_depth.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 8, 16 and 32 bit channel depths and when higher depth helps
+
+## S5104
+- title: File formats (Krita Manual 5.3)
+- publisher: Krita Foundation
+- url: https://docs.krita.org/en/general_concepts/file_formats.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: formats Krita reads and writes, and the native .kra layered format
+
+## S5105
+- title: Color managed workflow (Krita Manual 5.3)
+- publisher: Krita Foundation
+- url: https://docs.krita.org/en/general_concepts/colors/color_managed_workflow.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: assigning and converting profiles, working-space choice, proofing
+
+## S5106
+- title: High Pass filter (GIMP 2.10 manual)
+- publisher: GIMP documentation team
+- url: https://docs.gimp.org/2.10/en/gimp-filter-high-pass.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: high pass keeps sudden changes of brightness or colour and removes
+  large gradients; combined with the original it sharpens
+
+## S5107
+- title: Clone and Heal tools (GIMP 2.10 manual)
+- publisher: GIMP documentation team
+- url: https://docs.gimp.org/2.10/en/gimp-tool-heal.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: heal samples a source and blends texture with the surroundings
+
+## S5108
+- title: Color Management submenu (GIMP 2.10 manual)
+- publisher: GIMP documentation team
+- url: https://docs.gimp.org/2.10/en/gimp-image-color-management.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: enable colour management, assign, convert, discard and save profile
+
+## S5109
+- title: Convert to Color Profile (GIMP 2.10 manual)
+- publisher: GIMP documentation team
+- url: https://docs.gimp.org/2.10/en/gimp-image-color-profile-convert.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: rendering intent and black point compensation when converting
+
+## S5110
+- title: FontForge Python scripting
+- publisher: FontForge project
+- url: https://fontforge.org/docs/scripting/python.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: fontforge module: font(), createChar, glyphPen, generate; run with
+  fontforge -lang=py -script
+
+## S5111
+- title: FontForge tutorial: editing a font
+- publisher: FontForge project
+- url: https://fontforge.org/docs/tutorial/editexample.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: glyph outline editing, extrema, metrics and spacing
+
+## S5112
+- title: Guide to variables in Figma
+- publisher: Figma Help Center
+- url: https://help.figma.com/hc/en-us/articles/15339657135383-Guide-to-variables-in-Figma
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: variables, collections and modes implement design tokens and theme
+  switching; scoping and aliases
+
+## S5113
+- title: Explore auto layout properties
+- publisher: Figma Help Center
+- url: https://help.figma.com/hc/en-us/articles/360040451373-Explore-auto-layout-properties
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: vertical, horizontal and grid flow; wrap; resizing behaviours
+
+## S5114
+- title: Figma plans and features
+- publisher: Figma Help Center
+- url: https://help.figma.com/hc/en-us/articles/360040328273-Figma-plans-and-features
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Starter plan limits: one team, one folder and three files;
+  features by plan
+
+## S5115
+- title: WhatsApp stickers (Android README)
+- publisher: WhatsApp, GitHub
+- url: https://raw.githubusercontent.com/WhatsApp/stickers/main/Android/README.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 3 to 30 stickers per pack; 512 x 512 px; 100 KB static, 500 KB
+  animated; tray icon 96 x 96 px, 50 KB
+
+## S5116
+- title: Adaptive icons
+- publisher: Android Developers
+- url: https://developer.android.com/develop/ui/views/launch/icon_design_adaptive
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 108 x 108 dp layers; 66 x 66 dp safe zone never clipped by an OEM
+  mask; no masks or shadows baked in
+
+## S5117
+- title: App icons (Human Interface Guidelines)
+- publisher: Apple Developer
+- url: https://developer.apple.com/design/human-interface-guidelines/app-icons
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 1024 x 1024 px; square layers, the system applies the rounded
+  mask; default, dark and tinted appearances
+
+## S5118
+- title: Sharing best practices: images
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/sharing/webmasters/images/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 1200 x 630 px advised; 600 x 315 px minimum for large link image;
+  8 MB limit; 1.91:1 shows uncropped
+
+## S5119
+- title: Sharing on LinkedIn: image requirements
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a521928
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Open Graph tags; 5 MB maximum; 1200 x 627 px minimum; 1.91:1
+
+## S5120
+- title: The Open Graph protocol
+- publisher: ogp.me
+- url: https://ogp.me/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: og:title, og:type, og:image, og:url are the required properties;
+  og:image structured properties
+
+## S5121
+- title: Cards: summary card with large image
+- publisher: X Developer Platform
+- url: https://developer.x.com/en/docs/twitter-for-websites/cards/overview/summary-card-with-large-image
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: twitter:card value summary_large_image; falls back to Open Graph
+  tags
+
+## S5122
+- title: Change the size of your slides
+- publisher: Microsoft Support
+- url: https://support.microsoft.com/en-us/office/change-the-size-of-your-slides-040a811c-be43-40b9-8d04-0de5ed79987e
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Widescreen 16:9 is the default; Standard 4:3 and custom sizes
+
+## S5123
+- title: Gmail is clipping my email
+- publisher: Mailchimp Help
+- url: https://mailchimp.com/help/gmail-is-clipping-my-email/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: Gmail clips messages larger than 102 KB behind a View entire
+  message link
+
+## S5124
+- title: Can I email: support tables for HTML and CSS in emails
+- publisher: caniemail.com
+- url: https://www.caniemail.com/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: per-client support of HTML and CSS features in email; latest-
+  feature list
+
+## S5125
+- title: Set up Brand Kits
+- publisher: Canva Help Center
+- url: https://www.canva.com/help/brand-kit/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Brand Kits hold logos, colours, fonts and assets; multiple Brand
+  Kits need admin or brand designer role on paid plans
+
+## S5126
+- title: Tools run in this session (versions and commands)
+- publisher: this repository, run 2026-12-13
+- url: https://github.com/ahmadmhdnabilalzain-bot/mubinflow-marketing-
+- published: 2026-12
+- retrieved: 2026-12-13
+- tier: X
+- supports: Inkscape 1.2.2, GIMP 2.10.36, Krita 5.2.2, Scribus 1.6.1,
+  FontForge 20230101, ImageMagick 6.9.12 installed and run; results stated in
+  the files that cite this

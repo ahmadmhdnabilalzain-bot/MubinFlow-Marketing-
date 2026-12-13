@@ -208,8 +208,8 @@ Craft reference, read on need:
 - [Arabic lettering](frameworks/arabic-lettering-systems.md): read for logos.
 - [Arabic in motion](frameworks/arabic-in-motion.md): read for animated Arabic.
 - [Packaging](frameworks/packaging-and-finishing.md): read for packs, finishes.
-- [Naming](frameworks/naming.md): read when naming or versioning files.
-- [Developer hand-off](frameworks/dev-handoff.md): read to spec for dev.
+- [Naming](frameworks/naming.md), [Hand-off](frameworks/dev-handoff.md): read
+  when naming or versioning files, or to spec for dev.
 - [Visual language](frameworks/visual-language.md): read for shape, icons.
 - [Fonts](frameworks/font-governance.md): read for substitutes and approvals.
 - [Product screens](frameworks/product-interface.md): read when showing a UI.
@@ -222,6 +222,7 @@ Craft reference, read on need:
   [government](frameworks/sector-government.md),
   [hospitality](frameworks/sector-hospitality.md),
   [luxury](frameworks/sector-luxury.md), [FMCG](frameworks/sector-fmcg.md).
+- [F1](f1-index.md), [files](library/f1/index.md): retouch, icons, grids, email.
 Templates, checklists, examples:
 - [design-deliverable](templates/design-deliverable.md): read for any output.
 - [assessment-design](templates/assessment-design.md): read to write it.
@@ -233,9 +234,9 @@ Templates, checklists, examples:
 - [Clinic variations](examples/sahaab-variations.md): read for a regulated set.
 - [Home care banners](examples/daleel-banners.md): read for animated banners.
 - [Advisory data post](examples/tharwa-data-post.md): read for a chart graphic.
-Role files: [UAE angle](uae.md) (RTL, imagery norms, season),
-[Tools](tools.md) (tool, CLI or API), [Sources](sources.md) (provenance).
-Shared: [specs](../platform-specs/SKILL.md) (sizes, safe zones),
+Role files: [UAE angle](uae.md) (RTL, imagery norms, season), [Tools](tools.md)
+(tool, CLI or API), [Sources](sources.md) (provenance). Shared:
+[specs](../platform-specs/SKILL.md) (sizes, safe zones),
 [uae-market](../uae-market/SKILL.md) (culture),
 [compliance](../compliance/SKILL.md) (claims, policy),
 [measurement](../measurement/SKILL.md) (test statistics),
@@ -245,6 +246,5 @@ Shared: [specs](../platform-specs/SKILL.md) (sizes, safe zones),
 [higgsfield](../higgsfield/SKILL.md) (Higgsfield pictures),
 [motion](../motion-design/SKILL.md) (motion),
 [out-of-home](../out-of-home/SKILL.md) (outdoor, screens).
-
 Load [taste](../taste/SKILL.md) when making or checking work: slop lists, UAE
 clichés, benchmark and score sheet.

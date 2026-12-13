@@ -34,11 +34,9 @@ searches, not from every line.
 - Gestalt, balance, proportion and composition: thin (frameworks/hierarchy.md,
   photo.md). Gestalt and composition rules only incidental; no proportion
   systems
-- Grids and layout systems (baseline, modular, columns): thin
-  (frameworks/responsive-layout.md, formats.md). Grid method absent for print
-  and editorial; web grids only
-- Whitespace, rhythm and density: thin (frameworks/hierarchy.md). No density or
-  rhythm rules by format
+- Grids and layout systems (baseline, modular, columns): held
+  (library/f1/grids.md)
+- Whitespace, rhythm and density: held (library/f1/density-and-rhythm.md)
 - Visual language, style and art direction: held (frameworks/visual-language.md,
   brand-presence.md)
 **Colour**
@@ -56,28 +54,23 @@ searches, not from every line.
   licensing.md)
 - Type pairing across Arabic and Latin: held (frameworks/arabic-type.md,
   bilingual.md playbook)
-- Type design and custom lettering method: thin
-  (frameworks/arabic-lettering-systems.md). No glyph-level or variable-font
-  design method
+- Type design and custom lettering method: held at glyph level
+  (library/f1/tools-fontforge.md); variable-font design not covered
 
 ### Craft
 **Image**
-- Photography direction and photo selection: thin (frameworks/photo.md). One
-  framework; no lighting, lens or shoot direction method
-- Retouching and image editing technique: missing. No frequency separation,
-  dodge and burn, masking, compositing teaching
+- Photography direction and photo selection: held
+  (library/f1/photo-direction.md)
+- Retouching and image editing technique: held (library/f1/retouching.md)
 - Cut-outs, masks and masters: held (frameworks/cutouts-and-masters.md)
-- Illustration styles and commissioning: missing. Not taught
-- Iconography and pictogram systems: missing. Not taught (icon grids, stroke
-  rules)
-- Pattern, texture and Islamic geometric design: thin
-  (frameworks/visual-language.md). No geometry construction or Gulf heritage
-  motif method
+- Illustration styles and commissioning: held (library/f1/illustration.md)
+- Iconography and pictogram systems: held (library/f1/iconography.md)
+- Pattern, texture and Islamic geometric design: held
+  (library/f1/geometric-pattern.md)
 - Data visualisation and infographics: held (frameworks/data-charts.md,
   examples/tharwa-data-post.md)
 - AI-generated imagery and its finishing: held (playbooks/ai-images.md)
-- Mockups and product rendering: missing. No mockup method (flat, 3D,
-  photographic)
+- Mockups and product rendering: held (library/f1/mockups.md)
 - Stock look and licensing of images: held (frameworks/stock-look.md,
   licensing.md)
 - Photo releases and people in images: held (frameworks/photo-release.md)
@@ -86,15 +79,14 @@ searches, not from every line.
 - Banners and paid ads: held (playbooks/banners.md, paid-ads.md)
 - Covers and thumbnails: held (frameworks/covers-thumbnails.md)
 - Callouts and comparisons: held (frameworks/callouts-comparisons.md)
-- Multi-page documents, brochures and books: thin
-  (playbooks/piece-with-pages.md, examples/brochure-24-page.md). One playbook;
-  no pagination, imposition or long-document styles teaching
-- Presentation and slide design: missing. Not taught (business-kit pack holds
-  decks)
-- Email and HTML newsletter design: missing. Not taught
-- App icons, store screenshots, favicons, social share images: thin
-  (playbooks/logo-identity.md). Mentions only; no size matrix or safe-zone rules
-- Stickers, emoji and messaging assets: missing. Not taught
+- Multi-page documents, brochures and books: held
+  (library/f1/long-documents.md)
+- Presentation and slide design: held (library/f1/slide-design.md)
+- Email and HTML newsletter design: held (library/f1/email-design.md)
+- App icons, store screenshots, favicons, social share images: held
+  (library/f1/iconography.md, library/f1/share-image-matrix.md); store
+  screenshot layouts not covered
+- Stickers, emoji and messaging assets: held (library/f1/stickers.md)
 - Product interface and UI visuals: held (frameworks/product-interface.md,
   ux-writing-and-hierarchy.md)
 - Small-screen and responsive design: held (frameworks/small-screen.md,
@@ -158,11 +150,11 @@ searches, not from every line.
 **Tools**
 - Photoshop, Illustrator, InDesign: thin (tools.md). Tool pages; no feature
   reference (owner pays)
-- Figma (variables, auto layout, components): thin (tools.md). Listed; no
-  variables or auto-layout depth
-- Canva (brand kit, magic tools): thin (tools.md). Listed
-- Open-source suite (Inkscape, Krita, GIMP, Scribus): missing. Not taught: free
-  equivalents for the agency
+- Figma (variables, auto layout, components): held
+  (library/f1/tools-figma-depth.md)
+- Canva (brand kit, magic tools): held (library/f1/tools-canva-depth.md)
+- Open-source suite (Inkscape, Krita, GIMP, Scribus): held
+  (library/f1/tools-inkscape.md, tools-krita-gimp.md, tools-scribus.md)
 - Vectorising and brand-kit packages: held (tools.md)
 - Command-line image tools (ImageMagick, Ghostscript): held (tools.md)
 ## Tools a top practitioner uses
