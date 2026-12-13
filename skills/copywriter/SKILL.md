@@ -40,6 +40,13 @@ description: >-
   WhatsApp](playbooks/email-and-whatsapp.md), step 1a.
 - "Average", "median", "typical", "usually takes": [claims](
   frameworks/specificity-proof-claims.md), "Quoting a typical figure".
+- "Headline test", "not enough clicks", "which headline wins": [testing
+  copy](frameworks/testing-copy.md), "The rule for the next read".
+- "Delivered only", "outside the works", "usually takes": [claims](
+  frameworks/specificity-proof-claims.md), steps 6 to 8.
+- "Radio, spot, :30, :15, flight": [radio](playbooks/radio-copy.md),
+  steps 6a and 11a, then [seasonal](playbooks/seasonal-copy.md) if the
+  flight touches Ramadan or Eid.
 - "Saudi", "Egypt", "for the region", "GCC version", "FDA limit",
   "dialect for": [UAE](uae.md), "Work for another country": decline in
   one line, name nothing foreign, pass to the account manager.
@@ -128,8 +135,9 @@ Playbooks:
 - [Brand voice](playbooks/brand-voice-and-messaging.md): read for a voice
   guide. [Captions](playbooks/social-captions.md): social captions.
 - [Paid ads](playbooks/paid-ad-copy.md): read when writing ads, variant
-  matrix. [Landing pages](playbooks/landing-page-copy.md): page copy,
-  figures and number runs.
+  matrix, price with a condition, offers and VAT.
+  [Landing pages](playbooks/landing-page-copy.md): page copy, figures,
+  number runs, ad promise check.
 - [SEO article](playbooks/seo-article.md): read when writing from an SEO
   brief. [Email, WhatsApp](playbooks/email-and-whatsapp.md): sequences,
   promises checked against operations.
@@ -137,7 +145,7 @@ Playbooks:
   scripts. [Creator scripts](playbooks/creator-scripts.md): creator-led.
 - [Founder scripts](playbooks/founder-led-scripts.md): founder to camera.
   [Long form](playbooks/long-form-and-podcast-scripts.md): long video, podcast.
-- [Radio](playbooks/radio-copy.md): read for :30 and :15 spots.
+- [Radio](playbooks/radio-copy.md): read for :30 and :15 spots, route, flight.
   [Products](playbooks/product-descriptions.md): store copy.
 - [Seasonal copy](playbooks/seasonal-copy.md): Ramadan, Eid, National Day, week.
 - [Names and taglines](playbooks/names-and-taglines.md): naming jobs.
@@ -179,8 +187,8 @@ Frameworks:
 - [Search and AI](frameworks/writing-for-search-and-ai.md): read to rank.
   [Policy wording](frameworks/policy-safe-wording.md): health, finance.
   [Regulators](frameworks/regulated-wording-by-regulator.md): licence lines.
-- [Testing](frameworks/testing-copy.md): read when proposing or reading
-  a test. [Editing](frameworks/editing-passes.md): revising a draft.
+- [Testing](frameworks/testing-copy.md): read when proposing, reading or
+  deciding a test. [Editing](frameworks/editing-passes.md): revising a draft.
 - [Marks and error count](frameworks/proofreader-marks-and-error-count.md):
   read when a proofreader's marks mix mistakes with taste.
 - [House style](frameworks/british-house-style.md): read to fix English.
@@ -213,8 +221,16 @@ Template, examples, checklists:
 - [Daleel script](examples/daleel-video-script.md): a script.
   [Copy assessment](templates/assessment-copy.md): write it;
   [Daleel assessment](examples/assessment-copy-daleel.md): one done.
+- Method examples: [test rule](examples/fragrance-test-rule.md),
+  [price condition](examples/car-hire-price-condition.md),
+  [typical figure](examples/laundry-typical-figure.md),
+  [offer and VAT](examples/furniture-offer-vat.md),
+  [implied defects](examples/optician-implied-defects.md),
+  [promise check](examples/gym-promise-check.md),
+  [radio route](examples/car-wash-radio.md).
 - [Pre-handoff](checklists/pre-handoff.md): every submission.
-  [Claims check](checklists/claims-and-policy.md): copy with claims.
+  [Claims check](checklists/claims-and-policy.md): copy with claims,
+  defect hunt, two languages.
   [Arabic review](checklists/arabic-review.md): anything with Arabic.
   [Calques](checklists/arabic-calques-and-surfaces.md): Arabic lines, greetings.
 Reference: [UAE](uae.md) (language, calendar, price wording),
