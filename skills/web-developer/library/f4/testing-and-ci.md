@@ -1,0 +1,114 @@
+# Testing and CI for sites
+
+Verified: 2026-12-13 (Playwright, Vitest, GitHub Actions pages read;
+Vitest run here).
+
+Use when: a build has logic worth protecting (prices, forms, filters),
+a flow must not break (checkout, booking, lead form), or a repository
+needs a pipeline. Not for: manual pre-launch checks (see
+[pre-launch QA](../../playbooks/pre-launch-qa.md)), accessibility scans
+(see [automated UX checks](../../playbooks/automated-ux-checks.md)).
+
+Map: what to test from "The test pyramid for a site"; Playwright from
+"End-to-end with Playwright"; visual tests from "Visual regression";
+the pipeline from "GitHub Actions"; the choice from "Choosing".
+
+## The test pyramid for a site
+
+- Rule: test where the risk is. Pure logic (price maths, date and
+  currency format, validators) gets unit tests; a component with
+  states gets a component test; the two or three money paths get
+  end-to-end tests. [judgment]
+- Starting point: Vitest for unit and component tests. It is a test
+  framework built on Vite, so it reuses the project's config and
+  transforms. [S5425]
+- Budget: a lead-form site needs 1 end-to-end test (submit, success,
+  event fired) and a handful of unit tests; a store needs add to cart,
+  checkout start and a failed payment. More tests than that on a
+  brochure site are maintenance without protection. [judgment]
+- Trap: testing implementation (a state variable) not behaviour (what
+  the visitor sees). The test breaks on every refactor.
+- Ran here: a Vitest file with two cases (a normal VAT amount and a
+  zero edge) ran green in under a second.
+
+## End-to-end with Playwright
+
+- Rule: each test is isolated, with its own storage, cookies and data;
+  no test relies on another. [S5422]
+- Use locators the way a visitor finds things: role and name
+  (`getByRole('button', { name: 'Sign in' })`), not CSS paths. This
+  also proves the control has an accessible name. [S5422]
+- Starting point: one project per browser that matters (Chromium, plus
+  WebKit for iPhone Safari), `baseURL` from config, a phone viewport
+  project, and a test for the Arabic route with `dir="rtl"`.
+- Do not test third-party sites. Stub the payment and the CRM with
+  network routing and check your side of the call. [S5422]
+- CI: install browsers with `npx playwright install --with-deps`,
+  prefer the Docker image on Linux agents, and set `workers` to 1 in
+  CI for stability unless the suite is slow and the runner is large.
+  [S5424]
+- Trap: waiting with fixed timeouts. Rely on auto-waiting and
+  web-first assertions (`await expect(locator).toBeVisible()`).
+- Trap: a flaky test left on retry hides a real race. Retry once in CI,
+  keep the trace (`trace: 'on-first-retry'`), and fix the flake the
+  same week. [judgment]
+- Depart when: the flow runs inside a payment provider's hosted page
+  or a captcha. Test up to the hand-off and after the return, with a
+  sandbox account for the provider; never automate the live checkout.
+
+## Visual regression
+
+- Rule: a screenshot comparison needs a stable environment. Baselines
+  are per browser and platform, and the docs say to run tests where the
+  baselines were generated. [S5423]
+- Starting point: generate and compare baselines in the same Docker
+  image or CI runner; mask dynamic regions (dates, carousels, video);
+  set `maxDiffPixels` or a `threshold` rather than demanding zero.
+  [S5423]
+- Trap: updating snapshots blindly (`--update-snapshots`) turns the
+  test into a rubber stamp. Review the image diff in the pull request.
+- Depart when: the design is changing weekly (baselines churn) or the
+  page is mostly motion; check by eye at the
+  [eight widths](../../playbooks/eight-widths.md) instead.
+
+## GitHub Actions
+
+- Rule: give the workflow the least privilege. Set top-level
+  `permissions:` to `contents: read` and widen per job only where a job
+  needs it. [S5426][S5427]
+- Never use `pull_request_target` or `workflow_run` with a checkout of
+  untrusted pull request code; those workflows are privileged and can
+  expose secrets and the repository. [S5426]
+- Pin third-party actions to a full commit SHA, not a moving tag, and
+  keep secrets in repository or environment secrets, never in the
+  workflow file. [S5426][judgment]
+- Starting point (job order): install with `npm ci`, lint, `tsc
+  --noEmit`, unit tests, build, then end-to-end tests against the
+  built output; upload the Playwright report and trace on failure.
+- Add `concurrency` so a new push cancels the older run, and a
+  `timeout-minutes` on every job. [S5427]
+- Deploys: preview per pull request on the host's own integration;
+  production only from the main branch, behind an environment with a
+  required reviewer (see [staging and rollback](../../frameworks/staging-and-rollback.md)).
+- Trap: caching `node_modules` instead of the npm cache hides lock
+  drift. Cache `~/.npm` and still run `npm ci`.
+
+## Choosing
+
+- Unit and component tests only: fits a site with logic and no
+  critical path (a calculator, a content site with filters).
+- Unit plus 1 to 3 end-to-end tests: fits a lead-generation site, a
+  booking flow or a store; the usual starting point.
+- Visual regression: fits a design system or a long-lived store with
+  many templates. Misfit: a campaign page live for six weeks.
+- No automated tests: fits a static brochure edited by the client in a
+  builder. Say so in the hand-over and rely on the pre-launch QA
+  checklist and monitoring.
+
+## Quality gate
+
+Done when the pipeline runs on every pull request in under about ten
+minutes; the workflow has read-only default permissions and pinned
+actions; each money path has an end-to-end test that fails when the
+event, the field or the redirect breaks; and traces are kept for
+failed runs.
