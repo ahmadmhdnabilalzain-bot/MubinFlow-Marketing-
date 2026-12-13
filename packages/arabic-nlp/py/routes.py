@@ -1,8 +1,8 @@
 """Turn a dialect label into a route for the copy and reply agents.
 
 MADAR-26 labels are cities, not countries. There is no UAE city in
-the set, so a UAE comment lands on a neighbour (often Doha, Riyadh or
-Muscat) or on Modern Standard Arabic. The route is therefore the
+the set, so a UAE comment lands on another Gulf city or on Modern Standard
+Arabic. The route is therefore the
 Gulf group, never a country.
 """
 REGION = {
@@ -38,8 +38,8 @@ def region_scores(scores: dict) -> dict:
 
 def choose(scores: dict) -> tuple[str, float, str]:
     """Return (route, confidence, why). Confidence is the share of
-    the winning region, so a Gulf comment split across Doha, Riyadh
-    and Muscat still counts as Gulf."""
+    the winning region, so a Gulf comment split across several
+    Gulf cities still counts as Gulf."""
     regions = region_scores(scores)
     ranked = sorted(regions.items(), key=lambda kv: -kv[1])
     if not ranked:

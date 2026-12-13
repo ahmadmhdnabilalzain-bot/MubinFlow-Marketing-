@@ -7,7 +7,7 @@ range. Three jobs, all in TypeScript with no dependencies.
    the controls that tracked them before the test, scored on days held
    out from the fit. Warns when a test emirate shares daily travellers
    with a control (`spilloverPairs`). Default geographies are the seven
-   emirates and the six GCC countries (`DEFAULT_GEOGRAPHIES`).
+   emirates and the UAE as a country (`DEFAULT_GEOGRAPHIES`).
 2. **Power** (`minimumDetectableLift`, `powerCurve`): the smallest lift
    a test of a given length can see, the extra sales that means, and
    the return on spend the budget must produce to show it. Noise comes

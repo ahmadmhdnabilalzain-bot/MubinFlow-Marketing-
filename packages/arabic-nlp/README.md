@@ -10,7 +10,7 @@ a TypeScript wrapper runs it and checks the answer with zod.
 - A dialect route: `gulf`, `iraq`, `levant`, `egypt`, `sudan`,
   `maghreb`, `yemen`, `msa` or `unsure`, with a confidence. The model
   scores 26 cities; the scores of cities in one region are added up,
-  so a comment split across Doha, Riyadh and Muscat still routes to
+  so a comment split across several Gulf cities still routes to
   `gulf`. A weak or close result routes to `unsure`.
 - Sentiment (positive, negative, neutral) with a confidence and a
   `reliable` flag. Under three words, or under 0.60, it is not reliable.
@@ -19,7 +19,7 @@ a TypeScript wrapper runs it and checks the answer with zod.
 ## What it cannot tell apart
 
 The dialect model (MADAR-26) names cities, and none is in the UAE.
-Emirati Arabic cannot be told from Qatari, Omani or Saudi Gulf Arabic:
+Emirati Arabic cannot be told from other Gulf Arabic:
 all of them route to `gulf`, and the route says nothing about where the
 writer lives. Short comments, emoji-only comments and Arabizi are not
 reliable inputs. The sentiment model is a baseline trained mostly on

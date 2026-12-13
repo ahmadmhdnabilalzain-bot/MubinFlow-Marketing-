@@ -24,8 +24,8 @@ describe("validate", () => {
     const bad = {
       "@type": "Event", name: "E", startDate: "next week",
       location: { "@type": "Place", address: {
-        "@type": "PostalAddress", addressCountry: "SA",
-        addressRegion: "Riyadh" } },
+        "@type": "PostalAddress", addressCountry: "XX",
+        addressRegion: "Atlantis" } },
     };
     const got = ids(bad);
     expect(got).toContain("format.Event.startDate");

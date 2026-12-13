@@ -20,7 +20,7 @@ export const AdSpendRow = z.strictObject({
   campaignName: z.string().max(300),
   /** Money spent that day, in major units. */
   spend: z.number().nonnegative(),
-  /** ISO 4217 code, upper case (AED, SAR, USD). */
+  /** ISO 4217 code, upper case (AED, USD). */
   currency: z.string().regex(/^[A-Z]{3}$/),
   impressions: Count,
   clicks: Count,
