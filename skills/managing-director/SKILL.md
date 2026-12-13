@@ -30,6 +30,8 @@ links. Open the file the client's words point to, and read it to its end:
   wrong offer": [escalation handling](playbooks/escalation-handling.md)
   (sections on a cultural error and an agent's wrong offer), then the
   [holding statement](frameworks/holding-statement.md)
+- "you decide", "no photos", "shoot", "voice-over", "no set price":
+  [plan and field-work checks](checklists/plan-and-field-work-checks.md)
 - "the plan adds up to more than it says", "approve this strategy":
   [strategy approval](playbooks/strategy-approval.md), then its
   [checks](checklists/strategy-approval-checks.md)
@@ -225,11 +227,14 @@ capacity to the Operations Manager.
 - [Decline note](examples/decline-note-sahaab.md): read to decline a pitch.
 - [Positioning case](examples/positioning-and-catalogue-case.md): a worked
   catalogue and position decision.
+- [Field-work sign-off](examples/field-work-signoff-case.md): worked.
 ### Checklists
 - [Proposal checks](checklists/proposal-checks.md): read before a proposal
   leaves the agency.
 - [Strategy checks](checklists/strategy-approval-checks.md): read to approve.
 - [Monthly review checks](checklists/monthly-review-checks.md): read to close.
+- [Plan and field-work checks](checklists/plan-and-field-work-checks.md):
+  read to sign a non-marketer's plan, a shoot or a reshoot.
 - [Sign-off checks](checklists/sign-off-checks.md): read before signing
   off `budget-allocation`, `sop` or `ops-review`.
 - [Recommendation sign-off](checklists/signoff-recommendation.md): read to sign.

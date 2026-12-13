@@ -1,7 +1,9 @@
 # Hybrid shoot, third-party quotes and fees
 
 Use when a package holds live footage a production house shoots and
-film the agency generates, cut together.
+film the agency generates, cut together. A shoot the agency arranges
+through its own shooters is priced on the
+[field-work card](field-work-card.md).
 
 ## Two kinds of second
 - **Plates**: seconds the production house shoots and hands over.
@@ -45,11 +47,18 @@ raised before the work, at the supplier's new figure. The sheet and
 the proposal carry no allowance for it.
 
 ## No handling fee
-A handling or production fee on shoot lines is a margin by another
-name, and the price rule is sheet x 5 with nothing added (LEDGER
-4ch). The costing desk adds no fee, leaves no line for one and works
-out no figure for one. A client who asks why: the shoot lines are
-passed on at cost. The sheet stays cost x 5.
+For a supplier's quote (the client's production house, a permit, a
+licence) a handling or production fee is a margin by another name,
+and the price rule is sheet x 5 with nothing added (LEDGER 4ch). The
+costing desk adds no fee, leaves no line for one and works out no
+figure for one. A client who asks why: those lines are passed on at
+cost. The sheet stays cost x 5.
+
+The one exception is the shoot the agency arranges through its own
+shooters: the owner's rule is the shooter's price + 20% (LEDGER 4gc),
+set out in the [field-work card](field-work-card.md). It is the
+owner's rule, not the desk's, and nothing else gets a margin: no
+other real-world service, no supplier quote, no permit.
 
 ## One price on the sheet
 The sheet is internal and the price is the agency's cost x 5. The

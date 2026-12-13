@@ -50,6 +50,9 @@ Open the file the client's words point to, and read it to its end:
 - "our report was wrong", "short note to the MD": [escalation](
   templates/escalation.md) and [client-update](templates/client-update.md),
   "Correction notice"
+- "you decide", "I don't know", "do the photos again", "reshoot",
+  "why is the shoot extra": [present the plan and field work](
+  playbooks/present-the-plan-and-field-work.md)
 - "approvals are very quick", "all green": [account health](
   frameworks/account-health-metrics.md), "A signal that looks good"
 
@@ -112,6 +115,9 @@ Playbooks:
 - [Weekly update](playbooks/weekly-meeting.md): read for the weekly update.
 - [Present strategy](playbooks/present-strategy.md): read to win client
   approval.
+- [Present the plan](playbooks/present-the-plan-and-field-work.md): read
+  to present a chosen plan, a shoot line, a line waiting for a price, or
+  a reshoot request.
 - [Feedback and revisions](playbooks/feedback-rounds.md): read on feedback,
   the one free revision, and "Two ideas, one day".
 - [Scope and change control](playbooks/scope-change.md): read for extra asks;
@@ -193,6 +199,8 @@ Examples:
 - [Home care account plan](examples/account-plan-daleel.md): an `account-plan`.
 - [Coffee roaster escalation](examples/escalation-rimal.md): an `escalation`.
 - [Advisory change order](examples/change-order-tharwa.md): a `change-order`.
+- [Field work and a reshoot](examples/field-work-and-reshoot-mina-grill.md):
+  a plain message with a shoot line, and a reshoot change order.
 - [Clinic launch verdicts](examples/regulated-launch-rawda.md): a
   regulated launch.
 - [Auto group roster review](examples/roster-review-basma.md): a review.

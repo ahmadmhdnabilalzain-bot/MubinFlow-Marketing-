@@ -6,6 +6,9 @@ in the discovery playbook are already asked.
 
 ## Core (all clients)
 
+For clients who are not marketers, use the eight plain questions in
+[plain-word intake](plain-word-intake.md) first.
+
 - Tell me how the last three customers found you.
 - What would make you say this worked, by day 90?
 - Who decides, who approves, who signs?

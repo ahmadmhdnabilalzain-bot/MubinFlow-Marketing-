@@ -37,6 +37,11 @@ assumptions) is attached to the proposal for the owner and kept
 internal: the client sees the kind and count of pieces, never a
 model, a provider or a tool.
 
+Real-world work is not on the sheet. A shoot is the shooter's price +
+20% (the owner's rule, LEDGER 4gc), never x 5; every other real-world
+service is its own line at the higher end of three dated UAE sources,
+with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
+
 - Three content packages are offered to every client: twice a week,
   four times a week, daily (9, 17 and 30 pieces a month). One piece
   is defined in the Costing Analyst's sheet until the owner sets it.
