@@ -4330,3 +4330,11 @@ The owner's words are in
   own one-click connect, so the agency need not get its own Meta
   approval, the agency uses it. If none does, the agency goes through
   Meta's approval for its own app.
+
+### 4go. Zernio first, Meta approval in parallel (owner, 13 Dec)
+
+- **Owner**: connecting client accounts is the last part of the app
+  and waits until then. The agency builds it on Zernio, and in
+  parallel starts Meta's approval for its own app, so there is an
+  alternative if Zernio does not work out
+  (`docs/plan/app-connect.md`).
