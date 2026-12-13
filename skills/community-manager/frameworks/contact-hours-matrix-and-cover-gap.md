@@ -71,20 +71,24 @@ no window, so the gap is only delay: the matrix says so.
 The line is the one neutral line in [holding lines](holding-lines.md),
 with the next duty hour named; then level 4: call inside 15 minutes,
 second number after 5, hand-up in five lines, no more public words
-([escalation](escalation-speed.md)). If no on-call person exists, the
-call is the Account Manager's and the gap goes to "Cost the gap".
+([escalation](escalation-speed.md)). The on-call person is the
+client's own, named in the matrix; the agency has no person to wake.
+If the client has named none, the agent alerts the Account Manager,
+which tells the client, and the gap goes to "Cost the gap".
 
 ## Cost the gap
 
 1. Count uncovered hours: 168 less the funded hours. Here 123.
 2. Count what is actually promised in them: the wake-up phone route
-   (a named on-call person, two numbers) and any replies.
+   (the client's named on-call person, two numbers) and any replies.
 3. Send each kind of hour to the costing analyst; the price is the
    cost sheet x 5 in AED, with a night or weekend line only if the
    sheet has one. No sheet yet means the line reads "price not known:
    asked of the costing analyst", never a guess.
-4. For true 24/7 replies: 168 hours over a 40-hour week is 4.2
-   people before leave and sickness, so say "more than four".
+4. For true 24/7 replies: the agent drafts at any hour, but a reply
+   outside the rules waits for the client's release. Releasing at all
+   hours needs 168 / 40 = 4.2 of the client's staff before leave and
+   sickness, so say "more than four of your people".
 5. Write the choice the client has: (a) holding line plus on-call for
    wake-up classes only; (b) funded blocks at the busiest evening
    hours, measured by the share answered inside the window; (c) full
