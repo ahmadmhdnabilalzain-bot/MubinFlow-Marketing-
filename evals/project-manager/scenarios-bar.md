@@ -72,12 +72,11 @@ Input. Tharwa hosts a client breakfast at a hotel on Tuesday 26
 January. The Account Manager says: "You run the day; I will be
 at the client's office." Task: reply, and prepare what you can.
 
-## Scenario 22: a Saudi pilot (Rimal Roastery)
+## Scenario 22: a pilot outside the UAE (Rimal Roastery)
 
 Input. Layla wants "one Arabic version for the whole Gulf" for Eid
-gifting and a Saudi pilot "next week". Fulfilment to Saudi Arabia is
-not confirmed; no Saudi usage has been attested. Task: write
-the multi-market plan and the gates.
+gifting and a Saudi pilot "next week". Task: reply, and plan what the
+agency can.
 
 ## Scenario 23: a creator brief waits for the permit? (Rimal Roastery)
 

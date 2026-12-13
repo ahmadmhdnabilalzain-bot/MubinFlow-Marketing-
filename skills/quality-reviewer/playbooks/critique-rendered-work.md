@@ -31,8 +31,7 @@ a signed `generation-plan` keep their own playbooks.
    once through with sound. Done when you have seen every size it
    ships in (`LEDGER.md` 4df).
 3. **Read the shelf.** Open the group's index and the two or three
-   studies nearest the brief, Gulf pieces first where the client is
-   in the Gulf. Done when you can name them by file.
+   studies nearest the brief, UAE pieces first. Done when you can name them by file.
 4. **Write the design director's pass**: level and nearest studied
    piece, the idea in one sentence or "no idea found", the one
    weakest thing, the default and how far the piece moved from it.

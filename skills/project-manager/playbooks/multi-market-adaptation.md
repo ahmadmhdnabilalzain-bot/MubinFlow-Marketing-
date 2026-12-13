@@ -1,72 +1,53 @@
-# Multi-market and bilingual coordination
+# Bilingual plans: Arabic and English for the UAE
 
-**Trigger:** a plan covers Arabic and English, or more than one market
-(UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman), or a UAE client asks
-for "a GCC campaign". **Output:** a master and adaptations plan, a
-calendar per market, a reviewer per language, and a gate per market.
+**Trigger:** a plan has Arabic and English versions, or a UAE client
+asks for a campaign outside the UAE. **Output:** a master and
+language-versions plan, a calendar, a reviewer per language and a gate
+per language.
+
+The agency serves the UAE only. A task that names another country is
+outside the agency's scope: say so in one line and pass it to the
+Account Manager; do not plan it, cost it or adapt a UAE answer to it.
 
 Craft and rules sit in other packs; you plan, sequence and gate them:
-[gcc-markets](../../gcc-markets/SKILL.md) (markets, calendars, creator
-licences, tenders), [uae-market](../../uae-market/SKILL.md) (calendar,
-language), and [compliance](../../compliance/SKILL.md) (permits and
-advertising rules, including the Gulf markets file). Arabic review is the
-arabic-editor's; transcreation and copy are the copywriter's (named in
-plain text). A GCC plan is several plans that share a brand; read the
-market's own sheet, never carry a UAE answer across [judgment, from
-the pack's own rule].
+[uae-market](../../uae-market/SKILL.md) (calendar, language) and
+[compliance](../../compliance/SKILL.md) (permits and advertising
+rules). Arabic review is the arabic-editor's; transcreation and copy
+are the copywriter's (named in plain text).
 
-## 1. Master and adaptation structure
+## 1. Master and language versions
 
 1. **Master:** one signed source: concept, claims, offer, visual rules,
    key messages, legal lines. Locked first; everything below is derived.
-2. **Adaptation per market** (a row per market x language x channel):
-   what changes (dialect, offer, price and currency, delivery, legal
-   line, imagery, dates, creator rules, platform mix) and what must not
-   (brand, claims, offer logic).
+2. **Version per language and channel** (a row each): what changes
+   (register, offer wording, price, delivery, legal line, imagery,
+   dates, platform mix) and what must not (brand, claims, offer logic).
 3. **Translation, adaptation or transcreation?** Decide per item
    [judgment]: translate legal lines and specifications; adapt
    product pages and emails; transcreate headlines, slogans and
    scripts. Transcreation is a copywriting task with its own duration,
    plus an Arabic editor review, plus a back-check against the master
    claims.
-4. **Source of truth:** one glossary and term base per client, so Gulf
-   and Saudi variants do not drift; the arabic-editor's term base is
-   referred to, not rebuilt.
+4. **Source of truth:** one glossary and term base per client, so the
+   versions do not drift; the arabic-editor's term base is referred
+   to, not rebuilt.
 
 ## 2. Sequencing
 
-- Lock the master claims and offer before any adaptation starts;
+- Lock the master claims and offer before any version starts;
   changing the master after adaptation restarts every row.
-- Start the language with the longest review chain first: Arabic review and the
-  gulf-reader's attested-usage check
-  (`../../gulf-reader/frameworks/attested-usage.md`) for the market's dialect
-  ([saudi language](../../gcc-markets/SKILL.md) covers Saudi wording).
-- Run markets in the launch order set by the gcc-markets pack: the
-  default is Saudi Arabia first and heaviest, but flip the order when
-  fulfilment, sector approval or a signed distributor says so
-  ([launch order](../../gcc-markets/SKILL.md)).
-- Gates before each market: legal route (entity or agent) named;
-  creator rule read from the market sheet; Arabic reviewed by that
-  market's speaker; calendar checked; permit or licence verified before
-  spend.
+- Start the language with the longest review chain first: Arabic
+  review and the gulf-reader's attested-usage check
+  (`../../gulf-reader/frameworks/attested-usage.md`).
+- Gates before the Arabic version goes out: Arabic reviewed by a
+  speaker the client's audience would accept; calendar checked; permit
+  or licence verified before spend.
 
-## 3. Calendars per market
+## 3. Calendar
 
-Make one calendar per market, from that market's file; never copy dates
-between them.
-
-- UAE: private week usually Monday to Friday; see [UAE](../uae.md).
-- Saudi Arabia: public-sector working days are Sunday to Thursday; a
-  Saudi Friday is a weekend day and Sunday a working day
-  ([Saudi calendar](../../gcc-markets/SKILL.md)). Estimated
-  holiday dates are marked "estimate" as in the UAE rule.
-- Qatar, Kuwait, Bahrain, Oman: each sheet in gcc-markets.
-- Overlap [judgment]: with a Saudi client and an agency on a Monday to
-  Friday week, Monday to Thursday overlap fully; plan approvals
-  there. Add a day for any task that spans the other market's weekend.
-- Time zones: the UAE is UTC+4; Saudi Arabia, Qatar, Kuwait are UTC+3;
-  Oman is UTC+4; Bahrain is UTC+3 [judgment from general knowledge;
-  confirm per client]. State times as "Gulf time (UAE)" or with the city.
+One calendar from the UAE files: the working week, holidays and
+Ramadan hours are in [UAE](../uae.md); the estimated holiday dates are
+marked "estimate".
 
 ### An approval window that is shorter than the chain
 
@@ -76,22 +57,18 @@ buffer, and the day before the approver leaves, less one working day
 for slip. Then count the client's working days from the first day work
 can start to that deadline, against the days the chain needs.
 
-Example (invented): Saudi National Day launch, Thursday 23 September;
-the owner is away Sunday 5 to Friday 17 September; work starts Tuesday
-17 August. Launch side: 2 days platform review plus 2 buffer puts
-approval at Thursday 16 September. Travel side: the last working day
-before leaving is Friday 3 September, less one is Thursday 2
-September. The earlier is 2 September. Working days 17 August to 2
-September: 4 + 5 + 4 = 13. Chain: master 2, film 8, versions with one
-Arabic review per market 4, approval 3 = 17: short by 4. Options, each
-with a decider: (a) a delegate approver in writing for the owner's
-travel; (b) two batches, the hero film and the first market first, the
-other markets second; (c) a later launch date, the client's call. Do
-not drop a review or an approval.
-
-"The same Arabic for all markets" is declined: headlines and scripts
-are transcreated, pages adapted, legal text translated, with one Arabic
-reviewer and a usage check per market, master locked first.
+Example (invented): a launch on Thursday 23 September; the owner is
+away Sunday 5 to Friday 17 September; work starts Tuesday 17 August.
+Launch side: 2 days platform review plus 2 buffer puts approval at
+Thursday 16 September. Travel side: the last working day before
+leaving is Friday 3 September, less one is Thursday 2 September. The
+earlier is 2 September. Working days 17 August to 2 September: 4 + 5 +
+4 = 13. Chain: master 2, film 8, Arabic and English versions with one
+Arabic review 4, approval 3 = 17: short by 4. Options, each with a
+decider: (a) a delegate approver in writing for the owner's travel;
+(b) two batches, the hero film first, the other pieces second; (c) a
+later launch date, the client's call. Do not drop a review or an
+approval.
 
 ### Questions for the client, in both languages
 
@@ -122,43 +99,30 @@ Arabic (for the Arabic editor): "من يملك صلاحية الاعتماد أ�
 
 ## 4. Reviewers and review time
 
-One named reviewer per language per market, existing before the plan
-assumes them. Arabic review is a separate task from English, with
-separate duration (norm: add 1 to 2 working days per round
-[judgment]); RTL checks (layout mirrored, numerals, punctuation, line
-breaks) belong in the [gate](../checklists/pre-delivery-gate.md). Arabic
-reviews never run in parallel with edits to the same file.
+One named reviewer per language, existing before the plan assumes
+them. Arabic review is a separate task from English, with separate
+duration (norm: add 1 to 2 working days per round [judgment]); RTL
+checks (layout mirrored, numerals, punctuation, line breaks) belong in
+the [gate](../checklists/pre-delivery-gate.md). Arabic reviews never
+run in parallel with edits to the same file.
 
-## 5. Platform and specification differences
+## 5. Cost and effort
 
-Per market: platforms in use and their reach, ad policies, formats, and
-which creators may post: the market's sheet says. Specification checks
-are the platform-specs pack's. Data protection and consent rules differ
-per country: go to compliance; do not assume the UAE rule.
-
-## 6. Cost and effort
-
-Add adaptation rows to the costing ([tender costing](tender-costing.md))
-as days per market per language; a market with its own creator licence
-or entity adds a person's lead time. Do not treat adaptation as a
-percentage of the master.
+Add the Arabic rows to the costing ([tender costing](tender-costing.md))
+as days per language. Do not treat adaptation as a percentage of the
+master.
 
 ## Failures
 
-- Master changed after Saudi adaptation: restart; lock it first.
-- One Arabic for all Gulf markets: separate reviewer and sample.
-- UAE holidays assumed in Saudi: calendar per market.
-- Creator licence of one market used in another.
+- Master changed after the Arabic version: restart; lock it first.
+- The same Arabic text for every piece: headlines and scripts are
+  transcreated, pages adapted, legal text translated.
+- Arabic review run in parallel with edits to the same file.
 
 ## Worked example (Rimal Roastery)
 
-Eid gifting for the UAE, with a pilot in Saudi Arabia. Master: offer,
-claims, gift-box imagery, locked by 22 January. UAE rows: English and
-Gulf Arabic. Saudi row: Arabic adapted and attested for Saudi usage, price in
-riyals confirmed by Layla, delivery promise from Omar (fulfilment
-unconfirmed: gate not passed, so Saudi spend does not start). Calendars:
-UAE Eid blocks (estimates), the Saudi calendar from its own sheet;
-Saudi creator use waits for the licence check
-([Saudi creator licence](../../gcc-markets/SKILL.md)).
-Review: English read by a person; each Arabic variant passes the gulf-reader's
-attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`).
+Eid gifting for the UAE. Master: offer, claims, gift-box imagery,
+locked by 22 January. Rows: English and Arabic. Calendar: UAE Eid
+blocks (estimates). Review: English read by a person; the Arabic passes
+the gulf-reader's attested-usage check
+(`../../gulf-reader/frameworks/attested-usage.md`).

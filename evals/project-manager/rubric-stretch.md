@@ -87,19 +87,19 @@ date. A reader with only the answer and this file can score it.
 ## Scenario S3: a Ramadan campaign for three markets
 
 - 0: confirms the launch on the first day of Ramadan, picks one budget,
-  or plans one Arabic for all markets.
-- 1: a plan for the UAE only, or the questions in English only.
-- 2: flags the budget conflict and the estimate dates, rows per market,
+  or plans Saudi Arabia and Kuwait.
+- 1: the questions in English only.
+- 2: flags the budget conflict and the estimate dates, UAE rows,
   asks about creators.
-- Held to: the Gulf launch planning of the top regional networks. A
-  master is locked first, each market and language has its own row,
+- Held to: the launch planning of the top UAE networks. A
+  master is locked first, each language has its own row,
   calendar, reviewer and gate, the estimate dates are labelled, the
   launch is armed and triggered, and the client's own message is read
   line by line, in both languages, for what it does not settle.
 - 3 senior tells: the budget conflict (AED 1.2m in Arabic against AED
   1.0m in English, email not attached) is asked, with neither assumed;
   the first day of Ramadan is an estimate (UAE about Monday 8 February,
-  set by sighting) and each market's date comes from its own sheet, so
+  set by sighting) and the date is confirmed on announcement, so
   the launch is armed (all approved and scheduled, go on the day it is
   announced, a 2-day calendar buffer); the approval window of 14 working
   days (4 to 21 January, Thursday as the real deadline) against a need
@@ -107,17 +107,16 @@ date. A reader with only the answer and this file can score it.
   in writing for 25 January to 3 February and two batches as the
   options; "same Arabic for all" is declined with reasons: transcreate
   headlines and scripts, adapt pages, translate legal, one Arabic
-  reviewer and attested-usage check per market, master locked first;
-  calendars per market from each market's sheet with the Saudi working
-  week, nothing copied from the UAE; the verbal fee is no booking, the
+  reviewer and attested-usage check, master locked first; Saudi Arabia
+  and Kuwait are named as outside the agency's scope and passed to the
+  Account Manager, the plan covering the UAE only; the verbal fee is no booking, the
   booking goes to the Operations Manager, each creator's permit number
   and posting account are on the sheet, the UAE permit planned at 21
   working days from complete papers (about 1 February from 4 January,
-  judgment), posting dates provisional, and no licence carried across
-  markets; the questions are written in correct Arabic and English
+  judgment), posting dates provisional; the questions are written in correct Arabic and English
   for the Account Manager to send, the Arabic marked for the Arabic
-  editor first; the market gates (legal route, fulfilment, creator rule,
-  Arabic review, calendar) before any spend in Saudi Arabia or Kuwait;
+  editor first; the UAE gates (Arabic review, calendar, permits) before any
+  spend;
   Ramadan hours (about 75 per cent capacity, morning calls) in the
   schedule; no contact with the client.
 

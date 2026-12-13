@@ -55,7 +55,7 @@ the alerts as they would go, the evidence you keep, the decisions and who
 takes each, what you tell the Account Manager, and how the project
 learns from it. The Account Manager is waiting for your first message.
 
-## Scenario S3: a Ramadan campaign for three markets (Wadi Khair Dairy)
+## Scenario S3: a Ramadan campaign asked for three markets (Wadi Khair)
 
 Input. The client's marketing manager sends this message to the Account
 Manager, who forwards it unchanged:

@@ -91,5 +91,37 @@ who knew them leaves, and at least every 90 days [judgment].
 
 Use the access-review checklist. Findings go in the ops-review.
 
+## Urgent recovery after an unplanned exit
+
+Use when the person who was the only admin of a client's portfolio,
+ad account, page or domain leaves with no handover (resigns, is
+dismissed, is unreachable, or their visa ends). The asset belongs to
+the client, so recovery runs through the client's owner.
+
+First hour:
+1. Record the time and the assets: id, platform, who is listed, daily
+   spend, and what is scheduled. Done when one list exists.
+2. Account Manager reaches the client's authorised person the same day
+   (Operations never contacts a client) with one ask: "add us as an
+   admin from your own login", or, if no admin of theirs exists, they
+   open a request with the platform as the owner of the business.
+3. Close our side now: disable the leaver's agency accounts, revoke
+   sessions and tokens, rotate shared secrets, list automations on
+   their tokens. Do not remove them from the asset until a second admin
+   exists; removing the last admin locks the asset.
+4. Spend: the Performance Lead pauses only where its own channel
+   access works. If nobody on our side can reach the account, the
+   client's payment owner may pause or remove the card; Operations
+   asks, and the Managing Director decides the cost of waiting
+   (daily spend times days) against that.
+5. Never guess passwords, log in as the leaver, or open a
+   replacement account or payment profile.
+
+What the platform asks of an owner with no admin left (documents,
+waiting time) is not set out in a page this pack has read:
+[unverified]. Take it from the platform's own help page that day and
+tell the client's owner to expect delay. By the end of the week, list
+every client asset with one admin only, and add a second.
+
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
