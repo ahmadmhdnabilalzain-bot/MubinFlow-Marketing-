@@ -23,7 +23,7 @@ the sound designer; the caption files; the end-card artwork.
 1. Build the matrix as a table in the job: one row per file with
    platform, placement, ratio, size, length, rate, max size, caption
    rule. Done when every row cites its spec page.
-2. Write the spec JSON for each distinct row (see `scripts/specs/` for
+2. Write the spec JSON for each distinct row (see `scripts/spec-*.mjs` for
    the format). Done when the spec checker runs against a probe of the
    master without crashing.
 3. Make each length from the master: cut at the beat, add the end
@@ -58,11 +58,11 @@ test -s ad5s.json && echo probe saved
 ```
 
 ```text
-node scripts/check-probe-spec.mjs ad5s.json scripts/specs/social-9x16.json
+node scripts/check-probe-spec.mjs ad5s.json scripts/spec-social-9x16.mjs
 ```
 
 (Run the checker from `skills/ffmpeg` in the repository; its own tests
-cover the cases, `scripts/README.md` lists them. The 16:9 `ad5s.mp4`
+cover the cases, `scripts/readme.md` lists them. The 16:9 `ad5s.mp4`
 above prints FAIL lines for width, height and colour space: the file is
 16:9 and untagged, which is the checker doing its job.)
 

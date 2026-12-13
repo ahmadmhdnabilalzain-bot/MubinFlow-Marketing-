@@ -9,7 +9,8 @@ English on one screen, the mixed-direction faults, fonts, and why
 Arabic is written right to left, letters join and change shape by
 position, and numbers and Latin words run left to right inside an
 Arabic line. The renderer must shape the letters (HarfBuzz) and
-reorder them (FriBidi); libass does both [S33]. The `subtitles` filter
+reorder them (FriBidi); libass does both [S33]. Its API names two
+shaping levels, simple and complex [S41]. The `subtitles` filter
 accepts a `shaping` option and says the complex engine is required
 for correct Arabic and needs libass built with HarfBuzz [S2]. This
 build has libass, HarfBuzz and FriBidi (see the [test bench](test-bench.md)).

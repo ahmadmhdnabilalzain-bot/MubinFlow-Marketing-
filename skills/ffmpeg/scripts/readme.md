@@ -14,12 +14,12 @@ when the file passes, 1 when any field fails.
 
 ```text
 ffprobe -v error -show_format -show_streams -of json out.mp4 > out.json
-node check-probe-spec.mjs out.json specs/social-9x16.json
+node check-probe-spec.mjs out.json spec-social-9x16.mjs
 ```
 
 A spec has `video`, `audio` and `container` sections. A value is a
 scalar (must equal), an array (one of), `{min, max}` (a range) or a
-`max_` or `min_` key (a ceiling or floor). The two specs in `specs/`
+`max_` or `min_` key (a ceiling or floor). The two specs `spec-*.mjs`
 are examples built from the sizes in platform-specs and from
 encoding-prores-and-masters.md; write a new JSON for each row of a
 media plan, from the platform's own page, and cite the page in the

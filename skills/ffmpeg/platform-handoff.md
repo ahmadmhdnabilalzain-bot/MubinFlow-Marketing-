@@ -96,7 +96,7 @@ version (playbook-ad-versions.md).
 ## Checking before hand-off
 
 Run the spec checker on the probe of every file (see
-[scripts](scripts/README.md)); it prints each failing field against
+[scripts](scripts/readme.md)); it prints each failing field against
 the platform's spec file. Then judging-an-ffmpeg-output.md.
 
 ```sh

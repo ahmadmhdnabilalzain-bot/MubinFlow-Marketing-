@@ -141,5 +141,6 @@ rate conversion in a branch dropped or duplicated a frame.
 - Default: filter with re-encode; CRF 18 when more work follows.
 - Depart when: lossless join of same-encode segments: demuxer.
 - Trap: concatenating files with `cat` or the `concat:` protocol on
-  MP4: it produces a broken file. Only transport streams survive it
-  [S11].
+  MP4: it produces a broken file. The protocol joins the bytes of
+  the files (the docs call it a physical concatenation), so only
+  transport streams survive it [S11][S39].

@@ -65,7 +65,7 @@ The first command makes a stand-in output so the block runs on its own.
    sheets.md).
 9. File size and bit rate under the platform's ceilings
    (platform-handoff.md).
-10. The spec checker prints PASS (see [scripts](scripts/README.md)).
+10. The spec checker prints PASS (see [scripts](scripts/readme.md)).
 
 ## Which fault is which
 

@@ -6,8 +6,8 @@ Read for: putting music under a voice, summing tracks, panning and
 channel work, and the FFmpeg form of the sound designer's gap and
 ducking numbers.
 
-The levels come from the sound designer ([levels, ducking and
-bands](../sound-designer/frameworks/levels-ducking-and-bands.md));
+The levels come from the sound designer's levels sheet and from
+[mixing and loudness](../video-editing/mixing-and-loudness.md);
 this file is the commands and what each filter does.
 
 ## amix, amerge, join

@@ -16,7 +16,7 @@ jq -r '.streams[] | [.index,.codec_type,.codec_name] | @csv' probe.json
 It prints `0,"video","h264"` and `1,"audio","aac"`. `-of json` gives
 a parseable result; `csv=p=0`, `flat` and `default=nw=1` are the
 compact forms [S5]. The JSON feeds the spec checker in `scripts/`
-(see [scripts](scripts/README.md)).
+(see [scripts](scripts/readme.md)).
 
 Rule: probe every input before work and every output after it, and
 keep the JSON beside the file.

@@ -1,4 +1,5 @@
-{
+// Platform spec for check-probe-spec.mjs (a plain data object).
+export default {
   "name": "ProRes 422 HQ master at 1080p, from encoding-prores-and-masters",
   "video": {
     "codec": "prores",
@@ -15,4 +16,4 @@
   "container": {
     "format_contains": "mov"
   }
-}
+};

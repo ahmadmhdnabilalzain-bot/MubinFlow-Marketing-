@@ -1,10 +1,13 @@
 // Check an ffprobe JSON against a platform spec and print each failing
 // field. Usage: node check-probe-spec.mjs probe.json spec.json
+// spec: a .mjs file exporting a default object, or a .json file.
 // probe.json comes from: ffprobe -v error -show_format -show_streams
 //   -of json file.mp4 > probe.json
 // A spec value is a scalar (must equal), an array (one of), or
 // {min, max} (inclusive range; either end optional).
 import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 export function rate(text) {
   if (typeof text === 'number') return text;
@@ -102,8 +105,11 @@ if (process.argv[1] && process.argv[1].endsWith('check-probe-spec.mjs')) {
     console.error('usage: node check-probe-spec.mjs probe.json spec.json');
     process.exit(2);
   }
-  const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
-  const fails = checkProbe(read(probePath), read(specPath));
+  const probe = JSON.parse(fs.readFileSync(probePath, 'utf8'));
+  const spec = specPath.endsWith('.json')
+    ? JSON.parse(fs.readFileSync(specPath, 'utf8'))
+    : (await import(pathToFileURL(path.resolve(specPath)).href)).default;
+  const fails = checkProbe(probe, spec);
   console.log(format(fails));
   process.exit(fails.length ? 1 : 0);
 }

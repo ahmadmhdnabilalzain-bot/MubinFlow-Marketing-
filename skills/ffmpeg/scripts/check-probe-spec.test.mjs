@@ -1,10 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import { checkProbe, format, rate } from './check-probe-spec.mjs';
-
-const spec = JSON.parse(
-  fs.readFileSync(new URL('./specs/social-9x16.json', import.meta.url)));
+import spec from './spec-social-9x16.mjs';
 
 const good = {
   streams: [

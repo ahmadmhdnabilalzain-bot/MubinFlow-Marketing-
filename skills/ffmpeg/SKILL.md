@@ -33,7 +33,8 @@ when** (the conditions that make the default wrong) and the **Trap**
 (the failure that looks like success).
 
 Pointed to, never restated: loudness targets and mixing
-([sound-designer](../sound-designer/SKILL.md)); platform ceilings
+([video-editing](../video-editing/SKILL.md), and the sound designer's
+levels sheet); platform ceilings
 ([platform-specs](../platform-specs/SKILL.md)); the editly render
 route ([motion-design](../motion-design/SKILL.md)); Blender finishing
 ([blender](../blender/SKILL.md)); the quality bar
@@ -208,6 +209,6 @@ Playbooks:
   film is kept for the record or for later re-use.
 
 Scripts and sources:
-- [Scripts](scripts/README.md): read when you check a probe against a
+- [Scripts](scripts/readme.md): read when you check a probe against a
   platform spec or build a two-pass loudness command.
 - [Sources](sources.md): read when you need the page behind a fact.

@@ -5,13 +5,13 @@ Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
 Read for: bringing a file to a loudness target, measuring a file, and
 checking a delivery before hand-off.
 
-The targets are not set here. Read them from the sound designer's pack:
-[levels, ducking and
-bands](../sound-designer/frameworks/levels-ducking-and-bands.md)
-and, for broadcast and cinema, its [spatial and delivery
-formats](../sound-designer/frameworks/spatial-and-delivery-formats.md)
-and the destination's written spec. The pack's own rule applies:
-take a broadcast target from the destination's page, not from memory.
+The targets are not set here. Read them from the sound designer's levels
+sheet and from the shared [loudness
+standards](../video-editing/loudness-standards.md)
+and [mixing and loudness](../video-editing/mixing-and-loudness.md); for
+broadcast and cinema, take the number from the destination's written
+spec. The rule in those files applies: a broadcast target comes from
+the destination's page, never from memory.
 This file is how to hit and prove a target with FFmpeg.
 
 When you need X, read from the line of Y:
@@ -110,7 +110,7 @@ file says the same).
 
 `scripts/loudnorm-pass2.mjs` takes the first-pass JSON and prints the
 second-pass `ffmpeg` command, and refuses a silent input or a
-measurement it cannot use; see [scripts](scripts/README.md).
+measurement it cannot use; see [scripts](scripts/readme.md).
 
 ## ebur128 over time
 
