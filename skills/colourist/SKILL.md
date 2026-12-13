@@ -89,7 +89,9 @@ Playbooks (one per job):
   (grey card in frame, chart in frame, balance from the card).
 - [Skin and dress](playbooks/skin-and-dress.md):
   read when a person is on screen, or for mixed light, an LED
-  panel, green skin, one side of a face magenta.
+  panel, green skin, one side of a face magenta, or a request to make
+  someone lighter, match another person's tone, or the director
+  is away.
 - [Build a look](playbooks/build-a-look.md):
   read to turn a brand into a look.
 - [Deliver for platforms](playbooks/deliver-for-platforms.md):

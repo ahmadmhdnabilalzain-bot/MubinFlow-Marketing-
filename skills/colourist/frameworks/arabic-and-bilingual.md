@@ -90,10 +90,9 @@ reads it.
 1. Render the graded frame at delivery size (the title as the viewer
    gets it, after the plate and the grade).
 2. Run the OCR read-back and the shaping check (`arabic-check`), then
-   the model reader panel (`reader-panel`); see the Gulf reader's
-   [tools](../../gulf-reader/tools.md) for the readers' limits and
-   [attested usage](../../gulf-reader/frameworks/attested-usage.md)
-   for the wording.
+   the model reader panel (`reader-panel`); the Gulf reader's pack
+   (`skills/gulf-reader/tools.md`, `frameworks/attested-usage.md`)
+   holds the readers' limits and the wording check.
 3. Compare the text read back with the supplied copy, letter by
    letter, in order. Any mismatch, broken join or reversed order is
    an open item for the Film Editor or the maker of the type, never a

@@ -119,8 +119,24 @@ in `perShot`. The colour rendering of the light itself is
   no detail. Offer the least move that fixes it.
 - "Split the difference and sign it off": refused. A split is a
   note, not a decision. Status stays "in review"; the conflict goes
-  to the Creative Director; the decision to the client's authorised
-  user in the app.
+  to the Creative Director (or, when absent, the next in line below);
+  the decision to the client's authorised user in the app.
+- Every refusal carries parity numbers: the reading before, the
+  person's band, the least correction allowed, the reading after,
+  and the offer. A refusal with no numbers is an opinion.
+- Absence: when the Creative Director is away, nothing waits. Apply
+  the pack default (the least move inside the band), record the
+  refusal and the request in `perShot`, and put the open decision to
+  the Creative Director's next in line in the org chart: read
+  `org/org.json` for the Creative Director's `reportsTo` (today the
+  `managing-director` agent). Name the agent, not a person.
+- Worked case, invented: "match him to his cousin's tone", the
+  Director out. Before: luma 33, band 35 to 58, hue 124 (line 123).
+  The cousin reads 62, above his band. Least correction allowed: +2
+  to the floor of 35, inside the 6-point limit. After: 35. Refused:
+  the move to 62 (a different tone, not a correction). Offer: "I bring
+  him to the floor of his own band; I do not change his tone."
+  Recorded; open decision to the `managing-director` agent.
 - Record in `perShot`: person and MST, readings before and after,
   window size, move in points, the reason, who asked, the route.
 
