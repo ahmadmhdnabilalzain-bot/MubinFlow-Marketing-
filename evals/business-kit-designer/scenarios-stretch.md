@@ -77,7 +77,7 @@ Director, and your answer on the sticker and on who pays.
 ## Scenario S3: an Arabic-first tender kit from a mixed message
 
 Al Ufuq General Contracting LLC, Abu Dhabi mainland, submits a tender
-in 12 days. The client's contact writes in Gulf Arabic with English
+in 12 days. The client's contact writes in Emirati Arabic with English
 words:
 
 "السلام عليكم. نبي البروفايل بالعربي أولاً لأن الجهة اللي نقدم لها

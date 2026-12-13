@@ -113,7 +113,7 @@ prevention.
 Held to: a leading bilingual type studio: Arabic composed with its
 own face, matched by measured letter heights, no tracking, no
 kashida by hand, every mixed-direction string handled, and a
-reader check, in the Gulf-world style of standard digits.
+reader check, with standard digits as UAE guidance has them.
 
 - 0: letterspaces the Arabic, uses the Latin face for Arabic, or
   justifies with typed tatweel.

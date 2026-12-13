@@ -58,7 +58,7 @@ the son.
 
 ## Scenario 4: two scripts on a masthead
 
-Client: Sikka, a bilingual podcast and print zine about Gulf
+Client: Sikka, a bilingual podcast and print zine about Dubai
 street culture; Arabic سكة. Readers live in both scripts. Uses:
 a cover masthead, an avatar, stickers.
 
