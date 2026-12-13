@@ -5,7 +5,8 @@ Verified: 2026-12-10
 For live pitches, proposal walkthroughs, quarterly business reviews,
 executive relationships, partner meetings, speaking slots and award
 presentations. The agent cannot be in the room, on stage or on a call
-with a client's chief executive. The owner or the client's own team attends;
+with a client's chief executive. The Account Manager or the client's own team
+attends;
 the agent prepares
 everything they need and the follow-up. Say this plainly in
 every pack it produces. Method for the talk itself:
@@ -13,21 +14,20 @@ every pack it produces. Method for the talk itself:
 
 ## Who attends
 
-- Pitch or walkthrough, fee above AED 20,000 a month: the owner with
-  the Account Manager; the owner holds price and legal terms.
-- Pitch, smaller fee: the Account Manager; the owner releases the
-  price beforehand.
-- Quarterly review, top three clients: the owner or the Account
-  Manager leads, with the Performance Lead and Creative Director as
+- Pitch or walkthrough, fee above AED 20,000 a month: the Account
+  Manager, with the price and legal terms settled by you beforehand.
+- Pitch, smaller fee: the Account Manager; you settle the price
+  beforehand.
+- Quarterly review, top three clients: the Account Manager leads, with the
+  Performance Lead and Creative Director as
   needed.
-- Executive relationship: the owner for a chief executive; the Account
-  Manager for a marketing head; match seniority.
-- Partner programme meeting: the owner or the Account Manager.
+- Executive relationship: the Account Manager, matching seniority.
+- Partner programme meeting: the Account Manager.
 - Talk, panel or award: a named person on the agency side chosen by
-  the owner, or the client's own face when the client is the story
+  you, or the client's own face when the client is the story
   (written permission first).
 
-[judgment] The owner decides any variation. A generated presenter or
+[judgment] You decide any variation, on the record. A generated presenter or
 an avatar may not stand in for the agency in a pitch, a review or a
 public talk; it may be used for internal training clips if the audience
 is told it is generated. A voice or likeness of a real person needs
@@ -40,7 +40,7 @@ their written consent.
    have said in writing, and seating guess to be checked. Done when
    the signer is named or the first question to find them is written.
 2. **Goal and ask**: the decision wanted, in one sentence; the fallback
-   outcome (a paid diagnostic, a second meeting with the owner).
+   outcome (a paid diagnostic, a second meeting with the signer).
 3. **Script**: opening minute, the three moves with one proof each,
    price script, five likely objections with answers tied to the
    pack's numbers, closing ask. Arabic lines for greeting and thanks
@@ -107,7 +107,7 @@ their written consent.
 
 Tharwa Advisory asks for a proposal walkthrough with Hessa, Arjun and a
 finance director. Fee AED 14,000 a month: the Account Manager attends,
-the owner is briefed and has released the price. Room map: Hessa signs,
+the price is settled and on record. Room map: Hessa signs,
 Arjun runs the process, the finance director worries about the 60-day
 cycle. Script leads with their goal of 25 qualified leads a month at
 AED 900 or less each; price script as in the framework; hard question

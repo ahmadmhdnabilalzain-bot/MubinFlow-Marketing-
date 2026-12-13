@@ -39,8 +39,8 @@ Method: contribution if everything sells, against the media.
 2. Contribution at sell-out = units times that figure.
 3. Media needed to sell out = units times the planned cost per sale
    (the cost per order the plan itself states).
-4. Pass only if contribution at sell-out exceeds media by a margin the
-   owner sets (default: contribution at least 1.5 times media).
+4. Pass only if contribution at sell-out exceeds media by a margin you
+   set (default: contribution at least 1.5 times media).
 5. Ceiling on cost per result = contribution per unit; stop-loss:
    pause at 1.5 times the ceiling for 14 days, applied by the channel
    owner.

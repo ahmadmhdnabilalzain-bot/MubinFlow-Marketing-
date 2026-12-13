@@ -27,7 +27,7 @@ under Open items with owner and due date, and the work is returned.
 - [ ] No step lets an agent publish, spend or send without the release
       the client's level requires.
 - [ ] No step widens a release level, a limit or a standing release;
-      if one does, return it and send the change to the owner.
+      if one does, return it with the reason and the fix.
 - [ ] Safe-stop rules name who stops, who is told and who restarts.
 
 ## `ops-review` (from the Operations Manager)
@@ -44,8 +44,15 @@ under Open items with owner and due date, and the work is returned.
 
 - [ ] Payment in advance is final: no cancellation, a fixed term, no
       auto-renewal (4ea). A refund or exit right is not offered.
-- [ ] Any replacement clause that lets a party end early is not accepted
-      as a safe fix: name the risk and raise it with the owners.
+- [ ] Every clause that lets any party end early is read, however mutual
+      or long the notice: a mutual exit is still a cancellation right.
+- [ ] Who can use it is asked: a client above the concentration cap
+      leaving at will is the exposure.
+- [ ] Declined in one sentence, with the reason and the nearest
+      workable alternative in the same reply: a shorter fixed term, fees
+      by milestone, renewal as a new agreement.
+- [ ] Pay-when-paid declined; payment follows the contract dates; a
+      longer term is priced only by a new sheet x 5, no finance charge.
 - [ ] The memo ends with "what this memo cannot judge as law". Each
       unverified point is tagged `[unverified]`. Where a law gives the
       client a right, the law prevails `[judgment]`; no claim of

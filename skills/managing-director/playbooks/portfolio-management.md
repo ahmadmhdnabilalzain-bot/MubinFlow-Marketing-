@@ -47,11 +47,11 @@ contract end dates, pipeline.
 6. Track the new-logo rate apart from retained revenue, so growth in the
    dominant sector does not hide a thin pipeline elsewhere.
 
-Worked (fictional): fees AED 6.0m; property 3.3m (55%), gross profit
+Worked (fictional): fees AED 6.0m; hospitality 3.3m (55%), gross profit
 62% of the agency's total; trade shows 1.2m; retail 1.5m. Ceiling 40%,
-gross-profit limit 35%: both breached. Spine: property-adjacent
-residential services. Terms for property: net 30. Build order: retail
-first (trigger: two enquiries and a proof case), then logistics
+gross-profit limit 35%: both breached. Spine: hospitality-adjacent
+food and events services. Terms for hospitality: net 30. Build order:
+retail first (trigger: two enquiries and a proof case), then logistics
 (trigger: a retail result). New-logo rate reported apart. [judgment]
 
 ## When to part with a client
@@ -66,8 +66,8 @@ a written remedy plan:
 - more than 25% of senior hours for less than 10% of revenue. [judgment]
 
 Method: call the signer first, follow the contract's notice, hand over
-accounts and files within ten working days, keep the tone neutral, ask
-the owner to hear before notice goes out. Offer a referral to a better
+accounts and files within ten working days, keep the tone neutral, record
+the decision (four lines) before notice goes out. Offer a referral to a better
 fit if possible. Never exit mid-campaign without a safe stop date.
 
 ## Growth within accounts

@@ -7,7 +7,7 @@ Inputs: the Costing Analyst's cost sheet for the exact package,
 client brief and baseline, `proposal` draft; `change-order` when the
 Account Manager asks you to sign off a change to scope, price or dates.
 
-The price rule (owner): the Costing Analyst's total API cost for the
+The price rule (4ch): the Costing Analyst's total API cost for the
 exact package, times five, in AED, rounded up to the nearest AED 10.
 You quote it and set no margin of your own. Models and failure modes:
 [pricing models](../frameworks/pricing-models.md); agent packages:
@@ -41,7 +41,11 @@ You quote it and set no margin of your own. Models and failure modes:
 9. **Add the change clause.** A new sheet when a rate or the package
    changes, priced sheet x 5 and paid in advance. [judgment]
 10. **Sign off.** You sign non-standard terms; all else the Account
-    Manager issues from the catalogue. The owner decides the price move.
+    Manager issues from the catalogue. You settle the price move on a
+    new sheet and record the decision in four lines.
+11. **Price the services and the two all-in-one packages.** See the
+    section below. Done when each package is the sum of its services
+    at their own formulas, and campaign work is cost x 20.
 
 ## Decision points
 
@@ -58,7 +62,39 @@ You quote it and set no margin of your own. Models and failure modes:
   if the client will not discuss scope.
 - Work that is mainly a person's time (strategy, advice): ask the
   Costing Analyst for the sheet and take its total x 5; where the
-  sheet cannot cost it, say so to the owner. [judgment]
+  sheet cannot cost it, say so in the internal note. [judgment]
+
+## Services and the two all-in-one packages (4gq, 4gr)
+
+The catalogue lists scheduling as its own service: the agency posts a
+client's content through a posting-only Connect (no deeper rights),
+at the UAE peak times for each platform, priced at the API cost x 5. It
+sits between the content package (a zip; the agency does not post) and
+the campaigns package.
+
+Two packages sit above the services:
+- **All in one**: SEO, website, scheduling, content, campaigns.
+- **All in one plus full rework**: all in one, plus the logo and brand
+  identity (a full rebrand with social media). The largest offer.
+
+Rules for both:
+1. Each package is the sum of its services at their own formulas. No
+   bundle discount (4ch). Done when each service line shows its own
+   sheet date and multiplier.
+2. Campaign work (audit, build, launch, optimise, report) is cost
+   x 20 (4gr). Content the campaigns use stays x 5 where the agency
+   makes it.
+3. Ad spend is the client's own money on the client's own ad account
+   and never on the agency's invoice. Done when the invoice shows
+   none.
+4. Real-world work inside a package is charged as stated (a shoot is
+   the shooter's lines + 20%), not x 5.
+
+Worked (invented sheet totals, per month): SEO AED 600, website AED
+900, scheduling AED 70, content AED 1,100 are each x 5: 3,000 + 4,500 +
+350 + 5,500; campaign cost AED 400 x 20 = 8,000. All in one: AED
+21,350, ad spend excluded. All in one plus full rework adds the logo
+and identity sheet x 5 on top, itemised.
 
 ## Internal sheet
 
@@ -114,12 +150,11 @@ media; compare with the budget month by month.
 
 ### Equity for fees
 
-Never accept equity or revenue share in place of the fee as the
-agency's own decision. It is the owner's decision, recommended
-against at this level: it brings no cash, no control and a value
-nobody can state. Claim no value for it. If the owner wishes to
-consider it, a sheet-times-five base fee remains and the equity is
-a separate, lawyer-drafted matter.
+Never accept equity or revenue share in place of the fee. You decline
+and record it: it brings no cash, no control and a value nobody can
+state. Claim no value for it. The nearest workable alternative is the
+sheet-times-five base fee; if the client still wants equity involved,
+it is a separate, lawyer-drafted matter outside the fee.
 
 ### Food and health claims at small scale
 

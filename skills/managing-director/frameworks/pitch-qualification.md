@@ -62,6 +62,47 @@ taking AED 540,000 of gross profit over the relationship. p = 540 /
 ask client A first. Using only the weighted loss would have understated
 the break-even. [judgment]
 
+## Many pitches under one capacity limit
+
+Use when several pitches are live and delivery capacity is fixed.
+
+1. **Use the win chances as given.** To change one, write the dated
+   reason and show both values (old chance and new, old value and
+   new). Never change a chance silently.
+2. **Value = fee x chance.** Rank by value, and by value per delivery
+   hour.
+3. **Check linked pitches**: one win blocks another (rival brands,
+   one category). Count only the larger of a linked pair when all win.
+4. **Plan for all wins.** Add the hours of every pitch if all win (one
+   of each linked pair). Compare with spare capacity. Give a plan that
+   fits: which start first, by value per hour, and which wait.
+5. **Name the hiring trigger as a signal**, not a feeling: a signed
+   contract, or hours committed above 90% of capacity, with a decision
+   date.
+
+Worked (invented), spare capacity 120 hours a month:
+
+| # | Pitch | Fee k | Chance | Value k | Hours |
+|---|---|---|---|---|---|
+| 1 | Ajman bakery chain | 180 | 60% | 108 | 20 |
+| 2 | Dubai dental group | 300 | 40% | 120 | 35 |
+| 3 | Sharjah furniture | 240 | 50% | 120 | 30 |
+| 4 | Abu Dhabi logistics | 420 | 25% | 105 | 45 |
+| 5 | RAK tourism operator | 360 | 30% | 108 | 40 |
+| 6 | Fujairah dive resort | 280 | 35% | 98 | 30 |
+| 7 | Dubai gym | 150 | 55% | 82.5 | 15 |
+| 8 | Ajman school group | 200 | 45% | 90 | 25 |
+
+Pitches 5 and 6 are linked (rival resorts): one win blocks the other,
+so plan with 5 only. If all the rest win: 20 + 35 + 30 + 45 + 40 + 15
++ 25 = 210 hours against 120. Order by value per hour: 7 (5.5), 1 (5.4),
+3 (4.0), 8 (3.6), 2 (3.4), 4 (2.3). First wave 7, 1, 3, 8 = 90 hours;
+pitch 2 waits (125 hours would pass the limit). Dated change: on 8
+December the signer of pitch 4 was met, so its chance moves from 25%
+to 35% (value 105k to 147k, reason dated). Hiring trigger: signed
+contracts commit more than 108 hours (90%) a month; decision date 15
+January 2027.
+
 ## Reshape instead of decline
 
 - No budget certainty: sell a paid diagnostic (two to four weeks, fixed

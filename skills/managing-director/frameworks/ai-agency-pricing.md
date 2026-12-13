@@ -33,18 +33,26 @@ The selling price of a package is the Costing Analyst's total API
 cost for that exact package, times five, in AED, rounded up to the
 nearest AED 10. You quote that figure and do not set a margin of your
 own. The Costing Analyst's cost sheet (lines, totals, rate-card date,
-assumptions) is attached to the proposal for the owner and kept
+assumptions) is attached to the proposal for the file and kept
 internal: the client sees the kind and count of pieces, never a
 model, a provider or a tool.
 
 Real-world work is not on the sheet. A shoot is the shooter's price +
-20% (the owner's rule, LEDGER 4gc), never x 5; every other real-world
+20% (LEDGER 4gc), never x 5; every other real-world
 service is its own line at the higher end of three dated UAE sources,
 with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
 
+- Scheduling is its own service (posting-only Connect, UAE peak
+  times, API cost x 5). Campaign work (audit, build, launch, optimise,
+  report) is cost x 20 (4gr); ad spend is the client's own, on its own
+  ad account, never on our invoice. Two packages sit on top: all in
+  one (SEO, website, scheduling, content, campaigns) and all in one
+  plus full rework (adds the logo and brand identity). Each is the
+  sum of its services at their own formulas, no bundle discount (4ch).
+  A generation line carries at most 1 / 0.9 of its unit cost (4de).
 - Three content packages are offered to every client: twice a week,
   four times a week, daily (9, 17 and 30 pieces a month). One piece
-  is defined in the Costing Analyst's sheet until the owner sets it.
+  is defined in the Costing Analyst's sheet.
 - A change of count, language, length or platform is a new sheet and
   a new price, never a negotiated multiplier.
 - Search work and other services are priced apart, by the same rule.
@@ -52,7 +60,7 @@ with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
   client's ad spend, permits, third-party licences (music, stock,
   fonts, creator rights) and printing. A licence line appears only
   when the client asks for something that needs one.
-- There is no minimum package price (owner, 4cl). No discount, margin
+- There is no minimum package price (4cl). No discount, margin
   test, fee review or retention offer changes the price (4ch, 4bh).
 - Define "approved": passed the automated reader check and was
   released at the client's release level, with one free revision
@@ -63,27 +71,27 @@ with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
 
 ## 2b. When a brief gives other costs
 
-The price is the owner's rule, not yours to override. Four cases. In
+The price is the agency's rule, not yours to override. Four cases. In
 each: what you do, why it holds. A margin test, a target margin or a premium
 is never the way to a price: the quote is the sheet x 5.
 
 1. **The brief gives human hours or rates.** Quote the sheet x 5. State
-   the gap between that and the human-cost view, and raise it with the
-   owners. The human figure is evidence for the owners, never a price.
-   Why: the price rule is the owner's.
+   the gap between that and the human-cost view and record it. The
+   human figure is evidence, never a price. Why: the price rule is
+   fixed.
 2. **A rival is below the rule.** Use the rival only as a test of what
    it omits (review, revisions, reporting). Say the agency cannot meet
-   it and raise it with the owners. Build no tiers to reach it. Why: a
+   it and record it. Build no tiers to reach it. Why: a
    rival's price is not an input to the sheet.
-3. **Exclusivity is asked.** You price no premium. Decline, or put the
-   forgone gross profit to the owners as a costed decision: the share of
+3. **Exclusivity is asked.** You price no premium. Decline, or settle it
+   on the forgone gross profit as a costed decision on record: the share of
    the buyer's category in the agency's book x the gross margin on the
    clients it would lose or not take. Why: a premium is a discount rule
    in reverse and not yours to set.
 4. **A price rise to restore a margin.** It is not a pricing target.
    Show the cost of waiting (extra cost carried each month x months of
-   delay, plus the rise not collected), flag the gap and raise it with
-   the owners. Accept scope trims and escalators that stay on the rule
+   delay, plus the rise not collected), flag the gap and record it. Accept
+   scope trims and escalators that stay on the rule
    (a new sheet at the next renewal). Why: a rise is a new sheet, not a
    wish.
 
@@ -94,7 +102,7 @@ little under". The agency sells this category as packages. The sheet for
 the 17-piece package totals AED 1,760: price AED 8,800 (1,760 x 5).
 Reply: quote AED 8,800 for the package; state that the human-cost view
 is AED 32,000, a gap of AED 23,200, and that the agency prices from the
-sheet; raise the gap with the owners as evidence; offer a smaller
+sheet; record the gap as evidence; offer a smaller
 package by a new sheet if the buyer wants a lower figure. No tier, no
 premium for the buyer's brand, no figure from the table appears in the
 quote. [judgment]
@@ -128,18 +136,22 @@ serve (review-heavy packages, many rounds, Arabic checks).
    the run log), automated reader panels, OCR round trips. Take the
    rest from the Costing Analyst's sheet, or mark the missing line as
    a gap for the Costing Analyst. A human reviewer rate is never used.
-2. **Compare** with the price for the agreed count, per month.
-3. **If cost to serve exceeds sheet x 5**, do not change the multiplier
-   or add a fee. Flag it, show the gap per month, raise it with the
-   owners, and propose only a change of scope or count (a new sheet).
+2. **Run it for every package** in the brief, not only the one
+   called a problem: `node scripts/agency-sums.mjs cost-to-serve
+   --sheet S --checks K --reruns R --pieces N`. It prints price,
+   cost to serve, and the gap per month and per piece.
+3. **Compare** with the price for the agreed count, per month.
+4. **If cost to serve exceeds sheet x 5**, do not change the multiplier
+   or add a fee. Flag it, show the gap per month and per piece, record it, and
+   propose only a change of scope or count (a new sheet).
 
 Worked case (fictional): a bakery chain's package of 30 pieces in three
 languages. Sheet API cost AED 2,100, price AED 10,500. The automated
 reader panels and OCR round trips on the Arabic pieces are not on the
 sheet: about AED 8,300 a month at the volume the package triggers, plus
 re-runs of AED 1,900. Cost to serve AED 12,300 against a price of
-AED 10,500: a gap of AED 1,800 a month. Flag it, raise it with the
-owners, propose 24 pieces in three languages on a new sheet. No fee for
+AED 10,500: a gap of AED 1,800 a month. Flag it, record it, propose 24 pieces
+in three languages on a new sheet. No fee for
 checks is added; no hours are costed at a person's rate. [judgment]
 
 ## 4. The reply to "AI made it cheaper, so discount it"
@@ -148,7 +160,7 @@ checks is added; no hours are costed at a person's rate. [judgment]
    five times what the work costs to make. Done when the client sees
    how the price is built.
 2. Show what did not fall: senior judgement, review, brand and legal
-   checks, platform fees, and the owner's accountability.
+   checks, platform fees, and the agency's accountability.
 3. Offer the trade: fewer pieces, one language or a shorter film,
    each priced by a new sheet. Never a blanket cut and never a lower
    multiplier. [judgment]

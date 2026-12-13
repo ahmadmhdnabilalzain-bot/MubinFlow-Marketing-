@@ -21,7 +21,7 @@ the scope as written, [pitch qualification](
 2. **Obey the contact rule.** Where procurement is the only permitted
    contact, every question, courtesy call and introduction goes
    through it. Contact with anyone else, even a friendly one, can
-   disqualify the bid. Do not ask the owner's network to "put a word
+   disqualify the bid. Do not ask anyone's network to "put a word
    in". Done when the log shows procurement as the only recipient.
 3. **Qualify on the invitation as written.** Run the eight gates. A
    fail on gate 3, 6 or 7 means decline or reshape. A government-
@@ -56,11 +56,12 @@ the scope as written, [pitch qualification](
 8. **Table every term** with position and fall-back ([proposal anatomy](
    ../frameworks/proposal-and-sow-anatomy.md), contract fall-backs).
    Done when no term is left as "to discuss".
-9. **Decide: bid, reshape or decline.** Prepare the owner's note. You
-   do not submit; the owner decides any price, term or submission. Done
-   when the note has a recommendation and the deadline.
-10. **Prepare the oral round.** The owner and the Account Manager
-    attend; the agent briefs them and cannot be in the room ([rooms](
+9. **Decide: bid, reshape or decline.** Settle it and write the
+   four-line decision record. You do not submit; the client's own
+   portal or signer does. Done when the record has the decision and the
+   deadline.
+10. **Prepare the oral round.** The Account Manager attends; the agent briefs
+    them and cannot be in the room ([rooms](
     rooms-and-representation.md)). Done when the brief is filed a day
     ahead.
 
@@ -98,13 +99,13 @@ float (see [media money](
 ## Quality gate
 
 Procurement log clean; eight gates filled; scoring read as price;
-terms table complete; owner note written; nothing promised outside
+terms table complete; decision record written; nothing promised outside
 the sheet.
 
 ## Output
 
 A qualification record, a decision, a terms table, a reply of at most
-250 words to procurement, and a one-page note for the owner.
+250 words to procurement, and a one-page decision record.
 
 ## Failure modes
 

@@ -54,16 +54,18 @@ bank account unless counsel has set up a client-money arrangement.
 | Agency buys as principal | Yes | Only if disclosed |
 
 Exception rule: use the third row only for clients with a clean payment
-record and a written cap of one month's media; you sign off, and the
-owner releases it. Principal buying needs the client to opt in on
+record and a written cap of one month's media; you sign off and
+record the decision. Principal buying needs the client to opt in on
 paper. The client should always know whether the agency acts as agent
 or principal; the ANA's 2026 guidance says the same [S49].
 
 ## Rebates, mark-ups and disclosure
 
 - If any platform, vendor or publisher pays the agency anything linked
-  to a client's spend, pass it on or agree its use in writing before
-  the client signs. [judgment]
+  to a client's spend, pass it on or credit it to the client, even with
+  the client's consent. Keeping it breaks at-cost. When a model needs
+  that money to close a profit gap, say the gap cannot close that way
+  and choose scope or cost actions instead. [judgment]
 - Never invoice a platform cost above what the platform charged, unless
   the contract names principal buying and the mark-up.
 - Show fees and media on separate lines in proposals, invoices and
@@ -92,7 +94,7 @@ costs AED 800,000 a year, more than a 4% fee on AED 24m of media
 earns after cost. Answer: client-owned accounts paid direct, or
 pre-funded monthly; never agency cash.
 
-If the owner insists on credit, set a written cap of one month's
+If the client insists on credit, set a written cap of one month's
 media (the exception row above), a stop on spend at 30 days overdue,
 and a guarantee or deposit. Price the cost of float into the fee as
 a separate line, never inside the multiplier.
@@ -109,8 +111,7 @@ Fields, one line each:
 - Linked to which client's spend: client and period.
 - Basis and rate: per cent, or fixed AED.
 - Amount received to date: AED.
-- Treatment agreed in writing: passed on, credited, or kept by
-  agreement.
+- Treatment, in writing: passed on or credited. Never kept.
 - Date the client was told.
 - Signed by: the client's authorised user.
 
@@ -119,7 +120,7 @@ concerns [S68].
 
 Rules: platform credits given to the agency's account for a
 client's spend are the client's unless the contract says otherwise;
-agency-held rebates need the client's written opt-in; an audit right
+a rebate is never kept or split, even by agreement; an audit right
 for the client on this form is offered, not resisted. Stating the
 treatment later than the money arrives is a disclosure failure.
 
