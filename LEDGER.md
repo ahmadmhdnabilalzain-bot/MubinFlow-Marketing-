@@ -4224,3 +4224,13 @@ The owner's words are in
   against top-tier sites, not against generic AI output. The lead's
   build team wires them into the app. Nothing goes live under the
   brand until the owner approves it.
+
+### 4gh. The trade licence is for the invoice (owner, 13 Dec)
+
+- **Owner**: the client's trade licence is taken to issue a proper
+  invoice, nothing more. It is not used to reject what a client asks.
+- **Lead's reading (technical)**: the licence gives the invoice and
+  the quotation the client's legal name, address, licence number and
+  TRN where registered. A request is declined only by an agency rule
+  (claims, guarantees, consent, the never-list), never because it
+  falls outside the licensed activity.
