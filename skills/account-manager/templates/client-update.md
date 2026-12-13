@@ -82,3 +82,22 @@ unmet). A stream with no news says so. Each line names the approver
 for that stream. Below the table: money position (spent, committed,
 open), approvals due this week, risks. Never claim that anything is
 compliant or approved unless the approver's reference is on file.
+
+## Variant: correction notice
+
+Use when a figure or statement we sent was wrong ("our report was wrong").
+Send the same day we know, as its own message, before anything else.
+
+1. What was wrong: one sentence, plain, with the document and date.
+2. The corrected figure, with its source and the date it was read.
+3. What changed for the client: any decision, spend or date that used the
+   wrong figure, and what we do about it.
+4. What we check from now: a named check, its owner and its start date.
+No blame, no credit, no discount; the remedy is the correction and the check.
+
+Worked case (invented): "Correction: the 2027-02-04 report gave 412 leads
+for January. The correct figure is 321 (source: the client's CRM export of
+2027-02-04, 14:10); a duplicate form feed counted 91 twice. For you: the
+stock plan built on 412 should use 321; we have re-run the cost per lead,
+now AED 38, not AED 29. From 2027-02-05 an automated duplicate check runs
+before every report; owner: marketing-analyst."

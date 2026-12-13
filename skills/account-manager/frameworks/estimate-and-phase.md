@@ -4,11 +4,18 @@ Verified: 2026-12-10.
 
 ## When to use, and when not
 
-When pricing a new scope, a change order, a proposal or a plan for a
+When sizing a new scope, a change order, a proposal or a plan for a
 launch, and when work will not fit the time or the team. The project-
 manager pack owns the plan and the resource calendar; the specialists
-own their hours; the Managing Director sets the rate card and the price.
+own their hours; the costing analyst's sheet sets the price.
 You own the estimate you give the client and the phasing you propose.
+
+## Price rule
+
+The price is the costing analyst's cost sheet x 5 (4ch). Hours are a
+delivery plan only: they size capacity and phases, never the price; do
+not compare an effective hourly rate with the rate card, and do not take
+a loss against a card to the Managing Director as a pricing question.
 
 ## Principles
 
@@ -28,16 +35,15 @@ You own the estimate you give the client and the phasing you propose.
 3. **Add the invisible hours**: project management and account time
    (10 to 15 per cent), the one free revision of clear feedback,
    approvals waiting, and client-owned inputs [judgment]. Never zero.
-4. **Price from the rate card** (hours x rate), then compare with the
-   fee: an effective rate below the card by more than 15 per cent is a
-   loss to raise with the Managing Director [judgment].
+4. **Send the hours to the costing analyst**; the price comes from the
+   sheet (x 5, AED, no discount). Never multiply hours by a rate.
 5. **Check capacity**: the Project Manager shows who is free, in which
    weeks. A bottleneck is the person whose hours exceed 85 per cent in a
    week; resolve by moving, phasing or a swap.
 6. **Phase**: Phase 1 (minimum viable): what proves the goal at the least
    cost and time, with a measure and a decision date. Phase 2: what to
    add if the measure is met. Phase 3: the later releases. Each phase
-   has its own price, its own acceptance and a decision gate.
+   has its own sheet price, its own acceptance and a decision gate.
 7. **Write assumptions and exclusions** with the estimate; changes move
    the number through a [change order](../playbooks/scope-change.md).
 8. **Review after delivery**: actual against estimate per task; update

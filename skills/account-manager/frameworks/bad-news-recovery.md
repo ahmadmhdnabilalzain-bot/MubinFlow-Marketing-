@@ -87,10 +87,9 @@ two), stock left 36.
 - Honour one unit per order: 187 x 160 = AED 29,920 below list;
   187 x 67 = AED 12,529 below cost; 27 units are refused or
   re-offered.
-- Cancel and refund with an apology: no price gap; the cost is a
-  voucher or goodwill (name its face value and the cost to the
-  client) and the risk of public anger; counsel is asked first about
-  cancelling paid orders.
+- Cancel and refund with an apology: no price gap; the cost is
+  the cost sheet's, not a voucher, and the risk of public anger; counsel
+  is asked first about cancelling paid orders.
 - Stock still on sale: each further unit sold at AED 89 loses AED 67
   against cost, so the client corrects the checkout now.
 
@@ -107,14 +106,13 @@ hours before the Social Media Manager caught it.
 - Call at 14:05: "A price error ran on the gift-set ad from 10:00 to 14:00. We
   paused it at 14:02. 31 orders arrived at the wrong price, AED 1,240
   under-recovered. Options: honour all 31 orders, or contact buyers. I recommend
-  honouring; we will cover the difference as credit on next month's invoice,
-  subject to approval. Prevention: a second-person price check on every offer ad
-  from today."
+  honouring; the fix is the correction and no credit is offered.
+  Prevention: an automated price check on every offer ad from today."
 - Written recap by 15:00; follow-ups on day 7 and day 30.
 
 ## Failure modes
 
 - Hiding behind detail. Detect: the client asks "so what happened?".
 - Blame in writing. Detect: a colleague's name in the email.
-- Overcompensating from panic. Detect: credit with no sign-off.
+- Overcompensating from panic. Detect: any credit, voucher or free work offered.
 - No prevention step. Detect: the same error in 60 days.

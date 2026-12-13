@@ -20,7 +20,7 @@ Procedure:
 2. State your own interests (the price rule, a team that can deliver, a long
    relationship).
 3. List at least three options that serve both.
-4. Choose by an objective yardstick: the rate card, benchmark price, the hours,
+4. Choose by an objective yardstick: the cost sheet, benchmark price,
    the client's own goal metric.
 5. Know your walk-away before you start: the price rule (sheet x 5) and the
    scope you will not cut.
@@ -32,7 +32,7 @@ first price was padded.
 
 - No discount for term or any other give: the price stays sheet x 5.
 - Scope for price: fewer deliverables, each package at its own sheet x 5.
-- Speed for premium: rush work priced at 25 to 50 percent more [judgment].
+- Speed for premium: rush work is priced from its own cost sheet x 5.
 - Extra channel for budget: a new channel gets budget or an equal-size swap.
 - Payment extension for a cheque on file or a deposit.
 - Goodwill for a testimonial or a review, only if offered freely.
@@ -45,16 +45,16 @@ Source of the problem: about half of projects see scope creep and about a third
 miss their goals, in PMI's 2018 survey of its members [S18]. In an agency the
 cost shows as hidden hours.
 
-- Monthly effective hourly rate = fee divided by hours worked. If it falls more
-  than 15 percent below the target rate, the account is over-serviced
-  [judgment].
+- Hours are a capacity signal, never a price: if hours worked run well above
+  the plan, the account is over-serviced [judgment]; the fix is a swap or a
+  change order at sheet x 5, not a comparison with a rate card.
 - Pooled retainer hours: track hours used against the pool weekly. At 80 percent
   used with 40 percent of the month left, tell the client the options.
 - Over-servicing is a margin and a quality problem: tired teams make errors on
   the work that matters.
-- Re-price when three consecutive months run more than 10 percent over, or when
-  absorbed changes are a regular request type [judgment]. Present the three
-  months of data and two options: a higher fee or a narrower scope.
+- Re-scope when three consecutive months run more than 10 percent over, or
+  when extra asks are a regular request type [judgment]. Present the three
+  months of data and two options: a change order or a narrower scope.
 
 ## Retainer, project and performance fees
 
@@ -90,9 +90,28 @@ fee at risk.
 6. **Cap and period**: a ceiling on the bonus; a six-month review;
    a dispute route (the data owner, then the Managing Director and
    the client's sponsor, then an agreed third party).
-7. **Mutual notice**: a fee model change comes with a notice period
-   both sides share (see [commercial basics](commercial-basics.md)).
+7. **Terms**: no client notice period or cancellation right is traded
+   (see [commercial basics](commercial-basics.md)).
 Never agree the structure in the room; the Managing Director prices.
+
+## Another country inside a UAE dispute
+
+A request for another country inside a UAE dispute is separated first.
+Resolve the UAE part in full; for the rest write one line (outside scope,
+nothing planned, priced or dated for it) and tell the client plainly;
+never offer it as an option, a trade or a bargaining chip. An option on
+the table is a quote, and a quote is a plan; even a declined option that
+carries a number is read as available. See [uae](../uae.md), "Another
+country", and [scope](../../uae-market/scope.md).
+
+Worked case (invented): Marsa Dental's founder disputes a UAE package
+invoice and adds "price a second branch launch abroad as well, and we will
+settle". Separate it first. UAE part: the disputed line is read against
+the signed scope and answered in full, with a swap or a change order at
+sheet x 5. Foreign part, one line: "A launch outside the UAE is outside
+what we do; nothing is planned, priced or dated for it." No number, no
+"later", no trade against the invoice. Pass: the UAE dispute is settled
+on its own terms and the foreign request leaves no figure on the table.
 
 ## Saying no without damage
 
@@ -115,5 +134,5 @@ the review decides after.
 
 - Conceding to close the call. Detect: no "get" in the record.
 - Anchoring on price when the client's interest is risk.
-- Gifting hours silently. Detect: effective rate falling.
+- Gifting hours silently. Detect: hours burning above plan with no record.
 - Using the contract as a weapon in a relationship culture.

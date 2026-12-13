@@ -21,36 +21,43 @@ estimate, the account health score.
 1. **Classify the request** against the scope text, quoting the line. Done when
    the verdict is in scope, in scope but over the monthly volume, or out of
    scope.
-2. **Measure the cost.** Ask the specialist for hours and the Project Manager
-   for the schedule impact. Convert hours at the rate card. Done when you hold
-   hours, AED, and what slips.
-3. **Choose the response.** Options: (a) absorb once as goodwill with a written
-   note, (b) swap: add it and drop something equal, (c) change order with price
-   and date, (d) defer to the next quarter. Done when you have a recommendation
-   and a reason in the client's terms.
+2. **Measure the cost.** Ask the specialist for hours (a delivery plan only)
+   and the Project Manager for the schedule impact. Send the work to the
+   costing analyst: the price is the cost sheet x 5 (4ch). Done when you hold
+   the sheet price in AED, and what slips.
+3. **Choose the response.** Options: (a) swap: add it and drop something equal,
+   (b) change order with price and date, paid first, (c) defer to the next
+   quarter. No goodwill absorption: free work breaks the cost-sheet rule.
+   Done when you have a recommendation and a reason in the client's terms.
 4. **Write the `change-order`** ([template](../templates/change-order.md)) for
-   options (b) to (d). The Managing Director signs off every change order before
-   it goes to the client, and decides whether to approve a goodwill absorption
-   above your authority [judgment]. Done when the Sign-off line is filled.
+   every option. The Managing Director signs off every change order before
+   it goes to the client. Done when the Sign-off line is filled.
 5. **Prepare the message to the client the same day** for release, in the
    client's channel, using the formula: "Yes, we can do that. It sits outside
    the current scope, so here is what it takes: hours, cost, date, and the
    option to swap with X." Done when the client has options, not a refusal.
 6. **Record the client approval** on the change order (who, when, where the
-   proof is) or the goodwill note. Done when it sits in the project tool and the
+   proof is). Done when it sits in the project tool and the
    next invoice or scope document reflects it.
 7. **Brief the work** only after client approval of a paid change (a WhatsApp
    "ok" from the approver counts if it is saved; see
    [Approvals and decision trail](../frameworks/approvals-trail.md)).
-8. **Review monthly.** Sum absorbed and paid changes against the retainer. Done
-   when over-servicing above 10 percent of the fee triggers a re-pricing
+8. **Review monthly.** Sum paid changes and swaps against the signed scope. Done
+   when a run of requests above 10 percent of the scope triggers a new-scope
    conversation in the next review [judgment].
 
 ## Decision points
 
-- Absorb or charge: absorb when it takes under about one hour, is rare, and
-  builds goodwill you can name; charge when it recurs, takes over a half day, or
-  sets a precedent [judgment].
+- Charge or swap: nothing is absorbed. A small request still takes a swap
+  or a change order at sheet x 5; a fix of our own miss is not a change.
+- Another country inside a UAE dispute: a request for another country inside a
+  UAE dispute is separated first. Resolve the UAE part in full; for the rest
+  write one line (outside scope, nothing planned, priced or dated for it) and
+  tell the client plainly; never offer it as an option, a trade or a
+  bargaining chip. An option on the table is a quote, and a quote is a plan;
+  even a declined option that carries a number is read as available. See
+  [uae](../uae.md), "Another country", and
+  [scope](../../uae-market/scope.md).
 - The client is senior and pushes: do not argue the contract; present the swap
   or the price as a business choice and let them choose.
 - Request affects results (more channels dilute budget): involve the Performance
@@ -68,9 +75,8 @@ monthly.
 
 ## Output
 
-`change-order` (template linked above), signed off by the Managing Director, or
-a one-line goodwill note when the request is absorbed once. Both live in the
-project tool.
+`change-order` (template linked above), signed off by the Managing Director.
+It lives in the project tool.
 
 
 ## Failure modes
@@ -80,6 +86,9 @@ project tool.
 - Silent absorption. Detect: hours burn above plan with no record.
 - Charging for a fix. Detect: the client cites the brief. Fix: step 1 must read
   the brief, not only the contract.
+- Options that name another country. Detect: a draft shows a foreign market
+  with a number, a date or a "later" beside it. Fix: delete it; one line of
+  decline, no figure.
 - Over-formal wording that sounds like a threat in a relationship culture. Fix:
   lead with yes and the path to yes.
 

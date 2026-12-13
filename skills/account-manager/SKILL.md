@@ -40,8 +40,16 @@ Open the file the client's words point to, and read it to its end:
   [content types and disclosure](../compliance/content-types-and-disclosure.md)
 - "they sent us the logins", "took over from another agency", "paid on
   their card": [inherited account](playbooks/inherited-account-and-billing.md)
-- "our mistake", "wrong offer", "third round", "two bosses disagree",
+- "our mistake", "wrong offer", "another round", "two bosses disagree",
   "we want 60 a month": [senior method](frameworks/senior-method.md)
+- "is the Arabic right", "my cousin says it sounds odd", "can a native check
+  it": [bilingual memo](frameworks/bilingual-memo.md), "A line the client
+  disputes"
+- "two ideas", "the client cannot choose", "decide by tomorrow":
+  [two ideas, one day](playbooks/feedback-rounds.md)
+- "our report was wrong", "short note to the MD": [escalation](
+  templates/escalation.md) and [client-update](templates/client-update.md),
+  "Correction notice"
 - "approvals are very quick", "all green": [account health](
   frameworks/account-health-metrics.md), "A signal that looks good"
 
@@ -91,8 +99,9 @@ Open the file the client's words point to, and read it to its end:
 ## Escalate to
 Managing Director: the thresholds in the
 [escalation playbook](playbooks/escalation-talks.md), any threat to leave.
-Project Manager: timeline slips. Creative Director: a dispute after two rounds.
-Performance Lead or Marketing Analyst: result or measurement disputes.
+Project Manager: timeline slips. Creative Director: a dispute after the
+free revision. Performance Lead or Marketing Analyst: result or
+measurement disputes.
 
 ## Router
 
@@ -103,8 +112,11 @@ Playbooks:
 - [Weekly update](playbooks/weekly-meeting.md): read for the weekly update.
 - [Present strategy](playbooks/present-strategy.md): read to win client
   approval.
-- [Feedback and revisions](playbooks/feedback-rounds.md): read on feedback.
-- [Scope and change control](playbooks/scope-change.md): read for extra asks.
+- [Feedback and revisions](playbooks/feedback-rounds.md): read on feedback,
+  the one free revision, and "Two ideas, one day".
+- [Scope and change control](playbooks/scope-change.md): read for extra asks;
+  a request for another country goes to [uae](uae.md), "Another country",
+  and [scope](../uae-market/scope.md): one line of decline, no option.
 - [Standalone service orders](playbooks/standalone-service-orders.md): read
   for an inquiry, the terms, the payment and the one revision.
 - [Monthly report review](playbooks/monthly-report.md): read for a report.
@@ -160,7 +172,8 @@ Frameworks:
   two instructions or work back from a target.
 - [Bilingual memo](frameworks/bilingual-memo.md): read for a first line,
   headline or update for a senior on a phone, and for an Arabic and
-  English decision memo or recap.
+  English decision memo or recap. No person is used as a reader: see
+  "A line the client disputes".
 - [Estimate and phase](frameworks/estimate-and-phase.md): read to size, price
   from hours or split work into phases.
 - [Account financials](frameworks/account-financials.md): read monthly for

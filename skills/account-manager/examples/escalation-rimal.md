@@ -41,22 +41,22 @@ phone call to Layla. Written recap: sent 2026-11-10 13:45 by email.
 
 ## Options
 
-- a) Credit AED 2,950 (the wasted spend) and a free pre-launch check to Eid.
-  Cost: AED 2,950. Risk: may feel small. Effect on the client: partial recovery
-  of the loss. Effect on the team: one extra check a day to Eid.
-- b) Credit AED 6,200 (wasted spend plus a month of the optimisation fee
-  component) and the check. Cost: AED 6,200. Risk: sets a precedent. Effect on
-  the client: signals ownership. Effect on the team: the same extra check.
-- c) No credit; process fix only. Cost: AED 0. Risk: high chance of losing the
-  account. Effect on the client: feels unheard. Effect on the team: no extra
-  work, and morale cost if the account leaves.
+- a) Fix, plus an automated final-URL check before every launch to Eid.
+  Cost: 20 minutes of team time a day. Risk: may feel small. Effect on the
+  client: the error cannot recur on the same path.
+- b) Option a plus a daily 08:00 note of spend and live links until Eid.
+  Cost: 30 minutes a day. Risk: noise. Effect on the client: sees the control
+  working each morning.
+- c) Fix only, no new check. Cost: none. Risk: high chance of losing the
+  account. Effect on the client: feels unheard.
+No credit, refund or free work is offered; the price stays sheet x 5.
 
 ## Recommendation
 
-Option b. Agency margin on the account is 24 percent and it is worth AED 168,000
-a year. Say: "We made an error; here is the fix, the credit and who now checks
-every link." Prevention started: a two-person link and price check on every live
-change, plus the Account Manager's final-URL check before launch.
+Option b. The account is worth AED 168,000 a year. Say: "We made an error; here
+is the fix and the check that now runs on every link." Prevention started: an
+automated link and price check on every live change (owner `social-media-
+manager`, from 2026-11-11), plus the final-URL check before launch.
 
 ## Timeline
 
@@ -72,7 +72,7 @@ change, plus the Account Manager's final-URL check before launch.
 
 | Item | Owner | Due |
 |---|---|---|
-| Decide the credit: a, b or c | `managing-director` | 2026-11-10 |
+| Decide the prevention step: a, b or c | `managing-director` | 2026-11-10 |
 | Call Layla by 17:00 if b | `managing-director` | 2026-11-10 |
 | Check other ad sets by 16:00 | `performance-lead` | 2026-11-10 |
 | Add two-person check to the SOP | `operations-manager` | 2026-11-13 |

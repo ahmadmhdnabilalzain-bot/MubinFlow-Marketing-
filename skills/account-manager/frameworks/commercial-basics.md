@@ -50,10 +50,11 @@ A client may ask to shorten notice, take all intellectual property
 and receive more reporting. You do not agree terms; you hold a
 position for the Managing Director and counsel.
 
-- **Notice**: a longer notice protects both sides. Hold 90 days;
-  move toward 60 as a trade (for a term), never for a lower fee, not to 30, and
-  make it mutual: the agency gives the same notice. Notice is
-  in writing from a named person.
+- **Notice**: payment in advance is final; no client notice period or
+  cancellation right is offered or traded; where a law gives the client a
+  right, the law prevails [judgment]. What the agency owes a supplier
+  (a creator, a media owner, a printer) follows that supplier's written
+  terms; notice to a supplier is in writing from a named person.
 - **Intellectual property**: commissioned creative, once paid for,
   belongs to the client under the contract. The agency keeps its
   templates, tools, methods and know-how, and the client receives a
@@ -66,9 +67,8 @@ position for the Managing Director and counsel.
   dashboard plus a fortnightly call in place of weekly written
   reports, with a named exception report when a measure moves past a
   limit. If weekly is kept, price the hours it adds.
-- **Say it as a pair** (see
-  [negotiation](negotiation-scope.md)): "Sixty days, mutual, in
-  return for a twenty-four month term."
+- **Say it as a pair** (see [negotiation](negotiation-scope.md)): a
+  reporting change for a named return, never a notice or price change.
 - Guidance for marketers, not legal advice; counsel reads the terms.
 
 ## Cheques and late payment
