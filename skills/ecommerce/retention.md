@@ -39,8 +39,8 @@ retention-uninstalls.md.
   cost.
 - Raising 90-day repeat from 34 to 40 per cent on 1,500 new customers a
   month adds 90 orders, about AED 4,823 of contribution a month, for
-  messages that cost a few dirhams each (WhatsApp is priced per
-  message; see [customer service](customer-service.md)). [S13]
+  messages costed at R_msg, the per-message rate read from the rate
+  card on the day (see [customer service](customer-service.md)). [S13]
 - Churn case (Rimal, AED 138 average subscription order, assumed):
   AED 37,800 a month is about 274 active subscribers. At 10 per cent
   monthly churn, 27 leave a month: AED 3,780 of revenue and AED 1,468
