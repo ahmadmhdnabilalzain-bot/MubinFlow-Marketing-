@@ -5,7 +5,7 @@ Unit M2 (4gt, 4gw). Packs read: `trend-analyst`, `ai-search`, `compliance`,
 `measurement`, `platform-specs`, `scrapecreators`, `social-listening`,
 `uae-market`.
 
-Topics: 70. Held: 37. Thin: 24. Missing: 9.
+Topics: 74. Held: 38. Thin: 27. Missing: 9.
 
 ## Sources the map is built from
 
@@ -200,6 +200,17 @@ missing is stated.
   survey, interview or ethnography method
 - Data storytelling and visual trend charts: **thin**.
   `trend-analyst/templates/trend-watch.md`; no chart rules for trend lines
+### Choosing the approach
+
+**Choosing the approach**
+
+- Choosing ride, adapt, watch or skip: **held**.
+  `trend-analyst/frameworks/fit-and-risk.md`, `playbooks/when-not-to-follow.md`
+- Choosing the signal source for the question: **thin**.
+  `trend-analyst/frameworks/sources-and-limits.md`; no source-to-question table
+- Choosing format and platform for a ride: **thin**. No fit and misfit table
+- Recording why the alternatives were rejected: **thin**. Trend-watch template;
+  no why-not field
 
 ## Tools of a top practitioner
 

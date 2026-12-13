@@ -87,6 +87,19 @@ Continues seo-specialist.md.
   `seo-specialist/frameworks/scope-under-a-cut.md`
 - Agency and vendor SEO evaluation: **thin**.
 `seo-specialist/frameworks/link-quality-spam.md`; no vendor-evaluation scorecard
+### Choosing the approach
+
+**Choosing the approach**
+
+- Choosing between fixes for a ranking problem: **thin**. Diagnosis playbooks
+  exist; no fit and misfit table by cause
+- Choosing content action (new, refresh, merge, prune): **held**.
+  `seo-specialist/frameworks/pruning-consolidation.md`,
+  `playbooks/content-refresh-decay.md`
+- Choosing the site structure for languages: **held**.
+  `seo-specialist/playbooks/multilingual-seo.md`
+- Recording why alternatives were not chosen: **thin**. Change-set template; no
+  why-not field
 
 ## Tools of a top practitioner
 

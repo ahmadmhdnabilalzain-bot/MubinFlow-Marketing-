@@ -5,7 +5,7 @@ Unit M2 (4gt, 4gw). Packs read: `copywriter`, `ai-search`, `compliance`,
 `measurement`, `media-generation`, `out-of-home`, `platform-specs`, `taste`,
 `uae-market`, `video-editing`.
 
-Topics: 95. Held: 49. Thin: 34. Missing: 12.
+Topics: 99. Held: 50. Thin: 36. Missing: 13.
 
 ## Sources the map is built from
 

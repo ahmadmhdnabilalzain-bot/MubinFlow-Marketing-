@@ -4,7 +4,7 @@ Unit M2 (4gt, 4gw). Packs read: `seo-specialist`, `ai-search`, `app-marketing`,
 `compliance`, `document-shapes`, `ecommerce`, `google-data`, `measurement`,
 `platform-specs`, `taste`, `uae-market`.
 
-Topics: 80. Held: 60. Thin: 20. Missing: 0.
+Topics: 84. Held: 62. Thin: 22. Missing: 0.
 
 ## Sources the map is built from
 

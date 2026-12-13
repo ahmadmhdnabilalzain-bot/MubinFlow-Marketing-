@@ -4,7 +4,7 @@ Unit M2 (4gt, 4gw). Packs read: `gulf-reader`, `compliance`, `document-shapes`,
 `ecommerce`, `measurement`, `platform-specs`, `social-listening`, `taste`,
 `uae-market`.
 
-Topics: 67. Held: 30. Thin: 30. Missing: 7.
+Topics: 71. Held: 31. Thin: 33. Missing: 7.
 
 ## Sources the map is built from
 
@@ -214,6 +214,18 @@ missing is stated.
   slang
 - Escalation to a human reader: **thin**. `gulf-reader/SKILL.md`; no escalation
   ladder
+### Choosing the approach
+
+**Choosing the approach**
+
+- Choosing read depth for a piece: **thin**.
+  `gulf-reader/playbooks/read-a-piece.md`; no rule by risk and channel
+- Choosing when to escalate or call unsure: **held**.
+  `gulf-reader/playbooks/mark-findings-and-unsure.md`
+- Weighing alternative wordings in a fix: **thin**. Fix steps exist; no fit and
+  misfit comparison
+- Recording why a verdict was chosen: **thin**. Report template; no why-not
+  field
 
 ## Tools of a top practitioner
 

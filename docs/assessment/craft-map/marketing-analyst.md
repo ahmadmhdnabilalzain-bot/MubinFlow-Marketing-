@@ -4,7 +4,7 @@ Unit M2 (4gt, 4gw). Packs read: `marketing-analyst`, `ai-search`, `compliance`,
 `document-shapes`, `ecommerce`, `google-data`, `measurement`, `platform-specs`,
 `scrapecreators`, `social-listening`, `uae-market`, `uae-media-buying`.
 
-Topics: 71. Held: 50. Thin: 17. Missing: 4.
+Topics: 75. Held: 53. Thin: 18. Missing: 4.
 
 ## Sources the map is built from
 
@@ -204,6 +204,19 @@ missing is stated.
 - UAE data protection in analytics: **thin**.
   `marketing-analyst/frameworks/personal-data-reports.md`; legal duty sits in
   `compliance/data-protection.md`
+### Choosing the approach
+
+**Choosing the approach**
+
+- Choosing the measurement method for a question: **held**.
+  `measurement/choosing-a-method.md`,
+  `marketing-analyst/playbooks/measurement-method.md`
+- Choosing chart and report form for the reader: **held**.
+  `marketing-analyst/frameworks/chart-choice.md`
+- Choosing between attribution, test and model: **held**.
+  `marketing-analyst/playbooks/attribution-incrementality.md`
+- Recording why other methods were rejected: **thin**. Method playbook states
+  limits; no why-not record in the report template
 
 ## Tools of a top practitioner
 

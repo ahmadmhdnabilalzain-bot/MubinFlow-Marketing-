@@ -107,6 +107,19 @@ Continues copywriter.md.
   `copywriter/playbooks/seasonal-copy.md`
 - Sale events and retail calendar copy: **thin**.
   `ecommerce/seasonal-playbooks.md`; no sale-event copy calendar
+### Choosing the approach
+
+**Choosing the approach**
+
+- Defaults named, then moved off for a reason: **held**. `taste/defaults.md`;
+  `copywriter/SKILL.md` first step
+- Picking a structure for the brief (AIDA, PAS, story): **thin**.
+  `copywriter/frameworks/copy-structures.md` lists structures; no fit and misfit
+  table by stage and format
+- Picking format and length for the job: **thin**. Placement limits only; no
+  rule for choosing between formats
+- Recording why the alternatives were not used: **missing**. Variants state one
+  variable; no why-not record
 
 ## Tools of a top practitioner
 

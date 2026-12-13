@@ -83,3 +83,12 @@ about 10 to 25 topics; the files it adds are in the agent's map.
   of the gulf-reader map on purpose, and the dialect-markers file
   stays a redirect.
 - Tools marked "needs the owner" are paid. None was assumed.
+
+## Choosing the approach (LEDGER 4gx)
+
+Every map now has a domain "Choosing the approach" (four topics).
+Most packs teach their options but not a fit and misfit table or a
+record of why the alternatives were rejected. That "why not" record is
+thin or missing in all eight; the analyst, PPC and trend packs hold
+the choice rules themselves. One cross-agent unit adds a why-not field
+to each deliverable template and a fit table per pack.
