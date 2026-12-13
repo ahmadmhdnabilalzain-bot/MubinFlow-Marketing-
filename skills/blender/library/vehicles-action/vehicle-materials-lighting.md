@@ -5,6 +5,22 @@ Verified: 2026-12-13 (Blender 5.3 manual Principled BSDF page).
 Read for: shading a car so it holds up in close shots, lighting it, and
 building a night or wet street.
 
+## Choosing
+
+Kind of brief: what fits, what does not, and why. Say in the job note
+why the chosen approach fits this brief and why its near alternatives
+do not (LEDGER 4gx).
+
+- Studio or closeup film: studio softboxes and strips fit; a plain
+  HDRI alone does not (no designed highlights on the body lines).
+- Outdoor film: a sky HDRI plus sun fits; a studio rig does not.
+- Night street: wet road with a Coat water film fits; a rough dry road
+  does not give the streaks clients expect.
+- Beauty headlight beams: unbiased volume fits; Biased ray marching
+  fits previews only (it trades detail for time).
+- Single-sided windscreen: Thin Wall fits; a thick solid needs real
+  thickness instead.
+
 ## Map
 
 When a car looks like plastic, read from "Paint". For glass and chrome,
@@ -15,7 +31,7 @@ night and rain, read from "Night and wet roads".
 
 - Principled BSDF has a Coat layer made for lacquer or car paint:
   weight (0 or 1 for physical work), roughness, IOR, tint and its own
-  normal [S610]. Default stack: base colour, metallic 0.6 to 0.9 for
+  normal [S610]. Starting point stack: base colour, metallic 0.6 to 0.9 for
   metallic paint, base roughness 0.3 to 0.5, Coat weight 1, Coat
   roughness 0.0 to 0.05, Coat IOR 1.5. [S610] gives the controls; the
   values are [judgment].
@@ -56,7 +72,7 @@ night and rain, read from "Night and wet roads".
 - A car is a mirror: its look is its reflections. Light with large
   soft boxes and strip lights, plus a horizon line, not a few points.
   A single HDRI from Poly Haven (CC0) gives the base [S615]. [judgment]
-- Studio default: one large overhead softbox, two long strips at the
+- Studio starting point: one large overhead softbox, two long strips at the
   sides (the strips draw the body lines), a dark floor with a
   gradient. Depart when: an outdoor film. Use the sky HDRI plus a
   sun, and keep the horizon in reflections.
@@ -83,7 +99,7 @@ night and rain, read from "Night and wet roads".
 - Headlight beams in air: a spot light plus world volume scatter or a
   cone mesh with Principled Volume (scatter, absorption, anisotropy)
   [S611]. Volume scattering bounces are set in Light Paths [S634]; the
-  step settings (Biased mode) trade detail for time [S635]. Default:
+  step settings (Biased mode) trade detail for time [S635]. Starting point:
   null scattering (unbiased) for beauty; Biased only to save time.
 - Rain: streak instances (geometry nodes) with motion blur, or a
   rain layer in the compositor; add splashes by small ring meshes.

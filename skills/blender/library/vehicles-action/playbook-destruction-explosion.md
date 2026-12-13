@@ -6,6 +6,20 @@ Read for: walls, glass, towers and props breaking; fire, smoke and
 blasts; demolition explainers, fire-safety films, game trailers and
 action teasers made from invented props.
 
+## Choosing
+
+Kind of brief: what fits, what does not, and why. Say in the job note
+why the chosen approach fits this brief and why its near alternatives
+do not (LEDGER 4gx).
+
+- Demolition, impact or blast film: this playbook fits.
+- Fire only (a flame, a candle): use the fire file alone; the
+  rigid-body steps do not apply.
+- Game trailer: this plus the shooter playbook.
+- Liquid splash: it does not fit; liquids are another unit.
+- A film needing exact real structural behaviour: it does not fit; the
+  physics is for look, not engineering.
+
 ## Trigger and inputs
 
 Trigger: a brief where something breaks, burns or explodes. Inputs:
@@ -102,6 +116,9 @@ a controlled dust cloud, then a tidy site and the logo.
   at 128 divisions, 125 frames = 14 min; Cycles 18 s a frame, 300
   frames = 1.5 h; total about 1.8 h, USD 2.0, plus 20% = USD 2.4, about
   AED 9. [judgment]
+- Why this fits: the strike must land on a beat, so pre-fracture with
+  glue and an animated striker fits; a free collapse could not be timed,
+  and a full gas explosion would misstate a mechanical demolition.
 - Arabic line: "نهدم بأمان. نبني من جديد." (We demolish safely. We build
   anew.) set in the edit, not in Blender.
 - Gate: no real site, plate or worker; "dramatised" note; sound with
