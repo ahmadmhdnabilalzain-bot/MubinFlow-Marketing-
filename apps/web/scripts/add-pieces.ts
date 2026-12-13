@@ -8,6 +8,7 @@ import { openPilot } from "@payroll/marketing-pilot";
 import { marketingFixture } from "@payroll/marketing/marketing";
 import { CLIENT, ROOT, scripted } from
   "../../../packages/pilot/tests/kit";
+import { payMonthOf } from "./pay-demo-month";
 
 const crc = (b: Buffer) => {
   let c = ~0;
@@ -37,6 +38,7 @@ export function png(w: number, h: number, rgb: [number, number, number]) {
     chunk("IEND", Buffer.alloc(0))]);
 }
 
+const DUE = (n: number) => `2026-12-0${7 + n}T06:00:00Z`;
 const id = (n: number) =>
   `00000000-0000-4000-8000-${(0xb00000 + n).toString(16).padStart(12, "0")}`;
 
@@ -70,12 +72,13 @@ async function main(folder: string) {
       agent: "social-media-manager", platform: "instagram",
       payload: { type: "post", ref: id(p.n),
         hash: marketingPayloadHash("post", { n: p.n }) },
-      carriesArabic: false, dueAt: `2026-12-0${7 + p.n}T06:00:00Z`,
+      carriesArabic: false, dueAt: DUE(p.n),
       idempotencyKey: `key-piece-${p.n}-demo`,
       allowedBy: { by: "awaiting", person: "client" } };
     const x = await store.create(CLIENT, "action", a as never);
     if (!x.ok) throw new Error(x.message);
   }
+  await payMonthOf(store as never, DUE(1));
   await o.pilot.close();
 }
 
