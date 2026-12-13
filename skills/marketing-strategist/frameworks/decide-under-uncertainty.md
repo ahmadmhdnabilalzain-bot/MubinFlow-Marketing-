@@ -3,8 +3,11 @@
 Read when a client asks "is it worth it" and the outcome is uncertain,
 when a forecast needs a range, or when a past call needs a post-mortem.
 It ends in a decision, never in a number. The method is the standard
-one in decision analysis [S79]; every rate and cut-off below is mine
-[judgment] and is fixed before reading the result.
+one in decision analysis [S79]. Intervals, small samples and test
+reading are in [intervals](../../measurement/intervals.md) and
+[small samples](../../measurement/small-sample-decisions.md). Every
+rate and cut-off below is mine [judgment] and is fixed before reading
+the result.
 
 ## When you need X, read from the line of Y
 

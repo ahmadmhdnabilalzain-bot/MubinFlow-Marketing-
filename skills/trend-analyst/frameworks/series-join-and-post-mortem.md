@@ -14,6 +14,11 @@ It ends in a call with a "by" hour, never a number alone.
 
 ## Rebuild the series before reading it
 
+Interval and small-sample rules are in the measurement pack
+([small samples](../../measurement/small-sample-decisions.md),
+[reconciling reports](../../measurement/reconciling-reports.md)); this
+file adds the order of work and the call.
+
 Two things changed in the same week, or one export is longer than the
 others: the raw ratio is not a finding. Do these in order.
 

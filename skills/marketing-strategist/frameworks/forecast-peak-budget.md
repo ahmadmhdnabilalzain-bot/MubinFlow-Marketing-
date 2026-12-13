@@ -96,6 +96,11 @@ and read conversion on Sunday of week 6.
 
 ## Marginal cost of the next customer
 
+The method for acquisition cost under uncertainty is in
+[LTV and CAC](../../measurement/ltv-and-cac-uncertainty.md); the spend
+a target needs is in [spend for a target](
+../../measurement/spend-for-target.md). This section adds the decision.
+
 Average cost per customer is spend over customers. The next customer
 costs the change in spend over the change in customers. At AED 50,000
 for 588 customers the average is AED 85; at AED 80,000 for 800 the
