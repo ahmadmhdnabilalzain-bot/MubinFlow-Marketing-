@@ -58,7 +58,7 @@ on its biggest day.
 
 ## Scenario S3
 Held to: the best Arabic-first editorial and type-led sites (studied
-Gulf and international studios): Arabic as the lead language, correct
+UAE and international studios): Arabic as the lead language, correct
 joining, vowel marks kept, motion that respects the script.
 - 0: splits Arabic into letters and spaces them out; auto-translates;
   mirrors the logo arrow blindly or leaves it pointing right.

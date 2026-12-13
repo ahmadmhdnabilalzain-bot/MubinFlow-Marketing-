@@ -45,7 +45,7 @@ is an attested-usage review plus the client's own results, kept in one log.
    action. If the client puts the page before its own audience, log
    that as research; it does not replace the checks.
 5. Ask about cost, trust and tone in the audience's words; note
-   dialect cues (Gulf, Levantine, Egyptian) without ranking dialects.
+   dialect cues (Emirati, Levantine, Egyptian) without ranking dialects.
 6. Record: each finding with severity, owner, fix and status. Send
    defects to the web-developer, language to the arabic-editor.
 7. After the fix, run the attested-usage check again on the changed
@@ -53,7 +53,7 @@ is an attested-usage review plus the client's own results, kept in one log.
 
 No native reader or person is used: the machine Arabic check and the
 blind reader panel read every page (`docs/standards/automated-review.md`).
-Say "checked by automated readers". A phrase found in no dated Gulf source is
+Say "checked by automated readers". A phrase found in no dated UAE source is
 replaced; where the two reads differ and attestation does not settle
 it, the plainer Modern Standard line wins. If the check has not run,
 write "attested-usage check not done" in the audit; do not infer it

@@ -149,8 +149,8 @@ Decide the one image family and how it is shot, then hold it.
   `cat-labs.md`, `arcord.md`, `content-software.md`.
 
 Stock people, a skyline, a handshake and a tilted dashboard are the
-weak version in nearly every study. In the Gulf the reflexes are the
-skyline, the dune and the lantern; the taste pack's Gulf clichés file
+weak version in nearly every study. In the UAE the reflexes are the
+skyline, the dune and the lantern; the taste pack's clichés file
 says what leading work does instead
 ([taste](../../taste/SKILL.md)).
 

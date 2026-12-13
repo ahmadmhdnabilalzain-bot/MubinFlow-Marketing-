@@ -8,8 +8,8 @@ description: >-
   into never ship and may bend for a reason, the hero built first and
   reviewed cold, every page rendered and looked at at eight widths,
   each decision pointed at a studied site. Also holds the build
-  reference: WordPress, Shopify, Webflow, Framer, Salla, Zid,
-  WooCommerce; tracking, consent, forms to CRM and WhatsApp; QA;
+  reference: WordPress, Shopify, Webflow, Framer, WooCommerce; tracking,
+  consent, forms to CRM and WhatsApp; QA;
   technical SEO; Core Web Vitals; bilingual right-to-left pages;
   hosting; open-tool motion and 3D. Load it for a client's site,
   landing page, store, design handoff, tags, forms, speed or access.
@@ -157,7 +157,6 @@ Playbooks:
 - [Hand-over notes](playbooks/handover-notes.md): read when a build is done.
 - [Site migration cut-over](playbooks/site-migration-cutover.md): read for a
   platform or URL move.
-- [Salla and Zid](playbooks/salla-and-zid.md): read when a store runs on either.
 - [Site builders](playbooks/site-builders.md): read for builder limits, tags.
 - [Assess a site](playbooks/assess-client-site.md): read for a new client.
 - [Redesign diagnostic](playbooks/redesign-diagnostic.md): read for a redesign.
@@ -221,7 +220,7 @@ Frameworks:
 - [A/B hooks](frameworks/ab-test-hooks.md): read when a page needs tests.
 - [Staging and rollback](frameworks/staging-and-rollback.md): read before live.
 - [Schema, redirects](frameworks/structured-data-redirects.md): read for them.
-- [Gulf commerce](frameworks/gulf-commerce.md): read for payments, COD.
+- [UAE commerce](frameworks/gulf-commerce.md): read for payments, COD.
 - [Auto-fix limits](frameworks/auto-fix-limits.md): read for a live change.
 - [Token governance](frameworks/token-governance.md): read for token owner,
   review, drift, visual regression, release versions.
@@ -245,6 +244,6 @@ Templates, examples, checklists, reference:
 - [Design review](checklists/design-review.md): read to review rendered work.
 - [Assessment checks](checklists/assessment-checks.md): read before handing on.
 - [Review](checklists/review.md): read to review others' builds.
-- [UAE specifics](uae.md): read for Arabic, phones, VAT, .ae, Gulf.
+- [UAE specifics](uae.md): read for Arabic, phones, VAT, .ae.
 - [Tools](tools.md): read to check what a tool can do.
 - [Sources](sources.md): read when tracing any tag [S..].

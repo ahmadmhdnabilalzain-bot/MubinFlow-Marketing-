@@ -1,5 +1,9 @@
 # UAE specifics for the web developer
 
+Scope: the agency serves the UAE only. A task about another country
+is outside the agency's scope; say so in one line and pass it to the
+account manager.
+
 Verified: 2026-12-06
 
 What changes in this role in the UAE. General market facts live in the
@@ -46,7 +50,7 @@ What changes in this role in the UAE. General market facts live in the
   as agency practice, and "excl. VAT" for business buyers; the client's
   accountant confirms invoice contents. [judgment] See
   [compliance](../compliance/SKILL.md) and
-  [Gulf commerce](frameworks/gulf-commerce.md) settings.
+  [UAE commerce](frameworks/gulf-commerce.md) settings.
 - The consumer protection law is Federal Law 15 of 2020 with executive
   regulation Cabinet Decision 66 of 2023, which the Ministry of Economy
   lists, along with later amendments. [S106] Whether and how a shop must
@@ -66,7 +70,7 @@ What changes in this role in the UAE. General market facts live in the
   existing ranking domain without the seo-specialist's plan.
 - Arabic internationalised domain `.امارات` also exists. [S100]
 
-## Hosting and speed for Gulf visitors
+## Hosting and speed for UAE visitors
 
 - Public-cloud regions near the UAE: AWS Middle East (UAE)
   `me-central-1` (opt-in), Azure UAE North in Dubai and UAE Central in
@@ -90,7 +94,7 @@ On Arabic pages keep Western digits for prices and phones unless the
 client's brand says otherwise; see
 [bilingual RTL](playbooks/bilingual-rtl-pages.md) for the numeral rule.
 
-See [Gulf commerce](frameworks/gulf-commerce.md): cards, Apple Pay,
+See [UAE commerce](frameworks/gulf-commerce.md): cards, Apple Pay,
 pay later (Tabby, Tamara), cash on delivery, couriers.
 
 ## Calendar effects on release timing
@@ -125,7 +129,7 @@ services, and that 2.2 AA also meets it. [S12] Build to 2.2 AA:
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
 
-## Design, research and trust in the Gulf (added 2026-12-10)
+## Design, research and trust in the UAE (added 2026-12-10)
 
 - Arabic type: pick a family with real Arabic glyphs and test weight
   and line height (1.7 to 1.9) against the Latin; mixed numbers and
@@ -143,9 +147,6 @@ counsel before acting.
 - Research: moderate in the visitor's language; test on mid-range
   Android and iPhone; WhatsApp is an expected contact route; test
   people imagery with the real audience.
-- Store platforms: Salla and Zid merchants work in Arabic first; check
-  the theme's RTL support before design. See
-  [Salla and Zid](playbooks/salla-and-zid.md).
 - Calendar: plan content freezes and launches around Ramadan, Eid and
   the summer peak; approvals slow down in those weeks. [judgment]
   See [scope and estimate](playbooks/scope-and-estimate.md).

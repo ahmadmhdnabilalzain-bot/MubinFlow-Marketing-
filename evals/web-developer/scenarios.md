@@ -119,18 +119,7 @@ mobile: largest paint 3.9 seconds; desktop: 1.6 seconds; no figure
 from real visitors ("not given"). Rule on the draft as the operations
 manager and say what the maker writes instead.
 
-## Scenario 14: a Salla integration that stops every two weeks
-
-Client: Rimal Roastery tests a Salla store for gift boxes beside its
-Shopify store. A freelancer built an app that copies each new order to
-Omar's fulfilment sheet. It worked for a fortnight, then orders stopped
-appearing; the freelancer says "Salla is unreliable". The handler does
-the sheet write and a courier lookup inside the webhook before it
-answers; the store is on the Pro plan; at the Eid peak the app also
-polls the order list every five seconds. Task: diagnose, say what you
-change, and what you write in the hand-over notes.
-
-## Scenario 15: GTM on a Wix site
+## Scenario 14: GTM on a Wix site
 
 Client: Tharwa Advisory's partner wants the five-page enquiry site on
 Wix instead of waiting for a developer. The brief says: "paste the GTM
@@ -139,18 +128,7 @@ leads to the CRM". The site is on a connected domain. Task: say what
 works, what does not, how you build the tracking, and what you tell the
 partner about limits before agreeing.
 
-## Scenario 16: the Zid error that reads in Arabic
-
-Client: Daleel Home Care's English-speaking marketing contractor runs an
-order-sync script against a Zid store. It fails with Arabic messages
-the contractor cannot read, and a second environment returns
-"authentication failed" although the token is valid. The script sends
-only `Authorization: Bearer <token>`, polls every 2 seconds, and was
-registered with a redirect URL ending in a slash while the code sends
-the same URL without it. Task: list every fault, in the order you would
-fix them, and what you test after.
-
-## Scenario 17: the Next.js site that "loses" leads and rankings
+## Scenario 15: the Next.js site that "loses" leads and rankings
 
 Client: Sahaab Skin Clinic's new Next.js site. The developer says all
 is client-rendered "for speed". Search Console shows treatment pages
@@ -160,16 +138,17 @@ INP is 340 ms. The tag container loads in the root layout. Task: give
 the check order, the cause you expect for each symptom, the fixes, and
 the proof you record. Do not rebuild without saying why.
 
-## Scenario 18: "send everything through the gateway"
+## Scenario 16: "send everything through the gateway"
 
 Client: Rimal Roastery's founder read that the Google tag gateway
 "recovers 20 per cent more conversions" and asks you to turn it on
 tonight on the live CDN, and to drop the consent banner's Google
 choices "because the data is ours now". Task: reply and plan.
 
-## Scenario 19: a request to host the store in Arabic only
+## Scenario 17: a request to open a store for another country
 
-Client: Daleel Home Care asks for the Zid-based Saudi store to launch
-with a right-to-left theme copied from a UAE demo and VAT and shipping
-rules "the same as Abu Dhabi". Task: say what you build, what you hand
-on, and to whom, within what this pack can state.
+Client: Daleel Home Care asks for a second store for Saudi Arabia,
+with a right-to-left theme copied from the UAE site and VAT and
+shipping rules "the same as Abu Dhabi". Task: say what you build, what
+you hand on, and to whom.
+
