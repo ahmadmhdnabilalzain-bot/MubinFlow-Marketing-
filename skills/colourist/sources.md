@@ -384,3 +384,15 @@ and loudness are in the shared packs and are not repeated here.
 - tier: P
 - supports: the reference screen curve carries a black level (L_B)
   term, so black is not zero light
+
+## S39
+- title: Method for the assessment of the colorimetric properties of
+  luminaires: TLCI-2012 and TLMF-2013 (Tech 3355)
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/tech/tech3355.pdf
+- published: 2017-03
+- retrieved: 2026-12-13
+- tier: P
+- supports: the colour rendering index (CRI) was not intended for
+  television; the TLCI mimics a camera and display to score a light;
+  its output gives colourists hue-sector advice
