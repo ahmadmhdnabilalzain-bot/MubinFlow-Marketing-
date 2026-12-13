@@ -3916,3 +3916,26 @@ The owner's words are in
   is approval, and the piece goes out as it stands.
 - **To change**: the app's sign-in sends a link today; it must send a
   one-time code instead.
+
+### 4fu. One intake, exact costing at the proposal (owner, 2026-12-13)
+
+- **Owner**: the intake chat is the only chance to ask. The agent
+  judges from the client's business which documents, footage, images
+  and answers it needs, and collects all of it before it closes; it
+  never comes back for something forgotten.
+- At the end of the chat the agent says it will prepare three
+  packages and shows progress while it does. Only then is the costing
+  done, and it must be right: money is taken in advance, so an
+  under-cost is a straight loss.
+- Cost every API the package will use (language, image, video, voice
+  and editing models, whichever supplier), plus the API cost of the
+  intake chat itself, then multiply by 5. Pick the model by task and
+  the supplier by the lower price for the same model.
+- The generating agents must know each model's strengths and best use,
+  because a shot is rarely made twice: in about 90% of cases there is
+  no revision, and the margin depends on the first attempt.
+- **Lead's reading (technical)**: the cost sheet counts the paid
+  attempts per step the funding rule allows, and the one free
+  revision, as cost, because both can happen; prices are read from
+  the supplier on the day and dated; a quote carries the date its
+  prices were read.
