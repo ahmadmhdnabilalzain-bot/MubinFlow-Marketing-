@@ -7,6 +7,9 @@ import { services } from "../services";
 import type { HostKit } from "../kit";
 import type { Seat } from "../seat";
 import type { Ask, PostView } from "./mine-types";
+import {
+  revisionViewOf, shownPost, type RevisionView,
+} from "./revisions";
 
 type Entry = { client: string; kind: string; id: string; for: string;
   canAct: boolean; why: { message: string };
@@ -95,4 +98,17 @@ export async function pieceOf(seat: Seat, client: string, id: string):
     : null;
   return post ? yes({ post, ask: null })
     : no("not-found", "No such piece for this client.");
+}
+
+/** The same piece as the client may see it: kept back until the
+ * piece's month is paid, with what is left to ask for. */
+export async function pieceShown(seat: Seat, client: string, id: string):
+  Promise<Result<{ post: PostView; ask: Ask | null;
+    view: RevisionView }>> {
+  const r = await pieceOf(seat, client, id);
+  if (!r.ok) return r;
+  const v = await revisionViewOf(seat, client, r.value.post);
+  if (!v.ok) return v;
+  return yes({ ...r.value, view: v.value,
+    post: shownPost(r.value.post, v.value.paid) });
 }

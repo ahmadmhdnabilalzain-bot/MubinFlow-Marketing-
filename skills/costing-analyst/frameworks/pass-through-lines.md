@@ -17,6 +17,9 @@ agency, never multiplied by five (owner, LEDGER 4ch).
   ElevenLabs and the like), so it has no licence line. Add one only
   when the client asks for something that needs a licence. Done when
   the sheet says "none" or names the request that needs it.
+- Each quote carries its date, its validity (14 days is common),
+  its lapse date and a request to reconfirm when the proposal goes
+  out ([hybrid](hybrid-shoot-and-quotes.md)).
 - A quote from the supplier or authority is the cost; no estimate
   without one. If none exists, write the line `[unverified]` and ask
   the Account Manager to obtain it.

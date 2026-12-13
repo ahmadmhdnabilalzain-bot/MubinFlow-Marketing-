@@ -19,10 +19,11 @@ checks by number, required fixes, who fixes them, resubmission date.
   Manager runs the [pre-handoff checklist](../checklists/pre-handoff.md)
   first, as the gate below.
 - Signing off is an agent's decision and needs no person. It is not a
-  release. A person releases the page to the public (a live site
-  changes); a maintenance mandate, a standing release a person
-  signs once, covers the web developer's tier-one fixes inside
-  its limits. Anything outside the mandate goes to a person.
+  release. The client releases the page to the public (a live site
+  changes: release level, LEDGER 4a); a maintenance mandate, a standing
+  release the client signs once, covers the web developer's tier-one
+  fixes inside its limits. Anything outside the mandate goes to the
+  client's release.
 
 ## project-plan
 
@@ -49,7 +50,9 @@ events fire once and carry the right values (see
 [measurement](../../measurement/SKILL.md)); consent notice present
 where required; speed within the agreed budget; accessibility
 basics; Arabic and English parity and right-to-left layout where
-Arabic is shown; no staging links; backups and rollback ready.
+Arabic is shown; the machine Arabic check and the reader panel have
+passed (`docs/standards/automated-review.md`); no staging links;
+backups and rollback ready.
 
 ## qa-report
 
@@ -66,7 +69,7 @@ Gate for the Operations Manager's own artifacts. Pass only when the
 [pre-handoff checklist](../checklists/pre-handoff.md) passes: metrics
 recomputable from the log, actions with owner, metric, baseline and
 date, no more than three actions; for an `sop`, every step has a
-done-condition and a person or agent followed it without help. A
+done-condition and an agent followed it without help. A
 failed item returns the draft to its author; the Managing Director
 sees only a draft that passed. The `sop` also needs the test record.
 

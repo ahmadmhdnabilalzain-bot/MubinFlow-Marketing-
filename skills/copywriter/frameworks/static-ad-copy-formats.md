@@ -54,8 +54,8 @@ director picks the format; you write the words inside it.
 - A price anchor is a "was" price; it must be a price truly charged
   recently, with the dates held on file ([UAE](../uae.md)).
 - A deadline must be real. A timer or "ends tonight" that restarts, or
-  a deal that continues afterwards, misleads; UK regulators have ruled
-  on both [S103][S104].
+  a deal that continues afterwards, misleads; see
+  [consumer protection](../../compliance/consumer-protection.md).
 - Say stock only when you know it. "Only 5 left" with no stock data is
   a refusal ([rejections](copy-rejections.md)).
 - Arabic and English carry the same terms; neither is a summary.

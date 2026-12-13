@@ -1,8 +1,7 @@
 // Rights and permit records: one record per creator permit, stock,
 // music or font licence, or AI tool's terms. Facts behind the kinds:
 // skills/compliance/advertiser-and-creator-permits.md (UAE advertiser
-// permit, NMA, read 2026-12-11) and skills/gcc-markets/
-// saudi-creator-licence.md (Mawthooq, GAMR, read 2026-12-10).
+// permit, NMA, read 2026-12-11).
 import { z } from "zod";
 import { IsoDate } from "./primitives";
 import { MarketingPlatformId } from "./marketing-product-ids";
@@ -15,9 +14,7 @@ export const RightsKind = z.enum([
 export type RightsKind = z.infer<typeof RightsKind>;
 
 /** The permit scheme of a creator permit. */
-export const RightsScheme = z.enum([
-  "uae-advertiser-permit", "saudi-mawthooq",
-]);
+export const RightsScheme = z.enum(["uae-advertiser-permit"]);
 export type RightsScheme = z.infer<typeof RightsScheme>;
 
 /** Where a post is shown: an upper-case two-letter country code, or

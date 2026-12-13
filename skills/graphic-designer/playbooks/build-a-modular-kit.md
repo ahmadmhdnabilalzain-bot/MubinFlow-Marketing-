@@ -33,8 +33,8 @@ cells), `content-calendar` (volume and dates).
    job: awareness, offer, proof, how-to, reminder. Done when each
    master passes the 360 px test with real copy.
 4. Lock the constant. Place the logo, safe zones and device in a fixed
-   layer that cannot move. Done when a person with no design training
-   cannot move the lock layer.
+   layer that cannot move. Done when a blind model viewer with no design
+   training cannot move the lock layer.
 5. Set the field rules from the real copy: maximum characters per
    field in Arabic and English, line counts, what happens on overflow
    (shrink to a floor, then cut copy; never below the type-size floor
@@ -54,8 +54,8 @@ cells), `content-calendar` (volume and dates).
    without asking.
 10. Write the one-page kit guide: what is locked, what flexes, three
     do and three do-not, the field limits table and the escalation
-    rule. Done when someone who has never seen the campaign can
-    produce one asset in 15 minutes.
+    rule. Done when a blind model reader that has never seen
+    the campaign can produce one asset from the guide alone.
 11. Hand to the Creative Director with the stress-test sheet; after
     sign-off, release to the Social Media, PPC and Web roles.
 

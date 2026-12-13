@@ -5,8 +5,9 @@ Verified: 2026-12-10
 For live pitches, proposal walkthroughs, quarterly business reviews,
 executive relationships, partner meetings, speaking slots and award
 presentations. The agent cannot be in the room, on stage or on a call
-with a client's chief executive. A person attends; the agent prepares
-everything that person needs and the follow-up. Say this plainly in
+with a client's chief executive. The owner or the client's own team attends;
+the agent prepares
+everything they need and the follow-up. Say this plainly in
 every pack it produces. Method for the talk itself:
 [presenting and pitching](../frameworks/presenting-and-pitching.md).
 
@@ -43,8 +44,9 @@ their written consent.
 3. **Script**: opening minute, the three moves with one proof each,
    price script, five likely objections with answers tied to the
    pack's numbers, closing ask. Arabic lines for greeting and thanks
-   where the room is Arabic-speaking, checked by the gulf-reader's
-   attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`).
+   where the room is Arabic-speaking, checked by automated readers
+   (the `arabic-check` package and the gulf-reader's attested-usage
+   check, `../../gulf-reader/frameworks/attested-usage.md`).
 4. **Brief page** for the attendee: one page, numbers on the front, the
    price from the Costing Analyst's sheet and what may be offered (a
    trade of output or speed, never a lower multiplier).

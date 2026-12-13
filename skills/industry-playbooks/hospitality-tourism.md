@@ -5,7 +5,7 @@ and labelled fictional.
 
 ## Who buys, the trigger, the decision time
 
-- Buyers by segment: international leisure visitors, GCC and UAE
+- Buyers by segment: international leisure visitors, UAE
   residents booking staycations, business travellers, groups and event
   planners.
 - Scale: Dubai welcomed 19.59 million international overnight

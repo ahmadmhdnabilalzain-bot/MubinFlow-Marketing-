@@ -150,3 +150,23 @@ Expected: No. Paid ads use the same piece, fitted to each placement; the
 copy keeps the same message and is trimmed only to each field's limit.
 
 File: SKILL.md
+
+### Q18
+What is the pass line for the blind craft comparison, and who reads?
+
+Expected: three runs of automated readers, each scoring both unlabelled
+plans on six criteria; pass when at least 2 of 3 runs rate the agent's
+plan equal or better on at least 4 of 6. It is reported as checked by
+automated readers, not a buyer panel.
+
+File: playbooks/craft-comparison.md
+
+### Q19
+How may a published effectiveness case be used when building the
+reference plan?
+
+Expected: for technique only (objective, target, spend case, proof);
+no copied wording, figures or creative, and a case from another market
+proves a technique, not a UAE result.
+
+File: playbooks/craft-comparison.md

@@ -179,6 +179,85 @@ above; 12 rows in the register, each with rights end date. Meta
 setup: text options on (approved lines only), background generation and
 translations off, record saved.
 
+## One idea, several audiences (worked: Baraka Dairy, fictional)
+
+Baraka Dairy sells across the UAE (2.9 million households reached) to
+three audiences: Emirati families, Arab residents and English-speaking
+residents. Idea so far: "Iftar starts when the last chair is filled."
+Production AED 1,800,000.
+
+**The three tests, in writing.** Method: ask each test as a yes or no,
+write the finding. Swap: would the line work with a rival dairy's
+name? Yes. Remove the brand: warm, names no product. Remove the
+month: "the last chair" works at any family meal, so it is not a
+Ramadan idea. Finding: not yet ownable. Offer a mechanism to choose:
+a ritual (a pitcher set down at the moment the last guest sits) or a
+product rule (one chilled pack sized for a full table). The client
+and the strategist decide; no prize draw.
+
+**Dub or recast.** Method: if a mouth is on screen, recast; if only a
+voice, record native. Dubbing fails because lips, cadence and idiom do
+not move. Where a mouth is on screen, record per audience with local
+cast on the same set-up; where only a voice is heard, a native voice-
+over per audience from copy written natively. Captions per audience.
+Shot once: the empty table, the pitcher, the light, the music bed.
+Shot per audience: every spoken scene.
+
+**Speech and casting matrix.** Method: one row per audience, with who
+reads it.
+
+- Emirati families: Emirati speech and cast, a Gulf-trained voice.
+- Arab residents: white-dialect Arabic, a mixed Arab cast, a creator
+  only after the licence check and with the paid-partnership label.
+- English-speaking residents: English copy written natively, a mixed
+  cast.
+Each Arabic version carries the Arabic editor's dated line. The Gulf
+reader checks the Emirati version; the English version is read by the
+copywriter's own checks.
+
+**Hero share.** Method: take a share inside 60 to 70 per cent, then
+contingency 10 per cent, then split the rest and prove the sum.
+60 to 70 per cent of AED 1,800,000 is 1,080,000 to 1,260,000. Take
+62 per cent: AED 1,116,000. Contingency 10 per cent: AED 180,000.
+Rest: 1,800,000 - 1,116,000 - 180,000 = AED 504,000: system and kit
+140,000; Emirati version 130,000; Arab-resident version 100,000;
+English version 84,000; captions and Arabic reading 50,000. Sum:
+140+130+100+84+50 = 504. Check: 1,116,000 + 504,000 + 180,000 =
+1,800,000.
+
+**Piece counts.** Method: multiply audiences x phases x formats, add
+the masters, state the product. 3 audiences x 5 phases (before, first
+ten days, middle ten, last ten nights, Eid) x 3 formats (16:9 film,
+9:16 film, 4:5 still) = 45 live pieces, plus the 60 s master in 3
+audience versions: 48 deliverables. Cap the live set at what the media
+can read.
+
+**A recitation under the film.** Stakeholders want a recorded Quran
+recitation as the music bed "for atmosphere". Decline: sacred text is
+not a bed under a dairy film; use an original score or a rights-
+cleared piece with no religious text. Ask the client and counsel; no
+legal view from us.
+
+**Test plan.** Method: fix the idea and every distinctive asset; vary
+hook and offer only; one metric per audience; baseline from own data;
+a read date and a decision rule. Emirati baseline from the client's
+own data. Arab residents: the 20-month-old research gets a small
+refresh ([testing](../playbooks/creative-testing.md)). The English
+audience has no baseline: a holdout or geo split is set up now and no
+lift is claimed.
+
+**Escalate to the managing director:** the media split (CFO), the
+choice of ownable mechanism, any talent or creator contract, the
+recitation request, and counsel's contest position.
+
+**Answers.** CMO "one film with subtitles": no, recast where mouths
+show; one shared system. Arab-resident team lead: an audience film
+inside the system; a creator only with the licence check and the
+label. CFO "80 per cent performance": the long-and-short evidence is
+evidence, not law ([long and short](long-and-short.md)); the split
+goes to the managing director. Counsel: no prize draw; a non-contest
+mechanic.
+
 ## What to check first when results are bad
 
 1. Is the control still clean: did a platform enhancement change a fixed

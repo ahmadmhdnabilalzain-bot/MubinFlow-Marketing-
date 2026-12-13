@@ -61,8 +61,9 @@ number as read, and what it does not tell you.
 
 - Using a leaderboard rank as a product choice.
 - Treating labels from a chat model as ground truth for the test.
-  The reference is always the two human readers; model labels are a
-  candidate under test.
+  The reference is always the two blind reader agents (the
+  gulf-reader and a second reader, scored by `packages/listening`);
+  model labels are a candidate under test.
 - Reading a high accuracy on a two-class dataset as three-class
   performance.
 

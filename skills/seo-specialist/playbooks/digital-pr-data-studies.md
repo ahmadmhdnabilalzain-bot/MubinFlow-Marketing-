@@ -86,9 +86,9 @@ Pick the one the client can defend in public and repeat yearly.
 3. Follow up once after about a week, then stop.
 4. Speed matters for news: prepare a reactive list of topics and an
    approval route so a comment can go out in hours (the client's
-   expert signs; the agent drafts, a person sends).
-5. Everything the agent sends to real people is prepared for a person's
-   release; it never sends outreach itself.
+   expert signs; the agent drafts, the client sends).
+5. Everything the agent sends to real people is prepared for the client's
+   release (release level, LEDGER 4a); it never sends outreach itself.
 
 ## Step 6: reclaim and measure
 
@@ -105,7 +105,7 @@ Pick the one the client can defend in public and repeat yearly.
 - Links from a nofollow or sponsored placement still earn mentions and
   referral traffic; value them as brand, not rank.
 
-## UAE and Gulf specifics
+## UAE specifics
 
 - Paid or sponsored placements, advertorial and influencer-led content
   carry disclosure and permit rules: see `advertiser-and-creator-permits.md` and

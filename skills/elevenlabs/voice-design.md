@@ -2,8 +2,8 @@
 
 Verified: 2026-12-10
 
-Voice Design makes a new voice from a written description. It is a
-person's tool: choose by ear, then record the id (see
+Voice Design makes a new voice from a written description. It is a provider-app
+tool: choose by the automated listening check, then record the id (see
 [voices.md](voices.md)). The adapter does not call it.
 
 ## Design: `POST /v1/text-to-voice/design`
@@ -47,12 +47,13 @@ read [unverified].
 1. Write the description as a casting note: age feel, register, accent,
    pace, warmth, setting ("calm Gulf Arabic woman in her thirties,
    unhurried, clear consonants") [judgment].
-2. Make the previews in one call at guidance 5, then judge each by ear and
-   by transcript on the longest real line; no extra paid lines.
-3. Designed voices work with Eleven v4 but may be less performative than
-   on earlier models [S10]. Check on v4 by ear and transcript before approving.
+2. Make the previews in one call at guidance 5, then judge each by automated
+   listening (audio-check, captions read-back) and by transcript on the longest
+   real line; no extra paid lines.
+3. Designed voices work with Eleven v4 but may be less performative than on
+   earlier models [S10]. Check on v4 by automated listening and transcript
+   before approving.
 4. A designed voice has no consent problem, but it must not be built to
    imitate a real person; the policy forbids impersonation [S14].
-5. For an accent, judge it by ear and by the Arabic editor: no page promises a
-   Gulf accent from a
-   description [judgment].
+5. For an accent, judge it by the reader panel (Arabic editor and Gulf reader):
+   no page promises a Gulf accent from a description [judgment].

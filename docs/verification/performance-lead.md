@@ -5,15 +5,17 @@ checked on 2026-12-06.
 
 ## What was built
 
-- `skills/performance-lead/`: router (`SKILL.md`), 13 playbooks, 12
-  frameworks, 2 templates, 4 worked examples, 5 checklists, `uae.md`,
-  `tools.md` and `sources.md` with 24 sources.
-- `evals/performance-lead/`: 9 scenarios and a rubric.
+- `skills/performance-lead/`: router (`SKILL.md`), 17 playbooks, 18
+  frameworks, 2 templates, 4 worked examples, 10 checklists, `uae.md`,
+  `tools.md` and `sources.md` with 50 sources.
+- `evals/performance-lead/`: 9 files: scenarios and rubrics for the main, bar,
+  CU and PP1 sets, and
+  bar questions.
 
 ## Coverage map
 
 - Review the channel strategy: `playbooks/strategy-review.md`,
-  `examples/tharwa-strategy-review.md`.
+  `worked/tharwa-strategy-review.md`.
 - Allocate budget and pacing: `playbooks/budget-allocation.md`,
   `frameworks/allocation-and-pacing.md`, `templates/budget-allocation.md`,
   `examples/rimal-budget-allocation.md`.
@@ -23,7 +25,7 @@ checked on 2026-12-06.
 - Weekly review and `optimisation-plan`: `playbooks/weekly-review.md`,
   `templates/optimisation-plan.md`, `examples/daleel-optimisation-plan.md`.
 - Diagnose underperformance: `playbooks/underperformance-diagnosis.md`,
-  `examples/sahaab-diagnosis.md`.
+  `worked/sahaab-diagnosis.md`.
 - Launch-readiness gate: `playbooks/launch-readiness-gate.md`,
   `checklists/launch-readiness.md`.
 - Scale up or down: `playbooks/scale-decision.md`,
@@ -93,3 +95,23 @@ checked on 2026-12-06.
 - Source pages were read through search excerpts and page text; the
   independent reviewer should open each cited page.
 - Ramadan 2027 dates depend on moon sighting and are marked expected.
+
+## Finishing pass (round 58)
+
+Checked by automated readers: the pack validator, the line checker and
+the tool tests (counts in the round report).
+
+- Router: every file in the pack is linked from `SKILL.md` and no link
+  is dead. No file was removed; none is covered by a newer judgement
+  file.
+- Sources: every one of the 50 sources is cited by a remaining file.
+- Matrix: `docs/standards/skill-matrix-performance-lead.md` gains a
+  "Taught in" field per row and rows PL15 to PL18.
+- Round 60: the person lines were reworded to name the automated reader
+  or package (`packages/arabic-check`, `reader-panel`, `watch`,
+  `ad-report`), or to say the client releases (release level, LEDGER
+  4a). Kept as the client's or the owner's own: contract signatures,
+  paying invoices, placing orders, presenting, coaching, and the
+  agency lead's contact with platform staff. The two worked cases that
+  were not artifacts moved to `worked/`; four playbooks were added for
+  PL15 to PL18.

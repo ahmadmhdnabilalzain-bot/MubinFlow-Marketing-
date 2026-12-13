@@ -14,7 +14,8 @@ specified together, so the copy sits in the wireframe, not after it.
 
 The copywriter owns the writing; the arabic-editor owns Arabic
 correctness; the creative-director gives final brand sign-off on
-wording, as on all copy; the client approver releases it. This agent
+wording, as on all copy; the reader panel checks it and the client
+chooses. This agent
 owns neither wording nor brand sign-off: it writes the job, the limit
 and the evidence, and the page spec says who signs.
 
@@ -28,7 +29,7 @@ and the evidence, and the page spec says who signs.
 4. Give the copywriter the job, the limit and the evidence; do not
    write final brand copy yourself.
 5. Send Arabic lines to the arabic-editor and the attested-usage check ([Arabic
-   review](../playbooks/arabic-native-review.md)).
+   review](../playbooks/arabic-reader-review.md)).
 6. Test a wording only when traffic allows; otherwise record the
    change and read it before and after, with its limit.
 
@@ -96,7 +97,7 @@ the source row, never a person's name.
   is a trap on a service for women; the copywriter and arabic-editor
   packs hold the rule for address by audience, so ask them, and state
   the address form in the spec.
-- Gulf register for a casual brand, plainer standard Arabic for a
+- Khaleeji register for a casual brand, plainer standard Arabic for a
   bank, clinic or government-linked client; the arabic-editor sets it.
 - Digits: follow the client's sheet; Latin digits inside prices and
   phone fields are the safe default; check with the editor.

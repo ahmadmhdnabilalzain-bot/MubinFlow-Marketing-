@@ -1,9 +1,8 @@
 // Is one record good for one use? Read against a post's platform,
 // country, medium and dates. Renewal facts (UAE advertiser permit:
-// one year, lapses if not renewed within 30 days after expiry; Saudi
-// Mawthooq: three years): skills/compliance/
-// advertiser-and-creator-permits.md (read 2026-12-11) and
-// skills/gcc-markets/saudi-creator-licence.md (read 2026-12-10).
+// one year, lapses if not renewed within 30 days after expiry):
+// skills/compliance/advertiser-and-creator-permits.md (read
+// 2026-12-11).
 import type { RightsMedium, RightsRecord } from "@payroll/contract";
 import { gulfDayNumber } from "./gulf-calendar-dates";
 

@@ -59,7 +59,7 @@
   standing release below.
 - Standing release: name Rimal flows F1 to F6; audience consented
   contacts not suppressed; trigger as in the table; hours 08:00 to 21:00
-  Gulf time; frequency cap 3 emails a week; stop rules complaint rate
+  UAE time; frequency cap 3 emails a week; stop rules complaint rate
   0.10 per cent or 2 per cent hard bounces; owner Layla (founder); end
   date 2027-03-17.
 - Back-fill: no existing contact enters F2 or F6 at launch; F6 takes the
@@ -73,7 +73,7 @@
 - Delays, F5: 10 days after delivery, reminder after 7 days.
 - Delays, F6: at the trigger, day 7, day 21.
 - Delays, F7: at order placement, a call after 24 hours with no reply.
-- Send hours: email 08:00 to 21:00 Gulf time; WhatsApp utility messages
+- Send hours: email 08:00 to 21:00 UAE time; WhatsApp utility messages
   09:00 to 18:00; no promotional WhatsApp or SMS outside 09:00 to 18:00.
 - Frequency cap: 3 emails a week per contact, flows included; no
   WhatsApp marketing at launch.

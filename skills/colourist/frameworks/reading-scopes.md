@@ -3,7 +3,7 @@
 Read when you judge a frame by its measures or must say why a shot
 fails. Take scopes from the source frame or a lossless still, never
 from a compressed screen grab. Whether motion looks right is for a
-person to confirm (`viewer-or-person`).
+automated check (`viewer-or-check`).
 
 ## What each scope tells you
 
@@ -19,6 +19,33 @@ person to confirm (`viewer-or-person`).
   transform.
 - **Histogram**: how many pixels at each level; good for banding
   (comb-like gaps after a big stretch) and for the clipped share.
+
+## Scope level against legibility
+
+The waveform and a pixel's percentage are encoded values: they
+follow the transfer curve, not light [S36]. Legibility depends on
+relative luminance, which first turns each encoded value back to
+linear: for sRGB, linear = ((v + 0.055) / 1.055) to the power 2.4
+above 0.04045, then L = 0.2126 R + 0.7152 G + 0.0722 B, and the ratio
+is (L1 + 0.05) / (L2 + 0.05) [S37]. At least 4.5 to 1 for text, 3 to
+1 for large text [S29].
+
+Worked case, fictional: a white subtitle at 92 per cent over a sand
+wall at 78 per cent. Fourteen points looks like a lot of separation.
+In linear light the wall is 0.55 and the subtitle 0.82, so the
+contrast is 1.41 to 1, and 1.45 to 1 on a gamma 2.4 screen
+(arithmetic on [S37]). It fails 4.5 to 1 by a wide margin: the
+scope was right about the signal and silent about legibility.
+
+How far a shortcut misleads (white text, wall at the given encoded
+level): 50 per cent gives 4.0 to 1 true and 2.0 by dividing the
+codes; 60 per cent, 2.8 and 1.7; 70 per cent, 2.1 and 1.4. Dividing
+codes understates the ratio by about a half in mid-greys, so it can
+fail a caption that passes and, read as points of gap, it fools the
+eye the other way. Convert before you divide, measure the brightest
+patch under the text, and never pass a caption from the scope alone.
+Video is BT.709, not sRGB; the two differ a little in the darks, so
+treat the result as within 10 per cent [judgment].
 
 ## Reading a vertical frame
 
@@ -51,7 +78,8 @@ frame, or the background decides the reading. Record the box.
 ## What scopes cannot tell you
 
 Whether the colour is pleasing, whether the face looks waxy, whether
-the whole film flows. Those need a person and a phone screen.
+the whole film flows. Those need the phone-class emulation and the automated
+checks (calibration-and-viewing).
 
 ## Failure modes
 

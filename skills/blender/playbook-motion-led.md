@@ -62,7 +62,7 @@ On-screen text equals the script by string comparison; brand colours
 sampled within tolerance; no banding on three gradient frames;
 sound loudness within target; the Arabic version reviewed by a
 person. Motion quality (weight, easing, rhythm) is
-`viewer-or-person`.
+`viewer-or-check`.
 
 ## Output
 

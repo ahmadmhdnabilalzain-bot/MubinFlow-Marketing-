@@ -10,9 +10,9 @@ Verified: 2026-12-06
 The agent can, with no person editing: take a script and a folder of
 cleared assets, transcribe or generate speech, assemble clips, add
 captions, brand elements and music from a cleared library, render
-several aspect ratios and languages, and upload the files. A person
-must still release anything public, paid or sent to real people (see
-[SKILL.md](SKILL.md)).
+several aspect ratios and languages, and upload the files. The client
+still releases anything public, paid or sent to real people (release
+level, LEDGER 4a; see [SKILL.md](SKILL.md)).
 
 ## Tooling options
 
@@ -46,13 +46,13 @@ must still release anything public, paid or sent to real people (see
    [measurement](../measurement/SKILL.md); fixed frame
    rate; deterministic output. Done when the same inputs give the
    same file.
-4. **Check**: automated checks plus the manual list in
+4. **Check**: automated checks plus the list in
    [quality-checklist.md](quality-checklist.md): duration, audio
    loudness, caption overflow, blank frames, Arabic shaping,
    file size. Done when every automated check passes and a frame
-   grab per language is checked.
-5. **Publish**: via API (below) into drafts or a schedule; a person
-   releases.
+   grab per language is read by `viewer-frames` and `arabic-check`.
+5. **Publish**: via API (below) into drafts or a schedule; the client
+   releases (release level, LEDGER 4a).
 
 ## Publishing by API
 
@@ -84,7 +84,8 @@ Weekly "new roast" 15-second video: data file with roast name, notes,
 price in AED, a cleared photo; two languages; two ratios; four renders
 per week from one template. Checks: price format, no text overflow,
 audio at target loudness, captions in both. The batch is signed off on Monday,
-then released by a person or covered by a released content calendar.
+then released by the client (LEDGER 4a) or covered by a released
+content calendar.
 
 ## Failure modes
 

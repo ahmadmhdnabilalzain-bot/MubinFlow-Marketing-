@@ -75,6 +75,16 @@ shows little) and the web tools (read, never seen).
     feel first, write "Not assessed" and "Do not", run the quality
     gate and send it to the Account Manager.
 
+## After the assessment: the full social study
+
+The assessment reads at most two rivals and one look at each profile.
+When the client takes a plan, the [social study](social-study.md)
+reads the client's own account and five rivals in the same line of
+business in full, post by post, watches every video, and reports
+faults, gaps, repetition and dullness with stills. The plan must beat
+both the client's best and every rival's best on each content type.
+Do not run the study before the plan is bought.
+
 ## Two tracks
 
 The three opportunities cover two tracks: foundations (a fixed link,

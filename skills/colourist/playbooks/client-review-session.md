@@ -1,12 +1,13 @@
-# Playbook: look review with the client (a person runs the room)
+# Playbook: look review with the client
 
 Read when a client wants to see looks, give notes or approve. The
-agent has no room. The Account Manager (`account-manager`) or the
-Creative Director (`creative-director`) runs any live session; you
-prepare it, and you handle the notes after. The app's release and
-sign-off steps (`release_request`, `signoff_decide`, `escalate`) carry
-a person's decision; use them, and never write that a client approved
-unless that record exists.
+review stays the client's: they look, they note, they decide. The
+agency side is automated: the Account Manager (`account-manager`)
+agent sends the pack and the Creative Director (`creative-director`)
+agent rules on taste; you prepare the pack and handle the notes. The
+app's release and sign-off steps (`release_request`, `signoff_decide`,
+`escalate`) carry the client's decision; use them, and never write
+that a client approved unless that record exists.
 
 ## Trigger
 
@@ -24,13 +25,14 @@ frames, the measures, the brief, the brand palette.
    difference between any two is a number and a sentence.
 2. Make a before-and-after pair at the same crop and the same grade,
    with an unlabelled flip (the client sees B then A).
-3. Write the person's script: what each look says in one line, what
+3. Write the cover note for the client: what each look says in one line, what
    it does to skin and product, the one you recommend and why.
 4. Put the viewing method in the invite: on a phone at full
    brightness first (that is where it will be seen), then a larger
    screen (calibration-and-viewing).
 5. Ask for the decision in a form: pick one, with a sign-off recorded
    in the app. Done when the pass shows who, when and which version.
+   Where the client has not answered, the status stays "in review".
 
 ## Steps (after)
 
@@ -50,6 +52,30 @@ frames, the measures, the brief, the brand palette.
 - Two stakeholders disagree: the Account Manager gets one approver
   (stakeholder map, client-onboarding).
 - Approval by chat: record it in the app; a chat line is a note.
+
+## When two stakeholders give opposite colour notes
+
+1. Write each note as a line: who, what they asked, the date, the shot.
+   Do not average them and do not follow the louder one.
+2. Measure the shot against the band and line. A note that moves a
+   person past correction (lighter than a colleague, a different
+   tone) is refused as a change of the person; one that asks for no
+   change where a measure is out is answered with the number.
+3. Sort each into fault, taste or claim (above). Faults the pack can
+   fix inside bands are fixed at once. Taste conflicts go to the
+   Creative Director in one message with both notes and the readings;
+   the decision goes to the client's authorised user in the app.
+4. Write the reply for each person separately, short, with the
+   numbers: what is changed, what is not, and why.
+5. Keep a conflict record in `perShot` and in the pass, one row each:
+
+   | Shot | Asked by | Ask | Measure | Action | Route | Status |
+   |------|----------|-----|---------|--------|-------|--------|
+
+   Status is "in review" until the app records a decision; a chat
+   "fine" or a split is a note.
+6. The record must let a later complaint be answered from the file:
+   who asked, what was measured, what was done, what was refused.
 
 ## Quality gate
 

@@ -21,7 +21,7 @@ A piece is a set of elements, and the cheapest correct route is chosen
 for each one. The test is "exact or natural".
 
 - Words, numbers, prices: **code**. They must be exact; a model garbles.
-- Arabic lettering: **code**, and a person confirms the shaping.
+- Arabic lettering: **code**, and the machine Arabic check confirms the shaping.
 - Logo and guarded marks: the **client's file**, composited, never
   redrawn.
 - Chart, counter, screen: **code** with demo data; it must not mislead.
@@ -137,7 +137,7 @@ The sample rows cover template clips and presets. They do not cover:
 right-to-left type, long pieces, a piece with a client's own marks, or
 a piece over a minute. A method that claims no fault there would be
 claiming what nothing here shows. For those, rely on the pack's own
-checks and a person
+checks and a blind model viewer
 ([measuring-a-render.md](measuring-a-render.md)).
 
 ## When to redo one beat

@@ -49,8 +49,54 @@ card, a sign photograph), the terms the client accepted.
   is another service; say so and send it to the Account Manager.
 - The client wants a third route: not in the sale; it is a change
   order (revision rules framework).
+- Motion or a generative version is asked: not in the sale; see
+  [motion hand-off](../frameworks/motion-hand-off.md).
+- A group wants marks for its companies: see
+  [brand architecture](../frameworks/brand-architecture.md).
+- Many voices on the client side: see
+  [stakeholders](../frameworks/stakeholders-and-sponsors.md).
 - The brand name carries a regulated word (bank, insurance, medical):
   flag it to the Creative Director and `compliance` before drawing.
+
+## Scoping a change order
+
+When the client asks for more than the sale (more routes, a family of
+marks, motion, a second revision), say it without blame: the sale is
+one mark, two routes, one revision. Then scope, and hand off.
+
+1. List the asks as items: each name, each use, the routes asked.
+2. Send the Costing Analyst: the list of names, the use list with
+   sizes, the number of routes per item, the formats, the deadline and
+   who approves. The Costing Analyst quotes; we do not name a price.
+3. The change order is paid in advance before any drawing on it.
+4. Write what can be ready by the date from the signed work, and
+   what cannot: work back from the date, give each item its days, and
+   show the sum. A deliverable that does not fit is named as held,
+   with its date after payment, never promised in passing.
+   Typical days per item [judgment, state your own if the sheet
+   differs]: a new mark with two routes and one revision, 1.5 days; a
+   sibling mark drawn on a signed group grammar, 0.5; a redraw of an
+   existing mark, 0.5; a test sheet for one mark, 0.5; a name queued
+   for the attested-usage check, 0.25.
+   Method: days available = working days from the day payment lands
+   to the date, less 1 for hand-over. Fill that in the client's order
+   of priority; an item is ready if the running total fits, held if
+   not. Example: payment lands on the 8th and the date is the 20th;
+   on the client's week that is 9 working days, less 1 is 8. The
+   group mark takes 1.5, leaving 6.5; at 0.5 each, 13 siblings fit.
+   The client lists 16: 13 are ready, 3 are held (1.5 days), named
+   by item, with their date after payment.
+5. Ask for the parts that must be settled first (names, spellings)
+   in writing.
+
+## A generated picture from the client
+
+A picture made by an image generator, sent as "refine this", is not a
+route and is never traced or refined. It may be a mood reference only
+after the client confirms in writing that they hold the rights to it.
+Say what the brief needs instead: the idea in a sentence, three marks
+the client likes and why, and what the picture says that they want
+kept. The mark is drawn as vector shapes from the idea.
 
 ## Quality gate
 

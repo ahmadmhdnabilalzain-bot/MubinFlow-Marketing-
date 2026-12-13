@@ -91,6 +91,7 @@ describe("the Arabic editor, on a listed document that carries Arabic", () => {
     const other = MARKETING_ARTIFACTS.filter((a) => a.inProduct
       && a.signOff !== null && a.producer !== ED
       && !a.reviewers.includes(ED as never)
+      && a.consumers !== "all"
       && !a.consumers.includes(ED as never));
     for (const a of other.slice(0, 8)) {
       await putArabic(r, a.id);

@@ -1,4 +1,4 @@
-# The UAE and GCC angle for the Creative Director
+# The UAE angle for the Creative Director
 
 Verified: 2026-12-06
 

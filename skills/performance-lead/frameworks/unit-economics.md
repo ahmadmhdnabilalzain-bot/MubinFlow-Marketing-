@@ -19,7 +19,9 @@ target. Break-even is on contribution, never on gross margin.
    client's own reorder rate is on record [judgment].
 3. **Goal check.** Goal conversions times allowable CPA against the
    budget: can the money buy the goal at a cost that pays back?
-4. **Floor.** The break-even return is the floor for a first-order
+4. **Another market.** A market outside the UAE is outside the agency's
+   scope: say so and pass it to the account manager.
+5. **Floor.** The break-even return is the floor for a first-order
    channel; a creation channel may sit under it only while the
    repeat contribution inside the window clears it.
 
@@ -77,7 +79,7 @@ consultation.
   stage the client calls a qualified lead and use the close rate; with
   gross margin 52 per cent and 22 per cent of qualified leads becoming
   clients, the cost per client is 900 / 0.22 = AED 4,091
-  ([strategy review example](../examples/tharwa-strategy-review.md)).
+  ([strategy review example](../worked/tharwa-strategy-review.md)).
 - Capacity-bound businesses (Daleel Home Care): allowable CPA is a
   ceiling, but technician hours bind first; when the diary is full the
   right marginal spend is zero.

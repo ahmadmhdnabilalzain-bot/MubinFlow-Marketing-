@@ -39,6 +39,7 @@ for the four role packs and `video-production`, then `npm run check`.
 ## What remains
 
 Craft guidance is judgement and is tagged as such. Figures for Gulf
-broadcasters and social platform loudness are not confirmed in a
-primary source and are marked `[unverified]`. A person must listen to,
-and look at, finished files; the pack says where.
+broadcasters and social platform loudness are not confirmed in a primary source
+and are marked `[unverified]`. Finished files are listened to and looked at by
+the viewer's report (`viewer-av`), `audio-check` and blind model viewers, never
+claimed as heard by a person; the pack says where.

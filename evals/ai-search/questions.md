@@ -250,6 +250,6 @@ Name two decision rules before a client spends on ChatGPT ads.
 
 Expected: Organic basics and landing page pass first; one capped test in the UAE
 with a wired conversion event; judge on cost per conversion after an agreed
-count, not a week of beta data; a person releases spend.
+count, not a week of beta data; the client releases spend.
 
 File: paid-in-answers.md

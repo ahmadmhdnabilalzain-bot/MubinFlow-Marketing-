@@ -1,0 +1,14 @@
+{
+  "version": 1, "language": "ar", "engine": "whisperx",
+  "duration": 6.0,
+  "words": [
+    {"text": "القائمة", "start": 0.4, "end": 0.9},
+    {"text": "الجديدة", "start": 0.9, "end": 1.4},
+    {"text": "تبدأ", "start": 1.4, "end": 1.8},
+    {"text": "يوم", "start": 1.8, "end": 2.0},
+    {"text": "الجمعة،", "start": 2.0, "end": 2.6},
+    {"text": "وأول", "start": 2.7, "end": 3.1},
+    {"text": "خمسين", "start": 3.1, "end": 3.6},
+    {"text": "ضيفا", "start": 3.6, "end": 4.0}
+  ]
+}

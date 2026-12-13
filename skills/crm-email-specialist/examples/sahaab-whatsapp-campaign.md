@@ -14,7 +14,7 @@
 ## Campaign
 - Campaign S-03, "Laser hair removal, winter booking window".
 - Channel: mixed
-- Send: 2026-12-17 11:00 Gulf time on WhatsApp with an email twin, in
+- Send: 2026-12-17 11:00 UAE time on WhatsApp with an email twin, in
   daily batches of 250 for four days.
 - Objective: 40 booked laser consultations in 14 days at no more than
   AED 260 each.
@@ -84,7 +84,7 @@
   working window, time zone Asia/Dubai; cap of one marketing message a
   week per contact.
 - Release gate: threshold 250 contacts, so every daily batch is released
-  by a person after the previous day's quality rating shows green;
+  by the client after the previous day's quality rating shows green;
   releaser Faisal (operations manager). A new business portfolio starts
   at 250 unique contacts in a rolling 24 hours.
 - Stop rules: quality rating falls to medium, blocks above 2 per cent of

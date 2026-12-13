@@ -15,8 +15,8 @@ an answer script, and then you turn the notes into changes.
 
 1. Review brief, one page: shots in order, what each change is (finish,
    placement or alteration, see [product truth](
-   ../frameworks/product-truth-and-honest-edits.md)), what is held for a
-   person, what the client must decide.
+   ../frameworks/product-truth-and-honest-edits.md)), what is held for
+   machine check, what the client must decide.
 2. Before and after of the same frames, for each shot, plus the first,
    middle, last and worst frames; phone-size view available.
 3. The truth lines, ready to state (below).
@@ -54,7 +54,7 @@ Hold the line kindly and offer an honest option every time.
 ## After the room (you do)
 
 1. Turn the sheet into the change list, one row per change, with kind,
-   owner, hours and a due date in Gulf time.
+   owner, hours and a due date in UAE time.
 2. Truth changes go to the Creative Director and `compliance` first.
 3. Look changes are done within the rung; scope changes go back through
    the change-order route of the account manager.

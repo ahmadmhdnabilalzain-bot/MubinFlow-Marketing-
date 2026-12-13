@@ -44,6 +44,33 @@ early.
   the client and the agency fall in; Finance owns this. Guidance for marketers,
   not legal advice; confirm with the regulator or counsel before acting.
 
+## Notice, intellectual property and reporting positions
+
+A client may ask to shorten notice, take all intellectual property
+and receive more reporting. You do not agree terms; you hold a
+position for the Managing Director and counsel.
+
+- **Notice**: a longer notice protects both sides. Hold 90 days;
+  move toward 60 as a trade (for a term or a fee), not to 30, and
+  make it mutual: the agency gives the same notice. Notice is
+  in writing from a named person.
+- **Intellectual property**: commissioned creative, once paid for,
+  belongs to the client under the contract. The agency keeps its
+  templates, tools, methods and know-how, and the client receives a
+  licence to use them with the delivered work. Third-party material
+  (stock, fonts, music, creator content) keeps its own licence and
+  term; it cannot be assigned. State what the client receives at
+  hand-over. Assigning "everything, templates and tools included"
+  is not on offer from the account manager.
+- **Reporting**: ask what decision the report serves. Offer a monthly
+  dashboard plus a fortnightly call in place of weekly written
+  reports, with a named exception report when a measure moves past a
+  limit. If weekly is kept, price the hours it adds.
+- **Say it as a pair** (see
+  [negotiation](negotiation-scope.md)): "Sixty days, mutual, in
+  return for a twenty-four month term."
+- Guidance for marketers, not legal advice; counsel reads the terms.
+
 ## Cheques and late payment
 
 Post-dated cheques are a normal UAE way to secure payment.

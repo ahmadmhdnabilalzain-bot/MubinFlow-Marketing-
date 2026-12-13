@@ -1,0 +1,196 @@
+{
+ "source": "dist",
+ "when": "2026-12-11T10:30:26.302Z",
+ "runs": [
+  {
+   "id": "desktop-en",
+   "viewport": "desktop",
+   "locale": "en",
+   "frames": [],
+   "video": null,
+   "numbers": {
+    "fpsMean": 57.8,
+    "fpsMin": 29.9,
+    "fpsP5": 59.5,
+    "frames": 308,
+    "lcpMs": 84,
+    "cls": 0.0204,
+    "totalBytes": 1147676,
+    "requests": 13,
+    "glBytes": 5572876,
+    "glContexts": 2,
+    "gpuBytes": 0,
+    "gpuBuffers": 0,
+    "gpuTextures": 0,
+    "consoleErrors": [],
+    "inpWorstMs": 32,
+    "inpP75Ms": 32,
+    "interactions": 4
+   },
+   "dirRtl": false,
+   "overflowX": false,
+   "page": "/"
+  },
+  {
+   "id": "desktop-ar",
+   "viewport": "desktop",
+   "locale": "ar",
+   "frames": [],
+   "video": null,
+   "numbers": {
+    "fpsMean": 52.3,
+    "fpsMin": 20,
+    "fpsP5": 29.9,
+    "frames": 259,
+    "lcpMs": 128,
+    "cls": 0.0237,
+    "totalBytes": 1134729,
+    "requests": 16,
+    "glBytes": 5572876,
+    "glContexts": 2,
+    "gpuBytes": 0,
+    "gpuBuffers": 0,
+    "gpuTextures": 0,
+    "consoleErrors": [],
+    "inpWorstMs": 32,
+    "inpP75Ms": 32,
+    "interactions": 4
+   },
+   "dirRtl": true,
+   "overflowX": false,
+   "page": "/"
+  },
+  {
+   "id": "phone-en",
+   "viewport": "phone",
+   "locale": "en",
+   "frames": [],
+   "video": null,
+   "numbers": {
+    "fpsMean": 0,
+    "fpsMin": 0,
+    "fpsP5": 0,
+    "frames": 0,
+    "lcpMs": 128,
+    "cls": 0,
+    "totalBytes": 3461329,
+    "requests": 36,
+    "glBytes": 5572876,
+    "glContexts": 2,
+    "gpuBytes": 0,
+    "gpuBuffers": 0,
+    "gpuTextures": 0,
+    "consoleErrors": [],
+    "inpWorstMs": 0,
+    "inpP75Ms": 0,
+    "interactions": 5
+   },
+   "dirRtl": false,
+   "overflowX": false,
+   "page": "/"
+  },
+  {
+   "id": "phone-ar",
+   "viewport": "phone",
+   "locale": "ar",
+   "frames": [],
+   "video": null,
+   "numbers": {
+    "fpsMean": 58.1,
+    "fpsMin": 8.6,
+    "fpsP5": 59.5,
+    "frames": 241,
+    "lcpMs": 112,
+    "cls": 0,
+    "totalBytes": 1198290,
+    "requests": 15,
+    "glBytes": 5572876,
+    "glContexts": 2,
+    "gpuBytes": 0,
+    "gpuBuffers": 0,
+    "gpuTextures": 0,
+    "consoleErrors": [],
+    "inpWorstMs": 32,
+    "inpP75Ms": 24,
+    "interactions": 5
+   },
+   "dirRtl": true,
+   "overflowX": false,
+   "page": "/"
+  }
+ ],
+ "throttled": [
+  {
+   "id": "phone-en-throttled",
+   "viewport": "phone",
+   "locale": "en",
+   "frames": [],
+   "video": null,
+   "numbers": {
+    "fpsMean": 0,
+    "fpsMin": 0,
+    "fpsP5": 0,
+    "frames": 0,
+    "lcpMs": null,
+    "cls": 0,
+    "totalBytes": 300845,
+    "requests": 12,
+    "glBytes": 0,
+    "glContexts": 0,
+    "gpuBytes": 0,
+    "gpuBuffers": 0,
+    "gpuTextures": 0,
+    "consoleErrors": [
+     "Transition was aborted because of invalid state. Page already revealed"
+    ],
+    "inpWorstMs": 40,
+    "inpP75Ms": 40,
+    "interactions": 5
+   },
+   "dirRtl": false,
+   "overflowX": false,
+   "page": "/"
+  },
+  {
+   "id": "phone-ar-throttled",
+   "viewport": "phone",
+   "locale": "ar",
+   "frames": [],
+   "video": null,
+   "numbers": {
+    "fpsMean": 0,
+    "fpsMin": 0,
+    "fpsP5": 0,
+    "frames": 0,
+    "lcpMs": 504,
+    "cls": 0.0458,
+    "totalBytes": 599053,
+    "requests": 13,
+    "glBytes": 0,
+    "glContexts": 1,
+    "gpuBytes": 0,
+    "gpuBuffers": 0,
+    "gpuTextures": 0,
+    "consoleErrors": [],
+    "inpWorstMs": 24,
+    "inpP75Ms": 24,
+    "interactions": 5
+   },
+   "dirRtl": true,
+   "overflowX": false,
+   "page": "/"
+  }
+ ],
+ "forms": [
+  {
+   "id": "reduced-motion",
+   "ok": true,
+   "note": "no endless animation running"
+  },
+  {
+   "id": "no-webgl",
+   "ok": true,
+   "note": "page readable without WebGL, no errors"
+  }
+ ]
+}

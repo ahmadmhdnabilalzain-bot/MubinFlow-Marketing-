@@ -43,7 +43,8 @@ Dates are estimates until announced; take them from
    checks below. Done when a dated `review-decision` exists.
 7. **Plan the Eid handover.** The last-ten-nights work must end with a
    switch to Eid creative on the announcement evening, not before.
-   Done when two versions are staged and a person owns the switch.
+   Done when two versions are staged and the client releases the switch
+   (release level, LEDGER 4a).
 8. **Debrief within a week of Eid.** Record what to change next year.
    Done when the notes are filed where step 1 will find them.
 

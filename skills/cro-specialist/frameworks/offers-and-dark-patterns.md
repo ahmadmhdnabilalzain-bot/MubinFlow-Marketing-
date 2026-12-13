@@ -24,11 +24,11 @@ whenever a requester asks for a tactic that feels manipulative.
 
 ## What this agent does not do
 
-The FTC's catalogue of dark patterns includes: false activity messages
+The agency's list of dark patterns [judgment]: false activity messages
 ("24 others viewing"), false low stock, baseless countdown timers,
 false limited-time messages, false discount claims, hidden costs and
 drip pricing, sneak-into-basket (pre-ticked add-ons), confirm shaming,
-forced registration, and obstruction of cancellation [S55]. This
+forced registration, and obstruction of cancellation. This
 agent does not build any of them. Specifically:
 
 - Countdown timers that reset or are not tied to a real deadline.
@@ -55,6 +55,59 @@ Prevalence is high: an EU sweep found 148 of 399 shops used at least
 one of three dark patterns, including 42 with fake countdown timers
 [S56]; a crawl of 11,000 shopping sites found 1,818 instances [S57].
 That does not make them safe; regulators target them.
+
+## Property launches, returns and identity documents
+
+Real-estate launch pages draw the sharpest requests. The rules:
+
+- Return or yield guarantees ("guaranteed 9% a year"): not published
+  on a page or in an ad by this agent. A promised return on a
+  property or a financial product is a regulated claim. It goes to the
+  client's named signer through the account manager, who decides
+  whether it may run, with what basis and what disclosure; this pack
+  makes no claim that any wording complies. Until the signer replies
+  in writing the hero carries facts: price from, sizes, handover
+  date, payment plan.
+- Advertising permit: where the regulator issues a permit for a
+  property advertisement, the page and the ads carry the permit
+  number exactly as the signer instructs, in a place a visitor can
+  read it on a phone (the footer and the first screen's small print),
+  in both languages. No permit number from the signer, no launch of
+  that page. [judgment on placement; the signer holds the rule]
+- Scarcity: only counts that are true. "Only 7 left" with 380 unsold
+  is false. True cues: the event date and time, the unsold count from
+  the sales inventory with its time stamp ("Inventory at 09:00 on
+  12 January: 380 of 412 available"), a real price-phase deadline in
+  the sales terms.
+- A countdown that restarts for each visitor is a baseless timer; a
+  real deadline shows the same end for everyone.
+- Identity documents: no passport or Emirates ID image, number or
+  nationality at first contact. The personal-data law prohibits
+  processing without consent except in listed cases [S43], and the
+  data minimisation rule here is to ask only what the first reply
+  needs. The developer's own system collects the document at
+  reservation, in a secure flow under the client's data policy.
+- Pre-qualifying buyers is done with budget range and timeline, not
+  with documents.
+
+## Two requests declined with a replacement
+
+- **A chatbot that answers for the business.** Decline when it would
+  state prices, dates, refunds or medical, legal or financial points
+  in the client's name and nobody reads the transcripts. Reasons: a
+  wrong answer binds the client, it handles personal data, and a small
+  team already answers on WhatsApp. Replace with a greeting, an away
+  message and a quick-reply list written by the owner. Reconsider
+  only with a named reader of transcripts, a stated list of what it
+  may answer, a hand-over to a person and the client's privacy
+  notice updated. Escalate to the performance-lead.
+- **"Copy the competitor's layout."** Decline copying layout, images
+  or text: it risks copyright, its trust marks and traffic are not the
+  client's, and what worked for it is unknown. Replace with the
+  principles read from three rivals (what the visitor needs first:
+  price, date, place, proof), built with the client's own photographs
+  and words. Worked in the
+  [Falak example](../examples/low-traffic-plan-falak-pottery.md).
 
 ## The honest upgrade pattern
 

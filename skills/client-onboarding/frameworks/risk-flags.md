@@ -41,6 +41,14 @@ with a task.
 12. Dependency on one channel or one person (the founder runs ads).
     Action: document and plan a handover.
 
+## Sequences that follow a flag
+
+- Flag 4 on a dated launch: [regulated launch
+  path](../playbooks/regulated-launch-path.md) writes the gates and
+  the path backward from the public date.
+- Flag 7 with a blocked account: [blocked account
+  recovery](../playbooks/blocked-account-recovery.md).
+
 ## Scoring and action
 
 - Any red flag on 1, 2, 4 or 11 blocks the start of work until resolved or

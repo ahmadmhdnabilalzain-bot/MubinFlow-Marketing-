@@ -131,3 +131,28 @@ internal links except the footer. Cause: thin, orphaned templates. Fix:
 add a 400-word expert profile (doctor-reviewed), link from each service
 page the doctor performs, then request inspection of five pages and
 recheck the report in 4 weeks. Not the fix: resubmitting the sitemap.
+
+## Removing indexed URLs: noindex, not robots
+
+To remove a URL from the index, Google must fetch it and see the signal.
+A `Disallow` stops the fetch, so a `noindex`, a 410 or a canonical on
+that URL is never read, and the URL can stay indexed with no snippet.
+[S16][S145] Use, in order: a 404 or 410 for pages that are gone; a
+`noindex` (meta tag or `X-Robots-Tag`) for pages that exist and should
+not be indexed; a login for private pages; the Removals tool as a
+stopgap of about 6 months. [S145] Add a `Disallow` last, once the
+`noindex` has been seen and the pages have fallen from the index. `noindex`
+does not save crawl: Google still fetches to read it, so expect crawl to
+fall slowly over weeks. [S110]
+
+## The Indexing API is not for ordinary pages
+
+The Indexing API accepts only pages with `JobPosting` markup or a
+`BroadcastEvent` inside a `VideoObject` (livestreams). It is not for
+listings, products or articles, and using it that way is outside
+Google's guidance. [S143] The default quota is 200 publish requests a
+day per project, with 180 metadata reads and 380 requests a minute. [S144]
+A listing site's supported alternatives are clean sitemaps with an honest
+`lastmod`, strong internal links to new items, fast responses, and
+status codes that tell the truth. [S3][S110] Refuse the API for a
+marketplace and say why.

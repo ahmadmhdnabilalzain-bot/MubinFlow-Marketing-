@@ -1,7 +1,7 @@
 # Gulf voice shortlist (dated)
 
 Verified: 2026-12-10. Re-read before every casting; the library
-changes weekly. Read when a Gulf Arabic voice is to be cast.
+changes weekly. Read when an Emirati Arabic voice is to be cast.
 
 This is a list of candidates to test, never a pick. Each one goes through the
 [voice test](../playbooks/native-listener-test.md) first: Gemini transcribes the
@@ -12,9 +12,10 @@ audio and rates the accent for the named country.
 A read-only call to the ElevenLabs shared-voice listing, language
 `ar`, accent `gulf`, sorted by a year of use: 27 voices. [S23] No
 voice carries an `ar-AE` locale, and the accent filter `emirati`
-returned none; every Gulf voice is labelled `ar-SA`. A label is the
-uploader's own word, not a test. [S23][unverified: no one has heard
-them]. The agent cannot hear; the shortlist is data only. The one
+returned none; every Gulf-accent voice carries another locale
+label. A label is the uploader's own word, not a test. [S23]
+[unverified: no one has heard them]. The agent cannot hear; the
+shortlist is data only. The one
 dated listening note (Gemini, 2026-12-10, previews only) scored
 Hamad 5, Dana 5, Mohammed 5 (Modern Standard), Yousuf 4.8 and
 Khalifa 3 of 5; the rest of the list is untested.
@@ -33,9 +34,9 @@ Advertising and short films:
   short preview line on 2026-12-10, "clearly an Emirati accent
   but a robotic rhythm", 3 of 5 (listening note in
   `docs/benchmarks/routes/g20-arabic-gulf-voice-and-lipsync.md`).
-  Gemini is not a native listener, so this is a screen, not a
-  verdict: not cast unless a native listener hears it on the
-  client's own line and clears it. [judgment]
+  Gemini's rating is a screen, not a verdict: not cast unless the
+  speech-to-text read-back and the reader panel pass it on the
+  client's own line. [judgment]
 - Mohammed, "Emirati", `cWKuRwIA5GW57OPMLC3A`: man, middle-aged,
   narration; notice 730; moderated.
 - Yousuf, "Cinematic Emirati Narrator", `WcswLmU3iGeMrhxfWXKN`: man,
@@ -96,7 +97,7 @@ brand name and the phone line. Khalid's reader (Mariam) reads the script;
 Gemini's transcript and Emirati accent rating fill the sheet; Sahl wins on the
 number line and calm tone. Notice period is not stated for Sahl, so the
 approved audio is archived and a second voice is named as a spare.
-No voice here is cleared until a native listener passes it.
+No voice here is cleared until the read-back and the panel pass it.
 
 Guidance for marketers, not legal advice; confirm with the regulator
 or counsel before acting.

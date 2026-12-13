@@ -63,6 +63,47 @@ both languages. Close a review gap before building more pages.
     and local pack position for key terms in each language and from the
     customer's location.
 
+## Service area against the city you want
+
+A profile ranks for places near its real address, and a service area
+helps people find it; it does not move the address. [S146][S38] A
+clinic with a Sharjah address cannot honestly rank for Dubai by listing
+a Dubai address, a virtual office or a shared desk: that breaks the
+guidelines on representing the business and risks suspension. [S38]
+Set the target by what is true:
+
+- The address city, plus the nearby areas the business really serves
+  (for a Sharjah clinic, Ajman and the east side of Dubai within a short
+  drive).
+- A service area of up to 20 areas by city or postcode, within about
+  2 hours' drive of the base; it cannot be a radius. [S146]
+- A storefront business (patients come to the clinic) keeps its address
+  visible; remove the address only if no customers visit. [S146]
+- Pages for nearby areas only when there is something real to say
+  (travel time, how to reach the clinic, local patients), never 20 pages
+  with a swapped place name.
+- Dubai demand beyond that comes from a second real location, or from
+  non-local channels; say so in the plan and give the range.
+
+## Reviews without breaking the rules
+
+Refuse paid reviews, bought links and a bulk of AI posts: they breach
+the policies, can suspend the profile and harm the site. [S38][S26] The
+legitimate routine: ask each patient after the visit, a card with a QR
+code at the desk, reply to every review within two days, never offer a
+reward for a review. Target about 6 to 10 new reviews a month, stated
+as a range, not a promise. Four to six pages of facts the clinic
+knows (conditions, costs, doctors, insurance, with Arabic written by a
+native writer) beat thirty posts.
+
+## Measure and report
+
+Month 1: the baseline of calls, direction requests and form leads, with
+a tracked number added as a second number on the profile and shown
+on the site, with the real main number kept as the primary one.
+Month 6: a range, not a target. The name, address and phone agree on
+the profile and the site. Report on a named date each month.
+
 ## Decision points
 
 - Multiple practitioners (Sahaab's three doctors): the clinic profile is

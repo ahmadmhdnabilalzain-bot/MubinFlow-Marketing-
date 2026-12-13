@@ -38,6 +38,18 @@ the brand's palette hexes, the designer's drafts.
 6. Report mismatches to the designer with the patch, the two numbers
    and the fix.
 
+## Metal, gold and the poster frame
+
+- Choose one frame for the designer: the cap or product at its truest,
+  not at its peak. Export it in a named space (sRGB or the print
+  profile they name), with patch readings for each metal and glass
+  part (hue, saturation, luma in highlight, mid and shadow).
+- Send the readings, not a promise: "cap hue 46, saturation 70". The
+  print conversion and any metallic ink are the designer's; the proof
+  is the check.
+- For LED outdoor screens ask the media owner's spec first (keep-the-
+  product-true). Do not claim a match on a screen not seen.
+
 ## Decision points
 
 - Brand hex versus graded frame: the brand hex rules for logos and

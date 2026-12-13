@@ -120,12 +120,11 @@ File: `colour-ocio-aces.md`
 ### Q16
 Why can Arabic not be set in Blender text objects, and what is the pipeline?
 
-Expected answer: Blender's text engine is left to right with no complex
-shaping, so Arabic is drawn as isolated letters in the wrong order in 3D text,
-text nodes and sequencer text strips. Shape the text in a tool that does,
-export as alpha picture or film, import as a layer, and have a person review
-it.
-File: `arabic-and-uae.md`
+Expected answer: Blender's text engine is left to right with no complex shaping,
+so Arabic is drawn as isolated letters in the wrong order in 3D text, text nodes
+and sequencer text strips. Shape the text in a tool that does, export as alpha
+picture or film, import as a layer, and have automated readers check it (OCR
+read-back, shaping check, reader panel). File: `arabic-and-uae.md`
 
 ### Q17
 What are the minimum tracks for a camera solve, and what error is accepted?
@@ -247,8 +246,7 @@ File: `delivery-and-export.md`
 ### Q32
 Who scores a Blender finish and what holds a piece?
 
-Expected answer: The reviewer who did not make it; the agent reports measures
-only. Any 'below' from the five-leaders questions refuses the piece and any
-'not judged' holds it.
-File: `judging-a-finish.md`
+Expected answer: The Quality Reviewer agent, not the maker; the agent reports
+measures only. Any 'below' from the five-leaders questions refuses the piece and
+any 'not judged' holds it. File: `judging-a-finish.md`
 

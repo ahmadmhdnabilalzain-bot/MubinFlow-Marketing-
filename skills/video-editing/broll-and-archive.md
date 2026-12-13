@@ -24,7 +24,7 @@ Procedure; done when every cutaway has a row in the cutaway log.
    picture. Reject it even if it looks better.
 4. **Match to the host shot** (below).
 5. **Log it**: line (words and timecode), cutaway id, source (client,
-   stock, archive), what it shows, why it fits, licence id. `viewer-or-person`
+   stock, archive), what it shows, why it fits, licence id. `viewer-or-check`
    for whether it reads as accurate in motion.
 Done when no cutaway shows something the words do not say.
 
@@ -58,7 +58,7 @@ Done when no cutaway shows something the words do not say.
 - **Lens and size**: avoid a sudden change of perspective with no change of
   place (a wide to a long-lens close at the same spot reads as a different
   film).
-- Whether it reads as seamless in motion is `viewer-or-person`.
+- Whether it reads as seamless in motion is `viewer-or-check`.
 
 ## A searchable library
 

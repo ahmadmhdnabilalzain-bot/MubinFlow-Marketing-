@@ -55,9 +55,10 @@ failed choice.
    clip below that. Test with fully pointed (vowelled) sample text.
 5. No letter-spacing on Arabic: it breaks the joined script. No
    all-capitals styling (it has no effect) and no faux italic.
-6. Numerals: Western (0 to 9) or Eastern Arabic-Indic (٠ to ٩): one
+6. Numerals: Western (0 to 9) or Arabic-Indic (٠ to ٩): one
    choice per product, set in the brand sheet. Prices and phone numbers
    in Western digits are the common default in UAE commerce. [judgment]
+   Digit forms and bidi checks: [digits and bidi](digits-and-bidi.md).
 7. Set `lang="ar"` and `dir="rtl"` on Arabic blocks; confirm in a real
    Arabic browser that mirrored icons and punctuation sit correctly.
 8. Test the fallback stack with fonts turned off; the page must stay

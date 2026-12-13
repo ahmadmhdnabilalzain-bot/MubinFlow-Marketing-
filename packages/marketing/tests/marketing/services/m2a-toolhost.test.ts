@@ -38,7 +38,7 @@ describe("tool host: artifact_read", () => {
     const { host } = await runFor(r, "creative-director", "start",
       "creative-brief");
     const a = ASK(await host.call("artifact_read",
-      { client: CLIENT, artifact: "client-brief" }));
+      { client: CLIENT, artifact: "access-checklist" }));
     expect(said(a)).toMatch(/^not-your-document/);
   });
   it("says so when nothing is stored, and reads a version", async () => {

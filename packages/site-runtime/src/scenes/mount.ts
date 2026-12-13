@@ -3,7 +3,7 @@
 // a block only says what to build and how to draw one frame.
 import type * as T from "three";
 import { isRtl, type Env } from "../capabilities";
-import { chooseForm, FrameMeter, qualityFor, type Form, type Quality }
+import { chooseForm, FrameMeter, nextStep, qualityFor, type Form, type Quality }
   from "./form";
 
 export interface Ctx {
@@ -21,6 +21,7 @@ export type Builder<O> = (ctx: Ctx, o: O) => Promise<Built>;
 export interface Block {
   form: () => Form; reason: () => string; frames: () => number;
   frameMs: () => number; budgetMs: () => number; dpr: () => number;
+  steps: () => number;
   ready: () => Promise<void>; dispose: () => void;
 }
 
@@ -28,7 +29,7 @@ export function mountBlock<O>(el: HTMLElement, env: Env, o: O,
   build: Builder<O>, name: string): Block {
   const choice = chooseForm(env);
   const st = { form: choice.form, reason: choice.reason, frames: 0,
-    gone: false, visible: false, dpr: 0 };
+    gone: false, visible: false, dpr: 0, steps: 0 };
   const q = qualityFor(st.form, env);
   const meter = new FrameMeter(q.budgetMs);
   el.dataset.block = name;
@@ -44,24 +45,24 @@ export function mountBlock<O>(el: HTMLElement, env: Env, o: O,
     el.dataset.why = why;
   };
   const ready = st.form === "static" ? Promise.resolve() :
-    boot(el, env, o, build, st, q, meter, cleanup).then(
+    boot(el, env, o, build, st, q, meter, () => fallBack("slow")).then(
       (c) => { if (st.gone) c(); else cleanup.push(c); },
       (e: Error) => fallBack(`failed: ${e.message}`));
   return {
     form: () => st.form, reason: () => st.reason, frames: () => st.frames,
     frameMs: () => meter.average(), budgetMs: () => q.budgetMs,
-    dpr: () => st.dpr, ready: () => ready,
+    dpr: () => st.dpr, steps: () => st.steps, ready: () => ready,
     dispose: () => { st.gone = true; cleanup.forEach((f) => f());
       cleanup = []; },
   };
 }
 
 interface St { form: Form; reason: string; frames: number; gone: boolean;
-  visible: boolean; dpr: number }
+  visible: boolean; dpr: number; steps: number }
 
 async function boot<O>(el: HTMLElement, env: Env, o: O, build: Builder<O>,
   st: St, q: Quality, meter: FrameMeter,
-  cleanup: Array<() => void>): Promise<() => void> {
+  slow: () => void): Promise<() => void> {
   const THREE = await import("three");
   const canvas = el.ownerDocument.createElement("canvas");
   canvas.dataset.block = "canvas";
@@ -83,11 +84,11 @@ async function boot<O>(el: HTMLElement, env: Env, o: O, build: Builder<O>,
     canvas.remove();
     throw e;
   }
-  return run(ctx, built, st, meter, cleanup, renderer);
+  return run(ctx, built, st, meter, slow, renderer);
 }
 
 function run(ctx: Ctx, b: Built, st: St, meter: FrameMeter,
-  cleanup: Array<() => void>, renderer: T.WebGLRenderer): () => void {
+  slow: () => void, renderer: T.WebGLRenderer): () => void {
   const fit = () => {
     const { w, h } = ctx.size();
     renderer.setSize(w, h, false);
@@ -104,6 +105,15 @@ function run(ctx: Ctx, b: Built, st: St, meter: FrameMeter,
     meter.record(performance.now() - t0);
     last = now;
     st.frames++;
+    const step = nextStep(st.dpr, meter.over());
+    if (step) {
+      st.steps++;
+      meter.reset();
+      if (step === "static") return slow();
+      st.dpr = step.dpr;
+      renderer.setPixelRatio(st.dpr);
+      fit();
+    }
     raf = requestAnimationFrame(tick);
   };
   const stop = () => { cancelAnimationFrame(raf); raf = 0; };

@@ -64,7 +64,8 @@ event, and test a lower-volume, higher-intent split. Re-read in four weeks.
 ## When the standard move is wrong
 
 Under about 15 outcomes a month, uploading outcomes will not teach
-the algorithm; keep human review and tighter targeting instead.
+the algorithm; keep tighter targeting and a weekly read of the lead
+sheet by `packages/ad-report` instead.
 Do not upload personal data without the consent basis the compliance
 pack describes.
 

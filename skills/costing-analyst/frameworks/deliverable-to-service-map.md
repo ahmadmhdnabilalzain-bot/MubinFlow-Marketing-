@@ -22,6 +22,9 @@ platforms). Done when each run has a token budget
   shot of 5 seconds, so four for 20 seconds); Seedance 2.5 seconds at
   1080p; one Gemini 4 Carbon read of the cut; ElevenLabs voice in each
   language at a minute per 1,000 characters; one music track.
+  Seconds of Seedance are seconds generated: shots by class and
+  takes ([coverage](coverage-and-film-seconds.md)); the 4 shots of
+  5 seconds above are the first-pass line.
 - **Long film**, over 30 seconds: as a short film at its seconds, plus
   a Colourist run; the generated seconds scale with length.
 - **3D or rendered shot**: add RunPod GPU time at the frames and
@@ -34,6 +37,11 @@ directly) for trend and competitor reading, other pages read with the
 agency's own browser at no cost; the client's share of
 shared infrastructure ([shared](shared-and-fixed-costs.md)).
 
+## Rivals' films, once
+A rival's video watched for the monthly trend note is one Gemini
+read of that film plus one ScrapeCreators credit, its own monthly
+line and never a post's ([coverage](coverage-and-film-seconds.md)).
+
 ## Languages and platforms
 Arabic and English each need copy, edit and read runs, and a voice
 track per film. One piece serves every platform (owner, LEDGER 4df):
@@ -44,7 +52,8 @@ piece resized.
 - Reframe, extend or outpaint by a model: one line per resize at the
   host's published unit price for that tool (read its page or
   estimate, dated), times the number of pieces resized; the 90%
-  allowance applies to it as a generation.
+  allowance applies to it as a generation; with no published rate
+  see [resolution](resolution-and-resizes.md).
 - Never a second generation of the same piece for another platform.
 
 ## When the standard move is wrong

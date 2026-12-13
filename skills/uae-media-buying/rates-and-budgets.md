@@ -86,5 +86,5 @@ If the log shows 29,000 plays, cost per verified play is AED 1.38
 - A client compares two quotes with different loop lengths; convert
   to cost per play first.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

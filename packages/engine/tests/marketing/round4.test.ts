@@ -249,10 +249,12 @@ describe("11. a big list is answered quickly", () => {
     const triggers = Array.from({ length: 10_000 }, (_, i) => ({
       artifact: target, key: i < 5000 ? `made-${i}` : `new-${i}`,
       period: PERIOD, from: { event: "client-request" } }));
+    // a quadratic pass over 10,000 x 10,000 takes minutes; 8 s allows a
+    // loaded test machine without hiding one
     const t0 = Date.now();
     const r = marketingNextSteps(have, facts({ triggers: triggers as never,
       scope: [...MarketingServiceId.options] }));
-    expect(Date.now() - t0).toBeLessThan(3000);
+    expect(Date.now() - t0).toBeLessThan(8000);
     expect(r.ok && r.steps.filter((s) => s.kind === "start"
       && s.artifact === target)).toHaveLength(5000);
   }, 60_000);

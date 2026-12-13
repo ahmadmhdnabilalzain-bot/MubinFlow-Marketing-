@@ -82,7 +82,7 @@ Buyers read English, Arabic, Russian, Hindi/Urdu, Chinese and others;
 many are overseas investors [judgment]. Decide the language set with
 the client before layout; extra languages each need their own
 layout check, not a text swap. Arabic leads on projects aimed at
-Emirati and Gulf buyers. Pair a geometric or neutral Latin with an
+Emirati buyers. Pair a geometric or neutral Latin with an
 Arabic face of matching weight and x-height (see
 `frameworks/arabic-type.md` and `frameworks/type.md`). Numerals: keep
 the permit number, prices and areas in the digits the client uses on
@@ -92,11 +92,12 @@ the contract, identical in every language.
 
 - The permit or QR code is cropped by a platform's safe zone; check
   it in each export.
-- A render shows a view the plot cannot have; the reviewer overlays
-  the site plan and the view cone.
+- A render shows a view the plot cannot have; the `quality-reviewer`
+  overlays the site plan and the view cone.
 - Prices and "from" figures set in tiny type under a large headline.
 - Arabic version is the English layout mirrored with a longer
-  headline overflowing; the reviewer reads the Arabic alone.
+  headline overflowing; the Arabic is read alone by the
+  reader panel.
 - Stock "luxury" imagery of another city.
 
 ## Rules to check

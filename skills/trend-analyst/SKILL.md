@@ -28,7 +28,7 @@ permits, claims), [platform-specs](../platform-specs/SKILL.md),
 [social-listening](../social-listening/SKILL.md) (queries, news),
 [ai-search](../ai-search/SKILL.md),
 [industry-playbooks](../industry-playbooks/SKILL.md) (luxury, hotels),
-[measurement](../measurement/SKILL.md), [gcc-markets](../gcc-markets/SKILL.md).
+[measurement](../measurement/SKILL.md).
 
 ## Operating principles
 
@@ -51,7 +51,9 @@ permits, claims), [platform-specs](../platform-specs/SKILL.md),
 8. **Store no people.** Counts and themes of replies only; no names,
    no rival named in client text, no private person on camera.
 9. **Dates that move are windows.** Moon dates are estimates with
-   three days of slack until announced.
+   three days of slack until announced. A date not announced in the
+   client's own material or a source read is not confirmed: plan to
+   the later end of the window (the safe default).
 10. A trend that is ridden becomes one piece published on every
    active platform in its size (ledger 4df), not a version per platform.
 
@@ -85,7 +87,19 @@ row rests on a source the product may not read.
   to the Account Manager with the substitute.
 - A regulated client's ride that implies an outcome: to the Marketing
   Strategist and, for claims, the compliance reviewer.
-- A source whose right of use is unclear: to the Account Manager.
+- A source whose right of use is unclear is not confirmed: leave it
+  out of the note (the safe default) and tell the Account Manager.
+
+## Scope
+The agency serves the UAE only. A trend, date or dialect for another
+country as a market is outside scope: say so, pass it to the Account
+Manager, and do not draft it.
+
+## Rival moves
+A rival's price, offer or posting change is the `competitor-watch`
+(Marketing Strategist's artifact), not a trend row. Send the dated
+capture to the Account Manager for that owner; never pose as a
+customer to a rival.
 
 ## Router
 
@@ -108,6 +122,12 @@ Playbooks (one per recurring job):
 - [Ride retention](playbooks/review-ride-retention.md): watch time,
   drop-off, comments, the one-page month; classes beat 1.5, met 0.8
   to 1.5, missed under 0.8; fewer than five posts: no median.
+- [Ramadan quarter](playbooks/ramadan-quarter.md): the baseline by day
+  from Ramadan day 1, windows, dayparts, the lane.
+- [Brand pile-on](playbooks/brand-pile-on.md): the client is the
+  subject; velocity, `HOLD`, the stand-down figure.
+- [Budget and measure a trend](playbooks/budget-and-measure-a-trend.md):
+  money with a reserve; adopters without seeded posts.
 - [Listen to replies](playbooks/listen-to-replies.md): comments and
   creator posts as themes.
 - [Set a trend](playbooks/set-a-trend.md): owned formats, creator
@@ -126,6 +146,20 @@ Frameworks (domain knowledge):
   when news breaks; the hold-and-phone route.
 - [Rights](frameworks/rights-in-trends.md): sounds, memes, people.
 - [Speed and timing](frameworks/speed-and-timing.md): the "by" hour.
+- [Ramadan by days](frameworks/ramadan-time.md): D-numbers, moon
+  windows, date-flexible assets, day windows.
+- [Ramadan hours](frameworks/ramadan-hours.md): dayparts from the
+  timetable per emirate; the "by" chain in Ramadan hours.
+- [Noise and the tiny base](frameworks/noise-and-tiny-base.md): thin
+  search series; ratios from a handful.
+- [Dialect checklist](frameworks/dialect-checklist.md): an Arabic
+  trend from another region, made Emirati.
+- [Answer a senior](frameworks/answer-a-senior.md): an order to ride,
+  boost or buy.
+- [Series, join, post-mortem](frameworks/series-join-and-post-mortem.md):
+  read when an export changed its query or sampling, a window is
+  shorter than the rest, a client asks when to join, or a quarter of
+  rides needs a verdict and a fund.
 - [Sources and limits](frameworks/sources-and-limits.md): a gap.
 - [Public figures](frameworks/reading-public-figures.md): `public_read`.
 - [Language and search](frameworks/language-and-search.md): terms.
@@ -136,6 +170,12 @@ Templates and examples:
 
 - [Trend watch](templates/trend-watch.md): write `trend-watch`.
 - [Rimal, a week in December](examples/trend-watch-rimal.md): retail.
+- [Sidra Gardens](examples/ramadan-quarter-sidra.md): the Ramadan
+  quarter.
+- [Lamsa Furniture](examples/brand-pile-on-lamsa.md): a brand
+  pile-on.
+- [Bahar Tea House](examples/budget-trend-bahar.md): a format set with
+  a fixed sum.
 - [Sahaab, the week before Ramadan](examples/trend-watch-sahaab.md):
   a regulated client.
 

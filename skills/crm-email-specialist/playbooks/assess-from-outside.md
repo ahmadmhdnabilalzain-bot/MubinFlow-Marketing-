@@ -59,7 +59,7 @@ inside (lists, flows, results) is `given` or not assessed.
   or invoice already lives; SMS only for time-bound messages
   ([SMS](sms-marketing.md)).
 - Never propose a send to the existing list in the assessment. Any
-  send waits for a person's release and the consent check.
+  send waits for the client's release and the consent check.
 - Where the sender's domain is known from intake, say that its
   records have not been looked at; no outside look can tell you the
   sender's reputation.

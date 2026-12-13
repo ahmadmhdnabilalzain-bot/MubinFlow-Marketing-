@@ -155,4 +155,4 @@ describes Sequential (strokes one after another), Concurrent
 
 - Count opaque pixels at three frames, as above; zero on a frame that
   should show strokes is a fail.
-- The drawn shape against the brief's sketch: `viewer-or-person`.
+- The drawn shape against the brief's sketch: `viewer-or-check`.

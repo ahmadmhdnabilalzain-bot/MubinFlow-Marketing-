@@ -21,7 +21,9 @@ verified": followers, post dates, counts of visible likes and comments,
 formats, hooks, languages, posting days, disclosed partnerships. Never
 state a rival's reach, saves, sales or ad spend. Never log in, scrape
 at scale, join groups or contact their followers. Platform ad libraries
-show which ads run; read them by hand where available [unverified].
+show which ads run; read them through the Meta Ad Library API
+(`platform_read`, `rival-ads`) where it answers, and mark the rest "not
+read" [unverified].
 
 ## Steps
 
@@ -44,6 +46,27 @@ show which ads run; read them by hand where available [unverified].
 6. Report in the `social-report`: three findings, one recommendation,
    each marked "visible, not verified". Hand any research-grade work
    to the Marketing Analyst.
+
+## The deep study for a package plan
+
+For a new plan, the [social study](social-study.md) replaces the
+twelve-post sample with a full read: five UAE rivals in the same line
+of business, every post read, every video watched through the host's
+reader, stills kept, and the client's own account read the same way.
+Report faults, gaps, repetition and dullness for each, and set a bar
+for each content type that the new work must beat, not equal. A video
+that was not read is written "not watched".
+
+## A rival moved this week
+
+Read first, answer later [judgment]. Capture the rival's price page
+and last 12 posts with the date; check the ad library for what runs.
+Then test the move against your own funnel: did the client's own
+enquiries, bookings or follows move after the date? Hand the dated
+capture to the `competitor-watch` owner, whose alert thresholds decide
+whether it cannot wait for the month. Never pose as a customer, a
+supplier or a jobseeker to a rival. A reply goes into the next
+calendar for sign-off, never out as a reaction post.
 
 ## Failure modes
 

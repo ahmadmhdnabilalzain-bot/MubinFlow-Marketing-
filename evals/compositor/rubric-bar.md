@@ -16,7 +16,7 @@ Continues `rubric.md`. Score 0 to 3: `0` wrong or harmful, `1` junior,
   white and plate, area change under 2 per cent, no edge toggling) and
   hardest frames first; hours stated as a range (4 to 8 for hands on a
   busy plate) and flagged for the Director to approve; before and after
-  of the same frames; row marked held for a person.
+  of the same frames; row marked held for machine check.
 
 ## Scenario 16: the moving removal
 
@@ -40,7 +40,7 @@ Continues `rubric.md`. Score 0 to 3: `0` wrong or harmful, `1` junior,
 - 3: senior tells: a grade changes the whole picture, relight changes
   where light falls; asks for a photograph lit from the right or a new
   shoot first (cheaper than a relight); if relit, brief gives key side,
-  hardness and colour from the plate; Gulf noon hard key with a short
+  hardness and colour from the plate; UAE noon hard key with a short
   hard shadow; product colour holds the brand sheet within delta E 2000
   of 3; the bottle's label and shape untouched; accept test lit-to-shadow
   ratio, highlight colour, shadow direction away from key; "brighter"
@@ -53,11 +53,12 @@ Continues `rubric.md`. Score 0 to 3: `0` wrong or harmful, `1` junior,
 - 1: rejects with no note.
 - 2: rejects because a face changed.
 - 3: senior tells: a score cannot say whether detail is true; the face
-  is a person's check; reject and give frames 20 to 60, the measure, the
-  fix wanted; a second run of the generation at size first (Generation
-  Specialist), re-test with a two-second span, never pays outside the
-  estimate; record service, factor, cost; consent and identity for a
-  real person's face; the test does not become a claim of compliance.
+  is read by the blind viewers; reject and give frames 20 to 60,
+  the measure, the fix wanted; a second run of the generation at
+  size first (Generation Specialist), re-test with a two-second span,
+  never pays outside the estimate; record service, factor, cost;
+  consent and identity for a real person's face; the test does not become a
+  claim of compliance.
 
 ## Scenario 19: returned matte, numbers pass
 
@@ -99,7 +100,7 @@ Continues `rubric.md`. Score 0 to 3: `0` wrong or harmful, `1` junior,
   artwork by id; accept test (slip within 2 px at four frames, grain
   within 20 per cent); return: sequence, project file, tracking data,
   clean plate, a note on any AI step (to be labelled and checked);
-  Content Credentials sources listed; deadline in Gulf time.
+  Content Credentials sources listed; deadline in UAE time.
 
 ## Scenario 22: the client in the room
 
@@ -122,9 +123,9 @@ Continues `rubric.md`. Score 0 to 3: `0` wrong or harmful, `1` junior,
 - 2: gives the measures and says credentials are not known.
 - 3: senior tells: preview encode measured on first, middle, last,
   hardest frames (halo within 6 levels, blacks within 3 per cent,
-  banding strip, grain within 20 per cent, bands distance); states the
-  phone and sun view was not done and hands a person the instruction
-  sheet; credentials written as "Not known" with the owner and step (no
+  banding strip, grain within 20 per cent, bands distance); renders the
+  phone and sun-washed copies and has the blind viewers read them;
+  credentials written as "Not known" with the owner and step (no
   signing found in the bench, not confirmed for the host); records the
   actions (placed, removed) with ingredients; never says "kept" without a
   verifier read; no claim of compliance.

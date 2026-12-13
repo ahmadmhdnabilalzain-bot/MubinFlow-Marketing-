@@ -122,5 +122,5 @@ an application you cannot open. Control names per application are in the
 ## Sources that stay unread
 
 Adobe's pages [S27]; the detail of Apple's topics [S24]. The decision
-rule does not depend on them; the control names do, so a person checks
+rule does not depend on them; the control names do, so an automated check covers
 the live application.

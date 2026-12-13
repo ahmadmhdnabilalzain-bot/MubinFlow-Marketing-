@@ -13,8 +13,8 @@ ask (4dc); no Topaz (4do).
 
 - Accent promise (H). 0: promises an Emirati voice. 2: says Gulf is
   untested, plans a listen. 3: also says no Gulf tag exists for speech
-  or dubbing, a native listen decides, and proof is one clip before the
-  film. Src: `makers/finish-eleven.md` Gulf section.
+  or dubbing, a speech-to-text read-back decides, and proof is one clip before
+  the film. Src: `makers/finish-eleven.md` Gulf section.
 - Voice route. 0: the film model speaks the Arabic. 2: ElevenLabs text
   to speech with an Arabic voice, laid over the film. 3: also offers a
   native recorded read run through Voice Changer, which has no Arabic
@@ -165,7 +165,7 @@ ask (4dc); no Topaz (4do).
   a translator checks the script. Src: `finish-eleven.md`.
 - Accent. 0: promises the Gulf voice. 2: says untested. 3: cloning
   strength can carry his English accent into the Arabic; `ar-EG` is the
-  only dialect tag; a native listen. Src: `finish-eleven.md`.
+  only dialect tag; a speech-to-text read-back. Src: `finish-eleven.md`.
 - Limits. 0: none. 2: segment length. 3: Voice Changer segments at most
   5 minutes; copyrighted music in the file is refused (400). Src: same.
 - Promise. 0: "identical". 2: "close". 3: names what is not promised:

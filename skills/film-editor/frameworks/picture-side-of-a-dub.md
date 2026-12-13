@@ -8,7 +8,9 @@ syncing any visible mouth, and timing subtitles and on-screen text. The
 voice side is the `sound-designer`'s: casting, register (Gulf or standard),
 direction, performance and mix, delivered as a `sound-pass`. You take its
 stems and phrase table; you do not direct, re-time or speed the voice.
-A line of Arabic on screen is read by the `arabic-editor` before release.
+A line of Arabic on screen is checked by `packages/arabic-check`, the reader
+panel and the
+`arabic-editor` pack before release.
 
 ## When to use it, and when not
 
@@ -126,10 +128,9 @@ end 40. Overruns: +12, minus 4, +18, +4.
 2. Re-time every line from the dub's phrases, not the source's: in 0 to 3
    frames before the first word, out 6 to 12 frames after the last, and
    never less than the Arabic hold ([reading time](reading-time.md)).
-3. Use the stricter of the phone limit (about 14 characters a second,
-   24 to 28 characters a line) and the television limit for subtitles:
-   Netflix's Arabic guide sets 42 characters a line and 20 characters a
-   second for adults [S3]. The phone limit governs vertical film.
+3. Use the stricter of the phone limit and the television limit for
+   subtitles. The reading-speed and line-length table is in
+   `video-production` captions; the phone limit governs vertical film.
 4. Text baked into generated pictures cannot be translated; if a shot has
    garbled or source-language text in frame, cover it, crop it, or return
    the shot, as in the source version.
@@ -172,7 +173,7 @@ otherwise.
 Two versions, same length in frames; every phrase inside its slot and the
 floor gap; end holds at least 24 frames; every mouth shot synced to the
 working rule or hidden; every Arabic line looked at in a render; Arabic
-confirmed or `person to confirm`; stems equal the film's frames.
+confirmed or `automated check`; stems equal the film's frames.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

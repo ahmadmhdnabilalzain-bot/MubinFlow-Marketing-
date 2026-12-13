@@ -5,7 +5,7 @@
 Produced for each client inside `community-rules` and re-read each
 quarter. A holding line buys time; it never answers, explains, blames,
 promises money or states a cause. The Arabic Editor reads every Arabic
-line; the client approves; a person releases it as a machine class
+line; the client approves; the client releases it as a machine class
 "out-of-hours holding line". Night routes:
 [out-of-hours cover](out-of-hours-and-night-cover.md).
 
@@ -62,7 +62,7 @@ released class, never DMs to a stranger.
 A complaint line apologises that the person had a bad time and says
 a check is under way. It never accepts a fault or a claim nobody has
 checked: not the product ("stale", "wrong", "late"), not the service
-("hard to reach you", "nobody called back"). The reviewer reads every
+("hard to reach you", "nobody called back"). Automated readers read every
 public complaint line for an admission.
 
 | Say | Never say |
@@ -84,10 +84,33 @@ Arabic line.
 - AR: شكراً لإبلاغنا. سيتواصل معكم أحد فريقنا قبل الساعة <time>. إذا كان
   أحد يشعر بتوعك فيرجى مراجعة الطبيب أو الإسعاف.
 
+### Religion: a post or a reply hurt readers
+
+Used only after the Account Manager approves and the Arabic Editor has
+read it; at night it is sent only if it is already in the release
+record. It names no verse, no scholar, no cause and no discount.
+
+- EN: Thank you for telling us. We have heard you, and the post is being
+  reviewed by our team. A person will write to you by <time>.
+- AR: شكراً لإبلاغنا. سمعنا ملاحظتكم والمنشور قيد المراجعة لدى فريقنا.
+  سيتواصل معكم أحد فريقنا قبل الساعة <time>.
+
+Rules: no "Ramadan Kareem" or "Eid Mubarak" in the same line; no apology
+"to whoever was offended"; no emoji. If no line is approved, send none
+and hold ([religion](religion-and-our-own-error.md)).
+
 ### Press, regulator, lawyer
 
-No public line from the community manager. A person from the Account
-Manager's side writes any line (level 4).
+- Press or regulator: no public line from the community manager; the
+  Account Manager's side writes any line (level 4).
+- A lawyer or a legal threat from a customer: one neutral public line,
+  then private contact and the level 4 route ([matters of
+  law](matters-of-law.md)): "We take this seriously. A member of our
+  team will contact you privately by <hour, Gulf time>." No admission,
+  no denial, no apology for an unchecked fact. Name the next duty hour,
+  never "today", when duty is closed. After it, silence on the thread.
+  A lawyer's own letter or message to the page or inbox is not a public
+  thread: no reply from us; the client or its lawyer answers.
 
 ### Voice note, image or unreadable message
 

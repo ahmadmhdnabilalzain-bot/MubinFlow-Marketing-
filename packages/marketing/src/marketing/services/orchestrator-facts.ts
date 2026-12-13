@@ -17,7 +17,7 @@ import {
 } from "./assumed-facts";
 import {
   marketingOk, marketingRefuse, type MarketingAnswer, type MarketingPorts,
-  type MarketingStoreOps,
+  type MarketingCollection, type MarketingStoreOps,
 } from "../ports";
 
 /** The ports the facts are read through. */
@@ -140,12 +140,41 @@ export async function marketingScopeOf(ops: MarketingStoreOps,
   return s.ok ? s.scope : null;
 }
 
+const VIEW_READS: readonly MarketingCollection[] = ["switch", "settings",
+  "profile", "standing-release", "document", "period-budget",
+  "content-choice", "connection", "capability", "intake"];
+
+/** The reads a view makes, served by one read of the store where it
+ * can. The answers are what each read would give; collections outside
+ * `cols` and a store without `many` are read as they were. */
+async function preload(ops: MarketingStoreOps, client: string,
+  cols: readonly MarketingCollection[]): Promise<MarketingStoreOps> {
+  const m = await ops.many?.(client, cols);
+  if (m === undefined || !m.ok) return ops;
+  const rows = m.byCollection;
+  const mine = (c: string, cl: string) => cl === client && c in rows;
+  const over = Object.create(ops) as MarketingStoreOps;
+  over.get = (async (cl: string, c: string, key: string) => {
+    if (!mine(c, cl)) return ops.get(cl, c as never, key);
+    const at = rows[c]!.find((r) => r.key === key);
+    return at ? marketingOk({ record: at.record, version: at.version })
+      : marketingRefuse("not-found", "no such record");
+  }) as never;
+  over.list = (async (cl: string, c: string, f?: (r: never) => boolean) =>
+    mine(c, cl) ? marketingOk({ records: rows[c]!.filter((r) =>
+      !f || f(r.record as never)).map((r) => ({ record: r.record,
+      version: r.version })) })
+      : ops.list(cl, c as never, f as never)) as never;
+  return over;
+}
+
 /** Reads what the engine is asked about a client, for one period. The
  * reads are of `ops`: inside a transaction when the caller is in one. */
 export async function marketingReadView(ports: MarketingFactsPorts,
   ops: MarketingStoreOps, client: string, period: string):
   Promise<MarketingAnswer<{ view: MarketingView }, MarketingViewCode>> {
   const day = await ports.clock.localDate();
+  ops = await preload(ops, client, VIEW_READS);
   const [sw, st, pr, standing, docs] = await Promise.all([
     ops.get(client, "switch", client), ops.get(client, "settings", client),
     ops.get(client, "profile", client), ops.list(client, "standing-release"),

@@ -46,7 +46,8 @@ domain is a licence, and only accredited registrars act on it.
 5. **Client owner approves each change** in the app, before it is made,
    with the line in front of them. One approval covers one change set;
    a new change needs a new approval. [judgment]
-6. **Lower the TTL** 24 to 48 hours ahead, to 300 seconds.
+6. **Lower the TTL** 72 hours ahead, to 300 seconds; read the old
+   TTL first, and if it is over 24 hours, lower it earlier.
 7. **Make the change** in this order: web record (A, AAAA or CNAME at
    the host name); then SSL; then redirects (http to https, with or
    without www, old URLs to new). Do not move name servers and the web

@@ -3,7 +3,7 @@
 Read when picture and sound were recorded apart, or several cameras
 filmed one scene. Inputs: file data with start timecodes and offsets
 (input 6), measured offset (input 9), slate and take numbers on the
-call sheet. Lip sync by eye is `viewer-or-person`. Numbers are
+call sheet. Lip sync by eye is `viewer-or-check`. Numbers are
 starting points. [judgment]
 
 ## Two-system sound
@@ -22,7 +22,7 @@ from the camera exists only to match the two.
    reports a single clear peak and a measured offset.
 4. Without either, use a slate or hand clap: the frame of the clap
    closing, and the transient on the sound, set the offset. Both must
-   be seen on a frame and a waveform; mark `viewer-or-person`.
+   be seen on a frame and a waveform; mark `viewer-or-check`.
 5. Check for drift: measure the offset at the start and again at the end
    of the take. A change of more than 1 frame over 10 minutes means
    clock drift; stretch the sound by the ratio, or re-sync in pieces.

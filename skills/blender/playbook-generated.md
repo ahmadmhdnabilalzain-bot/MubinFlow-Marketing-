@@ -60,7 +60,8 @@ with the prompt, model, date and licence record.
 - **A person's likeness**: a real person's face or voice needs
   consent; a generated look-alike of a real person is refused.
 - **Medical or before-and-after**: not generated for a clinic;
-  doctor review for every claim.
+  the client's own doctor approves every claim; we avoid
+  clinical claims.
 - **Flicker**: reduce by a shorter shot, a dissolve over the worst
   frames, or regenerate; not by blur.
 - **Consistent character across clips**: needs the same reference
@@ -71,7 +72,7 @@ with the prompt, model, date and licence record.
 Every rejected flaw is logged; the product in frame equals the real
 one; text is a layer; the licence and disclosure are recorded;
 frames compared to the references by a viewer or person
-(judging-a-finish.md). Believability is `viewer-or-person`.
+(judging-a-finish.md). Believability is `viewer-or-check`.
 
 ## Output
 

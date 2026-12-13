@@ -1,6 +1,6 @@
 import { lexiconAttest } from "./lexicon-attest";
 import type { LexiconVerdict } from "./lexicon-attest";
-import { LEXICON_SEED } from "./lexicon-data";
+import { LEXICON_COUNTRIES, LEXICON_SEED } from "./lexicon-data";
 import type { LexiconCountry, LexiconEntry } from "./lexicon-data";
 import { lexiconFind } from "./lexicon-match";
 
@@ -42,12 +42,12 @@ function actionFor(v: LexiconVerdict): string {
       + "the plain Modern Standard line; not found is a result, not a pass";
 }
 
-/** For one word, the verdict in each of the six markets (the six-market
- * test). Gives nothing for a word that is not on the list. */
+/** For one word, the verdict in each market held (the UAE only).
+ * Gives nothing for a word that is not on the list. */
 export function lexiconSixMarkets(id: string, asOf: string,
   entries: readonly LexiconEntry[] = LEXICON_SEED): LexiconVerdict[] {
   const entry = entries.find((e) => e.id === id);
   if (!entry) return [];
-  return (["ae", "sa", "kw", "qa", "bh", "om"] as const)
+  return LEXICON_COUNTRIES
     .map((c) => lexiconAttest(entry, c, asOf));
 }

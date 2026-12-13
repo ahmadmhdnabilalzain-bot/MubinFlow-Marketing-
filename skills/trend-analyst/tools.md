@@ -44,29 +44,36 @@ product's research lists what could not be confirmed.
 
 ## TikTok Creative Center and platform lists
 
-- Use: a person reads trending hashtags by industry and time, with
-  trendline and regional popularity [S7]; the Commercial Music Library
-  for sounds [S8].
-- Limits: no program collects from it; whether the UAE is offered is
-  [unverified]. Record the reading in the working notes with the day.
+- Use: the Creative Center shows trending hashtags by industry and
+  time, with trendline and regional popularity [S7]; the Commercial
+  Music Library lists sounds [S8]. Neither has a read the product may
+  use: say "not read" for the industry list and for sounds.
+- Nearest read: TikTok `get-trending-feed` with `region`, hashtag and
+  keyword search, and `song/videos` for a sound's use, through
+  [ScrapeCreators](../scrapecreators/SKILL.md) (`tiktok.md`,
+  `recipes-trends.md`). It is a feed, not the industry list: label it.
+- Limits: whether the UAE is offered is [unverified].
 - Pitfall: a popular sound may not be in the business library [S8].
 
 ## Ad libraries
 
-- Use: a person reads Meta's Ad Library page and Google's Ads
-  Transparency Center for each rival: address, first seen, hook, offer.
-- Limits: [unverified] for the UAE in Meta's case; no machine
-  collection. Rival names stay in the agency's working paper.
+- Use: for each rival, address, first seen, hook, offer, read through
+  [ScrapeCreators](../scrapecreators/SKILL.md) (`ad-libraries.md`):
+  the Meta Library by Page id, Google's Ads Transparency Center by
+  domain. Steps in [read the Ad Library](playbooks/read-ad-library.md).
+- Limits: Meta's own Ad Library API (`packages/connect-meta`) returns
+  no ordinary UAE ad; an empty answer is "not given", never "no ads".
+  Rival names stay in the agency's working paper.
 
 ## Social search bars and platform analytics
 
-- Use: a person types the client's terms into each platform's search
-  bar and records the suggestions and the rank of the post the next
-  day ([social search](frameworks/social-search.md)); the owner of the
-  account exports retention and watch time from the platform's own
-  analytics for the ride review.
-- Limits: the agent cannot open the apps; what it reads is what a
-  person records and what `public_read` returns, with `notRead`.
+- Use: the client's terms go to TikTok `search/suggestions` and
+  YouTube typeahead through ScrapeCreators; Instagram `search/popular`
+  reads what ranks ([social search](frameworks/social-search.md)). The
+  account's own retention and watch time come from its exports in the
+  client's account, for the ride review.
+- Limits: no read of the apps' own search bars; suggestions and ranks
+  come from those routes, dated, with `notRead` kept.
 - Pitfall: a suggestion is not a measured volume.
 
 ## Internal documents

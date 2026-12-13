@@ -27,10 +27,6 @@ Pick the first row whose condition is true. [judgment]
 Use when the client already runs one, or asks to move. Stay unless a
 requirement cannot be met inside the plan. [judgment]
 
-- Salla: store selling beyond the UAE. Check token refresh and the call
-  limit. Read [Salla and Zid](../playbooks/salla-and-zid.md).
-- Zid: the same fit. Check the two token headers and 60 calls a
-  minute. Same playbook.
 - Webflow: design-led marketing site. Three plan checks, as a list:
   (1) CMS item and collection limits against the content model;
   (2) page, form-submission and bandwidth limits against the site;
@@ -46,9 +42,6 @@ requirement cannot be met inside the plan. [judgment]
   and the developer team.
 - BigCommerce: mid-size, multi-channel. Check the shared API quota.
 - Framework app: custom front end. Read [Headless](headless-and-spa.md).
-
-The Salla and Zid entries hold only platform mechanics; market rules
-go to the operations-manager until the `gcc-markets` pack exists.
 
 ## Acceptance test for a platform the client already owns
 

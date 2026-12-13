@@ -3,11 +3,19 @@
 Every item passes or fails on evidence. A pass names the file or the
 person who checked it.
 
+## Direction
+
+- [ ] The job note holds the average version that was left, the chosen
+  direction in one sentence and the two studies it was held against.
+- [ ] Rendered pictures of the cover, one spread and both card faces
+  exist in both scripts; nothing in them copies a studied design.
+
 ## Facts
 
 - [ ] A signed data sheet exists; its version is named on every item.
 - [ ] Every contact line matches the sheet character for character; a
-  second pass, not the maker's, ticked each line.
+  second pass by the automated check, not the maker's, ticked each
+  line.
 - [ ] No governed fact is in a file without `confirmed by client`; the
   confirm log is attached.
 - [ ] No file contains the word "confirm", a slot note or a sample number
@@ -19,6 +27,11 @@ person who checked it.
 - [ ] Both editions exist where text shows; the choice of edition type
   is recorded.
 - [ ] Every Arabic line is `[AU pending]` or has its attested-usage result.
+- [ ] The `packages/arabic-check` read-back report is saved and passes
+  for every Arabic page and card face at actual size.
+- [ ] No Arabic is tracked; no kashida sits in a name or a heading; the
+  source text holds no typed tatweel except where the licence does.
+- [ ] Nothing says a person or a native speaker checked the work.
 - [ ] Names are as the licence shows them in both languages.
 - [ ] Digits, dates and direction follow the decisions on the sheet.
 

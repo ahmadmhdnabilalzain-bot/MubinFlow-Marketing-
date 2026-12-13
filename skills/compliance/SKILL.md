@@ -1,13 +1,14 @@
 ---
 name: compliance
 description: >-
-  Shared UAE marketing-compliance pack. Covers regulators, media
-  content, creator and advertiser permits, consumer protection, personal
-  data, electronic marketing, online content law, sector rules (health,
-  property, finance, food, education), restricted categories,
-  promotions, IP and likeness, platform ad policies, ads in AI answers,
-  outdoor permits, AI content, cookies, pre-flight and stop rules. Load
-  before publishing, advertising, messaging or handling client data.
+  Shared UAE marketing-compliance pack. Load before publishing,
+  advertising, messaging or handling client data. Covers who regulates
+  media and advertising (NMA), creator and influencer permits and #ad
+  disclosure, children and under-18 data, personal data, SMS and email
+  consent, consumer claims, sector rules (health, property, finance,
+  food, education), promotions, IP and likeness, flags, emblems and
+  sacred text, platform ad policies, AI content, outdoor permits,
+  VAT return and reverse charge, stop rules.
 ---
 
 # Compliance (shared pack)
@@ -17,8 +18,26 @@ UAE rules moved fast in 2023 to 2026: re-check every dated fact.
 Naming: the National Media Authority (NMA) replaced the UAE Media
 Council on 1 January 2026 [S10]; read older "Media Council" as NMA.
 
-This pack is working guidance, not legal advice; regulated claims go
-to the client's counsel.
+This pack is working guidance, not legal advice; regulated claims wait for the
+client's lawyer's written answer.
+
+## Words to route on
+
+Find the client's words, open that file first, then the pre-flight check.
+
+- "a child", "under 18", "15-year-old", "parental consent", "age
+  gate": [children's data](children-data.md).
+- "influencer", "creator", "#ad", "paid partnership", "gifted
+  product", "sponsored": [sponsored, opinion, demonstration,
+  factual](content-types-and-disclosure.md), then
+  [creator permits](advertiser-and-creator-permits.md).
+- "who regulates", "Media Council", "NMA", "which law": [map of
+  regulators](map-of-regulators.md) (settled wording at its top).
+- "VAT return", "due date", "invoice from Meta or Google",
+  "reverse charge": [VAT filing](vat-filing-and-reverse-charge.md).
+- "flag", "emblem", "the ruler's photo", "AI image of the King",
+  "Bismillah on cups": [symbols and sacred
+  text](national-symbols-and-sacred-text.md).
 
 ## How to use it
 
@@ -50,11 +69,12 @@ to the client's counsel.
 
 - Every item has a completed pre-flight record naming the regime,
   the permits needed and held, and the claims with evidence.
-- Open questions are routed to a named person, not buried in a note.
+- Open questions go to the client in writing, not buried in a note.
 - Nothing sector-regulated is prepared for release without client
   approval on record from the client's named licence-holder or
-  professional. Release is always made by a person or inside a
-  standing release; an agent signs off and stops.
+  professional. Release runs on the automated checks or inside a
+  standing release the client signed in writing; an agent signs off
+  and stops.
 
 ## Router
 
@@ -85,12 +105,20 @@ The legal map:
   read before naming a rival, using a review or a testimonial.
 - [Personal data](data-protection.md): read before collecting,
   storing, uploading or targeting with personal data.
+- [Children's data](children-data.md): read when a child, an under-18
+  or a parent's consent or complaint is in the task.
 - [Cookies and tracking](cookies-and-tracking.md): read when
   installing pixels, tags or a consent banner.
 - [Electronic marketing](electronic-marketing.md): read before any
   SMS, email, WhatsApp or call campaign.
 - [Online content and cybercrime](online-content-cybercrime.md): read
   when moderating comments or posting about people or events.
+- [Flag, emblem, leaders and sacred text](national-symbols-and-sacred-text.md):
+  read for flags, emblems, a ruler's or leader's likeness (generated
+  too) and verses or divine names on packaging.
+- [VAT filing and reverse charge](vat-filing-and-reverse-charge.md):
+  read for the return period, the 28-day rule and VAT on foreign
+  services.
 
 Sector rules:
 
@@ -112,9 +140,9 @@ Sector rules:
   tobacco, vaping, betting, gaming licences, pork, weapons, CBD, hotels.
 - New areas: [ads in AI answers](ads-in-ai-answers.md),
   [outdoor permits](outdoor-and-site-permits.md),
-  [Gulf markets](gulf-markets.md), [permit chain](permit-chain-check.md)
-  and [change watch](change-watch.md): read for AI-answer buys, outdoor,
-  Gulf creators, sign-off before release, and dated rule changes.
+  [permit chain](permit-chain-check.md) and
+  [change watch](change-watch.md): read for AI-answer buys, outdoor,
+  sign-off before release, and dated rule changes.
 
 Rights, platforms and technology:
 
@@ -159,14 +187,16 @@ More shared topics:
 - [After a leak: communications](data-breach-communications.md): read
   when customer data is exposed and a statement must be drafted.
 
-Evidence: [sources](sources.md). VAT treatment is out of scope; the
-e-invoicing process file above is the one tax-related exception.
+Evidence: [sources](sources.md). VAT treatment of a client's sales is
+out of scope; the e-invoicing and VAT filing files above hold the agency's
+tax-related facts.
 
 ## Escalation
 
-Hand the question to the account manager first; for a sector licence,
-claim or consent question the account manager takes it to the client's
-named licence-holder and the managing director (roles: `org/org.json`).
+Put the question to the client in writing, naming the answer needed:
+for a sector licence, claim or consent question, the client's named
+licence-holder; for a matter of law, the client's lawyer. The system
+leaves the claim out until the answer arrives (see [stop rules](stop-rules.md)).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

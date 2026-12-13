@@ -177,6 +177,20 @@ describe("Instagram", () => {
         .toEqual([IGP, IGC]);
       expect(r.provider.spentMicros()).toBe(2 * 1880);
     });
+  it("reads verified from an alternative key, never inventing it",
+    async () => {
+      const mk = (user: object) => rig({ routes: [ep(IGP, { data: {
+        user: { full_name: "Demo Cafe", edge_followed_by: { count: 5 },
+          edge_follow: { count: 1 }, ...user } } }),
+      ep(IGC, { post_count: 3 })] });
+      const alt: any = await (await mk({ verified: true })).provider
+        .account("c", ig);
+      expect(alt.account.verified).toBe(true);
+      const none: any = await (await mk({})).provider.account("c", ig);
+      expect("verified" in none.account).toBe(false);
+      expect(none.account.notRead).toEqual([{ what: "verified",
+        why: "the source did not give it" }]);
+    });
   it("names the post count when it is only an estimate (422)", async () => {
     const r = await rig({ routes: [ep(IGP, profile),
       ep(IGC, { error: "estimate only" }, 422)] });

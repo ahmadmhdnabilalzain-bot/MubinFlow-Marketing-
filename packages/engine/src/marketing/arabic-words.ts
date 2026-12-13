@@ -70,7 +70,7 @@ export const MARKETING_ARABIC_NEVER_DIFFER: readonly string[] = [
   "جنيه", "يورو", "ليرة", "روبية",
   // the same ideas in Latin script
   "no", "not", "never", "without", "except", "free", "guaranteed", "aed",
-  "usd", "sar", "eur", "gbp", "dirham", "dirhams", "dollar", "dollars",
+  "usd", "eur", "gbp", "dirham", "dirhams", "dollar", "dollars",
   "percent", "monday", "tuesday", "wednesday", "thursday", "friday",
   "saturday", "sunday", "january", "february", "march", "april", "may",
   "june", "july", "august", "september", "october", "november",

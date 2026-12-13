@@ -30,10 +30,9 @@ status, `budget-allocation` (message spend and pacing).
    code; messages from the user are free; AED is a billing currency
    [S10]. Since 1 October 2026 service messages (after 1,000 a month
    per number) and utility messages inside the window are charged
-   again [S10][S74]; this is unresolved against the 11 Dec 2026 read of
-   the pricing page, which says service messages are not charged yet
-   lists AED 0.0576 for them (`docs/research/local-reads.md` section
-   7). Write the AED rate and its date on the build sheet. Done when
+   again [S10][S74]; the developer pricing page of 13 Dec 2026 confirms
+   the service charge after 1,000 a month [S4010]. Read the rate
+   card that day; write the AED rate and its date on the build sheet. Done when
    the campaign cost is estimated from the card.
 4. Respect the 24-hour service window: it opens on a user message and
    resets on each new one; inside it you may send free-form, media,
@@ -58,8 +57,8 @@ status, `budget-allocation` (message spend and pacing).
    characters): read them in the platform-specs pack
    ([platform-specs](../../platform-specs/SKILL.md), WhatsApp file).
    Done when every button fits its limit and has a handled reply.
-8. Hand over to a person. Automation is allowed in the window if a
-   prompt escalation route to a human exists [S13]. Set the triggers:
+8. Hand over to the client's team. Automation is allowed in the window
+   if a prompt escalation route to a human exists [S13]. Set the triggers:
    a question the bot cannot answer, the word "agent", a price
    negotiation, a complaint, a medical or tax question. Done when the
    hand-over is tested with a real message and a named person answers
@@ -67,13 +66,14 @@ status, `budget-allocation` (message spend and pacing).
 9. Apply the compliance pack's reading of the telemarketing rules to
    WhatsApp promotions: they cover messages on social apps, so screen
    against the Do Not Call register and schedule promotional sends
-   between 09:00 and 18:00 Gulf time as the agency's working rule until
-   a person confirms otherwise [judgment]; see its electronic marketing
+   between 09:00 and 18:00 UAE time as the agency's working rule; a
+   wider window is not confirmed, so the shorter one is the safe
+   default [judgment]; see its electronic marketing
    file ([compliance](../../compliance/SKILL.md)).
-10. Pass the [pre-send checklist](../checklists/pre-send.md). A person
-   releases every one-off broadcast, and any send above 500 recipients
-   [judgment]; only a flow a person approved runs under a standing
-   release.
+10. Pass the [pre-send checklist](../checklists/pre-send.md). The client
+   releases (release level, LEDGER 4a) every one-off broadcast, and any
+   send above 500 recipients [judgment]; only a flow the client
+   approved runs under a standing release.
 
 ## Decision points
 
@@ -92,6 +92,29 @@ status, `budget-allocation` (message spend and pacing).
 - A template's category is policed after approval: run the weekly
   `correct_category` audit in the cost model and treat a mismatch as a
   price change [S76].
+
+## Utility or marketing: cut-off reminders
+
+The category follows the content, not the cost [S11][S76].
+- Utility: a reminder to a person who has placed or started an order
+  that names that order and the date it needs paying or completing, with
+  no offer, no code and no other product.
+- Marketing: a reminder sent to a list ("delivery cut-off is Friday")
+  with no order of the person's own, any reminder that carries a
+  discount code, and cart or abandoned-checkout nudges [S76].
+- Worked sums at the snapshot rate of 1 Oct 2026 (read the card
+  that day), 14,500 opted in: one marketing reminder is 14,500 x
+  AED 0.2115 = AED 3,066.75; three are AED 9,200.25. A utility
+  reminder to all 14,500 would be AED 835.20, but it is only lawful as
+  utility for people with an order; the others get marketing.
+  Mixed content is marketing. Never put a code inside a utility
+  template to make it cheaper: it is recategorised after one day's
+  notice or at once after a warning [S76].
+- One or two marketing messages a person a week; send at 15:30 in
+  Ramadan, inside the 09:00 to 18:00 working rule.
+- Separate Arabic and English templates, not a translated paragraph;
+  language from the stored choice, with a one-tap choice for contacts
+  with none (see [UAE](../uae.md)).
 
 ## Quality gate
 
@@ -121,5 +144,5 @@ fit, hand-over test, release gate named.
 
 Two days to set up and template; one day per campaign.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

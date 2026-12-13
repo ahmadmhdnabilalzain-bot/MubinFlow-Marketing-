@@ -1,0 +1,70 @@
+{
+ "task": "dupes",
+ "pages": [
+  {
+   "url": "/whitening",
+   "lines": [
+    "Our dental clinic in Dubai offers teeth whitening,",
+    "braces and implants with experienced dentists, modern",
+    "equipment and flexible appointments for the whole",
+    "family Book teeth whitening today and get a brighter",
+    "smile in one visit."
+   ]
+  },
+  {
+   "url": "/whitening-dubai",
+   "lines": [
+    "Our dental clinic in Dubai offers teeth whitening,",
+    "braces and implants with experienced dentists, modern",
+    "equipment and flexible appointments for the whole",
+    "family Book teeth whitening today and get a brighter",
+    "smile in just one visit."
+   ]
+  },
+  {
+   "url": "/braces",
+   "lines": [
+    "Braces and aligners for teenagers and adults. We plan",
+    "every case with a scan, explain the options, and keep",
+    "the cost clear before treatment starts. Our",
+    "orthodontist reviews progress every six weeks."
+   ]
+  },
+  {
+   "url": "/about",
+   "lines": [
+    "Founded in 2012, our team of dentists and nurses serves",
+    "families across the city. We believe in clear advice,",
+    "gentle care and honest pricing."
+   ]
+  }
+ ],
+ "rankings": [
+  {
+   "keyword": "teeth whitening dubai",
+   "url": "/whitening",
+   "position": 4
+  },
+  {
+   "keyword": "teeth whitening dubai",
+   "url": "/whitening-dubai",
+   "position": 9
+  },
+  {
+   "keyword": "whitening teeth dubai",
+   "url": "/whitening",
+   "position": 6
+  },
+  {
+   "keyword": "braces dubai",
+   "url": "/braces",
+   "position": 3
+  },
+  {
+   "keyword": "dental implants dubai",
+   "url": "/about",
+   "position": 14
+  }
+ ],
+ "threshold": 0.6
+}

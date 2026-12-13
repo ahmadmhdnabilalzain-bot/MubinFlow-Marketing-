@@ -17,7 +17,7 @@ line says so.
 - Senior gets: a workflow file that does the same thing every time, and
   full control of steps (reference, mask, upscale, deflicker).
 - The agent: cannot run it. It writes a spec (nodes in order, inputs,
-  models, outputs) and a person with a GPU or a Comfy Cloud account
+  models, outputs) and the client's GPU or Comfy Cloud account
   builds it. The server takes a workflow at `/prompt` and returns a
   `prompt_id` and queue position [S38]. Model licences differ per
   checkpoint; read each before commercial use [unverified, per model].
@@ -37,7 +37,7 @@ line says so.
   the provenance check apply the same.
 - Trigger: the client already pays for it, or a job needs a feature the
   host lacks (read the host's list first). The route for an unlisted tool
-  is a plan note, a person to run it, and a terms check before the work
+  is a plan note, the client to run it, and a terms check before the work
   (`higgsfield`, `terms-and-ownership.md` for the pattern).
 
 ## Blender

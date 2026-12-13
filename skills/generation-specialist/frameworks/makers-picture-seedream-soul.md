@@ -64,7 +64,7 @@ to [makers-picture.md](makers-picture.md).
 - Arabic text recognition: not found. `text_recognition` is not
   turned on for an Arabic poster and its output is never trusted for
   Arabic; the words are retyped from the client's approved copy in
-  the layout stage and proofed by a person who reads Arabic.
+  the layout stage and proofed by the machine Arabic check and the reader panel.
 - Mirroring a layout for right-to-left moves text and layout blocks,
   never the photograph, the badge, the seal or any logo; those are
   placed unflipped from the client's file.

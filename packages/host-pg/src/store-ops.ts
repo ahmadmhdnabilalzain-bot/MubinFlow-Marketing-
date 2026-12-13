@@ -50,6 +50,7 @@ export function pgStoreOps(reach: Reach, only?: string,
         : no("not-found", "no such record");
     },
     list: async (client, c, filter) => list(reach, guard, client, c, filter),
+    many: async (client, cs) => many(reach, guard, client, cs),
     range: async (client, c, q) => range(reach, guard, client, c, q),
     remove: async (client, c, key, v) =>
       remove(reach, guard, client, c, key, v),
@@ -72,6 +73,16 @@ async function put(reach: Reach, guard: (c: unknown) => Refusal | null,
   if ("ok" in k) return k;
   const cols = columnsOf(c, k.record);
   return reach.write(client, async (db) => {
+    // no unique key to look for: one statement tries the write, and a
+    // refusal is only then looked into
+    if (cols.unique === null) {
+      const one = [c, k.key, json(k.record), null, cols.state, cols.due,
+        cols.lease];
+      const r = version === null ? await db.run(S.recInsertNew, ...one)
+        : await db.run(S.recUpdateAt, ...one, version);
+      if (r.rows[0]) return marketingOk({ version: Number(
+        r.rows[0].version) });
+    }
     const at = (await db.run(S.recGet, c, k.key)).rows[0];
     if (version === null && at) return no("exists", "the key is taken");
     if (version !== null && !at) return no("not-found", "no such record");
@@ -108,6 +119,25 @@ async function list(reach: Reach, guard: (c: unknown) => Refusal | null,
       version: Number(r.version) }))
     .filter((x) => !filter || filter(x.record));
   return marketingOk({ records: out });
+}
+
+async function many(reach: Reach, guard: (c: unknown) => Refusal | null,
+  client: string, cs: readonly MarketingCollection[]) {
+  const bad = guard(client);
+  if (bad) return bad;
+  if (!Array.isArray(cs) || cs.some((c) => !defOf(c))) {
+    return no("invalid-record", "no such collection");
+  }
+  const rows = (await reach.read(client, (db) =>
+    db.run(S.recMany, cs.join(",")))).rows;
+  const by: Record<string, { key: string; record: never;
+    version: number }[]> = {};
+  for (const c of cs) by[c] = [];
+  for (const r of rows.sort((a, b) => byKey(String(a.key), String(b.key)))) {
+    by[String(r.collection)]?.push({ key: String(r.key), record: marketingCopy(
+      asRecord(r.record)) as never, version: Number(r.version) });
+  }
+  return marketingOk({ byCollection: by });
 }
 
 async function range(reach: Reach, guard: (c: unknown) => Refusal | null,

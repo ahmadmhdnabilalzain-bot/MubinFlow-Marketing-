@@ -8,6 +8,10 @@ one sold revision round costed and priced apart
 ([method](method-and-formula.md)). Provider fees are never a line
 (LEDGER 4dy).
 
+Counted runs for the three services, with worked prices, are in
+[run counts](service-run-counts.md). Terms and what to say to an
+offer the terms do not sell: [terms](terms-and-over-budget-offers.md).
+
 ## Logo and identity
 - Claude runs: Logo Designer (brief, routes, files), Creative
   Director review, Arabic Language Editor and Gulf Arabic Reader when

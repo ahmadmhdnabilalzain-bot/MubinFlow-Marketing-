@@ -7,9 +7,9 @@ the fixture clients in `docs/standards/fixture-clients.md`, with only
 the facts that file gives. Two entries (4 and 9) end in "not a video".
 
 Verified: 2026-12-06. The reasoning is judgement, [judgment], unless a
-source is tagged. `viewer-or-person` marks a check that only eyes on
+source is tagged. `viewer-or-check` marks a check that only eyes on
 motion or ears can make: the viewer's report (a model that watches and
-listens to a finished file) when it is sure, otherwise a person.
+listens to a finished file) when it is sure, otherwise a measured check.
 
 Frameworks used: [finding-the-idea.md](finding-the-idea.md),
 [decision-frameworks.md](decision-frameworks.md),
@@ -36,7 +36,8 @@ Why: platform guidance is to test several hooks and to make the first
 seconds work without sound [S24][S25]. A gap hook suits a viewer with
 no reason to care; a direct claim suits a viewer who already buys
 ([decision-frameworks.md](decision-frameworks.md)). The date on the
-bag must be true on the shoot day: a person checks the object.
+bag must be true on the shoot day: the client confirms the date in
+writing, or the date is left off.
 
 ## 2. Frame once for two shapes (Daleel Home Care, website and Reel)
 
@@ -115,7 +116,7 @@ chest height, away from mirrors.
 Why: calm movement carries order and trust; handheld reads as event or
 UGC, wrong for a "clean and controlled" promise. Not a rule: a
 customer's own testimonial can be handheld. Whether the walk feels
-smooth: `viewer-or-person`.
+smooth: `viewer-or-check`.
 
 ## 6. Frame rate and shutter for a pour (Rimal Roastery)
 
@@ -138,7 +139,7 @@ fps a 1/100 exposure fits. The 24 fps film look is a choice, not a
 need. Slow motion is its own clip, conformed, and the project does not
 mix rates. Turn Auto FPS off so the phone does not drop to 24 [S27].
 The mains frequency is [unverified]; a test clip settles it, checked by
-`viewer-or-person`.
+`viewer-av`.
 
 ## 7. Generate or shoot, from one photograph (Rimal Roastery)
 
@@ -194,7 +195,7 @@ process video may help.
 
 Why: a public apology video amplifies the complaint and ties the brand
 to facts not yet checked; the agent does not reply to a complaint
-without a person's release ([SKILL.md](SKILL.md), acting alone).
+without the client's release ([SKILL.md](SKILL.md), acting alone).
 Done when the customer has a named person and a time.
 
 ## 10. One cut or two for an English and Arabic audience (Rimal Roastery)
@@ -219,8 +220,8 @@ Why: two cuts add an edit and a review per language, and each needs its
 own word count (Arabic 110 to 150 words a minute, not the English
 figure). With little speech one cut costs less and the Arabic line is
 not a translation but written for the viewer ([captions.md](captions.md),
-[uae-market](../uae-market/SKILL.md)). A person who reads Arabic confirms
-the lettering on the finished frame (`person to confirm`).
+[uae-market](../uae-market/SKILL.md)). The machine Arabic check and the reader
+panel confirm the lettering on the finished frame (`automated check`).
 
 ## What the ten have in common
 

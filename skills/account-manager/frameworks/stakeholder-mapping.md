@@ -56,6 +56,23 @@ brother):
    confirm those in writing with the owner, copied to the family member.
 5. Record the path in the stakeholder map and refresh it monthly.
 
+**A champion offers to override the new owner** ("leave her to me, I
+will sort it"):
+1. Thank them and keep them informed; ask for context only (what the
+   new owner values, who else she consults, past decisions), not for
+   lobbying.
+2. Decline to go over or around the new owner. Reply in one line: "Thank
+   you, that helps. We will take her lead and be glad of any context."
+3. Never ask the champion to speak for the agency to the owner, and
+   never copy them on a reply to the owner unless the owner asks.
+4. If the new owner asks whether the champion and you spoke, say yes,
+   in one line, and what was said.
+5. Log the offer as a risk: a sponsor moved sideways keeps influence
+   but may lose the contract signature; the economic buyer is now the
+   new owner.
+6. Meet the new owner within 10 working days; the Managing Director
+   attends.
+
 ## What each needs to hear
 
 - Economic buyer: results against the goal, money, risk, the one decision

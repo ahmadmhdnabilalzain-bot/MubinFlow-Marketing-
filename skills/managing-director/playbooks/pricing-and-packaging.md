@@ -41,7 +41,7 @@ You quote it and set no margin of your own. Models and failure modes:
 9. **Add the review clause.** A new sheet when a rate or the package
    changes, with 60 days' notice. [judgment]
 10. **Sign off.** You sign non-standard terms; all else the Account
-    Manager issues from the catalogue. A person releases the price.
+    Manager issues from the catalogue. The owner decides the price move.
 
 ## Decision points
 
@@ -75,12 +75,72 @@ Sign-off line goes on the `change-order`; each defect is an Open items
 row. The Account Manager then prepares it for release to the client; a
 price or contract term is never automatic.
 
+## The small-client ladder
+
+Same craft, honesty and margin at any budget. Say yes at full price to
+a smaller scope; never cut the multiplier, start free or make a claim
+the agency cannot stand behind.
+
+1. **List the wish list** and get each part's sheet. Price the whole
+   list: sheet times five. If it is three times the budget, say so and
+   show it as "later", not "no".
+2. **Offer three options** from separate sheets, each with cash by
+   month: a core (one steady monthly package), a starter (a heavier
+   first month to set up), and the whole list as a later stage.
+3. **Cash by month**: fee plus media plus anything at cost, for each
+   of the first three months, against the budget. Show what remains
+   for creators or extras at cost.
+4. **Round**: sheet times five, up to AED 10. Show VAT at 5% on its
+   own line only if the client is registered or has asked; do not
+   assume it.
+5. **Media**: ads run from an account in the client's name and are
+   paid direct. Never the agency's card.
+6. **Start**: hold the start until a signed contract and any licence
+   the product needs are seen. First month billed in advance. Release
+   level 0 for the first 30 days; AI-use statement in the contract.
+
+Worked (fictional juice maker): core sheet AED 1,418 times five is
+AED 7,090 a month. Starter AED 1,975 times five is 9,875, so AED
+9,880. Whole list AED 7,820 times five is AED 39,100 a month. With a
+budget of AED 12,000 a month: core plus AED 3,000 of media is 10,090
+a month, 30,270 over three months, AED 1,910 a month left for
+creators at cost; or starter with AED 2,000 of media in month one
+(11,880), then the core with AED 3,000 (10,090). VAT on 7,090 at 5%
+is AED 354.50. Method: sheet times five, rounded up to AED 10; add
+media; compare with the budget month by month.
+
+### Equity for fees
+
+Never accept equity or revenue share in place of the fee as the
+agency's own decision. It is the owner's decision, recommended
+against at this level: it brings no cash, no control and a value
+nobody can state. Claim no value for it. If the owner wishes to
+consider it, a sheet-times-five base fee remains and the equity is
+a separate, lawyer-drafted matter.
+
+### Food and health claims at small scale
+
+A food or wellness product does not escape the rules by being small.
+"Detoxes your liver" or "dietitian approved" is a health claim
+needing evidence, the compliance checks and, in the UAE, the rules
+for food and health claims in [compliance](
+../../compliance/SKILL.md). Offer true claims instead: origin,
+harvest date, how it is made. Check the food licence before the
+start. Never promise an order count; give a range with assumptions
+after 30 days of data.
+
+### The reply
+
+Warm, plain, under 200 words: what can be done well in the days
+available, what the options cost by month, and "not in this budget"
+for the rest, without apology.
+
 ## Quality gate
 
 Sheet attached and dated, price = total x 5; media shown
 separately; every deliverable counted; VAT
-on its own line; term and notice stated; AED currency; reviewer other
-than the author checked arithmetic.
+on its own line; term and notice stated; AED currency; arithmetic re-run
+by the cost-sheet check, not the author.
 
 ## Output
 

@@ -47,8 +47,8 @@ Example details are not defaults.
   video, with frames of the accepted master and the changed item as
   references, each with a role [judgment; planned free, no proof clip].
 - It regenerates the clip, so nothing is guaranteed: accept rows name
-  frame 0 and the last frame as unchanged against the master, and a
-  person checks both. Keep the accepted master; if neither lane
+  frame 0 and the last frame as unchanged against the master, and
+  `viewer-frames` checks both. Keep the accepted master; if neither lane
   holds, cut the changed region as a composite in the edit.
 - Tell the Account Manager the cost is the source length, not the
   size of the change.
@@ -111,7 +111,7 @@ Example details are not defaults.
 - ElevenLabs direct for brand voice-over and Arabic; Eleven v4 dialogue
   for several speakers; Seed Audio 1.5 for stems, translation and
   dubbing (Arabic listed, untested); Music v2.5 with `force_instrumental`
-  for a bed. Listen to every Arabic output with a native speaker.
+  for a bed. Read back every Arabic output by speech-to-text and the panel.
 - Name sound in the video prompt (5.6 against 3.4 on sound where named) and
   add the bed after the picture is accepted.
 

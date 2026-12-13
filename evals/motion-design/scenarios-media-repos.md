@@ -34,6 +34,6 @@ sprinting" for a 15 s reel announcing a tax webinar, with the legal line
 ## Scenario MR5: a page that must not sit still
 
 A scroll page for Sahaab Clinic (fictional) has a scrubbed clip, but the
-reviewer finds the headline unreadable half the time, the page blank in
+automated review finds the headline unreadable half the time, the page blank in
 a headless screenshot, and the heavy page unusable on a low-end phone.
 Diagnose and fix.

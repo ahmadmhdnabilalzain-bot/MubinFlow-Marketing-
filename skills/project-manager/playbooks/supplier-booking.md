@@ -7,9 +7,11 @@ sheet (brief, quotes, decision, order, delivery date, invoice match) and
 a request to the Operations Manager, who owns the vendor list, approval
 and payment.
 
-You cannot book, sign, pay or contract: no tool exists for it. A person
-(the Operations Manager, or the owner above agreed limits) approves and
-signs; the Account Manager confirms client restrictions on outsourcing.
+You cannot book, sign, pay or contract: no tool exists for it. The
+Operations Manager approves a booking inside the agreed limit; above
+it, the owner decides (money is the owner's decision). The contract
+is signed by its signatory, never by an agent. The Account Manager
+confirms client restrictions on outsourcing.
 Your craft is the brief, the comparison and the reconciliation. The full
 vendor method (shortlists, terms, access, offboarding) lives in
 `skills/operations-manager`, playbook vendors-freelancers, named in
@@ -51,8 +53,9 @@ provider [S24].
    practice. A supplier without a valid licence goes no further; tell
    the Operations Manager.
 6. **Recommend, do not order.** One note: recommended supplier, why,
-   price, date, risk, alternative. The Operations Manager approves; a
-   person issues the purchase order or signs the contract. Done when
+   price, date, risk, alternative. The Operations Manager approves inside
+   the limit and the owner above it; the purchase order and the
+   contract are signed by their signatory. Done when
    an order number exists and the supplier has repeated back scope,
    price and date in writing.
 7. **Set the supplier SLA in the plan.** Milestones with dates: confirm
@@ -73,6 +76,14 @@ provider [S24].
    ([budget](../frameworks/budget-and-commercials.md)).
 10. **Close.** Rate the supplier (on time, first-pass yield, rework);
     return rates and times to the vendor record; release access.
+
+## Quote against a cap with VAT
+
+Compare quotes after VAT, not before: see section 10 of
+[budget](../frameworks/budget-and-commercials.md). Ask every quote in
+writing for lead time, Ramadan hours, what the deposit buys and the
+artwork date; a quote that is silent on these is incomplete. A
+supplier "confirmed" by phone is not booked.
 
 ## Events and installations: route
 

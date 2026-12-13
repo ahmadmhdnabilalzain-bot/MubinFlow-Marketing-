@@ -106,3 +106,31 @@ availability of platform trend screens; YouTube Shorts upload cadence.
 
 Still to measure: scheduled versus live reach test; trial-reel
 repeat limit (Instagram publishes none).
+
+## Round 56 completion
+
+- Compared the older procedural files with the four judgement files
+  (campaign idea, series, angle log, studied work). None is covered
+  by them: the judgement files say what an idea and a series are, and
+  the older files hold the platform, calendar, publishing and
+  community steps they rely on. No file was removed.
+- Router: every playbook, framework, template, example and checklist
+  is listed in `SKILL.md`, and every listed path exists. Every source
+  id in `sources.md` is cited by a remaining file.
+- Matrix rewritten (version 3): a row for the idea, series and angle
+  log (SM18), and the calendar and taste rows now name the files that
+  carry them. Rows were re-read against the pack, not re-run.
+- Checks run by automated readers and tools: `validate-pack` pass,
+  line length pass, tool tests pass. Nothing here was checked by a
+  person.
+
+## Round 60 person-line sweep
+
+- Lines that waited for a person now name the automated check: OCR
+  read-back and shaping (`packages/arabic-check`), the three-reader
+  panel (`packages/reader-panel`), the gulf-reader attested-usage
+  check, and tool reads (`packages/listening`, scrapecreators, the
+  Meta Ad Library API). Release lines say the client releases
+  (release level, LEDGER 4a).
+- Checked by automated readers and tools; nothing here was checked by
+  a person.

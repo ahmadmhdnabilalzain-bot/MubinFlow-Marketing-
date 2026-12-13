@@ -17,3 +17,5 @@ export { figuresJobs } from "./figures-jobs";
 export { answerAlarm, escalateAlarms, raiseAlarm } from "./figures-alarm";
 export { writeLearningNote, hourToPost } from "./figures-learn";
 export type { FigureDeps } from "./figures-deps";
+export { gulfMonth, spendGates, type SpendAnswer, type UnitGate,
+  type WalkGate } from "./spend-gate";

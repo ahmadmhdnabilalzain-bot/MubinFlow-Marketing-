@@ -14,7 +14,7 @@ evidence to the build sheet.
 - [ ] Contacts in a conflicting flow or with an open complaint are
       excluded.
 - [ ] For SMS and WhatsApp promotions: consent record, send time inside
-      09:00 to 18:00 Gulf time (working rule), and the list screened
+      09:00 to 18:00 UAE time (working rule), and the list screened
       against the Do Not Call register, as the compliance pack's
       electronic marketing file reads it
       ([compliance](../../compliance/SKILL.md)).
@@ -33,8 +33,15 @@ evidence to the build sheet.
 - [ ] Arabic version reads right-to-left in the test render; numbers,
       AED amounts and dates read correctly.
 - [ ] Claims, prices, dates and offer end are the approved ones; any
-      sector claim has the client's reviewer sign-off.
+      sector claim has the client's own sign-off.
 - [ ] Alt text on every meaningful image; plain-text part exists.
+
+- [ ] Personal blocks (recent items, name, balance): each block's key
+      equals the recipient's key on a seed set of 20 profiles; the
+      fallback count on the test render is read; health and finance
+      details are not in the email.
+- [ ] No sync or import job runs between audience lock and the end
+      of the send.
 
 ## Technical
 

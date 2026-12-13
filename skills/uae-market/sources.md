@@ -145,22 +145,6 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - retrieved: 2026-12-06
 - tier: S
 - supports: displayed prices must include VAT
-## S31
-- title: Value-added tax (VAT) rates quick chart
-- publisher: PwC Tax Summaries
-- url: https://taxsummaries.pwc.com/quick-charts/value-added-tax-vat-rates
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: S
-- supports: Gulf VAT rates
-## S32
-- title: Digital 2027: Saudi Arabia
-- publisher: DataReportal (Kepios)
-- url: https://datareportal.com/reports/digital-2027-saudi-arabia
-- published: 2026-11-05
-- retrieved: 2026-12-06
-- tier: S
-- supports: Saudi population, platform reach
 ## S37
 - title: Ramadan in Numbers: viewership, streaming and advertising
 - publisher: ArabAd
@@ -393,38 +377,6 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - retrieved: 2026-12-06
 - tier: S
 - supports: BNPL data in credit reports from July 2026
-## S33
-- title: Digital 2027: Kuwait
-- publisher: DataReportal (Kepios)
-- url: https://datareportal.com/reports/digital-2027-kuwait
-- published: 2026-11-05
-- retrieved: 2026-12-06
-- tier: S
-- supports: Kuwait population, platform reach
-## S34
-- title: Digital 2027: Qatar
-- publisher: DataReportal (Kepios)
-- url: https://datareportal.com/reports/digital-2027-qatar
-- published: 2026-11-05
-- retrieved: 2026-12-06
-- tier: S
-- supports: Qatar population, platform reach
-## S35
-- title: Digital 2027: Bahrain
-- publisher: DataReportal (Kepios)
-- url: https://datareportal.com/reports/digital-2027-bahrain
-- published: 2026-11-05
-- retrieved: 2026-12-06
-- tier: S
-- supports: Bahrain population, platform reach
-## S36
-- title: Digital 2027: Oman
-- publisher: DataReportal (Kepios)
-- url: https://datareportal.com/reports/digital-2027-oman
-- published: 2026-11-05
-- retrieved: 2026-12-06
-- tier: S
-- supports: Oman population, platform reach
 ## S38
 - title: UAE issues more than 1,800 advertiser permits for influencers
 - publisher: The National
@@ -433,14 +385,6 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - retrieved: 2026-12-06
 - tier: S
 - supports: advertiser permit for influencers exists
-## S39
-- title: Saudi Arabia declares February 22 a public holiday for Founding Day
-- publisher: Gulf News
-- url: https://gulfnews.com/world/gulf/saudi/saudi-arabia-declares-february-22-a-public-holiday-for-founding-day-1.500031483
-- published: 2025-02-08
-- retrieved: 2026-12-06
-- tier: S
-- supports: Saudi Founding Day holiday
 ## S43
 - title: Hamdan bin Mohammed issues Resolution on free zone companies
 - publisher: Dubai Government Media Office
@@ -557,26 +501,6 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - tier: P
 - supports: monthly platform use shares, time spent, social ad reach; underlying
   data from GWI and others, collection period not stated
-
-## S69
-- title: Official Holidays in Saudi Arabia
-- publisher: Saudipedia (Saudi Ministry of Culture encyclopaedia)
-- url: https://saudipedia.com/en/article/1264/government-and-politics/systems/official-holidays-in-the-kingdom
-- published: 2020-12
-- retrieved: 2026-12-06
-- tier: S
-- supports: Saudi weekend Friday and Saturday since 2013; National Day 23
-  September; Founding Day 22 February; Eid holiday length rule of 2024
-
-## S70
-- title: Ban on working under direct sunlight effective 15 June 2025
-- publisher: Ministry of Human Resources and Social Development (Saudi Arabia)
-- url: https://www.hrsd.gov.sa/en/media-center/news/%D8%AD%D8%B8%D8%B1-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D8%B9%D9%86-%D8%AA%D8%AD%D8%AA-%D8%A3%D8%B4%D8%B9%D8%A9-%D8%A7%D9%84%D8%B4%D9%85%D8%B3-%D8%A7%D8%B9%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7-%D9%85%D9%86%C2%A015-%D9%8A%D9%88%D9%86%D9%8A%D9%88%C2%A02025
-- published: 2025-06
-- retrieved: 2026-12-06
-- tier: P
-- supports: Saudi private-sector midday work ban 12:00 to 15:00, 15 June to 15
-  September 2025
 
 ## S71
 - title: Ramadan 2026: UAE announces reduced working hours for public sector
@@ -802,3 +726,25 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - tier: S
 - supports: White Friday offers from 27 Nov 2026 alongside Dubai 3 Day Super
   Sale, 27 to 29 Nov
+
+## S95
+- title: UAX #9: Unicode Bidirectional Algorithm (revision 52, Unicode 18.0.0)
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/reports/tr9/
+- published: 2026-09-01
+- retrieved: 2026-12-13
+- tier: P
+- supports: bidi classes EN, AN, ES, ET, CS; rules W2, W4, W5, W7, N1, N2
+  for numbers
+
+## S96
+- title: Arabic and Persian Layout Requirements (W3C Group Draft Note)
+- publisher: W3C Internationalization
+- url: https://www.w3.org/TR/alreq/
+- published: 2025-10-02
+- retrieved: 2026-12-13
+- tier: P
+- supports: three digit families; bidi category of each; separators;
+  placement of percent, currency, degree signs; numbers read left to
+  right inside right-to-left text
+

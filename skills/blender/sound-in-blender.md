@@ -74,7 +74,7 @@ speech; less for a music-led film. [judgment] The engine takes
 - Silence check: no unintended gaps over 200 ms.
 - Sync check: transient in audio against its picture frame at the
   start, middle and end.
-- Whether it sounds right is `viewer-or-person`: the agent never
+- Whether it sounds right is `viewer-or-check`: the agent never
   claims it listened.
 
 ## Failure modes

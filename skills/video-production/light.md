@@ -141,14 +141,14 @@ Reflective products show whatever is in front of them.
   rule in [camera-movement-and-lenses.md](camera-movement-and-lenses.md)
   and shoot the screen as its own clip.
 
-## Night, interiors and the Gulf's light
+## Night, interiors and the UAE's light
 
 - Outdoor midday sun in the UAE is hard and high and burns skin
   tones and kit; schedule outdoors for the first and last two hours
   of daylight ([preproduction.md](preproduction.md)). Outside those
   hours, shoot in shade (a building side, an arcade) with the sky as
   a giant softbox, and keep the subject out of dappled sun.
-- Dust or haze, common in the Gulf, diffuses light and flattens the
+- Dust or haze, common in the UAE, diffuses light and flattens the
   sky; expect a pale sky and write a note for the edit (contrast and
   sky are the `video-editing` pack's colour files). Midday heat haze
   over tarmac or sand shimmers a long lens; keep shots short and
@@ -176,7 +176,7 @@ Reflective products show whatever is in front of them.
 
 ## What to ask a client to do with a phone and a window
 
-A message the agent can send (for a person to release):
+A message the agent can send (for the client to release, LEDGER 4a):
 
 1. "Choose a room with a window. Turn off all lamps and ceiling
    lights."

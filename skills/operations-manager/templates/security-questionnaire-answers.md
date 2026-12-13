@@ -1,7 +1,7 @@
 # Template: security-questionnaire-answers
 
 Artifact `security-questionnaire-answers`. Producer:
-`operations-manager`. Sign-off: `managing-director`, a person, before
+`operations-manager`. Sign-off: `managing-director`, the owner's seat, before
 anything is sent. Readers: `account-manager` (sends it),
 `managing-director` (signs it). Answered for a buyer before a
 contract, like the proposal. Method:
@@ -88,4 +88,4 @@ Rules for the author:
 - Nothing is sent until the Managing Director has signed and the
   buyer's approval and release lines are filled.
 - Guidance for marketers, not legal advice; confirm with counsel
-  before a person signs.
+  before the Managing Director signs.

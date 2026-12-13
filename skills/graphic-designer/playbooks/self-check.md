@@ -2,7 +2,10 @@
 
 ## Trigger
 
-Before every submission to the Creative Director.
+Before every submission to the Creative Director, after the pick is
+made ([make first, then filter](../frameworks/make-then-filter.md)).
+This is the filter on a finished piece. It does not make a weak piece
+good, and it is not read before designing.
 
 ## Inputs
 
@@ -24,8 +27,10 @@ checklist](../checklists/pre-handoff.md).
 5. Check files: names, sizes, formats, profiles, alt text.
 6. Compare against the previous version: list what changed, and
    confirm nothing else changed.
-7. Write the cover note: what the asset is, the one message, what to
-   look at, what is risky or unverified, what decisions you need.
+7. Write the cover note, choice note first: the idea sentence, the
+   default struck, routes explored and built, the pick and runner-up
+   with the reason; then what is risky or unverified and what
+   decisions you need.
 8. Submit. Done when the cover note and the checklist are attached.
 
 ## Decision points

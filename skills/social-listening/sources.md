@@ -296,3 +296,13 @@
 - retrieved: 2026-12-10
 - tier: S
 - supports: variation of the sounds of ق and ج in Gulf varieties
+
+## S34
+- title: marketingskills (open skills collection, MIT)
+- publisher: Corey Haines
+- url: https://github.com/coreyhaines31/marketingskills
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: method for extracting jobs, pains and wording from reviews (read for
+  coverage; sampling rules ours)

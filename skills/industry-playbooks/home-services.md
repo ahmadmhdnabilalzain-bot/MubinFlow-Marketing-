@@ -190,7 +190,7 @@ card fees, travel and callbacks when the client's ledger shows them.
 3. Weeks 7 to 12: contract offer to one-off customers at 30 days; set a
    capacity stop rule: when spare slots reach zero the paid specialist
    makes a safe stop on its own campaigns; starting again is a release
-   by a person.
+   by the client (release level, LEDGER 4a).
 
 ## How it goes wrong
 
@@ -199,7 +199,7 @@ card fees, travel and callbacks when the client's ledger shows them.
 - The spreadsheet hides which leads became jobs: add a source column.
 - Ads run at capacity and ratings drop: write the stop rule so the
   paid specialist safe-stops its campaigns; any other pause is ordered
-  by the performance lead and prepared for a person's release.
+  by the performance lead and prepared for the client's release.
 - A platform sends cheap jobs that fill the diary. Signal: share of
   jobs from platforms above 25 per cent while margin per job falls.
 - Capacity exceeded: late arrivals. Signal: the rate of jobs started

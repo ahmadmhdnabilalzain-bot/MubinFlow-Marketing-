@@ -35,8 +35,7 @@ tables of readings, the scene list.
 - A shot differs by design (a flashback, a night): name the reason and
   the new target; it is not a gap.
 - The suite's draft engine produced the sheet: say so; a final-engine
-  render must replace it before the pass is signed off by anyone who
-  relies on it.
+  render must replace it before the pass is signed off by the release gate.
 - Evidence cannot be produced (no source frames): write "Not known:"
   and what will provide it; never invent a figure.
 

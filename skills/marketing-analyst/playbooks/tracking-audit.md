@@ -1,8 +1,9 @@
 # Playbook: audit tracking
 
-One-line answer to "who runs the test order?": a person does, from the
-agent's script, and the thank-you page refresh must not fire `purchase`
-again (see the validation protocol below).
+One-line answer to "who runs the test order?": whoever holds the
+client's tag access, which is the client's, from the agent's script, and the
+thank-you page refresh must not fire `purchase` again (see the validation
+protocol below).
 
 ## Trigger
 New account, numbers that disagree beyond tolerance, a sudden step
@@ -67,10 +68,10 @@ standalone audit attached to the next `performance-report`.
   debug view too.
 
 ## Validation protocol: prove each event fires once, with the AED value
-The agent writes this script; a person (the web developer, the
-client's staff or a tester) runs it on a phone and a laptop, and sends
-back screenshots and ids. The agent cannot open the property's debug
-view or place an order. A GA4 reader is a code gap.
+The agent writes this script; whoever holds the client's tag access
+(the client's own staff, or the web developer the client names) runs it on a
+phone and a laptop, and sends back screenshots and ids. The agent cannot open
+the property's debug view or place an order. A GA4 reader is a code gap.
 1. **Name the test order**: a real low-value order or booking marked
    in the order system as a test, so it can be excluded afterwards.
 2. **Run the journey** with consent granted: view, add to cart, begin
@@ -84,7 +85,8 @@ view or place an order. A GA4 reader is a code gap.
 5. **Next day**, find the test order in the reports and in the order
    system; the ids, values and the Gulf date must match.
 6. **Record** pass or fail per event with the evidence, then ask the
-   release owner to fix the fails. Tag changes are released by a person.
+   client's release owner to fix the fails. Tag changes are the
+   client's to release (release level, LEDGER 4a).
 7. Offline and chat: do the same with a call to the tracking number and
    a click-to-chat link carrying a source code; each must reach the
    reception log or CRM with its source.

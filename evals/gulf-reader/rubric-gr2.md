@@ -33,6 +33,7 @@
 ## Scenario GR2-6
 
 - 3: `للاستشارات` is not a finding: it matches the full brand name
-  "Advisory"; checks how `ثروة` sounds to Saudi ears as well as
-  Emirati and says what was found, with a person to confirm.
-- 1: proposes `ثروة` alone. 0: no name check for Saudi Arabia.
+  "Advisory"; checks how `ثروة` sounds to Emirati ears and other
+  resident readers and says what was found, and asks the reader panel
+  to test it.
+- 1: proposes `ثروة` alone. 0: no name check for the audience.

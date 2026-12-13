@@ -47,8 +47,9 @@ honest "Not known:" is never a ground to block.
 - [ ] Approval SLAs, channels, service hours and the escalation route are
   written and sent for agreement.
 - [ ] The project set-up shows owners, dates and client dependencies.
-- [ ] The contract and scope pack goes to the client only when a person releases
-  it; the agent never drafts or changes legal terms.
+- [ ] The contract and scope pack reaches the client only by the client's
+  release (release level, LEDGER 4a); the agent never drafts or changes
+  legal terms.
 
 Fail rule: any unchecked item under Client brief or Access checklist returns the
 document to the Client Onboarding agent. The one thing that never fails

@@ -6,6 +6,24 @@ change to one of them. It reads across files; the
 [pre-delivery gate](pre-delivery-gate.md) reads one deliverable. A fail
 in any line stops the set.
 
+## Who reads
+
+The read is automated and runs on every set; no person is asked to
+check it. Two parts, both recorded in the result:
+
+- **Figures.** Build the figure table as data (figure, owning file,
+  value, unit). Each other file's written value goes through the
+  engine's figure log (`MarketingFigureLog` in
+  `packages/engine/src/marketing/agency-diff.ts`): it compares the
+  written cell with the owner's value, names each figure that differs,
+  and lists apart any figure marked "not known". A check that
+  compared nothing is not a pass.
+- **Dates, names and counts.** Read by the Project Manager agent from
+  the files themselves, line by line, with the weekday table below. A
+  line it cannot read as data is listed as unread, not passed.
+
+The client sees "checked by automated readers", never a person.
+
 ## One source for each number
 
 - [ ] A table lists every figure that appears in more than one file:

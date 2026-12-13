@@ -290,3 +290,39 @@
 - tier: P
 - supports: Trends data is a sample of searches, normalised to time and
   place and scaled 0 to 100 for relative comparison
+## S55
+- title: Real Estate Ad Permit (e-service)
+- publisher: Dubai Land Department
+- url: https://dubailand.gov.ae/en/eservices/real-estate-ad-permit/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: the permit covers the listed advertising channels and
+  events, is applied for in the Trakheesi system, and an advert form
+  is attached
+## S56
+- title: VAT guides, references and public clarifications
+- publisher: Federal Tax Authority
+- url: https://tax.gov.ae/en/taxes/vat.aspx
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: VAT is a consumption tax; the authority's guides sit here
+## S57
+- title: Remove or change your credit card
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1722116
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: an account must always have a primary payment method; a
+  card can be removed only while another method is linked
+## S58
+- title: Add a new payment method in Google Ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2375375
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: adding a payment method in Billing settings and setting it
+  as the primary payment method

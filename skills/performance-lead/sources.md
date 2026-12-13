@@ -506,3 +506,91 @@ Every volatile fact in this pack carries a tag from this list.
 - supports: (read as a search summary; page not opened) a buyer
   may treat a node not listed in the publisher's ads.txt as
   unauthorised
+
+## S51
+- title: CausalImpact: an R package for causal inference using
+  Bayesian structural time-series models
+- publisher: Google (open-source package documentation)
+- url: https://google.github.io/CausalImpact/CausalImpact.html
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: a fitted baseline from control series that were not
+  themselves affected; the pre-period and post-period are set before
+  the read; conclusions depend on that assumption
+
+## S52
+- title: About Performance Max campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10724817
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: one campaign serves across Search, YouTube, Display,
+  Discover, Gmail and Maps; controls are brand exclusions, negative
+  keywords and search themes, and an exact-match Search keyword is
+  served ahead of it
+
+## S53
+- title: Tips to improve your local ranking on Google
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/7091
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: verify the business; complete and accurate information
+  (address, hours, category) makes a profile more likely to show in
+  local results
+
+## S4001
+- title: About Smart Bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7065882
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: evaluate over a month or longer with at least 30 conversions, 50
+  for Target ROAS; strategy pages carry their own data minimums
+
+## S4002
+- title: About Target ROAS bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6268637
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: requirements by campaign type: Search and Shopping 15 conversions
+  in 30 days, Display 15, App 10 a day or 300 in 30, Demand Gen 50 in 35 days
+  or 100 account-wide, Video action 30 in 30, Hotel 50 a week, Travel 50 in 7
+  days
+
+## S4003
+- title: About Target CPA bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6268632
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: evaluation advice: last 30 days including at least 30 conversions;
+  recommended target is the 30-day average CPA adjusted for delay
+
+## S4004
+- title: About the learning phase for ad sets
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/112167992830700
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: ad sets exit learning after about 50 results in the week after the
+  last significant edit; page opened rendered
+
+## S4005
+- title: Learning Phase
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/learning-phase
+- published: 2026-06
+- retrieved: 2026-12-13
+- tier: P
+- supports: volatility typically starts to decline after about 25 campaign
+  results or 7 days; the page gives no 50-conversion figure; the FAQ URL
+  returned the same page

@@ -48,6 +48,35 @@ generator.
    as specified; no one resembles a real person; anatomy; the faces of
    class (a) match the consented reference.
 
+## Consent evidence, new uses and the deceased
+
+Verified: 2026-12-11. A rule for the file, not legal advice;
+`compliance` reads each case.
+
+1. A chat message or voice note ("yes, use my face and voice") is a
+   pointer to ask, not the record. The record is the written form: this
+   piece, these channels, this period, face and voice as separate lines,
+   AI generation named, how to withdraw, signed and dated by the
+   person, kept with its id. The client's authorised user releases.
+   Done when the plan names the form id; a chat message is quoted
+   only as the start of the request.
+2. Speech in a language the person has never recorded (English words
+   in the voice of someone who recorded Arabic) is a new use: the form
+   must name synthetic speech in that language, the voice provider's own
+   terms for cloned voices are read, the person approves the take, or
+   the person records it herself. Meanwhile: captions, or another
+   licensed voice marked as such.
+3. A person who has died: the photograph is a likeness. It is held for
+   the written consent of the family (the next of kin the client names)
+   and `compliance`. It is not animated, aged, made to speak or placed
+   in a scene. A shot with no person (the place, the hands of an invented
+   adult) is the substitute.
+4. Children: no AI child is made. The beat is told by two adult hands
+   or an empty chair and a bowl; the Director chooses.
+5. Face and voice are two grants; a signed face with no voice line
+   means no cloned voice. A grant for one film is not a grant for a
+   second.
+
 ## Decision points
 
 - The founder wants "a version of me" in Arabic: record or ask for their

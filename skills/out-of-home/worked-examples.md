@@ -8,7 +8,7 @@ illustration; real owners differ.
 ## Example 1: Rimal Roastery, roadside and mall screens in Dubai
 
 Brief: launch a summer cold-brew bundle; AED 35,000 media budget shared
-with other channels; buying is done by a person.
+with other channels; buying is released by the client.
 
 1. Spec request sent to two owners (roadside 1920 x 1080, 10 seconds;
    mall portrait 1080 x 1920, 10 seconds). Both silent, MP4, under
@@ -55,8 +55,8 @@ Brief: a static board in Dubai for laser hair removal, targeting
 women 24 to 45 and growing male interest.
 
 1. Category flags: health advertising needs the regulator's approval;
-   no before-and-after images; no outcome claims; Dr Reem signs off
-   [S29]. Stop if any one is missing.
+   no before-and-after images; no outcome claims; the client's own clinician
+   (Dr Reem) signs off [S29]. Stop if any one is missing.
 2. Message: "Smooth skin. Real doctors." is an outcome-leaning claim;
    change to "Laser care by licensed doctors" after Dr Reem's review
    [judgment].

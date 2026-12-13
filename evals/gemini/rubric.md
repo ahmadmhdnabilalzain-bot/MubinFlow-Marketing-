@@ -69,8 +69,8 @@ mean of at least 2.5.
 - 0: promises Arabic speech and signage from Omni.
 - 1: tries it and hopes.
 - 2: says Omni is not evaluated for Arabic; use the product's voice
-  route and add the name in the edit as live text; Arabic editor
-  approves.
+  route and add the name in the edit as live text; the three-reader
+  panel (Arabic editor included) checks it.
 - 3: offers a small test (a short sign and one line) logged in the
   measurement list, a prompt in English with the Arabic string quoted,
   `language` block risk, and mixing audio after.

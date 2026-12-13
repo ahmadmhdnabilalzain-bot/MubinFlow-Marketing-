@@ -40,10 +40,31 @@ SMS or web chat. Do not use to decide legal wording; escalate that.
    invented price or promise.
 3. Always offer "talk to a person"; any hand-over trigger from the
    [WhatsApp playbook](../playbooks/whatsapp-marketing.md) fires it.
-4. Log every exchange with the CRM contact; a person reviews a sample of
-   20 a week at launch, then 10. [judgment]
+4. Log every exchange with the CRM contact; automated readers (the reader panel)
+   read a sample of 20 a week at launch, then 10. [judgment]
 5. Handle Arabic and English; reply in the language of the message.
 6. Out of hours: promise a reply time you can meet.
+
+## Property bots: claims that stay with a person
+
+A bot for a developer or broker answers approved facts only: project
+name, location, unit types, published prices and payment plans as
+approved with a validity date, handover date as approved, viewing
+slots. Everything below goes to a broker or the client's counsel the
+same day and the bot says so; it never answers it:
+
+- "Guaranteed return", rental yield, capital growth, "safe
+  investment", price rise forecasts.
+- Visas, residency and "golden visa" eligibility; tax; mortgage
+  approval; legal title; escrow or contract terms.
+- Discounts, price holds, availability beyond the stock list.
+- Comparison with another developer's project.
+
+Every property claim needs the permit the compliance pack requires
+([real estate advertising](../../compliance/real-estate-advertising.md)).
+The bot states it is automated in Arabic and English, offers a human
+in the first message, never asks for ID or passport copies, and a
+broker owns the reply to any item on the list within the speed rule.
 
 ## Failure modes
 

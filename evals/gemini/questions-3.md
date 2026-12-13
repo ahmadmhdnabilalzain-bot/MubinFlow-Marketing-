@@ -144,9 +144,9 @@ File: `long-media.md`
 ### Q66
 Can a program ask Google whether a file carries SynthID?
 
-Expected answer: No Gemini API call was found; a person uses the SynthID
-Detector portal or the Gemini app. Record who checked and the result.
-File: `synthid.md`
+Expected answer: No Gemini API call was found; the SynthID Detector portal or
+the Gemini app is the only check and nothing here can run it: the sheet says
+"not checkable by machine" and claims no result. File: `synthid.md`
 
 ### Q67
 What does 'no SynthID found' prove?

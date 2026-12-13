@@ -297,3 +297,73 @@ Every source used in this pack, retrieved on the date shown.
 - retrieved: 2026-12-10
 - tier: P
 - supports: a tax group's TIN is not used for e-invoicing; members use their own
+
+## S38
+- title: marketingskills, product-marketing-context skill (method only)
+- publisher: Corey Haines, MIT licence
+- url: https://github.com/coreyhaines31/marketingskills
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: one shared context file read first by every marketing task
+  (product, audience, voice, proof, rivals) is a sound method; our
+  sections and rules are written in our own words
+
+## S39
+- title: Manage access to your Google Ads account
+- publisher: Google
+- url: https://support.google.com/google-ads/answer/6372672
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: an administrator grants, edits and removes users; an account
+  with one administrator can lose tag access if that user goes
+
+## S40
+- title: Add, edit, and delete Analytics users and user groups
+- publisher: Google
+- url: https://support.google.com/analytics/answer/9305788
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: an account-level administrator deletes users; the last
+  administrator cannot delete themselves
+## S42
+- title: Standards for Medical Advertisement Content on Social Media v1.1
+- publisher: Dubai Health Authority
+- url: https://www.dha.gov.ae/uploads/042022/Standards%20for%20Medical%20Advertisement%20Content%20in%20Social%20Media2022433965.pdf
+- published: 2022-08-03
+- retrieved: 2026-12-11
+- tier: P
+- supports: medical advertising content on social media falls under the
+  health regulator's standards; approval and claims are for the
+  regulator and the licensed facility, not the agency
+## S43
+- title: UAE PDPL FAQ: can I ask for human review of an automated decision
+- publisher: Modulos documentation
+- url: https://docs.modulos.ai/frameworks/uae-pdpl/faq
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: Article 18(4) of Federal Decree-Law 45 of 2021 asks the
+  controller to include a human element in reviewing automated
+  decisions at the data subject's request (official text behind a
+  sign-in, not seen)
+## S44
+- title: Remove or change your credit card
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1722116
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: an account must always have a primary payment method; a
+  card can be removed only while another method is linked
+## S45
+- title: Add a new payment method in Google Ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2375375
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: adding a payment method in Billing settings and setting it
+  as the primary payment method

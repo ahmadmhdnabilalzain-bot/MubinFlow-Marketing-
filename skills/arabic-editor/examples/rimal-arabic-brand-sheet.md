@@ -6,7 +6,9 @@
 - Status: released
 - Built from: `client-brief` v1, the client's site, packaging and licence
   wording
-- Sign-off: `creative-director`, 2026-12-09
+- Reader panel: passed (editor, Gulf, back-translation), 2026-12-09,
+  rewrites 0
+- Sign-off: `creative-director`, 2026-12-09, after the panel
 - Client approval: Layla, founder, 2026-12-10, email thread "Arabic
   sheet v1: entries"
 - Release: Layla, founder and client owner, 2026-12-10, level 1

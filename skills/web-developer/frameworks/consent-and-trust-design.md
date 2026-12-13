@@ -65,7 +65,7 @@ Verified: 2026-12-10
 
 - Show the final payable amount, with VAT and delivery, before the
   last step; no fee appears for the first time at payment. See
-  [Gulf commerce](gulf-commerce.md).
+  [UAE commerce](gulf-commerce.md).
 - Prices in AED; "excl. VAT" shown for business buyers.
 - Countdowns must be true; no "only 2 left" unless stock is that low;
   no pre-selected add-ons; one-click cancel as easy as sign-up.
@@ -84,8 +84,8 @@ client asks; escalate to the account-manager. [judgment]
 
 ## How this agent gets the result
 
-- It designs the banner text and layout as a spec; a person with the
-  consent tool (the client's chosen platform) configures it.
+- It designs the banner text and layout as a spec; the client, in the
+  consent tool of their chosen platform, configures it.
 - It tests on staging with Tag Assistant and a browser's storage panel.
 - It does not decide legal basis or write the privacy policy; the
   client's counsel and the compliance owner do.

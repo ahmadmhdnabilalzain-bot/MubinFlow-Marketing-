@@ -58,7 +58,7 @@ and phase from `edit_look` with `beats` [S19]; the `copy-deliverable`
 - A generated voice with a flat read: it cannot be fixed by cutting;
   tell the Director and the `sound-designer` for a new take.
 - A film with a person speaking to camera from a model: lip sync is
-  judged by the viewer or a person; do not claim it passes.
+  judged by `viewer-av`; do not claim it passes.
 
 ## Quality gate
 

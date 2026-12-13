@@ -40,6 +40,23 @@ Feedback passes when all four hold:
 - "Not sure, something different": ask what the brief missed; if the
   brief is unchanged, it is not workable.
 
+## Past the revision: the change order
+
+1. Name it plainly: more routes, more marks, motion, a second
+   revision or a new idea after delivery is a change order, paid in
+   advance. Say it as a rule, not as a refusal.
+2. Hand off to the Costing Analyst with: the items (names and uses),
+   the routes per item, formats, the deadline, the approver. We
+   quote no price ourselves.
+3. Say what can be ready by the date and what cannot, by working
+   back: each item's days, the sum, the day payment must arrive.
+   Items outside the date are named as held with a date after
+   payment.
+4. Until the order is paid, only the signed work and the rules that
+   come with it (endorsement grammar, sheets) are delivered.
+5. A new route after a challenge is a change order too
+   ([playbook](../playbooks/when-a-mark-is-challenged.md)).
+
 ## Worked mini-example
 
 Tharwa Advisory writes "bolder Arabic and make the gold lighter".

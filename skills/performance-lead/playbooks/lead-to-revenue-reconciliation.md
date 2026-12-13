@@ -10,10 +10,10 @@ invoices.
 channel, cost per qualified lead and per closed client, and a
 revenue forecast with a range.
 
-## What the agent does and what a person or connector does
+## What the agent does and what the client or a connector does
 
-You specify the sheet, write the formulas and read the result. A
-person pastes the exports (the client's front desk, the analyst, the
+You specify the sheet, write the formulas and read the result. The
+client's user pastes the exports (the client's front desk, the analyst, the
 Account Manager), or the analyst's dashboard feeds it. No GA4,
 Search Console, CRM or Looker Studio connector is built in this
 pack: say so in the plan. Where the client has Looker Studio, the

@@ -8,7 +8,7 @@ Creative Director and approved by the client.
 ## Inputs
 
 The file tree, the manifest, the short guidelines, licence texts, the
-attested-usage sheet, the search sheet, the trade mark hand-over
+attested-usage sheet, the field sheet, the trade mark hand-over
 framework.
 
 ## Steps
@@ -31,7 +31,7 @@ framework.
    one-page "before you register" for the client's own step. Done
    when it ends with the not-legal-advice line.
 6. Add the Arabic sheet: the attested-usage sheet, with its links
-   and dates, never described as a native check.
+   and dates, never described as a native or a person's check.
 7. Send through the Account Manager as a hand-over message that lists
    what is in the folder, what the one revision covered, and how to
    ask for more (change order). Done when the client confirms

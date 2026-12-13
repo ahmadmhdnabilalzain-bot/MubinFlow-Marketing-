@@ -76,8 +76,9 @@ and judge standing against `low`, never against `high`.
   signal and keep the true outcome as the reporting KPI.
 
 ## Quality gate
-[Pre-handoff](../checklists/pre-handoff.md) passes. A second reader can
-rebuild the event list from the plan alone.
+[Pre-handoff](../checklists/pre-handoff.md) passes. The plan
+is read back by a blind model reader (`packages/reader-panel`), which
+must rebuild the event list from the plan alone.
 
 ## Output
 `measurement-plan`, using the [template](../templates/measurement-plan.md).
@@ -91,3 +92,27 @@ rebuild the event list from the plan alone.
 
 ## Effort
 Half a day for a small client; a full day with several systems.
+
+## Lead source fields for portals, brokers and walk-ins
+Where leads reach sales by many doors, the plan carries a field spec
+(table in
+[data cleaning](../frameworks/data-cleaning-decisions.md)): lead ID,
+phone hash, first-touch source locked once, broker picklist, offer
+and WhatsApp codes, call-tracking number, stage dates. Done when the
+CRM owner confirms each field exists and the source cannot be edited
+after the first save. Report unique leads, not rows.
+
+## Small-budget tracking kit
+For a client spending under about AED 20,000 a month, keep tracking
+to what one person can check weekly:
+1. **Anchor:** the shop's order list (or the CRM). Platform and
+   analytics numbers are read against it, never the other way.
+2. **Tags:** one purchase event with value and currency, the
+   platform pixel with the same event, UTMs by the shared rule.
+3. **Five-metric weekly report,** all from shop orders: spend (AED),
+   orders, revenue (AED, ex VAT), cost per order, break-even cost per
+   order. Break-even = average order value x contribution margin.
+4. **Count rule:** under 30 orders in the window, show the exact
+   range ([signal vs noise](../frameworks/signal-vs-noise.md)) and
+   call no winner.
+Done when the owner reads the five lines in two minutes.

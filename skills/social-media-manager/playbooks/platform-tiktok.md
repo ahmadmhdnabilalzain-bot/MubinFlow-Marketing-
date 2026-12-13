@@ -82,9 +82,8 @@ the community guidelines and client approval.
 Read 2026-12-10. The seller sign-up page of TikTok Shop lists the
 countries a seller can switch to: Indonesia, Malaysia, Thailand, the
 Philippines, Vietnam, Singapore, Japan, the UK, ten EU countries, the
-US, Mexico and Brazil. Neither the UAE nor Saudi Arabia is on it. [S151]
-A trade report that names a Saudi launch in the first quarter of 2027
-is not confirmed by TikTok. [judgment] Check the list again before
+US, Mexico and Brazil. The UAE is not on it. [S151]
+Check the list again before
 promising a client any Shop feature, and refuse paid
 "registration services" for either country [judgment]. Until
 confirmed, send UAE buyers to the client's site or marketplace link

@@ -17,7 +17,8 @@ export const StressDimension = z.enum(
   ["angle", "shot-size", "scene-light", "two-shot"]);
 export type StressDimension = z.infer<typeof StressDimension>;
 
-/** One static try: a picture made from the asset, judged by eye. */
+/** One static try: a picture made from the asset, judged by a blind
+ * model reader. */
 export const StressTry = z.strictObject({
   dimension: StressDimension,
   /** The reference or generated picture that was judged. */
@@ -26,14 +27,16 @@ export const StressTry = z.strictObject({
 });
 export type StressTry = z.infer<typeof StressTry>;
 
-/** A stress-test record: tries for a character, or one person's pass
- * for a product or place. */
+/** A stress-test record: tries for a character, or a blind model
+ * reader's reading of the pictures for a product or place. */
 export const StressRecord = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("tries"),
     tries: z.array(StressTry).max(40), at: z.string().min(10).max(40) }),
-  z.strictObject({ kind: z.literal("person"),
-    reviewer: z.string().min(1).max(80), passed: z.boolean(),
-    note: z.string().max(400).optional(),
+  z.strictObject({ kind: z.literal("reader"),
+    /** The model that read it; a name of a person is not one. */
+    model: z.string().regex(/^[a-z][a-z0-9._-]{2,60}$/),
+    passed: z.boolean(), why: z.string().min(1).max(1000),
+    pictures: z.number().int().min(1).max(40),
     at: z.string().min(10).max(40) }),
 ]);
 export type StressRecord = z.infer<typeof StressRecord>;

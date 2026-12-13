@@ -50,7 +50,9 @@ attributed; method names the attribution rule used.
 | observation | likely cause | confidence | evidence |
 |---|---|---|---|
 
-Two to four rows. Confidence from: high, medium, low.
+Two to four rows. Confidence from: high, medium, low. A row that
+judges an angle or a series starts its observation with the angle id
+and ends with the verdict (won, lost, unclear) and the sample.
 
 ## Changes for next week
 
@@ -75,5 +77,6 @@ client, with dates.
 |---|---|---|
 
 Rows: Account Manager (read it; prepare any client version),
-Marketing Analyst (use the numbers in the monthly report).
+Marketing Analyst (use the numbers in the monthly report; carry angle
+verdicts to the `learning-log`).
 ```

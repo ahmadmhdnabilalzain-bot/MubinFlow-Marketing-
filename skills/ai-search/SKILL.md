@@ -35,7 +35,8 @@ page before telling a client to act on it.
 - Sound foundations first: a page that cannot be crawled, indexed and
   read as text cannot be cited. Fix that before any "AI" tactic.
 - Allow search and user-fetch crawlers by default; decide on training
-  crawlers as a business choice the client signs off.
+  crawlers as a business choice the client signs off (client's own
+  approval).
 - A tactic with no evidence is listed as unproven, never recommended.
 - Never use fake mentions, hidden prompts or cloaked text for AI
   systems; it risks the client's search standing and breaks trust.
@@ -46,7 +47,8 @@ page before telling a client to act on it.
 ## Who changes what
 
 A change to robots.txt, firewall or CDN rules, a product feed, a
-business listing or a live page is prepared for a person's release. A
+business listing or a live page is prepared for the client's
+release (release level, LEDGER 4a). A
 maintenance mandate is the standing release that can cover routine site
 fixes inside its limits. Nothing public happens without one or the
 other. Reading, testing prompts, analysing logs and drafting need no

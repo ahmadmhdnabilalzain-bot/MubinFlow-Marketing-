@@ -39,7 +39,11 @@ You consume `marketing-strategy`, `research-dossier`, `measurement-plan`,
 6. Every spend has a written stop-loss and an owner.
 7. Forecast in ranges, never a single number.
 8. Count WhatsApp and phone leads; judge on qualified leads.
-9. More spend, a new public offer or contact with real people is a
+   Spend that bought nothing is found in the PPC specialist's weekly
+   waste review; you read its share of spend, not its list.
+9. A claim of cause on a large line needs a lift test, not a better
+   dashboard ([when to call one](frameworks/when-to-call-a-lift-test.md)).
+10. More spend, a new public offer or contact with real people is a
    client decision: escalate.
 
 ## Definition of done
@@ -72,6 +76,8 @@ and Managing Director ([risk controls](frameworks/risk-controls.md)).
 
 ## Escalate
 
+- A task that names a market outside the UAE: outside the agency's scope;
+  say so and pass it to the account manager.
 - Managing Director: budget above the envelope, an unreachable target,
   a plan failing twice, a dispute. Account Manager: client approvals.
   Analyst: tracking, attribution. Creative Director: fatigue, claims.
@@ -93,12 +99,26 @@ Playbooks (one per job):
 - [Performance story](playbooks/performance-story.md): read to brief the AM, MD
 - [Lead quality loop](playbooks/lead-quality-loop.md): read for WhatsApp and
   phone leads
+- [Planted-flaw read](playbooks/planted-flaw-read.md): read to find
+  flaws in a specialist's plan against its checklist
+- [Qualified lead ranking](playbooks/qualified-lead-ranking.md): read to
+  rank channels on qualified lead cost
+- [Accept or constrain automation](playbooks/accept-or-constrain-automation.md):
+  read to audit measurement and automation faults
+- [Paid and organic overlap](playbooks/paid-organic-overlap-read.md): read
+  to find queries paid should stop buying
 - [Peak-season plan](playbooks/peak-season-plan.md): read before a peak
 - [SEO and paid](playbooks/seo-paid-programme.md): read to run them together
 - [Lead to revenue](playbooks/lead-to-revenue-reconciliation.md): read to
   reconcile leads, the CRM sheet and revenue
 - [Board and CMO pack](playbooks/board-and-cmo-reporting.md): read to prepare
   a board or CMO review and its questions
+- [Launch by cost per sale](playbooks/launch-funnel-cost-per-sale.md): read
+  to buy a high-ticket launch by funnel stage, not lead
+- [Peak-day command](playbooks/peak-day-command.md): read when a signal breaks
+  on a sale day and someone asks for more spend
+- [Small account](playbooks/small-account.md): read when the monthly budget
+  is tiny and capacity is the limit
 - [Platform and vendor meetings](playbooks/platform-negotiation-brief.md):
   read to brief the person who negotiates
 - [Review notes](playbooks/specialist-review-notes.md): read to write notes
@@ -118,7 +138,10 @@ Frameworks:
 - [Testing roadmap](frameworks/testing-roadmap.md): read to choose tests
 - [Automation governance](frameworks/automation-governance.md): read to accept
   or constrain automation
-- [Risk controls](frameworks/risk-controls.md): read for caps and alerts
+- [Risk controls](frameworks/risk-controls.md): read for caps and alerts, and
+  for a tracking fault found while the channel owner is away (hand-off table)
+- [New brand split](frameworks/new-brand-split-and-tests.md): read to split a
+  budget across channels for a brand with no history, and test it
 - [Platform rep advice](frameworks/platform-rep-advice.md): read for a rep's ask
 - [Forecasting](frameworks/forecasting-ranges.md): read to give low, base and
   high cases
@@ -129,10 +152,14 @@ Frameworks:
   fake proof
 - [Guaranteed-buy pacing](frameworks/guaranteed-buy-pacing.md): read
   when a direct or fixed-rate flight under- or over-delivers
+- [Geo test power](frameworks/geo-test-power.md): read to size a geo test
+  when weeks are correlated
 - [Lifetime value and payback](frameworks/ltv-and-payback.md): read when a
   target rests on repeat value or cash payback
 - [Holdouts](frameworks/incrementality-and-holdouts.md): read to sign a paid
   plan or a claim of what media caused
+- [When to call a lift test](frameworks/when-to-call-a-lift-test.md): read
+  before you ask for a test, and to read its result without over-claiming
 Templates, examples, checklists:
 - [Budget allocation template](templates/budget-allocation.md): read to write
   `budget-allocation`
@@ -140,11 +167,15 @@ Templates, examples, checklists:
   `optimisation-plan`
 - [Rimal allocation](examples/rimal-budget-allocation.md): read for a full
   `budget-allocation`
+- [Marjan launch read](examples/marjan-heights-funnel-read.md),
+  [Layali peak day](examples/layali-fashion-peak-day.md),
+  [Sadaf small account](examples/sadaf-sweets-small-account.md): read
+  for the three playbooks above, worked end to end
 - [Daleel weekly plan](examples/daleel-optimisation-plan.md): read for a scale-
   down `optimisation-plan`
-- [Tharwa strategy review](examples/tharwa-strategy-review.md): read to see a
+- [Tharwa strategy review](worked/tharwa-strategy-review.md): read to see a
   target challenged
-- [Sahaab diagnosis](examples/sahaab-diagnosis.md): read for diagnosis on weak
+- [Sahaab diagnosis](worked/sahaab-diagnosis.md): read for diagnosis on weak
   tracking
 - [Launch readiness](checklists/launch-readiness.md): read before first spend
 - [Tie-out](checklists/tie-out.md): read before signing: do numbers agree
@@ -167,8 +198,8 @@ Templates, examples, checklists:
 Reference:
 - For any outdoor, screen, CTV, radio, retail-media or press buy, load
   [uae-media-buying](../uae-media-buying/SKILL.md) for routes, dated
-  rates, proof of play and the measurement design; a person places every
-  order.
+  rates, proof of play and the measurement design; the client's own
+  authorised user places every order.
 - [UAE angle](uae.md): read for WhatsApp leads, spam, COD, time zone
 - [Tools](tools.md): read for platform reports, sheet, alerting
 - [Sources](sources.md): read to check a cited source

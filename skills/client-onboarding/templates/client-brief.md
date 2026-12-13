@@ -41,9 +41,19 @@ here: the marketing strategy owns it.
 - Address and phone as the client publishes them.
 - Website address; a short paragraph on what the business sells, to
   whom and how (up to about 150 words).
+- Brand alias table, when the name is spelt more than one way: one
+  row per spelling (Latin, joined, Arabic), where it is seen, whether
+  it is the licence spelling, and whether the Arabic form was tested
+  in search (date). The agent chooses none.
 - Markets served: emirates, cities, other countries.
 - Languages of customers, with the share if known.
 - Service lines contracted; contract start date (YYYY-MM-DD).
+- Site read in full (section 8 holds the detail): the client's whole
+  website read page by page, not skimmed, with the date and the
+  address read. Record every product, whether it is in stock, its
+  price in AED, every offer, every social link and the brand colours,
+  each with its source page and the date read. See
+  [write the brief](../playbooks/write-client-brief.md).
 - Optional: business model, one line on how the business earns.
 - Optional: revenue drivers, what moves revenue most (a list).
 
@@ -104,6 +114,10 @@ one of: stated | observed | assumed.
 
 ## 8. Offer and sales process
 - Price points (AED) and margin as a percentage.
+- Every product on the site, with stock state, price and any offer;
+  source page and date read for each row (a business that sells no
+  goods writes "Not applicable:" and why). Social links and colours
+  found there go in section 10 and section 9 with the same source.
 - Hero products and whether each is in stock now, with the source and
   date of the check (a business that sells no goods writes "Not
   applicable:" and why).

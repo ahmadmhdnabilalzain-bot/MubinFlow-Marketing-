@@ -50,8 +50,8 @@ in the `uae-market` pack, and the client's own figures. Template:
    `quality-reviewer` checks the case. Done when the
    [report review](../checklists/report-review.md) passes.
 10. **Release.** The client approves names and numbers in writing. For
-    an award or a pitch, a person releases it; the analyst never
-    submits. Done when the release date is in the header.
+an award or a pitch, the client releases it (release level, LEDGER 4a); the
+    analyst never submits. Done when the release date is in the header.
 
 ## Decision points
 - Result window: under 4 weeks, call it early read, not a result.

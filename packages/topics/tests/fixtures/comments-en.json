@@ -1,0 +1,78 @@
+{
+ "task": "comments",
+ "items": [
+  {
+   "text": "delivery late again, delivery took too long",
+   "date": "2026-01-10"
+  },
+  {
+   "text": "slow delivery, the courier delayed my delivery",
+   "date": "2026-02-11"
+  },
+  {
+   "text": "delivery delayed for days, no delivery tracking",
+   "date": "2026-01-12"
+  },
+  {
+   "text": "where is my delivery, courier delivery very late",
+   "date": "2026-02-13"
+  },
+  {
+   "text": "late delivery from the courier again",
+   "date": "2026-01-14"
+  },
+  {
+   "text": "courier delivery delayed, parcel arrived late",
+   "date": "2026-02-15"
+  },
+  {
+   "text": "price too high, the price is not fair",
+   "date": "2026-01-10"
+  },
+  {
+   "text": "expensive price compared to other shops",
+   "date": "2026-02-11"
+  },
+  {
+   "text": "high price again, too expensive",
+   "date": "2026-01-12"
+  },
+  {
+   "text": "price went up, so expensive now",
+   "date": "2026-02-13"
+  },
+  {
+   "text": "the price is expensive for the quality",
+   "date": "2026-01-14"
+  },
+  {
+   "text": "too expensive, price is high",
+   "date": "2026-02-15"
+  },
+  {
+   "text": "love the packaging design, love it",
+   "date": "2026-02-10"
+  },
+  {
+   "text": "beautiful packaging design, lovely colours",
+   "date": "2026-03-11"
+  },
+  {
+   "text": "love the design and the packaging",
+   "date": "2026-02-12"
+  },
+  {
+   "text": "great packaging design, love the colours",
+   "date": "2026-03-13"
+  },
+  {
+   "text": "lovely design, beautiful packaging",
+   "date": "2026-02-14"
+  },
+  {
+   "text": "love this packaging, beautiful design",
+   "date": "2026-03-15"
+  }
+ ],
+ "topics": 3
+}

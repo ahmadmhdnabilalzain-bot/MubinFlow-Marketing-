@@ -1,8 +1,8 @@
 # Blind comparison: ours among the field
 
 Read when a piece has to be judged against references and the judge
-must not know which piece is ours. Works with AI judges now and paid
-human judges later; the sheets, lineups and rules are the same. The
+must not know which piece is ours. Works with blind model judges, run by the
+system on every job (`LEDGER.md` 4er). The
 pieces to compare with come from the
 [reference sets](reference-sets.md); the judge is checked first in
 [calibration](judge-calibration.md); the steps are in
@@ -42,8 +42,8 @@ each piece alone and again in swapped order checks the second. [judgment]
 5. With a panel, rotate the order for each judge so ours is in a
    different position for each: with five judges, a rotation by one
    place each, so ours sits once in every position.
-6. Hold the key (code to piece) apart from the judges. A person or
-   a script that is not a judge opens it after every judge has
+6. Hold the key (code to piece) apart from the judges. A script
+   that is not a judge opens it after every judge has
    submitted.
 
 ## What the judge is told, and not told
@@ -92,9 +92,8 @@ that judge's rank is `unstable` and counts as no result.
 
 | Panel | Counts when |
 |---|---|
-| AI, routine | 3 judges, at least 2 of 3 agree, ranks within 1 place |
-| AI, release | 5 judges, at least 4 of 5 agree |
-| Human, paid | 3 for routine; 5 for a logo or a film for launch |
+| Model, routine | 3 judges, at least 2 of 3 agree, ranks within 1 place |
+| Model, release | 5 judges, at least 4 of 5 agree |
 
 - Count a family of models as one voice: no more than 2 of 3, or 3
   of 5, from one family. Same model with other seeds is one voice.
@@ -104,24 +103,12 @@ that judge's rank is `unstable` and counts as no result.
   is `no result` and sends the panel to calibration. Kappa depends
   on how many categories there are, so read it with the raw count of
   agreeing judges, not alone [S41]. [judgment]
-- An AI-only result is `provisional`. A human panel on the same
-  lineup is `confirmed`. Where they differ, the human result stands
-  and the AI judges go to [calibration](judge-calibration.md).
+- A result is `provisional` until every judge has passed
+  [calibration](judge-calibration.md) on a set whose answers two
+  judge families agreed on; then it is `calibrated`. A judge that
+  drifts goes back to calibration.
 - The judge never scores work it made (`LEDGER.md` 4en;
   [independence](independence.md)).
-
-## With paid human judges later
-
-- Same instruction text, sheet and lineup as the AI judges. No
-  contact between judges or with the maker.
-- Pay per lineup, fixed in advance and never tied to the verdict.
-  Engaging and paying people is the owner's decision: prepare the
-  pack and the instruction, name the cost, and ask once.
-- A human judge sees each piece on a phone and on a desktop, with
-  the sound on for film, and signs a conflict statement: no tie to
-  the maker, the client or any reference's maker.
-- Their scores are the known answers that [calibration](
-  judge-calibration.md) uses for the AI judges from then on.
 
 ## Failure modes
 

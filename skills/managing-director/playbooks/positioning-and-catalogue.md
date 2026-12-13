@@ -40,8 +40,8 @@ Operations Manager.
 - Add a service: only if two existing clients have asked in writing,
   or it raises retention of core clients. Pilot it at a fixed fee for
   one client first.
-- Regulated sectors: add health, finance or legal only with a named
-  reviewer and the compliance pack ([compliance](
+- Regulated sectors: add health, finance or legal only with the compliance
+  pack's automated checks ([compliance](
   ../../compliance/SKILL.md)).
 
 ## Quality gate

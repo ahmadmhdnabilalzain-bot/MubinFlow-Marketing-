@@ -27,9 +27,11 @@ the exact package x 5 (owner, LEDGER 4ch). No minimum price (4cl).
   `org/runtime.json`, film on Seedance 2.5, pictures on GPT Image 2.6,
   film reads on Gemini 4 Carbon, speech on Eleven v4. No Flash, Fast,
   Lite, Turbo or draft tier, and no trial pass.
-- Delivery size: 1080p film and 2K pictures for vertical social. 4K
-  only when the client's brief asks in writing; the sheet then names
-  the brief line.
+- Delivery size: every piece at the best upload size of its network
+  (1080p film and 2K pictures for vertical social). 4K only when
+  the client asks in writing for a network that keeps it, in
+  practice YouTube; the sheet then names the line and its date
+  ([resolution](resolution-and-resizes.md)).
 
 ## One piece, every platform (LEDGER 4df)
 Cost one generation per piece plus each resize at its own published
@@ -40,6 +42,12 @@ The number of platforms never multiplies the generation lines.
 - Text line (USD) = counted input tokens x input price + counted
   output tokens x output price.
 - Generation line (USD) = quantity x published unit price x 1 / 0.9.
+- Film line (USD) = delivered seconds x class ratio (hero 3, people
+  4, plates 2) x rate / 0.9, shown as a first-pass line and a
+  coverage line ([coverage](coverage-and-film-seconds.md)).
+- GPU line (USD) = frames x seconds a frame / 3,600 x price an
+  hour, plus 20% [judgment], no 1 / 0.9
+  ([GPU lines](gpu-render-lines.md)).
 - Total (USD) = sum of lines, shared lines at their share.
 - Total (AED) = total (USD) x rate.
 - Price (AED) = ceiling of (total AED x 5 / 10) x 10, VAT excluded.
@@ -63,6 +71,13 @@ Total AED 439.88; x 5 = 2,199.40; rounded up to 2,200.
   guess a lower figure; use the highest figure seen and tag it.
 - A client asking "what is in the price": the answer is the package,
   never the sheet (LEDGER 4bh).
+
+## Other ways in
+- A budget instead of a package: [reverse costing](
+  reverse-costing-and-vat.md).
+- A plan over several months: [multi-month](
+  ../playbooks/cost-a-multi-month-package.md).
+- A live shoot inside a package: [hybrid](hybrid-shoot-and-quotes.md).
 
 ## Check first when a sheet looks wrong
 Mix typed wrongly (films counted as pictures); Claude tokens at the

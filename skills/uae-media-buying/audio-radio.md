@@ -71,5 +71,5 @@ multilingual medium here: language is the first targeting choice.
   reseller [S19] is not a quote; get the station's net rate.
 - No as-run log: cannot confirm delivery.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

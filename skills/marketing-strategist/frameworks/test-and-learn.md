@@ -42,6 +42,13 @@ offline data, and is not available to every account [S12]. Where spend
 on a channel is large relative to the account (judgment: above about
 AED 30,000 a month), plan a lift test or a geo hold-out. [judgment]
 
+Where the channel works across areas (stores, outdoor, radio, search,
+national video) design a matched-area test with a stated detectable
+effect: [geo test power](geo-test-power.md). Read the whole range: a
+range that spans break-even decides nothing; extend or choose the
+cheaper error ([incrementality and budget cuts](
+incrementality-and-budget-cuts.md)).
+
 ## Learning phases
 
 Platform optimisation needs volume. Learning-phase volumes and bidding

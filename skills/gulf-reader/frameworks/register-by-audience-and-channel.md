@@ -38,8 +38,8 @@ silent; the sheet always wins.
 - **Voice-over and radio**: the hardest. Text cannot show how a Gulf
   line sounds; return `unsure`; the voice step of the attested-usage
   check (Gemini transcript and accent rating) is the hearing.
-- **Paid ad headline**: white dialect; Gulf only with an approved
-  persona, because an ad speaks for the brand to strangers.
+- **Paid ad headline**: white dialect; Gulf only with a persona
+  on the brand sheet, because an ad speaks for the brand to strangers.
 
 ## Step 3: the four tests
 
@@ -80,8 +80,8 @@ its reason.
 - A Gulf voice is wrong for a Gulf brand whose persona is an expat
   technician or a global chain; the reader would hear acting. Read the
   persona, not the geography.
-- Pan-Gulf reach beats a local voice when the media buy is GCC-wide:
-  prefer white dialect and test the Gulf markers country by country.
+- A mixed audience of UAE residents beats a local voice: prefer
+  white dialect and test any Emirati marker against the sheet.
 
 ## Worked mini-example
 

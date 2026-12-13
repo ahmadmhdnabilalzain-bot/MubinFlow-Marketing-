@@ -1,0 +1,57 @@
+# Playbook: take over an account, and move its ad billing
+
+Verified: 2026-12-13. Trigger: a client arrives from another agency; the
+old agency hands over logins in a document, or the ads are paid on its
+card. The procedure sits in each role; yours is the decision and the risk.
+The Account Manager runs the client contact and the Client Onboarding
+agent builds the `access-checklist`; you decide what the agency accepts.
+
+## Steps
+
+1. **Refuse the shared login.** Do not accept a login used by a team.
+   It hides who changed what and leaves unknown people inside the
+   account. Ask the client to add our named users from their own
+   admin screen, at the least level that does the job. Done when each
+   platform's user list shows our names and the client's two admins.
+2. **Record who owns each asset** in the `access-checklist`: the client
+   entity, or the old agency. An asset owned by the old agency is named
+   as an exception with a date to move it. Done when every row has an
+   owner of record.
+3. **Look before touching.** A read-only list of running campaigns:
+   daily and lifetime budgets, end dates, the payment method in use.
+   Done when the list is dated and the spend per day is in AED.
+4. **Move the billing in this order.** (a) The client's own payment
+   method is added to the ad account by a client admin and set as
+   primary [S72]. (b) Only then is the old agency's card removed; a
+   platform keeps a primary method on the account and lets a card go
+   only when another is linked [S71]. (c) A cut-off date is written for
+   spend already charged to the old card, and who settles it between
+   the old agency and the client. (d) The old agency's access is
+   removed by the client, after ours is verified. Meta's own screens
+   differ; check the platform page on the day [unverified].
+5. **Decide the ads running "until the end of the month".** The client
+   decides whether they run, pause or end; if we are asked to run
+   them in the meantime it is a `change-order`. We never pay media
+   or hold the money; see [media money](
+   ../frameworks/media-money-and-transparency.md).
+6. **Security after the handover.** The client changes any password
+   that was in a shared document, deletes the document, and turns on
+   two-factor sign-in. Log the event without the credential.
+
+## Decision points
+
+- Old agency refuses to release an asset it owns: the client opens its
+  own, the agency rebuilds; take the owner's decision on the cost.
+- Credentials already in our hands or documents: delete them, tell the
+  client the same day, and record that we did not use them.
+
+## Output and next step
+
+An `access-checklist` with owner of record per asset, a dated list of
+running campaigns, the billing cut-off date and the client's written
+choice on the month-end ads. Next step: the Account Manager sends the
+client the request today; the owner is told the same day if spend runs
+on a card we cannot see.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.

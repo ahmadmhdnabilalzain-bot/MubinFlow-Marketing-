@@ -51,6 +51,26 @@ when the piece carries Arabic.
 - A name the sheet lacks: a finding "missing sheet entry"; ask the
   account manager to add it; do not rule on the spelling.
 
+## A hard print deadline and an unreachable owner
+
+The editor releases nothing; the client's authorised user releases.
+If a level 1 is open, the cut-off is near and the Creative Director
+cannot be reached:
+1. Send the finding to the Account Manager at once, then to the
+   client's authorised user through the Account Manager; log each
+   try with its time. The verdict stays "object".
+2. The piece may ship without the level 1 line only if: the line is
+   removed (not softened) by the author or the client; every changed
+   line and its neighbours are re-read in full, with counts, figures
+   and numbering redone; the note names the lines re-read and says
+   the rest was read in the first pass. Result: "pass with fixes on
+   changed lines", never "pass".
+3. If the line cannot be removed without changing the offer or the
+   meaning, print holds. A later date with every check beats an
+   earlier one without.
+4. The author and the client decide to ship; the editor records who
+   decided and the time.
+
 ## Quality gate
 
 The review checklist for written copy passes: every line was read, every

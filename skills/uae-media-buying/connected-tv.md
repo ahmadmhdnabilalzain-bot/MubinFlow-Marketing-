@@ -35,7 +35,7 @@ a streaming app. Social video is in
 
 - Job: reach people who skip social and are away from the phone, and
   add video completion at scale [judgment].
-- Fit: Arabic-first families, Gulf-wide launches through MBC Shahid,
+- Fit: Arabic-first families reached through MBC Shahid,
   and premium audiences on YouTube [judgment].
 - Not for: response in a week. Pair with search so the interest it
   creates is caught [judgment].
@@ -76,5 +76,5 @@ a streaming app. Social video is in
 - Device mix, then frequency distribution, then the share of the
   video that was viewed to the end.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

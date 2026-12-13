@@ -17,14 +17,18 @@ const hexOf = (id: Identity, cid: string): string => {
   return c.hex.toUpperCase();
 };
 
+const NO_TYPE = "the identity has no interface type chosen";
+
 export function tokensOf(id: Identity): Tokens {
+  const type = id.type;
+  if (!type) throw new KitRefused([NO_TYPE]);
   const first = (r: string) => id.palette.find((c) => c.role === r);
   const primary = (first("primary") ?? id.palette[0]!).hex.toUpperCase();
   const accent = (first("accent") ?? first("secondary"))?.hex ??
     primary;
   const face = (k: "heading" | "body"): Face => {
-    const a = id.type.arabic?.[k];
-    return { latin: id.type.latin[k], ...(a ? { arabic: a } : {}) };
+    const a = type.arabic?.[k];
+    return { latin: type.latin[k], ...(a ? { arabic: a } : {}) };
   };
   return { primary, accent: accent.toUpperCase(),
     ink: hexOf(id, id.ink), paper: hexOf(id, id.paper),
@@ -37,11 +41,11 @@ export function identityGaps(id: Identity, lang: Lang): string[] {
   if (lang === "ar" && !id.wordmark.arabic) {
     out.push("the identity has no Arabic wordmark");
   }
-  if (lang === "ar" && !id.type.arabic) {
+  if (!id.type) out.push(NO_TYPE);
+  else if (lang === "ar" && !id.type.arabic) {
     out.push("the identity has no Arabic type");
   }
-  const t = tokensOf(id);
-  const r = contrast(t.ink, t.paper);
+  const r = contrast(hexOf(id, id.ink), hexOf(id, id.paper));
   if (r < 4.5) out.push(`ink on paper is ${r.toFixed(2)}:1, under 4.5:1`);
   return out;
 }

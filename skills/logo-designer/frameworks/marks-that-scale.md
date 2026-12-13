@@ -36,6 +36,33 @@ sizes. A mark that scales is a small family, not one drawing
 6. For a sign, view the mark at 1 m wide from 10 m; it must read in
    three seconds [judgment].
 
+## Livery, tail and wall
+
+A mark seen from far is read by angle, not by size. The angle is
+2 x atan(h / 2d); for a tail 7.5 m high seen from 100 m it is
+about 4.3 degrees. The eye resolves about one minute of arc
+(0.00029 radian), which is 29 mm at 100 m; a stroke read at a glance
+needs about three times that, so about 90 mm [norm, confirm by
+a blur test]. On a 7.5 m tail that is 1.2 per cent of the height: the
+finest stroke and the finest gap are at least 1.2 units of a
+100-unit master.
+
+1. Flat colour. A livery is paint: no gradient, no glow, no shadow;
+   two or three flat colours at most, each a named paint reference.
+   Test the flat twin, not the gradient the client likes.
+2. Distance row: render the master at the ratio of the distance (a
+   7.5 m tail at 100 m is a 75 px mark viewed from 1 m) and blur it
+   at the angle; the silhouette must stay the mark.
+3. Brass or any one-colour metal: test as one colour, reversed on a
+   mid grey (about 50 per cent). Brass on mid grey can be only about
+   1.8 to 1 in luminance [norm, measure with the kit's contrast
+   check], so the shape must carry the mark; add relief or stand-off
+   from the wall, or set it on a dark panel.
+4. Reversed: white or light on the dark livery; check that thin parts
+   do not vanish.
+5. Record the viewing distance, the colour references and the result
+   beside the route.
+
 ## Icons
 
 - Android adaptive: each layer 108 by 108 dp; background opaque;

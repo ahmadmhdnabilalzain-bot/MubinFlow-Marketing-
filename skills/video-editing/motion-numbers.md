@@ -4,7 +4,7 @@ Read when writing easing, legibility, scaling or font-pair numbers for a
 renderer. Rules for what to show and when are in motion-and-titles.md;
 Arabic text rules are in arabic-titles.md. Output: the `motion` and
 style fields of the title sheet (artifacts-look-and-titles.md). Looking
-at the moving result is `viewer-or-person`. Numbers are starting
+at the moving result is `viewer-or-check`. Numbers are starting
 points. [judgment]
 
 ## Easing as numbers
@@ -63,7 +63,7 @@ with IBM Plex Sans pair; a single family built for both scripts.
 
 Test string for every pair, rendered at the title size on a frame:
 `ليلى الرشيد Layla Al Rashid 2026 ٢٠٢٦ 50٪ AED`
-A person who reads Arabic checks (`person to confirm`): joins
+The machine Arabic check and the reader panel check (`automated check`): joins
 unbroken; Latin and Arabic baselines level; weight matches; digits in
 the set chosen; the percent sign and "AED" on the correct sides.
 

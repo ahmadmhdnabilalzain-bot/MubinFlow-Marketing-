@@ -80,7 +80,7 @@ From sampled frames and the spec:
 3. Label and line inside the safe zone; contrast measured.
 4. Dwell at least the reading time.
 5. Anchor error at the sampled frames of a moving shot.
-6. Whether it feels guided or fussy: `viewer-or-person`.
+6. Whether it feels guided or fussy: `viewer-or-check`.
 
 ## Worked mini-example
 

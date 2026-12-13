@@ -31,7 +31,7 @@ per account, `ops-review`, `account-plan`, risk register, last month's
    the top five risks. Done when any risk at priority 6 or more has a
    dated action.
 8. **Decide.** Write decisions, red-metric actions with owner and date,
-   and items for the human owner. Done when the scorecard is issued by
+   and items for the owner. Done when the scorecard is issued by
    the sixth working day.
 
 ## Decision points

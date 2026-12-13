@@ -20,8 +20,8 @@ otherwise.
 An agent cannot hear. It can read a timed transcript, a list of
 levels, clip lengths and silence detection, and it can write a plan.
 How a voice sounds (warmth, echo, a boom, a sibilant s) is judged by
-the viewer's report when it is sure, otherwise by a person
-(`viewer-or-person`). Never write "the audio sounds clean" from text.
+the viewer's report when it is sure, otherwise by a measured check
+(`viewer-or-check`). Never write "the audio sounds clean" from text.
 
 ## Microphone types and what each is for
 
@@ -132,8 +132,9 @@ The agent writes the direction; a person in the room gives it. [judgment]
 - **Delivery notes in words that work**: "slower, as if to a
   neighbour", "end the sentence downward", "drop the volume on the
   price". Never "more natural".
-- **Takes**: three takes per section on a real shoot, the best chosen
-  by a person with the transcript; mark the chosen take in the log.
+- **Takes**: three takes per section on a real shoot, the best chosen by
+  `audio-check` read-back against the transcript; mark the chosen take in the
+  log.
 - **Presenter on camera**: eyeline at the lens, hands in the lower
   third of the frame, a rehearsed first line and last line; for an
   expert, wording approved by the named expert and unchanged

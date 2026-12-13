@@ -52,7 +52,7 @@ test('a need on a skipped document is dropped for that route only', () => {
   const logo = route('logo');
   const scope = routeScope(logo, file.services);
   const row = life.artifacts['brand-guidelines'];
-  assert.ok(row.needs.some((n) => n.artifact === 'marketing-strategy'));
+  assert.ok(row.needsWhen.some((n) => n.artifact === 'marketing-strategy'));
   const names = routeNeeds(logo, row, scope).map((n) => n.artifact);
   assert.ok(!names.includes('marketing-strategy'));
   assert.ok(!names.includes('research-dossier'));

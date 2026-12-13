@@ -19,7 +19,8 @@ certificate trouble, or domain renewal.
    a written agreement. [judgment] For `.ae`, see
    [UAE specifics](../uae.md): registration is through an accredited
    registrar. [S99]
-3. **Lower the TTL** 24 to 48 hours before a move (to 300 seconds);
+3. **Lower the TTL** 72 hours before a move (to 300 seconds; earlier if
+   the old TTL is over 24 hours);
    TTL is the number of seconds a resolver may cache a record. [S118]
    Cloud DNS guidance also says to wait before name server
    changes take effect. [S118] Done when the new TTL has been live for
@@ -59,9 +60,9 @@ certificate trouble, or domain renewal.
    as pass.
 9. **Hosting location.** Choose near visitors: UAE regions exist at
    AWS (me-central-1, opt-in) and Azure (UAE North Dubai, UAE Central
-   Abu Dhabi restricted); Google Cloud's Middle East regions listed are
-   Doha and Dammam. [S119][S120][S121] A CDN with a Dubai city location
-   covers static assets. [S122] Measure from UAE mobile.
+   Abu Dhabi restricted); Google Cloud lists no UAE region (the
+   nearest is outside the UAE). [S119][S120][S121] A CDN with a Dubai
+   city location covers static assets. [S122] Measure from UAE mobile.
 10. **Verify.** Check the live site from two networks, the
     certificate chain, the redirect from `www` to apex (or the reverse),
     email tests, and the old host kept for a week as fallback.

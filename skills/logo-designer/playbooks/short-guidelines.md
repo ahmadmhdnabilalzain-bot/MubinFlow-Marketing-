@@ -16,7 +16,8 @@ lines, the file manifest.
    minimum sizes and variants with values. Done when the draft opens
    and its numbers equal the decision data.
 2. Write page 1: the mark and its idea in three sentences, with both
-   scripts. Done when a stranger can say what the idea is.
+   scripts. Done when the blind viewers of the machine stranger test place the
+   sector and the idea.
 3. Write page 2: the variants (primary, stacked, horizontal, icon
    only, Arabic only, one colour, reversed, black) with when to use
    each. Done when each variant has a use rule.

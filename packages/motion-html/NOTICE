@@ -1,0 +1,10 @@
+MubinFlow motion-html
+
+This package renders its clips with HyperFrames
+(https://github.com/heygen-com/hyperframes), licensed under the
+Apache License, Version 2.0. HyperFrames is installed as a dependency
+and is not copied into this repository. Its licence text ships in the
+installed package.
+
+The templates, the seek runtime and the render wrapper in this
+package are our own code.

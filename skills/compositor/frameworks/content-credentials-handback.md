@@ -65,6 +65,30 @@ TikTok and YouTube or Google labels are applied ([compliance AI content](
 Authority's (NMA) guidance as it moves; this pack states no rule from
 it (not read).
 
+## A request to remove credentials or the label
+
+Sometimes a client asks that a file be "kept clean of any credentials
+data", or that a trailer or film carry no AI label. The Compositor
+never strips a manifest, a watermark or generated-image metadata, and
+never asks a desk person to.
+
+1. Reply the same day, kindly and in one line: the request goes to
+   Compliance through the Creative Director; nothing is stripped
+   meanwhile.
+2. Say what is known: the state of each output is "Not known" until a
+   verifier reads the file. Do not say "kept" or "removed" unread.
+3. Separate three things the client may mean: (a) personal data in the
+   metadata (names, locations, device ids) that should not travel,
+   which a rule on what is recorded can address while the manifest
+   stays; (b) the AI label on a platform, which is the platform's and
+   the law's rule, listed for the Social Media Manager and Compliance;
+   (c) the provenance record of the edits, which is the pass's record
+   of changes. Only (a) can be reduced, by Compliance's say.
+4. A cinema trailer's label rules are not the same as an online
+   cut's: the later online cut carries the platform's label rule.
+5. Write the record of changes anyway: each element with its
+   ingredient id ([licensed-element log](licensed-element-log.md)).
+
 ## Worked example (Rimal Roastery)
 
 S2, S5, S7 carried manifests in the generated plates. The bench rendered

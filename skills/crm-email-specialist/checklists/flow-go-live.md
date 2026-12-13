@@ -19,4 +19,5 @@ its trigger, filter or content.
 - [ ] Safe stop: how the specialist pauses the flow in one step is
       written down; it logs the stop and tells the performance lead and
       account manager at once. Restarting is a release.
-- [ ] First live run: first ten real sends checked by a person.
+- [ ] First live run: first ten real sends read by `packages/watch`
+      rules and the seed-test evidence (automated readers).

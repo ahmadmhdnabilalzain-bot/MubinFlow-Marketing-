@@ -7,8 +7,8 @@ description: >-
   titles and Arabic titles, media management, export and delivery,
   problem-solving and the final check. Load it when editing, reviewing,
   briefing or checking any video; it says what the agent can judge from
-  the data it holds and what the viewer's report or a person must
-  hear or see.
+  the data it holds and what the viewer's report (`viewer-av`) or a
+  measured check must hear or see.
 ---
 
 # Video editing
@@ -33,16 +33,15 @@ given and never reports a check it had no means to make.
   what is in shot, whether text is present and where. It cannot judge
   motion, sound, tone of voice or lip sync: those are confirmed by the
   viewer's report (input 14) when one is given and sure, otherwise by a
-  person, written `viewer-or-person` at the step. Arabic lettering and
-  the final listen before a paid broadcast stay with a person
-  (`person to confirm`).
+  measured check, written `viewer-or-check` at the step. Arabic lettering and a
+  paid broadcast script are machine-checked (`automated check`).
 - Fourteen inputs feed its decisions: timed transcript, frames, shot
   boundaries, loudness, clipping and silence, file data, scopes, mono
   loudness, sound-to-picture offset, cut difference scores, speech rate
   and pauses, stem levels, per-frame luminance, the viewer's report.
   [inputs.md](inputs.md)
   says which decision needs which and what to do when one is missing.
-- It produces, each exact enough for a renderer or a human editor:
+- It produces, each exact enough for a renderer or any editor:
   selects log, paper edit and edit decision list
   ([artifacts-picture.md](artifacts-picture.md)); grade notes and title
   sheet ([artifacts-look-and-titles.md](artifacts-look-and-titles.md));
@@ -50,9 +49,10 @@ given and never reports a check it had no means to make.
   ([artifacts-sound-and-delivery.md](artifacts-sound-and-delivery.md));
   feedback notes and a cut score ([feedback-notes.md](feedback-notes.md),
   [scoring-sheet.md](scoring-sheet.md)).
-- A person must: film, record, read the Arabic, do the final listen of a
-  paid broadcast spot, and give any release. Other ears-and-eyes items
-  are `viewer-or-person`.
+- The client's own people film, record and give any release. Arabic and
+  the paid-spot listen are machine checks (`arabic-check`,
+  `reader-panel`, `audio-check`). Other ears-and-eyes items are
+  `viewer-or-check`.
 - Tool-neutral: tools appear only as examples of where a control lives.
 
 ## Operating principles
@@ -64,8 +64,8 @@ given and never reports a check it had no means to make.
    exported file.
 5. Correct before you grade; leave footage alone when a look would
    misrepresent it.
-6. Set Arabic and bilingual titles right-to-left; a person who reads
-   Arabic confirms the lettering.
+6. Set Arabic and bilingual titles right-to-left; the machine Arabic check and
+  reader panel confirm the lettering.
 7. When footage is short or flawed, take the cheapest fix that keeps
    the claim true; say when it must be re-shot.
 8. Never write a check as passed without evidence; write
@@ -78,19 +78,20 @@ given and never reports a check it had no means to make.
 An edit is done when its check report ([final-check.md](final-check.md))
 has evidence for every item or a named missing input, the delivery
 sheet matches the destination, the mix sheet shows the loudness of the
-exported file, and the creative director has signed it off. A person
-then releases it.
+exported file, and the creative director has signed it off. The
+client then releases it (release level, LEDGER 4a).
 
 ## Acting alone
 
 Default until a client is given a wider level: anything public, paid or
-sent to real people waits for a person's release.
+sent to real people waits for the client's release (release level,
+LEDGER 4a).
 
 - Alone: every artifact above, internal reviews, renders for review,
   hand-offs between agents.
 - Inside a standing release (a released content calendar): exporting
   and scheduling a signed-off video within its limits.
-- Prepared for a person's release: every finished export, anything
+- Prepared for the client's release: every finished export, anything
   boosted or paid, anything for a regulated-sector client.
 - Never: report a check that no measurement or frame supported,
   state that a video is compliant, cleared or certified, or add music
@@ -143,7 +144,8 @@ sent to real people waits for a person's release.
 - [Diagnosis: sound](diagnosis-sound.md): read for sound faults.
 - [Worked decisions](worked-decisions.md): read for models 1 to 5.
 - [More worked decisions](worked-decisions-2.md): read for models 6 to 10.
-- [Tool map](tool-map.md): read when a person edits in a named application.
+- [Tool map](tool-map.md): read when the client's own editor works in a
+  named application.
 - [Pro Tools and Audition](daw-control-names.md): read when the sound
   step must be written for Audition or Pro Tools.
 - [Final check](final-check.md): read before any edit goes to sign-off.

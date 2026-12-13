@@ -2,7 +2,7 @@
 
 Read when writing grade notes or a title sheet. Each is exact enough
 for a renderer or a person in any editor to rebuild it. Examples use the
-fictional Daleel Home Care and Rimal Roastery. A person confirms the
+fictional Daleel Home Care and Rimal Roastery. An automated check confirms the
 look on a calibrated screen and reads any Arabic.
 
 ## Grade notes
@@ -84,7 +84,7 @@ do not touch: uniform colour, van paint, customer faces
 Definition: every piece of on-screen text, one row each, with its
 text, language, direction, timing, box, style and motion, in numbers.
 Done when a renderer needs nothing else to draw it and every row has
-been proof-read by a person who reads the language.
+been proof-read by the machine Arabic check and the reader panel.
 
 Header: canvas size in pixels, frame rate, safe zone box (from
 platform-specs), numeral set, default fonts.

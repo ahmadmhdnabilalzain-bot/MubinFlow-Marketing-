@@ -34,9 +34,9 @@ and TikTok ranking inputs are not confirmed: say "more findable", never
 "will rank". File: frameworks/social-search-words.md.
 
 ### QB7: you cannot type in the apps. How do you source a lead phrase?
-Ask a person for the autocomplete completions with the date, or use a
-verbatim customer phrase; with neither, write "no search target". File:
-frameworks/social-search-words.md.
+Ask the client's own user for the autocomplete completions with the
+date, or use a verbatim customer phrase; with neither, write
+"no search target". File: frameworks/social-search-words.md.
 
 ### QB8: what date status does each seasonal asset carry?
 `confirmed (source, date)`, `estimate` or `date-free`. An Islamic date
@@ -88,7 +88,7 @@ frameworks/verbal-hooks-retention.md.
 
 ### QB18: what three facts do you hold before drafting regulated copy?
 Whose licence (authority, emirate or zone), what the piece is, and who
-approves with their lead time. File:
+the client's approver is, with their lead time. File:
 frameworks/regulated-wording-by-regulator.md.
 
 ### QB19: you were not given a licence number. What goes in the footer?

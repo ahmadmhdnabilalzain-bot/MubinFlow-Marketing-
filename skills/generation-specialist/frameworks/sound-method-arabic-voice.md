@@ -25,8 +25,8 @@ our own test, never a promise.
 ## What the platforms state
 
 - Eleven v4 and v4 Turbo list Arabic (`ar`) among 90 or more languages;
-  v3 among 70 or more. Multilingual v2 lists "Arabic (Saudi Arabia,
-  UAE)" but takes no language field [elevenlabs pack, S1][S2][S10].
+  v3 among 70 or more. Multilingual v2 lists Arabic with a UAE
+  variant but takes no language field [elevenlabs pack, S1][S2][S10].
 - No page names a Gulf or Emirati form as a setting. On v4 the accent of
   an Arabic read comes from the voice's own training audio: a voice with
   an Arabic sample keeps that accent; one with a sample in another
@@ -53,7 +53,7 @@ our own test, never a promise.
    and 10,000 characters in all; the adapter gap is listed in
    `../../elevenlabs/adapter-and-gaps.md`.
 3. An existing film into Arabic: dubbing (ElevenLabs or Seed Audio 1.5),
-   then a listen by a person; see
+   then a read-back by the `audio-check` package and the reader panel; see
    `../../sound-designer/playbooks/dub-an-arabic-film.md`.
    Direct route (2026-12-11): speech is ElevenLabs direct, from our
    code, not a Higgsfield wrapper whose Arabic is not stated. Dubbing
@@ -109,8 +109,8 @@ A voice that sounds right on English demo text proves nothing.
 3. Get Gemini's accent rating for the named country on the first 15
    seconds (voice attestation test:
    `../../sound-designer/playbooks/native-listener-test.md`). It is the
-   evidence in the pack because no native listener is available (ledger
-   4cx); the agent never marks an Arabic delivery "approved" itself.
+   evidence in the pack because no person listens (ledger 4er); the agent never
+   marks an Arabic delivery "approved" itself.
 4. Check the cheap tells: digits or English read out where Arabic was
    written, stress on the wrong syllable, a flat question tone, a Levantine
    vowel in a Gulf line, a dropped definite article at a word join.
@@ -131,8 +131,9 @@ run starts only then.
   and `../../gulf-reader/frameworks/ramadan-and-eid-tone.md`.
 - A prayer call heard in a shot is a real-world sound with a meaning:
   never a decoration, never over a product line, never a generated
-  voice reciting; ask the client and the reviewer. A call to prayer
-  far away as ambience is a choice a person approves [judgment].
+  voice reciting; ask the client and the Quality Reviewer. A call to prayer
+  far away as ambience is avoided (4er: religious sound is not escalated);
+  the client may choose it in writing [judgment].
 - Quran, religious verse, family and honour themes: no generated
   recitation of scripture; route to the Arabic editor and compliance.
 - Music with a regional character (oud, qanun, riq, khaleeji rhythms):
@@ -155,11 +156,10 @@ run starts only then.
 Read 2026-12-11 from `docs/benchmarks/makers/finish-eleven.md` and
 `docs/benchmarks/higgsfield/audio-models.md`.
 
-- Fall-back when no stock voice speaks the dialect: a native speaker
-  records the line, and Voice Changer (`eleven_voice_changer_v2`,
-  `speech` mode, `remove_background_noise` for field takes) moves it
-  onto the approved voice. It keeps the recorder's performance, so the
-  dialect comes from the person; it has no Arabic or Gulf accent target.
+- Fall-back when no stock voice speaks the dialect: the line is
+  rewritten in standard Arabic the stock voice reads, or left out and
+  the client told. Voice Changer (`eleven_voice_changer_v2`) has no
+  Arabic or Gulf accent target and nobody records a line for it.
   A segment is at most 5 minutes; a file with copyrighted music is
   refused (`400 copyrighted_material_detected`).
 - A cloned brand voice stays in the client's own ElevenLabs account and
@@ -193,12 +193,13 @@ Read 2026-12-11 from `docs/benchmarks/makers/finish-eleven.md` and
 - Digits in the script read in the wrong language.
 - A Gulf line read with a Levantine accent, noticed by the client first.
 - A dictionary entry in Arabic letters that silently does nothing.
-- Treating Gemini's accent rating as a native listener's approval: it is
-  evidence for a person's release, not a release.
+- Treating Gemini's accent rating as a release: it is one input to
+  the read-back and the reader panel, which decide.
 
 Mini-example: a 12 s Ramadan evening piece for a coffee brand. Route:
 separate voice, standard Arabic with one colloquial closing phrase;
 price spoken as words after a test of one price; a 76 bpm instrumental
 bed with oud and soft percussion, set 16 dB under the voice; proof of 12
 s checked by transcript and accent rating; the Arabic editor attests the
-line; the film is released only after a person has listened.
+line; the film goes to the client for release (LEDGER 4a) only after the
+automated readers have listened.

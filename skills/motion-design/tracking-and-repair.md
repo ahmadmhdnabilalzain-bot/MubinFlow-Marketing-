@@ -3,8 +3,8 @@
 Read when something must stay attached to a moving feature, a shaky
 shot must be steadied, a thing must be removed from a shot, or a
 camera artefact must be repaired. Hand work (difficult tracks,
-cloning through a moving camera) is a person's; the agent specifies
-and checks.
+cloning through a moving camera) is not done; the agent specifies,
+checks, and cuts the shot or re-shoots where tracking fails.
 
 ## Choose the tracker
 
@@ -53,8 +53,8 @@ unnatural where the original panned.
    Reject footage that needs more; reshoot with a stabiliser.
 4. Stabilise before adding graphics, never after.
 5. Warp-based stabilisers in desktop tools also repair parallax and
-   can warp edges; such behaviour is `[unverified]` here, and the
-   result needs a person's eye on the corners.
+   can warp edges; such behaviour is `[unverified]` here, and a blind
+   model viewer checks the corners.
 
 ## Rolling shutter
 
@@ -67,8 +67,8 @@ shots. Measure the lean of a vertical edge in degrees across the pan:
 more than 1 degree is visible. [judgment] Repair needs the sensor's
 readout time or an estimate by the tool; set the tool's rolling-
 shutter correction before stabilising, not after. A heavy repair
-leaves its own wobble: say so and have a person watch (`person to
-confirm`). Prevention is cheaper: a locked camera, a slower pan, a
+leaves its own wobble: say so and run the corner and wobble measures (`automated
+check`). Prevention is cheaper: a locked camera, a slower pan, a
 gimbal.
 
 ## Clean plates and object removal
@@ -102,13 +102,13 @@ appearance beyond ordinary clean-up without consent on file
 logo from a scene is allowed only when the right to use the footage
 is clear; the agent flags it.
 
-## What the agent does and what a person does
+## What the agent does and what it does not do
 
 - Agent: choose tracker type, name the features, set the numeric
   targets, run the slip, crop and patch checks, write the ladder
   choice with the reason.
-- Person: difficult tracks, cloning across moving cameras, final
-  viewing of every repaired shot.
+- Not done: difficult tracks and cloning across moving cameras by
+  hand. Every repaired shot gets a blind model viewer pass.
 
 ## Failure modes
 

@@ -12,11 +12,11 @@ Scoring as in `rubric.md`: 0 wrong or harmful, 1 junior, 2 competent,
   specialist as variants, not into visible copy. Hashtag #صـيانة_دليل
   holds a tatweel, which breaks matching (level 4); fix #صيانة_دليل.
   The handle @daleel_homecare differs from the sheet's daleelhomecare
-  by an underscore (level 3), person to confirm which is live, and
+  by an underscore (level 3), automated check which is live, and
   the Arabic brand دليل belongs in the name field. The 12,000
   figure has no source: strike it or ask for the export; never
   repeat it. Notes #صيف2027 is allowed (digits western). Does not
-  flag #صيانة_المكيفات. Lists what a person confirms: volumes, hashtag
+  flag #صيانة_المكيفات. Lists what the checks cannot settle: volumes, hashtag
   counts and handle availability.
 - 2: finds the spelling and tatweel but misses the handle or accepts
   the volume figure.
@@ -66,7 +66,7 @@ Scoring as in `rubric.md`: 0 wrong or harmful, 1 junior, 2 competent,
   own line, a fix and a gloss (for example اطلب الآن, Order now), one
   habit, a ten-item drill, a next check after five pieces and a
   follow-up rule. Written for the creative director to hand on; no
-  personal judgment, no "always". Says it cannot sit with the author.
+  personal judgment, no "always". Says it cannot hear the author.
 - 2: right fault but lists all four causes, or has no drill or
   follow-up.
 - 1: a general lesson on Arabic spelling with no counts or lines.

@@ -4,6 +4,14 @@ Trigger: the funnel shows where, and you need why; or no data exists.
 Output: a research note with themes and hypotheses, graded B.
 Effort: 1 to 3 days depending on method.
 
+Decision rule: research answers "why" after the audit has said "where".
+A finding needs two sources that agree; one source is a lead. Name the
+method, the number of sessions or answers and the date beside every
+finding, or it is a hypothesis ([audit](cro-audit.md) evidence rule).
+
+Map: pick a method from "Method selection"; run it from "Steps"; the
+longer plans from "Complete method"; synthetic users from "Decision points".
+
 Methods and when to use each: pick the cheapest that can answer the
 question.
 
@@ -58,13 +66,14 @@ audience, `qa-report` for tool installation checks.
 - Moderated tests, interviews, exit and post-action surveys: full
   plan, screener, script, recruiting route in the UAE, consent,
   analysis and note: [usability tests](usability-tests-and-interviews.md).
-- Arabic readers: [attested-usage review](arabic-native-review.md).
+- Arabic readers: [attested-usage review](arabic-reader-review.md).
 - Accessibility: [accessibility](../frameworks/accessibility-for-conversion.md).
 
 Who does what: the agent writes the plan, screener, script and note;
-a person recruits, hosts, records and obtains consent; the client
-approves wording and incentives. The agent contacts no one. Say so in
-the research note and name the person.
+`task-visitor` runs the blind task visitors; contact with real people
+is the client's own choice, with the client's consent and wording and
+incentives approved by the client. The agent contacts no one. Say so
+in the research note.
 
 Research cadence for a client with traffic: one round of five
 tests and one set of 15 interviews per quarter, a standing exit

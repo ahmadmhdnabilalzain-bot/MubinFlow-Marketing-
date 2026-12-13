@@ -30,13 +30,15 @@ export const PEARL = `<svg class="pearl" viewBox="0 0 360 360"
 <ellipse cx="150" cy="140" rx="22" ry="12" fill="#fff"
  opacity=".8" transform="rotate(-30 150 140)"/></svg>`;
 
-/** A monogram disc, hue set per doctor, initials from the name. */
+/** A monogram disc, hue set per doctor, initials from the name. The
+ * letters take the page face (`.mono text` in parts.css), so Arabic
+ * initials are drawn by a loaded face and never by a system fallback. */
 export function monogram(initials: string, hue: number): string {
   return `<svg class="mono" viewBox="0 0 120 120" aria-hidden="true">
 <circle cx="60" cy="60" r="58" fill="hsl(${hue} 45% 88%)"/>
 <circle cx="60" cy="60" r="44" fill="none" stroke="hsl(${hue} 50% 30%)"
  stroke-opacity=".35" stroke-width="2"/>
 <text x="60" y="72" text-anchor="middle" font-size="34"
- font-family="Georgia,serif" fill="hsl(${hue} 55% 22%)">${initials}
+ fill="hsl(${hue} 55% 22%)">${initials}
 </text></svg>`;
 }

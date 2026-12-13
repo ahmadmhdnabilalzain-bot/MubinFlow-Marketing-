@@ -31,8 +31,8 @@ file is reported as stale.
 No key, relay address or client fact is written in this pack. The
 platform is called only through the product's adapter
 (`adapter-and-gaps.md`); this pack never authorises a paid call by
-itself. Paid, public or sent-to-people audio waits for a person's
-release.
+itself. Paid, public or sent-to-people audio waits for the client's
+release (the client releases: release level, LEDGER 4a).
 
 ## How to use it
 
@@ -49,9 +49,9 @@ release.
    deprecated or old; an unnamed model is a defect.
 2. Price the call before making it: characters for speech, minutes
    for music and sound; a retry costs the same again.
-3. A clip is judged by ear. The agent checks what files can show
-   (length, loudness, silence, clipping, transcript match) and marks
-   the rest for a person.
+3. A clip is judged by automated listening: `packages/audio-check`
+   (length, loudness, silence, clipping), a captions read-back for
+   transcript match, and the reader panel on the transcript.
 4. Write for the voice: short sentences, spelled-out numbers,
    markers for pauses; fix the script before touching settings.
 5. Change one setting at a time and keep the seed and the text

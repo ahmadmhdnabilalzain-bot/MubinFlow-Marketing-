@@ -29,8 +29,10 @@ Inputs: consent records, sender-ID status, SMS gateway account, approved copy,
    and message-type labels need pre-approval, both through the
    licensed operator or the gateway [S20]. Done when the sender ID is
    approved on the gateway for the UAE routes.
-5. Schedule promotional SMS only between 09:00 and 18:00 Gulf time: the
-   agency's working rule until a person confirms the window [judgment].
+5. Schedule promotional SMS only between 09:00 and 18:00 UAE time: the
+   agency's working rule. A wider window is not confirmed without
+   the client's own written material or an automated check, so the
+   shorter window is the safe default [judgment].
    Two clocks collide (the telemarketing window and the SMS window), and
    the compliance pack's electronic marketing file explains why and
    links [compliance](../../compliance/SKILL.md). TDRA's own policy bars
@@ -50,9 +52,11 @@ Inputs: consent records, sender-ID status, SMS gateway account, approved copy,
    the client's own domain (no public shorteners, which filters flag
    [judgment]), the opt-out. Arabic text uses Unicode, so a message
    holds fewer characters per segment: cost it. [judgment]
-9. Pass the [pre-send checklist](../checklists/pre-send.md). A person
-   releases every one-off SMS send, and any send above 300 recipients
-   [judgment].
+   Digits: choose the form per
+   [digits and bidi](../../uae-market/digits-and-bidi.md).
+9. Pass the [pre-send checklist](../checklists/pre-send.md). The client
+   releases (release level, LEDGER 4a) every one-off SMS send, and any send
+   above 300 recipients [judgment].
 
 ## Decision points
 
@@ -75,12 +79,12 @@ Consent proof, sender ID, hour control, opt-out test, release gate.
 - Gateway sends outside hours because the schedule used the wrong time
   zone: set the zone to Asia/Dubai explicitly.
 - Reusing an old event attendee list as consent.
-- Reading the regulator's page for a penalty figure: none is given in
-  the pages used here; state none and refer to counsel [S47].
+- Reading the regulator's page for a penalty figure: none is given in the pages
+  used here; state none and ask the client for their lawyer's answer [S47].
 
 ## Effort
 
 One day to register and set up; half a day per send.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

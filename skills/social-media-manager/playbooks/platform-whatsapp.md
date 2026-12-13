@@ -19,8 +19,8 @@ Daleel). Keep the two products apart.
   account-management and marketing-message APIs and no Channel
   publishing endpoint. [S141] The one Channels API found is the Meta
   Content Library, which only reads updates from the last 30 days and
-  is for approved researchers. [S142][S6] Post to a Channel by hand in
-  the app.
+  is for approved researchers. [S142][S6] Post to a Channel from the
+  app, released by the client.
 
 ## Inputs
 

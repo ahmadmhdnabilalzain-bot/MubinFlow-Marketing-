@@ -31,13 +31,13 @@ describe("feed reader", () => {
   it("reads RSS with g: prefixes, CDATA and entities", () => {
     const x = "<?xml version=\"1.0\"?><rss><channel><item>"
       + "<g:id>X1</g:id><title><![CDATA[Tea & co]]></title>"
-      + "<g:price>9.00 SAR</g:price></item><item><g:id>X2</g:id>"
+      + "<g:price>9.00 USD</g:price></item><item><g:id>X2</g:id>"
       + "<title>A &amp; B</title></item></channel></rss>";
     const r = marketingReadFeed({ text: x });
     if (!r.ok) throw new Error(r.message);
     expect(r.rows.map((q) => q.fields.title)).toEqual(["Tea & co",
       "A & B"]);
-    expect(r.rows[0]?.fields.price).toBe("9.00 SAR");
+    expect(r.rows[0]?.fields.price).toBe("9.00 USD");
   });
   it("reads Atom entries", () => {
     const r = marketingReadFeed({ text: "<feed><entry><id>1</id>"
@@ -72,16 +72,14 @@ describe("feed check", () => {
     expect(r.faults.map((x) => x.code)).toEqual(
       expect.arrayContaining(["bad-price", "zero-price"]));
   });
-  it("holds a Saudi feed to SAR and a UAE feed to AED", () => {
-    expect(run([good], { country: "SA" }).faults.some(
-      (x) => x.code === "wrong-currency")).toBe(true);
-    expect(run([good.replace("AED", "SAR")], { country: "SA" })
-      .faults.some((x) => x.code === "wrong-currency")).toBe(false);
+  it("holds a UAE feed to AED", () => {
+    expect(run([good], { country: "AE" }).faults.some(
+      (x) => x.code === "wrong-currency")).toBe(false);
     expect(run([good.replace("AED", "USD")], { country: "AE" })
       .faults[0]?.message).toContain("sells in AED");
   });
   it("flags mixed currencies once", () => {
-    const r = run([good, good.replace("A1", "A2").replace("AED", "SAR")]);
+    const r = run([good, good.replace("A1", "A2").replace("AED", "USD")]);
     expect(r.faults.filter((x) => x.code === "mixed-currency"))
       .toHaveLength(1);
   });
@@ -150,8 +148,8 @@ describe("feed check", () => {
     expect(marketingCheckFeed({ text: "id,title" }).ok).toBe(false);
   });
   it("reads a price", () => {
-    expect(marketingFeedPrice("12.50 SAR")).toEqual({ amount: 12.5,
-      currency: "SAR" });
-    expect(marketingFeedPrice("12,50 SAR")).toBeNull();
+    expect(marketingFeedPrice("12.50 USD")).toEqual({ amount: 12.5,
+      currency: "USD" });
+    expect(marketingFeedPrice("12,50 USD")).toBeNull();
   });
 });

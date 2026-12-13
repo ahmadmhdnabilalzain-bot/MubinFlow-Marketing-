@@ -1,6 +1,6 @@
 # UAE: what changes for the email, CRM and automation role
 
-Verified: 2026-12-06. Shared facts on people, calendar and buying
+Verified: 2026-12-13. Shared facts on people, calendar and buying
 behaviour live in [uae-market](../uae-market/SKILL.md); law lives in
 [compliance](../compliance/SKILL.md). This file keeps the consequences
 for this craft.
@@ -21,7 +21,16 @@ for this craft.
   versions; Arabic is right-to-left with its own subject line and test
   render; see [email design](frameworks/email-design.md).
 - Urdu and Hindi customers exist (Daleel): WhatsApp replies may need
-  those languages; keep a human for them.
+  those languages; hand over to the client's team for them.
+- Language comes from the person's stated choice, never from a name,
+  a country code or a guess. Capture for contacts with none stored,
+  in this order: the language of the sign-up page or form; the
+  language of their last reply; then a one-tap link
+  ("العربية | English") in the footer and top line of the next
+  message they already consented to, whose answer is stored with the
+  date. Until answered, send the language of the sign-up and nothing
+  promotional in the other. Never message a contact only to ask if
+  they have no consent for that channel.
 - Names: store given and family names in separate fields; never infer
   nationality or gender from a name.
 
@@ -40,6 +49,18 @@ for this craft.
   sends with evening-heavy engagement (after iftar to late evening);
   adjust copy tone; avoid daytime food imagery in consumer sends.
   [judgment]
+- Ramadan channel and time table [judgment, test per client]:
+  - Email: after iftar, about 20:30 to 22:30 UAE time; a second
+    window shortly before suhoor is a test, not a default.
+  - WhatsApp promotion: inside the 09:00 to 18:00 working rule, for
+    example 15:30; never 10:00 for every channel at once.
+  - SMS promotion: the same window as WhatsApp.
+  - Service and order replies: any hour inside the open window.
+  - Avoid the Friday congregational prayer window and iftar time
+    itself on every channel.
+- Eid wording: say "before Eid" and give real dates; the date of
+  Eid is an estimate until announced [S23]. Do not name a day as
+  Eid in copy before it is announced.
 - Gifting peaks before Eid and in December (Rimal): start flows 3 weeks
   early; set delivery cut-off dates in the copy.
 - Salary and payday timing near month end lifts consumer response; test
@@ -52,8 +73,10 @@ for this craft.
 - The rules for marketing SMS, calls and social-app messages sit in the
   compliance pack's electronic marketing file (consent, sender names,
   the Do Not Call register, the windows). Working rule here: promotional
-  SMS and WhatsApp between 09:00 and 18:00 Gulf time until a person
-  confirms otherwise [judgment]; screen every promotional list against
+  SMS and WhatsApp between 09:00 and 18:00 UAE time. A wider window
+  is not confirmed unless the client's own written material or an
+  automated check confirms it; the shorter window is the safe
+  default [judgment]; screen every promotional list against
   the register. Gateways add their own sender registration steps [S66].
 - Details and the playbook: [SMS](playbooks/sms-marketing.md).
 
@@ -72,26 +95,28 @@ for this craft.
   2026 [S82][S33]; Salesforce offers UAE storage on Hyperforce [S84];
   HubSpot has no UAE region [S83]; Bitrix24's UAE site is hosted in
   Europe [S85]. Platform detail in the
-  [Gulf CRM framework](frameworks/crm-platforms-gulf.md).
+  [UAE CRM framework](frameworks/crm-platforms-uae.md).
 
 ## WhatsApp specifics
 
 - The UAE is a named market on Meta's rate card and AED is a billing
-  currency [S10]; read the current rate file each quarter. The 2026
-  card prices a delivered marketing message to a UAE number at
-  AED 0.2115 and utility, authentication and service at AED 0.0576
-  [S79]; the full model is in the
+  currency [S10]; read the rate card that day, every quarter. Dated
+  snapshot, not current: the card effective 1 October 2026 priced a
+  delivered marketing message to a UAE number at AED 0.2115 and
+  utility, authentication and service at AED 0.0576 [S79]; the full
+  model and the snapshot rule are in the
   [cost model](frameworks/whatsapp-cost-model.md).
 - Click-to-WhatsApp ads are common; a first reply opens a free entry
   window of up to seven days (not for Meta Business Agent messages)
   [S10].
 - Service replies were free for two years and are charged again from
-  1 October 2026, after 1,000 a month per number [S10]; tell clients
-  who budgeted on the old rule. Unresolved (pricing page read 11 Dec
-  2026): the site says service messages are not charged, yet the card
-  lists AED 0.0576; check before relying on either. The same read says
-  messages within 72 hours of an ad click are free, against the seven
-  days above (`docs/research/local-reads.md` section 7).
+  1 October 2026, after 1,000 a month per number [S10][S4010]; tell
+  clients who budgeted on the old rule. The developer pricing page read
+  on 13 Dec 2026 states both the charge after 1,000 and a free entry
+  window of up to seven days [S4010]. An earlier read of the consumer
+  site (11 Dec 2026) gave different wording (service not charged, 72
+  hours); where pages differ, the developer page and the card file
+  govern, and the quote says which page and which date.
 
 ## Etiquette
 
@@ -105,5 +130,5 @@ for this craft.
 - Prayer times: avoid scheduling consumer pushes at the Friday
   congregational prayer window. [judgment]
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

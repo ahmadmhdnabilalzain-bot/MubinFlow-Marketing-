@@ -1,0 +1,52 @@
+// Made-up form data in English and in Arabic. No real client.
+const rowsEn = [
+  { description: "Interior fit-out, ground floor", qty: 1, unit: 12500 },
+  { description: "Partition walls, per square metre", qty: 42.5,
+    unit: 180 },
+  { description: "Lighting supply and fitting", qty: 18, unit: 95.5 },
+];
+const rowsAr = [
+  { description: "أعمال التشطيب الداخلي للطابق الأرضي", qty: 1,
+    unit: 12500 },
+  { description: "جدران فاصلة، للمتر المربع الواحد", qty: 42.5, unit: 180 },
+  { description: "توريد وتركيب الإضاءة", qty: 18, unit: 95.5 },
+];
+
+export const DATA = {
+  quotation: { en: { kind: "quotation", number: "Q-0001",
+    date: "11 December 2026", validUntil: "10 January 2027",
+    to: { name: "Example Trading LLC", lines: ["Unit 4, Example Park"] },
+    rows: rowsEn, taxRate: 5, notes: "Prices include delivery." },
+  ar: { kind: "quotation", number: "Q-0001", date: "11 ديسمبر 2026",
+    to: { name: "شركة المثال للتجارة", lines: ["وحدة 4، حديقة المثال"] },
+    rows: rowsAr, taxRate: 5, taxLabel: "الضريبة",
+    notes: "الأسعار تشمل التوصيل إلى الموقع." } },
+  invoice: { en: { kind: "invoice", number: "INV-0001",
+    date: "11 December 2026", dueDate: "10 January 2027",
+    to: { name: "Example Trading LLC" }, rows: rowsEn },
+  ar: { kind: "invoice", number: "INV-0001", date: "11 ديسمبر 2026",
+    to: { name: "شركة المثال للتجارة" }, rows: rowsAr } },
+  letterhead: { en: { kind: "letterhead", date: "11 December 2026",
+    to: { name: "Example Trading LLC", lines: ["Unit 4, Example Park"] },
+    subject: "Handover date for the ground floor",
+    paragraphs: ["Thank you for your time on site this week.",
+      "We expect to hand over the ground floor on schedule."],
+    signatory: { name: "Sara Example", title: "Managing Director" } },
+  ar: { kind: "letterhead", date: "11 ديسمبر 2026",
+    to: { name: "شركة المثال للتجارة" },
+    subject: "موعد تسليم الطابق الأرضي",
+    paragraphs: ["نشكركم على وقتكم معنا في الموقع هذا الأسبوع، ونؤكد " +
+      "لكم أن العمل يسير وفق الجدول المتفق عليه بين الطرفين.",
+      "نتوقع تسليم الطابق الأرضي في الموعد المحدد."],
+    signatory: { name: "سارة المثال", title: "المدير العام" } } },
+  certificate: { en: { kind: "certificate", recipient: "Omar Example",
+    reason: "Completing the site safety course",
+    detail: "Eight hours of training", date: "11 December 2026",
+    number: "C-0001", signatory: { name: "Sara Example",
+      title: "Managing Director" } },
+  ar: { kind: "certificate", recipient: "عمر المثال",
+    reason: "إتمام دورة السلامة في المواقع",
+    detail: "ثماني ساعات من التدريب", date: "11 ديسمبر 2026",
+    number: "C-0001", signatory: { name: "سارة المثال",
+      title: "المدير العام" } } },
+} as const;

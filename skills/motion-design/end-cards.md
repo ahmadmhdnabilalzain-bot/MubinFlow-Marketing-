@@ -121,7 +121,8 @@ Shortfall bands: up to 24 frames, trim the previous hold; 25 to 60, option
 - One action; lockup width; minimum size.
 - Frame 0 of the card composed; all elements at rest by 24 frames.
 - Hold with ambient motion, text pixel-still.
-- A person who reads Arabic confirms the Arabic lines (`person to confirm`).
+- The machine Arabic check and the reader panel confirm the Arabic lines
+  (`automated check`).
 
 ## Failure modes
 

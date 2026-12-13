@@ -91,7 +91,7 @@ so tier 1080p.
   words, Seedance's own constraint wording, audio off.
 - Judge: shot boundaries (none), technical data (4.0 s, 9:16, 1080p),
   samples for new objects and subtitles. Flicker and smoothness of
-  the light: the viewer's report if sure, otherwise a person
+  the light: the viewer's report if sure, otherwise a measured check
   (judging.md).
 
 ## Failure modes

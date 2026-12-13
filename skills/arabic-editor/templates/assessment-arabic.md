@@ -1,10 +1,11 @@
 # Template: assessment-arabic
 
-Artifact id `assessment-arabic`. Produced by the Arabic editor, signed off
-by the creative director; no reviewers. It stays inside the agency and
-feeds the `agency-recommendation`, which the account manager builds
-from it. Fill every field; write "Not known:" and how it will be found
-rather than leave one empty. The body is the shared assessment body:
+Artifact id `assessment-arabic`. Produced by the Arabic editor, passed
+by the automated reader panel; no other reviewers. It stays inside
+the agency and feeds the `agency-recommendation`, which the account
+manager builds from it. Fill every field; write "Not known:" and how
+it will be found rather than leave one empty. The body is the shared
+assessment body:
 `looked`, `findings`, `opportunities`, `notAssessed`, `doNot`,
 `topThree` and `coverage`. No result is guaranteed anywhere in it.
 Build it with [the playbook](../playbooks/assess-new-client.md).
@@ -18,6 +19,8 @@ Build it with [the playbook](../playbooks/assess-new-client.md).
 - Status: draft | in review | changes requested | signed off |
   superseded
 - Built from: `client-brief` v<n>; other material in plain words
+- Reader panel: passed (editor, Gulf, back-translation), <YYYY-MM-DD>
+  or Not known: when
 - Sign-off: `creative-director`, <YYYY-MM-DD> or Not known: when
 
 ## Looked at
@@ -88,10 +91,10 @@ Up to three opportunity ids, in order, each with one line of reason.
 
 ## Hand-off
 | To | What they do next | By |
-| `creative-director` | Sign it off, or return it | YYYY-MM-DD |
+| `creative-director` | Read it with the copy one | YYYY-MM-DD |
 | `account-manager` | Read it into the recommendation | YYYY-MM-DD |
 | `marketing-strategist` | Read it into the win plan | YYYY-MM-DD |
 ```
 
-Rows to fill in "Hand-off": the creative director (signs); the account
+Rows to fill in "Hand-off": the creative director (reads it); the account
 manager (reads it into the recommendation).

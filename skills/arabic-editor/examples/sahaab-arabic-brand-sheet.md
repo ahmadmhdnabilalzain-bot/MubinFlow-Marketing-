@@ -6,7 +6,9 @@
 - Status: signed off
 - Built from: `client-brief` v1, the client's site, packaging and licence
   wording
-- Sign-off: `creative-director`, 2026-12-09
+- Reader panel: passed (editor, Gulf, back-translation), 2026-12-09,
+  rewrites 0
+- Sign-off: `creative-director`, 2026-12-09, after the panel
 - Client approval: Faisal, operations manager, 2026-12-10, email
   thread "Arabic sheet v1"
 

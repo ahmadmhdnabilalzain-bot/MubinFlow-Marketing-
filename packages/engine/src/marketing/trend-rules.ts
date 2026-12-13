@@ -77,7 +77,7 @@ export function trendPostsRule(posts: TrendPostIn[], now: string,
     + `3), ${before.length} posts in the 28 days before (most 1)` };
 }
 
-/** A platform's own list, read by a person: up at least 10 places in
+/** A platform's own list, read by the caller: up at least 10 places in
  * 7 days, or new on the list. `then` null means not on the list. */
 export function trendListRule(now: number | null, then: number | null,
   length: number): TrendRuleResult {

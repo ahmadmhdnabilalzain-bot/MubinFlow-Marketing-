@@ -55,7 +55,7 @@ when they exist, `cro-audit`, `experiment-plan` (variants to hook),
     re-run the failed items and the tracking test.
 14. **Write the hand-over notes**: [hand-over notes](handover-notes.md).
 15. **Submit the build** to the operations-manager with the
-    `qa-report` for sign-off. When a person has released it (or a
+    `qa-report` for sign-off. When the client has released it (or a
     standing release covers it), smoke test, watch for 60 minutes,
     and tell the ppc-specialist the URL is live.
 

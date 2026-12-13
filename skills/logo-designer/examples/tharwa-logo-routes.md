@@ -15,16 +15,22 @@ attested-usage sheet is attached.
 
 ## Search before drawing
 
-Eleven marks surveyed (six from the UAE and Gulf): most use a column
+Eleven marks surveyed (all from the UAE): most use a column
 or a shield, in navy and gold. Look-alikes: a Dubai audit firm with a
-gold arch; a Riyadh adviser with a serif T; a Bahrain firm with a
+gold arch; an Abu Dhabi adviser with a serif T; a Sharjah firm with a
 column. The gap: a mark built from the Arabic letter and the Latin T
 sharing one vertical. Brief in brief: approver Hessa, managing
 partner; names Tharwa Advisory and ثروة (Tharwa, "wealth"); tone calm,
 exact, trustworthy, not flashy or playful. A word to check: ثروة can
 read as "riches", so the creative director and `gulf-reader` confirm
 the register suits a tax adviser before the routes are shown; the
-back-translation and two dated Gulf sources are on the sheet.
+back-translation and two dated UAE sources are on the sheet.
+
+## Built and dropped
+
+- Built: the shared vertical, the plain monogram and a seal.
+- Dropped: the seal. It filled at 16 pixels and looked like every
+  other advisory firm's.
 
 ## Routes
 
@@ -34,14 +40,17 @@ back-translation and two dated Gulf sources are on the sheet.
   high-contrast serif with Naskh matched by weight. Colours: navy
   #14284B on cream, contrast 14.1 to 1; gold #B58A2E for rules only
   (3.1 to 1 on cream, never for text); mono and reverse tested. Size
-  test: passes at 16 pixels with the dot placed apart, and at 32, 64,
-  512 and 2048. Mock-ups: proposal cover, email signature, glass door
-  vinyl. Weakest point: the vinyl maker's minimum line weight is not
-  yet known.
+  test: passes at 16 pixels with the dot placed apart, and at 24, 32
+  and 80. Views: one colour holds; reversed holds; blurred keeps
+  the shared stem; found on the shelf. Mock-ups: proposal cover,
+  email signature, glass door vinyl. Weakest point: the vinyl
+  maker's minimum line weight is not yet known.
 - Route B, the plain monogram: a "T" monogram in a square with the
   Arabic wordmark beside it. Cleaner, but more common. Colours: navy
   on cream, mono and reverse tested, contrast 14.1 to 1. Size test:
-  passes at 16, 32, 64, 512 and 2048 pixels. Mock-ups: LinkedIn
+  passes at 16, 24, 32 and 80 pixels. Views: one colour and reversed
+  hold; blurred is a square with a smudge; lost among squares on the
+  shelf. Mock-ups: LinkedIn
   avatar, invoice head. Weakest point: the monogram in a square is
   the look of many firms in the search.
 - Recommendation: route A. It is the only route that is not a

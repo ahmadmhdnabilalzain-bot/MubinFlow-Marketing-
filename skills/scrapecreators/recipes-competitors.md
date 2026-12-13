@@ -60,7 +60,7 @@ Who works with a rival.
    effort).
 3. For each creator found: profile call, one feed page.
 4. Output: names, handle, follower band, platform, fit. No emails
-   without a person's release (terms-and-privacy.md).
+   without the client's release (terms-and-privacy.md).
 
 ## Recipe 5: share of voice, honest version
 

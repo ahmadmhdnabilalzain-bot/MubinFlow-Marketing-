@@ -70,7 +70,8 @@ typography).
 
 ## If results are bad, check first
 
-Ask a reviewer to read the alt text alone: could they tell what the
+Have the reader panel (`packages/reader-panel`) read the alt text
+alone: could they tell what the
 post is selling? If not, rewrite.
 
 Guidance for marketers, not legal advice; confirm with the regulator or

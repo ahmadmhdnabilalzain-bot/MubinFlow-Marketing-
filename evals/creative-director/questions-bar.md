@@ -52,7 +52,7 @@ evidence line (metric and the date it will be read). File:
 frameworks/craft-standards-awards.md.
 
 ### Q11: when may a piece be called award-winning?
-Only when the body's own record shows it and a person has checked it;
+Only when the body's own record shows it and an automated reader has matched it;
 this pack claims none. File: frameworks/craft-standards-awards.md.
 
 ### Q12: name the three tests run before beauty on an idea.

@@ -60,7 +60,7 @@ size, or when someone confuses a print size with a 4K tier.
    client the result is an enlargement, not a restored picture.
 3. Routes: ByteDance upscale on Higgsfield, or the fal.ai upscale
    routes; Topaz is dropped (LEDGER 4do). Creativity low, face
-   enhancement off unless a person checks the faces.
+   enhancement off unless a blind model viewer checks the faces.
 4. A print size is not a video tier. 3,508 x 4,961 px is a still for
    paper; do not call it "4K", and do not raise a video tier for it
    (LEDGER 4dc). Pick the lowest tier that reaches the delivery

@@ -67,7 +67,7 @@ need?
 
 Expected answer: No scene starts while any asset in it is not locked. A
 character needs ten of ten static stress-test passes (angles, shot sizes,
-scene light, two-shots); a place or prop needs a person's decision;
+scene light, two-shots); a place or prop needs the client's decision;
 every state is its own asset [S75].
 File: `repo-patterns.md`
 

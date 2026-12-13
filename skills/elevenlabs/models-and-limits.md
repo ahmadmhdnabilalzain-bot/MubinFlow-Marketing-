@@ -18,7 +18,7 @@ models page [S1] and the speech reference [S2].
   request, audio tags, text to dialogue default [S1][S15].
 - `eleven_v3_conversational`: real-time v3, about 165 ms [S1].
 - `eleven_multilingual_v2`: 29 languages, 10,000 characters, the most
-  stable on long reads, lists "Arabic (Saudi Arabia, UAE)" [S1]. It is
+  stable on long reads, lists Arabic with a UAE variant [S1]. It is
   the API default when `model_id` is left out [S2]. `language_code` is
   not supported on it [S2].
 - `eleven_flash_v2_5`: 32 languages, 40,000 characters, about 100 ms,
@@ -97,4 +97,4 @@ creation and `eleven_v4_turbo` for low latency [S28]. For marketing:
 The reference lists five servers: default, US, and EU, India and
 Singapore residency hosts [S2]. Residency is a client decision about
 where audio and text are processed; the pages do not say which plans
-may use the residency hosts. Ask the owner before choosing one.
+may use the residency hosts. The client chooses; ask before choosing one.

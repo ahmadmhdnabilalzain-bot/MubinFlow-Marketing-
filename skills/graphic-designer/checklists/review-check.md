@@ -6,6 +6,27 @@ figure with no basis, harm to the client, or your own department
 unable to deliver what the document commits it to. A failure of a
 line marked `[ ]` is a note: advice that never holds the document.
 
+## The stops that never ship
+
+Sort every comment before you send the round [judgment]. A comment
+is a stop only when the piece, shipped as it is, would do one of
+these; name the ground in the comment.
+
+- Fact: a price, number, date, phone, address or licence line that
+  differs from the signed copy or the client's document.
+- Floor: text under 4.5:1 contrast; an unlicensed font or picture; an
+  uncleared claim, before-and-after or AI person; Arabic that fails
+  the read-back (joins, order, digits); a time axis in an Arabic
+  chart running the wrong way (see the data-charts file).
+- Delivery: a file the printer or platform will refuse (no bleed,
+  RGB where CMYK is asked, missing fonts, wrong size).
+- Harm: a regulated sector's required line missing, or a claim the
+  client cannot back.
+Everything else (taste, spacing, kerning, icon style, "make it pop")
+is a note and never holds the file. Tag each comment `stop` or
+`note`; a review with more than five `stop` items is read twice for
+items that are really notes. Done when each stop names its ground.
+
 For the Creative Director's sign-off of a `design-deliverable`. Pass,
 fail or query each item; failing items go back with the fix named.
 
@@ -31,7 +52,9 @@ fail or query each item; failing items go back with the fix named.
 
 ## Arabic
 
-- [ ] A fluent reader confirms reading order, joins and numerals.
+- [ ] Arabic passes the OCR read-back, the shaping check
+      (`packages/arabic-check`) and the three-reader panel
+      (`packages/reader-panel`): order, joins and numerals.
 - [ ] Arabic carries the same brand feeling as the Latin.
 - [ ] Nothing is merely mirrored that should be redesigned.
 

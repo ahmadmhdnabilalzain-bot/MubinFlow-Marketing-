@@ -124,3 +124,13 @@ outcome; a hours and cap policy record.
 [MARKETING_EMAIL_REGION=eu] pnpm --filter
 @payroll/marketing-connect-email test` reads the domain's judgement,
 its lists and a day of events. It sends nothing.
+
+## Deliverability (round 53)
+
+Pure judgements, no network and no sending (sending stays off):
+`checkSpf`, `checkDkim`, `checkDmarc` read TXT answers the host gives;
+`parseReport` and `summarise` read a DMARC aggregate report (method
+after parsedmarc, Apache-2.0; our own code); `judgeRates` applies our
+own stop rules (complaints aim under 0.1 per cent, stop at 0.3;
+bounces stop at 2 per cent); `rampPlan` gives a volume ramp for a new
+domain. These are our rules, not a provider's or regulator's.

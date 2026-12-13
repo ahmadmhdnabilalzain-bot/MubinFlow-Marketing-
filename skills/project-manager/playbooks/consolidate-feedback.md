@@ -58,6 +58,25 @@ client.
    cap, extra rounds are a priced change; the Account Manager decides
    how to say it.
 
+## Revisions in the package
+
+Previews are shown only after the client has paid. Each piece gets one
+minor revision (a change inside the piece, such as a female voice for a
+male one). A full rework is allowed once, for at most 25 per cent of
+the package's pieces: 6 pieces of 24 is the limit. Anything more is not
+included: it goes to [change control](change-control.md) as a change
+order. Show the allowance on every review request ("revision 1 of 1",
+"rework used: 0 of 6 pieces"), count it in the `task-log`, and re-run
+only the pieces named, never the batch.
+
+## Approver away, or two batches
+
+If the approver is away, the delegate named at kick-off approves in
+writing; no delegate means the date moves, not the gate. When approval
+needs to be split, approve in two batches with a date for each; batch
+two never reopens batch one. A launch armed on a sighting
+([UAE](../uae.md)) needs both batches approved before the buffer.
+
 ## The third-round rule
 
 If a third round starts, or the same item returns twice, stop the

@@ -60,7 +60,7 @@ will be found. The automated UX check report is the last section.
 
 ## Accessibility
 - Automated tool and result.
-- Keyboard, 200% zoom, screen reader (name the reader): each a result.
+- Keyboard, 200% zoom, accessibility walk: each a result.
 - The six common failure categories: found and fixed.
 
 ## Language and direction
@@ -109,4 +109,5 @@ will be found. The automated UX check report is the last section.
 | `cro-specialist` | read the speed and accessibility results | YYYY-MM-DD |
 | `seo-specialist` | read the search basics and crawl results | YYYY-MM-DD |
 | `marketing-analyst` | use the tracking test log | YYYY-MM-DD |
+| `performance-lead` | read the result before the launch | YYYY-MM-DD |
 ```

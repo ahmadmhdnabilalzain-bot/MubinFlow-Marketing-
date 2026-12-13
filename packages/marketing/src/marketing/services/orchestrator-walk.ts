@@ -12,6 +12,7 @@ import {
   marketingReadView, type MarketingView,
 } from "./orchestrator-facts";
 import { marketingTakeBatch } from "./orchestrator-batch";
+import { marketingTakeUp } from "./orchestrator-run";
 import { marketingMeetingTurn } from "./orchestrator-meeting";
 import { marketingExpertApprovals } from "./queue-expert";
 import { marketingConsultSteps } from "./orchestrator-consult";
@@ -73,6 +74,9 @@ async function loop(e: MarketingWalkEnv, client: string, period: string,
       if (held.lost() || !await renew(e, client, holder)) {
         return marketingOk({ walk: w });
       }
+      if (batch === 1) {
+        await marketingTakeUp(ports, e.deps, client, period);
+      }
       const v = await marketingReadView(ports, ports.store, client, period);
       if (!v.ok) return failClosed(e, client, period, v.message);
       const trig = await marketingTriggers(ports.store, v.view);
@@ -123,6 +127,28 @@ export async function marketingWalk(e: MarketingWalkEnv, client: string,
   }
   try {
     return await loop(e, client, period, holder);
+  } finally {
+    await e.ports.store.releaseRunLease(e.deps.run, client,
+      { owner: holder, purpose: "orchestrator" });
+  }
+}
+
+/** Under the client's run lease, keeps the runs placed earlier and
+ * since ended. A client another process holds is left: that process
+ * takes them up. */
+export async function marketingCollect(e: MarketingWalkEnv, client: string,
+  period: string): Promise<number> {
+  // nothing running: no run to take up, and no lease to take
+  const open = await e.ports.store.list(client, "task",
+    (x) => x.state === "running" && x.period === period);
+  if (!open.ok || open.records.length === 0) return 0;
+  const holder = `${e.owner}:${crypto.randomUUID()}`;
+  const lease = await e.ports.store.acquireRunLease(e.deps.run, client,
+    { owner: holder, ttlSeconds: e.options.leaseSeconds ?? 300,
+      purpose: "orchestrator" });
+  if (!lease.ok) return 0;
+  try {
+    return await marketingTakeUp(e.ports, e.deps, client, period);
   } finally {
     await e.ports.store.releaseRunLease(e.deps.run, client,
       { owner: holder, purpose: "orchestrator" });

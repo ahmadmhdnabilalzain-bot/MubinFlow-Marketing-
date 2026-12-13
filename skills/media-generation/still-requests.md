@@ -18,7 +18,7 @@ from model-parameters.md.
 2. **Edit from the client's photo.** Use when the product itself must
    sit in a changed scene and no cut-out composite can do it. The
    model redraws the product, so print and label may drift: judging
-   needs a person (judging.md). [judgment]
+   needs the viewer (judging.md). [judgment]
 3. **Text only.** For backgrounds and moods with no product.
 
 Done when the sheet names the route and why.
@@ -113,7 +113,7 @@ fields; test on the first request only through judging. [judgment]
   backs, silhouettes and side views hide small errors. [judgment]
 - Say plainly what is worn and where; models default to clichés.
   Whether dress and setting are right for a UAE audience is for a
-  person to confirm (judging.md).
+  automated check (judging.md).
 
 ### Abstract backgrounds
 
@@ -155,5 +155,5 @@ video-from-image.md.
 - Judge: pixel size and ratio (technical data), the cup and steam
   wisp present, clear left half, plain upper third (frames).
   Lighting direction and the look of the steam: the viewer's
-  report if sure, otherwise a person
+  report if sure, otherwise a measured check
   (judging.md).

@@ -2,12 +2,11 @@
 
 ## What was built
 
-- `skills/copywriter/`: 39 Markdown files: `SKILL.md` (router), 10
-  playbooks, 15 frameworks, 1 template (`copy-deliverable`), 6 worked
-  examples across all four fixture clients, 3 checklists,
-  `uae.md`, `tools.md` and `sources.md` (70 sources).
-- `evals/copywriter/`: `scenarios.md` and `scenarios-2.md` (11
-  scenarios) and `rubric.md`.
+- `skills/copywriter/`: 66 Markdown files (counted in round 58):
+  `SKILL.md` (router), 17 playbooks, 31 frameworks, 2 templates, 8
+  worked examples, 4 checklists, `uae.md`, `tools.md` and `sources.md`
+  (121 sources). The first build was 39 files; later rounds grew it.
+- `evals/copywriter/`: 20 files of scenarios, questions and rubrics.
 
 ## Coverage map
 
@@ -39,8 +38,8 @@
 
 ## Checks
 
-- `node tools/validate-pack.mjs skills/copywriter`: PASS except the
-  accepted `sources.md` length failure.
+- `node tools/validate-pack.mjs skills/copywriter`: PASS (see the
+  round 58 section for the current run).
 - `node tools/check-lines.mjs`: PASS.
 
 ## What remains
@@ -48,18 +47,20 @@
 - Links to the shared packs (`uae-market`, `compliance`,
   `platform-specs`, `measurement`, `industry-playbooks`, `ai-search`)
   are deferred until those packs merge.
-- Items tagged `[unverified]` need a primary source or a native
-  reviewer: the Arabic greeting and phrase forms, gendered-address
+- Items tagged `[unverified]` need a primary source or the
+  reader panel (`reader-panel`): the Arabic greeting and phrase forms,
+  gendered-address
   convention, Arabic spelling variants and hashtag conventions, flag
   commercial-use wording, sale-permit procedure, telemarketing and SMS
   details, and the status of dialect rules in advertising.
-- `sources.md` holds all 81 verified sources, so it exceeds the old
-  300-line file limit; the checker reports that one length failure.
+- `sources.md` is long because it holds every source; the checker
+  now passes its length rule.
 - Second pass: key figures re-read on opened pages (Dubai medical
   advertising standard, Gmail and Yahoo sender rules, WhatsApp template
   categories, responsive search ad limits, UAE consumer protection and
   public holidays pages); `SKILL.md` gained `## Acting alone`.
-- Arabic text in examples has not been reviewed by a native speaker.
+- Arabic text in examples has been checked by automated readers only
+  (OCR read-back, shaping check, three-reader panel).
 - No Arabic readability check exists in the pack; the English formula
   does not apply.
 
@@ -111,8 +112,45 @@ Read on 2026-12-10: the Meta text-generation limit and its language
 list (S88), TikTok's creative glossary (S87), the Pellegrino 2011
 abstract (S89) and Radiocentre's clearance page (S90). Still
 `[unverified]`: the Arabic seasonal greetings, the dialect rule history
-and Arabic typography points in `frameworks/arabic-craft.md`, which need
-a native reviewer; TikTok's help article on creative best practices
+and Arabic typography points in `frameworks/arabic-craft.md`, which are for
+the reader panel; TikTok's help article on creative best practices
 returned only a glossary. The full Pellegrino paper was not read, only
 its abstract; Radiocentre is a UK body and no UAE clearance page was
 found. The station-language mapping needs the media plan.
+
+## Finishing pass (round 58)
+
+- Router: every one of the 65 files under `skills/copywriter/` other
+  than `SKILL.md` is linked from `SKILL.md`; no link is dead.
+- Nothing removed: no file is covered by a newer judgement file.
+- Sources: all 121 entries in `sources.md` are cited by at least one
+  file; none removed.
+- `docs/standards/skill-matrix-copywriter.md` is version 3: each of
+  the 19 rows has a Taught in field naming the files that teach it.
+  No state changed, because no tool run changed. C14 (names and
+  taglines) and C16 (press and announcements) have no teaching file
+  and say so.
+- Lines that said a person reads, approves or checks something were
+  listed here in round 58 and are reworded in round 59 (see below).
+- Checks: `validate-pack` PASS (13 checks); `check-lines` PASS; tool
+  tests 638 of 644 pass, and the 6 failures also fail on the base
+  branch, outside this unit. Everything above was checked by
+  automated readers.
+
+## Round 59
+
+- New playbooks: `playbooks/names-and-taglines.md` (C14) and
+  `playbooks/press-and-announcements.md` (C16), linked from `SKILL.md`,
+  with sources S133 to S138. Studied work: the iPhone announcement
+  (read 2026-12-11), Nike's line and Watkins's naming tests (not
+  re-read; marked tier X). Matrix rows C14 and C16 now name them.
+- Person lines (4er) rewritten to name the automated reader:
+  `founder-led-scripts.md` (claims gate), `arabic-address-gender.md`
+  (`arabic-check`), `arabic-review.md` (reader-panel result),
+  `scenarios-assessment.md` (automated readers). The client's own
+  approvals stay, worded as the client's.
+- Evals: four questions added to `evals/copywriter/questions.md`.
+- Round 59 follow-up: every "a person" line in the pack now names the
+  automated reader (claims gate, `copy-lint`, `arabic-check`,
+  `reader-panel`, `edit`) or the client's own approver. Release stays
+  the client's (release level, LEDGER 4a) and is never automatic.

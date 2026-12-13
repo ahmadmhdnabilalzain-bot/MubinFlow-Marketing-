@@ -73,7 +73,7 @@ Use at least two of these; one source alone is a guess.
   rather than of body or balance sheet.
 - **Call to action**: reason-led asks for the quote or the booking;
   emotion-led first asks for a low-risk step (a call, a sample).
-- **Language**: in a Gulf household purchase the emotional reason is
+- **Language**: in a UAE household purchase the emotional reason is
   often family and hospitality; do not assume it from the segment,
   find it in the interviews. [judgment]
 

@@ -39,10 +39,10 @@ and repeat use. [judgment]
   geo-targeted campaigns, airport and tourist peaks, and an
   Arabic and English listing. Safety and licence claims need
   checking against the operator's licence.
-- **Fintech and banking**: ads and store text are regulated; the
-  client's compliance owner reviews every claim, and the agency does
-  not state rates, returns or approval times without a source
-  ([compliance](../compliance/SKILL.md) sector files). The app stores'
+- **Fintech and banking**: ads and store text are regulated; claims
+  are checked by automated readers against the compliance pack, and
+  the agency does not state rates, returns or approval times without
+  a source ([compliance](../compliance/SKILL.md) sector files). The app stores'
   finance categories ask for more review notes. Install-to-verified
   account is the event that matters, not install.
 - **Property**: apps for search, saved listings and alerts. Event

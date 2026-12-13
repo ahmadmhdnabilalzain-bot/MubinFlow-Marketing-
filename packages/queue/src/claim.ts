@@ -13,7 +13,8 @@ import { unitOf, type Clock, type QueueSettings, type Unit } from
   "./types";
 import { QUEUE_DEFAULTS } from "./types";
 
-const PICK = `
+// Pick, take and note the client's turn in one statement.
+const TAKE = `
 with run as (
   select client, kind, count(*) n from queue_units
   where state = 'running' group by client, kind),
@@ -28,11 +29,23 @@ cand as (
     and coalesce((select n from run r where r.client = u.client
       and r.kind = u.kind), 0)
       < coalesce(($4::json ->> u.kind)::int, $3)
-  order by u.client, u.priority, u.seq)
-select c.id from cand c
-left join queue_client_turns t on t.client = c.client
-order by c.priority desc, coalesce(t.last_ms, 0), c.seq
-limit 1`;
+  order by u.client, u.priority, u.seq),
+pick as (
+  select c.id from cand c
+  left join queue_client_turns t on t.client = c.client
+  order by c.priority desc, coalesce(t.last_ms, 0), c.seq
+  limit 1),
+taken as (
+  update queue_units set state = 'running', attempts = attempts + 1,
+    lease_token = $5, lease_owner = $6, lease_until_ms = $7,
+    started_ms = coalesce(started_ms, $1)
+  where id = (select id from queue_units
+    where id = (select id from pick) for update skip locked)
+  returning ${COLS}),
+turn as (
+  insert into queue_client_turns select client, $1 from taken
+  on conflict (client) do update set last_ms = excluded.last_ms)
+select * from taken`;
 
 /** Puts back the units whose worker went silent: once more, then they
  * fail. A worker that comes back later holds a token that no longer
@@ -58,21 +71,10 @@ export async function claim(db: SqlRunner, now: Clock, worker: string,
     await reclaimLapsed(tx, t, s.leaseLossRetries);
     const out: Unit[] = [];
     for (let i = 0; i < n; i++) {
-      const p = await tx.query(PICK, [t, s.perClient, s.perKind,
-        JSON.stringify(s.kinds)]);
-      const id = p.rows[0]?.id;
-      if (typeof id !== "string") break;
-      const u = await tx.query(`update queue_units set state = 'running', `
-        + `attempts = attempts + 1, lease_token = $2, lease_owner = $3, `
-        + `lease_until_ms = $4, started_ms = coalesce(started_ms, $5) `
-        + `where id = (select id from queue_units where id = $1 `
-        + `for update skip locked) returning ${COLS}`,
-      [id, randomUUID(), worker, t + s.leaseMs, t]);
-      if (!u.rows[0]) continue;
+      const u = await tx.query(TAKE, [t, s.perClient, s.perKind,
+        JSON.stringify(s.kinds), randomUUID(), worker, t + s.leaseMs]);
+      if (!u.rows[0]) break;
       const unit = unitOf(u.rows[0]);
-      await tx.query("insert into queue_client_turns values ($1, $2) "
-        + "on conflict (client) do update set last_ms = excluded.last_ms",
-      [unit.client, t]);
       out.push(unit);
     }
     return out;

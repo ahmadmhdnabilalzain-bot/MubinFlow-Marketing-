@@ -489,15 +489,6 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - tier: P
 - supports: mirroring layouts for right-to-left readers
 
-## S55
-- title: Bringing dark patterns to light (staff report)
-- publisher: US Federal Trade Commission
-- url: https://www.ftc.gov/reports/bringing-dark-patterns-light
-- published: 2022-09
-- retrieved: 2026-12-06
-- tier: P
-- supports: catalogue of dark pattern types incl. fake timers and drip pricing
-
 ## S56
 - title: Manipulative online practices found on 148 out of 399 online shops
   screened
@@ -714,7 +705,6 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - retrieved: 2026-12-06
 - tier: X
 - supports: vendor claims about accelerated checkout
-
 
 ## S80
 - title: Why multi-step forms can increase conversions (examples and data)
@@ -1057,3 +1047,54 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - tier: S
 - supports: synthetic users suit desk research and hypotheses, not
   decisions; they cannot replace real users
+
+## S117
+- title: Avoid intrusive interstitials and dialogs
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: small banners over full-page interstitials; mistakes to avoid;
+  mandatory interstitials such as age gates
+
+## S118
+- title: marketingskills (open skills collection, MIT)
+- publisher: Corey Haines
+- url: https://github.com/coreyhaines31/marketingskills
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: method for overlay triggers, formats and measurement (read for
+  coverage; wording ours)
+
+## S119
+- title: Improving the sensitivity of online controlled experiments by
+  utilizing pre-experiment data (CUPED)
+- publisher: Deng, Xu, Kohavi, Walker; WSDM 2013 (Microsoft)
+- url: https://exp-platform.com/Documents/2013-02-CUPED-ImprovingSensitivityOfControlledExperiments.pdf
+- published: 2013-02
+- retrieved: 2026-12-11
+- tier: P
+- supports: covariate adjustment with pre-period data; variance cut of
+  about 50% on Bing tests; same pre-period metric gives most reduction
+
+## S120
+- title: Design and analysis of switchback experiments
+- publisher: Bojinov, Simchi-Levi, Zhao (arXiv 2009.00148, v4)
+- url: https://arxiv.org/abs/2009.00148
+- published: 2025-09-17
+- retrieved: 2026-12-11
+- tier: P
+- supports: interference in marketplaces; switchback designs expose one
+  unit to alternating arms over time
+
+## S121
+- title: Financial products and services, Advertising Policies Help
+- publisher: Google Ads
+- url: https://support.google.com/adspolicy/answer/2464998
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: advertisers must follow local rules in each targeted
+  location; product-specific disclosure rules for loans

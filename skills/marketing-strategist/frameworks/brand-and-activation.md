@@ -74,7 +74,8 @@ Choose up to five two-ended scales that matter to the category (for
 example expert to friendly, traditional to modern). Write five end
 words or behaviours for each end, in Arabic and English. Each quarter
 read a sample of brand mentions, reviews and replies (100 or more, a
-model may score, a person checks 50) and place the brand on each
+model may score; a second blind model reader rescores 50 and any
+disagreement is logged) and place the brand on each
 scale; compare with two rivals. Relate the movement to results only
 across several quarters; mapping a brand type to an offer is unproven
 and must not be sold as a rule. Store themes, not people.

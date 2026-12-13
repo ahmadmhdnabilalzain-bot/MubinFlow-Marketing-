@@ -30,9 +30,10 @@ action. File: frameworks/accessibility-for-conversion.md.
 Whether the page is accessible; it finds only part of the problems.
 File: frameworks/accessibility-for-conversion.md.
 
-### Q8: who runs the screen-reader pass, and what if nobody can?
-A person, from the agent's script; if not done, the audit says "not
-done". File: frameworks/accessibility-for-conversion.md.
+### Q8: who runs the screen-reader pass, and what is claimed?
+No person: the accessibility walk reads the tree, and the audit says
+"tree read, no screen reader run".
+File: frameworks/accessibility-for-conversion.md.
 
 ### Q9: what makes an error message good?
 Visible, near the field, says what and how to fix, low effort [S100];
@@ -62,19 +63,20 @@ specifies. File: playbooks/wireframe-and-component-rules.md.
 ### Q15: what counts as an Arabic review?
 The arabic-editor pass plus a filed attested-usage sheet; not a
 translator or a bilingual colleague alone. File:
-playbooks/arabic-native-review.md.
+playbooks/arabic-reader-review.md.
 
 ### Q16: how many audience readers add evidence to the check, and what if fewer?
 Five to six [S74][S75]; fewer is a lead, and they never replace it. File:
-playbooks/arabic-native-review.md.
+playbooks/arabic-reader-review.md.
 
 ### Q17: how is a single-period Arabic gap graded?
 A lead; two matched periods or one valid test is evidence for this
-client only. File: playbooks/arabic-native-review.md.
+client only. File: playbooks/arabic-reader-review.md.
 
-### Q18: who recruits and hosts a usability round?
-A person; the agent writes the plan, screener, script and note and
-contacts no one. File: playbooks/usability-tests-and-interviews.md.
+### Q18: who runs a usability round?
+Blind task visitors (`task-visitor`); the agent writes the plan,
+screener, script and note and contacts no one.
+File: playbooks/usability-tests-and-interviews.md.
 
 ### Q19: who is excluded by the screener?
 Staff and agency people; participants must match the audience [S103].

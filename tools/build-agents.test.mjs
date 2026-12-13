@@ -125,12 +125,15 @@ test('skills: the own pack, then linked shared packs, sorted', () => {
 
 const bodyOf = (text) => text.slice(text.indexOf('\n---\n', 4) + 5);
 
-test('the body is the role, then the pack router, then the digest', () => {
+test('the body is router, habits, role, then the digest', () => {
   const text = generate(fixture(), CTX)['agents/aide/agent.md'];
   const body = bodyOf(text);
   const at = (h) => body.indexOf(h);
-  assert.ok(at('## Your role') < at('## Pack router'));
-  assert.ok(at('## Pack router') < at('## Protocol digest'));
+  assert.ok(at('## Pack router') < at('## House habits'));
+  assert.ok(at('## House habits') < at('## Your role'));
+  assert.ok(at('## Your role') < at('## Protocol digest'));
+  assert.match(body, /to its last\s+line/);
+  assert.match(body, /Close by shape: A number: what it changes/);
   assert.match(body, /- You report to: `boss`/);
   assert.match(body, /`brief`: A brief/);
   assert.match(body, /standing release: `rules`/);
@@ -143,7 +146,7 @@ test('the body is the role, then the pack router, then the digest', () => {
   assert.match(body, /### Never, for your role[\s\S]*`no-lies`: Tell a lie/);
   assert.match(body, /`no-price`: Change a price \(person: operator\)/);
   assert.ok(!body.includes('`no-theft`'));
-  assert.match(body, /Before any work, open `skills\/aide\/SKILL.md`/);
+  assert.match(body, /Read `skills\/aide\/SKILL.md`/);
   assert.ok(body.trimEnd().endsWith('(section 17).'));
 });
 
@@ -551,4 +554,64 @@ test('the digest cites only sections the protocol has', () => {
     .flatMap((m) => [m[1], m[2]]).filter(Boolean);
   assert.ok(cited.length >= 8);
   for (const n of cited) assert.ok(have.has(n), `section ${n}`);
+});
+
+test('sign-off-own-work goes to the manager with reason conflict', () => {
+  const root = fixture();
+  put(root, 'org/release-policy/never.json', { never: [
+    { id: 'sign-off-own-work', what: 'Sign off own work', person: 'no-one',
+      from: ['skills/aide/SKILL.md'] },
+    ...NEVER.never] });
+  const body = generate(root, CTX)['agents/aide/agent.md'];
+  const own = body.slice(body.indexOf('### Never, with a route of its own'));
+  assert.match(own, /`sign-off-own-work`: Sign off own work\./);
+  assert.match(own, /`escalate` to your\s+manager with reason `conflict`/);
+  const apart = body.slice(body.indexOf('### The product never does'),
+    body.indexOf('### Never, with a route of its own'));
+  assert.ok(!apart.includes('sign-off-own-work'));
+});
+
+test('a standing release not in the product is never listed as available',
+  () => {
+    const root = fixture();
+    put(root, 'org/release-policy/standing.json', { standingReleases: [
+      ...STANDING.standingReleases,
+      { id: 'flow', name: 'Flow', owner: 'aide', basedOn: null,
+        mustState: ['limits'], fromLevel: 1, inProduct: false }] });
+    const body = generate(root, CTX)['agents/aide/agent.md'];
+    const section = body.slice(body.indexOf('### Standing releases'));
+    const listed = section.slice(0, section.indexOf('### Never'));
+    assert.match(listed, /`rules`: Rules/);
+    assert.ok(!/- `flow`: Flow/.test(listed));
+    assert.match(listed, /Not in the product, so never request them: `flow`/);
+  });
+
+test('a standing release starts at the level of the role\'s own cells', () => {
+  const root = fixture();
+  put(root, 'org/release-policy/standing.json', { standingReleases: [
+    { ...STANDING.standingReleases[0], fromLevel: 1 }] });
+  put(root, 'org/release-policy/boss.json', { agent: 'boss', classes: [
+    { id: 'boss-act', what: 'Act', owner: 'boss', kind: 'paid',
+      level0: 'person', level1: 'standing', level2: 'standing',
+      standing: 'rules' }] });
+  const files = generate(root, CTX);
+  assert.match(files['agents/aide/agent.md'], /from level 2\n/);
+  assert.match(files['agents/boss/agent.md'], /from level 1\n/);
+});
+
+test('a role lists the tools of its own', () => {
+  const callers = [{ tool: 'brand_kit', roles: ['aide'] },
+    { tool: 'media_make', act: 'judge', roles: ['aide'] },
+    { tool: 'message_send', roles: ['boss'] }];
+  const files = generate(fixture(), { ...CTX, callers });
+  const body = files['agents/aide/agent.md'];
+  assert.match(body, /### Tools of your own/);
+  assert.match(body, /- `brand_kit`: build the brand kit/);
+  assert.match(body, /- `media_make`, act `judge`: accept or refuse/);
+  assert.ok(!body.includes('`message_send`'));
+});
+
+test('the digest says work the reviewer asked to change goes back', () => {
+  const body = generate(fixture(), CTX)['agents/aide/agent.md'];
+  assert.match(body, /reviewed\s+and\s+asked\s+to\s+change\s+goes\s+back/);
 });

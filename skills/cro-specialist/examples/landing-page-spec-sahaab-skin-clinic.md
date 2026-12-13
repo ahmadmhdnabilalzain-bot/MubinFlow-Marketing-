@@ -9,7 +9,7 @@
 - Sign-off: `performance-lead`, 2026-12-06
 - Client approval: Dr Reem (medical director), 2026-12-07, written
   approval filed in the client folder
-- Release: Hanan (account manager), 2026-12-06, level 1
+- Release: Faisal (client operations manager), 2026-12-06, level 1
 
 ## Purpose
 - Offer: a doctor's consultation for laser hair removal, in English and
@@ -202,7 +202,8 @@ Section 7: Booking.
 ## Launch and test plan
 - QA steps: iOS and Android, both languages, a test booking arriving at
   Faisal's phone. Launch date 2027-01-05.
-- Page release: Faisal (client operations manager), level 1.
+- Page release: Faisal (client operations manager), level 1, once
+  the automated gates have passed.
 - Rollback condition: form submits fall by half in the first 3 days
   against the plan; revert to the old page and investigate.
 - First test: none queued. The page cannot be tested in the first 8

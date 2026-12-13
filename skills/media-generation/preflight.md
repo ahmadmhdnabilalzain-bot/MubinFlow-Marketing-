@@ -87,7 +87,7 @@ rule exists to prevent. Never "submit to see".
 
 23. The sheet is open with the attempt number, parameters, request
     text, references, a one-line expected result, and the list of
-    viewer or person items the judging will need; whether a viewer's
+    viewer or panel items the judging will need; whether a viewer's
     report is available is written.
 24. A new idempotency key is set for this attempt (attempt-budget.md).
 25. For attempt 2: the failure cause and the one change are written

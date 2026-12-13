@@ -95,8 +95,8 @@ is framed and shot as such.
 Definition: the record of the final check, one line per item with the
 result and the evidence. Done when no item is blank. Results are
 `pass`, `fail`, `not checked: <missing input>`, `viewer confirmed`,
-`held for a person`, `not applicable: <reason>` or `person to confirm`
-(Arabic lettering and a paid broadcast spot's final listen only; see
+`held for machine check`, `not applicable: <reason>` or `automated check`
+(Arabic lettering and a paid broadcast spot's script read-back only; see
 inputs.md).
 Item numbers are those of [final-check.md](final-check.md).
 

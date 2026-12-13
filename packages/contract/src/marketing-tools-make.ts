@@ -10,7 +10,7 @@ import { MarketingPieceKey } from "./marketing-tools-media";
 /** The roles that may call each act. The one who makes is not the one
  * who accepts what was made. */
 export const MARKETING_MAKE_CALLERS = {
-  make: ["generation-specialist"],
+  make: ["generation-specialist", "graphic-designer"],
   judge: ["quality-reviewer"],
 } as const;
 

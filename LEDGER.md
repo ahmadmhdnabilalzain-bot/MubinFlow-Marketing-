@@ -2748,6 +2748,14 @@ The owner's words are in
   (for example 1080x1920 for Reels); 4K is made or upscaled to only
   when the client's brief asks for it in writing. "Best model" (4db)
   is about the model, not the resolution.
+- **Owner, 2026-12-11**: "we have to reach the best of each social
+  media requirement, so we avoid compression." 4K uploaded to most
+  networks is compressed back down, so it is wasted money. Every
+  piece is made at the best upload specification of the network it
+  goes to (packages/delivery-profiles), no lower and no higher. 4K
+  only when the client asks for it in writing for a network that
+  keeps it, which in practice means YouTube; LinkedIn compresses.
+  Costing prices 4K only in that case.
 
 ### 4dd. A massive upgrade from the courses (owner, 2026-12-10)
 
@@ -3366,3 +3374,507 @@ The owner's words are in
   (LC1) are merged, the logo designer runs on the case-study client
   and makes three routes in different styles; the owner sees them.
   Output stays outside the repository with the other case-study work.
+
+### 4er. No people in the loop (owner, 2026-12-11)
+
+- **Owner**: "There is no human involvement since the app is fully
+  automated. Find a solution for that"
+- **Meaning**: the paid judge panel and the paid stranger test are
+  dropped. Every check that waited for a person becomes an automated
+  check, run by the system on every job:
+  - **Arabic, by machine**: the real page or mark is rendered with its
+    real fonts and read back by OCR; the words read back must match
+    the source. Shaping is checked glyph by glyph (no missing glyph,
+    joins right, direction right, digits as chosen).
+  - **Arabic, by a reader panel**: three blind model readers (the
+    Arabic editor, the Gulf reader and a back-translation reader)
+    read every word apart; all three must pass. A disagreement goes
+    back for a rewrite, at most twice, then the piece is refused.
+  - **Risky Arabic is avoided, not escalated**: legal, religious,
+    royal, national and health wording is never published on the
+    machine's say-so; the system rewrites to avoid it or leaves it out
+    and tells the client.
+  - **A stranger, by machine**: the mark is shown once, with no brief,
+    to several blind model viewers, at full size, at 16 to 32 px and
+    blurred; they must read the name and place the sector. A model
+    given only the short guide must place the mark right 3 times in 3.
+- **Honesty (4cx stands)**: nothing says a native speaker or a person
+  checked it. What the client sees says "checked by automated readers".
+- **Scores**: the website standard's Arabic line and the logo sheet's
+  Arabic line can reach full marks when every automated check passes.
+- **Live model calls** (the reader panel, the blind viewers) wait for
+  the key under 4eg; they are built and tested on recorded answers
+  now. The machine checks (OCR, shaping, small sizes) run now.
+
+### 4es. Fable makes the client work (owner, 2026-12-11)
+
+- **Owner**: "It should be fable" (asked which model made the Adam's
+  World logos; Sonnet had run the logo designer in every test round).
+- **Meaning**: the agents that make a client's work (logos, sites,
+  copy, every agent pack doing a client job) run on Fable, in the
+  product (already its default, `host-prod` config) and in every
+  case-study or client-zero test. Build workers that write code and
+  packs stay on Sonnet (4bd). The Adam's World logo is re-run on
+  Fable in three styles.
+
+### 4et. Find out what is wrong; study the references (owner, 2026-12-11)
+
+- **Owner**: every agent tested is far below the standard; the
+  knowledge was built badly or is used badly; the references shared
+  were walked through, not studied for why they are good and why
+  they sell. "You gotta check what's wrong." Then: "you have to
+  always find a way ... Such process need to be automated"; the
+  owner takes no screenshots.
+- **Meaning**: the references are captured by our own browser
+  (`packages/web-capture`) and studied by eye, piece by piece, into
+  a studied library in the taste pack (round 50). Studies run on
+  Fable (lead call: judging design is the work being fixed). Sites
+  that shut out AI agents (Behance, Envato, DesignRush, Magnific,
+  Dribbble search, Instagram behind sign-in) are not read by any
+  route; the same work is studied where its makers publish it and
+  their robots file allows us. The creative packs are rewritten
+  around the studied work, with fewer rules.
+
+### 4eu. Built right first; tests only confirm (owner, 2026-12-11)
+
+- **Owner**: "We don't do trial and error. ... It has to be built
+  perfectly. Testing is a matter of confirmation, not for us just
+  to know, oh, what did we miss?" No paid test until the lead
+  confirms the build is complete.
+- **Meaning**: the lead finds what is missing by review, not by
+  paid runs: each agent is checked against what a top agency person
+  does, step by step, and against the studied library; the gaps are
+  built. Creative work is accepted when its output stands beside the
+  references, not when its tests pass. Runs that cost nothing (our
+  own renders, in-session Fable work) are part of that review. Paid
+  model or media runs wait until the lead can show, per agent, that
+  every row of its standard is built.
+
+### 4ev. No test until the build is done (owner, 2026-12-11)
+
+- **Owner**: "No test run until the build is fully done." And: "you
+  added now from github only logo and website related stuff. I am
+  sure there are many other useful stuff you can use and find." Also
+  again: use parallel sub-sessions.
+- **Meaning**: the question of a capped live test is closed: no paid
+  or live run of any kind before the lead confirms the whole build
+  (4eg, 4eu stand). Open-source work found on GitHub is adopted
+  across every agent group, not only logos and websites: ads,
+  measurement, SEO, email, print, motion, video, social, copy, CRM
+  and the agents' methods. Code is taken only under MIT, ISC, BSD or
+  Apache-2.0; other licences give ideas only. The lead keeps
+  scanning and briefs what helps, many units at once.
+
+### 4ew. Fable only for visual work (owner, 2026-12-11)
+
+- **Owner**: "Exactly. Fable just for rendering." (On the lead's
+  proposal to keep Fable for the visual agents and the reference
+  studies, and move the rest to Sonnet.)
+- **Meaning**: Fable runs only where pictures are made, studied or
+  judged: the reference studies, the visual agents' work and
+  rewrites (logo, website, graphic, business kit, social, motion),
+  the quality reviewer's look at rendered work, and client visual
+  output. Every other build or pack unit runs on Sonnet. A Fable
+  unit costs about six to ten times a Sonnet one.
+
+### 4ex. A tough test for every agent (owner, 2026-12-11)
+
+- **Owner**: "I need similar tough tests to the code of every agent,
+  otherwise you cant confirm they are good enough." (After the lead
+  read the film editor against a cinema-style trailer cut from
+  generated clips and found gaps.)
+- **Meaning**: every agent gets a stretch test: flagship jobs at the
+  top of its trade, each with hard limits and a trap, scored on the
+  0 to 3 ladder. Writing the tests and a free in-session read of each
+  pack against them is review under 4eu; the gaps found are built
+  before any paid or scored run (4ev, 4eg stand). Clients in the
+  tests are invented; no third-party franchise or character is used.
+- **Owner, after**: "Its not about the characters. Its about the
+  standards and capabilities." The test bar is the world's top tier
+  for each trade (for the film editor, a major studio's cinema
+  trailer); the franchise named was the measure, not the subject.
+
+### 4ey. Add whatever the target needs (owner, 2026-12-11)
+
+- **Owner**: "Add whatever is needed to reach my target." (On the
+  lead's finding that no agent plans a film as a producer and director
+  of photography would: camera and lens language, coverage, takes,
+  deliverables.)
+- **Meaning**: the lead adds agents, packs and tools wherever the bar
+  of 4ex needs them, without asking again; spending, sign-ups and
+  public brand changes stay the owner's. First: a Producer-Director
+  agent (`film-producer`) who owns the `production-plan` for every
+  media piece; the graphic designer reviews it for still pieces.
+
+### 4ez. Prove the social workflow in code first (owner, 2026-12-11)
+
+- **Owner**: "I really need to understand the capabilities using tests
+  you do for the logic and the code itself first. I don't want to be
+  generating content now." And: "Even this part, I think you didn't
+  audit it enough."
+- **The workflow the code must run, for a social package client**:
+  1. Read the client's website in full, not a skim: every product,
+     what is in stock and what is not, offers, social links, colours.
+     Write a full client profile, as from a company profile.
+  2. Choose competitors in the same line of business (for a baby
+     furniture shop: beds and furniture, not toys), in the UAE: the
+     top five with verified Instagram pages. Instagram is the main
+     comparison source.
+  3. Study each competitor's Instagram in depth: every post, every
+     video watched, content type and quality, what they do.
+  4. Study the client's own Instagram the same way: what was made,
+     what is good, faults, gaps, repetition, dullness.
+  5. A visual report of both, in detail.
+  6. The bar: what we make must beat both the client's existing
+     content and every competitor's, for every content type
+     (visuals, transitions, voices, effects, animation). Equal or
+     less fails.
+  7. Plan the chosen package (twice a week, four a week, daily): the
+     mix of videos, motion graphics, carousels and pictures, and the
+     cover and hook of each post and reel.
+  8. Script each piece in detail.
+  9. Specify the media to generate with our tools (Higgsfield, fal,
+     ElevenLabs): shots, angles, takes, including the extra takes
+     an edit needs (a 30 s film is not six 5 s clips).
+  10. Cost it from that specification; the price comes from the
+      costing (4cl).
+  11. The client pays; then previews are shown.
+  12. Revisions: every piece gets one minor revision (a change, such
+      as a female voice for a male one). A full rework is allowed
+      once, for at most 25% of the package's pieces; any more is not
+      included.
+- **Meaning**: no content generation (paid or not) until this chain
+  runs in code end to end and is tested at each step. The lead audits
+  each step against the code and reports what is built, what is only
+  knowledge and what is missing, then builds the missing parts.
+  Client names stay out of the repository; the test case is a
+  stand-in.
+
+### 4fa. Download studied posts; a report per piece (owner, 2026-12-11)
+
+- **Owner**: "find something from GitHub, reverse engineer it, and
+  then do it", "for every content he reached, there should be a
+  report for that exact content that he watched ... what effects
+  were used? What sound was used? ... with a reference", "we need to
+  download them, because if we don't download them, then it's
+  impossible to actually compare", "We have to be extremely planned
+  about how we do stuff."
+- **Meaning**: the posts of the client and of each rival are
+  downloaded and kept, outside git, so that every generated piece is
+  later compared side by side with the exact pieces it has to beat.
+  Each piece is watched once and gets its own report: the reference
+  (account, post address, date, file fingerprint, stills at
+  timecodes), what it is, shot by shot structure, effects, sound
+  (track, voice, effects, loudness), text on screen, hook, cover,
+  caption, results, what works, what is weak and the direction to
+  beat it. Reports are kept by file fingerprint, so nothing is
+  watched twice. Planning comes from the reports, before anything
+  is generated.
+- **Lead calls**: the downloader is our own code, written after
+  studying Instaloader (MIT licence; credited); GPL downloaders are
+  not copied. It reads public profiles signed out, paced, and backs
+  off when asked; it uses no log-in, no made-up accounts and no
+  workaround of a sign-in wall or block. A wall is recorded, and
+  the paid data service (owner decision later) is the fallback. The
+  client's own posts come through the client's own connection. Files
+  are used for study and comparison only, never republished.
+  Instagram's terms restrict automated collection; this is the
+  owner's call, made here. The live route stays off until the build
+  is done (4ev).
+- **Supersedes**: 4ec and 4ed where they keep Instagram posts out of
+  automated reading, for this study only.
+- **Owner, 2026-12-11**: "We dont have to download all the content.
+  The last 30 posts / reels are enough." The study of each account
+  (the client's and each rival's) covers its 30 most recent posts by
+  date, reels included; pinned posts older than those 30 are left
+  out. This replaces "every post" in 4ez steps 3 and 4 and in 4fa.
+
+### 4fb. An exam for the content agent (owner, 2026-12-11)
+
+- **Owner**: gave a sample exam for "the agent responsible about
+  content", in four equal parts: platform mechanics and algorithms,
+  copywriting and hook psychology, analytics and reporting, and
+  community, crisis and local rules. Two sample questions per part.
+- **Meaning**: the social-media-manager sits the exam, with the
+  copywriter and community-manager packs it hands work to. The
+  owner's sample questions and the full exam are held out: kept in
+  the lead's private notes, never pushed, never copied into a pack.
+  Packs are taught the topics, not the answers. The exam is answered
+  by a session set up as the agent (its agent.md and pack) and
+  marked by a separate reader against a marking key, each part 25
+  per cent. A baseline run comes first, then the gaps are built,
+  then a final run on questions the builders never saw (4eu, 4ev).
+  "Local rules" are taught as what the published rules say, with
+  sources, routed to `compliance`; no claim of compliance (4er).
+
+### 4fc. A senior screening exam for every role (owner, 2026-12-11)
+
+- **Owner**: gave a second sample exam, for the SEO agent, in four
+  weighted parts (technical SEO and crawling 30, on-page and search
+  intent 25, off-page and links 20, analytics, Search Console and AI
+  search 25), then: "I seriously want tough exams that usually are
+  requested in screening of top senior level grades in the relative
+  roles we have."
+- **Meaning**: 4fb is extended to every agent. Each role gets an exam
+  at the level of a senior screening at a top firm in that trade, in
+  weighted parts, with a marking key and sources. The owner's samples
+  are used as written for the content and SEO agents; for the other
+  roles the writer sets the parts and weights. Exams are held out as
+  in 4fb, sat by a session set up as the agent and marked by a
+  separate reader. Pass: no part below 2.0 mean, exam mean at least
+  2.5 on the 0 to 3 ladder.
+
+### 4fd. Exams as a hiring panel for a top senior (owner, 2026-12-11)
+
+- **Owner**: gave a third sample exam, for the website builder (15
+  questions in four sections, each with "what to look for"), then:
+  think as someone hiring these agents at a very high salary, for a
+  top senior who can handle any task in the role; the tests must be
+  deep and thorough because they show where the gaps are; "it goes
+  much bigger than that."
+- **Meaning**: each exam in 4fc has three rounds: a written screen of
+  at least 50 questions (60 for the content agent), each with what a
+  top answer must contain; 2 or 3 practical tasks where the agent
+  produces the real work and the output is measured; and panel
+  follow-ups that push 5 answers further. The owner's web questions
+  are used as written in the web-developer exam. Held out and marked
+  as in 4fb and 4fc.
+
+### 4fe. Fix the cause of a wrong answer, not the answer (owner, 2026-12-11)
+
+- **Owner**: every agent gets its own exam for its role. The point is
+  not to note the mistakes and feed in the correct replies; reverse
+  engineer what led the agent to that reply and fix that. The agent
+  may hold the knowledge and not reach it; may lack the knowledge;
+  or may lack the reasoning and be repeating memorised answers. Each
+  is a different fix, so the cause of every miss must be known.
+- **Meaning**: the marker diagnoses every answer below 3 before any
+  fix is written, by these tests in order. Wrong in the pack: the
+  pack states something false; correct the source. Not in the pack:
+  a knowledge gap; build the knowledge. In the pack but the sitting's
+  record shows the file was not opened, or opened and passed over: an
+  access gap; fix the route (index, triggers, file names, the
+  agent's own lookup steps), not the content; confirmed when the
+  agent answers right once pointed to the file. Read and still
+  wrong, or right on a question and wrong on its twin (same
+  principle, new surface): a reasoning gap; teach the method, the
+  decision rule and why it holds, with practice on varied cases.
+  Misread or ignored the question: an instruction gap in the
+  protocol. Exam answers are never copied into a pack. The final run
+  uses questions the agent has not seen, so a fix that only taught
+  the answer fails it.
+
+### 4ff. Up to 15 sub-sessions; exams rewritten (owner, 2026-12-11)
+
+- **Owner**: "Assign sub session with sonnet model for the taks. Dont
+  do them here. You are a reviewers and planner." Then: "Fine create
+  the exams. And you can always open up to 15 sub sessions with
+  sonnet. We wanna finish quickly"
+- **Meaning**: the lead builds nothing; every task goes to a Sonnet
+  sub-session, up to 15 at once (supersedes 4bz's count). The held-out
+  exams lost with the previous account are rewritten to 4fb to 4fe in
+  a private repository of the owner's, never in this one; the
+  previous papers are added if recovered after that account resets.
+
+### 4fg. The toughest possible exam (owner, 2026-12-11)
+
+- **Owner**: "Its not about my questions. I need the toughest possible
+  exam."
+- **Meaning**: the owner's samples are a floor. Each exam is written
+  for the hardest screen a principal in the trade would face at the
+  best firm in the world: traps the candidate must spot unprompted,
+  conflicting evidence, worked numbers where the shortcut is wrong,
+  edge and failure cases, second-order effects, under-specified
+  briefs, and twins. Marking is severe (3 only for work a world-class
+  head of the craft signs unedited). Every item that a strong
+  generalist could answer in full is hardened before use, and an
+  independent hardness review checks each exam before the baseline.
+
+### 4fh. Exams in stages, sat on Sonnet (owner, 2026-12-11)
+
+- **Owner**: "Fine we do the exams in stages. Start first phase on
+  the current exams you have", then "All agents will do the test on
+  Sonnet."
+- **Meaning**: the baseline is run in phases. Each group of exams
+  is sat as soon as it has passed the independent hardness review
+  and is merged in the private exams repository; phase 1 is the
+  film group (film-producer, film-editor, generation-specialist).
+  Every candidate is Sonnet set up as the agent (its agent.md and
+  packs), not the production model named in agent.md; results are
+  read as Sonnet with that pack. Markers are separate Sonnet
+  readers. Each of the written screen, the practical and the panel
+  passes on its own by the 4fc rule; rounds are never averaged, and
+  part weights stay inside the written screen. Answers and marks
+  stay in the private exams repository, never in this one.
+
+### 4fi. Exam results saved for the owner's analysis (owner, 2026-12-11)
+
+- **Owner**: "for every exam now that comes with its reply, you save
+  it somewhere in the repo, so that next week I will do the deep
+  analysis of why we got those results. I don't want you to be
+  involved in that [...] save all the results from these exams in
+  the handover, and they should be organized really well."
+- **Means**: each hand-in is saved as it arrives, one folder per
+  agent, in the private repo `mubinflow-exams` under `results/`:
+  paper as sat, answers, sitting notes, hand-in message, marking
+  key, hardness review, sources and the session transcript, with a
+  README of known issues (owner follow-up: "You don't have to miss
+  any single detail"). HANDOVER.md carries the
+  index: group, agent, status, count answered, time handed in. The
+  answers stay private (LEDGER 4fh): this repository is public, and
+  publishing answers would expose the held-out questions. The lead
+  does not mark or analyse; the cause analysis is the owner's.
+
+### 4fj. Next week: fix, two more exams, then a go-live gate (owner, 2026-12-11)
+
+- **Owner**: "for next week, we will fix these issues first, all of
+  those, and then we will create also the second set of exam that's
+  gonna be really tough, pure technical [...] technical questions
+  that are not based on a taste of someone as much as it's the
+  standard of what is the best exercise to do." Examples given: the
+  film editor chooses which generation model fits a case; plans a
+  two-minute Hollywood-style trailer (how many takes, which angles);
+  a client asks for a 3D animated restaurant website with smooth food
+  motion, and the agent gives the procedure.
+- "a third test [...] should be about who to check with [...] if
+  this happened, who you're gonna check with, who you need an
+  approval with, what if the other agent reply in this way, who is
+  your line manager [...] this is purely about linking them", so the
+  agents work like a real human agency.
+- "only when these are all fixed and done, I will proceed with
+  actually generating content for a test. Before I get a
+  confirmation on all those, there's no point of generating any
+  tests from any model, whether it was audio, video, or editing
+  [...] It will be just a waste of money."
+- **Means**:
+  1. Fix every gap the baseline exam found (exam 1), cause by cause
+     (4fe), before anything else.
+  2. Exam 2: technical, standards-based, very hard, for all 31
+     agents. Each key cites the standard, specification or
+     documented best practice it rests on; no item rests on taste.
+  3. Exam 3: the organisation. Escalation, approvals, line manager,
+     hand-offs, what to do when another agent answers a given way;
+     keyed to `org/org.json`, `org/artifacts.json` and the release
+     policy.
+  4. Gate: no paid generation (image, video, audio, voice, editing)
+     for a test or a client until all three exams pass and their
+     gaps are closed, and the owner confirms.
+
+
+### 4fk. Markers find the causes; fixes built in parallel (owner, 2026-12-13)
+
+- **Owner**: asked to mark exam 1 with Sonnet markers first (the
+  lead's recommendation), then: "Ya proceed with sonnet sub sessions
+  and analyze every issue caused wrong answers and plan the solutions
+  and builds accordingly in parallel sub sessions".
+- **Means**: replaces the last sentence of 4fi (the lead does not
+  mark or analyse). Sonnet marker sub-sessions mark every exam 1
+  answer 0 to 3 against its key, after correcting the keys where
+  `_facts-verified.md` found a fact wrong, and give the 4fe cause of
+  every answer below 3 with its evidence. Marks and causes stay in
+  the private `mubinflow-exams` repository (4fh). Planning sessions
+  group the causes into fix units by cause, never by single answer;
+  parallel Sonnet sub-sessions build the fixes in this repository,
+  up to 15 at once (4ff). No exam question or answer is copied into
+  a pack or a public brief: briefs name the topic and the cause, not
+  the item (4fe). The arabic-editor and gulf-reader keys are marked
+  by the 4cx and 4er route (no native speaker, no person in the
+  loop); their dialect marks are flagged as less certain. The owner
+  can read every mark and cause in the private repository.
+
+### 4fl. Use the installed skills and plugins without asking (owner, 2026-12-13)
+
+- **Owner**: "Run skills and plugins that would [help] you always
+  automatically. We have plenty".
+- **Means**: the lead and every worker use the installed skills and
+  plugins that fit the task, every time, without asking first
+  (CLAUDE.md lead step 2 made standing). Each brief names the skills
+  its worker should load. A skill whose engine would send private
+  material to an outside service, or that spends money or contacts
+  people, is used for its method only; its engine is not run (4fj,
+  CLAUDE.md "The owner"). Applied first on 13 December: context
+  degradation and reasoning-trace patterns in the cause analysis; the
+  evaluation skill's self-grading check (the lead audits a sample of
+  every marker's marks); test-first skill writing for every pack fix.
+
+### 4fm. Ten sub-sessions at once; the app soon (owner, 2026-12-13)
+
+- **Owner**: "You can have up to 10 parallel sub sessions. We need to
+  have the app ready as soon as possible".
+- **Means**: at most 10 sub-sessions run at once (replaces the 15 of
+  4ff and 4fk). Speed comes first: work that does not depend on
+  another unit runs in parallel instead of in sequence. Exams 2 and 3
+  are written now, alongside the exam 1 fixes, by writers who never
+  see the packs or the fixes; the order of sitting is unchanged
+  (4fj): exam 2 is sat after exam 1's gaps are closed, then exam 3,
+  then the gate.
+
+### 4fn. Opus writes exams 2 and 3; up to 20 sessions (owner, 2026-12-13)
+
+- **Owner**: "Exam 2 and 3 will be written by Opus, and the agents
+  that will do the test, they will do it with Sonnet. [...] So the
+  questions will be tougher, and Sonnet will have to develop a lot
+  to actually solve them." And: "when I say we need to finish
+  quickly, I mean you open more parallel sessions. I didn't say you
+  activate the speed mode, because that burns tokens for nothing. So
+  have more sessions in parallel, even up to 20".
+- **Means**: exams 2 and 3 are written by Opus sub-sessions; the
+  candidates sit on Sonnet 5.5, the model the agents run on (4bd).
+  Each paper is checked by a Sonnet reader with no packs: an item it
+  answers well is hardened. The writers first started on Sonnet were
+  stopped before they had pushed anything and restarted on Opus. Up
+  to 20 sub-sessions run at once (replaces the 10 of 4fm). Finishing
+  quickly means more sessions in parallel, never the fast output
+  mode: no session uses it. All other work stays on Sonnet 5.5 (4bd).
+  Papers and keys stay in the private repository (4fh).
+
+### 4fo. Report only when it is fully done (owner, 2026-12-13)
+
+- **Owner**: "you don't have to keep on writing a lot of messages
+  here with me. [...] Just make sure it's done. Update me when it's
+  fully done. I don't need partial updates because also you're
+  burning a lot of tokens in the messages."
+- **Means**: the lead works through the plan (4fj) without progress
+  messages to the owner: exam 1 gaps closed, exams 2 and 3 written,
+  sat, marked and their gaps closed. The owner hears at the end, or
+  earlier only for a decision that is theirs (CLAUDE.md "The owner")
+  or a blocker only they can clear. The 5-minute worker checks go on,
+  silently. Progress is kept in `HANDOVER.md`.
+
+### 4fp. Exam 2 waits for every exam 1 fix, merged (owner, 2026-12-13)
+
+- **Owner**: "Dont start exam 2 unless all issues related to exam 1
+  are fixed and merged."
+- **Means**: no agent sits exam 2 until every exam 1 issue is closed:
+  all fix units of both waves, and the fixes for the gaps the exam 1
+  practical and panel find, are merged into `main`, and the exam 1
+  re-sit on new questions passes (4fd). Read as the sitting, not the
+  writing: the Opus writers keep writing the papers now, because
+  they never see the packs or the fixes (4fm, 4fn). Exam 3 follows
+  exam 2 as before (4fj).
+
+### 4fq. UAE only (owner, 2026-12-13)
+
+- **Owner**: "We can about UAE only. Ignore any other country"
+- **Means**: the agency serves UAE businesses marketing in the UAE.
+  No pack, agent, exam or check holds or tests another country's law,
+  calendar, regulator, market, platform rule or dialect (Saudi
+  Arabia, Oman, Qatar, Kuwait, Bahrain or the GCC as a whole). UAE
+  residents of every nationality stay as audiences. Work aimed at
+  another country is outside scope: the agent says so and passes it
+  to the account manager, who tells the client. The `gcc-markets`
+  pack is retired; Gulf-wide content in other packs is cut to the
+  UAE. Exam items that turn on another country are rewritten or
+  dropped; in exam 1 marks they count as exam faults.
+
+### 4fr. Keep the sessions, cut the waste; Haiku where simple (owner)
+
+- **Owner**: reducing sessions is not the answer; the work must not take
+  longer. "If there are stuff that are really simple, you can even use
+  Haiku. I don't mind. I mean, for me, you know better."
+- **Lead's rule**: model per task by difficulty. Haiku for mechanical
+  work (greps, renames, merges of checked branches, link and format
+  fixes, re-running checks); Sonnet for pack and code work; Opus for
+  exam writers (4fn) only. One fresh session per task; units sized to
+  about an hour so context stays small; lead checks read only what
+  they need.

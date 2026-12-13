@@ -113,7 +113,6 @@
       "minSources": 22,
       "templates": [
         "design-deliverable",
-        "production-plan",
         "assessment-design"
       ]
     },
@@ -134,7 +133,9 @@
       "minFrameworks": 8,
       "minExamples": 3,
       "minSources": 11,
-      "templates": []
+      "templates": [
+        "cost-model"
+      ]
     },
     "gulf-reader": {
       "kind": "role",
@@ -257,6 +258,16 @@
       "minSources": 15,
       "templates": [
         "generation-plan"
+      ]
+    },
+    "film-producer": {
+      "kind": "role",
+      "minPlaybooks": 7,
+      "minFrameworks": 7,
+      "minExamples": 1,
+      "minSources": 0,
+      "templates": [
+        "production-plan"
       ]
     },
     "film-editor": {
@@ -462,7 +473,9 @@
       "minFrameworks": 7,
       "minExamples": 2,
       "minSources": 10,
-      "templates": []
+      "templates": [
+        "business-kit"
+      ]
     },
     "app-marketing": {
       "kind": "shared",
@@ -473,12 +486,6 @@
     "out-of-home": {
       "kind": "shared",
       "minTopicFiles": 14,
-      "minSources": 30,
-      "minQuestions": 30
-    },
-    "gcc-markets": {
-      "kind": "shared",
-      "minTopicFiles": 10,
       "minSources": 30,
       "minQuestions": 30
     },

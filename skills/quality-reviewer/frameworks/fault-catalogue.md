@@ -89,11 +89,11 @@ is the model, the cure is the plan's fall-back, not a prompt.
   may need to be lower for lossy delivery [S4] [judgment: aim a raw
   file at -3 dBTP or lower].
 - `SAY-WRONG` a name, figure or price said wrongly. Timed transcript,
-  then the viewer or a person; a transcript can be wrong, so first
+  then the viewer or the audio read-back; a transcript can be wrong, so first
   ask the viewer before spending an attempt (media-generation
   `judging.md`). Critical.
 - `VOICE-REG` register, accent or warmth wrong for the brand. The
-  viewer's `voice-tone` or a person. Major.
+  viewer's `voice-tone` or the reader panel. Major.
 - `MUSIC-MOOD` mood or tempo does not fit. `music-mood-and-tempo`.
 - `LAYER-MISSING` a music bed alone where the plan asks for layers.
 

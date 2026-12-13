@@ -2,7 +2,7 @@
 
 ## Trigger
 An item cannot be answered from the evidence in hand; the viewer is
-unsure or absent; a person's item is open; or a critical item cannot
+unsure or absent; an item for the client is open; or a critical item cannot
 be run.
 
 ## Three outcomes of a review
@@ -15,8 +15,8 @@ be run.
 
 ## Steps
 1. List each unanswered item with its missing input: the viewer's
-   answer, a person's check, a measure, a reference.
-2. Name the owner and the way to answer: `person to confirm: <what>`
+   answer, an automated check's result, a measure, a reference.
+2. Name the owner and the way to answer: `automated check: <what>`
    (and their role), `viewer re-run on the final file`, `measure
    the export`.
 3. State what the hold blocks (the next asset's `after`; the grade;
@@ -25,7 +25,7 @@ be run.
 
 ## Hold when
 - A critical item has no input (product in motion with no viewer
-  answer; Arabic lettering with no person yet).
+  answer; Arabic lettering with no machine read-back yet).
 - The viewer is unsure on a question the bar names (below about 0.6
   sure [judgment]) or found a problem that no one has resolved.
 - A claim has no claims-log row; a person has no consent on file.
@@ -40,24 +40,35 @@ be run.
 - The only reason is time: a late answer is still an answer, a
   guessed one is not.
 
-## Routes that need a person
-Name the person, the file and what to hear, so the hold can be lifted:
-- **Final listen of a paid or broadcast spot**: a named listener who
-  did not mix it, on the exported file by checksum, on two devices,
-  with the list in [final listen](../checklists/final-listen.md).
-  The spot stays `held: final listen` until the listener's name, time
-  and result are on record; a re-export needs a new listen of the
-  changed range, the head and the tail.
-- **Live test of a phone, URL or QR**: a named person, a device and a
-  date ([contact points](check-contact-points.md)).
-- **Arabic lettering and cultural fit**: the Arabic editor, and an
-  Emirati colleague or the client's contact where the sheet is silent.
+## Routes through an automated check
+Name the check, the file and the pass line, so the hold can be lifted:
+- **Read-back of a paid or broadcast spot**: speech-to-text on the
+  exported file by checksum, full mix and phone fold-down, loudness
+  measured, with the list in
+  [the read-back](../checklists/final-listen.md). The spot stays
+  `held: read-back` until the date and result are on record; a
+  re-export needs a new read-back of the changed range, head and tail.
+- **Live test of a phone, URL or QR**: the link is opened and the QR
+  decoded in Chromium on the throttled phone profile (390 by 844,
+  touch), with the date and result
+  ([contact points](check-contact-points.md)).
+- **Arabic lettering**: the machine read-back and the reader panel,
+  run by the system; no person is asked.
+- **Cultural fit where the sheet is silent**: avoid the element or
+  leave it out, and tell the client.
+
+## Stops that no date lifts
+A voice or face that stands for a real person
+([consent](../frameworks/voice-and-likeness-stop.md)), a copied
+design ([search](search-for-look-alikes.md)) and wrong or reversed
+Arabic ([letterforms](../frameworks/arabic-letterforms.md)) hold
+whatever the deadline.
 
 ## Decision points
 - A hold that outlasts the piece's slot goes to the operations manager
   with the cost of waiting.
-- An answer from a person overrules an unsure viewer, never a found
-  problem the person has not seen.
+- An answer from an automated check overrules an unsure viewer, never
+  a found problem the check has not seen.
 - A hold lifted without its evidence is a rubber stamp: do not.
 
 ## Quality gate

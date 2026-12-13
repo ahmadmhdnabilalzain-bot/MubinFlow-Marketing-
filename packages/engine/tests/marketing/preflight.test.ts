@@ -79,7 +79,7 @@ describe("the claims gate", () => {
     const r = marketingPreflightClaims({ text, today, evidence: [{
       wording: "guaranteed returns", topic: "finance", source: "x",
       checkedBy: "Sam", expiresOn: "2027-01-01" }] });
-    expect(rules(r)).toContain("claim-for-a-person");
+    expect(rules(r)).toContain("claim-needs-evidence");
   });
   it("refuses input that does not fit", () => {
     const r = marketingPreflightClaims({ text: 5, today });
@@ -195,12 +195,12 @@ describe("the endorsement gate", () => {
       permit: { number: "AP-1", expiresOn: "2026-11-01" } });
     expect(rules(r)).toEqual(["permit-expired"]);
   });
-  it("sends a buried disclosure and an unknown return to a person", () => {
+  it("reads a buried disclosure and holds an unknown return", () => {
     const text = `${"Loved it. ".repeat(20)}#ad`;
     expect(outcome(marketingPreflightEndorsement({ text, today,
-      return: "paid", permit }))).toBe("person");
+      return: "paid", permit }))).toBe("read");
     expect(outcome(marketingPreflightEndorsement({ text: "#ad", today,
-      return: "unknown", permit }))).toBe("person");
+      return: "unknown", permit }))).toBe("hold");
   });
   it("asks no permit of a creator promoting their own products", () => {
     expect(outcome(marketingPreflightEndorsement({ text: "#ad mine",
@@ -239,9 +239,9 @@ describe("the consent gate", () => {
     expect(rules(marketingPreflightConsent(sms))).toContain(
       "send-time-missing");
   });
-  it("sends customers and event contacts to a person", () => {
+  it("holds customers and event contacts until the record is on file", () => {
     expect(outcome(marketingPreflightConsent({ ...ok,
-      basis: "existing-customer" }))).toBe("person");
+      basis: "existing-customer" }))).toBe("hold");
   });
 });
 
@@ -256,11 +256,11 @@ describe("the policy gate", () => {
     expect(outcome(marketingPreflightPolicy({ text: "عرض الشيشة",
       today }))).toBe("hold");
   });
-  it("turns a banned sector into a person's call with a written "
+  it("turns a banned sector into a read with a written "
     + "exception", () => {
     const r = marketingPreflightPolicy({ text: "wine list", today,
       exceptions: [{ sector: "alcohol", by: "Director" }] });
-    expect(outcome(r)).toBe("person");
+    expect(outcome(r)).toBe("read");
   });
   it("holds a sector until its approval is on record and in date", () => {
     const text = "Villa for sale";
@@ -283,9 +283,9 @@ describe("the policy gate", () => {
     expect(rules(marketingPreflightPolicy({ text, today,
       audienceMinAge: 18 }))).not.toContain("weight-loss-audience-age");
   });
-  it("sends gambling to a person", () => {
+  it("sends gambling to a blind reader", () => {
     expect(outcome(marketingPreflightPolicy({ text: "Win in our raffle",
-      today }))).toBe("person");
+      today }))).toBe("read");
   });
 });
 

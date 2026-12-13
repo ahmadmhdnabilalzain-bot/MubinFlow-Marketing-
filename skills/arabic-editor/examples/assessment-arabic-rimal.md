@@ -7,7 +7,9 @@ Fictional client, made-up pages: Rimal Roastery, `rimalroastery.example`.
 - Author: `arabic-editor`
 - Status: signed off
 - Built from: `client-brief` v1; public pages as listed
-- Sign-off: `creative-director`, 2027-02-23
+- Reader panel: passed (editor, Gulf, back-translation), 2027-02-23,
+  rewrites 0
+- Sign-off: `creative-director`, 2027-02-23, after the panel
 
 ## Looked at
 
@@ -55,7 +57,7 @@ Fictional client, made-up pages: Rimal Roastery, `rimalroastery.example`.
   - evidence: L2. The header reads "ريمال" (a spelling of the English
     sound); the title tag reads "رمال" (the Arabic word for "sands").
     No sheet exists, so neither is the rule yet; the owner must choose.
-    How the owner says the name is a person to confirm.
+    How the owner says the name is a automated check.
   - grade: observed
   - weight: high
 - F2: Arabic readers reach English on the pages nearest the purchase.
@@ -151,6 +153,6 @@ Fictional client, made-up pages: Rimal Roastery, `rimalroastery.example`.
 
 | To | What they do next | By |
 |---|---|---|
-| `creative-director` | Signed it; reads it with the copy one | 2027-02-23 |
+| `creative-director` | Reads it with the copy one | 2027-02-23 |
 | `account-manager` | Reads it into the agency's recommendation | 2027-02-24 |
 | `marketing-strategist` | Read it into the win plan | 2027-02-24 |

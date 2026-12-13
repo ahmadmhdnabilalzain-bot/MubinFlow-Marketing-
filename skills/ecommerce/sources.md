@@ -126,24 +126,6 @@
 - tier: P
 - supports: UAE VAT rate and registration thresholds
 
-## S15
-- title: Customs: no duty for shipments valued below SR1000
-- publisher: Saudi Gazette
-- url: https://saudigazette.com.sa/article/611390/SAUDI-ARABIA/Customs-No-duty-for-shipments-valued-below-SR1000
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: S
-- supports: Saudi duty exemption under SAR 1,000, VAT on imports
-
-## S16
-- title: ZATCA issues the fee rules on customs services
-- publisher: ZATCA
-- url: https://zatca.gov.sa/en/MediaCenter/News/Pages/news-1282.aspx
-- published: 2024
-- retrieved: 2026-12-06
-- tier: P
-- supports: customs declaration fee on online-store shipments up to SAR 1,000
-
 ## S17
 - title: Dubai unveils 2027 retail calendar with 19 festivals and events
 - publisher: Gulf News
@@ -287,15 +269,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: product reviews data source, 50-review minimum
-
-## S33
-- title: Guideline on electronic commerce under VAT provisions (issue 2)
-- publisher: ZATCA (Zakat, Tax and Customs Authority)
-- url: https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-on-Electronic-Commerce-under-VAT-Provisions.pdf
-- published: 2026-05
-- retrieved: 2026-12-06
-- tier: P
-- supports: non-resident VAT registration, place of supply for imports, 15% rate
 
 ## S34
 - title: Sponsored Brands
@@ -450,15 +423,6 @@
 - tier: P
 - supports: temporary budget and bid rules with ROAS condition
 
-## S51
-- title: Expand your Product Ads reach across Bahrain, Kuwait, Qatar and Oman
-- publisher: noon ads support
-- url: https://adsupport.noon.com/en/articles/15848143-expand-your-product-ads-reach-across-bahrain-kuwait-qatar-and-oman
-- published: 2026-07
-- retrieved: 2026-12-10
-- tier: P
-- supports: Product Ads serving in other GCC markets
-
 ## S52
 - title: Precision Media launches Precision Insights
 - publisher: Entrepreneur Middle East
@@ -512,3 +476,13 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: eligibility for Sponsored Products and Brands, managed minimum
+
+## S58
+- title: marketingskills (open skills collection, MIT)
+- publisher: Corey Haines
+- url: https://github.com/coreyhaines31/marketingskills
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: method for referral and affiliate programme design (read for
+  coverage; numbers and wording ours)

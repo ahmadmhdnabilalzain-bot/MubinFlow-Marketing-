@@ -87,7 +87,7 @@ the rule before launch.
 - Metric: clicks, conversions per landing page group; user metrics
   need a conversion A/B test as well; that belongs to the cro-specialist,
   so hand the test over.
-- Pair with a human read: does the change help a reader?
+- Pair with a reader panel: do automated readers find the change helps?
 
 ## Analysis
 
@@ -131,12 +131,12 @@ test; say so and give the monitoring plan.
 
 ## Who implements
 
-The agent writes the spec; the web-developer applies the change in the
-template or CMS (a theme setting, a plugin rule, or an edge worker that
-rewrites HTML for the variant group), in a branch with the change log
-entry; the change is prepared for a person's release. Testing platforms
-exist (SearchPilot is one); their claims are the vendor's own; this
-agent does not run one. [S107]
+The agent writes the spec; the web-developer applies the change in the template
+or CMS (a theme setting, a plugin rule, or an edge worker that rewrites HTML for
+the variant group), in a branch with the change log entry; the change is
+prepared for the client's release (release level, LEDGER 4a). Testing platforms
+exist (SearchPilot is one); their claims are the vendor's own; this agent does
+not run one. [S107]
 
 ## Failure modes
 

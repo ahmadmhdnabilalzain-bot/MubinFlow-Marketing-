@@ -16,15 +16,14 @@ decision means for the ear. Facts about the language in the UAE are in
   grammar and vocabulary that most Arab speakers understand without
   local colour. The shared pack names it as the default until the brand
   sheet says otherwise. [judgment]
-- **Gulf (Khaleeji) and Emirati**: the spoken dialects of the Gulf
-  states, the UAE among them; Emirati is the local variety. [S15]
-  A Gulf line sounds close and trusted to a local listener and is
-  wrong in Saudi Arabia or Egypt without a change. [judgment]
+- **Emirati**: the local spoken variety of the UAE, a Gulf (Khaleeji)
+  dialect. [S15] An Emirati line sounds close and trusted to a local
+  listener. [judgment]
 
 ## What a generated voice can do
 
 - The models pages list Arabic, and for the multilingual v2 model
-  "Arabic (Saudi Arabia, UAE)". [S1][S2] They name no dialect control,
+  a UAE entry. [S1][S2] They name no dialect control,
   no Gulf setting and no list of Gulf voices. Treat a Gulf result as
   a thing to test, not a feature. [unverified] Test it with the
   [voice-test sheet](../playbooks/native-listener-test.md) on a
@@ -45,8 +44,8 @@ decision means for the ear. Facts about the language in the UAE are in
    and the voice test passes. [judgment]
 3. Retail, food, home services, a local audience: Gulf or white; a
    bank, a clinic, a government link: standard or white. [judgment]
-4. Pan-Gulf reach: a Gulf voice recorded for the UAE needs a Saudi
-   listener's check before it runs in Saudi Arabia.
+4. A brief that names another country is outside the agency's scope:
+   say so and pass it to the account manager.
 
 ## Writing for the ear
 

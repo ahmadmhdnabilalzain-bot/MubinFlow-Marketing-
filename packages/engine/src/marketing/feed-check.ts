@@ -1,7 +1,7 @@
 // Checks a read feed against the Google Merchant Center and Meta
 // catalogue rules in feed-rules.ts and lists each fault with its
 // row, field and rule. Prices are read as a number and a three-letter
-// code; a Gulf target country (AE, SA) must sell in AED or SAR, and
+// code; the UAE target country (AE) must sell in AED, and
 // one feed carries one currency (Meta's reference says so; Google asks
 // for the currency of the target country). Image sizes are not in a
 // feed: the caller passes what it measured, and an image not
@@ -23,7 +23,7 @@ const Input = z.strictObject({
   format: z.enum(["csv", "tsv", "xml"]).optional(),
   targets: z.array(z.enum(MARKETING_FEED_TARGETS)).min(1).max(2)
     .default(["google", "meta"]),
-  country: z.enum(["AE", "SA"]).optional(),
+  country: z.enum(["AE"]).optional(),
   /** Measured size of each image, keyed by its URL. */
   images: z.record(z.string(), Size).optional(),
   /** The day of the check, YYYY-MM-DD, for the dated image rule. */
@@ -94,7 +94,7 @@ function money(c: Ctx, field: string, want: string | undefined,
   }
   if (want && p.currency !== want) {
     add(c, field, "wrong-currency", `${field} is in ${p.currency}; `
-      + `a ${want === "AED" ? "UAE" : "Saudi"} feed sells in ${want}`,
+      + `a UAE feed sells in ${want}`,
     "error");
   }
 }

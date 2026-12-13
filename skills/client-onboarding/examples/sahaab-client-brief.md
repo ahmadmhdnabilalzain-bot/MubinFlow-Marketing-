@@ -95,7 +95,7 @@ trusts.
 | Glow Jumeirah | glowjumeirah.example | Direct | Named by Faisal | observed |
 | Lumen Dermatology | lumenderm.example | Direct | Ranks higher | observed |
 | Pharmacies | Not applicable: a category | Indirect | Substitute | stated |
-| Riyadh clinic | Not known: Dr Reem names it | Aspirational | Tone | stated |
+| Dubai clinic | Not known: Dr Reem names it | Aspirational | Tone | stated |
 
 ## 8. Offer and sales process
 - Price points: first visit AED 650; treatment prices Not known:
@@ -209,4 +209,4 @@ trusts.
 | `seo-specialist` | Goals, Dubai market, two languages | 2026-12-16 |
 | `operations-manager` | Arabic copy, doctor review hours | 2026-12-14 |
 | `managing-director` | Read: regulated sector, first strategy | 2026-12-14 |
-| `arabic-editor` | Build the Arabic sheet; Dr Reem reads it | 2026-12-10 |
+| `arabic-editor` | Arabic sheet, 4er panel; Dr Reem may read | 2026-12-10 |

@@ -158,8 +158,8 @@ the last of the ten final-review questions?
 Expected answer: The product shown as it is; nothing private or
 confidential on screen; claims in words and on screen match the claims
 log. The last question asks whether the company would be comfortable
-having the content publicly associated with its name; it is held for a
-person. [judgment]
+having the content publicly associated with its name; it is held for
+machine check. [judgment]
 File: `final-check.md`
 
 ### Q77

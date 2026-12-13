@@ -35,7 +35,7 @@ quoting them. [S111]
 For generative AI, Google says it can help research and structure, but
 many pages made without added value may break the scaled-content policy,
 and every page, title, description, markup and image alt must be read
-and fact-checked by a person. [S118] The AI-content labelling rules for
+and fact-checked by automated readers. [S118] The AI-content labelling rules for
 the UAE are in [compliance](../../compliance/SKILL.md); cite them there.
 
 If such content is already on the site, Google's instruction is to
@@ -78,9 +78,10 @@ pages. If question 1 fails, do not build; the set is a doorway.
 
 ## Rollout rule (staged release)
 
-1. **Pilot of 20 to 50 pages**, picked to cover the weakest data, not
-   the best. Human read of every page; a Arabic editor reads the Arabic
-   ones. Index them. [judgment]
+1. **Pilot of 20 to 50 pages**, picked to cover the weakest data, not the best.
+   Every page is read by automated readers; the Arabic ones go through
+   `arabic-check` (OCR, shaping) and the three-reader panel. Index them.
+   [judgment]
 2. Wait 4 to 6 weeks. Read in Search Console: share indexed, impressions
    and clicks per page, and the page-indexing reasons. [judgment]
 3. **Go** if most pilot pages are indexed and the pages that are
@@ -100,6 +101,28 @@ Large sets also raise the number of URLs Google knows about; keeping
 that inventory small and consolidated is the main lever on crawling.
 [S110] Read [log-file analysis](../playbooks/log-file-analysis.md) after
 step 3 on any set above a few thousand pages.
+
+## Threshold rule: which generated pages get indexed
+
+Decide by a rule applied to data, not by a hand-picked list. Example
+for a listing portal's location-and-type pages (a set of 1,500):
+
+1. At least 6 active listings (a page with 2 is thin and changes daily).
+2. At least 4 of them with photos.
+3. Facts the page can state that others cannot: price range, count,
+   average size, newest date, all from live data.
+4. A query seen in Search Console or the live results for that place and
+   type, in the page's language.
+
+A page that passes all four is indexable and in the sitemap; one that
+fails any is `noindex, follow` and out of the sitemap, and is
+re-tested weekly so it can enter when it passes. Count each outcome. An
+AI-written introduction is not required; if one is used it is read for
+facts and checked against the data, since scaled text made mainly to
+rank breaches the spam policy. [S26] Do the arithmetic before release:
+if 1,500 candidates give 520 passing, release 520 in the staged steps
+above, not 1,500. Method: set the numbers from the site's own data,
+count the candidates that pass all four, release that count.
 
 ## Build rules for templated pages
 

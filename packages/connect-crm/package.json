@@ -13,6 +13,8 @@
   "dependencies": {
     "@payroll/contract": "workspace:*",
     "@payroll/marketing": "workspace:*",
+    "disposable-email-domains": "1.0.62",
+    "libphonenumber-js": "1.13.18",
     "zod": "4.6.7"
   },
   "devDependencies": {

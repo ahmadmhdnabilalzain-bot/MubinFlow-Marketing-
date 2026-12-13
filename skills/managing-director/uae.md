@@ -33,9 +33,10 @@ are in [compliance](../compliance/SKILL.md).
 
 - Standard VAT rate 5% [S28]. Mandatory registration above AED 375,000
   of taxable supplies in 12 months; voluntary from AED 187,500 [S29].
-- Returns and payment due within 28 days of the end of the tax period;
-  the standard tax period is three calendar months (Article 62)
-  [S30][S31].
+- Returns and payment due within 28 days of the end of the tax period
+  [S30][S31]; the period is quarterly below AED 150 million of
+  turnover and monthly at or above it: see the [VAT filing file](
+  ../compliance/vat-filing-and-reverse-charge.md) of the compliance pack.
 - Quote fees excluding VAT and show VAT on its own line. A tax invoice
   must show the words "Tax Invoice", your name, address and Tax
   Registration Number, the client's name, address and Tax Registration
@@ -116,6 +117,6 @@ counsel before acting.
 
 ## Work outside the UAE
 
-Before pricing or scoping work outside the UAE, load
-[gcc-markets](../gcc-markets/SKILL.md) for the permits, review steps and
-lead times that change the cost.
+The agency serves the UAE only. A request to price or scope work for
+another country is outside its scope: say so, price nothing, and pass it
+to the Account Manager, who tells the client.

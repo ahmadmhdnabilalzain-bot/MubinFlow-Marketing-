@@ -36,7 +36,32 @@ export const MarketingClientChange = z.strictObject({
       period: MarketingPeriod.optional(),
       key: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,79}$/).optional() }),
   ]),
+  /** What kind of revision a piece's change is (LEDGER 4ez, step 12):
+   * a minor change, or a full rework. A document change has none. */
+  revision: z.enum(["minor", "full"]).optional(),
   wordsData: marketingData(2000),
   at: Timestamp,
+}).superRefine((c, ctx) => {
+  if (c.about.type === "document" && c.revision !== undefined) {
+    ctx.addIssue({ code: "custom", path: ["revision"],
+      message: "only a piece has a kind of revision" });
+  }
 });
 export type MarketingClientChange = z.infer<typeof MarketingClientChange>;
+
+/** A request past the allowance, kept as an order for the operator to
+ * price (LEDGER 4ez, step 12). Key: its id, the change's id. */
+export const MarketingRevisionOrder = z.strictObject({
+  id: MarketingId,
+  client: MarketingClientId,
+  period: MarketingPeriod,
+  piece: MarketingId,
+  kind: z.enum(["minor", "full"]),
+  reason: z.enum(["minor-used", "rework-used", "rework-quota"]),
+  reasonData: marketingData(300),
+  wordsData: marketingData(2000),
+  state: z.enum(["open", "priced", "declined"]),
+  at: Timestamp,
+});
+export type MarketingRevisionOrder =
+  z.infer<typeof MarketingRevisionOrder>;

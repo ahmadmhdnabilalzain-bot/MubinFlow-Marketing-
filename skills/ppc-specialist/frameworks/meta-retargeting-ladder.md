@@ -58,8 +58,9 @@ Rule for this agency [judgment]:
    Many clicks and few sales means the system found cheap clicks.
 4. Test it head to head: see [testing](../playbooks/testing.md), the
    Advantage+ against manual test.
-5. In a sensitive sector, keep manual controls and a person's review of
-   wording: automated scans misread health, finance and similar topics.
+5. In a sensitive sector, keep manual controls and run the wording
+   through the automated readers (arabic-editor, regulated-ads routing):
+   platform scans misread health, finance and similar topics.
 
 ## Failure modes
 

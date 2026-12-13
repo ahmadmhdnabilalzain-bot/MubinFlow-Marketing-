@@ -51,8 +51,9 @@ about 9 true and 50 false alerts, so 85% are false; with 1 fault in
    all alerts).
 2. Under 50% precision: add a minimum volume, require two signals
    (for example, zero events and a drop in sessions), or widen limits.
-3. A model cannot warn of a fault it never saw: keep a weekly human
-   look at the raw tracking-health tile.
+3. A model cannot warn of a fault it never saw: run a weekly
+   automated read of the raw tracking-health tile (`packages/watch`
+   health data), comparing raw counts with the last four weeks.
 
 ## Decision points
 - **Severity.** Critical: spend leaking, tracking down on live budget,
@@ -83,3 +84,32 @@ Alert note appended to `performance-report`; rules listed in
 
 ## Effort
 Two hours to set up; ten minutes per alert.
+
+## Incident note: a split in the middle of a sale day
+When sources disagree during a sale hour, write the
+[incident note](../frameworks/incident-note-format.md) and re-issue it each
+hour. Worked: [Fanar flash sale](../examples/incident-layali.md).
+1. **Anchor on the order system,** by hour, same hours as the
+   comparison day. Orders flat means demand held, whatever the
+   platforms say.
+2. **Class each source fault** against the anchor: tag or consent
+   change (analytics and platform drop together, clicks flat,
+   sessions per click fall); duplicate events (a platform counts
+   more than all orders, see
+   [platform vs analytics](../frameworks/platform-vs-analytics.md));
+   delay (the gap closes later). Name the time of the break and the
+   release or consent change near it.
+3. **Size the real loss in AED per hour** from the order system:
+   orders x average order value, today against the baseline hour.
+   Look for mix shifts (discount-code share, average order) before
+   saying demand fell
+   ([analysis traps](../frameworks/analysis-traps.md)).
+4. **Repair list with owners and times.** Tag and consent fixes are
+   prepared for the client's authorised user, not made by the
+   analyst. Merchandising issues (a leaked code) go to the
+   merchandising owner.
+5. **No action on a platform number during the break.** Budget moves
+   wait for order-based figures; the channel owner decides.
+6. **Next check:** a fixed time, then hourly. Write "Not known" for
+   what is not known (margin on a code, say) and who is asked.
+7. No personal data in the note.

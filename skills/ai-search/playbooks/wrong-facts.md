@@ -6,7 +6,7 @@ the client (wrong hours, price, service, ownership, reputation).
 ## Steps
 
 Steps 3 and 5 change live pages, profiles or send feedback to a
-platform: prepare them for a person's release, or run them inside a
+platform: prepare them for the client's release, or run them inside a
 maintenance mandate.
 
 1. **Capture.** Screenshot with date, product, location, exact prompt,

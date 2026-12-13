@@ -1,6 +1,6 @@
 # Playbook shapes
 
-Five shapes with default budget splits, KPIs and traps. Pick the shape
+Six shapes with default budget splits, KPIs and traps. Pick the shape
 first, then adjust. Splits are starting points. [judgment]
 
 ## 1. Local service (Daleel Home Care)
@@ -53,6 +53,19 @@ first, then adjust. Splits are starting points. [judgment]
   retargeting and email 20%, tests 10%.
 - KPIs: qualified enquiries, viewings or meetings, pipeline value.
 - Traps: judging at 30 days; no CRM; no follow-up cadence.
+
+## 6. Capacity-limited micro-business
+
+- A home kitchen or one-person service; orders by message; budget under
+  about AED 5,000 a month; the limit is capacity, not demand.
+- Mix: price and slots first (no media); of the spend, 50 to 60% on
+  repeat customers and referral (gifts, packaging notes), 25 to 35% on
+  the map listing, photos and reviews, 0 to 15% on a paid test, only in
+  month 2 and only with a waitlist. [judgment]
+- KPIs: orders a week against capacity, repeat share of orders, price
+  paid, slots left, waitlist length, cost per new customer.
+- Traps: ads for a business at capacity; follower count; prize draws
+  without a permit. Method: [micro-business plan](micro-business-plan.md).
 
 ## Using a shape
 

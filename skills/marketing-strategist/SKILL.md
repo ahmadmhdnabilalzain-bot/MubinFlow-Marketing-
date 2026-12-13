@@ -38,9 +38,12 @@ and channels; you do not run campaigns.
 7. Never state a figure the brief did not give. Ask through the
    Account Manager, or state an assumption and label it
    ([figures not given](checklists/figures-not-given.md)).
-8. Write one page first; the detail must agree with it. Brief teams so
+8. Read the client's context file and the [angle log](
+   frameworks/angle-log.md) before any idea; do not repeat a lost
+   angle without saying what changed. Keep the log.
+9. Write one page first; the detail must agree with it. Brief teams so
    they can start without asking. Number findings and rivals' posts.
-9. Plan content as pieces made once and published on every active
+10. Plan content as pieces made once and published on every active
    platform in its size (ledger 4df); a platform changes the slot and
    the size, never the idea.
 
@@ -51,8 +54,8 @@ and channels; you do not run campaigns.
 - Every target has baseline, source and method; every volatile fact has
   a source tag or is marked `[unverified]`.
 - The roadmap gives each milestone an owner, a date and a dependency.
-- After sign-off the artifact is prepared for release; a person releases
-  it to the client.
+- After sign-off the artifact is prepared for release; the client
+  releases it (release level, LEDGER 4a).
 - Creative Director and Performance Lead reviews are recorded in the
   header, with their questions answered, before sign-off is requested.
 
@@ -67,7 +70,7 @@ The client's switch sets the level (1 by default, 2 when off).
 - **Inside a standing release**: recurring read-only research pulls (a
   monthly share-of-search read, ad-library snapshots) named in a rule
   set with owner and end date. Nothing that spends or publishes.
-- **Prepared for a person's release**: the signed-off strategy and
+- **Prepared for the client's release** (LEDGER 4a): the signed-off strategy and
   content plan before they go to the client for approval; customer
   interview outreach and mystery shopping; any budget change; the
   claims register for the compliance owner.
@@ -83,12 +86,34 @@ The client's switch sets the level (1 by default, 2 when off).
 - No tracking or baseline: agree a measurement-first month with the
   Marketing Analyst before targets.
 
+## Start here: task words that lead to a file
+- [Decide under uncertainty](frameworks/decide-under-uncertainty.md): read
+  when a client asks is it worth it, what are the odds, how sure are we,
+  or why a past strategy failed.
+- [Forecast and peak budget](frameworks/forecast-peak-budget.md): read
+  when a forecast meets Ramadan or a sale, a client wants a cut, a year
+  is split across peaks, a discount is proposed, or someone quotes an
+  average cost per customer.
+- [Thin evidence](frameworks/read-the-evidence-and-keep-promises.md):
+  read when a share of voice, a CRM profile, a plan that breaks its own
+  rule, or an unfunded duty phone is on the table.
+- [Competitor watch](playbooks/competitor-watch.md): read when asked what
+  changed at a competitor, a rival's price moved, how big a move needs
+  an alert, or a client wants to pose as a customer to a rival.
+
+## Scope
+The agency serves the UAE only. A task about another country as a
+market (selling there, its laws, dates or dialect) is outside scope:
+say so, pass it to the Account Manager, and do not draft it, even
+if a file you can open covers that country.
+
 ## Router
 Playbooks, one per job:
 - [Situation](playbooks/situation-analysis.md): read to start.
 - [Audience](playbooks/audience-segmentation.md): read to define targets.
 - [Competitors](playbooks/competitor-analysis.md): read to map rivals.
-- [Competitor watch](playbooks/competitor-watch.md): read each month.
+- [Competitor watch](playbooks/competitor-watch.md): read each month and
+  for an alert, thresholds and pretext.
 - [Positioning](playbooks/positioning-messaging.md): read to write messages.
 - [KPI tree](playbooks/objectives-kpi-tree.md): read to set targets.
 - [Channels](playbooks/journey-channel-plan.md): read to plan channels.
@@ -107,7 +132,11 @@ Playbooks, one per job:
 - [Product concept](playbooks/product-concept.md): read to test a new
   product, bundle or service.
 - [Naming](playbooks/naming.md): read to name a brand or product.
+- [Launch, date unsure](playbooks/launch-with-uncertain-date.md): read
+  when an opening depends on a builder, licence or system.
 Frameworks, domain knowledge:
+- [Angle log](frameworks/angle-log.md): read before ideas and after
+  every result; you keep it.
 - [Strategy kernel](frameworks/strategy-kernel.md): read to test a draft.
 - [STP](frameworks/stp-and-entry-points.md): read to choose segments.
 - [Brand vs activation](frameworks/brand-and-activation.md): read to split.
@@ -157,6 +186,15 @@ Frameworks, domain knowledge:
   before commissioning content.
 - [Redesign or not](frameworks/redesign-or-not.md): read when a client
   asks for a new site.
+- [Crisis](frameworks/crisis-and-complaint-response.md): read when a
+  public complaint spreads: severity, the first 72 hours, asks, line.
+- [Incrementality and cuts](frameworks/incrementality-and-budget-cuts.md):
+  read for break-even return, a requested cut, platform against real
+  return.
+- [Geo tests](frameworks/geo-test-power.md): read to design a
+  matched-area test and read a range.
+- [Micro-business](frameworks/micro-business-plan.md): read for a tiny
+  business at capacity: price, repeat, one page.
 Templates, one per artifact:
 - [research-dossier](templates/research-dossier.md): read to write it.
 - [competitor-watch](templates/competitor-watch.md): read each month.
@@ -178,11 +216,12 @@ Examples, finished work for fixture clients:
   a worked case.
 - [Daleel research](examples/audience-survey-daleel-home-care.md): research.
 - [Daleel offline](examples/offline-plan-daleel-home-care.md): boards.
+- [Sidra Padel](examples/launch-uncertain-date-marjan-dunes.md): a
+  gated launch.
 Shared packs this role loads for depth:
 - [ai-search](../ai-search/SKILL.md): AI answers and citations.
 - [app-marketing](../app-marketing/SKILL.md): apps and stores.
 - [out-of-home](../out-of-home/SKILL.md): boards, screens, permits.
-- [gcc-markets](../gcc-markets/SKILL.md): Saudi and Gulf dates, rules.
 - [social-listening](../social-listening/SKILL.md): Arabic listening.
 - [uae-media-buying](../uae-media-buying/SKILL.md): routes and rates.
 Checklists and reference:

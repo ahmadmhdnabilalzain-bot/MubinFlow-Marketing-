@@ -4,21 +4,24 @@ Every source used in this pack. Tags such as [S1] point here.
 Licences matter: nothing is copied; ideas are restated.
 
 ## S1
-- title: Wikipedia:Signs of AI writing
+- title: Wikipedia:Signs of AI writing (CC BY-SA 4.0)
 - publisher: Wikipedia, WikiProject AI Cleanup
 - url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-11
 - tier: S
-- supports: AI tell families, combination rule, detector and judge error
+- supports: AI tell families, combination rule, detector and judge
+  error, ineffective indicators; material read for ai-tells.md,
+  restated in our own words, no text copied
 ## S2
 - title: blader/humanizer (MIT licence)
 - publisher: Siqi Chen, GitHub
 - url: https://github.com/blader/humanizer
 - published: 2025
-- retrieved: 2026-12-10
+- retrieved: 2026-12-11
 - tier: X
-- supports: pattern grouping by cause, keep claims exact, when not to edit
+- supports: pattern grouping by cause, keep claims exact, when not to
+  edit; material read for ai-tells.md, no text copied
 ## S3
 - title: jpeggdev/humanize-writing (MIT licence)
 - publisher: jpeggdev, GitHub
@@ -91,3 +94,24 @@ Licences matter: nothing is copied; ideas are restated.
 - retrieved: 2026-12-10
 - tier: P
 - supports: eligibility needs a genuine client brief and commercial release
+## S12
+- title: mankidev/antialgorithm (MIT licence)
+- publisher: mankidev, GitHub
+- url: https://github.com/mankidev/antialgorithm
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: name the first pick and leave it for a reason from the
+  project, the opposite cliché, escapes that become defaults, a log
+  of past moves; method only, no text or script copied
+## S13
+- title: coreyhaines31/marketingskills, copywriting and copy-editing
+  skills (MIT licence)
+- publisher: Corey Haines, GitHub
+- url: https://github.com/coreyhaines31/marketingskills
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: sentence shape over word lists, tells cost trust in the
+  claims beside them, swap test on a rival's page, patterns to leave
+  alone; method only, no text copied

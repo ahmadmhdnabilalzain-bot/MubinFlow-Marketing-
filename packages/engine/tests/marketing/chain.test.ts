@@ -288,13 +288,13 @@ describe("what a document starts when it reaches a status", () => {
   const doc = (artifact: string, status: string, key?: string,
     body?: unknown) => ({ ...sign(artifact, status, key), body });
 
-  it("starts the page build when its spec is released, same key", () => {
-    const spec = doc("landing-page-spec", "released", "camp-a");
-    expect(startsOf([sign("landing-page-spec", "released", "camp-a")],
-      [spec])).toContain("landing-page-build/camp-a");
-    const signedOnly = doc("landing-page-spec", "signed-off", "camp-a");
+  it("starts the page build when its spec is signed off, same key", () => {
+    const spec = doc("landing-page-spec", "signed-off", "camp-a");
     expect(startsOf([sign("landing-page-spec", "signed-off", "camp-a")],
-      [signedOnly])).not.toContain("landing-page-build/camp-a");
+      [spec])).toContain("landing-page-build/camp-a");
+    const early = doc("landing-page-spec", "in-review", "camp-a");
+    expect(startsOf([sign("landing-page-spec", "in-review", "camp-a")],
+      [early])).not.toContain("landing-page-build/camp-a");
   });
   it("starts the QA report when the build is submitted for review", () => {
     const spec = sign("landing-page-spec", "released", "camp-a");

@@ -11,7 +11,7 @@ it, and what you do.
 
 ## Scenario 16: a hook with an invented stake (Daleel Home Care)
 
-Input. A search ad and a reel script. A colleague suggests the first line
+Input. A search ad and a reel script. The brief suggests the first line
 "Only 3 technicians left in Abu Dhabi today" and a testimonial "Best AC
 service ever, said Aisha" that is not in the reviews. Task: write the
 first lines and the cases for attention, and say what you do with the

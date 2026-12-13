@@ -59,8 +59,8 @@ From the quota calculator [S12]:
 - Search: a day holds 100 `search.list` calls in total for the
   project [S12]. Spend them on queries nothing else answers.
 - Rule: a single job over 1,000 units, or any `search.list` batch
-  over 20 calls, is shown to a person with the figure before it
-  runs. [judgment]
+  over 20 calls, is shown to the client with the figure for release
+  (release level, LEDGER 4a) before it runs. [judgment]
 
 ## Keys and OAuth
 

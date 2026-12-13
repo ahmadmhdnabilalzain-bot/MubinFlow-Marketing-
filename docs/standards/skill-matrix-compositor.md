@@ -1,6 +1,9 @@
 # Skill matrix: the compositor
 
-Version 1, 2026-12-11. Owner direction: `LEDGER.md` 4en (mastery, a
+Version 4, 2026-12-11 (round 59: K16 and K17 taught; round 58: a
+Taught in field per row, from the
+files as they stand; round 49 audit; version 1 was round 39).
+Owner direction: `LEDGER.md` 4en (mastery, a
 measured proof per skill, applied to every agent in round 39). The
 first two matrices are `skill-matrix-web.md` and `skill-matrix-logo.md`.
 
@@ -12,7 +15,8 @@ run today, with the tool named, and its pass line read from the
 output. Knowledge in a pack alone is at most `partly built`. Each pass
 line ends with the reference standard it is measured against (public
 work or a published method, studied for technique only). Row ids use
-the letter K.
+the letter K. The Taught in field names the pack files that teach
+the skill, read for judgement; no state changed in round 58.
 
 Tools named here:
 
@@ -27,6 +31,12 @@ Tools named here:
   for film. The offline tests pass; the live matte test is skipped.
 - **scene-kit** (`packages/scene-kit/`): scripted 3D renders and
   cameras in Blender, for a product placed in a built scene.
+- **viewer-frames** (`packages/viewer-frames/`): a model looks at
+  frames and answers fixed questions, among them whether the product
+  is drawn the same in every frame. 20 tests passed on 2026-12-11 on
+  recorded answers; a live call waits for the key (`LEDGER.md` 4eg).
+  Under 4er it stands where a compositor panel stood; it is a second
+  opinion and no row claims a person looked.
 - **A desk compositor** (Nuke, After Effects): a person's tool; no
   agent drives it today. The pass lines below that need it are not
   built and say so.
@@ -36,7 +46,13 @@ owner has seen the proof work (4en). Today no row has had that step.
 
 ## Summary of state
 
-Built: 1 row. Partly built: 8. Not built: 3. Rows: 12.
+Built: 2 rows. Partly built: 12. Not built: 5. Rows: 19.
+
+Re-marked on 2026-12-11 (round 49). The proofs re-run: the edit suite
+(81 passed, 2 skipped), media-gen (635 passed, 7 skipped; the matte
+tests are offline) and scene-kit (102 passed, 6 skipped). Blender is
+not installed here, so no render was made. K01 to K12 keep their
+marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
 
 ## Rows
 
@@ -55,6 +71,10 @@ Built: 1 row. Partly built: 8. Not built: 3. Rows: 12.
   skills/compositor/playbooks/open-the-job.md,
   skills/compositor/frameworks/who-does-the-work.md,
   packages/edit/src/refuse-route.ts
+- Taught in: playbooks/when-not-to-composite.md (the rules and the least-work
+  order), playbooks/open-the-job.md (triage), frameworks/who-does-the-work.md
+  (bench, person or service); worked refusal in
+  examples/sahaab-declined-composite.md.
 - Gap: the suite names what it refuses; no blind decision trial.
 
 ### K02. Cut-out and matte quality
@@ -72,7 +92,10 @@ Built: 1 row. Partly built: 8. Not built: 3. Rows: 12.
   skills/compositor/frameworks/matte-quality.md,
   packages/media-gen/src/matte.ts,
   packages/media-gen/tests/matte.test.ts
-- Gap: the route runs; no measure of edge quality and no live run.
+- Taught in: playbooks/cut-out-a-subject.md (route, hair, glass, spill),
+  frameworks/matte-quality.md (edge numbers).
+- Gap: the route runs (the offline matte tests pass); the code holds
+  no measure of fringe, hole or chatter, and no live run was made.
 
 ### K03. A product in a scene: light, shadow, reflection
 
@@ -88,6 +111,9 @@ Built: 1 row. Partly built: 8. Not built: 3. Rows: 12.
 - Backed by: skills/compositor/playbooks/put-a-product-in-a-scene.md,
   skills/compositor/frameworks/light-shadow-reflection.md,
   skills/compositor/playbooks/relight-a-shot.md
+- Taught in: playbooks/put-a-product-in-a-scene.md,
+  frameworks/light-shadow-reflection.md, playbooks/relight-a-shot.md; worked
+  in examples/rimal-composite-pass.md.
 - Gap: the suite refuses relight and placement; a person does it.
 
 ### K04. Perspective, scale and lens
@@ -104,6 +130,8 @@ Built: 1 row. Partly built: 8. Not built: 3. Rows: 12.
 - Backed by: skills/compositor/frameworks/perspective-scale-and-lens.md,
   packages/scene-kit/src/render/cameras.ts,
   packages/scene-kit/tests/cameras.test.ts
+- Taught in: frameworks/perspective-scale-and-lens.md; placement steps in
+  playbooks/put-a-product-in-a-scene.md.
 - Gap: cameras are built for 3D scenes; no match on a live plate.
 
 ### K05. Grain, sharpness and colour match
@@ -121,6 +149,8 @@ Built: 1 row. Partly built: 8. Not built: 3. Rows: 12.
   packages/edit/src/look.ts,
   packages/edit/src/fix.ts,
   packages/edit/tests/colour.test.ts
+- Taught in: frameworks/grain-sharpness-and-colour-match.md; the numbers feed
+  checklists/pre-handoff.md.
 - Gap: measures and a match exist; no insert-to-plate match run.
 
 ### K06. Tracking and attaching graphics
@@ -138,6 +168,7 @@ Built: 1 row. Partly built: 8. Not built: 3. Rows: 12.
   skills/compositor/playbooks/graphics-over-film.md,
   packages/edit/src/plate-lock.ts,
   packages/edit/tests/plate-lock.test.ts
+- Taught in: playbooks/track-and-attach.md, playbooks/graphics-over-film.md.
 - Gap: none for a two-dimensional track. No depth or rotation track.
 
 ### K07. Clean-up and removal
@@ -152,6 +183,8 @@ Built: 1 row. Partly built: 8. Not built: 3. Rows: 12.
 - State: not built
 - Backed by: skills/compositor/playbooks/clean-up-and-remove.md,
   skills/compositor/frameworks/who-does-the-work.md
+- Taught in: playbooks/clean-up-and-remove.md; worked in
+  examples/daleel-composite-pass.md.
 - Gap: the suite refuses removal; only a delogo filter for flat marks.
 
 ### K08. Repairing generated faults
@@ -168,6 +201,8 @@ Built: 1 row. Partly built: 8. Not built: 3. Rows: 12.
   skills/compositor/playbooks/brief-enlarge-and-repair.md,
   packages/edit/tests/colour.test.ts,
   packages/finish/src/stabilise-apply.ts
+- Taught in: playbooks/repair-generated-faults.md; briefing in
+  playbooks/brief-enlarge-and-repair.md.
 - Gap: steady and denoise proved; warped parts are not repaired.
 
 ### K09. Enlargement and added frames
@@ -183,6 +218,8 @@ Built: 1 row. Partly built: 8. Not built: 3. Rows: 12.
 - State: not built
 - Backed by: skills/compositor/frameworks/enlargement-and-added-frames.md,
   skills/compositor/playbooks/enlarge-and-add-frames.md
+- Taught in: frameworks/enlargement-and-added-frames.md,
+  playbooks/enlarge-and-add-frames.md, playbooks/brief-enlarge-and-repair.md.
 - Gap: the suite refuses both; no engine here.
 
 ### K10. Alpha, colour and bit depth
@@ -198,7 +235,13 @@ Built: 1 row. Partly built: 8. Not built: 3. Rows: 12.
 - Backed by: skills/compositor/frameworks/alpha-colour-and-bit-depth.md,
   packages/edit/src/layers-check.ts,
   packages/edit/src/layers-studio.ts
-- Gap: the check exists; no two-tool read has been done.
+- Taught in: frameworks/alpha-colour-and-bit-depth.md; used in
+  playbooks/hand-off-to-nuke-and-after-effects.md and
+  playbooks/stills-pass.md.
+- Gap: `layers-check` tests words against the frame (safe area, size,
+  ground); it does not read an alpha mode. `layers-studio` writes
+  straight-alpha PNG sequences by construction. No EXR or 16-bit path
+  and no two-tool read.
 
 ### K11. Honest edits and the record
 
@@ -215,7 +258,11 @@ Built: 1 row. Partly built: 8. Not built: 3. Rows: 12.
   skills/compositor/frameworks/content-credentials-handback.md,
   skills/compositor/templates/composite-pass.md,
   packages/media-gen/src/provenance.ts
-- Gap: provenance is recorded; no signing, no credential check.
+- Taught in: frameworks/product-truth-and-honest-edits.md,
+  frameworks/content-credentials-handback.md, templates/composite-pass.md.
+- Gap: `provenance.ts` records that a file was made, by whom and at
+  what cost; there is no signing, no credential check and no
+  comparison of a composite with the product photograph.
 
 ### K12. Phone and encode test, and hand-off
 
@@ -232,4 +279,153 @@ Built: 1 row. Partly built: 8. Not built: 3. Rows: 12.
   skills/compositor/playbooks/accept-returned-work.md,
   skills/compositor/playbooks/hand-off-to-nuke-and-after-effects.md,
   packages/delivery-profiles/tests/check.test.ts
+- Taught in: frameworks/phone-and-encode-test.md,
+  playbooks/hand-off-to-nuke-and-after-effects.md,
+  playbooks/accept-returned-work.md, playbooks/brief-the-desk.md.
 - Gap: the file check is built; no round trip with a desk tool.
+
+## Rows added in round 49
+
+What a senior compositor in a UAE agency owns that the first twelve
+rows did not hold: Arabic lockups over film, safe zones, the real
+product checked by the machine, filmed keying, 3D and motion graphics,
+what a cut-out costs and where it runs, and a check with no person.
+
+### K13. Arabic and bilingual lockups over film
+
+- Mastery: an Arabic or mixed-script logo lockup or price card sits on
+  a plate with shaping, order and digits intact and a readable ground.
+- Proof task: composite six lockups over six plates and read each frame
+  back.
+- Measured by: `arabic-check` read-back and the layers check.
+- Pass line: 9 of 10 words read back at 32 px; 0 cards refused for
+  size, ground or frame. Reference: the Unicode Arabic shaping rules
+  and the platforms' safe-area pages.
+- State: partly built
+- Backed by: skills/compositor/uae.md,
+  skills/compositor/playbooks/graphics-over-film.md,
+  packages/arabic-check/src/readback.ts,
+  packages/edit/src/layers-check.ts
+- Taught in: uae.md (Arabic and mixed-script lockups),
+  playbooks/graphics-over-film.md, frameworks/phone-and-encode-test.md.
+- Gap: `arabic-check` reads text it renders; no step reads a composited
+  frame. The OCR tests skip here (no language data).
+
+### K14. Safe zones and platform interface overlap
+
+- Mastery: graphics and products sit clear of each platform's
+  interface, per ratio, and the gap is checked.
+- Proof task: place a product picture on three ratios and run the
+  checks.
+- Measured by: the layers check and the profile checker.
+- Pass line: 0 graphics outside the safe area on 3 of 3 ratios.
+  Reference: the platforms' published safe-zone pages.
+- State: partly built
+- Backed by: skills/compositor/frameworks/phone-and-encode-test.md,
+  packages/edit/src/layers-check.ts,
+  packages/delivery-profiles/src/check.ts
+- Taught in: frameworks/phone-and-encode-test.md (safe areas per ratio),
+  playbooks/graphics-over-film.md.
+- Gap: the profile checker lists `safeZone` as not measured; only
+  words are checked, not a product picture.
+
+### K15. The product checked against its photograph by machine
+
+- Mastery: a composited product is compared with its supplied
+  photograph for shape, label and colour without a person, and a
+  difference blocks the piece.
+- Proof task: composite three products, compare each frame with its
+  photograph and seed one wrong label.
+- Measured by: a delta E and edge-strength comparison and the viewer
+  question "is the product drawn the same in every frame".
+- Pass line: 3 of 3 true products pass; the seeded wrong label is
+  refused. Reference: a published product-photography colour guide
+  and the marketplace image rules.
+- State: not built
+- Backed by: skills/compositor/frameworks/product-truth-and-honest-edits.md,
+  packages/finish/src/picture-check.ts,
+  packages/viewer-frames/src/questions.ts
+- Taught in: frameworks/product-truth-and-honest-edits.md (colour-difference
+  limit, label against artwork), checklists/review-check.md.
+- Gap: delta E and edge checks exist for stills encodes only; nothing
+  compares a composite with a photograph. Size M.
+
+### K16. Motion graphics and 3D product shots
+
+- Mastery: a turntable, a gem or tower scene, a title in 3D or a
+  camera move built in a scripted scene, rendered at the profile size.
+- Proof task: render a turntable, a tower title with Arabic letters
+  and a packshot orbit, and read the job numbers.
+- Measured by: the Blender job tests and the scene-kit tests.
+- Pass line: a whole turn over a whole number of frames; 4K refused
+  unless asked; a title with no Arabic letters refused. Reference:
+  the Blender and OpenColorIO documentation.
+- State: partly built
+- Backed by: skills/compositor/playbooks/put-a-product-in-a-scene.md,
+  packages/edit/src/blender-tpl-turntable.ts,
+  packages/edit/src/blender-tpl-tower.ts,
+  packages/edit/tests/blender-tpl.test.ts,
+  packages/scene-kit/tests/cameras.test.ts
+- Taught in: playbooks/turntable-and-3d-jobs.md (turntable, tower
+  reveal with an Arabic title, packshot orbit), tools.md (the Blender
+  jobs) and playbooks/put-a-product-in-a-scene.md.
+- Gap: the job tests pass without Blender (it is not installed here,
+  and the tests say so); no render has been made or looked at.
+
+### K17. Where a cut-out runs and what it costs
+
+- Mastery: a still is cut out on the CPU, a film on a rented GPU only
+  when the CPU is too slow, with the price known before the job and
+  the host's yes before a client's film leaves.
+- Proof task: route three stills and two films and read the place, the
+  price and the stop.
+- Measured by: the matte tests.
+- Pass line: every job names its place and cost; a film that leaves for
+  RunPod waits for the host; an unmeasured film is refused. Reference:
+  RunPod's published pricing and endpoint pages, read on a dated page.
+- State: built
+- Backed by: skills/compositor/playbooks/cut-out-a-subject.md,
+  packages/media-gen/src/matte-policy.ts,
+  packages/media-gen/src/matte-runpod.ts,
+  packages/media-gen/tests/matte.test.ts
+- Taught in: playbooks/where-a-cut-out-runs.md (the CPU or rented-GPU
+  routing, the dated price, the host's yes), cut-out-a-subject.md.
+- Gap: none for the routing and cost rules. The live matte test is
+  skipped, so no real cut-out was bought.
+
+### K18. Keying and roto of filmed footage
+
+- Mastery: a subject lifted from green screen or by roto with clean
+  hair, spill and motion blur, held across every frame.
+- Proof task: key three green-screen clips and roto one handheld clip.
+- Measured by: a matte-quality measure and the viewer.
+- Pass line: 0 fringes or holes at 200 per cent; no chatter over 3
+  frames. Reference: public keying and roto tutorials.
+- State: not built
+- Backed by: skills/compositor/frameworks/matte-quality.md,
+  packages/media-gen/src/matte.ts
+- Taught in: playbooks/cut-out-a-subject.md (spill) and
+  frameworks/matte-quality.md; keying a green screen is thin and the hand roto
+  is briefed in playbooks/brief-the-desk.md.
+- Gap: the matte route cuts out subjects by model; no keyer, no spill
+  step and no edge measure. Size L.
+
+### K19. The composite check that runs with no person
+
+- Mastery: every composite is read by the machine checks and the model
+  viewer before hand-back, and a failed question blocks it.
+- Proof task: run the layers check, the profile check and the viewer's
+  product and words questions on three composites.
+- Measured by: the layers check, the profile checker and viewer-frames.
+- Pass line: every check returns; a failure blocks the hand-back; the
+  record says "checked by automated readers". Reference:
+  `docs/standards/automated-review.md`.
+- State: partly built
+- Backed by: skills/compositor/templates/composite-pass.md,
+  packages/edit/src/layers-check.ts,
+  packages/viewer-frames/src/questions.ts,
+  packages/delivery-profiles/src/check.ts
+- Taught in: checklists/review-check.md, checklists/pre-handoff.md,
+  playbooks/accept-returned-work.md, templates/composite-pass.md.
+- Gap: the parts exist; nothing joins them into one blocking gate and
+  the viewer needs the key (4eg).

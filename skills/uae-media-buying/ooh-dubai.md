@@ -31,7 +31,8 @@ Dubai. Permits and content rules: see
 What it means for a buyer: the stock is moving from static to
 digital through 2026 and 2027; a rate card or a site list older than
 one tender round can be wrong. Confirm each asset's current type,
-holder and rate in writing [S5][S24].
+holder and rate in writing [S5][S24]. An asset not confirmed in
+writing is left out of the plan (the safe default).
 
 ## Formats
 
@@ -98,5 +99,5 @@ holder and rate in writing [S5][S24].
 - Was the control region truly comparable? See
   [measurement](measurement.md).
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

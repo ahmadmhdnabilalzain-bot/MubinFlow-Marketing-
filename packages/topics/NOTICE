@@ -1,0 +1,8 @@
+This package calls BERTopic (https://github.com/MaartenGr/BERTopic),
+copyright Maarten Grootendorst, licensed under the MIT licence, and
+datasketch (https://github.com/ekzhu/datasketch), copyright Eric Zhu,
+licensed under the MIT licence. Both are installed from PyPI at the
+versions pinned in py/requirements.txt; none of their source is copied
+here. The embedding model is intfloat/multilingual-e5-small, whose
+weights are licensed MIT (model card checked when this package was
+written). The job code in py/ is our own.

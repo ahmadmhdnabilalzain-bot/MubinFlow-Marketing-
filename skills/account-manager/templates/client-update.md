@@ -19,7 +19,9 @@ fewer. Process: [Weekly update](../playbooks/weekly-meeting.md).
 
 ## Headline
 One sentence: position against the goal and the one thing the client must
-know. A senior reads this alone and knows if the week is on track.
+know. A senior reads this alone and knows if the week is on track. For a
+phone, add the first line in both languages: [bilingual memo](
+../frameworks/bilingual-memo.md), "First line for a phone".
 
 ## Meeting
 Date (YYYY-MM-DD) and length in minutes; attendees as agent ids or named
@@ -61,3 +63,22 @@ Rules (outside the block):
 - Use the client's language; add an Arabic summary of the headline and decisions
   when the key reader prefers Arabic.
 - No internal debate and no blame; link to the project tool.
+
+## Variant: integrated weekly status, several workstreams
+
+One page for a programme with several workstreams. Send on the
+weekly slot; the headline names the programme state and the one
+decision needed. One line per workstream:
+
+    | Stream | Owner | RAG | This week | Next | Decision needed |
+    |---|---|---|---|---|---|
+    | Social | name | green | one line | date | none |
+    | Paid | name | amber | one line | date | question, by date |
+    | Film | name | red | permit unmet | date | by date |
+
+Rules: RAG is green (on plan), amber (a date or gate at risk with a
+recovery plan), red (a date or gate will be missed, or an approval is
+unmet). A stream with no news says so. Each line names the approver
+for that stream. Below the table: money position (spent, committed,
+open), approvals due this week, risks. Never claim that anything is
+compliant or approved unless the approver's reference is on file.

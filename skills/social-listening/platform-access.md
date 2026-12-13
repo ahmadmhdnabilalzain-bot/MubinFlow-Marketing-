@@ -52,7 +52,7 @@ file records what was read.
 
 State these gaps in every report ([reading results](reading-results.md)).
 
-## Questions to put to a vendor (a person sends them)
+## Questions to put to a vendor (the client sends them)
 
 1. Which sources and languages are collected for the UAE, and since
    when? 2. Which Meta and TikTok content do you hold, under what
@@ -62,7 +62,7 @@ State these gaps in every report ([reading results](reading-results.md)).
    far back can I search? 6. What changed in the last 12 months?
 
 Write the answers in the query log. Do not send these yourself;
-contacting a vendor is a person's act.
+contacting a vendor is the client's act (release level, LEDGER 4a).
 
 ## Owned data is the best source
 

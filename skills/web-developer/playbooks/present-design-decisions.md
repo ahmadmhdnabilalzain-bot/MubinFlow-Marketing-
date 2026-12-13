@@ -10,9 +10,9 @@ brief and goals, budget and timeline.
 **Output**: a short decision deck or note (one page per decision) and
 a written record of what the client chose.
 
-The agent prepares the material and the words. A person from the
-agency presents live and takes the room; the agent cannot attend a
-meeting. Say that in the plan. [judgment]
+The agent prepares the material and the words. The agent cannot attend a
+meeting, so the decisions go to the client in writing and the client
+runs any live session. Say that in the plan. [judgment]
 
 ## Steps
 

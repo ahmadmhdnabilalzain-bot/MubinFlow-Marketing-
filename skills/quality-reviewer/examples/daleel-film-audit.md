@@ -50,7 +50,7 @@ visit before summer" 0.7. Set beside the brief's case; I rule on none.
 - Words: captions equal the timed transcript. The price caption
   reads "ابتداءً من 290 درهماً" (from AED 290) with no period; the
   approved line is "ابتداءً من 290 درهماً للزيارة الواحدة" (from AED 290
-  a visit). Fail. Arabic lettering: `person to confirm`, the Arabic
+  a visit). Fail. Arabic lettering: `automated check`, the Arabic
   editor.
 - End: the last frame holds offer and phone number for 0.8 s; the
   viewer finds the end caption hard to read.
@@ -78,7 +78,7 @@ Stands: the opening, the three shots and their ranges, the voice.
 Re-review scope: the export's loudness and the last four seconds.
 
 ## Held items
-- Arabic lettering of all captions: person (Arabic editor); blocks
+- Arabic lettering of all captions: machine read-back and reader panel; blocks
   the creative director's sign-off.
 - The creative director's scoring waits for a re-run of the viewer on
   v3.

@@ -119,3 +119,35 @@ choices against fatigue. TikTok Spark Ads pages were read in full on
 2026-12-10. The Meta partnership-ad permission claim could not be opened
 (login wall) and is tagged unverified; read it on a first real job. No
 market rate for creative pricing was sourced.
+
+## Finishing pass (round 58)
+
+Checked by automated readers and the pack's own checkers; no person
+checked anything here.
+
+- Router: every one of the 73 files is reachable from `SKILL.md`, and
+  no link in it is dead. Nothing was removed, because no newer
+  judgement file covers another in this pack.
+- The first section's counts are out of date: the pack now holds 16
+  playbooks, 38 frameworks, 4 templates, 5 examples, 6 checklists, 94
+  sources and 24 eval files. The coverage maps above stay correct for
+  what they list.
+- Sources: all 94 are cited by at least one file; none was removed.
+- Skill matrix `skill-matrix-creative-director.md` rewritten with a
+  "Taught in" field on each of its 18 rows; state marks unchanged.
+  Round 59: split in two files under 300 lines, rows CD01 to CD09
+  and CD10 to CD18 (`creative-director-matrix-part-2.md`), linked.
+- Checks run: validate-pack PASS (73 files, 8871 lines), check-lines
+  and the tool tests, see the round report.
+- Left as found: `frameworks/freelancers-studios-talent.md` says
+  "a person signs" a talent form; that is a signature on a contract,
+  not a check, and is reported rather than changed.
+
+## Round 59: person lines (4er, LEDGER 4a)
+
+- Agency-side person reads, checks and confirmations now name the
+  automated reader, the 4er Arabic checks or the compliance pack.
+- Release stays a release rule: the client releases (release level,
+  LEDGER 4a); nothing became automatic.
+- The talent-form signature (a contract) and the client's own
+  approvals stay.

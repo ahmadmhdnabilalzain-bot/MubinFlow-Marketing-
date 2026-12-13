@@ -54,7 +54,7 @@ the compliance pack on electronic marketing and data protection.
 9. Cost cap: on WhatsApp count messages per chat; two business
    messages for a first answer is the target. Done when the funnel's
    cost per chat is computed. [S18][S19]
-10. Test before live: a person tests every keyword, spelling and the
+10. Test before live: an automated run tests every keyword, spelling and the
     opt-out, in both languages, on a test account, and signs the
     spec. Safe stop is written in the spec.
 

@@ -59,6 +59,19 @@ steps add weeks (see [UAE angle](../uae.md)).
 5. Day 45: Operations holds that work; you call the signer.
 6. Day 60: counsel letter; consider terminating per contract.
 
+## Fee receivable at net 90
+
+Fees invoiced monthly and paid d days after the invoice leave unpaid,
+at any time, the fee of d / 30 months. Formula:
+**receivable = annual fee / 12 x d / 30**; add the days the agency
+takes to invoice to d. Method: compare it with cash in the bank and
+with a third of a year's fee. Worked: AED 1,260,000 a year is
+105,000 a month; net 90 leaves 3 x 105,000, AED 315,000 unpaid;
+net 60, AED 210,000; net 30, AED 105,000. Financing 315,000 at 8%
+costs AED 25,200 a year. Offer net 30, or a month in advance, or
+price the cost into a new sheet. A fee paid in advance leaves nothing
+unpaid.
+
 ## Pass-through and float
 
 Never fund media from agency cash. A client who pays late on media is

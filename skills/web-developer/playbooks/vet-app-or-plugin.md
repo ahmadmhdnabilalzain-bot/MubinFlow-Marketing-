@@ -24,7 +24,7 @@ kept in the change log.
      a year old. [judgment]
    - Shopify: the Built for Shopify badge shows the app met criteria on
      safety, performance, ease of use and usefulness, reviewed
-     yearly. [S84] Read reviews from stores in the Gulf for support
+     yearly. [S84] Read reviews from stores in the UAE for support
      response and Arabic.
 3. **Check data.** What personal data does it collect, where is it
    sent, can it be switched off? Ask the compliance owner via the

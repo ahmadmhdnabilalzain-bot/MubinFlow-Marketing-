@@ -1,6 +1,6 @@
 import { GULF_FIXED, GULF_WEEKS } from "./gulf-calendar-data";
 import type { GulfCountry, GulfFixed } from "./gulf-calendar-data";
-import { gulfAddDays, gulfDayNumber, gulfIsoOf, gulfWeekday }
+import { gulfAddDays, gulfDayNumber, gulfIsoOf }
   from "./gulf-calendar-dates";
 import { gulfMovingDates } from "./gulf-calendar-moving";
 import type { GulfAnnouncement, GulfMovingCode, GulfMovingDate }
@@ -41,15 +41,11 @@ export function gulfWeekendOn(c: GulfCountry, iso: string): readonly number[] {
 const add = (m: Map<string, GulfMark[]>, d: string, k: GulfMark) =>
   m.set(d, [...(m.get(d) ?? []), k]);
 
-/** A fixed holiday's days; a Saudi weekend day moves by the civil rule. */
-function fixedDays(c: GulfCountry, f: GulfFixed, year: number): string[] {
+/** A fixed holiday's days. A holiday on a weekend is not moved (Cabinet
+ * Resolution 27 of 2024, article 3). */
+function fixedDays(f: GulfFixed, year: number): string[] {
   const first = gulfIsoOf(Date.UTC(year, f.month - 1, f.day) / 86_400_000);
-  return Array.from({ length: f.days }, (_, i) => {
-    const d = gulfAddDays(first, i)!;
-    const wd = gulfWeekday(d)!;
-    if (!f.compensate || !gulfWeekendOn(c, d).includes(wd)) return d;
-    return gulfAddDays(d, wd === 5 ? -1 : 1)!;
-  });
+  return Array.from({ length: f.days }, (_, i) => gulfAddDays(first, i)!);
 }
 
 /** Build the marks of a span: fixed days, moving days, and the days the
@@ -66,7 +62,7 @@ export function gulfIndex(country: GulfCountry, from: string, to: string,
   for (let y = y0 - 1; y <= y1 + 1; y++) {
     for (const f of GULF_FIXED.filter((x) => x.country === country
       && x.holiday)) {
-      for (const d of fixedDays(country, f, y)) {
+      for (const d of fixedDays(f, y)) {
         add(marks, d, { id: f.id, name: f.name, certain: true,
           expected: true, status: "fixed" });
       }

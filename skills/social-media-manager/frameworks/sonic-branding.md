@@ -49,8 +49,8 @@ the next video from it.
 1. Mood from the brief; tempo from the cut (the editor's beat grid).
 2. Pick from the cleared list first; a new track enters the list only
    with its licence on file.
-3. Voice-over: the agent cannot hear a file; a person checks pace,
-   pronunciation of names and Arabic dialect, and loudness (see the
+3. Voice-over: the agent cannot hear a file; the speech-to-text read-back checks
+  pace, names and Arabic dialect, and loudness is measured (see the
    sound-designer pack). Write "not checked" where not heard.
 4. Synthetic voices: use the app's voice tools only where permitted,
    label as AI where required [S77][S43], and never clone a person's

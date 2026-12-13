@@ -15,19 +15,19 @@ the exercises, the answer keys and the review notes, and it marks
 trainees' written work against the checklists. A person delivers any
 live session and sits beside a trainee. The agent says so in the plan
 and names the person. For hiring and a person's performance review,
-the managing director owns the decision; the agent supplies the
+the client owns the decision; the agent supplies the
 criteria and evidence.
 
 ## 1. Team: the 90-day ramp for a junior
 
-Four levels. A level is reached when a named reviewer has seen the
-evidence, not after a time [judgment].
+Four levels. A level is reached when the automated checks have passed on
+the evidence, not after a time [judgment].
 
 - Level 1, read and shadow (weeks 1 to 2): reads the pack's playbooks
   in the order lifecycle map, consent, deliverability, email campaign;
   watches two releases; reproduces a pre-send checklist on a past send
   with the answers hidden. Evidence: the checklist matches the
-  reviewer's on 90 per cent of lines.
+  answer key's on 90 per cent of lines.
 - Level 2, build in draft (weeks 3 to 6): builds a campaign in a test
   workspace from a `email-campaign` sheet; finds five seeded faults
   (a wrong audience, a missing fallback, a staging link, a missing
@@ -37,10 +37,10 @@ evidence, not after a time [judgment].
   Evidence: three sends in a row with no sign-off rejection.
 - Level 4, run (week 11 onward): runs a client's flows day to day,
   reads the weekly numbers and writes the monthly `lifecycle-report`.
-  Releases only inside a standing release; one-off sends still go to
-  a person.
+  Releases only inside a standing release; one-off sends still wait for
+  the client's release.
 
-Coaching method, each week: the mentor reviews one real piece of work
+Coaching method, each week: the agent marks one real piece of work
 with the sign-off checklist, names the one fault that matters most
 and shows the rule behind it; the junior fixes it and writes the rule
 in their own words in the near-miss log. One fault a week: more than
@@ -64,7 +64,7 @@ Each session ends with an exercise: the operator finds seeded faults in
 a prepared sheet (five of eight must be found). Record who attended,
 what they passed and the date; ask each to acknowledge the one-page
 rules in writing. Give one page in Arabic and English: consent,
-hours (09:00 to 18:00 Gulf time for promotions, working rule),
+hours (09:00 to 18:00 UAE time for promotions, working rule),
 unsubscribe at once, the pause button, who to call.
 Re-test after 90 days with a new set of seeded faults.
 
@@ -127,5 +127,5 @@ review calendar set.
 - Rules in the agency's head, not on the client's page.
 - A mentor who fixes the work instead of the habit.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

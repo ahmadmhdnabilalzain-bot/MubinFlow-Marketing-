@@ -1,7 +1,7 @@
 # Framework: Braze and MoEngage set-up, as a person's spec
 
 Verified: 2026-12-10. Both are enterprise customer-engagement platforms
-sold through a sales team and an onboarding manager; they suit a Gulf
+sold through a sales team and an onboarding manager; they suit a UAE
 retailer, bank or telecom with an app and a data team, not a client
 with 2,000 contacts. Re-read the cited page before writing a spec.
 Push, in-app messages and app retention are in the
@@ -16,7 +16,7 @@ Recommend only when all hold [judgment]: an app or site with event
 data streaming in; at least four channels in use; a person to own the
 platform full time; budget for the licence and a partner. Otherwise
 use [Klaviyo or Mailchimp](platform-klaviyo-mailchimp.md) or the CRMs
-in [CRM platforms](crm-platforms-gulf.md).
+in [CRM platforms](crm-platforms-uae.md).
 
 ## 2. Data residency: the first question
 
@@ -29,10 +29,10 @@ in [CRM platforms](crm-platforms-gulf.md).
   be moved to another data centre; sign up in the right one first
   [S108]. Every API call must use the host of the account's data
   centre [S108].
-- So a client whose contract demands UAE-hosted data cannot have
-  either. Say so in writing before any trial starts, and route the
-  legal question to a person
-  ([compliance](../../compliance/SKILL.md) data-protection file).
+- So a client whose contract demands UAE-hosted data cannot have either. Say so
+  in writing before any trial starts, and leave the claim out and ask the client
+  for their lawyer's written answer ([compliance](../../compliance/SKILL.md)
+  data-protection file).
 
 ## 3. Braze spec
 
@@ -78,8 +78,8 @@ Journeys and sending
 Identity and data
 - Pick the data centre first (section 2). A workspace per brand.
   Attributes for the WhatsApp number and the opt-in status are set in
-  channel settings; the number format must be +971 with no spaces so
-  the provider accepts it [S111].
+  channel settings; the number format must be E.164 (+971 for a UAE
+  number, no spaces) so the provider accepts it [S111].
 - API limits per workspace [S109]: track user 10,000 user updates a
   minute; track event 30,000 events a minute; bulk import 60,000 users
   and 60,000 events a minute; file-import trigger once every five
@@ -127,5 +127,5 @@ and the review date.
 - Using frequency capping where the real fault is send size.
 - Expecting a 30-day SMS cap in a tool limited to seven days.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

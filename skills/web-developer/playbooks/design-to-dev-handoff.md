@@ -68,9 +68,9 @@ owner. [judgment]
 
 - Figma Dev Mode shows a developer measurements, code snippets and
   statuses; the agent cannot open Figma, so it writes the same facts
-  in the spec and reads what a person exports. [S198]
+  in the spec and reads what the client exports. [S198]
 - It reviews staging with `site_look` and `site_speed`; it cannot type
-  into a form, so a person runs the form test.
+  into a form, so `packages/task-visitor` runs the form test on staging.
 
 ## Failure modes
 

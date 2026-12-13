@@ -28,7 +28,7 @@ evidence.
 4. **No beat that depends on sound alone.** A joke, a sting, an effect or
    a music mood that carries the beat has a visual equivalent (a reaction,
    a graphic, a text beat) or is cut. Judge each beat from frames and the
-   transcript; whether the muted result reads is `viewer-or-person`.
+   transcript; whether the muted result reads is `viewer-or-check`.
 5. **Reading time.** Every text holds for its reading time
    (rhythm-by-format.md) and never sits under the platform interface
    (platform-specs).

@@ -64,8 +64,8 @@ brief; read the result.
   editing transcripts by API is Enterprise only. [S24] Dubbing needs
   the speaker's consent (see
   [sound rights](frameworks/sound-rights-and-consent.md)).
-- The adapter calls none of these yet (shared-pack gap); a person
-  runs them in the app, or a signed plan line adds them. Judge the
+- The adapter calls none of these yet (shared-pack gap); the app
+  is run by the client's own user, or a signed plan line adds them. Judge the
   output, never ship it raw: transcript check, fault table, the attested-usage
   voice test ([sheet](playbooks/native-listener-test.md)).
 - Other tools and hand-over lines: [tool map](frameworks/daw-and-tool-map.md).
@@ -77,7 +77,8 @@ brief; read the result.
   click) with a seed; placement from events; a beat grid and a beat
   finder; a mix plan with duck, low cut, fades, limiter and two
   loudness passes. [research note `docs/research/s3-sound.md`]
-- Limits: no cue or mix has been heard by a person; the finder was
+- Limits: no cue or mix has been heard; the read-back is
+  `packages/audio-check`; the finder was
   tested on click tracks; ducking is a gain curve, not a side-chain;
   FFmpeg 6.1 is assumed.
 

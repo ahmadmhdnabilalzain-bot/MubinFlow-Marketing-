@@ -166,22 +166,13 @@ language; often directories, publishers and marketplaces.
 
 File: playbooks/competitive-gap-analysis.md
 
-### Q21
-What is the default structure for a UAE-led brand adding a Saudi version, and
-when do hreflang codes get a region?
-
-Expected: One domain with folders by market and language; language-only codes
-until the Saudi pages genuinely differ; region alone is invalid.
-
-File: frameworks/gcc-multi-country-seo.md
-
 ### Q22
-When does a country version deserve its own URLs?
+When does a language version deserve its own URL?
 
-Expected: When something real differs: price and currency, delivery, legal
-terms, licence, stock or local proof.
+Expected: Always: each language version needs its own URL, and the page
+language is judged from visible content.
 
-File: frameworks/gcc-multi-country-seo.md
+File: playbooks/multilingual-seo.md
 
 ### Q23
 What are the Business Profile API limits that matter for bulk edits?

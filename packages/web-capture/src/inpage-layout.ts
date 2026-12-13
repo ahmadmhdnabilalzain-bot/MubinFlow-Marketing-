@@ -123,7 +123,11 @@ export function holdFixed(): number {
   for (const e of Array.from(document.querySelectorAll<HTMLElement>("*"))) {
     const s = getComputedStyle(e).position;
     if (s !== "fixed" && s !== "sticky") continue;
-    const low = e.getBoundingClientRect().top > innerHeight / 2;
+    const box = e.getBoundingClientRect();
+    // A tall sticky part is a pinned scene: making it plain would
+    // fold the page up, so it stays as it is.
+    if (s === "sticky" && box.height > innerHeight * 0.5) continue;
+    const low = box.top > innerHeight / 2;
     w.__held.push([e, e.style.cssText, s]);
     if (low && s === "fixed") e.style.setProperty("visibility", "hidden",
       "important");

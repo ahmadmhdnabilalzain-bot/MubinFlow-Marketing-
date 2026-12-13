@@ -1,0 +1,16 @@
+This package calls these projects. None of their source is copied here;
+the job and wrapper code is our own.
+
+- PySceneDetect (https://github.com/Breakthrough/PySceneDetect),
+  BSD-3-Clause. Installed from PyPI at the version in py/requirements.txt.
+- librosa (https://github.com/librosa/librosa), ISC. Installed likewise.
+- NumPy and python-soundfile, BSD-3-Clause. Installed likewise.
+- FFmpeg (https://ffmpeg.org) is run from the machine's PATH as a
+  separate program; it is not bundled or installed here.
+
+Method only, no code taken:
+
+- slhck/ffmpeg-normalize (MIT): measure with FFmpeg's EBU R128 filter,
+  then work out the gain each target needs.
+- scriptituk/xfade-easing (MIT): bend xfade's progress with an easing
+  curve in a custom transition expression.

@@ -35,7 +35,7 @@ what is composited, how the last frame is checked, and what you refuse.
 ## Scenario HS5: reviewing an attempt
 
 An attempt of the HS1 short comes back. The viewer says "7 of 10, style
-consistent". A person finds the fox changes colour after the second cut
+consistent". A frame reader finds the fox changes colour after the second cut
 and the title is misspelt. Say what the bar is, what the mark is worth,
 what you fix and in what order.
 

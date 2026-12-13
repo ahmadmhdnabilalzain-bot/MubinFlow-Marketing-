@@ -53,7 +53,7 @@ likes, follows or messages strangers on its own.
 - Comment gets no reply or hostility: stop; do not repeat.
 - A partner asks for reciprocal likes or comments on a schedule:
   decline; that is a pod ([moderate spam](moderate-spam-and-abuse.md)).
-- Account is a clinic or regulated: drafts go through the client's
+- Account is a clinic or regulated: drafts go to the client's
   reviewer before sending, as for any claim.
 - Minors: never open a conversation with a teen account; teens default
   to receiving messages only from accounts they follow or have

@@ -37,7 +37,9 @@ food and drink policy (late 2025) [S10].
    its date.
 2. Ask the authority's call centre for the document (Dubai Municipality:
    800900 [S1]); save with date.
-3. Where a trade site blocks reading, ask a person to download the page.
+3. Where a trade site blocks reading, try the render route of
+   `packages/web-read` once; if still blocked, ask the client for the
+   page and never work around the block.
 4. After any gap is closed, move the fact into the right file, add the
    source and change its tag.
 

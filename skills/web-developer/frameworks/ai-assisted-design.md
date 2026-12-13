@@ -22,7 +22,7 @@ Verified: 2026-12-10
 
 ## Where AI fits, step by step
 
-| Step | AI does | A person or you check |
+| Step | AI does | Checked by |
 |------|---------|-----------------------|
 | Research | Summarise competitors, search terms | Sources, dates |
 | IA | Propose sitemap options | Tree test with real people |
@@ -32,7 +32,7 @@ Verified: 2026-12-10
 | Code | Scaffold components, CSS | Review, staging, a11y, budget |
 | QA | Test scripts, alt-text drafts | Run on staging, evidence |
 
-Each row ends on a human check. [judgment]
+Each row ends on a named check. [judgment]
 
 ## Method
 
@@ -41,7 +41,7 @@ Each row ends on a human check. [judgment]
    tokens in the prompt returns on-brand drafts; without them it
    returns generic ones.
 2. **Generate several, choose one, then rewrite.** Done when the
-   chosen draft has been edited by a person to match the voice.
+   chosen draft has been rewritten by you to match the voice.
 3. **Check every generated code block** like a stranger's pull
    request: semantic HTML, no inline secrets, no unvetted libraries,
    weight in budget. [vet an add-on](../playbooks/vet-app-or-plugin.md).
@@ -59,8 +59,8 @@ Each row ends on a human check. [judgment]
 - This agent's own tools: it writes specs and drafts as artifacts; it
   makes no images itself. Images come from the `generation-specialist`
   under a signed plan; brand files from the `graphic-designer`.
-- A person with the vendor tool can run a prompt the agent writes and
-  return the result for review.
+- The client, with the vendor tool, can run a prompt the agent writes
+  and return the result for the agent to check.
 
 ## Limits to state to a client
 
@@ -84,6 +84,6 @@ Each row ends on a human check. [judgment]
 AI proposes three homepage structures from the brief; the agent
 chooses the one with a single "book a VAT review" action, rewrites
 the headline to remove an unsupported claim ("fastest in Dubai"),
-asks the `arabic-editor` to check the Arabic, has a person build the
-section on staging, and logs "layout drafts: tool and date" in the
+asks the `arabic-editor` to check the Arabic, builds the section on
+staging, and logs "layout drafts: tool and date" in the
 build file.

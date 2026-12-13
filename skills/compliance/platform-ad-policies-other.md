@@ -38,8 +38,7 @@ Financial services
 - Ads may run if the advertiser complies with relevant law, holds a
   licence from local or regional authorities, and restricts the
   audience to 18 and over [S103].
-- UAE entry: grouped with Bangladesh, Oman, Qatar, Saudi Arabia and
-  South Africa: allowed on those conditions. Crypto ads need a trade
+- UAE entry: allowed on those conditions. Crypto ads need a trade
   licence that permits "financial virtual business" [S103].
 - Crypto exchange and custodial wallet ads often need a TikTok sales
   representative and an application [S103].
@@ -50,7 +49,7 @@ Financial services
   representative before building a campaign [judgment].
 
 Healthcare, pharmaceuticals, cosmetics
-- UAE entry (with Qatar and South Africa): OTC medicines, devices,
+- UAE entry: OTC medicines, devices,
   supplements, clinics, institutions and pharmacies may be allowed
   with approvals and 18+ targeting. Contraceptives and medical claims
   are not allowed [S104].
@@ -71,7 +70,7 @@ Alcohol and gambling
   lists no UAE entry [unverified for the UAE].
 - Gambling page (December 2026): allowed only in specified markets
   with TikTok certification; the market table was not on the text read.
-  UAE position: [unverified]. Treat as not allowed until a person
+  UAE position: [unverified]. Treat as not allowed until the client in writing
   confirms with TikTok in writing.
 - UAE law restricts both; see the alcohol and gaming files.
 
@@ -87,7 +86,7 @@ Branded content and disclosure
 - If TikTok notifies you of undisclosed branded content, answer within
   24 hours or the video loses For You eligibility; only the original
   poster can appeal [S102].
-- UAE and Saudi: trailers for films, shows and games are restricted to
+- UAE: trailers for films, shows and games are restricted to
   18+ whatever their rating; food and drink content must respect local
   culture and religious restrictions. TikTok's "Branded content policy
   country specific requirements" page, dated November 2025, was
@@ -186,5 +185,5 @@ Tharwa Advisory on LinkedIn: tax advice is not a restricted category
 on the page read, but any investment content falls under financial
 services [S106]. Keep to education, no promised outcome.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

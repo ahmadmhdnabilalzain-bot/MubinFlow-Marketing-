@@ -3,7 +3,7 @@
 ## When to use
 
 Drafted by you when a level 3 or 4 incident opens; the Account Manager
-changes it, the client approves, a person posts it. You never post it
+changes it, the client approves and posts it. You never post it
 alone and you never write the cause. It is one statement used in one
 voice ([comment crisis](../playbooks/run-a-comment-crisis.md)).
 
@@ -28,6 +28,10 @@ voice ([comment crisis](../playbooks/run-a-comment-crisis.md)).
 4. When we will update: "We will update this post by <time> <date>."
 
 ## Arabic (same four sentences, read by the Arabic Editor)
+
+Marked unreviewed until read. Unreviewed Arabic is a draft and is never
+posted, at night or in the day; at night only the approved Arabic line
+posts (incident run sheet, rule 10).
 
 ## Do not include
 

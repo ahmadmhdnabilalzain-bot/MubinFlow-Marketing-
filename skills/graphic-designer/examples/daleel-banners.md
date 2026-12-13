@@ -25,6 +25,19 @@
 - Thumb-stop device: a number (45 C, then the price), because the
   audience is price-aware home owners.
 
+### Choice note
+
+- Idea: the heat is the problem and the price is the relief, so 45 C
+  arrives first and the offer second.
+- Routes considered: a thermometer figure with the price (built), a
+  product shot of a technician at work (built), a family at home (not
+  built; no photo of a customer's home).
+- Pick and runner-up: the figure then the price; the technician shot
+  was the runner-up, held for the larger sizes. Studied files opened:
+  studied social.
+- Default left: the smiling technician with a unit, struck because it
+  could be any servicing firm with the logo changed.
+
 ## Attention case
 
 The case is in the `creative-brief`; this document adds its own part.

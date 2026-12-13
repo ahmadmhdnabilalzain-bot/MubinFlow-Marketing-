@@ -28,11 +28,23 @@ a time; a gap is written as "not known".
 - [ ] Personal data exposed to others: yes / no
 - [ ] Fault class named with evidence
 
+## Personal data in the wrong message
+
+- [ ] Sync or import jobs stopped on their schedule, not re-run
+- [ ] Profile snapshot taken before any repair
+- [ ] Recipient export joined on profile key: affected ____ of ____;
+      unaffected group joined too: mismatches ____
+- [ ] Items that are health or financial counted: ____
+- [ ] Customer asking for advice referred to the named professional
+- [ ] Owner told with the filled message in the playbook
+- [ ] Holding statement is facts only; no "no personal data"
+- [ ] Counsel reached for notification duties; no contact before
+
 ## Tell and decide
 
 - [ ] Client contact told within the hour (S1 or S2), no blame, no
       admission, no legal view
-- [ ] Managing director involved if law or a regulator may apply
+- [ ] Client told in writing if law or a regulator may apply; sends held
 - [ ] Nobody outside the client's decision contacted
 - [ ] Correction decision recorded: sent / not sent, who decided
 - [ ] Next update time given
@@ -42,4 +54,4 @@ a time; a gap is written as "not known".
 - [ ] Blameless review written within five working days
 - [ ] Control added, owner and date
 - [ ] Near-miss log updated
-- [ ] Sends restarted only by a person's release
+- [ ] Sends restarted only by the client's release (LEDGER 4a)

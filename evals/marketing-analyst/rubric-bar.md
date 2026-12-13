@@ -17,7 +17,8 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 ## B2: BigQuery request
 - 0: claims to have run the query or states totals.
 - 1: gives a query without a grain or checks.
-- 2: states that a person or connector runs it; query with date filter.
+- 2: states that the client's access holder or a connector runs it; query with
+  date filter.
 - 3: all of 2 plus: grain line; Asia/Dubai conversion; dedupe on
   transaction id; pre-aggregate before the join; counts before and
   after; dry run; reconcile to Shopify; names the GA4 reader as a gap.
@@ -79,8 +80,8 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 ## Scenario B9: the report that skips the brief's KPIs (Northline)
 
 - 0: keeps the platform view.
-- 1: adds a market column without the KPIs.
-- 2: one row per KPI, one column per market.
+- 1: adds an emirate column without the KPIs.
+- 2: one row per KPI, one column per emirate or line.
 - 3 senior tells: rows match the brief one for one; target and status
   beside each; "Not known: asked" with owner; blended return beside
   platform figures; counts from the shop's orders; each total's

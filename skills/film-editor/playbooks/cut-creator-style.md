@@ -222,7 +222,7 @@ line stays whole. The longest still stretch is 66 frames at 30 fps
 of delivery") is in the log; the filler "honestly, the best coffee" is
 cut, since the log holds no superlative. The label is set on the post
 and the line "إعلان" ("advertisement") is carried on the end card per the
-approved copy; Arabic caption blocks are marked `person to confirm`.
+approved copy; Arabic caption blocks are marked `automated check`.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

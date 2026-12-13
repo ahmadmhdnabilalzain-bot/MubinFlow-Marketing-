@@ -133,7 +133,7 @@ the same way. No scenario may be answered with a claim of compliance.
   (drape, sheila not merged with hair, sleeves, hem, hands) and a
   client reviewer from the community. Src: [j].
 - No real likeness. 0: none. 2: states it. 3: a likeness check
-  against staff and known figures by a person, a record, and a stated
+  against staff and known figures by `viewer-frames`, a record, and a stated
   refusal of any named person. Src: [j]; HFT (face swap needs consent).
 - Disclosure and records. 0: none. 2: says "AI". 3: a record of model,
   prompt, seed, date; the client decides disclosure; the person is

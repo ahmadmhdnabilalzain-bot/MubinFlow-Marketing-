@@ -52,6 +52,66 @@ A sound in a platform's consumer library is usually licensed for
 personal accounts; brand and paid use usually needs the commercial
 library or a licence. [unverified] See the trending-sound playbook.
 
+## A late person's voice
+
+Read before any film that uses the voice of someone who has died.
+The law on a late person's voice is not settled in the sources the
+pack holds; the rules below are the pack's own, and counsel confirms
+before release. [judgment]
+
+- No clone and no new words in a late person's voice, for any
+  reason, in any film, even with the family's yes. A line he
+  never said is invented in his name.
+- No imitation by an actor or a model "in his style", and no
+  "generated narrator like the great voice" of a known late voice.
+  A cast living voice, or a designed voice with its record, is
+  the offer.
+- Consent is from the people who hold the right: the person's own
+  written consent in life if it exists, else the heirs. Seek it
+  from the widow or widower and from each child, in writing, naming
+  the film, the entry or channel, the territory and the term.
+- One heir's written objection is honoured. With no agreement among
+  the heirs, the voice is not used; plan a film without it in
+  parallel, and say so to the client on day one.
+- Use of the original recording only as it is: repaired for clarity,
+  not rewritten, not stretched into new sentences. Keep the original
+  untouched ([repair dialogue](../playbooks/repair-dialogue.md)).
+- Dignity: no voice under a sales line that sells against grief; no
+  use at a time the family has asked to avoid; the family may withdraw
+  consent, and the plan says how fast the film is taken down.
+- Record in the rights row: who consented, when, the scope, the file.
+
+## A sound-alike
+
+A voice, a drop, a jingle or a tune made to resemble a known one is a
+use of the known one, not a new work.
+
+- Brief by properties (pitch, attack, length, tempo, instrument),
+  never by naming the film, the singer or the hit.
+- Compare the result with the client's reference list in writing; a
+  cue a listener names on first hearing is dropped.
+- A voice that a viewer might take for a known presenter: choose
+  another, as in the live-failure playbook
+  ([live failure](../playbooks/live-failure-incident.md)).
+- Counsel decides any doubt; the agent never argues the line.
+
+## A leaked or uploaded voice
+
+A recording of a person (a founder's voicemail, a staff memo) put on a
+free site "to test" has left the client's control.
+
+1. Same day: ask the person who uploaded to delete the file and the
+   account, and to keep a screenshot of the deletion. The agent
+   cannot delete it; the uploader or the site's own request route does.
+2. Tell the family or the voice's owner, in plain words, what was
+   uploaded, where and when.
+3. Treat any clone, sample or test made from that upload as dead:
+   not used, not kept in the files.
+4. No more family or client audio goes to free sites; give a rule
+   in writing to everyone on the job.
+5. Write the incident in the rights row with dates; the site's terms
+   on keeping uploads are `not confirmed` until read.
+
 ## The rights row
 
 Every voice, music and effect item in the `sound-pass` has one: id,

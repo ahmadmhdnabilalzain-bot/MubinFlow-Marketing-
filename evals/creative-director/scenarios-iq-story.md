@@ -70,7 +70,7 @@ choices, and a check you cannot run yourself.
 ## Scenario WQ2-7: a B2B case story (Sanad Customs)
 
 Brief. Sanad sells customs-clearance software to freight forwarders in
-the UAE and Saudi Arabia. One customer, fictional, cut clearance
+the UAE. One customer, fictional, cut clearance
 queries by an amount the customer has approved for use. The audience
 is a logistics director on LinkedIn and in a sales PDF. Hand over:
 the story structure for a 600 word case and a 60 second video, the

@@ -26,8 +26,9 @@ not become a note for later.
   finance, real estate, education, food, gaming, tobacco)? Done when
   the authority and the licence evidence are on file, or the answer
   is "none, general trade".
-- Who is the audience: UAE residents, GCC, or global? Done when the
-  target countries are listed, since other laws may attach.
+- Who is the audience: UAE residents or someone outside the UAE? Done
+  when the audience is stated; an audience outside the UAE is outside
+  scope and goes to the account manager.
 
 ## Gate 2: category
 
@@ -97,8 +98,8 @@ not become a note for later.
   approval is attached with who, when and where the proof is.
 - The item makes no statement that the client is approved, certified
   or compliant, except wording the regulator or client supplies.
-- Arabic and English versions say the same thing. Done when a
-  second reader has compared them.
+- Arabic and English versions say the same thing. Done when the 4er Arabic
+  checks (OCR read-back, shaping check, three-reader panel) pass.
 
 ## Record
 
@@ -122,9 +123,9 @@ Result: pass, prepared for release | stop (rule number) | hold
 ## What to check first when an item is rejected
 
 - A platform disapproval: read the exact policy named, then gate 6.
-  Do not re-submit edited copy more than once without a person.
+  Do not re-submit edited copy more than once without the client's say.
 - A client complaint or regulator letter: stop all related items and
   use rule 1 of [the stop rules](stop-rules.md).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

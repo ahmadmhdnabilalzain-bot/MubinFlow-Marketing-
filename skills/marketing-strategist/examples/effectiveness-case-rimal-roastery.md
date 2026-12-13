@@ -57,5 +57,5 @@ creator programme is described in its own example.
 ## What the strategist hands over
 
 The case, the data sheet, the list of causes, and the open items. The
-Marketing Analyst re-computes; the Account Manager reads it; a person
-releases it.
+Marketing Analyst re-computes; the Account Manager reads it; the client
+releases it (LEDGER 4a).

@@ -21,15 +21,17 @@
     window light is soft, counter reflection 18 per cent fading over
     one pack height, grain match 1.8 per cent, fresh each frame. The
     shadow falls to the right, away from the window at the left. Locked
-    camera: no track. Route: person for the placement, bench for the measures.
+    camera: no track. Route: desk tool for the placement,
+    bench for the measures.
     No paid asset. Measures against targets: edge halo 4 levels
     (limit 6); contact dip present; blacks within 2 per cent of the
     plate (limit 3); neutral cast within 3 levels (limit 4); green
     label patch colour difference 2.1 after the lamp's cast was
     divided out (limit 3); label text read character for character
     against the supplied artwork at 100 per cent: the same.
-  - Held for a person: top fold of the bag, frames 61 to 150: the
-    paper fibres at the crimp are confirmed at 200 per cent.
+  - Held for machine check: top fold of the bag, frames 61 to 150:
+    the paper fibres at the crimp, read at 200 per cent by the blind
+    viewers (`viewer-frames`).
   - Before: `ref/S2-before-sheet.png` (frames 61, 105, 150).
   - After: `ref/S2-after-sheet.png` (frames 61, 105, 150).
 - S5 (frames 211 to 270, 2.0 s):
@@ -40,7 +42,7 @@
     patch's frame-to-frame difference 0.6 points from its
     neighbour's (limit 1.0); no repeated texture at 100 per cent;
     grain 2.0 per cent against the plate's 2.1.
-  - Held for a person: None.
+  - Held for machine check: None.
   - Before: `ref/S5-before-sheet.png` (frames 211, 240, 270).
   - After: `ref/S5-after-sheet.png` (frames 211, 240, 270).
 - S7 (frames 331 to 390, 2.0 s):
@@ -50,7 +52,7 @@
     Route: bench. Measure: banding strip at four times contrast showed
     9 steps across the wall, now none visible; the platform's
     preview re-encode checked.
-  - Held for a person: None.
+  - Held for machine check: None.
   - Before: `ref/S7-before-sheet.png` (frames 331, 360, 390).
   - After: `ref/S7-after-sheet.png` (frames 331, 360, 390).
 
@@ -73,8 +75,8 @@ Labels and records:
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| Person checks bag crimp in S2 | `creative-director` | 2027-03-11 |
-| Check S7 banding on phone preview | `film-editor` | 2027-03-11 |
+| Blind viewers read bag crimp in S2 | `creative-director` | 2027-03-11 |
+| Phone-size banding test on S7 | `film-editor` | 2027-03-11 |
 | Credentials state of S2, S5, S7 | `film-editor` | 2027-03-11 |
 
 ## Hand-off

@@ -1,0 +1,17 @@
+{
+  "name": "@payroll/marketing-schema-ld",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "schema-dts": "2.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7"
+  }
+}

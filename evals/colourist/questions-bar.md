@@ -108,6 +108,6 @@ File: playbooks/client-review-session.md
 How does the pack treat the Instagram HDR row?
 
 Expected: verified for phone uploads only; unverified for an edited
-master, so SDR until a person tests privately.
+master, so SDR until a private upload test runs.
 
 File: frameworks/hdr-and-wide-gamut.md

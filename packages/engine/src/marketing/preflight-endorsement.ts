@@ -1,7 +1,7 @@
 // The endorsement gate: a paid or gifted creator post carries a clear
 // disclosure of the return and the creator's permit number. The gate
 // never prescribes a wording: it recognises any clear one, and where
-// it cannot tell, a person judges. Sources: Executive Regulation
+// it cannot tell, a blind reader rules. Sources: Executive Regulation
 // Art. 33 items 6 and 7, and the advertiser permit pages
 // (docs/research/local-reads.md s1 and s8, read 11 Dec 2026). The
 // permit number's format and the enforcement date are not found on an
@@ -36,7 +36,7 @@ const Input = z.strictObject({
   }).optional(),
 });
 /** Past this many characters a label in the text may sit behind the
- * fold of a post: a person judges whether it is clear. */
+ * fold of a post: a blind reader rules whether it is clear. */
 const FOLD = 125;
 
 /** Checks a creator post. The disclosure is the one the regulation
@@ -48,20 +48,20 @@ export function marketingPreflightEndorsement(input: unknown):
   if (!p.success) return marketingPreflightBad();
   const f = p.data;
   const holds: MarketingPreflightFinding[] = [];
-  const people: MarketingPreflightFinding[] = [];
+  const reads: MarketingPreflightFinding[] = [];
   if (f.return === "none") return marketingPreflightResult("endorsement", []);
-  if (f.return === "unknown") people.push({ rule: "return-not-known",
-    reason: "It is not known whether the creator received a return: a "
-    + "person must find out before the post goes out.", source: ART33 });
+  if (f.return === "unknown") holds.push({ rule: "return-not-known",
+    reason: "It is not known whether the creator received a return: "
+    + "record it before the post goes out.", source: ART33 });
   const text = marketingPreflightText(f.text);
   const marks = marketingPreflightScan(text, MARKETING_DISCLOSURES);
   if (f.labelOutsideText !== true) {
     if (marks.length === 0) holds.push({ rule: "disclosure-missing",
       reason: "No clear disclosure of the return was found in the text "
       + "or as a label on the piece.", source: ART33 });
-    else if (marks[0]!.place.start > FOLD) people.push({
+    else if (marks[0]!.place.start > FOLD) reads.push({
       rule: "disclosure-far-down", reason: "The only disclosure sits "
-      + `after ${FOLD} characters: a person judges whether it is clear.`,
+      + `after ${FOLD} characters: a blind reader rules whether it is clear.`,
       source: ART33, place: marks[0]!.place });
   }
   if (f.ownProducts !== true) {
@@ -71,5 +71,5 @@ export function marketingPreflightEndorsement(input: unknown):
       rule: "permit-expired", reason: `The permit ran out on `
       + `${f.permit.expiresOn}.`, source: PERMIT });
   }
-  return marketingPreflightResult("endorsement", holds, people);
+  return marketingPreflightResult("endorsement", holds, reads);
 }

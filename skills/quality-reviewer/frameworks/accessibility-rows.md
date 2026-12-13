@@ -85,9 +85,10 @@ passed, with the evidence. Shared method: the
 ## Tools and how this agent gets the same result
 - A contrast checker (a colour-pair calculator): the host's measure
   gives the ratio; if absent, `not checked: contrast`.
-- A screen reader (VoiceOver, TalkBack, NVDA): not available to the
-  agent. A person on the agency side runs it on a web page or email;
-  the agent writes the reading-order question and holds the item.
+- A screen reader (VoiceOver, TalkBack, NVDA): not used. The
+  automated accessibility walk reads the accessibility tree in
+  Chromium (name, role, order, keyboard operation); it is not a
+  person using one, and the result never says so.
 - Greyscale preview in the design tool: the designer exports it on
   request; the frames viewer can be asked in greyscale only through the
   host, otherwise hold.

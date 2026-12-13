@@ -15,6 +15,10 @@ export type WalkRequest = {
   parallel: number;
   /** Most agent runs in this walk. */
   maxRuns: number;
+  /** Asked before a step that spends; an unpaid month holds it. A host
+   * hands it to the orchestrator as `maySpend`. */
+  maySpend?: (client: string, month: string) =>
+    Promise<{ ok: true } | { ok: false; reason: string }>;
 };
 
 /** Where the service gets its work done. */
@@ -26,6 +30,12 @@ export interface ServiceHost {
    * holds answers `skipped`. */
   walk(r: WalkRequest): Promise<
     { ok: true; walk: MarketingWalk } | { ok: false; message: string }>;
+  /** Keeps what the runs placed earlier made, once they have ended;
+   * absent when walks wait for their runs. */
+  collect?(client: string, period: string): Promise<void>;
+  /** The clients whose agent runs are still in the queue, which a tick
+   * leaves alone until they end; absent when the host cannot say. */
+  busy?(): Promise<string[]>;
   /** Runs what the action worker has due, for every client; absent
    * when the host has no worker. */
   runDue?(): Promise<

@@ -56,13 +56,13 @@ activities, insurance), issued 8 September 2025. [S63]
 - Article 168: the Central Bank may fine a person promoting financial
   activities without a licence not less than AED 1,000,000. [S63]
 
-What this means for an agency [judgment]: the text names promotion and
-marketing of licensed activities as an activity in itself. Do not
-assume the agency is outside it because it only produces content.
-Ask counsel whether the agency's role (arranging, targeting, paid
-placement, lead generation) needs its own licence or an exemption,
-before the first engagement in a regulated sector. I could not confirm
-how the CBUAE applies Article 61 to agencies. [unverified]
+What this means for an agency [judgment]: the text names promotion and marketing
+of licensed activities as an activity in itself. Do not assume the agency is
+outside it because it only produces content. Ask the client for their lawyer's
+written answer whether the agency's role (arranging, targeting, paid placement,
+lead generation) needs its own licence or an exemption, before the first
+engagement in a regulated sector. I could not confirm how the CBUAE applies
+Article 61 to agencies. [unverified]
 
 Capital Market Authority: the federal capital-markets decree-law was
 issued 1 October 2025 and entered into force 1 January 2026. [S64] I
@@ -237,5 +237,5 @@ Secondary sources only: I did not open the resolution text.
   unregistered. [S69] Treat this as a reason to check, not as settled
   law.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

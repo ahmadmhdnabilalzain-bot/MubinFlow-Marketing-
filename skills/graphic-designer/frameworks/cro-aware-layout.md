@@ -43,7 +43,7 @@ Order: numbers first, then recordings, then people.
 1. Funnel numbers (analytics): where do visitors leave? Done when the
    step with the biggest drop is named, per device and per language.
 2. Heatmaps and scroll maps (a tool such as Microsoft Clarity or
-   Hotjar, set up by a person or the web-developer pack): read clicks
+   Hotjar, set up by the web-developer pack): read clicks
    on non-links (a part that looks tappable but is not), the scroll
    depth where the action sits, and dead zones. Need roughly 1,000
    sessions on the page and device before a map is read as a pattern
@@ -51,7 +51,7 @@ Order: numbers first, then recordings, then people.
 3. Session recordings: watch 10 to 20 of the drop-off step; look for
    rage taps, zoom, back and forth [judgment].
 4. Form analytics: per-field time, error and abandon.
-5. A person test (`usability-check.md`) to learn why.
+5. A blind-visitor test (`usability-check.md`) to learn why.
 6. State the hypothesis: "Because [evidence], changing [one thing]
    will raise [metric] for [segment]." Done when the sentence has a
    number from step 1.
@@ -84,11 +84,12 @@ intent; a cold area can be a good page that already worked.
 ## Tools and how the agent gets the same result
 
 - Analytics, heatmaps, recordings and the A/B tool: the agent has no
-  direct connector; the web-developer pack or a person sets them up, and
+  direct connector; the web-developer pack sets them up, and
   exports are given to the agent (a screenshot, a CSV).
 - `site_look` gives one measured view of the client's page, mobile and
   desktop (weights, load, console errors); it is not user behaviour.
-- Not available: a live test run by the agent; a person releases it.
+- Not available: a live test run by the agent; the client releases it
+  (release level, LEDGER 4a).
 
 ## Worked example (Sahaab Skin Clinic booking page)
 

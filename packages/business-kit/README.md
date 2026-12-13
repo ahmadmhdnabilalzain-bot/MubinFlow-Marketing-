@@ -59,11 +59,73 @@ checked it.
 - jszip (inside docx and pptxgenjs) is "MIT or GPL-3.0-or-later"; it is
   used under MIT.
 
+## Takumi trial: HTML and CSS pages with shaped Arabic (round 53)
+
+Trial of kane50613/takumi (`@takumi-rs/core` 2.22.1,
+`@takumi-rs/helpers` 2.22.1, `takumi-pdf` 0.22.0; MIT or Apache-2.0,
+used under MIT). Verdict: **passed**. Fed the brand kit's own Inter
+and Noto Sans Arabic files, it shapes Arabic (joins, marks), sets
+bidirectional lines (digits and Latin inside Arabic stay in order),
+and writes a vector PDF with embedded fonts or a PNG. No browser.
+
+- `takumi.ts`: fonts from the registry, HTML to PDF or PNG.
+- `takumi-profile.ts`: `bilingualProfile` makes a two-page A4 PDF,
+  English then Arabic, each built from its own gated view.
+- `takumi-cards.ts`: card face (PDF, PNG) and letterhead (PDF).
+- `kashida.ts`: justified Arabic with kashida, method from
+  aliftype/raqim-kashida (MIT), our own TypeScript. Stretches go
+  after seen-family letters first, one bar per word before two,
+  never inside lam-alef; the last line is left ragged. A line the
+  allowed places cannot fill is counted as `short`, not faked.
+- `takumi-print.ts`: Takumi has no bleed, crop marks or CMYK, so
+  pdf-lib keeps the print step (3 mm bleed in the ground colour and
+  crop marks). No CMYK file comes from this path; the outline
+  pieces keep the Ghostscript branch.
+- Read-back: `tests/takumi-readback.test.ts` runs arabic-check on the
+  justified lines (shaping rules, then OCR when its data is fetched
+  with `pnpm --filter ./packages/arabic-check data`; skipped
+  without the data).
+
+Limits found: one Latin face and one Arabic face per piece (Takumi
+falls back by script; naming several families did not resolve in the
+trial); `align-items: flex-end` lays out differently in the PNG and PDF
+engines, so pieces use `stretch` and `text-align`; the fonts are Bold
+only. The profile pages here are not yet wired into `buildBusinessKit`
+(the outline profile stays the kit's default). Nothing says a native
+speaker checked the Arabic.
+
+## Repeatable print forms (pdfme)
+
+`renderForm({ identity, sheet, lang, data })` writes one A4 PDF with
+pdfme (pdfme/pdfme, MIT): quotation, invoice, letterhead with a text
+block, certificate. `lang` is `en`, `ar` (the layout mirrors, so the
+lockup, columns and text sit from the right) or `both` (labels in both
+languages, English at the start and Arabic at the end). Colours, type
+and lockup come from the brand-kit identity; the sender's lines come
+from the gated data sheet, so a sheet or identity with no Arabic is
+refused for an Arabic edition. Data is checked by `parseForm` (up to 12
+rows). Files: `forms*.ts`; tests: `tests/forms*.test.ts`.
+
+- Arabic: pdfme joins the letters and sets a line right to left, but
+  it reverses the whole line, so digits and Latin words in an Arabic
+  field would read backwards. `visual()` turns each such run first.
+  Write one language per field where you can.
+- Labels name fields only ("Tax", "Total"). No tax or legal wording,
+  and no claim that a form meets any authority's rules. The Arabic
+  labels are listed by `formArabicLines()` for the attested-usage
+  check; nobody has told a client a native speaker checked them.
+- Read-back: the Arabic strings pass arabic-check's shaping rules; the
+  PDF is rasterised with pdftoppm (skipped where it is missing) and the
+  baseline of a joined word is measured against the same word with
+  joins cut; OCR read-back runs when its data is fetched.
+- Fonts are the registry's, Bold only. Not yet wired into
+  `buildBusinessKit`; no landscape certificate.
+
 ## Not done
 
 - No IDML, INDD, AI or EPS; no PDF/X-1a or X-4 (the brand kit's X-3
-  only); no spot-colour layers; no stamp or seal artwork; no invoice or
-  quotation template; no brochure, folder, roll-up or social kit.
+  only); no spot-colour layers; no stamp or seal artwork; no
+  brochure, folder, roll-up or social kit.
 - The registered fonts are Bold only, so body text is set in Bold.
 - DOCX and PPTX were read back as files, not opened in Word, Google
   Docs or PowerPoint; the Arabic slide still needs that check.

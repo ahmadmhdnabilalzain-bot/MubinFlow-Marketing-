@@ -95,5 +95,5 @@ from a live read (how-the-api-works.md). [S7]
 
 Say which figure is missing, why (private, gated, not exposed,
 rounded, not indexed), what would answer it (the client's own
-insights, a person's manual check, a different endpoint), and what
+insights, an automated re-read, a different endpoint), and what
 you can say meanwhile.

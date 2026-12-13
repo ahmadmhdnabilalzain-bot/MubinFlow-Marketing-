@@ -4,7 +4,7 @@ import {
 } from "../../src/marketing/spike-detect";
 import { spikeWordHits, SPIKE_WORDS } from "../../src/marketing/spike-words";
 import {
-  spikeAlarmKey, spikeClear, spikeGateAutoReply, spikeOverdue, spikeRaise,
+  spikeAlarmKey, spikeRelease, spikeGateAutoReply, spikeOverdue, spikeRaise,
   spikeReplyHold,
 } from "../../src/marketing/spike-alarm";
 
@@ -135,24 +135,36 @@ describe("alarms: one per cause, and the safe stop", () => {
     expect(spikeOverdue(a, "2026-12-01T12:59:00.000Z")).toEqual([]);
     expect(spikeOverdue(a, "2026-12-01T13:01:00.000Z")).toHaveLength(1);
   });
-  it("holds automatic replies until a person clears it", () => {
+  const quiet = (level: 0 | 1 | 2 | 3 = 0) => ({ ...f(level),
+    level, signals: [], topics: [], voices: [] });
+  const LATER = "2026-12-01T15:00:00.000Z";
+  it("holds automatic replies until a quiet reading releases it", () => {
     const a = spikeRaise([], [f(2)], T).alarms;
-    const gate = spikeGateAutoReply(a);
-    expect(gate.ok).toBe(false);
+    expect(spikeGateAutoReply(a).ok).toBe(false);
     expect(spikeReplyHold(a).alarms).toEqual([spikeAlarmKey("post-1")]);
-    expect(() => spikeClear(a, a[0]!.key, "community-agent", T))
-      .toThrow(/named person/);
-    expect(() => spikeClear(a, a[0]!.key, " ", T)).toThrow(/named person/);
-    const cleared = spikeClear(a, a[0]!.key, "Mariam", T);
-    expect(spikeGateAutoReply(cleared).ok).toBe(true);
+    expect(() => spikeRelease(a, a[0]!.key, quiet(2), LATER))
+      .toThrow(/still at level 2/);
+    expect(() => spikeRelease(a, a[0]!.key, quiet(), T))
+      .toThrow(/120 minutes/);
+    const done = spikeRelease(a, a[0]!.key, quiet(), LATER);
+    expect(spikeGateAutoReply(done).ok).toBe(true);
+    expect(done[0]!.clearedBy).toMatch(/detector/);
   });
-  it("refuses to clear what is not open", () => {
-    expect(() => spikeClear([], "comment-spike/x", "Mariam", T))
+  it("a major alarm needs six quiet hours", () => {
+    const a = spikeRaise([], [f(3)], T).alarms;
+    expect(() => spikeRelease(a, a[0]!.key, quiet(), LATER))
+      .toThrow(/360 minutes/);
+  });
+  it("refuses a reading of another cause or a closed alarm", () => {
+    const a = spikeRaise([], [f(1)], T).alarms;
+    expect(() => spikeRelease(a, a[0]!.key,
+      { ...quiet(), subject: "other" }, LATER)).toThrow(/not comment-spike/);
+    expect(() => spikeRelease([], "comment-spike/x", quiet(), LATER))
       .toThrow(/No open/);
   });
   it("a cleared cause that trips again is a new alarm", () => {
     const a = spikeRaise([], [f(2)], T).alarms;
-    const c = spikeClear(a, a[0]!.key, "Mariam", T);
+    const c = spikeRelease(a, a[0]!.key, quiet(), LATER);
     const again = spikeRaise(c, [f(2)], T);
     expect(again.raised).toHaveLength(1);
     expect(spikeReplyHold(again.alarms).held).toBe(true);

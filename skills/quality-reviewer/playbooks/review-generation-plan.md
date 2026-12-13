@@ -37,9 +37,9 @@ the money reserved for the piece, and the routing data the plan's
    date; where the plan departs from the routing data's first choice it
    says why. Done when no `why` is bare.
 6. **Check what the reviewer can and cannot see.** For each row, the
-   input exists in the host (frames, measures, viewer question or a
-   person). A row only a person can answer is listed once so the hold is
-   planned, not discovered. Done when each row has an input.
+   input exists in the host (frames, measures, viewer question or an
+   automated reader). A row no automated check can answer is listed
+   once so the hold is planned, not discovered. Done when each row has an input.
 7. **Check the hard shots.** Count assets with a fault of the families
    hands, fine text, fast action, crowds, long speech to camera
    ([faults](../frameworks/fault-catalogue.md)). More than a third of
@@ -51,6 +51,11 @@ the money reserved for the piece, and the routing data the plan's
 9. **Write the verdict**: `pass`, `return` (fix list) or `stop` (a
    decision the plan cannot make: money, consent, the route). Use the
    [plan review template](../templates/review-generation-plan.md).
+
+## Money
+Show the ceiling, the expected spend at the first-attempt share and
+the near-worst spend, never the ceiling alone
+([expected spend](../frameworks/expected-spend.md)).
 
 ## Decision points
 - Return, not pass, when any asset has fewer than three checkable

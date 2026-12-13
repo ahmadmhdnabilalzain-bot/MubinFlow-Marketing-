@@ -8,8 +8,8 @@ file is the analyst's procedure and stop rules.
 
 Answer each with yes, no or "not known". Any "yes" to 1 to 4 is a
 stop; any "yes" to 5 to 7 is a stop until a named person clears it.
-A "not known" is a stop until a named person who reads that language
-or knows that field clears it; never count it as "no".
+A "not known" is a stop until the reader panel for that
+language clears it; never count it as "no".
 
 1. Does it touch faith: God, prayer, scripture, holy places, the
    other heavenly religions, or Ramadan and Eid as a joke?
@@ -30,6 +30,14 @@ or knows that field clears it; never count it as "no".
    in each language the audience uses.
 7. Does the audience in the Emirates read it differently from where
    it began (a Western holiday joke, a political meme)?
+
+## Pause after a stop that is not a tragedy
+
+A stop from the screen that is not a death or disaster (a faith or
+state matter, a brand pile-on, a "not known") pauses the affected
+kind of ride and slot idea for 24 hours or until a named person
+clears it, whichever is longer; read again at the next morning scan
+and write the hour [judgment]. A tragedy is under the rule below.
 
 ## Mourning and crisis rule
 

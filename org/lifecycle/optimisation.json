@@ -15,11 +15,36 @@
       "release": false
     },
     "performance-report": {
-      "needs": [
-        { "artifact": "paid-report", "status": "signed-off" },
-        { "artifact": "social-report", "status": "draft" },
-        { "artifact": "ranking-report", "status": "signed-off" },
-        { "artifact": "lifecycle-report", "status": "signed-off" }
+      "needs": [],
+      "needsWhen": [
+        {
+          "artifact": "paid-report",
+          "status": "signed-off",
+          "when": "the client runs that channel",
+          "whenId": "channel-runs-paid",
+          "holdsWhen": ["paid-social", "paid-search"]
+        },
+        {
+          "artifact": "social-report",
+          "status": "draft",
+          "when": "the client runs that channel",
+          "whenId": "channel-runs-organic-social",
+          "holdsWhen": ["organic-social"]
+        },
+        {
+          "artifact": "ranking-report",
+          "status": "signed-off",
+          "when": "the client runs that channel",
+          "whenId": "channel-runs-organic-search",
+          "holdsWhen": ["search-optimisation"]
+        },
+        {
+          "artifact": "lifecycle-report",
+          "status": "signed-off",
+          "when": "the client runs that channel",
+          "whenId": "channel-runs-lifecycle",
+          "holdsWhen": ["email-and-messaging"]
+        }
       ],
       "cadence": "weekly",
       "clientApproval": "none",
@@ -59,10 +84,22 @@
       "release": false
     },
     "learning-log": {
-      "needs": [
-        { "artifact": "performance-report", "status": "draft" },
-        { "artifact": "paid-report", "status": "signed-off" },
-        { "artifact": "lifecycle-report", "status": "signed-off" }
+      "needs": [{ "artifact": "performance-report", "status": "draft" }],
+      "needsWhen": [
+        {
+          "artifact": "paid-report",
+          "status": "signed-off",
+          "when": "the client runs that channel",
+          "whenId": "channel-runs-paid",
+          "holdsWhen": ["paid-social", "paid-search"]
+        },
+        {
+          "artifact": "lifecycle-report",
+          "status": "signed-off",
+          "when": "the client runs that channel",
+          "whenId": "channel-runs-lifecycle",
+          "holdsWhen": ["email-and-messaging"]
+        }
       ],
       "cadence": "monthly",
       "clientApproval": "none",

@@ -8,8 +8,8 @@ see. General culture, tone and the calendar are in
 religion, alcohol) are in [compliance](../../compliance/SKILL.md). This file
 says what to write so a model produces the right thing, because models
 default to stereotypes of the region. All judgement from practice
-[judgment]; the final cultural check is a person's, even when a viewer is
-sure (see `media-generation`).
+[judgment]; the final cultural check is the Gulf reader's panel, even when
+a viewer is sure (see `media-generation`).
 
 ## The principle
 

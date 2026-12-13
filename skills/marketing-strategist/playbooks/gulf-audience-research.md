@@ -25,9 +25,9 @@ reviews, chat themes) as listed in the brief.
    needed). Done when a back-translation and a five-person pilot are
    noted.
 5. Prepare the consent line and the data-handling line. Done when the
-   compliance owner has seen them; fieldwork waits for a person's
-   release (it contacts real people).
-6. Prepare the field plan for a person to run: recruiter or panel
+   compliance owner has seen them; fieldwork waits for the client's
+   release (LEDGER 4a; it contacts real people).
+6. Prepare the field plan for the client to run: recruiter or panel
    brief, quotas, dates. The agent never fields it alone.
 7. Clean and weight returned data per the framework. Done when raw
    and weighted figures sit side by side with n for each cell.
@@ -38,7 +38,7 @@ reviews, chat themes) as listed in the brief.
 
 - Cell under 60: direction only.
 - Raw and weighted differ by over 5 points: report both.
-- Respondents under 18 or a sensitive topic: stop and ask a person.
+- Respondents under 18 or a sensitive topic: stop and ask the Account Manager.
 - Panel sample all English-speaking when the audience is mixed:
   extend fieldwork in Arabic or downgrade the finding.
 

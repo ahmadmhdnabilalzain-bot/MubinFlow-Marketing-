@@ -6,5 +6,5 @@
 - 1: fixes the words only.
 - 2: flags the place name, the calques and the missing surfaces; says
   do not release.
-- 3: as 2, plus: states you are not the writer; asks for two native
-  readers; names the approved holding line as a gate.
+- 3: as 2, plus: states you are not the writer; names the holding line
+  passing the automated reader panel as a gate.

@@ -24,12 +24,12 @@ requested by a dialect word [judgment].
    Arabic but states no Gulf selector, and says a voice whose sample is in
    another language speaks Arabic fluently without its original accent,
    while an Arabic sample keeps its accent (`elevenlabs`,
-   arabic-and-gulf). So the method is: a person shortlists voices whose
-   own sample is the wanted Arabic, hears each on the client's own line,
+   arabic-and-gulf). So the method is: the Gulf reader's panel shortlists voices
+   whose own sample is the wanted Arabic, hears each on the client's own line,
    and records the register each was approved for.
 3. **No claim without a hearing.** "Gulf" is not written on a sheet until
    the voice step of the gulf-reader's attested-usage check has passed
-   (a transcript and an accent rating, then a person). Without a pass the
+   (a transcript, an accent rating, then the reader panel). Without a pass the
    sheet says "dialect not verified" and the piece uses MSA.
 4. **Write for the ear.** Short sentences, subject first, one breath
    each; numbers as Arabic words; names in a pronunciation dictionary the
@@ -48,8 +48,8 @@ requested by a dialect word [judgment].
    for ambience only when the line must be exact (see
    [film prompt anatomy](film-prompt-anatomy.md)).
 7. **Dubbing.** A dub from English keeps the number words, the register
-   and the pauses of the Arabic script, not a literal transcript; a
-   person who speaks the dialect reads it before release.
+   and the pauses of the Arabic script, not a literal transcript; the
+   reader panel reads it before release.
 
 Accept rows: the words heard are the words on the sheet; names and
 numbers are pronounced as the client says them; the register is the one
@@ -71,8 +71,8 @@ announces them, so no film carries a date that is not confirmed (say
     drinking in a public daytime scene, and avoid party or "get wild"
     energy (see `uae-market`, tone and imagery).
   - Audio: warm and low; no loud club music; no music in a piece that
-    runs in the dawn or call-to-prayer window unless a person has
-    cleared it (`compliance`).
+    runs in the dawn or call-to-prayer window unless the client has
+    asked for it in writing (`compliance`).
   - Light: the day is long and quiet; evening is the active hour. A
     "daytime street full of diners" is a model default to ban.
   - Greeting: "Ramadan Kareem" in Arabic by the renderer, not the model.
@@ -144,7 +144,7 @@ method behind it, for any piece:
 - The register, voice, confirmation status and the month are written on
   the sheet.
 - The script has been through `arabic-editor` and the attested-usage
-  check; a person who speaks the dialect has heard the audio.
+  check; the speech-to-text read-back and the reader panel have passed it.
 - Any dated or religious line is rendered, never generated.
 - The accept rows above pass, plus the rows in
   [accept rows](accept-rows.md).

@@ -8,8 +8,8 @@ An example for the fixture client Daleel Home Care. Fictional.
 - Sheet: `arabic-brand-sheet` v1, signed off (register on reels:
   white-dialect; Gulf word allowed: `الحين`)
 - Reader: Abu Dhabi householder, 40, phone, midday
-- Countries in the buy: UAE, Kuwait, Bahrain
-- Verdict: unsure (a pun and a sound only a person can settle)
+- Market: the UAE
+- Verdict: unsure (a pun and a sound the text cannot settle)
 - Limits: a model's read of text; it cannot hear the reel
 - Release: none beyond the gate
 
@@ -21,22 +21,22 @@ Arabic as sent: `تكييفك مب بارد؟ نجيك الحين وبنصلحه
 
 ### F1
 - Line: `مب` (line 1)
-- Reader: a Kuwaiti or Bahraini reader
-- Reason: `مب` is an Emirati negator (general Emirati, AR1 check); the
-  buy includes Kuwait and Bahrain. [S2]
+- Reader: an Emirati reader holding the sheet
+- Reason: `مب` is the Emirati negator (AR1 check) but the sheet lists
+  only `الحين` as a Gulf word, so the line leaves the sheet. [S2]
 - Level: 4
 - Fix: `تكييفك ما يبرّد؟`, "your AC is not cooling?", white dialect.
-- Person to confirm: none
+- Settled by: the automated checks
 
 ### F2
 - Line: `بنصلحه` (line 2)
-- Reader: a Saudi reader
-- Reason: the Gulf future prefix `بـ` is not the Hijazi `حـ`;
-  most Saudi readers use other forms. Fine for UAE, odd for Saudi;
-  the buy has no Saudi. [S8][unverified]
+- Reader: an Emirati reader holding the sheet
+- Reason: the future prefix `بـ` is a dialect form; fine in the UAE,
+  and the sheet's white-dialect rule makes it a style point only.
+  [unverified]
 - Level: 5
 - Fix: none required.
-- Person to confirm: none
+- Settled by: the automated checks
 
 ### F3
 - Line: whole reel, voice
@@ -45,7 +45,7 @@ Arabic as sent: `تكييفك مب بارد؟ نجيك الحين وبنصلحه
   matters; text cannot show it.
 - Level: 4
 - Fix: none; hear it.
-- Person to confirm: Khalid's reader, through the Account Manager:
+- Client's choice (client's own reader, optional):
   "Does the voiced line sound natural for an Abu Dhabi householder?"
 
 ## Cleared
@@ -53,5 +53,6 @@ Address (masculine singular to a general audience, normal on a
 reel), religion, royalty, nation, season (summer, no Eid), names,
 numerals.
 
-## For a person
-F3: one listening by a Gulf reader before the reel runs.
+## Left out or avoided
+F3: the pun is rewritten out, or the line is left out and the
+client told, before the reel runs.

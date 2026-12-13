@@ -60,7 +60,7 @@ Arabic correctness; the client's named signer approves claims and price
 wording. Who gives final brand sign-off is not in my pack; [judgment]: the
 client, through the creative director and brand guidelines.
 Files: skills/cro-specialist/frameworks/microcopy-and-ux-writing.md;
-skills/cro-specialist/playbooks/arabic-native-review.md.
+skills/cro-specialist/playbooks/arabic-reader-review.md.
 
 Q12: Its job, its rules, its states (default, focus, error, loading and so
 on) and the event it fires, with names from the `measurement-plan`.
@@ -78,15 +78,15 @@ Files: skills/cro-specialist/playbooks/wireframe-and-component-rules.md.
 Q15: A person who reads Arabic as a first language and belongs to the
 audience (country, age, gender). A translator who does not use the product,
 or a bilingual colleague's glance, does not count.
-Files: skills/cro-specialist/playbooks/arabic-native-review.md.
+Files: skills/cro-specialist/playbooks/arabic-reader-review.md.
 
 Q16: Five to six readers from the audience; fewer is a lead. If nobody is
 available, write "native review not done".
-Files: skills/cro-specialist/playbooks/arabic-native-review.md.
+Files: skills/cro-specialist/playbooks/arabic-reader-review.md.
 
 Q17: As a lead, grade C. Two matched periods or one valid test is
 evidence for this client only, never a rule for another client.
-Files: skills/cro-specialist/playbooks/arabic-native-review.md.
+Files: skills/cro-specialist/playbooks/arabic-reader-review.md.
 
 Q18: A person recruits and hosts; the client approves the wording and the
 incentive. I write the plan, screener, script and note, and contact no one.

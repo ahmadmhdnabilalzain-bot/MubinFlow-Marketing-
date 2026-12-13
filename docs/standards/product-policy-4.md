@@ -17,7 +17,7 @@ Must state: recipient, schedule, owner, limits, end date.
 #### `template-reexport-rules`
 Template re-export rules.
 Agent: graphic-designer. In product: yes.
-Based on: none. From level 2.
+Based on: brand-guidelines. From level 2.
 Must state: templates, sizes, languages, owner, limits, end date.
 
 ## Never automatic
@@ -31,7 +31,7 @@ Reply to a complaint or a medical, legal or financial question
 Person: client.
 
 #### `regulated-advert-without-approval`
-Regulated-sector advert without client approval on record
+Regulated advert without its own approval, not the plan's
 Person: client.
 
 #### `add-or-restore-consent`
@@ -87,7 +87,7 @@ The project manager contacts the client
 Person: operator.
 
 #### `skip-the-gate`
-Skip the gate or change a signed-off plan
+Skip a gate
 Person: no-one (the product never does it, whoever asks).
 
 #### `sign-off-own-work`
@@ -119,7 +119,7 @@ Edit a live site itself
 Person: client.
 
 #### `alter-a-post-after-sign-off`
-Alter a post after sign-off
+Alter a signed-off post in place, with no new signed version
 Person: client.
 
 #### `engage-strangers-or-argue`
@@ -216,7 +216,7 @@ Documents: agency-recommendation.
 Performed by: the client.
 Gesture: confirm.
 Link accounts and confirm access.
-Documents: access-checklist, onboarding-pack, arabic-brand-sheet.
+Documents: access-checklist, onboarding-pack.
 
 #### `terms`
 Performed by: the client.
@@ -227,7 +227,7 @@ Performed by: the client.
 Gesture: approve.
 Approve the strategy, first time or on a major change.
 Documents: marketing-strategy (new-or-major), brand-guidelines
-(first-or-changed).
+(first-or-changed), arabic-brand-sheet.
 
 #### `plan`
 Performed by: the client.

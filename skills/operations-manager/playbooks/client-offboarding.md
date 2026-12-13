@@ -11,7 +11,9 @@ letter and anything about money or blame. Operations owns the handback
 of assets, accounts and data, the access removal and the record. The
 Managing Director signs the exit and any deviation. Operations never
 contacts the client and never deletes client data, accounts, backups or
-logs: it prepares a list and a person releases each deletion on its date.
+logs: it prepares a list; the client's authorised user releases each
+deletion of client data on its date, and the owner releases deletion
+of the agency's own records (release level, LEDGER 4a).
 
 **Inputs:** signed contract and its notice, exit and data clauses
 (counsel reads them, not operations); `access-checklist`;
@@ -97,14 +99,14 @@ release, and an exit review.
    client at the right notice date (see
    [tool governance](tool-governance.md)); final invoice and unpaid
    amounts are the account manager's and Managing Director's.
-9. **Retention and deletion list.** For each class of the client's data
-   the agency holds: what, where, why kept, until when. Personal data
-   follows the retention and deletion terms in the contract and the
-   data law (see the [compliance](../../compliance/SKILL.md) pack and
-   [uae](../uae.md)); the agency's own invoices and contracts follow the
-   accountant's retention advice [unverified]. A person releases each
-   deletion in writing; operations then carries it out or asks the tool
-   owner to, and records the date.
+9. **Retention and deletion list.** For each class of the client's data the
+   agency holds: what, where, why kept, until when. Personal data follows the
+   retention and deletion terms in the contract and the data law (see the
+   [compliance](../../compliance/SKILL.md) pack and [uae](../uae.md)); the
+   agency's own invoices and contracts follow the accountant's retention
+   advice [unverified]. The release is written: the client's authorised user
+   for client data, the owner for the agency's own records; operations then
+   carries it out or asks the tool owner to, and records the date.
 10. **Sign the handback record.** Lists what moved, to whom, when, what
     remains with the agency and why, what is to be deleted and when.
     The client signs; the Managing Director countersigns.

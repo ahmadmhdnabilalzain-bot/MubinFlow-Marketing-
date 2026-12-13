@@ -24,9 +24,16 @@ import { KitRefused, type DataSheet, type Lang, parseSheet } from "./types";
 import { vcard } from "./vcard";
 import { readZip, textOf } from "./zip";
 import { mm } from "./page";
+import { type FormRequest, formFiles } from "./kit-forms";
+import { htmlCards, htmlLetterheads, htmlProfiles, htmlWriterProblem }
+  from "./kit-html";
 
+export type Writer = "html" | "classic";
 export type Input = { identity: unknown; sheet: unknown;
-  logo?: boolean; langs?: Lang[]; front?: Lang };
+  logo?: boolean; langs?: Lang[]; front?: Lang;
+  /** "html" (default) sets profile, cards and letterheads as HTML and
+   *  CSS; "classic" keeps the outline writer. */
+  writer?: Writer; forms?: FormRequest[] };
 export type BusinessKit = { files: Made[]; checks: Check[];
   manifest: string; held: string[]; arabic: ArabicLine[] };
 
@@ -54,15 +61,19 @@ function logoFor(id: Identity, lang: Lang): Logo | undefined {
   return { bytes: f.bytes, w: 150, h: Math.round(150 * py / px) };
 }
 
-async function editionFiles(id: Identity, v: View, held: string[],
-  date: string, logo?: Logo): Promise<Made[]> {
-  const l = v.lang, out: Made[] = [];
-  const pages = profilePages(id, v);
+async function classicProfile(id: Identity, v: View,
+  date: string): Promise<Made> {
+  const l = v.lang, pages = profilePages(id, v);
   const pdf = await profilePdf(id, v, date);
-  out.push({ path: `profile/profile-${l}.pdf`, bytes: pdf, checks: [
+  return { path: `profile/profile-${l}.pdf`, bytes: pdf, checks: [
     await pdfCheck(`profile-${l}`, pdf, pages.length, mm(210), mm(297)),
     insideCheck(`profile-${l}-fit`, pages.slice(1), mm(18)),
-    colourCheck(id, pages)] });
+    colourCheck(id, pages)] };
+}
+
+async function editionFiles(id: Identity, v: View, held: string[],
+  logo?: Logo): Promise<Made[]> {
+  const l = v.lang, out: Made[] = [];
   const must = [v.name, v.about.split(" ")[0]!];
   const docx = await profileDocx(id, v, logo);
   const dx = docxCheck(`profile-${l}`, docx, l, must);
@@ -106,12 +117,43 @@ function textChecks(id: Identity, vs: View[], held: string[]): Check[] {
 }
 
 async function cardFiles(id: Identity, en: View, ar: View, inp: Input,
-  notes: string[]): Promise<Made[]> {
+  notes: string[], html?: { held: string[]; date: string }):
+  Promise<Made[]> {
   const front = inp.front === "ar" ? ar : en;
   const back = front === ar ? en : ar;
   const plan = cardQr(front);
-  return [...(plan ? [plan.svg] : []),
-    ...await cards(id, front, back, plan, notes)];
+  return [...(plan ? [plan.svg] : []), ...(html ?
+    await htmlCards(id, front, back, plan, html.held, html.date) :
+    await cards(id, front, back, plan, notes))];
+}
+
+/** Every file of the kit, by the writer asked for. */
+async function madeFiles(id: Identity, sheet: DataSheet, vs: View[],
+  inp: Input, held: string[], notes: string[]): Promise<Made[]> {
+  const date = sheet.signed!.on, files: Made[] = [];
+  const problem = inp.writer === "classic" ? null :
+    await htmlWriterProblem();
+  const useHtml = inp.writer !== "classic" && !problem;
+  if (problem) notes.push("classic writer used: the HTML writer could " +
+    `not run on this machine (${problem})`);
+  else if (useHtml) notes.push("HTML writer: profile, cards and " +
+    "letterheads are RGB with 3 mm bleed and crop marks; no CMYK file");
+  const en = vs.find((v) => v.lang === "en"), ar = vs.find(
+    (v) => v.lang === "ar");
+  for (const v of vs) {
+    files.push(...await editionFiles(id, v, held, inp.logo === false ?
+      undefined : logoFor(id, v.lang)));
+    if (!useHtml) files.push(await classicProfile(id, v, date));
+  }
+  if (useHtml) files.push(...await htmlProfiles(id, vs, held, date),
+    ...await htmlLetterheads(id, vs, held, date));
+  else files.push(...await letterheads(id, vs, notes));
+  if (en) files.push(...contactFiles(id, en, ar, sheet, held));
+  if (en && ar) files.push(...await cardFiles(id, en, ar, inp, notes,
+    useHtml ? { held, date } : undefined));
+  if (inp.forms?.length) files.push(...await formFiles(id, sheet, vs,
+    inp.forms, held));
+  return files;
 }
 
 /** Build the kit, or throw KitRefused with every reason at once. */
@@ -120,18 +162,10 @@ export async function buildBusinessKit(inp: Input): Promise<BusinessKit> {
   const sheet = parseSheet(inp.sheet);
   const langs = inp.langs ?? ["en", "ar"];
   const vs = views(sheet, langs, langs.flatMap((l) => identityGaps(id, l)));
-  const held = heldValues(sheet), date = sheet.signed!.on;
+  const held = heldValues(sheet);
   const checks = textChecks(id, vs, held), files: Made[] = [];
   const notes: string[] = [];
-  const en = vs.find((v) => v.lang === "en"), ar = vs.find(
-    (v) => v.lang === "ar");
-  for (const v of vs) {
-    files.push(...await editionFiles(id, v, held, date,
-      inp.logo === false ? undefined : logoFor(id, v.lang)));
-  }
-  files.push(...await letterheads(id, vs, notes));
-  if (en) files.push(...contactFiles(id, en, ar, sheet, held));
-  if (en && ar) files.push(...await cardFiles(id, en, ar, inp, notes));
+  files.push(...await madeFiles(id, sheet, vs, inp, held, notes));
   checks.push(...files.flatMap((f) => f.checks));
   const bad = checks.filter((c) => !c.ok);
   if (bad.length) throw new KitRefused(bad.flatMap((c) =>

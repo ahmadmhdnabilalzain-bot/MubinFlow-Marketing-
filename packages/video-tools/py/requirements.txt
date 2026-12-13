@@ -1,0 +1,8 @@
+# Pinned for the video-tools job.
+# PySceneDetect is BSD-3-Clause, librosa is ISC, numpy and soundfile are
+# BSD-3-Clause. See NOTICE. FFmpeg is called from PATH, not installed here.
+scenedetect[opencv-headless]==0.7.4
+librosa==1.0.1
+numpy==2.5.5
+soundfile==0.14.0
+pytest==9.2.0

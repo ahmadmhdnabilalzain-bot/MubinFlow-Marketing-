@@ -26,6 +26,32 @@ print note in the hand-over. Never state a match; state a reference.
 5. Contrast: every text and ground pair at WCAG AA or better, with the
    ratio stated; the kit refuses a pair below it.
 
+## One brand colour on vinyl
+
+A hex is a screen colour and cannot specify a film [judgment].
+1. Name the film: maker, series, colour number, finish. The client
+   signs a physical swatch of that film; the hex is the screen
+   reference only.
+2. A van wrap printed on wrap film and a shopfront cut from coloured
+   vinyl are two materials: print the spot on the wrap film, get a
+   printed swatch from the wrap printer, and set it beside the cut
+   swatch in daylight and under shop light. One signed swatch governs
+   both. Done when each maker holds that swatch.
+3. The spec states the minimum stroke the cutter can weed and the
+   gap between letters, both from the sign maker [unverified].
+
+## Spot to process (CMYK) matching
+
+1. The spot is the master. Ask the printer for the CMYK build for
+   that spot on that stock and press, and for a warning where the
+   spot lies outside what the process can reach.
+2. Write a tolerance and how it is measured, as a delta E against the
+   signed proof on the job stock; the printer's own figure stands
+   if it is lower. No ratio of "how much of Pantone CMYK can match"
+   is quoted: none was read from a primary source [unverified].
+3. If it cannot be reached, the client chooses in writing: shift the
+   process colour toward the sample, or print the spot.
+
 ## PDF/X in one paragraph
 
 PDF/X-1a allows CMYK and spot colour and no transparency; X-3 adds

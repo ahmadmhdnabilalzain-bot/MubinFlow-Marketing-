@@ -5,6 +5,17 @@ sets or ad groups, ads, creative files and emails. Names are the join
 key between platforms, analytics and the client's sales data. One broken
 convention costs hours of manual clean-up every month.
 
+## Map
+
+- Lines 19-35: naming principles.
+- Lines 36-57: campaign names.
+- Lines 58-69: ad set names.
+- Lines 70-83: ad names.
+- Lines 84-103: creative file names.
+- Lines 104-118: email and message names.
+- Lines 119-132: what breaks reports.
+- Lines 133-139: quality gate.
+
 ## Principles
 
 1. Machine first, human second: lowercase, ASCII, no spaces. Fields are
@@ -28,7 +39,7 @@ Pattern: `<client>_<market>_<objective>_<channel>_<theme>_<yyyymm>`
 
 - `client`: three to six letters from the client list: `sah`, `dal`,
   `rim`, `thw`.
-- `market`: `uae`, `dxb`, `auh`, `aln`, `shj`, `gcc`, `ksa`.
+- `market`: `uae`, `dxb`, `auh`, `aln`, `shj`.
 - `objective`: `awr` awareness, `trf` traffic, `eng` engagement, `lgn`
   lead generation, `sal` sales, `app` app, `ret` retention.
 - `channel`: `meta`, `goog`, `tt`, `li`, `yt`, `snap`, `x`, `wa`,

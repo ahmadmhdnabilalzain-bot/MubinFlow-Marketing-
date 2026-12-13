@@ -17,9 +17,9 @@ figure counts noticed faults, not all faults.
 
 A 45 s film, 1080p, 24 frames a second, sound, made with Happy Wan from one
 prompt of about 1,500 words [S88]. A cold, overcast city street; a red
-mech and a grey horned creature fight; nine shots in real time. A person
-checked 12 frames and the track against the prompt: every shot is there,
-in order, with the same two giants throughout.
+mech and a grey horned creature fight; nine shots in real time. The source's
+author reports checking 12 frames and the track against the prompt:
+every shot is there, in order, with the same two giants throughout.
 
 What makes it good, and how a prompt gets there:
 
@@ -58,8 +58,8 @@ set the frame, so set the ratio in the settings and in the plan, and crop
 or letterbox in the edit if a wide look is wanted [S88][judgment]. And the
 viewer: Gemini counted eight shots and scored the film
 6 of 10 on a strict rubric, as it scored a typical clip. Its mark cannot
-tell the anchor from the average; the eight traits below can, and a person
-looking at frames can. Use all three [judgment].
+tell the anchor from the average; the eight traits below can, and
+`viewer-frames` looking at frames can. Use all three [judgment].
 
 ## Quality bar
 

@@ -1,11 +1,11 @@
 // The booking form in a real browser: errors, sending, success, failure.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Page } from "playwright-core";
-import { buildSite, start } from "./serve";
+import { start } from "./serve";
 
 let site: Awaited<ReturnType<typeof start>>;
-beforeAll(async () => { buildSite(); site = await start(); });
-afterAll(() => site.close());
+beforeAll(async () => { site = await start(); });
+afterAll(() => site?.close());
 
 async function open(path: string): Promise<Page> {
   const page = await site.browser.newPage({

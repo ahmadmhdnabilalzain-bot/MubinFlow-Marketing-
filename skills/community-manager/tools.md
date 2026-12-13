@@ -14,10 +14,10 @@ not quoted. Windows and limits are in
 - `reply`: sends words in a conversation. It is a writing call: it needs
   the worker capability and an idempotency key, so it acts once.
   It is allowed only for a reply class inside a released standing
-  release, or after a person's release of that reply. A replay says so;
+  release, or after the client's release of that reply. A replay says so;
   the platform was not called again.
 - `moderate`: hide, delete or report one comment. Block is not an
-  operation of the connector: block by hand in the app after a person's
+  operation of the connector: block by hand in the app after the client's
   yes, and log it.
 - `handleCallback`: platform call-backs are signed; a bad or stale
   signature is refused. Use call-backs for new comments instead of
@@ -33,13 +33,16 @@ not quoted. Windows and limits are in
   of listed words. [S15]
 - API for Instagram: read, reply, hide, unhide, delete, switch comments
   off; messages inside the 24-hour window; private reply once within 7
-  days; human agent tag 7 days. [S1][S2][S3]
+  days of the comment (Live: only during the broadcast); human agent
+  tag 7 days. [S1][S2][S3][S4001]
 - Pitfalls: a conversation from a non-follower lands in Requests and
   is easy to miss; message and comment webhooks are separate; stories
   replies are messages.
-- Facebook private replies and windows: see platform steps
-  (frameworks/platform-report-steps.md).
-  The Page help menus were not read as text. [S24][S25]
+- Facebook private replies: one message to the commenter, within 7
+  days of the post or comment; more only after they reply, inside the
+  24-hour window [S4002]. Other Page windows: see platform steps
+  (frameworks/platform-report-steps.md). The Page help menus were not
+  read as text. [S24][S25]
 
 ## WhatsApp Business
 

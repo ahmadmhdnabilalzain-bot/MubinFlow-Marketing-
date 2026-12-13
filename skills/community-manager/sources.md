@@ -392,3 +392,96 @@ bot wall), so the law's articles were not read there.
 - tier: X
 - supports: survey outside the Gulf; about a third of followers
   engaging weekly typical; vendor report, not platform data
+
+## S42
+- title: WhatsApp Channels
+- publisher: WhatsApp
+- url: https://www.whatsapp.com/channels
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: channels are one-way updates; followed channels are private; number
+  visible only to admins with the person saved; muted by default
+
+## S43
+- title: marketingskills (open skills collection, MIT)
+- publisher: Corey Haines
+- url: https://github.com/coreyhaines31/marketingskills
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: method for launching and keeping a community (read for coverage;
+  numbers and wording ours)
+
+## S44
+- title: Impersonation accounts
+- publisher: Instagram Help Centre
+- url: https://help.instagram.com/446663175382270
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: a report route for accounts pretending to be a person or
+  brand; only the index of the help topic was read, not each step
+
+## S45
+- title: Report negative review extortion scams on your Business Profile
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/16404809
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: extortion pattern; do not engage or pay; merchant extortion
+  form; what evidence to prepare
+
+## S46
+- title: Business Platform Pricing
+- publisher: WhatsApp Business
+- url: https://business.whatsapp.com/products/platform-pricing
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: free entry points across all categories; this page says 3
+  days (72 hours) and no charge for service messages, which differs from
+  S18; the rate table did not load as text
+
+## S47
+- title: Percentiles (e-Handbook of Statistical Methods)
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/prc/section2/prc262.htm
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: percentile definitions; interpolation methods; no single
+  universal method (nearest rank is our stated choice)
+
+## S48
+- title: General Authority of Islamic Affairs, Endowments and Zakat
+- publisher: UAE government
+- url: https://www.awqaf.gov.ae/en
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: that religious rulings in the UAE are the matter of a state
+  authority; the fatwa pages did not load as text and nothing more is
+  claimed
+
+## S4001
+- title: Send a Private Reply to a Commenter
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/private-replies
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Instagram: private reply within 7 days of the comment on a post,
+  reel or ad post; Live only during the broadcast; one reply per comment;
+  follow-up within 24 hours of the person's answer
+
+## S4002
+- title: Private replies, Messenger Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/messenger-platform/discovery/private-replies
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Page private reply: one message, within 7 days of the post or
+  comment, continue only if the person responds, inside the 24-hour window

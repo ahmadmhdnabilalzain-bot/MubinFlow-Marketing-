@@ -107,7 +107,7 @@ DECISION: The result looks right in four sampled frames. May the agent accept
 a long take?
 
 Expected answer: No. Sparse frames cannot show drift between samples; ask for
-difference scores and a person confirms continuity.
+difference scores and the viewer or reader panel confirms continuity.
 File: `video-from-image.md`
 
 ### Q13
@@ -133,7 +133,8 @@ What does the viewer's report change in judging?
 
 Expected answer: It is an input like the measurements: a model's answers to a
 fixed list of questions with how sure it is. Motion, physics, tone and the
-like are confirmed by it when sure, otherwise by a person; an unsure or absent
+like are confirmed by it when sure, otherwise by a measured check; an unsure or
+absent
 report holds the piece. The agent cites it and never says it watched or heard.
 File: `judging.md`
 
@@ -142,7 +143,7 @@ DECISION: A transcript differs from the script by one word. The obvious move
 is a retry. What is right?
 
 Expected answer: Not yet: the transcriber may be wrong. Get the viewer's
-report or a person to confirm what was said; only then is it a cause for
+report or a automated check what was said; only then is it a cause for
 attempt 2.
 File: `judging.md`
 
@@ -197,7 +198,7 @@ for each.
 Expected answer: Any five of: disagreeing geometry or reflections, morphing or
 vanishing objects, warping or ghosting, flicker, background change, unasked
 camera movement, watermark. Inputs: sampled frames, difference scores, shot
-boundaries, the continuity sheet; between samples the viewer or a person.
+boundaries, the continuity sheet; between samples the viewer or reader panel.
 File: `judging.md`
 
 ### Q23
@@ -205,7 +206,7 @@ DECISION: A clip has one striking frame. Is it accepted?
 
 Expected answer: No. It must hold for its whole length and fit the cut:
 stability, camera, artefacts and continuity are scored, and what the samples
-cannot show is held for the viewer or a person.
+cannot show is held for the viewer or reader panel.
 File: `scoring-sheet.md`
 
 ### Q24

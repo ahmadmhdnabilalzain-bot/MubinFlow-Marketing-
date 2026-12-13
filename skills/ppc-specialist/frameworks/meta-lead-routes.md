@@ -8,7 +8,7 @@ holds the build steps and the Meta set-up facts [S110]).
 
 ## The two routes
 
-- Instant form: the person stays in the app; fields prefilled; a review
+- Instant form: the buyer stays in the app; fields prefilled; a review
   step can be added. Easy to submit, so junk and mistakes are common when
   the form is a single tap [judgment].
 - Click-to-WhatsApp: the ad opens a chat with a start message; the lead

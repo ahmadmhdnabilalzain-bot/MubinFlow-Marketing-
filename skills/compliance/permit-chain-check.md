@@ -3,8 +3,9 @@
 Verified: 2026-12-10
 
 Run before anything is published or bought, and again when a creator,
-site, market or platform changes. The agent fills it in; a named person
-signs it. An agent never signs for a person and never invents a number.
+site, market or platform changes. The agent fills it in; the client's
+named licence-holder signs it. An agent never signs for them and never
+invents a number.
 A blank line is a stop (see [stop-rules.md](stop-rules.md)).
 
 Use one sheet per piece or buy. Record each number, the issuer, the
@@ -34,9 +35,9 @@ the sheet with the licence record (see
    - Exempt cases are claimed in writing and tested: own products on a
      personal account, or under-18 educational, sport, cultural or
      awareness activity [S4]. Employees and brand accounts: stop and
-     ask a person.
-   - Reaching Saudi, Kuwaiti or Omani audiences: the licence for that
-     market, from [gulf-markets.md](gulf-markets.md).
+     ask the client in writing.
+   - Audience outside the UAE: outside scope; stop and pass it to the
+     account manager.
    - Where it is recorded: the creator contract schedule.
 4. Site owner (outdoor and screens)
    - Permit holder, permit number, expiry and issuing body, from
@@ -59,7 +60,8 @@ the sheet with the licence record (see
 - No number was copied from a source other than the document or the
   regulator's page.
 - Open questions are listed, each with a named person.
-- Signed by (name, role, date). Release stays with a person.
+- Signed by (name, role, date). Release stays with the client (release level,
+  LEDGER 4a).
 
 ## When the standard move is wrong
 
@@ -70,5 +72,5 @@ the sheet with the licence record (see
 - A permit lapses mid-campaign: diarise each expiry; pause the post
   until a renewed number is seen.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

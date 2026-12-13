@@ -82,6 +82,11 @@ import {
 } from "./marketing-art-composite-pass";
 
 import {
+  MARKETING_BUSINESS_KIT_HEADER,
+  MARKETING_BUSINESS_KIT_SECTIONS,
+  MarketingBusinessKit,
+} from "./marketing-art-business-kit";
+import {
   MARKETING_LOGO_ROUTES_HEADER,
   MARKETING_LOGO_ROUTES_SECTIONS,
   MarketingLogoRoutes,
@@ -93,6 +98,11 @@ import {
 // rough-cut, grade-pass, sound-pass, composite-pass, video-deliverable.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_PRODUCTION = {
+  "business-kit": {
+    schema: MarketingBusinessKit,
+    sections: MARKETING_BUSINESS_KIT_SECTIONS,
+    header: MARKETING_BUSINESS_KIT_HEADER,
+  },
   "logo-routes": {
     schema: MarketingLogoRoutes,
     sections: MARKETING_LOGO_ROUTES_SECTIONS,

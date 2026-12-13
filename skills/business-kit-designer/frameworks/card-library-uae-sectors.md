@@ -5,8 +5,8 @@ Verified: 2026-12-11
 ## When to use it
 
 The client is in contracting, health, hospitality, professional services
-or trade. Pick two patterns here after reading the
-[index](card-library.md), before any drawing. Every pattern is a
+or trade, and the direction is chosen. Read the patterns close to it,
+after the [index](card-library.md), for production. Every pattern is a
 technique in our own words, never a design to rebuild. Stock, finish and
 size are [judgment] until the printer's sheet confirms them. Arabic lines
 carry `[AU pending]` until the attested-usage check passes (ledger 4cx).

@@ -3,6 +3,7 @@ import type { MarketingAgentRun, MarketingTask } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { MARKETING_FREE_STEP_KINDS } from "@payroll/engine/marketing";
 import { marketingKeyedId } from "./common";
+import { marketingResumePaid } from "./pay-month";
 import { marketingPieceIdFor, marketingPieceIdOf } from "./piece-id";
 import type { MarketingView } from "./orchestrator-facts";
 import type {
@@ -91,14 +92,24 @@ async function ask(p: Ports, tools: ReturnType<Deps["tools"]["forRun"]>,
   }
 }
 
+type Asked = Awaited<ReturnType<typeof ask>>;
+
 async function run(p: Ports, d: Deps, s: MarketingStep,
-  task: MarketingTask) {
+  task: MarketingTask): Promise<string> {
   const client = task.client;
   await marketingSetTask(p.store, client, task.id, "running");
   const live = { ...task, state: "running" as const };
   const tools = d.tools.forRun({ client, agent: task.agent, task: live,
     step: s });
-  const r = await ask(p, tools, live);
+  return finish(p, d, task, await ask(p, tools, live));
+}
+
+/** What a run came to, kept: the run, its cost, the task's state. A run
+ * that is still going is left as it is. */
+async function finish(p: Ports, d: Deps, task: MarketingTask,
+  r: Asked): Promise<string> {
+  const client = task.client;
+  if (!r.ok && "code" in r && r.code === "pending") return "pending";
   if (!r.ok && "code" in r && r.code === "not-started") {
     // never began: no run is kept, so no retry is used up
     await marketingSetTask(p.store, client, task.id, "queued");
@@ -129,6 +140,25 @@ async function run(p: Ports, d: Deps, s: MarketingStep,
   return state;
 }
 
+/** Takes up the runs placed earlier and since ended: each task still
+ * running whose run the runner has an end for is kept as a run that
+ * was waited for would be. Returns how many were taken up. */
+export async function marketingTakeUp(p: Ports, d: Deps, client: string,
+  period: string): Promise<number> {
+  if (p.runner.collect === undefined) return 0;
+  const l = await p.store.list(client, "task",
+    (x) => x.state === "running" && x.period === period);
+  if (!l.ok) return 0;
+  let n = 0;
+  for (const t of l.records) {
+    const r = await p.runner.collect(client, t.record).catch(() => undefined);
+    if (r === undefined || (!r.ok && r.code === "pending")) continue;
+    await finish(p, d, t.record, r);
+    n += 1;
+  }
+  return n;
+}
+
 /** A step that may run now: its task, and whether it may spend. */
 export type MarketingReady = { step: MarketingStep; task: MarketingTask;
   paid: boolean };
@@ -143,6 +173,9 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
   Promise<MarketingReady | "stopped" | "bound"> {
   const now = await p.clock.now();
   if (!now.ok) return "stopped";
+  if (d.maySpend) await marketingResumePaid(p.store, v.client,
+    marketingTaskId(v.client, s), v.period, async (c, m) =>
+      (await d.maySpend!(c, m)));
   const t = await marketingEnsureTask(p.store, v.client, s, v, now.instant,
     retries, d.lessons && (() => marketingLessonTodo(d.lessons!, v.client,
       s, marketingTaskId(v.client, s), now.instant)));
@@ -169,19 +202,31 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
     await tellOnce(p, v.client, o.task.id, "budget");
     return "stopped";
   }
+  if (money === "paid" && d.maySpend) {
+    const g = await d.maySpend(v.client, v.period);
+    if (!g.ok) {
+      await marketingSetTask(p.store, v.client, o.task.id, "blocked",
+        { reason: "payment", at: now.instant });
+      w.stopped.push({ task: o.task.id, why: g.reason });
+      await tellOnce(p, v.client, o.task.id, "unpaid");
+      return "stopped";
+    }
+  }
   return { step: s, task: o.task, paid: money === "paid" };
 }
 
 /** Runs a step made ready, and notes it in the walk with its times. */
 export async function marketingExecuteStep(p: Ports, d: Deps,
-  r: MarketingReady, w: MarketingWalk, batch = 1): Promise<void> {
+  r: MarketingReady, w: MarketingWalk, batch = 1): Promise<string> {
   const from = await p.clock.now();
   const state = await run(p, d, r.step, r.task);
+  if (state === "pending") return state;
   const to = await p.clock.now();
   w.ran.push({ task: r.task.id, step: r.step.kind,
     artifact: r.step.artifact, agent: r.task.agent, state, batch,
     ...(from.ok ? { startedAt: from.instant } : {}),
     ...(to.ok ? { endedAt: to.instant } : {}) });
+  return state;
 }
 
 /** Takes one step if it may be taken: "ran", "stopped" (nothing run), or

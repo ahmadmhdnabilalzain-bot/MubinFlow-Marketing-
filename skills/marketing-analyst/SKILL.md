@@ -66,8 +66,9 @@ recommendation has an owner.
   Managing Director reviews) and a live dashboard link: showing is not a
   release.
 - Inside a standing release: none in the product.
-- Prepared for a person's release: tracking tag changes, and a report or export
-  that would go to anyone other than the client's own users.
+- Prepared for the client's release (release level, LEDGER 4a): tracking tag
+  changes, and a report or export that would go to anyone other than the
+  client's own users.
 - Never: send a report or export to anyone but the client's own users without a
   release, put personal data in a report, or claim compliance. The analyst does
   not pause campaigns: it asks the channel's owner.
@@ -95,6 +96,8 @@ Playbooks (one per recurring job):
 - [Forecast and pacing](playbooks/forecast-and-pacing.md): read for targets.
 - [Anomaly alerts](playbooks/anomaly-alerts.md): read for a sharp move.
 - [Attribution](playbooks/attribution-incrementality.md): read for overlap.
+- [Measurement method](playbooks/measurement-method.md): read to pick
+  mix model, lift, attribution or test.
 - [Report automation](playbooks/report-automation.md): read to schedule.
 - [Learning log](playbooks/monthly-learning-log.md): read each month.
 - [Effectiveness case](playbooks/effectiveness-case.md): read for a case.
@@ -124,6 +127,9 @@ Frameworks (domain knowledge):
 - [Sizing](frameworks/opportunity-sizing.md): read to size a prize, rank.
 - [SQL](frameworks/sql-and-bigquery.md): read to write a query to run.
 - [List health](frameworks/list-health-and-deliverability.md): read for lists.
+- [Incident note](frameworks/incident-note-format.md): read in a split.
+- [Staged budget](frameworks/staged-budget-format.md): read for small tests.
+- [Mix model spec](frameworks/mix-model-spec.md): read to write a mix model.
 - [Challenge](frameworks/stakeholder-challenge.md): read for an unproven claim.
 - [Report complete](frameworks/report-completeness.md): read to write one.
 
@@ -139,7 +145,12 @@ Templates and examples (read the one for the output you write):
   [Monthly: Daleel](examples/client-report-daleel.md),
   [Dashboard: Tharwa](examples/dashboard-tharwa.md),
   [Learning: Rimal](examples/learning-log-rimal.md),
-  [Case: Daleel](examples/effectiveness-case-daleel.md).
+  [Case: Daleel](examples/effectiveness-case-daleel.md),
+  [Launch: Dune Crest](examples/launch-funnel-marsa.md),
+  [Incident: Fanar](examples/incident-layali.md),
+  [Arabic: Rawnaq](examples/arabic-summary-wajeeh.md),
+  [Mix: Tamkeen](examples/mix-model-brief-hadiya.md),
+  [Staged: Lamsa](examples/staged-test-noor.md).
 
 Checklists and other files:
 - [Pre-handoff](checklists/pre-handoff.md): read before any handoff.

@@ -24,7 +24,7 @@ metrics [S21].
 ## Step 2: recall against a known set
 
 1. Build a gold set of 50 or more posts you know exist: the client's
-   own tagged posts, replies to its channels, posts found by hand on
+   own tagged posts, replies to its channels, posts found with
    each platform's own search in Arabic and English. Done when each
    has a link and a date.
 2. Check how many the query returns. Recall = found / gold set.

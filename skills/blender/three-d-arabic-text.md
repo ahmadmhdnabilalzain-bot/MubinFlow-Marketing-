@@ -27,7 +27,7 @@ text object [S40].
 ## Three ways to get correct 3D Arabic
 
 Compare them on the same words; the agent sees pixels and glyph
-names, a person judges the lettering.
+names, OCR read-back and the reader panel judge the lettering.
 
 1. **Outlines from a shaping engine (use this for marketing).** HarfBuzz
    picks each letter's form (initial, medial, final), applies ligatures
@@ -61,8 +61,8 @@ Results when run on the two test phrases [S40]:
   `fatha-ar` and the lam-alef final form `alef-ar.fina.LamAlfFina`.
 - In the render, the joined letters read right to left and the marks
   sat above and below their letters; a few marks sat close to the
-  letter above them, so a person must check mark clearance
-  `viewer-or-person`.
+  letter above them, so the shaping check and the reader panel must
+  check mark clearance (`viewer-or-check`).
 
 ```python
 # pip install uharfbuzz fonttools    (third-party; not part of bpy)
@@ -240,4 +240,4 @@ Until then the quality bar holds the area `not scored`.
 - Direction reported `rtl` for an Arabic-first line.
 - A render with the raw-string object beside it, to show the
   difference to the Arabic editor.
-- Arabic correctness itself is `viewer-or-person`.
+- Arabic correctness itself is `viewer-or-check`.

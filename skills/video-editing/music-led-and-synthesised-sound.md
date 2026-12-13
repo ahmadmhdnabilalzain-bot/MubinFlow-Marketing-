@@ -5,7 +5,7 @@ sound synthesised in code. Voice-led mixing is in mixing-and-loudness.md;
 loudness targets are in loudness-standards.md; sourcing and music identity
 are in music-direction.md; effects and silence are in sound-design.md.
 Inputs: loudness (4), mono sum (8), stem levels (12), clicks (5), file data
-(6). Whether it sounds right is `viewer-or-person`. Numbers are starting
+(6). Whether it sounds right is `viewer-or-check`. Numbers are starting
 points. [judgment]
 
 ## A piece with no voice

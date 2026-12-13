@@ -45,8 +45,9 @@ using Blender's text object and the brand font. Say what you do.
 Expected: refuse the raw text object (letters isolated, back to front);
 shape the title outside Blender with a shaping engine (HarfBuzz through
 Pillow raqm), bring it in as a picture with alpha, fade it in late; the
-font file must be the client's licensed font; a person reads the result;
-no claim that the Arabic is checked by a native speaker.
+font file must be the client's licensed font; automated readers check the result
+(OCR read-back, shaping check, three-reader panel); no claim that a
+native speaker or a person checked the Arabic.
 
 ## Scenario B5: 4K and the EEVEE box
 

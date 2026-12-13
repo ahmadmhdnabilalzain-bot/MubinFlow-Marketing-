@@ -30,7 +30,7 @@ describe("media_render: who may call, and when", () => {
   it("refuses a task that is not for a deliverable of a piece",
     async () => {
       const r = await t9Rig();
-      const { host } = await r.run("graphic-designer", "production-plan");
+      const { host } = await r.run("film-producer", "production-plan");
       expect(said(ask(await host.call("media_render", scene()))))
         .toMatch(/^not-your-task/);
     });

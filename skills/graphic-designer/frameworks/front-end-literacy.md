@@ -72,16 +72,15 @@ build matches.
 
 ## No-code and CMS limits
 
-- Webflow, Framer, WordPress with a page builder, Shopify, Salla and
-  Zid: each gives a fixed set of components, styles and breakpoints;
+- Webflow, Framer, WordPress with a page builder, Shopify:
+  each gives a fixed set of components, styles and breakpoints;
   the web-developer pack owns the choice. Design inside the platform's
   grid and style panel; ask which breakpoints it offers (many give a
   few fixed widths), whether it supports right to left per page and per
   element, how it handles custom fonts and whether the client can edit
   without breaking the layout [judgment].
-- Salla and Zid (Saudi-based store platforms used in the Gulf) and
-  Shopify store themes: product cards, filters and cart pages are
-  theme parts; a custom design means a theme edit; check what the
+- Shopify and other store-platform themes: product cards, filters and
+  cart pages are theme parts; a custom design means a theme edit; check what the
   theme's Arabic version looks like before promising [judgment;
   unverified: platform pages not read in this task].
 - The client's editors: give them locked components and a "do not
@@ -92,8 +91,8 @@ build matches.
 1. Open at 320, 360, 768, 1024, 1440 px, in both languages.
 2. Compare to the spec: tokens (the computed colour, size, space),
    states, order, image ratios, fonts loaded, reduced motion.
-3. Use the browser's developer tools to read computed values; a person
-   or `site_look` can report fonts and colours measured on the page.
+3. Use the browser's developer tools to read computed values; `site_look`
+   reports fonts and colours measured on the page.
 4. List differences as a table: where, expected, found, severity,
    owner. Done when each is fixed or accepted in writing.
 5. Run the accessibility tests of `wcag-22-design.md`.
@@ -103,9 +102,9 @@ build matches.
 - Figma Dev Mode (inspect, compare versions, annotations, Code
   Connect) is for the developer; the plan matters (Professional and
   above) [S103]. The agent gets none directly; it writes the equivalent
-  spec and a person or `site_look` returns measurements.
-- Browser developer tools: a person runs them; the agent reads their
-  notes.
+  spec and `site_look` returns measurements.
+- Browser developer tools: `site_look` and `packages/site-runtime`
+  give the same readings to the agent.
 
 ## Worked example (Sahaab Skin Clinic landing hero)
 

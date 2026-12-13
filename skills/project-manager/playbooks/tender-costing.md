@@ -28,15 +28,14 @@ List, with clause or page reference:
 - **Evaluation weights:** price against technical against local
   content; shapes how much to spend on the response.
 - **Who bears pass-through costs:** media, production, print, permits.
-- **Language and market:** Arabic, English, which market; the
-  response may need both.
+- **Language:** Arabic, English; the response may need both.
 - **Compliance wording:** regulator, licence and data clauses go to
   the compliance pack and the Managing Director; do not answer them.
 - **Government and semi-government:** registration on the buyer's
   portal, tender fees or bonds, local-supplier preferences: read the
-  document; in Saudi Arabia see the Etimad notes in
-  [gcc-markets](../../gcc-markets/SKILL.md) and name the person who
-  files. Portal steps are a person's, not the agent's.
+  document, and name the person who files. A tender from outside the
+  UAE is outside the agency's scope: pass it to the Account Manager.
+  Portal steps are a person's, not the agent's.
 
 Write the clarification questions (maximum ten, ranked) for the Account
 Manager to send before the cut-off. Each question names the clause and

@@ -61,3 +61,34 @@ slow. Demo: `/interact.en.html` and `/interact.ar.html`.
 - `mountSound` (off by default): 44px toggle at the inline end; not drawn
   without Web Audio.
 - `mountTilt`: flat for reduced motion and touch.
+
+## Consent banner (`src/consent/`, round 54, CON1)
+
+A bilingual banner and preference panel on `vanilla-cookieconsent`
+(MIT, pinned). It draws the dialogs; our own state (`state.ts`) is the
+single answer everything reads. Say only what it does: it records a
+visitor's choice and holds back what they have not agreed to. It makes
+no claim that a site meets any law or standard.
+
+- `state.ts` (no DOM, usable on the server): categories `necessary`,
+  `analytics`, `marketing`, `preferences`; `allows(state, category)` is
+  false for anything optional until the visitor has chosen;
+  `fromCookieHeader` reads the `mf_consent` cookie on a request;
+  `consentMode` gives the Google consent-mode signals.
+- `store.ts`: `createStore` (the cookie, a change event),
+  `gateScripts` (runs `<script type="text/plain" data-consent="...">`
+  only once allowed, once), `syncConsentMode` (default denied, then
+  updates, pushed to `dataLayer`).
+- `banner.ts`: `mountConsent({ store, lang })`; Accept all and Reject
+  all are equal buttons; `showPreferences()` for a footer link. The
+  page must load `vanilla-cookieconsent/dist/cookieconsent.css`.
+- `texts.ts`: English and Arabic; the Arabic dialog is right to left.
+  Arabic wording is layout text until the attested-usage check (4cx).
+- For `packages/conversions` (CNV1): import `fromCookieHeader` and
+  `allows` from this package and send nothing server-side unless
+  `allows(state, "marketing")` (ads) or `"analytics"` is true.
+- Keyboard: focus moves into the open dialog and stays there, Tab and
+  Shift+Tab move, Enter and Space act, Escape closes the panel (tested).
+  Screen-reader and device checks are not done; automated checks only.
+
+Demo: `/consent.en.html` and `/consent.ar.html`.

@@ -126,8 +126,8 @@ no logged-in app. For each tool a human senior uses, the route:
   to frame names; the designer places it
   ([UX writing](frameworks/ux-writing-and-content-design.md)).
 - **Platform search boxes and autocomplete** (Instagram, TikTok,
-  YouTube): a person types the seed phrases and sends the completions
-  with the date; the agent can read public pages with `web_search`
+  YouTube): the client's own user types the seed phrases and sends the
+  completions with the date; the agent can read public pages with `web_search`
   and `web_fetch`, which are not the app's own search
   ([social search](frameworks/social-search-words.md)).
 - **TikTok Creative Center, YouTube Studio, Instagram insights**: the
@@ -140,7 +140,7 @@ no logged-in app. For each tool a human senior uses, the route:
   keep the client's term list as a table in the deliverable and apply
   it by hand.
 - **Subtitle files** (SRT, VTT): the agent writes the text and the
-  breaks; the editor or a person loads and times the file.
+  breaks; the `edit` package loads and times the file.
 - **Calendar and scheduling tools**: not available to the copywriter;
   the date status line per asset is the hand-off
   ([seasonal copy](playbooks/seasonal-copy.md)).

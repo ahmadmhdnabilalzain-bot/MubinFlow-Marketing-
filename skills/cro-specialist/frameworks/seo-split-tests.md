@@ -103,7 +103,7 @@ So an SEO test splits pages (or time), never visitors.
 
 Run the test within one language set; mixing groups mixes search behaviour. An
 Arabic title test needs the arabic-editor's review and the attested-usage check
-([Arabic review](../playbooks/arabic-native-review.md)).
+([Arabic review](../playbooks/arabic-reader-review.md)).
 
 ## Failure modes
 

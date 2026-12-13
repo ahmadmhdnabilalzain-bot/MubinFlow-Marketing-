@@ -46,7 +46,30 @@ Follower bands differ by source; these are working bands. [judgment]
   rise faster than reach; use only when the plan needs a launch spike
   and the budget leaves room for amplification.
 - Celebrity: a brand-building decision for the managing director, not
-  a channel; never inside a quarter's performance plan.
+  a channel; never inside a quarter's performance plan. Size it first:
+  fee over the media budget. A fee of AED 600,000 against a AED 2.0
+  million budget is 30 per cent on one person; above about 10 per cent
+  of the budget it needs the managing director's written approval and
+  a pilot. [judgment]
+  - Work the share before anything else. Worked (invented ambassador
+    fee AED 600,000, media AED 2.0 million): fee / budget = 600,000 /
+    2,000,000 = 30%. The 10% line is AED 200,000, so the fee is AED
+    400,000 over it. A creator programme at 15% of media is AED
+    300,000, so the fee alone is 200% of the whole programme, and
+    fees may take 55 to 65% of a programme (AED 165,000 to 195,000
+    here). A pilot at 8% of the fee is AED 48,000, 2.4% of media, 16%
+    of the programme. [judgment]
+  - Pilot rule: a smaller paid test first (one post or one Story set,
+    a unique link and code, a stated measure such as new customers or
+    bookings against the same weeks) with a pass line set in advance;
+    book the full fee only on a pass. Before any fee: the permit check
+    ([compliance](../../compliance/SKILL.md) permits file), a
+    category and exclusivity clause, a takedown clause, and the
+    contract list below. A celebrity also means a lead time of weeks
+    and a large amplification budget; price both.
+  - Rule of thumb for the cost of reach: compare the fee with what the
+    same sum buys in seeded micro-creators (10 to 30 pieces) and ask
+    which moves the stated goal. [judgment]
 
 Rule: choose by audience fit and content use, never by follower count.
 Read the creator's last 30 posts, the language mix, the comment
@@ -69,8 +92,8 @@ screenshots. Done when each shortlisted creator has those four items.
 
 ## Contract clauses (the senior list)
 
-The contract is drafted by the client's counsel or a person at the
-agency; the strategist lists what the programme needs and why.
+The contract is drafted by the client's counsel or the Account Manager's
+contract template; the strategist lists what the programme needs and why.
 
 1. Permit: the creator's advertiser permit number and validity on
    file, matched to the posting account. Rules, who is exempt and how

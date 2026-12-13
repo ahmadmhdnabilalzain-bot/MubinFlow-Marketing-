@@ -5,7 +5,7 @@ Verified: 2026-12-10
 Read when a quote has arrived and the plan should be improved before an
 order. Rate ranges are dated and often unverified (see
 [rates and budgets](rates-and-budgets.md)); the leverage below does not
-depend on a rate card. A person holds the call and signs; the agent
+depend on a rate card. The client holds the call and signs; the agent
 prepares the sheet.
 
 ## Before the call

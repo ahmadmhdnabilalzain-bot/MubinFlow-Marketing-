@@ -57,6 +57,29 @@ Offline outcomes:
   ad platforms as an offline conversion only with the
   ppc-specialist and with consent in place.
 
+## Source tally for a one-person business
+
+When the inbox shows more enquiries than analytics does (for example
+9 in analytics against 21 chats in the owner's WhatsApp), the site
+sees only part. Count by source, by hand:
+
+1. Pre-filled message per page and course ("Hi, I am asking about
+   the open-water course, from the website"), so the first message
+   names its source [S45].
+2. Weekly tally by the owner, 10 minutes on Sunday: for each new chat
+   or call, the source (website, Instagram, a friend, a call, other)
+   and the outcome (booked, not booked). A phone note or sheet is
+   enough.
+3. A `click_to_call` event and a call-tracking number only where the
+   volume justifies it; otherwise the tally counts calls.
+4. Four-week baseline before any change: enquiries by source and
+   bookings. A site-only rate (9 of 410 sessions, 2.2%) is named as
+   such; it understates the page, since chats that began on
+   Instagram never touch the site.
+5. Reconcile monthly: tally against analytics. A tally that is far
+   larger than the clicks means the best route is outside the site:
+   fix that route first.
+
 ## Reconciliation routine (monthly)
 
 1. Total leads by route: forms, WhatsApp conversations, calls.

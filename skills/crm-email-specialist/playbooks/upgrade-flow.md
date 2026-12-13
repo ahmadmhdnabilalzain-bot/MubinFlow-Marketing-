@@ -81,5 +81,5 @@ Flow block in the `lifecycle-map`; build sheet per message.
 
 Three days to build, then a monthly read.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

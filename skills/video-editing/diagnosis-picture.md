@@ -5,7 +5,7 @@ upload. Each fault goes symptom, likely cause, test, fix. A test rests
 only on something an input holds (inputs.md; input 6 includes bit rate,
 frame-rate mode, fast-start layout, edit lists and channel layout; input
 7 includes a luminance histogram and a shadow-noise estimate per sampled
-frame); otherwise it is `viewer-or-person` or `not checked`. Test causes
+frame); otherwise it is `viewer-or-check` or `not checked`. Test causes
 cheapest first. Sound faults: diagnosis-sound.md. Numbers are starting
 points. [judgment]
 
@@ -29,7 +29,7 @@ points. [judgment]
 - Fix: export from the master (never a derivative) near, not above, the
   ceiling; add 1 to 2 per cent grain over gradients; lighten the grade;
   denoise before export. Whether it looks blocky in motion is
-  `viewer-or-person`.
+  `viewer-or-check`.
 
 ## Colour or gamma shift: editor, export, platform
 
@@ -51,7 +51,7 @@ points. [judgment]
      viewer shows its own transform; Premiere's help lists "exports look
      washed out" as a troubleshooting topic. [S31] Test: compare the
      export's tags with the sequence setting (input 6); the player's
-     handling is outside the file: `viewer-or-person`.
+     handling is outside the file: `viewer-or-check`.
   5. Double transform (applied twice, or a tone-map missing). Test: input
      7 luma average of the same frame before and after export; over 3
      per cent apart signals a double or missing transform.
@@ -106,7 +106,7 @@ points. [judgment]
   rate.
 - Fix: re-shoot at 25 fps or with a shutter that is a multiple of the
   light's period (1/100 s); de-flicker pass; cut to another take.
-  Whether flicker remains in motion is `viewer-or-person`.
+  Whether flicker remains in motion is `viewer-or-check`.
 
 ## Judder and stutter
 
@@ -121,7 +121,7 @@ points. [judgment]
   3. Duplicated or dropped frames: compare durations and frame counts of
      export and master (input 6).
   4. A pan too fast for the frame rate: input 6 gives the rate; the pan
-     speed is not measured, so the judgement is `viewer-or-person`.
+     speed is not measured, so the judgement is `viewer-or-check`.
 - Fix: convert variable rate once to constant at its own rate, then
   convert to the project rate by a named conversion
   (conform-and-interchange.md); export at the project rate.
@@ -134,7 +134,7 @@ points. [judgment]
   source from frames (input 2). Fix: a larger master or a vertical
   shoot; never sharpen by more than about 30 per cent. [judgment]
 - Wobble after stabilising: the stabiliser crops too much or warps.
-  Test: `viewer-or-person`. Fix: reduce smoothness or crop, or cut away.
+  Test: `viewer-or-check`. Fix: reduce smoothness or crop, or cut away.
 
 ## Wrong aspect, bars, cropped titles
 
@@ -162,4 +162,4 @@ points. [judgment]
 - Fixing the encode when the cause is the tag, or the reverse: test tags
   and range first, they cost nothing.
 - Judging colour from the editor's viewer instead of the export.
-- Treating "looks fine on my screen" as a test: `viewer-or-person`.
+- Treating "looks fine on my screen" as a test: `viewer-or-check`.

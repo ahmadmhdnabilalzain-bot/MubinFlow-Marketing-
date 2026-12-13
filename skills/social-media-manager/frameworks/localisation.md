@@ -32,13 +32,21 @@ differ where they should.
    language-first; subtitle the other.
 4. Review: the gulf-reader's attested-usage check
    (`../../gulf-reader/frameworks/attested-usage.md`) runs on each variant for
-   meaning, tone and typography; a person other than the writer files the sheet.
-   Where the check has not run, mark the piece "Arabic not checked" and hold it;
-   the app holds pieces carrying Arabic for the client's look.
-5. Market variants: Saudi, Kuwaiti and Qatari audiences differ in
-   dialect, humour, dress and permitted content; load the
-   [gcc-markets](../../gcc-markets/SKILL.md) pack before localising for them.
-6. Record the variant pair under one calendar id in the `publishing-log`.
+   meaning, tone and typography, and `packages/arabic-check` renders the
+   text and reads it back by OCR with a glyph-by-glyph shaping check; the
+   three-reader panel (`packages/reader-panel`) must all pass, with at most
+   two rewrites, then the piece is refused. Risky Arabic (legal, religious,
+   royal, national, health) is avoided, not escalated. Where the checks
+   have not run, mark the piece "Arabic not checked" and hold it; the app
+   holds pieces carrying Arabic for the client's look. The client sees
+   "checked by automated readers".
+5. Record the variant pair under one calendar id in the `publishing-log`.
+
+## Another country
+
+A task for another country as a market (a branch, a launch, a
+creator, its dates or dialect) is outside the agency's scope: say so
+and pass it to the Account Manager. Do not plan it.
 
 ## Failure modes
 

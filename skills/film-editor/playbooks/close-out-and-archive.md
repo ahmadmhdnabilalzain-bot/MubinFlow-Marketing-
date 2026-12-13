@@ -43,13 +43,16 @@ repeat does not repeat a failed idea.
    delivered file.
 3. Write the manifest: path, size in bytes and a SHA-256 for every file.
    The suite's render answers give frames, bytes and SHA-256 [S19]; for
-   other files a person or the host computes them. Done when the manifest
-   lists every file and no file is missing from it.
+   other files the host computes them. Done when the manifest
+   lists every file and no file is missing from it. Read the archive
+   back: list the tree against the manifest, count the files, and flag a
+   missing, extra or changed-hash file. No package reads an archive yet:
+   the host runs it, and an archive not read back is `not checked`.
 4. Copy three times on two kinds of storage, one off site, then compare
    the manifest's hashes on each copy (media management, three copies and
    a checksum list). You cannot make the copies yourself unless the host
    gives you a storage tool; write the instruction, name who runs it and
-   mark each copy `not checked` until a person confirms its hashes.
+   mark each copy `not checked` until an automated check confirms its hashes.
 5. Test a restore on a clean location: open the timeline, relink every
    source, count the frames (equal to the lock), render one still of the
    first and last frame, compare to the delivered file. Done when the
@@ -63,7 +66,8 @@ repeat does not repeat a failed idea.
 8. Retention: footage with people, voices and locations follows the client's
    agreement and the law ([compliance](../../compliance/SKILL.md): media
    access and retention; data protection). Do not invent a period: ask and
-   record it as a row with a delete-by date, and a person deletes.
+   record it as a row with a delete-by date; the owner decides the
+   deletion of live data.
 
 ## The hand-over note (one page, at the root)
 
@@ -73,9 +77,9 @@ repeat does not repeat a failed idea.
 - Where each thing is: the tree in one line per folder.
 - What is locked, and the last change after lock, with its version.
 - Rights: each licence row, holder, use, end date; re-use needs a new row.
-- What stays open: items marked `person to confirm` and who has them.
+- What stays open: items marked `automated check` and who has them.
 - Who to ask, and what not to touch.
-Done when a person who was not on the job can say where the Arabic caption
+Done when a reader with only the note can say where the Arabic caption
 file is and when the music licence ends.
 
 ## Fixture example
@@ -86,8 +90,8 @@ timelines (suite form, OTIO and EDL); `rejected` holds the dissolve try
 of s03 to s04 ("two frames at once, tears the pour"); the music row
 LIC-music-b-2027 carries its end date, so the note says the film may not
 run after it without a new row. The off-site copy is `not checked` until
-a person confirms its hashes. The restore opens v2, relinks 7 sources, counts
-432 frames, and the last still matches D1.
+an automated check confirms its hashes. The restore opens v2, relinks 7 sources,
+counts 432 frames, and the last still matches D1.
 
 ## Failure modes
 

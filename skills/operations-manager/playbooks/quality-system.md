@@ -20,7 +20,7 @@ Place a gate where an error costs far more later than now [judgment]:
    client expert for medical, legal or financial claims).
 5. Pre-launch QA of tracking, links, speed, access (see
    [sign-off gates](sign-off-gates.md)).
-6. Release (a person at level 1; see release levels in
+6. Release (the client's authorised user at level 1; see release levels in
    [AI agents](../frameworks/ai-agent-operations.md)).
 
 More gates is not better: each adds wait. Add a gate only with an

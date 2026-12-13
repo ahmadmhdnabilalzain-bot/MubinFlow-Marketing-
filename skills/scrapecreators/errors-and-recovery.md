@@ -10,7 +10,7 @@ Verified: 2026-12-10
   endpoint; a `cache_max_age` outside the five values). Not
   charged where documented. Fix the request; do not retry as is.
   [S1][S3]
-- 401: key missing or wrong. Stop; tell a person. Never print the
+- 401: key missing or wrong. Stop; tell the owner. Never print the
   key. [S1]
 - 402: out of credits. Stop the batch, report spend, ask for a
   release to buy more. [S1]
@@ -63,7 +63,7 @@ Verified: 2026-12-10
    restrictions; once, after a pause; at most twice per call.
 2. Never loop on a charged empty result.
 3. Save the failing request (without the key) in the run record, so
-   a person or the vendor can reproduce it.
+   the vendor or a re-run can reproduce it.
 
 ## What to send the vendor
 

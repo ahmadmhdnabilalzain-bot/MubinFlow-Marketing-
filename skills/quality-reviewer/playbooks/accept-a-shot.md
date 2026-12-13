@@ -26,7 +26,7 @@ the continuity sheet and the references.
    for speech, `lips-and-sound`; for the first shot of a film also the
    three attention questions. A frames viewer cannot answer sound
    ([viewer](../frameworks/reading-the-viewer.md)). Done when each
-   needed answer is cited or `held for a person`.
+   needed answer is cited or `held for machine check`.
 5. **Find the usable range.** Mark where the clip is clean, from the
    timecodes of steps 2 to 4
    ([range rule](../frameworks/severity-and-the-budget.md)).

@@ -32,7 +32,8 @@ stating their own rule.
   frame or a poster when it reads `reduce` [judgment].
 - Test: switch the OS setting on, reload, and screenshot each
   state. Done when no element moves and every message is still
-  readable. A person runs the real-device pass.
+  readable. The viewer tools (`packages/viewer-frames`) run the pass on
+  rendered states; a real-device pass is not claimed.
 
 ## Lottie and Rive weight budget
 

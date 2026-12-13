@@ -9,11 +9,12 @@ import { joinedJobs } from "./joined";
 import { runJobs, type JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
 import {
-  marketingMakePosts, marketingSilenceSweep,
+  marketingMakePosts, marketingPublishingLog, marketingSilenceSweep,
 } from "@payroll/marketing/marketing";
 import {
   approveBySilence, rulesOf, type SilenceDone,
 } from "./silence";
+import { spendGates, type WalkGate } from "./spend-gate";
 import { serviceSettings, type ServiceSettings } from "./settings";
 import { statusKeeper } from "./status";
 import type { JobPorts, ServiceHost } from "./types";
@@ -25,6 +26,8 @@ export type ServiceOptions = {
   host: ServiceHost; jobs?: JobPorts; records: ServiceRecords;
   settings?: Partial<ServiceSettings>; owner?: string;
   log?: (line: string) => void;
+  /** The payment gate for walks; the store's own facts if unset. */
+  maySpend?: WalkGate;
 };
 
 /** What one tick did. */
@@ -49,6 +52,8 @@ export function createService(o: ServiceOptions) {
   const { host, records } = o;
   const jobs = o.jobs ?? joinedJobs(host);
   const log = o.log ?? (() => undefined);
+  const gate: WalkGate = o.maySpend
+    ?? spendGates(host.ports.store, Date.now).walk;
   const keep = statusKeeper(records, { owner, settings,
     startedAt: new Date().toISOString() });
   let n = 0;
@@ -87,7 +92,8 @@ export function createService(o: ServiceOptions) {
     // share is added to what the period has used
     const used = await runsIn(host.ports, w.client, w.period) ?? 0;
     const r = await host.walk({ client: w.client, period: w.period, owner,
-      parallel: p, maxRuns: used + Math.min(settings.runsPerTurn, left) });
+      parallel: p, maxRuns: used + Math.min(settings.runsPerTurn, left),
+      maySpend: gate });
     keep.hb.running = keep.hb.running.filter((x) => x.client !== w.client);
     await records.put("served", w.client, { at: since });
     report.walks += 1;
@@ -130,7 +136,14 @@ export function createService(o: ServiceOptions) {
   }
 
   async function perClient(client: string, period: string, now: {
-    at: string; date: string }, report: TickReport) {
+    at: string; date: string }, report: TickReport, busy: Set<string>) {
+    if (busy.has(client)) {
+      // its runs are in the queue: nothing to take up or to place yet
+      await keep.client(client, now.at, { state: "waiting", why:
+        "its agent runs are in the queue", open: 0 });
+      return undefined;
+    }
+    await host.collect?.(client, period);
     let r = await readWork(host.ports, client, period);
     if (!r.ok) {
       await keep.client(client, now.at, { state: "unreadable",
@@ -148,6 +161,7 @@ export function createService(o: ServiceOptions) {
       else if (m.why?.startsWith("no file")) report.waiting.push({ client,
         why: `${m.slot}: ${m.why}` });
     }
+    await marketingPublishingLog(host.ports.store, client, now.at);
     if (done.length > 0) {
       const again = await readWork(host.ports, client, period);
       if (again.ok) r = again;
@@ -183,9 +197,10 @@ export function createService(o: ServiceOptions) {
     }
     report.clients = all.clients.length;
     const work: ClientWork[] = [];
+    const busy = new Set(await host.busy?.().catch(() => []) ?? []);
     for (const c of await order(all.clients)) {
       try {
-        const w = await perClient(c, periodOf(now.date), now, report);
+        const w = await perClient(c, periodOf(now.date), now, report, busy);
         if (w) work.push(w);
       } catch (x) {
         log(`${c}: ${String((x as Error)?.message ?? x)}`);

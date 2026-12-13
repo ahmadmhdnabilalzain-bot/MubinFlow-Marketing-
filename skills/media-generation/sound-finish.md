@@ -77,7 +77,7 @@ duration, silence at the ends, the transcript, and the viewer's report
 (judging.md). From the layers on the sheet the agent can check that
 each visible action has a sound planned at its frame; whether the
 effects feel real, sit at the right frames and fit the music is for
-the viewer if sure, otherwise a person. A piece whose layers are not
+the viewer if sure, otherwise a measured check. A piece whose layers are not
 all present is held.
 
 ## Failure modes

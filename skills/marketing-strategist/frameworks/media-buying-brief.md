@@ -65,4 +65,4 @@ decision-makers". Brief: audience is finance managers in free zones;
 ceiling AED 9,000; ask net price, source and date of the audience
 figure, proof of play; claim split: count (checkable), audience
 (unproven); pilot refused if no audit; alternative: LinkedIn by job
-title, same cost. A person negotiates and signs.
+title, same cost. The client negotiates and signs; the signature stays theirs.

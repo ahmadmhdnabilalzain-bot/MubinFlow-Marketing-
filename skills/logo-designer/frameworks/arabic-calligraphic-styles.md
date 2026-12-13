@@ -69,6 +69,13 @@ its tight spacing needs checking against the 16 px render.
    stretch the joins instead [judgment].
 6. Run the attested-usage check on the wording (`gulf-reader`).
 
+## Stem against the Latin
+
+One ratio: the Arabic stem to the Latin stem is 1 : 1, within 5 per
+cent, measured at the mean stroke of the hand (a Naskh nib swells and
+thins; take the middle). The Arabic body height to the Latin x-height
+is a second ratio, 1.1 to 1.3; do not mix them [judgment].
+
 ## Quick choice table [judgment]
 
 | Brand register          | First hand | Second hand |
@@ -78,6 +85,7 @@ its tight spacing needs checking against the 16 px render.
 | Heritage, institution   | Thuluth    | Naskh       |
 | Occasion, hospitality   | Diwani     | Ruqʿah      |
 | Casual, delivery, local | Ruqʿah     | Naskh       |
+| Luxury, tailoring, fashion | Refined Naskh | Light modern Kufic |
 
 ## Worked mini-example
 

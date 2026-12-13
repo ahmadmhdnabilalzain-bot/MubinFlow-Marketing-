@@ -2,6 +2,12 @@
 
 Part 2 of 8.
 
+#### `restart-stopped-automation`
+Start a stopped automation again
+Agent: operations-manager. Kind: live-change. In product: yes.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none. Person: operator.
+
 ### creative-director
 
 #### `create-creative-inside-released-calendar`
@@ -9,12 +15,6 @@ Creative inside a released content calendar or campaign
 Agent: creative-director. Kind: internal. In product: yes.
 Cells: level 0 person, level 1 person, level 2 standing.
 Standing release: released-content-calendar. Person: client.
-
-#### `send-creative-to-client`
-Send a concept, identity or guideline
-Agent: creative-director. Kind: shown-to-client. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
 
 #### `send-decline-to-client`
 Send a decline to the client
@@ -247,7 +247,7 @@ Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none. Person: client.
 
 #### `send-survey-or-message`
-Survey or message to real people
+On-site survey; never to anyone who opted out
 Agent: cro-specialist. Kind: sent-to-people. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none. Person: client.

@@ -9,8 +9,9 @@ render is `not checked`.
 ## Timing
 
 1. Each line's hold is at least the longest of the word hold, the
-   character hold (14 characters a second) and the 20-frame floor at 24
-   fps ([reading time](../frameworks/reading-time.md)).
+   character hold and the frame floor ([reading
+   time](../frameworks/reading-time.md); the speed table is in
+   `video-production` captions).
 2. Each line starts 0 to 3 frames before its first word and ends 6 to 12
    frames after its last, or later for reading.
 3. No title crosses a cut mid-hold; a word appears on a cut where it can.
@@ -25,8 +26,9 @@ render is `not checked`.
 7. Names and numbers equal the brief and the brand sheet; digit style is
    one throughout.
 8. Spoken code-switching is captioned as spoken; no cut inside it.
-9. Line length: Arabic 24 to 28 characters on a short vertical film (28 to
-   36 for longer holds), English 28 to 32; two lines at most.
+9. Line length within the limits in `video-production` captions, per
+   language and per shape; two lines at most ([captions across
+   shapes](../playbooks/captions-by-shape.md)).
 10. Breaks at phrases; never between a word and its particle or a name
     and its title.
 

@@ -17,6 +17,6 @@ Run on a title sheet with stills or on a graphic's text layer.
       the finding says "read from the frame".
 - [!] A price or date that shows only in the frame is checked.
 - [ ] Letter joining, marks, bracket sides and clipping are listed as
-      "person to confirm" with the row id; none is judged by the agent.
+      "automated check" with the row id; none is judged by the agent.
 - [ ] Separated or reversed letters are reported as a source problem.
 - [!] Two blocks of one card make the same claims.

@@ -1,0 +1,11 @@
+This package follows the method of two Apache License 2.0 projects, read
+for method only; none of their source is copied here:
+
+- google-marketing-solutions/gps-sgtm-pantheon (Google), for how a
+  server container sends the same event to Google and Meta with one
+  event id and hashed contact fields.
+- facebookincubator/ConversionsAPI-Tag-for-GoogleTagManager (Meta
+  Platforms), for the Conversions API event shape, the field names and
+  the normalise-then-hash rules for contact fields.
+
+The code in src/ is our own.

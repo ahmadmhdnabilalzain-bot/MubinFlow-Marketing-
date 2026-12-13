@@ -10,3 +10,5 @@ export * from "./svg";
 export * from "./text";
 export * from "./weight";
 export * from "./offset";
+export * from "./sheet";
+export * from "./blur";

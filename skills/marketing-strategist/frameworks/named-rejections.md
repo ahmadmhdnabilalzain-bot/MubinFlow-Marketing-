@@ -40,7 +40,8 @@ whoever asks. Say no on paper, name the rule, offer the lawful route.
 10. **Fake surge pricing, bait-and-switch, hidden fees.** See
     [offer timing](offer-timing-and-live-pricing.md).
 11. **Passing off an AI draft as checked fact.** Every figure needs a
-    tag; every model claim is checked by a person
+    tag; every model claim is checked by automated readers
+    (`packages/reader-panel`)
     ([AI in strategy](ai-in-strategy-work.md)).
 12. **Cause-linked offers without checks** (charity tie-ins):
     licensed charity, written agreement, claim reviewed, owner

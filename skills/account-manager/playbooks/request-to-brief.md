@@ -19,6 +19,9 @@ and permits), `onboarding-pack` (Project setup and onboarding timeline),
 `roadmap-90d`, the `content-calendar` and the open actions in the last
 `client-update`.
 
+Also read the client's [client context](../frameworks/client-context.md)
+before you brief: it holds voice, proof and off-limits for every agent.
+
 ## Steps
 
 1. **Capture the request verbatim.** Copy the client's words, with date, channel
@@ -78,7 +81,7 @@ specialist who did not attend the call could start from it alone.
 ## Output
 
 `work-request` (template linked above), plus the confirmation message to the
-client, prepared for release by a person.
+client, which the client releases (release level, LEDGER 4a).
 
 
 ## Failure modes

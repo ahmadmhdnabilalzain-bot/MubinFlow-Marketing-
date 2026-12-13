@@ -13,7 +13,7 @@ from a reference page is a validation error whose `loc` names the field
 - 400 `validation_error`, `invalid_request`: fix the named `param`; do
   not retry unchanged.
 - 401 `authentication_error`: `invalid_api_key`, `missing_api_key`,
-  `invalid_authorization_header`: stop; the key is a person's matter, not
+  `invalid_authorization_header`: stop; the key is the owner's matter, not
   the agent's.
 - 402 `payment_required`: `insufficient_credits`: stop and report; do not
   retry.

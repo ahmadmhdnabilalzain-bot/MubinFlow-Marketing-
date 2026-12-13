@@ -5,6 +5,7 @@
 import { createHash } from "node:crypto";
 import { AsyncLocalStorage } from "node:async_hooks";
 import type { SqlRunner } from "../../host-pg/src";
+import { S } from "../../host-pg/src/stmts";
 import type { MarketingTask } from "@payroll/contract";
 import { marketingScreenOf } from "@payroll/engine/marketing";
 import { marketingDemoCapabilities, marketingFixture }
@@ -50,6 +51,8 @@ export type Counters = {
 };
 
 const storage = new AsyncLocalStorage<MarketingTask>();
+/** Set while the harness plays a person (the answers it polls for). */
+const people = new AsyncLocalStorage<true>();
 
 /** Wraps the host's `agent-run` handler so the session knows its task. */
 export function knowTask(h: ProdHost) {
@@ -124,30 +127,55 @@ function withBudget(input: unknown) {
   return input;
 }
 
+/** A statement's name in the store's table, else its first words. */
+const names = new Map(Object.values(S).map((x) => [x.sql, x.name]));
+const nameOf = (text: string) => names.get(text.replace(/\s+/g, " ")
+  .trim()) ?? text.trim().split(/\s+/).slice(0, 4).join(" ")
+  .toLowerCase().slice(0, 40);
+
+/** Counts a query by the first frames of the code that sent it. */
+function callers(into: Map<string, number>, name: string) {
+  Error.stackTraceLimit = 40;
+  const f = (new Error().stack ?? "").split("\n").slice(2)
+    .map((l) => /packages\/([^:)]+:\d+)/.exec(l)?.[1] ?? "")
+    .filter((x) => x && !/host-pg\/src\/(store|scope|sql|runner)/.test(x)
+      && !/ports\/common/.test(x)
+      && !/load-kit/.test(x)).slice(0, 4).join(" < ");
+  into.set(`${name} @ ${f}`, (into.get(`${name} @ ${f}`) ?? 0) + 1);
+}
+
 /** The database, timed: each query's real time, and how many were in
  * flight together. */
 export function timed(db: SqlRunner) {
-  const m = { n: 0, ms: [] as number[], inflight: 0, peak: 0,
+  const m = { callers: new Map<string, number>(), n: 0, people: 0,
+    ms: [] as number[], inflight: 0, peak: 0,
     byKind: new Map<string, { n: number; ms: number; max: number }>() };
-  const note = (text: string, ms: number) => {
-    const k = text.trim().split(/\s+/).slice(0, 3).join(" ")
-      .toLowerCase().slice(0, 40);
+  const note = (text: string, ms: number, p?: unknown[]) => {
+    const n = nameOf(text);
+    const k = /^rec(Get|List|Range)$/.test(n) ? `${n}:${String(p?.[1])}` : n;
     const x = m.byKind.get(k) ?? { n: 0, ms: 0, max: 0 };
     x.n += 1; x.ms += ms; x.max = Math.max(x.max, ms);
     m.byKind.set(k, x);
   };
-  const wrap = async <T>(text: string, f: () => Promise<T>) => {
+  const wrap = async <T>(text: string, f: () => Promise<T>,
+    p?: unknown[]) => {
+    const mine = people.getStore() === true;
+    if (mine) m.people += 1;
+    else if (process.env.LOAD_STACKS) callers(m.callers, nameOf(text));
     m.inflight += 1; m.peak = Math.max(m.peak, m.inflight);
     const t = performance.now();
     try { return await f(); } finally {
       const d = performance.now() - t;
-      m.inflight -= 1; m.n += 1; m.ms.push(d); note(text, d);
+      m.inflight -= 1; m.ms.push(d);
+      if (!mine) { m.n += 1; note(text, d, p); }
     }
   };
   const out: SqlRunner = { ...db,
-    query: (t, p) => wrap(t, () => db.query(t, p)),
+    query: (t, p) => wrap(t, () => db.query(t, p), p),
     exec: (s) => wrap(s, () => db.exec(s)),
-    transaction: (fn) => wrap("transaction", () => db.transaction(fn)) };
+    transaction: (fn) => wrap("transaction", () => db.transaction(
+      (tx) => fn({ query: (t, p) => wrap(t, () => tx.query(t, p), p),
+        exec: (s) => wrap(s, () => tx.exec(s)) }))) };
   return { db: out, m };
 }
 
@@ -162,7 +190,10 @@ export const refusals: string[] = [];
 /** What a person at a client would do next, done at once: the client
  * approves, the access list is released, the plan is approved. The
  * count of answers made. */
-export async function answerPeople(h: ProdHost, svc: {
+export const answerPeople = (...a: Parameters<typeof answering>) =>
+  people.run(true, () => answering(...a));
+
+async function answering(h: ProdHost, svc: {
   queue: Record<string, (i: unknown) => Promise<{ ok: boolean;
     code?: unknown }>>;
   plan: { approve(i: unknown): Promise<{ ok: boolean; code?: unknown }>;

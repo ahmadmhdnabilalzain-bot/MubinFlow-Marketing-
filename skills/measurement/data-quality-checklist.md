@@ -6,6 +6,19 @@ recorded in the report's notes with its size and what it does to the
 conclusion. Run the full list at onboarding and each quarter; run the
 daily subset every day (marked D).
 
+## Map
+
+- Lines 22-40: is tracking alive and complete.
+- Lines 41-54: can sources and channels be told apart.
+- Lines 55-66: are the figures comparable.
+- Lines 67-86: do the sources reconcile.
+- Lines 87-98: is the statistics sane.
+- Lines 99-107: governance.
+- Lines 108-126: publisher and ad-server counts.
+- Lines 127-221: how wide a gap is allowed.
+- Lines 222-228: how to record the outcome.
+- Lines 229-236: what usually goes wrong.
+
 ## A. Tracking is alive and complete
 
 1. (D) Every primary conversion recorded at least one event in the last
@@ -52,6 +65,9 @@ daily subset every day (marked D).
 15. Partial days and open attribution windows are marked provisional.
 
 ## D. Reconciliation
+
+Procedure and the rules for adding totals: [reconciling reports](
+reconciling-reports.md).
 
 16. Platform spend equals the billed invoice or card statement within 2
     percent (media spend rarely reconciles to the cent because of tax

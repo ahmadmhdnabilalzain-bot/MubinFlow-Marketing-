@@ -1,12 +1,12 @@
 ---
 name: ecommerce
 description: >-
-  Shared knowledge pack on e-commerce practice for UAE and GCC online
+  Shared knowledge pack on e-commerce practice for UAE online
   sellers: the market landscape, store platforms (Shopify, WooCommerce),
   payments and pay-later, store structure, product pages, marketplace
   listings and ads, product feeds, pricing and promotions, checkout,
-  delivery and returns, retention, store unit economics, selling across
-  the Gulf, seasonal playbooks, reviews and customer service. Load it
+  delivery and returns, retention, store unit economics, seasonal
+  playbooks, reviews and customer service. Load it
   when planning, building, auditing or advertising an online store or
   a marketplace presence, or when any task turns on how UAE shoppers
   buy, pay, receive and return goods.
@@ -14,8 +14,8 @@ description: >-
 
 # E-commerce (shared pack)
 
-Scope: the practice of selling physical goods online in the UAE and
-the wider Gulf, for the strategist, CRO, PPC, SEO, CRM, web developer
+Scope: the practice of selling physical goods online in the UAE,
+for the strategist, CRO, PPC, SEO, CRM, web developer
 and analyst agents. Flows themselves (email, WhatsApp automations)
 live in the CRM role pack; metric definitions live in
 [measurement](../measurement/SKILL.md); marketplace and platform ad
@@ -36,10 +36,11 @@ calendar live in [uae-market](../uae-market/SKILL.md).
 
 ## Acting alone
 
-This pack gives practice, not permission. An agent drafts and signs
-off listings, feeds, price and promotion changes, store edits and
-message copy, then prepares them for a person's release; it makes
-none of them live alone. Inside a standing release (named limits,
+This pack gives practice, not permission. An agent drafts and checks
+listings, feeds, price and promotion changes, store edits and
+message copy (checked by automated readers), then prepares them for
+the client's release (release level, LEDGER 4a); it makes none of
+them live alone. Inside a standing release (named limits,
 owner, end date) it may apply the changes the release lists. It
 stops spend or a live automation it owns as a safe stop and logs it;
 starting again is a release. Replies to complaints, refunds, price
@@ -69,6 +70,8 @@ terms and returns decisions are never automatic.
   shipping promises, carriers or a returns policy.
 - [Retention](retention.md): read when planning repeat purchase,
   subscription or loyalty.
+- [Referral and affiliate](referral-and-affiliate.md): read when a
+  store wants buyers or partners to bring new buyers for a reward.
 - [Unit economics](unit-economics.md): read when judging store
   profit, ad efficiency or the cost of cash on delivery.
 - [Marketplace advertising](marketplace-advertising.md): read when
@@ -84,8 +87,6 @@ terms and returns decisions are never automatic.
 - [Measuring marketplace and retail media](retail-media-measurement.md):
   read when comparing platform, marketplace and blended return, setting
   up an incrementality check, or judging off-site retail media.
-- [Selling across the Gulf](gcc-selling.md): read when shipping
-  beyond the UAE, especially to Saudi Arabia.
 - [Seasonal playbooks](seasonal-playbooks.md): read when planning
   Ramadan, Eid, November sales, shopping festivals or gifting.
 - [Reviews and user content](reviews-ugc.md): read when collecting,

@@ -78,8 +78,8 @@ Each visual: type; metric; dimension; colour rule; target line.
 - Filters: source and date range; defaults this month; language toggle:
   yes (English and Arabic labels).
 - View: Hessa (managing partner), Arjun (business development),
-  `account-manager`; edit: `marketing-analyst`. A live link to Hessa is a
-  person's release.
+  `account-manager`; edit: `marketing-analyst`. A live link to Hessa is the
+  client's release (release level, LEDGER 4a).
 - Personal data: no company names or contact details; client names are
   confidential; cohort cells under 10 companies are merged.
   See [personal data](../frameworks/personal-data-reports.md).

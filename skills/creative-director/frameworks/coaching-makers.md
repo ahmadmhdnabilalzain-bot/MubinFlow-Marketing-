@@ -151,11 +151,11 @@ Read it at every review start. Patterns to act on:
 ## Tools
 
 - The `review-decision` and the fault log: the agent's own records.
-- A shared board or document (Figma comments, a shared drive): a
-  person or the client's hands open it; the agent writes the note and
+- A shared board or document (Figma comments, a shared drive): the
+  client's hands open it; the agent writes the note and
   the page. Not available to the agent: live critique sessions and
-  one-to-one conversations. Say so and route them to a person on the
-  agency side, giving the notes to read aloud.
+  one-to-one conversations. Say so and give the client the notes in
+  writing instead.
 
 ## Failure modes and how to catch them
 

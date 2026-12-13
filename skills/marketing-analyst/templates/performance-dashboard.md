@@ -43,7 +43,8 @@ definitions are linked to the shared
 
 ## Interactivity and access
 - Filters and defaults; language toggle (yes/no); who views and edits (agent
-  ids or named roles); how a client link is released (a person's release).
+ids or named roles); how a client link is released (the client's release, LEDGER
+  4a).
 - Personal-data rule: aggregate only, groups under the stated size merged.
 
 ## Quality rules

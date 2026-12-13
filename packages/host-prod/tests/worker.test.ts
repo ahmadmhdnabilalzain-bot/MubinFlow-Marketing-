@@ -93,6 +93,37 @@ describe("a run that never left the queue", () => {
     });
 });
 
+describe("a run placed in the background", () => {
+  it("answers pending at once, and collect hands the run back later",
+    async () => {
+      const db = await freshDb();
+      const h = await host(db, { now: hand(undefined, 50) });
+      const runner = queuedRunner(db, h.queue.enqueue, h.time.ms,
+        { pollMs: 10, waitMs: 100, background: true });
+      const task = { id: "t4", client: CLIENT };
+      const ask = () => runner.run(CLIENT, { task: task as never,
+        tools: undefined as never }) as Promise<any>;
+      const first = await ask();
+      expect(first.ok === false && first.code).toBe("pending");
+      // placed again, it is the same unit, never a second
+      const again = await ask();
+      expect(again.ok === false && again.code).toBe("pending");
+      const n = await db.query("select count(*) as n from queue_units "
+        + "where unique_key = 'run:t4'");
+      expect(Number(n.rows[0]!.n)).toBe(1);
+      const gone = await runner.collect!(CLIENT, { id: "none" } as never);
+      expect(gone).toBeUndefined();
+      const going: any = await runner.collect!(CLIENT, task as never);
+      expect(going.ok === false && going.code).toBe("pending");
+      await db.query("update queue_units set state = 'done', result = "
+        + "'{\"run\":{\"id\":\"run-4\"}}' where unique_key = 'run:t4'");
+      const done: any = await runner.collect!(CLIENT, task as never);
+      expect(done.ok).toBe(true);
+      expect(done.run).toEqual({ id: "run-4" });
+      await h.close();
+    });
+});
+
 describe("the passes by the clock", () => {
   it("an alert pass for the host, an alarm pass for each client once",
     async () => {

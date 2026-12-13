@@ -54,5 +54,6 @@ attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`).
 - [ ] Nothing offends religious or national sensitivities; attested-usage check
       passed.
 - [ ] English gloss attached for each Arabic field.
-- [ ] Reviewer name, role and date recorded, or "not reviewed" with the
-      risk.
+- [ ] Reader-panel result recorded: the three blind readers and the
+      date, marked "checked by automated readers"; a piece that fails
+      twice is refused, not escalated.

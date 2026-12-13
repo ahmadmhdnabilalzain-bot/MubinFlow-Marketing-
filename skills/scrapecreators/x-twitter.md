@@ -29,8 +29,9 @@ Rules for X work:
 1. For "what does this account say", read `user-tweets` and say it
    is the top-engagement window.
 2. For "what is being said about the brand now", X search through
-   this API is weak; use a person-reviewed manual search or the
-   client's own social listening, and say so.
+   this API is weak; use the client's own social listening
+   (`packages/listening`, `../social-listening/SKILL.md`), and say
+   there is no other tool read.
 3. `views` exists on tweets; compare views to followers for reach, and
    name the date.
 4. Verified checkmarks are paid on X: `is_blue_verified` is not a
@@ -55,7 +56,7 @@ Rules for X work:
   [judgment].
 - Truth Social: profile, user posts, post (10 credits when media is
   found and downloaded, else 1). [S3] A UAE brief rarely needs it;
-  do not read political accounts without a person's release
+  do not read political accounts without the client's release
   (terms-and-privacy.md).
 
 ## UAE notes

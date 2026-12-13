@@ -21,7 +21,7 @@ whether to go there at all.
   weight and physics; light, shadow and material; depth of field;
   motion blur; pacing and easing; clean edges; colour and finish. A
   piece that lacks these is not finished, however clean its measures.
-- Until a viewer or a person has laid the piece beside its
+- Until a blind model viewer has laid the piece beside its
   references, it has no score for craft.
 - A client's own product, place, person or result is shown as it is:
   from the client's files and pictures, whatever the route
@@ -112,7 +112,7 @@ A generated clip is footage to be matched, not a finished layer.
 - Motion blur and grain match the shot beside it
   ([compositing-basics.md](compositing-basics.md)).
 - Judge it as media-generation's judging file says; the pack's
-  `viewer-or-person` marker applies to smoothness.
+  `viewer-or-check` marker applies to smoothness.
 
 ## Worked mini-example
 
@@ -137,8 +137,9 @@ a reference and a fallback to the still.
   finished. Instead: name which of the craft items above is missing,
   fix it on the route chosen (a physics step, a light and a shadow, a
   blur, an easing curve) or change the route for a reason of the job,
-  and have the piece laid beside its references by someone who did not
-  make it (`docs/standards/quality-bar.md`).
+  and have the piece laid beside its references by blind model viewers
+  (`packages/viewer-frames`) that did not make it
+  (`docs/standards/quality-bar.md`).
 - Generating a background that a gradient would serve.
 - Generating a shot that includes a logo or the product's label.
 - Spending the second attempt on wording when the model cannot do the

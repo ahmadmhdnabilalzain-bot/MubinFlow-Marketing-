@@ -17,7 +17,7 @@ speaker checked the piece.
 ## 1. Blind reads
 - Gulf-reader read (written first): <verdict, items>
 - Gemini as Emirati: <verdict, items>
-- Gemini as Saudi: <verdict, items>
+- Gemini as an Arab resident of another nationality: <verdict, items>
 
 ## 2. Back-translation
 | Line | Arabic | Back-translation | Matches brief |
@@ -37,12 +37,14 @@ Result: attested | not found, replaced | not found, plain line.
 - Names and numbers flagged: <list or none>
 
 ## Decision
-<keep | change | plain line> per line; who releases: a person under
-the release rules for a launch, legal, religious or royal line.
+<keep | change | plain line> per line; for a legal, religious, royal,
+national or health line: avoid it or leave it out, and tell the
+client.
 ```
 
 Fill-in rules:
-- Never write "native", "approved by a native" or "checked by a
-  speaker" anywhere on the sheet.
+- Never write "native", "approved by a native" "checked by a
+  speaker" or "checked by a person"; say "checked by automated
+  readers" anywhere on the sheet.
 - A link without a date does not count.
 - Keep the sheet with the piece; the Creative Director reads it.

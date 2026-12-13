@@ -55,7 +55,7 @@ the `generation-plan` (for a generated shot, a re-take may be cheaper).
 
 ## Decision points
 
-- The object crosses a face or a hand: hold for a person; the bench
+- The object crosses a face or a hand: hold for machine check; the bench
   cannot do it. Reframe or change the shot.
 - Large object (more than 10 per cent of the frame) over a complex
   background: do not fill; change the shot. [judgment]
@@ -85,5 +85,7 @@ before and after.
 
 ## Effort
 
-A still-plate patch: 20 to 40 minutes. A moving-plate removal by a
-person: 2 to 6 hours a 5-second shot. [judgment]
+A still-plate patch: the patch itself 20 to 40 minutes; with the
+grain match, the 100 per cent check and a preview encode, 1 to 2
+hours, which is the figure to plan and quote. A moving-plate removal
+by a person: 2 to 6 hours a 5-second shot. [judgment]

@@ -8,7 +8,7 @@ by nature. What is judged is the result beside its references; how it
 is made decides its ceiling only through its craft: movement that obeys
 weight and physics; light, shadow and material; depth of field; motion
 blur; pacing and easing; clean edges; colour and finish. A piece that
-lacks these is not finished, on any route. Until a viewer or a person
+lacks these is not finished, on any route. Until a blind model viewer
 has laid it beside its references it has no score for craft.
 
 ## The table the agent fills and keeps with the piece
@@ -133,7 +133,7 @@ pictures. The account manager sends it (the agent drafts):
 - File rules: original files at full size, not screenshots or
   messaging-app copies; at least a few of each; nobody identifiable
   unless consent is arranged.
-- A phone shoot is a person's job: the agent gives the list, does
+- A phone shoot is the client's own job: the agent gives the list, does
   not shoot, and does not proceed until the host reports the files
   and the analysis measures them (references-consistency.md).
 

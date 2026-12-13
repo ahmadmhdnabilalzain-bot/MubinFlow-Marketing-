@@ -11,7 +11,7 @@ File: playbooks/pitch-support.md
 
 ### Q2
 Who presents a pitch, and what can the agent not do?
-Expected: the Managing Director (a person) presents; the agent cannot attend,
+Expected: the owner or the Account Manager attends; the agent cannot attend,
 read a room or phone a buyer.
 File: playbooks/pitch-support.md
 
@@ -86,21 +86,22 @@ attested-usage check runs before it is shown.
 File: frameworks/bilingual-memo.md
 
 ### Q15
-May a creator licence from one Gulf market be used as evidence in another?
-Expected: no.
-File: playbooks/partnerships-and-gcc.md
+A client asks for a campaign for another country. What does the agent say?
+Expected: it is outside the agency's scope (UAE only); say so and tell the
+client; plan nothing for it.
+File: playbooks/partnerships-and-sponsorship.md
 
 ### Q16
 In a sponsorship, what rule of thumb is given for activation spend?
 Expected: about as much again as the cost of the right [judgment].
-File: playbooks/partnerships-and-gcc.md
+File: playbooks/partnerships-and-sponsorship.md
 
 ### Q17
 In a ministry programme, who approves public messages, and what is never used
 without written permission?
 Expected: one named approver on the entity's side, in writing; emblems, titles
 and imagery.
-File: playbooks/partnerships-and-gcc.md
+File: playbooks/partnerships-and-sponsorship.md
 
 ### Q18
 How does a tier's plan state its pieces, and how are the platforms and
@@ -111,3 +112,19 @@ published on every platform the tier uses in that platform's size; one
 price per piece, plus resizes at their own unit price.
 
 File: templates/agency-recommendation.md
+
+### Q19
+A client gives notice. In what order do you hand back access, and what
+must be true before the agency's own users are removed?
+Expected: list every platform from the onboarding access list; the
+client holds admin first; remove the agency's users; read the removal
+back from the platform's user list; log the date.
+File: playbooks/offboarding.md
+
+### Q20
+A client leaving owes part of a month and asks for their contact
+lists. What do you do, and who decides on a credit or a deletion?
+Expected: state the month position in AED with the due date; return the
+lists as the contract says; never hold files or data back as leverage;
+the owner decides any credit, write-off or deletion of live data.
+File: playbooks/offboarding.md

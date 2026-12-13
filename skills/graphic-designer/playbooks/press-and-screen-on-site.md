@@ -7,18 +7,20 @@ Verified: 2026-12-10
 A print run, a large-format banner or wrap, a pack with finishes or
 a venue screen, an LED wall or roadside display is about to be made or
 switched on, and colour, finish, legibility or fit decide whether it
-works. This is a role that needs a person in the room. The agent cannot
-stand at a press, hold a swatch, climb to a billboard or see a screen. It
-can brief the person who does, give them a method with numbers, and
-judge the photographs and notes they bring back.
+works. This role needs someone physically at the press or screen. The
+agent cannot stand at a press, hold a swatch, climb to a billboard or
+see a screen. It briefs whoever is there, gives them a method with
+numbers, and judges the photographs and notes they bring back with
+`packages/viewer-frames` and `packages/image-score`.
 
 ## Who does it
 
 - The client's marketing person, a person from the agency side, the
   printer's account manager with a client's written sign-off, or a
   hired production manager. Name one person and a stand-in before the
-  day. Release is a person's act: the person on site
-  prints their name on the proof record (`prepare-print-files.md`).
+  day. The client releases (release level, LEDGER 4a): the client's
+  authorised user prints their name on the proof record
+  (`prepare-print-files.md`).
 - For outdoor and venue work the permit and approval chain sits with
   the owner and the `out-of-home` pack (approvals-and-permits.md,
   reading-a-spec-sheet.md) and the compliance pack
@@ -86,7 +88,7 @@ name is on the record.
 
 1. Get the venue's technical sheet before design (pixel pitch,
    resolution, ratio, brightness, safe area) (`screens-at-distance.md`).
-2. Test card first: a person shows a grey ramp, the brand colours,
+2. Test card first: whoever is on site shows a grey ramp, the brand colours,
    a line of the smallest Arabic and Latin text, and the safe-area
    frame on the real screen at the real distance.
 3. Check in daylight and at night if the screen is outdoor: contrast

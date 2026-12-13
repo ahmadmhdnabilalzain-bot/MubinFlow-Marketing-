@@ -15,7 +15,7 @@ Check in order: is the constraint a policy (fix it); is demand
 temporary (use a freelancer); can an agent take the repeatable part
 (see [resource models](../frameworks/resource-models.md)); is the
 load sustained and skilled (hire). Present the cost per accepted
-item for each option. A person decides, with the Managing
+item for each option. The owner decides, with the Managing
 Director agent's preparation.
 
 ## Role request

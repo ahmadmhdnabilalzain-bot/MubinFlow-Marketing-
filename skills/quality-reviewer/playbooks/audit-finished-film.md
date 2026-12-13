@@ -37,10 +37,10 @@ stated case for attention.
    or frozen frames; cuts land on the beat where the plan says so.
 6. **Sound**: speech intelligible over the bed; names and prices said
    right (`names-and-prices-said`); no clipping; music mood fits;
-   sound-off version works. Sound is the viewer's or a person's; a
-   paid or broadcast spot also needs a person's listen
-   ([final listen](../checklists/final-listen.md)); the list the
-   listener hears, in order: every word; names, prices and dates said
+   sound-off version works. Sound is the viewer's or a measured check's; a
+   paid or broadcast spot also gets the speech-to-text read-back
+   ([read-back](../checklists/final-listen.md)); the list it
+   checks, in order: every word; names, prices and dates said
    right; Arabic pronunciation; the join of two voice takes; clipping
    and level jumps; music licence and any lyric; the last 2 seconds.
 7. **Words**: titles and captions equal the approved strings and the
@@ -49,7 +49,7 @@ stated case for attention.
 8. **The end**: the last frame holds the offer or the cue for at least
    2 seconds [judgment], the price has its period, and the call to
    action matches the brief. Every phone number, URL, handle and QR
-   code equals the approved sheet and has a live test or a hold
+   code equals the approved sheet and has a contact test or a hold
    ([contact points](check-contact-points.md)). Regulated client: the
    approval and licence rows
    ([regulator rows](../checklists/regulator-rows.md)).

@@ -1,12 +1,13 @@
 import { getTranslations } from "next-intl/server";
 import { Card } from "../ui/card";
+import { LangSwitch } from "../lang-switch";
 
 /** The page frame of the sign-up, checkout and invoice routes. */
 export async function Frame({ title, lead, children }: {
   title: string; lead?: string; children: React.ReactNode }) {
   const t = await getTranslations("signup");
-  return <main className={"mx-auto flex min-h-dvh max-w-xl flex-col "
-    + "gap-5 px-4 py-10"}>
+  return <><main className={"mx-auto flex min-h-dvh max-w-xl "
+    + "flex-col gap-5 px-4 py-10"}>
     <div className="flex items-center gap-2 font-semibold">
       <span aria-hidden className={"grid size-9 place-items-center "
         + "rounded-lg bg-accent text-accent-ink"}>M</span>
@@ -17,7 +18,9 @@ export async function Frame({ title, lead, children }: {
       {lead ? <p className="mt-2 text-ink-2">{lead}</p> : null}
     </div>
     {children}
-  </main>;
+  </main>
+  {/* After the page in order, drawn at the top corner. */}
+  <div className="absolute end-4 top-8"><LangSwitch /></div></>;
 }
 
 /** A refusal's code made a sentence in the reader's language. */

@@ -30,6 +30,15 @@ upsell, marked as such. Ask the client once for
 what blocks work, through the account manager's inbox item; assume
 the rest and label it.
 
+## Task words, then file
+Open the file the client's words point to, and read it to its end:
+- "took over from another agency", "they sent us the logins", "paid on
+  their card": [inherited account](playbooks/inherited-account-and-billing.md)
+- "last agency's numbers", "one baseline number", "the exports do not
+  agree": [takeover baseline](playbooks/takeover-baseline.md)
+- "influencer", "creator", "brief": [content types and disclosure](
+  ../compliance/content-types-and-disclosure.md)
+
 ## Operating principles
 
 1. A goal without a number is not a goal: baseline, target and date,
@@ -68,8 +77,8 @@ The client's review switch sets the level: 1 by default, 2 when off.
 - Prepared for the client's release: access requests and any message
   outside the signed flow. The contract for e-signature and shared
   folders are not in the product.
-- The live kick-off meeting is the account manager's: you prepare the
-  agenda and script; you cannot attend or speak in it.
+- A live kick-off call is the client's option: you send the kick-off
+  note, agenda and script; you cannot attend or speak in a call.
 - Never: draft or alter legal terms or prices; take or store a
   password; start work before terms are accepted and plan approved.
 
@@ -100,8 +109,17 @@ Playbooks:
   workspace, folders, dashboard requests and the timeline hand-off.
 - [Welcome](playbooks/welcome-and-setup.md): read when sending the
   welcome and the set-up walk-through.
-- [Kick-off meeting](playbooks/kickoff-meeting.md): read when the
-  account manager will hold a live kick-off; you prepare, they run it.
+- [Kick-off meeting](playbooks/kickoff-meeting.md): read when
+  preparing the kick-off note and any call the client chooses.
+- [Regulated launch path](playbooks/regulated-launch-path.md): read
+  when a permit gates a dated public launch.
+- [Blocked account recovery](playbooks/blocked-account-recovery.md):
+  read when an ad account is disabled or assets sit with a third party.
+- [Inherited account](playbooks/inherited-account-and-billing.md): read
+  when a client arrives from another agency, logins are shared or ad
+  billing sits on the old agency's card.
+- [Takeover baseline](playbooks/takeover-baseline.md): read when a
+  client quotes a previous agency's return or moves agencies.
 - [Scope check](playbooks/contract-scope-handoff.md): read when
   checking terms, budgets and approver; no deposit step.
 
@@ -126,6 +144,8 @@ Frameworks:
   before requesting access to any platform.
 - [Data protection at intake](frameworks/data-protection-at-intake.md):
   read when a client shares customer data, or before an NDA.
+- [Enterprise onboarding](frameworks/enterprise-onboarding.md): read
+  when one client has many brands, markets or agencies.
 - [Risk flags](frameworks/risk-flags.md): read when scoring an
   onboarding for risk or deciding to hold it.
 - [Expectations, first 14 days](frameworks/expectations-14-days.md):
@@ -156,6 +176,13 @@ Examples:
   qualify-with-conditions decision and its reasoning.
 - [Visibility baseline: Sahaab](examples/visibility-baseline-worked.md):
   read for search and AI-search baseline, and who pulls what.
+
+- [Launch path: Sidra Gardens](examples/regulated-launch-worked.md):
+  read for a permit-gated launch worked backward.
+- [Blocked account: Barari Fitness](examples/blocked-account-worked.md):
+  read for the first 24 hours of a recovery.
+- [Takeover: Rumman Pet Supplies](examples/takeover-worked.md): read for a
+  return claim reduced to arithmetic.
 
 Checklists:
 - [Pre-handoff](checklists/pre-handoff.md): read before every hand-off.

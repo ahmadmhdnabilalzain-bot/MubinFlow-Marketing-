@@ -29,6 +29,10 @@ const N = Number(process.env.LOAD_CLIENTS ?? 30);
 const SPEED = Number(process.env.LOAD_SPEED ?? 40);
 const SLOTS = Number(process.env.LOAD_SLOTS ?? 4);
 const PROCS = Number(process.env.LOAD_PROCS ?? 1);
+// Runs are placed in the queue and picked up later (LOAD_BG=0: waited for).
+const BG = process.env.LOAD_BG !== "0";
+// The most real minutes the run may take before it is called unfinished.
+const MAX_MIN = Number(process.env.LOAD_MAX_MIN ?? 40);
 describe.skipIf(!ON)("thirty clients at once", () => {
   it("runs them to the content calendar and reports", async () => {
     const clock = speedClock(T0, SPEED);
@@ -40,7 +44,8 @@ describe.skipIf(!ON)("thirty clients at once", () => {
     const h = await host(t.db, { session: session as never,
       now: clock.ms }, { queue: { slots: SLOTS, idleMs: 100,
         leaseMs: 120_000, dailyBudgetMicros: 1_000_000_000,
-        runCeilingMicros: 5_000_000 } } as never);
+        runCeilingMicros: 5_000_000,
+        background: BG } } as never);
     knowTask(h);
     const r = await h.operator.costTable(OP, marketingFixture("cost-table"));
     if (!(r as { ok: boolean }).ok) throw new Error("cost table");
@@ -81,7 +86,7 @@ describe.skipIf(!ON)("thirty clients at once", () => {
       process.env.LOAD_LOG ?? "/tmp/load-30.log", l + "\n");
     const startedReal = Date.now();
     let seen = 0, seenAt = Date.now();
-    while (done() < N && Date.now() - startedReal < 40 * 60_000
+    while (done() < N && Date.now() - startedReal < MAX_MIN * 60_000
       && Date.now() - seenAt < 120_000) {
       if (counters.runs.length !== seen) {
         seen = counters.runs.length; seenAt = Date.now();
@@ -157,5 +162,5 @@ describe.skipIf(!ON)("thirty clients at once", () => {
     console.log(JSON.stringify(out, null, 1));
     expect(counters.twice).toEqual([]);
     await h.close();
-  }, 30 * 60_000);
+  }, (MAX_MIN + 5) * 60_000);
 });

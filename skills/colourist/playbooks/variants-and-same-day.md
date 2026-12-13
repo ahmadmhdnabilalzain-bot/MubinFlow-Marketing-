@@ -54,6 +54,115 @@ Graded master, the list of ratios, the editor's reframes, a stored
 - Phone clips from many people: match to one hero; send back a clip
   that fails by more than 300 K [judgment].
 
+## Several masters under a deadline
+
+A film for an HDR showroom wall, an SDR spot and a vertical social cut,
+due in 14 hours. Method: write the plan backward from the deadline,
+put a probe at the first moment a master could exist, and write down
+what stays unrendered if a probe fails.
+
+- Hours 0 to 1: probe every source, name each input space, ask for
+  the missing spec sheets. Done when the spaces are written.
+- Hours 1 to 4: convert once into the working space, correct every
+  shot, match to the hero. Done when the strict table holds.
+- Hours 4 to 6: sky windows, banding cure, skin and cloth checks.
+  Done when clipped share is under 1 per cent.
+- Hours 6 to 8: one look, one version, three reference frames.
+- Hours 8 to 9: the early probe. Render a 10-second test of each
+  master from the locked grade (a skin shot, a sky shot, a title)
+  with its own transform and tags; probe each one. Done when every
+  test reads the right primaries, transfer, matrix, range and peak.
+  A failure found here costs an hour, not the night.
+- Hours 9 to 12: render the full masters, the highest-priority one
+  first (priority: the master whose spec is in hand and whose
+  deadline is first), each from the same grade with its own
+  transform.
+- Hours 12 to 13: crop checks for each cut, titles, flicker; three
+  frames per ratio.
+- Hours 13 to 14: the final probe of every master; the delivery table
+  and the skipped list.
+
+If a probe fails and the fix cannot be rendered and probed again
+inside the hours left, that master stays unrendered and is listed as
+"not delivered: probe failed", with the reading and the cause. Order
+of loss: first the master with no spec sheet in hand; then the one
+that needs the longest render; the first-deadline master is the last
+to go. A master is never shipped unprobed, and a high-dynamic-range
+master is never made by retagging an SDR file.
+
+Rules: the final probe comes last; nothing is rendered in full before
+the grade is locked and the early probe has passed.
+
+## A batch of clips: the system
+
+Read when dozens of short clips arrive for one night.
+
+1. Probe all of them (tags, transfer, range, size). Done when each has
+   a class: generated (display-referred BT.709), phone (some HLG, to
+   be converted once), creator export (ask for the original; mark
+   "needs source" where none comes).
+2. Measure all: median, floor, ceiling, clipped share, flicker (frame
+   deviation above 1.5 per cent), skin angle and band. Cost is low.
+3. Set the look once as a CDL plus at most one LUT in a named space;
+   apply it per clip with a correction per clip. One auto-balance
+   preset over all is refused: it pumps flickering clips and erases
+   true differences.
+4. Series target: median near 42, limit 8 points across scenes. A
+   spread of 22 to 61 is explained clip by clip as a decision (a dark
+   scene) or a fix.
+5. Ceiling at 99 goes to 94 or below. Flicker above 1.5 per cent gets
+   one fixed correction; if it persists the clip returns to the
+   Generation Specialist with shot, measure and cure.
+6. Sample check: at least 10 clips or 15 per cent, whichever is
+   more, with every class and every person; view at two phone
+   brightnesses. On an uncalibrated screen the measures lead.
+7. One 16:9 cut from vertical clips is a crop with a quality loss;
+   tell the Film Editor and check each crop.
+8. Mark the pass "fast grade, v1" and list what was skipped; finish
+   within 24 hours.
+
+Licence routing: the free edition of Resolve lacks Studio features
+(for example some noise reduction); name them, do not promise them.
+A licence is spent money, so it is the owner's decision: ask once with
+the budget in view, and carry on without it.
+
+### Time budget for a batch
+
+Method: add the minutes per clip by status, then the fixed jobs, and
+compare with the hours left. Starting figures [judgment], per clip:
+
+- Measured (all clips, automatic): 0.5 minute.
+- Graded, generated clip: 2 minutes. Phone clip (convert once, match
+  to hero): 4 minutes. Creator export with an original: 4 minutes.
+- Refused (write the note, name the owner, return it): 1 minute.
+- Sampled check (view at two brightnesses, read the parade): 3
+  minutes per clip sampled.
+- Fixed: look built once, 30 minutes; report, 20 minutes.
+
+Worked, invented: 48 clips (30 generated, 12 phone, 6 creator
+exports, of which 2 have no original), 7 hours left. Measure 48 x
+0.5 = 24; look 30; generated 30 x 2 = 60; phone 12 x 4 = 48;
+creator with original 4 x 4 = 16; refused 2 x 1 = 2; sample, the
+larger of 10 clips or 15 per cent (7.2, so 10): 10 x 3 = 30; report
+20. Total 230 minutes, 3 hours 50 minutes: it fits with 3 hours 10
+minutes spare. Do the work in that order, cheapest first.
+
+When time runs out, clips drop to "needs source" in this order, and
+the report says which and why: (1) creator exports with no original,
+(2) phone clips more than 300 K from the hero that still have no
+better take, (3) generated clips whose flicker is above 1.5 per cent
+after one fixed correction (these go back to the Generation
+Specialist instead). A clip never reaches "graded" without its
+readings after; stop 30 minutes before the deadline and write the
+report with what is done.
+
+### Batch report schema
+
+One row per clip: id, class, input space, readings before (median,
+floor, ceiling, clipped, flicker, skin angle), readings after, status
+(graded, refused, needs source), look version and space, and the note
+for any refusal with its owner.
+
 ## Quality gate
 
 One grade file for all ratios; three-frame check per ratio; skipped

@@ -1,4 +1,4 @@
-# UAE and GCC: what changes for the copywriter
+# The UAE: what changes for the copywriter
 
 Verified: 2026-12-06
 
@@ -20,17 +20,18 @@ the copywriter's craft and points to the home for the rest.
    selling to consumers, assume Arabic is needed and confirm with
    counsel.
 3. Many audiences are multilingual (Hindi, Urdu, Tagalog, Russian,
-   Chinese). Ask the strategist whether the plan includes them; this
-   pack does not cover those languages.
+   Chinese). Ask the strategist whether the plan includes them. This
+   pack writes and checks English and Arabic only. Outside-language
+   rule: write no Urdu, Hindi or other language for publication
+   without a native reader's check; brief the reader with the
+   English facts, the register and what to return, and cost the check
+   in the budget ([micro budget](playbooks/micro-budget-business.md)).
 4. Bilingual layouts: Arabic leads on Arabic-led accounts; each
    language has its own block and CTA. Allow for Arabic's greater
    width [S69].
 
-5. Saudi, Kuwaiti, Qatari, Omani and Bahraini copy is not written
-   here: the white register, the country words and the per-country
-   check are in [Arabic craft](frameworks/arabic-craft.md) (Gulf
-   markets beyond the UAE). Do not carry UAE permits, greetings or
-   dates to another state without checking [judgment].
+5. Copy for another country is outside the agency's scope: say so and
+   pass it to the account manager, who tells the client.
 
 ## Calendar and greetings
 

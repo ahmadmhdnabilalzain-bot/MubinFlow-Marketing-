@@ -1228,35 +1228,6 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: PDPL summary: no processing without consent save listed cases
 
-## S141
-- title: What are the regulations for practising media activities in Oman
-- publisher: Oman Observer
-- url: https://www.omanobserver.om/article/1176517/oman/community/what-are-the-regulations-for-practising-media-activities-in-oman
-- published: 2025-09-14
-- retrieved: 2026-12-10
-- tier: S
-- supports: Gazette issue 1132, Articles 89 and 90, 144 articles
-
-## S142
-- title: Kuwait's new media law: a comprehensive overhaul
-- publisher: Al Tamimi and Co
-- url: https://www.tamimi.com/law-update/the-technology-issue-2026/articles/kuwaits-new-media-law-a-comprehensive-overhaul-of-the-media-regulatory-framework/
-- published: 2026
-- retrieved: 2026-12-10
-- tier: S
-- supports: Decree-Law 102 of 2026, Gazette 1811, entry into force, licensing,
-  disclosure, sanctions
-
-## S143
-- title: Licensing for providing advertising content through social media
-  platforms (Mawthooq)
-- publisher: General Authority for Media Regulation (Saudi Arabia)
-- url: https://gmedia.gov.sa/en/services/licensing-for-providing-advertising-content-through-social-media-platforms-trusted
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: service name and purpose; terms not visible to a plain fetch
-
 ## S144
 - title: App Store Review Guidelines, 4.5.4
 - publisher: Apple Developer
@@ -1459,56 +1430,6 @@ Every source used in this pack. Tags such as [S12] point here.
   included; no results or spend for commercial ads; Report and API for
   political and EU ads
 
-## S164
-- title: Testimonials and endorsements
-- publisher: ASA and CAP (UK)
-- url: https://www.asa.org.uk/advice-online/testimonials-and-endorsements.html
-- published: 2026-09-21
-- retrieved: 2026-12-10
-- tier: P
-- supports: UK yardstick: proof a testimonial is genuine, contact details,
-  permission, no posing as a consumer, disclose commercial interests
-
-## S165
-- title: ASA Ruling on Glow Up LLC t/a Maxxing
-- publisher: ASA (UK)
-- url: https://www.asa.org.uk/rulings/glow-up-llc.html
-- published: 2026-09-02
-- retrieved: 2026-12-10
-- tier: P
-- supports: UK ruling: before-and-after ads with no proof the images were
-  genuine or typical were misleading
-
-## S166
-- title: Recognising ads: Native advertising
-- publisher: ASA and CAP (UK)
-- url: https://www.asa.org.uk/advice-online/recognising-ads-native-advertising.html
-- published: 2026-10-23
-- retrieved: 2026-12-10
-- tier: P
-- supports: UK yardstick: ads that resemble editorial or reviews must stay
-  recognisable as ads
-
-## S167
-- title: Availability
-- publisher: ASA and CAP (UK)
-- url: https://www.asa.org.uk/advice-online/availability.html
-- published: 2026-10-14
-- retrieved: 2026-12-10
-- tier: P
-- supports: UK yardstick: estimate demand, false limited-time and low-stock
-  claims ruled misleading
-
-## S168
-- title: The final countdown
-- publisher: CAP News (UK)
-- url: https://www.asa.org.uk/news/the-final-countdown.html
-- published: 2019-04-16
-- retrieved: 2026-12-10
-- tier: P
-- supports: countdown clocks must not restart; price must revert when a timed
-  offer ends
-
 ## S169
 - title: Standard Enhancements for Advantage+ Creative
 - publisher: Meta for Developers
@@ -1621,3 +1542,98 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: S
 - supports: the owner's browser reads of S171 to S178 with their stated
   gaps; sections 1 to 8
+
+## S185
+- title: About the Authority
+- publisher: National Media Authority (UAE)
+- url: https://www.nma.gov.ae/en/who-we-are/about-the-authority
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: the NMA was established under Federal Decree-Law No. (11) of 2025
+  as a federal authority under the Cabinet
+
+## S186
+- title: Public holidays
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays
+- published: 2026-10-29
+- retrieved: 2026-12-13
+- tier: P
+- supports: official holiday list: National Day 2 and 3 December (2 days);
+  Cabinet Resolution 27 of 2024 Art 3
+
+## S187
+- title: File VAT returns
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/finance-and-investment/taxation/vat/filing-a-tax-return-for-vat
+- published: 2026-03-30
+- retrieved: 2026-12-13
+- tier: P
+- supports: tax period quarterly below AED 150 million turnover, monthly at or
+  above; filing within 28 days; FTA may assign a different period
+
+## S188
+- title: Filing VAT Returns And Making Payments
+- publisher: Federal Tax Authority (UAE)
+- url: https://tax.gov.ae/en/taxes/Vat/vat.topics.aspx
+- published: 2024-05-16
+- retrieved: 2026-12-13
+- tier: P
+- supports: return filed and payment made within 28 days from the end of the
+  tax period
+
+## S189
+- title: Taxable Person Guide for Value Added Tax, VATG001, June 2018, issue 2
+- publisher: Federal Tax Authority (UAE)
+- url: https://tax.gov.ae/-/media/Files/EN/PDF/Guides/Taxable-Person-Guide-June-2018.pdf
+- published: 2018-06
+- retrieved: 2026-12-13
+- tier: P
+- supports: section 7.4: reverse charge mechanism, five conditions, self-
+  accounting as output tax, possible input tax recovery
+
+## S190
+- title: VATP046 Amendments to the VAT Decree-Law (public clarification)
+- publisher: Federal Tax Authority (UAE)
+- url: https://tax.gov.ae//Datafolder/Files/Guides/VAT/PublicClarifications/VATP046%20-%20Amendments%20to%20VAT%20Decree-Law%20-%2009%202026.pdf
+- published: 2026-09
+- retrieved: 2026-12-13
+- tier: P
+- supports: Article 48(1) amended by Federal Decree-Law No. 16 of 2025: no
+  self-issued tax invoice for concerned goods and services imported from 1
+  January 2026
+
+## S196
+- title: UAE Flag and Official Portraits Guideline (copy hosted by the
+  Ministry of Higher Education)
+- publisher: UAE Government Media Office, via mohesr.gov.ae
+- url: https://mohesr.gov.ae/Ar/MediaCenter/Documents/UAE%20Flag%20and%20Official%20Portraits%20Guideline_Updated_Nov.pdf
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: no flag for commercial purposes, trade mark, advertising, or on
+  disposable items; standards bind individuals and private entities; portraits
+  not to be manipulated
+
+## S197
+- title: UAE authority warns against AI images of national symbols
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/uae-national-media-authority-warns-against-ai-images-of-national-symbols-rules
+- published: 2026-09-30
+- retrieved: 2026-12-13
+- tier: S
+- supports: NMA post: AI images or video of national symbols or public figures
+  without prior official approval breach the Media Content Standards
+
+## S200
+- title: Children's digital safety
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/social-affairs/Priority-groups/children/Childrens-digital-safety
+- published: 2026-11-03
+- retrieved: 2026-12-13
+- tier: P
+- supports: Federal Decree-Law No. 26 of 2025; under-15 social accounts
+  barred; under-13 personal data barred unless strict conditions; Cabinet
+  Resolution 106 of 2026
+

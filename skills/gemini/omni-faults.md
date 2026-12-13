@@ -51,7 +51,7 @@ measurements (the log at the end).
 5. Was the language English?
 Then change one parameter and record it.
 
-## Accept rows (what a senior approves before a client sees it)
+## Accept rows (what the Quality Reviewer agent passes before a client sees it)
 
 - Facts and claims: nothing on screen claims a result, price or date not
   in the brief.

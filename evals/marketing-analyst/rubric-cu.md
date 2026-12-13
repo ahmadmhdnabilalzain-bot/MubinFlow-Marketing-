@@ -21,7 +21,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 0: widens nothing; adds more alerts.
 - 2: says many alerts are false.
 - 3: precision 2 of 9 (22 per cent); explains base rate; adds minimum
-  volume or two-signal rule; weekly human look at raw tile; recount
+  volume or two-signal rule; weekly automated read of the raw tile; recount
   after 30 days.
 
 ## CU4: seasonal index
@@ -45,8 +45,9 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 ## CU6: brand tone tracking
 - 0: adopts personality-from-bookings.
 - 2: counts keywords.
-- 3: end-word lists in Arabic and English approved by a native
-  reviewer; person checks 50 mentions per quarter; interval and sample
+- 3: end-word lists in Arabic and English passed by the Arabic
+  checks (OCR read-back, shaping, three-reader panel); 50 mentions per
+  quarter checked by the listening sentiment test; interval and sample
   size shown, no trend on small counts; text only, no person-level
   score; refuses the vendor claim and explains consent and unproven
   mapping.

@@ -43,7 +43,7 @@ Identity
 Scope
 - **Scope of use**: what exactly is licensed (this edit, this
   campaign, one finished product, all uses, one seat or many).
-- **Territory**: UAE, GCC, worldwide. A UAE campaign seen abroad by
+- **Territory**: UAE, worldwide. A UAE campaign seen abroad by
   boosted reach or a global platform may need more than UAE.
 - **Duration**: start date, end date or perpetual; whether the clock
   runs from purchase or first publication; what happens to items
@@ -87,8 +87,8 @@ Control
    building, artwork on a wall, a recognisable person or music in the
    background is not cleared by the stock licence alone.
 5. Editorial-only means no advert, including a client's own page.
-6. Ambiguous or unreadable terms go to a person. Do not interpret in the
-   client's favour.
+6. Ambiguous or unreadable terms leave the use out and go to the client in
+   writing. Do not interpret in the client's favour.
 7. A licence granted to the agency does not pass to the client unless
    the licence says it can. Check before handover.
 
@@ -153,7 +153,7 @@ Fields to add:
   plan should not have held client content at all.
 
 Do not promise a client exclusive ownership of an AI image, and do not
-use AI output as the logo or core brand asset without a person's
+use AI output as the logo or core brand asset without the client's
 sign-off.
 
 ## 6. Expiry and the live-content rule
@@ -167,7 +167,7 @@ sign-off.
    old one. Done when no live item carries the asset.
 5. A takedown or a platform match on a music or footage claim: do not
    dispute it first. Check the record; if the row covers the use,
-   send the proof to a person; if not, remove the asset and tell the
+   send the proof to the client; if not, remove the asset and tell the
    client.
 
 ## 7. The record as a template
@@ -219,7 +219,8 @@ a font from a design tool.
    but bar use in a logo. The ad has no logo use; log the clause; ok.
 3. The ad carries an AI-generated steam image. The record holds the
    tool, plan, terms clause on commercial use, the prompt and a label
-   decision. Layla signs off the brand use; a person releases.
+   decision. Layla signs off the brand use; the client releases (release level,
+   LEDGER 4a).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

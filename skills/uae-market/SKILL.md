@@ -6,10 +6,9 @@ description: >-
   the fixed and the moving (Islamic) calendar with a month-by-month 2027
   planner, working week and Ramadan hours, media and platforms, buying
   behaviour, business landscape, geography and place names, money and
-  VAT display, tone and imagery, and what changes for Saudi Arabia and
-  the wider Gulf. Load it before planning, writing, scheduling or
-  targeting anything for UAE audiences, and when deciding whether UAE
-  advice still applies elsewhere in the Gulf.
+  VAT display, tone and imagery, and the UAE-only scope rule. Load it
+  before planning, writing, scheduling or targeting anything for UAE
+  audiences, and when a brief names another country.
 ---
 
 # UAE market
@@ -43,8 +42,8 @@ general facts and keep only their role-specific consequences.
 - Dates that move are planned as ranges and confirmed late.
 - Every culture rule has a reason; if you cannot state it, do not apply
   it as a rule.
-- When UAE advice meets another country, check
-  [neighbouring markets](neighbouring-markets.md) first.
+- Work aimed at another country is outside scope: see
+  [scope](scope.md).
 
 ## Router
 
@@ -80,6 +79,9 @@ general facts and keep only their role-specific consequences.
 - [Money](money.md): read when showing prices, VAT or currency.
 - [Arabic address forms](arabic-address-forms.md): read when writing
   Arabic "you", titles, names or CRM greetings for a Gulf audience.
+- [Digits and bidi](digits-and-bidi.md): read when numbers, prices, phone
+  numbers or percentages sit in Arabic layout, when asked which digit
+  form to use, "does the layout flip numbers" or a sign jumps sides.
 - [Arabic web typography](arabic-web-typography.md): read when choosing
   or setting an Arabic font, or checking a font licence.
 - [Phone numbers](phone-numbers.md): read when a form, list or import
@@ -87,8 +89,7 @@ general facts and keep only their role-specific consequences.
 - [Tone and imagery](tone-imagery.md): read when writing or reviewing
   copy, visuals, video or influencer briefs, with right and wrong
   examples.
-- [Neighbouring markets](neighbouring-markets.md): read when a brief
-  mentions Saudi Arabia, Kuwait, Qatar, Bahrain or Oman, or "GCC".
+- [Scope](scope.md): read when a brief names another country or a regional bloc.
 - [Sources](sources.md): read when a client asks where a fact comes
   from or when a fact needs re-checking.
 

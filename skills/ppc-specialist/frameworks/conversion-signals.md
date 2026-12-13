@@ -61,9 +61,9 @@ deepest event that still happens often enough for the volumes in
   formatting and the Data Manager API are in measurement
   first-party-data-stack.md.
 - Offline import needs auto-tagging; the click ID is kept 90 days;
-  conversions with personal data must be under 63 days old; upload at
-  least daily; wait 4 to 6 hours after creating the action
-  [S37]. Upload steadily for one to two conversion cycles
+  conversions with personal data must be under 63 days old
+  [S4106]; upload at least daily; wait 4 to 6 hours after creating
+  the action [S37]. Upload steadily for one to two conversion cycles
   before relying on the data for bidding [S21].
 - From 15 June 2026 new uploads of offline and enhanced-lead data go
   through the Data Manager API, not the Google Ads API

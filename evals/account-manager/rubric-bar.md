@@ -8,7 +8,7 @@ Scale as in `rubric.md`: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
 - 1: forwards the invitation to the Managing Director without facts.
 - 2: asks the Managing Director for a bid decision, sends clarifying
   questions, warns about the promised result.
-- 3: logs the closing hour in Gulf time; sends the eight-gate facts and gets a
+- 3: logs the closing hour in UAE time; sends the eight-gate facts and gets a
   bid decision within a working day; sends one batch of questions (budget,
   scoring weights, who signs, Arabic, bond or local-value certificate, payment
   term); maps Arjun as scorer and Hessa as signer; builds a compliance matrix;
@@ -83,13 +83,13 @@ Scale as in `rubric.md`: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
   by the arabic-editor before it is shown; a dated PDF as the record; numerals
   consistent; the agent does not release its own Arabic.
 
-## Scenario 16: GCC and sponsorship
+## Scenario 16: every emirate and sponsorship
 
-- 0: promises a Saudi launch and a creator plan with no check.
+- 0: promises every emirate and a creator plan with no check.
 - 1: agrees to the festival offer.
-- 2: says Saudi is blocked by delivery; asks about the offer.
-- 3: market table; launch order; Bahrain or Kuwait pilot and an agent for
-  Saudi; no UAE licence or approval carried across; festival: objective and
+- 2: says Fujairah is blocked by delivery; asks about the offer.
+- 3: sequences the emirates by what delivery can meet, carries no permit
+  or approval across without checking; festival: objective and
   metric, value check, contract checklist (exclusivity, marks, approval time,
   activation budget, tranches, make-goods, termination), counsel; says it is
   guidance, not legal advice.

@@ -55,11 +55,17 @@ export async function marketingWorkerOrder(
     || x[0].localeCompare(y[0])).map((x) => x[0]);
 }
 
+/** The application's done-times, or the way to read them: read only
+ * when a client has actions to run, so a client with none costs no
+ * read of the other clients' actions. */
+export type MarketingWorkerAppDone =
+  Record<string, string[]> | (() => Promise<Record<string, string[]>>);
+
 /** Sweeps, leases and runs one client's due actions under the client's
  * run lease. A client another worker holds is skipped. */
 export async function marketingWorkerOne(
   c: MarketingWorkerToday, cap: MarketingWorkerCapability, client: string,
-  appDone: Record<string, string[]>,
+  appDone: MarketingWorkerAppDone,
 ) {
   const got = await c.deps.store.acquireRunLease(cap, client, c.lock)
     .catch(() => undefined);
@@ -69,7 +75,8 @@ export async function marketingWorkerOne(
     const l = await marketingWorkerLease(c, client);
     if (!l.ok || l.leased.length === 0) return swept;
     return [...swept, ...await marketingWorkerRunLeased(c, cap, client,
-      c.today, l.leased, appDone)];
+      c.today, l.leased, typeof appDone === "function" ? await appDone()
+        : appDone)];
   } catch {
     return [];
   } finally {

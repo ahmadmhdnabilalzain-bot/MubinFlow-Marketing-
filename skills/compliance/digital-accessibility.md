@@ -37,11 +37,11 @@ marketing agency can claim.
   (the legislation page did not load) [unverified]. Vendor pages say
   it requires WCAG; none quoted an article. Do not tell a client it
   does.
-- No UAE rule that fixes a WCAG level for a private-sector site was
-  found in the policy or on the government pages read. State that, and
-  that the policy only encourages the private sector [S154]. This is the
-  position at the date above; a Dubai or sector rule may exist. A
-  person checks with the client's regulator or counsel. [judgment]
+- No UAE rule that fixes a WCAG level for a private-sector site was found in the
+  policy or on the government pages read. State that, and that the policy only
+  encourages the private sector [S154]. This is the position at the date above;
+  a Dubai or sector rule may exist. A system asks the client for their
+  regulator's or lawyer's written answer. [judgment]
 - A client that is a federal entity, or a contractor to one, is bound by
   contract and policy. Ask for the entity's accessibility statement and
   its Digital Accessibility Officer before scoping. [judgment]
@@ -88,8 +88,10 @@ marketing agency can claim.
 1. Automated scan of every template: done when the template list and the
    tool's version are recorded.
 2. Keyboard-only pass: every control reachable, focus visible, no trap.
-3. Screen reader pass in Arabic and English by a person; an agent
-   cannot do this. Done when the person's name and tool are recorded.
+3. Accessibility-tree walk in Arabic and English in Chromium, by
+   keyboard only: every control named, reachable and operable, focus
+   visible, task completed. Done when the date, the browser and the
+   result are recorded. It is not a person using a screen reader.
 4. Attested-usage check (the gulf-reader's attested-usage check
    (`../gulf-reader/frameworks/attested-usage.md`)) of alt text, captions and
    error messages (see the Arabic editor's checks).
@@ -107,5 +109,5 @@ marketing agency can claim.
   opinion on accessibility duties, or when a public-sector contract
   names a conformance level.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

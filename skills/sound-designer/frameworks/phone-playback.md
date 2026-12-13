@@ -31,9 +31,10 @@ person can hear is stated too.
    Scribe models) and compare it with the script. A word lost is a
    word a listener loses. [judgment]
 
-## Checks only a person can make
+## Checks the machine cannot make
 
-- How it sounds on a real phone speaker, in earphones and in a car.
+- How it sounds on a real phone speaker, in earphones and in a car:
+  read back by `packages/audio-check`; the rest stays `not heard`.
 - Whether a low effect or a sub swell reads. Say "not heard".
 - Whether the voice sounds right, not just clear.
 

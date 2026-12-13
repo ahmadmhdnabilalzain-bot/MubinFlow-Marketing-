@@ -2,61 +2,91 @@
 
 ## Trigger
 
-`logo-routes` has passed the size test sheets and the Creative
-Director's review.
+Two marks are chosen and tested
+([build three, show two](build-two-routes.md)) and the Creative
+Director has signed `logo-routes`.
 
 ## Inputs
 
-`logo-routes`, test sheets, search sheet, the attested-usage sheet
-for the Arabic wording, the client's colours.
+`logo-routes`, both test sheets, the field sheet, the concept
+list, the attested-usage sheet for the Arabic wording, the client's
+usage list.
+
+## Why two, and why the recommendation leads
+
+The client bought two routes and one decision (`LEDGER.md` 4ea).
+Two real ideas make the choice about meaning; three or more make it
+about taste, and the client mixes them. Leading with the
+recommendation is the service: the client paid for a judgement, and
+an unranked pair hands the work back to them.
 
 ## Steps
 
-1. Open with the recommendation and the reason, in two sentences tied
-   to the brief. Done when the first lines say which route and why.
-2. Show each route on a plain sheet, then in four settings (card,
-   sign, app icon, social avatar), on the client's own colours, on
-   light and dark. Done when each route has five views.
-3. Show Arabic and Latin together on every sheet, in both lockup
-   orders. Done when no sheet shows one script alone, except the
-   icon.
-4. Add one page of reasoning per route: the idea, the construction,
-   the Arabic route chosen and the test result. Done when each page
-   fits one screen.
-5. Add the line on every sheet: "Not registered, not searched for
-   trade mark." Done when the line is on all pages.
-6. State the choice the client makes and how: pick one route, or
-   sign it as it stands, or ask for the revision. Done when the page
-   names the next step and the one free revision.
-7. Send through the Account Manager for the client's release. Done
-   when the client has the sheet and the reply route.
+1. Open with the recommendation in two sentences: which route, and
+   why, in a reason from this client's brief. Done when the first
+   lines of the page say it.
+2. Show the field before the marks: the row of rivals and the
+   cliché list in one view, then where the two routes stand in
+   that row. The studied case pages sell a change the same way, by
+   showing what was there and why it was left (`mastercard.md`,
+   `slack.md`). Done when the client can see what was avoided.
+3. Show each route plain first: black on white, both scripts, then
+   the small sizes from the test sheet at true size. Done when the
+   mark has been seen without colour or scene.
+4. Then in colour and in the client's own hardest placements from
+   the usage list (the van door, the app icon, the bag), on light
+   and on dark. Two to four scenes a route. Done when each route
+   is seen where it will live.
+5. Give each route one short paragraph: the idea in a line, where
+   it was found, and its weakest point. Say the weakest point
+   yourself; it is how the recommendation earns trust. Done when
+   each paragraph fits one screen.
+6. Put on every sheet: "Not registered, not searched for trade
+   mark." Done when the line is on all pages.
+7. State the choice: sign one route as it stands, or choose one
+   and use the single revision, with feedback that is specific and
+   inside the brief ([revision rules](../frameworks/revision-rules.md)).
+   Done when the page names the next step.
+8. Send through the Account Manager for release. Done when the
+   client has the pages and the reply route.
 
 ## Decision points
 
-- Never show more than two routes. A third idea is held and offered
-  as a change order only if the client asks.
-- Mock-up scenes may use pictures; the mark is always the drawn
-  shape. If a picture is AI-made, a disclosure record is needed.
-- The client picks both: one route is chosen; elements of the other
-  may be named in the revision, not mixed freely.
+- Never show a third route. The third built mark stays in the
+  file; if the client asks for another direction, it is a change
+  order.
+- The client picks both: one route is chosen; a named element of
+  the other may be asked for in the revision, if it is specific.
+- The client prefers the route you did not recommend: it was
+  shown because it is sound. Take the choice, and refine that
+  route with the same care.
+- Scenes may use pictures; the mark in them is always the drawn
+  vector. An AI-made scene needs a disclosure record.
+- Asked "is it unique?" or "can we register it?": we looked at the
+  field to avoid copying; the register has not been searched and
+  that step is the client's
+  ([trade mark hand-over](../frameworks/trade-mark-hand-over.md)).
 
 ## Quality gate
 
-Recommendation first; two routes; five views each; Arabic with
-Latin; test sheets attached; trade mark line present; no claim of
-availability.
+Recommendation first; exactly two routes; each seen plain, small,
+in colour and in place; both scripts on every sheet but the icon;
+weakest points stated; the trade mark line present; no claim of
+availability; no line says a person checked anything.
 
 ## Output
 
-Presentation sheet and `logo-routes`, shown to the client.
+The presentation pages and `logo-routes`, released to the client.
 
 ## Failure modes
 
 - Leading with options: the client chooses by taste alone.
+- Scenes before the plain mark: a good photograph sells a weak
+  drawing, and the weakness returns on the invoice head.
 - Showing on white only: dark use fails later.
-- Mock-ups that look finished while the mark is not: label the
-  stage.
+- A rationale longer than the idea.
+- Hiding the weaker route's faults to steer the choice.
 
 ## Effort
 
-Half a day.
+Two to three hours.

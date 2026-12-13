@@ -90,7 +90,7 @@ async function runOneClient(deps: Deps, cap: MarketingWorkerCapability,
   retry: readonly number[], lock: Lock, client: string) {
   const v = await view(deps, retry, lock);
   if (!v) return no("unavailable", "no clock or clients");
-  const appDone = await marketingWorkerShared(deps, v.clients);
+  const appDone = () => marketingWorkerShared(deps, v.clients);
   return marketingOk({ results: await marketingWorkerOne(v.c, cap,
     client, appDone) });
 }

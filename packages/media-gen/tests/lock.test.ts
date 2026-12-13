@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  addDraft, isLocked, latest, lockAsset, lockGate, newState, versionsOf,
+  addDraft, isLocked, latest, lockAsset, lockGate, newState, readLock,
+  StressRecord as StressRecordShape, versionsOf,
   type Registry, type StressRecord, type StressTry,
 } from "../src";
 
@@ -10,8 +11,9 @@ const tries = (n: number, ok = true): StressTry[] =>
     file: `t${i}.png`, matches: ok }));
 const rec = (t: StressTry[]): StressRecord => ({ kind: "tries",
   tries: t, at: "2026-12-10T10:00:00Z" });
-const person = (passed: boolean): StressRecord => ({ kind: "person",
-  reviewer: "Reviewer A", passed, at: "2026-12-10T10:00:00Z" });
+const person = (passed: boolean): StressRecord => ({ kind: "reader",
+  model: "blind-reader-1", passed, why: "same product", pictures: 3,
+  at: "2026-12-10T10:00:00Z" });
 
 function reg(): Registry {
   let r: Registry = [];
@@ -36,7 +38,7 @@ describe("the asset lock", () => {
     expect(good.ok).toBe(true);
     if (good.ok) expect(isLocked(good.registry, "noor")).toBe(true);
   });
-  it("locks a product on a person's pass, not on tries", () => {
+  it("locks a product on a blind reader's pass, not on tries", () => {
     expect(lockAsset(reg(), "jar", person(false)).ok).toBe(false);
     expect(lockAsset(reg(), "jar", rec(tries(10))).ok).toBe(false);
     expect(lockAsset(reg(), "jar", undefined).ok).toBe(false);
@@ -88,5 +90,42 @@ describe("the gate before spend", () => {
     const out = lockGate(reg(), [{ id: "s", prompt: "p", seconds: 3,
       products: ["noor"] }]);
     expect(out.ok).toBe(false);
+  });
+});
+
+describe("the blind reader lock", () => {
+  const session = (answer: unknown) => ({ run: async (r: {
+    dispatch: (n: string, i: unknown) => Promise<unknown>; }) => {
+    await r.dispatch("view_picture", { n: 1 });
+    if (answer !== undefined) await r.dispatch("submit_check", answer);
+    return { reason: "finished" as const, turns: 1, costMicros: 5,
+      usage: { inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };
+  } });
+  const look = { kind: "product" as const, state: "Date jar",
+    pictures: ["/tmp/ref.png", "/tmp/made.png"] };
+  const limits = { maxTurns: 3, maxSeconds: 5, maxCostMicros: 1000 };
+  const go = (answer: unknown) => readLock({ model: "blind-reader-1",
+    limits, session: session(answer) as never }, look);
+
+  it("locks a product when the reader says clear", async () => {
+    const rec = await go({ verdict: "clear", why: "same jar" });
+    expect(rec).toMatchObject({ kind: "reader", passed: true,
+      pictures: 2 });
+    expect(lockAsset(reg(), "jar", rec).ok).toBe(true);
+  });
+  it("keeps it a draft on stop, unsure or no answer", async () => {
+    for (const a of [{ verdict: "stop", why: "label moved" },
+      { verdict: "unsure", why: "blurred" }, undefined]) {
+      const rec = await go(a);
+      const l = lockAsset(reg(), "jar", rec);
+      expect(l.ok).toBe(false);
+    }
+  });
+  it("refuses a reading with no pictures and a name for a model", async () => {
+    await expect(readLock({ model: "m", limits,
+      session: session(undefined) as never }, { ...look, pictures: [] }))
+      .rejects.toThrow(/pictures/);
+    const named = { ...person(true), model: "Reviewer A" };
+    expect(StressRecordShape.safeParse(named).success).toBe(false);
   });
 });

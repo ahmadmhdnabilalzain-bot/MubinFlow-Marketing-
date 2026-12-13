@@ -86,8 +86,11 @@ post on a spare account.
 - Meltwater: Arabic interface available; Arabic search coverage not
   shown. [S9]
 - Meta Content Library: research only, not commercial. [S6]
-- Platform trend screens and creative centres: read by hand;
-  availability by region is [unverified].
+- Platform trend screens and creative centres: read through the
+  trend recipes of `../scrapecreators/SKILL.md` where they list the
+  surface, and measured with `packages/listening`; where neither
+  reaches a screen, say "not available". Availability by region is
+  [unverified].
 Test any paid tool on 20 Arabic queries (dialect spellings, brand
 names in Arabic script) before buying.
 Query and sentiment testing for listening tools are in the
@@ -116,10 +119,9 @@ Query and sentiment testing for listening tools are in the
 
 ## Production, design and automation tools: how the agent gets the result
 
-Each tool below is run by a person (the client, the Creative Director's
-team, a freelancer) from the agent's written spec unless the app lists
-it. Where the app gives no equivalent, the agent says "not available"
-and writes the spec.
+Each tool below is run by the client or its own contractor from the
+agent's written spec unless the app lists it. Where the app gives no
+equivalent, the agent says "not available" and writes the spec.
 
 - Premiere Pro, CapCut, DaVinci Resolve, After Effects: cutting,
   captions, grade and effects. Spec: the edit brief in
@@ -222,8 +224,8 @@ and writes the spec.
   `pageIds` (up to ten) reads Meta's Ad Library API. For ads that did
   not reach the EU it returns only social issue, election and political
   ads, so for the UAE an empty answer is "not given", never "no ads".
-  [S180] Say so, and give the client the public Library page to look
-  at by hand; no program reads that page. Meta's own overview page
+  [S180] Say so, and give the client the link to the public Library page;
+  no program reads that page, so mark it "not read". Meta's own overview page
   of the API could not be read (robots; 403). [S184]
 - Never log in as a person; never use a scraper that works around a
   block. A refusal is reported in the platform's words.

@@ -1,4 +1,6 @@
+import type { SlopReport } from "./slop";
 import type { FormCheck, RunResult } from "./types";
+import { formatWidths, type WidthRun } from "./widths";
 
 /** The scoring headings, in the order the reviewer fills them. */
 export const HEADINGS = ["concept", "craft", "motion", "3D", "type",
@@ -72,7 +74,8 @@ function evidence(h: Heading, runs: RunResult[], forms: FormCheck[],
 }
 
 export function sheet(source: string, runs: RunResult[],
-  forms: FormCheck[], thr: RunResult[] = []): string {
+  forms: FormCheck[], thr: RunResult[] = [], slop: SlopReport[] = [],
+  widths: WidthRun[] = []): string {
   const out = [`# Judgement sheet`, ``, `Site: ${source}`, ``,
     `Numbers are measured. Scores are for the reviewer: look at the `
     + `frames and the video, then fill each heading (0 to 5) and a `
@@ -81,7 +84,8 @@ export function sheet(source: string, runs: RunResult[],
     + `| GL bytes `
     + `| GL ctx | WebGPU bytes | sideways |`,
     `|---|---|---|---|---|---|---|---|---|---|---|---|`,
-    ...runs.map(row), ``, ...throttledTable(thr, runs), `## Forms`, ``,
+    ...runs.map(row), ``, ...throttledTable(thr, runs),
+    ...slopSection(slop, widths), `## Forms`, ``,
     ...forms.map((x) => `- ${x.id}: ${x.ok ? "pass" : "FAIL"}, `
       + `${x.note} (${x.shot})`), ``, `## Scores`, ``];
   for (const h of HEADINGS) {
@@ -90,4 +94,19 @@ export function sheet(source: string, runs: RunResult[],
     out.push(``);
   }
   return out.join("\n");
+}
+
+/** Each tell the page showed, and each width that broke. */
+function slopSection(slop: SlopReport[], widths: WidthRun[]): string[] {
+  if (slop.length === 0 && widths.length === 0) return [];
+  const bad = widths.filter((w) => w.overflowX || w.clipped.length > 0);
+  return [`## Generic look`, ``,
+    `Deterministic checks for the look every template shares. 100 means `
+    + `none seen; each tell takes off its cost.`, ``,
+    ...slop.flatMap((r) => [`- ${r.page} ${r.locale}: ${r.score}/100`,
+      ...r.findings.map((f) => `  - ${f.id}: ${f.saw}`)]), ``,
+    `## Eight widths`, ``,
+    `320, 375, 414, 768, 1024, 1280, 1440 and 1920 px, each rendered `
+    + `and shot. ${bad.length} of ${widths.length} runs broke.`, ``,
+    ...(bad.length ? [formatWidths(bad)] : []), ``];
 }

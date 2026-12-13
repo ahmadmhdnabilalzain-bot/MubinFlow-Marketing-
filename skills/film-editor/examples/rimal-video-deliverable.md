@@ -74,7 +74,7 @@ different, smaller film with its own hook line, signed with the master.
   loudness filter named.
 - Item 15: input 7; pass. Evidence: s03 to s04 re-graded, luma within 2 per
   cent and 90 K at frame 195 after the re-grade.
-- Item 21: input 2; person to confirm. Evidence: Arabic titles drawn
+- Item 21: input 2; automated check. Evidence: Arabic titles drawn
   right to left in the render from frame 12; the `arabic-editor` asks
   for one change (below).
 - Item 24: input 13; pass. Evidence: 0 flashes in any second.

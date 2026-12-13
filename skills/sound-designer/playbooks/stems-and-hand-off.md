@@ -31,8 +31,8 @@ Read when naming, referencing and handing over stems.
 - A stem with a lip-sync need: ask the editor to place it; you give the
   frame.
 - A re-cut after hand-off: new version; re-run the grid and the fit.
-- A mixdown for broadcast: the specification's file type and a person's
-  final listen.
+- A mixdown for broadcast: the specification's file type and the
+  automated final read-back.
 
 ## Failure modes
 

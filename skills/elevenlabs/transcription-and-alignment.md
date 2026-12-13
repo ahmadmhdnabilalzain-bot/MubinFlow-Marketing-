@@ -4,8 +4,8 @@ Verified: 2026-12-10
 
 Used to check generated audio, to make captions, and to cut film to a
 voice. The product's adapter does not call these endpoints today (see
-[adapter-and-gaps.md](adapter-and-gaps.md)); a person or a change
-request is needed first.
+[adapter-and-gaps.md](adapter-and-gaps.md)); a change request
+is needed first.
 
 ## Speech to text
 
@@ -68,9 +68,9 @@ alignment is the one that matches the audio.
    compare: a changed result means the model is unsure of the speech
    [judgment].
 5. Record the word error count next to the file. Zero on names and
-   numbers is the bar; the rest is for the listener [judgment].
+   numbers is the bar; the rest is for the reader panel [judgment].
 
-Transcription proves the words, not the delivery; a person judges tone
+Transcription proves the words, not the delivery; the reader panel judges tone
 (see [judging-output.md](judging-output.md)).
 
 ## Captions

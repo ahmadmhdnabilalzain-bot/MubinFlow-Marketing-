@@ -8,7 +8,7 @@ An example for the fixture client Rimal Roastery. Fictional.
 - Sheet: `arabic-brand-sheet` v2, signed off (register on social:
   white-dialect; digits: Arabic-Indic in captions)
 - Reader: Emirati woman, 30, Dubai, phone, evening scroll
-- Countries in the buy: UAE, Saudi Arabia, Kuwait
+- Market: the UAE
 - Verdict: failed (a level 3 figure that the brief does not hold)
 - Limits: a model's read of text; it cannot hear the caption read
 - Release: none beyond the gate
@@ -22,12 +22,12 @@ Arabic as sent:
 
 ### F1
 - Line: `وايد طازجة` (caption, line 1)
-- Reader: a Saudi reader, and a non-Gulf Arab reader
-- Reason: `وايد` is Emirati and wider Gulf; it reads odd to Saudi ears
-  and the buy includes Saudi Arabia. [S1][unverified]
+- Reader: an Emirati reader holding the sheet
+- Reason: `وايد` is a dialect word and the sheet's social register is
+  white dialect with no Gulf word listed: a register wobble. [S1]
 - Level: 4
 - Fix: `طازجة تمامًا`, "completely fresh", white dialect.
-- Person to confirm: none
+- Settled by: the automated checks
 
 ### F2
 - Line: `٥٠٪ خصم` (caption, last line)
@@ -37,7 +37,7 @@ Arabic as sent:
 - Level: 3
 - Fix: strike the line, or take the figure from the signed offer;
   the editor checks the sign and digit family.
-- Person to confirm: Layla (founder), through the Account Manager
+- Client's choice: Layla (founder), through the Account Manager
 
 ### F3
 - Line: `بعد الإفطار` with `!`, tone
@@ -46,7 +46,7 @@ Arabic as sent:
   month; gentle is right. [judgment]
 - Level: 5
 - Fix: end on a full stop. The editor may decline.
-- Person to confirm: none
+- Settled by: the automated checks
 
 ## Cleared
 Address (plural-neutral noun phrase, no wrong gender), religion (no
@@ -54,5 +54,5 @@ verse or prayer), royalty, nation, names (`قهوتك` is not the brand
 name, so no sheet entry applies), humour (none), dates (weekdays
 only, no Hijri date).
 
-## For a person
+## Left out or avoided
 None, except F2's offer.

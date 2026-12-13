@@ -52,7 +52,15 @@ the page's headline.
   Director before using a track in client work. [unverified]
 - Media rights on every plan but the top enterprise one exclude film,
   TV, radio and studio games; "online and offline commercial use" is
-  permitted otherwise. [S10] A film for broadcast needs the top row.
+  permitted otherwise. [S10] Film use (a cinema trailer, a film for
+  broadcast) is allowed only on the top enterprise row. Write that
+  row's name from the terms page on the day; the pack does not hold
+  it. [unverified]
+- Rights answer for generated music: it is a licence under the plan's
+  terms, not ownership, and no clearance of any claim. On any plan
+  below the top row it may be used online and in store, and not in a
+  film for cinema, TV or radio. Say that, and offer a licensed
+  library track or a commission for the film. [S10][judgment]
 - Free plan: attribution required, no downloads. Starter: no
   streaming distribution. [S10]
 - No music libraries may be built from output. [S10] Keep a track with
@@ -74,8 +82,8 @@ commercial-library check are in
    Done when the `sound-pass` has a rights row for the music.
 3. Prefer instrumental under speech. Vocals compete with the voice and
    carry a rights question of their own. [judgment]
-4. Check for a likeness to a known song before use: if a person who
-   knows the song can hum it, change the prompt. [judgment]
+4. Check for a likeness to a known song before use: if the prompt names or
+   describes a known song, change the prompt. [judgment]
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

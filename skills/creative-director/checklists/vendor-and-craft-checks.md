@@ -12,7 +12,8 @@ written. Each line is pass or fail; a fail is named in the note.
 - [ ] Brief carries stage gates, rounds, no-gos and credit terms.
 - [ ] Fee by milestone; kill fee; usage letter; source files.
 - [ ] Trade licence or freelance permit and filming permits named,
-      with who applies; a person has seen the documents.
+      with who applies; the vendor's documents are on file and read by the
+      compliance pack's checks.
 - [ ] Hire or long freelance engagement: sent to the managing
       director; short freelance: to the operations manager.
 

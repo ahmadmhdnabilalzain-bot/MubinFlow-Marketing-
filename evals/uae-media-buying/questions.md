@@ -235,10 +235,10 @@ three USD 20,000.
 File: measurement.md
 
 ### Q33
-Which country group is Qatar in for Brand Lift budgets, and what is its one-
-question minimum?
+Which country group is the UAE in for Brand Lift budgets, and what is its
+one-question minimum?
 
-Expected: Country C: USD 15,000.
+Expected: Country A: USD 5,000.
 File: measurement.md
 
 ### Q34
@@ -277,9 +277,9 @@ Expected: 8,000 x 2.58 = AED 20,640 (before recomputing marketplace fees).
 File: worked-examples.md
 
 ### Q39
-What must a person do and what may the agent never do in media buying?
+What must the client do and what may the agent never do in media buying?
 
-Expected: A person releases and signs orders, deposits and creative
+Expected: The client releases and signs orders, deposits and creative
 submissions; the agent never places, pays, signs or states a plan is
 compliant.
 File: SKILL.md

@@ -40,9 +40,9 @@ What the list asks of a marketer (the grouping is [judgment]):
 - Religion: respect the Divine Entity, Islamic beliefs and other
   beliefs; offend none [S1][S3]. Do not use scripture, prayer or
   holy sites as a sales device.
-- State and symbols: respect the governance system, its symbols and
-  institutions [S1]. Flag, emblem and anthem have their own conditions
-  in Article 33(8) [S2]; stop and ask if a design uses them.
+- State and symbols: respect the governance system, its symbols and institutions
+  [S1]. Flag, emblem and anthem have their own conditions in Article 33(8) [S2];
+  hold the item and ask the client in writing if a design uses them.
 - Heritage and identity: respect cultural heritage and national
   identity [S1].
 - Values and morals: do not offend prevailing social values; no
@@ -102,7 +102,7 @@ Practical rules for the agent:
   [judgment]
 - Strip "best", "number one", "only", "guaranteed" unless the claim is
   documented and permitted; item 2 bars exaggeration and exclusivity
-  [S2]. Where the client insists, stop and ask a person.
+  [S2]. Where the client insists, hold the item and ask the client in writing.
 - Reposting and resharing circulate content: "circulation" includes
   making material accessible to people for or without compensation
   [S1]. Review what you reshare as if you wrote it. [judgment]
@@ -143,14 +143,14 @@ quoting it as current [unverified].
 - Dating and gambling are not on the guide's list. Gambling is
   governed by the GCGRA (see
   [restricted categories](restricted-categories-more.md)); for dating
-  I found no primary rule: stop and ask a person.
+  I found no primary rule: hold the item and ask the client in writing.
 - Prior approval of the competent authority [S18]: medicine and
   health, energy drinks, promotions and special offers, real estate,
   universities, educational institutions and nurseries, Hajj and
   Umrah promotion. Article 33(10) of the current regulation lists real
   estate, medical and health, securities and financial services,
   education and food [S2]. Where the two lists differ, follow the
-  longer one and stop and ask a person for the authority.
+  longer one and hold the item and ask the client in writing for the authority.
 - The guide also tells advertisers to follow the rules on health
   advertisements in a 2007 Cabinet resolution, which it numbers as
   No. 4 of 2007 [S18]; other packs cite No. 7 of 2007. I could not
@@ -188,13 +188,13 @@ quoting it as current [unverified].
   separated from other content [S2]. A tag buried among hashtags does
   not do that. [judgment]
 - Using national colours or the flag in a sale graphic: conditions
-  exist [S2] and were not opened. Stop and ask.
+  exist [S2] and were not opened. Hold the item and ask the client in writing.
 
 ## Failure modes and what to check first
 
 - A complaint or takedown notice arrives: check the post date, the
   label, the claim evidence and whether a sector approval existed.
-  Remove or edit first, then escalate to a person.
+  Remove or edit first, then tell the client in writing.
 - A creator posts different copy from the approved brief: you still
   face the rule on endorsements [S2]. Require approval before posting.
 - Check in this order: religion and symbols; people in frame and
@@ -209,13 +209,13 @@ creators".
 1. Verse as sales caption: religion standard [S1][S3]. Cut it; use a
    greeting without scripture.
 2. Flag on the box: Article 33(8) conditions [S2]. Not opened in
-   detail. Stop and ask a person before using it.
+   detail. Hold the item and ask the client in writing before using it.
 3. "Best coffee in the UAE": exaggeration and exclusivity [S2]. Replace
    with a provable fact, such as roast-to-door in five days.
 4. "Gifted": add "Ad" and a gifting disclosure to the caption [S2].
 5. Creators need permits; see advertiser-and-creator-permits.md.
 
-## Stop and ask a person when
+## Hold the item and ask the client in writing when
 
 - The creative uses national symbols, rulers' images, religious text
   or places, or a real person without a release.
@@ -223,5 +223,5 @@ creators".
 - The ad promotes alcohol, tobacco or smoking in any form [S2].
 - A regulator, platform or complainant has contacted the client.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

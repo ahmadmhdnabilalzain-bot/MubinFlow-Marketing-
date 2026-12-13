@@ -88,8 +88,8 @@ Rule 2. Pick the banner standard:
   is a sensible trigger [judgment]): consent mode v2 signals are
   needed for Google ads measurement and personalisation (section 4).
   [S30]
-- UK visitors: the Google page I opened covers the EEA only. UK
-  treatment [unverified]; treat UK like the EEA until counsel says
+- UK visitors: the Google page I opened covers the EEA only. UK treatment
+  [unverified]; treat UK like the EEA until the client's lawyer says in writing
   otherwise [judgment].
 
 Rule 3. One banner for everyone beats geo-switching unless the client
@@ -209,13 +209,14 @@ hidden, which invites complaints. Fix (a) to (c) first [judgment].
 
 - I read the full PDPL text and searched the DIFC law text: neither
   contains a child-specific article or age threshold. [S21][S23]
-- A child digital safety law was reported in 2025 under federal
-  legislation. I did not open it: [unverified].
+- Federal Decree-Law No. 26 of 2025 on child digital safety bars
+  collecting or using under-13 personal data unless strict conditions
+  are met [S200]. Detail: [children's data](children-data.md).
 - Rule [judgment]: do not set tracking pixels on sites or pages
   aimed at under-18s, do not build retargeting or lookalike audiences
   from under-18s, and exclude under-18s from interest targeting where
   the platform allows. If the client sells to families (a toy shop, a
-  school), stop and ask a person before any tracking plan.
+  school), hold the item and ask the client in writing before any tracking plan.
 
 ## 8. Audit order when tracking is "broken" or "risky"
 
@@ -253,7 +254,7 @@ Daleel Home Care (Abu Dhabi, calls not tracked): call tracking
 numbers capture a caller's number. That is personal data; add a short
 spoken or printed notice and record the purpose. [S21][judgment]
 
-## 10. Stop and ask a person
+## 10. Hold the item and ask the client in writing
 
 - The client is in DIFC, ADGM or another free zone and you cannot
   confirm which regime applies.
@@ -263,5 +264,5 @@ spoken or printed notice and record the purpose. [S21][judgment]
 - A visitor or regulator complains about tracking.
 - The platform or consent tool is changing how consent signals work.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

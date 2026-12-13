@@ -60,8 +60,8 @@ model that fails more often is dearer per accepted item.
 ## Decision points
 
 - Margin below target on a client: first check scope creep; then
-  workflow waste; then price at renewal; a person
-  decides.
+  workflow waste; then price at renewal; the Managing
+  Director decides.
 - A saving that cuts quality: reject unless first-pass yield holds.
 - Currency: provider prices are in US dollars; convert at the
   month's rate and note it [judgment].

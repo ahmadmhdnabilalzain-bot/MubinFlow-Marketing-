@@ -51,3 +51,27 @@ Branch `claude/mb-small-closes`.
 
 Update 2026-12-10 (V-research): NMA advertiser permit and visitor permit
 pages read. No permit lead-time claim in this pack; nothing to change.
+
+## Finishing pass (round 58, 2026-12-11)
+
+Branch `claude/r58-trend-analyst`. Checked by automated readers; no
+person checked anything.
+
+- Pack now holds 16 playbooks, 12 frameworks, one template, two
+  examples, 2 checklists, `uae.md`, `tools.md`, `sources.md` (22
+  sources) and 10 eval files. The counts in "What was built" above
+  are from the first build.
+- Router: every file in the pack is linked from `SKILL.md`; no link
+  in the pack is dead. No file was removed.
+- Sources: every source in `sources.md` is cited by at least one file;
+  none removed.
+- Matrix `docs/standards/skill-matrix-trend-analyst.md`: each row
+  gained a "Taught in" field naming the pack files that teach it. No
+  state changed.
+- Open: `evals/trend-analyst/scenarios.md` numbers scenarios 11 to 13
+  twice (first set and second set); left as is, for the lead.
+- Open: `SKILL.md` has the Account Manager "signs" the note and the
+  strategist "reviews" it, and the checklist and template carry
+  review and sign-off statuses; these are agency roles in the
+  product, not a claim that a person checked this pack. Reported,
+  not rewritten.

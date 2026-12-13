@@ -153,6 +153,7 @@
       "available": false,
       "artifacts": [
         "proposal",
+        "cost-model",
         "security-questionnaire-answers",
         "resource-confirmation",
         "ops-review",
@@ -167,7 +168,8 @@
       "available": false,
       "artifacts": [
         "logo-brief",
-        "logo-routes"
+        "logo-routes",
+        "business-kit"
       ]
     },
     {

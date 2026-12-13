@@ -9,7 +9,7 @@ are in [decision-frameworks.md](decision-frameworks.md). This file adds
 the video-specific step: how each story element is made visible in
 frames, sound and timing, and how the agent checks it on the page. The
 agent writes and checks; whether it moves a viewer is
-`viewer-or-person`.
+`viewer-or-check`.
 
 Verified: 2026-12-06. All of it is judgement from working practice,
 [judgment].
@@ -117,7 +117,7 @@ the video. Fixture clients only.
   single clean sound.
 - Rhythm in the edit is the `video-editing` pack's craft; the
   storyboard sets the frame lengths and the contrast.
-- Whether the pacing feels right on the cut: `viewer-or-person`.
+- Whether the pacing feels right on the cut: `viewer-or-check`.
 
 ## Visual storytelling without narration
 

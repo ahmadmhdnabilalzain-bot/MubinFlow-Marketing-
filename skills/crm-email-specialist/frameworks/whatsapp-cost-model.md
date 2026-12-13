@@ -1,8 +1,16 @@
 # Framework: WhatsApp cost model
 
-Verified: 2026-12-10. Meta changes prices only on 1 January, 1 April,
-1 July and 1 October, with at least one month's notice for a rate
-change [S10]. Re-read the rate card on each of those dates.
+Verified: 2026-12-13 (rules); rates read 2026-12-10. Meta changes
+prices only on 1 January, 1 April, 1 July and 1 October, with at least
+one month's notice for a rate change [S10][S4010]. Re-read the rate
+card on each of those dates.
+
+Owner rule: a rate is never printed as current. Every figure in this
+file, and in any file that quotes it, is a dated snapshot of the card
+effective 1 October 2026. Before a quote, a budget or an invoice
+check, read the rate card that day and write the figure and the date
+on the build sheet. The rules, categories and the pricing model below
+hold between card changes; the numbers do not.
 
 Use it to price a campaign or a month before the client agrees a
 budget, and to check an invoice. Do not use it for provider fees (the
@@ -24,18 +32,21 @@ own quote and are added as a separate line.
   on the card, and AED is a billing currency fixed at account creation
   [S10].
 
-## 2. UAE rate card in AED
+## 2. UAE rate card in AED: dated snapshot
 
-Rates per delivered message to a +971 number, read from Meta's AED
-card effective 1 October 2026 [S79]. The card effective 1 January 2027
-shows the same UAE rates [S80].
+Snapshot, not current. Rates per delivered message to a +971 number,
+from Meta's AED card effective 1 October 2026 [S79]; the card
+effective 1 January 2027 showed the same UAE rates when read [S80].
+Read the rate card that day before using any of them.
 
 - Marketing: AED 0.2115
 - Utility: AED 0.0576
 - Authentication: AED 0.0576
 - Service: AED 0.0576 (unresolved: the website says service messages
-  are not charged; read 11 Dec 2026, `docs/research/local-reads.md`
-  section 7; check before relying on either)
+  are not charged, read 11 Dec 2026; the developer pricing page of
+  13 Dec 2026 says service messages are charged after the first
+  1,000 a month per number [S4010]; trust the developer page and the
+  card file, and check before relying on either)
 - Authentication-international: AED 0.1872, which applies only to
   businesses based outside the UAE that send over 750,000 messages in
   30 days to such markets; a UAE SME never meets it [S79][S81].
@@ -47,9 +58,11 @@ utility and authentication. The AED tier file lists one band for the
 UAE (to 100,000 utility and 300,000 authentication messages a month)
 and no lower-rate band, so assume no discount [S79].
 
-Read the figures again from the file before quoting a client: open the
-AED list-rates file on the pricing page, write the figure and the date
-on the build sheet [S10].
+Read the figures again before quoting a client: open the AED
+list-rates file on the pricing page, write the figure and the date on
+the build sheet [S10]. The AED file itself was not re-opened on
+2026-12-13; the developer page of that date still names the 1 October
+2026 card as current and shows no later change [S4010].
 
 ## 3. What changed on 1 October 2026
 
@@ -62,8 +75,8 @@ on the build sheet [S10].
 - A Messaging account without a payment method gets service messages
   delivered inside the free tier only; after that they stop
   delivering [S10]. Check the payment method on every client account.
-- Meta updated 40 rates on that date, in markets such as Kuwait and
-  Mexico; the pricing page does not list the UAE among them, and the
+- Meta updated 40 rates on that date, in some markets; the pricing page
+  does not list the UAE among them, and the
   1 January 2027 card repeats the UAE rates above [S10][S80]. Quote the
   card, not a remembered figure.
 
@@ -182,6 +195,9 @@ warning and the end of advance notice [S76].
 
 ## 9. Worked month: Sahaab Skin Clinic (fictional)
 
+Uses the snapshot rates of section 2; on the day, replace them with
+the rate card read that day.
+
 Inputs from the campaign sheet: one number, AED billing, no Meta
 Business Agent. Month plan:
 
@@ -205,6 +221,37 @@ AED 205, roughly AED 5 a booking. The channel's real cost is the
 provider fee and staff time; a cost model that stops at Meta's line
 understates it. Add both before the client sees a total.
 
+## 10. Pricing a launch against a tier and a budget
+
+Do three sums in this order and write each on the build sheet. The
+rate is the snapshot of section 2: read the card that day first.
+
+1. Budget to messages: budget divided by AED 0.2115 is the most
+   delivered marketing messages. AED 40,000 buys 189,125 [S79].
+2. Audience to cost: contacts times AED 0.2115. One message to
+   240,000 opted-in contacts is AED 50,760, which is AED 10,760
+   over a AED 40,000 line. Never send to all to see what happens.
+3. Tier to days: contacts divided by the daily unique-recipient cap
+   [S14]. On the 10,000 tier, 240,000 contacts take 24 days; the
+   launch week has five working days, so at most 50,000 people.
+
+Plan from those three: choose the most recent buyers first, one
+message a person in the launch week, a second only to people who
+replied or clicked (a reply opens a free service window, so the
+answer costs less than a fresh marketing template) [S10].
+
+- 50,000 delivered marketing messages is AED 10,575, a ceiling.
+- Requests run 10 to 20 per cent higher than delivered: 50,000
+  requests at 85 per cent delivered is 42,500 x 0.2115 = AED
+  8,988.75 [judgment]. Budget the ceiling, report the actual.
+- The rest of the AED 40,000 (29,425) stays in reserve for the weeks
+  after, utility order updates and a second wave.
+- Ask for the tier rise early (see the ramp page) [S14]; provider
+  fees and seats come from the provider's own quote, added as their
+  own line and marked unverified until the quote is read.
+- Ramadan sends that carry a code are marketing, not utility; see
+  section 5 [S76].
+
 ## Failure modes
 
 - Quoting a remembered rate: the card moves on quarter days.
@@ -217,5 +264,5 @@ understates it. Add both before the client sees a total.
 The legal side of these changes is in compliance electronic-marketing.md,
 section 6b ([compliance](../../compliance/SKILL.md)).
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

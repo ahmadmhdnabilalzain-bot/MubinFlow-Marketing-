@@ -10,6 +10,9 @@ maker. We prepare and hand over; the client orders and pays the printer.
 Signed items, the printer's written spec sheet, the data sheet, the
 confirm log, the cover-note format.
 
+If a proof is unsigned or a slot says `to confirm`, stop and read
+[release before signature](release-before-signature.md) first.
+
 ## Steps
 
 1. Ask the printer's twelve questions in writing before building, with
@@ -38,7 +41,7 @@ confirm log, the cover-note format.
    large run, matching colour across card, letterhead and envelope on one
    recipe. Done when the client signs the proof.
 8. Write the cover note: item, size, stock, finish, quantity from the
-   client's quote, proof status, spot or special layers, a human step
+   client's quote, proof status, spot or special layers, the printer's step
    where a foil or spot layer is made by hand, and the words that the
    client orders and the print run is theirs. Done when the note is
    readable by the printer without us.
@@ -46,10 +49,26 @@ confirm log, the cover-note format.
    authorised person does, after release. Done when the person's name is
    in the job record.
 
+## Back-timing a tender
+
+A tender has a hard hour. Work backward from it, in working days,
+Monday to Friday, and say which step has no float.
+Method: tender hour; less one working day for the portal upload and
+courier; less the printer's days from approved proof; less the proof
+day; less the client's approval day; less the build; less the confirm
+gate. Whatever is left is the float.
+Example (invented): 12 days from Thu 2027-10-28 is Tue 2027-11-09
+17:00. Bound copies must be in hand Mon 2027-11-08 17:00. With 4
+printer days from the approved proof, the proof is approved by Tue
+2027-11-02; files by noon Mon 2027-11-01; confirm items closed Fri
+2027-10-29. That leaves one working day in the plan; an unanswered
+confirm item or a failed preflight uses it. The portal PDF is built
+from the same files and released first.
+
 ## Decision points
 
 - Printer wants a different bleed from the file: rebuild; do not crop.
-- Foil, emboss and spot UV: named spot layers built by a human step until
+- Foil, emboss and spot UV: named spot layers built by the printer until
   code does it; say so in the note.
 - Rich black or tiny reversed text: change before export.
 - Quantity, price and date are the printer's quote; do not state them.

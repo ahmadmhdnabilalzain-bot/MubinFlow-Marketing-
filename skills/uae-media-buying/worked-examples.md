@@ -34,7 +34,7 @@ Plan:
 5. Pass line for the test: booked jobs from the radio number reach
    AED 45 per job or less, or lift against the matching month's
    baseline of at least 10 percent [judgment].
-6. Release: a person approves the extra budget and sends the
+6. Release: the client approves the extra budget and sends the
    request for quote; the agent does not.
 
 What a junior would do: price a billboard. What a senior does: refuse
@@ -66,7 +66,7 @@ Plan:
    rising in test weeks. If attributed sales are strong but total
    sales are flat, the platform is capturing existing demand
    [S14].
-6. Release: a person approves the spend; the agent prepares the
+6. Release: the client approves the spend; the agent prepares the
    campaign structure and report template.
 
 Do not plan outdoor or TV here: the budget is too small to read a
@@ -79,5 +79,5 @@ geo test or buy a lift study [S12].
 - Say no when the route does not fit; give the reason in the
   client's terms.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

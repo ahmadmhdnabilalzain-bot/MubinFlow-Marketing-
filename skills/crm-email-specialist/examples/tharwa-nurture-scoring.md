@@ -51,7 +51,7 @@
   rule item.
 - Standing release: name Tharwa nurture T2 and T3; audience enquiries and
   downloads with consent; trigger a form post or a download; hours 08:00
-  to 18:00 Gulf time; frequency cap 2 emails a week; stop rule one
+  to 18:00 UAE time; frequency cap 2 emails a week; stop rule one
   complaint; owner Hessa (managing partner); end date 2027-03-18.
 - Back-fill: the 1,900 enter T1 only, in batches of 400 a week.
 
@@ -63,7 +63,7 @@
 - Delays, T4: summary email the same day, calls on day 3 and day 10.
 - Delays, T5: day 0, day 3, day 10, day 30.
 - Delays, T6: 60, 30 and 7 days before end, with a call at 30 days.
-- Send hours: email 08:00 to 18:00 Gulf time, Monday to Friday.
+- Send hours: email 08:00 to 18:00 UAE time, Monday to Friday.
 - Frequency cap: 2 emails a week per contact; clients 1 a month.
 - Calendar: tax deadlines set the hooks and every dated rule item carries
   its date, checked monthly by Hessa; Ramadan is forecast about 8 Feb

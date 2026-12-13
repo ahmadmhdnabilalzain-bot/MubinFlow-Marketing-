@@ -1,0 +1,54 @@
+# Example: a tender answered (fictional)
+
+Context: Bahar Marinas, a private owner of five marinas, invites three
+agencies to tender. Procurement is the only contact; its head will
+sign. The agency's fee revenue is AED 3.6m a year; its top three
+clients are 16%, 14% and 10%. The sheet (2026-12-08) for the scope as
+written is AED 22,000 a month, of which AED 5,000 is subcontracted
+events. The floor is 45%.
+
+Invitation terms: media AED 12m a year bought on the agency's credit,
+net 90 after invoice, rebates passed to the client, fee as a
+percentage of media (incumbent 6%), unpaid spec in 10 days, key
+people locked for 12 months, liability capped at 12 months' fees.
+
+Method: price from the sheet, test the fee against the floor,
+test concentration after the win, size the float, then decide. A
+tender can pass on money and still fail on cash.
+
+## Numbers
+
+- Price: 22,000 times five is AED 110,000 a month, AED 1,320,000 a
+  year, 11.0% of media. The incumbent's 6% is AED 720,000 a year.
+- Floor: sheet cost AED 264,000 a year; cost over 0.55 is AED 480,000,
+  4.0% of media, the least fee the floor allows. At 6%: 720,000 less
+  264,000 over 720,000 is 63.3%, above the floor. The fee can compete.
+- Concentration: 0.72 over (3.6 plus 0.72) is 16.7%, under the cap.
+  Top three after the win: 0.72 plus 0.576 plus 0.504 over 4.32 is
+  41.7%, as the new account displaces the 10%. Largest lot: 3.6 over 3
+  is AED 1.2m a year.
+- Float: AED 1.0m of media a month, up to 30 days to invoice, net 90:
+  1.0 times 120 over 30 is AED 4.0m at peak, more than a year's fee
+  revenue of AED 3.6m and over a third of it (AED 1.2m). Refuse.
+  Financing at 8% would cost AED 320,000 a year, 44% of the fee.
+
+## Clarification letter (sent day 2, to procurement only)
+
+Dear Sir or Madam,
+
+Thank you for tender reference BM-2027-02. May we ask: who scores the
+responses and what sits beneath each scoring weight; whether media
+may sit in accounts owned by Bahar Marinas and be paid direct to the
+platforms; and whether a paid pitch or a method session may replace
+the unpaid spec? We make no other approach to Bahar Marinas.
+
+Kind regards, Managing Director
+
+## Decision
+
+Gates: fit pass, authority pass (signer named), risk pass, economics
+pass, concentration pass, float fail. Rule: a fail on float is
+fixable, so bid on conditions: media in client-owned accounts, the
+spec paid or replaced by a session, the fee at or above 4.0% of media.
+The owner decides whether to submit and at what fee; owner and
+Account Manager attend the oral round.

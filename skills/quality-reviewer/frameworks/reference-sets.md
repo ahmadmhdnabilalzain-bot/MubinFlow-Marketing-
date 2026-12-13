@@ -25,7 +25,7 @@ It also gives the owner a reason: "level with these" can be checked.
 | Film | 10 | 5 of the sector, 5 craft leaders from any |
 | Print | 12 | 6 of the sector, 6 craft leaders from any |
 
-- At least half of each set comes from the UAE and the Gulf, and at
+- At least half of each set comes from the UAE, and at
   least a quarter has Arabic set with care. A set with no Arabic
   cannot judge a bilingual piece. [judgment]
 - The counts are the smallest that let a lineup of five (ours and four
@@ -80,8 +80,8 @@ A record with no address, no date or no scores is not in the set.
 
 ## Anchors
 
-Pick 4 pieces of the set that are stable and have scores two humans
-agreed within 1 point of 20. Mark them `anchor`. They never rotate
+Pick 4 pieces of the set that are stable and have scores two judge
+families agreed within 1 point of 20. Mark them `anchor`. They never rotate
 out; they are the fixed ruler that makes scores comparable between
 refreshes and the stock the calibration draws on.
 
@@ -93,7 +93,7 @@ refreshes and the stock the calibration draws on.
   more than a third in one refresh, so scores stay comparable; score
   the new pieces beside two anchors before they go live.
 - Retire a piece when its page is gone or has changed, when its
-  lineup count passes 12 (a human judge may remember it), or when two
+  lineup count passes 12 (a judge may recognise it), or when two
   judges now score it under the pass line of its own sheet.
 - Check every new piece is not ours, not a client's, and not a copy
   of another in the set.

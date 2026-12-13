@@ -25,9 +25,11 @@ tool](../frameworks/dashboard-tool.md), credentials list,
 6. **Deliver to the Account Manager only.** The scheduled email or file
    goes to the agency's Account Manager address; nothing goes to a
    client address. Done when recipients are checked.
-7. **Add a human read.** A person or the Analyst reads the narrative
-   before the Account Manager forwards it. The automated numbers are
-   inputs; the interpretation is not automated.
+7. **Check the narrative by automated readers.** The Analyst
+   recomputes every figure in the narrative from the data, and a
+   blind model reader (`packages/reader-panel`) must find each claim
+   in the data before the Account Manager forwards it. The client
+   releases (release level, LEDGER 4a).
 8. **Monitor the pipeline:** heartbeat, row counts, quota use, token
    expiry. Done when a failure alert reaches the Analyst.
 9. **Document.** Owner, credentials holder, schedule, rollback.

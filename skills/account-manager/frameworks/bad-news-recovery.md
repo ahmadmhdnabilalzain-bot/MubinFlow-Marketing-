@@ -66,6 +66,40 @@ Recovery ladder:
 4. Offer compensation only with the Managing Director's sign-off [judgment].
 5. Follow up 7 days later and 30 days later with proof.
 
+## Wrong price in a live advert: options with arithmetic
+
+A retail advert showed the wrong price and orders were taken. Do the
+sums before the call; the figures are the client's, the decision is
+the client's, and counsel reads cancellation (see the
+[compliance](../../compliance/SKILL.md) pack for consumer-offer
+rules; you give no legal view).
+
+Inputs: advert hours (start to pause), shown price, list price, unit
+cost, orders, units, stock left. Per unit: gap to list = list less
+shown; gap to cost = cost less shown.
+
+Example (invented): a grill pan shown at AED 89, list AED 249, cost
+AED 156; live 09:40 to 13:15; 187 orders, 214 units (27 orders took
+two), stock left 36.
+- Per unit: AED 160 below list; AED 67 below cost.
+- Honour all: 214 x 160 = AED 34,240 below list; 214 x 67 =
+  AED 14,338 below cost.
+- Honour one unit per order: 187 x 160 = AED 29,920 below list;
+  187 x 67 = AED 12,529 below cost; 27 units are refused or
+  re-offered.
+- Cancel and refund with an apology: no price gap; the cost is a
+  voucher or goodwill (name its face value and the cost to the
+  client) and the risk of public anger; counsel is asked first about
+  cancelling paid orders.
+- Stock still on sale: each further unit sold at AED 89 loses AED 67
+  against cost, so the client corrects the checkout now.
+
+Who decides: the client chooses among the options with its counsel;
+the agency's Managing Director decides any remedy from the agency;
+you present the sums and a recommendation and offer a factual draft
+for the press. State the sums as at a time (14:10 to 18:36) and say
+what is unknown (orders not yet counted, refunds already issued).
+
 ## Worked mini-example
 
 Rimal: a gift-set ad ran with the wrong price (AED 98 instead of 138) for four

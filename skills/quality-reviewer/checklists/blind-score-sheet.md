@@ -9,7 +9,7 @@ Verified: 2026-12-11
 
 ## Header
 
-- Lineup id, judge id, judge kind (AI or human), model id for an AI
+- Lineup id, judge id, judge kind (model), model id of the
   judge, sheet version, seed, date.
 - Code of this piece (for example `K7`), never its owner.
 - Calibration state of the judge: passed on ___, next due ___.
@@ -46,11 +46,12 @@ Verified: 2026-12-11
 - `below`: any other case with both ranks stable.
 - `no result`: `unstable`, a missing line or a skipped part.
 
-## Panel line (opened by someone who is not a judge)
+## Panel line (opened by a script, not a judge)
 
 - Judges: ___ agree: ___ Family count: ___ Kappa: ___
 - Result: `level` / `below` / `no result`. Strength: `provisional`
-  (AI only) or `confirmed` (human).
+  (calibrated on seeded faults only) or `calibrated` (answers agreed
+  by two judge families).
 - Guess rate: ___ of ___ named ours. Over 40 per cent: `unblinded`.
 
 ## Failure modes

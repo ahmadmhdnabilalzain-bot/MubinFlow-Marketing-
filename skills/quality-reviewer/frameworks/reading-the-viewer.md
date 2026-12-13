@@ -5,7 +5,7 @@ how a piece lands. The viewer is a model that takes the finished file
 and answers a fixed list of questions, each with a result, whether it
 found a problem, how sure it is, and the times it rests on. You never
 say you watched or listened: you cite the viewer, by question and
-sureness, or you write `held for a person`.
+sureness, or you write `held for machine check`.
 
 ## Which viewer, and what it cannot do
 
@@ -37,10 +37,10 @@ stated case for attention; the creative director's review rules on
 1. **Cite by question and sureness**: "viewer, `motion`: problem found,
    0.7 sure, 00:03 to 00:04". Copy the times; do not type from
    memory.
-2. **A problem found holds the unit** until a person or a re-run
-   answers it. A creative director's overrule does not lift the hold.
+2. **A problem found holds the unit** until a re-run or an automated
+   check answers it. A creative director's overrule does not lift the hold.
 3. **Unsure is not clean.** Below about 0.6 sure [judgment], treat the
-   answer as unsure: the item is `held for a person`.
+   answer as unsure: the item is `held for machine check`.
 4. **Clean is not proof.** A clean answer shows the model saw nothing
    wrong in what it was given. Where the fault would be short (under
    a second), small (a finger) or in a place the sampling skips, say
@@ -52,7 +52,7 @@ stated case for attention; the creative director's review rules on
 6. **Do not prime it.** The three attention questions are asked with
    no word of what the piece should do; do not add one.
 7. **Sound the viewer cannot hear** (frames viewer): the item is
-   `viewer-or-person` and the measured numbers carry what they can
+   `viewer-or-check` and the measured numbers carry what they can
    (loudness, true peak, clipping, the timed transcript).
 
 ## What you read yourself
@@ -63,7 +63,7 @@ Sampled frames of a film: first frame, product moment, joins, last
 frame. Measures: size, ratio, length, frame rate, loudness, true peak
 (measured to the loudness method of ITU-R BS.1770 [S3]), clipping,
 difference scores, the timed transcript. Everything about moving
-picture and sound beyond those goes to the viewer or a person.
+picture and sound beyond those goes to the viewer or an automated check.
 
 ## When the viewer and the measures disagree
 
@@ -71,13 +71,13 @@ Difference scores show a jump at 00:02.4 and the viewer says `motion`
 clean: look at the frames either side of 00:02.4 yourself; if you see
 a morph, the item fails on your evidence and the viewer's answer is
 recorded as "did not find it". The reverse (viewer finds a problem,
-measures flat) holds the unit for a person.
+measures flat) holds the unit for a re-run.
 
 ## Agreement over time
 
-On a sample, compare your verdicts with a second reviewer's or the
-viewer's; the kappa statistic corrects raw agreement for chance [S8]
-(see [evidence](evidence-and-sampling.md)). A viewer that is always
+On a sample, compare your verdicts with the viewer's; the kappa
+statistic corrects raw agreement for chance [S8] (see
+[evidence](evidence-and-sampling.md)). A viewer that is always
 clean on a run is not a calm viewer: check that it was asked.
 
 ## Worked mini-example

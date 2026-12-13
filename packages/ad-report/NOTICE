@@ -1,0 +1,6 @@
+The shape of the daily spend row (one row per network, campaign and
+day, with spend, impressions, clicks, conversions and conversion
+value) follows the method of the ad reporting models in
+fivetran/dbt_ad_reporting, licensed under Apache-2.0
+(https://github.com/fivetran/dbt_ad_reporting). No code or model text
+is copied; the code here is our own.

@@ -20,8 +20,8 @@ differ, the adapter's refusal wins and the difference goes in your note.
   for latency, so not for a finished film. [S1]
 - `eleven_v3`: the earlier expressive model; 70+ languages, 5,000
   characters. [S1]
-- `eleven_multilingual_v2`: 29 languages, the page names "Arabic (Saudi
-  Arabia, UAE)"; 10,000 characters; described as the most stable on
+- `eleven_multilingual_v2`: 29 languages, the page lists Arabic with a UAE
+  entry; 10,000 characters; described as the most stable on
   long forms and the better normaliser of numbers. [S1][S2]
 - `eleven_flash_v2_5`: 32 languages, 40,000 characters, half the API
   price, made for real time; numbers are not normalised unless asked.

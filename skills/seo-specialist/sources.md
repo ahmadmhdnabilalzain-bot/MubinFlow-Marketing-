@@ -1088,3 +1088,86 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: cloaking in tests, redirect and canonical use, test duration
+
+## S143
+- title: Indexing API quickstart
+- publisher: Google Search Central
+- url: https://developers.google.com/search/apis/indexing-api/v3/quickstart
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: Indexing API limited to job posting and livestream pages
+
+## S144
+- title: Indexing API quota and pricing
+- publisher: Google Search Central
+- url: https://developers.google.com/search/apis/indexing-api/v3/quota-pricing
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: default quota of 200 publish requests a day, 180 metadata
+  reads and 380 requests a minute
+
+## S145
+- title: Remove a page hosted on your site from Google
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/remove-information
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: Removals tool lasts about 6 months; permanent removal by
+  deleting, login or noindex
+
+## S146
+- title: Manage your service areas
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/9157481
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: up to 20 service areas, about 2 hours' drive, no radius,
+  address removed only if customers do not visit
+
+## S147
+- title: Verify requests from Google crawlers and fetchers
+- publisher: Google Crawling Infrastructure
+- url: https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: reverse and forward DNS by crawler type, published range
+  files
+
+## S4001
+- title: Latest Google Search documentation updates
+- publisher: Google Search Central
+- url: https://developers.google.com/search/updates
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: FAQ rich result: 2023 limit to government and health sites,
+  deprecation 8 May 2026 effective 7 May 2026, docs removed 15 June 2026;
+  How-to dropped September 2023; five types removed 9 September 2025
+
+## S4101
+- title: How Google crawls locale-adaptive pages
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Googlebot default IPs appear US-based and requests carry no
+  Accept-Language; geo-distributed crawling from outside the USA; robots rules
+  applied consistently across locales; separate locale URLs with hreflang
+  recommended
+
+## S4102
+- title: A reminder on qualifying links and our link spam update
+- publisher: Google Search Central Blog
+- url: https://developers.google.com/search/blog/2021/07/link-tagging-and-link-spam-update
+- published: 2021-07-26
+- retrieved: 2026-12-13
+- tier: P
+- supports: affiliate links qualified with rel sponsored; sites failing to
+  qualify may receive manual actions and algorithmic action; sponsored and
+  guest posts made primarily to gain links

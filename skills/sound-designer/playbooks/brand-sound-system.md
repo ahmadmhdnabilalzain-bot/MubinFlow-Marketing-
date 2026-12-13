@@ -61,6 +61,48 @@ palette, tempo and key, loudness profile, what is never done.
 10. Hand the sheet to the Director; keep every file named by
     brand, role and version.
 
+## The mnemonic in numbers
+
+- Length 1.5 to 3 s; 3 to 5 notes; main energy 500 Hz to 4 kHz, so it
+  holds in a cabin at about 70 dB and on a phone speaker, which
+  carries little below 400 Hz. [judgment]
+- Fix tempo and key in the spec. Every version is one phrase cut to
+  length: 1 s (the first two notes and the resolve), 3 s (the whole
+  phrase), 6 s (the phrase plus a bar of the bed). All three must be
+  named from the same notes.
+- Test by survival: the 1 s cut must still be named as the brand's.
+- Quarter tones (a maqam line) are checked in cents on the export;
+  the line is played by a person and the generated version stays the
+  sketch ([UAE angle](../uae.md)).
+- No recitation in the mnemonic; no claim it is registered or
+  protectable; counsel decides on a sound mark.
+- A spoken tag in two languages: one brand voice in both, or two named
+  voices of the same character; the `arabic-editor` reads the Arabic
+  name. Record each voice's source, settings and seed.
+
+## Touchpoint table (length, level, the one thing not to do)
+
+- Boarding or entry chime: 1 s version; at speech level; never over a
+  spoken announcement.
+- App taps and system sounds: under 0.4 s; 12 to 18 dB under speech;
+  never the full mnemonic (it would fire hundreds of times a day).
+- Cabin or ambient bed: a quiet loop, no melody; 20 to 30 dB under
+  speech; never with a vocal; keep the 500 Hz to 4 kHz band free.
+- Pre-roll of 6 s: the 3 s phrase first; at the platform's profile;
+  never starts with a silence over 0.3 s.
+- Film of 30 s: the 3 s phrase at the close, the 1 s at the open;
+  never under the speech.
+- Hold music: the longest form; 3 to 5 minutes, loop point checked;
+  never a loop that clicks, never speech over it that is quieter
+  than the music.
+- Voice assistant cue: 0.6 to 1 s; one note and the resolve; never
+  the same pitch as the app tap.
+- Gate or public announcement: the 1 s mnemonic, then speech; the
+  shortest form; never a version that masks the first word.
+- Each row records its measured loudness; none is "heard" without
+  a person: tests of recall, noise, phone and cabin are run by
+  people and marked `not run` until then.
+
 ## Decision points
 
 - A tune that is catchy but close to a known song: stop; compare

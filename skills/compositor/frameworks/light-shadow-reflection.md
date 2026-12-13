@@ -70,7 +70,7 @@ and set its darkest point near the plate's own darkest shadows.
   tint of colour only.
 - Curved glossy products (a can, a bottle) reflect the room: reflect
   the plate's windows and lamps on the product as soft shapes, not the
-  studio they were photographed in. A person does this; the agent
+  studio they were photographed in. A desk tool does this; the agent
   specifies where the highlights go.
 
 ## Rim and wrap

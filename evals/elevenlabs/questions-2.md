@@ -13,11 +13,11 @@ no page names a Gulf form.
 File: `arabic-and-gulf.md`
 
 ### Q32
-Who must approve Arabic delivery before release?
+What must pass before Arabic delivery is released?
 
-Expected answer: the attested-usage voice test and a person who releases;
-the agent never marks Arabic delivery approved.
-File: `arabic-and-gulf.md`
+Expected answer: the attested-usage voice test and the three-reader panel
+(checked by automated readers); the client releases; the agent never marks
+Arabic delivery approved. File: `arabic-and-gulf.md`
 
 ### Q33
 What are the instant-clone sample guidelines?

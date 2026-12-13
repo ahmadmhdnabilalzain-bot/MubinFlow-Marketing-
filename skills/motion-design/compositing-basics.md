@@ -108,7 +108,7 @@ From sampled frames:
 2. Matched blacks, whites and neutral cast, as above, measured.
 3. No pixel of the old layer visible past the mask edge.
 4. Reveal mask is full on the last frame.
-5. Believable result: `viewer-or-person`; a hard composite needs a
+5. Believable result: `viewer-or-check`; a hard composite needs a
    person at a desk.
 
 ## Failure modes

@@ -27,6 +27,11 @@ filing status, the tracking status.
    authorised person; permit or licence number on the material where
    one applies ([UAE](../uae.md)); languages correct; right-to-left
    layout intact for Arabic; no restricted words.
+4a. **Price digits, read twice.** Every price, discount, date and phone
+   number is matched digit by digit against the client's price list by
+   two automated readers working apart (Arabic numerals and Western
+   numerals both). A mismatch of one digit (99 for 990) is a stop. The
+   same file used in several places is matched in each place.
 5. **Check technical readiness**: links work and carry tracking
    parameters; forms submit; events fire in a test; image sizes and
    file formats match the channel; file names follow
@@ -36,6 +41,16 @@ filing status, the tracking status.
 7. **Decide**: pass (move to delivered and hand to the Account
    Manager), or fail (back to in progress with a numbered fix list and
    a new due date). Done when the decision and reasons are recorded.
+
+## Generated media and waste
+
+Before paid generation: the signed plan confirms brief, colours,
+words, sizes and rights. After each batch, record passed and failed per
+item with cause in the ledger
+([budget](../frameworks/budget-and-commercials.md)); compute the
+first-shot rate and the waste in AED. A re-run of a failed item is
+planned only with cause and fix named; re-run the failed items alone,
+never the batch.
 
 ## Decision points
 

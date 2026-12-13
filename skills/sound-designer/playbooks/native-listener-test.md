@@ -1,10 +1,10 @@
-# Voice attestation test
+# Automated listening check
 
 Verified: 2026-12-10
 
-Read before an Arabic voice or dub reaches a Saudi, Egyptian or Gulf
-audience, and when a Gulf voice is chosen. No native listener is
-available (`LEDGER.md` 4cx), and the agent cannot hear a voice. This
+Read before an Arabic voice or dub reaches a UAE audience, and when
+an Emirati voice is chosen. No person listens (`LEDGER.md` 4er),
+and the agent cannot hear a voice; the read-back and the panel stand in. This
 sheet is step 5 of the gulf-reader's attested-usage check
 (`../../gulf-reader/frameworks/attested-usage.md`): Gemini transcribes
 the audio and rates the accent, and the sheet is the evidence. The
@@ -19,9 +19,16 @@ the accent.
 
 ## Who judges
 
+- `packages/audio-check` reads the audio back and gives the word error
+  rate and loudness; `packages/captions` read-back gives the words
+  with times; the reader panel (`packages/reader-panel`: editor, Gulf
+  reader, back-translation) reads the transcript and all three must
+  pass. A disagreement goes back for a rewrite at most twice, then the
+  piece is refused. Risky Arabic is avoided, not escalated.
+
 - Gemini (the current Pro model, through the Gemini relay) listens to
   the audio and returns a transcript and an accent rating for the
-  named country: Emirati for the UAE, Saudi for Saudi Arabia.
+  named market: Emirati for the UAE.
 - The agent never writes what it did not receive from Gemini, and
   never says a person heard the audio. [judgment]
 - Not the writer's own read alone and not the `arabic-editor` alone:
@@ -60,11 +67,12 @@ runs disagree on a row, score the lower.
   [faults table](../frameworks/generated-audio-faults.md), change the
   lowest step that works (script, dictionary, setting, voice), remake
   one thing at a time and test the same lines again.
-- Ratings differ by country: the named market's rating decides; a UAE
-  pass does not clear Saudi Arabia.
+- Ratings differ between runs: the lower rating decides. A brief for
+  another country is outside scope: pass it to the account manager.
 - No Gemini rating available: write `voice test not run` and hold any
   paid or broadcast use. The pack never writes "sounds Emirati" and
-  never tells a client a native speaker checked the voice.
+  never tells a client a native speaker checked the voice; the client
+  sees "checked by automated readers".
 
 ## Cost and time
 

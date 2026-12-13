@@ -21,7 +21,8 @@ import {
   MarketingExpectation, MarketingMediaAsset,
   MarketingMediaJob, MarketingPeriodBudget, MarketingPiece,
   MarketingPieceReservation, MarketingPieceSettlement,
-  MarketingPlanApproval, MarketingPlatformCampaign, MarketingPost,
+  MarketingPlanApproval, MarketingRevisionOrder,
+  MarketingPlatformCampaign, MarketingPost,
   MarketingProcessedEvent, MarketingProviderFunding, MarketingQueueItem,
   MarketingRelease,
   MarketingScope, MarketingSiteLook, MarketingSpendEntry, MarketingWebUse,
@@ -47,6 +48,7 @@ import {
   MarketingSignupOrder, MarketingSignupPayment, MarketingSignupInvoice,
   MarketingSignupAccount, MarketingEffortRow, MarketingMeeting,
 } from "@payroll/contract";
+import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
 
 function def<S extends z.ZodType>(
@@ -86,7 +88,9 @@ export const MARKETING_COLLECTIONS = {
   "plan-shown": def(MarketingPlanShown, (r) => r.approval, true),
   "client-request": def(MarketingClientRequest, (r) => r.id, true),
   "client-change": def(MarketingClientChange, (r) => r.id, true),
+  "revision-order": def(MarketingRevisionOrder, (r) => r.id),
   release: def(MarketingRelease, (r) => r.id),
+  "gate-result": def(MarketingGateRecord, (r) => r.id),
   batch: def(MarketingBatch, (r) => r.id),
   "standing-release": def(MarketingStandingRelease, (r) => r.id),
   "standing-usage": def(MarketingStandingUsage,

@@ -599,14 +599,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: learning phase
-## S76
-- title: Learning phase FAQ
-- publisher: TikTok Ads Help
-- url: https://ads.tiktok.com/resources/help/article/learning-phase-faq
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: 50 conversions indicator
 ## S77
 - title: Choose the right objective
 - publisher: TikTok Ads Help
@@ -1797,3 +1789,159 @@
 - retrieved: 2026-12-11
 - tier: P
 - supports: US dollar 3.6725 AED
+
+## S831
+- title: Effie Worldwide: effectiveness cases and case library
+- publisher: Effie Worldwide
+- url: https://effie.org/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: published effectiveness cases, read for technique only
+
+## S832
+- title: Use data exclusions for conversion data outages
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10276486
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: outage exclusions; apply fast; exclude clicks
+
+## S833
+- title: About data exclusions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10370710
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: 90% of clicks; backfill after 5 days; keep the exclusion
+
+## S834
+- title: KHDA Handbook for Training Institutes
+- publisher: KHDA
+- url: https://web.khda.gov.ae/getattachment/Guides/Education-Providers/KHDA_Handbook_TI_En.pdf.aspx?lang=en-GB
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: prior KHDA approval for promotional advertisements
+
+## S835
+- title: Approve Advertising for a Training Institute
+- publisher: KHDA
+- url: https://web.khda.gov.ae/en/Services/Training-Institute-Permit-Services/Approving-Training-Institutes-Advertisement
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: advert approval service for training institutes
+
+## S4003
+- title: Learning Phase
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/learning-phase
+- published: 2026-06
+- retrieved: 2026-12-13
+- tier: P
+- supports: volatility declines after about 25 results or 7 days; no
+  50-conversion figure on the page; the FAQ URL returned the same page
+
+## S4004
+- title: Import conversions from ad clicks using files (legacy)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7014069
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Conversion Time is when the conversion occurred, with time zone;
+  upload an extra day each import; 24 to 48 hours to process; duplicates by
+  action name, time and identifier; Google points to Data Manager
+
+## S4005
+- title: About Target ROAS bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6268637
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: requirements by campaign type: Search and Shopping 15 conversions
+  in 30 days; Demand Gen 50 in 35 days or 100 account-wide; Video action 30 in
+  30; Hotel 50 a week
+
+## S4006
+- title: About conversion windows
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/3123169
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: click-through window set from 1 to 30, 60 or 90 days by conversion
+  source; 7 days or more recommended
+
+## S4101
+- title: Trademarks
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6118
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: trademark must be used in the ad to be restricted; keywords and
+  second-level domain of the display URL not restricted; direct-competitor
+  and misleading use restricted; reseller and informational landing pages not
+  restricted if clear and showing how to buy; complaints per URL and
+  country; restriction applies by second-level domain; 7-day warning before
+  suspension
+
+## S4102
+- title: Intellectual property policies (trademark policy)
+- publisher: Microsoft Advertising
+- url: https://about.ads.microsoft.com/en-us/policies/intellectual-property-policies
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: fair use in ad text for resellers, information sites and
+  dictionary use; comparative advertising permitted with substantiation;
+  owner contacts advertiser first, then concern form; restricted terms;
+  counterfeit wording; page rendered in a browser because it loads by script
+
+## S4103
+- title: Destination requirements
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6368661
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: disapprovals for destination not working (HTTP error for AdsBot),
+  mismatch (display domain, redirect to another domain, tracking template
+  to different content) and not crawlable
+
+## S4104
+- title: About policy enforcement and how ads are reviewed
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/7187501
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: a disapproved ad cannot run until fixed and reviewed; egregious
+  violations suspend at once; other suspensions follow a warning at least
+  7 days before
+
+## S4105
+- title: About seasonality adjustments
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10369906
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: use only for major conversion-rate changes; suited to events of
+  1 to 7 days, weaker past 14; Target CPA and Target ROAS Search, Shopping,
+  Demand Gen and Display; no negative adjustment needed after the event
+
+## S4106
+- title: Offline conversion imports FAQs
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10029210
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: GCLID kept 90 days; conversions with personal data for enhanced
+  conversions no older than 63 days

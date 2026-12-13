@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Good</title>
+<style>
+a:focus-visible,button:focus-visible,input:focus-visible {
+  outline: 3px solid #005fcc; outline-offset: 2px; }
+.spin { width: 10px; height: 10px; background: #888;
+  animation: spin 1s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+</style></head><body>
+<header><a href="/good.html">Home</a>
+<a href="/thanks.html">Thanks page</a></header>
+<main><h1>Book a consultation</h1>
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Studio team at work">
+<h2>Your details</h2>
+<form id="f"><label for="n">Full name</label><input id="n" name="n">
+<button type="submit">Send request</button></form>
+<p id="out" role="status"></p><div class="spin" aria-hidden="true"></div>
+</main>
+<script>
+document.getElementById("f").addEventListener("submit", (e) => {
+  e.preventDefault();
+  document.getElementById("out").textContent =
+    "Request sent, thank you " + document.getElementById("n").value;
+});
+</script></body></html>

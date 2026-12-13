@@ -138,7 +138,7 @@ What controls does the pack add to stop a wrong-audience send?
 
 Expected: audience locked at approval with the live count within 2 per
 cent of the signed count; staged send (10 per cent, 30 minutes) for lists
-of 5,000 or more; time zone Asia/Dubai; second reader.
+of 5,000 or more; time zone Asia/Dubai; automated reader.
 
 File: playbooks/incident-misend-deliverability.md
 

@@ -80,8 +80,8 @@ never mirrors are at home in video-editing `motion-numbers.md` and
 value (`ltr` or `rtl`), `dir = 1` or `-1`; every horizontal
 translation is multiplied by `dir`; stagger order and anchors use
 "start" and "end", not "left" and "right"; images flagged
-`mirror: false` are exempt. A person who reads Arabic confirms the
-result.
+`mirror: false` are exempt. The machine Arabic check and the reader panel
+confirm the result.
 
 ## Versioning and testing
 

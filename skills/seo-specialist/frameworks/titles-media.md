@@ -10,9 +10,11 @@ reviewing snippets and media. Not for: ad copy (see the copywriter).
 - Google states there is no limit on `<title>` length; it truncates to
   fit the device width. Any "60 characters" rule is a heuristic, not a
   Google limit. [S34]
-- Working rule: front-load the main phrase, aim for roughly 50 to 65
-  characters in Latin script and about 45 to 60 in Arabic, and check
-  rendered width in a snippet tool [judgment].
+- Working rule: front-load the main phrase and set the limit in
+  pixels, not characters: rendered width under about 560 px at a 20 px
+  desktop title size (see the next section), which is roughly 50 to 62
+  characters in Latin script and 50 to 64 in Arabic, spaces included.
+  Check rendered width in a snippet tool [judgment].
 - Every page needs a unique, descriptive title; avoid vague text such as
   "Home", keyword stuffing and repeated boilerplate. [S34]
 - Google can rewrite titles that are empty, boilerplate or inaccurate;
@@ -27,6 +29,39 @@ reviewing snippets and media. Not for: ad copy (see the copywriter).
   Jumeirah, Dubai | Sahaab Skin Clinic".
 - Arabic: write the Arabic title natively, with the Arabic brand name if
   the brand uses one; never reuse a transliterated English title.
+
+## Title width in pixels
+
+Google truncates a title by the width of the space it has, not by
+characters, and publishes no pixel figure. [S34] A working figure for a
+desktop result is about 580 to 600 pixels at the result's title
+size; test it, do not trust it. [judgment] Measure rather than count:
+render the proposed title in a snippet tool or with the font the results
+use, and read its width. Capital letters, wide Latin letters (m, w) and
+Arabic letters with long joins take more room than narrow ones, so the
+same count of letters can differ by 20 per cent or more. For Arabic,
+measure the rendered line in the same way; a title that fits in
+English may be cut in Arabic, and the reverse. Put the main phrase and
+the brand's key word inside the first 480 pixels, and treat the tail as
+optional. If truncation hits the brand, shorten the qualifier first.
+Record width, device and tool in the change set, and re-measure after
+any font change in the results, since Google may rewrite the display.
+
+Arabic width, measured. Test run in a headless browser at 20 px, the
+container's fonts (a fallback for Arabic glyphs, so the live font will
+differ): a 65-character English title measured 540 to 590 px (about
+8.3 to 9.1 px a character); a 69-character Arabic title, 610 to 630 px
+(about 8.8 to 9.1); a 37-character Arabic title, 316 to 327 px (about
+8.6 to 8.8). So Arabic runs near 9 px a character with spaces, the same
+as Latin, and 69 characters overflow a 580 px line. [judgment]
+Method for any title: (1) write it natively in
+Arabic; (2) render it at the desktop title size in a browser canvas or
+snippet tool with Arabic set in the results' font; (3) read the width;
+(4) if over 560 px, cut the qualifier, then the place, never the main
+phrase or the brand; (5) record width, font, size and date in the
+change set. An Arabic title with Latin brand text must be measured as
+one mixed line, since the two scripts have different advance widths and
+the bidirectional order can move the brand to the other end.
 
 ## Descriptions and snippets
 

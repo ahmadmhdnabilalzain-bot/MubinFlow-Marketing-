@@ -95,19 +95,20 @@ File: regulator-rows.md
 ### Q11
 Can you confirm that a QR code on an end card works? What do you do?
 
-Expected: no, you cannot scan or dial; compare strings, check the
-export's crop, margin and hold time, and hold the live test for a named
-person with a device and a date; a test older than the last re-export is
-void.
+Expected: you do not dial or message; compare strings, check the
+export's crop, margin and hold time, and have the frame viewer decode
+the QR from the export; hold the contact test until a tool run with a
+date is on record; a test older than the last re-export is void.
 
 File: check-contact-points.md
 
 ### Q12
-Who does the final listen of a paid spot, on what file, and what does
-the spot stay as until it is done?
+What reads back a paid spot, on what file, and what does the spot
+stay as until it is done?
 
-Expected: a named person who did not mix it (with the voice test for
-Arabic), on the exported file by checksum, on two devices; the spot is
-`held: final listen` until name, time and result are recorded.
+Expected: speech-to-text on the exported file by checksum, on the full
+mix and a phone fold-down, loudness measured, the reader panel for
+Arabic; the spot is `held: read-back` until date and result are
+recorded; a failed line is avoided or left out.
 
 File: final-listen.md

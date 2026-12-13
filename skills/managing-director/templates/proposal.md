@@ -88,8 +88,9 @@ the job (an agent id or a title), never how often they act.
 Meeting rhythm: who meets (agent ids and named people), minutes, and
 how often.
 Report date and escalation route.
-AI use: which work AI agents do, which person reviews it, the release
-level for this client, and the human-only route on request.
+AI use: which work AI agents do, that automated readers check it
+(the `reader-panel` package), the release level for this client, and
+the client's option of a human-only route.
 
 ## Terms
 Term in months; renewal; notice in days; termination; exit handover as

@@ -6,6 +6,16 @@ Use when tagging any link, when auditing tracking, or when traffic shows
 as direct, unassigned or split across spellings. The campaign value
 comes from [naming conventions](naming-conventions.md).
 
+## Map
+
+- Lines 19-36: what the parameters mean.
+- Lines 37-59: agency rules.
+- Lines 60-128: the allowed values.
+- Lines 129-193: examples.
+- Lines 194-211: platform tagging mechanics.
+- Lines 212-233: what breaks reports.
+- Lines 234-240: quality gate.
+
 ## What the parameters mean
 
 From the analytics documentation [S38]:

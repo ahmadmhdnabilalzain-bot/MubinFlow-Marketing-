@@ -9,7 +9,8 @@
 - Sign-off: `account-manager`, 2026-12-18
 - Client approval: Not known: Faisal, operations manager, due
   2027-01-20; proof will be his written reply in the account folder
-- Release: Not known: a person releases after client approval, level 1
+- Release: Not known: the client releases after its own approval (release
+  level 1, LEDGER 4a)
 
 ## Summary
 

@@ -40,7 +40,7 @@ result shown: no.
 On 2026-12-10 the Meta newsroom page, updated 2 December 2026, was
 re-read for the watch date. It says that from 2 December unlabelled
 realistic AI content can lose recommendations, with the account
-notified that reach is limited; a person can self-disclose or ask for
+notified that reach is limited; the account holder can self-disclose or ask for
 a review [S20]. Version 1 had the visible label but no native
 self-disclosure on the organic row.
 - Instagram Reels and Stories, organic: visible label and native

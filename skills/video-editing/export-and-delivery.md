@@ -9,7 +9,7 @@ rates, safe zones and delivery ceilings are homed in
 craft and restates none of those figures. Inputs: file data (input 6),
 measured loudness and mono-sum of the export (inputs 4 and 8). Output:
 a delivery sheet (artifacts-sound-and-delivery.md). Whether the
-moving result looks right is `viewer-or-person`.
+moving result looks right is `viewer-or-check`.
 
 ## Never render above what a destination shows
 
@@ -170,7 +170,7 @@ ceiling. [judgment]
   at the same timecodes) and the loudness within 0.1 LU (inputs 4, 8). A
   difference is a new version, not a silent fix.
 - Whether it plays correctly on a phone, laptop and TV is
-  `viewer-or-person` (final-check.md item 29).
+  `viewer-or-check` (final-check.md item 29).
 
 ## Failure modes
 
@@ -183,4 +183,4 @@ ceiling. [judgment]
 - Soft text at the destination: bit rate too low, or text under the
   size in motion-numbers.md.
 - Judder: measure the exported frame rate against the master (file
-  data); judging it by eye is `viewer-or-person`.
+  data); judging it by eye is `viewer-or-check`.

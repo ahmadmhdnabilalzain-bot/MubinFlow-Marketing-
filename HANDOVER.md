@@ -2,28 +2,32 @@
 
 ## START HERE
 
-- This repository holds an AI marketing agency for UAE businesses: 27
-  agents, each with a senior-level knowledge pack, an org chart, a
-  client workflow, and the core of a self-serve product. It will link
-  into the MubinFlow platform as the "Social media and digital
-  marketing" module group.
-- A new lead reads, in this order: `CLAUDE.md`; this file ("Next
-  step" at the end is the current state);
-  `docs/handover/2026-12-06-session-summary.md` (the conversation so
-  far, the owner's turn on media, what is in flight);
-  `LEDGER.md` (every owner decision; later sections override
-  earlier ones; 4em to 4eq are the newest);
-  `docs/briefs/s3-media-in-flight.md`.
-- The integration branch is `claude/gallant-ptolemy-ow2xx9`. `main` holds
-  the work: the lead opens a pull request from the integration
-  branch and merges it once its own checks and the pull request's
-  quick check pass (`LEDGER.md` 4bb, 4co). Pull request 9 is the
-  next one; after a merge the integration branch is moved forward
-  to `main`.
-- The way of working is in `CLAUDE.md`: a lead session plans, briefs,
-  monitors, reviews and merges; Sonnet 5.5 sub-sessions build.
-- A new account cannot reach the old account's sub-sessions: their
-  work is on their branches; see the summary for what to check.
+**Read this section, then "State on 13 December 2026", "State at
+the end of 11 December 2026" and "Plan for the week of 14
+December" below. Everything older is history.**
+
+- The project: an AI marketing agency for UAE businesses, 31 agents
+  (`agents/<id>/agent.md`), 58 knowledge packs (`skills/`), an org
+  chart, a client workflow and the core of a self-serve product. It
+  will link into the MubinFlow platform as the "Social media and
+  digital marketing" module group.
+- Read in this order: `CLAUDE.md` (roles: owner, lead, worker);
+  this section; `LEDGER.md` (every owner decision, later overrides
+  earlier; 4ex to 4fj are the newest and govern the work now).
+- Integration branch: `claude/optimistic-curie-ohnre9` from 13
+  December (it continues `claude/admiring-turing-39aezv` from
+  `5eae1eed0`, 737 commits ahead of `main`; `main` last merged pull
+  request 9 at 08:55 UTC on 11 December). Pull request 10 to `main`
+  is opened once round 69 is merged and `npm run check` passes on
+  the tip (`LEDGER.md` 4bb).
+- Way of working: the lead plans, briefs, monitors every 5 minutes,
+  reviews and merges; Sonnet 5.5 sub-sessions do every task, up to
+  15 at once (4ff). The owner decides only what changes the public
+  brand, spends money, contacts real people or deletes live data.
+- Two private repositories hold the exams (never this one, which is
+  public): `mubinflow-exams` (exams, keys, results) and
+  `mubinflow-exam-papers` (question papers only, which candidates
+  read). Both belong to the owner's GitHub account.
 
 ## What this project is
 
@@ -164,7 +168,409 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
   putting a client's facts in a query; stage 3 should decide whether
   to limit the sites.
 
+## State on 13 December 2026
+
+**Owner decision `LEDGER.md` 4fk**: Sonnet markers mark exam 1 and
+find the cause of every miss; planning sessions turn the causes into
+fix units; Sonnet sub-sessions build the fixes in parallel.
+
+- **Marking is done and accepted.** Twelve Sonnet markers (g01 to
+  g12) marked all 31 written screens; `marking/check.py` passes for
+  all 31; a blind second marking on Opus agreed with the marks.
+  Merged on `main` of the private repo `mubinflow-exams`.
+- **Read the owner summary first**:
+  `mubinflow-exams/results/_marking/OWNER-SUMMARY.md`. Every agent
+  passes the written screen, but the pass is not readiness: the
+  papers did not separate pack knowledge from general reasoning,
+  the practical and panel were not sat, and the marking confirmed
+  real gaps by cause (knowledge missing, knowledge held and not
+  reached, wrong in the pack, reasoning one step short). Plan 4fj
+  is unchanged: fix every gap, then exams 2 and 3, then the gate.
+- Synthesis done and merged (private repo `results/_marking/`:
+  `SUMMARY.md`, `fix-plan.md`, `fix-units.json`). 13 fix units; the
+  public briefs are `docs/briefs/exam1-fixes/U01` to `U13` (topic and
+  cause only, no exam content). Wave 1: U01 protocol and router, U02
+  measurement, U03 Gulf law and tax, U04 platform facts to settle,
+  U07 strategy and social, U08 leadership and accounts, U12 language
+  and creative. Wave 2: U05, U06, U09, U10, U11, U13. Merge order
+  U01, U03, U02, U04, then the rest; builders restore generated files
+  and the lead regenerates once per merge. Lead's calls: the
+  community pack's one public line on a legal threat stays (the key
+  had two defensible readings); the repurposing rule is an owner rule
+  and stays (the key item is an exam fault).
+- Running in parallel (4fn, at most 20 at once): exam 1 repair
+  (practical and panel ready to sit, `marking/REPAIR-BRIEF.md`);
+  exam 2 on Opus, 8 writers W1 to W8 (`exam2/BRIEF.md`, branches
+  `exam2/w1` to `exam2/w8`); exam 3 on Opus, 5 writers X1 to X5
+  (`exam3/BRIEF.md`, branches `exam3/x1` to `exam3/x5`; X1 also
+  writes the core and the hand-in validator). Candidates sit on
+  Sonnet; each paper is hardened against a Sonnet reader with no
+  packs. Fix builds take free slots first: they are the critical
+  path. Lead's call: exams 2 and 3 are marked by Opus, because the
+  Sonnet markers of exam 1 were measured lenient (17% of sampled 3s
+  were a 2). The sitting order is unchanged: no agent sits exam 2 until every
+  exam 1 fix is merged into `main` and the exam 1 re-sit passes (4fp).
+- State at 13:25 UTC, 13 December. Merged into the integration
+  branch: U01 (router and house habits now lead every agent), U03,
+  U02, U04 (tip b9ea00efb). Building: U07, U08, U12, U05, U06, U09;
+  U10, U11, U13 start as slots free. Exam 1 practical and panel are
+  repaired and merged in the private repo (the platform-price cap
+  stands; the performance fee follows the owner price rule); the
+  baseline sitting of both runs on the pre-fix pin e515596c1, from a
+  papers-only branch with no keys, and its causes feed a second fix
+  wave. Exam 2 writers: a single-fact item a generalist knows is
+  rebuilt to turn on the paper's material; hardness bar 1.5 for a
+  no-pack Sonnet. Exam 3: X5 done (8 agents); the validator allows
+  `escalate` to the account manager to pass a client's words (protocol
+  s11 names no tool; an org gap). Round 69: T1 now owns check
+  determinism (browser packages run one at a time, contract speed test
+  on the ratio method, the consent-test flake); C3 and Z2 wait on it.
+- UAE only (4fq, owner, 13 December): the agency serves UAE businesses
+  marketing in the UAE. Running units U05 to U10 and U12 cut other
+  countries in their own packs; U11 and U13 carry it in their briefs;
+  U14 (`docs/briefs/exam1-fixes/U14-uae-only.md`) retires `gcc-markets`
+  and cuts the shared packs, standards and `org/packs.json`, and merges
+  after the role units. Exam writers rewrite items that turn on another
+  country; in exam 1 marks such items count as exam faults.
+- State at 13:40 UTC: U05, U06, U07 and U08 also merged and the
+  agents regenerated (tip 750111052); each passed validate-pack, lines,
+  org and the tool tests (647 pass; the 2 known package-load fails).
+  U05 and U06 are finishing their UAE-only pass on their own branches.
+  Building: U09, U10, U11, U12, U13, U14. Exam 3: all five writers done;
+  X1 integrates them, aligns the validator to the host contract
+  (`closes` uses `how`; lesson tools allowed) and lists the org gaps
+  in one file for an org fix unit (U15). Exam 2 writers build hard
+  items in four kinds (long material with false flags penalised, the
+  pack's own rule, a rare exact limit, a three-fact calculation);
+  W5 found public-standard items stay near 2.8 for a no-pack reader.
+- State at 13:50 UTC: U09, U10, U13 and U14 merged (gcc-markets
+  retired; tip 7f4d1a4f2; tool tests 647 pass, 2 known fails). Still
+  building: U11 (brand and print), U12 (language and creative
+  direction). The exam 3 org review found 54 faults in the protocol
+  and org data (list kept in the private exams repo); U15a (protocol)
+  and U15b (org data) fix them from decisions in their briefs. Next:
+  U16, a sweep for foreign regulators cited as rules, the engine's
+  calendar and rights data, and `docs/verification/gcc-markets.md`.
+  Exams repo main now holds exam 3 (validator: 60 tests pass) and the
+  first exam 2 folders. Exam 2 hardening is one round per agent plus
+  up to five K2 items, then stop; W9 hardens costing, strategist,
+  director and four performance-lead items. Careful no-pack Sonnet
+  still solves most material-bound items on design and copy roles;
+  there the practicals carry the bar.
+- State at 14:55 UTC 13 December: every exam 1 fix unit is merged on
+  the integration branch (U01-U16e, last U15b org data). The lead fixed
+  the docs reader so a document open to "all" consumers can be read,
+  and gave the business kit its own reviewers (Arabic editor, quality
+  reviewer); the creative director signs. Left open by design: the
+  catalogue cannot name a conditional reviewer; two circular feeds
+  (design-deliverable to video-brief, learning-log to creative-brief).
+  Exam 2: all 31 papers depth-reviewed and fixed (F1-F8). A no-pack
+  Sonnet then sat every practical (private repo, exam2/_trial): most
+  agents had at least one task where it matched the model ceiling, so
+  nine Opus sessions (H1-H9) harden those tasks; a fresh no-pack
+  re-sit follows. Exam 2 is not sat until that holds and exam 1 is
+  re-sat (4fp).
+- The "native Gulf Arabic reviewer" open point below is closed: 4cx
+  and 4er rule out a native speaker and a person in the loop; those
+  two agents' dialect marks are flagged as less certain.
+- Code: round 69 C3, Z2 and T1 restarted by fresh workers on their
+  own branches (the 11 December sessions are archived). E1 follows
+  C3; then pull request 10 to `main`.
+
+## State at the end of 11 December 2026
+
+**Exam 1 (baseline, written screen) is done.** All 31 agents sat it
+on Sonnet 5.5 (4fh), set up as the agent with only its own
+`agent.md` and packs, from commit `5e427c65f`, with no web and no
+keys. Every agent answered every question (52 to 60 each). Nothing
+is marked yet.
+
+- Results, complete: private repo `mubinflow-exams`, `results/`.
+  `README.md` (how it was run, what each file is, known issues),
+  `INDEX.md` (all 31 with links), `_first-signals.md` (the lead's
+  first reading of the candidates' own reports; not marks),
+  `_facts-verified.md` (primary-source check of facts in the keys).
+  Per agent, `results/<agent>/`: the paper as sat, answers, sitting
+  notes, hand-in message, key, hardness review, sources and the
+  session transcript.
+- Only the written screen was sat. The practicals and panels exist
+  in `mubinflow-exams/exams/<agent>/` but most practicals mix
+  candidate text and examiner notes; each must be split into a
+  candidate paper and an examiner file before it is sat (the film
+  practicals leaked their notes and were withdrawn).
+- Exam quality: g01, g07 and g09 papers passed a hardness review;
+  the other groups' reviews were stopped part-way (state in each
+  `hardness.md`); some keys carry facts found wrong or unconfirmed
+  (`_facts-verified.md`). The arabic-editor and gulf-reader keys need
+  a native Gulf Arabic reviewer (owner decision open).
+- The tools that ran the sitting (candidate brief, results
+  collection, index, transcript rendering) are saved in
+  `mubinflow-exams/tools/`; the container that ran them is
+  temporary.
+
+**Code (round 69, `docs/briefs/round-69.md`).** Merged: round 67
+D1, D1F, round 68 Z1. Not merged, stopped mid-review, branches
+intact: C3 `claude/r69-c3` (the chain as agency tools; last fix
+pushed, full check not yet re-run), Z2 `claude/r69-z2` (3D scene
+blocks under load; warm-up and min rule asked for), T1
+`claude/r69-t1` (timing tests under load). E1 (the 12 steps as one
+test) waits for C3.
+
+**Accounts.** This account warned that its weekly limit is near;
+the other account resets on 16 December at 04:00 UTC. Every
+sub-session of 11 December has finished; none runs now.
+
+## Plan for the week of 14 December
+
+The owner's direction is `LEDGER.md` 4fj: fix everything exam 1
+found (the itemised fix list is private:
+`mubinflow-exams/results/_plan-next-week.md`); then exam 2
+(technical, standards-based); then exam 3 (the organisation). Paid
+generation stays off until all three pass.
+
+### Step 1: read and mark exam 1 (Monday)
+
+- Decided 13 December (4fk): Sonnet markers mark every answer
+  against its key, with the 4fe cause for each miss; results are
+  written next to the answers as `marks.md` and `causes.json`.
+- Fix the keys first where `_facts-verified.md` shows them wrong, so
+  no agent is marked down by a faulty key.
+
+### Step 2: close every gap (Monday to Wednesday)
+
+Units are made from the causes, never from single answers (4fe):
+
+1. Not reached: knowledge the agent holds but did not open. Fix the
+   routing (each pack's `SKILL.md` and the agent's load rules) so
+   the right file is read for the task.
+2. Pack corrections: rules found wrong, and packs that contradict
+   each other or the brief.
+3. Shared packs for gaps many agents share (the list is in
+   `_first-signals.md`).
+4. Depth for the thinnest role packs.
+5. Agent boundaries: some candidates searched beyond their own
+   packs. The runtime should give each agent only its own packs.
+6. Re-sit: every agent re-sits the parts it failed, on new questions
+   it has not seen (4fd), until it passes.
+
+Code alongside: finish and merge C3, Z2 and T1 (each only after a
+full `npm run check` on the merged tip), then E1, then pull request
+10 to `main`.
+
+### Step 3: exam 2, technical (Wednesday to Friday)
+
+- Every agent, very hard, purely technical: each question has one
+  best answer that a standard, specification, official documentation
+  or recognised professional practice supports, and the key cites
+  it. Nothing rests on taste.
+- Examples from the owner: the film editor picks the generation
+  model that fits a stated case and says why; plans a two-minute
+  Hollywood-style trailer (number of takes, angles, coverage, shot
+  lengths, the cut); the web developer gives the full procedure for a
+  3D animated restaurant site with smooth food motion (assets,
+  engine, performance budget, fallbacks, testing). Each agent gets
+  the same kind: choice of tool or model, specification numbers,
+  procedure, and the trade-off a senior would name.
+- Same build as exam 1, with its lessons: writers in the private
+  repo; an independent hardness review before sitting; candidate
+  papers and examiner files kept apart from the start; facts checked
+  at the source; practicals with objective checks (scripts that
+  recompute the candidate's numbers).
+- Then: sit, mark, close the gaps, re-sit.
+
+### Step 4: exam 3, the organisation
+
+- How the agents work together as a real agency: who to check with,
+  whose approval is needed, who the line manager is, where a task
+  goes next, what to do when another agent answers in a given way,
+  when to escalate to a person.
+- Keyed to `org/org.json`, `org/artifacts.json`, the release policy
+  and `protocol/`. Includes multi-agent scenarios where the other
+  agent's reply is given.
+- Then: sit, mark, close the gaps, re-sit.
+
+### The gate
+
+No paid generation (image, video, audio, voice or editing models),
+for a test or a client, until exams 1, 2 and 3 all pass with their
+gaps closed and the owner confirms (4fj). Only then does test content
+generation start.
+
 ## Next step
+
+<!-- exam-results:begin -->
+
+### Exam results index (baseline, written screen)
+
+Updated 17:35 UTC. Handed in: 31 of 31.
+
+- Where: private repo `mubinflow-exams`, branch `main`, folder
+  `results/`. Start with `results/README.md` (how the exam was
+  sat, what each file is, known issues to weigh), then
+  `results/INDEX.md` (this table with links).
+- One folder per agent, `results/<agent>/`: the paper as sat,
+  the answers, the sitting notes (pack files opened, questions
+  where the packs had nothing), the hand-in message, the
+  marking key, the hardness review, the sources, and the full
+  session transcript once the sitting ends.
+- Complete: all 31 hand-ins, each with its session transcript.
+  `results/_first-signals.md` lists the lead's first signals
+  from the candidates' own reports (not marks).
+- Not marked. The cause analysis is the owner's, next week
+  (LEDGER 4fi). Nothing from the results enters this repo.
+
+| Group | Agent | Status | Answered | Handed in |
+|---|---|---|---|---|
+| g01 | social-media-manager | handed in | 60/60 | 17:12 |
+| g02 | seo-specialist | handed in | 53/53 | 17:10 |
+| g02 | ppc-specialist | handed in | 56/56 | 17:11 |
+| g03 | web-developer | handed in | 52/52 | 17:17 |
+| g03 | cro-specialist | handed in | 52/52 | 17:13 |
+| g04 | copywriter | handed in | 52/52 | 17:19 |
+| g04 | arabic-editor | handed in | 56/56 | 17:25 |
+| g04 | gulf-reader | handed in | 56/56 | 17:18 |
+| g05 | graphic-designer | handed in | 52/52 | 17:17 |
+| g05 | logo-designer | handed in | 52/52 | 17:15 |
+| g05 | business-kit-designer | handed in | 54/54 | 17:16 |
+| g06 | creative-director | handed in | 52/52 | 17:19 |
+| g06 | quality-reviewer | handed in | 55/55 | 17:20 |
+| g06 | trend-analyst | handed in | 53/53 | 17:19 |
+| g07 | film-producer | handed in | 52/52 | 17:04 |
+| g07 | film-editor | handed in | 52/52 | 17:12 |
+| g07 | generation-specialist | handed in | 52/52 | 17:04 |
+| g08 | colourist | handed in | 52/52 | 17:18 |
+| g08 | sound-designer | handed in | 52/52 | 17:22 |
+| g08 | compositor | handed in | 52/52 | 17:21 |
+| g09 | performance-lead | handed in | 52/52 | 17:18 |
+| g09 | marketing-analyst | handed in | 52/52 | 17:18 |
+| g09 | costing-analyst | handed in | 52/52 | 17:16 |
+| g10 | account-manager | handed in | 54/54 | 17:15 |
+| g10 | client-onboarding | handed in | 56/56 | 17:21 |
+| g10 | community-manager | handed in | 54/54 | 17:20 |
+| g11 | managing-director | handed in | 52/52 | 17:18 |
+| g11 | marketing-strategist | handed in | 52/52 | 17:18 |
+| g11 | crm-email-specialist | handed in | 52/52 | 17:21 |
+| g12 | project-manager | handed in | 52/52 | 17:23 |
+| g12 | operations-manager | handed in | 52/52 | 17:18 |
+
+<!-- exam-results:end -->
+
+### History: earlier state blocks, newest first
+
+**STATE AT 2026-12-11, 17:05 UTC. This block overrides everything
+below where they differ.**
+
+- Owner decisions 4ff to 4fh: up to 15 Sonnet sub-sessions, the lead
+  builds nothing; the toughest possible exams; exams sat in phases
+  and on Sonnet. Phase 1 (film-producer, film-editor,
+  generation-specialist) is being sat now; answers and marks stay in
+  the owner's private exams repository.
+- Exams: all 12 groups rewritten; each gets an independent hardness
+  review before it is sat. g07 (film) is merged in the exams repo;
+  g01 and g03 are on a second pass. A sources unit checks the UAE
+  and platform facts behind the exams with a browser. Pass rule: the
+  written screen, practical and panel each pass on their own; part
+  weights stay inside the written screen.
+- Round 69 code: C3 (chain as agency tools) reviewed; the package
+  cycle is fixed, and a stray edit broke the contract typecheck in
+  the full check, so it is being fixed and re-checked. Z2 found the
+  model-load failure was a test race (not Z1) and added an early
+  step-down; it is being changed so slow first frames do not count.
+  T1 (timing tests) is in progress. Nothing is merged until a full
+  `npm run check` passes on the merged tip.
+
+**STATE AT 2026-12-11, 16:00 UTC (new account). This block overrides
+everything below where they differ.**
+
+- The owner moved accounts again (weekly limit). The integration
+  branch is now `claude/admiring-turing-39aezv`; it starts from the
+  tip of `claude/gallant-ptolemy-ow2xx9` (cf077c657), which is
+  retired. The previous lead's sessions cannot be reached.
+- Merged and re-checked by the new lead: round 67 D1 (`piece-make`,
+  12 tests pass, Blender test skips without Blender; its first cold
+  run failed three tests and every later run passed) and round 68
+  Z1 (3D scene blocks step quality down when over budget, the fix
+  for the flaky frame-budget test; site-runtime 211 pass).
+- The held-out senior exams and scenarios were in the previous
+  lead's private notes and are not reachable from this account.
+  Owner question open: recover them or have them rewritten.
+- 16:20 UTC: 15 Sonnet sub-sessions run (LEDGER 4ff): round 69 C3,
+  D1F (cause found: studio fonts not fetched on a clean checkout),
+  T1 (timing tests); and 12 exam writers (groups g01 to g12, all 31
+  roles) working in the owner's private exams repository, never
+  this one. The lead reviews and merges only.
+- Full check on the merged tip: one engine timing test failed under
+  load (passes alone); a second full run is in progress.
+- Round 69 (`docs/briefs/round-69.md`): C3 joins `social-chain`,
+  `piece-make` and `piece-post` to the agency as three tools, in
+  flight on `claude/r69-c3`; E1 (the 12 steps as one test in
+  `e2e-agency`) follows C3.
+
+**STATE AT 2026-12-11, AFTERNOON. This block overrides everything
+below where they differ.**
+
+- Owner decisions 4ex to 4fe in `LEDGER.md`: a stretch test for
+  every agent (4ex); whatever the work needs, and a film-producer
+  agent (4ey); the 12-step social workflow proved in code (4ez);
+  the last 30 posts of each studied account downloaded and read
+  piece by piece (4fa); a senior exam for every role, held out and
+  never pushed, run as baseline, build the gaps, final run (4fb,
+  4fc, 4fd: written screen, practical tasks and probes); each miss
+  is traced to its cause (knowledge not reached, missing, or
+  reasoning) and the cause is fixed, never the answer (4fe).
+- Rounds 57 to 68 (briefs in `docs/briefs/round-*.md`): the last
+  pack finishes; people taken out of the loop (59, 60); five stretch
+  scenarios per agent (61) and the packs built to that bar (65); the
+  producer-director agent (62); the social workflow as code from the
+  shop's site to a priced plan (63, 64, `packages/ig-study` in 66);
+  plan to published post (67, in flight); and packs that teach a
+  method rather than a worked answer (68, units F1 to F10 merged).
+- Held-out scenarios and the senior exams are kept outside the
+  repository on purpose; a reader of this file will not find them.
+- Next: the senior exam baseline per role, gap units, the final run;
+  then unit C3 (the marketing tool host, engine lifecycle and
+  artifacts) and the 12-step end-to-end test in code.
+
+**STATE AT 2026-12-11, MIDDAY. This block overrides everything
+below where they differ.**
+
+- Owner decisions 4er to 4ew: no people in the loop, checked by
+  automated readers only (4er); Fable makes client work, builders run
+  on Sonnet (4es), and Fable runs only where pictures are made,
+  studied or judged (4ew); every agent was below standard and the
+  references are now studied, not walked through (4et); built right
+  first, a test only confirms (4eu); no test run, paid or live, until
+  the build is complete, and open work on GitHub is used across every
+  agent group (4ev). The capped live test is closed: no.
+- Rounds 45 to 56 (briefs in `docs/briefs/round-*.md`) rebuilt the
+  creative and measurement agents around judgement and the studied
+  library (`skills/taste/library/`: logos, websites with 15 Gulf
+  studies, social, cards, profiles; `skills/taste/defaults.md` and
+  `ai-tells.md`), and added packages from seven GitHub scans:
+  measurement (mix-model, lift, attribution, experiment-stats, clv),
+  ads and email (connect-google build and waste, connect-email
+  deliverability, email-build), search (site-audit, ai-visibility,
+  schema-ld), copy (copy-lint, topics, arabic-nlp), video and sound
+  (captions, video-tools, audio-check separation, motion-html),
+  design (vector-kit test sheet, vectorise, brand-kit colour and
+  DESIGN.md, business-kit Arabic print and PDF forms, site-shaders),
+  tracking (conversions, consent banner in site-runtime), feeds
+  (feed-opt), judging (eval-run pairwise, graded, agreement;
+  image-score) and leads (connect-crm screening).
+- Python jobs live in each package's `py/` with pinned requirements;
+  their end-to-end tests skip without a venv (`*_PYTHON` variables).
+  Model weights are used only with a commercial-use licence: the
+  image aesthetic head and an Arabic forced aligner have none yet,
+  so image-score uses a statistics stand-in and Arabic alignment is
+  unchanged.
+- Known after merge: tests that time a run (engine round4,
+  site-runtime 3D frame budget, brand-kit) can fail on a loaded
+  machine and pass alone; host-prod's picture test needs
+  `npm run assets` first (the full check runs it).
+- Still to build before the confirm run: business-kit forms and the
+  Takumi profile wired into `buildBusinessKit`; the remaining pack
+  finishes of round 56. Then the confirm runs: the logo agent against
+  a bare Fable logo, and the evals of the rebuilt packs.
 
 **STATE AT 2026-12-11, MORNING. This block overrides the items
 below where they differ.**
@@ -179,25 +585,23 @@ below where they differ.**
   Lenis by default (4ep); the minimum website standard is the six
   galleries (4el).
 - Website standard: `skills/quality-reviewer/frameworks/
-  website-standard.md`. Arabic scores 3 only when a person read
-  every word; unread Arabic is a hard stop. No proof site passes
-  yet for that reason alone (scroll story, clinic, law firm, cafe,
-  WebGPU: makers' means 2.7 to 3.2).
+  website-standard.md`. (The rule that Arabic scores 3 only when a
+  person read every word is withdrawn by 4er: no people in the loop;
+  Arabic is checked by automated readers.)
 - Logo: the method is in `skills/logo-designer/`, the tools in
   `packages/vector-kit` (smallSizeCheck widths, gap measure,
   offsetOutline, matchWeights em) and `packages/brand-kit` (drawn
   wordmarks, size masters). A private case study (not in the
   repository) reached 15 of 20 against a pass of 16; the Arabic
-  line holds it at the floor until a person reads it.
+  line was held at the floor by the person-read rule, now withdrawn.
 - Load: `packages/worker-service/tests/load-30.test.ts` and
   `calendar-walk.test.ts`. 30 of 30 clients reach an approved
   content calendar (speed 400, 4 slots); a run still waiting for a
   slot is "not started", not failed (CS2, `queue.runWaitMs`).
 - Site judge: INP, several pages, an Arabic path, a throttled phone
   and `--chromium-args` for WebGPU (`packages/site-judge`).
-- Open owner question: a small paid panel of human judges,
-  including native Gulf Arabic readers, and a stranger test for
-  logos. Recommended yes; nothing with Arabic can pass without it.
+- The paid human panel question is closed by 4er: no people in the
+  loop.
 
 **STATE AT 2026-12-10, LATE. This block overrides the items below
 where they differ.**

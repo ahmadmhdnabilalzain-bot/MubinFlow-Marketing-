@@ -46,9 +46,9 @@ UAE are in the [UAE market pack](../../uae-market/SKILL.md).
 
 Reply in the language of the commenter. A mixed comment gets the
 language of its main verb. Urdu, Hindi, Tagalog and others: reply in
-English with a courteous line in their language only if a fluent
-reviewer is available; otherwise move the case to private with the
-client contact.
+English with a courteous line in their language only if the
+automated readers cover that language; otherwise move the case to
+private with the client contact.
 
 ## Worked mini-example
 

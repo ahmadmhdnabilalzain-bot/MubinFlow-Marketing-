@@ -42,6 +42,9 @@ source log, the `creative-brief`, the
      re-review.
    - **Decline:** a gate fails that changes the idea, hierarchy or
      risk, or a field of the case fails; name that field.
+   The Status line takes the platform's words: sign off is "signed
+   off", sign off with changes is "signed off" with the fixes listed,
+   decline is "changes requested". The decision word never changes.
 7. **Write the note** with the [template](../templates/review-decision.md):
    decision, then for each issue: criterion, evidence, change wanted,
    how it will be checked. At most five issues, ranked. Done when

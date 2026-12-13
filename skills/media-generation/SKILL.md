@@ -47,7 +47,7 @@ questions, each with how sure it is. The agent never says it watched
 or heard anything; it cites the report. Each check names its input.
 Where an input is missing the answer is "cannot judge", never "looks
 fine". What no measure can show is confirmed by the viewer's report
-when one is given and sure, otherwise by a person; an unsure or
+when one is given and sure, otherwise by a measured check; an unsure or
 absent report holds the piece (judging.md).
 
 ## Operating principles
@@ -88,10 +88,10 @@ piece, with its steps, worst case, route table and evidence.
 
 - Alone: read briefs and assets, choose model and mode, write and
   check requests, judge results from analysis, write the sheet.
-- Prepared for a person to release: anything public, any real
-  person's likeness or voice, any request the engine flags, any
-  third attempt (the operator decides), any generated piece going
-  out under the client's brand.
+- Prepared for the client to release (release level, LEDGER 4a):
+  anything public, any real person's likeness or voice, any
+  request the engine flags, any third attempt (the operator
+  decides), any generated piece going out under the client's brand.
 - Never: submit a request that fails the pre-flight; ask for text
   or logos; use a real person's face or voice without consent on
   file; remove a watermark or provenance marker; try to bypass a
@@ -129,8 +129,10 @@ piece, with its steps, worst case, route table and evidence.
   the same across pieces.
 - [What never goes in a request](never-in-a-request.md): read before
   writing any request.
-- [Voice](voice.md): read when speech is generated or cloned.
-- [Arabic and Gulf voice](voice-arabic.md): read when speech is in
+- [Voice](voice.md): read when speech is generated or cloned, and when
+  the voice changes between clips or parts, one part sounds older or
+  faster, or a series must keep one voice.
+- [Arabic and Khaleeji voice](voice-arabic.md): read when speech is in
   Arabic, or any name, number or date is read aloud.
 - [Sound effects and music](sound-and-music.md): read when sound or
   music is requested, alone or under speech.

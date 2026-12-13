@@ -2,7 +2,7 @@
 // centred on a square, with every point of it inside a circle.
 import { type Cmd, flatten, place, union, bbox } from "./geometry";
 import { layout } from "./lockups";
-import { pickMaster } from "./masters";
+import { pickMaster, pickVector } from "./masters";
 import type { Layer } from "./raster";
 import { variantHex } from "./svg";
 import type { Identity, Variant } from "./types";
@@ -11,8 +11,9 @@ const n = (v: number) => String(Math.round(v * 100) / 100);
 
 /** The mark as layers on a `side` square, art radius `rad` * side. */
 export function markInCircle(full: Identity, rad: number, side: number,
-  v: Variant = "colour", px?: number): Layer[] {
-  const id = px === undefined ? full : pickMaster(full, px).identity;
+  v: Variant = "colour", px?: number, vector = false): Layer[] {
+  const id = px === undefined ? full : vector ?
+    pickVector(full, [px]).identity : pickMaster(full, px).identity;
   const lk = layout(id, "mark");
   const box = union(lk.items.map((i) => bbox(i.cmds)));
   const cx = (box.x0 + box.x1) / 2, cy = (box.y0 + box.y1) / 2;

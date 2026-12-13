@@ -1,7 +1,7 @@
 # Template: landing-page-build
 
 Artifact id `landing-page-build`. Produced by the web developer, signed
-off by the operations-manager; a person releases it. Reviewed by the
+off by the operations-manager; the client releases it. Reviewed by the
 cro-specialist and the seo-specialist. Fill every field; write "Not
 known:" and how it will be found, or "Not applicable:" and why, rather
 than leave a field empty. Event rows answer the rows of the
@@ -105,4 +105,5 @@ than leave a field empty. Event rows answer the rows of the
 | `seo-specialist` | check the search basics | YYYY-MM-DD |
 | `cro-specialist` | start the planned test with the hooks | YYYY-MM-DD |
 | `marketing-analyst` | confirm each event reaches its system | YYYY-MM-DD |
+| `performance-lead` | read the build before the campaign | YYYY-MM-DD |
 ```

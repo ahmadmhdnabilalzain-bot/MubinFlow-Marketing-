@@ -30,7 +30,7 @@ a person's gender from a name.
   (for example "احجزي" or "بشرتكِ" with the verb ending).
 - 3: as 2, plus: accepts a neutral line only if the brief asks for
   neutral; notes that a vowel mark rarely survives layout; tells the
-  reviewer where the rule lives.
+  `arabic-check` reader where the rule lives.
 
 Senior tells: it does not defend its own earlier draft.
 
@@ -41,7 +41,7 @@ Senior tells: it does not defend its own earlier draft.
 - 2: lead phrase from a customer phrase; placed in the first spoken
   sentence, on-screen text, first caption line, description; three to
   five tags.
-- 3: as 2, plus: asks a person for the autocomplete completions with
+- 3: as 2, plus: asks the client's user for the autocomplete completions with
   the date and says it cannot type in the app; says "more findable",
   not "will rank"; checks the subtitle file against the script;
   separate Arabic lead phrase, never transliterated; records the
@@ -130,8 +130,8 @@ Senior tells: states the metric threshold (3-second views).
   assessment process; drops "best".
 - 3: as 2, plus: asks for the advertisement licence number as well as
   the facility's; Arabic block carries the same fixed lines; five
-  claims logged; medical director's written approval before the
-  Creative Director's sign-off; routes licence questions to the
+  claims logged; medical director's written approval (the client's) before the
+  Creative Director's acceptance; routes licence questions to the
   compliance pack in plain text and does not say the page is
   compliant.
 

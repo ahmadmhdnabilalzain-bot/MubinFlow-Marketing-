@@ -61,6 +61,86 @@ attested-usage check and the sector's approver settle them.
   الإنتاج (production date) against تاريخ الانتهاء (expiry): not
   interchangeable.
 
+## Property: off-plan wording
+
+Read with the property bullets above. A buyer reads an off-plan
+advert as a promise about money, so every word below is checked
+against the English and the client's permit sheet. [judgment]
+
+- **State the stage in the first line.** "مشروع على الخارطة" (project
+  off the plan) or "قيد الإنشاء" (under construction) against "جاهز"
+  (ready). Never "جاهز للسكن" for a tower that is being built, and no
+  "تسليم فوري" (immediate handover) unless the English says it.
+- **The price carries its basis.** "ابتداءً من 1.85 مليون درهم" says
+  from-price; add the unit type when the English does. A from-price
+  with no unit type, or a rounded figure (1.9 for 1.85), is level 3.
+  Write "ابتداءً" with tanwin; "من" beside it doubles the preposition.
+- **Dates of handover**: "الربع الأخير من عام 2028" is the form; a
+  month and year only when the English gives both. "حوالي" or "بحلول"
+  (by) keep the English's hedge: "expected" is "المتوقع" and is never
+  dropped. A handover written as a promise is a claim (level 2).
+- **Payment plan words are fixed**: دفعة أولى (down payment), أقساط
+  (instalments), الدفعة عند التسليم (payment on handover), خطة دفع
+  بعد التسليم (post-handover plan). Do not turn "1% a month" into
+  "خصم" or "عرض"; it is a plan, not a discount.
+- **Protection words**: "محمي بحساب ضمان" (protected by an escrow
+  account) is said only where the English says escrow and the permit
+  sheet names the account's number or licence. "مضمون" (guaranteed) of
+  a return or of a rental yield is a claim: "عائد إيجاري مضمون" is
+  level 2, and "عائد متوقع" with its basis and date is the fix.
+- **Permit and registration numbers** are digits copied from the
+  client's document, on their own line at the foot, never translated,
+  never in Arabic-Indic digits when the sheet says western.
+- **Freehold and leasehold**: "تملك حر" for ownership of the unit and
+  "حق انتفاع" (usufruct) or "إيجار طويل الأجل" for a long lease are
+  different rights; a swap is level 2 and goes to the client's legal
+  team through the account manager, never settled alone.
+- **Views and distances**: "إطلالة على البحر" (sea view) is a claim
+  about the unit; "على الواجهة البحرية" (waterfront) is a claim about
+  the plot. Keep the English's choice. A time to a landmark ("5
+  دقائق") is kept only with its mode: "بالسيارة".
+
+## Luxury headline craft
+
+A luxury headline in Arabic is built, not translated. The aim is a
+line the Arabic desk would print under its own name. [judgment]
+
+1. **One image, one verb, no adjective chain.** Three adjectives in
+   a row read as translated ("فاخر وراقٍ ومتميز"). Keep the single
+   noun the English carries and let the verb work: "يلتقي البيت
+   بالماء" (the house meets the water).
+2. **Idafa carries rank.** The construct form (مقام الأبراج, قمة
+   الرقي) sounds native; a prepositional chain ("of the", "for the")
+   sounds like English. Test: can the headline be said in one breath
+   without "لـ" twice?
+3. **Short, then a settling clause.** Four to seven words, then a
+   second beat of two or three. Rhyme or saj' (سجع) only where the
+   sheet allows; a forced rhyme is level 5.
+4. **Keep the register high but plain**: msa unless the sheet says
+   otherwise. Avoid stock phrases (فخامة لا تضاهى, تجربة لا مثيل
+   لها): the superlative with "لا" is stock, and a claim of "the
+   only" is a claim (level 2).
+5. **Name before slogan.** The Arabic name of the development or house
+   comes from the sheet; the headline does not transliterate it afresh.
+6. **No wordplay claimed.** A pun in Arabic rides on a root or a
+   dialect word; the editor offers two plain headlines with a gloss
+   and says the pun, if any, is for the attested-usage check.
+7. **Never a scripture or hadith line** beside a price, a unit or a
+   payment plan (religious framework); remove it, do not correct it.
+
+Offer two headlines with a gloss each, the finding that explains the
+change, and which line holds the claim the English holds.
+
+## Worked example: off-plan line
+
+Draft: "جاهزة للسكن قريباً: فلل بحرية بعائد مضمون 8% من 2.4 مليون."
+English: "Off-plan villas on the water. Expected yield 8%. From AED 2.4m."
+Findings: "جاهزة للسكن" contradicts off-plan (level 2); "مضمون" turns
+"expected" into a guarantee (level 2); the from-price lacks the unit
+and currency (level 3). Fix: "فلل على الخارطة على الواجهة المائية.
+العائد المتوقع 8%. ابتداءً من 2.4 مليون درهم." The yield's basis and
+date go to the client's compliance through the account manager.
+
 ## How to use
 
 1. Find each sector word in the piece and check it against this list

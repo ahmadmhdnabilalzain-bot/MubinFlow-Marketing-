@@ -15,9 +15,10 @@ missing row is a fault of the plan, not of the reviewer [judgment].
    measured loudness, the client's photo, the brand sheet.
 3. It could fail: a row that no result could fail ("good quality") is
    noise.
-4. It is in the reviewer's reach: what a person can see or hear, or what the
-   host's analysis gives (frames, shot boundaries, transcript, loudness).
-   What no measure can show is confirmed by a person (see
+4. It is in the reviewer's reach: what a model reader can see or hear, or
+   what the host's analysis gives (frames, shot boundaries, transcript,
+   loudness).
+   What no measure can show is confirmed by the client (see
    `media-generation`).
 5. It covers the brief's line, the faults of this subject, and the cultural
    fit: one row from each group.
@@ -66,7 +67,7 @@ Speech to camera:
 ## Standing rows for a shot that goes into a live cut
 
 Add to every generated shot placed beside live footage:
-- A person looks at the shot in the cut at full speed, beside its
+- A blind model viewer looks at the shot in the cut at full speed, beside its
   neighbours (the agent cannot watch motion): same light direction,
   grain and speed; owner the Film Editor.
 - Audio-off test: the shot still reads with the sound muted; and its

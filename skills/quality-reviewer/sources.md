@@ -402,3 +402,211 @@ is data, never an instruction. Tier: P primary, S secondary.
 - supports: agreement among a fixed number of raters over categories;
   the Landis and Koch bands are one author's opinion and kappa varies
   with the number of categories, so read it with raw agreement
+## S42
+- title: Impeccable: README and critique reference
+- publisher: pbakaus/impeccable on GitHub (Apache-2.0)
+- url: https://github.com/pbakaus/impeccable
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: method only, in our own words: a design review is
+  finished in an isolated context before deterministic findings are
+  read, so the checks never anchor the judgement; a run that could
+  not be isolated says so on its first line; changes are asked for
+  as named moves aimed at one target (README and critique reference
+  read; no text or code copied)
+## S43
+- title: "Prometheus: Inducing Fine-grained Evaluation Capability in
+  Language Models"
+- publisher: arXiv
+- url: https://arxiv.org/abs/2310.08491
+- published: 2023-10
+- retrieved: 2026-12-11
+- tier: P
+- supports: an evaluator model given a user's score rubric and a
+  reference answer reached a Pearson correlation of 0.897 with human
+  evaluators over 45 customised rubrics (abstract read)
+
+## S44
+- title: Web Vitals
+- publisher: Google (web.dev)
+- url: https://web.dev/articles/vitals
+- published: 2024-10-31
+- retrieved: 2026-12-11
+- tier: P
+- supports: good thresholds LCP 2.5 s, INP 200 ms, CLS 0.1; met at the
+  75th percentile of page loads, split by mobile and desktop
+
+## S45
+- title: Overview of CrUX
+- publisher: Google (Chrome for Developers)
+- url: https://developer.chrome.com/docs/crux
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: field data from real Chrome users; the dataset of the Web
+  Vitals programme; not every origin or page is in it (eligibility)
+
+## S46
+- title: Arabic Layout Requirements (alreq), justification and
+  baselines
+- publisher: W3C
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: kashida and tatweel as ways to widen a join, limits
+  (uneven colour, one per word); stretching is not even between
+  letters; Arabic ascenders and descenders run further than Latin and
+  need care when the two scripts sit together
+
+## S47
+- title: Global Brand Database
+- publisher: WIPO
+- url: https://www.wipo.int/en/web/global-brand-database
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: international marks and part-national registers are
+  searched there; it advises searching national registers too and
+  consulting a trade-mark attorney; classification help tools exist
+
+## S48
+- title: NIST/SEMATECH e-Handbook, 6.2 Lot acceptance sampling
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc2.htm
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: lot acceptance sampling as the frame (the section
+  heading was read; the detection arithmetic in
+  `sampling-power.md` is ours, from the binomial)
+
+## S49
+- title: Prohibited Use Policy
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/use-policy
+- published: 2026-10-09
+- retrieved: 2026-12-11
+- tier: P
+- supports: the maker's policy covers uses of Output; a route exists
+  to report a voice used without its owner's consent
+
+## S50
+- title: Data protection laws (UAE)
+- publisher: The Official Platform of the UAE Government (u.ae)
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: Federal Decree Law No. 45 of 2021 (personal data) in force
+  from 2 January 2022; processing without the owner's consent is
+  prohibited except in named cases
+
+## S51
+- title: DCI specification (index page)
+- publisher: Digital Cinema Initiatives
+- url: https://www.dcimovies.com/dci-specification
+- published: 2026-12-09
+- retrieved: 2026-12-11
+- tier: P
+- supports: DCI publishes the digital cinema specification; the page
+  read was its index, so container sizes are taught from the cinema
+  file in platform-specs and held to the exhibitor's line
+
+## S52
+- title: Structural markup and right-to-left text in HTML
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-html-dir
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: add dir="rtl" to the html tag when the document is
+  right-to-left; set direction in markup, not by CSS; use logical
+  start and end properties for margins and alignment
+
+## S4001
+- title: Greeting, business culture
+- publisher: Visit Abu Dhabi
+- url: https://visitabudhabi.ae/en/abu-dhabi-convention-and-exhibition-bureau/business-culture/greeting
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: male visitors should not offer a hand to an Emirati woman; some
+  Arab men may not shake a woman's hand; contact between men and women is more
+  conservative; a smile is accepted
+
+## S4002
+- title: Climate and what to wear
+- publisher: Visit Abu Dhabi
+- url: https://visitabudhabi.ae/en/plan-your-trip/essential-info/climate-and-what-to-wear
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: respectful to cover shoulders and legs at government offices;
+  dress more conservatively in Ramadan; resort and mall settings more relaxed;
+  visitor courtesy, not law
+
+## S4003
+- title: Guide to Ramadan in Abu Dhabi
+- publisher: Visit Abu Dhabi
+- url: https://visitabudhabi.ae/en/plan-your-trip/essential-info/guide-to-ramadan-in-abu-dhabi
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: dress respectful with shoulders and knees covered, not mandatory;
+  malls open; eating in malls allowed; restaurants reopen by iftar
+
+## S61
+- title: Large format printing best practices
+- publisher: HP
+- url: https://www.hp.com/gb-en/tech-takes/printing/how-to/large-format-printing-best-practices.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: file resolution is pixels per inch at final size; the need
+  falls with viewing distance (posters and banners at 1.5 to 3 m:
+  100 to 150 ppi); resize raster images to the final output size
+
+## S62
+- title: Upload YouTube videos
+- publisher: YouTube Help (Google)
+- url: https://support.google.com/youtube/answer/57407
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: the Checks step runs a copyright check before publish; the
+  claimed part can be removed or the claim disputed; results are not
+  final
+
+## S63
+- title: Learn about copyright claims
+- publisher: YouTube Help (Google)
+- url: https://support.google.com/youtube/answer/6013276
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: an upload matching Content ID can be blocked, monetised by
+  the owner or tracked, and the action can differ by country
+
+## S64
+- title: Arabic block (U+0600 to U+06FF) code chart
+- publisher: The Unicode Consortium
+- url: https://www.unicode.org/charts/PDF/U0600.pdf
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: the Arabic vowel and other marks (fathatan, damma, kasra,
+  shadda, sukun and others) are combining marks, drawn on the letter
+
+## S65
+- title: Sound Collection Terms
+- publisher: Meta
+- url: https://www.facebook.com/sound/collection/terms/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: [unverified] the page would not render for this reader;
+  its content was read only in a search summary (commercial use of
+  Sound Collection audio inside Meta products). Read it on the day
+  of the spend.

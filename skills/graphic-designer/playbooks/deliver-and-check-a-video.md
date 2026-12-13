@@ -39,8 +39,8 @@ report among them; the claims log of the `copy-deliverable`. Template:
 6. Point to the piece's record for the cost against the estimate. A
    cost past twice the estimate needs the operator's release.
 7. List what still has to pass: Arabic lettering on screen (the attested-usage
-   check) and a paid broadcast spot's final listen always; the rest by the rule
-   in the inputs file.
+   check) and a paid broadcast spot's script read-back always; the rest by the
+   rule in the inputs file.
 8. Send to the `social-media-manager` and the `arabic-editor` for
    review, then to the `creative-director`, who scores the piece and
    records it in a `review-decision`.
@@ -49,14 +49,16 @@ report among them; the claims log of the `copy-deliverable`. Template:
 
 - A fail you cannot fix inside the plan: stop and tell the
   `creative-director`; do not add a paid step.
-- The viewer's report is unsure of an item: hold it for a person.
+- The viewer's report is unsure of an item: re-run it with
+  `packages/viewer-frames` and the reader panel; still unsure, hold it
+  and tell the `creative-director`.
 - A measurement and the viewer disagree: the measurement wins and the
   disagreement is written in the row.
 
 ## Quality gate
 
 Every file is named by the pattern and probed; no item is blank; the
-maker's total is the sum of its lines; everything held for a person is
+maker's total is the sum of its lines; everything held for machine check is
 listed.
 
 ## Output

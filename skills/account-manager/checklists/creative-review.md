@@ -25,7 +25,7 @@ craft first; this checklist covers what the Account Manager must verify. Use in
 ## Claims and compliance
 
 - [ ] Every claim has evidence on file; medical, financial, legal and
-  comparative claims have the regulated reviewer's approval.
+  comparative claims are cleared by the `compliance` pack's checks.
 - [ ] Required disclosures are present (paid partnership, terms, licence or
   permit numbers where the rules require them). Keep permit numbers and
   expiry dates (real estate) and approval-chain dates (government) in the

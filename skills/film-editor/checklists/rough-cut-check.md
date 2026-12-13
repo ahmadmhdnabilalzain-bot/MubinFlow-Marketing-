@@ -46,7 +46,7 @@ with its frames.
 19. Every hold meets [reading time](../frameworks/reading-time.md).
     Evidence: the titles sheet.
 20. Every Arabic line has been drawn in a render and looked at right to
-    left, and is listed for a person to confirm. Evidence: the render
+    left, and is listed for a automated check. Evidence: the render
     and Open items.
 
 ## Record

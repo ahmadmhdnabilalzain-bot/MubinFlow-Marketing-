@@ -97,3 +97,30 @@ terms, tax-record retention, and the Make API. Meta's pricing page was
 read (S66); the AED service rate is in the community-manager pack.
 Check the questionnaire shape against a real buyer
 form in the first real job.
+
+## Finishing pass (round 58, checked by automated readers)
+
+- Router: all 57 pack files are linked from `SKILL.md` (every
+  playbook, framework, template, example and checklist), and no link
+  is dead. No file was removed; no newer file covers another.
+- Sources: every one of the 79 entries in `sources.md` is cited by a
+  pack file; none removed. The "65 sources" count above is older.
+- Skill matrix: rewritten with a "Taught in" field per row (OM01 to
+  OM13) pointing at the pack files that teach it. OM11 and OM13 name
+  what the pack does not yet teach (watch rules are code only; no
+  retention schedule).
+- Round 60: OM11 taught by `playbooks/watch-rules.md` and OM13 by
+  `playbooks/retention-schedule.md` (both linked from `SKILL.md`, cited
+  to S87, S71 and S79, with four new questions Q25 to Q28).
+- Person lines reworded (round 60, decision 4er): every "a person
+  signs, reads or releases" line now names whose it is. Kept as the
+  owner's decisions: money, hires, contracts the Managing Director
+  signs. Kept as the client's: the release (release level, LEDGER 4a)
+  and standing releases. Checks that waited for a person now say
+  automated readers (the Quality Reviewer role). Files: `SKILL.md`,
+  `client-assurance.md`, `agency-financials.md`, the questionnaire and
+  resource templates, `reviews-in-the-room.md`, `capacity-planning.md`,
+  the sign-off, offboarding, vendor, tool, cost and automation
+  playbooks, and the evals that named them.
+- Checks: `validate-pack` pass (9 of 9 checks), `check-lines` and
+  `node --test tools/*.test.mjs` as reported to the lead.

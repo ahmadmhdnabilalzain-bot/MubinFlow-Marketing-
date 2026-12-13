@@ -77,7 +77,7 @@ platform fact; build to it anyway [judgment].
 - A reply that the person asked for (the guide they commented for) is
   a requested response. A later promotion needs its own recorded
   opt-in; the follower relationship is not one [judgment].
-- Promotional messages go inside 09:00 to 18:00 Gulf time until a
+- Promotional messages go inside 09:00 to 18:00 UAE time until a
   person confirms a wider window (the pack's working rule).
 - Restricted categories and sector claims follow the compliance pack,
   whatever the channel: a clinic's DM is healthcare advertising.
@@ -87,8 +87,8 @@ platform fact; build to it anyway [judgment].
 ## 5. Tools: what each is for and how this agent gets the result
 
 - Meta Business Suite and the Instagram inbox: native replies and saved
-  replies. The agent writes the reply text and the rule; a person
-  keys it in.
+  replies. The agent writes the reply text and the rule; the client's
+  operator keys it in.
 - Keyword-automation tools (ManyChat, Chatfuel, Respond.io and
   similar): comment triggers, keyword triggers, buttons, tags, CRM
   sync, hand-over to an inbox. Their help centres blocked automated
@@ -116,5 +116,5 @@ platform fact; build to it anyway [judgment].
 - Collecting medical or payment details in a DM: stop and move to a
   person or the client's own form.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

@@ -44,3 +44,23 @@ frameworks/writing-for-screen.md.
 Describe the video honestly with search words early, carry the promise
 and the one link in the first lines, and be unique per video. File:
 frameworks/writing-for-screen.md.
+
+### Q-C14a: what screens does a name pass before it is handed over?
+Said twice and spelled from hearing, written in Arabic letters, the
+lexicon sensitive list, the blind reader panel (all three pass), and a
+public trade mark register search that gives no legal view. File:
+playbooks/names-and-taglines.md.
+
+### Q-C14b: why is Nike's "Just Do It" a useful study for taglines?
+It is a plain command with no claim in it, so it travels across
+languages and cannot age; the work beneath must carry it. File:
+playbooks/names-and-taglines.md.
+
+### Q-C16a: what goes in the first sentence of a press release?
+The news: who, what, when and where in about 35 words, before any
+company history. File: playbooks/press-and-announcements.md.
+
+### Q-C16b: who may write the quote and who confirms it?
+Use only words the client has said they stand behind; never invent a
+quote for a named person; the client confirms the quote and facts
+before release. File: playbooks/press-and-announcements.md.

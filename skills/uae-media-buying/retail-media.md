@@ -16,13 +16,11 @@ delivery apps. For product feeds and store practice see
 
 ## Routes
 
-- Amazon Ads (UAE): conversion-path reporting is available in the UAE
-  and other Gulf markets; a marketing-mix-model data feed is offered
-  in the UAE and Saudi Arabia [S14]. Reports show impressions,
-  clicks, cost per click, attributed sales and return on ad spend
-  [S14].
-- noon ads: says its platform reaches the UAE, Saudi Arabia and Egypt
-  and has more than 10,000 brands and sellers advertising [S14]
+- Amazon Ads (UAE): conversion-path reporting is available in the UAE;
+  a marketing-mix-model data feed is offered in the UAE [S14]. Reports
+  show impressions, clicks, cost per click, attributed sales and
+  return on ad spend [S14].
+- noon ads: says it has more than 10,000 brands and sellers advertising [S14]
   (self-reported).
 - Carrefour Precision Media: stated reach 450 stores in 14 countries,
   20.5 million loyalty members, more than six million UAE customers;
@@ -63,5 +61,5 @@ delivery apps. For product feeds and store practice see
 - Cash-on-delivery refusals inflate attributed sales on marketplaces
   that count orders placed; check refused orders.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

@@ -301,3 +301,58 @@ thin the sentence also carries `[unverified]`.
 - supports: [read: introduction and origin in full] a small round script
   valued for easy legibility; the six pens called the proportioned scripts
   (the proportion method itself was not read)
+
+## S33
+- title: Logo design skill for AI agents, README
+- publisher: kaankiziltug (GitHub, MIT licence)
+- url: https://github.com/kaankiziltug/logo-design-skill
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: [read: the README's "How it works" section; method only, no
+  text, code or example logos taken] the order research, eight to twelve
+  one-line concepts, three built, tests at 16 px, one colour and on a
+  competitor shelf, then a recommendation
+
+## S34
+- title: Hot stamping
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Hot_stamping
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: [read: introduction and process in full] a heated die presses
+  foil through a carrier; foil layers; use with emboss; maker numbers not
+  given, so the pack asks the maker
+
+## S35
+- title: Arabic script
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Arabic_script
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: [read: introduction and the table of letters] i'jam, the dots
+  that tell letters of one shape apart; rasm, the script without them
+
+## S36
+- title: Thermal-transfer printing
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Thermal-transfer_printing
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: [read: process section] print heads at 203, 300 and 600 dpi;
+  each dot addressed on or off; the dot pitch is the floor of the print
+
+
+
+## S39
+- title: Trademarks
+- publisher: WIPO
+- url: https://www.wipo.int/en/web/trademarks
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: [read: a line only] Article 6ter of the Paris Convention is
+  used to protect flags and other state emblems of its states

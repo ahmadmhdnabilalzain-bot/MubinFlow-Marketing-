@@ -45,7 +45,7 @@ Each item passes or fails on evidence. Mark the evidence beside it.
 
 - [ ] Everything a tool only measured is not claimed as looked at.
 - [ ] Every hard matte, roto, hero face and service result is marked
-      `held for a person`, with frames and hours.
+      `held for machine check`, with frames and hours.
 - [ ] Declined and changed shots each carry the rule and the
       alternative.
 - [ ] The outcome counts add up to the shots in the rough cut.

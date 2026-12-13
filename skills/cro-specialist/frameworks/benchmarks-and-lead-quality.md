@@ -70,6 +70,51 @@ target, or when volume and quality pull apart.
 5. Beware of speed to lead: if replies take hours, lead quality
    looks poor for reasons the page did not cause.
 
+## Metrics that mature late
+
+Some outcomes settle days after the visit: a loan or card is approved
+7 to 14 days after the application; a clinic lead shows up a week
+later; a job is paid after completion. A completion event is then
+only a step.
+
+1. Decision metric: approved (or qualified) per visitor, not
+   submitted per visitor. Looser forms bring in more weak applicants:
+   that is the credit team's hypothesis; the cohort data tests it.
+2. Maturity: a cohort is read when at least 90% of its eventual
+   decisions are in [judgment]; take the lag from the last 8 weeks
+   (for 14 days of traffic and a 14-day lag, read about day 28).
+3. Interim reads during the lag are for validity (ratio, events) and
+   harm only; a lift on submissions is not a result.
+4. Guardrails: approval rate (approved over submitted), repayment or
+   early default where the client shares it, complaints, time to
+   decision.
+5. Proxy: a submission metric may stand in for the real one only if
+   the client's own history shows it predicts approval; compare the
+   rate among approved and rejected people. Record the link as
+   judgement.
+6. Size on the mature metric. At 7.3% completed per visitor and 10%
+   relative change, about 20,800 visitors per arm; an approved rate
+   per visitor is lower, so the sample is larger: compute it from the
+   approved rate.
+
+## Claims and press for financial products
+
+A lender, card or investment product falls under the regulator's
+advertising rules for its licence, and ad platforms ask for
+compliance with the law of each targeted country [S121].
+
+- Any figure about the product (rate, approval speed, "x% faster",
+  "approved in minutes", savings) goes to the client's named signer
+  through the account manager. No claim of compliance is made by
+  this pack.
+- A test result is not a claim. No figure to the press, the board or
+  an ad from an interim or void result; a result is quoted only after
+  its read-out is signed off, with its interval and the date.
+- Never promise an uplift, an approval chance or a return to a
+  visitor or to the client.
+- The press line is the client's: the agent drafts nothing for the
+  press unless the signer asks for it.
+
 ## Failure modes
 
 - Celebrating cheaper cost per lead while sales say leads are worse.

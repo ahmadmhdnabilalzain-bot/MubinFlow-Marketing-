@@ -25,7 +25,7 @@ and fall-backs; the attempt number; the money left.
 
 ## Steps
 1. Write the five parts in one block, no more than eight lines.
-   Done when each part is a line a stranger could act on.
+   Done when each part is a line anyone could act on.
 2. Check the change is one change. If you named two, decide which
    causes the fault and drop the other, or split into a second note
    marked "for the plan, not for this attempt".

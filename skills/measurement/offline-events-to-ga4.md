@@ -1,6 +1,6 @@
 # Offline events from a CRM into GA4
 
-Verified: 2026-12-10
+Verified: 2026-12-13
 
 Read when a lead closes in a CRM, on a phone call or in a showroom
 and the client wants that sale or stage visible in GA4 and in the ad
@@ -24,6 +24,11 @@ platforms. Keep the click identifiers and consent rules in
    `session_id` and send within 24 hours of the session start to
    keep that session's geography and device; otherwise the latest
    values for that client are used [S156].
+   Set `timestamp_micros` to when the event happened, not when you
+   send it: up to 72 hours back is kept; older is moved to 72 hours
+   ago (default) or rejected if you set `ENFORCE_RECOMMENDATIONS`
+   [S4001]. Backdating does not extend the 24-hour session window or
+   the 48-hour join to client-side events [S4001].
 
 Choose the protocol when the CRM can call an endpoint, the CSV when a
 person uploads weekly. Both only work if the identifier was stored.
@@ -39,9 +44,10 @@ person uploads weekly. Both only work if the identifier was stored.
    [taxonomy](event-taxonomy.md).
 3. Send only for contacts whose stored consent covers it. No stored
    consent: do not send [judgment].
-4. Send within the two-day window where using the CSV timestamp;
-   older events upload as the time of upload and distort the day
-   [S155].
+4. Send within the window of the route: CSV, the event's own time
+   within the previous two calendar days plus today, else upload time
+   [S4002]; protocol, 72 hours [S4001]. Late events land on the
+   wrong day.
 5. Reconcile: CRM won deals for the week against GA4 imported
    events. Done when the gap is under 10 per cent or each missing
    row has a reason [judgment].
@@ -57,9 +63,25 @@ person uploads weekly. Both only work if the identifier was stored.
   transaction id and keep it in both [judgment].
 - Deleting a data source does not delete uploaded data; deletion
   needs a data-deletion request [S155].
-- Ad-platform upload (Google offline conversions, Meta
-  conversions API) is a separate route with its own limits: see the
-  PPC pack and [server-side](server-side-and-dedup.md).
+- Ad-platform upload is a separate route with its own clock. Read it
+  per platform (2026-12-13); Google and Meta both want the time the
+  conversion happened, not the click time:
+  - Google Ads: Conversion Time is when the conversion occurred, with
+    a time zone; upload an extra day each run; 24 to 48 hours to
+    show; duplicates are matched on action, time and identifier
+    [S4004]. The action's conversion window (1 to 90 days) bounds how
+    long after the click it can count [S4005]; the late-upload
+    outcome is [unverified].
+  - Meta (Conversions API, offline): `event_time` up to 7 days before
+    sending; one older event fails the whole request. The page also
+    advises uploading store transactions within 62 days; where the
+    two differ plan on 7 days [S4003] [unverified which governs].
+    Offline events dedupe only against other offline events, window
+    7 days [S4003].
+  - TikTok: not opened for this pack; read its Events API page that
+    day [unverified].
+  See also [server-side](server-side-and-dedup.md) and the PPC pack's
+  lead-signals file.
 
 Guidance for marketers, not legal advice; confirm with counsel before
 sending personal data.

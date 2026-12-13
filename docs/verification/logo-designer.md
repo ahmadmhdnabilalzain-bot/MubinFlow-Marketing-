@@ -8,10 +8,10 @@ with its evals in `evals/logo-designer/`. Built from
 
 - `SKILL.md` with the router, principles, definition of done, acting
   alone and escalation.
-- 10 playbooks, 8 frameworks, one review template (the size test
-  sheet), two worked routes, 2 checklists, `uae.md`, `tools.md` and
+- 12 playbooks, 20 frameworks, 3 templates, 3 worked routes and a
+  brief, 2 checklists, `uae.md`, `tools.md` and
   `sources.md` (17 sources, reached on 2026-12-11 by search summary).
-- Evals: 11 scenarios and a rubric.
+- Evals: 12 scenarios and a rubric.
 - Org entries: `org/org.json`, `org/runtime.json`, `org/packs.json`
   and `org/release-policy/logo-designer.json`.
 
@@ -29,8 +29,11 @@ with its evals in `evals/logo-designer/`. Built from
 ## Checks
 
 `node tools/validate-pack.mjs skills/logo-designer` and
-`node tools/check-lines.mjs` pass. The results of the full set are in
-the lead's report.
+`node tools/check-lines.mjs` pass, checked by automated readers. The
+`logo-routes` entry, template, field list and examples agree: two
+routes shown, three built and one dropped with why, sizes 16, 24, 32
+and 80 px, and a views block (one colour, reversed, blurred, shelf).
+Manifest icon sizes (192, 512) are left to the file matrix.
 
 ## What remains
 

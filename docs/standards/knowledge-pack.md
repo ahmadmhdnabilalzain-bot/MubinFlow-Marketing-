@@ -46,10 +46,21 @@ A pack is an Agent Skill: the directory `skills/<pack-id>/` with
   with `agent`, `environment`, `deployment` or `memory_store` (the
   deploy tool reserves them).
 - Directories go one level deep: `skills/<pack-id>/<dir>/<file>.md`.
+  The one exception is a studied library of many short study files:
+  `skills/<pack-id>/library/<group>/<file>.md`. Only a directory named
+  exactly `library` may hold a second level, and nothing goes deeper.
 - `SKILL.md` is the router: a list naming every other file in the pack
   with the condition for reading it, one item per file, in the form
   `- [title](dir/file.md): read when ...`. A file missing from the
-  router is invisible to the agent.
+  router is invisible to the agent. A library file need not be listed
+  in `SKILL.md`: each `library/<group>/index.md` is linked from
+  `SKILL.md`, and that index links every file in its group. A library
+  file that no index links fails the router check.
+- Write each router condition in the words a client or colleague would
+  use (`read when a client says the spot got no response`): the job, the
+  object, the symptom, so the task's own words lead to the file.
+- A file over 100 lines opens with a map of up to six lines, `When you
+  need X, read from the line of Y`; after the map, read on to the end.
 - Links are relative Markdown links. A link to another pack points only
   at an entry named in section 8.
 - British spelling.
@@ -67,7 +78,7 @@ skills/<pack-id>/
   examples/      complete worked outputs for the fixture clients
   checklists/    pre-handoff checks; review checks for work the role
                  signs off
-  uae.md         how the UAE and GCC change this role's craft
+  uae.md         how the UAE changes this role's craft
   tools.md       the platforms and tools the role operates
   sources.md     every source used
 evals/<pack-id>/
@@ -203,8 +214,9 @@ Evals live outside the pack so the agent under test cannot read them.
 ## 8. Shared packs you may link to
 
 Role packs link to these for cross-cutting facts instead of restating
-them. Link to the entry file only: `../<pack-id>/SKILL.md` from your
-pack root, `../../<pack-id>/SKILL.md` from a file one directory down.
+them. You may link to any existing file in a shared pack, such as
+`../<pack-id>/SKILL.md` from your pack root or
+`../../<pack-id>/library/index.md` from one directory down.
 Until a shared pack is merged, the checker defers such links. A pack
 never links into another role pack: name the artifact id instead.
 

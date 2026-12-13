@@ -70,7 +70,7 @@ All of these are craft thresholds [judgment]:
 - Evidence: the analysis's technical data for each file. If absent:
   "reference not measured", stop for that reference.
 - If the only photo is poor, the route is a template render or a new
-  photo from a person (fallbacks.md).
+  photo from the client (fallbacks.md).
 
 ## Consistency across pieces
 

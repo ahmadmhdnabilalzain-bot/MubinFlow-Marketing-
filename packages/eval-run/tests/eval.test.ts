@@ -15,7 +15,7 @@ describe("the pack", () => {
   it("reads scenarios and the lines of each rubric", () => {
     const { scenarios, unrated } = loadPack(root, "copywriter");
     expect(unrated).toEqual([]);
-    expect(scenarios.map((s) => s.number)).toEqual([1, 2]);
+    expect(scenarios.map((s) => s.id)).toEqual(["1", "2"]);
     expect(scenarios[0]!.lines.map((l) => l.id)).toEqual(["level",
       "tell-1", "tell-2", "tell-3"]);
     expect(scenarios[0]!.lines[1]!.text).toBe("names the baking date");
@@ -24,7 +24,7 @@ describe("the pack", () => {
   it("reads the real packs' evals", () => {
     const { scenarios } = loadPack(REAL, "creative-director");
     expect(scenarios.length).toBeGreaterThan(5);
-    expect(scenarios[0]!.number).toBe(1);
+    expect(scenarios[0]!.id).toBe("1");
   });
 });
 
@@ -44,7 +44,7 @@ describe("the run", () => {
   });
   it("gives the agent its own file, tools and the scenario", async () => {
     const a = says(GOOD);
-    const r = await go(a, judge(rule), { only: [1], model: "m-other" });
+    const r = await go(a, judge(rule), { only: ["1"], model: "m-other" });
     const req = a.seen[0]!;
     expect(req.system).toContain("TESTBODY");
     expect(req.system).toContain("- test-pack:");
@@ -56,7 +56,7 @@ describe("the run", () => {
   });
   it("tells the judge nothing of who answered", async () => {
     const j = judge(rule);
-    await go(says(GOOD), j, { only: [1] });
+    await go(says(GOOD), j, { only: ["1"] });
     const q = j.seen[0]!;
     expect(q.model).toBe("claude-opus-5-5");
     expect(q.tools.map((t) => t.name)).toEqual(["submit_scores"]);
@@ -73,7 +73,7 @@ describe("the run", () => {
 describe("the judging", () => {
   const go = (j: ReturnType<typeof scripted>) => runEval({ root,
     pack: "copywriter", agentSession: says(GOOD), judgeSession: j,
-    only: [1] });
+    only: ["1"] });
   it("fails a judging that is out of shape; never guesses", async () => {
     const r = await go(scripted(async (q) => {
       await q.dispatch("submit_scores", { scores: [{ id: "level",
@@ -148,7 +148,7 @@ describe("the ceilings", () => {
     expect(r.totals.calls).toBeLessThan(6);
   });
   it("runs a scenario n times and says n", async () => {
-    const r = await go({ only: [1], n: 2, maxCalls: 20 });
+    const r = await go({ only: ["1"], n: 2, maxCalls: 20 });
     expect(r.n).toBe(2);
     expect(r.scenarios[0]!.runs).toHaveLength(2);
     expect(r.stopped).toBeUndefined();
@@ -157,7 +157,7 @@ describe("the ceilings", () => {
 
 describe("the result file", () => {
   it("refuses an output folder inside the repository", async () => {
-    const r = await runEval({ root, pack: "copywriter", only: [1],
+    const r = await runEval({ root, pack: "copywriter", only: ["1"],
       agentSession: says(GOOD), judgeSession: judge(rule) });
     expect(() => refuseInside(path.join(REAL, "results"), REAL))
       .toThrow(/outside the repository/);

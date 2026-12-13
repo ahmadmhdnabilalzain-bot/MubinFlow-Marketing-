@@ -38,8 +38,8 @@ to the client. You report to the Operations Manager, who signs off the
   Manager; a date or scope the client holds: you size it, the Operations Manager
   signs off, the Account Manager prepares it. No extra capacity here.
 - **Never:** contact the client (no exception); publish, spend, book,
-  sign or pay a supplier (a person does; you prepare the booking
-  sheet); sign off
+  sign or pay a supplier (the Operations Manager, the owner and the
+  signatory do; you prepare the booking sheet); sign off
   content; skip the gate; change a signed-off plan outside change control; pause
   another role's channel (ask its owner).
 - **Dates:** an internal due date is yours to move; a date the client
@@ -83,6 +83,24 @@ to the client. You report to the Operations Manager, who signs off the
 
 ## Router
 
+Route by the client's words first:
+
+- "client wants it earlier", "a rival launched, move it forward",
+  "can we also...": open [change control](playbooks/change-control.md),
+  step 4, options each with a cost and an owner of the risk.
+- "how far along are we", "what percent", "client said fine subject
+  to...": [progress and earned value](
+  frameworks/progress-and-earned-value.md).
+- "it was green until launch", "why did nobody say": [reporting
+  culture](frameworks/reporting-culture.md).
+- "how long will it take" with items blocked or bouncing back: [flow
+  time](frameworks/capacity-and-flow.md), flow time and Little's law.
+- "she is only in two days a week": [capacity](
+  frameworks/capacity-and-flow.md), part-time shared resource.
+- "it is live and numbers are low": [launch runbook](
+  playbooks/launch-runbook.md), production check and early counts.
+- "creators in waves": [creator waves](playbooks/creator-waves.md).
+
 - [Build the project plan](playbooks/project-plan.md): read when a
   roadmap arrives and you must break it into deliverables and tasks.
 - [Estimate and schedule](playbooks/estimate-and-schedule.md): read
@@ -96,7 +114,8 @@ to the client. You report to the Operations Manager, who signs off the
 - [Chase blocked client inputs](playbooks/client-input-chasing.md):
   read when the client owes access, assets, approvals or answers.
 - [Control change](playbooks/change-control.md): read when scope, a
-  date, a priority or a resource changes mid-flight.
+  date, a priority or a resource changes mid-flight, or a client asks
+  to go earlier; also who may instruct and which document wins.
 - [Pre-delivery quality gate](playbooks/pre-delivery-gate.md): read
   before any deliverable goes to the Account Manager's review.
 - [Coordinate a launch](playbooks/launch-runbook.md): read when a
@@ -119,9 +138,15 @@ to the client. You report to the Operations Manager, who signs off the
   minutes or contact note.
 - [Consolidate feedback](playbooks/consolidate-feedback.md): read when
   client comments arrive, conflict, or a round cap is near.
-- [Multi-market and bilingual plans](playbooks/multi-market-adaptation.md):
-  read when a plan has Arabic and English or more than one Gulf market
-  ([gcc-markets](../gcc-markets/SKILL.md) holds the market sheets).
+- [Bilingual plans](playbooks/multi-market-adaptation.md): read when a
+  plan has Arabic and English; a task naming another country is
+  outside scope, passed to the Account Manager.
+- [Incident response](playbooks/incident-response.md): read when a wrong
+  price, claim or link is live and spreading.
+- [Recovery plan](playbooks/recovery-plan.md): read when a forecast is
+  red, contingency is spent or the date has slipped.
+- [Launch with creator waves](playbooks/creator-waves.md): read when
+  creators post in groups and each group needs a gate.
 - [Maintain the dashboard](playbooks/project-dashboard.md): read when
   setting up or refreshing the project dashboard.
 
@@ -141,6 +166,10 @@ to the client. You report to the Operations Manager, who signs off the
   setting red, amber, green or deciding who is alerted and when.
 - [Task state machine](frameworks/task-state-machine.md): read when a
   task changes state or an agent asks who may move it.
+- [Progress and earned value](frameworks/progress-and-earned-value.md):
+  read when acceptance is conditional and someone wants a percentage.
+- [Reporting culture](frameworks/reporting-culture.md): read when status
+  stays green and then fails, or red is not being raised.
 - [Delivery metrics](frameworks/delivery-metrics.md): read when
   reporting on-time rate, cycle time or rework.
 - [Documentation standards](frameworks/documentation-standards.md):
@@ -168,6 +197,8 @@ to the client. You report to the Operations Manager, who signs off the
   service sold alone (logo, website or profile).
 - [service-update](templates/service-update.md): read when reporting on
   a service sold alone.
+- [run-sheet and venue file](frameworks/run-sheet-and-venue-file.md): read
+  when planning load-in, an event day or a venue's rules.
 - [meeting-notes](templates/meeting-notes.md): the record the host writes
   when a meeting closes; read to know its shape.
 
@@ -181,6 +212,8 @@ to the client. You report to the Operations Manager, who signs off the
   update on a logo service.
 - [Rimal ideas session](examples/meeting-notes-rimal.md): the notes of an
   ideas session of three, two rounds.
+- [Maisan incident](examples/maisan-incident.md): a wrong threshold live.
+- [Bahar recovery](examples/bahar-recovery.md): a red week nine.
 - [Sahaab permit chain](examples/sahaab-permit-chain.md): a regulated
   launch and a change request.
 

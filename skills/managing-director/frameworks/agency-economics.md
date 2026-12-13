@@ -73,6 +73,30 @@ agency: [judgment]
 - Also watch delivery concentration: a client using more than 25% of
   senior hours is concentrated even at a lower revenue share.
 
+## Concentration after a win
+
+Test every new account before the bid goes in. R is last year's fee
+revenue, L the new account's annual fee, c the cap (25%).
+
+- **Share after the win** = L / (R + L). Over c: reshape or decline.
+- **Largest lot the cap allows**: L / (R + L) = c gives
+  **L = c x R / (1 - c)**, which is R / 3 at 25% and R / 4 at 20%
+  (amber).
+- **Top three after the win**: add L to R, then add the three largest
+  accounts, counting the new one if it is bigger than the smallest of
+  the old three (it displaces that one). Over 55%: reshape.
+- **Work concentration**: senior hours the account needs, over all
+  senior hours worked after the win. Fixed capacity: new hours over
+  today's total. Hired capacity: new hours over today's total plus the
+  new hours. Over 25%: a delivery risk even if revenue passes.
+
+Worked: R is AED 5.0m; top three are 1.1, 0.8 and 0.6 (22%, 16%, 12%).
+A win of AED 1.8m is 1.8 over 6.8, 26.5%: over the cap. Largest lot:
+5.0 over 3 is AED 1.667m; take AED 1.65m, 24.8%. Top three then are
+1.65 plus 1.1 plus 0.8 over 6.65, 53.4%, under 55%. Work: 640 senior
+hours used today and 190 needed is 190 over 640, 29.7%, on fixed
+capacity; hire to 830 and it is 22.9%.
+
 ## Worked mini-example
 
 Fictional agency: 11 staff, AED 3.0m revenue a year. Delivery cost AED

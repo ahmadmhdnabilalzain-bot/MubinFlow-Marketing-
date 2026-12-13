@@ -65,6 +65,29 @@ and use the sector range only as an assumption, labelled.
   unrealistic; propose the lead target as 20 or add CRM re-engagement
   to cover the gap.
 
+## Return on ad spend: strip it to the same basis first
+
+Before any claimed return is compared with a target, put revenue and
+spend on one basis. Steps, in order, each shown in the brief:
+
+1. Implied revenue: claimed return x spend. If it exceeds the shop's
+   own revenue for the window, the claim cannot hold as stated.
+2. VAT: divide revenue that includes VAT by 1.05 (UAE standard rate,
+   managing-director pack file uae.md). State the basis of spend too.
+3. Returns: multiply net revenue by (1 minus the returns rate).
+4. De-duplicate: count each order once (transaction id); credit one
+   channel by one stated rule.
+5. Ceiling: all net revenue over spend. Real ad return is below it
+   because organic, email and direct sales sit inside.
+6. Target sanity: target x spend, divided by net revenue. Above 1 the
+   target needs more than the shop's whole net revenue.
+
+Worked: spend AED 118,000; revenue AED 612,000 with VAT; returns 9
+per cent. Implied at 6.1: 719,800. Whole shop over spend 5.19; ex VAT
+4.94; net of returns 4.49 (ceiling). Target 7 needs AED 826,000, 1.56
+times the net revenue of 530,400. Method in the
+[takeover baseline](../playbooks/takeover-baseline.md).
+
 ## Fit signals
 
 Positive: a named decider, a margin the client can state, a sales

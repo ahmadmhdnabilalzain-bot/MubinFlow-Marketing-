@@ -9,7 +9,7 @@ high-fidelity stage and about to be handed to a developer or shown to
 the public. Studying a whole site's users, running a research
 programme or analysing a live test belong to the web-developer and
 cro-specialist packs; this is the check a designer makes of their own
-work, and the brief a person needs to test it with real people.
+work, and the blind-visitor run that tests it (no people are asked).
 
 ## Inputs
 
@@ -37,66 +37,60 @@ Rate each issue 0 (not a problem) to 4 (blocks the task) [S91 source
 of the heuristics; the 0 to 4 scale is judgment]. Done when each
 screen has a list, and every 3 or 4 has a fix.
 
-## Step 2: five-second and first-click checks (you, tools or people)
+## Step 2: five-second and first-click checks (blind model visitors)
 
 - Five-second test: show the first screen for 5 seconds; ask what the
   page offers and what to do. If fewer than four of five say it, the
   first screen fails [judgment].
 - First-click: ask where they would tap to do the task; a wrong first
   click often predicts a failed task [judgment].
-The agent cannot show a screen to a person; write the script and the
-questions, and a person (the client's staff, a friend of the client,
-a panel) runs them.
+Blind model visitors run these checks: each is shown the screen
+once, with no brief, and answers in a fixed shape.
 
-## Step 3: moderated test brief (a person runs it)
+## Step 3: blind task run (automated)
 
 1. Goal: one question ("Can a visitor book a visit in two minutes on
    a phone?").
-2. Participants: 5 per distinct group; the first five find about 85
-   per cent of the problems of that group, then fix and test again with
-   a new five [S92]. Groups for the UAE: Arabic readers and English
-   readers are separate groups; so are phone and desktop users.
+2. Visitors: 5 per distinct group, as blind models given only the
+   task. Groups for the UAE: Arabic readers and English readers are
+   separate groups; so are phone and desktop runs (the throttled
+   phone profile, 390 by 844, touch).
 3. Tasks: 3 to 5, written as goals with a scenario, no clue words
    ("You need your AC serviced before Friday..."), and success
-   defined for each (finished, time, errors) [S93].
-4. Script: welcome, consent to record, think aloud, tasks, short
-   questions, thanks; the facilitator does not help or explain.
-5. Record: success yes or no, time, errors, quotes. Severity by the
-   0 to 4 scale.
-6. Recruit through the client's list (with their consent) or a panel;
-   offer a fair thank-you; do not use staff who know the page.
-7. Language: run Arabic sessions in Arabic with an Arabic facilitator;
-   a translated script loses meaning.
-Done when the brief names the goal, the groups, the tasks with success
-criteria and who runs it.
+   defined for each (finished, time, steps) [S93].
+4. Run: each visitor gets only the task and what a visitor sees. No
+   brief, no code, no help.
+5. Record: success yes or no, time, steps, where they stalled and
+   what they expected. Severity by the 0 to 4 scale.
+6. Language: run Arabic runs with Arabic visitors; the reader panel
+   judges the wording they stall on.
+Done when the run names the goal, the groups, the tasks with success
+criteria and the record. The pass line is in
+`docs/standards/automated-review.md` (blind task visitors).
 
 ## Step 4: read and fix
 
-1. Group the findings by screen; count how many of five hit each.
+1. Group the findings by screen; count how many of five stalled on each.
 2. Fix the severity 3 and 4 and any problem hit by 2 or more of 5
    before high fidelity; log the rest with a reason.
 3. Retest the fixes with a fresh five when the change is large
    [S92].
-4. Report in the deliverable: method, number and kind of participants,
-   findings, changes, what remains. Never report a test that was not
-   run: write "heuristic review only".
+4. Report in the deliverable: method, number and kind of visitors
+   (models, say so), findings, changes, what remains. Never report a test that
+   was not run: write "heuristic review only".
 5. Say only what was done. If only the design exists and no review has
    run, the client line is: "No review has been run yet. Here is the
-   plan: a ten-heuristic review by me, then a five-per-group test that
-   a person recruits and runs." Never write "heuristic review done" or
+   plan: a ten-heuristic review by me, then a five-per-group blind
+   visitor run." Never write "heuristic review done" or
    "reviewed" before the review exists.
 
 ## What the agent can and cannot do
 
-- Can: write the heuristic review; write the test brief, tasks, script
-  and consent line; analyse notes and recordings' transcripts a person
-  gives it; read the client's analytics export.
-- Cannot: recruit, run a session, watch a person, or reproduce
-  behaviour. Say plainly when only the heuristic review is done.
-- Tools a senior uses: Figma prototype links, Maze or UserTesting,
-  Lookback, Microsoft Clarity or Hotjar recordings. The app gives the
-  agent none of them; a person or the web-developer pack runs them from
-  the agent's brief.
+- Can: write the heuristic review; write the tasks; run the blind
+  visitors and read their records; read the client's analytics
+  export.
+- Cannot: say people tested it. Models ran it; say so plainly, and
+  write "heuristic review only" when no run has been made.
 - Consent: recording people needs their informed consent; do not use
   a person's face or voice beyond that. For health sites do not ask for
   patient data (compliance pack, `data-protection.md`).
@@ -111,10 +105,10 @@ method.
 
 Heuristic review finds: no "step" marker (heuristic 1, severity 2); the
 area field is a free text box (5, severity 3); the error says "Invalid"
-(9, severity 3). Test brief: five Arabic-reading customers on phones,
-task "book a plumber for Thursday morning"; success when the success
-screen shows in under 120 seconds with no help. Run by Daleel's
-operations person with the script; results returned as a table.
+(9, severity 3). Test run: five blind Arabic-reading visitors on the phone
+profile, task "book a plumber for Thursday morning"; success when the success
+screen shows in under 120 seconds with no help. Results come back
+as a table.
 
 ## Failure modes
 

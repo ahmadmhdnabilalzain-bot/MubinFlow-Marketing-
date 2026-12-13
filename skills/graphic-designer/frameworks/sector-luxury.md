@@ -11,7 +11,7 @@ A luxury maison buys desire protected over decades. One careless
 layout can cheapen the house more than a quiet month. A mass-premium
 brand buys aspiration with accessibility; it can be warmer and
 louder, but must still never look discounted [judgment]. In the
-Gulf the calendar adds gifting peaks: Ramadan, Eid and the winter
+UAE the calendar adds gifting peaks: Ramadan, Eid and the winter
 season.
 
 ## What great work looks like here
@@ -74,9 +74,9 @@ Arabic is a luxury in its own right: set it with the same restraint.
 Use a quiet Naskh or Kufi-inspired face that matches the Latin
 weight; avoid ornamental scripts for body text (see
 `frameworks/arabic-type.md`, `frameworks/arabic-lettering-systems.md`).
-Gulf clients, tourists, and expatriate residents read in different
+Emirati clients, tourists, and expatriate residents read in different
 languages; the Ramadan campaign is usually bilingual with Arabic
-leading in regional pieces [judgment]. Credit named artists, as in
+leading in local pieces [judgment]. Credit named artists, as in
 the Loro Piana case [S83].
 
 ## What goes wrong
@@ -84,7 +84,7 @@ the Loro Piana case [S83].
 - Clutter: three claims, a badge and an offer around a hero product.
 - Discount language or flash colours in a gifting layout.
 - Stock "Arabian" ornament: arches, lanterns and gold stars on any
-  brand. Reviewer asks: whose idea is this?
+  brand. The `quality-reviewer` asks: whose idea is this?
 - Calligraphy used as a pattern without credit or meaning.
 - A low-resolution product cut-out on a boutique screen.
 - Pale type on cream passing the eye but not the 4.5:1 test.

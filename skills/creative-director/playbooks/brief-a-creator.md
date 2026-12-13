@@ -147,8 +147,8 @@ customer is allowed only inside the compliance rules; read
   mascot) is a brand asset, not a creator: brief it as animation
   ([AI assets](../frameworks/ai-asset-direction.md)).
 - The permit applies to a natural person; a synthetic spokesperson
-  fronting an account run by a person is a question for a person at
-  the agency to put to the regulator. Stop and ask.
+  fronting an account run by a person is a question for the client
+  to put to the regulator. Stop and ask the client.
 
 ## Decision points
 

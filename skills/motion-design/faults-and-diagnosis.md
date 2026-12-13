@@ -3,7 +3,7 @@
 Read when a render looks wrong, or a check has failed. Each fault
 gives the symptom in the data, the cause to test first, and the
 exact change. Measures are in [measuring-a-render.md](measuring-a-render.md);
-what a person must still see is `viewer-or-person`. A fix is
+what a viewer must still judge is `viewer-or-check`. A fix is
 re-checked with the same input that found the fault, plus every
 input it could touch. Thresholds are starting points. [judgment]
 
@@ -72,7 +72,7 @@ input it could touch. Thresholds are starting points. [judgment]
   darkens edges) and whether the despill ran.
 - Change: set the alpha mode; despill; shrink the matte 0.5 to 1 px
   and feather 0.5 to 1.5 px; add light wrap 5 to 15 per cent; if hair
-  fails, a person re-keys or the shot is re-lit
+  fails, the shot is re-lit or cut
   ([keying-and-roto.md](keying-and-roto.md)).
 
 ## A track that slips
@@ -82,7 +82,7 @@ input it could touch. Thresholds are starting points. [judgment]
 - Check first: was the track smoothed, and was a perspective surface
   tracked with a single point?
 - Change: re-track with planar or four points; unsmooth a lock-on
-  track; split the shot at an occlusion; a person hand-keys the bad
+  track; split the shot at an occlusion; cut or re-light the bad
   frames ([tracking-and-repair.md](tracking-and-repair.md)).
 
 ## Flicker and non-determinism
@@ -104,7 +104,7 @@ flashes below the thresholds; the area test is a combined flashing
 area of at most 25 per cent of a 10 degree field of view, which the
 guidance sets as a 341 by 256 pixel block on the reference screen
 [S22]. Run the luminance series and report flashes per second and
-the share of the frame changed. Looking at it is `viewer-or-person`.
+the share of the frame changed. Looking at it is `viewer-or-check`.
 
 ## Banding, softness, shimmer
 

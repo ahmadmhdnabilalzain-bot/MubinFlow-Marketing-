@@ -26,6 +26,10 @@ Operations Manager confirms; the project manager schedules from it.
 2. Load against availability. Done when no person, agent or releaser
    passes 80 per cent, or each exception names a fix (freelancer,
    agent, later start) and an approver.
+   One carve-out, stated here only: a residual red over 80 per cent
+   that no fix removes may stand only if the Managing Director
+   accepts it in writing, with the person, the weeks and the load
+   named; otherwise do not confirm (see decision points).
 3. Tool seats and licences: list tools the client needs (project,
    reporting, creative, ad accounts); check the inventory for seats;
    cost the gap. Done when each tool is owned, seated or requested
@@ -71,14 +75,52 @@ done before the meeting. Done when each has an owner and a tick.
 8. The exit path exists from day one: the asset inventory starts now
    (see [client offboarding](client-offboarding.md)).
 
+## A launch ask on a holiday, and a conditional yes
+
+A client brief can ask for a go-live at a fixed hour on the first day of
+Eid. Operations applies the rule and does not argue the date with the
+client.
+
+1. **Treat the date as a forecast.** Eid is fixed by moon sighting and
+   announced only days before; the working dates are forecasts until the
+   authority announces them (see [uae.md](../uae.md)). Write "forecast"
+   next to every date that depends on it.
+2. **Apply the rule.** No launch and no client approval on the first day
+   of Eid, and one working day of float around it [judgment]. Move the
+   go-live to the last working day before the holiday (for a forecast
+   first day of Wednesday 10 March 2027, Tuesday 9 March, 08:00), leave
+   Monday 8 March as the float day, and freeze the final release the
+   Friday before. If the offer must be live on the day itself, the
+   release is scheduled in advance on the previous working day, with the
+   client's authorised user releasing it then; nothing is edited on the
+   holiday.
+3. **Give the account manager the wording**, not the client: the date,
+   why, what stays unchanged (the offer, the copy), and the forecast
+   caveat. The account manager gives the client the answer.
+4. **Confirm as a conditional yes** when the load fails only in part.
+   Each condition has an owner and a date, as below.
+
+| Condition | Owner | By |
+|---|---|---|
+| Freelancer (about 15 h), contract signed | Managing Director | before work |
+| Freelancer access with an expiry date | project manager | day 1 |
+| Deputy approver for the leave week | account manager | before signing |
+| Review windows held in the client's own hours | account manager | day 1 |
+| Eid go-live one working day earlier | account manager | at presenting |
+
+A confirmation with open conditions says "yes, if" in its first line,
+never a plain yes. Start only when every condition is closed or accepted
+by the Managing Director in writing.
+
 ## Decision points
 
 - Load over 80 per cent and no fix: recommend a later start or a
-  smaller first phase; do not confirm.
+  smaller first phase; do not confirm, unless the carve-out in step 2
+  applies (the Managing Director's written acceptance).
 - The client needs a tool that fails the data check: propose an
   alternative before the kickoff, not after.
 - Onboarding hours exceed the proposal: tell the Managing Director
-  before the start, since the price is a person's to renegotiate.
+  before the start, since the price is the owner's to renegotiate.
 
 ## Failure modes
 

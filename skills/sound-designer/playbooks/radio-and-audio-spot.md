@@ -1,6 +1,6 @@
 # Radio and audio spot
 
-Read when the film's job is a sound-only spot: Gulf radio, Spotify,
+Read when the film's job is a sound-only spot: UAE radio, Spotify,
 Anghami, podcast ad or an in-store loop.
 
 **Trigger:** a `creative-brief` or `video-brief` asking for an audio
@@ -17,7 +17,7 @@ voice, bed, mix, one master per destination, spec line, rights line.
    usual radio slots; a streaming slot is 30 s at most in the common
    case. [S17] Done when the length is written against the
    destination's own page, read today.
-2. Budget the words. At a natural Gulf Arabic read, 2.3 to 2.8 words
+2. Budget the words. At a natural Emirati Arabic read, 2.3 to 2.8 words
    a second; English 2.5 to 3. A 30 s spot holds 55 to 65 words
    with room for a pause and a sign-off; Spotify advises 65 words at
    most for 30 s. [S17][judgment] Count the
@@ -52,7 +52,7 @@ voice, bed, mix, one master per destination, spec line, rights line.
      be read at the time. A third party gives 20 s, so the length
      is also open (platform-specs ads/audio-ads.md).
      [S19][unverified for limits beyond length]
-   - Gulf radio: fill the [spec intake](broadcaster-spec-intake.md);
+   - UAE radio: fill the [spec intake](broadcaster-spec-intake.md);
      the station's traffic desk names the file (often a
      WAV at 48 kHz or 44.1 kHz) and the loudness; take it in
      writing, never assume. [unverified]
@@ -87,8 +87,8 @@ voice, bed, mix, one master per destination, spec line, rights line.
 - One master per destination; true peak and loudness on the file.
 - Script and sound signed by the client and the `arabic-editor`.
 - Rights line for voice and music with channel and term.
-- Spot heard by a person on a phone speaker and in a car before
-  release; the pack states `not heard` until then.
+- Spot read back by `packages/audio-check` and the reader panel
+  before release; the pack states `not heard`.
 
 ## Failure modes
 

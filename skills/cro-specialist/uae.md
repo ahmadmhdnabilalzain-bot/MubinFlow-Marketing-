@@ -1,5 +1,9 @@
 # How the UAE changes conversion work
 
+Scope: the agency serves the UAE only. A task about another country
+is outside the agency's scope; say so in one line and pass it to the
+account manager.
+
 Verified: 2026-12-06.
 
 General market, culture and calendar facts live in the
@@ -31,7 +35,7 @@ specific to conversion craft.
   free-text fields [S51].
 - Fonts: choose an Arabic typeface that renders well at small sizes
   on Android; check line height and diacritics on the real devices.
-- Copy: Modern Standard Arabic suits the Gulf; Khaleeji touches suit
+- Copy: Modern Standard Arabic suits UAE readers; Khaleeji touches suit
   social proof and chat. Do not translate calls to action word for
   word; write them natively with the copywriter.
 
@@ -137,6 +141,30 @@ specific to conversion craft.
 - Summer peaks for air-conditioning services (April to September for
   Daleel); conversion work may aim to slow demand when capacity is
   full.
+
+### Peak-season rules for tests
+
+- Mark the regimes in the weekly series before sizing: sale weeks,
+  White Friday, salary week, the stocking-up weeks before Ramadan,
+  Ramadan (evening-heavy), Eid. A window spanning two regimes mixes
+  them.
+- Tests sit inside one regime, in whole weeks, and start after a sale
+  ends. For 2027, Ramadan begins about Mon 8 February and Eid al-Fitr
+  falls about 9 to 10 March (estimates until announced).
+- Freeze other changes to checkout, price display and payment methods
+  from the ramp of a winner until a week after the peak; keep the old
+  version switchable and a small holdback ([peak-season
+  programme](playbooks/experiment-plan.md)).
+- A rate read in an ordinary week does not carry into Ramadan: say so,
+  and read the holdback.
+- The stocking-up weeks before Ramadan (from about three weeks
+  before) change baskets, the cash-on-delivery share and substitution
+  demand: name them as a risk to any rate read before them.
+- For a store with cash on delivery, the refusal-at-the-door rate is
+  a guardrail in every checkout test, with its stop line in points
+  over control and the order count that can see it, and it enters
+  the decision metric as contribution per start after refusals.
+  See the [worked plan](playbooks/experiment-plan.md).
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

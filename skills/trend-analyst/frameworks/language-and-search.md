@@ -1,4 +1,4 @@
-# Language, dialect and search in the Gulf
+# Language, dialect and search in the UAE
 
 Read when you read searches or captions in Arabic and English, or
 when a trend arrives in one language and must work in another.
@@ -24,13 +24,14 @@ when a trend arrives in one language and must work in another.
 - Low volumes show as 0: do not read an Arabic term at 0 as absent
   [S1].
 
-Search inside TikTok, Instagram and YouTube is read by a different
-method: see [social search](social-search.md).
+Search inside TikTok, Instagram and YouTube is read by different
+routes: see [social search](social-search.md).
 
 ## Captions and voices
 
 - A viral caption in another dialect is a translation job, not a
-  copy: ask for the Arabic editor's read. Gulf Arabic and standard
+  copy ([dialect checklist](dialect-checklist.md)): ask for the Arabic
+  editor's read. Gulf Arabic and standard
   Arabic suit different jobs; the market pack's languages file has
   the choice rules.
 - Mixed Arabic and English is normal for the young audience; the
@@ -56,4 +57,4 @@ which language the post is in.
 
 - Searching English only and calling the market quiet.
 - Running one Arabic spelling and reading a low figure as no interest.
-- Assuming a Saudi or Egyptian trend is Emirati: check by place.
+- Assuming another country's trend is Emirati: check by place.

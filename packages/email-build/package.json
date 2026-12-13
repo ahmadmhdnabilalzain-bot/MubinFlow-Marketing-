@@ -1,0 +1,23 @@
+{
+  "name": "@payroll/marketing-email-build",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@payroll/marketing-brand-kit": "workspace:*",
+    "@usewaypoint/email-builder": "0.0.9",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1"
+  }
+}

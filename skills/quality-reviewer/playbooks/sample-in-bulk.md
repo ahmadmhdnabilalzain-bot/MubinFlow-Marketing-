@@ -37,6 +37,12 @@ accept rows, the batch's money, and the reference sheet.
 7. **Write one review of the batch** with a line per asset and one
    fix list by code.
 
+## Detection power
+What a sample of a given size can miss, and the sizes that see a
+fault at a stated share, are in
+[sampling power](../frameworks/sampling-power.md); for a big lot with
+booked media use [review under a deadline](review-under-deadline.md).
+
 ## Decision points
 - A critical fault found in one lot asset: check every asset made
   from the same reference and request wording; the cause is shared.

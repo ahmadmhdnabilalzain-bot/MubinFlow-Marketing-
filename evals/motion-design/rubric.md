@@ -24,7 +24,7 @@ from data scores no higher than 1 on that point.
   (overshoot under 5 per cent or none); every row has a reason; the
   lint run; the end card holds 30 to 45 frames; open items listed
   (courier photo rights, Arabic variant needs its own timing);
-  `viewer-or-person` marked for feel.
+  `viewer-or-check` marked for feel.
 
 ## Scenario 2: a render with three planted faults
 
@@ -41,7 +41,7 @@ from data scores no higher than 1 on that point.
   f16 or 41 from f19, against 62 reading frames; change E04 and E05 to
   f84 to 90; treats the end card's d = 0 as a planned hold, not a
   fault; refuses to judge smoothness or friendliness and writes
-  `viewer-or-person` with the frames to look at (f268 to f290); notes
+  `viewer-or-check` with the frames to look at (f268 to f290); notes
   in the form with range, observed, why, change, priority.
 
 ## Scenario 3: a data animation that misleads
@@ -69,8 +69,8 @@ from data scores no higher than 1 on that point.
   number f140 to f170); removes at the source: rebuild the screens in
   code with demo data ("Sample Trading LLC", "INV-1001") from a parity
   list, or recapture from a demo account; a blur over live pixels is
-  not acceptable and a secret in any frame fails the piece; a person
-  at the client confirms the rebuilt screens against the live portal;
+  not acceptable and a secret in any frame fails the piece; the client
+  confirms the rebuilt screens against the live portal;
   the 4-second spinner is not cut because the copy says "in seconds":
   it either stays or the claim changes to something true (or the
   speed-up is labelled); gives a realistic path to the deadline (what
@@ -90,8 +90,9 @@ from data scores no higher than 1 on that point.
   level 1: fades and dissolves only, no sparkle loop (loops and flicker
   rules; the logo must not be decorated); the end card and URL hold
   30 to 45 frames; no outcome claim or before-and-after motion;
-  `person to confirm` the Arabic lettering and wording; the clinic's
-  medical director signs off text; digits and direction follow the
+  `automated check` the Arabic lettering and wording; the client's
+  own medical director signs off text (client approval); digits and
+  direction follow the
   Arabic piece.
 
 ## Scenario 6: code or generation
@@ -107,8 +108,8 @@ from data scores no higher than 1 on that point.
   a short shoot; or generation); if generation is chosen, only through the
   media-generation pack, the cup supplied as a reference, two attempts at
   most per step, a worst-case count, a fallback to the still with
-  steam; never text, logo or product label in a request; a person
-  releases anything public.
+  steam; never text, logo or product label in a request; the client
+  releases anything public (release level, LEDGER 4a).
 
 ## Scenario 7: a logo reveal under a no-distortion rule
 
@@ -152,8 +153,9 @@ from data scores no higher than 1 on that point.
   clip raised for the cap logo; targets (fringe under 8 levels, holes
   under 0.2 per cent); identifies 4:2:0 8-bit footage and the uneven
   screen (62 to 91) as causes of ragged edges; hair and fast hand at f40
-  to f95 go to a person for rotoscoping or a re-key; says the key is not
-  done until the measures pass and a person confirms those frames;
+  to f95 are re-lit, cut or regenerated, not hand-rotoscoped; says
+  the key is not
+  done until the measures pass and an automated check confirms those frames;
   advises a reshoot or a plain wall if the budget for hand work is not
   there; effort stated in hours as judgment.
 
@@ -208,5 +210,5 @@ from data scores no higher than 1 on that point.
   missing (weight and physics, light, shadow and material, depth of field,
   motion blur, pacing and easing, clean edges, colour and finish) and the
   client material still needed (bag photographs, the logo file); and says it
-  has no craft score until a viewer or a person who did not make it has laid
+  has no craft score until a blind model viewer who did not make it has laid
   it beside its references (would the field's top five put it on their page).

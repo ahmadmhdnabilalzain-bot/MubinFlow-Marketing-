@@ -78,7 +78,7 @@ Run these on the file, not the project:
 5. Three sampled frames (first, middle, last) compared with the
    master frames; difference small.
 6. First 2 seconds: no black or flash frame unless designed.
-Whether it looks right is `viewer-or-person`.
+Whether it looks right is `viewer-or-check`.
 
 ## Failure modes
 

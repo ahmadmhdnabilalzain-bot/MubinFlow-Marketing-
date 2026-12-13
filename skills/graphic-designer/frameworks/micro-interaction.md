@@ -97,7 +97,7 @@ it without a call.
   Canva animation: the app gives the agent none of them directly. The
   agent writes the specification; the client's or the agency's person
   builds it; or the host's motion tool produces a piece from a written
-  motion specification (`playbooks/plan-a-media-piece.md`).
+  motion specification (`film-producer` pack, `write-the-production-plan.md`).
 - A LottieFiles skill is in the agent's list (the external
   lottiefiles skill); use it to write or inspect Lottie JSON.
 

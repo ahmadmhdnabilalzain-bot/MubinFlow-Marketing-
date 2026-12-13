@@ -3,7 +3,7 @@
 Verified: 2026-12-10. Both vendors change screens and plans often. This
 file names settings and rules, never click paths; a person finds the
 setting by its name. Re-read the cited page the day you write a spec.
-Pick the platform with [CRM platforms](crm-platforms-gulf.md) and
+Pick the platform with [CRM platforms](crm-platforms-uae.md) and
 [tools](../tools.md); API limits are in tools.md. The agent has no
 connector for either platform: the spec below reaches the client's
 account through a person
@@ -141,11 +141,31 @@ no store events. Daleel is the fixture case.
 - A flow with a "wait for trigger" step that never fires, holding
   people for ever; add an exit.
 
+## Moving off a free mailbox, step by step
+
+For a small client sending from a Gmail or Yahoo address; free
+mailbox domains cannot be authenticated [S104].
+1. Own a domain; keep registrar login with the owner.
+2. Create a business mailbox on it and a `news.` subdomain for
+   newsletters, so mail from the people stays apart from bulk.
+3. Publish SPF for the mailbox and the platform, add the platform's
+   DKIM records (Mailchimp: two CNAME, one DMARC TXT), then DMARC
+   with `p=none` and an address for reports [S104].
+4. Verify with the connect-email checks; send to Gmail, Outlook and
+   Apple Mail seeds and read the headers for pass and alignment.
+5. Tell the list once, from the old address, in one short message
+   to consented subscribers: the new sender name and address; reply-to
+   on the new one; forward the old address for 90 days.
+6. Send one clean batch (a list under 5,000 needs no ramp); read
+   complaints and bounces; move DMARC to `quarantine` after clean
+   reports for a few weeks [judgment].
+7. Stop sending from the free address and note the date.
+
 ## 3. How this agent gets the same result
 
 The agent does not log into either platform. It produces a spec: each
 setting named with its value, why, the evidence to send back and the
-done-when. A person builds it. The agent then reads the screenshots
+done-when. The client's operator builds it. The agent then reads the screenshots
 and exports against the spec. A tool the app gives it for sending is
 `message_send` (signed campaign, named customers, consent read per
 customer); it is not a platform builder.
@@ -168,5 +188,5 @@ timestamp.
 - A spec that gives screen paths that moved last month.
 - No evidence step, so the agent signs off what it never saw.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

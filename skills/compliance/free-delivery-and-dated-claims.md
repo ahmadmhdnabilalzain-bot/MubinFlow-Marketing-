@@ -40,10 +40,10 @@ the consumer protection file [S11].
   how long a dated stamp may run. The rules below come from the
   misleading-advertising test applied to these claims, and are tagged
   [judgment]. The 2026 amendment to Decision 66/2023 was not readable
-  [S13]; have counsel confirm article numbers.
+  [S13]; hold article numbers until the client's lawyer confirms in writing.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.
 
 ## 2. "Free" claims: the conditions and where they sit
 
@@ -146,9 +146,7 @@ A time limit or a stock line is a claim about the terms of the offer.
 Keep it true: the end date is real and the offer ends then; a timer
 never restarts; a "few left" line has a stock figure behind it; a
 "was" price was actually charged, with dates on file. The UAE basis is
-the misleading-advertising test above [S11][S12]; UK rulings on
-restarting timers and low-stock bars are a useful yardstick, not UAE
-law [S167][S168]. The format-level screen is in
+the misleading-advertising test above [S11][S12]. The format-level screen is in
 [Meta formats](platform-ad-policies-meta-formats.md).
 
 ## 4. Dated stamps and freshness dates
@@ -187,7 +185,7 @@ How long the advert may run [judgment]:
    remembering.
 3. A live "made today" ad is rebuilt each day or removed at close.
 4. Ads showing a date are not left running over a weekend or a holiday
-   without a person confirming stock for that period.
+   without the client confirming stock for that period.
 
 Evidence the client holds: the roast or production log with batch id,
 date, quantity; the dispatch record linking an order to a batch; the
@@ -212,7 +210,7 @@ and English versions carry the same date.
 - A creator's reel shows an old bag with a date the client no longer
   roasts.
 
-## 6. Stop and ask a person when
+## 6. Hold the item and ask the client in writing when
 
 - The client cannot produce the delivery log or the roast log.
 - The offer is a conditional free gift or free service and the permit
@@ -239,7 +237,8 @@ Rimal Roastery's TikTok ad: a bag stamped "Roasted 12 Dec", the line
    "Roasted to order" and the line "Roasted within five days of
    delivery", which the roast log supports. The stamped version runs for
    five days, with an end date set.
-4. Layla signs the offer; Omar signs the evidence; a person releases.
+4. Layla signs the offer; Omar signs the evidence; the client
+   releases (release level, LEDGER 4a).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

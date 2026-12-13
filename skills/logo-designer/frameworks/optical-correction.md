@@ -11,11 +11,11 @@ keep a record of each change so it can be undone.
 
 ## How
 
-Tool steps in `packages/vector-kit` (names follow the VK1 brief;
-confirm in the package index): `overshoot` for round and pointed
-forms, `strokeCompensation` for thin weights, `inkTrap` for corners,
-`visualCentre` for balance. Each takes a path and returns a path plus a
-record of what moved.
+Tool steps in `packages/vector-kit` (names as exported):
+`overshoot` and `applyOvershoot` for round and pointed forms,
+`compensatedStroke` for thin weights, `inkTraps` for sharp corners,
+`visualCentre` and `centreVisually` for balance. Keep your own record
+of what moved; the functions do not write one.
 
 1. Overshoot. A round or pointed shape that sits on the same line as a
    flat one looks smaller, so it is drawn a little past the line. In

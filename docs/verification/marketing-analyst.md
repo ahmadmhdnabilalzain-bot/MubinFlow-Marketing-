@@ -1,10 +1,11 @@
 # Verification note: marketing-analyst pack
 
 ## What was built
-Role pack `skills/marketing-analyst/`: router, 12 playbooks, 15
-frameworks, 4 templates, 4 examples, 2 checklists, `uae.md`,
-`tools.md`, `sources.md` (80 sources). Evals in
-`evals/marketing-analyst/`: 11 scenarios and a rubric.
+Role pack `skills/marketing-analyst/`, as it stands after round 58:
+router, 15 playbooks, 26 frameworks, 6 templates, 6 examples, 4
+checklists, `uae.md`, `tools.md`, `sources.md` (95 sources). Evals in
+`evals/marketing-analyst/`: questions and scenarios in four files each,
+with a rubric for each set.
 
 ## Coverage map
 - Measurement plan, tracking audit, collect and join, dashboard,
@@ -35,8 +36,8 @@ See the commit for results of `validate-pack` and `check-lines`.
 ## What remains
 - Facts tagged `[unverified]` were not confirmed on an opened page
   (2026 Eid al-Adha date, TikTok limits, Search Console window,
-  click-to-WhatsApp reporting and similar). A reviewer should re-check
-  them.
+  click-to-WhatsApp reporting and similar). They are re-checked against an
+  opened page by the next automated source pass.
 - Platform limits change; the files carry a Verified date.
 - `sources.md` exceeds the old 300-line limit by design (80 sources).
 - Review pass: worked numbers recomputed by script; source ids
@@ -94,3 +95,25 @@ tracker cost quotes; whether an award scheme accepts indexed figures.
   (ads.tiktok.com/help article URLs returned "no longer exists").
 - Out of this brief's list, left as they were: TikTok reporting API,
   Apple tracking permission, Search Console 16 months.
+
+## Finishing pass (round 58)
+
+Checked by automated readers: `node tools/validate-pack.mjs`, link and
+router scripts, `node tools/check-lines.mjs`.
+
+- Router: all 60 files other than `SKILL.md` are linked from it; no
+  link in the pack is dead. No file was removed: no file is covered by
+  a newer judgement file in the pack.
+- Sources: every source id in `sources.md` is cited by a file; none
+  was removed.
+- Matrix: `docs/standards/skill-matrix-marketing-analyst.md` is
+  version 2. Each row has a Taught in field; rows M17 to M20 (brand
+  measurement and the effectiveness case, personal data and consent,
+  models inside analysis, sizing and list health) cover what the pack
+  teaches and no row did. No state of M01 to M16 changed; no new run.
+- Still `[unverified]`: the items listed above, unchanged.
+- Round 60 (decision 4er): person lines reworded. Readers are now
+  `packages/reader-panel`, `packages/arabic-check`, `packages/listening`
+  and `packages/watch`. Tag, query and domain access is the client's;
+  releases are the client's (release level, LEDGER 4a). M17 to M20 stay
+  not built: knowledge only, no fixture.

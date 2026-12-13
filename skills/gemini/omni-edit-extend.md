@@ -58,8 +58,8 @@ drift. Re-run the check on every turn, because drift accumulates.
 - Upload and edit of images with some recognisable people is not
   supported; images with minors are unsupported in the EEA, Switzerland
   and the UK [S1].
-- A real person's likeness is the client's and the person's decision:
-  waits for a person's release (`terms-and-rights.md`).
+- A real person's likeness is the client's and the person's decision: waits for
+  the client's release (release level, LEDGER 4a) (`terms-and-rights.md`).
 
 ## Long films
 

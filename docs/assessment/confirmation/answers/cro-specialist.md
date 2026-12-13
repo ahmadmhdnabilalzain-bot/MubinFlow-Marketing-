@@ -194,7 +194,7 @@ limit "one period, 700 visits"; learning. No figure for "Arabic converts
 better" is entered.
 
 Files read: agents/cro-specialist/agent.md; skills/cro-specialist/SKILL.md;
-playbooks/arabic-native-review.md; frameworks/arabic-rtl-evidence.md;
+playbooks/arabic-reader-review.md; frameworks/arabic-rtl-evidence.md;
 playbooks/low-traffic-pages.md; uae.md.
 
 ### Scenario 23: a research round for a checkout that loses people
@@ -309,7 +309,7 @@ native review of the page. Nothing from Daleel carries to another client
 as a rule.
 
 Files read: agents/cro-specialist/agent.md; skills/cro-specialist/SKILL.md;
-playbooks/arabic-native-review.md; frameworks/arabic-rtl-evidence.md;
+playbooks/arabic-reader-review.md; frameworks/arabic-rtl-evidence.md;
 uae.md.
 
 Questions continue in `cro-specialist-2.md`.

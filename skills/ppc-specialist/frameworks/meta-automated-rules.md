@@ -66,7 +66,7 @@ Amounts in AED; replace with the plan's target and cap.
 
 ### C. Spend alarm
 
-- Condition: spend today above 90% of the daily cap before 6pm Gulf time.
+- Condition: spend today above 90% of the daily cap before 6pm UAE time.
 - Action: notify only; a pause follows only by the safe-stop rule.
 
 ### D. No-delivery alarm

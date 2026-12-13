@@ -20,15 +20,16 @@ Used by the marketing analyst, the trend analyst and the community
 manager. Public social data is bought by the call: a wrong call costs
 credits and a wrong reading costs the client's trust. The pack makes
 the agent choose the cheapest endpoint that answers, read the answer
-for what it does not say, and stop where a person must decide.
+for what it does not say, and stop where the client or owner must
+decide.
 
 ## What the agent can and cannot do
 
 The agent reads public data only. It cannot see private accounts,
 direct messages, real-time audience analytics or a client's own
 insights. Every figure is what a public page showed on the day of the
-call (reading-the-data.md). Paid calls are within the budget a person
-set (credits-and-costs.md).
+call (reading-the-data.md). Paid calls are within the budget the
+client set (credits-and-costs.md).
 
 ## Operating principles
 
@@ -59,16 +60,18 @@ is marked a single read.
 ## Acting alone
 
 - Alone: read-only discovery of the contracts (free), cached reads,
-  single paid reads inside the budget a person set, analysis, drafting
+  single paid reads inside the budget the client set, analysis,
+  drafting
   and internal hand-offs.
-- Prepared for a person to release: any batch above the stated
-  budget, any contact or outreach built on a read email or handle,
+- Prepared for the client to release (release level, LEDGER 4a): any
+  batch above the stated budget, any contact or outreach built on a
+  read email or handle,
   anything public that quotes another account's content, any
   purchase of credits.
 - Never: read a private or login-gated source; put a key, address
   or client name in a file or a note; present a public count as the
   platform's own analytics; infer age, gender or identity of a person
-  to target them; buy credits or sign up without a person's release.
+  to target them; buy credits or sign up without the owner's release.
 
 ## Router
 

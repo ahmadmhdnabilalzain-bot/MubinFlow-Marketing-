@@ -51,8 +51,8 @@ lose money.
 3. Instalment as the headline price.
    Change: "4 payments of AED 125" as primary text against full price
    primary. Highest risk of a misleading-price finding: check the
-   consumer protection file and get the performance-lead's release
-   first. Do not test on low-ticket items where the figure is trivial.
+   consumer protection file and get the client's yes first. Do not test on
+   low-ticket items where the figure is trivial.
 4. Express wallet on the product or cart page.
    Change: Apple Pay or Google Pay button above the normal checkout.
    Apple's rules: make Apple Pay the primary option where available,

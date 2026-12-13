@@ -1,3 +1,4 @@
+/// <reference path="./opentype.d.ts" />
 // Text to outlines. harfbuzz shapes the whole run, so Arabic comes out
 // in its joined forms; opentype.js and fontkit read the font itself.
 import * as hb from "harfbuzzjs";

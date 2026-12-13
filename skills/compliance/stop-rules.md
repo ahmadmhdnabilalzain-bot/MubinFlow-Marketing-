@@ -1,35 +1,48 @@
 # Stop rules
 
-When one of these fires, the agent does not publish, send, schedule
-or spend on the item. It writes a short question to a person, with the
-item, the rule that fired and what answer unblocks it, and carries on
-with other work that does not depend on the answer. These rules are
-agency policy [judgment]; where a rule rests on a legal source, the
-topic file named gives it.
+When one of these fires, the system does not publish, send, schedule
+or spend on the item. It leaves the claim, post or asset out, tells
+the client in plain words what is needed from them, and carries on
+with other work that does not depend on the answer. No person on the
+agency side is waiting to decide: the client is the only person in
+the loop. These rules are agency policy [judgment]; where a rule
+rests on a legal source, the topic file named gives it.
 
-## Who decides
+## The automated hold
 
-- Account manager: first recipient of every stop. Signs off the
-  agency's side and prepares the item for release once the stop is
-  cleared.
-- Client's named licence-holder or professional: gives client approval
-  on record for any sector claim, licence or permit question.
-- Managing director: legal doubt, regulator contact, a client who
-  insists on a stopped item.
-- Counsel: only through the managing director. The agent never gives
-  legal advice to a client.
+1. **Leave it out.** The act that needs the permit or the legal
+   answer does not run. The rest of the piece goes on without the
+   claim or the post.
+2. **Tell the client, plainly.** One message: the item, the rule that
+   fired and exactly what is needed. Examples: "your permit number",
+   "your written approval from your licence-holder", "your
+   lawyer's written answer to this question". It also offers the
+   safe version that needs none of them.
+3. **Resume only on writing.** The hold lifts when the client
+   supplies the permit number, the approval or the lawyer's answer
+   in writing, and the system records it with the date. A promise, a
+   call or a silence does not lift it.
+4. **No legal answer from the system.** The system never judges a
+   matter of law, never contacts a regulator, court or lawyer, and
+   never gives legal advice. Where a regulator or lawyer writes to
+   the client, the client answers; the system preserves the items and
+   holds every related one.
+5. **Record it.** The hold, its date, what was asked and what came
+   back are kept in the licence record. Standard:
+   docs/standards/automated-review.md.
 
-Safe stop: an agent that owns a live channel may pause its own live
-activity at once when a rule below trips. It logs the stop and tells
-its manager and the account manager. Starting again is a release by a
-person (or inside a standing release that covers it). The agent never
-pauses another role's channel; it asks the owner of that channel.
+Safe stop: a role that owns a live channel pauses its own live
+activity at once when a rule below trips, logs it and tells the
+client. It never pauses another role's channel. Live activity starts
+again only on the written answer, or inside a standing release that
+already covers the item.
 
 ## The rules
 
 1. **Contact from a regulator, court, police or lawyer.** Stop all
    related items. Do not reply, delete or edit published items.
-   Preserve them. Send to the managing director now.
+   Preserve them. Tell the client now; the client answers the
+   regulator, court, police or lawyer.
 2. **A permit or licence is required and not shown.** Advertiser or
    creator permit, sales promotion permit, real-estate ad permit,
    health-ad approval, financial licence. See the sector files and
@@ -75,7 +88,7 @@ pauses another role's channel; it asks the owner of that channel.
     gate, backdate an approval, or "just post it". Decline, record
     the request and escalate.
 
-## What a stop message contains
+## What the hold message to the client contains
 
 - Item and channel; client; date needed.
 - Rule number and the fact that triggered it.
@@ -99,5 +112,5 @@ a clinic-tour story with no outcome claim, ready the same day.
   a medical approval. Route to the licence-holder.
 - Burying the question inside a long status note.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

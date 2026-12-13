@@ -92,7 +92,8 @@ do you say?
 
 Expected answer: Public figures may be stored 30 days at most; a year of stored
 counts is outside the policy as read; counts are rounded to three significant
-figures; ask the lead and counsel.
+figures; ask the lead; the client takes the policy question to its
+own counsel.
 File: `youtube-terms-errors.md`
 
 ### Q49

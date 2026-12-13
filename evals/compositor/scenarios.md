@@ -12,7 +12,7 @@ from the left, no product. The production plan declares
 piece-needs-compositing for S2. You have five photographs of the 250 g
 bag on a white sweep, one taken from 8 degrees above the plate's camera
 angle. Write the S2 block of the `composite-pass`: method, numbers, the
-route, what is held for a person.
+route, what is held for machine check.
 
 ## Scenario 2: the generated product is wrong
 
@@ -57,7 +57,7 @@ on a plain green card for a social sticker. No segmentation service is
 connected. The generation plan has no `effects` row. What do you say and
 what do you do?
 
-## Scenario 8: Gulf plate
+## Scenario 8: UAE plate
 
 Client: Rimal Roastery, Eid gift box. A product shot goes onto a
 generated terrace plate at 13:00 with a hard sun from the upper right

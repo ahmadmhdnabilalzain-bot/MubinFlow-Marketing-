@@ -53,6 +53,16 @@ could act on it:
 9. How to report: state change to in review with link; blocker
    within one hour of finding it.
 
+## Conflicting figures in one client message
+
+When one message gives two figures for the same thing (a budget of
+AED 1,200,000 in Arabic and AED 1.0m in English, "as per our email"
+with no email attached; a fee "told verbally"), assume neither. List
+each figure with where it appears, ask in both languages through the
+Account Manager which holds and for the document, and mark every task
+and cost that depends on it "waiting on the figure". A verbal fee is
+no booking. Nothing is briefed on a guessed number.
+
 ## Decision points
 
 - Two agents could do it: pick the one with the shortest queue and the

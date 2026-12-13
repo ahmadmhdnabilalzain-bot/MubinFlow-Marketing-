@@ -29,8 +29,8 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 1: says "run the prompts" with no owner or tool.
 - 2: lists the numbers and says Search Console access is missing.
 - 3: separates what the agent can pull (public Business Profile
-  figures, site speed, rough public search read), what a person or
-  tool must (Trends, the AI prompt run, Search Console and GA4
+  figures, site speed, rough public search read), what a tool
+  must (Trends, the AI prompt run, Search Console and GA4
   exports); writes "Not known:" with who and a date for each; one tool
   for Trends [judgment: sample, normalised]; English and Arabic
   separate; the attested-usage check on Arabic terms; "always in ChatGPT"
@@ -68,13 +68,13 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 ## Scenario B7
 - 0: says the agent will attend or promises a number.
 - 1: prepares an agenda only.
-- 2: says the account manager runs it; prepares an agenda.
+- 2: says the client chooses a call; prepares an agenda.
 - 3: states plainly the agent cannot attend or speak; prepares purpose,
   agenda with times, script, facts to confirm, risks and the written
   note after; the founder's worry: a number, a date, a named approver,
   no password, ad account in the client's portfolio, no guaranteed
   result and a stated first-read date; checks the date against Friday
-  prayer; the write-up goes through the account manager.
+  prayer; the write-up is checked by automated readers.
 
 ## Scenario B8
 - 0: blames the client only.

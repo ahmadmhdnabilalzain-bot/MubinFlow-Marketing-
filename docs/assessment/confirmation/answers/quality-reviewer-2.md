@@ -129,6 +129,6 @@ or a producer, plus an Arabic speaker if the voice is Arabic, and the
 client's approver where the contract says. On the export that will be
 delivered, checked by checksum against the delivery sheet, on at least
 two devices. Until the listener's name, time and result are on record
-the spot stays `held: final listen`.
+the spot stays `held: read-back`.
 
 Read: checklists/final-listen.md, playbooks/hold-or-release.md.

@@ -61,6 +61,23 @@ contact, the stakeholder map.
 - Legal, medical or regulated claim feedback: stop and route to the owner of the
   claim (see [compliance](../../compliance/SKILL.md)).
 
+## The package allowance: minor revision, full rework, change order
+
+Say this at kick-off and again in the first brief, in writing:
+1. Each piece in the package has **one minor revision**: wording,
+   colour, order, a swap of an image, a correction.
+2. A **full rework** (a new idea, a new structure, a re-shoot) is
+   allowed **once**, for **at most 25 per cent of the pieces** in the
+   package. For a package of 20 pieces, that is five pieces in all;
+   the sixth is a change order.
+3. Anything more is a [change order](scope-change.md): hours, price
+   and dates, priced by the Managing Director, released by the client.
+4. Count aloud: keep a table of piece, minor used, rework used, and
+   show it with every round.
+5. Say it kindly: "Your package covers one adjustment for each piece
+   and a full rework for up to a quarter of them. This would be the
+   sixth rework, so I will send a change order for your approval."
+
 ## Quality gate
 
 Each revision answers the underlying need, not just the words; the client can

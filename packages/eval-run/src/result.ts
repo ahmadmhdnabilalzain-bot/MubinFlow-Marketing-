@@ -12,7 +12,7 @@ export type Settled = { id: string; a: number | "not-shown";
 export type RunResult = { answer: Answered; judgings: Judging[];
   lines: Settled[]; level: number | null };
 
-export type ScenarioResult = { number: number; title: string;
+export type ScenarioResult = { id: string; title: string;
   runs: RunResult[] };
 
 export type Totals = { calls: number; costMicros: number;
@@ -21,7 +21,7 @@ export type Totals = { calls: number; costMicros: number;
 
 export type ResultFile = {
   format: "marketing-eval-result/1"; pack: string; agent: string;
-  at: string; n: number; unrated: number[]; judgeModels: string[];
+  at: string; n: number; unrated: string[]; judgeModels: string[];
   agentModel: string;
   scenarios: ScenarioResult[]; totals: Totals;
   stopped?: { reason: string; left: string[] };

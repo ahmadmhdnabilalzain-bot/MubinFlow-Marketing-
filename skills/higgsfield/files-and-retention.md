@@ -80,7 +80,7 @@ x 1,035, y 0, 1,080 x 1,350. A log without pixel values is not a log.
    3600` and delete after download. The product's adapter already
    sends 3600 (adapter.md).
 3. Never upload a person's photo unless the client has cleared it for
-   generation (compliance pack, consent) and a person released it.
+   generation (compliance pack, consent) and the client released it.
 4. Webhook retries stop once data is deleted; with short retention
    keep polling as the fallback [S19][S20].
 5. Log the `request_id`, endpoint, cost and the stored file hash; the

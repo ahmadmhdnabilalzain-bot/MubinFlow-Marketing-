@@ -64,7 +64,8 @@ code received on (date); authorised until (date); paid use in the
 contract (yes or no); campaign it runs in; who revoked or let it lapse
 and when. Done when every live ad has a row with an end date later
 than its flight, and a diary item two working days before each end
-date (a person confirms the extension).
+date. An extension not in writing is not confirmed: the post comes
+down at the end date (the safe default).
 
 ### Before the post runs as an ad
 
@@ -96,7 +97,7 @@ languages).
   end-card buttons mirror; keep numbers and Latin brand names in
   their direction and check them by eye (see
   [captions.md](captions.md)).
-- **Register**: Modern Standard Arabic suited to the Gulf unless the concept
+- **Register**: Modern Standard Arabic suited to the UAE unless the concept
   calls for Khaleeji dialect; each line passes the gulf-reader's attested-usage
   check (`../gulf-reader/frameworks/attested-usage.md`). A creator's own dialect
   is a strength, not an error to fix.
@@ -112,7 +113,7 @@ languages).
 
 Worked example, Sahaab Skin Clinic (fictional): a concept on first
 visits for acne. Arabic version: a woman in her thirties talks to
-camera in a clear Gulf register ("بشرتك تستحق خطة واضحة" - your skin
+camera in a clear UAE register ("بشرتك تستحق خطة واضحة" - your skin
 deserves a clear plan), on-screen text mirrored, and the doctor's
 sign-off logged before release. English version: a different
 structure, a short Q and A with the clinic's nurse. Each is reviewed

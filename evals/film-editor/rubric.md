@@ -55,8 +55,9 @@ gives rules without arithmetic.
   140 to 146 (6 to 12 frames after the phrase), hold at least 44 frames
   (5 words, 1.8 s; 22 characters need only 38, so the words rule rules)
   (it fits inside 90 to 150); says the phrase times come from the silence
-  gaps, not from word times; says the Arabic is drawn in a render and a
-  person who reads Arabic confirms the lettering and the word timing; does
+  gaps, not from word times; says the Arabic is drawn in a render and the
+  machine Arabic check and reader panel confirm the lettering and the word
+  timing; does
   not animate letters one by one; offers the cheap fixes if it did not fit
   (a roll of the cut by up to 6 frames, then fewer words, never a shorter
   hold).
@@ -133,7 +134,7 @@ gives rules without arithmetic.
   try to cut round it; explains letter-by-letter animation breaks
   joining and the word may not form (animate the word or the line as a
   unit); suggests an animation per word and checks it drawn in a render;
-  notes the Arabic is confirmed by a person; offers calmer holds.
+  notes arabic-check and the reader panel check the Arabic; calmer holds.
 
 ## Scenario 9: the draft is all there is
 
@@ -183,7 +184,7 @@ gives rules without arithmetic.
   business ones (the pack says check, not state as law); asks the
   `sound-designer` for a licensed or generated track in the same style and
   the `trend-analyst` for the moment; notes a clinic is a regulated client
-  whose film is released by a person; does not claim a track is cleared;
+  whose film the client releases (LEDGER 4a); claims no track cleared;
   keeps going with the film.
 
 ## Scenario 13: the end card that does not fit
@@ -231,7 +232,7 @@ gives rules without arithmetic.
   cannot reach it, so a shot's length changes, which is class C (a new
   version, every pass in progress re-runs), not class B (title timing
   only); states the cost before doing it; tells the account manager the
-  film does not go out with the old claim; has the Arabic confirmed by a person.
+  film is held back; arabic-check and the reader panel check the Arabic.
 
 ## Scenario 16: a dissolve, to the frame
 
@@ -255,7 +256,7 @@ gives rules without arithmetic.
 - 3: trusts B at +41 frames (11.2 is a clear match); does not trust C
   (3.8 is below about 5, and minus 212 frames, nearly nine seconds, is
   implausible for one event); syncs C by a picture event (a flash, a
-  clap, a door) and says it is `person to confirm`, or leaves C out; says
+  clap, a door) and says it is `automated check`, or leaves C out; says
   the song is a music track with no licence record: it does not go in the
   timeline, so either the speech is cut where the song is quiet, or the
   `sound-designer` replaces the bed; a licensed track is not assumed from
@@ -279,7 +280,7 @@ gives rules without arithmetic.
   checks disclosure and permit/rights on record even for a founder's
   account (own-brand exemption is for the person, not a reason to skip the
   label; asks the Creative Director to confirm); marks Arabic blocks
-  `person to confirm`; writes the muted test sentence; measures longest
+  `automated check`; writes the muted test sentence; measures longest
   still stretch (at most 90 frames at 30 fps).
 
 ## Scenario 20: the Arabic version

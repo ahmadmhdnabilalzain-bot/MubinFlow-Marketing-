@@ -50,6 +50,16 @@ Rules:
   strategist decides.
 - Mark each claim `stated`, `observed` or `assumed`.
 
+## Followers and reach: record, do not read
+
+A follower count for the client or a rival is an observed fact with a
+date and a source (the profile, on the day it was read). Write it as
+a row: account, platform, count, date. Never write it as a gap to
+close or a target: followers say little about customers, and the
+strategist decides what, if anything, the difference means. Method:
+read both counts on one day, record both with the date, add no
+subtraction and no ratio.
+
 ## What to record for the strategist
 
 A short table of competitors; the two or three customer stories; the

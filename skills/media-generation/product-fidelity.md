@@ -91,7 +91,7 @@ viewer's report on fidelity in motion (judging.md).
 - Print and label: legible and identical where the samples show it; a
   soft or shifted label is a fail.
 - The viewer is sure the product stays true while it moves; unsure or
-  absent holds the piece for a person.
+  absent holds the piece until the viewer is sure.
 - Frames between samples are not proved by the samples: say so.
 
 ## Failure modes

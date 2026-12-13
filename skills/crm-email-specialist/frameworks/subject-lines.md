@@ -29,6 +29,48 @@ test variable, not a rule.
    effect is small now, but they annoy readers. [judgment]
 8. Personalise with a first name only when the field is clean.
 
+## Arabic subjects and replies: a quality guide
+
+Arabic copy is a separate build by a native writer, requested from
+`copy-deliverable`; the agent never machine-translates and does not
+write copy it cannot check. A reply to a client in Arabic is held to
+the same bar.
+
+The rule when a task asks for Arabic anyway (subject lines, a reply,
+a message): the agent may write a draft in natural Arabic, and marks
+it at the top "draft for the Arabic editor, not for release". The
+draft is never sent, scheduled or given to the client as final
+unread; it goes to the Arabic editor, and the client's authorised user
+releases. No line says anyone has checked it until a dated line from
+the editor exists. The English reply to the client always states which
+Arabic is draft. The samples below are drafts of this kind.
+- Write to be read: a natural sentence in clear standard Arabic
+  with Gulf courtesy, not an English sentence in Arabic words.
+- Key noun and date first; the deadline in the first words.
+- One numeral system through the message; choose the form by
+  [digits and bidi](../../uae-market/digits-and-bidi.md) and the client style.
+- Arabic punctuation (، ؟ ؛); a Latin brand name or code goes at the
+  end or in its own left-to-right span.
+- Gender-neutral plural address ("اطلبوا") unless gender is stored.
+- No false countdown: the date is a real date; "last chance" appears
+  once, on the real last day.
+- Preheader adds one fact and is not the subject again.
+
+Cut-off email, Sadaf Oud (fictional), for the UAE deadline Wednesday
+3 March. Arabic lines are drafts for the Arabic editor, not for release:
+- AR 1: "اطلبوا قبل الأربعاء 3 مارس لتصلكم عطوركم قبل العيد" /
+  "مجموعة عطور العيد جاهزة للطلب"
+- AR 2: "آخر موعد لطلبات الإمارات: الأربعاء 3 مارس" /
+  "اطلبوا الآن ليصلكم عطركم في الوقت"
+- AR 3: "هل عطركم جاهز؟ الطلبات تغلق الأربعاء" /
+  "بعد هذا التاريخ قد لا تصل قبل العيد"
+- EN 1: "Order by Wednesday 3 March for delivery before Eid" /
+  "The Eid collection is ready to order"
+- EN 2: "Eid oud: the UAE cut-off is this Wednesday" /
+  "Order now so it arrives in time"
+- EN 3: "Is your Eid oud sorted? Orders close Wednesday" /
+  "After that, delivery may miss Eid; dates are an estimate"
+
 ## Testing
 
 Test subjects on clicks, not opens (see

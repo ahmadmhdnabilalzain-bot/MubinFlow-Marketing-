@@ -28,7 +28,7 @@ asset.
 - [ ] Reserved clean space is empty.
 - [ ] Light and style match the plan's sentence and the series.
 - [ ] Viewer: `artefacts`, `product-true`, `words-on-screen-readable`
-  cited or `held for a person`.
+  cited or `held for machine check`.
 
 ## Film
 - [ ] Difference scores show no unexplained jump; unasked cuts and
@@ -42,7 +42,8 @@ asset.
 - [ ] No clipped samples; true peak noted against the plan's ceiling
   (over it without clipping is a note for the mix); ends clean.
 - [ ] Voice: transcript equals the script as strings, or the
-  difference is resolved by the viewer or a person.
+  difference is resolved by the viewer or the audio read-back
+  (`audio-check`).
 - [ ] Voice length within 5 per cent of the slot.
 - [ ] Names and prices said right (`names-and-prices-said`).
 - [ ] Music: mood and tempo as planned; licence recorded; every layer

@@ -14,7 +14,7 @@ see [uae-market media](../uae-market/SKILL.md).
   grocer sites and in-store screens, delivery apps).
 - Premium or business audience: airports, business-district screens,
   press, podcasts.
-- Arabic-first or Gulf-wide video reach: MBC Shahid and YouTube on the
+- Arabic-first video reach: MBC Shahid and YouTube on the
   living-room screen.
 - Local trade area, small budget: lampposts, mall screens, community
   radio stations, sponsored listings. Anything above AED 150,000 for
@@ -29,7 +29,8 @@ see [uae-market media](../uae-market/SKILL.md).
   Outdoor, Hills Advertising [S6][S29][S24].
 - Airports: concession holders sell space. One reseller lists media in
   Zayed International Airport [S17]. Which holder runs each airport is
-  `[unverified]`: confirm in writing before quoting.
+  `[unverified]`: not confirmed until the seller's written reply or
+  the client's own material says so; leave it out of any quote.
 - Digital networks in Metro, retail and destinations: Hypermedia
   describes about 2,000 screens in the UAE [S9].
 - Radio: ARN sells nine stations in six languages [S18].
@@ -57,7 +58,8 @@ These bands are agency rules of thumb, not published figures.
 - Strategist: choose routes and the control design.
 - Performance lead and PPC specialist: price, build the buy sheet,
   and run measurement; they never place the order.
-- A person: signs and pays; compliance reviews creative first.
+- The client: releases, signs and pays (release level, LEDGER 4a);
+  the compliance agent reviews creative first.
 
 ## When the standard move is wrong
 
@@ -68,5 +70,5 @@ These bands are agency rules of thumb, not published figures.
 - A campaign is short (under two weeks): outdoor lead time for
   permits and content approval may use the whole window.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

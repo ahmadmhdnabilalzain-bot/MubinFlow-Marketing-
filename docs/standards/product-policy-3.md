@@ -138,12 +138,6 @@ Agent: marketing-analyst. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none. Person: none.
 
-#### `send-monthly-client-report`
-Send the monthly client report
-Agent: marketing-analyst. Kind: shown-to-client. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
-
 #### `share-live-dashboard-with-client`
 Give the client a live dashboard link
 Agent: marketing-analyst. Kind: shown-to-client. In product: yes.
@@ -173,6 +167,12 @@ Cells: level 0 person, level 1 person, level 2 standing.
 Standing release: template-reexport-rules. Person: client.
 
 ### community-manager
+
+#### `pause-own-replies`
+Pause own replies and moderation when a stop rule trips
+Agent: community-manager. Kind: protective. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
 
 #### `send-reply-in-listed-classes`
 Send a reply of a listed class
@@ -245,7 +245,7 @@ Must state: platforms, campaigns, limits, owner, end date.
 #### `maintenance-mandate`
 Maintenance mandate for a site.
 Agent: web-developer. In product: yes.
-Based on: none. From level 2.
+Based on: seo-change-set. From level 2.
 Must state: sites, listed fixes, limits, owner, end date.
 
 #### `routine-client-updates`
@@ -263,7 +263,7 @@ Must state: named freelancers, rate, monthly hour limit, owner, end date.
 #### `test-programme`
 Test programme.
 Agent: cro-specialist. In product: yes.
-Based on: experiment-plan. From level 2.
+Based on: landing-page-spec. From level 2.
 Must state: named pages, traffic share, guardrails, owner, end date.
 
 #### `research-pull-rules`

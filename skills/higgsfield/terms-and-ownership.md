@@ -81,7 +81,7 @@ file carries a mark. Source terms: last updated 2026-10-23 [S25].
 - Reselling or hosting the service itself is barred; selling the
   outputs is not [S30].
 
-## Finding, 2026-12-10: two readings to put to the owner
+## Finding, 2026-12-10: two readings to put to the owner (a business decision)
 
 Higgsfield's own pages differ on two points. Each quote is under 25
 words and cites its page.
@@ -120,7 +120,8 @@ request, an edit or a layer split:
 1. Who made it, and is there a written licence or release that
    covers AI processing and the use planned (ad, print, web)?
    A photographer's file is licensed for named uses only [judgment].
-2. Is a person in it, and is there a signed release for this use?
+2. Is a person in it, and is there a release, signed by that person, for this
+   use?
 3. Is the badge or seal a third party's mark (an authority, an
    award, a partner)? Only the holder's written permission lets it
    be placed or altered; never redraw one from memory.

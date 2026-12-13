@@ -25,8 +25,10 @@ For each kind of terms (refund, returns, delivery, warranty):
    allowed, slowest delivery in days, when delivery is free, months
    of warranty.
 
-Terms older than a year go to a person to re-read. A terms record
-with no source or date is no evidence.
+Terms older than a year are not confirmed: re-read them from the
+client's live page or document, and until then make no claim from
+them (the safe default). A terms record with no source or date is no
+evidence and is treated as not confirmed.
 
 ## What the gates do
 

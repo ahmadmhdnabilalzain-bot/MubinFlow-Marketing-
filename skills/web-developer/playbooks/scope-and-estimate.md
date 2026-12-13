@@ -1,6 +1,13 @@
 # Playbook: scope, estimate and prioritise a web project
 
-Verified: 2026-12-10
+Decision rule: estimate in hours as a range, show the base and each
+overhead, and leave price to the operations-manager.
+
+Map: sizing from "A sizing scale"; overheads and contingency from step
+5 and "Contingency base and price against cost"; a fixed launch date
+from "A flagship build calendar"; changes from "Change requests".
+
+Verified: 2026-12-13
 
 **Trigger**: a client asks for a site, a redesign, a new section or a
 store; a change request arrives; a deadline is set before scope.
@@ -29,7 +36,8 @@ contracts and deadlines are the operations-manager's and the owner's.
 5. **Add the overheads:** meetings and reviews 15 to 20%, QA and
    fixes 20 to 25%, project management 10 to 15%, contingency 15 to
    25% (the higher end when access, content or approvals are
-   uncertain). [judgment]
+   uncertain). [judgment] Each percentage is of the sized build
+   hours; see "Contingency base and price against cost" below.
 6. **State assumptions** (access ready, copy final, two review rounds,
    no new integrations) and what a change costs.
 7. **Find the bottlenecks** (below) and the date by which each must be
@@ -53,6 +61,73 @@ All are starting ranges to adjust with the team's own history.
 - Accessibility remediation of a 5-page site: 16 to 40.
 - Migration with redirects (under 100 URLs): 20 to 40.
 Record actual hours against each at closing; adjust the scale yearly.
+
+## A flagship build calendar with a gate day
+
+Use when a launch date is fixed and the page carries a heavy scene.
+Method: count working days back from launch, put one gate day where
+the scene must pass its phone budget or fall back, and keep the last
+five working days for QA and release. [judgment]
+
+1. Count working days (Monday to Friday, less client holidays) from
+   the start to launch. Write the number and the day names.
+2. Place the gate at least 5 working days before launch.
+3. Before the gate: materials triage, beat table, tokens, both
+   languages' copy, the page without the scene, the island.
+4. At the gate, measure on a mid phone and a throttled profile. Pass:
+   the scene's budget holds. Fail: the poster and loop ship, the scene
+   goes to a later release, and the client is told that day.
+5. After the gate: QA, access, tracking and consent, content freeze,
+   rollback owner, release.
+
+Invented example: a watch house, launch on day 24 counted from a
+Monday, so working days are days 1 to 5, 8 to 12, 15 to 19 and 22 to
+24: 18 working days.
+
+| Working days | Work |
+|---|---|
+| 1 to 2 | triage of clips, model and textures; defect notes |
+| 3 to 5 | beat table, tokens, copy in both languages |
+| 6 to 10 | page without the scene; Arabic RTL |
+| 11 to 12 | the island, lazy, with its fallbacks |
+| 13 (day 17) | gate: pass, or ship poster and loop |
+| 14 to 16 | QA at eight widths, accessibility, tracking, consent |
+| 17 | content freeze; rollback owner named |
+| 18 (day 24) | release |
+
+Check: 13 + 5 = 18; the gate leaves 5 working days. If the brief
+cannot fit, cut the scene first, never the QA.
+
+## Contingency base and price against cost
+
+Contingency covers uncertainty inside the stated scope; new scope is a
+change request. [judgment]
+
+1. **Base.** Apply every overhead percentage to the sized build hours
+   (the sum of step 4), not to each other. Write the base in the
+   estimate. Done when the sheet shows base, four overheads, total.
+2. **Where it applies.** Sized items you can describe (a template, a
+   form) carry little contingency; unknowns (content not yet written,
+   an integration with no sandbox, regulator wording) carry it. Hold
+   the hours as a reserve line, not spread through items.
+3. **Total hours** = base plus overheads. Low case uses the low end of
+   each range, high case the high end.
+4. **Cost** = total hours times the cost rate per hour, which the
+   operations-manager supplies (read the rate card that day; the
+   agent prints none).
+5. **Price against cost** [judgment]: a margin is a share of price, so
+   price = cost divided by (1 minus margin). A mark-up is a share of
+   cost; 30% mark-up is a 23% margin, not 30%. Ask which the agency
+   uses. The operations-manager sets the margin and the price; the
+   agent shows cost, low and high.
+
+Invented worked case: base 120 hours. Low case: meetings 18, QA 24,
+management 12, contingency 18, so 72 more and 192 in all. High case:
+24, 30, 18, 30, so 102 more and 222 in all. With a cost rate of AED
+100 an hour (invented to show the sum, not a rate), cost is 19,200 to
+22,200. At a 30% margin, price is cost divided by 0.7: about 27,400 to
+31,700. At a 30% mark-up it would be cost times 1.3: 24,960 to 28,860.
+The two differ, so ask which the agency means.
 
 ## The usual bottlenecks
 

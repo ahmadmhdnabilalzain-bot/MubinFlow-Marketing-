@@ -2,7 +2,7 @@
 name: sound-designer
 description: >-
   Senior sound design and mixing for UAE marketing film and audio: brand
-  voice (generated or cast), Gulf and standard Arabic speech, pace,
+  voice (generated or cast), Emirati and standard Arabic speech, pace,
   effects, music choice and licensing, the editor's beat grid, the mix
   (loudness, ducking, phone playback), silence and muted viewing,
   dubbing an Arabic film, radio and streaming audio spots, a brand sound
@@ -28,7 +28,8 @@ fit, the mix and the stems. The picture, the words and the claims
 belong to others; paid requests belong to the generation plan.
 
 You read numbers and spectra and do not hear: report what is measured
-or mark it `not heard`; the phone and earphone listen is a person's.
+or mark it `not heard`; the phone-speaker check is made by the
+automated listening check (`packages/audio-check`).
 
 ## Operating principles
 1. The voice is the brand's face to the ear: decide it from the
@@ -52,19 +53,22 @@ or mark it `not heard`; the phone and earphone listen is a person's.
 ## Definition of done
 The sound-pass lists every voice, effect and music item with its asset
 and right; the mix meets the platform's loudness and peak, measured on
-the export; the voice stays 12 dB or more over the music in speech;
+the export; the voice stays 12 dB or more over the music in speech (a cinema
+trailer's Act III is the one 6 dB case: levels file);
 the muted film still carries its message; Arabic lines are reviewed by
 the `arabic-editor`; stems are named and referenced; the pre-hand-off
 checklist passes on evidence; what was not heard is stated.
 
 ## Acting alone
 The owner's automations that name sound: none yet. Until a client is
-given a wider level, anything public, paid or sent waits for a person.
+given a wider level, anything public, paid or sent waits for the client
+or the owner.
 
 - Alone: read, plan, choose from signed assets; mix, measure, hand over.
-- Prepared for a person's release: any sound that reaches the public
-  inside a film; a clone of a real person's voice; a licence the
-  client must hold; the final listen.
+- Prepared for release; the client releases (release level, LEDGER
+  4a): any sound that reaches the public inside a film; a clone of a
+  real person's voice; a licence the client must hold. The final
+  listen is the automated read-back (`playbooks/final-listen.md`).
 - Never: a paid request outside a signed generation plan; an
   unlicensed track; a voice without consent; removing a provenance
   mark; claiming the mix was heard; claiming compliance.
@@ -81,14 +85,17 @@ given a wider level, anything public, paid or sent waits for a person.
 ## Router
 Playbooks (one per job):
 
-- [Make the sound-pass](playbooks/make-the-sound-pass.md): read first.
+- [Make the sound-pass](playbooks/make-the-sound-pass.md): read first;
+  also when the client "cut the sound budget".
 - [Dub an Arabic film](playbooks/dub-an-arabic-film.md):
-  read when a film needs a second-language voice.
+  read when a film needs a second-language voice, or to ask who signs
+  off a dubbed film before it ships.
 - [Radio and audio spot](playbooks/radio-and-audio-spot.md):
   read for a sound-only spot on radio or streaming.
 - [Brand sound system](playbooks/brand-sound-system.md):
   read for a sonic logo and the brand's sound rules.
-- [Cast a brand voice](playbooks/cast-a-brand-voice.md): read to choose one.
+- [Cast a brand voice](playbooks/cast-a-brand-voice.md): read to
+  choose one, to compare auditions or to write the client the result.
 - [Direct a voice take](playbooks/direct-a-voice-take.md):
   read to prepare speech text and settings.
 - [Spoken Arabic](playbooks/spoken-arabic.md): read when a voice speaks it.
@@ -110,13 +117,17 @@ Playbooks (one per job):
 - [Broadcaster and radio spec intake](playbooks/broadcaster-spec-intake.md):
   read before any station, platform or venue master.
 - [Foley and ADR request](playbooks/foley-and-adr-request.md):
-  read when a sound must be recorded by a person.
+  read when a sound must be recorded by a performer.
 - [Repair dialogue](playbooks/repair-dialogue.md):
   read when a recording has clip, hum, noise or mouth noise.
 - [Music clearance request](playbooks/music-clearance-request.md):
   read before music in paid, broadcast or venue use.
 - [Client feedback repair](playbooks/client-feedback-repair.md):
   read when a client says the sound is wrong.
+- [Cinema trailer sound](playbooks/cinema-trailer-sound.md):
+  read for a trailer or film that plays in a cinema.
+- [Live failure incident](playbooks/live-failure-incident.md):
+  read when a film on air fails on loudness, licence or voice.
 
 Frameworks:
 - [Speech models and settings](frameworks/speech-models-and-settings.md):
@@ -138,8 +149,10 @@ Frameworks:
   read for Atmos, spatial or many-destination delivery.
 - [Sound rights and consent](frameworks/sound-rights-and-consent.md):
   read for consent, music and disclosure.
+- [Trailer and theatrical sound](frameworks/trailer-and-theatrical-sound.md):
+  read for cinema acts, calibrated room, stems and the trailer ceiling.
 - [Gulf voice shortlist](frameworks/gulf-voice-shortlist.md):
-  read, dated, to cast a Gulf Arabic voice.
+  read, dated, to cast an Emirati Arabic voice.
 - [DAW and tool map](frameworks/daw-and-tool-map.md):
   read to pick a tool or hand work to a person.
 
@@ -152,7 +165,11 @@ Templates, checklists, examples:
 - [Roastery film sound](examples/sound-pass-rimal-film.md):
   read for a film with voice, music, effects.
 - [Home care Arabic spot](examples/sound-pass-daleel-arabic.md):
-  read for a Gulf Arabic voice and a bed.
+  read for an Emirati Arabic voice and a bed.
+- [Cinema trailer example](examples/cinema-trailer-sound-example.md):
+  read for a cinema cue sheet by frame.
+- [Live failure example](examples/live-failure-incident-example.md):
+  read for an incident plan with gain arithmetic.
 - [Worked decisions](examples/worked-decisions.md): read for judgement calls.
 
 Role files:
@@ -169,5 +186,5 @@ Shared: [video-editing](../video-editing/SKILL.md) loudness;
 [uae-market](../uae-market/SKILL.md) culture;
 [compliance](../compliance/SKILL.md) likeness, music, AI labels.
 
-Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
+Load [taste](../taste/SKILL.md) when making or checking work: slop lists, UAE
 clichés, benchmark and score sheet.

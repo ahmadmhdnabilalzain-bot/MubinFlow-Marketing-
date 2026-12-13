@@ -6,7 +6,8 @@ social media manager where they own the placement, signed off by the
 creative director. One deliverable per job; a campaign with several jobs
 is several deliverables. Fill every field; write "Not known:" and how it
 will be found, or "Not applicable:" and why, rather than leave one empty.
-A person makes every release.
+The client releases every piece (release level, LEDGER 4a); nothing
+releases itself.
 
 ```
 # Copy deliverable (`copy-deliverable`)
@@ -113,6 +114,10 @@ log (`id`) that hold its proof. No promise of reach.
   readings are used. "Not applicable: single placement" is valid.
 
 ## Self-check
+- Situation: blank brief | real voice to keep | point edit; the
+  evidence in one line.
+- Final pass (AI tells): signs found, each as where, family and
+  words; fixed, or kept with the reason; or "none found".
 - Pre-handoff checklist result: each failed item and its fix.
 
 ## Open items

@@ -65,6 +65,35 @@ cost shows as hidden hours.
   metric, the data source, the baseline, the cap and the dispute rule in writing
   first. [judgment]
 
+## Performance-fee design
+
+A performance fee pays for a result the agency does not control
+alone. Offer it only as a bonus over a floor above cost, never as
+fee at risk.
+
+1. **Floor**: the base fee covers cost to serve plus a margin (see
+   [account financials](account-financials.md)). A fee that falls
+   below cost when the metric misses is not a performance fee.
+2. **Metric the agency can move**: choose the one the work changes
+   (test drives booked, qualified leads), not the one the client's
+   sales process finishes (cars sold).
+3. **Baseline and tiers**: take the trailing average and range of the
+   metric. Example: average 410 a month, range 355 to 470. Tiers above
+   the baseline, for example 450, 520 and 600, each paying a stated
+   share of a stated bonus pool; nothing pays below the baseline.
+4. **Data owner**: the client's system of record (its CRM), read by
+   both sides monthly, with the field definitions in writing.
+5. **Dependency clause**: results the client's own process limits
+   (a call centre that misses its callback standard on 31 per cent of
+   leads) are named as a client dependency; the target is reduced or
+   the period extended while the standard is missed.
+6. **Cap and period**: a ceiling on the bonus; a six-month review;
+   a dispute route (the data owner, then the Managing Director and
+   the client's sponsor, then an agreed third party).
+7. **Mutual notice**: a fee model change comes with a notice period
+   both sides share (see [commercial basics](commercial-basics.md)).
+Never agree the structure in the room; the Managing Director prices.
+
 ## Saying no without damage
 
 1. Yes to the goal: "I understand why this matters."

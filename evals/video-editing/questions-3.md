@@ -72,7 +72,7 @@ Expected answer: Range and tags of the export (input 6) and the
 histogram floor and ceiling of an export frame against the timeline
 (input 7): range or tag mismatch first; also the player gamma difference
 (a viewing difference, not a file fault); the player's handling is
-`viewer-or-person`. [S12][S20][judgment]
+`viewer-or-check`. [S12][S20][judgment]
 File: `diagnosis-picture.md`
 
 ### Q52
@@ -87,9 +87,9 @@ File: `diagnosis-sound.md`
 ### Q53
 Where is automatic reframing in Premiere Pro, Resolve and CapCut?
 
-Expected answer: Premiere: Auto Reframe; Resolve: Smart Reframe in the
-Video Inspector (Studio); CapCut: Video > Basic > Auto reframe. A person
-checks the live application. [S31][S32][S34]
+Expected answer: Premiere: Auto Reframe; Resolve: Smart Reframe in the Video
+Inspector (Studio); CapCut: Video > Basic > Auto reframe. The live name is read
+from the application's own help. [S31][S32][S34]
 File: `tool-map.md`
 
 ### Q54
@@ -105,7 +105,7 @@ File: `tool-map.md`
 You must choose between takes and have no transcript. What do you do?
 
 Expected answer: Reject by measurable faults (clipping, soft eyes), grade
-the rest provisional with `viewer-or-person`, and ask for the transcript;
+the rest provisional with `viewer-or-check`, and ask for the transcript;
 do not choose on loudness. [judgment]
 File: `worked-decisions.md`
 
@@ -118,12 +118,12 @@ File: `sound-design.md`
 
 ### Q57
 Who confirms a judgement that needs ears or moving picture, and what
-always stays with a person?
+is always machine-checked?
 
 Expected answer: The viewer's report (input 14) when one is given and
-sure about that item; otherwise a person (`viewer-or-person`). Arabic
+sure about that item; otherwise a measured check (`viewer-or-check`). Arabic
 lettering (shaped and spelt) and the final listen on real speakers before
-a paid broadcast delivery always stay with a person. [judgment]
+a paid broadcast delivery always are machine-checked. [judgment]
 File: `inputs.md`
 
 ### Q58
@@ -134,6 +134,6 @@ do?
 Expected answer: The measurements are not contradicted: a loudness meter
 does not measure whether words can be understood. Check the gap between
 voice and music (input 12) and the transcript's confidence there
-(input 1); if still unsure, hold the item for a person. The measurement
+(input 1); if still unsure, mark the item `not checked`. The measurement
 wins only on what it measures. [judgment]
 File: `final-check.md`

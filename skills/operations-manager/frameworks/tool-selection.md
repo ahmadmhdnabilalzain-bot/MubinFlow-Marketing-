@@ -52,6 +52,50 @@ exit route.
 - Consolidate: when two tools overlap, name a winner and a retire date.
 - Stagger renewals to avoid cash spikes; note monthly spend by month.
 
+## A notice date has passed, or is close
+
+Work from the contract, not the calendar. Pull the order form or
+terms and write down four dates: term end, last day to give notice,
+the form the notice must take (writing, to whom), and the price at
+renewal. Then:
+
+1. **Notice still open:** the Managing Director decides to give it;
+   Operations prepares the notice and the export test first. Do not
+   send notice before the export has been tested, because an
+   exit you cannot use is not an exit.
+2. **Notice missed:** assume the next term is owed. Ask the vendor in
+   writing for a shorter or monthly term, a downgrade, or a
+   cancellation at term end with the next term not charged; keep the
+   reply. Done when the answer is on file. Meanwhile plan the move to
+   finish before the next notice date, and diarise that date at 90
+   days before it [judgment].
+3. **Cheaper is not cheaper until:** the saving over the remaining term
+   is set against the cost of migration hours, a period of paying for
+   two tools, and any records lost in the move [judgment].
+
+The decision to cancel or buy is a person's (see "Acting alone").
+Operations never cancels, pays or deletes.
+
+## A tool that holds records
+
+A scheduler, task tool or approvals tool may hold the only copy of
+what a client approved and when. Before any switch:
+
+- Name the records: posts, approvals with the approver and time,
+  comments, media, reports. Done when each has an owner and a
+  retention rule (see the retention schedule).
+- Test an export on one real client: the file opens, counts match the
+  tool, approver names and timestamps survive, media is included, and
+  it takes under a day [judgment]. If approvals do not export, take
+  dated screenshots or a print to file of each approval before
+  cancelling, and say so in the client's file.
+- Keep the old tool read-only until the counts match. Delete only
+  when the tool owner does it on the client's release or the retention
+  date; Operations never deletes client data.
+- Who owns the archive is a question for the client contract and the
+  data agreement; read [UAE](../uae.md) first and pass what the
+  client holds to the Account Manager.
+
 ## When the standard move is wrong
 
 A cheap tool with no API or export becomes costly when the process

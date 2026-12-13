@@ -28,14 +28,14 @@ approval step (rung 3 or 4 on the
    spending or volume cap; a release step for any external action;
    an idempotency key so retries do not duplicate; a kill switch.
    Done when each is in the record.
-3. Build with an error path: failures notify a person and write to the
-   log. In n8n, use an error workflow [S11]; in Zapier, watch held
-   and failed runs and replay after fixing [S10]. Done when a
-   deliberate failure produced an alert.
+3. Build with an error path: failures notify the Operations Manager and write
+   to the log. In n8n, use an error workflow [S11]; in Zapier, watch held and
+   failed runs and replay after fixing [S10]. Done when a deliberate failure
+   produced an alert.
 4. Test on a copy or sandbox with five normal and three bad inputs.
    Done when results are logged and the owner signed.
-5. Launch in shadow mode for one week: it proposes, a person does.
-   Done when agreement with the person is at least 95 per cent
+5. Launch in shadow mode for one week: it proposes, the existing process still
+   runs. Done when agreement with the person is at least 95 per cent
    [judgment].
 6. Go live with monitoring: runs, failures, duration, spend, queue age
    of its release queue. Alert on first failure; page on three in a row.
@@ -52,13 +52,27 @@ approval step (rung 3 or 4 on the
   for a loop.
 - Platform limit use above 70 per cent: plan a change (see tools.md).
 
+## Sends: duplicates and the repeat check
+
+A send step is the riskiest step an automation has.
+
+- Key every recipient (campaign + recipient + version) and check the
+  provider's delivery status for that key before any repeat; a timeout
+  is not a failure (see [AI agents](../frameworks/ai-agent-operations.md)).
+- A duplicate send is an incident: stop the automation, count who got
+  one, two or none, and hand the people who got two to the account
+  manager. Do not auto-apologise. Watch opt-outs and the platform's
+  quality rating for several days.
+- Resend only to the never-reached, after the client's authorised user
+  releases it with a stated budget.
+
 ## Decision points
 
 - Platform plan limits hold tasks (see tools.md): decide upgrade or
   reduce.
 - Webhooks can lose events: add scheduled reconciliation [judgment].
 - An automation that edits client systems moves to rung 3: the
-  a person releases it in writing.
+  the client's authorised user releases it in writing.
 
 ## Failure modes
 

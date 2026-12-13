@@ -122,9 +122,9 @@ and the leading indicators that would tell which one is happening.
 - Looker Studio: a person with a Google account builds or edits it from
   the spec; the agent cannot open it. The agent can produce the same
   tables as a sheet or an artifact.
-- Imports into GA4 (Measurement Protocol, event import): prepared by the
-  analyst or developer; sending is a change to the client's live
-  analytics, so it is prepared for a person's release.
+- Imports into GA4 (Measurement Protocol, event import): prepared by the analyst
+  or developer; sending is a change to the client's live analytics, so it is
+  prepared for the client's release (release level, LEDGER 4a).
 
 ## Failure modes
 

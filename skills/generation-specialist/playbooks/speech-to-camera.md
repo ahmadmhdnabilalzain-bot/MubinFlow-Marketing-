@@ -83,7 +83,7 @@ where one exists, consent on file for any real face or voice, the
    word; the lips close on the plosives (b, p, m); the face is the same
    person at the first and last frame; no second voice; no on-screen text;
    the dress is as specified. The reviewer uses a timed transcript and
-   frames, and a person confirms lip sync where the viewer is unsure.
+   frames, and the lip-sync measure decides where the viewer is unsure.
 
 ## Decision points
 

@@ -28,7 +28,8 @@ acknowledgement does not stop it for a complaint or emergency.
 60 minutes in duty hours. `frameworks/response-windows.md`.
 
 ### Q7 Who may a reply to a complaint be sent by?
-Never a machine; a person releases it. `SKILL.md`, Acting alone.
+Never a machine; the client releases it (release level, LEDGER 4a).
+`SKILL.md`, Acting alone.
 
 ### Q8 When is a comment deleted rather than hidden?
 Only on the client's own channel, for content that breaks a written rule

@@ -27,6 +27,19 @@
   service statement (control A), because the audience seeks solutions
   and is not yet comparing prices.
 
+### Choice note
+
+- Idea: the clinic's licensed doctor is the proof, so the question
+  hook leads and the reception stays quiet.
+- Routes considered: a question line over the reception (built), a
+  service statement (built as control), a doctor portrait (not built;
+  no consent on file).
+- Pick and runner-up: the question hook is the test variant and the
+  statement the control; the portrait was the runner-up and waits for
+  consent. Studied files opened: studied social.
+- Default left: the before-and-after pair, struck because the sector
+  rules bar it and the buyer needs trust in the institution first.
+
 ## Attention case
 
 The case is in the `creative-brief`; this document adds its own part.

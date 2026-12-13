@@ -104,6 +104,24 @@ every service page. Where the bound cut some, read the rest with
 read. A signer returns an assessment that judged the site from fewer
 than every service page.
 
+## Outcome-guarantee clauses
+
+When a client asks the agency to guarantee a multiple of enquiries,
+bookings or sales in a fixed time, or to refund fees if it is missed:
+
+1. Do not sign, and do not agree in a message. Conversion depends on
+   traffic, price, season and the client's own replies, which the
+   agency does not control. The agent never promises an uplift.
+2. Send it to the performance-lead and the account manager; people
+   sign agreements, not agents.
+3. Propose a clause that can be kept: dated deliverables (counting
+   fixed by day 14, the page fixes by day 30, one 45-minute review
+   call each quarter); a written baseline of enquiries by source; a
+   quarterly review of enquiries against that baseline with the
+   method stated; and "no multiple or result is promised".
+4. Say plainly what the ceiling is (for a small site, traffic) and
+   what is outside the agency's scope.
+
 ## Quality gate
 
 Three or more findings; each `observed` finding rests on a row; each

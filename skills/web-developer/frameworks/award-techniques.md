@@ -147,8 +147,8 @@ Pick the lightest option that carries the idea. [judgment]
   2D canvas or as DOM over the scene, never as 3D extruded letters
   that break the joins ([scene rules](scene-fallbacks-and-rtl.md)).
 - Shaping and fonts: a loaded Arabic face with the right weights; one
-  display face and one text face, as in English. Done when a native
-  reader signs the page.
+  display face and one text face, as in English. Done when the OCR
+  read-back and the shaping check pass on the page.
 - Words are written, not translated; attested usage only; numerals
   follow the client's style. Strings run longer, so test the motion
   with the real ones.
@@ -166,3 +166,108 @@ Pick the lightest option that carries the idea. [judgment]
 - A canvas has a text equivalent: the same claim in HTML, and the
   canvas is `aria-hidden` when it only decorates. [judgment]
 - Done when each state has a screenshot in the `qa-report`.
+
+## 12. The beat table for a scroll film
+
+A scroll film is a list of numbered beats, each with a scroll range,
+one change on screen and one line of words. Write it before any
+build; the table is the contract the designer, the motion maker and
+the QA read. [judgment]
+
+1. **Fix the scroll length first.** Scroll length is section height
+   minus one viewport. A 600 svh section gives 500 svh of travel; 1 %
+   of it is 5 svh.
+2. **Cut the length into 6 to 9 beats that sum to 100 %.** No gaps, no
+   overlaps; each beat is at least 8 % (40 svh here), or a thumb flick
+   skips it. The hero and the end hold are the longest.
+3. **One change per beat**: an object, a camera move, a line of type.
+   If a beat needs two, split it.
+4. **Map each range to frames** for a scrubbed sequence. 60 frames over
+   the whole length is 0.6 frame per 1 %, so a 12 % beat gets about 7;
+   the table shows each frame range.
+5. **Write the still for each beat.** With motion off, the page is the
+   stack of these stills, each with its words in HTML.
+
+Phone beat count. A thumb flick moves about one screen, so a beat
+shorter than 60 svh of travel is skipped. Method: beats on a phone =
+travel in svh divided by 60, rounded down, never fewer than 4. A 500
+svh section gives 400 svh of travel: 400 / 60 = 6.7, so 6 beats; the
+desktop 8-beat table folds its two weakest neighbours together until
+six remain. Write the phone table beside the desktop one. [judgment]
+
+Example for a 6-beat espresso machine film (invented client Qahwa
+Atelier), 48 frames, 400 svh of travel (0.48 frame per 1 %):
+
+| # | Scroll | Frames | Change | Words (live text) |
+|---|--------|--------|--------|-------------------|
+| 1 | 0 to 15 % | 0 to 7 | Machine in dark, still | Name, one line |
+| 2 | 15 to 32 % | 7 to 15 | Group head lights | Feature one |
+| 3 | 32 to 50 % | 15 to 24 | Portafilter locks in | Feature two |
+| 4 | 50 to 68 % | 24 to 33 | Steam wand turns | Feature three |
+| 5 | 68 to 85 % | 33 to 41 | Cup fills, crema | Craft line |
+| 6 | 85 to 100 % | 41 to 48 | Pull back, hold | Price, WhatsApp |
+
+Check: the ranges sum to 100 %; the smallest beat is 15 %, 60 svh; every
+frame range is contiguous. Build with `animation-timeline: scroll()`
+and a named `animation-range` where supported, or a scroll listener
+that sets `video.currentTime` or an image index. [S245] Done when the
+page reads correctly with the timeline property ignored.
+
+## 13. Triage of a faulty generated clip
+
+A generated clip is judged before it is graded or compressed.
+Generation work is the generation-specialist's; you judge and ask.
+
+1. **Play it frame by frame at 24 fps.** Log each fault as time,
+   frame number, class and size. Method: seconds x fps = frame; faulty
+   frames over total frames = share. Example: drift from 0:04 to 0:05.5
+   of a 10 s clip at 24 fps is frames 96 to 132, 36 frames or 1.5 s,
+   15 %.
+2. **Classes**: flicker (brightness or texture jumping between
+   frames), drift (shape or product changing), text artefact (letters
+   in the frame, malformed or not), seam (loop point jump).
+3. **Decide by rule.**
+   - Text burned into the frame: reject the take at once, whatever
+     else is good. Brand and Arabic words are live text on the page.
+   - Flicker or drift inside a hero beat, or over 10 % of the clip:
+     reject; ask for a regeneration with the same prompt, a fixed
+     seed where the tool allows it, and less motion.
+   - A fault under 1 s outside a hero beat: trim or cut around it.
+   - Two failed regenerations: ask for a rebuild by a motion
+     designer, as a render from the 3D model.
+4. **Send the defect note, not a verdict**: the table of faults, the
+   frames, the accepted range, and what the next take must do.
+5. **Deliver at page size, not source size.** A 52 MB 4K clip is a
+   source. A phone loop is 720 by 1280, 6 s, about 2 Mbps: 1.5 MB.
+   Arithmetic: 2 Mbps x 6 s = 12 Mbit = 1.5 MB. Poster from the best
+   frame. 4K is never shipped to a page.
+6. **Model and textures**: a 1.4 million polygon model is a source;
+   retopologise or decimate under 100,000 triangles, Draco or meshopt
+   compression, KTX2 textures at 1024 or 2048 ([3D rules](3d-asset-rules.md)).
+   Aim for about 1.5 MB. Done when the lazy scene is measured.
+
+## 14. A lazy WebGL island in a Shopify theme
+
+A scene is an island: the page is whole without it, and it mounts
+only when it is wanted. Steps, in order. [judgment]
+
+1. Work on a duplicate of the live theme, never the live one; the
+   preview link is the test link.
+2. Add a section file for the hero. It holds live text, the poster
+   `<img>` (the LCP element, not lazy) and an empty wrapper with the
+   model path in a data attribute from a section setting.
+3. Put the scene script in the theme's assets as a module and do not
+   load it in the head. A small loader in the section waits for the
+   page `load` and an idle moment, then checks the gates: no
+   `Save-Data`, `prefers-reduced-motion` off, a phone tier that passes
+   the memory test, and not an in-app browser. Only then does
+   `import()` fetch the scene code and the model.
+4. Host the model and textures where the store serves files with
+   long cache headers (the theme assets or the store's files), as one
+   compressed model of 1.5 MB or less.
+5. On any failed gate, or an error, leave the poster and the stack of
+   stills; never show a spinner over the hero.
+6. Unmount on leave; dispose geometry and textures.
+7. Measure the preview: LCP is the poster, the scene adds no
+   blocking time, the theme passes its own check, and the page works
+   with scripts off. Done when those four are written with the run.

@@ -119,7 +119,7 @@ Choose the tool the client will keep using after the engagement.
 
 ## site_look (the agency's own tool)
 
-- Use: see one page of the client's own site as a person does, and
+- Use: see one page of the client's own site as a visitor does, and
   read facts measured in it (title, headings, links, forms, weight,
   load times, console errors, fonts, colours).
 - Settings: `address` and `view` (`desktop` or `mobile`); nothing else.
@@ -142,8 +142,8 @@ Choose the tool the client will keep using after the engagement.
   (customer ids, at most 1000), `subject` (email) or `template`
   (WhatsApp), `body`, `flow` for a send inside a signed approved flow.
 - Limits: the release rules for sends come first; a one-off send
-  waits for a person. Consent is read for each customer (marketing
-  email, or marketing messages for WhatsApp); a customer without it,
+  waits for the client's release (LEDGER 4a). Consent is read for each customer
+  (marketing email, or marketing messages for WhatsApp); a customer without it,
   or who withdrew it, is left out and counted. The sender's own
   hours, weekly cap and unsubscribe rules apply and are its answer.
 - Does not: send to anyone without consent, send twice for one key,

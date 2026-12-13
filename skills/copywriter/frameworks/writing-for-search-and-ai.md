@@ -59,8 +59,9 @@ sit in [AI search](../../ai-search/SKILL.md).
    paragraphs, lists for steps and comparisons, tables only where
    the reader compares. Questions as subheadings when readers ask them.
 9. Date it and own it: publish and update dates, an author and
-   reviewer for health, tax and finance, and a plain "last reviewed"
-   line. Dated rules go stale; set a review date in the hand-off.
+   a named reviewer for health, tax and finance (the client's own
+   expert), and a plain "last reviewed" line.
+   Dated rules go stale; set a review date in the hand-off.
 10. Bilingual sites: each language version needs its own written
     page, not a machine copy, and reciprocal hreflang with a
     fallback [judgment]. Use real Arabic search wording (see

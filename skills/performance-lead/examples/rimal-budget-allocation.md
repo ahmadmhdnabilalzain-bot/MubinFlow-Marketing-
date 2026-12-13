@@ -8,8 +8,8 @@
 - Sign-off: `managing-director`, 2027-01-27
 - Client approval: Layla, founder, 2027-01-28, email thread "February
   media" (envelope AED 35,000, excluding VAT and fees)
-- Release: Not known: sent to Layla by a person at the agency, level 1;
-  expected 2027-01-29
+- Release: Not known: the client releases (release level, LEDGER 4a),
+  level 1; expected 2027-01-29
 
 Template: [budget-allocation](../templates/budget-allocation.md).
 

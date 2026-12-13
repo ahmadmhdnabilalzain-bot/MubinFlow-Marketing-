@@ -18,6 +18,7 @@ Example: [Daleel summer peak](../examples/effectiveness-case-daleel.md).
 - Client: <client name>
 - Version: v<n>, YYYY-MM-DD
 - Author: `marketing-analyst`
+- Sign-off: `managing-director`, <YYYY-MM-DD>
 - Status: draft | in review | changes requested | signed off | released |
   superseded
 - Use: monthly report | award entry | pitch credential
@@ -65,7 +66,8 @@ Example: [Daleel summer peak](../examples/effectiveness-case-daleel.md).
 - Limits: sample, period, measurement gaps, what the result does not
   prove.
 - Consent and data: personal data excluded; client approval of names
-  and numbers; award entries and pitch use also need a person's release.
+and numbers; award entries and pitch use also need the client's release (LEDGER
+  4a).
 
 ## Open items
 - Each open figure, source or release, with owner and date; or "None".

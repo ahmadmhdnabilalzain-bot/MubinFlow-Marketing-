@@ -35,7 +35,7 @@ pass or fail.
 ## Type and lettering
 Contrast ratios measured (text 4.5 to 1, large text 3 to 1);
 hierarchy at thumbnail size; safe zones; lettering set by the tool,
-none drawn by a model. Arabic: `person to confirm` with the role.
+none drawn by a model. Arabic: `automated check` with the role.
 
 ## Brand conformance
 Logo, colour, type and tone, each: the rule and its page, the value
@@ -48,7 +48,7 @@ reading order: pass, fail or `not checked: <input>`.
 ## Regulator and contact points
 Approval ref, licence or permit number against the record; each phone
 number, URL, handle and QR code against the approved sheet, and the
-live test (name, date) or `held`.
+contact test (tool, date) or `held`.
 
 ## System and rights
 Two languages equal; the source log complete (yes or no, what is

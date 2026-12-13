@@ -2,12 +2,12 @@
   "note": "Needs, cadence and order of work; rules: hand-offs.md s4.",
   "stage": "onboarding",
   "order": [
+    "cost-model",
     "proposal",
     "security-questionnaire-answers",
     "client-brief",
     "access-checklist",
     "onboarding-pack",
-    "arabic-brand-sheet",
     "assessment-social",
     "assessment-copy",
     "assessment-design",
@@ -23,6 +23,13 @@
     "logo-brief"
   ],
   "artifacts": {
+    "cost-model": {
+      "needs": [],
+      "cadence": "on-event",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["proposal", "agency-recommendation", "change-order"]
+    },
     "logo-brief": {
       "needs": [{ "artifact": "client-brief", "status": "signed-off" }],
       "cadence": "once",
@@ -85,22 +92,6 @@
       ],
       "cadence": "once",
       "clientApproval": "none",
-      "release": true,
-      "releasedBy": "person"
-    },
-    "arabic-brand-sheet": {
-      "needs": [
-        {
-          "artifact": "client-brief",
-          "status": "signed-off"
-        },
-        {
-          "artifact": "marketing-strategy",
-          "status": "signed-off"
-        }
-      ],
-      "cadence": "once",
-      "clientApproval": "always",
       "release": true,
       "releasedBy": "person"
     },
@@ -233,10 +224,6 @@
           "status": "signed-off"
         },
         {
-          "artifact": "research-dossier",
-          "status": "signed-off"
-        },
-        {
           "artifact": "assessment-social",
           "status": "signed-off"
         },
@@ -286,10 +273,6 @@
       "needs": [
         {
           "artifact": "client-brief",
-          "status": "signed-off"
-        },
-        {
-          "artifact": "research-dossier",
           "status": "signed-off"
         },
         {

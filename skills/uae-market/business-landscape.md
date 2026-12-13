@@ -13,8 +13,8 @@ type shapes the offer. Licensing law belongs to the `compliance` pack:
   industrial are the core three. Local economic departments issue
   them: Abu Dhabi ADDED, Dubai DET, Sharjah SEDD [S40].
 - Foreign investors can fully own mainland companies, except strategic
-  activities [S41]. The two u.ae pages differ on whether some non-GCC
-  owned businesses still need a local service agent [S40][S41]: send
+  activities [S41]. The two u.ae pages differ on whether some
+  foreign-owned businesses still need a local service agent [S40][S41]: send
   that question to `compliance`.
 - More than 40 free zones offer tax exemptions and 100% ownership; no
   official exact count [S42]. A free-zone company may operate in Dubai

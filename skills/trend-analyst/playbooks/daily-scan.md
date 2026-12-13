@@ -21,8 +21,9 @@ open ride rows of `trend-watch`; the sources the product can read.
    28 before, English and Arabic, region UAE. Done when each term has a
    ratio or "below the floor"
    ([what rising means](../frameworks/what-rising-means.md)).
-3. Read the list of trending hashtags and formats on the platforms a
-   person can open, for the client's industry. Done when new names
+3. Read the trending hashtags and formats the product has a route
+   for (TikTok region feed, Instagram `search/popular`), for the
+   client's industry. Done when new names
    are noted with first-seen dates.
 4. Check the open ride rows: has the thing moved to peak or fade?
    Done when each has its stage updated.
@@ -40,18 +41,13 @@ When UAE or regional news breaks, read the news the same hour with the
 queries in the [social-listening](../../social-listening/SKILL.md) pack,
 file `arabic-news-monitoring`, and thresholds in `crisis-thresholds`.
 Run the [sensitivity screen](../frameworks/sensitivity-screen.md) first;
-a tragedy starts the hold-and-phone route there. Live lists the product
-cannot read (TikTok Creative Center, platform trending lists, ad
-libraries) are read by a person; the agent writes the list to read and
-the day, and records "read by <role> on <day>" or "not read".
-
-Default readers [judgment; the account manager confirms in the
-dossier]: the Social Media Manager reads the TikTok and Instagram
-lists by 08:30 Gulf; the Marketing Analyst reads the ad libraries by
-12:00 Gulf; the Account Manager reads the news-alert accounts. If a
-role is absent, the Account Manager names another by 08:00. News that
-breaks at 07:40 for a 09:00 note: ask for the lists by 08:30, record
-what came back, and mark the rest "not read" in the note, never zero.
+a tragedy starts the hold-and-phone route there. Lists with a tool
+read (ScrapeCreators feeds and search, ad libraries by Page id or
+domain) are read by the agent and recorded with the day. Lists with
+none (the TikTok Creative Center industry list, sounds for the
+Emirates) are recorded "not read", never zero. News that breaks at
+07:40 for a 09:00 note: run the reads at once, record what came back
+and mark the rest "not read" in the note.
 
 ## Alert
 

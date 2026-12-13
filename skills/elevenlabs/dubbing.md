@@ -2,10 +2,10 @@
 
 Verified: 2026-12-10
 
-Dubbing translates audio or video into other languages with the
-original voices carried over and the background kept [S44]. The
-product's adapter does not call it. A dubbing job is scoped by a person
-first; this file says what to ask and what it costs.
+Dubbing translates audio or video into other languages with the original voices
+carried over and the background kept [S44]. The product's adapter does not call
+it. A dubbing job is scoped with the client first (languages, duration, price);
+this file says what to ask and what it costs.
 
 ## Models and what they allow
 

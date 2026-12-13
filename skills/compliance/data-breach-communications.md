@@ -39,9 +39,9 @@ notice is the client's act, never the agency's.
    24 hours [judgment]. Say what is known, what is not and what you
    will do next. Done when they confirm receipt.
 4. Rotate access: reset passwords, remove unknown users, revoke tokens
-   and connected apps. A person does this with the client's admin.
+   and connected apps. The client's own admin does this.
 5. Do not tell customers, the regulator, the press or the platform on
-   the client's behalf. The client, with counsel or its data officer,
+   the client's behalf. The client, with their lawyer or data officer,
    decides who is told. [judgment]
 
 ## The statement: what a senior drafts for the client to approve
@@ -76,7 +76,7 @@ Leave out:
 - Publish one pinned statement, not a stream. Update it with a dated
   line when facts change.
 - Comments: do not delete honest complaints; remove only unlawful
-  content, with a record and a second person's approval (see
+  content, with a record and the client's approval (see
   [online content](online-content-cybercrime.md), section 6). A false
   rumour about the breach gets the same factual statement, not a reply
   thread.
@@ -96,16 +96,16 @@ Leave out:
 
 - "Delete the sheet and say nothing": deletion destroys evidence and does
   not remove the duty to tell [S21]. Preserve, then secure.
-- "Post an apology now": a public post before the client and counsel
+- "Post an apology now": a public post before the client and their lawyer
   agree facts can admit liability. Hold the draft.
 - "We found the leak, so we tell customers": the notice is the
   client's. The agency can draft; it never sends.
 
-## Escalate to a person when
+## Hold the item and ask the client in writing when
 
 - Any health, financial or child data is involved.
 - A regulator, police, a journalist or a lawyer makes contact.
 - The leak came from the agency's own system, not the client's.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

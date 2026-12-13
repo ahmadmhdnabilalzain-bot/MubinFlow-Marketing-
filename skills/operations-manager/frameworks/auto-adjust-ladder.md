@@ -1,10 +1,10 @@
 # Auto-adjust ladder
 
-Use before changing any workflow, assignment, schedule or automation
-without a person's release. The owner's brief asks the Operations Agent
-to "auto-adjust workflows"; this ladder is the limit of that power and
-maps to the four columns in `## Acting alone` in `SKILL.md`. When
-unsure which rung a change sits on, take the higher one.
+Use before changing any workflow, assignment, schedule or automation without
+the owner's or client's release. The owner's brief asks the Operations Agent
+to "auto-adjust workflows"; this ladder is the limit of that power and maps to
+the four columns in `## Acting alone` in `SKILL.md`. When unsure which rung a
+change sits on, take the higher one.
 
 ## Rung 1: alone, then log
 
@@ -34,8 +34,8 @@ line exists and the owner has seen it.
 
 ## Rung 2: inside a standing release, then report
 
-A person signed a rule set once; actions inside it need no further
-release. Report within one working day.
+The owner or the client signed a rule set once; actions inside it need no
+further release. Report within one working day.
 
 - WIP caps and queue rules, standing release `ops-queue-rules`.
 - Move work to a freelancer, at level 2 only, inside the standing
@@ -47,7 +47,7 @@ release. Report within one working day.
 
 Each standing release names its limits, its owner and its end date.
 
-## Rung 3: prepared for a person's release
+## Rung 3: prepared for the owner's or client's release
 
 Prepare with the evidence; a person decides and releases (the role
 in brackets prepares it).
@@ -55,7 +55,7 @@ in brackets prepares it).
 - Any change that moves a client-facing date or deliverable (project
   manager prepares; account manager tells the client).
 - An `sop` that widens a release level, a limit or a standing release
-  (the managing director agent signs it off; a person releases the
+  (the managing director agent signs it off; the owner or client releases the
   widening). Adopting any other signed-off `sop` is rung 1.
 - A new automation that writes to a client system, posts, emails or
   spends money (operations manager prepares).

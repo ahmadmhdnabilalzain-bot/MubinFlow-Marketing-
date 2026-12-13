@@ -112,7 +112,7 @@ cent of booked consultations attend; spend 15 per cent.
 6. Flags. Clinic ads follow the health regulator. Product claims follow the
    cosmetics rules: see cosmetics ([compliance](../compliance/SKILL.md),
    `food-supplements-cosmetics.md`). Whether a clinic licence covers retail was
-   not confirmed: ask a person.
+   not confirmed: ask the client.
 
 ## Step 4: when no sector fits
 

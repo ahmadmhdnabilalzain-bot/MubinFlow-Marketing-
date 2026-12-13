@@ -34,7 +34,8 @@ facts, the voice lines, a log of replied reviews.
    no offer. Done in minutes; queue weekly.
 4. Mixed or complaint: acknowledge the specific point; explain what
    you can and cannot do; invite them to contact by phone with the
-   number; do not argue facts publicly. A person releases it.
+   number; do not argue facts publicly. The client releases it (release
+   level, LEDGER 4a).
 5. Fake, conflicted or abusive: check against the policy; flag it if it
    qualifies; keep the screenshot. Do not reply in anger. Done when the
    report status is logged. [S8][S9]
@@ -54,7 +55,8 @@ facts, the voice lines, a log of replied reviews.
   competitor; flag, tell the Account Manager; do not reply to each.
   An extortion demand attached to a review: level 4.
 - Health or legal claims in a review: reply with the neutral line from
-  [matters of law](../frameworks/matters-of-law.md); a person releases.
+  [matters of law](../frameworks/matters-of-law.md); the client
+  releases (release level, LEDGER 4a).
 
 ## Quality gate
 

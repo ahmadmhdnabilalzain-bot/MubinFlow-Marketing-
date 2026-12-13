@@ -29,6 +29,38 @@ evidence in the table.
   to a person. Stop all publishing and automated replies, alert the
   Account Manager and managing director at once; counsel decides the
   wording.
+- Illness or product-safety reports (food, a cream, a device) are
+  the one case where a health claim does not raise a rating alone: a
+  first report is level 2, a second of the same product or place in
+  seven days is level 3, and a child, a hospital visit, or a press,
+  regulator or lawyer word is level 4. Minutes are in the
+  [response matrix](response-matrix.md) row for illness.
+
+## The evidence for each rating
+
+Write the evidence, with the time, beside every rating. Level 3 rests
+on at least one of: a repost by an account the client does not
+control; negative comments at three times the normal hourly rate;
+sustained criticism of a wrong or offensive post. Level 4 rests on at
+least one of: a press query; a regulator's name; a health, safety or
+legal claim; an identifiable person's private data; a threat. A
+single trigger from this list raises the rating at once; do not wait
+for a second.
+
+Re-rate every 30 minutes and write one line: the new rating, the
+count of reposts and comments since the last look, and the trigger
+that moved it or did not. Lower a rating only after two clean checks
+in a row.
+
+## Level 4 at night
+
+At level 4: stop publishing and automated replies on every platform
+and in the client's tools (booking bot, WhatsApp auto-reply); pause
+paid through the PPC Specialist; tell the Account Manager and the
+managing director; save screenshots with times; name the releaser for
+each hour and a deputy; draft, never decide, the press reply. The
+privacy rule and the minute table are in the
+[crisis playbook](../playbooks/crisis.md).
 
 ## First hour, any level of 2 or above
 
@@ -39,7 +71,7 @@ evidence in the table.
    or not yet known.
 4. Choose one voice and one line for all replies.
 5. Reply once publicly where a reply helps; move detail to private.
-6. Starting again is a release by a person; restart with neutral
+6. Starting again is a release by the client; restart with neutral
    content.
 
 ## What the standard move gets wrong

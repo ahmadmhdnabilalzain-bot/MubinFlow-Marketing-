@@ -89,7 +89,7 @@ From the render and the spec:
    minus overlaps.
 3. No text over text: sampled frame at the transition mid-point.
 4. Luminance series: flashes per second and share of frame changed.
-5. How it feels: `viewer-or-person`.
+5. How it feels: `viewer-or-check`.
 
 ## Worked mini-example
 

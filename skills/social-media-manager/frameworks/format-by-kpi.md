@@ -56,6 +56,16 @@ well but draws no DMs. Same idea as a carousel ("5 sounds your AC makes
 and what each means") with a DM prompt on slide 5. Test twice; keep the
 reel for reach and the carousel for DMs.
 
+## When demand has a ceiling
+
+A format that wins on reach is the wrong one when the service is near
+its cap. Past the trigger in the [throttle](
+../playbooks/boost-handoff.md), shift the calendar's mix: fewer reach
+reels, more carousels that answer questions and pieces that tell
+people how to book for the next free day. Offers leave the feed
+first. The cap, the trigger and the person who flips the switch are
+written in the calendar header.
+
 ## Failure modes
 
 - Treating a B2C survey result as a rule for a B2B client.

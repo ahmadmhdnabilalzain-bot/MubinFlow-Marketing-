@@ -32,6 +32,11 @@ covers it. Check the page again on the day; platforms change these rules.
   and resets with each message; outside it only approved templates. [S5]
 - Opt-in is required before contacting; honour any request to stop;
   automation is allowed in the window with a clear route to a person. [S4]
+- A person who commented, liked or followed in the past is not opted
+  in to WhatsApp messages. A comment is not consent: opt-in means the
+  person agreed, in a form you can show, to messages from this brand
+  on this number. A blast to "everyone who commented sale" is not
+  allowed; ask for opt-in first, in the thread or through a form.
 - Replies are charged past 1,000 a month per number; see
   [WhatsApp economics](whatsapp-economics-and-policy.md).
 
@@ -63,7 +68,10 @@ not automate until a lead has read the live page.
 
 ## Decision rules
 
-- Do not send a first message to a stranger who liked or followed.
+- Do not send a first message to a stranger who liked, followed or
+  commented in the past. Past commenters are not opted in; the only
+  message allowed is one private reply to that comment inside its
+  7 days, on Instagram, and nothing on WhatsApp until opt-in.
 - A private reply to a comment is one message: make it count; the
   second only after they answer.
 - Never reuse a comment-to-DM flow to send offers; it is a reply, not

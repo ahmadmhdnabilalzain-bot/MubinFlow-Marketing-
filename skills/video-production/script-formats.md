@@ -14,7 +14,7 @@ Verified: 2026-12-06. Formats are working practice, [judgment]. Every
 script starts with the header in [preproduction.md](preproduction.md)
 (title, client, platform, length, language, audience, hook line, call
 to action, music source, disclosure line, consent status). Whether a
-read-through sounds right is `viewer-or-person`; the agent counts words
+read-through sounds right is `viewer-or-check`; the agent counts words
 and times by the stated rates.
 
 ## How to choose the format

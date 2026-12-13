@@ -73,11 +73,10 @@ Voice-over: msa until a Gulf voice has passed the attested-usage voice step
 - Government, legal, clinical, tax and finance text: msa. Tharwa
   Advisory's tax pages stay msa and carry the date.
 - A Gulf word on a button for a mixed Arab audience: reads as one
-  country. Use white-dialect.
-- A word that is Levantine, Egyptian or Najdi in a UAE line: a
-  common slip. Examples: شلونك (a Kuwaiti and Iraqi shade), وش
-  (Najdi), إيش (Levantine and Hijazi). Use what the sheet lists.
-  [judgment]
+  community. Use white-dialect.
+- A word that is Levantine or Egyptian in a UAE line: a common slip.
+  Examples: كتير, عم, دلوقتي. Use what the sheet lists; the Gulf
+  reader reads the rest. [judgment]
 - An Emirati-dialect line for a non-Emirati persona: do not write
   it; follow the registers framework rule and tell the account
   manager.
@@ -116,7 +115,8 @@ Brief: reel text for an air-conditioning service, persona a Gulf
 technician, Abu Dhabi. Draft: "تكييفك ما يبرد؟ نجيك الحين وبنصلحه".
 - ما يبرد (not cooling) with ما before the verb: Gulf, fine if listed.
 - الحين and بـ (بنصلحه): both Gulf; a persona that is not Emirati
-  may use them if the sheet lists them. Result: pass with a person
-  to confirm; the sample line goes through the attested-usage check with
-  the gloss "Is your AC not cooling? We come now and fix it". Not a
+  may use them if the sheet lists them. Result: pass, with the line sent to
+  the Gulf reader (`packages/reader-panel`); the sample line goes through the
+  attested-usage check with the gloss "Is your AC not cooling? We
+  come now and fix it". Not a
   verdict on how it sounds.

@@ -1,0 +1,5 @@
+# Optional: the aesthetic head (CLIP ViT-L/14 plus head).
+# Tested on CPU builds of these versions.
+torch==2.7.1
+torchvision==0.22.1
+open_clip_torch==2.32.0

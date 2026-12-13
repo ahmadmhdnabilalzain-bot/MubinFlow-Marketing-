@@ -6,6 +6,9 @@ set on a graphic. The decisions are recorded in the Names and terms
 section of the Arabic brand sheet; this framework says how to check
 them and what to do when an entry is missing.
 
+Map: why names are risky, line 12; Arabic to Latin, 25; Latin to Arabic,
+42; display form and match key, 57; checks, 105.
+
 ## Why names are the highest-risk words
 
 - There is no single Latin spelling of an Arabic name: systems exist
@@ -50,6 +53,54 @@ them and what to do when an entry is missing.
 4. A translated brand name is a finding: "Sands Roastery" in Arabic
    for "Rimal Roastery" is not the brand. The sheet gives رمال and
    محمصة رمال.
+
+## Display form and match key
+
+One stored name feeds two jobs, and they need different cleaning.
+Keep the raw string as received, never overwritten, and derive two
+fields from it [judgment].
+
+**Display form** (a greeting, a label, an SMS): what the person would
+write on a card.
+1. Remove what is not part of a name: emoji, tags such as "(VIP)",
+   stray punctuation, doubled spaces. Done when only letters, the
+   title and single spaces remain.
+2. Do not change a letter or a mark, do not drop the article, do not
+   reorder parts.
+3. Keep a title only when the client holds it as part of the name and
+   its gender form fits the person ([address](gender-and-address.md)).
+4. Greet with the given-name field the client holds; if none exists,
+   greet with the full display form or a neutral line, never a split at
+   the first space (the kunya problem above).
+5. Count the SMS length on the display form with its real characters;
+   the units per message are in
+   [SMS segments](../../platform-specs/sms-segments.md).
+
+**Match key** (finding duplicates across lists): a hidden, lossy copy.
+1. Apply NFKC, which folds presentation forms pasted from PDFs into
+   the base letters [S41].
+2. Delete the combining marks (general category Mn, such as fathatan
+   U+064B, shadda U+0651, sukun U+0652, superscript alef U+0670) and
+   the tatweel U+0640, a letter-modifier with no sound [S40].
+3. Fold the alef forms with hamza or madda (U+0623, U+0625, U+0622)
+   to bare alef, and alef maksura U+0649 to yeh U+064A, for the key
+   only [judgment].
+4. Remove titles, tags, emoji and punctuation; collapse spaces;
+   lower-case any Latin.
+5. Keep ta marbuta (U+0629) and ha as different letters in the key;
+   fold them only in a looser second pass that yields candidates
+   [judgment].
+6. The key finds candidates, not duplicates. Merge only when a second
+   field agrees (phone, email, account id) or a person confirms.
+   Spacing variants (a joined compound given name against a spaced
+   one) and Latin spellings (Mohammed, Muhammad) stay candidates.
+
+Worked case (Daleel Home Care, fictional): CRM string "م. سالم
+الظاهري ⭐ (VIP)". Display form: "م. سالم الظاهري" (the engineer's
+title kept; emoji and tag removed). Match key: "سالم الظاهري" (title
+and tag removed). A second list holds "سالم الظاهرى" with alef maksura
+in place of yeh: its key is the same, so the pair is a candidate; the
+shared phone number settles it.
 
 ## Checks
 

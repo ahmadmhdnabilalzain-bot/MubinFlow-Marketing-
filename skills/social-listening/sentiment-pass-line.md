@@ -30,9 +30,10 @@ The line is set above the 60 to 75 percent a vendor states as typical
   class recall 0.70 or better, and no stratum of 30 or more posts
   below 0.60 accuracy.
 - Conditional: accuracy 0.65 to 0.74, or one stratum below 0.60.
-  Sentiment may be used only for finding negative posts to read by
-  hand. No sentiment share goes into a client report without
-  "read by hand" beside it and the failing stratum named.
+  Sentiment may be used only for finding negative posts for the
+  reader panel (`packages/reader-panel`) to read. No sentiment share
+  goes into a client report without "read by automated readers"
+  beside it and the failing stratum named.
 - Fail: accuracy below 0.65 or negative recall below 0.50. Do not
   publish a sentiment split; follow
   [when a tool cannot be trusted](tool-limits.md).

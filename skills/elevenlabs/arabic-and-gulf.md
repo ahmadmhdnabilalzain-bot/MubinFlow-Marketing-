@@ -10,7 +10,7 @@ rules on advertising and consent in [compliance](../compliance/SKILL.md).
 
 - Eleven v4 and v4 Turbo list Arabic (`ar`) among 90+ languages [S1]
   [S10]. v3 lists it among 70+ [S1].
-- Multilingual v2 lists "Arabic (Saudi Arabia, UAE)", but takes no
+- Multilingual v2 lists Arabic with a UAE variant, but takes no
   `language_code` [S1][S2].
 - No page names a Gulf, Khaleeji or Emirati form of Arabic as a model
   setting. The Arabic product page says only that it "can adapt to
@@ -71,8 +71,9 @@ before the full run [judgment].
 
 ## Voice choice for Arabic
 
-1. A person shortlists voices whose labels or samples are Arabic, and
-   hears each on the client's own line.
+1. Shortlist voices whose labels or samples are Arabic; each is rendered on the
+   client's own line and read back by a captions transcript check and the
+   three-reader panel.
 2. Never judge a voice on English demo text.
 3. Compare MSA and dialect lines on the same voice; many voices handle
    one well and the other badly.
@@ -91,8 +92,11 @@ Every Arabic line passes the gulf-reader's attested-usage check
 (`../gulf-reader/frameworks/attested-usage.md`) before release: words as
 written, names, numbers, register, tone and any line that touches religion,
 family or honour. Arabic copy for health, finance or tax claims has the same
-review as English copy (see compliance) [judgment]. The agent never marks Arabic
-delivery "approved" itself.
+review as English copy (see compliance) [judgment]. Risky Arabic is
+avoided, not escalated. Delivery is checked by automated readers: the
+three-reader panel and the OCR and shaping checks. The agent never marks
+Arabic delivery "approved" itself; the client releases (release level,
+LEDGER 4a).
 
 ## Calendar and tone
 

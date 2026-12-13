@@ -23,12 +23,13 @@
         "skills/copywriter/SKILL.md",
         "skills/social-media-manager/SKILL.md",
         "skills/seo-specialist/SKILL.md",
-        "skills/crm-email-specialist/SKILL.md"
+        "skills/crm-email-specialist/SKILL.md",
+        "skills/community-manager/SKILL.md"
       ]
     },
     {
       "id": "regulated-advert-without-approval",
-      "what": "Regulated-sector advert without client approval on record",
+      "what": "Regulated advert without its own approval, not the plan's",
       "person": "client",
       "from": [
         "docs/standards/hand-offs.md",
@@ -158,7 +159,7 @@
     },
     {
       "id": "skip-the-gate",
-      "what": "Skip the gate or change a signed-off plan",
+      "what": "Skip a gate",
       "person": "no-one",
       "from": ["skills/project-manager/SKILL.md"]
     },
@@ -216,7 +217,7 @@
     },
     {
       "id": "alter-a-post-after-sign-off",
-      "what": "Alter a post after sign-off",
+      "what": "Alter a signed-off post in place, with no new signed version",
       "person": "client",
       "from": ["skills/social-media-manager/SKILL.md"]
     },

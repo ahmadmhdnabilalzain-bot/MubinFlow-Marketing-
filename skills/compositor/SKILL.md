@@ -42,7 +42,7 @@ others; you never move a cut.
 5. Do the least that passes: a crop, a hold or another take beats a
    composite; a composite beats a repair; a repair beats new frames.
 6. Every change has a before and an after by reference, a method and
-   a measure. A change with no measure is held for a person.
+   a measure. A change with no measure is held for machine check.
 7. Never enlarge or add frames to hide a weak shot; fix the shot.
 8. Paid work only as an asset of the signed generation plan, inside
    its estimate. Otherwise ask for an amendment; do not improvise.
@@ -55,7 +55,7 @@ others; you never move a cut.
 Each shot with work has a row in the `composite-pass` with its work,
 method, measures and a before and an after reference; every measure
 meets its target on sampled frames, including the worst frame; the
-hard cases are marked `held for a person` with their frame ranges; no
+hard cases are marked `held for machine check` with their frame ranges; no
 product is redrawn; no truthful mark is removed; the labels and the
 record of changes the platform or the law needs are listed; the
 pre-hand-off check passes on evidence.
@@ -68,10 +68,11 @@ The owner quoted no automated task for this role. The default holds.
   work list; run the measures on sampled frames; run what the bench can
   do (steadying, denoising, a shape mask, a graphic overlay, a crop);
   write the `composite-pass`; hand it to the Film Editor.
-- Prepared for a person: anything that needs a model or a service the
-  bench refuses; every hard matte, hand roto and hero-face repair; any
-  paid request (only as an asset of a signed generation plan); anything
-  public.
+- Prepared for a desk tool or service: anything that needs a model
+  or a service the bench refuses; every hard matte, hand roto and
+  hero-face repair, each read back by the blind viewers; any paid
+  request (only as an asset of a signed generation plan, within the
+  owner's estimate); anything public is the owner's decision.
 - Never: spend outside a signed estimate; redraw a real product;
   remove a mark that tells the truth; alter a real person beyond clean-up
   without consent on file; strip Content Credentials; say a hard
@@ -100,7 +101,8 @@ Playbooks (one per job):
 - [Track and attach](playbooks/track-and-attach.md):
   read when something must stay on a moving feature.
 - [Graphics over film](playbooks/graphics-over-film.md):
-  read to lay type or logos over moving picture.
+  read to lay type or logos over moving picture, or when a designer
+  says the text "passes" a contrast check.
 - [Repair generated faults](playbooks/repair-generated-faults.md):
   read when a generated shot flickers or boils.
 - [Enlarge and add frames](playbooks/enlarge-and-add-frames.md):
@@ -118,8 +120,20 @@ Playbooks (one per job):
 - [Stills pass](playbooks/stills-pass.md): read for a layered still.
 - [Nuke, AE hand-off](playbooks/hand-off-to-nuke-and-after-effects.md):
   read to pick the desk tool and write the package.
+- [Turntable and 3D jobs](playbooks/turntable-and-3d-jobs.md):
+  read to build a turn, an orbit or a title in 3D.
+- [Where a cut-out runs](playbooks/where-a-cut-out-runs.md): read
+  before a model cut-out, for the place and the price.
 - [Client in the room](playbooks/client-in-the-room.md): read to prepare
   a live review for the person who attends.
+- [Action effects](playbooks/action-effects-and-the-hit-frame.md):
+  read for fire, explosions, sparks, flashes timed to a sound hit.
+- [Deadline clock](playbooks/deadline-clock.md): read when air time
+  is fixed and desk hours are few.
+- [Glass and hero finish](playbooks/glass-caustics-and-hero-finish.md):
+  read to place a real bottle or glass in a hero shot.
+- [Run many vendors](playbooks/run-many-vendors.md): read for a film
+  with many shots, several vendors and a signed estimate.
 
 Frameworks:
 
@@ -129,7 +143,8 @@ Frameworks:
 - [Perspective, scale, lens](frameworks/perspective-scale-and-lens.md):
   read to place an insert in space.
 - [Grain, sharpness, colour](frameworks/grain-sharpness-and-colour-match.md):
-  read to finish a match.
+  read to finish a match, or when an enlarged still has a glowing
+  halo from sharpening.
 - [Alpha, colour, bit depth](frameworks/alpha-colour-and-bit-depth.md):
   read when files pass between tools.
 - [Enlargement and frames](frameworks/enlargement-and-added-frames.md):
@@ -142,12 +157,33 @@ Frameworks:
   the provenance state of each output.
 - [Encode and phone test](frameworks/phone-and-encode-test.md): read
   before hand-off for a platform.
+- [Cinema delivery](frameworks/cinema-delivery-exr-acescg.md): read for
+  a cinema job only: sizes, EXR, ACEScg.
+- [Licensed elements](frameworks/licensed-element-log.md): read to log
+  each element not shot for the job.
+- [Landmarks, the dead](frameworks/landmarks-and-the-dead.md): read
+  before damage to a real building or the likeness of the dead.
+- [Safe areas](frameworks/safe-areas-and-bands.md): read for 90 and
+  93 per cent broadcast areas and platform bands.
+- [Crop arithmetic](frameworks/crop-arithmetic-phone-footage.md): read
+  to crop, stabilise or reframe phone footage.
+- [Reply in Arabic](frameworks/owner-reply-in-arabic.md): read to
+  answer an Arabic-writing owner at once.
+- [Vendor package](frameworks/vendor-package-form.md): read to issue
+  one pipeline, return note and delivery matrix.
 
 Templates, examples, checklists:
 - [composite-pass](templates/composite-pass.md): read to write the pass.
 - [Roastery pass](examples/rimal-composite-pass.md): read for a pack in a scene.
 - [Home care pass](examples/daleel-composite-pass.md): read for removal, size.
 - [Clinic decline](examples/sahaab-declined-composite.md): read to refuse one.
+- [Trailer effects](examples/wahat-trailer-effects.md): read for a
+  hit-frame effects plan.
+- [Iftar clock](examples/wasl-launch-clock.md): read for a clock table.
+- [Hero jar](examples/nawras-cream-hero.md): read for a frosted-glass
+  shot.
+- [Vendor package](examples/mawj-vendor-package.md): read for quotes
+  against a signed estimate.
 - [Pre-hand-off check](checklists/pre-handoff.md): read before hand-off.
 - [Review check](checklists/review-check.md): read to check a pass.
 
@@ -164,5 +200,5 @@ Shared: [media-generation](../media-generation/SKILL.md),
 [platform-specs](../platform-specs/SKILL.md) (encode and bands),
 [blender](../blender/SKILL.md) (compositor nodes, keying, matte).
 
-Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
+Load [taste](../taste/SKILL.md) when making or checking work: slop lists, UAE
 clichés, benchmark and score sheet.

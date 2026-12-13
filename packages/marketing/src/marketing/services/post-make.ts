@@ -10,6 +10,7 @@ import {
   marketingPayloadHash, type MarketingAction, type MarketingPost,
   type MarketingStoredDocument,
 } from "@payroll/contract";
+import { marketingCarriesArabic } from "@payroll/engine/marketing";
 import { marketingOk, marketingRefuse, type MarketingStoreOps }
   from "../ports";
 import { marketingKeyedId } from "./common";
@@ -42,14 +43,27 @@ function signed(docs: Doc[], artifact: string, key: string) {
     .sort((a, b) => b.envelope.version - a.envelope.version)[0];
 }
 
-/** The words of the copy for the slot's language. */
-function wordsOf(copy: Doc, language: string): string | undefined {
-  const blocks = rows(copy.body, "assets");
-  const mine = blocks.find((b) => b["language"] === language) ?? blocks[0];
-  const h = mine?.["headline"]?.[0]?.["words"];
-  const t = mine?.["body"]?.[0]?.["words"];
+/** The words of one block of the copy: headline, then body. */
+function blockWords(b: Record<string, any>): string | undefined {
+  const h = b["headline"]?.[0]?.["words"];
+  const t = b["body"]?.[0]?.["words"];
   const say = [h, t].filter((x) => typeof x === "string" && x !== "");
   return say.length ? say.join("\n\n") : undefined;
+}
+
+/** The words of the copy: the slot's language first, then every other
+ * language the copy carries, so a bilingual slot publishes both. */
+function wordsOf(copy: Doc, language: string): string | undefined {
+  const blocks = rows(copy.body, "assets");
+  const first = blocks.find((b) => b["language"] === language)
+    ?? blocks[0];
+  const order = first ? [first, ...blocks.filter((b) => b !== first)] : [];
+  const seen = new Set<string>();
+  for (const b of order) {
+    const w = blockWords(b);
+    if (w) seen.add(w);
+  }
+  return seen.size ? [...seen].join("\n\n") : undefined;
 }
 
 async function filesFor(s: MarketingStoreOps, client: string,
@@ -82,8 +96,9 @@ function build(client: string, slot: Slot, cal: Doc, parts: Parts,
   agent: "social-media-manager", payload: { type: "post", ref: id,
     hash: marketingPayloadHash("post", body as never) },
   platform: slot.platform, item: { type: "calendar-slot", id: keyOf(slot.id) },
-  carriesArabic: false, dueAt: due, notAfter: new Date(Date.parse(due)
-    + 168 * HOUR).toISOString(), idempotencyKey: `mk-${id}-${version}`,
+  carriesArabic: marketingCarriesArabic(post.words), dueAt: due,
+  notAfter: new Date(Date.parse(due) + 168 * HOUR).toISOString(),
+  idempotencyKey: `mk-${id}-${version}`,
   allowedBy: { by: "awaiting", person: "client" }, state: "held",
   attempts: 0 } as unknown as MarketingAction };
 }

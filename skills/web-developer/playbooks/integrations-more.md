@@ -55,7 +55,7 @@ through the secure form, what only the client does, how to test.
   number IDs, a system-user token and the app secret. Client only:
   business verification, number, display name approval, paying Meta.
   Consented contacts only, approved templates only, marketing only
-  09:00 to 18:00 Gulf time (our rule).
+  09:00 to 18:00 UAE time (our rule).
 
 ## Booking
 

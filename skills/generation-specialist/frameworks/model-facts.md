@@ -7,8 +7,9 @@ plan names a field that exists. Source: the read-only model catalogue of the
 host [S31]. It is a snapshot: re-read it every month and on any model
 change, and change the date only for the rows you re-read
 ([audit](../playbooks/audit-first-attempt.md), step 7). A model's absence
-here is not proof it is unavailable [S36]. Prices are never in this table:
-the estimate comes from the host per exact request.
+here is not proof it is unavailable [S36]. Prices are not in this table: see
+[unit prices](unit-prices.md) for the dated planning sheet; the estimate
+comes from the host per exact request.
 
 ## How to re-read it (monthly, 20 minutes)
 

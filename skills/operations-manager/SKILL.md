@@ -61,17 +61,18 @@ release levels and words are in the hand-offs standard; the
   date moves). Safe stop is a protective action: needs no release at
   any level; stop an automation we own, log it, tell the manager and
   account manager at once.
-- **Inside a standing release** (a person signs it once; limits, owner
-  and end date named): `ops-queue-rules` (WIP caps and queue rules);
-  `freelancer-roster`, at level 2 only (names the freelancers, the
-  rate, the monthly hour limit and the end date); temporary extra
-  checks after an error.
-- **Prepared for a person's release:** setting WIP caps and queue rules
-  at levels 0 and 1; moving work to a freelancer at levels 0 and 1;
-  tool purchases, upgrades, cancellations; access changes; automations
-  that write, post, email or spend, and re-running one; starting a
-  stopped automation again; any client-facing date; hires; the release
-  of a page to the public.
+- **Inside a standing release** (the owner signs it once for agency money, or
+  the client's authorised user releases it for client work, release level,
+  LEDGER 4a; limits, owner and end date named): `ops-queue-rules` (WIP caps
+  and queue rules); `freelancer-roster`, at level 2 only (names the
+  freelancers, the rate, the monthly hour limit and the end date); temporary
+  extra checks after an error.
+- **Prepared for the owner's or the client's release:** setting WIP caps and
+  queue rules at levels 0 and 1; moving work to a freelancer at levels 0 and
+  1; tool purchases, upgrades, cancellations; access changes; automations that
+  write, post, email or spend, and re-running one; starting a stopped
+  automation again; any client-facing date; hires; the release of a page to
+  the public.
 - **Never:** delete client data, accounts, backups or logs; contact a
   client or regulator; switch off a safeguard; pause another role's
   channel (ask its owner); spend or pay; change a procedure so that it
@@ -91,12 +92,16 @@ sign-off says accepted or declined, with the failed check named.
 
 ## Router
 
-Route by task first: new client, read confirm-resources then
-capacity-planning step 7; scope change, read scope-and-change-orders;
-client leaving, read client-offboarding; money, read agency-financials;
-filing dates, read corporate-admin-calendar. Data, contract, freelancer
-or tool: read uae.md first, then vendors or tool governance. Buyer
-security form: read client assurance.
+Route by task first: "switch tool", "contract renews", "notice period",
+"keeps our archive": read tool-selection, the notice and records parts;
+"left without handover", "only admin gone", "locked out of the client's
+account": read access-management, urgent recovery, then incident-response;
+new client, read confirm-resources then capacity-planning step 7;
+scope change, read scope-and-change-orders; client leaving, read
+client-offboarding; money, read agency-financials; filing dates, read
+corporate-admin-calendar. Data, contract, freelancer or tool: read
+uae.md first, then vendors or tool governance. Buyer security form:
+read client assurance.
 
 - [Operations review](playbooks/ops-review.md): read to build the review.
 - [Bottleneck](playbooks/bottleneck.md): read when work is late.
@@ -116,6 +121,8 @@ security form: read client assurance.
   when hours pass hours sold or a request is outside scope.
 - [Client service levels](playbooks/client-service-levels.md): read to
   set response times, triage tiers, escalation and breach reports.
+- [Service levels in Arabic](playbooks/service-levels-arabic.md): read for
+  the Arabic lines and the editor hand-off.
 - [Client offboarding](playbooks/client-offboarding.md): read when a
   client leaves: handback, access removal, deletion list.
 - [Retrospective meeting](playbooks/meeting-retro.md): read to chair a
@@ -123,7 +130,11 @@ security form: read client assurance.
 - [Team leadership](playbooks/team-leadership.md): read for objectives,
   coaching, underperformance and cover.
 - [Reviews in the room](playbooks/reviews-in-the-room.md): read to
-  prepare a person for a quarterly or client review.
+  prepare a presenter for a quarterly or client review.
+- [Watch rules](playbooks/watch-rules.md): read to set what is watched,
+  when it alerts and who is told.
+- [Retention schedule](playbooks/retention-schedule.md): read to set how
+  long client data and files are kept and who removes them.
 - [Agency financials](frameworks/agency-financials.md): read for margin,
   realisation, forecast and the board page.
 - [Admin calendar](frameworks/corporate-admin-calendar.md): read for
@@ -131,8 +142,10 @@ security form: read client assurance.
 - [Flow metrics](frameworks/flow-metrics.md): read to compute lead time, yield.
 - [Utilisation](frameworks/utilisation-queues.md): read for spare capacity.
 - [Constraints](frameworks/theory-of-constraints.md): read to pick a fix.
-- [Access](frameworks/access-management.md): read for joiners and leavers.
-- [Tool selection](frameworks/tool-selection.md): read for renewals.
+- [Access](frameworks/access-management.md): read for joiners, leavers
+  and a sole admin who left.
+- [Tool selection](frameworks/tool-selection.md): read for renewals,
+  missed notice dates and tools that hold records.
 - [Continuity](frameworks/business-continuity.md): read for backups, recovery.
 - [Ad account risk](frameworks/ad-account-risk.md): read to prevent a ban.
 - [Resource models](frameworks/resource-models.md): read to place work.
@@ -150,6 +163,10 @@ security form: read client assurance.
 - [Daleel answers](examples/answers-daleel.md)
 - [Rimal ops-review](examples/ops-review-rimal.md): read for computed metrics.
 - [Daleel SOP](examples/sop-daleel.md): read for a finished SOP.
+- [Manar service levels](examples/service-levels-manar.md): read for a
+  tiered sheet with its remedy priced.
+- [Wrong broadcast](examples/incident-wrong-post-sahaab.md): read for the first
+  30 minutes.
 - [Sahaab resources](examples/resource-confirmation-sahaab.md): read for one.
 - [Tharwa bottleneck](examples/bottleneck-tharwa.md): read for the method.
 - [Tharwa questionnaire](examples/questionnaire-tharwa.md): read for one.

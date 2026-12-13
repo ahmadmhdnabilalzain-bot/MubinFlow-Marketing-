@@ -6,7 +6,7 @@ matter for type, for interface and for character. Easing and
 springs are in [easing-and-springs.md](easing-and-springs.md). Title
 timing to speech is at home in video-editing `motion-and-titles.md`
 and is not repeated here. Numbers marked [judgment] are starting
-points that a frame check or a person may move.
+points that a frame check or a viewer may move.
 
 ## Time in frames
 

@@ -77,3 +77,4 @@ export {
   type ShaderSpec,
 } from "./shaders";
 export * as scrollTimeline from "./scroll-timeline";
+export * as consent from "./consent";

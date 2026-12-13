@@ -34,15 +34,16 @@ issue a verdict.
 1. Do not argue the point, agree to it or correct a legal statement.
 2. One public line: "We take this seriously. A member of our team will
    contact you privately today." No admission, no denial, no apology
-   for an unchecked fact.
+   for an unchecked fact. When duty is closed, say "by <next duty
+   hour>" in place of "today".
 3. Preserve the thread: screenshot with time, handle and link.
 4. Hand up inside the time the class sets (see
    [escalation](escalation-speed.md)): level 2 for a named authority or
    a data request, level 4 for a lawyer, a regulator or a threat;
    content about the state or religion is hidden on sight and told up
    inside the hour (see [escalation](escalation-speed.md)).
-5. Move the person private and let the client contact or counsel
-   answer. A person releases the answer.
+5. Move the person private and let the client contact or their lawyer
+   answer. The client releases the answer (release level, LEDGER 4a).
 6. Do not hide or delete the comment unless a written rule lists it or
    the Account Manager says so; a deleted legal threat looks like
    concealment and may be evidence.
@@ -54,6 +55,22 @@ issue a verdict.
   request on the same day to the client contact. [S12]
 - **Consumer rights**: the client's own refund and exchange policy
   answers first; you quote it dated. Anything beyond it is the client's.
+- **Warranty claims**: whether an item is covered, for how long, or
+  what repair is owed is the client's decision under its written
+  warranty, not yours. Quote the client's dated warranty page and the
+  route to the client contact; never say "covered", "not covered" or
+  "we will replace it". Take the order number and the photo in a
+  private route; hand up the same day (level 2; level 4 if a
+  consumer authority or a lawyer is named). Never decide a refund.
+- **Injury in store or on the premises**: a person says they were hurt
+  in a shop, a clinic, a car park or at an event. Care first: tell the
+  client's named person by phone at once, any hour (level 4, 15
+  minutes). One public line only, with no cause, no fault and no
+  amount: "We are sorry to hear this and a member of our team will
+  contact you privately today." Do not ask for details, photos of the
+  injury or medical facts in public: they are personal data. Save the
+  thread with time and handle; do not delete. The client's insurer and
+  lawyer decide the answer; never offer money or free goods.
 - **Health claims in comments**: do not confirm or deny that a product
   or treatment works, is safe or is suitable.
 - **Another person's data in a thread**: hide the comment, tell the
@@ -63,7 +80,8 @@ issue a verdict.
   file", or what was done for them, even when they said so themselves.
   Reply to what they wrote, move to a private route and let the client
   contact open the record. In a clinic or advisory firm this is the
-  default for every reply; a person's own words do not release it.
+  default for every reply; a person's own words do not release it;
+  the client does.
   [judgment]
 
 ## When the standard move is wrong
@@ -73,13 +91,22 @@ issue a verdict.
 - Replying with the statute: citing a law makes you its interpreter.
 - Deleting at once: the person screenshots first.
 
+## Worked mini-example (injury in store)
+
+Under a post by Farwa Furniture: "My son's hand was cut on a display
+shelf in your Mirdif store yesterday." Signals: injury, a minor,
+premises, a threat of claim implied. Level 4, phone to the Account
+Manager and the store director inside 15 minutes; one public line as
+above; screenshot; no request for photos in public; the client's
+insurer decides the next words.
+
 ## Worked mini-example
 
 Under a Tharwa Advisory post on VAT: "You gave me wrong advice and I
 lost AED 12,000. I will report you." Signals: money loss, a threat to
 report, advice. Level 4 to the Account Manager and the managing
 partner: public line of one sentence; screenshot; no reply to the
-amount. The client's counsel decides what is said next.
+amount. The client's lawyer decides what is said next.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

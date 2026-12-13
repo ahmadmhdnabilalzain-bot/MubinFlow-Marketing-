@@ -1,7 +1,7 @@
 # Checklist: design deliverable review
 
 Use before a verdict on a `design-deliverable`. A failed "Must pass"
-item is a `return`; an item only a person can answer is `hold`.
+item is a `return`; an item no automated check can answer is `hold`.
 
 ## Must pass
 - [ ] Every placement in the brief has an export at the stated size,
@@ -41,13 +41,15 @@ item is a `return`; an item only a person can answer is `hold`.
   permit number equal to the record, required line equal to the
   approved template.
 - [ ] Every phone number, URL, handle and QR code equals the approved
-  sheet and has a live test or a held item
+  sheet and has a contact test or a held item
   ([contact points](../playbooks/check-contact-points.md)).
 
-## Held for a person
-- [ ] Arabic lettering confirmed by a person (role named).
+## Arabic and held items
+- [ ] Arabic lettering: the machine Arabic check read every word
+  back and the reader panel passed (say "checked by automated
+  readers"; `docs/standards/automated-review.md`).
 - [ ] Cultural fit of dress and setting, where the brand sheet is
-  silent.
+  silent: avoid the element, or hold it and tell the client.
 
 ## Should pass
 - [ ] Hierarchy holds at thumbnail size: one thing leads.

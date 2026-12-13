@@ -25,7 +25,7 @@ Each item passes or fails on evidence. Fix failures before sending.
       done-condition.
 - [ ] Every decision point has a rule or an escalation.
 - [ ] Owner, backup, version, review date present.
-- [ ] A person or agent who had not done the task followed it without
+- [ ] An agent who had not done the task followed it without
       help; the test record is filled.
 - [ ] Old version retired, link updated, one copy only.
 - [ ] Change-log line added.

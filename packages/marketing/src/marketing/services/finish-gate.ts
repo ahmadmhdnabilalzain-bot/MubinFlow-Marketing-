@@ -21,8 +21,9 @@ export const MARKETING_FINISH_NEEDS: Record<FinishAct, readonly Need[]> = {
   export: [{ artifact: "rough-cut", signed: true },
     { artifact: "grade-pass", signed: false },
     { artifact: "sound-pass", signed: false }],
-  "export-picture": [{ artifact: "production-plan", signed: true },
-    { artifact: "design-deliverable", signed: true }],
+  // the picture is exported inside the task that makes the design,
+  // before the design is signed: the signed plan is the gate
+  "export-picture": [{ artifact: "production-plan", signed: true }],
 };
 
 async function latest(env: MarketingToolEnv, artifact: string,

@@ -18,7 +18,8 @@ data. [judgment]
   is cheap and explainable. Let a model tune it only when the rules
   break on volume or change. Keep a retiring expert's rules as an
   asset in the pack, not an exit note.
-- A model cannot warn of what it never saw; keep a person watching.
+- A model cannot warn of what it never saw; keep a monitor watching: a rule that
+  alerts the Account Manager.
 - Pull a model when output turns offensive, data is corrupt or access
   is compromised; the Account Manager decides, the log shows when.
 
@@ -60,12 +61,14 @@ Detail for the analyst: marketing-analyst pack.
 
 ## Checks on every model output
 
-- Sample 50 lines and compare with a person's reading.
+- Sample 50 lines and compare with a second blind model reader's scores.
 - Quote beside each tag; no tag without its source line.
 - Every figure tagged measured, benchmarked, inferred or assumed.
-- Arabic output reviewed by the Arabic Editor.
-- A segment from a model is not a segment until a person names it and
-  decides the action ([STP](stp-and-entry-points.md)).
+- Arabic output: OCR read-back, the shaping check
+  (`packages/arabic-check`) and the three-reader panel
+  (`packages/reader-panel`); checked by automated readers.
+- A segment from a model is not a segment until the strategist names it and
+  the client decides the action ([STP](stp-and-entry-points.md)).
 
 ## AI answers and search
 

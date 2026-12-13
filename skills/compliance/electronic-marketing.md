@@ -24,9 +24,9 @@ Messages arrive under four layers. Name the layer before you advise.
 - Platform terms (WhatsApp, the SMS aggregator, the telco). Not law,
   but they cut you off first [S39].
 
-If the client is a bank, insurer, broker or other Central Bank or SCA
-licensee, the Central Bank or SCA is the competent authority for its
-calls; stop and ask a person before drafting (see section 9) [S31].
+If the client is a bank, insurer, broker or other Central Bank or SCA licensee,
+the Central Bank or SCA is the competent authority for its calls; hold the item
+and ask the client in writing before drafting (see section 9) [S31].
 
 ## 2. Telemarketing rules (Cabinet Resolution 56 of 2024)
 
@@ -68,10 +68,10 @@ opened [S33]. Quote no figure to a client without saying so.
 
 - Consumers join by SMS "DNCR" to 2211 or 1012, and report a call by
   sending the number to the same codes [S36].
-- Whether a client may scrub against the registry, how to obtain
-  the list, or whether a business must register for access: not stated
-  in sources opened. Stop and ask a person; do not scrape or buy
-  numbers [unverified].
+- Whether a client may scrub against the registry, how to obtain the list, or
+  whether a business must register for access: not stated in sources opened.
+  Hold the item and ask the client in writing; do not scrape or buy numbers
+  [unverified].
 - Selling or trading consumer data for marketing without consent is
   barred (Art. 6(4)) [S31].
 - Existing-customer exemption: none appears in the text read. Do not
@@ -107,7 +107,7 @@ Sending hours: three sources, one working rule.
   marketing text messages and messages on social apps [S31]. The
   sources do not say which window governs a text.
 - Agency working rule [judgment]: schedule promotional SMS and
-  WhatsApp inside 09:00 to 18:00 until a person confirms the wider
+  WhatsApp inside 09:00 to 18:00 until the client confirms in writing the wider
   window. Reason: the narrower window satisfies all three readings.
   Cost: a lost evening send slot; the cost of the other reading being
   wrong is a breach.
@@ -146,7 +146,8 @@ Vendor checklist before the first send [judgment]:
   client's trade licence and approved as promotional.
 - The vendor's current registration documents, fees and review times
   in writing.
-- Send window set to 09:00 to 18:00 until a person confirms otherwise.
+- Send window set to 09:00 to 18:00 until the client confirms in writing
+  otherwise.
 - Free stop reply on every promotional message, honoured at once.
 - Opt-in log (who, when, wording shown, source) exported with the
   list.
@@ -167,14 +168,14 @@ fastest route to a blocked sender ID [judgment].
 
 ## 5. Email
 
-- No UAE federal email-marketing statute or TDRA email annex was found
-  in opened sources. Ask TDRA or the client's counsel whether the 2009
-  policy reaches a client's own list; until they answer, apply the
-  working rule below. The 2009 policy defines electronic communications
-  to include email and requires opt-in unless an annex says otherwise,
-  an unsubscribe in every marketing message, and no charge to
-  unsubscribe [S34]. Its duties fall on licensed telcos; whether it
-  reaches a client's own mailing list directly is unclear [judgment].
+- No UAE federal email-marketing statute or TDRA email annex was found in opened
+  sources. Ask the client to put to TDRA or their lawyer whether the 2009 policy
+  reaches a client's own list; until they answer, apply the working rule below.
+  The 2009 policy defines electronic communications to include email and
+  requires opt-in unless an annex says otherwise, an unsubscribe in every
+  marketing message, and no charge to unsubscribe [S34]. Its duties fall on
+  licensed telcos; whether it reaches a client's own mailing list directly is
+  unclear [judgment].
 - Federal Decree-Law 14 of 2023 on trading by modern technological
   means covers online sellers. A law-firm article reads Article 6 as
   giving consumers a clear option to opt out of marketing
@@ -184,10 +185,10 @@ fastest route to a blocked sender ID [judgment].
 - Decree-Law 45 of 2021 does bind the sender as controller for the
   address list: consent must be provable, clear, and easy to withdraw;
   the person may object to direct marketing at any time [S40].
-- Free zones: the Decree-Law excludes free-zone companies that have
-  their own data law [S40]. DIFC and ADGM have their own laws with a
-  direct-marketing objection right; the texts were read but are not
-  carried as sources, so check them with counsel [unverified].
+- Free zones: the Decree-Law excludes free-zone companies that have their own
+  data law [S40]. DIFC and ADGM have their own laws with a direct-marketing
+  objection right; the texts were read but are not carried as sources, so hold
+  them until the client's lawyer answers [unverified].
 - Working rule: opt-in with proof, unsubscribe link, working sender
   identity, honour opt-out within 24 hours [judgment].
 - Mailbox providers: the large providers require senders to honour an
@@ -271,10 +272,10 @@ withdrawal log with timestamps.
 2. Pull the consent record, the sender ID, the send log, the vendor.
 3. Check whether the number is on the DNCR and the time sent.
 4. Do not message the complainant to argue.
-5. Hand to a person (section 9) with the evidence; no admissions.
-Done when the number is suppressed and the file is assembled.
+5. Hold and ask the client in writing (section 9) with the evidence; no
+   admissions. Done when the number is suppressed and the file is assembled.
 
-## 9. Stop and ask a person
+## 9. Hold the item and ask the client in writing
 
 - A list with no proof of consent, or bought, scraped or inherited.
 - Any plan to call or text customers of a bank, insurer or broker.
@@ -295,5 +296,5 @@ the confirmed numbers, at 11 am under an AD- sender with a free stop
 reply. Message to the client: the slot costs little, an unproven list
 risks the sender ID.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

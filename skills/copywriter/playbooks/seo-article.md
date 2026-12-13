@@ -29,7 +29,7 @@ standard to cite.
 4. **Draft** following
    [search and AI answers](../frameworks/writing-for-search-and-ai.md):
    people-first, original, accurate and dated, with a clear byline and
-   reviewer where the topic is health, finance or tax. Google asks
+   a named reviewer where the topic is health, finance or tax. Google asks
    readers be told who wrote and how [S1]. Done when each section has
    one concrete detail (a number, name, date, example).
 5. **Cite and date.** Every rule, rate or deadline names its authority
@@ -43,8 +43,9 @@ standard to cite.
    brief with a descriptive anchor; one CTA that fits the reader's
    stage, usually a guide download or a call booking, never a hard
    sell at stage 1 to 2.
-8. **Use of AI help**: if a draft was machine-assisted, a person must
-   check every fact and add original value. Mass-produced pages with
+8. **Use of AI help**: if a draft was machine-assisted, the claims gate
+   (`preflight-claims`) checks every fact and the `copy-lint`
+   package flags thin passages; add original value. Mass-produced pages with
    no added value fall under the spam policy on scaled content [S2].
    Run [machine-text marks](../frameworks/machine-text-marks.md).
 9. **Edit and fact-check** with

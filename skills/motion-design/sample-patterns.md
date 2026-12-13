@@ -27,8 +27,8 @@ habits of good animation and motion graphics too:
    silence is used as a beat.
 
 The viewer (Gemini) marked the anchor 6 of 10, the same as a typical clip,
-so its mark cannot set the bar. Use the checks below and a person looking
-at frames [S81][judgment].
+so its mark cannot set the bar. Use the checks below and a blind model viewer
+looking at frames [S81][judgment].
 
 ## Quality bar
 

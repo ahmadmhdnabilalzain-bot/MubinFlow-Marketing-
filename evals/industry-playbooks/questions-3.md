@@ -43,7 +43,8 @@ what should an agent quote to a hotel client?
 What first-reply targets does the pack set for portal leads, and what is the
 rule for car portals?
 
-- Expected: Working hours: first human reply within 5 minutes, ceiling 15;
+- Expected: Working hours: first reply from the client's team within 5
+  minutes, ceiling 15;
   out of hours an automatic WhatsApp acknowledgement within 1 minute naming
   the item. Car portals: the 15-minute rule.
 - File: lead-platforms.md
@@ -123,7 +124,7 @@ What did Bain and Altagamma say about Middle East luxury growth in 2025, and
 what is the caveat?
 
 - Expected: The Middle East was the brightest region, expected growth of 4 to
-  6 per cent, helped by Dubai and Abu Dhabi tourism and Saudi demand. The
+  6 per cent, helped by Dubai and Abu Dhabi tourism. The
   caveat: a headline estimate, not a UAE-only figure.
 - File: luxury.md
 

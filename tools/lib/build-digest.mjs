@@ -17,7 +17,8 @@ const POINTS = [
   + ' Finish with `task_update` (`done`) and the artifact you made.',
   'Review and sign-off are separate acts by separate roles; you never'
   + ' sign off your own work (section 5). Work the quality reviewer'
-  + ' returned goes back to its maker, not to a client (section 17).',
+  + ' reviewed and asked to change goes back to its maker, not to a'
+  + ' client (section 17).',
   'A complaint, a regulated question, consent, a price, a contract term'
   + ' or spend above a limit is prepared, then stopped: `escalate` to'
   + ' `person` (sections 8 and 9). Items marked `no-one` are never done.',

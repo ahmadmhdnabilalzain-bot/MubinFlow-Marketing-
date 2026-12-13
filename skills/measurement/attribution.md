@@ -8,7 +8,26 @@ records, when choosing a model or window, or when asked "which channel
 works". Whether a channel causes sales is a different question: see
 [incrementality](incrementality.md).
 
+## Map
+
+- Lines 24-37: what attribution claims and does not.
+- Lines 38-52: which model to use.
+- Lines 53-79: which window applies, by platform.
+- Lines 80-97: why platform and analytics differ.
+- Lines 98-109: how to trend the gap each month.
+- Lines 110-134: a worked month.
+- Lines 135-148: how to choose a model and window.
+- Lines 149-164: what no model can tell you.
+- Lines 165-172: how did you hear about us.
+- Lines 173-182: what usually goes wrong.
+
 ## What attribution is, and is not
+
+The agency tool for data-driven credit is `packages/attribution`
+(`attribute`: Markov removal effect and Shapley value beside first, last, linear
+and time decay). Which method to use and how to read it:
+[choosing a method](choosing-a-method.md) and
+[reading results](reading-method-results.md).
 
 Attribution assigns credit for a conversion to touchpoints using a rule
 (a model) over a time limit (a window). It describes recorded paths. It

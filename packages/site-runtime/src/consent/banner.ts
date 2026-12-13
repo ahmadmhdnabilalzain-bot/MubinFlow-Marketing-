@@ -1,0 +1,71 @@
+// The banner and the preference panel, on vanilla-cookieconsent (MIT).
+// The library only draws and handles the dialogs; the answer is copied
+// into our own store, which tags and the server-side conversions read.
+// "Accept all" and "Reject all" are equal buttons. Keyboard: the
+// library traps focus in the open dialog, Tab and Shift+Tab move,
+// Enter and Space act, Escape closes the panel.
+import * as CC from "vanilla-cookieconsent";
+import { decide, type Category } from "./state";
+import { TEXTS, type Lang, type Texts } from "./texts";
+import type { Store } from "./store";
+
+const OPTIONAL: Exclude<Category, "necessary">[] =
+  ["analytics", "marketing", "preferences"];
+
+function translation(t: Texts) {
+  const sections = [
+    { title: t.rows.necessary.title,
+      description: t.rows.necessary.description,
+      linkedCategory: "necessary" },
+    ...OPTIONAL.map((c) => ({ title: t.rows[c].title,
+      description: t.rows[c].description, linkedCategory: c })),
+  ];
+  return {
+    consentModal: { title: t.title, description: t.description,
+      acceptAllBtn: t.acceptAll, acceptNecessaryBtn: t.rejectAll,
+      showPreferencesBtn: t.manage },
+    preferencesModal: { title: t.prefsTitle, acceptAllBtn: t.accept,
+      acceptNecessaryBtn: t.rejectAll, savePreferencesBtn: t.save,
+      closeIconLabel: t.close, sections },
+  };
+}
+
+export interface ConsentUi {
+  showPreferences(): void;
+  dispose(): void;
+}
+
+export interface ConsentOptions { lang?: Lang; store: Store }
+
+/** Shows the banner until the visitor chooses; a stored choice is not
+ * asked again. Returns `showPreferences` for a footer link. */
+export async function mountConsent(o: ConsentOptions): Promise<ConsentUi> {
+  const lang: Lang = o.lang ?? (document.documentElement.lang === "ar"
+    ? "ar" : "en");
+  const sync = () => {
+    const pick: Partial<Record<Category, boolean>> = {};
+    for (const c of OPTIONAL) pick[c] = CC.acceptedCategory(c);
+    o.store.set(decide(pick));
+  };
+  await CC.run({
+    revision: 1,
+    autoClearCookies: true,
+    hideFromBots: false,
+    categories: { necessary: { enabled: true, readOnly: true },
+      analytics: {}, marketing: {}, preferences: {} },
+    guiOptions: {
+      consentModal: { layout: "box inline", position: "bottom center",
+        equalWeightButtons: true, flipButtons: false },
+      preferencesModal: { layout: "box", equalWeightButtons: true,
+        flipButtons: false },
+    },
+    language: { default: lang, rtl: "ar",
+      translations: { en: translation(TEXTS.en),
+        ar: translation(TEXTS.ar) } },
+    onFirstConsent: sync, onConsent: sync, onChange: sync,
+  });
+  return {
+    showPreferences: () => CC.showPreferences(),
+    dispose: () => { CC.reset(); },
+  };
+}

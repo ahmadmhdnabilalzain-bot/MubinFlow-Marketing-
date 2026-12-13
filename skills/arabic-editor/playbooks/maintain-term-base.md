@@ -38,7 +38,7 @@ a row with no evidence, and putting a client name in the base.
 
 Arabic-Arabic dictionaries and regulator pages: the agent reads them on the web.
 A glossary program or a shared spreadsheet: the app holds the base as a document
-the agent can read and store; a person keeps any external copy. A client's
+the agent can read and store; the client keeps any external copy. A client's
 confirmation reaches the agent only through the account manager.
 
 ## Failures and how to catch them

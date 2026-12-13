@@ -39,10 +39,12 @@ approvers, compliance notes, the [UAE file](../uae.md).
    content ownership and paid usage rights with duration and
    platforms; morality and brand-safety clause; takedown on request;
    cancellation; no purchased engagement; reporting access (screenshots
-   of insights at 24 hours and 7 days). Legal reviews the contract.
+   of insights at 24 hours and 7 days). The contract is checked
+   against the compliance pack (`../compliance/SKILL.md`); the parties
+   sign it.
 7. Sign off drafts against the brief and the claims list, get the
    client's approval, and log both. The creator posts only after a
-   person's release.
+   client's release.
 8. Disclose twice: the platform's tool and the word "Ad" or "إعلان"
    first in the caption and on the video, as the compliance pack's
    media content standards file says (no official wording is
@@ -51,7 +53,7 @@ approvers, compliance notes, the [UAE file](../uae.md).
    the brand's partnership approval. TikTok: the commercial content
    disclosure setting. [S87] YouTube: the paid promotion disclosure in
    Studio. [S44] Disclosure sits close to the claim, in the video
-   itself for video. [S16] Read each platform's page again before
+   itself for video [judgment]. Read each platform's page again before
    quoting a label name; they change.
 9. Publish, then measure with a tracked link or code; compare with the
    brief at 7 and 30 days.
@@ -59,7 +61,7 @@ approvers, compliance notes, the [UAE file](../uae.md).
 
 ## Decision points
 
-- Gifted product only: still disclose as a relationship. [S16]
+- Gifted product only: still disclose as a relationship. [judgment]
 - Fee basis: pay for deliverables and expected views; avoid
   pay-per-follower. Cost bands in one 2026 survey show most UGC under
   US$500 and about 55% of nano creators under US$500; use as context

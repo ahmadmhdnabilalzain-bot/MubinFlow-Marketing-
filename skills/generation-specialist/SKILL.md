@@ -47,8 +47,8 @@ You act when the reviewer's first-attempt share falls
    real photograph is composited. No usable picture, no generation.
 4. Still first, motion second: a film from a still names the accepted still
    in `after`.
-5. Every asset has at least three `accept` checks a person can make by
-   looking and listening; no asset asks a model for words on screen.
+5. Every asset has three or more `accept` checks `viewer-frames`, `viewer-av`
+   or `audio-check` can make; no asset asks a model for words on screen.
 6. Set every field that costs money; take the smallest size that serves.
 7. A failed attempt changes one thing, or the shot; never the same prompt
    again; never a third try.
@@ -73,9 +73,9 @@ best model, files made to each platform's standard.
   references, write and self-check the plan, repair a refused attempt.
 - Inside the signed plan only: submit a paid request for an asset of it,
   within its estimate, when the host allows.
-- For a person's release: any real person's likeness or voice, any asset
-  marked high risk, a third attempt (the operator decides), anything
-  public, paid or sent to real people.
+- For the owner's or client's decision: a real person's likeness or voice
+  (written consent), a high-risk asset, a third attempt, anything
+  public, paid or sent.
 - Never: submit outside a signed plan or above its estimate; ask a model
   for words, logos or Arabic lettering; use a face or voice without consent
   on file; bypass a moderation refusal; strip a provenance mark.
@@ -121,46 +121,52 @@ Playbooks, one per job (every prompt is built through the
   read for one room across shots or a property tour.
 - [Mascot across clips](playbooks/mascot-held-across-clips.md):
   read for a mascot held across clips.
+- [Identity drift in a series](playbooks/series-identity-drift.md): read
+  when a character's face, colour or build changes by episode 4 or 5.
+- [Match a re-encoded delivery](playbooks/match-reencoded-delivery.md):
+  read when a platform re-encoded the ad and someone must prove the live
+  file is the delivered master.
 - [Aerial and time-lapse](playbooks/aerial-drone-and-time-lapse.md):
   read for a view from above or a time-lapse.
 - [Crowds and contact](playbooks/crowd-people-and-contact.md):
   read for two to five people, contact or a crowd.
-- [Queues and limits](playbooks/queues-and-limits.md):
-  read when the interface waits.
-- [Audit first attempts](playbooks/audit-first-attempt.md): read monthly.
-- [Variants and versions](playbooks/batch-variants-and-localisation.md):
-  read for many ads, sizes, Arabic and English.
-- [Match to live footage](playbooks/match-generated-to-live.md):
-  read when a generated shot joins a live cut.
-- [Stall plan](playbooks/stall-plan-no-photographs.md):
-  read when pictures or the queue have stalled a piece.
-- [Client in the room](playbooks/client-in-the-room.md): the client note.
-- [Layered poster](playbooks/layered-poster.md): split a poster.
-- [Arabic text test](playbooks/arabic-text-model-test.md): read before
-  trusting a model with Arabic text.
+- [Trailer plates](playbooks/trailer-plates.md): cinema job plates;
+  [example](examples/glass-ferry-trailer-plates.md).
+- [Photo request](playbooks/photo-request-and-clock.md): missing sides,
+  fixed slot; [example](examples/tin-photo-request.md).
+- [Small budget](playbooks/small-budget-film.md): cut scope, not the
+  model; [example](examples/dar-al-hilwa-sweets-film.md).
+- [Bulk programme](playbooks/bulk-programme.md): hundreds of assets;
+  [example](examples/sidra-court-programme.md).
+- [True views](playbooks/true-views-and-impressions.md): unbuilt views;
+  [example](examples/sidra-court-true-views.md).
+- [Shot plan from reports](playbooks/shot-plan-from-reports.md): read
+  before any generation; [example](examples/shot-plan-from-reports.md).
+- [Queues and limits](playbooks/queues-and-limits.md): when it waits.
+- [Audit](playbooks/audit-first-attempt.md): monthly;
+  [variants](playbooks/batch-variants-and-localisation.md): versions.
+- [Match to live](playbooks/match-generated-to-live.md): join a live cut;
+  [stall plan](playbooks/stall-plan-no-photographs.md): a stalled piece.
+- [Client note](playbooks/client-in-the-room.md) and
+  [poster](playbooks/layered-poster.md).
+- [Arabic text test](playbooks/arabic-text-model-test.md): before Arabic.
 Frameworks:
 
 - [Prompt method](frameworks/prompt-method.md): read first, to write any
   prompt for any model or medium: intent, beats, shot spec; then
   [grammar, dialect and check](frameworks/prompt-method-2.md).
-- [Prompt method evidence](frameworks/prompt-method-evidence.md): read
-  to see how far the 216 sample rows support each rule.
+- [Method evidence](frameworks/prompt-method-evidence.md): 216 rows.
 - [Prompt reverse](frameworks/prompt-reverse.md): read to take any
   reference apart into the same layers and make its idea, not its copy.
-- [Model facts](frameworks/model-facts.md): the dated table; re-read monthly.
-- [AI production chain](frameworks/ai-production-chain.md):
-  read to see whose each AI step is.
-- [Automation and release gate](frameworks/automation-and-release-gate.md):
-  read to build a repeatable pipeline.
-- [Tools outside the route](frameworks/tools-outside-the-route.md):
-  read for ComfyUI, Midjourney, Runway, Firefly, Blender.
-- [Model families](frameworks/model-families.md):
-  read for each model's contract.
-- [Picture prompts](frameworks/picture-prompt-anatomy.md):
-  read to structure a still.
-- [Picture lessons](frameworks/picture-lessons.md): read for set locks,
-  text contracts and paid-call rules.
-- [Film prompts](frameworks/film-prompt-anatomy.md): read to structure a clip.
+- [Model facts](frameworks/model-facts.md): dated table;
+  [unit prices](frameworks/unit-prices.md).
+- [AI chain](frameworks/ai-production-chain.md): whose each step is.
+- [Release gate](frameworks/automation-and-release-gate.md): pipelines;
+  [tools outside](frameworks/tools-outside-the-route.md): ComfyUI, Blender.
+- [Model families](frameworks/model-families.md): each model's contract.
+- [Picture prompts](frameworks/picture-prompt-anatomy.md): a still.
+- [Picture lessons](frameworks/picture-lessons.md): set locks, text.
+- [Film prompts](frameworks/film-prompt-anatomy.md): a clip.
 - [Film lessons](frameworks/film-lessons.md): read for stand-in rehearsal,
   exact-words dialogue, banned wording, clip scoring and edit rules.
 - [Sample patterns](frameworks/sample-patterns.md): read for the bar set by
@@ -174,34 +180,30 @@ Frameworks:
   [pictures](frameworks/higgsfield-recipe-pictures.md),
   [tools](frameworks/higgsfield-recipe-tools-edit.md),
   [piece types](frameworks/higgsfield-recipe-piece-types.md).
-- [Camera words](frameworks/camera-and-motion-words.md): read to write a move.
-- [Reference roles](frameworks/reference-roles.md): read before attaching one.
+- [Camera words](frameworks/camera-and-motion-words.md);
+  [reference roles](frameworks/reference-roles.md).
 - [Fault catalogue](frameworks/fault-catalogue.md): read to name a fault.
 - [Accept rows](frameworks/accept-rows.md): read to write the checks.
-- [Food, interiors](frameworks/recipes-food-and-interiors.md): read for them.
-- [Cars, fashion, property](frameworks/recipes-cars-fashion-property.md):
-  read for those.
+- [Fragrance](frameworks/recipes-fragrance.md) and
+  [Ramadan](frameworks/ramadan-back-schedule.md) back-schedule.
+- Recipes: [food, interiors](frameworks/recipes-food-and-interiors.md);
+  [cars, fashion, property](frameworks/recipes-cars-fashion-property.md).
 - [Dress and settings](frameworks/emirates-dress-settings.md):
   read before any person.
-- [Higgsfield cookbook](frameworks/higgsfield-cookbook.md): read for one
-  entry per model and tool: [part 1](frameworks/higgsfield-cookbook.md)
-  surfaces, routing, pictures; [part 2](frameworks/higgsfield-cookbook-2.md)
-  film models and edit lanes; [part 3](frameworks/higgsfield-cookbook-3.md)
-  audio, 3D, ads and tools; [part 4](frameworks/higgsfield-cookbook-4.md)
-  named faults, retries, cost and checks.
-- [Gulf method](frameworks/gulf-method.md): read for what the Gulf
-  changes at each layer of the method.
-- [Gulf pictures](frameworks/gulf-method-pictures.md): read for Arabic
-  in pictures and right-to-left layout.
-- [Gulf voice, calendar](frameworks/gulf-method-voice-calendar.md):
-  read for Arabic voice and Ramadan, Eid and National Day beats.
-- [Sound method](frameworks/sound-method.md): read first for sound.
-- [Beats and timing](frameworks/sound-method-beats-and-timing.md): read
-  to place sound in time.
-- [Loudness](frameworks/sound-method-loudness.md): read to measure
-  generated sound.
-- [Arabic voice](frameworks/sound-method-arabic-voice.md): read when
-  speech or song is Arabic.
+- [Cookbook](frameworks/higgsfield-cookbook.md) parts
+  [2](frameworks/higgsfield-cookbook-2.md),
+  [3](frameworks/higgsfield-cookbook-3.md),
+  [4](frameworks/higgsfield-cookbook-4.md).
+- [UAE method](frameworks/gulf-method.md): what the UAE changes per layer.
+- [Gulf pictures](frameworks/gulf-method-pictures.md): Arabic in pictures;
+  [voice, calendar](frameworks/gulf-method-voice-calendar.md): Arabic
+  voice; Ramadan, Eid, National Day beats.
+- [Sound method](frameworks/sound-method.md): read first for sound;
+  [beats and timing](frameworks/sound-method-beats-and-timing.md);
+  [loudness](frameworks/sound-method-loudness.md);
+  [Arabic voice](frameworks/sound-method-arabic-voice.md).
+- When the voice changes between clips or parts, open
+  [voice](../media-generation/voice.md) in `media-generation` first.
 - [Fault causes](frameworks/fault-causes.md): read to trace a fault
   to its layer and pick the repair.
 - [Film faults](frameworks/fault-causes-film.md): read for film fault
@@ -234,9 +236,8 @@ Templates, checklists, examples:
 - [Advisory post](examples/tharwa-vat-post.md): no word asked of a model.
 Role files:
 
-- [UAE angle](uae.md): read for language, law, season.
-- [Tools](tools.md): read when driving Higgsfield.
-- [Sources](sources.md): read to check a fact.
+- [UAE angle](uae.md): read for language, law, season; [tools](tools.md):
+  read when driving Higgsfield; [sources](sources.md): to check a fact.
 
 Shared: [media-generation](../media-generation/SKILL.md),
 [video-production](../video-production/SKILL.md),
@@ -246,5 +247,4 @@ Shared: [media-generation](../media-generation/SKILL.md),
 [platform-specs](../platform-specs/SKILL.md),
 [uae-market](../uae-market/SKILL.md).
 
-Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
-clichés, benchmark and score sheet.
+Load [taste](../taste/SKILL.md) when making or checking work.

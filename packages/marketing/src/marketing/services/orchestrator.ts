@@ -6,14 +6,17 @@ import { MarketingClientId, MarketingPeriod } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { z } from "zod";
 import {
-  marketingRefuse, type MarketingPorts, type MarketingRunCapability,
+  marketingOk, marketingRefuse, type MarketingPorts,
+  type MarketingRunCapability,
 } from "../ports";
 import {
   marketingDoor, marketingRefuseInternal, marketingSafely,
 } from "./common";
 import type { MarketingLessonStore } from "./lesson-store";
 import type { MarketingMeter } from "./meter";
-import { marketingWalk, type MarketingWalkEnv } from "./orchestrator-walk";
+import {
+  marketingCollect, marketingWalk, type MarketingWalkEnv,
+} from "./orchestrator-walk";
 import type { MarketingToolHostFactory } from "./toolhost";
 
 /** Why the orchestrator refused. */
@@ -30,6 +33,10 @@ export type MarketingOrchestratorDeps = {
   run: MarketingRunCapability;
   tools: MarketingToolHostFactory;
   meter: Pick<MarketingMeter, "mayAttempt" | "recordCost">;
+  /** Asked before a step that spends; unpaid month: the step waits.
+   * Unset: no payment gate (tests of other things). */
+  maySpend?: (client: string, month: string) =>
+    Promise<{ ok: true } | { ok: false; reason: string }>;
   /** Approved lessons shown at a task's start; none if unset. */
   lessons?: MarketingLessonStore;
 };
@@ -82,8 +89,9 @@ export function marketingOrchestrator(ports: MarketingOrchestratorPorts,
     env = { ports, deps: { ...deps }, options: { ...options },
       owner: options.owner ?? crypto.randomUUID() };
   } catch {
-    return { runClient: async (_input: unknown) => marketingRefuse(
-      "internal-error" as const, "the options cannot be read") };
+    const bad = async (_input: unknown) => marketingRefuse(
+      "internal-error" as const, "the options cannot be read");
+    return { runClient: bad, takeUp: bad };
   }
   return {
     /** Walks one client and period until every step open waits for a
@@ -94,6 +102,16 @@ export function marketingOrchestrator(ports: MarketingOrchestratorPorts,
         const p = marketingDoor(In, input);
         if (!p.ok) return p;
         return marketingWalk(env, p.value.client, p.value.period);
+      }, marketingRefuseInternal);
+    },
+    /** Keeps the runs placed earlier and since ended, for a client
+     * and period; how many were taken up. */
+    takeUp: async (input: unknown) => {
+      return marketingSafely(async () => {
+        const p = marketingDoor(In, input);
+        if (!p.ok) return p;
+        return marketingOk({ taken: await marketingCollect(env,
+          p.value.client, p.value.period) });
       }, marketingRefuseInternal);
     },
   };

@@ -9,7 +9,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { nodeLines, WIDTH } from './lib/build-yaml.mjs';
-import { roleLines, routerLines } from './lib/build-role.mjs';
+import { habitLines, roleLines, routerLines } from './lib/build-role.mjs';
 import { digestLines } from './lib/build-digest.mjs';
 import {
   bodySchema, shapeFile, SHAPES_DIR, SHAPES_SKILL,
@@ -158,7 +158,8 @@ function fileText(id, data, ctx, root) {
   const front = frontMatter(id, data, ctx, root);
   const { shared } = sharedPacks(id, data, root);
   const lines = [...front, '',
-    ...roleLines(id, data), '', ...routerLines(id, shared), '',
+    ...routerLines(id, shared), '', ...habitLines(), '',
+    ...roleLines(id, { ...data, callers: ctx.callers ?? [] }), '',
     ...digestLines(), ''];
   return lines.join('\n');
 }
@@ -250,7 +251,16 @@ export async function loadContext(root) {
   const shapes = Object.fromEntries(
     Object.entries(contract.MARKETING_REGISTRY).map(([id, e]) => [id,
       { sections: e.sections, header: e.header, body: bodySchema(z, e) }]));
-  return { tools, shapes };
+  return { tools, shapes, callers: callersOf(contract) };
+}
+
+// Who may call each act or tool of their own, from the contract.
+function callersOf(contract) {
+  const make = Object.entries(contract.MARKETING_MAKE_CALLERS)
+    .map(([act, roles]) => ({ tool: 'media_make', act, roles }));
+  const parts = Object.entries(contract.MARKETING_PARTS_CALLERS)
+    .map(([tool, roles]) => ({ tool, roles }));
+  return [...parts, ...make];
 }
 
 export async function main(argv) {

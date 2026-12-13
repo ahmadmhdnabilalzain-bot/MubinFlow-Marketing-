@@ -244,4 +244,4 @@ How it works [S52][S40]:
 - Shadow pixel ratio to the plate within the range the brief gives
   [judgment].
 - Projection error of a known point at most 2 pixels.
-- Whether the product belongs in the scene is `viewer-or-person`.
+- Whether the product belongs in the scene is `viewer-or-check`.

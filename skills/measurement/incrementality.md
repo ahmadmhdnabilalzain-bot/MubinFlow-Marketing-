@@ -9,7 +9,24 @@ a budget argument, or when planning a holdout, geo test or lift study.
 Attribution describes paths; incrementality estimates cause (see
 [attribution](attribution.md)).
 
+## Map
+
+- Lines 22-36: what the question is.
+- Lines 37-80: which method, best to weakest.
+- Lines 81-109: what a small advertiser can do.
+- Lines 110-127: a holdout worked case.
+- Lines 128-143: checklist for any test.
+- Lines 144-154: how to read a result.
+- Lines 155-164: what usually goes wrong.
+
 ## The question
+
+The agency tools are `packages/lift` (matched markets, power, readout:
+`matchMarkets`, `minimumDetectableLift`, `readout`; a held-out
+audience: `holdoutMdl`, `inHoldout`) and `packages/mix-model`
+(`runMixModel`). Pick between them and read their output with
+[choosing a method](choosing-a-method.md) and
+[reading results](reading-method-results.md).
 
 Incremental conversions = conversions with the ads minus conversions
 that would have happened without them. **Incremental ROAS** = incremental

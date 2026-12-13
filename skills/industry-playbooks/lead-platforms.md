@@ -78,11 +78,11 @@ direction, not as a number [unverified].
   minutes [S26]. Use it as the dealer ceiling.
 - Everywhere else, start with these targets and change them after 30
   days of the client's own data [judgment]:
-  - Working hours: first human reply within 5 minutes by WhatsApp or
-    call; ceiling 15 minutes.
+  - Working hours: first reply from the client's own team within 5
+    minutes by WhatsApp or call; ceiling 15 minutes.
   - Out of hours: an automatic WhatsApp acknowledgement within 1 minute
     naming the exact listing, room, car or slot the person asked
-    about, and the time a person will reply (next morning, by 10:00).
+    about, and the time the client's team will reply (next morning, by 10:00).
   - Prayer, Friday and Ramadan hours move the rota, not the target;
     see [uae-market](../uae-market/SKILL.md).
 - A generic "thanks for your enquiry" does not stop the clock: the

@@ -295,3 +295,92 @@ and loudness are in the shared packs and are not repeated here.
 - retrieved: 2026-12-10
 - tier: P
 - supports: 7 to 1 enhanced level; 4.5 to 1 for large text
+
+## S31
+- title: DCI specification page
+- publisher: Digital Cinema Initiatives, LLC
+- url: https://www.dcimovies.com/specification/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: DCI publishes the digital cinema system specification; the
+  page names the specification and its disclaimer (the specification
+  PDF itself was not reached; its numbers are taken from S32)
+
+## S32
+- title: DCI-P3
+- publisher: Wikipedia (citing SMPTE EG 432-1 and RP 431-2)
+- url: https://en.wikipedia.org/wiki/DCI-P3
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: theatrical 2.6 gamma, nominal white 48 cd per square
+  metre (14 foot-lamberts), white near x 0.314 y 0.351 (about 6,300 K),
+  primaries R 0.680 0.320, G 0.265 0.690, B 0.150 0.060; RP 431-2
+  defines the reference projector and environment
+
+## S33
+- title: Dolby Vision
+- publisher: Wikipedia (citing Dolby support articles)
+- url: https://en.wikipedia.org/wiki/Dolby_Vision
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: S
+- supports: dynamic metadata per shot (L1 analysis, L2 trims, L8 and
+  L3 trims in version 4.0 with hue and saturation trims); trims are
+  made for each target display in nits and gamut; the Dolby support
+  page itself was not reached
+
+## S34
+- title: Log C (ARRI image science)
+- publisher: ARRI
+- url: https://www.arri.com/en/learn-help/learn-help-camera-system/image-science/log-c
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: Log C is flat and desaturated by design; LogC3 and LogC4
+  differ (different sensors); LogC3 footage can be developed to LogC4
+  only from ARRIRAW in the maker's SDK
+
+## S35
+- title: ARRI LogC4 logarithmic colour space specification
+- publisher: ARRI
+- url: https://www.arri.com/resource/blob/278790/bea879ac0d041a925bed838ed4a972ad/2018-10-arri-logc4-and-arri-wide-color-gamut-data.pdf
+- published: 2025-01-23
+- retrieved: 2026-12-11
+- tier: P
+- supports: LogC4 is exposure-index independent; scene-linear 0.18
+  encodes to 0.2784; 10-bit LogC4 is not for archival or interchange
+
+## S36
+- title: Recommendation ITU-R BT.709-6, parameter values for HDTV
+- publisher: ITU-R
+- url: https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.709-6-201506-I!!PDF-E.pdf
+- published: 2015-06
+- retrieved: 2026-12-13
+- tier: P
+- supports: luma Y' is formed from non-linear signals (0.2126, 0.7152,
+  0.0722); n-bit coding puts black at 16 x 2^(n-8) and white at
+  235 x 2^(n-8), so 64 and 940 in 10 bits
+
+## S37
+- title: Web Content Accessibility Guidelines (WCAG) 2.2, relative
+  luminance and contrast ratio definitions
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: 2024-12
+- retrieved: 2026-12-13
+- tier: P
+- supports: relative luminance formula with the 0.04045 and 2.4
+  linearisation and the (L1 + 0.05) / (L2 + 0.05) ratio
+
+## S38
+- title: Recommendation ITU-R BT.1886, reference EOTF for flat panel
+  displays used in HDTV studio production
+- publisher: ITU-R
+- url: https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1886-0-201103-I!!PDF-E.pdf
+- published: 2011-03
+- retrieved: 2026-12-13
+- tier: P
+- supports: the reference screen curve carries a black level (L_B)
+  term, so black is not zero light

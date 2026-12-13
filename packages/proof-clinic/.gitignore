@@ -1,2 +1,3 @@
 dist/
 .judge/
+checks/arabic/**/*.png

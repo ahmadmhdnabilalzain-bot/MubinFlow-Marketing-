@@ -19,6 +19,12 @@ Output: `client-brief` using
 
 ## Steps
 
+0. Read the client's website in full, page by page: every product,
+   whether it is in stock, its price, every offer, every social
+   link, the brand colours. Write a full client profile as from a
+   company profile, with each fact's source page and the date read
+   (the template's site-read line). Done when no product page is
+   unread and every row has a source and a date.
 1. Draft sections 1 to 12 from the intake and what the study read in
    public. Where the intake and the public pages are silent, write
    "Not known:" (also for the zone, the licence and its authority, a

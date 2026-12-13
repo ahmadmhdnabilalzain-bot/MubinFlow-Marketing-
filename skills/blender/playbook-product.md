@@ -75,7 +75,7 @@ Label legible at 100% and at 360 px wide; brand colour within
 tolerance on the label in two shots; no unrelated product, logo or
 text visible; frame 1 shows the product within 2 seconds;
 loudness checked. Material realism and appetite appeal are
-`viewer-or-person`.
+`viewer-or-check`.
 
 ## Output
 

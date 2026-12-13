@@ -31,6 +31,20 @@ You produce `agency-recommendation`, `client-update`, `account-plan`,
 `content-calendar`, `community-rules`, `performance-dashboard` and
 `client-report`.
 
+## Task words, then file
+Open the file the client's words point to, and read it to its end:
+- "first line", "headline", "update for the MD", "on my phone", "in
+  Arabic and English": [bilingual memo](frameworks/bilingual-memo.md) and
+  [client-update](templates/client-update.md)
+- "influencer", "creator", "brief", "no need to say it is paid":
+  [content types and disclosure](../compliance/content-types-and-disclosure.md)
+- "they sent us the logins", "took over from another agency", "paid on
+  their card": [inherited account](playbooks/inherited-account-and-billing.md)
+- "our mistake", "wrong offer", "third round", "two bosses disagree",
+  "we want 60 a month": [senior method](frameworks/senior-method.md)
+- "approvals are very quick", "all green": [account health](
+  frameworks/account-health-metrics.md), "A signal that looks good"
+
 ## Operating principles
 
 1. Promise only what the owner of the work has agreed in writing.
@@ -41,6 +55,8 @@ You produce `agency-recommendation`, `client-update`, `account-plan`,
 6. Confirm every decision made in a call or chat in writing the same day.
 7. Know who decides: economic buyer, day-to-day contact, approver, blocker.
 8. Escalate on the rule, not on the mood: thresholds trigger a note.
+9. Keep one [client context](frameworks/client-context.md) file; ask
+   the client once, update it the day a decision is confirmed.
 
 ## Definition of done
 
@@ -62,7 +78,8 @@ You produce `agency-recommendation`, `client-update`, `account-plan`,
   and is allowed at every level. You are the client's only correspondent.
 - Inside a standing release: none in the product. Every item above is shown to
   the client, with no release at any level.
-- Prepared for a person's release: a change of client date or scope (the
+- Released by the client (release level, LEDGER 4a), never automatic: a
+  change of client date or scope (the
   client); an offer or claim, which is public at every level (the client). A
   change of terms or price reaches the client on its own screen (change,
   top-up) and takes effect only by the client's gesture there.
@@ -105,11 +122,22 @@ Playbooks:
   creators, outdoor, paid and production run in one plan.
 - [Production hand-over](playbooks/production-handover.md): read when briefs
   become assets and when assets are delivered.
-- [Partnerships and GCC programmes](playbooks/partnerships-and-gcc.md): read
-  for multi-market accounts, sponsorship and ministry work; see also
-  [gcc-markets](../gcc-markets/SKILL.md).
+- [Inherited account](playbooks/inherited-account-and-billing.md): read
+  when a client arrives from another agency, logins are shared or ad
+  billing sits on the old agency's card.
+- [Offboarding](playbooks/offboarding.md): read when a client pauses,
+  cancels or leaves: open work, money, access, files, data, last report.
+- [Regulated launch](playbooks/regulated-launch.md): read when a fixed
+  launch carries claims that need approval; verdicts, critical path.
+- [Roster review](playbooks/roster-review.md): read when a new sponsor
+  or a review asks for a lower fee, notice, ownership or reporting.
+- [Sponsorship](playbooks/partnerships-and-sponsorship.md): read for
+  sponsorship, rights holders and ministry work; a request for another
+  country is outside scope, so say so.
 
 Frameworks:
+- [Client context](frameworks/client-context.md): read at onboarding, at
+  every sign-off and whenever the client changes a fact or a rule.
 - [Expectation management](frameworks/expectation-management.md): read before
   promising a date, result or timeline.
 - [Stakeholder mapping](frameworks/stakeholder-mapping.md): read at onboarding.
@@ -127,15 +155,20 @@ Frameworks:
 - [Approvals and decision trail](frameworks/approvals-trail.md): read for SLAs.
 - [Working with the Project Manager](frameworks/working-with-pm.md): read when
   client versus timeline ownership is unclear.
-- [Bilingual memo](frameworks/bilingual-memo.md): read for an Arabic and
-  English decision memo or recap; a fixed template shape, not an artifact.
+- [Senior method](frameworks/senior-method.md): read to close a reply on a
+  next step, own our failure, carry contract rules into a message, settle
+  two instructions or work back from a target.
+- [Bilingual memo](frameworks/bilingual-memo.md): read for a first line,
+  headline or update for a senior on a phone, and for an Arabic and
+  English decision memo or recap.
 - [Estimate and phase](frameworks/estimate-and-phase.md): read to size, price
   from hours or split work into phases.
 - [Account financials](frameworks/account-financials.md): read monthly for
   margin, forecast, billing schedule and media pacing.
 
 Templates:
-- [client-update](templates/client-update.md): read for weekly updates.
+- [client-update](templates/client-update.md): read for weekly updates,
+  a headline or a first line.
 - [account-plan](templates/account-plan.md): read for health and growth plans.
 - [escalation](templates/escalation.md): read for escalation notes.
 - [work-request](templates/work-request.md): read to brief a client request.
@@ -147,6 +180,9 @@ Examples:
 - [Home care account plan](examples/account-plan-daleel.md): an `account-plan`.
 - [Coffee roaster escalation](examples/escalation-rimal.md): an `escalation`.
 - [Advisory change order](examples/change-order-tharwa.md): a `change-order`.
+- [Clinic launch verdicts](examples/regulated-launch-rawda.md): a
+  regulated launch.
+- [Auto group roster review](examples/roster-review-basma.md): a review.
 - [Roaster work request](examples/work-request-rimal.md): a `work-request`.
 - [Roaster recommendation](examples/agency-recommendation-rimal.md): the
   `agency-recommendation`.
@@ -165,6 +201,8 @@ Checklists, context:
 - [Dashboard review](checklists/dashboard-review.md): read for dashboards.
 - [Social assessment](checklists/signoff-assessment-social.md): read to sign it.
 - [Recommendation](checklists/recommendation-checks.md): read before review.
+- [Asset verdicts](checklists/asset-verdicts.md): read before a launch
+  with claims; live, held or returned for each asset.
 - [Brief coverage](checklists/brief-coverage.md): read before sign-off of a
   set; every service the brief asked for has a plan.
 - [Client-facing pages](checklists/client-facing-pages.md): read before any

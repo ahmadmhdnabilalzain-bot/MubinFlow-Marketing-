@@ -68,7 +68,7 @@ logs, satisfaction pulse results, stakeholder map, margin on the account.
 - Single-threaded relationship (only one contact): add a second relationship in
   30 days by inviting the next level to the review.
 - Champion leaves: meet the successor within 10 working days, re-pitch the value
-  with the results record.
+  with the results record; see [roster review](roster-review.md).
 - Client asks for a discount to renew: trade for term and prepayment, never for
   nothing (see
   [Negotiation and scope economics](../frameworks/negotiation-scope.md)).

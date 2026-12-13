@@ -25,17 +25,22 @@ Platform insights exports, `publishing-log`, `engagement-log`,
    common questions.
 5. Find causes: hook, format, time, topic, platform change, outside
    event. Write each as observation, cause, confidence, evidence.
-6. Decide: the changes for next week, each with an owner and the signal
+6. Judge angles and series: when a series reaches its verdict date
+   or an angle has its sample, write the verdict as a finding that
+   starts with the angle id, by the rules in the
+   [angle log](../frameworks/angle-log.md). Done when no series is
+   past its verdict date without a verdict.
+7. Decide: the changes for next week, each with an owner and the signal
    that will judge it; the experiments running and their decision
    dates.
-7. Check for platform changes: a metric definition change (for example
+8. Check for platform changes: a metric definition change (for example
    the Shorts view definition on 2025-03-31 [S38]) can look like a
    performance change.
-8. Pick boost candidates: posts above 1.5 times their job median with a
+9. Pick boost candidates: posts above 1.5 times their job median with a
    conversion path; hand to the PPC Specialist
    ([boost hand-off](boost-handoff.md)).
-9. Run the [report review checklist](../checklists/report-review.md);
-   send.
+10. Run the [report review checklist](../checklists/report-review.md);
+    send.
 
 ## What to check first when results are bad
 
@@ -62,6 +67,8 @@ Every metric in the report is tied to a decision or removed.
 
 - A report that lists numbers and no changes.
 - Reporting outliers as trends.
+- Calling an angle lost from one post, or from a post nobody
+  watched past the hook.
 
 ## Effort
 

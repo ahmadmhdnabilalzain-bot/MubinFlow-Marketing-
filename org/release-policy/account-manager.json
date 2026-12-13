@@ -4,7 +4,7 @@
   "classes": [
     {
       "id": "move-client-date-or-scope",
-      "what": "Move a date or scope the client holds",
+      "what": "Send the signed change order that moves a date or scope",
       "owner": "account-manager",
       "kind": "sent-to-client",
       "level0": "person",
@@ -21,7 +21,7 @@
     },
     {
       "id": "send-client-update",
-      "what": "Send a routine client update or status report",
+      "what": "Send a routine client update",
       "owner": "account-manager",
       "kind": "shown-to-client",
       "level0": "alone",
@@ -48,6 +48,22 @@
       "person": null,
       "inProduct": true,
       "from": ["skills/account-manager/SKILL.md"]
+    },
+    {
+      "id": "send-monthly-client-report",
+      "what": "Send the signed monthly client report",
+      "owner": "account-manager",
+      "kind": "shown-to-client",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "person": null,
+      "inProduct": true,
+      "from": [
+        "skills/account-manager/SKILL.md",
+        "skills/marketing-analyst/SKILL.md"
+      ]
     },
     {
       "id": "reply-to-client-feedback",
@@ -93,7 +109,7 @@
     },
     {
       "id": "send-strategy-to-client",
-      "what": "Send the signed-off strategy or content plan to the client",
+      "what": "Show a document needing client approval, a film included",
       "owner": "account-manager",
       "kind": "shown-to-client",
       "level0": "alone",

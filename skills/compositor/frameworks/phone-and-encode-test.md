@@ -16,9 +16,10 @@ Can: render a preview encode to the platform's published settings
 (`encoding-settings` and the delivery files in [platform specs](
 ../../platform-specs/SKILL.md) hold the numbers; none are repeated
 here), and measure sampled frames before and after it. Cannot: watch on
-a phone, in sun, at full brightness, or judge feel. That is a person's
-step (the Creative Director, the account manager or the client, on a
-real phone), with a one-line instruction sheet.
+a phone or judge feel. The phone test is automated: the encode is
+played in Chromium on the throttled phone profile (390 by 844, touch),
+sampled frames are measured, and a viewer's report answers the
+fixed questions. Sun and full brightness are not tested; say so.
 
 ## The test, per platform (one preview encode each)
 
@@ -42,16 +43,18 @@ real phone), with a one-line instruction sheet.
 4. Contrast of graphics on the busiest frame: at least 4.5 to 1.
 5. Sound off: the graphic carries the meaning alone.
 
-## The phone step (a person; instruction sheet)
+## The phone step (rendered, then read by the blind viewers)
 
-- Play the encode, not the master, on a mid-range phone, brightness at
-  maximum, outdoors in shade or by a window at noon if possible.
-- Look for: a cut-out that floats, an edge that crawls, milky blacks,
-  a graphic lost in a band, a label that does not read.
+- Take the encode, not the master. Scale it to a mid-range phone
+  screen and make a second copy with the blacks lifted and contrast
+  cut, which stands for noon sun on glass.
+- The blind viewers (`viewer-frames`) read both copies for: a cut-out
+  that floats, an edge that crawls, milky blacks, a graphic lost in a
+  band, a label that does not read.
 - Report as a table: frame or time, what, kind (look or fault).
-- Hand the table back; each fault becomes a change-list row.
+- Each fault becomes a change-list row.
 
-## Gulf notes
+## UAE notes
 
 Noon sun on phones washes contrast: the 4.5 to 1 test is the minimum, not
 the target, for outdoor viewing [judgment]. Arabic text in a band loses

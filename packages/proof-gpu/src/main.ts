@@ -1,6 +1,7 @@
 // Client script: mounts the particle field on the hero, reports which
 // rung was chosen, and offers the pause control for the animation.
 import { mountField, type Field } from "../../site-runtime/src/gpu";
+import { formatCount } from "./count";
 
 type Strings = Record<string, string>;
 const w = window as unknown as { __t?: Strings; __field?: Field };
@@ -17,7 +18,7 @@ function start(el: HTMLElement): void {
     const rung = field?.rung();
     if (!status || !field || !rung || rung === "poster") return;
     status.textContent = (s["status_" + rung] ?? "").replace("{n}",
-      field.active().toLocaleString(document.documentElement.lang));
+      formatCount(field.active(), document.documentElement.lang));
   };
   field = mountField(el, {
     onLog: (e) => { if (e.step === "quality") show(); },

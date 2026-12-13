@@ -56,8 +56,8 @@ the copywriter (the copywriter produces `copy-deliverable`).
   do not commission a guide for that term.
 - Update before create: a decayed page with impressions usually beats a
   new page for the same cluster.
-- AI-assisted drafting is allowed; mass pages without added value are
-  scaled content abuse, and every draft needs human fact-checking. [S29]
+- AI-assisted drafting is allowed; mass pages without added value are scaled
+  content abuse, and every draft needs fact-checking by automated readers. [S29]
 
 ## Quality gate
 

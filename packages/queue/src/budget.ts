@@ -19,22 +19,18 @@ export async function setBudget(db: SqlRunner, client: string,
 export async function reserveBudget(db: SqlRunner, client: string,
   day: string, ceiling: number, fallback = DEFAULT_DAILY_MICROS):
 Promise<boolean> {
-  return db.transaction(async (tx) => {
-    await tx.query("select pg_advisory_xact_lock(hashtext($1))",
-      [`budget:${client}`]);
-    const b = await tx.query("select daily_micros from client_budgets "
-      + "where client = $1", [client]);
-    const cap = Number(b.rows[0]?.daily_micros ?? fallback);
-    const s = await tx.query("select reserved, spent from budget_spend "
-      + "where client = $1 and day = $2", [client, day]);
-    const used = Number(s.rows[0]?.reserved ?? 0)
-      + Number(s.rows[0]?.spent ?? 0);
-    if (used + ceiling > cap) return false;
-    await tx.query("insert into budget_spend values ($1, $2, $3, 0) on "
-      + "conflict (client, day) do update set reserved = "
-      + "budget_spend.reserved + $3", [client, day, ceiling]);
-    return true;
-  });
+  // One statement, no lock: the row for the day is created or raised
+  // only when the new total stays inside the cap; two runs asking at
+  // once meet on the row, and the second sees the first's total.
+  const cap = "coalesce((select daily_micros from client_budgets "
+    + "where client = $1), $4::bigint)";
+  const r = await db.query("insert into budget_spend (client, day, "
+    + "reserved, spent) select $1, $2, $3::bigint, 0 where $3::bigint <= "
+    + `${cap} on conflict (client, day) do update set reserved = `
+    + "budget_spend.reserved + $3::bigint where budget_spend.reserved + "
+    + `budget_spend.spent + $3::bigint <= ${cap} returning client`,
+  [client, day, ceiling, fallback]);
+  return r.rows.length === 1;
 }
 
 /** Settles a run: the ceiling is let go, the real cost is spent. */

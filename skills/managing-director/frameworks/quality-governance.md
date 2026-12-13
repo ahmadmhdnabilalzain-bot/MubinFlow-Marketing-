@@ -7,7 +7,8 @@ file explains how you apply it.
 ## Sign-off chain by artifact
 
 - Producer signs nothing off for itself. Each artifact has a signer;
-  sign-off is the agency's quality gate and needs no person.
+  sign-off is the agency's quality gate and needs no person; automated readers
+  check it.
 - You sign off: `budget-allocation` (from Performance Lead), `account-plan`
   (from the Account Manager), `ops-review` and `sop` (from Operations
   Manager), and `change-order` (from the Account Manager).
@@ -15,8 +16,9 @@ file explains how you apply it.
   the Account Manager signs off, you approve when the strategy is
   major, then the client approves.
 - Creative Director signs off copy, design and video briefs.
-- Nothing goes to a client without its signer's line and a person's
-  release; a signed-off artifact is only prepared for release.
+- Nothing goes to a client without its signer's line and the client's
+  release (release level, LEDGER 4a); a signed-off artifact is only prepared
+  for release.
 
 ## What counts as a major strategy
 
@@ -30,7 +32,7 @@ of revenue here). [judgment on the last]
 
 - `sop`: sign off only if it names its trigger, owner, steps with
   completion conditions, the quality check and a review date; it has
-  been run once by someone other than its author; and no step lets an
+  been run once by the `runner` package, not its author; and no step lets an
   agent publish, spend or send without the release rule in
   [decision rights](decision-rights.md). Return if any is missing.
 - `ops-review`: sign off only if it shows flow, bottlenecks and workload

@@ -80,7 +80,7 @@ mode to pick.
 4. Frame count and frame rate equal the spec; first and last frames as
    designed.
 5. Colour: sampled brand colours equal the sheet's hex values.
-6. Playback in the target player: `viewer-or-person`.
+6. Playback in the target player: `viewer-or-check`.
 
 ## Failure modes
 

@@ -31,7 +31,7 @@ report where the host gives one, and the reference sheet.
    "below" or "not judged". Done when one is written.
 6. **Decide** ([severity](../frameworks/severity-and-the-budget.md)):
    accept; accept with a note for the grade or the layout; refuse with
-   one change; hold for a person. Count the attempt.
+   one change; hold for an automated check. Count the attempt.
 7. **Write the review** ([attempt template](../templates/review-attempt.md))
    and, for a refusal, the refusal
    ([refusal](write-a-refusal.md)).
@@ -59,7 +59,8 @@ so the first-attempt share can be read.
 - Accepting because it is attractive.
 - Refusing for a fault the layout will hide (a corner that type
   covers) when the plan's clean-space row says so; accept and note.
-- Judging Arabic lettering yourself: it is a person's item.
+- Judging Arabic lettering yourself: it goes to the machine Arabic
+  check and the reader panel.
 
 ## Effort
 Five to ten minutes a picture; hero pictures longer.

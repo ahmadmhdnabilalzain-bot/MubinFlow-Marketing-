@@ -13,7 +13,7 @@ the numbers.
 
 ## What is available in the UAE (checked 2026-12-10)
 
-- TikTok Shop: the UAE and Saudi Arabia are not on the seller
+- TikTok Shop: the UAE is not on the seller
   country list; send buyers to the client's own site or marketplace.
   [S151] Recheck before promising any Shop feature.
 - Instagram and Facebook shopping features: availability and
@@ -44,7 +44,7 @@ rules as the limit:
    any broadcast list (see [UAE](../uae.md), section 6).
 5. Hand-off: a qualified lead goes to a named person by WhatsApp or
    the booking route with the post id and keyword recorded.
-6. Review: a person tests the flow on a spare account weekly; a broken
+6. Review: an automated run tests the flow on a spare account weekly; a broken
    flow loses leads silently.
 
 How the agent gets this result: it writes the flow spec (keywords,

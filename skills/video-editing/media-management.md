@@ -17,9 +17,9 @@ the folder tree, the naming log and the hand-over note below.
    resolution, frame rate, colour tags, channels, duration. Flag
    variable frame rate phone clips; convert them to constant frame
    rate before editing, or sync drifts. [judgment]
-4. Log the shoot date, camera or phone, operator and the consent form
-   id per clip in the ingest sheet. Consent itself stays with a person
-   (permits-and-consent.md in video-production).
+4. Log the shoot date, camera or phone, operator and the consent form id per
+   clip in the ingest sheet. Consent itself stays with the client and the person
+   filmed (permits-and-consent.md in video-production).
 
 ## Folder structure
 

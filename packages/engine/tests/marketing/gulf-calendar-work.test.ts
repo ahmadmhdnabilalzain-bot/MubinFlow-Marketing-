@@ -19,7 +19,7 @@ const next = (r: ReturnType<typeof gulfNextWorkingDay>) => {
 };
 
 describe("moving days as windows", () => {
-  const ev = (country: "ae" | "sa" = "ae", announcements: GulfAnnouncement[]
+  const ev = (country: "ae" = "ae", announcements: GulfAnnouncement[]
     = []) => {
     const r = gulfMovingDates({ country, from: "2027-01-01",
       to: "2027-12-31", announcements });
@@ -82,11 +82,6 @@ describe("moving days as windows", () => {
     expect(end).toMatchObject({ expected: "2026-03-19",
       status: "announced" });
   });
-  it("gives Saudi no day off for the Hijri New Year", () => {
-    const e = ev("sa").find((x) => x.id === "hijri-new-year")!;
-    expect(e.holiday).toBe(false);
-    expect(e.possible).toEqual([]);
-  });
   it("refuses a span outside the table and a bad request", () => {
     const old = gulfMovingDates({ country: "ae", from: "2020-01-01",
       to: "2020-02-01" });
@@ -101,7 +96,7 @@ describe("moving days as windows", () => {
 
 describe("what a day is", () => {
   it("is a weekend, a holiday, or working", () => {
-    const d = (country: "ae" | "sa", date: string) => {
+    const d = (country: "ae", date: string) => {
       const r = gulfDay({ country, date });
       if (!r.ok) throw new Error(r.message);
       return r.day;
@@ -111,8 +106,6 @@ describe("what a day is", () => {
       names: ["National Day (Eid Al Etihad)"] });
     expect(d("ae", "2026-12-04")).toMatchObject({ status: "working",
       halfDayEndsAt: "12:00" });
-    expect(d("sa", "2026-12-04").status).toBe("weekend");
-    expect(d("sa", "2026-12-06").status).toBe("working");
   });
   it("does not move a UAE holiday that falls on a weekend", () => {
     // 1 Jan 2027 is a Friday and 2 Dec 2028 a Saturday: not moved.
@@ -123,17 +116,6 @@ describe("what a day is", () => {
     const next = gulfDay({ country: "ae", date: "2028-12-04" });
     if (!next.ok) throw new Error(next.message);
     expect(next.day.status).toBe("working");
-  });
-  it("moves a Saudi National Day on a weekend by the civil rule", () => {
-    // 23 Sep 2028 is a Saturday: the Sunday after is the day off. 23 Sep
-    // 2033 is a Friday: the Thursday before.
-    for (const [date, status] of [["2028-09-23", "weekend"],
-      ["2028-09-24", "holiday"], ["2033-09-23", "weekend"],
-      ["2033-09-22", "holiday"], ["2027-09-23", "holiday"]] as const) {
-      const r = gulfDay({ country: "sa", date });
-      if (!r.ok) throw new Error(r.message);
-      expect([date, r.day.status]).toEqual([date, status]);
-    }
   });
   it("is uncertain in the lunar window until announced", () => {
     const at = (date: string, announcements: GulfAnnouncement[] = []) => {
@@ -159,7 +141,7 @@ describe("what a day is", () => {
 });
 
 describe("working days between dates", () => {
-  const span = (country: "ae" | "sa" | "kw" | "qa" | "bh" | "om",
+  const span = (country: "ae",
     from: string, to: string, more: object = {}) =>
     days(gulfWorkingDays({ country, from, to, ...more }));
   it("counts National Day week for the UAE by hand", () => {
@@ -177,30 +159,11 @@ describe("working days between dates", () => {
     expect([f("both"), f("start"), f("end"), f("neither")])
       .toEqual([4, 3, 3, 2]);
   });
-  it("counts a year end in every country", () => {
+  it("counts a year end for the UAE", () => {
     // Mon 28 Dec 2026 to Mon 4 Jan 2027, both ends counted.
-    // UAE: Mon to Thu work (4); Fri 1 Jan is New Year; Sat, Sun off;
-    //   Mon 4 Jan works: 5.
-    // Saudi: week is Sun to Thu: Mon to Thu (4), Fri, Sat off, Sun 3 Jan
-    //   and Mon 4 Jan work: 6, no New Year holiday.
-    // Kuwait, Bahrain, Oman, Qatar: same week as Saudi, and New Year
-    //   falls on the Friday weekend: 6 each.
-    const got = (["ae", "sa", "kw", "qa", "bh", "om"] as const).map((c) =>
-      span(c, "2026-12-28", "2027-01-04").min);
-    expect(got).toEqual([5, 6, 6, 6, 6, 6]);
-  });
-  it("counts a week for each country's fixed holiday", () => {
-    // Thu 25 Feb 2027 is Kuwait National Day; Fri 26 is Liberation Day
-    // on the weekend. Sun 21 to Thu 25 Feb: Sun to Wed work (4).
-    expect(span("kw", "2027-02-21", "2027-02-25").min).toBe(4);
-    // Wed 18 Nov 2026 is Oman National Day: Sun 15 to Thu 19 = 4.
-    expect(span("om", "2026-11-15", "2026-11-19").min).toBe(4);
-    // Thu 16 Dec 2027 is Bahrain National Day: Sun 12 to Thu 16 = 4.
-    expect(span("bh", "2027-12-12", "2027-12-16").min).toBe(4);
-    // Mon 18 Dec 2028 is Qatar National Day: Sun 17 to Thu 21 = 4.
-    expect(span("qa", "2028-12-17", "2028-12-21").min).toBe(4);
-    // Mon 22 Feb 2027 is Saudi Founding Day: Sun 21 to Thu 25 = 4.
-    expect(span("sa", "2027-02-21", "2027-02-25").min).toBe(4);
+    // Mon to Thu work (4); Fri 1 Jan is New Year; Sat, Sun off;
+    // Mon 4 Jan works: 5.
+    expect(span("ae", "2026-12-28", "2027-01-04").min).toBe(5);
   });
   it("gives a range across the Eid window", () => {
     // Mon 8 to Mon 15 Mar 2027, UAE. Sure: only Mon 15. Possible: Mon 8
@@ -234,9 +197,6 @@ describe("the next working day", () => {
     expect(next(gulfNextWorkingDay({ country: "ae", date: "2026-12-31" })))
       .toEqual({ ok: true, expected: "2027-01-04", earliest: "2027-01-04",
         latest: "2027-01-04" });
-    // In Saudi the Friday and Saturday are off and Sunday works.
-    expect(next(gulfNextWorkingDay({ country: "sa", date: "2026-12-31" }))
-      .expected).toBe("2027-01-03");
   });
   it("counts a UAE half Friday as working", () => {
     expect(next(gulfNextWorkingDay({ country: "ae", date: "2026-12-03" }))
@@ -267,18 +227,5 @@ describe("key dates", () => {
       ["national-day", "2026-12-02", true]]);
     expect(r.dates[2]).toMatchObject({ days: 2, status: "fixed",
       nameAr: "اليوم الوطني (عيد الاتحاد)" });
-  });
-  it("lists Saudi days of 2027 in order, with windows", () => {
-    const r = gulfKeyDates({ country: "sa", from: "2027-01-01",
-      to: "2027-12-31" });
-    if (!r.ok) throw new Error(r.message);
-    expect(r.dates.map((d) => d.id)).toEqual(["ramadan-start",
-      "founding-day", "ramadan-end", "eid-al-fitr", "arafat-day",
-      "eid-al-adha", "hijri-new-year", "prophets-birthday",
-      "national-day"]);
-    expect(r.dates[3]).toMatchObject({ date: "2027-03-09",
-      earliest: "2027-03-08", latest: "2027-03-10", status: "estimate" });
-    expect(r.dates[1]).toMatchObject({ date: "2027-02-22",
-      earliest: "2027-02-22", status: "fixed" });
   });
 });

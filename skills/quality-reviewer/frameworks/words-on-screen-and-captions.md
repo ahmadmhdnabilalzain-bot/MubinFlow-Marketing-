@@ -36,10 +36,60 @@ person's clothing or badge, or in the first two seconds are critical.
   social captions are read on a small screen with the sound often
   off, so hold them to 17 a second and a two-second minimum for a
   full line [judgment]. A title of a few words needs at least 1.5
-  seconds [judgment]. An end card with a price needs time to read
-  the price and its period: at least 2 seconds, more if it carries
-  a second language [judgment]. The film editor owns the timing; you
+  seconds [judgment]. An end card's hold follows the end-card rule
+  below. The film editor owns the timing; you
   report text that cannot be read, with its timecode and the rate.
+
+## Counting Arabic captions, and the order of fixes
+
+The streamer's guide gives the limit per line; it does not say how
+vowel marks or digits are counted [S18]. The rule the pack uses
+[judgment]:
+
+- Count every letter, space, punctuation mark and digit as one.
+- Do not count Arabic vowel and other marks: they are combining marks
+  drawn on the letter and take no width [S64]. A line "46 with marks"
+  that is 40 without them is 40.
+- A Latin brand name or digits inside an Arabic line count one each,
+  but measure the rendered line: if it is wider than a full line of
+  Arabic letters at the same size and font, treat it as over.
+- The reading rate uses the same count: counted characters divided by
+  seconds on screen.
+
+When a line is over, fix in this order, stopping when it passes:
+
+1. Re-count by the rule on the export; many "over" lines are not.
+2. Break the line at a phrase boundary into two lines (two is the
+   limit). No word changes.
+3. Give it more time if the cut allows (the film editor).
+4. Split it into two captions at a sentence boundary.
+5. Shorten the words last: the copywriter and the Arabic editor, with
+   the changed copy approved again and the claims log checked.
+Never shrink the type below the legibility measure, and never strip
+vowel marks the approved copy has; both change what was approved.
+
+## End cards: hold by language
+
+The hold is worked from the reading speed the pack already uses for
+captions (17 characters a second for social, 20 for adult programmes
+[S18]) plus a recognition allowance [judgment]. Where the UAE channel
+or cinema gives its own sheet, that sheet governs.
+
+- Reading time = counted characters (rule above) divided by 17 for
+  social, or the platform's rate if it states one.
+- Add 2 seconds for recognition; add 2 more for the price, the
+  offer terms or a number a viewer must copy.
+- A card with two languages holds for the longer of the two, not the
+  sum, plus a phone number or web address held at least 4 seconds on
+  its own [judgment].
+- Arabic is counted in characters, never in words: a word can carry a
+  whole English phrase.
+
+Worked case (invented): the Arabic tagline is 28 counted characters
+and the phone number is 13. Reading 41 / 17 = 2.4 s, plus 2 for
+recognition, plus 2 for the number = 6.4 s. A 2-second hold fails with
+a gap of 4.4 s; the film editor lengthens the card or drops the
+tagline from it, one change.
 
 ## Arabic lettering
 
@@ -49,16 +99,18 @@ person's clothing or badge, or in the first two seconds are critical.
   forms where joined forms belong), direction (right to left), no
   letter-spacing, digits as the brand's rule, diacritics only where
   the copy has them.
-- **Always a person**: Arabic lettering on screen is confirmed by a
-  person (`docs/standards/quality-bar.md`, section 3). Write
-  `person to confirm: Arabic lettering at 00:12` and hold the area
-  until answered. The Arabic editor reviews every piece with Arabic.
+- **Always the automated checks**: Arabic lettering on screen is
+  rendered, read back by OCR at the sizes shown and shaped glyph by
+  glyph, then read by the panel (`docs/standards/automated-review.md`). Write
+  `machine check pending: Arabic lettering at 00:12` and hold the
+  area until both pass. Never say a person confirmed it.
 
 ## Arabic text mixed with other text
 
 Where Arabic and Latin text or digits share a line, the layout tool
 decides the order, and many tools get it wrong without a warning.
-Look for these, each on the export and by a person's eye:
+Look for these, each on the export, by the machine read-back and the shaping
+check:
 
 - A Latin brand name or "AED 290" inside an Arabic sentence that
   reads in the wrong order, or a price whose number and currency

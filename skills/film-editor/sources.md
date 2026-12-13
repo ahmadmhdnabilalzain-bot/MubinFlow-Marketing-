@@ -238,3 +238,115 @@ Every source used in this pack. Tags in the pack are source ids.
 - supports: nothing; the pages returned 403 to curl and were not read;
   every Premiere statement in this pack is [unverified] or rests on
   S31 of the video-editing pack
+## S28
+- title: Theatrical trailer length cap of two minutes thirty seconds
+- publisher: Motion Picture Association (advertising administration)
+- url: https://www.motionpictures.org
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: nothing read; the body's own advertising pages returned 404
+  at the addresses tried, so the cap is stated as the usual one
+  [unverified] and the exhibitor's own rule is asked for
+## S29
+- title: DCI Specification
+- publisher: Digital Cinema Initiatives
+- url: https://www.dcimovies.com/dci-specification
+- published: 2026
+- retrieved: 2026-12-11
+- tier: P
+- supports: the standard behind a digital cinema package is published by
+  DCI and versioned; only the cover and disclaimer were read, so every
+  picture size in this pack comes from S31 and S32
+  (also in the platform-specs pack)
+## S30
+- title: BT.1702: Guidance for the reduction of photosensitive epileptic
+  seizures caused by television
+- publisher: ITU-R
+- url: https://www.itu.int/rec/R-REC-BT.1702/en
+- published: 2023-11
+- retrieved: 2026-12-11
+- tier: P
+- supports: the recommendation exists and was approved in November 2023;
+  its text was not read; the three-flashes limit is taken from S6
+## S31
+- title: 2023 MVM On Screen Advertising Rate Card UAE
+- publisher: Motivate Val Morgan (UAE cinema sales house)
+- url: https://motivatevalmorgan.com/wp-content/uploads/2023/08/2023-MVM-On-Screen-Advertising-Rate-Card-UAE.pdf
+- published: 2023
+- retrieved: 2026-12-10
+- tier: S
+- supports: UAE cinema material: one DCP per location, picture 1998 x
+  1080, sound at a maximum of 82 dB; a 2023 page, to be confirmed
+## S32
+- title: DCM Cinema Production Requirements 2026 (UK)
+- publisher: DCM
+- url: https://www.dcm.co.uk/uploads/files/Production/DCM-Cinema-Production-Requirements-2026.pdf
+- published: 2026
+- retrieved: 2026-12-10
+- tier: S
+- supports: the 82 dB figure is a Leq(m) room measure to ISO 21727
+  (a UK contractor, not the UAE)
+
+## S4001
+- title: Arabic Timed Text Style Guide
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215517947
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Arabic subtitles: 42 characters a line, 2 lines, adult 20 and
+  children's 17 characters a second; hard-of-hearing text adult 23 and
+  children's 20
+
+## S4002
+- title: English (USA) Timed Text Style Guide
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: US English: 42 characters a line, adult 20 and children's 17
+  characters a second
+
+## S4003
+- title: Timed Text Style Guide: General Requirements
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: minimum 5/6 second (20 frames at 24 fps), maximum 7 seconds, 2
+  lines maximum
+
+## S4004
+- title: Prime Video Subtitling Guidelines
+- publisher: Prime Video Tech Docs
+- url: https://videocentral.amazon.com/support/delivery-specifications/prime-video-subtitling-guidelines
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: adult 17 and children's 13 characters a second, 42 characters a
+  line, 2 lines, minimum 5/6 second, maximum 7 seconds, 2-frame gap; language
+  guides override
+
+## S4005
+- title: Timed Text Requirements
+- publisher: Paramount Operations Portal
+- url: https://pop.paramount.com/?p=1015
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 18 characters a second unless noted; event 20 frames to 6 seconds;
+  IMSC1.1 37 characters a row, 2 rows; closed captions 32 a row
+
+## S4006
+- title: CSS Text Module Level 3, 7.2.1 Cursive Scripts
+- publisher: W3C
+- url: https://www.w3.org/TR/css-text-3/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: an engine that cannot expand cursive text without breaking
+  its joins must apply no letter spacing; even letter spacing in Arabic
+  is shown as the bad example

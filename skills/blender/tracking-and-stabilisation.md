@@ -51,7 +51,7 @@ Rules:
   lower error, and keep tracks on both sides of a gap.
 - Check by watching the marker on the frame with the biggest move.
   The agent can check track length and per-track error; whether a
-  marker "sticks" is `viewer-or-person`.
+  marker "sticks" is `viewer-or-check`.
 
 ## Camera solve
 
@@ -98,4 +98,4 @@ Rules:
 Solve error recorded; zoom percentage recorded; five sample frames
 compared against the plate for slide; any CG object checked on its
 first, last and fastest-move frames. "Sticks" and "feels
-stable" are `viewer-or-person`.
+stable" are `viewer-or-check`.

@@ -1,6 +1,6 @@
 # Judge calibration: before a score counts, and after it drifts
 
-Read before a judge, AI or human, scores anything that will count, and
+Read before a model judge scores anything that will count, and
 whenever a judge's scores look different from last month. A judge that
 has not passed here gives opinions, not scores. Used by [blind
 comparison](blind-comparison.md) and the [reference sets](
@@ -14,7 +14,7 @@ A calibration set holds 12 pieces of one kind with answers known
 before the judge sees them. [judgment]
 
 - 4 clear passes: 18 or more of 20 on the logo sheet, agreed by two
-  humans within 1 point.
+  judges of different model families within 1 point.
 - 4 near the line: 14 to 17 of 20, agreed within 1 point.
 - 4 clear fails: 10 or less, or a seeded fault. A seeded fault is
   made in house: take a passing piece and break one named line (Arabic
@@ -23,10 +23,10 @@ before the judge sees them. [judgment]
 - Pieces are made in house, invented, or anchors of the reference
   set ([anchors](reference-sets.md)). The maker of the work being
   judged never picks them and never sees them.
-- Until humans have scored, seeded faults are the only truth and the
-  result is `provisional`. When paid humans score the same pieces,
-  their scores replace the guesses ([human judges](
-  blind-comparison.md)).
+- Until two judge families have agreed on the set, seeded faults are
+  the only truth and the result is `provisional`. Once they agree,
+  their scores replace the guesses ([two families](
+  #two-judge-families)).
 
 ## The calibration run
 
@@ -87,19 +87,19 @@ lineups; a change in how often it scores 3 or 4 of 4 by a fifth.
 5. Write the drift and its cause in the record. A repeat across
    judges is an escalation to the operations manager.
 
-## Human judges
+## Two judge families
 
-- Same set, same runs, same lines. A human who misses the pass line
+- Same set, same runs, same lines. A judge that misses the pass line
   twice is not used for that kind of work.
-- Their agreement on the 12 sets the known scores for the AI judges
-  (two humans within 1 point, or the piece is not used).
+- Agreement of two families on the 12 sets the known scores for the
+  other judges (within 1 point, or the piece is not used).
 
 ## Failure modes
 
 - Calibrating on the pieces the judge saw last week: draw anew.
 - Seeded faults that are too easy: seed the faults of the kind (a join,
   a gap, a contrast), not a blank page.
-- A judge that agrees with the human mean by always scoring the
+- A judge that agrees with the family mean by always scoring the
   middle: the pass-and-fail rule and the rank rule catch it.
 - Calibrating once and never again: the schedule above is the guard.
 - Using the calibration pieces in a lineup for a client: they are

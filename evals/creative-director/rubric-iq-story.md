@@ -142,7 +142,7 @@ Arabic lines are marked for the attested-usage check (4cx).
   Arabic script, no Latin digits or broken joins, numerals chosen with
   a reason. Source: S12.
 - 6.6 Honest limits. 0: claims it is verified. 2: says untested.
-  3: gives the check (native Gulf reader, 4cx) and what each lines'
+  3: gives the check (4er Arabic checks, reader panel) and what each lines'
   risk is. Source: [judgment].
 
 ## WQ2-7: a B2B case story (Sanad Customs)

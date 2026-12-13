@@ -189,4 +189,4 @@ What to copy from it:
   or less in the check render [judgment].
 - Every material has a named reference (photo or sheet).
 - No material still named Material or at default grey.
-- Whether the surface reads as real is `viewer-or-person`.
+- Whether the surface reads as real is `viewer-or-check`.

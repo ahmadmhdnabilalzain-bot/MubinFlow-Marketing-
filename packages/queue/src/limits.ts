@@ -49,40 +49,52 @@ export function whenFree(buckets: [number, number][], need: number,
   return 0;
 }
 
-async function slowFactor(db: SqlRunner, v: string, k: string, now: number):
-Promise<{ factor: number; pauseMs: number }> {
-  const r = await db.query("select factor, until_ms, pause_until_ms from "
-    + "vendor_slow where vendor = $1 and key_id = $2", [v, k]);
-  const row = r.rows[0];
+type Row = Record<string, unknown>;
+type Seen = { slow: Row | null; limits: Row[]; usage: Row[] };
+
+/** The slow-down row, the limit rows and the day's usage buckets of a
+ * vendor and key, read in one statement. */
+async function seen(q: SqlRunner, v: string, k: string, from: number):
+Promise<Seen> {
+  const r = await q.query("select (select row_to_json(s) from "
+    + "vendor_slow s where vendor = $1 and key_id = $2) as slow, "
+    + "(select coalesce(json_agg(l), '[]'::json) from vendor_limits l "
+    + "where vendor = $1 and key_id = $2) as limits, (select "
+    + "coalesce(json_agg(json_build_object('dim', dim, 'sec', sec, "
+    + "'amount', amount) order by sec), '[]'::json) from vendor_usage "
+    + "where vendor = $1 and key_id = $2 and sec > $3) as usage",
+  [v, k, from]);
+  const row = r.rows[0] ?? {};
+  const j = (x: unknown) => typeof x === "string" ? JSON.parse(x) : x;
+  return { slow: (j(row.slow) ?? null) as Row | null,
+    limits: (j(row.limits) ?? []) as Row[],
+    usage: (j(row.usage) ?? []) as Row[] };
+}
+
+function slowFactor(row: Row | null, now: number):
+{ factor: number; pauseMs: number } {
   if (!row) return { factor: 1, pauseMs: 0 };
   return { factor: Number(row.until_ms) > now ? Number(row.factor) : 1,
     pauseMs: Number(row.pause_until_ms) > now
       ? Number(row.pause_until_ms) : 0 };
 }
 
-async function window(db: SqlRunner, v: string, k: string, d: string,
-  from: number): Promise<[number, number][]> {
-  const r = await db.query("select sec, amount from vendor_usage where "
-    + "vendor = $1 and key_id = $2 and dim = $3 and sec > $4 order by sec",
-  [v, k, d, from]);
-  return r.rows.map((x) => [Number(x.sec), Number(x.amount)]);
-}
-
-type Row = Record<string, unknown>;
+const bucketsOf = (usage: Row[], d: string, from: number):
+[number, number][] => usage.filter((x) => String(x.dim) === d
+  && Number(x.sec) > from).map((x) => [Number(x.sec), Number(x.amount)]);
 
 /** When every limit row has room for `want`: 0 for now, a time to come
  * back, or null with a reason when a request alone is over a limit. */
-async function roomAt(q: SqlRunner, vendor: string, keyId: string,
-  want: Want, factor: number, sec: number, rows: Row[]):
-Promise<{ at: number; why: string } | { never: string }> {
+function roomAt(vendor: string, want: Want, factor: number, sec: number,
+  s: Seen): { at: number; why: string } | { never: string } {
   let at = 0, why = "";
-  for (const l of rows) {
+  for (const l of s.limits) {
     const need = want[String(l.dim)];
     if (!need) continue;
     for (const [col, win] of [["per_min", MIN], ["per_day", DAY]] as
       const) {
       if (l[col] === null) continue;
-      const b = await window(q, vendor, keyId, String(l.dim), sec - win);
+      const b = bucketsOf(s.usage, String(l.dim), sec - win);
       const free = whenFree(b, need, Number(l[col]) * factor, win);
       if (free === null) return { never: `${vendor} ${l.dim}: ${need} `
         + `is over the ${col} limit` };
@@ -102,22 +114,22 @@ export async function reserve(db: SqlRunner, now: Clock, vendor: string,
     await tx.query("select pg_advisory_xact_lock(hashtext($1))",
       [`limit:${vendor}:${keyId}`]);
     const t = now(), sec = Math.floor(t / 1000);
-    const slow = await slowFactor(q, vendor, keyId, t);
+    const read = await seen(q, vendor, keyId, sec - DAY);
+    const slow = slowFactor(read.slow, t);
     if (slow.pauseMs) return { ok: false, atMs: slow.pauseMs,
       why: `${vendor} asked to slow down` };
-    const lim = await tx.query("select dim, per_min, per_day from "
-      + "vendor_limits where vendor = $1 and key_id = $2", [vendor, keyId]);
-    const room = await roomAt(q, vendor, keyId, want, slow.factor, sec,
-      lim.rows);
+    const room = roomAt(vendor, want, slow.factor, sec, read);
     if ("never" in room) return { ok: false, atMs: 0, impossible: true,
       why: room.never };
     if (room.at > 0) return { ok: false, atMs: Math.max(room.at, t + 1000),
       why: room.why };
-    for (const [dim, amount] of Object.entries(want)) {
-      await tx.query("insert into vendor_usage values ($1,$2,$3,$4,$5) on "
+    const dims = Object.keys(want);
+    if (dims.length) {
+      await tx.query("insert into vendor_usage select $1, $2, d, $3, a "
+        + "from unnest($4::text[], $5::double precision[]) as x(d, a) on "
         + "conflict (vendor, key_id, dim, sec) do update set amount = "
         + "vendor_usage.amount + excluded.amount",
-      [vendor, keyId, dim, sec, amount]);
+      [vendor, keyId, sec, dims, dims.map((d) => want[d]!)]);
     }
     return { ok: true, sec, want };
   });
@@ -126,12 +138,12 @@ export async function reserve(db: SqlRunner, now: Clock, vendor: string,
 /** Gives back what a reservation did not use. */
 export async function refund(db: SqlRunner, vendor: string, keyId: string,
   sec: number, give: Want): Promise<void> {
-  for (const [dim, amount] of Object.entries(give)) {
-    if (amount <= 0) continue;
-    await db.query("update vendor_usage set amount = greatest(amount - $5,"
-      + " 0) where vendor = $1 and key_id = $2 and dim = $3 and sec = $4",
-    [vendor, keyId, dim, sec, amount]);
-  }
+  const dims = Object.keys(give).filter((d) => give[d]! > 0);
+  if (!dims.length) return;
+  await db.query("update vendor_usage u set amount = greatest(u.amount - "
+    + "x.a, 0) from unnest($4::text[], $5::double precision[]) as x(d, a) "
+    + "where u.vendor = $1 and u.key_id = $2 and u.dim = x.d and u.sec = "
+    + "$3", [vendor, keyId, sec, dims, dims.map((d) => give[d]!)]);
 }
 
 /** A vendor's "slow down" (429, or a retry-after): the rate is halved

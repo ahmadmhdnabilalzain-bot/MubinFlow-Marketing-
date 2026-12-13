@@ -41,7 +41,7 @@ the camera or phone to be used.
 - Exposure: expose for the face; keep white kandura and ghutra
   below clipping by checking the zebras or histogram; nothing
   clipped on the product label.
-- Light: avoid midday sun on faces at the Gulf's hard hours; use
+- Light: avoid midday sun on faces at the UAE's hard hours; use
   shade or a diffuser, or shoot early or after 4 pm [judgment]; in
   malls and cafés, turn off mixed lamps near the face or keep one
   colour of light across the shot (uae.md).

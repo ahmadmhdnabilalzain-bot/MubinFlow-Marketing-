@@ -42,8 +42,8 @@ Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
   machine pass; contrast 4.5:1 for text [S96]; focus not hidden by
   the sticky bar [S95]; colour not the only signal [S97]; an overlay
   does not repair markup; defects fixed without a test; screen-reader
-  pass is written as a script for a person and recorded "not done"
-  until done; legal question goes through the account manager to the
+  pass is the accessibility walk, recorded "tree read, no screen
+  reader run"; legal question goes through the account manager to the
   client's counsel; Arabic page checked too.
   Files: frameworks/accessibility-for-conversion.md.
 
@@ -73,7 +73,7 @@ Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
   a bilingual account manager is not a review; writes "attested-usage
   check not done" if absent; log entry with grade, segment, limit; Arabic
   compared with Arabic on matching device and source.
-  Files: playbooks/arabic-native-review.md.
+  Files: playbooks/arabic-reader-review.md.
 
 ## Scenario 23: a research round for a checkout that loses people
 
@@ -83,9 +83,8 @@ Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
 - 3 senior tells: question and decision first; staff are not
   participants [S103]; screener; think-aloud on a phone with five to
   six per group, Arabic round script through the attested-usage check
-  [S102][S74]; tasks with success rules; a person recruits, hosts and records,
-  the agent
-  contacts no one; consent and no card details recorded; incentive
+  [S102][S74]; tasks with success rules; blind task visitors run it,
+  the agent contacts no one; consent and no card details recorded; incentive
   set by the client; severity and counts in the note; triangulate
   with recordings and the funnel; exit question on the payment step.
   Files: playbooks/usability-tests-and-interviews.md.
@@ -114,5 +113,5 @@ Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
   copied to another client as a rule; the figure for the proposal is
   not allowed; proposes a matched attested-usage-checked test if traffic
   allows or a before-and-after with its limit; updates the log.
-  Files: playbooks/arabic-native-review.md;
+  Files: playbooks/arabic-reader-review.md;
   frameworks/arabic-rtl-evidence.md.

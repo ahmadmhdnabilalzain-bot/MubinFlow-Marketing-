@@ -42,7 +42,7 @@ restyle or code. A wireframe here is a structure note, not a design.
    essential hides on a phone.
 5. Mirror each page for Arabic: a separate wireframe note, not a
    copy: reading order, icon direction, number and phone fields,
-   progress, alignment ([Arabic review](arabic-native-review.md)).
+   progress, alignment ([Arabic review](arabic-reader-review.md)).
 6. Write the component-rules table (below), one row per component.
 7. Add states: empty, loading, error, success, disabled; and the
    event each fires (names from the `measurement-plan`).

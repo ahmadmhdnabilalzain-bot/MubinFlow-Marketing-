@@ -2,7 +2,7 @@
 
 Tharwa Advisory (fictional) posts on LinkedIn and Instagram, in English
 with some Arabic. Voice: formal, exact, no emoji, no tax opinion in
-public. The managing partner approves anything that touches advice. The
+public. The client's managing partner approves anything that touches advice. The
 client chose that the agents reply inside released rules; every item
 below shows the class, the reply and why. Each reply passes the
 [pre-send checklist](../checklists/reply-before-sending.md).
@@ -80,7 +80,7 @@ Comment: "Tharwa handled our first corporate tax filing without a single
 chase from us. Thank you, Huda and team."
 
 - Class: praise with a named staff member. Handler: machine drafts, the
-  managing partner approves.
+  the client's managing partner approves.
 - Reply: "Thank you, and thank you for your trust. We will pass this to
   Huda and the team."
 - Idea logged: ask the client for permission to use the quote as a proof

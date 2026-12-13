@@ -1,5 +1,16 @@
 # Playbook: improve a page with too little traffic to test
 
+Decision rule: decline a test when the size check says more than 8
+weeks of all traffic; offer bigger evidence-led changes, a near metric,
+and a before-and-after block with a stated limit. Do not offer a test at
+any size, and never a claim of proof. See "Under about 100 conversions
+a month: decline and offer" below. Sizing: [measurement small-sample
+decisions](../../measurement/small-sample-decisions.md), "Sizing".
+
+Map: why not test and the arithmetic from "Why not test"; the offer
+from "Under about 100 conversions"; steps from "Steps"; a worked case
+from "Worked case".
+
 Trigger: the sample-size check says more than 8 weeks. This is the
 common case for UAE small businesses: do not skip it. Output: a
 change plan with a measured before-and-after, in a `cro-audit` or a
@@ -13,6 +24,52 @@ At a 3% baseline a +20% change needs about 13,900 visitors per arm;
 2,000 visitors a month cannot detect a 20% change in under a year.
 Low significance levels give quicker answers but more false winners
 [S77].
+
+## Tiny-sample arithmetic
+
+Sessions needed per arm (alpha 0.05, power 80%, formula in
+[test statistics](../frameworks/test-statistics.md)):
+
+| Baseline | +25% | +50% | +100% (doubling) |
+|---|---|---|---|
+| 2.0% | 13,800 | 3,800 | 1,140 |
+| 2.5% | 11,000 | 3,040 | 900 |
+| 3.0% | 9,100 | 2,520 | 750 |
+
+Worked case: 410 sessions a month and 9 enquiries is 2.2% (counted
+only from the site). Doubling to 4.4% needs about 1,030 sessions an
+arm, 2,060 in all, over 5 months of all traffic: no test. Four tests
+at once make it worse: each arm of each test gets a quarter of the
+traffic. A change in button colour is not worth a test at any size,
+since its plausible effect is a few per cent of a few per cent.
+
+Count noise: a monthly count of enquiries is a Poisson count and its
+spread is about its square root, so 9 this month and 12 next is one
+steady rate, not a change. The ranges and the way to read them are in
+[small and noisy results](../../measurement/small-sample-decisions.md),
+"Noise in counts and ratios".
+
+Read a change per 100 sessions over blocks of 4 to 6 weeks, one change
+a block, with the traffic mix recorded; keep, revert or iterate by a
+rule written before the block starts (keep if the rate per 100
+sessions is higher and qualified chats do not fall; revert if it falls
+two blocks running; otherwise iterate). State the limit in the
+report: not proof.
+
+## Under about 100 conversions a month: decline and offer
+
+Say it plainly to the client [judgment]: "this page cannot settle a
+test in a useful time; here is what we do instead." Offer, in order:
+
+1. One bundled change from audit evidence, not a colour or a word.
+2. A near metric with a checked link to revenue (chat start, call tap).
+3. A four to six week block, rule written first, traffic mix noted.
+4. Five or six tests with people and 20 recordings for the why.
+5. A review on a fixed date; the state of the evidence in one line.
+
+Decline in writing, with the number of weeks the check gave. A test
+requested anyway by the client's signer is run only with a stated
+"directional only" label and no promise of an uplift.
 
 ## Inputs
 
@@ -69,7 +126,12 @@ chat notes.
 
 ## Worked case
 
-See [Tharwa example](../examples/low-traffic-plan-tharwa-advisory.md).
+See [Tharwa example](../examples/low-traffic-plan-tharwa-advisory.md)
+for a services page, and the [Falak example](
+../examples/low-traffic-plan-falak-pottery.md) for a one-person site:
+source-tagged chats, hand-counted calls, a small first-click check, two
+pages recorded for two weeks, a chatbot refusal, a budget line and the
+guarantee-clause reply.
 
 ## Failure modes
 

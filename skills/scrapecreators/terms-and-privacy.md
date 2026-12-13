@@ -28,7 +28,7 @@ and what the agent does about it. Owner-level decisions are marked.
   for a deadline.
 - Prepaid credits do not expire; refunds are at the vendor's
   discretion; the agreement is under Texas law. [S31]
-- Credits are bought by a person. The agent never buys, signs up or
+- Credits are bought by the owner. The agent never buys, signs up or
   accepts terms (integrations.md).
 
 ## Platform terms and ad data
@@ -65,10 +65,10 @@ and what the agent does about it. Owner-level decisions are marked.
   politics from a profile image or posts, including with the
   vendor's age and gender detector. [S2] A decision to target or
   exclude someone on that basis is a harm and may be unlawful.
-- Collect or use contact emails for outreach without a person's
+- Collect or use contact emails for outreach without the client's
   release and a lawful basis; the email finder gives creator,
   manager or booking addresses and no consent. [S13] Business
-  contact for a paid creator booking is a person's call, made through
+  contact for a paid creator booking is the client's call, made through
   the platform's own channel where possible.
 - Read minors' accounts: skip a profile that looks like a minor's,
   and stop if age signals say so [judgment].
@@ -83,7 +83,7 @@ and what the agent does about it. Owner-level decisions are marked.
 1. Store only: platform, handle, post id, metric values, day read,
    endpoint; captions and comments only when the task needs text.
 2. Pseudonymise commenters for analysis; keep the join key apart.
-3. Delete raw comment text at the end of the task unless a person
+3. Delete raw comment text at the end of the task unless the client
    keeps it for a stated purpose [judgment].
 4. Keep keys and relay addresses out of files, notes and logs; the
    repository is public.

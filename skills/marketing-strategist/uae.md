@@ -47,7 +47,7 @@ use them. General facts live in the shared packs: see
   buyer's job: search and Business Profile for urgent local demand,
   Instagram and TikTok for consideration, LinkedIn for B2B, WhatsApp as
   the booking and service channel. Snapchat reach is real but skews
-  young and to Saudi-style content habits [judgment].
+  young [judgment].
 - WhatsApp is the default enquiry channel for clinics and home
   services; treat it as a funnel stage with response-time KPIs and a
   consent-based sender.
@@ -129,9 +129,6 @@ counsel before acting.
 
 ## Shared packs for wider plans
 
-- For any plan that reaches Saudi Arabia, Qatar, Kuwait, Bahrain or Oman,
-  load [gcc-markets](../gcc-markets/SKILL.md) for the market file, its
-  rules and its language before choosing channels.
 - When choosing channels beyond social and search, load
   [uae-media-buying](../uae-media-buying/SKILL.md) route-map first and
   the public-space rules before any outdoor plan. Creative craft and file

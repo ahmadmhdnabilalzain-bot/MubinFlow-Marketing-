@@ -1,0 +1,96 @@
+# Clinic review replies: a reply set in English and Arabic
+
+## When to use
+
+Use for a clinic, hospital, dental, fertility or therapy client whose
+Google reviews and comments carry health and privacy risk. Health
+replies are released by the clinic, always (release level, LEDGER 4a).
+This file gives the set; the method is in
+[reply to reviews](../playbooks/reply-to-reviews.md).
+
+## What every reply obeys
+
+1. **No confirmation that anyone is a patient.** The review itself is
+   public; the clinic's reply is not a record. Never say "your visit",
+   "your treatment", "your baby", "your file", a diagnosis, a doctor's
+   name beyond the first name the reviewer wrote, or a date.
+2. **No health claim**: not safe, not effective, no chance, no result.
+3. **No offer** in return for a review or its removal: Google bars
+   incentives for posting, revising or removing a review [S9][S10].
+4. **Under 60 words**, specific to the one thing the reviewer said, no
+   private detail, no promotion [S10].
+5. **A named role, not a person**, for follow-up: "our patient
+   experience team".
+6. **Language of the review.** Arabic reviews get Arabic replies read by
+   the Arabic Editor; a complaint reply is never sent unread.
+7. **Released by the clinic** before posting; the log shows who and
+   when.
+
+## The set
+
+### Praise that names treatment (5 stars)
+
+Review: thanks for a treatment outcome, naming staff.
+
+- EN: Thank you for taking the time to write. We are glad your time with
+  us was a good one, and we will share your kind words with the team.
+- AR: شكراً لوقتكم وكلماتكم الطيبة. يسعدنا أن تجربتكم معنا كانت جيدة،
+  وسننقل ما كتبتم إلى فريقنا.
+
+Never repeat the treatment, the outcome, or a congratulation on a
+birth, a recovery or a result. "Congratulations on your baby" confirms
+a patient and a treatment. Sign with the first name only if the voice
+sheet allows; do not tag staff.
+
+### Mixed review, with a wait and parking
+
+- EN: Thank you for your honest feedback. We are sorry the wait was
+  longer than it should have been and that parking was difficult.
+  We are glad the nurses were kind. Our patient experience team is
+  looking at both points; please call <number> if you would like to
+  tell us more.
+- AR: شكراً لملاحظاتكم الصريحة. نأسف لطول الانتظار وصعوبة موقف
+  السيارات، ويسعدنا أن الممرضات كنّ لطيفات. يدرس فريق تجربة المرضى
+  الأمرين، ويسعدنا أن تتصلوا على <number> لمشاركتنا المزيد.
+
+(About 55 words in English. Names the two points, thanks for the one
+good thing, gives no excuse, offers a route.) Do not say "as you were a
+patient of Dr X".
+
+### Serious accusation (fraud, wrong treatment, a fee)
+
+- EN: We take this seriously. A member of our team will contact you
+  privately.
+- AR: نأخذ هذا الأمر بجدية. سيتواصل معكم أحد فريقنا بشكل خاص.
+
+No amount, no denial, no argument, no regulator named, no offer. Level
+4 for a regulator or a threat to report; save the review; flag it only
+if Google's policy is broken (not for disagreement) [S8].
+
+### Health question in a review or comment
+
+- EN: Thank you for your question. A doctor can answer this properly,
+  and our team will contact you privately. We do not give medical
+  advice in comments.
+- AR: شكراً لسؤالكم. الطبيب هو الأقدر على الإجابة، وسيتواصل معكم فريقنا
+  بشكل خاص. لا نقدم نصائح طبية في التعليقات.
+
+Hand-up to the clinic's medical contact inside 4 hours; no promise.
+
+### Rating with no text
+
+Thank once if the voice allows ("Thank you for your rating."); do not
+guess the reason.
+
+### A fake or conflicted review
+
+Flag with the policy reason, keep the copy, reply nothing until the
+decision ([review attacks](review-attacks-and-extortion.md)).
+
+## Checks before sending
+
+- No treatment, outcome, diagnosis, date, staff surname or "your".
+- No offer, discount, free consultation, gift.
+- Words: under 60.
+- Released by the clinic; Arabic read by the Arabic Editor.
+- Logged with class, level and the two times.

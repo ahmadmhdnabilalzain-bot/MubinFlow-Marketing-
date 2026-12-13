@@ -926,3 +926,69 @@
 - tier: P
 - supports: model training needs at least 1,000 returning users who did
   and 1,000 who did not do the event in seven days
+
+## S116
+- title: parsedmarc, a parser for DMARC aggregate and forensic reports
+- publisher: domainaware (open-source project, Apache-2.0)
+- url: https://github.com/domainaware/parsedmarc
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: the method for reading DMARC aggregate reports (sources,
+  alignment, disposition); our parser is our own code
+
+## S4010
+- title: Pricing on the WhatsApp Business Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: rate cards effective 1 October 2026 and 1 January 2027; price
+  changes only on quarter days with one month notice for a rate change; 1,000
+  free service messages a month per number, charged after; free entry point
+  window up to 7 days; AED file itself not re-opened
+
+## S4011
+- title: ITU-T E.164 (02/26), international numbering plan
+- publisher: ITU
+- url: https://www.itu.int/rec/T-REC-E.164/en
+- published: 2026-02
+- retrieved: 2026-12-13
+- tier: P
+- supports: international number at most 15 digits excluding the international
+  prefix; plus sign recommended to show an international prefix is needed
+
+## S4012
+- title: ITU Operational Bulletin 869, UAE (+971), 7 Sept 2006
+- publisher: ITU, from the UAE Telecommunications Regulatory Authority
+- url: https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-OB.869-2006-OAS-PDF-E.pdf
+- published: 2006-09-07
+- retrieved: 2026-12-13
+- tier: P
+- supports: UAE mobile numbers are dialled with an escape digit 0 nationally;
+  callers from overseas do not dial the 0; the mobile range runs under 05X;
+  this is a 2006 notice, later ranges not re-checked
+
+## S4201
+- title: Get opt-in for WhatsApp
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: opt-in required before messaging; must state the business name and
+  that the person agrees to hear from it; separate opt-in by category advised;
+  people can block or report; sustained low quality leads to rate limiting
+  (page cites the November 2024 policy update)
+
+## S4202
+- title: WhatsApp Business Platform policy and spam enforcement
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/policy-enforcement
+- published: 2026-05-21
+- retrieved: 2026-12-13
+- tier: P
+- supports: warning first; then 1 or 3 day blocks on template messages; then 5,
+  7 or 30 day blocks on all messages; account lock; permanent disablement;
+  excessive negative user feedback can limit or offboard a business

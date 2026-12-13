@@ -69,7 +69,7 @@ generated counter. On black the edge shows a 3 px bright fringe (old
 white): mean colour of the outside band measures 21 levels over the
 plate, limit 6. Remedy: choke 1 px, decontaminate colour from the edge,
 feather 1 px. Remeasure: 4 levels. Pass; hair-like fibres at the top of
-the bag are held for a person.
+the bag are held for machine check.
 
 ## Failure modes
 

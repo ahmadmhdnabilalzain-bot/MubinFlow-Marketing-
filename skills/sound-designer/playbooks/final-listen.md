@@ -1,12 +1,13 @@
-# Final listen
+# Final read-back
 
-Read before handing over, to say truthfully what was measured and what
-was heard. You do not hear: a model reads numbers, spectra and
-transcripts. Anything about how it sounds is a person's.
+Read before handing over, to say truthfully what was measured and
+what was read back. You do not hear, and nobody is asked to listen
+(`LEDGER.md` 4er): a model reads numbers, spectra and transcripts,
+and the read-back below stands in for the ear. Never write "heard".
 
 **Trigger:** the mix is exported.
 **Inputs:** the export, the stems, the `sound-pass` so far.
-**Output:** the `mix` section's checks and the "Still to confirm" items.
+**Output:** the `mix` section's checks and the read-back result.
 
 ## Steps
 
@@ -16,26 +17,29 @@ transcripts. Anything about how it sounds is a person's.
 2. Run the transcript check: speech-to-text on the export against the
    script, word by word. Done when every difference is explained or
    fixed.
-3. Run the band check: stem energy under 200 Hz and above 5 kHz; a
+3. Run it again on a phone-speaker fold-down (band-limited, mono, at
+   a quiet level) and on the earphone-level mix. Done when the word
+   error rate of each is within 2 points of the full mix.
+4. Run the band check: stem energy under 200 Hz and above 5 kHz; a
    meaning carried under 200 Hz is flagged.
-4. Run the continuity check: the level of each line against its
+5. Run the continuity check: the level of each line against its
    neighbours, the seams of every loop, the first and last 0.5 s.
-5. Write the not-heard list: which of these a person must hear.
-   - the voice on a phone speaker and in earphones;
-   - the Arabic reading (the `arabic-editor` reads; Gemini transcribes and rates
-     the accent);
-   - any low effect or swell;
-   - the seam of every loop;
-   - a trending or licensed track against the brief.
-6. Hand the list to the `quality-reviewer` and mark "not heard" in the
-   pass. Never write "sounds clean" or "heard and approved".
+6. For Arabic, the reader panel judges the transcript's meaning and
+   dialect against the script (see the
+   `docs/standards/automated-review.md`);
+   a licensed track is read against the brief by its licence line.
+7. Hand the results to the `quality-reviewer` and mark them in the
+   pass: "read back by speech-to-text, measured", with the date.
 
 ## Decision points
 
-- All numbers pass and no one can listen: state it: "measured, not
-  heard". Do not call it checked by ear.
+- All numbers pass and the read-back matches: say "measured and read
+  back", never "heard".
 - A number passes but the transcript differs: the transcript wins.
-- A paid broadcast spot: the final listen is a person's (held).
+- Read-back fails and cannot be fixed: the line is avoided or left
+  out, and the client is told which and why.
+- A paid broadcast spot: the read-back above is the gate; the spot
+  is `held: read-back` until it is on record.
 
 ## Failure modes
 

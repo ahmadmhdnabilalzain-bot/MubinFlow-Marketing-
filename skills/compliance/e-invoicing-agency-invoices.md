@@ -127,5 +127,5 @@ and the Ministry's own news page; the dates have moved once already.
 Penalty provisions exist for people who must comply; no figure was read
 [S150]. Quote none.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

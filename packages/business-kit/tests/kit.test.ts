@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { type BusinessKit, KitRefused, buildBusinessKit,
   writeBusinessKit } from "../src/index";
+import { identityGaps, tokensOf } from "../src/design";
 import { readZip, textOf } from "../src/zip";
 import { edit, identity, rawSheet } from "./fixtures";
 
@@ -89,6 +90,14 @@ describe("refusals cost nothing and name what is missing", () => {
     const id = structuredClone(identity) as any;
     delete id.wordmark.arabic;
     await expect(go(rawSheet, id)).rejects.toThrow(/no Arabic wordmark/);
+  });
+  it("an identity without an interface type", async () => {
+    const id = structuredClone(identity) as any;
+    delete id.type;
+    expect(identityGaps(id, "en")).toContain(
+      "the identity has no interface type chosen");
+    expect(() => tokensOf(id)).toThrow(KitRefused);
+    await expect(go(rawSheet, id)).rejects.toThrow(/no interface type/);
   });
   it("one edition only builds when asked", async () => {
     const r = edit((x) => { delete (x.about as any).ar; });

@@ -14,9 +14,9 @@ generation are here; each rule is judgment unless tagged [judgment].
    letters join incorrectly, mirror or drop marks. Leave clear space
    and set Arabic text with a real font in the template stage
    (video-editing pack, `arabic-titles.md`). [judgment]
-2. Arabic speech or lyrics from generated audio is unreliable in
-   dialect and diction: use human or a verified voice tool; the
-   pages give no Arabic audio guarantee [S14]. [judgment]
+2. Arabic speech or lyrics from generated audio is unreliable in dialect and
+   diction: use a verified voice tool checked by the reader panel; the pages
+   give no Arabic audio guarantee [S14]. [judgment]
 3. If a prompt includes Arabic words for a model to understand, give
    an English gloss too.
 4. Right-to-left layouts: mirror composition by hand, not by flag.
@@ -45,8 +45,8 @@ generation are here; each rule is judgment unless tagged [judgment].
   as references or avoid.
 - The UAE flag, national emblems and rulers' images have rules about
   use; do not generate them (compliance pack).
-- Mosques and prayer scenes: avoid unless the client's brief and a
-  person approve.
+- Mosques and prayer scenes: avoid; religious scenes
+  are risky Arabic-adjacent content and are avoided, not escalated (4er).
 
 ## Calendar
 
@@ -59,7 +59,8 @@ and review rounds lengthen [judgment].
 
 - Health and aesthetics (Sahaab Skin Clinic): the regulator approves
   advertising; before-and-after imagery and outcome claims are
-  restricted; a doctor reviews content. Do not generate treatment
+  restricted; the clinic's own licensed doctor approves content (the
+  client's approval, not ours). Do not generate treatment
   results, patients or clinical outcomes. Generated "before and
   after" is a misleading claim.
 - Finance and tax (Tharwa Advisory): no invented credentials,

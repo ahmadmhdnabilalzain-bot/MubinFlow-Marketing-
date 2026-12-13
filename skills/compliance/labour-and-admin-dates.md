@@ -17,20 +17,26 @@ not drift apart.
   probation, notice, gratuity, wages and visas; its admin calendar entry
   covers VAT, corporate tax, licence, wages and staff document dates.
   Do not copy them here.
-- The managing director uses the same text for licences, visas and
+- The client uses the same text for licences, visas and
   corporate renewals.
 
 ## What a marketing agent may and may not do with it
 
 - Quote a date or a period only from that pack's file, with its tag.
   Never from memory.
-- Never file, pay, sign or contact a regulator or bank. A person does,
-  with the accountant and the corporate service provider.
+- Never file, pay, sign or contact a regulator or bank. The client does,
+  with their accountant and the corporate service provider.
 - Employee versus freelancer status of a creator or editor changes
-  permits and contracts. Raise it as a question for a person; see
+  permits and contracts. Raise it as a question for the client; see
   [advertiser and creator permits](advertiser-and-creator-permits.md).
 - Electronic invoicing dates sit in
   [e-invoicing](e-invoicing-agency-invoices.md), not in the calendar.
+- The VAT return period and the 28-day rule sit in
+  [VAT filing](vat-filing-and-reverse-charge.md).
+- A deadline that lands on a public holiday: the official list shows
+  National Day as 2 and 3 December, and a holiday is not moved when
+  it meets a weekend or another holiday [S186]. Ask the accountant
+  which working day applies to a filing.
 
 ## Gap
 
@@ -40,5 +46,5 @@ the Ministry of Human Resources and Emiratisation was not made in this
 unit. The operations pack carries its own tags and verification date;
 re-read it before any figure reaches a client. [unverified]
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

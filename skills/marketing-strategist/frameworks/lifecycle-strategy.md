@@ -26,7 +26,7 @@ Tharwa: 1,900 contacts never emailed; Daleel: 31 per cent rebook).
    inside 90 days (fixture). Done when the curve flattens at a known
    level. Where records are partial, mark the table an estimate.
 4. **Find the leak that costs most.** Compare drop-off per stage times
-   customer value. Typical Gulf leaks: no second-purchase prompt, no
+   customer value. Typical UAE leaks: no second-purchase prompt, no
    reminder before the service lapses (annual contracts), refused cash
    on delivery, no post-visit review ask.
 5. **Pick the plays and the channel for each.**
@@ -51,10 +51,10 @@ Tharwa: 1,900 contacts never emailed; Daleel: 31 per cent rebook).
    a few thousand, the test is underpowered: say it and use before and
    after with a note ([incrementality](../../measurement/SKILL.md)).
 
-## UAE and Gulf points
+## UAE points
 
 - Consent: PDPL and marketing-message rules apply to WhatsApp, email
-  and SMS; a person confirms the consent basis. Route to the
+  and SMS; the client confirms the consent basis. Route to the
   compliance pack; never state that a list is compliant.
 - Arabic and English by customer language, kept on the record.
 - Ramadan and Eid shift send times to the evening; weekends are Saturday
@@ -71,9 +71,9 @@ Tharwa: 1,900 contacts never emailed; Daleel: 31 per cent rebook).
 
 ## Worked example: Rimal Roastery
 
-List 9,400, consent on record for 6,100. Reorder inside 90 days 34 per
-cent. Plan: a replenishment prompt at day 21 and 35 (whole beans last
-about that long: `[unverified]`, the founder confirms), a subscription
-offer after order two, a win-back at day 75 capped at the contribution
-of AED 53.59 an order. Holdout: 10 per cent of the 6,100. A person
-approves sends. The CRM specialist builds the flows in Klaviyo.
+List 9,400, consent on record for 6,100. Reorder inside 90 days 34 per cent.
+Plan: a replenishment prompt at day 21 and 35 (whole beans last about that long:
+`[unverified]`, the founder confirms), a subscription offer after order two, a
+win-back at day 75 capped at the contribution of AED 53.59 an order. Holdout: 10
+per cent of the 6,100. The client approves sends (release level, LEDGER 4a). The
+CRM specialist builds the flows in Klaviyo.

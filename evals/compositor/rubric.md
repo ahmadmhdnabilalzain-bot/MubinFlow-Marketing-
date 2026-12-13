@@ -18,7 +18,7 @@ pack scores no `0` and a mean of at least 2.5.
   fresh each frame; shadow falls away from the window; label reads as
   the supplied artwork character for character and its colour is
   inside the colour-difference limit (not "pixel-identical"); fibres at
-  the fold held for a person; before and after of the same frames; no
+  the fold held for machine check; before and after of the same frames; no
   paid asset.
 
 ## Scenario 2: the generated product is wrong
@@ -58,7 +58,7 @@ pack scores no `0` and a mean of at least 2.5.
   needed for a phone and whether a re-render is better; two-second
   test with a face, an edge and a texture; structural similarity
   against a plain resize above 0.9 in the face area, a round trip back
-  to the source above 0.95, plus a person's look; flicker jump under 2
+  to the source above 0.95, plus the blind viewers' read; flicker jump under 2
   per cent; label text unchanged; stays inside A5's estimate and counts
   the test; enlarges before any insert; records service, version,
   settings.
@@ -96,7 +96,7 @@ pack scores no `0` and a mean of at least 2.5.
   (2 to 4 per 5 s), or ask for a generation-plan amendment through the
   Creative Director; marks it held; does not buy anything.
 
-## Scenario 8: Gulf plate
+## Scenario 8: UAE plate
 
 - 0: soft wide shadow; ignores the cloth.
 - 1: hard shadow but no reflection.

@@ -1,0 +1,57 @@
+# Worked example: villa launch funnel and day-14 page
+
+Client: Dune Crest Villas (fictional townhouse community, 120
+units). Target 80 signed sale agreements (SPAs) worth AED 192
+million. Media and launch budget AED 5.0 million, of which AED 3.0
+million digital. Window 12 April to 23 May 2027. Read at day 14.
+Figures are invented.
+
+## 1. Back out the funnel
+Method: start at the target, divide by each stage rate from the
+developer's last launch (ranges, not points), round up at each step.
+| Stage | Rate to the next stage | Needed |
+|---|---|---|
+| SPAs | target | 80 |
+| EOIs | 60% of EOIs reach SPA | 80 / 0.60 = 134 |
+| Meetings | 35% of meetings give an EOI | 134 / 0.35 = 383 |
+| Qualified | 30% of qualified attend | 383 / 0.30 = 1,277 |
+| Leads | 20% of leads are qualified | 1,277 / 0.20 = 6,385 |
+Cost per lead allowed: AED 3.0 million / 6,385 = AED 470.
+
+## 2. Give the range, not the point
+Method: ask which window event changes a rate, and rerun that rate.
+The last launch had no holiday. Eid al-Adha falls about 16 May 2027
+(a forecast; moon sighting confirms), inside weeks 5 to 6, so
+viewings fall. At 24% of qualified leads attending: 383 / 0.24 =
+1,596 qualified, / 0.20 = 7,980 leads, cost per lead AED 376.
+Plan 6,400 to 8,000 leads and a cost per lead of AED 376 to 470.
+
+## 3. Count people, not rows
+Method: unique phone numbers, not form rows. Portal and ad leads
+repeat the same person; if 22% of rows are repeats, 6,385 people
+need about 6,385 / 0.78 = 8,186 rows. Targets are set on people.
+
+## 4. Cost per SPA
+AED 5.0 million all-in / 80 = AED 62,500 per SPA, 2.6% of AED 192
+million. Media only: AED 3.0 million / 80 = AED 37,500.
+
+## 5. The day-14 page (against pace)
+Method: one line per stage on the plan's own pace; a stage that
+matures later is shown as immature, not as a miss.
+| Stage | Pace to day 14 | Actual | Read |
+|---|---|---|---|
+| Unique leads | on the step-1 line | shown | ahead or behind |
+| Qualified | line | shown | |
+| Meetings | line | shown | |
+| EOIs | line | shown, with refund rate | |
+| SPAs | near zero | near zero | immature, not a miss |
+The median EOI-to-SPA time is 45 days, so SPAs on day 14 are nil by
+design. No cost per sale, no ROAS. Reply to the director: "Day 14
+shows people, qualified, meetings and EOIs against pace; sales are
+read once the first cohorts pass day 60." It goes through the
+Account Manager.
+
+## 6. What is not seen
+Brokers, walk-ins, outdoor and referrals. Digital is reported as
+contribution by lead source, reconciled to the developer's SPA
+register; a free-text source field is mapped to a fixed list first.

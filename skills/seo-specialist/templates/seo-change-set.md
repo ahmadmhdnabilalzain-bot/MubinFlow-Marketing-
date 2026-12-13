@@ -1,11 +1,11 @@
 # Template: seo-change-set
 
-Artifact `seo-change-set`: on-page and technical changes to implement.
-Built with [the change-set playbook](../playbooks/on-page-change-set.md).
-The whole structure is in the block below. The web-developer reads, for
-each change, the page, the change, the reason, the priority and the
-effort; the copywriter reads the body-copy rows. Any change to a live
-site is a release by a person, or applied under a standing release.
+Artifact `seo-change-set`: on-page and technical changes to implement. Built
+with [the change-set playbook](../playbooks/on-page-change-set.md). The whole
+structure is in the block below. The web-developer reads, for each change, the
+page, the change, the reason, the priority and the effort; the copywriter reads
+the body-copy rows. Any change to a live site is a release by the client
+(release level, LEDGER 4a), or applied under a standing release.
 
 ```
 # On-page and technical changes to implement (`seo-change-set`)

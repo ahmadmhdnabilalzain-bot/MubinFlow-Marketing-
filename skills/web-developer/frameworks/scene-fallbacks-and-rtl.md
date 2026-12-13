@@ -29,6 +29,55 @@ Steps:
    the OS reduced-motion setting on. Screenshot each state into the
    `qa-report`. Done when all three load a complete, usable page.
 
+## The in-app browser tier
+
+Paid social opens links inside the app's own web view, not the
+phone's browser. On a mid-range Android over 4G this is the common
+case for a social-led launch, so it is a tier of its own, planned
+before the build, not a fallback found at QA. [judgment]
+
+1. **Detect by capability first, user agent second.** User-agent
+   strings are imitated and change; test the feature, not the brand.
+   [S244] Run the WebGL probe, `navigator.connection.saveData`,
+   `deviceMemory` and `hardwareConcurrency` where present, and a
+   first-second frame-time probe. Use the user-agent only as an extra
+   vote: social apps add their own name to it (Instagram, a Facebook
+   app token, a TikTok token) and Android web views carry `; wv`.
+   [judgment] Done when the page picks the tier with the user-agent
+   header removed.
+2. **The tier is poster plus short video, never WebGL.** The first
+   paint is the poster image (the LCP element, `fetchpriority="high"`,
+   about 60 to 90 KB in AVIF with a WebP fallback). A muted
+   `playsinline` loop of 1.5 MB or less (H.264 first, AV1 where the
+   view plays it) starts after load. No Lenis, no scroll-jacking, no
+   canvas. A web view shares memory with a feed that is already
+   heavy, and `webglcontextlost` fires when the GPU runs out of
+   memory. [S243][judgment] Done when the tier ships zero three.js bytes.
+3. **Weight arithmetic on a slow link.** Slow 4G in lab throttling is
+   about 1.6 Mbps, so 0.2 MB a second. First load 1.2 MB is about
+   6 s of transfer, but LCP waits only for the 80 KB poster and the
+   HTML: about 0.4 s of transfer plus round trips, so LCP under
+   2.5 s holds. The 1.5 MB loop arrives after paint and must not
+   block it. [judgment] Done when the throttled trace shows the loop
+   request starting after LCP.
+4. **Things a web view breaks; test each.**
+   - Storage may be separate from the phone's browser: consent is
+     asked again, a cart is not shared, and a passkey or saved login
+     may not exist. Offer guest checkout and never rely on a prior
+     visit.
+   - Sound and fullscreen are often blocked: keep every message in
+     text or captions.
+   - `100vh` ignores the app's bars: use `100svh` or `dvh`.
+   - Payment pop-ups, 3-D Secure frames, `tel:`, `wa.me` and app-store
+     links may open oddly: place one quiet "open in your browser"
+     line near the action, never a blocking wall.
+   - File downloads and `window.open` can fail: no step may need
+     them.
+5. **Test without a device.** Emulate: user-agent override with a
+   social token and `; wv`, WebGL disabled, 4x CPU slowdown, slow 4G.
+   Screenshot the tier into the `qa-report` and write "emulated, not
+   a real device". [judgment]
+
 ## Reduced motion
 
 Under `prefers-reduced-motion: reduce`: [S192]
@@ -46,8 +95,8 @@ Under `prefers-reduced-motion: reduce`: [S192]
   tap-to-start control on `Save-Data`.
 - Cap the work: draw only while visible (`IntersectionObserver`),
   never a hidden canvas; dispose on route change.
-- The real-device pass is a person's: the agent asks for it and
-  reports the number. [judgment]
+- No real-device tool exists: report the emulated phone run of
+  `packages/web-capture` and say it is emulated. [judgment]
 
 ## Canvas access and search
 
@@ -78,10 +127,9 @@ Under `prefers-reduced-motion: reduce`: [S192]
    edge comes from the right on the Arabic page.
 6. **Length**: Arabic often runs longer; test the motion with the real
    strings and the font file's licence recorded.
-7. **A person reads every Arabic word** in the scene before launch
-   (the attested-usage rule: no native speaker on
-   the team). Done when the review is
-   logged beside the string.
+7. **Every Arabic word passes the automated checks** before launch:
+   OCR read-back, glyph shaping and the three-reader panel (attested
+   usage). Done when the result is logged beside the string.
 
 Guidance for builders, not legal advice; accessibility claims are
 limited to what the checks showed.

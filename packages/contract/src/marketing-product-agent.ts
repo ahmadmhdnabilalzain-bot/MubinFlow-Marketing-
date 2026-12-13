@@ -30,7 +30,7 @@ export const MarketingTask = z.strictObject({
   ]),
   blockedReason: z.enum([
     "no-progress", "budget", "run-bound", "facts-unreadable", "failed-run",
-    "consult",
+    "consult", "payment",
   ]).optional(),
   /** Why a task waits, where the reason alone does not say; for a
    * cancelled task, the reason it was cancelled. */

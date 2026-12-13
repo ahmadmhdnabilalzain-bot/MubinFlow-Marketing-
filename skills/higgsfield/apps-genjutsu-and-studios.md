@@ -85,4 +85,4 @@ workflows see genjutsu.md.
 
 - A real person's likeness without recorded consent.
 - Any spend call (`generate`, `confirm` true) before the quote is
-  approved by a person.
+  approved by the client.

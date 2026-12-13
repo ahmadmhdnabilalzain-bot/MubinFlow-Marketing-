@@ -10,7 +10,7 @@ client's own marketing consent (see
 Verified: 2026-12-10. The model providers' pages were read that day
 (S67 to S71). Facts marked `[unverified]` were not read on a primary
 page: the federal law portal answered 403 to automated reads. Re-read
-before a person signs anything.
+before the Managing Director signs anything.
 
 ## The rule that governs every answer
 
@@ -24,8 +24,10 @@ rules [judgment]:
    certified, audited, accredited or compliant with a standard or a
    law. Say what is done ("access is reviewed monthly") and leave the
    label to the reader.
-3. **A person signs.** The Managing Director signs every completed
-   questionnaire and DPA; the account manager sends it. You prepare.
+3. **The Managing Director signs.** A signature on a questionnaire or
+   DPA is the agency's own; the account manager sends it. You prepare,
+   and the answers are checked by automated readers (the Quality
+   Reviewer role) before they go up.
 
 ## The question groups a UAE buyer sends
 

@@ -18,7 +18,7 @@ rescuing a script that did not survive the shoot. Output: a paper edit
    true", then "what do I do". [judgment]
 5. Set a planned duration per beat from rhythm-by-format.md and sum
    them to the target length.
-6. Read the words aloud, in order. Done when a person who never saw
+6. Read the words aloud, in order. Done when a blind model reader who never saw
    the footage understands the point from the text alone.
 
 ## Openings
@@ -55,7 +55,7 @@ or a line cannot be used (unsupported claim, wrong number).
    no beat depends on a line that was not shot.
 4. Fill each gap in this order: a different select, a cut-away with
    existing words, an on-screen text line, a voice-over line recorded
-   by a person, a re-shoot. Costs rise down the list
+   by the client's talent, a re-shoot. Costs rise down the list
    (problem-solving.md).
 5. Send the rewritten words to the copywriter and the client for
    approval before the picture is cut.

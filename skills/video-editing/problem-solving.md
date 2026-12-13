@@ -36,9 +36,9 @@ person's time or money. [judgment]
 1. Clean it (dialogue-cleanup.md); measure the benefit.
 2. Use another take or a cut-away over the bad word.
 3. Replace the line with text on screen plus music.
-4. Ask a person to record a voice-over line in the same room and
-   voice (cost 3); match it with equalisation and room tone.
-5. If speech sits under 12 dB above the noise, a person re-records.
+4. Ask the client's talent to record a voice-over line in the same
+   room and voice (cost 3); match it with equalisation and room tone.
+5. If speech sits under 12 dB above the noise, the client's talent re-record.
 
 ## Pacing drags
 
@@ -53,7 +53,7 @@ shot, the longest stretch with no change, words per second.
 6. Cut a whole beat; if the story still works, the beat was not
    needed.
 7. Add a sound accent at turns; whether the music energy suits the
-   turn is `viewer-or-person`.
+   turn is `viewer-or-check`.
 
 ## A missing shot
 
@@ -63,12 +63,12 @@ shot, the longest stretch with no change, words per second.
    client's logos and photos.
 4. Change the line so the missing shot is not needed (copywriter and
    client must approve).
-5. Pick-up shot by a person, with a shot description and size.
+5. Pick-up shot by the client's crew, with a shot description and size.
 
 ## A weak ending
 
 1. Search the transcript of the rejects for a better last line (input 1); a
-   warmer reaction shot is chosen from frames and `viewer-or-person`.
+   warmer reaction shot is chosen from frames and `viewer-or-check`.
 2. Cut earlier: end on the action, not the afterthought.
 3. End on the result frame plus one call to action (structure.md).
 4. Add 1 second of held end frame so the text can be read.
@@ -96,11 +96,11 @@ shot, the longest stretch with no change, words per second.
 - Flicker from lights: detect it as a periodic swing in the per-frame
   luminance series (input 13); remove with a de-flicker pass; if the
   swing persists, cut to another take. Whether flicker remains in
-  motion is `viewer-or-person`.
+  motion is `viewer-or-check`.
 
 ## Re-recording a line and wild tracks
 
-Cost 3: a person records, the agent briefs and edits.
+Cost 3: the client's talent records, the agent briefs and edits.
 1. Brief: the exact words, the room (the original one if possible), the
    microphone type and distance, and the speaker's distance and
    posture at the original take. Done when the brief names each.
@@ -108,8 +108,8 @@ Cost 3: a person records, the agent briefs and edits.
    room; these are wild tracks (sound with no picture), logged as `WT`
    (sync-and-multicam.md).
 3. Place the line over a cut-away or a shot where the mouth is out of
-   frame. Lip sync on camera is never replaced without a person's
-   check. Match tone and room (sound-finishing.md).
+   frame. Lip sync on camera is never replaced unless the sync
+   measure (input 9) passes. Match tone and room (sound-finishing.md).
 4. A synthetic voice is allowed only with written consent
    (video-production `ai-video.md`).
 
@@ -117,7 +117,7 @@ Cost 3: a person records, the agent briefs and edits.
 
 - Retime a shot between 80 and 125 per cent to fit a beat; beyond
   that motion risks judder unless it was shot at a higher frame rate
-  (file data, input 6); whether it looks wrong is `viewer-or-person`.
+  (file data, input 6); whether it looks wrong is `viewer-or-check`.
   [judgment]
 - Freeze a frame for 6 to 24 frames to hold a beat or give a title
   time; use a frame with no motion blur. Never freeze a face
@@ -132,14 +132,14 @@ Cost 3: a person records, the agent briefs and edits.
 
 - Camera shake: stabilise with a crop of up to 8 to 10 per cent of
   the frame; over that the picture wobbles or crops too far. Whether
-  shake remains after stabilising is `viewer-or-person`; if it does,
+  shake remains after stabilising is `viewer-or-check`; if it does,
   hide it under a cut-away or reject the shot. [judgment]
 - Soft focus on the eyes at the key line cannot be rescued: a cut-away
   over the line, a shorter shot, or a re-shoot. Sharpening beyond
   about 30 per cent adds halos and noise. [judgment]
 - Soft focus on a background item only: crop or accept.
 - Checking focus uses sampled frames (input 2): the agent can see a
-  soft still; whether it reads as soft in motion is `viewer-or-person`.
+  soft still; whether it reads as soft in motion is `viewer-or-check`.
 
 ## Restructuring sound to fix pace
 
@@ -153,7 +153,7 @@ When the picture cannot change, change the sound:
 4. Add a sound accent at each visual change (one per 3 seconds at
    most).
 5. Done when the words per second (input 11) rise toward the format's
-   range without cutting words. `viewer-or-person` confirms the feel.
+   range without cutting words. `viewer-or-check` confirms the feel.
 
 ## When to say it must be re-shot
 
@@ -169,4 +169,4 @@ Say `re-shoot` in the check report when any of these hold:
   or the call to action.
 Include the exact lines or shots needed, the cost estimate (in AED
 from the client's rate card), and the date by which the re-shoot saves
-the schedule. A person decides and books it.
+the schedule. The client decides and books it (their money, their call).

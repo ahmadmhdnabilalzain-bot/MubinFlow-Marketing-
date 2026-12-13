@@ -328,3 +328,63 @@ Every volatile fact in this pack cites one of these.
 - tier: P
 - supports: default hashtag identifier syntax; vendors differ in which
   characters a hashtag may hold; no hashtag when a letter precedes the #
+
+## S36
+- title: blader/humanizer (MIT licence)
+- publisher: Siqi Chen, GitHub
+- url: https://github.com/blader/humanizer
+- published: 2025
+- retrieved: 2026-12-11
+- tier: X
+- supports: grouping phrasing signs by cause; material read for
+  method only, restated in our own words, no text copied
+
+## S37
+- title: textstat/textstat (MIT licence)
+- publisher: textstat contributors, GitHub
+- url: https://github.com/textstat/textstat
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: X
+- supports: readability counts (sentence length, syllables) are
+  measurements for English text, not verdicts; read for method only
+
+## S38
+- title: 3GPP TS 23.038, alphabets and language-specific information
+- publisher: 3GPP
+- url: https://www.3gpp.org/ftp/Specs/archive/23_series/23.038/
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: UCS-2 as the alphabet for Arabic text; the joined-message
+  figures are in TS 23.040, see platform-specs sms-segments.md
+  (read with the GSM 03.38 summary, retrieved the same day)
+
+## S39
+- title: What is the effect of Unicode bidi controls in markup?
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-bidi-controls
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: markup over embedding controls for direction in stored text
+
+## S40
+- title: UnicodeData.txt (Unicode Character Database)
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Arabic marks are combining characters (category Mn); tatweel
+  U+0640 is a modifier letter; code points of the alef forms and marks
+
+## S41
+- title: Unicode Standard Annex #15: Unicode Normalization Forms
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/reports/tr15/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: NFC and NFKC definitions; compatibility folding of
+  presentation forms

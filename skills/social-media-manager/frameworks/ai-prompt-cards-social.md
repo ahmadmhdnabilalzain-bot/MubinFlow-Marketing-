@@ -4,8 +4,8 @@
 
 Use to speed up the analysis and drafting steps in the
 [monthly calendar](../playbooks/monthly-calendar.md) and weekly report.
-A model drafts; a person checks every number and every claim before it
-reaches a client. The mix and ratio in card 4 are examples from a
+A model drafts; the automated checks cover every number and every claim before
+it reaches a client. The mix and ratio in card 4 are examples from a
 vendor report, not evidence-based targets. [S173]
 
 ## Rules for every card

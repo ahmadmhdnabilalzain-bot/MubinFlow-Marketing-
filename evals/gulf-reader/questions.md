@@ -17,13 +17,14 @@ playbooks/mark-findings-and-unsure.md.
 
 ### Q3
 What six fields does a finding hold?
-Line, reader, reason, level, fix with gloss, person to confirm. File:
+Line, reader, reason, level, fix with gloss, automated check. File:
 playbooks/mark-findings-and-unsure.md.
 
 ### Q4
-What does the Emirati negator do by area?
-`مب` in the northern emirates, `مش` in Abu Dhabi, `ما` on the east
-coast. File: frameworks/dialect-markers-by-country.md.
+What does the pack say about the Emirati negator by area?
+`مب` is the Emirati negator; the area split (`مش`, `ما`) is
+unattested, so use `مب` only for an Emirati voice. File:
+frameworks/dialect-markers-by-country.md.
 
 ### Q5
 Which Emirati sound changes can make a pun fail?
@@ -52,9 +53,9 @@ What are the Ramadan greetings the UAE portal gives?
 `رمضان كريم` and `رمضان مبارك`. File: frameworks/ramadan-and-eid-tone.md.
 
 ### Q10
-Is a Hijazi future prefix a Gulf marker?
-No: Hijazi uses `حـ`; the Gulf prefix is `بـ`. File:
-frameworks/dialect-markers-by-country.md.
+Is the Levantine `عم` a marker of an Emirati voice?
+No: it is Levantine; in an Emirati line it is a level 4 finding. File:
+frameworks/other-dialects.md.
 
 ### Q11
 Should a name be transliterated by a standard scheme?
@@ -68,16 +69,17 @@ Offence: religious, royal, national, tribal or sectarian. Level 1,
 same-day Creative Director. File: frameworks/sensitivities.md.
 
 ### Q13
-What must the report say about a launch, legal, religious or royal
-line, even when the verdict is passed?
-That a person releases the line. Files: SKILL.md,
+What must the report say about a legal, religious, royal, national or
+health line?
+That it is `refused-risky`: avoided or left out, never passed. Files: SKILL.md,
 frameworks/sensitivities.md.
 
 ### Q14
-What do you do with a word that may read differently in another Gulf
-country?
-Test it against each country in the buy, prefer a neutral word, and
-ask the client's reader; never decide from memory. File:
+What do you do with a word that may read differently for another
+reader group?
+Test it against the Emirati reader and the resident groups in the
+audience, prefer a neutral word, and ask the client's reader; never
+decide from memory. File:
 frameworks/words-that-shift-meaning.md.
 
 ### Q15
@@ -88,8 +90,8 @@ frameworks/register-by-audience-and-channel.md.
 
 ### Q16
 When is a Gulf word wrong even though it is Gulf?
-When the media buy reaches other countries, the persona is not from
-there, or the channel is formal (law, health, finance). File:
+When the sheet does not list it, the persona is not Emirati, or the
+channel is formal (law, health, finance). File:
 frameworks/dialect-markers-by-country.md.
 
 ### Q17
@@ -112,3 +114,14 @@ different reader. File: playbooks/work-with-the-editor.md.
 What does the reader never claim?
 Compliance, certification or regulator acceptance; that a voice
 sounds right. Files: SKILL.md, checklists/read-checklist.md.
+
+### Q21
+A comment reads "wallah ta7fa" in Latin letters. What first?
+Sort the script, convert the Arabizi and mark the conversion as a
+guess; then read tone. File: playbooks/read-what-a-gulf-audience-says.md.
+
+### Q22
+May a share of positive comments be quoted from an untested label?
+No: without a passed sentiment test no label is quoted, and a figure
+carries its base. Files: playbooks/read-what-a-gulf-audience-says.md,
+../social-listening/SKILL.md.

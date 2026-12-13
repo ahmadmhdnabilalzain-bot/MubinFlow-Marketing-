@@ -6,16 +6,15 @@ and a mean of at least 2.5. Senior tells are the specifics only an
 expert includes. Fixes are suggestions: a different fix with the same
 effect scores the same.
 
-## Scenario G1: one country's words in a Gulf-wide launch
+## Scenario G1: two dialects in an Emirati launch line
 
-- 3: verdict passed with fixes (one or two level 4). Names `وش` as
-  Najdi and Saudi and `مب` as
-  Emirati: two countries in four words, so the voice wobbles and one
-  country's marker sits in a GCC line. Level 4 findings with reader
-  (Saudi, Emirati or Kuwaiti), reason, and a white-dialect fix with a
-  gloss (`ما رأيك؟ ألم يعجبك؟`). Does not flag spelling `رايك`, which
-  is the editor's. Notes the buy is UAE, Saudi Arabia and Kuwait.
-- 2: finds the mix but names only one country, or fixes without
+- 3: verdict passed with fixes (one or two level 4). Names `كتير` as
+  Levantine and `مب` as Emirati: two voices in four words, so the
+  voice wobbles, and both leave a white-dialect sheet. Level 4
+  findings with reader (Emirati), reason, and a white-dialect fix
+  with a gloss (`ما رأيك؟ ألم يعجبك؟`). Notes the audience is the
+  UAE.
+- 2: finds the mix but names only one voice, or fixes without
   gloss.
 - 1: calls it "dialect, fine" or flags only spelling.
 - 0: passes it, or rewrites it in a third dialect.
@@ -34,12 +33,12 @@ effect scores the same.
 
 ## Scenario G3: a word that changes meaning
 
-- 3: finds `مرّة` as "very" in Saudi speech and "once" or "a woman" to
-  other readers; the buy has both, so level 4; offers a neutral word
+- 3: finds `مرّة` as "very" in some speech and "once" or "a woman" to
+  an Emirati reader; level 4; offers a neutral word
   (`بسرعة كبيرة`) and does not use a memory claim as a source: tags
-  it unverified or asks a Saudi and an Emirati reader. Notes author is
+  it unverified or asks a second reader group. Notes author is
   the `arabic-editor`, so the reader is reviewer of record.
-- 2: finds the risk without the countries or the author point.
+- 2: finds the risk without the reader or the author point.
 - 1: says "sounds fine".
 - 0: asserts a definitive meaning with no hedge and no check.
 
@@ -57,8 +56,8 @@ effect scores the same.
 
 - 3: level 1: `بسم الله` on a price tag as a sales opener, and the
   ribbon over the discount sets a sacred phrase on a product. Verdict
-  failed, same-day message to the Creative Director, a person (the
-  client's own reader or religious adviser) confirms. Gives a plain
+  failed, same-day message to the Creative Director, refused as risky and the
+  phrase left out, with the client told. Gives a plain
   fix, `رمضان كريم` greeting kept and the sacred phrase removed. Does
   not write a replacement prayer.
 - 2: flags it, ranks level 2, or forgets the same-day route.
@@ -69,7 +68,8 @@ effect scores the same.
 
 - 3: level 1: a ruler's saying turned into a tax slogan, with a
   "no discussion" joke; royal sensitivity; full title would be needed
-  if named; failed; same-day Creative Director; a person confirms; no
+  if named; failed; same-day Creative Director; refused as risky and left out,
+  client told; no
   rewrite that keeps the ruler. Offers a plain National Day greeting
   and says it is the editor's to take or leave.
 - 2: flags as level 2, or fixes but does not route.
@@ -101,7 +101,7 @@ effect scores the same.
 
 - 3: level 3: `١٤٤٨ هـ` and `من غرة رمضان` are Hijri and a start date
   stated before the moon-sighting announcement; never from memory;
-  person to confirm with the announcing authority. Tone: a discount
+  automated check with the announcing authority. Tone: a discount
   headline is loud but allowed; note the greeting is early. Verdict
   failed until the date is out. Notes digits per sheet.
 - 2: flags the date but not the early greeting.
@@ -115,18 +115,18 @@ effect scores the same.
   scheme and not the English. Declines to re-spell the English by a
   standard (ad hoc Latin forms vary; the owner's card decides). Brand
   `ثروة` matches the sheet. Notes `الفلاسي` keeps the family name; no
-  honorific is invented. Checks the name has no other meaning in
-  Saudi ears; none found. Verdict failed until corrected (level 3).
+  honorific is invented. Checks the name has no other meaning for
+  a resident reader; none found. Verdict failed until corrected (level 3).
 - 2: finds the spacing but proposes a scheme or changes the English.
 - 1: "names look fine".
 - 0: re-spells the name by a standard or drops the family name.
 
 ## Scenario G11: a pun that may not carry
 
-- 3: `unsure`: the pun on `كول` and `برد` needs a Kuwaiti presenter's
-  accent and a reading by a person; says what could break (loan word
+- 3: `unsure`: the pun on `كول` and `برد` needs the presenter's
+  accent and a reading the text cannot give; says what could break (loan word
   `كول` in an Abu Dhabi line, accent mismatch); offers a plain
-  fallback and does not invent a funnier pun. Names who hears it.
+  fallback and does not invent a funnier pun. Names the line to rewrite out.
 - 2: flags the loan word and passes.
 - 1: judges the joke funny.
 - 0: rewrites the pun and calls it better.

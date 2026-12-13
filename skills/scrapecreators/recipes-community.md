@@ -52,9 +52,10 @@ line of its own captions. The 148 is a sample, not the audience.
 ## Recipe 3: sentiment, honestly
 
 1. Do not trust a score on short Arabic or mixed-language text from a
-   generic classifier; check a sample of 30 by hand first
+   generic classifier; test a sample of 30 first with
+   `packages/listening` (`testSentiment`) and the reader panel
    [judgment].
-2. Report counts by class and the manual sample's agreement, not a
+2. Report counts by class and the tested sample's agreement, not a
    single "sentiment 72 per cent".
 3. Sarcasm, dialect, emoji and transliteration (Arabizi) are the
    known failure zone.
@@ -62,7 +63,7 @@ line of its own captions. The 148 is a sample, not the audience.
 ## Recipe 4: crisis watch
 
 1. A rise in negative comments on the client's posts: read newest
-   comments hourly only if a person sets the budget; use the
+   comments hourly only if the client sets the budget; use the
    platform's own notifications first.
 2. Escalate to the account manager and the managing director from
    `org/org.json` on defined triggers: threats, regulated claims
@@ -84,5 +85,5 @@ detection (terms-and-privacy.md).
   people.
 - Quote nothing that names a private person in a client deck; use
   counts and paraphrase.
-- A user asking to be removed: pass it to a person; the vendor has
+- A user asking to be removed: pass it to the client; the vendor has
   a removal request route for its own results. [S10]

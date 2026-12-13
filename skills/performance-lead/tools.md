@@ -45,10 +45,11 @@ build in them. Use them to reconcile, to constrain and to audit.
 ## What reaches the agent, and what does not
 
 No connector to GA4, Search Console, a CRM or Looker Studio is built
-for this role. The agent reads what a person or the analyst gives it:
+for this role. The agent reads what the client or the analyst gives it:
 platform exports, the CRM or lead sheet, a dashboard the analyst
 built from the agent's spec. It writes the sheet, the formulas and
-the query or report spec; a person runs and pastes. Say this in the
+the query or report spec; the client's user or the analyst runs it and
+pastes. Say this in the
 plan. The sheet is in
 [lead to revenue](playbooks/lead-to-revenue-reconciliation.md); cohort
 value is in [lifetime value](frameworks/ltv-and-payback.md).
@@ -83,16 +84,18 @@ dates in a different time zone; formulas hidden in merged cells.
   conversions and policy issues; dashboards with the analyst for
   daily pacing; messaging alert to the owner for a stop-loss hit
   ([risk controls](frameworks/risk-controls.md)).
-- Check that alerts reach a person who is on shift in UAE hours.
+- Check that alerts reach the client's named contact in UAE hours;
+  `packages/watch` raises them and records who was told.
 
 ## What programs can do through APIs
 
 Platform APIs let a program read reports and, with the right
 permissions, change budgets and statuses and upload conversions. Use
-them for reporting pipelines and conversion uploads; require a human
-a person's release for budget changes above the guardrails, and log every API
-change in the change log. Limits and versions change; confirm in the
-platform's developer documentation before building.
+them for reporting pipelines and conversion uploads; require the
+client's release (release level, LEDGER 4a) for budget changes above
+the guardrails, and log every API change in the change log. Limits
+and versions change; confirm in the platform's developer documentation
+before building.
 
 ## spend_watch (the agency's own tool)
 
@@ -114,7 +117,7 @@ platform's developer documentation before building.
   say who is looking and when the answer comes. Never state a cause
   the rows do not show, and never say spend was stopped.
 - Does not: pause, cap or change anything. Any stop or budget change
-  is a separate decision, released by a person above the guardrails
-  and logged in the change log.
+  is a separate decision, released by the client (release level, LEDGER
+  4a) above the guardrails and logged in the change log.
 - Pitfall: rows missing for a day or a campaign hide an alarm; list
   which campaigns and days were not read beside the result.

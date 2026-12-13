@@ -69,6 +69,24 @@ describe("the service takes every client forward", () => {
     await p.close();
   }, 240_000);
 
+  it("a client whose runs are in the queue is left alone, the rest "
+    + "are asked to keep what ended", async () => {
+    const { p } = await twoClients();
+    const asked: string[] = [];
+    const host = { ...pilotHost(p), busy: async () => ["demo-bakery"],
+      collect: async (c: string) => { asked.push(c); } };
+    const rec = memoryRecords();
+    const s = createService({ host, jobs: fakeJobs().ports, records: rec });
+    const r = await s.tick();
+    expect(asked).toEqual(["demo-florist"]);
+    expect(r.walks).toBe(1);
+    const st = await rec.get<{ state: string }>("client-status",
+      "demo-bakery");
+    expect(st?.state).toBe("waiting");
+    expect((await held(p, "demo-bakery")).tasks.length).toBe(0);
+    await p.close();
+  }, 240_000);
+
   it("two services on one host never run one step twice", async () => {
     const { p, t } = await twoClients();
     const rec = memoryRecords();

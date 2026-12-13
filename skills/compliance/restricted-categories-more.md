@@ -38,13 +38,13 @@ Platform change: from 10 March 2026 Google Ads allows entities
 authorised by the GCGRA to advertise lotteries, internet gaming and
 sports wagering in the UAE, with the operator holding a GCGRA licence
 and passing Google's country certification [S113]. This does not lift
-the stop rule below: a person must still see the licence first.
+the stop rule below: the client must still supply the licence first.
 
 ## 2. What a marketer may and may not do
 
 Default: no promotion of any gaming, betting, lottery or casino
-service unless the operator holds a GCGRA licence and a person has
-seen the licence and the GCGRA's advertising standards. The GCGRA
+service unless the operator holds a GCGRA licence and the client has
+supplied the licence and the GCGRA's advertising standards. The GCGRA
 warned that advertisers and payment processors that support unlicensed
 operators risk sanctions and effects on their ability to operate in
 the UAE [S78].
@@ -82,13 +82,12 @@ discretion [S77]. It lists three tests [S77]:
 - Prize as a marketing cost: prizes are giveaways or time-limited
   discounts, not a revenue source [S77].
 
-Rule for the agent: a free-entry giveaway with a prize paid from the
-marketing budget passes the GCGRA's three tests on its face
-[judgment]. Anything that charges for entry, adds a "ticket" fee,
-bundles chances into a priced product or pays out money based on a
-draw goes to a person before drafting [S77]. Entry fees are the
-classic trap: "AED 10 for a chance" is a lottery in all but name
-[judgment].
+Rule for the agent: a free-entry giveaway with a prize paid from the marketing
+budget passes the GCGRA's three tests on its face [judgment]. Anything that
+charges for entry, adds a "ticket" fee, bundles chances into a priced product or
+pays out money based on a draw is left out until the client confirms in writing
+before drafting [S77]. Entry fees are the classic trap: "AED 10 for a chance" is
+a lottery in all but name [judgment].
 
 Competition and raffle permits sit with the emirate's economic
 department and are covered elsewhere in the pack (topic 14). I did not
@@ -106,15 +105,15 @@ also requires respect for the culture, identity and values of the UAE
 (Art. 33(8)) [S73]. Specific bans for the following were not found on
 a primary page; the entries are [judgment] unless tagged.
 
-- Narcotics and prohibited drugs: banned in advertising in the same
-  article as alcohol and tobacco [S73]. CBD, hemp and cannabis-derived
-  products: treat as drug-adjacent; stop and ask a person [judgment].
+- Narcotics and prohibited drugs: banned in advertising in the same article as
+  alcohol and tobacco [S73]. CBD, hemp and cannabis-derived products: treat as
+  drug-adjacent; hold the item and ask the client in writing [judgment].
 - Pork products: I found no federal advertising ban. Sale is
   controlled at emirate and municipal licensing level [unverified].
   Keep pork off general-audience feeds; follow the retailer's
   approved separate-section and labelling practice [judgment].
-- Weapons and ammunition: stop and ask a person [judgment]. Licensing
-  is by the police and federal authorities [unverified].
+- Weapons and ammunition: hold the item and ask the client in writing
+  [judgment]. Licensing is by the police and federal authorities [unverified].
 - Adult, sexual or explicit content: do not draft [judgment]. The
   immorality and age-rating standards apply [S73].
 - Religious content and religious mockery, and political or
@@ -147,20 +146,20 @@ a primary page; the entries are [judgment] unless tagged.
 
 Run these in order. Stop at the first "yes".
 
-1. Does the content show or name alcohol, tobacco, a vape, shisha
-   gear, a drug or a gambling product, even in passing? Remove it.
-   If removal breaks the brief, stop and ask a person [S73].
+1. Does the content show or name alcohol, tobacco, a vape, shisha gear, a drug
+   or a gambling product, even in passing? Remove it. If removal breaks the
+   brief, hold the item and ask the client in writing [S73].
 2. Does the client sell one of these, or have a venue that does? Draft
    only the neutral, non-product material in the "usually safe" list in
    [restricted-categories.md](restricted-categories.md), then
-   ask a person to approve each asset [judgment].
+   ask the client in writing to approve each asset [judgment].
 3. Is there a prize draw or paid entry? Apply the three GCGRA tests
-   [S77]; if any fails, stop and ask a person.
+   [S77]; if any fails, hold the item and ask the client in writing.
 4. Does an influencer, partner or tagged account show any of these?
    You are responsible for what you reshare. Drop the tag or reshare
    [S80].
 5. Is a regulator name, a licence, or "approved" claim being used in
-   copy? Do not write one unless a person supplies the permit text
+   copy? Do not write one unless the client supplies the permit text
    [judgment]. Never write that the client is compliant or approved.
 
 When the standard move is wrong. The standard agency move is to pick
@@ -169,10 +168,10 @@ alcohol, tobacco, vapes and gambling the platform setting does not
 cure a federal ban [S73]. Platform-specific rules are in the platform
 policies topic file.
 
-## 7. Stop and ask a person
+## 7. Hold the item and ask the client in writing
 
-Hand the question to a person, with the draft, the rule cited and your
-recommendation, when:
+Put the question to the client in writing, with the draft, the rule cited and
+your recommendation, when:
 
 - the client says a licence, permit or exemption allows the ad;
 - any asset shows alcohol, a smoking scene, a vape or a bet;
@@ -193,7 +192,7 @@ Brief: "Friday Splash Brunch, bottomless bubbly, AED 395."
    AED 195 for adults." Image: food and the pool. No glasses.
 4. Send to the account lead with the rule and the removed offer. Note
    the AED 395 price is tied to drinks and not published [judgment].
-5. A person decides whether any licensed-venue exception is available.
+5. The client decides whether any licensed-venue exception is available.
    Until then the agent publishes nothing about drinks.
 
 ## 9. Gaps in this file
@@ -207,5 +206,5 @@ Brief: "Friday Splash Brunch, bottomless bubbly, AED 395."
 - Pork, weapons, CBD and hotels: no primary rule found.
 - Whether the 2009 tobacco law reaches vapes: not resolved.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

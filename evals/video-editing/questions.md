@@ -180,18 +180,18 @@ JUDGEMENT: Two takes of a key line: one clean (SNR 30 dB, 2.1 words/s)
 and one with a fixable breath noise and hum (SNR 24 dB, 2.8 words/s).
 Nothing measured says which is better delivered. What do you do?
 
-Expected answer: Grade both A provisionally with `viewer-or-person`
-for performance, log the measurable reasons, and have a person listen;
-if the person finds the noisier take better, it wins, because
-performance outranks fixable flaws. [judgment]
+Expected answer: Grade both A provisionally with `viewer-or-check`
+for performance, log the measurable reasons, and run the speech-to-text
+read-back on both; if the read-back finds the noisier take better, it wins,
+because performance outranks fixable flaws. [judgment]
 File: `choosing-takes.md`
 
 ### Q23
 When is a line "cannot be saved" and what next?
 
-Expected answer: Speech under about 12 dB above a changing noise,
-heavy clipping, heavy echo or overlapping voices; a person re-records or
-the line is replaced by text. [judgment]
+Expected answer: Speech under about 12 dB above a changing noise, heavy
+clipping, heavy echo or overlapping voices; the client's talent re-record or the
+line is replaced by text. [judgment]
 File: `dialogue-cleanup.md`
 
 ### Q24

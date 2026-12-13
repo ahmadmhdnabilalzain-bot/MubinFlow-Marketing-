@@ -45,7 +45,9 @@ export type ReadResult = {
 };
 
 export type MapOptions = ReadOptions & { search?: string;
-  limit?: number };
+  limit?: number;
+  /** Only the sitemaps; the links of the start page are not added. */
+  sitemapOnly?: boolean };
 export type MapResult = { url: string; urls: string[]; notes: string[] };
 
 export type CrawlOptions = ReadOptions & {

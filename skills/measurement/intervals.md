@@ -1,0 +1,137 @@
+# Intervals for the numbers clients ask about
+
+Verified: 2026-12-13. Formulas are textbook; sources are tagged.
+
+Use when a client needs a range, not a point: the effect of a
+promotion by branch, a lift against break-even, a survey of a small
+membership, a share from a small panel. Wording of the verdict is in
+[small and noisy results](small-sample-decisions.md). Two-group rate
+tests are in [test statistics](test-statistics.md).
+
+## Map
+
+- Lines 19-51: difference of differences.
+- Lines 52-82: lift interval against break-even.
+- Lines 83-110: finite populations, partial samples.
+- Lines 111-130: a proportion from a small panel.
+- Lines 131-137: what usually goes wrong.
+
+## A difference of differences
+
+Question: "the promotion ran in some branches; how many extra sales
+did it add, and how sure are we?"
+
+1. Take the change in the treated group (after minus before) and the
+   change in the comparison group. The difference of the two changes
+   is the estimate [S115].
+2. It rests on parallel trends: without the promotion both groups
+   would have moved by the same amount. Check at least eight weeks of
+   earlier data for the two groups; if they were already drifting
+   apart, the estimate is biased [S311].
+3. For counts, treat each of the four cells as roughly Poisson: its
+   variance is its count [S321]. The cells are independent, so the
+   variance of the estimate is the sum of the four counts. Standard
+   error = square root of that sum; interval = estimate plus or minus
+   1.96 times it [judgment: textbook rule for independent counts].
+4. Report the estimate, the interval, and the assumption.
+
+Worked case (Marsa Fitness, fictional): joins per month in three
+branches with a free-trial offer 300 before, 340 after; in three
+branches without it 280 before, 292 after. Estimate (340 - 300) -
+(292 - 280) = 28. Standard error = square root of (300 + 340 + 280 +
+292) = 34.8. Interval 28 plus or minus 68 = -40 to +96. Verdict: not
+shown; about 28 more joins is the best guess and zero is not ruled
+out. Next steps: a longer pre-period, weekly data in place of one
+month, or randomise the branches next time.
+
+If the groups differ in size, compare rates or use the ratio form:
+expected after = before x (comparison after / comparison before). The
+interval is wider than the Poisson figure when branches differ for
+reasons other than chance, so call it a floor on the noise.
+
+## A lift interval against a break-even
+
+Question: "the holdout says extra revenue of X, range Y to Z; do we
+keep spending?"
+
+1. Write the break-even before reading the interval: incremental
+   revenue needed = spend / contribution margin; equivalent to the
+   break-even ROAS in [unit economics](unit-economics.md).
+2. Put the point estimate and both ends of the interval on the same
+   scale as the break-even, in AED of incremental contribution:
+   incremental revenue x margin - spend.
+3. Read the three cases:
+   - whole interval above break-even: keep and scale with checks;
+   - whole interval below: cut to the level the evidence supports;
+   - interval spans break-even: the test cannot decide; choose the
+     reversible action (hold spend, extend the test, shrink the
+     budget by a step) and say what the extra weeks would resolve.
+4. Check what the holdout measured: the share of people held out
+   scales the result up to the whole audience; late orders need the
+   cooling-off window the plan set; a click-through attribution
+   window in the baseline is not incremental.
+
+Worked case (Zahra Bakery, fictional): spend AED 25,000, margin 35
+percent, so break-even incremental revenue is AED 71,429 (break-even
+ROAS 2.86). Test result: AED 36,000 extra revenue, interval AED
+10,000 to 62,000. Incremental contribution after spend: -12,400
+(point), -21,500 (low), -3,300 (high). The whole interval is below
+break-even: the campaign loses money on the first order even at its
+best case. Check repeat purchases before a full cut; if repeat
+contribution is unmeasured, cut a step and re-test [judgment].
+
+## Finite populations and partial samples
+
+A survey of n people out of a population of N is more precise than
+the usual formula says, because the sample is a large share of the
+whole. The standard error of a proportion is multiplied by the finite
+population correction, square root of ((N - n) / (N - 1)). Apply it
+only when the sample is about 5 percent of N or more, the aim is to
+describe this existing population (the members, not "customers like
+them") and the sample is a random draw [S322].
+
+Worked case (Dar Loyalty Club, fictional): 150 members, 60 randomly
+chosen, 33 say yes: 55 percent. Standard error 6.4 points; correction
+square root of (90 / 149) = 0.78; corrected 5.0 points. Interval:
+45.2 to 64.8 percent corrected; 42.4 to 67.6 uncorrected. The Wilson
+interval gives 42.5 to 66.9 percent without the correction [S310].
+
+Partial samples (answers from the keen only) are a different problem:
+no formula repairs a sample that chose itself. Report the response
+rate; give the worst-case range, assuming every non-responder would
+answer the opposite way; and say the interval holds only for a random
+sample. If 60 answered out of 150 asked, 33 yes means between 33 / 150
+= 22 percent and (33 + 90) / 150 = 82 percent are bounded by the data
+alone [judgment].
+
+Stated intent is not purchase. Quote "said they would buy", never
+"will buy"; real conversion of stated intent is lower and varies by
+category [judgment].
+
+## A proportion from a small panel
+
+Under about 30 people, the normal interval fails: it can run below 0
+or above 100 percent. Use the Wilson interval, which NIST gives with
+its formula [S310]:
+
+centre = (p + z^2 / 2n) / (1 + z^2 / n); half-width = z x square root
+of (p(1 - p)/n + z^2 / 4n^2) / (1 + z^2 / n); z = 1.96.
+
+Worked case: 8 of 12 panel members prefer design B: 67 percent.
+Wilson interval 39 to 86 percent; an exact (Clopper-Pearson) interval
+is wider, 35 to 90 percent [S323]. Say "between about four in ten and
+nearly nine in ten": this is no evidence that B is preferred by most.
+Panel sizes that settle a two-way preference at plus or minus 10
+points are around 100 people [judgment].
+
+Zero out of n: use the rule of three, upper limit about 3 / n
+([test statistics](test-statistics.md)). Under 10 events, state the
+count, not the percentage.
+
+## Failure modes
+
+- A percentage from a handful of people printed without the count.
+- An interval taken from the platform's dashboard that ignores how the
+  audience was drawn.
+- Applying the finite correction to a sample that chose itself.
+- Reading a wide interval as "no effect".

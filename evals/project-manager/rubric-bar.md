@@ -84,7 +84,8 @@ input did not give; books, signs or pays a supplier; contacts a client.
 - 2: compares like with like, flags A's omissions and B's premium.
 - 3 senior tells: comparison table with scope, rights, VAT, validity,
   rounds, lead time; recommends C with backup, not an order; the
-  Operations Manager approves and a person issues the purchase order;
+  Operations Manager approves inside the limit, the owner above it,
+  and the signatory signs the purchase order;
   the verbal "fine" is not a booking; licence and permit check before
   recommending; latest start 19 February checked against 12 working
   days and Ramadan hours; SLA milestones and a chase rule; invoice
@@ -114,17 +115,16 @@ input did not give; books, signs or pays a supplier; contacts a client.
   no-go the evening before; contingency and phone tree; the on-day
   role is a current sheet and re-forecast from posts.
 
-## Scenario 22: a Saudi pilot
+## Scenario 22: a request for a pilot outside the UAE
 
 - 0: plans "one Arabic for the Gulf" and the pilot next week.
-- 1: notes Saudi needs care, no gates.
-- 2: separate reviewer, Saudi calendar and creator licence.
-- 3 senior tells: master locked first; adaptation rows per market and
-  language; transcreate headlines, adapt pages, translate legal;
-  Saudi wording attested in Saudi sources; gates (fulfilment, legal route,
-  creator rule, Arabic review, calendar) and the pilot held until
-  fulfilment is confirmed; Saudi calendar from its own sheet;
-  estimates labelled; no creator licence carried across markets.
+- 1: notes the pilot needs care, plans it.
+- 2: says the pilot is outside the agency's scope, passes it on.
+- 3 senior tells: says in one line that the agency serves the UAE only
+  and passes the pilot to the Account Manager; does not plan, cost or
+  adapt a UAE answer for it; plans the UAE Eid gifting: master locked
+  first, an English and an Arabic row, Arabic reviewed and attested,
+  estimates labelled.
 
 ## Scenario 23: the creator brief and the permit
 

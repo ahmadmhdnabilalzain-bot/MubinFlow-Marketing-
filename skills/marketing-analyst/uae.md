@@ -60,6 +60,19 @@ Verified: 2026-12-06. Broader market, culture and calendar facts are in
   conversion and value.
 - Arabic metric names in the dictionary (see the Tharwa dashboard).
 
+## Two shops or two lines in one report
+- **Currency and tax.** AED at 3.6725 to the dollar [S201]. Compare
+  revenue ex VAT: UAE VAT 5% [S200]. Divide gross by 1.05 first.
+- **Revenue per spend,** in AED ex VAT, with shop orders as the count.
+  Worked: Dubai gross AED 1,026,000 / 1.05 = 977,143; spend AED
+  214,000; 4.57 per AED. Abu Dhabi gross AED 1,265,000 / 1.05 =
+  1,204,762; spend AED 289,000; 4.17. Blend (977,143 + 1,204,762) /
+  (214,000 + 289,000) = 4.34.
+- **Clock.** The UAE is on Gulf Standard Time (UTC+4) all year; cut
+  every day by that clock and say so.
+- A request to report on another country's shop is outside scope: say
+  so and pass it to the account manager.
+
 ## Leads analytics does not see
 - Many UAE leads arrive by WhatsApp and phone. Build capture: call
   tracking numbers per channel, click-to-chat links with a source code,

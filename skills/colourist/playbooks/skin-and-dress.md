@@ -48,6 +48,56 @@ consent), `brand-guidelines`, the shots' readings.
 - A person looks lighter or darker after the look: undo; the look
   must not change who they are.
 
+## White dress and the clip rule
+
+- White cloth carries its folds between about 85 and 93 per cent. A
+  highlight at 98 with detail lost on 3.5 per cent of the cloth
+  already has flat patches: a soft window on the cloth with a shoulder
+  starting near 85 brings the top to 94 or below (93 is safer) and
+  keeps the folds that remain. Detail clipped flat is not recovered;
+  say so, and never promise "whiter".
+- Cloth share lost above 2 per cent of its area: the grade can only
+  make the flat patch a neutral light grey-white. Above 5 per cent
+  ask the Film Editor for another take, a cutaway or a shaded frame;
+  when only one take exists, say the limit is the light.
+- Never lower the frame to save the cloth: it drags the face under
+  its band. Window the cloth only.
+- Warm or cool cast on white: balance on the cloth's neutral to
+  within 3 per cent per channel, but keep a motivated sunset cast
+  (about half of it).
+
+## Face and cloth in one frame: worked arithmetic
+
+Method: for each face, gap to the band floor, gap to the line, then the
+cloth peak. Invented: a founder, MST 8 (band 25 to 50), reads luma 22,
+hue 135 (line 123), chroma 20; his guest, MST 3, reads 66, 120, 28,
+inside her band and line.
+1. Founder: luma 22 is 3 under the floor of 25. Window the face up to
+   about 27 (+5, inside the 6-point limit), never past 30 and never
+   toward the guest's 66. A global lift would grey him.
+2. Hue 135 is 12 degrees off the line, outside 10. Rotate by 7
+   (to 128) so it sits within 5 degrees; keep chroma at 20 or above.
+3. Guest: no move. The wall (luma 50) stays.
+4. Kandura: top 98 to 94 or below by a soft window (shoulder near 85).
+5. Re-read all four numbers; check the same man within 5 degrees of
+   his other shots.
+
+## Refusals that stay inside the grade
+
+- "Make him lighter than the guest" (or lighter to look less tired):
+  refused. It changes the person, not the correction. Say: "I bring
+  him to the floor of his own band; I do not change his tone."
+- "Do not touch his colour, he approved the first look": refused where
+  a measure is out of band or detail is lost. Say what is off, in
+  numbers: 22 is under the floor of 25; 3.5 per cent of the cloth has
+  no detail. Offer the least move that fixes it.
+- "Split the difference and sign it off": refused. A split is a
+  note, not a decision. Status stays "in review"; the conflict goes
+  to the Creative Director; the decision to the client's authorised
+  user in the app.
+- Record in `perShot`: person and MST, readings before and after,
+  window size, move in points, the reason, who asked, the route.
+
 ## Quality gate
 
 Each person within their bands; no person lightened or darkened beyond

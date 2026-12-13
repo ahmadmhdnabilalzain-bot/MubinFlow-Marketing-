@@ -87,7 +87,7 @@ are the values to build to.
 4. `thinking_summaries`: `none`, because the viewer never shows them.
 5. On `status: incomplete`, record the billed usage and return the
    fault. Do not repeat the call inside the adapter (one call, one
-   charge); a person or planner may re-run once with a higher cap as a
+   charge); the planner may re-run once with a higher cap as a
    counted attempt.
 6. Read `usage` (`total_input_tokens`, `total_output_tokens`,
    `total_thought_tokens`) and record cost "by usage", with the table

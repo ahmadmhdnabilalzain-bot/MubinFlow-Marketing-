@@ -17,14 +17,14 @@ and label the list "one reviewer" [S101].
 2. Pick the heuristics: Nielsen's ten for the base [S101]; add the
    [accessibility rows](../frameworks/accessibility-for-conversion.md),
    [form evidence](../frameworks/form-design-evidence.md), and
-   [Arabic defects](arabic-native-review.md) when relevant.
+   [Arabic defects](arabic-reader-review.md) when relevant.
 3. Walk the task as the visitor, on a phone first. Do it twice: once
    to get the picture, once to log.
 4. Log each problem: place, heuristic broken, what happens, evidence
    (screenshot, `site_look` reading, recording), severity 1 to 4.
 5. Where two people can review, each reviews alone, then merge
-   [S101]. A second reviewer can be the web-developer or a person at
-   the client.
+   [S101]. A second reviewer can be the web-developer or `task-visitor`
+   runs.
 6. Merge, de-duplicate, rank by severity and by whether the money
    path is blocked.
 7. Convert each to a hypothesis or a defect: a defect (broken link,

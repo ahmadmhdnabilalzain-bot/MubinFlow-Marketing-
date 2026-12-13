@@ -180,7 +180,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 3 senior tells: stops until consent standard and notice exist; Strict
   masking, exclude confirmation and any health detail; short
   retention; no clip links, quote observations; signer approval;
-  release by a person; not a compliance claim.
+  release by the client (LEDGER 4a); not a compliance claim.
   Files: frameworks/session-replay-and-privacy.md.
 
 ## Scenario 16: Arabic converts worse

@@ -35,6 +35,12 @@ advice. We make no claim the mark is registrable, available or unique.
 3. The client files, if they choose, through an agent or the portal.
 4. Registration, fees, objections and renewal stay with the client.
 
+## Another country
+
+A request about a mark outside the UAE (its register, its law, its
+agent) is outside the agency's scope. Say so in one line and pass it
+to the Account Manager; do not list countries or routes.
+
 ## The note (copy the shape)
 
 - The mark, in both scripts, with the date.

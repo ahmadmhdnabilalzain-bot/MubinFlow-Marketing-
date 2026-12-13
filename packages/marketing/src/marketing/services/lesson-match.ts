@@ -162,7 +162,7 @@ const SKIP = new RegExp("(?<!do not )(?<!never )"
 const URL = /(https?:|www\.|\b[a-z0-9-]+\.(com|ae|net|org|io|co)\b)/;
 const MAIL = /[^\s@]+@[^\s@]+\.[a-z]{2,}/;
 const MONEY = new RegExp("\\d[\\d,.]*\\s*(aed|dhs?|dirhams?|usd|eur|"
-  + "sar|[$\u20ac\u00a3])|(aed|dhs?|usd|[$\u20ac\u00a3])\\s*\\d");
+  + "[$\u20ac\u00a3])|(aed|dhs?|usd|[$\u20ac\u00a3])\\s*\\d");
 const TOOLS = Object.keys(MARKETING_TOOLS).filter((t) => t.includes("_"));
 
 /** Why a rule may not stand, or null. Beyond the contract's own bound

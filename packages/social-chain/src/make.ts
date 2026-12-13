@@ -1,0 +1,54 @@
+// Steps 7 to 10: the plan the study moved, the media spec with its
+// takes, the cost sheet and the price (cost x 5, next AED 10).
+import { BeatsRefused, planMix, planPackage, total }
+  from "@payroll/marketing-package-plan";
+import { coverShot, costMonth, outputFor, planShots, priceText }
+  from "@payroll/marketing-spec-cost";
+import { KINDS } from "./bars";
+import { studyFindings } from "./findings";
+import type { BarsOutput, ChainInput, ChainSeams, PlanOutput,
+  PriceOutput, SpecOutput, Step } from "./types";
+
+const stop = <T>(step: "plan" | "spec" | "cost", reason: string):
+  Step<T> => ({ ok: false, stopped: true, step, reason });
+
+/** Steps 7 and 8: the mix moved by the study, then every piece written.
+ * A kind with nothing to compare with cannot have a bar: stop. */
+export async function makePlan(b: BarsOutput, topics: string[],
+  i: ChainInput, s: ChainSeams): Promise<Step<PlanOutput>> {
+  const findings = studyFindings(b);
+  const mix = planMix(i.pkg, findings);
+  const bare = KINDS.filter((k) => mix[k] > 0
+    && b.counts[k].client + b.counts[k].rivals === 0);
+  if (bare.length) return stop("plan", `no ${bare.join(" or ")} pieces `
+    + "in the study: there is no bar to beat for what the plan needs");
+  try {
+    const specs = await planPackage(i.pkg, s.writer, findings, topics);
+    if (specs.length !== total(mix)) return stop("plan",
+      `the plan holds ${specs.length} pieces, the mix ${total(mix)}`);
+    return { ok: true, stopped: false, step: "plan",
+      value: { findings, mix, specs } };
+  } catch (e) {
+    if (e instanceof BeatsRefused) return stop("plan", e.message);
+    throw e;
+  }
+}
+
+/** Step 9: shots and takes of every piece, at the network's best size. */
+export function makeSpec(p: PlanOutput, s: ChainSeams): SpecOutput {
+  const o = outputFor(s.settings.network, s.settings.clientAsked4k);
+  return { pieces: p.specs.map((spec) => {
+    const shots = planShots(spec, Math.min(o.width, o.height));
+    return { id: spec.id, shots,
+      takes: shots.map((x) => coverShot(x, s.settings.rate)) };
+  }) };
+}
+
+/** Step 10: the cost sheet and price, from the specs of step 7. */
+export function makeCost(p: PlanOutput, s: ChainSeams) {
+  const cost = costMonth(p.specs, s.settings);
+  const price: PriceOutput = { costAedMicros: cost.costAedMicros,
+    priceAed: cost.priceAed, floor: cost.floor,
+    text: priceText(cost.priceAed, cost.floor) };
+  return { cost, price };
+}

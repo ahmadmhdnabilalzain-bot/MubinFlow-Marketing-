@@ -50,9 +50,9 @@ the shoot, the edit plan, the shot's `accept` rows.
    elsewhere in the same cut (the face would have to match a real person;
    see [people and consent](people-and-consent.md)).
 8. Run the faults check on the clip alone, then on the clip in the cut at
-   full size: the viewer report plus a person's look. Done when a person
-   who has not read the plan cannot say which shot is generated, or the
-   shot is relabelled and replaced.
+   full size: the viewer report plus a blind `viewer-frames` look. Done when a
+   blind viewer who has not read the plan cannot say which shot is
+   generated, or the shot is relabelled and replaced.
 9. Disclosure: the piece still carries its AI line if any generated shot
    is realistic; record which shots (`compliance`, `ai-generated-
    content.md`).

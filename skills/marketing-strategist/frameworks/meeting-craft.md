@@ -1,8 +1,8 @@
 # Meeting craft: when a founder or board pushes back
 
-Route bullet: a person holds the room (the Account Manager or the
-managing director). The agent prepares what that person needs and
-never attends, contacts the founder or lobbies. Verified: 2026-12-10.
+Route bullet: the Account Manager or the managing director holds the room (an
+agent role). The agent prepares what they need and never attends, contacts the
+founder or lobbies. Verified: 2026-12-10.
 
 ## When to use
 
@@ -48,7 +48,7 @@ has a favourite idea; a board meets; a number is disputed.
 - Record decisions and owners in the Open items; correct the artifact.
 - If someone objected, offer a one-to-one before the next meeting.
 
-## UAE and Gulf points
+## UAE points
 
 - Founders are often the brand owner; direct challenge in a group can
   cost face. Raise hard points in private first [judgment, from

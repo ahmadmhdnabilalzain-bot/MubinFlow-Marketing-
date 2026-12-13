@@ -55,7 +55,7 @@ detectors or platform labels; labelling rules live in
 ## Definition of done
 
 - A benchmark paragraph, the routes tried and the kill note exist.
-- The score sheet is filled by someone other than the maker, with
+- The score sheet is filled by an automated reader other than the maker, with
   no 0 on any line and a total at or above the pass mark.
 - Every slop tell found is fixed or has a reason on file.
 - Arabic work carries an attested-usage note ([Arabic slop](slop-arabic.md)).
@@ -82,10 +82,30 @@ detectors or platform labels; labelling rules live in
 - [Gulf clichés](gulf-cliches.md): read when a brief is set in the
   Gulf, or when an idea reaches for a skyline, lantern or dune.
 - [Benchmark method](benchmark.md): read before generating routes.
+- [Defaults](defaults.md): read before committing to any direction.
+- [AI tells](ai-tells.md): read when editing or judging any copy.
 - [Award principles](award-principles.md): read when scoring ideas
   and when a route feels safe.
 - [Score sheet](score-sheet.md): read when judging, and at hand-off.
 - [Sources](sources.md): the sources behind the ideas here.
+
+## Studied library
+
+Real work captured and studied by eye, piece by piece: why it works
+and why it sells. Read the group before making or judging that kind
+of work; learn the technique, never copy the design.
+
+- [Logos and identities, studied](library/logos/index.md): read
+  when making or judging a logo, wordmark, monogram or bilingual
+  mark.
+- [Profiles, brochures and reports](library/profiles/index.md):
+  29 studied pieces and ten patterns; read before making one.
+- [Business cards by business category](library/cards/index.md): read
+  when designing or judging a business card or a stationery set.
+- [Social posts and brand campaigns](library/social/index.md):
+  read when planning or judging a post, carousel or campaign.
+- [Websites](library/websites/index.md): read when designing or
+  judging a website; 41 live sites studied by eye, with ten patterns.
 
 ## Routing from agents
 

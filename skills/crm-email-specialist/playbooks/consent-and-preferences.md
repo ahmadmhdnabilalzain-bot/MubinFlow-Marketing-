@@ -52,12 +52,13 @@ suppression lists, `lifecycle-map`.
 
 - Existing customers: a customer who bought and gave contact details at
   checkout can receive order updates; marketing needs its own consent
-  unless the client's counsel confirms another basis. [judgment]
+  unless the client's lawyer confirms in writing another basis. [judgment]
 - Consent age: when proof is older than 24 months and there has been no
   engagement, re-permission or retire the contact. [judgment]
 - Double opt-in is not legally required by the sources used here; see
   [list growth](../frameworks/list-growth-optin.md) for the trade-off.
-- Purchased, rented or scraped lists: do not send. Ask counsel first.
+- Purchased, rented or scraped lists: do not send. Ask the client for their
+  lawyer's written answer first.
 
 ## Quality gate
 
@@ -80,5 +81,5 @@ Consent section of the `lifecycle-map` and the audience block of each
 
 Two to four days for a first audit and fix.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

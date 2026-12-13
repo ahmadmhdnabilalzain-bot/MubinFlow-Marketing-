@@ -32,7 +32,7 @@ December year-end and a quarterly VAT period ending 31 March.
 
 - Payroll through the Wage Protection System on the due date; a delay
   is flagged from the second day and fined later [S62]. Input: signed
-  payroll from the people side. A person releases the payment.
+  payroll from the people side. The owner releases the payment.
 - Close the month: fees invoiced, hours, model and tool spend (see
   [agency financials](agency-financials.md)).
 - Tax invoices: issued within 14 days of the supply, with the required
@@ -135,7 +135,7 @@ tool's renewal on 1 April with notice by 1 March; corporate tax for
 FY2026 due 30 September. It sends the accountant the VAT input list on
 14 January, ten working days before the due date [judgment], marks the
 return "inputs received" on the 18th, and stores the filing receipt
-when the accountant files on 22 January. The payment is a person's
+when the accountant files on 22 January. The payment is the owner's
 release. Nothing is filed by the agent.
 
 ## Failure modes

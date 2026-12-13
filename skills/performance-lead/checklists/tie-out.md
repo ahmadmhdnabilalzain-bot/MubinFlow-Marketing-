@@ -35,4 +35,5 @@ mark itself "on track" against the model that made it.
 ## Done when
 
 Each number above has the same value in every document, or the
-difference is written down with the reason, and a person signs it.
+difference is written down with the reason and read by the Quality
+Reviewer agent.

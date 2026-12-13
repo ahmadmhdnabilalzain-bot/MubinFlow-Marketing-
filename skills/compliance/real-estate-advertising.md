@@ -147,10 +147,10 @@ emirate and by who the advertiser is. Find the emirate first.
   not stated here. [judgment] Assume a portal rejects a listing
   without a valid permit number, and check the portal's agent
   guidance before uploading in bulk.
-- Cold calling: RERA's 2022 circular forbids marketing through
-  direct calls unless the person is on its approved "green list"
-  [S52]. Do not build a call list from scraped numbers, portal
-  enquiries of other brokers, or purchased data. Hand to a person.
+- Cold calling: RERA's 2022 circular forbids marketing through direct calls
+  unless the person is on its approved "green list" [S52]. Do not build a call
+  list from scraped numbers, portal enquiries of other brokers, or purchased
+  data. Hold and ask the client in writing.
 - Leads from Meta lead forms or WhatsApp: collect the least data
   needed, state who will contact the person, and keep any deposit
   conversation off the chat. Personal-data and consent rules are in
@@ -195,5 +195,5 @@ property permit number still goes on the artwork. AI answers do not
 carry individual property listings on OpenAI [S127]; see
 [ads-in-ai-answers.md](ads-in-ai-answers.md).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

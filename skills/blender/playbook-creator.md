@@ -53,14 +53,15 @@ at 4K or 1080p, and the destination.
   reframe; above that the image softens. Shoot 4K for punch-ins.
   [judgment]
 - **Loop**: the end can match the start frame for replays; plan it.
-- **Trend sound**: needs a licence; hold for a person (compliance).
+- **Trend sound**: needs a licence; hold: the client holds the licence
+  (compliance).
 - **Retime for energy**: ramp silent B-roll only.
 
 ## Quality gate
 
 First 3 seconds checked; captions inside the safe zone on three
 sample frames; captions equal the transcript as strings; sound check;
-file under the ceiling. Hook strength is `viewer-or-person`.
+file under the ceiling. Hook strength is `viewer-or-check`.
 
 ## Output
 

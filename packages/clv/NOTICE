@@ -1,0 +1,7 @@
+This package calls pymc-marketing (https://github.com/pymc-labs/
+pymc-marketing), copyright PyMC Labs, licensed under the Apache License,
+Version 2.0. It is installed from PyPI at the version pinned in
+py/requirements.txt; none of its source is copied into this repository.
+The BG/NBD and Gamma-Gamma models are the ones in its clv module, which
+follow Fader, Hardie and Lee (2005) and Fader and Hardie (2013). The job
+code in py/ is our own, including the RFM scoring.

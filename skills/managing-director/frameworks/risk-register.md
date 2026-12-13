@@ -16,14 +16,21 @@ owner, an indicator, a trigger and a response.
 ## Class 1: legal and compliance
 
 - Claims in regulated sectors: health, finance, tax, legal and property
-  claims need the sector's rules and a qualified reviewer. Indicator:
-  claims published without a named reviewer. Trigger: one. Response:
+  claims need the sector's rules and the `compliance` checks. Indicator:
+  claims published without those checks. Trigger: one. Response:
   take the post down, review all of the client's live claims within 48
   hours. Rules are in [compliance](../../compliance/SKILL.md).
 - Licensing: the agency's trade licence and any media-related permit
   match the activity; confirm in [UAE angle](../uae.md).
 - Contract gaps: work without a signed contract. Trigger: any billable
   hour before signature on a new client. Response: hold the start until signed.
+- Bribery and related-party payments: a request to pay a fee, commission
+  or gift to a person or company linked to a buyer. Indicator: any such
+  request. Trigger: one. Response: refuse, tell the owner the same
+  day, ask counsel ([anti-bribery](anti-bribery-and-intermediaries.md)).
+- Synthetic voice or likeness without full written consent; AI figures
+  as customers; award entries without the client's authority
+  ([synthetic media](synthetic-media-and-awards.md)).
 - Influencer and endorsement disclosure; copyright and music rights.
 
 ## Class 2: platform account risk
@@ -59,7 +66,7 @@ owner, an indicator, a trigger and a response.
 
 ## Class 5: AI and operations
 
-- An agent publishes or sends without the required human approval.
+- An agent publishes or sends without the client's required release.
   Indicator: any item without an approval record. Response: stop the
   agent's autonomous mode for that client; review the last 30 days.
 - Model or tool change alters quality unnoticed. Indicator: first-time

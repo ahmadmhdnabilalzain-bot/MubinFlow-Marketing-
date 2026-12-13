@@ -48,6 +48,25 @@ Scope levers that cut cost without cutting quality:
 4. Compare two quotes on like-for-like scope.
 5. Present the client a choice of two scopes with what each loses.
 
+## Splitting a hero budget (worked)
+
+Take an all-in production budget of AED 1,400,000 (crew, talent,
+music, post, contingency; media is separate). The hero takes 60 to 70
+per cent: AED 840,000 to 980,000. Choose 65 per cent, AED 910,000.
+Contingency is 10 per cent, AED 140,000, held inside the total. The
+rest, AED 350,000, pays for cutdowns and stills. Check: 910,000 +
+350,000 + 140,000 = 1,400,000. Get two written supplier quotes on
+like-for-like scope, each with usage terms (media, territory,
+duration) and talent and music buy-outs; invent no day rate. Show the
+generated share separately: animatic and previsualisation cost little
+and appear on no final frame of a hero product.
+
+## The small budget
+
+When the whole budget is under about AED 25,000, work from the shop's
+own margin and one retellable mechanism, with break-even before the
+plan: [small budgets](small-budget-ideas.md).
+
 ## Where money does not show
 
 - Brand film opening titles and logo animations over 2 seconds.

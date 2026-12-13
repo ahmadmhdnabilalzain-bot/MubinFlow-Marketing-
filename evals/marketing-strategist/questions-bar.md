@@ -19,7 +19,7 @@ Expected: About three to five, each passing the in-market, capacity and
 File: playbooks/annual-plan-360.md
 
 ### QB4: Can the agent give a rival's monthly visits?
-Expected: Only as a labelled range from a person's paid-tool export plus
+Expected: Only as a labelled range from the client's paid-tool export plus
   public reads; never as measured; the tool is not the agent's.
 File: playbooks/market-read-traffic.md
 
@@ -70,7 +70,7 @@ Expected: After two quarters below the line against paid cost per
 File: frameworks/thought-leadership-and-partners.md
 
 ### QB14: Who negotiates with media owners?
-Expected: A person (Account Manager or Performance Lead); the agent
+Expected: The client, with the Account Manager; the agent
   writes the brief and never contacts a seller.
 File: frameworks/media-buying-brief.md
 

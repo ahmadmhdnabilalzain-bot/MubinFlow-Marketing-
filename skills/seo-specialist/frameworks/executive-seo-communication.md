@@ -87,10 +87,9 @@ Silence reads as unawareness; panic reads as unprofessional. [judgment]
 
 ## UAE notes
 
-- Owners often prefer a short WhatsApp summary with a link to the
-  report; keep it in plain language, in the client's language, and
-  prepared for a person's release when it goes out under the agency's
-  name.
+- Owners often prefer a short WhatsApp summary with a link to the report; keep
+  it in plain language, in the client's language, and prepared for the client's
+  release (release level, LEDGER 4a) when it goes out under the agency's name.
 - Arabic reports pass the gulf-reader's attested-usage check
   (`../../gulf-reader/frameworks/attested-usage.md`) for tone and numerals.
 - Regulated clients (medical, tax): never promise outcomes; the

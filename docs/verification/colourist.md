@@ -1,9 +1,9 @@
 # Verification: colourist
 
-What was built: the role pack `skills/colourist/` (SKILL.md, ten
-playbooks, ten frameworks, the `grade-pass` template, two worked
+What was built: the role pack `skills/colourist/` (SKILL.md, twenty
+playbooks, thirteen frameworks, the `grade-pass` template, two worked
 examples, two checklists, `uae.md`, `tools.md`, `sources.md`) and its
-evals in `evals/colourist/` (ten scenarios and a rubric).
+evals in `evals/colourist/` (scenarios, questions and rubrics).
 
 ## Coverage map
 
@@ -36,8 +36,8 @@ template, which waits for the artifact in `org/artifacts.json`.
 ## What remains
 
 Part R merged: the `colourist` row in `org/packs.json` and the
-`grade-pass` artifact. Facts marked `[unverified]` need a person to
-confirm against the installed engines.
+`grade-pass` artifact. Facts marked `[unverified]` need an automated
+check against the installed engines.
 
 ## Mastery build (2026-12-10)
 
@@ -61,3 +61,22 @@ default on current phones; a phone-clip convert in the installed engine.
 
 Still to open: an Instagram help page on HDR upload and a TikTok page
 on HDR, if either exists.
+
+## Finishing pass (round 58, 2026-12-11)
+
+Checked by automated readers; no person has checked this pack.
+
+- Router: every file in the pack is linked from `SKILL.md` and no link
+  is dead. No file was removed and no source line was removed.
+- Coverage added to the map above: finishing in a node tree
+  (`playbooks/resolve-node-finishing.md`), windows and keys
+  (`playbooks/secondary-grading.md`), the shoot brief, hook and cover
+  frame, variants, brand across media, the client review session,
+  rework after a refusal, and the frameworks for tool fluency, masters
+  and spec, and Arabic and bilingual colour.
+- Matrix: `docs/standards/skill-matrix-colourist.md` is version 3. Every
+  row has a "Taught in" field; rows C19 and C20 are new; the word
+  "panel" is replaced by automated readers.
+- Round 59: the lines where the pack had a person read, approve or
+  check work were reworded to measured checks and automated readers;
+  the client's release and review stay the client's (LEDGER 4a).

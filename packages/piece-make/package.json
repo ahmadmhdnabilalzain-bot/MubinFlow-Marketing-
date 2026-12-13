@@ -1,0 +1,28 @@
+{
+  "name": "@payroll/marketing-piece-make",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@payroll/marketing": "workspace:*",
+    "@payroll/marketing-arabic-check": "workspace:*",
+    "@payroll/marketing-audio-check": "workspace:*",
+    "@payroll/marketing-beat-gate": "workspace:*",
+    "@payroll/marketing-delivery-profiles": "workspace:*",
+    "@payroll/marketing-edit": "workspace:*",
+    "@payroll/marketing-finish": "workspace:*",
+    "@payroll/marketing-media-gen": "workspace:*",
+    "@payroll/marketing-motion-html": "workspace:*",
+    "@payroll/marketing-spec-cost": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7"
+  }
+}

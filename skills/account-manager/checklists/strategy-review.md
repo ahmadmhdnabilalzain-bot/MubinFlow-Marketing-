@@ -35,8 +35,8 @@ with the page or cell.
 
 ## Risk and compliance
 
-- [ ] Regulated claims are flagged for the right reviewer (see
-  [compliance](../../compliance/SKILL.md)).
+- [ ] Regulated claims are cleared by the `compliance` pack's checks
+  (see [compliance](../../compliance/SKILL.md)).
 - [ ] Platform policy risks are listed with a plan B.
 - [ ] No promise of a result the performance team has not agreed.
 - [ ] No claim of compliance, certification or regulator acceptance.

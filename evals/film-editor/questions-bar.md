@@ -104,3 +104,24 @@ Expected: composition size and rate, duration in frames, lock list, brand
 tokens, easing numbers, safe zone, text per language with its hold, the
 return form (alpha render and project folder). File:
 `frameworks/after-effects-and-capcut-routes.md`.
+
+## Captions with no script
+
+How is speech with no script turned into timed Arabic and English words?
+
+Expected: `packages/captions` (WhisperX, faster-whisper as fallback), cues
+by `wordsToCues`, SRT or VTT written, words read against the voice and
+names corrected from the approved copy; it is not yet run live, so the
+route line says so. File: `playbooks/auto-captions.md`.
+
+Who checks the Arabic caption lines?
+
+Expected: the OCR read-back and shaping check (`packages/arabic-check`)
+and the reader panel (`packages/reader-panel`); the client sees "checked by
+automated readers". File: `playbooks/auto-captions.md`.
+
+How is a finished archive checked?
+
+Expected: the tree read back against the SHA-256 manifest by the host;
+missing, extra and changed files flagged; no package reads it yet, so
+unread is `not checked`. File: `playbooks/close-out-and-archive.md`.

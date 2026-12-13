@@ -1,6 +1,15 @@
 # Playbook: bilingual and right-to-left pages
 
-Verified: 2026-12-06
+Decision rule: set `dir` in the HTML, write logical CSS, mirror only
+what shows direction, isolate mixed text, then look at carousels,
+numbers and forms in RTL at four widths. Never flip a page with a
+transform.
+
+Map: steps 1 to 5 for structure and mixed text; step 6 and 7 for type
+and numerals; step 11 for carousels and sliders; "Arabic type and
+motion rules" for vowel marks and animation; Failure modes at the end.
+
+Verified: 2026-12-13
 
 **Trigger**: a spec asks for Arabic, an Arabic version breaks, or a
 store has "a partial Arabic version" (Rimal Roastery).
@@ -47,6 +56,10 @@ translate and publish), brand fonts from the graphic-designer,
 8. **hreflang.** Each version lists itself and the other, plus
    `x-default`; links must be reciprocal or are ignored; URLs fully
    qualified; language first, then region (`ar`, `en`, `ar-AE`). [S51]
+   `x-default` names the page for a visitor whose language matches
+   none. Rule: for an Arabic-first site it points to the Arabic URL
+   of that page; if a language chooser page exists, it points to the
+   chooser. Both language versions list it. [judgment]
 9. **Forms.** Labels and errors in the page language; placeholders are
    hints. Keep the same field names and hidden fields in both languages
    so the CRM sees one structure; add a `language` field.
@@ -57,9 +70,84 @@ translate and publish), brand fonts from the graphic-designer,
     and carousels move the right way, sticky bars not overlapping,
     emoji or icons not reversed. Done when every viewport passes by
     eye and with screenshots saved.
+    Scripted sliders: do not hard-code the sign of a scroll offset or
+    a `translateX`. In an `rtl` element `scrollLeft` is 0 at the
+    rightmost position, the start, and goes negative towards the end.
+    [S269] Read the computed `direction`, or use scroll snap and let
+    the browser place the start. Done when the Arabic slider starts at
+    the right edge and its arrows follow it.
 12. **Test real copy.** Use the approved Arabic, with tashkeel absent
     or present as supplied, long words, and a product name in Latin
     inside an Arabic sentence.
+
+## Arabic type and motion rules
+
+Use for any Arabic display line, a kinetic headline or a verse.
+
+1. **Vowel-mark font test.** Full vowel marks (tashkeel: fatha, damma,
+   kasra, shadda, sukun, tanween) sit above and below the letters; a
+   font without the mark-positioning tables stacks them wrongly or
+   draws boxes. Test the exact string in the exact font file, at the
+   display size and at 16 px, in Safari and Chrome. Look at: marks
+   attached to their letters, a shadda with a kasra placed as the
+   font designer meant, no marks colliding with the line above.
+   [S241] Fonts differ: some set marks at one height, others vary
+   with the base letter. Done when a read-back of the string, letter
+   and mark, matches the copy and a screenshot is saved. Never strip
+   the marks to make a font pass; change the font.
+2. **Choosing an Arabic display face.** Choose by job, not by looks:
+   (a) carries full vowel marks as above; (b) has the weights needed,
+   two or three; (c) matches the Latin partner in x-height and
+   weight, tested in a mixed line; (d) licence allows web use, kept
+   on file; (e) a subset with the Arabic ranges and the presentation
+   forms the font needs, `font-display: swap` with a metric-matched
+   fallback. A calligraphic face for a verse and a plain face for
+   body is the usual pair; "drawn letterforms in the manner of" is
+   how to describe a style, never a named hand. [judgment]
+3. **Line height 1.7 to 1.9 for text with marks**, 1.4 to 1.6 for a
+   mark-free display line [judgment]; Arabic ascenders and descenders
+   run further than Latin ones. [S241] Faces to test first for full
+   vowel marks: Amiri, Scheherazade New and Noto Naskh Arabic
+   [unverified: named from the open-font catalogues; test each file].
+   Cairo and Tajawal: test them before using marks [unverified].
+   No italics (there is no Arabic
+   italic; a slanted face is a fake), no uppercase logic, no bold by
+   smearing: load a true weight.
+4. **Never letter-spacing, never per-letter animation.** Letters join;
+   a gap breaks the word. CSS says a user agent must not put space
+   between joined letters of a cursive script, and Arabic stretching
+   is done by elongating the joins, unevenly. [S242][S241] Reveal by
+   word or line instead: a mask or clip wipe along the reading
+   direction, a weight or blur change on the whole word, a pen stroke
+   drawn under or behind the verse, a staggered word fade. Done when
+   a screenshot mid-animation shows no broken join.
+5. **What to tell a client who wants letter-by-letter.** Courteous and
+   plain: "In Arabic the letters join, so spacing or moving them one
+   by one breaks the word. Here is the same drama done by word, with
+   a drawn line under the verse." Show the alternative as a clip; no
+   claim that a native reader approved it, only that automated
+   shaping and read-back checks passed.
+6. **Mirrored icon versus logo.** Mirror what shows direction: arrows,
+   carets, back and next, progress, a "forward" chevron. Do not mirror
+   a logo or wordmark, a clock, a play button, a check mark or a
+   search glass. [S48] The logo arrow stays as supplied; the page's own
+   arrow icons mirror. If the logo has a direction mark that reads
+   wrongly in Arabic, ask the graphic-designer for an Arabic lock-up;
+   never flip the file. Done when the Arabic page shows mirrored UI
+   arrows and an unmirrored logo.
+7. **Numerals**: one rule for the page, written in the build file:
+   Western digits for prices and phones, or Arabic-Indic for editorial
+   text if the client's materials use them. [S241] Never mix in one
+   block.
+8. **Browsers**: for iPad Safari the route is, in order: a real iPad
+   the client or team lends; a cloud real-device service; the WebKit
+   engine in the team's own browser tests with the iPad profile, which
+   is the engine, not the device. Write which route was used and never
+   write "tested on iPad" for the third. Check in Safari on iPad and
+   Chrome on Windows at
+   eight widths, read the verse back letter for letter, and run the
+   automated Arabic check (read-back and shaping), logged beside the
+   string. No native-reader approval is claimed.
 
 ## Decision points
 

@@ -39,7 +39,13 @@ cycle-time log, agent availability, the calendar facts in
    Operations Manager.
 8. **Compare to the wish date.** Done when the plan states the
    forecast date, the committed date and the gap in days.
-9. **Publish dates as ranges outwards**: tell the client the date at
+9. **Give the verdict first.** When the wish date is fixed by the client
+   (press, launch, venue), write "holds", "holds only if" or "does not
+   hold" and the gap in days above the schedule, with options costed in
+   days and AED (see the "fixed date" section of [critical path](
+../frameworks/critical-path-and-buffers.md)). Done when no plan
+   leaves without the verdict line.
+10. **Publish dates as ranges outwards**: tell the client the date at
    the 85th percentile or the end of the project buffer, never the
    expected date.
 

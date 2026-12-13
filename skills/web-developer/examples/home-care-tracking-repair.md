@@ -24,7 +24,7 @@ more than AED 45 each, so the page must measure calls and chats.
 Read each row as "check: result".
 
 ## Changes (all on staging, Tier 2, prepared for the operations-manager's
-sign-off and a person's release)
+sign-off and the client's release)
 
 1. Remove the plugin's tag and the second container; one container
    remains. Done when page source shows one container ID.
@@ -57,7 +57,7 @@ Read each row as "action: result per tool".
 
 ## Decision
 
-Proposal sent: a person releases out of hours 2026-12-06 after 22:00;
+Proposal sent: the client releases out of hours 2026-12-06 after 22:00;
 rollback by restoring the container version "daleel v3". The
 ppc-specialist sets
 call and chat as secondary conversions and the lead as primary; the

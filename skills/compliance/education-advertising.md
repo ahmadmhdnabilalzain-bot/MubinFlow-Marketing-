@@ -25,8 +25,8 @@ regulator reviews the material before it runs.
 2. Ask the client for the licence or permit number and the approval
    reference of the last campaign. Done when you hold both, or you
    have flagged that you do not.
-3. If the client is not a regulated provider, for example a company
-   running occasional workshops, stop and ask a person whether it
+3. If the client is not a regulated provider, for example a company running
+   occasional workshops, hold the item and ask the client in writing whether it
    counts as a training institute (section 8).
 
 ## 2. Dubai: approval before publishing (KHDA)
@@ -194,13 +194,13 @@ Hessa, managing partner of Tharwa Advisory, wants to launch a paid
 "Corporate Tax Certificate Course" with a "UAE-recognised
 qualification" badge and a "win a tablet" draw for early sign-ups.
 
-Decision: stop and ask a person on three points. First, does running
-a paid public course make Tharwa a training institute needing KHDA
-approval for its adverts [unverified]? Second, "recognised" has no
-named accreditor, so it is out until evidence exists [S57]. Third,
-the draw is not permitted if the institution is KHDA-regulated
-[S57]. Offer instead a dated, factual line, "Next cohort starts
-[date]", with Hessa's confirmation of the licence.
+Decision: hold the item and ask the client in writing on three points. First,
+does running a paid public course make Tharwa a training institute needing KHDA
+approval for its adverts [unverified]? Second, "recognised" has no named
+accreditor, so it is out until evidence exists [S57]. Third, the draw is not
+permitted if the institution is KHDA-regulated [S57]. Offer instead a dated,
+factual line, "Next cohort starts [date]", with Hessa's confirmation of the
+licence.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

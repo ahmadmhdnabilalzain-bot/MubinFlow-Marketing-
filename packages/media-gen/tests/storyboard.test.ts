@@ -46,7 +46,8 @@ function locked(ids: [string, "character" | "place"][]): Registry {
     if (!a.ok) throw new Error(a.message);
     const l = lockAsset(a.registry, id, kind === "character"
       ? { kind: "tries", tries, at: AT }
-      : { kind: "person", reviewer: "Lead", passed: true, at: AT });
+      : { kind: "reader", model: "blind-reader-1", passed: true,
+        why: "same", pictures: 2, at: AT });
     if (!l.ok) throw new Error(l.message);
     reg = l.registry;
   }

@@ -59,7 +59,7 @@ integrated loudness, short-term maximum and true peak of the export;
 voice gap over music in speech in dB; duck depth and method; limiter
 reduction in dB; mono fold difference in LU; the transcript check of
 the whole mix; the muted check (the message from text and frames); and
-`notHeard`: the list of what only a person can hear.
+`notHeard`: the list of what the read-back cannot reach.
 
 ## Stems
 Rows, one per stem: stem (voice, music, effects, bed, mixdown);
@@ -71,8 +71,8 @@ peak in dBFS; loudness; common to all language versions (yes or no).
 |------|-------|-----|
 Risks, unverified items and decisions still open, one row each; owner
 is an agent id, `client` or a named person with their role; due is
-YYYY-MM-DD or a dash. Held for a person: the final listen on a phone and
-in earphones, the Arabic reading, any low effect or swell.
+YYYY-MM-DD or a dash. Held as `not heard`: the phone and earphone
+listen, any low effect or swell. The Arabic reading is the reader panel.
 
 ## Hand-off
 | To | What they do next | By |

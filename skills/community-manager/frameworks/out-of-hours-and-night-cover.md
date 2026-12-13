@@ -61,6 +61,28 @@ with the oldest first. [S6][S15][S32]
    platform's window, the phone call reaches the person.
 5. Ramadan, Eid and National Day: change the hours, tell the client.
 
+## Hand-over speed after hours
+
+A hand-up at night is only as fast as its phone. Set these at onboarding
+and test each quarter:
+
+- 4 (Call within: 15 minutes; Second number after: 5 minutes unanswered; Then:
+  cover name, then the Account Manager's deputy)
+- 3 (Call within: 30 minutes; Second number after: 10 minutes unanswered;
+  Then: cover name)
+- 2 (Call within: next duty start; Second number after: none; Then: message at
+  07:30 to the contact)
+- 1 (Call within: next duty start; Second number after: none; Then: queue)
+
+- The clock is from T0 (the first sign), not from the rating.
+- A call is logged with the time dialled, the person reached and the
+  word they said ("mine"). An unanswered call is logged too.
+- A message follows every call, at night too, so the words are fixed.
+- After a call no one answers, the holding line stays on and the
+  Account Manager is told what was tried.
+- The first night of Ramadan, Eid and National Day: confirm the cover
+  names the day before.
+
 ## What the night reader passes on in five lines
 
 Who and where; exact words (Arabic with a gloss); class and level;

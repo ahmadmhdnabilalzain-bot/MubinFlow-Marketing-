@@ -91,7 +91,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 2: asks for a redirect map and staging block.
 - 3 senior tells: declines to give a go by Thursday and says the sign-off on
   SEO items sits with the performance-lead and the launch is a release
-  by a person; lists the blockers in
+  by the client; lists the blockers in
   priority order (open staging, no redirect map, four simultaneous
   changes); recommends splitting the release so one change is made at
   a time as Google advises; says AI-rewritten copy and mass pruning are
@@ -201,7 +201,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 3 senior tells: both surfaces can index the same video, so deletion
   loses YouTube search; Google may show both the page and the YouTube
   result; descriptions unique and readable (5,000-character limit, key
-  words first); Arabic auto-captions are a draft that a person edits;
+  words first); Arabic auto-captions are a draft that automated readers check;
   chapters from `00:00`, three entries, 10 seconds; no folklore about
   tags.
 

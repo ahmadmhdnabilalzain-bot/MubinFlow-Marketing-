@@ -15,7 +15,11 @@
   "dependencies": {
     "@payroll/contract": "workspace:*",
     "@payroll/engine": "workspace:*",
+    "@payroll/marketing-arabic-check": "workspace:*",
     "@payroll/marketing-delivery-profiles": "workspace:*",
+    "@payroll/marketing-reader-panel": "workspace:*",
+    "@payroll/marketing-runner": "workspace:*",
+    "@payroll/marketing-stranger-test": "workspace:*",
     "@payroll/marketing-web-capture": "workspace:*",
     "@payroll/marketing-web-read": "workspace:*",
     "zod": "4.6.7"

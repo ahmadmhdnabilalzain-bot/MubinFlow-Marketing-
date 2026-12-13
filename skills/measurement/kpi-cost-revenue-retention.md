@@ -8,6 +8,15 @@ to say what each hides. Break-even and customer-value arithmetic is in
 Companions: [reach and engagement](kpi-reach-engagement.md),
 [traffic and conversion](kpi-traffic-conversion.md).
 
+## Map
+
+- Lines 20-65: CPM, CPC, CPL, CPA.
+- Lines 66-95: revenue, AOV, ROAS.
+- Lines 96-127: churn and repeat rate.
+- Lines 128-151: email and messaging metrics.
+- Lines 152-159: what to do when figures differ.
+- Lines 160-170: what usually goes wrong.
+
 ## Cost metrics
 
 All use the same spend: the amount billed by the platform for the
@@ -139,6 +148,14 @@ differ by 5 percent.
   by category and recipient country; replies are free within 7 days
   after a click-to-WhatsApp ad entry [S37]. Cost per conversation
   therefore needs the message category and the free window recorded.
+
+## When two figures disagree
+
+Before comparing figures from two reports, follow [reconciling
+reports](reconciling-reports.md): same definition, period, zone,
+scope, window and counting rule first; totals of unique counts (reach,
+frequency) never add up across levels. Tolerances are in the
+[data-quality checklist](data-quality-checklist.md).
 
 ## Failure modes
 

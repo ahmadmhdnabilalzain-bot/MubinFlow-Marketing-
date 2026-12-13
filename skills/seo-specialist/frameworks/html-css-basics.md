@@ -3,8 +3,9 @@
 Verified: 2026-12-06.
 
 Use when: reading a template, writing exact change instructions for the
-web-developer, or checking rendered output. Not for: editing a live
-site; every edit is released by a person ([acting alone](../SKILL.md)).
+web-developer, or checking rendered output. Not for: editing a live site; every
+edit is released by the client (release level, LEDGER 4a) ([acting
+alone](../SKILL.md)).
 
 ## What to read in the source
 

@@ -30,6 +30,31 @@ client's own account; the planned median for that kind.
 Watch time, drop-off, comment quality and the monthly page are in
 [read a ride's retention](review-ride-retention.md).
 
+## Dating a ride
+
+A review that does not date the ride blames the wrong link. Write four
+dates, each in Gulf time, from the saved rows and reads, never memory:
+
+1. **First seen** by the agency (the row's first-seen date).
+2. **Row written** and **released** (the `by` hour and the hour the
+   person released).
+3. **Stage at release**: re-run the placing steps of
+   [trend life](../frameworks/trend-life.md) on the reads saved nearest
+   to the release date: accounts in the last 14 days, a leader used it,
+   the copies' median against their own. Write Seed, Rise, Peak or
+   Fade, and the counts.
+4. **Age at release**: days from the thing's first post in the named
+   set to the release, against the stage's life (a sound 2 to 5 days
+   from first seen, a format 4 to 10 weeks).
+
+Read the dates: released at Rise inside the window, on time; at Peak,
+late; at Fade, the call should have been `pass`. Then say which link was
+slowest (read, fit, make, check, release). Worked: first seen Wed 09:00,
+row 11:00, make and check ran to Fri 10:00, released Mon 11:00; at
+release 4 of the 5 leaders had used it (Peak), copies' median 0.7 of
+their own: late, a speed miss of one weekend; the type is not retired.
+Without the four dates the review is "monitor again".
+
 ## Decision points
 
 - A miss on a late ride is a speed miss, not a taste miss: do not

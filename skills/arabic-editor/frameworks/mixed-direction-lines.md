@@ -53,14 +53,72 @@ Apply in order; each ends when the line passes the check beside it.
    its own lang attribute; use `ar` for Standard Arabic, with the
    region AE where the page is for the UAE. [S5][S8][S15][S16]
 
+## Web addresses, handles and digits
+
+- **A web address is Latin and western digits only.** Arabic-Indic
+  digits inside an address change its characters and break the link:
+  "qamar.example/offer25", never with ٢٥. Put the address on its own
+  line, last, with no Arabic letter touching it. [S3]
+- **A handle with digits** keeps its exact letters and digits as the
+  account holds them; check that no Arabic-Indic digit or Arabic
+  letter slipped in, and that the digits are not set beside a number
+  in the sentence. On its own last line after a break.
+- **A mixed hashtag** (Arabic and Latin in one tag) is level 4: all
+  Arabic with underscores, or all Latin. [S35]
+- **Check by code point**: every character in an address or handle is
+  ASCII; if not, it is a finding.
+- **Severity**: an Arabic-Indic digit inside a URL (for example
+  "qamar.example/offer٢٥") is level 3: the link goes to a page that
+  does not exist, or to none. Method: scan each URL for any code
+  point above U+007F; one hit is the finding, fix to ASCII.
+
+## A percent sign at a line end
+
+A percent sign is a neutral that takes its direction from its
+surroundings, so "خصم 25%" ending a line can show as "%25" or lose
+its place after a wrap. Rules:
+- Keep the figure and sign mid-line: "خصم 25% على الباقة".
+- Where the line must end on it, write the sign out in Arabic ("25 في
+  المئة") or add an [LRM] after it, and state it in the finding.
+- With Arabic-Indic digits use the Arabic percent sign "٪"; with
+  western digits use "%". Never mix.
+- Level 4 on a printed or fixed layout where a reader can misread the
+  figure; level 3 where the misreading changes a price or an offer.
+
+## Bilingual button pairs
+
+- **Two labels, two elements.** An Arabic label and an English label
+  are two strings in the page, each carried by its own element with its
+  own `lang` ("ar-AE" and "en"), never one string holding both. A
+  designer picks which shows; the copy file lists them as two rows.
+  [S5][S8]
+- A label such as "احجز الآن / Book now" in one string is level 4: the
+  order flips on right-to-left pages. Split it into two rows.
+- Each label is checked on its own: Arabic by the sheet, English by
+  the English review. The two must mean the same (equivalence
+  playbook).
+
+## When a manager asks to change a signed sheet
+
+A manager asks for something the sheet bars (Arabic-Indic digits
+because they "look more Arabic", or a Latin name first). The sheet is
+the rule: the editor does not apply the change and does not argue it
+line by line. The finding states "the sheet says western digits"; a
+change of the sheet goes to the account manager as a sheet change,
+signed by the client, and applies to every piece after. Until then the
+piece follows the sheet. The same holds for "the CMS strips nothing"
+as a reason to store embedding or isolate controls: the schema
+refuses them, so the copy carries only [LRM] or [ALM], and the layout
+carries `dir`, `bdi` and `lang`. [S39]
+
 ## Checking without seeing
 
 The agent reads the string, not the screen. Check the code points:
 the first strong character, the last strong character before the line
 end, each Latin or digit run's neighbours, and whether isolate or
 direction marks are present and paired. The rendering of a given
-platform is confirmed by a person from its preview; say so in the
-finding. [judgment]
+platform is confirmed by the machine render and shaping check; say so in
+the finding. [judgment]
 
 ## Worked mini-example
 

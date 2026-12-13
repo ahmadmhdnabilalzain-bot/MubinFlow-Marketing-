@@ -65,14 +65,14 @@ bought. For tool settings see [tools](../tools.md).
 ## Tools a senior uses and how this agent gets the same
 
 - Time tracking and planning tools (hours by account, load by role):
-  the agent reads exports a person or connector provides; the
+  the agent reads exports a connector provides; the
   Operations Manager writes the plan. It cannot log time for people.
 - Workflow and task boards: the agent specifies columns, owners and
-  due-date rules in a written spec; a person builds the board.
+  due-date rules in a written spec; the `runner` package builds the board.
 - Process mapping on a whiteboard or Miro: not available; the agent
   writes the map as a numbered list with waits marked.
 - Automation tools (rules, webhooks): the agent writes the rule as
-  "when X, do Y, tell Z"; a person builds it and tests it first.
+  "when X, do Y, tell Z"; the `runner` package builds it and tests it first.
 
 ## Common failures and how to catch them
 

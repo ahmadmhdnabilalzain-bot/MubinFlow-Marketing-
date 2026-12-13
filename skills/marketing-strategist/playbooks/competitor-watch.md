@@ -32,15 +32,25 @@ advert libraries and transparency pages, rivals' public pages, price
 lists, public reviews, search results, search-interest tools.
 
 - Sign in to no rival's account, buy nothing, contact no one, and
-  never ask a customer or an employee of a rival for anything. Calling
-  or messaging a rival as a customer is a different job: it needs the
-  client's agreement and a person's release, as in the analysis.
+  never ask a customer or an employee of a rival for anything.
+- **Pretext**: the agency never gets a rival's information under a
+  false role or purpose: a customer, a caterer, a jobseeker, an
+  investor, a journalist, a supplier, a made-up account, or a friend
+  of its staff. No release makes it allowed, and no client ask changes
+  that. When a client asks, say no once, with the reason (it is
+  deception and puts the client's name at risk), and offer the routes
+  below. [judgment]
+- **Routes that stay open**: public pages and price lists, ad
+  libraries, reviews, search results; interviews, with consent, of
+  the client's own customers who also use the rival; the client's own
+  plain enquiry in its own name, identified, which is the client's
+  act and not ours.
 - Copy no words or pictures. Describe what is seen and restate the idea
   in new words. Quote at most 25 words, in quotation marks, only where
   the exact wording is the finding.
 - A robots file asks automated readers to keep out; it is not access
   control [S48]. A page whose robots file or terms forbid automated
-  reading is read by a person in a browser, or left out. The watch
+  reading is left out; no one reads it round the rule. The watch
   names every such page under Method and limits and says which.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
@@ -48,7 +58,13 @@ counsel before acting. See [compliance](../../compliance/SKILL.md).
 
 ## Steps
 
-1. **Fix the set watched.** Start from the rivals in last month's watch,
+1. **Fix the set watched.** For a social-media client the set is the
+   five UAE rivals chosen by evidence in the same line of business
+   (same product kind, not merely the same audience), each with a
+   verified Instagram account, by the method in
+   [competitor analysis](competitor-analysis.md), step 1; re-rank them
+   each quarter on the same evidence and replace one only when the
+   ranking changes. Otherwise start from the rivals in last month's watch,
    five to eight. Add a rival after two months on its watch list, or at
    once when it holds a head-term result on the first page. Drop one
    after three months with no posts, no ads and no head-term presence.
@@ -79,7 +95,7 @@ counsel before acting. See [compliance](../../compliance/SKILL.md).
    - Google Ads Transparency Center: advertisers and the ads they served
      on Search, Display, Gmail and YouTube, filtered by date and place;
      extra targeting data is shown only in certain countries, and the
-     page lists none in the Gulf [S5].
+     page lists none in the UAE [S5].
    - TikTok Commercial Content Library: ads shown to a user in the last
      year, kept a year after the last showing; the extra detail it
      describes is for the EEA, the United Kingdom, Turkey and
@@ -115,8 +131,29 @@ counsel before acting. See [compliance](../../compliance/SKILL.md).
    and a date, and the over-reading list has at least one row.
 8. **State method and limits.** The pages visited with dates; what
    could not be seen (spend, impressions, private groups, closed
-   apps); the pages read by a person or left out. Done when a reader
+   apps); the pages left out. Done when a reader
    can repeat the reading, and the watch fits a five-minute read.
+
+## Alert thresholds: when it cannot wait for the month
+
+Send the Account Manager a dated alert inside one working day when any
+of these holds [judgment; replace with the client's own margin and
+history once known]:
+
+- A core item's price moves by 10 per cent or more, or a new entry
+  offer appears, on two page reads a week apart.
+- A rival's active ads at least double and number 10 or more new in
+  the month (count only; no spend is shown).
+- A share-of-search move of 6 points or more in a month (twice the
+  noise floor below), or a rival newly on page one of a head term.
+- A rating drop of 0.3 or more on at least 30 new reviews.
+- A new location, product line or entrant in the client's catchment.
+
+A client's report of a move, with one read, is a provisional alert:
+say "one read", and date the second read a week on. An alert carries
+the page, the date read, last month's value, one
+decision for one agent, and what would be over-reading. Below the
+thresholds the move waits for the monthly note.
 
 ## Decision points
 

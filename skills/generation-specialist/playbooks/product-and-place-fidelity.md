@@ -41,7 +41,7 @@ The client's product photographs and pack files, the venue references
 6. For a place plate that is allowed (an invented setting): mark it
    "invented place" in the plan, hold landmarks out of the prompt, and
    give the colourist the hour and light.
-7. Accept rows for fidelity, read by a person against the reference:
+7. Accept rows for fidelity, read by `viewer-frames` against the reference:
    shape, label, count, colour within the colourist's measures
    (the `colourist`'s keep-the-product-true playbook), landmark
    geometry, sign text, shadows that fit the stated hour.
@@ -103,7 +103,7 @@ real product. Source for the film route: `docs/research/ai-film-1.md`.
 - A model returns the right place with wrong signage: composite the real
   sign; do not reroll for luck.
 - The venue is a real building that must be recognisable: reference
-  plates and a person's check of the geometry; if it fails, the shot
+  plates and a `viewer-frames` check of the geometry; if it fails, the shot
   uses details only (the door handle, the drum) rather than a wrong wide.
 
 ## Output

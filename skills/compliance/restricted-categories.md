@@ -56,8 +56,8 @@ What counts as promotion, applied with the "indirectly" wording [S73]:
   relationship (Art. 33(7)) [S73].
 - Reposting a guest's or an influencer's story that shows alcohol on
   the client's own account [judgment].
-- Non-alcoholic spin-offs that borrow a spirit brand's name, logo or
-  dress. Treat as indirect promotion until a person decides [judgment].
+- Non-alcoholic spin-offs that borrow a spirit brand's name, logo or dress.
+  Treat as indirect promotion until the client confirms in writing [judgment].
 
 What is usually safe to publish [judgment]: food, music, view, rooms,
 spa, family offers and the venue's name and hours, with no drink
@@ -67,7 +67,7 @@ sell the alcohol.
 Alcohol licensing sits with each emirate's licensing authority and
 differs by emirate, and I did not open Dubai or Abu Dhabi licensing
 pages. Do not tell a client what a licence permits in advertising.
-Hand it to a person [unverified].
+Leave it out and ask the client in writing [unverified].
 
 ## 3. Tobacco and tobacco-related goods
 
@@ -174,8 +174,8 @@ and a menu card with cocktails.
    card is alcohol promotion (Art. 33(9)) [S72][S73]. Both fail.
 2. Reshoot or crop to the cup, the bag and the lounge's logo only.
 3. The partner lounge's handle is tagged. Its feed carries alcohol.
-   Keep the tag only if a person confirms the lounge's posts do not
-   promote alcohol. Otherwise drop the tag [judgment].
+   Keep the tag only if an automated read of the lounge's feed (web-read)
+   shows no alcohol promotion. Otherwise drop the tag [judgment].
 4. Outcome: publish the cropped version, with the partnership
    disclosed, and log the decision for the account lead.
 
@@ -187,5 +187,5 @@ and a menu card with cocktails.
 - A secondary note that sounds confident is not a source. Cite the
   article of the resolution or the law [S73][S71].
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

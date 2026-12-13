@@ -1,16 +1,18 @@
-# Framework: brochure and company profile library
+# Framework: brochure and profile production notes
 
 Verified: 2026-12-11
 
 ## When to use it
 
-Before any drawing of a brochure, folder insert or company profile
-(playbooks [brochures](../playbooks/make-brochures-and-folders.md) and
-[profile](../playbooks/write-the-company-profile.md)). Pick two patterns
-from the client's category, state why, then lay out. The page order of a
-profile stays the rule in [profile order](profile-core-order.md); a
-pattern changes grid, fold, type, colour, imagery, paper and finish
-only. Do not use it to copy a layout: see "Rules" below.
+After the direction is chosen
+([find the direction](../playbooks/find-the-direction.md),
+[studied profiles](studied-profiles.md)), for the production side of a
+brochure, folder insert or company profile: fold, binding, print class,
+paper and finish by category. The patterns come from printers' and
+template guides and show the competent middle of the field; a piece
+chosen from them alone is the average. The page order of a profile
+stays the rule in [profile order](profile-core-order.md). Do not use
+this file to choose a look or to copy a layout: see "Rules" below.
 
 ## What is in the library
 
@@ -73,7 +75,8 @@ one design.
 The four options in [bilingual options](bilingual-options.md), made
 concrete for a brochure. Every Arabic line is marked `[AU pending]` until
 the attested-usage check passes (ledger 4cx); this library prints no
-Arabic wording and no pattern needs a native reader.
+Arabic wording and every pattern passes the Arabic checks (OCR
+read-back, shaping, reader panel).
 
 - A1, two editions: the Arabic edition is built from the same grid; the
   page order, the fold order and the binding edge reverse. The spine and
@@ -106,15 +109,15 @@ from the printed template. Numbers, charts and logos do not mirror.
 - A pattern is a proposal. The client's identity, data sheet and the
   confirm gate decide every fact on it.
 
-## Picking two patterns
+## Using a pattern
 
-1. Name the reader and the moment: a tender office reading at a desk, a
-   buyer at a stand, a patient at a desk, an investor by email.
-2. Pick the category, then one pattern for the main piece and one that
-   gives the contrast (a different format or tone). Done when the job
-   note holds both ids and one sentence for each.
-3. Check each "not when" line against the client; drop a pattern whose
-   line applies. Done when two remain.
+1. Start from the signed direction, the reader and the moment: a tender
+   office reading at a desk, a buyer at a stand, an investor by email.
+2. In the client's category, read the patterns whose format is close to
+   the direction, for fold, binding, paper and print class. Done when
+   the job note holds the production choices and one sentence for each.
+3. Check each "not when" line against the client; drop a choice whose
+   line applies.
 
 ## When the standard move is wrong
 

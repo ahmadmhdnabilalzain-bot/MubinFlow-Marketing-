@@ -64,6 +64,30 @@ The Dubai government typeface is a risk for client work: its end
 user licence may limit use to the licensee's own purposes [unverified].
 Read the full licence before client use; default to open fonts.
 
+## Roles, weights and sizes (a worked set)
+
+Name the roles once; give each a weight, a size and a line height.
+Arabic is set larger than Latin at the same nominal size (matched by
+measured letter heights) and gets a taller line. Example for a
+museum using a custom display Arabic and a paired text family:
+
+- **Display:** weight 700, Arabic 56 px on a 72 px line (1.29 for a
+  one-line headline); Latin 48 px on 56 px. Tatweel is never used to
+  fit a lock-up: redraw the join or change the lock-up.
+- **Text:** weight 400, Arabic 18 px on 32 px (1.78); Latin 16 px on
+  24 px (1.5). The measured ratio here is 18 / 16 = 1.125.
+- **Caption:** weight 500, Arabic 14 px on 24 px (1.71); Latin 12 px
+  on 18 px (1.5). Never below 12 px Latin or 14 px Arabic on screen.
+- **Ticket (thermal, 203 dpi):** weight 700 only, strokes at least 3
+  dots; Arabic at least 28 dots high and Latin 24 dots, on lines of
+  36 and 30 dots [judgment]. 8 dots are 1 mm.
+- **Digits:** chosen once for the whole system (Western by default
+  for tickets and prices) and written in the guidelines; the same
+  digit set in Arabic and Latin lines of one asset.
+
+Check each role by setting a three-line paragraph at its final size
+and confirming that no descender touches the next line's ascender.
+
 ## Digits
 
 - Arabic text in the Gulf may use Western (0 to 9) or Eastern Arabic

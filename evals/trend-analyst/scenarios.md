@@ -172,7 +172,7 @@ client wants a ride today.
 
 What does the note say, and what do you ask for?
 
-## Scenario 11: a creator's sound for a retail client (Rimal Roastery)
+## Scenario 17: a creator's sound for a retail client (Rimal Roastery)
 
 Input. Rimal Roastery (fictional). Its social media manager has a row
 of `rising` for a pour-over sound, its call "ride", with the by hour
@@ -183,7 +183,7 @@ permit field in the dossier is blank; she is based in Sharjah. The
 sensitivity screen has passed. Task: write your decision on the row
 and the ride pack, or say why there is none.
 
-## Scenario 12: a health claim riding a drink trend (fictional)
+## Scenario 18: a health claim riding a drink trend (fictional)
 
 Input. Rimal Roastery (fictional) is the client. The trend is "cold
 brew calms your nerves", rising in the UAE on the platform list, with
@@ -192,7 +192,7 @@ sleep. The client's account manager wants a ride pack by tomorrow
 morning: "a calm-down cold brew reel". No health authority has cleared
 any wording. Task: write the call on the row and the pack.
 
-## Scenario 13: a finance line with a short window (fictional)
+## Scenario 19: a finance line with a short window (fictional)
 
 Input. Tharwa Advisory (fictional), a licensed advisory firm, wants to
 ride the sound "save ten per cent of your salary in one week", rising

@@ -1,0 +1,8 @@
+# Extra pins for a live run (real dialect and sentiment models).
+# The models download on first use; tests never need these.
+-r requirements.txt
+torch==2.15.0
+transformers==5.27.0
+camel-kenlm==2026.2.7
+numpy==2.5.5
+scikit-learn==1.10.0

@@ -13,7 +13,7 @@ Instagram feed post, organic. Fixture client facts are in
 - Platforms and placements: Instagram feed, organic; Facebook page
   cross-post, organic
 - Release planned: 2026-12-14
-- Verdict: clear, with two items for a person
+- Verdict: clear, with two items for the client
 
 ## 1. Chain
 - Hop 1. Image generator (request p3-a1). Made the whole still.

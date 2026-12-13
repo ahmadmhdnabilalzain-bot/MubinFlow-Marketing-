@@ -84,8 +84,8 @@
 ## Accessibility
 - Automated tool and result: axe DevTools; missing alt on 6 gift-box
   images and a 4.1:1 caption, both fixed (caption now 4.6:1).
-- Keyboard: pass; 200% zoom: pass; screen reader: VoiceOver on iPhone,
-  pass.
+- Keyboard: pass; 200% zoom: pass; accessibility walk: Chromium,
+  every control named and operable, task done, pass.
 - Six common categories: contrast and alt found and fixed; the other
   four none.
 

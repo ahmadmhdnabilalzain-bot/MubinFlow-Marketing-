@@ -88,8 +88,8 @@ consent data, `measurement-plan` events.
   consumer data for marketing [S22]. Personality-to-offer mapping is
   also unproven. Send any such idea to the compliance owner first
   ([compliance](../../compliance/SKILL.md)). Guidance for marketers,
-  not legal advice; confirm with the regulator or counsel before
-  acting.
+  not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.
 
 ## Quality gate
 

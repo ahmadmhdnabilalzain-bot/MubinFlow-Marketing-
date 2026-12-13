@@ -20,7 +20,8 @@ seconds. They carry the idea and the brand; keep them in every cut.
 ## Issues
 
 Not applicable: nothing ranks as an issue; the only held item, the
-Arabic lettering, was confirmed by a person on 2027-02-15.
+Arabic lettering, was passed by the automated reader panel (4er) on
+2027-02-15.
 
 ## Attention review
 

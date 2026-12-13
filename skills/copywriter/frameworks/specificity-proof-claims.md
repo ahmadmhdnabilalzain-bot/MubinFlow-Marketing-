@@ -58,8 +58,8 @@ claims log; regulators and platforms can ask the advertiser.
   typical results, not the best case; in healthcare and tax, do not
   promise outcomes at all (see
   [policy-safe wording](policy-safe-wording.md)).
-- **Testimonial**: a regulator-listed dark pattern when fake or
-  deceptive [S40]; written consent, date, and that the person was not
+- **Testimonial**: a dark pattern when fake or
+  deceptive [judgment]; written consent, date, and that the person was not
   paid, or the payment disclosed.
 - **Price or offer**: valid dates, conditions, what is excluded, and
   the permit where one is needed (see `uae.md`).
@@ -87,8 +87,8 @@ rule; this file holds the habit of asking for the proof.
    - qualified: **qualify**, with the qualifier written in the log;
    - uncertain: **ask for approval**, or remove if no answer comes by the
      due date; never run it meanwhile;
-   - unsupported: **remove**, or **ask for approval** only when a person
-     with authority accepts the risk in writing.
+   - unsupported: **remove**, or **ask for approval** only when the client's
+     authorised signatory accepts the risk in writing.
 6. If proof is missing, soften to what you can prove, remove, or mark
    "needs client document" and keep the draft out of the hand-off until
    it is supplied.
@@ -120,21 +120,22 @@ says more.
 
 1. Hold documentary proof that each quote is genuine and contact
    details for the person; a quote taken from a published source still
-   needs proof it is accurate [S102].
-2. Hold permission to use the words and the face [S102].
+   needs proof it is accurate [judgment].
+2. Hold permission to use the words and the face [judgment].
 3. Keep the meaning: a review of one product is not a review of the
-   range; do not edit a quote into a new claim [S102].
-4. Never write a review as a customer [S102].
+   range; do not edit a quote into a new claim [judgment].
+4. Never write a review as a customer [judgment].
 5. Disclose a paid or owning voice next to the quote: a director or
-   investor quoted like a customer was ruled misleading in the UK
-   [S102]. UK rules are a yardstick, not UAE law.
+   investor quoted like a customer misleads [judgment]. The UAE
+   position is in [comparative and endorsements](
+   ../../compliance/comparative-and-endorsements.md).
 6. Count claims ("10,000 customers") need a dated figure on file.
 7. Photos of the reviewer must be of that reviewer; a stock photo is
-   acceptable only where the testimony is genuine [S102].
+   acceptable only where the testimony is genuine [judgment].
 8. No health professional or celebrity endorsing a medicine; check the
    sector file in `compliance` for the UAE position.
 9. Before and after: proof the images are genuine and typical, or the
-   ad misleads [S107].
+   ad misleads [judgment].
 
 ## When the client insists
 

@@ -1,0 +1,5 @@
+{"results": [
+  {"file": "flat.png", "scorer": "heuristic", "aesthetic": 2.5, "fit": null},
+  {"file": "grad.png", "scorer": "heuristic", "aesthetic": 8.29, "fit": null},
+  {"file": "noise.png", "scorer": "heuristic", "aesthetic": 8.63, "fit": null}
+]}

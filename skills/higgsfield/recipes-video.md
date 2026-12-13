@@ -101,8 +101,8 @@ one pass of 4 to 5 s at the delivery tier and record, per recipe:
 7. Extend: join frame continuity (frame difference at the seam).
 8. Motion transfer: hand and foot artefacts; face match to the still.
 9. Vertical ad: safe-zone crop at 9:16; audio level; label at 1080p.
-10. Ramadan mood: no people, no daytime eating, no text; reviewer
-    from the client confirms tone.
+10. Ramadan mood: no people, no daytime eating, no text; tone is
+    checked by the reader panel and the client releases.
 The reasoning behind each recipe is in its Route line: use the model
 whose schema carries the control the recipe depends on (last frame,
 references, camera enums, source video). If the first test fails the

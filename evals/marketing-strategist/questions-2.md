@@ -77,7 +77,7 @@ Expected: The audience is candidates; the goal is qualified
 File: frameworks/recruitment-and-employer.md
 
 ### Q18: Who contacts candidates, and who owns job-advert rules?
-Expected: The agency never contacts candidates (a person releases
+Expected: The agency never contacts candidates (the client releases
   outreach); advert rules go to the compliance owner.
 File: frameworks/recruitment-and-employer.md
 
@@ -136,7 +136,7 @@ File: frameworks/gulf-audience-research.md
 ### Q28: What must be in place before Arabic group work?
 Expected: Consent sheet in the participant's language, recording yes
   on the record, dialect screening, separate groups where personal,
-  person releases outreach.
+  the client releases outreach.
 File: playbooks/gulf-audience-research.md
 
 ### Q29: Why is a billboard under about AED 25,000 a poor choice?
@@ -152,8 +152,8 @@ File: frameworks/offline-and-earned-media.md
 
 ### Q31: How do you read radio and press plans?
 Expected: Choose stations by audience language; three hearings a week;
-  press needs a news angle; separate Arabic and English releases; a
-  person contacts journalists.
+  press needs a news angle; separate Arabic and English releases; the
+  client contacts journalists.
 File: frameworks/offline-and-earned-media.md
 
 ### Q32: How many qualified leads must a AED 20,000 event deliver at an

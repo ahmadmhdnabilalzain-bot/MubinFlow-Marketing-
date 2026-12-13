@@ -24,12 +24,12 @@ export const VOICE_MODELS: Record<string, { limit: number | null;
 };
 
 /** Speech models the pages name that the adapter does not offer, with
- * why. The models page lists "Arabic (Saudi Arabia, UAE)" for the
- * multilingual v2 models, and the speech page says `language_code` is
+ * why. The models page lists Arabic for the multilingual v2
+ * models, and the speech page says `language_code` is
  * not supported on them: a language could not be enforced. */
 export const VOICE_REFUSED: Record<string, string> = {
-  eleven_multilingual_v2: "its page lists Arabic (Saudi Arabia, UAE) "
-    + "and says language_code is not supported on it, so a request "
+  eleven_multilingual_v2: "its page lists Arabic and says "
+    + "language_code is not supported on it, so a request "
     + "could not name a language",
 };
 

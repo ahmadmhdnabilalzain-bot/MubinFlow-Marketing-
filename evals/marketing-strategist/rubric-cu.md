@@ -14,7 +14,7 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 - 2: asks what the segment does.
 - 3: refuses the personality inference without compliance sign-off;
   applies the five tests; names it from behaviour and occasion; offer
-  and wording per segment; a person decides the action.
+  and wording per segment; the client decides the action.
 
 ## CU-3
 - 0: approves the offer for all.
@@ -49,14 +49,14 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 - 2: removes names.
 - 3: stops; no public model with personal data; consent and purpose
   check; refuses the religion inference; offers redacted extraction
-  with a 50-line human sample and quotes beside tags.
+  with a 50-line blind second-reader sample and quotes beside tags.
 
 ## CU-8
 - 0: reports likes as perception.
 - 2: suggests a survey.
-- 3: two to five scales with end words in both languages; a sample of
-  100 or more mentions; person checks 50; two rivals; quarterly; no
-  claim that type maps to offer.
+- 3: two to five scales with end words in both languages; a sample of 100 or
+  more mentions; a second blind model reader rescores 50; two rivals; quarterly;
+  no claim that type maps to offer.
 
 ## CU-9
 - 0: picks the pun.

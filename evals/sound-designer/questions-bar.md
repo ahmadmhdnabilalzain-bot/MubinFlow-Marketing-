@@ -30,8 +30,8 @@ File: playbooks/repair-dialogue.md
 On 2026-12-10, how many Gulf-accent Arabic voices did the listing
 show, and what locale did they carry?
 
-Expected: 27, all labelled `ar-SA`; none `ar-AE`; labels are the
-uploader's, unverified.
+Expected: 27, none labelled `ar-AE`; labels are the uploader's,
+unverified.
 
 File: frameworks/gulf-voice-shortlist.md
 
@@ -49,8 +49,8 @@ What is the floor on every row of the voice-test sheet, and who may not
 be the only judge?
 
 Expected: 4 of 5 on every row and a word-for-word transcript; not the
-writer, the founder or the Arabic editor alone; a UAE pass does not clear Saudi
-Arabia.
+writer, the founder or the Arabic editor alone; where two runs
+differ, the lower rating decides.
 
 File: playbooks/native-listener-test.md
 
@@ -134,7 +134,7 @@ File: playbooks/client-feedback-repair.md
 Who directs a phone voice-over shoot, and what do you check on the
 files?
 
-Expected: a person (producer or account manager); clipping, hum,
+Expected: the producer or the client; clipping, hum,
 transcript, room tone, consent proof; not heard stays listed.
 
 File: checklists/voice-session-brief.md

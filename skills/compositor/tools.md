@@ -110,7 +110,7 @@ series (video-editing's inputs file); it does not watch. Use:
 - A banding strip at four times contrast.
 
 State what each cannot tell you: smoothness, feel and "looks right"
-are for a viewer or a person.
+are for a blind model viewer.
 
 ## File and colour handling
 

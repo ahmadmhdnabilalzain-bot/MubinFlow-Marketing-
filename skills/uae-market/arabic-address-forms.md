@@ -4,7 +4,7 @@ Verified: 2026-12-10
 
 Read when writing Arabic for a UAE audience that is Emirati or Gulf
 Arab, when an ad speaks to "you", when a message names a person, or
-when a reviewer asks "which form did you use and why". No published
+when the reader panel asks "which form did you use and why". No published
 style authority for UAE brand copy was found; every rule below is an
 agency judgment for the Arabic editor to confirm. Register choice sits
 in the brand's `arabic-brand-sheet`; see [languages](languages.md).

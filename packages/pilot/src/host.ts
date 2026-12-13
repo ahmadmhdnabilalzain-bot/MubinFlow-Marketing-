@@ -11,9 +11,10 @@ import {
   type MarketingAdapterCapability, type MarketingFiles,
   type MarketingMedia, type MarketingMemoryHost, type MarketingPorts,
   type MarketingRunner, type MarketingSecrets, type MarketingSite,
-  type MarketingViewer,
+  type MarketingViewer, type MarketingGateConfig,
   marketingScreenFromClassifier, type MarketingClassifier,
   type MarketingIntakeScreen, type MarketingIntakeSorter,
+  type FinishRunner,
 } from "@payroll/marketing/marketing";
 import { openFileHost } from "@payroll/marketing-host-file";
 import { openPgHost, type SqlRunner } from "@payroll/marketing-host-pg";
@@ -21,6 +22,7 @@ import {
   createRunner, modelSorter, sdkAsk, sdkSession, type ModelSession,
   type RunLimits,
 } from "@payroll/marketing-runner";
+import { finishRunner } from "@payroll/marketing-finish";
 import { createStudioMedia } from "@payroll/marketing-media-studio";
 import { createSiteLook } from "@payroll/marketing-site-look";
 import {
@@ -81,6 +83,9 @@ export type PilotOptions = {
   /** The classifier the flagger and the intake screen are given; the
    * scripted "off" one if unset (the pilot has no other). */
   classifier?: MarketingClassifier;
+  /** The release gate's model ports and piece finder; unset, an
+   * action carrying Arabic is held (fails closed). */
+  gate?: MarketingGateConfig;
   /** The model that sees pages that are pictures; the signed-in
    * client if unset. */
   see?: See;
@@ -98,6 +103,9 @@ export type PilotOptions = {
   /** Keeps the records, trail and files in this database instead of
    * the folder (`@payroll/marketing-host-pg`). Off by default. */
   database?: SqlRunner;
+  /** The runner of `film_finish`; the finishing package's own (its
+   * FFmpeg draft path for pictures) over this host's files if unset. */
+  finishRunner?: FinishRunner;
   /** Only for tests: lets the folder lie inside the repository. */
   allowInsideRepository?: boolean;
 };
@@ -195,6 +203,8 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
   const flagger = marketingFlagger({ ...ports, classifier });
   const tools = withPictures(marketingToolHost(ports, flagger,
     { pricing: pricingOf(ports, read, clock),
+      finish: { runner: o.finishRunner
+        ?? finishRunner({ files: ports.files }) },
       ...(src.speed ? { speed: src.speed } : {}) }), ports.files,
     o.folder);
   const cap = host.capabilities;
@@ -203,6 +213,7 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
     ...(o.readerLimits ? { limits: o.readerLimits } : {}),
     sink: { file: (f) => noteRead(o.folder, f) } });
   const svc = marketingServices(ports, { settings: read, tools,
+    ...(o.gate ? { gate: o.gate } : {}),
     caps: { billing: cap.billing, run: cap.run },
     orchestrator: { maxRuns: o.maxRuns ?? 100,
       leaseSeconds: o.leaseSeconds ?? 60,

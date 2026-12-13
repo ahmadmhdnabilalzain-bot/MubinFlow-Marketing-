@@ -11,7 +11,7 @@ whole thread and the post it sits under.
 ## The classes
 
 Each row: class, signals, handler, window. Handler: `machine` (inside
-released reply rules only), `draft` (you write, a person releases),
+released reply rules only), `draft` (you write, the client releases),
 `client` (the client contact decides), `AM` (account-manager).
 Windows are set in [response windows](response-windows.md).
 
@@ -57,8 +57,11 @@ Windows are set in [response windows](response-windows.md).
   "هل يتوفر توصيل؟" (is delivery available?) is a fact question; "نصب"
   and "احتيال" (fraud) are accusations: law class, not complaint.
 - Transliterated Arabic: "kam el se3r", "wen el location", "shukran":
-  read as Arabic, reply in Arabic script or in English as the brand
-  sheet allows.
+  read as Arabic. Criticism is left; a routine class is answered in
+  Arabic script from an approved line or in English as the brand sheet
+  allows; a sensitive class needing an answer gets one English line
+  with a phone offer
+  ([Arabic, English, mixed](arabic-english-mixed.md), rule 2).
 - Mixed: "Hi, ابغى order بكرة": class by the verb (order: buying
   intent), reply in the language the person led with.
 
@@ -66,8 +69,8 @@ Windows are set in [response windows](response-windows.md).
 
 Two classes fit: take the higher-stakes one. A complaint that also
 asks a question is a complaint. A question that names an illness is a
-medical question. If still unclear after one read, mark "person to
-confirm" and hand up: a wrong machine answer costs more than 30 minutes.
+medical question. If still unclear after one read, mark "automated
+check" and hand up: a wrong machine answer costs more than 30 minutes.
 
 ## Worked mini-example
 

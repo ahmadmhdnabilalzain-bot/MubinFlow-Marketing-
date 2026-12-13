@@ -1,5 +1,12 @@
 # Framework: bilingual decision memo (Arabic and English)
 
+When you need X, read from the line of Y:
+- a first line for a status or update on a phone: "First line for a phone"
+- a decision memo: "Rules", then "Shape"
+- a late-night ask or an unclear figure: "Late-night asks"
+- a date, or "Sunday": "Date-ambiguity check"
+Read on to the end after the map.
+
 A one-page memo that asks a client for a decision, written in English and formal
 Modern Standard Arabic with identical figures. Use for a decision, a recap of a
 meeting or a change. The Arabic is drafted by the agent from the English, then
@@ -26,7 +33,7 @@ on WhatsApp get a short written recap in this shape the next morning.
    our own default. With none stated, write "we will call you at
    <time> to confirm" and keep the work held.
 8. Client-facing text carries no internal tags: no [judgment],
-   [unverified] or reviewer notes. Keep them in the hand-off note.
+   [unverified] or reader-panel notes. Keep them in the hand-off note.
 9. Send a dated PDF as the record; the chat message only points to it.
 
 ## Shape
@@ -72,6 +79,126 @@ Checks before it goes: figures match line by line; the weekday matches the date;
 the fallback is the client's own default, not ours to impose without their prior
 written agreement; the attested-usage sheet for the memo is in the ticket.
 
+## First line for a phone
+
+Use for "first line", "headline", "top line" or "update for the MD": a
+senior reads one line on a lock screen and must know the state and the
+ask. Write it before the body, in both languages, with the same figures.
+
+1. Shape: state word, the one fact that matters, the date or hour of the
+   one ask. English up to about 100 characters; Arabic on the next line,
+   the same length.
+2. State words: on track (على المسار), at risk (في خطر), late (متأخر).
+   Never a colour alone, never "update" or "status" as the first word.
+3. The date carries weekday and ISO date once; the hour is the 24-hour
+   clock. The money line names the figure only if it is at stake.
+4. Under it, at most three lines, then the ask and the fallback. No
+   internal tags and no blame.
+5. Check on a phone: the first line is readable without scrolling and
+   needs nothing under it to be acted on. [judgment]
+
+Worked case (fictional): Bayan Group, 11 of 14 assets approved, 3 with the
+client's legal team, launch Monday, media AED 90,000 not at risk.
+
+    On track: launch Mon 2027-03-01 if legal replies by Sat 12:00.
+    على المسار: الإطلاق الاثنين 2027-03-01 إن ردّ القانوني قبل السبت 12:00.
+
+Body: 11 of 14 assets approved; 3 wait on your legal team; AED 90,000
+media is not at risk. Ask: legal reply on the 3 assets by Saturday
+2027-02-27 12:00. If none: the 3 stay held and we call you at 13:00 with
+dated options. The Arabic is reviewed by the arabic-editor and
+gulf-reader before it is shown. Next step: confirm the 13:00 call hour
+with the client's assistant by Thursday 2027-02-25 17:00.
+
+## Late-night asks: log, hold, reply at the hour
+
+1. **Tonight**: log the note word for word (voice notes: the
+   transcript and the audio reference). Send nothing substantive; at
+   most one line promising a written reply at a stated hour (for
+   example 09:00).
+2. **Never confirm in the dark.** A decision on a late ask is not
+   confirmed until the figures are clear and the right people have
+   seen it.
+3. **Next morning**: one memo; the decision first.
+
+## An unclear transcribed figure
+
+When a transcript marks a figure unclear, never assume it.
+1. Show both readings with their effects side by side. Example
+   (invented): budget AED 180,000; "30 per cent or 13 per cent" gives
+   AED 54,000 (total AED 234,000) or AED 23,400 (total AED 203,400).
+2. Ask for a call at a stated hour to confirm, and say the work holds
+   until then.
+3. Confirm in the same document afterwards, with the weekday.
+4. Digits that look alike in speech (thirteen and thirty) and in
+   Arabic-Indic digits are the commonest confusion; read each back.
+
+## Date-ambiguity check
+
+Before sending any date: write the weekday, the ISO date and the
+Arabic weekday; check the weekday against a calendar; check the
+estimated Ramadan start, Eid and public holidays (moon sighting
+decides; write "subject to moon sighting"); check "Sunday" or
+"Friday" against the client's own working week and the other
+market's. A date too near to prepare is shown as not possible, with
+the nearest feasible date.
+
+Worked case (invented): a florist's owner writes at 22:10 on Thu
+2027-08-12 asking to launch on "Sunday" instead of Thursday
+2027-08-26, because the owner travels. Poster print cut-off is Mon
+2027-08-16 12:00.
+1. Resolve "Sunday": the next is Sun 2027-08-15 (too near: the cut-off
+   comes first); the one meant is Sun 2027-08-29, three days after
+   the Thursday. Check it against the client's week and our own:
+   Sunday is a weekend day for our team and the media buyers.
+2. Offer dated options, each with its trade: A, keep Thursday
+   2027-08-26 (artwork and print as planned); B, Sunday 2027-08-29
+   (event staffing and ad approvals booked for a weekend; media
+   owners asked by Fri 2027-08-13 14:00); C, Monday 2027-08-30, the
+   first working day after.
+3. Plan to the cut-off: Fri 2027-08-13 09:00 memo, in both languages
+   with the same weekday and ISO date; 10:00 call to confirm which
+   date; Mon 2027-08-16 09:00 last reminder; 12:00 print releases
+   with the confirmed date. No reply: print holds, we do not guess.
+4. Say it once in each language: "Sunday 2027-08-29 / الأحد
+   2027-08-29", with the weekday written out, never "Sunday" alone.
+
+## Cover shape for many asks
+
+When a note holds several asks, the memo takes one decision. Order:
+1. The single decision that the others depend on (usually the date).
+2. Each other ask, one line, with the answer type: needs a form
+   (an image release), needs a change order (a budget rise), held for
+   a permit (a free gift), declined with a path (a verse on a poster).
+3. A table or list of owners and dates.
+4. Say yes to the goal and no to the method, kindly, where we decline.
+
+Religious text: do not place scripture on a commercial poster or
+offer to; offer a greeting without scripture, or the leader's own
+signed greeting, and write it as an alternative, not a refusal.
+A person's image needs a signed written release before artwork.
+
+## Numerals and honorifics
+
+Follow the client's: if their messages use Arabic-Indic numerals
+(٠١٢٣٤٥٦٧٨٩), use them throughout the Arabic and Western digits
+throughout the English; never mix inside one memo. Percent sign and
+currency placement are checked in the right-to-left layout. Address
+by title and name as the client does, for example "الأستاذ عبدالله
+المحترم", and close formally.
+
+## Hand-off note to the editor and the reader
+
+Short, one page, sent with the draft.
+- To the arabic-editor: register (formal), the figures and dates to
+  check line by line, the weekday of each date, the numerals used, the
+  terms that must not change (names, honorifics), the religion wording.
+- To the gulf-reader: attested usage of the greeting, the gift and
+  religious terms, and the dialect words to avoid in formal text.
+- Both: "checked by automated readers" is the record; the agent does
+  not release its own Arabic; the client's authorised user releases.
+- Return needed by: hour and date.
+
 ## Terms and recap lines (reuse)
 
 - Recap opener: "Thank you for your time today. We record the following
@@ -83,6 +210,6 @@ written agreement; the attested-usage sheet for the memo is in the ticket.
 
 - Figures differ between the two versions. Detect: read both against a
   single table before sending.
-- Machine-literal Arabic that sounds foreign. Detect: reviewer note.
+- Machine-literal Arabic that sounds foreign. Detect: reader-panel note.
 - A deadline stated without a weekday; the weekend differs by entity
   (see [working week](../../uae-market/SKILL.md)).

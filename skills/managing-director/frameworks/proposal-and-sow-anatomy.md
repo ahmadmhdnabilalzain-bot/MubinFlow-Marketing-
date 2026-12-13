@@ -69,6 +69,67 @@ rest at the start of each month. Do not accept net 60 or 90 without
 pricing the financing cost into the fee. See [pipeline and cash
 flow](pipeline-and-cash-flow.md).
 
+## Contract term fall-backs
+
+When a buyer's paper carries a hard term, answer each with a position
+and a fall-back. Counsel reads the final words; these are the
+agency's starting positions, prepared for the owner, who decides.
+
+- **Named people locked for 36 months.** Position: name roles, not
+  lives. Fall-back: name up to three; replace in 30 days at equal
+  seniority, buyer may object once; free to replace on leaving,
+  illness or leave.
+- **No other client in the sector for 36 months.** Position: refuse.
+  Fall-back: a named competitive set (at most three names), one city
+  or category, 12 months; falls away if invoices run 30 days late.
+- **Unlimited liability.** Position: refuse. Fall-back: cap at the fees
+  paid in the last 12 months, or three months' fees for a short
+  contract; no indirect loss; counsel settles; insurance if held.
+- **100% of fee at risk on a goal.** Position: refuse. Fall-back: base
+  fee (the sheet times five) plus a capped bonus on bookings or sales
+  from the client's own system.
+- **Net 90 or net 120.** Position: refuse. Fall-back: net 30, or the
+  first month in advance; if held, price the financing.
+- **Work becomes the buyer's whoever wins.** Position: refuse for unpaid
+  work. Fall-back: licence on payment; unpaid ideas stay the agency's.
+- **Agency buys media on its credit.** Position: refuse. Fall-back:
+  client-owned accounts, paid direct or pre-funded.
+
+### Fee at risk, worked
+
+Goal: lift direct bookings from 31% to 40% of room nights. A buyer's
+100% at risk on a fee of AED 2,400,000 a year means the agency may do
+the work and receive nothing, on a result the buyer's rates, rooms and
+website control. Fall-back: base AED 2,400,000 (the sheet times five),
+bonus of up to 10% of base (AED 240,000) paid on room nights booked
+through the client's own booking system above a locked baseline, with
+the definition, the window and the data owner written down before
+signing. The bonus is capped; there is no clawback on the base. No
+commission on spend, ever.
+
+### Key-person rule
+
+A named person is a risk to both sides. Write the role and the
+seniority, the time they give (hours a week), the replacement route
+(30 days, equal seniority, the client may object once with a reason),
+and the right to replace at once for a departure or illness. Never
+write a lock for longer than 12 months.
+
+### Exclusivity rule
+
+An open ban on a sector is a ban on the agency's growth. Offer a
+named list, a place and a date; agree what happens to clients the
+agency already holds (carved out by name); and add a release if the
+buyer is late paying.
+
+### Liability cap rule
+
+State the cap as a number or a formula, state what it excludes (loss
+of profit, loss of data, indirect loss), and state that it does not
+limit liability the law will not allow to be limited. Do not draft
+this alone: counsel reviews the clause each year and on each new
+client type.
+
 ## Worked mini-example
 
 A retainer of AED 9,000 a month includes "twelve LinkedIn posts, one

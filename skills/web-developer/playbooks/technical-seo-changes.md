@@ -7,7 +7,7 @@ the performance-lead.
 **Inputs**: `seo-change-set` (list of changes with page, change,
 reason, priority), `seo-audit` (the evidence behind it), current
 crawl, access to staging.
-**Output**: changes prepared on staging and, once a person releases
+**Output**: changes prepared on staging and, once the client releases
 them, live; a diff list with before and after evidence and a
 `qa-report` section; the seo-specialist confirms.
 

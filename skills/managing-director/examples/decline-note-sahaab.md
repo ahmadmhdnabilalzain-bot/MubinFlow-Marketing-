@@ -12,8 +12,8 @@ process (free strategy). Doubts: authority.
 - Gate 3 authority: doubt; Faisal is the day-to-day contact, the
   signer is Dr Reem and has not been met.
 - Gate 6 risk: doubt; healthcare advertising needs regulator approval
-  before it runs, and outcome claims are restricted; Dr Reem reviews
-  every claim. Fine if built into the timeline.
+  before it runs, and outcome claims are restricted; Dr Reem, the client,
+  confirms every claim. Fine if built into the timeline.
 - Decision: reshape. Offer a paid four-week diagnostic and a phased
   target. No free strategy.
 

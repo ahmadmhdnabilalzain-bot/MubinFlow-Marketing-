@@ -7,8 +7,9 @@ Inputs: `agency-scorecard`, `ops-review`, `account-plan` entries,
 `escalation` notes, each manager's goals and last review.
 
 The senior team: Operations Manager, Account Manager, Creative
-Director, Performance Lead. Each may be a person or an AI agent with a
-named human accountable; the practices below apply to both.
+Director, Performance Lead. Each is an AI agent with the owner accountable; the
+practices below
+are the same for each.
 
 ## Steps
 
@@ -47,14 +48,14 @@ numbers. [judgment]
 - Performance Lead: move up to 20% of a channel's monthly budget inside
   the approved plan; new channels or a higher total, you.
 - Creative Director: sign off assets; one extra revision round per
-  asset; claims in regulated sectors also need their reviewer.
+  asset; claims in regulated sectors pass the `compliance` checks.
 
 ## Worked cases: underperformance
 
 - Person: the Account Manager's reports reach clients two days late for
   two months and first-time approval is 62%. Week 1: one-to-one, show
   the dates. Week 2: written expectation (reports on the fifth working
-  day, 80% approval) and support (a checklist, a reviewer). Day 30:
+  day, 80% approval) and support (a checklist, an automated check). Day 30:
   review. Met: stop. Missed: reduce scope to fewer accounts, then
   decide on the role at day 60.
 - AI agent: the copy agent's output fails review at 38%, mostly Arabic

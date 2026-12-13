@@ -59,8 +59,8 @@ gulf-reader's attested-usage check
 ## Assumptions
 Access and assets: LinkedIn, CRM and website access within five working
 days of signature.
-Approvals: tax content approved by Hessa or her named reviewer within
-two working days; one round of changes included.
+Approvals: Hessa, for the client, approves tax content within two
+working days; one round of changes included.
 Third parties: LinkedIn ad policies and costs as at signature.
 
 ## Exclusions
@@ -103,10 +103,10 @@ Meeting rhythm: `account-manager`, Hessa and Arjun; 45 minutes; once a
 month, after the report.
 Report date and escalation: fifth working day; escalation to
 `managing-director` after two missed deadlines.
-AI use: AI agents draft posts, emails and reports; a named person
-reviews every item before it goes out and Hessa approves every tax
-statement. Release level 0 for 30 days, then 1. Human-only route on
-request.
+AI use: AI agents draft posts, emails and reports; automated
+readers check every item before it goes out and Hessa, the client,
+approves every tax statement. Release level 0 for 30 days, then 1.
+Human-only route at the client's option.
 
 ## Terms
 Term: six months, then monthly; notice 30 days; either side may end it

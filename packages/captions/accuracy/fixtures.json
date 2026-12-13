@@ -1,0 +1,31 @@
+{
+  "source": "recorded answers written for the test, not a real engine run",
+  "clips": [
+    {
+      "id": "en-offer",
+      "language": "en",
+      "reference": "The menu starts Friday, and fifty guests get free dessert.",
+      "recorded": {
+        "whisperx": {
+          "hypothesis": "The menu starts Friday, fifty guests get free dessert"
+        },
+        "faster-whisper": {
+          "hypothesis": "The menu starts Friday and fifteen guests get dessert"
+        }
+      }
+    },
+    {
+      "id": "ar-offer",
+      "language": "ar",
+      "reference": "القائمة الجديدة تبدأ الجمعة وأول خمسين ضيفا يأخذون حلوى.",
+      "recorded": {
+        "whisperx": {
+          "hypothesis": "القائمة الجديدة تبدأ الجمعة وأول خمسين ضيف يأخذون حلوى"
+        },
+        "faster-whisper": {
+          "hypothesis": "القائمة الجديدة تبدأ الجمعه واول خمسين ضيفا يأخذون"
+        }
+      }
+    }
+  ]
+}

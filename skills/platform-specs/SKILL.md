@@ -2,9 +2,10 @@
 name: platform-specs
 description: >-
   Dated, sourced sheet of organic and paid format specifications for
-  social, search, video, display, messaging and email: aspect ratios,
-  pixel sizes, file weights, video lengths, character limits, safe
-  zones and truncation points, plus the procedure for refreshing them.
+  social, search, video, display, messaging, SMS segments and email:
+  aspect ratios, pixel sizes, file weights, video lengths, character
+  limits, safe zones and truncation points, plus the procedure for
+  refreshing them.
   Load when exporting creative, fitting copy to a placement, building
   an ad, checking whether an asset will be accepted, or deciding how
   often a spec must be re-checked.
@@ -136,6 +137,8 @@ Delivery ceilings
 Other
 - [Email](email.md): read when building an email template or checking
   rendering, image weight or dark mode.
+- [SMS segments](sms-segments.md): read when costing or writing an SMS:
+  160 or 70 characters, joined parts of 153 or 67, Arabic, euro sign.
 - [Quick reference](quick-reference.md): read first, for the handful
   of sizes that cover most work.
 - [Refresh procedure](refresh-procedure.md): read when a figure is

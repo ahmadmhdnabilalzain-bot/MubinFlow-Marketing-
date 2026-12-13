@@ -110,7 +110,7 @@ Quote before use; do not assume a figure.
 4. Add a 20 per cent reserve for re-runs [judgment].
 5. State the total in AED at the rate the client's finance team
    uses; the pages price in USD.
-6. Stop at the approved ceiling; ask a person to raise it.
+6. Stop at the approved ceiling; ask the client to raise it.
 
 ## What the pages do not give
 

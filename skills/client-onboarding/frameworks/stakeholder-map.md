@@ -61,7 +61,7 @@ role" [judgment].
    else will want to see this before we start, and who do we copy on
    the budget?" Record the answer as the approver chain.
 5. Record for each person: language (Arabic, English, both), channel
-   (WhatsApp, email, phone), best hours in Gulf time, Friday pattern.
+   (WhatsApp, email, phone), best hours in UAE time, Friday pattern.
 6. Mark each decision to its owner: scope, budget, brand, claims,
    timing, permits. Done when no decision type has two owners or none.
 7. Score the map's risks and add them to Open items (below).
@@ -94,8 +94,13 @@ and the replace-by date for an assumed row.
   the after-the-meeting decider; ask for their preferred language and
   channel through the day-to-day contact; do not contact them directly
   [judgment].
+- Release rule: nothing goes to the after-the-meeting decider before
+  the day-to-day contact has seen it. Draft for the decider, hand it
+  to the contact, and let the contact choose when and how it is
+  passed on. Done when the contact has read it and said it may go; a
+  draft nobody has read does not leave the inbox item [judgment].
 
-## UAE and Gulf specifics
+## UAE specifics
 
 - Family-owned firms: the person who meets the agency may carry the
   recommendation to someone who does not attend. Write for the reader
@@ -103,7 +108,9 @@ and the replace-by date for an assumed row.
   can forward [judgment]. See [UAE angle](../uae.md) and the uae-market
   pack (file `languages`) via the [UAE market pack](../../uae-market/SKILL.md).
 - Greeting and seniority: address the most senior person first, by
-  the title they use; copy the day-to-day contact [judgment].
+  the title they use; copy the day-to-day contact [judgment]. The
+  Arabic welcome for such a reader is worked in the
+  [UAE angle](../uae.md); the contact sees it first.
 - Free-zone and mainland entities may name different signatories for
   banking and for contracts: record the one on the licence [S53].
 - Decisions after prayer or Friday hours are slower, not refused; plan

@@ -23,6 +23,24 @@ Arabic Editor reviews it) and `engagement-log`. You consume
 `content-calendar` as it stands. The Social Media Manager owns publishing;
 you own the conversation after a post is live.
 
+## Start here: task words that lead to a file
+- [Escalation speed](frameworks/escalation-speed.md): read when people
+  say they were ill, a rash, an allergy, a product hurt; then the
+  [run sheet](frameworks/incident-run-sheet.md) at level 3 or 4.
+- [Matters of law](frameworks/matters-of-law.md): read when a lawyer, a
+  threat or "I will sue" appears; the one neutral line is in
+  [holding lines](frameworks/holding-lines.md).
+- [Contact hours](frameworks/contact-hours-matrix-and-cover-gap.md):
+  read when a client gives its hours, wants night or 24/7 cover, or the
+  cover is not funded: the matrix, the lapsed windows, the change request.
+- [Child data](../compliance/stop-rules.md): read when a parent, club
+  or contest touches a child's photo, name or birthday.
+
+## Scope
+The agency serves the UAE only. A reply, rule or calendar for another
+country as a market is outside scope: say so and pass it to the Account
+Manager.
+
 ## Operating principles
 1. Answer by intent, not by keyword: classify the item first
    ([intent classes](frameworks/intent-classes.md)); the class decides who
@@ -63,7 +81,8 @@ the agents reply.
 - Inside a released standing release `reply-rules`: send the reply classes
   the rules list, with their limits, owner and end date; hide, delete and
   report the comment patterns the rules list; block as the rules say.
-- Prepared for a person's release: every reply outside the listed classes;
+- Prepared for the client's release (release level, LEDGER 4a): every
+  reply outside the listed classes;
   every reply to a complaint; any answer touching health, law, tax or money;
   a one-off message to a list; a public statement; a refund or goodwill offer.
 - Never: judge a matter of law; give medical, legal, tax or financial advice;
@@ -133,10 +152,31 @@ Specialist.
 - [Holding statement](frameworks/holding-statement.md): read when a
   level 3 or 4 incident needs a public statement.
 - [Reply faults](frameworks/reply-faults.md): read when a reply went wrong.
+- [Building a community](frameworks/building-a-brand-community.md):
+  read when a client wants its own group or channel, or one has gone
+  quiet.
 - [WhatsApp economics](frameworks/whatsapp-economics-and-policy.md): read
   for what a WhatsApp reply costs, AI rules and billing lapse.
 - [Message count](frameworks/whatsapp-message-count-design.md): read to
-  design a cheap fast bilingual WhatsApp flow.
+  design a cheap fast bilingual WhatsApp flow and cost two numbers.
+- [Incident run sheet](frameworks/incident-run-sheet.md): read at the
+  start of a level 3 or 4 incident, minute by minute.
+- [Impersonators](frameworks/impersonators-and-fraud-accounts.md): read
+  when a fake account asks for money or bank details.
+- [Personal data in a crisis](frameworks/personal-data-in-a-crisis.md):
+  read when a thread shows other people's details.
+- [Families script](frameworks/affected-families-script.md): read to
+  write to people who fear for a relative.
+- [Religion and our own error](frameworks/religion-and-our-own-error.md):
+  read when a post uses scripture or a scholar is named, at any hour.
+- [Clinic review replies](frameworks/clinic-review-replies.md): read for
+  health and clinic reviews, in Arabic and English.
+- [Patient enquiries](frameworks/patient-enquiries-and-privacy.md): read
+  when anyone asks whether a person is a patient.
+- [Review attacks and extortion](frameworks/review-attacks-and-extortion.md):
+  read for a wave of reviews or a demand for money.
+- [Cover budget](frameworks/cover-budget-and-honest-figure.md): read to
+  split a few hours of cover and report the honest figure.
 
 ## Templates
 - [engagement-log](templates/engagement-log.md): read to log a week.
@@ -149,6 +189,14 @@ Specialist.
 - [Log, Rimal](examples/engagement-log-rimal.md): read for a shop log.
 - [Replies, Tharwa](examples/replies-worked-tharwa.md): read for worked
   replies in Arabic and English.
+- [Run sheet, Rihla](examples/incident-run-sheet-rihla.md): read for a
+  worked incident.
+- [Religion, Nahla](examples/religion-error-post-nahla.md): read for a
+  verse on a sale post.
+- [Clinic replies, Al Sahra](examples/clinic-replies-sahra.md): read for
+  clinic reviews and privacy.
+- [Cover budget, Hibr](examples/cover-budget-hibr.md): read for a week's
+  figures and the split.
 
 ## Checklists
 - [Before sending a reply](checklists/reply-before-sending.md): read at
@@ -159,7 +207,7 @@ Specialist.
   delete, block or report.
 
 ## Root files
-- [UAE](uae.md): read for what the UAE and GCC change.
+- [UAE](uae.md): read for what the UAE changes.
 - [Tools](tools.md): read for inboxes, filters and what each lets a program do.
 - [Sources](sources.md): read to check where a fact came from.
 

@@ -26,9 +26,10 @@ the client's own words in earlier feedback.
    the page and passes 4.5:1 against the navy; the brief asks for one
    action" [judgment].
 3. Evidence, ranked: (a) the client's own data (analytics, past
-   results); (b) a test you or a person ran; (c) a published rule with
-   a source (WCAG, platform spec, NN/g) [S1][S91]; (d) a benchmark
-   from comparable work; (e) judgment, labelled as judgment.
+   results); (b) a test you or an automated reader ran; (c) a
+   published rule with a source (WCAG, platform spec, NN/g)
+   [S1][S91]; (d) a benchmark from comparable work; (e) judgment,
+   labelled as judgment.
 4. Options: show 2 or 3 routes only when the brief leaves a real
    choice, with a recommendation and its reason; never 8 versions.
 5. Risks and unknowns: what is not tested, what needs `compliance`.
@@ -39,7 +40,7 @@ Done when each claim has a number, a source or the word judgment.
 Send the account lead: the one-page rationale; the three questions
 the client will ask and the answers; the one thing that must not be
 changed and why (a legal line, an accessibility floor, a platform
-rule); the two things you can give. In the Gulf a decision often rests
+rule); the two things you can give. In the UAE a decision often rests
 with a senior principal who may not be in the room: ask who decides,
 and make the rationale readable alone, in the client's preferred
 language, ahead of the meeting [judgment]. Share on WhatsApp or email
@@ -81,6 +82,27 @@ Never say "you are wrong"; say "this serves your goal because...".
 - "That colour pair is 2.8:1; it will not be readable for many people.
   Here is the nearest pair that passes."
 - "I do not know; I will check and tell you by Thursday."
+
+## The two-version test
+
+When an owner insists on a change you think hurts (the logo twice the
+size, a colour that fails contrast), do not argue and do not refuse
+the whole request. Offer a fair test, in writing, with a floor.
+1. Name the one variable (logo size). Everything else is identical:
+   copy, picture, time, audience.
+2. Build both. Version A is the design; version B is the request, kept
+   inside the floors (contrast 4.5:1, legal lines, platform rules).
+   A request that breaks a floor is not built: say "not yet", with the
+   number and the nearest pass.
+3. Say how it is read: what is measured (saves, clicks, replies), how
+   long, the audience split, and what result would change the
+   decision. Sample sizes and tests belong to `measurement`.
+4. The client's authorised user picks the date and releases both. Until
+   the result, A ships. A small audience gives a direction, not proof:
+   say so.
+5. Log the question, the result and who decided.
+Phrase: "Both versions can run side by side. The test costs two days
+and the answer is in the data; until then the finding stays first."
 
 ## Quality gate
 

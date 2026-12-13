@@ -19,6 +19,15 @@ pass" is a decline.
 - [ ] No cut changes what a person meant; the person's approval is on
   file for any testimonial.
 - [ ] Arabic reads correctly, with joins intact and no letter-spacing.
+- [ ] Any Arabic or religious-subject element carries the Arabic
+  editor's dated line on this version. No line, no sign-off; a line
+  skipped under time pressure is a decline, and the skip is recorded
+  internally. The 200 per cent read-back is logged.
+- [ ] The piece beats the client's existing content and every rival's
+  on each content type it contains (visuals, transitions, voice,
+  effects, animation). Name the rival piece and the type compared for
+  each; equal fails, and a type with no comparison fails. Where the
+  comparison cannot be made, decline and ask for the reference set.
 - [ ] Text contrast meets the guidelines' computed ratios.
 - [ ] Brand assets used per the guidelines.
 - [ ] The case for attention passes, field by field, and the
@@ -36,7 +45,7 @@ pass" is a decline.
 - [ ] The viewer's report on the finished file (what it is about after
   two seconds, whether the first frame would stop a scroll, the one
   thing remembered) is read, not typed; where it finds a problem, the
-  piece is held for a person.
+  piece is held for machine check.
 - [ ] The calendar's slot and reserve-post cases are reviewed by you
   before the calendar is signed; the social media manager reviews each
   design for the platform.

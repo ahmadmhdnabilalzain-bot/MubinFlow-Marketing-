@@ -108,6 +108,14 @@ Domain and DNS
   account [judgment]. If the agency holds a domain, record it as an
   exception and move it before the contract ends.
 
+## When the portfolio belongs to someone else
+
+If an ad account is blocked and the portfolio that holds it belongs
+to a previous agency or a relative's firm, the first step is the
+owner-of-record table and a read-only or partner export request, not
+a new account under the agency. Read
+[blocked account recovery](../playbooks/blocked-account-recovery.md).
+
 ## When a client offers a password
 
 1. Decline in one sentence: "We never take passwords; it protects

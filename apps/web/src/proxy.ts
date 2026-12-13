@@ -1,6 +1,9 @@
 // Runs before every page: gives the page a fresh nonce and the
 // policy that goes with it. Scripts run only with the nonce.
 import { NextResponse, type NextRequest } from "next/server";
+import { LOCALE_COOKIE } from "./i18n/config";
+import { cookiePath } from "./lib/base-path";
+import { langOf, withLocaleCookie } from "./lib/lang-param";
 
 export function policy(nonce: string, dev: boolean): string {
   return [
@@ -25,9 +28,14 @@ export function proxy(req: NextRequest) {
   const csp = policy(nonce, process.env.NODE_ENV !== "production");
   const headers = new Headers(req.headers);
   headers.set("x-nonce", nonce);
+  const lang = langOf(req.nextUrl);
+  if (lang) headers.set("cookie",
+    withLocaleCookie(req.headers.get("cookie"), lang));
   headers.set("Content-Security-Policy", csp);
   const res = NextResponse.next({ request: { headers } });
   res.headers.set("Content-Security-Policy", csp);
+  if (lang) res.cookies.set(LOCALE_COOKIE, lang, { path: cookiePath(),
+    sameSite: "lax", maxAge: 60 * 60 * 24 * 365 });
   return res;
 }
 

@@ -10,7 +10,8 @@ import { PieceFrame } from "../../../../components/client/piece-frame";
 import { Refusal } from "../../../../components/refusal";
 import { Badge } from "../../../../components/ui/badge";
 import { idParam } from "../../../../lib/params";
-import { pieceOf } from "../../../../server/data/mine-ask";
+import { pieceShown } from "../../../../server/data/mine-ask";
+import { Revise, Unpaid } from "../../../../components/client/revise";
 import { requireClientPerson } from "../../../../server/seat";
 
 export default async function Piece({ params, searchParams }: {
@@ -20,9 +21,9 @@ export default async function Piece({ params, searchParams }: {
   const { id } = await params;
   const q = await searchParams;
   const t = await getTranslations("me.piece");
-  const r = await pieceOf(seat, seat.client, idParam(id));
+  const r = await pieceShown(seat, seat.client, idParam(id));
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
-  const { post, ask } = r.value;
+  const { post, ask, view } = r.value;
   const here = `/client/piece/${post.id}`;
   return <div className="rise mx-auto max-w-md">
     <Link href="/client/waiting" className={
@@ -38,12 +39,17 @@ export default async function Piece({ params, searchParams }: {
     </div>
     <Notice q={q} />
     <Versions post={post} />
-    <PieceFrame post={post} client={seat.client} />
-    {ask && ask.type === "piece" ? <div className="mt-5 grid gap-1">
+    {view.paid
+      ? <PieceFrame post={post} client={seat.client} />
+      : <Unpaid month={view.month} />}
+    {view.paid && ask && ask.type === "piece" ? <div className={
+      "mt-5 grid gap-1"}>
       <ApprovePiece action={ask.action} hash={ask.hash} to={here} />
       <NoBox about={{ type: "piece", action: ask.action }} to={here} />
       <p className="mt-2 text-xs text-ink-2">{t("silence")}</p>
-    </div> : <p className="mt-4 text-sm text-ink-2">{t("nothingAsked")}
-    </p>}
+    </div> : view.paid ? <p className="mt-4 text-sm text-ink-2">
+      {t("nothingAsked")}</p> : null}
+    {view.paid && ask && ask.type === "piece" ? <Revise view={view}
+      post={post.id} action={ask.action} to={here} /> : null}
   </div>;
 }

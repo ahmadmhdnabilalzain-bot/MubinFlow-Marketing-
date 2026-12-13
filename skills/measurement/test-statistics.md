@@ -8,6 +8,29 @@ line, audience), or when reading a change in a rate or a count. Do not
 use for a cause question that has no test design; see
 [incrementality](incrementality.md).
 
+The agency tool is `packages/experiment-stats`: frequentist and
+Bayesian readouts (`readout`), sample-ratio check
+(`sampleRatioMismatch`), sequential testing (`sequentialLooks`), CUPED
+(`cuped`) and a sample-size planner (`sampleSizeProportion`,
+`daysNeeded`). How to read its output:
+[reading results](reading-method-results.md).
+
+Decisions on small or early results, verdict wording and noisy rules:
+[small and noisy results](small-sample-decisions.md). Ranges:
+[intervals](intervals.md). Tests in flight, unequal audiences and
+split data: [reading test data](reading-test-data.md).
+
+## Map
+
+- Lines 34-52: plain-words vocabulary.
+- Lines 53-110: how big a test must be.
+- Lines 111-150: how to judge a result.
+- Lines 151-174: peeking and stopping rules.
+- Lines 175-205: many metrics or variants.
+- Lines 206-232: broken split (SRM).
+- Lines 233-252: other traps.
+- Lines 253-259: decision template.
+
 ## Vocabulary a client can follow
 
 - **Significance level (alpha)**: the false-positive rate you accept;

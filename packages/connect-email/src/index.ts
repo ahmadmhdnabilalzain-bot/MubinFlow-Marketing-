@@ -46,3 +46,11 @@ export function createEmailConnector(o: EmailOptions) {
       readEvents(ctx, client, input),
   }, "invalid-input");
 }
+
+// Deliverability: pure judgements, no network, no sending.
+export * from "./auth-dns";
+export * from "./rates";
+export { rampPlan } from "./ramp";
+export type { Ramp, Day } from "./ramp";
+export { parseReport, summarise } from "./dmarc-report";
+export type { Report, Row, Summary } from "./dmarc-report";

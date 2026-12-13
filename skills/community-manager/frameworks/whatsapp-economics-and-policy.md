@@ -53,6 +53,91 @@ Facebook direct messages: they have no per-message price.
   Meta Business Agent messages stay charged. [S18] It is 7 days, not 72
   hours; an older figure in vendor notes is out of date.
 
+## Free messages from entry points: what is free and what is not
+
+A customer who writes from a Click-to-WhatsApp ad, or from a Facebook
+Page call-to-action button, opens a free entry point window. Inside it
+Meta charges no service, utility, marketing or authentication message
+from the business. [S18][S46]
+
+1. Which conversations: only those that began at the entry point. A
+   customer who saves the number and writes a week later is an ordinary
+   conversation. Ask the ad owner for the share from ads.
+2. How long: the developer pricing documentation says up to 7 days [S18];
+   a Meta marketing pricing page read on 11 December 2026 says 3 days
+   (72 hours) [S46]. The two disagree; use 7 days as the figure in
+   a client table, say that the other page shows 72 hours, and check on
+   the day a number is held to a vendor. [judgment]
+3. What stays charged: Meta's own business agent messages [S18].
+4. How to show it: in the cost table list the ad-origin conversations
+   on their own line, charge them nothing, and say that they are
+   assumed not to use up the 1,000 free service messages. Any other
+   consistent treatment is acceptable if it is written down.
+5. Do not let free entry hide poor flow design: the window ends, and a
+   customer who returns after it is charged by the same rules.
+
+## Say it is software: the agent disclosure line
+
+A client's reply agent never takes a human's name or hides that it is
+software. Meta bars misleading customers about the nature of the
+business [S20]; the rule is also about trust. The first message of an
+agent flow says three things in one short line, with a route to a person.
+
+- EN: Hello, this is <brand>'s virtual assistant. I can answer common
+  questions; a team member can take over at any time: reply "agent" or
+  call <number>.
+- AR: مرحباً، أنا المساعد الافتراضي لـ <brand>. أجيب عن الأسئلة الشائعة،
+  ويمكن لأحد فريقنا التواصل معكم في أي وقت: اكتبوا "موظف" أو اتصلوا على
+  <number>.
+
+Rules: no human first name for the agent unless the line says it is a
+virtual assistant ("Sara, our virtual assistant" is acceptable; "Sara,
+your advisor" is not); one message, both languages; the route to a
+person is a word the customer can type and a number; the Arabic Editor
+reads the Arabic. Outside duty hours the line names the hour a person
+answers.
+
+## The class map for a WhatsApp agent
+
+Method: take the classes in [intent classes](intent-classes.md); for
+each, write what the agent may do alone, who gets the rest, and the
+clock. Set the person hours first: a call centre on duty 08:00 to
+22:00 (invented) means from 22:00 the agent sends only the approved
+holding line, which names the hour a person answers; it answers no
+class itself after hours except by that line, and it never invents a
+new line at night.
+
+- Fact question: alone, from the dated FAQ. Hands up: none. Clock:
+  within the window; after hours, the same FAQ line.
+- Price question: alone, from the public price list only; a quote is
+  not a price. Hands up: sales contact. Clock: 2 hours in duty hours.
+- Buying intent: collects name, area, date in one message; hands up
+  to sales. Clock: 60 minutes in duty hours; after hours, the holding
+  line with the hour sales answers.
+- Complaint: acknowledges with a named person and a time; never
+  decides a remedy. Hands up: client contact. Clock: acknowledge in
+  60 minutes; after hours, the holding line.
+- Warranty claim: never answers the claim; quotes the client's dated
+  warranty page and the route. Hands up: client contact, Account
+  Manager copied. Clock: 4 hours in duty hours; after hours, the
+  holding line.
+- Injury in store or harm to a person: never answers; one calm line;
+  no cause, no fault. Hands up by phone: Account Manager and the
+  client's named person. Clock: 15 minutes, any hour; it ignores the
+  call-centre hours.
+- Medical, legal, tax or money advice: never; refer
+  ([matters of law](matters-of-law.md)). Hands up: client contact.
+  Clock: 4 hours to the person.
+- Stop or delete request: honour "stop" at once; log; pass the same
+  day to the client contact. Any hour.
+- Spam, scam, impersonation, abuse: no reply; report by rule. Hands
+  up: Account Manager for impersonation (15 minutes, any hour).
+- Anything unclear: take the higher-stakes class; hand up; send the
+  holding line.
+
+Done when each class has an owner, a clock and an after-hours line,
+and a test chat in each class reaches the right person.
+
 ## Meta's own business agent
 
 - Meta offers its own AI agent for businesses, billed by tokens at one
@@ -95,5 +180,5 @@ have their own rules; treat any silent failure as possible billing.
 3. Replies sent twice by a tool and a person.
 4. Which numbers: the 1,000 is per business number, not per client.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

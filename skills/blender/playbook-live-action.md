@@ -76,7 +76,7 @@ Every cut is on the cut list; grade matches across clips on three
 sample frames; faces are not orange; lower thirds are inside the
 safe zone; sound under the destination's loudness target
 (video-editing `loudness-standards.md`); consent and licences on
-file (compliance). Look and feel: `viewer-or-person`.
+file (compliance). Look and feel: `viewer-or-check`.
 
 ## Output
 

@@ -2,9 +2,11 @@
 // cause (the subject), raised once, like `figures-alarms.ts`; a worse
 // finding on the same cause raises its level, never a second alarm.
 // While an alarm is open at level 1 or above, automatic replies are held
-// until a named person clears it: the crisis playbook says safe-stop
-// first and restart only when a person has released it (skills/
+// until a quiet reading releases it: the crisis playbook says safe-stop
+// first and restart only once the cause has gone quiet (skills/
 // community-manager/playbooks/run-a-comment-crisis.md, read 2026-12-10).
+// The detector's fresh reading of the same cause is the release; no
+// person is in the loop.
 // Level 0 is a watch: logged, no alarm, no hold.
 import type { SpikeFinding } from "./spike-detect";
 
@@ -16,7 +18,7 @@ export interface SpikeAlarm {
   readonly answerBy: string;
   readonly figures: string;
   readonly routeToAccountManager: boolean;
-  /** Who cleared it: a person, never an agent. */
+  /** What released it: the detector's quiet reading of the cause. */
   readonly clearedBy?: string;
   readonly clearedAt?: string;
 }
@@ -84,23 +86,33 @@ export function spikeReplyHold(alarms: readonly SpikeAlarm[]): ReplyHold {
   if (open.length === 0) return { held: false, reason: "", alarms: [] };
   return { held: true, alarms: open.map((a) => a.key),
     reason: "Automatic replies are held: a spike alarm is open "
-      + `(${open.map((a) => a.key).join(", ")}). A person clears it.` };
+      + `(${open.map((a) => a.key).join(", ")}). `
+      + "A quiet reading releases it." };
 }
 
-/** Refused unless the clearer is a named person. An agent's id is never
- * a person: ids that look like an agent or a system are refused. */
-const NOT_A_PERSON = /^(agent|system|auto|bot|worker)\b|[-_]agent$/i;
+/** How long a cause must have been open before a quiet reading may
+ * release it: level 1, 30 minutes; level 2, 2 hours; level 3, the 6
+ * hours of sustained volume that made it major. */
+export const SPIKE_QUIET_MIN = { 1: 30, 2: 120, 3: 360 } as const;
+export const SPIKE_RELEASER = "detector: quiet reading";
 
-export function spikeClear(alarms: readonly SpikeAlarm[], key: string,
-  by: string, at: string): SpikeAlarm[] {
-  const name = by.trim();
-  if (name === "" || NOT_A_PERSON.test(name))
-    throw new Error("Only a named person can clear a spike alarm and "
-      + "restart automatic replies.");
-  if (!alarms.some((a) => a.key === key && a.clearedAt === undefined))
-    throw new Error(`No open spike alarm ${key} to clear.`);
-  return alarms.map((a) => a.key === key && a.clearedAt === undefined
-    ? { ...a, clearedBy: name, clearedAt: at } : a);
+/** Releases an open alarm only on a fresh detector finding for the
+ * same cause at level 0 (no signal, no voice, no trigger word), read
+ * after the quiet time for the alarm's level. Anything else throws. */
+export function spikeRelease(alarms: readonly SpikeAlarm[], key: string,
+  reading: SpikeFinding, at: string): SpikeAlarm[] {
+  const open = alarms.find((a) => a.key === key && a.clearedAt === undefined);
+  if (!open) throw new Error(`No open spike alarm ${key} to release.`);
+  if (spikeAlarmKey(reading.subject) !== key) throw new Error(
+    `The reading is for ${reading.subject}, not ${key}.`);
+  if (reading.level !== 0) throw new Error(
+    `Not released: the cause is still at level ${reading.level}.`);
+  const need = SPIKE_QUIET_MIN[open.level] * MIN;
+  if (Date.parse(at) - Date.parse(open.raisedAt) < need) throw new Error(
+    `Not released: level ${open.level} stays open for `
+    + `${SPIKE_QUIET_MIN[open.level]} minutes at least.`);
+  return alarms.map((a) => a === open
+    ? { ...a, clearedBy: SPIKE_RELEASER, clearedAt: at } : a);
 }
 
 /** The gate an automatic send passes through. */

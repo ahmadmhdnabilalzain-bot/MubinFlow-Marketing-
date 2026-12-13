@@ -116,9 +116,12 @@ export const HostConfigSchema = z.strictObject({
     /** How long a caller waits for a run to leave the queue before it
      * records "not started" (the run stays queued). */
     runWaitMs: z.number().int().min(1000).default(30 * 60_000),
+    /** A walk places its runs in the queue and goes on without waiting
+     * for them; a later pass keeps what they made. Off: a walk waits. */
+    background: z.boolean().default(false),
   }).default({ leaseMs: 120_000, dailyBudgetMicros: 20_000_000,
     runCeilingMicros: 5_000_000, slots: 4, idleMs: 2000,
-    runWaitMs: 30 * 60_000 }),
+    runWaitMs: 30 * 60_000, background: false }),
   notifier: z.discriminatedUnion("kind", [
     z.strictObject({ kind: z.literal("off") }),
     z.strictObject({ kind: z.literal("scripted") }),

@@ -1,5 +1,9 @@
 # Control change
 
+Read this first when a client says "can we go earlier", "a rival
+launched", "move it forward", or asks for something the signed scope
+does not name. The step that matters is step 4: options, each costed.
+
 ## Trigger
 
 Anything that alters scope, a committed date, the budget, a priority,
@@ -25,10 +29,27 @@ was told.
 3. **Size the impact** the same day: tasks added, removed or reworked
    (days), the critical path, the buffer, agent load, cost, risks.
    Done when the impact is stated in days and AED.
-4. **State the trade-off in one line**: "To add the Urdu ad set, either
-   move the 18 March launch to 25 March, or drop the Al Ain review
-   campaign, or add 12 hours for the Copywriter." Done when at least
-   two options exist, each with a cost.
+4. **State the options, each costed.** Done when at least two
+   options exist, each with days, AED, what it spends, and who carries
+   the risk. A one-line trade-off is the summary of this table:
+   "To add the Urdu ad set, either move the 18 March launch to 25 March,
+   or drop the Al Ain review campaign, or add 12 hours for the
+   Copywriter." For a request to launch earlier, cost these:
+   - *Hold the date.* Cost nil; the client's reason is unmet.
+   - *Compress the chain*
+     ([critical path and buffers](../frameworks/critical-path-and-buffers.md)):
+     list the days to remove, the float available, and the buffer left
+     after. State the rework risk as days. Parallelising and starting on
+     an approved outline cost rework risk; approvals, platform review,
+     permits and tracking tests cannot be shortened.
+   - *Cut scope to fit:* name the deliverables that move after launch.
+   - *Stage the launch:* organic or a first phase early, paid or the
+     full set on the original date.
+   - *Add capacity:* hours and AED, only where the task splits.
+   Each option names the owner of its risk: the buffer spent by an
+   early date is the requester's risk, written into the decision, not
+   the team's. Done when the client's own reason for the date (a rival,
+   an event) is stated and the options are measured against it.
 5. **Get the decision.** Small: Project Manager. Normal: Operations
    Manager. Major: the Account Manager takes it to the client, and the
    Operations Manager (with the Managing Director for commercial
@@ -45,6 +66,9 @@ was told.
 - Change inside an approved asset after sign-off: new version and a
   re-run of the gate; for regulated content, a fresh filing task
   ([marketing dependency chains](../frameworks/marketing-dependency-chains.md)).
+- Revisions: one minor revision per piece; one full rework for at most
+  25 per cent of the pieces; more is a change order, priced. Work that
+  spends starts only after payment.
 - The third revision round on one asset: a change request, priced at
   about 30 to 50 per cent of the task time [judgment], unless the
   contract allows more rounds.
@@ -54,6 +78,36 @@ was told.
   in a week count as one normal change.
 - Cancel work: record what was spent, keep the outputs, free the
   agents, update the budget.
+
+## Who may instruct, which document wins, ambiguous requests
+
+Published contract patterns share one shape: a change request says
+what, the cost and the target date; an impact assessment follows with
+the effect on service, charges, resources and the cost of not changing;
+the supplier implements a change only once the buyer authorises it
+[S36]. Use that shape in the agency's own terms [judgment]:
+
+- **Who instructs.** Read the signed terms for the named person or
+  role who may instruct a change, and the form (writing, signed or
+  by email). A message from anyone else is a request to confirm, not an
+  instruction. If the terms name no one, the Account Manager asks the
+  client in writing who may, and holds work until answered.
+- **Which document wins.** Read the order-of-precedence clause in the
+  signed terms. With none, take this order [judgment]: a signed change
+  order, the signed proposal or contract, the brief the client signed,
+  minutes both sides accepted, a kick-off deck, then emails. A line
+  such as "variants to be confirmed" is not a deliverable; it is a
+  question for the Account Manager.
+- **Classify the vague request.** Split it into readings, each with a
+  count: inside the baseline (same pieces, different tone, inside the
+  round cap), or new pieces (priced change). Ask the client which they
+  mean, in writing, before work. Until answered, do neither.
+- **Acknowledge, do not agree.** One line: "received, we will confirm
+  scope and cost by Tuesday". Silence is read as yes.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting. Contract wording is for the Managing Director
+and counsel.
 
 ## Quality gate
 

@@ -70,3 +70,26 @@ Zoho API hosts beyond `.com` (taken from the token answer).
 
 Only stand-ins: a scripted provider behind the `Http` seam, an
 in-memory host, keys made at run time. Nothing calls a provider.
+
+## Fake-lead filter
+
+`screenLead(client, { email, phone?, firstName?, lastName?, country?,
+formMs?, at })` scores a lead 0 to 100 with reasons in words. At 50 or
+more the lead is held: `heldLeads(client)` lists it for the client,
+`releaseLead(cap, client, id)` hands it on once they decide. Nothing is
+dropped. `writeLead` screens every lead first, after the basis and
+shape checks and before any key or request: a held lead is kept whole
+with its reasons, answers `held: true, written: false` and sends
+nothing. `releaseLead` (worker capability) then writes it with its
+own idempotency key; a failed write puts it back on the list. A lead
+only screened by `screenLead` is handed back whole.
+
+Signals: phone validity and country (libphonenumber-js, MIT), UAE line
+type (mobile and landline pass; internet-calling, toll-free and
+premium lines raise it), disposable email domains
+(`disposable-email-domains`, MIT as its package states; its list is
+community-gathered, so refresh it with the package), repeated email or
+phone within a day (kept as hashes), empty or nonsense names, and a
+form sent faster than a person types (`formMs`, measured by the host).
+Nothing reads the browser or device. These are signals, not proof: a
+flagged lead can be real, which is why it is held and listed.

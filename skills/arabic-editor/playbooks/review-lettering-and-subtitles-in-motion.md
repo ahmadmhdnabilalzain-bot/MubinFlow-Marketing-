@@ -21,7 +21,7 @@ format).
 - The export, or frame grabs with their timecodes; for a file, its text.
 - The client's channel: broadcaster, platform or ad (it sets the rules).
 - The Arabic editor sees stills and text only. It cannot judge motion or
-  how letters join in playback; those go to a person (step 8).
+  how letters join in playback; those go to the machine check (step 8).
 
 ## The reading-speed rule
 
@@ -85,17 +85,18 @@ shown for 2 seconds is 21 per second: over the adult limit by one.
    that starts or ends with a Latin run or a figure is the common failure:
    punctuation lands on the wrong side [S1]. Done when each mixed event is
    read aloud in order.
-8. **List what a person confirms.** Letters joining in the playback
-   engine; type that moves; a wipe or reveal whose direction fits Arabic;
-   subtitle position against each platform's interface; a file opened in
-   the real player. Write each as "person to confirm", with the event id.
+8. **List what the machine check settles.** Letters joining in the
+   playback engine; type that moves; a wipe or reveal whose direction
+   fits Arabic; subtitle position against each platform's interface; a
+   file opened in the real player. Write each as "machine check
+   pending", with the event id.
    Done when none of these is judged from text alone.
 9. **Rank and write**, event by event, with a fix and its gloss.
 
 ## Letters in motion: what to look for
 
 These are faults visible in a frame grab, or told by the editor's tools
-only as a person's note:
+only as a machine note:
 
 - **Letter-by-letter reveal.** Arabic letters change shape by position;
   typing a word on one letter at a time shows each letter in a form that
@@ -117,7 +118,7 @@ only as a person's note:
   [judgment].
 - **Contrast and edge.** A thin Arabic stroke on a busy frame; a drop
   shadow that fills a dot; a text edge cut by a safe area. Dots are the
-  first to fail on thin type: a person checks them at full size.
+  first to fail on thin type: the machine read-back checks them at full size.
 
 ## Decision points
 
@@ -147,7 +148,7 @@ right" from a frame grab.
 ## Output
 
 Findings by event id, ranked ([severity](../frameworks/severity-ranking.md)),
-then the list of confirmations a person must make. The result and Reviews
+then the list of machine checks pending. The result and Reviews
 verdict as in the other playbooks.
 
 ## Failure modes

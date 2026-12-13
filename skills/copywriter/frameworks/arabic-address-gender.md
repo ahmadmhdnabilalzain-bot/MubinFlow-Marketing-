@@ -17,8 +17,9 @@ Skip for text with no "you" and no "I". General Arabic craft is in
    written for someone else [judgment].
 2. **State it.** The first line of the Arabic block in the
    deliverable reads: `Address: feminine singular (audience: women
-   24 to 45, per brief)`. A reviewer then checks the choice against
-   the brief instead of guessing. No stated address, no sign-off.
+   24 to 45, per brief)`. The `arabic-check` package then reads the
+   choice against the brief instead of guessing.
+   No stated address, no pass.
 3. **Mixed or unknown audience**: do not guess a gender. Use the
    order in [Arabic craft](arabic-craft.md) (nouns and impersonal
    forms first, then the plural, then the masculine as the
@@ -72,8 +73,8 @@ Arabic script without vowel marks hides the gender in some forms:
    woman doctor, "المديرة الطبية". Ask the client how a named person
    is addressed; never infer it from a name.
 6. Write the English gloss with the address marked: "Book your
-   appointment (you, f.)". Done when the reviewer sees the choice in
-   the gloss.
+   appointment (you, f.)". Done when the automated readers see the
+   choice in the gloss.
 
 ## Worked example (Sahaab Skin Clinic)
 

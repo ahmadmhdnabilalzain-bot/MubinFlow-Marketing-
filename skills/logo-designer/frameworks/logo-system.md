@@ -20,6 +20,16 @@ this one sets how the forms are drawn and tied together.
 - One-colour and reversed forms: for stamps, engraving, embroidery,
   dark grounds.
 
+## In the studied library
+
+File names are in [logos index](../../taste/library/logos/index.md). The family
+is cut
+from the mark, never added to it: `mastercard.md` and
+`saks-fifth-avenue.md` take pattern and frames from the logo's own
+geometry; `slack.md` builds the symbol from two parts that make
+the rest; `garde.md` and `the-public-theater.md` name the one rule
+that never bends so the others can.
+
 ## How
 
 1. Name the invariants once: stroke width relation, corner radius,
@@ -48,8 +58,7 @@ this one sets how the forms are drawn and tied together.
 7. Run the render set with `smallSizeCheck` (`packages/vector-kit`):
    it renders at 16, 24, 32 and 80 px and flags lost detail. Clean
    the paths with svgo through the kit's `cleanSvg` and render PNGs
-   with resvg through `renderPng` (names follow the VK1 brief;
-   confirm in the package index).
+   with resvg through `renderPng`.
 8. Hand the signed forms to the brand kit; do not export by hand.
 
 ## Worked mini-example

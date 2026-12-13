@@ -199,7 +199,7 @@ enquiry rises as spend widens.
   the health regulator as well [unverified]. The rule is stated once,
   in [compliance](../compliance/SKILL.md), file `education-advertising.md`.
   A company running occasional paid courses may count as an institute:
-  ask a person first.
+  ask the client first.
 - Test centre against preparation institute. For a language test owned
   by others, such as IELTS (jointly owned by the British Council, IDP
   and Cambridge University Press and Assessment [S167]), the test

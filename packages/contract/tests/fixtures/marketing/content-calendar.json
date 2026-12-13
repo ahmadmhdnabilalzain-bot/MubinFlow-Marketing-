@@ -244,6 +244,86 @@
         "ends": "2027-02-28"
       }
     },
+    "ideaSeriesAndAngles": {
+      "campaignIdea": {
+        "$lines": [
+          "The date on the bag is the whole story: every post shows a",
+          "roast date and what that week of freshness is for."
+        ]
+      },
+      "offTheDefault": "No.",
+      "series": [
+        {
+          "name": "Roast day",
+          "job": "trust",
+          "line": {
+            "$lines": [
+              "Fixed: 4:5 frame, stamped date in the top third. Variable:",
+              "the person who handled the batch."
+            ]
+          },
+          "verdictDate": "2027-03-01",
+          "owner": "social-media-manager"
+        },
+        {
+          "name": "60-second brew",
+          "job": "reach",
+          "line": {
+            "$lines": [
+              "Fixed: one brewer on the same oak counter. Variable: the",
+              "fault."
+            ]
+          },
+          "verdictDate": "2027-03-01",
+          "owner": "social-media-manager"
+        },
+        {
+          "name": "Evenings",
+          "job": "action",
+          "line": {
+            "$lines": [
+              "Fixed: lamp light, one cup, Arabic voice. Variable: the",
+              "evening moment."
+            ]
+          },
+          "verdictDate": "2027-03-08",
+          "owner": "social-media-manager"
+        }
+      ],
+      "angles": [
+        {
+          "angleId": "freshness-by-date",
+          "line": "you cannot tell how old your beans are; here you can",
+          "state": "won"
+        },
+        {
+          "angleId": "fix-my-cup",
+          "line": "one change and your cup is better tonight",
+          "state": "won"
+        },
+        {
+          "angleId": "evening-is-yours",
+          "line": "four minutes after iftar that are only yours",
+          "state": "new"
+        },
+        {
+          "angleId": "gift-not-the-default",
+          "line": "a host gift that is not dates or a candle",
+          "state": "new"
+        },
+        {
+          "angleId": "stock-up-safely",
+          "line": "pause or skip any time",
+          "state": "unclear"
+        }
+      ],
+      "singles": {
+        "$lines": [
+          "003, a dated stock-up before the month changes; 004, a TikTok",
+          "test of a longer cut, judged apart from the series."
+        ]
+      }
+    },
     "postSlots": [
       {
         "id": "rim_202702_001",

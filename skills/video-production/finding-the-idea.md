@@ -218,4 +218,4 @@ write the hook and the storyboard
   proof question.
 - Five ideas, no choice: run the two-idea comparison.
 - A proof that is not true on the shoot day (the bag's date is
-  wrong): a person checks the object before the take.
+  wrong): the client confirms the object in writing before the take.

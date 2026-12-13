@@ -130,7 +130,7 @@ it is marked unknown, never filled by a guess.
 7. **Sound.** What is heard in this shot, what is silent, any line in
    quotes with who speaks. Rule 3.7: sound inside the beat it belongs
    to. Rule 3.7a: every spoken line names its language, and for Arabic
-   the dialect (Gulf, Egyptian, Levantine or standard), in the same
+   the dialect (Khaleeji or standard), in the same
    line as the quote; a bare "Arabic" is an unfinished field
    (`scores-hs-method.md` PM3, PM5). Why: clips naming sound scored
    5.6 on sound against 3.4 for clips that did not
@@ -178,7 +178,7 @@ it is marked unknown, never filled by a guess.
   a small action of the body (a thumb on a latch), and one sound or
   visual motif that returns. Why: facts steer the model; adjectives
   do not. From RP4; [to test], the repositories give no proof.
-- **N8 Lines checkable on the output.** Write each line so a person
+- **N8 Lines checkable on the output.** Write each line so a reader
   can answer yes or no on the finished clip: "calm" becomes "the
   hand moves under half a metre in the shot"; "fast" becomes "a cut
   every 1 to 2 s"; "consistent" becomes the end state of each stage.

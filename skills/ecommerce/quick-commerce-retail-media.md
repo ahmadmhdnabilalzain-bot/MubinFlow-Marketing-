@@ -47,7 +47,8 @@ tools are in [Amazon Ads](amazon-ads.md) and [noon ads](noon-ads.md).
 4. Run a first test no larger than about 10 per cent of the monthly
    marketplace ad budget for 4 weeks, one SKU group, a stated
    pass line, then decide. [judgment]
-5. Every commitment, contract and payment is a person's decision;
+5. Every commitment, contract and payment is the client's decision
+   (a contract is signed by the client; money is the owner's call);
    the agent prepares the brief and the comparison only.
 
 ## Fit by business type

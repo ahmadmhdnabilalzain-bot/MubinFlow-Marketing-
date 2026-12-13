@@ -140,15 +140,6 @@ page was opened.
 - tier: P
 - supports: fraud, cost bands
 
-## S16
-- title: Disclosures 101 for Social Media Influencers
-- publisher: US FTC
-- url: https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers
-- published: 2019-11
-- retrieved: 2026-12-06
-- tier: P
-- supports: disclosure practice (non-UAE; general practice only)
-
 ## S17
 - title: Social media crisis plan
 - publisher: Sprout Social
@@ -1377,7 +1368,7 @@ page was opened.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: list of TikTok Shop seller countries; no UAE or Saudi Arabia
+- supports: list of TikTok Shop seller countries; no UAE
 
 ## S152
 - title: About Spark Ads
@@ -1716,3 +1707,56 @@ page was opened.
 - tier: P
 - supports: not seen: the page answered 403 and its robots file
   disallows reading it; no claim rests on it
+
+## S185
+- title: Cannes Lions entry kit (page)
+- publisher: Cannes Lions
+- url: https://www.canneslions.com/awards/awards-support/entry-kit
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: two kits a year: one with each category's material
+  requirements and definitions, one with the rules and terms; the rules
+  kit for 2027 is due in January 2027, so read the year's kit before
+  any entry
+
+## S186
+- title: D&AD Awards (page)
+- publisher: D&AD
+- url: https://www.dandad.org/awards/d-ad-awards
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: Pencil tiers (Wood, Graphite, Yellow, Black; White in the
+  impact categories); the show calls its awards deliberately tough to
+  win
+
+## S187
+- title: Effie Worldwide (effectiveness framework pages)
+- publisher: Effie Worldwide
+- url: https://effie.org/about/effectiveness-framework
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: not seen: the address answered 404; no claim rests on it.
+  The case-note structure in the award-craft file is judgment
+
+## S188
+- title: Meta conversion lift testing (page)
+- publisher: Meta
+- url: https://www.facebook.com/business/measurement/conversion-lift
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: not seen: its robots file disallows reading it; the
+  holdout method is taught as general practice, judgment
+
+## S189
+- title: Dubai prayer times (Islamic affairs authority page)
+- publisher: IACAD
+- url: https://www.iacad.gov.ae/en/prayer-time
+- published: n.d.
+- retrieved: 2026-12-11
+- tier: P
+- supports: not seen: the page answered 403. Maghrib is read each week
+  from the authority's timetable; the pack holds no fixed table

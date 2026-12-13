@@ -17,8 +17,11 @@ apply.
   `video-brief` v<n> or `video-deliverable` v<n>, and `creative-brief` v<n>
 
 ## Decision
-One of: sign off, sign off with changes, decline. The asset id, version,
-placement and language reviewed.
+One of: sign off, sign off with changes, decline. The Status line is
+fixed by the platform's word list, so map the decision to it: sign off
+= signed off; sign off with changes = signed off, the mechanical
+fixes listed under Issues; decline = changes requested. The asset id,
+version, placement and language reviewed.
 
 ## What works
 One specific element that must survive the next round.
@@ -80,7 +83,7 @@ read or measured). Or "Not applicable:" and why.
 Markdown table, one row for each of the ten questions of the final
 watch: Question | Answer | Timecode | Answered by. Question is its
 number; Answer is yes, no or unsure; Answered by is the viewer's
-report or a person. A no returns the piece and an unsure holds it. Or
+report or an automated reader. A no returns the piece and an unsure holds it. Or
 "Not applicable:" and why.
 
 ## Open items

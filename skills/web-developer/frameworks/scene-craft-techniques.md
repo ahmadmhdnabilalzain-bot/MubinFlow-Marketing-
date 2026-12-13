@@ -70,7 +70,7 @@ never cleared on a weak graphics card. Our builds do the opposite.
    with `direction = "rtl"` and a loaded font, then uploaded.
    - Tool: 2D canvas text, `troika-three-text` (MIT) for Latin only.
    - Done when: the same words are in HTML for readers and search,
-     and a person has read the Arabic.
+     and the Arabic passed the automated Arabic checks.
 9. **Virtual scroll is refused by default.** A page that traps the
    wheel and hides the native scroll bar breaks find, anchors, the
    keyboard and zoom. Use native scroll with a sticky stage; use

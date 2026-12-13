@@ -94,8 +94,8 @@ Destination and advertiser rules that bite UAE work [S127]
 1. Name the category. If it is alcohol, gambling, adult, political,
    government or drug-related, stop: OpenAI bars it [S127], and the
    Google and Microsoft rules were not read [unverified].
-2. If it is health, finance, legal, real estate or jobs, stop and ask a
-   person. OpenAI bars or gates these outside the US, and the UAE
+2. If it is health, finance, legal, real estate or jobs, hold the item and ask
+   the client in writing. OpenAI bars or gates these outside the US, and the UAE
    sector approvals still apply (see the sector files).
 3. Ask the platform rep in writing: is the UAE an eligible market,
    which categories, what label users see. Done when the reply is on
@@ -122,5 +122,5 @@ WhatsApp chat. Hampers are a consumer good, so the category is open
 [S127]. The chat link is not: use the hamper page and keep WhatsApp as
 a contact option on it [S127]. Ask OpenAI for UAE eligibility first.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

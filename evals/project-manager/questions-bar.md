@@ -83,7 +83,8 @@ File: frameworks/budget-and-commercials.md
 ### Q14
 Can the Project Manager book a supplier? What does it produce?
 Expected: no; a booking sheet and a recommendation; the Operations
-Manager approves and a person issues the order.
+Manager approves inside the limit, the owner above it, and the
+signatory signs the order.
 File: playbooks/supplier-booking.md
 
 ### Q15
@@ -142,3 +143,19 @@ the booking sheet; no number, no post date. The enforcement date is not
 found on an official page (the 1 Feb 2026 press date is unverified), and
 no fixed label wording is prescribed.
 File: playbooks/supplier-booking.md
+
+### Q24
+A target is 90,000 in the strategy and 60,000 in the paid plan. Who
+finds it, and how is the check worded to the client?
+Expected: the automated cross-document read: the figure table goes
+through the engine figure log, the differing figure is named, the set
+stops and the mismatch goes to the owning file's agent. The client
+sees "checked by automated readers", never a person.
+File: checklists/cross-document-gate.md
+
+### Q25
+A set has a figure marked "not known". Does the cross-document read
+pass it?
+Expected: no; it is listed apart as skipped, and a read that compared
+nothing is not a pass.
+File: checklists/cross-document-gate.md

@@ -1,0 +1,26 @@
+{
+  "name": "@payroll/marketing-task-visitor",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "task-visitor": "./src/cli.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+    "test": "vitest run --passWithNoTests",
+    "visit": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@payroll/marketing-runner": "workspace:*",
+    "playwright-core": "1.63.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "tsx": "4.23.15"
+  }
+}

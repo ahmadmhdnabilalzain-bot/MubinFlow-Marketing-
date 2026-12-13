@@ -24,7 +24,7 @@ or alert before relying on it.
 
 - Feeds (RSS): some outlets publish public feeds. Two were served live
   on the check date: Al Jazeera's Arabic feed [S27] and English feed
-  [S28]. Feed addresses for other Gulf outlets were not confirmed on
+  [S28]. Feed addresses for other outlets were not confirmed on
   the check date [unverified]; look for the feed link on each site, and
   record the address you tested and the date.
 - Google Alerts: choose frequency, source types, language and region
@@ -80,8 +80,8 @@ the variant list differs from [Arabic query variants](arabic-query-variants.md).
 
 ## 6. Reading tone
 
-- Report tone by hand for client stories: positive, neutral, negative,
-  with the sentence that drives it.
+- Report tone through the reader panel for client stories: positive,
+  neutral, negative, with the sentence that drives it.
 - Do not measure news value by sentiment from a tool without the test.
 - A paywalled article's headline and first lines are what you can quote;
   say so.

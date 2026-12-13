@@ -126,3 +126,67 @@ INP. Type, craft and detail stay 3: no optical-size axis (the file is
   0.28.2, `tsx` 4.23.15, `@types/node` 22.20.7. `site-runtime` is not
   used: its reveal pulls in Motion (81 KB); a 721-byte reveal replaced
   it.
+
+## Round 48 (RES1): machine checks only
+
+Date 2026-12-11. Nothing in the site was changed. Arabic check:
+`packages/arabic-check` (OCR data fetched with `pnpm --filter
+./packages/arabic-check data`), run on every Arabic page served from
+127.0.0.1 by `checks/run.mjs`. Results and crops are in
+`checks/arabic/`. Site-judge was run again (`--no-video --ar-path
+/ar`); its numbers are in `checks/judge/pack.json`.
+
+### Machine Arabic check
+
+| page | verdict | words unread | errors | in `checks/` |
+|---|---|---|---|---|
+| expertise | unsure | 13 | none | `arabic/expertise` |
+| home | failed | 20 | none | `arabic/home` |
+| insights-supply-agreements | failed | 16 | none | `arabic/insights-…` |
+
+Errors and large-size failures:
+
+- home: failed on read-back at 32 px or more: `يسلّم المورّد البضاعة في تاريخ
+  التسليم.`
+- insights-supply-agreements: failed on read-back at 32 px or more: `البند
+  الذي لم يناقشه أحد هو سيُتنازع عليه.`
+
+How to read it (the tool's own verdicts stand; these are limits, not
+excuses):
+
+- Every page reports the skip link ("skip to content") as unread at
+  14 to 20 px: it is off screen until focused, so its screenshot is
+  clipped. Many large-size failures are crops where the text was
+  clipped, mid-animation or not yet painted (some crops are blank), so
+  OCR had little to read. Whether any of these is a real defect is
+  not settled by this run.
+- The tool takes at most 40 Arabic blocks per page; longer pages are
+  only partly covered.
+- OCR counts vary between runs (the same page gave 81, 88 and 89
+  findings).
+- The tool crashes on Arabic inside inline SVG (`innerText` is absent
+  on SVG elements). `checks/run.mjs` serves the HTML with a one-line
+  shim for that; nothing else is changed.
+
+### Site-judge, re-run
+
+| run | fps mean | fps p5 | LCP ms | CLS | page MB | INP ms |
+|---|---|---|---|---|---|---|
+| desktop-en | 60 | 59.9 | 72 | 0 | 0.08 | 16 |
+| desktop-ar | 60 | 59.5 | 72 | 0 | 0.12 | 16 |
+| phone-en | 60 | 59.9 | 60 | 0 | 0.02 | 32 |
+| phone-ar | 60 | 59.5 | 60 | 0 | 0.08 | 24 |
+| phone-en-throttled | | | 432 | 0 | 0.08 | 32 |
+| phone-ar-throttled | | | 492 | 0.0002 | 0.18 | 40 |
+
+Phone runs have no frame rate in the judge's own output (shown n/a).
+Within run-to-run noise of the numbers above in this file; no
+measure moved enough to re-score lines 1 to 8 or 10.
+
+### Line 9 (Arabic), re-scored
+
+The machine half now exists and did not pass: no page of this site is
+`passed` on every check apart from those marked passed in the table.
+The reader panel half is not run (no model key, 4eg). Line 9 needs
+both (website standard), so it stays below 3: score stays 2, capped.
+Mean and verdict are unchanged.

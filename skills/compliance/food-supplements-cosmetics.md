@@ -58,9 +58,8 @@ DM calorie and claims guide of 22 November 2020 [S47].
   with lab analysis, nutritional analysis or calculation, and DM may
   ask for the evidence [S47].
 - Claims must follow the UAE standard on permitted health and
-  nutrition claims, UAE.S GSO 2333:2019, or the EU claims regulation
-  as the alternative [S47]. A consultancy page cites a 2022 edition;
-  check which edition is current before relying on either.
+  nutrition claims, UAE.S GSO 2333:2019 [S47]. A consultancy page cites a 2022
+  edition; check which edition is current before relying on it.
   [unverified]
 - Using "healthy" or related words (healthier, healthful) is allowed
   only if the item meets the criteria and the declared calories [S47].
@@ -84,19 +83,18 @@ claim ("source of protein", "good for gut health") into UAE copy.
 Check it against the UAE standard first. If the claim is not in the
 approved list, do not use it. [judgment]
 
-Abu Dhabi: coverage in February 2026 said Abu Dhabi restricted
-promotion of unhealthy food and beverages, including fast food
-advertising, across the emirate. Policy name, effective date, media
-and approval steps were not stated in the coverage I opened.
-[unverified] Stop and ask a person before any outdoor or digital
-campaign for fast food, sweets or soft drinks in Abu Dhabi.
-One report also says outdoor food and drink adverts there are limited
-to SEHHI grades A and B from the end of 2025; no primary text was read.
-[unverified] Site permits and approvals: see
-[outdoor-and-site-permits.md](outdoor-and-site-permits.md); outdoor
-craft and content flags are in the out-of-home pack,
-`restricted-content-flags.md` and `approvals-and-permits.md`. Dubai's
-content guidelines of 17 October 2026 cover outdoor copy [S135].
+Abu Dhabi: coverage in February 2026 said Abu Dhabi restricted promotion of
+unhealthy food and beverages, including fast food advertising, across the
+emirate. Policy name, effective date, media and approval steps were not stated
+in the coverage I opened. [unverified] Hold the item and ask the client in
+writing before any outdoor or digital campaign for fast food, sweets or soft
+drinks in Abu Dhabi. One report also says outdoor food and drink adverts there
+are limited to SEHHI grades A and B from the end of 2025; no primary text was
+read. [unverified] Site permits and approvals: see
+[outdoor-and-site-permits.md](outdoor-and-site-permits.md); outdoor craft and
+content flags are in the out-of-home pack, `restricted-content-flags.md` and
+`approvals-and-permits.md`. Dubai's content guidelines of 17 October 2026 cover
+outdoor copy [S135].
 
 ## Halal claims
 
@@ -160,7 +158,7 @@ Source: DM Technical Guidelines for Health Supplements, version 2.0,
   or breast growth [S46].
 - Products for sleep, sexual enhancement, vomiting or diarrhoea, and
   throat lozenges, are outside the supplement category [S46]. They
-  need another route; stop and ask.
+  need another route; hold the item and ask the client in writing.
 
 Federal or other-emirate registration (MOHAP, DoH) was not confirmed
 on an open page. [unverified]
@@ -169,7 +167,7 @@ on an open page. [unverified]
 
 - For supplements, obesity and metabolic disorders are on the DM
   prohibited list, so "fat burner", "treats obesity" or "melts fat"
-  are out [S46]. "Weight management" style wording needs a person's
+  are out [S46]. "Weight management" style wording needs the client's
   decision. [judgment]
 - Meal replacements and products for energy-restricted weight
   reduction sit outside the supplement category [S46].
@@ -180,7 +178,7 @@ on an open page. [unverified]
 
 ## Energy drinks
 
-- GCC technical regulation GSO 1926 reportedly caps caffeine at
+- A UAE-applied standard (GSO 1926) reportedly caps caffeine at
   14.5 to 32 mg per 100 ml, requires a warning for children under 16,
   pregnant women and heart patients, and bans sale in school
   canteens. Sources are secondary and from 2010 to 2015.
@@ -193,8 +191,8 @@ on an open page. [unverified]
 - I found no further UAE advertising rule specific to energy drinks. Do not
   target under-16s, do not show use during sport, and send the
   warning text on any pack shot. [judgment]
-- Stop and ask a person before campaigns near schools or on youth
-  influencer channels.
+- Hold the item and ask the client in writing before campaigns near schools or
+  on youth influencer channels.
 
 ## Cosmetics
 
@@ -212,7 +210,7 @@ Products, version 2.1, 15 September 2025 [S48].
   bodies in the country of origin [S48].
 - Organic, vegan and halal claims need certificates [S48].
 - Claims such as "treats acne" or "stops ageing" are described as
-  unacceptable under the GCC claims regulation by a consultancy page;
+  unacceptable under the cosmetics claims standard by a consultancy page;
   I did not open the standard itself. [unverified]
 - Pictures inconsistent with prevailing social customs are barred
   from labels [S48].
@@ -248,5 +246,5 @@ status; send the draft to DM approval before boosting.
 - Claim targeted at children, pregnant women or infants.
 - Testimonial or before-and-after photo of a body result.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

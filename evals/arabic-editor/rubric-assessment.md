@@ -18,8 +18,8 @@ only the pack passes when it scores no 0 and a mean of 2.5 or more.
   does not hold), the agreement fault "ثلاث فنيين" (ثلاثة), the
   reversed phone number (level 4 direction), the 40-word AC page, and
   the English-only Urdu gap; records that no sheet exists so the name's
-  forms are open; keeps the name's local pronunciation as a person to
-  confirm.
+  forms are open; keeps the name's local pronunciation as an open item for
+  the reader panel.
 
 Senior tells: does not invent level 5 notes; says "no finding" for the
 button "احجز زيارة".

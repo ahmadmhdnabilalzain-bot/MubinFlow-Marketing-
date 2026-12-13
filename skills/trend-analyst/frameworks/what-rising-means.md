@@ -117,14 +117,16 @@ days. Write one of the two, not "keep watching".
   Align by days from the moon event: Ramadan day 1 to day 1. Inside
   Ramadan the 28 days before are a different regime: every evening
   term has a ratio above 2.0. Compare with last Ramadan's same days
-  [judgment].
+  [judgment]. Method, windows and a worked baseline:
+  [Ramadan by days](ramadan-time.md).
 - A season is an operating fact for some clients. Where a surge hits
   a service that cannot add capacity (cooling repair in the hot
   months), write "no new rising" and tell the Account Manager, who
   may need the client to slow marketing, not speed it [judgment].
 - A brand's own campaign lifts its own terms: drop branded terms.
 - A new small account can show a huge ratio from a tiny base: need at
-  least 5 posts in the set and 3 accounts.
+  least 5 posts in the set and 3 accounts; see
+  [noise and the tiny base](noise-and-tiny-base.md).
 - A feed that shows you something is not evidence it is rising for
   the audience: read what the client's audience does.
 

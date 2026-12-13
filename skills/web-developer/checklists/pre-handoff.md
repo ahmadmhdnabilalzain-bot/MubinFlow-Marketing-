@@ -11,7 +11,12 @@ passes or fails on evidence; link the evidence in the `qa-report`.
 ## Build
 - [ ] One `h1`; headings in order; landmarks present.
 - [ ] `lang` and `dir` set on each language version.
-- [ ] No horizontal scroll at 320, 375, 768 and 1280 px.
+- [ ] No horizontal scroll or clipped text at the eight widths, both
+      languages; pictures linked
+      ([eight widths](../playbooks/eight-widths.md)).
+- [ ] The hero's cold review is on file
+      ([hero first](../playbooks/hero-first.md)); each bend has its
+      reason ([never ship, may bend](../frameworks/never-ship-may-bend.md)).
 - [ ] Logical CSS properties used; no hard-coded left or right in
       rules that should mirror.
 - [ ] Images have dimensions, alt text (or empty for decoration) and
@@ -63,7 +68,8 @@ passes or fails on evidence; link the evidence in the `qa-report`.
       before the change is saved and every non-web record is intact.
 - [ ] SSL valid, HTTP redirects to HTTPS, no mixed content.
 - [ ] Arabic and right-to-left pass on a phone; each Arabic line in a
-      scene was read by a person.
+      scene passed `packages/arabic-check` and the three-reader panel
+      (`packages/reader-panel`): checked by automated readers.
 - [ ] Fallbacks shown: no WebGL, slow phone, reduced motion.
 - [ ] No registrar ownership, contact, transfer or authorisation-code
       setting was touched; each DNS change had the owner's approval.

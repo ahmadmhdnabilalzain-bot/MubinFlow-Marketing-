@@ -80,6 +80,22 @@ when a total and its parts disagree.
 - See [signal vs noise](signal-vs-noise.md) for the false-positive
   inflation from peeking [S57].
 
+## Trap 12: a leaked discount code and the order mix
+- Orders held but revenue fell: split orders by code and no code
+  before saying demand moved. Average order value is a blend, so a
+  rise in code share lowers it with no change in either group.
+- Worked, Rimal: 400 orders; code share 20% to 35%; code orders
+  average AED 110, others AED 160. Before 0.2 x 110 + 0.8 x 160 =
+  AED 150; after 0.35 x 110 + 0.65 x 160 = AED 142.5. Mix alone
+  costs AED 7.5 an order, AED 3,000 on 400 orders.
+- Size the leak: extra code orders 140 - 80 = 60; a 25% code gives
+  away 110 x 0.25 / 0.75 = AED 36.7 an order, so AED 2,200 of
+  discount, before asking how many would have paid full price.
+- Margin impact needs the code's depth and the cost of goods:
+  "Not known" until the merchandising owner gives them.
+- The code is a business issue for the merchandising owner to cap,
+  not a channel win.
+
 ## Triage order when a result looks odd
 1. Data quality ([checks](data-quality-checks.md)).
 2. Time window and lag.

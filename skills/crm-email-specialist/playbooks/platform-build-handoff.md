@@ -15,12 +15,12 @@ go-live checklists.
 - It can read artifacts, search and read public pages, look at the
   client's own site with `site_look`, and send a signed campaign to
   named customers with `message_send` (consent read per customer, one
-  send per key; a one-off send waits for a person).
+  send per key; a one-off send waits for the client's release).
 - It has no connector to a CRM or email platform and no DM tool. It
   does not log in. "Build in draft inside the client's platform" in
   the pack's rules means: where the app gives a seat or a connector at
-  the client's switch level, otherwise a person does it from the spec.
-- So the build sheet reaches the platform by a person's hands. Three
+  the client's switch level, otherwise a measured check does it from the spec.
+- So the build sheet reaches the platform by the operator's hands. Three
   routes, in order of preference:
   1. The client's own operator, working from the spec, with the agent
      answering questions and reading evidence.
@@ -43,7 +43,7 @@ go-live checklists.
    clicks, since screens move. Platform detail:
    [Klaviyo and Mailchimp](../frameworks/platform-klaviyo-mailchimp.md),
    [Braze and MoEngage](../frameworks/platform-braze-moengage.md),
-   [CRM platforms](../frameworks/crm-platforms-gulf.md),
+   [CRM platforms](../frameworks/crm-platforms-uae.md),
    [DM funnels](dm-funnels.md).
 3. Version it: spec id, date, signed artifact version. A change after
    hand-over is a new version and a new line on the change log.
@@ -62,8 +62,8 @@ go-live checklists.
    UTMs correct; Arabic reads right to left; tokens render with empty
    values; unsubscribe works in one step; the one-click header is
    present on marketing mail. Done when each seed shows pass.
-8. Go-live is a person's release unless a standing release covers it
-   ([flow go-live](../checklists/flow-go-live.md)). First 10
+8. Go-live is the client's release (LEDGER 4a) unless a standing release covers
+   it ([flow go-live](../checklists/flow-go-live.md)). First 10
    enrolments and the first hour are watched; the pause owner is named.
 9. After a week, a second read: counts in the platform against the
    CRM and the store; the numbers must agree within 2 per cent
@@ -93,5 +93,5 @@ started; first-10 check scheduled.
 - Two people editing a live flow; one operator owns edits.
 - Operator seats left active after the work.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice. On a matter of law the system
+leaves the claim out until the client's lawyer answers in writing.

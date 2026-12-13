@@ -9,7 +9,7 @@ line marked `[ ]` is a note: advice that never holds the document.
 Run on reply templates and drafted replies.
 
 - [ ] The customer's message is summarised in one line, and doubtful
-      dialect or sarcasm is marked "person to confirm".
+      dialect or sarcasm is marked "automated check".
 - [ ] The reply uses the customer's language, the sheet's register for
       the channel and the customer's warmth, and offers the other
       language in one line.

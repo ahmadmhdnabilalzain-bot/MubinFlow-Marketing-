@@ -52,7 +52,7 @@ Recheck on the day you work.
 - Weekly: check updates; apply security and minor ones on staging, test
   forms and tracking, then live (Tier 1 inside a mandate, see
   [auto-fix limits](../frameworks/auto-fix-limits.md) if staged).
-- Monthly: major updates on staging, full QA, prepared for a person's
+- Monthly: major updates on staging, full QA, prepared for the client's
   release out of hours.
 - Quarterly: remove unused plugins, audit users, restore test.
 
