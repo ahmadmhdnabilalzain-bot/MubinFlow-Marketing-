@@ -134,6 +134,8 @@ For any site or page, in this order:
 - [Hero first](playbooks/hero-first.md): read to build the first screen.
 - [Eight widths](playbooks/eight-widths.md): read when a page is
   built, before it is filtered or handed on.
+- [Tracking build](../measurement/playbooks/gtm-ga4-build.md): read for
+  the data layer, GTM, consent mode or a server container.
 - [Never ship, may bend](frameworks/never-ship-may-bend.md): read
   after something is rendered, never before; read "The written
   record" at once for any build with a stated risk.

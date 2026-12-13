@@ -1,0 +1,95 @@
+# Playbook: test platforms and the statistics they use
+
+Verified: 2026-12-13
+
+## Trigger
+
+Setting up, running or reading an A/B test on any platform. Read
+[CRO tool build](cro-tool-build.md) first. Low-traffic cases:
+[low-traffic pages](low-traffic-pages.md). Plan shape:
+[experiment plan](experiment-plan.md).
+
+## Inputs
+
+Baseline rate, traffic per week, the primary metric, the smallest
+change worth acting on, run length, and who may stop the test.
+
+## 1. Choose the engine
+
+- Decision rule: Bayesian engines report chance to win and a
+  distribution; frequentist engines report p-values and intervals
+  [S4206]. GrowthBook defaults to Bayesian with an uninformative
+  prior [S4206]; both exist [S4206].
+- Default: frequentist with sequential testing when the client wants
+  a stop-when-significant rule; Bayesian when a decision under
+  uncertainty (ship if chance to win is high and risk is low) fits.
+- Trap: reading chance to win as proof; with an uninformative prior
+  and few visits it moves a lot.
+
+## 2. Peeking and sequential testing
+
+- Peeking: checking a fixed-horizon test early and stopping at the
+  first significant look raises false positives [S4207].
+- Sequential testing lets you look as often as you like while keeping
+  false positives under alpha; it has a tuning parameter and costs
+  power compared with one look at the end [S4207].
+- Decision rule: fixed horizon, no early stop, or sequential on. Say
+  which in the plan before launch.
+- Trap: a "run for two weeks" plan that stops on day 5 because the
+  graph is green.
+
+## 3. Variance reduction
+
+- CUPED uses pre-experiment data to cut variance; reported gains are
+  about 40 percent on some Netflix metrics and about 20 percent
+  extra traffic equivalent for one Microsoft team [S4208].
+- Decision rule: use it where the same visitors have history (logged-in
+  users, repeat customers). Most UAE small sites have no such history.
+- Default: off for anonymous traffic.
+- Trap: enabling it for a site with 95 percent new visitors.
+
+## 4. Sample size and run length
+
+- Decision rule: compute the visits per arm from baseline, the
+  smallest effect worth acting on, alpha 5 percent and power 80
+  percent [judgment]. Round up to whole weeks so each weekday is seen
+  equally. UAE: avoid Ramadan, Eid and White Friday weeks as the only
+  weeks in the test, or run across a full cycle and say so.
+- Depart when: the sample size needs more than 8 weeks; use a bigger
+  change, a bolder test, or a before and after read marked as such.
+- Trap: a 2 percent lift target on 600 visits a month.
+
+## 5. Sample ratio and checks
+
+- Check the split before reading results: if arms differ from the
+  planned ratio by more than chance (chi-square test) [judgment],
+  stop; the assignment or tracking is broken.
+- Default: A/A for two weeks on a new platform or a new site.
+- Trap: a redirect test that loses mobile visitors from one arm.
+
+## 6. Metrics and guardrails
+
+- One primary metric tied to money or a booked action; two or three
+  guardrails (bounce, speed, refund or no-show rate).
+- Count leads that are real: chat starts answered, calls longer than
+  a minute ([conversion counting](../frameworks/conversion-counting.md)).
+- Trap: optimising form submits while the sales team rejects half.
+
+## 7. Platform notes
+
+- Server-side or edge tests avoid flicker; client-side tests need an
+  anti-flicker plan and a speed check [judgment].
+- SEO: a split test must not hide content from Google; see
+  [SEO split tests](../frameworks/seo-split-tests.md).
+- Platform feature lists change; confirm the current page before
+  quoting one [unverified].
+
+## Quality gate
+
+`check-cro-tooling.mjs` blocks a test with no sample size, a stop on
+first look without sequential testing, or a run under one full week.
+
+## Hand-off
+
+Plan with horizon, engine, sample, guardrails; later the readout with
+the split check and the decision rule applied.

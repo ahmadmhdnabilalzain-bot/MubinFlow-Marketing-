@@ -1478,3 +1478,506 @@
 - retrieved: 2026-12-13
 - tier: P
 - supports: click-through window 1 to 30, 60 or 90 days by conversion source
+
+## S4101
+- title: Data retention
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/7667196
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: user and event retention 2 or 14 months standard, 26 to 50 months
+  360 only; two months always for age, gender, interest; retention
+  affects explorations and funnels only; 24 hour revert; Large and
+  XL properties limited to 2 months
+## S4102
+- title: About key events
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267568
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: any event can be a key event; Google Ads conversions created from
+  key events; Ads conversions not in standard reports
+## S4103
+- title: Enhanced measurement events
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9216061
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: options page_view, scroll at 90 percent, click outbound,
+  view_search_results params q s search query keyword, video events
+  for YouTube with JS API, file_download; Editor role needed
+## S4104
+- title: Select attribution settings
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10597962
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: reporting attribution model, channels that can receive credit, key
+  event lookback window 30 or 7 days for acquisition events, 90
+  default and 30 or 60 for others; first click, linear, time decay,
+  position based gone since November 2023
+## S4105
+- title: Reporting identity
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10976610
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: blended, observed and device based options; Editor role; the
+  option does not change collection and can be switched without
+  permanent effect
+## S4106
+- title: About data thresholds
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9383630
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: thresholds are system defined and cannot be adjusted; applied to
+  demographics and search queries; wider date range or BigQuery
+  export reduce them
+## S4107
+- title: BigQuery Export
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9358801
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: daily export up to 1 million events a day on standard properties,
+  streaming no volume limit, 0.05 dollars a gigabyte, streaming
+  excludes new user and session traffic source data, cannot re-
+  export, Google signals data not exported
+## S4108
+- title: Data filters
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/13296761
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: filters are permanent and never reach BigQuery; types developer,
+  internal, hostname; include filters unioned first then exclude
+  filters
+## S4109
+- title: Filter out internal traffic
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10104470
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: traffic_type parameter set by IP rule, up to 10 data filters per
+  property, web only, Editor role, CIDR ranges
+## S4110
+- title: Event collection limits
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267744
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 40 character event and parameter names, 25 parameters per event,
+  100 character values with page_title 300, page_referrer 420,
+  page_location 1000, 25 user properties, 500 distinct events per
+  app user, no limit for web, 256 character User-ID
+## S4111
+- title: Configuration limits
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12229528
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 100 audiences, 30 key events, 25 user and 50 event custom
+  dimensions, 50 custom metrics, 400 Ads links, 10 million events
+  per exploration query, 100,000 rows per export
+## S4112
+- title: Set up cross-domain measurement
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10071811
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: same G- ID on every domain, domains list in tag settings with OR
+  logic, _gl linker parameter on links and forms, outbound click
+  events suppressed for listed domains
+## S4113
+- title: Identify unwanted referrals
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10327750
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: ignore_referrer parameter, up to 50 unwanted referrals per stream,
+  automatic self-referral detection, last non-direct click means
+  earlier referral still holds
+## S4114
+- title: Sessions
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9191807
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 30 minute timeout default, adjustable per web stream with engaged-
+  session timer, session_id is a timestamp in seconds, Measurement
+  Protocol events do not carry session id automatically
+## S4115
+- title: Google signals
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9445345
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: enables demographics and cross-device for users with Ads
+  Personalization, 26 month cap, regional switches, not exported to
+  BigQuery
+## S4116
+- title: Attribution reports and models
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10596866
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: three models: data-driven, paid and organic last click, Google
+  paid channels last click; direct visits get no credit unless the
+  whole path is direct
+## S4117
+- title: Behavioural modelling
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/11161109
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 1,000 events a day with analytics_storage denied for 7 days and
+  1,000 daily users granted on 7 of previous 28 days; eligibility
+  not guaranteed; selectable under blended identity
+## S4118
+- title: Audiences
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267572
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 100 audiences standard, 400 for 360, 500 character condition
+  limit, membership duration up to 540 days
+## S4119
+- title: About custom dimensions and metrics
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/14240153
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: limits standard: user 25, event 50, item 10, custom metrics 50,
+  calculated metrics 5
+## S4120
+- title: Consent mode overview
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9976101
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: cookieless pings when denied, modelling fills gaps, tags with
+  built-in consent checks, default state per region, load tags in
+  all cases for advanced mode
+## S4121
+- title: Tag Manager consent configuration
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/10718549
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Consent Initialization trigger fires before all others, additional
+  consent checks per tag, consent overview in container settings,
+  consent types
+## S4122
+- title: Consent mode v2 parameters
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/13695607
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: ad_user_data and ad_personalization added; conflicting values
+  disable personalisation; CMP update
+## S4123
+- title: Manage consent settings with gtag
+- publisher: Google Tag Platform
+- url: https://developers.google.com/tag-platform/security/guides/consent
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: default before config, wait_for_update in milliseconds, region
+  scoping, url_passthrough, ads_data_redaction,
+  setDefaultConsentState and updateConsentState templates APIs
+## S4124
+- title: Consent mode concepts
+- publisher: Google Tag Platform
+- url: https://developers.google.com/tag-platform/security/concepts/consent-mode
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: basic mode blocks tags until choice and sends nothing; advanced
+  loads tags with denied default and sends cookieless pings
+## S4125
+- title: Environments
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/6311518
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Live environment default, custom environments, environment
+  snippet, shareable preview link, enable debugging by default
+## S4126
+- title: Preview and debug
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/6107056
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Tag Assistant connects to the draft workspace, debug signal in
+  URL, only the browser that started preview sees the debug
+  interface, preview an older version
+## S4127
+- title: Publishing, versions and approvals
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/6107163
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: version is a snapshot, publish and create version, revert by
+  publishing an earlier version, approvals in 360
+## S4128
+- title: Page view triggers
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/7679319
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: order of precedence consent initialization, initialization, page
+  view, DOM ready, window loaded
+## S4129
+- title: Workspaces
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/7059647
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: default workspace plus 2 more on regular accounts, unlimited in
+  360, conflict resolution
+## S4130
+- title: User permissions
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/6107011
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: account level view or administer, container level read, edit,
+  approve, publish; keep at least 2 administrators; the
+  organisation, not the agency, should own the account
+## S4131
+- title: Set up GA4 with the Google tag in Tag Manager
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/9442095
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: one Google tag per site with a Tag ID, Google Analytics
+  destination tag, settings in one place
+## S4132
+- title: Introduction to server-side tagging
+- publisher: Google Tag Platform
+- url: https://developers.google.com/tag-platform/tag-manager/server-side/intro
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: server container runs on a server you control, clients claim
+  requests by priority and make events, GA4 and Measurement Protocol
+  clients included
+## S4133
+- title: Cloud Run setup guide
+- publisher: Google Tag Platform
+- url: https://developers.google.com/tag-platform/tag-manager/server-side/cloud-run-setup-guide
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: about 45 dollars a month per server at 1 vCPU and 0.5 GB, preview
+  server plus tagging server, minimum 2 instances recommended, 2 to
+  10 servers handle 35 to 350 requests a second
+## S4134
+- title: Manual setup guide
+- publisher: Google Tag Platform
+- url: https://developers.google.com/tag-platform/tag-manager/server-side/manual-setup-guide
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Docker image, preview server and tagging cluster provisioned
+  separately, service account roles for BigQuery and Firestore
+## S4135
+- title: Server-side tagging overview and domain
+- publisher: Google Tag Platform
+- url: https://developers.google.com/tag-platform/tag-manager/server-side/overview
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: map a subdomain of your site to the tagging server so it can set
+  HttpOnly cookies; default run.app URL
+## S4136
+- title: Measurement Protocol overview
+- publisher: Google Analytics Developers
+- url: https://developers.google.com/analytics/devguides/collection/protocol/ga4
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: augments gtag, GTM or Firebase collection, joins by client_id,
+  session_id within 24 hours, device defaults desktop for web,
+  partial reporting when used alone
+## S4137
+- title: Measurement Protocol sending events
+- publisher: Google Analytics Developers
+- url: https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: measurement_id and api_secret in URL, client_id in body,
+  timestamp_micros, session_id and engagement_time_msec
+## S4138
+- title: DebugView
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/7201382
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: debug mode via Tag Assistant or debug_mode true in config, shows
+  events and user properties live
+## S4139
+- title: Access and data-restriction management
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9305587
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: roles administrator, editor, marketer, analyst, viewer; editor
+  cannot manage users
+## S4140
+- title: Set up enhanced conversions for web
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13258081
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: three methods: automatic detection, CSS or JavaScript variables,
+  code snippet; email preferred, address needs name, postal code and
+  country; hashed first-party data
+## S4141
+- title: Data freshness
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/11198161
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: realtime minutes, standard intraday 2 to 6 hours, processing 24 to
+  48 hours
+## S4142
+- title: The data layer
+- publisher: Google Tag Platform
+- url: https://developers.google.com/tag-platform/tag-manager/datalayer
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: dataLayer array created before the container snippet, event key
+  triggers, gtm object with uniqueEventId
+## S4143
+- title: Tag sequencing
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/6238868
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: setup and cleanup tags, option not to fire primary tag if setup
+  fails, web containers only
+## S4144
+- title: Ecommerce measurement
+- publisher: Google Analytics Developers
+- url: https://developers.google.com/analytics/devguides/collection/ga4/ecommerce
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: currency required with value, items array up to 200 elements,
+  item_id or item_name required, up to 27 custom item parameters,
+  quantity defaults to 1
+## S4145
+- title: User-ID
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9213390
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: own persistent IDs for signed-in users, IDs must be unique per
+  person, sent consistently at login
+## S4146
+- title: Data streams, properties and accounts
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9303323
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 100 accounts, 2,000 properties per account, property per logical
+  app or site, streams per touchpoint
+## S4147
+- title: Create a property
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9304153
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: time zone and currency chosen at creation, time zone change
+  affects data going forward only and gives a flat spot or spike,
+  avoid changing more than once a day
+## S4148
+- title: Default channel group
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9756891
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: default channel groups cannot be edited, custom channel groups
+  available, session, first user and event-scoped variants
+## S4149
+- title: Link Google Ads and Google Analytics
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9379420
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: link enables shared conversions and audiences; 400 Ads links per
+  property; one manager account link possible
+
+## S4151
+- title: Custom variables in Tag Manager
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/7683362
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: user-defined types include Custom JavaScript, Data Layer,
+  Auto-event, Constant, Custom event, Lookup Table, RegEx Table
+
+## S4152
+- title: BigQuery Export schema
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/7029846
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: events_YYYYMMDD daily and events_intraday_YYYYMMDD tables,
+  daily tables updated for up to 3 days for late events, user_pseudo_id,
+  repeated event_params and items records, microsecond UTC timestamps
+
+## S4153
+- title: Set up BigQuery Export
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9823238
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Editor role on the property and OWNER on the Cloud project
+  to link; project and dataset steps; delete a link; limits and billing

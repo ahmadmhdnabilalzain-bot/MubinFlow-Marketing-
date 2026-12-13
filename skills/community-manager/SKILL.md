@@ -244,7 +244,7 @@ Specialist.
 - [Tools](tools.md): read for inboxes, filters and what each lets a program do.
 - [Sources](sources.md): read to check where a fact came from.
 
-Shared packs: [UAE market](../uae-market/SKILL.md) for people, culture and
-the calendar; [compliance](../compliance/SKILL.md) for law, consent and
-platform policy; [measurement](../measurement/SKILL.md) for metric
-definitions.
+Shared packs: [UAE market](../uae-market/SKILL.md) for culture, calendar;
+[compliance](../compliance/SKILL.md) for law, consent, platform policy;
+[measurement](../measurement/SKILL.md) for metrics; [Zernio](../zernio/SKILL.md)
+for the access the agency holds and what the route cannot do.

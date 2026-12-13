@@ -125,6 +125,7 @@ Creative Director. Paid amplification: PPC Specialist.
   to pack the zip.
 - [Scheduling service](playbooks/scheduling-service.md): read when a
   client asks the agency to post its content; posting rights only.
+- [Zernio](../zernio/SKILL.md): read before connecting or queueing posts.
 - [Sign-off workflow](playbooks/signoff-workflow.md): read before going live.
 - [Community management](playbooks/community-management.md): read to moderate.
 - [Inbox and DMs](playbooks/inbox-and-dms.md): read for messages.

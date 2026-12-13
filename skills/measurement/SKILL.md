@@ -198,6 +198,18 @@ partial period). Estimates carry a range. Modelled values are labelled.
 - [Event limits in GA4](event-limits.md): read when naming events,
   checking case, length or count limits, or auditing near-duplicate
   event names.
+- [GA4 and GTM build playbook](playbooks/gtm-ga4-build.md): read to
+  build or audit tracking from brief to hand-in; then run
+  `scripts/check-tracking-plan.mjs` on the plan.
+- [GA4 set-up](ga4-property-setup.md), [data settings](ga4-data-settings.md),
+  [key events](ga4-conversions-audiences.md): read for GA4 Admin.
+- [BigQuery and API](ga4-bigquery-and-api.md): read for the export or
+  server events to GA4.
+- [GTM container](gtm-web-container.md), [consent](gtm-consent-mode.md),
+  [server](gtm-server-side.md), [debugging](gtm-debugging.md): read for
+  any Tag Manager task.
+- [Tracking examples](library/examples/index.md): read for a plan for a
+  clinic, cafe, shop, B2B firm or home service.
 - [Clean rooms and tag gateway](clean-rooms-and-tag-gateway.md): read
   when a clean room or the Google tag gateway is proposed.
 - [Attribution](attribution.md): read when platform and analytics numbers

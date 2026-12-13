@@ -21,6 +21,8 @@ mech and a grey horned creature fight; nine shots in real time. The source's
 author reports checking 12 frames and the track against the prompt:
 every shot is there, in order, with the same two giants throughout.
 
+How it cuts, measured: [cut cues and carry-over](cut-cues-and-carry-over.md).
+
 What makes it good, and how a prompt gets there:
 
 1. **A plan before the shots.** Title, a one-line setting, then the format

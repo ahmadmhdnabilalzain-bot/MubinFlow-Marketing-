@@ -143,12 +143,9 @@ Playbooks:
   "change order" too.
 - [Deliver the film](playbooks/deliver-the-film.md): read to deliver.
 - [Drive the edit suite](playbooks/drive-the-edit-suite.md): `edit_look`,
-  `edit_try`, `edit_render`.
-- [Creator style](playbooks/cut-creator-style.md): read for a UGC look.
-- [Hand over to a person](playbooks/hand-over-to-a-person.md): optional
-  route, for a cut sent to an editing application.
-- [Auto captions](playbooks/auto-captions.md): read for speech to timed
-  words; "just type them", "is auto-caption worth it".
+  `edit_try`, `edit_render`; [creator style](playbooks/cut-creator-style.md).
+- [Hand over to a person](playbooks/hand-over-to-a-person.md): an edit app.
+- [Auto captions](playbooks/auto-captions.md): speech to timed words.
 - [Keep generated sources](playbooks/keep-generated-sources.md): read when
   someone wants the generated clips deleted; for "storage", "GiB",
   "budget halved" too.
@@ -167,13 +164,14 @@ Playbooks:
 - [AI-assisted post](playbooks/ai-assisted-post.md): read when an AI tool
   made part of the cut.
 - [Cut a trailer](playbooks/cut-a-trailer.md): read for a trailer or teaser.
+- [Cut an action sequence](playbooks/cut-an-action-sequence.md): a fight,
+  crash or chase; "cut on action", "dust", "far and near", "empty frame".
 - [Clean frames, shot request](playbooks/clean-frames-and-shot-request.md):
   read when clips give too few frames.
 - [Fix a live film](playbooks/fix-a-live-film.md): a released film's fault.
 - [Sacred script in frame](playbooks/sacred-script-in-frame.md): lettering
   that may be a verse or a holy name.
-- [Cut a recitation](playbooks/cut-a-recitation.md): read for a poem or a
-  long spoken text.
+- [Cut a recitation](playbooks/cut-a-recitation.md): a poem or long text.
 - [Split a two-language brief](playbooks/split-a-two-language-brief.md):
   read when two briefs disagree.
 - [Batch from a template](playbooks/batch-from-a-template.md): many files.
@@ -204,6 +202,7 @@ Frameworks:
 - [After Effects, CapCut](frameworks/after-effects-and-capcut-routes.md):
   read for motion graphics or a CapCut source.
 - [Trailer structure](frameworks/trailer-structure.md): read for acts, pace.
+- [Action cut rules](frameworks/action-cut-rules.md): six rules for action.
 - [Cinema master route](frameworks/cinema-master-route.md): cinema only.
 - Ask another role: [trailer sound](frameworks/trailer-sound-request.md),
   [effects](frameworks/effects-request.md),
@@ -226,6 +225,7 @@ Templates, checklists, examples:
   [roastery video](examples/rimal-video-deliverable.md),
   [clinic](examples/sahaab-video-deliverable.md),
   [trailer](examples/najd-trailer-cut.md),
+  [reference film](examples/reference-the-fall-cut.md),
   [live fix](examples/rahaal-live-fix.md),
   [recitation](examples/sidr-recitation-cut.md),
   [split](examples/zayna-split-brief.md), [batch](examples/wahat-batch-plan.md).

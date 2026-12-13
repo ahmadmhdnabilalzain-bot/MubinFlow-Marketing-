@@ -4468,3 +4468,67 @@ The owner's words are in
   FFmpeg beside it the agents must do all of it professionally. If a
   creator posts a different such video every day, the agents can.
   How is the lead's call.
+
+### 4gv. The web developer at the top of creative web (owner, 13 Dec)
+
+- **Owner**: the agent who designs and builds websites must be the
+  best website designer there is: 3D sites (a restaurant menu that
+  rotates and reveals each dish, a configurable virtual workshop for
+  bikes and cars, the tech sites now trending), not templates or
+  plain static pages. UAE visitors have fast 5G and fibre and strong
+  phones, laptops and browsers (Chrome, Edge), so rich sites are
+  fine. The agency's own site is the first impression: if it is
+  ordinary, no client will trust the agency to build theirs.
+- **Lead's reading (technical)**:
+  - Extends 4dv to 4gt's bar. Mastery units bring the web packs to
+    it: real-time 3D (Three.js, React Three Fiber, WebGPU, shaders,
+    glTF from Blender), configurators, motion and scroll (GSAP,
+    smooth scroll, view transitions, Rive and Lottie), and teardowns
+    of the best current sites with the tools each uses.
+  - Fast networks do not lift the speed rules: a 3D site still
+    loads progressively, keeps its interaction quick and has a
+    fallback, because search ranking and conversion depend on it.
+  - The agency's own website stays after the gate (4fj); this is the
+    agent's capability, built now.
+
+### 4gw. Knowledge lives in the repository, every aspect (owner, 13 Dec)
+
+- **Owner**: skills and plugins loaded in a working session do not
+  reach the repository and give the agents nothing. The agents must
+  know what to build from their own packs: the whole range of motion
+  (there are 50 or 60 kinds and more, Remotion, HyperFrames and the
+  rest), smoothness, design, interface and experience, spacing,
+  fonts (free for commercial use, and where each is used), widths and
+  dimensions, how it looks on a phone, every aspect. The owner will
+  not name them one by one.
+- **Lead's reading (technical)**:
+  - A session's installed skills are reading material for a worker
+    at most. Whatever is of value is written into a pack with its
+    source and licence; no pack depends on a session skill or plugin.
+  - The lead finds the gaps, not the owner: a craft map per agent
+    lists every area a top practitioner covers, marks each as held,
+    thin or missing in the pack, and the missing and thin areas
+    become units without waiting to be named.
+  - Design foundations (type and a licensed free-font catalogue,
+    spacing, grids, widths, breakpoints, phone layouts, interface
+    and experience craft) and a named motion catalogue with code run
+    here are built now.
+
+### 4gx. References are ideas; the choice follows the brief (owner, 13 Dec)
+
+- **Owner**: the reference trailer shows how good work can be; it is
+  an idea, not a standard for every video. A cinematic film for a
+  product launch wants a different effect. It always depends on the
+  scenario. Reasoning, logic and the wise choice of what suits what
+  matter most in this company: nothing in marketing is 1 + 1 = 2;
+  what is good for one task may be bad for another.
+- **Lead's reading (technical)**:
+  - No study, technique or worked example in a pack is a default.
+    Each says what it fits and what it does not, and the agent writes
+    why the chosen one fits this brief and why the near alternatives
+    do not.
+  - The reference-film files are reworded to that; every unit now
+    building packs (motion catalogue, Blender genres, web, tools)
+    states fit and misfit for each technique.
+  - Exams ask the selection question: given a brief, which approach
+    and why not the others.
