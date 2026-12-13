@@ -39,6 +39,21 @@ Tracks the status of (does not read): `campaign-build`,
 6. **Launch day: go or no-go call** at an agreed hour, short and
    written: one line per item, go only if no red. The Account Manager
    informs the client.
+   **Choose the hour, not only the day.** Two checks before the hour
+   is fixed: (a) when the audience is awake and reachable in this
+   period (Ramadan: evening and late-night peaks; summer; school
+   days); (b) when the people who watch the first 24 hours are working,
+   with their own reduced Ramadan hours. The go-live hour must satisfy
+   both, or the plan shows the gap and the watch handover (who watches
+   which hours, named, with the time of hand-over). Reason: a launch at
+   the wrong hour spends the first measured hours on an audience that
+   is not there and leaves no one watching. Read
+   [working week](../../uae-market/working-week.md) and
+   [UAE, Ramadan](../uae.md#ramadan). Worked case, outside Ramadan: a
+   school-term campaign for parents set live at 06:00 because the
+   team starts at 07:00 reaches parents before the school run, but the
+   team is not in; move it to 07:30 or name an early watcher, and
+   judge the first count against the hours that were live [judgment].
 7. **Launch hour: production check on the live address.** Staging
    passing is not the live site passing. The web developer's `qa-report`
    and `landing-page-build` are staging evidence; they are not this
