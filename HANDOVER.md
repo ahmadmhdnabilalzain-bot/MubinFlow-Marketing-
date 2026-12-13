@@ -56,6 +56,14 @@ step is done (4fo).
 
 ### Progress since hand-over (newest first)
 
+- **Exams reframed** (owner, 13 December, `LEDGER.md` 4gd): no more
+  hardening; exam 1 re-sit now, then exam 2, then exam 3 as one
+  whole-agency loop on invented client cases. e1-r3 papers are final
+  and five Sonnet sitters are running (pin: main `7a2ffb18`). Open:
+  unit U-free-revision is pushed but not merged; it waits for the
+  owner's choice on how the free revision is costed. U-org-4 (org
+  files agree with the protocol) is running.
+
 - **Step 0 done** (13 December, unit U-4fy-4fz, brief
   `docs/briefs/u-4fy-4fz.md`): plain-word intake, media source per
   piece, derived plan, costing field-work card (shoot = shooter's

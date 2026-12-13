@@ -4159,3 +4159,29 @@ The owner's words are in
   - Money, chat, clocks, warnings, bans and the agent's check before
     payout follow 4gb. No shooter available in time: the next on the
     list; none at all: the market-rate route of 4fz.
+
+### 4gd. The exams are a job interview; finish them fast (owner, 13 Dec)
+
+- **Owner**: an exam is the interview a senior human would sit for
+  the role the agent holds: what it knows and how it uses that
+  knowledge, without searching the web, plus client case scenarios.
+  No more hardening of papers. Finish exam 1 now (the 15 that failed
+  sit e1-r3), check whether they improved and why mistakes happened,
+  fix, then exam 2 straight away, fix, then exam 3. No endless loop.
+- **Owner**: exam 3 is not an individual test. It proves the company
+  works as a team: one whole loop, as in a real company, with back and
+  forth messages, approvals and who is responsible for what. A
+  request for approval is answered and resolved, never left to time
+  out or be rejected for want of a reply. The costing agent records
+  everything as it happens: the money spent (for example on model
+  calls), which agent generates, which model, how many shots. The
+  manager checks the result is sufficient. Every piece of content is
+  made to perform (to go viral), not made for its own sake, or no
+  client stays past one month.
+- **Lead's reading (technical)**: the papers already written are used
+  as they stand. Exam 3 becomes a run of the whole agency on invented
+  UAE client cases (mock website, profile, licence, social accounts
+  built by us; no real business), from intake to approved plan,
+  quotation and made content, marked on the output and on the loop
+  (every hand-off and approval resolved, the cost log complete). The
+  written exam 3 items become part of that marking.
