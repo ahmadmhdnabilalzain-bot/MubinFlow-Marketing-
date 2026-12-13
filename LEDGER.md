@@ -4273,3 +4273,21 @@ The owner's words are in
   of the three packages; there is no price negotiation, so a smaller
   budget means the client picks a smaller package. The exam 3 cases
   are re-cut to this shape.
+
+### 4gk. Service list agreed; property not served (owner, 13 Dec)
+
+- **Owner**: the service list is agreed as the lead proposed: UGC
+  content, website design, SEO, logo and brand identity and the
+  business kit each on their own; social media as a package with the
+  ads inside it.
+- **Owner**: clinics, finance, food and education stay. Where one
+  sector document the client attaches at intake (an advertising
+  approval, a permit, a regulator licence) settles the matter, the
+  agency asks for it and carries on.
+- **Owner**: property is not served: no developer, broker, leasing,
+  property-management or holiday-home client, because of the footage,
+  permits and permit QR codes it needs. The dashboard does not offer
+  it, and the agency does not take such work.
+- **Lead's reading (technical)**: "property" means a business whose
+  marketing sells or lets property. Interior design, fit-out,
+  home services and hospitality are not property and stay.
