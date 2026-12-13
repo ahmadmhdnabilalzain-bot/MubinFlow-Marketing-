@@ -43,7 +43,7 @@ go-live checklists.
    clicks, since screens move. Platform detail:
    [Klaviyo and Mailchimp](../frameworks/platform-klaviyo-mailchimp.md),
    [Braze and MoEngage](../frameworks/platform-braze-moengage.md),
-   [CRM platforms](../frameworks/crm-platforms-gulf.md),
+   [CRM platforms](../frameworks/crm-platforms-uae.md),
    [DM funnels](dm-funnels.md).
 3. Version it: spec id, date, signed artifact version. A change after
    hand-over is a new version and a new line on the change log.

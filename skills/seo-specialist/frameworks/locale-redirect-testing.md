@@ -1,11 +1,12 @@
-# Testing country and language redirects from several countries
+# Testing language and location redirects
 
 Verified: 2026-12-13
 
-Use when a site sends visitors to /ae, /sa or a global version by
-location or browser language and someone reports people landing on the
-wrong one, or before such a rule goes live. Site structure choices are
-in [GCC multi-country](gcc-multi-country-seo.md).
+Use when a UAE site sends visitors to the Arabic or English version, or
+to a city or emirate page, by browser language or location, and someone
+reports people landing on the wrong one, or before such a rule goes
+live. A request about a market outside the UAE is outside the agency's
+scope: say so and pass it to the account manager.
 
 ## What Google says that shapes the test
 
@@ -20,53 +21,56 @@ in [GCC multi-country](gcc-multi-country-seo.md).
   to come from a country, the server should treat it as any visitor
   from that country, and robots rules must match in every locale
   [S4101].
-- Google recommends separate URLs per locale with hreflang, and links
-  for people to choose a region or language [S4101][S41].
+- Google recommends separate URLs per language version with hreflang,
+  and links for people to choose a language [S4101][S41].
 
 So the test has two jobs: does a person land correctly, and can a
 crawler reach every version at its own URL.
 
 ## The test matrix
 
-Vantage points: UAE, Saudi Arabia, one other GCC country, one far
-country (for example the UK), and a crawler. Use a real device on a
-local mobile network, or a test service with locations in those
-countries; a plain VPN does not always give a local mobile address
-[judgment]. Done when each vantage point has a log row.
+Vantage points: a UAE mobile network, UAE Wi-Fi, a visitor abroad
+(for example a resident travelling, or a crawler address in the USA),
+and a crawler. Use a real device on a UAE network, or a test service
+with UAE locations; a plain VPN does not always give a local mobile
+address [judgment]. Done when each vantage point has a log row.
 
-For each vantage point, repeat with and without cookies, and with
-language set to Arabic and English:
-1. Open the home page, a product page, and a deep link from search.
+For each vantage point, repeat with and without cookies, and with the
+browser language set to Arabic, English and one other language:
+1. Open the home page, a product or service page, and a deep link from
+   search.
 2. Record the first URL, each redirect hop and its status code, the
    final URL and the page language.
 3. Open the same URL again. Does the rule change the answer
    (cookie, cache)?
 4. Fetch as a crawler (the URL Inspection live test, plus a request
-   with Googlebot's user agent from a US address). Every version must
-   come back at its own URL with status 200.
+   with Googlebot's user agent from a US address). Every language
+   version must come back at its own URL with status 200.
 
 ## Pass lines
 
 - A deep link from search lands on the page asked for, not the home
-  page of the other version.
-- A person in Saudi Arabia is not forced to the UAE version; they are
-  offered a choice or land on the version they asked for.
+  page of the other language.
+- An Arabic reader is not forced to the English version, or the
+  reverse; they are offered a choice or land on the version asked for.
 - No redirect loop; no more than one hop.
-- The crawler reaches /ae, /sa and the global version without any rule.
-- A visible switcher on every version.
+- The crawler reaches /ar and /en without any rule.
+- A visible language switcher on every page.
 - Redirects set by 302 or by suggestion banner; permanent 301s only
   for retired URLs [judgment].
 - Shared caches key on the full URL, not on a header; test by
   requesting one URL twice with different Accept-Language values.
+- City or emirate pages ([local SEO](../playbooks/local-seo.md)) are
+  reached by links and search, not by a location redirect.
 
 ## Reading failures
 
-- Saudi buyers land on /ae: look first for a rule keyed on language
-  only (Arabic goes to /ae) rather than country; then a cache that
-  stored one answer; then the IP database.
+- Arabic readers land on English: look first for a rule keyed on
+  device or system language rather than the browser's language list;
+  then a cache that stored one answer; then a geo rule.
 - Crawl shows one version only: the rule is applied to Googlebot.
   Remove it for crawlers and rely on hreflang and a banner.
-- Search results show the wrong country page: hreflang pairs, return
+- Search results show the wrong language page: hreflang pairs, return
   links and canonicals ([hreflang](../playbooks/hreflang-pairs.md)).
 
 ## Output

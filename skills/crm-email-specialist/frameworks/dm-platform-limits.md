@@ -77,7 +77,7 @@ platform fact; build to it anyway [judgment].
 - A reply that the person asked for (the guide they commented for) is
   a requested response. A later promotion needs its own recorded
   opt-in; the follower relationship is not one [judgment].
-- Promotional messages go inside 09:00 to 18:00 Gulf time until a
+- Promotional messages go inside 09:00 to 18:00 UAE time until a
   person confirms a wider window (the pack's working rule).
 - Restricted categories and sector claims follow the compliance pack,
   whatever the channel: a clinic's DM is healthcare advertising.

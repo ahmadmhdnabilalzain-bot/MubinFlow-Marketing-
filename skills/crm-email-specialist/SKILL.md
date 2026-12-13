@@ -102,6 +102,8 @@ performance lead has the sign-off request with checks attached.
 
 ## Escalate
 
+- A task that names a market outside the UAE: outside the agency's scope;
+  say so and pass it to the account manager.
 - Legal doubt (consent, SMS hours, health or tax claims): performance
   lead, who involves the account manager; see
   [compliance](../compliance/SKILL.md).
@@ -178,7 +180,7 @@ performance lead has the sign-off request with checks attached.
   read to spec an account, import, flow or automation
 - [Braze and MoEngage](frameworks/platform-braze-moengage.md): read to
   spec an enterprise platform, data centres, caps, API limits
-- [CRM platforms, Gulf](frameworks/crm-platforms-gulf.md): read to pick
+- [CRM platforms, UAE](frameworks/crm-platforms-uae.md): read to pick
   or audit Bitrix24, Zoho, HubSpot or Salesforce, data region, portals
 - [Ad feedback](frameworks/conversions-to-ad-platforms.md): read for CRM to ads
 - [Sales SLA](frameworks/sales-marketing-sla.md): read to agree hand-over

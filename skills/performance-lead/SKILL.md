@@ -76,6 +76,8 @@ and Managing Director ([risk controls](frameworks/risk-controls.md)).
 
 ## Escalate
 
+- A task that names a market outside the UAE: outside the agency's scope;
+  say so and pass it to the account manager.
 - Managing Director: budget above the envelope, an unreachable target,
   a plan failing twice, a dispute. Account Manager: client approvals.
   Analyst: tracking, attribution. Creative Director: fatigue, claims.
@@ -152,8 +154,6 @@ Frameworks:
   when a direct or fixed-rate flight under- or over-delivers
 - [Geo test power](frameworks/geo-test-power.md): read to size a geo test
   when weeks are correlated
-- [Saudi unit economics](frameworks/saudi-unit-economics.md): read when a UAE
-  client opens a Saudi store
 - [Lifetime value and payback](frameworks/ltv-and-payback.md): read when a
   target rests on repeat value or cash payback
 - [Holdouts](frameworks/incrementality-and-holdouts.md): read to sign a paid

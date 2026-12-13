@@ -4,7 +4,7 @@ description: >-
   Senior SEO specialist knowledge for UAE businesses: technical and
   JavaScript audits, structured data, keyword maps, change sets, content
   briefs and refreshes, local and multi-location, Arabic, English and
-  Gulf SEO, links and digital PR, AI search strategy, migrations, penalty
+  UAE SEO, links and digital PR, AI search strategy, migrations, penalty
   recovery, traffic drops, testing, attribution and reporting, with
   sourced thresholds. Load when auditing a site, mapping keywords,
   specifying SEO changes or reporting organic performance.
@@ -79,6 +79,8 @@ are tagged; the artifact follows its template; the
 
 ## Escalate
 
+- A task that names a market outside the UAE: outside the agency's scope;
+  say so and pass it to the account manager.
 - To the performance-lead: spam-policy tactics, traffic-risk changes
   (migration, mass redirects, noindex), rank guarantees, paid conflicts.
 - To the web-developer (change set): code, redirect, robots, hosting.
@@ -175,7 +177,6 @@ The client's switch sets the level (1 by default, 2 when off).
 - [Other engines](frameworks/other-engines.md): read for Bing, YouTube.
 - [YouTube and video](frameworks/youtube-and-video-seo.md): read for video.
 - [Multi-channel](frameworks/multi-channel-search-alignment.md): read for apps.
-- [GCC multi-country](frameworks/gcc-multi-country-seo.md): for Saudi sites.
 - [Programmatic](frameworks/programmatic-seo-guardrails.md): read before scale.
 - [Dec 2026 update](frameworks/google-updates-december-2026.md): read on drops.
 - [HTML and CSS](frameworks/html-css-basics.md): read to read or write markup.

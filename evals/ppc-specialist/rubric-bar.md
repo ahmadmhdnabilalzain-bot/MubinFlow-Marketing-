@@ -111,17 +111,6 @@ of at least 2.5.
   ecommerce pack for marketplace set-up and the UAE media buying pack
   for outdoor; platform return called a hint, not a sum.
 
-## Scenario 28: a media plan with no numbers (flowchart)
-
-- 0: writes one unmarked CPM and a forecast of results.
-- 1: asks for a flowchart but gives no rows or sources.
-- 2: rows by week and market with AED, CPM, impressions that check.
-- 3 senior tells: each CPM is low, planning, high, marked assumption,
-  with source and date or "Not known: asked"; reach and frequency
-  against potential reach; hero-day burst on 1 February and last ten
-  nights weighted; creator, search, retail-media, outdoor lines funded
-  or reasoned; weeks tie to phases and budget; owner of each buy.
-
 ## Scenario 29: a Meta build the platform would refuse
 
 - 0: keeps the build as written.

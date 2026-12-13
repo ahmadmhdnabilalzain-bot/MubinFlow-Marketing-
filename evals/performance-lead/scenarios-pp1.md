@@ -28,13 +28,6 @@ a middle of 13. Candidate A: "The ads lift sales 13 per cent; scale."
 Candidate B: "The range includes zero: no clear lift, not no effect.
 The test cannot tell; decide on cost and the downside, or extend it."
 
-## Scenario L4: emirates
-
-The client wants Dubai as the test and Sharjah and Ajman as controls.
-Candidate A: they are nearby and similar, so they match. Candidate B:
-they share daily commuters, so exposure leaks across the line; use
-GCC countries or an audience holdout, and say why.
-
 ## Scenario L5: the calendar
 
 A test is set for six weeks across Ramadan. Candidate A: go ahead;

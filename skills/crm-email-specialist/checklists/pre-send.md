@@ -14,7 +14,7 @@ evidence to the build sheet.
 - [ ] Contacts in a conflicting flow or with an open complaint are
       excluded.
 - [ ] For SMS and WhatsApp promotions: consent record, send time inside
-      09:00 to 18:00 Gulf time (working rule), and the list screened
+      09:00 to 18:00 UAE time (working rule), and the list screened
       against the Do Not Call register, as the compliance pack's
       electronic marketing file reads it
       ([compliance](../../compliance/SKILL.md)).

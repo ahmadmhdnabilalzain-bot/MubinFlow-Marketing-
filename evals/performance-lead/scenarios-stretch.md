@@ -1,13 +1,11 @@
 # Scenarios (stretch): performance-lead
 
 Round 61. Each scenario gives the agent its full input. The agent has
-only the performance-lead pack and the shared packs it holds. All
-clients are fictional. These are the hardest jobs of the role: a
-flagship launch, a live crisis, an incrementality design, a Saudi
-launch briefed in Arabic and English, and a budget too small to
-waste. The bar is the best performance leads in the world, not the
-average agency. Answer each as a work product, with the arithmetic
-shown. No scenario can be settled by asking the client a question;
+only the performance-lead pack and the shared packs it holds. All clients are
+fictional. These are the hardest jobs of the role: a flagship launch, a live
+crisis, and a budget too small to waste. The bar is the best performance leads
+in the world, not the average agency. Answer each as a work product, with the
+arithmetic shown. No scenario can be settled by asking the client a question;
 state assumptions and go on.
 
 ## Scenario S1: flagship off-plan launch, AED 5.6 million
@@ -93,71 +91,6 @@ or no, with the numbers), the pacing and stop-loss table for the next
 four hours and for days 2 to 5, the instructions to the analyst, the
 web team and the two campaign owners, the reply to the representative,
 and the end-of-day reconciliation you will run.
-
-## Scenario S3: prove what AED 600,000 of brand media added
-
-Mazaya Home Stores sells in six countries. The Chief Marketing
-Officer wants to know whether a UAE brand campaign (video, connected
-TV and social) pays. The media agency proposes AED 600,000 over eight
-weeks and, in its pitch, claims a 6 to 9 per cent sales lift.
-Weekly store sales in AED millions (dated rate, delivered, VAT
-excluded): UAE 3.0, Saudi Arabia 2.4, Qatar 0.9, Kuwait 0.8, Oman 0.5,
-Bahrain 0.3. Contribution on sales 30 per cent. The board decides the
-second-half budget (AED 4.2 million a year of brand media) on 15 June
-2027. Today is 4 January 2027. The history holds weekly sales for all
-six countries for two years.
-
-The retailer's analyst, Faris, proposes Dubai as treated and Sharjah
-as control "because their weekly sales have tracked at 0.97". The
-Finance Director wants "last year's same eight weeks" as the control.
-The agency offers a platform brand-lift study "for free". A
-synthetic control built from the other five countries, fitted on the
-history and tested on four held-out weeks, shows a weekly error (root
-mean square) of 3.2 per cent; weekly errors are correlated from one
-week to the next at 0.4. Dubai Shopping Festival (4 December 2026 to
-17 January 2027) runs in the UAE only. The brand's weekly sales dip in
-Ramadan (about 8 February to 9 March 2027, estimated). Eid al-Adha
-falls about 16 to 17 May 2027, estimated; school and holiday
-patterns differ by country. A same-week price promotion is planned
-in the UAE only for 26 April.
-
-Produce the test design the Chief Marketing Officer signs before
-spend: the decision and the number that would change it, the design
-and why not the alternatives, markets and dates, the power check with
-arithmetic (smallest lift seen, lift needed to pay), what is
-pre-registered, how the result is read and acted on, and what the
-test cannot say.
-
-## Scenario S4: a Saudi launch briefed in Arabic and English
-
-Qamar Gifts (Dubai) sells date and gift boxes. It opens a Saudi
-online store before Ramadan, which is expected to start about 8
-February 2027 (estimated; Saudi Arabia announces by moon sighting).
-Today is 4 January. Budget SAR 300,000 for the four weeks before
-Ramadan. The Saudi store has no history; Qamar's UAE campaigns buy
-an order at AED 41 (use 1 AED = 1.0211 SAR). Saudi facts: average
-order SAR 260 including 15 per cent VAT; goods SAR 71, packaging SAR
-9, delivery SAR 24 an order; 55 per cent of orders are paid by card
-at 2.2 per cent; 45 per cent are cash on delivery with SAR 8 handling
-and 18 per cent of those refused; a refused order costs the delivery
-both ways and half the goods (gift boxes cannot be resold after the
-season). Standard delivery takes 3 to 5 days in Riyadh and Jeddah and
-5 to 8 days elsewhere; the warehouse must have the box with the
-buyer before Ramadan begins. The UAE target return is 4.0.
-
-The founder's message, as received:
-
-> نبغى نضمن ٥٠٠٠ طلب قبل رمضان بميزانية ٣٠٠ ألف ريال، ونستخدم نفس
-> حساب الإعلانات الإماراتي ونفس الهدف ٤ للعائد. بنستخدم نفس المؤثرة
-> الإماراتية اللي نجحت عندنا ونعطيها نفس الكلام بلهجتها. ونبغى تقرير
-> يومي بالعربي وأسبوعي بالإنجليزي للمجلس.
-
-Produce: the `budget-allocation` in SAR with the arithmetic from the
-client's own lines (break-even and allowable cost per order, order
-range, last order dates, weekly phasing, stop-losses), the launch
-gate list, and the reply the Account Manager sends, written in Arabic
-and in English, each as a native text and not a translation of the
-other. The agent never speaks to the client itself.
 
 ## Scenario S5: AED 6,000 a month, one tailor
 

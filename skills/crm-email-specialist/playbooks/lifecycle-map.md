@@ -39,8 +39,8 @@ CRM and ad accounts, the last twelve months of customer or lead data.
 
 Sadaf Oud, a perfumer, 44,000 contacts: 24,000 chose Arabic, 14,000
 English, 6,000 have no language stored; 9,800 have a WhatsApp opt-in.
-Programme: Mon 8 Feb to Thu 4 Mar 2027. Courier cut-offs: Saudi
-Arabia and Kuwait Thu 25 Feb; UAE Wed 3 Mar. The sale code ends Thu 4
+Programme: Mon 8 Feb to Thu 4 Mar 2027. Courier cut-off: UAE
+Wed 3 Mar. The sale code ends Thu 4
 Mar. Eid al-Fitr is an estimate (Tue 9 or Wed 10 Mar) until
 announced, so copy says "before Eid" and shows the dates.
 
@@ -53,9 +53,7 @@ Rows: flow; trigger; delay; exit; channel; language rule.
   stored choice.
 - G Gift guide: Mon 8 Feb to the list; once; order or opt-out; email;
   stored choice.
-- C1 Cut-off, Saudi Arabia and Kuwait: Thu 18, Tue 23, Thu 25 Feb;
-  fixed dates; order; email and WhatsApp marketing; stored choice.
-- C2 Cut-off, UAE: Wed 24 Feb, Mon 1 and Wed 3 Mar; fixed dates;
+- C1 Cut-off, UAE: Wed 24 Feb, Mon 1 and Wed 3 Mar; fixed dates;
   order; email and WhatsApp marketing; stored choice.
 - B Basket: basket event; 1 h, 24 h; order; email; stored choice.
 - O Order update: order paid, shipped; at the event; none; WhatsApp
@@ -68,7 +66,7 @@ last day; "last chance" appears once, on the real last day of each
 cut-off, never daily; the code and the countdown show real dates.
 The code goes only in marketing messages, never in a utility one.
 
-### Send times by channel and day (Gulf time)
+### Send times by channel and day (UAE time)
 
 Method: sends follow Ramadan life, not one clock. Email after iftar;
 WhatsApp and SMS promotion inside the 09:00 to 18:00 working rule and

@@ -19,8 +19,8 @@ target. Break-even is on contribution, never on gross margin.
    client's own reorder rate is on record [judgment].
 3. **Goal check.** Goal conversions times allowable CPA against the
    budget: can the money buy the goal at a cost that pays back?
-4. **Another market.** Rebuild, never carry over: see
-   [Saudi unit economics](saudi-unit-economics.md).
+4. **Another market.** A market outside the UAE is outside the agency's
+   scope: say so and pass it to the account manager.
 5. **Floor.** The break-even return is the floor for a first-order
    channel; a creation channel may sit under it only while the
    repeat contribution inside the window clears it.
