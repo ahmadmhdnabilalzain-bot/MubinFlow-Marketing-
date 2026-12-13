@@ -195,10 +195,14 @@ describe("round 2, 6: the budget fails closed, at the ceiling", () => {
     await askAsClient(r, uid(1));
     return go(r.make());
   };
-  it("runs exactly at the ceiling and not one unit past it", async () => {
+  // two tests, so each walk has its own time and a busy machine does not
+  // make the pair one long test
+  it("runs exactly at the ceiling", async () => {
     const at = await ask(await piece(2_700_000));
     expect(at.walk.ran.some((x: any) => x.artifact === "work-request"))
       .toBe(true);
+  });
+  it("does not run one unit past the ceiling", async () => {
     const over = await ask(await piece(2_700_001));
     expect(over.walk.ran).toEqual([]);
   });
