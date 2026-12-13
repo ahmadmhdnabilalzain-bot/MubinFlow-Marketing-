@@ -42,8 +42,9 @@ What is confirmed on a primary page opened 2026-12-06
   without figures [S110]. Quote no figure.
 
 Reported, not confirmed on a primary page
-- Press reports (September 2025, with one page stamped 29 September
-  2026) say the UAE media authority warned that generating images or
+- Press reports (September 2025, with pages dated 29 or 30 September
+  2026, which differ) [unverified] say the UAE media authority warned that
+  generating images or
   video of national symbols or public figures with AI needs prior
   official approval, and treated breaches as violations of media
   content standards. The reports cite no law number or article and
