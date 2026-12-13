@@ -43,14 +43,20 @@ readers share blind spots: write it down in the plan, never escalate it
 to a person.
 
 ## Price and acceptance
-- The cost sheet is the price base: price = sheet x 5, in AED, no
-  discount, no margin floor, no retention offer.
-- Generated line: unit cost / 0.9 first-pass aim per kept shot, then x 5.
-- One free revision on clear feedback; a rework or new direction is a
-  change order, paid first.
+- Generation and compute: the cost sheet x 5, in AED, no discount, no
+  margin floor, no retention offer (4ch, 4bh). A generated line is unit
+  cost / 0.9 first-pass aim per kept shot, then x 5 (4de).
+- A shoot (a shooter or photographer booked): the shooter's own price
+  lines + 20% (4gc), not x 5.
+  Permits, location fees, ad spend and licences pass through at cost.
+  A service with no set price takes the higher end of three dated UAE
+  sources (4fz).
+- One free revision on clear feedback, on the agency, with no revision
+  line on the quote (4gg); work to avoid revisions. A rework or new
+  direction is a change order, paid first (4ea).
 - Payment in advance and committed spend are final; no cancellation.
 Worked sum and spec-cost: [tools.md](tools.md), "The edit suite and the
-cost sheet".
+cost sheet"; the shoot method: "A shoot".
 
 ## Operating principles
 1. Choose the camera, lens, light and angle for what the shot must mean,
@@ -110,17 +116,24 @@ The owner's automation: plan the piece, then make it.
 - [Price, quote, acceptance](tools.md): read for "price", "quote",
   "cost", "break-even", "cheaper", "payment up front", "cancel",
   "refund", "acceptance rate" (section "The edit suite and the cost
-  sheet").
+  sheet"), and for "shoot", "shooter", "photographer", "extra hour"
+  (section "A shoot").
 - [Plan check](checklists/plan-check.md): read for "clearance log",
-  "rights table", "CSV", and before any plan is sent.
+  "rights table", "CSV", "risk rows", and before any plan is sent.
+- [Private data in media](../compliance/private-data-in-media.md): read
+  for "staff photos", "GPS", "metadata", a supplied photo or clip with
+  a place, a device or a serial in it; the plan strips them first
+  (step 8b of "Write the production plan", below).
 
 Playbooks:
 
 - [Write the production plan](playbooks/write-the-production-plan.md):
   read to write or revise any `production-plan`, a "budget", a "vendor
-  quote" or a "pass-through".
+  quote" or a "pass-through"; supplied photos and clips lose their
+  metadata here.
 - [Plan the deliverables](playbooks/plan-the-deliverables.md): read to
-  list every destination, duration and version.
+  list every destination, duration and version, and to settle the
+  critical path column, the master's size and each row's price basis.
 - [Design coverage](playbooks/design-coverage.md): read to cover a scene.
 - [Dialogue and action coverage](playbooks/dialogue-and-action-coverage.md):
   read for speech, movement and chase scenes.
@@ -133,12 +146,15 @@ Playbooks:
 - [Scope a many-piece brief](playbooks/scope-a-brief-to-the-estimate.md):
   read when a client asks for one hero, cut-downs, bumpers, two languages
   and several screens and says "it's just editing", or asks if it all fits
-  the estimate.
+  the estimate; also when the client names a budget and a rate per edit
+  minute, shot or voice read ("our budget", "at our rates").
 - [QC time and a bounced file](playbooks/qc-time-and-technical-rejection.md):
   read when asked if QC fits before delivery, or when the broadcaster's
   technical check rejects a file and approvals are already given;
   "error found tonight", "re-export all versions", "twelve versions",
-  "deadline in hours".
+  "deadline in hours"; a package of versions (cinema, broadcast bundle)
+  in a QC count, a draft package before the final, and "one shot changed"
+  after approval (segment render).
 - [Review gates for a generated film](playbooks/review-gates.md):
   read when a client wants to approve every shot, or the date allows few
   review rounds; "review every attempt", "how long to review", "second
@@ -147,7 +163,9 @@ Playbooks:
   read when the days are fewer than the steps, "fewer days than hours",
   "can two people do it", someone says "add more people", a shoot permit
   may not arrive in time ("permit may not arrive"), or "the fixer says it
-  is fine".
+  is fine"; also when an answer from outside is later than planned ("no
+  answer yet", "waiting on the broadcaster"): the decision rule and its
+  trigger date.
 - [Clear a track](playbooks/clear-a-track.md): read when a client wants to
   clear a song, a publisher closed, a writer's family says no or an heir
   or rights holder cannot be found.

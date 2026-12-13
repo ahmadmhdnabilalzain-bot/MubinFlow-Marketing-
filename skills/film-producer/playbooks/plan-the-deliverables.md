@@ -46,6 +46,21 @@ Limits: `platform-specs`, delivery ceilings.
    `social-media-manager` (slots). Done when both have confirmed a
    slot for each row or a reason is open in Open items.
 
+10. Add a critical path column to the task file: for each task, the
+    chain it sits on (script, cut, QC, upload) and whether it is on the
+    path. Done when the path is one named chain and each task on it
+    shows its wait.
+11. Decide the master's size and the protected area for the tall crop
+    before any cut-down, in the plan, not as an open question. Done
+    when the master's pixels and the protected area's box are numbers.
+12. Write the price basis of each row (which rule: sheet x 5, shoot
+    + 20%, pass-through) and a source tag on every figure ([S..] or
+    [judgment]); no "to confirm". Done when no row says "to confirm"
+    and no figure lacks a tag.
+13. An in-store screen takes a level set on the screen, never a
+    broadcast loudness figure: write the level and the check. Done when
+    each in-store row names its screen level.
+
 ## Worked case: a foreign row (fictional)
 
 Najd Dates lists a UAE release (16:9 master, 15 s and 6 s cuts, en and
@@ -57,7 +72,8 @@ passed to the `account-manager`", with no count, date or price.
 
 - A destination with no published limit: ask for the master's size and
   length by the nearest placement and mark `[judgment]`; test on the
-  live placement once, in the owner's release step.
+  live placement once, in the release step of LEDGER 4a (the client
+  releases; nothing goes to the owner).
 - Five or more durations: refuse; offer 6, 15 and 30 and say why. A
   campaign that needs five lengths has five pieces.
 - Two destinations whose action zones disagree (a product at the left

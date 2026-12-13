@@ -78,6 +78,14 @@ reader will look for it.
    exclusion rows with cost and action; the five risk themes (late
    vendor, rating, music, an AI fault found late, Ramadan timing); a CSV
    with every comma field quoted, equal field counts, parsed back.
+8b. Strip location and device metadata from every client or staff
+   photo and clip before upload: GPS position, device make and model,
+   serial numbers, owner names. Read what remains with a local probe
+   (`ffprobe` for clips, an image metadata reader for stills), and
+   write "stripped: yes" in that file's rights row, with the date.
+   Done when no supplied file is uploaded with its place or device in
+   it. The law and the consent are in `compliance`
+   (`private-data-in-media.md`); this plan only routes to it.
 9. Say who does what: agent or person, with an owner for each task.
 10. Score the plan on the sheet of the `video-production` pack
     (`plan-scoring.md`) with evidence for each line. Done when the average
