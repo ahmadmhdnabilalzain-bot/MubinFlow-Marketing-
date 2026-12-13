@@ -3956,7 +3956,7 @@ The owner's words are in
   the owner nothing already answered, tells the owner, and gives one
   prompt to paste.
 
-### 4fx. Costing is built from the production plan, not from a test (owner, 2026-12-13)
+### 4fx. Costing from the production plan, not a test (owner, 2026-12-13)
 
 - **Owner**: exact costing is a structure, not a test spend. The
   intake asks everything the cost depends on: platforms, sizes, the
@@ -3973,3 +3973,22 @@ The owner's words are in
   read that day, plus the paid attempts per step and the one free
   revision the funding rule reserves. Every figure is then an upper
   bound the agency controls. The measured run of 4fu is dropped.
+
+### 4fy. The intake agent leads clients who are not marketers (owner, 13 Dec)
+
+- **Owner**: most clients are not marketing experts. Asked "motion
+  graphics, carousels or static pictures?", many will not answer
+  usefully. The agency's expertise fills the gap: the agent suggests,
+  and the three packages are tailored to what is best for the
+  client, unless the client clearly asked for something specific. The
+  intake agent must be extremely smart at drawing out the inquiry.
+- **Lead's reading (technical)**: the intake asks about the business,
+  its goals, customers, offer and budget comfort in plain words. It
+  never needs the client to know marketing formats. It derives
+  platforms, formats, sizes and the mix itself, says what it chose
+  and why in one plain line, and lets the client correct it. A
+  client's explicit request wins over the agent's choice. "I don't
+  know" is a normal answer: the agent gives the recommended choice,
+  never a re-ask in jargon. The plan the agent chose is what is
+  costed (4fx). The exams test this: a vague or wrong answer from the
+  client must lead to a sound package, not a stall.
