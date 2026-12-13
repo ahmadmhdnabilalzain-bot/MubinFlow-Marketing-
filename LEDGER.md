@@ -4185,3 +4185,10 @@ The owner's words are in
   quotation and made content, marked on the output and on the loop
   (every hand-off and approval resolved, the cost log complete). The
   written exam 3 items become part of that marking.
+
+### 4ge. No Opus sub-sessions (owner, 13 Dec)
+
+- **Owner**: no more Opus for sub-sessions. The exams are written.
+  Every worker is Sonnet or Haiku. Only the lead uses Opus, as leader
+  and reviewer who assigns the tasks. This replaces the Opus writers
+  and repairers of 4fn.
