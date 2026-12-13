@@ -13,6 +13,9 @@ A viewer may have the sound off, so the piece must carry its message
 without it. Captions alone do not do that: the picture, the titles and the
 order of beats must carry it. Procedure; done when every step has its
 evidence.
+Who "the muted viewer" is: an automated read of sampled frames
+(`viewer-frames`), never a person. No one is asked to watch the piece. Its
+report names frame ids and the item it covers (inputs.md).
 1. **List what the sound carries.** From the transcript, list every claim,
    number, name, price, offer and call to action. Done when the list is
    complete.
@@ -39,10 +42,24 @@ evidence.
    reading time of the longest text; a text that cannot be read in its
    shot lengthens the shot, not shrinks the font.
 8. **Mute test.** Write the piece's message as the muted viewer would
-   take it: from text and frames alone. If it differs from the story
-   sentence, return the cut with notes (feedback-notes.md).
+   take it: from text and frames alone, read by `viewer-frames` on frames
+   sampled at the hook, each title change and the end. If it differs from
+   the story sentence, return the cut with notes (feedback-notes.md).
+9. **Element timing (mandatory).** The legal line, the price, the name and
+   the call to action each stay on screen for their full reading time
+   while muted. Compute each element's reading time first
+   (rhythm-by-format.md), then write the sum element by element against
+   the piece length, with the in and out timecodes of each. Elements share
+   a frame range only if read one after another or in separate zones, each
+   still with its full time. If the sum does not fit, shorten the element
+   (never the claim's meaning) or lengthen the piece, and log the change.
+   Never carry a mandatory element by voice alone. Done when every
+   element has a measured on-screen time at or above its reading time,
+   from the title sheet timings and the sampled frames; a missing timing is
+   `not checked`, never `pass`.
 Failure modes: captions only (no hook in text); numbers spoken but not
-shown; effects that explain a joke.
+shown; effects that explain a joke; a mandatory element on screen for less
+than its reading time; asking a person to watch the muted piece.
 
 ## Hook and opening variants for a test
 

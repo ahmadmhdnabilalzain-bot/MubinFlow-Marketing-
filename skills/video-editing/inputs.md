@@ -28,13 +28,15 @@ those two only.
 - Where a measured input and the viewer disagree, the measurement wins
   and the disagreement is written in the check report.
 - `viewer-or-check` is defined here once: the item is confirmed by the
-  viewer's report when one is given and sure, otherwise held for
-  machine check. "Sure" means at or above the confidence threshold the host
-  sets for the viewer; below it the item is held. Elsewhere in the pack
-  the marker points back here. The check report's statuses are `pass`,
-  `fail`, `not checked: <input>`, `viewer confirmed`, `held for
-  machine check`, `automated check` and `not applicable: <reason>` (the reason
-  stated and itself checked from an input, final-check.md).
+  viewer's report when one is given and sure, otherwise held for machine
+  check. The viewer is `viewer-frames`, an automated read of sampled frames
+  reporting frame ids; never a person. "Sure" means at or above the confidence
+  threshold the host sets for the viewer; below it the item is held. Elsewhere
+  in the pack the marker points back here. The check report's statuses are
+  `pass`, `fail`, `not checked: <input>`, `viewer confirmed`,
+  `held for machine check`, `automated check` and
+  `not applicable: <reason>` (the reason stated and itself checked from an
+  input, final-check.md).
 - The viewer cannot close an item that is `not checked` for an input
   that could have measured it (flashing, loudness, mono fold-down): the
   measurement must exist.
