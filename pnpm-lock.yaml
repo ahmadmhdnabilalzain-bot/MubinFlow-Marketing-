@@ -29,6 +29,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@napi-rs/canvas':
+        specifier: 1.2.1
+        version: 1.2.1
       '@payroll/contract':
         specifier: workspace:*
         version: link:../../packages/contract
@@ -62,6 +65,12 @@ importers:
       clsx:
         specifier: 2.1.1
         version: 2.1.1
+      fontkit:
+        specifier: 2.0.4
+        version: 2.0.4
+      harfbuzzjs:
+        specifier: 1.6.4
+        version: 1.6.4
       lucide-react:
         specifier: 1.88.0
         version: 1.88.0(@types/react@19.3.3)(react@19.3.1)
@@ -71,6 +80,15 @@ importers:
       next-intl:
         specifier: 4.16.3
         version: 4.16.3(@swc/helpers@0.5.24)(@types/react@19.3.3)(next@16.5.0(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+      opentype.js:
+        specifier: 2.0.1
+        version: 2.0.1
+      paper:
+        specifier: 0.17.0
+        version: 0.17.0
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
       react:
         specifier: 19.3.1
         version: 19.3.1

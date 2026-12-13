@@ -10,6 +10,11 @@ const config: NextConfig = {
   ...(basePath ? { basePath } : {}),
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
   poweredByHeader: false,
+  // Native addons cannot be bundled; Node loads them as they are.
+  serverExternalPackages: [
+    "@napi-rs/canvas", "paper", "harfbuzzjs", "fontkit", "opentype.js",
+    "playwright-core",
+  ],
   agentRules: false,
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
   async headers() {
