@@ -2149,3 +2149,287 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-13
 - tier: P
 - supports: 4.5:1 text, 3:1 large text (18 point, 14 point bold)
+## S500
+- title: GLTFLoader (three.js documentation)
+- publisher: three.js
+- url: https://threejs.org/docs/pages/GLTFLoader.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: setDRACOLoader, setKTX2Loader and setMeshoptDecoder are required
+  for each compressed form
+## S501
+- title: KTX2Loader (three.js documentation)
+- publisher: three.js
+- url: https://threejs.org/docs/pages/KTX2Loader.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: detectSupport must be called with the renderer before loading
+## S502
+- title: DRACOLoader (three.js documentation)
+- publisher: three.js
+- url: https://threejs.org/docs/pages/DRACOLoader.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: one instance reused; smaller geometry at the cost of decoding
+  time; JS or WASM decoder chosen by the browser
+## S503
+- title: WebGPURenderer (three.js documentation)
+- publisher: three.js
+- url: https://threejs.org/docs/pages/WebGPURenderer.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: forceWebGL uses a WebGL 2 backend; antialias default false;
+  samples
+## S504
+- title: Performance pitfalls (React Three Fiber documentation)
+- publisher: pmndrs (Poimandres)
+- url: https://r3f.docs.pmnd.rs/advanced/pitfalls
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: no setState in useFrame; deltas; share geometry and materials;
+  instancing
+## S505
+- title: Scaling performance (React Three Fiber documentation)
+- publisher: pmndrs (Poimandres)
+- url: https://r3f.docs.pmnd.rs/advanced/scaling-performance
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: frameloop demand and invalidate for on-demand rendering
+## S506
+- title: Canvas (React Three Fiber API)
+- publisher: pmndrs (Poimandres)
+- url: https://r3f.docs.pmnd.rs/api/canvas
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Canvas props; size measured from the parent; roots are not
+  responsive by design
+## S507
+- title: useGLTF (drei documentation)
+- publisher: pmndrs (Poimandres)
+- url: https://drei.docs.pmnd.rs/loaders/gltf-use-gltf
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: useGLTF signature; Draco decoders default to a CDN (gstatic);
+  meshopt on by default
+## S508
+- title: glTF Transform command-line interface
+- publisher: Don McCurdy, glTF Transform
+- url: https://gltf-transform.dev/cli
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: optimize, instance, join, draco, meshopt, etc1s, uastc, webp and
+  resize commands
+## S509
+- title: glTF 2.0 specification
+- publisher: Khronos Group
+- url: https://raw.githubusercontent.com/KhronosGroup/glTF/main/specification/2.0/Specification.adoc
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: right-handed coordinates, +Y up, front faces +Z
+## S510
+- title: glTF material.pbrMetallicRoughness schema
+- publisher: Khronos Group
+- url: https://raw.githubusercontent.com/KhronosGroup/glTF/main/specification/2.0/schema/material.pbrMetallicRoughness.schema.json
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: metallicFactor default 1.0
+## S511
+- title: KHR_texture_basisu
+- publisher: Khronos Group
+- url: https://raw.githubusercontent.com/KhronosGroup/glTF/main/extensions/2.0/Khronos/KHR_texture_basisu/README.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: KTX2 textures with ETC1S/BasisLZ or UASTC in glTF
+## S512
+- title: KHR_draco_mesh_compression
+- publisher: Khronos Group
+- url: https://raw.githubusercontent.com/KhronosGroup/glTF/main/extensions/2.0/Khronos/KHR_draco_mesh_compression/README.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Draco-compressed mesh primitives in glTF
+## S513
+- title: EXT_meshopt_compression
+- publisher: Khronos Group
+- url: https://raw.githubusercontent.com/KhronosGroup/glTF/main/extensions/2.0/Vendor/EXT_meshopt_compression/README.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: meshopt-compressed buffer views in glTF
+## S514
+- title: EXT_mesh_gpu_instancing
+- publisher: Khronos Group
+- url: https://raw.githubusercontent.com/KhronosGroup/glTF/main/extensions/2.0/Vendor/EXT_mesh_gpu_instancing/README.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: instance transforms stored as accessors on a node
+## S515
+- title: glTF 2.0 add-on (Blender Manual)
+- publisher: Blender Foundation
+- url: https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Principled BSDF export, PNG and JPEG images, tangent-space normals
+  +Y, Apply Modifiers, Draco option, KHR_materials extensions
+## S516
+- title: WebGPU is now supported in major browsers
+- publisher: web.dev (Google), François Beaufort
+- url: https://web.dev/blog/webgpu-supported-major-browsers
+- published: 2025-11-25
+- retrieved: 2026-12-13
+- tier: P
+- supports: WebGPU in Chrome, Edge, Firefox and Safari; versions and platforms
+## S517
+- title: WebGPU support (Babylon.js documentation)
+- publisher: Babylon.js
+- url: https://doc.babylonjs.com/setup/support/webGPU
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: WebGPU backward compatible with the WebGL engine since 5.0;
+  compute shaders
+## S518
+- title: Exporting as code (Spline documentation)
+- publisher: Spline
+- url: https://docs.spline.design/exporting-your-scene/web/exporting-as-code
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: code export types; WebGPU by default with WebGL fallback;
+  animations only in vanilla JS and React
+## S519
+- title: Optimization overview (PlayCanvas user manual)
+- publisher: PlayCanvas
+- url: https://developer.playcanvas.com/user-manual/optimization/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: inspector, MiniStats and performance profiling tools
+## S520
+- title: three-mesh-bvh README
+- publisher: Garrett Johnson
+- url: https://raw.githubusercontent.com/gkjohnson/three-mesh-bvh/master/README.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: BVH to speed up raycasting and spatial queries on three.js meshes
+## S521
+- title: postprocessing README and documentation
+- publisher: pmndrs (Raoul van Rüschen)
+- url: https://pmndrs.github.io/postprocessing/public/docs/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: renderer attributes for post processing; EffectComposer, passes;
+  HalfFloatType frame buffer
+## S522
+- title: Shader.se: scroll-driven WebGPU pipeline and scene transitions
+- publisher: Codrops (Filip Kantedal)
+- url: https://tympanus.net/codrops/2026/05/19/80s-business-tech-seamless-scene-transitions-inside-shader-ses-scroll-driven-webgpu-pipeline/
+- published: 2026-05-19
+- retrieved: 2026-12-13
+- tier: S
+- supports: selective rendering by scroll position; scene render-target chain;
+  frustum-matched camera fit
+## S523
+- title: Building Ridgeline: real-time 3D in Webflow
+- publisher: Codrops (Filip Zrnzevic)
+- url: https://tympanus.net/codrops/2026/07/22/building-ridgeline-engineering-a-real-time-3d-experience-in-webflow/
+- published: 2026-07-22
+- retrieved: 2026-12-13
+- tier: S
+- supports: real-time 3D in a CMS site with Blender, glTF, Draco and GSAP;
+  read as a summary
+## S524
+- title: The Architecture Behind Trionn: GSAP, Three.js, Lenis and Web Audio
+- publisher: Codrops
+- url: https://tympanus.net/codrops/2026/07/15/the-architecture-behind-trionn-coordinating-gsap-three-js-lenis-and-web-audio/
+- published: 2026-07-15
+- retrieved: 2026-12-13
+- tier: S
+- supports: animation, rendering and interaction layers unified in one site;
+  read as a summary
+## S525
+- title: False Earth: From WebGL Limits to a WebGPU-Driven World
+- publisher: Codrops (Ming Jyun Hung)
+- url: https://tympanus.net/codrops/2026/04/21/false-earth-from-webgl-limits-to-a-webgpu-driven-world/
+- published: 2026-04-21
+- retrieved: 2026-12-13
+- tier: S
+- supports: move from WebGL to WebGPU for compute and indirect drawing; read
+  as a summary
+## S526
+- title: Three.js Shading Language wiki
+- publisher: three.js (mrdoob)
+- url: https://raw.githubusercontent.com/wiki/mrdoob/three.js/Three.js-Shading-Language.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: TSL node graphs compile to WGSL for WebGPU and GLSL for WebGL 2
+## S527
+- title: ktx2-encoder README
+- publisher: ktx2-encoder (npm package)
+- url: https://www.npmjs.com/package/ktx2-encoder
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: encodeToKTX2 and the glTF Transform ktx2 transform, built on
+  basis_universal
+## S528
+- title: Needle Engine licence file
+- publisher: Needle Tools GmbH (npm package)
+- url: https://www.npmjs.com/package/@needle-tools/engine
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: not open source; commercial-project use is excluded by the licence
+  text
+## S529
+- title: @splinetool/runtime package
+- publisher: Spline (npm package)
+- url: https://www.npmjs.com/package/@splinetool/runtime
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: runtime package with no licence field and no licence file
+## S530
+- title: npm registry records for the W1 3D libraries
+- publisher: npm registry
+- url: https://registry.npmjs.org/three/latest
+- published: 2026-10-30
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence fields, versions and last-publish dates read on 2026-12-13
+  for the libraries in repos-w1.md
+## S531
+- title: Repository licence files for the W1 3D libraries
+- publisher: GitHub repositories (raw files)
+- url: https://raw.githubusercontent.com/mrdoob/three.js/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence texts read from each repository default branch, listed in
+  repos-w1.md
+## S532
+- title: Loading from file types (Babylon.js documentation)
+- publisher: Babylon.js
+- url: https://doc.babylonjs.com/features/featuresDeepDive/importers/loadingFileTypes
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: glTF and GLB import; loaders fetched by dynamic import on first
+  use
