@@ -270,12 +270,20 @@ fix units; Sonnet sub-sessions build the fixes in parallel.
   nine Opus sessions (H1-H9) harden those tasks; a fresh no-pack
   re-sit follows. Exam 2 is not sat until that holds and exam 1 is
   re-sat (4fp).
+- State at 15:10 UTC 13 December: pull request 10 merged, so every
+  exam 1 fix is on `main` (5fc2514). Exam 2 hardening H1-H9 is merged
+  in the private repo; six fresh no-pack re-sits (R1-R6) are running,
+  then a re-score. The full exam 1 re-sit (written, practical, panel)
+  runs on `main` 5fc2514 across six Sonnet sitters (private repo,
+  branches `sit/e1-r2-s1` to `s6`); marking follows, then any fixes.
+  The 13 December baseline practical sitting predates the fixes and is
+  not marked.
 - The "native Gulf Arabic reviewer" open point below is closed: 4cx
   and 4er rule out a native speaker and a person in the loop; those
   two agents' dialect marks are flagged as less certain.
 - Code: round 69 C3, Z2 and T1 restarted by fresh workers on their
   own branches (the 11 December sessions are archived). E1 follows
-  C3; then pull request 10 to `main`.
+  C3; then a new pull request to `main`.
 
 ## State at the end of 11 December 2026
 
