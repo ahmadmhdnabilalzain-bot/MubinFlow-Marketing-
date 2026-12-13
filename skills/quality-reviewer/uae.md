@@ -1,4 +1,4 @@
-# The UAE and GCC angle for the Quality Reviewer
+# The UAE angle for the Quality Reviewer
 
 Verified: 2026-12-13
 
@@ -118,7 +118,7 @@ Ask them of every asset that shows a person or a place. A "no" or an
 
 ## Language and voice
 
-- Gulf dialect and standard Arabic carry different tones; the brand
+- Emirati dialect and standard Arabic carry different tones; the brand
   sheet names which [judgment]. A voice in the wrong register is
   `VOICE-REG`.
 - Names of people and places: where the brand sheet does not give the
