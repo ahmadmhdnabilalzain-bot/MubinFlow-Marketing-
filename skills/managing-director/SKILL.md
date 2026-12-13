@@ -221,6 +221,19 @@ Manager.
 - [UAE angle](uae.md): read for licences, VAT, tax, payment, procurement.
 - [Tools](tools.md): read when using finance, CRM, proposal, dashboards.
 - [Sources](sources.md): read to check a tagged fact.
+- [G3 index](g3-index.md): read for contracts, negotiation and
+  collections: [playbook](playbooks/contract-negotiation.md),
+  [MSA checks](checklists/msa-review.md),
+  [case](examples/msa-negotiation-case.md),
+  [terms](frameworks/contract-terms.md),
+  [IP and AI](frameworks/ip-and-ai-output-rights.md),
+  [data](frameworks/data-and-confidentiality.md),
+  [liability](frameworks/liability-and-insurance.md),
+  [collections](frameworks/collections-and-disputes.md),
+  [negotiation](frameworks/negotiation.md),
+  [procurement](frameworks/procurement-and-spec-work.md),
+  [value pricing](frameworks/value-pricing-and-rises.md),
+  [AI policy](frameworks/client-ai-policy-template.md).
 
 Shared: [UAE market](../uae-market/SKILL.md), [compliance](
 ../compliance/SKILL.md), [measurement](../measurement/SKILL.md),
