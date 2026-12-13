@@ -87,11 +87,15 @@ Seen at, by shot:
   (0:31.667); orange light in the palm and a closed fist (about 0:33.5);
   the last frame (0:37.29) is the swing, a blur, the creature behind.
 - 8: the cheek, the eye and horn roots, a dark arm at the left
-  (0:37.333); the head snaps and the body flies right in a whip (about
-  0:38.7); the last frame (0:40.75) is a dust wall on a façade.
+  (0:37.333); the fist is in the frame at 0:38.0; the body leaves and
+  the frame smears for about 10 frames (0:38.4 to 0:38.8, frames 921 to
+  931); the creature is caught again, small and flying right, at 0:38.8;
+  the last frame (0:40.75) is a dust wall on a façade.
 - 9: the chest and visor from the pavement, grey dust light (0:40.79);
-  the mech turns and walks right, out of the frame; the last frames
-  (0:44 to 0:45.04) are an empty strip of sky with dust in it.
+  the mech turns and walks right, out of the frame; the shoulder is
+  leaving at 0:43.75 (frame 1050) and the frame is empty by 0:44.2
+  (frame 1060): an empty strip of sky for about 0.9 s to the end
+  (0:45.04), with the last footfall at 0:44.1 (-12 dB).
 
 ### How each shot ends and the next begins (the cut)
 
