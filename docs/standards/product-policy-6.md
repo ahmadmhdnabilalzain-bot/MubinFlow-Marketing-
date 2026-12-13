@@ -117,6 +117,12 @@ Row: account-plan needs engagement-log (draft).
 When: the agency handles the replies.
 Holds when in scope: the released plan says so.
 
+#### `logo-not-sold-alone`
+Row: arabic-brand-sheet needs marketing-strategy (signed-off).
+When: the client did not buy a logo alone.
+Holds when in scope: organic-social, paid, paid-social, paid-search,
+search-optimisation, search-keywords, email-and-messaging, conversion, website.
+
 ## Lifecycle
 
 #### `client-brief`
@@ -141,7 +147,7 @@ Needs: client-brief, access-checklist.
 Service: always. Cadence: once.
 Client approval: always. Release: yes, by person.
 Screen: strategy.
-Needs: client-brief, marketing-strategy.
+Needs: client-brief, marketing-strategy (logo-not-sold-alone).
 
 #### `assessment-social`
 Service: always. Cadence: once.
@@ -279,9 +285,3 @@ Service: always. Cadence: on-event.
 Client approval: none. Release: no.
 Screen: none.
 Needs: client-brief, proposal, roadmap-90d.
-
-#### `change-order`
-Service: always. Cadence: on-event.
-Client approval: always. Release: yes, by person.
-Screen: change.
-Needs: proposal, roadmap-90d, work-request, service-plan (service-sold-alone).

@@ -2,6 +2,20 @@
 
 Part 3 of 8.
 
+### crm-email-specialist
+
+#### `build-flows-and-segments-in-draft`
+Build and test sequences and segments, score and route leads
+Agent: crm-email-specialist. Kind: internal. In product: yes.
+Cells: level 0 person, level 1 alone, level 2 alone.
+Standing release: none. Person: client.
+
+#### `pause-own-sends`
+Pause own live sends on any channel when a stop rule trips
+Agent: crm-email-specialist. Kind: protective. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
 #### `process-unsubscribes-and-suppression`
 Honour an unsubscribe or do-not-contact request at once
 Agent: crm-email-specialist. Kind: protective. In product: yes.
@@ -127,20 +141,6 @@ Standing release: none. Person: client.
 #### `delete-stored-host-access`
 Delete the stored host access once it is not needed
 Agent: web-developer. Kind: protective. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
-
-### marketing-analyst
-
-#### `send-routine-weekly-report`
-Routine weekly report to named contacts
-Agent: marketing-analyst. Kind: shown-to-client. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
-
-#### `share-live-dashboard-with-client`
-Give the client a live dashboard link
-Agent: marketing-analyst. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none. Person: none.
 

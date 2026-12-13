@@ -642,6 +642,48 @@ tools:
                   type: integer
                   minimum: 0
                   maximum: 20
+                fixes:
+                  minItems: 1
+                  maxItems: 30
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      artifact:
+                        type: string
+                        enum: [proposal, security-questionnaire-answers,
+                          client-brief, access-checklist, onboarding-pack,
+                          resource-confirmation, arabic-brand-sheet,
+                          assessment-social, assessment-copy, assessment-design,
+                          assessment-arabic, assessment-search, assessment-paid,
+                          assessment-conversion, assessment-lifecycle,
+                          assessment-website, win-plan, agency-recommendation,
+                          cost-model, research-dossier, competitor-watch,
+                          marketing-strategy, roadmap-90d, content-pillars,
+                          measurement-plan, budget-allocation, project-plan,
+                          status-report, task-log, work-request, change-order,
+                          brand-guidelines, creative-direction, creative-brief,
+                          review-decision, disclosure-record, copy-deliverable,
+                          design-deliverable, production-plan, generation-plan,
+                          rough-cut, grade-pass, sound-pass, composite-pass,
+                          video-deliverable, content-calendar, trend-watch,
+                          video-brief, community-rules, publishing-log,
+                          engagement-log, seo-audit, keyword-map,
+                          seo-change-set, paid-media-plan, campaign-build,
+                          cro-audit, experiment-plan, landing-page-spec,
+                          landing-page-build, qa-report, lifecycle-map,
+                          email-campaign, optimisation-plan, learning-log,
+                          performance-dashboard, performance-report,
+                          social-report, ranking-report, paid-report,
+                          lifecycle-report, client-report, effectiveness-case,
+                          client-update, account-plan, escalation, ops-review,
+                          sop, agency-scorecard, service-plan, service-update,
+                          logo-brief, logo-routes, business-kit, meeting-notes]
+                      point:
+                        type: string
+                        pattern: "^[a-z0-9][a-z0-9-]{0,39}$"
+                    required: [artifact, point]
+                    additionalProperties: false
                 provisional:
                   minItems: 1
                   maxItems: 40
@@ -925,23 +967,26 @@ tools:
             reply-to-client-feedback, send-change-order-to-client,
             present-to-client, send-strategy-to-client,
             send-reminder-or-invitation-from-signed-template,
-            release-offer-or-claim, pay-for-service, read-analyse-and-draft,
+            release-offer-or-claim, pay-for-service, send-routine-weekly-report,
+            share-live-dashboard-with-client, send-roi-report-to-client,
+            send-ranking-report-to-client, send-social-report-to-client,
+            show-service-update, send-decline-to-client,
+            send-onboarding-message-outside-flow, read-analyse-and-draft,
             hand-off-and-log, sign-off-or-return, re-export-signed-off-kit-item,
             onboarding-internal-setup, send-onboarding-message-in-signed-flow,
-            send-onboarding-message-outside-flow, send-contract-for-e-signature,
-            share-folder-with-client, pause-own-replies,
-            send-reply-in-listed-classes, send-reply-outside-listed-classes,
+            send-contract-for-e-signature, share-folder-with-client,
+            pause-own-replies, send-reply-in-listed-classes,
+            send-reply-outside-listed-classes,
             moderate-comment-in-listed-classes,
             write-copy-inside-released-calendar,
             write-copy-inside-approved-flow,
             write-copy-inside-released-paid-plan,
-            create-creative-inside-released-calendar, send-decline-to-client,
-            publish-copy-or-creative, run-creative-in-paid,
-            send-creative-to-people, build-flows-and-segments-in-draft,
-            pause-own-sends, process-unsubscribes-and-suppression,
-            send-in-approved-flow, send-one-off-campaign, go-live-flow,
-            send-above-release-gate, restart-sends-or-flows,
-            use-new-segment-for-send,
+            create-creative-inside-released-calendar, publish-copy-or-creative,
+            run-creative-in-paid, send-creative-to-people,
+            build-flows-and-segments-in-draft, pause-own-sends,
+            process-unsubscribes-and-suppression, send-in-approved-flow,
+            send-one-off-campaign, go-live-flow, send-above-release-gate,
+            restart-sends-or-flows, use-new-segment-for-send,
             upload-audience-or-outcomes-to-ad-platform, stop-own-running-test,
             run-tests-in-test-programme, launch-test-outside-programme,
             send-survey-or-message, change-claim-price-or-legal-wording,
@@ -950,8 +995,7 @@ tools:
             hand-over-logo-files, approve-major-strategy, send-escalation-reply,
             send-proposal-price-or-contract-term, send-invoice-reminder,
             send-monthly-scorecard-to-owner, spend-above-client-budget,
-            issue-partner-or-press-statement, send-routine-weekly-report,
-            share-live-dashboard-with-client, run-research-pulls,
+            issue-partner-or-press-statement, run-research-pulls,
             contact-customers-for-research, propose-budget-change,
             send-claims-register-to-compliance-owner,
             change-strategy-or-roadmap, adjust-internal-workflow,
@@ -966,18 +1010,16 @@ tools:
             pause-own-campaign, optimise-bids-and-budgets,
             run-ab-tests-in-test-reserve, launch-or-unpause-campaign,
             auto-create-ads-or-targeting, change-above-ppc-limits,
-            send-roi-report-to-client, add-overtime-or-capacity,
-            send-project-plan-to-client, show-service-update,
+            add-overtime-or-capacity, send-project-plan-to-client,
             edit-live-site-for-seo, seo-outreach-and-link-work,
-            edit-business-profile, send-ranking-report-to-client,
-            pause-own-social-schedule-and-replies,
+            edit-business-profile, pause-own-social-schedule-and-replies,
             publish-post-in-released-calendar,
             publish-post-made-after-calendar-release,
             publish-post-outside-calendar, send-boost-brief, send-creator-brief,
-            send-social-report-to-client, restart-social-after-stop,
-            take-down-own-post, build-and-test-on-staging,
-            stop-own-broken-page-or-form, apply-low-risk-site-fixes,
-            publish-page-or-site-change, change-tracking-tags-and-pixels,
+            restart-social-after-stop, take-down-own-post,
+            build-and-test-on-staging, stop-own-broken-page-or-form,
+            apply-low-risk-site-fixes, publish-page-or-site-change,
+            change-tracking-tags-and-pixels,
             change-consent-forms-redirects-schema, make-tier-2-site-change,
             restart-stopped-page-or-form, roll-back-to-last-release,
             request-host-access, read-and-back-up-client-host,
@@ -3311,9 +3353,11 @@ it.
 - Price = the costing analyst's API cost sheet x 5, in AED. No margin floor,
   discount, fee review or retention offer changes it. If a brief gives other
   costs (people, hours), quote sheet x 5, name the gap, raise it with the
-  owners. [4ch, 4bh]
+  owners. Except real-world work and creators, priced by the field-work card
+  (LEDGER 4fz, 4ga, 4gc). [4ch, 4bh]
 - No cancellations; one free revision with clear, workable feedback; a rework or
-  new direction is a change order at sheet x 5, paid first. [4ea]
+  new direction is a change order at sheet x 5, paid first, except real-world
+  work and creators, priced by the field-work card (LEDGER 4fz, 4ga, 4gc). [4ea]
 - No people in the loop: no step waits for a person, a native speaker or a human
   reviewer. Arabic is checked by machine and by the model reader panel; risky
   wording is avoided, not escalated. [4er, 4cx]
@@ -3397,8 +3441,8 @@ it.
   - client approval: none
   - needs first: nothing
   - hands off to: `copywriter`, `graphic-designer`, `social-media-manager`,
-    `film-producer`, `film-editor`, `colourist`, `sound-designer`, `compositor`
-    (one Hand-off row for each)
+    `film-producer`, `film-editor`, `colourist`, `sound-designer`, `compositor`,
+    `account-manager` (one Hand-off row for each)
   - feeds: none
   - released: no, this kind of document is never released
 
@@ -3436,8 +3480,6 @@ the release.
   - level 0: person; level 1: person; level 2: standing
   - standing release: `released-content-calendar`
   - where a person releases: client
-- `send-decline-to-client`: Send a decline to the client (shown-to-client)
-  - level 0: alone; level 1: alone; level 2: alone
 - `publish-copy-or-creative`: Publish copy or creative (public)
   - level 0: person; level 1: person; level 2: person
   - where a person releases: client

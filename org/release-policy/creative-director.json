@@ -16,19 +16,6 @@
       "from": ["skills/creative-director/SKILL.md"]
     },
     {
-      "id": "send-decline-to-client",
-      "what": "Send a decline to the client",
-      "owner": "creative-director",
-      "kind": "shown-to-client",
-      "level0": "alone",
-      "level1": "alone",
-      "level2": "alone",
-      "standing": null,
-      "person": null,
-      "inProduct": true,
-      "from": ["skills/creative-director/SKILL.md"]
-    },
-    {
       "id": "publish-copy-or-creative",
       "what": "Publish copy or creative",
       "owner": "creative-director",

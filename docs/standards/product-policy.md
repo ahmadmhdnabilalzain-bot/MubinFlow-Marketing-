@@ -143,6 +143,54 @@ Agent: account-manager. Kind: paid. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none. Person: client.
 
+#### `send-routine-weekly-report`
+Routine weekly report to named contacts
+Agent: account-manager. Kind: shown-to-client. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
+#### `share-live-dashboard-with-client`
+Give the client a live dashboard link
+Agent: account-manager. Kind: shown-to-client. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
+#### `send-roi-report-to-client`
+Send the ROI report to the client
+Agent: account-manager. Kind: shown-to-client. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
+#### `send-ranking-report-to-client`
+Send the ranking report to the client
+Agent: account-manager. Kind: shown-to-client. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
+#### `send-social-report-to-client`
+Send the social report to the client
+Agent: account-manager. Kind: shown-to-client. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
+#### `show-service-update`
+Show the client an update on the one service they bought
+Agent: account-manager. Kind: shown-to-client. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
+#### `send-decline-to-client`
+Send a decline to the client
+Agent: account-manager. Kind: shown-to-client. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
+#### `send-onboarding-message-outside-flow`
+Intake form, welcome email, access request or other message
+Agent: account-manager. Kind: sent-to-client. In product: yes.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none. Person: client.
+
 ### client-onboarding
 
 #### `onboarding-internal-setup`
@@ -156,12 +204,6 @@ Send welcome and reminder messages of a signed flow
 Agent: client-onboarding. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none. Person: none.
-
-#### `send-onboarding-message-outside-flow`
-Intake form, welcome email, access request or other message
-Agent: client-onboarding. Kind: sent-to-client. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: client.
 
 #### `send-contract-for-e-signature`
 Send the contract for e-signature
@@ -221,12 +263,6 @@ Agent: project-manager. Kind: shown-to-client. In product: no.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none. Person: none.
 
-#### `show-service-update`
-Show the client an update on the one service they bought
-Agent: project-manager. Kind: shown-to-client. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
-
 ### operations-manager
 
 #### `adjust-internal-workflow`
@@ -258,39 +294,3 @@ Adopt a new or changed SOP after sign-off
 Agent: operations-manager. Kind: internal. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none. Person: none.
-
-#### `re-run-failed-outward-automation`
-Re-run a failed automation that writes, posts, emails or spends
-Agent: operations-manager. Kind: live-change. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: operator.
-
-#### `move-work-to-freelancer`
-Move work to a freelancer
-Agent: operations-manager. Kind: paid. In product: no.
-Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: freelancer-roster. Person: operator.
-
-#### `buy-or-change-tool`
-Buy, upgrade or cancel a tool
-Agent: operations-manager. Kind: paid. In product: no.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: operator.
-
-#### `change-access`
-Change access to a system
-Agent: operations-manager. Kind: live-change. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: operator.
-
-#### `release-automation-that-writes-or-spends`
-Release an automation that writes, posts, emails or spends
-Agent: operations-manager. Kind: live-change. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: operator.
-
-#### `hire-or-exit`
-Hire, engage or exit a person
-Agent: operations-manager. Kind: paid. In product: no.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: operator.
