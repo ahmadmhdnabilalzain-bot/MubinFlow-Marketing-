@@ -58,9 +58,12 @@ map ends with "Ranked units", which names the topics.
    questions.md` (split at 300 lines), a third at expert depth and at
    least 6 selection questions (given a brief, which approach, why
    not the others). Technical questions only (4gs).
-6. An index file `<unit>-index.md` in the pack linking your files,
-   and ONE item at the end of the Router in the pack's SKILL.md
-   (within 250 lines; the lead resolves merges of that item).
+6. Put your files in `library/<unit>/` with an `index.md` linking
+   them all (the validator accepts files under a library group with
+   an index). Add ONE one-line item at the end of the Router in the
+   pack's SKILL.md. If SKILL.md is at 250 lines, join two existing
+   Router items about the same subject into one line; never drop a
+   link. Link only to packs the pack already links to.
 7. `tools/landed-<unit>.test.mjs` proves 1 to 6.
 8. In the craft map of your agent, mark each topic you filled as
    held with its file (only the lines of your topics).
