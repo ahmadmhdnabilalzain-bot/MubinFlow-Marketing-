@@ -47,8 +47,8 @@ Arabic is draft. The samples below are drafts of this kind.
 - Write to be read: a natural sentence in clear standard Arabic
   with Gulf courtesy, not an English sentence in Arabic words.
 - Key noun and date first; the deadline in the first words.
-- One numeral system through the message; Western digits for prices
-  and dates unless the client style says otherwise.
+- One numeral system through the message; choose the form by
+  [digits and bidi](../../uae-market/digits-and-bidi.md) and the client style.
 - Arabic punctuation (، ؟ ؛); a Latin brand name or code goes at the
   end or in its own left-to-right span.
 - Gender-neutral plural address ("اطلبوا") unless gender is stored.

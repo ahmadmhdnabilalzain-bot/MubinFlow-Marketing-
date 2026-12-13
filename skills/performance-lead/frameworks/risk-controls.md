@@ -64,6 +64,43 @@ more than one day of a stated limit.
 5. Tell the Account Manager the same day, in plain terms: what
    happened, what it cost, what is contained.
 
+## Hand-off table: a fault found while the channel owner is away
+
+Use when you find a broken tag, a doubled event or a runaway budget
+in a channel whose owning agent or person is on leave or unreachable.
+You do not take over the channel; you route the fix to someone who is
+allowed to make it. Each row is a step with its owner.
+
+- Confirm the fault (you): compare the platform's count with orders
+  or leads for the same UAE-time dates; note the time of the step
+  change. Done when you can state amount, window and size.
+- Open the log entry (you): in the change log, with the time found.
+- Name the covering owner (you): the second named owner on the
+  account (control 5 above). If none is named, that is a finding;
+  the Account Manager names one the same day.
+- Order the containment (you, in the `optimisation-plan` channel and
+  by direct message): the covering owner lowers the budget or stops
+  the affected campaign. You never stop another role's channel.
+- No reply in 1 hour in working hours, 15 minutes when spend is
+  above 200 per cent of plan (you): tell the Account Manager and the
+  Managing Director, who ask a person to act.
+- Edit the tag or pixel (the covering owner, as a release item):
+  a change to tracking is a gated release, not a hotfix. Prepare the
+  fault note for the web-developer through the Account Manager.
+- Quarantine the data (you): mark the dates as unreliable in the
+  report and in the next review. On Google, a data exclusion for the
+  outage dates keeps bids from learning on bad signals; the covering
+  owner applies it [judgment].
+- Restart anything stopped (a release: the client's authorised user).
+- Tell the client (the Account Manager, same day, plain terms: what
+  happened, what it cost, what is contained).
+- Record the lesson (you): gap in cover, alert, or test that would have
+  caught it.
+
+Do not stop an automated campaign still in learning on this alone:
+lower its budget in a step of 20 per cent unless spend is clearly
+fraudulent.
+
 ## Worked example: Daleel Home Care
 
 The inherited account has one campaign with broad keywords and no

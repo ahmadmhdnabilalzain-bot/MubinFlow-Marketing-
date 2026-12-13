@@ -1148,3 +1148,26 @@
 - supports: FAQ rich result: 2023 limit to government and health sites,
   deprecation 8 May 2026 effective 7 May 2026, docs removed 15 June 2026;
   How-to dropped September 2023; five types removed 9 September 2025
+
+## S4101
+- title: How Google crawls locale-adaptive pages
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Googlebot default IPs appear US-based and requests carry no
+  Accept-Language; geo-distributed crawling from outside the USA; robots rules
+  applied consistently across locales; separate locale URLs with hreflang
+  recommended
+
+## S4102
+- title: A reminder on qualifying links and our link spam update
+- publisher: Google Search Central Blog
+- url: https://developers.google.com/search/blog/2021/07/link-tagging-and-link-spam-update
+- published: 2021-07-26
+- retrieved: 2026-12-13
+- tier: P
+- supports: affiliate links qualified with rel sponsored; sites failing to
+  qualify may receive manual actions and algorithmic action; sponsored and
+  guest posts made primarily to gain links

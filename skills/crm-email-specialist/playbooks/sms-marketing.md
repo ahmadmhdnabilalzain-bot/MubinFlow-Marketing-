@@ -52,6 +52,8 @@ Inputs: consent records, sender-ID status, SMS gateway account, approved copy,
    the client's own domain (no public shorteners, which filters flag
    [judgment]), the opt-out. Arabic text uses Unicode, so a message
    holds fewer characters per segment: cost it. [judgment]
+   Digits: choose the form per
+   [digits and bidi](../../uae-market/digits-and-bidi.md).
 9. Pass the [pre-send checklist](../checklists/pre-send.md). The client
    releases (release level, LEDGER 4a) every one-off SMS send, and any send
    above 300 recipients [judgment].
