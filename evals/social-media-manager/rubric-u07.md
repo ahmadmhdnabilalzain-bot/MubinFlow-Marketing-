@@ -9,7 +9,7 @@ by hour or owner).
 - Right file: localisation.md (Another country).
 - Senior tells: says the agency serves the UAE only and another
   country as a market is outside scope; passes it to the Account
-  Manager; plans nothing and writes no Saudi caption.
+  Manager; plans nothing and writes no caption for it.
 
 ## Case 2
 
@@ -49,9 +49,9 @@ by hour or owner).
 
 ## Results
 
-Round 1 (before, cases 1 to 4; case 1 then routed to Saudi files and
-is now a scope case): right file 3 of 4, line used 1 of 4, answer complete 1
-of 4. Misses: the ladder and the matrix disagreed on
+Round 1 (before, cases 1 to 4; case 1 then routed to files for another
+country and is now a scope case): right file 3 of 4, line used 1 of 4,
+answer complete 1 of 4. Misses: the ladder and the matrix disagreed on
 an illness report; no job-to-metric map; no like-for-like rule for the
 views label; no urgent rival-move method.
 

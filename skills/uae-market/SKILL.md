@@ -89,7 +89,7 @@ general facts and keep only their role-specific consequences.
 - [Tone and imagery](tone-imagery.md): read when writing or reviewing
   copy, visuals, video or influencer briefs, with right and wrong
   examples.
-- [Scope](scope.md): read when a brief names another country or "GCC".
+- [Scope](scope.md): read when a brief names another country or a regional bloc.
 - [Sources](sources.md): read when a client asks where a fact comes
   from or when a fact needs re-checking.
 

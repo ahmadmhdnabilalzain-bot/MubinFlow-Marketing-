@@ -25,8 +25,8 @@ Community Manager's, with `community-rules`). Media:
 
 ## Start here: task words that lead to a file
 - [Localisation](frameworks/localisation.md): read when a client names
-  another country (a Riyadh branch, a Saudi audience): outside scope,
-  passed to the Account Manager; also for UAE variants.
+  a branch or audience outside the UAE: outside scope, passed to the
+  Account Manager; also for UAE variants.
 - [Crisis severity](frameworks/crisis-severity.md): read when a customer
   is ill, got a rash, or says a product hurt them; the minutes are in
   the [response matrix](frameworks/response-matrix.md) illness row.

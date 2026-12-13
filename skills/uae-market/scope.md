@@ -2,8 +2,8 @@
 
 Verified: 2026-12-13
 
-Read when a brief names Saudi Arabia, Kuwait, Qatar, Bahrain, Oman or
-"GCC", or asks for one plan across several countries.
+Read when a brief names a country other than the UAE or a regional
+bloc, or asks for one plan across several countries.
 
 ## The rule
 

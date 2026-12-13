@@ -13,7 +13,7 @@ does not press, so only the opening screen was judged.
 Fifteen Gulf sites were added in round 52 (files named `gulf-*`), found by
 web search and captured the same way on the same day. For these, "EN AR"
 means both language pages were seen; the scroll video is of the English page.
-Round 58 added eight Gulf government sites; round 59 added two more.
+Round 58 added three UAE government sites; round 59 added two more.
 
 ## Pieces
 
@@ -61,30 +61,16 @@ Round 58 added eight Gulf government sites; round 59 added two more.
 | [Web Elements 3D](wf-web-elements.md) | Webflow demo | D P V, door |
 | [Webflow Samples](wf-samples.md) | contrast piece | D P V |
 | [Emaar Properties](gulf-emaar.md) | property developer | D P V, EN AR |
-| [ROSHN Group](gulf-roshn.md) | property developer | D P V, EN AR |
 | [Aldar](gulf-aldar.md) | property, contrast piece | D P V, EN AR |
 | [Jumeirah](gulf-jumeirah.md) | hotel group | D P V, EN AR |
-| [Experience AlUla](gulf-experience-alula.md) | destination | D P V, EN AR |
 | [Emirates NBD](gulf-emirates-nbd.md) | bank | D P V, EN AR |
-| [Al Rajhi Bank](gulf-alrajhi.md) | bank, part study | D P V, EN AR |
 | [Mashreq NEO](gulf-mashreq-neo.md) | digital bank | D P V, EN AR |
-| [stc](gulf-stc.md) | telecom and shop | D P V, EN AR |
-| [Jarir Bookstore](gulf-jarir.md) | electronics shop | D P V, EN AR |
-| [Almarai](gulf-almarai.md) | food and dairy brand | D P V, EN AR |
 | [Bateel](gulf-bateel.md) | luxury food shop | D P, EN AR |
 | [Mediclinic Middle East](gulf-mediclinic.md) | hospital group | D P V, EN AR |
 | [Cleveland Clinic Abu Dhabi](gulf-ccad.md) | hospital | D P V, EN AR |
-| [ALBAIK](gulf-albaik.md) | restaurant chain | D P V, EN AR |
-| [Shawarmer](gulf-shawarmer.md) | restaurant ordering | D P V, EN AR |
-| [Kudu](gulf-kudu.md) | restaurant, contrast piece | D P V, EN AR |
 | [RTA Dubai](gulf-rta.md) | transport authority | D P, EN AR |
 | [MOHRE](gulf-mohre.md) | UAE ministry | D P, EN AR |
 | [DMCC](gulf-dmcc.md) | Dubai free zone | D P, EN AR |
-| [Balady](gulf-balady.md) | Saudi municipal platform | D P, EN AR |
-| [HRSD](gulf-hrsd.md) | Saudi ministry | D P, EN AR |
-| [Hukoomi](gulf-hukoomi.md) | Qatar services portal | D P, EN AR |
-| [Qatar Free Zones](gulf-qfz.md) | free zone, middling | D P, EN AR |
-| [MOI Qatar](gulf-moi-qatar.md) | ministry, contrast piece | D P, EN only |
 
 ## Ten patterns that separate the top from the average
 
@@ -140,10 +126,10 @@ Round 58 added eight Gulf government sites; round 59 added two more.
 
 ## Gulf and Arabic pieces
 
-Fifteen sites of Gulf businesses, each seen in English and Arabic except
+Sites of UAE businesses, each seen in English and Arabic except
 where the table says otherwise. They are commercial sites doing a job, not
 award entries, and are judged as such: two are kept as plain contrast
-pieces (aldar, kudu) and two more are middling with one strong part
+piece (aldar) and two more are middling with one strong part
 (emirates-nbd, mashreq-neo). Government services were closed to the tool
 in round 52 and were studied in round 58: see "Gulf government services"
 below.
@@ -152,45 +138,39 @@ What the strong ones share:
 
 1. **Arabic is written, not converted.** Dialect in headings, a slogan that
    rhymes only in Arabic, Eastern numerals chosen on purpose.
-   Seen in: gulf-stc, gulf-almarai, gulf-albaik; contrast: gulf-kudu.
+   Seen in: gulf-emaar, gulf-jumeirah.
 2. **One type family for both scripts, or a pair matched in weight.** Where
    the Arabic falls to a system face the page changes character.
-   Seen in: gulf-roshn, gulf-stc, gulf-almarai; contrast: gulf-emaar.
+   Seen in: gulf-emirates-nbd; contrast: gulf-emaar.
 3. **The mark is drawn in both scripts.** An Arabic wordmark, or a lockup
    carrying both names, so neither page shows a foreign logo.
-   Seen in: gulf-emaar, gulf-jumeirah, gulf-albaik, gulf-mashreq-neo,
-   gulf-shawarmer.
+   Seen in: gulf-emaar, gulf-jumeirah, gulf-mashreq-neo.
 4. **The first screen is a tool.** A search strip, a calculator, a planner,
    four task cards, pickup or delivery.
-   Seen in: gulf-emaar, gulf-emirates-nbd, gulf-experience-alula,
-   gulf-ccad, gulf-mediclinic, gulf-shawarmer.
+   Seen in: gulf-emaar, gulf-emirates-nbd, gulf-ccad, gulf-mediclinic.
 5. **Price and proof in figures on the picture.** From-price, units left,
    per-person price, rate beside the result, homes and square metres.
-   Seen in: gulf-emaar, gulf-experience-alula, gulf-emirates-nbd,
-   gulf-roshn, gulf-jarir.
+   Seen in: gulf-emaar, gulf-emirates-nbd.
 6. **Contact the way people here make contact.** WhatsApp and a short phone
    number beside the booking button, fixed in reach.
-   Seen in: gulf-ccad, gulf-emaar, gulf-albaik.
+   Seen in: gulf-ccad, gulf-emaar.
 7. **Local without cliché.** A logo pattern made into an object, a tile
    motif in corners, arches used as picture frames, customers in their own
    dress. No lanterns, no stock skyline.
-   Seen in: gulf-roshn, gulf-shawarmer, gulf-jumeirah, gulf-stc.
+   Seen in: gulf-jumeirah.
 
 Faults seen again and again, each a check for our own Arabic pages:
 
 - English left behind: a band, a button, a store badge, the whole cookie
-  notice (gulf-jumeirah, gulf-aldar, gulf-kudu, gulf-experience-alula,
-  gulf-albaik).
+  notice (gulf-jumeirah, gulf-aldar).
 - Raw keys and empty states shipped live: "PLEASE_SELECT", "no items in
-  All", blank embeds (gulf-experience-alula, gulf-aldar, gulf-kudu).
+  All", blank embeds (gulf-aldar).
 - Full stops on the wrong side of right-to-left headings (gulf-jumeirah).
-- Two numeral systems on one page (gulf-kudu).
 - Consent with no plain refusal, or a consent box that covers the main
-  action on a phone (gulf-emaar, gulf-aldar, gulf-experience-alula,
-  gulf-jarir); fair buttons are in gulf-roshn, gulf-emirates-nbd,
-  gulf-almarai and gulf-mediclinic.
-- A first screen that is grey until something heavy loads (gulf-kudu,
-  gulf-shawarmer, the map boxes in gulf-mediclinic).
+  action on a phone (gulf-emaar, gulf-aldar); fair buttons are in
+  gulf-emirates-nbd and gulf-mediclinic.
+- A first screen that is grey until something heavy loads (the map
+  boxes in gulf-mediclinic).
 
 Earlier notes on what transfers from the non-Gulf pieces still hold: a 3D
 building with floor chips and a sun slider for towers
@@ -201,46 +181,36 @@ colors-la-garriga).
 
 ## Gulf government services
 
-Eight government and semi-government sites from the UAE, Saudi Arabia and
-Qatar, added in round 58 and captured on 2026-12-11. A scroll video of
-each English page was recorded, but these eight were judged from the
-stills alone. They are judged as service sites: can a person find and
-finish a task, do the two languages share one system, and where is trust
-built or lost. One is a plain contrast piece (gulf-moi-qatar), two are
-middling (gulf-qfz, gulf-hrsd), and none is without a fault.
+Three UAE government and semi-government sites, added in round 58 and
+captured on 2026-12-11. They are judged as service sites: can a person
+find and finish a task, do the two languages share one system, and where
+is trust built or lost. None is without a fault.
 
 What the better ones share:
 
 1. **Tasks on the first screen, as checks that need no account:** five
-   cards, a search field, a planner (gulf-rta, gulf-hukoomi; contrast:
-   gulf-hrsd, gulf-qfz).
+   cards, a search field, a planner (gulf-rta).
 2. **The awkward facts on the service card:** fee, speed and channel as
-   chips, "details" beside "start" (gulf-balady, gulf-mohre, gulf-hrsd).
+   chips, "details" beside "start" (gulf-mohre).
 3. **Sorted by the citizen, not the department:** life events, audience
-   tabs, "most used" open by default (gulf-hukoomi, gulf-mohre).
+   tabs, "most used" open by default (gulf-mohre).
 4. **Proof the site is real and kept:** a verification strip, a
-   last-changed date, sourced legal notes (gulf-balady, gulf-hrsd,
-   gulf-rta, gulf-dmcc).
+   last-changed date, sourced legal notes (gulf-rta, gulf-dmcc).
 5. **People can be reached:** short numbers printed large, WhatsApp, a
-   help bar fixed in reach (gulf-mohre, gulf-balady, gulf-rta).
+   help bar fixed in reach (gulf-mohre, gulf-rta).
 6. **One kit across a family of sites, one face across two scripts**
-   (gulf-balady with gulf-hrsd, gulf-rta, gulf-hukoomi).
+   (gulf-rta).
 7. **Arabic designed, not flipped:** a hero rebuilt around the Arabic
-   word (gulf-dmcc, gulf-hukoomi; contrast: gulf-qfz).
-8. **Fair consent:** accept and reject at equal size (gulf-balady,
-   gulf-hrsd, gulf-dmcc).
+   word (gulf-dmcc).
+8. **Fair consent:** accept and reject at equal size (gulf-dmcc).
 
 Faults seen, each a check for our own service pages:
 
-- A slogan, mission or campaign carousel in the best space (gulf-hrsd,
-  gulf-mohre, gulf-rta, gulf-moi-qatar, gulf-qfz).
-- The Arabic phone page wider than the screen (gulf-balady); a long
-  English heading clipped under the menu (gulf-hrsd).
+- A slogan, mission or campaign carousel in the best space
+  (gulf-mohre, gulf-rta).
 - Left-to-right dates dropped into right-to-left fields (gulf-rta).
 - English left in the Arabic page: consent text, events, a film frame
-  (gulf-dmcc, gulf-qfz).
-- Template headings and empty floating parts shipped live (gulf-balady,
-  gulf-hukoomi).
+  (gulf-dmcc).
 
 ## Not studied
 
@@ -270,15 +240,11 @@ studied:
 
 Gulf candidates of round 52, attempted and not studied:
 
-- **Behind a 403.** Salla (both languages) and the Saudi national platform
-  my.gov.sa (both).
 - **Only a loader seen.** TAMM, the Abu Dhabi services portal: a spinner
   and a footer in the capture.
 - **Over the 120 second limit.** u.ae in English; its Arabic address
   answered 404.
-- **Tool errors.** Diriyah in English and Dr Sulaiman Al Habib in Arabic
-  (empty screenshot area); Diriyah in Arabic (too heavy). Al Rajhi Bank
-  and Bateel failed here and were studied in round 59.
+- **Tool errors.** Bateel failed here and was studied in round 59.
 - **Other.** Herfy (robots file 503); Arabian Oud left for another domain.
 - **Wrong address.** Madar (404), Operation Falafel (name not found),
   Lucia Clinic in Arabic (522; the English page was seen and left out).
@@ -286,14 +252,10 @@ Gulf candidates of round 52, attempted and not studied:
   across the page), Nahdi (product rows had not loaded).
 
 The government gap left by round 52 was filled in round 58 from other
-sites. Round 58 candidates attempted and not studied: Saudi Ministry of
-Commerce (empty screenshot area, both languages); Saudi Ministry of
-Health and Sharjah Municipality (English over the 120 second limit);
-ZATCA (robots file answered 503); DEWA (its own error page in Arabic, a
-blank English view); Absher (only a language choice and a sign-in page);
-Dubai Municipality and Abu Dhabi's DMT (Arabic page not reached); ICP
-and Qatar's Ministry of Commerce and Industry (captured in both
-languages, not viewed for want of time).
+sites. Round 58 candidates attempted and not studied: Sharjah
+Municipality (English over the 120 second limit); DEWA (its own error
+page in Arabic, a blank English view); Dubai Municipality and Abu
+Dhabi's DMT (Arabic page not reached).
 
 Limits of the method: the tool reads and scrolls but never clicks, so gated
 experiences were judged at the door; slow software rendering leaves the

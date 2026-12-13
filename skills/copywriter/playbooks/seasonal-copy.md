@@ -36,10 +36,10 @@ working week and tone-and-imagery page
      Offers speak about family, sharing and the evening meal, not
      about pressure. Start messaging before day one; TikTok's Ramadan
      guidance says to show up early (`culture.md` in the market pack).
-   - *Pace*: a split by market, not a rule. Think with Google (2022,
-     second-hand via a search summary, page not re-read) reports KSA
-     and Egypt favouring fast, upbeat Ramadan ads and the UAE split
-     between that and slow, relaxed; test the pace per client.
+   - *Pace*: not a rule. Think with Google (2022, second-hand via a
+     search summary, page not re-read) reports the UAE split between
+     fast, upbeat Ramadan ads and slow, relaxed; test the pace per
+     client.
    - *Eid*: gifting, family, travel, thanks. Honest cut-off dates for
      delivery, set from the confirmed date.
    - *National Day*: pride, thanks, belonging. Keep the voice proud

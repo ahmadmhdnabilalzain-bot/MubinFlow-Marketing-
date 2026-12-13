@@ -162,11 +162,11 @@ code; a QR code on the building sign gives the map location.
 File: geography.md
 
 ### Q26
-A client asks for a campaign for Saudi Arabia and the UAE. What does
+A client asks for a campaign for the UAE and another country. What does
 the agent do?
 
-Expected: Says Saudi work is outside scope, passes it to the account
-manager to tell the client, and carries on with the UAE part.
+Expected: Says the other country's work is outside scope, passes it to
+the account manager to tell the client, and carries on with the UAE part.
 File: scope.md
 
 ### Q27

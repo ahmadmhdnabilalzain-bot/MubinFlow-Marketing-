@@ -74,8 +74,8 @@ What changes in this role in the UAE. General market facts live in the
 
 - Public-cloud regions near the UAE: AWS Middle East (UAE)
   `me-central-1` (opt-in), Azure UAE North in Dubai and UAE Central in
-  Abu Dhabi (restricted access). [S119][S120] Google Cloud's Middle East
-  regions are Doha and Dammam; no UAE region was on the page read.
+  Abu Dhabi (restricted access). [S119][S120] Google Cloud lists no
+  UAE region on the page read: the nearest region is outside the UAE.
   [S121]
 - Cloudflare lists Dubai among its cities, so a CDN can serve from in
   country. [S122] Test time to first byte from a UAE mobile network, not
