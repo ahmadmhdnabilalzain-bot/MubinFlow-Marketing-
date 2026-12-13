@@ -41,8 +41,8 @@ Tier the result:
 - Tier 3, record only: different picture, other trade, elsewhere.
 
 Worked (fictional, Qamar Bakery, route B a crescent over wheat):
-a registered flour-mill mark with a wheat ear and arc is Tier 1
-(shares the main element, neighbouring trade, registered). An
+a listed flour-mill mark with a wheat ear and arc is Tier 1
+(shares the main element, neighbouring trade, listed). An
 application from last year with unreadable status and a crescent in
 a circle is Tier 1 too (unknown ranks as applied; same trade). A
 Dubai bakery licence with a crescent in its Instagram logo is Tier 1

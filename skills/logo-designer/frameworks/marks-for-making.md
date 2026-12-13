@@ -63,6 +63,38 @@ other W the master is thickened (a second optical size) or the use is
 refused; say which. The inputs are norms: confirm every m with the
 maker, and rerun the sum with their figure.
 
+### Price of a design choice
+
+A design choice that adds a gap or thins a stroke (a keyline between
+two tones, a hairline outline, a cut-out) is costed, not described.
+Rerun W = 1.15 x m / (f / 100) with the new finest gap or stroke (f
+after the change) for each maker in the table, and report the new
+smallest width per process in mm, beside the old one. The choice is
+costed when the answer is a table of widths, not a phrase such as
+"areas shrink, a seam shows". If a width passes the smallest use on
+the usage list, the choice is refused or a thickened optical size is
+drawn for that use; say which.
+
+Worked case (Safa Textiles, fictional): a two-tone mark whose finest
+stroke is 1.8 units and whose tones touch, with a finest gap of 2.4
+units. Adding a keyline gap of 0.8 units between the tones makes the
+finest gap 0.8; the stroke stays 1.8.
+
+| Maker | Needs (m) | Before (mm) | After (mm) |
+|---|---|---|---|
+| Foil | 0.3 line, 0.4 gap | 20 | 58 |
+| Emboss | 0.5 line, 0.5 gap | 32 | 72 |
+| Weave | 0.7 (two yarns) | 45 | 45 |
+| Embroidery | 1.0 satin | 64 | 64 |
+| Thermal | 3 dots, 0.375 | 21 | 47 |
+
+The gap, not the stroke, now governs foil, emboss and thermal. A
+woven or stitched use ignores a gap of this kind, so only the first,
+second and last rows move. The label on the Safa shirt cuff is 25 mm,
+so foil, emboss and thermal fail there: the keyline stays on the 80 mm
+and wider uses, and the cuff gets the one-tone small master
+[judgment].
+
 Margin first: draw the finest stroke at least 1.15 times the maker's
 line and the finest gap at least 1.15 times the maker's gap, for
 spread and registration. Foil: line at least 1.2 units (0.34 mm),

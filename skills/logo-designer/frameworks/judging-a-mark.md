@@ -48,6 +48,9 @@ with no idea.
    optical corrections made. Craft is repairable in an afternoon;
    questions 1 to 5 are not.
 
+Scan beats poll: a preference count does not outweigh a failed read at
+size.
+
 ## The cold look
 
 Before choosing, look at each mark as a stranger would: open the

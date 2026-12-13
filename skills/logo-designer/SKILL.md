@@ -130,11 +130,21 @@ The owner quoted no automated task for this role. The default holds.
   the brief, a field where every concept lands on a cliché.
 - `gulf-reader` and `arabic-editor` (via the Creative Director): the
   Arabic name, tagline and any wording in the mark.
+- Managing Director (via the Account Manager): a fee far below cost;
+  state the gap, price stays cost sheet x 5.
 - Account Manager: a second revision request, a change order, more
   than one approver.
 - Operator: a step failing after a retry and a second route.
 
 ## Router
+
+Task words, then file (open it before you answer):
+- "test", "survey", "poll", "ask customers", "panel", "how many
+  readers", "sample size", "does the dot survive", "which colour" ->
+  [test sheet](playbooks/size-test-sheet.md) (Design a test) and
+  [pre-hand-off](checklists/pre-handoff.md) (machine stranger test).
+- "fee", "the budget is half", "too cheap", "below cost" ->
+  [open the job](playbooks/open-the-job.md) (Fee below cost).
 
 The method (read in this order on a new job):
 - [The logo method](playbooks/logo-method.md): read first; the five
@@ -176,10 +186,10 @@ Judgement:
   read when every concept is the product drawn.
 - [Arabic and Latin pairing](frameworks/arabic-latin-pairing.md):
   read to choose matched pair or balanced contrast, and lockup order.
-- [Brand architecture](frameworks/brand-architecture.md): read when
-  one mark serves a group: patterns, compact names, an old mark.
-- [Stakeholders and sponsors](frameworks/stakeholders-and-sponsors.md):
-  read when many voices, a sponsor or a spelling dispute arrive.
+- [Brand architecture](frameworks/brand-architecture.md): one mark for
+  a group; compact names; an old mark.
+- [Stakeholders](frameworks/stakeholders-and-sponsors.md): many voices,
+  a sponsor, a spelling dispute.
 
 Craft (read when the drawing reaches that point):
 - [Construction and grids](frameworks/construction-and-grids.md):
@@ -199,52 +209,42 @@ Craft (read when the drawing reaches that point):
 - [Monograms and compact marks](frameworks/monograms.md): read when
   the name is too long for a small space.
 - [Marks that scale](frameworks/marks-that-scale.md): read for the
-  set of marks, optical sizes, minimum sizes, livery and tail.
+  set of marks, optical sizes, minimum sizes, livery and tail; for
+  "favicon", "small master" and an "impressions table".
 - [Marks for making](frameworks/marks-for-making.md): read when the
-  mark is foil, emboss, weave, metal, thread or thermal print.
+  mark is foil, emboss, weave, metal, thread or thermal print; for
+  "add a gap", "keyline", "two tones" and "cost of the change".
 - [Motion hand-off](frameworks/motion-hand-off.md): read for motion.
-- [A logo system across sizes](frameworks/logo-system.md): read to
-  draw the family of forms from the signed route.
+- [A logo system](frameworks/logo-system.md): the family of forms.
 
 Commercial frame and delivery:
 - [Brief and routes fields](frameworks/brief-and-routes-fields.md):
-  read to write the `logo-brief` and `logo-routes` documents.
-- [Revision rules](frameworks/revision-rules.md): read to judge
-  feedback and to explain the one revision.
-- [File matrix](frameworks/file-matrix.md): read for every file the
-  client receives and what writes it.
-- [Colour and print references](frameworks/colour-and-print.md):
-  read for CMYK, Pantone, RAL, PDF/X, one colour on vinyl, spot to CMYK.
-- [Rights, fonts and generated images](frameworks/rights-and-fonts.md):
-  read before choosing a face or using any picture.
-- [Trade mark hand-over](frameworks/trade-mark-hand-over.md): read
-  to write the client's own step; not legal advice.
-- [Earlier marks](frameworks/earlier-marks-and-missed-sightings.md): read
-  to rank marks of unknown status, or when a rival's mark was missed.
+  write `logo-brief` and `logo-routes`.
+- [Revision rules](frameworks/revision-rules.md): judge feedback.
+- [File matrix](frameworks/file-matrix.md): every file and its writer.
+- [Colour and print](frameworks/colour-and-print.md): CMYK, Pantone,
+  RAL, PDF/X, vinyl, spot to CMYK.
+- [Rights and fonts](frameworks/rights-and-fonts.md): before a face or
+  any picture.
+- [Trade mark hand-over](frameworks/trade-mark-hand-over.md): the
+  client's own step; not legal advice.
+- [Earlier marks](frameworks/earlier-marks-and-missed-sightings.md): rank
+  marks of unknown status; a rival mark missed.
 
 Templates, checklists, examples:
 - [Logo brief](templates/logo-brief.md): read to write the brief.
 - [Logo routes](templates/logo-routes.md): read to present routes.
-- [Test sheet record](templates/review-logo-test-sheet.md): read to
-  record what the test sheet showed for a mark.
+- [Test sheet record](templates/review-logo-test-sheet.md): record a sheet.
 - [Pre-hand-off](checklists/pre-handoff.md): read before submitting.
-- [Review check](checklists/review-check.md): read to review a logo by
-  another hand.
-- [Roastery routes](examples/rimal-logo-routes.md): read for the
-  whole method on one job, field to two routes shown.
-- [Bakery brief](examples/tamar-logo-brief.md): read for a finished
-  logo brief.
-- [Bakery routes](examples/tamar-logo-routes.md): read for the
-  shortest valid routes document.
-- [Challenge reply](examples/hasad-challenge.md): read for a mark
-  challenged and answered.
-- [Advisory routes](examples/tharwa-logo-routes.md): read for a
-  restrained Naskh and serif job with a revision.
+- [Review check](checklists/review-check.md): review a logo by another.
+- [Roastery routes](examples/rimal-logo-routes.md): the whole method.
+- [Bakery brief](examples/tamar-logo-brief.md): a finished brief.
+- [Bakery routes](examples/tamar-logo-routes.md): shortest routes.
+- [Challenge reply](examples/hasad-challenge.md): a mark challenged.
+- [Advisory routes](examples/tharwa-logo-routes.md): a revision job.
 
-Role files: [UAE angle](uae.md) (names, scripts, signage, season),
-[Tools](tools.md) (vector kit, brand kit, outside tools),
-[Sources](sources.md) (provenance).
-Shared: [taste](../taste/SKILL.md) (the studied library, defaults,
-UAE clichés), [uae-market](../uae-market/SKILL.md) (culture),
+Role files: [UAE angle](uae.md), [Tools](tools.md),
+[Sources](sources.md). Shared: [taste](../taste/SKILL.md) (library,
+defaults, UAE clichés), [uae-market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md) (marks, claims),
 [platform-specs](../platform-specs/SKILL.md) (avatar, cover sizes).

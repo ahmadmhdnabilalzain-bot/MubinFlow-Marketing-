@@ -83,6 +83,59 @@ numbers ([marks for making](../frameworks/marks-for-making.md)):
    contrast) before any file is built. Done when the kit's report
    is attached.
 
+## Design a test that has a threshold
+
+Use it for any question phrased as "does it survive", "how often is it
+misread", "which colour" or "which of two marks". Every such test is
+an automated render-and-read test. No person is recruited: no
+customer sample, no native readers, no street survey (the machine
+stranger test in [pre-hand-off](../checklists/pre-handoff.md), the
+reads in [tools](../tools.md)). More on intervals and tests:
+[measurement intervals](../../measurement/intervals.md) and
+[test statistics](../../measurement/test-statistics.md).
+
+1. Unit and readers. The unit is a render: vary the size (16, 24, 32,
+   80 px), the ground, the blur, the crop and the font fallback. The
+   readers are model readers, each on its own cold prompt, no memory
+   of the other reads, the question fixed ("what word is this?",
+   "what sector?"). Done when the render list and the prompt are
+   written.
+2. Threshold first. Write, before any run: the read-rate that passes,
+   per size, and the sector placed [judgment]. Example form: name
+   read by at least 90 per cent of reads at 32 px, sector placed by
+   at least 3 in 5. Done when the line is dated before the run.
+3. How many reads. To catch a defect that shows in a share q of the
+   renders at least once, with chance c: **n = ln(1 - c) / ln(1 - q)**,
+   rounded up. For c = 0.95 and q = 0.10, n = 29; for q = 0.05, n =
+   59. Round up to cover every render variant. Done when n is
+   written with q and c.
+4. Report a count, an interval and the change. Count: k misreads in n.
+   Interval: Wilson score for a proportion, p = k/n, z = 1.96:
+   centre = (p + z^2/2n) / (1 + z^2/n); half-width = z x square root
+   of (p(1 - p)/n + z^2/4n^2) / (1 + z^2/n) [S40] [S41]. Difference
+   from a stated rate: an exact binomial test, the chance of k or
+   more misreads in n at that rate. Then say what would change the
+   decision (the number of misreads that flips pass to fail, or the
+   repair to try). Done when all three are written.
+5. A poll never overrides a read-back. If the mark fails the read at
+   size, a count of preferences for it changes nothing; repair, then
+   re-run [judgment].
+6. Residual risk, in the test note: models share blind spots, so the
+   interval describes these readers and renders, not all people. Write
+   it down; do not escalate it to a person, and do not claim a person
+   read the mark. The words are "checked by automated readers".
+
+Worked case (Najma Tea, fictional; Arabic name نجمة, dots on the
+first and last letters). Question: does the name misread at 24 px
+often enough to matter? Threshold, written first: misreads of 5 per
+cent or fewer. Defect that matters: one render variant in ten, so
+n = 29; 40 reads are run, ten renders of each of four grounds and
+blurs. Result: 6 misreads in 40, 15 per cent. Wilson: 7.1 to 29.1 per
+cent. Exact binomial against 5 per cent: chance of 6 or more in 40 is
+0.014, so the rate is above the stated one. Decision: fail; open the
+dots, then re-run. It would flip to a pass at 4 or fewer misreads in
+40 [judgment]. Residual risk: model readers share blind spots.
+
 ## Decision points
 
 - Fails only at 16 px: draw the small form and keep the full mark

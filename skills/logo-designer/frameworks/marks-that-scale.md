@@ -83,6 +83,19 @@ finest stroke and the finest gap are at least 1.2 units of a
 
 Daleel Home Care mark: a house with a wrench notch. At 16 px the
 notch fills; the small form drops it and keeps the roof line.
+Serving the favicon as its own file is how the small master is
+deployed; it is not an argument against it. The favicon file is the
+small master, so supplying it is the deployment step.
+
+### Rule: a failing size gets its own master
+
+When a table of placements shows a failing size, the fix is the master
+drawn for that size, uploaded as that file. Do not swap the whole
+mark for a one-colour mark to fix one size. Check value per
+impression, not only totals: a placement seen a thousand times a day
+at 16 px outweighs one seen twice at poster size, so rank the sizes by
+impressions before deciding which fails the client most
+[judgment].
 
 ## Failure modes
 

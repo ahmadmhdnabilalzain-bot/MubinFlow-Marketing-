@@ -356,3 +356,24 @@ thin the sentence also carries `[unverified]`.
 - tier: P
 - supports: [read: a line only] Article 6ter of the Paris Convention is
   used to protect flags and other state emblems of its states
+
+## S40
+- title: 7.2.4.1 Confidence intervals (Wilson method for a proportion)
+- publisher: NIST/SEMATECH e-Handbook of Statistical Methods
+- url: https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Wilson score interval for a proportion; same page as S310 in
+  the measurement pack, which read it
+
+## S41
+- title: Probable inference, the law of succession, and statistical
+  inference (E. B. Wilson, 1927)
+- publisher: Journal of the American Statistical Association 22 (158)
+- url: https://www.tandfonline.com/doi/abs/10.1080/01621459.1927.10502953
+- published: 1927
+- retrieved: 2026-12-13
+- tier: P
+- supports: the origin of the Wilson score interval; cited by NIST on
+  the page of S40, not opened here [unverified]
