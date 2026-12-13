@@ -3866,3 +3866,15 @@ The owner's words are in
   pack is retired; Gulf-wide content in other packs is cut to the
   UAE. Exam items that turn on another country are rewritten or
   dropped; in exam 1 marks they count as exam faults.
+
+### 4fr. Usage: keep the sessions, cut the waste; Haiku where simple (owner, 2026-12-13)
+
+- **Owner**: reducing sessions is not the answer; the work must not take
+  longer. "If there are stuff that are really simple, you can even use
+  Haiku. I don't mind. I mean, for me, you know better."
+- **Lead's rule**: model per task by difficulty. Haiku for mechanical
+  work (greps, renames, merges of checked branches, link and format
+  fixes, re-running checks); Sonnet for pack and code work; Opus for
+  exam writers (4fn) only. One fresh session per task; units sized to
+  about an hour so context stays small; lead checks read only what
+  they need.
