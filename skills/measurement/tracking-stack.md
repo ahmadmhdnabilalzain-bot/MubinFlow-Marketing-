@@ -10,6 +10,20 @@ Server events and de-duplication are in
 [server-side events](server-side-and-dedup.md). Consent limits are in
 [consent and privacy](consent-and-privacy.md).
 
+## Map
+
+- Lines 27-48: the stack in one view.
+- Lines 49-64: tag manager rules.
+- Lines 65-84: GA4 set-up.
+- Lines 85-101: pixels and server counterparts.
+- Lines 102-119: enhanced conversions.
+- Lines 120-143: consent mode.
+- Lines 144-162: server-side tagging.
+- Lines 163-187: offline conversion import.
+- Lines 188-208: call and chat tracking.
+- Lines 209-220: build order for a new client.
+- Lines 221-233: what usually goes wrong.
+
 ## The stack in one view
 
 1. **Data layer** on the site: the page pushes events and values in a

@@ -8,6 +8,17 @@ conversion-rate variants and lead-quality metrics. Companion files:
 [reach and engagement](kpi-reach-engagement.md),
 [cost, revenue and retention](kpi-cost-revenue-retention.md).
 
+## Map
+
+- Lines 22-60: sessions, users, engaged sessions.
+- Lines 61-82: clicks and click-through.
+- Lines 83-102: conversion rate.
+- Lines 103-141: which conversion rate.
+- Lines 142-159: lead quality.
+- Lines 160-168: site experience metrics.
+- Lines 169-176: what to do when figures differ.
+- Lines 177-188: what usually goes wrong.
+
 ## Traffic (Google Analytics 4 definitions)
 
 - **Session**: a period of user activity; 30 minutes without activity
@@ -154,6 +165,14 @@ of results.
   mobile and desktop [S40].
 - Speed matters to conversion, but the size of the effect is from case
   studies, not a law; do not promise a lift from a speed fix.
+
+## When two figures disagree
+
+Before comparing figures from two reports, follow [reconciling
+reports](reconciling-reports.md): same definition, period, zone,
+scope, window and counting rule first; totals of unique counts (reach,
+frequency) never add up across levels. Tolerances are in the
+[data-quality checklist](data-quality-checklist.md).
 
 ## Failure modes and first checks
 

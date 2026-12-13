@@ -2,15 +2,16 @@
 name: measurement
 description: >-
   Shared measurement standard for every agent: the one definition of each
-  KPI (reach, engagement rate variants, traffic, conversion, cost, revenue,
-  retention), unit economics (CAC, LTV, payback, break-even ROAS), UTM and
-  naming conventions, the event taxonomy for lead generation and
-  e-commerce, the tracking stack (tag manager, pixels, server-side events,
-  de-duplication, enhanced conversions, consent mode, offline import),
-  attribution, incrementality, test statistics (sample size, power,
-  peeking, sample-ratio mismatch), benchmark use, data-quality checks,
-  consent limits and reporting cadence. Load it before quoting, computing
-  or comparing any number, or setting up tracking for a UAE client.
+  KPI, unit economics (CAC, LTV with decay and discounting, payback,
+  break-even ROAS), UTM and naming conventions, event taxonomy and GA4
+  event limits, the tracking stack, attribution, incrementality, test
+  statistics, small-sample decisions (can we stop, how to word a verdict,
+  noisy automatic rules), intervals (difference of differences, lift
+  against break-even, small panels), reading test data, reconciling two
+  reports, totals across levels, target-to-spend planning, benchmarks,
+  data quality, consent limits and reporting cadence. Load it before
+  quoting, computing or comparing any number, judging a small or noisy
+  result, or setting up tracking for a UAE client.
 ---
 
 # Measurement: one meaning for every number
@@ -20,6 +21,55 @@ definition of each metric, of how conversions are tracked and named, and
 of how a test is judged. Role packs link here and keep only their own
 procedures. Formulas live in the KPI files and in unit economics; do not
 restate them elsewhere, link to them.
+
+## Start here: the words a client uses, and the file to open
+
+Open the file, then the section named. A file over 100 lines opens
+with a map of which lines answer which question; read the map first,
+then the lines it points to, not a cut of the first bytes.
+
+- "We only have a few results", "our test is small", "can we call
+  it", "can we stop early", "switch the other ad off":
+  [small-sample-decisions.md](small-sample-decisions.md), sections
+  "Can we stop or call it" and "Worded verdicts".
+- "How big should the test be", "how long must it run":
+  [small-sample-decisions.md](small-sample-decisions.md), "Sizing";
+  formula in [test-statistics.md](test-statistics.md).
+- "The rule keeps pausing good ads", "it fires every few days":
+  [small-sample-decisions.md](small-sample-decisions.md), "Automatic
+  rules fire on noise".
+- "How sure are we", "give me a range", "margin of error":
+  [intervals.md](intervals.md).
+- "We ran it in some branches only", "before and after":
+  [intervals.md](intervals.md), "A difference of differences".
+- "Does the lift pay for itself", "is the range above break-even":
+  [intervals.md](intervals.md), "A lift interval".
+- "We asked a few members", "eight of twelve said yes":
+  [intervals.md](intervals.md), finite populations and small panels.
+- "What is the test showing so far", "the two ads reached different
+  people", "clicks up but sales down", "run it again", "better on
+  every device but worse overall": [reading-test-data.md](
+  reading-test-data.md).
+- "The numbers do not match", "which report is right", "the total is
+  less than the sum of the parts": [reconciling-reports.md](
+  reconciling-reports.md).
+- "Reach against views", "unique people against plays": [KPIs:
+  reach](kpi-reach-engagement.md), "Reach and impressions", then
+  [reconciling-reports.md](reconciling-reports.md), "Totals".
+- "Which method should we use to read this", "do we need a test or a
+  model": [choosing-a-method.md](choosing-a-method.md).
+- "How much must we spend to hit this target", "cost climbs as we
+  scale": [spend-for-target.md](spend-for-target.md).
+- "The platform says it sold X, did it really": [spend-for-target.md](
+  spend-for-target.md), "Attributed against incremental", and
+  [incrementality.md](incrementality.md).
+- "Lifetime value", "customers leave over time", "cost of capital",
+  "new customers include returning ones", "cost of the next customer":
+  [ltv-and-cac-uncertainty.md](ltv-and-cac-uncertainty.md).
+- "The event names are a mess", "naming convention", "does case
+  matter", "name too long", "how many events can we send":
+  [event-limits.md](event-limits.md), then [event-taxonomy.md](
+  event-taxonomy.md).
 
 ## How to use the pack
 
@@ -119,6 +169,30 @@ partial period). Estimates carry a range. Modelled values are labelled.
   building a warehouse, sending CRM data to an ad platform, using
   Customer Match, custom audiences, a clean room, the Google tag gateway
   or the Data Manager API.
+- [Small and noisy results](small-sample-decisions.md): read when
+  someone asks whether a small or early result can be called, how to
+  word it, or why an automatic rule keeps misfiring.
+- [Intervals](intervals.md): read when a range is needed for a
+  difference of differences, a lift against break-even, a survey of a
+  small population or a proportion from a small panel.
+- [Reading test data](reading-test-data.md): read when a test is in
+  flight, arms reached unequal audiences, metrics disagree, a result
+  needs repeating, or data is split by segment.
+- [Reconciling reports](reconciling-reports.md): read when two reports
+  for one period disagree, or totals across ads, ad sets and campaigns
+  do not add up.
+- [Spend for a target](spend-for-target.md): read when a volume or
+  revenue target must be turned into a budget, or attributed and
+  incremental return differ.
+- [Lifetime value and CAC under uncertainty](
+  ltv-and-cac-uncertainty.md): read when LTV needs decay and
+  discounting, new-customer CAC includes returning customers, or
+  average and marginal cost differ.
+- [Event limits in GA4](event-limits.md): read when naming events,
+  checking case, length or count limits, or auditing near-duplicate
+  event names.
+- [Clean rooms and tag gateway](clean-rooms-and-tag-gateway.md): read
+  when a clean room or the Google tag gateway is proposed.
 - [Attribution](attribution.md): read when platform and analytics numbers
   disagree, or choosing a model or window.
 - [Incrementality](incrementality.md): read when asked whether a channel
