@@ -38,7 +38,7 @@ regulator acceptance.
   permission.
 - Photos of people: the client; AI people follow ledger 4cq and
   `compliance`.
-- Regulated claims (health, finance, legal, real estate, education): the
+- Regulated claims (health, finance, legal, education): the
   client, then `compliance`.
 - National emblem, flag, rulers' images, religious text: `compliance`
   first.

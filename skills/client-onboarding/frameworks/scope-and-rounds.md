@@ -98,10 +98,10 @@ additions to it [judgment].
 
 ## Regulated-sector rounds
 
-- In healthcare, real estate and finance, a claims review sits beside
+- In healthcare and finance, a claims review sits beside
   design rounds. A regulator's own approval step may take its own time;
-  it is not a round and is not agency delay. The compliance pack (files
-  `healthcare-advertising`, `real-estate-advertising`) holds the rules;
+  it is not a round and is not agency delay. The compliance pack (file
+  `healthcare-advertising`) holds the rules;
   record "permit outstanding" as a dependency with an owner [judgment].
 
 ## Deliverable acceptance

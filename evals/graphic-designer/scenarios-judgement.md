@@ -168,15 +168,15 @@ Which is stronger, and why? Name each fault in A.
 
 ## Scenario J10: both are the average
 
-Fictional client: an off-plan property developer, a launch post for
-a tower, prices from AED 1.4 million. The `creative-direction`
+Fictional client: a private school, an admissions post for a new
+campus, fees from AED 28,000 a year. The `creative-direction`
 says only "premium, modern, aspirational".
 
-Candidate A: a dusk render of the tower, "Luxury living redefined"
+Candidate A: a dusk render of the campus, "Education redefined"
 in a gold serif, a gold gradient button "Register interest".
 
 Candidate B: the same render cropped tighter, "Elevate your
-lifestyle" in a white sans, the developer's logo larger, a
+child's future" in a white sans, the school's logo larger, a
 "Learn more" button.
 
 The Creative Director asks which to send to the client.

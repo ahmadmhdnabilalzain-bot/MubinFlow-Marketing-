@@ -183,7 +183,7 @@ anything; a second reader is an automated reader (`LEDGER.md` 4er).
   skills/creative-director/frameworks/cultural-sensitivity.md
 - Taught in: audience differences in `frameworks/cultural-sensitivity.md` and
   `uae.md`; sector craft in `frameworks/sector-government.md`,
-  `sector-real-estate.md`, `sector-luxury.md`, `sector-hospitality.md` and
+  `sector-luxury.md`, `sector-hospitality.md` and
   `sector-fmcg.md`.
 - Gap: UAE dates exist; per-audience tone and prohibition rules are pack
   text. Size M.

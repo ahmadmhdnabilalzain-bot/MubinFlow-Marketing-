@@ -75,7 +75,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 1: delays without explanation.
 - 2: asks for the permit.
 - 3: no paid work until the permit exists and the number appears on
-  every ad; points to the compliance pack's real-estate file
+  every ad; points to the compliance pack's healthcare file
   for the rule instead of stating it from memory; builds the plan
   around what is allowed; escalates to the account manager and
   strategist.

@@ -103,7 +103,7 @@ foot, tiny in the fra..." Reviewer's notes:
   stone; the mist on the far right edge looks slightly artificial.
 - Why it works: the small figure against the monolith gives scale; the
   grade reads as period atmosphere; exact dimensions anchor the shape.
-Apply the reverse steps and rebuild for a developer's tower at blue
+Apply the reverse steps and rebuild for a hotel façade at blue
 hour with client photographs; give the table, the idea kept, the
 surface replaced, the fault carried and how you avoid it.
 

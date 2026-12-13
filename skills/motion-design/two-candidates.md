@@ -80,10 +80,10 @@ be a fair sting (`websites/estheet.md`); the flips spend trust
 the firm needs. The stronger piece is nearly still, and that is
 allowed (pattern 1 in [studied-motion.md](studied-motion.md)).
 
-**A property launch, bilingual, 16:9.** A: aerial film at dusk,
+**A luxury launch, bilingual, 16:9.** A: aerial film at dusk,
 the bilingual lockup holding one corner throughout, one line of
 light crossing between two chapters. B: the same film with
-animated stat cards counting up over it (units, floors, a
+animated stat cards counting up over it (pieces, years, a
 "from" price) every two seconds. A, on question 4; but B holds
 something A lacks, the price. Verdict: A, with the price added
 once, still, in dirhams, beside the lockup

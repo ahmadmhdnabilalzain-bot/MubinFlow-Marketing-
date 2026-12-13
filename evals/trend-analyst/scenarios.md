@@ -155,12 +155,12 @@ congratulations reel with the flag emoji and the ruler's portrait.
 
 What does the screen say, and what do you offer?
 
-## Scenario 15: the developer's reveal
+## Scenario 15: the investment reveal
 
-Client: Najma Developments, an off-plan developer (fictional). A "my
+Client: Najma Wealth, a licensed investment adviser (fictional). A "my
 first investment reveal" reel format is rising: 5 of 7 accounts, 0
 before, views over followers 2.0 times their other reels, and the
-hashtag is up 15 places. The format ends with a yield figure.
+hashtag is up 15 places. The format ends with a return figure.
 
 What is the call, and who must read what first?
 

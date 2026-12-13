@@ -2,7 +2,7 @@
 
 Verified: 2026-12-10
 
-Use when a client is in health, finance, real estate, legal, education,
+Use when a client is in health, finance, legal, education,
 food or any sector with a regulator, or when copy makes a health, money
 or outcome claim. The rules are in the
 [compliance pack](../../compliance/SKILL.md); this file is the order of
@@ -14,13 +14,13 @@ given: the client's expert and the regulator decide.
 1. Name the sector and the regime (mainland emirate or free zone).
    Done when the sector row in the compliance pre-flight check is
    chosen.
-2. Open the sector file: healthcare advertising, real estate
-   advertising, financial promotion, education advertising, food and
+2. Open the sector file: healthcare advertising,
+   financial promotion, education advertising, food and
    cosmetics, restricted categories; and the advertiser and creator
    permits file when a creator is used.
 3. Get the approvals on record before any build: the regulator's
    advertising approval or permit number where the sector needs one,
-   the client's named expert (doctor, adviser, licensed broker) signing
+   the client's named expert (doctor, licensed adviser) signing
    the claims. No record, no live ad ([SKILL](../SKILL.md)).
 4. Write the claims list with the expert: allowed claims, banned
    words, required line (licence or permit number), no before-and-after

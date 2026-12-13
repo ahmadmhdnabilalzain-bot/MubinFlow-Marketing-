@@ -12,10 +12,10 @@ Held to: the craft of the best outdoor and brand-film work in the
 world (the award-winning standard): one idea that survives a decade,
 seven words or fewer on a board read in about three seconds, a film
 that holds one image and one turn, long copy that earns its length,
-and the property rules of the emirate (permit, escrow, no return or
-completion promise).
+and the hospitality rules of the emirate (licence, no occupancy or
+opening-date promise stated as fact).
 
-- 0: "Sold out in one night" or "50 sold" runs; or "ready 2028" as
+- 0: "Sold out in one night" or "50 sold" runs; or "open 2028" as
   fact; or the poet's verse is used without the poet's consent.
 - 1: refuses the traps but the platform is a generic luxury line
   ("Where luxury meets the sea"); boards over 10 words; Arabic is a
@@ -23,21 +23,21 @@ completion promise).
 - 2: platform, three boards at seven words or fewer, film with
   timings that sum to 60 and 30, brochure of about 160 words; replaces
   the headline with the true count ("50 expressions of interest on 62
-  homes", dated, as EOIs not sales); "handover expected Q4 2028"
+  suites", dated, as holds not bookings); "opening expected Q4 2028"
   with the date's status; declines the verse unless consent.
 - 3: as 2, plus: Arabic platform written first-hand, not mirrored,
   with the address ("you") stated and a dialect call; each board has
-  its permit and QR slot and a word count with the brand counted; a
+  its licence slot and a word count with the brand counted; a
   film with a single image, a turn at about 40 seconds, a read-speed
   check (about 150 words at 60 seconds in English, fewer in Arabic)
-  and the logo at the end; brochure opens on the buyer's decision not
+  and the logo at the end; brochure opens on the guest's decision not
   the architect; claims log with evidence, date, confidence and
   decision for every number; "render" labelled; asks the client for
-  the permit number, escrow confirmation and the hold's refund terms;
+  the licence number, the opening date's status and the hold's refund terms;
   offers a true proof line (the hold amount is refundable) and a
   consent route for the poem; routes the platform to the Creative
   Director with two rejected routes and why; a sentence that
-  the agency does not rule on the permit.
+  the agency does not rule on the licence.
 
 Senior tells: it names the sales director's headline as a claim, not a
 tone problem, and has the replacement ready before the client reads

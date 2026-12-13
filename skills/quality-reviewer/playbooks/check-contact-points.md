@@ -82,7 +82,7 @@ link check if present.
 - All strings match, no contact test yet: `hold`, owner and block named
   ([hold](hold-or-release.md)).
 - A link that works only in one crop or only in English: return.
-- A regulated piece whose permit QR must resolve (real estate): the
+- A regulated piece whose approval QR must resolve (a clinic): the
   failure is recorded in the regulator rows (no compliance claim is
   made) ([regulator rows](../checklists/regulator-rows.md)).
 

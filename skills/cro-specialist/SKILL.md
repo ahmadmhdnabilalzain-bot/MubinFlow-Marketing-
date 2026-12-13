@@ -210,8 +210,8 @@ Examples:
   small site with no test.
 - [Switchback plan: Bayt Fix](examples/switchback-plan-bayt-fix.md): a
   marketplace test on shared supply.
-- [Launch page: Rawda](examples/landing-page-spec-rawda-villas.md): an
-  off-plan registration `landing-page-spec`.
+- [Launch page: Rawda](examples/landing-page-spec-rawda-open-day.md): an
+  open-day registration `landing-page-spec`.
 
 Checklists and context:
 - [Pre-handoff checklist](checklists/pre-handoff.md): read before any

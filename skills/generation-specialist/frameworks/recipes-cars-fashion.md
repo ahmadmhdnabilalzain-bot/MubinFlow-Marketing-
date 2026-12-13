@@ -1,10 +1,10 @@
-# Recipes: cars, fashion and property
+# Recipes: cars and fashion
 
 Verified: 2026-12-06
 
-Use when the subject is a car, a garment or accessory, or a property. These
-three subjects punish a model's weakest habits: exact shape, fine print and
-exact place. In each, the real thing is the product, so the first question
+Use when the subject is a car or a garment or accessory. These
+two subjects punish a model's weakest habits: exact shape and fine
+print. In each, the real thing is the product, so the first question
 is always [composite or generate](../playbooks/composite-or-generate.md).
 Craft judgement unless tagged [judgment].
 
@@ -102,44 +102,6 @@ Nothing here is a prompt to reuse. Build each piece through the
   shows.
 - Hands: not visible, or five clear fingers.
 - The model is invented, consistent between shots, and not a real person.
-
-## Property
-
-### Shots that land
-
-1. The photograph of the real unit or building, with a slow push-in or a
-   gentle lateral drift; light constant.
-2. Aerial-feeling establishing shots made from a real aerial photograph as
-   the still.
-3. Amenity details (a pool edge, a gym wall of mirror avoided) as stills.
-4. Staged interiors by edit with a clear label (see the interiors recipe).
-
-### Shots that fail
-
-- A generated skyline or landmark offered as "the view": look-alikes
-  mislead and are a claim.
-- A building that has not been built shown as finished without a render
-  label: the developer's render is the source, not the model's.
-- People strolling in the foreground: crowds and faces.
-- A floor plan, a price or a permit number in the picture: words and
-  figures are the renderer's.
-- Scale errors: a pool too large, a room too deep.
-
-### Spec facts that matter (layer 3)
-
-- Never describe a specific tower or community by name to the model; give
-  the photograph or the developer's render as the reference.
-- The sector's rules on what a property advertisement shows and states are
-  `compliance`'s; the piece is held until cleared (see the shared pack).
-
-### Accept rows
-
-- The unit, floors, balcony and view equal the client's source image in
-  position and number.
-- No people, or two at most, from behind.
-- No text or figures anywhere.
-- The label "illustrative" or "visualisation" is planned where the picture is
-  not the real photograph.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

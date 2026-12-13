@@ -86,7 +86,7 @@ practice, not a measured result. Source key:
 
 ## Scenario WQ1-4: a long YouTube video
 
-- Title and thumbnail: 0 "Burj Alfa Homes: the best tower"; 2 a
+- Title and thumbnail: 0 "Burj Alfa Dental: the best clinic"; 2 a
   viewer-question title and a three-word thumbnail; 3 also gives
   three title options on different promises and a test plan. [S3]
 - First 60 seconds: 0 a logo and a welcome; 2 promise, stakes and a
@@ -95,11 +95,11 @@ practice, not a measured result. Source key:
 - Structure: 0 ten questions in a flat list; 2 chapters with a seam
   device each (an open loop, a re-hook, a change of place); 3 also
   places the hardest question mid-way. [judgment]
-- Developer role: 0 sells the tower throughout; 2 the developer
+- Clinic role: 0 sells the clinic throughout; 2 the clinic
   appears in two named places and the rest helps the viewer;
   3 states that trust is the product and sets a disclosure line. [S4]
-- Facts: 0 invents escrow and payment rules; 2 marks every rule
-  "check with the regulator and the broker"; 3 also names the
+- Facts: 0 invents licence and fee rules; 2 marks every rule
+  "check with the regulator and the medical director"; 3 also names the
   source to check and the client's signatory. [S7, judgment]
 - Metrics: 0 views; 2 average view duration and click rate on the
   thumbnail; 3 also reads retention by chapter. [S3]

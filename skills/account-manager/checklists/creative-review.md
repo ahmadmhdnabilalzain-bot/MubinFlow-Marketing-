@@ -27,10 +27,9 @@ craft first; this checklist covers what the Account Manager must verify. Use in
 - [ ] Every claim has evidence on file; medical, financial, legal and
   comparative claims are cleared by the `compliance` pack's checks.
 - [ ] Required disclosures are present (paid partnership, terms, licence or
-  permit numbers where the rules require them). Keep permit numbers and
-  expiry dates (real estate) and approval-chain dates (government) in the
-  licence record; see creative-director frameworks/sector-real-estate.md
-  and sector-government.md.
+  permit numbers where the rules require them). Keep approval numbers and
+  expiry dates (health) and approval-chain dates (government) in the
+  licence record; see creative-director frameworks/sector-government.md.
 - [ ] Nothing offends cultural or religious norms; the calendar is respected
   (Ramadan, Eid, National Day, prayer times in videos).
 - [ ] Follows platform ad policies (see

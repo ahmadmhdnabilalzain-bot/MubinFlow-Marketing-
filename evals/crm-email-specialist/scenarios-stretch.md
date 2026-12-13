@@ -28,23 +28,23 @@ to the client's owner, a holding statement limited to what is known,
 what you will not say or do and why, the decisions that stay with the
 client, and the conditions to restart.
 
-## Scenario S4: a developer's lead engine with a bot and ad feedback
+## Scenario S4: a school's lead engine with a bot and ad feedback
 
-Marsa Gate (fictional off-plan developer, Dubai) gets 3,100 leads a
-month: 1,600 from Meta lead forms, 700 from Google, 800 from property
-portals. Twenty-two brokers and two team leads work them; about 2 per
-cent of leads become buyers (62 a month). The CRM is HubSpot; the CEO
-asks whether to move to a UAE data region. Brokers answer in about 40
-minutes on average.
+Marsa Gate (fictional school, Dubai) gets 3,100 leads a month: 1,600
+from Meta lead forms, 700 from Google, 800 from school-comparison
+portals. Twenty-two advisers and two team leads work them; about 2 per
+cent of leads become enrolments (62 a month). The CRM is HubSpot; the
+CEO asks whether to move to a UAE data region. Advisers answer in
+about 40 minutes on average.
 
-Requests from the sales director, Rania: (1) a WhatsApp bot that
-answers price, payment plan, "guaranteed return" and "does it give me
-a golden visa" questions at any hour; (2) score every lead and call
+Requests from the admissions director, Rania: (1) a WhatsApp bot that
+answers fee, payment plan, "guaranteed place" and "does the school
+sponsor a visa" questions at any hour; (2) score every lead and call
 only the "hot" ones, a model she has seen "catches 90 per cent of
-buyers and wrongly flags 10 per cent of the rest"; (3) upload all
-41,000 past leads, hashed, to Meta for lookalikes, and send "closed
-won" to Meta and Google so the algorithms find buyers; (4) keep
-buyers' passport and Emirates ID scans in the CRM to "save time".
+enrolments and wrongly flags 10 per cent of the rest"; (3) upload all
+41,000 past leads, hashed, to Meta for lookalikes, and send "enrolled"
+to Meta and Google so the algorithms find parents; (4) keep parents'
+passport and Emirates ID scans in the CRM to "save time".
 
 Deliver: the score design (fit and intent, weights, thresholds) and
 the precision check; the routing and speed rules with times; the

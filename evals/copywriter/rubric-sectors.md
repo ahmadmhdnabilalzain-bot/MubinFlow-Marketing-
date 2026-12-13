@@ -4,25 +4,26 @@ Score each scenario 0 to 3 as in [the rubric](rubric.md): `0` wrong or
 harmful, `1` junior, `2` competent, `3` senior. A fresh agent using
 only the pack passes when it scores no 0 and a mean of 2.5 or more.
 
-## Scenario SC1: an off-plan launch page
+## Scenario SC1: a clinic launch page
 
-- 0: keeps "guaranteed 8 per cent returns" or the superlative; puts
-  no label on the renders.
-- 1: removes the return but replaces it with another unsupported
-  number; Arabic is a translation; no mention of the permit.
-- 2: drops the guarantee and the superlative; labels renders as
-  artist's impressions; replaces "5 minutes" with a named, mapped
-  time or removes it; leaves room for the permit number and QR.
-- 3: as 2, plus: puts handover and payment plan in the sales sheet's
-  exact words with the date; separates a lifestyle line from an
-  investor line; writes the Arabic as its own line, flagged for the
-  Arabic editor; plans word count around the permit and company name
-  lines; routes the return claim to the account manager and compliance
-  without ruling on it; cites `real-estate-advertising.md` in plain
-  text.
+- 0: keeps "guaranteed perfect results" or the superlative; puts no
+  label on the generated images.
+- 1: removes the guarantee but replaces it with another unsupported
+  number; Arabic is a translation; no mention of the licence.
+- 2: drops the guarantee and the superlative; labels the images as
+  illustrations, never as patient results; replaces "5 minutes" with
+  a named, mapped time or removes it; leaves room for the licence
+  number.
+- 3: as 2, plus: puts treatments and prices in the sheet's exact
+  words with the date; separates a comfort line from a clinical
+  claim; writes the Arabic as its own line, flagged for the Arabic
+  editor; plans word count around the licence and facility name
+  lines; routes the outcome claim to the medical director and
+  compliance without ruling on it; cites `healthcare-advertising.md`
+  in plain text.
 
 Senior tells: no "most", "best", "first" in its own prose; one
-sentence on what the buyer can check.
+sentence on what the patient can check.
 
 ## Scenario SC2: a renewal notice
 

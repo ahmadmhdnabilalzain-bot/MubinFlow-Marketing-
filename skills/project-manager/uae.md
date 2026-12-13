@@ -101,12 +101,6 @@ date until announced. Arm the launch instead of dating it:
 
 ## Permits and reviews: lead times in the schedule
 
-- Real estate advertising in Dubai needs a permit through the
-  Dubai Land Department's Trakheesi system; the service shows a
-  completion time of one working day, with a broker needing a
-  marketing contract from the owner for most types [S2].
-  Plan one working day plus a one-day buffer, and file when content
-  is final, because a changed ad needs a new permit [judgment].
 - Health advertisements: the Ministry of Health and Prevention
   licenses health advertisements for clinics, hospitals, pharmacies
   and non-medical companies, with a listed processing time of three

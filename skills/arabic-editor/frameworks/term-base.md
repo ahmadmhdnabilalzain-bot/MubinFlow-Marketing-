@@ -30,7 +30,7 @@ or a secret: write an entry so it can stand without them.
 
 | Field | Entry |
 | Term (English) | the English word or phrase |
-| Sector | clinic, legal, finance, property, food, retail, general |
+| Sector | clinic, legal, finance, food, retail, general |
 | Preferred Arabic | the form, with marks only where needed |
 | Plural or variants | plural, article form, accepted spellings |
 | Not used | the rejected form and why |
@@ -59,7 +59,7 @@ proposed row is not used.
 - **Core**: forms every client shares (booking, order, delivery,
   offer, price, terms).
 - **Sector**: one block per sector, from the sector framework (clinic,
-  legal, finance, property, food).
+  legal, finance, food).
 - **Not used**: forms the agency never writes and why.
 - **Names and places**: standard Arabic forms of places and
   institutions the clients mention often. A person's name never

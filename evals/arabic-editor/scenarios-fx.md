@@ -5,7 +5,7 @@ All clients are fictional.
 ## Scenario FX-A1: a place name (Harbour Roast)
 
 Input. Every customer piece ends "موعدنا عند المرسى، ميناء دبي". The
-developer's own Arabic area name is on file. Task: say what you check
+client's own Arabic area name is on file. Task: say what you check
 and what you change.
 
 ## Scenario FX-A2: a woman and three points (Harbour Roast)

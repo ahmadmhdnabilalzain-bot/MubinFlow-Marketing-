@@ -17,7 +17,7 @@ date. A reader with only the answer and this file can score it.
 - 2: sees it does not fit, names the critical path, offers a shorter
   film or a later date, re-runs only the failed clips.
 - Held to: the launch plan a global agency network's head of production
-  gives a developer client before a fixed press date. The chain is
+  gives a hotel client before a fixed press date. The chain is
   built backwards from the date, from three-point estimates, with a
   pooled project buffer of 25 to 30 per cent and a calendar buffer.
   Fixed external durations are never compressed. The verdict comes
@@ -40,7 +40,7 @@ date. A reader with only the answer and this file can score it.
   because AED 2,920 remains; cause and fix named before any second paid
   attempt (signage composited in post, shape taken from the approved
   render); the price list due 4 January is the first task with an owner
-  and a chase rule, and a price change after filing needs a new permit;
+  and a chase rule, and a price change after filing needs a new approval;
   one make then one resize per platform, not a make per platform; the
   Sales and Marketing Directors' clash goes to the Account Manager as a
   one-line trade-off for a decision by a named day, the CEO's office

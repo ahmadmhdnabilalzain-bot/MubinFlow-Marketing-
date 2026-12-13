@@ -274,15 +274,13 @@
 - supports: Trends data is a sample of searches, normalised to time and
   place and scaled 0 to 100 for relative comparison
 ## S55
-- title: Real Estate Ad Permit (e-service)
-- publisher: Dubai Land Department
-- url: https://dubailand.gov.ae/en/eservices/real-estate-ad-permit/
+- title: Issue or renew a licence for a health advertisement
+- publisher: Ministry of Health and Prevention (MOHAP)
+- url: https://mohap.gov.ae/en/w/issue-license-/-renew-license-for-a-health-advertisement
 - published: n.d.
 - retrieved: 2026-12-11
 - tier: P
-- supports: the permit covers the listed advertising channels and
-  events, is applied for in the Trakheesi system, and an advert form
-  is attached
+- supports: who applies, processing time listed as 3 working days
 ## S56
 - title: VAT guides, references and public clarifications
 - publisher: Federal Tax Authority

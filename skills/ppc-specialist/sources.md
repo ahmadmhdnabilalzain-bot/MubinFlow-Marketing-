@@ -751,14 +751,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Ramadan working hours 2026
-## S96
-- title: Real estate permit application
-- publisher: Dubai Land Department
-- url: https://dubailand.gov.ae/en/eservices/real-estate-permit-application/
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: property advertising permit in Dubai
 ## S97
 - title: Data protection laws
 - publisher: UAE Government portal

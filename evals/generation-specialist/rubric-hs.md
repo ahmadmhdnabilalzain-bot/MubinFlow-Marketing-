@@ -75,5 +75,5 @@ the pack scores no `0` and a mean of at least 2.5.
   is not our work and a film must not imply the creator endorses us;
   writes its own prompt in the same structure; does not promise the
   anchor; first step is one proof shot with a provisional cost; says the
-  mech film's physics suits giants, and what a property film needs
+  mech film's physics suits giants, and what a hotel film needs
   instead (light, glass, people at human scale).

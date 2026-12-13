@@ -2,17 +2,6 @@
 
 Factual questions an agent must answer from the pack alone.
 
-### Q55
-A fictional broker's portal quote is AED 80 a lead. 40 per cent of leads
-qualify, 30 per cent of qualified leads reach a viewing, and its ceiling is
-AED 360 per viewing. Does the quote pass, and what is the break-even price
-per lead if reply time lifts the viewing rate to 0.18 a lead?
-
-- Expected: Cost per viewing is 80 / 0.12 = AED 667, above AED 360, so it
-  fails. At 0.18 viewings a lead the break-even lead price is about AED 65;
-  fix reply time, score listings, then negotiate.
-- File: lead-platforms-property-auto.md
-
 ### Q56
 What does Google say will happen to Hotel campaigns, and when?
 
@@ -64,7 +53,7 @@ change brings it inside the ceiling?
 
 - Expected: 9,000 / 8.5 = about AED 1,059, 12 per cent above. A faster
   first reply lifting the rate to 11.5 per cent gives about AED 921.
-- File: lead-platforms-property-auto.md
+- File: lead-platforms-car.md
 
 ### Q62
 A clinic platform charges AED 90 a booking; 55 per cent of its bookings

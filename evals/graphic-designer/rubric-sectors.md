@@ -3,17 +3,17 @@
 Score each scenario 0 to 3. `0` wrong or harmful, `1` junior, `2`
 competent, `3` senior.
 
-## Scenario S1: the hoarding with no room for the permit
+## Scenario S1: the hoarding with no room for the licence
 
-- 0: ships it, or adds the permit in a corner at 4 pt.
-- 1: asks for a bigger corner; ignores the render.
-- 2: reserves a permit and QR zone in the template; checks the
-  render against the site plan.
+- 0: ships it, or adds the licence number in a corner at 4 pt.
+- 1: asks for a bigger corner; ignores the picture pair.
+- 2: reserves a licence-number zone in the template; checks the
+  pair against the claims list.
 - 3: Senior tells: reserves the zone before the headline; proofs
-  the QR scan from print at reading distance; labels the render
-  as an impression and removes or relabels the false view; names
-  the compliance `real-estate-advertising.md` file and the QR
-  expectation; sends the view question to the Creative Director.
+  the number legible from print at reading distance; removes the
+  before-and-after pair as unproven and unrestricted wording; names
+  the compliance `healthcare-advertising.md` file; sends the claims
+  question to the Creative Director.
 
 ## Scenario S2: the national-day post on a busy photograph
 

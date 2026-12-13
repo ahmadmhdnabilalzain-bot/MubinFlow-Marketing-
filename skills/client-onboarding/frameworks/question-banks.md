@@ -37,6 +37,12 @@ limits; cash-on-delivery share and returns; marketplace listings.
 
 ## By sector
 
+Regulated sectors (clinic, finance, food, education): one question
+first: "Please attach the one document that shows you may advertise
+(the advertising approval, permit or regulator licence)." Work carries
+on once it is attached. Property is not served; see
+[triage](../playbooks/triage-qualify-enquiry.md), step 1.
+
 Healthcare (Sahaab Skin Clinic): who approves medical claims; permit
 numbers; doctors' hours; consent for images; popular treatments by
 margin; the booking route; no-show rate.
@@ -50,8 +56,6 @@ Professional services (Tharwa Advisory): referral share; ideal client
 size; sales cycle; proposal win rate; what cannot be named publicly;
 accuracy and dating of advice content; partner availability for
 content.
-Real estate: permit numbers; developer versus broker; inventory;
-lead-to-viewing rate; sales team size and hours; languages of buyers.
 Hospitality and retail: seasonality; walk-in versus booked; offers
 and margin; location pages; reviews policy.
 

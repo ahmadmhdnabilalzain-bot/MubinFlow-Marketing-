@@ -56,7 +56,7 @@ counsel decides (the client's own approval).
   claim, the condition sits within one line of the claim, not in a
   distant footer.
 - Licence, permit and approval numbers: a fixed place in the layout
-  (see `sector-real-estate.md`, `sector-government.md`, and the
+  (see `sector-government.md`, and the
   healthcare and financial rules in the compliance pack). The agent
   leaves the number blank if it is not given and says so; never
   invents one.

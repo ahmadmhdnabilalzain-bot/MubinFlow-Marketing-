@@ -152,8 +152,6 @@ Playbooks, one per job (every prompt is built through the
   ([example](examples/dar-al-hilwa-sweets-film.md)),
   [bulk](playbooks/bulk-programme.md)
   ([example](examples/sidra-court-programme.md)),
-  [true views](playbooks/true-views-and-impressions.md)
-  ([example](examples/sidra-court-true-views.md)),
   [shot plan from reports](playbooks/shot-plan-from-reports.md)
   ([example](examples/shot-plan-from-reports.md)).
 - [Audit](playbooks/audit-first-attempt.md): monthly;
@@ -198,7 +196,7 @@ Frameworks:
 - Recipes: [fragrance](frameworks/recipes-fragrance.md),
   [Ramadan back-schedule](frameworks/ramadan-back-schedule.md),
   [food, interiors](frameworks/recipes-food-and-interiors.md),
-  [cars, fashion, property](frameworks/recipes-cars-fashion-property.md);
+  [cars, fashion](frameworks/recipes-cars-fashion.md);
   [dress and settings](frameworks/emirates-dress-settings.md): any person.
 - [UAE method](frameworks/gulf-method.md); Arabic:
   [pictures](frameworks/gulf-method-pictures.md),

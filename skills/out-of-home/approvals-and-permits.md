@@ -43,8 +43,8 @@ Elsewhere: ask the owner which authority applies [unverified].
 
 ## Layer 3: the category
 
-DDA lists a no-objection letter source per category: property
-(RERA), events, film, health, consumer products, promotions and
+DDA lists a no-objection letter source per category: events, film, health,
+consumer products, promotions and
 raffles, financial services, education [S29]. The compliance pack holds
 the rules for each. See [Content flags](restricted-content-flags.md).
 

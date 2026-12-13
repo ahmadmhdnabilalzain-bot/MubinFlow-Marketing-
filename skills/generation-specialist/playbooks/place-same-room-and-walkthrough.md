@@ -13,7 +13,7 @@ Gap G12; route file `docs/benchmarks/routes/g12-*.md`. Built on
 ## Inputs
 
 The client's photographs: 8 or more a room, wide and corner angles,
-taken at one hour, with the floor plan. For a tower or a plan with no
+taken at one hour, with the floor plan. For a plan with no
 photographs, a 3D model or the architect's renders. The continuity sheet
 place block, the signed `production-plan`. People in the tour are AI
 characters ([AI characters](ai-characters-across-shots.md)).
@@ -52,9 +52,9 @@ characters ([AI characters](ai-characters-across-shots.md)).
 
 - Photographs cover a room in only one angle: make no new angle of it
   in motion; use a slow push or hold on the real photograph.
-- A precise walk-through of a tower or off-plan unit with no
+- A precise walk-through of a showroom or fit-out with no
   photographs: build it in Blender (`skills/blender`) so layout is exact; label
-  it as a render of the plan, never as the finished unit.
+  it as a render of the plan, never as the finished space.
 - The photographs differ in hour or white balance: grade the stills to
   one light before they are references; do not mix them as they came.
 - The client wants rooms to look larger or brighter than they are:
@@ -73,7 +73,7 @@ list in plan order, drift rows, and the "generated" label rows.
 - The layout described again, differently, in each prompt.
 - A return to a room started from another room's last frame.
 - Light that changes between rooms with no reason.
-- A view, sea or tower, that the window does not have.
+- A view that the window does not have.
 
 ## Effort
 

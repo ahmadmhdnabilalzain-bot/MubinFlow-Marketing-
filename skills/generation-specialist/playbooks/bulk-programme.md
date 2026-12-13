@@ -43,7 +43,7 @@ quotes (read at planning, never assumed).
 8. Sample at least one in five; every person, label, price and view is
    checked. Automated checks may refuse, never accept.
 9. Release: the client's authorised user releases. No automation posts
-   to broker channels or any public channel.
+   to partner channels or any public channel.
 10. No ladder of cheaper models for "background" assets; one asset, the
     model that fits.
 11. Arabic and English sets share pictures; only text and voice differ.
@@ -69,4 +69,4 @@ sampling rule, the release path, the true total.
 ## Effort
 
 A day to plan; reviewer hours are the bulk of the work.
-Example: [off-plan programme](../examples/sidra-court-programme.md).
+Example: [showroom programme](../examples/sidra-court-programme.md).

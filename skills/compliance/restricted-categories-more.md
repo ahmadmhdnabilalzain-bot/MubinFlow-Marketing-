@@ -124,7 +124,7 @@ a primary page; the entries are [judgment] unless tagged.
 - Hotels and restaurants: a hotel may advertise rooms, spa and halal
   dining; any mention of bars, brunches defined by drinks or in-room
   minibar offers is alcohol promotion [S73][judgment].
-- Pharmacy, health, finance, real estate, education and food ads need
+- Pharmacy, health, finance, education and food ads need
   the relevant authority's approval before publication (Art.
   33(10)) [S73]. These are not restricted categories as such;
   check their own topic files.

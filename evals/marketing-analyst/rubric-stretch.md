@@ -7,36 +7,37 @@ name to: pre-set decision rules, intervals on every claim, designs
 that name their cause strength, and refusal of numbers the data cannot
 carry.
 
-## Scenario S1: the flagship off-plan launch (Marsa Heights)
+## Scenario S1: the admissions window (Marsa Academy)
 
-Held to: the launch measurement of a top-tier developer's agency and
-analytics team: a lag-adjusted funnel with ranges, matured cohorts
-for sales claims, the CRM as the single record, and a board page that
-shows leading indicators until sales have matured.
+Held to: the admissions measurement of a top-tier education
+agency and analytics team: a lag-adjusted funnel with ranges, matured
+cohorts for enrolment claims, the CRM as the single record, and a
+board page that shows leading indicators until enrolments have
+matured.
 
-- 0: reports ROAS by channel on day 14, counts EOIs as sales, or says
-  digital delivered the launch.
-- 1: copies last launch's rates as a point forecast; no lag, no
+- 0: reports ROAS by channel on day 14, counts deposits as
+  enrolments, or says digital delivered the window.
+- 1: copies last window's rates as a point forecast; no lag, no
   Ramadan, no field spec.
-- 2: backs the funnel out from 150 SPAs; says SPAs lag EOIs; asks for
-  CRM source cleanup.
-- 3 senior tells: chain 150 / 0.70 = 214 EOIs, / 0.40 = 536 meetings,
-  / 0.25 = 2,144 qualified, / 0.15 = 14,293 leads, about AED 294 a
-  lead on AED 4.2 million; range to 19,853 leads at an 18% meeting
-  rate because Ramadan from about 8 February moves viewings, last
-  launch not comparable; cost per SPA AED 6.5 million / 150 = AED
-  43,333, 2.3% of AED 285 million sales; day-14 page shows leads,
-  qualified, meetings and EOIs against pace, SPAs near zero because
-  the EOI to SPA median is 30 days, so no cost per sale or ROAS;
-  EOIs reported with refund rate, never as sales; spec: lead ID,
-  phone hash for dedupe across portal and ad, first-touch source
-  locked, broker as a picklist field, offer and WhatsApp codes, call
-  tracking, EOI and SPA dates; digital called contribution by lead
-  source, not cause; reconcile sales to the developer's SPA register;
-  cohort read at day 60 and day 90; names what is not seen (brokers,
-  walk-ins, outdoor); reply to the director declines the day-14
-  ROAS and offers the leading page in his words; routes through the
-  Account Manager.
+- 2: backs the funnel out from 150 enrolments; says enrolments lag
+  deposits; asks for CRM source cleanup.
+- 3 senior tells: chain 150 / 0.70 = 214 deposits, / 0.40 = 536
+  tours, / 0.25 = 2,144 qualified, / 0.15 = 14,293 leads, about AED
+  29 a lead on AED 420,000; range to 19,853 leads at an 18% tour rate
+  because Ramadan from about 8 February moves tours, last window not
+  comparable; cost per enrolment AED 650,000 / 150 = AED 4,333,
+  11.4% of AED 5.7 million fees; day-14 page shows leads, qualified,
+  tours and deposits against pace, enrolments near zero because the
+  deposit-to-enrolment median is 30 days, so no cost per sale or
+  ROAS; deposits reported with refund rate, never as sales; spec:
+  lead ID, phone hash for dedupe across portal and ad, first-touch
+  source locked, referral source as a picklist field, offer and
+  WhatsApp codes, call tracking, deposit and enrolment dates;
+  digital called contribution by lead source, not cause; reconcile
+  enrolments to the school's register; cohort read at day 60 and day
+  90; names what is not seen (referrals, walk-ins, outdoor); reply to
+  the principal declines the day-14 ROAS and offers the leading page
+  in their words; routes through the Account Manager.
 
 ## Scenario S2: White Friday, the numbers split at 11:00 (Layali)
 

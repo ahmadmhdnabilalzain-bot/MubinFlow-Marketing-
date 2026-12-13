@@ -23,7 +23,6 @@ research: 2026-12-06.
 6. Electronic marketing: `electronic-marketing.md`
 7. Online content and cybercrime: `online-content-cybercrime.md`
 8. Healthcare advertising: `healthcare-advertising.md`
-9. Real estate advertising: `real-estate-advertising.md`
 10. Financial services and virtual assets: `financial-promotion.md`,
     `financial-promotion-regimes.md`
 11. Food, supplements, cosmetics: `food-supplements-cosmetics.md`

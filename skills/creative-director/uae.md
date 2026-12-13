@@ -45,8 +45,8 @@ changes in the craft.
   2026);
   the permits file of the [compliance](../compliance/SKILL.md) pack
   holds the current position. An older National Media Council guide
-  also asks for respect for emblems and prior approval in health,
-  education and real estate [S49]. The regulator is now the NMA
+  also asks for respect for emblems and prior approval in health
+  and education [S49]. The regulator is now the NMA
   (formerly the UAE Media Council).
 - Photographing identifiable people needs consent; an image is
   personal data [S32]. See

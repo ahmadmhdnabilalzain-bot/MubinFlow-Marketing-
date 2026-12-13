@@ -2,13 +2,13 @@
 
 Verified: 2026-12-11
 
-**Trigger.** A property, car, school, clinic or other high-ticket launch
+**Trigger.** A car, school, clinic or other high-ticket launch
 where a lead becomes a sale only after a call, a visit and a signature,
 and the client names a sales goal and an envelope.
 **Inputs.** The client's last launch by channel (cost per lead, share
 that qualify, qualified to visit, visit to reservation, reservation to
 signed), contribution per sale, envelope, committed creation spend,
-sales team size, visit capacity, the permit or approval date.
+sales team size, visit capacity, the approval date.
 **Output.** The channel lines, weekly phasing, reserve with release
 rules and stop-loss of `budget-allocation`, and the one-page note the
 Account Manager takes to the client.
@@ -43,9 +43,9 @@ inside the reporting week.
    case, no further. Money above that is a reserve, not an
    allocation, and is written as one.
 6. **Check the sales side before the media.** Count the weeks the
-   centre can still close a sale: first viewing day (the day adverts
-   go live, once the permit is on record, plus the days a lead takes
-   to book) to the last useful viewing day, which is the goal day
+   centre can still close a sale: first visit day (the day adverts
+   go live, once the approval is on record, plus the days a lead takes
+   to book) to the last useful visit day, which is the goal day
    minus reservation-to-signed days. Weeks open = (last day - first
    day) / 7, rounded down. Capacity = visits a week x weeks open;
    most sales = capacity / visits per sale. If that is below the
@@ -67,7 +67,7 @@ inside the reporting week.
    step 15 to 25 per cent. Hold the rest as a reserve with release
    rules that name the date, the metric, the threshold and who
    releases ([allocation and pacing](../frameworks/allocation-and-pacing.md)).
-9. **Fix the gates.** No spend on the units before the permit or
+9. **Fix the gates.** No spend on the places before the permit or
    approval reference is on record; write it as a launch-gate line
    ([launch gate](launch-readiness-gate.md)) and phase week 1 around
    the date it is expected.
@@ -76,7 +76,7 @@ inside the reporting week.
     ([forecasting](../frameworks/forecasting-ranges.md)). A package of
     "guaranteed leads" is refused as leads: accept qualified visits
     booked, at a stated price, or decline. De-duplicate against the
-    brokers' leads by phone number and cost the net-new lead only.
+    agents' leads by phone number and cost the net-new lead only.
 
 ## Stop-loss per line
 
@@ -88,8 +88,8 @@ reversal condition is two reads below the line.
 
 ## Worked example
 
-[Marjan Heights](../examples/marjan-heights-funnel-read.md): a made-up
-tower, with its own rates, shows every step to the reserve.
+[Marjan Academy](../examples/marjan-heights-funnel-read.md): a made-up
+school, with its own rates, shows every step to the reserve.
 
 ## Failure modes
 

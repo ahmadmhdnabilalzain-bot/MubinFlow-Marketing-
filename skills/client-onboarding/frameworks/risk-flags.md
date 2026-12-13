@@ -17,9 +17,9 @@ with a task.
    two weeks, a budget that covers a fraction of the goal (coverage
    under 0.8). Detect: ratio and the expectation talk. Action: reset
    with the platform's learning wording and the decision dates.
-4. Regulated sector with permits outstanding. Healthcare, real estate,
-   finance. Detect: ask for permit numbers. Action: no paid work until
-   approvals exist; build plan around what is allowed.
+4. Regulated sector with permits outstanding. Healthcare, finance,
+   food, education. Detect: ask for the one sector document. Action: no
+   paid work until approvals exist; build plan around what is allowed.
 5. Capacity ceiling. Marketing could create demand the business cannot
    serve (Daleel Home Care has technicians as the limit). Action:
    write a brake rule into the brief.

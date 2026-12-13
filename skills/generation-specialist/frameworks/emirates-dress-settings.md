@@ -54,7 +54,7 @@ across the pieces of a campaign, one face per client anchored per person
   a kitchen. Not a Bedouin tent unless the brief is heritage.
 - **City:** a modern street, a metro, a mall atrium, a marina walk, an
   office. A skyline is generic unless the client's or a licensed photograph
-  holds it (see [recipes](recipes-cars-fashion-property.md)).
+  holds it (see [recipes](recipes-cars-fashion.md)).
 - **Desert:** a place for the brief that is about the desert (a camp, a
   dune drive), never as the default background of every piece.
 - **Souq and heritage:** only if the brief asks; describe the real elements

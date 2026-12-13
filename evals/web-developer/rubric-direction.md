@@ -59,12 +59,12 @@ Stronger: B.
 - 2: B because the model answers the buyer's three questions; A
   hides them behind a form.
 - 3: also: 3D with a selecting job (`varazdin-novogradnja.md`); the
-  sun slider matters where orientation and glare decide value, as in
-  UAE towers; stock as a small number, not a badge; the poster with
+  colour swatches matter where the buyer chooses by look, as with a
+  car's paint; stock as a small number, not a badge; the poster with
   plain links is the still and no-WebGL form; Arabic mirrors the
   chips and slider direction; availability and prices shown only as
-  the developer supplies them, and off-plan advertising wording goes
-  to the account-manager for the regulator's rules; would still add
+  the dealer supplies them, and any finance wording goes to the
+  account-manager for the regulator's rules; would still add
   the headline to the first paint.
 
 ## Scenario D5

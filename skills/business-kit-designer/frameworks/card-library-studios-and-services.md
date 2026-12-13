@@ -1,10 +1,10 @@
-# Framework: card library, studios, property, field services, tech
+# Framework: card library, studios, advisory, field services, tech
 
 Verified: 2026-12-11
 
 ## When to use it
 
-The client is a creative studio, a property or advisory person, a
+The client is a creative studio, an advisory person, a
 field-service firm, a technology business or a sustainable brand. Read
 the [index](card-library.md) first. Techniques in our own words; stock
 and finish are [judgment] until the printer's sheet confirms them.
@@ -61,7 +61,7 @@ readable (S12).
 - Print: foil plate apart; check opacity on dark stock.
 - Seen: V1 industry cheat sheet (creative agencies).
 
-## Property and advisory
+## Advisory
 
 ### A1 Slate, gold line, soft-touch
 - Layout: name and role, a thin gold rule, contacts below.
@@ -70,9 +70,9 @@ readable (S12).
 - Says: trusted adviser. Not for: a young start-up brand.
 - Arabic: mirror the rule and stack for the Arabic face.
 - Print: gold as foil or as a spot colour, never a gold tint.
-- Seen: V1 cheat sheet (real estate and consulting).
+- Seen: V1 cheat sheet (consulting).
 
-### A2 Agent headshot
+### A2 Adviser headshot
 - Layout: portrait, name, licence line, direct line.
 - Type and colour: sans; brand colour block.
 - Stock and finish: 350 gsm matt.

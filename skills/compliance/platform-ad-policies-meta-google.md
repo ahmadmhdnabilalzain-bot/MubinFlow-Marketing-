@@ -43,10 +43,6 @@ files of this pack first, then this file.
 - The index lists restricted goods: alcohol, dating, hazardous goods,
   health and wellness, tobacco, weapons, drugs and pharmaceuticals,
   addiction treatment, financial services, crypto, gambling [S91].
-- Real estate has no restricted-goods page on that list [S91].
-  Real estate ads fall under the housing Special Ad Category only
-  where that applies (section 4). UAE property rules are in the real
-  estate file of this pack.
 
 Decision rule: when a product sits near a prohibited line (a "vape
 alternative", a "stop-smoking" product), assume prohibited until a

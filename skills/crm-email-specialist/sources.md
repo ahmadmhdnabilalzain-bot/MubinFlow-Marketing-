@@ -658,14 +658,6 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: Bitrix24 data regions; bitrix24.ae stored in Europe
-## S86
-- title: PropBridge: Property Finder, Bayut and Dubizzle leads to CRM
-- publisher: Bitrix24 Marketplace
-- url: https://www.bitrix24.com/apps/app/vortexweb.property_leads/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: X
-- supports: portal lead connector for Bitrix24
 ## S87
 - title: Bitrix24 pricing
 - publisher: Bitrix24
