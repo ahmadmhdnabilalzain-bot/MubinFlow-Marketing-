@@ -9,8 +9,12 @@ update, invoice cover note.
       the scope and the result.
 - [ ] No internal working note, tool name, run id or review comment
       about weaknesses stays on the page.
+- [ ] A shoot or other real-world service shows one total: no shooter
+      price, no 20%, no market sources, no multiplier.
 - [ ] Media figures are the client's own (spend, install cost, store
       sales), each with its source.
+- [ ] A plan the agent chose says what was chosen and why in one plain
+      line the client can change; no format is asked of the client.
 - [ ] Prices of other agencies are never quoted or compared.
 
 Fail rule: an internal cost on a client page returns it to its

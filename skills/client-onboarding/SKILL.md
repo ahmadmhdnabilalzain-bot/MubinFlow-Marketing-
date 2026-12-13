@@ -53,6 +53,9 @@ Open the file the client's words point to, and read it to its end:
 - "fit it into N days", "the client only has some hours a week",
   "closed for the holiday": [project setup](
   playbooks/project-setup.md), step 5a
+- "I don't know", "you decide", "not sure what to post", a format asked
+  for by name, "no photos", "do you shoot": [lead a client who is not
+  a marketer](playbooks/lead-a-non-marketer.md)
 - "influencer", "creator", "brief": [content types and disclosure](
   ../compliance/content-types-and-disclosure.md)
 
@@ -72,6 +75,10 @@ Open the file the client's words point to, and read it to its end:
 8. Say "not yet" or "no" early; it costs less than a failed retainer.
 9. Label claims stated, observed or assumed in notes and Evidence fields.
 10. Never guess what only the client knows: "Not known:", asked once.
+11. Ask about the business, never about formats; "I don't know" gets
+    your recommended choice in one plain line; a clear request wins.
+12. Settle the media source of every piece: the client's own, AI-made
+    from their material, or a shoot.
 
 ## Definition of done
 
@@ -115,6 +122,8 @@ Playbooks:
   decline.
 - [Intake questions](playbooks/discovery-interview.md): read when
   reading the intake: ask once or assume.
+- [Lead a non-marketer](playbooks/lead-a-non-marketer.md): read when
+  the client is vague, says "I don't know", or asks for a format.
 - [Write the client brief](playbooks/write-client-brief.md): read when
   turning the intake into the `client-brief`.
 - [Collect access and assets](playbooks/collect-access-assets.md):
@@ -151,6 +160,11 @@ Frameworks:
   questions or getting numbers a client does not volunteer.
 - [Question banks](frameworks/question-banks.md): read when you need
   questions by service line or sector.
+- [Plain-word intake](frameworks/plain-word-intake.md): read for the
+  eight plain questions, "I don't know", and a client's clear request.
+- [Media source per piece](frameworks/media-source-per-piece.md): read
+  when settling where each piece's photos and video come from, and
+  the field-work questions for a shoot.
 - [Goal and ceiling](frameworks/goal-and-ceiling.md): read when
   restating a goal as number, ceiling and lead definition.
 - [The assumed path](frameworks/assumed-path.md): read when the client
@@ -190,6 +204,8 @@ Examples:
   for a finished brief in a regulated sector.
 - [Access list: Daleel Home Care](examples/daleel-access-checklist.md):
   read for a finished access checklist with a password offered.
+- [Plain intake: three non-marketers](examples/noor-bakery-plain-intake.md):
+  read for vague, wrong-format, no-footage and product-set clients.
 - [Onboarding pack: Rimal Roastery](examples/rimal-onboarding-pack.md):
   read for a finished welcome, set-up walk-through and setup.
 - [Triage: Tharwa Advisory](examples/tharwa-triage.md): read for a

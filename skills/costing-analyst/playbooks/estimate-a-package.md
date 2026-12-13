@@ -41,6 +41,8 @@ durations, months); the client's plan of post types if one exists; the
 ## Decision points
 - The plan was chosen by the agent, not the client: cost that plan;
   a clear client request wins and is what is costed (LEDGER 4fy).
+  Record "chosen by the agent, client agreed or not yet asked", and
+  list what a clear request removed. A correction is a new sheet.
 - Mix not given: use the assumed mix in the examples, say so at the
   top, and show the all-pictures and all-films prices.
 - An unverified rate above 10% of the total: tell the Managing

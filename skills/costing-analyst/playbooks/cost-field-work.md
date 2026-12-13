@@ -31,7 +31,10 @@ items, hours, 360, location); the [field-work card](
 - Quote far from the sanity check: explain it in a note; ask the
   Account Manager for a second quote if it is far above.
 - Client asks for one all-in figure: the proposal shows the agency
-  price and the field-work lines; no x 5 on the second.
+  price and the field-work lines; no x 5 on the second, because the
+  owner's rule for those lines is the source price (+ 20% on a shoot).
+- Two quotes for one set: never take the cheaper without a reason;
+  the shooter's price is the higher end until the sign-up exists.
 
 ## Quality gate
 Every field-work line has a spec, three dated sources (or a shooter's

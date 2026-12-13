@@ -66,9 +66,12 @@ contact, the stakeholder map.
 Say this at kick-off and again in the first brief, in writing (4ea):
 1. Each piece has **one free revision**, on clear, workable feedback:
    wording, colour, order, a swap of an image, a correction.
-2. A **rework or a new direction** (a new idea, a new structure, a
-   re-shoot) is a [change order](scope-change.md): price from the cost
-   sheet x 5, paid first, work starts after payment.
+2. A **rework or a new direction** (a new idea, a new structure) is a
+   [change order](scope-change.md): price from the cost sheet x 5, paid
+   first, work starts after payment. A **reshoot** is never in the free
+   revision: it is a change order priced from the costing desk's
+   field-work line (shooter's price + 20%, not x 5), paid first
+   ([present the plan](present-the-plan-and-field-work.md)).
 3. Feedback that is not clear or workable is sent back with the questions
    that would make it so; it does not use the free revision.
 4. Keep a table of piece and revision used, and show it with every round.

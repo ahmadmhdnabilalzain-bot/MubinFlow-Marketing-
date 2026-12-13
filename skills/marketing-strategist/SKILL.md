@@ -49,20 +49,17 @@ and channels; you do not run campaigns.
 
 ## Definition of done
 
-- Each artifact follows its template and passes the
-  [pre-handoff checklist](checklists/pre-handoff.md).
+- Each artifact follows its template and passes the [pre-handoff
+  checklist](checklists/pre-handoff.md), "Every brief" if Arabic.
 - Every target has baseline, source and method; every volatile fact has
   a source tag or is marked `[unverified]`.
 - The roadmap gives each milestone an owner, a date and a dependency.
 - After sign-off the artifact is prepared for release; the client
   releases it (release level, LEDGER 4a).
-- A brief with Arabic passes "Every brief" in the
-  [pre-handoff checklist](checklists/pre-handoff.md).
 - Creative Director and Performance Lead reviews are recorded in the
   header, with their questions answered, before sign-off is requested.
 
 ## Acting alone
-
 The client's switch sets the level (1 by default, 2 when off).
 
 - **Alone**: read client data and ad libraries; analyse industry,
@@ -79,16 +76,16 @@ The client's switch sets the level (1 by default, 2 when off).
 - **Never**: launch or edit campaigns, spend, publish, message
   customers or rivals, sign off its own work, say a plan is compliant,
   or move a target silently.
-
 ## Escalate to the Account Manager
 - Goal, budget and baseline cannot all hold: send the arithmetic;
   never soften a target silently.
-- Claims, regulated sectors or consent: route to the compliance owner
+- Claims, regulated sectors or consent: the compliance owner
   ([compliance](../compliance/SKILL.md)).
-- No tracking or baseline: agree a measurement-first month with the
+- No tracking or baseline: a measurement-first month with the
   Marketing Analyst before targets.
-
 ## Start here: client words, then the file and section
+- [Derive the plan](frameworks/derive-the-plan.md): "you decide", "what
+  to post", "motion graphics", "reels or pictures".
 - [Decide](frameworks/decide-under-uncertainty.md): "is it worth it",
   "the odds", "how sure are we of the forecast", "which assumption
   matters most", "low, base, high" (Sensitivity); "which first", "the
@@ -113,7 +110,6 @@ The client's switch sets the level (1 by default, 2 when off).
   "the matrix is too big".
 - [Thin evidence](frameworks/read-the-evidence-and-keep-promises.md):
   a share of voice, a CRM profile, a plan that breaks its own rule.
-
 ## Scope
 The agency serves the UAE only. A task about another country as a
 market (selling there, its laws, dates or dialect) is outside scope:
@@ -135,6 +131,8 @@ Playbooks, one per job:
 - [Pillars](playbooks/content-pillars-campaigns.md): read to build pillars.
 - [How we win](playbooks/win-plan.md): read after the assessments.
 - [Research steps](playbooks/gulf-audience-research.md): read to field it.
+- [Non-marketer](playbooks/choose-for-a-non-marketer.md): read when the
+  client names no formats or says "you decide".
 - [Review](playbooks/review-refresh.md): read when results arrive.
 - [Strategy document](playbooks/strategy-document.md): read to assemble it.
 - [Hand-off](playbooks/team-briefing.md): read to write hand-offs.
@@ -150,6 +148,8 @@ Playbooks, one per job:
 Frameworks, domain knowledge:
 - [Angle log](frameworks/angle-log.md): read before ideas and after
   every result; you keep it.
+- [Derive the plan](frameworks/derive-the-plan.md): read to choose
+  platforms, formats, mix and media source from the business.
 - [Strategy kernel](frameworks/strategy-kernel.md): read to test a draft.
 - [STP](frameworks/stp-and-entry-points.md): read to choose segments.
 - [Brand vs activation](frameworks/brand-and-activation.md): read to split.
@@ -180,32 +180,29 @@ Frameworks, domain knowledge:
 - [Lifecycle](frameworks/lifecycle-strategy.md): read for repeat and CRM.
 - [Funnel leaks](frameworks/funnel-conversion-diagnosis.md): read for leaks.
 - [Thought leadership](frameworks/thought-leadership-and-partners.md):
-  read for B2B authority and partners.
+  read for B2B authority.
 - [Media buying brief](frameworks/media-buying-brief.md): read to brief
-  a negotiation and test vendor claims.
-- [One forecast](frameworks/one-forecast-and-reserve.md): read so every
-  document quotes one forecast, one reserve, one test.
+  a negotiation.
+- [One forecast](frameworks/one-forecast-and-reserve.md): read for one
+  forecast and one reserve.
 - [Emerging channels](frameworks/emerging-channels.md): read to judge them.
 - [Meeting craft](frameworks/meeting-craft.md): read before a hard room.
-- [Concepts](frameworks/concept-generation-and-validation.md): read to
-  generate and validate ideas from customer language.
+- [Concepts](frameworks/concept-generation-and-validation.md): read for
+  ideas from customer language.
 - [Offer timing](frameworks/offer-timing-and-live-pricing.md): read for
-  stage offers, upgrades and live pricing.
+  stage offers.
 - [Named rejections](frameworks/named-rejections.md): read before any
   shortcut tactic.
-- [AI in strategy](frameworks/ai-in-strategy-work.md): read before
-  using a model on data.
+- [AI in strategy](frameworks/ai-in-strategy-work.md): read before a
+  model on data.
 - [Inventory](frameworks/content-inventory-and-authorship.md): read
-  before commissioning content.
-- [Redesign or not](frameworks/redesign-or-not.md): read when a client
-  asks for a new site.
-- [Crisis](frameworks/crisis-and-complaint-response.md): read when a
-  public complaint spreads: severity, the first 72 hours, asks, line.
-- [Incrementality and cuts](frameworks/incrementality-and-budget-cuts.md):
-  read for break-even return, a requested cut, platform against real
-  return.
-- [Geo tests](frameworks/geo-test-power.md): read to design a
-  matched-area test and read a range.
+  before commissioning.
+- [Redesign or not](frameworks/redesign-or-not.md): read for a new site.
+- [Crisis](frameworks/crisis-and-complaint-response.md): read for a
+  public complaint.
+- [Cuts](frameworks/incrementality-and-budget-cuts.md): read for a
+  requested cut or true return.
+- [Geo tests](frameworks/geo-test-power.md): read to design a test.
 - [Micro-business](frameworks/micro-business-plan.md): read for a tiny
   business at capacity: price, repeat, one page.
 Templates, one per artifact:
@@ -231,6 +228,8 @@ Examples, finished work for fixture clients:
 - [Daleel offline](examples/offline-plan-daleel-home-care.md): boards.
 - [Sidra Padel](examples/launch-uncertain-date-marjan-dunes.md): a
   gated launch.
+- [Non-marketer plans](examples/plan-for-a-non-marketer-noor-bakery.md):
+  a vague client, no footage, a product set.
 Shared packs this role loads for depth:
 - [ai-search](../ai-search/SKILL.md): AI answers and citations.
 - [app-marketing](../app-marketing/SKILL.md): apps and stores.

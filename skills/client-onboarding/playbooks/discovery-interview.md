@@ -52,6 +52,10 @@ Inputs: the intake files, links and notes; the triage note; the
 
 ## When an answer is missing
 
+For a client who is not a marketer, ask in plain words and answer
+"I don't know" with your own recommendation:
+[lead a non-marketer](lead-a-non-marketer.md).
+
 The client cannot be asked in a meeting. Each gap has two possible
 ends; choose by whether work depends on it.
 
