@@ -46,7 +46,7 @@ person.
 
 ## Scenario S2: a sound identity in two languages
 
-Wasl Air, a new Gulf carrier, launches in four months. The brand name
+Wasl Air, a new UAE carrier, launches in four months. The brand name
 is written Wasl and وصل. It wants a sound identity of the standard of
 the great airline and bank identities: one mnemonic of 1.5 to 3 s, and
 a system for eight touchpoints: boarding chime, app tap sounds, cabin

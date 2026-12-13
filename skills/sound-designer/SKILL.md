@@ -2,7 +2,7 @@
 name: sound-designer
 description: >-
   Senior sound design and mixing for UAE marketing film and audio: brand
-  voice (generated or cast), Gulf and standard Arabic speech, pace,
+  voice (generated or cast), Emirati and standard Arabic speech, pace,
   effects, music choice and licensing, the editor's beat grid, the mix
   (loudness, ducking, phone playback), silence and muted viewing,
   dubbing an Arabic film, radio and streaming audio spots, a brand sound
@@ -85,14 +85,17 @@ or the owner.
 ## Router
 Playbooks (one per job):
 
-- [Make the sound-pass](playbooks/make-the-sound-pass.md): read first.
+- [Make the sound-pass](playbooks/make-the-sound-pass.md): read first;
+  also when the client "cut the sound budget".
 - [Dub an Arabic film](playbooks/dub-an-arabic-film.md):
-  read when a film needs a second-language voice.
+  read when a film needs a second-language voice, or to ask who signs
+  off a dubbed film before it ships.
 - [Radio and audio spot](playbooks/radio-and-audio-spot.md):
   read for a sound-only spot on radio or streaming.
 - [Brand sound system](playbooks/brand-sound-system.md):
   read for a sonic logo and the brand's sound rules.
-- [Cast a brand voice](playbooks/cast-a-brand-voice.md): read to choose one.
+- [Cast a brand voice](playbooks/cast-a-brand-voice.md): read to
+  choose one, to compare auditions or to write the client the result.
 - [Direct a voice take](playbooks/direct-a-voice-take.md):
   read to prepare speech text and settings.
 - [Spoken Arabic](playbooks/spoken-arabic.md): read when a voice speaks it.
@@ -149,7 +152,7 @@ Frameworks:
 - [Trailer and theatrical sound](frameworks/trailer-and-theatrical-sound.md):
   read for cinema acts, calibrated room, stems and the trailer ceiling.
 - [Gulf voice shortlist](frameworks/gulf-voice-shortlist.md):
-  read, dated, to cast a Gulf Arabic voice.
+  read, dated, to cast an Emirati Arabic voice.
 - [DAW and tool map](frameworks/daw-and-tool-map.md):
   read to pick a tool or hand work to a person.
 
@@ -162,7 +165,7 @@ Templates, checklists, examples:
 - [Roastery film sound](examples/sound-pass-rimal-film.md):
   read for a film with voice, music, effects.
 - [Home care Arabic spot](examples/sound-pass-daleel-arabic.md):
-  read for a Gulf Arabic voice and a bed.
+  read for an Emirati Arabic voice and a bed.
 - [Cinema trailer example](examples/cinema-trailer-sound-example.md):
   read for a cinema cue sheet by frame.
 - [Live failure example](examples/live-failure-incident-example.md):
@@ -183,5 +186,5 @@ Shared: [video-editing](../video-editing/SKILL.md) loudness;
 [uae-market](../uae-market/SKILL.md) culture;
 [compliance](../compliance/SKILL.md) likeness, music, AI labels.
 
-Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
+Load [taste](../taste/SKILL.md) when making or checking work: slop lists, UAE
 clichés, benchmark and score sheet.

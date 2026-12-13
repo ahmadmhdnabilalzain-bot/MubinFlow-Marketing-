@@ -6,7 +6,7 @@ Verified: 2026-12-11
 
 Any graphic, product, sign or face that must be seen on a television
 channel, a screen in a mall, or a phone with the network's own
-overlays. A cut for a Gulf satellite channel and a 9:16 cut for social
+overlays. A cut for a UAE satellite channel and a 9:16 cut for social
 have different keep-clear areas; this file does both.
 
 ## Broadcast: two areas (EBU R 95 [S48])

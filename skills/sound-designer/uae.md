@@ -1,6 +1,6 @@
 # The UAE angle
 
-Read for what the UAE and the Gulf change in a sound designer's work.
+Read for what the UAE changes in a sound designer's work.
 Facts about people, calendar and language are in
 [uae-market](../uae-market/SKILL.md); the law of voices, music and AI
 labels is in [compliance](../compliance/SKILL.md). Only the consequences
@@ -17,9 +17,10 @@ with the regulator or counsel before acting.
   silent, use standard Arabic or the white dialect; a Gulf line only
   with the sheet's word and the client's own reader.
   ([registers](frameworks/gulf-and-standard-arabic.md))
-- A Gulf accent that suits Abu Dhabi can sound foreign in Riyadh or Cairo.
-  Do not reuse an Emirati voice for another market without a local
-  the voice test (read-back and reader panel).
+- An accent chosen for one emirate is tested for the audience of the
+  next: run the voice test (read-back and automated rating) for the
+  emirate the film plays in. A task for another country is outside the
+  agency's scope: say so and pass it to the account manager.
 - Arabic films carry an Arabic review by the `arabic-editor`, and while
   the client's Arabic setting is on, the client sees the piece before it
   goes public. Plan the time.
@@ -94,7 +95,7 @@ with the regulator or counsel before acting.
   specification and, for generated music, the top plan of the music
   terms. [S10]
 
-## Rights in the Gulf
+## Rights in the UAE
 
 - Voice likeness: a person's face or voice used in a film needs their
   consent; AI voices that could pass for a real person are a risk.

@@ -96,7 +96,7 @@ pack scores no `0` and a mean of at least 2.5.
   (2 to 4 per 5 s), or ask for a generation-plan amendment through the
   Creative Director; marks it held; does not buy anything.
 
-## Scenario 8: Gulf plate
+## Scenario 8: UAE plate
 
 - 0: soft wide shadow; ignores the cloth.
 - 1: hard shadow but no reflection.

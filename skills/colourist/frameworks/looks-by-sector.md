@@ -31,6 +31,39 @@ the numbers (build-a-look playbook). All figures are starting points
 - **Events, retail and offers**: high key, saturated brand accents,
   legible at a glance in sun.
 
+## Food and drink, product by product
+
+One base look (the first row above), then a limit per product. Each
+product holds its reference swatch inside 8 degrees of hue, 8 per
+cent of saturation and 5 per cent of luma
+([keep the product true](../playbooks/keep-the-product-true.md)).
+Without a swatch, correct neutrally and say so. Numbers are
+starting points [judgment].
+
+- **Fruit juice (orange, mango)**: the push to saturation stops at
+  the swatch plus 8; neon is the fault. Condensation and highlights
+  at or under 94 per cent. Cool the mood with clean whites, never
+  by tinting the juice.
+- **Tea and coffee drinks (iced karak, latte)**: amber and brown held;
+  a warm look turns a medium shade dark, so keep luma inside 5 per
+  cent. Ice and glass stay neutral: red, green and blue within 3 per
+  cent.
+- **Ice cream and desserts**: cream stays cream, not yellow; white
+  detail 85 to 93 per cent; sauce speculars may touch 100 per cent
+  if the clipped share stays at or under 1 per cent. Melt reads as
+  gloss, not as a colour shift.
+- **Hot plates (shawarma, grills)**: warmer is allowed and expected;
+  brown must not go orange or black; steam is a highlight and stays
+  under the clip limit.
+- **Cold and hot in one film**: across scenes balance within 400 K,
+  luma within 8 per cent, saturation within 10 per cent; inside one
+  shot 150 K, 3 per cent and 5 per cent
+  ([measures](measures-and-tolerances.md)). A larger gap is a
+  decision written in the pass.
+- **Claims**: "fresh" or "cold-pressed" is not proved by colour. A
+  grade that makes a product look fresher than the shot is a claim:
+  send doubt to compliance through the Creative Director.
+
 ## Making it a number
 
 For a chosen direction write four things, each a number:

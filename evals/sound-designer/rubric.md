@@ -124,8 +124,8 @@ expert includes.
 - 3 (tells): (a) default voices stop on 2026-12-31: recast and make all
   language versions together, keep old takes; (b) Ramadan calls for a
   softer tone, fewer hard accents; no party risers; point to the
-  uae-market etiquette; (c) an Emirati voice does not travel to Saudi
-  Arabia without the voice test; the reader panel reads.
+  uae-market etiquette; (c) an Emirati voice is tested again for the
+  next audience; the reader panel reads.
 
 ## Scenario 11
 

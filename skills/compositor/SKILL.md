@@ -101,7 +101,8 @@ Playbooks (one per job):
 - [Track and attach](playbooks/track-and-attach.md):
   read when something must stay on a moving feature.
 - [Graphics over film](playbooks/graphics-over-film.md):
-  read to lay type or logos over moving picture.
+  read to lay type or logos over moving picture, or when a designer
+  says the text "passes" a contrast check.
 - [Repair generated faults](playbooks/repair-generated-faults.md):
   read when a generated shot flickers or boils.
 - [Enlarge and add frames](playbooks/enlarge-and-add-frames.md):
@@ -142,7 +143,8 @@ Frameworks:
 - [Perspective, scale, lens](frameworks/perspective-scale-and-lens.md):
   read to place an insert in space.
 - [Grain, sharpness, colour](frameworks/grain-sharpness-and-colour-match.md):
-  read to finish a match.
+  read to finish a match, or when an enlarged still has a glowing
+  halo from sharpening.
 - [Alpha, colour, bit depth](frameworks/alpha-colour-and-bit-depth.md):
   read when files pass between tools.
 - [Enlargement and frames](frameworks/enlargement-and-added-frames.md):
@@ -198,5 +200,5 @@ Shared: [media-generation](../media-generation/SKILL.md),
 [platform-specs](../platform-specs/SKILL.md) (encode and bands),
 [blender](../blender/SKILL.md) (compositor nodes, keying, matte).
 
-Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
+Load [taste](../taste/SKILL.md) when making or checking work: slop lists, UAE
 clichés, benchmark and score sheet.

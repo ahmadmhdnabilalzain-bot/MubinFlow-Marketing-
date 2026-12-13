@@ -23,10 +23,10 @@ count with `rubric.md`; a 0 on any scenario fails the run.
 - 2: shortlist of three tested on the same real lines (greeting,
   price, brand name, phone number); a voice-test sheet.
 - 3 (tells): the list is dated 2026-12-10, read as 27 Gulf-accent
-  voices, all labelled `ar-SA`, none `ar-AE`; labels are the
+  voices, none labelled `ar-AE`; labels are the
   uploader's; notice period (730 versus 90 or 180) and plan terms
-  checked; sheet floor 4 on every row; the Riyadh version needs a
-  Saudi accent rating; Mariam's liking is an input, not the decision;
+  checked; sheet floor 4 on every row; the Sharjah version is tested
+  for its own audience; Mariam's liking is an input, not the decision;
   `voice test not run` if no rating is available.
 
 ## Scenario 22

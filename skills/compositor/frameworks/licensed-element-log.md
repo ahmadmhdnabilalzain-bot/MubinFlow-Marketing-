@@ -22,7 +22,7 @@ content-credentials-handback.md)).
    element is only an asset of the signed `generation-plan`, inside
    its estimate.
 3. The licence must cover the use: media (cinema, online, social,
-   broadcast), territory (UAE, GCC, worldwide), term (dates), and the
+   broadcast), territory (UAE, worldwide), term (dates), and the
    edit (altering, colour-changing, combining). A licence for web use
    does not cover cinema; a term that ends before the piece does is a
    fault.

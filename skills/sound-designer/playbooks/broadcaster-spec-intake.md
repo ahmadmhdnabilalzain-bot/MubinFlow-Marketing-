@@ -2,7 +2,7 @@
 
 Verified: 2026-12-10
 
-Read before any master for a Gulf radio station, a television
+Read before any master for a UAE radio station, a television
 channel, a venue screen, Spotify or Anghami. The rule: take the
 destination's spec in writing, fill the sheet, and make one master
 per row. Never assume a number.
@@ -48,8 +48,8 @@ Done when every line has an answer in writing, or `not given`; a
   loudness -23.0 LUFS, maximum short-term loudness -18.0 LUFS,
   maximum true peak -1 dBTP, loudness range not applicable.
   Tolerances: 0.2 LU on loudness, 0.3 dB on peak. [S25][S26]
-  This is a European recommendation; a Gulf station may use another
-  figure. Whether a given Gulf broadcaster follows it is not
+  This is a European recommendation; a UAE station may use another
+  figure. Whether a given UAE broadcaster follows it is not
   confirmed. [unverified]
 - Spotify audio ads: -16 LUFS plus or minus 1.5, true peak -2 dBTP
   (see [radio and audio spot](radio-and-audio-spot.md)). Spotify's
@@ -59,7 +59,7 @@ Done when every line has an answer in writing, or `not given`; a
   OGG, from a search snippet; its help page returned an error (403)
   and was not read in full. Size, bit depth and loudness are
   unknown: ask the platform's ad contact. [S19][unverified]
-- A Gulf radio or television station: no public spec was found by
+- A UAE radio or television station: no public spec was found by
   the agency; take it from the traffic desk. [unverified]
 
 ## Masters
@@ -73,7 +73,7 @@ so as an assumption. [judgment]
 
 ## Worked example
 
-Daleel Home Care: a 30-second Gulf Arabic radio spot, Spotify and
+Daleel Home Care: a 30-second Emirati Arabic radio spot, Spotify and
 Anghami. Sheet: station asks for WAV 48 kHz, 24-bit, stereo, -23 LUFS
 integrated, peak -1 dBTP, traffic code DH-30-AR, clearance lead
 time 5 working days (as told by the buyer, written back). Masters:

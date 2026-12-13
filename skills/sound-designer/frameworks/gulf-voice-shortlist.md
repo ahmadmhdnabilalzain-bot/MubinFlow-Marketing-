@@ -1,7 +1,7 @@
 # Gulf voice shortlist (dated)
 
 Verified: 2026-12-10. Re-read before every casting; the library
-changes weekly. Read when a Gulf Arabic voice is to be cast.
+changes weekly. Read when an Emirati Arabic voice is to be cast.
 
 This is a list of candidates to test, never a pick. Each one goes through the
 [voice test](../playbooks/native-listener-test.md) first: Gemini transcribes the
@@ -12,9 +12,10 @@ audio and rates the accent for the named country.
 A read-only call to the ElevenLabs shared-voice listing, language
 `ar`, accent `gulf`, sorted by a year of use: 27 voices. [S23] No
 voice carries an `ar-AE` locale, and the accent filter `emirati`
-returned none; every Gulf voice is labelled `ar-SA`. A label is the
-uploader's own word, not a test. [S23][unverified: no one has heard
-them]. The agent cannot hear; the shortlist is data only. The one
+returned none; every Gulf-accent voice carries another locale
+label. A label is the uploader's own word, not a test. [S23]
+[unverified: no one has heard them]. The agent cannot hear; the
+shortlist is data only. The one
 dated listening note (Gemini, 2026-12-10, previews only) scored
 Hamad 5, Dana 5, Mohammed 5 (Modern Standard), Yousuf 4.8 and
 Khalifa 3 of 5; the rest of the list is untested.

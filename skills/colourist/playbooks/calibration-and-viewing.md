@@ -48,6 +48,36 @@ cannot settle; or the pass says `viewer-or-check`.
 3. Report in a fixed form: model, brightness, offset, one line per
    problem with timecode and the number.
 
+## Bright light and glare: what a grade can and cannot do
+
+Read when a client says "I can't see it at noon" or "make it
+brighter". A screen's peak is fixed by the owner; a grade cannot
+add light. Glare adds reflected light to every pixel, so the
+screen's contrast is (peak + reflected) over (black + reflected)
+[judgment]. BT.1886 builds the screen's black level into its curve
+[S38]; glare is the same effect made worse.
+
+Rule: the dark codes whose light falls under about a tenth of the
+reflected light stop being separate. With reflected light at 10, 25
+or 50 per cent of the screen's peak and a 2.2 curve, that is every
+code below about 12, 19 or 26 per cent of range (arithmetic,
+[judgment]). So:
+
+1. Place what must be read (face, price, product) above the
+   shadow line: keep the median at 40 to 55 per cent and put key
+   detail over 30 per cent.
+2. Do not lift the floor to compensate: it greys the black and
+   costs the contrast the glare has not yet taken. Floor 2 to 5.
+3. Separate subject from ground by 15 points or a clear hue step.
+4. Dark ground with bright type beats a bright field; 7 to 1 on the
+   headline in strong light [judgment].
+5. Never push peaks past 94 per cent "to be brighter": the
+   highlights clip, the screen does not brighten.
+
+A grade cannot: raise nits, cut reflections, fix a sun angle. Ask
+the owner for peak and day or night levels (out-of-home pack); state
+"unproved on screen" until a site check measures it.
+
 ## Claims seen on screen
 
 A skin result, a clearer-skin look or any medical claim is not a

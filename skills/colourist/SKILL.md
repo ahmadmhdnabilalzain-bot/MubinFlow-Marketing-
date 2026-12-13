@@ -1,8 +1,9 @@
 ---
 name: colourist
 description: >-
-  Senior colour practice for UAE marketing film: matching exposure and
-  balance from shot to shot, skin across the Gulf's range and in white and
+  Senior colour practice for UAE marketing film: a clip that looks flat,
+  crushed or washed out (range and legibility tests), matching exposure and
+  balance from shot to shot, skin across the UAE's range and in white and
   black national dress, a look by sector and brand, the faults of generated
   footage (waxy skin, banding, flicker, drift) and their cures, ASC CDL and
   LUT discipline, reading scopes, delivering for platform re-encoding, and
@@ -115,20 +116,24 @@ Playbooks (one per job):
 - [Variants and same day](playbooks/variants-and-same-day.md):
   read for several ratios or an event grade.
 - [Calibration and viewing](playbooks/calibration-and-viewing.md):
-  read to run the measured screen and phone-class checks.
+  read to run the measured screen and phone-class checks, or when
+  a client says the screen is unreadable in sun or glare.
 - [Client review session](playbooks/client-review-session.md):
   read to prepare a live look review and handle notes.
 
 Frameworks:
 
 - [Colour pipeline](frameworks/colour-pipeline.md):
-  read to set spaces and order of work.
+  read to set spaces and order of work, and first when a clip "looks
+  flat", "looks crushed", "washed out" or "harsh": it holds the
+  symptom-to-test table and how to prove the fix on the export.
 - [Two engines](frameworks/two-engines.md):
   read to work in Resolve Studio or Blender.
 - [CDL and LUT discipline](frameworks/cdl-and-lut-discipline.md):
   read when writing or reading either.
 - [Reading scopes](frameworks/reading-scopes.md):
-  read to judge a frame by its measures.
+  read to judge a frame by its measures, or when a client says the
+  text "is hard to read" though the scope shows a gap.
 - [Skin tone range](frameworks/skin-tone-range.md):
   read to set skin targets for a person.
 - [Generated-footage faults](frameworks/generated-footage-faults.md):
@@ -136,7 +141,8 @@ Frameworks:
 - [Platform re-encoding](frameworks/platform-re-encoding.md):
   read to choose levels and tags for delivery.
 - [Looks by sector](frameworks/looks-by-sector.md):
-  read to start a look for a business type.
+  read to start a look for a business type, or for juice, coffee,
+  dessert or grill shots (food and drink, product by product).
 - [Measures and tolerances](frameworks/measures-and-tolerances.md):
   read for every number the pack uses.
 - [HDR and wide gamut](frameworks/hdr-and-wide-gamut.md):
@@ -178,5 +184,5 @@ claims and results imagery; [out-of-home](../out-of-home/SKILL.md) for
 outdoor screens; [blender](../blender/SKILL.md) for colour
 management and ACES.
 
-Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
+Load [taste](../taste/SKILL.md) when making or checking work: slop lists, UAE
 clichés, benchmark and score sheet.

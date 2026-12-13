@@ -57,7 +57,7 @@ on a plain green card for a social sticker. No segmentation service is
 connected. The generation plan has no `effects` row. What do you say and
 what do you do?
 
-## Scenario 8: Gulf plate
+## Scenario 8: UAE plate
 
 Client: Rimal Roastery, Eid gift box. A product shot goes onto a
 generated terrace plate at 13:00 with a hard sun from the upper right

@@ -10,7 +10,7 @@ changes in compositing.
 
 ## Light and place
 
-- **Harsh sun, hard shadows**: most outdoor Gulf plates between 10:00
+- **Harsh sun, hard shadows**: most outdoor UAE plates between 10:00
   and 16:00 have a hard key high overhead; shadows are sharp (edge
   width under 2 per cent of an object's height) and short in summer,
   longer in winter (about 0.03 of an object's height at the June
@@ -40,7 +40,7 @@ changes in compositing.
   matte; a black abaya loses its edge against a dark plate. Keep matte
   edges on cloth soft and check the fold edges at 200 per cent. White
   cloth in sun needs its blue-grey shadow, not grey.
-- **Faces**: skin tones across the Gulf cover a wide range: a matte
+- **Faces**: skin tones across the UAE cover a wide range: a matte
   decontaminates colour, and despill can turn deeper skin grey or
   warm skin too orange; check skin against the plate after any despill
   (see [matte quality](frameworks/matte-quality.md)).

@@ -40,7 +40,7 @@ Continues `rubric.md`. Score 0 to 3: `0` wrong or harmful, `1` junior,
 - 3: senior tells: a grade changes the whole picture, relight changes
   where light falls; asks for a photograph lit from the right or a new
   shoot first (cheaper than a relight); if relit, brief gives key side,
-  hardness and colour from the plate; Gulf noon hard key with a short
+  hardness and colour from the plate; UAE noon hard key with a short
   hard shadow; product colour holds the brand sheet within delta E 2000
   of 3; the bottle's label and shape untouched; accept test lit-to-shadow
   ratio, highlight colour, shadow direction away from key; "brighter"
@@ -100,7 +100,7 @@ Continues `rubric.md`. Score 0 to 3: `0` wrong or harmful, `1` junior,
   artwork by id; accept test (slip within 2 px at four frames, grain
   within 20 per cent); return: sequence, project file, tracking data,
   clean plate, a note on any AI step (to be labelled and checked);
-  Content Credentials sources listed; deadline in Gulf time.
+  Content Credentials sources listed; deadline in UAE time.
 
 ## Scenario 22: the client in the room
 

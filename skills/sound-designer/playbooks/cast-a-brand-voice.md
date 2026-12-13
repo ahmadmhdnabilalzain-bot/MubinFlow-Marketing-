@@ -37,6 +37,37 @@ settings, seed, sample line).
    their verdict is on record.
 8. Lock: write voice id, model, settings, seed; keep an approved sample.
    Done when a remake could match.
+9. Report the comparison to the client through the account manager.
+   One table, one row per voice: its scores on the four rows, its
+   one named fault ([faults](../frameworks/generated-audio-faults.md)),
+   its fix and whether the fix was re-tested. Then the message below.
+   Done when the message holds a recommendation, what was and was not
+   heard, the rights line and the decision wanted.
+
+## The client message
+
+Write it in plain words, with no model names. It carries, in order:
+
+1. The pick and the reason in one sentence, from the rows.
+2. Each other voice in one line: the fault and what was done about it.
+3. What was checked: "read back by automated readers against your
+   script"; never "a native speaker checked it" (`LEDGER.md` 4er).
+4. The rights line: where each voice comes from (designed, library or
+   recorded person), that no real person's voice is cloned, the
+   licence or consent on record, the notice period for a library
+   voice and the spare named, and the disclosure where the voice is
+   synthetic. A voice whose rights are open is held, never ranked.
+5. The decision wanted, with a date, and what waits on it.
+
+Example, fictional: "Najm Dental: we recommend voice A. It scored 4 or
+more on all four rows on your hook and your price line. Voice B was
+crisp but read the price flat; written in words it improved but is
+still second. Voice C sounds natural but resembles a library presenter,
+so it is held until its licence is confirmed. All three were read back
+by automated readers against the script. A is a designed voice, no
+real person is cloned, its licence is on file with a 730-day notice
+period and B is the spare. Please confirm A by Thursday; the mix waits
+on it." [judgment]
 
 ## Decision points
 

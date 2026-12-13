@@ -1,6 +1,6 @@
 # Skin tone range
 
-Read when a real or generated person is on screen. The Gulf audience
+Read when a real or generated person is on screen. The UAE audience
 and cast span the whole range of human skin, often in one frame. One
 preset cannot serve it.
 

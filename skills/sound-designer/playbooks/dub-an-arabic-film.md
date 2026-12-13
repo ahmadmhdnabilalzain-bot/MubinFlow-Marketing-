@@ -69,6 +69,33 @@ cast, timing table, lip-sync grade per line, mix, rights line.
     the pointer: subtitles and on-screen text for the Arabic version
     are the editor's, read against your final timings.
 
+## Sign-off chain for a dubbed film
+
+The `sound-pass` has no signer: you never sign off your own work.
+Run the chain in this order; a step that fails goes back to its
+maker, not on.
+
+1. `arabic-editor`: signs every spoken line, name and number.
+2. Automated read-back: transcript against script for the whole dub
+   with the picture ([listening check](native-listener-test.md)).
+3. You: loudness measured on the export, dub within 1 LU of the
+   source, rights row for every voice and track, the `not heard` list.
+4. `film-editor`: conforms picture, subtitles and on-screen text to
+   your final timings.
+5. `quality-reviewer`: reviews the finished film against the
+   pre-hand-off check.
+6. Creative Director: any rights doubt, and any change to the brand's
+   sound; compliance is reached through the Director.
+7. `account-manager`: sends it to the client, who sees it before it
+   goes public while the Arabic setting is on.
+8. Client: releases it (`LEDGER.md` 4a). For cinema, the distributor's
+   written delivery sheet is asked for before step 3.
+
+How a cinema distributor or the UAE's film classification clears a
+dubbed feature is not in this pack [unverified]: the account manager
+asks the distributor and writes the answer in the `sound-pass`.
+Nothing here says the dub is cleared or approved.
+
 ## Decision points
 
 - A voice clone of the source actor speaking Arabic: only with the
