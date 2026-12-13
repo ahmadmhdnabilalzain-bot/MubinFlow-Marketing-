@@ -127,7 +127,9 @@ Frameworks:
 - [Colour pipeline](frameworks/colour-pipeline.md):
   read to set spaces and order of work, and first when a clip "looks
   flat", "looks crushed", "washed out" or "harsh": it holds the
-  symptom-to-test table and how to prove the fix on the export.
+  symptom-to-test table and how to prove the fix on the export; also
+  for "double expansion", "range flag" and "looks different on
+  YouTube" (proof by patch codes).
 - [Two engines](frameworks/two-engines.md):
   read to work in Resolve Studio or Blender.
 - [CDL and LUT discipline](frameworks/cdl-and-lut-discipline.md):
