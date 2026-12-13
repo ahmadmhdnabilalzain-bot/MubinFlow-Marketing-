@@ -152,8 +152,7 @@ line read last.
 - Spot, language, talent, date.
 - Words, seconds read, words per second.
 - Pauses and sound cues, in seconds.
-- Spare seconds. A pass is one second spare or more at the brief's pace.
-- Change made if it overran.
+- Spare seconds (a pass is one or more) and the change if it overran.
 
 ## Decision points
 
