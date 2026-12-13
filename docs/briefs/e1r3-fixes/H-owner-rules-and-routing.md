@@ -29,6 +29,9 @@ a `## Pack router` section, built by `tools/lib/build-role.mjs` and
    - Price = the costing analyst's cost sheet x 5, in AED; nothing
      moves it [4ch, 4bh]. A generation line carries at most 1 / 0.9
      of its unit cost [4de].
+   - Campaign work (audit, build, launch, optimise, report) is cost
+     x 20; ad spend is the client's own money on its own ad account,
+     never on the agency's invoice [4gr].
    - Real-world work is charged as stated, not x 5: a shoot at the
      shooter's price lines + 20%; a service with no set price at the
      higher end of three dated UAE sources; UGC creators at the
@@ -46,9 +49,10 @@ a `## Pack router` section, built by `tools/lib/build-role.mjs` and
      WhatsApp; comment replies only if the client said yes [4gj].
    - Property is not served; clinics, finance, food and education
      give one sector document at intake [4gk].
-   - Social media: content package (a zip, the agency does not post)
-     or campaigns package (one-click Connect, ad spend on the
-     client's own ad account) [4gl, 4gm].
+   - Social media: content package (a zip, the agency does not post),
+     scheduling (posting-only Connect, UAE peak times), campaigns
+     (one-click Connect); all in one, and all in one plus full rework
+     (a rebrand), each the sum of its services [4gl, 4gm, 4gq].
    - No people in the loop [4er, 4cx]; no claim of compliance,
      certification or regulator acceptance; UAE only [4fq].
 2. The `## Pack router` text gains a short "For every task" block:
