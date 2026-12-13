@@ -38,8 +38,8 @@ contracts and deadlines are the operations-manager's and the owner's.
    25% (the higher end when access, content or approvals are
    uncertain). [judgment] Each percentage is of the sized build
    hours; see "Contingency base and price against cost" below.
-6. **State assumptions** (access ready, copy final, two review rounds,
-   no new integrations) and what a change costs.
+6. **State assumptions** (access ready, copy final, one free
+   revision on clear feedback, no new integrations) and what a change costs.
 7. **Find the bottlenecks** (below) and the date by which each must be
    cleared.
 8. **Present three options** if the budget is tight (A: landing page;
@@ -173,6 +173,6 @@ Goal: from direct orders to subscriptions. Option A (Shopify theme
 tune, subscription app vetted, tracking, 40 to 60 hours); Option B
 (A plus Arabic store, 70 to 100); Option C (B plus a custom product
 configurator, 120 to 170). Assumptions: logins and photography ready,
-two review rounds. Bottleneck: Arabic copy. Recommendation: B; the
+one free revision. Bottleneck: Arabic copy. Recommendation: B; the
 configurator goes to "later" until the subscription app shows 30 days
 of conversion data.

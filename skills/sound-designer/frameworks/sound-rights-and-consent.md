@@ -6,7 +6,7 @@ Read before using a voice, a track or a sound. The law is in
 [compliance](../../compliance/SKILL.md) (`ip-and-likeness.md`,
 `ai-generated-content.md`, `people-consent-in-media.md`); this file
 says what the sound designer checks and records. Guidance for
-marketers, not legal advice; confirm with the regulator or counsel
+marketers, not legal advice; check the primary source and note the date read
 before acting.
 
 ## Voices

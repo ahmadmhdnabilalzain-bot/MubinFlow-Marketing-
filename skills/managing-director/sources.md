@@ -296,22 +296,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: cost of a pitch to agency
-## S40
-- title: Agency utilisation rates
-- publisher: Synergist
-- url: https://www.synergist.co.uk/guides/agency-utilisation-rates
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: X
-- supports: UK agency utilisation average
-## S41
-- title: BenchPress 2025 key findings
-- publisher: Productive
-- url: https://productive.io/bold/blog/benchpress-2025-key-findings/
-- published: 2025-04-30
-- retrieved: 2026-12-06
-- tier: X
-- supports: UK agency gross profit margin
+
 ## S42
 - title: Why your client concentration number is misleading you
 - publisher: Mktgventures

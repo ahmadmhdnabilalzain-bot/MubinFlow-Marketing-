@@ -47,5 +47,5 @@ Advertising rules, consent for marketing and sector rules sit in the
 compliance pack. This pack makes no claim that following it makes a
 collection compliant.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

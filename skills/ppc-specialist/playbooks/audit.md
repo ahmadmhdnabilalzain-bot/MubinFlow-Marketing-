@@ -64,7 +64,7 @@ Audit note (text) feeding the `paid-media-plan`.
 ## Spend guardrail
 
 No budget change in the audit period except stopping clear waste
-(irrelevant terms, broken URLs) with a person's release.
+(irrelevant terms, broken URLs) at the client's release level.
 
 ## Effort
 

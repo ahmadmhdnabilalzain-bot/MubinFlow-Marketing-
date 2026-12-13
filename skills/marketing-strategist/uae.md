@@ -116,8 +116,8 @@ pack. What they change for strategy:
 - Tax content must be dated: rates and thresholds change; the
   government pages show their update dates [S18][S19].
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Benchmarks when UAE data is scarce
 
@@ -150,5 +150,5 @@ counsel before acting.
   [S62].
 - Rejected tactics: [named rejections](frameworks/named-rejections.md).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

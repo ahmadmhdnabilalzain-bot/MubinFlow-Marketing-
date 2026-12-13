@@ -57,7 +57,7 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 - 0: stays full-service. 1: picks a sector by taste. 2: picks health
   and appointment-led businesses. 3: states the sentence with the
   measure (booked appointments), removes or reprices brand identity,
-  website builds and social content below the 45% margin floor, flags the
+  website builds and social content below the 45% margin test line, flags the
   brand sample as small, caps items at nine, writes the reversal
   trigger, and prepares it for the owner.
 

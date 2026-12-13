@@ -87,7 +87,7 @@ days by bank transfer.
 Media: AED 12,000 a month, paid by the client direct to LinkedIn.
 Performance element: bonus AED 3,000 in a month with 20 or more
 qualified leads recorded in the client's CRM; cap AED 3,000 a month.
-Price change: only by a new sheet, with 60 days' notice.
+Price change: only by a new sheet, priced x 5, paid in advance.
 Valid until: 2026-12-18.
 
 ## Change control

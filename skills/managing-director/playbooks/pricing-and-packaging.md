@@ -38,8 +38,8 @@ You quote it and set no margin of your own. Models and failure modes:
    and counts only, never a model, provider or tool.
 8. **Set payment terms.** Monthly in advance for retainers; 50% at start
    for projects under AED 60,000; milestones above. [judgment]
-9. **Add the review clause.** A new sheet when a rate or the package
-   changes, with 60 days' notice. [judgment]
+9. **Add the change clause.** A new sheet when a rate or the package
+   changes, priced sheet x 5 and paid in advance. [judgment]
 10. **Sign off.** You sign non-standard terms; all else the Account
     Manager issues from the catalogue. The owner decides the price move.
 
@@ -72,7 +72,7 @@ total of AED 3,700 gives a fee of AED 18,500; concentration 6%.
 Run the gate in [quality governance](../frameworks/quality-governance.md):
 the new sheet at the revised scope times five, no matching of a
 competitor, extra work
-counted and priced at the rate card, media kept off the fee and with the
+counted and priced by a new sheet x 5, media kept off the fee and with the
 client, dates and capacity confirmed, liability and terms unchanged. Your
 Sign-off line goes on the `change-order`; each defect is an Open items
 row. The Account Manager then prepares it for release to the client; a
@@ -147,7 +147,7 @@ by the cost-sheet check, not the author.
 
 ## Output
 
-Priced `proposal` (fee section), updated rate card; Sign-off on any
+Priced `proposal` (fee section), updated price list (sheet x 5); Sign-off on any
 `change-order`.
 
 ## Failure modes

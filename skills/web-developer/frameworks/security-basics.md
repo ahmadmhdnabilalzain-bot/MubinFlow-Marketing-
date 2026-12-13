@@ -89,5 +89,5 @@ platforms are outside your control. [S126]
 - Preloading HSTS on a client domain whose staging subdomain has no
   certificate locks you out of it.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

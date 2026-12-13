@@ -75,12 +75,12 @@ Billing date, payment term in days, method.
 Media: budget in AED a month, paid by the client direct to the platform.
 Performance element: base, bonus, trigger, cap, data source, or Not
 applicable.
-Price review: annual, notice in days, formula or cap.
+Price changes: only by a new cost sheet at the changed scope, x 5.
 Valid until: <YYYY-MM-DD> (30 days from issue).
 
 ## Change control
-How extra work is raised, estimated, approved and billed; rate card in
-AED per hour and per day; the client's named approver.
+How extra work is raised, estimated, approved and billed: a change
+order at cost sheet x 5, paid first; the client's named approver.
 
 ## Governance and AI use
 Contacts: named person and role on each side, one per line; the role is
@@ -93,8 +93,8 @@ AI use: which work AI agents do, that automated readers check it
 the client's option of a human-only route.
 
 ## Terms
-Term in months; renewal; notice in days; termination; exit handover as
-a number of working days.
+Term in months; no auto-renewal; no cancellation or client notice
+period (paid in advance); exit handover as a number of working days.
 Ownership of accounts, content and data; licence of agency tools.
 Confidentiality; data protection (who processes what, on whose
 instructions); liability limit in AED or months of fees.

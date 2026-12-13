@@ -2,7 +2,7 @@
 
 Trigger: an enquiry, referral, tender notice or invitation to pitch.
 
-Inputs: the enquiry, any brief, catalogue and rate card, capacity view,
+Inputs: the enquiry, any brief, catalogue and price list, capacity view,
 [pitch qualification](../frameworks/pitch-qualification.md).
 
 ## Steps

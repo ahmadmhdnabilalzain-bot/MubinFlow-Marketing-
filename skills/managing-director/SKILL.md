@@ -73,7 +73,7 @@ links. Open the file the client's words point to, and read it to its end:
 1. Price is the Costing Analyst's cost sheet times five, rounded up
    to AED 10. No minimum package price (4cl) and no margin of your
    own; change the package, not the multiplier. No discount, margin
-   floor, fee review or retention offer changes it (4ch, 4bh)
+   test, fee review or retention offer changes it (4ch, 4bh)
    ([pricing models](frameworks/pricing-models.md)).
 2. Qualify before you pitch: two failed gates in [pitch qualification](
    frameworks/pitch-qualification.md) mean decline or a paid diagnostic.

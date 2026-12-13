@@ -107,8 +107,8 @@ until the announcement. Never promise a fixed last day on the estimate.
 - Treating the Western weekend as safe for launches around the moved
   holidays; check the announcement.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Sentences to quote
 

@@ -6,7 +6,7 @@ Use when a client or rival pushes the price, when a fee is tied to a
 share of revenue, or when a ladder of tiers is built. The owner's price
 rule stands in every case: price is the Costing Analyst's cost sheet
 times five, rounded up to AED 10; no minimum package price; no
-discount, margin floor, fee review or retention offer changes it. This
+discount, margin test, fee review or retention offer changes it. This
 file adds no other rule. When you need
 X, read from: a cheaper rival, section 1; other numbers in the brief,
 1b; hold or concede, section 2; revenue share with a seasonal base,
@@ -20,7 +20,7 @@ section 3; a tier ladder, section 4.
 2. Ask the Costing Analyst for a dated sheet of the package as it
    stands, and two or three reduced variants (fewer pieces, one
    language, lighter reports). Each variant is priced sheet x 5.
-3. No cut is given and no floor is computed: the price of each variant
+3. No cut is given and no test line is computed: the price of each variant
    is its own sheet x 5, nothing else.
 4. Reply with a trade, never a bare cut and never a lower multiplier:
    the full package at its price, or a smaller package at its own price.
@@ -39,7 +39,7 @@ Open section 2b of [AI agency pricing](ai-agency-pricing.md). In short:
   to the owners as a costed decision.
 - A rise to restore a margin: not a target; show the cost of waiting and
   raise it.
-A floor is a test of the sheet, never a price input ([agency economics](
+A test line is a test of the sheet, never a price input ([agency economics](
 agency-economics.md)).
 
 Worked case (fictional): a dental-supply buyer asks for exclusivity in
@@ -121,5 +121,5 @@ Worked case (fictional): Bronze 8 posts AED 4,900 (613 a post), Silver
 adds four posts for AED 300: Bronze is a decoy. Re-cost both from their
 sheets and rebuild Bronze's contents. Next step: new sheets by Friday.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

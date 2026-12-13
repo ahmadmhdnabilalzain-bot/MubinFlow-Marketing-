@@ -93,5 +93,5 @@ the variant list differs from [Arabic query variants](arabic-query-variants.md).
 - Treating an alert email as complete coverage.
 - Missing a story under a different spelling of the client's name.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

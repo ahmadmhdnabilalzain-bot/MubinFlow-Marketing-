@@ -161,5 +161,5 @@ Symptoms in a report such as 600 bad pairs come from a few causes.
   and checkout paths after each rule.
 - Trailing-slash and `www` variants forgotten.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

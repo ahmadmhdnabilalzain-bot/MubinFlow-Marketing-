@@ -104,8 +104,8 @@ the supplier implements a change only once the buyer authorises it
 - **Acknowledge, do not agree.** One line: "received, we will confirm
   scope and cost by Tuesday". Silence is read as yes.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting. Contract wording is for the Managing Director
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting. Contract wording is for the Managing Director
 and counsel.
 
 ## Quality gate

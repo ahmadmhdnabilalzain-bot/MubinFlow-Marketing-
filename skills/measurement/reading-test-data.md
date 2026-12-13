@@ -58,7 +58,7 @@ If the arms differ, there is no test. Options in order of strength:
 - Re-run with the platform's split-test tool, or equal-budget
   separate ad sets with disjoint audiences, one variable changed.
 - Compare within matched segments (past buyers with past buyers) and
-  report each segment on its own, if each holds at least 30 events.
+  report each segment on its own, if each holds at least 30 events [judgment].
 - Report the result as an observation about delivery, not about the
   creative, and do not scale on it.
 

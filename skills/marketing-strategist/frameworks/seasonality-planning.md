@@ -82,5 +82,5 @@ No appeal is launched on the strength of a trend. See
 - Treating Ramadan as one block; behaviour changes between week 1,
   the last ten nights and Eid.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

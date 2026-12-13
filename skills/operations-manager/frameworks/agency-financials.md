@@ -3,11 +3,11 @@
 Verified: 2026-12-10
 
 Use for the monthly money view that the Managing Director and the
-board act on. Definitions and floors come from the managing-director
-pack's agency-economics file (delivery margin floor 45 per cent,
+board act on. Definitions and test lines come from the managing-director
+pack's agency-economics file (delivery margin test line 45 per cent,
 measured only; never sets or changes a price (4ch); target 55; net
 margin target 15, red below 8; utilisation 70 to 75).
-Operations does not set prices or floors: a price is the Costing
+Operations does not set prices or test lines: a price is the Costing
 Analyst's cost sheet times five (hours are a delivery plan and a burn
 measure only; they never set or discount a price), and Operations
 measures against it, says early when a client or the agency crosses
@@ -102,7 +102,7 @@ Operations never re-prices; it reports the gap with the method.
    Done when each client has one line and the method is printed.
 3. **Rank clients by margin** [S81]. Work both ends: the bottom (price,
    scope, who delivers, or exit) and the top (what makes it work).
-   Done when each client under the floor has a cause: scope creep
+   Done when each client under the test line has a cause: scope creep
    first (see
    [scope and change orders](../playbooks/scope-and-change-orders.md)),
    then workflow waste, then price at renewal.
@@ -144,10 +144,10 @@ Rebuild monthly; never edit last month's forecast, so the error shows.
 
 ## The board page: six numbers
 
-Fees; delivery margin against floor; net margin against target;
+Fees; delivery margin against test line; net margin against target;
 realisation (price and scope); utilisation by role; cash (aged
 receivables over term). Each shows this month, last month, three-month
-trend and a colour against the floor. Under it: the clients under the
+trend and a colour against the test line. Under it: the clients under the
 floor with cause and owner, the forecast with its scored error, and one
 decision with a recommendation. Never publish client figures outside
 the agency.
@@ -162,7 +162,7 @@ Illustrative numbers invented for this example; the client is a fixture.
 - Delivery cost = 148 x 130 + 420 + 214 = AED 19,874.
 - Delivery margin = (30,000 - 19,874) / 30,000 = 33.8 per cent.
   Had the work stayed at 120 hours: (30,000 - 16,234) / 30,000 =
-  45.9 per cent, just above the 45 floor.
+  45.9 per cent, just above the 45 test line.
 - Overrun ratio 148 / 120 = 1.23. Scope realisation 81.1 per cent;
   price realisation 100 per cent (120 x 250 = 30,000). Realisation
   30,000 / (148 x 250) = 81.1 per cent. The 28 extra hours cost AED
@@ -243,13 +243,13 @@ cent, net 13.7 per cent after 48,000. Realisation 93.3 per cent: price
 100 (fees = 784 x 250) and scope 93.3 (784 sold / 840 logged). B is the
 leak: ratio 1.30, 62 hours, AED 8,060, 15.5 points of its margin;
 cause is rounds or scope first; ask for last month's log before
-calling it one-off. A is under the floor even at hours sold (36.0 per
+calling it one-off. A is under the test line even at hours sold (36.0 per
 cent): the freelancer and tools were not in the fee, so a cost-sheet
 question to the Costing Analyst before its 30 April end (notice given
 by 31 March). C and D under-run: check logging first.
 
 Board page, six numbers each with last month, three-month trend and
-colour: fees 196,000; delivery margin 38.2 (red, floor 45, measured
+colour: fees 196,000; delivery margin 38.2 (red, test line 45, measured
 only; never sets or changes a price, 4ch); net 13.7 (amber, target 15,
 red below 8); realisation 93.3; utilisation 87.5 (red, above 80); cash,
 AED 40,000 invoice 33 days past due (owner: account manager and
@@ -262,8 +262,8 @@ base). Signed: 3 x 196,000 = 588,000. Likely adds a 30,000 a month
 proposal at the 40 per cent stage win rate = 12,000 a month, from its
 start date of 16 May: pro-rate it, 16 to 31 May is half a month, then
 June is one, so 1.5 months x 12,000 = 18,000, giving 606,000 (not
-two full months, which would overstate by 6,000). With A lost on 30
-days' notice given 1 April (it pays April, loses May and June: two
+two full months, which would overstate by 6,000). With A lost because its fixed
+term ends 30 April (it pays April, loses May and June: two
 months x 80,000 = 160,000) the signed line is 428,000. Last month's
 error: |196,000 - 190,000| / 196,000 = 3.1 per cent. One decision,
 with a recommendation: refuse the 45 per cent view and ask for a

@@ -19,10 +19,8 @@ content [judgment].
 1. **Consent first**: the tool loads only after the visitor accepts
    the analytics or experience category in the banner. Microsoft
    Clarity has a Consent Mode: with cookies set off by default it sets
-   cookies only after valid consent; since 31 October 2025 it
-   requires a consent signal for visits from the EEA, UK and
-   Switzerland [S157]. Use the setting for every client site,
-   including UAE-only ones [judgment].
+   cookies only after valid consent [S157]. Use the setting for every
+   client site, including UAE-only ones [judgment].
 2. **Mask by default**: mask all text inputs, payment and
    identity fields, and any page area that shows personal data
    (account pages, forms with Emirates ID, passport or health

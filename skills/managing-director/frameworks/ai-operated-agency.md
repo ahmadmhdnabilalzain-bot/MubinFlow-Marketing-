@@ -104,5 +104,5 @@ The agency, not the tool, owns the error in front of the client.
   the tool list quarterly.
 - Over-claiming: "AI-powered" in sales material beyond what is done.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

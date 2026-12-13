@@ -66,7 +66,7 @@ Package and fee section of `proposal`; one line on `agency-scorecard`.
 
 ## Failure modes
 
-Setting a margin of your own; pricing from a floor, a rival or a human
+Setting a margin of your own; pricing from a margin test, a rival or a human
 hour rate; cutting the multiplier to win; pricing per draft; a bonus
 without a locked data source.
 

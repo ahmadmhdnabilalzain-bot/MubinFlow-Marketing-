@@ -114,5 +114,5 @@ notice, gratuity, wages and visas are in
 [hiring](playbooks/hiring-onboarding.md); disciplinary limits in
 [team leadership](playbooks/team-leadership.md).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

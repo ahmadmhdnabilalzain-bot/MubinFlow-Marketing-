@@ -4,7 +4,7 @@ Verified: 2026-12-10
 
 **Trigger:** logged hours pass hours sold; a request arrives outside the
 signed scope; revision rounds pass the count; a client asks for a date
-earlier than planned; margin on a client falls under the floor
+earlier than planned; margin on a client falls under the test line
 (a measure, not a price).
 
 Price is the cost sheet x 5 (4ch). Hours are a delivery plan and a burn
@@ -85,9 +85,9 @@ would have stopped it [S82].
 
 ## Hold and release
 
-- No signature, no start. The only exceptions are a goodwill cap named
-  in the `proposal` or a one-off the Managing Director has approved in
-  writing with its hours; log both.
+- No signature, no start. There is no goodwill cap and no free extra:
+  one free revision on clear feedback is in the price; anything more is
+  a change order at cost sheet x 5, paid first.
 - Emergency (a wrong claim live, a legal request): protect first, price
   after; log the hours and send the change order within two working
   days [judgment].
@@ -108,10 +108,10 @@ cap, a different delivery model).
 
 ## Worked example (Daleel Home Care, one month)
 
-- Scope: 8 blog articles, 2 review rounds each, 30 hours, fee AED 7,500.
+- Scope: 8 blog articles, one free revision each, 30 hours, fee AED 7,500.
 - By day 15 of 20: logged 21 hours against 22.5 pro rata (0.93, fine).
   By day 20: 41 hours; ratio 41 / 30 = 1.37.
-- Approvals trail: 5 of 8 articles had 3 or 4 rounds; the client's
+- Approvals trail: 5 of 8 articles had 3 or 4 review rounds; the client's
   dispatcher and the owner reviewed in turn. Rounds, not volume, caused
   the leak: 9 extra rounds at about 1.2 hours = 10.8 of the 11 hours.
 - Price: the extra work gets a new cost sheet (the 11 hours at AED 130
@@ -148,17 +148,17 @@ anything. Fixed shape, one page, in this order:
 6. **What we are not doing:** the options set aside and why (for
    example, no discount, no work for free to keep the client).
 
-Worked case (invented agency, fixed fee AED 9,000 a month, 40 hours
-sold, 3 clients over). Client X: 52 hours logged, burn 1.30; 5 of 6
-deliverables had 4 rounds against 2 sold; approvals trail from three
-reviewers. Memo: finding, margin 46 per cent down to 31 per cent
-(n = 6 deliverables, one month); cause, the third and fourth rounds
-were taken on a verbal yes with no order; effect, 12 hours, AED 1,560
-cost, and AED 7,800 of work a signed order would have priced; prevention,
-from 1 next month one consolidated round from one named approver, no
-third round starts without an order, owner the project manager; check
-row, rounds per deliverable, baseline 4, target 2, read after four
-weeks; not doing, no discount and no free round. One change, one check.
+Worked case (invented agency, fixed fee AED 9,000 a month, 40 hours sold, 3
+clients over). Client X: 52 hours logged, burn 1.30; 5 of 6 deliverables had 4
+rounds against 1 free revision sold; approvals trail from three reviewers. Memo:
+finding, margin 46 per cent down to 31 per cent (n = 6 deliverables, one month);
+cause, the third and fourth rounds were taken on a verbal yes with no order
+(every round after the free revision is a change order); effect, 12 hours, AED
+1,560 cost, and AED 7,800 of work a signed order would have priced; prevention,
+from 1 next month one consolidated round from one named approver, no third round
+starts without an order, owner the project manager; check row, rounds per
+deliverable, baseline 4, target 1, read after four weeks; not doing, no discount
+and no free round. One change, one check.
 
 ## Failure modes
 

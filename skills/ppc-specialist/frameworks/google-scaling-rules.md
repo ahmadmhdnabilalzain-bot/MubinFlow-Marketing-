@@ -17,9 +17,9 @@ Google's figures are Google's data and prove nothing for one account.
    skip the last days [S807].
 3. Volatility: a campaign with 4 or 5 conversions a day swings more by
    chance than one with 100. Read trends, not single days [S807].
-4. After any change, wait for 30 to 50 conversions before judging it; a
-   creative change also re-opens policy review, about 24 to 48 hours
-   [S807].
+4. After any change, wait for 30 to 50 conversions before judging it
+   (Google's evaluation guide, not a start rule); a creative change
+   also re-opens policy review, about 24 to 48 hours [S807].
 
 Done when the report states the dates read, the conversion lag and the
 number of conversions behind each figure.
@@ -31,9 +31,10 @@ number of conversions behind each figure.
 - A Demand Gen daily budget under USD 5 or the local equivalent is
   refused [S808]. At AED rates that is about AED 18; the practical floor
   is the 10 times rule, not the minimum [judgment].
-- Demand Gen only: at least 50 conversions for a good foundation
-  before moving to a target [S807]. Other types: see the data
-  minimums in [bidding](bidding.md) [judgment for the switch].
+- Demand Gen only: Target ROAS has a start condition of about 50
+  conversions in 35 days [S807]; Target CPA states none. Other types:
+  see the data minimums in [bidding](bidding.md) [judgment for the
+  switch].
 - Healthy delivery spends about 80% or less of the daily budget; a
   campaign that is consistently higher is budget-constrained [S807].
 - Performance Max for leads: pick the goal nearest a sale that has at

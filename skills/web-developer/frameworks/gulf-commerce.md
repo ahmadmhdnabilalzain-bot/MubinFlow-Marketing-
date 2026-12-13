@@ -103,5 +103,5 @@ Rimal Roastery has COD at 28% of orders with high returns. Controls:
 - Apple Pay button shown on browsers without it: the gateway's own
   button logic handles this; do not hide it by user agent.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

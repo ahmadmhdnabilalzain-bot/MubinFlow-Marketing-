@@ -25,8 +25,8 @@ compliance and a client's habit differ, compliance wins.
 The agent: finds the route in the compliance pack, lists the inputs
 the authority will ask for (script, locations, dates, crew, equipment,
 pilot), drafts the consent forms and sets the lead time on the call
-sheet. A person: files the application, pays, signs, holds the permit
-on site and flies the drone. Done when each row of the permit table
+sheet. The licensed supplier's task on site: file the application, pay,
+sign, hold the permit and fly the drone. Done when each row of the permit table
 below is marked cleared, not needed or blocked, with a document
 reference.
 
@@ -71,7 +71,7 @@ not release the call sheet until every permit row has one.
 - No drone shot is planned without a named, registered pilot, the
   operator's authorisation and the flight approval references on the
   call sheet, all taken from the compliance pack's drone section.
-- A person flies; the agent never schedules a flight that depends on
+- The licensed pilot flies; the agent never schedules a flight that depends on
   an approval not yet held. If the permit is late at the cut-off, drop
   the drone shot and use ground footage (the fallback, agreed in
   advance with the client).
@@ -112,8 +112,8 @@ Advertiser Permit; the permit number is on file before the creator
 posts. The terms are in the compliance file named above; use the
 platforms' own labels too (see [ugc-and-rights.md](ugc-and-rights.md)).
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Failure modes
 

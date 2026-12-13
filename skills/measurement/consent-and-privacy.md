@@ -39,8 +39,8 @@ What this means for measurement:
    [judgment].
 5. Minimise: collect the fields the measurement plan needs.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Consent banners and the data gap
 
@@ -139,5 +139,5 @@ counsel before acting.
   modelled and consented alternative, escalate to the account manager if
   they insist.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

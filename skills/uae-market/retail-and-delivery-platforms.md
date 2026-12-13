@@ -98,5 +98,5 @@ TikTok 13.7 million aged 18 and over, Facebook 10.2 million, YouTube
 are advertising reach, not monthly users; Meta revised its method
 recently, so do not compare them with older years [S22].
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

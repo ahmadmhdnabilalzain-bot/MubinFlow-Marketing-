@@ -38,9 +38,8 @@ products was not stated on the pages read [unverified].
   Performance Max campaigns take part automatically.
 - Text ads and Shopping ads may appear; local inventory and vehicle
   ads are being tested. All are labelled "Sponsored".
-- Language and market: English in the United States and selected
-  English-speaking markets; expanding. Not stated for the UAE or
-  Arabic [unverified].
+- Language and market: not stated for the UAE or Arabic
+  [unverified].
 - AI-powered targeting (AI Max, broad match, Shopping, Performance
   Max) is eligible for contextual matching; exact and phrase match
   only on queries with direct commercial intent.

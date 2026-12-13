@@ -17,7 +17,7 @@ evidence; a fail blocks sending.
 - [ ] Ad spend, permits, licences and printing listed apart, at cost.
 - [ ] Concentration after win under 25%; top three under 55%.
 - [ ] Capacity check by the Operations Manager: no role above 85%.
-- [ ] No discount appears (4ch); no margin floor or rival price used.
+- [ ] No discount appears (4ch); no margin test or rival price used.
 
 ## Scope
 
@@ -25,7 +25,7 @@ evidence; a fail blocks sending.
 - [ ] One free revision with clear, workable feedback; a rework or new
       direction is a change order, paid first (4ea).
 - [ ] Assumptions and exclusions listed; media spend excluded.
-- [ ] Change control route and rate card attached.
+- [ ] Change control route (change order, sheet x 5, paid first) attached.
 - [ ] Success measure has a baseline, a source and an owner.
 - [ ] No outcome promised that the client controls.
 

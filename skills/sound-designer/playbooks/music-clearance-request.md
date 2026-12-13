@@ -76,5 +76,5 @@ removed is a risk: re-check the day before posting. [judgment]
 - Assuming a venue licence covers online video.
 - A client's licence that lapsed before the flight ends.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

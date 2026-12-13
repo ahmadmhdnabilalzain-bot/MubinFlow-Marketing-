@@ -101,7 +101,7 @@ Unit: pricing for an agency run by agents.
 
 - Framework `frameworks/ai-agency-pricing.md`: repeatability and
   measurability, output packages, cost per approved piece, the
-  discount reply, hybrid fee with a floor, media-money and honesty
+  discount reply, hybrid fee, media-money and honesty
   limits.
 - Playbook `playbooks/ai-package-pricing.md`.
 - Cross-reference added in `frameworks/pricing-models.md`; scorecard

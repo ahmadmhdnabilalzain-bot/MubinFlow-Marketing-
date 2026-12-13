@@ -58,5 +58,5 @@ and addresses. The analyst keeps it in the CRM folder, reduces it to
 date, area, job type and source in a clean table, drops names, and
 reports bookings by area with groups under 10 merged into "other".
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

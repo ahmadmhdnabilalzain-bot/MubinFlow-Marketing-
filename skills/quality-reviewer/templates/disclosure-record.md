@@ -76,5 +76,5 @@ Rules for the author:
   checked, not that the piece is lawful.
 - One record covers one file hash; a new cut is a new version.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

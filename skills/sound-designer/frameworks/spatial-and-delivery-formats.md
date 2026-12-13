@@ -88,5 +88,5 @@ master at the venue's loudness, mono fold checked, no spatial work;
 saving to the client: a day of studio time. A spatial mix is offered
 only if a later album-style release is planned.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

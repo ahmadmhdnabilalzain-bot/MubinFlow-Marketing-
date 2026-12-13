@@ -48,7 +48,7 @@ vendor's page before relying on one.
 - Used for: templates, version control, e-signature, viewed
   notifications.
 - Settings: the [proposal template](templates/proposal.md) as locked
-  sections; rate card as a shared table; expiry date automatic at 30
+  sections; cost-sheet lines as a shared table; expiry date automatic at 30
   days; signed copies stored with the client record.
 - Pitfalls: old pricing in a reused template; e-signature that the
   client's legal team will not accept: confirm before sending.

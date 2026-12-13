@@ -48,7 +48,7 @@ model, a provider or a tool.
   fonts, creator rights) and printing. A licence line appears only
   when the client asks for something that needs one.
 - There is no minimum package price (owner, 4cl). No discount, margin
-  floor, fee review or retention offer changes the price (4ch, 4bh).
+  test, fee review or retention offer changes the price (4ch, 4bh).
 - Define "approved": passed the automated reader check and was
   released at the client's release level, with one free revision
   of clear, workable feedback (4ea).
@@ -59,7 +59,7 @@ model, a provider or a tool.
 ## 2b. When a brief gives other costs
 
 The price is the owner's rule, not yours to override. Four cases. In
-each: what you do, why it holds. A floor, a target margin or a premium
+each: what you do, why it holds. A margin test, a target margin or a premium
 is never the way to a price: the quote is the sheet x 5.
 
 1. **The brief gives human hours or rates.** Quote the sheet x 5. State
@@ -207,5 +207,5 @@ hybrid fee in section 5, not a pure outcome fee.
 - Bonus on a metric the agency can game (clicks): use booked jobs.
 - A multiplier cut to win a deal: change the scope and re-cost it.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

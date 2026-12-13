@@ -50,8 +50,12 @@
   rest; T13 and T19 are planned at 4 days, above the norm of 3, because
   they fall before the estimated start of Ramadan [judgment].
 
-| ID | Task | Owner | Days | Class |
-|----|------|-------|------|-------|
+Table conventions: Days are elapsed working days (not effort); day 0 is
+2027-01-11; start and end dates in the next table are derived from the
+days and links, weekends removed; the project buffer is the row T23.
+
+| ID | Task | Owner | Elapsed days | Class |
+|----|------|-------|--------------|-------|
 | T01 | Set-up and input list | account-manager | 1 | client input |
 | T02 | Client access and numbers | client | 3 | client input |
 | T03 | measurement-plan | marketing-analyst | 3 | build |
@@ -74,6 +78,7 @@
 | T20 | campaign-build | ppc-specialist | 3 | build |
 | T21 | Platform ad review | ppc-specialist | 1 | filing |
 | T22 | Go or no-go | account-manager | 1 | sign-off |
+| T23 | Project buffer | project-manager | 5 | buffer |
 | T24 | lifecycle-map | crm-email-specialist | 3 | build |
 | T25 | email-campaign build | crm-email-specialist | 5 | build |
 
@@ -101,6 +106,7 @@
 | T20 | performance-lead | - | 2027-02-01 | 2027-02-03 | T09,T12 |
 | T21 | - | ad platform | 2027-02-04 | 2027-02-04 | T20 |
 | T22 | - | - | 2027-02-05 | 2027-02-05 | T21,T18,T19,T13,T06 |
+| T23 | - | - | 2027-02-08 | 2027-02-12 | T22 |
 | T24 | performance-lead | - | 2027-01-22 | 2027-01-26 | T07 |
 | T25 | performance-lead | - | 2027-02-08 | 2027-02-12 | T24,T22 |
 

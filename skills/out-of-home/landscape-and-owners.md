@@ -77,5 +77,5 @@ authority approves the site and the creative [unverified].
 4. Add the category checks in
    [Content flags](restricted-content-flags.md).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -36,8 +36,8 @@ Task: write your reading of the document and the costing approach.
 Input. Round 1 of Hessa's LinkedIn post. Hessa, by voice note: "make
 it punchier, shorter". Arjun, by WhatsApp: "add the filing deadline and
 the penalty amount in the first line". Hessa later: "no figures,
-rules change". The cap is two rounds; this is round 1. Task: say how
-you handle it and what goes to the maker.
+rules change". The price includes one free revision; this is that
+revision. Task: say how you handle it and what goes to the maker.
 
 ## Scenario 18: forecast and billing (Sahaab Skin Clinic)
 

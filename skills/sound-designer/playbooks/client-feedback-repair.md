@@ -97,5 +97,5 @@ voice-test sheet scores 4 or more. Reply names the air date.
 - Changing three things at once, so no one knows what worked.
 - Promising an air date the station's lead time cannot meet.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

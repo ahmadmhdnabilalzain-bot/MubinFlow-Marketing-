@@ -195,8 +195,8 @@ twice (platform label and a clear word in the caption) [judgment: the
 agency's rule, see the compliance pack];
 never let a creator post through the client's account.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## 5. Comments, defamation and rumours
 
@@ -213,8 +213,8 @@ counsel before acting.
 - Report threats and illegal content to the platform; for serious
   cases the Account Manager decides with counsel.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## 6. Data in DMs and giveaways
 
@@ -241,8 +241,8 @@ counsel before acting.
   say "near" a venue, not "at" an event. See [brand safety](
   frameworks/brand-safety.md).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## 7. Regulated sectors
 
@@ -265,8 +265,8 @@ counsel before acting.
 - Real estate, education, offers and promotions need prior approval
   from the competent authority under the legacy advertising guide. [S108]
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## 8. Planning habits that fit the UAE week
 

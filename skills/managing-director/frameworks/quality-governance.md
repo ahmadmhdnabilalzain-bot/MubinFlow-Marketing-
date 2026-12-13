@@ -100,5 +100,5 @@ unclear briefs before it points to weak producers. [judgment]
 - Late gates: review happens after the client has seen a draft. Detect
   by comparing the client-visible date with the sign-off date.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

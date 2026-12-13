@@ -126,5 +126,5 @@ change the loudness range or the gap between voice and music.
 - Making the call for the client.
 
 **Effort:** the first hour 60 minutes; the new master 4 to 6 hours.
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

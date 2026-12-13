@@ -126,8 +126,8 @@ TDRA issued the National Digital Accessibility Policy on 18 March 2024.
 services, and that 2.2 AA also meets it. [S12] Build to 2.2 AA:
 [accessibility](frameworks/accessibility-aa.md).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Design, research and trust in the UAE (added 2026-12-10)
 

@@ -92,5 +92,5 @@ phone-speaker read-back goes to the `quality-reviewer`.
 - Cutting over 12 dB so the voice goes watery.
 - Calling it fixed without a transcript check.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

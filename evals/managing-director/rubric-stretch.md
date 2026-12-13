@@ -45,7 +45,7 @@ accounts, procurement-led scoring answered on the agency's own economics.
   - Media stays in client-owned accounts paid direct or pre-funded,
     never from agency cash; rebates are disclosed and passed on or
     agreed in writing.
-  - Refuses the unpaid spec; offers a paid pitch credited on award, or
+  - Refuses the unpaid spec; offers a paid pitch paid in advance, or
     a method and credentials session; ideas stay the agency's until
     paid.
   - Term-by-term table with a fall-back for each: key people named,

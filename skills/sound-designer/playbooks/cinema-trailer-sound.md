@@ -88,5 +88,5 @@ declined, held or handed to a person, and the `not heard` list.
 - A print master with no stems: the distributor cannot re-cut it.
 
 **Effort:** the planning 2 to 3 hours; the stage day 8 hours.
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

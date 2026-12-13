@@ -80,5 +80,5 @@ decides on spend; you do not.
 - Using an LLM label without a test and a frozen prompt.
 - Hand-reading 20 posts and calling it a share.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

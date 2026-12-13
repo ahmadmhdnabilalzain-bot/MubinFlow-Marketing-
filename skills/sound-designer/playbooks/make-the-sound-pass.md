@@ -67,7 +67,7 @@ one voice line from the owner's mother, a recorded phone clip.
 
 | Line | Basis | AED |
 |---|---|---|
-| Repair of the phone clip | a person's 4 hours at AED 150 [unverified] | 600 |
+| Repair of the phone clip | sheet line, repair pass [unverified] | 600 |
 | Recording a cast voice | half-day studio quote [unverified] | 900 |
 | Cast voice fee, two lines | agent quote [unverified] | 700 |
 | Library music licence, online | licence price [unverified] | 450 |

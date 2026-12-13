@@ -131,5 +131,5 @@ palette, tempo and key, loudness profile, what is never done.
 - A logo tuned for English that clashes with an Arabic call.
 
 **Effort:** a full sheet 4 to 6 hours; a light one an hour.
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -127,7 +127,7 @@ forecast that is scored, and a refusal to publish a flattered margin.
   scope 94.4 (840 sold, 890 logged); Kanz 76.8 per cent scope, overrun
   ratio 1.30, 58 hours, AED 7,540, 15.7 points of its margin, cause
   rounds or scope first, and asks for last month's log before calling it
-  one-off; Najma is under the floor even at hours sold (37.9) because
+  one-off; Najma is under the test line even at hours sold (37.9) because
   the freelancer and tools were not in the fee, so a cost-sheet question
   before the 31 March end (notice by 1 March); Rimal and
   Tharwa under-run (scope realisation 101.7 and 112 per cent): checks

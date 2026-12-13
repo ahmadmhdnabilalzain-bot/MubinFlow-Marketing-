@@ -155,5 +155,5 @@ announced; say so in client documents. What changes for SEO:
   file and ask the client's compliance contact whether a permit is
   needed ([compliance](../compliance/SKILL.md)).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
