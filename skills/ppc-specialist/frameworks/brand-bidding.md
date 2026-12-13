@@ -25,9 +25,10 @@ or a rival's brand in ad copy.
 
 ## Competitor terms
 
-1. Bidding on a rival's name is allowed in search on Google; using
-   their name in ad copy or a trademark in ad text can be refused on a
-   complaint [unverified]. Keep rival names out of copy [judgment].
+1. Google does not restrict a trademark used as a keyword, but it
+   restricts a trademark in a direct competitor's ad on complaint
+   ([trademarks](trademark-policy.md)) [S4101]. Keep rival names out
+   of copy.
 2. Expect low quality scores, high click cost and weak conversion;
    a rival's searcher already prefers them.
 3. Budget cap: no more than 10% of search spend, with a CPA ceiling at
