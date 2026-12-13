@@ -51,5 +51,8 @@ export type ClientView = {
   client: string; nameEn: string; nameAr: string; sector: string;
   documents: DocRow[]; waiting: Waiting[]; tasks: TaskRow[];
   looks: LookRow[]; cost: CostView;
+  /** Whether Arabic may be proposed and made, on what ground, with its
+   * evidence (`LEDGER.md` 4bm): the operator's. */
+  arabic: { allowed: boolean; ground: string; evidence: string };
   audit: { at: string; kind: string; who: string }[];
 };

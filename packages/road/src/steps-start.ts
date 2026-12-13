@@ -29,6 +29,8 @@ export async function setUp(r: Road) {
     await set.saveBusiness({ ...base, names: { en: "Rimal Cafe",
       ar: "مقهى الرمال" }, sector: "cafe", languages: ["en", "ar"],
     where: "Dubai" }),
+    // the box "Consider Arabic for content creation" is ticked
+    await set.saveArabicChoice({ ...base, considerArabic: true }),
     await set.saveContentChoice({ ...base, choice: { mode: "boxes",
       kinds: ["image", "short-video"] } }),
     await set.saveBudgets({ ...base, contentCreating: "800.00",

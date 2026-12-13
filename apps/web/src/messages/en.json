@@ -142,7 +142,9 @@
       "health": "Health",
       "costs": "Costs",
       "firstShot": "First shot"
-    }
+    },
+    "arabicYes": "Arabic content: allowed.",
+    "arabicNo": "Arabic content: not allowed; everything is in English."
   },
   "docKeys": {
     "summary": "Summary",
@@ -266,7 +268,9 @@
       "silenceNever": "Never: I approve each piece",
       "silenceNote": "24 hours if you change nothing.",
       "connected": "Connected",
-      "linkedBadge": "linked"
+      "linkedBadge": "linked",
+      "considerArabic": "Consider Arabic for content creation",
+      "considerArabicHint": "Unticked, everything we make is in English."
     },
     "waiting": {
       "title": "What waits for me",
@@ -308,7 +312,19 @@
       "baseline": "Now",
       "days": "{d} days",
       "noBasis": "No basis yet",
-      "left": "Not in this option: {kind}. {why}"
+      "left": "Not in this option: {kind}. {why}",
+      "total": "Total for the month: {total}",
+      "category": "{n} {kind}: {total}",
+      "categorySeconds": "{n} {kind} of {s} seconds: {total}",
+      "withheld": "Your proposal is being finished. It shows soon.",
+      "present": {
+        "picture-post": "pictures",
+        "carousel": "carousels",
+        "reel": "reels",
+        "short-film": "short films",
+        "story": "stories",
+        "creator-film": "creator-style films"
+      }
     },
     "piece": {
       "platform": {

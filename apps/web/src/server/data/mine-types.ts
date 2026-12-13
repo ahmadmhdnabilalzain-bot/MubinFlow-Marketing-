@@ -54,6 +54,10 @@ export type ProposalView = {
 export type Tier = {
   tier: "lean" | "standard" | "ambitious"; monthlyContent: string;
   monthlyBoosting: string; buys?: { kind: string; perWeek: number }[];
+  /** The option's total for the month and each category's own total. */
+  totalMonthly?: string; pricesToFollow?: true;
+  categories?: { presents: string; lengthSeconds?: number;
+    monthlyCount: number; total: string }[];
   /** A tier is a plan: the pieces a week for each platform. */
   plan?: { platform?: string; kind: string; perWeek: number }[];
   leavesOut: string[];
@@ -71,7 +75,7 @@ export type StepState = {
 export type SetupView = {
   period: string; steps: StepState;
   business: { en: string; ar: string; sector: string; languages: string[];
-    where: string };
+    where: string; considerArabic: boolean };
   files: { purpose: string; ref: string }[];
   website: string; notes: string;
   links: { platform: string; url: string; found: boolean }[];

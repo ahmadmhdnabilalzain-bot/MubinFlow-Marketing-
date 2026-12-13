@@ -9,6 +9,7 @@ import { Notice } from "../../../components/client/notice";
 import { Versions } from "../../../components/client/versions";
 import { PieceFrame } from "../../../components/client/piece-frame";
 import { Tiers } from "../../../components/client/tiers";
+import { tiersShown } from "../../../lib/shown";
 import { Proposal } from "../../../components/client/proposal";
 import { Appendix } from "../../../components/client/appendix";
 import { studyOf } from "../../../server/data/mine-study";
@@ -30,6 +31,7 @@ export default async function Waiting({ searchParams }: {
   const seat = await requireClientPerson();
   const q = await searchParams;
   const t = await getTranslations("me.waiting");
+  const tt = await getTranslations("me.tier");
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
   const r = await asksOf(seat, seat.client);
@@ -57,6 +59,12 @@ export default async function Waiting({ searchParams }: {
       <div className="mt-3"><ApprovePiece action={a.action} hash={a.hash}
         to="/client/waiting" /></div></Card>;
     const tiers = a.tier ? (a.body.tiers as Tier[] | undefined) : undefined;
+    // a proposal with no total for an option is not shown (`LEDGER.md` 4bo)
+    if (tiers && !tiersShown(tiers)) return <Card key={a.id}>
+      <Badge tone="accent">{t("document")}</Badge>
+      <h2 className="mt-2 text-lg font-semibold">{a.name}</h2>
+      <p className="mt-2 text-sm text-ink-2" data-testid="withheld">
+        {tt("withheld")}</p></Card>;
     const lines = tiers ? await priced(a.body.tiers) : [];
     const proposal = a.tier ? a.body.proposal as ProposalView | undefined
       : undefined;

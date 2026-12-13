@@ -21,6 +21,7 @@ export * from "./funding";
 export * from "./level";
 export * from "./scope";
 export * from "./conditions";
+export * from "./arabic-ground";
 export * from "./flags";
 export * from "./arabic";
 export * from "./arabic-copy";

@@ -138,8 +138,9 @@ async function citing(host: Host, key: string, input: any) {
  * hear wired in, and a designer that renders before it submits. */
 export async function w1Rig(viewer: FakeViewerOptions = { deaf: true },
   o: MarketingOrchestratorOptions = {}, cite = true,
-  designLimits = "") {
-  const r = await m2aRig({ script: (t: MarketingTask) => scriptOf(t) });
+  designLimits = "", script: (t: MarketingTask) => ReturnType<
+    typeof scriptOf> = scriptOf) {
+  const r = await m2aRig({ script: (t: MarketingTask) => script(t) });
   const m = fakeMedia(r.ports.files);
   const ports = { ...r.ports, media: m.media, viewer: fakeViewer(viewer) };
   const flagger = marketingFlagger({ ...ports,
@@ -165,3 +166,14 @@ export async function w1Rig(viewer: FakeViewerOptions = { deaf: true },
   return { ...r, ports, tools, make, media: m };
 }
 export type W1Rig = Awaited<ReturnType<typeof w1Rig>>;
+
+/** The scripted agents, writing in English only: every Arabic word of
+ * a sample document is an English one. */
+export function englishOnly(t: MarketingTask) {
+  const plain = (v: unknown): unknown => typeof v === "string"
+    ? v.replace(/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFEFF]+/g, "text")
+    : Array.isArray(v) ? v.map(plain) : v && typeof v === "object"
+      ? Object.fromEntries(Object.entries(v).map(([k, x]) =>
+        [k, plain(x)])) : v;
+  return plain(scriptOf(t)) as ReturnType<typeof scriptOf>;
+}

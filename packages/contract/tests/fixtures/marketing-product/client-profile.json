@@ -23,6 +23,7 @@
       "url": "https://sample-cafe.example/"
     }
   ],
+  "considerArabic": true,
   "cameBy": "proposal",
   "sample": true
 }

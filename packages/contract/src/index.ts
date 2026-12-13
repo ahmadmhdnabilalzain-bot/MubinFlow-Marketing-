@@ -122,6 +122,7 @@ export * from "./marketing-org";
 export * from "./marketing-points";
 export * from "./marketing-policy";
 export * from "./marketing-prepublish";
+export * from "./marketing-process-figures";
 export * from "./marketing-product";
 export * from "./marketing-product-action";
 export * from "./marketing-product-agent";

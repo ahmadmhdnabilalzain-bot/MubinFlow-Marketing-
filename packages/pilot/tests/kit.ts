@@ -45,6 +45,9 @@ const SPEC: [string, string, number][] = [
   ["instagram", "image", 0], ["instagram", "story", 0],
   ["facebook", "image", 0], ["snapchat", "story", 1],
   ["google-business-profile", "image", 2]];
+const NO_STORY: [string, string, number][] = [
+  ["instagram", "image", 0], ["tiktok", "short-video", 0],
+  ["facebook", "image", 1], ["google-business-profile", "image", 2]];
 const PRESENTS: Record<string, string> = { image: "picture-post",
   "short-video": "reel", carousel: "carousel", story: "story" };
 const OFFERED = ["short-video", "carousel", "image", "story"];
@@ -61,7 +64,10 @@ async function planOf(r: Dispatch, sum: string, excess: number, n: number) {
     lengthEachSeconds?: number }[];
   const used = new Map<string, number>();
   const plan = [] as Record<string, unknown>[];
-  for (const [platform, kind, from] of SPEC) {
+  // a client whose kinds hold no story (the road's) is planned across
+  // the platforms the table puts in, with the films it can hold
+  const spec = held.some((h) => h.kind === "story") ? SPEC : NO_STORY;
+  for (const [platform, kind, from] of spec) {
     const k = held.find((h) => h.kind === kind);
     const add = plan.length === 0 ? 1 + excess : 1;
     const over = (used.get(kind) ?? 0) + add > (k?.count ?? 0);

@@ -37,6 +37,8 @@ export async function Tiers({ tiers, priced, d, pitches = {} }: {
       <p className="mt-1 text-sm text-ink-2">{t("sums", {
         content: aed(locale, Number(x.monthlyContent)),
         boost: aed(locale, Number(x.monthlyBoosting)) })}</p>
+      <Totals x={x} t={t} pk={(p) => t(`present.${p}`)}
+        locale={locale} />
       <ul className="mt-3 list-disc ps-5 text-sm">
         {buysOf(x).map((b) => <li key={b.kind}>{t("buys", { n: b.perWeek,
           kind: k(b.kind as never) })}</li>)}
@@ -60,6 +62,24 @@ export async function Tiers({ tiers, priced, d, pitches = {} }: {
         { name: t(`name.${x.tier}`) }))}
     </section>)}
     {form("none", false, t("none"))}
+  </div>;
+}
+
+/** The option's total for the month, and each category's own total:
+ * what a client buys, never what it cost to make. */
+function Totals({ x, t, pk, locale }: { x: Tier; t: Tr;
+  pk: (p: string) => string; locale: "en" | "ar" }) {
+  if (x.totalMonthly === undefined) return null;
+  return <div className="mt-2" data-testid={`total-${x.tier}`}>
+    <p className="text-base font-semibold" dir="ltr">{t("total", {
+      total: aed(locale, Number(x.totalMonthly)) })}</p>
+    <ul className="mt-1 grid gap-1 text-sm text-ink-2">
+      {(x.categories ?? []).map((c) => <li key={`${c.presents}${
+        c.lengthSeconds ?? 0}`} dir="auto">{t(c.lengthSeconds
+        ? "categorySeconds" : "category", { n: c.monthlyCount,
+        kind: pk(c.presents), s: c.lengthSeconds ?? 0,
+        total: aed(locale, Number(c.total)) })}</li>)}
+    </ul>
   </div>;
 }
 

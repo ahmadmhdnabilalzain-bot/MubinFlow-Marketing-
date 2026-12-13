@@ -106,9 +106,15 @@ describe("marketingConditions", () => {
     }
   });
   it("reads how the client came as a client fact", () => {
-    expect(marketingClientFacts(["en"], "proposal"))
+    expect(marketingClientFacts({ cameBy: "proposal" }))
       .toEqual(["came-by-proposal"]);
-    expect(marketingClientFacts(["en", "ar"], "self-serve"))
-      .toEqual(["client-writes-arabic"]);
+    expect(marketingClientFacts({ cameBy: "self-serve",
+      considerArabic: true })).toEqual(["client-writes-arabic"]);
+  });
+  it("takes Arabic from its two grounds and from no language", () => {
+    expect(marketingClientFacts({ languages: ["en", "ar"] } as never))
+      .toEqual([]);
+    expect(marketingClientFacts({ observedArabic: { posts: 3,
+      ofPosts: 20 } })).toEqual(["client-writes-arabic"]);
   });
 });

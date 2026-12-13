@@ -19,7 +19,7 @@ import {
   marketingActRefuse, type MarketingActAnswer, type MarketingActPorts,
 } from "./queue-types";
 import {
-  MarketingSetupBudgetsIn, MarketingSetupBusinessIn,
+  MarketingSetupArabicIn, MarketingSetupBudgetsIn, MarketingSetupBusinessIn,
   MarketingSetupContentIn, MarketingSetupPlatformsIn,
   MarketingSetupSilenceIn,
 } from "./setup-input";
@@ -46,6 +46,9 @@ export function marketingSetup(ports: Ports) {
     savePlatforms: guard((i) => platforms(ports, i)),
     /** The hours of silence that count as approval; null: never. */
     saveSilence: guard((i) => silence(ports, i)),
+    /** "Consider Arabic for content creation": a box, unticked at
+     * first, and one of the two grounds for Arabic content. */
+    saveArabicChoice: guard((i) => arabic(ports, i)),
   };
 }
 
@@ -176,5 +179,19 @@ async function silence(p: Ports, input: unknown): Promise<Said> {
     const w = await put(s, i.client, "settings", i.client, { ...cur,
       silenceApprovesAfterHours: i.hours, changedAt: now });
     return w.ok ? { ok: true } : { ok: false, message: w.message };
+  });
+}
+
+async function arabic(p: Ports, input: unknown): Promise<Said> {
+  const d = marketingDoor(MarketingSetupArabicIn, input);
+  if (!d.ok) return d;
+  const i = d.value;
+  return step(p, i.client, i.session, "arabic", async (s, _n, period) => {
+    const held = await s.get(i.client, "profile", i.client);
+    if (!held.ok) return { ok: false, message: "set the business up first" };
+    const w = await s.replace(i.client, "profile", { ...held.record,
+      considerArabic: i.considerArabic }, held.version);
+    return w.ok ? marketingSetupRescope(s, i.client, period)
+      : { ok: false, message: w.message };
   });
 }

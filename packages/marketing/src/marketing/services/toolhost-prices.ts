@@ -10,6 +10,7 @@ import {
 } from "@payroll/engine/marketing";
 import {
   MARKETING_LIFECYCLE, marketingCheckTotals, marketingHiddenNameIn,
+  marketingProcessFieldIn, marketingProcessFigureIn,
   marketingMonthlyCount,
 } from "@payroll/contract";
 import type { MarketingCostTable } from "@payroll/contract";
@@ -161,11 +162,23 @@ export const marketingClientDocument = (artifact: string): boolean => {
 export function marketingNamesCheck(artifact: string, body: unknown):
   string | null {
   if (!marketingClientDocument(artifact)) return null;
+  const field = marketingProcessFieldIn(body);
+  if (field !== null) {
+    return `a client reads this document and its field "${field}" carries`
+      + " a figure of how the work was made: those are the operator's "
+      + "figures (the rule on how the work was made)";
+  }
   for (const s of strings(body)) {
     const n = marketingHiddenNameIn(s);
     if (n !== null) {
       return `a client reads this document and it names "${n}": say what `
-        + "was made and how many, never a model, a provider or a tool";
+        + "was made, never a model, a provider or a tool";
+    }
+    const made = marketingProcessFigureIn(s);
+    if (made !== null) {
+      return `a client reads this document and it states ${made}: say `
+        + "what was made, never how many agents or runs made it, what it "
+        + "cost the agency or the time the machines took";
     }
   }
   return null;

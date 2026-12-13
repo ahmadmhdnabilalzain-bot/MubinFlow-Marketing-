@@ -54,3 +54,9 @@ export const MarketingSetupSilenceIn = z.strictObject({
   session, client,
   hours: z.number().int().min(1).max(720).nullable(),
 });
+
+/** "Consider Arabic for content creation": unticked unless sent true
+ * (`LEDGER.md` 4bm). */
+export const MarketingSetupArabicIn = z.strictObject({
+  session, client, considerArabic: z.boolean(),
+});

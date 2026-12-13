@@ -7,7 +7,9 @@ import {
   MarketingPlatformId, marketingRhythmRefusal,
   type MarketingArtifactSubmitInput,
 } from "@payroll/contract";
-import { marketingUnassumed } from "@payroll/engine/marketing";
+import {
+  marketingArabicGround, marketingCarriesArabic, marketingUnassumed,
+} from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 import { marketingSizingFor } from "./plan-sizing";
 import {
@@ -259,12 +261,48 @@ async function leaks(env: MarketingToolEnv, tx: MarketingStoreOps,
     + ": the study of rivals is the agency's own and is never shown";
 }
 
+/** Documents that propose or make what a client reads or is shown:
+ * where Arabic has no ground, they are English only (`LEDGER.md` 4bm). */
+const ENGLISH_ONLY = ["agency-recommendation", "marketing-strategy",
+  "content-pillars", "content-calendar", "creative-brief",
+  "copy-deliverable", "design-deliverable", "video-brief",
+  "video-deliverable", "production-plan", "generation-plan",
+  "arabic-brand-sheet"];
+const NAMES_ARABIC = /\barabic\b/i;
+
+/** The refusal for a document that proposes Arabic content for a
+ * client with neither ground for it, naming the rule; or null. The
+ * study (`whatWeSaw`) is the appendix's and stays as it was signed. */
+async function arabicRefusal(env: MarketingToolEnv, tx: MarketingStoreOps,
+  artifact: string, body: unknown): Promise<string | null> {
+  if (!ENGLISH_ONLY.includes(artifact)) return null;
+  const pr = await tx.get(env.run.client, "profile", env.run.client);
+  if (!pr.ok) return null;
+  const ground = marketingArabicGround(pr.record);
+  if (ground.allowed) return null;
+  const { whatWeSaw: _study, ...rest } = (body ?? {}) as Record<string,
+    unknown>;
+  const text = strings(artifact === "agency-recommendation" ? rest : body)
+    .join("\n");
+  // the proposal names no Arabic content; any other document holds none
+  const names = artifact === "agency-recommendation"
+    && NAMES_ARABIC.test(text);
+  if (artifact !== "arabic-brand-sheet" && !marketingCarriesArabic(text)
+    && !names) return null;
+  return "this client has no ground for Arabic content (its own accounts "
+    + "carry no Arabic posts and the box \"Consider Arabic for content "
+    + "creation\" is not ticked): propose and make everything in English "
+    + "only, and name no Arabic content";
+}
+
 /** The refusal for a recommendation that is not ready, or null. */
 export async function marketingRecommendCheck(env: MarketingToolEnv,
   tx: MarketingStoreOps, i: MarketingArtifactSubmitInput) {
   const artifact = i.document.envelope.artifact;
   const named = marketingNamesCheck(artifact, i.document.body);
   if (named) return marketingToolNo("not-ready", named);
+  const noArabic = await arabicRefusal(env, tx, artifact, i.document.body);
+  if (noArabic) return marketingToolNo("not-ready", noArabic);
   if (!CLIENT_SEES.includes(artifact)
     && !artifact.startsWith("assessment-")) return null;
   const body = i.document.body as Body;

@@ -142,7 +142,9 @@
       "health": "الحالة",
       "costs": "التكاليف",
       "firstShot": "المحاولة الأولى"
-    }
+    },
+    "arabicYes": "المحتوى العربي: مسموح.",
+    "arabicNo": "المحتوى العربي: غير مسموح؛ كل شيء بالإنجليزية."
   },
   "docKeys": {
     "summary": "الملخص",
@@ -266,7 +268,9 @@
       "silenceNever": "أبداً: أوافق على كل منشور",
       "silenceNote": "24 ساعة إن لم تغيّر شيئاً.",
       "connected": "مربوط",
-      "linkedBadge": "مربوط"
+      "linkedBadge": "مربوط",
+      "considerArabic": "النظر في المحتوى بالعربية",
+      "considerArabicHint": "بلا علامة يكون كل ما نصنعه بالإنجليزية."
     },
     "waiting": {
       "title": "ما ينتظرني",
@@ -308,7 +312,19 @@
       "baseline": "الآن",
       "days": "{d} يوماً",
       "noBasis": "لا أساس بعد",
-      "left": "غير موجود في هذه الباقة: {kind}. {why}"
+      "left": "غير موجود في هذه الباقة: {kind}. {why}",
+      "total": "المجموع الشهري: {total}",
+      "category": "{n} {kind}: {total}",
+      "categorySeconds": "{n} {kind} مدة كل منها {s} ثانية: {total}",
+      "withheld": "عرضك قيد الإعداد. سيظهر هنا مع أسعاره.",
+      "present": {
+        "picture-post": "صور",
+        "carousel": "منشورات متعددة الصور",
+        "reel": "مقاطع ريلز",
+        "short-film": "أفلام قصيرة",
+        "story": "قصص",
+        "creator-film": "أفلام بأسلوب صنّاع المحتوى"
+      }
     },
     "piece": {
       "platform": {
