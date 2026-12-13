@@ -101,6 +101,12 @@ grade and again by the flag shows black below the floor and white
 above the ceiling, clipped, with a gap pattern in the histogram: two
 errors, not recoverable, because the clipped codes are gone.
 
+Black reading under the floor (any code below 16, say 4 or 0) is the
+double-expansion signature: name it first, then read the white patch. White
+above 235 or a comb confirms two errors; if white also reads 235 the black
+is crushed by the grade itself, not the flag. Check against the table
+below, never invent a floor from a ruling of your own.
+
 Codes the export should read (arithmetic on the legal range, 16 and
 235 for 8-bit, 64 and 940 for 10-bit [judgment]):
 

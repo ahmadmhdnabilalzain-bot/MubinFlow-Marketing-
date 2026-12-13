@@ -98,7 +98,11 @@ to arithmetic and sets the exports for the week.
 - Sources overlap by an unknown amount: the baseline is the proven
   floor (the deduplicated count you can verify). The sum of the sources
   is the ceiling, labelled "ceiling, overlap unknown". Show cost per
-  lead and rates on the floor first, the ceiling in brackets. Ask who
+  lead and rates on the floor first, the ceiling in brackets. Until the
+  lists are matched, the floor is the larger single source after its
+  own duplicate clean (never "Not known", never the sum): with sources
+  of 120 and 80 the floor is 120, the ceiling 200. The baseline row
+  carries the floor; the ceiling is labelled beside it. Ask who
   can say how many people appear twice, and by when. Reason: a target
   set on the ceiling flatters the start, and the later gain is smaller
   than it looks. Dedupe method: [data quality checklist](
