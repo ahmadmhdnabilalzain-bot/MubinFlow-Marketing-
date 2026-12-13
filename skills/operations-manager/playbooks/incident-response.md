@@ -80,6 +80,26 @@ automations.
 **Wrong post:** see the next section; in short, stop the source, hide
 and not delete, capture first, one communicator.
 
+## Replay after an outage
+
+Use when a tool was down and holds a queue ("replay", "catch up the
+queue"). Do not press "replay all" first.
+
+1. Freeze the replay. List every queued item with its original time.
+   Done when the list is complete and nothing has been sent.
+2. Replay classification: label each item already done (a duplicate
+   if replayed), expired (its valid time or date has passed), or
+   still valid. Done when every item has one label.
+3. Wrong if replayed = duplicates + expired. Give the exact count and
+   its share of the queue, never a range. Replay only the still-valid
+   items, once, with an idempotency token. Run
+   `node skills/operations-manager/scripts/replay-count.mjs <file>
+   --now <ISO time>` (lines: id, sent yes or no, expiry).
+4. Compare with the manual route: minutes by hand for the valid items
+   against waiting for the fix. State both times.
+
+Worked example: [a Dubai clinic](../examples/replay-dubai-clinic.md).
+
 ## Wrong post, step by step
 
 The case: a scheduler publishes an unreleased item, an auto-boost rule is

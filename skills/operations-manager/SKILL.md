@@ -97,6 +97,8 @@ sign-off says accepted or declined, with the failed check named.
 
 Route by task first: "switch tool", "contract renews", "notice period",
 "keeps our archive": read tool-selection, the notice and records parts;
+"tool was down", "replay", "catch up the queue": incident-response
+(replay after an outage);
 "left without handover", "only admin gone", "left without notice",
 "resigned today", "last day was yesterday", "last day", "locked out of
 the client's account": read access-management, urgent recovery (revoke
@@ -116,6 +118,8 @@ section) and utilisation-queues (which hours is the percentage of);
 "agent that changes budgets", "auto-adjust bids", "let the agent move
 money": ai-agent-operations, before an agent may change spend, and
 automation-management, before activation;
+"margin memo", "order limit", "approval limit": scope-and-change-orders,
+the memo to the Managing Director (steps 7 to 10);
 scope change or "memo on margin loss", "memo", "why did margin fall",
 "explain the overrun to the MD": read scope-and-change-orders, the
 memo to the Managing Director; client leaving, read
