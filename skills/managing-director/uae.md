@@ -112,8 +112,8 @@ decisions after Eid; summer slows B2B decisions. [judgment] Awards:
 Dubai Lynx rules require work from a normal paying brief with brand
 permission [S46].
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Work outside the UAE
 

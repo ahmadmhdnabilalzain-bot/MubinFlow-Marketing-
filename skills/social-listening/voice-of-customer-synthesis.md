@@ -102,8 +102,8 @@ base is honest.
 - Do not publish a customer's review text in an advertisement without
   the platform's and the customer's permission. See
   [privacy and terms](privacy-and-terms.md) and the compliance pack.
-  Guidance for marketers, not legal advice; confirm with the regulator
-  or counsel before acting.
+  Guidance for marketers, not legal advice; check the primary source and note
+  the date read before acting.
 
 ## Report format
 

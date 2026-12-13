@@ -100,5 +100,5 @@ Verified: 2026-12-06. Broader market, culture and calendar facts are in
   regimes [S44]. Healthcare data is under its own law [S41]. Rules for
   reports are in [personal data](frameworks/personal-data-reports.md).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

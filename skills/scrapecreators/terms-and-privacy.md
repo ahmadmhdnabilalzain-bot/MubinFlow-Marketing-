@@ -98,5 +98,5 @@ and what the agent does about it. Owner-level decisions are marked.
 - The platform's terms are in doubt for a client in a regulated
   sector: ask the compliance owner (`org/org.json`).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

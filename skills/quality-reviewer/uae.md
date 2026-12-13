@@ -86,7 +86,7 @@ Ask them of every asset that shows a person or a place. A "no" or an
   the stamp is present where the host adds one.
 - Consent, disclosure and sector rules: ask the creative director to
   route the matter to compliance. Guidance for marketers, not legal
-  advice; confirm with the regulator or counsel before acting.
+  advice; check the primary source and note the date read before acting.
 
 ## Sector sensitivities
 

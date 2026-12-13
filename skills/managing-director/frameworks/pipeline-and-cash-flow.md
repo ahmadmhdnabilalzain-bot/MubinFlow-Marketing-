@@ -121,5 +121,5 @@ pipeline has a AED 20,000 proposal at 35% and a AED 30,000 verbal yes at
 - Forecasting revenue without invoice dates: cash arrives when invoices
   are paid, not when work is done.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

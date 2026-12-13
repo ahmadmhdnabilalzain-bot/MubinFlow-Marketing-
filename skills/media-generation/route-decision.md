@@ -90,8 +90,8 @@ the sheet, per clip, in the licence's own words where possible:
    traced.
 Licence wording is the provider's own; if the host gives none, the
 clip is not used. Consent for likeness rules are the video-production
-pack's. Guidance for marketers, not legal advice; confirm with
-counsel before acting.
+pack's. Guidance for marketers, not legal advice; check the primary source and
+note the date read before acting.
 
 Rules for use:
 

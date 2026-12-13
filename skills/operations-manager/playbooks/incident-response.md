@@ -189,5 +189,5 @@ action checks the other clients for the same cause. Focus on systems
 
 **Effort:** first response 30 minutes; review one hour.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -77,5 +77,5 @@ features; pages must be indexed and eligible for a snippet, and
 helpful, original content is the guide [S66][S67][S64]. So do not sell
 "AI schema" as a fix; measure visibility in the ai-search pack.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

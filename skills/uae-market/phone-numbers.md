@@ -36,5 +36,5 @@ or an ad-platform customer file that holds UAE numbers.
 5. When matching a customer file for ad platforms, send the E.164 form,
    hashed as the platform requires, and remove numbers without consent.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

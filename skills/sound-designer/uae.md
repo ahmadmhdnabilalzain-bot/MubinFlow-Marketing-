@@ -4,8 +4,8 @@ Read for what the UAE changes in a sound designer's work.
 Facts about people, calendar and language are in
 [uae-market](../uae-market/SKILL.md); the law of voices, music and AI
 labels is in [compliance](../compliance/SKILL.md). Only the consequences
-for sound are here. Guidance for marketers, not legal advice; confirm
-with the regulator or counsel before acting.
+for sound are here. Guidance for marketers, not legal advice; check the primary
+source and note the date read before acting.
 
 ## Arabic is the first voice, not the dub
 

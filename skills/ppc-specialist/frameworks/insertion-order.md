@@ -81,5 +81,5 @@ shorter or looser terms; write the agreed terms on the IO.
   a blended rate: ask for each line's rate and delivery.
 - No tolerance written, then a 14% gap and a month of argument.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

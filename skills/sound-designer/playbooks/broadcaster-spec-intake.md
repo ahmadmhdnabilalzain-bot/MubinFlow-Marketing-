@@ -88,5 +88,5 @@ answered. The 45-second request is cut to 30 s, not sped up.
 - Measuring the timeline, not the export.
 - Sending before the script clearance lead time.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

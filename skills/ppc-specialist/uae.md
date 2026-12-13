@@ -121,8 +121,8 @@ in paid campaigns.
 - Gaming: licensed operators only on Google [S102]; it stays a
   compliance stop whatever the platform allows.
 - Tax and finance (Tharwa): no promises of a tax outcome; dated claims.
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Billing in AED
 

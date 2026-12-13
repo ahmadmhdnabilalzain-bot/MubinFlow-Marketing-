@@ -76,5 +76,5 @@ tighten the rule for the flag with the most disputes, relabel those
 posts and recompute. Keep a short log of each rule change with its
 date, so a later re-test uses the same rules.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

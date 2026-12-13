@@ -148,8 +148,8 @@ contract template; the strategist lists what the programme needs and why.
     is declared and labelled under the compliance pack's AI-content
     file; likeness is the creator's own unless stated.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Measures
 

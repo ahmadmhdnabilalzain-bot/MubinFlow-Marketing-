@@ -53,5 +53,5 @@ choice on the month-end ads. Next step: the Account Manager sends the
 client the request today; the owner is told the same day if spend runs
 on a card we cannot see.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

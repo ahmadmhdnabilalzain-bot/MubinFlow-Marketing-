@@ -76,5 +76,5 @@ is the generation specialist's to estimate, inside the signed plan.
 3. A different model or voice, only then.
 4. Edit repair last, and only a trim, a fade or a level.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

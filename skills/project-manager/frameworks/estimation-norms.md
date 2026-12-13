@@ -58,9 +58,9 @@ round of review inside the range; add rounds on top.
   because clients answer late [judgment]. The clock stops while the
   item waits for the client.
 - Each revision round costs about 30 to 50 per cent of the original
-  production time plus one approval cycle [judgment]. Plan for two
-  rounds on creative; contracts normally cap them. A third round is a
-  change request ([change control](../playbooks/change-control.md)).
+  production time plus one approval cycle [judgment]. Plan for the
+  one free revision; each further round is a change order at cost
+  sheet x 5, paid first ([change control](../playbooks/change-control.md)).
 - Regulator and platform reviews are fixed external durations: use
   the published figure and add the buffer, never the optimistic case
   ([UAE](../uae.md)).

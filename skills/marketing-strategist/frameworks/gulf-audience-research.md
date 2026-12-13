@@ -119,8 +119,8 @@ customer base.
   long it is kept, and that they may stop. No recording without a yes
   on the record. Data and consent rules: the
   [compliance](../../compliance/SKILL.md) pack, data protection file.
-  Guidance for marketers, not legal advice; confirm with the regulator
-  or counsel before acting.
+  Guidance for marketers, not legal advice; check the primary source and note
+  the date read before acting.
 - Incentives: pay in cash or vouchers at a fair rate, paid on
   attendance; a rate too high attracts professional respondents.
 - Transcripts: transcribe in the spoken language, translate with

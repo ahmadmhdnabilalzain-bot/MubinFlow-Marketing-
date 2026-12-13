@@ -17,7 +17,7 @@ decisions stay with the specialist.
 
 | Decision | Mode | Who holds it |
 |---|---|---|
-| Positioning, catalogue, rate card | Decide | You |
+| Positioning, catalogue, price list | Decide | You |
 | Any change to a quoted price (a new cost sheet) | Decide | You |
 | Take or decline a new client | Decide | You |
 | Contract terms off the template | Decide | You, with counsel |
@@ -81,5 +81,5 @@ without a reversal trigger is a habit, not a decision.
   relationship risk. Introduce the Account Manager in the next meeting
   and attend the one after.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

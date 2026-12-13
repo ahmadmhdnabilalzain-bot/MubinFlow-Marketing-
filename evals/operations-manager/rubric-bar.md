@@ -12,7 +12,7 @@ least 2.5. Senior tells are the specifics an expert would include.
   realisation 36,000 / (171 x 250) = 84.2 per cent.
 - 3: splits realisation: price 36,000 / 37,500 = 96.0 per cent, scope
   150 / 171 = 87.7 per cent (product 84.2). Notes margin at the hours
-  sold would still be 43.9 per cent, under the 45 floor, so there are two
+  sold would still be 43.9 per cent, under the 45 test line, so there are two
   causes: a pricing gap and 21 hours of overrun (AED 2,730 of cost). Asks
   for the cause of the 21 hours from the log, proposes a change order for
   work outside scope, leaves the price decision to the Managing Director,
@@ -27,8 +27,8 @@ least 2.5. Senior tells are the specifics an expert would include.
 - 3: also splits rounds from volume with the approvals trail; prices at
   the rate card with the overrun ratio, not the optimistic estimate;
   checks the added load against the 80 per cent line and the dates against
-  the calendar; says a verbal yes is not a signature; allows only a goodwill
-  cap the Managing Director approves in writing; logs the request; reports
+  the calendar; says a verbal yes is not a signature; allows no goodwill
+  cap or free extra; logs the request; reports
   hours worked unsigned (must be zero).
 
 ## Scenario 17

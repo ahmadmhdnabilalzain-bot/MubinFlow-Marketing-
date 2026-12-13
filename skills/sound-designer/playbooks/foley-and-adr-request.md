@@ -87,5 +87,5 @@ on frame 450 and passes.
 - ADR without a slate or room tone, so the voice sits in a new room.
 - A recorded sound with a licence left blank.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

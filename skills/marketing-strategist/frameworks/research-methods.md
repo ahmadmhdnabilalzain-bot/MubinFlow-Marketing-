@@ -83,5 +83,5 @@ three sources of different kinds, none of them alone.
 - Research with no decision attached: write the decision first.
 - Quoting a competitor's traffic estimate as fact.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

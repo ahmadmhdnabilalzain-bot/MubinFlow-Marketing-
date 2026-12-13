@@ -88,5 +88,5 @@ untrue for a product that is always roasted to order.
 - Manipulative design that raises refusals, returns and complaints.
 - Treating Western effect sizes as UAE expectations.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

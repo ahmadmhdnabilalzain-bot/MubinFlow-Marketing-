@@ -155,5 +155,5 @@ Production decisions only; buying and specifications sit elsewhere
   reach, completion and any brand-lift read with the strategist
   before it runs (see [measurement](../measurement/SKILL.md)).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

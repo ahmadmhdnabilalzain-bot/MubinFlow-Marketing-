@@ -39,7 +39,7 @@ Operations Manager reports 78% utilisation. The Costing Analyst's dated
 sheet (2026-12-08) for the whole scope as written is AED 52,400 a
 month, of which AED 21,000 is items the catalogue does not offer
 (events, print, press, on-property film and photography), which would
-be subcontracted. The owner's margin floor is 45%. Nobody at Najm above
+be subcontracted. The owner's margin test line is 45%. Nobody at Najm above
 procurement knows the agency.
 
 Produce: (1) the qualification record, eight gates, each pass, doubt

@@ -96,8 +96,8 @@ sheet has the lead states; consent line present.
   [compliance pack](../../compliance/SKILL.md)). The DNCR applies
   [S98].
 - Personal data uploaded without consent [S97].
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 - A clinic or finance client's chat flow: sector rules still apply to
   what the bot may say

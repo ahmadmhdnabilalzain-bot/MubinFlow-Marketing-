@@ -114,5 +114,5 @@ A single picture: 20 minutes. A film with two languages and four
 ratios: 60 to 90 minutes. A rule change across a live campaign: half
 a day.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

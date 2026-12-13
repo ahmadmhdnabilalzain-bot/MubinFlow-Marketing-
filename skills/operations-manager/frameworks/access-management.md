@@ -154,5 +154,5 @@ waiting time) is not set out in a page this pack has read:
 tell the client's owner to expect delay. By the end of the week, list
 every client asset with one admin only, and add a second.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

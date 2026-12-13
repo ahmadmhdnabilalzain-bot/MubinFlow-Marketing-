@@ -89,5 +89,5 @@ is therefore worth finding rather than dropping.
 - Muted video after a copyright claim: check the claim, replace the
   track, re-upload; do not dispute without evidence.
 
-Guidance for marketers, not legal advice; confirm with the rights
-holder or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

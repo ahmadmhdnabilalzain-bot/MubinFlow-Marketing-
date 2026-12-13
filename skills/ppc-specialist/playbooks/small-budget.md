@@ -34,10 +34,13 @@ automation with no history learns from your first waste.
 
 ## 4. Bid method
 
-Under 30 conversions a month, target-based methods starve. Use maximise
-conversions on the call and WhatsApp click with a ceiling per click, or
-manual bids. Never target return on ad spend. Raise the method only after
-30 conversions in 30 days [S2].
+Under about 30 conversions a month, target-based methods tend to starve
+[judgment]. Use maximise conversions on the call and WhatsApp click with
+a ceiling per click, or manual bids. Never target return on ad spend.
+Raise the method only when the platform's own start condition is met
+(read its help page on the day); about 30 conversions is the guide for
+judging results, not a start rule. For Meta, learning exits at about 50
+results [S2].
 
 ## 5. Arithmetic
 

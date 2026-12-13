@@ -45,7 +45,7 @@ the scope as written, [pitch qualification](
    four figures sit side by side.
 6. **Handle spec work.** Refuse unpaid creative routes. Offer in order:
    (a) a method and credentials session, free, with no ideas shown;
-   (b) a paid pitch credited against the first invoice on award;
+   (b) a paid pitch, priced sheet x 5 and paid in advance;
    (c) a paid diagnostic. Ideas stay the agency's until paid. Done
    when the reply says so in one sentence (see Paid-pitch terms below).
 7. **Write the clarification letter.** One letter to procurement, in
@@ -77,10 +77,9 @@ the scope as written, [pitch qualification](
 
 ## Paid-pitch terms
 
-- A pitch fee stated up front, covering at least the direct cost of
-  the sheet's hours for the work asked. Hours at the sheet, times
-  five, is the quote; a token fee is spec work with a label.
-- Credited against the first invoice if the agency wins; kept if not.
+- A pitch fee stated up front, covering the work asked. The sheet's
+  lines, times five, are the quote; a token fee is spec work with a label.
+- Paid in advance and kept; a later project is a separate sheet x 5.
 - The work stays the agency's property until paid; on payment the
   buyer receives a licence for the work as shown, not the thinking.
 - No more than three routes, no scripts or storyboards beyond the

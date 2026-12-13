@@ -73,5 +73,5 @@ Arabic word for sand (رمال).
 - Silent changes: a tool edits stemming or language detection. Re-run
   the test in [query testing](query-testing.md) each quarter.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

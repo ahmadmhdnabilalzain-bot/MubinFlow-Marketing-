@@ -161,5 +161,5 @@ second admin, monthly access review, ... Evidence on request."
   data classes. Detect: client name in the footer matches.
 - Promising a breach time you cannot meet.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

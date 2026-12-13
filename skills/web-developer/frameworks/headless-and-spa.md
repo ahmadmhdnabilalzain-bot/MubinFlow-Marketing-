@@ -190,5 +190,5 @@ measure in the first real job.
 - Cached HTML containing one visitor's data.
 - Preview site indexed and counted in analytics.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

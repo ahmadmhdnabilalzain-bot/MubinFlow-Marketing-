@@ -65,5 +65,5 @@ of the 18,000 for concentration. It is left unfunded and the owner
 accepts it in writing, with a review in six months. Next step: owner signs the
 accepted-risk line by the end of the month.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

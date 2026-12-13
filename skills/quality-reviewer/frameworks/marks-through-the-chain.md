@@ -108,5 +108,5 @@ When the standard move is wrong: "the credentials are there, so the
 label is covered". A platform may drop them on upload, and a viewer
 never sees them. The visible mark is the cover.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

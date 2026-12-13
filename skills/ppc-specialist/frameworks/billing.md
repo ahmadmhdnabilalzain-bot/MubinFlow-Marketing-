@@ -58,8 +58,8 @@ handle card numbers ([guardrails](guardrails.md)).
 - Budgets in the plan are shown excluding VAT, with VAT noted
   separately. Convert foreign-currency invoices at the rate the tax
   authority requires; the client's accountant handles it.
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Currency and cards
 

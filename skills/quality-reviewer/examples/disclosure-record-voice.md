@@ -80,5 +80,5 @@ clear. The record says what was checked, not that the Reel is lawful.
 | `social-media-manager` | Nothing: no organic row in this record | - |
 | `ppc-specialist` | Set both toggles and check Ads Manager | 2026-12-15 |
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

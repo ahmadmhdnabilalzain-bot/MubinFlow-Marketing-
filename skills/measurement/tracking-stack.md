@@ -135,9 +135,7 @@ data than the plan needs [judgment].
   observed conversions as a floor, not the total.
 - The default state and the update call must fire before other tags;
   late updates are a known cause of `(not set)` [S88].
-- Whether consent mode is mandatory depends on the audience's
-  location; the EEA obligation text was not confirmed on an opened page
-  [unverified]. For UAE-only audiences it is a design choice, taken
+- For UAE-only audiences consent mode is a design choice, taken
   with the compliance pack's guidance (see
   [consent and privacy](consent-and-privacy.md)).
 

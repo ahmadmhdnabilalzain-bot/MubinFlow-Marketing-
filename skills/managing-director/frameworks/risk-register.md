@@ -89,5 +89,5 @@ term with no auto-renewal.
 - Scoring everything 2: force a ranking; only three rows may hold
   priority 9.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

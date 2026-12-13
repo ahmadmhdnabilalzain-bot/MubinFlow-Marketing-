@@ -22,7 +22,7 @@ different agency sizes.
 ## What the sources say, and for whom
 
 - Net margin, digital agencies, 2025, survey of 119 owners and managers
-  mostly in the US: 13% average after tax; 19% for under 10 staff, 12%
+  (not UAE data): 13% average after tax; 19% for under 10 staff, 12%
   for 10 to 24, 9% for 25 to 49, 8% for 50 or more [S2].
 - Project margin where tracked: 35% average, against 13% net [S2].
 - Adviser targets, not averages: delivery margin 60% to 70% of gross
@@ -30,9 +30,6 @@ different agency sizes.
   gross income of 55% people, 25% overhead and 20% profit before tax
   and bonuses [S4]. Gross income there means fees less direct costs
   such as freelancers.
-- UK agencies above GBP 1m: average gross profit margin 39% in 2024,
-  with a target of 50% or more [S41]. Utilisation about 65% overall;
-  directors about 33% [S40].
 - Revenue per head: no sourced figure passed the check. Method: fees
   (not pass-through) over the 12 months divided by average full-time
   equivalents, humans only; count AI agents separately. A working range
@@ -44,10 +41,10 @@ Net result: a small agency (under 10 people) can reasonably target 15%
 to 20% net; at 25 or more, 8% to 12% is typical, and 20% is a stretch.
 These are judgement calls built on the sources above. [judgment]
 
-## Floors and targets for this agency
+## Test lines and targets for this agency
 
-- A floor is a test of the sheet, never a price input. It is measured,
-  not used to set or change a price (no discount, floor or fee review
+- A test line is a test of the sheet, never a price input. It is measured,
+  not used to set or change a price (no discount, test line or fee review
   does): the price is the Costing Analyst's sheet times five ([AI agency
   pricing](ai-agency-pricing.md)). A brief that gives human-hour costs
   gets the rule price and the gap raised with the owners.
@@ -152,6 +149,6 @@ margin test never produces a quote.
 
 - Counting AI agents as free capacity: include licence, token and
   review time, or margin looks better than it is.
-- Using a US benchmark to judge a UAE agency without adjusting for
+- Using a non-UAE benchmark to judge a UAE agency without adjusting for
   salary cost and client mix: say so in the scorecard.
 - Targeting utilisation without quality: watch first-time approval.

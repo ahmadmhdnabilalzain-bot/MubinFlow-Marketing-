@@ -93,5 +93,5 @@ the brand name is aliased. Four takes were compared by the Arabic
 editor; take 3 was kept because it held the greeting's accent without
 bending the next line.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

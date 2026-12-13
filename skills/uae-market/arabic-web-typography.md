@@ -74,5 +74,5 @@ failed choice.
   read of it on the sheet of the gulf-reader's attested-usage check
   (`../gulf-reader/frameworks/attested-usage.md`).
 
-Guidance for marketers, not legal advice; confirm with the foundry or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

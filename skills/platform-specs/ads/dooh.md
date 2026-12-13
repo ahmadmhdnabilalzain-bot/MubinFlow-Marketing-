@@ -57,5 +57,5 @@ wins. Reading a sheet, loops, motion and film delivery are in the
 - Using one export for mall and roadside: sizes and motion rules
   differ.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

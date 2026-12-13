@@ -102,5 +102,5 @@ negation, religious phrase, emoji). Scoring is in
 - Scoring on data the tool was shown while tuning.
 - Using posts the labellers already know the tool's answer to.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

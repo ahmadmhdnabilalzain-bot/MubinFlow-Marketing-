@@ -70,5 +70,5 @@ rules [judgment]; the trend analyst's pack covers public figures.
 - Counting words without checking sarcasm or Arabic dialect.
 - Reading a quarter's move on 40 mentions as a trend.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

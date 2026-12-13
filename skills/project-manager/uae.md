@@ -146,8 +146,8 @@ date until announced. Arm the launch instead of dating it:
 - Content produced before approval is at risk of rework; produce in
   batches so the first batch goes in early.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Client behaviour that changes plans [judgment]
 

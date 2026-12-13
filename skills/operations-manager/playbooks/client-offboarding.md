@@ -2,7 +2,7 @@
 
 Verified: 2026-12-10
 
-**Trigger:** a client gives notice, does not renew, or the agency ends
+**Trigger:** a client's fixed term ends without a renewal, or the agency ends
 the contract; a project ends; a client moves to another agency or in
 house.
 
@@ -15,7 +15,7 @@ logs: it prepares a list; the client's authorised user releases each
 deletion of client data on its date, and the owner releases deletion
 of the agency's own records (release level, LEDGER 4a).
 
-**Inputs:** signed contract and its notice, exit and data clauses
+**Inputs:** signed contract and its term, exit and data clauses
 (counsel reads them, not operations); `access-checklist`;
 `access-management` inventory; tool inventory; `task-log`; automations
 list; `freelancer-roster`; billing status.
@@ -26,7 +26,8 @@ release, and an exit review.
 
 ## What a senior does, in order
 
-1. Treats the day of notice as the start of a project with an end date.
+1. Treats the day non-renewal is recorded as the start of a project with
+   an end date.
 2. Separates what the client owns from what the agency owns before
    touching anything. Client-owned assets go back whole.
 3. Moves ownership first, removes agency access after the client confirms
@@ -39,7 +40,7 @@ release, and an exit review.
 
 ## Method, step by step
 
-1. **Open the plan on the day of notice** (Day 0). Read the notice
+1. **Open the plan on the day non-renewal is recorded** (Day 0). Read the
    term, the handback clause and the data clause. Done when the end
    date, the last billable day and the owner of each step are written.
 2. **Inventory.** From the access inventory and the tools list, write
@@ -119,9 +120,9 @@ release, and an exit review.
 12. **30-day check.** Confirm no agency login still works on any
     client asset, no automation runs, no recurring charge remains.
 
-## Worked example (Rimal Roastery, 30 days' notice)
+## Worked example (Rimal Roastery, fixed term ends 31 December)
 
-Notice arrives on 1 December by email to the account manager.
+The account manager records on 1 December that the term will not renew.
 
 - Day 0: end date 31 December; handback clause read; Layla (founder) is
   to be the owner, Omar the second admin.

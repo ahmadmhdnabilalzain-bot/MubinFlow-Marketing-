@@ -61,8 +61,9 @@ client's approved claims and mandatory lines.
 
 ## Decision points
 
-- Fewer than 30 conversions a month in the campaign: do not run the
-  experiment; AI Max has little to learn from [judgment].
+- Fewer than about 30 conversions a month in the campaign: do not run
+  the experiment; AI Max has little to learn from. This is our rule of
+  thumb, not a platform start condition [judgment].
 - Regulated claim or mandatory text: keep text customisation and final
   URL expansion off, or use text disclaimers once confirmed in the account
   [S121].

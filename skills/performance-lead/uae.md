@@ -139,5 +139,5 @@ Do this monthly, per the weekly review's breakdown step.
 - Referrals dominate in professional services (Tharwa); do not
   attribute them to ads and do not forget them in the goal.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

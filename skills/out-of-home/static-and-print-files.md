@@ -58,5 +58,5 @@ Confirm both texts with the landlord and authority before artwork
   [Glance reading](glance-reading.md).
 - Using web logos at 72 dpi on a 12 m wall: ask the brand for vector.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -18,11 +18,9 @@ Verified: 2026-12-06
   specific region wins. [S15]
 - With `ad_storage` denied, requests still carry the page URL with
   click parameters unless you set `ads_data_redaction`. [S15]
-- The two newer signals were added in November 2023 and tie to
-  Google's EEA consent requirements. [S15][S70] Whether a UAE site needs
-  them depends on whether it serves EEA visitors; a UAE-only
-  advertiser serves the same default as any other region. Ask the
-  compliance owner via the account-manager. [judgment]
+- The two newer signals were added in November 2023. [S15][S70] A
+  UAE-only advertiser serves the same default as any other region;
+  the compliance pack decides whether to set them. [judgment]
 
 ```js
 window.dataLayer = window.dataLayer || [];
@@ -92,5 +90,5 @@ that a banner makes a site compliant.
 - Consent choices not shared across `ar` and `en` subfolders: same
   origin, same cookie; check.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

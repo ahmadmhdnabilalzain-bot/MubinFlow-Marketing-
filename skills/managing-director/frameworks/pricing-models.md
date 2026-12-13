@@ -73,14 +73,14 @@ results-linked fees: [pricing an AI agency](ai-agency-pricing.md).
 - A price moves when a rate or the package moves: the Costing Analyst
   re-estimates and the new total x 5 is the new price. No other
   uplift is added.
-- Method: 60 days' written notice with the new sheet's kinds and
-  counts; offer alternatives (fewer pieces, a longer term at the old
-  price while the rate card allows). [judgment]
+- Method: tell the client the new sheet's kinds and counts before the
+  next invoice; offer alternatives (fewer pieces), each costed by a new
+  sheet and priced sheet x 5, paid in advance. [judgment]
 
 ## Discounts
 
 One rule. The price is the cost sheet times five, with no minimum
-package price (4cl). No discount, margin floor, fee review or
+package price (4cl). No discount, margin test, fee review or
 retention offer changes it (4ch, 4bh); there is no discount to apply.
 
 Trade, never give: a longer term or a smaller package, always by a new

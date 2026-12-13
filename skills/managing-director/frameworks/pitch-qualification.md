@@ -69,13 +69,13 @@ the break-even. [judgment]
 Give the client the method, the questions and examples of past
 thinking; keep the client-specific strategy, the audit findings and the
 creative idea for paid work. If a client says other agencies pitch
-free, say what you do instead: a fixed-fee paid pitch, credited on
-award. State it in one sentence, without lecture. [judgment]
+free, say what you do instead: a paid pitch priced as a sheet x 5
+line, paid in advance. State it in one sentence, without lecture. [judgment]
 
 The ANA and 4A's do not ban spec work. They say that when it is
 needed, the marketer should give a clear brief, scope and budget and
-agree compensation and ownership first [S1]. A UK design body goes
-further and recommends members do not free pitch [S8]. A UK pledge
+agree compensation and ownership first [S1]. A design body goes
+further and recommends members do not free pitch [S8]. A pledge
 asks both sides to cut pitch waste [S43]. Agencies generally keep
 ownership of unpaid ideas until the client pays for the rights [S38].
 Take the stricter line for strategy work. [judgment]

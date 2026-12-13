@@ -156,5 +156,5 @@ paid first and approved by the named client contact before work starts.
   law. Have counsel review the template once a year and on each change
   to licence, entity or client type.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

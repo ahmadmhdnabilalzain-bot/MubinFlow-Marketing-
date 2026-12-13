@@ -92,5 +92,5 @@ any cost above that. [judgment]
 - Not re-testing after a change.
 - Accepting a transcript that "sounds close" when a word differs.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

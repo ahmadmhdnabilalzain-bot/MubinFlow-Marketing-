@@ -41,5 +41,5 @@ Verified: 2026-12-06
 
 Law and platform ad policy: see the
 [compliance pack](../../compliance/SKILL.md).
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

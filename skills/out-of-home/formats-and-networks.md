@@ -88,5 +88,5 @@ launch, or 7 for spectaculars, airport and other controlled inventory
   shimmer on test playback [S11].
 - Using one owner's bitrate for all. Detect: rejection or stutter.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -138,5 +138,5 @@ every limit written; consent gate shown working; restore note.
 Platform note: two hours. A tracking build on a builder: a day. A
 migration plan: two days, written before any build.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
