@@ -87,7 +87,8 @@ Why not the others goes in the deal memo in one line.
 ## AI output
 
 - **Disclose**: the contract states that AI systems produce part of the
-  work and that the agency reviews it (see the [client AI policy](client-ai-policy-template.md) and
+  work and that the agency reviews it (see the
+  [client AI policy](client-ai-policy-template.md) and
   [client honesty](client-honesty.md)).
   The new civil law's duty to disclose what decides consent (Article
   122) makes silence on AI a risk [S5801].

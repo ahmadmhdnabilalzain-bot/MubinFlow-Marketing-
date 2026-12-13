@@ -235,6 +235,13 @@ Reference:
 - [UAE](uae.md): read for what the UAE changes in costing.
 - [Tools](tools.md): read for where each figure is read and its limits.
 - [Sources](sources.md): read when tracing a tagged fact.
+- [G3 index](g3-index.md): read for price research, discounts and cost:
+  [price research](frameworks/price-research.md),
+  [discounts](frameworks/discount-ladder.md),
+  [cost to serve](frameworks/cost-to-serve.md),
+  [vendors](frameworks/vendor-benchmarking.md),
+  [rises](frameworks/price-rises.md), [study](playbooks/run-a-price-study.md),
+  [case](examples/price-study-gulf-clinic.md).
 
 Facts not restated here: [Higgsfield](../higgsfield/SKILL.md),
 [ElevenLabs](../elevenlabs/SKILL.md), [Gemini](../gemini/SKILL.md),
