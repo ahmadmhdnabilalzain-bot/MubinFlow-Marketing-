@@ -51,7 +51,24 @@ exists; the platform's safe zone from
 9. Send the timing to the `graphic-designer` (title sheet) or build
    it as a studio layer yourself; record which in the `rough-cut`.
 
-10. Before the caption layer is handed on: run
+10. The digit pass, on every caption file before step 11:
+    1. Read the brand sheet's digit family for each language.
+    2. Run `scripts/caption-digits.mjs <file>`. It lists every digit,
+       every separator (comma, semicolon, question sign, decimal,
+       thousands, percent) and every cue, per file, and exits non-zero
+       when one file mixes Arabic-Indic and Western digits or Latin and
+       Arabic signs.
+    3. Convert the file, not the note: change the digits and signs to
+       the one family. A digit-form change is not a wording change; log
+       it as "form only", string unchanged otherwise.
+    4. Look for a cue that states something the approved copy and the
+       claims log do not support. Take it out of the file, list it in
+       the note and send the claim to `compliance`; never leave it in
+       "for review".
+    5. Re-run the script until it exits zero; keep its output with the
+       file. Done when the output is clean and the removed cues are
+       listed.
+11. Before the caption layer is handed on: run
     [caption check](../checklists/caption-check.md) items 11 to 14 and 22.
     Spell the automated render check out: render each Arabic line; OCR
     round trip against the approved string; Gemini read-back of the
@@ -61,6 +78,44 @@ exists; the platform's safe zone from
       figure changed from the approved copy.
     - A caption adds no claim the claims log lacks and no word of
       compliance, certification or approval.
+
+## Worked example: digit pass
+
+Invented: Fanar Cafe, Sharjah, a 15-second film with an Arabic and an
+English file. The brand sheet says Arabic-Indic digits and Arabic signs
+in Arabic, Western digits in English. First run:
+
+```
+fnr_c0031_cap_ar_v1.srt: 3 cues
+  digits: arabic-indic 3, western 2
+  comma: latin 1, arabic 1
+  semicolon: latin 0, arabic 0
+  question: latin 0, arabic 0
+  percent: latin 0, arabic 1
+  decimal: latin 0, arabic 1
+  thousands: latin 0, arabic 0
+  cue 1: قهوة الصباح
+  cue 2: قهوة بـ ١٢٫٥ درهم، حلويات, وخصم 20٪
+  cue 3: الأفضل في الشارقة
+  FAIL mixes Arabic-Indic and Western digits
+  FAIL mixes Latin and Arabic comma signs
+```
+
+The price is in one family and the percent in the other, and one comma
+is Latin. Convert the file: `20` becomes `٢٠`, the comma becomes `،`. Log:
+"cue 2, digits and comma, form only, string unchanged otherwise". Cue 3
+says "الأفضل في الشارقة", which the claims log does not support: remove it,
+list it in the note, send the claim to `compliance`. Second run:
+
+```
+fnr_c0031_cap_ar_v1.srt: 2 cues
+  digits: arabic-indic 5, western 0
+  (the six sign lines now show one family each)
+  PASS one digit family, one set of signs
+```
+
+Keep that output with the file. Done: clean output, one removed cue
+listed.
 
 ## Decision points
 

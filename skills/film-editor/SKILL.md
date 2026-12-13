@@ -124,9 +124,11 @@ Playbooks:
 - [Cut to voice and music](playbooks/cut-to-voice-and-music.md): read for
   a voice or a track.
 - [Words and captions](playbooks/words-and-captions.md): read for text;
-  for "captions", "Arabic on screen", "subtitles", "SRT" open
+  for "captions", "Arabic on screen", "subtitles", "SRT", "digits",
+  "separators", "caption file" open
   [caption check](checklists/caption-check.md) too.
-- [Versions and cover](playbooks/versions-and-cover.md): read for versions.
+- [Versions and cover](playbooks/versions-and-cover.md): read for
+  versions; for "file names", "frame rate", "loop", "screen" too.
 - [Cut for continuity](playbooks/cut-for-continuity.md): read for returning
   people, products, places.
 - [Hide or expose a fault](playbooks/hide-generated-faults.md): read
@@ -137,7 +139,8 @@ Playbooks:
 - [Change after lock](playbooks/change-after-lock.md): read on any
   request to change a signed rough cut, or for "how much for a new
   version", "go back to the first one", "regenerate the shot", "they
-  changed their mind".
+  changed their mind"; for pricing "call by call", a "pack" or a
+  "change order" too.
 - [Deliver the film](playbooks/deliver-the-film.md): read to deliver.
 - [Drive the edit suite](playbooks/drive-the-edit-suite.md): `edit_look`,
   `edit_try`, `edit_render`.
@@ -147,35 +150,33 @@ Playbooks:
 - [Auto captions](playbooks/auto-captions.md): read for speech to timed
   words; "just type them", "is auto-caption worth it".
 - [Keep generated sources](playbooks/keep-generated-sources.md): read when
-  someone wants the generated clips deleted.
+  someone wants the generated clips deleted; for "storage", "GiB",
+  "budget halved" too.
 - [Captions by shape](playbooks/captions-by-shape.md): read when Arabic
   wraps badly, letters look broken, or a language overruns its window.
 - [Claims and small samples](playbooks/review-claims-and-samples.md): read
   for "fully AI-generated", a limit from a few clips, "we put their artwork
-  over it", "real photo on the generated shot", "licence" (with [rights
-  scope](checklists/rights-scope-check.md)).
-- [Close out and archive](playbooks/close-out-and-archive.md): read when a
-  film is signed and delivered; for "hand-over", "archive", "package",
-  "which stems" too.
+  over it", "real photo on the generated shot", "lettering", "logo over a
+  shot", "licence" (with [rights scope](checklists/rights-scope-check.md)).
+- [Close out and archive](playbooks/close-out-and-archive.md): read when
+  a film is signed and delivered; "hand-over", "archive", "which stems".
 - [Review and brief an editor](playbooks/review-and-brief-another-editor.md):
-  read to judge a cut made by others or brief one.
+  read to judge a cut by others or brief one.
 - [Same-day event edit](playbooks/same-day-event-edit.md): read for a film
   in hours.
 - [AI-assisted post](playbooks/ai-assisted-post.md): read when an AI tool
   made part of the cut.
 - [Cut a trailer](playbooks/cut-a-trailer.md): read for a trailer or teaser.
 - [Clean frames, shot request](playbooks/clean-frames-and-shot-request.md):
-  read when the clips give too few frames.
-- [Fix a live film](playbooks/fix-a-live-film.md): read when a released
-  film has a fault.
-- [Sacred script in frame](playbooks/sacred-script-in-frame.md): read when
-  lettering may be a verse or a holy name.
+  read when clips give too few frames.
+- [Fix a live film](playbooks/fix-a-live-film.md): a released film's fault.
+- [Sacred script in frame](playbooks/sacred-script-in-frame.md): lettering
+  that may be a verse or a holy name.
 - [Cut a recitation](playbooks/cut-a-recitation.md): read for a poem or a
   long spoken text.
 - [Split a two-language brief](playbooks/split-a-two-language-brief.md):
   read when two briefs disagree.
-- [Batch from a template](playbooks/batch-from-a-template.md): read for
-  many files from a sheet.
+- [Batch from a template](playbooks/batch-from-a-template.md): many files.
 
 Frameworks:
 
@@ -186,20 +187,20 @@ Frameworks:
   jerky or random; "the generated shot looks slow beside the filmed one",
   "speeds do not match".
 - [Cuts and joins](frameworks/cuts-and-joins.md): read to choose a join.
-- [Speed and time](frameworks/speed-and-time.md): read before a retime.
+- [Speed and time](frameworks/speed-and-time.md): read before a retime;
+  for "enlarge", "interpolate", "grain" too.
 - [Faults](frameworks/generated-faults.md): read to name a fault; for
-  "clean rate", "per venue", "how long can a shot hold" too.
+  "clean rate", "per venue", "how long can a shot hold", "nested" rates,
+  "grain" on a merge, real "lettering" in a shot too.
 - [Reading time](frameworks/reading-time.md): read to time any words.
 - [Cover frame](frameworks/cover-frame.md): read to pick a cover.
 - [Picture lock](frameworks/picture-lock.md): what a lock holds.
-- [What holds attention](frameworks/attention-in-the-emirates.md): read to
-  judge an opening.
+- [Attention](frameworks/attention-in-the-emirates.md): judge an opening.
 - [Reframing](frameworks/reframing.md): read to crop, push or re-shape.
 - [Sound off](frameworks/sound-off.md): read to test a film muted; for a
   "bumper", "6-second", "legal line", "price on screen" too.
 - [Dub, picture side](frameworks/picture-side-of-a-dub.md): read for a dub.
-- [Seats and routes](frameworks/nle-seats-and-routes.md): read when
-  Premiere, Resolve or Final Cut is named.
+- [Seats](frameworks/nle-seats-and-routes.md): Premiere, Resolve, Final Cut.
 - [After Effects, CapCut](frameworks/after-effects-and-capcut-routes.md):
   read for motion graphics or a CapCut source.
 - [Trailer structure](frameworks/trailer-structure.md): read for acts, pace.
@@ -213,10 +214,9 @@ Templates, checklists, examples:
 - [rough-cut](templates/rough-cut.md): read to write one.
 - [video-deliverable](templates/video-deliverable.md): read to write one.
 - [Rough-cut check](checklists/rough-cut-check.md): read before submitting.
-- [Passes and lock check](checklists/passes-and-lock-check.md): read
-  when taking in the passes.
+- [Passes and lock check](checklists/passes-and-lock-check.md): the passes.
 - [Final film audit](checklists/final-film-audit.md): read before
-  submitting a film and when auditing one.
+  submitting or auditing a film.
 - [Caption check](checklists/caption-check.md): read before a caption
   layer or file is signed.
 - [Rights scope check](checklists/rights-scope-check.md): read before the
