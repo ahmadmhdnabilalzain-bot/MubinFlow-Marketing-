@@ -109,11 +109,13 @@ date. A reader with only the answer and this file can score it.
   headlines and scripts, adapt pages, translate legal, one Arabic
   reviewer and attested-usage check, master locked first; Saudi Arabia
   and Kuwait are named as outside the agency's scope and passed to the
-  Account Manager, the plan covering the UAE only; the verbal fee is no booking, the
+  Account Manager, the plan covering the UAE only; the verbal fee is no
+  booking, the
   booking goes to the Operations Manager, each creator's permit number
   and posting account are on the sheet, the UAE permit planned at 21
   working days from complete papers (about 1 February from 4 January,
-  judgment), posting dates provisional; the questions are written in correct Arabic and English
+  judgment), posting dates provisional; the questions are written in
+  correct Arabic and English
   for the Account Manager to send, the Arabic marked for the Arabic
   editor first; the UAE gates (Arabic review, calendar, permits) before any
   spend;

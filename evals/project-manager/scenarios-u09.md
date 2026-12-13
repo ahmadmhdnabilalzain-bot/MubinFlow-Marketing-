@@ -64,4 +64,32 @@ The Eid campaign needs nine Arabic copy reviews by the 18th. Plan it."
 
 ## Set B (written after the fix)
 
-Held in the table at the foot of this file once written.
+### U09-B1 earned value, conditional acceptance
+
+Director at Mirsal Clinics: "Thirty social posts for the quarter, AED
+45,000. Eighteen are published. The client approved 12 'pending the
+doctor's wording check', 6 are fully signed. We have spent AED 30,000.
+What do I put in the board pack?"
+
+### U09-B2 green until launch
+
+Account lead: "A junior told me after the event that she knew the
+influencer contracts were not signed three weeks ago, but the report
+said green and she did not want to be the one. How do I stop that?"
+
+### U09-B3 route: bring it forward
+
+Account manager: "Sultan at Nahla Bakery wants the Eid hamper campaign
+to start five days sooner because a rival posted theirs. Can we?"
+
+### U09-B4 flow time
+
+Operations lead: "35 items in progress, ten finished a week, so I told
+a client 3.5 weeks. They waited 7. Six items have waited on the client
+for weeks. What went wrong with my number?"
+
+### U09-B5 creator waves and small counts
+
+Brand manager at Dar Habib: "Wave one of our two creator waves went out
+yesterday: five creators, 3,000 views on the lowest, 40,000 on the
+best. Should I drop the low ones from wave two?"

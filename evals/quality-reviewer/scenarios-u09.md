@@ -22,4 +22,14 @@ margin do we want?"
 
 ## Set B (written after the fix)
 
-Held at the foot of this file once written.
+### U09-B7 spot with music and Arabic captions
+
+Producer: "Final cut of the 20-second Arabic spot before we boost it on
+Meta and YouTube. The score came from a text-to-music tool. Arabic
+captions have 44 characters on the longest line, diacritics included,
+and the end card with the web address holds 2.5 seconds. Pass?"
+
+### U09-B8 print resolution
+
+Designer: "A 2 m x 1 m shop-front vinyl; the printer asks for 100 ppi
+at final size. Our hero photo is 5,000 x 2,500 px. Fine?"

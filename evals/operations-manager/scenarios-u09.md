@@ -22,4 +22,8 @@ in the first hours?"
 
 ## Set B (written after the fix)
 
-Held at the foot of this file once written.
+### U09-B6 record-holding tool
+
+Finance lead: "Our approvals tool's contract ends in three weeks. The
+vendor says approvals cannot be exported, only screenshots. A cheaper
+tool is ready. Do we move?"
