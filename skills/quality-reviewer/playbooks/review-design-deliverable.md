@@ -78,6 +78,33 @@ px (120 ppi). Verdict: return, one change, rebuild from the original
 photograph; the designer owns it, and the reviewer re-reads the export
 on the next working day.
 
+## Measurement conditions first
+
+Two colour readings of one colour disagree (two instruments, two
+printers, a proof and a press sheet). Router words "two
+instruments", "colour reading". Do not compare numbers first:
+`measurement conditions first`.
+1. Compare the conditions of each reading: mode and illuminant,
+   gloss included or not, aperture, backing, calibration date, and
+   whether it is the same patch. Done when each is written for both
+   readings.
+2. If any differ, ask for one reading under one stated condition,
+   from one instrument or both under the same setup. Never average
+   two instruments.
+3. The printed pack governs: the approved sample or the signed
+   proof is the reference, not a number from a sheet.
+4. Judge by one colour-difference formula (the one the brand sheet
+   names) on the same condition. Report the figure and the formula.
+
+Worked (invented): a Dubai packaging brand, "Habbat", a teal lid.
+Printer A reads Lab 52/-28/-6 (D50, gloss included, 2 mm, white
+backing, calibrated 2 Dec). Printer B reads 54/-25/-7 (D65, gloss
+excluded, 8 mm, black backing, calibrated in October). The numbers
+differ, but so do four conditions: no comparison is made. Ask both
+for one reading at D50, gloss included, 2 mm, white backing, same
+patch; the signed pack is the reference; judge on one formula. The
+return names the graphic designer and the printers by role.
+
 ## Decision points
 - A layout that meets every measure and has no focus: return with
   the hierarchy named ("three things equal in weight; the price must
@@ -97,6 +124,12 @@ A design review; a fix list by export id.
 - Reviewing the designer's preview, not the exports.
 - Missing that two exports use different attempts of one picture.
 - Accepting an Arabic version because the English one is right.
+
+## Hand-in check
+Before sending, ask yourself:
+- Were the conditions of two colour readings compared before the
+  numbers, and was one reading asked for?
+- Is the printed pack the reference, and one formula used?
 
 ## Effort
 A set of twelve exports: 30 to 45 minutes.

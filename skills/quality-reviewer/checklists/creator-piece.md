@@ -52,6 +52,20 @@ Craft and culture
   `product-true` clean, sureness cited; loudness measured if sound
   was mixed.
 
+Price
+- [ ] Client price = creator price plus the agency margin by tier
+  (`LEDGER.md` 4ga), `creator margin tiers`: under AED 500, margin
+  equals the price; 500 to 2,500, margin 500; 2,500 to 5,000, 20 per
+  cent; 5,000 to 10,000, margin 1,000; over 10,000, 10 per cent. Not
+  x 5. Run `node skills/quality-reviewer/scripts/creator-price.mjs
+  <price>`. Worked (invented): a Sharjah tea-shop creator at AED 1,200
+  gives margin 500 and client price 1,700.
+- [ ] A shoot is the shooter's price lines + 20 per cent (4gc);
+  `creator-price.mjs --shoot <lines...>`.
+- [ ] The payout column says whether it shows the amount due on
+  success or as it stands; payouts are pass-throughs, paid after
+  posting and the check (4gb). Evidence: the column's heading.
+
 Release
 - [ ] The creator's raw file and the final file both stored; the
   version reviewed is named by hash.

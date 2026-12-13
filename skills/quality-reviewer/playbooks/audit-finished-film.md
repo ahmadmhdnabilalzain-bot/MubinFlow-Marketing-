@@ -27,7 +27,7 @@ stated case for attention.
    recorded, not defended; windows first:
    [accept rows](../frameworks/accept-rows.md)); captions present and
    sidecar file where named. Done when each destination line is `pass`
-   or `fail`.
+   or `fail`. A size cap: work `size to bitrate` below.
 3. **Read the viewer** ([viewer](../frameworks/reading-the-viewer.md)):
    every question, with times. Done when each is cited or held.
 4. **The opening and the journey**: the first frame and the first two
@@ -49,7 +49,8 @@ stated case for attention.
    and level jumps; music licence and any lyric; the last 2 seconds.
 7. **Words**: titles and captions equal the approved strings and the
    timed transcript; legible; inside the safe zone; flashing within
-   the limit [S1].
+   the limit [S1]. Flash on the platform's own re-encode: work
+   `platform re-encode flash test` below.
 8. **The end**: the last frame holds the offer or the cue for at least
    2 seconds [judgment], the price has its period, and the call to
    action matches the brief. Every phone number, URL, handle and QR
@@ -65,6 +66,46 @@ stated case for attention.
     "below" or "not judged" for each axis the bar names.
 11. **Write the review**
     ([film template](../templates/review-finished-film.md)).
+
+## Size to bitrate
+
+A platform caps the file size. Convert the cap to a bitrate and
+fail the file that is over. Run `node
+skills/quality-reviewer/scripts/size-to-bitrate.mjs <cap_mb> <seconds>
+[audio_kbps] [measured_mbps]`.
+1. Total bitrate in Mbps = cap in megabytes x 8 / seconds. State the
+   unit: 1 MB is 1,000,000 bytes here; a platform that counts MiB
+   allows about 5 per cent more, so the decimal figure is the safe one.
+2. Take off the audio bitrate (kbps / 1,000) to get the video target.
+3. Compare with the export's measured video bitrate (the container
+   figure, not the encoder setting).
+4. Over the target: `fail`, with the figure, the unit and the target.
+   The film editor re-exports; never trim or re-encode it yourself.
+Done when the line reads cap, seconds, target, measured and verdict.
+
+Worked (invented): a 30 s Dubai gym ad, "Iron Marina", for a platform
+that caps at 16 MB, audio 128 kbps. Total 16 x 8 / 30 = 4.27 Mbps;
+minus 0.128 = 4.14 Mbps for video. The export measures 4.8 Mbps:
+`fail`, 0.66 Mbps over, decimal MB. One change: re-export at or under
+4.1 Mbps; the film editor owns it. The platform's own page and date
+for the cap are cited; a cap with no dated page is `[unverified]`.
+
+## Platform re-encode flash test
+
+A platform re-encodes every upload, and the re-encode can create
+flashes the master does not have.
+1. Test the platform's own processed file (a private test upload,
+   downloaded or captured as processed), not a conversion you made.
+2. Run the general-flash and the red-flash tests on it [S1].
+3. List the frame number of every flash and run `node
+   skills/quality-reviewer/scripts/flash-window.mjs <fps> <frames...>`:
+   it counts flashes in any one-second window; over three fails.
+4. If no test upload is possible, write `not checked: platform
+   re-encode` and hold, naming the social media manager as owner.
+Done when each platform has a result or a hold. Worked (invented):
+the gym ad's strobe title at 25 fps, frames 100, 106, 112, 118 on
+the processed file: four in one second, `fail`; the master showed
+three. The re-encode, not the master, is judged.
 
 ## Decision points
 - Any critical fault, or any "below": `return` with the fix list by
@@ -93,6 +134,13 @@ A finished-film review; a fix list with timecodes and owners.
 - Auditing the review copy, not the export.
 - Citing loudness from the mix sheet instead of measuring the export.
 - Passing because each earlier attempt passed: the cut is a new object.
+
+## Hand-in check
+Before sending, ask yourself:
+- Is each size cap converted, with the unit stated, and each platform
+  flash result from its own processed file or `not checked`?
+- Is the one free revision on the agency, with no revision line, and
+  the second round a change order paid first (4gg)?
 
 ## Effort
 A 30-second film: 30 to 40 minutes plus the viewer's run.
