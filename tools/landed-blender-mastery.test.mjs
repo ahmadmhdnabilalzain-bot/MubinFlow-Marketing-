@@ -81,9 +81,19 @@ test('the register gives licence, activity and a verdict per tool', () => {
 test('no vendored code or asset beside the one script', () => {
   const files = fs.readdirSync(path.join(PACK, 'scripts'));
   assert.deepEqual(files.sort(),
-    ['build-tower-block.py', 'build-tower-block.test.mjs']);
+    ['build-tower-block.py', 'build-tower-block.test.mjs',
+      'prove-city-methods.py']);
   const other = fs.readdirSync(PACK).filter((f) => !f.endsWith('.md'));
   assert.deepEqual(other, ['scripts']);
+});
+
+test('the proof script prints one ok line per method', () => {
+  const t = pack('scripts/prove-city-methods.py');
+  for (const m of ['realize', 'lod', 'traffic', 'library', 'seed', 'ocean']) {
+    assert.ok(t.includes(`report("${m}"`), m);
+  }
+  assert.match(t, /"ok: "/);
+  assert.match(t, /blender -b --factory-startup -P prove-city-methods\.py/);
 });
 
 test('the script is headless and takes a seed', () => {

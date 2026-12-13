@@ -152,6 +152,11 @@ test and the Ocean modifier property read. Not run: any render on a
 rented GPU, any add-on, any frame at city scale. Renders are not
 committed.
 
+To re-run every method at small size (prints one "ok:" line each):
+`blender -b --factory-startup -P skills/blender/scripts/prove-city-methods.py`
+and the block with `blender -b --factory-startup -P
+skills/blender/scripts/build-tower-block.py -- --out out --samples 8`.
+
 ## Failure modes
 
 - A city that looks like a model: shallow depth of field or no haze;
