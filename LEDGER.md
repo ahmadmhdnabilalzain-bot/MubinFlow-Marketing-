@@ -4513,3 +4513,22 @@ The owner's words are in
     spacing, grids, widths, breakpoints, phone layouts, interface
     and experience craft) and a named motion catalogue with code run
     here are built now.
+
+### 4gx. References are ideas; the choice follows the brief (owner, 13 Dec)
+
+- **Owner**: the reference trailer shows how good work can be; it is
+  an idea, not a standard for every video. A cinematic film for a
+  product launch wants a different effect. It always depends on the
+  scenario. Reasoning, logic and the wise choice of what suits what
+  matter most in this company: nothing in marketing is 1 + 1 = 2;
+  what is good for one task may be bad for another.
+- **Lead's reading (technical)**:
+  - No study, technique or worked example in a pack is a default.
+    Each says what it fits and what it does not, and the agent writes
+    why the chosen one fits this brief and why the near alternatives
+    do not.
+  - The reference-film files are reworded to that; every unit now
+    building packs (motion catalogue, Blender genres, web, tools)
+    states fit and misfit for each technique.
+  - Exams ask the selection question: given a brief, which approach
+    and why not the others.

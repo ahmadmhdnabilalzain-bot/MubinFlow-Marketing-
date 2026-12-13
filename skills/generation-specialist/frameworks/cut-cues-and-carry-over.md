@@ -3,9 +3,10 @@
 Verified: 2026-12-13
 
 Read to write a prompt of several shots that must cut well, in one call
-or in a chain of calls. The anchor is the owner's public reference film
-[S88]; its prompt cues and what the film did are in
-[sample patterns](sample-patterns.md), and the measured cut times are in
+or in a chain of calls. One example, not a template (4gx), is the
+owner's public reference film [S88]; its prompt cues and what the film
+did are in [sample patterns](sample-patterns.md), and the measured cut
+times are in
 `docs/benchmarks/higgsfield/reference-the-fall-edit.md`. The editor's
 rules are in `film-editor` (`frameworks/action-cut-rules.md`); the plan
 comes from `film-producer` (`playbooks/plan-a-multi-shot-action-film.md`).

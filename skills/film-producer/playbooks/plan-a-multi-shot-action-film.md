@@ -7,7 +7,9 @@ Verified: 2026-12-13
 A brief for one film of 30 to 60 seconds with a fight, a crash, a chase
 or a collapse, in about nine shots of about five seconds, made in one
 prompt or in a few. The design is the cut: plan so the editor can cut
-it like the owner's reference [S88]. The editor's side is the
+it like the owner's reference [S88] when the brief is like it; the
+reference shows how good a cut can be, it is not a template (4gx).
+The editor's side is the
 `film-editor` playbook `cut-an-action-sequence`, and the numbers are in
 `docs/benchmarks/higgsfield/reference-the-fall-edit.md`.
 
@@ -50,7 +52,7 @@ the framework `cut-cues-and-carry-over`.
 | The hit shot | the body leaves frame; the lens lags | the hit outruns |
 | The last shot | a figure that leaves; an empty frame, about 1 s | the button |
 
-## Order of distance, nine shots (default)
+## Order of distance, nine shots (the reference's, one option)
 
 | Shots | Distance | Share |
 |---|---|---|

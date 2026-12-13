@@ -9,7 +9,12 @@ hero film's one big scene. The steps are in
 worked example, with every time, is
 [the reference cut](../examples/reference-the-fall-cut.md), measured in
 `docs/benchmarks/higgsfield/reference-the-fall-edit.md` [S88]. Its
-numbers are one film's: use them as the default, say when you depart.
+numbers are one film's, an idea of how good a cut can be, not a
+standard (4gx). They fit a spectacle sequence close to it: action,
+no dialogue, under a minute. A product launch, a brand story, a demo
+or a testimonial usually wants other devices: choose by the brief
+first ([one cut-point rule](cut-point-rule.md)) and write why each
+device fits this film, or why none of these does.
 The driver of the whole sequence is chosen first, by
 [one cut-point rule](cut-point-rule.md); these rules are for an action
 driver.
@@ -20,7 +25,7 @@ driver.
   carried and does not wait. The shot that starts the movement ends in
   its first third; the next shot has the same movement in the same part
   of the frame.
-- Default: in the first third of the movement; put the impact sound in
+- In the reference: in the first third of the movement; put the impact sound in
   the new shot, 8 to 12 frames after the cut. In the reference the
   shield rises in the last frame of shot 4 and the first of shot 5
   (0:20.625); the ram is heard 10 frames later (0:21.05) [S88].
@@ -37,7 +42,7 @@ driver.
 - Rule: when the outgoing shot ends with dust, smoke or spray over at
   least half the frame, cut there. The incoming shot starts with the
   same element at a similar density, and it clears over 6 to 12 frames.
-- Default: use it for the two cuts where the scale or the light changes
+- In the reference: use it for the two cuts where the scale or the light changes
   most. In the reference: 3 to 4 (aerial to street, 0:14.75) and 8 to 9
   (dust wall on a dark façade to a pale sky, 0:40.79) [S88]. Two of
   eight cuts.
@@ -54,9 +59,9 @@ driver.
   same action: dust, paper, glass, powder, spray. It is in the last
   frames of the outgoing shot and in the first frames of the incoming
   one, going the same way.
-- Default: one element for the whole sequence (dust), plus the debris of
-  the last hit. Write it in the shot request and the next shot's brief
-  as a line: "dust hangs at frame left".
+- In the reference: one element for the whole sequence (dust), plus
+  the debris of the last hit. Write it in the shot request and the
+  next shot's brief as a line: "dust hangs at frame left".
 - Depart when the next shot is a different place or time; then use a
   sound or a light change.
 - Trap: the element changes between shots (dust, then smoke, then
@@ -68,7 +73,7 @@ driver.
 - Rule: show the size of the giant by the jump from near to far and
   back, not by telling. Put the far shots early, to set the geography;
   once it is set, stay near; return to far once more for a consequence.
-- Default: in nine shots, three far or wide in the first 45 per cent
+- In the reference: in nine shots, three far or wide in the first 45 per cent
   (the reference: shots 2, 3, 4, to 0:20.6); three near, closer each
   time (5, 6, 7); a far glimpse inside the hit shot (8, 0:38.8); a
   near and very low last shot (9) [S88].
@@ -83,7 +88,7 @@ driver.
 - Rule: the camera is on the place the thing was; the thing leaves; the
   camera chases and catches it late. The viewer feels the speed because
   the frame is slower than the action.
-- Default: after the hit, 6 to 10 frames of smear while the lens finds
+- In the reference: after the hit, 6 to 10 frames of smear while the lens finds
   the body. In the reference the body leaves at about 0:38.4 and is
   caught, small and flying, at 0:38.8 [S88]. Give the shot the longest
   time after the hit, not before it: shot 8 is the shortest of the film
@@ -97,7 +102,7 @@ driver.
 
 - Rule: when the last character leaves, hold the frame for about a
   second. The empty frame is the button.
-- Default: 0.9 to 1.0 s (22 to 24 frames) of empty sky and the last
+- In the reference: 0.9 to 1.0 s (22 to 24 frames) of empty sky and the last
   footfall under it. In the reference the shoulder clears at 0:43.75, the
   frame is empty by 0:44.2, the film ends at 0:45.04 with no fade [S88].
 - Depart when a platform ends the film on a card: put the empty frame

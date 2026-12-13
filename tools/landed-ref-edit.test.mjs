@@ -37,7 +37,9 @@ test('the editor pack has the rules, playbook and example, linked', () => {
     '## 5. A hit that outruns', '## 6. The held empty frame']) {
     has(rules, h);
   }
-  for (const w of ['Rule:', 'Default:', 'Depart when', 'Trap:']) {
+  const words = ['Rule:', 'In the reference:', '4gx', 'Depart when',
+    'Trap:'];
+  for (const w of words) {
     has(rules, w);
   }
   has('skills/film-editor/playbooks/cut-an-action-sequence.md',

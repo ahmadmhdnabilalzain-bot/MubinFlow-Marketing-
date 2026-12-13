@@ -5,7 +5,8 @@ a reference, not a client job; no frame is kept here. Every time is
 measured in `docs/benchmarks/higgsfield/reference-the-fall-edit.md`.
 Method: [cut an action sequence](../playbooks/cut-an-action-sequence.md)
 and [action cut rules](../frameworks/action-cut-rules.md). The rows are
-what an editor would write for a nine-shot film like it.
+what an editor would write for a nine-shot film like it. It is
+one film's answer to one brief (4gx), not a pattern for every film.
 
 ## 1. Driver and lengths
 

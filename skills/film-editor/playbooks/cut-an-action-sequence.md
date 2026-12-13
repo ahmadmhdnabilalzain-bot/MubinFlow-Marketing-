@@ -9,6 +9,9 @@ that moves, in five to nine shots of three to seven seconds, with or
 without music. Also the action stretch of a trailer. Read
 [action cut rules](../frameworks/action-cut-rules.md) first; the worked
 example is [the reference cut](../examples/reference-the-fall-cut.md).
+Not for every film (4gx): a launch, a story or a demo is cut by its own
+driver ([one cut-point rule](../frameworks/cut-point-rule.md)); use this
+playbook when the brief really is a spectacle sequence.
 
 ## Inputs
 
@@ -30,7 +33,8 @@ platform length.
 4. Set the order of distance: the far or wide shots first, the near
    shots after, one far glimpse for the consequence, a near or low last
    shot (rule 4). Done when no two joined shots have the same size.
-5. Set the lengths. Default for nine shots: about 5 s a shot, the two
+5. Set the lengths from the brief. The reference's nine shots, one
+   option: about 5 s a shot, the two
    far shots shorter (about 4 s), the hit shot the shortest (about
    3.5 s), the others 5 to 6 s. Do not speed up the film toward the end
    unless the brief asks for it: a fight holds its length.
