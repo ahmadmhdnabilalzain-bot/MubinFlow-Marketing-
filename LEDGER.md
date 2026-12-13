@@ -4468,3 +4468,25 @@ The owner's words are in
   FFmpeg beside it the agents must do all of it professionally. If a
   creator posts a different such video every day, the agents can.
   How is the lead's call.
+
+### 4gv. The web developer at the top of creative web (owner, 13 Dec)
+
+- **Owner**: the agent who designs and builds websites must be the
+  best website designer there is: 3D sites (a restaurant menu that
+  rotates and reveals each dish, a configurable virtual workshop for
+  bikes and cars, the tech sites now trending), not templates or
+  plain static pages. UAE visitors have fast 5G and fibre and strong
+  phones, laptops and browsers (Chrome, Edge), so rich sites are
+  fine. The agency's own site is the first impression: if it is
+  ordinary, no client will trust the agency to build theirs.
+- **Lead's reading (technical)**:
+  - Extends 4dv to 4gt's bar. Mastery units bring the web packs to
+    it: real-time 3D (Three.js, React Three Fiber, WebGPU, shaders,
+    glTF from Blender), configurators, motion and scroll (GSAP,
+    smooth scroll, view transitions, Rive and Lottie), and teardowns
+    of the best current sites with the tools each uses.
+  - Fast networks do not lift the speed rules: a 3D site still
+    loads progressively, keeps its interaction quick and has a
+    fallback, because search ranking and conversion depend on it.
+  - The agency's own website stays after the gate (4fj); this is the
+    agent's capability, built now.
