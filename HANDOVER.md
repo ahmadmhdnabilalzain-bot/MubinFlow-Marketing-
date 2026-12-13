@@ -56,6 +56,30 @@ step is done (4fo).
 
 ### Progress since hand-over (newest first)
 
+- **Step 1 done** (13 December, 23:15 UTC): sitting e1-r3 marked
+  (results in `mubinflow-exams`, branches `marks-e1r3/<agent>`);
+  per 4gp there is no further exam 1 sitting. Fixes for all 15
+  agents merged (briefs `docs/briefs/e1r3-fixes/`, one branch each
+  `claude/e1r3-fix-<agent>`): method steps in the routed playbooks,
+  Router lines, worked examples, scripts with tests, and a
+  `tools/landed-<agent>.test.mjs` that proves each fix is present
+  and the stale wording gone. Fix H: `OWNER_RULES` in
+  `tools/lib/build-role.mjs` now states 4ch to 4gr with ledger ids,
+  and every agent's Pack router has "For every task:" (open the
+  playbook again, end with `Opened for this task:`). Also merged:
+  U-org-4 (account manager shows makers' documents), U-packages-
+  connect (4gl, 4gm), U-scheduling-bundles (4gq), U-meta-mastery
+  (4gr; `skills/ppc-specialist/playbooks/meta-campaign-build.md`).
+  Lead re-ran: lines, org, validate-pack (54), tool tests (925),
+  pack script tests (132), gen:check, engine, marketing, contract
+  and site-deploy suites; all pass. Next: tell the owner, then
+  exam 2. Before it: re-key exam 2 materials (`house-rules.md` of
+  copywriter, graphic-designer, logo-designer, managing-director)
+  and exam 3 to 4gg-4gr; the interview round must run its scripted
+  follow-ups. Open for later units: protocol text still routes some
+  matters to "the operator" (4gi says the managing director);
+  U-org-5 (4gi routing, permits, consent register, 4gq services in
+  `org/`); a Google, TikTok and Snapchat mastery unit.
 - **Exams reframed** (owner, 13 December, `LEDGER.md` 4gd): no more
   hardening; exam 1 re-sit now, then exam 2, then exam 3 as one
   whole-agency loop on invented client cases. e1-r3 papers are final
