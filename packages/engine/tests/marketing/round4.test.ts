@@ -15,7 +15,7 @@ import {
 import { marketingNextSteps } from "../../src/marketing/lifecycle";
 import type { MarketingHaveDoc, MarketingNextFacts }
   from "../../src/marketing/lifecycle";
-import { guard as timed } from "./speed";
+import { guard as timed } from "../../../contract/tests/support/speed";
 import { MARKETING_TRIGGERED } from "../../src/marketing/triggers";
 import {
   docOf, entries, facts, FULL, heldFor, PERIOD, stepsOf, take,

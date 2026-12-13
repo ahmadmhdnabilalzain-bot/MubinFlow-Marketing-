@@ -4,7 +4,7 @@ import {
   marketingCarriesArabic, marketingCompareTranscript, marketingTermSpans,
 } from "../../src/marketing/arabic";
 import { marketingRegulatedFromLicence } from "../../src/marketing/regulated";
-import { guard as timed } from "./speed";
+import { guard as timed } from "../../../contract/tests/support/speed";
 
 const LETTERS = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي";
 const FILLER = Array.from({ length: 100 }, (_, i) => {

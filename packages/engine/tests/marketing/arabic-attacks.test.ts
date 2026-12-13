@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { guard as timed } from "./speed";
+import { guard as timed } from "../../../contract/tests/support/speed";
 import {
   MARKETING_ARABIC_NEVER_DIFFER, marketingArabicNormalise,
   marketingCompareTranscript,
