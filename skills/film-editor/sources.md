@@ -340,3 +340,14 @@ Every source used in this pack. Tags in the pack are source ids.
 - supports: an engine that cannot expand cursive text without breaking
   its joins must apply no letter spacing; even letter spacing in Arabic
   is shown as the bad example
+## S88
+- title: Higgsfield public sample "The Fall" (the owner's reference)
+- publisher: Higgsfield
+- url: https://higgsfield.ai/s/d1NjFzX9VVY
+- published: 2026-12-07
+- retrieved: 2026-12-10
+- tier: P
+- supports: the anchor film: Happy Wan, 1080p, 45 s, nine shots, prompt
+  as shown on the page; frames and track checked by a person and by
+  Gemini; cut times, shot lengths and sound hits measured with ffmpeg
+  on 2026-12-13

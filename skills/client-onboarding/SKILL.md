@@ -235,3 +235,12 @@ Reference:
 - [Tools](tools.md): read when using forms, drives, project tools
   or any platform API.
 - [Sources](sources.md): read to check a source behind a tag.
+- [G1 index](g1-index.md): read for platform set-up and the tracking audit:
+  [Google](frameworks/setup-google.md), [Meta](frameworks/setup-meta.md),
+  [other platforms](frameworks/setup-other-platforms.md),
+  [domain and email](frameworks/setup-domain-email.md),
+  [set-up playbook](playbooks/platform-setup-and-audit.md),
+  [tracking audit](checklists/tracking-audit.md),
+  [Marsa Dental](examples/g1-setup-marsa-dental.md),
+  [Zaitoon Bakery](examples/g1-setup-zaitoon-bakery.md); DNS script
+  `scripts/dns-auth-check.mjs`.

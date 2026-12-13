@@ -2631,3 +2631,548 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-13
 - tier: P
 - supports: decode an image blob to a bitmap for canvas drawing
+
+## S5400
+- title: CSS container queries
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: container-type inline-size containment, named containers
+## S5401
+- title: @layer
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@layer
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: layer order, unlayered precedence, important reversal, 2022
+## S5402
+- title: :has()
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/:has
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: parent selection, non-forgiving list, no nesting, 2023
+## S5403
+- title: Subgrid
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Subgrid
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: track inheritance, line numbers restart, since September 2023
+## S5404
+- title: CSS nesting
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: browser-parsed nesting, specificity note
+## S5405
+- title: CSS anchor positioning
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: anchor-name, position-area, fallbacks
+## S5406
+- title: TSConfig reference
+- publisher: TypeScript (Microsoft)
+- url: https://www.typescriptlang.org/tsconfig/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: strict, noUncheckedIndexedAccess, verbatimModuleSyntax
+## S5407
+- title: Narrowing
+- publisher: TypeScript handbook
+- url: https://www.typescriptlang.org/docs/handbook/2/narrowing.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: type narrowing
+## S5408
+- title: You might not need an Effect
+- publisher: React documentation
+- url: https://react.dev/learn/you-might-not-need-an-effect
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: effects synchronise with external systems
+## S5409
+- title: Server Components
+- publisher: React documentation
+- url: https://react.dev/reference/rsc/server-components
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: server components, async components
+## S5410
+- title: Caching
+- publisher: Next.js documentation
+- url: https://nextjs.org/docs/app/getting-started/caching
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: revalidation, cache components defaults in new apps
+## S5411
+- title: Server and Client Components
+- publisher: Next.js documentation
+- url: https://nextjs.org/docs/app/getting-started/server-and-client-components
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: server by default, use client boundary
+## S5412
+- title: Data security
+- publisher: Next.js documentation
+- url: https://nextjs.org/docs/app/guides/data-security
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: server functions, data access layer, return public fields
+## S5413
+- title: Islands architecture
+- publisher: Astro documentation
+- url: https://docs.astro.build/en/concepts/islands/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: client directives, partial hydration
+## S5414
+- title: Template directives reference
+- publisher: Astro documentation
+- url: https://docs.astro.build/en/reference/directives-reference/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: client:load, idle, visible, media, only
+## S5415
+- title: Content collections
+- publisher: Astro documentation
+- url: https://docs.astro.build/en/guides/content-collections/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: loader and schema, build-time validation
+## S5416
+- title: $state
+- publisher: Svelte documentation
+- url: https://svelte.dev/docs/svelte/$state
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: deep reactive proxies, class instances not proxied
+## S5417
+- title: Page options
+- publisher: SvelteKit documentation
+- url: https://svelte.dev/docs/kit/page-options
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: prerender, ssr, csr, hydration, inheritance
+## S5418
+- title: Building for production
+- publisher: Vite documentation
+- url: https://vite.dev/guide/build
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: default target Baseline Widely Available, build.target es2015 floor
+## S5419
+- title: Env variables and modes
+- publisher: Vite documentation
+- url: https://vite.dev/guide/env-and-mode
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: VITE_ prefix exposed to client code
+## S5420
+- title: npm ci
+- publisher: npm documentation
+- url: https://docs.npmjs.com/cli/v10/commands/npm-ci
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: lock file required, errors on mismatch, removes node_modules
+## S5421
+- title: npm audit
+- publisher: npm documentation
+- url: https://docs.npmjs.com/cli/v10/commands/npm-audit
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: audit-level, fix applies remediations
+## S5422
+- title: Best practices
+- publisher: Playwright documentation
+- url: https://playwright.dev/docs/best-practices
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: test isolation, role locators, do not test third parties
+## S5423
+- title: Visual comparisons
+- publisher: Playwright documentation
+- url: https://playwright.dev/docs/test-snapshots
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: per-platform baselines, maxDiffPixels, threshold
+## S5424
+- title: Continuous integration
+- publisher: Playwright documentation
+- url: https://playwright.dev/docs/ci
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: install with-deps, Docker image, workers 1 in CI
+## S5425
+- title: Getting started
+- publisher: Vitest documentation
+- url: https://vitest.dev/guide/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Vite-powered test framework
+## S5426
+- title: Security hardening for GitHub Actions
+- publisher: GitHub Docs
+- url: https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: least privilege, pin to commit SHA, pull_request_target risk
+## S5427
+- title: Workflow syntax for GitHub Actions
+- publisher: GitHub Docs
+- url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: permissions, concurrency, timeout-minutes
+## S5428
+- title: Liquid reference
+- publisher: Shopify developer documentation
+- url: https://shopify.dev/docs/api/liquid
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Shopify extensions to Liquid
+## S5429
+- title: Sections
+- publisher: Shopify developer documentation
+- url: https://shopify.dev/docs/storefronts/themes/architecture/sections
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 25 sections per template, 50 blocks per section
+## S5430
+- title: Section schema
+- publisher: Shopify developer documentation
+- url: https://shopify.dev/docs/storefronts/themes/architecture/sections/section-schema
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: max_blocks, presets, settings
+## S5431
+- title: Theme blocks
+- publisher: Shopify developer documentation
+- url: https://shopify.dev/docs/storefronts/themes/architecture/blocks
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: nested blocks, 300 theme block limit
+## S5432
+- title: Hydrogen
+- publisher: Shopify developer documentation
+- url: https://shopify.dev/docs/storefronts/headless/hydrogen
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: headless storefront starts from React Router or Next.js
+## S5433
+- title: API rate limits
+- publisher: Shopify developer documentation
+- url: https://shopify.dev/docs/api/usage/rate-limits
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Storefront buyer traffic not rate-limited, Admin cost buckets
+## S5434
+- title: Theme Check
+- publisher: Shopify developer documentation
+- url: https://shopify.dev/docs/storefronts/themes/tools/theme-check
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: theme linter
+## S5435
+- title: Global settings and styles (theme.json)
+- publisher: WordPress Theme Handbook
+- url: https://developer.wordpress.org/themes/global-settings-and-styles/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: theme.json configures editor and front end
+## S5436
+- title: Escaping data
+- publisher: WordPress developer resources
+- url: https://developer.wordpress.org/apis/security/escaping/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: escape late, esc_html, esc_attr, esc_url
+## S5437
+- title: Block metadata (block.json)
+- publisher: WordPress Block Editor Handbook
+- url: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-metadata/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: block.json fields, apiVersion 3
+## S5438
+- title: Nonces
+- publisher: WordPress developer resources
+- url: https://developer.wordpress.org/apis/security/nonces/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 12 to 24 hour effective lifetime, not authentication
+## S5439
+- title: Concepts
+- publisher: Payload documentation
+- url: https://payloadcms.com/docs/getting-started/concepts
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: collections, globals, fields, hooks, access control, localization
+## S5440
+- title: Receive Stripe events in your webhook endpoint
+- publisher: Stripe documentation
+- url: https://docs.stripe.com/webhooks
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: raw body for signature, quick 2xx
+## S5441
+- title: Best practices for using webhooks
+- publisher: GitHub Docs
+- url: https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: respond with 2XX within 10 seconds
+## S5442
+- title: The Idempotency-Key HTTP Header Field (draft)
+- publisher: IETF
+- url: https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: header semantics, 422 on key reuse with other payload
+## S5443
+- title: RFC 9110 HTTP Semantics, idempotent methods
+- publisher: IETF
+- url: https://www.rfc-editor.org/rfc/rfc9110.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: idempotent methods
+## S5444
+- title: Row Level Security
+- publisher: Supabase documentation
+- url: https://supabase.com/docs/guides/database/postgres/row-level-security
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: enable RLS, service_role bypass
+## S5445
+- title: Indexes introduction
+- publisher: PostgreSQL documentation
+- url: https://www.postgresql.org/docs/current/indexes-intro.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: what an index does
+## S5446
+- title: D1 limits
+- publisher: Cloudflare documentation
+- url: https://developers.cloudflare.com/d1/platform/limits/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 10 GB paid, 500 MB free database size
+## S5447
+- title: Workers limits
+- publisher: Cloudflare documentation
+- url: https://developers.cloudflare.com/workers/platform/limits/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 10 ms free CPU, 30 s default paid, 128 MB per isolate
+## S5448
+- title: Authentication Cheat Sheet
+- publisher: OWASP
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 8 and 15 character thresholds, generic errors
+## S5449
+- title: Session Management Cheat Sheet
+- publisher: OWASP
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: HttpOnly, renew id on privilege change
+## S5450
+- title: Password Storage Cheat Sheet
+- publisher: OWASP
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Argon2id 19 MiB, 2 iterations, 1 parallelism
+## S5451
+- title: NIST SP 800-63B-4 Authentication and Authenticator Management
+- publisher: NIST
+- url: https://pages.nist.gov/800-63-4/sp800-63b.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 15 character single-factor minimum, 64 character maximum allowed
+## S5452
+- title: RFC 9700 Best Current Practice for OAuth 2.0 Security
+- publisher: IETF
+- url: https://www.rfc-editor.org/rfc/rfc9700.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: exact redirect matching, PKCE, implicit grant
+## S5453
+- title: Web Authentication API
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: passkeys, origin-bound signatures, phishing resistance
+## S5454
+- title: UAE PASS developer documentation
+- publisher: UAE PASS
+- url: https://docs.uaepass.ae/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: onboarding path and staging environment
+## S5455
+- title: MJML documentation
+- publisher: MJML
+- url: https://documentation.mjml.io/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: mj-section, mj-column compile to responsive HTML
+## S5456
+- title: Email sender guidelines
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: SPF or DKIM, 5,000 per day bulk rules, one-click, spam rate 0.3%
+## S5457
+- title: Email sender guidelines FAQ
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/14229414
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: spam rate threshold 0.3%
+## S5458
+- title: Gmail CSS support
+- publisher: Google for Developers
+- url: https://developers.google.com/workspace/gmail/design/css
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: supported CSS in Gmail
+## S5459
+- title: Can I email
+- publisher: Can I email
+- url: https://www.caniemail.com/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: HTML and CSS support tables for email clients
+## S5460
+- title: OWASP Top 10 for LLM Applications 2025
+- publisher: OWASP GenAI Security Project
+- url: https://genai.owasp.org/llm-top-10/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: LLM01 prompt injection, LLM02 sensitive information disclosure
+## S5461
+- title: Tool use overview
+- publisher: Anthropic documentation
+- url: https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: tool_use stop reason, tool_result, client tools
+## S5462
+- title: Streaming messages
+- publisher: Anthropic documentation
+- url: https://docs.claude.com/en/api/messages-streaming
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: event types, ping events
+## S5463
+- title: Mitigate jailbreaks and prompt injections
+- publisher: Anthropic documentation
+- url: https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: layered guardrails, input screening
+## S5464
+- title: Using service workers
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: HTTPS required, install, activate, fetch lifecycle
+## S5465
+- title: Web app manifest
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: manifest members, display, display_override
+## S5466
+- title: Caching strategies overview
+- publisher: Chrome for Developers (Workbox)
+- url: https://developer.chrome.com/docs/workbox/caching-strategies-overview
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: cache only, network only, cache first, stale-while-revalidate
+## S5467
+- title: Default cache behavior
+- publisher: Cloudflare documentation
+- url: https://developers.cloudflare.com/cache/concepts/default-cache-behavior/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: caches by file extension, not HTML or JSON by default

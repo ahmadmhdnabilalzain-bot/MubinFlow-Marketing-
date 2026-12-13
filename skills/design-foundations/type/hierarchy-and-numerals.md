@@ -1,0 +1,64 @@
+# Hierarchy and numerals
+
+Use when a page feels flat or noisy, when prices and figures appear,
+or when a page mixes ٠١٢ and 012 digits.
+
+Map: hierarchy from "Hierarchy"; digits from "Numerals"; currency from
+"Dirham sign"; tables from "Figures in tables".
+
+Verified: 2026-12-13
+
+## Hierarchy
+
+- Three levels per screen: the one thing (headline or price), the
+  support (sub-head, key facts), the rest (body, captions). A fourth
+  level needs a reason. [judgment]
+- Separate levels by two cues, not one: size step of at least 1.25 plus
+  weight (400 vs 600) or colour. One cue alone decays on a phone.
+- Weights in use: 400 body, 500 labels and UI, 600 or 700 headings.
+  Four weights at most on a page; two families at most. [judgment]
+- Contrast of text to background: 4.5:1 for body, 3:1 for text of 24 px
+  or 18.66 px bold and up [S11].
+- Scanning is not always an F; users take the path of least effort when
+  nothing guides them, so put the headline, the price and the action on
+  that path [S43].
+- A page passes the squint test when blurred to 8 px: the one thing is
+  still the first thing seen. [judgment]
+
+## Numerals
+
+Two sets appear in the UAE: Western (0 1 2) and Arabic-Indic (٠ ١ ٢)
+digits; the W3C Arabic layout requirements describe the families and
+their use [S57]. All 32 Arabic faces in the catalogue carry ٠–٩ (checked
+in each font's cmap [S3]).
+
+- Decision rule: use one set inside a run, and one set across a page.
+  Default: Western digits for prices, phones, dates and tables, because
+  copy, forms and payment fields use them; Arabic-Indic for editorial,
+  poster and heritage copy when the brief says so. [judgment]
+- Never mix sets inside one number or one phone number.
+- Phone numbers, codes and prices set `dir="ltr"` in an RTL block, or
+  wrap in `<bdi>`, so the order holds [S58][S68].
+- Digit width: tables and prices use `font-variant-numeric:
+  tabular-nums lining-nums` [S25]. Built and run: the computed value
+  read back as `tabular-nums`.
+- Check the face: not every face has tabular figures. Test a column of
+  1111 over 8888 and compare widths.
+
+## Dirham sign
+
+- The UAE dirham sign is U+20C3, encoded in Unicode 18.0 on 16
+  September 2026, per two third-party tracking pages [S72][S73].
+- None of the 108 font files measured for this pack (every catalogue
+  family and more) contains U+20C3 (cmap checked, 2026-12-13) [S3].
+- Default: write "AED 1,250" or "١٬٢٥٠ د.إ" in text. Use the symbol only
+  as an SVG with an accessible name, or a font that carries it.
+  Trap: an unstyled U+20C3 shows as a missing-glyph box on most devices.
+
+## Figures in tables
+
+- Right-align numbers in LTR and left-align them in RTL: use
+  `text-align: end`, which follows the document direction [S21].
+- Same decimals down a column; units in the header, not each cell.
+- Negative values: a minus sign (−), never brackets alone, plus a
+  colour only with a second cue.

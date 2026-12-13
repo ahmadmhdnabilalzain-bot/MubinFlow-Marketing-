@@ -25,6 +25,7 @@ skills:
   - "../../skills/uae-market"
   - "../../skills/video-editing"
   - "../../skills/video-production"
+  - "../../skills/zernio"
   - "../../skills/external/_bridge"
   - "../../skills/external/explainer-default"
   - "../../skills/external/explainer-engaging"
@@ -3326,7 +3327,8 @@ words to its Router lines, open the file that fits. Shared packs
 (`skills/<name>/SKILL.md`), open when the task touches them: `compliance`,
 `document-shapes`, `ecommerce`, `industry-playbooks`, `measurement`,
 `media-generation`, `motion-design`, `platform-specs`, `social-listening`,
-`studio-catalogue`, `taste`, `uae-market`, `video-editing`, `video-production`.
+`studio-catalogue`, `taste`, `uae-market`, `video-editing`, `video-production`,
+`zernio`.
 
 Then open the playbook for this task type (the Router line that names it) before
 any framework or checklist; frameworks support a playbook, they do not replace

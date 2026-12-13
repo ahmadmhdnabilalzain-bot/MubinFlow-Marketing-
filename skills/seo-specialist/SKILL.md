@@ -120,6 +120,16 @@ The client's switch sets the level (1 by default, 2 when off).
 
 ## Router
 ### Playbooks
+- [SEO tool build](playbooks/seo-tool-build.md): read first for any tool
+  work; it runs the checker `check-seo-tooling.mjs`.
+- [Search Console](playbooks/search-console-settings.md): read for reports,
+  property, API, removals, request indexing.
+- [Crawl settings](playbooks/crawl-audit-settings.md): read before a crawl.
+- [Keyword data](playbooks/keyword-competitor-data.md): read for Keyword
+  Planner and competitor data routes.
+- [Speed, markup, Bing](playbooks/speed-schema-bing-tools.md): read for
+  PageSpeed, structured data tests, Bing Webmaster Tools.
+- [Tooling cases](library/examples/index.md): worked plans by business.
 - [Technical audit](playbooks/seo-audit-run.md): read to run an audit.
 - [Site audit](playbooks/read-site-audit.md): read when `audit.json` comes.
 - [Site moves](playbooks/site-move-redirects.md): read for any URL move,
