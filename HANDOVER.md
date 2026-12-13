@@ -54,6 +54,27 @@ step is done (4fo).
   `pnpm --filter @payroll/marketing-studio assets` first in a fresh
   container (it rebuilds stale stand-in media).
 
+### Progress since hand-over (newest first)
+
+- **Step 0 done** (13 December, unit U-4fy-4fz, brief
+  `docs/briefs/u-4fy-4fz.md`): plain-word intake, media source per
+  piece, derived plan, costing field-work card (shoot = shooter's
+  price + 20%; before the sign-up exists, the higher end of three
+  dated UAE sources + 20%; other services at the higher end, no
+  margin; no price, no line), presenting and sign-off checks, in
+  client-onboarding, marketing-strategist, costing-analyst,
+  account-manager and managing-director, with `*-4fy` evals. Lead
+  re-ran validate-pack (5 pass), check-lines, tool tests (654 pass
+  after `pnpm install`) and the costing script tests.
+- **Step 1 under way**: re-sit e1-r3. The written screen is re-sat on
+  its e1-r2 paper as a regression check (all 15 passed it); the
+  practical and panel are new, written by five Opus writers
+  (`mubinflow-exams` `e1r3/WRITER-BRIEF.md`, branches
+  `papers/e1-r3-g1` to `-g5`). In parallel two Opus repairers bring
+  exam 3 keys to the current org files and exams 2 and 3 to rules
+  4fs to 4gc (`e1r3/REPAIR-E23-BRIEF.md`, branches `exam3/rekey-e1`,
+  `exam2/rules-4fy`).
+
 ### The state at hand-over
 
 - **Exam 1, sitting e1-r2** (written screen, practical, panel; sat on
