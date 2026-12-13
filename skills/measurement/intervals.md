@@ -10,11 +10,13 @@ tests are in [test statistics](test-statistics.md).
 
 ## Map
 
-- Lines 19-51: difference of differences.
-- Lines 52-82: lift interval against break-even.
-- Lines 83-110: finite populations, partial samples.
-- Lines 111-130: a proportion from a small panel.
-- Lines 131-137: what usually goes wrong.
+- Lines 21-53: difference of differences.
+- Lines 54-84: lift interval against break-even.
+- Lines 85-112: finite populations, partial samples.
+- Lines 113-132: a proportion from a small panel.
+- Lines 133-155: exact small-n table, detection sample size.
+- Lines 156-174: capture-recapture.
+- Lines 175-190: what usually goes wrong.
 
 ## A difference of differences
 
@@ -121,12 +123,54 @@ Worked case: 8 of 12 panel members prefer design B: 67 percent.
 Wilson interval 39 to 86 percent; an exact (Clopper-Pearson) interval
 is wider, 35 to 90 percent [S323]. Say "between about four in ten and
 nearly nine in ten": this is no evidence that B is preferred by most.
-Panel sizes that settle a two-way preference at plus or minus 10
-points are around 100 people [judgment].
+Answers from around 100 people settle a two-way preference at plus
+or minus 10 points [judgment]; with fewer, state the interval below.
 
 Zero out of n: use the rule of three, upper limit about 3 / n
 ([test statistics](test-statistics.md)). Under 10 events, state the
 count, not the percentage.
+
+## Exact small-n intervals and detection sample size
+
+Exact (Clopper-Pearson) 95 percent intervals, in percent, for k
+events of n; author's computation from the binomial, recompute to
+verify [judgment]:
+
+| n | 0 events | 1 | 2 | 3 | half (n/2) |
+|---|---|---|---|---|---|
+| 5 | 0-52 | 1-72 | 5-85 | 15-95 | 5-85 (k=2) |
+| 10 | 0-31 | 0-45 | 3-56 | 7-65 | 19-81 |
+| 20 | 0-17 | 0-25 | 1-32 | 3-38 | 27-73 |
+| 30 | 0-12 | 0-17 | 1-22 | 2-27 | 31-69 |
+
+Use the Wilson interval above for a quick figure and this table when
+n is under 30 and the count is 0 to 3. Zero events in n: the upper
+limit is about 3 / n at 95 percent.
+
+Sample size to see a rare event at least once: with a share q of
+people having it, n = ln(1 - c) / ln(1 - q) for confidence c. At
+c = 0.95: q 0.30 gives 9, q 0.20 gives 14, q 0.10 gives 29, q 0.05
+gives 59 [judgment]. Use it to say how many cases a check needs before
+"none found" means anything.
+
+## Capture-recapture: how many are there in all
+
+Question: two lists or two samples each caught part of a group; how
+big is the group? Count a, the first list; b, the second; m, found on
+both. Plain form (Lincoln-Petersen): total = a x b / m. Small-sample
+form (Chapman): total = (a + 1)(b + 1) / (m + 1) - 1, which is
+defined when m is 0 and is less biased when m is small
+[unverified: textbook method, no primary source read for this pack].
+
+Worked case (fictional): 40 customers in the CRM export, 30 in the
+loyalty list, 12 in both. Plain: 40 x 30 / 12 = 100. Chapman: 41 x 31
+/ 13 - 1 = 96.8, about 97. Both lists are lower bounds: the group is
+at least 58 (40 + 30 - 12 distinct people seen).
+
+It holds only if the two catches are independent and each person is
+equally likely to be caught. If people on one list tend to be on the
+other, the total is understated; say so and give the seen count as the
+floor [judgment]. With m under 5 give a range, not one figure.
 
 ## Failure modes
 
