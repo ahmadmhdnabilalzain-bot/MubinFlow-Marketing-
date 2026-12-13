@@ -87,17 +87,24 @@ VP9 carries an alpha channel in WebM; it needs the `yuva420p` pixel
 format and `-auto-alt-ref 0` [judgment]:
 
 ```sh
-ffmpeg -f lavfi -i "color=c=black@0.0:s=640x360:r=25:d=2,format=rgba" \
-  -vf "drawbox=x=100:y=80:w=200:h=120:color=red@0.8:t=fill" \
-  -c:v libvpx-vp9 -pix_fmt yuva420p -auto-alt-ref 0 -b:v 1M \
+ffmpeg -f lavfi -i "color=c=black:s=640x360:r=25:d=2,format=rgba" \
+  -vf "geq=r=200:g=30:b=30:a='if(between(X,100,300)*between(Y,80,200),\
+204,0)'" -c:v libvpx-vp9 -pix_fmt yuva420p -auto-alt-ref 0 -b:v 1M \
   alpha.webm
 ffprobe -v error -select_streams v:0 -show_entries \
   stream=pix_fmt:stream_tags=alpha_mode -of csv=p=0 alpha.webm
+ffmpeg -c:v libvpx-vp9 -i alpha.webm -vf \
+  "alphaextract,format=gray,signalstats,\
+metadata=print:key=lavfi.signalstats.YMAX:file=/dev/stdout" \
+  -frames:v 1 -f null - | grep YMAX | sed -n 1p
 ```
 
-The probe prints `yuv420p,1`: the decoder reports `yuv420p` with an
-`alpha_mode` tag of 1. See alpha-and-sequences.md for how to check
-and use it.
+The probe prints `yuv420p,1`: the stream reports `yuv420p` with an
+`alpha_mode` tag of 1, because the alpha is carried beside the picture.
+The alpha check prints `YMAX=206` (the 80% box). It needs `-c:v
+libvpx-vp9` before `-i`: FFmpeg's native VP9 decoder ignores the alpha
+in WebM and `alphaextract` then fails with `Invalid argument` (tested).
+See alpha-and-sequences.md for how to check and use it.
 
 ## Decision rules
 

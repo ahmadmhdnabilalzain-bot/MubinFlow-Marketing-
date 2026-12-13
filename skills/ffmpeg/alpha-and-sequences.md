@@ -16,38 +16,44 @@ alpha survived.
 | H.264, H.265, AV1 (MP4) | no | | never for transparency |
 | GIF | 1 bit | | not for brand work |
 
-[S21][S14]. Rule: transparency in a master is ProRes 4444 or a PNG
+The ProRes and VP9 rows were run in the bench [S21]. Rule: transparency in a
+master is ProRes 4444 or a PNG
 sequence; for the web, WebM VP9 alpha, with an H.264 fallback that
 has the background baked in.
 
 ## Making alpha
 
-A graphic with a translucent card, rendered with alpha:
+A graphic with a translucent card, rendered with alpha. The `geq`
+filter sets each pixel's colour and alpha (204 is 80%):
 
 ```sh
-ffmpeg -f lavfi -i \
-  "color=c=black@0.0:s=1280x720:r=25:d=2,format=rgba" -vf \
-  "drawbox=x=100:y=500:w=700:h=120:color=0x0b3d2e@0.8:t=fill" \
-  -c:v prores_ks -profile:v 4 -pix_fmt yuva444p10le -vendor apl0 \
-  card.mov
+ffmpeg -f lavfi -i "color=c=black:s=1280x720:r=25:d=2,format=rgba" \
+  -vf "geq=r=11:g=61:b=46:a='if(between(X,100,800)*between(Y,500,620),\
+204,0)'" -c:v prores_ks -profile:v 4 -pix_fmt yuva444p10le \
+  -vendor apl0 card.mov
 ffprobe -v error -select_streams v:0 -show_entries \
   stream=codec_name,profile,pix_fmt -of csv=p=0 card.mov
 ```
 
-The probe prints `prores,4444,yuva444p10le`. Without `-pix_fmt
-yuva444p10le`, ProRes 4444 keeps no alpha [S21]. Check that alpha
-exists in data, not only in the tag:
+The probe prints `prores,4444,yuva444p12le`: ProRes decodes 4444 as
+12-bit, whatever 10-bit format was named on the way in. Name an alpha
+format on purpose: with an RGBA source and no `-pix_fmt` FFmpeg chose
+`yuva444p12le` here, and naming a non-alpha format such as
+`yuv444p10le` dropped the alpha (both tested). A drawn box on a
+transparent `color` source stays transparent in this build (a test
+card made with `drawbox` had no alpha at all), so build test graphics
+with `geq`. Check that alpha exists in data, not only in the tag:
 
 ```sh
-ffmpeg -i card.mov -vf "alphaextract" -frames:v 1 card-alpha.png
-ffmpeg -i card-alpha.png -vf "signalstats,metadata=print:\
-key=lavfi.signalstats.YMAX:file=/dev/stdout" -f null - | sed -n 1,3p
+ffmpeg -i card.mov -vf "alphaextract,format=gray,signalstats,\
+metadata=print:key=lavfi.signalstats.YMAX:file=/dev/stdout" \
+  -frames:v 1 -f null - | grep YMAX | sed -n 1p
 ```
 
-The maximum of the alpha plane is about 204 (0.8 x 255) in the card
-area on this clip: a value of 255 everywhere means the alpha is
-opaque. Use `alphaextract` as the first check on any clip that
-should be transparent.
+It prints `lavfi.signalstats.YMAX=205`: the card is 80% opaque (about
+204 of 255). A value of 255 everywhere means opaque; 0 means fully
+transparent. Run this check first on any clip that should be
+transparent.
 
 ## Overlaying a clip with alpha
 
@@ -69,9 +75,9 @@ and count frames against the render log [S37].
 
 ```sh
 mkdir -p png
-ffmpeg -f lavfi -i "color=c=black@0.0:s=640x360:r=25:d=2,format=rgba" \
-  -vf "drawbox=x=40:y=40:w=200:h=100:color=red@0.7:t=fill" \
-  png/f_%04d.png
+ffmpeg -f lavfi -i "color=c=black:s=640x360:r=25:d=2,format=rgba" \
+  -vf "geq=r=200:g=30:b=30:a='if(between(X,40,240)*between(Y,40,140),\
+180,0)'" png/f_%04d.png
 ffmpeg -framerate 25 -i png/f_%04d.png -c:v libvpx-vp9 \
   -pix_fmt yuva420p -auto-alt-ref 0 -b:v 800k seq.webm
 ffmpeg -framerate 25 -i png/f_%04d.png -c:v prores_ks -profile:v 4 \

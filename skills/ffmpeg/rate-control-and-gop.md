@@ -101,7 +101,8 @@ The count is 5: keyframes at 0, 2, 4, 6 and 8 s.
 Rule: `-g` equal to twice the frame rate for delivery; one frame rate
 unit for an editing master that will be cut (seeking-and-
 keyframes.md). Open GOP is off for platforms that ask for closed
-(`open-gop=0` in x264; x265 uses `--no-open-gop` the default) [S35].
+(`open-gop=0` in x264; in x265 open GOP is on by default, so set
+`-x265-params open-gop=0`) [S35].
 Trap: `-g 250` (the x264 default) on a 25 fps file gives 10 s between
 keyframes, which seeks slowly, cannot be cut cleanly and fails a
 platform that asks for 2 s [S10].

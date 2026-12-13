@@ -272,8 +272,9 @@ File: `audio-mixing-and-ducking.md`
 Why is the native `aac` encoder used here and what is the licence point about
 `libfdk_aac`?
 
-Expected answer: `libfdk_aac` is non-free and cannot be redistributed in a
-build; the native `aac` is in every build and is good from 128 kbps up.
+Expected answer: `libfdk_aac` is non-free (its licence is incompatible with
+the GPL) so a build with it cannot be redistributed; the native `aac` is in
+every build and the wiki ranks it the highest-quality AAC encoder in FFmpeg.
 File: `audio-codecs-layouts-rates.md`
 
 ### Q33

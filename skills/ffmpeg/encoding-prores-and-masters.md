@@ -23,7 +23,8 @@ acceptable master [judgment].
 
 `prores_ks` writes ProRes in FFmpeg. Profiles are numbers: 0 proxy, 1
 LT, 2 standard (422), 3 HQ, 4 4444, 5 4444 XQ [S4][S21]. 422 profiles
-use `yuv422p10le`; 4444 uses `yuv444p10le` or `yuva444p10le` [S21].
+use `yuv422p10le` [S21]; 4444 uses `yuv444p10le` or, with alpha,
+`yuva444p10le` (run in the bench).
 
 ```sh
 ffmpeg -i in.mp4 -c:v prores_ks -profile:v 3 -vendor apl0 \

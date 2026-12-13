@@ -25,10 +25,13 @@ Rule: 48 kHz everywhere in video work; resample once with
 
 ## The native AAC encoder
 
-FFmpeg's built-in `aac` encoder is good at 128 kbps and above;
-`libfdk_aac` is better at low bit rates but is non-free and not in
-this build [S17][S6]. Constant bit rate with `-b:a`; the native
-encoder's VBR (`-q:a`) is experimental [S17].
+FFmpeg's built-in `aac` encoder is the default AAC encoder, and the
+wiki now ranks it as the highest-quality AAC encoder available in
+FFmpeg [S17]. `libfdk_aac`'s licence is incompatible with the GPL, so a
+build with it cannot be distributed; it is not in this build [S17][S6].
+Constant bit rate with `-b:a` (the encoder is very close to, not exactly,
+CBR); its VBR (`-q:a`) is experimental and not guaranteed to be better
+[S17].
 
 ```sh
 ffmpeg -i in.mp4 -vn -c:a aac -b:a 192k -ar 48000 -ac 2 a192.m4a

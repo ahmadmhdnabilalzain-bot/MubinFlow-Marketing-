@@ -90,10 +90,10 @@ use only; do not hand it to anyone.
 
 ## AAC encoder choice
 
-The native `aac` encoder is in every build; `libfdk_aac` is non-free
-and gives better low-bit-rate AAC but cannot be redistributed
-[S17][S6]. The agency uses the native encoder at 128 kbps and above
-(audio-codecs-layouts-rates.md).
+The native `aac` encoder is in every build and the wiki ranks it the
+highest-quality AAC encoder in FFmpeg; `libfdk_aac` is non-free and a
+build with it cannot be redistributed [S17][S6]. The agency uses the
+native encoder (audio-codecs-layouts-rates.md).
 
 ## Decision rules
 
