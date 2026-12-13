@@ -221,8 +221,9 @@ export function routerLines(id, shared) {
     ...wrap(`Start: open \`skills/${id}/SKILL.md\` and read it to its last`
       + ' line. Match the words of the task to the "read when" lines of its'
       + ' Router, then open the file that fits.', ''),
-    ...wrap('Shared packs you also hold, open one when the task touches its'
-      + ` subject: ${codes(shared)}.`, '')];
+    ...wrap('Shared packs you also hold, each at `skills/<name>/SKILL.md`:'
+      + ' open its Router when the task touches its subject:'
+      + ` ${codes(shared)}.`, '')];
 }
 
 const HABITS = [
