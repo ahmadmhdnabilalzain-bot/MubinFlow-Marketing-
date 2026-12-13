@@ -1,8 +1,9 @@
 # Product films: turntables, exploded views, studio light, macro
 
-Verified: 2026-12-13 (Blender 5.3 manual read the same day; methods
-not run here, as no Blender is installed; scripts are in
-`scripts/turntable-loop.mjs`).
+Verified: 2026-12-13 (Blender 5.3 manual read the same day). Run:
+`scripts/turntable-loop.mjs` in Blender 5.3.1 headless, Cycles CPU,
+24 frames, 360 degrees, seam check passed ("turntable ok"). The other
+methods here were not run; their claims rest on the manual.
 
 Read for: a hero product turned, taken apart, lit like a studio set or
 shot in macro, built for Blender 5.3 and driven headless. The ready
