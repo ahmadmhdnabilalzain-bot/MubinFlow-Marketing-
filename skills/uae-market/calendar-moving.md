@@ -84,6 +84,12 @@ Say "estimate" on every one of these in client documents.
 6. Done when every dated asset names its status: confirmed or
    estimate, with the source.
 
+## Release timing in Ramadan
+
+Release consumer content and offers after iftar, not in the fasting
+day, and keep the end date movable with the moon [judgment]. See
+[working week](working-week.md) for the hour.
+
 ## Case: an offer window against Ramadan and holidays
 
 Fictional: a retailer wants a ten-day offer from 1 Mar 2027. Check the
