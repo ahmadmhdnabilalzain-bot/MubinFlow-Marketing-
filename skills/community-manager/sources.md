@@ -464,3 +464,24 @@ bot wall), so the law's articles were not read there.
 - supports: that religious rulings in the UAE are the matter of a state
   authority; the fatwa pages did not load as text and nothing more is
   claimed
+
+## S4001
+- title: Send a Private Reply to a Commenter
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/private-replies
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Instagram: private reply within 7 days of the comment on a post,
+  reel or ad post; Live only during the broadcast; one reply per comment;
+  follow-up within 24 hours of the person's answer
+
+## S4002
+- title: Private replies, Messenger Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/messenger-platform/discovery/private-replies
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Page private reply: one message, within 7 days of the post or
+  comment, continue only if the person responds, inside the 24-hour window

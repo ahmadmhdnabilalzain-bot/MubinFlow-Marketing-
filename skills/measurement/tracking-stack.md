@@ -172,8 +172,10 @@ home services).
 3. Create the conversion action for the import first, then upload; wait
    4 to 6 hours after creating it before the first upload [S73].
 4. Upload within 90 days of the click (63 days when enhanced-conversion
-   personal data is used) [S73][S74]. A conversion time earlier than the
-   click is rejected [S74]. Upload on a schedule; daily is typical.
+   personal data is used) [S73][S74]; the Google pages
+   re-read 2026-12-13 state neither age, so re-check. A conversion
+   time earlier than the click is rejected [S74]. Upload on a
+   schedule; daily is typical.
 5. Import the stage, not just the lead: qualified, attended, won, with a
    value where there is one. LinkedIn's API accepts events within the
    past 90 days with a matched user identifier [S20].

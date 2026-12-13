@@ -19,8 +19,8 @@ below); platforms revise them, so re-check before quoting a client.
   the last 7) per campaign, or 100 in 35 days account-wide [S18].
 - Meta: learning ends after about 50 results in the week after the last
   significant edit [S2].
-- TikTok: volatility falls after about 25 results or 7 days; 50
-  conversions is the key sign of leaving learning [S75][S76].
+- TikTok: volatility falls after about 25 results or 7 days [S75][S4003];
+  the page gives no 50-conversion figure (read 2026-12-13).
 - LinkedIn: run at least 7 days with four or more creatives per ad set
   [S61].
 - Rule for this agency: a campaign or ad set that cannot reach its

@@ -1,6 +1,6 @@
 # Governing platform automation
 
-Verified: 2026-12-06. The learning-phase volumes and bidding behaviour
+Verified: 2026-12-13. The learning-phase volumes and bidding behaviour
 of the platforms are kept in the bidding file of the PPC specialist
 pack; the figures below are the ones this role needs to judge a plan,
 and where that file differs, its values win. Use this when a specialist
@@ -15,12 +15,20 @@ Accept an automated bidding strategy when all hold:
 1. Conversion tracking is verified and counts what the client wants
    (qualified leads or delivered orders, not page views)
    ([launch-readiness gate](../playbooks/launch-readiness-gate.md)).
-2. There is enough conversion data. Google's guidance: Target ROAS on
-   Search and Shopping needs at least 15 conversions in the past
-   30 days [S5]; judge results over periods with at least 30
-   conversions, 50 for Target ROAS [S4]. Meta's learning phase ends
-   at about 50 results in the week after the last significant edit
-   [S3].
+2. There is enough conversion data. Two Google figures answer two
+   questions, so keep them apart (read 2026-12-13):
+   - To turn the strategy on: Target ROAS on Search and Shopping
+     needs at least 15 conversions in the past 30 days at the
+     conversion-tracking level [S5][S4002]. Other types differ: Demand
+     Gen 50 in 35 days (10 in the last 7) or 100 account-wide; Video
+     action 30 in 30 days [S4002]. Page-listed per type; read it.
+   - To judge whether it works: measure over a month or longer with
+     at least 30 conversions, 50 for Target ROAS [S4001]; Target CPA
+     repeats 30 in the last 30 days [S4003].
+   - Meta: a learning phase ends at about 50 results in the week
+     after the last significant edit [S4004]. TikTok: volatility
+     falls after about 25 results or 7 days; it gives no 50
+     [S4005].
 3. The budget can feed it: a daily budget below roughly 10 times the
    target CPA starves the learner [judgment].
 4. The conversion value is meaningful (lead value tied to sales
@@ -93,7 +101,7 @@ envelope.
 
 - Do not edit budgets by more than about 20 per cent, change targets,
   swap creative wholesale or switch the optimisation event inside the
-  learning window; a significant edit restarts it [S3].
+  learning window; a significant edit restarts it [S4004].
 - Batch changes: one edit day a week per campaign.
 - If a campaign never exits learning, the cause is almost always too
   little conversion volume per ad set; consolidate, do not split.

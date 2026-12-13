@@ -24,7 +24,10 @@ on what is on the screen or in the log.
 - [ ] One emoji at most, none on a complaint; no exclamation chain; no
       "dear valued customer".
 - [ ] The thread has no earlier machine reply (one per thread).
-- [ ] Inside a platform window: Instagram 24 hours (private reply 7 days
-      once), WhatsApp 24 hours; otherwise a template or a call.
+- [ ] Inside a platform window (read 2026-12-13): Instagram and Facebook
+      message 24 hours; private reply to a comment once, within 7 days
+      of the comment (Instagram Live: only while the broadcast runs);
+      WhatsApp 24 hours; otherwise a template or a call. TikTok and X:
+      not read for this pack; reply in public.
 - [ ] No message to a person who has not written first or has opted out.
 - [ ] A log row exists with class, time and handler before sending.

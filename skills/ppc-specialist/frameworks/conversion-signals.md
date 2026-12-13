@@ -61,7 +61,8 @@ deepest event that still happens often enough for the volumes in
   formatting and the Data Manager API are in measurement
   first-party-data-stack.md.
 - Offline import needs auto-tagging; the click ID is kept 90 days;
-  conversions with personal data must be under 63 days old; upload at
+  conversions with personal data must be under 63 days old (not
+  stated on the pages re-read 2026-12-13; re-check); upload at
   least daily; wait 4 to 6 hours after creating the action
   [S37]. Upload steadily for one to two conversion cycles
   before relying on the data for bidding [S21].

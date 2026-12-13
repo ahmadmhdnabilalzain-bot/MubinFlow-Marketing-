@@ -1426,3 +1426,54 @@
 - tier: P
 - supports: renamed events do not apply to historical data; renaming a key event
   removes its key event status
+
+## S4001
+- title: Send Measurement Protocol events to Google Analytics
+- publisher: Google for Developers
+- url: https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: timestamp_micros backdating up to 72 hours; RELAXED moves older
+  events to 72 hours ago, ENFORCE_RECOMMENDATIONS rejects; 24-hour session
+  window; 48-hour join to client-side events
+
+## S4002
+- title: Import events
+- publisher: Analytics Help
+- url: https://support.google.com/analytics/answer/10325025
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: timestamp_micros optional, event within previous 2 calendar days
+  plus today, else upload time; client_id or app_instance_id required
+
+## S4003
+- title: Sending Offline Events Using the Conversions API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/offline-events
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: event_time up to 7 days before send, older fails the whole
+  request; store transactions within 62 days; dedup 7 days, offline only
+  against offline
+
+## S4004
+- title: Import conversions from ad clicks using files (legacy)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7014069
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Conversion Time is when the conversion occurred, with time zone;
+  extra day each upload; 24 to 48 hours to process; duplicates matched
+
+## S4005
+- title: About conversion windows
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/3123169
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: click-through window 1 to 30, 60 or 90 days by conversion source
