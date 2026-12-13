@@ -26,6 +26,11 @@ attach the evidence to the `campaign-build`. One fail means no launch.
 - [ ] Account spending limit set to the monthly cap plus 10%; reset
       date diarised.
 - [ ] Bid strategy and budget type chosen and reasoned in the build.
+- [ ] Meta builds: `node skills/ppc-specialist/scripts/check-meta-build.mjs
+      build.json` was run; no ERROR remains and each WARN is justified in
+      the build (output attached).
+- [ ] The performance lead has reviewed the Meta build after that run and
+      the review is on record, before any release is asked for.
 
 ## Tracking
 

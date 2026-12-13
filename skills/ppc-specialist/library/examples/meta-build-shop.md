@@ -1,0 +1,46 @@
+# Meta build example: Hessa Home Decor, online shop
+
+Verified: 2026-12-13
+
+Fictional home-decor shop selling across the UAE. Goal: online orders. Budget
+AED 12,000 a month, AED 400 a day. Break-even cost per order AED 110; order
+value AED 260.
+
+Destination: website (product pages; checkout on the shop)
+
+Figures are invented for teaching (a fictional client), not
+benchmarks. Method: [build playbook](../../playbooks/meta-campaign-build.md).
+
+## Every setting chosen
+
+- Objective: Sales, event: begin checkout first (400 x 7 / 35 = 80 a week;
+  purchases at AED 80 give 35).
+- Structure: prospecting and retargeting campaigns (apart
+  ([structure](../../frameworks/structure.md))).
+- Budget: prospecting AED 300, retargeting AED 100 (pool of retargeting is
+  small).
+- Bid: highest volume; value goal later ([S146]).
+- Audience: Advantage+, suggestion: past buyers (consented) (hint).
+- Exclusions: buyers in 30 days (no paying twice).
+- Location: whole UAE (ships everywhere).
+- Age, gender: 18+, all (gift buyers vary).
+- Placements: Advantage+; product reel 9:16, 4:5 (three ratios).
+- Pixel: pixel and Conversions API, shared event ID (one purchase once [S12]).
+- UTM: on every ad link.
+- Enhancements: product overlays on only if the feed is clean (price match).
+
+Checker: no flags. Move to a purchase goal after 4 weeks at 50 a week.
+
+## The non-expert's version
+
+Purchase goal from day one, six ad sets by product category at AED 65
+a day each, interests per category, no exclusions, plugin pixel only.
+
+- At AED 110 per order each ad set buys about 4 orders a week: far
+  under 50, so all six stay in learning.
+- Buyers are shown the ad again after paying: money spent twice.
+- Server events missing: fewer matched purchases.
+
+Cost to the client: AED 12,000 spread so thin that none of the six
+learns; the account reads "learning limited" for the month, while one
+ad set at AED 400 would have left learning in week 2.
