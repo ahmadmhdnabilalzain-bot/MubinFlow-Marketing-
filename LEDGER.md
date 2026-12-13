@@ -3947,3 +3947,11 @@ The owner's words are in
   exams 1, 2 and 3 passed with their gaps closed. Only then come the
   app features of 4fs, 4ft and 4fu and the visuals; the owner calls
   those the easy part. The handover states this order.
+
+### 4fw. The exams move to the owner's other account (owner, 2026-12-13)
+
+- **Owner**: the exam 1 re-sit, exams 2 and 3 and their fixes run on
+  the owner's other account. Once the open work here is merged, the
+  lead writes a handover detailed enough that the new session asks
+  the owner nothing already answered, tells the owner, and gives one
+  prompt to paste.
