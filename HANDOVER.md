@@ -268,13 +268,22 @@ Recorded so that no one asks again (4fs, 4ft, 4fu, 4fx, 4fy, 4fz, 4ga to 4gc):
 The app builds (Turbopack and webpack) and every route answers
 without a 500 (`apps/web/scripts/route-sweep.ts`); the web tests pass
 142 of 142; tool tests 659 pass. The proposal and price-display
-branches of 7 December were being joined on
-`claude/proposal-prices-join` at hand-over. If that branch is not
-merged into `main` when you start, review it (it touches only
-product code), run its tests one package at a time, and merge it by
-pull request; if it was never pushed, the two source branches
-`claude/p1-proposal` and `claude/p2-prices-shown` still hold the
-work.
+branches of 7 December are joined on `claude/proposal-prices-join`
+(tip 777a434 or later), **not merged**: it is not green. Merged onto
+`main` by the outgoing lead and tested one package at a time, it
+passed contract (3,286), engine (2,601), marketing (1,808), pilot (73)
+and typecheck, and failed five tests:
+- `packages/road` `tests/leaders.test.ts` "asks the dossier what no
+  source reads" (a promise resolves where it should reject);
+- `apps/web` e2e: `client.test.ts` "shows what waits, newest
+  first..." and "refuses a member the choice of a tier...";
+  `journeys.test.ts` "show priced lines, with VAT as a line of its
+  own" (the plan page shows no `priced-line`); `operator.test.ts`
+  "lists the client with what waits and for whom".
+The web failures fit the demo data still having the old
+recommendation shape that the branch replaced. This is app work: fix
+it with one Sonnet worker after the gate (4fv), unless an exam needs
+it sooner; merge by pull request once every package is green.
 
 ---
 
