@@ -4204,7 +4204,7 @@ The owner's words are in
   per agent, 16 then 15 (the limit is 20 at once, 4fn). Exam 3 runs
   one loop per client case, all cases at once.
 
-### 4gg. The free revision is on us; the agency builds its own app pages (owner, 13 Dec)
+### 4gg. Free revision on us; the agency builds its app pages (owner, 13 Dec)
 
 - **Owner**: the free revision is on the agency. The cost x 5 is what
   covers it, so there is no revision line and still a good margin.
