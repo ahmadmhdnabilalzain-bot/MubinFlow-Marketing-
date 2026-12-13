@@ -84,6 +84,14 @@ Say "estimate" on every one of these in client documents.
 6. Done when every dated asset names its status: confirmed or
    estimate, with the source.
 
+## Case: an offer window against Ramadan and holidays
+
+Fictional: a retailer wants a ten-day offer from 1 Mar 2027. Check the
+window against the Ramadan estimate, the Eid estimate and the
+announcement triggers above. The window may straddle Eid: end it on a
+movable date, keep creative date-free, and state "estimate" on the plan
+until the announcement. Never promise a fixed last day on the estimate.
+
 ## Failure modes
 
 - Publishing "Ramadan Kareem" content a day early because a forecast

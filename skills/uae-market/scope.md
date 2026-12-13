@@ -26,3 +26,45 @@ passes the request to the account manager, who tells the client.
 - Do not carry a UAE date, price, dialect or rule into a brief for
   another country: say it is outside scope instead.
 - Never combine prices from different countries in one price table.
+
+## Decline test
+
+Run it whenever a foreign element sits inside a task. The reason: a
+foreign number, even "for reference", reads as an implied quote, and
+the agency has no verified source for another market.
+
+1. List every country, currency, tax, time zone, holiday and dialect the
+   request names.
+2. Strike each one that is not the UAE.
+3. Deliver the UAE part in full. Never hand over a scaled, approximate
+   or "typical" foreign part.
+4. Write one line: the foreign part is outside scope and has been passed
+   to the account manager. Name what was struck. Give no foreign figure.
+
+A request to "just compare" is a foreign element: strike it, do not
+compare. A request for "the Kuwait version" mid-task gets the one line
+and the finished UAE deliverable.
+
+## Worked cases (fictional)
+
+- A UAE dispute with a foreign option. A client's UAE reseller is
+  unhappy and the client asks whether a cheaper supplier abroad would
+  settle it. Strike the foreign supplier and its price. Resolve the
+  dispute inside the UAE: terms, replacement, one free revision. Add the
+  one line naming the supplier option as passed on.
+- A two-country brief with a count per country. A launch plan asks for
+  post counts and budgets for the UAE and a neighbour. Strike the
+  neighbour. Give the UAE counts and cost sheet x 5 price in full, and
+  the one line. Do not split or scale the totals to leave room.
+- A foreign time zone or tax rate. A client asks what time to post for
+  an overseas audience, and what tax goes on that invoice. Strike both.
+  Give the UAE posting window and the UAE VAT display from
+  [money](money.md). Never state a foreign offset or rate.
+- A UAE client with an imported brand. A Dubai shop sells a brand made
+  elsewhere to UAE shoppers on UAE platforms. In scope: the buyer, the
+  platform and the law are the UAE's. Plan, write and price it fully;
+  mention the origin only as a story point.
+- Rights priced for UAE use only. A client wants image rights for a
+  campaign that may later run elsewhere. Price and state the rights for
+  UAE use only, with the territory written as the UAE. A wider territory
+  is a separate request, outside scope, passed on in one line.
