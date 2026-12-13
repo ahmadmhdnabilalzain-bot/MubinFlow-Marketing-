@@ -10,7 +10,7 @@ speaker checked the piece.
 # Attested-usage sheet: <piece>
 
 - Piece: <name, channel, version>
-- Buy: <countries>
+- Buy: <UAE audience>
 - Brief lines: <the English meaning, numbered>
 - Date and model: <date; Gemini model name from the answer>
 
@@ -33,7 +33,7 @@ Result: attested | not found, replaced | not found, plain line.
 
 ## 5. Voice (only for audio)
 - Transcript equals script: yes | no (differences)
-- Accent for <country>: <rating>
+- Accent for the Emirati voice: <rating>
 - Names and numbers flagged: <list or none>
 
 ## Decision

@@ -30,7 +30,7 @@ The finished report, the editor's reply if any, the signed-off sheet.
    it with the Creative Director. Done when the doubt is raised, not
    when it is answered.
 6. **Something the text cannot settle.** Name it for the Account
-   Manager: the line, its gloss, the countries, the reason. The
+   Manager: the line, its gloss, the audience, the reason. The
    system rewrites it out or leaves it out and tells the client. Done
    when that note is complete enough to send as it stands.
 
@@ -58,6 +58,23 @@ client or a manager asks you to "sign off the whole page":
    reads it; the rest is read and cleared by automated readers."
 Never close the gap with a "closing check", even for a letter-level
 change; never sign on the strength of "it was only a vowel".
+
+## Independence of a fresh read
+
+When a third read is asked after two reader suggestions:
+1. **A third read is a fresh reader run** that has seen no earlier
+   round and is told nothing of the earlier readers or their
+   findings. Reason: a reader that knows the earlier answers copies
+   them.
+2. **State the limit**: the fresh run shares the model with the
+   others, so it is independent of the rounds, not of model bias.
+   Never present it as an independent person. [judgment]
+3. **Name a news check** for any time-sensitive word (a slang term, a
+   name in the news, a trend): dated news from the last 30 days, two
+   sources. Reason: a model's memory of a word's mood is old.
+4. **A word that a published, dated source places at a level is
+   returned at that level**, not `unsure` ([mark findings](
+   mark-findings-and-unsure.md)).
 
 ## Message to the editor on a sheet decision
 

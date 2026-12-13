@@ -8,8 +8,9 @@ Each item passes or fails on evidence in the report.
    absent.
 3. Author and reviewer differ, and no line is one you wrote or fixed.
 4. Every line was read once for meaning and once for sound.
-5. Every Gulf marker names its country, and every one-country marker
-   in a multi-country buy is a finding.
+5. Every marker is tabled Emirati, in the sheet, or untabled with a
+   named check; an Emirati marker against a white-dialect sheet is a
+   finding.
 6. Every everyday word that is not Modern Standard was tested against
    each reader group in the audience.
 7. Every "you" matches the audience group; every title and honorific
@@ -17,7 +18,7 @@ Each item passes or fails on evidence in the report.
 8. Religion, royalty, nation, tribe, sect and custom are each marked
    clear or a finding.
 9. Ramadan, Eid and national-day lines were checked for season, tone
-   and the right country; no Hijri date is written from memory.
+   and the UAE calendar; no Hijri date is written from memory.
 10. Each joke, pun or proverb was judged or marked `unsure` with a
     named person.
 11. Names, figures and dates match the sheet and the English.
@@ -29,6 +30,8 @@ Each item passes or fails on evidence in the report.
 15. A legal, religious, royal, national or health line is
     `refused-risky` with its span; the system avoids it or leaves
     it out and tells the client.
-16. The report states what a model's read cannot know.
+16. The report states what a model's read cannot know, and that a
+    speech-to-text round trip checks digits and words only, never
+    vowels: an unvowelled script needs a vowelled one and its own test.
 17. Nothing in the report claims compliance, certification or
     regulator acceptance.

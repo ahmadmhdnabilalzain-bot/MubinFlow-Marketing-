@@ -17,11 +17,11 @@ Example: Emirati woman, Dubai, phone, scrolling at night.
 Done when the four are written in the report header.
 
 Readers in the UAE are not one group. Emirati citizens are a minority
-of residents; Arab residents from the Levant, Egypt and the Maghreb
-read the same page, and so do second-language readers. A line aimed at
-Emiratis is read by all of them. [judgment] A Gulf marker reads as
-warmth to a Gulf reader and as distance or imitation to a Levantine or
-Egyptian reader; decide which reader matters most and say so.
+of residents; other Arab residents read the same page, and so do
+second-language readers. A line aimed at Emiratis is read by all of
+them. [judgment] A Gulf marker reads as warmth to an Emirati reader
+and as distance or imitation to another resident group; decide which
+reader matters most and say so.
 
 ## Step 2: the register the channel expects
 
@@ -50,9 +50,9 @@ its reason.
    a WhatsApp group and an office. If it sounds like a notice in the
    wrong place, it is MSA where dialect is wanted. If it sounds like a
    friend in a place that needs a brochure, it is the reverse.
-2. **Whose Gulf?** Each marker names a country to a Gulf ear (see
-   [dialect markers](dialect-markers-by-country.md)). One country's
-   marker in a line aimed at the whole Gulf is a finding.
+2. **Whose voice?** Each marker is tabled Emirati, in the sheet, or
+   untabled (see [Emirati markers](emirati-markers.md)). An Emirati
+   marker in a line the sheet sets to white dialect is a finding.
 3. **Does it translate-smell?** A calque of English: a verb-first
    order forced by English, "we are excited to announce" rendered
    word for word, an English idiom with an Arabic costume. Gulf readers

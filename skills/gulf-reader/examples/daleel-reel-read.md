@@ -22,7 +22,7 @@ Arabic as sent: `تكييفك مب بارد؟ نجيك الحين وبنصلحه
 ### F1
 - Line: `مب` (line 1)
 - Reader: an Emirati reader holding the sheet
-- Reason: `مب` is the Emirati negator (AR1 check) but the sheet lists
+- Reason: `مب` is the Emirati negator (attested-usage check) but the sheet lists
   only `الحين` as a Gulf word, so the line leaves the sheet. [S2]
 - Level: 4
 - Fix: `تكييفك ما يبرّد؟`, "your AC is not cooling?", white dialect.

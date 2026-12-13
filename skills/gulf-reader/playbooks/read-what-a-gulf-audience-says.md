@@ -42,10 +42,11 @@ the reading of the words.
 1. **Sort the script.** Mark each post as Arabic script, Latin-script
    Arabic (Arabizi), English or mixed. Done when none is unsorted;
    convert Arabizi before reading, and mark the conversion as a guess.
-2. **Fix the speaker.** Say which country the dialect markers point to
-   ([dialect markers](../frameworks/dialect-markers-by-country.md)).
-   Done when each post has a country or "not told"; a marker is a
-   hint, never proof.
+2. **Fix the speaker.** Say whether the markers read Emirati, white
+   dialect or untabled ([Emirati markers](
+   ../frameworks/emirati-markers.md)). Done when each post has one of
+   the three or "not told"; a marker is a hint, never proof, and a
+   speech that is not Emirati is not named.
 3. **Read for meaning, then for tone.** What is said, then how: praise,
    complaint, question, joke, sarcasm, a request. Done when each post
    has one of those and a reason. Sarcasm and humour are the weak point
@@ -72,7 +73,7 @@ the reading of the words.
 
 ## Done when
 
-Every post has a script, a country or "not told", a meaning, a tone and
+Every post has a script, a speaker note or "not told", a meaning, a tone and
 a confidence; sensitive posts are flagged; the unsure list is written;
 no figure is quoted without its base and a passed sentiment test; and
 the report says "checked by automated readers".
