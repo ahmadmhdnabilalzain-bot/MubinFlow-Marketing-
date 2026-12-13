@@ -39,7 +39,7 @@ are they". Re-read at least quarterly.
    for brand strength, not sales. Done when the shares sum to 100 and
    the term list is saved.
 4. **Traffic estimate, in a range.** Write the spec for the licence holder: the
-   domains, the country (UAE, then the Gulf), 12 months, desktop and
+   domains, the country (UAE), 12 months, desktop and
    mobile, visits, channel mix, top pages, branded share. Panel tools
    estimate from sampled data and are least reliable for small sites;
    treat figures under about 50,000 visits a month as an order of

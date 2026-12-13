@@ -6,7 +6,7 @@ Verified: 2026-12-06
 
 A client targets under-30s in the Gulf, local services and retail
 (Daleel's younger renters, a café). Use only after Instagram and
-TikTok are running. For sourced UAE and Saudi platform shares read the
+TikTok are running. For sourced UAE platform shares read the
 [UAE market pack](../../uae-market/SKILL.md) (its media-platforms file);
 this pack holds no Snapchat audience figure. Get the client's own
 audience data first.
@@ -75,8 +75,6 @@ Three hours a week once TikTok masters exist.
   Snap creative lead urged dialect by market (Communicate Online and
   Campaign ME, second-hand; see WS4 section 2). Snap business pages
   not reached; the 2026-12-11 search returned agency pages only.
-- Agency guides split Najdi and Hijazi for Saudi and say a Gulf voice
-  fits the UAE. Claimed, not shown.
 
 No platform gives dialect advice; the dialect choice is ours
 (`copywriter` dialect files). Search summaries only; re-read the

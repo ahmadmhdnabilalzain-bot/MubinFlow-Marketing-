@@ -29,6 +29,12 @@ evidence in the table.
   to a person. Stop all publishing and automated replies, alert the
   Account Manager and managing director at once; counsel decides the
   wording.
+- Illness or product-safety reports (food, a cream, a device) are
+  the one case where a health claim does not raise a rating alone: a
+  first report is level 2, a second of the same product or place in
+  seven days is level 3, and a child, a hospital visit, or a press,
+  regulator or lawyer word is level 4. Minutes are in the
+  [response matrix](response-matrix.md) row for illness.
 
 ## The evidence for each rating
 

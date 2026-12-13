@@ -1,4 +1,4 @@
-# Language, dialect and search in the Gulf
+# Language, dialect and search in the UAE
 
 Read when you read searches or captions in Arabic and English, or
 when a trend arrives in one language and must work in another.
@@ -57,4 +57,4 @@ which language the post is in.
 
 - Searching English only and calling the market quiet.
 - Running one Arabic spelling and reading a low figure as no interest.
-- Assuming a Saudi or Egyptian trend is Emirati: check by place.
+- Assuming another country's trend is Emirati: check by place.

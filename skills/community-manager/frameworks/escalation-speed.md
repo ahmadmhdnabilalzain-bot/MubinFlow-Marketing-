@@ -69,7 +69,9 @@ staff beyond what the thread shows.
 - Level 1 and 2: "Thank you for telling us. [Name] will contact you
   privately today." Keep the promise inside its time or update it.
 - Level 3 and 4: one public line at most, from the Account Manager's
-  wording; then silence on the thread and no new automatic replies.
+  wording (for a lawyer's threat, the neutral line in [holding
+  lines](holding-lines.md)); then silence on the thread and no new
+  automatic replies.
 - Never offer a refund, a visit or goodwill in public unless the client
   contact has said so in the thread.
 

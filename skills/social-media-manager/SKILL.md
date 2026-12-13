@@ -23,6 +23,21 @@ Community Manager's, with `community-rules`). Media:
 [generation](../media-generation/SKILL.md),
 [motion](../motion-design/SKILL.md).
 
+## Start here: task words that lead to a file
+- [Localisation](frameworks/localisation.md): read when a client names
+  another country (a Riyadh branch, a Saudi audience): outside scope,
+  passed to the Account Manager; also for UAE variants.
+- [Crisis severity](frameworks/crisis-severity.md): read when a customer
+  is ill, got a rash, or says a product hurt them; the minutes are in
+  the [response matrix](frameworks/response-matrix.md) illness row.
+- [Child data](../compliance/stop-rules.md): read when a club, contest or
+  form takes a child's photo, name or birthday; then compliance
+  [data protection](../compliance/data-protection.md).
+- [Rival watch](playbooks/competitor-and-benchmark-watch.md): read when
+  a rival changed price or launched; what changed at a competitor.
+- [Social metrics](frameworks/social-metrics.md): read when a client
+  gives a campaign job and asks which number counts, or views changed.
+
 ## Operating principles
 Few rules, each with its reason. Where a rule and the client's case
 disagree, follow the reason and write one line saying why.
@@ -169,9 +184,11 @@ Creative Director. Paid amplification: PPC Specialist.
 - [API limits](frameworks/api-limits.md): read before automating anything.
 - [Brand safety](frameworks/brand-safety.md): read for disclosure, AI labels.
 - [Repurposing](frameworks/repurposing.md): read to fit one post to each size.
-- [Response matrix](frameworks/response-matrix.md): read to route a reply.
+- [Response matrix](frameworks/response-matrix.md): read to route a reply
+  and for the illness or product-safety minutes.
 - [Creator scoring](frameworks/creator-scoring.md): read to rank creators.
-- [Crisis severity](frameworks/crisis-severity.md): read to rate an incident.
+- [Crisis severity](frameworks/crisis-severity.md): read to rate an
+  incident, including an illness cluster.
 - [Ranking signals](frameworks/ranking-signals.md): read on "algorithm" claims.
 - [Bilingual](frameworks/bilingual-posting.md): read for Arabic, English.
 - [Full funnel](frameworks/funnel-content.md): read to set the post mix.
@@ -206,7 +223,7 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Brief review](checklists/video-brief-review.md): read before it goes.
 - [Report review](checklists/report-review.md): read before the report goes.
 - [Permits](checklists/creator-and-shoot-permits.md): read before a shoot.
-- [UAE](uae.md): read for what the UAE and GCC change.
+- [UAE](uae.md): read for what the UAE changes.
 - [Tools](tools.md): read for schedulers, listening, inbox tools.
 - [Sources](sources.md): read to check where a fact came from.
 

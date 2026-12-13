@@ -615,3 +615,21 @@
 - tier: P
 - supports: health advertisements need a licence; the licence does not
   excuse other parties' requirements; 3 working days
+## S79
+- title: Expected value of perfect information
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Expected_value_of_perfect_information
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: expected value over states, the cost of a wrong decision
+  under uncertainty, value of information never below zero
+## S80
+- title: Survivorship bias
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Survivorship_bias
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: a sample of those who passed a filter misleads about the
+  whole group; the returning-aircraft case

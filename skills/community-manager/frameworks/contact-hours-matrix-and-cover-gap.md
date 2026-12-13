@@ -1,0 +1,82 @@
+# Out-of-hours matrix from contact hours, and the cover gap
+
+Read when a client gives its contact hours and wants night and weekend
+answers, or asks for 24/7 cover it has not funded. It extends
+[out-of-hours cover](out-of-hours-and-night-cover.md); the figures here
+are working rules [judgment] and every rate comes from the client's
+agreed rate card, read that day.
+
+## When you need X, read from the line of Y
+
+- A matrix from stated hours: "Build the matrix".
+- A weekend gap and the windows that lapse in it: "Windows that lapse".
+- An on-call or cover the client has not paid for: "Cost the gap".
+
+## Build the matrix
+
+1. Write the contact hours in Gulf time and the days off. Count them
+   against 168 hours a week. Sun to Thu 09:00 to 18:00 is 45 hours:
+   123 hours, 73 per cent of the week, are out of hours.
+2. List the longest unattended stretch. Here it is Thu 18:00 to Sun
+   09:00, 63 hours. Everything below is set for that stretch, not for
+   a normal night.
+3. One row per platform: what runs on its own, which window starts
+   when a person writes, the hour the first human reply is promised,
+   the wake-up route. Done when each row names a real hour.
+
+| Platform | At night | First human reply | Wake-up |
+|---|---|---|---|
+| Instagram DM | holding line | next duty start | phone |
+| WhatsApp | holding line | next duty start | phone |
+| Google review | none | next duty start | morning |
+| X | none; filter set | next duty start | phone |
+
+4. Write the holding line with the next duty hour, not "today": on
+   Friday it reads "by 09:00 on Sunday". Done when no line promises an
+   hour inside closed duty.
+
+## Windows that lapse
+
+A message at Thu 17:30 opens a 24-hour window that closes Fri 17:30;
+the first duty hour is 63 hours away. After the window a reply needs
+the platform's later route (WhatsApp template, Instagram human-agent
+tag) [S6][S15]. Write for each platform: window end, first duty hour,
+the gap, and which later route the reply will use and what it costs
+([economics](whatsapp-economics-and-policy.md)). A Google review has
+no window, so the gap is only delay: the matrix says so.
+
+## A legal threat at 02:00 on Friday
+
+The line is the one neutral line in [holding lines](holding-lines.md),
+with the next duty hour named; then level 4: call inside 15 minutes,
+second number after 5, hand-up in five lines, no more public words
+([escalation](escalation-speed.md)). If no on-call person exists, the
+call is the Account Manager's and the gap goes to "Cost the gap".
+
+## Cost the gap
+
+1. Count uncovered hours: 168 less the funded hours. Here 123.
+2. Count what is actually promised in them: the wake-up phone route
+   (a named on-call person, two numbers) and any replies.
+3. Price each at the client's agreed rate for that kind of hour; a
+   night or weekend uplift only if the rate card states one. No rate
+   on the card means the line reads "rate not known: asked of the
+   Account Manager", never a guess.
+4. For true 24/7 replies: 168 hours over a 40-hour week is 4.2
+   people before leave and sickness, so say "more than four".
+5. Write the choice the client has: (a) holding line plus on-call for
+   wake-up classes only; (b) funded blocks at the busiest evening
+   hours, measured by the share answered inside the window; (c) full
+   cover with the cost line. Recommend one, with its reason.
+6. Raise a change request through the Account Manager: scope, hours,
+   cost line, start date, review date. Until it is signed, the matrix
+   stands as written and the agency does not promise cover it has not
+   priced. Never write "we reply 24/7" on the client's page unless it
+   is true ([cover budget](cover-budget-and-honest-figure.md)).
+
+Worked case, Hibr Stationery: contact hours Sun to Thu 09:00 to 18:00;
+asks for 24/7 WhatsApp. Gap 123 hours. Recommendation (a) plus (b):
+on-call phone for the six wake-up classes, one funded block Thu
+18:00 to 22:00. Change request sent to the Account Manager Mon by
+12:00 Gulf with the rate line read that day; the client's page says
+"we reply by 09:00 on Sunday".

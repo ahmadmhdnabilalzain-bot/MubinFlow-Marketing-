@@ -57,6 +57,17 @@ Report faults, gaps, repetition and dullness for each, and set a bar
 for each content type that the new work must beat, not equal. A video
 that was not read is written "not watched".
 
+## A rival moved this week
+
+Read first, answer later [judgment]. Capture the rival's price page
+and last 12 posts with the date; check the ad library for what runs.
+Then test the move against your own funnel: did the client's own
+enquiries, bookings or follows move after the date? Hand the dated
+capture to the `competitor-watch` owner, whose alert thresholds decide
+whether it cannot wait for the month. Never pose as a customer, a
+supplier or a jobseeker to a rival. A reply goes into the next
+calendar for sign-off, never out as a reaction post.
+
 ## Failure modes
 
 - Treating a rival's visible likes as its performance.
