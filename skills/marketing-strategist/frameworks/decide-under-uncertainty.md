@@ -14,6 +14,7 @@ the result.
 - A go or no-go with chances: "Expected value over every state".
 - "What chance would make us indifferent": "Break-even chance".
 - A forecast the client will hold you to: "Sensitivity".
+- Which item first when one window closes: "Cost of delay".
 - An audience or conversion belief nobody has tested: "Test it".
 - A call that went wrong: "Post-mortem of a call".
 
@@ -63,6 +64,36 @@ is the one to test first; an input that cannot flip the decision is
 dropped from the page. A forecast is delivered as base with the range
 and the one input that decides it. Never present one scenario as a
 forecast.
+
+Ranked table (the part clients ask for): move every input by the
+same share, say 10 per cent, one at a time; write the change in the
+main output as a figure and a rank. The top two are tested first; one
+that cannot flip the decision is dropped. Show the rank with the
+base, low and high rows. [judgment]
+
+## Cost of delay: which item first when a window closes
+
+Use when the team can do one thing this quarter, or one item has an
+expiry date and the others can slip.
+
+1. For each item, value lost per week of delay: zero once a window
+   closes means the whole value is lost if it is missed; an item with
+   no window loses only its weekly value for the weeks it waits.
+2. List every expiry date and each item's last possible start date.
+3. Order by value lost if delayed over effort. Any item whose window
+   closes before the others' last start date goes first.
+4. Show the cost of delaying the item that can slip, as AED.
+
+Rule and reason: an item that can slip loses only its delay; an item
+that expires loses everything. The larger item is not first by size.
+
+Worked case (invented, Hayat Furnishings): a venue booking for a
+trade fair closes on 20 January, value AED 90,000 contribution, effort
+two weeks. A catalogue refresh is worth AED 150,000 over the year,
+effort five weeks, no window; late sales leak at AED 3,000 a week.
+Do the venue first: skipping it loses AED 90,000. Delaying the
+refresh by two weeks costs 2 x 3,000 = AED 6,000. Venue first, refresh
+starts after. [judgment on the weekly leak]
 
 ## Test it: an audience or conversion assumption
 

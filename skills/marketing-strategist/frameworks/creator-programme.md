@@ -125,9 +125,11 @@ contract template; the strategist lists what the programme needs and why.
 6. Exclusivity: category and period only (for example the same
    category for 30 days around the campaign). Wide exclusivity costs
    more; price it. Competitors named, not "similar brands".
-7. Approval rounds: one script or storyboard round and one cut round,
-   each with a two-working-day response, and a fee only if the brand
-   changes scope. A creator's voice is why they were booked; approve
+7. Approval: one free revision of agency-made work (4ea); a rework
+   or new direction is a change order, paid first. For a creator: one
+   script or storyboard check and one cut check, each with a
+   two-working-day response, and a fee only if the brand changes
+   scope. A creator's voice is why they were booked; approve
    claims and facts, not style.
 8. Deliverables and dates: format, length, language, number of
    Stories, post date window, and a clause that dates move with

@@ -17,7 +17,9 @@ yourself.
 ## How
 
 1. **Recruit** 8 to 12 recent buyers, plus two who considered and
-   chose another option.
+   chose another option. The client's team runs this; the agency
+   prepares the plan; no step waits for a person in the agency;
+   Arabic wording is checked by the automated read.
 2. **Interview the timeline** (25 minutes): first thought, trigger
    event, searching, shortlisting, the decision, first use. Ask
    what else they tried and what nearly stopped them.

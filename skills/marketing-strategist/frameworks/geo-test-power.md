@@ -13,6 +13,11 @@ the formulas in the measurement pack's test-statistics file back it.
 
 ## The design in five steps
 
+Leakage first: shoppers in the UAE cross emirate borders (live in
+Sharjah, shop in Dubai). Where leakage is likely, prefer a time-based
+on/off or a customer-level holdout over a geo split, and say so in
+the plan.
+
 1. **Pick the unit and the outcome.** A unit is an area where the
    media can be switched on or off (an emirate, a store catchment, a
    postcode cluster). The outcome is an absolute count or value
@@ -76,10 +81,26 @@ Read the whole 95 per cent range, never the centre.
   weeks once, then decide on the cheaper error".
 - Report the centre as a range of returns and of margin at stake.
 
+## Repeat test
+
+When a lift was seen and the client asks "was that real" or to run
+the test again:
+
+1. Pre-register the decision rule and the minimum detectable lift
+   before the repeat: "act if the 95 per cent range sits wholly above
+   break-even; stop date week 10".
+2. Compute power for the repeat from the first test's noise: use the
+   first test's observed weekly noise as sigma in the arithmetic above.
+   Worked: sigma 5 points, 6 areas a side, 10 weeks: SE 0.91; MDE
+   2.8 x 0.91 = 2.6 points; a lift of 2 points is not reliably seen.
+3. A repeat on the same areas is not independent: shared areas share
+   shocks. Use fresh areas or a different time window, and combine the
+   two reads by their ranges, not by votes. [judgment]
+
 ## Traps
 
-- Leakage: shoppers cross area borders; choose areas whose shoppers
-  rarely cross, or leave buffer areas out.
+- Leakage: see the top of "The design in five steps"; choose areas
+  whose shoppers rarely cross, or leave buffer areas out.
 - Pulling a week in on a good day: no peeking; read at the stop date.
 - Promotions and openings inside the window: freeze them, or mark the
   area out.
