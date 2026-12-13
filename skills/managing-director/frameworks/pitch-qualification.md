@@ -48,6 +48,12 @@ Use when pitching could cost an existing client A. The loss is the whole
 relationship, not a weighted loss. With p the chance the pitch is won:
 **p x gain = (1 - p) x full loss**, so p = full loss / (gain + full
 loss). Then the check: if p comes out above the real chance, decline.
+Name the event first. If p is the chance of the gain and A is lost
+otherwise, decline when the real chance of the gain is below p. If A is
+lost only when the pitch is won (a rival pitch), the break-even chance
+of losing A is gain / (gain + full loss); decline when the real chance
+of losing A is above it. Put gain and loss on one basis first (both
+annual, or both over the term).
 
 Worked (fictional): a car-rental pitch would add AED 300,000 of gross
 profit over its term; if lost, client A, a rival in the category, leaves,

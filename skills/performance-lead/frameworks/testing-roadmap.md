@@ -47,6 +47,39 @@ the stop-loss (the owner stops the test if cost per result worsens by more than
 40 per cent after the minimum spend) [judgment]; and the action for
 each outcome (roll out, iterate, abandon).
 
+## Default test plan for a new account
+
+Use when the account has no test history. One test at a time under 100
+conversions a month (Capacity rule). All figures here are [judgment].
+
+1. Weeks 0 to 1, a gate, not a test: every conversion path (form, call,
+   WhatsApp, booking) fires once and reaches the answering inbox.
+2. Weeks 1 to 4, test 1: the offer and landing page for the one service
+   that earns most. One change, one metric (qualified leads).
+3. Weeks 5 to 8, test 2: one creative angle, Arabic-led against
+   English-led by audience ([creative lever](creative-lever.md)).
+4. Weeks 9 to 12, test 3: a reversible switch-off of brand search for a
+   fixed window with a stop rule ([holdouts](
+   incrementality-and-holdouts.md)), only once tracking has held 8 weeks.
+
+Sample size per arm: about 16 x p x (1 - p) / d squared, where p is
+the baseline rate and d the smallest absolute lift worth acting on
+(roughly 80 per cent power at 5 per cent; the exact method is in
+[test statistics](../../measurement/test-statistics.md)). Example: p =
+5 per cent and a 30 per cent relative lift (d = 1.5 points) needs about
+3,400 visitors per arm. If traffic cannot reach it in 4 weeks, test a
+higher-rate step (click to form start) or a bolder change.
+
+Read-date rules, written before launch:
+- the read date is the day the sample is reached or day 28, whichever
+  is first; never earlier, never after a peek decides it;
+- the minimum is 14 days, so two full weekly cycles are inside;
+- a window that holds Ramadan, Eid, a public holiday or the summer
+  dip is declared in the plan, or moved ([UAE calendar](
+  ../../uae-market/calendar-moving.md));
+- no second change inside the window; if one lands, the read is
+  confounded ([redesign](incrementality-and-holdouts.md)).
+
 ## What to do with results
 
 - **Win:** roll out in steps and recheck after a conversion cycle;
