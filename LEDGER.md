@@ -4203,3 +4203,24 @@ The owner's words are in
 - **Lead's reading (technical)**: exam 2 runs one Sonnet sub-session
   per agent, 16 then 15 (the limit is 20 at once, 4fn). Exam 3 runs
   one loop per client case, all cases at once.
+
+### 4gg. The free revision is on us; the agency builds its own app pages (owner, 13 Dec)
+
+- **Owner**: the free revision is on the agency. The cost x 5 is what
+  covers it, so there is no revision line and still a good margin.
+  The agency must be smart and not end up in revisions. This replaces
+  the lead's ruling that booked the free revision as a cost line
+  (branch `claude/u-free-revision`, dropped).
+- **Owner**: the website and its domain exist. Pressing "MubinFlow
+  Marketing" there opens the app: sign-up for photographers and
+  videographers, sign-up for UGC creators, and the client dashboard.
+  Building that properly is the agency's real test; if it cannot, it
+  is weak. Clients will expect more than the cheap AI-built sites they
+  see in reels, at a fraction of the price.
+- **Lead's reading (technical)**: after the exams, the gate's live
+  test is the agency building those app pages as its first job (the
+  web developer leading, with design, copy, Arabic, the quality
+  reviewer's checks and the managing director's sign-off), marked
+  against top-tier sites, not against generic AI output. The lead's
+  build team wires them into the app. Nothing goes live under the
+  brand until the owner approves it.
