@@ -274,7 +274,10 @@ export function routerLines(id, shared) {
     ...wrap(`Read \`skills/${id}/SKILL.md\` to its last line, match the task's`
       + ' words to its Router lines, open the file that fits. Shared packs'
       + ' (`skills/<name>/SKILL.md`), open when the task touches them:'
-      + ` ${codes(shared)}.`, '')];
+      + ` ${codes(shared)}.`, ''), '',
+    ...wrap('Then open the playbook for this task type (the Router line'
+      + ' that names it) before any framework or checklist; frameworks'
+      + ' support a playbook, they do not replace it.', '')];
 }
 
 const HABITS = [
@@ -299,6 +302,29 @@ const HABITS = [
 export function habitLines() {
   return ['## House habits (full text: protocol section 3a)', '',
     ...HABITS.flatMap(([k, t]) => wrap(`${k}: ${t}`, '- '))];
+}
+
+const OWNER_RULES = [
+  'Price = the costing analyst\'s API cost sheet x 5, in AED. No margin'
+    + ' floor, discount, fee review or retention offer changes it. If a'
+    + ' brief gives other costs (people, hours), quote sheet x 5, name the'
+    + ' gap, raise it with the owners. [4ch, 4bh]',
+  'No cancellations; one free revision with clear, workable feedback; a'
+    + ' rework or new direction is a change order at sheet x 5, paid'
+    + ' first. [4ea]',
+  'No people in the loop: no step waits for a person, a native speaker or'
+    + ' a human reviewer. Arabic is checked by machine and by the model'
+    + ' reader panel; risky wording is avoided, not escalated. [4er, 4cx]',
+  'No claim of compliance, certification or regulator acceptance.'
+    + ' [house rule]',
+  'UAE only: work aimed at another country is outside scope; say so and'
+    + ' pass it to the account manager. [4fq]',
+];
+
+// The owner's standing rules, which every agent applies.
+export function ownerLines() {
+  return ['## Owner rules', '',
+    ...OWNER_RULES.flatMap((t) => wrap(t, '- '))];
 }
 
 // All of the section, as lines; `data` holds the parsed org files.

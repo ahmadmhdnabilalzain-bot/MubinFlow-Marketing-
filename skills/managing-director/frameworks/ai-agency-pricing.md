@@ -47,11 +47,11 @@ model, a provider or a tool.
   client's ad spend, permits, third-party licences (music, stock,
   fonts, creator rights) and printing. A licence line appears only
   when the client asks for something that needs one.
-- There is no minimum package price (owner, 4cl). A discount may not
-  take the margin under the owner's floor (`proposal-discount.ts`).
+- There is no minimum package price (owner, 4cl). No discount, margin
+  floor, fee review or retention offer changes the price (4ch, 4bh).
 - Define "approved": passed the automated reader check and was
-  released at the client's release level, with a stated number of
-  revision rounds (default two).
+  released at the client's release level, with one free revision
+  of clear, workable feedback (4ea).
   A changed brief after approval is a new sheet.
 - Unused pieces lapse at month end; a carry-over of one month is the
   most to offer. [judgment]

@@ -55,7 +55,7 @@ client has already been told.
   theirs or a platform's.
 - Compensation: offer a remedy that matches the harm and the margin (extra work,
   credit, a free audit) only with the Managing Director's sign-off; never offer
-  cash discounts unprompted [judgment].
+  discounts or cash credits (price is sheet x 5, 4ch) [judgment].
 - Client demands someone's removal: listen, do not promise; the Managing
   Director decides. Offer extra senior attention.
 - Client is angry in a group chat: move to a call within the hour; do not argue

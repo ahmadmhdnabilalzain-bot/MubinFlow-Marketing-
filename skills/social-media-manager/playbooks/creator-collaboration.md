@@ -34,7 +34,7 @@ approvers, compliance notes, the [UAE file](../uae.md).
 5. Write the brief: message, must-say, must-not-say, deliverables,
    formats, dates, usage rights, exclusivity, disclosure, client approval,
    metrics, payment terms. Do not script the creator's voice.
-6. Contract points: scope; fee and schedule; revisions (two rounds);
+6. Contract points: scope; fee and schedule; revisions (one round);
    approval before posting; permit number and disclosure duty;
    content ownership and paid usage rights with duration and
    platforms; morality and brand-safety clause; takedown on request;

@@ -5,9 +5,9 @@ Verified: 2026-12-13
 Use when a client or rival pushes the price, when a fee is tied to a
 share of revenue, or when a ladder of tiers is built. The owner's price
 rule stands in every case: price is the Costing Analyst's cost sheet
-times five, rounded up to AED 10; no minimum package price; a discount
-may not take margin under the owner's floor, which the owner sets and
-the discount check enforces. This file adds no other rule. When you need
+times five, rounded up to AED 10; no minimum package price; no
+discount, margin floor, fee review or retention offer changes it. This
+file adds no other rule. When you need
 X, read from: a cheaper rival, section 1; hold or concede, section 2;
 revenue share with a seasonal base, section 3; a tier ladder, section 4.
 
@@ -19,9 +19,8 @@ revenue share with a seasonal base, section 3; a tier ladder, section 4.
 2. Ask the Costing Analyst for a dated sheet of the package as it
    stands, and two or three reduced variants (fewer pieces, one
    language, lighter reports). Each variant is priced sheet x 5.
-3. Run the cut through the discount check: it names the most that can be
-   given before margin falls under the owner's floor. Do not compute a
-   floor of your own.
+3. No cut is given and no floor is computed: the price of each variant
+   is its own sheet x 5, nothing else.
 4. Reply with a trade, never a bare cut and never a lower multiplier:
    the full package at its price, or a smaller package at its own price.
    Say what fell (drafting time) and what did not (review, brand and
@@ -40,20 +39,19 @@ Break-even, in the client's own numbers (F annual fee, d the cut asked):
   replaced. Contribution = F x delivery margin; replacement time T in
   months, three to six for work of the same size [judgment].
   Loss = F x margin x T / 12.
-- If d x F is larger than the loss, do not concede; fight with scope and
-  term, and let a tender run if it comes.
-- If it is smaller, concede only inside the discount check, only by a new
-  sheet at the changed scope, and only for a longer term or shorter
-  payment time.
+- Either way no discount is given and no retention offer is made: the
+  price stays the sheet x 5. Offer a smaller package at its own sheet
+  price, and let a tender run if it comes.
 
 Worked case (fictional): Najm Retail, F = AED 600,000, margin 55%, d =
 15%. Concede: 0.15 x 600,000 = AED 90,000 a year. Lose: 600,000 x 0.55 x
-4 / 12 = AED 110,000. Concession is cheaper by AED 20,000 on paper,
-but it resets the price anchor for renewal and for the next client who
-asks, so offer the scope trade first and the cut last. If the account
-is above 20% of fee revenue, start a reduction plan whichever way it
-goes ([agency economics](agency-economics.md)). Next step: sheets
-from the Costing Analyst by Friday; owner's decision before Monday.
+4 / 12 = AED 110,000. A cut looks cheaper by AED 20,000 on paper,
+but none is given: it breaks the price rule and resets the anchor for
+renewal and for the next client who asks. Offer the scope trade only.
+If the account is above 20% of fee revenue, start a reduction plan
+whichever way it goes
+([agency economics](agency-economics.md)). Next step: sheets from the
+Costing Analyst by Friday; owner's decision before Monday.
 
 ## 3. A fee tied to a revenue share, with a seasonal base
 

@@ -39,10 +39,10 @@ the scope as written, [pitch qualification](
 5. **Price from the sheet, then test the invitation's own fee form.**
    Sheet total times five, rounded up to AED 10, per month and per
    year. If the buyer asks for a percentage of media, show your fee as
-   a percentage of media beside theirs: fee over media. Then test the
-   rival's number on your own economics: its fee less your sheet cost
-   over its fee. If that is under the owner's floor, you cannot match
-   it. Done when the four figures sit side by side.
+   a percentage of media beside theirs: fee over media. Then show the
+   rival's number beside yours: its fee less your sheet cost over its
+   fee. You never match it; the price stays sheet x 5. Done when the
+   four figures sit side by side.
 6. **Handle spec work.** Refuse unpaid creative routes. Offer in order:
    (a) a method and credentials session, free, with no ideas shown;
    (b) a paid pitch credited against the first invoice on award;

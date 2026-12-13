@@ -36,8 +36,7 @@ else. Next step: corrected sheets by Friday.
    and price.
 2. Show the arithmetic the Managing Director needs: at x 5 the margin on
    the sheet is 80% of price. A cut of 35% leaves 1 - 1 / (5 x 0.65) =
-   69% on the sheet. That is arithmetic only; whether a cut is allowed is
-   the discount check's answer, not yours.
+   69% on the sheet. That is arithmetic only; no cut is given (4ch).
 3. Name what each variant removes (pieces, a language, film length,
    reports), so the reply can say what the lower price buys.
 4. Done when the variants are dated and the list of what each removes is

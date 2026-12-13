@@ -137,7 +137,7 @@ Frameworks:
 - [Price ladder and cuts](frameworks/price-ladder-and-cuts.md): read when
   tiers are built or a client or rival asks for a lower price.
 - [Price rule and discount floor](frameworks/price-rule-and-discount-floor.md):
-  read for cost x 5 against the owner's discount floor, and margin.
+  read for cost x 5 with no discount or floor, and margin.
 - [Client price and VAT](frameworks/client-price-and-vat.md): read for
   tiers, the month and 5% VAT.
 - [Media rates](frameworks/media-rates.md): read to plan reach from a
