@@ -25,6 +25,10 @@ the accent.
   reader, back-translation) reads the transcript and all three must
   pass. A disagreement goes back for a rewrite at most twice, then the
   piece is refused. Risky Arabic is avoided, not escalated.
+- The reader panel is a run of model readers (editor, Gulf reader,
+  back-translation): never a recruited or paid panel and never a
+  person; its limit is that it can miss dialect nuance, so risky
+  wording is avoided and the risk is written down.
 
 - Gemini (the current Pro model, through the Gemini relay) listens to
   the audio and returns a transcript and an accent rating for the

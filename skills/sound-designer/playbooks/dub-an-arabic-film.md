@@ -69,6 +69,20 @@ cast, timing table, lip-sync grade per line, mix, rights line.
     the pointer: subtitles and on-screen text for the Arabic version
     are the editor's, read against your final timings.
 
+## Who signs
+
+| Item | Signs |
+|---|---|
+| Script | client and `arabic-editor` |
+| Voice | `creative-director` and client |
+| Final mix | `creative-director` with the `arabic-editor` |
+| Finished film | `quality-reviewer` reads it (a read, not a sign-off) |
+
+The creative director's sign-off on voice and mix is never omitted: the
+Director owns the brand's sound [judgment] (see Escalate in
+[SKILL.md](../SKILL.md)). Stems follow [stems and
+hand-off](stems-and-hand-off.md).
+
 ## Sign-off chain for a dubbed film
 
 The `sound-pass` has no signer: you never sign off your own work.

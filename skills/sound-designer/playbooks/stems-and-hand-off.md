@@ -26,6 +26,12 @@ Read when naming, referencing and handing over stems.
 7. For a language version: the voice stem changes, the others do not;
    say which stems are common.
 
+## Sign-offs
+
+For a dub, who signs script, voice and final mix is the
+[Who signs](dub-an-arabic-film.md#who-signs) table; the creative
+director signs voice and mix.
+
 ## Decision points
 
 - A stem with a lip-sync need: ask the editor to place it; you give the

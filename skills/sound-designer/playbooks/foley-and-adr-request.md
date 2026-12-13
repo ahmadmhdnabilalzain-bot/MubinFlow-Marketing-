@@ -21,7 +21,9 @@ returned files.
    event, 0.5 to 30 s, checked for music or voice sneaking in. [S6]
 3. Recorded foley: when the sound is the story (a pour, a crunch, a
    fabric rub on a hero shot) or a face is on camera and the sound
-   must match the lips and hands exactly. Record by a person.
+   must match the lips and hands exactly. Recorded by the performer
+   the plan names as a supplier; that is the supplier's job and
+   nothing waits for a person's judgment.
 4. ADR: a spoken line on camera that is unusable (noise, clipping,
    wrong word, an on-set wind gust). Re-record only if the
    [dialogue repair](repair-dialogue.md) fails.
