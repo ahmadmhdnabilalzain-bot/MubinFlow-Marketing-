@@ -55,8 +55,14 @@ the estimate from the host. Standards: `frameworks/studio-standards.md`.
    row and the loudest moment is named.
 7. Choose the look: format, lens family, light ratio and colour
    temperature, once (`frameworks/format-and-look.md`). Cinema
-   frames: Flat 1.85:1 or Scope 2.39:1 [S4]; 24 fps [S4][S11]. Done
-   when every shot row shows the look block's values.
+   frames: Flat 1.85:1 or Scope 2.39:1 [S4]; 24 fps [S4][S11]. The
+   plan carries one chosen format, the reason, one named signer (the
+   `creative-director`) and a date. An undecided format is a decision
+   with a default, never a pending row. Choose the format the exhibitor
+   and the footage both support; if unknown, plan Flat and name the cost
+   of Scope (a 2.39:1 frame is cut from 16:9: 74 per cent of the
+   pixels [judgment]). Versions follow the choice. Done when every shot
+   row shows the look block's values and the signed choice is dated.
 8. Assign a route to each shot: generate, film, composite. Faces,
    lettering and logos are not left to a model
    (`generation-specialist`, `fault-catalogue.md`). Done when no row
@@ -66,8 +72,10 @@ the estimate from the host. Standards: `frameworks/studio-standards.md`.
    hero shots at a 0.9 first-pass aim is four takes). Each step has
    two attempts at most; the piece never passes twice its estimate.
    Done when the sum of declared steps equals the estimate.
-10. Plan the versions from the master: see the table below. Done when
-    each version has a length, a ratio, a language and a destination.
+10. Plan the versions from the master: see the table below. Markets:
+    UAE only; foreign rows are removed, not priced, and the version
+    count is UAE-only. Done when each version has a length, a ratio,
+    a language and a destination.
 11. Plan the band card: the plan leaves a 3 s slot for the card the
     distributor attaches. Its wording is the issuer's [S3]; the plan
     never writes "approved" on a card it did not receive. Done when

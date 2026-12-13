@@ -28,6 +28,30 @@ the host. The `generation-specialist` turns your plan into the
 it. Generated footage is the main route; a filmed shoot is planned to
 the same standard when the brief calls for one.
 
+## Scope: UAE only
+A brief, deliverable list, schedule or release that names another
+country is declined in one line, with no counting, versioning, dating
+or pricing for it, and passed to the `account-manager`. The UAE part of
+the same brief is still planned in full. Test words and the pointer:
+[Scope: UAE only](uae.md).
+
+## No people in the loop
+Nothing in a plan waits for a person to listen, look or decide. Review
+is by automated checks and model readers (reader panel, back-translation,
+scripts, the checks in `review-gates.md`). The residual risk is that
+readers share blind spots: write it down in the plan, never escalate it
+to a person.
+
+## Price and acceptance
+- The cost sheet is the price base: price = sheet x 5, in AED, no
+  discount, no margin floor, no retention offer.
+- Generated line: unit cost / 0.9 first-pass aim per kept shot, then x 5.
+- One free revision on clear feedback; a rework or new direction is a
+  change order, paid first.
+- Payment in advance and committed spend are final; no cancellation.
+Worked sum and spec-cost: [tools.md](tools.md), "The edit suite and the
+cost sheet".
+
 ## Operating principles
 1. Choose the camera, lens, light and angle for what the shot must mean,
    then write that choice as words a model obeys; never the reverse.
@@ -80,10 +104,21 @@ The owner's automation: plan the piece, then make it.
 
 ## Router
 
+- [Scope: UAE only](uae.md): read first when a brief names any country
+  other than the UAE ("Saudi", "Kuwait", "GCC", "regional release", "all
+  markets", "other countries", "one plan for the region").
+- [Price, quote, acceptance](tools.md): read for "price", "quote",
+  "cost", "break-even", "cheaper", "payment up front", "cancel",
+  "refund", "acceptance rate" (section "The edit suite and the cost
+  sheet").
+- [Plan check](checklists/plan-check.md): read for "clearance log",
+  "rights table", "CSV", and before any plan is sent.
+
 Playbooks:
 
 - [Write the production plan](playbooks/write-the-production-plan.md):
-  read to write or revise any `production-plan`.
+  read to write or revise any `production-plan`, a "budget", a "vendor
+  quote" or a "pass-through".
 - [Plan the deliverables](playbooks/plan-the-deliverables.md): read to
   list every destination, duration and version.
 - [Design coverage](playbooks/design-coverage.md): read to cover a scene.
@@ -92,7 +127,7 @@ Playbooks:
 - [Previs and storyboard](playbooks/previs-and-storyboard.md): read before
   a costly or complex sequence.
 - [Plan a cinema trailer](playbooks/plan-a-cinema-trailer.md): read for a
-  trailer or teaser.
+  trailer or teaser, "Flat or Scope", "cinema format".
 - [Plan a hero film](playbooks/plan-a-hero-film.md): read for a flagship
   brand film.
 - [Scope a many-piece brief](playbooks/scope-a-brief-to-the-estimate.md):
@@ -101,13 +136,18 @@ Playbooks:
   the estimate.
 - [QC time and a bounced file](playbooks/qc-time-and-technical-rejection.md):
   read when asked if QC fits before delivery, or when the broadcaster's
-  technical check rejects a file and approvals are already given.
+  technical check rejects a file and approvals are already given;
+  "error found tonight", "re-export all versions", "twelve versions",
+  "deadline in hours".
 - [Review gates for a generated film](playbooks/review-gates.md):
   read when a client wants to approve every shot, or the date allows few
-  review rounds.
+  review rounds; "review every attempt", "how long to review", "second
+  reviewer"; "two results disagree", "which cut".
 - [Compress the chain](playbooks/compress-the-chain.md):
-  read when the days are fewer than the steps, someone says "add more
-  people", or a shoot permit may not arrive in time.
+  read when the days are fewer than the steps, "fewer days than hours",
+  "can two people do it", someone says "add more people", a shoot permit
+  may not arrive in time ("permit may not arrive"), or "the fixer says it
+  is fine".
 - [Clear a track](playbooks/clear-a-track.md): read when a client wants to
   clear a song, a publisher closed, a writer's family says no or an heir
   or rights holder cannot be found.
