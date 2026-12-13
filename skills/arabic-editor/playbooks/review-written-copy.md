@@ -23,6 +23,13 @@ when the piece carries Arabic.
    clause by clause, count tells by kind, sentences over 25 words and
    connectors per 100 words (machine-and-translated-arabic framework).
    Done when every counted place has a finding or a reason.
+2a. **Fresh-write test.** For promotional lines that read fluent but
+   translated, hide the English, write the line fresh from a gloss,
+   compare clause by clause, check the copied intensifier and the
+   copied purpose clause, and run `scripts/translated-tells.mjs`
+   (machine-and-translated framework, "Fresh-write test"). Done when
+   the script's count is reported and every difference is a finding
+   or a noted taste.
 3. **Check the sheet.** Every name, term, number, price, date and unit
    against its entry. Done when each is ticked or is a finding.
 4. **Check register and address** against the sheet. Done when one
@@ -32,13 +39,23 @@ when the piece carries Arabic.
    Done when each line is read for each of the seven items.
 6. **Proof the marks and direction**: punctuation, digits, lines that
    mix directions. Done when the first and last strong character of
-   every line is checked.
+   every line is checked. A mark beside a Latin code: see "Marks
+   beside a Latin code"; an isolate in a client string: see
+   "Isolates in client strings" (mixed-direction framework).
 7. **Check claims and sector words** (sector framework; religious and
    cultural framework). Done when every claim in Arabic is matched to
    its English or its proof, or is a finding. A claim with no proof
    (a guarantee, a "best", a result) is held out of the line, level 2;
    it is never kept with a note. Ask the client for the source (the
-   terms, the rate card) through the account manager.
+   terms, the rate card) through the account manager. A blessing
+   beside a price, a debt or a deadline: do not change it; follow
+   "Who decides the tone" (religious framework).
+7a. **Estimate words.** In app strings, "within" and "up to" before a
+   live estimate read as a promise. Reword to the estimate ("about",
+   "usually"), or keep the bound and state who honours it. The string
+   spec says whether isolates are stored in the string or applied at
+   render. Done when each estimate string has one of the two fixes and
+   the spec's isolate rule is named.
 8. **Rank and write.** One finding per issue in the shape of the
    severity framework. Done when every finding has a level, a fix
    and its evidence.
@@ -88,6 +105,17 @@ note: "Re-check: (1) the price once confirmed; (2) the opening hours,
 not yet sent; (3) the changed lines and their neighbours. Client
 question: please send the returns terms that back the money-back line;
 until then it stays out. Result: pass with fixes on changed lines."
+
+Worked example for 7a (Jisr Courier, fictional app string). Draft:
+"يصلك طلبك خلال 30 دقيقة" (your order reaches you within 30 minutes),
+shown beside a live map estimate. "Within" promises 30 minutes, and
+the estimate moves with traffic. Fix one: "يصلك طلبك خلال حوالي 30
+دقيقة" ("about"). Fix two, keeping the bound: "نوصل خلال 30 دقيقة،
+وإن تأخرنا فالتوصيل مجاني" with the client naming who honours it.
+Neither is picked here: the client chooses through the account
+manager. The string spec says whether the handle in the string
+"تتبّع الطلب على @jisr_courier" stores isolates or has them applied
+at render; the note names which.
 
 ## Quality gate
 

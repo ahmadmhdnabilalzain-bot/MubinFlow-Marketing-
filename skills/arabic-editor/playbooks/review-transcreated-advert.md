@@ -22,6 +22,10 @@ adapted from an English advert, in a `copy-deliverable` or a
    label fits what it does.
 2. **Run the equivalence review** (bilingual playbook) on the assets
    that must match: offer, number, qualifier, call to action.
+2a. **Fresh-write test.** For an Arabic line that reads translated
+   though it is grammatical, run the fresh-write test (machine-and-
+   translated framework, "Fresh-write test"). Done when the count from
+   `scripts/translated-tells.mjs` is on the note.
 3. **Check the limits.** Count Arabic characters against the limit;
    Arabic can run longer or shorter than the English string. [S10] A
    headline cut to fit may lose its verb: read it again after cutting.

@@ -112,6 +112,11 @@ shared phone number settles it.
 - Email merge fields: the greeting uses a given-name field the client
   holds, never a split of the full name; if none exists, greet with
   the full name or a neutral greeting.
+- Joining characters: a name on the sheet holds no tatweel U+0640 and
+  no ZWJ or ZWNJ unless the sheet says so; a layout that stretches
+  names does it by justification, never in the string. Scan with
+  `scripts/joining-scan.mjs` ([punctuation](punctuation-and-marks.md),
+  "Joining and stretching").
 - In a voice script, the name carries a mark where it can be read two
   ways, and the transliteration the voice reads is confirmed by a
   person; the agent cannot hear it.

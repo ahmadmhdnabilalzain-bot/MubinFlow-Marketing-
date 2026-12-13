@@ -137,10 +137,16 @@ Playbooks:
   figures first.
 - [Written copy](playbooks/review-written-copy.md):
   read when reviewing captions, adverts; a caption has a guarantee;
-  a hand-off note is asked for.
+  a hand-off note is asked for. Then by task: a fluent line that
+  reads translated (step 2a, then Machine); a blessing beside a price
+  or a debt (step 7, then Religious); app strings, estimates (step 7a);
+  a mark beside a code or an isolate in a client string (step 6, then
+  Mixed).
 - [Bilingual](playbooks/review-bilingual-equivalence.md):
-  read when two languages must match.
-- [Titles](playbooks/review-titles-and-graphics.md): read Arabic is on screen.
+  read when two languages must match; a rate in two languages
+  (steps 4a and 8, with both yearly figures).
+- [Titles](playbooks/review-titles-and-graphics.md): read Arabic is on
+  screen; a layout asks for stretched names (step 5a, then Marks).
 - [Lettering in motion](playbooks/review-lettering-and-subtitles-in-motion.md):
   read when Arabic moves or is subtitled.
 - [Voice script](playbooks/review-voice-script.md): read before speech is made.
@@ -165,26 +171,31 @@ Playbooks:
 Frameworks:
 - [Registers](frameworks/registers.md): read when setting the register.
 - [Machine](frameworks/machine-and-translated-arabic.md):
-  read when it reads as translated.
+  read when it reads as translated; fluent but translated (the
+  Fresh-write test).
 - [Machine-made](frameworks/machine-made-phrasing.md):
   read when fluent copy is empty or stock.
 - [Spelling](frameworks/spelling-agreement-grammar.md):
   read when proofing a line.
 - [Diacritics](frameworks/diacritics.md): read when a word reads two ways
-  and you must choose a mark or a rewording.
+  and you must choose a mark or a rewording; strip, normalise marks in
+  data.
 - [Samples and panels](frameworks/samples-and-panels.md): read when only
   part of a set was checked, or a few readers voted.
 - [Numerals](frameworks/numerals-dates-currency.md):
   read when numbers, dates, units.
-- [Mixed](frameworks/mixed-direction-lines.md): read when Arabic holds Latin.
+- [Mixed](frameworks/mixed-direction-lines.md): read when Arabic holds
+  Latin; an Arabic query sign or mark beside a reference code; isolates
+  in client strings.
 - [Names](frameworks/transliteration-of-names.md):
   read when a name crosses scripts or is cleaned for a greeting or a match.
 - [Address](frameworks/gender-and-address.md):
   read when a line speaks to a reader.
 - [Religious](frameworks/religious-and-cultural-phrases.md):
-  read when a blessing appears.
+  read when a blessing appears; a blessing beside a price.
 - [Sectors](frameworks/sector-vocabulary.md): read when health, finance, food.
-- [Marks](frameworks/punctuation-and-marks.md): read when marks look wrong.
+- [Marks](frameworks/punctuation-and-marks.md): read when marks look
+  wrong; joining, kashida, tatweel, ZWJ, ZWNJ.
 - [Ear](frameworks/writing-for-the-ear.md): read when text will be spoken.
 - [Verse](frameworks/verse-and-poetry.md): read when a line of verse appears.
 - [Severity](frameworks/severity-ranking.md): read when writing a finding.
