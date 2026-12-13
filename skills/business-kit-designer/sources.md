@@ -463,6 +463,8 @@ those opened again for this pack are listed.
 - supports: FOGRA51 PSO Coated v3 is first printing condition for ISO
   12647-2:2013 paper type PC 1; FOGRA39 ISO Coated v2 is the 2009
   profile (excerpt)
+  a coated profile version with maximum total ink 300 per cent
+  exists, for flexibility across sheet-fed and web
 
 ## S5204
 - title: Characterisation data for relevant printing conditions
@@ -485,6 +487,8 @@ those opened again for this pack are listed.
 - supports: when the printer names none use FOGRA51 for coated and
   FOGRA52 for uncoated; if the printer's site names ISO Coated v2 use
   FOGRA39; FOGRA51 and 52 date from May 2015
+  maximum ink runs from 330 per cent (ISO Coated v2) to 220 per cent
+  (newspaper profile)
 
 ## S5206
 - title: ID card size, layout and artwork: CR80 templates
