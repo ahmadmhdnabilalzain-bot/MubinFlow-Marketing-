@@ -30,7 +30,8 @@ and label the list "one reviewer" [S101].
 7. Convert each to a hypothesis or a defect: a defect (broken link,
    unreadable contrast) ships; a preference goes to the backlog with
    an ICE score and its grade ([backlog](hypotheses-and-backlog.md)).
-8. Pair with research: test the top five with users
+8. Pair with research: test the top five with task-visitor runs (no
+   recruiting)
    ([usability tests](usability-tests-and-interviews.md)).
 
 ## What to look at first on a UAE page

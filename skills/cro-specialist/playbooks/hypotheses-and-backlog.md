@@ -12,6 +12,7 @@ Example: "Because 62% of mobile form starts abandon at field 8 (A) and
 recordings show phone-number errors (B), accepting any number format
 for mobile visitors will raise form completion from 24% to 30%
 because it removes a blocking error."
+Task words: "write the hypothesis", "backlog from these findings".
 
 ## Inputs
 
@@ -73,6 +74,63 @@ Worked cases with the fixture figures:
 
 Use the result in the impact score: an item that adds AED 2,000 a month
 and costs a day outranks one that adds AED 300 and costs a week.
+
+## Fill every slot from the data you hold
+
+The format's example shows the shape; copy the shape, never the
+numbers or the blanks. Before writing, open the data the task gave or
+the client holds, and fill all five slots:
+
+1. Evidence: the finding, its grade and its source (table, recording
+   set, note, with the date range).
+2. Segment: who it applies to (device, language, source), taken from
+   the data, not guessed.
+3. Metric: the one primary metric, by its exact event name.
+4. Expected size, with its basis: the client's own data on a similar
+   change, else a modest stated assumption (say "assumed"). Give the
+   number and the AED value ([valuing a change](#valuing-a-change-in-aed)).
+5. Mechanism: why the change should move the metric, in one sentence.
+
+A slot with no data reads "Not known: how it will be found, by when".
+A hypothesis with an empty slot, a bracket or a placeholder is not
+finished and is not scored or sent for sign-off.
+
+Worked case (fictional): a car-detailing booking form, 28 days,
+1,840 form starts, 843 submitted (45.8%). Field-level table from the
+client's analytics:
+
+| Field | Reached | Left here |
+|---|---|---|
+| Name | 1,840 | 66 |
+| Mobile number | 1,774 | 142 |
+| Email | 1,632 | 98 |
+| Preferred date (calendar) | 1,534 | 521 |
+| Time slot | 1,013 | 130 |
+| Notes (optional) | 883 | 40 |
+
+Value of a booking: 80% attend x AED 140 contribution = AED 112
+(client's figures).
+
+- H1. Because 521 of 1,534 who reach the date field leave (34%, grade
+  A: client analytics, 28 days), showing the next seven open dates as
+  buttons above the calendar, for all form starts, will raise
+  `booking_submit` completion from 45.8% to about 51.7%, because the
+  visitor sees an open date without opening a calendar. Size basis:
+  assumed one in four leavers stays (130), 83% of those who pass the
+  date field submit (843 of 1,013), so about 108 more bookings, about
+  AED 12,100 a month.
+- H2. Because 142 of 1,774 leave at the mobile number (8%, grade A),
+  accepting any number format for all starts will raise completion by
+  about 1.6 points (assumed: one in four of the leavers stays, about 35
+  extra, 83% submit, so about 29 bookings, about AED 3,250 a month).
+  Mechanism: it removes a blocking format error. Evidence of the error
+  itself: Not known: read 20 recordings of that step, by Thursday.
+- H3. Because 130 of 1,013 leave at the time slot (13%, grade A), saying
+  "we confirm by WhatsApp" beside the slot for all starts will raise
+  completion by about 1.5 points (assumed: one in four stays, 33,
+  83% submit, about 27 bookings, about AED 3,000 a month), because it
+  removes the fear of a wrong slot. Cause: Not known: check the exit
+  survey answers on that step, by next Wednesday.
 
 ## Decision points
 

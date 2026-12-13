@@ -32,12 +32,28 @@ copywriter, graphic-designer and ppc-specialist.
 - "Instagram link, then WhatsApp", "which channel were the chats",
   "calls unanswered", "label the chats": [chats and answered rate](
   frameworks/chat-attribution-and-answered-rate.md).
+- "run a usability test", "interview customers", "who do we
+  recruit": [usability tests](playbooks/usability-tests-and-interviews.md);
+  no recruiting, blind task-visitor runs and existing notes.
+- "the test was flat, run it again", "pool the two runs", "extend the
+  test": [test statistics](frameworks/test-statistics.md), step 3b.
+- "write the hypothesis", "backlog from these findings": [backlog](
+  playbooks/hypotheses-and-backlog.md); every slot filled.
+- "how much is slow costing us", "price the delay": [page speed](
+  frameworks/page-speed-and-mobile.md), pricing a speed penalty.
+- "write the spec for the developer", "hand-off to build": [landing
+  page spec](playbooks/landing-page-spec.md), cold-build read.
+- "visitors from other countries", "segments by country", "a plan for
+  another market": [UAE specifics](uae.md) scope test first.
 - "150 visits a month, can we A/B test": [low-traffic pages](
   playbooks/low-traffic-pages.md); sizing in the measurement pack's
   [small-sample decisions](../measurement/small-sample-decisions.md).
 
 ## Operating principles
 
+0. UAE only: for visitors from other countries, segments by country
+   or a plan for another market, run the scope test in
+   [uae.md](uae.md) first: one line, no figures, pass it on.
 1. Count the right conversion first; fix counting before changing
    pages ([conversion counting](frameworks/conversion-counting.md)).
 2. Diagnose before prescribing: cite this client's data or research,
@@ -116,7 +132,8 @@ Playbooks:
 - [Personalisation](playbooks/small-scale-personalisation.md): read first.
 - [Assess from outside](playbooks/assess-from-outside.md): read with no access.
 - [Usability tests](playbooks/usability-tests-and-interviews.md): read to
-  run tests, interviews, exit surveys.
+  plan research with no recruiting: blind task visitors, existing
+  notes, exit surveys.
 - [Heuristic review](playbooks/heuristic-evaluation.md): read for an
   expert review with no traffic.
 - [Wireframes](playbooks/wireframe-and-component-rules.md): read to

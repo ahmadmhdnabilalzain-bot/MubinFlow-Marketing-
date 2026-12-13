@@ -26,6 +26,7 @@ item passes or fails on evidence; record the evidence beside it.
 - [ ] Each finding has an evidence grade and impact, confidence and
       cost scores with reasons.
 - [ ] The five-line verdict names the top three changes.
+- [ ] Every hypothesis has all five slots filled.
 - [ ] Things that work are listed so they are not broken.
 
 ## `experiment-plan`
@@ -49,3 +50,5 @@ item passes or fails on evidence; record the evidence beside it.
       are copied from the `measurement-plan` by its names.
 - [ ] Prices are shown with VAT where consumers see them.
 - [ ] A first test or the reason it cannot be tested is stated.
+- [ ] Cold-build: a fresh reader holding only the spec listed no
+      blocking question; the count is in the header.
