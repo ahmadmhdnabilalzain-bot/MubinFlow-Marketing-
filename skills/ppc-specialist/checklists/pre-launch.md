@@ -15,8 +15,12 @@ attach the evidence to the `campaign-build`. One fail means no launch.
 ## Account (Meta)
 
 - [ ] The client's business portfolio owns the ad account, Page and
-      pixel; the agency holds partner access with named tasks only.
-- [ ] Roles: client owner Admin; agency Advertiser; finance Analyst.
+      pixel. The client pressed Connect and said yes; no partner add,
+      admin invite or shared login was asked of the client.
+- [ ] Ad spend is on the client's own ad account and card.
+- [ ] The campaigns package only: the profile and its settings were
+      checked and set, and the client's aim, post or reel, and
+      destination (booking link or WhatsApp from intake) are written.
 - [ ] Two-factor sign-in is on for everyone with ad access.
 - [ ] Domain verified, or a reason for skipping is written.
 - [ ] Account spending limit set to the monthly cap plus 10%; reset

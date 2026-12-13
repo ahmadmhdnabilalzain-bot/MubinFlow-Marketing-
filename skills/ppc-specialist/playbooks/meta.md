@@ -10,6 +10,17 @@ The plan includes Meta for lead generation, sales or reach.
 `research-dossier`, `landing-page-build`, `qa-report`, pixel and
 Conversions API status, customer list.
 
+## Campaigns package: how the work runs
+
+The client connected its accounts with one click and keeps ad spend
+on its own ad account. First check the profile and its settings and
+fix what is wrong. Then ask the client whether it has something in
+mind to promote; if not, choose the post or reel to boost, the
+campaign's aim and where people go: the booking link or WhatsApp the
+client chose at intake. Never answer DMs or WhatsApp. Reply to
+comments only if the client said yes, within the details it
+confirmed. Record engagement before the first campaign and after.
+
 ## Steps
 
 0. Foundations: ownership, roles, two-factor sign-in, domain, payment and

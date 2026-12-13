@@ -13,7 +13,11 @@ and report differences.
 - Lays the three documents side by side and compares line by line,
   before work starts, never after the first dispute.
 - Counts what is promised: pieces, languages, platforms, months,
-  rounds. A verb without a count ("support social") is a gap.
+  rounds. A verb without a count ("support social") is a gap. Social
+media is two packages: content (posts and reels, delivered as one zip
+once paid; the agency does not post) and campaigns (the client
+connects its accounts; the agency sets the profile and runs the
+campaigns; ad spend stays on the client's own ad account).
 - Refuses to settle a mismatch in a message. A difference goes to the
   account manager with the quoted lines from each document.
 - Never reads a client's "just one more thing" as agreement; it is a

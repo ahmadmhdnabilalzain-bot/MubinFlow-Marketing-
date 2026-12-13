@@ -6,10 +6,16 @@ reports a screen that does not match.
 
 ## The rules that apply everywhere
 
-1. The client entity owns every asset. The agency is a partner or a
-   named user, never the owner.
-2. Request the least level that does the job, and write the reason in
-   the `access-checklist`.
+0. **One click.** Every access starts as a Connect button in the app.
+   The client is sent to the platform's own consent page, presses yes
+   and picks the assets (for Meta: the Page, the Instagram account and,
+   for campaigns, the ad account). The client is never asked to add a
+   partner, invite an admin, open Business Manager, change a setting
+   or share a login. Content-package clients get no access step.
+1. The client entity owns every asset. The agency acts only on what
+   the client's yes on the consent page allows, never as the owner.
+2. Ask for the least the job needs, and write the reason in the
+   `access-checklist`.
 3. Use the platform's own sharing screen. Never ask for or accept a
    password, code or recovery detail: delegation to named users is the
    rule, and a shared login hides who changed what [judgment].
@@ -23,18 +29,21 @@ reports a screen that does not match.
 
 ## Per platform
 
-Meta (business portfolio)
-- Only a person with full control of the portfolio can share assets
-  with a partner; the agency needs its own portfolio and gives its ID
-  [S1]. Path: Business Suite, Settings, Users, Partners, Add [S1].
-- Levels: full control (manages everything, cannot share onward) or
-  partial access (named tasks such as creating content or managing
-  ads) [S1]. Ask for partial access to the page, ad account and
-  dataset; ask for full control only where a task cannot be done
-  otherwise [judgment].
-- Only the owner of an asset can share it onward [S1]. If the client
-  has no portfolio, they create it; the agency never creates assets
-  inside its own portfolio for the client.
+Meta (campaigns package only)
+- The client presses Connect, signs in on Meta's own consent page,
+  says yes and picks the Page, the Instagram account and the ad
+  account. Nothing else is asked: no partner, no admin invite, no
+  Business Manager, no shared login.
+- What the client needs first: a Meta business portfolio, a Page, and
+  a card on the ad account. Where one is missing the app links the
+  client straight to that one Meta screen; the agency does not create
+  it for them.
+- Ask for the consent to cover only what the campaigns need: posts
+  and reels, comments, insights, and the ad account. The client can
+  withdraw it on Meta at any time; record the date it was given.
+- The agency never creates assets inside its own portfolio for the
+  client. Only the owner of an asset can pick it on the consent page
+  [S1].
 
 Google Ads
 - The agency manager account sends a link request to the client's
@@ -117,12 +126,13 @@ a new account under the agency. Read
 ## When a client offers a password
 
 1. Decline in one sentence: "We never take passwords; it protects
-   you and us. I will send the two-minute sharing steps for that
-   platform instead."
-2. Send the exact steps and our identifier (portfolio ID, manager
-   ID, agency email) from the `access-checklist`.
-3. Where they are not confident, send the click path again with the
-   platform's own screenshots, in the language they prefer.
+   you and us. Press Connect in the app and say yes on the
+   platform's page; it takes a minute."
+2. Point to the Connect button for that platform. Where the app has
+   no Connect button for it yet, the account manager sends the
+   platform's own steps and our identifier.
+3. Where they are not confident, send the Connect steps again with
+   the platform's own screenshots, in the language they prefer.
 4. If a platform has no delegated route (a small registrar, a legacy
    system), escalate to the account manager. The fallback is a
    named user the client creates under their own account with

@@ -12,9 +12,9 @@ by you), the contract, the old agency's hand-over note. Output: a signed
 ## Steps
 
 1. **Write to the client first, today.** Say what you will not do and what
-   you ask instead: "We do not use shared logins. Please add our named
-   users from your own admin screen, and keep two admins of your own."
-   Done when the request names each platform and the least level wanted.
+   you ask instead: "We do not use shared logins. Please remove the old
+   agency, keep two admins of your own, and press Connect in the app."
+   Done when the request names each platform and what the client's yes allows.
 2. **Ask the old agency, in writing, through the client**, for a list of
    every platform, who owns it and who holds access. Do not ask for a
    password or a code. Done when the list is received or chased on day 3.

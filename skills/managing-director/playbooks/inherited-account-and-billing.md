@@ -10,9 +10,9 @@ agent builds the `access-checklist`; you decide what the agency accepts.
 
 1. **Refuse the shared login.** Do not accept a login used by a team.
    It hides who changed what and leaves unknown people inside the
-   account. Ask the client to add our named users from their own
-   admin screen, at the least level that does the job. Done when each
-   platform's user list shows our names and the client's two admins.
+   account. Ask the client to press Connect in the app and say yes
+   on the platform's page, and to keep two admins of its own. Done when
+   each platform shows the client's connection and its two admins.
 2. **Record who owns each asset** in the `access-checklist`: the client
    entity, or the old agency. An asset owned by the old agency is named
    as an exception with a date to move it. Done when every row has an

@@ -1,10 +1,14 @@
 # Playbook: collect access and assets
 
-Trigger: the intake is read and the terms are accepted. Never wait
-for the brief; access has the longest lead time. The client does this
-on two screens: `setup` (confirm access, with the access checklist)
-and `link` (link each platform; it stores the consents the platform
-asks).
+Trigger: the intake is read and the terms are accepted, and the
+client chose a package that needs access. A client on the social
+media **content** package has no access step: skip this playbook for
+social accounts and say plainly that the agency does not post. For the
+**campaigns** package and other services the client presses Connect
+on the `link` screen, says yes on the platform's own page and picks
+the assets; `setup` confirms the result against the access checklist.
+The client is never asked to add a partner, invite an admin, open
+Business Manager or share a login.
 
 Inputs: the intake's list of accounts that exist; the
 [platform access models](../frameworks/platform-access-models.md).
@@ -22,13 +26,15 @@ Output: `access-checklist` using
    the owner is a client entity or marked "unknown, owner to check".
 3. Choose method and least level from the access models. Done when
    each row has a method, a level and a reason.
-4. Put each platform on the set-up screen as one item, with our
-   identifier and the click path from the platform's page. Done when
-   the client has the steps in the language they prefer.
+4. Put each platform on the set-up screen as one Connect item. Where
+   the client lacks a prerequisite (for Meta campaigns: a business
+   portfolio, a Page, a card on the ad account), link straight to that
+   one platform screen. Done when the client has the steps in the
+   language they prefer.
 5. Order the items so the client can finish in one sitting: analytics
-   first, then ads, site, social. The client signs in and grants each
-   on the platform's own page through the link screen. Done when the
-   order is on the screen.
+   first, then ads, site, social. The client presses Connect and says
+   yes on the platform's own page through the link screen. Done when
+   the order is on the screen.
 6. Reminders go in the inbox on day 3 and day 6 (the reminder messages
    of the signed flow); on day 7 the account manager is told by inbox
    item. Done when each row has a status and date.
@@ -42,7 +48,7 @@ Output: `access-checklist` using
 
 ## When a client offers a password
 
-Decline in one sentence and point to the steps on the set-up screen.
+Decline in one sentence and point to the Connect button.
 See the script in the access models framework. Never write the credential
 in any file, ticket, chat or note. If it was already sent, ask the
 client to change it, delete the message and log the event without the
@@ -54,7 +60,8 @@ credential.
   it under their own business details; the agency guides. Never create
   the account under agency ownership.
 - A previous agency still holds admin: the client removes them, or
-  asks them to hand over; record the date.
+  asks them to hand over; record the date. We never ask the client to
+  invite us as an admin.
 - Platform needs identity documents for verification: the owner
   supplies them directly to the platform; the agency never holds them.
 - An access request not answered on day 3 gets one chase; on day 7 it

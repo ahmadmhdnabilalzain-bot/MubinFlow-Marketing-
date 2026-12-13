@@ -2,7 +2,10 @@
 
 ## Trigger
 
-A signed-off post with final copy and visuals, inside a release.
+A signed-off post with final copy and visuals, inside a release. Only
+on a campaigns-package account, where the client connected its
+accounts. On the content package the agency does not post: use the
+[content package hand-off](content-package-handoff.md).
 Output: a live post and a `publishing-log` entry.
 
 ## Inputs

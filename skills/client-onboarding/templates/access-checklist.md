@@ -25,10 +25,14 @@ access must be in place for the plan to hold.
 One block per platform:
 - Platform and asset (page, ad account, property, store, domain).
 - Owner of record (client entity; never the agency or an employee).
-- Method: one of partner share | manager link | user invite |
-  delegated owner | collaborator request.
-- Level requested and why that level is the least that works.
-- Agency identifier supplied to the client (ID, email, request code).
+- Method: Connect (the platform's own consent page; the default) |
+  none (content package, no account connected). Where the app has no
+  Connect button yet, the platform's own named-user route, signed off
+  by the account manager; never a partner add, an admin invite or a
+  shared login for Meta.
+- What the client's yes allows, and why that is the least that works.
+- What the client still needs first (portfolio, Page, card on the ad
+  account) and the date it was added.
 - Status: one of not asked | asked on YYYY-MM-DD | granted on
   YYYY-MM-DD | blocked. The reason for a block is a row of Open items.
 - Verified by: what you checked after the grant (can see data, can
@@ -53,8 +57,8 @@ What the client does not have (no analytics, no pixel). Who creates
 it, under whose ownership, and by what date (YYYY-MM-DD).
 
 ## Exceptions
-Any password or login offered: record "offered, declined, platform
-route used" with the date. Never the credential.
+Any password or login offered: record "offered, declined, Connect
+used" with the date. Never the credential.
 
 ## Offboarding
 How and by whom each grant is removed at the end of the contract.
