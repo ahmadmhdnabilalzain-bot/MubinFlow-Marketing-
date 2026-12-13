@@ -30,10 +30,9 @@ const Use = z.object({
 });
 export type RightsGateUse = z.infer<typeof Use>;
 
-/** Is a creator permit's scheme right for the country? A Saudi post
- * needs Mawthooq, a UAE post the advertiser permit. */
-const SCHEME_OF: Record<string, string> = {
-  AE: "uae-advertiser-permit", SA: "saudi-mawthooq" };
+/** Is a creator permit's scheme right for the country? A UAE post
+ * needs the UAE advertiser permit. */
+const SCHEME_OF: Record<string, string> = { AE: "uae-advertiser-permit" };
 
 function judge(id: string, records: RightsRecord[],
   use: RightsUse): RightsFinding[] {

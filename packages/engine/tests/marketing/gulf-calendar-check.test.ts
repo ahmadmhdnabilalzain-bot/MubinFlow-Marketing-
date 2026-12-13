@@ -76,14 +76,13 @@ describe("content calendar dates", () => {
     expect(gulfCheckContentCalendar({ ...base, month: "2027-13" }))
       .toMatchObject({ ok: false });
   });
-  it("checks Saudi and the other countries by their own week", () => {
-    // Fri 12 Feb 2027 is a Saudi weekend; Sun 14 Feb is a working day.
-    const f = (country: "sa" | "kw", slot: string) => codes(
-      gulfCheckContentCalendar({ country, month: "2027-02",
+  it("checks a slot against the UAE week", () => {
+    // Sat 13 Feb 2027 is a weekend; Mon 15 Feb is a working day.
+    const f = (slot: string) => codes(
+      gulfCheckContentCalendar({ country: "ae", month: "2027-02",
         audience: "b2b", postSlots: [{ id: "a", slot, platform: "x" }] }));
-    expect(f("sa", "2027-02-12 10:00")).toEqual(["slot-not-working-day"]);
-    expect(f("sa", "2027-02-14 10:00")).toEqual([]);
-    expect(f("kw", "2027-02-13 10:00")).toEqual(["slot-not-working-day"]);
+    expect(f("2027-02-13 10:00")).toEqual(["slot-not-working-day"]);
+    expect(f("2027-02-15 10:00")).toEqual([]);
   });
 });
 
@@ -175,21 +174,6 @@ describe("project plan dates", () => {
     const p = plan();
     p.calendar.weekendRule = ["friday" as never, "saturday" as never];
     expect(codes(run(p))).toContain("weekend-rule-differs");
-  });
-  it("checks a Saudi plan against its own week and days", () => {
-    const sa = { country: "sa" as const,
-      planningWindow: { start: "2027-02-14", end: "2027-02-25" },
-      calendar: { holidays: [{ holiday: "Founding Day",
-        status: "announced" as const, dates: ["2027-02-22"] }],
-      ramadan: { startsAbout: "2027-02-08" },
-      weekendRule: ["friday" as const, "saturday" as const],
-      daysRemoved: [] },
-      dates: [{ id: "T1", start: "2027-02-14", end: "2027-02-25" }] };
-    expect(gulfCheckProjectPlan(sa)).toEqual({ ok: true, within: true,
-      findings: [] });
-    const bad = { ...sa, dates: [{ id: "T1", start: "2027-02-14",
-      end: "2027-02-26" }] };
-    expect(codes(gulfCheckProjectPlan(bad))).toEqual(["task-on-day-off"]);
   });
   it("refuses a window that ends before it starts", () => {
     const p = plan();

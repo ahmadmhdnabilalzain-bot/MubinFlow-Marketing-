@@ -1,7 +1,7 @@
 /* Umm al-Qura month starts, Hijri years 1446 to 1461 (Gregorian ISO).
  *
- * Source: the Umm al-Qura calendar of Saudi Arabia (King Abdulaziz City
- * for Science and Technology), read through the Unicode ICU 78.3 / CLDR
+ * Source: the Umm al-Qura calendar (King Abdulaziz City for Science and
+ * Technology), read through the Unicode ICU 78.3 / CLDR
  * 48 calendar "islamic-umalqura" on 2026-12-10, one row per Hijri year,
  * each entry the Gregorian day of the first of that Hijri month.
  * Cross-checked the same day: 1 Rajab 1448 = 10 Dec 2026 against the
@@ -9,8 +9,8 @@
  * (R. H. van Gent), and 1 Ramadan 1448 = 8 Feb 2027, 1 Shawwal 1448 =
  * 9 Mar 2027 against the UAE precedent in skills/uae-market.
  *
- * The table is calculation, not sighting: the UAE, Kuwait, Oman and
- * others fix their days by moon sighting, so a date taken from it is an
+ * The table is calculation, not sighting: the UAE fixes its days by
+ * moon sighting, so a date taken from it is an
  * estimate (a window of a day either side) until announced.
  * Years 1446 to 1460 are supported; 1461 only closes 1460. */
 export const GULF_UMM_AL_QURA_FIRST = 1446;

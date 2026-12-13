@@ -3,7 +3,7 @@ import { rightsGate } from "../../src/marketing/rights-gate";
 
 const rec = (o: Record<string, unknown> = {}) => ({
   id: "r1", kind: "stock-licence", subjectId: "img-1", holder: "Studio",
-  scope: { platforms: "all", territories: ["AE", "SA"], media: "all" },
+  scope: { platforms: "all", territories: ["AE"], media: "all" },
   start: "2026-01-01", end: "2027-12-31", proofRef: "files/r1.pdf", ...o });
 const permit = (o: Record<string, unknown> = {}) => rec({ id: "p1",
   kind: "creator-permit", scheme: "uae-advertiser-permit",
@@ -28,13 +28,13 @@ describe("rightsGate", () => {
   it("refuses platform, territory and medium outside the scope", () => {
     const r = rec({ scope: { platforms: ["facebook"],
       territories: ["AE"], media: ["web"] } });
-    expect(codes(rightsGate([r], use({ country: "SA" })))).toEqual([
+    expect(codes(rightsGate([r], use({ country: "ZZ" })))).toEqual([
       "img-1:platform-out", "img-1:territory-out", "img-1:medium-out"]);
   });
   it("accepts worldwide territory", () => {
     const r = rec({ scope: { platforms: "all", territories: ["worldwide"],
       media: "all" } });
-    expect(rightsGate([r], use({ country: "KW" })).ok).toBe(true);
+    expect(rightsGate([r], use({ country: "ZZ" })).ok).toBe(true);
   });
   it("refuses before the start and after the end", () => {
     expect(codes(rightsGate([rec()], use({ date: "2025-12-31" }))))
@@ -57,17 +57,9 @@ describe("rightsGate", () => {
   it("lets a licence with no end stand", () => {
     expect(rightsGate([rec({ end: null })], use()).ok).toBe(true);
   });
-  it("needs a creator permit of the scheme for the country", () => {
-    const u = use({ subjectIds: ["cr-1"], country: "SA" });
-    expect(codes(rightsGate([permit()], u))).toContain(
-      "cr-1:scheme-out");
+  it("passes a creator with the UAE advertiser permit", () => {
     expect(rightsGate([permit()], use({ subjectIds: ["cr-1"] })))
       .toEqual({ ok: true, within: true, findings: [] });
-    const sa = permit({ scheme: "saudi-mawthooq",
-      scope: { platforms: ["instagram"], territories: ["SA"],
-        media: "all" } });
-    expect(rightsGate([sa], u).ok && (rightsGate([sa], u) as
-      { within: boolean }).within).toBe(true);
   });
   it("passes when a second record covers what the first does not", () => {
     const old = rec({ id: "r0", end: "2026-06-01" });
