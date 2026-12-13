@@ -142,8 +142,8 @@ Frameworks:
   tiers, the month and 5% VAT.
 - [Media rates](frameworks/media-rates.md): read to plan reach from a
   dated rate.
-- [Gulf benchmarks](frameworks/gulf-benchmarks.md): read to place a
-  package against published Gulf agency ranges.
+- [UAE benchmarks](frameworks/uae-benchmarks.md): read to place a
+  package against published UAE agency ranges.
 - [Coverage and film seconds](frameworks/coverage-and-film-seconds.md):
   read for takes, seconds generated and the rival reads.
 - [Resolution, 4K and resizes](frameworks/resolution-and-resizes.md):

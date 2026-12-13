@@ -20,7 +20,7 @@ account manager; the figures below are starting points, tagged
 - Welcome: sent the day the terms are accepted.
 - Reply to a client message: next working day at the latest; the
   client's cover hours and the Friday pattern are written in the
-  brief. State times in Gulf time.
+  brief. State times in UAE time.
 
 If the agency has no written levels, say so in the report and use
 these until it does.

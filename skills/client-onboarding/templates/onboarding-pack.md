@@ -29,7 +29,7 @@ it will be found.
 - Subject line.
 - Greeting by name and title.
 - Exactly three sentences: what happens next, what we need, by when.
-- Set-up date (YYYY-MM-DD) and Gulf time (HH:MM) by which the client
+- Set-up date (YYYY-MM-DD) and UAE time (HH:MM) by which the client
   is asked to finish the set-up screen, and the link to that screen.
 - Who from the client's side takes part in the set-up: names with
   roles.
@@ -61,7 +61,7 @@ it will be found.
 One row per case. Direction: agency to client | client to agency.
 Channel: email | WhatsApp | phone | any. Urgency: normal | urgent.
 Response time is one figure with its unit; cover hours are days and
-HH:MM to HH:MM in Gulf time.
+HH:MM to HH:MM in UAE time.
 - The client's working days and hours, and Friday hours.
 
 ## Part E. Onboarding timeline

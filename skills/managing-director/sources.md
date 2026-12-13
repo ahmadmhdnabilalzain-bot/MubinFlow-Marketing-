@@ -508,17 +508,6 @@
 - tier: P
 - supports: fixed-term contracts; probation up to six months with 14
   days' written notice; non-compete up to two years; work models
-## S66
-- title: Saudi Arabia's Regional Headquarters programme: insights for
-  multinationals
-- publisher: DLA Piper
-- url: https://www.dlapiper.com/en/insights/publications/middle-east-initiative-series/2024/saudi-arabias-regional-headquarters-program-insights-for-multinationals
-- published: 2024-05-07
-- retrieved: 2026-12-10
-- tier: X
-- supports: RHQ licence fee, 15 full-time staff in year one, three
-  executives, government-contract preference; the official MISA text
-  was not read
 ## S67
 - title: Working for two employers at one time
 - publisher: UAE Government portal (u.ae)
@@ -537,15 +526,6 @@
 - tier: P
 - supports: rebates ranked second among marketers' transparency
   concerns; task force on rebates; clients appointing vendors direct
-## S69
-- title: Currency overview
-- publisher: Saudi Central Bank (SAMA)
-- url: https://www.sama.gov.sa/en-US/Currency/Pages/HistoricalInfo.aspx
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: the riyal as Saudi currency since 1928 only; the page
-  states no exchange rate, so the dollar peg stays unverified
 ## S70
 - title: UAE PDPL FAQ: can I ask for human review of an automated decision
 - publisher: Modulos documentation

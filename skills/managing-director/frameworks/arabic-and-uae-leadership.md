@@ -1,14 +1,14 @@
-# Leading in Arabic and across the Gulf
+# Leading in Arabic in the UAE
 
 Verified: 2026-12-10
 
 Use when leading a team or a client relationship where Arabic and
 English share the work, when a message must be sent to an Arabic-
-speaking executive, or when the agency works in Saudi Arabia or
-another Gulf state. Facts on culture, language and calendars live in
-[UAE market](../../uae-market/SKILL.md) (culture, languages, working
-week, calendars) and [gcc-markets](../../gcc-markets/SKILL.md). This
-file is what the Managing Director does with them.
+speaking executive in the UAE. Facts on culture, language and calendars
+live in [UAE market](../../uae-market/SKILL.md) (culture, languages,
+working week, calendars). This file is what the Managing Director does
+with them. The agency serves the UAE only; a request for another country
+is outside its scope and goes to the Account Manager.
 
 ## What a senior does and refuses
 
@@ -19,9 +19,8 @@ file is what the Managing Director does with them.
   client-facing text; the agent never approves its own Arabic.
 - Refuses to schedule a decision meeting at prayer time, on the
   last days of Ramadan or the first days of Eid.
-- Refuses to copy a UAE tone to Saudi Arabia, or a Saudi tone to the UAE,
-  without the gulf-reader's attested-usage check
-  (`../../gulf-reader/frameworks/attested-usage.md`) on that market.
+- Refuses to copy a tone from a text written for another country: every
+  Arabic text is checked for the UAE audience it is for.
 
 ## Steps
 
@@ -59,12 +58,8 @@ file is what the Managing Director does with them.
    internal chat (English) but allow Arabic in client threads;
    rotate who presents; credit the Arabic editor by name; give Arabic
    copy the same review time as English, never less.
-7. **GCC.** For Saudi, Qatar, Kuwait, Bahrain and Oman, run the gulf-reader's
-   attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`) on
-   that market's usage and calendar before anything runs; use the market files
-   in [gcc-markets](../../gcc-markets/SKILL.md).
 
-## A formal Arabic letter to a Saudi executive
+## A formal Arabic letter to a senior executive
 
 Use when answering a chairman's or director's office. Draft in Arabic
 and English; both are marked draft until the gulf-reader's filed sheet
@@ -78,15 +73,15 @@ Form, in order:
 2. **Peace and respect**: "تحية طيبة وبعد،".
 3. **Thanks, by name of the group, for the invitation.**
 4. **The substance, in short paragraphs**: what the agency can and
-   cannot do, in plain formal Modern Standard Arabic, with Saudi
-   register (no UAE or Levantine colloquial).
+   cannot do, in plain formal Modern Standard Arabic, with a
+   formal register (no colloquial, no dialect borrowed from elsewhere).
 5. **The next step and its date**: a meeting, a call, or a paper.
 6. **Close**: "وتفضلوا بقبول فائق الاحترام والتقدير،" then the name and
    title of the sender.
 
 Rules: address the most senior person first; one request per
 paragraph; no figures that have not been priced from the sheet; no
-claim of Saudi work the agency does not have; no discussion of any
+claim of work the agency does not have; no discussion of any
 payment to a third party in the letter beyond the neutral line in
 [anti-bribery](anti-bribery-and-intermediaries.md). Send a plain
 English version beside it for the owner. The Arabic is never machine
@@ -106,14 +101,14 @@ the Arabic editor's own method applies.
 - Arabic produced last, from the English, a day before launch.
 - One person releasing all Arabic, then illness.
 - A meeting fixed for the evening of the last Ramadan days.
-- Calling Saudi usage "the same Gulf Arabic".
+- Assuming a text that reads well elsewhere reads well to UAE readers.
 
 ## Worked example
 
-Tharwa Advisory's founder Hessa will meet a Saudi family-business
+Tharwa Advisory's founder Hessa will meet a Sharjah family-business
 owner introduced by a partner. The MD prepares a bilingual one-page
 brief and an Arabic greeting line that has passed the gulf-reader's
 attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`),
 schedules the meeting after Eid, plans a second meeting before a price, and
-writes into the plan that Saudi wording is attested in Saudi sources before any
-post runs.
+writes into the plan that all Arabic wording is attested before any post
+runs.

@@ -131,8 +131,8 @@ regulator reference and the approval lead time; do not guess either. Build those
 days into the plan and the approval SLA. The medical director, not the
 day-to-day contact, approves medical claims.
 
-## Another Gulf market
+## Another country
 
-When a client asks to extend to another Gulf market, load
-[gcc-markets](../gcc-markets/SKILL.md) and name the permits and language
-review that market needs before agreeing a date.
+The agency serves the UAE only. When a client asks to extend to another
+country, say it is outside the agency's scope, plan nothing for it, and
+tell the client plainly.

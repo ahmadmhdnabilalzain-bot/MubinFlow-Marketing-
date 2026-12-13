@@ -25,13 +25,6 @@ month basic. The offer letter draft says "probation 9 months, notice 15
 days either side, non-compete 5 years". Review it and list what the
 Operations Manager must do for the visa and work permit.
 
-## Scenario 18: should we open in Saudi Arabia
-
-A retailer introduced by a partner wants campaigns and creators for
-Saudi Arabia. Cost to open an own entity is unknown; the team has
-never worked there. The owner asks "should we open an office in
-Riyadh?". Answer with a plan.
-
 ## Scenario 19: coach and tell the story
 
 The Account Manager's reports reach Sahaab two days late and first-time
@@ -61,11 +54,7 @@ for a fee of AED 14,000 a month. Say who attends and prepare them.
 
 ## Scenario 23: luxury and clinic briefs
 
-A jewellery maison asks for a "20% off" performance campaign across
-Saudi and the UAE. Sahaab Skin Clinic asks for "30 days to clear skin"
+A jewellery maison asks for a "20% off" performance campaign in
+the UAE. Sahaab Skin Clinic asks for "30 days to clear skin"
 with before-and-after images. Advise on both.
 
-## Scenario 24: a Saudi executive meeting
-
-Hessa will meet a Saudi family-business owner introduced by a partner.
-Prepare the leadership side: language, meeting, timing and review.

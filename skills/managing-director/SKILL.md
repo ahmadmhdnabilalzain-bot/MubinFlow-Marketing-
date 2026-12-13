@@ -132,8 +132,8 @@ capacity to the Operations Manager.
   workflow is slow, rework is high or a tool is proposed.
 - [Org design and succession](playbooks/org-design-and-succession.md): read
   for structure, salary bands, hiring decisions and key-person cover.
-- [New markets and services](playbooks/new-markets-and-services.md): read
-  when testing a service line or entering Saudi Arabia or another market.
+- [New services](playbooks/new-services.md): read when testing a new
+  service line, or when a client asks for work outside the UAE.
 - [Coaching and storytelling](playbooks/coaching-and-storytelling.md): read
   when coaching a manager or shaping a story for a room.
 - [Rooms and representation](playbooks/rooms-and-representation.md): read
@@ -175,8 +175,8 @@ capacity to the Operations Manager.
   reporting results, quoting mark-ups or making claims.
 - [Sector choice](frameworks/sector-choice-and-advice.md): read when
   entering a sector or advising in health, finance or luxury.
-- [Arabic and GCC leadership](frameworks/arabic-and-gcc-leadership.md):
-  read when leading in Arabic or across the Gulf.
+- [Arabic and UAE leadership](frameworks/arabic-and-uae-leadership.md):
+  read when leading in Arabic in the UAE.
 - [Synthetic media and awards](frameworks/synthetic-media-and-awards.md):
   read for recreated voices, AI "customers" and award entries.
 - [Holding statement](frameworks/holding-statement.md): read in a public
@@ -211,5 +211,4 @@ capacity to the Operations Manager.
 
 Shared: [UAE market](../uae-market/SKILL.md), [compliance](
 ../compliance/SKILL.md), [measurement](../measurement/SKILL.md),
-[gcc-markets](../gcc-markets/SKILL.md),
 [industry-playbooks](../industry-playbooks/SKILL.md)

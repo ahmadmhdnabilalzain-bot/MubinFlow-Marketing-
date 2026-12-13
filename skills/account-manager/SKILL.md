@@ -131,9 +131,9 @@ Playbooks:
   launch carries claims that need approval; verdicts, critical path.
 - [Roster review](playbooks/roster-review.md): read when a new sponsor
   or a review asks for a lower fee, notice, ownership or reporting.
-- [Partnerships and GCC programmes](playbooks/partnerships-and-gcc.md): read
-  for multi-market accounts, sponsorship and ministry work; see also
-  [gcc-markets](../gcc-markets/SKILL.md).
+- [Sponsorship](playbooks/partnerships-and-sponsorship.md): read for
+  sponsorship, rights holders and ministry work; a request for another
+  country is outside scope, so say so.
 
 Frameworks:
 - [Client context](frameworks/client-context.md): read at onboarding, at
