@@ -174,20 +174,29 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 find the cause of every miss; planning sessions turn the causes into
 fix units; Sonnet sub-sessions build the fixes in parallel.
 
-- Marking: one Sonnet session per exam group (g01 to g12), brief in
-  the private repo (`mubinflow-exams/marking/BRIEF.md`), each on
-  branch `marks/gNN` of that repo. Output per agent:
-  `results/<agent>/marks.md` and `causes.json`, plus key corrections.
+- **Marking is done and accepted.** Twelve Sonnet markers (g01 to
+  g12) marked all 31 written screens; `marking/check.py` passes for
+  all 31; a blind second marking on Opus agreed with the marks.
+  Merged on `main` of the private repo `mubinflow-exams`.
+- **Read the owner summary first**:
+  `mubinflow-exams/results/_marking/OWNER-SUMMARY.md`. Every agent
+  passes the written screen, but the pass is not readiness: the
+  papers did not separate pack knowledge from general reasoning,
+  the practical and panel were not sat, and the marking confirmed
+  real gaps by cause (knowledge missing, knowledge held and not
+  reached, wrong in the pack, reasoning one step short). Plan 4fj
+  is unchanged: fix every gap, then exams 2 and 3, then the gate.
+- Synthesis: session `session_01MHFn2qC1GqAyxDWkkoLTHd`, brief
+  `mubinflow-exams/marking/SYNTHESIS-BRIEF.md`, branch
+  `marks/synthesis`: at most 14 fix units and draft public briefs
+  (no exam content). The lead leak-checks them, copies them into
+  `docs/briefs/` and starts the builds (test-first, 4fl skills).
 - The "native Gulf Arabic reviewer" open point below is closed: 4cx
   and 4er rule out a native speaker and a person in the loop; those
   two agents' dialect marks are flagged as less certain.
 - Code: round 69 C3, Z2 and T1 restarted by fresh workers on their
   own branches (the 11 December sessions are archived). E1 follows
   C3; then pull request 10 to `main`.
-- Next: when the marks are in, a synthesis session groups the causes
-  across all 31 agents; the lead turns them into fix units (routing,
-  pack corrections, shared packs, depth, boundaries, protocol) and
-  starts the builds.
 
 ## State at the end of 11 December 2026
 
