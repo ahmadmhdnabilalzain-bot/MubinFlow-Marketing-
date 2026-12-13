@@ -18,7 +18,7 @@
   on 2027-04-13. Everything outside the rules comes to Khalid first.
 - Channels and languages: Instagram, Facebook, Google Business Profile
   (Abu Dhabi and Al Ain), WhatsApp Business. Arabic and English. Urdu
-  and Hindi get an English line, a call offer and a reader flag.
+  and Hindi get an English line, a call offer and an automated-check mark.
 - Duty hours (Gulf Standard Time): every day 07:00 to 21:00. Emergencies
   at any hour go to Mariam's phone. Cover: Khalid. Holidays: the same.
 - Voice: plain, quick, accountable. Use "we will", "today", a name and a

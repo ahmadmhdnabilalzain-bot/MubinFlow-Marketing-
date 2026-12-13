@@ -18,7 +18,7 @@
   on 2027-03-05 in the set-up screen; the choice is on the record.
 - Channels and languages: Instagram, TikTok, WhatsApp Business; Arabic
   and English. Any other language gets one English line, an offer of a
-  call, and a flag for a reader.
+  call, and a mark for the automated check.
 - Duty hours (Gulf Standard Time): Monday to Saturday 09:00 to 20:00;
   Sunday a check at 10:00. Cover: Omar for orders, the account manager
   for everything else. Ramadan: 10:00 to 16:00 and 20:00 to 23:00.
@@ -42,7 +42,7 @@
 | spam, scam | me | 4 h duty | hide, report |
 | troll | me | 2 h duty | hide, no argument |
 | press, regulator | account manager | 15 min any | no public reply |
-| other language | me | 4 h duty | English line, reader |
+| other language | me | 4 h duty | English line, check |
 
 Allergy and health items are never a machine row; the public line asks
 for the batch and date by private message and gives no cause.

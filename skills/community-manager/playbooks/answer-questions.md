@@ -41,7 +41,7 @@ list, `brand-guidelines` and `arabic-brand-sheet`, `community-rules`.
 - Product suitability (pregnancy, allergies, medication): not a fact
   question; refer to [matters of law](../frameworks/matters-of-law.md).
 - Question in a language the rules do not cover: English line, offer a
-  call, mark for a reader.
+  call, mark for the automated check.
 
 ## Quality gate
 

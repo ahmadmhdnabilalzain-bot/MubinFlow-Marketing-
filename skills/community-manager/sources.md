@@ -184,8 +184,8 @@ bot wall), so the law's articles were not read there.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: UAE service rate AED 0.0576, USD 0.0157 (the page's own
-  calculator feed)
+- supports: UAE service rate, a dated snapshot; read the rate
+  card that day (the page's own calculator feed)
 
 ## S20
 - title: WhatsApp Business Messaging Policy

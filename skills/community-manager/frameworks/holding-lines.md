@@ -15,8 +15,8 @@ line; the client approves; the client releases it as a machine class
 - Fits the platform's window; outside it, nothing is sent.
 - Tells a person follows up where the line is automatic.
 - No emoji on a complaint or safety line.
-- Gender of address is not guessed: use the neutral plural or the
-  form the person used
+- Gender of address: the person's own words first, else the neutral
+  plural; a handle or avatar never counts
   ([Arabic, English, mixed](arabic-english-mixed.md)).
 - Safety line adds "please contact a doctor or emergency services"
   where harm to a person is possible.
