@@ -79,7 +79,8 @@ a `## Pack router` section, built by `tools/lib/build-role.mjs` and
 
 ## Out of scope
 
-`skills/` other than reading the scripts (fifteen pack units run beside you), `org/`, `protocol/`,
+`skills/` other than reading the scripts (fifteen pack units run
+beside you), `org/`, `protocol/`,
 `packages/`, `LEDGER.md`, `HANDOVER.md`.
 
 ## Checks you run and report
