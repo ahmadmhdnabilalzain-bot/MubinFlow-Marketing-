@@ -4,6 +4,14 @@ Trigger: the funnel shows where, and you need why; or no data exists.
 Output: a research note with themes and hypotheses, graded B.
 Effort: 1 to 3 days depending on method.
 
+Decision rule: research answers "why" after the audit has said "where".
+A finding needs two sources that agree; one source is a lead. Name the
+method, the number of sessions or answers and the date beside every
+finding, or it is a hypothesis ([audit](cro-audit.md) evidence rule).
+
+Map: pick a method from "Method selection"; run it from "Steps"; the
+longer plans from "Complete method"; synthetic users from "Decision points".
+
 Methods and when to use each: pick the cheapest that can answer the
 question.
 

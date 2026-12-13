@@ -2037,3 +2037,186 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: banned absolute words; documented consent; before-and-after rules;
   licence number on the account; risks stated
+## S248
+- title: font-size-adjust
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/font-size-adjust
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: adjusts size to a metric such as lowercase height; Baseline since
+  July 2024
+## S249
+- title: size-adjust (@font-face descriptor)
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/size-adjust
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: percentage multiplier on glyph outlines and metrics; Baseline since
+  September 2023
+## S250
+- title: Understanding SC 1.4.10: Reflow
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 320 CSS px width equals 1280 px at 400% zoom
+## S251
+- title: Understanding SC 1.4.4: Resize Text
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: text scalable to 200% without loss
+## S252
+- title: forced-colors media feature
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: forced colours mode, Windows High Contrast, system colours, box-
+  shadow
+  example
+## S253
+- title: forced-color-adjust
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/forced-color-adjust
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: opt-out of forced colours; limited availability
+## S254
+- title: Understanding SC 1.4.1: Use of Color
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: colour not the only visual means
+## S255
+- title: Understanding SC 1.4.11: Non-text Contrast
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 3:1 for UI components and graphics
+## S256
+- title: Rendering performance
+- publisher: web.dev
+- url: https://web.dev/articles/rendering-performance
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 16.66 ms per frame at 60 Hz, about 10 ms of own work; compositor
+  scrolling
+## S257
+- title: Stick to compositor-only properties and manage layer count
+- publisher: web.dev
+- url: https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: only transform and opacity handled by the compositor alone
+## S258
+- title: Long animation frames API
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/docs/web-platform/long-animation-frames
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 50 ms threshold, script attribution over 5 ms, scope limits
+## S259
+- title: Visual comparisons
+- publisher: Playwright
+- url: https://playwright.dev/docs/test-snapshots
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: toHaveScreenshot, reference screenshots, environment variance
+## S260
+- title: Semantic Versioning 2.0.0
+- publisher: semver.org
+- url: https://semver.org/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MAJOR, MINOR, PATCH meanings
+## S261
+- title: Secrets Management Cheat Sheet
+- publisher: OWASP
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: hard-coded secrets, central storage, least privilege, rotation
+## S262
+- title: Environment variables
+- publisher: Vercel Docs
+- url: https://vercel.com/docs/environment-variables
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: per-environment values, encrypted at rest, Secret write-only,
+  applies to new
+  deployments
+## S263
+- title: Efficiently load third-party JavaScript
+- publisher: web.dev
+- url: https://web.dev/articles/efficiently-load-third-party-javascript
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: synchronous third-party scripts delay rendering; load async or defer
+## S264
+- title: Performance features reference
+- publisher: Chrome DevTools, Chrome for Developers
+- url: https://developer.chrome.com/docs/devtools/performance/reference
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Frames section, FPS meter, initiators
+## S265
+- title: prefers-contrast
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-contrast
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Baseline since May 2022; more, less, custom
+## S266
+- title: Introduction to variable fonts on the web
+- publisher: web.dev
+- url: https://web.dev/articles/variable-fonts
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: axes; five registered axes
+## S267
+- title: Apply effects (vision deficiencies emulation)
+- publisher: Chrome DevTools, Chrome for Developers
+- url: https://developer.chrome.com/docs/devtools/rendering/apply-effects
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: emulate blurred vision, reduced contrast, protanopia, deuteranopia
+## S268
+- title: Emulate CSS media features
+- publisher: Chrome DevTools, Chrome for Developers
+- url: https://developer.chrome.com/docs/devtools/rendering/emulate-css
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: emulate forced-colors and prefers-contrast
+## S269
+- title: Element.scrollLeft
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollLeft
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: rtl: 0 at rightmost position, negative towards the end
