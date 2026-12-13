@@ -19,3 +19,13 @@ non-expert's version beside it):
 - [Shop](meta-build-shop.md): website, deeper event
 - [Gym](meta-build-gym.md): Instagram profile
 - [Home services](meta-build-home-services.md): chat
+
+TikTok, Snapchat and Google Ads builds, setting by setting (each shows
+the non-expert's version beside it and a build the checker passes):
+
+- [TikTok cafe](tiktok-build-cafe.md): website booking page
+- [TikTok salon](tiktok-build-salon.md): instant form
+- [Snapchat gym](snapchat-build-gym.md): lead form
+- [Google clinic](google-build-clinic.md): Search, booked consultations
+- [Google home services](google-build-home-services.md): Search, calls
+- [Google shop](google-build-shop.md): Performance Max
