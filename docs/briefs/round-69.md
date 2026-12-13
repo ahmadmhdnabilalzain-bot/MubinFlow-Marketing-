@@ -119,3 +119,52 @@ when C3 is merged: the e2e walk replaces its stand-ins with the chain
 scheduled, one minor and one full revision inside the 25% allowance,
 a change order past it), every step on recorded adapters, and
 `STANDINS` shrinks to what still has no code.
+
+## D1F piece-make: three tests fail on a cold run
+
+Branch `claude/r69-d1f`. Files: `packages/piece-make` only (an
+export elsewhere only with the lead's word). Two lead runs on fresh
+machines failed the same three tests on the first run (reel end to
+end, FFmpeg fallback, gate failure stops delivery), well inside the
+600 s timeout; every later run passed. The worker reported them
+passing. Find the cause (first-run work such as OCR data, fonts,
+ffmpeg or a cache folder; shared temporary paths; order between
+tests), fix it in the package so a first run on a clean checkout
+passes, and prove it: delete every cache the package or its
+dependencies write, run `npx vitest run` three times from cold, and
+report each run's counts and the cause. Do not raise timeouts or
+skip a test to get green. 90 minutes.
+
+## T1 timing tests that fail on a loaded machine
+
+Branch `claude/r69-t1`. Files: the tests named here and their
+support files only: `packages/engine/tests/marketing/arabic-round3.test.ts`
+("answers on the largest gate and licence input", 3401 ms against
+3000 in a full check), the engine round4 timing tests, and the
+brand-kit timing tests. No product code unless a test proves the
+code itself is slow; then stop and report. Decided: a test that
+guards speed must not depend on how busy the machine is. Measure
+against work done on the same machine in the same run (a calibration
+loop or a ratio to a baseline input), or count operations; keep each
+guard able to catch a real slow-down of two times or more, and show
+that with a planted slow path. Never raise a limit or skip a test.
+Prove it: each touched suite green three times while
+`npm run check` runs beside it. 90 minutes.
+
+## Z2 3D scene blocks under load
+
+Branch `claude/r69-z2`. Files: `packages/site-runtime/src/scenes/**`
+and `packages/site-runtime/tests/**` only. Round 68 Z1 (merged:
+`nextStep` in `scenes/form.ts`, the step-down in `scenes/mount.ts`)
+passes alone, but in a full `npm run check` two browser tests fail:
+"3D scene blocks > draws on a desktop and stays in budget or steps
+down" (no step taken, frame time over three times the budget) and
+"no WebGL > steps down when the model fails to load" (expected the
+reason "scene failed", got "full"). First find whether the second is
+a regression from Z1: run it under load on the parent of the Z1
+merge and on the tip. Then fix the cause in the product (the meter
+must step down within a bounded number of frames once over budget;
+a failed model load must still fall back with its reason), never by
+widening a limit or skipping a test. Prove it: the site-runtime
+suite green three times while another `npm run check` runs beside
+it, and once alone. 90 minutes.
