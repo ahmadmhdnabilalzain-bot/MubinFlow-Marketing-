@@ -530,3 +530,24 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: Python bindings used to list EXR parts
+
+## S4001
+- title: Report ITU-R BT.2408-9, HDR television production
+- publisher: ITU Radiocommunication Sector
+- url: https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-BT.2408-9-2026-PDF-E.pdf
+- published: 2026-03
+- retrieved: 2026-12-13
+- tier: P
+- supports: HDR Reference White 203 cd/m2 on PQ or 1000 cd/m2 HLG display, 58
+  per cent PQ, 75 per cent HLG; graphics white same level; 2.03 scaling from
+  100 cd/m2 SDR; a Report, not a Recommendation; no separate stills level
+
+## S4002
+- title: Displays and Views (re-read)
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/color_management/displays_views.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: HDR images written with 203 nits diffuse white; HDR videos with
+  100 nits diffuse white to match most video players and browsers

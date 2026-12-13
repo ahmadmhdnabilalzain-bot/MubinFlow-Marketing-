@@ -9,6 +9,15 @@ Use when planning tracking, consent banners, hashing of customer data,
 messaging lists, or when numbers fall and consent or browsers may be
 the cause.
 
+## Map
+
+- Lines 21-44: where the law sits.
+- Lines 45-63: what the banner does to the data.
+- Lines 64-100: browser and platform limits.
+- Lines 101-117: what to do about the gap.
+- Lines 118-129: messaging and email measurement.
+- Lines 130-143: what usually goes wrong.
+
 ## The law: one home
 
 The law, the regulators and the rules for consent and for marketing

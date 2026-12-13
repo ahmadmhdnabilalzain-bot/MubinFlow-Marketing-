@@ -1224,3 +1224,25 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: business name and logo assets; RSA limits
+
+## S825
+- title: 3GPP TS 23.040 V20.0.0, Technical realization of the Short Message
+  Service (SMS)
+- publisher: 3GPP
+- url: https://www.3gpp.org/ftp/Specs/archive/23_series/23.040/
+- published: 2026-09
+- retrieved: 2026-12-13
+- tier: P
+- supports: 140 octets per message; concatenated messages hold 153 default
+  alphabet characters or 67 UCS2 characters; up to 255 parts
+
+## S826
+- title: 3GPP TS 23.038 V19.0.0, Alphabets and language-specific information
+- publisher: 3GPP
+- url: https://www.3gpp.org/ftp/Specs/archive/23_series/23.038/
+- published: 2025-10
+- retrieved: 2026-12-13
+- tier: P
+- supports: GSM 7-bit default alphabet and extension table; Arabic cannot
+  be encoded in it and needs UCS2; each extension character reduces the
+  count by one

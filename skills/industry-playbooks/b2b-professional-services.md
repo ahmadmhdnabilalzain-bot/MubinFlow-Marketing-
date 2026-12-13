@@ -170,7 +170,8 @@ economics) [judgment].
   2029 [S20]. Tharwa's AED 3 million qualification floor is its own
   rule, though it matches the relief threshold; revisit it when the
   relief ends [judgment]. Quarterly VAT
-  returns fall due on the 28th after quarter end [unverified].
+  returns fall due within 28 days of quarter end (the
+  [VAT filing file](../compliance/vat-filing-and-reverse-charge.md)).
   Tax law itself is outside the compliance pack: confirm with the
   Federal Tax Authority or a tax adviser ([compliance](../compliance/SKILL.md)
   covers how to advertise the service). Interest rises in the three

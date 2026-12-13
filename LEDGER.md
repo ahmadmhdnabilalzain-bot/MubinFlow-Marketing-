@@ -3852,3 +3852,17 @@ The owner's words are in
   writing: the Opus writers keep writing the papers now, because
   they never see the packs or the fixes (4fm, 4fn). Exam 3 follows
   exam 2 as before (4fj).
+
+### 4fq. UAE only (owner, 2026-12-13)
+
+- **Owner**: "We can about UAE only. Ignore any other country"
+- **Means**: the agency serves UAE businesses marketing in the UAE.
+  No pack, agent, exam or check holds or tests another country's law,
+  calendar, regulator, market, platform rule or dialect (Saudi
+  Arabia, Oman, Qatar, Kuwait, Bahrain or the GCC as a whole). UAE
+  residents of every nationality stay as audiences. Work aimed at
+  another country is outside scope: the agent says so and passes it
+  to the account manager, who tells the client. The `gcc-markets`
+  pack is retired; Gulf-wide content in other packs is cut to the
+  UAE. Exam items that turn on another country are rewritten or
+  dropped; in exam 1 marks they count as exam faults.

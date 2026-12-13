@@ -1,13 +1,14 @@
 ---
 name: compliance
 description: >-
-  Shared UAE marketing-compliance pack. Covers regulators, media
-  content, creator and advertiser permits, consumer protection, personal
-  data, electronic marketing, online content law, sector rules (health,
-  property, finance, food, education), restricted categories,
-  promotions, IP and likeness, platform ad policies, ads in AI answers,
-  outdoor permits, AI content, cookies, pre-flight and stop rules. Load
-  before publishing, advertising, messaging or handling client data.
+  Shared UAE and Gulf marketing-compliance pack. Load before publishing,
+  advertising, messaging or handling client data. Covers who regulates
+  media and advertising (NMA), creator and influencer permits and #ad
+  disclosure, children and under-18 data, personal data, SMS and email
+  consent, consumer claims, sector rules (health, property, finance,
+  food, education), promotions, IP and likeness, flags, emblems and
+  sacred text, platform ad policies, AI content, outdoor permits,
+  Gulf media laws, VAT return and reverse charge, stop rules.
 ---
 
 # Compliance (shared pack)
@@ -19,6 +20,26 @@ Council on 1 January 2026 [S10]; read older "Media Council" as NMA.
 
 This pack is working guidance, not legal advice; regulated claims wait for the
 client's lawyer's written answer.
+
+## Words to route on
+
+Find the client's words, open that file first, then the pre-flight check.
+
+- "a child", "under 18", "15-year-old", "parental consent", "age
+  gate": [children's data](children-data.md).
+- "influencer", "creator", "#ad", "paid partnership", "gifted
+  product", "sponsored": [sponsored, opinion, demonstration,
+  factual](content-types-and-disclosure.md), then
+  [creator permits](advertiser-and-creator-permits.md).
+- "who regulates", "Media Council", "NMA", "which law": [map of
+  regulators](map-of-regulators.md) (settled wording at its top).
+- "VAT return", "due date", "invoice from Meta or Google",
+  "reverse charge": [VAT filing](vat-filing-and-reverse-charge.md).
+- "flag", "emblem", "the ruler's photo", "AI image of the King",
+  "Bismillah on cups": [symbols and sacred
+  text](national-symbols-and-sacred-text.md).
+- "Kuwait media law", "Oman media law", "decree number":
+  [Gulf media law references](gulf-media-law-references.md).
 
 ## How to use it
 
@@ -86,12 +107,22 @@ The legal map:
   read before naming a rival, using a review or a testimonial.
 - [Personal data](data-protection.md): read before collecting,
   storing, uploading or targeting with personal data.
+- [Children's data](children-data.md): read when a child, an under-18
+  or a parent's consent or complaint is in the task.
 - [Cookies and tracking](cookies-and-tracking.md): read when
   installing pixels, tags or a consent banner.
 - [Electronic marketing](electronic-marketing.md): read before any
   SMS, email, WhatsApp or call campaign.
 - [Online content and cybercrime](online-content-cybercrime.md): read
   when moderating comments or posting about people or events.
+- [Gulf media law references](gulf-media-law-references.md): read to
+  name a Gulf state's media law, its gazette date and who licenses.
+- [Flag, emblem, leaders and sacred text](national-symbols-and-sacred-text.md):
+  read for flags, emblems, a ruler's or leader's likeness (generated
+  too) and verses or divine names on packaging.
+- [VAT filing and reverse charge](vat-filing-and-reverse-charge.md):
+  read for the return period, the 28-day rule and VAT on foreign
+  services.
 
 Sector rules:
 
@@ -160,8 +191,9 @@ More shared topics:
 - [After a leak: communications](data-breach-communications.md): read
   when customer data is exposed and a statement must be drafted.
 
-Evidence: [sources](sources.md). VAT treatment is out of scope; the
-e-invoicing process file above is the one tax-related exception.
+Evidence: [sources](sources.md). VAT treatment of a client's sales is
+out of scope; the e-invoicing and VAT filing files above hold the agency's
+tax-related facts.
 
 ## Escalation
 

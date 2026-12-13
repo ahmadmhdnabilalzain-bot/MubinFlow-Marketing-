@@ -5,6 +5,14 @@ check, and the sentence you may write. Numbers are in AED and carry
 their interval. A range you cannot write is a result you cannot
 report.
 
+## Map
+
+- Lines 16-44: reading a mix model.
+- Lines 45-71: reading a lift test.
+- Lines 72-91: reading attribution.
+- Lines 92-116: reading an experiment.
+- Lines 117-122: one report from four tools.
+
 ## Mix model (MX1)
 
 `runMixModel` returns, per channel, the contribution, return on spend

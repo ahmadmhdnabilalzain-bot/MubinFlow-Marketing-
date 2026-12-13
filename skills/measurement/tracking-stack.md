@@ -10,6 +10,20 @@ Server events and de-duplication are in
 [server-side events](server-side-and-dedup.md). Consent limits are in
 [consent and privacy](consent-and-privacy.md).
 
+## Map
+
+- Lines 27-48: the stack in one view.
+- Lines 49-64: tag manager rules.
+- Lines 65-84: GA4 set-up.
+- Lines 85-101: pixels and server counterparts.
+- Lines 102-119: enhanced conversions.
+- Lines 120-143: consent mode.
+- Lines 144-162: server-side tagging.
+- Lines 163-187: offline conversion import.
+- Lines 188-208: call and chat tracking.
+- Lines 209-220: build order for a new client.
+- Lines 221-233: what usually goes wrong.
+
 ## The stack in one view
 
 1. **Data layer** on the site: the page pushes events and values in a
@@ -158,8 +172,10 @@ home services).
 3. Create the conversion action for the import first, then upload; wait
    4 to 6 hours after creating it before the first upload [S73].
 4. Upload within 90 days of the click (63 days when enhanced-conversion
-   personal data is used) [S73][S74]. A conversion time earlier than the
-   click is rejected [S74]. Upload on a schedule; daily is typical.
+   personal data is used) [S73][S74]; the Google pages
+   re-read 2026-12-13 state neither age, so re-check. A conversion
+   time earlier than the click is rejected [S74]. Upload on a
+   schedule; daily is typical.
 5. Import the stage, not just the lead: qualified, attended, won, with a
    value where there is one. LinkedIn's API accepts events within the
    past 90 days with a matched user identifier [S20].
