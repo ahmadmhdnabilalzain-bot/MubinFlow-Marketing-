@@ -19,8 +19,10 @@ Limits: `platform-specs`, delivery ceilings.
 ## Steps
 
 1. List every destination as one row: id, platform and slot, language.
-   Done when each row is a placement a person could name ("Instagram
-   Reels, vertical short") and none says "social".
+   Markets: UAE only; foreign rows are removed, not priced, with a
+   one-line decline passed to the `account-manager` (`../uae.md`). The
+   version count is UAE-only. Done when each row is a placement a person
+   could name ("Instagram Reels, vertical short") and none says "social".
 2. For each row read the ceiling in `platform-specs` (delivery ceilings
    rule) and write the size asked beside it, as a pointer, never a copied
    figure. Done when the smallest output that serves each row is named.
@@ -43,6 +45,13 @@ Limits: `platform-specs`, delivery ceilings.
 9. Send the list to the `film-editor` (cuts and exports) and the
    `social-media-manager` (slots). Done when both have confirmed a
    slot for each row or a reason is open in Open items.
+
+## Worked case: a foreign row (fictional)
+
+Najd Dates lists a UAE release (16:9 master, 15 s and 6 s cuts, en and
+ar) and a release in a neighbouring country. The plan shows the UAE rows
+only: 6 files. The other row is one line, "declined, outside the UAE,
+passed to the `account-manager`", with no count, date or price.
 
 ## Decision points
 

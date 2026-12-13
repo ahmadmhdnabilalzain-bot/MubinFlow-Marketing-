@@ -66,6 +66,13 @@ records what a plan must know of each tool so a shot row is possible.
   plates 2:1) over a first-pass aim of 0.9, and the price as cost
   times 5. A shot over 8 s is cut into clips first. The plan quotes
   these rules; it never invents a price (the host's estimate does).
+- Worked sum (fictional client, Saffron Row): a generated line costs
+  AED 18 a clip and the film needs 10 kept shots. At the 0.9 first-pass
+  aim each kept shot costs 18 / 0.9 = AED 20, so the line is
+  10 x 20 = AED 200 on the sheet and AED 1,000 as price (x 5). No
+  discount. If the client asks for a cheaper variant after paying the
+  first instalment: the payment is final, the variant is a change order
+  priced the same way (sheet / 0.9, then x 5) and paid first.
 - `packages/delivery-profiles`: each destination's size, rate and
   loudness as data, and the file checker. The plan names a profile
   id, never a copied figure.

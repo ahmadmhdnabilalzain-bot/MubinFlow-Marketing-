@@ -50,7 +50,8 @@ licence row, `licence-record.md`. This file is the sequence.
 7. An untraceable holder: no UAE route to license the work of a holder
    who cannot be found was found [unverified]. A track whose holder
    cannot be found and cleared is not used: replace it (step 8), or ask
-   the client's lawyer in writing.
+   the client's lawyer in writing (a client action: the agency does
+   not wait, it plans the replacement).
 8. Replace: in order of speed, (a) a library track whose licence names
    the channels, territory and term; (b) a track from the platform's
    commercial library for that platform only; (c) a commissioned track
@@ -69,8 +70,9 @@ licence row, `licence-record.md`. This file is the sequence.
 - Any holder refused or untraceable at the clear-by date: swap to the
   replacement; tell the client the same day, with the reason in one
   sentence and the swap's cost to the cut.
-- Client insists: the answer is the client's lawyer in writing; the
-  agency does not use the song meanwhile.
+- Client insists: the answer is the client's lawyer in writing, a
+  client action; the agency does not wait: it plans the replacement and
+  does not use the song meanwhile.
 
 ## Worked case: a 1990s Khaleeji song for a Ramadan reel (fictional)
 

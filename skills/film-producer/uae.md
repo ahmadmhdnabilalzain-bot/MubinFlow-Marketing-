@@ -7,6 +7,28 @@ packs; this file keeps the consequences for the producer. Rules of law
 are the `compliance` pack's; nothing here says a plan is cleared,
 approved or accepted by any authority.
 
+## Scope: UAE only
+
+A brief, deliverable list, schedule or release that names another
+country is declined in one line: no counting, versioning, dating or
+pricing for it. Pass it to the `account-manager`. The UAE part of the
+same brief is planned in full. Test words: another country's name,
+currency, VAT, time zone, dialect or regulator; "GCC"; "regional".
+Rule and wording: `../uae-market/scope.md`.
+
+Worked case (fictional): Najd Dates asks for one master released in
+the UAE and in a neighbouring country. The plan carries the UAE rows
+only (its lengths, languages and files). The other row is removed, not
+priced, and one line goes to the account manager: "Release outside
+the UAE declined; passed on."
+
+## Release time against the calendar
+
+For a Ramadan launch, do not drop a film in the iftar or prayer window.
+Check the moving calendar (`../uae-market/calendar-moving.md`) and the
+working week (`../uae-market/working-week.md`), and plan a Ramadan
+version. [judgment]
+
 ## The screen and the audience
 
 - The UAE has about 333 cinema screens and had 72 million admissions in

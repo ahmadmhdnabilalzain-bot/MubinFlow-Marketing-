@@ -20,7 +20,16 @@ written in Open items.
 
 ## Rights and people
 7. Each person, place, track, font and clip has a rights row. Evidence:
-   the rights table.
+   the rights table. The log also has:
+   a. one row per generated element class (plates, crowds, period
+      settings, voices, music, likenesses), each with consent or
+      licence, owner, date and status;
+   b. exclusion rows, each with its cost and the action;
+   c. the risk themes every log covers: late vendor, rating, music, an
+      AI fault found late, Ramadan timing;
+   d. CSV rule: quote every field that holds a comma, keep the same
+      field count in every row, then parse the file back before
+      handing it in.
 8. Each task has an agent or a person and an owner. Evidence: the
    Who does what table.
 

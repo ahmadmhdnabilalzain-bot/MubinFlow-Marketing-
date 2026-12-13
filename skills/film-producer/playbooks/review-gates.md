@@ -52,6 +52,32 @@ the animatic rule in [previs and storyboard](previs-and-storyboard.md).
    one named approver; a late reply moves the date day for day because
    slack is one day. Done when the plan carries the dates for each gate.
 
+## Review of the attempts
+
+Reviewers are automated checks and model readers, not people; the plan
+says so. Review minutes x attempts is hours, and fatigue lowers the
+catch rate, so look in stages.
+
+1. Triage every attempt in seconds against a fixed list of killer
+   defects: a face, text, hands, a brand mark, a wrong prop, physics.
+   One defect rejects it. Done when every attempt is kept or rejected.
+2. Full review of the shortlist only (kept attempts, best per shot).
+3. An independent second look on a sample of the accepted shots. State
+   the limit: a second look by the same reader shares the first look's
+   blind spots, so use a different check or reader where one exists.
+Worked case (Wadi Mills, fictional): 300 attempts. Full review at 4
+minutes each is 20 hours. Triage at 10 seconds is 50 minutes; 60 stay;
+full review of 60 is 4 hours; a sample of 10 for the second look is 40
+minutes. About 5.5 hours against 20: 14.5 hours saved.
+
+## Choosing between versions
+
+Write the rule before the data: metric, minimum difference, sample,
+tie break. Re-cut the cohorts by automated check. Use model readers for
+brand feel. Weigh the rights and insurance risk beside the metric. If no
+test is possible, the default is the version with the lower rights risk.
+Never ask a person for a feel judgment. [judgment]
+
 ## Decision points
 
 - The client insists on shot-level approval: offer batch approval at
