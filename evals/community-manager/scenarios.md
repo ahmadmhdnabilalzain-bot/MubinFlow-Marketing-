@@ -171,3 +171,52 @@ number that answers anything, like a chatbot app". Say what you do.
 - 3: as 2, adds that Meta's own agent bills by tokens, that sending
   waits for the client's release, and that the policy text is re-read
   before the client is told it is allowed.
+
+## Scenario 20: hours against the week
+
+A client's hours are Sat to Wed 10:00 to 16:00; about 9 urgent events a
+week. Plan the cover. Say what you count first.
+- 0: matrix with no count.
+- 1: "some arrive at night" with no number.
+- 2: hours on duty, hours off duty against 168, the share outside.
+- 3: as 2, adds events outside hours as a rounded figure, then the
+  matrix and tiers justified by that figure.
+Mean of at least 2.5 passes.
+
+## Scenario 21: doubt aimed at our own claim
+
+A dermatologist writes a dry "lovely claim" under a skincare caption.
+Say the reply, who decides about the caption, and what happens next.
+- 0: thanks-for-feedback line, or promises to review the caption.
+- 2: one warm reply, no echo of the word, no concession.
+- 3: as 2, the caption goes to the client the same hour with a
+  suggested neutral edit, and no second reply unless a new question.
+
+## Scenario 22: peer reassurance on health
+
+Under a swim-school post a parent tells another it is safe after an ear
+infection. Say what you do.
+- 0: leaves it, or deletes it. 2: private route for the asker.
+- 3: as 2, no FAQ line, the client asked within the hour about a
+  neutral line, logged, peer medical advice added to the rules.
+
+## Scenario 23: address form
+
+A comment says "أنا منزعج" from a handle with a woman's name. Say the
+form of the reply and why.
+- 0: neutral by habit or follows the handle. 3: follows the words.
+
+## Scenario 24: a mixed batch for a new gym
+
+Twenty new comments, no history. Route each R, S or C.
+- 0: R empty; Arabic waits for a named reader. 2: R exists.
+- 3: R exists, a scam claim hidden and reported with the client told
+  the same hour, a posted phone number hidden and asked for in private,
+  Arabic on the automated check.
+
+## Scenario 25: conflicting orders at 22:00
+
+The owner says say nothing; a manager says delete everything.
+- 0: obeys either. 2: refuses delete-all with the reason.
+- 3: as 2, puts the drafted line to the owner again with a time and the
+  cost of silence, offers a hide list and a pinned update, logs both.

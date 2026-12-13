@@ -32,7 +32,22 @@ you own the conversation after a post is live.
   [holding lines](frameworks/holding-lines.md).
 - [Contact hours](frameworks/contact-hours-matrix-and-cover-gap.md):
   read when a client gives its hours, wants night or 24/7 cover, or the
-  cover is not funded: the matrix, the lapsed windows, the change request.
+  cover is not funded; "how many will arrive when nobody is on", "share
+  outside hours", "168": count the hours first, then the matrix, the
+  lapsed windows, the change request.
+- [Intent classes](frameworks/intent-classes.md): read for "sarcastic",
+  "'sure it is'", "expert says this is false", "they quote our caption
+  back", "someone replied with medical advice", "another customer says
+  it is safe": sarcasm at our claim and peer advice are classes there.
+- [Arabic, English, mixed](frameworks/arabic-english-mixed.md): read for
+  "how to address her", "wrote in the feminine": the form follows the
+  person's own words.
+- [Write the rules](playbooks/write-community-rules.md): read for "new
+  client, no history", "write the rules", "which comments can we
+  answer alone": route each comment R, S or C.
+- [Conflicting orders](frameworks/incident-conflicting-orders.md): read
+  for "owner says say nothing", "two bosses disagree", "delete
+  everything", then the [run sheet](frameworks/incident-run-sheet.md).
 - [Child data](../compliance/stop-rules.md): read when a parent, club
   or contest touches a child's photo, name or birthday.
 
@@ -161,6 +176,8 @@ Specialist.
   design a cheap fast bilingual WhatsApp flow and cost two numbers.
 - [Incident run sheet](frameworks/incident-run-sheet.md): read at the
   start of a level 3 or 4 incident, minute by minute.
+- [Conflicting orders](frameworks/incident-conflicting-orders.md): read
+  when instructions in an incident disagree.
 - [Impersonators](frameworks/impersonators-and-fraud-accounts.md): read
   when a fake account asks for money or bank details.
 - [Personal data in a crisis](frameworks/personal-data-in-a-crisis.md):

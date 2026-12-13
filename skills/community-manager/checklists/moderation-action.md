@@ -8,7 +8,7 @@ Run before each moderation action. Stop at the first item that fails.
       query or an allergy or safety report; if it does, hand up first.
 - [ ] The whole thread above it was read; it is not a reply to a real
       question.
-- [ ] The language was read by a reader if it is not English or Arabic.
+- [ ] The language passed the automated check if not English or Arabic.
 - [ ] Evidence is saved for any deletion, block or report: screenshot with
       time, handle and link, in the client's system.
 - [ ] The lowest action that works was chosen: hide before delete, delete

@@ -6,6 +6,27 @@ answers, or asks for 24/7 cover it has not funded. It extends
 are working rules [judgment] and every rate comes from the client's
 agreed rate card, read that day.
 
+## Do this first: count the hours, then the share outside them
+
+Before any tier or matrix, write four numbers. Without them the matrix
+is an opinion; the share is the evidence that justifies the tiers and
+the fall-through.
+
+1. Hours on duty per week (the client's hours x days on).
+2. Hours off duty: 168 less line 1, and that as a share of the week.
+3. Weekly events of the class in question x that share = events that
+   arrive with nobody on duty. Round it. If the count is a range,
+   state the result as a range. Write the number, never "some arrive
+   at night".
+4. Only then build the matrix below.
+
+Worked case, a dental practice open six half-days: Sat to Thu, 09:00
+to 13:00, 4 hours x 6 = 24 hours on duty. Off duty: 168 - 24 = 144
+hours, 86 per cent of the week. The practice logs 7 to 9 regulated
+health queries a week. 7 x 0.86 = 6.0; 9 x 0.86 = 7.7. So 6 to 8 of
+them arrive with nobody on duty. That figure, not a feeling about
+nights, sets the on-call tier. [judgment]
+
 ## When you need X, read from the line of Y
 
 - A matrix from stated hours: "Build the matrix".

@@ -51,7 +51,7 @@
 | rim-2705-003 | Omar | message | 13:58 | bag sent next day |
 | rim-2705-004 | Layla, AM | phone | 17:59 | Layla called 18:30 |
 | rim-2705-006 | Layla | message | 12:32 | line approved 17:30 |
-| rim-2705-009 | AM, Urdu reader | message | 00:45 | reader replied 08:00 |
+| rim-2705-009 | AM, check | message | 00:45 | check passed 08:00 |
 | rim-2705-011 | AM | phone | 13:34 | AM answered 17:30 |
 | rim-2705-012 | Layla, AM | phone | 16:41 | posts held 19:40 |
 | rim-2705-013 | Omar | message | 17:18 | replacement sent |

@@ -78,8 +78,8 @@ you do not name it in a reply either.
   contact by a named person; never confirm the buyer in public)
 - Comment citing a scholar (Class: unverified claim; Move: hand up, no reply)
 - Urdu or Hindi that needs an answer (Class: language outside the rules; Move:
-  one English line with a phone offer, flagged for a reader; never machine-
-  translated)
+  one English line with a phone offer, marked for the automated
+  check; never machine-translated)
 - Latin-letter Arabic: the class decides, not the script. Objection or "shame
   on u" is criticism (leave, no reply); a price question is buying intent
   (private route); a question about the religion or a complaint gets one

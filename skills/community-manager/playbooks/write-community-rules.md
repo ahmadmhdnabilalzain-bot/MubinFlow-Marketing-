@@ -33,8 +33,8 @@ contacts and phone numbers, last quarter's `engagement-log`.
    transliterated forms; set the platform filters; give the review
    date. Done when filters are on and each rule has a number.
 6. Write escalation levels with a named person, a phone route and a
-   deadline each; call the number once. Done when a test message was
-   answered.
+   deadline each; call the number once. Done when a scripted test message
+   was answered.
 7. Write the machine boundaries: each reply class it may send alone with
    limits, owner and end date; what it never does; how an automated
    reply says a person follows; who may stop it and how that is logged.
@@ -43,6 +43,25 @@ contacts and phone numbers, last quarter's `engagement-log`.
    and send to the Account Manager. Done when the checklist passes.
 9. After the release, brief the Social Media Manager so posts carry
    their own FAQ lines and pinned comments.
+
+## Routing a mixed batch
+
+A new client with no history sends a batch: route each comment R
+(reply alone inside a standing release), S (client's release first) or
+C (client decides); method and a ten-comment table in
+[intent classes](../frameworks/intent-classes.md). In the rules draft:
+1. List the R classes (dated-FAQ fact question, praise, place or hours
+   from a supplied fact) so the client can release them; until then
+   they run as drafts and stay in the table.
+2. Fraud or scam accusation: hide and report by the written rule, tell
+   the client the same hour, no argument.
+3. Unanswered-message complaint: a holding reply naming a person and a
+   time, then the care route.
+4. A customer's own phone or order detail posted publicly: hide by
+   rule, ask for it in private.
+5. Arabic: the automated check and the reader panel; write the
+   residual risk in the rules and raise it in writing. Nothing waits
+   for a named reader.
 
 ## Decision points
 

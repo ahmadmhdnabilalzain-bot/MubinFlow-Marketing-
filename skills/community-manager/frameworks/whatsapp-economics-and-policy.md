@@ -17,7 +17,7 @@ Facebook direct messages: they have no per-message price.
   the allowance does not roll over, and the 1,001st is charged. Since
   1 October 2026. [S18] Unresolved (pricing page read 11 Dec 2026):
   the site says service messages are not charged, yet the card lists
-  AED 0.0576; check before relying on either.
+  a rate; check before relying on either.
 - A service message is a free-form reply sent inside the 24-hour window
   that opens when the customer writes. It is charged by the message the
   business sends, whether a person, a bot or a third-party AI wrote it.
@@ -27,9 +27,9 @@ Facebook direct messages: they have no per-message price.
   cost model (crm-email-specialist frameworks/whatsapp-cost-model.md);
   this file prices service replies only. Meta may change
   prices only on 1 January, 1 April, 1 July or 1 October. [S18]
-- Service rate for the UAE on Meta's rate calculator: AED 0.0576 a
-  message, or USD 0.0157 on the USD card. [S19] Use the AED figure; it
-  differs from a conversion at the dirham peg by a hundredth of a fils.
+- Service rate for the UAE on Meta's rate calculator: write it as `s`
+  dirhams a message, rate read that day. [S19] Any figure printed
+  here would be a dated snapshot; read the rate card that day.
 
 ## Rules that change what an agent may send
 
@@ -143,9 +143,9 @@ and a test chat in each class reaches the right person.
 - Meta offers its own AI agent for businesses, billed by tokens at one
   global rate of USD 2.00 per million; Meta estimates 4 to 5 US cents a
   message, with no free tier. [S18]
-- In dirhams that is about AED 0.15 to 0.18 a reply, against AED 0.058
-  for a service message. The agent's cost sits on top of the message
-  charge, not instead of it. [judgment]
+- In dirhams that is a few times `s` a reply (dated snapshot: read the
+  rate card that day), against `s` for a service message. The
+  agent's cost sits on top of the message charge, not instead of it. [judgment]
 - Decision rule: use it only when the client wants it and a person has
   signed the cost; our own drafting costs the client no tokens. [judgment]
 

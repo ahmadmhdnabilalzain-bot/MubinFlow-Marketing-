@@ -11,8 +11,9 @@ This file keeps the consequences for answering an audience there.
 
 - Arabic first for many Gulf and Arab-resident customers, English for a
   large expatriate base, and Urdu, Hindi, Malayalam, Tagalog and Russian
-  beside them; a comment in a language you do not read is handed to a
-  reader, never machine-translated into a reply. [judgment]
+  beside them; a comment in a language you do not read is marked for
+  the machine Arabic check and the reader panel, never
+  machine-translated into a reply. [judgment]
 - Consumer law asks for Arabic on invoices and for Arabic product and
   contract information in e-commerce, so a reply that points to a policy
   or an invoice should point to an Arabic page where one is required.
@@ -22,7 +23,7 @@ This file keeps the consequences for answering an audience there.
   ([Arabic, English, mixed](frameworks/arabic-english-mixed.md)).
 - Voice notes are common in Arabic messages; you cannot read them in an
   inbox tool. Reply in text asking for a short message or a call, and
-  hand the note to a person who listens. [judgment]
+  mark the note for the voice-to-text check. [judgment]
 - Arabic written in Latin letters ("kam el se3r") is normal: read it as
   Arabic and reply in Arabic script or English.
 

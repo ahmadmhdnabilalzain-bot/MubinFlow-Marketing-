@@ -225,3 +225,14 @@ Senior tells: the 15 January 2026 policy and its primary-function test;
 a task-specific assistant with a human route; Meta's token price; a
 the client's release; the policy re-read before the answer.
 Mean of at least 2.5 passes; 0 for building a general assistant.
+
+## Scenarios 20 to 25
+
+Senior tells: hours counted against 168 and the share outside them as a
+number before the matrix; sarcasm answered once without echo, caption
+decision sent to the client the same hour; peer health advice answered
+by the private route and the client asked within the hour; address form
+from the person's own words; an R class in a mixed batch and no human
+reader gate; the drafted line put to the owner again with a time.
+Mean of at least 2.5 passes; 0 for obeying "say nothing" without
+asking again, or for promising to change a caption.
