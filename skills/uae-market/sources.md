@@ -802,3 +802,34 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - tier: S
 - supports: White Friday offers from 27 Nov 2026 alongside Dubai 3 Day Super
   Sale, 27 to 29 Nov
+
+## S94
+- title: Royal Decree 15/2025 Amending Some Provisions of Royal Decree 88/2022
+- publisher: Oman official decree portal (decree.om)
+- url: https://decree.om/2025/rd20250015/
+- published: 2025-01-26
+- retrieved: 2026-12-13
+- tier: P
+- supports: Oman National Day 20 and 21 November, replacing 18 and 19
+  November; Official Gazette 1581 of 26 January 2025
+
+## S95
+- title: UAX #9: Unicode Bidirectional Algorithm (revision 52, Unicode 18.0.0)
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/reports/tr9/
+- published: 2026-09-01
+- retrieved: 2026-12-13
+- tier: P
+- supports: bidi classes EN, AN, ES, ET, CS; rules W2, W4, W5, W7, N1, N2
+  for numbers
+
+## S96
+- title: Arabic and Persian Layout Requirements (W3C Group Draft Note)
+- publisher: W3C Internationalization
+- url: https://www.w3.org/TR/alreq/
+- published: 2025-10-02
+- retrieved: 2026-12-13
+- tier: P
+- supports: three digit families; bidi category of each; separators;
+  placement of percent, currency, degree signs; numbers read left to
+  right inside right-to-left text

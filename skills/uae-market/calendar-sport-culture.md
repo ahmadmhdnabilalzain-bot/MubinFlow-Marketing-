@@ -101,10 +101,10 @@ For each: who announces; what to do now.
 - Black Friday, White Friday, Yellow Friday, 11.11: retailers
   announce windows each year; no retailer page could be read. Do not
   state a window. Whether sale claims carry rules is for `compliance`.
-- Gulf national days (Saudi 23 Sep, Oman 18 Nov, Bahrain 16 Dec,
-  Qatar 18 Dec, Kuwait 25 and 26 Feb): each government announces the
-  days off each year; no official page could be read. Ask the client
-  for the market's date, and see
+- Gulf national days (Saudi 23 Sep, Oman 20 and 21 Nov since 2025
+  [S94], Bahrain 16 and 17 Dec, Qatar 18 Dec, Kuwait 25 and 26 Feb):
+  the dates are fixed, the days off are announced each year. The
+  gcc-markets pack national-days file holds the table; see also
   [neighbouring markets](neighbouring-markets.md).
 - Valentine's Day, Mother's Day, Halloween, Christmas: retail and
   community moments; no UAE source read for their standing. The
