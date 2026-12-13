@@ -127,11 +127,24 @@ A typical figure can be true and still mislead. Before it prints:
 3. **Ask whether the reader's decision depends on the worst case.** A
    buyer planning around a deadline cares about the tail, not the
    middle.
-4. **Disrupted periods**: say whether each is in or out of the figure,
-   and warn the reader in the line itself ("typical, outside the works").
+4. **Disrupted periods**: a bad spell is out only with its dates shown
+   in the line, and the figure with and without it; see step 8.
 5. **Rule**: a figure that is true but misleads for the reader's
    decision is a claim to qualify or drop. The standard is what the
    reader will believe, not what the table permits.
+
+6. **The base is every order placed, not only those delivered.** Late
+   and failed orders are part of the speed a customer meets. Compute the
+   typical figure and the tail on both bases and on the whole period,
+   with the share above the figure beside it: run
+   `scripts/typical-figure.mjs`. Done when both bases are written down.
+7. **Split by daypart, area and busy period**, Ramadan evenings
+   included where the client sells then. Done when the worst split is
+   named, or none differs.
+8. **Leaving a bad spell out is cherry-picking** unless the line gives
+   its dates and the figure with and without it; otherwise ask for
+   current data for that spell. No warm line built on delivered orders
+   only. Worked case: [laundry](../examples/laundry-typical-figure.md).
 
 Worked case (invented): a florist's data show a median delivery of 1
 day, but in a holiday week one order in five took 4 days. Quote

@@ -119,6 +119,32 @@ worth acting on, and what is done if the result lands inside the noise.
 The interval and sample arithmetic are in [test statistics](
 ../../measurement/test-statistics.md); do not copy it here.
 
+## The rule for the next read
+
+Write this before the test runs, so the numbers cannot choose the
+rule. Worked case: [fragrance test](../examples/fragrance-test-rule.md).
+
+1. **Break-even, two ways.** Per click: cost per click over profit per
+   order gives the order rate a click must reach. Against the fixed
+   budget: the budget plus fixed costs, over profit per order, gives the
+   orders needed; over the clicks the budget buys, that is the rate.
+   Where the two differ, the second decides, because it carries the
+   fixed costs. Say which decides and why.
+2. **The interval for the lift.** Run `scripts/test-decision.mjs` with
+   both arms and the break-even lift in points (break-even rate less the
+   control's rate, never below zero). Done when lift and 95 per cent
+   interval are written down.
+3. **The rule.** Ship only if the lower bound clears break-even. Keep
+   the control if the upper bound is under it. Between the two is "no
+   evidence either way", and the brief's tie-break applies: cheaper,
+   safer, or run longer at a stated cost.
+4. **Mix effect.** A headline can change who clicks. Also read orders and
+   order value by arm as revenue per click; a rule on clicks alone
+   can ship the arm that brings browsers.
+
+Done when the plan ends in a rule a stranger could apply to the next
+numbers.
+
 ## When results are bad
 
 - Test returns "no difference": the variants were too close. Test a

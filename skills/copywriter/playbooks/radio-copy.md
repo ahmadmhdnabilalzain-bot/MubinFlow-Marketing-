@@ -68,6 +68,11 @@ ask the strategist and name no listening figure that you were not given.
    handle ("WhatsApp Daleel"). Spoken web addresses with hyphens,
    slashes or more than one word fail. Done when one hearing is enough
    to act.
+6a. **One route, said at least twice.** One contact route only (a name
+   to search or one number), said in the body and said again in the
+   tag; never a second route. Run `scripts/radio-check.mjs` for the
+   count. Done when the route is said at least twice and no other is
+   found. Worked case: [car wash](../examples/car-wash-radio.md).
 7. **Write the numbers and names for the mouth.** Numbers as spoken
    (say "twenty twenty-seven", not "2027"); phone numbers in groups of
    three or four with the pauses marked; names with a phonetic gloss
@@ -91,6 +96,11 @@ ask the strategist and name no listening figure that you were not given.
     four seconds for it [judgment]; if it will not fit, the claim is
     too heavy for radio and moves to another medium
     ([claims](../checklists/claims-and-policy.md)).
+11a. **Read the flight for the period.** A flight that touches Ramadan or
+    Eid: read daypart and tone for the first days in the
+    [seasonal playbook](seasonal-copy.md) and write the changed hours into
+    the notes. The notes name the automated Arabic check run and label
+    the Arabic unreviewed. Done when the notes carry all three.
 12. **Send the script** in the broadcast layout: spot length, flight
     dates, the voices as labelled parts, sound cues in brackets, the
     tag last; English in capitals with wide line spacing so the
@@ -150,16 +160,14 @@ line read last.
 - **Humour**: the voice guide allows it and the attested-usage check confirms
   that it travels across the station's listeners. A pun in one language rarely
   survives the other; drop it before transcreating.
-- **A music-led spot**: the words must still work with the music off;
-  the sound designer owns the mix.
+- **A music-led spot**: the words must work with the music off.
 - **Two executions in one flight**: write a pair with the same tag and
   voice and a different scene, so the second airing is still
   recognisable. Do not write more than two until the first has aired.
-- **A client who wants the full address and phone number**: one
-  contact only. The rest is on the landing page the action leads to.
-- **Ramadan and Eid flights**: the calendar and tone rules are in
-  [UAE market](../../uae-market/SKILL.md); here, check that the offer
-  dates, greetings and music suit the period before the read.
+- **A client who wants the address and phone number**: one contact
+  only; the rest is on the landing page.
+- **Ramadan and Eid flights**: step 11a; calendar rules in
+  [UAE market](../../uae-market/SKILL.md).
 
 ## Worked example: Daleel Home Care, :30, English and Arabic (fictional)
 
@@ -287,12 +295,7 @@ play the spot over a phone speaker to someone who has not seen the
 brief and ask what it was for. A pass is four listeners of five who name
 the brand and the action [judgment; to measure in the first real job].
 
-When the spot is voiced by a synthetic voice, the elevenlabs pack holds
-the audio tags, pronunciation and Arabic delivery.
-
-## Effort
-
-One :30 and its :15 in two languages, timed and logged: half a day.
+For a synthetic voice, see the elevenlabs pack.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

@@ -36,9 +36,26 @@ open the live policy for each placement.
       meaning.
 - [ ] Awards and accreditations cite the awarding body and year.
 
+## Read what the line implies
+
+Run on every line, English and Arabic. Worked case:
+[optician](../examples/optician-implied-defects.md).
+
+1. Read the English alone, the Arabic alone, then together.
+2. For each line ask what it implies besides what it says: a prior loss
+   ("get it back"), a trait of the viewer, a ranking, a comparison, an
+   outcome, a time.
+3. List each as its own defect; merge a pair only when one source fixes
+   both.
+4. Rank by what a platform or regulator acts on first.
+5. Give each fix as a rewritten line. Done when every defect has one.
+
 ## Prices and offers
 
 - [ ] Price shown in AED, tax treatment stated where it matters.
+- [ ] Every price on the basis the customer pays (5 per cent VAT on
+      the selling price), and a percentage off checked against the
+      shelf price the customer would have paid.
 - [ ] "Was" prices were charged before; dates and conditions shown.
 - [ ] Discount or sale permit is held where required ([UAE](../uae.md)).
 - [ ] Free or bonus items have their terms stated.
