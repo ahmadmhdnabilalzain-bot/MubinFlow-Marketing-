@@ -15,8 +15,8 @@ the shared pack: [intervals](../../measurement/intervals.md).
 
 ## Map
 
-- The rule, line 21; a partial matrix, 47; generated speech, 77;
-  a small panel, 113; what to write, 144.
+- The rule, line 21; a partial matrix, 51; generated speech, 81;
+  a small panel, 117; what to write, 148.
 
 ## The rule
 
@@ -43,6 +43,10 @@ platforms].
 | 100 | 20 | up to 12 faulty (12%) |
 | 300 | 20 | up to 40 faulty (13%) |
 | 300 | 50 | up to 15 faulty (5%) |
+
+For a size not in the table, compute k from the formula, or take the
+quick bound k = 3 x N / n, which sits at or above the exact figure
+(7 clean of 28: 12, against an exact 8) [judgment: arithmetic].
 
 ## A partial render matrix
 
