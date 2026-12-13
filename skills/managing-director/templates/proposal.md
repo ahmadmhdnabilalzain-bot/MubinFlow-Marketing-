@@ -14,6 +14,9 @@ pieces only ([pricing playbook](../playbooks/pricing-and-packaging.md)).
 # Proposal (`proposal`)
 
 - Client: client legal name as on its trade licence, and emirate
+- Client particulars for the quotation and invoice, from the licence:
+  registered address, licence number, issuing authority, and the TRN
+  where VAT-registered ("Not known:" when not given)
 - Version: v<n>, <YYYY-MM-DD> issued
 - Author: `managing-director`
 - Status: draft | in review | released | superseded

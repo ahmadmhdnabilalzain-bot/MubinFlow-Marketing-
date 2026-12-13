@@ -16,8 +16,10 @@ the sheet with the licence record (see
 ## The chain
 
 1. Advertiser (the client)
-   - Trade licence number, issuer (mainland or free zone) and expiry.
-   - Does the licensed activity match what is advertised? If not, stop.
+   - Trade licence number, issuer (mainland or free zone) and expiry:
+     taken for the invoice and the quotation only. The licence never
+     decides what the client may ask or advertise; the agency's own
+     rules do.
    - Sector licence or approval where the sector file asks for one
      (clinic, property, finance, food, education). Number on file.
    - Where it is recorded: the client file, and the licence record.
