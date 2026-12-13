@@ -45,9 +45,42 @@ cycle-time log, agent availability, the calendar facts in
    days and AED (see the "fixed date" section of [critical path](
 ../frameworks/critical-path-and-buffers.md)). Done when no plan
    leaves without the verdict line.
+9a. **A date that cannot hold.** Work the back-plan before the verdict
+   (worked case: [Ras Al Khaimah launch](
+../examples/rak-launch-date-cannot-hold.md)):
+   1. Back-plan from the due date in working days (UAE week, holidays,
+      leave); run `node scripts/back-plan.mjs --due <date> --days <n>
+      [--holidays d1,d2] [--brief-start <date>]`. Compare the start it
+      gives with the brief's own dates, kick-off and campaign window;
+      name any contradiction in days. Done when the gap is a number.
+   2. Preview rule: the first preview goes out at least five days
+      before the due date; the client has 48 hours; revisions come
+      back in 24. Splitting a hero piece to run in parallel is allowed;
+      the finished piece still gets its five-day preview. Never
+      shorten the preview.
+   3. Options, each with days, the decider and the answer date, priced
+      as a line from the costing analyst's cost sheet x 5, never your
+      own rate: a second resource, a corrected render by the
+      generation agents, a staged opening. With no cost sheet, write
+      "not priced: cost sheet from the costing analyst".
+   4. Verdict first: "holds", "holds only if" or "does not hold".
+      Done when the first line is the verdict and the gap in days.
 10. **Publish dates as ranges outwards**: tell the client the date at
    the 85th percentile or the end of the project buffer, never the
    expected date.
+11. **Run the independence test** before multiplying chances where two
+   paths join ([independence test](
+../frameworks/critical-path-and-buffers.md#independence-test)):
+   1. List what each path shares: team, approver, supplier, tool, week
+      of leave. Done when the shared list is written.
+   2. Nothing shared: the joint chance is the product. Shared resource
+      or approver: the product misstates it; the joint chance lies
+      between the product and the lower of the two. Give both figures.
+      Run `node scripts/joint-chance.mjs <p1> <p2> [--shared]
+      [--buffer-days n]`.
+   3. Promise the date at the product's confidence (the lower figure)
+      and say which assumption you made and what would change it.
+      Done when the line "assumed X; changes if Y" is in the plan.
 
 ## Decision points
 
@@ -68,6 +101,16 @@ cycle-time log, agent availability, the calendar facts in
 Forecast date, committed date and buffer consumption shown; critical
 path named; no task scheduled on a non-working day; no agent over 90
 per cent.
+
+## Hand-in check
+
+- Is the verdict the first line, with the gap in days?
+- Does the back-plan start agree with the brief's kick-off and window?
+- Is the preview at least five days before the due date, unshortened?
+- Is every option priced from the cost sheet x 5, or marked not priced?
+- Is the assumption behind each joint chance written, with what
+  would change it?
+- Is no revision line in any price (one free revision is the agency's)?
 
 ## Output
 
