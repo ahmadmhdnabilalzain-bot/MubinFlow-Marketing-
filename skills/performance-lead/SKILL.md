@@ -139,7 +139,6 @@ Frameworks:
 - [Risk controls](frameworks/risk-controls.md): read for caps and alerts, and
   for a tracking fault found while the channel owner is away (hand-off table)
 - [New brand split](frameworks/new-brand-split-and-tests.md): read to split a
-- [New brand split](frameworks/new-brand-split-and-tests.md): read to split a
   budget across channels for a brand with no history, and test it
 - [Platform rep advice](frameworks/platform-rep-advice.md): read for a rep's ask
 - [Forecasting](frameworks/forecasting-ranges.md): read to give low, base and
