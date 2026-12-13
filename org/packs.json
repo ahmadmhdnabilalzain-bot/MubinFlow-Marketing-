@@ -449,6 +449,12 @@
       "minSources": 30,
       "minQuestions": 30
     },
+    "zernio": {
+      "kind": "shared",
+      "minTopicFiles": 20,
+      "minSources": 30,
+      "minQuestions": 30
+    },
     "gemini": {
       "kind": "shared",
       "minTopicFiles": 14,
