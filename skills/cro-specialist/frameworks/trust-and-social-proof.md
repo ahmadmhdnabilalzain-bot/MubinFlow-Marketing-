@@ -49,7 +49,8 @@ clutter and, if unverifiable, risk.
 - Process and transparency: price ranges, what happens after you
   enquire, who answers.
 - Live activity ("12 people viewing"): do not use unless truly real;
-  the FTC lists false activity messages as a dark pattern [S55].
+  the agency treats false activity messages as a dark pattern
+  [judgment].
 
 ## Where proof goes
 

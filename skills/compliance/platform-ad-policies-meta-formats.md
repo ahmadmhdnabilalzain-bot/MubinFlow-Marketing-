@@ -17,9 +17,7 @@ has no page of either name). The nearest current pages are "Prohibited
 commercial practices" [S174] (deceptive pricing, unauthorised
 endorsements, guaranteed investment returns; no further detail) and
 "Health and wellness" [S175] (no set-time result promises, no cure
-claims). Do not cite the old pages. UK advertising
-regulator pages (ASA and CAP) are used as a yardstick for good
-practice, not as UAE law. Meta's Ad Library shows ads that were
+claims). Do not cite the old pages. Meta's Ad Library shows ads that were
 running, not ads that were approved by a regulator or that worked
 [S163]: a live ad is no proof of compliance. The ICC code, revised in 2024,
 names influencer marketing and AI use as core areas [S170].
@@ -36,11 +34,11 @@ names influencer marketing and AI use as core areas [S170].
 - **Before and after, timeline, quiz.** Meta lets general cosmetic
   products and procedures show before-and-after, restricts cosmetic,
   weight-loss and supplement ads to people 18 or older, and treats
-  clickbait with promised results in a set time as a breach [S167].
+  clickbait with promised results in a set time as a breach [S175].
   Check: images genuine, same person, same light and typical; regulator
-  approval for clinics ([healthcare](healthcare-advertising.md)). A UK
-  ruling found before-and-after ads misleading with no proof they were
-  genuine or typical [S165]. Stricter rule wins.
+  approval for clinics ([healthcare](healthcare-advertising.md)). An
+  image with no proof it is genuine or typical misleads under the
+  consumer protection law [S11] [judgment]. Stricter rule wins.
 - **Native screenshots (chat, post, search, order email).** A faked
   screenshot that puts words in a real person's mouth, or passes as a
   real conversation, is a misleading advertisement test case
@@ -48,7 +46,7 @@ names influencer marketing and AI use as core areas [S170].
   openly staged scene with a label. Stop if a real person or real brand
   is named in invented text.
 - **News, billboard and magazine mock-ups.** An ad must stay
-  recognisable as an ad [S166]. Check: no real masthead, no "as seen
+  recognisable as an ad [judgment]. Check: no real masthead, no "as seen
   in" for an outlet that did not cover the client, a label when the
   layout resembles editorial. Real press needs a dated source.
 - **Founder note or "we messed up" letter.** An invented reason creates
@@ -60,8 +58,9 @@ names influencer marketing and AI use as core areas [S170].
   policies file. Check: partnership tag, claims on the log, comment
   author's consent.
 - **Review cards, testimonial walls, press badges.** Check: each quote
-  is genuine with proof, permission and contact details on file [S164].
-  A paid, owning or related voice is disclosed [S164]. Counts are dated
+  is genuine with proof, permission and contact details on file
+  [judgment]. A paid, owning or related voice is disclosed
+  [judgment]. Counts are dated
   ([endorsements](comparative-and-endorsements.md)). No review written
   by the advertiser as a customer.
 - **Us versus them.** Check: every row provable; the comparative file
@@ -83,11 +82,10 @@ names influencer marketing and AI use as core areas [S170].
 ## 3. Urgency and scarcity
 
 - A deadline must be real and end when stated. A timer that restarts,
-  or an offer that carries on, misleads; UK rulings found a restarted
-  clock and a timer whose offer continued misleading [S168].
+  or an offer that carries on, misleads [S12] Art 8(2) [judgment].
 - Stock lines ("only 14 left", "limited stock") need a stock figure or
-  a reasonable demand estimate; UK rulings went against a low-stock bar
-  that did not match stock [S167].
+  a reasonable demand estimate [judgment]; a bar that does not match
+  stock misleads [S12] Art 8(2).
 - Translate to the UAE rule: a deceptive claim about the terms and
   procedures of contracting breaches the consumer-protection
   regulation [S12] Art 8(2). A time-limited discount also needs its

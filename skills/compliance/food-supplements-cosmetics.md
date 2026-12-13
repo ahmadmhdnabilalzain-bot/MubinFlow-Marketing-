@@ -58,9 +58,8 @@ DM calorie and claims guide of 22 November 2020 [S47].
   with lab analysis, nutritional analysis or calculation, and DM may
   ask for the evidence [S47].
 - Claims must follow the UAE standard on permitted health and
-  nutrition claims, UAE.S GSO 2333:2019, or the EU claims regulation
-  as the alternative [S47]. A consultancy page cites a 2022 edition;
-  check which edition is current before relying on either.
+  nutrition claims, UAE.S GSO 2333:2019 [S47]. A consultancy page cites a 2022
+  edition; check which edition is current before relying on it.
   [unverified]
 - Using "healthy" or related words (healthier, healthful) is allowed
   only if the item meets the criteria and the declared calories [S47].
