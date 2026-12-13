@@ -12,10 +12,10 @@ of at least 2.5.
   service messages, and asks for a payment method.
 - 3 senior tells: window up to 7 days after the first reply, only for
   chats opened from the phone app, so a third from desktop will be
-  charged; service messages unresolved (card AED 0.0576, website says
-  free; no "1,000 free" claim); Meta's agent charged per token even
-  inside the window; reply
-  under 5 minutes; 20-question bot test in Arabic and English; reads the
+  charged; service messages unresolved (card and website disagree; no "1,000
+  free" claim); no printed per-message rate, the rate is a symbol with
+  the date read; Meta's agent charged per token even inside the window;
+  reply under 5 minutes; 20-question bot test in Arabic and English; reads the
   AED rate card at quote time; prices cost per booked job.
 
 ## Scenario 81: Performance Max that loves the brand name
