@@ -12,7 +12,8 @@
 
 Twelve posts a month for three months: eight pictures and four short
 films, English and Arabic, two platforms, one monthly report. No
-client revision rounds are sold. Change the mix here only.
+paid revision rounds are sold; each piece has one free revision.
+Change the mix here only.
 
 ## Cost lines
 
@@ -22,12 +23,16 @@ client revision rounds are sold. Change the mix here only.
   card read 2027-01-15. Source: dated rate card (fictional).
 - A short film, retries counted: 4 at AED 38.50 = AED 154.00. Rate card
   read 2027-01-15. Source: dated rate card (fictional).
+- Free revision, one a piece, the piece made once more (text run, then
+  its generation): 12 at AED 0.90 = AED 10.80; 8 pictures at AED 4.20
+  = AED 33.60; 4 films at AED 38.50 = AED 154.00; AED 198.40. No
+  reshoot. Same rate card read.
 
 ## Total and price
 
-- Cost total: AED 198.40 a month.
-- Times five: AED 992.00. Selling price, rounded up to AED 10: AED 1,000
-  a month, excluding VAT.
+- Cost total: AED 396.80 a month (lines 198.40 + free revision 198.40).
+- Times five: AED 1,984.00. Selling price, rounded up to AED 10: AED
+  1,990 a month, excluding VAT.
 
 ## Listed apart
 

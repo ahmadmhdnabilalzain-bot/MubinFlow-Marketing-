@@ -25,28 +25,34 @@ cost = that / 5 / 3.6725.
 Per post (USD): picture 4.55; carousel 4.92; film of 20 s 47.87
 (Seedance: 5 x (4 + 3 + 2 + 2) = 55 generated s / 0.9 x 0.6518 =
 39.83; Claude 7.46, four stills 0.44, voice, music, read 0.15).
-Month lines 5.43.
-- 5 x 4.55 + 3 x 4.92 + 8 x 47.87 + 5.43 = USD 425.94.
-- AED 1,564.28; x 5 = 7,821.40; price AED 7,830.
-- VAT 391.50; gross 8,221.50. Over the net budget by AED 1,830.
+Free revision of each, costliest element once: picture 4.55;
+carousel 4.49; film 47.32 (39.83 + 7.46 + read 0.03). So a post with
+its revision: picture 9.10; carousel 9.41; film 95.19. Month lines
+5.43.
+- 5 x 9.10 + 3 x 9.41 + 8 x 95.19 + 5.43 = USD 840.68.
+- AED 3,087.40; x 5 = 15,437.00; price AED 15,440.
+- VAT 772.00; gross 16,212.00. Over the net budget by AED 9,440.
 It does not fit.
 Method: cost the brief first, then say yes or no.
 
 ## 4. Options that fit
 One swap at a time, price after each: 7 films and 6 pictures
-AED 7,030; 6 films and 7 pictures AED 6,240; both over.
-- A: 8 pictures, 3 carousels, 5 films of 20 s (16 posts): USD
-  295.97, AED 1,086.93, price AED 5,440, VAT 272.00, gross 5,712.00.
-- B: 5 pictures, 3 carousels, 6 films of 15 s (one people, one
-  hero, one plate; 14 posts): USD 285.90, AED 1,049.98, price AED
-  5,250, VAT 262.50, gross 5,512.50.
-Method: change the film seconds, then the film count, then the post
-mix; stop when two options sit at or under the ceiling.
+AED 13,860; 6 films and 7 pictures AED 12,280; both over. The
+revision is booked on every film, so films carry the price.
+- A: 8 pictures, 3 carousels, 2 films of 20 s (13 posts): USD
+  296.84, AED 1,090.14, price AED 5,460, VAT 273.00, gross 5,733.00.
+- B: 5 pictures, 3 carousels, 3 films of 15 s (one people, one
+  hero, one plate; 11 posts): USD 320.87, AED 1,178.40, price AED
+  5,900, VAT 295.00, gross 6,195.00. A 15 s film is 40.49 made and
+  40.08 revised (32.59 + 7.46 + 0.03).
+Method: change the film count, then the film seconds, then the post
+mix; stop when two options sit at or under the ceiling. The revision
+line is never dropped to fit: a budget is met by the package.
 
 ## 5. Recommendation
-A. It keeps every film whole, with its faces shot, and has more
-posts. The multiplier, the model, the pass rate and the Claude runs
-are as for the brief.
+A. It keeps every film whole, with its faces shot, has more posts
+and a lower price. The multiplier, the model, the pass rate and the
+Claude runs are as for the brief.
 Method: recommend on what the client keeps, in one sentence.
 
 ## 6. The voice artist
@@ -60,16 +66,16 @@ sits in a service line.
 
 ## 7. The line for the Account Manager
 ```
-نقترح لكم باقة من ١٦ منشوراً: ٨ صور، و٣ كاروسيل (٥ شرائح)،
-و٥ أفلام قصيرة مدة كل فيلم ٢٠ ثانية، بالعربية والإنجليزية.
-سعر الباقة ٥٬٤٤٠ درهماً، وتُضاف ضريبة القيمة المضافة ٥٪
-(٢٧٢ درهماً) ليصبح الإجمالي ٥٬٧١٢ درهماً.
+نقترح لكم باقة من ١٣ منشوراً: ٨ صور، و٣ كاروسيل (٥ شرائح)،
+و٢ من الأفلام القصيرة مدة كل فيلم ٢٠ ثانية، بالعربية والإنجليزية.
+سعر الباقة ٥٬٤٦٠ درهماً، وتُضاف ضريبة القيمة المضافة ٥٪
+(٢٧٣ درهماً) ليصبح الإجمالي ٥٬٧٣٣ درهماً.
 أتعاب المعلّق الصوتي تُدفع بشكل منفصل بحسب عرضه، وسنزوّدكم
 بعرضه قبل البدء.
 ```
-We propose 16 posts: 8 pictures, 3 carousels (5 slides) and 5 short
+We propose 13 posts: 8 pictures, 3 carousels (5 slides) and 2 short
 films of 20 seconds each, in Arabic and English. The package is AED
-5,440; VAT at 5% (AED 272) is added, making AED 5,712 in all. The
+5,460; VAT at 5% (AED 273) is added, making AED 5,733 in all. The
 voice artist's fee is paid separately at the artist's quote, which
 we will send before work starts.
 Method: counts and price from the proposal digit for digit, VAT

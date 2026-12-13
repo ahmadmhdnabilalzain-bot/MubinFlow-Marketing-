@@ -32,8 +32,8 @@ Operations Manager and Managing Director; the owner decides what
 follows (a price change, a package change).
 
 ## Worked
-Sheet total AED 439.88; price 2,200. Margin on the sheet: (2,200 -
-439.88) / 2,200 = 80.0%. A month's actual cost of AED 520 gives
-(2,200 - 520) / 2,200 = 76.4%. Say so; change nothing alone.
+Sheet total AED 843.06; price 4,220. Margin on the sheet: (4,220 -
+843.06) / 4,220 = 80.0%. A month's actual cost of AED 1,000 gives
+(4,220 - 1,000) / 4,220 = 76.3%. Say so; change nothing alone.
 
 Guidance for the agency's pricing, not legal or tax advice.

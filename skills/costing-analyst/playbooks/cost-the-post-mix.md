@@ -24,7 +24,8 @@ would make picture-heavy clients subsidise film-heavy ones.
 
 ## Per-post costs from the assumed mix, USD
 - Picture about 4.55; carousel about 4.93; 20-second film about 22.52
-  (1080p Seedance is 14.48 of it).
+  (1080p Seedance is 14.48 of it). Free revision of each, added to
+  the sheet: picture 4.55; carousel 4.49; film 21.97.
 - Monthly lines (plan, report, research, share) about 5.43.
 
 ## Decision points

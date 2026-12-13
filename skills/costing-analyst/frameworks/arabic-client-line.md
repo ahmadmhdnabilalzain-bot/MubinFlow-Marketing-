@@ -52,18 +52,18 @@ quote, and we will send it before work starts.
 ```
 
 ## Worked: the bakehouse option
-(Package AED 5,440; VAT AED 272; gross AED 5,712.)
+(Package AED 5,460; VAT AED 273; gross AED 5,733.)
 ```
-نقترح لكم باقة من ١٦ منشوراً: ٨ صور، و٣ كاروسيل (٥ شرائح)،
-و٥ أفلام قصيرة مدة كل فيلم ٢٠ ثانية، بالعربية والإنجليزية.
-سعر الباقة ٥٬٤٤٠ درهماً، وتُضاف ضريبة القيمة المضافة ٥٪
-(٢٧٢ درهماً) ليصبح الإجمالي ٥٬٧١٢ درهماً.
+نقترح لكم باقة من ١٣ منشوراً: ٨ صور، و٣ كاروسيل (٥ شرائح)،
+و٢ من الأفلام القصيرة مدة كل فيلم ٢٠ ثانية، بالعربية والإنجليزية.
+سعر الباقة ٥٬٤٦٠ درهماً، وتُضاف ضريبة القيمة المضافة ٥٪
+(٢٧٣ درهماً) ليصبح الإجمالي ٥٬٧٣٣ درهماً.
 أتعاب المعلّق الصوتي تُدفع بشكل منفصل بحسب عرضه، وسنزوّدكم
 بعرضه قبل البدء.
 ```
-We propose 16 posts: 8 pictures, 3 carousels (5 slides) and 5 short
+We propose 13 posts: 8 pictures, 3 carousels (5 slides) and 2 short
 films of 20 seconds each, in Arabic and English. The package is AED
-5,440; VAT at 5% (AED 272) is added, making AED 5,712 in all. The
+5,460; VAT at 5% (AED 273) is added, making AED 5,733 in all. The
 voice artist's fee is paid separately at the artist's quote, which
 we will send before work starts.
 Method: fill each slot from the proposal digit for digit; delete a
@@ -73,7 +73,7 @@ slot with nothing in it.
 - ٣ إلى ١٠: counted noun in the plural, the number as given: ٨ صور،
   ٥ أفلام، ١٠ ثوانٍ.
 - ١١ فأكثر: the counted noun in the singular, accusative: ٢٠
-  منشوراً، ٢٥ ثانية، ٥٬٤٤٠ درهماً.
+  منشوراً، ٢٥ ثانية، ٥٬٤٦٠ درهماً.
 - Amounts from eleven dirhams up take the singular accusative:
   ٤٬٩٣٠ درهماً. Three to ten dirhams take the plural: ٥ دراهم.
 

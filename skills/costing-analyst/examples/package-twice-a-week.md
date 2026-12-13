@@ -8,8 +8,9 @@ USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7]. Excluding VAT.
   4 short films of 20 seconds, 1080p.
 - Arabic and English; up to three platforms; monthly report.
 - Pictures 2K high. Films: 4 start stills each, voice in both
-  languages, one music track. No Blender, no licence, no client
-  revision rounds sold. 90% of generations pass first time.
+  languages, one music track. No Blender, no licence, no paid
+  revision rounds sold; one free revision a piece. 90% of generations
+  pass first time.
 
 ## Lines (USD, one month)
 - Claude pictures x3: 13.33 (counted runs)
@@ -26,15 +27,20 @@ USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7]. Excluding VAT.
 - Resizes to other platforms: plain crops by own tools, none paid
   (one generation a piece)
 - RunPod GPU time: none in this mix
+- Free revision, one a piece, costliest element once: pictures x3
+  at 4.55 = 13.65; carousels x2 at 4.49 (run 4.38 + a slide
+  0.11) = 8.98; films x4 at 21.97 (run 7.46 + read 0.03 +
+  14.48 Seedance) = 87.88; total 110.51
 
-Total: USD 119.78. In AED: 439.88.
-Times five: AED 2,199.40. Selling price, rounded up to AED 10:
-**AED 2,200** a month, excluding VAT.
+Total: USD 229.56 (lines 119.05 + free revision 110.51).
+In AED: 843.06.
+Times five: AED 4,215.30. Selling price, rounded up to AED 10:
+**AED 4,220** a month, excluding VAT.
 
 ## How the price moves
-- All pictures and carousels (5 and 4): AED 900.
-- As assumed: AED 2,200.
-- All 9 films: AED 3,840.
+- All pictures and carousels (5 and 4): AED 1,630.
+- As assumed: AED 4,220.
+- All 9 films: AED 7,460.
 
 ## Apart, at cost, not multiplied
 - Ad spend: client's own. Permits, licences, printing: none.
@@ -44,10 +50,11 @@ Times five: AED 2,199.40. Selling price, rounded up to AED 10:
 - Film basis: first-pass line only (one take a shot); a plan
   with stated shot classes adds the coverage line
   ([coverage](../frameworks/coverage-and-film-seconds.md)).
-- Assumptions: 90% first-time pass rate (owner); the mix; 200
+- Assumptions: 90% first-time pass rate (owner); a free revision a
+  piece is booked as cost and may not be used; the mix; 200
   research requests; 10 active clients; 3 characters
   a token; a 20-second film is 4 shots of 5 seconds.
 
 ## Re-estimate when
 The mix, a rate, a playbook or the client count changes. Flag a
-month more than 20% over [judgment]: actual above USD 143.73.
+month more than 20% over [judgment]: actual above USD 275.47.

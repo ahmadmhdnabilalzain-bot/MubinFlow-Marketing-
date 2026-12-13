@@ -20,7 +20,7 @@ durations, months); the client's plan of post types if one exists; the
    Done when each agent run has its counted steps.
 4. Set the allowance ([pass rate](../frameworks/retries-and-rejects.md)).
    Done when each text run has a counted step list and each generation
-   a quantity at 1 / 0.9.
+   a quantity at 1 / 0.9, plus one free-revision line a piece type.
 5. Price each line from the card with its date. Done when no line
    lacks provider, model, unit, price, currency, date, source.
 6. Add the monthly lines and the shared share

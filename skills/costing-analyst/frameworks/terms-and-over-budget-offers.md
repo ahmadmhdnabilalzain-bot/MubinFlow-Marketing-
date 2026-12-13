@@ -86,4 +86,5 @@ the multiplier, the sheet or a provider's name.
 - Pricing a thin inquiry from a guess.
 - Rounding up to a "sensible minimum" or quoting the client's offer.
 - Promising a refund, unlimited changes or extra routes.
-- Putting the revision round inside the price total.
+- Showing the free revision as a line or a cost to the client: it
+  is booked in the sheet, the client sees one revision in the terms.

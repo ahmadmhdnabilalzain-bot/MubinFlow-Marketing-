@@ -12,7 +12,9 @@ the exact package x 5 (owner, LEDGER 4ch). No minimum price (4cl).
 3. Count: text runs from their playbook steps
    ([counts](token-budgets.md)); generations at the 90% first-time
    rate ([pass rate](retries-and-rejects.md)). Done when each paid
-   step has a quantity and a unit.
+   step has a quantity and a unit. Add the free-revision line of
+   each piece ([revision](retries-and-rejects.md)). Done when every
+   piece type has one.
 4. Price every line at the published unit price on the
    [rate card](rate-card.md): provider, model, unit, price, currency,
    date, source. Done when no line lacks one.
@@ -48,18 +50,25 @@ The number of platforms never multiplies the generation lines.
 - GPU line (USD) = frames x seconds a frame / 3,600 x price an
   hour, plus 20% [judgment], no 1 / 0.9
   ([GPU lines](gpu-render-lines.md)).
-- Total (USD) = sum of lines, shared lines at their share.
+- Free-revision line (USD) = count x (the piece's costliest element:
+  its text runs + its generations x 1 / 0.9), one per piece, no
+  reshoot or field-work line.
+- Total (USD) = sum of lines, shared lines at their share, the
+  free-revision lines included.
 - Total (AED) = total (USD) x rate.
 - Price (AED) = ceiling of (total AED x 5 / 10) x 10, VAT excluded.
 
-Worked: a 20-second film at 1080p = 20 x 0.6518 / 0.9 = USD 14.48.
-Total AED 439.88; x 5 = 2,199.40; rounded up to 2,200.
+Worked: a 20-second film at 1080p = 20 x 0.6518 / 0.9 = USD 14.48;
+its free revision 7.46 + 0.03 + 14.48 = 21.97. Package A: lines
+119.05 + revisions 110.51 = USD 229.56; AED 843.06; x 5 = 4,215.30;
+rounded up to 4,220.
 
 ## What the formula never does
 - Adds a margin, a risk buffer or a discount: uncertainty goes into
   a stated assumption (the 90% pass rate), so the client's price
   moves only when the package does.
 - Floors a small package: a small mix prices small.
+- Leaves the free revision off, or counts a reshoot in it.
 - Prices on a stated average post: a film costs about five times a
   picture on the worked sheets; use the mix.
 

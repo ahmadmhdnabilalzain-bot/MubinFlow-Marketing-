@@ -20,7 +20,9 @@ moves the price sits in this block.
 Rate-card date; USD to AED rate and its date and source.
 
 ## Lines
-Films: delivered seconds, shot classes and ratios, generated
+Free revision: one line per piece type, count x the costliest
+element re-made once (runs and generations at 1 / 0.9); never a
+reshoot. Films: delivered seconds, shot classes and ratios, generated
 seconds; a first-pass line and a coverage line. Renders: frames,
 seconds a frame, hours, allowance. Resizes: one line each, or "none
 paid". Rivals' films read once: one monthly line.
@@ -31,8 +33,8 @@ state the run, its steps, input and output tokens. Shared lines
 state their basis.
 
 ## Totals
-Total USD; total AED; times five; selling price rounded up to AED 10,
-excluding VAT.
+Total USD (free revision included); total AED; times five; selling
+price rounded up to AED 10, excluding VAT.
 
 ## How the price moves
 Price if every post is a picture; as assumed; if every post is a film.

@@ -23,6 +23,9 @@ is a row under Open items with owner and date; the work is returned.
 - [ ] A shoot is booked before the first piece that needs it, with a
       date; the preview dates still hold.
 - [ ] The one free revision is stated as never including a reshoot.
+- [ ] The cost sheet books the free revision as one cost line per
+      piece type, inside the total that is x 5, with no reshoot or
+      field-work line in it; the client page shows no such line.
 
 ## Field-work lines (the rules the owner set)
 - [ ] A shoot is the shooter's price + 20%, never x 5; before the

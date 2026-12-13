@@ -33,34 +33,42 @@ generated 5 x (4 + 3 + 2 + 2) = 55 s, billed 61.1 s); film of 30 s
 69.88 (generated 85 s, Seedance 61.56; no Colourist run, as it is
 not over 30 s); rival reads 0.35 a month; month lines 5.43, and 5.55
 in Month 3 (Cloudflare 5 / 8 = 0.625).
+Free revision, once a piece, costliest element: picture 4.55;
+carousel 4.49; film of 20 s 47.32 (7.46 + 0.03 + 39.83); film of
+30 s 69.05 (61.56 + 7.46 + 0.03). No reshoot in any of them.
 Method: people shots take 4 takes, hero 3, plates 2; divide by 0.9
-once; add the Claude run, stills, voice, music and read.
+once; add the Claude run, stills, voice, music and read; add the
+revision line on top, never inside the 0.9.
 
 ## 4. Sheets
 - Month 1: 12 x 4.55 + 4 x 4.92 + 6 x 47.87 + 5.43 + 0.35 = USD
-  367.31; AED 1,348.96; x 5 = 6,744.80; price AED 6,750.
+  367.28; revision 12 x 4.55 + 4 x 4.49 + 6 x 47.32 = 356.48; total
+  723.76; AED 2,658.01; x 5 = 13,290.05; price AED 13,300.
 - Month 2: 10 x 4.55 + 6 x 4.92 + 8 x 47.87 + 69.88 + 5.43 + 0.35 =
-  USD 533.69; AED 1,959.99; price AED 9,800.
+  USD 533.64; revision 10 x 4.55 + 6 x 4.49 + 8 x 47.32 + 69.05 =
+  520.05; total 1,053.69; AED 3,869.68; price AED 19,350.
 - Month 3: 10 x 4.55 + 4 x 4.92 + 6 x 47.87 + 5.55 + 0.35 = USD
-  358.34; AED 1,316.01; price AED 6,590.
+  358.30; revision 10 x 4.55 + 4 x 4.49 + 6 x 47.32 = 347.38; total
+  705.68; AED 2,591.61; price AED 12,960.
 Method: round up once a month, on that month's AED x 5.
 
 ## 5. The package figure
-Months added: AED 23,140. One sheet rounded once on the three months
-(USD 1,259.34) is AED 23,130: shown as a note only. The sum is the
+Months added: AED 45,610. One sheet rounded once on the three months
+(USD 2,483.13) is AED 45,600: shown as a note only. The sum is the
 package figure, because each month is invoiced at its own price.
 
 ## 6. How each month moves (AED)
-All pictures: 1,950 / 2,200 / 1,780. As costed: 6,750 / 9,800 /
-6,590. All 20 s films: 19,450 / 22,090 / 17,700.
+All pictures: 3,790 / 4,290 / 3,460. As costed: 13,300 / 19,350 /
+12,960. All 20 s films: 38,570 / 43,810 / 35,070.
 
 ## 7. Notes for the Managing Director
-- A flat monthly price: declined. AED 23,140 over three is 7,713.33,
+- A flat monthly price: declined. AED 45,610 over three is 15,203.33,
   which bills Months 1 and 3 above their own price and Month 2 below.
   The client sees the three monthly prices.
 - If 4K were priced on the 30 s film (85 generated s at 2.6072,
-  `[unverified]`) Month 2 would be AED 13,200, 35% higher, for a
-  network that compresses it: not priced.
+  `[unverified]`; the revision re-made at 4K too) Month 2 would be
+  AED 26,140, 35% higher, for a network that compresses it: not
+  priced.
 - Months 2 and 3 fall 30 days or more after the card: re-read the
   card before issuing each; the sheet is re-issued if the client
   count moves again.

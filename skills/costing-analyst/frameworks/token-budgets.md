@@ -70,6 +70,6 @@ read method file; output = the film-review template. One read a film:
 
 ## Failure modes
 - A playbook changes size: re-count on the sheet date.
-- Revision rounds the client asks for are a separate line with their
+- The free revision and any paid round are separate lines with their
   own count, never folded into these runs.
 - A new model in `org/runtime.json`: re-price every run.

@@ -70,7 +70,7 @@ and the proposal shows the two parts.
 ## What to tell the Managing Director and the owner
 - The package is not API-led: say the share worked from the sheet,
   agency price / (agency price + apart lines), not a stock fraction.
-  It is 14% in the surf example (8,860 of 62,760); the rest is the
+  It is 24% in the surf example (17,380 of 71,280); the rest is the
   supplier quotes at cost.
 - The price covers only what the agency makes; the shoot lines are
   quotes that lapse; the permit and releases are Compliance's.

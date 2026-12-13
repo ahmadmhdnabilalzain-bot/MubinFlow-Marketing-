@@ -26,7 +26,8 @@ whichever carries the price, and any change order.
 - One row per paid call: line, count, unit price in AED, cost in AED
   (count times unit price), the date the rate was read, the source; a
   rate that cannot be read is tagged unverified in the line; at least
-  one row
+  one row. One free-revision row per piece type: count times the
+  cost of its costliest element made once, never a reshoot
 
 ## Total and price
 - The cost total in AED (the sum of the lines), and the selling price:

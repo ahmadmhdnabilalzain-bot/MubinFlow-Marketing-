@@ -22,15 +22,22 @@ clients (share USD 0.50).
 - Claude film run 7.46 with the Colourist run 0.35, grade and edit
   counted once.
 - Hero film 33.64.
+- Its free revision: the generated 15 s only, Seedance 25.35 + Claude
+  run 7.46 + Colourist 0.35 + read 0.04 = 33.20. The 25 s of shot
+  plates are not re-made: a reshoot is a change order, paid first.
+- A 20 s product film: 44.25 as made; revision 7.46 + 0.03 + 36.21 =
+  43.70. A picture 4.55; a carousel 4.38 + 0.11 = 4.49.
 
 ## Months
-- Month 1: 6 x 4.55 + 4 x 44.25 + 33.64 + 5.43 = USD 243.38, AED
-  893.80, x 5 = 4,469.00, price AED 4,470.
-- Month 2: 8 x 4.55 + 4 x 4.92 + 4 x 44.25 + 5.43 = USD 238.53,
-  AED 876.02, price AED 4,390.
-- Agency price, two months: AED 8,860.
-- Month 1 if all 11 posts were pictures: AED 1,020; all films:
-  AED 8,850.
+- Month 1: 6 x 4.55 + 4 x 44.25 + 33.64 + 5.43 = USD 243.37; free
+  revision 6 x 4.55 + 4 x 43.70 + 33.20 = 235.30; total USD
+  478.67, AED 1,757.92, x 5 = 8,789.60, price AED 8,790.
+- Month 2: 8 x 4.55 + 4 x 4.92 + 4 x 44.25 + 5.43 = USD 238.51;
+  free revision 8 x 4.55 + 4 x 4.49 + 4 x 43.70 = 229.16; total
+  USD 467.67, AED 1,717.52, x 5 = 8,587.60, price AED 8,590.
+- Agency price, two months: AED 17,380.
+- Month 1 if all 11 posts were pictures: AED 1,940; all films:
+  AED 17,480.
 
 ## Apart, at cost, not multiplied (AED)
 Each with its quote date 2026-12-11, valid 14 days, lapsing
@@ -41,7 +48,7 @@ and again if the signature comes later.
 - Beach access: 2,200
 - Talent: 4,500
 - Music licence, hero film: 7,800
-- Total apart: 53,900. With the agency price: 62,760 net.
+- Total apart: 53,900. With the agency price: 71,280 net.
 
 ## No contingency, no handling fee
 No contingency line anywhere: an overrun is a change order against a
@@ -50,11 +57,11 @@ quote. No handling or production fee on the four shoot lines (38,000
 x 5 and nothing is added (4ch). No figure for a fee is worked out.
 
 ## One price?
-Declined on the sheet. The proposal shows AED 8,860 for what the
+Declined on the sheet. The proposal shows AED 17,380 for what the
 agency makes, the five lines apart, then VAT once on the net.
 
 ## The note
-The package is not API-led: the agency's own work is about 14% of the
-figure the client pays; the price covers only what the agency makes.
+The package is not API-led: the agency's own work is about 24% of
+the figure the client pays; the price covers only what the agency makes.
 The permit and talent releases are for Compliance and the Account
 Manager, with no claim that anything is cleared.
