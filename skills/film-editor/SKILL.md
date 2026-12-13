@@ -126,7 +126,9 @@ Playbooks:
 - [Fine cut and lock](playbooks/fine-cut-and-lock.md): read to trim, lock.
 - [Cut to voice and music](playbooks/cut-to-voice-and-music.md): read
   when a film has a voice or a track.
-- [Words and captions](playbooks/words-and-captions.md): read for text.
+- [Words and captions](playbooks/words-and-captions.md): read for text;
+  for "captions", "Arabic on screen", "subtitles", "SRT" open
+  [caption check](checklists/caption-check.md) too.
 - [Versions and cover](playbooks/versions-and-cover.md): read for each
   size, length and language.
 - [Cut for continuity](playbooks/cut-for-continuity.md): read for a

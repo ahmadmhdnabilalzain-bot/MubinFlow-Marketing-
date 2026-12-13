@@ -6,6 +6,19 @@ Use before a caption layer or a sidecar file is signed. Each item: pass,
 fail or not checked, with its input. A caption you did not look at in a
 render is `not checked`.
 
+## Do these first (Arabic)
+
+- Every Arabic line has passed the gulf-reader's attested-usage check
+  (`../../gulf-reader/frameworks/attested-usage.md`), and a Gemini
+  read-back of the render matches it (item 22). Render, OCR round trip
+  against the approved string, read-back: a mismatch fails; no person is
+  asked.
+- Muted, the captions carry the message ([sound off](../frameworks/sound-off.md),
+  item 23).
+- One digit family per film; Arabic number runs isolated; no figure
+  changed from the approved copy (item 7, 12).
+- No added claim and no word of compliance, certification or approval.
+
 ## Timing
 
 1. Each line's hold is at least the longest of the word hold, the
@@ -60,8 +73,9 @@ render is `not checked`.
 20. Inside the platform's safe zone, clear of interface buttons.
 21. Contrast of text on picture is readable at phone size; checked on the
     brightest and darkest frame under the line.
-22. Every Arabic line has passed the gulf-reader's attested-usage check
-    (`../../gulf-reader/frameworks/attested-usage.md`), and a Gemini read-back
-    of the render matches it.
+22. Every Arabic line has passed attested-usage and the Gemini read-back
+    (see "Do these first").
 23. The audio-less test: muted, the captions carry the message
     ([sound off](../frameworks/sound-off.md)).
+24. A caption adds no claim the claims log lacks, no word of compliance,
+    certification or approval.

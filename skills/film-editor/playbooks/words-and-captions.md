@@ -51,6 +51,17 @@ exists; the platform's safe zone from
 9. Send the timing to the `graphic-designer` (title sheet) or build
    it as a studio layer yourself; record which in the `rough-cut`.
 
+10. Before the caption layer is handed on: run
+    [caption check](../checklists/caption-check.md) items 11 to 14 and 22.
+    Spell the automated render check out: render each Arabic line; OCR
+    round trip against the approved string; Gemini read-back of the
+    render; attested-usage sheet. A mismatch is a fail, never "a person
+    looked".
+    - Digits: one digit family per film; Arabic number runs isolated; no
+      figure changed from the approved copy.
+    - A caption adds no claim the claims log lacks and no word of
+      compliance, certification or approval.
+
 ## Decision points
 
 - A line cannot fit its shot: lengthen the shot by 6 to 12 frames from a
