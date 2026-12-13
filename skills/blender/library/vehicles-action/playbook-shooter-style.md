@@ -1,0 +1,104 @@
+# Playbook: shooter-style action film, brief to FFmpeg
+
+Verified: 2026-12-13 (Blender 5.3.1; FFmpeg 6.1.1 flags run here).
+
+Read for: a game-style trailer, an arcade or laser-tag promo, a
+first-person run, an action teaser. Props are invented (blasters,
+emitters, armour); no real weapon, brand, game or person is copied.
+
+## Trigger and inputs
+
+Trigger: a brief that wants a first- or third-person action look.
+Inputs: the brief; the venue or game (invented); platform and length;
+colour code for each side; sound plan; budget in AED; safety and
+compliance notes ([compliance](../../../compliance/SKILL.md)).
+
+## Steps
+
+1. Shot list with camera type (first person, over the shoulder, kill
+   cam), length and action beat per shot. Done when the total length
+   fits and each shot has one beat.
+2. Previz in EEVEE with a box level and a camera on a curve. Done when
+   the route shows no clipping and the FOV is set in degrees and mm
+   ([shooter-style-action.md](shooter-style-action.md)).
+3. Build the packages: flash (3 frames), tracer, sparks, impact.
+   Done when each plays alone on a test shot.
+4. Add the camera feel: bob, recoil, shake, and one ramp. Done when a 2 s
+   test reads as a game.
+5. Time three frames; price (the cost page); compare Cycles and EEVEE
+   on the hardest frame
+   ([render-engines-and-cost.md](../../render-engines-and-cost.md)).
+   Done when the engine is chosen and the budget approved.
+6. Render with motion blur, view layers for glow elements. Done when
+   frame counts match.
+7. Composite: Glare on tracers and flashes, grade, vignette, a
+   light chromatic fringe if the brief wants it
+   ([lens-and-finish-effects.md](../../lens-and-finish-effects.md)).
+8. FFmpeg finish and the quality gate.
+
+## Decision points
+
+- Engine: EEVEE for a stylised game look (cheap, fast); Cycles when the
+  brief wants photoreal smoke and glass [S618][judgment].
+- FOV: 90 degrees default (18 mm on a 36 mm sensor) [S613].
+- Slow motion: render at high rate; do not interpolate hit frames
+  ([speed-cues-and-camera.md](speed-cues-and-camera.md)).
+- Muzzle flash light: a real light only if it must light the scene;
+  an emissive mesh is cheaper but lights nothing in EEVEE.
+
+## FFmpeg finish
+
+```
+ffmpeg -framerate 25 -i frames/%04d.png -c:v libx264 -crf 18 \
+  -preset slow -pix_fmt yuv420p -movflags +faststart out.mp4
+```
+Add a short audio hit on every flash frame: cut the sound on the
+timeline at the flash frame, not by ear. Glow without the compositor:
+`gblur=sigma=12` on a bright-pass copy, then `blend=all_mode=screen`
+([FFmpeg assembly](../../../motion-design/tool-ffmpeg-assembly.md)). [S617]
+
+## Quality gate
+
+- Flash 2 to 4 frames; tracers start at a muzzle; sparks have blur.
+- Hit package complete; no z-fighting decals.
+- FOV, bob and recoil values recorded.
+- Safe on a phone: tracers at least 2 pixels wide at 1080 x 1920;
+  flashes within platform flash-safety practice: no more than three
+  flashes in any one second across the full screen [judgment]; confirm
+  with the platform rules.
+- Nothing realistic that could be mistaken for a real incident.
+- Cost note; sound cues marked.
+
+## Output
+
+MP4, image sequence, .blend, job note.
+
+## Failure modes
+
+Flash like a torch (held too long); tracers invisible on a phone;
+weapon distorted by the wide lens (no second camera layer); cost 3x
+from slow motion not budgeted.
+
+## Effort
+
+A 15 s reel: 2 days of agent work; render 1 to 3 hours in EEVEE, 3 to 6
+in Cycles. [judgment]
+
+## Worked example (invented client)
+
+Al Noor Laser Arena, a fictional laser-tag venue in Sharjah. Brief: a
+15 s vertical reel, 1080 x 1920, 25 fps, first-person run through a
+neon arena with invented cyan and magenta emitters, three hits, a
+final score board.
+- Shots (375 frames): corridor run 4 s, firefight 5 s, slow-motion hit
+  2 s at 5x (render 250 frames for it), score board 4 s.
+- Look: EEVEE, FOV 90 degrees (18 mm), tracers 60 m/s cyan and magenta,
+  flash 3 frames, sparks 40 per hit, bob 3 cm at 1.9 Hz, recoil 2
+  degrees over 8 frames.
+- Cost (example): EEVEE 3 s a frame; frames: 125 + 125 + 250 + 100 =
+  600; 1,800 s, 0.5 h, USD 0.55, plus 20% USD 0.66, about AED 3
+  rounded up. [judgment]
+- Arabic line on the score board: "جولة جديدة تبدأ الآن" (A new
+  round starts now), set in the edit.
+- Gate: invented emitters; no real person; no gunfire sound; flash
+  safe; the script and values saved.

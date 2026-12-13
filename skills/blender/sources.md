@@ -551,3 +551,327 @@
 - tier: P
 - supports: HDR images written with 203 nits diffuse white; HDR videos with
   100 nits diffuse white to match most video players and browsers
+
+## S600
+- title: Fluid domain: settings, gas, fire and liquid
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/settings.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: resolution divisions, time scale, CFL, adaptive steps, buoyancy
+
+## S601
+- title: Fluid domain: cache
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/cache.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: cache types, OpenVDB and Uni, compression, precision, resumable
+
+## S602
+- title: Fluid flow objects
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/fluid/type/flow.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: flow types and behaviour, fuel, density, temperature
+
+## S603
+- title: Fluid domain: noise
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/gas/noise.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: wavelet noise, upres factor, strength, scale, time
+
+## S604
+- title: Fluid domain: adaptive domain
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/gas/adaptive_domain.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: adaptive domain margin, threshold, add resolution
+
+## S605
+- title: Rigid body: introduction
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/rigid_body/introduction.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: active and passive bodies, animated option, transform overriding
+
+## S606
+- title: Rigid body: tips
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/rigid_body/tips.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: animated flag, stability, steps, iterations, small objects
+
+## S607
+- title: Rigid body world
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/rigid_body/world.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: speed, split impulse, substeps, solver iterations, cache and bake
+
+## S608
+- title: Rigid body constraints: introduction
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/rigid_body/constraints/introduction.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: constraint anchors, connect, breakable threshold, disable collisions
+
+## S609
+- title: Motion blur (Render properties)
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/motion_blur.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: position, shutter in frames, rolling shutter, shutter curve
+
+## S610
+- title: Principled BSDF
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: coat, thin film, anisotropy, sheen, thin wall, transmission
+
+## S611
+- title: Principled Volume
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/volume_principled.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: density, colour and temperature attributes, blackbody intensity
+
+## S612
+- title: Follow Path constraint
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/animation/constraints/relationship/follow_path.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: offset factor, evaluation time, follow curve, position offsetting
+
+## S613
+- title: Cameras
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cameras.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: depth of field, focus object, f-stop, sensor and lens
+
+## S614
+- title: Blender Extensions: extension list (API v1)
+- publisher: Blender Foundation
+- url: https://extensions.blender.org/api/v1/extensions/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: extension licences, versions and minimum or maximum Blender versions
+
+## S615
+- title: Poly Haven licence
+- publisher: Poly Haven
+- url: https://polyhaven.com/license
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: CC0 for HDRIs, textures and models; commercial use allowed
+
+## S616
+- title: ambientCG licence
+- publisher: ambientCG
+- url: https://ambientcg.com/license
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: CC0 1.0 for assets; commercial use allowed
+
+## S617
+- title: FFmpeg filters documentation
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: setpts, minterpolate modes, tmix, atempo range, framerate, trim
+
+## S618
+- title: Automotive rendering in Blender: car paint, lighting, Cycles
+- publisher: Urna guides
+- url: https://geturna.com/en/guides/automotive-rendering-blender
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: wheel drivers, motion blur and moving lights, vector pass
+
+## S619
+- title: Destruction overview: fracturing objects for simulation
+- publisher: SideFX Houdini documentation
+- url: https://www.sidefx.com/docs/houdini/destruction/overview.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: pre-fracture and glue-constraint workflow, glue strength tuning
+
+## S620
+- title: bpy 5.3.1 wheel: properties read, rigid body timing, bake failure
+- publisher: PyPI, Blender Foundation
+- url: https://pypi.org/project/bpy/5.3.1/
+- published: 2026
+- retrieved: 2026-12-13
+- tier: P
+- supports: defaults, operator and property names, Mantaflow bake failure
+
+## S621
+- title: Blender 5.3.1 official Linux build: Mantaflow bakes timed
+- publisher: Blender Foundation
+- url: https://download.blender.org/release/Blender5.3/
+- published: 2026
+- retrieved: 2026-12-13
+- tier: P
+- supports: bake times and cache sizes, fire and smoke, 64 and 128 divisions
+
+## S622
+- title: Rigacar repository (README and LICENSE)
+- publisher: digicreatures
+- url: https://github.com/digicreatures/rigacar
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: car rig add-on, GPL-3.0, last push 2024-04-18
+
+## S623
+- title: Camera Shakify repository (README)
+- publisher: EatTheFuture
+- url: https://github.com/EatTheFuture/camera_shakify
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: code GPL-3.0, data CC0, Blender 4.4 or later
+
+## S624
+- title: H-Style RBD Nodes repository (README and LICENSE)
+- publisher: excifroge
+- url: https://github.com/excifroge/H-Style-RBD-Nodes
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: geometry-nodes destruction, GPL-3.0-or-later, Blender 5.2
+
+## S625
+- title: Structura repository (README and LICENSE)
+- publisher: bmpq
+- url: https://github.com/bmpq/structura
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: rigid body connection add-on, GPL-3.0
+
+## S626
+- title: sketch3d FX explosions repository (README and LICENSE)
+- publisher: alexderbin
+- url: https://github.com/alexderbin/sketch3d-blender-explosions
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: procedural explosions, MIT, headless Mantaflow OpenVDB
+
+## S627
+- title: BlastFX repository (README and LICENSE)
+- publisher: OpenSimFX
+- url: https://github.com/opensimfx/blastfx
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: explosion stack, Froude scaling, delayed shake, paid add-on
+
+## S628
+- title: Blender FLIP Fluids repository (README)
+- publisher: rlguy
+- url: https://github.com/rlguy/Blender-FLIP-Fluids
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: licences: GPL add-on, MIT engine
+
+## S629
+- title: Jet Fluids add-on repository (LICENSE)
+- publisher: PavelBlend
+- url: https://github.com/PavelBlend/blender-jet-fluids-addon
+- published: 2023
+- retrieved: 2026-12-13
+- tier: X
+- supports: BSD 2-clause, last push December 2023
+
+## S630
+- title: Smashing repository (README)
+- publisher: hanoixan
+- url: https://github.com/hanoixan/Smashing
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: rigid body destruction add-on, Blender 2.91, no licence file
+
+## S631
+- title: create-tracked-cameras repository (README and LICENSE)
+- publisher: philipischneider
+- url: https://github.com/philipischneider/create-tracked-cameras
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: camera rig presets, GPL-3.0, Blender 5.0 or later
+
+## S632
+- title: Ragdoll Kitten repository (README and LICENSE)
+- publisher: jelkotron
+- url: https://github.com/jelkotron/ragdoll_kitten
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: armature ragdoll add-on, GPL-3.0
+
+## S633
+- title: VDBLab
+- publisher: BeFX Studios
+- url: https://befxstudios.com/vdblab/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: paid explosion add-on; Blender 4.2 to 5.2; OpenVDB cache
+
+## S634
+- title: Light paths (Render properties)
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/light_paths.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: bounce limits, clamping, filter glossy, volume bounces
+
+## S635
+- title: Volumes (Render properties)
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/volumes.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: null scattering default, biased ray marching, step rate, max steps
