@@ -92,5 +92,5 @@ lose money.
 
 Result for any live test: to measure in the first real job.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

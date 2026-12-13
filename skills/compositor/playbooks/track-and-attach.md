@@ -30,7 +30,8 @@ move (from the shot's description or by looking).
 3. Track forward and, for a long shot, from the middle outward. Review
    every frame under the tool's confidence threshold. On a generated
    plate, track two separate features of the same surface: if their
-   paths part by more than 2 px at 1080 width, the surface is not
+   paths part by more than 2 px at a frame 1080 px wide (a 1080 x 1920
+   vertical; scale for other sizes, below), the surface is not
    rigid (it morphs between frames) and a track cannot hold an insert
    on it. Do not average them; report it and use the options in
    [repair](repair-generated-faults.md) or change the shot.
@@ -38,8 +39,8 @@ move (from the shot's description or by looking).
    distortion or a colour fringe at the edges [S23], the element near
    the edge has the same.
 5. Slip check: the attached anchor against the feature at the first,
-   middle, last and worst frames, within 2 px at 1080 width.
-   [judgment]
+   middle, last and worst frames, within 2 px at a frame 1080 px wide
+   (a 1080 x 1920 vertical). [judgment]
 6. Jitter check: a locked-on element is never smoothed; a camera
    stabilise path is.
 7. Rolling shutter: on a fast pan the picture leans; an insert on a
@@ -52,6 +53,69 @@ move (from the shot's description or by looking).
    use 180. [judgment][S10]
 9. Check at normal speed on a phone-size view: slip shows as
    swimming.
+
+## Tolerances at other sizes
+
+A tolerance names a frame, never a bare "1080 width". The base here is
+a frame 1080 px wide (a 1080 x 1920 vertical). Slip is a fraction of
+the picture, so it grows with the frame WIDTH of the delivered file.
+
+factor = delivered width / 1080 (always from the pixel size of the
+file: a "p" label such as 1080p names the height, not the width).
+
+| Delivered file | Width | Factor | Slip 2 px | Blur 0.5 px |
+|---|---|---|---|---|
+| 1080 x 1920 vertical | 1080 | 1.00 | 2.00 | 0.50 |
+| 1920 x 1080 landscape | 1920 | 1.78 | 3.56 | 0.89 |
+| 3840 x 2160 landscape | 3840 | 3.56 | 7.11 | 1.78 |
+
+Width ratios only; never a height ratio. A 2160 x 3840 vertical is
+2160 wide: factor 2.
+
+- A brief that gives a tolerance with no frame size: write the frame
+  size you assume and show the factor. A bare "1080 width" has two
+  readings (1080 px wide, or 1080p, which is 1920 wide): name both,
+  take the one the placement's spec gives
+  ([platform specs](../../platform-specs/SKILL.md)) and say so.
+- The same rule holds for per-frame statistics (RMS, peak): a number
+  measured at one size is multiplied by delivered width / measured
+  width before it is reported at another. Worked case (invented): a
+  0.8 px RMS on a 960-wide proxy is 0.8 x 1920 / 960 = 1.6 px on a
+  1920-wide master. Against the limit that is 2 x 1.78 = 3.56 px: inside.
+
+## Reporting a track
+
+Write one report per track, for the shot's row.
+
+(a) **Error per frame**, in delivery pixels (factor above), against
+    the attached anchor or a reference path.
+(b) **Dropout rule.** A frame whose position repeats the previous
+    frame, or whose error is a single-frame spike with normal frames
+    either side, is a dropout. List it in `excluded_frames`, report
+    the statistics with and without it, and never drop it quietly.
+(c) **Segments.** Split at any change in behaviour. An error that
+    rises after some frame is drift. Report RMS and peak per segment.
+(d) **No ground truth** (no reference path): overlay the attached
+    element on a loop of the shot and look for slide; compare two
+    independent trackers on the same feature (their disagreement is
+    the error bar); hold out one point and predict it from the
+    others; track forward and backward and compare the two paths.
+    [judgment]
+(e) **Decision.** Accept the segments inside tolerance. Hand-key the
+    dropout frames and any segment past tolerance when it is short
+    (about 12 frames or fewer). Re-track only when a long segment
+    fails for a stated reason (the feature left the frame, it was
+    occluded). Record the call and the frames. [judgment]
+
+Worked case (invented): a 120-frame lock-on of a lid mark, delivered
+1920 x 1080: factor 1.78, limit 3.56 px. Frame 31 repeats frame 30
+(error 9.4 px) and the error climbs over frames 113 to 120 (peak 6.0
+px). Frames 1 to 112 without frame 31: 111 frames, RMS 1.1 px. Frames
+113 to 120: 8 frames, RMS 4.6 px, drift. Whole track RMS 1.81 px with
+frame 31 and 1.60 without; peak 9.4 and 6.0. The whole-track number
+passes and hides the drift: report by segment. `excluded_frames`: 31.
+Call: accept frames 1 to 112, hand-key frame 31 and frames 113 to
+120 (short); no re-track.
 
 ## Decision points
 
@@ -66,8 +130,9 @@ move (from the shot's description or by looking).
 
 ## Quality gate
 
-Slip within 2 px at all four sampled frames; no jitter; blur and skew
-match the plate; the graphic or insert does not slide on a pan.
+Slip within 2 px (at 1080 x 1920) at all four sampled frames; no
+jitter; blur and skew match the plate; the graphic or insert does not
+slide on a pan.
 
 ## Output
 

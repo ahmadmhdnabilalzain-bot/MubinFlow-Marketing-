@@ -46,6 +46,16 @@ Consequence: B2B response times lengthen, daytime calls are fewer, and
 consumer attention shifts to evening. Plan sends after iftar for
 consumer offers [judgment].
 
+## Choosing the hour, not only the day
+
+Go-live hour matters as much as the day. In Ramadan, consumer offers go
+live after iftar, when evening viewing peaks, and not in the fasting
+day; check prayer times for the client's emirate [judgment].
+
+Case (fictional): a bakery offer. Wrong: post at 10:00 on a Ramadan
+Tuesday. Right: schedule it for after iftar, check that the end date
+moves with the moon, and keep the Friday prayer window clear.
+
 ## Summer
 
 - Dubai government 2026 flexible summer pattern, 29 Jun to 10 Sep [S14].
@@ -56,5 +66,5 @@ consumer offers [judgment].
 A plan lists the weekend pattern, the Ramadan change and the summer
 change for the client's own staff and for its buyers.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

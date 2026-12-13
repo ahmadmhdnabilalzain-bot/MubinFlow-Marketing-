@@ -42,7 +42,10 @@ month), cheapest first.
 6. Custom survey on a panel: AED 15,000 to 40,000 for 400 to 600
    completes in the UAE with two languages [judgment]. See below.
 7. Qualitative: eight to twelve interviews or two to three groups,
-   AED 8,000 to 25,000 with a moderator and recruiter [judgment].
+   AED 8,000 to 25,000 with a moderator and recruiter [judgment]. These
+are run by the client's chosen vendor; the agency prepares the plan; no
+step waits for a person in the agency; Arabic wording is checked by
+the automated read.
 
 Decision rule: buy syndicated or custom data only when the number
 changes a budget line larger than ten times its price. Otherwise
@@ -56,6 +59,18 @@ use sources 1 to 4 plus interviews. [judgment]
   minus 5.7 points at 95 per cent for a simple random sample; 400
   gives 4.9; 600 gives 4.0 (formula 0.98 / square root of n at 50 per
   cent). Panels are not random, so quote it as "indicative".
+  [judgment]
+- Tracker waves: set the size per wave from the smallest change you
+  need to see. Two waves differ reliably when the gap exceeds about
+  1.4 x the margin of error of one wave (the difference of two
+  independent samples). Worked: to see a 5-point move in awareness at
+  50 per cent, 600 a wave gives 4.0 points of error per wave and about
+  5.7 on the gap: too small; 1,000 gives 3.1 and 4.4 on the gap:
+  enough. Four waves of 1,000 is 4,000 completes; say it before
+  buying. [judgment]
+- Subgroups: the margin of error uses the subgroup's own n, not the
+  total. 1,000 completes with 150 in one group gives 0.98 / square
+  root of 150 = 8.0 points for that group; read it as a direction.
   [judgment]
 - Languages: English and Modern Standard Arabic as a minimum; add
   Urdu or Hindi only where the audience needs it (Daleel). Have the
@@ -104,13 +119,16 @@ customer base.
   long it is kept, and that they may stop. No recording without a yes
   on the record. Data and consent rules: the
   [compliance](../../compliance/SKILL.md) pack, data protection file.
-  Guidance for marketers, not legal advice; confirm with the regulator
-  or counsel before acting.
+  Guidance for marketers, not legal advice; check the primary source and note
+  the date read before acting.
 - Incentives: pay in cash or vouchers at a fair rate, paid on
   attendance; a rate too high attracts professional respondents.
 - Transcripts: transcribe in the spoken language, translate with
   glosses, keep the Arabic quote beside the English. Strip names
   before sharing.
+- Fieldwork with a moderator and recruiter is run for the client's
+  release: the agency prepares the plan; no step waits for a person in
+  the agency; Arabic wording is checked by the automated read.
 - A client's own customers are contacted by the client, with the
   client's consent line; the agency never messages them. The client
   releases every outreach (LEDGER 4a).

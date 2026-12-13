@@ -12,11 +12,15 @@ checks, then call the rest a test.
 
 1. **Can each channel buy enough results to learn?** Minimum monthly
    budget for a channel = results it needs x the cost per result you
-   expect there. The results needed come from the platform's own
-   learning figures: Google judges a bid strategy over periods with
-   at least 30 conversions [S4003]; Meta about 50 in the week after
-   the last big edit [S4004]; TikTok about 25 results or 7 days
-   [S4005]. Use the pack's expected cost per result for the sector,
+   expect there. The results needed are planning inputs, not
+   rules. Google's help says to judge a strategy over a period with
+   at least 30 conversions: an evaluation guide, not a start
+   condition [S4003][S4001]. Meta says an ad set leaves learning
+   after about 50 results in the week after a significant edit
+   [S4004]; TikTok says volatility falls after about 25 results or
+   7 days [S4005]. Both are learning guides, not minimums to run.
+   Quote each as the platform's page words, never as a rule.
+   Use the pack's expected cost per result for the sector,
    or the allowable CPA if none, as the price.
    Done when each channel line shows needed results, expected cost,
    and minimum budget.

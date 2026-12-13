@@ -29,10 +29,11 @@ client wants made.
    applied; the look then cannot move it.
 5. If the look cannot coexist with the true colour, drop the look for
    that shot and write why.
-6. Escalate where the colour implies a result: a skin clinic shot that
-   looks "clearer" after the grade, a before-and-after pair graded
-   differently, a food that looks fresher than it is. Done when the
-   Director and `compliance` have the concern.
+6. Apply the claim rule (next section) where the colour implies a
+   result: a skin clinic shot that looks "clearer" after the grade, a
+   before-and-after pair graded differently, a food that looks fresher
+   than it is. Done when the effect is neutralised and the open claim
+   is noted in the pass.
 
 ## Decision points
 
@@ -44,8 +45,40 @@ client wants made.
   difference is declared in the pass.
 - A client or lead asks for "clearer" or "brighter" skin or an "after"
   frame graded warmer: decline in one line, "one grade for the pair;
-  skin is corrected, never improved", offer the neutral look, and send
-  the request to the Creative Director and `compliance`.
+  skin is corrected, never improved", offer the neutral look, and note
+  the request as an open claim in the pass (claim rule below). Nobody
+  is waited for.
+
+## The claim rule
+
+The agency has no person to wait for; the safe default is the grade
+that cannot create the claim.
+
+1. Read [media standards](../../compliance/media-content-standards.md).
+   Its issuing authority and the client decide what an advertisement
+   may show; the grade does not. Say which parts you read and which you
+   did not.
+2. If a grade could change what a claim shows (skin, freshness, a
+   before and after), neutralise the effect: one grade for the pair,
+   the product at its swatch, no lift that smooths or brightens.
+3. Note the open claim in the pass for the account manager to clear
+   with the client. Never settle it in the grade, and make no claim of
+   compliance.
+4. Scripted check of a lift: diff the shadow regions of the reviewed
+   master against the final to show whether the lift changed what a
+   reviewer saw. Crop both to the shadow box and compare `signalstats`
+   (YMIN, YLOW, YAVG), then read the difference:
+   `ffmpeg -i reviewed.mov -i final.mov -filter_complex
+   "[0:v][1:v]blend=all_mode=difference,signalstats" -f null -`.
+   A difference near 0 means nothing shown changed. Log tool, version
+   and date in the pass (tools.md). Run on ffmpeg 6.1.1, 2026-12-13.
+
+Worked case, invented: a client asks for a warmer "after" frame of a
+skin treatment. One grade for the pair: both frames keep the same
+white point, skin hue within 10 degrees of the line and no smoothing
+lift. The pass notes "warmer after frame requested: open claim, for
+the account manager to clear with the client". The request is not
+refused to the person, only kept out of the grade.
 
 ## Gold and metal
 
@@ -104,8 +137,8 @@ measured shift.
 - Matching skin and losing the product (the look pushes toward warm).
 - Using the look to improve a result.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Effort
 

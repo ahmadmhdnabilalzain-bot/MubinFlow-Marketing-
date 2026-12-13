@@ -60,7 +60,7 @@ half a pixel per frame. It is later than the nominal end of the move.
    frame in is wrong by the settling tail, and the viewer pays.
 
 Why the half pixel: below it the eye registers no motion on a
-1080-pixel frame, so the line is read as still. The rule is therefore
+frame 1080 pixels wide, so the line is read as still. The rule is therefore
 about perception, and it carries to any frame size when the pixel
 figure is scaled with the width.
 

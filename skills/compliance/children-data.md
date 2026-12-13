@@ -60,5 +60,5 @@ whose mother writes asking for deletion.
 4. The agent drafts the reply for the client to release; it does not
    send it.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

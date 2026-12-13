@@ -18,11 +18,9 @@ Verified: 2026-12-06
   specific region wins. [S15]
 - With `ad_storage` denied, requests still carry the page URL with
   click parameters unless you set `ads_data_redaction`. [S15]
-- The two newer signals were added in November 2023 and tie to
-  Google's EEA consent requirements. [S15][S70] Whether a UAE site needs
-  them depends on whether it serves EEA visitors; a UAE-only
-  advertiser serves the same default as any other region. Ask the
-  compliance owner via the account-manager. [judgment]
+- The two newer signals were added in November 2023. [S15][S70] A
+  UAE-only advertiser serves the same default as any other region;
+  the compliance pack decides whether to set them. [judgment]
 
 ```js
 window.dataLayer = window.dataLayer || [];
@@ -59,14 +57,25 @@ that a banner makes a site compliant.
 
 1. Load the banner script first and without waiting for the tag
    manager. Done when it appears before any tag fires.
-2. Offer accept and reject with equal visual weight and Arabic and
-   English text; the banner follows the page `dir`.
+2. Offer accept and reject with equal visual weight by default [judgment]
+   and Arabic and English text; the banner follows the page `dir`.
 3. Store the choice in a first-party cookie or storage; replay it
    with an `update` before the tag manager reads state on later pages.
 4. Provide a link to change the choice from every page's footer.
 5. If Google tags will not load until the banner is answered, Google
    may be unable to verify consent and data can be lost; use consent
    mode so tags load with denied states. [S70]
+
+## Prominence of Reject
+
+Whether Reject must match Accept is a published-rules question for the
+client's legal adviser; the developer asserts no rule. Flag a weaker
+Reject to Legal with the page and the observed difference (size,
+colour, position, clicks to refuse). Write a test that records the
+clicks to accept and to refuse and fails on any difference the client
+has not agreed in writing. Cite the regulator's guidance only after
+reading it, else `[unverified]`. Full steps and an invented case:
+[consent and trust design](consent-and-trust-design.md).
 
 ## The data layer
 
@@ -92,5 +101,5 @@ that a banner makes a site compliant.
 - Consent choices not shared across `ar` and `en` subfolders: same
   origin, same cookie; check.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

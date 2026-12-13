@@ -7,6 +7,11 @@ different visitors (city, language, source, returning against new,
 product interest). Output: a one-page personalisation plan with a
 held-out control, filed with the `experiment-plan`. Effort: 1 day.
 
+Scope first: segments by country, or visitors from other countries,
+are outside the UAE scope. Run the scope test in [UAE specifics](
+../uae.md): one line, no segment logic or copy for them, then plan
+the UAE segments.
+
 ## When personalisation beats a test, and when it does not
 
 A test answers "which version is better for everyone". Personalisation
@@ -90,5 +95,5 @@ spans zero report "not shown", not a win. Smaller effects go to the
 Draft and size alone. Launch, change of traffic share, and any use of
 visitor data wait for the automated gates and the client's release.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

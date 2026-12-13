@@ -63,5 +63,5 @@ campaigns give a Play-side way to show an offer. [S28]
 - Media in the wrong orientation. [S7]
 - Event that ends before review clears.
 
-Guidance for marketers, not legal advice; confirm with the store or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

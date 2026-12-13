@@ -34,6 +34,15 @@ month) or more than one person or agent will produce on-brand work.
    do and do not. Version it.
 9. Train: hand over with a worked example. Review the first three
    assets made by others.
+10. Measure and own. Adoption = files that conform / files checked,
+    written as a number (for example 14 of 20 is 70 per cent), from a
+    sample of recent work in each office or branch. Name one owner and
+    set a review date (next quarter). When the number is low: compare
+    the off-brand files with the master, lock what drifted (layout,
+    logo, colour), leave free only the fields that must change (image,
+    copy), and ask why people left. Method and thresholds:
+    [adoption and health checks](../frameworks/design-system-governance.md).
+    Done when the count, the owner and the date are on the guide.
 
 ## Decision points
 
@@ -59,6 +68,8 @@ Any person with no design training can make an on-brand asset in under
 - Templates built for perfect copy; real copy breaks them.
 - Arabic added at the end, with English-length fields.
 - No owner: nobody updates the library when the brand changes.
+- Drift found, no count: "many offices differ" with no conformance
+  number, owner or review date.
 
 ## Effort
 

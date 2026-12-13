@@ -7,8 +7,8 @@ which creative enhancements stay on. Do not use it for Google (see
 [automation controls](automation-controls.md)) or for the concept plan
 (see [Meta Andromeda](../playbooks/meta-andromeda.md)).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting. Label and claim rules sit in the
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting. Label and claim rules sit in the
 [compliance pack](../../compliance/SKILL.md).
 
 ## Structure under Advantage+

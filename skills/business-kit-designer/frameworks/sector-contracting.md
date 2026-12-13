@@ -70,5 +70,5 @@ certificate. Arabic edition 28 pages, same grid.
 A client with only small jobs should not show value bands to look
 bigger; show the work and the people.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

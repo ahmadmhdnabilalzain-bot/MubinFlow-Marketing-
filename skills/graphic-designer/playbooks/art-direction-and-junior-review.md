@@ -38,8 +38,11 @@ Review in layers; do not comment on polish before the idea is right.
 4. Colour: pairs measured, brand use (`colour.md`).
 5. Image: crop, quality, retouching honesty, rights (`photo.md`,
    `licensing.md`).
-6. Arabic and English beside each other (`bilingual.md`); an Arabic
-   reader for the words.
+6. Arabic and English beside each other (`bilingual.md`); the Arabic
+   words by the automated chain: OCR read-back, shaping check,
+   three-reader panel, attested-usage sheet, back-translation. The
+   residual risk (dialect nuance) goes in the review note, never to
+   a person.
 7. Details: kerning, orphans, edges, export, names (`pre-handoff.md`
    checklist in `checklists/`).
 8. Compliance and accessibility floors (`wcag-22-design.md`,
@@ -103,7 +106,8 @@ phone number compete (both 28 px). Layer 4: the pale yellow on cream is
 1.6:1. Notes: must fix the pair (darken to pass 4.5:1) and make the
 price the first read; should reduce to two sizes of type; could move
 the logo. Praise: the technician photo crop is strong. The Arabic set
-is read by the Arabic editor. The junior fixes; the log records "hierarchy
+goes through the automated Arabic chain. The junior fixes; the log
+records "hierarchy
 of two numbers" as the repeated fault.
 
 ## Failure modes

@@ -64,7 +64,7 @@ retention the client sets. No evidence, no deletion of a serious item.
   tell the PPC Specialist when they turn on the advert's claims.
 - Giveaway entries ("done", "tagged"): not spam; leave them.
 - Comments in a language you cannot read: do not hide for
-  "unreadable"; hand to a reader.
+  "unreadable"; mark for the automated check.
 - Religion, the state, the rulers, national symbols: hide on sight, do
   not reply, alert the Account Manager the same hour; see
   [matters of law](matters-of-law.md).

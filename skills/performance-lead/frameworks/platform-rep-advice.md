@@ -99,8 +99,10 @@ the way to weigh any of them is below the notes.
 ### How to weigh an offer
 
 1. **Name the price of the credit.** A credit is a discount on
-   the media you spend to earn it. Count the minimum spend, the
-   trial period and the target the credit depends on. A 'free' credit
+   the media you spend to earn it. It is the platform's credit on
+   the client's media, not a discount on our price (4ch). Count the
+   minimum spend, the trial period and the target the credit
+   depends on. A 'free' credit
    that needs AED 10,000 of media is worth the extra learning, not
    AED 10,000 [judgment].
 2. **Check what it changes.** Does the beta bring a control or take

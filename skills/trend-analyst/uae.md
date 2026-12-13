@@ -72,13 +72,35 @@ UAE, and treat Gulf and other dialects as different
   produce their own formats each year; the analyst reads last year's
   shape and this year's difference.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Another country
 
 The agency serves the UAE only. A trend read for another country is
 outside scope: say so and pass it to the Account Manager.
+
+**Decline means stop, and it comes first.** Run the test in
+`skills/uae-market/scope.md` before computing: strike every foreign
+figure, series and date; compute and report only the UAE reading; do
+not compare with the foreign figure, even to show it is larger; write
+one line to the Account Manager naming what was struck.
+
+Worked cases (fictional; each struck leg is never written as a number):
+
+- A two-window index table. Rows: UAE 7-day mean 48, 28-day mean 30;
+  a second country 7-day 90, 28-day 60. Struck: the second country's
+  row. Headline: "UAE 1.6 (48 over 30), a sign, `watch`". Not "up
+  in both", not "less than the other market".
+- A decaying series with a trailing average. A UAE sound's daily
+  plays 900, 700, 560, 450 and a foreign series pasted beside it.
+  Struck: the foreign series, before the average is taken. Headline:
+  the UAE trailing 3-day average 570 falling about 20 per cent a day,
+  stage Fade; one line to the Account Manager.
+- A greeting pre-set across two countries. A pre-set cost
+  calculation for a UAE greeting plus another country's date and
+  price. Struck: the foreign date and price, never calculated.
+  Headline: the UAE cost only, at the UAE date, in AED.
 
 ## Data and honesty notes
 
@@ -88,5 +110,5 @@ outside scope: say so and pass it to the Account Manager.
 - Bought engagement is barred by platforms [S18][S19]; do not use such
   figures to call a trend.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

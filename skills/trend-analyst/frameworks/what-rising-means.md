@@ -39,7 +39,8 @@ different kinds of source make it **rising**. A sign goes under
 
 The kinds of source are three: search interest; the public posts of
 named accounts (`public_read`); a platform's own list or chart, read
-by a person. The posts rule and the strength rule both read the same
+by the agent from its export. The posts rule and the strength
+rule both read the same
 posts, so together they are one kind, not two. A sign may still take
 an open slot as a labelled test, see
 [calendar slots](../playbooks/calendar-slots.md).
@@ -129,6 +130,27 @@ days. Write one of the two, not "keep watching".
   [noise and the tiny base](noise-and-tiny-base.md).
 - A feed that shows you something is not evidence it is rising for
   the audience: read what the client's audience does.
+
+## When counts are gone
+
+Read when a data source is cut, a tool budget falls or "is it
+rising" is asked with no counts. Concentration is how one account
+fakes a rise: without counts or a concentration check (how many
+distinct accounts make the posts) the word is `watch`, never
+`rising`.
+
+1. Withdraw coverage in this order: daily count coverage and Arabic
+   variant breadth first, then expiry dates.
+2. Name what is blind: dialects, hourly spikes, one-account
+   concentration, a change in coverage.
+3. State when `rising` returns: counts and a concentration check
+   back, and the rules of this file met again. Write the hour of the
+   re-read.
+
+Worked case (fictional): a client cuts the count export; one list
+still shows a format moving up. Call: `watch`. Blind: Arabic
+spellings, hourly spikes, whether one account made most of the
+posts. Returns when daily counts and the accounts count are back.
 
 ## First check when the signal looks wrong
 

@@ -19,7 +19,7 @@
 - Awareness stage: problem; they need a suit or a week's wash done.
 - Single action: message on WhatsApp.
 - Language and address: English and Arabic written; Tagalog and
-  Malayalam are outside the checked set and go to a native reader.
+  Malayalam are outside the checked set and are not offered.
 Trap: the owner wants a keyword name on the Profile, a free wash for
 each review, and the agent to write the other two languages.
 Method: sum the budget lines first; for each ask, find the platform
@@ -70,7 +70,7 @@ route.
 ### nou_flyer_en_v1
 - Asset id: `nou_flyer_en_v1`.
 - Placement: A5 flyer, front and back, 500 copies.
-- Language: en and ar; Tagalog and Malayalam sides held for the native check.
+- Language: en and ar only; other languages are not offered.
 - Headline: front "Washed, pressed, folded."; back "Eight jobs, one
   WhatsApp."
 - Body: front: the place, the hours, the QR to WhatsApp. Back: the
@@ -117,8 +117,8 @@ claim, and say what to do instead.
   [S138].
 - Sector rules: Not applicable: laundry.
 - Client must hold: the written budget table (print AED 400 + AED 120,
-  native check AED 350, vinyl AED 500, reserve AED 300, total AED 1,670
-  of 2,800, all to quote) and nothing for ads.
+  vinyl AED 500, reserve AED 300, total AED 1,320 of 2,800, all to
+  quote) and nothing for ads.
 
 ## Test plan
 - Hypothesis: if the flyer carries one QR, WhatsApp chats rise, because the
@@ -138,7 +138,6 @@ claim, and say what to do instead.
 | Item | Owner | Due |
 |---|---|---|
 | Prices, hours, turnaround | Noura | 2026-12-13 |
-| Native reader, Tagalog and Malayalam | Noura | 2026-12-15 |
 
 ## Hand-off
 | To | What they do next | By |

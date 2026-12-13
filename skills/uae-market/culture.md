@@ -88,5 +88,5 @@ advertising guide's content standards [S51], issued by the National
 Media Council (now the National Media Authority);
 the law itself sits in `compliance`.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

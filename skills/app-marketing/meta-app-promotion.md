@@ -63,5 +63,5 @@ Instagram. Ad policies are in [compliance](../compliance/SKILL.md).
   are delayed by Apple's postback timing
   ([skan-adattributionkit](skan-adattributionkit.md)).
 
-Guidance for marketers, not legal advice; confirm with the platform or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

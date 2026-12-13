@@ -45,8 +45,26 @@ page.
    own URL and the language switcher text in each language. Arabic
    pages are mirrored in layout; give the designer the reading order
    ([Arabic craft](../frameworks/arabic-craft.md)).
+8a. **Isolate number runs.** In Arabic text, set each Latin-digit run,
+   phone number and price as one isolated run so the bidi algorithm
+   keeps its order; the method and tests are in [digits and
+   bidi](../../uae-market/digits-and-bidi.md), "What to test" and the
+   isolate fix: follow it, do not restate it. One digit set per page.
+   Then run a script over the Arabic blocks that lists every digit run
+   outside an isolate; done when it lists none, and the result is in
+   the self-check.
 9. **Policy pass** and claims log; sector rules (healthcare approvals,
    tax accuracy dates) in the checklist.
+9a. **Reconcile every figure before it prints.** List each number,
+    price, date, count and hour on the page with its source document.
+    Where two sources disagree, print neither: write the conflict in
+    the change log (line, both sources, what differs) for the account
+    manager to settle with the client. The same figure on two pages
+    comes from the same row of the list. Worked case (invented): a
+    clinic's opening hours differ between its brochure and its booking
+    page; the hours line stays blank on both pages, the log names the
+    two documents, and the account manager asks which is current.
+    Done when no printed figure rests on a contested source.
 10. **Annotate for the designer and developer**: character counts per
     block, what may wrap, what must stay together, link purposes,
     the language attribute for each language section.

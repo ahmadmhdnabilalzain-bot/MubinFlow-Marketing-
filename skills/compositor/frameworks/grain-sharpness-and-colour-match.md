@@ -33,10 +33,13 @@ Colourist's.
 ## Sharpness
 
 - Compare the 10 to 90 per cent edge width of the insert with that
-  of a plate object at the same depth; match within 0.5 px at 1080
-  width. [judgment]
+  of a plate object at the same depth; match within 0.5 px at a frame
+  1080 px wide (a 1080 x 1920 vertical). [judgment]
 - Add 0.3 to 0.6 px blur to a crisp insert on a soft plate. [judgment]
 - Never sharpen to match; sharpening brings halos.
+- An insert that looks like a toy: measure the plate's blur first, see
+  [when the insert looks like a miniature](
+  perspective-scale-and-lens.md).
 - An enlarged plate is softer than its size suggests; match to what is
   seen after the enlargement.
 

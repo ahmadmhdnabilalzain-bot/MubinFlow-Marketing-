@@ -19,9 +19,9 @@
       "health": {"$ref": "#/$defs/__schema28"},
       "stakeholders": {"$ref": "#/$defs/__schema37"},
       "commercialPosition": {"$ref": "#/$defs/__schema40"},
-      "growth": {"$ref": "#/$defs/__schema42"},
-      "quarterlyReview": {"$ref": "#/$defs/__schema43"},
-      "nextQuarter": {"$ref": "#/$defs/__schema47"}
+      "growth": {"$ref": "#/$defs/__schema41"},
+      "quarterlyReview": {"$ref": "#/$defs/__schema42"},
+      "nextQuarter": {"$ref": "#/$defs/__schema46"}
     },
     "required": [
       "accountSummary",
@@ -708,9 +708,8 @@
             "minimum": 0,
             "maximum": 9007199254740991
           },
-          "effectiveHourlyRate": {"$ref": "#/$defs/__schema41"},
-          "absorbedHours": {"type": "number", "minimum": 0},
-          "accountMargin": {"$ref": "#/$defs/__schema41"},
+          "hoursAgainstSheet": {"type": "number", "minimum": 0},
+          "extraHoursPerMonth": {"type": "number", "minimum": 0},
           "pendingChangeOrders": {
             "type": "array",
             "items": {"type": "string", "minLength": 1, "maxLength": 40}
@@ -720,23 +719,13 @@
           "invoiced",
           "paid",
           "overdueDays",
-          "effectiveHourlyRate",
-          "absorbedHours",
-          "accountMargin",
+          "hoursAgainstSheet",
+          "extraHoursPerMonth",
           "pendingChangeOrders"
         ],
         "additionalProperties": false
       },
       "__schema41": {
-        "type": "object",
-        "properties": {
-          "value": {"type": "number"},
-          "unit": {"type": "string", "enum": ["percent", "points"]}
-        },
-        "required": ["value", "unit"],
-        "additionalProperties": false
-      },
-      "__schema42": {
         "type": "object",
         "properties": {
           "opportunities": {
@@ -810,27 +799,27 @@
         "required": ["opportunities", "stopRule"],
         "additionalProperties": false
       },
-      "__schema43": {
+      "__schema42": {
         "type": "object",
         "properties": {
           "roadmap": {"$ref": "#/$defs/__schema4"},
-          "objectiveCount": {"$ref": "#/$defs/__schema44"},
-          "objectives": {"$ref": "#/$defs/__schema45"}
+          "objectiveCount": {"$ref": "#/$defs/__schema43"},
+          "objectives": {"$ref": "#/$defs/__schema44"}
         },
         "required": ["roadmap", "objectiveCount", "objectives"],
         "additionalProperties": false
       },
-      "__schema44": {
+      "__schema43": {
         "type": "integer",
         "minimum": 1,
         "maximum": 9007199254740991
       },
-      "__schema45": {
+      "__schema44": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema46"}
+        "items": {"$ref": "#/$defs/__schema45"}
       },
-      "__schema46": {
+      "__schema45": {
         "type": "object",
         "properties": {
           "objective": {"type": "string", "minLength": 1, "maxLength": 200},
@@ -870,7 +859,7 @@
         ],
         "additionalProperties": false
       },
-      "__schema47": {
+      "__schema46": {
         "type": "object",
         "properties": {
           "stop": {"type": "string", "minLength": 1, "maxLength": 400},

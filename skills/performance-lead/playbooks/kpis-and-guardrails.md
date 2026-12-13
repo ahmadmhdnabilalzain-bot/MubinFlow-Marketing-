@@ -33,7 +33,11 @@ on), **target**, **floor** (the worst result tolerated), **ceiling**
    over [minimum data], [action] and notify [owner] within
    [hours]." Minimum data is at least 30 conversions or four
    times the target CPA in spend, whichever comes first, and never
-   under AED 1,000 of spend or 7 days [judgment]. Done when no
+   under AED 1,000 of spend or 7 days. This is the agency's own
+   rule [judgment]. It is not a Google rule: Google's 30 is an
+   evaluation guide and its start figures differ
+   ([automation governance](../frameworks/automation-governance.md)).
+   Done when no
    stop-loss reads "when it looks bad".
 6. **Write the scale trigger** too: "If marginal CPA stays below
    [value] for two weeks and lost share to budget exceeds 15 per

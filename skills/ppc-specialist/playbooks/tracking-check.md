@@ -25,6 +25,8 @@ client's granted role (never a shared login), test device.
    deduplicated event with the same event ID and name
    [S12][S8]. Do the same for TikTok and Snapchat
    [S80][S85].
+   For any import file, confirm its time zone with the data owner
+   ([file time zone](../frameworks/google-lead-signals.md)).
 5. Google: confirm auto-tagging is on and the click ID reaches the form
    and the CRM; offline import needs it [S37]. Check primary
    against secondary actions [S38].

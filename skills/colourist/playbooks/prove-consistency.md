@@ -39,6 +39,57 @@ tables of readings, the scene list.
 - Evidence cannot be produced (no source frames): write "Not known:"
   and what will provide it; never invent a figure.
 
+## Preference tests
+
+When the question is "which look do they prefer" (an A/B of the
+grade, "the panel picked B"), there is no human panel to widen: the
+test runs on the machine's reader panel.
+
+1. Match the mean luma and contrast of the two versions first. A
+   brighter version wins any preference test, so a result before the
+   match says nothing about the look.
+2. Show the pairs to the model reader panel (`reader-panel`) in both
+   orders (A then B, B then A), several runs.
+3. Count the wins and test them by script with a sign test or an
+   exact binomial; the method is in
+   [test statistics](../../measurement/test-statistics.md) (link, not
+   copied). State the interval and the power honestly.
+4. An inconclusive result means "no evidence either way". It does not
+   mean a larger human panel; nothing waits for a person.
+5. Write down what the machine panel cannot judge: taste in a
+   culture, how a face feels, glare in a real room.
+
+Worked case, invented: 16 of 24 reads prefer B, and B is 5 points
+brighter. Equalise the two to the same mean luma, then re-run both
+orders. Raw test on the 16 of 24: exact two-sided p = 0.152, 95 per
+cent interval for the win rate 0.45 to 0.84, power at a true 70 per
+cent about 0.39 (it takes 18 of 24 to pass). Not significant, and
+confounded: record "no evidence either way" until the equalised
+re-run, and say that 24 reads are too few to settle a 70 per cent
+preference.
+
+## When a reading is challenged
+
+A reviewer says "you are wrong, it reads 4 per cent clipped" or "the
+scope shows crushed". Do not concede or defend from memory.
+
+1. Ask for, or find, the region, frame and position of the disputed
+   number.
+2. Re-take the reading there with the same tool.
+3. Concede only if you reproduce it. A concession without a
+   reproduced number moves the grade on a guess.
+4. If it comes from another region, say so and show both readings,
+   each with its box.
+5. If the data region is unknown, say what is unproved and what would
+   prove it (the region, the frame, the tool).
+
+Worked case, invented: a reviewer cites a clipped share of 4.2 per
+cent, measured on a lower-third graphic. Re-measure on the picture region at
+the same frame: 0.6 per cent, under the 1 per cent limit. Defend the
+grade, show both readings (graphic 4.2, picture 0.6, boxes
+recorded), and note that the white type sets the graphic's figure. Had
+the picture region read 4.2 too, concede and fix it.
+
 ## Quality gate
 
 Sheet and table exist and match the final grade; each scene inside the

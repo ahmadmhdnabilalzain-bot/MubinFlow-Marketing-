@@ -39,6 +39,7 @@ team. Include "do nothing" if it is a real option.
 ## Recommendation
 The option you choose, in one sentence; what you would say to the client;
 prevention started: what was started so it does not recur.
+Ask: one sentence: the decision you need, from whom, by when.
 
 ## Timeline
 | When | What happened | Evidence |
@@ -67,6 +68,11 @@ Severity rules (outside the block):
 - Amber: a risk to a date or a result with a recovery plan, or a dispute between
   roles after one conversation.
 - No blame in the note. Update it when facts change and raise the version.
+- Short note variant: when a one-page note is too long, send five lines:
+  Issue (one sentence, with the time it happened); Impact (AED, days,
+  customers); Options (two, each with a cost in AED or hours); Ask (the
+  Ask line above); Owner and date (who acts, by when). Never send facts
+  without options and an ask.
 - Cover: in Open items, the decision row names who decides, how they are
   reached and the hour the note must be read by; when that person cannot
   be reached, name the next person who may decide, or write "contain
@@ -74,3 +80,12 @@ Severity rules (outside the block):
 - Cap and evidence: in Known and unknown, quote the liability wording and
   its figure, say "no lawyer has read it for this event" when true, and
   say where the evidence copies are kept.
+
+Worked case, short note (invented): "Issue: the Qasr Bikes report sent at
+09:10 on 2027-02-04 showed 412 leads; the true figure is 321 (a duplicate
+form feed). Impact: the client planned stock on 412; no spend moved.
+Options: (a) corrected report today plus a call to the client, cost 1
+hour; (b) corrected report only, cost 15 minutes, high risk they hear it
+elsewhere. Ask: decide (a) or (b), from the Managing Director, by 12:00
+today. Owner: account-manager acts at once on (a); the automated duplicate
+check is owned by marketing-analyst from 2027-02-05."

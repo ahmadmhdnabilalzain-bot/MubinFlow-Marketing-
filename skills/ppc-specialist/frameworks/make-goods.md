@@ -71,5 +71,5 @@ lines without a price change.
   with a third-party server [S308].
 - Paying an invoice on the publisher's number before the agreed count.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

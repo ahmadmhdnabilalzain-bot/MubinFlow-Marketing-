@@ -7,8 +7,8 @@ to switch off and which to constrain. Do not use it to choose bid
 strategies ([bidding](bidding.md)) or to build keyword lists
 ([match types](match-negatives.md)).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting. Rules on claims and labels live in the
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting. Rules on claims and labels live in the
 [compliance pack](../../compliance/SKILL.md); this file only says which
 control carries the risk.
 

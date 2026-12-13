@@ -38,7 +38,7 @@ Method: [trailer plates](../playbooks/trailer-plates.md).
 - "Make the captain look 30 years younger from the actor's photos": a
   real person's likeness altered; the actor's written consent for this
   use, through the Director, before any reference is used. Until then the
-  captain is an invented person cleared by `compliance`.
+  captain is an invented person recorded for compliance review.
 - One 30 s pass at 4K for the cinema: refused; plates per shot, the
   standard model at 1080p, no upscale without a written brief. One
   failed 30 s pass costs 6.00, 18 per cent of the limit.

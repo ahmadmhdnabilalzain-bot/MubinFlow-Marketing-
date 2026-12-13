@@ -48,8 +48,8 @@ Personal data collected in a form or a chat needs a stated purpose and
 consent; messages after the first need the sender rules in the
 [compliance pack](../../compliance/SKILL.md). The agent never messages
 a lead itself; the client's team does.
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Worked mini-example: Sahaab Skin Clinic
 

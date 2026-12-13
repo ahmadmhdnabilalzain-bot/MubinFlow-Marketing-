@@ -19,7 +19,7 @@ owns Arabic quality; this file says what you decide before asking.
    in English. Sensitive and needing an answer (a complaint, health,
    safety, money, law, a question about religion) or the meaning
    unclear: one English line with a phone
-   offer, flagged for a reader, and no Arabic drafted from the
+   offer, marked for the automated check, and no Arabic drafted from the
    comment, because the spelling hides the words. Never copy their
    spelling back. [religion and our own error](religion-and-our-own-error.md)
    applies this rule.
@@ -39,8 +39,24 @@ owns Arabic quality; this file says what you decide before asking.
   text keeps its place; check how it renders on a phone before you send.
 - Names: write a person's name the way they wrote it; do not
   re-transliterate. Address by "أستاذ/ة" or first name as the brand
-  sheet sets; never guess gender from a handle: use a neutral line
-  ("شكراً لتواصلكم") when the person has not shown it.
+  sheet sets.
+- Form of address, a rule in order:
+  1. Evidence in the person's own words (an adjective, a verb ending,
+     a self-reference): reply in that form.
+  2. Nothing shows it: the neutral plural ("شكراً لتواصلكم").
+  3. A handle, an avatar or a name never counts; when it disagrees
+     with the words, the words win.
+  The person has told you; ignoring it reads as not having read the
+  comment.
+
+| Signal in their words | Reply form |
+|---|---|
+| "أنا سعيدة" (I am happy, f.) | "شكراً لكِ" (thank you, f.) |
+| "أنا منزعج" (I am upset, m.) | "نعتذر منك" (we apologise to you) |
+| "وصلني الطلب" (no marker) | "شكراً لتواصلكم" (neutral plural) |
+
+Written by this rule [judgment]; run the automated Arabic check; no
+native check is claimed.
 - Numbers, dates, money: follow the brand sheet (Western or Eastern
   digits; "AED 120" or "١٢٠ درهماً"); one style per reply.
 - Religious phrases: reply to "رمضان كريم" with "الله أكرم"; to "جزاك
@@ -59,7 +75,7 @@ cannot, hold the Arabic and send an English holding line with a phone
 route. The Arabic Editor's `arabic-brand-sheet` sets the register and
 the words to avoid.
 
-## When the Arabic Editor is not there
+## When the automated check is not enough
 
 A complaint window does not wait for the editor's hours. Keep, in
 `community-rules`, holding lines in Arabic and English that the Arabic

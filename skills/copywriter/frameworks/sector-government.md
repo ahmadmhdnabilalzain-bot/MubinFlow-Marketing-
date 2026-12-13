@@ -111,8 +111,8 @@ entity's audience data.
 - industry-playbooks has no government file; say so in the brief and
   take sector facts from the client and uae-market.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Hand-offs
 

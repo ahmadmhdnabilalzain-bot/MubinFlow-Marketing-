@@ -70,5 +70,5 @@ list: roast date, grind options, origin, altitude, tasting notes,
 brew guide. Delivery line: "Order by 2 pm for next-day delivery in
 Dubai". Reviews: filter to this origin, show the five newest.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

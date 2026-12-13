@@ -25,6 +25,9 @@ current baseline, budget reserve.
      [S45][S46].
    - Audiences: split by audience with no overlap
      ([audiences](../frameworks/audiences.md)).
+   One platform or one change per test, unless the design isolates each
+   (separate geos or holdouts): a test run on four platforms at once
+   cannot read one platform's effect.
 3. Size: each cell needs the learning volume in
    [bidding](../frameworks/bidding.md) in the test window. If the
    budget cannot buy that, test a bigger difference or a

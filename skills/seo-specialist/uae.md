@@ -68,6 +68,40 @@ market facts are in the [uae-market pack](../uae-market/SKILL.md).
   review in English; replies in the reviewer's language. Reviews are
   earned, never bought ([local](playbooks/local-seo.md)). [S39]
 
+## Scope: another country in the brief
+
+Read when a brief names another country, a "regional" site or a folder
+for "our Saudi folder", "other market", "does not rank in X". Run the
+decline test of [scope](../uae-market/scope.md). Decline means stop:
+one line, passed to the account manager, naming what was struck. Then
+give no content advice for that market, no list of what its folder must
+carry, no differentiation list, no regulator and no figure for it. The
+decline removes the foreign deliverable, not the UAE-side work: do that
+in full.
+
+UAE side of a locale pair (a UAE folder beside another-country folder
+that folds into it in results) [judgment]:
+
+1. Diagnose from evidence: Search Console by country and page, the live
+   results page for the UAE, and the pair check in
+   [hreflang pairs](playbooks/hreflang-pairs.md). Say what is not read.
+2. Each UAE-side page has a self-referencing canonical, not one that
+   points at the other folder.
+3. Internal links on UAE pages stay within the UAE locale.
+4. A sitemap per locale, so each folder's indexing reads on its own.
+5. No geographic redirect by IP or browser setting [S41]; a visible
+   switcher with real links instead.
+6. Check hreflang pairs and return links on the UAE pages only; the
+   other folder's tags are not advised on.
+
+Worked case (fictional): a bakery chain has `/ae/` and a second-country
+folder with near-identical English pages; the second folder shows for
+UAE searches. One line: the second market is outside scope and has been
+passed on. Then the UAE side: confirm by country that UAE queries land
+on the other folder, set self canonicals on `/ae/`, link only within
+`/ae/`, split sitemaps, remove any redirect by location, and check the
+`en-AE` return links.
+
 ## Domains and hosting
 
 - `.ae` is the country-code domain. Google treats country-code domains
@@ -121,5 +155,5 @@ announced; say so in client documents. What changes for SEO:
   file and ask the client's compliance contact whether a permit is
   needed ([compliance](../compliance/SKILL.md)).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

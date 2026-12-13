@@ -113,5 +113,5 @@ Page and signature plan, date plan, spend table, in `design-deliverable`.
 
 Half a day to plan, plus the printer's answers.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -65,5 +65,5 @@ and repeat use. [judgment]
 4. Confirm UAE and DIFC or ADGM data rules with the client's counsel
    where the app collects ID, location or payment data. [judgment]
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

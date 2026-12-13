@@ -20,8 +20,9 @@ Inputs: the intake files, links and notes; the triage note; the
    Pull the goal to metric, baseline, target, date. Done when each
    goal reads as one sentence with all four, or is marked open.
 3. Economics. Value of a customer, margin, close rate, capacity
-   ceiling, seasonality. Done when each has a number, a range or
-   `unknown` with an owner for finding it. Add the business model,
+   ceiling, seasonality. Client margin informs the budget ratio only;
+   our price is the cost sheet x 5. Done when each has a number, a
+   range or `unknown` with an owner for finding it. Add the business model,
    what drives revenue, and the offer's eligibility, limits and
    commercial terms: they set what the plan may promise.
 4. Customers and competitors. Ideal customer in the client's words,

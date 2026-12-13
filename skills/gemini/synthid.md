@@ -92,5 +92,5 @@ A marked file may have been edited; the mark stays [S43].
   the delivery bitrate, upload to a social platform and download.
 - Whether text from the API is marked.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

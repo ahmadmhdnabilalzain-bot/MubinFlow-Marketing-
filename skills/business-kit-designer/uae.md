@@ -70,5 +70,21 @@ Health, finance, legal, real estate and education advertising is
 regulated. Use the sector frameworks to flag items, never to state a rule;
 `compliance` and the client decide.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+## No person reads anything (4cx, 4er)
+
+No step waits for a person and nothing is described as checked by one.
+Each old human step has an automated replacement:
+- Two or three people read the face: the blind model-reader panel on a
+  render ([card playbook](playbooks/make-the-business-card.md)).
+- A native speaker reads the Arabic: read-back, attested-usage sheet,
+  back-translation and the `gulf-reader`, written as "checked by
+  automated readers".
+- A person compares the print with the sheet: a character-level
+  comparison by script, every field, controls included.
+- A person scans the code: decode in code, then the proof scan log on
+  two phones; the log is the evidence.
+Risk that remains is written in the hand-off note, never escalated to
+a person.
+
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

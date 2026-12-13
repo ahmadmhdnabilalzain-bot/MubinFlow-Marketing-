@@ -110,5 +110,5 @@ encode, not only the master.
 5. Ramadan scenes are evening scenes.
 6. Test after the platform's encode.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

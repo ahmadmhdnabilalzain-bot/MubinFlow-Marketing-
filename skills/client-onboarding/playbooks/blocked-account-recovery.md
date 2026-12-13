@@ -27,7 +27,7 @@ enforcement that disabled the first [judgment].
 
 - Take a login passed on by a relative or a former supplier: a
   shared login is a password, and it breaks the platform's own
-  record of who did what [S18][S19].
+  record of who did what [judgment].
 - Open a new ad account under the agency's portfolio for the client.
 - Promise ads on a day the platform controls.
 - Judge, negotiate or mention a money dispute to the other party:
@@ -65,6 +65,9 @@ history, audiences, pixel events and the feed can vanish when a
 portfolio is closed, restricted or the agency is removed. Take
 reports of the last 24 months from whoever can still open them, as
 files, with the dates.
+
+When the client is dismissing the agency that holds the assets, also
+follow [remove a former agency](remove-a-former-agency.md).
 
 ## The recovery row per asset
 

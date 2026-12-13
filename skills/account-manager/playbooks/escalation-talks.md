@@ -36,8 +36,10 @@ client has already been told.
 5. **Prepare the client conversation** with
    [Bad news and service recovery](../frameworks/bad-news-recovery.md): what
    happened, impact, fix, prevention. Decide who speaks (senior person for
-   senior client) and the channel (call first, written recap after). Done when
-   the owner of the fix has agreed to the promises you will make.
+   senior client) and the channel (call first, written recap after). "How did
+   it get through and what check do we add" is answered by a named check with
+   an owner and a start date. Done when the owner of the fix has agreed to the
+   promises you will make.
 6. **Hold the conversation within 24 hours of knowing.** Listen first, state
    facts, own what is ours, give the fix with dates, ask what else they need.
    Done when the client can repeat the plan.
@@ -53,9 +55,8 @@ client has already been told.
 - Whose fault: do not assign it in front of the client; fix the cause, apologise
   for the impact. Own it if it was ours; state facts without blame if it was
   theirs or a platform's.
-- Compensation: offer a remedy that matches the harm and the margin (extra work,
-  credit, a free audit) only with the Managing Director's sign-off; never offer
-  cash discounts unprompted [judgment].
+- Compensation: no credit, free audit, discount or free work is offered
+  (price is sheet x 5, 4ch). The remedy is the fix and a prevention step.
 - Client demands someone's removal: listen, do not promise; the Managing
   Director decides. Offer extra senior attention.
 - Client is angry in a group chat: move to a call within the hour; do not argue
@@ -95,7 +96,7 @@ Say once, plainly, that it came from our side; unpublish, never delete.
 Size it: claims times unit cost, and the cap. Give the client three
 options with sums: honour as posted, honour those already queuing then
 correct, end now with a correction. The client decides how guests are
-treated; credit is the Managing Director's, later. Same hour: ask for the
+treated; the agency offers no credit. Same hour: ask for the
 release level to drop and a 30-day look-back of that agent's output.
 Offers need a permit and approved terms; read
 [promotions](../../compliance/promotions-and-competitions.md) before any

@@ -178,9 +178,10 @@ length of the spoken line plus 6 frames and ends at the next hit.
   .atmos.audio), or an ADM BWF where the house takes it. The
   mastering house turns it into an immersive audio bitstream (IAB)
   track inside the DCP. Ask the house which it takes. [unverified]
-- The 5.1 and Atmos masters are made at the stage, by a person at the
-  desk; the agent writes the request and the cue sheet and does not
-  claim a print master it did not make.
+- The 5.1 and Atmos masters are made at the stage by the stage's
+  engineer, a supplier's job (nothing waits for a person's judgment);
+  the agent writes the request and the cue sheet and does not claim a
+  print master it did not make.
 - 6 of 40 screens Atmos: the 5.1 is the reference, the Atmos is the
   same mix with the overheads added. If the two differ in dialogue by
   more than 1 dB, correct the Atmos.

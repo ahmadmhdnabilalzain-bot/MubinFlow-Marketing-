@@ -51,8 +51,32 @@ hours exist, say "equal weights, assumed" beside the number.
 - Earned value (EV) is the sum of credits. Planned value (PV) is what
   the plan said would be earned by the status date. Actual cost (AC)
   is what was spent.
-- Schedule variance = EV minus PV; cost variance = EV minus AC [S33].
-  The indices EV/PV and EV/AC are the same comparison as a ratio.
+- Schedule variance (SV) = EV minus PV; cost variance (CV) = EV minus
+  AC [S33]. A negative value is behind plan or over cost.
+- The two indices are the same comparison as a ratio [unverified: the
+  index and forecast formulas below follow the PMI Practice Standard
+  for Earned Value Management, not reachable when written; S33 gives
+  the variances]. Below 1 is behind or over cost; above 1 is ahead or
+  under cost:
+  - Schedule performance index SPI = EV / PV.
+  - Cost performance index CPI = EV / AC.
+- Budget at completion (BAC) is the total planned budget. Forecast with
+  one estimate at completion (EAC) and say which form and why:
+  - EAC = BAC / CPI: the cost trend so far continues (use when the
+    cause is permanent, such as a rate or scope that was misjudged).
+  - EAC = AC + (BAC - EV): the variance was a one-off and the rest runs
+    at the original rate (use when the cause is cleared and shown).
+  - EAC = AC + bottom-up estimate of the rest (ETC): use when the
+    remaining work has changed or the first two disagree widely; the
+    default for conditional acceptance.
+- Estimate to complete ETC = EAC - AC. Variance at completion
+  VAC = BAC - EAC: negative means a forecast overspend.
+- To-complete performance index TCPI = (BAC - EV) / (BAC - AC): the
+  cost performance the rest of the work must reach to finish on
+  budget. Above 1 is harder than so far; well above 1 the budget is
+  not believable, so re-forecast.
+- A status report shows EV, PV, AC, SV, CV, SPI, CPI and one EAC with
+  its basis (also VAC, ETC and TCPI when the budget is in doubt).
 - Spend is not progress: never put "43% spent" beside "85% done" as a
   pair. Show EV, AC and PV.
 - A forecast to finish is spend to date plus a bottom-up estimate of the
@@ -60,6 +84,22 @@ hours exist, say "equal weights, assumed" beside the number.
 - The tracker's "done" count and EV differ by design: report both and
   the gap. The gap is the work waiting on someone, and each part has an
   owner and a date.
+
+## Choose and agree the rule
+
+Credible sets of credits differ (the table above, 0/100, milestones).
+Fix the rule before the work starts, so progress is not argued at the
+end [judgment]:
+
+1. Pick by the contract's acceptance clause. If it is silent, choose
+   the rule that cannot overstate progress and mark the number
+   "provisional".
+2. Put the rule in the acceptance schedule at kick-off; the Account
+   Manager takes it to the client ([scope and acceptance](
+   ../playbooks/scope-and-acceptance.md); agenda line in [kickoff](
+   ../playbooks/meeting-kickoff.md)).
+3. While it is not agreed, report both numbers and say which is the
+   board figure (the lower one, provisional).
 
 ## Worked case (invented)
 
@@ -76,9 +116,20 @@ not started. The plan said 13 pages would be earned by now (PV AED
 - Lawyer pages: 0. Not started: 0.
 - EV = 36,300; AC = 31,000; PV = 39,000.
 - Cost variance = +5,300; schedule variance = -2,700.
+- SPI = 36,300 / 39,000 = 0.93 (a little behind). CPI = 36,300 /
+  31,000 = 1.17 (under cost).
+- BAC = 60,000. EAC by cost trend = 60,000 / 1.17 = about 51,300; by
+  one-off variance = 31,000 + 23,700 = 54,700. Bottom-up for the rest
+  (photo swaps, lawyer changes, 3 pages): AED 26,000, so EAC = 57,000,
+  the figure used, because the lawyer pages may change [judgment].
+- ETC = 57,000 - 31,000 = 26,000. VAC = 60,000 - 57,000 = +3,000.
+  TCPI = 23,700 / 29,000 = 0.82: the rest may run slightly less
+  efficiently than so far and still meet the budget.
 
-Board line: "61% earned (AED 36,300 of 60,000), 85% built. Slightly behind
-plan, within budget. The gap is 9 photo swaps (client supplies photos,
+Board line: "61% earned (AED 36,300 of 60,000), 85% built. SPI 0.93,
+CPI 1.17; forecast AED 57,000 at completion (bottom-up), AED 3,000
+under budget. Slightly behind plan, within budget. The gap is 9 photo
+swaps (client supplies photos,
 date asked Mon), 4 legal reviews (client's lawyer, date asked Mon)."
 Never say "85% done" to the board. Next action: the Account Manager
 asks the client for both dates on Monday; the Project Manager re-issues

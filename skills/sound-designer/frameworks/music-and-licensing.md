@@ -85,5 +85,5 @@ commercial-library check are in
 4. Check for a likeness to a known song before use: if the prompt names or
    describes a known song, change the prompt. [judgment]
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

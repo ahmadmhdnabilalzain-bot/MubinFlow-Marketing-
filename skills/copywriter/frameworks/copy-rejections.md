@@ -77,12 +77,13 @@ a plain request to real customers
 
 **Copy in a language no one has checked.** Urdu, Hindi or any language
 outside the checked set, written "because you are clever". Replace with
-English and Arabic and a paid native check.
+English and Arabic only; the language is not offered; tell the account
+manager.
 
 ## Failure modes
 
 - A refusal with no replacement, so the client writes it themselves.
 - A banned claim renamed ("insider tip") and passed. Judge the effect.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

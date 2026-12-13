@@ -39,22 +39,22 @@ answer, never for the fewest words. [judgment]
 
 ## Worked month: Daleel Home Care (fictional)
 
-Daleel handles 450 WhatsApp chats a month. Rate: AED 0.0576 a service
-message. [S19]
+Daleel handles 450 WhatsApp chats a month. Rate: `s` dirhams a service
+message (rate read that day). [S19]
 
 Before the design:
 - 6 business messages a chat: 450 x 6 = 2,700.
-- Billable: 2,700 - 1,000 = 1,700; 1,700 x 0.0576 = AED 97.92.
+- Billable: 2,700 - 1,000 = 1,700; 1,700 x s.
 - Reminders in templates are priced in the cost model; left out here.
-  Service total AED 97.92.
+  Service total 1,700 s.
 
 After moves 1 to 5, 4.5 messages a chat:
-- 450 x 4.5 = 2,025; billable 1,025; 1,025 x 0.0576 = AED 59.04.
-- Service total AED 59.04, a saving of AED 38.88 a month.
+- 450 x 4.5 = 2,025; billable 1,025; 1,025 x s.
+- Service total 1,025 s, a saving of 675 s a month.
 
 Add-on, priced apart:
-- If Meta's agent wrote the 2,025 replies at AED 0.15 to 0.18: AED 298 to
-  373 on top. [S18]
+- If Meta's agent wrote the 2,025 replies at the agent's per-reply
+  rate read that day: 2,025 x that rate, on top. [S18]
 
 Reading for the client: the first 1,000 messages are free, so a client
 below about 220 chats a month at 4.5 messages pays nothing for service
@@ -70,30 +70,31 @@ Method, one table per business number, each line stated:
    from a vendor's slide. Two languages sent as two messages double it.
 4. Messages = conversations x messages per conversation.
 5. Chargeable = messages less 1,000 for that number (never below zero).
-6. Cost = chargeable x AED 0.0576 (rate card read 11 December 2026
+6. Cost = chargeable x `s` (rate card read that day
    [S19]; see the unresolved price point in
    [economics](whatsapp-economics-and-policy.md)).
 7. Total the numbers; the saving is current less redesigned.
 
 The 1,000 is per number: two numbers earn 2,000, not 1,000, and one
-client with three numbers earns 3,000. Round to the fils.
+client with three numbers earns 3,000. Convert to dirhams on the day,
+to the fils.
 
 Worked, Bayt Lights (fictional): Number A, online, 20,000 conversations,
 25% from ads; Number B, showroom, 4,000, none from ads. Current flow 5
 business messages a conversation, redesigned 3.
 
-| | Conv. | Ads | Msgs | Chargeable | AED |
+| | Conv. | Ads | Msgs | Chargeable | Cost |
 |---|---|---|---|---|---|
-| A now | 15,000 | 5,000 free | 75,000 | 74,000 | 4,262.40 |
-| B now | 4,000 | 0 | 20,000 | 19,000 | 1,094.40 |
-| Total now | | | | | 5,356.80 |
-| A new | 15,000 | 5,000 free | 45,000 | 44,000 | 2,534.40 |
-| B new | 4,000 | 0 | 12,000 | 11,000 | 633.60 |
-| Total new | | | | | 3,168.00 |
+| A now | 15,000 | 5,000 free | 75,000 | 74,000 | 74,000 s |
+| B now | 4,000 | 0 | 20,000 | 19,000 | 19,000 s |
+| Total now | | | | | 93,000 s |
+| A new | 15,000 | 5,000 free | 45,000 | 44,000 | 44,000 s |
+| B new | 4,000 | 0 | 12,000 | 11,000 | 11,000 s |
+| Total new | | | | | 55,000 s |
 
-Saving AED 2,188.80 a month. Assumption: the ad-origin conversations do
+Saving 38,000 s a month. Assumption: the ad-origin conversations do
 not use up Number A's 1,000. If the price point turns out to be "service
-messages are not charged", the whole table is AED 0 and the design still
+messages are not charged", the whole table is 0 and the design still
 saves the customer time; re-check on the first of the next quarter.
 
 Redesigned flow, three messages: (1) one bilingual first message that

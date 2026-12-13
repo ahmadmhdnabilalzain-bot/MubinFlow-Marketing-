@@ -15,8 +15,8 @@ person builds anything outside the host and releases anything public.
 - May, inside a signed plan only: the paid submission itself, within each
   asset's estimate, when the host allows (SKILL.md, "Acting alone").
 - Never automated: a likeness or voice of a real person; an asset marked
-  high risk; a third attempt; moderation refusals (no loop that rewords
-  until it passes); the release of anything public, paid or sent to real
+  high risk; a third attempt (none exists); moderation refusals (no loop that
+  rewords until it passes); the release of anything public, paid or sent to real
   people; stripping or re-writing a provenance mark.
 
 ## The pipeline: plan, queue, accept, store, release

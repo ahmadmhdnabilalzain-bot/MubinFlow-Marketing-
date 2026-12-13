@@ -81,9 +81,10 @@ that feels natural to TikTok, using its styles and features. [S87]
     uses unless it is a must-say. Done when each remaining line either
     appears in their sample or they have changed it.
 11. **State approvals and rounds in the creator brief.** Name the
-    approver and the lead time. Cap the rounds at two [judgment]:
-    one for the client's facts and claims, one for the creator's
-    voice. The client may change facts and claims only, not the
+    approver and the lead time. One round of changes is included,
+    on clear workable feedback (`LEDGER.md` 4ea); a second is a change
+    order. The round covers the client's facts and claims and the
+    creator's voice. The client may change facts and claims only, not the
     creator's tone. The creator may decline a line that is not
     true for them or that they would not say; a declined must-say
     goes to the Account Manager, not around the creator. A late
@@ -240,5 +241,5 @@ rewrite rules are in [hooks](../frameworks/verbal-hooks-retention.md).
 Five hooks and one script for one creator, two languages: two hours;
 a three-creator set with edit notes: half a day.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

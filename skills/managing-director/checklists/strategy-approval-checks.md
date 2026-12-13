@@ -24,6 +24,13 @@ Run first; a fail returns the strategy.
       baseline supports; if not, cut the goal, not the test.
 - [ ] Stock and capacity dates are written, with the date stock lands.
 
+## Plan arithmetic
+
+- [ ] Recompute every total from its parts; list each pair of figures
+      that should match and show they do; flag any implausible ratio (a
+      multiple a category never reaches).
+- [ ] Any total that disagrees with another total returns the plan.
+
 ## Sell-out payback
 
 Method: contribution if everything sells, against the media.

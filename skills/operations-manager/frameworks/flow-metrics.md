@@ -58,6 +58,51 @@ lead time in proportion.
 5. Check Little's Law. Done when the mismatch, if over 15 per cent, is
    explained (open items, a holiday week, bulk closes).
 
+## Design a dashboard from a log
+
+A dashboard is a short list of metrics, each with a formula, a guard and
+a reader. Build it from the log fields above, not from the task list:
+a task list shows what is open, not how work moves. One line per metric:
+
+- **Flow efficiency:** touch time over lead time, per type, per period.
+  It is the line that shows waiting. A flow problem with no efficiency
+  line has no dashboard. Guard: lead time (touch can be inflated by
+  logging more hands-on time without finishing sooner).
+- **Throughput:** items done per week, by finish date. Guard:
+  first-pass yield (finishing fast by skipping review).
+- **Work item age:** open items older than the 85th percentile of past
+  cycle times, listed by id. Guard: throughput (closing old items to
+  clear the list, or splitting an item to restart its age).
+- **First-pass yield:** items through review with no return, over items
+  entering review. Guard: rework rate by cause, and review time (a
+  reviewer who passes everything lifts yield).
+- **Release queue age:** days a finished item waits for the person or
+  client who releases it. Guard: cycle time (finishing late to hide
+  the wait).
+- **Cycle time:** median and 85th percentile. Guard: rework rate (a
+  shorter cycle bought by sending half-finished work back).
+- **Utilisation:** hours planned over hours available, with its base
+  stated (see [utilisation](utilisation-queues.md)). Guard: queue age
+  at the same stage.
+
+Rule: every metric that people can improve by cheating gets a paired
+guard metric on the same row, and both are read together. Reason: a
+single metric invites gaming, and the pair makes the cheat visible,
+because the cheat moves one number the right way and the other the wrong
+way. A dashboard row reads: metric, value, n, guard, guard value,
+direction, owner.
+
+Worked case (a print room, 120 jobs in a month). Jobs wait for the
+press, for proofing and for the van. Touch time per job 1.5 hours, lead
+time 30 hours: flow efficiency `1.5/30 = 5%`. Throughput 30 jobs a
+week, first-pass yield 82 per cent (22 of 120 reprinted). The manager
+sets a target of 40 jobs a week. Throughput alone would pass if staff
+skip the proof; paired with yield, a rise to 40 jobs with yield down
+to 70 per cent shows the cheat in the same row. Dashboard: flow
+efficiency with lead time; throughput with yield; job age with
+throughput; van queue age with cycle time. Reading: the van queue, not
+the press, holds most of the 30 hours.
+
 ## Worked mini-example
 
 Four items, lead times 4, 9, 6 and 9 days; touch times 2, 3, 2 and 3

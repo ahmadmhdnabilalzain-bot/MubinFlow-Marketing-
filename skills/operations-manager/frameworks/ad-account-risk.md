@@ -92,5 +92,5 @@ For a healthcare client, medical claims need the client's doctor and
 the regulator's rules first; the appeal cannot repair a claim that
 should not have run.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

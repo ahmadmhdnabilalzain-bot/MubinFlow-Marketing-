@@ -96,7 +96,7 @@ before other marketing. [judgment]
   [reviews and user content](reviews-ugc.md).
 - A reward that is cash, a prize draw or a gamble may fall under other
   rules; ask the client's counsel before offering one. Guidance for
-  marketers, not legal advice; confirm with the regulator or counsel
+  marketers, not legal advice; check the primary source and note the date read
   before acting.
 
 ## Fraud and abuse checks

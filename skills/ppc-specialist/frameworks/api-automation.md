@@ -79,4 +79,20 @@ agent never asks for a login ([guardrails](guardrails.md)).
 - Search-term export with cost, for review (never auto-add negatives
   without review).
 - Anomaly report: spend, clicks, conversions against the 7-day
-  average.
+  average. Design it as below.
+
+### Design an anomaly or reconcile rule
+
+1. Each rule has a stated threshold and the named fault it catches.
+2. The report has two blocks: findings (a breach of a rule, with
+   value, threshold and next action) and a short watch list, capped
+   at five lines.
+3. A rule that fires on clean data is wrong; tighten it before use.
+4. Test on a seeded file with known faults and on a clean file; the
+   clean file must give no output.
+Reason: noise teaches the reader to ignore the report.
+Worked case: an invented spend file, four rules: daily spend above
+110% of cap; clicks with zero sessions for two days; conversions
+down 40% on the 7-day average; final URL not returning 200. Three
+seeded faults give three findings; a near-miss at 95% of cap is on
+the watch list, not a finding.

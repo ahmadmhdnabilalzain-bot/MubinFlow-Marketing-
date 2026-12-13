@@ -110,8 +110,8 @@ emblems), `ip-and-likeness.md`, `people-consent-in-media.md`,
 `map-of-regulators.md`. industry-playbooks has no government file at
 the time of writing; ask the lead before assuming a rule.
 
-Guidance for marketers, not legal advice; confirm with the
-regulator or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Hand-offs
 

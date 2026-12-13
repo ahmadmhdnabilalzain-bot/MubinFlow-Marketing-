@@ -79,5 +79,5 @@ A one-page log: vantage point, rule found, expected result, observed
 result, pass or fail; fixes as rows for the web-developer. The change
 is prepared for the client's release.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

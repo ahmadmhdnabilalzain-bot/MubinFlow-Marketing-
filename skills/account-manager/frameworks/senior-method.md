@@ -21,8 +21,7 @@ what date and hour. A message that explains and stops is unfinished.
 2. Stop the harm through the channel owner; unpublish, never delete.
 3. Give the client three options with their sums and effects, and a
    recommendation. The client chooses how its guests or customers are
-   treated; credits and remedy are the Managing Director's, never offered
-   in the first hours.
+   treated; the remedy is the fix and a prevention step, never a credit.
 4. Close with the look-back (30 days of the same agent's output), the
    release level dropped, and the day-7 and day-30 follow-ups with dates.
 
@@ -38,10 +37,10 @@ by Thursday.
 A contract rule that stays in the contract protects no one. Put each rule
 that governs the message into the message, in the client's language.
 
-1. List the rules the reply touches: rounds included, the price of a
+1. List the rules the reply touches: the free revision, the price of a
    further round, the delivery clock, deemed approval, who may approve.
-2. For each, write one sentence with its number: "two rounds are
-   included; the third is AED 450".
+2. For each, write one sentence with its number: "one revision is
+   included; a further round is a change order at sheet x 5".
 3. State the clock for what you send back: "the revised cut is deemed
    approved if we hear nothing within 3 working days" (only where the
    contract says so).
@@ -50,8 +49,9 @@ that governs the message into the message, in the client's language.
 5. Ask for one written yes, in a form you can file (an email reply to the
    change order), and say that work starts on it.
 
-Worked case (fictional): Sahara Optics asks at 21:00 for a third round
-"only the music". Reply: rounds 1 and 2 are used; round 3 is AED 450 and
+Worked case (fictional): Sahara Optics asks at 21:00 for another round
+"only the music". Reply: the free revision is used; a further round is a
+change order at sheet x 5, AED 1,150 on the sheet, paid first, and
 takes 2 working days from your yes; the revised cut is deemed approved
 after 3 working days of silence; reply "approved" to the change order to
 start. Next step: change order sent by 09:00; due date computed from the
@@ -89,5 +89,5 @@ under UAE Federal Decree-Law 45 of 2021 [S43], which lets a person ask
 for human review of an automated decision; patient data under the health
 data law [unverified]. Say what waits meanwhile.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

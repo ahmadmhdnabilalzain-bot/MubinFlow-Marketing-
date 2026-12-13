@@ -52,8 +52,9 @@ registers file).
 - **Chat start message and suggested prompts**: warmer: "هلا! وش تحتاج:
   صيانة أو تصليح؟" Keep each prompt short; the lead taps it.
 - **Lead-form questions and consent text**: msa, plain and exact;
-  legal and consent wording is the client's, translated by a person
-  who owns the legal text ([compliance](../../compliance/SKILL.md)).
+  legal and consent wording is the client's, supplied by the client
+  with the legal text; our check is the automated read-back
+  ([compliance](../../compliance/SKILL.md)).
 - **Women-targeted service** (Sahaab): the sheet states feminine
   address and targeting is set to women; "احجزي استشارتك" (14) on that
   ad set only. Do not use a second-person verb that states a condition
@@ -97,7 +98,8 @@ platform page and the sector file; do not paste lists from memory.
   and finance cannot use them (compliance, healthcare and financial
   promotion files).
 - Health: "علاج" (cure or treatment), "يزيل" (removes), before and after:
-  doctor approval and regulator wording; Meta personal-attributes rule
+  the client supplies the practitioner's written approval; we do not
+  wait on or arrange a review; regulator wording; Meta personal-attributes rule
   [S144]. Route: [regulated ads](regulated-ads-routing.md).
 - Price and offer: "مجاني" (free), "خصم" (discount), "عرض لفترة محدودة":
   a date and terms on the page; dated claims file (compliance).

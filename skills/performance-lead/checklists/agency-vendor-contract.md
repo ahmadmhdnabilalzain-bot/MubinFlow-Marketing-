@@ -26,10 +26,15 @@ Marks: `[M]` must be settled before signing; the rest are notes.
 
 ## Fees and money
 
-- [M] Fee model written: retainer, percentage of media, project fee,
-  performance fee. A percentage of spend gives an incentive to raise
-  spend; pair it with caps and the guardrails in this pack. A
-  performance fee names the counted outcome (qualified leads or
+This list reviews contracts with vendors, platforms and other
+agencies. Our own fee is not negotiated here (4ch); a client's
+performance-fee request goes to the account manager unchanged
+([our fee](../SKILL.md#our-fee)).
+
+- [M] The other party's fee model written: retainer, percentage of
+  media, project fee, performance fee. A percentage of spend gives
+  an incentive to raise spend; pair it with caps and the guardrails
+  in this pack. A performance fee names the counted outcome (qualified leads or
   delivered orders on the business side, not platform claims). Any
   fee on spend carries a written cap and an approval limit above it;
   a fee that has neither is returned to the client's owner.
@@ -38,10 +43,10 @@ Marks: `[M]` must be settled before signing; the rest are notes.
   disclosed and who keeps it is written [S28][S29].
 - [M] VAT: the fee and re-billed media show VAT at the standard 5 per
   cent where it applies, on a tax invoice [S19]; the client's finance
-  person confirms the treatment of foreign platform invoices and
+  function confirms the treatment of foreign platform invoices and
   whether electronic invoicing applies to them `[unverified]`; the
-  tax rules are read from the Federal Tax Authority's own pages by a
-  person.
+  tax rules are read from the Federal Tax Authority's own pages by
+  the client's own finance function.
 - [M] Currency and exchange rate: AED or USD, whose rate, dated, and
   who bears the difference; platform accounts that cannot change
   currency or time zone are noted ([tools](../tools.md)).

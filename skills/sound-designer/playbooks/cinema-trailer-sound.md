@@ -39,8 +39,9 @@ declined, held or handed to a person, and the `not heard` list.
    none unless a plan line is added by the generation specialist.
    Record model, settings and seed for each.
 7. Send the day: write the stage request and the run sheet (below);
-   the mix is made at the stage by a person at the desk, in the
-   calibrated room. The agent never reports a room it did not hear.
+   the mix is made at the stage by the stage's engineer, a supplier's job;
+   nothing waits for a person's judgment. The room is calibrated.
+   The agent never reports a room it did not hear.
 8. Set the ceiling: the distributor's Leq(m) figure, written "confirm
    with distributor", measured on the 5.1 print master by the stage;
    any excess is cured by lowering the whole master.
@@ -87,5 +88,5 @@ declined, held or handed to a person, and the `not heard` list.
 - A print master with no stems: the distributor cannot re-cut it.
 
 **Effort:** the planning 2 to 3 hours; the stage day 8 hours.
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

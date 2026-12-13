@@ -59,5 +59,5 @@ A job sheet: tool, source file and duration, target voice and consent reference,
 languages, expected cost, who runs it, and the attested-usage voice step for
 Arabic.
 
-Guidance for marketers, not legal advice; confirm with counsel before
-acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

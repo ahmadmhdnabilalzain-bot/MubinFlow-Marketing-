@@ -45,8 +45,8 @@ platform overlay zones. Where a regulator requires the text to be
 legible, a 24 px line at 360 px preview is 8 px: check it on a real
 phone before you call it legible.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Worked mini-example
 

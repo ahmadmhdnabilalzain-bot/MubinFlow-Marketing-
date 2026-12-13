@@ -93,5 +93,5 @@ them in the destination's safe zone (platform-specs).
 Every Arabic frame is a layer made outside Blender and reviewed by a
 person; the job note lists the text, gloss and font id.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

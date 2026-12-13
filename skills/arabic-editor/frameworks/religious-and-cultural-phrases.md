@@ -22,8 +22,9 @@ alone.
   client's call, and the official wording for the year is read from
   the client or the government's announcement. [judgment]
 - **Everyday blessings** inside a line (إن شاء الله, ما شاء الله) fit
-  customer-facing voices that speak Gulf, such as a WhatsApp reply
-  about delivery; they do not fit a price, a claim or a terms line.
+  customer-facing voices that speak Gulf, such as a greeting or a
+  thank-you in a WhatsApp reply; they do not fit a dated, priced or
+  guaranteed line, a claim or a terms line (item 6 below).
   Spell them as three words each. [judgment]
 - **Thanks and welcome** (حياك الله, أهلاً بك, شكراً لثقتك) fit
   everywhere.
@@ -35,15 +36,37 @@ alone.
    discount or a product. [judgment]
 2. **Wordplay on sacred names or phrases**, and puns that touch a
    prayer, a place of worship or a rite.
-3. **Quranic verses and hadith** in marketing, unless the client's own
-   reader has asked for the text and confirms each mark; copy only from
-   a printed standard text. See the diacritics framework.
+3. **Quranic verses and hadith** in marketing, unless the client's brand
+   owner supplies the printed text in writing; copy it mark for mark.
+   See the diacritics framework.
 4. **A blessing placed beside something forbidden**: alcohol, pork,
    gambling or interest-based offers; or a "blessed" claim about a
    medical result.
 5. **A greeting for an occasion the brand does not mark.** A late or
    wrong-occasion greeting reads as an error; so does a greeting that
    assumes the reader's faith. Mixed audiences get the sheet's form.
+
+6. **A blessing beside a dated, priced or guaranteed commitment**:
+   "God willing" next to a collection time, a price or a guarantee.
+   It weakens the promise (the reader hears "maybe"), or it makes a
+   sacred phrase carry a sales claim. Keep the commitment plain; move
+   the blessing to a separate greeting sentence, or drop it. Rank:
+   level 2 when the claim is weakened; level 1 if it also sells with
+   a sacred phrase. [judgment] Whether a blessing is in real use at
+   all is the attested-usage check's call; this item is not a second
+   test of it
+   (`../../gulf-reader/frameworks/attested-usage.md`).
+
+Worked case (Wadi Pharmacy, fictional). Three captions.
+(a) "طلبكم جاهز للاستلام غداً قبل السادسة بإذن الله": a blessing on a
+dated promise; level 2. Fix: "طلبكم جاهز للاستلام غداً قبل السادسة
+مساءً." (Your order is ready for collection tomorrow before six.)
+(b) "أهلاً بكم في صيدلية الوادي، حياكم الله": a blessing in a greeting;
+no finding.
+(c) "التوصيل مضمون ببركة الله": a sacred phrase carrying a guarantee;
+level 1, and the guarantee needs its source
+([written copy](../playbooks/review-written-copy.md), step 7). Only
+(a) and (c) are findings.
 
 ## Dates of occasions
 
@@ -69,15 +92,15 @@ sell, pun on a sacred name) is level 1 in the severity framework and
 goes to the creative director the same day. An unusual but harmless
 phrase is level 5.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Worked mini-example
 
 Draft caption for a coffee box in an Eid post: "عيدكم مبارك 🌙 اطلبوا
-قهوة العيد بخصم 30%". The greeting is on the sheet; the discount comes
+قهوة العيد من اليوم". The greeting is on the sheet; the offer comes
 after the greeting, not inside a blessing. Pass. A draft that opens with
-a religious invocation followed by the discount is a finding at level 1.
+a religious invocation followed by the offer is a finding at level 1.
 
 ## Failure modes
 

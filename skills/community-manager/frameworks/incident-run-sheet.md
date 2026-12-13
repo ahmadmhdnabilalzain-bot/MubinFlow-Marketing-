@@ -79,14 +79,14 @@ Manager what you did. Never wait on one phone.
    send a cheerful line under a disaster.
 9. **Do not reply to everyone.** After the one line, answer only new
    facts and requests for a private route.
-10. **Arabic at night.** A freshly drafted Arabic statement marked
-    unreviewed does not post at night, by you or by the client's
-    account: it goes to the owner as a draft and waits for the Arabic
-    Editor's duty start. At night only the approved Arabic line posts.
-    The English statement may post on the owner's written approval,
-    with the approved Arabic line beside it; where no approved Arabic
-    line covers the incident, the post says a person will update at a
-    clock time, and that time is kept.
+10. **Arabic at night.** An Arabic statement posts when the automated
+    Arabic check passes; otherwise the approved Arabic line posts. The
+    residual risk is written in the ledger. The English statement may
+    post on the owner's written approval, with the Arabic beside it;
+    where no approved Arabic line covers the incident, the post says a
+    person will update at a clock time, and that time is kept.
+11. **Conflicting orders.** See
+    [conflicting instructions](incident-conflicting-orders.md).
 
 ## Rating by the highest fact
 
@@ -143,7 +143,8 @@ name and a time; re-rated every 30 minutes; every hold confirmed.
 - A family number published before anyone staffs it.
 - The Arabic version improvised at night
   ([Arabic, English, mixed](arabic-english-mixed.md)).
-- Legal says "say nothing" and the thread fills: answer with the one
-  approved line that says a person will update at a time.
+- Legal says "say nothing" and the thread fills: put the approved line
+  to the owner again with a time
+  ([conflicting orders](incident-conflicting-orders.md)).
 
 Worked sheet: [airline diversion](../examples/incident-run-sheet-rihla.md).

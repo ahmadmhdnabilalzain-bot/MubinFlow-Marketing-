@@ -25,7 +25,11 @@ passes or fails on evidence; a failed item is a finding.
 - [ ] The first strong character of each line is Arabic; Latin names
       and numbers sit mid-sentence; handles and addresses are on their
       own line.
-- [!] Every claim has its English or its proof; sector words checked.
+- [!] Every claim has its English or its proof; sector words checked;
+      a claim with no proof is held out of the line (not kept with a
+      note) and its source is asked for through the account manager.
+- [ ] A hand-off note, when asked for, has three re-checks and one open
+      client question, and never says "compliant" or "approved".
 - [ ] Religious and cultural phrases are on the sheet or attested through the
       attested-usage check.
 - [ ] Each finding has a level, a fix in Arabic with a gloss and its

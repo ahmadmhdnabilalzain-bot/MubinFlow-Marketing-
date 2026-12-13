@@ -57,7 +57,8 @@ are decoration and cost reading time.
   (the curve at 99 per cent). The entrance length counts from
   frame in, the reading time from the rest frame.
 - Text that must be read while it moves (a crawl or ticker) goes at
-  most 150 px per second on a 1080-pixel frame for body size, which
+  most 150 px per second on a frame 1080 pixels wide (scale by width
+  over 1080) for body size, which
   is 5 px per frame at 30 fps. Above that, readers drop words.
   [judgment]
 - Scale changes on text: no more than 8 per cent per 12 frames when

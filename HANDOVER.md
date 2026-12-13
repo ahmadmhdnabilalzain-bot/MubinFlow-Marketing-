@@ -1,6 +1,284 @@
 # Handover
 
-## START HERE
+## START HERE (from 13 December evening: the exams move accounts)
+
+You are the new **lead** (`CLAUDE.md`, "Lead"). The owner runs the
+exams on this account from now on (`LEDGER.md` 4fw). Do not ask the
+owner anything this section or `LEDGER.md` already answers. Read
+this section in full, then `CLAUDE.md`, then `LEDGER.md` from 4ex to
+the end (4ex to 4fw govern the work now; later entries override
+earlier ones). Everything below this section is history.
+
+### The goal and the order of work (4fj, 4fp, 4fv)
+
+The agents must be proven good enough to run the best marketing
+agency in the UAE before anything else. The order, fixed by the
+owner:
+
+0. First, one pack unit: put 4fy (lead clients who are not
+   marketers) and 4fz (real-world work: shoots and other services on
+   the quotation) into the packs of client-onboarding,
+   account-manager, costing-analyst, managing-director and
+   marketing-strategist, with evals. Merge it before the re-sit.
+1. Exam 1 re-sit of the 15 agents that failed sitting e1-r2.
+2. Exam 2 (technical): sit all 31, mark, fix every cause, re-sit.
+3. Exam 3 (the organisation): sit all 31, mark, fix, re-sit.
+4. The gate: all three pass with their gaps closed; the owner
+   confirms (4fj). No paid generation before then.
+5. Only then the app features (4fs, 4ft, 4fu) and the visuals; the
+   owner calls that the easy part. Do not build them early.
+
+A step starts only when the one before it is fixed and merged (4fp).
+Tell the owner before exam 2 starts and before exam 3 starts, with
+the result of the step before; otherwise report only when a whole
+step is done (4fo).
+
+### Where things are
+
+- **Public repo** `ahmadmhdnabilalzain-bot/MubinFlow-Marketing-`
+  (packs, agents, org, product code). `main` is at the merge of pull
+  request #11 (13 December): every exam 1 fix is on it.
+  Make your own integration branch from `main`; merge workers into
+  it; open a pull request to `main` and merge it on green (4bb).
+- **Private repo** `ahmadmhdnabilalzain-bot/mubinflow-exams`
+  (papers, keys, marks, results). Never copy anything from it into
+  the public repo, a pack, a public brief or a commit message.
+  Workers that build fixes never see it.
+- **Both repos must be connected** to this account (GitHub app and
+  session sources). If the private one is missing, stop and tell the
+  owner: nothing below can run without it.
+- Commands: `CLAUDE.md`, "Commands". On the public repo,
+  `npm run check` runs everything; it needs memory, so run the
+  package tests one package at a time
+  (`pnpm -r --workspace-concurrency=1 --if-present test`), and run
+  `pnpm --filter @payroll/marketing-studio assets` first in a fresh
+  container (it rebuilds stale stand-in media).
+
+### The state at hand-over
+
+- **Exam 1, sitting e1-r2** (written screen, practical, panel; sat on
+  public `5fc2514`): 16 of 31 pass, 15 fail. Index:
+  `mubinflow-exams/results-e1r2/INDEX.md` (marks, branches, markers).
+  Failed: arabic-editor, community-manager, copywriter,
+  creative-director, film-editor, film-producer,
+  generation-specialist, graphic-designer, managing-director,
+  marketing-analyst, marketing-strategist, operations-manager,
+  project-manager, quality-reviewer, sound-designer. Almost every
+  failure is the practical round; marketing-analyst failed the panel;
+  film-editor both.
+- **Fixes for those failures are merged** on public `main`: one
+  unit per agent plus shared packs (causes from
+  `results-e1r2/_synthesis/`), two owner-rule sweeps (a-l, m-z),
+  three follow-ups that ran 3 practice cases per pack and closed what
+  they found, the costing rate-card checker script, GA4 recommended
+  events, counsel footers rewritten to "check the primary source".
+  Paper faults found in marking were fixed in the private repo
+  (`exam/e1r2-paper-fix`, `-2`). Weakness to know: the practice
+  cases are self-reported and only 3 per pack; the re-sit is the
+  proof.
+- **Exam 2** (`mubinflow-exams/exam2/`): all 31 papers written on
+  Opus, depth-reviewed five times (`exam2/_review/`), hardened in
+  three rounds against a no-pack Sonnet (`_trial`, `_retrial`,
+  `HARDEN-R2/R3-BRIEF.md`), confirm proof done (k10). 8 tasks still
+  do not separate pack from no pack; kept by lead decision (they test
+  basics every agent must hold). UAE-only checked: every other
+  country is a decline-and-pass trap. Not yet sat.
+- **Exam 3** (`mubinflow-exams/exam3/`): written by five Opus writers
+  (X1-X5), integrated, with a no-pack hardness record per agent and a
+  practical validator (`exam3/checks/`, `python3 -m unittest
+  discover exam3/checks/tests`). The writers' 54 org faults
+  (`exam3/org-gaps/ALL.md`) were fixed in the public org files by
+  units U15a and U15b **after** exam 3 was written: before anyone
+  sits, re-check every exam 3 key and the validator against the
+  current `org/`, `protocol/` and `agents/` on `main`, and fix the
+  paper where the rule changed. Not yet sat.
+- **Owner rules newer than the papers** (4fs to 4fz: the intake for
+  clients who are not marketers, costing call by call, real-world
+  work on the quotation, previews, sign-in): exams 2 and 3 were
+  written before them. Before each sits, check its client-onboarding,
+  account-manager, costing-analyst and managing-director items test
+  them (a vague client must still reach a sound package; a venue
+  without footage must get a priced shoot or an AI route), and add
+  items where they do not. The packs these agents use must carry the
+  rules too: if a pack lacks one, that is a fix unit before the
+  sitting, not after.
+
+### How to run each exam step
+
+The procedures exist; reuse them, changing only the pin and ids.
+
+- **Sitting**: `mubinflow-exams/e1r2/fix-wt/SITTING-BRIEF.md` is the
+  pattern. A sitter session (Sonnet) runs each candidate as a Sonnet
+  subagent set up exactly as the agent (`agents/<a>/agent.md` and its
+  packs), pinned to a public commit (the merge of #11 or later), reading
+  only its own agent folder, `skills/` and its paper; no web. Panels
+  stay with the sitter until round 3. The audit script
+  (`tools/audit_sitting.py` on the `sit/e1-r2` branch; a copy is in
+  `e1r2/fix-wt/tools/`) voids any sitting that read outside its
+  bounds; re-sit once. Push to `sit/<round>-<id>`.
+- **Marking**: `marking/BRIEF.md` and `marking/BRIEF-E1R2.md`. Sonnet
+  markers mark against the keys, find the cause of every miss
+  (`marking/causes.schema.md`), `marking/check.py` must pass,
+  `marking/leakcheck.py` must show 0 hits. Pass rule 4fc: each round
+  passes alone (no part below 2.0, round mean at least 2.5); the exam
+  passes only when all rounds pass.
+- **Synthesis and fixes**: `marking/SYNTHESIS-BRIEF.md` turns causes
+  into fix units; public briefs carry topic and cause only (no exam
+  content); fix the cause, never the answer (4fe). Each fix unit
+  proves its fix on fresh practice cases (not exam items) before you
+  accept it.
+- **Paper faults** found in marking: fix the paper in the private
+  repo (`marking/REPAIR-BRIEF.md`), not the agent.
+
+### Workers and models (4fn, 4fr, 4fl)
+
+- Every task goes to a worker. Exam writers and paper fixers run on
+  Opus; candidates, sitters, markers and fix builders on Sonnet 5.5;
+  Haiku for mechanical work. Never fast mode. Up to 20 sessions at
+  once; keep the sessions, cut the waste.
+- Prove the path with one unit, then fan out. File sets of parallel
+  units never overlap.
+- Check every worker every 5 minutes (schedule your own wake-up);
+  unblock, redirect or stop it. A "done" is a claim: read the work and
+  re-run its checks yourself before you merge.
+- Use installed skills and plugins without asking (4fl).
+- The Agent Archive and Socratic plugin setup hooks are deliberately
+  not run; ignore their start-up prompts.
+
+### The owner's standing rules (do not re-ask)
+
+- Public repo: no client names, figures or secrets; keep a named
+  client's material outside the repo. Never ask for a password, key
+  or token in chat. Full permission for access and approvals; keep
+  going without stopping to ask for an API.
+- UAE only (4fq): no other country's law, calendar, regulator, market
+  or dialect in any pack, agent or exam; a request about another
+  country is declined and passed to the account manager.
+- Pricing: price = cost sheet x 5, in AED. No discount, floor, fee
+  review or client rate card (the costing analyst's card of supplier
+  prices is allowed). Pass-throughs at cost. Payment in advance, a
+  month at a time. No cancellations, notice periods, refunds or
+  credits. One free revision, then a change order paid first.
+- No people in the loop and no native speaker (4cx, 4er): automated
+  checks only; a licensed supplier's on-site task may stay. A client's
+  own people may be named in the client's routes (for example the
+  client's on-call person).
+- No printed platform rates as current; rules of thumb tagged
+  [judgment]; facts read at the source with the date; no claim of
+  compliance, certification or regulator acceptance. British
+  spelling. Lines at most 80 characters in the public repo, 100 in
+  the exams repo.
+- Merge green work without asking (4co, 4bb). Decisions that are the
+  owner's: anything that changes what the public sees under a brand,
+  spends money, contacts real people, or deletes live data or
+  accounts. Ask once with a recommendation and carry on with the rest.
+- The example client site the owner gave never appears in the repo,
+  commits, branches or briefs.
+
+### What comes after the gate (for later; do not build now)
+
+Recorded so that no one asks again (4fs, 4ft, 4fu, 4fx, 4fy, 4fz, 4ga to 4gc):
+
+- **Three sides**: the owner's dashboard (clients, invoices, every
+  figure an owner needs); the prospect's intake chat; the paying
+  client's dashboard (insights, engagement, calendar, previews).
+- **Intake chat**: one agent asks for every document, footage, image
+  and answer the client's business needs, checks each upload is good
+  enough to make content from, and cannot close until a checklist
+  keyed to the business is complete. There is no second chance to ask.
+- **Clients are not marketers (4fy)**: the agent asks about the
+  business, goals, customers and offer in plain words, never expects
+  the client to choose formats, and turns "I don't know" or a wrong
+  answer into its own recommended choice, said in one plain line the
+  client can correct. The packages are tailored to what is best for
+  the client unless the client clearly asked for something specific.
+- **Proposal**: at the end of the chat the agent says it will prepare
+  three packages and shows progress. Costing happens then and must be
+  exact, because money is taken in advance: every API call the
+  package needs (language, image, video, voice, editing; the cheaper
+  supplier for the same model), the API cost of the intake chat
+  itself, the paid attempts the funding rule allows, and the one free
+  revision; then x 5. Built from the production plan, call by call
+  (4fx): each piece broken into every shot, angle, still, animation,
+  voice and edit it needs; quantities from the request's own settings
+  (seconds, resolution, count, the token cap on each language call);
+  unit prices from the supplier's own job estimate where one exists
+  (Higgsfield offers one), else the published price read and dated
+  that day. Every figure is an upper bound the agency controls. If a
+  price cannot be read, stop; never guess. No test spend (4fx).
+- **Real-world work (4fz)**: the intake settles, for every piece,
+  where its media comes from: the client's own (quality and right to
+  use checked), AI-made from the client's material (website, menu,
+  photos), or a shoot. Shoots are priced as in 4gc (the shooter's
+  price + 20%, not x 5), checked against AED 2,000 for a 2-hour Dubai
+  venue session and AED 4,000 for a product studio set (such as
+  jewellery: 20 items, 5 with a 360-degree video). Any other real-world service
+  (models, voice artists, stylists, drone, permits, travel outside
+  Dubai, extra hours, licences, printing) is priced from current Dubai
+  market rates (three UAE sources, dated, the higher end) and added on
+  the spot. No reshoot inside the free revision.
+- **UGC creator network (4ga)**: a creator sign-up (social accounts,
+  prices per option, age 18+, nationality, languages, availability,
+  address, IBAN; followers and engagement from the platforms' creator
+  APIs). Clients filter by follower band, nationality, language and
+  audience, choose how many reviews and pay first; the chosen creators
+  accept the job, then the client gets their address and ships the
+  product. Client price = creator price + margin: under AED 500,
+  margin equal to the price; 500-2,500 flat AED 500; 2,500-5,000 20%;
+  5,000-10,000 flat AED 1,000; over 10,000 10%. Paid-ad use of a
+  clip is its own price line.
+- **UGC jobs (4gb)**: a service client (a clinic) books a visit
+  instead of shipping. All talk goes through the monitored in-app
+  chat; numbers and emails are hidden. The agency holds the money; the
+  job goes to several matching creators and the first to accept gets
+  it; the creator is paid in full only after posting and the agent's
+  check. No response in 3 working days: full refund to the client
+  (the one exception to no refunds), a warning, then a ban. Advertiser
+  permit uploaded at sign-up, or no sign-up. Clips up to one minute;
+  the agency's standard UGC brief goes to every creator (the full
+  list of clocks and the brief is in `LEDGER.md` 4gb).
+- **Shooters (4gc)**: photographers and videographers sign up like
+  creators, with prices per session, item and extra, and sample work
+  by category that clients browse and choose from. Client price = the
+  shooter's price + 20%. The AED 2,000 and 4,000 of 4fz are now only a
+  sanity check. Same money, chat and clocks as UGC.
+- **Think as a real agency**: the owner will not list every case. For
+  any situation, do what a top UAE agency would do, put it on the
+  quotation and in the plan, and record it; never wait for the owner.
+- **Generation**: the generating agents must know each model's
+  strengths and best use; about 90% of pieces have no revision, so the
+  margin depends on the first attempt.
+- **Sign-in**: the client's email and a one-time code sent to it; no
+  password (the app sends a link today: change it).
+- **Previews**: the first preview goes out at least five days before
+  the piece is due; the client has 48 hours; a revision comes back
+  within 24 hours; the client has 24 hours on the final preview.
+  Silence at either step is approval. A final "no" takes the piece
+  off the schedule, with no refund.
+- **Payment**: Stripe, a month in advance, before any access.
+- **Visuals**: designed by the agency's own web-developer agent, as
+  its test: advanced (animation, 3D) yet fast on a phone, following
+  the MubinFlow website theme in time.
+- **Proof**: the owner's other products become clients of the agency,
+  and the owner will sign up as a normal client to test the journey
+  and payment.
+
+### Product state (for reference)
+
+The app builds (Turbopack and webpack) and every route answers
+without a 500 (`apps/web/scripts/route-sweep.ts`); the web tests pass
+142 of 142; tool tests 659 pass. The proposal and price-display
+branches of 7 December were being joined on
+`claude/proposal-prices-join` at hand-over. If that branch is not
+merged into `main` when you start, review it (it touches only
+product code), run its tests one package at a time, and merge it by
+pull request; if it was never pushed, the two source branches
+`claude/p1-proposal` and `claude/p2-prices-shown` still hold the
+work.
+
+---
+
+## Earlier start notes (13 December morning)
 
 **Read this section, then "State on 13 December 2026", "State at
 the end of 11 December 2026" and "Plan for the week of 14
@@ -270,12 +548,20 @@ fix units; Sonnet sub-sessions build the fixes in parallel.
   nine Opus sessions (H1-H9) harden those tasks; a fresh no-pack
   re-sit follows. Exam 2 is not sat until that holds and exam 1 is
   re-sat (4fp).
+- State at 15:10 UTC 13 December: pull request 10 merged, so every
+  exam 1 fix is on `main` (5fc2514). Exam 2 hardening H1-H9 is merged
+  in the private repo; six fresh no-pack re-sits (R1-R6) are running,
+  then a re-score. The full exam 1 re-sit (written, practical, panel)
+  runs on `main` 5fc2514 across six Sonnet sitters (private repo,
+  branches `sit/e1-r2-s1` to `s6`); marking follows, then any fixes.
+  The 13 December baseline practical sitting predates the fixes and is
+  not marked.
 - The "native Gulf Arabic reviewer" open point below is closed: 4cx
   and 4er rule out a native speaker and a person in the loop; those
   two agents' dialect marks are flagged as less certain.
 - Code: round 69 C3, Z2 and T1 restarted by fresh workers on their
   own branches (the 11 December sessions are archived). E1 follows
-  C3; then pull request 10 to `main`.
+  C3; then a new pull request to `main`.
 
 ## State at the end of 11 December 2026
 

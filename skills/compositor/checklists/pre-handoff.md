@@ -20,7 +20,8 @@ Each item passes or fails on evidence. Mark the evidence beside it.
 - [ ] Insert: contact shadow present; shadow direction agrees with the
       plate; blacks, neutral cast, grain and edge softness match within
       their limits.
-- [ ] Track: slip within 2 px at 1080 width on four frames.
+- [ ] Track: slip within 2 px at a frame 1080 px wide (a 1080 x 1920
+      vertical), scaled to the delivered width, on four frames.
 - [ ] No pixel of the plate outside the work area changed (compared
       before and after).
 - [ ] Phone-size view at normal speed shows no swim, shimmer or boil.

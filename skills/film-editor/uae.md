@@ -79,5 +79,5 @@ The voice's dialect (Gulf or standard) is the `sound-designer`'s and the
 `copywriter`'s call; you cut to what is recorded and flag any word that
 does not match the approved text.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

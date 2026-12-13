@@ -74,5 +74,5 @@ headlines, 3 videos (15 seconds, portrait), a custom store listing
 about subscriptions, goal "first subscription". After 100
 conversions the weakest two headlines are replaced. [S24][S25]
 
-Guidance for marketers, not legal advice; confirm with the platform or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

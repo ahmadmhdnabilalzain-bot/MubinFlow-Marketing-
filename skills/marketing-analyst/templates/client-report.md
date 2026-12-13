@@ -44,8 +44,10 @@ Analyst never sends it to the client. Playbook:
   units), now what (action, owner, date), evidence (the figure or visual).
 
 ## Learnings and tests
-| Test or learning | Result | Decision |
+| Test or learning | Result | Decision | Owner | Due |
 - Null results and misses included, each with the next step.
+- Each next step has one owner (a role) and a date (YYYY-MM-DD); a
+  step with no owner is not a step.
 
 ## Recommendations
 | Recommendation | Owner | Cost (AED) | Effect | Deadline | Client decides |

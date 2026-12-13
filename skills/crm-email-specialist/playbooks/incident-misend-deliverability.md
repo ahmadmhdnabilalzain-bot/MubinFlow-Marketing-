@@ -140,7 +140,8 @@ never 0.30 per cent (Gmail user-reported spam rate). Standard controls
 - Staged send for lists of 5,000 or more: 10 per cent, 30 minutes of
   watching bounces and complaints, then the rest.
 - Time zone checked on the build sheet as Asia/Dubai.
-- A second person reads the pre-send checklist evidence.
+- A script lists each pre-send checklist row and a second automated
+  check confirms the fallback count is zero.
 - A test mode that cannot reach the live list.
 - Add the case to the team's near-miss log
   ([mentoring and governance](mentoring-governance.md)).
@@ -204,7 +205,8 @@ The template compares that key with the recipient's key; on a
 mismatch it drops the block and falls back to generic content, and
 a count of fallbacks above zero holds the send. Before release, a
 seed set of 20 known profiles (a long name, no items, one item, the
-same first name twice) renders and a person reads each row. Change
+same first name twice) renders; a script lists each row and a
+second automated check confirms the fallback count is zero. Change
 freeze: no data-sync or import job runs between audience lock and
 the end of the send, and a sync job's output is compared with its
 input (row counts, key uniqueness) before it writes [judgment].

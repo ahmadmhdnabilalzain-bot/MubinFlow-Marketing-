@@ -45,8 +45,10 @@ typing, not judgment.
    `wordErrorRate` scores the words against a reference line. The real
    engines are not yet run live in its tests and the Arabic alignment
    weights' licence is unread, so say both in the open items.
-4. **A person edits in an application with auto-captions** (CapCut,
-   Premiere, Resolve Studio, Final Cut). Facts: CapCut's page says it
+4. **Optional: the client or a seat holder edits in an application
+   with auto-captions** (CapCut, Premiere, Resolve Studio, Final Cut).
+   Nothing in the film waits for it; the default is the suite. Facts:
+   CapCut's page says it
    detects the language, makes timed captions and lets the text be edited,
    and advises reviewing before export [S25]. The agency owns none of the
    Adobe or Studio seats (LEDGER 4bv); the person brings theirs and
@@ -56,6 +58,31 @@ typing, not judgment.
 
 State in the `video-deliverable` which route made the times. Never write
 "auto-captioned" with no route.
+
+## Comparing routes
+
+Read for "just type them" or "is auto-caption worth it". Cost each route
+on the same basis: [judgment]
+
+1. Time to produce.
+2. Time to check. Typed text is checked too, by read-back against the
+   voice, line by line; automatic text is checked the same way.
+3. Expected errors left after the check (words wrong per hundred, or the
+   measured `wordErrorRate`).
+4. Who is waiting, and for how long, until the file is ready.
+
+A saving is only what remains after both checks. Do the sum for every
+language of the film; an Arabic route costs more to check than an
+English one, because the attested-usage sheet is added.
+
+Worked case (invented): a 3-minute talking head, about 450 words.
+Typing at 30 words a minute takes 15 minutes, a read-back against the
+voice 6 minutes: 21 in all, errors left about 1 in 100 words after the
+check. Automatic route: 2 minutes to run, a read-back of 6 minutes: 8 in
+all, errors about 3 in 100 before the check and 1 in 100 after it. The
+saving is 13 minutes, not 15; the error left is the same, so the
+automatic route wins unless the audio is too poor to align. Two
+languages: repeat the sum for the second one.
 
 ## Steps
 

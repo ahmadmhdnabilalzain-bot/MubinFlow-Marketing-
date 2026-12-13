@@ -24,8 +24,10 @@ durations, months); the client's plan of post types if one exists; the
 5. Price each line from the card with its date. Done when no line
    lacks provider, model, unit, price, currency, date, source.
 6. Add the monthly lines and the shared share
-   ([shared](../frameworks/shared-and-fixed-costs.md)). Done when the
-   share names its basis.
+   ([shared](../frameworks/shared-and-fixed-costs.md)); read its
+   section "Monthly lines over a project term" first when the project
+   is shorter than a month or crosses months. Done when the share
+   names its basis and each line its kind and month count.
 7. Total, convert, multiply by five, round up
    ([formula](../frameworks/method-and-formula.md)). Done when the
    sheet shows USD, AED, times five and the rounded price.

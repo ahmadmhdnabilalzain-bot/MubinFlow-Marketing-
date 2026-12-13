@@ -48,6 +48,12 @@ Windows are set in [response windows](response-windows.md).
   public replies; AM at once, 15 minutes any hour.
 - **competitor or promoter**: another business advertising. Hide by
   rule if it advertises; answer facts about our offer if it asks.
+- **sarcasm or doubt aimed at our own claim**: "sure it is", "lovely
+  claim", an expert quoting our caption back. draft; the caption goes
+  to the client the same hour. 60 minutes. See the worked case below.
+- **peer advice under our post**: another customer reassures or advises
+  on health, money or law. draft; the client is asked within the hour.
+  See "Peer advice under our post" below.
 - **other language**: a language the rules do not cover; see
   [Arabic, English, mixed](arabic-english-mixed.md).
 
@@ -87,3 +93,85 @@ will message today; no yes or no. Log, hand to the client contact.
   it needs the referral, not an apology that admits it.
 - Over-classing into emergency: a rule that fires on "urgent" buries
   the real ones; keep emergency for harm to a person or property.
+
+## Sarcasm or doubt aimed at our own claim
+
+Sarcasm at a true claim is doubt about a word or a claim, not about
+service. The caption may be the problem, so look at the caption first.
+
+1. Read it as doubt about one word or claim. Do not treat it as abuse,
+   and do not hide it: criticism is never a rule.
+2. Reply once, warm, with no echo of the doubted word and no
+   concession. Give a supplied fact (a dated line the client gave) or
+   an invitation to ask. Never add a new claim.
+3. Do not promise to change the caption. That is the client's decision,
+   not yours; "we will review the caption" commits them before they
+   have decided.
+4. The same hour, send the client a decision note: the claim, the
+   comment, and a suggested neutral edit. Log it as a client decision.
+5. Silence rule: after the one reply, no second reply to the same
+   person unless they ask a new question. Log "silent after one".
+6. A template thanks line fails here
+   ([reply faults](reply-faults.md)).
+
+Worked case, a supplement brand on a fitness post. Caption: "Builds
+muscle in two weeks." A trainer writes: "Wow, two weeks, what a
+claim." Reply: "Thank you for asking about the two weeks. What the
+label says is on our product page; ask here and we will point you to
+the line." Note to the client within the hour: claim, comment,
+suggested edit ("supports your training routine"); decision theirs.
+No promise to edit, no echo of "claim", no second reply.
+
+## Peer advice under our post
+
+A standing reassurance on health, money or law under a brand post
+carries the brand's silence as agreement. Leaving it is a choice.
+
+1. The asker: send to a doctor or the private route; no yes or no.
+2. Do not use an FAQ line on the peer's advice.
+3. Ask the client within the hour whether to post a neutral line under
+   the peer comment: "Everyone is different; please check with your
+   doctor." Never argue with the peer or hide the comment, unless a
+   written rule says so.
+4. Log it. At the next rules review add "peer medical advice" (or
+   money, law) to the rules.
+
+Worked case, a pharmacy post. A customer asks if a double dose is
+fine; another answers "I take double, no problem". The asker gets the
+private route and "a pharmacist can answer this properly"; the client
+is asked within the hour about the neutral line; both logged.
+
+## Routing a mixed batch
+
+For a new client's first batch, give each comment one of three routes.
+R: reply alone inside a standing release. S: needs the client's
+release first, then R. C: the client decides.
+
+1. The rules draft lists the R classes (fact question from a dated FAQ
+   line, praise, place or hours from a supplied fact) so the client
+   can release them. Before release they run as drafts; they are not
+   removed from the table.
+2. Accusation of fraud or a scam: law class. Hide and report by the
+   written rule, tell the client the same hour, no argument.
+3. A complaint that nobody answered: a holding reply naming a person
+   and a time, then the care route.
+4. A customer's own phone number or order detail posted publicly: hide
+   by rule and ask for it in private.
+5. Arabic is checked by the automated check and the reader panel; the
+   residual risk is written in the rules and raised in writing. No
+   comment waits for a named reader.
+
+Ten comments for a swimming-lesson club:
+
+| Comment | Route | Why |
+|---|---|---|
+| "What time is the Tuesday class?" | R | dated FAQ line |
+| "Lovely coaches, thank you" | R | praise |
+| "Where do we park?" | R | supplied fact |
+| "Fees list please" | S | price; client releases |
+| "No one replied to my DM" | S | holding reply, care route |
+| "Scam, they took my money" | C | law class; hide, report, tell client |
+| "My son had an ear ache after" | C | health; private route |
+| "Call me 050 000 0000" (own number) | S | hide by rule; ask in private |
+| "شكراً، ممتاز" | R | praise; automated check |
+| "Cheaper at the other club" | C | rumour or competitor; client |

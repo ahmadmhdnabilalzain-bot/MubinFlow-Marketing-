@@ -52,6 +52,28 @@ Creative Director sign-off.
 6. Dark-mode and image-heavy placements need their own pairs; test
    them rather than inverting.
 
+## Smallest passing step [judgment]
+
+Use when a pair fails by a little and the ask is "just enough",
+"darker" or "the smallest change". Contrast does not move evenly with
+lightness, and a hex rounded by hand can move the colour half a unit,
+so never state a step you did not compute.
+1. Name the model: HSL lightness (CSS `hsl()`) or OKLCH lightness
+   (the ramp tool in `tools.md`). One model for the whole answer.
+2. Compute the ratio now and write it: `#fg on #bg = n:1`.
+3. Move by exactly one unit of lightness, hue and saturation held,
+   convert to hex, recompute the ratio. If it still fails, move one
+   more unit and recompute. Stop at the first pass.
+4. Report the steps taken, the new hex and the ratio before and after.
+   Check that the new colour sits beside the brand step without
+   looking like a different colour; if not, change the other side of
+   the pair instead.
+Worked case (fictional): white label on `#2E8B6A` = 4.19:1, under
+4.5. In HSL that green is 159, 50.3 per cent, 36.3 per cent. One
+unit down (lightness 35.3) is `#2D8767` = 4.40:1, still under. Two
+units (34.3) is `#2B8364` = 4.63:1, a pass. The answer is two units,
+and the report gives both rows, not a guess of "one point".
+
 ## Colour spaces
 
 - Screen assets: export in sRGB. Hex, rgb() and hsl() values in CSS

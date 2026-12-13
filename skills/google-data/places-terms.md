@@ -79,7 +79,6 @@ Google's attribution (adapter-today.md). Follow it:
   that Google does not verify reviews [S7].
 - State how reviews are ordered and filtered; default order is
   by relevance [S7].
-- Reviews of places in France must show `visitDate` [S7].
 
 ## AI-powered summaries
 
@@ -101,11 +100,6 @@ inside the service it builds, not ownership. Selling Places-derived
 lists to third parties is the "redistribute" case the page lists
 [S7].
 
-## EEA
-
-Customers with an EEA billing address fall under different terms
-[S7]. Ask where the Google billing address sits before scoping.
-
 ## Failure modes
 
 - A "temporary" spreadsheet that becomes the client's list.
@@ -113,5 +107,5 @@ Customers with an EEA billing address fall under different terms
 - Dropping the Google attribution to make a slide cleaner.
 - Paraphrasing reviews: still a copy of user reviews for storage.
 
-Guidance for marketers, not legal advice; confirm with the
-regulator or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

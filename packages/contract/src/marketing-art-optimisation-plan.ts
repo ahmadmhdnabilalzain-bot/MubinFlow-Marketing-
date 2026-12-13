@@ -117,6 +117,11 @@ const Body = z.strictObject({
   diagnoses: marketingTable(Diagnosis),
   decisionsThisWeek: marketingTable(Decision, { max: 3 }),
   notChanging: marketingTable(Held),
+  boundariesThisWeek: marketingSection({
+    didAlone: z.array(marketingProse(300)),
+    preparedForRelease: z.array(marketingProse(300)),
+    willNotDo: z.array(marketingProse(300)),
+  }),
   testsAndLeadQuality: marketingSection({
     testsRunning: marketingTable(Running),
     leadQuality: marketingSection({
@@ -174,6 +179,7 @@ export const MARKETING_OPTIMISATION_PLAN_SECTIONS = {
   "Diagnoses": "diagnoses",
   "Decisions this week": "decisionsThisWeek",
   "Not changing": "notChanging",
+  "Boundaries this week": "boundariesThisWeek",
   "Tests and lead quality": "testsAndLeadQuality",
   "Actions by specialist": "actionsBySpecialist",
   "Message for the account manager": "messageForTheAccountManager",

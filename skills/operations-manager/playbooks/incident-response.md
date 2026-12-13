@@ -59,6 +59,11 @@ vendor-wide, safe-stop the dependent automations we own, move work that does not
 need it, and record the expected return. Do not retry in a loop;
 use backoff with jitter (see [AI agents](../frameworks/ai-agent-operations.md)).
 
+**Leaver or lost admin (left without notice):** revoke now; handover is
+not a precondition. Close our side in the first hour, any day of the
+week, then recover the asset through the client's owner (see
+[access](../frameworks/access-management.md), urgent recovery).
+
 **Ad account suspension:** follow
 [ad account and page risk](../frameworks/ad-account-risk.md): stop,
 record, fix every violation, appeal once, never open a workaround
@@ -184,5 +189,5 @@ action checks the other clients for the same cause. Focus on systems
 
 **Effort:** first response 30 minutes; review one hour.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

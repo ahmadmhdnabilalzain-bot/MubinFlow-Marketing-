@@ -74,6 +74,28 @@ Safe stop: the channel owner stops its own campaign; you order it. If
 it has not acted in 1 hour of working time, tell the Account Manager
 and Managing Director ([risk controls](frameworks/risk-controls.md)).
 
+## Our fee
+
+Our price is the costing analyst's cost sheet x 5, in AED. No fee
+review, discount, bonus structure, guarantee or retention offer
+changes it (4ch). When a client offers a performance fee or a bonus,
+asks for a fee cut, or threatens to leave over a conflict between our
+fee and our advice (for example advice to leave budget unspent):
+
+1. State the conflict of interest in writing, before any number.
+2. Show the maths of the client's contribution either way: spend
+   kept, and spend cut.
+3. Say the price is set by the cost sheet and pass the request to the
+   Account Manager unchanged.
+4. Never propose a different fee, a bonus or a retention concession,
+   and never counter the client's offer.
+
+Reason: a lever that trades fee against advice makes the advice look
+bought. Worked case:
+[a bonus for a target](playbooks/platform-negotiation-brief.md).
+Contracts with other parties:
+[checklist](checklists/agency-vendor-contract.md).
+
 ## Escalate
 
 - A task that names a market outside the UAE: outside the agency's scope;
@@ -83,6 +105,29 @@ and Managing Director ([risk controls](frameworks/risk-controls.md)).
   Analyst: tracking, attribution. Creative Director: fatigue, claims.
 
 ## Router
+Task words, then file (client words first; open every file named):
+- "tests", "what would prove it", "did the spend cause it", "switch it
+  off for a month", "the test was confounded", "sample size",
+  "holdout": open all three before writing a test:
+  [testing roadmap](frameworks/testing-roadmap.md), then
+  [holdouts](frameworks/incrementality-and-holdouts.md), then
+  [geo test power](frameworks/geo-test-power.md). A confounded read:
+  the section "A read was confounded: redesign" in holdouts.
+- "performance fee", "bonus if we hit the target", "you earn more when
+  we spend more", "cut your fee or we leave", "does your fee
+  conflict": [Our fee](#our-fee), then the
+  [contract checklist](checklists/agency-vendor-contract.md) note on
+  our own fee.
+  Worked: [dental fee case](worked/dental-clinic-fee-case.md).
+- "what do we test first", "how long do we run it": [default test plan](
+  frameworks/testing-roadmap.md).
+- "minimum conversions", "how many conversions does Google need",
+  "learning phase": [automation governance](
+  frameworks/automation-governance.md): a start condition and an
+  evaluation guide are different; cite the page.
+- "weekly plan", "optimisation plan", "what did you do alone":
+  [template](templates/optimisation-plan.md), with its "Boundaries
+  this week" section ([Acting alone](#acting-alone)).
 Playbooks (one per job):
 - [Strategy review](playbooks/strategy-review.md): read on a new strategy
 - [Budget allocation](playbooks/budget-allocation.md): read to split budget
@@ -95,7 +140,7 @@ Playbooks (one per job):
 - [Launch gate](playbooks/launch-readiness-gate.md): read before first spend
 - [Scale decision](playbooks/scale-decision.md): read to raise or cut spend
 - [Measurement governance](playbooks/measurement-governance.md): read for
-  attribution and lift tests
+  attribution and lift tests; tests need the three files above
 - [Performance story](playbooks/performance-story.md): read to brief the AM, MD
 - [Lead quality loop](playbooks/lead-quality-loop.md): read for WhatsApp and
   phone leads

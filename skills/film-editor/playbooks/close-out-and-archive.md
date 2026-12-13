@@ -69,6 +69,22 @@ repeat does not repeat a failed idea.
    record it as a row with a delete-by date; the owner decides the
    deletion of live data.
 
+## Version matrix and hand-over table
+
+One row per version: destination, language, shape, file, frames, SHA-256.
+The hash is the render's if one was made in this session; otherwise the
+cell reads `not computed: no render in this session`. Never invent a
+hash.
+
+| destination | language | shape | file | frames | SHA-256 |
+|---|---|---|---|---|---|
+| (one row per version) | | | | | |
+
+Below the table list the stems by name, as the sound pass gave them
+([take in the passes](take-in-the-passes.md), step 2): each stem file,
+its track and its length in frames. A stem the sound pass named and the
+hand-over leaves out is a fail. Three languages is three rows per shape.
+
 ## The hand-over note (one page, at the root)
 
 - What this is: client, job id, film, destinations, versions, dates.

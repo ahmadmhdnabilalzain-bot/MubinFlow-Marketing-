@@ -68,5 +68,5 @@ For these builders see web-developer playbooks/site-builders.md.
 Hosted marketplaces-as-store tools and custom builds exist; choose
 them only when a stated requirement rules out both platforms above.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

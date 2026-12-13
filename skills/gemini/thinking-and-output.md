@@ -108,5 +108,5 @@ are the values to build to.
 - Same prompt costs more after a model update: the default level of
   the model changed; pin the level in the call.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

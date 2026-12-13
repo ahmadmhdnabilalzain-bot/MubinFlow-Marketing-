@@ -25,6 +25,7 @@ applicable:" and why.
 - Client approval: name and role, YYYY-MM-DD, where the proof is
 - Release: the client's authorised user, YYYY-MM-DD, level <n> |
   standing release name
+- Cold-build read: n blocking questions, YYYY-MM-DD (must be 0)
 
 ## Purpose
 - Offer: one line.
@@ -87,6 +88,16 @@ applicable:" and why.
 - Consent handling: as in `measurement-plan` v<n>.
 - Accessibility: tap target size, contrast, labels.
 - No pop-ups on first load; exceptions stated.
+- Build inputs, no placeholders: site stack and hosting name; tag
+  manager and container id.
+- Form endpoint, field names and types; messaging number and the
+  prefilled text, URL-encoded.
+- Brand assets: file names, sizes, formats; fonts.
+- Consent tool and cookie categories; analytics event names, copied
+  from the `measurement-plan`.
+- Language and direction settings per page; owners per item.
+- An unknown reads "Not known: how found, owner, default used
+  meanwhile".
 
 ## Compliance and client approval
 - Claims needing the client's named signer; legal text; price and VAT

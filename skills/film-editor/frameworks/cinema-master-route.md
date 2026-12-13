@@ -40,7 +40,7 @@ convert a 24 fps film.
 
 ## Sound
 
-82 dB is a level measured in the room as Leq(m), the same basis a UK
+82 dB is a level measured in the room as Leq(m), the same basis a
 cinema contractor publishes [S32]; it is not LUFS. The `sound-designer`
 mixes to the sales house's number and measures with a Leq(m) meter; the
 editor passes the stems and asks for the reading with the file.

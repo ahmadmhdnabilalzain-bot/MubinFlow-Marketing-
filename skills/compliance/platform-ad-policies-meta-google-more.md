@@ -74,8 +74,8 @@ Pages carry no "last updated" date unless stated.
   NABP) apply to online pharmacies, telemedicine and prescription
   drug services [S99].
 - Prescription drug terms in ad text or on landing pages are
-  restricted where campaigns do not target Canada, New Zealand or
-  the US (reported by a search summary; the exact sentence was not
+  restricted where campaigns do not target listed countries
+  (reported by a search summary; the exact sentence was not
   read) [unverified].
 - Always banned: unapproved substances, speculative or experimental
   treatments, prescription opioid painkillers [S99].
@@ -105,7 +105,7 @@ Pages carry no "last updated" date unless stated.
   listed, so a UAE-only campaign is disapproved [S99].
 - Mixed campaigns run "Eligible (limited)" only in listed places
   [S99]. Do not exploit this to reach UAE residents abroad.
-- 0% drinks: certified ads only in Egypt, India, Indonesia [S99];
+- 0% drinks: certified ads only in listed places [S99];
   UAE not named for 0%. Treat 0% drinks as normal ads but expect
   review [judgment].
 
@@ -161,8 +161,8 @@ Pages carry no "last updated" date unless stated.
   page visits to condition pages. Use contextual targeting and
   keyword intent. Sahaab: build lists from "book now" visitors only
   if legal review agrees [judgment].
-- Housing, employment and consumer finance restrictions are
-  US and Canada rules [S99]; they do not apply to UAE-only targeting.
+- Housing, employment and consumer finance restrictions do not
+  apply to UAE-only targeting [S99].
 
 ## 8. Merchant Center and Shopping basics
 

@@ -22,16 +22,17 @@ stored wording are recipients. Every figure below starts from these.
 Method: contacts x messages x rate, per category; then the provider
 items from quotes only; then a reserve.
 
-- Snapshot rates (card of 1 Oct 2026; read the card that day):
-  WhatsApp marketing: 320 people twice a month is 640 messages x
-  0.2115 = 135.36 [S79].
-- WhatsApp utility, fitting and pick-up updates: 320 x 0.0576 =
-  18.43 [S79].
-- Meta message total: 153.79.
+- Rates are symbols, read from the card on the day: `m` marketing,
+  `u` utility. WhatsApp marketing: 320 people twice a month is 640
+  messages x `m` [S79].
+- WhatsApp utility, fitting and pick-up updates: 320 x `u` [S79].
+- Meta message total: 640`m` + 320`u`, written in AED on the sheet
+  once the rate card is read and dated.
 - WhatsApp provider, email tool, domain and business mailbox: from
   quotes, unverified; planning ceilings 300, 120 and 120 until read.
-- Planned spend at most 693.79; reserve 506.21, unspent unless a quote
-  or month-two result changes it.
+- Planned spend: the Meta total plus the three ceilings; the rest of
+  the monthly budget is reserve, unspent unless a quote or month-two
+  result changes it.
 
 ## First three builds
 
@@ -40,9 +41,9 @@ Method: each build has a trigger, an exit and a named owner.
 1. Pick-up notice with a re-fit prompt (WhatsApp utility for the
    pick-up, email twin). Trigger: order marked ready; exit: re-fit
    booked or opt-out; owner: Mariam. The re-fit prompt goes only to
-   people opted in for offers (marketing, AED 0.2115).
+   people opted in for offers (marketing, rate `m`).
 2. Monthly "new fabrics" message to opted-in WhatsApp contacts, twice
-   a month at first (weekly would be 4 x 320 x 0.2115 = AED 270.72).
+   a month at first (weekly would be 4 x 320 x `m`).
    Exit: stop word; owner: Mariam; at most two a week.
 3. One win-back for customers quiet 120 days, email and WhatsApp for
    those opted in; exit at an order or opt-out.

@@ -42,7 +42,19 @@ from the ppc-specialist, brand rules, proof assets, legal limits.
    VAT ([uae.md](../uae.md)).
 10. Test plan: the first test the page enables; or the reason the page
     cannot be tested.
-11. Quality gate: [pre-handoff checklist](../checklists/pre-handoff.md).
+11. Cold-build read, before the quality gate. The spec must hold every
+    build input: site stack, tag manager and container, form endpoint
+    and field names, messaging number and prefilled text, brand asset
+    file names and sizes, consent tool and cookie categories,
+    language and direction settings, analytics event names, owners.
+    No placeholder text. An unknown reads "Not known: how found, owner,
+    default used meanwhile". Then start a fresh model reader session
+    holding only the spec; ask it to list every question it would
+    need answered to build, and count them. Fix the spec until none
+    is blocking; write the final count in the artifact header
+    ("Cold-build read: n blocking questions, YYYY-MM-DD"). Done when
+    the count is zero.
+12. Quality gate: [pre-handoff checklist](../checklists/pre-handoff.md).
     Send to performance-lead; then to web-developer, copywriter and
     graphic-designer through the artifact.
 
@@ -62,6 +74,8 @@ from the ppc-specialist, brand rules, proof assets, legal limits.
 
 - A spec that is a design brief in disguise; keep to requirements.
 - Copy placeholders left for the copywriter to guess; give the points.
+- Build inputs left as brackets or blanks: a fresh reader asks about
+  them. Catch: the cold-build read.
 - A page in English only for an Arabic ad.
 
 ## What to check first when a new page underperforms

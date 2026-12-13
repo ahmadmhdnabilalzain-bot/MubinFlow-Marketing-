@@ -67,5 +67,5 @@ platform in Ireland for advertising, and the invoice shows no VAT.
 - The agency's own filing and payment: a person with the right portal
   role does it; see the operations pack for the calendar.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

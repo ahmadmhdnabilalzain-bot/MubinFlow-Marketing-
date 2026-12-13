@@ -1,4 +1,4 @@
-# Price rule and discount floor (margin, K01 and K09)
+# Price rule: sheet x 5, no discount (margin, K01 and K09)
 
 Two different things share the word "margin". Keep them apart.
 
@@ -8,17 +8,18 @@ is no minimum package price (owner, LEDGER 4ch, 4cl). The costing
 analyst sets no margin of its own and adds no floor to a sheet. A
 small package prices small.
 
-## 2. The discount floor (the engine, the owner's number) [S14]
-`packages/engine/src/marketing/proposal-discount.ts` holds something
-else: a margin floor that the owner sets, in basis points of price
-over cost. A discount is refused when the new price would put the
-margin under that floor, and the refusal names the most that could be
-given. The engine invents no floor; with none set it refuses. The
-floor limits a discount the owner allows. It is not a minimum price
-and it never raises a price.
+## 2. No discount (owner, LEDGER 4ch, 4bh)
+The engine refuses every discount, so no check can be used as a limit
+to discount up to. No fee review, retention offer or "special price"
+changes a price either. `packages/engine/src/marketing/proposal-discount.ts`
+is a refusal [S14]; read it as one, never as a number to stay above.
+A request for a lower price is answered with a smaller package at its
+own sheet x 5 ([ladder](price-ladder-and-cuts.md)).
 
-At x 5 the margin is 80% of price (cost is one fifth of price), so a
-floor only bites when a discount is large.
+Test: "the client wants 10% off for a year's commitment". The answer is
+no. Offer the package the client can afford, priced from its own sheet.
+
+At x 5 the margin is 80% of price (cost is one fifth of price).
 
 ## Reading the margin afterwards
 Margin = price minus cost, over price. The engine's

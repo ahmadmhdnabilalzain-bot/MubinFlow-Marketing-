@@ -34,8 +34,8 @@ and data-use notes), the client's reply process
    Every ad needs a message template: "Start conversation" with
    greeting and suggested prompts, or a form in WhatsApp (not available
    to every account). Add an away message outside hours yourself
-   [judgment]. Ads and features differ in Europe, Japan and South Korea
-   [S110].
+   [judgment]. Check the feature list in the UAE account before
+   promising it [S110].
    Reply path: the first reply must go out inside the 24-hour service
    window, and inside it a reply opens the free entry point window of up
    to 7 days [S801]. Done when the reply flow is built to answer in
@@ -96,8 +96,8 @@ sheet has the lead states; consent line present.
   [compliance pack](../../compliance/SKILL.md)). The DNCR applies
   [S98].
 - Personal data uploaded without consent [S97].
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 - A clinic or finance client's chat flow: sector rules still apply to
   what the bot may say

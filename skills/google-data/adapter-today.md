@@ -138,5 +138,5 @@ by `since`; a channel posting many films a day needs a larger
 - Do not call Google by another route to fill a gap. A new call
   shape goes to the lead as a request with its cost and terms.
 
-Guidance for marketers, not legal advice; confirm with the
-regulator or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

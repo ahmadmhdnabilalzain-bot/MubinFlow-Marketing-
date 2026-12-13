@@ -108,5 +108,5 @@ renderer lays it on from the `arabic-brand-sheet`.
   properly.
 - The people shown reflect the audience the brief names.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

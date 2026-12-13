@@ -38,7 +38,9 @@ each for the reading direction and text length.
    values of a chart, maps, clocks, media controls, logos, photos, and
    non-directional icons [S23] [S24]. Charts: see the data-charts file.
 6. Numbers: Western digits by default in UAE work [unverified]; keep digit
-   order intact [S24].
+   order intact [S24]. A price or phone number beside a sign, currency
+   or Latin name gets its own isolate and a `tel:` link: see Numerals
+   in the Arabic typography framework (bidi classes) [S118].
 7. Mixed runs: Latin brand names inside Arabic lines get the isolate
    treatment (Arabic typography framework) [S21] [S22].
 8. Bilingual stacked mode: Arabic first when the audience is

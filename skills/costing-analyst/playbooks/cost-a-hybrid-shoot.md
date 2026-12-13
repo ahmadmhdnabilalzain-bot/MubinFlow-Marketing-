@@ -22,8 +22,8 @@ The quotes in hand (supplier, figure, validity); the shot list; the
    proposal goes out. Done when the ask is written.
 6. Add no contingency. Done when an overrun is described as a change
    order against its quote.
-7. Put the handling-fee question to the owner with its figure. Done
-   when it is a number beside the apart lines, not in them.
+7. Add no handling fee and work out no figure for one (4ch). Done
+   when no fee line or number is on the sheet.
 8. Write the note: the package is not API-led, the price covers what
    the agency makes, permits and releases are Compliance's.
 

@@ -68,5 +68,5 @@ bed, mix a separate track in the edit.
 Live models have token-per-minute limits by tier (Gemini 4 Live: Tier 1
 250,000 a minute) [S7].
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

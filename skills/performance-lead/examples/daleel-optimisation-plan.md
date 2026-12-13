@@ -104,6 +104,17 @@ Template: [optimisation-plan](../templates/optimisation-plan.md).
   until 2026-08-28
   ([automation governance](../frameworks/automation-governance.md)).
 
+## Boundaries this week
+
+- Did alone: wrote the plan; logged the 2026-08-16 target edit; held
+  the target CPA and the Al Ain budget (no change).
+- Prepared for release: Decision 1, the Abu Dhabi cut inside the
+  reserve; the `ppc-specialist` applies it once released.
+- Will not do: stop the `ppc-specialist`'s campaign (the channel owner
+  does it); raise spend above the envelope or speak to the client
+  (the Account Manager does); promise a result.
+- See [Acting alone](../SKILL.md#acting-alone).
+
 ## Tests and lead quality
 
 - Tests running: Urdu and Arabic ad copy against English-only; metric

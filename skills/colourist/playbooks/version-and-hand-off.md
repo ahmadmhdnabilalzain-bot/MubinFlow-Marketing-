@@ -32,6 +32,21 @@ Project files, CDL and LUT files, the sheet, the `grade-pass`.
   and a new `video-deliverable` step; never an edit in place.
 - The editor wants a regrade for a platform: refuse; the export differs,
   the grade does not, unless the safe area hides a key colour.
+- Counting what to re-review after a change (a swapped shot, a re-cut,
+  an edited node): the set is the changed or new shots, plus the shot
+  on each side of every changed cut, plus every shot sharing a node,
+  LUT or look version with a changed shot. Write the number as one
+  total and list the ids; list the rest as "not re-reviewed" with the
+  reason. Never count the changed shots alone and add neighbours in
+  prose: the number and the list must agree. Reason: a grade is judged
+  at the cut and through shared nodes. Worked case, invented: nine
+  shots, S1 to S9. Insert S5 is swapped for S5b; S5b carries node N3,
+  which is edited and is also used by S2 and S8. Re-review S5b
+  (new), S4 and S6 (each side of the changed cut), S2 and S8 (share N3):
+  5 shots, S2, S4, S5b, S6, S8. Not re-reviewed: S1, S3, S7, S9
+  (unchanged, no shared node, no changed cut). If the N3 edit moves S2
+  or S8 beyond the tolerance, their cuts have changed too and S1, S3,
+  S7 and S9 join: say so, and total 9.
 - Another engine must reproduce: send CDL and LUT, plus a test chart
   render for comparison.
 

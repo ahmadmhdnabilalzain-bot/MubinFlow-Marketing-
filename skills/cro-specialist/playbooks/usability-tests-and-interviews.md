@@ -5,128 +5,143 @@ a new page or prototype needs checking before launch; or a hypothesis
 needs evidence beyond analytics. Output: a research note with
 findings, severity and hypotheses, graded B
 ([user research](user-research.md) holds the method choice and the
-evidence grade). Effort: 2 to 4 days for a round of five.
+evidence grade). Effort: 2 to 4 days for a round.
+
+No recruiting. No step in this playbook waits for a person: no panel,
+no customer list, no incentive, no host, no scheduled call
+(`LEDGER.md` 4cx, 4er). The default method is the blind task-visitor
+round. Real visitors enter only as data the client already holds.
 
 The CRO specialist owns research on pages and flows. Blind task
 visitors (`task-visitor`) do the tasks; the agent writes the plan, the
-script, the screener, the analysis and the note. Findings are model
-runs, never quoted as what people said (`docs/standards/
+script lines, the analysis and the note. Findings are model runs,
+never quoted as what people said (`docs/standards/
 automated-review.md`).
 
 ## What a senior does and refuses
 
 - Tests tasks, not opinions: "find the price and book", not "do you
   like this page?".
-- Runs small rounds of five to six people per audience group, then
-  fixes and tests again; one big round finds the same problems twice
-  [S74][S75].
-- Refuses to recruit colleagues, to lead the participant, or to
-  report a count of five as a percentage.
+- Runs small rounds of five to six visitors per audience group and per
+  language, then fixes and runs again; one big round finds the same
+  problems twice [S74][S75].
+- Refuses to recruit anyone, to lead the visitor, or to report a count
+  of five as a percentage.
+- Refuses to quote a model run as what people said.
 - Marks a finding "lead" when only one source shows it.
 
 ## Plan
 
 1. Question and decision: what will change if the answer is X?
 2. Audience groups: for example first-time patients, women 24 to 45,
-   Arabic-first readers, 50-plus owners. One round per group.
-3. Method: moderated think-aloud on a phone is the default for
-   pages [S102]; unmoderated remote when budget is tight; interviews
-   for motives and objections.
+   Arabic-first readers, 50-plus owners. One round per group and per
+   language; write each group as a short visitor brief of need,
+   device and prior knowledge, matched to the research goal [S103].
+3. Method: the blind task-visitor round, on a phone-sized screen
+   first. Exit survey on the live page for real visitors' reasons.
+   Existing call notes, chat logs and reviews for motives and
+   objections.
 4. Tasks: three to five, each with a start page, a goal sentence in
-   the person's words and a success rule ("books or reaches WhatsApp
+   a visitor's words and a success rule ("books or reaches WhatsApp
    with the right topic").
-5. Screener: five to seven questions that check the audience,
-   recent behaviour and device, and exclude staff and agency people
-   [S103]. Ask about behaviour, not whether they like a thing.
-6. Recruiting route in the UAE: the client's customer list or
-   WhatsApp contacts with consent, a panel or agency, community
-   groups, ads to a lookalike audience. The agent never messages
-   anyone; contacting the client's own customers is the client's
-   choice, and the client approves wording;
-   consent as in the data-protection file of the compliance pack
-   ([compliance pack](../../compliance/SKILL.md)).
-7. Incentive: a voucher or a fee set by the client; stated up front;
-   never conditional on a good answer.
-8. Consent and privacy: say what is recorded, who sees it, how long
-   it is kept; no payment card or health data in recordings; a
-   participant may stop at any time
-   ([replay and privacy](../frameworks/session-replay-and-privacy.md)).
-9. Language: run the Arabic round with an Arabic-speaking host and script lines
-   that passed the gulf-reader's attested-usage check
-   (`../../gulf-reader/frameworks/attested-usage.md`); do not translate the
-   script on the fly.
+5. Isolation: each run is a clean session. It gets only the page and
+   the task sentence: no brief, no code, no earlier run, no names of
+   page items. Give no hint and read no transcript to the next run.
+6. Second source, chosen now: name the analytics step, the recordings
+   or the call notes the client already holds that will confirm or
+   contradict each expected finding.
+7. Privacy: a task-visitor round records no person. Recordings and
+   notes of real visitors the client already holds carry the consent
+   and masking already in place; use them only inside that consent
+   ([replay and privacy](../frameworks/session-replay-and-privacy.md);
+   [compliance pack](../../compliance/SKILL.md)). No payment card or
+   health data in anything circulated.
+8. Language: Arabic runs use script lines that passed the gulf-reader's
+   attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`),
+   written in Arabic, not translated on the fly. No host is used.
+9. Success line for a round: as in the blind task visitors check
+   (`docs/standards/automated-review.md`): 4 of 5 complete the task and
+   no step stalls the same way more than once in 5.
 
-## Session script (moderated, 30 to 45 minutes)
+## Running a round
 
-1. Welcome and consent (3 minutes): purpose, "we test the page, not
-   you", recording, right to stop.
-2. Warm-up (5): "Tell me about the last time you looked for a
-   clinic / technician / coffee online." Open questions first
-   [S112].
-3. Tasks (20): read each task aloud; ask the person to think aloud
-   [S102]; the host stays silent; if stuck for a minute, ask "what are
-   you looking for?"; never name the button.
-4. Follow-up (7): "What almost stopped you? What did you expect to
-   happen? What would you tell a friend?" Ask why only after the
-   behaviour has happened.
-5. Close (2): thanks, incentive, who to ask.
+1. One task sentence per run, read as given. No warm-up, no
+   welcome, no follow-up question from a host.
+2. Record for each run: time, steps, where it stalled (step, element,
+   what it said it expected, as in think-aloud practice [S102]).
+3. After the task, the only question asked is the same fixed one for
+   every run: "What nearly stopped you?" (an open question
+   [S112]). Never "why" before the behaviour has happened.
+4. Run on a throttled mobile connection for the first screen, then
+   on desktop; staging or live link, never a design file only.
+5. Keep every run's record. Do not tidy a run out because it failed.
 
-Rules for the host: ask neutral prompts ("what are you thinking?");
-do not defend the design; do not give hints; keep to the script;
-take timestamps for stuck points and quotes.
+## Existing call notes, chats and reviews (motives and objections)
 
-## Interviews (motives and objections)
-
-A 20 to 30 minute call per person with customers, lost leads and
-people who did not buy. Questions: what prompted the search, what
-else they compared, what they feared, what decided it, what they
-would change. Use open questions and the funnel technique: start
-broad, then narrow into the detail [judgment]. Read 10 to 15 for a theme;
-stop when new calls add nothing.
+No new contact. Read what the client already holds: call notes, chat
+logs, enquiry forms, reviews. Pull what prompted the search, what was
+compared, what was feared, what decided it. Read 10 to 15 for a theme
+and stop when new ones add nothing [judgment]. Quote the source row,
+never a person's name, and write "none held" if the client has none;
+do not ask for new calls.
 
 ## Exit and post-action surveys
 
 A one-question exit prompt on pricing or checkout ("What stopped you
 today?" with five options and "other"), and a post-booking question
-("What nearly stopped you?"). Rules in
-[survey design](../frameworks/survey-design.md): one question, shown
-once, not on arrival, not covering the action; Arabic and English;
-50 answers before a theme counts [judgment]. Consent first.
+("What nearly stopped you?"). Real visitors answer on the page, so no
+recruiting. Rules in [survey design](../frameworks/survey-design.md):
+one question, shown once, not on arrival, not covering the action;
+Arabic and English; 50 answers before a theme counts [judgment].
+The consent already on the site applies; add nothing that asks for
+contact details.
 
 ## Analysis and the note
 
-1. Log every stuck point with the task, time and quote.
+1. Log every stall with the task, time and what the run said.
 2. Tag by theme: findability, understanding, trust, effort, error,
    price, language.
 3. Rate severity: 1 cosmetic, 2 slows, 3 stops a task, 4 stops
-   most people [judgment]. Rank by severity, then by how many people.
-4. Keep counts as counts: "4 of 6 failed to find the price".
-5. Triangulate with analytics and recordings; a finding needs two
-   sources, otherwise it is a lead ([user research](user-research.md)).
-6. Write the note: question, method, people (roles, no names),
-   findings with quotes, severity, hypotheses with ICE scores,
-   limits. Send to the performance-lead; feed the backlog
+   most runs [judgment]. Rank by severity, then by how many runs.
+4. Keep counts as counts: "4 of 6 runs failed to find the price".
+5. Grade: model-run evidence is a lead until a second source agrees
+   (analytics, recordings or notes the client holds); two sources
+   make it a finding ([user research](user-research.md)).
+6. Write the note: question, method, visitor groups (no names),
+   findings with run counts, severity, second source, hypotheses with
+   ICE scores, limits. Send to the performance-lead; feed the backlog
    ([backlog](hypotheses-and-backlog.md)).
+
+Residual risk line, copied into every note: "Model runs miss real
+emotion, hesitation and the reasons a person leaves for an hour and
+returns. The runs show where a task breaks, not how people felt. The
+second source and the live exit survey carry that gap."
 
 ## Failure modes
 
-- Leading ("Do you see the green button?"). Catch: the host script
-  has no names of page items.
-- Wrong people. Catch: the screener's exclusion list.
+- Leading ("Do you see the green button?"). Catch: the task sentence
+  names no page item.
+- A run that sees the brief or an earlier run. Catch: clean session
+  each time, only page and task.
+- Treating a model run as a person's voice. Catch: "run" in every
+  count; no quote marks around run output.
 - Treating a quote as a trend. Catch: counts beside every theme.
-- Testing the staging page on a laptop only. Catch: run on a real
-  mid-range phone, live or staging link.
+- Testing the staging page on a laptop only. Catch: phone-sized
+  screen and a throttled connection first.
 - Recordings shared with names. Catch: remove personal data before
   circulation.
 
 ## Worked example (fictional)
 
 Tharwa Advisory's corporate tax page. Question: why do visitors read
-and not enquire? Audience: owners of small firms in Dubai, half Arabic
-first. Six interviews and five phone tests per language, run by a
-person at the client. Task: "find out whether you need to register and
-how to ask for help". Finding: 4 of 5 English and 3 of 5 Arabic
-participants did not find the free-call route below the fold; 3 of 5
-Arabic participants called the form "official" and delayed. Hypotheses
-(grade B): move the WhatsApp route up; shorten the form. The agent
-sends the note; the client releases changes (LEDGER 4a).
+and not enquire? Audience groups: owners of small firms, English and
+Arabic. Six blind task-visitor runs per language, clean sessions. Task:
+"find out whether you need to register and how to ask for help".
+Finding: 4 of 6 English and 3 of 6 Arabic runs did not find the
+free-call route below the fold; 3 of 6 Arabic runs stalled at the form
+heading and expected a plainer request. Second source: the client's
+existing page recordings show the same scroll stop, and 9 of 12
+existing call notes open with "how much". Hypotheses (grade B, two
+sources): move the WhatsApp route up; shorten the form. Residual risk
+line included. The agent sends the note; the client releases changes
+(LEDGER 4a).

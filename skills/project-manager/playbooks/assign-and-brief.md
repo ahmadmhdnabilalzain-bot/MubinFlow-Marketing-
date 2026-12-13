@@ -63,6 +63,28 @@ Account Manager which holds and for the document, and mark every task
 and cost that depends on it "waiting on the figure". A verbal fee is
 no booking. Nothing is briefed on a guessed number.
 
+## Which source wins
+
+When two sources disagree (the signed brief names one deliverable
+count, a later email another), rank them; the full list stays in
+[change control](change-control.md), "which document wins", and is not
+copied here. Short form: signed change order, signed proposal, signed
+brief, accepted minutes, kick-off deck, emails and chat [judgment].
+
+- A later source wins only if it is a signed change. An email or chat
+  message that conflicts with a signed document is a request, not an
+  instruction.
+- Tell the agent briefed which source wins, by name and date ("the
+  signed brief of 3 March: 12 pieces").
+- Hold the unsigned conflicting instruction: write it down in the
+  task record, do not act on it, and send it to the Account Manager
+  with both figures and sources, asking the client for a signed
+  change order if it should win.
+- Worked case (invented): the signed brief says 12 pieces; a client
+  email later says 15. Brief 12 to the agent, naming the brief. Hold
+  the email. Ask the Account Manager: "email of 9 March says 15, the
+  signed brief says 12; confirm and send a change order for 3 more."
+
 ## Decision points
 
 - Two agents could do it: pick the one with the shortest queue and the

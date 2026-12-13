@@ -107,5 +107,5 @@ what we help with. Byline: Hessa, with reviewer note and review date.
 - Fabricated authors or credentials [S1].
 - Pasting AI output unreviewed; facts, dates and tax rules drift.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

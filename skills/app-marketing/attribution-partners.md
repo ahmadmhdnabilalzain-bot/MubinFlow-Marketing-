@@ -74,5 +74,5 @@ optimisation events to those that fit the platform's cap (Meta allows
 - Two SDKs both asking for tracking consent; one gated, one not.
 - Event names that differ between iOS and Android, so cohorts split.
 
-Guidance for marketers, not legal advice; confirm with the platform or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

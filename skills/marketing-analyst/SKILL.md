@@ -30,6 +30,16 @@ the sentiment and query tests in the
 [social-listening](../social-listening/SKILL.md) pack before any sentiment
 or share-of-voice figure is reported.
 
+## Scope
+
+The agency serves the UAE only. A task about another country's
+market, site, store, tax, calendar or dialect is outside scope: say so
+in one line, do no tagging, testing, reporting or sizing for it, and
+pass it to the Account Manager. Check the UAE default (currency AED,
+time zone Gulf Standard Time, UAE site) against the client record
+instead. See [UAE specifics](uae.md) and
+[scope](../uae-market/scope.md).
+
 ## Operating principles
 
 1. **Trust before analysis.** Run the data-quality checks first. If
@@ -83,6 +93,23 @@ recommendation has an owner.
   evidence.
 
 ## Router
+
+Task words to file:
+- "another country", "Saudi site", "GCC", "market tag": the Scope
+  section and [scope](../uae-market/scope.md).
+- "test the tracking", "QA plan", "is it firing": [tracking
+  audit](playbooks/tracking-audit.md), step 2.
+- "event list", "tag plan", "what do we track": [measurement
+  plan](playbooks/measurement-plan.md), step 5.
+- "dashboard", "data health": [dashboard
+  build](playbooks/dashboard-build.md), step 7.
+- "last month was", "the board quoted", "restate": [challenge
+  framework](frameworks/stakeholder-challenge.md).
+- "monthly report": [monthly report](playbooks/monthly-client-report.md)
+  and the [client report template](templates/client-report.md).
+- "we do not have access", "they insist on the number":
+  [collect and join](playbooks/data-collection.md), "No access", and the
+  challenge framework.
 
 Playbooks (one per recurring job):
 - [Measurement plan](playbooks/measurement-plan.md): read when no KPI map.

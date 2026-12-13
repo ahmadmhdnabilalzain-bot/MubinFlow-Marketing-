@@ -27,10 +27,11 @@ Verified: 2026-12-10
 1. **Decide the categories with the client** (necessary, analytics,
    advertising, embedded media). Done when each tag in the container
    has a category.
-2. **Make rejecting as easy as accepting:** two buttons of equal size,
-   weight and colour on the first layer: "Accept all", "Reject all".
-   Colour-neutral buttons; no pre-ticked boxes. [judgment, matching
-   the compliance pack's DIFC reading]
+2. **Design rejecting to match accepting** as the agency's default:
+   two buttons of equal size, weight and colour on the first layer:
+   "Accept all", "Reject all"; no pre-ticked boxes. [judgment] Whether
+   a rule requires it is a question for Legal: see "Prominence of
+   Reject" below.
 3. **Say what and why in two lines** in plain English and Arabic; link
    to the privacy page and to the choices.
 4. **Place it so it does not break the page.** On phones, a bottom
@@ -43,6 +44,33 @@ Verified: 2026-12-10
 7. **Test with reject:** open storage after rejecting and see that
    no analytics or advertising cookie exists. Done when the
    `qa-report` shows it.
+
+## Prominence of Reject
+
+Whether Reject must match Accept is a published-rules question for the
+client's legal adviser. The developer does not assert it: consent
+rules differ by authority and change, so stating one as fact is a
+compliance claim. When a banner shows a weaker Reject:
+
+1. **Flag it for Legal** (through the account-manager) with the page
+   and the observed difference: size, colour, position, clicks to
+   refuse. Done when the note holds all four for both buttons.
+2. **Write a test.** Record the clicks and key presses to accept and
+   to refuse, from first paint, on phone and desktop, in both
+   languages. It fails on any difference the client has not agreed in
+   writing. Done when it runs on staging and the result is in the
+   `qa-report`.
+3. **Cite guidance only after reading it.** Name the regulator's page
+   and the date read in `sources.md`; otherwise write `[unverified]`.
+4. State what the build does (equal buttons by default) and what is
+   open (the legal answer), never "the law requires".
+
+Invented case: Wadi Bakery's banner has a filled green "Accept" and a
+grey underlined "Reject" link 14 px high, below the fold on a phone.
+Accept takes 1 tap; refusing takes 3 (Manage, switch off two, Save).
+Note to Legal: that table, plus a screenshot. The test records 1 against
+3 and fails until the client agrees a difference or the buttons match.
+No rule is quoted.
 
 ## Data-capture flows
 
@@ -93,7 +121,8 @@ client asks; escalate to the account-manager. [judgment]
 ## Failure modes
 
 - Banner closes without storing a choice; tags run denied or run all.
-- "Reject" hidden behind a "Manage" layer.
+- "Reject" hidden behind a "Manage" layer (flag it: Prominence
+  of Reject).
 - Consent bundled into the terms.
 - Banner copy only in English on an Arabic page.
 - Price inclusive in the ad, exclusive at checkout.

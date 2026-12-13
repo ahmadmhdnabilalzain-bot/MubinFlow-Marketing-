@@ -35,7 +35,10 @@ when the piece carries Arabic.
    every line is checked.
 7. **Check claims and sector words** (sector framework; religious and
    cultural framework). Done when every claim in Arabic is matched to
-   its English or its proof, or is a finding.
+   its English or its proof, or is a finding. A claim with no proof
+   (a guarantee, a "best", a result) is held out of the line, level 2;
+   it is never kept with a note. Ask the client for the source (the
+   terms, the rate card) through the account manager.
 8. **Rank and write.** One finding per issue in the shape of the
    severity framework. Done when every finding has a level, a fix
    and its evidence.
@@ -70,6 +73,21 @@ cannot be reached:
    earlier one without.
 4. The author and the client decide to ship; the editor records who
    decided and the time.
+
+## Hand-off note
+
+When a hand-off note is asked for, it holds: at least three things to
+re-check (a held line, a figure the client has yet to confirm, the
+changed lines and their neighbours); one open client question, put to
+the client through the account manager; and the result in the
+severity words. It never says "compliant" or "approved".
+
+Worked case (Sidra Stationery, fictional). A caption ends "ضمان استرجاع
+المبلغ كاملاً" with no terms given. The line is held out (level 2). The
+note: "Re-check: (1) the price once confirmed; (2) the opening hours,
+not yet sent; (3) the changed lines and their neighbours. Client
+question: please send the returns terms that back the money-back line;
+until then it stays out. Result: pass with fixes on changed lines."
 
 ## Quality gate
 

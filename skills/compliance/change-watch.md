@@ -69,8 +69,7 @@ Platforms and standards
   [S147][S148][S149]. Files: electronic-marketing. Next: 2027-01-10.
 - Apple guideline 4.5.4 and the Android 13 notification permission
   [S144][S145]. Files: electronic-marketing. Next: 2027-03-10.
-- Microsoft Clarity enforces consent signals for EEA, UK and
-  Switzerland visits from 31 Oct 2025 [S146]. Files:
+- Microsoft Clarity consent mode [S146]. Files:
   cookies-and-tracking. Next: 2027-03-10.
 
 ## 2. How the pack stays current

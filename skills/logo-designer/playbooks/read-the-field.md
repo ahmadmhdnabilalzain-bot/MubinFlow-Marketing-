@@ -58,7 +58,10 @@ not to make, which is the most useful single page in the job.
    Done when each is recorded.
 8. Write the field sheet, one page, attached to the `logo-brief`:
    the pieces to stand beside, the cliché list, the look-alikes,
-   the opening, domain and handles. Last line, fixed: "A design aid
+   the opening, domain and handles, and a fixed "limits: what this
+   search cannot show" list: use that was never listed, pending filings,
+   classes outside the checked ones, other countries, and the date of
+   the extract [judgment]. Last line, fixed: "A design aid
    to avoid copying. Not a trade mark search; the register has not
    been searched." Done when the line is on the sheet.
 

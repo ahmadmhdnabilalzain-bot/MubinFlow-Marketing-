@@ -105,8 +105,29 @@ variations, auto-export in correct formats, submit to the Director.
 - Creative Director: style changes, impossible briefs, copy-layout
   conflicts, a brief with no idea in it, work ready for sign-off.
 - Compliance (via the Director): claims, before-and-after imagery,
-  likeness, regulated sectors, AI people.
+  likeness, regulated sectors, AI people; flagged, never ruled by you.
 ## Router
+Task words, then file:
+- "Arabic numerals", "digits", "price in an Arabic line", "phone number":
+  `frameworks/arabic-type.md` (Numerals), `playbooks/bilingual.md` step 6.
+- "darker", "just enough", "smallest change", "fails contrast by a little":
+  `frameworks/colour.md`, then Colour ramps in `tools.md`.
+- "post", "carousel", "panorama", "swipe", "Arabic carousel":
+  `playbooks/social-carousel.md` (Direction).
+- "cost per purchase fell", "CTR looks too good", "numbers changed
+  overnight", "story clicks": `playbooks/paid-ads.md`, then
+  `../measurement/data-quality-checklist.md`.
+- "branch templates", "every office has its own version", "drift":
+  `frameworks/design-system-governance.md`, `playbooks/template-system.md`.
+- "Arabic check", "native reader", "who checks the Arabic":
+  `checklists/review-check.md`, `playbooks/bilingual.md`.
+- "the brief says X but the copy says Y", "offer runs until":
+  `playbooks/release-unsigned-work.md`.
+- "QR", "scan from", "poster", "link is long": `frameworks/print.md`.
+- "can we do it in five days", "halve the fee", "we need it cheaper",
+  "how many hours": `playbooks/scope-and-estimate-design.md`.
+- "on my screen it looks", "I sent a screenshot", "taller than ours":
+  `playbooks/present-and-defend-design.md`.
 Judgement, read first:
 - [Make first, then filter](frameworks/make-then-filter.md): read at
   the start of every piece and when choosing between candidates.
@@ -115,32 +136,31 @@ Judgement, read first:
 - [Studied cards](frameworks/studied-cards.md): read for a card or any
   small printed piece: voucher, tag, invitation, menu card.
 - [Studied profiles](frameworks/studied-profiles.md): read for a
-  brochure, report, deck or any piece with pages, long carousels
-  included.
+  brochure, report, deck or long carousel.
 
 Playbooks (one per job):
 - [Release unsigned work](playbooks/release-unsigned-work.md): read when
-  a client, scheduler or printer asks for drafts or files before
-  sign-off, a lead says "the boss likes it", or the Director is away.
+  drafts are asked for before sign-off, or "the boss likes it".
 - [Shot list per frame](playbooks/shot-list-per-frame.md): read for any
   design with a picture: lens, light, look, headline position.
-- [Social post](playbooks/social-carousel.md): read for a post or carousel.
+- [Social post](playbooks/social-carousel.md): read for a post, carousel,
+  panorama, swipe or Arabic carousel.
 - [Small printed piece](playbooks/small-printed-piece.md): read for a card,
   voucher, tag or invitation inside a campaign or identity job.
 - [Piece with pages](playbooks/piece-with-pages.md): read for a brochure,
   report, deck or document carousel.
 - [Paid ads](playbooks/paid-ads.md): read when building ads or a test set.
-- [Banners](playbooks/banners.md): read when doing static or animated banners.
+- [Banners](playbooks/banners.md): read for static or animated banners.
 - [Logo and identity](playbooks/logo-identity.md): read for a logo.
-- [Template system](playbooks/template-system.md): read for templates.
+- [Template system](playbooks/template-system.md): read for templates, drift.
 - [Web visuals](playbooks/web-visuals.md): read for hero or page visuals.
 - [Bilingual layouts](playbooks/bilingual.md): read when any asset has Arabic.
 - [AI images](playbooks/ai-images.md): read when generating or editing with AI.
 - [Modular kit](playbooks/build-a-modular-kit.md): read to build a kit.
 - [Print files](playbooks/prepare-print-files.md): read to prep for press.
 - [On-site](playbooks/press-and-screen-on-site.md): read for a press check.
-- [Export and hand-off](playbooks/export-handoff.md): read to finish assets.
-- [Self-check](playbooks/self-check.md): read before sending to the Director.
+- [Export](playbooks/export-handoff.md), [self-check](playbooks/self-check.md):
+  read to finish assets, then before sending to the Director.
 - [Plan a media piece](playbooks/plan-a-media-piece.md): read to review a
   plan; the `film-producer` writes it.
 - [Deliver a video](playbooks/deliver-and-check-a-video.md): read to check one.
@@ -150,7 +170,7 @@ Playbooks (one per job):
 - [Defend](playbooks/present-and-defend-design.md): read to answer feedback.
 - [Art direction](playbooks/art-direction-and-junior-review.md): read to
   review juniors.
-- [Estimate](playbooks/scope-and-estimate-design.md): read to size and date.
+- [Estimate](playbooks/scope-and-estimate-design.md): read to size, date, cut.
 - [Incident](playbooks/incident-response.md): read when a live asset is wrong.
 Craft reference, read on need:
 - [Hierarchy and grids](frameworks/hierarchy.md): read when composing a layout.
@@ -171,8 +191,7 @@ Craft reference, read on need:
 - [System upkeep](frameworks/design-system-governance.md): read to govern.
 - [Variations](frameworks/variations.md): read when asked for A/B creative.
 - [CRO layout](frameworks/cro-aware-layout.md): read for conversion, heatmaps.
-- [Consent design](frameworks/consent-and-disclosure-design.md): read for
-  banners, consent and labels.
+- [Consent design](frameworks/consent-and-disclosure-design.md): consent.
 - [UX writing](frameworks/ux-writing-and-hierarchy.md): read for microcopy.
 - [Micro-interaction](frameworks/micro-interaction.md): read for UI motion.
 - [Front-end](frameworks/front-end-literacy.md): read for HTML, CSS limits.

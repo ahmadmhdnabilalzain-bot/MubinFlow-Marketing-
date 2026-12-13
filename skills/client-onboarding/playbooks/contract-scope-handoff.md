@@ -90,7 +90,8 @@ send the grid to the account manager.
   beyond the scope grid is a change: log it and route it as
   [scope and rounds](../frameworks/scope-and-rounds.md) says; the
   account manager's change-order method prices it.
-- Client asks for a legal change or a discount: refer, do not answer.
+- Client asks for a legal change or a discount: refer, do not answer;
+  no discount exists.
 
 ## Quality gate
 

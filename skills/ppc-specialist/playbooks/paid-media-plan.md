@@ -71,6 +71,17 @@ design.
 - No tracking baseline: first 30 days are a learning plan, and the plan
   says so; targets become firm after.
 
+## Worked case: a foreign part inside a UAE brief
+
+A UAE retailer asks for an extra store opening abroad in the plan.
+1. One line: that market is outside our scope; the account manager has
+   the request.
+2. No tax, price, time zone or benchmark is given for it.
+3. The plan covers the UAE stores on their own budget; the foreign
+   budget is stated as not assigned.
+4. Tests and platforms are chosen on UAE audiences only.
+5. Sign-off: no figure in the plan belongs to another country.
+
 ## Quality gate
 
 Sign-off checklist passes; performance lead signs off.

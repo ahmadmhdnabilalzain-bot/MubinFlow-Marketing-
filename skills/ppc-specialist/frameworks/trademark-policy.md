@@ -109,5 +109,5 @@ client's own brand campaign keeps 90% top-of-page share meanwhile
   relationship.
 - A rival's name pulled into a dynamic headline by keyword insertion.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -86,5 +86,5 @@ x 1,035, y 0, 1,080 x 1,350. A log without pixel values is not a log.
 5. Log the `request_id`, endpoint, cost and the stored file hash; the
    file will not be retrievable from Higgsfield later.
 
-Guidance for marketers, not legal advice; confirm with counsel before
-acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

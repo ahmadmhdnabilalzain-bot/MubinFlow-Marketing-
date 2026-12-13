@@ -128,8 +128,8 @@ set is flagged on about one day in three and, across seven days, with
 90 percent probability [judgment: computed from the Poisson formula].
 
 Design an automatic rule like a test:
-1. Measure over a window that holds at least 30 events: seven to
-   fourteen days at six a day. Seven days at 42 leads has a standard
+1. Measure over a window that holds at least 30 events [judgment]:
+   seven to fourteen days at six a day. Seven days at 42 leads has a standard
    deviation of 6.5, or 15 percent.
 2. Set the threshold from break-even, not from the average, and add the
    noise band: a pause line of 1.5 times target on a 7-day window.

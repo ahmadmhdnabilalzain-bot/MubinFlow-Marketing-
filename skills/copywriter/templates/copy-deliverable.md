@@ -121,6 +121,13 @@ log (`id`) that hold its proof. No promise of reach.
 - Pre-handoff checklist result: each failed item and its fix.
 
 ## Open items
+Conflicts between the copy and the client's operating facts, numbered
+(none found: say so):
+
+| No. | Line | Source | What differs | Safe wording |
+|---|---|---|---|---|
+| 1 | line | document | promise v fact | wording true under both |
+
 | Item | Owner | Due |
 |---|---|---|
 | question, claim needing a document, risk | agent id or role | YYYY-MM-DD |

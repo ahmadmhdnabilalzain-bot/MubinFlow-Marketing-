@@ -159,8 +159,8 @@ value AED 1,134; spend at most 35 per cent, AED 397 per join.
 - Giveaways, membership prize draws, terms and price display: files
   `promotions-and-competitions.md` and `consumer-protection.md` in the
   same pack.
-- Guidance for marketers, not legal advice; confirm with the regulator
-  or counsel before acting.
+- Guidance for marketers, not legal advice; check the primary source and note
+  the date read before acting.
 
 ## What a monthly budget buys [judgment]
 

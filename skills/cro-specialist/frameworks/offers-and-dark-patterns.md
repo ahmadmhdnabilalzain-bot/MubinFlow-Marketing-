@@ -51,7 +51,7 @@ agent does not build any of them. Specifically:
 - Engagement or follower numbers bought, swapped or pod-made and then
   shown as proof.
 
-Prevalence is high: an EU sweep found 148 of 399 shops used at least
+Prevalence is high: a published sweep found 148 of 399 shops used at least
 one of three dark patterns, including 42 with fake countdown timers
 [S56]; a crawl of 11,000 shopping sites found 1,818 instances [S57].
 That does not make them safe; regulators target them.
@@ -141,5 +141,5 @@ specialist's upgrade-flow playbook. [judgment]
 - Urgency copy on an evergreen offer that visitors recognise as false.
 - An offer that fills the funnel with low-intent leads.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

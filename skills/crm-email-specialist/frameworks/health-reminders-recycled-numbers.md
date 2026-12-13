@@ -81,5 +81,5 @@ change the front-desk form so the patient types the number and
 confirms it by a reply. Review all numbers added by staff on
 behalf of someone else in the last 12 months.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

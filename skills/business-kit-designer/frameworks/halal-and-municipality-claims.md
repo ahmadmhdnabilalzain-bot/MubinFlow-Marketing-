@@ -51,5 +51,5 @@ the box. The box artwork has no badge; the data sheet row reads
 send. When a certificate arrives, the badge text is set exactly as it
 states, and the row becomes `confirmed by client`.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

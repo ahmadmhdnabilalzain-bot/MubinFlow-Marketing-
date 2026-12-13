@@ -590,3 +590,15 @@ automated reading and are not sources.
 - supports: ssim and psnr need both inputs at the same resolution and
   pixel format and compare frames one by one; libvmaf takes the
   distorted video first and the reference second
+
+## S135
+- title: NIST/SEMATECH e-Handbook of Statistical Methods, 7.2.4,
+  confidence limits for a proportion
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: exact two-sided confidence intervals from the binomial
+  distribution for a proportion with few failures; the name
+  Clopper-Pearson for that method is the pack's own [unverified]

@@ -44,7 +44,8 @@ business date the work must meet in the agenda.
 
 One line each: the business date and the outcome it serves; the first
 deliverables you expect; what each attendee needs to start; the
-risks you already see; the decisions you need from the meeting.
+risks you already see; the decisions you need from the meeting;
+progress rule agreed in writing (how conditional acceptance counts).
 
 ## Round 1: blind
 

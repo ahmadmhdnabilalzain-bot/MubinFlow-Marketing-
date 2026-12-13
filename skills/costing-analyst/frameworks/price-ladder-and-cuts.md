@@ -4,8 +4,8 @@ Verified: 2026-12-13. Use when the Managing Director asks for tiers
 (bronze, silver, gold), for reduced variants of a package, or for a price
 that a cheaper rival or a client's procurement has challenged. The price
 rule does not move: sheet total x 5, rounded up to AED 10, no minimum
-price, no margin of your own ([price rule](price-rule-and-discount-floor.md)).
-The discount floor is the owner's number in the engine; you do not set it.
+price, no margin of your own ([price rule](price-rule.md)).
+No discount is given: the engine refuses every discount.
 
 ## A ladder of tiers
 
@@ -36,8 +36,7 @@ else. Next step: corrected sheets by Friday.
    and price.
 2. Show the arithmetic the Managing Director needs: at x 5 the margin on
    the sheet is 80% of price. A cut of 35% leaves 1 - 1 / (5 x 0.65) =
-   69% on the sheet. That is arithmetic only; whether a cut is allowed is
-   the discount check's answer, not yours.
+   69% on the sheet. That is arithmetic only; no cut is given (4ch).
 3. Name what each variant removes (pieces, a language, film length,
    reports), so the reply can say what the lower price buys.
 4. Done when the variants are dated and the list of what each removes is

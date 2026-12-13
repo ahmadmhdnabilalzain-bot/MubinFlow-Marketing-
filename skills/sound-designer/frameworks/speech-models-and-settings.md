@@ -98,5 +98,5 @@ A 22-second roastery film in English, five lines, one voice. Model
 lines drifted brighter than the rest: both were remade with the same
 seed and the neighbours' request ids, and matched.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

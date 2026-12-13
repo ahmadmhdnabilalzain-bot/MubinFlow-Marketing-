@@ -70,6 +70,32 @@ function decodes(file) {
   } catch { return false; }
 }
 
+const STAMP = 'GENERATOR';
+
+/** Names the stand-ins by the generator that made them: a stand-in
+ * made by an older generator can be brighter or darker, which moves
+ * the contrast the rendered tests measure. */
+function generatorStamp() {
+  const src = path.join(path.dirname(fileURLToPath(import.meta.url)),
+    'make-sounds.mjs');
+  return crypto.createHash('sha256').update(fs.readFileSync(src))
+    .digest('hex');
+}
+
+/** Removes stand-ins (and their copies in media/) that an older
+ * generator made, so they are made again. Real files stay. */
+function dropStaleStandIns(standin, media, real) {
+  const stamp = path.join(standin, STAMP);
+  const now = generatorStamp();
+  if (fs.existsSync(stamp) && fs.readFileSync(stamp, 'utf8') === now) return;
+  if (!fs.existsSync(standin)) return;
+  for (const f of fs.readdirSync(standin)) {
+    if (!real.includes(f)) fs.rmSync(path.join(media, f), { force: true });
+  }
+  fs.rmSync(standin, { recursive: true, force: true });
+  console.warn('stand-ins were made by an older generator: made again');
+}
+
 // One polite attempt per file, with an honest agent name. A host that
 // refuses (rate limit, no route) is not argued with: stand-ins follow.
 function media() {
@@ -95,10 +121,13 @@ function media() {
     }
   }
   const standin = path.join(assets, 'standin');
+  dropStaleStandIns(standin, dir, real);
   fs.mkdirSync(standin, { recursive: true });
   makeSounds(standin);
   makeStandIns(standin);
+  fs.writeFileSync(path.join(standin, STAMP), generatorStamp());
   for (const f of fs.readdirSync(standin)) {
+    if (f === STAMP) continue;
     const to = path.join(dir, f);
     if (!fs.existsSync(to)) fs.copyFileSync(path.join(standin, f), to);
   }

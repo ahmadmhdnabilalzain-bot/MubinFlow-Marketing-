@@ -3,15 +3,17 @@
 // sealed demo token, capabilities, the cost table and mix.
 import { randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { MarketingCollection } from "../ports";
 import { marketingDemoCapabilities } from "./capabilities-demo";
 import {
   MARKETING_DEMO_PLATFORMS,
 } from "./connector";
 import type { MarketingMemoryHost } from "./host";
+import { repoRoot } from "./repo-root";
 
-const DIR = new URL(
-  "../../../../contract/tests/fixtures/marketing-product/", import.meta.url);
+const dir = () => join(repoRoot(), "packages", "contract", "tests",
+  "fixtures", "marketing-product");
 
 function joinLines(parts: string[]): string {
   let out = "", blank = false;
@@ -42,7 +44,7 @@ function expand(v: unknown): unknown {
 
 /** Reads one of the contract's product fixtures. */
 export function marketingFixture(name: string): Record<string, unknown> {
-  const raw = readFileSync(new URL(`${name}.json`, DIR), "utf8");
+  const raw = readFileSync(join(dir(), `${name}.json`), "utf8");
   return expand(JSON.parse(raw)) as Record<string, unknown>;
 }
 

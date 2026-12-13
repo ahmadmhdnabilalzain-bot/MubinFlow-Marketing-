@@ -59,6 +59,29 @@ Example headline: "Email and WhatsApp added about 18% to sales (range
 funding on the 18%."
 Done when a board member can state both figures and which one to use.
 
+## The leadership summary under a word limit
+
+Use for "summary for the MD", "120 words" or "board note". Order is
+fixed [judgment]:
+1. First sentence: the risk. If any complaint, spam or bounce rate is
+   at or near its threshold, say which one and the distance to the
+   line ("spam rate 0.08 per cent against the 0.10 line").
+2. Second: the value exposed, as a share of the whole: the revenue
+   those sends carry over the total channel revenue.
+3. Then one decision, with an owner and a date.
+4. Reframe the board KPI if it hides the risk (revenue up while the
+   spam rate nears the line is not a clean good).
+Why: a breach can remove the revenue under it, so the reader meets the
+threat before the benefit. Count the words before sending; cut
+background first, never the risk or the decision.
+Worked case (illustrative): a monthly note on a list whose spam rate
+is rising at one mailbox provider. Opening: "Spam rate at one
+provider is 0.09 per cent, 0.01 under the 0.10 line, and has risen
+three weeks running." Second: "Sends to that provider carry 31 per
+cent of channel revenue." Decision: "Halve the frequency to its least
+engaged half from Monday; owner: the specialist." Board KPI: "Revenue
+per send is up, but only while that provider stays under the line."
+
 ## Decision points
 
 - Revenue up, unsubscribes up: check frequency first; see

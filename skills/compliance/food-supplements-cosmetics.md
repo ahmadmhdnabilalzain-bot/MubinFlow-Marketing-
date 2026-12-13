@@ -78,7 +78,7 @@ DM calorie and claims guide of 22 November 2020 [S47].
 - A menu that uses protein or whey powder needs a disclaimer
   alongside the nutrient declaration [S47].
 
-Where the standard move is wrong: copying a UK or US front-of-pack
+Where the standard move is wrong: copying a foreign front-of-pack
 claim ("source of protein", "good for gut health") into UAE copy.
 Check it against the UAE standard first. If the claim is not in the
 approved list, do not use it. [judgment]

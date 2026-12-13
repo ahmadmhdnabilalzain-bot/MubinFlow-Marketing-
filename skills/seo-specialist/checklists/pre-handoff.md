@@ -20,6 +20,10 @@ web-developer or the copywriter. Each item passes or fails on evidence.
 - [ ] No tactic in the search engine's spam policies appears as advice.
 - [ ] Example volumes and difficulty scores are labelled illustrative
   when they are not from a dated export.
+- [ ] Any total built from Search Console files: repeated rows removed
+  and counted, days at the 1,000-row cap warned on, position weighted
+  by impressions, at least eight tests passing
+  ([clean an export](../frameworks/search-console-reports.md)).
 
 ## Fit to the client
 - [ ] Each action ties to a goal in the `client-brief` or a line in the

@@ -26,8 +26,9 @@ question.
   Stop when new recordings show nothing new.
 - On-site and post-purchase surveys: reasons and objections
   ([survey design](../frameworks/survey-design.md)).
-- User tests: five to six target users doing a task, thinking aloud;
-  finds most usability issues for one user group [S74][S75].
+- Blind task-visitor runs: five to six `task-visitor` model runs per
+  audience group and language, each a clean session given a page and
+  a task; shows where a task breaks [S74][S75]. Model-run evidence.
 - Sales, chat and call transcripts: the best source of the customer's
   own words and objections. Read 30 conversations; tag the first
   question, objection and the reason of loss. No names go in the pack
@@ -50,7 +51,8 @@ audience, `qa-report` for tool installation checks.
    consent in consent-required regions [S33]. Done when consent
    handling is confirmed.
 3. Collect. Targets: 20 recordings per segment; 50 survey answers on
-   one page; 5 to 6 test users per audience group; 30 transcripts
+   one page; 5 to 6 task-visitor runs per audience group; 30 existing
+   transcripts
    [judgment].
 4. Code and theme: the same procedure as survey analysis. Done when
    each theme has counts and three verbatim examples.
@@ -63,22 +65,23 @@ audience, `qa-report` for tool installation checks.
 
 - Heuristic evaluation (no traffic, before launch):
   [heuristic evaluation](heuristic-evaluation.md).
-- Moderated tests, interviews, exit and post-action surveys: full
-  plan, screener, script, recruiting route in the UAE, consent,
-  analysis and note: [usability tests](usability-tests-and-interviews.md).
+- Task-visitor rounds, existing call notes, exit and post-action
+  surveys (no recruiting): plan, task lines, second source, residual
+  risk, analysis and note:
+  [usability tests](usability-tests-and-interviews.md).
 - Arabic readers: [attested-usage review](arabic-reader-review.md).
 - Accessibility: [accessibility](../frameworks/accessibility-for-conversion.md).
 
-Who does what: the agent writes the plan, screener, script and note;
-`task-visitor` runs the blind task visitors; contact with real people
-is the client's own choice, with the client's consent and wording and
-incentives approved by the client. The agent contacts no one. Say so
-in the research note.
+Who does what: the agent writes the plan, task lines and note;
+`task-visitor` runs the blind visitors. No new contact with any
+person: no recruiting, no panel, no incentive, no host. Real visitors
+appear only as data the client already holds (recordings, call notes,
+chat logs, exit-survey answers). Say so in the research note.
 
-Research cadence for a client with traffic: one round of five
-tests and one set of 15 interviews per quarter, a standing exit
-question on the one costly step, and recordings reviewed monthly
-[judgment].
+Research cadence for a client with traffic: one task-visitor round
+per audience group and language per quarter, existing call notes read
+each quarter, a standing exit question on the one costly step, and
+recordings reviewed monthly [judgment].
 
 ## Decision points
 
@@ -87,18 +90,20 @@ question on the one costly step, and recordings reviewed monthly
   findings carry over.
 - If a theme only appears in one source, mark it a lead, not a
   finding.
-- AI-made "synthetic users" or simulated panels: use only to draft
-  hypotheses and interview questions, never as evidence. They tend to
-  give shallow or over-friendly answers and cannot replace talking to
-  real people [S116]. Label any such output "unvalidated". A finding
-  needs real sessions, real analytics or real tickets. Never show
-  simulated quotes to a client as customer voice.
+- Model runs are evidence of where a task breaks, never of what
+  people feel or say. A persona-style "synthetic user" interview or
+  simulated panel is not a task-visitor run: use it only to draft
+  hypotheses; it tends to give shallow or over-friendly answers
+  [S116]. Label it "unvalidated". A task-visitor finding is a lead
+  until analytics, recordings or notes the client holds agree; then
+  it is a finding. Never show model output to a client as customer
+  voice.
 
 ## Failure modes
 
 - Watching recordings with a fixed answer in mind.
 - Reading a heatmap from 200 views.
-- Recruiting colleagues instead of target customers.
+- Treating a model run as a person's voice.
 - Sharing personal details from recordings or transcripts outside the
   team.
 

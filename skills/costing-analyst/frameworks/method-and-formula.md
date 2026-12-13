@@ -67,8 +67,10 @@ Total AED 439.88; x 5 = 2,199.40; rounded up to 2,200.
 - A package that is mostly human work (live shoot, studio): the sheet
   still prices the API cost; the shoot is a third-party line at cost
   and the Managing Director is told the package is not API-led.
-- A rate you cannot read for a line above 10% of the total: do not
-  guess a lower figure; use the highest figure seen and tag it.
+- A page you cannot read, for a line above 10% of the total: leave
+  the price empty, tag it `[unverified]`, do not price or issue the
+  sheet, and tell the Managing Director ([refresh](
+  ../playbooks/refresh-rate-card.md)).
 - A client asking "what is in the price": the answer is the package,
   never the sheet (LEDGER 4bh).
 

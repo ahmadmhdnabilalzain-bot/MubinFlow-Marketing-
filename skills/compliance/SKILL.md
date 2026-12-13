@@ -35,6 +35,9 @@ Find the client's words, open that file first, then the pre-flight check.
   regulators](map-of-regulators.md) (settled wording at its top).
 - "VAT return", "due date", "invoice from Meta or Google",
   "reverse charge": [VAT filing](vat-filing-and-reverse-charge.md).
+- "is this claim allowed", "who signs off the claim", "regulator
+  wording", "disputed element": [who decides a
+  claim](media-content-standards.md#who-decides).
 - "flag", "emblem", "the ruler's photo", "AI image of the King",
   "Bismillah on cups": [symbols and sacred
   text](national-symbols-and-sacred-text.md).
@@ -90,7 +93,8 @@ The legal map:
 - [Map of regulators](map-of-regulators.md): read to find who
   regulates the task and which regime applies.
 - [Media content standards](media-content-standards.md): read when
-  drafting any public content, advert or video.
+  drafting any public content, advert or video, or when a claim, a
+  regulator's wording or a disputed element needs a decision.
 - [Advertiser and creator permits](advertiser-and-creator-permits.md):
   read when paying or briefing an influencer or creator.
 - [Consumer protection](consumer-protection.md): read when writing

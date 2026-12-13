@@ -83,8 +83,8 @@ writing; the
 - Never script a testimonial the creator has not experienced; use
   "my experience" language for what they did.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Failure modes
 

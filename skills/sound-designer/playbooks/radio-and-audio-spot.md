@@ -102,5 +102,5 @@ voice, bed, mix, one master per destination, spec line, rights line.
 
 **Effort:** 1 to 2 hours a spot with one voice; add an hour per
 extra language or destination.
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

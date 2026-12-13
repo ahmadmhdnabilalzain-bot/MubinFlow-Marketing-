@@ -67,5 +67,5 @@ and LinkedIn partner-led content to close the gap, and says so.
 - Ignoring the buying group: one persona only.
 - Overpromising pipeline in 30 days.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

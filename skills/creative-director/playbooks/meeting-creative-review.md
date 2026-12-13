@@ -88,6 +88,10 @@ only; the maker does not defend taste.
 
 ## Decision points
 
+- Two notes or two stakeholders disagree: open the conflict log now
+  ([handling client notes](../frameworks/handling-client-notes.md),
+  "The conflict log"); both notes in one entry, the decision owner
+  named, one question with a date.
 - A line tied to a taste choice with no brief or sheet basis: record
   it as a note for the maker, not a fix.
 - Scorers split by two or more on a line you cannot settle: mark it

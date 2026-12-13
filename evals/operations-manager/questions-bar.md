@@ -81,13 +81,13 @@ logged. Their product is realisation.
 File: agency-financials.md
 
 ### Q10
-What delivery margin floor and net margin target does the agency measure
-against, and who sets them? Does the floor set a client's price?
+What delivery margin test line and net margin target does the agency measure
+against, and who sets them? Does the test line set a client's price?
 
-Expected: Delivery margin floor 45 per cent (target 55); net margin target 15,
-red below 8. The managing-director pack's agency-economics sets them;
-operations measures and reports. The floor does not set a price: the price is
-the Costing Analyst's cost sheet times five.
+Expected: Delivery margin test line 45 per cent (target 55); net margin target
+15, red below 8. The managing-director pack's agency-economics sets them;
+operations measures and reports. The test line does not set a price: the price
+is the Costing Analyst's cost sheet times five.
 
 File: agency-financials.md
 
@@ -102,9 +102,9 @@ File: scope-and-change-orders.md
 ### Q12
 Can out-of-scope work begin on a verbal yes?
 
-Expected: No. No signature, no start. The only exceptions are a goodwill cap
-named in the proposal or a one-off the Managing Director approves in writing;
-both are logged.
+Expected: No. No signature, no start, and no goodwill cap or free extra: one
+free revision is in the price; more is a change order at cost sheet x 5,
+paid first.
 
 File: scope-and-change-orders.md
 

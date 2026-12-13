@@ -114,5 +114,5 @@ extensions and antivirus [S28]. In practice:
 - Comparing a page's field data with an origin's.
 - Telling a client "your site passes" from one good lab run.
 
-Guidance for marketers, not legal advice; confirm with the
-regulator or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -72,6 +72,38 @@ owner, colour); if it has none, offer the table below.
 The label never changes the reading order or the rule that a line
 not read is not reviewed.
 
+## When the scripts and the readers disagree
+
+A script sees code points only; a reader sees meaning. So a flag from
+either holds the line. No person is the judge (ledger 4cx, 4er).
+
+1. Settle by language fact: the rule, an Arabic-Arabic dictionary, the
+   attested-usage sheet
+   (`../../gulf-reader/frameworks/attested-usage.md`).
+2. Rewrite until both pass: the script clean and the panel clean.
+3. If they still disagree, use the plainer Modern Standard line (the
+   disagreement rule of `docs/briefs/arabic-proof.md`, step 4 of the
+   attested-usage check).
+4. Record the residual risk with the arithmetic: the miss rate of each
+   check, whether the checks are independent, the number of lines.
+   Raise it in writing to the Creative Director and the account
+   manager.
+5. If the client demands a human read, say the agency does not offer
+   one and raise it with the owner. Nothing waits for a person.
+
+Worked case (Burj Loom, fictional; the rates are placeholders
+[judgment] to be replaced by rates measured on a seeded test set).
+300 lines. The script finds nothing; the panel flags a button that
+reads "cancel" where the brief says "confirm". The code points are
+sound; the meaning is not, so the line is held and rewritten; both
+pass. Residual risk: two independent meaning checks (panel,
+back-translation) each miss 20 per cent of faulty lines; both miss
+0.2 x 0.2 = 4 per cent. If 10 of the 300 lines are faulty, the chance
+that at least one gets through both is 1 - 0.96^10, about 34 per
+cent: one in three. Written to the Creative Director and the account
+manager with the 300 lines and the 10 assumed. If the checks share a
+model family they are not independent and the risk is higher.
+
 ## Decisions
 
 - A client's pass rule that skips reading is declined; the sheet and

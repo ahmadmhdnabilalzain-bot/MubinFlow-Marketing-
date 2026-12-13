@@ -62,6 +62,45 @@ the screen.
   background. A flat track gives parallax errors on a deep move: use a
   planar track on the surface or a solved camera.
 
+## When the insert looks like a miniature
+
+A "toy" or "model" look is a depth-of-field and scale cue: a thin
+sliver of focus and strong blur at close range read as small. Test in
+this order; fixing the insert while the plate is wrong makes both
+wrong. [judgment]
+
+1. **The plate first.** Measure the plate's own blur on a plate object
+   at the insert's depth (10 to 90 per cent edge width, in px, at a
+   frame 1080 px wide; scale per
+   [track and attach](../playbooks/track-and-attach.md)). A generated
+   plate is often the inconsistent one: its blur may be stronger than
+   its stated lens allows. If so, match the plate, not the physics:
+   give the insert the plate's blur and do not re-focus the insert.
+2. **Then the physics.** Blur disc on the sensor, c = f^2 x |d - s| /
+   (N x d x (s - f)) [S20] (f focal length, N f-number, s focus
+   distance, d subject distance, one unit). Pixels = c / sensor width
+   x frame width. Compare with the plate's measured blur at that
+   depth and with the insert's. Assume the sensor width and say so.
+3. **Cheapest fix first:** (a) aperture or focus change (stop down or
+   move the focus plane: a re-blur of the plate, not the insert);
+   (b) distance (move the insert back, resize by the same ratio);
+   (c) scale and viewing angle (a high, steep view reads small;
+   bring the angle within 10 degrees of the plate's).
+4. **Further causes, and the test for each:** viewpoint height (eye
+   level above the subject: lower it); saturation (a heavy, even
+   saturation reads as paint: compare with a plate object); focus
+   too shallow for a close subject (the same disc at a smaller
+   subject distance); frame rate and motion scale (a small thing
+   moves fast in frame: slow the move or the retime by the scale).
+
+Worked case (invented): a supplied photograph of a lantern on a
+generated shelf, 50 mm lens, f/2.8, focus 2 m, back wall 6 m, full
+frame sensor 36 mm. c = 2500 x 4000 / (2.8 x 6000 x 1950) = 0.305 mm;
+at 1080 px wide that is 0.305 / 36 x 1080 = 9 px. The plate's wall
+edge measures 24 px: the plate is 2.6 times too soft for its lens.
+Match the plate's 24 px on the lantern's background-side edges before
+touching the lantern's own focus. [judgment]
+
 ## Tests
 
 - Horizon and base: draw lines on three frames; the insert's base
@@ -70,7 +109,9 @@ the screen.
   real ratio. [judgment]
 - Blur: measure edge softness (width of the 10 to 90 per cent edge
   transition) of the insert and of a plate object at the same depth;
-  within 0.5 px at 1080 width. [judgment]
+  within 0.5 px at a frame 1080 px wide (a 1080 x 1920 vertical;
+  other sizes: [track and attach](../playbooks/track-and-attach.md)).
+  [judgment]
 
 ## When the standard move is wrong
 

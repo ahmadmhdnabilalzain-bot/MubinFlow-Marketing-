@@ -118,7 +118,7 @@ under the cap, approval time fits); enter on at least five.
 File: frameworks/sector-choice-and-advice.md
 
 ### Q14
-In the positioning case, which lines fall below the floor and what
+In the positioning case, which lines fall below the test line and what
 happens to brand identity?
 
 Expected: Social content 41%, website builds 33%, brand identity 28%;

@@ -4,7 +4,9 @@ Verified: 2026-12-10
 
 ## Trigger
 
-A locked or near-locked cut must be opened by a person in Premiere Pro,
+An optional route, taken by the client or a seat holder; nothing in the
+film waits for it, and the default is the suite. A locked or near-locked
+cut is to be opened by a person in Premiere Pro,
 DaVinci Resolve, Final Cut Pro or After Effects: a client's editor, a
 freelancer, a colourist's seat, or a Creative Director who wants to
 try a change. Which application and why: [seats and
@@ -49,6 +51,9 @@ returns.
    to return (a new interchange file plus a render, never an overwrite of
    the sent file), and who to ask. One owner for questions.
 8. Record the hand-over in the changelog: version, to whom, form, date.
+   Add the version matrix and the stems by name, as in [close out and
+   archive](close-out-and-archive.md); a hash is never invented: write
+   `not computed: no render in this session` where none was made.
    Done when the sent files carry a version and a checksum.
 
 ## Taking it back

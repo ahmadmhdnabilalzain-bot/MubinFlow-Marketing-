@@ -79,7 +79,8 @@ owner, an indicator, a trigger and a response.
 Daleel Home Care (fictional) is 28% of revenue. Priority: likelihood 2
 times impact 3 equals 6, monthly review. Owner: Managing Director.
 Indicator: share above 25%. Response: take two new clients of AED
-10,000 a month each within a quarter, and agree a 60-day notice clause.
+10,000 a month each within a quarter, and hold the account to a fixed
+term with no auto-renewal.
 
 ## Failure modes
 
@@ -88,5 +89,5 @@ Indicator: share above 25%. Response: take two new clients of AED
 - Scoring everything 2: force a ranking; only three rows may hold
   priority 9.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

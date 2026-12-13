@@ -84,6 +84,20 @@ Say "estimate" on every one of these in client documents.
 6. Done when every dated asset names its status: confirmed or
    estimate, with the source.
 
+## Release timing in Ramadan
+
+Release consumer content and offers after iftar, not in the fasting
+day, and keep the end date movable with the moon [judgment]. See
+[working week](working-week.md) for the hour.
+
+## Case: an offer window against Ramadan and holidays
+
+Fictional: a retailer wants a ten-day offer from 1 Mar 2027. Check the
+window against the Ramadan estimate, the Eid estimate and the
+announcement triggers above. The window may straddle Eid: end it on a
+movable date, keep creative date-free, and state "estimate" on the plan
+until the announcement. Never promise a fixed last day on the estimate.
+
 ## Failure modes
 
 - Publishing "Ramadan Kareem" content a day early because a forecast
@@ -93,8 +107,8 @@ Say "estimate" on every one of these in client documents.
 - Treating the Western weekend as safe for launches around the moved
   holidays; check the announcement.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Sentences to quote
 

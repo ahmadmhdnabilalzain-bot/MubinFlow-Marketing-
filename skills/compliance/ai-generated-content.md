@@ -4,12 +4,27 @@ Verified: 2026-12-06
 
 Scope: when AI-made or AI-altered images, video, audio or text in
 marketing must be labelled, which uses of a real person's face or voice
-need a person to decide, and what the UAE says. Platform ad categories
+need the person's written consent, and what the UAE says. Platform ad categories
 are in [platform-ad-policies-other.md](platform-ad-policies-other.md).
 
 Currency warning: AI rules moved several times in 2025 and 2026. Meta
 and Google changed theirs in June and July 2026 [S107][S109]. Re-open
 each page before a launch and note its date in the brief.
+
+## The three layers (cite these from role packs)
+
+Three layers apply to any AI-made or AI-altered asset; each has its own
+section here. Role packs cite them by name.
+
+1. Platform label: the platform's own AI tag or disclaimer
+   (section 2; the agency labels first, section 3b).
+2. Provenance: what the file carries, such as content credentials, and
+   the agency's own record (section 3b).
+3. Talent consent: written consent of the person whose face or voice is
+   used (section 3, likeness and voice consent).
+
+No layer replaces another. The decider on a disputed use is set out in
+[who decides a claim](media-content-standards.md#who-decides).
 
 ## 1. The UAE position (read first)
 
@@ -27,8 +42,9 @@ What is confirmed on a primary page opened 2026-12-06
   without figures [S110]. Quote no figure.
 
 Reported, not confirmed on a primary page
-- Press reports (September 2025, with one page stamped 29 September
-  2026) say the UAE media authority warned that generating images or
+- Press reports (September 2025, with pages dated 29 or 30 September
+  2026, which differ) [unverified] say the UAE media authority warned that
+  generating images or
   video of national symbols or public figures with AI needs prior
   official approval, and treated breaches as violations of media
   content standards. The reports cite no law number or article and
@@ -112,8 +128,7 @@ YouTube and Google
   video creatives are allowed and do not breach the text overlay or
   watermark policies; an AI label setting rolls out in Google Ads,
   DV360, CM360, Merchant Center and Ads Editor [S109].
-- Google ties the change to EU, India and New York AI-transparency
-  rules and says the setting "doesn't guarantee compliance" [S109].
+- Google says the setting "doesn't guarantee compliance" [S109].
 - Election advertisers tick "Altered or synthetic content" in campaign
   settings [S109]. UAE clients are rarely election advertisers.
 - Merchant Center (page read 2026-12-10): images made with generative
@@ -125,8 +140,7 @@ YouTube and Google
 - Feeds carry an AI flag on generated text: titles and descriptions
   made with generative AI use the structured title or description
   attribute with the value trained_algorithmic_media [S132].
-- Google lists the EU, India, New York, California, South Korea and
-  Vietnam as places whose AI rules call for labels on some AI assets
+- Google lists places whose AI rules call for labels on some AI assets
   [S132]. The UAE is not named. The setting does not guarantee
   compliance with any law [S109][S132].
 

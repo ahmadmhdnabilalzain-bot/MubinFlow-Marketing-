@@ -86,5 +86,5 @@ Check each against the live table; the list grows between visits.
 - Assuming a mosque, church or temple type is a business; it is
   under Places of Worship [S11].
 
-Guidance for marketers, not legal advice; confirm with the
-regulator or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

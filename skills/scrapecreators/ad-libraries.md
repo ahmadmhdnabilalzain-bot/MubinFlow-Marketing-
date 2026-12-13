@@ -24,9 +24,9 @@ audience for commercial ads outside Europe.
   advertisers appear only in a region where they currently run ads,
   so retry with the region set to anywhere before saying a name is
   unknown. [S25]
-- TikTok Commercial Content Library: paid ads shown in the EEA,
-  Switzerland and the UK, kept about one year after the last view;
-  no UAE coverage. [unverified]
+- TikTok Commercial Content Library: the help page does not
+  describe UAE coverage; treat the library as no UAE coverage.
+  [unverified]
 - LinkedIn Ad Library: LinkedIn accepts dates from one year ago to
   yesterday; impressions by country are shown where LinkedIn
   publishes them. [S3]

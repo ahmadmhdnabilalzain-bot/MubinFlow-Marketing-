@@ -86,5 +86,5 @@ Not confirmed: 11.11, Valentine's, Mother's Day 21 Mar
 timing [unverified]. Retail experience says Mother's Day is observed on
 21 Mar, but confirm before building a campaign on it.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

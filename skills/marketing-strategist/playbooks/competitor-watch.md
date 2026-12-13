@@ -53,8 +53,8 @@ lists, public reviews, search results, search-interest tools.
   reading is left out; no one reads it round the rule. The watch
   names every such page under Method and limits and says which.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting. See [compliance](../../compliance/SKILL.md).
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting. See [compliance](../../compliance/SKILL.md).
 
 ## Steps
 
@@ -97,9 +97,8 @@ counsel before acting. See [compliance](../../compliance/SKILL.md).
      extra targeting data is shown only in certain countries, and the
      page lists none in the UAE [S5].
    - TikTok Commercial Content Library: ads shown to a user in the last
-     year, kept a year after the last showing; the extra detail it
-     describes is for the EEA, the United Kingdom, Turkey and
-     Switzerland, and the page does not describe the UAE [S46]
+     year, kept a year after the last showing; the page does not
+     describe the UAE [S46]
      [unverified for UAE].
    - LinkedIn Ad Library: advertiser, format and creative; dates,
      impressions and targeting only for the EU and Brazil; ads from
@@ -158,7 +157,9 @@ thresholds the move waits for the monthly note.
 ## Decision points
 
 - A rival's ad count jumps: read it as more creative variants first. An
-  ad library gives no spend in the UAE; never write "spends more".
+  ad library gives no spend in the UAE; never write "spends more". To
+  size a rival's spend, use the range method in [rival spend against
+  share](../frameworks/media-planning.md), labelled `[judgment]`.
 - An ad has run a long time: label it inference; it may be profitable
   or simply not switched off.
 - A share-of-search move of under 3 points, or index values under 10,

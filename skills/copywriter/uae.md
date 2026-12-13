@@ -22,16 +22,26 @@ the copywriter's craft and points to the home for the rest.
 3. Many audiences are multilingual (Hindi, Urdu, Tagalog, Russian,
    Chinese). Ask the strategist whether the plan includes them. This
    pack writes and checks English and Arabic only. Outside-language
-   rule: write no Urdu, Hindi or other language for publication
-   without a native reader's check; brief the reader with the
-   English facts, the register and what to return, and cost the check
-   in the budget ([micro budget](playbooks/micro-budget-business.md)).
+   rule: write no Urdu, Hindi or other language for publication;
+   say it is not offered and tell the account manager
+   ([micro budget](playbooks/micro-budget-business.md)).
 4. Bilingual layouts: Arabic leads on Arabic-led accounts; each
    language has its own block and CTA. Allow for Arabic's greater
    width [S69].
 
-5. Copy for another country is outside the agency's scope: say so and
-   pass it to the account manager, who tells the client.
+5. ## Work for another country
+   Copy for another country is outside the agency's scope. Decline in
+   one line and pass it to the account manager, who tells the client.
+   Name no other country's dialect word, limit, spelling, law or
+   calendar, even as an example of what to avoid, and give no "quick
+   version". Request shapes (dose or limit flags for a product sold
+   outside the UAE, dialect markers for another market, reuse of a UAE
+   asset elsewhere) get the same line. Detail in [Arabic craft](
+   frameworks/arabic-craft.md), "Work for another country". For a UAE
+   product, dose and ingredient flags use only the UAE position in
+   [food supplements](../compliance/food-supplements-cosmetics.md); if
+   it does not hold the figure, write "not in pack, unverified" and
+   stop.
 
 ## Calendar and greetings
 
@@ -146,5 +156,5 @@ pack; this file does not carry its own. Consequences for copy:
 - Seasonal peaks come from the `uae-market` planner; check it before
   you plan copy volume.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

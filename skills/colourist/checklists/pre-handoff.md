@@ -15,6 +15,8 @@ Each item passes or fails on evidence. Record the evidence beside it.
       lightened or darkened beyond correction.
 - [ ] Each product shot has a reference reading and a shift inside the
       allowed table, or is flagged.
+- [ ] No amber or brown drink reads as another drink: liquid inside
+      the swatch tolerance, cues kept, comparison recorded.
 - [ ] No shot is clipped over 1 per cent or crushed over 5 per cent
       without a reason.
 - [ ] Flicker measured; each shot is under 1.5 per cent or listed.

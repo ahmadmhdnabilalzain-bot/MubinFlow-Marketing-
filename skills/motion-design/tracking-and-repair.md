@@ -26,7 +26,8 @@ frame, and stop and review any frame under the tool's threshold.
 
 - **Slip**: the attached element drifts from the feature. Measure: the
   element's anchor against the feature's position at the first, middle
-  and last frames and at the worst frame: within 2 px at 1080 width.
+  and last frames and at the worst frame: within 2 px on a frame 1080
+  pixels wide (scale by width over 1080).
   [judgment]
 - **Jitter**: high-frequency noise in the track. A locked-on element
   must not be smoothed (it would lag); a camera-stabilise path is
@@ -48,7 +49,8 @@ unnatural where the original panned.
 2. Apply the inverse; the frame edges show empty borders: scale up to
    hide them.
 3. **The crop cost**: output scale is `1 + 2 x max offset / width`. A
-   shake of 60 px at 1080 needs 11 per cent; over 12 per cent the
+   shake of 60 px on a frame 1080 pixels
+   wide needs 11 per cent; over 12 per cent the
    picture softens and graphics placed afterwards may shift. [judgment]
    Reject footage that needs more; reshoot with a stabiliser.
 4. Stabilise before adding graphics, never after.

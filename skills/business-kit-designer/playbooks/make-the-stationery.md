@@ -44,8 +44,10 @@ maker's dieline and window position, the client's word processor.
    in a DL envelope.
 9. Proof: set a real letter in each language, print it at actual size on
    a desktop printer, and check the first page and the continuation page.
-   Done when a stranger can read the sender and a reply route in ten
-   seconds.
+   Done when model readers, shown the render at actual size with the
+   panel in [the card playbook](make-the-business-card.md), name the
+   sender and a reply route, and a script confirms every character
+   against the sheet.
 
 ## Decision points
 

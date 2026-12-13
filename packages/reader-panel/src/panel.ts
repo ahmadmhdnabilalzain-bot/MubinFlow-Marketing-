@@ -3,7 +3,9 @@
 import type {
   ModelSession, RunLimits,
 } from "@payroll/marketing-runner";
+import { join } from "node:path";
 import type { Ask } from "./ask";
+import { repoRoot } from "./repo-root";
 import { loadPack } from "./prompts";
 import { compare, readOne, type Where } from "./reader";
 import { riskHits } from "./risk";
@@ -33,7 +35,7 @@ export type PanelOptions = {
 const LIMITS: RunLimits = {
   maxTurns: 4, maxSeconds: 180, maxCostMicros: 2_000_000,
 };
-const ROOT = new URL("../../../skills", import.meta.url).pathname;
+const defaultSkills = () => join(repoRoot(), "skills");
 
 const last = (rs: ReadingRecord[]) => rs[rs.length - 1]!;
 
@@ -88,7 +90,7 @@ export async function readPanel(piece: Piece, o: PanelOptions):
       findings, risks, records, costMicros: cost(records) });
     const listed = riskHits(cur.lines);
     if (listed.length > 0) return done("refused-risky", listed);
-    const r = await oneRound(a, o.skillsRoot ?? ROOT, cur,
+    const r = await oneRound(a, o.skillsRoot ?? defaultSkills(), cur,
       { round, now });
     records.push(...r.records);
     findings = r.findings;

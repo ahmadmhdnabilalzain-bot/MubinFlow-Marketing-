@@ -67,8 +67,8 @@ and review rounds lengthen [judgment].
   awards or client logos.
 - Home services (Daleel Home Care): no fake technician uniforms
   with real company marks.
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## AI disclosure and data
 

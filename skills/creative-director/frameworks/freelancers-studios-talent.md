@@ -157,7 +157,7 @@ under 3 on reliability does not get a gate-critical job. [judgment]
 ## Directing talent
 
 - Cast from the brief, not from the nearest face: age, dress, accent
-  and dialect match the audience (Gulf Arabic, Levantine, Egyptian
+  and dialect match the audience (Emirati and other dialects
   differ; see [Arabic type](typography-arabic-latin.md) and the
   Arabic editor's guidance on dialect).
 - Written consent and a usage letter before the day; for minors, the

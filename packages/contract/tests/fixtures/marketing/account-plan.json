@@ -230,15 +230,8 @@
       "invoiced": "116000.00",
       "paid": "116000.00",
       "overdueDays": 0,
-      "effectiveHourlyRate": {
-        "value": -6,
-        "unit": "percent"
-      },
-      "absorbedHours": 9,
-      "accountMargin": {
-        "value": -3,
-        "unit": "points"
-      },
+      "hoursAgainstSheet": 106,
+      "extraHoursPerMonth": 9,
       "pendingChangeOrders": []
     },
     "growth": {

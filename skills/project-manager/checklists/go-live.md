@@ -46,6 +46,9 @@ waived by the Project Manager.
 - [ ] Not a day before a long weekend, unless the Operations Manager
       agreed support cover.
 - [ ] Named agents available for the first 72 hours.
+- [ ] Go-live hour fits when the audience is reachable (Ramadan:
+      evening and late night) and when the watchers work; if not, the
+      gap and the watch handover are written.
 - [ ] Go or no-go held; decider and time recorded.
 
 ## After launch

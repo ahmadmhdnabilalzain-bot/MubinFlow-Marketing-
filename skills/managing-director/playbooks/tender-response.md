@@ -39,13 +39,13 @@ the scope as written, [pitch qualification](
 5. **Price from the sheet, then test the invitation's own fee form.**
    Sheet total times five, rounded up to AED 10, per month and per
    year. If the buyer asks for a percentage of media, show your fee as
-   a percentage of media beside theirs: fee over media. Then test the
-   rival's number on your own economics: its fee less your sheet cost
-   over its fee. If that is under the owner's floor, you cannot match
-   it. Done when the four figures sit side by side.
+   a percentage of media beside theirs: fee over media. Then show the
+   rival's number beside yours: its fee less your sheet cost over its
+   fee. You never match it; the price stays sheet x 5. Done when the
+   four figures sit side by side.
 6. **Handle spec work.** Refuse unpaid creative routes. Offer in order:
    (a) a method and credentials session, free, with no ideas shown;
-   (b) a paid pitch credited against the first invoice on award;
+   (b) a paid pitch, priced sheet x 5 and paid in advance;
    (c) a paid diagnostic. Ideas stay the agency's until paid. Done
    when the reply says so in one sentence (see Paid-pitch terms below).
 7. **Write the clarification letter.** One letter to procurement, in
@@ -77,10 +77,9 @@ the scope as written, [pitch qualification](
 
 ## Paid-pitch terms
 
-- A pitch fee stated up front, covering at least the direct cost of
-  the sheet's hours for the work asked. Hours at the sheet, times
-  five, is the quote; a token fee is spec work with a label.
-- Credited against the first invoice if the agency wins; kept if not.
+- A pitch fee stated up front, covering the work asked. The sheet's
+  lines, times five, are the quote; a token fee is spec work with a label.
+- Paid in advance and kept; a later project is a separate sheet x 5.
 - The work stays the agency's property until paid; on payment the
   buyer receives a licence for the work as shown, not the thinking.
 - No more than three routes, no scripts or storyboards beyond the

@@ -26,7 +26,10 @@ passes or fails on evidence.
   voice names the voice asset.
 - [ ] `accept` has at least three rows, each checkable by looking or
   listening, covering the brief, a truth, a fault and the fit.
-- [ ] `attempts` is 1 or 2, and 2 only with a reason.
+- [ ] `attempts` is 1 or 2, and 2 only with a reason; where a rate is
+  stated, 1 / p is 2 or less, or the asset is marked not ready.
+- [ ] Every row that shows a person has a consent or clearance id in its
+  consent id column.
 
 ## The whole
 

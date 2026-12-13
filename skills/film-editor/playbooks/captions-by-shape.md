@@ -52,6 +52,17 @@ language without touching picture.
 6. Check shaping in a render of each shape (below), then the checklist
    [caption check](../checklists/caption-check.md).
 
+7. Before the caption layer is handed on: run
+    [caption check](../checklists/caption-check.md) items 11 to 14 and 22.
+    Spell the automated render check out: render each Arabic line; OCR
+    round trip against the approved string; Gemini read-back of the
+    render; attested-usage sheet. A mismatch is a fail, never "a person
+    looked".
+    - Digits: one digit family per film; Arabic number runs isolated; no
+      figure changed from the approved copy.
+    - A caption adds no claim the claims log lacks and no word of
+      compliance, certification or approval.
+
 ## Worked case: window against need (fictional spot)
 
 Window for an event in the locked cut: 48 frames at 24 fps. English line

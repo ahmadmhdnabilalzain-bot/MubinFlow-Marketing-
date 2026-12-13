@@ -70,5 +70,5 @@ See also the file on offer timing, upgrades and live pricing:
 - A guarantee the operations team cannot meet.
 - Testing price on tiny traffic.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

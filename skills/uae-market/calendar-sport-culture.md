@@ -2,8 +2,8 @@
 
 Verified: 2026-12-06
 
-Read when a plan needs sport, culture, food, Gulf national days or
-community seasons beside the national calendar. Dates here come from
+Read when a plan needs sport, culture, food or community seasons
+beside the national calendar. Dates here come from
 the organiser's own page or a church calendar, read on the date
 above. A moment without such a page is under "To confirm" and has no
 date: do not put it in a plan as a date.
@@ -72,7 +72,7 @@ date: do not put it in a plan as a date.
   estimate and not read from any source. The retail calendar says
   "last week of January" [S17]. Confirmed by the moon-sighting
   committee's start of Shaaban and Ramadan. Never state one day.
-- Matters to: Emirati and Gulf families, sweets, gifting, retail,
+- Matters to: Emirati families, sweets, gifting, retail,
   kids' brands, supermarkets [judgment]. Opens the Ramadan content
   run.
 - Plan 3 to 4 weeks ahead; keep creative date-free ("tonight" is
@@ -109,8 +109,8 @@ For each: who announces; what to do now.
   Holi, Vaisakhi, Lunar New Year beyond the Dubai listing): no source
   read. Ask the client which community and use that community's own
   calendar.
-- Dubai Fashion Week, Dubai Food Festival, Gulf football and cricket
-  tournaments: not found by the scout; not added.
+- Dubai Fashion Week, Dubai Food Festival, football and cricket
+  tournaments in the UAE: not found by the scout; not added.
 
 ## What a planner does with this file
 
@@ -125,5 +125,5 @@ For each: who announces; what to do now.
    say what the source says and send the check to `compliance`; no
    rule is stated as settled here.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -13,7 +13,7 @@ Read on to the end.
 1. **Do not use the shared login.** Do not open, copy or store the
    document. A login used by a team hides who changed what and leaves
    unknown people inside the account; use named users and delegation
-   instead [S18]. Tell the client the same day, in one sentence, and give
+   instead [judgment]. Tell the client the same day, in one sentence, and give
    the sharing steps from [platform access models](
    ../frameworks/platform-access-models.md). Done when the client has the
    steps and an `Exceptions` row reads "offered, declined, platform route
@@ -37,7 +37,8 @@ Read on to the end.
       end dates and the payment method in use. Done when it is dated.
    b. The client's admin adds its own payment method to each ad account
       and sets it as primary [S58].
-   c. Only then is the old agency's card removed; an account keeps a
+   c. Only then, and after the cycle in (f), is the old agency's card
+      removed; an account keeps a
       primary payment method, and a card can go only while another is
       linked [S57].
    d. Write the cut-off date: spend charged to the old card before it,
@@ -47,12 +48,24 @@ Read on to the end.
       manager account, ask the client to request its release, or open an
       account of its own and rebuild. Check the platform's help page that
       day for the route it allows; menu names move [unverified].
+   f. Rollback: before the old method is removed, write what undoes the
+      switch (re-add the old method, restore the budget caps), who does
+      it and in how many hours. Keep the old method until one full
+      billing cycle shows the client's method charged [judgment].
+   g. Ask the former agency for a written hand-over note: accounts,
+      budgets, end dates, payment methods, open invoices.
+   h. Check for unpaid former-agency invoices on the account: an unpaid
+      balance can suspend delivery [unverified]. The client settles it
+      before the old method is removed.
 6. **Close the credential risk.** The client changes every password that
    was in the shared document, deletes it, and turns on two-factor
    sign-in. Log the event without the credential.
 7. **Hand off.** The analyst gets the baseline snapshot dates; the PPC
    specialist gets the dated campaign list; the account manager gets the
    `access-checklist` for sign-off.
+
+If the client is dismissing the old agency, follow
+[remove a former agency](remove-a-former-agency.md) for every path.
 
 ## Decision points
 
@@ -70,15 +83,31 @@ Read on to the end.
   out. Detect: no verified login line in the log.
 - Taking the card off first. Detect: only one method on the payment list.
 - A baseline taken from the old agency's say-so. Detect: no dated export.
+- Switching with no way back. Detect: no rollback line, owner or hours.
+- An unpaid old invoice suspends the account after the card goes.
+  Detect: no invoice check in the log.
 
 ## Quality gate
 
 Each asset has an owner of record; named users only; the client's card is
 primary before the old card goes; the cut-off is written; the client's
-month-end choice is on file.
+month-end choice is on file; the rollback and the hand-over note are on
+file; open invoices are checked.
+
+## Worked case: Najm Dental Supplies
+
+Invented. One live campaign, AED 150 a day, paid by the old agency's
+card; the old agency's last invoice (AED 1,800) is open. Day 0: list
+the campaign and its caps (step 5a). Day 0: the client adds its own
+card and sets it primary (5b). Day 0: ask for the hand-over note and
+check invoices (5g, 5h): the client pays the AED 1,800 on day 1.
+Rollback written (5f): re-add the old card and restore the AED 150
+cap, the client's admin, within 4 hours. The old card stays on until
+the next full billing cycle shows the client's card charged; only
+then is it removed (5c). Ads never paused.
 
 Next step: send the sharing steps today; chase on day 3; the account
 manager signs the checklist when every row shows verified.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

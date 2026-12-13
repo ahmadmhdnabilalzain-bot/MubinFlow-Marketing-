@@ -312,14 +312,6 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: origin and critique of AIDA
-## S41
-- title: Digital Fairness Act impact assessment
-- publisher: European Commission
-- url: https://commission.europa.eu/document/download/59e648ac-aa19-489d-a3a7-0e8a5ded6d91_en
-- published: 2026-11-11
-- retrieved: 2026-12-06
-- tier: P
-- supports: dark pattern prevalence study cited
 ## S42
 - title: How online reviews influence sales
 - publisher: Spiegel Research Center, Northwestern

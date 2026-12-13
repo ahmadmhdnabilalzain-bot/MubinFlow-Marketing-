@@ -53,7 +53,7 @@ March, 18:00."
   Electronic documents and signatures have legal recognition in the UAE, but the
   strength of a casual message as proof is uncertain; for contracts, fees and
   change orders use email or a signature tool [S34]. Guidance for marketers, not
-  legal advice; confirm with the regulator or counsel before acting.
+  legal advice; check the primary source and note the date read before acting.
 - Never go live on an unlogged approval.
 - If an approver changes their mind after approving, log it as a new change
   request with its price and date.

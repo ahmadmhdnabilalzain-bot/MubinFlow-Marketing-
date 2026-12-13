@@ -97,5 +97,5 @@ A target needing more than three times the budget fails the
 [qualification](pitch-qualification.md) gate. The next step is the
 test that confirms the weakest input, with an owner and a date.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

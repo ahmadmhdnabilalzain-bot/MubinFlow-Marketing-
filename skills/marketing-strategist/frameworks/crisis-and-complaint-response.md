@@ -105,8 +105,8 @@ apply to any statement that promises or praises a treatment [S78]).
 
 Holding statement, about 40 words in each language, for the client's
 approval. Placeholders in brackets. The Arabic is UAE-neutral, light
-register, and is checked by automated readers; the client's approver
-must also be a native reader before release.
+register, and is checked by machine and the model reader panel; no
+native reader is waited for, and none is claimed (4er).
 
 English: "We have seen your post and we take it seriously. Our
 [medical director] is reviewing the case now and we have reached out to

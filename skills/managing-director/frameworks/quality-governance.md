@@ -46,8 +46,9 @@ The Account Manager produces it; you sign it off when it changes scope,
 price or dates. Pass only if all hold:
 - the new price is a new cost sheet times five, and is not matched to a
   competitor's quote;
-- extra work is counted (deliverables, rounds) and priced at the rate
-  card, or the scope is cut to keep the fee;
+- extra work is counted (deliverables, rounds) and a change order
+  (a new sheet, sheet x 5, paid first), or the scope is cut to keep
+  the fee;
 - media stays off the fee line and with the client;
 - the dates move with the scope, and Operations confirms capacity;
 - the liability cap and terms are unchanged, or counsel has seen the
@@ -64,7 +65,7 @@ Return with one Open items row per defect. [judgment]
 3. **Risk gate**: legal, platform-policy, brand and data risks are
    listed with an owner. Fail: add them; do not approve around them.
 4. **Economics gate**: forecast results and cost give the client a
-   believable payback and the agency its floor margin.
+   believable payback and the agency its delivery-margin test.
 
 ## How to review a major strategy fast
 
@@ -99,5 +100,5 @@ unclear briefs before it points to weak producers. [judgment]
 - Late gates: review happens after the client has seen a draft. Detect
   by comparing the client-visible date with the sign-off date.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

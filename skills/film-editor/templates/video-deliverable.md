@@ -67,6 +67,8 @@ the action. Result is one of pass, fail, not checked, viewer confirmed,
 held for machine check, automated check, not applicable. Evidence is a
 timecode, a measured value, a frame id or a file name; for not checked it
 names the missing input, for not applicable the reason.
+`viewer confirmed` means `viewer-frames` (automated) reported it with
+frame ids; no person is asked.
 
 ## Maker's scores
 The scoring sheet of the video-editing pack, scored by the maker. The

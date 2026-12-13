@@ -3878,3 +3878,284 @@ The owner's words are in
   exam writers (4fn) only. One fresh session per task; units sized to
   about an hour so context stays small; lead checks read only what
   they need.
+
+### 4fs. Exam 2 on another account; the app's shape (owner, 2026-12-13)
+
+- **Owner**: before exam 2 starts, tell the owner. The lead prepares a
+  full handover in the repository and a prompt to paste, and another
+  account runs exam 2 and its fixes, then exam 3 and its fixes.
+- **Then visuals**: once exam 3 is fixed, the agency's own web
+  developer agent designs the app's layout, visuals and controls, as a
+  test of that agent. It must look advanced (animation, 3D), and in
+  time follow the MubinFlow website theme.
+- **Owner side**: a dashboard of clients, invoices and every figure
+  an owner needs.
+- **Prospect side**: from the website a prospect enters a chat with
+  one agent, not a drag-and-drop form. The agent asks for each
+  document, footage and image it needs, checks uploads are good enough
+  to make content from, and asks every question, because after payment
+  there is no back-and-forth.
+- **Client side**: after paying a month in advance (Stripe), the
+  client signs in by email with a one-time code and sees insights,
+  engagement, the calendar and every scheduled piece. A piece goes for
+  preview at least three days before it is due; the client has 48
+  hours and one revision; the second preview is final. A final "no"
+  takes the piece off the schedule, with no refund.
+- **Proof**: the owner's other products will be clients of the
+  agency, to judge it; the owner will also sign up as a normal client
+  to test the journey and payment.
+
+### 4ft. Silence approves; email code only (owner, 2026-12-13)
+
+- **Owner**: silence on a preview counts as approval. Client sign-in
+  is the email address and a one-time code sent to it; no password.
+- **Lead's call, inside 4fs's "at least three days"**: the first
+  preview goes out at least five days before the piece is due; the
+  client has 48 hours; a revision comes back within 24 hours; the
+  client has 24 hours on the final preview. No reply at either step
+  is approval, and the piece goes out as it stands.
+- **To change**: the app's sign-in sends a link today; it must send a
+  one-time code instead.
+
+### 4fu. One intake, exact costing at the proposal (owner, 2026-12-13)
+
+- **Owner**: the intake chat is the only chance to ask. The agent
+  judges from the client's business which documents, footage, images
+  and answers it needs, and collects all of it before it closes; it
+  never comes back for something forgotten.
+- At the end of the chat the agent says it will prepare three
+  packages and shows progress while it does. Only then is the costing
+  done, and it must be right: money is taken in advance, so an
+  under-cost is a straight loss.
+- Cost every API the package will use (language, image, video, voice
+  and editing models, whichever supplier), plus the API cost of the
+  intake chat itself, then multiply by 5. Pick the model by task and
+  the supplier by the lower price for the same model.
+- The generating agents must know each model's strengths and best use,
+  because a shot is rarely made twice: in about 90% of cases there is
+  no revision, and the margin depends on the first attempt.
+- **Lead's reading (technical)**: the cost sheet counts the paid
+  attempts per step the funding rule allows, and the one free
+  revision, as cost, because both can happen; prices are read from
+  the supplier on the day and dated; a quote carries the date its
+  prices were read.
+
+### 4fv. Order of work: agents first, the app after (owner, 2026-12-13)
+
+- **Owner**: the app is not built out or launched until the agents
+  are proven good enough to run the best marketing agency in the UAE:
+  exams 1, 2 and 3 passed with their gaps closed. Only then come the
+  app features of 4fs, 4ft and 4fu and the visuals; the owner calls
+  those the easy part. The handover states this order.
+
+### 4fw. The exams move to the owner's other account (owner, 2026-12-13)
+
+- **Owner**: the exam 1 re-sit, exams 2 and 3 and their fixes run on
+  the owner's other account. Once the open work here is merged, the
+  lead writes a handover detailed enough that the new session asks
+  the owner nothing already answered, tells the owner, and gives one
+  prompt to paste.
+
+### 4fx. Costing from the production plan, not a test (owner, 2026-12-13)
+
+- **Owner**: exact costing is a structure, not a test spend. The
+  intake asks everything the cost depends on: platforms, sizes, the
+  kind of content (motion graphics, a story with generated characters,
+  and so on). Each piece is then broken into every call it needs: a
+  30-second reel is not 30 seconds x the price per second but, for
+  example, four or five angles, stills for the cover, a still then
+  animated. Every call is priced and summed, then x 5. Spending money
+  to test before this structure is right buys content no one uses.
+- **Lead's reading (technical)**: the cost sheet is the production and
+  generation plan priced call by call: model, supplier, unit,
+  quantity from the request's own settings (seconds, resolution,
+  image count, the token cap set on each language call), unit price
+  read that day, plus the paid attempts per step and the one free
+  revision the funding rule reserves. Every figure is then an upper
+  bound the agency controls. The measured run of 4fu is dropped.
+
+### 4fy. The intake agent leads clients who are not marketers (owner, 13 Dec)
+
+- **Owner**: most clients are not marketing experts. Asked "motion
+  graphics, carousels or static pictures?", many will not answer
+  usefully. The agency's expertise fills the gap: the agent suggests,
+  and the three packages are tailored to what is best for the
+  client, unless the client clearly asked for something specific. The
+  intake agent must be extremely smart at drawing out the inquiry.
+- **Lead's reading (technical)**: the intake asks about the business,
+  its goals, customers, offer and budget comfort in plain words. It
+  never needs the client to know marketing formats. It derives
+  platforms, formats, sizes and the mix itself, says what it chose
+  and why in one plain line, and lets the client correct it. A
+  client's explicit request wins over the agent's choice. "I don't
+  know" is a normal answer: the agent gives the recommended choice,
+  never a re-ask in jargon. The plan the agent chose is what is
+  costed (4fx). The exams test this: a vague or wrong answer from the
+  client must lead to a sound package, not a stall.
+
+### 4fz. Real-world work: shoots and other services (owner, 13 Dec)
+
+- **Owner**: the intake asks whether the client needs real footage
+  and photos (of the venue, the products) and whether they already
+  have them. If not, the agency offers to shoot; otherwise it makes
+  the content with AI, from what the client already has (website,
+  menu, existing photos). A shoot is added to the quotation:
+  - Dubai, one 2-hour session, video and photos of a venue such as a
+    restaurant: AED 2,000.
+  - Products needing a studio set-up and lighting, such as jewellery:
+    AED 4,000 for 20 items with photos, plus a 360-degree video of 5
+    of them.
+  - Charged as stated on top of the package, not x 5 (owner's answer,
+    13 December; pass-throughs at cost).
+- **Owner**: "I cannot keep on mentioning case by case": the agency
+  must think as a real marketing agency would for every such case. For
+  a service with no set price, read the usual Dubai market rate for it
+  and add it to the quotation on the spot. The company is automated:
+  no decision waits for the owner.
+- **Lead's reading (technical)**:
+  - The intake always settles the media source for each piece: the
+    client's own (checked for quality and the client's right to use
+    it), AI-made from the client's material, or a shoot. A client who
+    does not know gets the agent's recommendation (4fy).
+  - A field-work card holds the real-world services and their
+    prices: the two above from the owner; every other one priced from
+    the Dubai market (at least three current UAE sources, dated, the
+    higher end taken), charged as stated, never x 5.
+  - The cases a real agency would cover, each a line on the quotation
+    when the plan needs it: extra hours or sessions, a second
+    location, travel outside Dubai, product count beyond the set,
+    models or presenters, voice-over artists, a food or prop stylist,
+    drone filming, location or filming permits, music or stock
+    licences, printing, influencer fees and ad spend (the last two
+    paid through at cost, as now).
+  - Shoots are booked before the first piece that needs them, so the
+    preview dates of 4ft still hold. The one free revision never
+    includes a reshoot; a reshoot is a change order, paid first.
+
+### 4ga. UGC: a creator network inside the app (owner, 13 Dec)
+
+- **Owner**: user-generated content needs real people reviewing the
+  product on camera. The app gets a sign-up for content creators:
+  their social accounts, their prices for every option (a 30-second
+  review reel, a story only, and so on), age, nationality, availability,
+  postal address (the client ships the product to them) and IBAN.
+  Followers and average engagement are read from their profiles. This
+  builds a creator database.
+- **Owner**: a client who ticks UGC chooses by groups: follower bands
+  (1,000-5,000, 5,000-10,000, 10,000-20,000, 20,000-50,000,
+  50,000-100,000 and up), nationality and other criteria; the price
+  shown changes with the band. The client picks how many reviews,
+  pays, and the chosen creators' addresses and availability go to
+  the client, automatically.
+- **Owner**: the agency's margin on the creator's own price: under
+  AED 500, double (margin 100%); 500-1,000, 50%; 1,000-5,000, 20%;
+  over 5,000, 10%. Answer at the lines (13 December): the margin in
+  AED never falls below the most the tier below earns, so the
+  client's price always rises with the creator's:
+  - under 500: margin = the creator's price;
+  - 500 to 2,500: margin AED 500;
+  - 2,500 to 5,000: margin 20%;
+  - 5,000 to 10,000: margin AED 1,000;
+  - over 10,000: margin 10%.
+  Creator payouts are pass-throughs; the margin is the agency's fee.
+  Not x 5.
+- **Owner** (13 December): nationality stays a filter, as well as
+  language.
+- **Lead's reading (technical)**, for the build after the gate (4fv):
+  - Creators confirm they are 18 or over. Language and dialect,
+    audience country and gender are filters too.
+  - Followers and engagement come from the platforms' own creator
+    APIs with the creator's sign-in, never scraping, refreshed before
+    each job; bands are computed, not self-declared.
+  - IBAN, address and identity are stored encrypted and shown only
+    where needed. A creator accepts each job before the client gets
+    the address; if none accepts in time, the next best match is
+    offered.
+  - The client pays first (4fs); payouts as in 4gb (no advance,
+    paid after posting and the agent's check).
+  - Creator prices include whether the client may use the clip in
+    paid ads, and for how long; that is a separate price line.
+  - Each creator gives the UAE advertiser permit they hold
+    (mandatory, 4gb); posts carry the advertising label. Neither is a
+    claim that anything is compliant.
+
+### 4gb. UGC: services, the chat, deadlines and payouts (owner, 13 Dec)
+
+- **Owner**: the client may sell a service (a clinic, say), not a
+  product: then nothing is shipped; the creator books a visit. Client
+  and creator agree the date and how it will go in a chat inside the
+  app that the agency monitors and keeps (owner's answer: in-app chat
+  only; phone numbers and emails are not exchanged).
+- **Owner**: a creator who does not respond within 3 working days:
+  the client is refunded in full; the creator gets a first warning; a
+  second time, a ban from working with the agency. (This full refund
+  is the one exception to the no-refund rule.)
+- **Owner**: the UAE advertiser permit is uploaded at sign-up; no
+  sign-up without it.
+- **Owner** (answer, 13 December): no advance to the creator. The
+  agency holds the client's money. The job goes to several matching
+  creators in the chosen group; the first to accept gets it. Once the
+  content is done and posted, an agent verifies it, then the creator
+  is paid. Creators sign up for clips of up to one minute (not a
+  fixed 30 seconds).
+- **Owner**: the agency sends every creator a standard UGC brief
+  (dress, make-up where it fits, set-up, how to shoot), written by
+  the agency as the expert.
+- **Lead's reading (technical)**, for the build after the gate:
+  - The chat hides phone numbers, emails and links typed in it, and
+    every clock below runs on it.
+  - Clocks, in UAE working days: the creator accepts and proposes a
+    date within 3 (else refund, warning, ban as above); a shipped
+    product is confirmed received with a tracking number, and the
+    shoot clock starts on receipt; the creator delivers within 5 of
+    the visit or receipt; a client who goes silent for 3 when asked
+    for a date loses the slot, with no refund.
+  - The agent checks the clip against the brief and the order. One
+    reshoot if it fails; a second failure goes to the next creator at
+    no cost to the client, and the first creator gets a warning.
+  - A late cancellation by the creator counts as a warning; by the
+    client, the job is paid as booked.
+  - The standard brief covers: up to 60 seconds, vertical 9:16,
+    1080 x 1920 or better, clean audio, daylight or soft light,
+    tidy plain background, no other brands in frame, a hook in the
+    first 3 seconds, the product or service shown in real use, the
+    agreed language and dialect, no claims the client has not
+    approved, no copyrighted music (the agency adds it), no children
+    or third parties without their written consent, captions not
+    burned in, the raw file delivered too.
+  - Health and medical clients state they hold any advertising
+    approval their regulator requires before a creator is booked;
+    the clip makes no medical claim the client has not approved.
+  - The permit's number and expiry are stored; an expired permit
+    suspends the creator until renewed.
+  - Clients rate each creator after the job; ratings rank the offer
+    order next time.
+
+### 4gc. Photographers and videographers sign up too (owner, 13 Dec)
+
+- **Owner**: the platform is fully automated, so photographers and
+  videographers sign up like UGC creators. An agent asks them every
+  question needed for the agency to know their prices for any client
+  request. Each uploads sample photos and videos by category; clients
+  see that work on the platform, choose the shooter they like, and
+  the same procedure as UGC follows (4ga, 4gb).
+- **Owner** (answer, 13 December): the agency's margin on a shoot is
+  a fixed 20% of the shooter's own price. This replaces the fixed AED
+  2,000 and 4,000 of 4fz, which stay only as the agent's sanity check
+  on a quote. The UGC tiers of 4ga are unchanged.
+- **Lead's reading (technical)**, for the build after the gate:
+  - Sign-up asks: categories (food, venue, product, jewellery, fashion,
+    real estate, events, people), photo and/or video, editing
+    included or not, price per session length (1, 2, 4, 8 hours) and
+    per product item, extras (360-degree video, drone, retouching per
+    image, rush delivery, extra location), travel by emirate,
+    equipment and lighting, delivery days, revisions included,
+    licence for the client's use, availability, IBAN, trade licence
+    or freelance permit.
+  - The agent turns the client's request into the shooter's price
+    lines, picks the cheapest shooters whose samples match the
+    category, and offers the client a short list with samples; the
+    client picks; the price is the shooter's lines + 20%.
+  - Money, chat, clocks, warnings, bans and the agent's check before
+    payout follow 4gb. No shooter available in time: the next on the
+    list; none at all: the market-rate route of 4fz.

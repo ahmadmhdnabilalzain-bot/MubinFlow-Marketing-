@@ -13,6 +13,8 @@ on what is on the screen or in the log.
       any other comment.
 - [ ] The language matches the person's; Arabic has been read by the
       Arabic Editor or is a line already approved.
+- [ ] Address form follows the person's own words (adjective, verb
+      ending, self-reference); else neutral plural; never the handle.
 - [ ] Every fact is on a dated FAQ line less than 90 days old, or the
       client contact confirmed it in the thread.
 - [ ] No promise, refund, price, discount or time that the client contact

@@ -53,17 +53,30 @@ the delivery spec. Loudness and caption figures are not here: read
      file format: picture, words and sound content are unchanged. The
      picture approval, the script approval and the plan sign-off
      stand. The file is new: new version, new checksum, a changelog
-     line, and the person who released the old file releases the new
-     one.
+     line. The approval log shows the approver; re-approval is
+     requested by message and the file waits only on a recorded reply.
    - A mix change that alters balance audibly (a voice lost under
-     music), new music or a changed read: re-ask whoever approved the
-     sound, and re-run the music clearance record.
+     music), new music or a changed read: request re-approval of the
+     sound from the approver in the log by message (never "listen
+     again" to a person), and re-run the music clearance record.
    - Any picture or word change: client approval and, for a claim,
      legal again.
 8. Inform every approver in one message, whether or not they re-sign:
    what was bounced, what changed, what did not. Done when the log
    shows each approver informed and each re-approval requested.
-9. Measure the fix before resubmitting: re-measure the export, then the
+9. Pilot first (many versions, a late error). Stop uploads now and
+   tell the client now, in one message. Confirm the error by an
+   automated check. Fix one version end to end through the full chain
+   (export, measure, upload check); only when the pilot passes does the
+   fan-out start. Pipelined arithmetic (fictional, 12 versions, 20 min
+   per version through the chain, 2 h to the deadline): serial is 240
+   min and misses it; pipelined, the pilot takes 20 min, then export,
+   measure and upload overlap across versions at about 8 min each:
+   20 + 11 x 8 = 108 min, float 12 min (10 per cent): fragile, so name
+   the first versions to drop. What cannot be re-checked in the window
+   (a cinema package) is recalled, not shipped. No step waits for a
+   person: the check is automated and the log is the record.
+10. Measure the fix before resubmitting: re-measure the export, then the
    delivered file after upload, because an export step can move
    loudness.
 

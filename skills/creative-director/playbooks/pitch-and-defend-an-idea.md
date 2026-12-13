@@ -134,14 +134,16 @@ as a range tied to scope and to what the client gets to keep.
 
 1. **Separate fee from production.** Fee: the thinking, the direction,
    rounds of review. Production: shoot, talent, music, editing, media
-   assets. Production is a pass-through with a stated margin or fee,
-   never hidden in the idea fee. Done when the proposal shows both
+   assets. Production lines enter the cost sheet; the price is the
+   sheet x 5 with no separate margin and no discount (4ch). Done when
+   the proposal shows both
    ([production budgets](../frameworks/production-budgets.md)).
 2. **Price by scope, not by hour alone.** Build the estimate from the
    steps (brief, routes, development, kit, review rounds), with hours
-   for control, and state the rounds included. A third round is a
-   change order (`change-order`). Done when the rounds are in the
-   proposal.
+   for control, and state the rounds included. One free revision with
+   clear feedback is included; a rework or new direction is a change
+   order, paid first (4ea) (`change-order`). Done when the rounds are
+   in the proposal.
 3. **Price the rights.** Usage, territory, term, platforms and
    exclusivity are priced lines; buyouts cost more than licences.
 4. **Price the kit and the variants** as a system: the first build is

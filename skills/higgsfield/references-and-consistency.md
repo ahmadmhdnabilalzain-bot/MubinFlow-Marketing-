@@ -76,8 +76,8 @@ any film shot uses it. Alternative for a trained face: Soul with the
 Any person's likeness in a reference needs the person's written
 consent; the Terms put that warranty on the user [S25]. Do not
 reference third-party brand assets without the owner's permission.
-Guidance for marketers, not legal advice; confirm with counsel before
-acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Failure modes
 

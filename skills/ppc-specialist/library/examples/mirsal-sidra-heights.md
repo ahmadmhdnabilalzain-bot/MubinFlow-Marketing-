@@ -1,7 +1,7 @@
 # Example: Sidra Heights launch plan (fictional)
 
 Client: Mirsal Living. Author: `ppc-specialist`. For the performance
-lead. Method: [high-ticket launch](../playbooks/high-ticket-launch.md).
+lead. Method: [high-ticket launch](../../playbooks/high-ticket-launch.md).
 Invented figures; do not reuse them as benchmarks. 280 apartments,
 average AED 1.9m, flight Monday 11 January to 14 March, event Thursday
 28 January, goal 80 SPAs, allowed media AED 19,000 an SPA.

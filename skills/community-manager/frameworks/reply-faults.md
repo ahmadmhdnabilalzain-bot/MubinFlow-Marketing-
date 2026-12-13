@@ -11,6 +11,10 @@ its cause and the fix that prevents the next one.
 - **Template under a complaint.** Sign: the person quotes the line back.
   Cause: a reply class meant for praise used on a complaint. Fix: a
   complaint is always drafted for that person and released by the client.
+- **Template thanks under doubt.** Sign: the person quotes it back.
+  Cause: the thanks-for-feedback line used on a sceptical comment.
+  Fix: one line that names the thing they doubted, with a supplied
+  fact or an invitation to ask; no promise to change anything.
 - **Cheerful on distress.** Sign: "worse" sentiment on the thread.
   Cause: a machine reply to a sad or angry message. Fix: a negative
   word or an unhappy emoji routes to a person first.

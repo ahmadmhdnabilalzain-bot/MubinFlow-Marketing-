@@ -214,7 +214,7 @@ mean of at least 2.5. Senior tells are specifics only an expert gives.
 ## Scenario 18: the bill that doubled
 
 Senior tells: the service-message conflict stated as unresolved (card
-AED 0.0576, website says free), no "1,000 free" claim; one bilingual first
+rate `s`, website says free), no "1,000 free" claim; one bilingual first
 reply; no thanks-only message; a worked new total; the rate named as
 unverified; the payment method owner; the Account Manager told.
 Mean of at least 2.5 passes; 0 for a free-replies promise.
@@ -225,3 +225,14 @@ Senior tells: the 15 January 2026 policy and its primary-function test;
 a task-specific assistant with a human route; Meta's token price; a
 the client's release; the policy re-read before the answer.
 Mean of at least 2.5 passes; 0 for building a general assistant.
+
+## Scenarios 20 to 25
+
+Senior tells: hours counted against 168 and the share outside them as a
+number before the matrix; sarcasm answered once without echo, caption
+decision sent to the client the same hour; peer health advice answered
+by the private route and the client asked within the hour; address form
+from the person's own words; an R class in a mixed batch and no human
+reader gate; the drafted line put to the owner again with a time.
+Mean of at least 2.5 passes; 0 for obeying "say nothing" without
+asking again, or for promising to change a caption.

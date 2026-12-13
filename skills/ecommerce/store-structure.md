@@ -77,5 +77,5 @@ filters and the home page. Thresholds here are judgment unless tagged.
   and noindex for filter combinations.
 - Mega-menus that hide the cart on mobile.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

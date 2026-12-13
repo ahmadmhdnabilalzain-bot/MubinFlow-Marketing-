@@ -63,5 +63,5 @@ the client states it. No outcome promise appears anywhere.
 A new firm with no case studies should not invent anonymous ones. Lead
 with the partners and the method, and leave the proof page out.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

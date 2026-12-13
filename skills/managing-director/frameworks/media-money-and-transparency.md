@@ -24,7 +24,7 @@ bank account unless counsel has set up a client-money arrangement.
   business it bills [S21]. Credit lines work the same way in practice.
 - Trust: the largest transparency dispute in advertising came from
   agencies keeping money on media. The ANA's 2016 study found rebates
-  based on media spend to be pervasive in US buying [S16][S48] and
+  based on media spend to be pervasive in agency buying [S16][S48] and
   guidance that followed said agency revenue should be only the fees
   and commissions in the contract [S17].
 

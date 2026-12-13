@@ -71,7 +71,8 @@ Dates and detail come from [uae-market](../uae-market/SKILL.md)
 - Ramadan: lanterns (fanous), crescent, warm dark blues, greens and
   gold; iftar and suhoor scenes; evening-first imagery; calmer
   motion; avoid showing eating and drinking in public daytime scenes.
-  Messages shift to generosity, family and reflection.
+  Messages shift to generosity, family and reflection. Offer windows
+  and delivery dates are checked against it.
 - Eid: bright, celebratory, new clothes, gifting; gold and bright
   accents; gift imagery before Eid.
 - National Day (Eid Al Etihad, 2 and 3 December; the break can run
@@ -108,5 +109,5 @@ Dates and detail come from [uae-market](../uae-market/SKILL.md)
   and, as the pack has no checker for them, are not offered; say so
   rather than guess [judgment].
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

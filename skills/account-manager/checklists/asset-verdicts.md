@@ -44,6 +44,12 @@ decide whether the file shows it was cleared.
   is an advertisement when it carries a claim for sale.
 - **Automated replies** (a booking message): live once the Arabic is
   checked by automated readers and the text states no claim.
+- [!] **A line the client disputes**: no person is offered as a reader;
+  route it through the arabic-editor review, the attested-usage sheet and
+  the machine checks, state the limit ("checked by automated readers; no
+  person has read it") and write the rule first. See
+  [bilingual memo](../frameworks/bilingual-memo.md), "A line the client
+  disputes".
 - **Second emirate or authority**: the stricter rule applies to
   shared content until the officer confirms the route in writing; ask
   that question by email, not by phone.

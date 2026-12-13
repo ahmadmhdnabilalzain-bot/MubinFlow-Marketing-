@@ -33,6 +33,24 @@ sheet, `compliance` (`outdoor-and-site-permits.md`).
    [judgment]. In the case, staff touch script, storyboard, shoot, edit
    and delivery work; none of the waits move. Done when the new length
    is recalculated, not assumed.
+3b. Fit the hours. (1) Productive hours available = working days x
+   productive hours per day [judgment] minus fixed approval days. (2)
+   Serial hours. (3) Hours after overlap. (4) The gap: hours after
+   overlap minus hours available. (5) Split only the shareable work
+   (checks, packaging, versions) across named people and re-total;
+   each person added costs a handover [judgment]. (6) The result is a
+   number that fits, with its float (available minus needed, over
+   available). Float under 10 per cent [judgment] is fragile: name the
+   first thing to drop (the drop order). Waits never shrink. Worked
+   case (Kanz Oud, fictional): 10 versions in 6 working days at 6
+   productive hours is 36 available; serial work is 52 h; overlap
+   (QC while the grade renders, packaging while QC runs) takes it to
+   42 h; the gap is 6 h. Export, loudness check and packaging of the
+   10 versions (14 h) split between two named people: 14 becomes 8
+   plus a 1 h handover, so 42 - 14 + 9 = 37 h. Still 1 h over, so drop
+   the two lowest-value versions first: 29 h, float 7 h (19 per cent),
+   fits. Done when the answer is hours that fit, the float and the
+   drop order.
 4. Overlap what does not depend: start the permit application as soon
    as the shot list and locations are fixed, not after client approval
    of the cut; write the legal pre-read while the edit runs; QC while
@@ -43,7 +61,10 @@ sheet, `compliance` (`outdoor-and-site-permits.md`).
    five working days if the authority's time was not read (the compliance
    file says Dubai and Abu Dhabi times were not read) minus the days to
    prepare the application. Never promise a date before the permit is
-   held. Done when the earliest shoot date is a date, not a hope.
+   held. A fixer's "it is fine" is not a source: cite the authority's
+   lead time. Done when the earliest shoot date is a date, not a hope,
+   and the answer ends with two lines: apply by <date> and fallback
+   <route> ready by <date>.
 6. Decide, in this order: (a) move the date to the earliest feasible
    date; (b) change the route for the blocked shot: generate it, film it
    without the drone, or film on private ground where the owner's
@@ -51,6 +72,11 @@ sheet, `compliance` (`outdoor-and-site-permits.md`).
    Staff is never the answer to a wait.
 
 ## Decision points
+
+- Working days left are less than the lead time plus the five-day
+  margin: build the fallback in parallel from day one (generate the
+  plate, private ground with written owner consent, or drop the shot),
+  not after a refusal. Apply on the same day.
 
 - Earliest feasible date within one working day of the ask: accept with
   a named risk; otherwise tell the client today, with options (a) to
@@ -61,6 +87,16 @@ sheet, `compliance` (`outdoor-and-site-permits.md`).
 - Two producers asked for: say what they can share (prep, call sheets,
   delivery versions) and what they cannot (the waits), with the new
   length computed.
+
+## Worked case: a rooftop shot (fictional)
+
+Dune Ridge Realty wants a rooftop shot in 15 working days; the permit
+window is 15 working days plus the five-day margin, and a fixer says it
+is fine. Margin is gone, so: apply by today (day 1); fallback is a
+generated rooftop plate from a greybox reference, ready by day 6, built
+in parallel. If the permit arrives by day 15 the filmed shot replaces
+the plate; if not, the plate stands. The fixer's claim is logged, not
+relied on.
 
 ## Output
 

@@ -8,6 +8,9 @@ load report shows a person above 80 per cent.
 entries, calendar and leave, run logs, resource list with roles and
 rates, UAE calendar.
 
+Price is the cost sheet x 5 (4ch). Hours are a delivery plan and a burn
+measure only; they never set or discount a price.
+
 **Output:** a capacity table for the next four to eight weeks in the
 `ops-review`, and an allocation note to the project manager.
 
@@ -66,6 +69,56 @@ start date. Do not accept the account and hope.
 - A person's load looks low but their queue is long: investigate
   batching or interruptions.
 - Leave: approved leave is never reassigned work "just this once".
+- Demand above capacity: see the next section. Over 100 per cent the
+  queue does not settle.
+
+## Demand above capacity
+
+Trigger: corrected load (step 3, with the measured overrun ratio) is
+over 100 per cent in any week or over the period. Words a client uses:
+"everyone is booked", "we are at full load". Do not use the
+stable-queue estimate `rho / (1 - rho)` here: it is for a queue that
+settles, and above 100 per cent none does. Every period the backlog
+grows and the wait has no upper limit.
+
+1. Backlog growth per week = weekly demand minus weekly capacity (in
+   hours). Done when the figure is in hours and in items.
+2. Date the last item now queued is touched = backlog divided by
+   weekly capacity, counted from today in working days. An item that
+   arrives later waits longer: the date slips each week by growth
+   divided by capacity. Done when the date is on the calendar (UAE
+   working week, Ramadan hours, Eid).
+3. Say the new date to the account manager the same day. The account
+   manager tells the client; operations never does. Do not wait for
+   the next review.
+4. Then choose one option and cost it in days and AED: cut scope,
+   move work, or add capacity. Added work for a client is priced by a
+   new cost sheet x 5 (4ch); no discount. The Managing Director
+   decides spend.
+5. Re-run the table after the change. Done when corrected load is at or
+   under 80 per cent, or the residual red has a named decider.
+
+Worked case (invented numbers). A team has 100 available hours a
+week. Estimates for the next four weeks sum to 96 hours a week; the
+last six like jobs ran 312 hours against 240 estimated, a ratio of
+1.30. Corrected demand is `96 x 1.30 = 124.8`, about 125 hours: 125
+per cent of capacity. The estimate alone (96 per cent) hid it.
+
+- Growth: `125 - 100 = 25` hours a week, about 4 more items of 6
+  hours each week.
+- Backlog today 150 hours. The last item queued is touched in `150 /
+  100 = 1.5` weeks, about 8 working days; one arriving in week 4 sits
+  behind 250 hours and waits 2.5 weeks. In week 8 the wait is 3.5
+  weeks.
+- Same day: the account manager gets "the last queued item now starts
+  about 8 working days out, and each week of delay moves it back about
+  a day and a quarter".
+- Option costed: move 25 hours a week to an approved freelancer at a
+  cost of AED 150 an hour, AED 3,750 a week, start in three working
+  days after the Managing Director signs; review adds about 4 hours a
+  week for the lead (15 per cent). Cutting scope costs nothing in AED
+  but needs a signed change order.
+
 
 ## Smoothing, worked weekly (never a period average)
 
@@ -94,9 +147,10 @@ person by week, then test the plan against the 80 per cent line.
    a brief), and the gap stays 14.4 because moving does not create
    hours.
 6. **Close the gap.** Use the approved list, the freelancer's free
-   weeks and the rate card. About 15 hours of an approved freelancer at
-   AED 190 is AED 2,850. Add the reviewer's time for that work: 15 per
-   cent, about 2.3 hours back on the lead. Then 101.4 - 15 + 2.3 = 88.7
+   weeks and the supplier's quote. About 15 hours of an approved
+   freelancer at AED 190 is AED 2,850 of cost, not a price. Add the
+   reviewer's time for that work: 15 per cent, about 2.3 hours back on
+   the lead. Then 101.4 - 15 + 2.3 = 88.7
    hours against 87.0: still 1.6 hours, 81.5 per cent. Say the residual
    red, name who decides (the Managing Director) and what is accepted.
 7. **Second person, same test.** A designer with 76 estimated hours x

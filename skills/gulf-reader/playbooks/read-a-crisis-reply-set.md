@@ -11,7 +11,7 @@ the legal position is not yet settled.
 ## Inputs
 
 - The drafted replies, each beside the comment it answers, with the
-  platform, the country if known and the time posted.
+  platform, the speaker's place if known and the time posted.
 - The client's approved statement, if any, and what the client says is
   not yet approved: refund, safety, health, legal, compensation.
 - The sheet's register for social, and the UAE audience.
@@ -36,7 +36,7 @@ the legal position is not yet settled.
    - a **legal line**: admitting fault, denying it, naming a cause,
      a threat of action;
    - a **religious phrase** used as a retort, a hedge or a blessing;
-   - an **origin line**: country, tribe, sect, class or accent used as
+   - an **origin line**: nationality, tribe, sect, class or accent used as
      an insult or a defence.
    Done when each reply carries its flags. A claim the client has not
    approved is `refused-risky`: the reply is held, not edited.
@@ -51,8 +51,8 @@ the legal position is not yet settled.
    sarcasm, no "you should have", no public data (order number, phone,
    address). Done when each reply reads as an apology or a plain fact.
 5. **Test the voice.** One white-dialect voice for the thread; the
-   reply does not copy the commenter's accent (below). A Gulf marker
-   that names one country in a two-country thread is a level 4 finding.
+   reply does not copy the commenter's accent (below). An Emirati
+   marker against a white-dialect sheet is a level 4 finding.
 6. **Write a holding line for each held reply**: no figure, no day, no
    cause, no safety word, nothing the client has not signed. Glossed
    examples, [judgment], never sent without the client's authorised
@@ -78,7 +78,7 @@ the legal position is not yet settled.
 
 Rank each fault on the editor's scale; the first match decides.
 
-- Origin, tribe, sect or country set against another: level 1,
+- Origin, tribe, sect or nationality set against another: level 1,
   `refused-risky`, left out, same-day message.
 - Pious retort at an angry or frightened person: level 1, held.
 - Unapproved promise, safety line or legal line: level 2,
@@ -89,7 +89,7 @@ Rank each fault on the editor's scale; the first match decides.
   hold the reply.
 - Sarcasm or a shrinking word (`الإزعاج`, "bother"): level 4; small
   fix.
-- One country's marker in a two-country thread: level 4; white
+- An Emirati marker against a white-dialect sheet: level 4; white
   dialect.
 - A smoother phrase: level 5; never blocks.
 
@@ -106,7 +106,7 @@ heard". Decline, with reasons:
 - In a recall the reader is afraid or angry; an act reads as
   performance. The word they want is "we are sorry and we are
   looking".
-- One voice for two countries is `ما رأيك` not `وش رايك`: neutral
+- One voice for a mixed thread is `ما رأيك` not `وش رايك`: neutral
   words every reader knows. Echo the reader's own noun (the product,
   the day) and not their accent.
 Say it in one line: "One steady white-dialect voice; the reader hears

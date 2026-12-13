@@ -8,11 +8,11 @@
   "scripts": {
     "lines": "node tools/check-lines.mjs",
     "validate": "node tools/validate-pack.mjs --all",
-    "test": "node --test tools/*.test.mjs",
+    "test": "node --test tools/*.test.mjs skills/*/scripts/*.test.mjs",
     "org": "node tools/check-org.mjs",
     "ext": "node tools/check-external-skills.mjs",
     "typecheck": "pnpm -r --if-present typecheck",
-    "test:ts": "pnpm -r --if-present test",
+    "test:ts": "node tools/test-ts.mjs",
     "gen:org": "node tools/gen-org.mjs",
     "gen:policy": "node tools/gen-policy.mjs",
     "gen:agents": "node --import tsx tools/build-agents.mjs",

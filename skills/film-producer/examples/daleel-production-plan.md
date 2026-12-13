@@ -121,8 +121,9 @@ Mix sheet of c0231, rows M1 to M3.
     the filmed plate. Raise it: add the logo to the end card sooner.
   - platform, 8. Evidence: one 9:16 master, three nested cuts, sizes by
     pointer; first frame has a subject in every cut. Raise it: none.
-  - cost, 7. Evidence: one-off job margin AED 121.80 (42 per cent of
-    AED 290), so each AED 1,000 of production needs about 8 extra jobs.
+  - cost, 7. Evidence: price is the cost sheet x 5, in AED, with no
+    discount and no margin floor; the figure comes from the host's
+    estimate, not from this plan.
     Raise it: get the quote for the filming half day.
   - risk, 7. Evidence: consent, release and a spare filming date listed.
     Raise it: name the fallback if the tenant withdraws.

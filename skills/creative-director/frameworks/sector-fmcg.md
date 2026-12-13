@@ -103,8 +103,8 @@ claims), `consumer-protection.md`, `free-delivery-and-dated-claims.md`,
 Sector facts: industry-playbooks `retail-and-online-stores.md`,
 `food-and-delivery.md` and `sector-benchmarks.md`.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Hand-offs
 

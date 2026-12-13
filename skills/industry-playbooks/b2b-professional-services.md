@@ -198,8 +198,8 @@ economics) [judgment].
 - Partner or creator posts that are paid for or gifted need the
   advertiser permit: file `advertiser-and-creator-permits.md`.
 - Content must carry a date; no promise of a tax result.
-- Guidance for marketers, not legal advice; confirm with the regulator
-  or counsel before acting.
+- Guidance for marketers, not legal advice; check the primary source and note
+  the date read before acting.
 
 ## What a monthly budget buys [judgment]
 

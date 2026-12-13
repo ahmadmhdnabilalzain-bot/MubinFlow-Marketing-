@@ -30,9 +30,10 @@ use them. General facts live in the shared packs: see
   to women-only targeting.
 - Visitors are a separate market: Dubai had 19.59 million
   international overnight visitors in 2025, with December and January
-  the busiest months [S25]. Source regions: Western Europe 21%, GCC 15%,
-  CIS and Eastern Europe 15%, South Asia 15% [S25]. Size resident and
-  visitor demand separately.
+  the busiest months [S25]. Inbound visitor source regions (a UAE
+  market fact, not a brief to sell in those countries): Western
+  Europe 21%, GCC 15%, CIS and Eastern Europe 15%, South Asia 15%
+  [S25]. Size resident and visitor demand separately.
 
 ## Platform mix
 
@@ -115,8 +116,8 @@ pack. What they change for strategy:
 - Tax content must be dated: rates and thresholds change; the
   government pages show their update dates [S18][S19].
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Benchmarks when UAE data is scarce
 
@@ -149,5 +150,5 @@ counsel before acting.
   [S62].
 - Rejected tactics: [named rejections](frameworks/named-rejections.md).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

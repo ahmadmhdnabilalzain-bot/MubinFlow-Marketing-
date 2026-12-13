@@ -64,5 +64,5 @@ planning Arabic search. Field limits are in
    (see [product-page-variants](product-page-variants.md))? Rank
    depends on behaviour as well as text. [S9]
 
-Guidance for marketers, not legal advice; confirm with the store or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

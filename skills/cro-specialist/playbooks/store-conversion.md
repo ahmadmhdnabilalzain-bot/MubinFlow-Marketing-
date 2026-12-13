@@ -68,7 +68,7 @@ reviews, discount history.
   visitor and contribution; Rimal earns AED 53.59 an order before
   advertising.
 - The Baymard checkout study covers 272 usability test sessions across
-  many sites [S7]; US and European samples; check against UAE
+  many sites [S7]; samples from outside the UAE; check against UAE
   behaviour with the store's own recordings.
 
 ## Failure modes

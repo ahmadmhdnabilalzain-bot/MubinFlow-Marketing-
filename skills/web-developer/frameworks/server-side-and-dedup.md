@@ -144,5 +144,5 @@ in Node 20+; run in a secure context only.
 - Hashing done twice (hash of a hash): matching fails silently. Hash
   once, in one place. [S17]
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

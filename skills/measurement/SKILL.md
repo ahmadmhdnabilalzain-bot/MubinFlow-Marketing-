@@ -47,9 +47,12 @@ then the lines it points to, not a cut of the first bytes.
 - "We asked a few members", "eight of twelve said yes":
   [intervals.md](intervals.md), finite populations and small panels.
 - "What is the test showing so far", "the two ads reached different
-  people", "clicks up but sales down", "run it again", "better on
-  every device but worse overall": [reading-test-data.md](
+  people", "clicks up but sales down", "run it again", "pool the two runs",
+  "better on every device but worse overall": [reading-test-data.md](
   reading-test-data.md).
+- "What do we track", "event list", "recommended events", "tag plan":
+  [ga4-recommended-events.md](ga4-recommended-events.md), then
+  [event-taxonomy.md](event-taxonomy.md).
 - "The numbers do not match", "which report is right", "the total is
   less than the sum of the parts": [reconciling-reports.md](
   reconciling-reports.md).
@@ -160,6 +163,8 @@ partial period). Estimates carry a range. Modelled values are labelled.
   campaign, ad set, ad, creative file or email.
 - [Event taxonomy](event-taxonomy.md): read when specifying or auditing
   events, parameters or what counts as a conversion.
+- [GA4 recommended events](ga4-recommended-events.md): read for the
+  recommended event names by journey stage, before an event list.
 - [Tracking stack](tracking-stack.md): read when setting up a tag
   manager, analytics, pixels, enhanced conversions, call or chat tracking
   or offline import.
@@ -177,7 +182,9 @@ partial period). Estimates carry a range. Modelled values are labelled.
   small population or a proportion from a small panel.
 - [Reading test data](reading-test-data.md): read when a test is in
   flight, arms reached unequal audiences, metrics disagree, a result
-  needs repeating, or data is split by segment.
+  needs repeating, or data is split by segment. Also: "re-run", "run it
+  again", "pool the two runs", "second test disagrees", "inconclusive,
+  run it longer"; first ask whether the repeat was planned.
 - [Reconciling reports](reconciling-reports.md): read when two reports
   for one period disagree, or totals across ads, ad sets and campaigns
   do not add up.

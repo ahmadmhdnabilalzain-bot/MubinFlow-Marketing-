@@ -26,7 +26,7 @@ Operations Manager.
    (website, brand, campaign launch). Done when every item has scope
    counts, a price, hours and an owner.
 5. **Remove.** Drop a service if it fails two of: margin at or above
-   floor, at least three paying clients, quality you would show a
+   the 45% test, at least three paying clients, quality you would show a
    buyer. Done when the removed items are archived with a date.
 6. **Publish internally, then to the market.** Brief the managers; then
    update the site, decks and partner profiles. Done when the agents'
@@ -53,7 +53,7 @@ client in two sentences.
 
 ## Output
 
-Updated catalogue and rate card (feeds the `proposal` template) and a
+Updated catalogue and price list (feeds the `proposal` template) and a
 one-paragraph positioning statement. Record the decision as a row
 under Open items of the next
 `agency-scorecard`.

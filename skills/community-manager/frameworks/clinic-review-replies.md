@@ -77,6 +77,18 @@ if Google's policy is broken (not for disagreement) [S8].
 
 Hand-up to the clinic's medical contact inside 4 hours; no promise.
 
+### A peer reassures another commenter on health
+
+A reassurance from another customer under our post stands as the
+brand's agreement while we stay silent. Do now: (1) the asker gets the
+doctor or private route line above, no yes or no; (2) no FAQ line on
+the peer's advice; (3) ask the clinic within the hour whether to post
+under the peer: "Everyone is different; please check with your
+doctor." (AR: كل حالة تختلف؛ يرجى مراجعة الطبيب.) Never argue with or
+hide the peer unless the written rule says; (4) log it and add "peer
+medical advice" to the rules at the next review. See
+[intent classes](intent-classes.md).
+
 ### Rating with no text
 
 Thank once if the voice allows ("Thank you for your rating."); do not

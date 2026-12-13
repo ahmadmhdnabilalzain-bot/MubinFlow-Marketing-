@@ -37,6 +37,38 @@ passed and aligned, and what the provider did. Read it in this order.
    move the policy: none, then quarantine at 10, 50, 100 per cent,
    then reject [judgment].
 
+## Subdomain policy: the `sp=` tag
+
+`sp=` sets the policy for subdomains. If it is absent, subdomains
+follow `p=` [S37]. Decide it on purpose and write the choice in the
+note. A parked or unused subdomain sends no mail, so set `sp=reject`
+for it early, even while the main domain is at `none` or `quarantine`
+[judgment]. List every sending subdomain first (`mail.`, `news.`) and
+check each passes before `sp` tightens.
+
+## Look-alike domains
+
+DMARC protects only the exact domain it is published on. A
+similar-looking domain (a swapped letter, an added word) is not
+covered, so `p=reject` does not stop it [judgment]. Say so in the
+plan. Other controls, none of them a guarantee [judgment]:
+
+- monitor new registrations of near-matches to the brand;
+- file a takedown request with the registrar or host for one that
+  sends mail as the brand;
+- send a brand-protection note to the Managing Director: which
+  domains the client should consider registering defensively.
+
+## Forwarding and mailing lists
+
+Forwarding breaks SPF, because the forwarder is not in the sender's
+record. Mailing lists often alter the subject or body and break DKIM
+[S37]. A legitimate flow can therefore fail DMARC, and a `reject`
+policy can drop it. This is why the policy is staged: quarantine at
+10, 50, 100 per cent before reject, reading the reports between steps
+[judgment]. Tell the client that a few forwarded or list messages
+will fail even when everything is set up right.
+
 ## What not to claim
 
 - A report is a sample from providers that send them. No report from

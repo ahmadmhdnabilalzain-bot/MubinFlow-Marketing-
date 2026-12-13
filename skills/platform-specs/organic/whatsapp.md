@@ -70,12 +70,16 @@ Status and Channels have no developer spec; see the end.
   Utility, authentication and service stay on Cloud API [S87].
 - Service messages (after 1,000 a month per number) and utility
   messages inside the window are charged from 1 October 2026 [S86].
-  Unresolved (pricing page read 11 Dec 2026): the site says service
-  messages are not charged, yet the card lists AED 0.0576.
+- This pack prints no per-message rate. Read Meta's pricing page and
+  the UAE rate card on the day you quote, and write down the date
+  read; a rate seen earlier is a snapshot, not a current price.
+  The pricing page and its rate card disagreed on whether service
+  messages are charged when last read (10 Dec 2026): treat the
+  charge as unconfirmed until the card is read again [S86].
 - Meta changes prices only on 1 January, 1 April, 1 July and
-  1 October [S86].
-Rates and the cost model sit in the CRM and email pack's WhatsApp
-cost-model framework.
+  1 October [S86]; re-read the card after each date.
+The cost model sits in the CRM and email pack's WhatsApp cost-model
+framework.
 
 ## Session messages are not templates
 Inside the 24-hour customer service window a business may send
@@ -99,5 +103,5 @@ interactive messages; their limits differ from templates [S60][S61].
 
 Law and platform ad policy: see the
 [compliance pack](../../compliance/SKILL.md).
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

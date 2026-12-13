@@ -30,6 +30,8 @@ passes or fails on evidence; record the evidence in the file.
 - [ ] KPI tree multiplies back to the goal.
 - [ ] Each target has floor, target and stretch with a basis.
 - [ ] Three scenarios; the base scenario's gap to goal is stated.
+- [ ] Unit economics end in a ceiling cost per customer, the gap, the
+      monthly cash effect and an action.
 - [ ] Each channel passes the four selection rules.
 - [ ] Risk log has an owner and early signal for each item.
 
@@ -40,7 +42,15 @@ passes or fails on evidence; record the evidence in the file.
 - [ ] Holidays and capacity peaks are on the calendar.
 
 ## content-pillars
+- [ ] Any Arabic line carries its automated check (see "Every brief").
 - [ ] Three to five pillars, each tied to a segment, an entry point and
       a stage.
 - [ ] Each campaign idea has a KPI and a calendar window.
 - [ ] Constraints (claims, consent, language) appear beside each pillar.
+
+## Every brief (creative, performance, copy)
+- [ ] Any Arabic line carries its automated check: model-reader panel
+      plus OCR round trip (and the attested-usage sheet from the
+      `gulf-reader` pack); the brief names the risk they hide (a
+      dialect nuance a model reader can miss) and where it is written
+      down; no step waits for a person.

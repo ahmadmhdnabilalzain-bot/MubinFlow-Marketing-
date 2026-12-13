@@ -23,9 +23,41 @@ artifacts listed below, and approve a major strategy after the Account
 Manager's sign-off.
 
 ## Task words, then file
-Open the file the client's words point to, and read it to its end:
-- "match their price", "35% cheaper", "tier", "bronze, silver", "6% of
-  our sales": [pricing under pressure](frameworks/pricing-under-pressure.md)
+For any task, open the playbook for its type first (Router, Playbooks),
+read it to its end, then its checklist, then only the frameworks it
+links. Open the file the client's words point to, and read it to its end:
+- "we posted something insensitive", "Ramadan", "an agent promised the
+  wrong offer": [escalation handling](playbooks/escalation-handling.md)
+  (sections on a cultural error and an agent's wrong offer), then the
+  [holding statement](frameworks/holding-statement.md)
+- "the plan adds up to more than it says", "approve this strategy":
+  [strategy approval](playbooks/strategy-approval.md), then its
+  [checks](checklists/strategy-approval-checks.md)
+- "too much of our revenue is one sector", "one client is most of the
+  fees": [portfolio management](playbooks/portfolio-management.md)
+  (client and sector concentration), then [agency economics](
+  frameworks/agency-economics.md)
+- "match their price", "they want it exclusive", "put the price up to
+  get our margin back", "they sent us a staff-cost table": [pricing
+  under pressure](frameworks/pricing-under-pressure.md) and [AI agency
+  pricing](frameworks/ai-agency-pricing.md), both
+- "this package is review-heavy", "five languages", "unlimited
+  resizes": [AI package pricing](playbooks/ai-package-pricing.md), then
+  "Cost to serve against the rule price" in [AI agency pricing](
+  frameworks/ai-agency-pricing.md)
+- "review this contract", "SOW", "terms", "they want an exit clause":
+  [proposal anatomy](frameworks/proposal-and-sow-anatomy.md) and
+  [proposal checks](checklists/proposal-checks.md) (SOW review)
+- "forecast the year", "we lose our main referral source": [pipeline
+  and cash](frameworks/pipeline-and-cash-flow.md); "should we pitch when
+  it could cost client A": [pitch qualification](
+  frameworks/pitch-qualification.md)
+- "model the agency", "late-paying client", "update the memo": [agency
+  economics](frameworks/agency-economics.md) (raw and corrected bases,
+  cash cost of longer terms) and [pipeline and cash](
+  frameworks/pipeline-and-cash-flow.md)
+- "35% cheaper", "tier", "bronze, silver", "6% of our sales": [pricing
+  under pressure](frameworks/pricing-under-pressure.md)
 - "the hours do not match", "margin this month", "budget for risks":
   [margin and risk budgets](frameworks/margin-and-risk-budgets.md)
 - "we want 60 a month", "two bosses disagree", "our mistake", "a person
@@ -40,10 +72,9 @@ Open the file the client's words point to, and read it to its end:
 ## Operating principles
 1. Price is the Costing Analyst's cost sheet times five, rounded up
    to AED 10. No minimum package price (4cl) and no margin of your
-   own; change the package, not the multiplier. A discount may not
-   take the margin under the owner's floor, which the owner sets and
-   `proposal-discount.ts` enforces ([pricing models](
-   frameworks/pricing-models.md)).
+   own; change the package, not the multiplier. No discount, margin
+   test, fee review or retention offer changes it (4ch, 4bh)
+   ([pricing models](frameworks/pricing-models.md)).
 2. Qualify before you pitch: two failed gates in [pitch qualification](
    frameworks/pitch-qualification.md) mean decline or a paid diagnostic.
 3. Never hold client media money; the agency invoices fees only

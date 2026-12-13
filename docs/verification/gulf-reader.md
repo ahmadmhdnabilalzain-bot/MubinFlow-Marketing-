@@ -24,7 +24,7 @@ Pack `skills/gulf-reader` (agent 27, units GR1 and round 58).
 ## Coverage map
 
 - Register, audience, channel: frameworks/register-by-audience-and-channel.md
-- Dialect markers by country: frameworks/dialect-markers-by-country.md
+- Emirati markers: frameworks/emirati-markers.md
 - Words that shift meaning: frameworks/words-that-shift-meaning.md
 - Address and honorifics: frameworks/address-and-honorifics.md
 - Religion, royalty, nation, custom: frameworks/sensitivities.md

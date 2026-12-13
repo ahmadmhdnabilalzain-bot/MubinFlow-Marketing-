@@ -1011,3 +1011,50 @@ Every source used in this pack. Tags in the pack are source ids.
 - supports: numbers are written left to right even in Arabic text;
   when the main script is Arabic, the layout and structure of pages
   and documents are set right to left
+
+## S118
+- title: Unicode Standard Annex #9, Unicode Bidirectional Algorithm
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/reports/tr9/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: bidirectional classes: European and Eastern Arabic-Indic
+  digits are EN, Arabic-Indic digits are AN, plus and minus signs are
+  ES, currency and percent signs are ET; weak types resolve by their
+  neighbours; isolates and marks
+
+## S119
+- title: unicodedata, Unicode Database
+- publisher: Python Software Foundation
+- url: https://docs.python.org/3/library/unicodedata.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: `unicodedata.bidirectional()` returned EN for 7 and for
+  the Eastern Arabic-Indic seven, AN for the Arabic-Indic seven, ES
+  for the plus sign, ET for the percent and dollar signs (checked
+  here on Unicode 15.1.0)
+
+## S120
+- title: Point for setting the module size
+- publisher: DENSO WAVE, QRcode.com
+- url: https://www.qrcode.com/en/howto/cell.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: a larger module is easier to read; print with at least 4
+  dots per module; the scanner's own limit sets the smallest module;
+  print the symbol as large as the area allows
+
+## S121
+- title: Information capacity and versions of QR Code
+- publisher: DENSO WAVE, QRcode.com
+- url: https://www.qrcode.com/en/about/version.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Version 1 is 21 x 21 modules and each version adds 4
+  modules a side up to Version 40 (177 x 177); more data needs more
+  modules; a margin is required around the symbol (its width is in
+  ISO/IEC 18004, not read here)

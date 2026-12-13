@@ -89,5 +89,5 @@ fix. A tool that missed a third of negatives would have shown 25 of
 - Reading a negative share on a handful of posts.
 - Sentiment-only alerts: volume and voice also matter.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

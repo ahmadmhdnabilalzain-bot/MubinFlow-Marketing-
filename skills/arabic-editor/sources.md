@@ -388,3 +388,15 @@ Every volatile fact in this pack cites one of these.
 - tier: P
 - supports: NFC and NFKC definitions; compatibility folding of
   presentation forms
+
+## S42
+- title: Some properties of the hypergeometric distribution with
+  applications to zoological sample censuses (D. G. Chapman)
+- publisher: University of California Press, Berkeley
+- url: https://search.worldcat.org/title/5269176
+- published: 1951
+- retrieved: 2026-12-13
+- tier: P
+- supports: the small-sample two-reader estimate N = (n1+1)(n2+1)/(m+1)
+  - 1; the catalogue record was seen, the paper's text was not read
+  [unverified]

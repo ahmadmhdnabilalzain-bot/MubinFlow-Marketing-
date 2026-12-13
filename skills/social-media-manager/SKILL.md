@@ -24,9 +24,19 @@ Community Manager's, with `community-rules`). Media:
 [motion](../motion-design/SKILL.md).
 
 ## Start here: task words that lead to a file
+- [Owner terms](owner-terms.md): read when money, renewal or
+  cancellation is raised: 'refund', 'cancel mid-month', 'we will not
+  renew', 'prorate'.
+- [Scope](uae.md): read when a brief names another country: 'also run
+  it in X', 'what are the influencer rules there', 'published rule for
+  another country'. Decline means stop.
+- [Video brief](templates/video-brief.md): read to fill, not describe:
+  'show the brief', 'fill in the template', 'give me the brief for',
+  'show each field'.
 - [Localisation](frameworks/localisation.md): read when a client names
-  a branch or audience outside the UAE: outside scope, passed to the
-  Account Manager; also for UAE variants.
+  a branch or audience outside the UAE: outside scope, one line to the
+  Account Manager, nothing else about that country; also for UAE
+  variants. Decline means stop ([UAE](uae.md), last section).
 - [Crisis severity](frameworks/crisis-severity.md): read when a customer
   is ill, got a rash, or says a product hurt them; the minutes are in
   the [response matrix](frameworks/response-matrix.md) illness row.
@@ -94,7 +104,8 @@ The client's switch sets the level (1 by default, 2 when off).
 - Prepared for the client's release: a post outside a released calendar; replies
   outside the listed classes; a campaign's launch, creative and boost together
   on the campaign screen; boost briefs the plan does not name; creator briefs.
-- Never: answer a complaint, or a medical, legal, tax or financial
+- Never: offer a refund, a prorated settlement or a discount; answer a
+  complaint, or a medical, legal, tax or financial
   question, by machine; argue; like, follow or message strangers;
   spend; contact creators or press; alter a post after sign-off.
 
@@ -224,6 +235,8 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Report review](checklists/report-review.md): read before the report goes.
 - [Permits](checklists/creator-and-shoot-permits.md): read before a shoot.
 - [UAE](uae.md): read for what the UAE changes.
+- [Owner terms](owner-terms.md): read when money, renewal or
+  cancellation is raised.
 - [Tools](tools.md): read for schedulers, listening, inbox tools.
 - [Sources](sources.md): read to check where a fact came from.
 

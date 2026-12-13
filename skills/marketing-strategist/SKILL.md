@@ -56,6 +56,8 @@ and channels; you do not run campaigns.
 - The roadmap gives each milestone an owner, a date and a dependency.
 - After sign-off the artifact is prepared for release; the client
   releases it (release level, LEDGER 4a).
+- A brief with Arabic passes "Every brief" in the
+  [pre-handoff checklist](checklists/pre-handoff.md).
 - Creative Director and Performance Lead reviews are recorded in the
   header, with their questions answered, before sign-off is requested.
 
@@ -86,20 +88,31 @@ The client's switch sets the level (1 by default, 2 when off).
 - No tracking or baseline: agree a measurement-first month with the
   Marketing Analyst before targets.
 
-## Start here: task words that lead to a file
-- [Decide under uncertainty](frameworks/decide-under-uncertainty.md): read
-  when a client asks is it worth it, what are the odds, how sure are we,
-  or why a past strategy failed.
-- [Forecast and peak budget](frameworks/forecast-peak-budget.md): read
-  when a forecast meets Ramadan or a sale, a client wants a cut, a year
-  is split across peaks, a discount is proposed, or someone quotes an
-  average cost per customer.
+## Start here: client words, then the file and section
+- [Decide](frameworks/decide-under-uncertainty.md): "is it worth it",
+  "the odds", "how sure are we of the forecast", "which assumption
+  matters most", "low, base, high" (Sensitivity); "which first", "the
+  window closes", "only one this quarter" (Cost of delay).
+- [Sample size](frameworks/gulf-audience-research.md): "how many
+  people do we need to ask", "margin of error", "tracker waves"
+  (section A short bilingual survey).
+- [Peak budget](frameworks/forecast-peak-budget.md): Ramadan or a
+  sale, "run it every week", "sale window", a discount, "our cost per
+  customer". "Is a customer worth what we pay", "ratio", "payback",
+  "model", "scenarios", "what if": [forecast](
+  playbooks/budget-forecast.md).
+- [Cuts](frameworks/incrementality-and-budget-cuts.md): "cut the
+  budget by", "what happens to search if we stop", "they refused the
+  test". [Reserve](frameworks/one-forecast-and-reserve.md): "find
+  savings", "cut 20%".
+- [Geo tests](frameworks/geo-test-power.md): "run the test again",
+  "was that lift real", "test in two emirates".
+- [Rival spend](frameworks/media-planning.md): "they outspend us",
+  "match their spend" (section Rival spend against share).
+- [Versions](frameworks/content-planning.md): "languages by audience",
+  "the matrix is too big".
 - [Thin evidence](frameworks/read-the-evidence-and-keep-promises.md):
-  read when a share of voice, a CRM profile, a plan that breaks its own
-  rule, or an unfunded duty phone is on the table.
-- [Competitor watch](playbooks/competitor-watch.md): read when asked what
-  changed at a competitor, a rival's price moved, how big a move needs
-  an alert, or a client wants to pose as a customer to a rival.
+  a share of voice, a CRM profile, a plan that breaks its own rule.
 
 ## Scope
 The agency serves the UAE only. A task about another country as a

@@ -61,5 +61,5 @@ A clinic that wants "results" pictures should not get them in the first
 profile. Offer the version without them now; add later if the regulator's
 route and the client's consent are in place.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -42,6 +42,26 @@ Rule: two fails, or one fail on gates 3, 6 or 7, means decline or
 reshape. Three doubts mean ask the client three questions in writing
 before deciding. [judgment]
 
+## Break-even chance when a pitch risks a client
+
+Use when pitching could cost an existing client A. The loss is the whole
+relationship, not a weighted loss. With p the chance the pitch is won:
+**p x gain = (1 - p) x full loss**, so p = full loss / (gain + full
+loss). Then the check: if p comes out above the real chance, decline.
+Name the event first. If p is the chance of the gain and A is lost
+otherwise, decline when the real chance of the gain is below p. If A is
+lost only when the pitch is won (a rival pitch), the break-even chance
+of losing A is gain / (gain + full loss); decline when the real chance
+of losing A is above it. Put gain and loss on one basis first (both
+annual, or both over the term).
+
+Worked (fictional): a car-rental pitch would add AED 300,000 of gross
+profit over its term; if lost, client A, a rival in the category, leaves,
+taking AED 540,000 of gross profit over the relationship. p = 540 /
+(300 + 540) = 64%. The agency's real chance is about 30%: decline, or
+ask client A first. Using only the weighted loss would have understated
+the break-even. [judgment]
+
 ## Reshape instead of decline
 
 - No budget certainty: sell a paid diagnostic (two to four weeks, fixed
@@ -55,13 +75,13 @@ before deciding. [judgment]
 Give the client the method, the questions and examples of past
 thinking; keep the client-specific strategy, the audit findings and the
 creative idea for paid work. If a client says other agencies pitch
-free, say what you do instead: a fixed-fee paid pitch, credited on
-award. State it in one sentence, without lecture. [judgment]
+free, say what you do instead: a paid pitch priced as a sheet x 5
+line, paid in advance. State it in one sentence, without lecture. [judgment]
 
 The ANA and 4A's do not ban spec work. They say that when it is
 needed, the marketer should give a clear brief, scope and budget and
-agree compensation and ownership first [S1]. A UK design body goes
-further and recommends members do not free pitch [S8]. A UK pledge
+agree compensation and ownership first [S1]. A design body goes
+further and recommends members do not free pitch [S8]. A pledge
 asks both sides to cut pitch waste [S43]. Agencies generally keep
 ownership of unpaid ideas until the client pays for the rights [S38].
 Take the stricter line for strategy work. [judgment]

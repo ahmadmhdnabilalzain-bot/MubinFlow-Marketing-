@@ -154,8 +154,8 @@ only the marketing consequence is stated here.
   protection](../compliance/SKILL.md), file `consumer-protection.md`.
 - Influencer content needs the advertiser permit [S7]; see
   [permits](../compliance/SKILL.md), file `advertiser-and-creator-permits.md`.
-- Guidance for marketers, not legal advice; confirm with the regulator
-  or counsel before acting.
+- Guidance for marketers, not legal advice; check the primary source and note
+  the date read before acting.
 
 ## Unit economics and what a monthly budget buys [judgment]
 

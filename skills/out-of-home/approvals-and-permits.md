@@ -81,5 +81,5 @@ approval makes the ad compliant [judgment].
 Site permits and the Dubai content guidelines are in compliance
 outdoor-and-site-permits.md.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

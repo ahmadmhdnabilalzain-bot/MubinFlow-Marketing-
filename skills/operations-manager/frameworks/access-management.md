@@ -68,7 +68,9 @@ Leaver (same day, ideally at the last working hour):
    leaver account.
 
 If a person leaves while the only admin of a client asset, escalate to
-the account manager the same day to arrange client-side recovery.
+the account manager the same day to arrange client-side recovery, and
+follow "Urgent recovery after an unplanned exit" below: revoke now;
+handover is not a precondition.
 
 ## Two-factor
 
@@ -98,17 +100,25 @@ ad account, page or domain leaves with no handover (resigns, is
 dismissed, is unreachable, or their visa ends). The asset belongs to
 the client, so recovery runs through the client's owner.
 
-First hour:
-1. Record the time and the assets: id, platform, who is listed, daily
+Revoke first, hand over second. Handover is not a precondition of
+closing access: a missing handover changes who we ask for help, never
+whether we close.
+
+First hour (the clock starts when the exit is known, on any day of the
+week, including a weekend or a public holiday):
+1. Close our side now: disable the leaver's agency accounts, revoke
+   sessions and tokens, rotate shared secrets, list automations on
+   their tokens. Done in the first hour, never deferred to the next
+   working day and not waiting for a conversation with the leaver. Do
+   not remove them from the asset itself until a second admin exists;
+   removing the last admin locks the asset. Reason: every hour a live
+   credential belongs to someone no longer accountable for it.
+2. Record the time and the assets: id, platform, who is listed, daily
    spend, and what is scheduled. Done when one list exists.
-2. Account Manager reaches the client's authorised person the same day
+3. Account Manager reaches the client's authorised person the same day
    (Operations never contacts a client) with one ask: "add us as an
    admin from your own login", or, if no admin of theirs exists, they
    open a request with the platform as the owner of the business.
-3. Close our side now: disable the leaver's agency accounts, revoke
-   sessions and tokens, rotate shared secrets, list automations on
-   their tokens. Do not remove them from the asset until a second admin
-   exists; removing the last admin locks the asset.
 4. Spend: the Performance Lead pauses only where its own channel
    access works. If nobody on our side can reach the account, the
    client's payment owner may pause or remove the card; Operations
@@ -116,6 +126,27 @@ First hour:
    (daily spend times days) against that.
 5. Never guess passwords, log in as the leaver, or open a
    replacement account or payment profile.
+6. Only then ask the leaver, in writing, for the handover (accounts,
+   scheduled work, passwords held in their head). No answer does not
+   reopen step 1.
+
+| Asset | Closed now (hour 1) | Waits for a second admin |
+|---|---|---|
+| Agency tools, mailbox | Disable, end sessions | None |
+| Ad account, page | Our tokens, keys, sessions | Removal as admin |
+| Domain registrar | Shared secrets rotated | Removal as owner |
+| Scheduler | Their tokens; automations paused | New token |
+| Password vault | Entries rotated | None |
+
+Worked case (invented). A freelancer who is sole admin of a client's
+page stops answering on a Friday at 18:00. The weekend follows. Plan:
+18:30 close our side (sessions, tokens, rotate the shared secrets, list
+the scheduler posts on their token); 19:00 write the asset list; the
+Account Manager asks the client's owner to add us as admin from their
+own login; the scheduler is reconnected on a new token only when a
+second admin exists, so scheduled posts get a manual weekend check by a
+named person. The handover message to the freelancer goes after 19:00.
+Monday is not the start of this plan; it is the review of it.
 
 What the platform asks of an owner with no admin left (documents,
 waiting time) is not set out in a page this pack has read:
@@ -123,5 +154,5 @@ waiting time) is not set out in a page this pack has read:
 tell the client's owner to expect delay. By the end of the week, list
 every client asset with one admin only, and add a second.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -71,9 +71,9 @@ https://lovethework.com/work-awards/campaigns/where-the-world-celebrates-1507768
 ## Arabic and audience
 
 - Source markets shape language: UAE residents and Arab visitors (Arabic
-  first, family rooms, privacy), Russia and the CIS, India, the UK,
-  Germany and China each have habits; set the language list from the
-  property's booking data, not a guess [judgment].
+  first, family rooms, privacy) and other visitors each have habits;
+  set the language list from the property's booking data, not a guess
+  [judgment].
 - Arabic menus and room copy are written, not translated; names of
   dishes keep their Arabic and a clear English line. See copywriter
   sector file.
@@ -104,8 +104,8 @@ is made, `free-delivery-and-dated-claims.md` and
 Sector facts: industry-playbooks `hospitality-tourism.md`,
 `food-and-delivery.md` and `events-entertainment.md`.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Hand-offs
 

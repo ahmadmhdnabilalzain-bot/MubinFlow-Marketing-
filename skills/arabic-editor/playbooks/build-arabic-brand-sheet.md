@@ -17,9 +17,22 @@ a sheet already released (then write a new version).
 
 ## Steps
 
+0. **Scope.** A brief names another country: say it is outside scope,
+   do no Arabic work for it, pass it to the account manager, and carry
+   on with the UAE part ([scope](../../uae-market/scope.md)). Done when
+   the other country's part is one line in the hand-off to the account
+   manager and nothing is priced or placed for it.
 1. **Check the plan.** Read the languages line of the brief. Done when
    it names Arabic; if not, stop and tell the account manager: there
    is nothing to write.
+1a. **Check the brief's own figures.** Add up every share, count and
+   total in the brief before using it: shares to 100, parts to the
+   whole, dates in order, units and periods named. A figure that does
+   not add up is a brief conflict: write it in the conflict table (the
+   figure, the assumption, the reason, the owner: the client, through
+   the account manager); never copy it into the sheet. A blank line
+   (hours, a price, a date) is a conflict too. Done when each figure
+   is totalled and each failure sits in the table before any entry.
 2. **List the sources.** Open each place the client writes Arabic and
    note where it is and its date. Done when every source is listed
    and none is a guess.
@@ -68,6 +81,30 @@ a sheet already released (then write a new version).
   section, mark every entry "Not known:" and raise it with the account manager
   as a risk; the sheet is still useful as a draft.
 
+## Worked cases (fictional)
+
+Scope. The brief of Burj Loom, a rug seller in Dubai, adds: "also give
+us a Jordan-only wording for the Amman pop-up". Reply, one line: "The
+Jordan wording is outside scope and is passed to the account manager."
+Hand-off: "Brief asks for Jordan-only wording; outside UAE scope; no
+Arabic work done, nothing placed or priced for it; the UAE sheet goes
+on." The UAE sheet is finished; no entry or sample line serves Amman.
+
+Figures. The same brief gives the channel mix: Instagram 40, WhatsApp
+30, email 15, site 10: it adds to 95 per cent. Its weekend-hours line
+is blank. Both go in the conflict table before any entry:
+
+| Figure | Fault | Assumption | Owner |
+|---|---|---|---|
+| Channel mix | adds to 95 | none | client |
+| Weekend hours | blank | "Not known:" | client |
+
+Reasons: the missing 5 could sit in any channel, so four blocks are
+written and none is ranked by share; no sample line names an hour.
+The owner is the client, through the account manager.
+
+The sheet quotes neither figure; each is an Open item with the owner.
+
 ## Quality gate
 
 The checklist for the sheet passes, each entry has a confirmation or a
@@ -82,6 +119,8 @@ Examples: [Rimal](../examples/rimal-arabic-brand-sheet.md) and
 ## Failure modes
 
 - Writing the sheet from the English brief alone.
+- **Copying a figure that cannot be true**: shares adding to 95 or
+  110 per cent, a blank hours line. Total every figure first (step 1a).
 - A "said as" that the agent invented for a name it cannot hear.
 - A sheet nobody reads: hand-off rows are chased by the account
   manager.

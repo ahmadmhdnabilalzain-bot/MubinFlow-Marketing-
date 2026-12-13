@@ -9,6 +9,12 @@ cover the use stops that use; it does not stop the work. The editor
 records the check; the `account-manager` holds the contract and the
 client's authorised user releases.
 
+0. R0 Real elements in the picture. Every non-generated element in the
+   picture (poster, mural, label, logo, photograph, typeface, music on a
+   screen in the shot) has a licence row (use, territory, dates, media)
+   or is replaced. Ask it for every shot, including a generated shot
+   with real material composited on it. Evidence: the row beside the
+   frame.
 1. R1 Medium. List every place the film will run (online, social, paid
    social, cinema, broadcast, outdoor screens, events). Each row names its
    medium; a row that says "online and social" does not cover cinema,

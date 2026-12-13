@@ -52,6 +52,48 @@ this report; report what Google shows (see
   to keep longer history, or enable the BigQuery bulk export, which has
   no backfill, so start it at onboarding [S101].
 
+## Clean an export first
+
+Use when: a script or sheet totals Search Console files ("combine the
+exports", "append this month's file", "weekly pull", "the numbers do not
+match the console"). Clean before any sum. Reason: a repeated day adds
+its clicks and impressions twice, so totals rise by that day's share
+and every trend after it bends. [judgment]
+
+1. **Overlaps repeat rows.** Two exports whose date ranges share days
+   carry the same rows twice. Row key: date, query, page, device,
+   country. Drop exact duplicates on the key before any sum, and
+   report how many rows were dropped and which dates overlapped. Two
+   rows with the same key but different numbers are a conflict: keep
+   the later export, list the conflict, never add them.
+2. **A cap day is truncated.** A day with exactly 1,000 rows in an
+   interface export hit the cap [S19][S51]. Warn on it by date; never
+   total it silently. Say the day is a floor, and pull it again by the
+   API, which returns far more rows [S19][S100].
+3. **Zero-impression rows** stay in row counts; leave them out of any
+   position average, because their position means nothing.
+4. **Position is an average weighted by impressions**, never a plain
+   mean of the rows.
+5. **The script** is deterministic (same files in, same output out,
+   sorted before it prints), runs in under 30 seconds on a quarter of
+   data, and ships with at least eight unit tests: overlap, cap day,
+   zero rows, empty file, one device, ties, ordering and a known total
+   checked by hand.
+
+Output first lines: rows read, rows dropped as duplicates, cap days
+warned, total clicks and impressions after cleaning. If the total
+still differs from the console, say what the gap can be (anonymised
+queries, preliminary days) and that the cause is not established. [S19]
+
+Worked case (fictional): a client sends a March export and an April
+export that share the last three days of March. Read: the key shows
+those three days in both files, so their rows appear twice; drop the
+second copy and report the count (for example 2,140 rows dropped, three
+dates). One of the days has exactly 1,000 rows: warn that it is a
+floor. Position is then weighted by impressions over the kept rows.
+Without cleaning, March clicks would sit about a tenth too high and
+April would seem to start with a fall.
+
 ## Setup in the first week
 
 1. Verify a domain property (DNS) so all protocols and subdomains are

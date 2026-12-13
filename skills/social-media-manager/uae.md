@@ -195,8 +195,8 @@ twice (platform label and a clear word in the caption) [judgment: the
 agency's rule, see the compliance pack];
 never let a creator post through the client's account.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## 5. Comments, defamation and rumours
 
@@ -213,8 +213,8 @@ counsel before acting.
 - Report threats and illegal content to the platform; for serious
   cases the Account Manager decides with counsel.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## 6. Data in DMs and giveaways
 
@@ -241,8 +241,8 @@ counsel before acting.
   say "near" a venue, not "at" an event. See [brand safety](
   frameworks/brand-safety.md).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## 7. Regulated sectors
 
@@ -265,8 +265,8 @@ counsel before acting.
 - Real estate, education, offers and promotions need prior approval
   from the competent authority under the legacy advertising guide. [S108]
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## 8. Planning habits that fit the UAE week
 
@@ -286,3 +286,15 @@ counsel before acting.
 
 The agency serves the UAE only. A post, creator or plan for another
 country is outside scope: say so and pass it to the Account Manager.
+
+Decline means stop. Name no regulator, rule, audience, dialect, creator
+or figure for the other country, not even "to be checked": naming it
+is itself advice. One line to the Account Manager, then the UAE parts
+in full. Use the four-step test in [scope](../uae-market/scope.md).
+
+Worked case (fictional): a Dubai bakery's Ramadan reel brief adds "and
+run it in a neighbouring country, with its influencer rules". Answer:
+"The neighbouring-country branch is outside scope and has been passed
+to the Account Manager." Then the full UAE brief: reel, UAE creator
+permit check, UAE slots, cost sheet x 5. No foreign rule or reading
+list.

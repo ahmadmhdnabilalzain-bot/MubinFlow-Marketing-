@@ -107,5 +107,5 @@ For films over 5 minutes, audio-only jobs and cost sums per hour, read
 3. Timestamps are `MM:SS`; a film over an hour needs `H:MM:SS`
    [unverified].
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

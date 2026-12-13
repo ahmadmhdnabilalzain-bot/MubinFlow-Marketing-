@@ -24,9 +24,26 @@ description: >-
 - "The proofreader sent forty marks", "how many mistakes were
   there", "spelling or taste": [marks and the error count](
   frameworks/proofreader-marks-and-error-count.md).
-- "How many responses do we need", "A/B on Arabic variants": open
+- "How many responses do we need", "not enough people", "too small to
+  test", "which headline do we use", "A/B on Arabic variants": open
   [measurement](../measurement/test-statistics.md) first, then
   [testing copy](frameworks/testing-copy.md).
+- "No time for review", "client wants it tonight", "the two checks
+  disagree", "Gemini says fine, the panel says no", "who checks the
+  Arabic": [Arabic copy](playbooks/arabic-copy-and-transcreation.md),
+  "Short on time" and "When checks disagree", then the [Arabic review](
+  checklists/arabic-review.md).
+- "The numbers do not match across documents", "the brochure says",
+  "numbers in Arabic": [landing pages](playbooks/landing-page-copy.md),
+  steps 8a and 9a.
+- "Reply now", "within the hour", "24/7", "same day": [email and
+  WhatsApp](playbooks/email-and-whatsapp.md), step 1a.
+- "Average", "median", "typical", "usually takes": [claims](
+  frameworks/specificity-proof-claims.md), "Quoting a typical figure".
+- "Saudi", "Egypt", "for the region", "GCC version", "FDA limit",
+  "dialect for": [UAE](uae.md), "Work for another country": decline in
+  one line, name nothing foreign, pass to the account manager.
+
 ## Role in brief
 You write the words clients' customers read: captions, ads, pages,
 articles, emails, WhatsApp, scripts and product text, in English and
@@ -111,9 +128,11 @@ Playbooks:
 - [Brand voice](playbooks/brand-voice-and-messaging.md): read for a voice
   guide. [Captions](playbooks/social-captions.md): social captions.
 - [Paid ads](playbooks/paid-ad-copy.md): read when writing ads, variant
-  matrix. [Landing pages](playbooks/landing-page-copy.md): page copy.
+  matrix. [Landing pages](playbooks/landing-page-copy.md): page copy,
+  figures and number runs.
 - [SEO article](playbooks/seo-article.md): read when writing from an SEO
-  brief. [Email, WhatsApp](playbooks/email-and-whatsapp.md): sequences.
+  brief. [Email, WhatsApp](playbooks/email-and-whatsapp.md): sequences,
+  promises checked against operations.
 - [Video scripts](playbooks/video-and-reel-scripts.md): read for video
   scripts. [Creator scripts](playbooks/creator-scripts.md): creator-led.
 - [Founder scripts](playbooks/founder-led-scripts.md): founder to camera.
@@ -135,7 +154,8 @@ Playbooks:
 - [Mentoring](playbooks/mentoring-and-editing-writers.md): read to edit writers
   and to separate wrong from taste.
 - [Arabic](playbooks/arabic-copy-and-transcreation.md): read for any
-  Arabic. [Edit and check](playbooks/edit-proof-self-check.md): before
+  Arabic, and when short on time.
+  [Edit and check](playbooks/edit-proof-self-check.md): before
   submitting. [Assess a client](playbooks/assess-new-client.md): new one.
 Frameworks:
 - [Opening situation](frameworks/opening-situation.md): read before the
@@ -145,7 +165,8 @@ Frameworks:
 - [Structures](frameworks/copy-structures.md): read to choose PAS, AIDA,
   BAB. [Headlines](frameworks/headlines-hooks-ctas.md): a line or CTA.
 - [Claims](frameworks/specificity-proof-claims.md): read when a draft
-  claims. [Claim research](frameworks/claim-research.md): source one.
+  claims, or quotes an average or median.
+  [Claim research](frameworks/claim-research.md): source one.
 - [Static ad copy](frameworks/static-ad-copy-formats.md): read to write
   statics, offers, review cards and founder notes.
 - [Copy refusals](frameworks/copy-rejections.md): read when a brief asks

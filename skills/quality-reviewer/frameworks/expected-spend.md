@@ -75,3 +75,25 @@ fails is the only one paid for and the fall-back costs nothing.
 - Counting a `failed` or `nsfw` request as spent; it is not charged
   by the host, so it is counted as "no result" and reported
   ([share](../playbooks/first-attempt-share.md)).
+
+## Hand-in checklist for a plan review
+
+Run it before the review is sent; each line has its reason.
+1. **Every plan gets a nine-in-ten budget line next to the expected
+   cost.** Method: the 90th percentile of attempts at the cap (two
+   attempts allowed), priced from the supplied rate table, never a
+   rate of your own. Reason: expected cost is an average; the budget
+   is what the client must hold to be covered nine times in ten.
+   A plan with a capped line and an uncapped one gets a line for
+   each, and a total.
+2. **A shared line split across plans uses the table given.** Show
+   the split, and re-check each total within 2 per cent. Reason: a
+   split by your own assumption moves money between plans unseen.
+3. **A gap between the rule's line and the expected capped cost is
+   one line to the costing analyst, by role.** Any change to the
+   rule goes to the managing director in writing. Reason: the rule
+   is not the reviewer's to change or to bend.
+4. **Questions are ranked, at most five, the first the one that
+   changes the money.** Batches by the hour are merged into the one
+   ranked list. Reason: a client who gets many questions answers
+   none well.

@@ -24,6 +24,24 @@ are starting points. [judgment]
 - Accent effects 6 to 10 dB below the voice; beds 20 to 30 dB below.
 - If the measured gap in speech is under 12 dB, lower the music first.
 
+## Sum before duck
+
+Two steady levels combine as 10 log10 (10^(a/10) + 10^(b/10)); a
+plain sum of dB is wrong. Order of a level plan: write the unducked
+sum of voice and music, then the level change the gap rule needs, then
+the duck. The duck is judged against the unducked sum. [judgment]
+
+Worked case, invented: voice -20, music -22. Sum = 10 log10 (0.0100 +
+0.0063) = about -17.9, so the mix reads 2 dB louder than the voice
+and the gap is 2 dB. The gap rule (12 dB in speech) puts music at -32,
+a 10 dB cut from -22. Between lines it sits 6 dB under the voice, -26:
+a 4 dB cut. The duck is then -26 to -32, 6 dB, inside the 6 to 12 dB
+range. Speech now reads 10 log10 (0.0100 + 0.00063) = about -19.7.
+
+Peak: gain moves true peak by the same amount. A change that raises
+level needs a limiter or a peak check; see the hand-in checklist for a
+level script in [make the sound-pass](../playbooks/make-the-sound-pass.md).
+
 ## The duck in this engine
 
 The engine's mix plan writes a gain curve from the speech windows. It

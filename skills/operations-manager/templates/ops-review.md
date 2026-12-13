@@ -39,9 +39,11 @@ x lead time) with the two sides compared.
 
 ## Metrics
 Table: metric, value, n, median, 85th percentile, previous period,
-change, target. Rows: lead time (days), cycle time (days), throughput
-per week, WIP (average items), flow efficiency (%), first-pass yield
-(%), rework rate (%), release queue age (days), agent run success (%).
+change, target, guard (the paired metric that shows gaming, with its
+value; see the dashboard section of flow metrics). Rows: lead time
+(days), cycle time (days), throughput per week, WIP (average items),
+flow efficiency (%), first-pass yield (%), rework rate (%), release
+queue age (days), agent run success (%). Each row names its guard.
 Median and 85th percentile may be a dash for counts and percentages.
 Previous period and change may be a dash only for the first review of
 a line; then a line under the table says "First review: baseline set
@@ -80,6 +82,11 @@ undone). Or "Not applicable:" and why.
 ## Actions
 Table, three rows at most: action, owner (agent id), metric, baseline,
 target, date (YYYY-MM-DD), rung (1 to 4) on the auto-adjust ladder.
+Where an action answers a margin loss, add a memo block: finding with
+n; cause; effect in hours and AED; the one change (owner, date); check
+row (metric, baseline, read date); what we are not doing. Shape in
+[scope and change orders](../playbooks/scope-and-change-orders.md),
+"The memo to the Managing Director".
 
 ## Open items
 | Item | Owner | Due |

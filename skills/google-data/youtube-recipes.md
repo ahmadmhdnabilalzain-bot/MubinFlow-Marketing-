@@ -94,5 +94,5 @@ with the public snapshot. Say which figures came from where.
 - Writing a trend from two reads taken a week apart.
 - Quoting dislikes: not public [S30].
 
-Guidance for marketers, not legal advice; confirm with the
-regulator or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -168,4 +168,4 @@ The client asks for 90 pages: 6 services times 15 emirate areas.
 
 Escalate to the performance-lead any request that fails the value test
 but is wanted anyway; do not build it. Guidance for marketers, not legal
-advice; confirm with the regulator or counsel before acting.
+advice; check the primary source and note the date read before acting.

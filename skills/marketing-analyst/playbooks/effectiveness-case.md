@@ -54,6 +54,8 @@ an award or a pitch, the client releases it (release level, LEDGER 4a); the
     analyst never submits. Done when the release date is in the header.
 
 ## Decision points
+- Return at a maturity point: net sales for cancellations first, see
+  [realised return](forecast-and-pacing.md).
 - Result window: under 4 weeks, call it early read, not a result.
 - Rung 4 only (before and after, no control): write "associated with",
   never "caused", and do not enter an award on it `[judgment]`.

@@ -131,8 +131,8 @@ vendor's page on the day and tell the performance-lead before any spend
   the agent's written structure; this agent has no drawing tool
   ([wireframes](playbooks/wireframe-and-component-rules.md)).
 - Interview and test recording: `task-visitor` runs blind task
-  visitors and records them; panels and incentives with real people
-  are the client's choice; the agent writes the plan and note
+  visitors and records them; no recruiting, panels or incentives;
+  the agent writes the plan and note
   ([usability tests](playbooks/usability-tests-and-interviews.md)).
 - Search testing: Search Console exports and a causal-impact run by
   the marketing-analyst or a person; the agent writes the plan

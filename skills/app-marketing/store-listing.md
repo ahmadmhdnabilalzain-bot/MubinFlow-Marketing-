@@ -88,5 +88,5 @@ Rimal Roastery launches a reorder app. Name "Rimal Coffee", subtitle
 fast"). Both are inside 30. Keyword field filled with search words
 not already in name or subtitle.
 
-Guidance for marketers, not legal advice; confirm with the store or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -3,8 +3,29 @@
 Read when a client gives its contact hours and wants night and weekend
 answers, or asks for 24/7 cover it has not funded. It extends
 [out-of-hours cover](out-of-hours-and-night-cover.md); the figures here
-are working rules [judgment] and every rate comes from the client's
-agreed rate card, read that day.
+are working rules [judgment] and every price is the costing analyst's
+cost sheet x 5, in AED, never a client rate card or a discount.
+
+## Do this first: count the hours, then the share outside them
+
+Before any tier or matrix, write four numbers. Without them the matrix
+is an opinion; the share is the evidence that justifies the tiers and
+the fall-through.
+
+1. Hours on duty per week (the client's hours x days on).
+2. Hours off duty: 168 less line 1, and that as a share of the week.
+3. Weekly events of the class in question x that share = events that
+   arrive with nobody on duty. Round it. If the count is a range,
+   state the result as a range. Write the number, never "some arrive
+   at night".
+4. Only then build the matrix below.
+
+Worked case, a dental practice open six half-days: Sat to Thu, 09:00
+to 13:00, 4 hours x 6 = 24 hours on duty. Off duty: 168 - 24 = 144
+hours, 86 per cent of the week. The practice logs 7 to 9 regulated
+health queries a week. 7 x 0.86 = 6.0; 9 x 0.86 = 7.7. So 6 to 8 of
+them arrive with nobody on duty. That figure, not a feeling about
+nights, sets the on-call tier. [judgment]
 
 ## When you need X, read from the line of Y
 
@@ -50,20 +71,24 @@ no window, so the gap is only delay: the matrix says so.
 The line is the one neutral line in [holding lines](holding-lines.md),
 with the next duty hour named; then level 4: call inside 15 minutes,
 second number after 5, hand-up in five lines, no more public words
-([escalation](escalation-speed.md)). If no on-call person exists, the
-call is the Account Manager's and the gap goes to "Cost the gap".
+([escalation](escalation-speed.md)). The on-call person is the
+client's own, named in the matrix; the agency has no person to wake.
+If the client has named none, the agent alerts the Account Manager,
+which tells the client, and the gap goes to "Cost the gap".
 
 ## Cost the gap
 
 1. Count uncovered hours: 168 less the funded hours. Here 123.
 2. Count what is actually promised in them: the wake-up phone route
-   (a named on-call person, two numbers) and any replies.
-3. Price each at the client's agreed rate for that kind of hour; a
-   night or weekend uplift only if the rate card states one. No rate
-   on the card means the line reads "rate not known: asked of the
-   Account Manager", never a guess.
-4. For true 24/7 replies: 168 hours over a 40-hour week is 4.2
-   people before leave and sickness, so say "more than four".
+   (the client's named on-call person, two numbers) and any replies.
+3. Send each kind of hour to the costing analyst; the price is the
+   cost sheet x 5 in AED, with a night or weekend line only if the
+   sheet has one. No sheet yet means the line reads "price not known:
+   asked of the costing analyst", never a guess.
+4. For true 24/7 replies: the agent drafts at any hour, but a reply
+   outside the rules waits for the client's release. Releasing at all
+   hours needs 168 / 40 = 4.2 of the client's staff before leave and
+   sickness, so say "more than four of your people".
 5. Write the choice the client has: (a) holding line plus on-call for
    wake-up classes only; (b) funded blocks at the busiest evening
    hours, measured by the share answered inside the window; (c) full

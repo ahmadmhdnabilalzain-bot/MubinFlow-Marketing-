@@ -63,5 +63,5 @@ any tool or platform change.
   proof: tagged posts are the easy ones. Include untagged mentions.
 - Fixing recall by widening the query without re-testing precision.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -46,7 +46,8 @@ the report.
 7. Log the merge: old ids, new id, rule applied, who. A hashed
    suppression record survives even if the person's data is erased.
 8. If the unsubscribe reason or scope is unclear, hold marketing on
-   the affected channel until a person checks.
+   the affected channel until the record shows the scope; the stricter
+   reading applies meanwhile.
 Worked case: record A: WhatsApp opt-in, 12 March; record B: email
 unsubscribe, 2 June. Same person by mobile and email. Result: email
 marketing off; WhatsApp marketing stays on with its proof; service

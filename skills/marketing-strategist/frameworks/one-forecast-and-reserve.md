@@ -31,13 +31,29 @@ must agree.
   X inside a phase.
 - Shares of phases plus the reserve sum to 100 per cent. Done when
   they do.
+- Cutting a budget: protected lines, then the reserve last. A reserve
+  spent to meet a cut is a draw: show the held figure after the draw
+  and the stage gate that releases it. The reserve covers the date
+  risk that made it necessary; spending it on the cut leaves that
+  risk unfunded, and the cut returns as an overrun later.
+
+Worked case (made-up, a conference series): budget AED 500,000, reserve
+10 per cent (AED 50,000) for a venue date not yet announced. A cut of
+AED 75,000 is asked. Protected lines first: speaker fees and the
+contracted venue deposit, AED 190,000. Cut AED 60,000 from paid reach
+and AED 15,000 from print. The reserve stays at AED 50,000, held to
+the date gate; if the client insists on drawing AED 15,000, write
+"held AED 35,000 after the draw; released on the venue date by the
+named owner". [judgment]
 
 ## Incrementality design
 
 Every plan with paid media names a design before launch: holdout of
 a share of the audience, a geo split with matched areas, or a platform
 lift study. Write the owner, the size, the start date, what it will
-read, and its weakness. "The media agency does it" is an owner only
+read, and its weakness. Geo tests are weak where shoppers cross emirate lines;
+where leakage is likely choose a time-based on/off or a customer-level
+holdout. "The media agency does it" is an owner only
 with a date and a named person. If no design is possible, write
 "Not known: asked" and say what is lost.
 

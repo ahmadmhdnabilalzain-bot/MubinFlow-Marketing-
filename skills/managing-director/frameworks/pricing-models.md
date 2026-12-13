@@ -38,7 +38,8 @@ results-linked fees: [pricing an AI agency](ai-agency-pricing.md).
 - Fails by drift: favours add up. Track actual spend against the
   sheet monthly; the Operations Manager flags 20% over, and a new
   sheet follows. [judgment]
-- Minimum term three months, then monthly with 30 days' notice.
+- Fixed term of three months at least, no auto-renewal; a renewal is a
+  new agreement (4ea).
 
 ## Project
 
@@ -72,23 +73,20 @@ results-linked fees: [pricing an AI agency](ai-agency-pricing.md).
 - A price moves when a rate or the package moves: the Costing Analyst
   re-estimates and the new total x 5 is the new price. No other
   uplift is added.
-- Method: 60 days' written notice with the new sheet's kinds and
-  counts; offer alternatives (fewer pieces, a longer term at the old
-  price while the rate card allows). [judgment]
+- Method: tell the client the new sheet's kinds and counts before the
+  next invoice; offer alternatives (fewer pieces), each costed by a new
+  sheet and priced sheet x 5, paid in advance. [judgment]
 
 ## Discounts
 
-Two rules, both plain. The price is the cost sheet times five, with
-no minimum package price (4cl). A discount may not take the margin
-under the owner's floor: the owner sets it, and `marketingApplyDiscount`
-in `proposal-discount.ts` refuses any discount that would, naming the
-most that can be given. The floor is a limit on discounts, not a
-minimum price.
+One rule. The price is the cost sheet times five, with no minimum
+package price (4cl). No discount, margin test, fee review or
+retention offer changes it (4ch, 4bh); there is no discount to apply.
 
-Trade, never give: shorter payment time, longer term, volume, referral,
-case study, always by a new sheet at the changed scope, never a lower
+Trade, never give: a longer term or a smaller package, always by a new
+sheet at the changed scope and priced sheet x 5, never a lower
 multiplier. A discount recorded as "goodwill" resets the price anchor
-for the next renewal.
+for the next renewal, so none is given.
 
 ## Worked mini-example
 

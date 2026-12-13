@@ -27,8 +27,9 @@ destination plate, the framework
 3. Pull the matte as a core and an edge (garbage matte first to drop
    what is not the subject [S3]). Core alpha at least 0.98 inside the
    body; edge band kept soft where the subject is soft.
-4. Treat the edge: choke 0.5 to 1 px, feather 0.5 to 1.5 px at 1080
-   width, then match the plate's own edge softness. [judgment]
+4. Treat the edge: choke 0.5 to 1 px, feather 0.5 to 1.5 px at a frame
+   1080 px wide (a 1080 x 1920 vertical), then match the plate's own
+   edge softness. [judgment]
 5. Remove the old background's colour from the edge (despill or
    decontaminate) and check skin has not gone grey. [S2]
 6. Put the cut-out on three flat backgrounds (black, mid grey, white)

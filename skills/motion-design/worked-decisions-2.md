@@ -36,8 +36,8 @@ against level; holds against reading time.
 ## 8. A call-to-action spring that clips the edge
 
 **Situation.** Daleel Home Care, 9:16. The "Book on WhatsApp" button is
-760 px wide on 1080, side margin 120 px. The designer likes a springy
-pop.
+760 px wide on a frame 1080 pixels wide, side margin 120 px. The
+designer likes a springy pop.
 
 **Junior.** Default spring (stiffness 100, damping 10). Peak scale
 1.163 gives 884 px: 98 px margin, inside the 120 px limit. The fix

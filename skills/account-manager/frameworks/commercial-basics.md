@@ -42,7 +42,8 @@ early.
   from 2027; one report gives 1 January 2027 for the largest businesses and 1
   July 2027 for those with revenue under AED 50 million [S32]. Check which phase
   the client and the agency fall in; Finance owns this. Guidance for marketers,
-  not legal advice; confirm with the regulator or counsel before acting.
+  not legal advice; check the primary source and note the date read before
+  acting.
 
 ## Notice, intellectual property and reporting positions
 
@@ -50,10 +51,11 @@ A client may ask to shorten notice, take all intellectual property
 and receive more reporting. You do not agree terms; you hold a
 position for the Managing Director and counsel.
 
-- **Notice**: a longer notice protects both sides. Hold 90 days;
-  move toward 60 as a trade (for a term or a fee), not to 30, and
-  make it mutual: the agency gives the same notice. Notice is
-  in writing from a named person.
+- **Notice**: payment in advance is final; no client notice period or
+  cancellation right is offered or traded; where a law gives the client a
+  right, the law prevails [judgment]. What the agency owes a supplier
+  (a creator, a media owner, a printer) follows that supplier's written
+  terms; notice to a supplier is in writing from a named person.
 - **Intellectual property**: commissioned creative, once paid for,
   belongs to the client under the contract. The agency keeps its
   templates, tools, methods and know-how, and the client receives a
@@ -66,9 +68,8 @@ position for the Managing Director and counsel.
   dashboard plus a fortnightly call in place of weekly written
   reports, with a named exception report when a measure moves past a
   limit. If weekly is kept, price the hours it adds.
-- **Say it as a pair** (see
-  [negotiation](negotiation-scope.md)): "Sixty days, mutual, in
-  return for a twenty-four month term."
+- **Say it as a pair** (see [negotiation](negotiation-scope.md)): a
+  reporting change for a named return, never a notice or price change.
 - Guidance for marketers, not legal advice; counsel reads the terms.
 
 ## Cheques and late payment
@@ -85,8 +86,8 @@ Post-dated cheques are a normal UAE way to secure payment.
   the agreement and the current law; no statutory cap is confirmed here
   [unverified]. Put a late-payment clause in the contract and let the Managing
   Director and counsel decide whether to use it.
-- Guidance for marketers, not legal advice; confirm with the regulator or
-  counsel before acting.
+- Guidance for marketers, not legal advice; check the primary source and note
+  the date read before acting.
 
 ## Chasing late payment without losing the client
 

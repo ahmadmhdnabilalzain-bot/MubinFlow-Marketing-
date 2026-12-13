@@ -44,9 +44,12 @@ wants to replace Display campaigns.
 - Channel controls: run across all channels unless a creative needs one
   (a vertical creator video for Shorts only). Google's guidance is that
   all-channel delivery finds the lowest CPA over time [S807][S808].
-- Bidding ladder: start on Maximise conversions, move to target CPA or
-  ROAS after about 50 conversions; target CPC and Maximise clicks serve
-  traffic goals only and need no conversion tracking [S807][S809].
+- Bidding ladder: start on Maximise conversions. Demand Gen Target ROAS
+  has a Google start condition (about 50 conversions in 35 days; read
+  the help page on the day); Target CPA states no start minimum.
+  Google's 30 conversions is a guide for when to judge results, not a
+  start rule. Target CPC and Maximise clicks serve traffic goals only
+  and need no conversion tracking [S807][S809].
 - Budget: at least 10 times the target CPA, and under 80% of budget spent
   when healthy [S807]. Rules for change size, waiting time and
   evaluation are in

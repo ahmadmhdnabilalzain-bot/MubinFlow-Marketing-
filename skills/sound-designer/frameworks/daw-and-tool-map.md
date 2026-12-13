@@ -95,5 +95,5 @@ DAW; a person runs this session."
 - A plugin chain no one wrote down, so a re-cut cannot match.
 - Handing over a mix instead of stems.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

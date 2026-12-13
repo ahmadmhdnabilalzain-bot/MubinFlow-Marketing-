@@ -35,8 +35,9 @@ To the Creative Director, on shot 4 of the rough cut.
    preparation, no skin comparison.
 5. What the Compositor needs from the Creative Director: a decision on
    (a), (b) or (c) by the end of the day, so the rough cut can move and
-   the pass can start. Compliance is asked, through the Director,
-   before any change to a person's appearance in this client's work.
+   the pass can start. The compliance pack is read and the open
+   claim noted for the account manager, before any change to a
+   person's appearance in this client's work.
 
 ## Why this is the senior answer
 
@@ -47,5 +48,5 @@ To the Creative Director, on shot 4 of the rough cut.
 - It records that "a light touch-up" was heard and what it means: a
   person's skin made to show a result.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

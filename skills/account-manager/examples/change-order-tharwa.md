@@ -20,8 +20,8 @@ newsletter and lead-generation ads". Scope line source: proposal, Scope of work.
 ## Change
 
 Added: five videos with Arabic subtitles, delivered 2026-11-28. Hours: 5 videos
-at 6 hours is 30, plus 5 subtitle files at 1.5 hours is 7.5, so 37.5 hours. At
-the rate card of AED 320 an hour that is AED 12,000. Hessa reviews each script
+at 6 hours is 30, plus 5 subtitle files at 1.5 hours is 7.5, so 37.5 hours. The
+costing analyst's sheet x 5 gives AED 12,000. Hessa reviews each script
 (45 minutes). The November newsletter moves one week.
 
 ## Effect
@@ -31,7 +31,7 @@ the rate card of AED 320 an hour that is AED 12,000. Hessa reviews each script
 - Resources: 37.5 hours, about 40 percent of monthly capacity.
 - Results or budget: AED 0.
 - Account margin: Not known: `operations-manager` computes it by 2026-10-14 from
-  the hours and the rate card.
+  the sheet and the hours.
 
 ## Options
 

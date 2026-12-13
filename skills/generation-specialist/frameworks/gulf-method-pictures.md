@@ -47,7 +47,8 @@ A model's own claim about text is a lead, never a result (see the playbook).
 2. **Put the room where an Arabic reader looks first.** The eye enters at
    the top right and moves left. For a headline-over-picture, keep the
    subject left of centre or low, and the plain area top right or right
-   [judgment]. For an English cut, mirror it.
+   [judgment] [unverified]: an untested convention, tested by the
+   [direction procedure](../uae.md). For an English cut, mirror it.
 3. **One plain area per script.** If one picture serves both, leave a
    plain band top or bottom wide enough for either direction rather than
    a side block that favours one.

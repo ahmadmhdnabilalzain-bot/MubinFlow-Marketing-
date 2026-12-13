@@ -52,6 +52,39 @@ know on the day. Never cut the power.
 A geo design needs a power check that allows for week-to-week
 correlation before spend: [geo test power](geo-test-power.md).
 
+## A read was confounded: redesign
+
+Use when a test or switch-off was read and something else changed in
+the same window.
+
+1. **Name the confound.** A second change in the window (price,
+   offer, creative, send), a calendar effect (a holiday, pay day,
+   a sale), or a shared audience (the control also saw the other
+   channel).
+2. **State what the read can and cannot show.** It can show the
+   combined movement; it cannot split the effect of the test from
+   the effect of the other change. Write both sentences.
+3. **Offer the safer design**, with its cost:
+   - a staggered or matched-geo holdout, so one change at a time;
+   - a smaller, reversible switch-off with a stop rule written first
+     (for example a floor on qualified leads, checked weekly);
+   - a longer window with 2 to 4 post-weeks, read apart;
+   - or no test, and the cost of not knowing in AED.
+4. **Do not repair it by analysis** and do not reuse the number as
+   evidence. Log it as "confounded, not read".
+
+Rule and reason: a result confounded by a concurrent change cannot
+be repaired by analysis; only a new design can separate the effects.
+
+Worked case, unlike a paused-spend test: an email send went out in
+the same week as a price change, and orders rose 12 per cent
+[judgment]. Confound: price and send overlap. Can show: the pair
+lifted orders. Cannot show: which one did. Redesign: next send goes
+to a random 90 per cent with 10 per cent held out, price unchanged
+for that window, read on orders per recipient at the counts the
+[power check](geo-test-power.md) allows; if volume is too small,
+say the effect stays unknown and what that costs.
+
 ## In the report
 
 A result is called "incremental" only when a design read it. Otherwise

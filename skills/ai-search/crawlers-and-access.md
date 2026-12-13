@@ -107,5 +107,5 @@ Crawling and copyright law, and data protection, are in the
 [compliance](../compliance/SKILL.md) pack (files on ip-and-likeness and
 data-protection).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

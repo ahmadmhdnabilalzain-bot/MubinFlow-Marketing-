@@ -51,6 +51,14 @@ reader will look for it.
    (`choosing-models.md`). Done when no part is left to a model that
    cannot be shown to hold it (lettering, logos, Arabic, a product's
    face).
+4b. Reconcile the figures before the estimate. (1) Recompute every
+   total from its lines. (2) List differences beside the budget, never
+   as budget lines. (3) Client ad spend, permits, third-party licences
+   (music, stock, fonts, creator rights) and printing are separate
+   quote lines at what they cost the agency: not multiplied by five, no
+   mark-up (4ch). A licence line appears only when the client asks for
+   something that needs one. Every paid service the agent uses is inside
+   the cost sheet x 5 (`../tools.md`). No padding line.
 5. Budget attempts by shot class and declare every step before the first
    call, with kind, provider, estimate and request sheet
    ([takes and attempt budget](../frameworks/takes-and-attempt-budget.md)).
@@ -64,7 +72,12 @@ reader will look for it.
    `platform-specs` delivery ceilings; never copy a figure.
 8. List the rights: each person, place, track, font and clip has a row
    with its kind and reference; where not yet known, write "Not known:"
-   and how it will be found.
+   and how it will be found. Mirror the plan check (item 7): one row per
+   generated element class (plates, crowds, period settings, voices,
+   music, likenesses) with consent or licence, owner, date and status;
+   exclusion rows with cost and action; the five risk themes (late
+   vendor, rating, music, an AI fault found late, Ramadan timing); a CSV
+   with every comma field quoted, equal field counts, parsed back.
 9. Say who does what: agent or person, with an owner for each task.
 10. Score the plan on the sheet of the `video-production` pack
     (`plan-scoring.md`) with evidence for each line. Done when the average

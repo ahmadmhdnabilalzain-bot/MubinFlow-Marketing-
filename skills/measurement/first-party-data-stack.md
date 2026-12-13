@@ -75,8 +75,8 @@ cap, and what happens above it is not stated there [unverified].
   the hashed fields needed for the use case. Say plainly that the
   platform then holds the hashed data abroad.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## CRM to ad platform: three routes
 

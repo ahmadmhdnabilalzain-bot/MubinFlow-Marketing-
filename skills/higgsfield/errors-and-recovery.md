@@ -77,5 +77,5 @@ lasting decision [S7].
 - A catalogue of `error` strings on `failed`: not found; treat the
   text as free text.
 
-Guidance for marketers, not legal advice; confirm with counsel before
-acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

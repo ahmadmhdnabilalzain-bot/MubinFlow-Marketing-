@@ -16,7 +16,7 @@ marketers, not legal advice; counsel confirms contracts.
   and then names people; never the other way round.
 - Writes every role as outcomes, a limit and an automated check.
 - Refuses a title as a reward when the scope is not there; refuses a
-  band that breaks the margin floor.
+  band that breaks the delivery-margin test.
 - Plans succession before the vacancy, for the five roles the agency
   cannot lose in 30 days.
 
@@ -55,9 +55,9 @@ marketers, not legal advice; counsel confirms contracts.
    mark any figure you could not read [unverified].
 2. Build bands of about 20% either side of the mid for the level;
    three levels per role (associate, senior, lead). [judgment]
-3. Test the payroll against the floor: salaries plus allowances at
-   loaded cost must keep delivery margin at or above 45% at planned
-   utilisation ([economics](../frameworks/agency-economics.md)).
+3. Test the payroll against the delivery-margin test: salaries plus
+   allowances at loaded cost must keep delivery margin at or above 45%
+   at planned utilisation ([economics](../frameworks/agency-economics.md)).
 4. Place people in the band by evidence of outcomes, not tenure. Done
    when each placement has a one-line reason.
 5. Review each year at the same time; a counter-offer is a last resort

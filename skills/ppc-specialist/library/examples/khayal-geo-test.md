@@ -1,8 +1,8 @@
 # Example: geo test for Khayal Furniture (fictional)
 
 Client: Khayal Furniture, 9 showrooms and an online shop. Author:
-`ppc-specialist`. Method: [geo test design](../frameworks/geo-test-design.md)
-and [break-even share](../frameworks/break-even-incremental-share.md).
+`ppc-specialist`. Method: [geo test design](../../frameworks/geo-test-design.md)
+and [break-even share](../../frameworks/break-even-incremental-share.md).
 Invented figures; do not reuse them as benchmarks.
 
 ## 1. Question and decision

@@ -43,8 +43,9 @@ meanings: [generation-plan](../templates/generation-plan.md).
    what is looked at and what passes.
 6. Set `attempts` to 1 or 2: 2 for the assets whose risk score is 1 or 2,
    or that depend on a new reference; 1 where the shot is safe or an
-   anchor already carries it [judgment]. A third attempt is never planned
-   (the operator decides it; the host refuses it).
+   anchor already carries it [judgment]. A third attempt is never planned:
+   none exists (`LEDGER.md` 4k); the engine refuses it and no person
+   decides it. Actual cost may not pass twice the estimate.
 7. Write `risks`: for each asset with `attempts` 2, or a risk point, what
    may fail the first time and the fall-back (another
    model, a composite, a changed shot), with the fall-back's own
@@ -62,6 +63,30 @@ meanings: [generation-plan](../templates/generation-plan.md).
    passes on evidence.
 10. Send to the `quality-reviewer` and then the `creative-director`. Answer
     a refusal row by row; do not argue a taste.
+
+## Expected attempts
+
+The cap stays: two attempts at most per component (`LEDGER.md` 4k, 4de);
+the aim is a first-time pass in about nine cases in ten [judgment].
+Use the acceptance rate to judge whether a job is ready to plan.
+
+1. Per asset, p = the stated or measured acceptance rate for one attempt.
+2. Expected attempts = 1 / p.
+3. If 1 / p is above 2 (p below 0.5), the job is not ready: the plan says
+   so, and the prompt, the model or the reference is fixed first. Do not
+   plan more attempts, a third attempt or a larger reserve to cover it.
+4. If 1 / p is 2 or less, plan `attempts` 1 or 2 by the rule above; the
+   estimate is the worst case of two attempts.
+5. Every row that shows a person carries its consent or clearance id
+   (see [people and consent](people-and-consent.md) and
+   [before submit](../checklists/before-submit.md)).
+
+Worked case (fictional): a hotel lobby still where a doorman's hands show,
+measured p = 0.4 per attempt. 1 / 0.4 = 2.5, above 2: not ready. Verdict:
+"not ready; reframe so hands are out of shot, then re-measure". A framing
+with p = 0.8 gives 1 / 0.8 = 1.25: ready, `attempts` 2 at most, consent id
+of the invented doorman in the row. Chance of passing within two attempts
+at p = 0.4 is 1 - 0.6 x 0.6 = 64 per cent, short of the aim of 90.
 
 ## Decision points
 

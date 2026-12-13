@@ -50,6 +50,25 @@ the Account Manager can use.
   language) and re-cost; do not move the multiplier or round up to the
   offer.
 
+## When the quantum is bigger than the cost
+A one-image job can have a sheet of a few fils, and the round-up to
+the next AED 10 is then larger than the whole cost.
+1. Compute the sheet and the round-up effect and show both. Do not
+   change the rounding rule (owner, 4ch).
+2. Say what drives cost on a tiny job: reviewer time and rounds, not
+   tokens. Unlimited rounds are the real cost.
+3. Propose, do not only ask: one revision on clear feedback inside the
+   price; each further round a change order at sheet x 5, paid first
+   (4ea); send it to the Operations Manager to set.
+4. The Managing Director hears the effect in one line.
+Worked: a one-image job, sheet USD 0.04 (AED 0.15); x 5 = AED 0.73;
+price AED 10; the round-up is AED 9.27, 63 times the sheet. A client
+asks for five rounds: one is in the price; rounds two to five are four
+change orders, each at its own sheet x 5, rounded up, paid first.
+Line to the Managing Director: "On a AED 0.15 sheet the AED 10 step is
+nearly all of the price; the cost is review time, so rounds are
+limited by change order."
+
 ## Order of the reply
 1. What is missing: the usage list, the languages, the must-keeps.
    The inquiry is asked, never guessed.

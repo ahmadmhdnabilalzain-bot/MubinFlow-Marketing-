@@ -74,5 +74,5 @@ prompt are in [store-review-privacy](store-review-privacy.md).
 - Reading the first postback as the whole story: the second and third
   cover days 3 to 35. [S16]
 
-Guidance for marketers, not legal advice; confirm with the platform or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

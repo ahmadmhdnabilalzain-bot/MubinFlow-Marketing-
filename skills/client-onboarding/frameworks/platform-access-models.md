@@ -11,10 +11,8 @@ reports a screen that does not match.
 2. Request the least level that does the job, and write the reason in
    the `access-checklist`.
 3. Use the platform's own sharing screen. Never ask for or accept a
-   password, code or recovery detail. UK NCSC guidance says delegation
-   should be used instead of sharing accounts wherever possible
-   [S18], and NIST guidance puts credential sharing outside what a
-   subscriber should do [S19].
+   password, code or recovery detail: delegation to named users is the
+   rule, and a shared login hides who changed what [judgment].
 4. The client's owner login should have two-factor sign-in on. Meta
    requires it on the sharing portfolio [S1].
 5. Ask for two owners or admins on the client side, so access survives

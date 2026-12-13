@@ -55,7 +55,9 @@ client approval times, access status.
    client update, day-45 and day-90 reviews with decision rules
    ([review and refresh](review-refresh.md)). Done when dates are set.
 9. **Add buffers and the not-doing list.** Reserve 15% of capacity for
-   rework; list what is deliberately deferred and why. [judgment]
+   rework; list what is deliberately deferred and why. [judgment] The
+   not-doing list is required output: it sits under "Open items" of
+   the roadmap, each line with the reason and the date it is reread.
 
 ## Two tracks
 

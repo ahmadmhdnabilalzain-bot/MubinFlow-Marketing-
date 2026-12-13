@@ -5,7 +5,7 @@ Verified: 2026-12-11
 Use with [incrementality](incrementality.md) when a client wants to know
 whether a line of spend causes sales and a platform lift study is not
 available or does not cover stores. Example:
-[Khayal geo test](../examples/khayal-geo-test.md).
+[Khayal geo test](../library/examples/khayal-geo-test.md).
 
 ## Write before the start
 

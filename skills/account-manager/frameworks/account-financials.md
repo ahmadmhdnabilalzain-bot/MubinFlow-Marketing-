@@ -9,30 +9,31 @@ renewal, a change order or a price talk. You do not set prices, issue
 invoices or move money; finance and the Managing Director do. You read
 the numbers, forecast, schedule billing with the client and pace media.
 Fee models and invoice facts live in
-[commercial basics](commercial-basics.md); effective hourly rate rules in
+[commercial basics](commercial-basics.md); scope economics in
 [negotiation and scope economics](negotiation-scope.md).
 
 ## The monthly account sheet
 
 One row per account, six lines, same dates as the report:
 1. Fee earned this month (AED, ex VAT) and year to date.
-2. Hours worked by role, and effective hourly rate = fee / hours.
-3. Cost of those hours at internal cost; margin = (fee - cost) / fee.
-4. Extras absorbed (hours and AED at the rate card).
+2. Hours worked by role against the hours on the cost sheet.
+3. Cost of those hours from the cost sheet; margin is the sheet total
+   x 5 less the sheet cost, read as a check, never as a price input.
+4. Extras absorbed (hours and AED at cost sheet x 5). An extra is a
+   change order, paid first; an absorbed one is a gap to close.
 5. Media: budget, spent, pace, forecast (client's money, not revenue).
 6. Receivables: invoiced, paid, overdue, days late.
 
-Flags: effective rate below the card by more than 15 per cent; margin
-below the floor in the agency-economics framework for three months;
-absorbed extras above 10 per cent of fee; any invoice over 30 days
-late [judgment]. A flag gets a note and an action, never silence.
+Flags: hours worked above the sheet by more than 15 per cent; absorbed
+extras above 10 per cent of fee; any invoice over 30 days late
+[judgment]. A flag gets a note and an action, never silence.
 
 ## Revenue forecast (next three months)
 
 1. List contracted fees by month (retainers, project milestones).
 2. Add change orders signed; add pending ones at a stated probability
    (signed 100 per cent, sent 50, discussed 25) [judgment].
-3. Subtract known cuts: a pause, a notice, a scope reduction.
+3. Subtract known cuts: a pause or a scope reduction.
 4. Show base and downside; a renewal inside 120 days is shown at its
    health-score probability, never as certain.
 5. Reconcile each month; explain any variance over 10 per cent.
@@ -66,40 +67,33 @@ late [judgment]. A flag gets a note and an action, never silence.
    fees. The client owns the ad accounts; see media money and
    transparency in the managing-director pack.
 
-## Re-pricing an over-serviced account
+## An over-serviced account
 
-Three months of flags: show the client the hours by task, the extras,
-and three options (reduce scope, re-price, phase). Go through the
+Three months of flags: show the client the hours by task and the
+extras, and move the extras to change orders at cost sheet x 5, paid
+first. The price of the base scope stays the cost sheet x 5; no
+discount, fee review or retention offer is made. Go through the
 Managing Director; present with the data, in writing.
 
-## Cost to serve, floor and option arithmetic
+## Cost to serve arithmetic
 
-Use before any price talk. Inputs: fee per month (ex VAT), hours per
-month, internal cost per hour, rate card per hour.
+Use before any scope talk. Inputs: sheet cost per month, hours per
+month on the sheet, hours worked.
 
-1. Cost to serve = hours x cost per hour.
-2. Margin = fee less cost; margin per cent = margin / fee.
-3. Effective rate = fee / hours; gap to card = 1 less rate / card.
-4. Floor fee = cost / (1 less the target margin). Target margin comes
-   from the agency-economics framework; 20 per cent is used below.
-5. For each option: new fee, new hours, cost, margin, effective rate.
+1. Price = sheet total x 5 (4ch). It is the only price.
+2. Cost to serve = the sheet cost of the hours actually worked.
+3. Gap = hours worked less hours on the sheet; each gap hour above the
+   sheet is an extra for a change order, priced from its own sheet.
+4. Pass-throughs (ad spend, permits, licences, printing, platform
+   message fees) are listed at cost with no mark-up.
 
-Worked example (invented): fee AED 62,000, 215 hours, cost AED 190,
-card AED 320.
-- Cost 215 x 190 = AED 40,850; margin AED 21,150 (34 per cent);
-  effective rate AED 288 (10 per cent below the card).
-- 25 per cent off: fee AED 46,500; margin AED 5,650 (12 per cent);
-  rate AED 216 (32 per cent below the card). Below the floor.
-- Floor at 20 per cent margin: 40,850 / 0.8 = AED 51,063, shown as
-  "near AED 51,000". Shown to the Managing Director only.
-- Trade: 185 hours at AED 52,700 (15 per cent off): cost AED 35,150;
-  margin AED 17,550 (33 per cent); rate AED 285. The hours fall
-  because reporting and call cadence change; the fee falls because the
-  hours do. A discount with the same hours is a gift.
-- Term trade: a lower fee for 24 months needs the floor to hold for
-  the whole term; add a rate review at month 12.
+Worked example (invented): sheet cost AED 12,400 for 215 hours, price
+AED 62,000; 245 hours worked. The 30 extra hours are costed on a new
+sheet, priced x 5 and paid first. They are never absorbed and never
+traded for a lower fee.
 
-The Managing Director prices; you bring the sums and the trades.
+Not offered: a lower fee for a longer term, a reduction for the same
+hours, or any price below sheet x 5.
 
 ## Contract before booking, float and deposits
 
@@ -135,9 +129,9 @@ Media is booked against a signed schedule, never against a promise.
 
 ## Worked example: Daleel Home Care, April
 
-Fee AED 9,000 ex VAT (assumed for this example); hours 41; effective
-rate AED 220 against a card of AED 320: 31 per cent below, flag.
-Extras absorbed 9 hours (AED 2,880 at card). Media AED 18,000: at
+Fee AED 9,000 ex VAT (assumed for this example); hours 41 against 32
+on the sheet: 28 per cent over, flag. The 9 extra hours go to a change
+order at cost sheet x 5, paid first. Media AED 18,000: at
 day 14 spent AED 10,800; pace = 10,800 / (18,000 x 14/30) = 129 per
 cent. Flag: capacity is the limit (see the plan), so ask to slow
 spend. Forecast: May fee 9,000; a pending change order (AED 3,200)

@@ -27,7 +27,8 @@ client's licence documents and logo files, if any.
 3. Ask the client which kind of licence they hold: mainland department
    or free-zone authority (`uae.md`). Done when the answer is on the data
    sheet; no licence line is laid out before it.
-4. Choose the languages: two native editions is the default
+4. Choose the languages: two editions, each designed in its own
+   language, is the default
    ([bilingual options](../frameworks/bilingual-options.md)). Done when
    each item has its edition type recorded.
 5. Fix the order of work: data sheet, confirm gate, copy, profile, then

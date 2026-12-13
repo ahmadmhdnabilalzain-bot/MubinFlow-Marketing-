@@ -87,5 +87,5 @@ A consultation page visited three times in a week with no booking gets
 a plain price card and a WhatsApp prompt, not a discount. Injectables
 carry no offer at all (regulated claims): route to compliance.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

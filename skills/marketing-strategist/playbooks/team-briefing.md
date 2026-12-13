@@ -34,6 +34,12 @@ Artifacts consumed: `marketing-strategy`, `content-pillars`,
    `measurement-plan` v2), the Project Manager (roadmap), the Social
    Media Manager, Copywriter, SEO, PPC, CRO and CRM specialists. Done
    when each consumer has a row with a date.
+3b. **Arabic in a brief.** Any Arabic line carries its automated check:
+   model-reader panel plus OCR round trip (and the attested-usage
+   sheet from the `gulf-reader` pack); the brief names the risk they
+   hide (a dialect nuance a model reader can miss) and where it is
+   written down; no step waits for a person. Done when each brief
+   row says so.
 4. **Reconcile.** Where reviewers disagree (formats, claim limits,
    platform specs) settle with the evidence and record the decision as an
    Open items row. Done when the disagreement is closed in writing.

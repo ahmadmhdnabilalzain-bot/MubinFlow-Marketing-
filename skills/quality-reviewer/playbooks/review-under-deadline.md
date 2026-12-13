@@ -38,12 +38,25 @@ and the viewer's and machine checks available to run.
    list and rows done), refused (with code and cause), not reviewed.
    Not reviewed is never released: it waits, and the date it can be
    read is written.
-7. **Write what ships on the booking day**: only cleared assets, by
+7. **After any re-render or re-export, re-measure** integrated
+   loudness, true peak and length on the whole file, then read the
+   changed range, head and tail. The check list is rerun, not
+   patched. Reason: encoders and limiters change level across the
+   whole file, so "the loudness is untouched" is never written
+   without a new measure.
+8. **Write what ships on the booking day**: only cleared assets, by
    id, and the plan for the rest, owned by the operations manager.
    Done when the review says which groups can run without the rest.
-8. **Report the share**: redo share against 10 to 20 per cent and
+9. **Report the share**: redo share against 10 to 20 per cent and
    the first-attempt share against 0.9, with the interval. A share
    far under target is sent to the operations manager the same hour.
+
+## Timeline example: a late change
+A card changes with 10 minutes left. The plan carries, in order: the
+re-render lands (0); re-measure the whole file (3 minutes); read the
+changed card, head and tail (3); rerun the check list on the new
+file (2); write (2). The re-measure is a time cost the plan must
+carry; if it does not fit, the file does not ship.
 
 ## Decision points
 - Time cuts the row sample. It never cuts the critical list, the

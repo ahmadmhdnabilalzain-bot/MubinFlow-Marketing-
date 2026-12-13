@@ -6,7 +6,7 @@ Verified: 2026-12-11
 
 A local owner with AED 1,500 to 5,000 a month in total, no conversion
 history, and a wish to be "everywhere". Example:
-[Rakan carpet cleaning](../examples/rakan-small-budget.md).
+[Rakan carpet cleaning](../library/examples/rakan-small-budget.md).
 
 ## 1. One channel, a measured step
 
@@ -34,10 +34,13 @@ automation with no history learns from your first waste.
 
 ## 4. Bid method
 
-Under 30 conversions a month, target-based methods starve. Use maximise
-conversions on the call and WhatsApp click with a ceiling per click, or
-manual bids. Never target return on ad spend. Raise the method only after
-30 conversions in 30 days [S2].
+Under about 30 conversions a month, target-based methods tend to starve
+[judgment]. Use maximise conversions on the call and WhatsApp click with
+a ceiling per click, or manual bids. Never target return on ad spend.
+Raise the method only when the platform's own start condition is met
+(read its help page on the day); about 30 conversions is the guide for
+judging results, not a start rule. For Meta, learning exits at about 50
+results [S2].
 
 ## 5. Arithmetic
 

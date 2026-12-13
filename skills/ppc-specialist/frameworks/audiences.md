@@ -83,5 +83,5 @@ exclusion stops paying twice for the same person.
   cannot absorb more than a few hundred dirhams a day [judgment].
 - Retargeting claimed as growth. It harvests demand created elsewhere;
   see [incrementality](incrementality.md).
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

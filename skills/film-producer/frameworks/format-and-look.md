@@ -56,7 +56,7 @@ shoot vertical if 9:16 is the hero. [judgment]
 - 24 fps (23.976 in practice for television): the cinema look;
   motion blur, a slightly dreamlike motion; the default for any film.
   [S-p1-16]
-- 25 fps: the PAL television rate in the UAE and Europe; use it for a
+- 25 fps: the PAL television rate in the UAE; use it for a
   50 Hz broadcast master. [S-p1-16]
 - 30 fps (29.97): social and live; a plainer, news-like motion.
 - 48 fps: the high frame rate trialled for features; it reads as

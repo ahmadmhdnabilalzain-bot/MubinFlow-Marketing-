@@ -34,7 +34,8 @@ a hybrid [S26].
 
 - 90-day plan from a signed roadmap: stage-gate frame with a weekly
   plan (dates and permits drive it).
-- Regulated launch: stage-gate with permit gates (outside reviewers).
+- Regulated launch: stage-gate with permit gates (the reviewers are
+  client inputs, recorded as such in the plan).
 - Content calendar, social, email sends: Kanban with WIP limits
   (repeatable work).
 - Website build or revamp: hybrid; iterate on discovery, then a

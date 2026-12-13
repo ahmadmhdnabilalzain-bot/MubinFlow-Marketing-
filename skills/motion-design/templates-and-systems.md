@@ -19,7 +19,8 @@ No scene holds a raw number. Write the tokens in the spec header.
   accelerate), `ease.move` (standard), `ease.linear`; springs
   `spring.soft`, `spring.snappy` with their values
   ([easing-and-springs.md](easing-and-springs.md)).
-- Distances: `dist.s 12`, `dist.m 24`, `dist.l 48` px at 1080 width.
+- Distances: `dist.s 12`, `dist.m 24`, `dist.l 48` px on a frame 1080
+  pixels wide (scale by width over 1080).
 - Stagger: `stagger 3` frames; `spread.max 18`.
 - Colours, type and logo files from the brand sheet by name.
 - Hold: reading-time function by words and language (video-editing).

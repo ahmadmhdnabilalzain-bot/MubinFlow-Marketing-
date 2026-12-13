@@ -100,5 +100,5 @@ Judgment from the field, to be confirmed by your own bench
 5. Edit changes too much: restate what must stay as well as what
    changes (prompting-video.md).
 
-Guidance for marketers, not legal advice; confirm with counsel before
-acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

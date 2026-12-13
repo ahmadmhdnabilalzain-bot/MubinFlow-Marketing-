@@ -2,9 +2,10 @@
 
 Verified: 2026-12-06
 
-Use when setting margin floors, reading the scorecard, deciding hires or
-testing a price. Do not copy a benchmark without its definition: the
-sources below measure different things on different agency sizes.
+Use when reading margin, the scorecard, concentration, a late payer or
+a model of the agency, or when deciding hires. Do not copy a benchmark
+without its definition: the sources below measure different things on
+different agency sizes.
 
 ## Definitions the agency uses
 
@@ -21,7 +22,7 @@ sources below measure different things on different agency sizes.
 ## What the sources say, and for whom
 
 - Net margin, digital agencies, 2025, survey of 119 owners and managers
-  mostly in the US: 13% average after tax; 19% for under 10 staff, 12%
+  (not UAE data): 13% average after tax; 19% for under 10 staff, 12%
   for 10 to 24, 9% for 25 to 49, 8% for 50 or more [S2].
 - Project margin where tracked: 35% average, against 13% net [S2].
 - Adviser targets, not averages: delivery margin 60% to 70% of gross
@@ -29,9 +30,6 @@ sources below measure different things on different agency sizes.
   gross income of 55% people, 25% overhead and 20% profit before tax
   and bonuses [S4]. Gross income there means fees less direct costs
   such as freelancers.
-- UK agencies above GBP 1m: average gross profit margin 39% in 2024,
-  with a target of 50% or more [S41]. Utilisation about 65% overall;
-  directors about 33% [S40].
 - Revenue per head: no sourced figure passed the check. Method: fees
   (not pass-through) over the 12 months divided by average full-time
   equivalents, humans only; count AI agents separately. A working range
@@ -43,13 +41,16 @@ Net result: a small agency (under 10 people) can reasonably target 15%
 to 20% net; at 25 or more, 8% to 12% is typical, and 20% is a stretch.
 These are judgement calls built on the sources above. [judgment]
 
-## Floors and targets for this agency
+## Test lines and targets for this agency
 
-- Delivery margin floor: 45% of fees; target 55%. It is measured, not
-  used to set a price: the price is the Costing Analyst's sheet times
-  five ([AI agency pricing](ai-agency-pricing.md)). A margin under 45%
+- A test line is a test of the sheet, never a price input. It is measured,
+  not used to set or change a price (no discount, test line or fee review
+  does): the price is the Costing Analyst's sheet times five ([AI agency
+  pricing](ai-agency-pricing.md)). A brief that gives human-hour costs
+  gets the rule price and the gap raised with the owners.
+- Delivery margin test: 45% of fees; target 55%. A margin under 45%
   means the sheet missed a cost or review time is too high: fix the
-  sheet or the process. [judgment]
+  sheet or the process, never the multiplier. [judgment]
 - Net margin target: 15%; red below 8%. [judgment]
 - Utilisation of billable roles: 70% to 75% target; above 85% for two
   months is a burnout and quality risk; below 60% means overcapacity.
@@ -68,8 +69,8 @@ agency: [judgment]
 
 - Cap at 25% of revenue for any client; amber from 20%.
 - Top three clients combined under 55%.
-- A client above the cap needs a written reduction plan within 90 days,
-  and a termination clause with at least 60 days' notice.
+- A client above the cap needs a written reduction plan within 90 days
+  and a fixed term with no auto-renewal (4ea).
 - Also watch delivery concentration: a client using more than 25% of
   senior hours is concentrated even at a lower revenue share.
 
@@ -97,6 +98,40 @@ A win of AED 1.8m is 1.8 over 6.8, 26.5%: over the cap. Largest lot:
 hours used today and 190 needed is 190 over 640, 29.7%, on fixed
 capacity; hire to 830 and it is 22.9%.
 
+## Raw basis, corrected basis
+
+When a model carries several corrections, hold two bases beside each
+other. Show the raw figure, each correction on its own line with its
+effect, then the corrected figure. Never replace the raw basis: the
+reader must see both, and which correction moved the answer most.
+Do not stack every correction first and show only the end figure.
+
+Worked (fictional, a joinery trade client's account): raw delivery
+margin 52% on AED 480,000 of fees. Correction one, director time priced
+in, minus 4 points: 48%. Correction two, an unlogged rework month,
+minus 3 points: 45%. Show 52%, then 48%, then 45%: the decision (keep,
+re-scope by a new sheet) is read at both ends. [judgment]
+
+## Cash cost of longer terms
+
+State which measure is meant before quoting a number.
+- **Decision measure: extra funding over the standard terms.** The
+  fee tied up beyond the normal terms (here net 30) is the cost to
+  carry: annual fee / 12 x (d - 30) / 30, times the funding rate.
+- **Second: total tied up.** The whole receivable at d days, shown
+  after the extra, never in its place.
+
+Worked (fictional): AED 840,000 a year, net 75 against net 30, funding
+at 8%. Extra tied up: 70,000 a month x 45 / 30 = AED 105,000; cost
+AED 8,400 a year. Total tied up: 70,000 x 75 / 30 = AED 175,000, cost
+AED 14,000. The decision figure is AED 8,400. [judgment]
+
+## When terms or data change a memo
+
+Restate it as ranges, not one point: low and high on each input that
+moved. Name the decision that survives at both ends. Refuse to sign a
+point estimate when an input has moved. [judgment]
+
 ## Worked mini-example
 
 Fictional agency: 11 staff, AED 3.0m revenue a year. Delivery cost AED
@@ -104,16 +139,16 @@ Fictional agency: 11 staff, AED 3.0m revenue a year. Delivery cost AED
 net margin 27.7% before owner pay. Subtract director pay of AED 0.5m
 not in costs: net 11%. The first figure flatters; use the second.
 
-## Test a price in one line
+## Test the sheet, not the price
 
-Price at least cost divided by (1 minus 0.45). Planned cost AED 14,000
-a month gives a floor of AED 25,455 a month. A quote of AED 22,000 earns
-36% and needs scope cut or a rise before it is sent.
+If delivery margin on an account reads under 45%, ask the Costing
+Analyst whether the sheet missed a cost. The price stays sheet x 5; a
+margin test never produces a quote.
 
 ## Failure modes
 
 - Counting AI agents as free capacity: include licence, token and
   review time, or margin looks better than it is.
-- Using a US benchmark to judge a UAE agency without adjusting for
+- Using a non-UAE benchmark to judge a UAE agency without adjusting for
   salary cost and client mix: say so in the scorecard.
 - Targeting utilisation without quality: watch first-time approval.

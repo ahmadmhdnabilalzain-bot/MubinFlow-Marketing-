@@ -16,7 +16,7 @@ per account, `ops-review`, `account-plan`, risk register, last month's
    threshold, status and owner.
 3. **Read money first.** Revenue against plan, delivery margin by
    account, cash and overdue invoices. Done when each account is above
-   or below the floor with the reason.
+   or below the 45% test with the reason.
 4. **Read accounts.** The top five clients by revenue and every amber or
    red account: result against target, health, renewal date. Open the
    client report for any account above 15% of revenue. Done when each
@@ -36,8 +36,9 @@ per account, `ops-review`, `account-plan`, risk register, last month's
 
 ## Decision points
 
-- Red on delivery margin for an account for two months: reprice, cut
-  scope or end it ([portfolio management](portfolio-management.md)).
+- Red on delivery margin for an account for two months: cut scope
+  (a new sheet), raise it with the owners, or end it ([portfolio
+  management](portfolio-management.md)).
 - Utilisation above 85% for two months: stop new work or add capacity.
 - Cash under two months of fixed costs: freeze hiring, chase
   receivables, review annual prepayments.

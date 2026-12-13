@@ -119,5 +119,5 @@ anatomy; labels listed.
 
 One concept image: one to three hours including selection.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -22,9 +22,13 @@ Accept an automated bidding strategy when all hold:
      conversion-tracking level [S5][S4002]. Other types differ: Demand
      Gen 50 in 35 days (10 in the last 7) or 100 account-wide; Video
      action 30 in 30 days [S4002]. Page-listed per type; read it.
-   - To judge whether it works: measure over a month or longer with
-     at least 30 conversions, 50 for Target ROAS [S4001]; Target CPA
-     repeats 30 in the last 30 days [S4003].
+   - To judge whether it works (an evaluation guide, not a start
+     condition): Google's page says to measure "over longer time
+     periods that have at least 30 conversions, such as a month or
+     longer (50 conversions for Target ROAS)" [S4001]; the Target
+     CPA page says "the last 30 days, including at least 30
+     conversions" [S4003]. Retrieved 2026-12-13. Never quote these
+     as the minimum to run a strategy.
    - Meta: a learning phase ends at about 50 results in the week
      after the last significant edit [S4004]. TikTok: volatility
      falls after about 25 results or 7 days; it gives no 50

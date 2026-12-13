@@ -32,7 +32,16 @@ claim or a rule leaves the edit.
 4. Check the pieces that make the claim wrong: the stock clip's licence
    row (use, territory, dates, media) covers the release the claim is
    in; the real photograph's rights and, for an identifiable person,
-   consent. Done when each non-generated element has a licence row.
+   consent. Done when each non-generated element has a licence row. Ask
+   the same question for every scenario that mentions real material,
+   even when the question is about something else (a caption, a cost,
+   a cover). Before answering any sourcing question, run step 1 first.
+
+   Worked case (invented): a generated cafe wall with a real local
+   artist's print composited on it. The film is not "fully generated",
+   and the print needs a row (use, territory, dates, media) from the
+   artist or the print is replaced with a generated one; the caption
+   or cover question waits on that row.
 5. Write each shot's source into the disclosure record line for the
    piece (tool and version, what the AI did, human edit, label), and keep
    the source files and generation records (see
@@ -79,6 +88,11 @@ hand shots. Group: all 4 faults are hands. Limit written: hands in
 frame at most 12 frames (the existing rule in generated faults); any
 other shot over 4 seconds gets the check in step 4; the 4-second ban is
 not adopted. A second sample of 10 mixed clips runs next.
+
+Nested rates (per clip, band, venue) are read as in generated faults,
+section Nested rates: denominators, a table, conditional multiplication,
+a venue table apart. The test plan uses the reader panel and
+`viewer-frames`, not human viewers.
 
 ## Quality gate
 

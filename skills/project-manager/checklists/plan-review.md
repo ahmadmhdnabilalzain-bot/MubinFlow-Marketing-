@@ -21,6 +21,8 @@ fails on evidence; write the evidence (task id, date, link).
 - [ ] Project buffer, feeding buffers and calendar buffers are visible
       lines; sizes follow the rule.
 - [ ] Forecast date, committed date and gap are stated.
+- [ ] Columns recompute; numbering stated; buffer row present; added
+      tasks counted.
 - [ ] Each estimate has a method; no estimate is a client wish date.
 - [ ] Dates in the schedule are working days for the client.
 

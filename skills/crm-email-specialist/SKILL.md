@@ -127,13 +127,18 @@ performance lead has the sign-off request with checks attached.
 - [WhatsApp](playbooks/whatsapp-marketing.md): read for any WhatsApp send
 - [SMS](playbooks/sms-marketing.md): read before any SMS
 - [Deliverability](playbooks/deliverability.md): read for sender health
+- [Send-log reconciliation](playbooks/send-log-reconciliation.md): read
+  when the log does not add up, sent minus delivered, missing messages,
+  audit the send log
 - [CRM set-up](playbooks/crm-setup-clean.md): read to build or clean a CRM
 - [Consent](playbooks/consent-and-preferences.md): read for consent records
 - [Assess from outside](playbooks/assess-from-outside.md): read before access
 - [Reporting](playbooks/reporting-optimisation.md): read to diagnose results
-- [Retention](playbooks/retention-loyalty.md): read for loyalty design
+- [Retention](playbooks/retention-loyalty.md): read for loyalty design;
+  points, loyalty break-even, how much must they spend more
 - [Lifecycle report](playbooks/lifecycle-report.md): read for the monthly report
   and for the headline for the board report when figures differ
+  and the leadership summary: summary for the MD, 120 words, board note
 - [Platform migration](playbooks/platform-migration.md): read to move to a new
   sending platform: lists, suppressions, authentication order
 - [DM funnels](playbooks/dm-funnels.md): read for comment, keyword and
@@ -151,14 +156,16 @@ performance lead has the sign-off request with checks attached.
 - [Lifecycle models](frameworks/lifecycle-models.md): read to pick a model
 - [Flow timing](frameworks/flow-timing.md): read for delays and flow length
 - [Subject lines](frameworks/subject-lines.md): read to write subjects
-- [Email design](frameworks/email-design.md): read for rendering, RTL, dark mode
+- [Email design](frameworks/email-design.md): read for rendering, RTL, dark
+  mode; Arabic email, check the Arabic block, who checks the Arabic
 - [Dynamic content](frameworks/dynamic-content.md): read for dynamic blocks
 - [Stop rules](frameworks/stop-rules.md): read before a send, at any
   complaint or bounce count, and to set a flow's stop
 - [Volume ramp](frameworks/volume-ramp.md): read for a new domain, a new
   platform, or a restart after a stop
 - [Authentication and DMARC reports](frameworks/dmarc-reports.md): read
-  to check SPF, DKIM, DMARC or to read an aggregate report
+  to check SPF, DKIM, DMARC or to read an aggregate report; parked
+  domain, subdomain policy, can they still spoof us, policy to reject
 - [Frequency and sunset](frameworks/frequency-sunset.md): read for caps
 - [Queue, stale rules](frameworks/message-queue-and-stale-rules.md): read when
   welcome, newsletter, cart and order messages collide with a cap
@@ -173,7 +180,8 @@ performance lead has the sign-off request with checks attached.
 - [CRM data model](frameworks/crm-data-model.md): read for objects, fields
 - [Lead sources](frameworks/lead-source-taxonomy.md): read for UTM to CRM
 - [WhatsApp cost model](frameworks/whatsapp-cost-model.md): read to price
-  a month, check an invoice or audit template categories
+  a month, check an invoice or audit template categories; price a
+  message, what will this campaign cost; never quote a remembered rate
 - [DM platform limits](frameworks/dm-platform-limits.md): read for
   Instagram windows, private replies, call limits, disclosure
 - [Klaviyo and Mailchimp](frameworks/platform-klaviyo-mailchimp.md):

@@ -55,8 +55,10 @@ Method, in order:
 2. Price each from a source or mark it [unverified]. Never fill a row
    from memory; a row with no source is a quote to ask for.
 3. Reserve rule: the lines add to at most 85 per cent of the budget;
-   at least 15 per cent stays unspent for a remake, a late consent
-   change or a re-fit. Spend the reserve only on a written reason.
+   at least 15 per cent stays unspent for risk: a failed measure, a
+   re-export, a late consent change. It never pays for a revision
+   round: a second round is a priced change order
+   ([owner terms](../owner-terms.md)).
 4. Order the work against the days, with each decision a person must
    make dated first.
 
@@ -65,7 +67,7 @@ one voice line from the owner's mother, a recorded phone clip.
 
 | Line | Basis | AED |
 |---|---|---|
-| Repair of the phone clip | a person's 4 hours at AED 150 [unverified] | 600 |
+| Repair of the phone clip | sheet line, repair pass [unverified] | 600 |
 | Recording a cast voice | half-day studio quote [unverified] | 900 |
 | Cast voice fee, two lines | agent quote [unverified] | 700 |
 | Library music licence, online | licence price [unverified] | 450 |
@@ -87,12 +89,39 @@ figure [judgment]:
    effects set, one locked voice across the series.
 2. Drop what no listener misses: custom stings, extra stems, a
    studio session where a library voice serves.
-3. Cut revision rounds, and say each remake is a paid line.
+3. Cut revision rounds to the one the price includes, and say each
+   further round or remake is a paid line.
+
+Restate the real quote beside the hours offered: the hours for the
+lines, with one round and with three; the allocation, which sums to the
+hours offered; the share cut; and what is refused. A hearing or
+amplifier risk is written to the account manager and managing director.
+See [owner terms](../owner-terms.md).
 
 Never cut: a rights row, the `arabic-editor` read of every spoken
 line, the measured mix on the export, the reserve. If the cut leaves
 a film without one of these, say which film and send the choice to
 the Creative Director. Tell the client what changes and what is kept.
+
+## Hand-in checklist for a level script
+
+Read when a task is a script to level or normalise clips, apply gain to
+a target, or any loudness script. The figure is only usable if the limit
+it hides is stated. The README that goes with the script states:
+
+1. The weighting used (K-weighting per ITU-R BS.1770 [unverified]; not
+   read, so not cited in `sources.md`) and what the gate does.
+2. That gain moves true peak by the same amount: a gain-only change
+   that raises level needs a limiter or a peak check, and the log
+   carries true peak beside loudness.
+3. What is not done: overlap handling, true-peak limiting, dialogue
+   gating, and anything else the script skips.
+4. The cleaned rows (dropped, silent, unreadable files) and why.
+
+Worked case, invented: a script lifts a quiet clip by 6 dB to the
+target. Its true peak was -4 dBTP, so it leaves at +2 dBTP and clips.
+The README says so; the script either limits, or lowers the lift until
+the true peak is -1 dBTP or lower, and the log shows both figures.
 
 ## Decision points
 

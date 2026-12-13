@@ -38,7 +38,11 @@ real strengths and proof.
 6. **Adapt by segment and language.** Keep the promise; change the
    entry point, proof and tone. Arabic is written for Arabic readers,
    not translated from English; the Creative Director owns tone
-   ([UAE](../uae.md)). Done when each target segment has its own
+   ([UAE](../uae.md)). Any Arabic line carries its automated check:
+   model-reader panel plus OCR round trip (and the attested-usage
+   sheet from the `gulf-reader` pack); name the risk they hide (a
+   dialect nuance a model reader can miss) and where it is written
+   down; no step waits for a person. Done when each target segment has its own
    entry-point line.
 7. **Check claims.** List every claim that is regulated, comparative,
    medical, financial or about price; route to the compliance owner

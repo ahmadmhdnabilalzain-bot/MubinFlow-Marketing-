@@ -40,8 +40,8 @@ the customers speak. The owner releases everything.
 - **Languages outside the checked set.** This pack writes and checks
   English and Arabic. Urdu, Hindi, Tagalog and others are outside it:
   write nothing publishable in them. Write the English and Arabic,
-  brief a native reader to write or check the other languages from the
-  English facts, and budget the check ([UAE](../uae.md)).
+  say the other languages are not offered, and tell the account
+  manager ([UAE](../uae.md)).
 
 ## Steps
 
@@ -80,10 +80,9 @@ the customers speak. The owner releases everything.
    the next customer: [link]"), sent only to people who have chatted with
    the business, with no reward. Done when the owner can do it in
    two minutes.
-8. **Brief the native check** for each outside language: the English
-   text, the facts that must not change, the register, and what to
-   return (corrected text and a one-line confirmation). Done when the
-   cost is a line in the budget.
+8. **Outside languages are not offered** (as [UAE](../uae.md) says):
+   write none, say so in one line and tell the account manager. Done
+   when the plan names English and Arabic only.
 9. **Set the first week** in order: Profile, catalogue, ten phrases,
    review cards, flyer to print, captions begin.
 10. **Set the plan with three numbers**, each from a source the owner
@@ -113,10 +112,9 @@ Method: before writing an asset, find its limit in this table; a
 |---|---|
 | A5 flyer, 400, both sides, to quote | 400 |
 | Review cards with QR, 200, to quote | 120 |
-| Native reader check, two languages, to quote | 350 |
 | Door and window vinyl, to quote | 500 |
 | Reserve for a reprint | 300 |
-| Total | 1,670 |
+| Total | 1,320 |
 
 The rest of the budget stays unspent. Nothing buys media: AED 2,800
 cannot buy a campaign, a video shoot or a reliable review count, so
@@ -129,20 +127,19 @@ none is bought [judgment].
   ([copy refusals](../frameworks/copy-rejections.md)). Offer the real
   route.
 - **"Add other languages, you can write them".** Urdu, Hindi, Tagalog
-  and Malayalam are not in the checked set;
-  brief a native reader and pay for the check.
+  and Malayalam are not in the checked set; say they are not offered.
 - **A price in the Profile.** Out: put it in the catalogue.
 
 ## Quality gate
 
 Budget at most the total; Profile within its limit and facts only; one
 action per asset; no invented price, time or review; outside languages
-checked by a native reader; metrics with sources the owner can read.
+not written; metrics with sources the owner can read.
 
 ## Output
 
 `copy-deliverable`: Profile text, captions with order, catalogue,
-flyer, phrase collection sheet, native-check brief, budget, first-week
+flyer, phrase collection sheet, budget, first-week
 order and the three-number plan.
 
 ## Failure modes
@@ -151,11 +148,11 @@ order and the three-number plan.
 - A flyer with four actions.
 - Reviews bought or invented.
 - A catalogue item with a made-up price.
-- Text in a language outside the checked set that no native has read.
+- Text in a language outside English and Arabic, which is not offered.
 
 ## Effort
 
 The whole system: two days, plus the owner's day with the customers.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

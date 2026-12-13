@@ -38,8 +38,9 @@ cases; use the fewest that remove the doubt.
 - Case-ending marks (إعراب) in copy: they signal a lecture, and an
   error in them is worse than none.
 - Quranic text. Copy it only from a printed standard text, mark for
-  mark, and have the client's own reader confirm it; never write it
-  from memory, and do not use it to sell.
+  mark, and mark it `[unverified]` for the client's brand owner to
+  confirm in writing; never write it from memory, and do not use it
+  to sell.
 
 ## Vowel it, reword it, or leave it
 

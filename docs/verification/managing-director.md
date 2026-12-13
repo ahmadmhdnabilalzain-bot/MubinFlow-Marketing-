@@ -101,7 +101,7 @@ Unit: pricing for an agency run by agents.
 
 - Framework `frameworks/ai-agency-pricing.md`: repeatability and
   measurability, output packages, cost per approved piece, the
-  discount reply, hybrid fee with a floor, media-money and honesty
+  discount reply, hybrid fee, media-money and honesty
   limits.
 - Playbook `playbooks/ai-package-pricing.md`.
 - Cross-reference added in `frameworks/pricing-models.md`; scorecard
@@ -130,9 +130,9 @@ any line.
   stands; the pricing row follows the pack's rule (cost sheet times
   five, no floor of its own). No state changed.
 - Open findings, reported and not rewritten:
-  - Pricing is stated both ways: the cost sheet times five with no
-    minimum package price (4cl), and a discount may not take the margin
-    under the owner's floor (`proposal-discount.ts`). Round 59.
+  - Pricing was stated both ways (round 59): closed by X1 (the agents
+    say no discount) and X2 (`proposal-discount.ts` refuses every
+    discount).
   - Person lines are reworded (round 59, 4er): checks are named to
     automated readers (`reader-panel`, `arabic-check`, `compliance`,
     `runner`); releases are the client's (LEDGER 4a); spend, price

@@ -33,7 +33,7 @@ pack; this file is the timing.
 Netflix's guides set a floor of 5/6 of a second and a ceiling of 7
 seconds for a subtitle, two lines at most [S4]; its Arabic guide sets 42
 characters to a line, and 20 characters a second for adults and 17 for
-children's programmes [S3][S4001]; US English 20 and 17 [S4002];
+children's programmes [S3][S4001];
 Prime Video's general guidance is 17 and 13 [S4004]; Paramount caps
 18 [S4005]. The 5/6 second floor and 7 second ceiling are general to
 Netflix [S4003]. The dated table is in the video-production

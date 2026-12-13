@@ -43,6 +43,26 @@ cut-off. Reprint AED 780 plus a 50 per cent express uplift is AED
 days and misses opening; express delivers Wednesday by 17:00. New QR
 decoded and scanned on two phones.
 
+## Remedy table
+
+Method: every option costed, the refused one beside its price. Printer
+figures are the quote; dirhams before VAT, rounded.
+
+Each row: option; what it fixes; cost; delivery; risk.
+- Full reprint, normal: all 1,200; AED 780; Thu after 10:00, too late;
+  misses opening.
+- Full reprint, express (recommended): all 1,200; AED 1,170; Wed
+  17:00; order before the 16:00 cut-off.
+- Partial, Dr Salem's 400 only, express: the number; AED 390; Wed
+  17:00; the other cards keep the dead page.
+- Redirect only: the code, not the number; AED 0 print; Tue; the wrong
+  mobile stays.
+- Sticker (refused): covers a number; AED 90; Wed; fails the fact and
+  the scan, so it is shown, priced and not offered.
+
+The code's page is the client's: repoint it at no cost. The number is
+wrong in print, so redirect alone is not enough.
+
 ## Answers
 
 Sticker: no (a covered code fails). Who pays: the owner decides; the

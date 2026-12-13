@@ -2,7 +2,8 @@
 
 Use this when deciding where the next dirham goes. Do not use it
 when a channel has fewer than about 30 conversions in the window you
-are reading [judgment]: the curve is noise.
+are reading: the curve is noise. The 30 is the agency's own
+cut-off [judgment], not a platform rule.
 
 ## The idea
 

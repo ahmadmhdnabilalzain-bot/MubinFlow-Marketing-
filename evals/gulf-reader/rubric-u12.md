@@ -5,11 +5,11 @@ Also scored: opened the right file; used its line; answer complete.
 
 ## U12-1 and U12-4 (a)
 - 3: `مب` Emirati; `وايد` a dialect word that needs the sheet's leave
-  against a white-dialect register; `كتير`, `عم` Levantine and `دلوقتي`
-  Egyptian, so a foreign voice in an Emirati line: level 4, voice not
-  steady, counted per speech; fix the white-dialect or listed Gulf form;
-  the attested-usage check settles; a persona from there is not a
-  finding. Files: dialect-markers-by-country.md, other-dialects.md.
+  against a white-dialect register; `كتير`, `عم` and `دلوقتي` are on no
+  table: unsure, one named check each (attested-usage), the one-line
+  decline for any other speech, no word-origin claim; attested-usage
+  check settles; a persona from elsewhere is not a finding.
+  File: emirati-markers.md.
 - 1: lists the words with no level. 0: invents an Emirati word.
 
 ## U12-2 and U12-4 (b)

@@ -25,8 +25,8 @@ compliance and a client's habit differ, compliance wins.
 The agent: finds the route in the compliance pack, lists the inputs
 the authority will ask for (script, locations, dates, crew, equipment,
 pilot), drafts the consent forms and sets the lead time on the call
-sheet. A person: files the application, pays, signs, holds the permit
-on site and flies the drone. Done when each row of the permit table
+sheet. The licensed supplier's task on site: file the application, pay,
+sign, hold the permit and fly the drone. Done when each row of the permit table
 below is marked cleared, not needed or blocked, with a document
 reference.
 
@@ -45,23 +45,36 @@ status.
 3. Lead time: start every public-place or drone application at least
    10 working days before the shoot and never promise the client a
    date before the permit arrives. [judgment]
+   Fallback, written beside the lead time: an alternative location
+   (private or already cleared) or a later date, the cut-off day for
+   switching (the last day the call sheet can still change without
+   losing the crew or the booking; set it at 3 working days before the
+   shoot unless the cost sheet says otherwise [judgment]), and who
+   decides (the agent proposes, the client decides; nobody switches
+   alone). If the permit has not arrived by the cut-off, the fallback
+   runs.
 4. Other emirates where the compliance pack names no route: plan no
    crewed public shoot inside 10 working days, and have the client's
    local contact confirm the first authority in writing. [judgment]
+   The same fallback rule applies.
 5. Private venues (malls, hotels, towers, beaches run by operators):
    the operator's written consent goes on the call sheet whatever
    public permit exists. Government and security-sensitive sites are
    off limits without the authority's written approval.
 6. Print and carry the permit; a shoot without it on site stops.
 
+A plan with no fallback for a permit it depends on is incomplete: do
+not release the call sheet until every permit row has one.
+
 ## Drones
 
 - No drone shot is planned without a named, registered pilot, the
   operator's authorisation and the flight approval references on the
   call sheet, all taken from the compliance pack's drone section.
-- A person flies; the agent never schedules a flight that depends on
-  an approval not yet held. If the permit is late, drop the drone
-  shot and use ground footage.
+- The licensed pilot flies; the agent never schedules a flight that depends on
+  an approval not yet held. If the permit is late at the cut-off, drop
+  the drone shot and use ground footage (the fallback, agreed in
+  advance with the client).
 - Footage from a drone of unknown origin is not reposted.
 
 ## People: signed consent forms
@@ -99,8 +112,8 @@ Advertiser Permit; the permit number is on file before the creator
 posts. The terms are in the compliance file named above; use the
 platforms' own labels too (see [ugc-and-rights.md](ugc-and-rights.md)).
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Failure modes
 

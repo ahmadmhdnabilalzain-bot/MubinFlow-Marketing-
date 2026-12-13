@@ -91,5 +91,5 @@ shows what was checked, not that the film is lawful.
 | `social-media-manager` | Set label and toggle on organic rows | 2026-12-12 |
 | `ppc-specialist` | Check the Ads Manager screen at set-up | 2026-12-12 |
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

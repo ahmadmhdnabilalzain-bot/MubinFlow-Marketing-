@@ -83,8 +83,9 @@ working rule.
 A certification or quality mark on a pack (a seal, a standard's
 logo, a grade sign, an award badge) is a claim by the client at the
 date the film runs. The supplied photograph is the product as it is.
-The Compositor never paints a mark out or in; a ruling belongs to
-Compliance through the Creative Director. This section sorts the
+The Compositor never paints a mark out or in; the compliance pack holds the
+rule (`../compliance/SKILL.md`); an open claim is noted for the account
+manager and no person is waited for. This section sorts the
 cases and sets a default that does not wait.
 
 State of the mark on the air date, with the evidence the client's
@@ -129,5 +130,5 @@ it is does not.
   at what a retoucher would do for a printed page and never changes
   texture away from human.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

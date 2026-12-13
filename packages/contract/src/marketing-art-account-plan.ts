@@ -66,10 +66,6 @@ const Person = z.strictObject({
   lastContact: IsoDate,
 });
 
-const Gap = z.strictObject({
-  value: z.number(),
-  unit: z.enum(["percent", "points"]),
-});
 
 const Opportunity = z.strictObject({
   name: text(1, 120),
@@ -138,9 +134,10 @@ export const MarketingAccountPlanBody = z.strictObject({
     invoiced: Money,
     paid: Money,
     overdueDays: z.number().int().min(0),
-    effectiveHourlyRate: Gap,
-    absorbedHours: z.number().min(0),
-    accountMargin: Gap,
+    // Hours worked as a percent of the hours on the cost sheet.
+    hoursAgainstSheet: z.number().min(0),
+    // Each extra hour goes on a change order at sheet x 5, paid first.
+    extraHoursPerMonth: z.number().min(0),
     pendingChangeOrders: z.array(text(1, 40)),
   }),
   growth: marketingSection({

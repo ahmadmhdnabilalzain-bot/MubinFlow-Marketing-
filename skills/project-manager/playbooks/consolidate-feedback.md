@@ -17,8 +17,9 @@ client.
    [documentation standard](../frameworks/documentation-standards.md).
    Version control is recording and managing the configuration of
    different versions of the project's products [S24].
-3. Rounds are bought: the scope baseline says how many. The cap is
-   shown in every brief and on every review request.
+3. Rounds are bought: the price includes one free revision with
+   clear, workable feedback. The cap is shown in every brief and on
+   every review request.
 
 ## Steps
 
@@ -54,20 +55,18 @@ client.
    [gate](../checklists/pre-delivery-gate.md) on the new version; show
    each row with its outcome (done, declined with reason, waiting).
 8. **Version and cap.** Increase the version number; archive the
-   previous. Round 2 returns with the cap shown: "round 2 of 2". At the
-   cap, extra rounds are a priced change; the Account Manager decides
-   how to say it.
+   previous. The free revision returns with the cap shown: "revision 1
+   of 1". After it, a further round is a change order at sheet x 5,
+   paid first; the Account Manager decides how to say it.
 
 ## Revisions in the package
 
-Previews are shown only after the client has paid. Each piece gets one
-minor revision (a change inside the piece, such as a female voice for a
-male one). A full rework is allowed once, for at most 25 per cent of
-the package's pieces: 6 pieces of 24 is the limit. Anything more is not
-included: it goes to [change control](change-control.md) as a change
-order. Show the allowance on every review request ("revision 1 of 1",
-"rework used: 0 of 6 pieces"), count it in the `task-log`, and re-run
-only the pieces named, never the batch.
+Previews are shown only after the client has paid. The price includes
+one free revision with clear, workable feedback (4ea). A rework or a
+new direction is not included: it goes to [change control](
+change-control.md) as a change order at sheet x 5, paid first. Show
+the allowance on every review request ("revision 1 of 1"), count it in
+the `task-log`, and re-run only the pieces named, never the batch.
 
 ## Approver away, or two batches
 
@@ -77,11 +76,12 @@ needs to be split, approve in two batches with a date for each; batch
 two never reopens batch one. A launch armed on a sighting
 ([UAE](../uae.md)) needs both batches approved before the buffer.
 
-## The third-round rule
+## The second-round rule
 
-If a third round starts, or the same item returns twice, stop the
+If a second round is asked for, or the same item returns twice, stop the
 cycle [judgment]: ask the Account Manager to hold a short call with the
-decider (agenda: the criteria, the trade-off, who decides). Most
+decider (agenda: the criteria, the trade-off, who decides); a new
+direction is a change order at sheet x 5, paid first. Most
 repeated rounds are an unclear brief; fix the brief, not the draft.
 
 ## Arabic and English
@@ -116,4 +116,4 @@ shows three rows, one conflict, the decider (Hessa); the Account
 Manager asks her to choose between A (deadline in the first line,
 dated and reviewed) and B (no date, link to the guidance), with the
 trade-off: A is more useful but must be rechecked before it posts. She
-chooses B; logged. Round 2 of 2 goes back with one consolidated brief.
+chooses B; logged. The one free revision goes back with one consolidated brief.

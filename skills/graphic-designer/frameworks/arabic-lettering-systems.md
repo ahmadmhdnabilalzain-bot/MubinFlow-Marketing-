@@ -164,5 +164,5 @@ beh. Dots at 8 mm print must stay at least as large as a pencil point
 Spelling and dot position, then the 24 px test, then the lockup
 alignment, then the weight pairing.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

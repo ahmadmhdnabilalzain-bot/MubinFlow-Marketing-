@@ -57,5 +57,5 @@ promising a service in another emirate or on the mainland
 - Offer Arabic and English proposals.
 - Quote validity and invoice terms in the first proposal.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

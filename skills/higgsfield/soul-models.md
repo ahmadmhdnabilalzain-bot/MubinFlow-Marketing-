@@ -93,5 +93,5 @@ Page notes that bite:
 - Style strength tweaks do nothing today [S32].
 - Hands and teeth: inspect at 100 per cent (judging-output.md).
 
-Guidance for marketers, not legal advice; confirm with counsel before
-acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

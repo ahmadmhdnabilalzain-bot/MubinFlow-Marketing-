@@ -20,7 +20,7 @@ confirmed, the item the code sits on.
    those two parameters mark alternative representations [S2]. Phones
    may drop the second `FN`; also put the Arabic form in `NICKNAME`, and
    test on iOS and Android [judgment]. Done when both phones show a
-   sensible name.
+   sensible name. Sorting: see below.
 3. Fold lines at 75 octets and use CRLF line ends [S2]. The limit is
    in octets (bytes), not letters: in UTF-8 an Arabic letter is two
    octets, a space or a Western digit one, and the property name and
@@ -54,6 +54,48 @@ confirmed, the item the code sits on.
    a logo in the middle needs level Q or H and a fresh test.
 9. Tracking links in a code are the client's call and are disclosed to
    them first.
+
+## Sorting and the three name forms
+
+The problem: a name that begins with the Arabic definite article (Al,
+or the joined form) is filed by a contact list under the article's
+letter unless told otherwise, so a chief executive named Al-Example
+lands under A with every other "Al". The vCard 4.0 `SORT-AS` parameter
+exists for this: it carries the string used for sorting, and without
+it a sorting algorithm can file the card in the wrong place
+[S2, RFC 6350 section 5.9, read].
+1. Put the structured name in `N` (family; given; additional; prefix;
+   suffix) and add `SORT-AS` to it; the standard allows the parameter
+   on `N` and on `ORG` (sections 6.2.2 and 6.6.4), and the section on
+   `FN` does not list it, so the sort key goes on `N` [S2, read].
+   Its value is a comma-separated list with as many or fewer elements
+   as the property has components, and it is case-sensitive [S2].
+2. The key is the name without the article, family first. Invented
+   case: `N;SORT-AS="Example,Fulan":Al-Example;Fulan;;;` with
+   `FN:Fulan Al-Example`. The contact files under E, after Example,
+   not under A. A company named with the article takes the same
+   parameter on `ORG`: `ORG;SORT-AS="Example Trading":Al Example
+   Trading`.
+3. The Arabic name stays the second `FN` tied by `ALTID` (step 2). Give
+   the Arabic family part its own sort key without the article, written
+   in Arabic letters, on a second `N` that shares the `ALTID`
+   [judgment]; the value is then in the script the reader sorts in.
+4. One contact holds three name forms, kept in one record table on the
+   data sheet, each with a status:
+   - Passport form: as printed in the passport, client-confirmed;
+     used for contracts, signatures and forms.
+   - Card form: as confirmed for the card; used for the card, the email
+     signature, `FN` and `N`.
+   - Arabic form: as confirmed in Arabic; used for the Arabic face and
+     the second `FN`.
+   One rule: a document with legal effect takes the passport form; the
+   card, email signature and vCard take the card form; Arabic items take
+   the Arabic form. Never merge the three or fix one from another.
+5. Test on iOS and Android with a contact whose name starts with the
+   article: write down which readers file it by the key and which
+   ignore it. Whether a phone's contacts app honours `SORT-AS` is
+   `[unverified]`; no primary page was read. If a reader ignores it,
+   the card is still correct; say so in the hand-off note.
 
 ## Decision points
 

@@ -2,8 +2,9 @@
 
 ## Trigger
 
-A client gives notice, pauses the retainer, or the contract ends or is
-ended. Also when the health score shows a leave signal and the owner
+A client says they are leaving, pauses the retainer, or the paid term
+ends (there is no notice period and no auto-renewal). Also when the health score
+shows a leave signal and the owner
 decides to prepare a close ([account health](account-health.md)).
 Output: a close pack (the table below) and a final report.
 
@@ -21,7 +22,7 @@ our own order of work [judgment].
 
 ## Inputs
 
-The signed contract and scope, the notice and its date, the
+The signed contract and scope, the client's message and its date, the
 `engagement-log`, open `work-request` and `change-order` items, the
 latest `client-report`, the month position (see
 `packages/engine/src/marketing/money-views.ts`), the access list from
@@ -31,20 +32,20 @@ onboarding, and the licence record for assets
 ## Who decides
 
 - The owner decides anything that changes what the public sees under
-  a brand, spends or refunds money, contacts people, or deletes live
+  a brand, spends money, contacts people, or deletes live
   data or accounts. You prepare the proposal with a recommendation.
 - The client decides what they take back, when, and in what format.
-- A refund, credit or waived fee is never offered by you.
+- No refund, credit or waived fee exists to offer.
 
 ## Steps
 
-1. **Fix the facts and the date.** Quote the notice clause, the notice
-   period and the last working day. Done when the end date is written,
+1. **Fix the facts and the date.** Quote the contract line, the end of
+   the paid term and the last working day. Done when the end date is written,
    with the contract line it comes from.
 2. **Hold the tone.** Reply the same day: thank them, confirm the
    date, say you will close cleanly. Never argue or sell in this
-   message. Offer one retention conversation only if the health score
-   suggests it; otherwise do not. Done when the reply is logged.
+   message. Make no retention offer and no discount (4ch). Done when the
+   reply is logged.
 3. **List open work.** Each live piece, request and change order with
    status: finished, finishing before the end date, stopped. For each
    stopped piece say what is owed and what the client keeps. Done when
@@ -53,7 +54,7 @@ onboarding, and the licence record for assets
    part-paid, media spend, hours used against the pool. State the
    amount due or owed in AED with VAT as the contract sets it, and
    the due date. Done when the figures match the ledger and the
-   owner has the proposal for any credit or write-off.
+   owner has the proposal for any write-off.
 5. **Hand back access, in this order.** List every platform from the
    onboarding access list: ad accounts, analytics, tag manager, pages
    and profiles, search console, domain and hosting, email and CRM,
@@ -88,7 +89,7 @@ onboarding, and the licence record for assets
 
 | Item | State | Date | Evidence |
 |---|---|---|---|
-| Notice and end date | | | contract line |
+| End of paid term | | | contract line |
 | Open work | | | engagement-log |
 | Month position | | | ledger |
 | Access, per platform | | | user list read back |

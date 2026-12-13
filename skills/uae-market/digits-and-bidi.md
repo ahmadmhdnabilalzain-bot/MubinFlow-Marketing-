@@ -15,10 +15,10 @@ Typography of the Arabic text itself is in
 - Eastern Arabic-Indic digits, called Persian or extended, ۰ ۱ ۲ ۳ ۴
   ۵ ۶ ۷ ۸ ۹, U+06F0 to U+06F9 [S96].
 
-Which script uses which, per the W3C: Persian is written with the
-Eastern set in Iran; Arabic in Egypt uses Arabic-Indic digits;
-Morocco uses European digits [S96]. The W3C says there is no clear
-line between the Arab regions in digit use [S96].
+Which script uses which, per the W3C: Persian text takes the Eastern
+set, Arabic text may take either set, and there is no clear line in
+Arabic digit use [S96]. Digit habits of other countries are outside
+scope: see [scope](scope.md).
 
 For UAE work: choose European digits as the default for commerce,
 prices and phone numbers, and Arabic-Indic digits where the client's

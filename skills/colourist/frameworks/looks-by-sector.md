@@ -60,9 +60,27 @@ starting points [judgment].
   shot 150 K, 3 per cent and 5 per cent
   ([measures](measures-and-tolerances.md)). A larger gap is a
   decision written in the pass.
+- **Look-alikes (reads as another drink)**: a pale amber or brown
+  drink can read as an alcoholic one, and UAE advertising may not
+  promote alcohol, directly or indirectly
+  ([media standards](../../compliance/media-content-standards.md)).
+  That is a brand and cultural risk, not a taste point. Keep the cues
+  that name the drink: clear amber, not golden-yellow; no pale foam
+  head; glass and ice neutral; the warm look off the liquid. Method:
+  sample the liquid's hue and luma against the supplied swatch; if the
+  look moves the liquid toward the look-alike's hue, drop the look on
+  that shot. Record the swatch comparison in the pass. Worked case,
+  invented: a pale iced tea in a tall glass. Swatch hue 36, luma 48;
+  the warm look reads hue 46, luma 58: 10 degrees and 10 per cent, over
+  the 8 and 5 allowed, and toward golden-yellow. Drop the look on that
+  shot, hold the liquid at the swatch, and keep the warmth in the
+  wall and the light.
 - **Claims**: "fresh" or "cold-pressed" is not proved by colour. A
   grade that makes a product look fresher than the shot is a claim:
-  send doubt to compliance through the Creative Director.
+  apply the claim rule in
+  [keep the product true](../playbooks/keep-the-product-true.md)
+  (neutralise the effect, note the open claim for the account manager
+  to clear with the client; no person is waited for).
 
 ## Making it a number
 

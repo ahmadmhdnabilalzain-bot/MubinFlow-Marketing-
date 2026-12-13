@@ -37,7 +37,8 @@ Items marked (M) must pass.
 - [ ] Intent type (commercial, local, informational) is stated.
 - [ ] Volume is shown as a range with source and date, not a single
   figure.
-- [ ] Arabic keywords are researched natively, not translated.
+- [ ] Arabic keywords are researched natively, not translated,
+  and checked by automated means (reader panel, back-translation).
 
 ## Change set (`seo-change-set`)
 

@@ -42,5 +42,5 @@ Test 1 for the client: to measure in the first real job. Owner: the
 marketing analyst. Input: 200 posts from the tested query. Output:
 a filled test log row and the verdict.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

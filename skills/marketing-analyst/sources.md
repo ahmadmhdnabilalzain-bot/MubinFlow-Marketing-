@@ -914,3 +914,13 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: X
 - supports: the exact interval for a Poisson mean through chi-squared
   quantiles (Garwood), coverage never below nominal
+
+## S232
+- title: Recommended events
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267735
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: the GA4 recommended-events list for name cross-checks
+  (listed, not read this session `[unverified]`)

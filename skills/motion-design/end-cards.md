@@ -16,7 +16,8 @@ Rank the card's elements; the order is also the order of arrival.
    A second action ("also visit", "or call") splits the viewer; if the
    client wants two, make two files.
 2. **The brand**: the real lockup, large. Width 55 to 70 per cent of
-   the frame (594 to 756 px on 1080), never under the sheet's minimum.
+   the frame (594 to 756 px on a frame 1080 pixels wide), never under
+   the sheet's minimum.
    The case's lockup was about 40 per cent and read as a footer.
 3. **The offer** or condition ("Order by Sunday, 10 pm"): hero-line band,
    4.5 to 6.5 per cent of the frame height

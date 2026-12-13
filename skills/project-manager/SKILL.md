@@ -88,17 +88,27 @@ Route by the client's words first:
 - "client wants it earlier", "a rival launched, move it forward",
   "can we also...": open [change control](playbooks/change-control.md),
   step 4, options each with a cost and an owner of the risk.
-- "how far along are we", "what percent", "client said fine subject
-  to...": [progress and earned value](
+- "how far along are we", "what percent", "cost performance",
+  "forecast to finish", "which rule do we count", "client said fine
+  subject to...": [progress and earned value](
   frameworks/progress-and-earned-value.md).
 - "it was green until launch", "why did nobody say": [reporting
   culture](frameworks/reporting-culture.md).
+- "the client said something different in an email", "two documents
+  disagree": [which source wins](playbooks/assign-and-brief.md), then
+  change control.
 - "how long will it take" with items blocked or bouncing back: [flow
   time](frameworks/capacity-and-flow.md), flow time and Little's law.
 - "she is only in two days a week": [capacity](
   frameworks/capacity-and-flow.md), part-time shared resource.
-- "it is live and numbers are low": [launch runbook](
+- "what time do we go live", "go-live in Ramadan", "it is live and
+  numbers are low": [launch runbook](
   playbooks/launch-runbook.md), production check and early counts.
+- "write the plan as a table", "critical path table", "csv of tasks",
+  "plan file": [table conventions](playbooks/project-plan.md), one
+  duration column, day numbering, buffer row, recompute.
+- "defect rate", "detection rate", "how good is the gate": [small
+  numbers](playbooks/pre-delivery-gate.md), counts and an interval.
 - "creators in waves": [creator waves](playbooks/creator-waves.md).
 
 - [Build the project plan](playbooks/project-plan.md): read when a

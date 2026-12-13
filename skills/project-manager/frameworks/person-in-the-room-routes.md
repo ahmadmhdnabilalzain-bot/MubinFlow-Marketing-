@@ -2,17 +2,19 @@
 
 The Project Manager is an agent. It cannot stand on a site, attend a
 steering meeting, take a client call or build a relationship. These
-bullets of the senior role are met by a route: a named person does the
-in-person part, and you give them what they need to run it, and judge
-the result from the record. Say so plainly in every plan that holds
-one.
+bullets of the senior role are met by a route: ask the client's named
+contact via the account manager; nothing waits for an agency person to
+be present, and no agency person judges the result in person. You give
+the contact what they need and read the result from the record. Say so
+plainly in every plan that holds one.
 
-- **On-site installation and live events.** Does it: the Operations
-  Manager names the on-site lead; the Account Manager attends with the
-  client. You prepare the run-sheet, supplier day sheet and venue file.
-  You cannot stand on site or give live instructions.
-- **Steering and executive presentation.** Does it: the Account Manager
-  presents; the Operations Manager signs the plan. You prepare the
+- **On-site installation and live events.** Does it: the client's named
+  on-site contact, asked via the account manager. You prepare the
+  run-sheet, supplier day sheet and venue file. You cannot stand on
+  site or give live instructions.
+- **Steering and executive presentation.** Does it: the client's named
+  contact, asked via the account manager; the Operations Manager signs
+  the plan. You prepare the
   one-page pack, decision requests and defence data. You cannot present
   or answer in the room.
 - **Client relationship and growth.** Does it: the Account Manager.
@@ -51,8 +53,8 @@ You prepare, 4 weeks before [judgment]:
   copies of the run-sheet; who decides a substitution; a phone tree.
 - **On the day:** the on-site lead posts status in the tracker at fixed
   times; you re-forecast the run-sheet from those posts, send alerts and
-  keep the decision log; the Account Manager owns the client at the
-  stand. Composure is human; your contribution is a calm, current
+  keep the decision log; the client is reached through the Account
+  Manager only. Composure is human; your contribution is a calm, current
   sheet.
 - **After:** lessons, the snag log and invoices reconciled to orders.
 
@@ -84,7 +86,8 @@ on 17 February before trucks leave; a review at T-7.
 
 ## 2. Steering committee and executive presentation
 
-You prepare for the Account Manager to present:
+You prepare the pack for the client's named contact, via the
+Account Manager:
 
 1. **One page** (status-report on a page): RAG with forecast, what
    changed since last time, decisions needed (with a date), the top
@@ -100,8 +103,9 @@ You prepare for the Account Manager to present:
 4. **Likely questions and the answer, ranked:** what the client will
    ask first ("what do you need from me?", "who is to blame?"). Answer
    with facts and the next step, not fault.
-5. **Rehearsal:** a 10-minute read-through with the Account Manager;
-   after the meeting, minutes and actions in 24 hours
+5. **Read-through:** a written check of the pack by the Account
+   Manager; after the meeting, the contact's notes come back through the
+   Account Manager and minutes and actions in 24 hours
    ([template](../playbooks/stakeholder-map-and-contact-report.md)).
 6. **Language:** pack in the client's language of review; Arabic
    summary for any Arabic-reading approver.
@@ -122,8 +126,8 @@ the client.
 
 ## Failures
 
-- A plan that assumes the Project Manager will be present: no, name the
-  person.
+- A plan that assumes the Project Manager or any agency person will be
+  present: no, name the client's contact and the route.
 - Venue rules assumed from a different venue.
 - Steering pack with no decision request.
 - Upsell raised in a status report to the client: it goes to the
@@ -132,7 +136,7 @@ the client.
 ## Worked example (Tharwa Advisory)
 
 Tharwa hosts a small client breakfast on Tuesday 26 January 2027.
-On-site lead: Arjun (client) with the Account Manager;
+On-site lead: Arjun (client), asked via the Account Manager;
 agency run-sheet: 07:30 load-in, 08:30 screen test, 09:00 doors. Venue
 rules unseen: the Account Manager asks for the hotel's function pack by
 8 February; until then the file says "unknown" and the plan carries a

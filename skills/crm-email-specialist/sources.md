@@ -145,15 +145,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: PDPL consent rule, scope, in-force date
-## S19
-- title: One region, multiple regimes: regulatory divergence in GCC data
-  protection laws
-- publisher: Stephenson Harwood
-- url: https://www.stephensonharwood.com/insights/one-region-multiple-regimes-regulatory-divergence-in-gcc/
-- published: 2026-11-25
-- retrieved: 2026-12-06
-- tier: S
-- supports: PDPL regulations status, DIFC and ADGM bases
 ## S20
 - title: Regulatory policy: unsolicited electronic communications v1.1
 - publisher: TDRA
@@ -617,7 +608,8 @@
 - published: 2026-10-01
 - retrieved: 2026-12-10
 - tier: P
-- supports: UAE per-message rates in AED; one UAE volume band
+- supports: UAE rate structure and one UAE volume band; read on the
+  day of the quote, never copied into the pack
 ## S80
 - title: AED rate card effective 1 January 2027
 - publisher: Meta for Developers

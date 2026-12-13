@@ -299,16 +299,6 @@ Every source used in this pack. Tags in the pack are source ids.
   children's 17 characters a second; hard-of-hearing text adult 23 and
   children's 20
 
-## S4002
-- title: English (USA) Timed Text Style Guide
-- publisher: Netflix Partner Help Center
-- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: US English: 42 characters a line, adult 20 and children's 17
-  characters a second
-
 ## S4003
 - title: Timed Text Style Guide: General Requirements
 - publisher: Netflix Partner Help Center

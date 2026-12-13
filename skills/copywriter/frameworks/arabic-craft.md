@@ -7,6 +7,13 @@ the Gulf reads it and does not sense a translation, shown by attested use.
 Arabic text in this pack is written for natural Gulf reading; items marked
 `[unverified]` need the attested-usage check.
 
+> **Arabic under deadline.** Short on time, or two checks disagree:
+> open [Short on time](../playbooks/arabic-copy-and-transcreation.md)
+> and "When checks disagree" in the same playbook, then run
+> [the Arabic review checklist](../checklists/arabic-review.md). The
+> automated path ships with a risk line; the plainer line wins; nothing
+> waits for a person and no piece is escalated to one.
+
 ## Register: Modern Standard Arabic or Khaleeji
 
 1. **MSA** (الفصحى المبسطة, plain standard Arabic) is the safe default
@@ -21,8 +28,8 @@ Arabic text in this pack is written for natural Gulf reading; items marked
    MSA at formal and corporate content and regional dialects at
    marketing and social [S69].
 3. **The middle path** for most brands: light MSA with Gulf vocabulary
-   and rhythm. Avoid heavy Levantine or Egyptian forms unless the
-   audience is those communities; the UAE audience is mixed, so
+   and rhythm. Avoid forms tied to one community or city unless the
+   brief names that audience in the UAE; the UAE audience is mixed, so
    check the nationality mix in the brief.
 4. **Rules about dialect**: a 2013 report said ad language had to be
    MSA or the local Emirati dialect, which the 2018 media guide I read
@@ -43,7 +50,8 @@ Arabic text in this pack is written for natural Gulf reading; items marked
    definition and the per-channel table are in the gulf reader's
    `register-by-audience-and-channel.md`
    (`../../gulf-reader/frameworks/`); the Emirati markers are in
-   `dialect-markers-by-country.md` there. For a mixed audience, write
+   `emirati-markers.md` there; any other dialect is out of
+   scope. For a mixed audience, write
    the white register and mark each dialect word [judgment].
 2. **"Dialect beats MSA" is claimed, not shown.** Agency and blog pages
    say it with no method. So never write "dialect performs better" in
@@ -52,9 +60,26 @@ Arabic text in this pack is written for natural Gulf reading; items marked
 
 ## Work for another country
 
-The agency serves the UAE only. A brief for another country's audience
-is outside scope: say so and pass it to the account manager, who tells
-the client. Do not carry the UAE rules in [UAE](../uae.md) to it.
+The agency serves the UAE only (`LEDGER.md` 4fq). Decline in one line,
+pass the request to the account manager, who tells the client, and
+stop.
+
+- Name no other country's dialect word, regulatory limit, spelling, law
+  or calendar, not even as an example of what to avoid.
+- Do not "give a quick version", a sketch or a partial list.
+- Do not carry the UAE rules in [UAE](../uae.md) to it.
+
+| Request shape | Reply |
+|---|---|
+| Dose or limit flags, product sold abroad | Decline; pass on |
+| Dialect markers or variants, another market | Decline; pass on |
+| Reusing a UAE asset in another market | Decline; pass on |
+
+For a UAE product, dose and ingredient flags use only the UAE position
+in [food supplements and cosmetics](
+../../compliance/food-supplements-cosmetics.md). If the pack does not
+hold the figure, write "not in pack, unverified" and stop. No figures
+from memory.
 
 ## Write it in Arabic
 
@@ -79,9 +104,9 @@ the client. Do not carry the UAE rules in [UAE](../uae.md) to it.
 Each example is `[AU pending]` until the attested-usage check runs.
 
 1. **Pair two words of equal weight** so the line scans aloud, an old
-   Arabic habit (saj') that Egyptian ads reuse: نحمّص ونوصّل (we roast
-   and we deliver) pairs two verbs and states a fact. The evidence is
-   Egyptian; Gulf use is not found in a study.
+   Arabic habit (saj'): نحمّص ونوصّل (we roast and we deliver) pairs
+   two verbs and states a fact. Gulf use is not found in a study;
+   attest it before use.
 2. **Write for the ear.** Read it aloud; one breath per clause; end on
    the word that carries the point. A voice-over is written as it is
    said, not as it is written.
@@ -203,7 +228,8 @@ attested and the risk.
 ## Failure modes
 
 - Machine translation passed through unreviewed.
-- A Levantine-sounding ad for Emirati customers.
+- An ad whose forms tie it to one community or city, sent to a mixed
+  Emirati audience.
 - Reversed prices or phone numbers in a layout.
 - English hashtags on an Arabic post with no Arabic tags.
 - Using a greeting from the wrong occasion.

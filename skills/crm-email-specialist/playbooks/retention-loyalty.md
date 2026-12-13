@@ -44,6 +44,36 @@ home-care contracts) or churn is rising.
 7. Cancellation flow: ask why with a picklist, offer pause or swap
    before cancel; keep a one-click cancel.
 
+## Break-even when the credit scales with spend
+
+The credit is paid on the extra spend too, so costing it on baseline
+spend only understates the growth needed. Use this form.
+
+- Credit cost as a share of member spend: c = promised share x
+  (1 - breakage) x cost ratio of the reward.
+- Contribution rate before the credit: k (contribution divided by
+  spend).
+- A member who grows spend by g keeps (k - c) of each AED spent, so
+  break-even is (k - c) x (1 + g) = k, which gives g = c / (k - c).
+- The baseline-only form charges the credit once on old spend:
+  k x (1 + g) - c = k, so g = c / k. Since k - c is smaller than k,
+  c / (k - c) is always larger: the baseline form understates it.
+
+Worked case, a salon visit card (not the coffee case): credit of 4
+per cent of spend, redeemed on later visits, treated as cash off
+(cost ratio 1); breakage 30 per cent; k = 40 per cent before the
+credit. c = 0.04 x 0.7 = 0.028. g = 0.028 / (0.40 - 0.028) = 7.5 per
+cent; the baseline-only form gives 7.0 per cent. A member spending
+AED 2,400 a year must reach about AED 2,581 for the card to pay.
+Range over breakage (k = 40 per cent): 10 per cent gives c 0.036 and
+g 9.9 per cent; 30 per cent gives 7.5; 50 per cent gives c 0.020 and
+g 5.3 per cent [judgment]. Stress case for finance: no breakage and
+k 35 per cent gives c 0.04 and g 12.9 per cent; if that is out of
+reach for the client's members, cut the credit or add a spend floor.
+The 12-month holdout stays the proof that g was reached [judgment].
+
+Step 4 uses this form for any credit that scales with spend.
+
 ## Decision points
 
 - Discounts versus service: give service perks (priority booking) when

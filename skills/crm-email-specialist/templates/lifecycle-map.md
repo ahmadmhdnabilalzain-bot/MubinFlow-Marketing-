@@ -64,8 +64,8 @@ marketing analyst reads data and tracking.
 - Language rule: how a contact with no stored language is handled (the
   language of the sign-up, then the last reply, then one tap stored
   with its date), and who writes each language; Arabic text drafted by
-  the agent is marked "draft for the Arabic editor", never released
-  unread.
+  the agent is held, never scheduled, until the automated Arabic checks pass and
+  are logged.
 - Frequency cap: messages a week per contact, flows included; any
   different cap for a stated group on its own line.
 - Calendar: Ramadan, Eid, month end and peaks that move the timing.

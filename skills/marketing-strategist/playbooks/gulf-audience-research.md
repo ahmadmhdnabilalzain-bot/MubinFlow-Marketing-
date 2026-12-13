@@ -28,7 +28,15 @@ reviews, chat themes) as listed in the brief.
    compliance owner has seen them; fieldwork waits for the client's
    release (LEDGER 4a; it contacts real people).
 6. Prepare the field plan for the client to run: recruiter or panel
-   brief, quotas, dates. The agent never fields it alone.
+   brief, quotas, dates. The agent never fields it alone. The agency
+   prepares the plan; no step waits for a person in the agency;
+   Arabic wording is checked by the automated read.
+6b. **Size the sample.** Margin of error is about 0.98 over the square
+   root of n at 50 per cent for a simple random sample; a subgroup
+   uses its own n. Tracker per-wave size comes from the smallest change
+   to see ([A short bilingual survey](
+   ../frameworks/gulf-audience-research.md)). Quote it as indicative.
+   [judgment]
 7. Clean and weight returned data per the framework. Done when raw
    and weighted figures sit side by side with n for each cell.
 8. Write findings into the dossier, each graded. Done when every

@@ -94,54 +94,70 @@ The client's switch sets the level (1 by default, 2 when off). The release
 - Tracking cannot be fixed before launch, or an account is suspended, or
   an ad is repeatedly disapproved.
 - A sector rule is unclear, or results sit 30% off plan for 7 days.
-- A task naming a market outside the UAE: out of scope; tell the account manager
+- A task names a market outside the UAE: see "A foreign part" below.
+
+## Keeping a client
+Price is the cost sheet x 5, in AED (4ch). To keep a client who threatens
+to leave, never offer a fee review, discount, free work, refund or
+credit: it buys one renewal and teaches that threats work. Offer
+evidence: a written read of what the spend did, the next three actions
+with dates, the one free revision, the tracking fix list. Fee requests
+go unchanged to the account manager
+([case](playbooks/post-campaign-review.md)).
+
+## A foreign part inside a UAE brief
+Scope is UAE only ([scope](../uae-market/scope.md)). Decline the foreign
+part in one line; give no tax, price, time zone, calendar or benchmark
+for it; plan the UAE part alone and state the foreign budget is not
+assigned; pass the request to the account manager; choose tests and
+platforms on UAE audiences ([case](playbooks/paid-media-plan.md)).
 
 ## Router
+Client words: "they will not renew", "cancel the contract", "fee too
+high", "discount or we leave", "give us a credit": Keeping a client.
+"also in Riyadh", "same plan for another country", "GCC", "split across
+countries": A foreign part. "created_at_utc", "the times look off",
+"upload file", "import failed", "wrong day": file time zone, in Google
+lead signals. "reconcile script", "anomaly report": API and automation.
+
 Playbooks:
-- [Paid media plan](playbooks/paid-media-plan.md): read to write the plan,
-  or to split a new brand across Google, Meta and TikTok
+- [Paid media plan](playbooks/paid-media-plan.md): read to write the plan
 - [Google Search](playbooks/google-search.md): read to build Search
-- [Build from the plan](playbooks/build-from-plan.md): read to write the
-  campaign as data and read the dry run before any release
-- [Search-term waste review](playbooks/search-term-waste-review.md):
-  read every week to find spend that did nothing and propose negatives
+- [Build from the plan](playbooks/build-from-plan.md): read to build as data
+- [Waste review](playbooks/search-term-waste-review.md): read weekly
 - [AI Max](playbooks/ai-max-and-search-automation.md): read before AI Max
 - [PMax and Shopping](playbooks/pmax-shopping.md): read for products or PMax
 - [Demand Gen and YouTube](playbooks/demand-gen-youtube.md): read for video
 - [Meta build](playbooks/meta.md): read to build Facebook and Instagram
 - [Meta Andromeda](playbooks/meta-andromeda.md): read for Meta creative
 - [Meta account setup](playbooks/meta-account-setup.md): read before Meta
-- [Meta formats](playbooks/meta-creative-formats.md): read to choose ad
-  formats, concepts and the test order
+- [Meta formats](playbooks/meta-creative-formats.md): read to choose formats
 - [WhatsApp, lead forms](playbooks/whatsapp-lead-forms.md): read for chat leads
 - [LinkedIn](playbooks/linkedin.md): read for B2B targeting and lead forms
 - [TikTok and Snapchat](playbooks/tiktok-snapchat.md): read to buy short video
 - [Creator, Spark](playbooks/creator-spark-partnership-ads.md): creator ads
 - [Spam leads](playbooks/spam-leads-fake-forms.md): read when leads look fake
 - [Marketplace, outdoor](playbooks/marketplace-ooh-linkups.md): read to pair
-- [Programmatic](playbooks/programmatic.md): read to decide on display
-- [Flowchart](playbooks/media-flowchart.md): read to chart weeks and CPM
+- [Programmatic](playbooks/programmatic.md): read to decide on display;
+  [flowchart](playbooks/media-flowchart.md): read to chart weeks and CPM
 - [Tracking check](playbooks/tracking-check.md): read before every launch
 - [Launch, first 72 hours](playbooks/launch-72h.md): read on launch day
 - [Optimisation routine](playbooks/optimisation.md): read for routine checks
 - [Testing](playbooks/testing.md): read before any creative or audience test
 - [Craft comparison](playbooks/craft-comparison.md): read to judge a plan
-  blind against a reference
 - [Account audit](playbooks/audit.md): read when inheriting an account
 - [Assess from outside](playbooks/assess-from-outside.md): read with no access
-- [Disapproval](playbooks/disapproval.md): read on "ads disapproved after
-  the site change", a rejection, a suspension or a mass disapproval
+- [Disapproval](playbooks/disapproval.md): read on a rejection, suspension
+  or "ads disapproved after the site change"
 - [Direct buys](playbooks/direct-publisher-buys.md): read for sponsorships
 - [Trafficking, tag QA](playbooks/trafficking-and-tag-qa.md): read to go live
 - [Post-campaign review](playbooks/post-campaign-review.md): read to close
 - [Tracking incident](playbooks/tracking-incident-and-overspend.md): read
-  when tracking breaks or spend runs past a cap
+  when tracking breaks or spend passes a cap
 - [High-ticket launch](playbooks/high-ticket-launch.md): read for long lags
 - [Small budget](playbooks/small-budget.md): read for a tiny budget
 - [Google policy, UAE](playbooks/google-policy-and-verification-uae.md):
-  read when a Google account needs verifying, a client is in crypto,
-  finance or another restricted sector, or a disapproval names a sector
-  rule.
+  read to verify a Google account or for a restricted sector
 
 Frameworks:
 - [Auction and ad rank](frameworks/auction.md): read to diagnose delivery
@@ -155,8 +171,8 @@ Frameworks:
 - [Break-even](frameworks/break-even.md): read to set targets and budgets
 - [Incrementality](frameworks/incrementality.md): read to test what ads caused
 - [Brand bidding](frameworks/brand-bidding.md): read for brand and rival terms
-- [Trademarks](frameworks/trademark-policy.md): read when a rival or reseller
-  uses our name, or we want to bid on or name a rival or a reseller
+- [Trademarks](frameworks/trademark-policy.md): read when a rival or
+  reseller uses our name, or we name theirs
 - [Invalid traffic](frameworks/invalid-traffic.md): read for fake clicks, spam
 - [Message match](frameworks/message-match.md): read to brief copy and pages
 - [Billing](frameworks/billing.md): read for payment, tax, invoices, credit
@@ -165,78 +181,62 @@ Frameworks:
 - [Automation controls](frameworks/automation-controls.md): read for AI Max
 - [Health scorecard](frameworks/account-health-scorecard.md): read to score
 - [Meta controls](frameworks/meta-automation-controls.md): read for Meta AI
-- [Meta bids and budgets](frameworks/meta-bid-and-budget.md): read for
-  bid strategy, budget type, spending limit
-- [Meta rules](frameworks/meta-automated-rules.md): read before any
-  Ads Manager automated rule
+- [Meta bids, budgets](frameworks/meta-bid-and-budget.md): read for limits
+- [Meta rules](frameworks/meta-automated-rules.md): read before a rule
 - [Retargeting ladder](frameworks/meta-retargeting-ladder.md): read for steps
 - [Meta lead routes](frameworks/meta-lead-routes.md): read for form or chat
 - [Arabic ad copy](frameworks/arabic-ad-copy.md): read for Arabic ads
 - [Regulated ads](frameworks/regulated-ads-routing.md): read for sector rules
-- [Seasonal shape](frameworks/seasonal-shape.md): read for peaks and sales,
-  and for hourly watch and rollback in a 3-day sale
+- [Seasonal shape](frameworks/seasonal-shape.md): read for peaks, sales
+  and a 3-day sale's hourly watch
 - [Test sample sums](frameworks/test-sample-arithmetic.md): read to size a test
 - [Meta settings](frameworks/meta-settings-that-conflict.md): check a build
 - [Pause and start](frameworks/pause-and-start.md): read for stops, start dates
-- [Order terms and IOs](frameworks/insertion-order.md): read to validate
-  an IO and its terms
+- [Order terms and IOs](frameworks/insertion-order.md): read to check an IO
 - [Discrepancies](frameworks/discrepancies.md): read when two counters
   disagree
 - [Make-goods](frameworks/make-goods.md): read for shortfalls, credits
-  and end-of-buy reconciliation
-- [Delivery pacing](frameworks/delivery-pacing.md): read when a booked
-  buy under- or over-delivers
+- [Pacing](frameworks/delivery-pacing.md): read when a buy under-delivers
 - [Media maths](frameworks/media-maths.md): read to check rates,
   invoices and forecasts
-- [Fraud ladder](frameworks/fraud-response-ladder.md): read for
-  suspect display or video delivery
+- [Fraud ladder](frameworks/fraud-response-ladder.md): read for suspect
+  delivery
 - [Ad-ops glossary](frameworks/ad-ops-glossary.md): read to decode
-  publisher paperwork and reject outdated claims
+  publisher paperwork
 - [WhatsApp message costs](frameworks/whatsapp-message-costs.md): read
-  when a plan includes click-to-WhatsApp, chat follow-up or a bot, to
-  price messages and the free window.
-- [Google lead signals](frameworks/google-lead-signals.md): read when a
-  Google campaign bids on leads, calls or bookings, or an offline import
-  or enhanced conversions set-up is needed.
-- [Google scaling rules](frameworks/google-scaling-rules.md): read when
-  judging, scaling or testing a Smart Bidding, Performance Max or Demand
-  Gen campaign.
+  to price chat messages, the free window or a bot
+- [Google lead signals](frameworks/google-lead-signals.md): read for
+  lead bidding, offline imports, enhanced conversions, a file's time zone
+- [Google scaling rules](frameworks/google-scaling-rules.md): read to
+  judge, scale or test Smart Bidding, PMax or Demand Gen
 - [Geo test design](frameworks/geo-test-design.md): read to size and date a
   geography test
 - [Break-even share](frameworks/break-even-incremental-share.md): read
-  before a test or a move of money, for the share and saturation
-- [Bilingual tests, KHDA](frameworks/bilingual-tests-and-khda.md): read for
-  Arabic and English tests and education approvals
+  before a test
+- [Bilingual tests, KHDA](frameworks/bilingual-tests-and-khda.md): read
+  for Arabic and English tests
 - [Claim words](frameworks/claim-words.md): read before any claim line
-- [Channel rejections](frameworks/channel-rejections.md): read when a
-  client or colleague asks for scraped numbers, fake proof, a second
-  account, bought leads or an unpermitted creator post.
+- [Channel rejections](frameworks/channel-rejections.md): read when asked
+  for scraped numbers, fake proof, a second account or bought leads
 
 Templates, examples, checklists, context:
-- [Paid media plan template](templates/paid-media-plan.md): read for a plan
-- [Campaign build template](templates/campaign-build.md): read for a build
-- [Paid report template](templates/paid-report.md): read for a report
-- [Assessment template](templates/assessment-paid.md): read for an assessment
-- [Rep meeting brief](checklists/rep-meeting-brief.md): read before a call
-- [IO and traffic sheet](checklists/io-and-traffic-sheet.md): read
-  before signing and before the first live unit
-- [Sahaab plan](examples/sahaab-plan.md): read for a restricted sector
-- [Daleel build](examples/daleel-build.md): read for a call-led Search build
-- [Rimal report](examples/rimal-report.md): read for an ecommerce report
-- [Tharwa LinkedIn plan](examples/tharwa-linkedin.md): read for small B2B
-- [Daleel assessment](examples/daleel-assessment-paid.md): a look from outside
-- [Daleel AI Max test](examples/daleel-ai-max-test.md): read for AI Max
-- [Rimal Meta concepts](examples/rimal-meta-concepts.md): read for Meta
-- Examples: [Fanar incident](examples/fanar-tracking-incident.md),
-  [Khayal geo test](examples/khayal-geo-test.md),
-  [Sidra Heights](examples/mirsal-sidra-heights.md),
-  [Rakan](examples/rakan-small-budget.md),
-  [Tamkeen](examples/tamkeen-bilingual-institute.md)
-- [Pre-launch checklist](checklists/pre-launch.md): read before go-live
-- [Sign-off checklist](checklists/sign-off.md): read before hand-off
+- [Plan](templates/paid-media-plan.md), [build](templates/campaign-build.md)
+  templates: read for a plan or a build
+- [Report template](templates/paid-report.md): read for a report;
+  [assessment template](templates/assessment-paid.md): for an assessment
+- [Rep meeting brief](checklists/rep-meeting-brief.md): read before a call;
+  [IO sheet](checklists/io-and-traffic-sheet.md): before signing an IO
+- Examples: [Sahaab plan](examples/sahaab-plan.md) (restricted sector),
+  [Daleel build](examples/daleel-build.md) (call-led Search),
+  [Rimal report](examples/rimal-report.md) (ecommerce),
+  [Tharwa](examples/tharwa-linkedin.md) (small B2B),
+  [Daleel assessment](examples/daleel-assessment-paid.md) (from outside);
+  [more cases](library/examples/index.md): AI Max, Meta, incident, geo
+- [Pre-launch checklist](checklists/pre-launch.md): read before go-live;
+  [sign-off](checklists/sign-off.md): read before hand-off
 - [UAE angle](uae.md): read for language, Ramadan, sector, billing
-- [Tools](tools.md): read for reports, limits and API per platform
-- [Sources](sources.md): read to trace a tagged fact
+- [Tools](tools.md): read for reports, limits and API per platform;
+  [sources](sources.md): read to trace a tagged fact
 
 Shared packs: [UAE market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md),

@@ -17,12 +17,32 @@ description: >-
 
 ## Start here: the client's words, and the file to open
 
-- "Is this word Emirati", "the writer mixed two dialects", "which
-  speech does this sound like": [dialect markers](
-  frameworks/dialect-markers-by-country.md), then [other
-  dialects](frameworks/other-dialects.md).
-- "It sounds Egyptian", "a Levantine word crept in", "the machine
-  wrote it": [other dialects](frameworks/other-dialects.md).
+- "Emirati voice", "is this word Gulf", "is this word safe", "is this
+  Emirati", "add a spelling change": [Emirati markers](
+  frameworks/emirati-markers.md), "Untabled words".
+- "Sounds Egyptian", "Levantine word", "Saudi dialect", "Kuwaiti",
+  "write it in another dialect", "the machine wrote it": [Emirati
+  markers](frameworks/emirati-markers.md), "A word that is not on the
+  table": one-line decline, then the Emirati reading of the line.
+- "Passed with fixes or failed", "warm and inclusive", "is this
+  greeting right for the occasion": [mark findings](
+  playbooks/mark-findings-and-unsure.md), "One verdict rule", and
+  [Ramadan and Eid](frameworks/ramadan-and-eid-tone.md), "Occasion
+  rule".
+- "Which finding first", "rank the findings": [mark findings](
+  playbooks/mark-findings-and-unsure.md), "Order of findings".
+- "How many people see it", "one slogan, many segments": [read a
+  piece](playbooks/read-a-piece.md), "Exposure".
+- "Get a third read", "too many unsure": [work with the editor](
+  playbooks/work-with-the-editor.md), "Independence", and [mark
+  findings](playbooks/mark-findings-and-unsure.md), "An unsure with
+  no named check".
+- "Kandura", "national dress", "eating in public in Ramadan", "how
+  many standards": [sensitivities](frameworks/sensitivities.md),
+  "Three published rules", and [Ramadan and Eid](
+  frameworks/ramadan-and-eid-tone.md).
+- "Round trip", "unvowelled", "diacritics", "OCR read-back",
+  "reader panel": [tools](tools.md).
 - "The pun is odd in a clinic, a bank, a property ad": [sector
   readings](frameworks/sector-readings.md).
 - "Is this just a wish or a religious phrase used to sell", "بإذن الله
@@ -123,17 +143,16 @@ Playbooks:
   [listening pack](../social-listening/SKILL.md).
 Frameworks:
 - [Attested usage](frameworks/attested-usage.md): read when Arabic is
-  finished and no native reader exists; with the panel it is the
-  check that replaces one. Fill
+  finished and a word's use must be shown; with the panel it is the
+  check, and no person is in the loop. Fill
   [its sheet](templates/review-attested-usage-sheet.md).
 - [Audience and channel](frameworks/register-by-audience-and-channel.md):
   read first, to fix the reader and the register wanted.
-- [Dialect markers](frameworks/dialect-markers-by-country.md):
-  read when a line carries a Gulf marker.
+- [Emirati markers](frameworks/emirati-markers.md): read when a line
+  carries a marker, a word is on no table, or a request names another
+  dialect.
 - [Words that shift](frameworks/words-that-shift-meaning.md): read when
   a word may read differently for another reader group.
-- [Other dialects](frameworks/other-dialects.md): read when a line
-  sounds Levantine or Egyptian in an Emirati voice.
 - [Sector readings](frameworks/sector-readings.md): read when a pun or a
   second meaning sits in a health, finance, property or food line.
 - [Address](frameworks/address-and-honorifics.md): read when a line
@@ -153,13 +172,15 @@ Template, examples, checklist:
 - [Rimal caption read](examples/rimal-caption-read.md): read for a
   read that passes with fixes.
 - [Daleel reel read](examples/daleel-reel-read.md): read for a read
-  that fails on a cross-Gulf word.
+  that is unsure on a word outside the sheet.
 - [Anbar award entry read](examples/anbar-award-entry-read.md): read
   for a ranked read with a back-translation and a jury note.
 - [Checklist](checklists/read-checklist.md): read before returning a
   read.
 - [Before release](checklists/gulf-read-before-release.md): read for the
   read that gates a launch.
+Moved: [old dialect-markers name](frameworks/dialect-markers-by-country.md)
+is a stub that points to Emirati markers; other dialects are out of scope.
 Reference:
 - [UAE](uae.md): read for what the UAE changes in this craft.
 - [Tools](tools.md): read for the tools and their limits.

@@ -70,8 +70,8 @@ DOCX and PDF templates in `design-deliverable`, with the fields list.
   Examples use a visibly fake pattern, marked.
 - Template totals that shift tax rounding; leave it to the finance tool.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
 
 ## Effort
 

@@ -24,11 +24,10 @@ plainly; do not say the client is compliant.
    the compliance pack's cookies file. Done when the plan names the
    standard and who signed it.
 2. Load the tool only after consent where the standard says opt-in.
-   Clarity's consent mode sets cookies only after a valid signal and
-   enforces consent for visitors from the EEA, UK and Switzerland
-   [S85]; without it, sessions fragment and full replays are
-   unavailable there [S33]. A UAE client with European visitors needs
-   this on.
+   Clarity's consent mode sets cookies only after a valid signal
+   [S85]; without it, sessions fragment and full replays can be
+   unavailable [S33]. Keep it on for the UAE site; the compliance
+   pack decides what consent a UAE visitor is owed.
 3. Mask by default. Clarity masks inputs and drop-downs in every
    mode and offers Strict, Balanced (the default) and Relaxed; masking
    changes apply to new recordings only and can take up to an hour
@@ -77,5 +76,5 @@ Read recordings the client has already consented to and masked. Install
 or change any tool, setting or retention only once the automated
 gates pass and the client releases it.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.

@@ -20,10 +20,14 @@ stated case for attention.
 2. **Measure delivery**: shape, length, frame rate, resolution per
    destination; loudness and true peak on the export against the
    destination's target (video-editing `loudness-standards.md`; the
-   method is BS.1770 [S3]; broadcast practice is -23 LUFS, within 0.5 LU, and -1
-   dBTP [S4], and a destination's own figure and tolerance come from
-   its delivery line); captions present and sidecar file where named. Done when
-   each destination line is `pass` or `fail`.
+   method is BS.1770 [S3]; -23 LUFS, within 0.5 LU, and -1 dBTP [S4]
+   is a broadcast practice, not a platform figure: a destination's own
+   figure and tolerance come from its dated page and delivery line,
+   and the dated page wins; a contract figure is the client's target,
+   recorded, not defended; windows first:
+   [accept rows](../frameworks/accept-rows.md)); captions present and
+   sidecar file where named. Done when each destination line is `pass`
+   or `fail`.
 3. **Read the viewer** ([viewer](../frameworks/reading-the-viewer.md)):
    every question, with times. Done when each is cited or held.
 4. **The opening and the journey**: the first frame and the first two

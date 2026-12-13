@@ -36,7 +36,7 @@ marginal cost reaches the break-even cost per result [judgment].
    unit-economics.md): contribution per result over the horizon the
    client accepts. Never plan above it.
 2. **History**: at least two spend levels for the same channel and
-   objective, each covering at least 30 results and whole weeks, no
+   objective, each covering at least 30 results [judgment] and whole weeks, no
    promotion or season change between them. If there is only one
    level, use the stated range in step 4 and say the curve is assumed.
 3. **Fit the curve**: results N = k x spend^b, with b between 0 and 1.

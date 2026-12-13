@@ -152,5 +152,5 @@ the placement: the tightest limit may have cut the text. Only then
 rewrite words. If every variant of one slot is weak, the slot is the
 wrong job; return to the creative director.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; check the primary source and note the
+date read before acting.
