@@ -12,8 +12,10 @@ const RESEARCHED = [...ONBOARDED, "research-dossier", "marketing-strategy",
   "content-pillars"];
 
 function next(have: string[], languages: string[]) {
+  // the client ticked the box when it writes Arabic (`LEDGER.md` 4bm)
+  const considerArabic = languages.includes("ar");
   const held = marketingConditions({ inScope: [...FULL_SCOPE], planIds: [],
-    declared: [], clientFacts: marketingClientFacts(languages) });
+    declared: [], clientFacts: marketingClientFacts({ considerArabic }) });
   if (!held.ok) throw new Error("conditions");
   const r: any = marketingNextSteps(have.map(done) as never, {
     client: "c-1" as never, period: "2026-12", today: "2026-12-05",

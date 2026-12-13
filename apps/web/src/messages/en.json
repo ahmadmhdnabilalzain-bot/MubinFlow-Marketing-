@@ -142,7 +142,9 @@
       "health": "Health",
       "costs": "Costs",
       "firstShot": "First shot"
-    }
+    },
+    "arabicYes": "Arabic content: allowed.",
+    "arabicNo": "Arabic content: not allowed; everything is in English."
   },
   "docKeys": {
     "summary": "Summary",
@@ -266,7 +268,9 @@
       "silenceNever": "Never: I approve each piece",
       "silenceNote": "24 hours if you change nothing.",
       "connected": "Connected",
-      "linkedBadge": "linked"
+      "linkedBadge": "linked",
+      "considerArabic": "Consider Arabic for content creation",
+      "considerArabicHint": "Unticked, everything we make is in English."
     },
     "waiting": {
       "title": "What waits for me",
@@ -299,7 +303,28 @@
       "leaves": "Left out:",
       "choose": "Choose {name}",
       "none": "Choose none",
-      "lines": "Lines and prices"
+      "lines": "Lines and prices",
+      "plan": "The plan",
+      "platform": "Platform",
+      "kind": "Kind",
+      "perWeek": "A week",
+      "targets": "What we aim at",
+      "baseline": "Now",
+      "days": "{d} days",
+      "noBasis": "No basis yet",
+      "left": "Not in this option: {kind}. {why}",
+      "total": "Total for the month: {total}",
+      "category": "{n} {kind}: {total}",
+      "categorySeconds": "{n} {kind} of {s} seconds: {total}",
+      "withheld": "Your proposal is being finished. It shows soon.",
+      "present": {
+        "picture-post": "pictures",
+        "carousel": "carousels",
+        "reel": "reels",
+        "short-film": "short films",
+        "story": "stories",
+        "creator-film": "creator-style films"
+      }
     },
     "piece": {
       "platform": {
@@ -590,6 +615,29 @@
       "fullHint": "Say the new idea, or what new footage you want.",
       "sendFull": "Ask for a full rework",
       "fullUsed": "No full rework is left here. More needs a change order."
+    },
+    "proposal": {
+      "costing": "What costs you customers today",
+      "firstDays": "Your first 90 days",
+      "by": "Reply by {at}"
+    },
+    "appendix": {
+      "open": "The full study",
+      "lead": "What each part of the agency saw, with its evidence, as signed.",
+      "signed": "Version {n}, signed by {by}, {at}",
+      "notAssessed": "Not assessed:",
+      "missing": "{n} parts of the study are not signed yet.",
+      "discipline": {
+        "social": "Social media",
+        "copy": "Copy",
+        "design": "Design",
+        "arabic": "Arabic",
+        "search": "Search",
+        "paid": "Paid advertising",
+        "conversion": "Conversion",
+        "lifecycle": "Email and messages",
+        "website": "Website"
+      }
     }
   },
   "signup": {

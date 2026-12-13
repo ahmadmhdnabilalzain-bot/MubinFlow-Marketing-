@@ -2,6 +2,9 @@ import { z } from "zod";
 import { MARKETING_LIFECYCLE, MarketingServiceId } from "@payroll/contract";
 import { marketingParse, marketingRefuse } from "./common";
 import type { MarketingNeed, MarketingRefusal } from "./common";
+import {
+  marketingArabicGround, type MarketingArabicInput,
+} from "./arabic-ground";
 
 /** Every reason the conditions are refused. */
 export const MARKETING_CONDITION_CODES = ["invalid-input"] as const;
@@ -56,13 +59,25 @@ export function marketingConditions(input: MarketingConditionsInput):
   return { ok: true, held: held.sort() };
 }
 
-/** The facts of a client that conditions read, from its languages and
- * how it came (`proposal` or `self-serve`). */
-export function marketingClientFacts(languages: readonly string[],
-  cameBy?: string): string[] {
-  const r = marketingParse(z.array(z.string()), languages);
-  return [...(r.ok && r.data.includes("ar") ? ["client-writes-arabic"] : []),
-    ...(cameBy === "proposal" ? ["came-by-proposal"] : [])];
+/** What of a client's profile the facts read. */
+export type MarketingClientProfileFacts = { cameBy?: string | undefined;
+  considerArabic?: boolean | undefined;
+  observedArabic?: MarketingArabicInput["observedArabic"] };
+
+/** The facts of a client that conditions read, from its profile: how
+ * it came (`proposal` or `self-serve`) and whether Arabic may be
+ * proposed and made for it, which only the one function answers
+ * (`marketingArabicGround`): the languages a client writes in are not a
+ * ground (`LEDGER.md` 4bm). */
+export function marketingClientFacts(profile: MarketingClientProfileFacts):
+  string[] {
+  try {
+    return [...(marketingArabicGround(profile).allowed
+      ? ["client-writes-arabic"] : []),
+    ...(profile.cameBy === "proposal" ? ["came-by-proposal"] : [])];
+  } catch {
+    return []; // a record that cannot be read gives no fact
+  }
 }
 
 /** Services sold as a route of their own, not part of the marketing

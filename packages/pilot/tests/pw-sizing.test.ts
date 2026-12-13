@@ -53,12 +53,14 @@ describe("the days the client asked for", () => {
       /over-size: the calendar runs \d+ days and the client asked for 7/);
   }, 120_000);
 
-  it("a calendar of more slots than the budget holds is refused",
-    async () => {
+  // The pieces rule is held in the sizing's own tests (plan-sizing): a
+  // budget that holds a plan of four platforms holds the calendar too.
+  it("a calendar longer than the days asked is refused at a budget "
+    + "that holds the plan", async () => {
       const r = await calendarSaid({ days: 7, periodBudget: { budgets: {
-        contentCreating: "100.00", boostingAndOthers: "0.00" } } });
+        contentCreating: "700.00", boostingAndOthers: "0.00" } } });
       expect(r.said.join("\n")).toMatch(
-        /over-size: the calendar holds \d+ pieces/);
+        /over-size: the calendar runs \d+ days/);
     }, 120_000);
 
   it("the days asked at intake are kept the same way", async () => {

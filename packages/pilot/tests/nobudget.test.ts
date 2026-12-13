@@ -24,7 +24,7 @@ function fileOf(extra: Partial<Decisions> = {}): Decisions {
       website: "https://demo-bakery.example/",
       notes: "A made-up bakery. Nothing else is entered." },
     choices: { contentChoice: { mode: "experts" },
-      profile: { cameBy: "self-serve",
+      profile: { cameBy: "self-serve", considerArabic: true,
         names: { en: "Kestrel Bakery", ar: "مخبز الباشق" },
         sector: "Bakery",
         regulated: { verdict: "not-regulated", value: false,

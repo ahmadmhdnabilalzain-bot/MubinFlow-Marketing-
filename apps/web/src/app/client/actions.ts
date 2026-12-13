@@ -44,6 +44,12 @@ export async function saveBusiness(f: FormData) {
     names: { en: text(f, "en"), ar: text(f, "ar") },
     sector: text(f, "sector"),
     languages: list(f, "languages"), ...(where ? { where } : {}) });
+  // the box "Consider Arabic for content creation": unticked unless sent
+  if (saved.ok) {
+    const box = await s.setup.saveArabicChoice({ ...base,
+      considerArabic: text(f, "considerArabic") === "yes" });
+    if (!box.ok) back("/client/setup?step=business", box);
+  }
   // the profile now exists: the client may be opened for the walk
   if (saved.ok) await (await kit()).prod?.openClient(seat.client,
     seat.signer);

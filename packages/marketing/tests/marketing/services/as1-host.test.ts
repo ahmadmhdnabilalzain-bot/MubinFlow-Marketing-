@@ -1,65 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  marketingFlagger, marketingScriptedClassifier, marketingTaskId,
-  marketingTodoOf, marketingToolHost,
-} from "../../../src/marketing";
-import type { MarketingStep } from "@payroll/engine/marketing";
-import {
-  MARKETING_ARTIFACTS, MARKETING_ASSESSMENT_MAKERS,
-} from "@payroll/contract";
-import {
-  CLIENT, PERIOD, m2aRig, said, storeDoc, submission,
-} from "./m2a-kit";
-
-const ask = (a: unknown) => a as { ok: boolean; message: string;
-  output?: any };
-const PRICING = async () => ({ multiplier: 5,
-  rate: { aedPerUsd: "3.6725", date: "2026-12-06", source: "fixture" } });
-
-async function rig(budget = "5000.00") {
-  const r = await m2aRig();
-  const g: any = await r.ports.store.get(CLIENT, "period-budget", PERIOD);
-  await r.ports.store.replace(CLIENT, "period-budget", { ...g.record,
-    budgets: { ...g.record.budgets, contentCreating: budget } }, g.version);
-  const flagger = marketingFlagger({ ...r.ports,
-    classifier: marketingScriptedClassifier(() => undefined) });
-  const tools = marketingToolHost(r.ports, flagger, { pricing: PRICING });
-  const run = async (agent: string, artifact: string) => {
-    const step = { kind: "start", artifact, version: 1, period: PERIOD,
-      by: agent } as MarketingStep;
-    const now = await r.ports.clock.now();
-    const task = { id: marketingTaskId(CLIENT, step), client: CLIENT,
-      agent: agent as never, artifact: artifact as never, step: "start",
-      version: 1, todo: marketingTodoOf(step), builtFrom: [],
-      period: PERIOD, state: "running" as const,
-      createdAt: now.ok ? now.instant : "2026-12-06T09:00:00.000Z" };
-    await r.ports.store.create(CLIENT, "task", task);
-    return tools.forRun({ client: CLIENT, agent: agent as never, task,
-      step });
-  };
-  return { ...r, run };
-}
-type Rig = Awaited<ReturnType<typeof rig>>;
-
-const signAll = async (r: Rig, except = "") => {
-  for (const k of Object.keys(MARKETING_ASSESSMENT_MAKERS)) {
-    if (k === except) continue;
-    const by = MARKETING_ARTIFACTS.find((a) =>
-      a.id === `assessment-${k}`)!.signOff!;
-    await storeDoc(r, `assessment-${k}`, 1, "signed-off",
-      { signOff: { by, date: "2026-12-06" } });
-  }
-};
-const recommendation = (edit?: (b: any) => void) => {
-  const s = submission("agency-recommendation", 1, "draft");
-  // the client's sums are ceilings; a tier's total is the sum of its lines
-  const boost = ["200.00", "400.00", "800.00"];
-  (s.document.body as any).tiers.forEach((t: any, i: number) => {
-    t.monthlyBoosting = boost[i]!;
-  });
-  edit?.(s.document.body);
-  return s;
-};
+import { CLIENT, PERIOD, said, storeDoc, submission } from "./m2a-kit";
+import { ask, recommendation, rig, signAll } from "./as1-kit";
 
 describe("the host and the recommendation", () => {
   it("refuses a discipline with no signed assessment", async () => {
@@ -133,8 +74,11 @@ describe("the host and the recommendation", () => {
       const a = ask(await host.call("artifact_submit", recommendation((b) => {
         b.tiers[1].plan[0].priceEach = "1.00";
       })));
-      expect(said(a)).toMatch(/prices a picture-post at AED 1.00; its cost/);
-      expect(said(a)).toMatch(/times 5 is AED 8.03/);
+      expect(said(a)).toMatch(/prices a picture-post at AED 1.00; its whole/);
+      expect(said(a)).toMatch(/times 5 is AED 9.00/);
+      // the refusal says the right figures, so the next try is right
+      expect(said(a)).toMatch(/priceEach 9.00, monthlyCount 8, monthTotal/);
+      expect(said(a)).toMatch(/total for the month/);
     });
   it("refuses a service price that is not five times its cost",
     async () => {
@@ -144,7 +88,7 @@ describe("the host and the recommendation", () => {
       const a = ask(await host.call("artifact_submit", recommendation((b) => {
         b.tiers[1].services[0].priceMonthly = "100.00";
       })));
-      expect(said(a)).toMatch(/prices search at AED 100.00 a month.*137.72/);
+      expect(said(a)).toMatch(/prices search at AED 100.00 a month.*138.00/);
     });
   it("refuses a service whose cost is not in the table", async () => {
     const r = await rig("50000.00");
@@ -319,10 +263,9 @@ describe("a client with no budget entered", () => {
     const r = await noBudgetRig();
     await signAll(r);
     const host = await r.run("account-manager", "agency-recommendation");
-    const a = ask(await host.call("artifact_submit", recommendation((b) => {
-      b.tiers[1].monthlyContent = "751.00";
-    })));
-    expect(said(a)).toMatch(/pieces come to AED 750.12 a month/);
+    const a = ask(await host.call("artifact_submit", recommendation(
+      undefined, (b) => { b.tiers[1].monthlyContent = "751.00"; })));
+    expect(said(a)).toMatch(/content sum is the sum of the months of its/);
   });
   it("starts nothing that spends", async () => {
     const r = await noBudgetRig();

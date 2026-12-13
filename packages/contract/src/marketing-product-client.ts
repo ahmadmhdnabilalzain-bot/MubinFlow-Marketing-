@@ -39,6 +39,17 @@ export const MarketingClientProfile = z.strictObject({
   sample: z.literal(true).optional(),
   languages: z.array(Lang).min(1).refine(
     (l) => new Set(l).size === l.length, { message: "no repeats" }),
+  /** "Consider Arabic for content creation", ticked at set-up; absent
+   * is unticked (`LEDGER.md` 4bm). One of the two grounds for Arabic. */
+  considerArabic: z.boolean().optional(),
+  /** What was observed on the client's own social accounts: how many
+   * of the posts read are in Arabic. The other ground for Arabic. */
+  observedArabic: z.strictObject({
+    posts: z.number().int().min(0), ofPosts: z.number().int().min(0),
+    accounts: z.array(z.string().min(1).max(200)).max(20),
+    at: z.string().min(1).max(40),
+  }).refine((o) => o.posts <= o.ofPosts, {
+    message: "no more Arabic posts than posts read" }).optional(),
   links: z.array(z.strictObject({
     kind: z.enum(["website", "store", "social", "other"]),
     url: z.httpUrl(),

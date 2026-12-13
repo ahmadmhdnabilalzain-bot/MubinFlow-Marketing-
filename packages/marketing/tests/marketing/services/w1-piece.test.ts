@@ -12,7 +12,8 @@ import {
   CLIENT, PERIOD, approveAsClient, askAsClient, docOf, 
 } from "./m2a-kit";
 import {
-  PICTURE_KEY, PIECE_IDS, VIDEO_KEY, calendarBody, onlyPieces, planned,
+  PICTURE_KEY, PIECE_IDS, VIDEO_KEY, calendarBody, englishOnly, onlyPieces,
+  planned,
   w1Rig, type W1Rig,
 } from "./w1-kit";
 
@@ -152,15 +153,17 @@ describe("nothing starts on a skipped prerequisite, signer or reviewer",
 
     it("lets an English client's video go on with no Arabic sheet",
       async () => {
-      const r = await w1Rig();
+      const r = await w1Rig({ deaf: true }, {}, true, "", englishOnly);
       const p: any = await r.ports.store.get(CLIENT, "profile", CLIENT);
-      await r.ports.store.replace(CLIENT, "profile",
-        { ...p.record, languages: ["en"] }, p.version);
+      const put: any = await r.ports.store.replace(CLIENT, "profile",
+        { ...p.record, languages: ["en"], considerArabic: false },
+        p.version);
+      expect(put.ok, put.message).toBe(true);
       const b = calendarBody();
       b["postMessage"] = (b["postMessage"] as { language: string }[])
         .map((m) => ({ ...m, language: "en" }));
       await planned(r, b, ["arabic-brand-sheet"]);
-      await walkPieces(r);
+      const ws = await walkPieces(r);
       expect(await startedOf(r, VIDEO_KEY)).toEqual([...VIDEO_CHAIN].sort());
     }, 60_000);
 

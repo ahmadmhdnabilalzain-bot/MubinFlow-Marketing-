@@ -126,6 +126,11 @@ export async function marketingChooseDocument(
     return marketingActRefuse("rule-refused", `the ${a.tier} tier's `
       + "prices are to follow: it cannot be chosen until they are stated");
   }
+  if (chosen && a.tier !== "none" && !(chosen as { totalMonthly?: string })
+    .totalMonthly) {
+    return marketingActRefuse("rule-refused", `the ${a.tier} option states `
+      + "no total price: a proposal with no total is not shown to a client");
+  }
   const first = await applied(s, a, (d) => [approve(a),
     releaseMove(a, d.level, d.records, false)]);
   if (!first.ok || !doc.ok) return first;

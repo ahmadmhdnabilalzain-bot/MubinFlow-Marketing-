@@ -26,8 +26,9 @@ describe("marketingExpectation", () => {
     const v = r.perKind.find((k) => k.kind === "short-video")!;
     expect(v.lengthEachSeconds).toBe(15);
     expect(v.estimatedCost).toBe(1_800_000);
-    expect(v.price).toBe("19.83");
-    expect(v.count).toBe(Math.floor(40000 / 1983));
+    // a price is rounded up to the next whole dirham
+    expect(v.price).toBe("20.00");
+    expect(v.count).toBe(Math.floor(40000 / 2000));
     expect(r.perKind.find((k) => k.kind === "image")?.lengthEachSeconds)
       .toBeUndefined();
   });
@@ -147,9 +148,10 @@ describe("marketingExpectation", () => {
     expect(w.ok || w.code).toBe("too-large");
   });
   it("uses the multiplier it is given, not its own", () => {
-    const a = run({ multiplier: 1 }).perKind[0]!.price;
-    const b = run({ multiplier: 5 }).perKind[0]!.price;
-    expect(Number(b)).toBeGreaterThan(Number(a) * 4);
+    const film = (m: number) => Number(run({ multiplier: m,
+      choice: { mode: "ticked", kinds: ["short-video"] } })
+      .perKind[0]!.price);
+    expect(film(5)).toBeGreaterThan(film(1) * 4);
   });
   it("never prices above the budget; what is left is not negative", () => {
     fc.assert(fc.property(

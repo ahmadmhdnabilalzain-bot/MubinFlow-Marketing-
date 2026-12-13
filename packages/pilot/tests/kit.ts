@@ -38,25 +38,54 @@ async function ceilings(r: Dispatch) {
 
 const filsOf = (m: string) => Number(m.replace(".", ""));
 
-/** A plan on Instagram: the first two kinds the sizing holds, a few a
- * week each, and `excess` more on the first, which the sizing refuses. */
-async function planOf(r: Dispatch, sum: string, excess: number,
-  each: number) {
+/** What each option publishes, in the order pieces are added: the
+ * larger the option, the more platforms; one a week of each. */
+const SPEC: [string, string, number][] = [
+  ["instagram", "short-video", 0], ["instagram", "carousel", 0],
+  ["instagram", "image", 0], ["instagram", "story", 0],
+  ["facebook", "image", 0], ["snapchat", "story", 1],
+  ["google-business-profile", "image", 2]];
+const NO_STORY: [string, string, number][] = [
+  ["instagram", "image", 0], ["tiktok", "short-video", 0],
+  ["facebook", "image", 1], ["google-business-profile", "image", 2]];
+const PRESENTS: Record<string, string> = { image: "picture-post",
+  "short-video": "reel", carousel: "carousel", story: "story" };
+const OFFERED = ["short-video", "carousel", "image", "story"];
+
+/** A plan across platforms and kinds, within what the sizing holds
+ * (the bound it asks), and `excess` more of the first piece, which the
+ * sizing refuses. Kinds the sizing cannot hold are left out, said. */
+async function planOf(r: Dispatch, sum: string, excess: number, n: number) {
   const q = await r.dispatch("intake_read", { part: "sizing",
     budget: sum, days: 30 });
   const j = JSON.parse(q.text.split("\n")[1] ?? "{}");
   const held = (j.output?.sizing?.perWeek?.perKind ?? []) as {
     kind: string; count: number; price: string;
     lengthEachSeconds?: number }[];
-  const presents: Record<string, string> = { image: "picture-post",
-    "short-video": "reel", carousel: "carousel", story: "story" };
-  return held.filter((k) => k.count > 0 && presents[k.kind]).slice(0, 2)
-    .map((k, i) => ({ platform: "instagram", kind: k.kind,
-      presents: presents[k.kind], priceEach: k.price,
+  const used = new Map<string, number>();
+  const plan = [] as Record<string, unknown>[];
+  // a client whose kinds hold no story (the road's) is planned across
+  // the platforms the table puts in, with the films it can hold
+  const spec = held.some((h) => h.kind === "story") ? SPEC : NO_STORY;
+  for (const [platform, kind, from] of spec) {
+    const k = held.find((h) => h.kind === kind);
+    const add = plan.length === 0 ? 1 + excess : 1;
+    const over = (used.get(kind) ?? 0) + add > (k?.count ?? 0);
+    if (n < from || !k || (over && excess === 0)) continue;
+    used.set(kind, (used.get(kind) ?? 0) + add);
+    plan.push({ platform, kind, presents: PRESENTS[kind], perWeek: add,
+      priceEach: k.price, reason: `A steady ${kind}.`,
       ...(k.lengthEachSeconds ? { lengthSeconds: k.lengthEachSeconds }
-        : {}), reason: `A steady ${k.kind}.`,
-      perWeek: i === 0 && excess > 0 ? k.count + excess
-        : Math.min(each, k.count) }));
+        : {}) });
+  }
+  // a sum too small for the platforms an option needs holds no plan
+  if (excess === 0 && new Set(plan.map((p) => p["platform"])).size < n + 2) {
+    return { plan: [], leftOut: [] };
+  }
+  const kinds = new Set(plan.map((p) => p["kind"]));
+  const leftOut = OFFERED.filter((k) => !kinds.has(k) && plan.length > 0)
+    .map((kind) => ({ kind, why: "The sum is too small for it." }));
+  return { plan, leftOut };
 }
 
 /** The operator's cost table with every demonstration figure entered as
@@ -75,9 +104,32 @@ export function operatorCosts() {
   return t as never;
 }
 
+/** The sample recommendation with no Arabic in it: no action of the
+ * Arabic discipline, and no word of Arabic or in Arabic script. */
+function inEnglish(body: any) {
+  const plain = (v: any, key = ""): any => typeof v === "string"
+    ? key === "discipline" ? v.replace("arabic", "copy")
+      : v.replace(/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFEFF]+/g, "text")
+        .replace(/\barabic\b/gi, "English")
+    : Array.isArray(v) ? v.map((x) => plain(x, key))
+      : v && typeof v === "object" ? Object.fromEntries(
+        Object.entries(v).map(([k, x]) => [k, plain(x, k)])) : v;
+  const gone = new Set((body.programme ?? []).filter((a: any) =>
+    a.discipline === "arabic").map((a: any) => a.id));
+  body.programme = (body.programme ?? []).filter((a: any) =>
+    !gone.has(a.id));
+  for (const t of body.tiers ?? []) {
+    t.holds = t.holds.filter((id: string) => !gone.has(id));
+  }
+  for (const k of Object.keys(body)) {
+    if (k !== "whatWeSaw") body[k] = plain(body[k]);
+  }
+}
+
 /** The model of a test: it makes the calls the step asks for. */
 export function scripted(seen: MarketingTask[] = [],
-  opts: { excess?: number } = {}):
+  opts: { excess?: number; mutate?: (body: any) => void;
+    english?: boolean } = {}):
   (t: MarketingTask) => ModelSession {
   return (t) => ({ run: async (r) => {
     seen.push(t);
@@ -107,6 +159,10 @@ export function scripted(seen: MarketingTask[] = [],
       const tiers = (doc?.body as { tiers?: { monthlyContent: string;
         holds: string[]; plan: unknown[] }[]; programme?: {
         id: string; discipline: string }[] } | undefined);
+      // a client with neither ground for Arabic is proposed no Arabic
+      if (t.artifact === "agency-recommendation" && opts.english && doc?.body) {
+        inEnglish(doc.body);
+      }
       if (t.artifact === "agency-recommendation" && tiers?.tiers) {
         const cap = await ceilings(r);
         for (const [n, x] of tiers.tiers.entries()) {
@@ -114,17 +170,39 @@ export function scripted(seen: MarketingTask[] = [],
             a.id === id)?.discipline === "social";
           (x as unknown as { services: unknown[] }).services = [];
           // the sizing bound is the sum entered; none: a notional one
-          const bound = cap?.contentCreating ?? "500.00";
-          x.plan = x.holds.some(social) ? await planOf(r, bound,
-            opts.excess ?? 0, n + 1) : [];
+          const bound = cap?.contentCreating ?? "3000.00";
+          const made = x.holds.some(social) ? await planOf(r, bound,
+            opts.excess ?? 0, n) : { plan: [], leftOut: [] };
+          x.plan = made.plan;
+          (x as unknown as { leftOut: unknown[] }).leftOut = made.leftOut;
           const y = x as unknown as { monthlyContent: string;
-            monthlyBoosting: string; unspent?: string };
+            monthlyBoosting: string; unspent?: string;
+            totalMonthly?: string; categories?: unknown[] };
           // a tier's total is the sum of its lines, a month of them
-          const week = (x.plan as { priceEach: string; perWeek: number }[])
-            .reduce((a, q) => a + filsOf(q.priceEach) * q.perWeek, 0);
-          y.monthlyContent = money(Math.floor(week * 30 / 7));
+          const lines = x.plan as { priceEach: string; perWeek: number;
+            presents: string; lengthSeconds?: number;
+            monthlyCount?: number; monthTotal?: string }[];
+          let month = 0;
+          const cats = new Map<string, { presents: string;
+            lengthSeconds?: number; monthlyCount: number; n: number }>();
+          for (const l of lines) {
+            const n = Math.floor(l.perWeek * 30 / 7);
+            l.monthlyCount = n;
+            l.monthTotal = money(filsOf(l.priceEach) * n);
+            month += filsOf(l.priceEach) * n;
+            const k = `${l.presents}/${l.lengthSeconds ?? 0}`;
+            const c = cats.get(k) ?? { presents: l.presents,
+              ...(l.lengthSeconds ? { lengthSeconds: l.lengthSeconds }
+                : {}), monthlyCount: 0, n: 0 };
+            c.monthlyCount += n; c.n += filsOf(l.priceEach) * n;
+            cats.set(k, c);
+          }
+          y.monthlyContent = money(month);
+          y.categories = [...cats.values()].map(({ n, ...c }) =>
+            ({ ...c, total: money(n) }));
           if (cap) y.monthlyBoosting = money(Math.round(filsOf(
             cap.boostingAndOthers) * [0.25, 0.5, 1][n]!));
+          y.totalMonthly = money(month + filsOf(y.monthlyBoosting));
           y.unspent = "The rest of the sums you entered stays unspent.";
           // a sum too small to hold a piece holds no publishing action
           if (x.plan.length === 0) {
@@ -133,6 +211,9 @@ export function scripted(seen: MarketingTask[] = [],
               + "set-up and the fixes first; no piece is published.";
           }
         }
+      }
+      if (t.artifact === "agency-recommendation" && doc?.body) {
+        opts.mutate?.(doc.body);
       }
       await r.dispatch(c.tool, c.input);
     }

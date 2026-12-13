@@ -1,0 +1,106 @@
+{
+  "readOn": "2026-12-07",
+  "redoShare": 0.2,
+  "redoNote": [
+    "One attempt and the redo share the owner accepts, 20 per cent,",
+    "until it is measured."
+  ],
+  "pages": {
+    "picture": {
+      "page": "https://ai.google.dev/gemini-api/docs/pricing",
+      "said": [
+        "Nano Banana 2.1: $30.00 per 1M image tokens; 2K image",
+        "(2048x2048) 1680 tokens, $0.0504 a picture; input $1.50 per 1M",
+        "tokens."
+      ],
+      "notFound": [
+        "The route table's first picture model (OpenAI GPT-Image-2.6",
+        "Sunburst) is $30 per 1M image output tokens, but its pages",
+        "give no tokens per picture (a calculator script does): not",
+        "found. The route table's second picture model is priced here."
+      ]
+    },
+    "film": {
+      "page": "https://open.higgsfield.ai/explore",
+      "said": [
+        "Seedance 2.5: from 0.118 / s. A starting rate, not a quote for",
+        "a size or a mode."
+      ],
+      "notFound": [
+        "The rate for a resolution, length or mode: not found."
+      ]
+    },
+    "voice": {
+      "page": "https://elevenlabs.io/pricing/api",
+      "said": [
+        "v4 text to speech $0.08 per 1K characters."
+      ]
+    },
+    "music": {
+      "page": "https://elevenlabs.io/pricing/api",
+      "said": [
+        "Music generation $0.15 per minute; whether a part minute is",
+        "rounded up: not stated (a whole minute is assumed)."
+      ]
+    },
+    "effects": {
+      "page": "https://elevenlabs.io/pricing/api",
+      "said": [
+        "Sound effects $0.12 per minute; whether a part minute is",
+        "rounded up: not stated (a whole minute is assumed)."
+      ]
+    },
+    "viewer": {
+      "page": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "said": [
+        "Claude Fable 5.2 $8 per 1M input tokens, $40 per 1M output",
+        "tokens. An image costs ceil(width/28) x ceil(height/28) visual",
+        "tokens (https://platform.claude.com/docs/en/build-with-",
+        "claude/vision)."
+      ]
+    },
+    "machine": {
+      "page": "https://www.digitalocean.com/pricing/droplets",
+      "said": [
+        "CPU-Optimized droplet, 4 vCPUs, 8 GiB: $0.12500 an hour."
+      ]
+    }
+  },
+  "figures": {
+    "pictureOutputTokens": 1680,
+    "pictureOutputMicrosPerToken": 30,
+    "pictureInputTokens": 600,
+    "pictureInputMicrosPerToken": 1.5,
+    "filmMicrosPerSecond": 118000,
+    "voiceCharactersPerSecond": 15,
+    "voiceMicrosPerCharacter": 80,
+    "musicMicrosPerMinute": 150000,
+    "effectsMicrosPerMinute": 120000,
+    "viewerInputMicrosPerToken": 8,
+    "viewerOutputMicrosPerToken": 40,
+    "viewerFrameTokens": 2691,
+    "viewerFramesPerFilm": 16,
+    "viewerPromptTokens": 4000,
+    "viewerOutputTokens": 1500,
+    "machineMicrosPerHour": 125000
+  },
+  "assumptions": [
+    [
+      "A picture is 2K: the platforms' profiles are 1080 pixels wide,",
+      "above a 1K picture."
+    ],
+    [
+      "A prompt of 600 tokens goes with each picture."
+    ],
+    [
+      "A film has a voice at 15 characters a second, one minute of",
+      "music and one minute of effects."
+    ],
+    [
+      "The viewer sees each slide of a carousel, one frame of a story",
+      "or picture, and 16 frames of a film, each at 1080x1920 (2691",
+      "visual tokens), with 4000 tokens of questions and 1500 tokens",
+      "answered; each attempt is viewed."
+    ]
+  ]
+}

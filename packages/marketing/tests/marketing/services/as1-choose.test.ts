@@ -25,8 +25,10 @@ describe("the client chooses a tier", () => {
       expect(a.note).toMatch(/budget is written from the chosen tier/);
       const b: any = await budgetOf(r);
       expect(b.record.via).toBe("tier-choice");
-      expect(b.record.budgets).toEqual({ contentCreating: "784.54",
-        boostingAndOthers: "800.00" });
+      const own: any = (await getDoc(r, "agency-recommendation"))
+        .record.body.tiers.find((t: any) => t.tier === "ambitious");
+      expect(b.record.budgets).toEqual({
+        contentCreating: own.monthlyContent, boostingAndOthers: "800.00" });
       const sc: any = await r.host.ports.store.get(r.client, "scope",
         "2026-12");
       expect(sc.ok).toBe(true);
@@ -38,9 +40,11 @@ describe("the client chooses a tier", () => {
     async () => {
       const r = await ready();
       const g: any = await budgetOf(r);
+      const own: any = (await getDoc(r, "agency-recommendation"))
+        .record.body.tiers.find((t: any) => t.tier === "standard");
       await r.host.ports.store.replace(r.client, "period-budget",
-        { ...g.record, budgets: { contentCreating: "750.12",
-          boostingAndOthers: "400.00" } }, g.version);
+        { ...g.record, budgets: { contentCreating: own.monthlyContent,
+          boostingAndOthers: own.monthlyBoosting } }, g.version);
       const before: any = await budgetOf(r);
       const a: any = await choose(r, "standard");
       expect(a.note).toMatch(/nothing changed/);
@@ -53,5 +57,25 @@ describe("the client chooses a tier", () => {
     const a: any = await choose(r, "none");
     expect(a.note).toMatch(/chose to buy nothing/);
     expect((await budgetOf(r)).version).toBe(before.version);
+  });
+});
+
+describe("a proposal with no total is not shown to a client", () => {
+  it("refuses the choice of an option that states none", async () => {
+    const r = await ready();
+    const d: any = await getDoc(r, "agency-recommendation");
+    const t = d.record.body.tiers[1];
+    for (const k of ["totalMonthly", "categories"]) delete t[k];
+    for (const x of t.plan) {
+      for (const k of ["monthlyCount", "monthTotal"]) {
+        delete x[k];
+      }
+    }
+    const put: any = await r.host.ports.store.replace(r.client,
+      "document", d.record, d.version);
+    expect(put.ok, put.message).toBe(true);
+    const a: any = await choose(r, "standard");
+    expect(a).toMatchObject({ ok: false, code: "rule-refused" });
+    expect(a.message).toMatch(/states no total price/);
   });
 });

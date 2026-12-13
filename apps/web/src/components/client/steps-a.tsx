@@ -29,6 +29,9 @@ export async function Business({ v }: { v: SetupView }) {
         value={l} label={t(`lang.${l}`)}
         checked={v.business.languages.includes(l)} />)}
     </fieldset>
+    <Tick name="considerArabic" value="yes" label={t("considerArabic")}
+      checked={v.business.considerArabic} />
+    <p className="-mt-2 text-xs text-ink-2">{t("considerArabicHint")}</p>
     <Button type="submit">{t("save")}</Button>
   </form>;
 }

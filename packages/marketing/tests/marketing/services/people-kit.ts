@@ -56,11 +56,41 @@ export function document(name: string, client: string, more = {}) {
 }
 
 /** Stores the plan screen's documents, signed off. */
+/** Prices each option as the product does: a price for each line, its
+ * month, each category and the option's total. */
+function pricedTiers(body: any) {
+  const fils = (m: string) => Math.round(Number(m) * 100);
+  const money = (n: number) => (n / 100).toFixed(2);
+  for (const t of body?.tiers ?? []) {
+    const cats = new Map<string, any>();
+    let month = 0;
+    for (const x of t.plan ?? []) {
+      const n = Math.floor(x.perWeek * 30 / 7);
+      x.priceEach = "10.00"; x.monthlyCount = n;
+      x.monthTotal = money(1000 * n); month += 1000 * n;
+      const k = `${x.presents}/${x.lengthSeconds ?? 0}`;
+      const c = cats.get(k) ?? { presents: x.presents, monthlyCount: 0,
+        sum: 0, ...(x.lengthSeconds ? { lengthSeconds: x.lengthSeconds }
+          : {}) };
+      c.monthlyCount += n; c.sum += 1000 * n; cats.set(k, c);
+    }
+    t.monthlyContent = money(month);
+    t.categories = [...cats.values()].map(({ sum, ...c }) =>
+      ({ ...c, total: money(sum) }));
+    const services = (t.services ?? []).reduce((n: number, x: any) =>
+      n + fils(x.priceMonthly ?? "0.00"), 0);
+    t.totalMonthly = money(month + services + fils(t.monthlyBoosting
+      ?? "0.00"));
+  }
+}
+
 export async function storePlanDocs(r: Rig, only: readonly string[] =
   PLAN_DOCS) {
   for (const n of only) {
-    const w = await r.host.ports.store.create(r.client, "document",
-      document(n, r.client));
+    const doc: any = document(n, r.client);
+    // a recommendation is stored as a priced one: each option's total
+    if (n === "agency-recommendation") pricedTiers(doc.body);
+    const w = await r.host.ports.store.create(r.client, "document", doc);
     if (!w.ok) throw new Error(`${n}: ${w.message}`);
   }
 }

@@ -3,6 +3,7 @@
 import { loadServer } from "../load";
 import type { Seat } from "../seat";
 import { seatFor, yes, type Result } from "./common";
+import { tiersShown } from "../../lib/shown";
 import type { InvoiceView, OrderView, PricedTier } from "../money";
 
 export type { InvoiceView, OrderView, PricedLine, PricedTier }
@@ -35,6 +36,8 @@ Promise<Result<{ version: number; tiers: PricedTier[] } | null>> {
     .sort((a, b) => b.envelope.version - a.envelope.version)[0] : undefined;
   if (!top) return yes(null);
   const body = top.body as { tiers?: unknown };
+  // a proposal with no total for an option is not shown (`LEDGER.md` 4bo)
+  if (!tiersShown(body.tiers as never)) return yes(null);
   return yes({ version: top.envelope.version,
     tiers: await priced(body.tiers) });
 }

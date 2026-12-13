@@ -1,5 +1,6 @@
 // One client as the operator reads it: documents in the order of
 // work, what waits, the runs, the looks, the cost and the trail.
+import { marketingArabicGround } from "@payroll/engine/marketing";
 import type { Seat } from "../seat";
 import { seatFor, no, yes, type Result } from "./common";
 import { documentFull, documentsOf, rowsOf } from "./docs";
@@ -30,6 +31,7 @@ export async function clientView(seat: Seat, client: string):
     nameAr: p?.names.ar ?? "", sector: p?.sector ?? "",
     documents: rowsOf(docs.value), waiting: wait.value,
     tasks: runs.value.tasks, looks: looks.value, cost: runs.value.cost,
+    arabic: marketingArabicGround(p ?? {}),
     audit: (trail.ok ? trail.entries : []).slice(-40).map((e) => ({
       at: e.at, kind: e.kind, who: e.who.kind === "agent" ? e.who.agent
         : e.who.signer.name })) });

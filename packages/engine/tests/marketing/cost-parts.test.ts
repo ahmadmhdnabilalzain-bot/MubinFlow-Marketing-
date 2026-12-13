@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  marketingCostFault, marketingPartsTotal,
+  marketingCostFault, marketingPartsTotal, marketingRowCost,
 } from "../../src/marketing/cost-parts";
 import { marketingExpectation } from "../../src/marketing/expectation";
 import { CAPS, MIX, RATE, TABLE, TODAY } from "./e6-kit";
@@ -64,10 +64,14 @@ describe("the price of a piece", () => {
     const { marketingRateScaled } = await import(
       "../../src/marketing/plan-size");
     const rate = marketingRateScaled(RATE)!;
-    // 40,000 micros x 5 x 3.6725 = AED 0.73
-    expect(marketingPiecePriceFils(image, undefined, 5, rate)).toBe(73);
-    // a film is its cost for each second
+    // 40,000 micros x 5 x 3.6725 = AED 0.73, up to the next dirham
+    expect(marketingPiecePriceFils(image, undefined, 5, rate)).toBe(100);
+    // a film is its cost for each second, up to the next dirham
     expect(marketingPiecePriceFils(TABLE.rows[0]!, 10, 5, rate))
-      .toBe(Math.round(120000 * 10 * 5 * 3.6725 / 10000));
+      .toBe(Math.ceil(120000 * 10 * 5 * 3.6725 / 10000 / 100) * 100);
+    // a part that does not grow with the length is counted once
+    const fixed = { ...TABLE.rows[0]!, parts: TABLE.rows[0]!.parts.map(
+      (p, n) => n === 0 ? { ...p, fixedMicros: 1_000_000 } : p) };
+    expect(marketingRowCost(fixed, 10)).toBe(120000 * 10 + 1_000_000);
   });
 });

@@ -12,7 +12,7 @@ const ALL = ["proposal", "client-brief", "access-checklist",
 
 function steps(have: object[], sourceReady?: boolean) {
   const held = marketingConditions({ inScope: [...FULL_SCOPE], planIds: [],
-    declared: [], clientFacts: marketingClientFacts(["en"]) });
+    declared: [], clientFacts: marketingClientFacts({}) });
   if (!held.ok) throw new Error("conditions");
   const r: any = marketingNextSteps(have as never, { client: "c-1" as never,
     period: "2026-12", today: "2026-12-05", level: 1,

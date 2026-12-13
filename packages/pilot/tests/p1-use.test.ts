@@ -4,6 +4,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { marketingProcessFigureIn } from "@payroll/contract";
 import { buildPage } from "../src/page";
 import { openPilot } from "../src/host";
 import { seedClient } from "../src/seed";
@@ -71,5 +72,11 @@ describe("Phase 1 used, scripted, no model", () => {
       expect(client).toContain("What we aim at");
       expect(client).toContain("the leaders' median");
       expect(client).not.toMatch(/leader\.\d/);
+      // nothing of how the work was made: the operator's page keeps it
+      const words = client.replace(/<style[\s\S]*?<\/style>/g, " ")
+        .replace(/<[^>]+>/g, " ");
+      expect(marketingProcessFigureIn(words)).toBeNull();
+      expect(words).not.toMatch(/Agent runs|machine time/i);
+      expect(op).toContain("Agent runs");
     }, 120_000);
 });

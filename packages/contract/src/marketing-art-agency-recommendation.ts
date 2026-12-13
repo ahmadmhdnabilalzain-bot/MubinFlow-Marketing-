@@ -16,6 +16,11 @@ import {
 } from "./marketing-product-ids";
 import { MarketingTargetOpen, MarketingTargetRow } from
   "./marketing-targets";
+import { marketingCheckTotals } from "./marketing-recommendation-totals";
+import {
+  MarketingLeftOut, MarketingPlatformRow, MarketingClientProposal,
+  marketingProposalCheck,
+} from "./marketing-proposal";
 
 /** The nine disciplines and the agent that assesses each. */
 export const MARKETING_ASSESSMENT_MAKERS = {
@@ -90,7 +95,20 @@ const Piece = z.strictObject({
   /** The price of one piece in AED: its cost times the multiplier.
    * None while the tier says its prices are to follow. */
   priceEach: Money.optional(),
+  /** Pieces of this line in a month, and the line's month in AED:
+   * that count times `priceEach`. Stated with the price. */
+  monthlyCount: z.number().int().min(1).optional(),
+  monthTotal: Money.optional(),
   reason: marketingProse(200),
+});
+
+/** A category of the month, as the client reads it: "12 carousels",
+ * "4 short films of 30 seconds", and what the category comes to. */
+const Category = z.strictObject({
+  presents: Piece.shape.presents,
+  lengthSeconds: z.number().int().min(1).max(600).optional(),
+  monthlyCount: z.number().int().min(1),
+  total: Money,
 });
 
 // A service sold apart from content, with its own monthly price.
@@ -110,6 +128,10 @@ const Tier = z.strictObject({
   // Set where a cost is not yet set by the operator or measured: the
   // plan stands with its reasons and counts, and no price is stated.
   pricesToFollow: z.literal(true).optional(),
+  // The option's total for a month in AED: its pieces, each service
+  // and the boosting sum; and the month of each category of piece.
+  totalMonthly: Money.optional(),
+  categories: z.array(Category).optional(),
   // One line: what is left of the client's sums where the tier is under.
   unspent: marketingProse(200).optional(),
   // Each service apart from content, as a line of its own: never
@@ -121,6 +143,8 @@ const Tier = z.strictObject({
   // screen. The tier's sum is not forced to equal pieces.
   otherWork: marketingProse(300),
   holds: z.array(text(1, 40)).min(1),
+  // A kind the tier's platforms offer and its plan leaves out, and why.
+  leftOut: marketingTable(MarketingLeftOut),
   leavesOut: z.array(text(1, 300)),
   // What this tier aims at: a larger sum reaches further.
   targets: z.array(MarketingTargetRow),
@@ -203,6 +227,7 @@ function checkPlan(b: Body, t: Body["tiers"][number], i: number,
     bad(["tiers", i, "monthlyContent"],
       "a tier whose prices are to follow has no content sum yet: 0.00");
   }
+  marketingCheckTotals(t, i, bad);
   const svc = new Set<string>();
   t.services.forEach((x, j) => {
     if (svc.has(x.workId)) {
@@ -220,6 +245,12 @@ const fils = (m: string) => Number(m.replace(".", ""));
 
 /** The body of the agency's recommendation. */
 const MarketingAgencyRecommendationBodyShape = marketingSection({
+  // What the client reads first: short, and written to win.
+  proposal: MarketingClientProposal,
+  // Every platform the product can publish to, in or out, with a line.
+  platforms: marketingTable(MarketingPlatformRow, { min: 8, max: 8 }),
+  // One line, where fewer than four platforms are in.
+  fewerPlatforms: marketingNoPromise(300).optional(),
   summary: marketingNoPromise(1200),
   threeThings: marketingTable(Three, { min: 3, max: 3 }),
   whatWeSaw: marketingTable(Saw, { min: 1, max: 9 }),
@@ -278,6 +309,7 @@ export const MarketingAgencyRecommendationBody =
     });
     checkPlan(b, t, i, bad);
   });
+  marketingProposalCheck(b, bad);
 });
 export type MarketingAgencyRecommendationBody =
   z.infer<typeof MarketingAgencyRecommendationBody>;
@@ -306,6 +338,8 @@ export type MarketingAgencyRecommendation =
 
 /** Template heading -> body key. */
 export const MARKETING_AGENCY_RECOMMENDATION_SECTIONS = {
+  "The proposal": "proposal",
+  "Platforms": "platforms",
   "Summary": "summary",
   "The three things that matter most": "threeThings",
   "What we saw": "whatWeSaw",
@@ -319,4 +353,6 @@ export const MARKETING_AGENCY_RECOMMENDATION_SECTIONS = {
   "The choice": "ask",
 } as const;
 
-export const MARKETING_AGENCY_RECOMMENDATION_HEADER = [] as const;
+// `fewerPlatforms` is one line under the platform table, where used.
+export const MARKETING_AGENCY_RECOMMENDATION_HEADER =
+  ["fewerPlatforms"] as const;

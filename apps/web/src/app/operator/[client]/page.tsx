@@ -35,6 +35,9 @@ export default async function OneClient({ params }:
     {v.nameAr ? <p lang="ar" dir="rtl" className={
       "text-ink-2"
     }>{v.nameAr}</p> : null}
+    <p className="mt-2 text-sm text-ink-2" data-testid="arabic-ground">
+      {t(v.arabic.allowed ? "arabicYes" : "arabicNo")}{" "}
+      <span dir="auto">{v.arabic.evidence}</span></p>
     <SectionTitle hint={t("waitingHint")}>{t("waitingNow")}</SectionTitle>
     {v.waiting.length === 0 ? <Card className={
       "text-ink-2"
