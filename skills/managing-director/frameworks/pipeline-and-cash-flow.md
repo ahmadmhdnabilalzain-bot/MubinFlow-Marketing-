@@ -86,6 +86,46 @@ steps add weeks (see [UAE angle](../uae.md)).
 5. Day 45: Operations holds that work; you call the signer.
 6. Day 60: counsel letter; consider terminating per contract.
 
+## Read the invoice dates before the cash plan
+
+Before any cash plan or bank-limit view, read the invoices. A plan built
+on "the client is slow" without dates mixes money due now with money
+not due.
+
+1. List every invoice for the client: number, date, terms in days,
+   amount. Done when each row has a due date (date + terms).
+2. Run `node scripts/agency-sums.mjs ageing --today YYYY-MM-DD
+   id:date:days:aed ...`. An invoice due today is not overdue. Done
+   when each row says overdue (with days) or not yet due.
+3. Split overdue before not yet due. Overdue is collected now, by the
+   chase ladder above, starting at the step its days reach. Not yet due
+   is forecast on its date. Done when the two totals are written.
+4. Run three cases for the next two month-ends: the client pays on
+   time, a month late, two months late. Put cash after each month-end
+   against any bank limit or facility. Done when the lowest cash and
+   the share of the limit used are written for each case.
+5. Offer no longer terms in return for paying what is already due.
+   Longer terms are priced only by a new sheet x 5 (see net 90
+   below).
+6. Media is paid direct to the platform by the client; it is not in the
+   agency's cash and never drawn on the facility.
+
+Worked (invented): an Ajman trading client, AED 42,000 a month, net 30.
+On 13 December 2026: A101 (30 September) 44 days overdue, A102
+(31 October) 13 days overdue, A103 (13 November) due today. Overdue
+AED 84,000; not yet overdue AED 42,000. Chase now: day 30 notice for
+A101, day 7 call for A102. The agency's other inflows are AED 110,000
+a month, outgoings AED 150,000, cash AED 60,000, facility limit
+AED 80,000.
+- On time: 31 December cash 60 + 110 + 126 - 150 = AED 146,000;
+  31 January AED 148,000. Limit unused.
+- A month late: 31 December AED 20,000; 31 January AED 106,000.
+- Two months late: 31 December AED 20,000; 31 January AED -20,000, so
+  AED 20,000 (25%) of the limit is used.
+Reply to the client: pay A101 and A102 this week; then a 45-day term
+can be quoted on a new sheet. The facility holds in every case, so no
+hire is delayed on this client alone.
+
 ## Fee receivable at net 90
 
 Fees invoiced monthly and paid d days after the invoice leave unpaid,

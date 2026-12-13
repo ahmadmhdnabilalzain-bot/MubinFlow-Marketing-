@@ -17,7 +17,8 @@ client signs. [judgment]
 - If the agency marks up a third-party cost (freelancer, stock, tool),
   state the rate or that a margin exists. If the agency receives any
   rebate, volume bonus or credit linked to the client's spend, disclose
-  it and either pass it on or agree the share in writing.
+  it and pass it on or credit it to the client. Never keep it, even with
+  consent: keeping it breaks at-cost.
 - Never invoice a platform cost at more than the platform charged
   unless the contract says the agency buys as principal.
 
@@ -56,6 +57,40 @@ See [AI-operated agency](ai-operated-agency.md).
 - A client wants an outcome promise in a sector with claim rules: say
   that the agency cannot promise it and explain the reason; offer a
   target range with the assumptions.
+
+## Replying to a non-marketer, or a regulated client
+
+The request comes first. The first sentence delivers what the client
+asked for (a channel, a format, a number). Advice follows as additions,
+never as a condition for the request.
+
+1. **Answer the ask in sentence one.** Done when the client could stop
+   reading there and have what they wanted.
+2. **Add advice after it**, short, each as an addition ("also...").
+3. **Recommend one language mix** (for example Arabic captions with
+   English product names). Ask nothing you can decide yourself; if a
+   question remains, give your choice and say it will stand unless the
+   client changes it.
+4. **Regulated sector** (clinic, finance, food, education): the client
+   gives one sector document at intake (4gk). Before any creator or
+   claim, say the rule in the first lines.
+
+Worked, a non-marketer (invented): the owner of an Ajman bakery writes,
+"I want TikTok." Reply: "Yes: we will make your TikTok videos, three
+vertical videos a week, as a content package you receive as a zip and
+post yourself. Also, I recommend Arabic captions with English product
+names, and I will use your best-selling date loaf for the first three.
+This stands unless you tell me otherwise."
+
+Worked, a regulated client (invented): a Dubai dental clinic asks for
+creators. Reply: "No creator is booked until the clinic holds the
+approval its sector regulator requires for health advertising; please
+send the sector document at intake. Until then we can make the clinic's
+own educational content. We cannot say or let anyone say a treatment
+cures or guarantees a result. 'Approval' here means the regulator's
+written permission to run the advertisement, not our review. In the
+rules as we read them, health advertising needs that permission before
+it runs [unverified]. We claim no compliance; your lawyer confirms."
 
 ## Failure modes
 

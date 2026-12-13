@@ -11,7 +11,8 @@ at home and abroad. Not legal advice; counsel decides which laws apply.
 
 The agency pays no third party in connection with winning or keeping
 a contract and invoices only its own fee. Refuse; do not negotiate.
-Tell the owner the same day. Ask counsel which anti-bribery laws apply
+Write the four-line decision record the same day. Ask counsel which
+anti-bribery laws apply
 (the UAE's, the buyer's country's, and any that reach the agency's
 partners). [judgment]
 
@@ -31,12 +32,12 @@ partners). [judgment]
 1. Do not agree, do not counter, do not discuss the figure.
 2. Reply only in neutral words: "The agency pays no third party in
    connection with the contract and invoices only its own fee."
-3. Tell the owner the same day, in writing, with the facts and the
+3. Write the decision record the same day, with the facts and the
    figure at stake (6% of AED 1,056,000 is AED 63,360).
 4. Ask counsel to say which anti-bribery laws apply and how to handle
    the buyer's other terms.
 5. Keep the letter, the reply and the notes; do not delete.
-6. Decide with the owner: proceed only if the request is withdrawn in
+6. Decide on the record: proceed only if the request is withdrawn in
    writing, counsel agrees, and the route to serve the buyer is
    settled.
 

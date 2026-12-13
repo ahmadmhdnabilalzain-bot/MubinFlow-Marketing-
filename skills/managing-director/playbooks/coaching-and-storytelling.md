@@ -81,6 +81,6 @@ one-to-one the MD asks: "What would on-time look like on the fifth
 working day?" The manager names the checklist gap and
 chooses to move the data pull to day 3. The MD writes: "Action: data
 pull day 3, from 1 Feb, owner Account Manager; review 15 Feb." For
-the owner's quarterly meeting the MD tells it as: late reports, cause,
+the quarterly review the MD tells it as: late reports, cause,
 fix, result (approval from 62% to 80% in two months), ask (keep the
 fix).

@@ -28,8 +28,8 @@ a wrong claim, a missed check).
    customers, and who decides: honour as posted (capped); honour for
    those already in the queue, then end with a correction; end now with
    a correction. Recommend one.
-5. Remedy and credit are the owner's decision; never offered in the
-   first hours.
+5. Remedy and credit are your decision, on the record; never offered
+   in the first hours.
 6. Same hour: drop that client one release level, look back over 30 days
    of that agent's output for the same fault, and book a root-cause note
    with one process change, an owner and a date.
@@ -48,7 +48,7 @@ Thursday; root-cause note due in 14 days. [judgment]
 2. Rank them: a signed contract and an owner rule outrank a spoken
    instruction. A spoken instruction cannot change a contract term; a
    waiver is written, dated and made by the person who holds the right
-   (price and terms: the owner, on your recommendation).
+   (price and terms: you, on the record).
 3. Do what both allow now: prepare the invoice at the contract rate,
    marked held, not sent.
 4. Put options to the decider with a date before the action date: apply

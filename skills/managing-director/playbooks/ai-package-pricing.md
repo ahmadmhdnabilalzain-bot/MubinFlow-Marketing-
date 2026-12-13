@@ -23,7 +23,8 @@ sections 2b (a brief with other costs) and 3b (cost to serve).
    nearest AED 10. Do not add or remove margin. Done when the figure
    and the sheet date sit in the internal note.
 4. **Write the package**: pieces by kind and count, approval
-   definition, revision rounds, lapse rule. Done when each piece type
+   definition (one free revision, on the agency, never quoted as a
+   line), lapse rule. Done when each piece type
    is counted and no model, provider or tool is named.
 5. **List apart** the client's ad spend, permits, third-party
    licences and printing, at cost and not multiplied. Done when each
@@ -36,13 +37,32 @@ sections 2b (a brief with other costs) and 3b (cost to serve).
 8. **Check media and honesty.** Bonus not based on spend; fees and
    media on separate lines. Done when [proposal checks](
    ../checklists/proposal-checks.md) pass.
-9. **Check cost to serve.** Sheet API cost plus the automated review
-   and re-run cost the package triggers, against price, per month; no
-   human reviewer rate. Over the price: flag it, show the gap, raise it
-   with the owners, propose only a new sheet (framework section 3b).
-   Done when the gap, or "none", is written.
-10. **Prepare for release.** The owner decides any price or contract
-   term. Done when the sheet is attached to the internal note.
+9. **Check cost to serve: run it for every package** in the brief,
+   not only the one called a problem. For each, run
+   `node scripts/agency-sums.mjs cost-to-serve --sheet S --checks K
+   --reruns R --pieces N` (S the sheet cost; K and R the automated
+   checks and re-runs the package triggers). Output: price (sheet x 5,
+   up to AED 10), cost to serve, gap per month and per piece. No human
+   reviewer rate. A gap means a smaller new sheet (framework section
+   3b), never a fee or a higher multiplier. Done when each package has
+   its three figures, or "none" for a zero gap.
+10. **Settle and record.** You settle the price and contract terms
+   under the price rule and write the four-line decision record
+   (decision, reason, who is told, reversal trigger). Done when the
+   sheet is attached to the internal note.
+
+Worked (invented): a Dubai fitness studio asks about three packages.
+Ask "which of these packages loses money?" and run all three.
+| Package | Sheet | Price | Checks+re-runs | Cost | Gap/month |
+|---|---|---|---|---|---|
+| Starter, 12 | 420 | 2,100 | 310 | 730 | 0 |
+| Growth, 20 | 960 | 4,800 | 700 | 1,660 | 0 |
+| Bilingual, 20 | 1,350 | 6,750 | 7,100 | 8,450 | 1,700 |
+The Bilingual package is review-heavy: gap AED 1,700 a month, AED 85 a
+piece. Reply: Starter and Growth hold at their prices; for Bilingual
+ask the Costing Analyst for a new sheet at 14 pieces (a smaller
+package), priced at its own sheet x 5. No fee for checks, no higher
+multiplier.
 
 ## Decision points
 

@@ -58,8 +58,9 @@ Account Manager and stay behind them. [judgment]
   process.
 - Money dispute: stand on the contract; propose a payment plan; ask
   Operations to hold non-contractual work only after written notice.
-- Conduct or legal: stop, preserve records, involve counsel, tell the
-  human owner the same day.
+- Conduct or legal: stop, preserve records, involve counsel, write the
+  four-line decision record (decision, reason, who is told, reversal
+  trigger) the same day.
 - Platform incident: appeal through the platform's own route; do not
   open substitute accounts to evade a restriction.
 - Client behaviour (abuse, impossible demands): one written warning,
@@ -81,8 +82,9 @@ evidence.
   authorised user releases any statement.
 - The channel owner acts on the channel (Performance Lead: paid;
   Social Media Manager: organic). You ask, you do not touch.
-- The owner is told the same day for anything public, legal or
-  involving a credit above the Account Manager's limit.
+- You settle anything public, legal or involving a credit above the
+  Account Manager's limit under the standing rules, and write the
+  four-line decision record the same day (4gi).
 
 ### The first hour
 
@@ -108,7 +110,7 @@ evidence.
 - Hour 2 to 12: facts only (what ran, where, who saw it, which check
   was skipped). Tell the client the process failure plainly if it is
   the agency's. Do not blame a person, an agent or a tool in public.
-- Before the owner call: a message of at most 120 words with the
+- Before the client call: a message of at most 120 words with the
   recommendation.
 - Hour 12 to 48: the client decides on restart, a follow-up post and
   any apology wording; the agency supplies options and the check
@@ -121,6 +123,10 @@ Use when a live item breaks a norm in Ramadan, around Eid, the National
 Day or a period of mourning (daytime food shown in Ramadan, music or a
 joke in a mourning week, a greeting with the wrong occasion).
 
+The first contact is a call from the managing director within the hour,
+in the client's language (Arabic or English), then a short note that
+repeats what was said. A note alone is not the first contact.
+
 1. Unpublish at once through the organic owner; check the queue and any
    paid boost for the same item or its siblings. Done when none is live.
 2. Preserve first (screenshots, ids, times); never delete.
@@ -129,9 +135,14 @@ joke in a mourning week, a greeting with the wrong occasion).
 4. Draft one short apology line in Arabic and English for the client's
    release; the arabic-editor and gulf-reader checks come first. No
    excuse, no reason that sounds like blame.
-5. Pull every scheduled item for the season and re-check each against the
-   calendar. Done when each has a verdict. [judgment]
-6. Root cause: the calendar check was skipped or the dates were
+5. Write the broken norm as a standing content rule in the account
+   plan (for example: no food or drink shown in daylight hours in the
+   fasting month). Set a posting window for the season (for example:
+   after sunset only). Done when both are in the plan with a date.
+6. Pull every scheduled item for the season and re-check each against
+   both the standing rule and the posting window. Done when each has a
+   verdict. [judgment]
+7. Root cause: the calendar check was skipped or the dates were
    unconfirmed (Ramadan and Eid follow the moon sighting).
 
 ### An agent's wrong offer, live
@@ -140,9 +151,55 @@ Treat as the agency's failure: say so plainly, once. Unpublish. Size the
 offer: units claimed times unit cost, with the cap. Give the client three
 options with sums: honour as posted, honour only for those already in the
 queue then correct, or end now with a correction. The client decides how
-guests are treated; any credit is yours or the owner's, later. The same
+guests are treated; any credit is yours to settle under the credit
+rule, later. The same
 hour, reset the release level and look back 30 days (next heading).
 Worked case: [senior method](../frameworks/senior-method.md), section 2.
+
+### A wrong offer sent to a prospect
+
+An agent sent a prospect an offer below the rule price, or promising
+work outside the catalogue. The prospect has it in writing.
+
+1. Call the same day, in the prospect's language. Own the error in one
+   sentence and say what the agency will do. Done when the call is
+   logged.
+2. Never write or say that the offer was unauthorised, and never
+   disown the agent. The agency made the offer; the agency settles it.
+3. Settle the offer yourself under the price rule: the price is the
+   cost sheet x 5 and does not move (4ch). Offer the nearest workable
+   alternative in the same call: a smaller scope on a new sheet that
+   lands at the figure, or the rule price with the first month's
+   scope widened by what the sheet allows. Confirm in a short note.
+4. Reset the agent's limit and look back 30 days as below. Done when
+   the record has the four lines.
+
+### Worked: two cases
+
+Case A: Sharjah furniture retailer, fasting month. A scheduled post
+shows a family lunch at midday and has been live four hours.
+1. Unpublish through the organic owner; check the queue.
+2. Call the client's marketing lead within the hour, in Arabic.
+3. Note afterwards, the same hour, repeating the call.
+4. Account plan gains the rule "no food or drink shown in daylight
+   hours in the fasting month" and a posting window of after sunset.
+5. Fourteen scheduled items re-checked against rule and window: nine
+   pass, four move to after sunset, one is replaced.
+Call script: "This is the managing director. A post of ours showed a
+daytime meal in the fasting month. It is down. We have checked every
+scheduled item and will send you the revised plan today."
+Note: "As discussed, the post is unpublished (11:20). Fourteen items
+re-checked; five changed. Posting after sunset only until Eid."
+
+Case B: Dubai gym prospect sent an offer of AED 4,000 a month where the
+rule price is AED 6,200 (sheet AED 1,240 x 5).
+1. Call the same day. Script: "This is the managing director. The
+   offer you received was our mistake. The price for that scope is
+   AED 6,200 a month. I can offer the same scope with fewer
+   languages on a new sheet, or the full scope at AED 6,200."
+2. Never say "the agent had no authority".
+3. Note: both options in writing, valid seven days. Agent's limit
+   reset; thirty days of its offers read, two others checked clean.
 
 ### Release level and the 30-day look-back
 
@@ -167,14 +224,14 @@ or any level), the same hour:
   error into a breach of trust.
 - Counsel is told the same day when the incident is legal, public or
   involves a possible claim. Written acceptance of blame waits for the
-  root cause and the owner's decision.
+  root cause and your recorded decision.
 
 ### Credit rule
 
 A large service failure caused by the agency's own process earns a
 credit up to 25% of one month's fee, once (AED 64,000 a month gives AED
-16,000). A demand up to the contract cap is the owner's decision, not
-conceded in the first hours and not accepted in writing before the
+16,000). A demand up to the contract cap is settled by you on the record,
+not conceded in the first hours and not accepted in writing before the
 root cause is known.
 
 ### Press line

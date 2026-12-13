@@ -41,7 +41,7 @@ agent builds the `access-checklist`; you decide what the agency accepts.
 ## Decision points
 
 - Old agency refuses to release an asset it owns: the client opens its
-  own, the agency rebuilds; take the owner's decision on the cost.
+  own, the agency rebuilds; you settle the cost and record it.
 - Credentials already in our hands or documents: delete them, tell the
   client the same day, and record that we did not use them.
 
@@ -50,8 +50,8 @@ agent builds the `access-checklist`; you decide what the agency accepts.
 An `access-checklist` with owner of record per asset, a dated list of
 running campaigns, the billing cut-off date and the client's written
 choice on the month-end ads. Next step: the Account Manager sends the
-client the request today; the owner is told the same day if spend runs
-on a card we cannot see.
+client the request today; you record the decision the same day if spend
+runs on a card we cannot see.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

@@ -7,7 +7,7 @@ Inputs: `agency-scorecard`, `ops-review`, `account-plan` entries,
 `escalation` notes, each manager's goals and last review.
 
 The senior team: Operations Manager, Account Manager, Creative
-Director, Performance Lead. Each is an AI agent with the owner accountable; the
+Director, Performance Lead. Each is an AI agent with you accountable; the
 practices below
 are the same for each.
 
@@ -47,8 +47,8 @@ numbers. [judgment]
   engagements up to 90 days; beyond it, you.
 - Performance Lead: move up to 20% of a channel's monthly budget inside
   the approved plan; new channels or a higher total, you.
-- Creative Director: sign off assets; one extra revision round per
-  asset; claims in regulated sectors pass the `compliance` checks.
+- Creative Director: sign off assets; one free revision per asset, on the
+  agency; claims in regulated sectors pass the `compliance` checks.
 
 ## Worked cases: underperformance
 

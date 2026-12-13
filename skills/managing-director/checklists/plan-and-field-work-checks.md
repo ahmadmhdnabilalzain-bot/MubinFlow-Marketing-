@@ -24,7 +24,7 @@ is a row under Open items with owner and date; the work is returned.
       date; the preview dates still hold.
 - [ ] The one free revision is stated as never including a reshoot.
 
-## Field-work lines (the rules the owner set)
+## Field-work lines (the rules set)
 - [ ] A shoot is the shooter's price + 20%, never x 5; before the
       sign-up exists the shooter's price is the higher end of at least
       three named, dated UAE sources.
@@ -42,7 +42,7 @@ is a row under Open items with owner and date; the work is returned.
 - [ ] A reshoot is a change order, paid first.
 - [ ] The client page shows one total per line: no shooter price, no
       20%, no multiplier.
-- [ ] No decision waits for the owner: the rules above decide it.
+- [ ] No decision waits: the rules above decide it.
 
 A package with the shoot priced x 5, a guessed line, a format asked of
 the client, or a source left open is returned, never signed with a
