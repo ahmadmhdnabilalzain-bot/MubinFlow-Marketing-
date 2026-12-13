@@ -4,7 +4,9 @@ Verified: 2026-12-10
 
 ## Trigger
 
-A locked or near-locked cut must be opened by a person in Premiere Pro,
+An optional route, taken by the client or a seat holder; nothing in the
+film waits for it, and the default is the suite. A locked or near-locked
+cut is to be opened by a person in Premiere Pro,
 DaVinci Resolve, Final Cut Pro or After Effects: a client's editor, a
 freelancer, a colourist's seat, or a Creative Director who wants to
 try a change. Which application and why: [seats and

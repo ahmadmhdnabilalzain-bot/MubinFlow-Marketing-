@@ -45,9 +45,10 @@ typing, not judgment.
    `wordErrorRate` scores the words against a reference line. The real
    engines are not yet run live in its tests and the Arabic alignment
    weights' licence is unread, so say both in the open items.
-4. **Optional: the client or a seat holder edits in an application with
-   auto-captions** (CapCut, Premiere, Resolve Studio, Final Cut). Nothing
-   in the film waits for this route; the default is the suite. Facts: CapCut's page says it
+4. **Optional: the client or a seat holder edits in an application
+   with auto-captions** (CapCut, Premiere, Resolve Studio, Final Cut).
+   Nothing in the film waits for it; the default is the suite. Facts:
+   CapCut's page says it
    detects the language, makes timed captions and lets the text be edited,
    and advises reviewing before export [S25]. The agency owns none of the
    Adobe or Studio seats (LEDGER 4bv); the person brings theirs and

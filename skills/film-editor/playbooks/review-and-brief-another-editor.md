@@ -5,7 +5,9 @@ Verified: 2026-12-10
 ## Trigger
 
 A freelancer, a junior, a person at the client or a returned hand-over
-sends a cut for you to judge, or a person must cut something for you.
+sends a cut for you to judge, or the client or a seat holder takes an
+optional route and cuts something. Nothing in the film waits for a
+person; the default is the suite.
 Team leadership, hiring and line management are not yours; see "Who
 covers leadership". What you can do, and do well, is set the editorial
 standard in writing, review a cut against it with evidence, and brief an
@@ -18,7 +20,8 @@ Director signs the cut and holds the editorial voice; the
 `quality-reviewer` judges the finished film; the specialists own colour,
 sound and effects; the lead briefs workers; hiring and freelancers'
 terms belong to the `managing-director` and the `account-manager`'s
-commercial side. You supply the review and the brief; a person leads.
+commercial side. You supply the review and the brief; the Creative
+Director leads.
 
 ## Review a cut: steps
 
@@ -62,7 +65,9 @@ commercial side. You supply the review and the brief; a person leads.
 5. What to hand back: the project or interchange file, a render with burned
    timecode, the captions, the changelog, the licence rows for anything
    they added. No asset without a licence row enters the cut.
-6. Deadline, review round count (two), and what a third round costs.
+6. Deadline and rounds: one revision round is included on clear
+   feedback; a further round is a change order at the cost sheet x 5,
+   paid first (4ea, 4ch).
 7. A test: ask for the first five seconds before the rest when the person is
    new, and judge those with the steps above.
 
@@ -81,7 +86,8 @@ against a plan of 480 (4 over, within half a second); the hook line holds
 (must fix, class A: trim 2 frames); the end card holds 18 frames, under
 the floor of 20 (must fix). Taste: the second shot sits 41 frames longer
 than the room needs (should fix). Praise: the cut on the spoken word at
-frame 96. Two rounds; a third is a new price.
+frame 96. One revision round is included; a further round is a change order at
+the cost sheet x 5, paid first.
 
 ## Failure modes
 
