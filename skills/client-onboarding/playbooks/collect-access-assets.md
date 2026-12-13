@@ -57,6 +57,8 @@ credential.
   asks them to hand over; record the date.
 - Platform needs identity documents for verification: the owner
   supplies them directly to the platform; the agency never holds them.
+- An access request not answered on day 3 gets one chase; on day 7 it
+  goes to the account manager.
 - Client has one owner login and no backup: request a second admin
   first; it protects the account.
 

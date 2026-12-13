@@ -126,7 +126,7 @@ one of: stated | observed | assumed.
   (minutes or hours), then the range in words.
 - How an enquiry becomes a sale.
 - Optional: offer terms: who is eligible, the limits, the commercial
-  terms (payment, cancellation, validity).
+  terms (payment in advance, no cancellations, validity).
 - Optional: competitive position, where the client stands against the
   competitors in section 7, and why.
 - Optional: category conventions, what every business in the category

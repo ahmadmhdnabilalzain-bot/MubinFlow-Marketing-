@@ -28,6 +28,23 @@ the intake screen.
    client dependencies (access, approvals, assets), fixed dates
    (permits, campaigns, Ramadan, Eid, peak season), review points.
    Done when each dependency has an owner and a date.
+5a. **Fit the plan into a fixed window.** When the client names a
+   window, a part-time approver or a closure:
+   a. Capacity ratio = hours the client can give / hours the plan
+      assumes.
+   b. Scale every client-dependent step by 1 / ratio (all of them,
+      not some).
+   c. Add closure days (holiday and others) as calendar days.
+   d. State the critical path and the client bottleneck in the header
+      of the plan.
+   e. If the result is longer than the window requested, write both
+      ("window asked: N days; arithmetic: M days") and hand the
+      conflict to the project manager and the account manager. Never
+      squeeze to fit.
+   f. Every chaser has an escalation: a chaser at day N copies the
+      account manager and says what stops.
+   Done when the header shows the ratio, the scaled steps, the closure
+   days, the critical path and both day counts.
 6. Confirm resource needs with the project manager for the
    operations-manager: languages, design hours, video, developer time.
    Done when needs are written as hours per week by role.
@@ -43,6 +60,18 @@ the intake screen.
    `04-research` with stage, language and rights. Done when the
    strategist has the list and each item has a reuse decision (see
    the strategist's inventory and authorship framework).
+
+## Worked case: Wadi Print Works
+
+Invented. Window asked: 12 days. The plan assumes 10 client hours a
+week; the approver has 4. Ratio 4 / 10 = 0.4, so the 5 client-
+dependent days scale by 2.5 to 12.5 days; the 4 agency-only days stay.
+A 2-day closure adds 2 calendar days. Arithmetic: 4 + 12.5 + 2 =
+18.5, call it 19 days against 12 asked. Header: "window asked: 12
+days; arithmetic: 19 days. Critical path: approver feedback. Client
+bottleneck: approver hours." Both go to the project manager and the
+account manager; the plan is not squeezed. Access request unanswered
+on day 3: one chase; on day 7 it goes to the account manager.
 
 ## Folder tree and naming
 
