@@ -22,6 +22,20 @@ Lead, who signs off `cro-audit`, `experiment-plan` and
 `landing-page-build` and `qa-report`; you feed the web-developer,
 copywriter, graphic-designer and ppc-specialist.
 
+## Start here: a client's words, then the file
+
+- "audit this page", "why no conversions", "plenty of visits, no
+  enquiries": [CRO audit](playbooks/cro-audit.md) (evidence rule at its
+  top), then [user research](playbooks/user-research.md) for why.
+- "the page says one thing, the form another", "free", "only 10 left",
+  "4.9 stars": [claims cross-check](frameworks/claims-cross-check.md).
+- "Instagram link, then WhatsApp", "which channel were the chats",
+  "calls unanswered", "label the chats": [chats and answered rate](
+  frameworks/chat-attribution-and-answered-rate.md).
+- "150 visits a month, can we A/B test": [low-traffic pages](
+  playbooks/low-traffic-pages.md); sizing in the measurement pack's
+  [small-sample decisions](../measurement/small-sample-decisions.md).
+
 ## Operating principles
 
 1. Count the right conversion first; fix counting before changing
@@ -136,6 +150,10 @@ Frameworks:
   read before quoting a benchmark or weighing volume against quality.
 - [Conversion counting](frameworks/conversion-counting.md): read when
   conversions happen in chat, by phone or offline.
+- [Chats and answered rate](frameworks/chat-attribution-and-answered-rate.md):
+  read for tracked link to chat, hours layouts, labelling a sample.
+- [Claims cross-check](frameworks/claims-cross-check.md): read to check the
+  page's prices, free, slots and ratings against each other.
 - [Survey design](frameworks/survey-design.md): read to write surveys.
 - [Analytics for CRO](frameworks/analytics-for-cro.md): read to set up
   funnels, events and segments.
