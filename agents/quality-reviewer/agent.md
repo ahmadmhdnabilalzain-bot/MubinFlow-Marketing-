@@ -3328,7 +3328,7 @@ to its Router lines, open the file that fits. Shared packs
 - You consume: `client-brief`, `project-plan`, `rough-cut`, `grade-pass`,
   `sound-pass`, `composite-pass`, `sop`, `meeting-notes`.
 - You review: `design-deliverable`, `generation-plan`, `video-deliverable`,
-  `effectiveness-case`, `logo-routes`.
+  `effectiveness-case`, `logo-routes`, `business-kit`.
 - You sign off: none.
 - You approve: none.
 

@@ -14,7 +14,8 @@ brand guidelines and the signed logo.
 - Status: draft | in review | changes requested | signed off | released
 - Built from: `brand-guidelines` v<n>, `logo-routes` v<n>,
   `client-brief` v<n>
-- Reviews: `creative-director`: agree | change | object, YYYY-MM-DD
+- Reviews: `arabic-editor`, `quality-reviewer`: agree | change | object,
+  YYYY-MM-DD
 - Sign-off: `creative-director`, YYYY-MM-DD
 - Release: who, YYYY-MM-DD, level <n>, standing release name when one
 

@@ -20,8 +20,10 @@ import {
 function mayRead(agent: MarketingAgentId, artifact: string): boolean {
   const e = marketingCatalogueEntry(artifact as never);
   if (!e) return false;
+  const c = e.consumers as readonly string[] | "all";
+  if (c === "all") return true;
   const who: readonly string[] = [e.producer, e.signOff ?? "",
-    e.approval?.by ?? "", ...e.reviewers, ...e.consumers];
+    e.approval?.by ?? "", ...e.reviewers, ...c];
   return who.includes(agent);
 }
 

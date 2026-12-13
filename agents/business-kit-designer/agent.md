@@ -3303,7 +3303,7 @@ words to its Router lines, open the file that fits. Shared packs
 
 - `business-kit`: Business kit: cards, letterhead and printed items
   - stage production; cadence once
-  - reviewed by: `creative-director`
+  - reviewed by: `arabic-editor`, `quality-reviewer`
   - signed off by: `creative-director`
   - client approval: unless-standing
   - needs first: `brand-guidelines` (signed-off); `logo-routes` (signed-off)

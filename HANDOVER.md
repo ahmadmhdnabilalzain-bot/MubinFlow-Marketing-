@@ -257,6 +257,19 @@ fix units; Sonnet sub-sessions build the fixes in parallel.
   director and four performance-lead items. Careful no-pack Sonnet
   still solves most material-bound items on design and copy roles;
   there the practicals carry the bar.
+- State at 14:55 UTC 13 December: every exam 1 fix unit is merged on
+  the integration branch (U01-U16e, last U15b org data). The lead fixed
+  the docs reader so a document open to "all" consumers can be read,
+  and gave the business kit its own reviewers (Arabic editor, quality
+  reviewer); the creative director signs. Left open by design: the
+  catalogue cannot name a conditional reviewer; two circular feeds
+  (design-deliverable to video-brief, learning-log to creative-brief).
+  Exam 2: all 31 papers depth-reviewed and fixed (F1-F8). A no-pack
+  Sonnet then sat every practical (private repo, exam2/_trial): most
+  agents had at least one task where it matched the model ceiling, so
+  nine Opus sessions (H1-H9) harden those tasks; a fresh no-pack
+  re-sit follows. Exam 2 is not sat until that holds and exam 1 is
+  re-sat (4fp).
 - The "native Gulf Arabic reviewer" open point below is closed: 4cx
   and 4er rule out a native speaker and a person in the loop; those
   two agents' dialect marks are flagged as less certain.

@@ -91,9 +91,10 @@ while the client or the operator has paused the service.
 - **Level 2**: agents act alone inside standing releases with limits.
   A public, paid or live-change action may rest on a standing release
   only when a document the client released names or bounds it, such as
-  a campaign the released paid media plan names. A standing release
-  with no base document (a maintenance mandate, a test programme) is
-  made only by the named person's own grant.
+  a campaign the released paid media plan names. A maintenance mandate
+  rests on the SEO change set and a test programme on the landing page
+  spec; a standing release with no base document is made only by the
+  named person's own grant.
 
 **Replies** are the client's own setting, separate from the review
 switch, chosen at set-up with no default: the client handles them and

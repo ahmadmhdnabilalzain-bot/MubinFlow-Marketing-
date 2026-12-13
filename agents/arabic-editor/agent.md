@@ -3331,7 +3331,7 @@ its Router lines, open the file that fits. Shared packs
 - You review: `brand-guidelines`, `copy-deliverable`, `design-deliverable`,
   `video-deliverable`, `content-calendar`, `video-brief`, `community-rules`,
   `landing-page-spec`, `email-campaign`, `client-report`, `logo-brief`,
-  `logo-routes`.
+  `logo-routes`, `business-kit`.
 - You sign off: none.
 - You approve: none.
 

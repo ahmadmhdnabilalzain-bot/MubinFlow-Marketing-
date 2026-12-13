@@ -1556,7 +1556,7 @@ export const MARKETING_ARTIFACTS = [
     producer: "business-kit-designer",
     inProduct: true,
     consumers: ["account-manager", "graphic-designer"],
-    reviewers: ["creative-director"],
+    reviewers: ["arabic-editor", "quality-reviewer"],
     signOff: "creative-director",
     approval: null,
   },

@@ -3391,7 +3391,7 @@ words to its Router lines, open the file that fits. Shared packs
   `production-plan`, `trend-watch`, `learning-log`, `sop`, `agency-scorecard`,
   `logo-brief`, `logo-routes`, `meeting-notes`.
 - You review: `win-plan`, `agency-recommendation`, `marketing-strategy`,
-  `content-calendar`, `business-kit`.
+  `content-calendar`.
 - You sign off: `arabic-brand-sheet`, `assessment-copy`, `assessment-design`,
   `assessment-arabic`, `copy-deliverable`, `design-deliverable`,
   `production-plan`, `generation-plan`, `rough-cut`, `video-deliverable`,
