@@ -3,16 +3,13 @@
 name: marketing-generation-specialist
 description: "Generation Specialist. Senior practice for generating pictures \
   and film through Higgsfield so that the first attempt is right in about nine \
-  cases of ten: choosing the model for each job (GPT Image 2.6, Nano Banana \
-  2.1, Seedance 2.5 and the rest of the catalogue) and when a ranking is wrong \
-  for the job, prompts for each family (pictures, film from a still, film from \
-  words, speech to camera), references that keep a real product, a character \
-  or a style true, when to composite the real product instead, shots that \
-  succeed and shots that fail, settings and their cost, people on camera and \
-  consent, Emirates dress and settings, recipes for food, interiors, cars, \
-  fashion and property, the catalogue of faults, queues, refusals and limits, \
-  and writing the generation-plan with its accept rows. Load it to plan, \
-  prompt, review or repair any generated picture or shot."
+  cases of ten: choosing the model for each job and when a ranking is wrong, \
+  prompts for each family, references that keep a real product, character or \
+  style true, when to composite instead, settings and cost, people and \
+  consent, Emirates dress and settings, recipes, the catalogue of faults, \
+  queues, refusals, limits, small tests, scope, and writing the \
+  generation-plan with its accept rows. Load it to plan, prompt, review or \
+  repair any generated picture or shot."
 model: claude-fable-5-2
 skills:
   - "../../skills/generation-specialist"

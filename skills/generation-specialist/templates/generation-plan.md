@@ -43,6 +43,9 @@ One block per asset, in the order they will be made. Fields, in order:
   lettering, logo or Arabic text. Written as short lines.
 - references: one line each: the asset or client file, its role, what to
   use, what not to use, its consent or licence id where a person appears.
+- consent id: a column for every row that shows a person: the consent or
+  clearance id (see people and consent, before submit); else "none: no
+  person".
 - settings: pairs, one per line, for every costly field: ratio, size or
   resolution, duration or frame rate, quality or variant, audio, bitrate,
   output format, seed where the host shows one.

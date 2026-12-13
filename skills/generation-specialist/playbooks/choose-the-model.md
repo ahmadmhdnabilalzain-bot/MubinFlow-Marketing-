@@ -134,6 +134,39 @@ when:
 
 Write the departure as: "board says X; chosen Y because rule n; evidence".
 
+## How much can a small test show
+
+Read for "is it reliable", a pass rate, an acceptance test on a few
+shots. Use the exact (Clopper-Pearson) two-sided 95 per cent interval
+for k passes in n [S135]. The table was computed with a script
+that inverts the binomial tail (lower bound: chance of k or more passes
+is 2.5 per cent; upper bound: chance of k or fewer is 2.5 per cent).
+
+| n | k = n | k = n - 1 |
+|----|---------|---------|
+| 5 | 48 to 100 | 28 to 99 |
+| 6 | 54 to 100 | 36 to 100 |
+| 8 | 63 to 100 | 47 to 100 |
+| 10 | 69 to 100 | 55 to 100 |
+| 12 | 74 to 100 | 62 to 100 |
+| 15 | 78 to 100 | 68 to 100 |
+| 20 | 83 to 100 | 75 to 100 |
+| 25 | 86 to 100 | 80 to 100 |
+| 30 | 88 to 100 | 83 to 100 |
+
+Values are per cent, rounded. Read: 5 of 6 passes leaves 36 per cent as
+a possible true rate; a pass rule of 5 in 6 cannot exclude a poor rate.
+
+Rules [judgment]:
+
+1. A count whose interval still holds a poor rate supports no
+   reliability claim. Enlarge the sample until the lower bound clears the
+   rate the job needs, or reframe the claim: "passed this sample".
+2. State the interval beside the count, never the count alone.
+3. Readers that are models from one family share errors: calibrate them
+   first on a set of known-bad outputs, and count how many they catch.
+4. The same table serves [accept rows](../frameworks/accept-rows.md).
+
 ## Decision points
 
 - Two models fit: the one whose maker's guide covers your input, then the

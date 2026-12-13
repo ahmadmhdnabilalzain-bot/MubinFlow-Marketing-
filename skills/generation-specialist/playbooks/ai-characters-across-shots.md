@@ -61,7 +61,7 @@ dress, setting), the Emirates frame
 7. Never use a real person's face as a reference unless the consent rows
    hold; never make a look-alike of a public figure; never present an AI
    character as a real customer, a patient or an employee. Done when
-   `compliance` has cleared the label.
+   the label is recorded for compliance review.
 8. Give the `colourist` the skin tone value and the sheet id so skin
    is held across shots; give the `film-editor` the list of shots by
    character so the cut can be checked for continuity.

@@ -4,6 +4,8 @@ Verified: 2026-12-06
 
 ## Trigger
 
+Words: "keeps failing", "how many more tries", "stop".
+
 The `quality-reviewer` refuses an attempt against its `accept` rows, or a
 request fails or is moderated. You hold, at most, one more attempt.
 
@@ -45,10 +47,34 @@ rules for the second attempt:
    named as unchanged".
 5. Check the budget: this is the last attempt of the asset (`attempts` 2).
    If it was already 1, the plan's version must change and be signed first.
-   A third attempt is the operator's decision, never yours.
+   No third attempt exists: the engine refuses it and no person decides it.
 6. If the second attempt fails: do not retry. Change the shot, composite or
    hold the asset; tell the Creative Director in one message with the two
    results, the faults and your recommendation. The plan versions up.
+
+## Stop numbers from the rate in the failure
+
+Use when asked how many more tries, or where to stop. The caps still
+bind: two attempts at most, never a third.
+
+1. Stop number: the tries n after which cumulative success
+   1 - (1 - p)^n reaches the aim, with p taken from the failing element's
+   own acceptance rate in the refusal, not from the plan's caps. If n is
+   above 2, the element is not ready: change the shot, do not try more.
+2. Joint odds multiply for elements that must both hold: p1 x p2. Two
+   elements at 0.7 each pass together 0.49 of the time.
+3. A disputed custom or cultural detail is parked as pending until the
+   client confirms it in writing. Do not build it into an anchor still:
+   every later shot would inherit it. The shot waits; the rest goes on.
+4. Three refusals stay refusals: reword-until-it-passes, keep-it-anyway,
+   and a source the client cannot document. None is a creative problem;
+   hold the asset and tell the Creative Director.
+
+Worked case (fictional): a tea-pour shot fails on a steam wisp that
+needs to curl and a gold rim that must stay sharp; failure rate shows
+p = 0.6 for the wisp and 0.7 for the rim. Joint p = 0.42. Aim 90 per
+cent: 1 - 0.58^n reaches 0.90 at n = 5 (1 - 0.58^4 = 0.89). Above 2: not
+ready; drop the wisp from the shot, then p = 0.7 for the rim alone.
 
 ## When to change the shot instead of trying again
 

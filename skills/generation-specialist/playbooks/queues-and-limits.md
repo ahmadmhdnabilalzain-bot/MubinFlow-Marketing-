@@ -80,9 +80,37 @@ The request's status and error from the host, the asset row, the plan's
   Higgsfield's model training; confirm it is on before a client's pictures
   are sent [S22]. That setting is the owner's, not yours.
 
+## Time for a batch
+
+Read when asked how long a batch will take. Count whole waves; never
+divide minutes.
+
+1. The batch is r requests. Count every output of a batch as a request.
+2. Concurrency c: the number that process at once [S17][S18].
+3. Rounds = ceil(r / c), never a fraction: a wave ends when its slowest
+   request ends, and the next wave starts then.
+4. Time = rounds x the slowest request's time in a wave. Take that time
+   from a measured run or the host's estimate with its date [unverified];
+   no page states a generation time.
+5. Reruns: a failed request joins the next wave. Add the expected reruns
+   to r (r x the failure share, rounded up to a whole request), then
+   recompute rounds on that new total. A rerun can add a whole wave.
+6. Report whole waves and then minutes: "3 waves of 8 minutes: 24
+   minutes". Show the wrong shortcut beside it: total request-minutes
+   divided by c gives a fraction of a wave that no queue can run.
+
+Worked case (fictional bakery, numbers chosen for the case): r = 26
+requests, c = 8, slowest request 6 minutes. Rounds = ceil(26 / 8) = 4,
+time = 4 x 6 = 24 minutes. Shortcut: 26 x 6 / 8 = 19.5 minutes: wrong,
+the last wave holds 2 requests and still takes 6. With a rerun
+allowance of 2 failures: r = 28, rounds = ceil(28 / 8) = 4, still 24
+minutes. With 7 failures: r = 33, rounds = 5, 30 minutes. Check: the
+rounds times c must reach r, and one wave fewer must not.
+
 ## Quality gate
 
-No request resubmitted while pending; every failure has a recorded status;
+A batch time is whole waves with reruns; no request resubmitted while
+pending; every failure has a recorded status;
 no moderation refusal worked around; outputs saved within seven days.
 
 ## Output

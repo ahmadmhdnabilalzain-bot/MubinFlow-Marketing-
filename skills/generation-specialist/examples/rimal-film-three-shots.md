@@ -76,7 +76,8 @@ the example, in USD micros, and stand for the host's own estimate calls.
 - kind: picture
 - model: Soul 2.0, text with one style reference
 - why: a new photorealistic person from text, the one job the host's
-  catalogue gives Soul 2.0 [S42]; invented person, cleared; host row,
+  catalogue gives Soul 2.0 [S42]; invented person, recorded for
+  compliance review; host row,
   2027-02-20
 - promptData:
   - Create a vertical photograph of a woman seen from behind, standing at
@@ -250,7 +251,7 @@ the example, in USD micros, and stand for the host's own estimate calls.
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| `compliance` clears the invented woman | `creative-director` | 2027-03-03 |
+| `compliance` reviews the invented woman | `creative-director` | 2027-03-03 |
 | Capsule pack photographs, back and sides | `client` (Layla) | 2027-03-04 |
 
 ## Hand-off
