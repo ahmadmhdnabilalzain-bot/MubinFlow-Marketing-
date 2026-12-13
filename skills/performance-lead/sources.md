@@ -40,7 +40,8 @@ Every volatile fact in this pack carries a tag from this list.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: Smart Bidding strategies; 30 conversions evaluation guidance
+- supports: Smart Bidding strategies. Evaluation guide only, not a
+  start condition: see S4001 for the exact words
 
 ## S5
 - title: About Target ROAS bidding
@@ -549,8 +550,15 @@ Every volatile fact in this pack carries a tag from this list.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: evaluate over a month or longer with at least 30 conversions, 50
-  for Target ROAS; strategy pages carry their own data minimums
+- supports: two separate statements, read 2026-12-13. (a) Start:
+  "While you can turn on Smart Bidding without prior data, Google
+  recommends meeting certain conversion baselines"; the page sets no
+  one start figure and sends the reader to each strategy page (S4002,
+  S4003). (b) Evaluation guide, not a start rule: "To evaluate results
+  accurately, Google Ads recommends measuring performance over longer
+  time periods that have at least 30 conversions, such as a month or
+  longer (50 conversions for Target ROAS)". Quote it as a guide for
+  when to judge, never as the minimum to run a strategy
 
 ## S4002
 - title: About Target ROAS bidding
@@ -559,10 +567,17 @@ Every volatile fact in this pack carries a tag from this list.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: requirements by campaign type: Search and Shopping 15 conversions
-  in 30 days, Display 15, App 10 a day or 300 in 30, Demand Gen 50 in 35 days
-  or 100 account-wide, Video action 30 in 30, Hotel 50 a week, Travel 50 in 7
-  days
+- supports: start conditions, read 2026-12-13. Wording: "To use Target
+  ROAS bidding, the following requirements apply for different
+  campaign types": Search and Shopping at least 15 conversions in the
+  past 30 days at the conversion tracking level; Display at least 15
+  (valid values) in 30 days across all campaigns; App at least 10 a
+  day or 300 in 30 days; Demand Gen at least 50 in 35 days (10 in the
+  last 7) or 100 in 35 days across the account; Video action at least
+  30 in 30 days; Hotel at least 50 a week; Travel at least 50 in 7
+  days. These are the only Target ROAS start figures the pack uses.
+  The separate "start a Target ROAS strategy" help page was not
+  opened: [unverified]; read the help page that day
 
 ## S4003
 - title: About Target CPA bidding
@@ -571,8 +586,11 @@ Every volatile fact in this pack carries a tag from this list.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: evaluation advice: last 30 days including at least 30 conversions;
-  recommended target is the 30-day average CPA adjusted for delay
+- supports: evaluation guide, read 2026-12-13: "For evaluation, we
+  recommend you measure performance for the last 30 days, including at
+  least 30 conversions"; the page states no start minimum for Target
+  CPA. The recommended target is the 30-day average CPA adjusted for
+  delay
 
 ## S4004
 - title: About the learning phase for ad sets

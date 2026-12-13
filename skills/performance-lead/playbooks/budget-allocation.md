@@ -23,7 +23,12 @@ Managing Director.
    ([allocation and pacing](../frameworks/allocation-and-pacing.md)).
    Done when the method is named and its inputs are listed.
 4. **Reserve** 10 to 15 per cent for tests and 5 per cent as a
-   reserve moved by you. Done when both are separate lines.
+   reserve moved by you. Each test: hypothesis, decision rule, sample
+   size or power check, window, owner; read
+   [testing roadmap](../frameworks/testing-roadmap.md),
+   [holdouts](../frameworks/incrementality-and-holdouts.md) and
+   [geo test power](../frameworks/geo-test-power.md) first.
+   Done when both are separate lines.
 5. **Set channel and campaign budgets** with a low, base and high
    outcome for each ([forecasting](../frameworks/forecasting-ranges.md)).
 6. **Shape the month.** Build daily or weekly planned spend with

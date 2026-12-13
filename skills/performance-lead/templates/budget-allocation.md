@@ -60,7 +60,11 @@ first allocation, so it is named in `Built from` only when one exists.
 - Owned channels fees: AED, or "Not known:" and how it will be found.
 - Test budget: AED and percentage (10 to 15 per cent).
 - Test plan: the tests to run (angles, formats, platforms), with the AED
-  each.
+  each; each test: hypothesis, decision rule, sample
+  size or power check, window, owner; read
+  [testing roadmap](../frameworks/testing-roadmap.md),
+  [holdouts](../frameworks/incrementality-and-holdouts.md) and
+  [geo test power](../frameworks/geo-test-power.md) first.
 - Test budget forecast: low, base and high in AED of revenue.
 - Test rule: the result that moves a test to a main line.
 - Reserve: AED and percentage (about 5 per cent), and who may move it.

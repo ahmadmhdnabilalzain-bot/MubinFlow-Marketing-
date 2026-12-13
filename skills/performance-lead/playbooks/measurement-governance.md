@@ -37,6 +37,12 @@ notes and the change log.
 
 ## When to commission an incrementality test
 
+Each test: hypothesis, decision rule, sample size or power check,
+window, owner; read [testing roadmap](../frameworks/testing-roadmap.md),
+[holdouts](../frameworks/incrementality-and-holdouts.md) and
+[geo test power](../frameworks/geo-test-power.md) first. A read that
+was confounded goes to "A read was confounded: redesign" in holdouts.
+
 Commission one when: a channel takes over 20 per cent of media and
 cannot be judged on blended numbers; retargeting or brand search
 looks too good; a platform rep proposes a large budget shift; or two

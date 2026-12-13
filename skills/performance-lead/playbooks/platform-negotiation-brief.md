@@ -91,7 +91,24 @@ test and honest feedback; no case study until the client agrees.
 Walk-away: no credit without a written term. Result recorded:
 credit offered against a spend target; the person asks for the
 formula in writing and passes it to you; you value it as a
-discount on AED 4,000, not as profit.
+discount on AED 4,000, not as profit. It is the platform's credit,
+not a discount on our price (4ch).
+
+## Worked case: a client offers a bonus for a target
+
+An invented tile retailer says: "we will add a bonus if qualified
+leads pass 300 this month." The marginal cost of the last 60 leads
+is above the allowable cost, so the lead's advice is to stop short.
+
+1. Conflict, in writing: a bonus on volume rewards the agency for
+   advice to spend more; say so before any numbers.
+2. Maths: kept spend adds AED 9,000 for 60 leads worth AED 6,300
+   of margin, a loss of AED 2,700 [judgment]; cut spend loses
+   nothing the client keeps.
+3. Price: set by the costing analyst's cost sheet x 5 in AED; the
+   bonus is neither accepted nor countered.
+4. Pass the offer unchanged to the account manager; propose no other
+   fee, bonus or concession.
 
 ## Vendor and ad-tech meetings
 

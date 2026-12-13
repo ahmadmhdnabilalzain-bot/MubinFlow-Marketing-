@@ -59,6 +59,16 @@ Worked example: [Daleel weekly plan](../examples/daleel-optimisation-plan.md).
 - Items held and the reason: channels in learning, tests still reading,
   noise-level moves.
 
+## Boundaries this week
+- Did alone: what I changed or ordered on my own authority, each with
+  the date.
+- Prepared for release: what waits for a release, and who releases it
+  (the client through the Account Manager, or the Managing Director).
+- Will not do, and who does it: stopping another role's channel, spend
+  above a limit, speaking to the client, promising a result; name the
+  channel owner or the Account Manager. Empty lists say "None".
+- Authority levels: [Acting alone](../SKILL.md#acting-alone).
+
 ## Tests and lead quality
 - Tests running: test, metric, status and next read date.
 - Lead quality: median response time in minutes, the target response

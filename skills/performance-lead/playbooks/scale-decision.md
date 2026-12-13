@@ -10,8 +10,9 @@ learning status, capacity, `budget-allocation`.
 ## Scale up: all conditions must hold
 
 1. Primary KPI at or better than target for two consecutive weekly
-   reads on at least 30 conversions each (the volume is the PPC
-   specialist pack's bidding-file figure).
+   reads on at least 30 conversions each (the agency's own
+   evidence bar [judgment]; Google's 30 is an evaluation guide,
+   not a rule: [automation governance](../frameworks/automation-governance.md)).
 2. Business-side reconciliation agrees: the deflated return is
    above break-even
    ([blended against platform](../frameworks/blended-vs-platform.md)).
