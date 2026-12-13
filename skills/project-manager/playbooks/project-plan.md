@@ -59,6 +59,75 @@ Tracks the status of (does not read): `access-checklist`.
    ([tools](../tools.md)) and issue briefs
    ([assign and brief](assign-and-brief.md)).
 
+## Table conventions
+
+A plan table is checked by recomputing it. State these once, at the top
+of the table, and keep them for every row [judgment].
+
+1. **One duration column, in elapsed working days.** Effort (hours of
+   work) goes in its own column and is converted by the owner's
+   availability: 4 days of effort for a person in two days a week
+   (40 per cent) is 10 elapsed working days. Never put effort in the
+   duration column. Reason: the path adds elapsed time, and a part-time
+   owner's calendar is longer than the work.
+2. **State the day numbering.** "Day 0 is the start date. A task of 2
+   days starting on day 0 finishes on day 2; its successor starts on
+   day 2." Start and finish are derived: recompute them from the
+   durations and links before sending. Add the date beside each day
+   number from the working calendar ([UAE](../uae.md)), so removed days
+   are skipped, not counted.
+3. **The project buffer is a row.** Its own duration, its own link
+   (after the last path task), the label "buffer". The path total then
+   includes it, and the end date is the path end.
+4. **Count the added tasks.** Every hand-off, sign-off, client
+   approval, filing, tracking test, access request and launch check is
+   a row. Count the rows against the roadmap actions and write both
+   numbers ("14 roadmap actions, 31 rows, 17 added"). A plan whose rows
+   are only the roadmap's actions is incomplete.
+5. **Recompute.** Run the forward pass (start = latest finish of the
+   predecessors) and the backward pass (latest finish = earliest latest
+   start of the successors); slack = latest start minus start. Flag
+   any row whose stated number differs, fix it, and note the result.
+
+```js
+// rows: {id, dur, after:[ids]}; ids listed in dependency order
+const es = {}, ef = {}, ls = {}, lf = {};
+for (const r of rows) {
+  es[r.id] = Math.max(0, ...r.after.map((a) => ef[a]));
+  ef[r.id] = es[r.id] + r.dur;
+}
+const end = Math.max(...Object.values(ef));
+for (const r of [...rows].reverse()) {
+  const next = rows.filter((x) => x.after.includes(r.id));
+  lf[r.id] = Math.min(end, ...next.map((x) => ls[x.id]));
+  ls[r.id] = lf[r.id] - r.dur;
+  console.log(r.id, es[r.id], ef[r.id], ls[r.id], lf[r.id],
+    ls[r.id] - es[r.id]);
+}
+```
+
+Worked mini-table (invented: a leaflet and a sign-up page; the designer
+is in two days a week). Day 0 is the start date; durations are elapsed
+working days.
+
+| ID | Task | Owner | Effort d | Avail | Dur | After |
+|----|------|-------|----------|-------|-----|-------|
+| 1 | Copy | copywriter | 3 | 100% | 3 | start |
+| 2 | Leaflet design | designer | 4 | 40% | 10 | start |
+| 3 | Client approval | client | - | - | 2 | 1, 2 |
+| 4 | Tracking test | analyst | 2 | 100% | 2 | 1 |
+| 5 | Launch check | project-manager | 1 | 100% | 1 | 3, 4 |
+| 6 | Buffer | - | - | - | 2 | 5 |
+
+Forward pass (start, finish): 1: 0, 3. 2: 0, 10. 3: max(3, 10) = 10,
+12. 4: 3, 5. 5: max(12, 5) = 12, 13. 6: 13, 15. End: day 15.
+Backward pass (latest start, latest finish): 6: 13, 15. 5: 12, 13.
+3: 10, 12. 4: 10, 12. 2: 0, 10. 1: min(10, 10) = 10, so 7, 10.
+Slack: rows 2, 3, 5, 6 are 0; row 4 is 7; row 1 is 7. Critical path:
+2, 3, 5, 6 = 10 + 2 + 1 + 2 = 15 days, buffer included. Added tasks:
+rows 3, 4, 5, 6 of 6 (4 added; rows 1 and 2 stand for the roadmap's
+two actions). Recompute result: no mismatch.
+
 ## Decision points
 
 - Deadline does not fit: do not squeeze durations. Present three

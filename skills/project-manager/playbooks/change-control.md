@@ -66,9 +66,9 @@ was told.
 - Change inside an approved asset after sign-off: new version and a
   re-run of the gate; for regulated content, a fresh filing task
   ([marketing dependency chains](../frameworks/marketing-dependency-chains.md)).
-- Revisions: one minor revision per piece; one full rework for at most
-  25 per cent of the pieces; more is a change order, priced. Work that
-  spends starts only after payment.
+- Revisions: one free revision with clear, workable feedback; a
+  rework or a new direction is a change order at sheet x 5, paid first
+  (4ea). Work that spends starts only after payment.
 - The second revision round on one asset: a change order at sheet x 5,
   paid first (4ea); one free revision is all the price includes.
 - Urgent client request on the critical path: do it only with the

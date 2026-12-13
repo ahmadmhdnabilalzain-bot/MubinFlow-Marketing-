@@ -46,6 +46,10 @@ project is amber for another reason. Colour rules are in
   items finished, and its colour; rework rate as percent with the count
 - Cycle time by class: class, items, median days, 85th percentile
   days; say "too few" under ten items
+- Earned value, when work has conditional acceptance: EV, PV, AC (AED);
+  SV, CV (AED); SPI, CPI (two decimals); one EAC (AED) with its basis;
+  the counting rule and whether it is agreed or provisional
+  ([progress and earned value](../frameworks/progress-and-earned-value.md))
 - Oldest item in progress: id and age in days
 - Next three milestones (YYYY-MM-DD), holidays or leave in the window
   (dates YYYY-MM-DD)

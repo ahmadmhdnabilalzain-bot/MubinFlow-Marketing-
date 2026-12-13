@@ -52,6 +52,25 @@ first-shot rate and the waste in AED. A re-run of a failed item is
 planned only with cause and fix named; re-run the failed items alone,
 never the batch.
 
+## Small numbers
+
+A gate rate comes from a handful of items. Report it so a reader sees
+how little it rests on [judgment]:
+
+- Show every rate with its counts: "3 of 4", never "75%" alone.
+- Below about 30 items the rate is indicative. Give a range (a Wilson
+  or exact interval, [intervals](../../measurement/intervals.md);
+  method in [small-sample decisions](
+  ../../measurement/small-sample-decisions.md); not copied here).
+- Never compare two rates from samples of a few items; one more item
+  moves each by many points.
+- Say what a larger sample would change: the range narrows, and a
+  comparison becomes possible.
+- Worked case (invented): the gate caught 3 of 4 planted faults. Report
+  "3 of 4 caught; indicative; the range is wide (roughly 30 to 95 per
+  cent at 95 per cent confidence). With 30 planted faults the range
+  would be about 30 points wide." Do not write "75 per cent effective".
+
 ## Decision points
 
 - One minor failure on a non-regulated item: the owner fixes within

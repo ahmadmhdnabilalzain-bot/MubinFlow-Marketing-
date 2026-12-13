@@ -2,7 +2,7 @@
 
 **Trigger:** a plan has Arabic and English versions, or a UAE client
 asks for a campaign outside the UAE. **Output:** a master and
-language-versions plan, a calendar, a reviewer per language and a gate
+language-versions plan, a calendar, an automated read per language and a gate
 per language.
 
 The agency serves the UAE only. A task that names another country is
@@ -97,10 +97,11 @@ Arabic (for the Arabic editor): "من يملك صلاحية الاعتماد أ�
 [الاسم] من [التاريخ] إلى [التاريخ]؟ نرجو تحديد شخص واحد بالاسم كتابةً،
 مع بريده الإلكتروني، قبل [التاريخ]."
 
-## 4. Reviewers and review time
+## 4. Language reads and review time
 
-One named reviewer per language, existing before the plan assumes
-them. Arabic review is a separate task from English, with separate
+An automated read per language (reader panel and back-translation),
+in the plan before it assumes a finished text; the plan never waits on
+a person. Arabic review is a separate task from English, with separate
 duration (norm: add 1 to 2 working days per round [judgment]); RTL
 checks (layout mirrored, numerals, punctuation, line breaks) belong in
 the [gate](../checklists/pre-delivery-gate.md). Arabic reviews never

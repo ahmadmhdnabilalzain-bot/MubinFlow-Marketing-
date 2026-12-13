@@ -41,14 +41,25 @@ Table two | ID | Owner | Signer |
   YYYY-MM-DD) and its content in a few words
 
 ## Task schedule
-Table one | ID | Task | Owner | Days | Class |
+- Conventions line first: "Day 0 is <date>. Duration is elapsed working
+  days; effort is converted by availability. Start and finish are
+  recomputed. Buffer is a row." Rules in
+  [table conventions](../playbooks/project-plan.md)
+- Added-task count: "<n> roadmap actions, <m> rows, <k> added"
+- Recompute: one line, the check run and its result
+Table one | ID | Task | Owner | Effort h | Avail | Duration | Class |
 Table two | ID | Signer | Outside party | Start | End | After |
 - Task: an output noun; Owner is an agent id or `client`; Signer is an
   agent id, a dash where the task has none
 - Outside party: a body that is no agent (an ad platform, a regulator)
   named in words, a dash when none
-- Days: working days; Start and End are YYYY-MM-DD; After: task ids,
-  a dash for a first task
+- Duration: elapsed working days, one column; Effort h: hours of work;
+  Avail: the owner's share of the week; effort over availability gives
+  the duration
+- Start and End: day numbers from day 0, each with its date
+  (YYYY-MM-DD); After: task ids, a dash for a first task
+- Buffer: a row labelled "buffer" after the last path task, with its
+  own days
 - Class: copy, design, build, sign-off, client approval, filing,
   client input
 - Include sign-off, client approval, filing and tracking-test tasks
