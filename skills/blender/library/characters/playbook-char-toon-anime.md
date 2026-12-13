@@ -1,7 +1,7 @@
 # Playbook: a toon or anime-style character film
 
 Read: 2026-12-13; method from the character files, not yet run end
-to end in Blender (none installed in this build environment).
+to end; its steps were spot-tested with the bpy 5.3.1 module [S755].
 
 Read for: a stylised explainer or story short with a flat or anime
 look. Files used: [looks](character-looks-toon-npr.md),

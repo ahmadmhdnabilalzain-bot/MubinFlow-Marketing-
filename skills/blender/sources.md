@@ -1085,3 +1085,19 @@
 - tier: P
 - supports: ghosts of frames before and after; per layer; modes Keyframes,
   Frames, Selected; fade; Show Start Frame helps loops
+
+## S755
+- title: bpy 5.3.1 module, character tests run headless (unit B3)
+- publisher: PyPI, Blender Foundation
+- url: https://pypi.org/project/bpy/5.3.1/
+- published: 2026
+- retrieved: 2026-12-13
+- tier: P
+- supports: Rigify generated headless (706 bones, DEF collection, 220 widget
+  objects); automatic weights by operator; pose keys and slots; iTaSC
+  modes; NLA strip repeat; Cycles F-curve modifier; nla.bake retarget
+  with only_selected False; cloth settle on a collider and 8.9 s for 60
+  frames; Principled Hair on scripted curves; subsurface enum values;
+  Shader to RGB toon in EEVEE; Freestyle needs a line style; Line Art
+  radius; inverted hull recipe; shape key job output; object info
+  instances move in step

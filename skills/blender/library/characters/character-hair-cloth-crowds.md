@@ -1,8 +1,9 @@
 # Characters: hair, fur, cloth and crowds
 
-Read: 2026-12-13 from the Blender 5.3 manual. Not run here (no
-Blender in this build environment); snippets and numbers marked
-[judgment] or [unverified] are to be measured on the render machine.
+Read: 2026-12-13 from the Blender 5.3 manual. Steps marked [S755] were run
+with the bpy 5.3.1 module on that day; steps marked [unverified] were not
+run. Numbers marked [judgment] are examples to measure on the render
+machine.
 
 Read for: grooming hair and fur, dressing a character in simulated
 cloth (including long garments), and filling a scene with many
@@ -39,8 +40,13 @@ shot.
 - **Principled Hair BSDF** is Cycles only; colour by melanin and
   redness, or by direct colour; Random Color and Random Roughness
   vary each strand [S721]. Keep variation low for realistic hair
-  [S721]. EEVEE does not take this node; for EEVEE use a Principled
-  BSDF on curves with an anisotropic or ramp look [unverified].
+  [S721]. On 5.3.1 the node has `parametrization` ABSORPTION, MELANIN
+  or COLOR and `model` CHIANG or HUANG [S755]. A hair object made from
+  script (`bpy.data.hair_curves.new`, `add_curves([6] * 3000)`, then
+  each `points[i].position`) with this shader rendered in Cycles on the
+  CPU at 320 x 180 and 16 samples in 0.5 seconds [S755]. EEVEE does
+  not take this node [S721]; for EEVEE use a Principled BSDF on curves
+  with a ramp look [unverified].
 - Fur on a mascot: same nodes, 5 to 20 mm strands, a Surface UV map
   with a density mask painted by vertex group [judgment].
 
@@ -70,6 +76,14 @@ closeup first.
   but hang from the shoulders: pin the upper half, simulate the
   lower half, and keep an inner body-fitted layer weighted to the rig
   so it never shows the body through [judgment].
+- Run on 5.3.1 [S755]: a cloth modifier starts with Quality 5, collision
+  quality 2, the ANGULAR bending model and self collision off. A
+  60 x 60 grid (3,600 faces, self collision on) dropped on a sphere
+  collider settled on top of it (the centre vertex rested about 4 cm
+  above the sphere) and 60 frames stepped in 8.9 seconds on this
+  machine's processor. Trap: evaluated vertex coordinates are in the
+  cloth object's local space, so a check must add the object's
+  location.
 - Trap: the body penetrates the cloth after a fast move. Raise Quality
   steps and Collision Quality, or slow the move; clamp the impulse
   [S716].
@@ -95,10 +109,13 @@ Decision rule by distance from the camera [judgment]:
   Vary clothing colour and hair by material, not geometry.
 - Geometry nodes can scatter instances (Instance on Points with Pick
   Instance and a random variant; see
-  [three-d-geometry-nodes.md](../../three-d-geometry-nodes.md)). Armature
-  deformation is not applied per instance, so bake each walk cycle to
-  a mesh cache or an animated mesh first [unverified]. Test three
-  instances in a headless job before building the crowd.
+  [three-d-geometry-nodes.md](../../three-d-geometry-nodes.md)).
+  Run on 5.3.1 [S755]: three instances made from an Object Info node
+  of one animated object all sat at that object's position at the
+  current frame, so they move in step. Per-person time offsets need
+  separate linked duplicates with offset NLA strips, or one baked mesh
+  cache per variant; plain instancing of a single rigged walker cannot
+  offset time.
 - Boids (particle flocking) can steer a flock or a stream of people
   [unverified]; for a marketing film, a few lines of walkers on
   paths with offsets are easier to direct.

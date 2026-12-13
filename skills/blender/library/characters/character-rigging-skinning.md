@@ -1,8 +1,8 @@
 # Characters: rigs, skinning, faces and shape keys
 
-Read: 2026-12-13 from the Blender 5.3 manual. Not run here (no
-Blender in this build environment); snippets are [unverified] until
-run on the render machine.
+Read: 2026-12-13 from the Blender 5.3 manual. Steps marked [S755] were run
+with the bpy 5.3.1 module on that day; steps marked [unverified] were not
+run.
 
 Read for: giving an invented character a rig a script can animate:
 Rigify and its alternatives, skinning, a face for talking, correctives
@@ -53,10 +53,16 @@ Facts that bite:
   [S701].
 - Legacy face rigs can be upgraded, but old animation will not fit
   the new controls [S701].
-- Headless: `bpy.ops.object.armature_human_metarig_add()` then
-  `bpy.ops.pose.rigify_generate()` with the meta-rig active
-  [unverified]. If a job fails, the add-on may not be enabled in
-  the background session; enable it in the script first.
+- Headless, run on 5.3.1 [S755]: enable the add-on with
+  `addon_utils.enable('rigify', default_set=True, persistent=False)`;
+  without `default_set=True` it did not register (a KeyError on its
+  preferences). Then `bpy.ops.object.armature_human_metarig_add()` and,
+  with the meta-rig active, `bpy.ops.pose.rigify_generate()`.
+  Measured [S755]: the human meta-rig was 1.58 x 0.29 x 1.98 m; the
+  generated `rig` had 706 bones, 160 of them deforming, a DEF bone
+  collection, and 220 `WGT-` widget objects in a `WGTS_rig` collection
+  (exclude it from the render view layer [judgment]). Generating a
+  second time gave 706 bones again and the meta-rig stayed.
 
 ## Skin the mesh
 
@@ -69,6 +75,10 @@ Facts that bite:
 - Default workflow [judgment]: auto weights, then Normalize All,
   mirror the vertex groups, limit to 4 influences for game export,
   fix the shoulder, hip and neck by paint, test again.
+- Headless, run on 5.3.1 [S755]: select the mesh, then the rig (the
+  rig active), and call `bpy.ops.object.parent_set(
+  type='ARMATURE_AUTO')`. A 24-segment cylinder body got 160
+  vertex groups, one per deforming bone, and an Armature modifier.
 - Trap: scale not applied, or open edges in the mesh. Fix the mesh,
   then skin again; do not paint around bad geometry.
 - Corrective shapes: when a joint pinches, add a shape key and a
@@ -79,7 +89,9 @@ Facts that bite:
 
 - Use IK on feet and hands that must stay planted; FK for swing and
   follow-through [judgment].
-- The IK solver in Simulation mode estimates target speed and takes a
+- The IK solver's `rig.pose.ik_solver = 'ITASC'` has `ik_param.mode`
+  `ANIMATION` (the default) or `SIMULATION` [S755]. The IK solver in
+  Simulation mode estimates target speed and takes a
   few frames to reach the target at the start [S710]. For a render
   that starts on frame 1, either use Animation mode, or pre-roll
   the scene; a first-frame lag looks like a pop in the cut.
@@ -117,14 +129,18 @@ A pose asset is a one-frame action marked as an asset; poses live in
 catalogues and one can hold slots for several armatures [S709]. Keep
 one library per character: hand shapes, expressions, standing and
 sitting poses. A script can then call a named pose rather than a
-set of numbers; the exact operator names are [unverified], so list
-`bpy.ops.poselib` on 5.3 first.
+set of numbers. On 5.3.1 `bpy.ops.poselib` offers apply_pose_asset,
+blend_pose_asset, create_pose_asset, copy_as_asset, paste_asset,
+pose_asset_select_bones, restore_previous_action, asset_modify and
+asset_delete [S755].
 
 ## Headless rules
 
 - No UI script: drive pose bones directly (`pose.bones[name]
-  .rotation_quaternion`) and key them with `keyframe_insert`
-  [unverified]. Rigify's rig-UI panels are not needed to render.
+  .rotation_quaternion`, with `rotation_mode = 'QUATERNION'`) and key
+  them with `keyframe_insert`; two keys on one bone gave 4 curves in a
+  slot named `OBrig` [S755]. Rigify's rig-UI panels are not needed to
+  render.
 - Actions use slots and layers in 5.x; see
   [three-d-animation-rigging.md](../../three-d-animation-rigging.md).
 - Save the rigged file; open it in a fresh headless session and

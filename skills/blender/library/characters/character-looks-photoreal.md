@@ -1,8 +1,9 @@
 # Characters: photoreal skin, eyes and light
 
-Read: 2026-12-13 from the Blender 5.3 manual. Not run here (no
-Blender in this build environment); settings are the manual's, the
-numbers marked [judgment] are to be measured on the render machine.
+Read: 2026-12-13 from the Blender 5.3 manual. Steps marked [S755] were run
+with the bpy 5.3.1 module on that day; steps marked [unverified] were not
+run. Numbers marked [judgment] are examples to measure on the render
+machine.
 
 Read for: rendering an invented human or creature so it holds up at
 a closeup, and deciding when not to try. Hair is in
@@ -35,6 +36,11 @@ that is nearly right looks wrong [judgment].
   transmission, keeps more surface detail and matches measured skin
   more closely [S723]. Depart to Burley for EEVEE or a far shot
   [S723][judgment].
+- On 5.3.1 the `subsurface_method` values are BURLEY, RANDOM_WALK,
+  RANDOM_WALK_SKIN and RANDOM_WALK_LEGACY; a smooth sphere with
+  RANDOM_WALK_SKIN, weight 1 and a radius of (1, 0.2, 0.1) rendered in
+  Cycles on the CPU at 320 x 180 and 16 samples in about 1 second
+  [S755].
 - Random Walk needs closed meshes without overlapping faces or
   holes [S723]; ears, nostrils and mouth interiors need thickness.
 - Weight should be 0 or 1, not in between [S723].

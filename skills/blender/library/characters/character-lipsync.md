@@ -1,10 +1,9 @@
 # Characters: lip sync to an ElevenLabs voice
 
-Read: 2026-12-13 from the Rhubarb Lip Sync README, the Blender 5.3
-manual and the ElevenLabs pack. Not run in Blender here (no Blender
-in this build environment); the planning script was run, see
-[scripts/viseme-keys.mjs](../../scripts/viseme-keys.mjs). FFmpeg lines were
-run on FFmpeg 6.1.1.
+Read: 2026-12-13 from the Rhubarb Lip Sync README, the Blender 5.3 manual
+and the ElevenLabs pack. The key job written by scripts/viseme-keys.mjs was
+run with the bpy 5.3.1 module [S755]; the Rhubarb program itself was not run
+here. FFmpeg lines were run on FFmpeg 6.1.1.
 
 Read for: making an invented character speak a script in the voice
 the film uses, in English or Arabic, in 3D or 2D. The voice itself
@@ -34,13 +33,15 @@ the film uses, in English or Arabic, in 3D or 2D. The voice itself
 - Input: WAV or Ogg Vorbis; output tsv, xml, json or dat [S728].
   Convert first: `ffmpeg -i voice.mp3 -ar 44100 -ac 1 voice.wav`.
 - Recognizer: `pocketSphinx` for English, `phonetic` for non-English
-  [S728]. For Arabic always `-r phonetic` (the default is English).
+  [S728]. For Arabic always `-r phonetic`; the default is `pocketSphinx`
+  (English) [S728].
 - Dialog file: give the script text with `-d`; it makes results more
   reliable, even when the text is not exact [S728]. For Arabic, write
   the dialog file in UTF-8, in the same order as spoken [unverified
   whether the phonetic recognizer uses it].
 - Mouth shapes: six basic (A to F) and three extended (G, H, X)
-  [S728]. A closed lips (P, B, M); B slightly open with teeth, most
+  [S728]; all three extended shapes are on by default (`GHX`) [S728].
+  A closed lips (P, B, M); B slightly open with teeth, most
   consonants and EE; C open (EH, AE); D wide open (AA); E rounded
   (AO, ER); F puckered (UW, OW, W); G upper teeth on lower lip
   (F, V); H tongue raised (L); X idle [S728].
@@ -73,6 +74,12 @@ every line [judgment]. Decision rule:
   [S707]; keep values within 0 and 1 because values beyond them
   extrapolate [S707]. Split complex shapes with vertex groups so
   they do not double [S708].
+- Run on 5.3.1 [S755]: the job keyed 16 points on four shape keys, all
+  linear and between 0 and 1. Setting the preference
+  `keyframe_new_interpolation_type` did not change new keys (they came
+  out Bezier), so the job sets each key's interpolation itself through
+  `strip.channelbags[].fcurves[].keyframe_points`. The job also stops
+  when the scene's frame rate differs from `--fps`.
 - The plan makes, for each cue, value 1 on that key at its start
   and 0 at the next cue, so one shape is on at a time. Rest shape X is
   the basis, so it needs no key unless asked.

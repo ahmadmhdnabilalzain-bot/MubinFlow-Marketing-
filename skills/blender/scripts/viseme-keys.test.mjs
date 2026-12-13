@@ -103,9 +103,24 @@ test('run: dry run prints JSON; a file is written otherwise', () => {
   assert.ok(fs.existsSync(py));
 });
 
-test('blender: runs the job when Blender is installed', (t) => {
-  const has = spawnSync('blender', ['--version']);
-  if (has.status !== 0) return t.skip('Blender is not installed here');
+// Blender itself, or a Python that can import the bpy module (set
+// B3_BPY_PYTHON to its path; plain python3 is tried too).
+function runner() {
+  if (spawnSync('blender', ['--version']).status === 0) {
+    return (file) => ['blender', ['-b', '--factory-startup', '--python',
+      file]];
+  }
+  for (const py of [process.env.B3_BPY_PYTHON, 'python3']) {
+    if (py && spawnSync(py, ['-I', '-c', 'import bpy']).status === 0) {
+      return (file) => [py, ['-I', file]];
+    }
+  }
+  return null;
+}
+
+test('blender: runs the job when Blender or bpy is available', (t) => {
+  const make = runner();
+  if (!make) return t.skip('neither Blender nor the bpy module is here');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vk-'));
   const cues = path.join(dir, 'c.json');
   fs.writeFileSync(cues, CUES);
@@ -113,15 +128,24 @@ test('blender: runs the job when Blender is installed', (t) => {
   run(['--cues', cues, '--fps', '24', '--object', 'Face', '--out', py]);
   const setup = [
     'import bpy',
+    'bpy.ops.wm.read_factory_settings(use_empty=True)',
     'bpy.ops.mesh.primitive_plane_add()',
     'ob = bpy.context.object; ob.name = "Face"',
     'ob.shape_key_add(name="Basis")',
     ...[...'ABCDEFGH'].map((s) => `ob.shape_key_add(name="Mouth_${s}")`),
     'bpy.context.scene.render.fps = 24',
+    `exec(open(${JSON.stringify(py)}).read())`,
+    'act = ob.data.shape_keys.animation_data.action',
+    'bag = act.layers[0].strips[0].channelbag(act.slots[0])',
+    'pts = [k for f in bag.fcurves for k in f.keyframe_points]',
+    'print("POINTS", len(pts),',
+    '      all(k.interpolation == "LINEAR" for k in pts),',
+    '      all(0 <= k.co[1] <= 1 for k in pts))',
   ].join('\n');
   const pre = path.join(dir, 'setup.py');
-  fs.writeFileSync(pre, `${setup}\nexec(open(${JSON.stringify(py)}).read())`);
-  const out = execFileSync('blender', ['-b', '--factory-startup',
-    '--python', pre], { encoding: 'utf8' });
+  fs.writeFileSync(pre, setup);
+  const [cmd, args] = make(pre);
+  const out = execFileSync(cmd, args, { encoding: 'utf8', cwd: dir });
   assert.match(out, /keyed 16 events on Face/);
+  assert.match(out, /POINTS 16 True True/);
 });

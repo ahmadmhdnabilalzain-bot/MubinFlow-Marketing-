@@ -1,9 +1,8 @@
 # Characters: getting a body that can deform
 
-Read: 2026-12-13 from the Blender 5.3 manual and Blender Studio
-write-ups. Not run here: Blender is not installed in this build
-environment, so every snippet below is untested until run on the
-render machine ([unverified]).
+Read: 2026-12-13 from the Blender 5.3 manual and Blender Studio write-ups.
+Steps marked [S755] were run with the bpy 5.3.1 module on that day; steps
+marked [unverified] were not run.
 
 Read for: making or sourcing an invented character (mascot, guide,
 crowd member) whose mesh will bend cleanly under a rig. Rigging is in
@@ -96,7 +95,7 @@ Rules the best riggers ask for [judgment]:
   skinning; automatic weights fail on them [S706].
 
 ```python
-# Not run here. Report the facts a rigger needs.
+# Run on bpy 5.3.1. Report the facts a rigger needs.
 import bpy, bmesh
 for ob in bpy.context.scene.objects:
     if ob.type != 'MESH':
@@ -109,6 +108,9 @@ for ob in bpy.context.scene.objects:
           'scale', tuple(round(v, 3) for v in ob.scale))
     bm.free()
 ```
+
+Result [S755]: a UV sphere reported 960 triangles, 0 open edges and
+scale (1, 1, 1).
 
 ## Cost on the rented GPU
 

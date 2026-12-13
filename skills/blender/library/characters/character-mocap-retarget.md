@@ -1,8 +1,9 @@
 # Characters: motion capture, retargeting and cycles
 
 Read: 2026-12-13 from the Blender 5.3 manual, MediaPipe and the
-repositories' own files. Not run in Blender here; FFmpeg lines were
-run on FFmpeg 6.1.1. Blender snippets are [unverified] until run.
+repositories' own files. Steps marked [S755] were run with the bpy 5.3.1
+module on that day; steps marked [unverified] were not run. FFmpeg lines
+were run on FFmpeg 6.1.1.
 
 Read for: getting believable body motion onto an invented character:
 by hand, from a library, or from a plain video of a performer (open
@@ -73,14 +74,21 @@ Recording rules [judgment]:
 ## Retarget without an add-on
 
 The manual says retargeting is done through add-ons and importers
-[S705]. A plain constraint method works headless [unverified]:
+[S705]. A plain constraint method works headless [S755]:
 1. Import the capture as an armature (source).
 2. On each target bone, add Copy Rotation from the matching source
    bone, with rest-pose offset fixed; root and hips use Copy Location
    scaled by the leg-length ratio.
 3. Bake with `bpy.ops.nla.bake(frame_start=..., frame_end=...,
-   visual_keying=True, clear_constraints=True, bake_types={'POSE'})`.
+   only_selected=False, visual_keying=True, clear_constraints=True,
+   bake_types={'POSE'})`.
 4. Delete the source; keep the baked action.
+
+Run on 5.3.1 [S755]: the target got baked location and quaternion
+curves, no constraints were left, and after the source object was
+deleted the target still turned 1.0 radian at frame 10. Trap: without
+`only_selected=False` the first attempt left the target with no
+animation data, because no bone was selected.
 
 Add-ons: Retarget (GPL-3.0) converts between rigs [S739];
 Blender Studio rigs show good control layouts [S736]. Treat each as
@@ -102,8 +110,9 @@ Rules of thumb at 24 fps [judgment]:
 - Key the four poses: contact, down, passing, up, then offset
   arms against legs and the head against the hips.
 - Make the loop seamless: first and last frame equal, and a Cycles
-  F-curve modifier on each curve, `fcurve.modifiers.new('CYCLES')`
-  [unverified].
+  F-curve modifier on each curve, `fcurve.modifiers.new('CYCLES')`;
+  on keys from frame 1 to 24 the curve gave 1.0 at frames 12 and 35,
+  so it repeats with a period of 23 frames [S755].
 - Move the character by travel: speed = stride length / cycle time.
   Move the root along a path, or keep the body in place and slide
   the ground, whichever keeps the camera simpler.
@@ -116,8 +125,10 @@ higher track wins unless blended; Tweak Mode edits one action [S727].
   and head with a vertex-group-like bone mask (use a separate action
   that keys only those bones) [judgment].
 - Blend in and out 4 to 8 frames to avoid pops.
-- Repeat a cycle with the strip's repeat setting; scale it to change
-  walk speed by no more than 10 per cent or the feet slide
+- Repeat a cycle with the strip's repeat setting (a 12-frame action
+  placed at frame 10 with repeat 2 ended at frame 32, and blend in
+  and out are `strip.blend_in` and `strip.blend_out` [S755]); scale it
+  to change walk speed by no more than 10 per cent or the feet slide
   [judgment].
 
 ## Cost on the rented GPU

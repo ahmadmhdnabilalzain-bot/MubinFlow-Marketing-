@@ -1,7 +1,7 @@
 # Playbook: 2D and mixed 2D-in-3D character film
 
 Read: 2026-12-13; method from the character files, not yet run end
-to end in Blender (none installed in this build environment).
+to end; its steps were spot-tested with the bpy 5.3.1 module [S755].
 
 Read for: a drawn or cut-out character, alone or placed in a 3D set,
 for an explainer or a social post. Files used:

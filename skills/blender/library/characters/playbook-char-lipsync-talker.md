@@ -1,7 +1,7 @@
 # Playbook: a talking character with an ElevenLabs voice
 
-Read: 2026-12-13; the cue script was run, the Blender steps were not
-(none installed in this build environment).
+Read: 2026-12-13; the cue script and its Blender job were run with the
+bpy 5.3.1 module [S755]; the voice and Rhubarb steps were not run.
 
 Read for: an invented character that speaks a script, in English
 or Arabic, for a Reel, an explainer or a welcome message. Files

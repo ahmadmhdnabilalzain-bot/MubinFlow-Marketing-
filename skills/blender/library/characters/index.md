@@ -3,10 +3,11 @@
 Read: 2026-12-13. Read this first for any film with an invented
 character: bodies, rigs, captured motion, hair, cloth, crowds, looks
 from photoreal to toon, 2D, and speech. The files were written from
-the Blender 5.3 manual and public studio write-ups; Blender is not
-installed in the build environment, so every Blender step is marked
-[unverified] until run on the render machine. Only invented
-characters; no real person's likeness (4fq).
+the Blender 5.3 manual and public studio write-ups. Blender itself is
+not installed in the build environment; the bpy 5.3.1 module from PyPI
+was, and the snippets marked [S755] were run with it. Steps marked
+[unverified] were not run and need a test on the render machine.
+Only invented characters; no real person's likeness (4fq).
 
 ## Topic files
 
@@ -45,7 +46,7 @@ characters; no real person's likeness (4fq).
   `scripts/viseme-keys.test.mjs`.
 - Questions with keys: `evals/blender/b3-questions.md`.
 - Landing test: `tools/landed-blender-b3.test.mjs`.
-- Sources S700 to S754: [sources](../../sources.md).
+- Sources S700 to S755: [sources](../../sources.md).
 
 Related in this pack: [3D animation, rigs](../../three-d-animation-rigging.md),
 [Simulations](../../three-d-simulations.md),

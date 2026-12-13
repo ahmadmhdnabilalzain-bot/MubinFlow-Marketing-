@@ -1,8 +1,9 @@
 # Characters: toon, anime and other non-photoreal looks
 
 Read: 2026-12-13 from the Blender 5.3 manual and public toon-shader
-breakdowns. Not run here (no Blender in this build environment);
-FFmpeg lines were run on FFmpeg 6.1.1.
+breakdowns. Steps marked [S755] were run with the bpy 5.3.1 module on that
+day; steps marked [unverified] were not run. FFmpeg lines were run on FFmpeg
+6.1.1.
 
 Read for: choosing and building a stylised look (flat toon, anime,
 ink-and-paint, painterly) for an invented character, and finishing it
@@ -40,32 +41,58 @@ screen-space refraction become unpredictable, upstream BSDFs are
 invisible to Screen Space Reflection, Subsurface Scattering and alpha
 clip or hashed blending, and it does not behave in render passes
 [S726]. Plan the render with that: no SSS skin, no pass-based
-compositing of these materials.
+compositing of these materials. Run on 5.3.1 [S755]: a diffuse BSDF
+into a Shader to RGB node (`ShaderNodeShaderToRGB`), a constant Color
+Ramp and an Emission node gave two flat bands on a sphere in EEVEE.
+On a machine with no graphics card EEVEE needs the EGL and Mesa
+libraries installed (`libegl1`, `libgl1-mesa-dri`); without them
+the process exited silently. With them a 320 x 180 frame took about
+20 seconds on software rendering, mostly shader compile; do not time
+EEVEE there.
 
 **Toon BSDF.** Cycles only; diffuse or glossy component; size sets the
 angle of reflection from 0 to 90 degrees, smooth blends the edge
-[S722]. Good for hard-shaded characters in a Cycles scene; normalise
-its look to the EEVEE ramp if both engines appear in one film
-[judgment].
+[S722]; its components are DIFFUSE and GLOSSY and its inputs Color,
+Size, Smooth, Normal and Weight [S755]. Good for hard-shaded
+characters in a Cycles scene; normalise its look to the EEVEE ramp if
+both engines appear in one film [judgment].
 
 **Line Art.** Needs an active camera and draws only what the camera
 sees [S724]. Each Line Art modifier runs its own occlusion, so many
 modifiers multiply the time; the cache option reuses the first
 modifier's data with some settings unavailable [S724]. Sources are
 scene, collection or object [S724]. Default: one modifier on the
-character collection, one on props.
+character collection, one on props. Run on 5.3.1 [S755]:
+`bpy.ops.object.grease_pencil_add(type='LINEART_SCENE')` made a
+GREASEPENCIL object with a LINEART modifier; a sphere gave 2 strokes.
+Its `radius` defaults to 0.0025, which left no visible line at 320 x
+180; 0.03 drew a clear black contour (rendered in Cycles). Raise the
+radius for small renders and test at the delivery size.
 
 **Freestyle.** An edge-based engine with a view map, line sets and
 line styles; it is memory-hungry (all mesh objects load at once) and
 supports only faced meshes [S725]. Use only for a hand-drawn
 look on light scenes; for a crowd or a city it will run out of
-memory.
+memory. Trap, run on 5.3.1 [S755]: a scene started with
+`read_factory_settings(use_empty=True)` has a line set with no line
+style, the render logs "strokes set empty" and draws nothing. Assign
+`ls.linestyle = bpy.data.linestyles.new('LS')`; a red style of
+thickness 4 then drew a clear outline.
 
-**Inverted hull.** A copy of the mesh, pushed out along normals with
-a Solidify modifier, normals flipped, back-face culling on, flat
-dark material [unverified]. Thickness by a vertex group makes lines
-thin at the nose and thick at the jaw. Cheap and clean; it fails on
-very thin parts and sharp corners; add bevels.
+**Inverted hull.** A shell larger than the body whose faces point
+inward, so the camera sees only the far side of the shell as a rim.
+Run on 5.3.1 in Cycles [S755]: Solidify with thickness 0.08, offset
+1.0 and **Flip Normals on** put the shell outside with inward normals;
+with Flip Normals off the same settings put the shell inside, and no
+outline showed. Give the shell its own material slot
+(`material_offset = 1`). The shader: Geometry node Backfacing as the
+Mix Shader factor, Emission in the first input (shown where
+Backfacing is 0, the far side) and Transparent in the second. This
+gave a solid blue rim round a white sphere. EEVEE would use the
+material's back-face culling instead [unverified]. Thickness by a
+vertex group makes lines thin at the nose and thick at the jaw.
+Cheap and clean; it fails on very thin parts and sharp corners; add
+bevels.
 
 ## Anime-style recipe
 

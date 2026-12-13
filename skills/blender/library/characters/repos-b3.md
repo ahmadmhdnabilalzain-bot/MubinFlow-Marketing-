@@ -3,9 +3,10 @@
 Read: 2026-12-13. Licence files were read from the raw file at the
 link in each source entry. Last activity is the repository's last
 push date from the GitHub search record on the same day. "Headless in
-5.3" is [unverified] for every Blender add-on: Blender is not
-installed in this build environment, so none was run. Nothing is
-vendored into this repository; no add-on code is copied (4gu).
+5.3" is [unverified] for every add-on except Rigify, which was run with
+the bpy 5.3.1 module [S755]; the other add-ons were not installed.
+Nothing is vendored into this repository; no add-on code is copied
+(4gu).
 
 Rule from 4gu: the render is the client's work whatever the add-on
 licence; each tool's own code keeps its licence. A GPL or AGPL tool is
@@ -26,7 +27,7 @@ Blender Studio characters (CC-BY [S736]). Check each page before use.
   rig needs no add-on [S700]
 - last activity: ships with Blender 5.3
 - gives: modular rigs, meta-rigs for human and animals
-- headless in 5.3: unverified; test `bpy.ops.pose.rigify_generate`
+- headless in 5.3: yes, with `default_set=True` when enabling [S755]
 - verdict: USE (output is yours)
 
 ## 2. MPFB2 (MakeHuman for Blender)

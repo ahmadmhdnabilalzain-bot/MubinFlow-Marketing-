@@ -1,7 +1,7 @@
 # Playbook: a 3D mascot film, brief to FFmpeg
 
 Read: 2026-12-13; method from the character files, not yet run end
-to end in Blender (none installed in this build environment).
+to end; its steps were spot-tested with the bpy 5.3.1 module [S755].
 
 Read for: a short film starring an invented 3D mascot (hops, waves,
 points, reacts) for a Reel, Story or web banner. Files used:

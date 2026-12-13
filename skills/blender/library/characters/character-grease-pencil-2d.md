@@ -1,7 +1,8 @@
 # Characters: 2D animation and 2D in a 3D scene
 
-Read: 2026-12-13 from the Blender 5.3 manual. Not run here (no
-Blender in this build environment); snippets are [unverified].
+Read: 2026-12-13 from the Blender 5.3 manual. Steps marked [S755] were run
+with the bpy 5.3.1 module on that day; steps marked [unverified] were not
+run. FFmpeg lines were run on FFmpeg 6.1.1.
 
 Read for: drawn 2D characters made in Blender (frame by frame or
 cut-out), 2D characters placed in a 3D set, and 3D characters turned
@@ -77,7 +78,9 @@ it. Keep the sheet open beside each shot and compare before render.
   on a separate layer from a flat 3D material [S724][judgment].
 - Bake the lines for a long shot (apply the modifier on a copy) so
   the machine does not recompute occlusion every frame
-  [unverified].
+  [unverified]. Line Art runs headless on 5.3.1 and renders in Cycles;
+  its default radius is too thin for a small render (see
+  [character-looks-toon-npr.md](character-looks-toon-npr.md)) [S755].
 
 ## Mixed 2D in a 3D set
 
@@ -106,7 +109,8 @@ repeats its occlusion work per modifier [S724]. Time three frames.
   place over a plate or generated background:
   `ffmpeg -i bg.mp4 -framerate 12 -i char/%05d.png
   -filter_complex "[1:v]fps=24[c];[0:v][c]overlay=shortest=1" out.mp4`
-  [unverified].
+  (run here: 12 transparent frames over a 24-frame clip gave 24
+  frames).
 - Paper grain and a slight edge wobble give hand-made feel:
   `noise=alls=4:allf=t` on the final, at low strength.
 - Join and caption: see
