@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { buildKit, buildKitFull, KitRefused } from "../src";
+import { buildKit, KitRefused } from "../src";
 import { bbox, parsePath } from "../src/geometry";
 import { masterFor, pickMaster, pickVector } from "../src/masters";
 import { sidra } from "./brands";
+import { fullKit, plainKit } from "./once";
 
 const small = (id: string, maxPx: number, extra: object = {}) => ({
   id, maxPx, grid: 100, shapes: [
@@ -41,6 +42,10 @@ describe("serves", () => {
 });
 
 describe("vector masters", () => {
+  // the plain kit is built here on its own, so no test pays for two builds
+  it("builds the plain kit the others compare with", async () => {
+    expect((await plainKit()).checks.filter((c) => !c.ok)).toEqual([]);
+  });
   it("picks a vector master only when flagged and chosen by size", () => {
     const id = buildKit(served).identity;
     expect(pickVector(id, [16, 32, 48]).master).toBe("m16");
@@ -52,8 +57,8 @@ describe("vector masters", () => {
   it("draws the SVG favicon and icon SVG layers from it", async () => {
     const vec = { ...sidra, masters: [small("v", 16,
       { serves: [16, 432, 1024], vector: true })] };
-    const kit = await buildKitFull(vec);
-    const plain = await buildKitFull(sidra);
+    const kit = await fullKit("vec", vec);
+    const plain = await plainKit();
     const get = (k: typeof kit, p: string) => k.files.find(
       (f) => f.path === p)!;
     const m = JSON.parse(kit.manifest).files;
@@ -71,8 +76,8 @@ describe("vector masters", () => {
   });
   it("leaves the SVG alone when the master is not vector", async () => {
     const nv = { ...sidra, masters: [small("v", 16, { serves: [16] })] };
-    const kit = await buildKitFull(nv);
-    const plain = await buildKitFull(sidra);
+    const kit = await fullKit("nv", nv);
+    const plain = await plainKit();
     const b = (k: typeof kit) => k.files.find(
       (f) => f.path === "icons/favicon.svg")!.bytes;
     expect(b(kit).equals(b(plain))).toBe(true);

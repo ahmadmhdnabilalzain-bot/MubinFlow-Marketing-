@@ -1,57 +1,45 @@
-// Speed guards that do not depend on how busy the machine is: the work
-// is timed against a fixed reference job run on the same machine just
-// before and after it, and the best of a few runs is kept.
-const SAMPLE = "ab,1 00ال x".repeat(20_000);
+// Speed guards that do not depend on how busy the machine is.
+//
+// A job is timed against the same job on a smaller input, in the same
+// run, so a busy machine slows both alike. Time is the CPU time of this
+// thread, so other programs sharing the machine add little to it. The
+// ratio of the two is compared with the ratio measured on an idle
+// machine: a job that is linear stays near it, one that goes quadratic
+// or does twice the work on the big input does not.
 
-function reference(): number {
-  const t = performance.now();
-  let n = SAMPLE.replace(/\d/g, "0").split(" ").join("-").length;
-  const seen = new Map<string, { i: number; tag: string }>();
-  for (let i = 0; i < 60_000; i++) {
-    seen.set("k" + (i % 20_000), { i, tag: "t" + i });
-  }
-  for (const v of seen.values()) n += v.i;
-  if (n < 0) throw new Error("unreachable");
-  return performance.now() - t;
-}
+/** CPU time of this thread in ms; the wall clock where it is missing. */
+const clock: () => number = (() => {
+  const p = process as unknown as { threadCpuUsage?: () =>
+    { user: number; system: number } };
+  const cpu = p.threadCpuUsage;
+  if (typeof cpu !== "function") return () => performance.now();
+  return () => { const u = cpu.call(p); return (u.user + u.system) / 1000; };
+})();
 
-/** Cost of the reference job on this machine right now, in ms. */
-export function unit(runs = 5): number {
-  let best = Infinity;
-  for (let i = 0; i < runs; i++) best = Math.min(best, reference());
-  return best;
-}
+/** Allowed ratio over the one measured on an idle machine. */
+export const SLACK = 1.5;
 
 /**
- * Best time of `f` in ms: at least `runs` runs and at least a second
- * of running, so a short job gets as many quiet slots as the reference.
+ * Best CPU time of one run of `f`, in ms. The clock reads to about a
+ * millisecond, so a quick job is run in batches of at least 30 ms.
  */
-function best(f: () => unknown, runs: number): number {
+function best(f: () => unknown): number {
+  let k = 1;
+  for (;;) {
+    const t = clock();
+    for (let i = 0; i < k; i++) f();
+    if (clock() - t >= 30 || k >= 1 << 20) break;
+    k *= 2;
+  }
   let b = Infinity;
-  const end = performance.now() + 1000;
-  for (let i = 0; i < 60 && (i < runs || performance.now() < end); i++) {
-    const t = performance.now();
-    f();
-    b = Math.min(b, performance.now() - t);
+  const end = performance.now() + 600;
+  for (let i = 0; i < 40 && (i < 5 || performance.now() < end); i++) {
+    const t = clock();
+    for (let j = 0; j < k; j++) f();
+    b = Math.min(b, (clock() - t) / k);
   }
   return b;
 }
-
-/** Times of `fs` as multiples of the reference job on this machine. */
-export function costs(fs: (() => unknown)[], runs = 5): number[] {
-  let ref = unit(25);
-  const ms = fs.map((f) => best(f, runs));
-  ref = Math.min(ref, unit(25));
-  return ms.map((m) => m / ref);
-}
-
-/** Allowed slack over the cost measured on an idle machine. */
-export const SLACK = 1.75;
-
-/** Run `f` n times as one job, to lift a tiny job above timer noise. */
-export const rep = (n: number, f: () => unknown) => () => {
-  for (let i = 0; i < n; i++) f();
-};
 
 /** A planted slow path: the same work done twice. */
 export const twice = (f: () => unknown) => () => {
@@ -60,36 +48,20 @@ export const twice = (f: () => unknown) => () => {
 };
 
 /**
- * Cost of `f` in reference jobs, the limit it must stay under, and the
- * cost of a planted path twice as slow. `base` is its cost on an idle
- * machine, so the planted path must fail the limit. A burst of noise
- * passes in a moment and a real slow-down does not, so a miss is
- * measured again, four times at most, and the best figures stand.
+ * How much longer `big` takes than `small`, both timed in this run. The
+ * limit is `base` (the ratio on an idle machine) times SLACK. `planted`
+ * is the same ratio with a path twice as slow on the big input, which
+ * must be over the limit for the guard to count. The ratios are taken
+ * again, three times at most, when they miss, and the best stand.
  */
-export function measure(f: () => unknown, base: number, runs = 5) {
+export function guard(small: () => unknown, big: () => unknown, base: number) {
   const limit = base * SLACK;
-  let cost = Infinity;
-  let planted = 0;
-  for (let i = 0; i < 5 && (cost >= limit || planted <= limit); i++) {
-    const [c, p] = costs([f, twice(f)], runs);
-    cost = Math.min(cost, c!);
-    planted = Math.max(planted, p!);
-  }
-  return { cost, limit, planted };
-}
-
-/**
- * How much longer `big` takes than `small`, both timed in this run on
- * this machine, so load slows both alike. A linear job over a list ten
- * times as long gives about 10; the limit leaves 1.75 times that.
- */
-export function growth(small: () => unknown, big: () => unknown, linear: number,
-  runs = 3) {
-  const limit = linear * SLACK;
   let ratio = Infinity;
-  for (let i = 0; i < 3 && ratio >= limit; i++) {
-    const [s, b] = costs([small, big], runs);
-    ratio = Math.min(ratio, b! / s!);
+  let planted = 0;
+  for (let i = 0; i < 3 && (ratio >= limit || planted <= limit); i++) {
+    const s = best(small);
+    ratio = Math.min(ratio, best(big) / s);
+    planted = Math.max(planted, best(twice(big)) / s);
   }
-  return { ratio, limit };
+  return { ratio, limit, planted };
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { measure } from "./speed";
+import { guard as timed } from "./speed";
 import {
   MARKETING_ARABIC_NEVER_DIFFER, marketingArabicNormalise,
   marketingCompareTranscript,
@@ -116,16 +116,20 @@ describe("protected terms", () => {
   });
   it("is checked in good time with many long terms", () => {
     const pick = (i: number) => (i * 7919) % 13 < 7 ? "كلمةواحد" : "كلمةاثنان";
-    const words = Array.from({ length: 2000 }, (_, i) => pick(i));
-    const text = words.join(" ");
-    const protectedTerms = Array.from({ length: 500 }, (_, k) =>
-      words.slice(k, k + 10).join(" "));
-    const run = () => cmp(text, text, { protectedTerms, failAt: 0.5 });
-    const r = run();
+    // n words and n / 4 terms of ten words each, the same text on both sides
+    const job = (n: number) => {
+      const words = Array.from({ length: n }, (_, i) => pick(i));
+      const text = words.join(" ");
+      const protectedTerms = Array.from({ length: n / 4 }, (_, k) =>
+        words.slice(k, k + 10).join(" "));
+      return () => cmp(text, text, { protectedTerms, failAt: 0.5 });
+    };
+    const r = job(2000)();
     expect(r.ok && r.result).toBe("passed");
-    // against a reference job on this machine; a path twice as slow fails
-    const m = measure(run, 3.5);
-    expect(m.cost).toBeLessThan(m.limit);
+    // timed against a quarter of the input in this run; a path twice as
+    // slow on the big input must go over the limit
+    const m = timed(job(500), job(2000), 6.1);
+    expect(m.ratio).toBeLessThan(m.limit);
     expect(m.planted).toBeGreaterThan(m.limit);
   });
 });

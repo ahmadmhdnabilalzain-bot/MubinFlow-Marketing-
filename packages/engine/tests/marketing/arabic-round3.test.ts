@@ -4,7 +4,7 @@ import {
   marketingCarriesArabic, marketingCompareTranscript, marketingTermSpans,
 } from "../../src/marketing/arabic";
 import { marketingRegulatedFromLicence } from "../../src/marketing/regulated";
-import { measure, rep } from "./speed";
+import { guard as timed } from "./speed";
 
 const LETTERS = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي";
 const FILLER = Array.from({ length: 100 }, (_, i) => {
@@ -164,44 +164,59 @@ describe("guards", () => {
 });
 
 describe("time", () => {
-  // each job is timed against a reference job on the same machine, so a
-  // busy machine slows both; the limit is 1.8 times the idle cost, and a
-  // planted path twice as slow must fail it
-  const guard = (f: () => unknown, base: number) => {
-    const m = measure(f, base);
-    expect(m.cost).toBeLessThan(m.limit);
+  // each job is timed against the same job on a quarter of the input, in
+  // this run, so a busy machine slows both alike; the ratio must stay
+  // near the one measured idle, and a path twice as slow on the big
+  // input must go over the limit
+  const guard = (small: () => unknown, big: () => unknown, base: number) => {
+    const m = timed(small, big, base);
+    expect(m.ratio).toBeLessThan(m.limit);
     expect(m.planted).toBeGreaterThan(m.limit);
   };
   it("normalises 300,000 characters of thousands in one pass", () => {
-    const text = "1,000 ".repeat(50_000);
-    guard(() => marketingArabicNormalise(text), 1.15);
-    const mixed = "٪–5 A-5 ،٫ ".repeat(30_000);
-    guard(() => marketingArabicNormalise(mixed), 8.5);
+    const text = (n: number) => "1,000 ".repeat(n);
+    guard(() => marketingArabicNormalise(text(12_500)),
+      () => marketingArabicNormalise(text(50_000)), 4.4);
+    const mixed = (n: number) => "٪–5 A-5 ،٫ ".repeat(n);
+    guard(() => marketingArabicNormalise(mixed(7_500)),
+      () => marketingArabicNormalise(mixed(30_000)), 4.2);
   });
   it("compares the largest text it allows", () => {
-    const words = Array.from({ length: 2000 }, (_, i) =>
-      "كلمة" + LETTERS[i % 28] + LETTERS[Math.floor(i / 28) % 28]).join(" ");
-    const terms = Array.from({ length: 500 }, (_, i) => `مصطلح${i}`
-      .replace(/\d/g, (d) => LETTERS[Number(d)]!));
-    const never = Array.from({ length: 2000 }, (_, i) => `ممنوع${i}`
-      .replace(/\d/g, (d) => LETTERS[Number(d)]!));
-    guard(() => cmp(words, words, { protectedTerms: terms,
-      neverDiffer: never }), 4);
-    const big = "1,000 ".repeat(50_000);
-    // the text is over the largest size, so this times the refusal
-    guard(rep(60_000, () => cmp(big, big)), 12);
+    const run = (n: number) => {
+      const words = Array.from({ length: n }, (_, i) =>
+        "كلمة" + LETTERS[i % 28] + LETTERS[Math.floor(i / 28) % 28])
+        .join(" ");
+      const terms = Array.from({ length: n / 4 }, (_, i) => `مصطلح${i}`
+        .replace(/\d/g, (d) => LETTERS[Number(d)]!));
+      const never = Array.from({ length: n }, (_, i) => `ممنوع${i}`
+        .replace(/\d/g, (d) => LETTERS[Number(d)]!));
+      return () => cmp(words, words, { protectedTerms: terms,
+        neverDiffer: never });
+    };
+    guard(run(500), run(2000), 9.7);
+    // both texts are over the largest size, so this times the refusal
+    const refuse = (n: number) => {
+      const big = "1,000 ".repeat(n);
+      return () => cmp(big, big);
+    };
+    guard(refuse(40_000), refuse(100_000), 1);
   });
   it("answers on the largest gate and licence input", () => {
-    const huge = "مرحبا ".repeat(33_000);
-    guard(rep(30_000, () => marketingArabicReady({ texts: { caption: huge,
-      speechScript: huge, onScreen: [huge] } })), 2);
-    const table = { version: 1, sectors: Array.from({ length: 200 },
-      (_, i) => ({ id: `s${i}`, advertising: "regulated",
-        termsEn: [`term${i} alpha`], termsAr: [`مصطلح ${LETTERS[i % 28]}`
-          + LETTERS[Math.floor(i / 28)]] })),
-    ordinaryTerms: { en: ["cafe"], ar: ["مقهى"] } };
-    const acts = Array.from({ length: 200 }, () => "مرحبا ".repeat(330));
-    guard(() => marketingRegulatedFromLicence({ activities: acts,
-      table }), 45);
+    const gate = (n: number) => {
+      const huge = "مرحبا ".repeat(n);
+      return () => marketingArabicReady({ texts: {
+        caption: huge, speechScript: huge, onScreen: [huge] } });
+    };
+    guard(gate(8_250), gate(33_000), 1);
+    const licence = (n: number) => {
+      const table = { version: 1, sectors: Array.from({ length: 200 },
+        (_, i) => ({ id: `s${i}`, advertising: "regulated",
+          termsEn: [`term${i} alpha`], termsAr: [`مصطلح ${LETTERS[i % 28]}`
+            + LETTERS[Math.floor(i / 28)]] })),
+      ordinaryTerms: { en: ["cafe"], ar: ["مقهى"] } };
+      const acts = Array.from({ length: n }, () => "مرحبا ".repeat(330));
+      return () => marketingRegulatedFromLicence({ activities: acts, table });
+    };
+    guard(licence(50), licence(200), 3.6);
   });
 });
