@@ -69,9 +69,29 @@ renewals, not new one-off jobs.
 
 A charity tie-in during Ramadan or Eid is allowed only with a licensed
 charity, a written agreement, wording on the share given reviewed by the
-compliance owner, and owner approval, since it changes public output.
+compliance owner, and client approval, since it changes public output.
 No appeal is launched on the strength of a trend. See
 [named rejections](named-rejections.md).
+
+## Weekly bands for a seasonal budget
+
+Set bands per metric before the peak, from the client's own weekly
+noise, in three bands (green, amber, red): about twice the
+weekly standard error each side of the target
+(the standard error is the standard deviation of the weekly reads
+over the square root of the weeks in the sample).
+
+- Green: inside twice the standard error. Hold; no change.
+- Amber: between two and four times. Read the next week; no change
+  to spend yet; name the likely cause.
+- Red: beyond four times, or amber twice running. Act: move the
+  reserve gate, cap the line or pause it, as the roadmap says.
+
+Worked: cost per customer target AED 120, weekly standard error
+AED 6. Green AED 108 to 132; amber to AED 144; red above it. One
+band set per metric (cost per customer, new customers, repeat share),
+each with its action and owner. Gates that release a reserve are in
+[forecast](../playbooks/budget-forecast.md) step 9. [judgment]
 
 ## Failure modes
 

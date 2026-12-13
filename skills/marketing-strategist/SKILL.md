@@ -89,21 +89,30 @@ The client's switch sets the level (1 by default, 2 when off).
 - [Decide](frameworks/decide-under-uncertainty.md): "is it worth it",
   "the odds", "how sure are we of the forecast", "which assumption
   matters most", "low, base, high" (Sensitivity); "which first", "the
-  window closes", "only one this quarter" (Cost of delay).
+  window closes", "only one this quarter" (Cost of delay); "the plan
+  slipped", "days left" (Value per remaining day).
 - [Sample size](frameworks/gulf-audience-research.md): "how many
   people do we need to ask", "margin of error", "tracker waves"
   (section A short bilingual survey).
 - [Peak budget](frameworks/forecast-peak-budget.md): Ramadan or a
   sale, "run it every week", "sale window", a discount, "our cost per
   customer". "Is a customer worth what we pay", "ratio", "payback",
-  "model", "scenarios", "what if": [forecast](
-  playbooks/budget-forecast.md).
+  "model", "scenarios", "what if", "low, base, high", "ceiling":
+  [forecast](playbooks/budget-forecast.md).
 - [Cuts](frameworks/incrementality-and-budget-cuts.md): "cut the
   budget by", "what happens to search if we stop", "they refused the
-  test". [Reserve](frameworks/one-forecast-and-reserve.md): "find
-  savings", "cut 20%".
+  test", "start date", "retargeting". [Reserve](
+  frameworks/one-forecast-and-reserve.md): "find savings", "cut 20%".
 - [Geo tests](frameworks/geo-test-power.md): "run the test again",
-  "was that lift real", "test in two emirates".
+  "was that lift real", "test in two emirates"; "the survey says":
+  [sums before the test](playbooks/effectiveness-case.md).
+- [Split](playbooks/journey-channel-plan.md): "the 60:40"; [odds](
+  playbooks/audience-segmentation.md): "why did they lapse"; [reach](
+  playbooks/situation-analysis.md): a niche audience.
+- [Strategy and model](playbooks/strategy-document.md): "roadmap",
+  "not doing", "Ramadan moved". [Arabic checks](
+  checklists/arabic-automated-checks.md): "voice notes", "translate",
+  "dialect", "Ramadan tone".
 - [Rival spend](frameworks/media-planning.md): "they outspend us",
   "match their spend" (section Rival spend against share).
 - [Versions](frameworks/content-planning.md): "languages by audience",
@@ -118,38 +127,36 @@ if a file you can open covers that country.
 
 ## Router
 Playbooks, one per job:
-- [Situation](playbooks/situation-analysis.md): read to start.
-- [Audience](playbooks/audience-segmentation.md): read to define targets.
+- [Situation](playbooks/situation-analysis.md): read to start, reach test.
+- [Audience](playbooks/audience-segmentation.md): read for targets, odds.
 - [Competitors](playbooks/competitor-analysis.md): read to map rivals.
-- [Competitor watch](playbooks/competitor-watch.md): read each month and
-  for an alert, thresholds and pretext.
+- [Competitor watch](playbooks/competitor-watch.md): read monthly, on alert.
 - [Positioning](playbooks/positioning-messaging.md): read to write messages.
 - [KPI tree](playbooks/objectives-kpi-tree.md): read to set targets.
-- [Channels](playbooks/journey-channel-plan.md): read to plan channels.
-- [Forecast](playbooks/budget-forecast.md): read to model budget.
+- [Channels](playbooks/journey-channel-plan.md): read to plan channels and
+  a split; a ratio from a study gets its borrowed ratio check.
+- [Forecast](playbooks/budget-forecast.md): read to model budget: low, base,
+  high, ceiling from life value, gates, effect dates.
 - [90-day roadmap](playbooks/roadmap-90d.md): read to sequence phases.
 - [Pillars](playbooks/content-pillars-campaigns.md): read to build pillars.
 - [How we win](playbooks/win-plan.md): read after the assessments.
 - [Research steps](playbooks/gulf-audience-research.md): read to field it.
 - [Non-marketer](playbooks/choose-for-a-non-marketer.md): read when the
-  client names no formats or says "you decide".
-- [Review](playbooks/review-refresh.md): read when results arrive.
-- [Strategy document](playbooks/strategy-document.md): read to assemble it.
+  client names no formats or says "you decide" (8b: Arabic lines).
+- [Review](playbooks/review-refresh.md): read when results come or a plan slips.
+- [Strategy](playbooks/strategy-document.md): assemble; roadmap, not doing.
 - [Hand-off](playbooks/team-briefing.md): read to write hand-offs.
 - [Annual plan and 360](playbooks/annual-plan-360.md): read for the year.
 - [Market read](playbooks/market-read-traffic.md): read for rivals' size.
-- [Effectiveness case](playbooks/effectiveness-case.md): read to prove it.
+- [Effectiveness case](playbooks/effectiveness-case.md): read to prove it
+  and before any test (sums before the test).
 - [Coaching note](playbooks/coaching-note.md): read to equip coaching.
-- [Product concept](playbooks/product-concept.md): read to test a new
-  product, bundle or service.
+- [Product concept](playbooks/product-concept.md): read to test a product.
 - [Naming](playbooks/naming.md): read to name a brand or product.
-- [Launch, date unsure](playbooks/launch-with-uncertain-date.md): read
-  when an opening depends on a builder, licence or system.
+- [Launch](playbooks/launch-with-uncertain-date.md): read if a date is unsure.
 Frameworks, domain knowledge:
-- [Angle log](frameworks/angle-log.md): read before ideas and after
-  every result; you keep it.
-- [Derive the plan](frameworks/derive-the-plan.md): read to choose
-  platforms, formats, mix and media source from the business.
+- [Angle log](frameworks/angle-log.md): read before ideas; you keep it.
+- [Derive the plan](frameworks/derive-the-plan.md): read to choose the mix.
 - [Strategy kernel](frameworks/strategy-kernel.md): read to test a draft.
 - [STP](frameworks/stp-and-entry-points.md): read to choose segments.
 - [Brand vs activation](frameworks/brand-and-activation.md): read to split.
@@ -179,32 +186,22 @@ Frameworks, domain knowledge:
 - [Events](frameworks/events-and-sponsorship.md): read to judge a sponsorship.
 - [Lifecycle](frameworks/lifecycle-strategy.md): read for repeat and CRM.
 - [Funnel leaks](frameworks/funnel-conversion-diagnosis.md): read for leaks.
-- [Thought leadership](frameworks/thought-leadership-and-partners.md):
-  read for B2B authority.
-- [Media buying brief](frameworks/media-buying-brief.md): read to brief
-  a negotiation.
-- [One forecast](frameworks/one-forecast-and-reserve.md): read for one
-  forecast and one reserve.
+- [B2B authority](frameworks/thought-leadership-and-partners.md): read.
+- [Media buying brief](frameworks/media-buying-brief.md): read to brief.
+- [One forecast](frameworks/one-forecast-and-reserve.md): read for reserve.
 - [Emerging channels](frameworks/emerging-channels.md): read to judge them.
 - [Meeting craft](frameworks/meeting-craft.md): read before a hard room.
-- [Concepts](frameworks/concept-generation-and-validation.md): read for
-  ideas from customer language.
-- [Offer timing](frameworks/offer-timing-and-live-pricing.md): read for
-  stage offers.
-- [Named rejections](frameworks/named-rejections.md): read before any
-  shortcut tactic.
-- [AI in strategy](frameworks/ai-in-strategy-work.md): read before a
-  model on data.
-- [Inventory](frameworks/content-inventory-and-authorship.md): read
-  before commissioning.
+- [Concepts](frameworks/concept-generation-and-validation.md): read for ideas.
+- [Offer timing](frameworks/offer-timing-and-live-pricing.md): read for offers.
+- [Named rejections](frameworks/named-rejections.md): read before shortcuts.
+- [AI in strategy](frameworks/ai-in-strategy-work.md): read before models.
+- [Inventory](frameworks/content-inventory-and-authorship.md): read first.
 - [Redesign or not](frameworks/redesign-or-not.md): read for a new site.
-- [Crisis](frameworks/crisis-and-complaint-response.md): read for a
-  public complaint.
+- [Crisis](frameworks/crisis-and-complaint-response.md): read for complaints.
 - [Cuts](frameworks/incrementality-and-budget-cuts.md): read for a
-  requested cut or true return.
+  requested cut or true return, a start date and retargeting.
 - [Geo tests](frameworks/geo-test-power.md): read to design a test.
-- [Micro-business](frameworks/micro-business-plan.md): read for a tiny
-  business at capacity: price, repeat, one page.
+- [Micro-business](frameworks/micro-business-plan.md): read for a tiny firm.
 Templates, one per artifact:
 - [research-dossier](templates/research-dossier.md): read to write it.
 - [competitor-watch](templates/competitor-watch.md): read each month.
@@ -222,14 +219,17 @@ Examples, finished work for fixture clients:
 - [Tharwa pillars](examples/pillars-tharwa-advisory.md): B2B pillars.
 - [Rimal win plan](examples/win-plan-rimal-roastery.md): how we win.
 - [Rimal creators](examples/creator-programme-rimal-roastery.md): creators.
-- [Rimal effectiveness](examples/effectiveness-case-rimal-roastery.md):
-  a worked case.
+- [Rimal case](examples/effectiveness-case-rimal-roastery.md): a worked case.
 - [Daleel research](examples/audience-survey-daleel-home-care.md): research.
 - [Daleel offline](examples/offline-plan-daleel-home-care.md): boards.
-- [Sidra Padel](examples/launch-uncertain-date-marjan-dunes.md): a
-  gated launch.
-- [Non-marketer plans](examples/plan-for-a-non-marketer-noor-bakery.md):
-  a vague client, no footage, a product set.
+- [Sidra Padel](examples/launch-uncertain-date-marjan-dunes.md): gated.
+- [Noor plans](examples/plan-for-a-non-marketer-noor-bakery.md): a vague client.
+- [Replan](examples/replan-lamsa-pilates.md): Lamsa, a slipping plan.
+- [Tamr forecast](examples/forecast-gates-tamr-meal-box.md): gates.
+- [Safar tests](examples/test-sums-safar-luggage.md): sums, a survey.
+- [Khayal ratio](examples/borrowed-ratio-khayal-furniture.md): a ratio.
+- [Badiya odds](examples/odds-and-reach-badiya-tours.md): odds, reach.
+- [Nujum calendar](examples/calendar-shift-nujum-tutoring.md): a shift.
 Shared packs this role loads for depth:
 - [ai-search](../ai-search/SKILL.md): AI answers and citations.
 - [app-marketing](../app-marketing/SKILL.md): apps and stores.
@@ -237,6 +237,7 @@ Shared packs this role loads for depth:
 - [social-listening](../social-listening/SKILL.md): Arabic listening.
 - [uae-media-buying](../uae-media-buying/SKILL.md): routes and rates.
 Checklists and reference:
+- [Arabic risk line](checklists/arabic-automated-checks.md): residual risk.
 - [Figures not given](checklists/figures-not-given.md): ask or assume.
 - [Pre-handoff](checklists/pre-handoff.md): read before a hand-off.
 - [Review checks](checklists/review-checks.md): read before reviews.

@@ -28,6 +28,9 @@ the part the client can serve and reach.
 
 ## Sanity checks
 
+- Niche audience: a platform's audience figure is relative size, not
+  people. Buy a small test and cost it ([Costed reach test](
+  ../playbooks/situation-analysis.md), step 4b) before sizing from it.
 - Search-led: monthly category searches multiplied by realistic click
   share (about 30 to 40% of searches click an organic result and fewer
   click ads; judge from your own Search Console data) and conversion

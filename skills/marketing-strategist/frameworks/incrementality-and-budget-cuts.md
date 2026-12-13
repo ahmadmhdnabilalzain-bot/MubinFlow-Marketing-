@@ -136,11 +136,22 @@ with a 95 per cent range of minus 8 to plus 2.
    search. After a cut, expect those lines to fall after a lag, about
    2 to 6 weeks for a short purchase cycle, longer for a long one
    [judgment]. Read them only after it. Do not credit them with a
-   saving that is really a delayed loss.
+   saving that is really a delayed loss. When a feeder shrinks, the
+   pool of the line it feeds shrinks after the lag. Write the rule
+   that sets that line's budget and frequency cap from the pool, not
+   from its platform return: budget = pool x frequency cap x cost
+   per thousand over 1,000. Write the trigger: when the pool stays
+   below a stated size for 7 days, the budget drops to the rule. The
+   start date of the feeder's cut is chosen so the pool falls clear
+   of a peak ([effective date](
+   ../playbooks/budget-forecast.md), step 10).
 3. **Optimal spend.** Count repeat purchases (lifetime contribution),
    not first-order return only: a line below r* on the first order may
-   clear it over the customer's life. Beyond the range already tested
-   the extrapolation is unsafe: say where the tested range ends.
+   clear it over the customer's life. Show both returns side by side
+   against r* (the method is "Ceiling from life value", step 6c of
+   the [forecast](../playbooks/budget-forecast.md)). Beyond the range
+   already tested the extrapolation is unsafe: say where the tested
+   range ends.
 4. **Revisit trigger.** If the client refuses the test, write the
    trigger that reopens it: a date or a signal and threshold (for
    example, new customers below the pre-cut band for three weeks).

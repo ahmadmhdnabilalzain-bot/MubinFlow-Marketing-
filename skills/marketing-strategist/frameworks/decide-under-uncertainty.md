@@ -15,6 +15,7 @@ the result.
 - "What chance would make us indifferent": "Break-even chance".
 - A forecast the client will hold you to: "Sensitivity".
 - Which item first when one window closes: "Cost of delay".
+- A plan that slips, days left short: "Value per remaining day".
 - An audience or conversion belief nobody has tested: "Test it".
 - A call that went wrong: "Post-mortem of a call".
 
@@ -94,6 +95,32 @@ effort five weeks, no window; late sales leak at AED 3,000 a week.
 Do the venue first: skipping it loses AED 90,000. Delaying the
 refresh by two weeks costs 2 x 3,000 = AED 6,000. Venue first, refresh
 starts after. [judgment on the weekly leak]
+
+## Value per remaining day: a plan that slips
+
+Use when work runs late, the days left fall short of the list, or
+the client asks what to drop. What is done cannot be got back:
+spent so far is sunk, so it never sets the rate or the reason to go on.
+For a staged budget the same idea reads: at risk = spent so far +
+next stage, and only the next stage is a choice.
+
+1. Read "days left" once: remaining or total? Work both if both
+   read fairly and say which you used.
+2. Per item: value still to get (total less banked) and effort still
+   to do (total less spent).
+3. Value per remaining day = value still to get over effort still to
+   do. Write the wrong rate (value over total effort) beside it: it
+   rewards an item for work already sunk.
+4. Rank by it. An item whose window closes first goes first, even
+   with a lower rate, if the others cannot be done after it.
+5. Fill the days left in rank order. The item that does not fit is
+   split or moved; cost it in AED a week.
+6. Stop rule, written first: the day count past which the item falls
+   below the next best (value still to get over the next best rate).
+7. Tell the client what moved, what it costs and the new date.
+
+Run `scripts/replan.mjs` for the arithmetic. Worked case:
+[Lamsa Pilates replan](../examples/replan-lamsa-pilates.md).
 
 ## Test it: an audience or conversion assumption
 
