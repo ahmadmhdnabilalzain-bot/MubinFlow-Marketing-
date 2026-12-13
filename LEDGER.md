@@ -3955,3 +3955,21 @@ The owner's words are in
   lead writes a handover detailed enough that the new session asks
   the owner nothing already answered, tells the owner, and gives one
   prompt to paste.
+
+### 4fx. Costing is built from the production plan, not from a test (owner, 2026-12-13)
+
+- **Owner**: exact costing is a structure, not a test spend. The
+  intake asks everything the cost depends on: platforms, sizes, the
+  kind of content (motion graphics, a story with generated characters,
+  and so on). Each piece is then broken into every call it needs: a
+  30-second reel is not 30 seconds x the price per second but, for
+  example, four or five angles, stills for the cover, a still then
+  animated. Every call is priced and summed, then x 5. Spending money
+  to test before this structure is right buys content no one uses.
+- **Lead's reading (technical)**: the cost sheet is the production and
+  generation plan priced call by call: model, supplier, unit,
+  quantity from the request's own settings (seconds, resolution,
+  image count, the token cap set on each language call), unit price
+  read that day, plus the paid attempts per step and the one free
+  revision the funding rule reserves. Every figure is then an upper
+  bound the agency controls. The measured run of 4fu is dropped.
