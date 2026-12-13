@@ -16,6 +16,19 @@ clinic, the home-care company and the advisory firm in the fixtures),
 the examples use gross margin as the contribution and say so; replace
 it with the tracked contribution as soon as the costs are known.
 
+Planning spend for a target, marginal against average cost and
+attributed against incremental return: [spend for a target](
+spend-for-target.md).
+
+## Map
+
+- Lines 32-66: definitions: contribution, CAC, LTV.
+- Lines 67-101: retail worked case.
+- Lines 102-121: lead-to-patient worked case.
+- Lines 122-140: lead-to-client worked case.
+- Lines 141-156: capacity-bound worked case.
+- Lines 157-169: decision rules.
+
 ## Definitions (stated once; other packs link here)
 
 - **Contribution per order** = order value minus every cost that moves
@@ -38,8 +51,11 @@ it with the tracked contribution as soon as the costs are known.
   - Repeat purchase: average contribution per order x expected orders
     in the horizon (state the horizon: 12 months by default).
   - Subscription or contract: monthly contribution per customer /
-    monthly churn rate. Cap the lifetime at 36 months when churn is
-    under 3 percent a month [judgment].
+    monthly churn rate is a rough guide only. Cap the lifetime at 36
+    months when churn is under 3 percent a month [judgment]. For
+    decay, discounting and new-customer CAC use
+    [lifetime value and CAC under uncertainty](
+    ltv-and-cac-uncertainty.md).
 - **CAC payback (months)** = CAC / monthly contribution per customer.
 - **Blended efficiency (MER, marketing efficiency ratio)** = total
   revenue / total marketing spend, all channels, including revenue no

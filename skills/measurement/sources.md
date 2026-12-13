@@ -1278,3 +1278,151 @@
 - tier: P
 - supports: 50% of pixels for 1 second display, 2 seconds video; 30% for 242,500
   pixels or more
+
+## S310
+- title: 7.2.4.1 Confidence intervals (Wilson method for a proportion)
+- publisher: NIST/SEMATECH e-Handbook of Statistical Methods
+- url: https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Wilson interval formula for a proportion, attributed to Wilson
+  (1927)
+
+## S311
+- title: Difference-in-Differences, Causal Inference: The Mixtape (chapter 9)
+- publisher: Scott Cunningham, Yale University Press (open edition)
+- url: https://mixtape.scunning.com/09-difference_in_differences
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: parallel trends assumption for a difference of differences
+
+## S312
+- title: Reconciling and Clarifying CLV Formulas
+- publisher: Peter S. Fader and Bruce G. S. Hardie
+- url: https://www.brucehardie.com/notes/024/reconciling_clv_formulas.pdf
+- published: 2012-03
+- retrieved: 2026-12-13
+- tier: P
+- supports: three discounted CLV formulas by timing of first payment; geometric
+  series
+
+## S313
+- title: Average Lifetime is not 1/Churn Rate
+- publisher: Peter S. Fader and Bruce G. S. Hardie
+- url: https://www.brucehardie.com/notes/049/average_lifetime.pdf
+- published: 2026-07
+- retrieved: 2026-12-13
+- tier: P
+- supports: 1/churn assumes constant churn; do not report unless shown to fit
+  and forecast cohort data
+
+## S314
+- title: Event naming rules
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/13316687
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: GA4 names case sensitive, start with a letter, letters numbers
+  underscores only, no spaces, reserved names
+
+## S315
+- title: Event collection limits
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267744
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 40-character event name, 25 parameters, value lengths, user property
+  limits, 500 distinct events for app streams, not processed over the limit
+
+## S316
+- title: Analytics error codes
+- publisher: Firebase documentation (Google)
+- url: https://firebase.google.com/docs/analytics/errors
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: invalid event name ignored and error event logged; invalid parameter
+  dropped
+
+## S317
+- title: Validate events (Measurement Protocol)
+- publisher: Google for Developers
+- url: https://developers.google.com/analytics/devguides/collection/protocol/ga4/validating-events
+- published: 2026-12-03
+- retrieved: 2026-12-13
+- tier: P
+- supports: validation server and validation codes NAME_INVALID, NAME_RESERVED,
+  EXCEEDED_MAX_ENTITIES
+
+## S318
+- title: Troubleshooting: why ad metrics may not add up
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/troubleshooting-why-ad-metrics-may-not-add-up?lang=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: reach-based metrics cannot be summed across ads, ad groups and
+  campaigns; people-identifying dimensions; deleted items
+
+## S319
+- title: About the reach metric
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/what-is-reach?lang=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: reach is unique user accounts exposed at least once; impressions
+  count every exposure
+
+## S320
+- title: Unique Reach: Definition
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9012727?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: unique reach counts distinct users across devices, impressions count
+  each view
+
+## S321
+- title: 6.3.3.1 Counts control charts (Poisson approximation)
+- publisher: NIST/SEMATECH e-Handbook of Statistical Methods
+- url: https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc331.htm
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Poisson mean and variance are equal; normal approximation adequate
+  when mean at least 5
+
+## S322
+- title: Standard error (finite population correction)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Standard_error
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: finite population correction applied when sampling fraction is about
+  5 percent or more in an enumerative study
+
+## S323
+- title: Binomial proportion confidence interval
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: Clopper-Pearson (exact) and Wilson intervals
+
+## S324
+- title: Rename and generate new events
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10085872
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: renamed events do not apply to historical data; renaming a key event
+  removes its key event status

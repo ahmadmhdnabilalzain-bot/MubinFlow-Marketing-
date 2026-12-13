@@ -7,6 +7,16 @@ existing tracking, or deciding what counts as a conversion. Setup
 mechanics are in [tracking stack](tracking-stack.md); browser and server
 duplication is in [server-side events](server-side-and-dedup.md).
 
+## Map
+
+- Lines 20-46: rules for every event.
+- Lines 47-67: what counts as a conversion.
+- Lines 68-82: what value to give a lead.
+- Lines 83-116: lead generation events.
+- Lines 117-166: e-commerce events.
+- Lines 167-179: mapping to ad platforms.
+- Lines 180-189: how to audit events.
+
 ## Rules for every event
 
 1. Use the analytics vendor's recommended event name where one exists:
@@ -14,7 +24,8 @@ duplication is in [server-side events](server-side-and-dedup.md).
 2. Custom events are lowercase snake_case, verb first or noun-verb:
    `click_whatsapp`, `booking_confirmed`. Names and parameter names are
    limited to 40 characters and parameter values to 100 on standard
-   properties [S82].
+   properties [S82]. Case, spaces and what happens when a limit is
+   broken: [event limits](event-limits.md).
 3. Fire a conversion event only on proof of the outcome: the server
    response or the thank-you state, never on the button click.
 4. One real-world action fires one conversion event. Guard against

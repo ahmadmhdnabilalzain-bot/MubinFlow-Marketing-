@@ -7,6 +7,18 @@ reaches for an outside average. A benchmark frames a conversation. It
 never sets a target alone, and it never overrules the client's own
 baseline.
 
+## Map
+
+- Lines 22-35: when an outside benchmark helps.
+- Lines 36-52: why the client's own baseline wins.
+- Lines 53-64: what ranges the pack gives.
+- Lines 65-80: how to cite one.
+- Lines 81-100: a market-size figure read well.
+- Lines 101-126: how to build the client's baseline.
+- Lines 127-137: how to read a survey figure.
+- Lines 138-144: what to say to a client who insists.
+- Lines 145-155: what usually goes wrong.
+
 ## What a benchmark is good for
 
 - Spotting an order-of-magnitude problem: a click-through rate a tenth
