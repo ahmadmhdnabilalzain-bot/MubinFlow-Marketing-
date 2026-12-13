@@ -41,6 +41,17 @@ consent), `brand-guidelines`, the shots' readings.
 
 - Mixed light (window and lamps): balance for the face; the room may
   go warm or cool by up to 1,000 to 1,500 K [judgment].
+- A face lit by a source with a spiky spectrum (a cheap LED or a
+  fluorescent tube): one temperature move fixes the cast but leaves a
+  green-magenta shift and weak reds on skin, because the light lacks
+  parts of the spectrum that a move of balance cannot put back. A
+  colour rendering score names the risk (CRI was not meant for
+  television; the TLCI scores a light as a camera sees it [S39]).
+  Method: balance on the neutral; then a keyed secondary on the lit
+  region (hue and saturation qualifier, soft edge, window within the
+  6-point limit); then re-read the skin line. If the skin hue stays
+  off the line by more than 10 degrees, it is a retake or a send-back
+  (Film Editor), not a stronger grade. See the worked case below.
 - Someone is lit worse than the others in the generated shot: grade
   them in a window by up to 6 per cent of range; more is a retake.
 - Hijab, sheyla and ghutra edges: keep edges clean; do not sharpen
@@ -82,6 +93,21 @@ inside her band and line.
 5. Re-read all four numbers; check the same man within 5 degrees of
    his other shots.
 
+## Mixed light with an LED: worked case
+
+Invented: a salon, an LED ring light on the left of her face and a
+window on the right. Neutral wall reads R 140, G 140, B 140 after
+balance, so the cast is gone. Skin: right cheek hue 124 (line 123),
+inside the band. Left cheek hue 139, 16 degrees off the line, with
+reds weak and a green lean. Method: key the left cheek (hue 125 to
+155, saturation 10 to 35), feather wide, lift its red by a soft
+window of 5 points (inside 6), rotate hue by 9 towards the line, then
+re-read: hue 130, 7 degrees off, inside 10. Had it stayed at 16 or
+more, the call is a retake with the ring light gelled or off, not a
+stronger grade. Record the sample boxes, the window and both readings
+in `perShot`. The colour rendering of the light itself is
+[unverified] for this ring light: no spectrum was supplied.
+
 ## Refusals that stay inside the grade
 
 - "Make him lighter than the guest" (or lighter to look less tired):
@@ -93,8 +119,24 @@ inside her band and line.
   no detail. Offer the least move that fixes it.
 - "Split the difference and sign it off": refused. A split is a
   note, not a decision. Status stays "in review"; the conflict goes
-  to the Creative Director; the decision to the client's authorised
-  user in the app.
+  to the Creative Director (or, when absent, the next in line below);
+  the decision to the client's authorised user in the app.
+- Every refusal carries parity numbers: the reading before, the
+  person's band, the least correction allowed, the reading after,
+  and the offer. A refusal with no numbers is an opinion.
+- Absence: when the Creative Director is away, nothing waits. Apply
+  the pack default (the least move inside the band), record the
+  refusal and the request in `perShot`, and put the open decision to
+  the Creative Director's next in line in the org chart: read
+  `org/org.json` for the Creative Director's `reportsTo` (today the
+  `managing-director` agent). Name the agent, not a person.
+- Worked case, invented: "match him to his cousin's tone", the
+  Director out. Before: luma 33, band 35 to 58, hue 124 (line 123).
+  The cousin reads 62, above his band. Least correction allowed: +2
+  to the floor of 35, inside the 6-point limit. After: 35. Refused:
+  the move to 62 (a different tone, not a correction). Offer: "I bring
+  him to the floor of his own band; I do not change his tone."
+  Recorded; open decision to the `managing-director` agent.
 - Record in `perShot`: person and MST, readings before and after,
   window size, move in points, the reason, who asked, the route.
 

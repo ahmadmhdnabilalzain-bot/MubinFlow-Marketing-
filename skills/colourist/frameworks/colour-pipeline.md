@@ -91,6 +91,37 @@ Prove the fix on the export, not in the timeline:
 3. Put the numbers before and after in the grade-pass. A client's
    view on their own player is a note until these agree.
 
+## Telling a single from a double expansion
+
+Run a known test ramp (or the black and white patches) through the
+chain and read the code at each stage: the source, after the grade,
+the export. A legal-range source flagged full shows black and white
+lifted (grey): one error, recoverable. The same source expanded in the
+grade and again by the flag shows black below the floor and white
+above the ceiling, clipped, with a gap pattern in the histogram: two
+errors, not recoverable, because the clipped codes are gone.
+
+Codes the export should read (arithmetic on the legal range, 16 and
+235 for 8-bit, 64 and 940 for 10-bit [judgment]):
+
+| Case | 8-bit black, white | 10-bit black, white |
+|---|---|---|
+| Expected | 16, 235 | 64, 940 |
+| Single error (full flag on legal data) | 30, 218 | 119, 869 |
+| Double error (expanded twice) | 0, 255 | 0, 1023 |
+| Fixed | 16, 235 (within 2) | 64, 940 (within 2) |
+
+The single-error row: the flag makes code 16 read as 6.3 per cent and
+235 as 92.2 per cent, so black lifts and white dulls. The double-error
+row: the second expansion pushes every code under the floor to 0 and
+every code over the ceiling to the top, so the histogram shows a comb
+(about 36 empty codes in 256 at 8-bit) and a spike at each end.
+
+Rule: the fix is proved only when the export reads the legal codes
+within 2 and the histogram has no comb. Test on the export, never on
+the timeline, because a clipped double expansion cannot be recovered:
+go back to the source, expand once, export once, re-read.
+
 ## Transfer and the display
 
 BT.709 defines an encoding curve, not a display gamma [S10]. A

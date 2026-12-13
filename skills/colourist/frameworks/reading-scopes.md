@@ -47,6 +47,34 @@ patch under the text, and never pass a caption from the scope alone.
 Video is BT.709, not sRGB; the two differ a little in the darks, so
 treat the result as within 10 per cent [judgment].
 
+## Coloured type
+
+A pass that fails a pair has two cures: move the ground (the
+colourist's) or change the type colour (the designer's). Method:
+
+1. Compute the ratio for the type colour as set, by the method above
+   (relative luminance of the brightest patch under the text).
+2. Compute the ratio for white type and for black type on the same
+   ground.
+3. If the brand's type colour is close in luminance to the ground, the
+   grade cannot rescue it without a visible plate: the ground would
+   have to move several stops. Say so in one line to the designer,
+   with both ratios, and propose the type colour or a plate as the
+   designer's call.
+
+Rule: the colourist never recolours type. Report the pair and the cure
+on each side: what the ground can do, and what the type can do.
+
+Worked case, invented: a gold line (201, 162, 76) over a warm graded
+wall (176, 128, 84). Relative luminance 0.388 and 0.253, so the pair
+reads 1.44 to 1. White type on that wall reads 3.46 to 1, black type
+6.06 to 1. For gold to reach 4.5 to 1 the wall must fall to L 0.047,
+about 2.4 stops down: a visible plate, not a grade. Reply: "Gold on
+this wall is 1.44 to 1; white would be 3.46, black 6.06. The wall can
+drop to 0.047 only with a plate. Designer's call: a darker gold or a
+plate behind the line." The grade stays; the type is left alone.
+Scripted arithmetic on [S37]; the sample colours are invented.
+
 ## Reading a vertical frame
 
 A 9:16 frame has the subject nearer the middle and large flat areas

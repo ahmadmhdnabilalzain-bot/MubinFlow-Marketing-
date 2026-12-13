@@ -74,8 +74,9 @@ The owner quoted no automation for this role. By the default level:
 - Generation Specialist: a fault the grade cannot cure (see
   generated-footage-faults); name the shot, the measure and the fix.
 - Compositor: an inserted element that will not match the plate.
-- Compliance (via the Director): colour that implies a result,
-  before-and-after imagery, regulated sectors.
+- Compliance pack: read `../compliance/media-content-standards.md`;
+  neutralise the effect and note the open claim for the account
+  manager. No person is waited for.
 
 ## Router
 
@@ -84,23 +85,31 @@ Playbooks (one per job):
 - [Grade a film](playbooks/grade-a-film.md): read to run the whole pass.
 - [Match shots](playbooks/match-shots.md): read when shots disagree.
 - [Grade generated footage](playbooks/grade-generated-footage.md):
-  read when shots were made by a model.
+  read when shots were made by a model, or a card appears in one
+  (grey card in frame, chart in frame, balance from the card).
 - [Skin and dress](playbooks/skin-and-dress.md):
-  read when a person is on screen.
+  read when a person is on screen, or for mixed light, an LED
+  panel, green skin, one side of a face magenta, or a request to make
+  someone lighter, match another person's tone, or the director
+  is away.
 - [Build a look](playbooks/build-a-look.md):
   read to turn a brand into a look.
 - [Deliver for platforms](playbooks/deliver-for-platforms.md):
   read before the grade leaves your hands.
 - [Prove consistency](playbooks/prove-consistency.md):
-  read to build the evidence sheet.
+  read to build the evidence sheet, to test which look is
+  preferred (A/B the grade), or when a reviewer says "you're wrong,
+  it reads..." or "the scope shows".
 - [Grade to the real place](playbooks/grade-to-the-real-place.md):
   read when a place, an hour or an AI character must hold.
 - [Keep the product true](playbooks/keep-the-product-true.md):
-  read when colour is a claim.
+  read when colour is a claim (a claim, clearer skin, fresher,
+  before and after).
 - [Deliver HDR or not](playbooks/deliver-hdr-or-not.md):
   read when HDR is asked for or a source is HLG or wide gamut.
 - [Version and hand off](playbooks/version-and-hand-off.md):
-  read to name, store and pass files on.
+  read to name, store and pass files on, or to count which shots to
+  re-review after a swapped shot or a re-cut.
 - [Rework after a refusal](playbooks/rework-after-refusal.md):
   read when the reviewer refuses or notes come back.
 - [Finish in Resolve](playbooks/resolve-node-finishing.md):
@@ -119,21 +128,27 @@ Playbooks (one per job):
   read to run the measured screen and phone-class checks, or when
   a client says the screen is unreadable in sun or glare.
 - [Client review session](playbooks/client-review-session.md):
-  read to prepare a live look review and handle notes.
+  read to prepare a live look review and handle notes, or when the
+  client wants another look, one more round, the first version back,
+  or asks after approval.
 
 Frameworks:
 
 - [Colour pipeline](frameworks/colour-pipeline.md):
   read to set spaces and order of work, and first when a clip "looks
   flat", "looks crushed", "washed out" or "harsh": it holds the
-  symptom-to-test table and how to prove the fix on the export.
+  symptom-to-test table and how to prove the fix on the export; also
+  for "double expansion", "range flag" and "looks different on
+  YouTube" (proof by patch codes).
 - [Two engines](frameworks/two-engines.md):
   read to work in Resolve Studio or Blender.
 - [CDL and LUT discipline](frameworks/cdl-and-lut-discipline.md):
   read when writing or reading either.
 - [Reading scopes](frameworks/reading-scopes.md):
   read to judge a frame by its measures, or when a client says the
-  text "is hard to read" though the scope shows a gap.
+  text "is hard to read" though the scope shows a gap, or for
+  coloured type (gold on beige, a brand-colour title, a caption on
+  the wall).
 - [Skin tone range](frameworks/skin-tone-range.md):
   read to set skin targets for a person.
 - [Generated-footage faults](frameworks/generated-footage-faults.md):
@@ -142,7 +157,8 @@ Frameworks:
   read to choose levels and tags for delivery.
 - [Looks by sector](frameworks/looks-by-sector.md):
   read to start a look for a business type, or for juice, coffee,
-  dessert or grill shots (food and drink, product by product).
+  dessert or grill shots (food and drink, product by product), or
+  tea, karak, an iced drink that reads as another drink.
 - [Measures and tolerances](frameworks/measures-and-tolerances.md):
   read for every number the pack uses.
 - [HDR and wide gamut](frameworks/hdr-and-wide-gamut.md):
@@ -154,7 +170,8 @@ Frameworks:
 - [Cinema and HDR finishing](frameworks/cinema-and-hdr-finishing.md):
   read only for a cinema master or an HDR wall (cinema job only).
 - [Arabic and bilingual](frameworks/arabic-and-bilingual.md):
-  read when text sits on the grade or versions exist in two languages.
+  read when text sits on the grade or versions exist in two languages,
+  or for an Arabic title or caption whose letters look broken.
 
 Template, examples, checklists:
 

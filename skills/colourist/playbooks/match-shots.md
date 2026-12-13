@@ -58,6 +58,8 @@ the sheet shows a visible jump when flipped.
 
 1. Bring each filmed log clip in by the camera's own transform
    (colour-pipeline), set exposure from its grey card, then correct.
+   Only a card photographed on set counts; a card inside a generated
+   shot is a fault (grade-generated-footage).
    Done when the card reads 0.18 scene-linear and its channels agree
    within 3 per cent.
 2. The filmed hero is the truth; the generated shots join it. Take the
