@@ -28,6 +28,33 @@ Coverage rule for this agency: committed plus weighted pipeline should
 cover at least 110% of next quarter's revenue target, and the unweighted
 pipeline at least 3 times the gap. [judgment]
 
+### Cycle-length filter
+
+Before weighting, drop every deal whose earliest close date falls after
+the forecast date; only then apply the stage weights. Show both numbers
+(all deals weighted, filtered deals weighted) and reset the target from
+the filtered total. Why: a deal that cannot close contributes nothing in
+the period.
+
+Worked (fictional): forecast to 30 June, cycle 60 days. A solar
+installer's AED 240,000 proposal at 35% cannot close before 20 August:
+dropped. A caterer's AED 90,000 verbal yes at 70% can close in May:
+kept. Unfiltered: 84,000 + 63,000 = AED 147,000. Filtered: AED 63,000.
+The coverage target is reset from AED 63,000. [judgment]
+
+### A lost source, sized in gross profit
+
+Size a source loss in gross profit over its full annual flow, not the
+open deals: a source that brings eight clients a year at AED 120,000 and
+55% gross margin carries AED 528,000 of gross profit a year, though
+only two deals (AED 132,000 of gross profit) are open today. Compare the
+figure with agency profit and with the concentration cap ([agency
+economics](agency-economics.md)); a source above the cap's share is a
+structural dependence. [judgment]
+
+When terms or data change a forecast, restate it as ranges, name the
+decision that survives at both ends, and do not sign a point estimate.
+
 Cycle length in the UAE: expect 30 to 60 days for private clients,
 longer for government-linked buyers whose registration and tender
 steps add weeks (see [UAE angle](../uae.md)).

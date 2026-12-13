@@ -45,10 +45,13 @@ You quote it and set no margin of your own. Models and failure modes:
 
 ## Decision points
 
-- A discount request: first remove scope (a new sheet), then lengthen
-  the term, then accept an upfront payment. Never lower the multiplier;
-  give a discount only against something named: term, payment speed,
-  referral, case study. [judgment]
+- A discount request: no discount (4ch). Remove scope (a new sheet),
+  lengthen the term or take payment in advance only as terms the sheet
+  already prices; never a lower multiplier. [judgment]
+- A brief with human-hour costs, a rival price, an exclusivity request
+  or a repricing request: [AI agency pricing](
+  ../frameworks/ai-agency-pricing.md) section 2b, then [pricing under
+  pressure](../frameworks/pricing-under-pressure.md).
 - A client wants to pay by results only: see the performance rules in
   the pricing file; require a base fee from the sheet.
 - Competitor undercut: do not match; restate scope difference. Walk away

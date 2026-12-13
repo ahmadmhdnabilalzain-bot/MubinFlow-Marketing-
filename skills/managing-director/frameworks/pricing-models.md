@@ -38,7 +38,8 @@ results-linked fees: [pricing an AI agency](ai-agency-pricing.md).
 - Fails by drift: favours add up. Track actual spend against the
   sheet monthly; the Operations Manager flags 20% over, and a new
   sheet follows. [judgment]
-- Minimum term three months, then monthly with 30 days' notice.
+- Fixed term of three months at least, no auto-renewal; a renewal is a
+  new agreement (4ea).
 
 ## Project
 

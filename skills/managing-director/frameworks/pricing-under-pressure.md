@@ -8,8 +8,9 @@ rule stands in every case: price is the Costing Analyst's cost sheet
 times five, rounded up to AED 10; no minimum package price; no
 discount, margin floor, fee review or retention offer changes it. This
 file adds no other rule. When you need
-X, read from: a cheaper rival, section 1; hold or concede, section 2;
-revenue share with a seasonal base, section 3; a tier ladder, section 4.
+X, read from: a cheaper rival, section 1; other numbers in the brief,
+1b; hold or concede, section 2; revenue share with a seasonal base,
+section 3; a tier ladder, section 4.
 
 ## 1. A cheaper rival, run by bots or not
 
@@ -26,6 +27,27 @@ revenue share with a seasonal base, section 3; a tier ladder, section 4.
    Say what fell (drafting time) and what did not (review, brand and
    legal checks, accountability).
 5. Prepare for the owner: the price is the owner's decision.
+
+## 1b. When the brief carries other numbers
+
+Open section 2b of [AI agency pricing](ai-agency-pricing.md). In short:
+- Human hours or rates in the brief: quote sheet x 5, state the gap, raise
+  it with the owners; the human figure is never a price.
+- A rival under the rule: test what it omits, say the agency cannot meet
+  it, raise it, build no tier to reach it.
+- Exclusivity asked: no premium; decline, or put the forgone gross profit
+  to the owners as a costed decision.
+- A rise to restore a margin: not a target; show the cost of waiting and
+  raise it.
+A floor is a test of the sheet, never a price input ([agency economics](
+agency-economics.md)).
+
+Worked case (fictional): a dental-supply buyer asks for exclusivity in
+its category. The agency holds 12 clients, AED 4.0m of fees; two are in
+the category (AED 0.7m) at 58% gross margin. Forgone gross profit:
+0.7m x 0.58 = AED 406,000 a year, plus category work not taken. No
+premium is priced. Put AED 406,000 a year to the owners: decline, or
+decide. [judgment]
 
 ## 2. Hold or concede, against a churn threat
 

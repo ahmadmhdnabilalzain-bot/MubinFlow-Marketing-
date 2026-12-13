@@ -21,6 +21,10 @@ past results, risk list. The Account Manager passes `research-dossier`
 and `measurement-plan` with the strategy; you are not their listed
 consumer.
 
+Also read: [strategy approval checks](
+../checklists/strategy-approval-checks.md) and [agency economics](
+../frameworks/agency-economics.md) for the arithmetic method.
+
 ## Steps
 
 1. **Check the chain.** Two reviews recorded; Account Manager sign-off
@@ -30,7 +34,9 @@ consumer.
 3. **Test the three biggest assumptions.** For each ask what would show
    it wrong, and how early. Done when each has a check date inside the
    first 30 days.
-4. **Check the money.** Budget by channel against the cost-per-result
+4. **Check the money.** Recompute every total from its parts and list
+   each pair of figures that should match (checks, "Plan arithmetic").
+   Budget by channel against the cost-per-result
    ceiling; break-even and payback on contribution as in the
    [measurement pack](../../measurement/SKILL.md); forecast range, not
    point; a stop-loss (pause rule: cost per result above 1.5 times the

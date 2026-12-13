@@ -32,7 +32,7 @@ pass-through AED 0 (clients pay platforms direct).
 Delivery margin: 43% in the month, 47% year to date. Net margin: 9% in
 the month, 12% year to date.
 Reason for the margin change: Daleel's summer package ran 40 hours over
-plan and Rimal's video work took two extra revision rounds.
+plan and Rimal's video work took two extra reworks.
 Cash: invoiced AED 270,000; collected AED 241,000; overdue over 30 days
 AED 63,000; over 60 days AED 0; days sales outstanding 41; cash 2.4
 months of fixed cost.
@@ -50,8 +50,8 @@ Top five clients, share of revenue: Daleel Home Care 27%, Rimal Roastery
 Largest share 27%; above the 25% cap: Daleel Home Care.
 | Client | Health | Reason | Next action |
 |---|---|---|---|
-| Daleel Home Care | R | 27% share; hours over plan | reprice package |
-| Rimal Roastery | A | extra revision rounds | cap rounds at 2 |
+| Daleel Home Care | R | 27% share; hours over plan | new sheet, cut scope |
+| Rimal Roastery | A | rework past free revision | change orders, paid first |
 | Sahaab Skin Clinic | A | late invoice; claims review | call the signer |
 | Tharwa Advisory | G | on plan | none |
 | Fifth client | G | on plan | none |
@@ -90,7 +90,7 @@ declined at the gate. Pitch hours: 22, 6% of delivery hours.
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
-| Margin red: reprice Daleel package | `managing-director` | 2026-11-15 |
+| Margin red: Daleel scope cut (new sheet) | `managing-director` | 2026-11-15 |
 | Overdue red: call Sahaab signer | `account-manager` | 2026-11-10 |
 | Utilisation red: hold paid media sales | `operations-manager` | 2026-11-12 |
 | Concentration: Daleel under 25% | `managing-director` | 2027-02-06 |

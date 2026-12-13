@@ -27,7 +27,7 @@ permits: [UAE market](../../uae-market/SKILL.md).
 3. **Pilot** with one client at a fixed fee, scope counted, two
    deliverables, one review date at 90 days. Done when success is
    defined as a number (for example cost per approved piece at or below
-   the floor, or two further paying clients).
+   the 45% test, or two further paying clients).
 4. **Cost.** Ask the Costing Analyst for a sheet at pilot volume; price is
    sheet total x 5 ([AI package pricing](ai-package-pricing.md)).
    Done when the line's delivery margin at pilot volume is written.
@@ -61,7 +61,7 @@ nationality stays in scope: those people live in the UAE.
 Daleel Home Care asks for review replies in Arabic and English plus
 service-page updates (see [AI package pricing](ai-package-pricing.md)),
 and Rimal Roastery asks for the same for its retail pages. Two written
-requests: score demand 3, margin 4 (floor cleared at 70% approval),
+requests: score demand 3, margin 4 (45% test cleared at 70% approval),
 fit 4, proof 2, risk 4 = 17: below 18, so run the pilot on Daleel only
 at a fixed fee, measure approval rate, decide at 90 days. An
 enquiry from a retailer in another country: outside scope, passed to the

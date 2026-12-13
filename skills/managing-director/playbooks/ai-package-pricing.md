@@ -8,6 +8,9 @@ Inputs: the Costing Analyst's cost sheet for the exact package,
 `proposal` draft, client baseline. Method: [pricing for an AI agency](
 ../frameworks/ai-agency-pricing.md).
 
+Also read: [AI agency pricing](../frameworks/ai-agency-pricing.md),
+sections 2b (a brief with other costs) and 3b (cost to serve).
+
 ## Steps
 
 1. **Score the service** on repeatability and measurability (section
@@ -33,7 +36,12 @@ Inputs: the Costing Analyst's cost sheet for the exact package,
 8. **Check media and honesty.** Bonus not based on spend; fees and
    media on separate lines. Done when [proposal checks](
    ../checklists/proposal-checks.md) pass.
-9. **Prepare for release.** The owner decides any price or contract
+9. **Check cost to serve.** Sheet API cost plus the automated review
+   and re-run cost the package triggers, against price, per month; no
+   human reviewer rate. Over the price: flag it, show the gap, raise it
+   with the owners, propose only a new sheet (framework section 3b).
+   Done when the gap, or "none", is written.
+10. **Prepare for release.** The owner decides any price or contract
    term. Done when the sheet is attached to the internal note.
 
 ## Decision points
@@ -58,8 +66,9 @@ Package and fee section of `proposal`; one line on `agency-scorecard`.
 
 ## Failure modes
 
-Setting a margin of your own; cutting the multiplier to win; pricing
-per draft; a bonus without a locked data source.
+Setting a margin of your own; pricing from a floor, a rival or a human
+hour rate; cutting the multiplier to win; pricing per draft; a bonus
+without a locked data source.
 
 ## Effort
 
