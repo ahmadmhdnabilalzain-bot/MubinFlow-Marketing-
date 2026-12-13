@@ -413,7 +413,8 @@
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: required parameters for recommended GA4 events
+- supports: required parameters for recommended GA4 events; the list of
+  recommended event names (read again 2026-12-13)
 ## S61
 - title: Minimize duplicate key events with transaction IDs
 - publisher: Google Analytics Help

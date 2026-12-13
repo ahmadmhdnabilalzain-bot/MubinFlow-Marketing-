@@ -118,6 +118,9 @@ Task words, then file (client words first; open every file named):
   conflict": [Our fee](#our-fee), then the
   [contract checklist](checklists/agency-vendor-contract.md) note on
   our own fee.
+  Worked: [dental fee case](worked/dental-clinic-fee-case.md).
+- "what do we test first", "how long do we run it": [default test plan](
+  frameworks/testing-roadmap.md).
 - "minimum conversions", "how many conversions does Google need",
   "learning phase": [automation governance](
   frameworks/automation-governance.md): a start condition and an

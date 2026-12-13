@@ -71,6 +71,13 @@ x-height impression at the sizes you set.
 
 ## Numerals
 
+**Short answer for "the price jumps to the wrong end":** digits are
+class EN or AN (weak numbers), the plus is ES and currency or percent
+signs are ET; only a strong letter fixes its own side. Name the
+class, wrap the number in its own left-to-right isolate, give the
+phone number an explicit `tel:` link. Detail in "Why a number run
+behaves differently" below.
+
 - Three digit sets exist: European 0 to 9, Arabic-Indic ٠ to ٩ and
   Eastern Arabic-Indic ۰ to ۹ (Iran) [S20].
 - A UAE Government Media Office guideline page says to use Western

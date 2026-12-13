@@ -50,6 +50,9 @@ then the lines it points to, not a cut of the first bytes.
   people", "clicks up but sales down", "run it again", "pool the two runs",
   "better on every device but worse overall": [reading-test-data.md](
   reading-test-data.md).
+- "What do we track", "event list", "recommended events", "tag plan":
+  [ga4-recommended-events.md](ga4-recommended-events.md), then
+  [event-taxonomy.md](event-taxonomy.md).
 - "The numbers do not match", "which report is right", "the total is
   less than the sum of the parts": [reconciling-reports.md](
   reconciling-reports.md).
@@ -160,6 +163,8 @@ partial period). Estimates carry a range. Modelled values are labelled.
   campaign, ad set, ad, creative file or email.
 - [Event taxonomy](event-taxonomy.md): read when specifying or auditing
   events, parameters or what counts as a conversion.
+- [GA4 recommended events](ga4-recommended-events.md): read for the
+  recommended event names by journey stage, before an event list.
 - [Tracking stack](tracking-stack.md): read when setting up a tag
   manager, analytics, pixels, enhanced conversions, call or chat tracking
   or offline import.
