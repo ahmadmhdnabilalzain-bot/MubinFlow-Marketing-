@@ -391,3 +391,17 @@ figures stay from S17 and S18.
 - tier: P
 - supports: bayati as the principal maqam of its family; its scale
   built from Jins Bayati then Nahawand or Rast on the fourth degree
+
+## S38
+- title: Relative timing of sound and vision for broadcasting
+  (Recommendation ITU-R BT.1359-1)
+- publisher: ITU Radiocommunication Sector
+- url: https://www.itu.int/rec/R-REC-BT.1359/en
+- published: 1998-11
+- retrieved: 2026-12-13
+- tier: P
+- supports: detectability thresholds about +45 ms to -125 ms
+  (positive: sound advanced) and acceptability about +90 ms to -185 ms;
+  the recommended zone +25 ms to -100 ms. Read from the search
+  excerpts of the recommendation's text; the full PDF was not opened
+  [unverified until read in full]

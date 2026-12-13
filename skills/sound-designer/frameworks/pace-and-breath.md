@@ -40,7 +40,8 @@ it sits on, never a word count.
    (0.2 to 0.5 s); a voice at frame 0 sounds clipped, a voice after
    1 s loses the hook. [judgment]
 2. Key words land on a visible change (a pour, a reveal) within 3
-   frames; the sound a frame late reads as sync, a frame early as error.
+   frames, on the first frame of visible contact; the sound is noticed
+   early at a shorter offset than late (window: beat-grid file).
 3. Last word ends 0.4 s or more before the final frame where an end
    card follows; music tail carries the rest.
 4. Keep the voice off the last 0.5 s of a held silence you designed.

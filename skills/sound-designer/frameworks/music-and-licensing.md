@@ -73,6 +73,18 @@ A written question to the collecting bodies and the per-platform
 commercial-library check are in
 [music clearance request](../playbooks/music-clearance-request.md).
 
+## Licence tier for a spot that airs
+
+The licence tier is the media a licence covers: online only,
+broadcast, or all media. Ask for it by name, with the territory (the
+UAE), the term, and whether both the
+sync right and the master right are covered. A library licence for
+"online" does not cover a TV spot; "all media includes TV" is a claim
+to get in writing. Hold the TV master until the tier is written; make
+a voice-and-effects master at the same time. A music cue sheet goes
+with the spot. Steps and an example:
+[music clearance request](../playbooks/music-clearance-request.md).
+
 ## Choosing
 
 1. Ask what the film is for (feed, paid social, broadcast, in store).

@@ -8,12 +8,18 @@ reads a grid from a file in `src/audio.ts`. The research note
 
 ## Time in frames
 
-- At 30 fps one frame is 33.3 ms. Sound a frame late reads as in sync;
-  a peak a frame early reads as a fault. So the sync point is the
-  peak (the transient), and it sits within 1 frame of the event, never
-  before it. A hit's onset may start 1 to 2 frames early (the engine's
-  default is 1.5) only so that its peak lands on the event: the onset
-  leads, the peak does not. [judgment]
+- At 30 fps one frame is 33.3 ms. The sync point is the peak (the
+  transient), and it lands on the first frame of visible contact: the
+  first frame the change can be seen, never the last blurred frame.
+  A hit's onset may start 1 to 2 frames early (the engine's default
+  is 1.5) only so that its peak lands on that frame. [judgment]
+- Sound early is noticed at a shorter offset than sound late: about
+  45 ms early against 125 ms late for detectability, and a narrower
+  recommended zone of +25 ms to -100 ms [S38]. Convert both to frames
+  at the film's rate with `scripts/sync-window.mjs <fps>` and write
+  the window on the cue row. Aim for the contact frame; the late
+  allowance is not a target. Method:
+  [effects to picture](../playbooks/effects-to-picture.md).
 - A beat falls at `round(n x 60 x fps / bpm + offset)` computed from
   the exact time, so rounding never accumulates: at any tempo from 60
   to 180 and 24, 25, 30 or 60 fps the error of every beat is at most

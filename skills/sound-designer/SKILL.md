@@ -61,8 +61,8 @@ checklist passes on evidence; what was not heard is stated.
 
 ## Acting alone
 The owner's automations that name sound: none yet. Until a client is
-given a wider level, anything public, paid or sent waits for the client
-or the owner.
+given a wider level, anything public, paid or sent waits for the
+client's authorised user or the managing director.
 
 - Alone: read, plan, choose from signed assets; mix, measure, hand over.
 - Prepared for release; the client releases (release level, LEDGER
@@ -96,7 +96,9 @@ Playbooks (one per job):
 - [Make the sound-pass](playbooks/make-the-sound-pass.md): read first;
   also for "cut the sound budget" (then Owner terms) and any level
   script ("script to level these", "normalise the clips", "loudness
-  script", "gain to the target").
+  script", "gain to the target"). For a "client loudness note", a
+  "gain", a "peak" or "mono" question read its Peak ledger section,
+  then [levels](frameworks/levels-ducking-and-bands.md).
 - [Dub an Arabic film](playbooks/dub-an-arabic-film.md):
   read when a film needs a second-language voice, or for sign-offs,
   "who signs", "approvals for the dub".
@@ -109,7 +111,9 @@ Playbooks (one per job):
 - [Direct a voice take](playbooks/direct-a-voice-take.md):
   read to prepare speech text and settings.
 - [Spoken Arabic](playbooks/spoken-arabic.md): read when a voice speaks it.
-- [Effects to picture](playbooks/effects-to-picture.md): read to place them.
+- [Effects to picture](playbooks/effects-to-picture.md): read to place
+  them, and for "sync", "hit on a reveal" or "motion blur" (then
+  [beat grid and sync](frameworks/beat-grid-and-sync.md)).
 - [Music for the piece](playbooks/music-for-the-piece.md): read for music.
 - [Work to the beat grid](playbooks/work-to-the-beat-grid.md):
   read when cut to music.
@@ -128,15 +132,20 @@ Playbooks (one per job):
   read before an Arabic voice reaches a market, or for "native
   listener", "Gulf listeners", "test with listeners".
 - [Broadcaster and radio spec intake](playbooks/broadcaster-spec-intake.md):
-  read before any station, platform or venue master.
+  read before any station, platform or venue master, and for "LED
+  wall", "venue screen", "frame rate" or "conform" (then
+  [spatial and delivery formats](frameworks/spatial-and-delivery-formats.md)).
 - [Foley and ADR request](playbooks/foley-and-adr-request.md):
   read when a sound must be recorded by a performer.
 - [Repair dialogue](playbooks/repair-dialogue.md):
   read when a recording has clip, hum, noise or mouth noise.
 - [Music clearance request](playbooks/music-clearance-request.md):
-  read before music in paid, broadcast or venue use.
+  read before music in paid, broadcast or venue use, and for "cue
+  sheet", "TV spot" or "licence tier" (then
+  [music and licensing](frameworks/music-and-licensing.md)).
 - [Client feedback repair](playbooks/client-feedback-repair.md):
-  read when a client says the sound is wrong.
+  read when a client says the sound is wrong, or sends points after
+  delivery: "Classify every point" first.
 - [Cinema trailer sound](playbooks/cinema-trailer-sound.md):
   read for a trailer or film that plays in a cinema.
 - [Live failure incident](playbooks/live-failure-incident.md):
@@ -183,6 +192,8 @@ Templates, checklists, examples:
   read for a cinema cue sheet by frame.
 - [Live failure example](examples/live-failure-incident-example.md):
   read for an incident plan with gain arithmetic.
+- [Peak ledger example](examples/peak-ledger-showroom.md):
+  read for a client gain note worked on a table of three spots.
 - [Worked decisions](examples/worked-decisions.md): read for judgement calls.
 
 Role files:

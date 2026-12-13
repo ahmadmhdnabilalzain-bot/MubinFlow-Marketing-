@@ -83,9 +83,10 @@ from frame 0, unless the picture leads (see exceptions).
 ## The hit and dropout palette
 
 - **Hit:** one designed sound whose onset lands 1 to 2 frames before
-  the picture event so that its peak lands on the event: a peak a
-  frame early reads as a fault, a frame late as in sync. At 24 fps,
-  2 frames = 83 ms.
+  the picture event so that its peak lands on the first frame of
+  visible contact. Sound early is noticed at a shorter offset (about
+  45 ms) than late (about 125 ms) [S38]; aim for the contact frame. At
+  24 fps, 2 frames = 83 ms.
 - **Riser:** ends on the cut frame itself; its last 4 frames are
   silent in the tail so the hit that follows is not masked.
 - **Whoosh:** peaks in the middle of the join between two shots,
