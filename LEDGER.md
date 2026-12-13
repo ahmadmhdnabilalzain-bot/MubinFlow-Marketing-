@@ -3840,3 +3840,15 @@ The owner's words are in
   earlier only for a decision that is theirs (CLAUDE.md "The owner")
   or a blocker only they can clear. The 5-minute worker checks go on,
   silently. Progress is kept in `HANDOVER.md`.
+
+### 4fp. Exam 2 waits for every exam 1 fix, merged (owner, 2026-12-13)
+
+- **Owner**: "Dont start exam 2 unless all issues related to exam 1
+  are fixed and merged."
+- **Means**: no agent sits exam 2 until every exam 1 issue is closed:
+  all fix units of both waves, and the fixes for the gaps the exam 1
+  practical and panel find, are merged into `main`, and the exam 1
+  re-sit on new questions passes (4fd). Read as the sitting, not the
+  writing: the Opus writers keep writing the papers now, because
+  they never see the packs or the fixes (4fm, 4fn). Exam 3 follows
+  exam 2 as before (4fj).

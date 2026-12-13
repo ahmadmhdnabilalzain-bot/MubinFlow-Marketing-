@@ -208,7 +208,8 @@ fix units; Sonnet sub-sessions build the fixes in parallel.
   packs. Fix builds take free slots first: they are the critical
   path. Lead's call: exams 2 and 3 are marked by Opus, because the
   Sonnet markers of exam 1 were measured lenient (17% of sampled 3s
-  were a 2). The sitting order is unchanged.
+  were a 2). The sitting order is unchanged: no agent sits exam 2 until every
+  exam 1 fix is merged into `main` and the exam 1 re-sit passes (4fp).
 - The "native Gulf Arabic reviewer" open point below is closed: 4cx
   and 4er rule out a native speaker and a person in the loop; those
   two agents' dialect marks are flagged as less certain.
