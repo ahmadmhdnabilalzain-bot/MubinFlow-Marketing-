@@ -72,8 +72,8 @@ announced (`packages/queue/src/budget.ts`).
    word, no secret. A field that names content is dropped by the log
    code, so a rule message never quotes a client's text.
 6. **Change one rule at a time**, and say why in the change log. A rule
-   that changes a limit or a release level goes to the owner (decision
-   on money) before it runs.
+   that changes a limit or a release level goes to the Managing Director
+   (agency money and policy) before it runs.
 7. **Review monthly.** Count alerts raised, acted on and ignored. A rule
    with no action in two months is loosened or removed; a day that went
    wrong with no alert gets a new rule.
@@ -104,8 +104,8 @@ hand.
 - Alerts every day on one rule: the number is wrong or the cause is
   real and unfixed. Fix the cause first; widen the number last.
 - Two rules fire for one cause: keep the one nearer the symptom.
-- A send keeps failing: the notifier is the incident. Tell the owner
-  of the notifier; do not send the same alert by hand a third time.
+- A send keeps failing: the notifier is the incident. Tell the person
+  who runs the notifier; do not send the same alert by hand a third time.
 
 ## Limits
 

@@ -71,8 +71,9 @@ account.
 
 **Data incident:** contain, record who and what data, and escalate
 at once to the Managing Director. Decisions on notifying people or
-authorities belong to the owner with counsel, using the
-applicable law (see uae.md). Operations does not decide. Rotate any
+authorities are settled by the Managing Director, using the applicable
+law (see uae.md); the client's authorised user gives the client's
+consent. Operations does not decide. Rotate any
 exposed credentials, review access logs, and check connected
 automations.
 

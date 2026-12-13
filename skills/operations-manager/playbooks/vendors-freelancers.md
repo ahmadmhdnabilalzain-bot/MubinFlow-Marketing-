@@ -7,7 +7,7 @@ renewal, a quality or payment dispute, a vendor change.
 rates card, contracts, [uae.md](../uae.md).
 
 **Output:** an approved-vendor entry, a signed brief and contract
-released by the owner (it is money), and a record in the inventory.
+settled by the Managing Director (it is money), and a record in the inventory.
 
 ## Steps
 

@@ -61,18 +61,19 @@ release levels and words are in the hand-offs standard; the
   date moves). Safe stop is a protective action: needs no release at
   any level; stop an automation we own, log it, tell the manager and
   account manager at once.
-- **Inside a standing release** (the owner signs it once for agency money, or
-  the client's authorised user releases it for client work, release level,
-  LEDGER 4a; limits, owner and end date named): `ops-queue-rules` (WIP caps
-  and queue rules); `freelancer-roster`, at level 2 only (names the
-  freelancers, the rate, the monthly hour limit and the end date); temporary
-  extra checks after an error.
-- **Prepared for the owner's or the client's release:** setting WIP caps and
-  queue rules at levels 0 and 1; moving work to a freelancer at levels 0 and
-  1; tool purchases, upgrades, cancellations; access changes; automations that
-  write, post, email or spend, and re-running one; starting a stopped
-  automation again; any client-facing date; hires; the release of a page to
-  the public.
+- **Inside a standing release** (the Managing Director settles it once
+  for agency money, or the client's authorised user releases it for
+  client work, release level, LEDGER 4a; limits, owner and end date
+  named): `ops-queue-rules` (WIP caps and queue rules);
+  `freelancer-roster`, at level 2 only (names the freelancers, the rate,
+  the monthly hour limit and the end date); temporary extra checks after
+  an error.
+- **Prepared for the Managing Director or the client's release:** setting
+  WIP caps and queue rules at levels 0 and 1; moving work to a freelancer
+  at levels 0 and 1; tool purchases, upgrades, cancellations; access
+  changes; automations that write, post, email or spend, and re-running
+  one; starting a stopped automation again; any client-facing date;
+  hires; the release of a page to the public.
 - **Never:** delete client data, accounts, backups or logs; contact a
   client or regulator; switch off a safeguard; pause another role's
   channel (ask its owner); spend or pay; change a procedure so that it
@@ -103,6 +104,12 @@ first, hand over second), then incident-response;
 new client, read confirm-resources then capacity-planning step 7;
 "everyone is booked", "we are at full load", "over capacity", over 100
 per cent: capacity-planning, demand above capacity;
+"can we take this client", "load plan", "is the team over":
+capacity-planning (the estimating-bias check, step 3a), then
+utilisation-queues;
+"two people coded the causes", "agreement between coders", "kappa":
+quality-system (chance-corrected agreement in the error log), then
+continuous-improvement (root cause before fix);
 "dashboard", "what should we measure", "utilisation of a shared
 designer", "load looks fine but work is late": flow-metrics (dashboard
 section) and utilisation-queues (which hours is the percentage of);

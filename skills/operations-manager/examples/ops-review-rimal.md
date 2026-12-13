@@ -166,5 +166,5 @@ first review of the line.
 | To | What they do next | By |
 |----|-------------------|----|
 | `project-manager` | Apply the WIP cap; use the load table | 2026-12-07 |
-| `managing-director` | Sign off; prepare open items for the owner |
+| `managing-director` | Sign off; open items for the managing director |
 2026-12-07 |

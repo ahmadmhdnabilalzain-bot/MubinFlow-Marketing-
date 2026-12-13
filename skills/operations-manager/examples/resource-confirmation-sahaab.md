@@ -103,4 +103,4 @@ Access grants:
 |----|-------------------|----|
 | `project-manager` | Build the plan from People to Start date | 2026-12-22 |
 | `account-manager` | Tell Dr Reem and Faisal the start date | 2026-12-18 |
-| `managing-director` | Read; prepare open items for the owner | 2026-12-18 |
+| `managing-director` | Read; settle the open items | 2026-12-18 |
