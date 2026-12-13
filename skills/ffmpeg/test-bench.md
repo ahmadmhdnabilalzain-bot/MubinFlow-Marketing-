@@ -16,7 +16,7 @@ marked `[not in this build]` with the source that documents it.
 
 `in.mp4`: 10 s, 1920x1080, 25 fps, `testsrc2` picture with a counter
 burnt in and a 440 Hz `sine` tone, H.264 with a keyframe every 2 s
-and AAC stereo at 48 kHz. `a.mp4` and `b.mp4`: 5 s each of the same
+and AAC at 48 kHz, the tone copied to both stereo channels. `a.mp4` and `b.mp4`: 5 s each of the same
 shape with a different pattern, for joins. `logo.png`: a 200x80
 translucent red rectangle. Everything below builds from nothing.
 
@@ -24,15 +24,15 @@ translucent red rectangle. Everything below builds from nothing.
 ffmpeg -f lavfi -i testsrc2=size=1920x1080:rate=25:duration=10 \
   -f lavfi -i sine=frequency=440:sample_rate=48000:duration=10 \
   -c:v libx264 -preset veryfast -g 50 -keyint_min 50 -pix_fmt yuv420p \
-  -c:a aac -b:a 128k -shortest in.mp4
+  -ac 2 -c:a aac -b:a 128k -shortest in.mp4
 ffmpeg -f lavfi -i testsrc2=size=1920x1080:rate=25:duration=5 \
   -f lavfi -i sine=frequency=330:sample_rate=48000:duration=5 \
   -c:v libx264 -preset veryfast -g 50 -pix_fmt yuv420p \
-  -c:a aac -b:a 128k -shortest a.mp4
+  -ac 2 -c:a aac -b:a 128k -shortest a.mp4
 ffmpeg -f lavfi -i smptebars=size=1920x1080:rate=25:duration=5 \
   -f lavfi -i sine=frequency=550:sample_rate=48000:duration=5 \
   -c:v libx264 -preset veryfast -g 50 -pix_fmt yuv420p \
-  -c:a aac -b:a 128k -shortest b.mp4
+  -ac 2 -c:a aac -b:a 128k -shortest b.mp4
 ffmpeg -f lavfi -i color=c=red@0.7:s=200x80:d=1,format=rgba \
   -frames:v 1 logo.png
 ```
