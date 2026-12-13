@@ -9,3 +9,13 @@ Open the one nearest the task.
 - [Sidra Academy](mirsal-sidra-heights.md): read for a long-lag launch
 - [Rakan](rakan-small-budget.md): read for a tiny budget
 - [Tamkeen](tamkeen-bilingual-institute.md): read for Arabic and English
+
+Meta builds, setting by setting, one per business type (each shows the
+non-expert's version beside it):
+
+- [Cafe](meta-build-cafe.md): WhatsApp chat
+- [Salon](meta-build-salon.md): booking link
+- [Clinic](meta-build-clinic.md): WhatsApp chat, approved
+- [Shop](meta-build-shop.md): website, deeper event
+- [Gym](meta-build-gym.md): Instagram profile
+- [Home services](meta-build-home-services.md): chat

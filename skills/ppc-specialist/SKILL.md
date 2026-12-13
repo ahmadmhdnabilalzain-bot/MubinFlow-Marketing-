@@ -128,6 +128,7 @@ Playbooks:
 - [AI Max](playbooks/ai-max-and-search-automation.md): read before AI Max
 - [PMax and Shopping](playbooks/pmax-shopping.md): read for products or PMax
 - [Demand Gen and YouTube](playbooks/demand-gen-youtube.md): read for video
+- [Meta campaigns build](playbooks/meta-campaign-build.md): read first
 - [Meta build](playbooks/meta.md): read to build Facebook and Instagram
 - [Meta Andromeda](playbooks/meta-andromeda.md): read for Meta creative
 - [Meta account setup](playbooks/meta-account-setup.md): read before Meta
@@ -211,8 +212,7 @@ Frameworks:
   judge, scale or test Smart Bidding, PMax or Demand Gen
 - [Geo test design](frameworks/geo-test-design.md): read to size and date a
   geography test
-- [Break-even share](frameworks/break-even-incremental-share.md): read
-  before a test
+- [Break-even share](frameworks/break-even-incremental-share.md): a test
 - [Bilingual tests, KHDA](frameworks/bilingual-tests-and-khda.md): read
   for Arabic and English tests
 - [Claim words](frameworks/claim-words.md): read before any claim line

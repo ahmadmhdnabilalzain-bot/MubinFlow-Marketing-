@@ -1,0 +1,48 @@
+# Meta build example: Nour Salon and Spa, ladies' salon
+
+Verified: 2026-12-13
+
+Fictional women-only salon in Sharjah. Goal: first-visit bookings. Budget AED
+4,500 a month, AED 150 a day. Target AED 20 per booking-page start; break-even
+AED 35.
+
+Destination: booking link (the salon's booking page, chosen at intake)
+
+Figures are invented for teaching (a fictional client), not
+benchmarks. Method: [build playbook](../../playbooks/meta-campaign-build.md).
+
+## Every setting chosen
+
+- Objective: Leads, event: booking started (deep enough, 150 x 7 / 20 = 52 a
+  week).
+- Structure: 1 campaign, 1 ad set (one budget funds learning).
+- Bid: highest volume (no cost goal yet).
+- Audience: Advantage+, suggestion: past clients and engagers (hint, not wall).
+- Exclusions: clients booked in 60 days, staff (acquisition).
+- Location: radius 8 km from the salon, Sharjah districts (catchment 7 km).
+- Gender: women as a suggestion only [S176] (the ads and photos speak to
+  women; a hard limit is not needed).
+- Age: 18+ (65 max is fixed) [S176] (open).
+- Language: open; Arabic first, English second ad (bilingual).
+- Placements: Advantage+; 9:16 transformation reel, 4:5 (3 ratios).
+- Pixel: pixel and Conversions API on the booking page (event once [S12]).
+- UTM: campaign name = utm_campaign (site analytics).
+- Special category: none (a beauty offer is not one).
+
+Checker: no flags. Do not touch the
+settings for 7 days; refresh creative in week 3
+([frequency](../../frameworks/frequency-placements.md)).
+
+## The non-expert's version
+
+Women 25 to 45, interests "beauty", "hair", a 3 km radius, manual
+placements (feed and Stories) with one 1:1 image, goal "landing page
+views", no pixel on the booking page.
+
+- Radius cuts the 7 km catchment: half the neighbourhoods are unreached.
+- Landing page views are not bookings; nothing is counted.
+- No pixel, so the system never learns who books.
+
+Cost to the client: AED 4,500 buys visits that cannot be tied to a
+single booking; the salon finds out in week 4. The expert build
+counts bookings from day 1 and keeps the 50-a-week target in view.

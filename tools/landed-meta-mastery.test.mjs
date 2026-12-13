@@ -5,13 +5,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { checkBuild } from '../skills/ppc-specialist/scripts/check-meta-build.mjs';
+import { checkBuild }
+  from '../skills/ppc-specialist/scripts/check-meta-build.mjs';
 
 const PACK = 'skills/ppc-specialist';
 const read = (p) => fs.readFileSync(path.join(PACK, p), 'utf8');
 const PLAYBOOK = 'playbooks/meta-campaign-build.md';
 const EXAMPLES = ['cafe', 'salon', 'clinic', 'shop', 'gym', 'home-services']
-  .map((n) => `examples/meta-build-${n}.md`);
+  .map((n) => `library/examples/meta-build-${n}.md`);
 const DESTINATIONS = ['WhatsApp chat', 'booking link', 'website',
   'Instagram profile'];
 const NEW_FILES = [PLAYBOOK, ...EXAMPLES];
@@ -73,7 +74,7 @@ const weak = (patch) => {
     client: { sector: 'salon', catchmentKm: 4, customerListSize: 300 },
     campaignType: 'acquisition', objective: 'Leads',
     destination: 'booking_link',
-    budget: { daily: 90, targetCost: 15, bid: 'highest_volume' },
+    budget: { daily: 120, targetCost: 15, bid: 'highest_volume' },
     assumptions: { cpm: 16 },
     audience: { type: 'advantage_plus', ageMin: 18, ageMax: 65,
       genders: ['all'], languages: ['ar', 'en'], estimatedSize: 300000,

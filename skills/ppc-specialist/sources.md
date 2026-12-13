@@ -1387,6 +1387,71 @@
 - tier: P
 - supports: pixel install through a tag manager
 
+## S176
+- title: Advantage+ audience (developer documentation)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/targeting-expansion/advantage-audience
+- published: 2026-06-26
+- retrieved: 2026-12-13
+- tier: P
+- supports: location, minimum age, language and exclusions stay fixed; age max
+  fixed at 65; gender is a suggestion
+## S177
+- title: Special Ad Categories (developer documentation)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/special-ad-category
+- published: 2026-05-21
+- retrieved: 2026-12-13
+- tier: P
+- supports: categories housing, employment, financial products and services; a
+  category must be chosen; lookalikes removed
+## S178
+- title: Get Started with Advantage+ Creative (developer documentation)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/creative/advantage-creative/get-started
+- published: 2026-06-28
+- retrieved: 2026-12-13
+- tier: P
+- supports: each creative enhancement is opted in or out one by one; names of
+  the features
+## S179
+- title: Basic targeting (developer documentation)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/basic-targeting
+- published: 2026-07-28
+- retrieved: 2026-12-13
+- tier: P
+- supports: location types home and recent only; custom location radius 1 to
+  80 km
+## S180
+- title: About Advantage+ placements
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/196554084569964
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Leads, App promotion and Sales default to Advantage+ placements;
+  Awareness, Traffic and Engagement keep manual choice; 11.7% lower
+  CPA claim
+## S181
+- title: What's new in placement settings in Meta Ads Manager
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/1546753450586085
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: asset customisation, placement value rules and account-level
+  exclusions replace ad set placement controls
+## S182
+- title: About the Advantage+ campaign experience
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/1292656978738967
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Advantage+ set-up applies to Sales, App promotion and Leads;
+  manual features remain
+
 ## S300
 - title: Investigate report discrepancies
 - publisher: Google Ad Manager Help
