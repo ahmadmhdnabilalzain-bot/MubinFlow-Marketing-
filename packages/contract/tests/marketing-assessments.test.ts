@@ -68,16 +68,17 @@ describe("agency-recommendation", () => {
     expect(r.success ? [] : r.error.issues).toEqual([]);
   });
   it("refuses pieces in a tier that holds no publishing action", () => {
-    expect(at("body.tiers.0.plan", [{ platform: "instagram",
-      kind: "image", presents: "picture-post", priceEach: "8.03",
-      perWeek: 1, reason: "A picture a week." }]))
+    expect(at("body.tiers.0.holds", ["a1", "a2"]))
       .toBe("body.tiers.0.plan");
   });
   it("refuses an empty plan where a publishing action is held", () => {
     expect(at("body.tiers.1.plan", [])).toBe("body.tiers.1.plan");
   });
   it("wants a line on what the sum buys where no piece is named", () => {
-    expect(at("body.tiers.0.sumBuys", undefined))
+    const v = structuredClone(rec);
+    v.body.tiers[0].holds = ["a1", "a2"];
+    v.body.tiers[0].plan = [];
+    expect(firstIssuePath(MarketingAgencyRecommendation, v))
       .toBe("body.tiers.0.sumBuys");
   });
   it("refuses a plan line with no reason or a piece named twice", () => {
@@ -90,8 +91,8 @@ describe("agency-recommendation", () => {
   it("ties what a client reads to how the piece is made", () => {
     expect(at("body.tiers.1.plan.0.kind", "carousel"))
       .toBe("body.tiers.1.plan.0.kind");
-    expect(at("body.tiers.1.plan.1.lengthSeconds", undefined))
-      .toBe("body.tiers.1.plan.1.lengthSeconds");
+    expect(at("body.tiers.1.plan.2.lengthSeconds", undefined))
+      .toBe("body.tiers.1.plan.2.lengthSeconds");
     expect(at("body.tiers.1.plan.0.lengthSeconds", 15))
       .toBe("body.tiers.1.plan.0.lengthSeconds");
   });
@@ -157,5 +158,55 @@ describe("agency-recommendation", () => {
     expect(at("envelope.clientApproval", { name: "Layla", role: "founder",
       date: "2026-12-13", proof: "Looks fine" }))
       .toBe("envelope.clientApproval.proof");
+  });
+});
+
+describe("the proposal, the platforms and the variety", () => {
+  const bad = (f: (b: any) => void) => {
+    const v = structuredClone(rec);
+    f(v.body);
+    const r = MarketingAgencyRecommendation.safeParse(v);
+    return r.success ? "" : r.error.issues.map((i) => i.path.join("."))
+      .join(" ");
+  };
+  const long = Array(120).fill("word").join(" ");
+  it("refuses an audit-length proposal and a long option", () => {
+    expect(bad((b) => { b.proposal.opportunity = `${long} ${long} `
+      + `${long} ${long}`; })).toContain("body.proposal");
+    expect(bad((b) => { b.proposal.options[1].pitch = long; }))
+      .toContain("body.proposal.options.1.pitch");
+  });
+  it("wants all eight platforms weighed once", () => {
+    expect(bad((b) => { b.platforms.pop(); })).toContain("body.platforms");
+  });
+  it("refuses a two-platform largest option", () => {
+    expect(bad((b) => { b.tiers[2].plan = b.tiers[2].plan.filter(
+      (p: any) => ["instagram", "tiktok"].includes(p.platform)); }))
+      .toContain("body.tiers.2.plan");
+  });
+  it("refuses a plan on a platform that is out", () => {
+    expect(bad((b) => { b.platforms[1].verdict = "out"; }))
+      .toContain("body.tiers.1.plan");
+  });
+  it("refuses an option without stories, unless it says why", () => {
+    const noStory = (b: any) => { b.tiers[0].plan = b.tiers[0].plan
+      .filter((p: any) => p.kind !== "story"); };
+    expect(bad(noStory)).toContain("body.tiers.0.leftOut");
+    expect(bad((b) => { noStory(b); b.tiers[0].leftOut = [{
+      kind: "story", why: "The sum is too small for a daily story." }];
+    })).toBe("");
+  });
+  it("refuses an option that is one kind repeated", () => {
+    expect(bad((b) => { b.tiers[0].plan = b.tiers[0].plan.filter(
+      (p: any) => p.kind === "short-video"); }))
+      .toContain("body.tiers.0.plan");
+  });
+  it("refuses a larger option that holds fewer of a kind", () => {
+    expect(bad((b) => { b.tiers[1].plan[3].perWeek = 1; }))
+      .toContain("body.tiers.1.plan");
+  });
+  it("shows target rows, never an empty table", () => {
+    expect(bad((b) => { b.tiers[0].targets = []; }))
+      .toContain("body.tiers.0.targets");
   });
 });

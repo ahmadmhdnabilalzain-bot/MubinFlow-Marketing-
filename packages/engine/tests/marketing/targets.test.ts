@@ -95,7 +95,7 @@ describe("projection: arithmetic with its inputs", () => {
   it("says 'no reading yet' for a baseline not read", () => {
     const p = projectTargets(tier(2, 1, 0, { baselines: {} }));
     expect(p.rows[0]?.baseline).toEqual({
-      noReading: "no reading yet: the first reading is the baseline" });
+      noReading: "set after your first two weeks of counted figures" });
   });
 });
 
@@ -149,7 +149,7 @@ describe("standing on day 14", () => {
   });
   it("judges nothing without a baseline or a usable reading", () => {
     const none = { ...row, baseline: { noReading:
-      "no reading yet: the first reading is the baseline" as const } };
+      "set after your first two weeks of counted figures" as const } };
     expect(targetStanding(none, 14, 6700).state).toBe("not-judged");
     expect(targetStanding(row, -1, 6700).state).toBe("not-judged");
     expect(targetStanding(row, 14, Number.NaN).state).toBe("not-judged");
