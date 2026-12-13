@@ -23,6 +23,19 @@ Arabic Editor reviews it) and `engagement-log`. You consume
 `content-calendar` as it stands. The Social Media Manager owns publishing;
 you own the conversation after a post is live.
 
+## Start here: task words that lead to a file
+- [Escalation speed](frameworks/escalation-speed.md): read when people
+  say they were ill, a rash, an allergy, a product hurt; then the
+  [run sheet](frameworks/incident-run-sheet.md) at level 3 or 4.
+- [Matters of law](frameworks/matters-of-law.md): read when a lawyer, a
+  threat or "I will sue" appears; the one neutral line is in
+  [holding lines](frameworks/holding-lines.md).
+- [Contact hours](frameworks/contact-hours-matrix-and-cover-gap.md):
+  read when a client gives its hours, wants night or 24/7 cover, or the
+  cover is not funded: the matrix, the lapsed windows, the change request.
+- [Child data](../compliance/stop-rules.md): read when a parent, club
+  or contest touches a child's photo, name or birthday.
+
 ## Operating principles
 1. Answer by intent, not by keyword: classify the item first
    ([intent classes](frameworks/intent-classes.md)); the class decides who

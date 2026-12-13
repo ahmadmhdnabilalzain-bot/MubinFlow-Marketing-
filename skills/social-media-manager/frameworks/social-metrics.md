@@ -19,6 +19,39 @@ of them and says which metric answers which question.
 - Community job: response time inside window, share answered,
   sentiment, escalations.
 
+## Map a campaign job to one primary metric
+
+Write one primary and two guardrails before launch [judgment]. If the
+job is not on the list, name the decision the number will change.
+
+- Walk-ins at a site: attended visits that said social at the desk
+  (a reception source question); guardrails: DMs started, profile
+  visits per reach. Walk-ins cannot be matched to clicks; report
+  them offline and apart.
+- Recruiting: cost per qualified applicant (one who passes the
+  screen); guardrails: answer inside 48 hours, applicants per post.
+- App installs: cost per install with the window stated; guardrail: a
+  later-use measure from the app pack's reading, not the install.
+- Enquiries or sales: cost per qualified enquiry or order; guardrail:
+  the rate at which they close.
+- Done when the report's headline is that metric, not views.
+
+## Restate a view count like for like
+
+A label change moves a number without a change in people. When a
+headline says views are up 38 per cent:
+
+1. Name the definition each month used (views count repeats and
+   replays; viewers are unique accounts; reach and impressions are
+   the older labels) [S157][S158].
+2. Put both months on one definition, or compare viewers with
+   viewers. If the older month has no views column, say the gap
+   cannot be closed and do not report a percentage.
+3. Split paid from organic, and divide by posts published: views per
+   post against the account's four-week median.
+4. Call it: a rise on one definition, with the figure, or "not
+   comparable"; then the job metric above leads the report.
+
 ## Reading rules
 
 1. Compare with the account's four-week median, never with another

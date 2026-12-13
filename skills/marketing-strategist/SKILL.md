@@ -86,12 +86,28 @@ The client's switch sets the level (1 by default, 2 when off).
 - No tracking or baseline: agree a measurement-first month with the
   Marketing Analyst before targets.
 
+## Start here: task words that lead to a file
+- [Decide under uncertainty](frameworks/decide-under-uncertainty.md): read
+  when a client asks is it worth it, what are the odds, how sure are we,
+  or why a past strategy failed.
+- [Forecast and peak budget](frameworks/forecast-peak-budget.md): read
+  when a forecast meets Ramadan or a sale, a client wants a cut, a year
+  is split across peaks, a discount is proposed, or someone quotes an
+  average cost per customer.
+- [Thin evidence](frameworks/read-the-evidence-and-keep-promises.md):
+  read when a share of voice, a CRM profile, a plan that breaks its own
+  rule, or an unfunded duty phone is on the table.
+- [Competitor watch](playbooks/competitor-watch.md): read when asked what
+  changed at a competitor, a rival's price moved, how big a move needs
+  an alert, or a client wants to pose as a customer to a rival.
+
 ## Router
 Playbooks, one per job:
 - [Situation](playbooks/situation-analysis.md): read to start.
 - [Audience](playbooks/audience-segmentation.md): read to define targets.
 - [Competitors](playbooks/competitor-analysis.md): read to map rivals.
-- [Competitor watch](playbooks/competitor-watch.md): read each month.
+- [Competitor watch](playbooks/competitor-watch.md): read each month and
+  for an alert, thresholds and pretext.
 - [Positioning](playbooks/positioning-messaging.md): read to write messages.
 - [KPI tree](playbooks/objectives-kpi-tree.md): read to set targets.
 - [Channels](playbooks/journey-channel-plan.md): read to plan channels.

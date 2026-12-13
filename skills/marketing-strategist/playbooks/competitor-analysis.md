@@ -54,9 +54,9 @@ review pages, rivals' sites and price lists. Tools: see [tools](../tools.md).
    Done when five rivals each show the ranking numbers and a verified
    account address, or the shortfall is stated.
 2. **Map the offer.** For each rival record what is sold, price or price
-   signal, guarantee, booking route, hours and speed to respond. Phone
-   or message two of them as a customer only after the client agrees
-   and the client releases the outreach (LEDGER 4a). Done
+   signal, guarantee, booking route, hours and speed to respond. Never
+   phone or message a rival under a false role (customer, caterer,
+   jobseeker); see [pretext](competitor-watch.md). Done
    when a side-by-side offer table exists with the client in it.
 3. **Map positioning.** Read each home page, top ads and bio. Write the
    promise in one sentence each, then place them on two axes chosen from
@@ -137,4 +137,5 @@ them. Nothing is copied: ideas are restated in new words.
 
 ## Effort
 
-One day with tools. Add half a day for mystery shopping.
+One day with tools. Add half a day for mystery shopping of the
+client's own sites.
