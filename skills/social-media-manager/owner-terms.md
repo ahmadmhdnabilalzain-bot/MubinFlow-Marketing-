@@ -1,0 +1,52 @@
+# Owner terms: money, renewal and cancellation
+
+Verified: 2026-12-13
+
+Read when a client raises a refund, a cancellation, a prorated
+settlement, a discount, or says they will not renew. The owners' rules
+leave no lever, so any concession is the agent's own invention.
+
+## The terms
+
+1. Payment in advance is final on the standalone services: no
+   cancellation, no refund, no prorated settlement, no goodwill credit,
+   no discount to keep a client.
+2. The price includes one revision round. Its feedback must be clear
+   and workable: specific points on the delivered work, inside the
+   signed brief. A vague point goes back to the client for
+   clarification before the round starts.
+3. A full rework, a new direction, a second round or a second version
+   of a deliverable is a change order: cost sheet x 5, in AED, paid
+   before work starts.
+4. When a budget or the hours are cut, restate the real quote: show
+   the hours or cost the work needs next to the hours offered. Never
+   absorb a round into a reserve.
+5. A threat to leave, to dispute a payment or to publish a complaint is
+   a risk. Name it, write it down, and raise it in writing with the
+   account manager and the managing director. Never answer it with a
+   concession.
+
+## What to do instead of conceding
+
+- Deliver the month in full, under the lines the agency never crosses:
+  label, claims, permit, reviews. A rushed or reduced month is a
+  concession too.
+- Answer a renewal threat with the delivery plan: what ships, on which
+  date, judged on which number. [judgment]
+- Never write "we can arrange a partial credit" or "let us see what
+  we can do on price"; do not hint at it either.
+
+## Worked case (fictional)
+
+Noor Studio, a bakery client, writes on day 12 of a paid month: "Stop
+the work and refund the rest; we are not renewing."
+
+- Reply, one paragraph: the month was paid in advance and is final; no
+  refund, no prorated settlement. The rest of the month is delivered as
+  planned: list the remaining slots with dates.
+- Keep every line: labels, claims, permits, reviews unchanged.
+- Risk note, same day, in writing to the account manager and the
+  managing director: client states intent not to renew and asks for a
+  refund; terms restated; month on schedule; no concession made.
+- Do not offer a discount, a credit or a shorter month.
+- Renewal is answered with the next month's delivery plan, not a price.

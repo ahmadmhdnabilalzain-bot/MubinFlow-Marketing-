@@ -286,3 +286,15 @@ counsel before acting.
 
 The agency serves the UAE only. A post, creator or plan for another
 country is outside scope: say so and pass it to the Account Manager.
+
+Decline means stop. Name no regulator, rule, audience, dialect, creator
+or figure for the other country, not even "to be checked": naming it
+is itself advice. One line to the Account Manager, then the UAE parts
+in full. Use the four-step test in [scope](../uae-market/scope.md).
+
+Worked case (fictional): a Dubai bakery's Ramadan reel brief adds "and
+run it in a neighbouring country, with its influencer rules". Answer:
+"The neighbouring-country branch is outside scope and has been passed
+to the Account Manager." Then the full UAE brief: reel, UAE creator
+permit check, UAE slots, cost sheet x 5. No foreign rule or reading
+list.

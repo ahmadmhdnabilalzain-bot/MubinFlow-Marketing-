@@ -10,6 +10,15 @@ Run before sending a `video-brief` to the Creative Director.
 - [ ] The first frame would stop a scroll with the sound off; the hook
       is kept by the script and nothing is invented or promised as reach.
 
+## Filled, not described
+
+- [ ] When asked to show the brief, every field holds concrete content
+      for a stated example, never a description of content.
+- [ ] Hook line in words; shot durations add up to the film length;
+      voice-over word count recounted from its lines, with the rate;
+      on-screen text written out; logo position and end-card start time
+      given.
+
 ## The rest
 
 - [ ] One message, stated in one sentence.

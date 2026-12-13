@@ -1,5 +1,8 @@
 # Video brief (`video-brief`)
 
+Model for "fill it, do not describe it": see the rule in the
+[template](../templates/video-brief.md). Every field below is filled.
+
 - Client: Sahaab Skin Clinic (fictional)
 - Version: v2, 2027-02-06
 - Author: `social-media-manager`
