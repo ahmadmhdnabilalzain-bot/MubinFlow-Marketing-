@@ -89,7 +89,7 @@ shows no results or spend for commercial ads [S110].
 - **Offer ad**: make the deal the biggest element, show what is
   included, state the deadline; the "was" price must have been charged
   before, with dates on file. Real deadline, real stock, or silence
-  [S103][S104].
+  [judgment].
 - **Founder note ad**: only with a true reason and a written
   approval from the signatory; otherwise run the offer plainly.
 - **Price in the ad**: include it when price is the objection and the

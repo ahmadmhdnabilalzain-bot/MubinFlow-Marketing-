@@ -37,8 +37,7 @@ ask the strategist and name no listening figure that you were not given.
   not name Arabic, so the Arabic word budget below is a working figure
   to measure on the first job. [judgment]
 - Broadcasters need a written specification and clear the spot before
-  airing; UK radio, for comparison, clears scripts against the BCAP
-  Code through Radiocentre, aiming within 24 hours [S90]. The sound
+  airing; ask each station for its lead time [judgment]. The sound
   designer holds the audio specifications (`sound-designer` pack, its
   `uae.md`). Rules on tobacco, health, finance and other categories
   apply to radio as to any medium: [compliance](../../compliance/SKILL.md).
