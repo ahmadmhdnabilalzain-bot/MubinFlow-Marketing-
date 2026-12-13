@@ -6,6 +6,29 @@ Read this first. It tells you which body and which law sit behind a
 marketing action, so you route the question before you answer it.
 Detail lives in the topic files; this file only routes.
 
+## Settled wording: how to name the regulator and the law
+
+Verified: 2026-12-13. Use these lines in briefs, memos and drafts.
+
+- Regulator: write "the National Media Authority (NMA), formerly the
+  UAE Media Council". The NMA's own site says it was established under
+  Federal Decree-Law No. (11) of 2025 as a federal authority under the
+  Cabinet [S185]. It took over the Council's functions on 1 January
+  2026 [S10].
+- Media law: Federal Decree-Law No. 55 of 2023 on media regulation
+  [S1]. Executive regulation: Cabinet Resolution No. 68 of 2024, with
+  Article 33 on advertising [S2]. Fees and violations: Cabinet
+  Resolutions No. 41 and 42 of 2025 [S8].
+- Content rules: the NMA's Media Content Standards, 20 listed on its
+  site [S184]. Call them "the NMA Media Content Standards".
+- Do not write "the Media Council" as the present regulator. Do not
+  write "Dubai Media Council" unless you mean the Dubai competent
+  authority in Layer 3.
+- Give no fine figure in a brief unless the resolution's own table was
+  opened that day; this file states none.
+- Older sources and some role files say "the Council" or "National Media
+  Council". Read them as predecessor names; write the NMA line above.
+
 ## The two questions that decide everything
 
 1. Where is the business licensed: mainland, a free zone, DIFC or ADGM?

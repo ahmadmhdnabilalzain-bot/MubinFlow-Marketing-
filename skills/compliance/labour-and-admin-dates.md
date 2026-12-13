@@ -31,6 +31,12 @@ not drift apart.
   [advertiser and creator permits](advertiser-and-creator-permits.md).
 - Electronic invoicing dates sit in
   [e-invoicing](e-invoicing-agency-invoices.md), not in the calendar.
+- The VAT return period and the 28-day rule sit in
+  [VAT filing](vat-filing-and-reverse-charge.md).
+- A deadline that lands on a public holiday: the official list shows
+  National Day as 2 and 3 December, and a holiday is not moved when
+  it meets a weekend or another holiday [S186]. Ask the accountant
+  which working day applies to a filing.
 
 ## Gap
 
