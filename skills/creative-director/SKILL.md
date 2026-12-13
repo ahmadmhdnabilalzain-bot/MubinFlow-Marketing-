@@ -32,9 +32,9 @@ description: >-
 - "The quote has contingency", "take the saving off if we drop a
   film", "what do we tell the board": [quotes](
   frameworks/production-quotes.md).
-- "Two notes say opposite things", "the founder said otherwise on
-  WhatsApp": [conflict log in client notes](
-  frameworks/handling-client-notes.md).
+- "Two notes say opposite things", "the buyer wants X first, the
+  founder wants Y first", "the founder said otherwise on WhatsApp": [conflict log in
+  client notes](frameworks/handling-client-notes.md).
 - "When must the cut reach them", "closed for Eid", "the slot is
   fixed", "can we swap if we slip": [sign-off dates and slots](
   frameworks/signoff-dates-and-fixed-slots.md).
