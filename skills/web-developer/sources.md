@@ -2325,7 +2325,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - title: Next.js 15.2
 - publisher: Vercel, Next.js blog
 - url: https://nextjs.org/blog/next-15-2
-- published: 2025-02-26
+- published: n.d.
 - retrieved: 2026-12-13
 - tier: P
 - supports: experimental viewTransition flag in next.config
@@ -2549,3 +2549,85 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-13
 - tier: P
 - supports: MIT licence text
+## S649
+- title: DrawSVGPlugin
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: progressive stroke reveal; value describes the end state; strokes
+  only
+## S650
+- title: MotionPathPlugin
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/MotionPathPlugin/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: path, align, alignOrigin, autoRotate, start and end
+## S651
+- title: MorphSVGPlugin
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/MorphSVGPlugin/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: shape, type, smooth, curveMode, shapeIndex, convertToPath
+## S652
+- title: Observer
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/Observer/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: type, tolerance, preventDefault; wheel and touch intent
+## S653
+- title: ScrollToPlugin
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/ScrollToPlugin/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: scrollTo y with offsetY; autoKill
+## S654
+- title: Draggable
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/Draggable/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: type, bounds, edgeResistance, inertia with InertiaPlugin
+## S655
+- title: InertiaPlugin
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/InertiaPlugin/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: momentum-based glide after a flick
+## S656
+- title: ScrollSmoother
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/ScrollSmoother/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: wrapper and content, smooth, effects data-speed and data-lag,
+  normalizeScroll
+## S657
+- title: ScrollTrigger.js in the gsap 3.15.1 package
+- publisher: GSAP, npm package source
+- url: https://cdn.jsdelivr.net/npm/gsap@3.15.1/ScrollTrigger.js
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: snap options inertia and directional read from the source
+## S658
+- title: Window: createImageBitmap()
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: decode an image blob to a bitmap for canvas drawing

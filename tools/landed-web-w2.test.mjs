@@ -11,7 +11,8 @@ import { auditMotion }
 const PACK = 'skills/web-developer';
 const read = (p) => fs.readFileSync(path.join(PACK, p), 'utf8');
 const flat = (t) => t.replace(/\s+/g, ' ');
-const METHODS = ['gsap-core', 'open-twins', 'smooth-scroll', 'css-scroll-vt',
+const METHODS = ['gsap-core', 'gsap-plugins', 'scroll-recipes',
+  'scroll-sequence', 'open-twins', 'smooth-scroll', 'css-scroll-vt',
   'page-transitions', 'type-and-arabic', 'rive-lottie', 'cursor-micro',
   'timing-easing'].map((n) => `library/w2/${n}.md`);
 const PLAYBOOKS = ['playbook-story-scroll', 'playbook-case-study']
@@ -62,13 +63,13 @@ test('code blocks exist where patterns are shown and fit 80 columns', () => {
   }
 });
 
-test('sources S600 to S648 are listed, dated and cited', () => {
+test('sources S600 to S658 are listed, dated and cited', () => {
   const src = read('sources.md');
   const used = new Set();
   for (const f of [...METHODS, ...PLAYBOOKS, REPOS, 'w2-index.md']) {
     for (const m of read(f).matchAll(/\[S(\d+)\]/g)) used.add(Number(m[1]));
   }
-  for (let i = 600; i <= 648; i++) {
+  for (let i = 600; i <= 658; i++) {
     const head = new RegExp(`## S${i}\\n(- .*\\n){7}`);
     assert.match(src, head, `S${i} entry`);
     assert.match(src.split(`## S${i}\n`)[1].split('## S')[0],
@@ -76,7 +77,7 @@ test('sources S600 to S648 are listed, dated and cited', () => {
     assert.ok(used.has(i), `S${i} cited`);
   }
   for (const n of used) {
-    if (n >= 600) assert.ok(n <= 648, `S${n} defined`);
+    if (n >= 600) assert.ok(n <= 658, `S${n} defined`);
   }
 });
 

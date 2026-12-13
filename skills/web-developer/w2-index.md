@@ -16,6 +16,12 @@ allowed and reduced). Each file says what was measured.
 
 - A reveal, a pin, a Flip, a licence question about GSAP:
   [GSAP core](library/w2/gsap-core.md).
+- Draw, ride, morph, drag, intent, scroll-to, CustomEase:
+  [GSAP plugins](library/w2/gsap-plugins.md).
+- Sideways scroll, snap, batch reveals:
+  [scroll recipes](library/w2/scroll-recipes.md).
+- An object that turns as the visitor scrolls, drawn on a canvas:
+  [scroll-scrubbed image sequence](library/w2/scroll-sequence.md).
 - The same effects without GSAP, with Motion and a sticky pin:
   [open twins](library/w2/open-twins.md).
 - Smooth scroll, anchors, Lenis limits, reduced motion:
@@ -49,7 +55,7 @@ allowed and reduced). Each file says what was measured.
   `scripts/motion-audit.test.mjs`: run it over the page's CSS and JS
   before sign-off (`node skills/web-developer/scripts/motion-audit.mjs
   page.css page.js`).
-- Sources S600 to S648 are in [sources](sources.md).
+- Sources S600 to S658 are in [sources](sources.md).
 - Earlier files this unit extends, by reference:
 [open motion stack](frameworks/open-motion-stack.md),
 [GSAP to open map](frameworks/gsap-to-open-map.md),

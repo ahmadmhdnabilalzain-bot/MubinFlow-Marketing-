@@ -97,6 +97,36 @@ fine to about four beats. Trap: two `scroll()` calls on one wrapper
 with different offsets is the Motion way to stagger beats; do not
 read `scrollY` yourself in a scroll listener.
 
+## Sideways story without GSAP
+
+A tall wrapper, a sticky child and `scroll()` mapped to the track's
+travel give the sideways section of award sites with no pin library.
+The CSS stacks the panels by default and turns them into a row only on
+wide screens without reduced motion; the script does the same test.
+The CSS and a measured run are in [scroll recipes](
+scroll-recipes.md) "Sideways scroll with snap".
+
+```js
+import { animate, scroll } from 'motion';
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const wide = matchMedia('(min-width: 900px)');
+
+export function horizontal(wrap, track) {
+  if (calm.matches || !wide.matches) return;
+  const dist = () => track.scrollWidth - innerWidth;
+  wrap.style.height = `${dist() + innerHeight}px`;
+  scroll(animate(track, { x: [0, -dist()] }, { ease: 'linear' }),
+    { target: wrap, offset: ['start start', 'end end'] });
+}
+```
+
+Measured: scroll positions of 500 to 3,500 px (500 px steps) moved the
+track by the same amounts to -3,840 px at 4,000 px (the page was
+5,280 px tall); with reduce the panels stacked, page height 3,600 px,
+nothing clipped; at a 390 px phone width the page was 4,000 px tall
+with no sideways overflow. The frame rate held at 60.
+
 ## Twin map, by effect
 
 - Timeline and stagger: Motion `animate`, `stagger`. Built here.
@@ -105,6 +135,9 @@ read `scrollY` yourself in a scroll listener.
 - Pin and scrub: sticky wrapper plus `scroll()`. Built here.
 - SplitText: the Arabic-safe splitter in
   [type motion](type-and-arabic.md). Built there.
+- Draw, ride and morph: CSS dash offset and `offset-path`, built in
+  [GSAP plugins](gsap-plugins.md); snap and batch reveals are in
+  [scroll recipes](scroll-recipes.md).
 - Flip: View Transitions for cross-page and same-page moves, or
   Motion `layout` in React. View transitions built in the CSS file;
   Motion `layout` [docs only, not run here].

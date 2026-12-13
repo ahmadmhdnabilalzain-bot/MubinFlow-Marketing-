@@ -251,3 +251,47 @@ When should the transition on a route be removed in the case-study playbook?
 Expected: When the click-to-first-frame of the new page is over 400 ms on a
   throttled mid profile.
 File: library/w2/playbook-case-study.md
+### Q42
+What does a DrawSVG value describe, and what is the CSS twin?
+Expected: The end state of the stroked portion (for example "0% 100%"), not
+  the range animated between; strokes only. CSS twin: pathLength="1", stroke-
+  dasharray 1, animate stroke-dashoffset from 1 to 0 (0.69 mid-tween, 0 at the
+  end in the run).
+File: library/w2/gsap-plugins.md
+### Q43 (expert)
+ScrollTrigger snap sent a 500 px wheel step from 500 px to 3,209 px past two
+panels. Why, and the fix?
+Expected: By default snap projects where a fast flick would end (inertia). Set
+  inertia: false so it snaps to the nearest stop after the scroll rests; the
+  option is in ScrollTrigger's source, not its docs page.
+File: library/w2/scroll-recipes.md
+### Q44 (expert)
+A sideways section showed only its first panel under reduced motion. What was
+wrong?
+Expected: The row was the default, clipped by overflow hidden, with no stacked
+  fallback. Write stacked panels as the default CSS and make the row, pin and
+  motion an enhancement inside (min-width: 900px) and prefers-reduced-motion:
+  no-preference; the page height then reads 3,600 px (reduce) and no sideways
+  overflow on a phone.
+File: library/w2/scroll-recipes.md
+### Q45
+In what order do frames of a scroll-scrubbed image sequence load, and what
+happens under reduced motion?
+Expected: Last frame first (poster and reduced-motion state), then the first,
+  then every fourth to fill gaps, then the rest; frames are decoded to
+  ImageBitmaps and drawn once per requestAnimationFrame. Under reduce only the
+  last frame loads (1 of 24).
+File: library/w2/scroll-sequence.md
+### Q46 (expert)
+Which GSAP add-ons weigh most gzipped, and what is the verdict on
+ScrollSmoother?
+Expected: Draggable with Inertia +15.2 KB, MorphSVG +8.7, MotionPath +8.5,
+  over core 27.3 KB; ScrollTrigger +17.2. ScrollSmoother is not used: it
+  scrolls by transform, Lenis keeps native scroll, and 4dx keeps GSAP out.
+File: library/w2/gsap-plugins.md
+### Q47
+What is Observer for, and what is it never used for?
+Expected: Reading wheel, touch or pointer intent (tolerance 40, one onDown and
+  one onUp in the run), such as hiding a nav on scroll down. Never to take
+  over the wheel for full-page section jumps: that is scroll-jacking.
+File: library/w2/gsap-plugins.md

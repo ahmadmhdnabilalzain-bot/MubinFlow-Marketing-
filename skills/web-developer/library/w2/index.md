@@ -7,6 +7,9 @@ of the unit is linked below, in reading order for a new site.
 Verified: 2026-12-13. The code in every file was built and run.
 
 - [GSAP core](gsap-core.md): read for a pin, a Flip, a GSAP licence.
+- [GSAP plugins](gsap-plugins.md): read for draw, morph, drag, intent.
+- [Scroll recipes](scroll-recipes.md): read for sideways scroll, snap.
+- [Scroll sequence](scroll-sequence.md): read for a canvas that turns.
 - [Open twins](open-twins.md): read for the same without GSAP.
 - [Smooth scroll](smooth-scroll.md): read for Lenis and anchors.
 - [CSS and View Transitions](css-scroll-vt.md): read for CSS timelines
