@@ -64,6 +64,10 @@ cards needed with their minimum frames; the platforms and the licence row.
 - The cold open: the strongest frame is a reason to hold it, not to open
   with it. If the Director insists, cut a version with it and one without,
   and say which you would sign.
+- An action stretch in act 2 or the montage (a fight, a crash): cut it
+  with [cut an action sequence](cut-an-action-sequence.md), driver
+  action, and put the beat grid back at the title. Hold the empty
+  frame at its end before the title silence.
 - A shot needed that does not exist: use
   [clean frames and the shot request](clean-frames-and-shot-request.md);
   nothing is ordered by you.
@@ -84,6 +88,7 @@ says why; sections match the bars; flashes per second are counted.
 - Slow motion over a fault.
 - Cards counted as picture.
 - Montage shots as long as set-up shots.
+- An action stretch cut on the beat, so the hits are seen twice.
 
 ## Effort
 

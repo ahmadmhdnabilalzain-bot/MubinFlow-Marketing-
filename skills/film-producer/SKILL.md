@@ -143,6 +143,9 @@ Playbooks:
   trailer or teaser, "Flat or Scope", "cinema format".
 - [Plan a hero film](playbooks/plan-a-hero-film.md): read for a flagship
   brand film.
+- [Plan a multi-shot action film](playbooks/plan-a-multi-shot-action-film.md):
+  read for nine shots of about five seconds with a fight, a crash or a
+  chase; "far and near", "cut cues", "what the editor needs".
 - [Scope a many-piece brief](playbooks/scope-a-brief-to-the-estimate.md):
   read when a client asks for one hero, cut-downs, bumpers, two languages
   and several screens and says "it's just editing", or asks if it all fits

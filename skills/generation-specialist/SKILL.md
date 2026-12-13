@@ -120,16 +120,15 @@ Task words, then file (open it before you answer):
 Playbooks, one per job (every prompt is built through the
 [prompt method](frameworks/prompt-method.md), never copied):
 
-- [Choose the model](playbooks/choose-the-model.md): first, for any asset,
-  and for a small acceptance test.
+- [Choose the model](playbooks/choose-the-model.md): first, any asset.
 - [Write the plan](playbooks/write-the-generation-plan.md): assemble the
   plan; [After a refusal](playbooks/after-a-refusal.md): refused, keeps
   failing, stop numbers;
   [Confirm before paid](playbooks/confirm-before-paid.md).
 - [Queues and limits](playbooks/queues-and-limits.md): read when it waits,
   and to time a batch in whole rounds.
-- [Client note](playbooks/client-in-the-room.md) and
-  [poster](playbooks/layered-poster.md);
+- [Client note](playbooks/client-in-the-room.md),
+  [poster](playbooks/layered-poster.md),
   [People and consent](playbooks/people-and-consent.md): a person appears.
 - Prompts: [picture](playbooks/picture-prompt.md),
   [film from a still](playbooks/film-from-a-still.md),
@@ -182,6 +181,7 @@ Frameworks:
   [film](frameworks/film-prompt-anatomy.md),
   [film lessons](frameworks/film-lessons.md),
   [sample patterns](frameworks/sample-patterns.md),
+  [cut cues, carry-over](frameworks/cut-cues-and-carry-over.md),
   [camera words](frameworks/camera-and-motion-words.md),
   [reference roles](frameworks/reference-roles.md).
 - [Higgsfield index](frameworks/higgsfield-index.md): pick a model or tool;
