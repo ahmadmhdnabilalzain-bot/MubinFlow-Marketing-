@@ -24,6 +24,8 @@ another role's) before sign-off.
 - [ ] Misses reported with learning, not hidden.
 
 ## Is it usable?
+- [ ] Every next step and learning has one owner (a role) and a due
+      date; a step with no owner is struck out.
 - [ ] Recommendations have owner, cost, expected effect, date.
 - [ ] Appendix holds definitions and data sources.
 - [ ] Length: eight to ten pages plus appendix.

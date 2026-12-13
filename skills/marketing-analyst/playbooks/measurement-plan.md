@@ -32,10 +32,13 @@ The plan is written twice (order of work in the hand-offs standard).
 5. **Specify events and parameters.** Names in snake_case, one meaning
    each, value in AED, currency parameter set. Check limits in the
    [data model](../frameworks/analytics-data-model.md). Done when the
-   build list names who implements each event.
+   build list names who implements each event. Cover the whole journey
+   (see "Event coverage" below).
 6. **Set the parameter rules.** UTM schema and a link register; no
    free-text values. Done when two people given the same ad produce
-   the same tag.
+   the same tag. Any property or site for another country is listed as
+   out of scope and passed to the Account Manager; it gets no tags
+   ([scope](../SKILL.md)).
 7. **Fix the data routes.** Per source: how pulled, lag, owner, join
    key. Apply the [collection playbook](data-collection.md) rules for
    currency and time zone. Done when each KPI names its source.
@@ -48,8 +51,42 @@ The plan is written twice (order of work in the hand-offs standard).
 10. **List gaps and risks with sizes.** Done when each gap has an
     estimate, even a range.
 11. **Write the build list and verify each item.** Done when each task
-    has a test (debug view, test order, test call).
+    has a scripted test case (see "Scripted QA" below).
 12. **Submit to the Account Manager** for sign-off. Done on sign-off.
+
+## Event coverage
+Walk the whole journey stage by stage, then every interaction the
+business needs for a decision: discover, list, select, view, basket,
+checkout, payment, confirm, post-purchase, account, support, lead,
+WhatsApp or call. For each stage list the recommended events first,
+then custom ones. A stage with no event is a deliberate gap, written
+with its reason. The test is the stage walk, not a count.
+
+| Stage | Event | Parameters | KPI it feeds |
+|---|---|---|---|
+| list | `view_item_list` | list name, items | click-through |
+| select | `select_item` | item id, list | product interest |
+| basket | `add_to_cart` | items, value, AED | cart rate |
+| lead | `generate_lead` | form id, value | lead cost |
+
+Cross-check names against the GA4 recommended-events list [S232]
+`[unverified]`; a custom name is used only when none fits.
+
+## Scripted QA
+No step waits for a person judging a result. Each event gets a
+runnable check: a headless-browser or tag-debug script loads the page,
+performs the action, reads the data layer or network call and asserts
+the name, parameters, value, currency (AED) and that it fires once.
+Run it with consent denied and with consent granted. A second script
+compares the day's event counts with the order list. A debug-log
+reference or screenshot is the evidence.
+
+| Event | Trigger | Script check | Expected | Result |
+|---|---|---|---|---|
+| `purchase` | order page | assert once, AED | 1 call | pass or fail |
+
+Residual risk: scripts miss visual and device oddities. Log it in the
+plan's gaps table with its likely size; nobody is asked to judge it.
 
 ## Targets
 
@@ -76,6 +113,7 @@ and judge standing against `low`, never against `high`.
   signal and keep the true outcome as the reporting KPI.
 
 ## Quality gate
+Each build item has a script row; none rests on a person's look.
 [Pre-handoff](../checklists/pre-handoff.md) passes. The plan
 is read back by a blind model reader (`packages/reader-panel`), which
 must rebuild the event list from the plan alone.
@@ -104,7 +142,7 @@ after the first save. Report unique leads, not rows.
 
 ## Small-budget tracking kit
 For a client spending under about AED 20,000 a month, keep tracking
-to what one person can check weekly:
+to what one scripted check each week can cover:
 1. **Anchor:** the shop's order list (or the CRM). Platform and
    analytics numbers are read against it, never the other way.
 2. **Tags:** one purchase event with value and currency, the

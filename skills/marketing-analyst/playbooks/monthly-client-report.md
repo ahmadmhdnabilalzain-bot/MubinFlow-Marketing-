@@ -42,6 +42,9 @@ client's mood and questions.
     it goes out.
 
 ## Decision points
+- **Budget cut.** Send the Account Manager a written notice: what
+  stops, from when, and what it will not measure. Never imply the
+  report still covers a stopped channel.
 - **Bad month.** Lead with the number, then cause and plan. Never bury
   a miss in the appendix.
 - **Good month by luck.** If the lift comes from a holiday or one
