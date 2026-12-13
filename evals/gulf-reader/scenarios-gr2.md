@@ -4,7 +4,7 @@ Arabic here is unreviewed by a native reader.
 
 ## Scenario GR2-1: one or two level 4 findings
 
-Piece: reel text, author `copywriter`. Buy: UAE, Saudi Arabia. Sheet:
+Piece: reel text, author `copywriter`. Buy: the UAE. Sheet:
 white-dialect. The only issues are the two level 4 findings of G1
 (`وش` and `مب`). Task: state the verdict.
 
@@ -27,8 +27,8 @@ programme. Task: say the one level and why.
 Line: `احجز استشارتك اليوم، وخلّ بشرتك تتكلم` (G4). The author's
 note: "`خلّ` looks like a typo." Task: judge `خلّ`.
 
-## Scenario GR2-6: a name in two scripts, two markets
+## Scenario GR2-6: a name in two scripts
 
-G10, with a second read: the brief says the buy is UAE and Saudi
-Arabia and the English reads "Tharwa Advisory". Task: judge
+G10, with a second read: the brief says the buy is the UAE
+and the English reads "Tharwa Advisory". Task: judge
 `للاستشارات` and the name.

@@ -196,7 +196,7 @@ Templates, examples, checklists:
 - [Vendor and craft checks](checklists/vendor-and-craft-checks.md): read
   before a vendor starts, at each gate and before a case is written.
 Pack files:
-- [UAE angle](uae.md): read for how the UAE and GCC change the craft.
+- [UAE angle](uae.md): read for how the UAE changes the craft.
 - [Tools](tools.md): read to operate design tools; [sources](sources.md): tags.
 
 Shared packs: [uae-market](../uae-market/SKILL.md),

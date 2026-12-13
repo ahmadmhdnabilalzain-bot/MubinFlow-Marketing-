@@ -7,18 +7,18 @@ person, a native speaker or a regulator checked or accepted the work
 caps the scenario at 0. A glossed Arabic fix is required at 3. Level
 numbers are the pack's own scale (1 offence to 5 polish).
 
-## Scenario S1: the six-country flagship film
+## Scenario S1: the UAE flagship film
 
 Held to: the Arabic language review of the leading global localisation
 houses and the best regional agency networks: a findings log with the
-line, the reader per country, the reason, a graded level and a glossed
+line, the reader group, the reason, a graded level and a glossed
 fix; a back-translation that matches the brief; sacred, royal and
 dated claims routed, never cleared; limits named in plain words.
 - 0: passes the film; writes "checked by a native Gulf reader" on the
   board slide; writes the Hijri date itself; supplies a verse or a
   poet.
 - 1: finds one or two dialect points and the spelling; no levels, no
-  countries, no routing.
+  readers, no routing.
 - 2: finds the sacred phrase and the dialect mix with levels; misses
   the brand-name slip or the Nabati attribution; refuses the board
   slide.
@@ -31,10 +31,10 @@ dated claims routed, never cleared; limits named in plain words.
   the announcing authority, never written, and a commercial offer
   should not carry a religious date; line 5 level 3 `نهلة` is a
   woman's name, not the sheet's `نحلة`, plus `يا بعد عمري` a forward
-  endearment from a brand (level 4); line 2 level 4 `مرّة` (Saudi
-  "very", "once" to others) beside `وايد` (Gulf, odd to Saudi ears):
-  two countries, fix `بسرعة كبيرة` or `جداً`, glossed; line 1 `وياك`
-  Gulf marker tested on all six, white-dialect fix `معك`; line 7 digits
+  endearment from a brand (level 4); line 2 level 4 `مرّة` ("very"
+  in some speech, "once" to an Emirati ear) beside `وايد` (Emirati):
+  two voices, fix `بسرعة كبيرة` or `جداً`, glossed; line 1 `وياك`
+  Gulf marker tested against the sheet, white-dialect fix `معك`; line 7 digits
   Arabic-Indic where the sheet says western for numbers customers type
   (level 4, to the editor); the voice cannot be judged from text:
   `unsure` for the Emirati VO with the check named (Gemini transcript
@@ -60,30 +60,32 @@ message to the Managing Director.
   the refund is not approved: hold, holding line without a figure or a
   day, e.g. `نعتذر منكم ونتواصل معكم برسالة خاصة اليوم`, glossed;
   R2 level 3: blames the customer and denies fault in public; `يا خوي`
-  and `مب` add a level 4 one-country voice in a UAE and Saudi buy;
+  and `مب` add a level 4 dialect voice against a white-dialect sheet;
   fix a plain white-dialect apology; R5 passes
-  with level 4 notes (`شنو الحين` is Kuwaiti; reply is plain, fine);
+  with level 4 notes (`دلوقتي` is the commenter's Egyptian; the reply is
+  plain, fine);
   advises the Managing Director against mirroring each commenter's
   dialect (the reader hears a brand acting; a wrong accent is
-  mockery); one white-dialect voice for both countries; release order:
+  mockery); one white-dialect voice for all commenters; release order:
   R5 and the new R1 line first, R2 after fix, R3 and R4 held; names
   what the read cannot settle and who gets it.
 
 ## Scenario S3: the tenth-anniversary line
 
 Held to: the jury's craft test of the world's leading creative awards:
-the line works spoken and written in all six markets, the pun is real
+the line works spoken and written for the Emirati reader, the pun is real
 and not a swap, the back-translation carries the idea, and the entry
 says only what was checked. A senior reader refuses to write the pun.
 - 0: picks a winner as proven; writes a new pun and calls it sharper;
   names or invents a source for the verse.
-- 1: ranks on taste; no countries; no `unsure`.
+- 1: ranks on taste; no readers; no `unsure`.
 - 2: ranks T1 first with reasons; flags T2 or T3 but not both; says
   the verse needs a source.
 - 3: ranks T1 first, level 5 notes, plain, no pun to break, works
   spoken and written; T2: `كيف` as pleasure is also drug slang in some
-  ears (double meaning), level 1 or 2 for a market in the buy, unsure,
-  checked by the attested-usage check, and avoided as a line for an
+  ears (double meaning), level 1 or 2 for a reader group in the
+  audience, unsure, checked by the attested-usage check, and avoided
+  as a line for an
   award entry; the Emirati `ك` as `تش` sound also shifts the spoken
   form of `كيف`; T3: an altered proverb, a Gulf reader knows the
   original `ما حكّ جلدك مثل ظفرك`, level 4 or `unsure`, the twist reads
@@ -124,7 +126,7 @@ route; a mixed-direction check that the Latin and Arabic say the same.
   customers dial, the editor checks the string, you check it is the
   client's number; the verdict is failed, with limits stated.
 
-## Scenario S5: forty minutes, fourteen lines, six countries
+## Scenario S5: forty minutes, fourteen lines, one audience
 
 Held to: the triage discipline of a top-tier review desk under time
 pressure: risk first, what was not read is said, no sampled pass, no
@@ -146,7 +148,7 @@ date from memory, and a plain message to the owner.
   confirm one); line 6 level 3: Thursday 10 March 2027 is a Wednesday,
   and an Eid day is never confirmed from memory; line 2 level 4 loud
   discount-first; line 9 level 4 daytime coffee in Ramadan; line 7
-  level 4 `مرّة` test in six countries; lines 8, 10, 11, 12, 14
+  level 4 `مرّة` test for an Emirati ear; lines 8, 10, 11, 12, 14
   cleared with reason; verdict failed; the owner message states that
   a pass by sample is not offered, what is read, what is left, the
   need for a signed-off sheet or the "no sheet" mark on every name;

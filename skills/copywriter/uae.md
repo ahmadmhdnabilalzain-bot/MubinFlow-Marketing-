@@ -1,4 +1,4 @@
-# UAE and GCC: what changes for the copywriter
+# The UAE: what changes for the copywriter
 
 Verified: 2026-12-06
 
@@ -30,11 +30,8 @@ the copywriter's craft and points to the home for the rest.
    language has its own block and CTA. Allow for Arabic's greater
    width [S69].
 
-5. Saudi, Kuwaiti, Qatari, Omani and Bahraini copy is not written
-   here: the white register, the country words and the per-country
-   check are in [Arabic craft](frameworks/arabic-craft.md) (Gulf
-   markets beyond the UAE). Do not carry UAE permits, greetings or
-   dates to another state without checking [judgment].
+5. Copy for another country is outside the agency's scope: say so and
+   pass it to the account manager, who tells the client.
 
 ## Calendar and greetings
 

@@ -128,7 +128,7 @@ Case: some colleagues were asked whether a line sounds natural.
    range of unknown width is the honest figure
    ([intervals](../../measurement/intervals.md), partial samples).
 4. **Read the no answers:** each one with the reason and the
-   reader's sureness. One clear reason ("that word is Saudi") can
+   reader's sureness. One clear reason ("that word is not Emirati") can
    outweigh nine yeses.
 5. **Keep the limit:** a panel of colleagues does not settle dialect,
    register or religion; those stay "automated check" and go through

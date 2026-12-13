@@ -991,16 +991,6 @@
 - supports: partner must approve the tag; creators paid off platform;
   affiliate content takes the label
 
-## S129
-- title: Most viewed podcast episode on YouTube
-- publisher: Guinness World Records
-- url: https://www.guinnessworldrecords.com/
-- published: 2024-08-20
-- retrieved: 2026-12-11
-- tier: P
-- supports: Saudi show Fnjan, 110,789,073 views verified 20 August
-  2024; a long Arabic talk can travel; the producer's own audience
-  share claim was not verified
 ## S130
 - title: RERA Circular 02-2025, compliance with Law 8 of 2007 on marketing
 - publisher: Dubai Land Department (RERA)
