@@ -48,9 +48,11 @@ Daleel). Keep the two products apart.
 - Since 1 October 2026 each business phone number gets 1,000 free
   service (free-form, inside the 24-hour window) messages a month,
   billed at the country rate from the 1,001st; the allowance does not
-  roll over. [S149] Unresolved (pricing page read 11 Dec 2026): the
-  site says service messages are not charged, yet the card lists AED
-  0.0576; check before relying on either.
+  roll over. [S149] Print no rate. Read Meta's pricing page and the
+  UAE rate card on the day of the quote, record the date, and keep the
+  rate as a symbol in the cost line. Service-message charging is
+  unconfirmed; see
+  [WhatsApp specs](../../platform-specs/organic/whatsapp.md).
 - Utility messages sent inside an open service window were free from
   1 July 2025; Meta has resumed charging for them. Messages in a free
   entry window are not charged. [S149]
