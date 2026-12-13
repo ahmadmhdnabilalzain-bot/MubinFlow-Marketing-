@@ -14,7 +14,7 @@ three-d-geometry-nodes.md; buildings in city-buildings-procedural.md.
   it, not the scene. [judgment]
 - An instance stores which geometry it uses and a transform, so the
   render engine holds one copy of the geometry however many places
-  it appears [S4008].
+  it appears [S406].
 - Measured on 5.3.1 (10,000 copies of a 1,280-face sphere): instanced,
   2 MB more process memory; realized, 12.8 million faces and 858 MB
   more [S40]. At 100 times that count, realizing needs 85 GB of host
@@ -22,19 +22,19 @@ three-d-geometry-nodes.md; buildings in city-buildings-procedural.md.
   not in the render.
 - **Depart when**: a boolean, a displacement unique per copy, a
   physics bake or an exporter needs real geometry. Realize that
-  object alone, at the end of the tree [S4008].
+  object alone, at the end of the tree [S406].
 - **Trap**: a Realize Instances node left in a library group by
   whoever built it. Search the tree for it before a city-scale run.
 - **Trap**: processing nodes run once per unique geometry, so a
   Set Position noise placed after the instancing moves every copy
-  identically [S4008]. For per-copy variation, drive a shader from the
+  identically [S406]. For per-copy variation, drive a shader from the
   instance's random value or an attribute.
 
 ## 2. Points: how many, and where
 
 - Distribute Points on Faces has a Random mode and a Poisson Disk
   mode with a Distance Min; the points get a stable `id`, and the
-  density is points per square metre [S4013].
+  density is points per square metre [S411].
 - **Decision rule**: Poisson Disk for anything people read as placed
   by hand (trees, lamp posts, parked cars) and Random for ground
   clutter. [judgment]
@@ -43,7 +43,7 @@ three-d-geometry-nodes.md; buildings in city-buildings-procedural.md.
   distance to the road curve. [judgment]
 - **Trap**: Poisson Disk with a Distance Min too large for the
   density caps the count silently: no new points are added past the
-  limit [S4013].
+  limit [S411].
 - Measure before a run: add a Viewer or read the instance count from
   the evaluated depsgraph (`sum(1 for i in dg.object_instances if
   i.is_instance)`), as `scripts/build-tower-block.py` does [S40].
@@ -82,8 +82,8 @@ three-d-geometry-nodes.md; buildings in city-buildings-procedural.md.
 
 - When the GPU lacks memory the render stops with an out-of-memory
   error; the first remedy is smaller textures, because 8K, 4K, 2K and
-  1K images differ in memory by four times each step [S4011].
-- Cycles settings that trade memory for time [S4005]:
+  1K images differ in memory by four times each step [S409].
+- Cycles settings that trade memory for time [S403]:
   - **Tile Size** renders large images in tiles cached to disk; the
     default 2048 suits most; 1024 or 512 reduces memory at a small
     cost.
@@ -97,7 +97,7 @@ three-d-geometry-nodes.md; buildings in city-buildings-procedural.md.
     frames) at the cost of build time and some memory.
   - The Acceleration Structure panel is absent on an OptiX device.
 - **Persistent Data** keeps render data in memory between frames for
-  faster animation, at the cost of memory [S4005]. For a city
+  faster animation, at the cost of memory [S403]. For a city
   flythrough the geometry build is large, so turn it on and check
   the memory margin on the first three frames.
 - **Decision rule**: if the scene does not fit the 24 GB card, cut
@@ -111,11 +111,26 @@ three-d-geometry-nodes.md; buildings in city-buildings-procedural.md.
 - Objects can be made invisible to chosen ray types, and this is
   cheaper than a shader trick because the object is skipped in ray
   traversal; instanced objects inherit visibility from the parent
-  [S4010].
+  [S408].
 - Far buildings behind the camera still cast shadows into the view
   and bounce light: hide them from the camera, not from shadows.
 - Delete geometry outside the frame for a single-shot frame, never
   for a flythrough. [judgment]
+
+## Which approach fits
+
+Say which approach was chosen, why, and why the near ones do not
+(LEDGER 4gx).
+- **Instances**: fits any repeat that stays identical. **Realized
+  copies**: fits only a step that needs unique geometry (a boolean, a
+  cache, an export), on that object alone.
+- **Poisson Disk points**: fits trees, lamps, parked cars. **Random
+  points**: fits ground clutter, where spacing is not read.
+- **Light viewport branch**: fits an interactive build. It does not
+  fit a headless job, which always takes the render branch.
+- **Texture cache and tiles**: fit many large textures. **Smaller
+  textures**: fit first when a card is nearly full. **A larger card**:
+  fits when content cannot be cut.
 
 ## Quality gate
 

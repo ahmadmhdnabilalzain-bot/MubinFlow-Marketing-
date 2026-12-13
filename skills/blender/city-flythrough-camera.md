@@ -55,14 +55,14 @@ city-render-cost.md.
   a distant detail. The default focal length is 50 mm on a 36 mm
   sensor on 5.3.1 [S40]; set it deliberately. [judgment]
 - Longer focal lengths shorten the field of view and compress
-  depth; short lengths see more at once [S4014].
+  depth; short lengths see more at once [S412].
 - **Lens shift** moves the vanishing points without tilting the
-  camera [S4014]. For a tower seen from the ground, shifting the
+  camera [S412]. For a tower seen from the ground, shifting the
   frame up keeps the verticals parallel and avoids a tower that
   leans back; this is the architectural look. [judgment]
 - **Clip**: the default Clip End is 1,000 m on 5.3.1; objects beyond
   it are not directly visible but still affect the image indirectly
-  through light [S40][S4014]. A skyline 5 km away is cut off. Set it
+  through light [S40][S412]. A skyline 5 km away is cut off. Set it
   past the farthest tower (10,000 m for a 5 km view), and keep Clip
   Start no smaller than needed (0.5 to 1 m for aerials) to preserve
   depth precision. [judgment]
@@ -79,7 +79,7 @@ city-render-cost.md.
 
 - Depth of field is controlled by the focus point (an object or a
   distance), the F-Stop ratio and the blade count; lower F-Stop
-  values give a strong effect [S4014].
+  values give a strong effect [S412].
 - **Decision rule**: shallow depth of field makes a city look like a
   scale model, the miniature effect. For a real-scale aerial, keep
   the focus at infinity or on the skyline with an f-stop of 8 or more
@@ -103,10 +103,10 @@ city-render-cost.md.
   180 degree shutter at the frame rate) [S40]. Enable it for a
   moving camera; without it a 30 m/s flythrough strobes.
 - Motion blur on moving instances (cars, boats) uses the instance's
-  id, which Instance on Points keeps from the points [S4008].
+  id, which Instance on Points keeps from the points [S406].
 - Cycles motion blur costs memory and time through extra BVH steps
   (`BVH Time Steps` speeds the render at the expense of memory)
-  [S4005].
+  [S403].
 - **Decision rule**: render blur from the camera for any move over 5
   m/s; skip it on a locked shot. For fast pans, shorten the shutter
   to 0.25 to keep towers readable. [judgment]
@@ -140,6 +140,21 @@ city-render-cost.md.
 - Always render a still of the first frame of the hero tower with
   the focus helper visible in a debug pass, to see where the focus
   point is.
+
+## Which approach fits
+
+Say which approach was chosen, why, and why the near ones do not
+(LEDGER 4gx).
+- **Aerial reveal on a curve**: fits a city introduction.
+  **Street-level move**: fits a district or product-in-place story;
+  it needs the near LOD. **Locked hero frame**: fits a poster.
+- **Wide lens with lift**: fits establishing. **Long lens**: fits
+  layered, compressed skylines. **Shift**: fits towers from the
+  ground; it does not fit a shot that must tilt.
+- **Deep focus plus haze**: fits real-scale aerials. **Shallow
+  focus**: fits separating a foreground subject only.
+- **Render motion blur**: fits camera and cars. **Compositor vector
+  blur**: fits a static scene with a camera move only.
 
 ## Quality gate
 

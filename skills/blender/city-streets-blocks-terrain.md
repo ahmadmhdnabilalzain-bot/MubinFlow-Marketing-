@@ -28,7 +28,7 @@ repos-and-add-ons.md.
 - The data is under the Open Database Licence: free to copy and
   adapt if OpenStreetMap and its contributors are credited and the
   licence is stated; a database built on it may be shared only
-  under the same licence [S4015]. A rendered film is not the
+  under the same licence [S413]. A rendered film is not the
   database, but credit the source in the film's notes. Whether a
   derived building dataset is shared is a question for the
   compliance owner before it leaves the agency. [judgment]
@@ -37,7 +37,7 @@ repos-and-add-ons.md.
   `min_height` is measured from the ground to the bottom of a
   floating part while `height` still runs to the top; a complex
   building is an outline (`building=*`) plus parts
-  (`building:part=*`) with their own height and roof [S4016].
+  (`building:part=*`) with their own height and roof [S414].
 - **Decision rule**: height from `height`, else `building:levels`
   times the storey height, else a district default drawn from the
   seed. Most buildings carry none of these, so the default decides
@@ -53,13 +53,13 @@ Getting the data:
 - The Overpass API answers queries over the map; the free public
   servers are made for small projects and can overload, so for a
   city-sized pull use a regional extract filtered with a tool, or
-  your own server [S4018].
+  your own server [S416].
 - Importers: BlenderGIS brings in shapefile, GeoTIFF elevation and
   OpenStreetMap XML, and can fetch web maps, OSM buildings and roads
-  and SRTM elevation inside Blender [S4020]. Blosm imports
+  and SRTM elevation inside Blender [S418]. Blosm imports
   OpenStreetMap, Google 3D cities and terrain; its free base version
   and paid Pro version differ, and the repository carries no licence
-  file [S4021]. The licences and verdicts are in
+  file [S419]. The licences and verdicts are in
   repos-and-add-ons.md.
 - The importers are interactive add-ons. A headless job runs them
   once on a machine with a screen, saves the result as a `.blend`
@@ -102,10 +102,10 @@ Getting the data:
 - **Default**: a subdivided Grid displaced by layered noise, with the
   noise amplitude masked to zero under the city so towers do not
   float or sink. For real relief, import elevation (BlenderGIS
-  reads GeoTIFF and SRTM) [S4020].
+  reads GeoTIFF and SRTM) [S418].
 - Put towers and roads on the ground with the **Raycast** node from
   above, which returns the hit position and distance on the target
-  geometry [S4028], or **Sample Nearest Surface** for a snap;
+  geometry [S426], or **Sample Nearest Surface** for a snap;
   both nodes exist on 5.3.1 [S40].
 - **Trap**: terrain at the city's resolution is huge. Keep one mesh
   for the city footprint at metres of detail and a coarse mesh,
@@ -145,6 +145,21 @@ Getting the data:
 - **Trap**: z-fighting between a road and a lane line on a distant
   frame. Raise the line by 2 to 5 cm and, if it persists at the far
   edge, bake it into the road's texture instead of a mesh. [judgment]
+
+## Which approach fits
+
+Say which approach was chosen, why it fits, and why the near ones do
+not (LEDGER 4gx).
+- **Invented city**: fits most briefs; does not fit a recognisable
+  district. **Real map data**: fits a recognisable district; does not
+  fit when licence, accuracy or a changing skyline cannot be met.
+- **Curve-built streets**: fits a city that will be edited. **A plain
+  grid of blocks**: fits a distant skyline only; it reads as a game
+  level close up.
+- **Flat plain**: fits a coastal skyline. **Imported elevation**:
+  fits hills, wadis or dunes in frame.
+- **Shader sea plane**: fits camera above 30 m. **Ocean modifier**:
+  fits low over water; it costs more per frame.
 
 ## Quality gate
 

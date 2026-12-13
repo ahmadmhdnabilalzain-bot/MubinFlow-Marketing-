@@ -58,7 +58,7 @@ city-scatter-and-instancing.md.
   curve (a fillet) and let the tangent turn it.
 - **Trap**: motion blur on instances needs the instance `id`; keep
   the stable ids from the points, or blur streaks across the frame
-  when the instance count changes [S4008].
+  when the instance count changes [S406].
 
 ## 3. Cars: how many and how detailed
 
@@ -83,7 +83,7 @@ city-scatter-and-instancing.md.
   (or an Alembic or USD cache), hold the variants in a collection,
   and use Pick Instance with the index set to the frame plus a
   random offset, modulo the cycle length. Geometry nodes instancing
-  keeps one copy of each frame [S4008]. [judgment]
+  keeps one copy of each frame [S406]. [judgment]
 - Move each person along a path by the traffic method above, at 1.3
   m/s for a walk. [judgment]
 - Rig-based crowds (an armature per person, an action each)
@@ -126,6 +126,18 @@ city-scatter-and-instancing.md.
   on three frames, and a baked cache is stored so the render
   machine does not simulate. Simulation belongs on the cheap
   machine, rendering on the rented GPU. [judgment]
+
+## Which approach fits
+
+Say which approach was chosen, why, and why the near ones do not
+(LEDGER 4gx).
+- **Cars on curves by scene time**: fits an aerial or a fixed lane
+  flow. **Physics or particles**: fit a crash or a gathering; too
+  costly for a flow. **Nothing moving**: fits a locked frame.
+- **Baked instanced crowd**: fits tens to thousands in mid-shot.
+  **Rigged characters**: fit a handful in close view.
+- **Baked smoke or a sprite sheet**: fits far shots. **A live
+  simulation**: fits only a hero, after a three-frame cost test.
 
 ## Quality gate
 

@@ -43,13 +43,13 @@ type` [S40].
 
 - Repeat floors with **Instance on Points** over a **Mesh Line**: one
   floor module, N instances, offset by floor height. The instance is
-  stored once however many floors there are [S4008].
+  stored once however many floors there are [S406].
 - Use a **Repeat Zone** only when floor n depends on floor n-1 (a
   setback that steps in every ten floors). Otherwise the zone is
   slower to read and to debug than a line of points [judgment].
 - **Realize Instances** only at the end, and only when a later step
   (a boolean, a displacement unique to each floor) needs real
-  geometry [S4008].
+  geometry [S406].
 - Node names to build from, all present on 5.3.1 [S40]:
   `GeometryNodeMeshLine`, `GeometryNodeInstanceOnPoints`,
   `GeometryNodeRepeatInput`, `GeometryNodeRepeatOutput`,
@@ -83,7 +83,7 @@ type` [S40].
 
 - OpenStreetMap names the roof shapes real buildings use: flat,
   skillion, gabled, half-hipped, hipped, pyramidal, gambrel,
-  mansard, dome, onion, round, saltbox [S4016]. Offer the few the
+  mansard, dome, onion, round, saltbox [S414]. Offer the few the
   city needs (flat with plant, domed for mosques and malls, hipped
   for villas) as an enum input.
 - A crown is where a skyline gets its character: step the footprint
@@ -103,7 +103,7 @@ type` [S40].
   three-d-geometry-nodes.md) [S40].
 - Points keep a stable `id` when density or the mesh changes, and
   Random Value and Instance on Points read it, so a tower keeps its
-  height when the neighbour is added [S4013].
+  height when the neighbour is added [S411].
 - **Skew heights**: a straight random height gives a flat-topped
   skyline. Raise a 0 to 1 value to a power near 2.2, then map to the
   height range; most towers stay mid-rise and a few climb. The
@@ -142,14 +142,31 @@ type` [S40].
   first cost: the render engine builds an acceleration structure for
   every realized face on the GPU.
 - Nested instancing renders to eight levels; deeper trees must be
-  realized at the end of the tree [S4008]. A tower of floor modules
+  realized at the end of the tree [S406]. A tower of floor modules
   of window modules is three levels; a block of those is four.
 - Geometry-node instancing cannot be mixed with the property panel's
-  instancing on the same object [S4008]. Choose one per object.
+  instancing on the same object [S406]. Choose one per object.
 - Almost every node processes each unique geometry once, not once
   per instance, so subdividing the floor module is cheap; the price
   is that every instance gets the same result until it is realized
-  [S4008].
+  [S406].
+
+## Which approach fits
+
+Name the approach chosen and say why it fits this brief and why the
+near ones do not (LEDGER 4gx). None is a default.
+- **Node-group towers with a seed**: fits a skyline of many towers,
+  a city the client has not drawn, a brief that will be revised.
+  Does not fit a named landmark or the client's own tower.
+- **Hand-modelled hero from drawings**: fits the client's building
+  and any tower within 60 m of camera. Does not fit 200 towers.
+- **OSM footprints with a grammar add-on** (repos-and-add-ons.md):
+  fits a real district that must be recognisable. Does not fit an
+  invented city, or a place the client cannot be shown as real.
+- **Shader window grid**: fits beyond 60 m. **Modelled recess**: fits
+  15 to 60 m. **Full frames and sills**: fits under 15 m only.
+- **LOD per shot**: fits a locked path. **LOD by distance in nodes**:
+  fits a path that may change; it pops without hysteresis.
 
 ## Quality gate
 

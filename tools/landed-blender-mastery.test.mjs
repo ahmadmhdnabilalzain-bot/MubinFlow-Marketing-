@@ -18,6 +18,12 @@ const REPOS = 'repos-and-add-ons.md';
 const HOLDERS = ['film-editor', 'compositor', 'film-producer',
   'generation-specialist'];
 
+test('every city file says which approach fits and which does not', () => {
+  for (const f of CITY) {
+    assert.match(pack(f), /## Which approach fits/, f);
+  }
+});
+
 test('every city file has the four parts of a rule', () => {
   for (const f of CITY) {
     const t = pack(f);
@@ -74,12 +80,22 @@ test('the register gives licence, activity and a verdict per tool', () => {
 
 test('no vendored code or asset beside the one script', () => {
   const files = fs.readdirSync(path.join(PACK, 'scripts'));
-  for (const f of ['build-tower-block.py', 'build-tower-block.test.mjs']) {
+  for (const f of ['build-tower-block.py', 'build-tower-block.test.mjs',
+    'prove-city-methods.py']) {
     assert.ok(files.includes(f), f);
   }
   for (const f of files) assert.match(f, /\.(mjs|py)$/, f);
   const other = fs.readdirSync(PACK).filter((f) => !f.endsWith('.md'));
   for (const d of other) assert.ok(['scripts', 'library'].includes(d), d);
+});
+
+test('the proof script prints one ok line per method', () => {
+  const t = pack('scripts/prove-city-methods.py');
+  for (const m of ['realize', 'lod', 'traffic', 'library', 'seed', 'ocean']) {
+    assert.ok(t.includes(`report("${m}"`), m);
+  }
+  assert.match(t, /"ok: "/);
+  assert.match(t, /blender -b --factory-startup -P prove-city-methods\.py/);
 });
 
 test('the script is headless and takes a seed', () => {
@@ -118,7 +134,7 @@ function findBlender(o) {
 }
 
 test('thirty technical questions, a third at expert depth', () => {
-  const qs = ['questions-4.md', 'questions-5.md']
+  const qs = ['questions-4.md', 'questions-5.md', 'questions-6.md']
     .map((f) => read(path.join('evals/blender', f)))
     .flatMap((t) => t.split(/^### Q\d+$/m).slice(1));
   assert.ok(qs.length >= 30, `${qs.length} questions`);
@@ -136,7 +152,7 @@ test('thirty technical questions, a third at expert depth', () => {
 test('every new source is cited in the pack', () => {
   const src = pack('sources.md');
   const body = CITY.concat([PLAYBOOK, REPOS]).map(pack).join('\n');
-  for (const id of src.match(/^## S40(0[3-9]|[1-3]\d)$/gm) || []) {
+  for (const id of src.match(/^## S4(0[1-9]|[12]\d|3[01])$/gm) || []) {
     const sid = id.slice(3);
     assert.ok(body.includes(`[${sid}]`), `${sid} is not cited`);
   }

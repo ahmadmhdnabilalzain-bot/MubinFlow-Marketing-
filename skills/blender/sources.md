@@ -898,7 +898,7 @@
 - supports: HDR images written with 203 nits diffuse white; HDR videos with
   100 nits diffuse white to match most video players and browsers
 
-## S4003
+## S401
 - title: Sky Texture Node
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/sky.html
@@ -909,7 +909,7 @@
   sun, air, aerosols, ozone, altitude inputs; very bright by default, lower
   exposure
 
-## S4004
+## S402
 - title: Cycles Sampling
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/sampling.html
@@ -919,7 +919,7 @@
 - supports: adaptive sampling and noise threshold; denoiser choices and
   passes; light tree and what it does not account for
 
-## S4005
+## S403
 - title: Cycles Performance
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/performance.html
@@ -929,7 +929,7 @@
 - supports: tile size, texture cache and maketx, spatial splits, compact BVH,
   BVH time steps, persistent data
 
-## S4006
+## S404
 - title: Cycles Light Paths
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/light_paths.html
@@ -939,7 +939,7 @@
 - supports: bounce limits; transparency; clamping direct and indirect light
   against fireflies
 
-## S4007
+## S405
 - title: Cycles Volumes
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/volumes.html
@@ -949,7 +949,7 @@
 - supports: null-scattering default, biased ray marching, step rate and max
   steps
 
-## S4008
+## S406
 - title: Instances (geometry nodes)
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/instances.html
@@ -959,7 +959,7 @@
 - supports: instances share geometry; nested instancing to eight levels;
   realize cost; per-unique-geometry processing; id and motion blur
 
-## S4010
+## S408
 - title: Cycles Object Settings
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/cycles/object_settings/object_data.html
@@ -969,7 +969,7 @@
 - supports: ray visibility inherited by instances and cheaper than shader
   tricks; light linking and shadow blockers
 
-## S4011
+## S409
 - title: Cycles GPU Rendering
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/cycles/gpu_rendering.html
@@ -978,7 +978,7 @@
 - tier: P
 - supports: out of memory on the GPU; smaller textures as the first remedy
 
-## S4013
+## S411
 - title: Distribute Points on Faces Node
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/point/distribute_points_on_faces.html
@@ -988,7 +988,7 @@
 - supports: random and Poisson Disk modes; density per square metre; stable
   id; Distance Min cap
 
-## S4014
+## S412
 - title: Cameras
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/cameras.html
@@ -998,7 +998,7 @@
 - supports: focal length and field of view; lens shift; depth of field and
   f-stop; clip start and end
 
-## S4015
+## S413
 - title: OpenStreetMap copyright and licence
 - publisher: OpenStreetMap Foundation
 - url: https://www.openstreetmap.org/copyright
@@ -1008,7 +1008,7 @@
 - supports: Open Database Licence; credit and licence statement; share-alike
   for derived databases
 
-## S4016
+## S414
 - title: Simple 3D Buildings
 - publisher: OpenStreetMap Wiki
 - url: https://wiki.openstreetmap.org/wiki/Simple_3D_Buildings
@@ -1018,7 +1018,7 @@
 - supports: building and building:part tagging; height, min_height,
   building:levels and roof:shape values
 
-## S4018
+## S416
 - title: Overpass API
 - publisher: OpenStreetMap Wiki
 - url: https://wiki.openstreetmap.org/wiki/Overpass_API
@@ -1028,7 +1028,7 @@
 - supports: public instances for small projects can overload; regional dumps
   and own server
 
-## S4019
+## S417
 - title: Poly Haven licence
 - publisher: Poly Haven
 - url: https://polyhaven.com/license
@@ -1037,7 +1037,7 @@
 - tier: P
 - supports: all assets CC0, commercial use allowed
 
-## S4020
+## S418
 - title: BlenderGIS README and LICENSE
 - publisher: domlysz on GitHub
 - url: https://raw.githubusercontent.com/domlysz/BlenderGIS/HEAD/README.md
@@ -1047,7 +1047,7 @@
 - supports: GPL-3.0 licence file; shapefile, GeoTIFF, OSM XML import; web OSM
   and SRTM; OpenTopography key
 
-## S4021
+## S419
 - title: Blosm README
 - publisher: vvoovv on GitHub
 - url: https://raw.githubusercontent.com/vvoovv/blosm/HEAD/README.md
@@ -1057,7 +1057,7 @@
 - supports: free base and paid Pro versions; GPL source for buyers; Google 3D
   cities import; no LICENSE file in the repository
 
-## S4022
+## S420
 - title: OpenScatter README and LICENSE
 - publisher: GitMay3D on GitHub
 - url: https://raw.githubusercontent.com/GitMay3D/OpenScatter/HEAD/README.md
@@ -1066,7 +1066,7 @@
 - tier: P
 - supports: GPL-3.0 licence file; no longer in development
 
-## S4023
+## S421
 - title: Procedural Building Grammar README and LICENSE
 - publisher: p-schulz on GitHub
 - url: https://raw.githubusercontent.com/p-schulz/osm_building_grammar/HEAD/README.md
@@ -1076,7 +1076,7 @@
 - supports: Apache-2.0 licence file; rule-based buildings from footprints and
   OSM tags; Python presets
 
-## S4024
+## S422
 - title: Building Tools README and LICENSE
 - publisher: ranjian0 on GitHub
 - url: https://raw.githubusercontent.com/ranjian0/building_tools/HEAD/README.md
@@ -1086,7 +1086,7 @@
 - supports: MIT licence file; interactive building add-on; version 1.0.13,
   Blender 4.0 compatible
 
-## S4025
+## S423
 - title: Procedural Building Shell Generator README and LICENSE
 - publisher: outerreaches on GitHub
 - url: https://raw.githubusercontent.com/outerreaches/blender-building-generator/HEAD/README.md
@@ -1096,7 +1096,7 @@
 - supports: GPL-3.0 licence file; district styles and street network; Blender
   4.5 or later, tested on 5.1; pure Python core
 
-## S4026
+## S424
 - title: Blender Procedural Buildings README and LICENSE
 - publisher: wsparcie on GitHub
 - url: https://raw.githubusercontent.com/wsparcie/procedural_buildings/HEAD/README.md
@@ -1106,7 +1106,7 @@
 - supports: MIT licence file; geometry nodes building presets; alpha; Blender
   3.6
 
-## S4027
+## S425
 - title: ambientCG
 - publisher: ambientCG
 - url: https://ambientcg.com/
@@ -1115,7 +1115,7 @@
 - tier: P
 - supports: all assets CC0, free for commercial use without attribution
 
-## S4028
+## S426
 - title: Raycast Node
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/sample/raycast.html
@@ -1125,7 +1125,7 @@
 - supports: casts rays at target geometry and returns hit position and
   distance
 
-## S4029
+## S427
 - title: GitHub repository search listings
 - publisher: GitHub
 - url: https://docs.github.com/en/rest/search/search#search-repositories
@@ -1136,7 +1136,7 @@
   repos-and-add-ons.md, read 2026-12-13 through the search API; empty results
   for sky and atmosphere add-on queries
 
-## S4030
+## S428
 - title: Principled BSDF
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html
@@ -1146,7 +1146,7 @@
 - supports: transmission, thin wall for window sheets, coat layer, sheen for
   dust, emission strength
 
-## S4031
+## S429
 - title: Object Info and Attribute nodes
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/shader_nodes/input/object_info.html
@@ -1156,7 +1156,7 @@
 - supports: per-instance Random value for material shading only; Attribute
   node instancer type reads geometry nodes instance attributes
 
-## S4032
+## S430
 - title: Licence files of further repositories
 - publisher: GitHub raw files
 - url: https://raw.githubusercontent.com/nortikin/sverchok/HEAD/LICENSE
@@ -1167,7 +1167,7 @@
   Generator MIT, blender-skill MIT, blender-headless-render-pipelines MIT; no
   LICENSE file (HTTP 404) for BuildingNodes and cyber-city-generator
 
-## S4033
+## S431
 - title: Procedural fantasy city creation using Geometry Nodes
 - publisher: Blender Conference 2022 (talk page)
 - url: https://conference.blender.org/2022/presentations/1385/

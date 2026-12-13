@@ -21,18 +21,18 @@ Setting, city default, and why:
 - Max samples: 256 for a film, 1,024 for a hero still; a ceiling,
   not a target.
 - Noise threshold: 0.02 for film, 0.01 for a still; adaptive sampling
-  stops pixels that have converged [S4004].
-- Min samples: 0, which picks a value from the threshold [S4004].
+  stops pixels that have converged [S402].
+- Min samples: 0, which picks a value from the threshold [S402].
 - Denoiser: Open Image Denoise with Albedo and Normal passes; the
-  passes keep detail [S4004].
+  passes keep detail [S402].
 - Bounces: total 8, diffuse 3, glossy 3, transmission 6; a city
   needs few. [judgment]
 - Clamp indirect: 10 (default) down to 5, against fireflies from lit
-  glass [S4006].
-- Light tree: on, for many lights and windows [S4004].
-- Volume bounces: 0, or 1 if fog is the subject [S4007].
-- Tile size: 2048, or 1024 if memory is tight [S4005].
-- Persistent data: on for a flythrough [S4005].
+  glass [S404].
+- Light tree: on, for many lights and windows [S402].
+- Volume bounces: 0, or 1 if fog is the subject [S405].
+- Tile size: 2048, or 1024 if memory is tight [S403].
+- Persistent data: on for a flythrough [S403].
 - Animated seed: on with denoising (section 3). [judgment]
 
 - **Decision rule**: render three frames (first, hardest, last) at the
@@ -48,18 +48,18 @@ Setting, city default, and why:
   on the noise, so time it. [judgment]
 - **Trap**: raising samples to remove fireflies. They come from lit
   glass, emissive windows and bright sun in reflections; clamp
-  indirect first [S4006].
+  indirect first [S404].
 
 ## 2. Memory and tiling for a city frame
 
 - GPU memory holds the scene; textures are the first lever
   (city-materials-at-scale.md), instance counts the second
-  (city-scatter-and-instancing.md) [S4011].
+  (city-scatter-and-instancing.md) [S409].
 - Tile size 2048 renders in tiles that are cached to disk to cut the
   memory of render passes; smaller tiles cut memory further and
-  texture cache use, at a small speed cost [S4005].
+  texture cache use, at a small speed cost [S403].
 - Spatial Splits help scenes that mix large and small polygons (ground
-  against window frames), with longer BVH builds [S4005]. A
+  against window frames), with longer BVH builds [S403]. A
   city is that scene; test it on the first frame, since the build
   time is paid again whenever the scene changes between frames.
 - A BVH build runs for every frame unless Persistent Data keeps it;
@@ -77,12 +77,12 @@ Setting, city default, and why:
 
 - Denoising uses a trained algorithm to get a cleaner image without
   more samples; with the Denoising Data pass it can be done in the
-  compositor with the Denoise node instead [S4004].
+  compositor with the Denoise node instead [S402].
 - **Decision rule**: denoise in the render (the setting above) for a
   film; use the compositor node only when the shot also needs a
   cleaned Noisy Image or an adjustable mix. [judgment]
 - The manual advises enabling Animated Seed when rendering animations,
-  because a varying noise pattern is less noticeable [S4004]; it is
+  because a varying noise pattern is less noticeable [S402]; it is
   off by default on 5.3.1 [S40]. Set it on. Denoised output can still
   flicker slowly on thin lit details such as window grids: test a
   10-frame strip at 100 per cent in motion, which a viewer must
@@ -158,6 +158,20 @@ ends. A city job that fails at the end is the dearest.
   time the worst frame.
 - Render differs from the viewport: the viewport used a lower-density
   branch (city-scatter-and-instancing.md).
+
+## Which approach fits
+
+Say which approach was chosen, why, and why the near ones do not
+(LEDGER 4gx).
+- **Cycles**: fits towers reflecting towers, glass, night. **EEVEE**:
+  fits blocking, far layers, emission looks, a budget that cannot
+  take Cycles.
+- **Denoise in render**: fits a film. **Denoise in the compositor**:
+  fits a shot that needs an adjustable mix.
+- **L40S 48 GB**: fits a dense city. **RTX 4090**: fits a light
+  scene that fits 24 GB. **A100**: fits a scene that does not fit 48.
+- **Persistent data on**: fits a static city. **Off**: fits a scene
+  whose geometry changes each frame or whose memory margin is thin.
 
 ## Quality gate
 
