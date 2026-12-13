@@ -4031,3 +4031,51 @@ The owner's words are in
   - Shoots are booked before the first piece that needs them, so the
     preview dates of 4ft still hold. The one free revision never
     includes a reshoot; a reshoot is a change order, paid first.
+
+### 4ga. UGC: a creator network inside the app (owner, 13 Dec)
+
+- **Owner**: user-generated content needs real people reviewing the
+  product on camera. The app gets a sign-up for content creators:
+  their social accounts, their prices for every option (a 30-second
+  review reel, a story only, and so on), age, nationality, availability,
+  postal address (the client ships the product to them) and IBAN.
+  Followers and average engagement are read from their profiles. This
+  builds a creator database.
+- **Owner**: a client who ticks UGC chooses by groups: follower bands
+  (1,000-5,000, 5,000-10,000, 10,000-20,000, 20,000-50,000,
+  50,000-100,000 and up), nationality and other criteria; the price
+  shown changes with the band. The client picks how many reviews,
+  pays, and the chosen creators' addresses and availability go to
+  the client, automatically.
+- **Owner**: the agency's margin on the creator's own price: under
+  AED 500, double (margin 100%); 500-1,000, 50%; 1,000-5,000, 20%;
+  over 5,000, 10%. Answer at the lines (13 December): the margin in
+  AED never falls below the most the tier below earns, so the
+  client's price always rises with the creator's:
+  - under 500: margin = the creator's price;
+  - 500 to 2,500: margin AED 500;
+  - 2,500 to 5,000: margin 20%;
+  - 5,000 to 10,000: margin AED 1,000;
+  - over 10,000: margin 10%.
+  Creator payouts are pass-throughs; the margin is the agency's fee.
+  Not x 5.
+- **Owner** (13 December): nationality stays a filter, as well as
+  language.
+- **Lead's reading (technical)**, for the build after the gate (4fv):
+  - Creators confirm they are 18 or over. Language and dialect,
+    audience country and gender are filters too.
+  - Followers and engagement come from the platforms' own creator
+    APIs with the creator's sign-in, never scraping, refreshed before
+    each job; bands are computed, not self-declared.
+  - IBAN, address and identity are stored encrypted and shown only
+    where needed. A creator accepts each job before the client gets
+    the address; if none accepts in time, the next best match is
+    offered.
+  - The client pays first (4fs). The creator is paid after the
+    content is delivered and passes the agency's check; a creator who
+    does not deliver is replaced at no cost to the client.
+  - Creator prices include whether the client may use the clip in
+    paid ads, and for how long; that is a separate price line.
+  - Each creator gives the UAE advertiser permit number they hold, if
+    any; posts carry the advertising label. Neither is a claim that
+    anything is compliant.
