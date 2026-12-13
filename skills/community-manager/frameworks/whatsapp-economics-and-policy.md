@@ -141,13 +141,13 @@ and a test chat in each class reaches the right person.
 ## Meta's own business agent
 
 - Meta offers its own AI agent for businesses, billed by tokens at one
-  global rate of USD 2.00 per million; Meta estimates 4 to 5 US cents a
-  message, with no free tier. [S18]
-- In dirhams that is a few times `s` a reply (dated snapshot: read the
-  rate card that day), against `s` for a service message. The
+  global rate `t` per million tokens (read Meta's page that day, record
+  the date); no free tier. [S18]
+- In dirhams a reply costs its tokens x `t`, against `s` for a service
+  message (rate card read that day). The
   agent's cost sits on top of the message charge, not instead of it. [judgment]
-- Decision rule: use it only when the client wants it and a person has
-  signed the cost; our own drafting costs the client no tokens. [judgment]
+- Decision rule: use it only when the client wants it and the client
+  signs the cost; our own drafting costs the client no tokens. [judgment]
 
 ## Billing lapse: can a client's agent stop silently?
 

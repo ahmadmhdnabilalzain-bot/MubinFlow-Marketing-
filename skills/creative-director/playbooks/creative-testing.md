@@ -95,7 +95,7 @@ A market with no history (a new country, a new product, an account
 with no brand-lift data) has nothing to compare against. Do not
 invent one, and do not claim lift.
 
-1. **State the gap.** "No baseline for Egypt; no lift claimed."
+1. **State the gap.** "No baseline for this product; no lift claimed."
 2. **Build a holdout now.** Choose a share of the audience or of the
    regions to receive no campaign, set before launch, with the same
    mix as the exposed group. Done when the holdout is written down

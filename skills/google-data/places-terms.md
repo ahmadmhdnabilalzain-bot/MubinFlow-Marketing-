@@ -79,7 +79,6 @@ Google's attribution (adapter-today.md). Follow it:
   that Google does not verify reviews [S7].
 - State how reviews are ordered and filtered; default order is
   by relevance [S7].
-- Reviews of places in France must show `visitDate` [S7].
 
 ## AI-powered summaries
 
@@ -100,11 +99,6 @@ The content stays Google's: the product receives a right to show it
 inside the service it builds, not ownership. Selling Places-derived
 lists to third parties is the "redistribute" case the page lists
 [S7].
-
-## EEA
-
-Customers with an EEA billing address fall under different terms
-[S7]. Ask where the Google billing address sits before scoping.
 
 ## Failure modes
 

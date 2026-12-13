@@ -33,13 +33,12 @@ Categories barred outright [S127]
 
 Categories that need OpenAI's approval, and the market rule [S127]
 - Healthcare and medicine: restricted. Case-by-case approval is
-  described for US advertisers only; healthcare ads outside the US are
-  "generally prohibited".
-- Financial services: restricted. Approval is described for US
-  advertisers; outside the US they are "currently prohibited unless
+  described for named markets only, and the UAE is not named.
+- Financial services: restricted. Approval is described for named
+  markets only; elsewhere they are "currently prohibited unless
   approved by OpenAI".
-- Legal services: allowed for licensed professionals in the US;
-  prohibited outside the US.
+- Legal services: allowed for licensed professionals in named
+  markets; prohibited elsewhere.
 - These categories may also need proof of licensure [S127].
 
 What the page does not say [unverified]
@@ -86,8 +85,8 @@ Destination and advertiser rules that bite UAE work [S127]
 - AI content transparency controls are generally available. Declare AI
   image and video assets with AIWithVisibleWatermark, AIContent or
   NoAIContent; a label once set cannot be cleared [S129].
-- Discover, Microsoft's feed, was live in the US, Canada, UK,
-  Australia and India only [S128]; do not plan it for the UAE.
+- Discover, Microsoft's feed, was live in a short list of countries
+  only [S128]; do not plan it for the UAE.
 
 ## 4. Check before planning such a buy
 
@@ -95,7 +94,8 @@ Destination and advertiser rules that bite UAE work [S127]
    government or drug-related, stop: OpenAI bars it [S127], and the
    Google and Microsoft rules were not read [unverified].
 2. If it is health, finance, legal, real estate or jobs, hold the item and ask
-   the client in writing. OpenAI bars or gates these outside the US, and the UAE
+   the client in writing. OpenAI bars or gates these outside its named markets,
+   and the UAE
    sector approvals still apply (see the sector files).
 3. Ask the platform rep in writing: is the UAE an eligible market,
    which categories, what label users see. Done when the reply is on

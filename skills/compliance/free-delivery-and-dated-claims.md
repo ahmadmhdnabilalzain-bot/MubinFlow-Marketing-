@@ -193,7 +193,7 @@ freshness policy; the screenshot and run dates of the ad; the real pack
 label (date format and wording).
 
 Writing the date: use day, month in words, year if needed ("12 Dec").
-"12/11" is 12 November in the UAE and 11 December in the US; the Arabic
+"12/11" can be read as 12 November or 11 December; the Arabic
 and English versions carry the same date.
 
 ## 5. Failure modes

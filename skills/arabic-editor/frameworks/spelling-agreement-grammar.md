@@ -97,8 +97,8 @@ copy. Tatweel is for layout stretching, not emphasis. [S2]
 
 ## Worked mini-example
 
-Draft: "خصم 20% على اسعار الحبوب لمدة ثلاثة سنوات." Findings: اسعار
-needs hamza (أسعار); ثلاثة سنوات must be ثلاث سنوات; and "خصم لمدة
+Draft: "اسعار الحبوب ثابتة لمدة ثلاثة سنوات." Findings: اسعار
+needs hamza (أسعار); ثلاثة سنوات must be ثلاث سنوات; and "ثابتة لمدة
 ثلاث سنوات" is a claim the English did not make: check meaning.
 
 ## Failure modes

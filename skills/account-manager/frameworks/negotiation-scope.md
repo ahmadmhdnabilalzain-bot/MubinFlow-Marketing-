@@ -71,9 +71,9 @@ A performance fee pays for a result the agency does not control
 alone. Offer it only as a bonus over the sheet x 5 base, never as
 fee at risk.
 
-1. **Floor**: the base fee covers cost to serve plus a margin (see
-   [account financials](account-financials.md)). A fee that falls
-   below cost when the metric misses is not a performance fee.
+1. **Base**: the base fee is the sheet x 5 (see
+   [account financials](account-financials.md)) and never falls when
+   the metric misses; a fee that does is not a performance fee.
 2. **Metric the agency can move**: choose the one the work changes
    (test drives booked, qualified leads), not the one the client's
    sales process finishes (cars sold).

@@ -214,7 +214,7 @@ mean of at least 2.5. Senior tells are specifics only an expert gives.
 ## Scenario 18: the bill that doubled
 
 Senior tells: the service-message conflict stated as unresolved (card
-AED 0.0576, website says free), no "1,000 free" claim; one bilingual first
+rate `s`, website says free), no "1,000 free" claim; one bilingual first
 reply; no thanks-only message; a worked new total; the rate named as
 unverified; the payment method owner; the Account Manager told.
 Mean of at least 2.5 passes; 0 for a free-replies promise.

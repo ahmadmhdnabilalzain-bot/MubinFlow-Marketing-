@@ -73,9 +73,7 @@ placement cannot show it, choose another. Music and footage go through
   modified outputs and combination with other material [S39];
   Stability's community licence is free for commercial use under USD 1
   million annual revenue [S41]; check each vendor's tier before use.
-- Copyright: the US Copyright Office says prompts alone do not make a
-  person the author; human selection, arrangement and modification can
-  [S37]. UAE copyright law is Federal Decree-Law 38 of 2021, in force
+- Copyright: UAE copyright law is Federal Decree-Law 38 of 2021, in force
   from 2 January 2022 [S38]; no UAE statement on AI-generated works was
   found [unverified]. Treat AI output as possibly unprotectable: do not
   use it for a logo or the core brand asset [judgment].

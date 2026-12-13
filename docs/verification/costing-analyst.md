@@ -34,11 +34,10 @@ Bank of the UAE page. The 20% spend flag is a stated judgment.
 ## Round 59
 
 Rows K09 to K12 are taught by four new frameworks (price rule and
-discount floor, client price and VAT, media rates, Gulf benchmarks),
+no discount, client price and VAT, media rates, Gulf benchmarks),
 from six new dated sources (S13 to S18; vendor pages are tier X and
 marked so). K01 now says plainly: the pack's price is cost x 5 with no
-minimum (4cl); the engine's discount floor is the owner's, limiting
-discounts only; the matrix no longer says "discount floor" of the
-price tool. Four questions added (Q21 to Q24). Person lines in
+minimum (4cl); the engine refuses every discount and the matrix says so. Four
+questions added (Q21 to Q24). Person lines in
 SKILL.md reworded to the owner's decisions. Checked by automated
 readers (validate-pack, line check, tool tests).

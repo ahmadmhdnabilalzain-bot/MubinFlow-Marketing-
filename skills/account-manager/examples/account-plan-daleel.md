@@ -44,8 +44,8 @@ relationship. Churn signal: single thread, noted 2026-04-20.
 ## Commercial position
 
 Invoiced AED 116,000 (8 months at AED 14,500); paid AED 116,000; overdue days
-0. Effective hourly rate 6 percent below target. Absorbed hours: 9 a month (Urdu
-page tweaks). Account margin: 3 percentage points under target. Pending change
+0. Hours worked 6 percent over the cost sheet. Extra hours: 9 a month (Urdu
+page tweaks), to go to a change order at sheet x 5, paid first. Pending change
 orders: none.
 
 ## Growth
@@ -61,7 +61,7 @@ orders: none.
   on 2026-07-12. Working: Not known: it follows that measurement. Cost: AED
   7,500 (AED 2,500 a month for three months). Probability: medium. Raise:
   2026-05-12.
-- Urdu and Hindi page variants. Trigger: three absorbed requests. Goal metric
+- Urdu and Hindi page variants. Trigger: three extra requests. Goal metric
   case: bookings from Urdu and Hindi speakers. Contribution: Not known: needs
   call tracking by language, set up by `marketing-analyst` by 2026-06-30.
   Working: Not known: it follows that tracking. Cost: AED 3,800 as a change
@@ -91,8 +91,8 @@ Stop: absorbing tweak requests without a note. Start: the offer page and a
 second client contact. Continue: the weekly update and the bookings cap (the
 `performance-lead` pauses new bids when open jobs exceed 140). Renewal proof
 pack: the bookings curve, cost per job and review growth. Renewal review date:
-2026-05-03, 120 days before renewal. Trade: a two-year term for a fixed fee and
-a contract-growth bonus; no bare discount.
+2026-05-03, 120 days before renewal. Trade: a two-year term at sheet x 5 and
+a contract-growth bonus; no discount.
 
 ## Open items
 

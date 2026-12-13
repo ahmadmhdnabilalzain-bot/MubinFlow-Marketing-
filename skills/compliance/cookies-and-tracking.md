@@ -17,7 +17,8 @@ cookies. The federal data law still requires a valid basis and clear
 consent for personal data, so we build one consent banner to the
 stricter DIFC standard. It costs a little conversion on consented
 tracking and removes the risk of re-doing the setup if a cookie rule
-arrives. Visitors from the EU and UK are covered by their own laws."
+arrives. A request about visitors from another country is out of
+scope and goes to the account manager."
 Say it plainly; do not describe it as legal advice.
 
 Onshore UAE (PDPL, Federal Decree-Law 45 of 2021):
@@ -73,8 +74,9 @@ are also a platform-policy risk (section 4).
 
 Decide once per client, in the tracking plan, and write it down.
 
-Rule 1. Find the visitors. Pull 90 days of country data. Note the
-share of visitors from the EEA and UK. [judgment]
+Rule 1. Find the visitors. Pull 90 days of country data. A share of
+visitors from outside the UAE is out of scope: say so in one line and
+pass it to the account manager. [judgment]
 
 Rule 2. Pick the banner standard:
 - Client in DIFC: opt-in for analytics and advertising tags, built to
@@ -84,13 +86,8 @@ Rule 2. Pick the banner standard:
   needs [S21][judgment]. Strictly necessary storage (basket, login,
   security, the consent record itself) needs no consent
   [judgment].
-- Any meaningful EEA traffic (a share you set; 5 per cent of sessions
-  is a sensible trigger [judgment]): consent mode v2 signals are
-  needed for Google ads measurement and personalisation (section 4).
-  [S30]
-- UK visitors: the Google page I opened covers the EEA only. UK treatment
-  [unverified]; treat UK like the EEA until the client's lawyer says in writing
-  otherwise [judgment].
+- Google ads measurement and personalisation: send the consent mode v2
+  signals for every visitor, from the one banner (section 4). [S30]
 
 Rule 3. One banner for everyone beats geo-switching unless the client
 has the engineering to test the switch. A geo-switch that fails open
@@ -128,21 +125,18 @@ person submitted knowingly [judgment].
   Strip query strings that carry names or emails before they reach the
   tag manager. [judgment]
 - Session replay and heatmaps (Microsoft Clarity, read 2026-12-10):
-  Clarity enforces consent signals for visits from the EEA, UK and
-  Switzerland from 31 October 2025, and its Consent Mode is on by
-  default for them; it sets cookies only after valid consent [S146].
-  The page names no UAE rule. For a UAE client apply the UAE consent
+  Clarity has a consent mode that sets cookies only after valid
+  consent [S146]. The page names no UAE rule. For a UAE client apply the UAE
+  consent
   test above and the masking and retention rules in cro-specialist
   `frameworks/session-replay-and-privacy.md` (and its source S85 for
   the Clarity signal). Never record form fields
   on a health, finance or children's page. [judgment]
 
-## 4. Consent Mode v2 and the EU user consent policy
+## 4. Consent Mode v2
 
-- Google's EU user consent policy applies to advertisers using tags or
-  SDKs that send data to Google, for end users in the EEA. Consent for
-  ad personalisation and measurement must be collected and the signals
-  shared with Google. [S30]
+- Consent for ad personalisation and measurement is collected once and
+  the signals are shared with Google. [S30]
 - Consent mode v2 added two parameters: `ad_user_data` (sending user
   data to Google for advertising) and `ad_personalization`
   (personalised advertising). [S30]
@@ -151,9 +145,8 @@ person submitted knowingly [judgment].
   consent mode v2. [S30]
 - Blocking Google tags until the user interacts means Google cannot
   verify consent choices and data may be lost. [S30]
-- Relevance to UAE visitors: the page scopes the policy to the EEA. It
-  does not require consent mode for UAE visitors. [S30] Using consent
-  mode for everyone is still useful: it gives one consent record and
+- Using consent mode for everyone is useful [S30]: it gives one consent record
+  and
   one banner, and models conversions when consent is denied
   [judgment].
 - Failure mode: the banner records consent but the tags never read it.
@@ -234,11 +227,10 @@ hidden, which invites complaints. Fix (a) to (c) first [judgment].
 
 ## 9. Worked mini-examples (fictional clients)
 
-Rimal Roastery (Shopify, UAE-wide, gifting traffic from the UK and EU
-each December): audience pulled for 90 days shows 8 per cent of
-sessions from the EEA and UK, over the 5 per cent trigger. Install a
-certified consent platform with consent mode v2, one banner worldwide,
-equal-weight buttons. [S30][judgment] Expect modelled conversions to
+Rimal Roastery (Shopify, UAE-wide): audience pulled for 90 days shows
+the sessions are UAE visitors. Install a certified consent platform
+with consent mode v2, one banner, equal-weight buttons. [S30][judgment] Expect
+modelled conversions to
 fill part of the gap in Meta and Google reports; do not compare week
 on week across the banner launch.
 

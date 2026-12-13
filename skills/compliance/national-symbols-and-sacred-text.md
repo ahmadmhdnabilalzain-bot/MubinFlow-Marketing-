@@ -19,7 +19,8 @@ UAE
   set of portraits: check the current Government Media Office version.
 - The same guideline says not to manipulate official portraits [S196].
   It covers portraits hung by entities, not adverts [S196].
-- On 30 September 2026 the NMA said that using AI to generate images
+- On 29 or 30 September 2026 (the pages differ) [unverified] the NMA said that
+  using AI to generate images
   or video of national symbols or public figures without prior
   official approval breaches its Media Content Standards [S197]. Read
   from a press report of the NMA post: [unverified] against the post.

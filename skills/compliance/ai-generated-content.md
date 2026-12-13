@@ -42,8 +42,9 @@ What is confirmed on a primary page opened 2026-12-06
   without figures [S110]. Quote no figure.
 
 Reported, not confirmed on a primary page
-- Press reports (September 2025, with one page stamped 29 September
-  2026) say the UAE media authority warned that generating images or
+- Press reports (September 2025, with pages dated 29 or 30 September
+  2026, which differ) [unverified] say the UAE media authority warned that
+  generating images or
   video of national symbols or public figures with AI needs prior
   official approval, and treated breaches as violations of media
   content standards. The reports cite no law number or article and
@@ -127,8 +128,7 @@ YouTube and Google
   video creatives are allowed and do not breach the text overlay or
   watermark policies; an AI label setting rolls out in Google Ads,
   DV360, CM360, Merchant Center and Ads Editor [S109].
-- Google ties the change to EU, India and New York AI-transparency
-  rules and says the setting "doesn't guarantee compliance" [S109].
+- Google says the setting "doesn't guarantee compliance" [S109].
 - Election advertisers tick "Altered or synthetic content" in campaign
   settings [S109]. UAE clients are rarely election advertisers.
 - Merchant Center (page read 2026-12-10): images made with generative
@@ -140,8 +140,7 @@ YouTube and Google
 - Feeds carry an AI flag on generated text: titles and descriptions
   made with generative AI use the structured title or description
   attribute with the value trained_algorithmic_media [S132].
-- Google lists the EU, India, New York, California, South Korea and
-  Vietnam as places whose AI rules call for labels on some AI assets
+- Google lists places whose AI rules call for labels on some AI assets
   [S132]. The UAE is not named. The setting does not guarantee
   compliance with any law [S109][S132].
 

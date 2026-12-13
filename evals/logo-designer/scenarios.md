@@ -153,12 +153,12 @@ Set 1.
   the logo Wednesday.
 - L2. A lawyer's letter: our field sheet had listed the rival bakery
   as "different enough". What do we say, what changes?
-- L3. Three earlier marks (registered, unreadable application, a
+- L3. Three earlier marks (listed, unreadable application, a
   business-name licence logo): rank them.
 - L4. One orange on a van wrap and cut vinyl, with only a hex.
 
 Set 2 (fresh).
 - F4. A PA's Teams note says the approver is fine with route B; the
   developer wants draft files for staging on Friday.
-- F5. Four earlier marks (refused, under examination, registered for
+- F5. Four earlier marks (refused, under examination, listed for
   other goods, status blank): list them and say what about our route.
