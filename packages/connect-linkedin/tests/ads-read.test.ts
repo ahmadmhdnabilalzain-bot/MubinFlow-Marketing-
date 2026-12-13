@@ -66,7 +66,7 @@ describe("linkedin ad spend", () => {
   it("names a campaign whose name could not be read", async () => {
     const s = scripted(
       at("GET", "adAccounts/502840441", () => json(200, {
-        currency: "SAR" })),
+        currency: "USD" })),
       at("GET", "adAnalytics", () => json(200, { elements: [el(1, "11")]
       })));
     const r = rig(healthy()); await link(r);
@@ -75,7 +75,7 @@ describe("linkedin ad spend", () => {
       clock: r.host.ports.clock, http: s.http });
     const a: any = await two.readAdSpend(CLIENT, ask);
     expect(a.read.rows[0]).toMatchObject({ campaignName: "",
-      currency: "SAR" });
+      currency: "USD" });
     expect(a.read.notRead.map((n: any) => n.what)).toContain(
       "name of campaign 11");
   });

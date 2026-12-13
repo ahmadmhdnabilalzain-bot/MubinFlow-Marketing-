@@ -5,8 +5,8 @@ import tokenise
 SENT_FLOOR = 0.60
 LIMITS = [
     "The dialect model names cities, and none is in the UAE. Emirati"
-    " comments are told apart from Gulf neighbours (Qatar, Oman,"
-    " Saudi Arabia) by no one: all of them route to 'gulf'.",
+    " comments are told apart from other Gulf speech by no one: all"
+    " of them route to 'gulf'.",
     "Short comments, emoji-only comments and Arabizi (Arabic in"
     " Latin letters) are not reliable inputs.",
     "The sentiment model is a baseline trained mostly on Modern"
