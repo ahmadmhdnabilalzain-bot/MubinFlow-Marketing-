@@ -194,10 +194,10 @@ Frameworks:
   [2](frameworks/higgsfield-cookbook-2.md),
   [3](frameworks/higgsfield-cookbook-3.md),
   [4](frameworks/higgsfield-cookbook-4.md).
-- [Gulf method](frameworks/gulf-method.md): read for what the Gulf
-  changes at each layer of the method.
+- [UAE method](frameworks/gulf-method.md): what the UAE changes per layer.
 - [Gulf pictures](frameworks/gulf-method-pictures.md): Arabic in pictures;
-  [voice, calendar](frameworks/gulf-method-voice-calendar.md): Arabic voice.
+  [voice, calendar](frameworks/gulf-method-voice-calendar.md): Arabic
+  voice; Ramadan, Eid, National Day beats.
 - [Sound method](frameworks/sound-method.md): read first for sound;
   [beats and timing](frameworks/sound-method-beats-and-timing.md);
   [loudness](frameworks/sound-method-loudness.md);
