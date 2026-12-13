@@ -5,7 +5,10 @@
 A signed-off post with final copy and visuals, inside a release. Only
 on a campaigns-package account, where the client connected its
 accounts. On the content package the agency does not post: use the
-[content package hand-off](content-package-handoff.md).
+[content package hand-off](content-package-handoff.md). A content
+client who asks for posting is offered the
+[scheduling service](scheduling-service.md), which posts at the best
+UAE times with posting rights only.
 Output: a live post and a `publishing-log` entry.
 
 ## Inputs

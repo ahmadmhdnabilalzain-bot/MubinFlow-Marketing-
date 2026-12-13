@@ -38,6 +38,21 @@ durations, months); the client's plan of post types if one exists; the
 9. Run the [checks](../checklists/cost-sheet-checks.md), then hand the
    sheet to the Managing Director and Operations Manager.
 
+## Bundles: all in one, and all in one plus full rework
+(LEDGER 4gq)
+- **All in one** = SEO, website, scheduling, content, campaigns.
+  **All in one plus full rework** = all in one plus logo and brand
+  identity (a full rebrand).
+- Cost each service on its own sheet at its own formula
+  ([service lines](../frameworks/service-route-lines.md)); round each
+  service's price up to AED 10 on its own sheet; the bundle price is
+  the sum of those prices. No bundle discount (LEDGER 4ch, 4cl).
+- Ad spend and every other pass-through stay at cost, outside the sum
+  ([apart](../frameworks/pass-through-lines.md)).
+- A client who wants less is sold fewer services, never a lower
+  multiplier. Done when the bundle sheet lists each service, its
+  price, and the sum, and the sum equals the parts.
+
 ## Decision points
 - The plan was chosen by the agent, not the client: cost that plan;
   a clear client request wins and is what is costed (LEDGER 4fy).

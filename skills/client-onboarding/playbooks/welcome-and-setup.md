@@ -29,7 +29,8 @@ client's release or sent through the account manager.
    Connect button for each platform and the line "we never ask for
    passwords". A content-package client gets no access message; say
    instead that the agency makes the posts and reels, the client
-   downloads them as one zip once paid, and the agency does not post.
+   downloads them as one zip once paid, and the agency does not post;
+   posting is the scheduling service, offered as a yes or no.
    Done when each platform has its Connect step, or the content
    client has the no-posting line.
 3. Day 1: the draft brief for factual confirmation on the intake

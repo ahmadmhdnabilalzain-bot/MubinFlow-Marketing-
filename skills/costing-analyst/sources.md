@@ -207,3 +207,14 @@ Every volatile fact in this pack cites one of these.
 - tier: P
 - supports: bit rates by resolution; 2160p uploads are kept and
   played at 4K; 16:9 is the standard aspect on a computer
+
+## S23
+- title: Scheduling API price page (per connected account a month)
+- publisher: the scheduling API provider
+- url: https://docs.zernio.com/pricing
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: two accounts free; accounts 3 to 10 USD 6 each a month;
+  11 to 100 USD 3; 101 and over USD 1; paid by connected account a
+  month; no per-post fee on the page

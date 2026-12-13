@@ -90,6 +90,17 @@ size, never 4K without a written brief (4dc).
   monthly allowance, 2026-12-10 [S10]. No Google product is in the
   default package mix.
 
+## Scheduling API (posting a client's content)
+- Per connected social account a month, read 2026-12-13 [S23]: the
+  first 2 accounts free; accounts 3 to 10 USD 6; accounts 11 to 100
+  USD 3; 101 and over USD 1. The bands stack by the agency's count of
+  accounts, so the band is the agency's, not the client's.
+- Per post: none published, USD 0 [S23].
+- Sheets use the band the agency's account count is in on the sheet
+  date, and never credit a free account to one client. While the
+  agency holds fewer than 11 accounts that is USD 6; show the 11 to
+  100 figure beside it, once. Re-read at each refresh.
+
 ## Lines with no rate read
 A service added later: read its page, write the line with its unit
 price and date. A page that cannot be read leaves the price empty, tagged

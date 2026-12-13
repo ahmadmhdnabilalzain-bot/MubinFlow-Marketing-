@@ -117,6 +117,9 @@ Open the file the words point to, and read it to its end:
 - "the client did not choose formats", "you decide": cost the plan the
   agent chose, [estimate a package](playbooks/estimate-a-package.md);
   a clear client request wins and is what is costed
+- "schedule", "post it for us", "all in one", "full rework": [service
+  route lines](frameworks/service-route-lines.md), "Scheduling", and
+  [estimate a package](playbooks/estimate-a-package.md), "Bundles"
 - "influencer", "creator", "brief": [content types and disclosure](
   ../compliance/content-types-and-disclosure.md)
 
@@ -151,8 +154,10 @@ Frameworks:
   date and its source.
 - [Deliverable to services](frameworks/deliverable-to-service-map.md):
   read to map a post type to agents and paid calls.
+- [Scheduling month, worked](examples/scheduling-four-times-a-week.md):
+  read for a scheduling sheet, x 5, VAT and the owner's range check.
 - [Service route lines](frameworks/service-route-lines.md): read for
-  the lines of a logo, website or profile order.
+  the lines of a logo, website, profile or scheduling order.
 - [Token counts](frameworks/token-budgets.md): read to count Claude
   and Gemini tokens for each run from its playbook steps.
 - [Pass rate](frameworks/retries-and-rejects.md): read to set the

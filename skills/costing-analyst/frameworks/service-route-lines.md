@@ -45,6 +45,25 @@ offer the terms do not sell: [terms](terms-and-over-budget-offers.md).
   line kept apart ([apart](pass-through-lines.md)).
 - Round: one revision on the delivered pages and items, costed apart.
 
+## Scheduling (posting a client's content, LEDGER 4gq)
+- Access: one connected account per platform, posting rights only;
+  priced at the scheduling API's per-account month rate
+  ([rate card](rate-card.md)). Per-post fee: none published, a line
+  at USD 0 so the sheet shows it was read.
+- Claude runs: Social Media Manager, month grid (once); Social Media
+  Manager, schedule, one run per piece, which queues the piece to all
+  its platforms; Analyst, monthly report, for the posted-against-
+  planned check ([budgets](token-budgets.md)).
+- No generation, no files, no content: the client's content is
+  checked by the Quality Reviewer inside the content step, not here.
+- Month rule: the line repeats each month; the sheet is one month.
+- Check against the owner's expectation: about four posts a week on
+  all platforms is AED 300 to 400 and under 500 (LEDGER 4gq). A sheet
+  well above it says why: the account band, the account count, the
+  number of pieces. The price still follows the formula.
+- Worked month: [scheduling, four a week](
+  ../examples/scheduling-four-times-a-week.md).
+
 ## Never
 A fourth route line, a cost or multiplier shown to the client, or a
 sheet with no revision round block.

@@ -1760,3 +1760,14 @@ page was opened.
 - tier: P
 - supports: not seen: the page answered 403. Maghrib is read each week
   from the authority's timetable; the pack holds no fixed table
+
+## S190
+- title: Best time to post on social media in 2026
+- publisher: Buffer
+- url: https://buffer.com/resources/best-time-to-post-social-media/
+- published: 2026-03
+- retrieved: 2026-12-13
+- tier: P
+- supports: starting hours by platform from a large non-Gulf sample;
+  evenings for TikTok, mornings for Facebook, afternoons for LinkedIn;
+  used only as a hypothesis, re-mapped to Gulf Standard Time

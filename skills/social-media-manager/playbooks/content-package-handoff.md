@@ -4,7 +4,10 @@
 
 A client on the social media **content** package has paid and the
 posts and reels are signed off. No account is connected: the agency
-makes the content and does not post it.
+makes the content and does not post it. A client who then asks the
+agency to post it is offered the
+[scheduling service](scheduling-service.md) as a straight question;
+it is a separate service with its own price.
 
 ## Inputs
 
@@ -50,6 +53,7 @@ data; the README says the agency does not post.
 
 - Captions inside the video file only, so nothing can be pasted.
 - Dates in the file names that do not match the calendar.
-- Implying the agency will post or watch the comments. It does not.
+- Implying the agency will post or watch the comments. It does not;
+  posting is the scheduling service, bought apart.
 
 Effort: 45 minutes per month of content.

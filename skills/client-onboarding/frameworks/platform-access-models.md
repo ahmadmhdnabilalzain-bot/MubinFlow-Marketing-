@@ -45,6 +45,16 @@ Meta (campaigns package only)
   client. Only the owner of an asset can pick it on the consent page
   [S1].
 
+Scheduling service (posting only)
+- The client presses Connect, says yes on the platform's own page and
+  picks the accounts. The consent is for posting only: no comment
+  replies unless the client said yes at intake, no ad account, no
+  account settings, no messages. Record the date it was given.
+- The content-package client is not connected; scheduling is a
+  separate service the client chooses, bought apart.
+- All in one and all in one plus full rework connect once, with the
+  rights each of their services needs and no more.
+
 Google Ads
 - The agency manager account sends a link request to the client's
   customer ID; the client admin accepts [S2]. An account has one
