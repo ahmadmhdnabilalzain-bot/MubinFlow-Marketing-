@@ -240,10 +240,10 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Report review](checklists/report-review.md): read before the report goes.
 - [Permits](checklists/creator-and-shoot-permits.md): read before a shoot.
 - [UAE](uae.md): read for what the UAE changes.
-- [Owner terms](owner-terms.md): read when money, renewal or
-  cancellation is raised.
+- [Owner terms](owner-terms.md): read when money or cancellation arises.
 - [Tools](tools.md): read for schedulers, listening, inbox tools.
 - [Sources](sources.md): read to check where a fact came from.
+- [Depth and craft](library/f3/index.md): read for Groups, Lenses, captions.
 
 Load [taste](../taste/SKILL.md) when making or checking work: the
 studied library, defaults, slop lists, Gulf clichés, benchmark and
