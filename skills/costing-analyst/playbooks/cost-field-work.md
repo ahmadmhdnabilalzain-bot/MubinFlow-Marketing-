@@ -1,0 +1,49 @@
+# Playbook: cost the field work of a package
+
+## Trigger
+The plan has a piece whose media is a shoot, or a real-world service
+(models, voice-over, stylist, drone, permit, travel, printing).
+
+## Inputs
+The intake's media source per piece; the field-work answers (venue,
+items, hours, 360, location); the [field-work card](
+../frameworks/field-work-card.md); the plan the agent chose.
+
+## Steps
+1. List every piece whose media source is "shoot" or that needs a
+   real-world service. Done when each has its spec.
+2. Price the shoot: shooter's price (three dated sources, higher end,
+   until sign-up exists) + 20%. Done when the line shows both figures.
+3. Compare with AED 2,000 or AED 4,000 where the shape matches. Done
+   when a far quote carries a note, and is not forced.
+4. Add each other service as its own line at the higher end of three
+   dated sources; no x 5, no margin. Done when each shows its sources.
+5. Items beyond the set, extra 360 videos, extra hours or a second
+   location: own lines at the shooter's per-unit price + 20%.
+6. If a price cannot be read, stop the quotation for that line and
+   write what is missing. Done when no field holds a guess.
+7. Write the booking date before the first piece, the lapse dates, and
+   the reshoot rule (change order, paid first).
+8. Keep field-work lines outside the x 5 total; the proposal shows
+   them as their own lines.
+
+## Decision points
+- Quote far from the sanity check: explain it in a note; ask the
+  Account Manager for a second quote if it is far above.
+- Client asks for one all-in figure: the proposal shows the agency
+  price and the field-work lines; no x 5 on the second.
+
+## Quality gate
+Every field-work line has a spec, three dated sources (or a shooter's
+lines), the +20% only on a shoot, no x 5, and a booking date.
+
+## Output
+The sheet's field-work section, in the
+[sheet template](../templates/review-cost-sheet.md) apart lines.
+
+## Failure modes
+x 5 on a shoot; two sources taken as three; forcing AED 2,000; a
+reshoot inside the free revision; a client shown the 20%.
+
+## Effort
+About 45 minutes with the sources readable.

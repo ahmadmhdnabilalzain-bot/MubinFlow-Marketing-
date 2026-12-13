@@ -35,6 +35,18 @@ Each item passes or fails on evidence in the sheet.
 - [ ] Price = AED x 5, rounded up to the next AED 10; no floor, no
       added margin, no discount.
 - [ ] Ad spend, permits, licences, printing are apart, at cost.
+- [ ] Each piece names its media source (client's own, AI-made, shoot);
+      the plan costed is the one the agent chose or the client asked.
+- [ ] A shoot is the shooter's price + 20%, never x 5; before the
+      sign-up the shooter's price is the higher end of three named,
+      dated UAE sources. A quote far from AED 2,000 (venue) or AED
+      4,000 (product set) is flagged and explained, not forced.
+- [ ] Every other real-world service is its own line at the higher
+      end of three named, dated sources: no x 5, no margin.
+- [ ] A price that cannot be read leaves the quotation waiting, with
+      what is missing named; no guessed figure.
+- [ ] The shoot has a booking date before the first piece that uses
+      it; a reshoot is a change order, paid first.
 - [ ] No licence line unless the client asked for one.
 - [ ] The all-pictures and all-films prices are shown.
 - [ ] No client name, figure or secret from a real client.

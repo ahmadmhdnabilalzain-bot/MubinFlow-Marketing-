@@ -79,7 +79,9 @@ Total AED 439.88; x 5 = 2,199.40; rounded up to 2,200.
   reverse-costing-and-vat.md).
 - A plan over several months: [multi-month](
   ../playbooks/cost-a-multi-month-package.md).
-- A live shoot inside a package: [hybrid](hybrid-shoot-and-quotes.md).
+- A live shoot inside a package: [hybrid](hybrid-shoot-and-quotes.md);
+  a shoot the agency arranges: [field-work card](
+  field-work-card.md), shooter's price + 20%, never x 5.
 
 ## Check first when a sheet looks wrong
 Mix typed wrongly (films counted as pictures); Claude tokens at the

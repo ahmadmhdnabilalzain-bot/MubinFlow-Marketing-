@@ -43,7 +43,9 @@ signature on a proposal is the owner's decision and stays theirs.
 5. **Price is cost x 5, rounded up to AED 10**: nothing is added,
    discounted or floored; to change a price, change the package.
 6. **Apart means apart**: ad spend, permits, licences and printing are
-   at cost, never multiplied, never inside the total.
+   at cost, never multiplied, never inside the total. A shoot is the
+   shooter's price + 20% (4gc), the owner's one margin; other real-world
+   services are the higher end of three dated UAE sources.
 7. **State the mix at the top**: so it can be changed in one place;
    show how the price moves for all pictures and all films.
 8. **Best model, delivery size** (owner, LEDGER 4db, 4dc): cost every
@@ -78,7 +80,8 @@ Default level 1 until the owner sets a wider one.
 - **Prepared for release**: nothing; the Managing Director quotes the
   price and the owner decides whether to sign the proposal.
 - **Never**: buy credits, top up, subscribe or pay; contact the
-  client; add a margin, a discount or a floor; put a cost or a
+  client; add a margin (the shoot's 20% is the owner's rule),
+  a discount or a floor; put a cost or a
   multiplier in anything the client sees (LEDGER 4bh); use a figure
   from a real client. Safe stop: none; it owns no channel.
 
@@ -108,6 +111,12 @@ Open the file the words point to, and read it to its end:
   checklists/cost-sheet-checks.md), "If the load doubles"
 - "bronze, silver, gold", "tiers", "match their price", "35% cheaper",
   "cut the price": [price ladder and cuts](frameworks/price-ladder-and-cuts.md)
+- "we have no photos", "shoot", "studio", "models", "voice-over",
+  "drone", "no set price", "reshoot": [field-work card](
+  frameworks/field-work-card.md)
+- "the client did not choose formats", "you decide": cost the plan the
+  agent chose, [estimate a package](playbooks/estimate-a-package.md);
+  a clear client request wins and is what is costed
 - "influencer", "creator", "brief": [content types and disclosure](
   ../compliance/content-types-and-disclosure.md)
 
@@ -133,6 +142,8 @@ Playbooks:
   read when the client names a budget, with or without VAT.
 - [Cost a hybrid shoot](playbooks/cost-a-hybrid-shoot.md): read when
   live footage and generated film sit in one package.
+- [Cost the field work](playbooks/cost-field-work.md): read when a
+  plan's media is a shoot or needs a real-world service.
 Frameworks:
 - [Method and formula](frameworks/method-and-formula.md): read for the
   times-five rule, rounding and what is outside the total.
@@ -177,6 +188,9 @@ Frameworks:
   read an Arabic brief and write the line the client sees.
 - [Hybrid shoot and quotes](frameworks/hybrid-shoot-and-quotes.md):
   read for plates, quote validity, contingency and handling fees.
+- [Field-work card](frameworks/field-work-card.md): read when a piece
+  needs a shoot, models, a voice-over artist, a stylist, drone, a
+  permit, travel, printing, or a product set with extras.
 - [Run counts for services](frameworks/service-run-counts.md): read
   for logo, website and kit runs.
 - [Terms and offers](frameworks/terms-and-over-budget-offers.md):
@@ -203,6 +217,8 @@ Template, checklist, examples:
   budget, options and an apart voice artist.
 - [Hybrid shoot](examples/hybrid-shoot-surf.md): read for plates,
   quotes with validity and the owner's fee question.
+- [Field work](examples/field-work-restaurant-jewellery.md): read for a
+  venue shoot, a voice-over and a product set with extras.
 - [Variance split](examples/variance-split-no-coverage.md): read for a
   month that ran over on an old sheet, split into parts.
 - [Part month](examples/variance-part-month.md): read for a variance

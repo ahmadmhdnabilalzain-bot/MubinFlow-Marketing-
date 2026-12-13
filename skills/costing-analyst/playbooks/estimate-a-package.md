@@ -32,10 +32,15 @@ durations, months); the client's plan of post types if one exists; the
    ([formula](../frameworks/method-and-formula.md)). Done when the
    sheet shows USD, AED, times five and the rounded price.
 8. List the apart lines at cost. Done when each is quoted or "none".
+   A piece whose media is a shoot or a real-world service follows the
+   [field-work card](../frameworks/field-work-card.md); done when each
+   such line is its own line, outside the x 5 total.
 9. Run the [checks](../checklists/cost-sheet-checks.md), then hand the
    sheet to the Managing Director and Operations Manager.
 
 ## Decision points
+- The plan was chosen by the agent, not the client: cost that plan;
+  a clear client request wins and is what is costed (LEDGER 4fy).
 - Mix not given: use the assumed mix in the examples, say so at the
   top, and show the all-pictures and all-films prices.
 - An unverified rate above 10% of the total: tell the Managing

@@ -10,6 +10,11 @@ agency, never multiplied by five (owner, LEDGER 4ch).
 - Third-party licences: music, stock, fonts, creator rights.
 - Printing.
 
+Real-world services the agency arranges (a shoot, models, a
+voice-over artist, a stylist, drone, travel) are priced on the
+[field-work card](field-work-card.md): the higher end of three dated
+UAE sources, their own lines; a shoot adds the owner's 20% (4gc).
+
 ## Rules
 - At cost and outside the total: the price is cost x 5 plus these at
   cost, shown separately in the proposal.
