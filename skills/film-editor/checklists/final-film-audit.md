@@ -38,7 +38,7 @@ machine check, automated check, not applicable. A pass needs evidence.
 14. A14 Passes. Each pass names the signed rough-cut version. Evidence: the
     three version lines.
 
-Results that need ears or a moving picture are `viewer confirmed` when a
-viewer's report is given and sure, otherwise `held for machine check`. Arabic
-lettering and the speech-to-text read-back of a paid spot are always `automated
-check`.
+Results that need ears or a moving picture are `viewer confirmed` when
+`viewer-frames` reports it with the frame ids, otherwise
+`held for machine check`. Arabic lettering and the speech-to-text
+read-back of a paid spot are always `automated check`.

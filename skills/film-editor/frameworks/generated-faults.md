@@ -68,6 +68,49 @@ title in front of it (if the title is also meant to be there); a
 J-cut that moves the eye to sound; a scale change; a speed-up. Say in the
 `rough-cut` what each choice hides.
 
+## Nested rates
+
+Read when a clean rate is given in layers (per clip, per shot-length
+band, per venue) and someone wants a hold-length limit from it. [judgment]
+
+1. Write each rate with its denominator: "clean in 9 of 10 clips" is per
+   clip; "a fault in 2 of 8 shots over 4 seconds" is per band; a phone
+   rate and a screen rate are per venue. A rate with no denominator is
+   not used.
+2. Build the small table: rows are bands, columns are venues, each cell
+   a count of clean over a count made.
+3. Multiply down the branches. Rates in layers are conditional, not
+   additive: clean in the band times clean in the venue given the band.
+   Never add them, and never average a venue split into one number.
+4. Show the venue split as a second table, not a blended number.
+5. Only then set a hold-length limit, as a trigger for a check (frame
+   by frame at the joins), not a ban; see
+   [claims and samples](../playbooks/review-claims-and-samples.md) Part B.
+6. The test plan reads the frames with the reader panel and
+   `viewer-frames`; no human viewers are asked.
+
+Worked case (invented): clips of 2 to 4 seconds are clean in 18 of 20
+on phone and 19 of 20 on a screen; clips over 4 seconds are clean in 9
+of 15 on phone and 12 of 15 on a screen. Two tables, one per venue and
+band. For a 6-second phone shot: 9 of 15 is 0.6 per clip, not the mean
+of the two venues. Trigger: any phone shot over 4 seconds gets the
+frame check; the screen rate is reported beside it, not merged.
+
+## Evidence for a disputed fault
+
+When a client or reviewer disputes a fault (a flicker, a melt, a drift),
+prove it with automated evidence only, in this order:
+
+1. The join or frame numbers, at the film's own rate.
+2. Stills at the frame before, on and after.
+3. The measured number from the suite's probe (`edit_look`), with the
+   file named.
+4. The `viewer-frames` read of those frames, with the frame ids.
+5. The reader-panel result with its date.
+
+"Viewer" in the final film audit means this automated viewer. No human
+reader is asked; state the residual risk in a line.
+
 ## Real or synthetic
 
 A Gemini viewer reading a cut cannot judge whether footage is real or

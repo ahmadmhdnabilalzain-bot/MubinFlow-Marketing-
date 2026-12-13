@@ -16,6 +16,8 @@ silent and be better with sound.
 
 ## The test (do it for every rough cut)
 
+Run this for every plan, including a second plan for the same job.
+
 1. Render the draft with the audio muted (the suite's `render`, mode
    `draft`).
 2. List what the sound carries: every claim, number, name, price, call to
@@ -27,6 +29,22 @@ silent and be better with sound.
 5. Watch the whole film muted for beats that now do nothing: a joke, a
    sting. Give each a visual equivalent or cut it.
 6. Write the result in the `rough-cut`'s `openIssues` if anything is open.
+
+## Mandatory elements in a short bumper
+
+The legal line, the price, the name and the call to action must each be
+on screen for their full reading time ([reading time](reading-time.md))
+while the film is muted.
+
+1. Compute each element's reading time first, then sum them against the
+   film length; elements may share a frame range only if they are read
+   one after another or sit in separate zones and each still gets its
+   full time.
+2. If the sum does not fit, shorten the element (not the claim's
+   meaning) or lengthen the film; a change of length is a plan change.
+3. Never carry a mandatory item by voice alone; its visible carrier is a
+   title or a caption.
+4. Write the sum, element by element, in the `rough-cut`.
 
 ## Limits of what you can say
 

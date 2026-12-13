@@ -56,6 +56,13 @@ overuse.
 7. A clip with a ramp, hold or reverse has no sound in the suite [S19];
    the sound pass supplies it.
 
+## Joining real and generated action
+
+Match speed first, within the limits above, then cut at the peak of the
+movement and check the frames either side. The method and its checks are
+in [cut-point rule](cut-point-rule.md), section Joining real and
+generated action. [judgment]
+
 ## Retiming to fit
 
 When a shot is a few frames too long or short:

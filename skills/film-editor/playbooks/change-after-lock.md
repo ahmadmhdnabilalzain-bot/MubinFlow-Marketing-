@@ -29,12 +29,40 @@ reviewer, the client, a pass's maker, a claim change. Read
    equal length; (b) change a title or caption only; (c) trim and give the
    frames back from a gap in the same shot; (d) unlock, change, re-lock
    as v+1.
-5. Say the cost to the Director before doing it. Never change a locked
-   cut on a verbal request.
+5. Say the cost to the Director before doing it (Pricing a change).
+   Never change a locked cut on a verbal request.
 6. If a new version: build it from the signed one; keep the old
    timeline; sign-off again; tell each pass maker which shots and frames
    changed.
 7. Record in the changelog: version, date, change, who asked.
+
+## Pricing a change
+
+The editor never sets a price. State the class, name the cost lines, hand
+the numbers to the `account-manager`. [judgment]
+
+- Price = the `costing-analyst`'s cost sheet x 5, in AED, no discount
+  (LEDGER 4ch).
+- One revision is included, on clear, workable feedback within the signed
+  brief (4ea). Vague feedback goes back for clarification first; it does
+  not use the round.
+- A different direction, or a reorder of locked shots, is a change order:
+  paid first, no cancellation (4ea).
+- Say which of three the request is:
+  1. Free revision: clear feedback, inside the brief, first round.
+  2. Reinstating an earlier version: no generation cost if its source
+     files were kept ([keep generated sources](keep-generated-sources.md));
+     only the edit and the passes that re-run are costed.
+  3. Regenerating a shot that was not kept: the cost-sheet line for that
+     provider and model, times the expected attempts, x 5.
+- Cost lines to name: generation (provider, model, attempts), grade,
+  sound and composite re-runs, edit time, versions to rebuild.
+
+Worked case (invented): a client asks to go back to the first cut of a
+cafe film after the second was approved, and the first version's clips
+were deleted. It is class 3 for each deleted shot, not a free revision:
+list the shots, take each cost-sheet line x expected attempts x 5, add
+the re-run passes, send the sum to the `account-manager`.
 
 ## Decision points
 
