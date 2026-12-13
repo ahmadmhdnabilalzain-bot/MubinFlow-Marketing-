@@ -48,8 +48,8 @@ An object that jumps too far between frames strobes instead of
 moving. Measure displacement `d = distance in px / frames`.
 
 - Without motion blur: keep `d` at 4 per cent of the frame width
-  or less (43 px per frame on a 1080-pixel width). Above it, edges
-  stutter at 24 to 30 fps. [judgment]
+  or less (43 px per frame on a frame 1080 pixels wide; 77 px on 1920
+  wide). Above it, edges stutter at 24 to 30 fps. [judgment]
 - With blur: blur length in pixels is `d x shutter angle / 360`.
   At 180 degrees the blur is half the per-frame step. Exposure
   time is `(angle / 360) / fps`: 1/60 s at 180 degrees and 30 fps
@@ -122,3 +122,12 @@ All values below are [judgment].
   are 0 (continuous) or at least 4 frames. [judgment]
 - Real overlap forgotten: all parts stop on the same frame and the
   piece looks mechanical.
+
+## Frame width base and scaling
+
+Every pixel size, speed and tolerance in this pack is measured on a frame
+1080 pixels wide, the width of a 1080 x 1920 vertical frame. A 1920 x 1080
+(1080p) frame is 1920 pixels wide, 1.78 times that, not 1080.
+Rule: scale every pixel value by actual width over 1080. Per cent of
+width values do not scale. Worked line: the 2 px tracking tolerance on a
+3840-wide frame is 2 x 3840 / 1080 = 7.1 px (about 7 px).

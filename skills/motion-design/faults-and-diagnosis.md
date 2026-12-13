@@ -24,7 +24,8 @@ input it could touch. Thresholds are starting points. [judgment]
 ## Strobing
 
 - Symptom: largest step in a burst over 4 per cent of the frame width
-  unblurred (43 px at 1080), edges double or ghost.
+  unblurred (43 px on a frame 1080 pixels wide; scale by width over
+  1080), edges double or ghost.
 - Cause: distance too large for the length of the move, or a curve with
   a steep start (standard decelerate, emphasized decelerate) on a
   short move.
@@ -78,7 +79,8 @@ input it could touch. Thresholds are starting points. [judgment]
 ## A track that slips
 
 - Symptom: the anchor's distance from the feature at sampled frames
-  exceeds 2 px at 1080 width and grows with time.
+  exceeds 2 px on a frame 1080 pixels wide (scale by width over 1080)
+  and grows with time.
 - Check first: was the track smoothed, and was a perspective surface
   tracked with a single point?
 - Change: re-track with planar or four points; unsmooth a lock-on

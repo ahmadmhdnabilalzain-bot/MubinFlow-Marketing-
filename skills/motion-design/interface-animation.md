@@ -52,8 +52,9 @@ still version of a product screen is the graphic designer's
 
 ## The cursor
 
-- A cursor is 28 to 36 px high on a 1080-pixel canvas so it reads
-  on a phone. Use neutral cursor art, not a system artwork.
+- A cursor is 28 to 36 px high on a canvas 1080 pixels wide (scale by
+  width over 1080) so it reads on a phone. Use neutral cursor art, not a
+  system artwork.
 - Path: a curve, not a straight line; offset the control point 8 to 12
   per cent of the path length from the straight line (the arc
   principle). Seeded: a deterministic offset per move, never random at
@@ -88,7 +89,8 @@ still version of a product screen is the graphic designer's
 - Hold the zoomed state for the reading time of the text inside it,
   then return in 12 frames, or cut to the next framing.
 - UI text the viewer must read is at least 32 px high on the final
-  1080-pixel canvas; if it is not, zoom or call it out. [judgment]
+  canvas 1080 pixels wide (scale by width over 1080); if it is not,
+  zoom or call it out. [judgment]
 - Never zoom into a region that the capture rendered below 100 per
   cent of its pixels.
 
