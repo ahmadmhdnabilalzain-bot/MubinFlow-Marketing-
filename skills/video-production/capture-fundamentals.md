@@ -40,7 +40,7 @@ or freezes motion, ISO adds noise when raised [S44][S45].
   [judgment]
 - ND filter: holds a slow shutter and a wide aperture in bright sun
   where the camera has no ND built in; cheap and often forgotten in
-  the Gulf's midday light. [judgment]
+  the UAE's midday light. [judgment]
 - Phones and the triangle: the phone's app sets ISO and shutter
   itself unless a pro camera app is used; tap to expose and hold to
   lock ([light.md](light.md)). Write "lock exposure on the face" rather

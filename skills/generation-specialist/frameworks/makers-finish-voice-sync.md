@@ -58,7 +58,7 @@ and are being re-read; quote them as estimates. Back to
   rejected (400): strip the track or clear it first.
 - Credits: 1,000 characters a minute. Dollar rate for the API: not read;
   USD 0.12 a minute (pricing page, 2026-12-11).
-- Languages: Arabic (Saudi Arabia, UAE) is on the v1 list of 29; the v2
+- Languages: Arabic (with a UAE variant) is on the v1 list of 29; the v2
   list is not found.
 
 ## ElevenLabs voice isolator

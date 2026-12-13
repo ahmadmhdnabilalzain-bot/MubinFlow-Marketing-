@@ -25,8 +25,8 @@ Format sizes and limits sit in the
 - Reach can exceed the population share in some platforms (members
   include people outside the country). Treat as an upper bound.
 - Snapchat is flat (5.13m in 2025) and covers about 45% of the
-  population, a mid-tier channel here [S23][S22]. It is much stronger in
-  Saudi Arabia: see [neighbouring markets](neighbouring-markets.md).
+  population, a mid-tier channel here [S23][S22]. Test it only on
+  a small budget [judgment].
 - WhatsApp and Telegram publish no ad reach; the regulator factsheet
   below gives a 2023 share [S68]. A 2024 survey commissioned by an e-commerce
   vendor (1,000 UAE residents, run by YouGov) found 85% would prefer to
@@ -37,7 +37,7 @@ Format sizes and limits sit in the
 
 Decision rule: pick TikTok and Instagram for reach to under-35
 residents, LinkedIn for B2B, Google for intent, and test Snapchat only
-where a Saudi or Emirati youth audience is the target [judgment].
+where an Emirati youth audience is the target [judgment].
 
 ## Regulator factsheet: share of users, 2023
 

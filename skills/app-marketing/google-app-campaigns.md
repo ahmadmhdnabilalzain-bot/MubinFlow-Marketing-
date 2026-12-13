@@ -47,8 +47,9 @@ adjustment instead of cycling bids. [S25]
    campaign records fewer than about 50 purchases a week, optimise
    for a shallower event (registration) and move deeper when volume
    allows. [judgment]
-2. **Separate by goal and country.** One campaign for the UAE and
-   another for a wider Gulf launch, since cost and language differ.
+2. **Separate by goal and language.** One campaign for installs and
+   another for in-app actions; Arabic apart from English, since cost
+   and creative differ.
    [judgment]
 3. **Languages.** Supply Arabic and English text and Arabic video;
    Google mixes assets, so every combination must read well. [S24]

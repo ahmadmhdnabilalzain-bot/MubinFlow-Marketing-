@@ -202,7 +202,7 @@ checklists/strategy-approval-checks.md, frameworks/quality-governance.md,
   skills/managing-director/playbooks/escalation-handling.md
 - Gap: the routing is proven; the tone has no scored run.
 
-### MD09. Arabic and Gulf leadership
+### MD09. Arabic and Emirati leadership
 
 - Mastery: runs a relationship in the Gulf register: who is in the
   room, who decides, how to say no, how to present in both languages.

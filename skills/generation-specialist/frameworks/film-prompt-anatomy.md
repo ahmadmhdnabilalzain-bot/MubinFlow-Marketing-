@@ -34,8 +34,8 @@ dropping a layer hands that decision to the model's default [S8].
   in the prompt [S7]. The plan block lists the ratio as a setting; the
   prompt never carries it (one rule: [method N6](prompt-method.md)).
 - Speech: every spoken line is in quotes with its language, and for
-  Arabic the dialect named in the same line (Gulf, Egyptian,
-  Levantine or standard) [judgment; `scores-hs-method.md` PM3].
+  Arabic the dialect named in the same line (Khaleeji or
+  standard) [judgment; `scores-hs-method.md` PM3].
 - The guide's marks, when sound must be told apart from picture: music in
   round brackets, a sound effect in angle brackets, dialogue in braces,
   an on-screen caption in square corner brackets [S7]. Use the brackets

@@ -62,8 +62,7 @@ cap, and what happens above it is not stated there [unverified].
 
 ## Where the data sits (UAE)
 
-- BigQuery runs in three Middle East regions: Dammam, Doha and Tel
-  Aviv; none is in the UAE [S148].
+- BigQuery has no region in the UAE [S148].
 - AWS has a UAE region, `me-central-1` [S153]. Azure lists UAE North and
   UAE Central [S154].
 - Any platform or warehouse hosted outside the UAE is a cross-border

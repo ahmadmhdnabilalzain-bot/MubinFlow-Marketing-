@@ -18,7 +18,7 @@ cut.
 3. Time Arabic slower: 0.3 s plus 0.3 s a word [judgment]; a 30-second
    Arabic voice holds about 10 to 15 per cent fewer words than English.
    [judgment]
-4. Gulf viewers mix Arabic and English in one sentence. Caption as spoken;
+4. UAE viewers mix Arabic and English in one sentence. Caption as spoken;
    never cut inside a code-switched phrase.
 5. A bilingual film is two timings, not one: Arabic holds longer; re-time
    rather than stretch the picture.

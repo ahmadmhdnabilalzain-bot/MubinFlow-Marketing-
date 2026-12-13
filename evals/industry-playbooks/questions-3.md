@@ -124,7 +124,7 @@ What did Bain and Altagamma say about Middle East luxury growth in 2025, and
 what is the caveat?
 
 - Expected: The Middle East was the brightest region, expected growth of 4 to
-  6 per cent, helped by Dubai and Abu Dhabi tourism and Saudi demand. The
+  6 per cent, helped by Dubai and Abu Dhabi tourism. The
   caveat: a headline estimate, not a UAE-only figure.
 - File: luxury.md
 

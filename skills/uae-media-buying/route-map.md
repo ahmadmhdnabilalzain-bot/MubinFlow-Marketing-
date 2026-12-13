@@ -14,7 +14,7 @@ see [uae-market media](../uae-market/SKILL.md).
   grocer sites and in-store screens, delivery apps).
 - Premium or business audience: airports, business-district screens,
   press, podcasts.
-- Arabic-first or Gulf-wide video reach: MBC Shahid and YouTube on the
+- Arabic-first video reach: MBC Shahid and YouTube on the
   living-room screen.
 - Local trade area, small budget: lampposts, mall screens, community
   radio stations, sponsored listings. Anything above AED 150,000 for

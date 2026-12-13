@@ -10,7 +10,7 @@ rules on advertising and consent in [compliance](../compliance/SKILL.md).
 
 - Eleven v4 and v4 Turbo list Arabic (`ar`) among 90+ languages [S1]
   [S10]. v3 lists it among 70+ [S1].
-- Multilingual v2 lists "Arabic (Saudi Arabia, UAE)", but takes no
+- Multilingual v2 lists Arabic with a UAE variant, but takes no
   `language_code` [S1][S2].
 - No page names a Gulf, Khaleeji or Emirati form of Arabic as a model
   setting. The Arabic product page says only that it "can adapt to

@@ -1,0 +1,88 @@
+# Playbook: scope a many-piece brief against the estimate
+
+Verified: 2026-12-13
+
+## Trigger
+
+A client asks for several lengths, languages and shapes at once ("one
+hero, two cut-downs, six bumpers, Arabic and English, three screens")
+and the estimate was written for the hero. Also when a client says the
+rest "is just editing".
+
+## Inputs
+
+The estimate in units from the host; the storyboard's shot count; the
+deliverables rows from [plan the deliverables](plan-the-deliverables.md);
+the step rules in
+[takes and attempt budget](../frameworks/takes-and-attempt-budget.md);
+the voice rule in `media-generation` (`voice.md`: one script, one step).
+
+## Steps
+
+1. Count files, then stop: files = pieces x languages x shapes. A
+   hero, two cut-downs and six bumpers in two languages and three
+   shapes is 9 x 2 x 3 = 54 files. Files cost editor time. They do
+   not, by themselves, cost generation units. Done when the number is
+   written and labelled "files, not units".
+2. Count steps, which is what the estimate pays for: every shot, plate,
+   voice track, music bed, upscale or repair that makes new media. Ask
+   of each piece, in this order: does it need a picture that no master
+   shot gives? does it need a line nobody has voiced? does it need a
+   shape the master crop cannot give? Done when each piece has three
+   yes or no answers.
+3. Price the yeses. A cut-down built from master shots and master
+   lines is an edit: 0 steps. A line nobody has voiced is a voice step,
+   but all new lines of one language read in one script are one step
+   (`voice.md`), so six bumper lines are 2 steps (one a language), not
+   12. A shape whose action falls outside the crop is a second
+   composition: each new shot is a declared step.
+4. Sum: shots + voice + music + second compositions. Compare with the
+   estimate. Worked case, Mirsaal Dates (fictional), estimate 24 units
+   at one unit a step: 14 hero shots + 2 voice reads (hero, ar and en)
+   + 1 music bed = 17. Six bumper lines, two languages: +2 = 19. Left:
+   5 units. Done when the sum and the remainder are written.
+5. Test the shapes before promising them: lay the 9:16 and 4:5 crops
+   over every storyboard frame. A frame where the product or the face
+   leaves the crop is a second composition. If 3 of 14 fail, that is
+   3 units: 19 + 3 = 22, still inside 24, with 2 left. If 6 fail, 25:
+   over. Done when each frame is marked "crop holds" or "recompose".
+6. Set the figures of the plan beside the sum: plan figure = sum x 1.1;
+   ceiling = estimate x 2 (the product's rule). Never "use the
+   ceiling to fit". Done when both are written.
+
+## Decision points
+
+- Sum inside the estimate with at least 10 per cent spare [judgment]:
+  accept; reply with the table below; lock the list.
+- Sum inside but spare under 10 per cent: accept only if the three
+  riskiest steps already have a fallback that costs no paid call.
+- Sum over: do not trim attempts. Offer in this order: (1) fewer
+  bumpers reading existing hero lines; (2) one shape recomposed in
+  the edit with a tighter crop of the same shot; (3) a priced extra
+  estimate from the host. Say which the client chooses and by when.
+- The client's "just editing" is right for cut-downs and wrong for
+  new lines and new compositions. Say so with the counts.
+
+## Output
+
+A reply with one table (piece, new picture, new line, new shape,
+steps), the sum against the estimate, the one decision the client must
+make, and the date the deliverables lock. After lock, a new piece is a
+change of scope, priced before work (see
+[plan the deliverables](plan-the-deliverables.md)).
+
+## Quality gate
+
+Files and steps are never mixed in one number; every "0 steps" row names
+the master shots and lines it reuses; the remainder is written.
+
+## Failure modes
+
+- Quoting 54 files as 54 units, or 14 shots as the whole estimate.
+- Counting each bumper's voice as a step per file.
+- Promising a shape before the crop test.
+- Letting a third hook in because "it is only a cut".
+
+## Effort
+
+Thirty minutes with the storyboard open.

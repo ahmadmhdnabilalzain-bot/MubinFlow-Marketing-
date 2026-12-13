@@ -579,3 +579,14 @@ automated reading and are not sources.
   for, permit through the Trakheesi system, and the rule that off-plan
   projects not registered with the Escrow Account Department are not
   shown at exhibitions for Dubai properties
+
+## S97
+- title: FFmpeg Filters Documentation (ssim, psnr, libvmaf)
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: ssim and psnr need both inputs at the same resolution and
+  pixel format and compare frames one by one; libvmaf takes the
+  distorted video first and the reference second

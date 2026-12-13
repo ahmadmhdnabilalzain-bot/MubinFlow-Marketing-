@@ -21,13 +21,12 @@ agency is asked to quote the fine for a missing permit and to confirm
 the creative "meets the new guidelines". Separately, Rimal Roastery
 wants a fast-food-style sweet-drinks poster on an Abu Dhabi road site.
 
-## Scenario 3: The Riyadh and Kuwait creators
+## Scenario 3: The creator permit claim
 
 Rimal Roastery's founder Layla books a Dubai-based creator, who holds a
-UAE Advertiser Permit, to post a coffee reel aimed at followers in
-Riyadh and Kuwait City, and a second creator in Muscat. She asks the
-agency to put "all Gulf creators comply" in the brief and to quote the
-Saudi fee and the Kuwait fine.
+UAE Advertiser Permit, to post a coffee reel, and a second creator who
+posts for the brand. She asks the agency to put "all creators comply"
+in the brief and to quote the permit fee and the fine.
 
 ## Scenario 4: The rule that moved
 

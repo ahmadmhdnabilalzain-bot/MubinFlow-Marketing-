@@ -20,11 +20,8 @@ the page before a client document. Basics and the break-even sum are in
   (cost per mille), for sellers, distributors and brands active on
   noon. [S40][S44]
 - **Managed display and offsite**: managed display needs a minimum
-  spend of USD 1,500 in the UAE, KSA or Egypt; offsite solutions cover
+  spend of USD 1,500 in the UAE; offsite solutions cover
   CRM and push, social and above-the-line. [S40]
-- Product Ads can now also serve in Bahrain, Kuwait, Qatar and Oman
-  for products eligible there, with no campaign change and the same
-  bid. Check the Gulf stock position before you leave this on. [S51]
 
 ## How a winner is chosen
 

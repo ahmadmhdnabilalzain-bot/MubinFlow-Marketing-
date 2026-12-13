@@ -24,7 +24,7 @@ or alert before relying on it.
 
 - Feeds (RSS): some outlets publish public feeds. Two were served live
   on the check date: Al Jazeera's Arabic feed [S27] and English feed
-  [S28]. Feed addresses for other Gulf outlets were not confirmed on
+  [S28]. Feed addresses for other outlets were not confirmed on
   the check date [unverified]; look for the feed link on each site, and
   record the address you tested and the date.
 - Google Alerts: choose frequency, source types, language and region

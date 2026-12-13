@@ -339,3 +339,14 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: P
 - supports: 18 characters a second unless noted; event 20 frames to 6 seconds;
   IMSC1.1 37 characters a row, 2 rows; closed captions 32 a row
+
+## S4006
+- title: CSS Text Module Level 3, 7.2.1 Cursive Scripts
+- publisher: W3C
+- url: https://www.w3.org/TR/css-text-3/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: an engine that cannot expand cursive text without breaking
+  its joins must apply no letter spacing; even letter spacing in Arabic
+  is shown as the bad example

@@ -35,7 +35,7 @@ a streaming app. Social video is in
 
 - Job: reach people who skip social and are away from the phone, and
   add video completion at scale [judgment].
-- Fit: Arabic-first families, Gulf-wide launches through MBC Shahid,
+- Fit: Arabic-first families reached through MBC Shahid,
   and premium audiences on YouTube [judgment].
 - Not for: response in a week. Pair with search so the interest it
   creates is caught [judgment].

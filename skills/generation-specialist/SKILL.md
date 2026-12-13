@@ -121,6 +121,11 @@ Playbooks, one per job (every prompt is built through the
   read for one room across shots or a property tour.
 - [Mascot across clips](playbooks/mascot-held-across-clips.md):
   read for a mascot held across clips.
+- [Identity drift in a series](playbooks/series-identity-drift.md): read
+  when a character's face, colour or build changes by episode 4 or 5.
+- [Match a re-encoded delivery](playbooks/match-reencoded-delivery.md):
+  read when a platform re-encoded the ad and someone must prove the live
+  file is the delivered master.
 - [Aerial and time-lapse](playbooks/aerial-drone-and-time-lapse.md):
   read for a view from above or a time-lapse.
 - [Crowds and contact](playbooks/crowd-people-and-contact.md):
@@ -138,10 +143,10 @@ Playbooks, one per job (every prompt is built through the
 - [Shot plan from reports](playbooks/shot-plan-from-reports.md): read
   before any generation; [example](examples/shot-plan-from-reports.md).
 - [Queues and limits](playbooks/queues-and-limits.md): when it waits.
-- [Audit](playbooks/audit-first-attempt.md): monthly.
-- [Variants](playbooks/batch-variants-and-localisation.md): versions.
-- [Match to live](playbooks/match-generated-to-live.md): join a live cut.
-- [Stall plan](playbooks/stall-plan-no-photographs.md): a stalled piece.
+- [Audit](playbooks/audit-first-attempt.md): monthly;
+  [variants](playbooks/batch-variants-and-localisation.md): versions.
+- [Match to live](playbooks/match-generated-to-live.md): join a live cut;
+  [stall plan](playbooks/stall-plan-no-photographs.md): a stalled piece.
 - [Client note](playbooks/client-in-the-room.md) and
   [poster](playbooks/layered-poster.md).
 - [Arabic text test](playbooks/arabic-text-model-test.md): before Arabic.
@@ -181,28 +186,24 @@ Frameworks:
 - [Accept rows](frameworks/accept-rows.md): read to write the checks.
 - [Fragrance](frameworks/recipes-fragrance.md) and
   [Ramadan](frameworks/ramadan-back-schedule.md) back-schedule.
-- [Food, interiors](frameworks/recipes-food-and-interiors.md): read for them.
-- [Cars, fashion, property](frameworks/recipes-cars-fashion-property.md):
-  read for those.
+- Recipes: [food, interiors](frameworks/recipes-food-and-interiors.md);
+  [cars, fashion, property](frameworks/recipes-cars-fashion-property.md).
 - [Dress and settings](frameworks/emirates-dress-settings.md):
   read before any person.
 - [Cookbook](frameworks/higgsfield-cookbook.md) parts
   [2](frameworks/higgsfield-cookbook-2.md),
   [3](frameworks/higgsfield-cookbook-3.md),
-  [4](frameworks/higgsfield-cookbook-4.md): one entry per model.
-- [Gulf method](frameworks/gulf-method.md): read for what the Gulf
-  changes at each layer of the method.
-- [Gulf pictures](frameworks/gulf-method-pictures.md): read for Arabic
-  in pictures and right-to-left layout.
-- [Gulf voice, calendar](frameworks/gulf-method-voice-calendar.md):
-  read for Arabic voice and Ramadan, Eid and National Day beats.
-- [Sound method](frameworks/sound-method.md): read first for sound.
-- [Beats and timing](frameworks/sound-method-beats-and-timing.md): read
-  to place sound in time.
-- [Loudness](frameworks/sound-method-loudness.md): read to measure
-  generated sound.
-- [Arabic voice](frameworks/sound-method-arabic-voice.md): read when
-  speech or song is Arabic.
+  [4](frameworks/higgsfield-cookbook-4.md).
+- [UAE method](frameworks/gulf-method.md): what the UAE changes per layer.
+- [Gulf pictures](frameworks/gulf-method-pictures.md): Arabic in pictures;
+  [voice, calendar](frameworks/gulf-method-voice-calendar.md): Arabic
+  voice; Ramadan, Eid, National Day beats.
+- [Sound method](frameworks/sound-method.md): read first for sound;
+  [beats and timing](frameworks/sound-method-beats-and-timing.md);
+  [loudness](frameworks/sound-method-loudness.md);
+  [Arabic voice](frameworks/sound-method-arabic-voice.md).
+- When the voice changes between clips or parts, open
+  [voice](../media-generation/voice.md) in `media-generation` first.
 - [Fault causes](frameworks/fault-causes.md): read to trace a fault
   to its layer and pick the repair.
 - [Film faults](frameworks/fault-causes-film.md): read for film fault
@@ -235,9 +236,8 @@ Templates, checklists, examples:
 - [Advisory post](examples/tharwa-vat-post.md): no word asked of a model.
 Role files:
 
-- [UAE angle](uae.md): read for language, law, season.
-- [Tools](tools.md): read when driving Higgsfield.
-- [Sources](sources.md): read to check a fact.
+- [UAE angle](uae.md): read for language, law, season; [tools](tools.md):
+  read when driving Higgsfield; [sources](sources.md): to check a fact.
 
 Shared: [media-generation](../media-generation/SKILL.md),
 [video-production](../video-production/SKILL.md),

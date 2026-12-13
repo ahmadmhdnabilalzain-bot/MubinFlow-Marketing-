@@ -28,7 +28,7 @@ approved or accepted by any authority.
   right to left, and read back by the Arabic check (`arabic-check`,
   LEDGER 4er). A model is never asked to draw Arabic lettering.
   `arabic-brand-sheet` carries the signed wording.
-- Arabic voice-over aimed at a Gulf listener follows the dialect rules
+- Arabic voice-over aimed at a UAE listener follows the dialect rules
   in `generation-specialist`, `frameworks/sound-method-arabic-voice.md`.
   Plan the voice as its own step with its own attempts.
 - Numerals, dates and the Hijri date: choose the form once in the plan
@@ -59,7 +59,7 @@ approved or accepted by any authority.
   interior or night [judgment]. Write the hour in the shot row; a
   prompt says "low sun, long shadows" only for a time the sun can
   make them.
-- Skin ranges widely across the Gulf. Light each face for its own
+- Skin ranges widely across the UAE. Light each face for its own
   skin and check the grade on the range (`colourist` pack, skin
   frameworks); do not set one exposure for all.
 - White dress (kandura, abaya, ghutra) clips in a bright frame. Expose

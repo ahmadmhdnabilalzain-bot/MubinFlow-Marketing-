@@ -20,7 +20,7 @@ Verified: 2026-12-10
   profile videos. Try `AE`, then `SA`, then the creator's own
   country, one at a time. [S3][S8]
 - Meta ad searches take a two-letter `country`; use `AE` for UAE
-  work, or the GCC country the client sells to; `ALL` mixes markets.
+  work; `ALL` mixes markets.
   [S3]
 - Google search `region=AE` localises results; set it for any search
   used to find a UAE rival's profile. [S3]

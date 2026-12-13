@@ -78,17 +78,15 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
   skills/project-manager/frameworks/critical-path-and-buffers.md
 - Reference: PMI scheduling method; Goldratt critical chain, buffers.
 
-### PM03. Gulf working calendar
+### PM03. UAE working calendar
 
 - Mastery: counts working days right across weekends, Ramadan hours,
-  Eid and moving dates, for each market.
-- Proof task: schedule a delivery across Eid al-Fitr in the UAE and
-  Saudi Arabia.
+  Eid and moving dates, in the UAE.
+- Proof task: schedule a delivery across Eid al-Fitr in the UAE.
 - Measured by: engine Gulf calendar tests.
-- Pass line: all named tests pass, and: working days match the calendar for each
-  market; moving dates follow the stated rule; the tests pass.
-- Taught in: uae.md, playbooks/multi-market-adaptation.md,
-  playbooks/estimate-and-schedule.md; scenario 8
+- Pass line: all named tests pass, and: working days match the UAE calendar;
+  moving dates follow the stated rule; the tests pass.
+- Taught in: uae.md, playbooks/estimate-and-schedule.md; scenario 8
   (under `skills/project-manager/`, evals under `evals/project-manager/`)
 - State: built
 - Backed by: packages/engine/src/marketing/gulf-calendar-work.ts,

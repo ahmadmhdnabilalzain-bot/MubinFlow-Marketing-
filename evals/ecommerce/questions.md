@@ -82,15 +82,15 @@ dynamic bidding either up and down (up to 2 times, auto targeting only)
 or down only; 200 products per campaign. Files: marketplace-advertising.md,
 noon-ads.md.
 
-### Q18 What Saudi customs duty exemption applies to online shipments?
-Exempt from duty when total value, including shipping, is under SAR
-1,000; 15 per cent VAT still applies. File: gcc-selling.md.
+### Q18 At what level must a UAE online seller register for VAT?
+Above AED 375,000 of taxable supplies and imports in a year; voluntary
+registration from AED 187,500. File: pricing-promotions.md.
 
 ### Q19
 
-What fee does Saudi customs charge on online-store shipments up to SAR 1,000?
-SAR 15 for declaration processing, from 6 October 2024. File:
-gcc-selling.md.
+Do UAE return and disclosure rules bind a seller based abroad?
+Yes, when it sells to UAE consumers; the UAE e-commerce law reaches
+foreign sellers. File: delivery-returns.md.
 
 ### Q20
 
@@ -147,7 +147,7 @@ If the bid is above 5 per cent of the product price, consider lowering
 it (AED 3.10 on a AED 62 bag). File: noon-ads.md.
 
 ### Q31 What is the minimum for noon managed display?
-USD 1,500 in the UAE, KSA or Egypt; self-serve display is billed per
+USD 1,500 in the UAE; self-serve display is billed per
 thousand impressions. File: noon-ads.md.
 
 ### Q32 How much of talabat's adjusted EBITDA comes from ad technology?

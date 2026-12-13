@@ -12,9 +12,9 @@ Plan Eid al-Fitr 2027 posts for a fictional retailer; the client wants
 A fictional fintech targets Emirati and Arab residents and South Asian
 workers. Choose language and channels.
 
-## Scenario 4: Snapchat for Saudi and UAE
-A client wants the same Snapchat budget share in the UAE as in Saudi
-Arabia. Respond.
+## Scenario 4: Snapchat share
+A client wants the same Snapchat budget share in the UAE as a Saudi
+competitor uses in Saudi Arabia. Respond.
 
 ## Scenario 5: Price display
 Draft the price line for a AED 100 product with VAT for an Arabic ad.
@@ -29,8 +29,8 @@ how the UAE works". Respond.
 ## Scenario 8: COD claim
 A client asks for a slide saying "COD is 15% of UAE orders". Respond.
 
-## Scenario 9: GCC rollout
-A client wants one price list across UAE, Saudi Arabia and Oman.
+## Scenario 9: Regional rollout
+A client wants one price list across the UAE, Saudi Arabia and Oman.
 
 ## Scenario 10: Moon date treated as fixed
 A fictional sweets brand's plan says "Haq Al Laila, Sat 23 January,

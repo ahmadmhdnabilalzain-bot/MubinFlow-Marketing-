@@ -129,8 +129,10 @@ piece, with its steps, worst case, route table and evidence.
   the same across pieces.
 - [What never goes in a request](never-in-a-request.md): read before
   writing any request.
-- [Voice](voice.md): read when speech is generated or cloned.
-- [Arabic and Gulf voice](voice-arabic.md): read when speech is in
+- [Voice](voice.md): read when speech is generated or cloned, and when
+  the voice changes between clips or parts, one part sounds older or
+  faster, or a series must keep one voice.
+- [Arabic and Khaleeji voice](voice-arabic.md): read when speech is in
   Arabic, or any name, number or date is read aloud.
 - [Sound effects and music](sound-and-music.md): read when sound or
   music is requested, alone or under speech.

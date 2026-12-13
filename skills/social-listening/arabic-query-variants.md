@@ -56,8 +56,6 @@ said as ي, and ق as a hard g [S33]. Posts reflect this.
 - Dialect is not a country label. Do not tag a post "Emirati" from
   spelling alone; dialect-identification systems score low even in
   research settings (winning team 50.57 F1 in 2024) [S16].
-- Saudi, Kuwaiti, Omani and Qatari phrasing differs; Saudi coverage
-  belongs in the `gcc-markets` pack, not here.
 
 ## 4. Franco-Arabic (Arabizi, Arabic in Latin letters)
 

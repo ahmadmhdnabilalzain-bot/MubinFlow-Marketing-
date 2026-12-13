@@ -254,7 +254,7 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
   packages/engine/src/marketing/rates-table.ts,
   packages/engine/tests/marketing/rates-table.test.ts,
   skills/uae-media-buying/SKILL.md
-- Gap: the tests pass on fixture rates; no UAE or Saudi platform rate
+- Gap: the tests pass on fixture rates; no UAE platform rate
   is read from a live page or quote; no rate is checked against the
   buying pack's ranges.
 

@@ -69,15 +69,6 @@ practitioner or vendor.
 - tier: S
 - supports: advertiser permit for social promotion from 1 February 2026
 
-## S8
-- title: United Arab Emirates country commercial guide: eCommerce
-- publisher: US International Trade Administration
-- url: https://www.trade.gov/country-commercial-guides/united-arab-emirates-ecommerce
-- published: 2025-08-26
-- retrieved: 2026-12-06
-- tier: S
-- supports: UAE leads GCC e-commerce; 2020 sales and forecast
-
 ## S9
 - title: Dubai Real Estate Market: Annual Data Review 2025
 - publisher: Dubai Land Department

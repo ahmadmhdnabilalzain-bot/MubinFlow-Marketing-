@@ -467,7 +467,7 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
   calculation; the order email arrives.
 - State: partly built
 - Taught in: frameworks/gulf-commerce.md, playbooks/shopify-store-setup.md,
-  playbooks/woocommerce-setup.md, playbooks/salla-and-zid.md
+  playbooks/woocommerce-setup.md
 - Backed by: packages/pay-telr/package.json, packages/pay-stripe/package.json,
   skills/web-developer/frameworks/gulf-commerce.md,
   skills/web-developer/playbooks/shopify-store-setup.md,
@@ -600,7 +600,7 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Gap: Ran 2026-12-11 on a local fixture only; no live client site, and the
   Arabic is never scored (a reader model must read it).
 
-### W29. Platform builds: WordPress, Shopify, Salla, Zid
+### W29. Platform builds: WordPress and Shopify
 
 - Mastery: builds and hands over on the platform the client already runs, when
   that is the right call.
@@ -608,15 +608,14 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
   hand them over.
 - Measured by: connector tests; a test order or page published.
 - Pass line: 1 page or product published through the connector and read back,
-  for each of the 4 platforms.
+  for each of the 2 platforms.
 - State: partly built
 - Taught in: playbooks/wordpress-build-maintain.md,
-  playbooks/shopify-store-setup.md, playbooks/salla-and-zid.md,
+  playbooks/shopify-store-setup.md,
   playbooks/site-builders.md
 - Backed by: packages/connect-shopify/src/setup.ts,
-  skills/web-developer/playbooks/wordpress-build-maintain.md,
-  skills/web-developer/playbooks/salla-and-zid.md
-- Gap: connect-shopify only. No WordPress, Salla or Zid connector on this branch
+  skills/web-developer/playbooks/wordpress-build-maintain.md
+- Gap: connect-shopify only. No WordPress connector on this branch
   (the brief names connect-wordpress; it is not here). Size M each.
 
 ### W30. Images, video and fonts delivered light

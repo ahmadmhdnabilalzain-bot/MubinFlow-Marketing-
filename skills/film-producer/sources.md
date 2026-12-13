@@ -134,3 +134,14 @@ the files of the units that cite them.
 - tier: P
 - supports: the exhibitors' trade body that issued the 2014 guideline
   cited at S1 exists and is current; it holds no figure used here
+
+## S13
+- title: Orphan works diligent search guidance for applicants
+- publisher: UK Intellectual Property Office, GOV.UK
+- url: https://www.gov.uk/government/publications/orphan-works-diligent-search-guidance-for-applicants/orphan-works-diligent-search-guidance
+- published: 2014-09-17
+- retrieved: 2026-12-13
+- tier: P
+- supports: where to search for a holder: credits, metadata,
+  catalogues, collecting societies, and the ISWC (work) and ISRC
+  (recording) identifiers; no rule of law is taken from it

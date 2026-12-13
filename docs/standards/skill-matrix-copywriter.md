@@ -232,8 +232,8 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
   and claims gates.
 - Measured by: preflight consent and offers tests.
 - Pass line: zero held items left; each message has its consent basis and an
-  exit line; subject lines make no claim the body lacks. Reference: the UAE and
-  KSA messaging rules the pack cites, as written.
+  exit line; subject lines make no claim the body lacks. Reference: the UAE
+  messaging rules the pack cites, as written.
 - Taught in: playbooks/email-and-whatsapp.md, playbooks/seasonal-copy.md,
   frameworks/persuasion-and-manipulation.md
 - State: partly built

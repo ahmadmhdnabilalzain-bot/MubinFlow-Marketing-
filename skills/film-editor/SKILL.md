@@ -130,6 +130,14 @@ Playbooks:
   before sending a cut to anyone working in an editing application.
 - [Auto captions](playbooks/auto-captions.md): read for speech to timed
   words in Arabic or English.
+- [Keep generated sources](playbooks/keep-generated-sources.md): read when
+  someone wants to delete the generated clips because the master is safe.
+- [Captions across shapes and languages](playbooks/captions-by-shape.md):
+  read when Arabic wraps badly or its letters look broken in 9:16, or one
+  language runs longer than the window in a locked cut.
+- [Claims and small samples](playbooks/review-claims-and-samples.md): read
+  when the client wants "fully AI-generated" after a composite or stock fix,
+  or a reviewer wants a hard limit from a few clips.
 - [Close out and archive](playbooks/close-out-and-archive.md): read when a
   film is signed and delivered.
 - [Review and brief an editor](playbooks/review-and-brief-another-editor.md):
@@ -159,6 +167,9 @@ Frameworks:
 - [Structure](frameworks/short-film-structure.md): read for the hook,
   the turns and the end.
 - [Pace](frameworks/pace-by-platform.md): read to set shot length.
+- [One cut-point rule](frameworks/cut-point-rule.md): read when cuts feel
+  jerky or random, or land on the beat in some places and on the action in
+  others.
 - [Cuts and joins](frameworks/cuts-and-joins.md): read to choose a join.
 - [Speed and time](frameworks/speed-and-time.md): read before a retime.
 - [Faults](frameworks/generated-faults.md): read to name a fault.
@@ -212,6 +223,10 @@ Role files:
 - [UAE angle](uae.md): read for Arabic on screen, dress, season, taste.
 - [Tools](tools.md): read when driving the suite or a finishing engine.
 - [Sources](sources.md): read to check where a fact comes from.
+
+When the voice changes between clips or parts, open
+[voice](../media-generation/voice.md) in `media-generation` first: the fix
+is at the request, not in the edit.
 
 Shared packs, by entry only: [video-editing](../video-editing/SKILL.md),
 [video-production](../video-production/SKILL.md),
