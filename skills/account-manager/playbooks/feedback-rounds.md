@@ -90,9 +90,10 @@ criterion; a split test cannot be powered.
    Arabic, and the attention-case fields from the creative director's
    review. Record every score.
 4. A live A/B cannot reach a decision in a day. Show the sample size the
-   test would need, using
-   [test statistics](../../measurement/test-statistics.md), and say so
-   in one sentence.
+   test would need, and say so in one sentence. Open
+   [test statistics](../../measurement/test-statistics.md), "House figure
+   for sample size", rerun it at the client's own baseline and lift, and
+   quote that one number per variant (never a guess such as "thousands").
 5. If the margin is inside the panel's noise, decide on brief fit and record
    that the tie was broken by the brief.
 6. Write the decision and the deadline in the client's inbox the same hour.

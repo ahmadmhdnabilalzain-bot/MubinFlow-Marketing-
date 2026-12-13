@@ -3,8 +3,8 @@
 Read when a client gives its contact hours and wants night and weekend
 answers, or asks for 24/7 cover it has not funded. It extends
 [out-of-hours cover](out-of-hours-and-night-cover.md); the figures here
-are working rules [judgment] and every rate comes from the client's
-agreed rate card, read that day.
+are working rules [judgment] and every price is the costing analyst's
+cost sheet x 5, in AED, never a client rate card or a discount.
 
 ## Do this first: count the hours, then the share outside them
 
@@ -79,10 +79,10 @@ call is the Account Manager's and the gap goes to "Cost the gap".
 1. Count uncovered hours: 168 less the funded hours. Here 123.
 2. Count what is actually promised in them: the wake-up phone route
    (a named on-call person, two numbers) and any replies.
-3. Price each at the client's agreed rate for that kind of hour; a
-   night or weekend uplift only if the rate card states one. No rate
-   on the card means the line reads "rate not known: asked of the
-   Account Manager", never a guess.
+3. Send each kind of hour to the costing analyst; the price is the
+   cost sheet x 5 in AED, with a night or weekend line only if the
+   sheet has one. No sheet yet means the line reads "price not known:
+   asked of the costing analyst", never a guess.
 4. For true 24/7 replies: 168 hours over a 40-hour week is 4.2
    people before leave and sickness, so say "more than four".
 5. Write the choice the client has: (a) holding line plus on-call for
