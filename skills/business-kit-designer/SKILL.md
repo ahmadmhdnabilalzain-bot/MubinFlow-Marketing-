@@ -246,4 +246,5 @@ Shared: [uae-market](../uae-market/SKILL.md) (business landscape,
 culture), [compliance](../compliance/SKILL.md) (claims, likeness,
 sector rules), [platform-specs](../platform-specs/SKILL.md) (social
 sizes), [media-generation](../media-generation/SKILL.md) (generated
-pictures, only where the client has none).
+pictures, only where the client has none),
+[design-foundations](../design-foundations/SKILL.md) (type, fonts, space).

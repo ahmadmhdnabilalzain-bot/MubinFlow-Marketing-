@@ -1,0 +1,87 @@
+# Thumb zones and tap targets
+
+Use when placing buttons, navigation and forms on a phone screen, or
+when asked how big a tap target must be.
+
+Map: how people hold phones from "Grip"; placement from "Zones"; sizes
+from "Targets"; spacing from "Spacing"; traps from "Traps".
+
+Verified: 2026-12-13
+
+## Grip
+
+A field study of people using phones in public found 49 per cent using
+one hand, 36 per cent cradling the phone in one hand and tapping with
+the other, and 15 per cent using two hands, and observed people
+switching grips within a session [S49]. Design for one hand and a
+thumb, and never assume the grip. The figures are from 2013 on the
+phones of the day; screens are larger now, so the reachable fraction of
+the screen is smaller. [judgment]
+
+## Zones
+
+On a 390 by 844 phone the lower third (y from about 560 px) is the easy
+thumb zone; the top 100 px is the hardest corner to reach. [judgment]
+
+- Primary actions (book, buy, send) go in the lower third or in a bar
+  fixed to the bottom.
+- Navigation: a bottom tab bar of 3 to 5 items for apps; for sites a
+  top header with a menu button that opens a sheet reachable from the
+  bottom half. [judgment]
+- Destructive actions sit away from primary ones: 24 px or more apart,
+  or behind a confirmation.
+- Fixed bars cover content: add the bar's height to `scroll-padding`
+  and to the page bottom padding so focused fields are not hidden
+  [S81][S9].
+- Keep the thumb path short: one column, one action per screen region.
+
+## Targets
+
+- Minimum: 24 by 24 CSS px, with the spacing exception (a 24 px circle
+  centred on a smaller target must not touch another target) [S4].
+- Recommended: 44 by 44 CSS px [S5]. Web.dev says about 48 px,
+  roughly 9 mm [S32]; Android's accessibility guidance says 48 dp
+  [S60].
+- Pack rule: 44 px minimum, 48 px for the primary action and for icon
+  buttons in a dense bar. The checker flags 24 as a fail and under 44 as
+  a warning. [judgment]
+- A 24 px icon in a 44 px or 48 px button: the visual stays small, the
+  hit area grows through `min-inline-size` and `min-block-size` or
+  padding.
+- Inline text links in a paragraph are exempt from the minimum under
+  the WCAG exception for inline targets [S4]; give link lists in nav
+  and footers the full target.
+
+Built and run (390 by 844, touch emulation, console clean): a link and
+a button with `min-block-size: 44px` measured 44 px high (83 and 64 px
+wide).
+
+## Spacing
+
+- Gap between neighbouring targets: 8 px at least; 12 to 16 px for
+  frequently tapped pairs (quantity minus and plus, yes and no).
+- Row tap: the whole row of a list is the target, not a small arrow.
+- Fitts's law: time to reach a target depends on its distance and size
+  [S45]; so make the main action large and near the thumb, small and far
+  for the rare ones.
+- Remove tap delay and double-tap zoom on controls with
+  `touch-action: manipulation` [S75].
+
+```css
+button, a.btn, input, select { min-block-size: 44px; min-inline-size: 44px;
+  touch-action: manipulation; }
+```
+
+## Traps
+
+- Hover-only menus and tooltips: a phone has no hover; use tap and a
+  visible label [S77].
+- Close buttons of 24 px in the top corner: hard to hit; use a 44 px
+  area, or a full-width "Close" in the lower half of a sheet.
+- Sticky bars that stack (cookie banner, chat bubble, bottom nav):
+  together cover more than 25 per cent of the height; limit to one.
+  [judgment]
+- Swipe-only gestures with no button: provide a visible alternative.
+- Right-to-left: the thumb zone mirrors for left-handed use, not for
+  language; the primary button stays at the bottom, on the start edge of
+  the row.

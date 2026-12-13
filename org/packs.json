@@ -353,6 +353,12 @@
         "engagement-log"
       ]
     },
+    "design-foundations": {
+      "kind": "shared",
+      "minTopicFiles": 20,
+      "minSources": 30,
+      "minQuestions": 40
+    },
     "uae-market": {
       "kind": "shared",
       "minTopicFiles": 11,
