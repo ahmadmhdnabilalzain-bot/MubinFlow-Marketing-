@@ -1621,3 +1621,186 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: S
 - supports: the owner's browser reads of S171 to S178 with their stated
   gaps; sections 1 to 8
+
+## S185
+- title: About the Authority
+- publisher: National Media Authority (UAE)
+- url: https://www.nma.gov.ae/en/who-we-are/about-the-authority
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: the NMA was established under Federal Decree-Law No. (11) of 2025
+  as a federal authority under the Cabinet
+
+## S186
+- title: Public holidays
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays
+- published: 2026-10-29
+- retrieved: 2026-12-13
+- tier: P
+- supports: official holiday list: National Day 2 and 3 December (2 days);
+  Cabinet Resolution 27 of 2024 Art 3
+
+## S187
+- title: File VAT returns
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/finance-and-investment/taxation/vat/filing-a-tax-return-for-vat
+- published: 2026-03-30
+- retrieved: 2026-12-13
+- tier: P
+- supports: tax period quarterly below AED 150 million turnover, monthly at or
+  above; filing within 28 days; FTA may assign a different period
+
+## S188
+- title: Filing VAT Returns And Making Payments
+- publisher: Federal Tax Authority (UAE)
+- url: https://tax.gov.ae/en/taxes/Vat/vat.topics.aspx
+- published: 2024-05-16
+- retrieved: 2026-12-13
+- tier: P
+- supports: return filed and payment made within 28 days from the end of the
+  tax period
+
+## S189
+- title: Taxable Person Guide for Value Added Tax, VATG001, June 2018, issue 2
+- publisher: Federal Tax Authority (UAE)
+- url: https://tax.gov.ae/-/media/Files/EN/PDF/Guides/Taxable-Person-Guide-June-2018.pdf
+- published: 2018-06
+- retrieved: 2026-12-13
+- tier: P
+- supports: section 7.4: reverse charge mechanism, five conditions, self-
+  accounting as output tax, possible input tax recovery
+
+## S190
+- title: VATP046 Amendments to the VAT Decree-Law (public clarification)
+- publisher: Federal Tax Authority (UAE)
+- url: https://tax.gov.ae//Datafolder/Files/Guides/VAT/PublicClarifications/VATP046%20-%20Amendments%20to%20VAT%20Decree-Law%20-%2009%202026.pdf
+- published: 2026-09
+- retrieved: 2026-12-13
+- tier: P
+- supports: Article 48(1) amended by Federal Decree-Law No. 16 of 2025: no
+  self-issued tax invoice for concerned goods and services imported from 1
+  January 2026
+
+## S191
+- title: Royal Decree 58/2024 Issuing the Media Law
+- publisher: Oman official decree portal (decree.om)
+- url: https://decree.om/?p=27024
+- published: 2024-11-10
+- retrieved: 2026-12-13
+- tier: P
+- supports: published in Official Gazette 1570 on 10 November 2024; in force
+  the day after publication
+
+## S192
+- title: Law of Audiovisual Media, Royal Decree No. M/33 of 13 December 2017
+  (official translation)
+- publisher: Bureau of Experts, Council of Ministers (Saudi Arabia), hosted by
+  MISA
+- url: https://misa.gov.sa/app/uploads/2025/07/Law-of-Audiovisual-Media.pdf
+- published: 2017-12-13
+- retrieved: 2026-12-13
+- tier: P
+- supports: Saudi audiovisual media law; licence needed before audiovisual
+  media activity; 2019 amendment renames the ministry
+
+## S193
+- title: Legislative Decree No. (47) of 2002 regulating the press, printing
+  and publications (English guidance text)
+- publisher: Legislation and Legal Opinion Commission (Bahrain)
+- url: https://www.lloc.gov.bh/FullEn/L4702.docx
+- published: 2024-05
+- retrieved: 2026-12-13
+- tier: P
+- supports: Bahrain press law: licence from the Ministry for printing and
+  publishing; the Arabic gazette text governs; gazette date not shown
+
+## S194
+- title: Royal Decree 28/2018 Amending the Law of the Flag, Emblem and
+  National Anthem
+- publisher: Oman official decree portal (decree.om)
+- url: https://decree.om/2018/rd20180028/
+- published: 2018
+- retrieved: 2026-12-13
+- tier: P
+- supports: Article 12: emblem barred as trade mark or for commercial
+  advertising or promotion; permission needed to place it on products
+
+## S195
+- title: Law No. (72) of 2006 regarding the Emblem of the Kingdom of Bahrain
+  (English guidance text)
+- publisher: Legislation and Legal Opinion Commission (Bahrain)
+- url: https://lloc.gov.bh/FullEn/K7206.docx
+- published: 2025-04
+- retrieved: 2026-12-13
+- tier: P
+- supports: Article 4: emblem barred for commercial and industrial purposes
+  and from advertisements except by royal order; issued 15 October 2006
+
+## S196
+- title: UAE Flag and Official Portraits Guideline (copy hosted by the
+  Ministry of Higher Education)
+- publisher: UAE Government Media Office, via mohesr.gov.ae
+- url: https://mohesr.gov.ae/Ar/MediaCenter/Documents/UAE%20Flag%20and%20Official%20Portraits%20Guideline_Updated_Nov.pdf
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: no flag for commercial purposes, trade mark, advertising, or on
+  disposable items; standards bind individuals and private entities; portraits
+  not to be manipulated
+
+## S197
+- title: UAE authority warns against AI images of national symbols
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/uae-national-media-authority-warns-against-ai-images-of-national-symbols-rules
+- published: 2026-09-30
+- retrieved: 2026-12-13
+- tier: S
+- supports: NMA post: AI images or video of national symbols or public figures
+  without prior official approval breach the Media Content Standards
+
+## S198
+- title: Interior Ministry: It is prohibited to use Saudi flag as a trademark
+  or for commercial purposes
+- publisher: Saudi Gazette
+- url: https://saudigazette.com.sa/article/655199/SAUDI-ARABIA/Interior-Ministry-It-is-prohibited-to-use-Saudi-flag-as-a-trademark-or-for-commercial-purposes
+- published: 2025-09-22
+- retrieved: 2026-12-13
+- tier: S
+- supports: Ministry of Interior statement: flag not part of a trade mark or
+  for commercial purposes
+
+## S199
+- title: Saudi Arabia bans use of divine names of Allah on commercial packaging
+- publisher: Gulf News
+- url: https://gulfnews.com/world/gulf/saudi/saudi-arabia-bans-use-of-divine-names-of-allah-on-commercial-packaging-1.500408094
+- published: 2026-01-14
+- retrieved: 2026-12-13
+- tier: S
+- supports: Ministry of Commerce spokesperson: restriction covers printed
+  bags, packaging, promotional materials, especially short-term or disposable
+  use
+
+## S200
+- title: Children's digital safety
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/social-affairs/Priority-groups/children/Childrens-digital-safety
+- published: 2026-11-03
+- retrieved: 2026-12-13
+- tier: P
+- supports: Federal Decree-Law No. 26 of 2025; under-15 social accounts
+  barred; under-13 personal data barred unless strict conditions; Cabinet
+  Resolution 106 of 2026
+
+## S201
+- title: Kuwait's new media law: a comprehensive overhaul of the media
+  regulatory framework
+- publisher: Al Tamimi & Co
+- url: https://www.tamimi.com/law-update/the-technology-issue-2026/articles/kuwaits-new-media-law-a-comprehensive-overhaul-of-the-media-regulatory-framework/
+- published: 2026
+- retrieved: 2026-12-13
+- tier: S
+- supports: Decree-Law 102 of 2026 published in Gazette issue 1811 on 27
+  September 2026; six months to force; the official gazette page was not
+  opened

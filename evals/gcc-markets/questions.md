@@ -236,3 +236,16 @@ flip the order?
 Expected: Saudi Arabia; flip when no Saudi fulfilment, sector approval
 is faster elsewhere, or a Saudi deal is signed.
 File: gulf-launch-order.md
+
+### Q34
+When is Oman's National Day now, and which decree set it?
+
+Expected: 20 and 21 November; Royal Decree 15/2025 (gazette 1581, 26 January
+  2025).
+File: national-days.md
+
+### Q35
+What did the 2022 Omani holiday decree give for National Day?
+
+Expected: 18 and 19 November.
+File: national-days.md

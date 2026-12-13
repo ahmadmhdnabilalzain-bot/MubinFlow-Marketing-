@@ -43,3 +43,15 @@ each year, so plan no date. Permit questions go to the compliance
 pack's promotions file.
 
 File: calendar-fixed.md
+
+### Q5
+How many official holiday days a year does the u.ae list give?
+
+Expected: 13 as listed (Eid Al Fitr listed as 4).
+File: calendar-fixed.md
+
+### Q6
+Which bidi class do Persian digits and Arabic-Indic digits have?
+
+Expected: Persian (extended) digits EN; Arabic-Indic digits AN.
+File: digits-and-bidi.md

@@ -39,3 +39,16 @@ posts live at 18:00, print the date on packs". Review it.
 ## Scenario 11: Calendar for a sector
 Build the sport, culture and community moments for 2027 for a
 fictional running-shoe retailer in Dubai.
+
+## Scenario U03-1: Official holidays and a count
+
+Practice set 1: "Is UAE National Day a two-day official holiday, is
+Commemoration Day a day off, and how many official holidays are there?"
+
+## Scenario U03-2: Digits and bidi in an Arabic poster
+
+Practice set 1: "Our Arabic poster has '+971 50 123 4567' and '25%'; in
+the proof the + and the % jump sides. Why, what do I test, and are
+Persian digits right for Dubai?" Fresh set: "A wedding invitation
+reads the date 5/12/2027 backwards in the proof. Why?" Variant: "Does a
+flipped RTL layout mirror numbers and the price?"

@@ -332,3 +332,73 @@
 - retrieved: 2026-12-10
 - tier: S
 - supports: Ministry of Information licence reminder to digital practitioners
+
+## S38
+- title: Royal Decree 88/2022 Determining the Official Holidays
+- publisher: Oman official decree portal (decree.om)
+- url: https://decree.om/2022/rd20220088/
+- published: 2022
+- retrieved: 2026-12-13
+- tier: P
+- supports: National Day 18 and 19 November under the 2022 decree; holiday
+  dates may be modified if public interest requires
+
+## S39
+- title: Royal Decree 15/2025 Amending Some Provisions of Royal Decree 88/2022
+- publisher: Oman official decree portal (decree.om)
+- url: https://decree.om/2025/rd20250015/
+- published: 2025-01-26
+- retrieved: 2026-12-13
+- tier: P
+- supports: National Day replaced with 20 and 21 November; Official Gazette
+  1581 of 26 January 2025; in force on issue
+
+## S40
+- title: Amiri Diwan Announces National Day Holiday
+- publisher: Qatar News Agency
+- url: https://qna.org.qa/en/News-Area/News/2025-12/16/amiri-diwan-announces-national-day-holiday
+- published: 2025-12-16
+- retrieved: 2026-12-13
+- tier: P
+- supports: National Day observed annually on 18 December; Thursday 18
+  December 2025 announced as the official holiday
+
+## S41
+- title: Bahrain Announces National Day and Accession Day Holidays for 2025
+- publisher: The Daily Tribune (newsofbahrain.com)
+- url: https://www.newsofbahrain.com/en/article/bahrain-announces-national-day-and-accession-day-holidays-for-2025-wk_post-123172.md
+- published: 2025-12
+- retrieved: 2026-12-13
+- tier: S
+- supports: circular closing government bodies on 16 and 17 December 2025 for
+  National Day and Accession Day
+
+## S42
+- title: CSC declares February 25-26 public holidays
+- publisher: Kuwait Times
+- url: https://kuwaittimes.com/article/39971/kuwait/other-news/csc-declares-february-25-26-public-holidays/
+- published: 2026-02-17
+- retrieved: 2026-12-13
+- tier: S
+- supports: Civil Service Commission closed government bodies on 25 and 26
+  February 2026 for National Day and Liberation Day
+
+## S43
+- title: Official Holidays in Saudi Arabia
+- publisher: Saudipedia (Saudi government encyclopaedia)
+- url: https://saudipedia.com/en/official-holidays-in-saudi-arabia
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: National Day 23 September official by royal order of 2004;
+  Founding Day 22 February official since a royal order of 27 January 2022
+
+## S44
+- title: Public holidays
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays
+- published: 2026-10-29
+- retrieved: 2026-12-13
+- tier: P
+- supports: UAE National Day 2 and 3 December, two days, public and private
+  sectors

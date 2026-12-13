@@ -62,6 +62,8 @@ planning and never says following it makes a client compliant.
   choosing or planning a Saudi sales channel.
 - [Saudi government buying](saudi-government-buying.md): read when a
   Saudi public-sector tender or ministry campaign is in play.
+- [National days](national-days.md): read for any Gulf National Day date,
+  "when is National Day in Oman" or how many days off each state gets.
 - [Qatar](qatar.md): read when a campaign or launch touches Qatar.
 - [Kuwait](kuwait.md): read when a campaign or launch touches Kuwait,
   and for the 2026 media law dates.
