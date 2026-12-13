@@ -20,9 +20,9 @@ support or return handling for a store.
 - Meta charges per delivered message from the business, by category
   (marketing, utility, authentication, service) and market; it does not
   charge for messages from users to a business. Per-message billing
-  began on 1 July 2025; the rate card in force since 1 October 2026
-  applies now, and a further rate update takes effect on 1 January
-  2027. Meta may change prices only on the first day of a quarter. [S13]
+  began on 1 July 2025. Rates change on a schedule Meta sets (a
+  quarter's first day at the latest read), so the card read on the day
+  of quoting is the only source. [S13]
 - Non-template replies are allowed only inside the 24-hour customer
   service window that opens with each user message; outside it, use an
   approved template. [S13]
@@ -31,9 +31,13 @@ support or return handling for a store.
   number 1,000 free service messages a month, charged from the 1,001st;
   the allowance does not roll over. Without a payment method on the
   account, messages past the free tier are not delivered. [S13]
-  Unresolved (pricing page read 11 Dec 2026): the site says service
-  messages are not charged, yet the card lists AED 0.0576; check
-  before relying on either.
+  Snapshot read 11 Dec 2026, not for quoting: the page and the rate
+  card disagreed on whether service messages are charged. Read the
+  platform's rate card on the day, and treat any per-message rate as
+  the symbol R_msg, never as a printed figure.
+- Cost model: messages sent x R_msg for the category, by market, read
+  from the rate card on the day. Quote a client a range tied to the
+  card's read date, never a single remembered figure. [judgment]
 - Ads that click to WhatsApp open a free entry point window, up to 7
   days, in which marketing, utility, authentication and service
   messages are not charged; reply within the service window to open it.
