@@ -8,16 +8,16 @@ daily subset every day (marked D).
 
 ## Map
 
-- Lines 22-40: is tracking alive and complete.
-- Lines 41-54: can sources and channels be told apart.
-- Lines 55-66: are the figures comparable.
-- Lines 67-86: do the sources reconcile.
-- Lines 87-98: is the statistics sane.
-- Lines 99-107: governance.
-- Lines 108-126: publisher and ad-server counts.
-- Lines 127-221: how wide a gap is allowed.
-- Lines 222-228: how to record the outcome.
-- Lines 229-236: what usually goes wrong.
+- Lines 22-45: is tracking alive and complete.
+- Lines 46-59: can sources and channels be told apart.
+- Lines 60-75: are the figures comparable.
+- Lines 76-98: do the sources reconcile.
+- Lines 99-110: is the statistics sane.
+- Lines 111-119: governance.
+- Lines 120-138: publisher and ad-server counts.
+- Lines 139-233: how wide a gap is allowed.
+- Lines 234-240: how to record the outcome.
+- Lines 241-end: what usually goes wrong.
 
 ## A. Tracking is alive and complete
 
@@ -27,6 +27,11 @@ daily subset every day (marked D).
 2. Each primary conversion fires once per real-world action. Test by
    submitting a test lead and a test order; the count rises by one in
    the analytics debug view and in each ad platform.
+   Double-fire check on live data: a conversion count about double
+   its sibling events (purchases near twice begin-checkout, leads near
+   twice form-start, or one order id on two rows) points to a tag
+   firing twice; find the two sources before any other reading
+   [judgment].
 3. Conversion values are in the right currency and match the order
    system within 2 percent on the same dates [judgment].
 4. Order or lead identifiers are unique: no repeated transaction id in
@@ -56,7 +61,11 @@ daily subset every day (marked D).
 
 12. Same date range, time zone and currency across all sources. UAE
     clients: set every platform and the analytics property to Gulf
-    Standard Time (UTC+4) and AED, or convert and say so.
+    Standard Time (UTC+4) and AED, or convert and say so. The
+    client's statement of a file's time zone beats a column name
+    ("UTC" or "local" in a header can be wrong). Test it with an
+    anchor event: one known order or lead at a known clock time; the
+    hour it shows in the file gives the offset [judgment].
 13. Attribution settings written next to every platform number
     (click and view windows, model).
 14. Both sides of a ratio come from the same system and period:
@@ -83,6 +92,9 @@ reconciling-reports.md).
 19. Browser and server event counts agree within the expected overlap
     and the de-duplication rate is high (see
     [server-side events](server-side-and-dedup.md)).
+    Where the overlap between two sources is unknown, report the
+    floor (the larger single source) and the ceiling (the sum), not
+    the ceiling alone [judgment].
 
 ## E. Statistical sanity
 

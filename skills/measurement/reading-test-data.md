@@ -12,12 +12,13 @@ in [test statistics](test-statistics.md).
 
 ## Map
 
-- Lines 22-37: a test still running.
-- Lines 38-71: arms that reached unequal audiences.
-- Lines 72-91: metrics that disagree.
-- Lines 92-110: replications, winner's curse.
-- Lines 111-138: split results, Simpson's paradox.
-- Lines 139-144: what usually goes wrong.
+- Lines 23-38: a test still running.
+- Lines 39-72: arms that reached unequal audiences.
+- Lines 73-92: metrics that disagree.
+- Lines 93-141: replications, winner's curse, repeat after an unclear
+  first read (planned or not).
+- Lines 142-169: split results, Simpson's paradox.
+- Lines 170-177: what usually goes wrong.
 
 ## Reading a test in flight
 
@@ -102,11 +103,41 @@ smaller [S112][judgment]. So:
    the rule is a new test.
 4. Scale in steps while confirming: ship to a share of traffic and
    keep the holdout.
-5. Combine repeats of the same test by pooling the counts and
-   recomputing the interval; do not average the p-values.
+5. Before combining a repeat with the first run, ask one question
+   first: was the repeat planned before the first look, or run because
+   the first read was unclear? Then follow the matching case.
 
-Two tests that disagree are one test with a wide interval. Pool them
-before concluding either way.
+Two cases for a repeat:
+- (a) Planned in advance, same metric, rule and allocation, the number
+  of runs fixed before any result. Pool the counts and recompute the
+  interval; do not average the p-values [S103][judgment].
+- (b) Run because the first read was unclear ("flat, so run it
+  again"). The decision to run again depended on the data, so this is
+  a second look with a stopping choice, as in peeking: a pooled
+  interval is too narrow and the false-positive rate rises
+  ([test statistics](test-statistics.md), peeking) [S103][judgment].
+  Do not present the pooled figure as the answer. Report it as
+  exploratory, say that the choice to re-run depended on the first
+  result, and decide on a fresh confirmation read alone, sized as in
+  item 2. Where the first interval's low end is at or below zero, size
+  it on the smallest lift worth acting on.
+
+Worked case for (b) (fictional email subject test, click rate). Run 1:
+A 100 clicks of 2,000 (5.0 percent), B 120 of 2,000 (6.0 percent); gap
+1.0 point, interval about -0.4 to +2.4: unclear. The team sends again,
+unplanned. Run 2: A 100 of 2,000, B 130 of 2,000 (6.5 percent); alone,
+gap 1.5 points, interval about 0.1 to 2.9. Pooled: A 200 of 4,000
+(5.0), B 250 of 4,000 (6.25); gap 1.25 points, interval about 0.2 to
+2.3. The pooled interval clears zero only just, and it was reached by
+choosing to look again after an unclear first run. It licenses "B may
+be better, worth a confirmation". It does not license "B wins by 1.25
+points" or a client claim of a proven lift. Next step: a fresh run read
+alone, about 8,000 sends per arm to detect 1 point at a 5 percent
+base [judgment: house sizing formula], with the rule written first.
+
+Two tests that disagree are one test with a wide interval, but a repeat
+chosen after seeing the first result is not a clean second sample.
+Pool only under (a); under (b) the pooled figure is exploratory.
 
 ## Split data
 
@@ -142,3 +173,5 @@ Rules for split results:
 - Comparing arms that reached different people.
 - Choosing the one favourable segment from a flat test.
 - Shipping the first winner without a confirmation.
+- Pooling a repeat run because the first read was unclear, and
+  reporting the pooled figure as the answer.
