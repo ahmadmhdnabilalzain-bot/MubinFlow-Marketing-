@@ -79,8 +79,13 @@ are tagged; the artifact follows its template; the
 
 ## Escalate
 
-- A task that names a market outside the UAE: outside the agency's scope;
-  say so and pass it to the account manager.
+- A task that names a market outside the UAE: run the decline test of
+  `skills/uae-market/scope.md`. Decline means stop: one line to the
+  account manager, no content advice, no differentiation list, no
+  regulator, no figure for that market; do the UAE-side work ([UAE](uae.md)).
+- Budget below the plan's fixed-cost floor: name the floor and raise it
+  with the performance-lead and the managing director, in writing
+  ([scope under a cut](frameworks/scope-under-a-cut.md)).
 - To the performance-lead: spam-policy tactics, traffic-risk changes
   (migration, mass redirects, noindex), rank guarantees, paid conflicts.
 - To the web-developer (change set): code, redirect, robots, hosting.
@@ -121,6 +126,8 @@ The client's switch sets the level (1 by default, 2 when off).
   with the redirect mapper.
 - [Hreflang pairs](playbooks/hreflang-pairs.md): read for English and
   Arabic pairs.
+- [Scope](uae.md): read when a brief names another country, "our Saudi
+  folder", "other market", "does not rank in X".
 - [Keyword research](playbooks/keyword-research.md): read for `keyword-map`,
   Arabic keyword variants, search volume gaps, spellings Search Console misses.
 - [On-page change set](playbooks/on-page-change-set.md): read for changes.
@@ -167,6 +174,12 @@ The client's switch sets the level (1 by default, 2 when off).
 - [Link quality and spam](frameworks/link-quality-spam.md): read to judge links,
   a paid listing, sponsored post or `rel` attribute, buyer or seller.
 - [Search Console](frameworks/search-console-reports.md): read for reports.
+- [Clean an export](frameworks/search-console-reports.md): read before any
+  script that totals Search Console files: "combine the exports", "append
+  this month's file", "weekly pull", "numbers do not match the console".
+- [Scope under a cut](frameworks/scope-under-a-cut.md): read when the
+  budget falls: "half the budget", "cut the retainer", "same results for
+  less".
 - [Forecasting and testing](frameworks/forecasting-testing.md): read to test.
 - [Test designs](frameworks/seo-test-designs.md): read for split tests.
 - [KPIs and share of search](frameworks/kpis-share-of-search.md): read for KPIs.
