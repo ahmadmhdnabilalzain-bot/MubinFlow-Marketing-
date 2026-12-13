@@ -38,9 +38,15 @@ the answer. The agent sends nothing to a station itself.
     [music clearance](music-clearance-request.md))
 11. Language: Arabic, English, both; a subtitle or caption need.
 12. Delivery route: upload portal, email, a courier of media.
+13. For a venue screen or LED wall: its refresh rate, the frame rates
+    its controller accepts, and whether it resamples.
+14. Whether the venue will set the controller to a multiple of our
+    delivery rate, and who confirms that in writing.
 
 Done when every line has an answer in writing, or `not given`; a
-`not given` row is held, not guessed.
+`not given` row is held, not guessed. Questions 13 and 14 go through
+the account manager to the venue; the method for the answers is
+"Refresh cadence on a venue screen" below.
 
 ## What is known (sources read 2026-12-10)
 
@@ -81,12 +87,63 @@ time 5 working days (as told by the buyer, written back). Masters:
 -16 LUFS, -2 dBTP; (3) Anghami WAV 30 s, loudness open, hold until
 answered. The 45-second request is cut to 30 s, not sped up.
 
+## Refresh cadence on a venue screen
+
+Read when a film plays on an LED wall or venue screen as well as
+online. Refreshes per frame = refresh rate / frame rate; the pattern
+of repeats is the refresh cadence.
+
+1. Ask the venue (through the account manager) the wall's refresh
+   rate, the frame rates its controller accepts and whether it
+   resamples (questions 13 and 14). Done when all three are written.
+2. Run `node scripts/refresh-cadence.mjs <refresh> <fps>`. When the
+   ratio is not whole, the repeat pattern is uneven (for example 2, 2,
+   3, 2, 3) and pans and tracking shots judder. Done when each shot
+   with a pan, a track or a scroll is listed as at risk.
+3. Offer, in order: the venue sets the controller to a multiple of the
+   delivery rate; or deliver at a rate that divides the refresh rate;
+   or accept the judder and say where. Done when one is chosen in
+   writing.
+4. A venue master is its own row: one master per destination, never a
+   conversion of another master. Stems are rate-independent, but the
+   beat grid and the cue frames are re-derived at the new rate. Done
+   when the grid and cue frames are re-run.
+5. If the picture speed changes, the audio changes with it: state the
+   ratio, the pitch in cents and the new tempo (the script's third
+   argument, the old rate, prints them). Done when the three are
+   written, or the speed is held and the frames repeated instead.
+
+Worked example (invented): a Dubai mall wall refreshes at 60 Hz and
+its controller accepts 24, 25, 30 and 60 fps. The online cut of the
+film is 25 fps. `refresh-cadence.mjs 60 25` prints: 2.4 refreshes per
+frame, not whole; repeat pattern 2, 2, 3, 2, 3. The slow push-in at
+0:11 to 0:14 will judder. `60 30` prints 2 per frame, whole. Choice:
+ask the venue for 30 fps and re-render the venue master from the
+edit at 30 fps with the grid and cue frames re-derived; the running
+time is unchanged. The rejected alternative, playing the 25 fps cut
+at 24 fps: `60 24 25` prints x0.9600, pitch -70.7 cents, tempo
+x0.9600: the 30 s film runs 31.3 s and the voice is audibly low.
+
 ## Failure modes
 
 - One file for all destinations.
 - A loudness figure from memory, not from the station.
 - Measuring the timeline, not the export.
 - Sending before the script clearance lead time.
+- A venue master made by converting the online cut.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Hand-in check
+
+Ask before sending:
+
+- Does every row of the sheet have a written answer or `not given`?
+- Is each master made from the stems for its own destination, with its
+  measured values and the date?
+- For a venue: is the refresh cadence written, with the shots at risk?
+- Did the sheet go to the station or venue through the account manager,
+  with nothing sent by me, and nothing sent to the owner?
+- If a delivery was refused, is the reason one sentence with the
+  nearest workable alternative in the same reply (ledger 4gi)?

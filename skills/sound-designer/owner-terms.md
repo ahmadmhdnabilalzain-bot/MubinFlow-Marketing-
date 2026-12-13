@@ -12,10 +12,11 @@ invention and is never made.
 1. Payment in advance is final on the standalone services: no
    cancellation, no refund, no prorated settlement, no goodwill credit,
    no discount to keep a client.
-2. The price includes one revision round. Its feedback must be clear
-   and workable: specific points on the delivered work, inside the
-   signed brief. A vague point goes back to the client for
-   clarification before the round starts.
+2. The price includes one revision round. It is on the agency: the
+   quote carries no line for it, and the agency works to avoid
+   revisions. Its feedback must be clear and workable: specific points
+   on the delivered work, inside the signed brief. A vague point goes
+   back to the client for clarification before the round starts.
 3. A full rework, a new direction, a second round or a second version
    of a deliverable is a change order, priced at cost sheet x 5 in AED
    and paid before work starts.
@@ -28,6 +29,10 @@ invention and is never made.
    answered with a concession.
 
 ## For sound
+
+- Sort each client point first: defect, free revision, change order,
+  licence, refund or re-export. See "Classify every point" in
+  [client feedback repair](playbooks/client-feedback-repair.md).
 
 - A second master is the one free revision only if the feedback is
   clear and workable (what to change, where, by how much) and inside

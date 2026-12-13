@@ -21,9 +21,9 @@ source, layer, level, right.
 3. Set the brand's weight: premium, medical, financial or heritage
    brands get few or no whooshes; a young food or app brand more. Done
    when the brand's weight is a line in the pass.
-4. Place each effect: peak on the event frame (a frame late is safe);
-   a hit 1 to 2 frames early; a riser ends on the reveal; a whoosh
-   peaks at the middle of the join.
+4. Place each effect on the sync point, by the method in "Sync on a
+   blurred frame" below. A riser ends on the reveal; a whoosh peaks at
+   the middle of the join.
    ([sync](../frameworks/beat-grid-and-sync.md))
 5. Set levels against the voice: accents 6 to 10 dB below; beds 20 to
    30 dB below. High-pass 150 to 300 Hz on an effect near speech.
@@ -32,6 +32,37 @@ source, layer, level, right.
    24 frames at a cut; never digital silence under a cut.
 7. Remove: mute all effects, add back only the ones the film misses.
    Done when the count has fallen; keep that count.
+
+## Sync on a blurred frame
+
+Read when picture is blurred (a door in motion, a pour, a hit on a
+reveal) and the contact frame is not obvious.
+
+1. Step through the event frame by frame. The sync point is the first
+   frame of visible contact (the first frame the change can be seen),
+   never the last blurred frame. Done when the frame number is written.
+2. Place the peak on that frame. The onset may lead by 1 to 2 frames
+   so that the peak lands on it. Done when the cue row holds the peak
+   frame and the onset frame.
+3. Know the asymmetry: sound early is noticed at a shorter offset than
+   sound late. The broadcast detectability thresholds are about 45 ms
+   with sound early and 125 ms with sound late; the recommended zone
+   is narrower, +25 ms to -100 ms [S38]. Run
+   `node scripts/sync-window.mjs <fps>` for the film's rate and write
+   both limits in frames on the cue row. Done when the window is on
+   the row.
+4. Aim for the contact frame. The late allowance is a tolerance, not a
+   target; never place a peak late on purpose. Done when no peak sits
+   later than the contact frame without a written reason.
+
+Worked example (invented), with motion blur: a Dubai furniture film
+at 25 fps, a wardrobe door swings shut. Frames 118 to 121 show the door blurred;
+the edge first meets the frame at 122 and the gap is closed in 122.
+Last blurred frame is 121: wrong. First frame of visible contact is
+122. `sync-window.mjs 25` prints: 1 frame 40 ms; sound early limit 1.1
+frames; sound late limit 3.1 frames. Cue row: fx-07 door close,
+contact 122, onset 121 (1 frame before), peak 122, window 1.1 early
+to 3.1 late, aim 122.
 
 ## Decision points
 
@@ -52,3 +83,18 @@ source, layer, level, right.
   fade).
 
 **Effort:** 30 to 60 minutes for a 30 s film.
+
+## Hand-in check
+
+Ask before sending:
+
+- Is each effect's sync frame the first frame of visible contact, with
+  the window from the script on its row?
+- Is any accent closer than 3 seconds to another, or louder than
+  speech?
+- Does each sound have a source and a right on its row?
+- Is the revision the client may ask for the one free round, on the
+  agency, with no line for it on the quote; is a new direction a
+  change order at cost sheet x 5, paid first (ledger 4gg, 4ea)?
+- Does the first preview leave at least five days before the due date,
+  with 48 hours for the client and silence taken as approval (4ft)?
