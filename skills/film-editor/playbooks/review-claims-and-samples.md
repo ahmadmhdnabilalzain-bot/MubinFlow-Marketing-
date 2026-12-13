@@ -89,6 +89,11 @@ frame at most 12 frames (the existing rule in generated faults); any
 other shot over 4 seconds gets the check in step 4; the 4-second ban is
 not adopted. A second sample of 10 mixed clips runs next.
 
+Nested rates (per clip, band, venue) are read as in generated faults,
+section Nested rates: denominators, a table, conditional multiplication,
+a venue table apart. The test plan uses the reader panel and
+`viewer-frames`, not human viewers.
+
 ## Quality gate
 
 Every shot has a source; the claim is the strongest true one; any limit

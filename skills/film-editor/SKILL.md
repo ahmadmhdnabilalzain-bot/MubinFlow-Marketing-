@@ -196,14 +196,16 @@ Frameworks:
   "speeds do not match" too.
 - [Cuts and joins](frameworks/cuts-and-joins.md): read to choose a join.
 - [Speed and time](frameworks/speed-and-time.md): read before a retime.
-- [Faults](frameworks/generated-faults.md): read to name a fault.
+- [Faults](frameworks/generated-faults.md): read to name a fault; for
+  "clean rate", "per venue", "how long can a shot hold" too.
 - [Reading time](frameworks/reading-time.md): read to time any words.
 - [Cover frame](frameworks/cover-frame.md): read to pick a cover.
 - [Picture lock](frameworks/picture-lock.md): read for what a lock holds.
 - [What holds attention](frameworks/attention-in-the-emirates.md): read
   to judge an opening against local evidence.
 - [Reframing](frameworks/reframing.md): read to crop, push or re-shape.
-- [Sound off](frameworks/sound-off.md): read to test a film muted.
+- [Sound off](frameworks/sound-off.md): read to test a film muted; for a
+  "bumper", "6-second", "legal line", "price on screen" too.
 - [Dub, picture side](frameworks/picture-side-of-a-dub.md): read for a dub.
 - [Seats and routes](frameworks/nle-seats-and-routes.md): read when
   Premiere, Resolve or Final Cut is named.
