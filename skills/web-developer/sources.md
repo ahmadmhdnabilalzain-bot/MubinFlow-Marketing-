@@ -2141,3 +2141,11 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-13
 - tier: P
 - supports: rtl: 0 at rightmost position, negative towards the end
+## S270
+- title: Understanding SC 1.4.3: Contrast (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 4.5:1 text, 3:1 large text (18 point, 14 point bold)

@@ -33,6 +33,55 @@ validation after a fix. [S145]
 4. **Ship, then wait.** Field data lags 28 days; check Search Console's
    validation. Done when the report reaches "good" or you have a reason.
 
+## Field gaps
+
+When lab and field disagree, or two field sets disagree:
+
+1. **Mark every claim about what a field dataset covers as
+   unverified** (which browsers, whether in-app views are in or out,
+   origin or page level) until you have read that dataset's own
+   documentation. Write `[unverified]` and the document still to read.
+2. **State the gap as numbers**: lab, field, the percentile and the
+   device class of each.
+3. **List the causes that could explain it** (device mix, network,
+   cache state, in-app views, a template the lab never loads, a
+   third-party script) and give none a share yet.
+4. **Name one test that tells them apart** before assigning a share:
+   an enquiry-based measure (ask the visitors who complained which app
+   they opened the link in, from the enquiry form's source field) or a
+   split measure (the same page timed by a script on two groups, such
+   as in-app and regular browsers). Done when the test, its sample and
+   the day the answer arrives are written.
+
+Invented case: Hayat Dental's page shows lab LCP 2.0 s and field 3.1 s.
+The analyst says in-app views are excluded from the field set. That is
+unverified: the Chrome report's documentation is still to be read. Causes:
+slow phones, cold caches, in-app views. Test: add the opening app to the
+enquiry form for 14 days and time LCP for two groups. No share is split
+before that.
+
+## Plan the largest share
+
+A reported figure is not a plan. After a field figure, rank its
+sub-parts by share and act on the largest:
+
+1. List the sub-parts of the metric (LCP: first byte, load delay, load
+   time, render delay) with seconds and percent of the total.
+2. Name the first fix for the largest part, with its owner and a
+   measure that proves it. Done when the fix names one change and one
+   number that should move.
+3. The page-level data request is the second step, not the only one:
+   it tells you which pages carry the part, and the fix does not wait
+   for it.
+4. Give the client something to approve: the first fix, its cost line
+   and the re-test date.
+
+Invented case: origin LCP 3.0 s = first byte 1.2, load delay 0.2, load
+time 1.0, render delay 0.6. First byte is 40%: first fix is edge caching
+of the HTML with a Dubai location, measured by first byte under 0.6 s
+from a UAE phone. Second: ask for page-level data for the three
+templates. Third in rank: load time, an image-size pass.
+
 ## LCP
 
 LCP splits into server response (time to first byte), resource load

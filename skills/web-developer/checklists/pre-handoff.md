@@ -57,6 +57,28 @@ passes or fails on evidence; link the evidence in the `qa-report`.
 - [ ] HTTPS only, no mixed content; headers as agreed.
 - [ ] No secrets in source; script register updated.
 
+## Checks with no person
+
+The agency has no people in the loop (LEDGER 4cx, 4er): no check
+waits for a native speaker, a tester or anyone outside the agency. Each
+line below has an automated owner, or is UNVERIFIED with its residual
+risk written in the `qa-report`. Never name a person as an owner.
+- [ ] **Arabic proof**: shaping and bidi test; OCR round trip on the
+      rendered page at the sizes used; attested-usage sheet; two model
+      readers where the `gulf-reader` pack is held
+      (`packages/arabic-check`, `packages/reader-panel`). No
+      native-reader approval is claimed.
+- [ ] **Screen reader and device checks**: the named automated tools
+      (axe, WAVE, Lighthouse, the accessibility-tree walk, a device
+      profile in Chromium). Where a tool is not available, write
+      UNVERIFIED and list the residual risk (for example "reading order
+      under a real screen reader not observed").
+- [ ] **QA report owners**: every Arabic and accessibility line shows a
+      tool or UNVERIFIED with residual risk; none shows a client's
+      tester, a native reader or another outside person.
+- [ ] Residual risk is written down in the report, never sent to a
+      person to close.
+
 ## Launch gate (nothing goes live until every line passes)
 - [ ] Staging was approved in writing by the client's owner, with a
       link, phone and desktop screenshots in both languages.
