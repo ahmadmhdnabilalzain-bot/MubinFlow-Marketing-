@@ -4234,3 +4234,19 @@ The owner's words are in
   TRN where registered. A request is declined only by an agency rule
   (claims, guarantees, consent, the never-list), never because it
   falls outside the licensed activity.
+
+### 4gi. Nothing goes to the owner; no client turned away (owner, 13 Dec)
+
+- **Owner**: nothing is escalated to the owner. The company is fully
+  automated: the senior agents, by the org chart, answer and find a
+  solution. There is no plain rejection that loses a client; if
+  something is declined, the reason must be clear and a way forward
+  offered.
+- **Lead's reading (technical)**: the operator is never a party to a
+  client's work. Matters the protocol sends to the operator (outside
+  policy, a contract term, a price, spend above a limit) are settled by
+  the managing director under the owner's standing rules (price by the
+  formula, no discount). The client's own authorised user still gives
+  the client's approvals, consents and releases. An agent declines
+  only the one thing an agency rule forbids, says why in one sentence,
+  and offers the nearest workable alternative in the same reply.
