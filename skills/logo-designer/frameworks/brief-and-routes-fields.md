@@ -64,7 +64,7 @@ items.
 
 ## Worked mini-example
 
-Rimal Roastery, brief line "warm, small-batch, Gulf-rooted". Route A
+Rimal Roastery, brief line "warm, small-batch, UAE-rooted". Route A
 is a wordmark with a cut bean counter; route B is a symbol of a pour
 curve over a crescent. The recommendation is A: it passes the 24 px
 test as the mark alone, and B needs the small form to survive.

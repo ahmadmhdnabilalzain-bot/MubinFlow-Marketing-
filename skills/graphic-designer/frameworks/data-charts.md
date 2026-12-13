@@ -32,11 +32,22 @@ number, not a chart.
 8. Colour never carries meaning alone: add labels, patterns or
    direct annotation so greyscale and colour-blind viewers read the
    same story [S1].
-9. Arabic charts: bars and timelines read right to left in an Arabic
-   layout; numerals follow the client's convention (see the Arabic
-   typography framework). Do not mirror charts that are not language
-   dependent (e.g. a map or a clock); do mirror time axes in Arabic
-   text contexts [judgment].
+9. Direction in Arabic layouts. Mirror what carries time: a time
+   axis, a timeline, a sequence of years or steps runs right to left,
+   earliest on the right [S23] [S117]. Do not mirror what is not time:
+   the values, a quantity axis, a map, a clock, a media bar [S23].
+   Category bars (regions, products) sort by value and anchor on the
+   reading side, right. Digits stay in left-to-right order inside
+   every label; 2021 is never written 1202 [S117]. Numeral set follows
+   the client's convention (see the Arabic typography framework).
+   When source data or the client insists on left to right for time,
+   keep it only if the chart carries a printed arrow or the words
+   "oldest to newest" in Arabic, and record who chose it.
+10. Small charts in print (a pie or bar inside a card, price sheet or
+    report page): labels at 7 pt or more, source line 6 pt or more at
+    A4 [judgment]; 4 parts or fewer on a corner chart become one
+    stacked bar with direct labels, not a pie; if the labels will not
+    fit, the numbers go in a line of text and the chart is dropped.
 
 ## Worked mini-example
 
@@ -48,6 +59,14 @@ internal count, labelled "Tharwa client intake, Jan to Nov 2026, n =
 navy, two lines of explanation at 44 px, a thin bar below showing 24
 of 40 in amber on grey. Source line 24 px at the bottom. Legal
 disclaimer from compliance in the caption.
+
+## Worked RTL timeline
+
+Logistics report, Arabic spread, bars for 2021 to 2025. The 2021 bar
+sits at the right edge and 2025 at the left, the axis labels read
+right to left, the highlight is on 2025, and the quantity axis stays
+vertical from zero. Each year label is one left-to-right run. The
+headline states the takeaway; the source line has body and date.
 
 ## Failure modes
 

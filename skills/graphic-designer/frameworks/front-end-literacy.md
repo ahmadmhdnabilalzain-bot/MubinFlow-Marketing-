@@ -72,16 +72,15 @@ build matches.
 
 ## No-code and CMS limits
 
-- Webflow, Framer, WordPress with a page builder, Shopify, Salla and
-  Zid: each gives a fixed set of components, styles and breakpoints;
+- Webflow, Framer, WordPress with a page builder, Shopify:
+  each gives a fixed set of components, styles and breakpoints;
   the web-developer pack owns the choice. Design inside the platform's
   grid and style panel; ask which breakpoints it offers (many give a
   few fixed widths), whether it supports right to left per page and per
   element, how it handles custom fonts and whether the client can edit
   without breaking the layout [judgment].
-- Salla and Zid (Saudi-based store platforms used in the Gulf) and
-  Shopify store themes: product cards, filters and cart pages are
-  theme parts; a custom design means a theme edit; check what the
+- Shopify and other store-platform themes: product cards, filters and
+  cart pages are theme parts; a custom design means a theme edit; check what the
   theme's Arabic version looks like before promising [judgment;
   unverified: platform pages not read in this task].
 - The client's editors: give them locked components and a "do not

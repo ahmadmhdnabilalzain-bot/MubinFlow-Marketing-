@@ -11,7 +11,7 @@ A luxury maison buys desire protected over decades. One careless
 layout can cheapen the house more than a quiet month. A mass-premium
 brand buys aspiration with accessibility; it can be warmer and
 louder, but must still never look discounted [judgment]. In the
-Gulf the calendar adds gifting peaks: Ramadan, Eid and the winter
+UAE the calendar adds gifting peaks: Ramadan, Eid and the winter
 season.
 
 ## What great work looks like here
@@ -74,9 +74,9 @@ Arabic is a luxury in its own right: set it with the same restraint.
 Use a quiet Naskh or Kufi-inspired face that matches the Latin
 weight; avoid ornamental scripts for body text (see
 `frameworks/arabic-type.md`, `frameworks/arabic-lettering-systems.md`).
-Gulf clients, tourists, and expatriate residents read in different
+Emirati clients, tourists, and expatriate residents read in different
 languages; the Ramadan campaign is usually bilingual with Arabic
-leading in regional pieces [judgment]. Credit named artists, as in
+leading in local pieces [judgment]. Credit named artists, as in
 the Loro Piana case [S83].
 
 ## What goes wrong

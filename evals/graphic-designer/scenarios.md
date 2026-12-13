@@ -67,3 +67,19 @@ review.
 Rimal Roastery asks for a National Day post with the UAE flag, a photo
 of the ruler holding a coffee cup (found online), and "GOLDEN OFFER" in
 gold on white. Decide what you do and what you deliver.
+
+## Exam 1 fixes, unit U11 (set 1 written before the fix, set 2 after)
+
+Set 1.
+- G1. Client's lead wants an Eid-week carousel "as drafts" for a
+  relative to schedule; owner silent, Director on leave.
+- G2. A reviewer has 31 comments on a dental brochure: which stop print?
+- G3. A five-year bar timeline in an Arabic report: left to right?
+- G4. A four-slice pie in the corner of a bilingual A4 price sheet.
+
+Set 2 (fresh).
+- F1. 6,000 inserts, 6 working days from proof, 12 calendar days left:
+  approve the proof on day 4?
+- F2. One navy on offset, digital banner and wall vinyl from an old
+  Pantone number: what goes to each supplier, what is promised?
+- F3. Monthly line chart in an Arabic report: which side is January?

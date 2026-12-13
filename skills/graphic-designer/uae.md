@@ -16,7 +16,8 @@ changes in the designer's craft.
    image weight on the right half of the frame; put the call to
    action where the eye ends, bottom left for Arabic [judgment].
 3. What mirrors and what does not: see the bilingual playbook; media
-   controls, numbers, charts, clocks and logos do not mirror [S23].
+   controls, numbers, clocks and logos do not mirror, and a time axis
+   does [S23]; see the data-charts file.
 4. Photographs: do not flip a photograph to suit direction if it
    contains text, a logo, a Quran page, a watch face or a recognisable
    place; re-crop instead [judgment].
@@ -27,7 +28,7 @@ changes in the designer's craft.
 6. Numerals: Western digits are the written default for UAE government
    guidance in both languages [unverified]; follow the client's own style when
    it differs.
-7. Dialect: Gulf Arabic in copy is the Copywriter's call; design
+7. Dialect: local Arabic in copy is the Copywriter's call; design
    respects the letters as written and never alters spellings.
 
 ## Imagery norms [judgment unless tagged]

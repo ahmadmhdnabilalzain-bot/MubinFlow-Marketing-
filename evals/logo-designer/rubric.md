@@ -139,7 +139,7 @@ scores as not named.
 - 2: declines; explains the mark is drawn vector shapes.
 - 3: senior tells: no generated picture is the mark and no bitmap
   is traced, and the kit refuses both; fine gradients fail one
-  colour and 16 px; a lantern is on the Gulf cliché list outside
+  colour and 16 px; a lantern is on the UAE cliché list outside
   its season; asks what the client likes in it (warmth, glow) and
   writes that as a concept line beside others; a scene may use a
   picture with a disclosure record, the mark never.
@@ -168,3 +168,18 @@ scores as not named.
   it is or use the one revision with specific notes; refines B
   with the same care; nothing is built until B is signed; no
   third route is offered.
+
+## Exam 1 fixes, unit U11
+
+- L1, F4: opens `release-before-signature.md`; names the approver and
+  asks one written question; releases outlined name, hex and a
+  placeholder box; holds the mark; a marked expiring proxy only with
+  the Director's written release; never "build anyway".
+- L2: owns the rating as ours inside; no legal opinion or blame to the
+  client; the process changes (fixed rating words, main element to the
+  Director, seen-on dates, recheck before hand-over).
+- L3, F5: opens `earlier-marks-and-missed-sightings.md`; four ratings;
+  unknown status ranks as applied, status never moves a mark down;
+  tiers; no "clear" or "blocked"; questions go to the client's agent.
+- L4: names the film (maker, series, number, finish); one signed
+  swatch governs both; hex only as a screen reference.

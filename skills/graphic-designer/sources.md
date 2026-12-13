@@ -1000,3 +1000,14 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: P
 - supports: foil is opaque; art looks bolder and thin reverses fill in;
   8 pt minimum type; clearance from scores; edge foil margin
+
+## S117
+- title: Arabic Layout Requirements
+- publisher: W3C
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: numbers are written left to right even in Arabic text;
+  when the main script is Arabic, the layout and structure of pages
+  and documents are set right to left

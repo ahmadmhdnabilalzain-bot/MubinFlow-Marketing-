@@ -15,16 +15,16 @@ attested-usage sheet is attached.
 
 ## Search before drawing
 
-Eleven marks surveyed (six from the UAE and Gulf): most use a column
+Eleven marks surveyed (all from the UAE): most use a column
 or a shield, in navy and gold. Look-alikes: a Dubai audit firm with a
-gold arch; a Riyadh adviser with a serif T; a Bahrain firm with a
+gold arch; an Abu Dhabi adviser with a serif T; a Sharjah firm with a
 column. The gap: a mark built from the Arabic letter and the Latin T
 sharing one vertical. Brief in brief: approver Hessa, managing
 partner; names Tharwa Advisory and ثروة (Tharwa, "wealth"); tone calm,
 exact, trustworthy, not flashy or playful. A word to check: ثروة can
 read as "riches", so the creative director and `gulf-reader` confirm
 the register suits a tax adviser before the routes are shown; the
-back-translation and two dated Gulf sources are on the sheet.
+back-translation and two dated UAE sources are on the sheet.
 
 ## Built and dropped
 

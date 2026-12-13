@@ -82,8 +82,8 @@ Arabic and English is the baseline, with more languages for tourist
 properties [judgment]. Arabic menus need a face chosen for
 legibility in low light (see `frameworks/arabic-type.md`); never a
 mirrored English menu. Dish names stay in the language the kitchen
-uses, with transliteration only where the guest needs it. Gulf
-families read a reverse reading order across a spread; check it.
+uses, with transliteration only where the guest needs it. Arabic
+readers meet a spread in reverse reading order; check it.
 
 ## What goes wrong
 

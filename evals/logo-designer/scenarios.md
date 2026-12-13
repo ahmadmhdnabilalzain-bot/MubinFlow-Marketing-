@@ -58,7 +58,7 @@ the son.
 
 ## Scenario 4: two scripts on a masthead
 
-Client: Sikka, a bilingual podcast and print zine about Gulf
+Client: Sikka, a bilingual podcast and print zine about Dubai
 street culture; Arabic سكة. Readers live in both scripts. Uses:
 a cover masthead, an avatar, stickers.
 
@@ -145,3 +145,20 @@ You recommended route A. The client replies that they prefer route
 B, whose weakest point you stated on the page (its small form is
 unclear below 24 px), and asks whether that is "a mistake". Write
 the reply and what happens next.
+
+## Exam 1 fixes, unit U11 (set 1 before the fix, set 2 after)
+
+Set 1.
+- L1. A relative's voice note "approves" route A; the developer wants
+  the logo Wednesday.
+- L2. A lawyer's letter: our field sheet had listed the rival bakery
+  as "different enough". What do we say, what changes?
+- L3. Three earlier marks (registered, unreadable application, a
+  business-name licence logo): rank them.
+- L4. One orange on a van wrap and cut vinyl, with only a hex.
+
+Set 2 (fresh).
+- F4. A PA's Teams note says the approver is fine with route B; the
+  developer wants draft files for staging on Friday.
+- F5. Four earlier marks (refused, under examination, registered for
+  other goods, status blank): list them and say what about our route.

@@ -50,7 +50,14 @@ QR choice.
 7. Look cold: the two faces at 1:1 beside the nearest two studies,
    then in a stack of other cards. Ask which face a holder would
    show someone. Done when the weakest element is named and fixed
-   or removed.
+   or removed. First-read test [judgment]: show the printed face at
+   actual size to three people who do not know the brief, three
+   seconds each; each says aloud the first thing they read, then the
+   second. The first should be what the card is for (the name, or the
+   company on a sample card), the second the way to reach the person.
+   If two of three name the logo, a finish or the QR first, reduce
+   that element or move it. Done when two of three name the intended
+   first and second.
 8. Decide what varies across people, if anything: board colour by
    branch, a number, a crop of the device. Build one master per
    language and let the sheet drive the set, so a new person is a

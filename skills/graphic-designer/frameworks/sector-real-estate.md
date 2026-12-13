@@ -82,7 +82,7 @@ Buyers read English, Arabic, Russian, Hindi/Urdu, Chinese and others;
 many are overseas investors [judgment]. Decide the language set with
 the client before layout; extra languages each need their own
 layout check, not a text swap. Arabic leads on projects aimed at
-Emirati and Gulf buyers. Pair a geometric or neutral Latin with an
+Emirati buyers. Pair a geometric or neutral Latin with an
 Arabic face of matching weight and x-height (see
 `frameworks/arabic-type.md` and `frameworks/type.md`). Numerals: keep
 the permit number, prices and areas in the digits the client uses on

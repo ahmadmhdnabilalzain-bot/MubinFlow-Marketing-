@@ -18,7 +18,7 @@ changes in a logo job.
 - An Arabic name whose dots shift into another word is flagged and
   stopped before routes are shown.
 - Eastern or Western Arabic digits: choose once and record. The
-  Gulf commonly sees Western digits on commercial signage and
+  UAE commonly sees Western digits on commercial signage and
   Eastern digits on formal documents [judgment].
 
 ## Signs and surfaces

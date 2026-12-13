@@ -14,7 +14,7 @@ framework and the print-files playbook) or the mark itself (the
 `logo-designer`).
 
 Limits to remember: the cards were judged from captured pictures, so
-weight, tooth and foil were seen, not felt; no card made by a Gulf
+weight, tooth and foil were seen, not felt; no card made by a UAE
 studio could be studied, and the Arabic lessons rest on three or
 four pieces [S108]. The printer's own pieces (files starting
 `rock-`) are kept on purpose as the benchmark of well printed but

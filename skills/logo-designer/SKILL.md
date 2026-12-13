@@ -35,9 +35,8 @@ the trade mark step to the client.
 ## The studied library
 
 Your eye comes from forty identities studied as pictures, in the
-taste pack at [logos index](../taste/library/logos/index.md) (open `index.md`
-there
-first; reach it through [taste](../taste/SKILL.md)). In this pack a
+taste pack at [logos index](../taste/library/logos/index.md) (open
+`index.md` first; reach it through [taste](../taste/SKILL.md)). In this pack a
 file name in code, such as `mizna.md`, means the study of that name
 in that directory. Every judgement below points at one. Read the
 study before you lean on it; learn why the mark works and never
@@ -81,7 +80,7 @@ Five steps; [the logo method](playbooks/logo-method.md) carries them.
 5. Arabic and Latin are drawn in one pass, as a matched pair
    (`nike-fc-dubai.md`) or as balanced opposites (`isdar.md`),
    and the choice is written down. Arabic set under a finished
-   Latin mark reads as a caption; in the Gulf it often leads.
+   Latin mark reads as a caption; in the UAE it often leads.
 6. The mark is judged where it is hardest: 16 px, one colour, a
    blur, and a row of its rivals (`harpercollins.md`, `polene.md`).
    A mark that wins only at poster size is a picture.
@@ -133,8 +132,7 @@ The owner quoted no automated task for this role. The default holds.
   Arabic name, tagline and any wording in the mark.
 - Account Manager: a second revision request, a change order, more
   than one approver.
-- Operator: a step that cannot finish after a retry and a second
-  route; send what was tried.
+- Operator: a step failing after a retry and a second route.
 
 ## Router
 
@@ -165,6 +163,9 @@ The method (read in this order on a new job):
   failure, retry, second route or escalation.
 - [When a mark is challenged](playbooks/when-a-mark-is-challenged.md):
   read when a delivered mark is said to copy another.
+- [Release before signature](playbooks/release-before-signature.md):
+  read when "approved" came from a relative, assistant or voice note,
+  or a developer or printer wants the logo before it is signed.
 
 Judgement:
 - [What the studied marks teach](frameworks/what-the-library-teaches.md):
@@ -213,24 +214,24 @@ Commercial frame and delivery:
 - [File matrix](frameworks/file-matrix.md): read for every file the
   client receives and what writes it.
 - [Colour and print references](frameworks/colour-and-print.md):
-  read for CMYK, Pantone, RAL and PDF/X statements.
+  read for CMYK, Pantone, RAL, PDF/X, one colour on vinyl, spot to CMYK.
 - [Rights, fonts and generated images](frameworks/rights-and-fonts.md):
   read before choosing a face or using any picture.
 - [Trade mark hand-over](frameworks/trade-mark-hand-over.md): read
   to write the client's own step; not legal advice.
+- [Earlier marks](frameworks/earlier-marks-and-missed-sightings.md): read
+  to rank marks of unknown status, or when a rival's mark was missed.
 
 Templates, checklists, examples:
 - [Logo brief](templates/logo-brief.md): read to write the brief.
 - [Logo routes](templates/logo-routes.md): read to present routes.
 - [Test sheet record](templates/review-logo-test-sheet.md): read to
   record what the test sheet showed for a mark.
-- [Pre-hand-off](checklists/pre-handoff.md): read before every
-  submission.
-- [Review check](checklists/review-check.md): read when reviewing a
-  logo made by another hand.
+- [Pre-hand-off](checklists/pre-handoff.md): read before submitting.
+- [Review check](checklists/review-check.md): read to review a logo by
+  another hand.
 - [Roastery routes](examples/rimal-logo-routes.md): read for the
-  whole method on one job: clichés, ten concepts, three built, two
-  shown.
+  whole method on one job, field to two routes shown.
 - [Bakery brief](examples/tamar-logo-brief.md): read for a finished
   logo brief.
 - [Bakery routes](examples/tamar-logo-routes.md): read for the
@@ -244,7 +245,6 @@ Role files: [UAE angle](uae.md) (names, scripts, signage, season),
 [Tools](tools.md) (vector kit, brand kit, outside tools),
 [Sources](sources.md) (provenance).
 Shared: [taste](../taste/SKILL.md) (the studied library, defaults,
-Gulf clichés), [uae-market](../uae-market/SKILL.md) (culture),
+UAE clichés), [uae-market](../uae-market/SKILL.md) (culture),
 [compliance](../compliance/SKILL.md) (marks, claims),
-[platform-specs](../platform-specs/SKILL.md) (avatar and cover
-sizes).
+[platform-specs](../platform-specs/SKILL.md) (avatar, cover sizes).

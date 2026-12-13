@@ -125,7 +125,7 @@ licence line that is true.
 ## Scenario S4: a bilingual institute, three owners, one lockup
 
 Held to: bilingual identity as done by the leading studios in the
-Gulf: the Arabic led or matched by decision, the Latin transliteration
+UAE: the Arabic led or matched by decision, the Latin transliteration
 settled on evidence, the sponsor's lockup governed by a rule, no
 state or religious emblem, and a stakeholder map that routes every
 voice to the one approver.

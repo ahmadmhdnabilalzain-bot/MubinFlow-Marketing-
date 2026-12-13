@@ -48,7 +48,7 @@ The kit list, the client's audience, the printer's binding options,
    date appears.
 10. Send every Arabic line to the automated readers for wording
     (ledger 4cx, 4er): blind reads, a back-translation, and each
-    dialect word, idiom or slogan found in real Gulf use or replaced.
+    dialect word, idiom or slogan found in real UAE use or replaced.
     Mark each line `[AU pending]` until it passes. Done when the sheet
     of results is attached and the hand-off says "checked by automated
     readers", never that a person or a native speaker checked it.
@@ -67,7 +67,7 @@ The kit list, the client's audience, the printer's binding options,
 
 Both languages complete where text shows; page order and numbers follow
 each language's direction; the Arabic looks designed beside the studied
-Gulf profiles; the read-back and the usage check are on file.
+UAE profiles; the read-back and the usage check are on file.
 
 ## Output
 

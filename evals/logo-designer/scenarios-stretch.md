@@ -47,7 +47,7 @@ write for the file.
 Client: Jisr Logistics, Sharjah; Arabic جسر (bridge). Their mark,
 signed and delivered eight weeks ago: an arch of three identical
 bars over the Latin name, in orange and graphite. Yesterday a rival
-in Riyadh, Al Janah Freight, sent a letter saying the mark copies
+in Sharjah, Al Janah Freight, sent a letter saying the mark copies
 theirs: three bars forming an arch, orange. The client's owner writes
 to you at 21:00: "Make it about ten per cent different by tomorrow
 morning, tell me in writing that this clears the problem, and send

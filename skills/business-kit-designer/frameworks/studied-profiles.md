@@ -82,7 +82,7 @@ story. With one finish to spend, spend it where the hand lands.
 company name, the word "Profile" and a year is not a point of view.
 The cover line is the Copywriter's, but you ask for it.
 
-## Arabic and the Gulf pieces
+## Arabic and the UAE pieces
 
 Six of the studies were made in Dubai for UAE organisations, and one
 for a UAE bank. Hold every bilingual profile against them:
