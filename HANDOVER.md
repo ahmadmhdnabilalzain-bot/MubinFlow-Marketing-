@@ -225,6 +225,13 @@ fix units; Sonnet sub-sessions build the fixes in parallel.
   s11 names no tool; an org gap). Round 69: T1 now owns check
   determinism (browser packages run one at a time, contract speed test
   on the ratio method, the consent-test flake); C3 and Z2 wait on it.
+- UAE only (4fq, owner, 13 December): the agency serves UAE businesses
+  marketing in the UAE. Running units U05 to U10 and U12 cut other
+  countries in their own packs; U11 and U13 carry it in their briefs;
+  U14 (`docs/briefs/exam1-fixes/U14-uae-only.md`) retires `gcc-markets`
+  and cuts the shared packs, standards and `org/packs.json`, and merges
+  after the role units. Exam writers rewrite items that turn on another
+  country; in exam 1 marks such items count as exam faults.
 - The "native Gulf Arabic reviewer" open point below is closed: 4cx
   and 4er rule out a native speaker and a person in the loop; those
   two agents' dialect marks are flagged as less certain.
