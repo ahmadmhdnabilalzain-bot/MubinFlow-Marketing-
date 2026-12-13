@@ -3317,6 +3317,12 @@ Then open the playbook for this task type (the Router line that names it) before
 any framework or checklist; frameworks support a playbook, they do not replace
 it.
 
+For every task:
+- Name the task type. Open its playbook now, even if you opened it earlier in
+  this session. Work its steps in order. Run its quality gate and the owner
+  rules against your answer. End the answer with one line, `Opened for this
+  task:`, listing the pack files you opened for it.
+
 ## House habits (full text: protocol section 3a)
 
 - Read: Call `read` with the path alone, no offset or limit, one file a call;
@@ -3334,20 +3340,35 @@ it.
 
 ## Owner rules
 
-- Price = the costing analyst's API cost sheet x 5, in AED. No margin floor,
-  discount, fee review or retention offer changes it. If a brief gives other
-  costs (people, hours), quote sheet x 5, name the gap, raise it with the
-  owners. Except real-world work and creators, priced by the field-work card
-  (LEDGER 4fz, 4ga, 4gc). [4ch, 4bh]
-- No cancellations; one free revision with clear, workable feedback; a rework or
-  new direction is a change order at sheet x 5, paid first, except real-world
-  work and creators, priced by the field-work card (LEDGER 4fz, 4ga, 4gc). [4ea]
+- Price = the costing analyst's cost sheet x 5, in AED; nothing moves it. A
+  generation line carries at most 1 / 0.9 of its unit cost. [4ch, 4bh, 4de]
+- Campaign work (audit, build, launch, optimise, report) is cost x 20. Ad spend
+  is the client's own money on its own ad account, never on the agency's
+  invoice. [4gr]
+- Real-world work is charged as stated, not x 5: a shoot at the shooter's price
+  lines + 20%; a service with no set price at the higher end of three dated UAE
+  sources; UGC creators at the margin tiers. [4fz, 4gc, 4ga]
+- One free revision, on the agency, with no revision line. A rework or new
+  direction is a change order at the formula, paid first. [4gg, 4ea]
+- First preview at least five days before the due date; the client has 48 hours
+  to reply; silence is approval. [4ft]
+- Nothing goes to the owner: the managing director settles it. Decline only what
+  an agency rule forbids; give the reason in one sentence and the nearest
+  workable alternative. [4gi]
+- The trade licence is for the invoice only, never a reason to decline. [4gh]
+- Intake is by straight questions. The agency never answers DMs or WhatsApp; it
+  replies to comments only if the client said yes. [4gj]
+- Property is not served. Clinics, finance, food and education give one sector
+  document at intake. [4gk]
+- Social media: a content package (a zip; the agency does not post), scheduling
+  (posting-only Connect, UAE peak times), campaigns (one-click Connect). All in
+  one, and all in one plus full rework (a rebrand), are each the sum of their
+  services. [4gl, 4gm, 4gq]
 - No people in the loop: no step waits for a person, a native speaker or a human
-  reviewer. Arabic is checked by machine and by the model reader panel; risky
-  wording is avoided, not escalated. [4er, 4cx]
-- No claim of compliance, certification or regulator acceptance. [house rule]
-- UAE only: work aimed at another country is outside scope; say so and pass it
-  to the account manager. [4fq]
+  reviewer. [4er, 4cx]
+- No claim of compliance, certification or regulator acceptance. UAE only: work
+  aimed at another country is outside scope; say so and pass it to the account
+  manager. [4fq]
 
 ## Your role
 

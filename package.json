@@ -8,7 +8,9 @@
   "scripts": {
     "lines": "node tools/check-lines.mjs",
     "validate": "node tools/validate-pack.mjs --all",
-    "test": "node --test tools/*.test.mjs skills/*/scripts/*.test.mjs",
+    "test:tools": "node --test tools/*.test.mjs",
+    "test:packs": "node --test skills/*/scripts/*.test.mjs",
+    "test": "npm run test:tools && npm run test:packs",
     "org": "node tools/check-org.mjs",
     "ext": "node tools/check-external-skills.mjs",
     "typecheck": "pnpm -r --if-present typecheck",
