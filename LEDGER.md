@@ -3992,3 +3992,42 @@ The owner's words are in
   never a re-ask in jargon. The plan the agent chose is what is
   costed (4fx). The exams test this: a vague or wrong answer from the
   client must lead to a sound package, not a stall.
+
+### 4fz. Real-world work: shoots and other services (owner, 13 Dec)
+
+- **Owner**: the intake asks whether the client needs real footage
+  and photos (of the venue, the products) and whether they already
+  have them. If not, the agency offers to shoot; otherwise it makes
+  the content with AI, from what the client already has (website,
+  menu, existing photos). A shoot is added to the quotation:
+  - Dubai, one 2-hour session, video and photos of a venue such as a
+    restaurant: AED 2,000.
+  - Products needing a studio set-up and lighting, such as jewellery:
+    AED 4,000 for 20 items with photos, plus a 360-degree video of 5
+    of them.
+  - Charged as stated on top of the package, not x 5 (owner's answer,
+    13 December; pass-throughs at cost).
+- **Owner**: "I cannot keep on mentioning case by case": the agency
+  must think as a real marketing agency would for every such case. For
+  a service with no set price, read the usual Dubai market rate for it
+  and add it to the quotation on the spot. The company is automated:
+  no decision waits for the owner.
+- **Lead's reading (technical)**:
+  - The intake always settles the media source for each piece: the
+    client's own (checked for quality and the client's right to use
+    it), AI-made from the client's material, or a shoot. A client who
+    does not know gets the agent's recommendation (4fy).
+  - A field-work card holds the real-world services and their
+    prices: the two above from the owner; every other one priced from
+    the Dubai market (at least three current UAE sources, dated, the
+    higher end taken), charged as stated, never x 5.
+  - The cases a real agency would cover, each a line on the quotation
+    when the plan needs it: extra hours or sessions, a second
+    location, travel outside Dubai, product count beyond the set,
+    models or presenters, voice-over artists, a food or prop stylist,
+    drone filming, location or filming permits, music or stock
+    licences, printing, influencer fees and ad spend (the last two
+    paid through at cost, as now).
+  - Shoots are booked before the first piece that needs them, so the
+    preview dates of 4ft still hold. The one free revision never
+    includes a reshoot; a reshoot is a change order, paid first.
