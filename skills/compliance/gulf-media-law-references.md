@@ -59,7 +59,9 @@ fact is tagged `[unverified]`, name it as unconfirmed in the memo.
 
 - Legislative Decree No. 47 of 2002 regulating the press, printing and
   publications. A printer or publisher needs a Ministry licence before
-  starting business [S193].
+  starting business [S193]. The decree's preamble names the Minister
+  of Information, so the Ministry of Information is the licensing
+  ministry named in the text [S193].
 - The page read is an English guidance text on the official
   legislation portal, published there in May 2024; the Arabic
   gazette text governs, and it shows no gazette date [S193]. Gazette

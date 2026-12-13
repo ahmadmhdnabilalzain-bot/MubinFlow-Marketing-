@@ -101,11 +101,21 @@ For each: who announces; what to do now.
 - Black Friday, White Friday, Yellow Friday, 11.11: retailers
   announce windows each year; no retailer page could be read. Do not
   state a window. Whether sale claims carry rules is for `compliance`.
-- Gulf national days (Saudi 23 Sep, Oman 20 and 21 Nov since 2025
-  [S94], Bahrain 16 and 17 Dec, Qatar 18 Dec, Kuwait 25 and 26 Feb):
-  the dates are fixed, the days off are announced each year. The
-  gcc-markets pack national-days file holds the table; see also
-  [neighbouring markets](neighbouring-markets.md).
+- Gulf national days: the dates are fixed, the days off are announced
+  each year. Do not copy the UAE length to another state [judgment].
+  - Saudi Arabia: National Day 23 Sep, official by a 2004 royal order
+    [S69]; Founding Day 22 Feb [S69]. Day count: not stated in the
+    pages read [unverified].
+  - Kuwait: National Day 25 Feb and Liberation Day 26 Feb; closed on
+    both in 2026, two days [S100].
+  - Oman: National Day 20 and 21 Nov, two days, since Royal Decree
+    15/2025 [S94]; the 2022 decree had 18 and 19 Nov [S97]. A source
+    showing 18 Nov is out of date.
+  - Bahrain: National Day 16 Dec and Accession Day 17 Dec; closed on
+    both in 2025, two days [S99].
+  - Qatar: National Day 18 Dec; one day announced for 2025 [S98].
+  The gcc-markets pack national-days file holds the same table; see
+  also [neighbouring markets](neighbouring-markets.md).
 - Valentine's Day, Mother's Day, Halloween, Christmas: retail and
   community moments; no UAE source read for their standing. The
   existing "not confirmed" note in

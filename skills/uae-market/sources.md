@@ -833,3 +833,41 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - supports: three digit families; bidi category of each; separators;
   placement of percent, currency, degree signs; numbers read left to
   right inside right-to-left text
+
+## S97
+- title: Royal Decree 88/2022 Determining the Official Holidays
+- publisher: Oman official decree portal (decree.om)
+- url: https://decree.om/2022/rd20220088/
+- published: 2022
+- retrieved: 2026-12-13
+- tier: P
+- supports: Oman National Day 18 and 19 November under the 2022 decree; dates
+  may be modified if public interest requires
+
+## S98
+- title: Amiri Diwan Announces National Day Holiday
+- publisher: Qatar News Agency
+- url: https://qna.org.qa/en/News-Area/News/2025-12/16/amiri-diwan-announces-national-day-holiday
+- published: 2025-12-16
+- retrieved: 2026-12-13
+- tier: P
+- supports: Qatar National Day 18 December; Thursday 18 December 2025
+  announced as the holiday
+
+## S99
+- title: Bahrain Announces National Day and Accession Day Holidays for 2025
+- publisher: The Daily Tribune (newsofbahrain.com)
+- url: https://www.newsofbahrain.com/en/article/bahrain-announces-national-day-and-accession-day-holidays-for-2025-wk_post-123172.md
+- published: 2025-12
+- retrieved: 2026-12-13
+- tier: S
+- supports: government bodies closed 16 and 17 December 2025
+
+## S100
+- title: CSC declares February 25-26 public holidays
+- publisher: Kuwait Times
+- url: https://kuwaittimes.com/article/39971/kuwait/other-news/csc-declares-february-25-26-public-holidays/
+- published: 2026-02-17
+- retrieved: 2026-12-13
+- tier: S
+- supports: Kuwait government bodies closed 25 and 26 February 2026
