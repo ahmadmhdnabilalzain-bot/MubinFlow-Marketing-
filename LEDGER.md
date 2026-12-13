@@ -4250,3 +4250,26 @@ The owner's words are in
   the client's approvals, consents and releases. An agent declines
   only the one thing an agency rule forbids, says why in one sentence,
   and offers the nearest workable alternative in the same reply.
+
+### 4gj. Services apart; intake by straight questions (owner, 13 Dec)
+
+- **Owner**: the client dashboard shows each service on its own: UGC
+  content, website design, SEO, and social media as a package. The
+  client clicks one and its own chat and choices follow. There is no
+  open conversation with the client: the agent asks questions with
+  straight answers (any special offer this month and its price; is
+  booking through Instagram or WhatsApp, so the right link goes on
+  each reel; should the agency reply to comments, and if so which
+  details it may confirm, such as the location).
+- **Owner**: the agency also handles the posting settings and the
+  campaigns: the client connects Meta and the other social accounts.
+  The agency directs people to the client's WhatsApp or booking link
+  but never answers those conversations. It replies to comments only
+  if the client says yes, within the details the client confirmed;
+  a general comment ("great video") needs no reply.
+- **Lead's reading (technical)**: a claim risk comes from the
+  agency's own copy, never from a client debate: the copywriter and
+  the quality reviewer keep every claim true. The client chooses one
+  of the three packages; there is no price negotiation, so a smaller
+  budget means the client picks a smaller package. The exam 3 cases
+  are re-cut to this shape.
