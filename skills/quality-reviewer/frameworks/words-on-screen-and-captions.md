@@ -55,6 +55,15 @@ vowel marks or digits are counted [S18]. The rule the pack uses
   Arabic letters at the same size and font, treat it as over.
 - The reading rate uses the same count: counted characters divided by
   seconds on screen.
+- **Which count: report both.** For any Arabic line near a limit
+  (per line or per second) write the count with marks and the count
+  without, and say which you used. Apply the stricter (the higher) to
+  a pass or fail. Reason: the guide is silent on marks [S18], and the
+  conservative count cannot wrongly pass a line. A line over with
+  marks and under without is returned for shortening, with both
+  counts shown. The counting rule itself is [judgment] and stays as
+  written until a primary source settles it; the lead decides the
+  official counting rule.
 
 When a line is over, fix in this order, stopping when it passes:
 

@@ -83,8 +83,8 @@ link check if present.
   ([hold](hold-or-release.md)).
 - A link that works only in one crop or only in English: return.
 - A regulated piece whose permit QR must resolve (real estate): the
-  failure is a compliance route as well
-  ([regulator rows](../checklists/regulator-rows.md)).
+  failure is recorded in the regulator rows (no compliance claim is
+  made) ([regulator rows](../checklists/regulator-rows.md)).
 
 ## Failure modes
 - Checking the master, not the 9:16 export where the QR is cropped.

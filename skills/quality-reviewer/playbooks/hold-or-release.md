@@ -2,8 +2,8 @@
 
 ## Trigger
 An item cannot be answered from the evidence in hand; the viewer is
-unsure or absent; an item for the client is open; or a critical item cannot
-be run.
+unsure or absent; an item for the client is open; a critical item cannot
+be run; or a record field is blank and you are tempted to hold.
 
 ## Three outcomes of a review
 - **Pass or accept**: every item answered `pass`, or `not applicable:
@@ -39,6 +39,25 @@ be run.
   (count the fingers; compare the string).
 - The only reason is time: a late answer is still an answer, a
   guessed one is not.
+- The item that decides pass is answered by measurement, and the
+  missing item is a record field that feeds a metric only (an
+  attempt number, a log owner's column). See "A field is missing".
+- A quiet read sits at a window's lower limit and no dialect run is
+  done: pass on the measured limit and record `dialect run pending`.
+  Hold only if the bar names the dialect run as critical.
+
+## A field is missing
+A blank field limits a metric, not the asset.
+1. Accept the asset on its measured rows.
+2. Write the blank as a finding to the log owner (by role), with the
+   field name and the asset ids.
+3. Count the asset in the share as `unplaced`; report the share with
+   them in and out, with the interval for each
+   ([share](first-attempt-share.md)).
+Reason: a hold is justified when an answer needed to pass is absent,
+not when a record is untidy. A hold on a clean asset is a false
+refusal: it pushes accepted lines down, pushes attempts per accepted
+asset up and spoils the share.
 
 ## Routes through an automated check
 Name the check, the file and the pass line, so the hold can be lifted:
@@ -81,6 +100,7 @@ A hold list in the review; the host's record shows `held`, not
 ## Failure modes
 - Holding everything and releasing nothing: the maker learns the
   reviewer is a queue.
+- Holding clean assets for a blank log cell: a false hold.
 - "Pass pending" with no hold: a pass is a pass.
 
 ## Effort

@@ -83,3 +83,29 @@ visible and unblocked in frame at 00:01 (picture); uniform shows the
 brand's colour and no drawn lettering (picture); hands hold the tool
 with five fingers each (picture, count)". Each has an input and a
 pass-or-fail condition; the plan can go on.
+
+## A loudness row: windows first
+
+A loudness number reaches you from a contract, a spec sheet or a
+platform page. They can disagree. The method [judgment]:
+1. Name each window with its source and date (the destination's
+   dated page or delivery line; a page with no date is a lead, not a
+   window).
+2. Measure the file (integrated loudness and true peak, BS.1770 [S3]).
+3. A file inside every window passes. A file outside one is
+   re-mastered to the centre of the overlap of the windows: a small
+   job, inside the one free revision when the feedback is clear
+   ([owner terms](../owner-terms.md)).
+4. A contract figure is the client's own target. Record it; never
+   defend it as a platform rule.
+5. Any exception is written with the spec owner, by role.
+The broadcast figure is a broadcast practice, not a platform figure:
+the dated page of the destination wins.
+
+Worked (fictional film, invented figures): window A (a video
+site's page, dated) is -16 to -14 LUFS; window B (a social page,
+dated) is -15 to -13. The overlap is -15 to -14, centre -14.5. The
+film measures -13.6: inside B, 0.4 above A's upper limit, so it fails
+A. Offer a re-master 0.9 down to -14.5, inside both. The contract
+says -23: recorded as the client's target, not defended as a rule,
+and no re-master to -23 is offered for platforms that say otherwise.

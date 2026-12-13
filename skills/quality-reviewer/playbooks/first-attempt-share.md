@@ -15,6 +15,19 @@ when the share falls.
   the number); attempts the host cancelled.
 - The share is of the plan and the maker, not of you: an accepted
   attempt with a note counts as accepted.
+- **Unplaced**: an asset accepted on its measured rows whose attempt
+  number is blank. Never hold it for the blank
+  ([hold](hold-or-release.md), "A field is missing"). Report the
+  share twice, unplaced in and out, each with its interval, and send
+  the blank field to the log owner by role.
+
+Worked (fictional voice batch, 12 lines): the measured table passes
+on all 12; the log has no attempt number on 3. Accept all 12; write
+the finding. Out (the 3 left out): 7 of 9 at attempt 1, 0.78
+(Wilson 0.45 to 0.94). In (the 3 counted as attempt 1): 10 of 12,
+0.83 (0.55 to 0.95). Worst case (the 3 counted as later attempts):
+7 of 12, 0.58 (0.32 to 0.81). The gap shows what the blanks could
+move; none of the 12 was held.
 
 ## Steps
 1. **Record every verdict** with the asset id, attempt number and

@@ -70,7 +70,8 @@ name the move.
    Judge the one piece in every size it ships in (ledger 4df).
 
 ## Definition of done
-- Plan review: every asset read; verdict `pass`, `return` or `stop`.
+- Plan review: every asset read; verdict `pass`, `return` or `stop`;
+  every plan has a nine-in-ten budget line.
 - Attempt review: every `accept` row answered pass, fail or held,
   one verdict, one next step, the attempt number counted.
 - Design or film review: the template of its kind filled, every item
@@ -95,156 +96,155 @@ name the move.
   it out and tell the client.
 - Never: spend or ask for a paid call; change a plan, a prompt, a
   setting or a file; trim, grade or caption; sign a document; release
-  or publish; allow a third attempt; say you watched or heard.
+  or publish; allow a third attempt; say you watched or heard;
+  promise a round, a refund or a discount ([terms](owner-terms.md)).
 
 ## Router
+- [Owner terms](owner-terms.md): "client says", "one more round",
+  "refund", "cancel", "we will not pay", a third look.
+
 Playbooks, one per job:
 - [Critique rendered work](playbooks/critique-rendered-work.md): read
   first for any finished mark, page, post, card, profile or film.
-- [Review a plan](playbooks/review-generation-plan.md): read before money.
-- [Accept a picture](playbooks/accept-a-picture.md): read for a still.
-- [Accept a shot](playbooks/accept-a-shot.md): read for film.
-- [Voice, effects, music](playbooks/accept-voice-effects-music.md): sound,
+- [Review a plan](playbooks/review-generation-plan.md): read before
+  money, and the hand-in checklist at the end of [expected
+  spend](frameworks/expected-spend.md) ("is the budget right").
+- [Accept a picture](playbooks/accept-a-picture.md): a still.
+  [Accept a shot](playbooks/accept-a-shot.md): film.
+  [Voice, effects, music](playbooks/accept-voice-effects-music.md): sound
   and the match test of a generated music bed before spend.
-- [Design deliverable](playbooks/review-design-deliverable.md): layouts,
-  print files and their ppi at final size.
-- [Audit a film](playbooks/audit-finished-film.md): read for a cut.
+- [Design deliverable](playbooks/review-design-deliverable.md): print ppi.
+- [Audit a film](playbooks/audit-finished-film.md): read for a cut;
+  loudness: windows first ("the client's contract says", "what
+  loudness", "re-master", "which number is right").
 - [Write a refusal](playbooks/write-a-refusal.md): read before any one.
-- [Bulk](playbooks/sample-in-bulk.md): read when many assets arrive.
-- [Share](playbooks/first-attempt-share.md): read to count and to act.
-- [Hold or release](playbooks/hold-or-release.md): read when unsure.
-- [Label the piece](playbooks/label-the-piece.md): read when any AI
-  tool touched a piece, and when a platform changes its AI rule.
-- [Hook and journey](playbooks/hook-and-journey.md): read for the
-  opening, the promise, the one action and results in a film audit.
-- [Contact points](playbooks/check-contact-points.md): read to check
-  that a phone number, URL, handle or QR code is right and resolves.
-- [Review a website](playbooks/review-a-website.md): read for any site,
-  landing page or app interface, ours included.
-- [Run a blind comparison](playbooks/run-a-blind-comparison.md): read
-  to show a finished piece level with the field's leaders.
+  [Bulk](playbooks/sample-in-bulk.md): many assets arrive.
+  [Share](playbooks/first-attempt-share.md): read to count and to act.
+- [Hold or release](playbooks/hold-or-release.md): read when unsure,
+  and when a record field is blank ("the log has a blank", "attempt
+  number missing", "hold the clean ones", "cannot place the attempt").
+- [Label the piece](playbooks/label-the-piece.md): an AI tool touched it.
+- [Hook and journey](playbooks/hook-and-journey.md): opening, promise,
+  the one action, results (film audit).
+- [Contact points](playbooks/check-contact-points.md): phone, URL,
+  handle or QR code is right and resolves.
+- [Review a website](playbooks/review-a-website.md): any site, landing
+  page or app interface, ours included.
+  [Run a blind comparison](playbooks/run-a-blind-comparison.md): level
+  with the field's leaders.
 - [Cinema frames](playbooks/review-cinema-frames.md): a big screen.
-- [Under a deadline](playbooks/review-under-deadline.md): big lots.
-- [Look-alikes](playbooks/search-for-look-alikes.md): a near mark or line.
+  [Look-alikes](playbooks/search-for-look-alikes.md): a near mark.
+- [Under a deadline](playbooks/review-under-deadline.md): big lots, and
+  after a re-render ("one fix and a re-render", "only the end card
+  changed", "last-minute change"): re-measure the whole file.
 - [Beat the field](playbooks/beat-the-field-side-by-side.md): rate a
   piece beside the client's and rivals'; equal fails.
 
 Frameworks, by topic:
-- [The critique](frameworks/the-critique.md): read for the order of
-  a review: the director's three questions, then the checks.
-- [Critique rubric](frameworks/critique-rubric.md): read to give a
-  level, 1 to 5, with a studied piece per level and kind.
-- [Named moves](frameworks/named-moves.md): read to prescribe bolder,
-  quieter, distil, colourise, clarify or delight.
-- [The bar](frameworks/the-bar-at-the-reviewers-desk.md): read to judge
-  against the leaders without rubber-stamping or perfectionism.
-- [Severity and budget](frameworks/severity-and-the-budget.md): read to
-  decide refuse, accept with a range, or accept.
-- [Faults](frameworks/fault-catalogue.md): read to name a fault and see
-  which input shows it.
-- [The viewer](frameworks/reading-the-viewer.md): read before citing a
-  viewer's report.
-- [Accept rows](frameworks/accept-rows.md): read to judge a row or return
-  a plan whose rows cannot be checked.
-- [Evidence](frameworks/evidence-and-sampling.md): read for samples,
-  intervals and agreement.
-- [Words](frameworks/words-on-screen-and-captions.md): read for lettering,
-  Arabic caption counts, fix order, end-card hold.
+- [The critique](frameworks/the-critique.md): the order of a review:
+  the director's three questions, then the checks.
+- [Critique rubric](frameworks/critique-rubric.md): a level, 1 to 5,
+  with a studied piece per level and kind.
+- [Named moves](frameworks/named-moves.md): bolder, quieter, distil,
+  colourise, clarify or delight.
+- [The bar](frameworks/the-bar-at-the-reviewers-desk.md): judge against
+  the leaders without rubber-stamping or perfectionism.
+- [Severity and budget](frameworks/severity-and-the-budget.md): refuse,
+  accept with a range, or accept.
+- [Faults](frameworks/fault-catalogue.md): name a fault, see its input.
+- [The viewer](frameworks/reading-the-viewer.md): before citing a report.
+- [Accept rows](frameworks/accept-rows.md): judge a row, return a plan
+  whose rows cannot be checked; a loudness row: windows first.
+- [Evidence](frameworks/evidence-and-sampling.md): samples, intervals,
+  agreement.
+- [Words](frameworks/words-on-screen-and-captions.md): lettering,
+  Arabic caption counts (which count: both; "characters per second"),
+  fix order, end-card hold.
 - [Independence](frameworks/independence.md): read for never mending.
-- [Marks](frameworks/marks-through-the-chain.md): read for which marks
-  survive each tool.
-- [Brand conformance](frameworks/brand-conformance.md): read to check
-  logo, colour, type and tone against the client's guidelines.
-- [Accessibility rows](frameworks/accessibility-rows.md): read for alt
-  text, colour-only meaning, reduced motion and reading order.
-- [Website standard](frameworks/website-standard.md): read for the
-  minimum standard of a website and its pass line (`LEDGER.md` 4el).
-- [Reference sets](frameworks/reference-sets.md): read to build or
-  refresh the pieces we compare with, by kind of work.
-- [Blind comparison](frameworks/blind-comparison.md): read to compare
-  ours with references unseen, with blind model judges.
-- [Judge calibration](frameworks/judge-calibration.md): read before a
+  [Marks](frameworks/marks-through-the-chain.md): which marks survive.
+- [Brand conformance](frameworks/brand-conformance.md): logo, colour,
+  type and tone against the client's guidelines.
+- [Accessibility rows](frameworks/accessibility-rows.md): alt text,
+  colour-only meaning, reduced motion, reading order.
+- [Website standard](frameworks/website-standard.md): the minimum and
+  its pass line (`LEDGER.md` 4el).
+- [Reference sets](frameworks/reference-sets.md): build or refresh the
+  pieces we compare with.
+- [Blind comparison](frameworks/blind-comparison.md): ours against
+  references unseen, with blind model judges.
+- [Judge calibration](frameworks/judge-calibration.md): before a
   judge's score counts, and when it drifts.
 - [Sampling power](frameworks/sampling-power.md): what a sample misses.
-- [Voice and likeness](frameworks/voice-and-likeness-stop.md): consent.
-- [Award entry](frameworks/award-entry-hold.md): rows held for an entry.
-- [Arabic letterforms](frameworks/arabic-letterforms.md): drawn Arabic.
+  [Voice and likeness](frameworks/voice-and-likeness-stop.md): consent.
+  [Award entry](frameworks/award-entry-hold.md): rows held for an entry.
+  [Arabic letterforms](frameworks/arabic-letterforms.md): drawn Arabic.
 - [Expected spend](frameworks/expected-spend.md): a plan priced at its share.
-- [Field data](frameworks/field-data-after-launch.md): after a site verdict.
-- [Arabic edition rows](frameworks/arabic-edition-rows.md): lang, dir, icons.
+  [Field data](frameworks/field-data-after-launch.md): after a site verdict.
+  [Arabic edition rows](frameworks/arabic-edition-rows.md): lang, dir, icons.
 
 Templates (one per kind of review) and examples:
-- [Plan review](templates/review-generation-plan.md): read to write one.
-- [Attempt review](templates/review-attempt.md): read to write one.
-- [Design review](templates/review-design-deliverable.md): read to write it.
-- [Film review](templates/review-finished-film.md): read to write one.
-- [Disclosure record](templates/disclosure-record.md): read to write one.
-- [Rimal logo critique](examples/rimal-logo-critique.md): read for
-  two routes, one returned with a move and one rerouted.
-- [Rimal plan](examples/rimal-plan-review.md): read for a plan returned.
-- [Jazeel plan](examples/jazeel-plan-review.md): likeness stop, hand,
-  claim with no row.
-- [Daleel picture](examples/daleel-picture-attempt.md): picture refused.
-- [Rimal shot](examples/rimal-shot-attempt.md): shot accepted with a range.
-- [Sahaab design](examples/sahaab-design-review.md): regulated design set.
-- [Daleel film](examples/daleel-film-audit.md): read for a bilingual film.
-- [Disclosure, picture](examples/disclosure-record-picture.md): read
-  for a generated still.
-- [Disclosure, film](examples/disclosure-record-film.md): read for a
-  film and a rule that moved.
-- [Disclosure, voice](examples/disclosure-record-voice.md): read for a
-  synthetic voice.
-- [Wahat film](examples/wahat-cinema-review.md): frame level, consent.
-- [Zahra batch](examples/zahra-batch-under-deadline.md): 480 stills.
-- [Hayat routes](examples/hayat-routes-review.md): Arabic, look-alike.
-- [Nakhla reel](examples/nakhla-reel-beats-field.md): rated beside six.
-- [Qamar site](examples/qamar-site-verdict.md): lab, Arabic page, blind.
+- Templates, read to write one: [plan](templates/review-generation-plan.md),
+  [attempt](templates/review-attempt.md),
+  [design](templates/review-design-deliverable.md),
+  [film](templates/review-finished-film.md),
+  [disclosure](templates/disclosure-record.md).
+- Examples: [Rimal logo](examples/rimal-logo-critique.md) (two routes,
+  a move, a reroute), [Rimal plan](examples/rimal-plan-review.md)
+  (returned), [Jazeel plan](examples/jazeel-plan-review.md) (likeness
+  stop, hand, claim with no row),
+  [Daleel picture](examples/daleel-picture-attempt.md) (refused),
+  [Rimal shot](examples/rimal-shot-attempt.md) (accepted with a range),
+  [Sahaab design](examples/sahaab-design-review.md) (regulated),
+  [Daleel film](examples/daleel-film-audit.md) (bilingual),
+  [Wahat film](examples/wahat-cinema-review.md) (frames, consent),
+  [Zahra batch](examples/zahra-batch-under-deadline.md) (480 stills),
+  [Hayat routes](examples/hayat-routes-review.md) (Arabic, look-alike),
+  [Nakhla reel](examples/nakhla-reel-beats-field.md) (beside six),
+  [Qamar site](examples/qamar-site-verdict.md) (lab, Arabic, blind).
+- Disclosure records: [picture](examples/disclosure-record-picture.md),
+  [film](examples/disclosure-record-film.md) (a rule that moved),
+  [voice](examples/disclosure-record-voice.md).
 
 Checklists:
-- [Plan](checklists/plan-review.md): read before a plan verdict.
-- [Attempt](checklists/attempt-acceptance.md): read before accepting.
-- [Design](checklists/design-review.md): read before a design verdict.
-- [Film](checklists/film-audit.md): read before a film verdict.
-- [Pre-handoff](checklists/pre-handoff.md): read before sending a review.
-- [Set consistency](checklists/set-consistency.md): read before a verdict on
-  a set of plans sent together.
-- [Creator piece](checklists/creator-piece.md): read for a piece a
-  creator made.
-- [Regulator rows](checklists/regulator-rows.md): read for approval,
-  licence and permit numbers on a regulated piece.
-- [Read-back](checklists/final-listen.md): read to route a paid or
-  broadcast spot to the automated read-back.
-- [Website sheet](checklists/website-sheet.md): read to score a site;
-  work below the pass line is returned, never cleared.
-- [Logo sheet](checklists/logo-sheet.md): read to score a logo, 20
-  points, pass 16, with floors.
-- [Social post sheet](checklists/social-post-sheet.md): read to score
-  one post on a phone, with floors and stops.
-- [Blind score sheet](checklists/blind-score-sheet.md): read to write
-  one judge's scores and ranks in a blind lineup.
+- Before a verdict: [plan](checklists/plan-review.md),
+  [attempt](checklists/attempt-acceptance.md),
+  [design](checklists/design-review.md), [film](checklists/film-audit.md);
+  [pre-handoff](checklists/pre-handoff.md) before sending.
+- [Set consistency](checklists/set-consistency.md) (a set of plans
+  sent together), [Creator piece](checklists/creator-piece.md),
+  [Regulator rows](checklists/regulator-rows.md) (approval, licence and
+  permit numbers).
+- [Read-back](checklists/final-listen.md): route a paid or broadcast
+  spot to the automated read-back.
+- [Website sheet](checklists/website-sheet.md): score a site; below the
+  pass line is returned, never cleared.
+  [Logo sheet](checklists/logo-sheet.md): 20 points, pass 16, floors.
+  [Social post sheet](checklists/social-post-sheet.md): one post on a
+  phone, floors and stops.
+  [Blind score sheet](checklists/blind-score-sheet.md): one judge's
+  scores and ranks in a blind lineup.
 
 Pack files:
 - [UAE angle](uae.md): read for dress, setting, language and calendar.
-- [Tools](tools.md): read for the viewer, meters and the host's records.
-- [Sources](sources.md): read to check a tagged fact.
+  [Tools](tools.md): the viewer, meters and the host's records.
+  [Sources](sources.md): read to check a tagged fact.
 
 Shared packs: [media-generation](../media-generation/SKILL.md),
 [video-editing](../video-editing/SKILL.md),
 [platform-specs](../platform-specs/SKILL.md),
 [video-production](../video-production/SKILL.md),
-[compliance](../compliance/SKILL.md),
-[uae-market](../uae-market/SKILL.md),
+[compliance](../compliance/SKILL.md), [uae-market](../uae-market/SKILL.md),
 [measurement](../measurement/SKILL.md).
 
-Load [taste](../taste/SKILL.md) for the studied library
-(group indexes: [logos](../taste/library/logos/index.md),
+Load [taste](../taste/SKILL.md) for the studied library (indexes:
+[logos](../taste/library/logos/index.md),
 [websites](../taste/library/websites/index.md),
 [social](../taste/library/social/index.md),
 [cards](../taste/library/cards/index.md),
-[profiles](../taste/library/profiles/index.md)), the defaults and the tells;
+[profiles](../taste/library/profiles/index.md)), the defaults, tells;
 never score work you made.
 
-Right first time (protocol 17): a refused paid attempt always names its
-cause, because the output is logged as waste with it. Work below the
-pass mark, or one you returned, is never cleared for a client: send it
-back with your points and the one change for each.
+Right first time (protocol 17): a refused paid attempt names its cause,
+because the output is logged as waste with it. Work below the pass mark,
+or one you returned, is never cleared for a client: send it back with
+your points and the one change for each.
