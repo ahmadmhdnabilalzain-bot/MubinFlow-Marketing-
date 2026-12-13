@@ -87,14 +87,13 @@ days by bank transfer.
 Media: AED 12,000 a month, paid by the client direct to LinkedIn.
 Performance element: bonus AED 3,000 in a month with 20 or more
 qualified leads recorded in the client's CRM; cap AED 3,000 a month.
-Price review: annual, 60 days' notice, capped at 5%.
+Price change: only by a new sheet, with 60 days' notice.
 Valid until: 2026-12-18.
 
 ## Change control
-Extra work is raised in writing by `account-manager`, estimated at the
-rate card (AED 450 an hour, AED 3,200 a day), approved by Arjun,
-business development, before it starts and billed on the next monthly
-invoice.
+Extra work is raised in writing by `account-manager`, quoted as a
+change order from a new sheet (sheet x 5), approved by Arjun, business
+development, and paid first, before it starts.
 
 ## Governance and AI use
 Contacts: `account-manager`, account lead for the agency; Hessa,
@@ -109,8 +108,9 @@ approves every tax statement. Release level 0 for 30 days, then 1.
 Human-only route at the client's option.
 
 ## Terms
-Term: six months, then monthly; notice 30 days; either side may end it
-after the term; exit handover within 10 working days.
+Term: six months, fixed, no auto-renewal; payment in advance is final
+and there is no cancellation; a renewal is a new agreement; exit
+handover within 10 working days.
 Ownership: accounts, audiences and content belong to the client; the
 agency keeps its templates.
 Confidentiality both ways; client names never published without written

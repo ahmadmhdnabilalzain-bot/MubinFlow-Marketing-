@@ -56,6 +56,44 @@ model, a provider or a tool.
 - Unused pieces lapse at month end; a carry-over of one month is the
   most to offer. [judgment]
 
+## 2b. When a brief gives other costs
+
+The price is the owner's rule, not yours to override. Four cases. In
+each: what you do, why it holds. A floor, a target margin or a premium
+is never the way to a price: the quote is the sheet x 5.
+
+1. **The brief gives human hours or rates.** Quote the sheet x 5. State
+   the gap between that and the human-cost view, and raise it with the
+   owners. The human figure is evidence for the owners, never a price.
+   Why: the price rule is the owner's.
+2. **A rival is below the rule.** Use the rival only as a test of what
+   it omits (review, revisions, reporting). Say the agency cannot meet
+   it and raise it with the owners. Build no tiers to reach it. Why: a
+   rival's price is not an input to the sheet.
+3. **Exclusivity is asked.** You price no premium. Decline, or put the
+   forgone gross profit to the owners as a costed decision: the share of
+   the buyer's category in the agency's book x the gross margin on the
+   clients it would lose or not take. Why: a premium is a discount rule
+   in reverse and not yours to set.
+4. **A price rise to restore a margin.** It is not a pricing target.
+   Show the cost of waiting (extra cost carried each month x months of
+   delay, plus the rise not collected), flag the gap and raise it with
+   the owners. Accept scope trims and escalators that stay on the rule
+   (a new sheet at the next renewal). Why: a rise is a new sheet, not a
+   wish.
+
+Worked case (fictional): Mirage Fit-out, a retainer. The buyer sends a
+staff-cost table: a copywriter at AED 380 an hour, a designer at AED 420,
+40 hours a month each, AED 32,000 in all, and asks for a price "a
+little under". The agency sells this category as packages. The sheet for
+the 17-piece package totals AED 1,760: price AED 8,800 (1,760 x 5).
+Reply: quote AED 8,800 for the package; state that the human-cost view
+is AED 32,000, a gap of AED 23,200, and that the agency prices from the
+sheet; raise the gap with the owners as evidence; offer a smaller
+package by a new sheet if the buyer wants a lower figure. No tier, no
+premium for the buyer's brand, no figure from the table appears in the
+quote. [judgment]
+
 ## 3. Actual spend against the sheet
 
 The price is fixed by the estimate; the check afterwards is spend.
@@ -73,6 +111,30 @@ sheet totals AED 1,310 in API cost, the price is AED 6,550 (1,310 x
 spend reaches AED 1,600, that is 22% over: the Operations Manager
 flags it, the sheet is re-estimated, and the price changes only by
 that new sheet.
+
+## 3b. Cost to serve against the rule price
+
+A package priced by the rule can still sit below what it costs to
+serve (review-heavy packages, many rounds, Arabic checks).
+
+1. **Cost to serve** = the sheet's API cost plus the automated review
+   and re-run cost the package really triggers: re-runs after the one
+   free revision, automated reader panels, OCR round trips. Take it from
+   the Costing Analyst's sheet, or mark the missing line as a gap for the
+   Costing Analyst. A human reviewer rate is never used.
+2. **Compare** with the price for the agreed count, per month.
+3. **If cost to serve exceeds sheet x 5**, do not change the multiplier
+   or add a fee. Flag it, show the gap per month, raise it with the
+   owners, and propose only a change of scope or count (a new sheet).
+
+Worked case (fictional): a bakery chain's package of 30 pieces in three
+languages. Sheet API cost AED 2,100, price AED 10,500. The automated
+reader panels and OCR round trips on the Arabic pieces are not on the
+sheet: about AED 8,300 a month at the volume the package triggers, plus
+re-runs of AED 1,900. Cost to serve AED 12,300 against a price of
+AED 10,500: a gap of AED 1,800 a month. Flag it, raise it with the
+owners, propose 24 pieces in three languages on a new sheet. No fee for
+checks is added; no hours are costed at a person's rate. [judgment]
 
 ## 4. The reply to "AI made it cheaper, so discount it"
 

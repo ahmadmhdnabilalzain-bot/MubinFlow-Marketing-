@@ -7,6 +7,10 @@ account; an agent breaches a limit.
 Inputs: the `escalation` note from the Account Manager (if any), account
 plan, contract, last report, thread history.
 
+Also read: [holding statement](../frameworks/holding-statement.md) and
+[client honesty](../frameworks/client-honesty.md); for a cultural error,
+[Arabic and UAE leadership](../frameworks/arabic-and-uae-leadership.md).
+
 ## When to step in, and when not
 
 Step in when any one is true: the client asks for you; the account is in

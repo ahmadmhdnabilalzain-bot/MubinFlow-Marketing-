@@ -26,7 +26,7 @@ Operations Manager.
    (website, brand, campaign launch). Done when every item has scope
    counts, a price, hours and an owner.
 5. **Remove.** Drop a service if it fails two of: margin at or above
-   floor, at least three paying clients, quality you would show a
+   the 45% test, at least three paying clients, quality you would show a
    buyer. Done when the removed items are archived with a date.
 6. **Publish internally, then to the market.** Brief the managers; then
    update the site, decks and partner profiles. Done when the agents'

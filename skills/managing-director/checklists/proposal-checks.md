@@ -17,12 +17,13 @@ evidence; a fail blocks sending.
 - [ ] Ad spend, permits, licences and printing listed apart, at cost.
 - [ ] Concentration after win under 25%; top three under 55%.
 - [ ] Capacity check by the Operations Manager: no role above 85%.
-- [ ] Discounts, if any, traded for something named.
+- [ ] No discount appears (4ch); no margin floor or rival price used.
 
 ## Scope
 
 - [ ] Every deliverable has a count and frequency.
-- [ ] Revision rounds counted; feedback turnaround stated.
+- [ ] One free revision with clear, workable feedback; a rework or new
+      direction is a change order, paid first (4ea).
 - [ ] Assumptions and exclusions listed; media spend excluded.
 - [ ] Change control route and rate card attached.
 - [ ] Success measure has a baseline, a source and an owner.
@@ -35,9 +36,20 @@ evidence; a fail blocks sending.
       into a client-owned account.
 - [ ] Mark-ups, rebates and third-party margins disclosed or absent.
 - [ ] Client legal name matches its licence; signer has authority.
-- [ ] Term, notice, termination and exit handover stated; ownership of
-      accounts and data with the client.
+- [ ] Fixed term, no auto-renewal, payment in advance final; exit
+      handover stated; ownership of accounts and data with the client.
 - [ ] Governing law and forum reviewed by counsel.
+
+## SOW review (a draft contract or a clause to fix)
+
+- [ ] Payment in advance is final: no cancellation, a fixed term, no
+      auto-renewal (4ea). A refund or exit right is not offered.
+- [ ] Any replacement clause that lets a party end early is not accepted
+      as a safe fix: name the risk and raise it with the owners.
+- [ ] The memo ends with "what this memo cannot judge as law". Each
+      unverified point is tagged `[unverified]`. Where a law gives the
+      client a right, the law prevails `[judgment]`; no claim of
+      compliance is made.
 
 ## Claims and AI
 

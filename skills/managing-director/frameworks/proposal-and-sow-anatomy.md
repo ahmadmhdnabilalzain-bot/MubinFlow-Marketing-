@@ -20,7 +20,7 @@ first two follow.
 3. **Scope**: deliverables as nouns with counts and frequency ("8
    short videos a month", not "social content").
 4. **Assumptions**: facts the price depends on (access provided within
-   five working days, one round of client feedback in three days).
+   five working days, one free revision in three days).
 5. **Exclusions**: named things that look included but are not (media
    spend, stock licences, translation beyond English and Arabic,
    photography, platform fees).
@@ -29,21 +29,22 @@ first two follow.
 7. **Fees and billing**: fee, billing date, payment term, VAT shown
    separately, currency, late-payment position.
 8. **Change control**: how extra work is raised, priced and approved;
-   hourly or day rate; who can approve on the client side.
+   extra work is a change order, sheet x 5, paid first; who can approve on
+   the client side.
 9. **Governance**: named contacts, meeting rhythm, reporting date,
    escalation route, and the AI-use statement from
    [AI-operated agency](ai-operated-agency.md).
-10. **Terms**: term and renewal, notice, termination, ownership of
-    accounts and content, confidentiality, liability limit, governing
-    law and forum, data protection.
+10. **Terms**: fixed term, no auto-renewal, payment in advance final
+    (4ea), ownership of accounts and content, confidentiality,
+    liability limit, governing law and forum, data protection.
 
 ## Rules that decide margin
 
 - Every deliverable has a count. An uncounted deliverable is unlimited.
-- Feedback rounds are counted (two rounds on creative is the usual
-  default). [judgment]
-- Revisions beyond the count become change requests, priced at the rate
-  card.
+- One free revision with clear, workable feedback (4ea). A rework or a
+  new direction is a change order.
+- A change order is quoted from a new sheet, sheet x 5, and paid first
+  before work starts.
 - Media spend is never in the fee line and is never held by the agency
   ([media money](media-money-and-transparency.md)).
 - Success measures are what the client can influence and the agency can
@@ -55,9 +56,12 @@ first two follow.
 - The client owns its accounts, pixels, domains, creative made for it
   and the audience data; the agency licenses its templates and tools.
   State that ad accounts are in the client's name from day one.
-- Termination: 30 days' written notice after a three-month minimum is
-  the common retainer shape; for a project, payment is by milestone with
-  the final instalment on delivery. [judgment]
+- Term and exit (4ea): a fixed term, no auto-renewal; payment in
+  advance is final and there is no cancellation. A renewal is a new
+  agreement. For a project, payment is by milestone with the final
+  instalment on delivery. A clause that lets a party end early is not a
+  safe fix: see the SOW review in [proposal checks](
+  ../checklists/proposal-checks.md). [judgment]
 - On exit, hand over within ten working days: credentials removed,
   accounts transferred, files exported, final report.
 
@@ -117,8 +121,10 @@ write a lock for longer than 12 months.
 
 ### Exclusivity rule
 
-An open ban on a sector is a ban on the agency's growth. Offer a
-named list, a place and a date; agree what happens to clients the
+An open ban on a sector is a ban on the agency's growth. You price no
+premium for it (see [AI agency pricing](ai-agency-pricing.md) 2b);
+prepare the position for the owners. Offer a named list, a place and a
+date; agree what happens to clients the
 agency already holds (carved out by name); and add a release if the
 buyer is late paying.
 
@@ -135,14 +141,15 @@ client type.
 A retainer of AED 9,000 a month includes "twelve LinkedIn posts, one
 monthly report, one 45-minute call". Assumption: briefs by the 25th.
 Exclusion: paid media, design of a new brand identity. A request for
-two extra carousels is a change request at the rate card, approved by
-the named client contact before work starts.
+two extra carousels is a change order from a new sheet, sheet x 5,
+paid first and approved by the named client contact before work starts.
 
 ## Failure modes
 
 - Scope creep by goodwill: a favour becomes the baseline. Log every
   extra against the account and review monthly; if favours exceed 5% of
-  hours for two months, reprice.
+  hours for two months, cut scope by a new sheet and raise it with the
+  owners.
 - Ambiguous success: "grow the brand". Replace with a measure and a
   baseline.
 - Legal text copied from another agency: the clause may not fit UAE

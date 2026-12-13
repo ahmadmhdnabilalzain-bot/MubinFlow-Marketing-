@@ -29,7 +29,7 @@ account.
 
 ## Reading
 
-1. Margin below the 45% floor: social content (41%), website builds
+1. Margin below the 45% test: social content (41%), website builds
    (33%), brand identity (28%). Sample sizes are small for brand (2
    clients), so treat that line as unproven.
 2. Wins cluster in regulated and appointment-led services: four of ten
@@ -55,11 +55,10 @@ only for repeatable work: tracking set-up and a landing-page sprint.
 
 Removals: brand identity is dropped (2 clients, 28%, quality not
 shown to buyers) and sent to a partner for referral; website builds
-move to a fixed-scope landing-page sprint repriced from a new sheet,
+move to a fixed-scope landing-page sprint priced from a new sheet,
 so full site builds are declined or partnered; social content is
-repriced from the three packages by counting posts and revision
-rounds, with
-an AI-assisted package where the approval rate supports it ([AI
+priced from the three packages by counting posts, with one free
+revision, and an AI-assisted package where the approval rate supports it ([AI
 package pricing](../playbooks/ai-package-pricing.md)).
 
 Check: every item has counts, price, hours and an owner; capacity
@@ -70,7 +69,7 @@ limit; cut to nine.
 ## What the owner is told
 
 Recommendation, not a done deal: the position, the three removals, the
-reprice, the cost of saying no (about AED 90,000 brand revenue and a
+new sheets, the cost of saying no (about AED 90,000 brand revenue and a
 loss-making build line), the date to review the loss pattern again, and
 the trigger to reverse (two paying clients asking for brand work with
 a margin above 45%).

@@ -42,6 +42,20 @@ Rule: two fails, or one fail on gates 3, 6 or 7, means decline or
 reshape. Three doubts mean ask the client three questions in writing
 before deciding. [judgment]
 
+## Break-even chance when a pitch risks a client
+
+Use when pitching could cost an existing client A. The loss is the whole
+relationship, not a weighted loss. With p the chance the pitch is won:
+**p x gain = (1 - p) x full loss**, so p = full loss / (gain + full
+loss). Then the check: if p comes out above the real chance, decline.
+
+Worked (fictional): a car-rental pitch would add AED 300,000 of gross
+profit over its term; if lost, client A, a rival in the category, leaves,
+taking AED 540,000 of gross profit over the relationship. p = 540 /
+(300 + 540) = 64%. The agency's real chance is about 30%: decline, or
+ask client A first. Using only the weighted loss would have understated
+the break-even. [judgment]
+
 ## Reshape instead of decline
 
 - No budget certainty: sell a paid diagnostic (two to four weeks, fixed
