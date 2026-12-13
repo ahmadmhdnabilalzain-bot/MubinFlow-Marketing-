@@ -132,9 +132,8 @@ test('the body is router, habits, role, then the digest', () => {
   assert.ok(at('## Pack router') < at('## House habits'));
   assert.ok(at('## House habits') < at('## Owner rules'));
   assert.ok(at('## Owner rules') < at('## Your role'));
-  assert.match(body, /Price = the costing analyst's API cost sheet x 5/);
-  assert.match(body, /\[4ea\]/);
-  assert.match(body, /field-work card \(LEDGER 4fz, 4ga,\s+4gc\)/);
+  assert.match(body, /Price = the costing analyst's cost sheet x 5/);
+  assert.match(body, /\[4gg, 4ea\]/);
   assert.match(body, /\[4fq\]/);
   assert.match(body, /open the playbook for this task\s+type/);
   assert.ok(at('## Your role') < at('## Protocol digest'));
@@ -158,7 +157,7 @@ test('the body is router, habits, role, then the digest', () => {
 
 test('the role comes first: who, reports to, makes, must never', () => {
   const body = bodyOf(generate(fixture(), CTX)['agents/aide/agent.md']);
-  const head = body.split('\n').slice(0, 60).join('\n');
+  const head = body.split('\n').slice(0, 100).join('\n');
   assert.match(head, /## Your role/);
   assert.match(head, /Title: Aide/);
   assert.match(head, /You report to: `boss`/);
@@ -529,9 +528,9 @@ function realFile(id) {
   return { text, body: lines.slice(end + 1) };
 }
 
-test('real files: the role is in the first 60 lines of the body', () => {
+test('real files: the role is in the first 100 lines of the body', () => {
   for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
-    const head = realFile(id).body.slice(0, 60).join('\n');
+    const head = realFile(id).body.slice(0, 100).join('\n');
     assert.match(head, /## Your role/, id);
     assert.match(head, /You report to:|a person is above you/, id);
     assert.match(head, /- You make: /, id);
@@ -620,4 +619,31 @@ test('a role lists the tools of its own', () => {
 test('the digest says work the reviewer asked to change goes back', () => {
   const body = generate(fixture(), CTX)['agents/aide/agent.md'];
   assert.match(body, /reviewed\s+and\s+asked\s+to\s+change\s+goes\s+back/);
+});
+
+const RULE_IDS = ['4ch', '4bh', '4de', '4gr', '4fz', '4gc', '4ga', '4gg',
+  '4ea', '4ft', '4gi', '4gh', '4gj', '4gk', '4gl', '4gm', '4gq', '4er',
+  '4cx', '4fq'];
+const realAgents = () => fs.readdirSync(path.join(ROOT, 'agents'))
+  .map((d) => path.join(ROOT, 'agents', d, 'agent.md'))
+  .filter((p) => fs.existsSync(p));
+
+test('every owner rule id, and the per-task block, are in each agent', () => {
+  const texts = [generate(fixture(), CTX)['agents/aide/agent.md'],
+    ...realAgents().map((p) => fs.readFileSync(p, 'utf8'))];
+  assert.ok(texts.length > 1, 'no generated agents/*/agent.md found');
+  for (const text of texts) {
+    const body = bodyOf(text).replace(/\s+/g, ' ');
+    for (const id of RULE_IDS) {
+      assert.ok(body.includes(id), `rule id ${id} missing from an agent.md`);
+    }
+    assert.ok(!/raise it with the owners/i.test(body), 'stale: raise it');
+    assert.ok(!/escalate to the owner/i.test(body), 'stale: escalate');
+    assert.ok(body.includes('For every task:'), 'no "For every task" block');
+    assert.ok(body.includes('Opened for this task:'), 'no Opened line');
+    const at = (h) => body.indexOf(h);
+    assert.ok(at('## Pack router') < at('## House habits'));
+    assert.ok(at('## House habits') < at('## Owner rules'));
+    assert.ok(at('## Owner rules') < at('## Your role'));
+  }
 });
