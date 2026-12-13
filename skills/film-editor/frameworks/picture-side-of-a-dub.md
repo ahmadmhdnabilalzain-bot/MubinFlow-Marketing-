@@ -128,10 +128,9 @@ end 40. Overruns: +12, minus 4, +18, +4.
 2. Re-time every line from the dub's phrases, not the source's: in 0 to 3
    frames before the first word, out 6 to 12 frames after the last, and
    never less than the Arabic hold ([reading time](reading-time.md)).
-3. Use the stricter of the phone limit (about 14 characters a second,
-   24 to 28 characters a line) and the television limit for subtitles:
-   Netflix's Arabic guide sets 42 characters a line and 20 characters a
-   second for adults [S3]. The phone limit governs vertical film.
+3. Use the stricter of the phone limit and the television limit for
+   subtitles. The reading-speed and line-length table is in
+   `video-production` captions; the phone limit governs vertical film.
 4. Text baked into generated pictures cannot be translated; if a shot has
    garbled or source-language text in frame, cover it, crop it, or return
    the shot, as in the source version.

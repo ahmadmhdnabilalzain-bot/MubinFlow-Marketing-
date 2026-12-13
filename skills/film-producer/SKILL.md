@@ -95,6 +95,22 @@ Playbooks:
   trailer or teaser.
 - [Plan a hero film](playbooks/plan-a-hero-film.md): read for a flagship
   brand film.
+- [Scope a many-piece brief](playbooks/scope-a-brief-to-the-estimate.md):
+  read when a client asks for one hero, cut-downs, bumpers, two languages
+  and several screens and says "it's just editing", or asks if it all fits
+  the estimate.
+- [QC time and a bounced file](playbooks/qc-time-and-technical-rejection.md):
+  read when asked if QC fits before delivery, or when the broadcaster's
+  technical check rejects a file and approvals are already given.
+- [Review gates for a generated film](playbooks/review-gates.md):
+  read when a client wants to approve every shot, or the date allows few
+  review rounds.
+- [Compress the chain](playbooks/compress-the-chain.md):
+  read when the days are fewer than the steps, someone says "add more
+  people", or a shoot permit may not arrive in time.
+- [Clear a track](playbooks/clear-a-track.md): read when a client wants to
+  clear a song, a publisher closed, a writer's family says no or an heir
+  or rights holder cannot be found.
 
 Frameworks:
 
@@ -123,6 +139,15 @@ Templates and examples:
   generated video in three lengths.
 - [Tharwa plan](examples/tharwa-production-plan.md): read for a motion
   piece drawn in code.
+
+When a client reads results split by platform, length or audience and the
+totals disagree with the splits, open
+[choosing a method](../measurement/choosing-a-method.md), then its
+[split results](../measurement/reading-test-data.md), before picking a
+length or a version from the numbers.
+
+When a voice changes between clips or parts, open `media-generation`
+(`voice.md`) before the plan changes the script.
 
 Role files:
 

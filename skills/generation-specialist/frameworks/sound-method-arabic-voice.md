@@ -25,8 +25,8 @@ our own test, never a promise.
 ## What the platforms state
 
 - Eleven v4 and v4 Turbo list Arabic (`ar`) among 90 or more languages;
-  v3 among 70 or more. Multilingual v2 lists "Arabic (Saudi Arabia,
-  UAE)" but takes no language field [elevenlabs pack, S1][S2][S10].
+  v3 among 70 or more. Multilingual v2 lists Arabic with a UAE
+  variant but takes no language field [elevenlabs pack, S1][S2][S10].
 - No page names a Gulf or Emirati form as a setting. On v4 the accent of
   an Arabic read comes from the voice's own training audio: a voice with
   an Arabic sample keeps that accent; one with a sample in another

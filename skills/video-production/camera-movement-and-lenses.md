@@ -176,7 +176,7 @@ When a shot is beyond the phone, change the shot (closer, brighter,
 slower), not the claim. A tier above a phone:
 [budgets-and-roles.md](budgets-and-roles.md).
 
-## The Gulf's practical problems
+## The UAE's practical problems
 
 - Lens fog: a phone or camera carried from a cold room to heat and
   humidity fogs the lens. Let it warm in a sealed bag for 10 to 15

@@ -3,7 +3,7 @@
 Verified: 2026-12-06
 
 What the provider states: Eleven v4 and v3 list Arabic (`ar`);
-Multilingual v2 lists "Arabic (Saudi Arabia, UAE)" and Flash v2.5
+Multilingual v2 lists Arabic with a UAE variant and Flash v2.5
 carries the same set [S6]. No Gulf-dialect selector for speech was
 found on the pages read. Gulf (Khaleeji) delivery must come from the
 voice itself, confirmed by the three-reader panel (the Gulf reader
