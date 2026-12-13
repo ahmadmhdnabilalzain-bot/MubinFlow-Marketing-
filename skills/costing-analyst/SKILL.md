@@ -117,6 +117,9 @@ Open the file the words point to, and read it to its end:
 - "the client did not choose formats", "you decide": cost the plan the
   agent chose, [estimate a package](playbooks/estimate-a-package.md);
   a clear client request wins and is what is costed
+- "campaign", "boost", "ad spend": campaign work is cost x 20, content
+  x 5, ad spend never ours ([service route lines](
+  frameworks/service-route-lines.md), "Campaigns")
 - "schedule", "post it for us", "all in one", "full rework": [service
   route lines](frameworks/service-route-lines.md), "Scheduling", and
   [estimate a package](playbooks/estimate-a-package.md), "Bundles"

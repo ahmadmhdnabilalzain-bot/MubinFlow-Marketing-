@@ -104,3 +104,14 @@ test('no pack line says the content package posts', () => {
     'skills/social-media-manager/playbooks/content-package-handoff.md'));
   assert.match(hand, /does not post/);
 });
+
+test('campaign work is x 20 inside the bundle sum (4gr)', () => {
+  const bundle = flat(read(
+    'skills/costing-analyst/playbooks/estimate-a-package.md'));
+  assert.match(bundle, /campaigns are x 20, not x 5/);
+  assert.match(bundle, /campaigns line sits at x 20 inside the bundle/);
+  assert.match(bundle, /never appears on the agency's invoice/);
+  const lines = flat(read(
+    'skills/costing-analyst/frameworks/service-route-lines.md'));
+  assert.match(lines, /total x 20, rounded up to aed 10/);
+});

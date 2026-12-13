@@ -64,6 +64,13 @@ offer the terms do not sell: [terms](terms-and-over-budget-offers.md).
 - Worked month: [scheduling, four a week](
   ../examples/scheduling-four-times-a-week.md).
 
+## Campaigns (LEDGER 4gr)
+- Lines: the model and API costs of the profile audit, the build, the
+  launch, optimisation and reporting. Price: that total x 20, rounded
+  up to AED 10, VAT excluded. Content the campaigns use is costed as
+  content, at x 5. Ad spend is the client's own, on its own ad
+  account and card, and is never on the agency's invoice or sheet.
+
 ## Never
 A fourth route line, a cost or multiplier shown to the client, or a
 sheet with no revision round block.

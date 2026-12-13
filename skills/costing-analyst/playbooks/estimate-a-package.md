@@ -47,8 +47,14 @@ durations, months); the client's plan of post types if one exists; the
   ([service lines](../frameworks/service-route-lines.md)); round each
   service's price up to AED 10 on its own sheet; the bundle price is
   the sum of those prices. No bundle discount (LEDGER 4ch, 4cl).
-- Ad spend and every other pass-through stay at cost, outside the sum
-  ([apart](../frameworks/pass-through-lines.md)).
+- **Campaigns are x 20, not x 5** (LEDGER 4gr): the campaigns
+  service's own cost lines (profile audit, build, launch, optimise,
+  report) are summed and multiplied by 20, then rounded up to AED 10.
+  The campaigns line sits at x 20 inside the bundle sum. Content the
+  campaigns use stays at x 5.
+- Ad spend is the client's own money on its own ad account and never
+  appears on the agency's invoice. Other pass-throughs stay at cost,
+  outside the sum ([apart](../frameworks/pass-through-lines.md)).
 - A client who wants less is sold fewer services, never a lower
   multiplier. Done when the bundle sheet lists each service, its
   price, and the sum, and the sum equals the parts.
