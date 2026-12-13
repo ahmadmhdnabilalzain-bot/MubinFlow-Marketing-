@@ -7,7 +7,7 @@ Verified: 2026-12-11
 Few, large sales (property, schools, executive courses) where the deal
 closes weeks after the lead, sales staff are the bottleneck, and claims
 are regulated. Example:
-[Sidra Heights](../examples/mirsal-sidra-heights.md).
+[Sidra Heights](../library/examples/mirsal-sidra-heights.md).
 
 ## 1. The goal is cost per signed sale
 

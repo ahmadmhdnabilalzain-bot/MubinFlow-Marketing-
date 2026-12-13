@@ -14,7 +14,8 @@ display and video patterns and sets the escalation.
   Found by lists and routine checks [S306][S315].
 - Sophisticated invalid traffic: hijacked devices, false representation
   of the site or app, automated browsing from botnets, hidden or
-  stacked ads. Needs analysis and human review [S306][S315].
+  stacked ads. Needs analysis and human review by the platform [S306][S315]
+  (the platform's process, not a check we run).
 
 ## Patterns to name
 

@@ -1,6 +1,7 @@
 # Example: one page for Rakan Carpet Cleaning (fictional)
 
-Author: `ppc-specialist`. Method: [small budget](../playbooks/small-budget.md).
+Author: `ppc-specialist`.
+Method: [small budget](../../playbooks/small-budget.md).
 Invented figures: AED 2,500 a month, one van, job AED 220, contribution
 AED 90, 30% rebook, 36 jobs a month already come without ads.
 

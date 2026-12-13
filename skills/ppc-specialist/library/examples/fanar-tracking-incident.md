@@ -3,7 +3,7 @@
 Client: Fanar Candles, online shop. Author: `ppc-specialist`. Brief
 time: Monday 18 January 2027, 08:00. For the performance lead and the
 account manager. Method:
-[playbook](../playbooks/tracking-incident-and-overspend.md). Invented
+[playbook](../../playbooks/tracking-incident-and-overspend.md). Invented
 figures. Monthly cap AED 124,000 (daily AED 4,000: Google 2,400, Meta
 1,600); order AED 210, contribution AED 78, normal 80 orders a day.
 

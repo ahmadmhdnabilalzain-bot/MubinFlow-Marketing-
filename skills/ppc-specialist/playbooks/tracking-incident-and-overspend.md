@@ -8,7 +8,7 @@ Platform results and the shop's orders stop agreeing (a platform count
 twice or half the orders), or spend passes the daily cap with no matching
 rise in orders. Often both start on the same day, after a site or checkout
 change. Worked example:
-[Fanar incident](../examples/fanar-tracking-incident.md).
+[Fanar incident](../library/examples/fanar-tracking-incident.md).
 
 ## Order of work
 

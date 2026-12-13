@@ -19,30 +19,23 @@ a month's notice for a rate change [S801].
   inside an open 24-hour window) [S801].
 - An AED rate card has existed since 1 April 2026 [S801].
 
-## UAE rate card, AED per delivered message
+## UAE rate card: no printed rate
 
-Meta pricing page updated 2 Dec 2026, rates effective 1 Oct 2026, read
-11 Dec 2026 (`docs/research/local-reads.md` section 7). Charged on
-delivery, by market and category. A new card takes effect 1 Jan 2027
-at 12am account time; its UAE row is the same for all five.
+This file prints no per-message rate, because rates change by date. On
+the day of each quote, read Meta's pricing page and the UAE rate card,
+and record the date read. In the cost line the rate is a symbol: for
+example r_marketing, r_utility, r_authentication, each in AED per
+delivered message, and the quote shows the date the symbols were read.
+Messages are charged on delivery, by market and category. Check the
+date a new card takes effect before quoting across it.
 
-| Category | AED |
-|---|---|
-| Marketing | 0.2115 |
-| Utility | 0.0576 |
-| Authentication | 0.0576 |
-| Authentication, international | 0.1872 |
-| Service | 0.0576 (conflict, below) |
-
-- Utility and authentication have volume tiers; the first tier equals
-  the list rate.
-- Conflict, unresolved: the website says service messages are not
-  charged and utility replies inside a service window are free, yet
-  the card lists 0.0576 for service. Check before relying on it; never
-  quote service messages as free or charged without that check.
-- Convert any USD figure at 3.6725 AED per US dollar (Central Bank of
-  the UAE, updated 10 Dec 2026, 6:05 PM) [S830]. Re-read the card at
-  the time of each quote; the next calendar date can change it.
+- Utility and authentication have volume tiers; read the tier that
+  applies to the volume quoted.
+- Service-message charging is unconfirmed: the website and the card
+  have disagreed. Never quote service messages as free or charged
+  without reading both on the day [unverified].
+- Convert any USD figure at the Central Bank of the UAE rate read on
+  the day of the quote, and record that date [S830].
 
 ## The two free routes
 
@@ -59,7 +52,7 @@ at 12am account time; its UAE row is the same for all five.
    business phone number are free and the 1,001st is charged, from 1
    October 2026, with delivery stopping after the free tier if no
    payment method is set [S801][S802]. The 11 Dec 2026 read says
-   service messages are not charged but the card lists AED 0.0576:
+   service messages are not charged but the card lists a charge:
    unresolved. Check before relying on either.
 
 Utility messages sent in reply inside an open service window also became

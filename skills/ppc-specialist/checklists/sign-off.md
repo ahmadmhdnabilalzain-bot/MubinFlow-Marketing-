@@ -9,6 +9,10 @@ performance lead. Pass or fail on evidence.
 - [ ] Money is in AED; period and currency stated.
 - [ ] No claim of compliance, guaranteed result or regulator approval.
 - [ ] No client login, token or card number appears.
+- [ ] No figure in the plan belongs to another country
+      ([scope](../../uae-market/scope.md)).
+- [ ] No fee review, discount, free work or credit is offered to keep
+      a client; the price is the cost sheet x 5.
 
 ## Plan
 
