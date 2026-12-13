@@ -26,6 +26,10 @@ before the line enters any draft.
    to the Account Manager with the evidence and the proposed wording;
    the report does not carry it meanwhile. The Account Manager holds
    the room; the analyst never argues with the client directly.
+   The sentence to send: "Account Manager: [sender] asks for [line],
+   which the data cannot bear ([reason, one figure]). I have kept it out
+   of the report. Evidence attached. Please hold the line or approve
+   the test that would earn it by [date]."
 
 ## Words that work
 - "The number is real; the cause is not shown yet."
@@ -62,6 +66,19 @@ nothing in AED a month.
   verb with no control.
 - Debating the person, not the number. Catch: no figure in the reply.
 - Refusing without an alternative. Catch: no "what we can say".
+
+## Restating a quoted figure
+A figure the client or board has already used is never silently
+changed. Recompute it from its stated inputs and show the arithmetic.
+- It reproduces: keep it, show this month beside it.
+- It does not: do not restate it. Put the difference as a question to
+  its owner (finance or the Account Manager), with the date asked,
+  and mark the figure "as quoted, under query" meanwhile.
+Worked (made-up): quoted cost per lead AED 86 from spend 21,500 and
+250 leads: 21,500 / 250 = 86, it reproduces; keep it, show this month
+AED 96 (21,900 / 228) beside it. A quoted booking rate of 31% from
+124 bookings on 410 leads gives 30.2%: do not restate; ask finance
+on the date, with both figures.
 
 ## Worked example: Daleel Home Care
 Khalid says the ads "doubled" bookings and wants it on the report.

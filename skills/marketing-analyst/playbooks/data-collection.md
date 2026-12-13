@@ -47,6 +47,14 @@ reporting APIs framework: [reporting APIs](../frameworks/reporting-apis.md).
 - **Missing key.** If campaign names cannot be mapped, report at the
   channel level and log the mapping gap.
 
+## No access
+When asked to measure without data access, work from what you can see:
+public data (the site, public posts and ads, store listings) and
+exports the client sends. State the limits (no conversions, no spend
+truth, no audience data) and write each figure as an estimate. Add a
+log line: "what I could not see and why". Ask the Account Manager for
+the access in the same note; nothing waits for a person.
+
 ## Quality gate
 Spend in the joined table equals platform spend; outcomes equal the
 chosen source's totals; currency, time zone and attribution basis are

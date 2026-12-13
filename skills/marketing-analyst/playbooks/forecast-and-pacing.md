@@ -120,6 +120,18 @@ Worked case: [Dune Crest Villas](../examples/launch-funnel-marsa.md).
    Digital is reported as contribution by first-touch lead source,
    not as the cause of the launch.
 
+### Realised return at a maturity point
+Interim sales are not the return. Net them first, then project.
+1. Net interim sales for the cancellation or refund rate seen so far
+   on cohorts old enough to show it.
+2. Project the rest to the maturity point with the rate's own range.
+3. Divide by spend; give two readings (low and high cancellation)
+   and a range, never one figure.
+Worked (made-up): day 60 gross AED 800,000; spend AED 170,000. Gross
+return 4.71 is wrong. Cancellations seen so far 12%, projected 15 to
+18% at day 90 on gross AED 1,000,000: net 850,000 to 820,000; return
+5.00 to 4.82. Report "about 4.8 to 5.0 at day 90".
+
 Formula: stage target = next stage target / stage rate. Cost per
 stage = spend / stage count. Cost per SPA = spend / SPAs, also shown
 as a share of sales value.

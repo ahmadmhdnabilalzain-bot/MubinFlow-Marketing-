@@ -44,6 +44,8 @@ state-change dates.
 10. **Hand off** to the Performance Lead and the Account Manager.
 
 ## Decision points
+- **Budget cut.** Write the notice: what stops, from when, and what
+  it will not measure; send it to the Account Manager.
 - **Quiet week.** If nothing clears noise, send a one-paragraph note
   and the scorecard; do not manufacture findings.
 - **Conflicting channel claims.** If platform totals exceed analytics

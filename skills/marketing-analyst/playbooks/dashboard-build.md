@@ -28,15 +28,19 @@ decisions, [dashboard tool](../frameworks/dashboard-tool.md),
    a status colour with a rule. Done when a reader can say good or bad
    without a legend.
 7. **Add the data-health page:** last refresh time, reconciliation to
-   platform spend, row counts, unmapped spend share. Done when a red
-   tile exists for each quality rule.
+   platform spend, row counts, unmapped spend share. Add a maturity flag
+   per tile: a period younger than the source's lag is marked
+   "maturing", greyed or hatched, and the tile shows the share of the
+   figure still open ([signal vs noise](../frameworks/signal-vs-noise.md)).
+   Done when a red tile exists for each quality rule.
 8. **Handle language and layout.** Arabic labels where the audience
    reads Arabic, right-to-left text rendering checked, AED symbol, GST
    dates. See [UAE specifics](../uae.md). Done when both language
    views render without clipping.
-9. **Test with the audience.** Ask one reader to answer three planned
-   questions from the dashboard unaided. Done when they succeed in
-   under two minutes each.
+9. **Run a scripted task test.** A script or a model reader answers
+   three planned questions from the rendered dashboard; time and
+   result are logged. Done when each is answered correctly in under
+   two minutes.
 10. **Hand over the spec** to the Account Manager for sign-off. Done on
     sign-off; then set the refresh and review cadence.
 
@@ -54,7 +58,8 @@ decisions, [dashboard tool](../frameworks/dashboard-tool.md),
 
 ## Quality gate
 [Pre-handoff](../checklists/pre-handoff.md) plus the three-question
-test. Every tile reconciles to its source on the health page.
+scripted test. No tile shows a maturing period as final. Every tile
+reconciles to its source on the health page.
 
 ## Output
 `performance-dashboard`, [template](../templates/performance-dashboard.md).
