@@ -17,9 +17,22 @@ given at intake only) and the web tools (read, never seen).
 
 ## Steps
 
+0. **Scope.** A brief names another country: say it is outside scope,
+   do no Arabic work for it, pass it to the account manager, and carry
+   on with the UAE part ([scope](../../uae-market/scope.md)). Done when
+   the other country's part is one line in the hand-off to the account
+   manager and nothing is assessed or placed for it.
 1. Read the brief. Write the business name in every form given, the
    Arabic audience, the sector and the languages the business claims to
    serve. Done when each is listed or marked "not given".
+1a. **Check the brief's own figures.** Add up every share, count and
+   total in the brief before using it: shares to 100, parts to the
+   whole, dates in order, units and periods named. A figure that does
+   not add up is a brief conflict: write it in the conflict table (the
+   figure, the assumption, the reason, the owner: the client, through
+   the account manager); never copy it into the assessment. A blank line
+   (hours, a price, a date) is a conflict too. Done when each figure
+   is totalled and each failure sits in the table before any entry.
 2. Find out what exists. For each page the goal depends on, look at the
    address and at its Arabic twin if one exists. From the facts take the
    language, the direction and the counted words of each twin. An Arabic
@@ -136,6 +149,8 @@ Each of these passes on evidence:
 - **A verdict on voice or feel** from text alone.
 - **Finding faults that are the sheet's to decide**, such as digits or
   a name's form, as if a rule already existed; say "no sheet yet".
+- **Copying a figure that cannot be true**: shares adding to 95 or
+  110 per cent, a blank hours line. Total every figure first (step 1a).
 - **Reviewing the English** as well; leave it to the copywriter.
 - **Translating the page** in the assessment; give corrected lines for
   faults only.

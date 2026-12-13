@@ -8,8 +8,9 @@ levels.
 
 1. **Offence**: religious, cultural, political or personal offence; a
    sacred phrase misspelt or used to sell; anything the audience would
-   call disrespectful. Blocks release; goes to the creative director
-   the same day; the client's own reader sees it. [judgment]
+   call disrespectful. Blocks release; the automated reader panel and the
+   attested-usage sheet see it; the Creative Director is told the same
+   day. [judgment]
 2. **Wrong meaning**: the Arabic says something other than the brief or
    the English, or states a claim the brief does not hold (a cure, a
    guarantee, a superlative with no proof). Blocks release; the piece
@@ -33,7 +34,8 @@ Two placements that are often argued [judgment]:
 - A calque that is correct Arabic and understood, only stiff
   ("قم بطلب"), is level 5. A calque that changes the meaning or reads
   as translated is level 2 or 4 by the machine-and-translated
-  framework.
+  framework. In an edit task, rewrite it: see [the edit section](
+  machine-and-translated-arabic.md).
 
 Keep the levels the brief or the review record already gives; never
 re-level a finding silently. If you think a level is wrong, say so in

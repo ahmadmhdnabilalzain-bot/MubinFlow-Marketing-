@@ -105,6 +105,38 @@ noun itself starts with ل, three lams meet and the shadda marks it:
 3. Fewer: edit; one finding per tell, level 4 for an error, level 5
    for a taste.
 
+## When you are asked to edit, not to review
+
+The task words are "edit", "tidy", "fix the Arabic", "make it read
+naturally", "rewrite". The reader of an edit task wants a usable
+line; a note that says "stiff, optional" hands the work back undone.
+
+1. **Rewrite every tell you count**, surface and meaning. The level 5
+   rule in [severity](severity-ranking.md) is for ranking findings in a
+   review; an edit task asks for the corrected text. Give a fluent
+   line, not a note. A meaning-level tell is rewritten from the
+   brief line it serves, with that line quoted.
+2. **Minimal edit.** Change only what is wrong. Never change person,
+   number, gender of address or register unless the sheet's rule is
+   broken: they are the sheet's decisions, not the editor's.
+3. **Leave decoys alone.** A natural phrase that looks like a tell is
+   not changed. Test it: would a Gulf customer message say it? Check it
+   against the attested-usage sheet; if it is attested, it stays.
+4. **Hand back in this order:** the edited text, then the list of
+   changes, one row each with a gloss. A line left as it was is listed
+   as "kept" with the reason.
+
+Worked case (Nakhla Bakery, fictional). The sheet speaks to a mixed
+audience in the plural. Draft: "قوموا بزيارة فرعنا الجديد وقوموا بتجربة
+خبزنا الطازج. أهلاً بكم في بيتكم." Two stiff "قوموا بـ" strings (5),
+the same kind in one line: edit, do not return. The last sentence is
+a natural hospitality phrase; it stays.
+Edited: "زوروا فرعنا الجديد وجرّبوا خبزنا الطازج. أهلاً بكم في بيتكم."
+Changes: "قوموا بزيارة" to "زوروا" (visit); "قوموا بتجربة" to "جرّبوا"
+(try); kept "أهلاً بكم في بيتكم" (welcome to your home: natural). Not
+done: "زُر ... وجرّب" in the singular; that changes the person of
+address, which the sheet decides.
+
 ## How to find them
 
 1. Cover the English. Read the Arabic silently, clause by clause.

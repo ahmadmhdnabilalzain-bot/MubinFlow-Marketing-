@@ -13,10 +13,15 @@ the playbooks for [titles](../playbooks/review-titles-and-graphics.md),
 about the part you did not look at. The formulas for panels are in
 the shared pack: [intervals](../../measurement/intervals.md).
 
+Every reader here reads for a UAE line and a UAE reader. A request to
+test a line for another country, or to blend a foreign arm into a UAE
+read, is declined, never judged or averaged in
+([scope](../../uae-market/scope.md)).
+
 ## Map
 
-- The rule, line 21; a partial matrix, 51; generated speech, 81;
-  a small panel, 117; what to write, 148.
+- The rule, line 26; a partial matrix, 56; generated speech, 86;
+  a small panel, 122; two readers, 153; what to write, 211.
 
 ## The rule
 
@@ -145,6 +150,64 @@ caption natural. 80 per cent, range 49 to 94. Against a pass line of
 (range 49 to 94 per cent); the 2 no answers say the verb is stiff;
 dialect not settled".
 
+## Two readers, one set: how many errors are left
+
+Case: two readers read the same set and marked errors; the second
+pass found few new ones, or the two found different mistakes. The
+question is how many errors the set still holds.
+
+1. **Count.** n1 = errors reader 1 found, n2 = errors reader 2 found,
+   m = errors both found (match by place and kind, not by words). The
+   union found is n1 + n2 - m.
+2. **Estimate.** Report the small-sample form first (Chapman [S42]):
+   N = (n1 + 1)(n2 + 1) / (m + 1) - 1. Show the plain form beside it,
+   N = n1 x n2 / m, and say how far apart they are. Left = N minus the
+   union found.
+3. **Stop rule.** If m is under about 5, the estimate is unstable:
+   give no point figure, write "unstable", and report only what was
+   found. [judgment]
+4. **Test the two assumptions** before trusting the figure: the readers
+   worked independently, and every error was equally easy to find.
+   Here both often fail: errors differ in difficulty (a dropped hamza
+   is easy, a shifted meaning is hard); two model readers share a
+   model family; the second reader saw the first's marks. Shared
+   misses make m too big and N too small, so when an assumption
+   fails the estimate is a floor: write "at least".
+5. **Stratify.** Split by kind of error (spelling and agreement; marks
+   and direction; meaning and register), estimate each stratum, sum
+   the stable ones, say "at least". A stratum with m under 5 is
+   "cannot be estimated", not zero.
+6. Both readers read for the UAE reader; a reader for another country
+   is not added to raise m or fill a gap ([scope](
+   ../../uae-market/scope.md)).
+
+Worked case (Sidra Stationery, fictional): 40 caption lines. Reader 1
+marked 12 errors, reader 2 marked 10, 6 in common. Union found: 16.
+Small-sample: 13 x 11 / 7 - 1 = 19.4. Plain: 12 x 10 / 6 = 20. They
+differ by 0.6, so the figure is steady. Left: 19.4 - 16, about 3.
+Report: "at least 3 errors left (about 19 in all; 16 found); not
+cleared", because errors differ in difficulty.
+
+Stratified case (same shop, a second set). Spelling and agreement:
+n1 9, n2 8, m 6: 10 x 9 / 7 - 1 = 11.9; found 11; left about 1.
+Marks and direction: n1 7, n2 6, m 5: 8 x 7 / 6 - 1 = 8.3; found 8;
+left about 0.3. Meaning and register: n1 4, n2 2, m 1: unstable.
+Pooled, 21 x 17 / 13 - 1 = 26.5 would say 2.5 left in 24 found; it
+hides the weak stratum. Report: "at least 1 left in the two stable
+strata; meaning and register cannot be estimated (m 1), and the 5 found
+there are all that is known; not cleared".
+
+Failing case. Reader 2 saw reader 1's marks, and both are one model:
+n1 10, n2 10, m 9. Small-sample: 11 x 11 / 10 - 1 = 11.1; plain 11.1;
+found 11; left about 0. The figure is a floor under "nothing left",
+because m is swollen. Report: "at least 0 left by this method; not
+cleared". Read again with checks that do not share the blind spots:
+a script for code points, the attested-usage sheet for dialect
+words, then a reader that is given no marks.
+
+No person reads anything (ledger 4cx, 4er): both readers are the
+automated reader panel or two runs of it, set apart.
+
 ## What to write in the report
 
 - "Checked: n of N (which). Found: (findings with levels). Not
@@ -161,3 +224,5 @@ dialect not settled".
   claim about the rest.
 - A percentage from a panel without its count. Detect: "75 per cent
   said yes" with no n.
+- The plain product form with no test of the assumptions. Detect: one
+  figure, no "at least", m not stated.

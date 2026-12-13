@@ -20,6 +20,11 @@ allows and gives lines to test against.
 You read text. You cannot hear whether a line sounds Emirati, and you
 do not claim it. [judgment]
 
+A word is placed only for a UAE line and a UAE reader. A request to
+place or test it for another country, or to blend a foreign arm into
+a UAE read, is declined, never judged or averaged in
+([scope](../../uae-market/scope.md)).
+
 ## Placement table
 
 Lines are examples to test against, not a vocabulary to copy; each is [judgment]
