@@ -25,6 +25,33 @@ the card shows each at its monthly figure.
 3. Put the share on each sheet as one line with its basis.
 Done when the line names the invoice month and the client count.
 
+## Monthly lines over a project term
+For a project of a few weeks, sort every shared line into one kind
+and say the kind on the sheet:
+- **(a) Flat plan, billed per month started** (hosting, a plan fee):
+  count the whole calendar months the project touches, because the
+  provider bills whole months.
+- **(b) Usage-priced** (relay requests, CPU milliseconds): count by
+  use, shared on the use; never multiply by months.
+- **(c) Per-project one-off**: once, at its invoice.
+
+Then use ONE month count for every kind (a) line, state it, and price
+the sensitivity once: one month fewer or more, as a note. Why: a
+mixed basis (one line prorated, another in whole months) makes the
+total depend on which line was looked at first, and the price is the
+total x 5, so each slip is multiplied by five.
+
+Worked, a six-week campaign from 20 January to 2 March (touches
+three calendar months), ten active clients, rate USD 1 = AED 3.6725:
+- Plan line, kind (a): Workers Paid plan USD 5 a month [S9], share
+  USD 0.50 a month x 3 months = USD 1.50.
+- Usage line, kind (b): the client's measured 3 million relay
+  requests at USD 0.30 per million = USD 0.90 `[judgment]` (the
+  account allowance assumed used up); no month count.
+- Total USD 2.40; AED 8.81; x 5 = AED 44.07; price AED 50.
+- Sensitivity: one month fewer is USD 1.90, AED 6.98, price AED 40;
+  one more is USD 2.90, AED 10.65, price AED 60. Say so as a note.
+
 ## When the standard move is wrong
 - A client that drives most of the traffic (a large reporting page):
   charge a measured share, not an equal one, and say so.

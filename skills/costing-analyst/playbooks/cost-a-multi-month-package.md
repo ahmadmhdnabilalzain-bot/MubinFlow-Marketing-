@@ -38,10 +38,14 @@ The brief month by month; the written spec lines (sizes, 4K); the
 - A volume discount asked for: none on a sheet. A lower price comes
   from a smaller package; no discount is given (4ch)
   ([price rule](
-  ../frameworks/price-rule-and-discount-floor.md)).
-- A rate line with no reading (4K, a landscape cut): tag
-  `[unverified]`, use the highest figure, and tell the Managing
-  Director when it is over 10% of a month's total.
+  ../frameworks/price-rule.md)).
+- A page that cannot be read: leave that price empty, tag the row
+  `[unverified]` with reason and date; the month's sheet is
+  incomplete, not priced or issued; tell the Operations Manager, and
+  the Managing Director when the row is over 10% of the total
+  ([refresh](refresh-rate-card.md)). Where the provider publishes
+  no rate for the tier asked (4K, a landscape cut), keep the derived,
+  tagged estimate ([resolution](../frameworks/resolution-and-resizes.md)).
 - Client count changes: the shared share changes; re-issue.
 
 ## Quality gate

@@ -59,7 +59,7 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
 - State: built
 - Taught in: SKILL.md (principle 5), frameworks/method-and-formula.md,
   frameworks/pass-through-lines.md,
-  frameworks/price-rule-and-discount-floor.md
+  frameworks/price-rule.md
 - Backed by: packages/engine/src/marketing/proposal-price.ts,
   packages/engine/tests/marketing/proposal.test.ts,
   skills/costing-analyst/frameworks/method-and-formula.md
@@ -209,7 +209,7 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
   a double sale
   are each refused.
 - State: partly built
-- Taught in: frameworks/price-rule-and-discount-floor.md
+- Taught in: frameworks/price-rule.md
 - Backed by: packages/engine/src/marketing/agency-margin.ts,
   packages/engine/tests/marketing/agency-margin.test.ts,
   skills/costing-analyst/playbooks/monthly-variance-check.md
