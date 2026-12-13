@@ -89,10 +89,11 @@ turns on a word that means both "pulling" in the clinic sense and a
 word of family law [unverified]. Grid: 1 clinic extraction (the
 author's meaning); 2 a procedure term, so the line is a health
 line; 3 no slang found; 4 yes, a legal term of marriage; 5 no;
-6 cannot say. Result: cell 4 yes, so level 2 in the editor's ladder; the health line is not passed
-in any case, so the verdict is `refused-risky`. Fix: a plain line
-about the consultation, with no pun, e.g. `احجز استشارتك` ("book
-your consultation"); the editor takes or leaves it.
+6 cannot say. Result: cell 4 yes, so level 2 in the editor's ladder;
+the health line is not passed in any case, so the verdict is
+`refused-risky`. Fix: a plain line about the consultation, with no
+pun, e.g. `احجز استشارتك` ("book your consultation"); the editor
+takes or leaves it.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
