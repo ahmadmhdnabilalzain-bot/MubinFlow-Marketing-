@@ -59,7 +59,8 @@ playbooks/refresh-rate-card.md.
 
 ### Q13
 Who sets the margin or the discount? No one: the price follows the
-sheet; change the package. File: frameworks/method-and-formula.md.
+sheet and no discount is given; the engine refuses one. Change the
+package. File: frameworks/method-and-formula.md.
 
 ### Q14
 What does the client see? Amounts and the kinds and counts of pieces,
@@ -98,9 +99,9 @@ crop by our own tools, else priced per resize at the published unit
 price (LEDGER 4df). File: frameworks/deliverable-to-service-map.md.
 
 ### Q21
-Where does the owner's discount floor sit against the x 5 rule? The
-rule has no minimum price; the floor in `proposal-discount.ts` is the
-owner's margin floor that limits a discount, never raising a price.
+Is there a discount floor against the x 5 rule? No. The rule has no
+minimum price and no discount; the engine refuses every discount
+(`proposal-discount.ts`). Offer a smaller package at its own sheet x 5.
 File: frameworks/price-rule-and-discount-floor.md.
 
 ### Q22

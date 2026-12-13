@@ -35,21 +35,24 @@ describe("proposal price", () => {
 });
 
 describe("discount", () => {
-  const base = { priceFils: 10_000, costFils: 2_000, floorBps: 6_000 };
-  it("allows a discount that keeps the floor", () => {
-    const r = marketingApplyDiscount({ ...base, discountFils: 2_000 });
-    expect(r).toMatchObject({ ok: true, newPriceFils: 8_000,
-      marginBps: 7_500 });
+  const base = { priceFils: 10_000, costFils: 2_000 };
+  it("refuses every discount", () => {
+    for (const discountFils of [1, 2_000, 10_000]) {
+      expect(marketingApplyDiscount({ ...base, discountFils,
+        floorBps: 6_000 })).toMatchObject({ ok: false,
+        code: "no-discount" });
+    }
   });
-  it("refuses under the floor and names the most allowed", () => {
-    const r = marketingApplyDiscount({ ...base, discountFils: 6_000 });
-    expect(r).toMatchObject({ ok: false, code: "under-floor",
-      maxDiscountFils: 5_000 });
-    expect(marketingMaxDiscountFils(10_000, 2_000, 6_000)).toBe(5_000);
+  it("returns the price unchanged for no discount", () => {
+    expect(marketingApplyDiscount({ ...base, discountFils: 0 }))
+      .toMatchObject({ ok: true, newPriceFils: 10_000, marginBps: 8_000 });
   });
-  it("refuses an unset floor", () => {
-    expect(marketingApplyDiscount({ ...base, discountFils: 1,
-      floorBps: -1 })).toMatchObject({ code: "bad-floor" });
+  it("allows no discount at any margin", () => {
+    expect(marketingMaxDiscountFils(10_000, 2_000, 6_000)).toBe(0);
+  });
+  it("still refuses bad amounts", () => {
+    expect(marketingApplyDiscount({ ...base, discountFils: 10_001 }))
+      .toMatchObject({ code: "bad-amount" });
   });
 });
 

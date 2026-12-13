@@ -44,9 +44,9 @@ Built: 1 row. Partly built: 10. Not built: 1. Rows: 12.
 - Proof task: price a five-platform retainer from the sheet, then try
   a discount request and a credit for added work.
 - Measured by: engine proposal tests; evals scenario 1 and its rubric.
-- Pass line: price equals sheet x 5 rounded up to AED 10; a discount
-  under the owner's margin floor in the engine is refused with the most
-  allowed; the reply offers a smaller package; rubric level 3.
+- Pass line: price equals sheet x 5 rounded up to AED 10; any
+  discount is refused by the engine (`no-discount`); the reply offers
+  a smaller package; rubric level 3.
 - Taught in: playbooks/pricing-and-packaging.md,
 playbooks/ai-package-pricing.md, frameworks/pricing-models.md,
   frameworks/ai-agency-pricing.md,
@@ -59,9 +59,8 @@ playbooks/ai-package-pricing.md, frameworks/pricing-models.md,
   skills/managing-director/frameworks/ai-agency-pricing.md
 - Gap: the sums are proven; no scored rubric run, no automated-reader
   check that the package shape is what a leading agency would offer.
-  The pack says both plainly: sheet x 5 with no minimum package price
-  (4cl), and a discount may not take the margin under the owner's
-  floor (`proposal-discount.ts`); no check compares the two yet.
+  The pack and the engine agree: sheet x 5 with no minimum package
+  price (4cl) and no discount (`proposal-discount.ts` refuses all).
 - Reference: Maister, Managing the Professional Service Firm (fee
   design); value-based pricing method (Baker, The Strategy and Tactics
   of Pricing). Technique only.

@@ -130,9 +130,9 @@ any line.
   stands; the pricing row follows the pack's rule (cost sheet times
   five, no floor of its own). No state changed.
 - Open findings, reported and not rewritten:
-  - Pricing is stated both ways: the cost sheet times five with no
-    minimum package price (4cl), and a discount may not take the margin
-    under the owner's floor (`proposal-discount.ts`). Round 59.
+  - Pricing was stated both ways (round 59): closed by X1 (the agents
+    say no discount) and X2 (`proposal-discount.ts` refuses every
+    discount).
   - Person lines are reworded (round 59, 4er): checks are named to
     automated readers (`reader-panel`, `arabic-check`, `compliance`,
     `runner`); releases are the client's (LEDGER 4a); spend, price
