@@ -42,12 +42,14 @@ searches, not from every line.
   no client-by-client rendering rules
 - vCard and QR codes: held (playbooks/make-the-vcard-and-qr.md)
 - Company stamp and seal artwork: held (playbooks/make-the-stamp-artwork.md)
-- Folders, notebooks, diaries and calendars: thin
-  (playbooks/make-brochures-and-folders.md). Folders held; notebooks, diaries
-  and calendars absent
-- Certificates, vouchers, tickets and invitations: missing. Not taught
-- ID cards, lanyards and access passes: missing. Not taught
-- Uniforms and workwear marking: missing. One mention only
+- Folders, notebooks, diaries and calendars: held
+  (playbooks/make-brochures-and-folders.md, library/f2/make-diaries.md). Unit F2
+- Certificates, vouchers, tickets and invitations: held
+  (library/f2/make-certificates-and-vouchers.md). Unit F2
+- ID cards, lanyards and access passes: held
+  (library/f2/make-id-and-passes.md). Unit F2
+- Uniforms and workwear marking: held (library/f2/make-uniform-marks.md). Unit
+  F2
 
 ### Documents
 **Profile and brochure**
@@ -77,11 +79,12 @@ searches, not from every line.
 - Signage artwork and facade sizing: held (playbooks/make-signage-artwork.md,
   frameworks/sign-arithmetic.md)
 - Fleet and vehicle marking: held (playbooks/plan-large-format-and-fleet.md)
-- Roll-ups, banners and exhibition graphics: thin
-  (playbooks/make-brochures-and-folders.md). Banners touched; no exhibition
-  stand or booth artwork
-- Packaging labels, stickers and shopping bags: missing. Not taught
-- Promotional products and gifts: missing. Not taught
+- Roll-ups, banners and exhibition graphics: held
+  (library/f2/make-exhibition-graphics.md). Unit F2
+- Packaging labels, stickers and shopping bags: held
+  (library/f2/make-labels-and-bags.md). Unit F2
+- Promotional products and gifts: held (library/f2/make-promo-products.md).
+  Unit F2
 - Social and WhatsApp business kit: held
   (playbooks/make-social-and-whatsapp-kit.md)
 
@@ -89,23 +92,23 @@ searches, not from every line.
 **Print production**
 - Print arithmetic (sizes, quantities, spreads): held
   (frameworks/print-arithmetic.md)
-- Paper stocks, weights and grain: missing. No stock guide at all
-- Print processes (offset, digital, screen, large format): thin (sources.md,
-  frameworks/studied-profiles.md). Named only; no process-choice rule
-- Finishes (foil, emboss, spot UV, die cut, lamination): thin
-  (frameworks/card-library-*.md). Seen in card libraries; no finish reference
-  with costs and traps
-- Colour matching, spot inks and proofing: thin
-  (playbooks/hand-off-to-print.md). No colour-bar or proof-type reading
-- Imposition, gang runs and file prep: thin (playbooks/hand-off-to-print.md).
-  One mention
-- Sustainable print, FSC and recycled stock: missing. Not taught
+- Paper stocks, weights and grain: held (library/f2/paper-stocks.md). Unit F2
+- Print processes (offset, digital, screen, large format): held
+  (library/f2/print-processes.md). Unit F2
+- Finishes (foil, emboss, spot UV, die cut, lamination): held
+  (library/f2/finishes-reference.md). Unit F2
+- Colour matching, spot inks and proofing: held
+  (library/f2/colour-and-proofs.md). Unit F2
+- Imposition, gang runs and file prep: held (library/f2/imposition.md). Unit F2
+- Sustainable print, FSC and recycled stock: held
+  (library/f2/sustainable-print.md). Unit F2
 - Hand-off to print and release: held (playbooks/hand-off-to-print.md,
   release-before-signature.md)
 - Printed error handling: held (playbooks/handle-a-printed-error.md)
 - Small-budget triage: held (playbooks/triage-a-small-budget.md)
-- Vendor and printer selection in the UAE: thin (uae.md). No vendor map or
-  turnaround and cost ranges
+- Vendor and printer selection in the UAE: held
+  (library/f2/uae-print-vendors.md). Unit F2; vendor types and quote
+  method, no price or turnaround table (quotes decide)
 
 ### Arabic
 **Arabic**

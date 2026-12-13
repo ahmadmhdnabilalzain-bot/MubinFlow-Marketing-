@@ -227,8 +227,7 @@ Frameworks:
   dates; "creep", "caliper", "stitched booklet", "page count".
 - [Sign arithmetic](frameworks/sign-arithmetic.md): fascia heights, vinyl, CMYK.
 - [Charts](frameworks/data-charts.md): a chart, timeline or pie in a layout.
-- [Formats and libraries](frameworks/formats-and-libraries.md): file types
-  and dependencies.
+- [Formats and libraries](frameworks/formats-and-libraries.md): file types.
 - [What we never state](frameworks/what-we-never-state.md): wording about
   licences, certificates and the client's duties.
 Templates, checklists, examples:
@@ -248,3 +247,4 @@ sector rules), [platform-specs](../platform-specs/SKILL.md) (social
 sizes), [media-generation](../media-generation/SKILL.md) (generated
 pictures, only where the client has none),
 [design-foundations](../design-foundations/SKILL.md) (type, fonts, space).
+- [Print and kit items](library/f2/index.md): paper, colour, IDs, bags.
