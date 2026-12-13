@@ -68,6 +68,21 @@ title in front of it (if the title is also meant to be there); a
 J-cut that moves the eye to sound; a scale change; a speed-up. Say in the
 `rough-cut` what each choice hides.
 
+## Evidence for a disputed fault
+
+When a client or reviewer disputes a fault (a flicker, a melt, a drift),
+prove it with automated evidence only, in this order:
+
+1. The join or frame numbers, at the film's own rate.
+2. Stills at the frame before, on and after.
+3. The measured number from the suite's probe (`edit_look`), with the
+   file named.
+4. The `viewer-frames` read of those frames, with the frame ids.
+5. The reader-panel result with its date.
+
+"Viewer" in the final film audit means this automated viewer. No human
+reader is asked; state the residual risk in a line.
+
 ## Real or synthetic
 
 A Gemini viewer reading a cut cannot judge whether footage is real or

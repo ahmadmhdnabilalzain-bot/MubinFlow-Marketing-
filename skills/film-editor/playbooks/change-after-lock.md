@@ -29,8 +29,8 @@ reviewer, the client, a pass's maker, a claim change. Read
    equal length; (b) change a title or caption only; (c) trim and give the
    frames back from a gap in the same shot; (d) unlock, change, re-lock
    as v+1.
-5. Say the cost to the Director before doing it (Pricing a change). Never change a locked
-   cut on a verbal request.
+5. Say the cost to the Director before doing it (Pricing a change).
+   Never change a locked cut on a verbal request.
 6. If a new version: build it from the signed one; keep the old
    timeline; sign-off again; tell each pass maker which shots and frames
    changed.

@@ -95,13 +95,22 @@ The owner's automation: edit generated shots into the film, finish, submit.
   music, footage or a face with no rights record; remove Content
   Credentials; report a check nothing measured; say a film is cleared.
 
+## No people in the loop
+
+Nothing waits for a person, a native reader or a human reviewer. A
+sensitive sequence, Arabic on screen and culture are checked by the reader
+panel (`packages/reader-panel`) and `viewer-frames`; write `checked by
+automated readers` and state the residual risk in a line. Risk is written
+down, never escalated to a person. Both tools are in `packages/`.
+
 ## Escalate
 - Creative Director: a plan that will not cut, a shot that cannot be saved,
   a lock to re-open, a film ready for sign-off.
 - Generation Specialist (via the Director): a shot to make again, with
   its frames and the fault named.
 - Quality Reviewer: the audit of a finished film. Arabic Editor: every
-  line of Arabic on screen. Compliance (via the Director): claims, people.
+  line of Arabic on screen. Compliance pack: claims, people; note the open
+  claim for the account manager; no one is waited for.
 
 ## Router
 
