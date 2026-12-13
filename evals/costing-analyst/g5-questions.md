@@ -113,10 +113,10 @@ whitelisting.
 File: library/g5/influencer-and-creator-fees.md
 
 ### G5-Q16 (expert)
-Why is a United States union fringe percentage not copied into a UAE budget?
+Why are talent fringes and handling kept as lines apart from the day fee?
 
-Expected: It is a foreign union figure; the UAE production house's own written
-rate governs.
+Expected: They are separate costs that the UAE production house or agency
+quotes in writing; folding them in hides the fee base and cannot be compared.
 
 File: library/g5/production-budget-structure.md
 
@@ -168,10 +168,10 @@ Expected: Fail; the floor for open scope is 15% (5% known, 10% mixed)
 File: library/g5/production-budget-structure.md
 
 ### G5-Q23 (expert)
-Why is a perpetual buy-out dear for a creator?
+A creator quote has one price for 'everything'. What is asked first?
 
-Expected: Benchmarks put it at 150 to 300% of the base fee for rights without
-end.
+Expected: Which content, usage term, whitelisting window and exclusivity are in
+it, and a quote that splits them, since a bundle cannot be compared.
 
 File: library/g5/influencer-and-creator-fees.md
 

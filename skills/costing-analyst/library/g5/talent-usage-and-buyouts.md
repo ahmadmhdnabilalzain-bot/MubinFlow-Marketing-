@@ -4,7 +4,6 @@ Verified: 2026-12-13
 
 Talent is paid twice: for the day (the session) and for what the
 client does with the result (the use). The two are separate lines
-[S6003].
 
 ## When to use, and when not
 
@@ -18,11 +17,9 @@ signed a release in their contract; check the release first.
 
 Media (which channels), territory (UAE, GCC, worldwide), term (how
 long) and exclusivity (whether a rival may use the person). Fee
-rises with each. A worked bid shows a streaming use line that rose
-from USD 1,300 for 4 weeks to 3,000 for 13 weeks [S6003]: longer,
-but not proportionally dearer, which is the usual shape
-[judgment]. Those are United States union figures; UAE talent
-agencies quote their own.
+rises with each; a longer term is usually dearer but not in
+proportion [judgment]. This pack gives no figure: the agent gets
+UAE talent-agency quotes and records them.
 
 ## Rules: rule, start, depart, trap
 
@@ -40,8 +37,8 @@ agencies quote their own.
    that the platform shows it elsewhere. Depart: ask for
    worldwide when paid media targets outside the UAE.
 4. **Buy-out rule.** A buy-out buys all terms for one price.
-   Creator benchmarks put a perpetual buy-out at 150 to 300% of the
-   base fee [S6010] (United States dollars, creator work).
+   A perpetual buy-out is priced well above a term fee, so ask
+   the quote for both [judgment].
    Start: refuse perpetual unless the client will reuse it for years.
 5. **Release rule.** A signed release for image and voice, with
    the terms above, is held by the Account Manager; consent and

@@ -12,13 +12,14 @@ two reels and four stories, paid use on the bakehouse's handle for
 
 ## Lines
 
-- Creator base AED 3,000 for the two reels; stories at half a
-  feed post each, per the tier structure [S6011]; paid use 20% of
-  base per 30 days [S6010]; whitelisting window 30 days at 35%.
+- Creator quote (invented): AED 3,000 for the two reels, AED 600
+  for each story; paid use 30 days, AED 600; whitelisting window
+  30 days, AED 1,000. In practice these come from the creator's
+  quote, not from this file.
 - Permit: Compliance confirms the creator holds the advertiser
-  permit [S6008]; no fee line unless quoted.
+  permit [S6003]; no fee line unless quoted.
 - Billboard: card AED 40,000 gross, 15% agency commission; net =
-  40,000 x 0.85 = AED 34,000 [S6012]; production and posting
+  40,000 x 0.85 = AED 34,000 [S6005]; production and posting
   quoted apart.
 - Ad spend: AED 15,000 by the client direct to the platform.
 

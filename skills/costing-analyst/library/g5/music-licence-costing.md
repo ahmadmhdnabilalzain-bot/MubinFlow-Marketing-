@@ -12,35 +12,34 @@ are read there, not here.
 
 ## What a recording needs
 
-A recording needs two licences: sync from the publisher for the
-composition and master from the recording's owner [S6006]. A
+By usual practice [judgment] a recording needs two licences:
+sync from the publisher for the
+composition and master from the recording's owner. A
 re-recording needs sync only. Library tracks arrive pre-cleared at
-source [S6006]. Adobe's audio licence covers social, web, digital
+source. Adobe's audio licence covers social, web, digital
 ads and presentations on the standard tier and needs the extended
-tier for TV, radio, paid video, apps and point-of-sale [S6004].
+tier for TV, radio, paid video, apps and point-of-sale [S6001].
 
-## Starting ranges (United States, not UAE)
+## Figures
 
-Library track for national broadcast, USD 5,000 to 30,000; a
-well-known label track, USD 50,000 to 300,000 or more; both from
-one vendor's page [S6007]. A mid-market vendor lists library
-tracks at USD 29 to 150 each [S6006]. Both are vendor marketing
-(tier X); use them only to see the order of magnitude. Every UAE
-figure is `[unverified]` until a publisher quotes.
+None here for music. The agent gets UAE publisher, label or
+library quotes; any figure without one is `[unverified]`. A
+library's own price page may be quoted as that vendor's price, in
+its currency and converted to AED at 3.6725.
 
 ## Rules: rule, start, depart, trap
 
 1. **Two-quote rule.** Ask sync and master separately and add.
    Trap: one party's yes is not the other's.
 2. **Four-driver rule.** Media, territory, term and exclusivity
-   set the fee; halving the term does not halve it [S6007].
+   set the fee; halving the term rarely halves it [judgment].
    Start: 12 months with an option to extend.
 3. **Library-first rule.** Start with a library licence; step up
    only when the track is the idea. Depart: a campaign built on a
    known song.
 4. **Tier-match rule.** Read the library's own licence page for
    the media on the plan: a social-tier licence is not valid on TV
-   or in a shop [S6004].
+   or in a shop [S6001].
 5. **Content-ID rule.** Keep the licence number with the file so
    a claim is answered in one email.
 

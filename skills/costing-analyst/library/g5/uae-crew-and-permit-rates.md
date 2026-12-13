@@ -22,7 +22,7 @@ was found, so a crew figure here would be invented.
   AED 0 for up to 7 days in one reseller's copy of the table; this
   was not confirmed on the primary page. Treat it as `[unverified]`.
 - **Abu Dhabi.** A cash rebate on qualifying spend exists; one
-  source says 30%, another a 35% baseline [S6009]. Never subtract
+  source says 30%, another a 35% baseline [S6004]. Never subtract
   a rebate from a client price: it is paid to the production
   company after the spend, on conditions the film commission sets.
 

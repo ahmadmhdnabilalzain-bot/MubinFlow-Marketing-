@@ -11,7 +11,7 @@ images ([media generation](../../../media-generation/SKILL.md)).
 
 ## Stock: what the tiers say
 
-Adobe Stock, read in full today [S6004]: a standard licence allows
+Adobe Stock, read in full today [S6001]: a standard licence allows
 up to 500,000 copies or views, unlimited web views, email, mobile
 ads and broadcast programmes under 500,000 viewers, and transfer
 to one client. Enhanced and extended licences lift the 500,000 cap;
@@ -22,7 +22,7 @@ The licence transfers to one client only.
 ## Fonts: counted by use
 
 Desktop by users, web by monthly page views, apps by titles, ads
-and email by impressions, servers by service [S6005]. Each is a
+and email by impressions, servers by service [S6002]. Each is a
 separate licence. A font on the client's site, in its emails and
 on its packaging is three licences.
 
@@ -30,7 +30,7 @@ on its packaging is three licences.
 
 1. **Cap rule.** Compare the print run or the expected viewers
    with 500,000. Start: standard. Depart: a national campaign,
-   where the cap is a risk [S6004]. Trap: a packaging image on
+   where the cap is a risk [S6001]. Trap: a packaging image on
    a product that sells above the cap.
 2. **Editorial rule.** Reject an editorial asset for any advert.
 3. **Resale rule.** A product sold for the image needs extended.
@@ -38,7 +38,7 @@ on its packaging is three licences.
    transfer it once; a second client needs a second licence.
 5. **Font-count rule.** List each place the font appears and
    count the measure: users, views, titles, impressions. Ask for
-   a quote scoped to that use [S6005]. Trap: a desktop licence
+   a quote scoped to that use [S6002]. Trap: a desktop licence
    for a web font.
 6. **Open-font rule.** Prefer a font under an open licence when
    the brief allows; read the licence text on the day. Depart:

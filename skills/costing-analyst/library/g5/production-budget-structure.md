@@ -16,10 +16,10 @@ a phone-shot clip by the client's own staff: no crew line exists.
 
 ## The form (starting structure)
 
-The commercial bid form is sectioned; the profession's own guide
-holds the section list [S6001]. A worked bid shows talent fringes
-and handling as lines of their own, and the production fee as a
-percentage of the costs above it [S6002]. Starting order:
+A sectioned bid form is the method; the sections below are the
+pack's own starting order [judgment]. The agent gets UAE quotes
+from production houses and fills each line from them. Starting
+order:
 
 1. Pre-production: producer, director prep, casting, scouting.
 2. Crew (below the line): camera, lighting, sound, art, wardrobe,
@@ -38,14 +38,13 @@ percentage of the costs above it [S6002]. Starting order:
 1. **Fee base rule.** State what the fee is charged on. Start: fee
    on everything above it. Depart when the client wants talent
    outside the fee: break talent and its fringes out as their own
-   lines, as the bid form does [S6002]. Trap: a fee quoted without
+   lines. Trap: a fee quoted without
    a base, so two bids cannot be compared.
-2. **Fringe rule.** Talent pay carries payroll taxes and handling
-   as separate lines, never folded into the day fee. Start: ask
-   the production house for the fringe percentage in writing; the
-   worked bid used 18% payroll and 23.5% on principal pay, which
-   are United States union figures, not UAE ones [S6002]. Trap:
-   copying a foreign percentage into a UAE budget.
+2. **Fringe rule.** Talent pay carries any payroll or agency
+   handling as separate lines, never folded into the day fee.
+   Start: ask the UAE production house or talent agency for the
+   percentages in writing. Trap: assuming a percentage nobody
+   quoted.
 3. **Contingency rule.** Contingency is a line above the fee base,
    sized by how open the scope is: 5% known, 10% mixed, 15% open
    [judgment]; the estimating-science unit sets the

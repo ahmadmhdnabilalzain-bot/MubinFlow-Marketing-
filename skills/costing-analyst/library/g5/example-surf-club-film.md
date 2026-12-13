@@ -20,7 +20,7 @@ banner of 100 pieces. Flight three months.
 - Talent: two instructors, session AED 1,200 each; use fee for UAE
   and GCC, 12 months to 2028-03-01, AED 800 each.
 - Music: library tier, social licence, AED 250.
-- Stock aerial: standard licence, below 500,000 views [S6004],
+- Stock aerial: standard licence, below 500,000 views [S6001],
   AED 180, in the club's name.
 - Print: banner, three quantities quoted; the need chosen.
 - Contingency 10% (mixed scope).

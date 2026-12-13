@@ -29,11 +29,11 @@ test("1 every topic has a file at the bar", () => {
   }
 });
 
-test("1 sources S6000 to S6013 exist and are cited", () => {
+test("1 sources S6000 to S6006 exist and are cited", () => {
   const src = read(`${PACK}/sources.md`);
   const all = TOPICS.concat(PLAYBOOKS, EXAMPLES)
     .map((t) => read(`${LIB}/${t}.md`)).join("\n");
-  for (let n = 6000; n <= 6013; n++) {
+  for (let n = 6000; n <= 6006; n++) {
     assert.ok(src.includes(`## S${n}\n`), `S${n} not in sources.md`);
     assert.ok(all.includes(`S${n}]`), `S${n} never cited`);
   }

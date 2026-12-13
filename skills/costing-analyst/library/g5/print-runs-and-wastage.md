@@ -14,7 +14,7 @@ use for a proof the client prints on an office printer.
 ## How a run is priced
 
 Set-up, file preparation and make-ready are fixed, so unit cost
-falls as the run grows [S6013]. A quote therefore shows a fixed
+falls as the run grows [S6006]. A quote therefore shows a fixed
 part and a per-piece part. Wastage (spoilage) is paper and ink
 lost in set-up and finishing; printers add overs to the run so the
 client receives at least the order. Prices below are structure,

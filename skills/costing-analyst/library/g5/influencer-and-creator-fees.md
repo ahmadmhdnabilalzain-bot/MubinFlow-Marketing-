@@ -12,33 +12,31 @@ deal paid on sales only.
 
 From 1 February 2026 an individual publishing advertising content
 online from the UAE needs an advertiser permit, as one law firm
-reports [S6008]; the regulator's own page returned no text today.
+reports [S6003]; the regulator's own page returned no text today.
 Whether the permit has a fee is not confirmed (one source said it
 was free for an initial period); `[unverified]`. Compliance names
 the rule ([compliance](../../../compliance/SKILL.md)); the analyst
 adds a line only if a fee is quoted.
 
-## What the benchmarks say (United States dollars)
+## Figures
 
-Talentir, 2026: a micro creator posts at USD 200 to 2,000 on
-Instagram, mid-tier 2,000 to 5,000, macro 5,000 to 15,000; reels
-about 20 to 30% above a feed post, stories about half, whitelisting
-30 to 50% [S6011]. Gigapay: paid usage adds 15 to 30% of the base
-per 30 days, whitelisting 25 to 50% a window, perpetual buy-out 150
-to 300% [S6010]. Both are tier X and not UAE prices; treat as
-structure.
+None here. The agent gets quotes from UAE creators or their
+agents and records them. The structure to ask for [judgment]:
+a content fee per deliverable (a reel dearer than a story), then
+paid usage by term, then a whitelisting window if the client runs
+the post as an ad from the creator's handle.
 
 ## Rules: rule, start, depart, trap
 
 1. **Stack rule.** A fee is content plus usage plus access:
    base + usage (term) + whitelisting (window) + exclusivity.
    Start: write the four lines. Trap: comparing a micro creator's
-   content-only quote with a macro creator's bundle [S6010].
+   content-only quote with a macro creator's bundle.
 2. **Rights rule.** Ask which uses are in the fee; organic
    posting on the creator's page is the default. Paid use on
    the client's handle is extra.
 3. **Tier rule.** Tiers are bands; engagement and niche move
-   price within a tier [S6011]. Start: read the creator's last
+   price within a tier. Start: read the creator's last
    10 posts' views, not the follower count.
 4. **Deliverable rule.** Count posts, reels and stories at their
    own rates; fix the number of revisions.

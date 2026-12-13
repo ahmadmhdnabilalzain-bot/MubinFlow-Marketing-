@@ -3,7 +3,7 @@
 Verified: 2026-12-13
 
 Ten topic files, two playbooks, two worked examples and one script.
-Sources S6000 to S6013 are in [sources](../../sources.md).
+Sources S6000 to S6006 are in [sources](../../sources.md).
 
 ## Topics
 

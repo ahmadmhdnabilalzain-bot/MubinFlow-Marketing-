@@ -16,7 +16,7 @@ media-rates file.
 
 Traditional media quote gross; the agency keeps a commission and
 pays the owner the net. A 15% commission is 15% of gross, so gross
-= net x 1.1765, not net x 1.15 [S6012]. Check: net 8,500 gives
+= net x 1.1765, not net x 1.15 [S6005]. Check: net 8,500 gives
 gross 10,000. The agency's commission applies only where an
 agency is appointed; a direct client may be quoted the net.
 
