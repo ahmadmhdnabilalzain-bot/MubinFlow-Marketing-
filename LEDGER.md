@@ -4377,3 +4377,33 @@ The owner's words are in
   - Each all-in-one package is priced as the sum of its services,
     each at its own formula (no bundle discount, 4ch). Ad spend and
     other pass-throughs stay at cost, outside the sum.
+
+### 4gr. Ad spend is the client's; campaign work at x 20 (owner, 13 Dec)
+
+- **Owner**: the boosting budget the client decides is the client's
+  own money; the agency takes none of it. This closes the open
+  question of 4gl: ad spend stays on the client's own ad account and
+  card.
+- **Owner**: running the campaigns is expert work, not an API call:
+  the objective, the audience, the location targeting, the
+  placements and devices, the link, the parameters. Dubai and the
+  UAE are a big market for it, and a non-marketer's simple settings
+  (an age band, both genders, a radius) do not give the results an
+  agency gets. The agent who sets up and runs the campaigns must
+  master Meta's settings to get the most from every budget.
+- **Owner**: the campaign work is priced at the API cost x 20, not
+  x 5.
+- **Lead's reading (technical)**:
+  - x 20 applies to the campaigns service's own cost lines: the
+    model and API costs of auditing the profile, building, launching,
+    optimising and reporting the campaigns. The ad spend is not on
+    the agency's invoice at all. The content the campaigns use stays
+    at x 5 where the agency makes it.
+  - The PPC specialist sets up and runs the campaigns; the
+    performance lead reviews each build before launch. A mastery unit
+    gives the PPC pack a setting-by-setting campaign build method for
+    the services and sectors served, from Meta's own current
+    documentation, dated, with a script that checks a build for
+    conflicting or weak settings. Exams 2 and 3 test it hard.
+  - In the all-in-one packages (4gq) the campaigns service is priced
+    at x 20 inside the sum.
