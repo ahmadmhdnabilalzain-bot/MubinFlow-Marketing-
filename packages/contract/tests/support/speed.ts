@@ -23,7 +23,7 @@ export const SLACK = 1.5;
  * Best CPU time of one run of `f`, in ms. The clock reads to about a
  * millisecond, so a quick job is run in batches of at least 30 ms.
  */
-function best(f: () => unknown): number {
+function best(f: () => unknown, runs: number): number {
   let k = 1;
   for (;;) {
     const t = clock();
@@ -33,7 +33,7 @@ function best(f: () => unknown): number {
   }
   let b = Infinity;
   const end = performance.now() + 600;
-  for (let i = 0; i < 40 && (i < 5 || performance.now() < end); i++) {
+  for (let i = 0; i < 40 && (i < runs || performance.now() < end); i++) {
     const t = clock();
     for (let j = 0; j < k; j++) f();
     b = Math.min(b, (clock() - t) / k);
@@ -52,16 +52,22 @@ export const twice = (f: () => unknown) => () => {
  * limit is `base` (the ratio on an idle machine) times SLACK. `planted`
  * is the same ratio with a path twice as slow on the big input, which
  * must be over the limit for the guard to count. The ratios are taken
- * again, three times at most, when they miss, and the best stand.
+ * again, three times at most, when they miss, and the best stand. A big
+ * job takes few `runs`, so the guard stays short. For a `heavy` job a path
+ * twice as slow is not run: its time is twice the time of the job.
  */
-export function guard(small: () => unknown, big: () => unknown, base: number) {
+export function guard(small: () => unknown, big: () => unknown, base: number,
+  runs = 5, heavy = false) {
   const limit = base * SLACK;
   let ratio = Infinity;
   let planted = 0;
+  let seen = 0;
   for (let i = 0; i < 3 && (ratio >= limit || planted <= limit); i++) {
-    const s = best(small);
-    ratio = Math.min(ratio, best(big) / s);
-    planted = Math.max(planted, best(twice(big)) / s);
+    const s = best(small, runs);
+    const r = best(big, runs) / s;
+    ratio = Math.min(ratio, r);
+    seen = Math.max(seen, r);
+    planted = Math.max(planted, heavy ? 2 * seen : best(twice(big), runs) / s);
   }
   return { ratio, limit, planted };
 }

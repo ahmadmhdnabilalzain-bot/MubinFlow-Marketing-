@@ -240,6 +240,7 @@ describe("9. a pause end with an offset", () => {
 });
 
 describe("11. a big list is answered quickly", () => {
+  const BASE = 20.5;
   const target = () => ids.find((id) => (MARKETING_TRIGGERED as readonly
     string[]).includes(rowOf(id)!.cadence as string)
     && rowOf(id)!.needs.length === 0
@@ -261,9 +262,10 @@ describe("11. a big list is answered quickly", () => {
     const r = job(10_000)();
     expect(r.ok && r.steps.filter((s) => s.kind === "start"
       && s.artifact === target())).toHaveLength(5000);
-    // timed against 2,000 of each in this run, so load cancels out; the
-    // ratio was 21 idle, and a path twice as slow on the big list is 42
-    const g = timed(job(2000), job(10_000), 21);
+    // timed against 2,000 of each in this run, so load cancels out; a
+    // list five times as long took BASE times as long idle, and a path
+    // twice as slow on the long list has twice the ratio, over the limit
+    const g = timed(job(2000), job(10_000), BASE, 5, true);
     expect(g.ratio).toBeLessThan(g.limit);
     expect(g.planted).toBeGreaterThan(g.limit);
   }, 60_000);
