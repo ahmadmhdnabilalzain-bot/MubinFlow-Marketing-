@@ -245,6 +245,4 @@ Templates, examples, checklists, reference:
 - [UAE specifics](uae.md): read for Arabic, phones, VAT, .ae.
 - [Tools](tools.md): read to check what a tool can do.
 - [Sources](sources.md): read when tracing any tag [S..].
-- [Engineering index](library/f4/index.md): read for code beyond a
-  theme: CSS, TypeScript, Next.js, Astro, builds, tests, Liquid,
-  WordPress code, CMS, APIs, webhooks, auth, email, AI, offline.
+- [Engineering index](library/f4/index.md): read for code, APIs, auth.
