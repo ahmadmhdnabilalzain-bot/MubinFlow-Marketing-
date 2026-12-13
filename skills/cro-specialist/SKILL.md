@@ -116,6 +116,13 @@ copywriter, graphic-designer and ppc-specialist.
 ## Router
 
 Playbooks:
+- [CRO tool build](playbooks/cro-tool-build.md): read first for tool work;
+  it runs the checker `check-cro-tooling.mjs`.
+- [Clarity settings](playbooks/clarity-settings.md): read for heatmaps,
+  recordings, masking, consent.
+- [Test platforms](playbooks/test-platform-statistics.md): read to set up
+  or read an A/B test; sequential, CUPED, sample size.
+- [Tooling cases](library/examples/index.md): worked plans by business.
 - [CRO audit](playbooks/cro-audit.md): read to audit a page or funnel.
 - [Site audit](playbooks/site-audit-fix-list.md): read when `audit.json` comes.
 - [Funnel analysis](playbooks/funnel-analysis.md): read to find leaks.
