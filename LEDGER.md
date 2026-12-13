@@ -3675,3 +3675,109 @@ The owner's words are in
   exams lost with the previous account are rewritten to 4fb to 4fe in
   a private repository of the owner's, never in this one; the
   previous papers are added if recovered after that account resets.
+
+### 4fg. The toughest possible exam (owner, 2026-12-11)
+
+- **Owner**: "Its not about my questions. I need the toughest possible
+  exam."
+- **Meaning**: the owner's samples are a floor. Each exam is written
+  for the hardest screen a principal in the trade would face at the
+  best firm in the world: traps the candidate must spot unprompted,
+  conflicting evidence, worked numbers where the shortcut is wrong,
+  edge and failure cases, second-order effects, under-specified
+  briefs, and twins. Marking is severe (3 only for work a world-class
+  head of the craft signs unedited). Every item that a strong
+  generalist could answer in full is hardened before use, and an
+  independent hardness review checks each exam before the baseline.
+
+### 4fh. Exams in stages, sat on Sonnet (owner, 2026-12-11)
+
+- **Owner**: "Fine we do the exams in stages. Start first phase on
+  the current exams you have", then "All agents will do the test on
+  Sonnet."
+- **Meaning**: the baseline is run in phases. Each group of exams
+  is sat as soon as it has passed the independent hardness review
+  and is merged in the private exams repository; phase 1 is the
+  film group (film-producer, film-editor, generation-specialist).
+  Every candidate is Sonnet set up as the agent (its agent.md and
+  packs), not the production model named in agent.md; results are
+  read as Sonnet with that pack. Markers are separate Sonnet
+  readers. Each of the written screen, the practical and the panel
+  passes on its own by the 4fc rule; rounds are never averaged, and
+  part weights stay inside the written screen. Answers and marks
+  stay in the private exams repository, never in this one.
+
+### 4fi. Exam results saved for the owner's analysis (owner, 2026-12-11)
+
+- **Owner**: "for every exam now that comes with its reply, you save
+  it somewhere in the repo, so that next week I will do the deep
+  analysis of why we got those results. I don't want you to be
+  involved in that [...] save all the results from these exams in
+  the handover, and they should be organized really well."
+- **Means**: each hand-in is saved as it arrives, one folder per
+  agent, in the private repo `mubinflow-exams` under `results/`:
+  paper as sat, answers, sitting notes, hand-in message, marking
+  key, hardness review, sources and the session transcript, with a
+  README of known issues (owner follow-up: "You don't have to miss
+  any single detail"). HANDOVER.md carries the
+  index: group, agent, status, count answered, time handed in. The
+  answers stay private (LEDGER 4fh): this repository is public, and
+  publishing answers would expose the held-out questions. The lead
+  does not mark or analyse; the cause analysis is the owner's.
+
+### 4fj. Next week: fix, two more exams, then a go-live gate (owner, 2026-12-11)
+
+- **Owner**: "for next week, we will fix these issues first, all of
+  those, and then we will create also the second set of exam that's
+  gonna be really tough, pure technical [...] technical questions
+  that are not based on a taste of someone as much as it's the
+  standard of what is the best exercise to do." Examples given: the
+  film editor chooses which generation model fits a case; plans a
+  two-minute Hollywood-style trailer (how many takes, which angles);
+  a client asks for a 3D animated restaurant website with smooth food
+  motion, and the agent gives the procedure.
+- "a third test [...] should be about who to check with [...] if
+  this happened, who you're gonna check with, who you need an
+  approval with, what if the other agent reply in this way, who is
+  your line manager [...] this is purely about linking them", so the
+  agents work like a real human agency.
+- "only when these are all fixed and done, I will proceed with
+  actually generating content for a test. Before I get a
+  confirmation on all those, there's no point of generating any
+  tests from any model, whether it was audio, video, or editing
+  [...] It will be just a waste of money."
+- **Means**:
+  1. Fix every gap the baseline exam found (exam 1), cause by cause
+     (4fe), before anything else.
+  2. Exam 2: technical, standards-based, very hard, for all 31
+     agents. Each key cites the standard, specification or
+     documented best practice it rests on; no item rests on taste.
+  3. Exam 3: the organisation. Escalation, approvals, line manager,
+     hand-offs, what to do when another agent answers a given way;
+     keyed to `org/org.json`, `org/artifacts.json` and the release
+     policy.
+  4. Gate: no paid generation (image, video, audio, voice, editing)
+     for a test or a client until all three exams pass and their
+     gaps are closed, and the owner confirms.
+
+
+### 4fk. Markers find the causes; fixes built in parallel (owner, 2026-12-13)
+
+- **Owner**: asked to mark exam 1 with Sonnet markers first (the
+  lead's recommendation), then: "Ya proceed with sonnet sub sessions
+  and analyze every issue caused wrong answers and plan the solutions
+  and builds accordingly in parallel sub sessions".
+- **Means**: replaces the last sentence of 4fi (the lead does not
+  mark or analyse). Sonnet marker sub-sessions mark every exam 1
+  answer 0 to 3 against its key, after correcting the keys where
+  `_facts-verified.md` found a fact wrong, and give the 4fe cause of
+  every answer below 3 with its evidence. Marks and causes stay in
+  the private `mubinflow-exams` repository (4fh). Planning sessions
+  group the causes into fix units by cause, never by single answer;
+  parallel Sonnet sub-sessions build the fixes in this repository,
+  up to 15 at once (4ff). No exam question or answer is copied into
+  a pack or a public brief: briefs name the topic and the cause, not
+  the item (4fe). The arabic-editor and gulf-reader keys are marked
+  by the 4cx and 4er route (no native speaker, no person in the
+  loop); their dialect marks are flagged as less certain. The owner
+  can read every mark and cause in the private repository.
