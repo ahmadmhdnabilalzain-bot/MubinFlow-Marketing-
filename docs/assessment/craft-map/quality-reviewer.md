@@ -12,7 +12,7 @@ teaches it, not that it meets the bar of LEDGER 4gt.
 
 ## Counts
 
-- Topics: 69. Held: 38. Thin: 23. Missing: 8.
+- Topics: 71. Held: 38. Thin: 24. Missing: 9.
 - Held = a pack file teaches it to working depth. Thin = a file
   touches it but lacks the named depth. Missing = no file.
 
@@ -219,6 +219,15 @@ teaches it, not that it meets the bar of LEDGER 4gt.
 - T69 Reviewer's measurement scripts (this repo): HELD.
   quality-reviewer/scripts/ (flash-window, caption-timing, nine-in-ten,
   size-to-bitrate, creator-price).
+### Choosing the approach
+
+**Fit to the brief**
+
+- T70 Checking the approach fits the brief: THIN.
+  playbooks/review-generation-plan.md and the-critique.md ask for the idea; no
+  fit-or-misfit rubric for the choice.
+- T71 Checking that rejected alternatives were stated: MISSING. No row in any
+  checklist.
 ## Tools of a top practitioner
 
 Each: tool; agency can use it (open, free, in LEDGER, or needs

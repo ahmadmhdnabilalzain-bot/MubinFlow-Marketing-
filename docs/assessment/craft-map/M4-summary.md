@@ -10,14 +10,14 @@ advanced studio methods, the traps and a decision rule.
 
 ## Counts
 
-- film-producer: 75 topics. Held 45, thin 24, missing 6.
-- film-editor: 76 topics. Held 54, thin 19, missing 3.
-- colourist: 73 topics. Held 37, thin 30, missing 6.
-- compositor: 78 topics. Held 42, thin 26, missing 10.
-- sound-designer: 72 topics. Held 40, thin 25, missing 7.
-- generation-specialist: 65 topics. Held 51, thin 11, missing 3.
-- quality-reviewer: 69 topics. Held 38, thin 23, missing 8.
-- All seven: 508 topics. Held 307, thin 158, missing 43.
+- film-producer: 78 topics. Held 47, thin 25, missing 6.
+- film-editor: 79 topics. Held 55, thin 20, missing 4.
+- colourist: 76 topics. Held 39, thin 31, missing 6.
+- compositor: 81 topics. Held 43, thin 28, missing 10.
+- sound-designer: 75 topics. Held 42, thin 26, missing 7.
+- generation-specialist: 68 topics. Held 53, thin 12, missing 3.
+- quality-reviewer: 71 topics. Held 38, thin 24, missing 9.
+- All seven: 528 topics. Held 317, thin 166, missing 45.
 
 ## What the seven have in common
 
@@ -34,6 +34,12 @@ advanced studio methods, the traps and a decision rule.
 - The third band is shoot-side craft (stripboard, recce, DIT, safety,
   insurance, crew rates) that a person's shoot would need; the agency
   generates first, so this ranks lower.
+
+- Choosing the approach (LEDGER 4gx), added to every map: the packs
+  teach picking a route or look for a brief well (held), but none
+  records the alternatives rejected and why; that field is missing or
+  thin in all seven plan and pass templates. Small unit: add a
+  "chosen, rejected and why" field to each template.
 
 ## Ranked units of work
 

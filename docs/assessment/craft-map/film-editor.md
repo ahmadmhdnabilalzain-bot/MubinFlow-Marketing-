@@ -13,7 +13,7 @@ the best-practitioner bar of LEDGER 4gt.
 
 ## Counts
 
-- Topics: 76. Held: 54. Thin: 19. Missing: 3.
+- Topics: 79. Held: 55. Thin: 20. Missing: 4.
 - Held = a pack file teaches it to working depth. Thin = a file
   touches it but lacks the named depth. Missing = no file.
 
@@ -232,6 +232,17 @@ the best-practitioner bar of LEDGER 4gt.
 - T76 Accessibility and photosensitivity: THIN.
   video-production/accessibility.md; no flash-measure method in the editor's own
   pack (the quality-reviewer has flash-window.mjs).
+### Choosing the approach
+
+**Fit to the brief**
+
+- T77 Cut style and pace fit to the brief: HELD.
+  film-editor/frameworks/pace-by-platform.md,
+  video-production/decision-frameworks.md (choosing between two shapes).
+- T78 Tool route fit (Blender, Resolve, FFmpeg, a person): THIN.
+  frameworks/nle-seats-and-routes.md; no decision rule by brief type.
+- T79 Alternatives rejected recorded in the cut note: MISSING. No file or
+  template field.
 ## Tools of a top practitioner
 
 Each: tool; agency can use it (open, free, in LEDGER, or needs

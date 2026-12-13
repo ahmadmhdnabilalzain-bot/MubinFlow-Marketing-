@@ -14,7 +14,7 @@ of LEDGER 4gt.
 
 ## Counts
 
-- Topics: 78. Held: 42. Thin: 26. Missing: 10.
+- Topics: 81. Held: 43. Thin: 28. Missing: 10.
 - Held = a pack file teaches it to working depth. Thin = a file
   touches it but lacks the named depth. Missing = no file.
 
@@ -231,6 +231,16 @@ of LEDGER 4gt.
   workflow.
 - T78 Frame measures: matte edge, flicker, colour distance: HELD.
   compositor/tools.md "Measures from frames".
+### Choosing the approach
+
+**Fit to the brief**
+
+- T79 Composite, regenerate or reshoot decision: HELD.
+  playbooks/when-not-to-composite.md, who-does-the-work framework.
+- T80 Matte method fit (key, roto, AI, regenerate): THIN.
+  frameworks/matte-quality.md; no choice rule by subject.
+- T81 Alternatives rejected recorded in the pass: THIN.
+  templates/composite-pass.md.
 ## Tools of a top practitioner
 
 Each: tool; agency can use it (open, free, in LEDGER, or needs

@@ -13,7 +13,7 @@ it meets the bar of LEDGER 4gt.
 
 ## Counts
 
-- Topics: 65. Held: 51. Thin: 11. Missing: 3.
+- Topics: 68. Held: 53. Thin: 12. Missing: 3.
 - Held = a pack file teaches it to working depth. Thin = a file
   touches it but lacks the named depth. Missing = no file.
 
@@ -203,6 +203,16 @@ it meets the bar of LEDGER 4gt.
   ai-tells.md, great-visual.md.
 - T65 Beyond the agency's route: other tools: THIN.
   frameworks/tools-outside-the-route.md; short.
+### Choosing the approach
+
+**Fit to the brief**
+
+- T66 Model and route fit to the brief: HELD. playbooks/choose-the-model.md,
+  frameworks/model-families.md.
+- T67 Generate, composite or shoot decision: HELD.
+  playbooks/composite-or-generate.md.
+- T68 Alternatives rejected recorded in the plan: THIN.
+  templates/generation-plan.md; model choice only.
 ## Tools of a top practitioner
 
 Each: tool; agency can use it (open, free, in LEDGER, or needs

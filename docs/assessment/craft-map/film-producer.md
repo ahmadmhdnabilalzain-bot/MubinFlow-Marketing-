@@ -12,7 +12,7 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
 
 ## Counts
 
-- Topics: 75. Held: 45. Thin: 24. Missing: 6.
+- Topics: 78. Held: 47. Thin: 25. Missing: 6.
 - Held = a pack file teaches it to working depth. Thin = a file
   touches it but lacks the named depth. Missing = no file.
 
@@ -235,6 +235,19 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
 
 - T75 Taste and award-level criteria: HELD. taste/award-principles.md,
   great-visual.md.
+### Choosing the approach
+
+**Fit to the brief**
+
+- T76 Route: generate, shoot or hybrid for this brief: HELD.
+  video-production/ai-video.md (when AI helps), worked-decisions.md (generate or
+  shoot).
+- T77 Treatment fit and the alternatives rejected: THIN.
+  video-production/format-methods-campaigns.md "Choosing a treatment"; the
+  production-plan template has no why-not-alternatives field.
+- T78 Format and length fit to platform and viewer: HELD.
+  film-producer/frameworks/durations-and-versions.md,
+  video-production/decision-frameworks.md.
 ## Tools of a top practitioner
 
 Each: tool; agency can use it (open, free, in LEDGER, or needs

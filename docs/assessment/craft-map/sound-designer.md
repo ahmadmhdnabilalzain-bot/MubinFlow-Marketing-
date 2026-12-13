@@ -12,7 +12,7 @@ Held means a file teaches it, not that it meets the bar of LEDGER 4gt.
 
 ## Counts
 
-- Topics: 72. Held: 40. Thin: 25. Missing: 7.
+- Topics: 75. Held: 42. Thin: 26. Missing: 7.
 - Held = a pack file teaches it to working depth. Thin = a file
   touches it but lacks the named depth. Missing = no file.
 
@@ -217,6 +217,17 @@ Held means a file teaches it, not that it meets the bar of LEDGER 4gt.
   files) and sound-designer/tools.md.
 - T72 Whisper and open ASR for transcripts: THIN. film-editor playbook
   auto-captions (not loaded here); sound pack lacks it.
+### Choosing the approach
+
+**Fit to the brief**
+
+- T73 Music, voice or silence fit to the brief: HELD.
+  playbooks/music-for-the-piece.md, sound-off-and-silence.md.
+- T74 Generated against recorded voice choice: THIN.
+  frameworks/speech-models-and-settings.md, sound-rights-and-consent.md; no
+  decision rule by brief.
+- T75 Tool route fit (engine, ElevenLabs, a person's DAW): HELD.
+  frameworks/daw-and-tool-map.md.
 ## Tools of a top practitioner
 
 Each: tool; agency can use it (open, free, in LEDGER, or needs

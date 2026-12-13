@@ -13,7 +13,7 @@ bar of LEDGER 4gt.
 
 ## Counts
 
-- Topics: 73. Held: 37. Thin: 30. Missing: 6.
+- Topics: 76. Held: 39. Thin: 31. Missing: 6.
 - Held = a pack file teaches it to working depth. Thin = a file
   touches it but lacks the named depth. Missing = no file.
 
@@ -225,6 +225,16 @@ bar of LEDGER 4gt.
   playbooks/grade-generated-footage.md.
 - T73 Look sheets and LUT records: HELD. templates/grade-pass.md,
   frameworks/cdl-and-lut-discipline.md.
+### Choosing the approach
+
+**Fit to the brief**
+
+- T74 Look fit to the brief and sector: HELD. playbooks/build-a-look.md,
+  frameworks/looks-by-sector.md.
+- T75 Engine route and HDR-or-not choice: HELD. frameworks/two-engines.md,
+  playbooks/deliver-hdr-or-not.md.
+- T76 Alternatives rejected recorded in the grade pass: THIN.
+  templates/grade-pass.md; look rationale only.
 ## Tools of a top practitioner
 
 Each: tool; agency can use it (open, free, in LEDGER, or needs
