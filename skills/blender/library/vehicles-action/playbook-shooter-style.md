@@ -54,8 +54,9 @@ ffmpeg -framerate 25 -i frames/%04d.png -c:v libx264 -crf 18 \
 ```
 Add a short audio hit on every flash frame: cut the sound on the
 timeline at the flash frame, not by ear. Glow without the compositor:
-`gblur=sigma=12` on a bright-pass copy, then `blend=all_mode=screen`
-([FFmpeg assembly](../../../motion-design/tool-ffmpeg-assembly.md)). [S617]
+`gblur=sigma=12` on a copy, then `blend=all_mode=screen` (tested:
+`split`, `gblur`, `blend` chain ran) [S617]. Link:
+[FFmpeg assembly](../../../motion-design/tool-ffmpeg-assembly.md).
 
 ## Quality gate
 
@@ -64,7 +65,7 @@ timeline at the flash frame, not by ear. Glow without the compositor:
 - FOV, bob and recoil values recorded.
 - Safe on a phone: tracers at least 2 pixels wide at 1080 x 1920;
   flashes within platform flash-safety practice: no more than three
-  flashes in any one second across the full screen [judgment]; confirm
+  flashes in any one second across the full screen [unverified]; confirm
   with the platform rules.
 - Nothing realistic that could be mistaken for a real incident.
 - Cost note; sound cues marked.

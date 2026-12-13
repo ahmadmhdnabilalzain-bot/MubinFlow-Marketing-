@@ -53,14 +53,8 @@ def make_road():
 
 
 def curve_length(road):
-    """Evaluated length in metres: sum of the evaluated polyline."""
-    dg = bpy.context.evaluated_depsgraph_get()
-    mesh = road.evaluated_get(dg).to_mesh()
-    total = sum((mesh.vertices[e.vertices[0]].co
-                 - mesh.vertices[e.vertices[1]].co).length
-                for e in mesh.edges)
-    road.evaluated_get(dg).to_mesh_clear()
-    return total
+    """Length in metres (object scale 1): sum of the spline lengths."""
+    return sum(sp.calc_length() for sp in road.data.splines)
 
 
 def box(name, size, loc, parent):

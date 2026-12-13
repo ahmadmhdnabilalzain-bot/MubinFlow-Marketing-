@@ -101,7 +101,7 @@ distortion [S627]):
 - Scale rule: velocities grow with the square root of size (Froude
   similarity, the scaling BlastFX uses [S627]). A 20 m fireball
   unfolds about 4.5 times slower than a 1 m one: set Time Scale near
-  0.22 times and render at more frames. A big blast at small-blast
+  0.22 and render at more frames. A big blast at small-blast
   speed looks like a toy. [S627][judgment]
 - Trap: gas that stops dead at the domain edge. Open that border or
   enlarge the box [S600].

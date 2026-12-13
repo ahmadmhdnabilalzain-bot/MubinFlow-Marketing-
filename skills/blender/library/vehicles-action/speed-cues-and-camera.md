@@ -43,8 +43,9 @@ Speed is read from the background, not the car. In order of effect:
   ignored, so lights that travel with the camera give wrong blur
   [S609]. Bake particles and other physics first or the blur is
   inconsistent [S609].
-- Cycles blurs the transforms it finds on each sub-frame, so wheels
-  driven by drivers blur correctly. EEVEE has `motion_blur_steps`
+- Cycles blurs object transforms across the shutter, driver-driven wheels
+  included: on the proxy car a 0.5 shutter changed 2,696 of 129,600 pixels of
+  a 480 x 270 frame against shutter 0 [S620]. EEVEE has `motion_blur_steps`
   and `motion_blur_max` settings; each step re-evaluates the scene,
   so cost rises with steps [S620][S618]. Use Cycles for hero shots.
 - Cheap alternative: render the vector pass and blur in the

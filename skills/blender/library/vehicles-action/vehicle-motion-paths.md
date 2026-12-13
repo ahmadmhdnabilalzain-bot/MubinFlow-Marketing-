@@ -25,9 +25,9 @@ camera that rides or flies, read from "Camera cars and drones".
   cause of a car appearing off the road [S612].
 - Speed in kilometres an hour to metres a second: divide by 3.6.
   90 km/h is 25 m/s; at 24 fps that is 1.04 m a frame.
-- Curve length: evaluate the curve to a mesh and sum its edges
-  (the script does); the spline's `.calc_length()` style helpers
-  differ by version, so test one. [S620]
+- Curve length: `spline.calc_length()` gave 169.19 m on the test road,
+  equal to the sum of the evaluated polyline (169.2 m); the script uses
+  it. Scale the result by the object's scale. [S620]
 - Depart when: the car must speed up and brake. Replace the linear
   `travelled` curve with an ease-in, ease-out, or a table of speeds
   integrated to distance. Check: the curve's slope never goes
@@ -41,7 +41,8 @@ camera that rides or flies, read from "Camera cars and drones".
 
 - Blender has no raycast-vehicle solver in its rigid body system;
   the rigid body world has active and passive bodies, constraints and
-  a cache [S605][S607]. A "real" driven car is built from a chassis,
+  a cache [S605][S607]; no wheel-and-suspension solver is listed. A
+  "real" driven car is built from a chassis,
   wheels as cylinders and hinge or motor constraints [S608]; it is
   unstable and hard to art-direct. [judgment]
 - Default: keyframe the car on the path (art-directed), and use physics
