@@ -463,7 +463,7 @@
     },
     "blender": {
       "kind": "shared",
-      "minTopicFiles": 30,
+      "minTopicFiles": 52,
       "minSources": 35,
       "minQuestions": 32
     },

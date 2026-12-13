@@ -22,6 +22,9 @@ the general light recipes in three-d-lighting-camera.md.
   Aerosols 1 (the manual says a value of 1 is roughly urban city air
   and urban aerosols); Ozone 1; Sun Disc on; Altitude set to the
   camera's height in the scene, not zero, for an aerial [S4003].
+- **Depart when**: the shot must match a plate or a brand sky; then
+  an HDRI (section 3) or a graded sky replaces the model, and the
+  light, haze and night rules here still apply.
 - Gulf light carries dust. Raise Aerosols above 1 for a hazy
   afternoon and lower it after rain; the manual defines the scale
   only in its anchors (0 none, 1 urban), so confirm a value by eye.

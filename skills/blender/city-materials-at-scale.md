@@ -22,6 +22,8 @@ general PBR rules are in three-d-materials.md.
 - **Default**: base colour in a narrow band (a few concrete, glass and
   stone tints), a per-tower roughness offset of plus or minus 0.1,
   window grid from world position (city-buildings-procedural.md).
+- **Depart when**: a hero building is seen from under 15 m. Give it
+  its own textures and normal maps; the shared set serves the rest.
 - **Trap**: Object Info Random does nothing in light or world shading
   [S4031].
 - **Trap**: every building identical in tint. A skyline's variety is
@@ -95,8 +97,8 @@ general PBR rules are in three-d-materials.md.
 - Transmission renders glass and liquids; the surface both reflects
   and transmits [S4030]. **Thin Wall** switches the surface to a
   slab of zero thickness, intended for thin structures such as
-  window sheets; a window should be thin-walled so the ray does not
-  refract through a closed volume [S4030].
+  window sheets [S4030]; a pane should be thin-walled so the ray
+  does not refract through a closed volume. [judgment]
 - Transmission bounces default to 12 on 5.3.1 [S40]; the number of
   bounces a ray needs through a double-glazed wall is small, and
   each costs time. Set it to 4 to 6 for a city and compare. [judgment]
@@ -107,8 +109,8 @@ general PBR rules are in three-d-materials.md.
   panel catches a different part of the sky. [judgment]
 - **Trap**: the tower shows nothing but the sky. Put a gradient and a
   few buildings in the reflection: a real environment map,
-  or let ray tracing do it from the neighbouring towers (it does
-  in Cycles; it does not in a plain EEVEE reflection).
+  or let Cycles trace it from the neighbouring towers; EEVEE's
+  screen-space reflections only see what is in view (section 7).
 - **Trap**: interior cards. A view into lit floors from 40 m needs
   floor and ceiling slabs behind the glass; empty windows read as
   paper. Add a cheap interior shader (a few random room colours

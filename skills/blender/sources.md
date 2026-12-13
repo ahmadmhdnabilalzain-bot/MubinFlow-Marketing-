@@ -820,3 +820,14 @@
 - supports: LICENSE read: Sverchok GPL-3.0, Advanced-Procedural-Building-
   Generator MIT, blender-skill MIT, blender-headless-render-pipelines MIT; no
   LICENSE file (HTTP 404) for BuildingNodes and cyber-city-generator
+
+## S4033
+- title: Procedural fantasy city creation using Geometry Nodes
+- publisher: Blender Conference 2022 (talk page)
+- url: https://conference.blender.org/2022/presentations/1385/
+- published: 2022-10-29
+- retrieved: 2026-12-13
+- tier: P
+- supports: a practitioner's order of work for a procedural city: layout and
+  terrain first, buildings grown from the ground up, props, procedural
+  shading

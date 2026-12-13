@@ -32,6 +32,13 @@ seed is just an integer input. Measured on 5.3.1: set inputs through
 `modifier[identifier]` raises `id properties not supported for this
 type` [S40].
 
+- **Library file**: keep the tower node groups and variant collections
+  in one library `.blend` and link them into each job with
+  `bpy.data.libraries.load(path, link=True)`. Tested on 5.3.1: the
+  group came in as a linked datablock with its `library` set to the
+  file, so one fix in the library reaches every job that links it
+  [S40]. Record the library's version in the job note.
+
 ## 2. Floors and repeats
 
 - Repeat floors with **Instance on Points** over a **Mesh Line**: one

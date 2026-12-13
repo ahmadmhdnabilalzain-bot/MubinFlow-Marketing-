@@ -39,6 +39,9 @@ Setting, city default, and why:
   film settings, view them at 100 per cent, and move one setting at a
   time until the worst frame passes; a sample count is not set before
   that. [judgment]
+- **Depart when**: a locked hero still or a close glass facade needs
+  more: raise samples and lower the threshold for that frame only,
+  never for the whole film. [judgment]
 - **Trap**: the 4,096 default with the adaptive threshold at 0.01
   runs a hero-frame budget on every frame of a film. The cap is
   16 times the film figure; how much of it a frame uses depends
@@ -78,10 +81,10 @@ Setting, city default, and why:
 - **Decision rule**: denoise in the render (the setting above) for a
   film; use the compositor node only when the shot also needs a
   cleaned Noisy Image or an adjustable mix. [judgment]
-- Noise that does not change from frame to frame (animated seed off)
-  looks like dirt on the lens, while changing noise denoised stays
-  more natural; denoising output still has slow low-frequency
-  flicker on thin lit details such as window grids. Test it on a
+- The manual advises enabling Animated Seed when rendering animations,
+  because a varying noise pattern is less noticeable [S4004]; it is
+  off by default on 5.3.1 [S40]. Set it on. Denoised output can still
+  flicker slowly on thin lit details such as window grids: test a
   10-frame strip at 100 per cent in motion, which a viewer must
   confirm. [judgment]
 - **Trap**: the denoiser smears a distant window grid into a mush; add

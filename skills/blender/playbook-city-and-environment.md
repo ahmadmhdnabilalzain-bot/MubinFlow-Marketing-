@@ -7,6 +7,10 @@ district or a large landscape, built and rendered by script on the
 rented GPU machine. Hand-offs to the compositor and the checks on the
 finished file are in playbook-3d-routes.md and judging-a-finish.md.
 
+The order follows a practitioner's own: layout and terrain first,
+buildings grown from the ground up, props, then procedural shading
+[S4033].
+
 Each step names the file that holds the rules; this page holds the
 order, the numbers to write down and the stop points.
 
@@ -61,6 +65,8 @@ python -I skills/blender/scripts/build-tower-block.py \
 - Trees, lamp posts, parked cars and rooftop plant as instances with
   Poisson Disk placement and weighted variants
   (city-scatter-and-instancing.md).
+- Traffic on lane curves, and any crowd, only where the lens reads
+  them (city-traffic-and-crowds.md).
 - Count instances and faces per variant; record them.
 
 ## Step 5. Light and sky

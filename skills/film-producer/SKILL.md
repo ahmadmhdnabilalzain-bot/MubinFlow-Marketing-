@@ -219,3 +219,4 @@ Shared packs, by entry only: [video-production](../video-production/SKILL.md),
 [video-editing](../video-editing/SKILL.md),
 [uae-market](../uae-market/SKILL.md), [compliance](../compliance/SKILL.md).
 Load [taste](../taste/SKILL.md) when making or checking work.
+- Cities, environments: [playbook](../blender/playbook-city-and-environment.md)
