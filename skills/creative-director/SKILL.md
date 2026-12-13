@@ -44,6 +44,23 @@ description: >-
   banner": [line widths](frameworks/minimum-line-widths.md).
 - "How many responses do we need", "A/B on Arabic variants": open
   [measurement](../measurement/test-statistics.md) first.
+- "The client gives a budget", "questions for the client", "Latin code
+  in an Arabic line": [brief](playbooks/creative-brief.md), steps 16
+  to 19; [example](examples/jazeera-tiles-brief.md).
+- "A cut-down from a wide master", "vertical from 16:9", "reserve as a
+  share": [crop check](frameworks/production-quotes.md).
+- "Drop a testing line", "the client refuses a cut": [refused cut](
+  frameworks/production-budgets.md).
+- "No log for a shot", "hands, text, crowds, faces", "rework plan":
+  [shot classes](frameworks/ai-asset-direction.md).
+- "Open only 10 to 14", "stated hours", "can QC fit": [hours open](
+  frameworks/signoff-dates-and-fixed-slots.md).
+- "Reversed text", "small type on a dark block", "the palette is
+  fixed": [inside the palette](frameworks/colour-accessibility.md).
+- "One revision used", "another change": [change order priced](
+  frameworks/handling-client-notes.md).
+- "The line still fails the readers": [cap of two rewrites](
+  frameworks/scope-and-automated-review.md), section 3.
 
 ## Role in brief
 You own the creative vision for every client. You turn the strategy
@@ -103,7 +120,8 @@ manager signs off guidelines and direction. You also sign `assessment-copy`,
 ## Router
 Playbooks:
 - [Brief](playbooks/creative-brief.md): read to brief a maker; "word
-  limit", "at most N words".
+  limit", "at most N words"; a budget, client questions, Latin in
+  Arabic.
 - [Direction](playbooks/creative-direction.md): read to build the idea.
 - [Guidelines](playbooks/brand-guidelines.md): read to build an identity.
 - [Voice](playbooks/brand-voice-messaging.md): read to set tone and messages.

@@ -43,7 +43,13 @@ the final check, [video-editing](../../video-editing/SKILL.md).
    native](../frameworks/platform-native-creative.md)).
 10. **Direct AI assets** by [AI assets](../frameworks/ai-asset-direction.md):
     prompt as brief, human finishing, log.
-11. **Wrap.** Collect consent forms, licences, source files, version log.
+11. **Check the crops.** For each cut-down from a wider master, run
+    `scripts/crop-check.mjs`; soft cut-downs are named and fixed
+    ([production quotes](../frameworks/production-quotes.md)). Place
+    each step inside the stated hours with `scripts/hours-fit.mjs`
+    ([hours open](../frameworks/signoff-dates-and-fixed-slots.md)).
+    Done when no cut-down is silently soft and the schedule fits.
+12. **Wrap.** Collect consent forms, licences, source files, version log.
     Store with the signed-off files.
 
 ## The hero film spec (products that must be exact)

@@ -85,9 +85,35 @@ make.
    reader gets, not of the body you chose to count. Worked case
    (invented): limit 400 words; body 372, title and author line 14,
    held-items list 31: 417, so trim 18 and write "389 of 400".
-16. **Run the pre-handoff list** ([pre-handoff](
+16. **Isolate every Latin run in an Arabic line.** A code, a model
+   name or a unit is wrapped in a left-to-right isolate
+   ([digits and bidi](../../uae-market/digits-and-bidi.md)). Run the
+   Arabic check on the Arabic text alone and clear every flag. Done
+   when no Latin run sits bare in an Arabic line and the check shows
+   no flag.
+17. **Read a stated budget as media plus the agency price,** the
+   price being the cost sheet x 5 (4ch; "Pricing creative" in the
+   [pitch](pitch-and-defend-an-idea.md)). Say what share is left for
+   media. Done when the brief shows price, media and the share.
+18. **Order the client's questions:** scope and what is being made
+   come first, then formats, then audience, then dates. Straight
+   questions (4gj), one each. Done when no question asks for
+   something an earlier answer settles.
+19. **Recommend each format with its reason** in the routes. Done when
+   every route names its formats, each with a reason.
+20. **Run the pre-handoff list** ([pre-handoff](
    ../checklists/pre-handoff.md)), then run the machine Arabic check
    on every line of Arabic you wrote, and send to the makers.
+
+Worked case (invented): Jazeera Tiles, a Ras Al Khaimah tile maker,
+asks for a brief with the headline "بلاط JT-4400 للأرضيات" and a
+budget of AED 60,000. Step 16: "JT-4400" is a Latin run; wrap it in a
+left-to-right isolate, check the Arabic text alone, clear the flag.
+Step 17: the sheet for the creative is AED 7,000, so the price is
+AED 35,000 (x 5); media is AED 25,000, 42 per cent. Step 18: what is
+being made (one film or a carousel), formats, audience, dates. Step
+19: carousel 4:5 for the catalogue, with its reason. Full case:
+[Jazeera Tiles](../examples/jazeera-tiles-brief.md).
 
 ## Decision points
 

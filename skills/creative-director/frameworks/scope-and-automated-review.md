@@ -68,8 +68,8 @@ a. **The second signature** on a piece that needs maker and signer
    [review-decision](../playbooks/review-decision.md). A named person
    is never the second signature; neither is "human readers".
 b. **Raise the risk of no human signer** in writing to the managing
-   director and the owner. Give the two other routes: hold the piece,
-   or a time-limited exception the owner grants in writing. Do not
+   director only (4gi). Give the two other routes: hold the piece, or
+   a time-limited exception the managing director records. Do not
    wait for the answer to run the automated check.
 c. **Keep maker and signer different roles** in the schedule and in
    the rework policy: the role that made the piece does not sign it,
@@ -91,13 +91,19 @@ reader says it is fine. No person is the judge.
    in writing: which word, which reading, which source.
 3. **Settle by language fact** (grammar, attested usage) and by the
    automated checks, not by seniority or the louder voice.
-4. **Rewrite until all pass** the evidence rule; log each version.
+4. **Rewrite within the cap of two rewrites** (4k); log every version
+   and every line that passes all readers. At the cap, refuse the
+   stuck line and take forward a line that already passed. Write the
+   client one sentence of reason and the passed line as the way
+   forward (4gi). The managing director settles the stuck matter that
+   day.
 5. **Tell the client honestly** what was checked and what was not:
    "read by machine readers, an OCR round trip and a back-translation;
    not read by a person".
-6. **A demand for a human read** goes to the owner in writing, with the
-   cost and the date it would hold. A reader from another country
-   is out of scope (section 1).
+6. **A demand for a human read** goes to the managing director in
+   writing, with the reason, the cost, the date it would hold and a
+   way forward: the line that passed the readers (4gi). A reader
+   from another country is out of scope (section 1).
 7. **Say you may be wrong, and where:** the register of one word, a
    regional shade the readers cannot see.
 

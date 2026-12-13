@@ -87,6 +87,24 @@ simpler grade 6,000 (viewer sees it); "skip the Arabic read" 3,000,
 refused. Cut the first two, 30,000; the cast, 14,000; the grade,
 6,000: 50,000 in all, and the 3,000 stays.
 
+### A refused cut stays in the totals
+
+1. **List every line with its status:** kept, cut, refused, sunk.
+2. **A refused cut stays at full cost;** a sunk cost cannot be cut.
+3. **Gap = kept + refused + sunk - new budget,** on one VAT basis.
+   Run `node skills/creative-director/scripts/budget-gap.mjs
+   <lines.jsonl> <budget> <ex|inc>`; it gives both bases at the UAE
+   rate of 5 per cent.
+4. **The client message describes the plan whose totals include the
+   refused line.** Done when the message total equals the table.
+
+Worked case (invented, Najm Pools, budget from 90,000 to 70,000
+without VAT): kept 52,000; cut 14,000; refused 6,000 (the client
+asked to drop the testing line); sunk 4,000 (deposit paid). Gap =
+52,000 + 6,000 + 4,000 - 70,000 = minus 8,000: it fits with 8,000
+over. The message says "62,000 incl. testing line". Dropping it would
+have shown 56,000 and a gap that was never real.
+
 ## The small budget
 
 When the whole budget is under about AED 25,000, work from the shop's
