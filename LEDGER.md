@@ -4338,3 +4338,10 @@ The owner's words are in
   parallel starts Meta's approval for its own app, so there is an
   alternative if Zernio does not work out
   (`docs/plan/app-connect.md`).
+
+### 4gp. Exam 1 ends with fixes checked by code (owner, 13 Dec)
+
+- **Owner**: once the last exam 1 results are in, every fix runs in
+  parallel. No further exam 1 sitting: when the fixes are done, the
+  lead checks by code that each fix landed and the same mistake
+  cannot recur, then moves to exam 2.
