@@ -15,7 +15,7 @@ Run before sending a `video-brief` to the Creative Director.
 - [ ] When asked to show the brief, every field holds concrete content
       for a stated example, never a description of content.
 - [ ] Hook line in words; shot durations add up to the film length;
-      voice-over has its word count and the rate that fits the length;
+      voice-over word count recounted from its lines, with the rate;
       on-screen text written out; logo position and end-card start time
       given.
 
