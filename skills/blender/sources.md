@@ -551,3 +551,537 @@
 - tier: P
 - supports: HDR images written with 203 nits diffuse white; HDR videos with
   100 nits diffuse white to match most video players and browsers
+
+## S700
+- title: Rigify: Introduction
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/addons/rigify/introduction.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: modular rig parts; generated rig needs no add-on; Rigify does not
+  skin; non-disruptive re-generate
+
+## S701
+- title: Rigify: Basic Usage
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/addons/rigify/basics.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: meta-rigs listed; 1 unit = 1 m, human about 2 units; apply scale;
+  Generate Rig; DEF bone collection; keep the meta-rig
+
+## S702
+- title: Rigify: Feature Sets
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/addons/rigify/feature_sets.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: third-party feature sets add meta-rigs and rig types, installed from
+  zip files
+
+## S703
+- title: Rigify: Face rig types
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/addons/rigify/rig_types/face.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: modular face: skin_eye with top and bottom lid chains, tongue rig
+
+## S704
+- title: Rigify: Skin rig types
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/addons/rigify/rig_types/skin.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: skin system of interacting B-Bone chains, automatic control merging,
+  base of the modular face
+
+## S705
+- title: Skinning: Introduction
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/animation/armatures/skinning/introduction.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: parent to bone never deforms; Armature modifier deforms; retargeting
+  is by add-ons and importers
+
+## S706
+- title: Skinning: Armature Deform Parent
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/animation/armatures/skinning/parenting.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: empty groups or automatic weights (bone heat); automatic weights can
+  fail on complex rigs; manual weights follow
+
+## S707
+- title: Shape Keys: Introduction
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/animation/shape_keys/introduction.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: relative and absolute keys; Basis; values below 0 or above 1
+  extrapolate; used for visemes and expressions
+
+## S708
+- title: Shape Keys: Workflow
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/animation/shape_keys/workflow.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: no vertex add or remove after keys; finish topology first; New Shape
+  from Mix; split a complex key with a vertex group
+
+## S709
+- title: Pose Library
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/animation/armatures/posing/editing/pose_library.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: pose asset is a one-frame action marked as asset; catalogues; slots
+  allow poses for several armatures
+
+## S710
+- title: Inverse Kinematics: Introduction
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: IK solver modes, targets, stretch and the Simulation mode lag at the
+  start
+
+## S711
+- title: Drivers: Introduction
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/animation/drivers/introduction.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: drivers link a property to another so a control can move shape keys
+  or bones
+
+## S712
+- title: Remeshing and retopology
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/modeling/meshes/retopology.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: voxel remesh gives uniform grid topology not fit for a mesh that
+  deforms; remesh ignores modifiers and shape keys
+
+## S713
+- title: Remesh Modifier
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/remesh.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: quad output in Blocks, Smooth, Sharp, Voxel modes; octree depth;
+  remove disconnected
+
+## S714
+- title: Cloth: Introduction
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/cloth/introduction.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: cloth is a modifier; result cached; CPU-intensive; order in the
+  stack; apply to freeze
+
+## S715
+- title: Cloth: Physical Properties
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/cloth/settings/physical_properties.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: mass, air viscosity, bending model, stiffness, damping, internal
+  springs
+
+## S716
+- title: Cloth: Collisions
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/cloth/settings/collisions.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: collision quality, distance, impulse clamping, self collision,
+  collider must be a mesh with collision enabled
+
+## S717
+- title: Cloth: Cache
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/cloth/settings/cache.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: bake start and end; clear cache after moving the object; equal
+  subdivision for render and preview
+
+## S718
+- title: Hair Nodes
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/hair/index.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: node groups for generating, guiding, deforming and reading hair
+  curves
+
+## S719
+- title: Generate Hair Curves node
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/hair/generation/generate_hair_curves.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: procedural hair from sampled surface points; needs a surface and a
+  surface UV map; surface transforms must match
+
+## S720
+- title: Hair Dynamics node
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/simulation/hair_dynamics.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Animation and Physics modes, XPBD solver, substeps, collision with
+  the surface; Physics marked experimental
+
+## S721
+- title: Principled Hair BSDF
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/hair_principled.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Cycles only; melanin and direct colouring; random colour and
+  roughness to vary strands
+
+## S722
+- title: Toon BSDF
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/toon.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Cycles only; diffuse or glossy component; size and smooth inputs
+
+## S723
+- title: Principled BSDF
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: subsurface methods: Christensen-Burley, Random Walk, Random Walk
+  (Skin), Legacy; Random Walk and Skin are Cycles only
+
+## S724
+- title: Line Art modifier
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/line_art.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: needs an active camera; each modifier does its own occlusion;
+  use-cache option; sources scene, collection, object
+
+## S725
+- title: Freestyle: Introduction
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/freestyle/introduction.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: edge based NPR engine; view map, line sets, line styles; memory
+  heavy; faced meshes only
+
+## S726
+- title: Shader To RGB node
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/shader_nodes/color/shader_to_rgb.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: EEVEE only; colour ramp on a BSDF gives toon shading; upstream BSDF
+  invisible to some effects; odd in passes
+
+## S727
+- title: NLA Editor: Introduction
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/editors/nla/introduction.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: tracks of action strips like layers; higher tracks win; Tweak Mode
+  edits an action
+
+## S728
+- title: Rhubarb Lip Sync README
+- publisher: Daniel Wolf (GitHub)
+- url: https://raw.githubusercontent.com/DanielSWolf/rhubarb-lip-sync/master/README.adoc
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: mouth shapes A to F basic and G, H, X extended; recognizers
+  pocketSphinx for English and phonetic for non-English; export tsv, xml, json,
+  dat; WAV and Ogg input; dialog file option
+
+## S729
+- title: LICENSE file of DanielSWolf/rhubarb-lip-sync
+- publisher: GitHub repository
+- url: https://raw.githubusercontent.com/DanielSWolf/rhubarb-lip-sync/master/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence; dependencies permissive; lip sync data belongs to the
+  user
+
+## S730
+- title: LICENSE file of makehumancommunity/mpfb2
+- publisher: GitHub repository
+- url: https://raw.githubusercontent.com/makehumancommunity/mpfb2/master/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: code GPLv3; bundled assets CC0 1.0; output of MPFB claimed as the
+  user's data
+
+## S731
+- title: FreeMoCap README
+- publisher: FreeMoCap project (GitHub)
+- url: https://raw.githubusercontent.com/freemocap/freemocap/main/README.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: AGPL badge; pip install with cuda or cpu extra; Python 3.9 to 3.11;
+  markerless capture from cameras
+
+## S732
+- title: LICENSE file of freemocap/freemocap
+- publisher: GitHub repository
+- url: https://raw.githubusercontent.com/freemocap/freemocap/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: GNU AGPL version 3
+
+## S733
+- title: Pose Landmarker
+- publisher: Google AI Edge (MediaPipe)
+- url: https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 33 landmarks per pose; world landmarks in metres with the hip
+  midpoint as origin; visibility and presence scores
+
+## S734
+- title: LICENSE file of google-ai-edge/mediapipe
+- publisher: GitHub repository
+- url: https://raw.githubusercontent.com/google-ai-edge/mediapipe/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Apache License 2.0
+
+## S735
+- title: Sprite Fright: Sculpting Advice
+- publisher: Blender Studio blog
+- url: https://studio.blender.org/blog/sprite-fright-sculpting-advice-for-production/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: concept in 3D; sculpt then retopologise from the sculpt; lattice for
+  quick posing; no high to low bake, subdivided retopo plus procedural shaders;
+  compare the whole line-up
+
+## S736
+- title: Characters: Rex v1
+- publisher: Blender Studio
+- url: https://studio.blender.org/characters/rex/v1/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: CC-BY licence; built for Blender 3.1; a comment reports the rig UI
+  does not work in 4.0
+
+## S737
+- title: License
+- publisher: Poly Haven
+- url: https://polyhaven.com/license
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: all assets CC0; commercial use allowed
+
+## S738
+- title: LICENSE file of Arminando/GameRig
+- publisher: GitHub repository
+- url: https://raw.githubusercontent.com/Arminando/GameRig/main/LICENSE.txt
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: GPL-2.0; add-on built on Rigify for game rigs
+
+## S739
+- title: LICENSE file of KBSBAUDRICE/Retarget
+- publisher: GitHub repository
+- url: https://raw.githubusercontent.com/KBSBAUDRICE/Retarget/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: GPL-3.0; rig conversion and retarget add-on
+
+## S740
+- title: LICENSE file of cgtinker/BlendArMocap
+- publisher: GitHub repository
+- url: https://raw.githubusercontent.com/cgtinker/BlendArMocap/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: GPL-3.0; MediaPipe tracking inside Blender, transfers to Rigify rigs
+
+## S741
+- title: LICENSE file of Walter0807/MotionBERT
+- publisher: GitHub repository
+- url: https://raw.githubusercontent.com/Walter0807/MotionBERT/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Apache-2.0 code
+
+## S742
+- title: LICENSE file of shubham-goel/4D-Humans
+- publisher: GitHub repository
+- url: https://raw.githubusercontent.com/shubham-goel/4D-Humans/main/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT code; needs the SMPL body model downloaded after registering
+
+## S743
+- title: LICENSE file of yohanshin/WHAM
+- publisher: GitHub repository
+- url: https://raw.githubusercontent.com/yohanshin/WHAM/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT code; SMPL models need registration
+
+## S744
+- title: LICENSE file of CMU-Perceptual-Computing-Lab/openpose
+- publisher: GitHub repository
+- url: https://raw.githubusercontent.com/CMU-Perceptual-Computing-Lab/openpose/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: academic or non-profit non-commercial research use only
+
+## S745
+- title: LICENSE file of cg960/video-to-3d-mocap
+- publisher: GitHub repository
+- url: https://raw.githubusercontent.com/cg960/video-to-3d-mocap/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT
+
+## S746
+- title: LICENSE file of Pullusb/greasepencil_tools
+- publisher: GitHub repository
+- url: https://raw.githubusercontent.com/Pullusb/greasepencil_tools/master/LICENSE.txt
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: GPL-3.0
+
+## S747
+- title: LICENSE file of lvoxx/LSCherry
+- publisher: GitHub repository
+- url: https://raw.githubusercontent.com/lvoxx/LSCherry/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: GPL-3.0 toon framework
+
+## S748
+- title: LICENSE file of GladiusTyrfing/HJT_Shaders
+- publisher: GitHub repository
+- url: https://raw.githubusercontent.com/GladiusTyrfing/HJT_Shaders/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: GPL-3.0 game-accurate toon shaders
+
+## S749
+- title: LICENSE file of festivities/Blender-StellarToon
+- publisher: GitHub repository
+- url: https://raw.githubusercontent.com/festivities/Blender-StellarToon/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: GPL-3.0; archived; for Goo Engine
+
+## S750
+- title: LICENSE file of PaoloESAN/gacha-setup
+- publisher: GitHub repository
+- url: https://raw.githubusercontent.com/PaoloESAN/gacha-setup/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: GPL-3.0
+
+## S751
+- title: LICENSE file of
+  Daniel-W-Blender-Python/VIPER-Blender-Facial-Motion-Capture
+- publisher: GitHub repository
+- url: https://raw.githubusercontent.com/Daniel-W-Blender-Python/VIPER-Blender-Facial-Motion-Capture/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT add-on text with MediaPipe notice
+
+## S752
+- title: LICENSE file of lanthaon/sl-animation-blender
+- publisher: GitHub repository
+- url: https://raw.githubusercontent.com/lanthaon/sl-animation-blender/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT; last push 2021
+
+## S753
+- title: Grease Pencil: Animation Introduction
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/grease_pencil/animation/introduction.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: objects animate whole, frame by frame, by deforming points or
+  by inheriting from a parent, hook or armature (cut-out); auto
+  keyframe adds a keyframe with each stroke
+
+## S754
+- title: Grease Pencil: Onion Skinning
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/grease_pencil/properties/onion_skinning.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: ghosts of frames before and after; per layer; modes Keyframes,
+  Frames, Selected; fade; Show Start Frame helps loops

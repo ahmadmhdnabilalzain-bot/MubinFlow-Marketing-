@@ -1,0 +1,122 @@
+# Characters: photoreal skin, eyes and light
+
+Read: 2026-12-13 from the Blender 5.3 manual. Not run here (no
+Blender in this build environment); settings are the manual's, the
+numbers marked [judgment] are to be measured on the render machine.
+
+Read for: rendering an invented human or creature so it holds up at
+a closeup, and deciding when not to try. Hair is in
+[character-hair-cloth-crowds.md](character-hair-cloth-crowds.md);
+generic materials in [three-d-materials.md](../../three-d-materials.md);
+light in [three-d-lighting-camera.md](../../three-d-lighting-camera.md).
+
+## First decide whether to go photoreal
+
+Decision rule: go photoreal only if the film's promise needs it (a
+clinic's calm, a luxury brand's skin). Otherwise stylise: a
+stylised character survives a mid-budget render, a photoreal one
+that is nearly right looks wrong [judgment].
+
+- No real person's likeness, ever (4fq); a "digital double" of a
+  client's owner is a decision for the owner of the business and the
+  person, never an agent's call.
+- Depart to stylised when the character speaks in the film: lip
+  sync errors are far more visible on a real face.
+
+## Skin
+
+- Use Principled BSDF with Subsurface. Methods: Christensen-Burley
+  (faster to converge in some scenes, less accurate), Random Walk
+  (volumetric, closed meshes), Random Walk (Skin), and a Legacy one
+  that will be deleted [S723]. Random Walk and Skin are Cycles only
+  [S723].
+- Default for a human: **Random Walk (Skin)**, weight 1.0. It adjusts
+  the radius from the colour texture, mixes diffuse and specular
+  transmission, keeps more surface detail and matches measured skin
+  more closely [S723]. Depart to Burley for EEVEE or a far shot
+  [S723][judgment].
+- Random Walk needs closed meshes without overlapping faces or
+  holes [S723]; ears, nostrils and mouth interiors need thickness.
+- Weight should be 0 or 1, not in between [S723].
+- Maps: a colour map from a painted or scanned skin tile
+  (Poly Haven and similar CC0 sources, see [S737]), a roughness
+  map around 0.35 to 0.5 with oilier T-zone, a normal or
+  displacement map for pores. Never one tiled texture over the whole
+  face; break repetition with a mask [judgment].
+- Skin colour range: build the shader with a tone slider and review
+  three tones side by side so the lighting suits all of them
+  [judgment].
+
+## Eyes
+
+- Separate objects: sclera, iris, cornea (a transparent dome with
+  IOR about 1.34 to 1.38 [judgment]), tear line and lashes.
+- Keep the iris slightly recessed behind the cornea; a light in the
+  catchlight position is what makes the face alive.
+- Use a small light or an area light for the catchlight at the
+  position of the key light; 3 per cent of frame width in size
+  [judgment].
+- Eyes follow with a Track To or Damped Track constraint on a
+  target; add a little saccade noise [judgment].
+
+## Light for faces
+
+- Large soft key about 45 degrees to the side and above, a fill at
+  one quarter of the key, a rim from behind; a Poly Haven CC0 HDRI
+  for the surround [S737].
+- Check the light on three skin tones, and on the darkest at the
+  exposure that keeps the brightest unclipped.
+- Avoid a flat frontal key; it kills the shape.
+
+## Render settings that keep skin
+
+- Cycles, adaptive sampling with noise threshold 0.01, denoise with
+  Open Image Denoise and albedo and normal passes so pores survive
+  [S32]. Over-denoising smears pores.
+- Clamp indirect light to remove fireflies in skin and hair rather
+  than raise samples (see
+  [render-engines-and-cost.md](../../render-engines-and-cost.md)).
+- Light paths: keep Diffuse bounces at 3 to 4 for faces near walls
+  [judgment].
+
+## Cost on the rented GPU
+
+The formula and prices are in
+[render-engines-and-cost.md](../../render-engines-and-cost.md). Example, not
+a measurement: a 1080p closeup with Random Walk (Skin) and 150,000
+hair strands at 60 seconds a frame, 10 seconds at 24 fps (240
+frames): 14,400 seconds, 4 hours, USD 4.36 on an L40S at USD 1.09 an
+hour, about AED 16, plus 20 per cent [judgment]. A mid shot at 25
+seconds a frame costs under half. Time three frames; do not trust
+this example.
+
+## FFmpeg finish
+
+- Render a PNG or EXR sequence; grade skin tones in the Blender
+  view transform (see
+  [colour-ocio-aces.md](../../colour-ocio-aces.md)), then encode:
+  `ffmpeg -framerate 24 -i %05d.png -c:v libx264 -crf 16
+  -pix_fmt yuv420p out.mp4`.
+- Add film grain at the end with FFmpeg `noise=alls=6:allf=t`
+  [unverified], which also hides banding in skin gradients.
+- Join and caption as in
+  [tool-ffmpeg-assembly.md](../../../motion-design/tool-ffmpeg-assembly.md).
+- Delivery sizes and checks:
+  [delivery-and-export.md](../../delivery-and-export.md).
+
+Trap: judging skin on a bright monitor with the denoiser off; the
+final, denoised, graded frame at 100 per cent is the only valid test.
+
+## Failure modes
+
+- Waxy skin: weight under 1 or wrong method for the closeup [S723].
+- Black patches in ears: open mesh with Random Walk [S723].
+- Dead eyes: no catchlight or flat cornea.
+- Plastic hair: no per-strand variation [S721].
+- Uncanny talking head: go stylised.
+
+## Quality gate
+
+Three-tone test frame reviewed; closeup viewed at 100 per cent with
+pores kept; catchlights present; no fireflies; cost estimate from three
+timed frames; no likeness of a real person.

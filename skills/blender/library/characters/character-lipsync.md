@@ -1,0 +1,141 @@
+# Characters: lip sync to an ElevenLabs voice
+
+Read: 2026-12-13 from the Rhubarb Lip Sync README, the Blender 5.3
+manual and the ElevenLabs pack. Not run in Blender here (no Blender
+in this build environment); the planning script was run, see
+[scripts/viseme-keys.mjs](../../scripts/viseme-keys.mjs). FFmpeg lines were
+run on FFmpeg 6.1.1.
+
+Read for: making an invented character speak a script in the voice
+the film uses, in English or Arabic, in 3D or 2D. The voice itself
+(choice, settings, Arabic delivery, rights) is in
+[elevenlabs](../../../elevenlabs/SKILL.md); only the mouth is here.
+
+## The chain
+
+1. Script, then voice: render the audio with the ElevenLabs pack
+   (see [speech-request.md](../../../elevenlabs/speech-request.md)).
+   Approve the take before any animation; a re-recorded line
+   re-does the sync.
+2. Times: character timings come from the speech endpoint with
+   timestamps, or forced alignment of the finished file
+   ([alignment](../../../elevenlabs/transcription-and-alignment.md)).
+   The product's adapter does not call these today and needs a
+   change request first
+   ([adapter-and-gaps.md](../../../elevenlabs/adapter-and-gaps.md)).
+3. Mouth cues: Rhubarb Lip Sync reads the audio and writes mouth
+   shapes over time [S728].
+4. Keys: `scripts/viseme-keys.mjs` turns cues into a key plan and writes
+   the headless bpy job (3D), or the same plan drives drawing swaps (2D).
+5. Mux and check: FFmpeg joins picture and audio.
+
+## Rhubarb, exactly
+
+- Input: WAV or Ogg Vorbis; output tsv, xml, json or dat [S728].
+  Convert first: `ffmpeg -i voice.mp3 -ar 44100 -ac 1 voice.wav`.
+- Recognizer: `pocketSphinx` for English, `phonetic` for non-English
+  [S728]. For Arabic always `-r phonetic` (the default is English).
+- Dialog file: give the script text with `-d`; it makes results more
+  reliable, even when the text is not exact [S728]. For Arabic, write
+  the dialog file in UTF-8, in the same order as spoken [unverified
+  whether the phonetic recognizer uses it].
+- Mouth shapes: six basic (A to F) and three extended (G, H, X)
+  [S728]. A closed lips (P, B, M); B slightly open with teeth, most
+  consonants and EE; C open (EH, AE); D wide open (AA); E rounded
+  (AO, ER); F puckered (UW, OW, W); G upper teeth on lower lip
+  (F, V); H tongue raised (L); X idle [S728].
+- Command: `rhubarb -f json -r phonetic -d script.txt -o cues.json
+  voice.wav` [S728].
+- The result belongs to the user; the tool is MIT licensed [S729].
+  The Blender add-on wrapper found has no licence and is not used;
+  call the command line from the job script (see
+  [repos-b3.md](repos-b3.md)).
+
+## Arabic: be honest about the limit
+
+Rhubarb's English recogniser is not an Arabic one; the phonetic
+recogniser is the generic route [S728]. Arabic has few mouth shapes
+that differ on screen, so a decent result is possible, but check
+every line [judgment]. Decision rule:
+- Short lines (under 10 seconds, mascots): run Rhubarb phonetic,
+  then edit by eye.
+- Hero lines: derive cues from the character timings of the
+  alignment and a letter-to-shape table, then edit [judgment]:
+  - م ب → A; ف → G; ل → H; و as a consonant or long u/o → F;
+  - long ā, short a, ع → D (open); long ī and ي → B; kasra → B;
+  - other consonants (ت د ط س ص ز ش ج ك ق ن) → B; pauses → X.
+- Never judge Arabic sync by ear alone; a native speaker watches the
+  clip once, muted and unmuted.
+
+## Shape keys for the face
+
+- Make nine relative shape keys named `Mouth_A` to `Mouth_X`
+  [S707]; keep values within 0 and 1 because values beyond them
+  extrapolate [S707]. Split complex shapes with vertex groups so
+  they do not double [S708].
+- The plan makes, for each cue, value 1 on that key at its start
+  and 0 at the next cue, so one shape is on at a time. Rest shape X is
+  the basis, so it needs no key unless asked.
+- **Lead** the audio by 2 frames at 24 fps (about 80 ms) [judgment];
+  eyes read the mouth before the ears hear the sound. The script has
+  a `--lead` option in seconds.
+- Hold each shape at least 2 frames; merge shorter cues [judgment].
+  The script's `--min-hold` does this.
+- Add jaw drop from loudness only if the mouth looks dead; Blender
+  can bake sound into curves in the Graph Editor [unverified].
+- Add blinks every 3 to 6 seconds at random, brow raises on stressed
+  words, and a slight head sway, so the face never freezes [judgment].
+- 2D mouths: nine drawn mouths (see
+  [character-grease-pencil-2d.md](character-grease-pencil-2d.md)),
+  swapped by the same cue list.
+
+## Mux and check
+
+- Join: `ffmpeg -framerate 24 -i %05d.png -i voice.wav -c:v libx264
+  -pix_fmt yuv420p -c:a aac -shortest out.mp4`.
+- Frame rate: sync is in seconds; frames are `round(t x fps)`. If
+  the film is 25 fps, set the script's `--fps 25`, never reuse 24.
+- Check: step the clip at P, B, M sounds (closed lips) and wide
+  vowels; the mouth must be closed on the first and open on the
+  second within one frame.
+
+## FFmpeg finish
+
+Default: mux the approved voice file onto the PNG sequence as above,
+never a re-encoded copy of it. Depart for a film with music and
+effects: mix first, then mux the mix, and keep the voice at the level
+set by the sound designer. Captions, Arabic shaping and the end card
+follow
+[tool-ffmpeg-assembly.md](../../../motion-design/tool-ffmpeg-assembly.md).
+
+## Rights and disclosure
+
+- The voice must be one the client may use; cloning a real
+  person's voice needs that person's consent
+  ([terms-and-rights.md](../../../elevenlabs/terms-and-rights.md)).
+- The character is invented; a synthetic voice on a synthetic
+  character is disclosed where the platform or the client requires
+  it; no claim of compliance is made here.
+
+## Cost
+
+Rhubarb runs on the processor and is quick relative to the render
+[judgment]; the render cost of a talking head is the same as any
+animated shot (see
+[render-engines-and-cost.md](../../render-engines-and-cost.md)). A line
+re-record repeats the render of its shot, not the film; render shots
+separately.
+
+## Failure modes
+
+- Mouth moves in silence: no X (rest) at pauses.
+- Mouth lags the sound: no lead.
+- Slow-motion look: cues at 24 fps keyed on a 25 fps scene.
+- Arabic sync off: English recogniser used [S728].
+- Keys jitter: min hold too low.
+
+## Quality gate
+
+Audio approved first; cues file saved; shapes checked on closing
+sounds; lead set and recorded; frame rate matches the scene; Arabic
+line checked by a native reader; rights of the voice noted.

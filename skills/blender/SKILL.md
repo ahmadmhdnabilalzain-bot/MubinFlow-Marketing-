@@ -149,3 +149,4 @@ compliance owner before any render is paid for.
 - [Playbook: motion-led](playbook-motion-led.md): read for graphics-led films.
 - [Judging a finish](judging-a-finish.md): read before scoring a render.
 - [Sources](sources.md): read when a claim needs checking.
+- [Characters](library/characters/index.md): read for rigs, mocap, lip sync.

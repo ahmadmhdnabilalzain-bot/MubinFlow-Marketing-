@@ -1,0 +1,148 @@
+# Characters: hair, fur, cloth and crowds
+
+Read: 2026-12-13 from the Blender 5.3 manual. Not run here (no
+Blender in this build environment); snippets and numbers marked
+[judgment] or [unverified] are to be measured on the render machine.
+
+Read for: grooming hair and fur, dressing a character in simulated
+cloth (including long garments), and filling a scene with many
+people. Generic cloth and particle cost and the bake-before-sending
+rule are in [three-d-simulations.md](../../three-d-simulations.md); render
+cost in [render-engines-and-cost.md](../../render-engines-and-cost.md).
+
+## Hair and fur
+
+Decision rule: pick the cheapest hair that survives the closest
+shot.
+
+- Wide shot, or stylised: mesh clumps or hair cards with an alpha
+  texture; EEVEE or Cycles.
+- Medium shot, mascot fur: curves from Generate Hair Curves, thin and
+  short; Cycles.
+- Close, photoreal: curves with Principled Hair and many strands;
+  Cycles.
+
+- Hair is curve geometry made with hair nodes: Generate, Interpolate,
+  Duplicate, guides (braid, clump, curl) and deformers (frizz,
+  noise, roll, smooth, trim) [S718].
+- Generate Hair Curves needs a surface and a **surface UV map**; the
+  surface transforms must match the modifier object's, or hair lands
+  in the wrong place [S719]. For hair that follows guide curves, use
+  Interpolate instead [S719].
+- Groom recipe [judgment]: 2,000 to 5,000 guide strands, interpolate
+  to 50,000 to 150,000 render strands, add Clump and Frizz at two
+  scales, a little Noise, Smooth last, Trim the tips.
+- Hair Dynamics has two modes: Animation (follows the surface) and
+  Physics (XPBD thin rods with collision); Physics is marked
+  experimental [S720]. Default: Animation mode plus bone-driven
+  sway. Depart for a long fall of hair that must swing, and bake it.
+- **Principled Hair BSDF** is Cycles only; colour by melanin and
+  redness, or by direct colour; Random Color and Random Roughness
+  vary each strand [S721]. Keep variation low for realistic hair
+  [S721]. EEVEE does not take this node; for EEVEE use a Principled
+  BSDF on curves with an anisotropic or ramp look [unverified].
+- Fur on a mascot: same nodes, 5 to 20 mm strands, a Surface UV map
+  with a density mask painted by vertex group [judgment].
+
+Cost [judgment]: strands drive memory and time. A full head at
+150,000 strands in Cycles adds seconds per frame and a few
+hundred megabytes; the 24 GB card is enough; test the hair-heavy
+closeup first.
+
+## Cloth
+
+- Cloth is a modifier in the stack; the result is cached; it is
+  CPU-intensive [S714]. Put Smooth after Cloth in the stack [S714].
+- Physical settings: mass, air viscosity, bending model, tension,
+  compression, shear and bending stiffness, with matching damping
+  [S715]. Internal springs make volumes such as a hood [S715].
+- Collisions: enable collision on the body (the collider), not on the
+  cloth; colliders must be meshes; set Quality, Distance and Impulse
+  Clamping; turn on Self Collisions [S716]. Higher quality means
+  fewer tears and slower runs [S716].
+- Bake: set start and end, Bake; clear the cache after moving or
+  editing the object; use equal subdivision for render and preview
+  because each level is cached [S717].
+- Dressing steps [judgment]: 1) body in a relaxed pose, 2) pin the
+  shoulders and neck through a vertex group, 3) run 20 to 40 frames
+  of pre-roll to let the cloth settle, 4) blend into the animation.
+- Long flowing garments (kandura, abaya, ghutra) swing at the hem
+  but hang from the shoulders: pin the upper half, simulate the
+  lower half, and keep an inner body-fitted layer weighted to the rig
+  so it never shows the body through [judgment].
+- Trap: the body penetrates the cloth after a fast move. Raise Quality
+  steps and Collision Quality, or slow the move; clamp the impulse
+  [S716].
+- Trap: the baked cache stays on the artist machine. Save the cache
+  folder with the blend file and test a render on the target machine.
+
+Cost [judgment]: cloth is CPU time, usually 1 to 10 seconds per frame
+for a dress at 30,000 faces and quality steps 5 to 10; bake once,
+then each render frame only reads the cache. Rent a CPU-heavy
+machine only if the bake is longer than the render [judgment].
+
+## Crowds
+
+Decision rule by distance from the camera [judgment]:
+
+- Foreground, 1 to 10 people: individually rigged, hand polished.
+- Mid, 10 to 200: linked duplicates, NLA offsets, material variants.
+- Far, 200 and more: baked animated mesh cache, or looped planes.
+- Distant specks: image-sequence planes, or a blur.
+
+- Linked duplicates share mesh data; give each its own NLA strip
+  offset by a random frame count so no two walk in step [S727].
+  Vary clothing colour and hair by material, not geometry.
+- Geometry nodes can scatter instances (Instance on Points with Pick
+  Instance and a random variant; see
+  [three-d-geometry-nodes.md](../../three-d-geometry-nodes.md)). Armature
+  deformation is not applied per instance, so bake each walk cycle to
+  a mesh cache or an animated mesh first [unverified]. Test three
+  instances in a headless job before building the crowd.
+- Boids (particle flocking) can steer a flock or a stream of people
+  [unverified]; for a marketing film, a few lines of walkers on
+  paths with offsets are easier to direct.
+- Open crowd add-ons found were unlicensed or unclear, so none is
+  used (see [repos-b3.md](repos-b3.md)).
+- UAE example: a mall atrium with 60 shoppers, 8 individually posed
+  near the camera and 52 as linked duplicates with offset walk cycles
+  [judgment].
+
+Cost [judgment]: unique deforming meshes cost time and memory per
+frame; linked duplicates share the mesh but still deform per frame.
+Render foreground and crowd as separate layers (EXR with depth), so a
+change to the crowd re-renders only the crowd.
+
+## Cost on the rented GPU
+
+Hair costs memory and time per frame; cloth and hair physics cost
+processor time once, at the bake; a crowd costs per unique deforming
+mesh. Time the heaviest frame with all three visible and price it as
+in [render-engines-and-cost.md](../../render-engines-and-cost.md).
+Example, not a measurement: a 480-frame shot at 45 seconds a frame
+is 6 hours, about AED 29 with the 20 per cent allowance.
+
+## FFmpeg finish
+
+Composite layers rendered separately: `ffmpeg -i crowd.mp4 -i hero.mp4
+-filter_complex "[0:v][1:v]overlay" out.mp4` for 8-bit proofs; use the
+EXR route in
+[three-d-compositor-handoffs.md](../../three-d-compositor-handoffs.md)
+for the final. Join with
+[tool-ffmpeg-assembly.md](../../../motion-design/tool-ffmpeg-assembly.md).
+
+## Failure modes
+
+- Hair floats or sits wrong: surface transform differs [S719].
+- Hair too uniform: random colour and roughness off [S721].
+- Cloth explodes: tight collision; raise quality, clamp impulse
+  [S716].
+- Cloth lost on the render machine: cache not copied [S717].
+- Crowd walks in step: no NLA offsets.
+
+## Quality gate
+
+Closest-shot hair frame viewed at 100 per cent; cloth plays 30 frames
+past the last shot with no jump; cache present beside the file;
+crowd offsets random; three timed frames and the cost estimate in the
+job note.
