@@ -105,7 +105,8 @@ Procedure [judgment]:
   `compliance` and the platform's rules.
 - The client's files are sent to an outside service: the training opt-out
   setting is confirmed before any are sent [S22]; where the client's data
-  may be held is the owner's and `compliance`'s decision, not found here.
+  may be held is the managing director's (4gi) and `compliance`'s
+  decision, not found here.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

@@ -58,8 +58,12 @@ Use when asked how many more tries, or where to stop. The caps still
 bind: two attempts at most, never a third.
 
 1. Stop number: the tries n after which cumulative success
-   1 - (1 - p)^n reaches the aim, with p taken from the failing element's
-   own acceptance rate in the refusal, not from the plan's caps. If n is
+   1 - (1 - p)^n reaches the aim, with p the full p: the share
+   accepted first time x the share that survives the later steps (a
+   later failure in composite, check or client review; "not measured"
+   means the stricter reading). Take it from the failing element's own
+   rate, not from the plan's caps. Write the stop per shot before its
+   first attempt. If n is
    above 2, the element is not ready: change the shot, do not try more.
 2. Joint odds multiply for elements that must both hold: p1 x p2. Two
    elements at 0.7 each pass together 0.49 of the time.

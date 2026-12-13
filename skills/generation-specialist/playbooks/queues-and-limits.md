@@ -49,7 +49,8 @@ The request's status and error from the host, the asset row, the plan's
 3. On 429 `account_queue_full`: wait the `Retry-After` and resubmit with
    the same key; nothing was charged [S17]. Tell the project manager when
    the delay moves the delivery date.
-4. On 403 balance: stop; the owner or operator adds funds; no workaround.
+4. On 403 balance: stop; the managing director settles it (4gi), by
+   the owner's standing rules; no workaround.
 5. On 423 or 503: wait with backoff; if a model stays blocked past the
    day, use the plan's named fall-back and record that the model was
    blocked. A 404 (model not found for this account) is not a wait: the
@@ -78,7 +79,20 @@ The request's status and error from the host, the asset row, the plan's
   accepted types are JPEG, PNG, WebP, GIF, WAV and MP4 [S20].
 - Training: an account setting can exclude inputs and outputs from
   Higgsfield's model training; confirm it is on before a client's pictures
-  are sent [S22]. That setting is the owner's, not yours.
+  are sent [S22]. That setting is the agency's, not yours.
+
+## A model blocked, retired or dearer
+
+Words: "retired", "old version", "premium", "prepayment".
+
+1. The managing director settles a version premium or a prepayment
+   credit by the owner's standing rules (4gi). Send one line: the
+   model, the figure, the date. Done when the answer is on the plan.
+2. The client's authorised user gives the client's approvals (a
+   changed look, a changed date); the managing director settles what
+   the agency pays.
+3. A canary re-run after a model change is the agency's cost, never a
+   client line. Done when the re-run is logged against the agency.
 
 ## Time for a batch
 

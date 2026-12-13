@@ -19,10 +19,11 @@ The final script per language, the approved character still, the
 ## Pick by input type (searched 2026-12-10)
 
 Reachable now: Higgsfield, ElevenLabs, RunPod, Gemini. A tool on
-another account needs a sign-up, which is the owner's decision (4db):
-listed, never signed up for. Published comparisons are mostly by
-vendors (VEED, HeyGen, Higgsfield blogs): weak evidence. No page or
-sample for Gulf Arabic was found for any tool below; none was viewed.
+another account needs a sign-up, which is the managing director's
+decision (4gi, 4db): listed, never signed up for. Published
+comparisons are mostly by vendors (VEED, HeyGen, Higgsfield blogs): weak
+evidence. No page or sample for Gulf Arabic was found for any tool
+below; none was viewed.
 
 1. Existing footage or dubbing. Best today: Sync Lipsync 3, reachable
    in the Higgsfield catalogue. Sync Lipsync 2 is its older model, no

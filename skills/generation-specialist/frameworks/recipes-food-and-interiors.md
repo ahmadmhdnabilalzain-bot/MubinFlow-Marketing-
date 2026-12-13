@@ -91,7 +91,7 @@ will be served, since a picture that misleads is a claim for `compliance`
    floor, ceiling, geometry and light unchanged" on GPT Image 2.6 [S1] or,
    for an edit that must keep all else unchanged, Seedream 5.5 [S42].
    Say in the piece that it is a visualisation (see `compliance`).
-4. A concept room that is not a real property: acceptable as a mood
+4. A concept room that is not a real venue: acceptable as a mood
    picture, marked as illustrative.
 
 ### Shots that fail
