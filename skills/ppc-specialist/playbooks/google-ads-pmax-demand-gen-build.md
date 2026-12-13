@@ -114,8 +114,8 @@ English copy, a customer list if consented. Never property (4gk).
 
 - Use the Search playbook's set-up: primary and secondary actions
   [S4273], enhanced conversions [S4259], GCLID in every offline upload
-  and the Data Manager route [S4261], consent mode where EEA visitors
-  exist [S4275].
+  and the Data Manager route [S4261], consent mode where the site has a
+  consent banner [S4275].
 - Conversion value rules weight leads by emirate or form [S4268].
 - Trap: a Target ROAS before values are trusted.
 

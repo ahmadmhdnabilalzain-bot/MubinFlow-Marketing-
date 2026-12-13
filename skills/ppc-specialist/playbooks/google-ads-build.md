@@ -90,9 +90,9 @@ services, B2B. Never property (4gk).
   the Data Manager API and are blocked in the Google Ads API for
   tokens not allowlisted [S4261]. Use Data Manager for new builds.
 - Consent mode: three types, `ad_storage`, `ad_user_data` and
-  `ad_personalization` [S4275]. Google's page frames it for visitors in
-  the European Economic Area. A UAE client with such visitors sets it;
-  the cookie banner and wording are the client's and the
+  `ad_personalization` [S4275]. Set it when the client's site has a
+  consent banner, so Google tags follow each visitor's choice; the
+  banner and wording are the client's and the
   [measurement pack](../../measurement/SKILL.md).
 - Hash on the client's side where the tag can; never send health data
   from a clinic form.

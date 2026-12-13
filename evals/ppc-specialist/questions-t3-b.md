@@ -192,9 +192,9 @@ File: playbooks/google-ads-build.md
 EXPERT. Consent mode: which three types exist and what is the pack's limit on
 claiming UAE use?
 
-Expected: ad_storage, ad_user_data and ad_personalization. Google's page
-frames it for EEA visitors; a UAE client with such visitors sets it, and the
-pack claims no compliance. The banner is the client's and the measurement
+Expected: ad_storage, ad_user_data and ad_personalization. It is set
+when the client's site has a consent banner, and the pack claims no
+compliance. The banner is the client's and the measurement
 pack's.
 
 File: playbooks/google-ads-build.md
