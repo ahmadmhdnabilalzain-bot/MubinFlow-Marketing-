@@ -42,8 +42,9 @@ Done when every field is filled; a finding with no reason is withdrawn.
 
 ## The verdict
 
-1. `passed`: no finding above level 5, and no line left unsettled
-   except those the report names as avoided or left out.
+1. `passed`: no finding at levels 1 to 4 (level 5 notes may remain), and
+   no line left unsettled except those the report names as avoided or
+   left out.
 2. `passed` with fixes: one or two level 4 findings and nothing
    higher. Say it in the verdict line, list each fix, and say the gate
    holds release until the editor takes or declines each one.

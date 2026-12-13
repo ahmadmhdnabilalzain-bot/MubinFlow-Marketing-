@@ -63,6 +63,18 @@ Modern Standard line win where nothing settles it.
 - **Source not found in the time given**: say so, and use the plain
   line. "Not found" is a result, not a pass.
 
+## A small panel of people is a signal, not a source
+
+When colleagues or friends of the client say a line sounds right,
+treat the answers as one read. Count the yeses and give the range
+for a small panel ([intervals](../../measurement/intervals.md), "A
+proportion from a small panel"): 9 of 12 is 47 to 91 per cent, not
+"75 per cent". Volunteers are not a draw from the audience, so the
+range is a floor on the doubt. The panel never replaces the sources
+above, never clears a religious, royal, legal or health line, and a
+reason given by one "no" (a word that is Saudi) outweighs the yeses.
+Settle the line with attestation or take the plain line.
+
 ## Limits to state
 
 - Gemini and the gulf-reader are models; their reads can share a

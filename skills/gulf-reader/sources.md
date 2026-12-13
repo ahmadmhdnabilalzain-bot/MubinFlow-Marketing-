@@ -199,3 +199,39 @@ Every volatile fact in this pack cites one of these.
 - retrieved: 2026-12-11
 - tier: S
 - supports: vernacular poetry, long an oral tradition, known as Najdi
+
+## S23
+- title: Levantine Arabic
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Levantine_Arabic
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: Egyptian and Levantine media reach; كتير, مش, رح, عم, ب- forms
+
+## S24
+- title: Egyptian Arabic
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Egyptian_Arabic
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: ما...ش negation, postposed demonstratives, عايز, ب- and حـ forms
+
+## S25
+- title: Mesopotamian Arabic
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Mesopotamian_Arabic
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: southern Iraqi varieties closer to Gulf Arabic
+
+## S26
+- title: Yemeni Arabic
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Yemeni_Arabic
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: coastal ج realised as ي, as in some Gulf dialects

@@ -3,7 +3,8 @@
 Verified: 2026-12-10
 
 Read when a line touches faith, a ruler or royal family, the flag, a
-national day, tribe, sect, or family and body custom. Offence ranks
+national day, tribe, sect, or family and body custom, or when a
+blessing sits in a brand line (five tests below). Offence ranks
 above style. Your job is to find it and route it; you never settle
 it alone.
 
@@ -50,6 +51,42 @@ remove ads it called contrary to Islamic and societal values. [S15]
    modesty, family, the home and elders: a joke on a mother-in-law, a
    wife or a father is read harder in the Gulf than in many markets.
    [judgment]
+
+## Everyday wish or sales tag: five tests
+
+A formula of blessing (`إن شاء الله`, `بإذن الله`, `ما شاء الله`,
+`بارك الله فيكم`) is ordinary speech; the finding is a brand using it
+as a tag to sell. Put five questions to the line [judgment]:
+
+1. **Who speaks?** A person in a scene or a reply, in their own
+   voice: an everyday use. The brand's own voice as a slogan, a
+   sign-off or a headline: a tag.
+2. **What sits beside it?** A price, an offer, a product name, a
+   button or a "buy" verb on the same line or in the same frame: a
+   tag. Nothing commercial beside it: no finding.
+3. **What does it do?** A hedge or a courtesy ("we will see you
+   soon, God willing") is a wish. A phrase that makes the product the
+   gift of God, or promises an outcome the brand cannot control (a
+   home, a cure, a return), lends the blessing to the sale: a tag.
+4. **How often and where?** Once, in a reply, is a wish. On every
+   asset, on the pack, as a hashtag or a sound logo: a tag.
+5. **Is the wording exact and whole?** A formula cut across lines,
+   misspelt or set on a product breaks the area 1 rule whatever the
+   rest says.
+
+Result: a yes to test 2 or 3 makes it a sales tag: level 1,
+`refused-risky`, the same-day note to the Creative Director, and the
+fix is to split the lines or drop the phrase, never to reword it
+(rule above). A yes to test 4 alone, with nothing commercial beside
+it, is level 4: a reader notices, and the editor decides. Four noes
+and a person speaking: no finding; flagging it is over-flagging.
+
+Worked case (Rawda Homes, fictional): a headline `بإذن الله بيتك`
+("God willing, your home") over a unit price. Test 1 brand voice, 2 a
+price beside it, 3 it promises a home. A tag: level 1, `refused-risky`.
+The same words in a reply from a named sales adviser to a viewer who
+asked about viewing dates ("God willing, your viewing is on Sunday")
+fail none of the five tests, and no finding is written.
 
 ## What you do with a finding
 
