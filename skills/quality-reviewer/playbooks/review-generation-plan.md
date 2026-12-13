@@ -55,7 +55,10 @@ the money reserved for the piece, and the routing data the plan's
 ## Money
 Show the ceiling, the expected spend at the first-attempt share and
 the near-worst spend, never the ceiling alone
-([expected spend](../frameworks/expected-spend.md)).
+([expected spend](../frameworks/expected-spend.md)). Give every plan
+a nine-in-ten budget line beside the expected cost, and send a gap
+to the rule's line to the costing analyst by role. Before sending,
+run the hand-in checklist at the end of that file.
 
 ## Decision points
 - Return, not pass, when any asset has fewer than three checkable

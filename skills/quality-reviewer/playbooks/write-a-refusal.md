@@ -34,7 +34,10 @@ and fall-backs; the attempt number; the money left.
    a reference, a setting, or the shot.
 4. State the attempt count and what follows a failure of the next one
    ("attempt 2 of 2; if refused, fall-back R3").
-5. For a plan, design or film return, number the items and give the
+5. Never promise a re-review round, a refund or a discount. Name the
+   fault and one change, and say a second round is a change order
+   ([owner terms](../owner-terms.md)).
+6. For a plan, design or film return, number the items and give the
    owner for each; keep the five parts for each.
 
 ## Decision points

@@ -54,5 +54,6 @@ honesty rule are in
 - Do not say a person listened. The words are "checked by automated
   readers": the read-back, the measures, the panel.
 - Do not accept "it was fine last time": a re-export gets a new
-  read-back of the changed range and the head and tail.
+  read-back of the changed range and the head and tail, and a
+  re-measure of loudness, true peak and length on the whole file.
 - Do not let the mixing agent's own read be the only read-back.

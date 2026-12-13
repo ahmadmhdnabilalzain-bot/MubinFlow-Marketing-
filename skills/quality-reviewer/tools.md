@@ -81,8 +81,10 @@ finds an idea; each finds one kind of fault.
 - **Loudness, true peak and clipping** by the ITU-R BS.1770 method
   [S3]. Broadcast practice is -23 LUFS integrated within 0.5 LU
   and -1 dBTP maximum in production, which may be lower for a
-  distribution system or lossy coding [S4]; each destination's figure is in the
-  delivery sheet and in platform-specs, not here.
+  distribution system or lossy coding [S4]. That is a broadcast
+  practice, not a platform figure: each destination's figure is on its
+  dated page, in the delivery sheet and in platform-specs, and the
+  dated page wins ([windows first](frameworks/accept-rows.md)).
 - **Timed transcript** of speech: the transcriber's reading, which can
   be wrong; a wrong word is first a question about the sound.
 - **Flash check**: three flashes in one second is the general limit
