@@ -60,7 +60,7 @@ directional. A subject test is not run: 150 addresses cannot show it
 
 ## What is refused, and what instead
 
-- The AED 700 list of 15,000 "Gulf brides": no consent. Instead a
+- The AED 700 list of 15,000 "UAE brides": no consent. Instead a
   tick box with wording on the fitting form, a QR on the garment bag,
   a bio link, a sign-up at the counter.
 - A Sunday broadcast to the 1,800 saved numbers, and no message to

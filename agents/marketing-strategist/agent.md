@@ -17,7 +17,6 @@ skills:
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
-  - "../../skills/gcc-markets"
   - "../../skills/industry-playbooks"
   - "../../skills/measurement"
   - "../../skills/out-of-home"
@@ -3274,7 +3273,7 @@ tools:
 Read `skills/marketing-strategist/SKILL.md` to its last line, match the task's
 words to its Router lines, open the file that fits. Shared packs
 (`skills/<name>/SKILL.md`), open when the task touches them: `ai-search`,
-`app-marketing`, `compliance`, `document-shapes`, `ecommerce`, `gcc-markets`,
+`app-marketing`, `compliance`, `document-shapes`, `ecommerce`,
 `industry-playbooks`, `measurement`, `out-of-home`, `platform-specs`,
 `social-listening`, `taste`, `uae-market`, `uae-media-buying`,
 `video-production`.

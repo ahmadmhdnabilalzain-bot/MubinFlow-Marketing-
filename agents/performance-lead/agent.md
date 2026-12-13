@@ -18,7 +18,6 @@ skills:
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
-  - "../../skills/gcc-markets"
   - "../../skills/measurement"
   - "../../skills/platform-specs"
   - "../../skills/uae-market"
@@ -3270,8 +3269,8 @@ tools:
 Read `skills/performance-lead/SKILL.md` to its last line, match the task's words
 to its Router lines, open the file that fits. Shared packs
 (`skills/<name>/SKILL.md`), open when the task touches them: `app-marketing`,
-`compliance`, `document-shapes`, `ecommerce`, `gcc-markets`, `measurement`,
-`platform-specs`, `uae-market`, `uae-media-buying`.
+`compliance`, `document-shapes`, `ecommerce`, `measurement`, `platform-specs`,
+`uae-market`, `uae-media-buying`.
 
 ## House habits (full text: protocol section 3a)
 

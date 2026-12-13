@@ -96,7 +96,7 @@ pack's reader rather than by the agent alone.
 - Write the first lines as a person would: a short personal line about
   the business, then the point; do not open with the list.
 - Do not schedule a reminder on Friday between about 12:30 and 14:00
-  Gulf time, the Friday prayer period, or at iftar in Ramadan
+  UAE time, the Friday prayer period, or at iftar in Ramadan
   [judgment].
 - Do not push for a decision on something the family or board must
   discuss; ask for the date they expect to discuss it, and record it.

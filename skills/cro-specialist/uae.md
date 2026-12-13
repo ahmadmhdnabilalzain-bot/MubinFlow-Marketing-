@@ -1,5 +1,9 @@
 # How the UAE changes conversion work
 
+Scope: the agency serves the UAE only. A task about another country
+is outside the agency's scope; say so in one line and pass it to the
+account manager.
+
 Verified: 2026-12-06.
 
 General market, culture and calendar facts live in the
@@ -31,7 +35,7 @@ specific to conversion craft.
   free-text fields [S51].
 - Fonts: choose an Arabic typeface that renders well at small sizes
   on Android; check line height and diacritics on the real devices.
-- Copy: Modern Standard Arabic suits the Gulf; Khaleeji touches suit
+- Copy: Modern Standard Arabic suits UAE readers; Khaleeji touches suit
   social proof and chat. Do not translate calls to action word for
   word; write them natively with the copywriter.
 

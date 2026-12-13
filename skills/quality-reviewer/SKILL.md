@@ -104,8 +104,10 @@ Playbooks, one per job:
 - [Review a plan](playbooks/review-generation-plan.md): read before money.
 - [Accept a picture](playbooks/accept-a-picture.md): read for a still.
 - [Accept a shot](playbooks/accept-a-shot.md): read for film.
-- [Voice, effects, music](playbooks/accept-voice-effects-music.md): sound.
-- [Design deliverable](playbooks/review-design-deliverable.md): layouts.
+- [Voice, effects, music](playbooks/accept-voice-effects-music.md): sound,
+  and the match test of a generated music bed before spend.
+- [Design deliverable](playbooks/review-design-deliverable.md): layouts,
+  print files and their ppi at final size.
 - [Audit a film](playbooks/audit-finished-film.md): read for a cut.
 - [Write a refusal](playbooks/write-a-refusal.md): read before any one.
 - [Bulk](playbooks/sample-in-bulk.md): read when many assets arrive.
@@ -147,7 +149,7 @@ Frameworks, by topic:
 - [Evidence](frameworks/evidence-and-sampling.md): read for samples,
   intervals and agreement.
 - [Words](frameworks/words-on-screen-and-captions.md): read for lettering,
-  captions and Arabic.
+  Arabic caption counts, fix order, end-card hold.
 - [Independence](frameworks/independence.md): read for never mending.
 - [Marks](frameworks/marks-through-the-chain.md): read for which marks
   survive each tool.
@@ -240,8 +242,7 @@ Load [taste](../taste/SKILL.md) for the studied library
 [social](../taste/library/social/index.md),
 [cards](../taste/library/cards/index.md),
 [profiles](../taste/library/profiles/index.md)), the defaults and the tells;
-never score work you
-made.
+never score work you made.
 
 Right first time (protocol 17): a refused paid attempt always names its
 cause, because the output is logged as waste with it. Work below the

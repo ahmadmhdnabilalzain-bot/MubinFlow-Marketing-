@@ -969,3 +969,26 @@
 - supports: UAE mobile numbers are dialled with an escape digit 0 nationally;
   callers from overseas do not dial the 0; the mobile range runs under 05X;
   this is a 2006 notice, later ranges not re-checked
+
+## S4201
+- title: Get opt-in for WhatsApp
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: opt-in required before messaging; must state the business name and
+  that the person agrees to hear from it; separate opt-in by category advised;
+  people can block or report; sustained low quality leads to rate limiting
+  (page cites the November 2024 policy update)
+
+## S4202
+- title: WhatsApp Business Platform policy and spam enforcement
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/policy-enforcement
+- published: 2026-05-21
+- retrieved: 2026-12-13
+- tier: P
+- supports: warning first; then 1 or 3 day blocks on template messages; then 5,
+  7 or 30 day blocks on all messages; account lock; permanent disablement;
+  excessive negative user feedback can limit or offboard a business

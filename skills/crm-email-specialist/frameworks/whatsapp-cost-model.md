@@ -75,8 +75,8 @@ the build sheet [S10]. The AED file itself was not re-opened on
 - A Messaging account without a payment method gets service messages
   delivered inside the free tier only; after that they stop
   delivering [S10]. Check the payment method on every client account.
-- Meta updated 40 rates on that date, in markets such as Kuwait and
-  Mexico; the pricing page does not list the UAE among them, and the
+- Meta updated 40 rates on that date, in some markets; the pricing page
+  does not list the UAE among them, and the
   1 January 2027 card repeats the UAE rates above [S10][S80]. Quote the
   card, not a remembered figure.
 

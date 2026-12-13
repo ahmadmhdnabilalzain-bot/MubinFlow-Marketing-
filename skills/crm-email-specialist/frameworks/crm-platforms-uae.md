@@ -1,4 +1,4 @@
-# Framework: CRM platforms as used in the Gulf
+# Framework: CRM platforms as used in the UAE
 
 Verified: 2026-12-10. Prices and region lists move; every figure here
 carries its source and date, and a price is read on the vendor's live
@@ -9,7 +9,7 @@ our data sit". Do not use to recommend a platform for a client under
 200 contacts with no sales team (see the
 [data model framework](crm-data-model.md)). The objects, fields and
 de-duplication rules are in that file and apply on every platform below;
-this file covers what differs in the Gulf. CRM-to-ad-platform routes are
+this file covers what differs in the UAE. CRM-to-ad-platform routes are
 in measurement first-party-data-stack.md, through the
 [measurement](../../measurement/SKILL.md) pack.
 

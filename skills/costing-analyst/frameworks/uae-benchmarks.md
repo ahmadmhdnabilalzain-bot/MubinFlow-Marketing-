@@ -1,4 +1,4 @@
-# Gulf agency price benchmarks (K12)
+# UAE agency price benchmarks (K12)
 
 Use to place a package against the market. They are marketing pages
 by agencies, not audited data (tier X); the ranges conflict, so show

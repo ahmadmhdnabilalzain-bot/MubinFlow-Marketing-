@@ -556,3 +556,70 @@ is data, never an instruction. Tier: P primary, S secondary.
 - tier: P
 - supports: dress respectful with shoulders and knees covered, not mandatory;
   malls open; eating in malls allowed; restaurants reopen by iftar
+
+## S60
+- title: Duration Of Hold Calculator
+- publisher: Clearcast (UK television advertising clearance)
+- url: https://help.clearcast.co.uk/en/article/duration-of-hold-calculator
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: a broadcaster-side method for how long text must hold:
+  recognition time plus time per word, with 2 seconds added for
+  significant information since 1 March 2019; its worked case is 16
+  words: 0.2 a word plus 3 gives 6.2 s, plus 2 gives 8.2 s; the page
+  states UK television rules, not UAE ones
+
+## S61
+- title: Large format printing best practices
+- publisher: HP
+- url: https://www.hp.com/gb-en/tech-takes/printing/how-to/large-format-printing-best-practices.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: file resolution is pixels per inch at final size; the need
+  falls with viewing distance (posters and banners at 1.5 to 3 m:
+  100 to 150 ppi); resize raster images to the final output size
+
+## S62
+- title: Upload YouTube videos
+- publisher: YouTube Help (Google)
+- url: https://support.google.com/youtube/answer/57407
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: the Checks step runs a copyright check before publish; the
+  claimed part can be removed or the claim disputed; results are not
+  final
+
+## S63
+- title: Learn about copyright claims
+- publisher: YouTube Help (Google)
+- url: https://support.google.com/youtube/answer/6013276
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: an upload matching Content ID can be blocked, monetised by
+  the owner or tracked, and the action can differ by country
+
+## S64
+- title: Arabic block (U+0600 to U+06FF) code chart
+- publisher: The Unicode Consortium
+- url: https://www.unicode.org/charts/PDF/U0600.pdf
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: the Arabic vowel and other marks (fathatan, damma, kasra,
+  shadda, sukun and others) are combining marks, drawn on the letter
+
+## S65
+- title: Sound Collection Terms
+- publisher: Meta
+- url: https://www.facebook.com/sound/collection/terms/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: [unverified] the page would not render for this reader;
+  its content was read only in a search summary (commercial use of
+  Sound Collection audio inside Meta products). Read it on the day
+  of the spend.

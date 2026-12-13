@@ -35,21 +35,16 @@ calendar; [seasonality planning](../frameworks/seasonality-planning.md).
    client has capacity, and the offer can win it. Aim for three to five
    owned moments a year; the rest get steady always-on work. Done when
    skipped moments are listed with a reason (the "will not do" list).
-4. **Add the Gulf layer if the client sells beyond the UAE.** Saudi
-   dates differ (Founding Day 22 February, National Day 23 September),
-   and Founding Day lands inside Ramadan 2027: plan the two as one
-   window ([gcc-markets](../../gcc-markets/SKILL.md), Saudi calendar).
-   Say which market each moment belongs to.
-5. **Split the year into phases and set the cash rhythm.** Prime,
+4. **Split the year into phases and set the cash rhythm.** Prime,
    peak, harvest, reset. Spend rises two to four weeks before a peak
    (search demand reacts in days, reach in weeks) and falls where
    capacity binds. Done when each month has a spend share, a message and
    a capacity note ([budget forecast](budget-forecast.md)).
-6. **For each owned moment, run the 360 sequence** (next section).
-7. **Add the year's test and review cadence.** One test per quarter
+5. **For each owned moment, run the 360 sequence** (next section).
+6. **Add the year's test and review cadence.** One test per quarter
    at least ([test and learn](../frameworks/test-and-learn.md)); the
    quarterly reset in [review and refresh](review-refresh.md).
-8. **Write one page**: the calendar strip, the owned moments, the
+7. **Write one page**: the calendar strip, the owned moments, the
    money by phase, the approvals strip, the will-not-do list.
 
 ## The 360 launch sequence

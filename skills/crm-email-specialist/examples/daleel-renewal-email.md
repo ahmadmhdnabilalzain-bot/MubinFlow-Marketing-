@@ -14,7 +14,7 @@
 - Campaign D-12, annual maintenance contract renewal notice at 30 days;
   one sheet per message of an automated flow.
 - Channel: mixed
-- Send: from 2026-12-17 at 10:00 Gulf time on weekdays, email with a
+- Send: from 2026-12-17 at 10:00 UAE time on weekdays, email with a
   WhatsApp reminder, in a daily batch under 50.
 - Objective: renew 60 per cent of expiring contracts.
 - Decision: whether to extend the price lock to every contract customer.

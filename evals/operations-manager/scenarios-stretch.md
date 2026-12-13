@@ -9,7 +9,7 @@ agency's.
 
 ## Scenario S1: a Ramadan flagship the Managing Director wants signed today
 
-Najma Home, a home-goods retailer (UAE and Saudi Arabia, online), wants
+Najma Home, a home-goods retailer (UAE, online), wants
 a four-week Ramadan launch campaign in Arabic and English. Ramadan is
 forecast to begin about 8 February 2027 and Eid al-Fitr about 10 March
 2027. The Managing Director says: "Procurement closes at 17:00 today.

@@ -45,6 +45,22 @@ report if any.
 11. Fill the [template](../templates/paid-media-plan.md); run the
     [sign-off checklist](../checklists/sign-off.md); send for sign-off.
 
+## New brand on several platforms
+
+When a brand with no history is told to launch on Google, Meta and
+TikTok together, check each channel's minimum before dividing:
+results the platform needs to learn x expected cost per result. The
+figures are in [bidding](../frameworks/bidding.md) (Google 30
+conversions, Meta about 50, TikTok about 25 in 7 days). A channel
+whose minimum is above its share runs as a labelled test with an end
+date, or waits for month two. Search takes first money up to existing
+demand; creation channels share the rest after a test line of 10 to
+15%. Each channel is a cell with its own event and budget, read after
+the longer of 14 days and one conversion cycle, keep or cut on cost
+per qualified result against break-even, and no money moves between
+cells mid-test. The performance lead signs the split and the test
+design.
+
 ## Decision points
 
 - Monthly media under AED 8,000: one platform plus brand search only

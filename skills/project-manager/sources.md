@@ -282,3 +282,50 @@
   incident response plan and team; a lifecycle of identify, protect,
   detect, respond and recover; used here for the order of containment,
   evidence and review, adapted to marketing faults
+
+## S33
+- title: DOE Earned Value Management System Implementation Guide (V2.0)
+- publisher: US Department of Energy
+- url: https://www.energy.gov/sites/prod/files/2016/08/f33/DOE%20EVMSIH%20V2%200_08302016_FINAL.pdf
+- published: 2016-08-30
+- retrieved: 2026-12-13
+- tier: P
+- supports: earned value must be objectively measured; 0/100, 50/50,
+  milestone weights and percent complete are techniques with exit
+  criteria; level of effort is not objective; schedule variance is
+  earned minus planned, cost variance is earned minus actual
+
+## S34
+- title: Little's Law as Viewed on Its 50th Anniversary
+- publisher: Operations Research (INFORMS), J. D. C. Little
+- url: https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf
+- published: 2011
+- retrieved: 2026-12-13
+- tier: P
+- supports: average items in the system equals average arrival rate
+  times average time in the system; holds for any queue discipline;
+  a stationary arrival process is not required; the proofs are over a
+  stated period with attention to items present at its start and end
+
+## S35
+- title: Psychological Safety and Learning Behavior in Work Teams
+- publisher: Administrative Science Quarterly, Amy Edmondson
+- url: https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Group_Performance/Edmondson%20Psychological%20safety.pdf
+- published: 1999-06
+- retrieved: 2026-12-13
+- tier: P
+- supports: team psychological safety defined as a shared belief that
+  the team is safe for interpersonal risk taking; associated with
+  learning behaviour and team performance
+
+## S36
+- title: Model Services Contract guidance for buyers, v2.2(A)
+- publisher: UK Government (Crown Commercial Service and Cabinet Office)
+- url: https://assets.publishing.service.gov.uk/media/68af2474960e2d135b4c8eb2/Buyer_Guidance_-_MSC_v2.2A_2025.pdf
+- published: 2025-09
+- retrieved: 2026-12-13
+- tier: P
+- supports: a published change control pattern: a change request states
+  the change, its cost and target date; an impact assessment follows
+  (technical, service, charges, resources, cost of not changing, plan);
+  the supplier implements a change only once the buyer authorises it

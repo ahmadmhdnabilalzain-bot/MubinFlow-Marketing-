@@ -5,6 +5,15 @@ campaign, or the Performance Marketing Lead asks for an audit.
 Output: `cro-audit` ([template](../templates/cro-audit.md)).
 Effort: 3 to 6 hours for one page, 1 to 2 days for a funnel.
 
+Decision rule: a finding stands only with evidence quoted by place and
+date: client data, a recording, a survey answer, a transcript or a
+test. Without that it goes in a separate hypotheses list. "Why no
+conversions" is answered in this order: counting (step 2), the funnel
+(step 3), the six lenses (step 4), then [user research](user-research.md)
+for why; the claims check ([claims](../frameworks/claims-cross-check.md))
+belongs to the trust and value lenses. Never name a cause from the
+page alone.
+
 ## Inputs
 
 - `marketing-strategy` (offer, audience, KPIs), the latest
@@ -42,7 +51,9 @@ Effort: 3 to 6 hours for one page, 1 to 2 days for a funnel.
    reads, survey themes ([user research](user-research.md)). Done
    when each top finding has a grade A or B evidence line, or is
    labelled a hypothesis.
-6. Run the UAE and bilingual checks ([uae.md](../uae.md)).
+6. Run the claims check on the page, its form, footer, ad and other
+   language ([claims](../frameworks/claims-cross-check.md)), then the
+   UAE and bilingual checks ([uae.md](../uae.md)).
 7. Write findings, each: problem, evidence, grade, recommendation,
    impact/confidence/cost, owner.
 8. Rank and plan ([hypotheses and backlog](hypotheses-and-backlog.md)):

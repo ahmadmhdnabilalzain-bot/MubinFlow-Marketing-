@@ -33,10 +33,44 @@ record for music.
    layers where the plan lists layers is `LAYER-MISSING`.
 6. **Music**: tempo and mood as the plan says; a loop joins cleanly;
    the licence is recorded; no lyric where none was asked
-   (`music-mood-and-tempo`).
+   (`music-mood-and-tempo`). A bed that paid media will carry also
+   passes the pre-spend match test below.
 7. **Decide and write**; a refusal names the cause and one change
    (a different read of the script, a model change for the whole
    track, a shorter script).
+
+## Pre-spend test of a generated music bed
+
+Use when a bed made by a generator will sit under a piece that money
+is about to promote. A generated bed can still match a catalogue
+recording and be claimed, muted or blocked, and the platform that
+claims it is the one that carries the spend. The test costs a day, not
+the budget. Do it on the exact export.
+
+1. **Papers.** The generator's terms for commercial and advertising
+   use, with date and plan, are on file; the prompt named no artist,
+   song or lyric, and no reference audio was supplied [judgment]. Missing
+   papers stop the spend; no test replaces them.
+2. **Match test on the platform that will carry it.**
+   - YouTube: upload the export unlisted or private with Checks on;
+     the Copyright check searches for copyrighted content and shows
+     what is claimed [S62]. A match under Content ID can block, monetise
+     for the owner or track, by country [S63].
+   - Meta: a pre-publish match test this pack has read does not
+     exist [unverified]. Use a track from the platform's own licensed
+     sound library for ads where the brief allows, read its terms on the
+     day of the spend [S65], or post the export as a non-promoted
+     test post and watch the audio status before boosting [judgment].
+3. **Read the result as dated, not final.** "No match found on
+   (date)" is a pass for that day; results can change later [S62]. Any
+   claim, mute or block is a refusal with one change: replace the bed,
+   not "dispute and wait".
+4. **Order and time.** Papers first (nothing to spend), the match
+   test next, the spend last; allow one working day between the test
+   and the first spend, and re-test if the file changes by one frame of
+   audio.
+5. **Write** the platform, the date and time, the result, and the file
+   name tested. Done when the line is in the review.
 
 ## Decision points
 - A voice track is one step: one voice, one model, one read; a

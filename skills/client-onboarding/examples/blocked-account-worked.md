@@ -1,6 +1,6 @@
 # Example: Barari Fitness Studios, blocked account (fictional)
 
-Thursday 17 December 2026, 17:10 Gulf time. Barari Fitness Studios,
+Thursday 17 December 2026, 17:10 UAE time. Barari Fitness Studios,
 five studios in Abu Dhabi and Al Ain, AED 48,000 a month on Meta and
 Snapchat, lead goal: free trial sign-ups. The ad account is disabled
 for a payment failure and the page is restricted. The owner, Maryam,

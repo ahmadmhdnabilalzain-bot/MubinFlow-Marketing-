@@ -32,8 +32,8 @@ the client entered); the open slots.
 
 ## Decision points
 
-- A moment for another country (a Gulf national day) is a care for
-  a client with audiences there; for others "no relevance".
+- A moment for another country is outside scope: write "outside
+  scope" and pass it to the Account Manager.
 - A Western retail day (a romantic day, a spooky night) is for
   the expatriate and retail audience; check fit before use.
 - A date inside the 3-day slack: keep content flexible.

@@ -24,7 +24,7 @@ The block below is the whole structure; an example repeats its headings.
 ## Campaign
 - Campaign id and name.
 - Channel: one word from email, WhatsApp, SMS, mixed.
-- Send: date and time (YYYY-MM-DD HH:MM Gulf time) and any batching.
+- Send: date and time (YYYY-MM-DD HH:MM UAE time) and any batching.
 - Objective: one measurable outcome.
 - Decision: what the result feeds.
 - Funnel: the conversion arithmetic behind the objective.

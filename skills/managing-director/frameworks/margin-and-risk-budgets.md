@@ -1,0 +1,69 @@
+# Margin from conflicting records, and risk money under a hard budget
+
+Verified: 2026-12-13
+
+Use when two records of the same work disagree, or when more
+mitigations are wanted than the budget pays for. When you need X, read
+from: margin from conflicting time records, section 1; a risk portfolio
+under a budget, section 2.
+
+## 1. Margin when the time records disagree
+
+Typical sources for one account and one month: the timesheet (hours
+worked), the project tool (hours booked to tasks), payroll (cost per
+hour) and the AI usage bill. Delivery margin is fees minus the cost of
+the people and agents who worked on the account, over fees
+([agency economics](agency-economics.md)).
+
+1. Cost the work from the record nearest to the hours actually worked:
+   the timesheet. The project tool shows scoped work only; the gap is
+   unscoped work or booking errors, not a saving.
+2. Compute both margins and show them side by side: timesheet hours and
+   project-tool hours, each x blended hourly cost, plus the AI bill.
+3. Report the lower margin as the figure and the higher as the best
+   case. Mark it "provisional" while the gap is over 20% of timesheet
+   hours [judgment].
+4. Name the owner who reconciles (the Operations Manager), the record
+   that will hold the answer, and the date. Ask first whether the data is
+   right (cut-off, wrong client, missing bookings) before looking at
+   price, scope or quality.
+5. Change nothing in price or scope on one month. Act when the margin is
+   red on the account two months running.
+
+Worked case (fictional): Al Rawda, fees AED 42,000; timesheet 140 h,
+project tool 105 h, AED 120 an hour, AI bill AED 3,100. Timesheet:
+16,800 + 3,100 = 19,900, margin 52.6%. Project tool: 12,600 + 3,100 =
+15,700, margin 62.6%. Report 52.6% provisional (35 hours, 25% of
+timesheet hours, unreconciled); best case 62.6%. Next step: Operations
+reconciles the 35 hours by Thursday, in the account's time export; any
+unscoped work goes to the Account Manager for a change order.
+
+## 2. A risk portfolio under a hard budget
+
+1. List each risk with a probability for the year and an impact in AED.
+   Expected loss = probability x impact. Mark inputs as estimates.
+2. For each mitigation write its cost and how much of the expected loss
+   it removes (effect, as a share).
+3. Value = expected loss x effect. Rank by value per AED of cost.
+4. Take first what law or the owner's rules force (data protection,
+   licences, anything that stops the agency trading). These are not
+   ranked; they are bought.
+5. Fill the rest of the budget down the ranking. Do not part-fund a
+   mitigation that works only whole. Leave a reserve of 10% for the
+   unexpected [judgment].
+6. Show what is left unmitigated and who accepts it: the owner.
+
+Worked case (fictional, AED 60,000): five risks, six mitigations.
+Data breach (forced): cost 12,000, taken. Platform ban: loss 150,000 at
+20% = 30,000 expected; backup account steps cost 9,000, effect 60%:
+value 18,000, ratio 2.0. Key person leaves: loss 120,000 at 25% =
+30,000; cover plan 20,000, effect 50%: value 15,000, ratio 0.75.
+Concentration: loss 200,000 at 10% = 20,000; reduction plan 18,000,
+effect 40%: value 8,000, ratio 0.44. Taken: 12,000 + 9,000 + 20,000 =
+41,000, leaving 19,000; after the 6,000 reserve 13,000 remains, short
+of the 18,000 for concentration. It is left unfunded and the owner
+accepts it in writing, with a review in six months. Next step: owner signs the
+accepted-risk line by the end of the month.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.

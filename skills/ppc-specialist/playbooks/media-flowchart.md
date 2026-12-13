@@ -32,7 +32,7 @@ Rows are weeks, grouped by market, then platform. Columns:
   and by when. A planning range from the client's history is allowed;
   from memory is not.
 - Weekdays follow the market: Friday and Saturday weight for leisure
-  in the UAE; a Saudi week from Sunday ([uae](../uae.md)).
+  in the UAE ([uae](../uae.md)).
 - Totals tie: the weeks sum to the phases, the phases to the budget,
   the reserve once ([pause and start](../frameworks/pause-and-start.md)).
 - Spend by day is shaped to the demand days, not flat and not peaking

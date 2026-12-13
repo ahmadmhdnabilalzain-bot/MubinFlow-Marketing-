@@ -73,8 +73,8 @@ decides on 21 October 2027.
 
 - **Control from far away.** A neighbouring emirate with a high
   correlation is the trap: commuters move across the line, so ads in
-  one leak into the other. Use other GCC countries as the donor pool
-  for a UAE test.
+  one leak into the other. Choose emirates that do not share
+  commuters, or switch to an audience holdout when none qualifies.
 - **Fit before spend, judge on held-out weeks**, never on the fit
   period.
 - **Name the shocks.** Exclude promotional festival weeks from the fit

@@ -88,7 +88,7 @@ in paid campaigns.
 
 - Breakdowns: read by emirate (Dubai, Abu Dhabi, Sharjah, Northern
   Emirates) and by hour of day in the account's time zone, which should
-  be Gulf time. Working week is Monday to Friday with Saturday and
+  be UAE time. Working week is Monday to Friday with Saturday and
   Sunday as the weekend for most firms, while Meta's budget week runs
   Sunday to Saturday [S152][judgment]. Expect weekend evening peaks for
   retail and food; B2B leads fall at weekends.

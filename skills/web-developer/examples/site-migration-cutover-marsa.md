@@ -30,7 +30,7 @@ traffic or links: protected. Map: 1,240 rows, 1,180 by rule, 60 by
 exception, 31 retired (404). Staging crawl of the old list: 1,209 of
 1,209 live rows reach a 200 after one hop. Pass.
 
-**Dates.** Tuesday, 05:00 to 07:00 Gulf time; ads frozen from Monday
+**Dates.** Tuesday, 05:00 to 07:00 UAE time; ads frozen from Monday
 18:00.
 
 | Time | Step |

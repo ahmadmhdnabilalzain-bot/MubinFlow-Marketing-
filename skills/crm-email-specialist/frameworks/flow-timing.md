@@ -23,7 +23,7 @@ client's timings.
 ## Rules
 
 - Delay in hours inside the first day, days after.
-- Quiet hours: no email sends 21:00 to 08:00 Gulf time [judgment].
+- Quiet hours: no email sends 21:00 to 08:00 UAE time [judgment].
   In Ramadan the email window moves to after iftar, 20:30 to 22:30,
   for that programme [judgment]; nothing is sent after 22:30.
   Promotional SMS and WhatsApp go only between 09:00 and 18:00 as the

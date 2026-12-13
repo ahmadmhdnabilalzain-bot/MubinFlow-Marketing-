@@ -1,9 +1,11 @@
-# Gulf payments, shipping and currency
+# UAE payments, shipping and currency
 
 Use when configuring checkout for a UAE store, adding pay later,
-cash on delivery or couriers, or selling in more than one Gulf
-currency. Store strategy sits in the [ecommerce](../../ecommerce/SKILL.md)
-pack; this file is the configuration view.
+cash on delivery or couriers.
+Another country's market is outside the agency's scope: pass it to the
+account manager. Store strategy sits in the
+[ecommerce](../../ecommerce/SKILL.md) pack; this file is the
+configuration view.
 
 Verified: 2026-12-06
 
@@ -24,7 +26,7 @@ WhatsApp confirmation and a basket cap, and show VAT-inclusive AED.
   [S90]
 - **Pay later**: Tabby (regulated by the UAE Central Bank; four
   interest-free payments or monthly plans up to 12) [S92] and Tamara
-  (available in the UAE and KSA; plugins listed for Shopify and
+  (available in the UAE; plugins listed for Shopify and
   WooCommerce; up to four instalments) [S93]. Show the instalment on the
   product page as well as checkout; shoppers decide there. [judgment]
 - **Cash on delivery (COD)**: Shopify: manual payment method, orders
@@ -73,9 +75,8 @@ Rimal Roastery has COD at 28% of orders with high returns. Controls:
 
 ## Currency and language
 
-- Default AED. Multi-currency only when a real second market exists
-  (for example SAR), because rounding, refunds and tax rules add work.
-  [judgment]
+- Price in AED. A second currency is outside the agency's scope: pass
+  the request to the account manager. [judgment]
 - Shopify Markets covers local-currency pricing and translations. [S82]
   Whether themes support right-to-left was not confirmed on the pages
   read; test the theme with Arabic. [unverified]

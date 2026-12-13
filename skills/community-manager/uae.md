@@ -1,4 +1,4 @@
-# The UAE and GCC: what changes in this craft
+# The UAE: what changes in this craft
 
 Verified: 2026-12-06
 

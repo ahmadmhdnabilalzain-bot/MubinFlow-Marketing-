@@ -52,6 +52,32 @@ pictures the signed `generation-plan` with its attempt reviews.
    ([design template](../templates/review-design-deliverable.md)):
    verdict `pass`, `return` or `hold`, with the fix list by export.
 
+## A print file: effective resolution and the margin
+
+Pixels per inch at final size is pixels along an edge divided by
+inches along the same edge, and the need falls as the viewing distance
+grows (posters and banners viewed from 1.5 to 3 m: 100 to 150 ppi) [S61].
+The printer's stated minimum governs; the table is for when none is
+given. Check:
+
+1. Final size including bleed, in inches (mm / 25.4). Done when written.
+2. Effective ppi = placed pixels / those inches, after every scale and
+   crop in the layout, not the figure in the file's own properties.
+3. Needed pixels = inches x the printer's minimum. Add a margin of at
+   least 20 per cent on the minimum, so a crop, a bleed extension or a
+   last scale-up cannot drop the file below it [judgment].
+4. Logo, type and Arabic lettering in vector; only photographs are
+   raster.
+5. If the source is too small, say so before any tool enlarges it; the
+   fix is a larger source, not an upscale.
+
+Worked case (invented): a 3 m wall banner built from a 2,400 px image,
+printer minimum 100 ppi. 3 m is 118.1 in, so 2,400 / 118.1 is about 20 ppi.
+At the minimum it needs 11,811 px; with the 20 per cent margin, 14,173
+px (120 ppi). Verdict: return, one change, rebuild from the original
+photograph; the designer owns it, and the reviewer re-reads the export
+on the next working day.
+
 ## Decision points
 - A layout that meets every measure and has no focus: return with
   the hierarchy named ("three things equal in weight; the price must

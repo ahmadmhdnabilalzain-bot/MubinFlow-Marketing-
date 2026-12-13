@@ -92,12 +92,16 @@ sign-off says accepted or declined, with the failed check named.
 
 ## Router
 
-Route by task first: new client, read confirm-resources then
-capacity-planning step 7; scope change, read scope-and-change-orders;
-client leaving, read client-offboarding; money, read agency-financials;
-filing dates, read corporate-admin-calendar. Data, contract, freelancer
-or tool: read uae.md first, then vendors or tool governance. Buyer
-security form: read client assurance.
+Route by task first: "switch tool", "contract renews", "notice period",
+"keeps our archive": read tool-selection, the notice and records parts;
+"left without handover", "only admin gone", "locked out of the client's
+account": read access-management, urgent recovery, then incident-response;
+new client, read confirm-resources then capacity-planning step 7;
+scope change, read scope-and-change-orders; client leaving, read
+client-offboarding; money, read agency-financials; filing dates, read
+corporate-admin-calendar. Data, contract, freelancer or tool: read
+uae.md first, then vendors or tool governance. Buyer security form:
+read client assurance.
 
 - [Operations review](playbooks/ops-review.md): read to build the review.
 - [Bottleneck](playbooks/bottleneck.md): read when work is late.
@@ -138,8 +142,10 @@ security form: read client assurance.
 - [Flow metrics](frameworks/flow-metrics.md): read to compute lead time, yield.
 - [Utilisation](frameworks/utilisation-queues.md): read for spare capacity.
 - [Constraints](frameworks/theory-of-constraints.md): read to pick a fix.
-- [Access](frameworks/access-management.md): read for joiners and leavers.
-- [Tool selection](frameworks/tool-selection.md): read for renewals.
+- [Access](frameworks/access-management.md): read for joiners, leavers
+  and a sole admin who left.
+- [Tool selection](frameworks/tool-selection.md): read for renewals,
+  missed notice dates and tools that hold records.
 - [Continuity](frameworks/business-continuity.md): read for backups, recovery.
 - [Ad account risk](frameworks/ad-account-risk.md): read to prevent a ban.
 - [Resource models](frameworks/resource-models.md): read to place work.

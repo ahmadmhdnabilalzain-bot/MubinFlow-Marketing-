@@ -27,10 +27,10 @@ and payment decisions.
    store details are correct.
 2. **Taxes.** Set "Prices entered with tax" and "Display prices in the
    shop" consistently for the client's registration status (see
-   [Gulf commerce](../frameworks/gulf-commerce.md)). [S87]
+   [UAE commerce](../frameworks/gulf-commerce.md)). [S87]
    Done when product, cart and checkout agree.
 3. **Payments.** Gateway plugin from a vetted provider with UAE
-   support ([Gulf commerce](../frameworks/gulf-commerce.md)); Cash on
+   support ([UAE commerce](../frameworks/gulf-commerce.md)); Cash on
    Delivery under offline payments, limited to chosen shipping
    methods; COD orders stay Processing until paid. [S88]
 4. **Shipping.** Zones by emirate, rates or carrier plugin; delivery

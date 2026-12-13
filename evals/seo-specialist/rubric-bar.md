@@ -100,22 +100,6 @@ scenario scores 0 and the mean is at least 2.5. Scenario numbers match
   dossier; tool data labelled estimate; crawler exports from a person.
   `playbooks/competitive-gap-analysis.md`.
 
-## Scenario 30: three branches and a Saudi plan
-
-- 0: clones the page and adds `ar-SA` hreflang to a folder that does
-  not exist.
-- 1: says build a Saudi site.
-- 2: one page per branch with unique content.
-- 3 senior tells: clone pages are doorway pages; unique half of each
-  page (doctors, parking, hours, photos), Dr Reem signs claims; one
-  profile per staffed location under a group owner; holiday hours;
-  per-branch review asks without gating; master list; Saudi only after a
-  business reason (prices, delivery, licence); one domain with folders,
-  language-only hreflang until pages differ; Saudi keyword research from
-  Saudi sources; rules outside the UAE routed to counsel.
-  `playbooks/local-seo-multi-location.md`,
-  `frameworks/gcc-multi-country-seo.md`.
-
 ## Scenario 31: the app and the web
 
 - 0: promises to rank the app.

@@ -1,4 +1,4 @@
-# The UAE and GCC: what changes in this craft
+# The UAE: what changes in this craft
 
 Verified: 2026-12-06
 
@@ -282,8 +282,7 @@ counsel before acting.
 - Alcohol, gambling, pork, astrology and unlicensed finance content
   must not appear in client posts. [S108]
 
-## Another Gulf market
+## Another country
 
-When a post or creator runs in another Gulf market, load
-[gcc-markets](../gcc-markets/SKILL.md) for that market's platform mix and
-creator-permit rules.
+The agency serves the UAE only. A post, creator or plan for another
+country is outside scope: say so and pass it to the Account Manager.

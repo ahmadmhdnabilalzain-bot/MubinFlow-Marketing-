@@ -47,7 +47,7 @@ transliterate by guess). Rivals named by the client: two named clinics (the
 client supplies the names; invent none). Category terms: English "dermatologist
 Dubai", "laser hair removal Jumeirah"; Arabic equivalents put through the
 arabic-editor and the gulf-reader's attested-usage check
-(`../../gulf-reader/frameworks/attested-usage.md`) before the run, since Gulf
+(`../../gulf-reader/frameworks/attested-usage.md`) before the run, since UAE
 users also search in transliterated Arabic and mixed script [judgment]. Done
 when each term has a language tag and an attested-usage sheet.
 

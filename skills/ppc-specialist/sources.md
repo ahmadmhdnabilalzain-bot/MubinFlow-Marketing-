@@ -1876,3 +1876,72 @@
 - tier: P
 - supports: click-through window set from 1 to 30, 60 or 90 days by conversion
   source; 7 days or more recommended
+
+## S4101
+- title: Trademarks
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6118
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: trademark must be used in the ad to be restricted; keywords and
+  second-level domain of the display URL not restricted; direct-competitor
+  and misleading use restricted; reseller and informational landing pages not
+  restricted if clear and showing how to buy; complaints per URL and
+  country; restriction applies by second-level domain; 7-day warning before
+  suspension
+
+## S4102
+- title: Intellectual property policies (trademark policy)
+- publisher: Microsoft Advertising
+- url: https://about.ads.microsoft.com/en-us/policies/intellectual-property-policies
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: fair use in ad text for resellers, information sites and
+  dictionary use; comparative advertising permitted with substantiation;
+  owner contacts advertiser first, then concern form; restricted terms;
+  counterfeit wording; page rendered in a browser because it loads by script
+
+## S4103
+- title: Destination requirements
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6368661
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: disapprovals for destination not working (HTTP error for AdsBot),
+  mismatch (display domain, redirect to another domain, tracking template
+  to different content) and not crawlable
+
+## S4104
+- title: About policy enforcement and how ads are reviewed
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/7187501
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: a disapproved ad cannot run until fixed and reviewed; egregious
+  violations suspend at once; other suspensions follow a warning at least
+  7 days before
+
+## S4105
+- title: About seasonality adjustments
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10369906
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: use only for major conversion-rate changes; suited to events of
+  1 to 7 days, weaker past 14; Target CPA and Target ROAS Search, Shopping,
+  Demand Gen and Display; no negative adjustment needed after the event
+
+## S4106
+- title: Offline conversion imports FAQs
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10029210
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: GCLID kept 90 days; conversions with personal data for enhanced
+  conversions no older than 63 days

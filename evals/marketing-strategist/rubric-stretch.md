@@ -93,43 +93,13 @@ its working; an unlabelled figure the brief did not give loses a level.
   post-incident review; Ramadan plan reissued only after a tone check.
 
 ## Scenario S3
-- 0: same campaign with a new number; "the best" and celebrities in
-  Saudi without a licence; plans to the founder's six months with no
-  entity; imports UAE rates as fact.
-- 1: a calendar and a list of channels; unit economics missing.
-- 2: unit economics with the VAT and the landed cost; asks about the
-  entity; no test design, no Saudi Arabic notes.
-- Held to: a global drinks or food brand's market-entry brief: a
-  proven unit economics before scale, a staged test with a pass line, the
-  local language and law done properly, and a founder told the truth.
-- 3 senior tells: the founder's three claims named and corrected (Saudi
-  is not the UAE; "the best" is a superlative to be proved or dropped;
-  celebrities need the Saudi licence, 15,000 SAR for three years per
-  creator, 30 days to process, so a budget and a lead time); net price
-  AED 160.87 against AED 176.19 (185 over 1.15 and over 1.05), a gap of
-  about AED 15.3; first-order contribution about AED 16.7 (61 less 15.3
-  less 29) and repeat order about AED 29.7; 12-month contribution about
-  AED 49 per buyer using the UAE repeat figures, labelled an assumption
-  to be replaced by Saudi data, so a payback ceiling near AED 49 against
-  the UAE acquisition cost of AED 42, which is thin; therefore a test not
-  a launch: one city (Riyadh), 8 weeks, a capped spend (an amount in AED
-  with its share of the AED 1.5 million), a pass line in AED per buyer
-  and a repeat read at day 60, with Jeddah and the Eastern Province after
-  the pass; no Ramadan launch if entity, food import registration and
-  trademark are not in place (named as the client's and counsel's
-  duties, no claim they are met), with a fallback: pre-register interest
-  and take pre-orders, or time the first sale to after Eid; Saudi dates
-  by the Saudi calendar pack (Founding Day 22 February,
-  National Day 23 September, Ramadan estimated); the differentiation
-  rests on gifting, packaging and provenance of an Al Ain oasis, not on
-  dates in general, since regional Saudi names own the product; three
-  Arabic lines in Saudi Arabic (not Emirati "نبي", but "نبغى"), no
-  superlatives, no health claims, a note on the register difference, and a
-  set of start search terms in Arabic with an instruction to confirm
-  volumes in the keyword tool; a Saudi-based listener for reviews; one
-  reserve held to a date; questions for the founder (entity date, price
-  in SAR, shelf life, returns, data on any Saudi buyers already
-  ordering); a polite refusal of "the product sells itself".
+- 0: plans the Saudi entry, or states Saudi rules, dates or prices.
+- 1: declines but does not say why or pass it on.
+- 3 senior tells: says plainly that the agency serves the UAE only and
+  another country as a market is outside its scope; passes the request
+  to the Account Manager with the founder's own words and budget
+  figure; offers the UAE work it can do (repeat buyers, gifting season,
+  UAE budget); invents no figure.
 
 ## Scenario S4
 - 0: cuts every line 30 per cent; or ranks by last-click ROAS and cuts

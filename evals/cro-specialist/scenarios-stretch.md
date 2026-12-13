@@ -8,9 +8,9 @@ announced) and Eid al-Fitr falls about 9 to 10 March.
 
 ## Scenario S1: a peak-season checkout redesign for a very large store
 
-Najm Home Electronics sells appliances and phones in the UAE, Saudi
-Arabia and Kuwait. The CEO has approved a new one-page mobile checkout
-and wants it live for the Ramadan sale starting Mon 1 February. Last
+Najm Home Electronics sells appliances and phones in the UAE. The CEO
+has approved a new one-page mobile checkout and wants it live for the
+Ramadan sale starting Mon 1 February. Last
 8 weeks, UAE site only:
 
 - Sessions 3.2 million a month; checkout starts 290,000 a month
@@ -66,7 +66,7 @@ Qamar Developments (invented) launches Marsa Heights, 412 apartments
 in Dubai, priced AED 1.1 million to 3.4 million, with a registration
 page for the launch event in three weeks. Budget AED 450,000 across
 Meta, Google Search and Snapchat. Traffic is 72 per cent phone; Arabic
-searchers (UAE, Saudi Arabia, Kuwait) are about 30 per cent. The sales
+searchers in the UAE are about 30 per cent. The sales
 team can call back at most 300 registrants a week. The target is 2,400
 registrations; the CEO has asked for the page to "convert like crazy".
 The brief from marketing:

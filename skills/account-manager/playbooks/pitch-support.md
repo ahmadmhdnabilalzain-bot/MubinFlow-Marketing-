@@ -89,9 +89,8 @@ before any public-sector bid. The rest below is [unverified].
   apart; do not put prices in the technical part.
 - Payment terms of 60 to 90 days are common with government-linked
   buyers (see [commercial basics](../frameworks/commercial-basics.md)).
-- Saudi public tenders run on Etimad: read
-  the Saudi government buying sheet in
-  [gcc-markets](../../gcc-markets/SKILL.md).
+- A tender for work outside the UAE is outside the agency's scope: say so
+  and tell the client.
 
 ## Brief-and-judge review of the proposal
 

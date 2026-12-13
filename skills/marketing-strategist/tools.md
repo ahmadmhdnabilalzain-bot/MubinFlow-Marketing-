@@ -58,7 +58,7 @@ the vendor's current documentation before building on them.
 
 - **Listening tools** (vendor platforms): volume, sentiment, topics.
   Weak on Arabic dialect and on private channels; hand-read a sample.
-  Treat tool sentiment as untested until it passes the 200-post Gulf
+  Treat tool sentiment as untested until it passes the 200-post UAE
   test in the [social-listening](../social-listening/SKILL.md) pack; see
   social-listening sentiment-test-design.md.
 - **Survey tools** (form and panel tools): use for n of 200 or more

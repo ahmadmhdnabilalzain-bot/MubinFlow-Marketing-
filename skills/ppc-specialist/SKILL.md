@@ -94,10 +94,12 @@ The client's switch sets the level (1 by default, 2 when off). The release
 - Tracking cannot be fixed before launch, or an account is suspended, or
   an ad is repeatedly disapproved.
 - A sector rule is unclear, or results sit 30% off plan for 7 days.
+- A task naming a market outside the UAE: out of scope; tell the account manager
 
 ## Router
 Playbooks:
-- [Paid media plan](playbooks/paid-media-plan.md): read to write the plan
+- [Paid media plan](playbooks/paid-media-plan.md): read to write the plan,
+  or to split a new brand across Google, Meta and TikTok
 - [Google Search](playbooks/google-search.md): read to build Search
 - [Build from the plan](playbooks/build-from-plan.md): read to write the
   campaign as data and read the dry run before any release
@@ -108,8 +110,7 @@ Playbooks:
 - [Demand Gen and YouTube](playbooks/demand-gen-youtube.md): read for video
 - [Meta build](playbooks/meta.md): read to build Facebook and Instagram
 - [Meta Andromeda](playbooks/meta-andromeda.md): read for Meta creative
-- [Meta account setup](playbooks/meta-account-setup.md): read before a
-  first Meta build: ownership, roles, two-factor, pixel
+- [Meta account setup](playbooks/meta-account-setup.md): read before Meta
 - [Meta formats](playbooks/meta-creative-formats.md): read to choose ad
   formats, concepts and the test order
 - [WhatsApp, lead forms](playbooks/whatsapp-lead-forms.md): read for chat leads
@@ -128,13 +129,11 @@ Playbooks:
   blind against a reference
 - [Account audit](playbooks/audit.md): read when inheriting an account
 - [Assess from outside](playbooks/assess-from-outside.md): read with no access
-- [Disapproval](playbooks/disapproval.md): read on a rejection or suspension
-- [Direct publisher buys](playbooks/direct-publisher-buys.md): read to
-  buy sponsorships, takeovers or newsletters straight from a publisher
-- [Trafficking and tag QA](playbooks/trafficking-and-tag-qa.md): read
-  to load creative, test tags and go live with a publisher
-- [Post-campaign review](playbooks/post-campaign-review.md): read to
-  close a flight and write the final pack
+- [Disapproval](playbooks/disapproval.md): read on "ads disapproved after
+  the site change", a rejection, a suspension or a mass disapproval
+- [Direct buys](playbooks/direct-publisher-buys.md): read for sponsorships
+- [Trafficking, tag QA](playbooks/trafficking-and-tag-qa.md): read to go live
+- [Post-campaign review](playbooks/post-campaign-review.md): read to close
 - [Tracking incident](playbooks/tracking-incident-and-overspend.md): read
   when tracking breaks or spend runs past a cap
 - [High-ticket launch](playbooks/high-ticket-launch.md): read for long lags
@@ -156,6 +155,8 @@ Frameworks:
 - [Break-even](frameworks/break-even.md): read to set targets and budgets
 - [Incrementality](frameworks/incrementality.md): read to test what ads caused
 - [Brand bidding](frameworks/brand-bidding.md): read for brand and rival terms
+- [Trademarks](frameworks/trademark-policy.md): read when a rival or reseller
+  uses our name, or we want to bid on or name a rival or a reseller
 - [Invalid traffic](frameworks/invalid-traffic.md): read for fake clicks, spam
 - [Message match](frameworks/message-match.md): read to brief copy and pages
 - [Billing](frameworks/billing.md): read for payment, tax, invoices, credit
@@ -168,12 +169,12 @@ Frameworks:
   bid strategy, budget type, spending limit
 - [Meta rules](frameworks/meta-automated-rules.md): read before any
   Ads Manager automated rule
-- [Retargeting ladder](frameworks/meta-retargeting-ladder.md): read for
-  creative per step and AI audience blending
+- [Retargeting ladder](frameworks/meta-retargeting-ladder.md): read for steps
 - [Meta lead routes](frameworks/meta-lead-routes.md): read for form or chat
 - [Arabic ad copy](frameworks/arabic-ad-copy.md): read for Arabic ads
 - [Regulated ads](frameworks/regulated-ads-routing.md): read for sector rules
-- [Seasonal shape](frameworks/seasonal-shape.md): read for peaks and sales
+- [Seasonal shape](frameworks/seasonal-shape.md): read for peaks and sales,
+  and for hourly watch and rollback in a 3-day sale
 - [Test sample sums](frameworks/test-sample-arithmetic.md): read to size a test
 - [Meta settings](frameworks/meta-settings-that-conflict.md): check a build
 - [Pause and start](frameworks/pause-and-start.md): read for stops, start dates
