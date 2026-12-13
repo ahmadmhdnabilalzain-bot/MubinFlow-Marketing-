@@ -102,6 +102,29 @@ the finest stroke is 0.9 mm, under 1.3 mm. Fix: the heavier cut
 with its finest stroke at 2.2 per cent (1.3 / 60 x 100), or a
 simplified mark. The banner keeps the original.
 
+## When two documents give different limits
+
+A supplier's spec sheet and the signed brand guideline can give
+different minimum sizes for the same mark [judgment].
+
+1. **Name the conflict in one line:** document, clause and figure for
+   each ("spec sheet, clause 4, 12 mm; guideline, page 9, 8 mm").
+2. The signed brand guideline governs the brand's own mark.
+3. A supplier's physical process minimum (printer, stitch) is a floor
+   under it, not a rival rule: the mark may never go below it.
+4. A template or spec sheet that disagrees with the guideline is
+   queried with the desk, not used to refuse.
+5. Never refuse on one document's figure and pass on the other's.
+
+Reason: refusing on the wrong authority is a false refusal that costs
+the maker a round.
+
+Worked case (invented): a banner spec says the mark must be at least
+40 mm wide; the guideline's minimum is 25 mm; the printer's
+process floor is 15 mm. Name it: "spec 40 mm, guideline 25 mm."
+The guideline governs, the printer's 15 mm sits below it and is met.
+A 30 mm mark passes; the spec is queried with the desk.
+
 ## Failure modes
 
 - One cut for everything. Detect: the same file on the cap, the icon
@@ -109,3 +132,6 @@ simplified mark. The banner keeps the original.
 - A figure from a vendor page treated as a law. Detect: no supplier
   figure on file.
 - Judging on a 3x phone only. Detect: no 1x render in the review.
+- Refusing on the spec's figure while the checklist cites the
+  guideline. Detect: two different figures in one review, no
+  conflict line.

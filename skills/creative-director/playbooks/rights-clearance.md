@@ -118,8 +118,9 @@ and an updated source log kept with the files.
   the template's licence is not in the log.
 - Consent form without a withdrawal clause. Detect: read the clause.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; the client confirms with
+the regulator or its own counsel before acting. The agency does not
+wait on a person of its own.
 
 ## Effort
 

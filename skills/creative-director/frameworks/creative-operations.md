@@ -7,9 +7,12 @@ when review cycles overrun. Skip it for a single quick asset.
 
 ## Round rules
 
-1. **Two rounds, plus one for corrections.** Round 1 judges idea and
-   hierarchy; round 2 judges execution; round 3 fixes named defects
-   only [judgment].
+1. **One included revision, then a change order (4ea).** For the
+   client, one free revision with clear, workable feedback is
+   included; a rework or new direction is a change order, paid first.
+   Inside the agency, critique still runs in steps (idea and
+   hierarchy, then execution, then named defects) [judgment]; those
+   steps are internal and never promised as client rounds.
 2. **One consolidated note per round,** from one person on the client
    side; you consolidate the client's notes and remove
    contradictions before they reach the maker.

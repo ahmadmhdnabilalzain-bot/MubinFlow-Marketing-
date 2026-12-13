@@ -78,6 +78,12 @@ tool before relying on a detail.
 - A program cannot judge taste or cultural fit. The creative director
   reviews every output.
 
+## Machine Arabic check
+
+Name: the machine Arabic check. It flags stretched letters (tatweel),
+Latin punctuation inside Arabic and invisible controls. Run it on
+every line of Arabic you wrote before sending. Zero flags to pass.
+
 ## Pitfalls across tools
 
 - Fonts missing on the client's machine: package the font or outline

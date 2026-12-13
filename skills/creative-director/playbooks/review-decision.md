@@ -23,6 +23,11 @@ source log, the `creative-brief`, the
 3. **Apply the critique order**
    ([critique method](../frameworks/critique-method.md)): brief
    fit, hierarchy, legibility, craft, voice, distinctiveness, risk.
+3a. **Two notes or two stakeholders disagree:** open the conflict
+   log now ([handling client notes](
+   ../frameworks/handling-client-notes.md), "The conflict log"); both
+   notes in one entry, the decision owner named, one question with a
+   date. Done when the entry holds the eight fields.
 4. **Check rights and culture** ([rights](rights-clearance.md),
    [cultural review](../checklists/cultural-review.md)).
 5. **Judge the case for attention**, with the social media manager's
@@ -48,7 +53,10 @@ source log, the `creative-brief`, the
 7. **Write the note** with the [template](../templates/review-decision.md):
    decision, then for each issue: criterion, evidence, change wanted,
    how it will be checked. At most five issues, ranked. Done when
-   the maker can act without asking a question.
+   the maker can act without asking a question. One note per piece.
+   The word limit applies to that note as a whole, title and headers
+   included; never split a note into sub-notes to fit a limit. Write
+   the count and the limit in its last line.
 8. **Record and file** with the version and date. Tell the account
    manager if the item is client-facing.
 9. **Close the loop** on resubmission: review only the named issues
@@ -56,6 +64,25 @@ source log, the `creative-brief`, the
 
 ## Decision points
 
+- A second signature is needed and no second person exists: the
+  logged automated check signs it
+  ([scope and automated review](
+  ../frameworks/scope-and-automated-review.md), section 2).
+- A line of Arabic is disputed: set the evidence rule, settle by
+  language fact and the automated checks, no person as judge (same
+  file, section 3).
+- When several pieces return at once, order the returns by: (1) harm
+  that cannot be undone (likeness of a real person, unlicensed
+  rights, unregistered claims), (2) longest rework lead time, (3)
+  dependency, (4) the rest. Say what would change the order. An
+  unsafe piece that is also slow to fix starts first or the whole
+  date slips. Worked case (invented): six pieces return: a poster
+  with a face like a known singer, a banner (2 days to rework), a
+  film cut (9 days), a caption set, a landing page that waits on the
+  caption set, a sticker. Order: the poster (harm, cannot be undone),
+  the film cut (longest lead), the caption set, the landing page
+  (dependency), then the banner and the sticker. It would change if
+  the banner's reserve slot closes tomorrow.
 - Fails the brief fit: decline and say whether the fault is the
   brief or the work; fix the brief if it was yours.
 - Multiple small defects: group them under the criterion they break.
@@ -85,6 +112,11 @@ the maker can make. "Make it better", "more premium", "pop" and
 - Changing the standard between rounds. Detect: a new criterion
   appears in round 2.
 - Sign-off without a rights line. Detect: field empty.
+- A note split into sub-notes to meet a word limit. Detect: more
+  than one note for one piece, or a count that leaves out headers.
+- Returns ordered by dependency alone. Detect: the likeness is not
+  first.
+- Two notes disagree and no log entry. Detect: no entry id.
 
 ## Effort
 

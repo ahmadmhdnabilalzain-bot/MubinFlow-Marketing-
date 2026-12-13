@@ -36,13 +36,15 @@ Scope levers that cut cost without cutting quality:
   consent forms).
 - One camera and a skilled crew in place of a large unit.
 - Fewer locations, fewer wardrobe changes, one day not two.
-- Remote-edit and keep revision rounds to two.
+- Remote-edit; one revision is included, further rework is a
+  change order.
 
 ## Quote review
 
 1. Ask for a line-item quote: pre-production, crew, equipment, talent,
    location, licences, post, contingency.
-2. Check contingency is 10 per cent [judgment].
+2. Check contingency is a cost-sheet line for the likely second
+   attempts, not a percentage ([quotes](production-quotes.md)).
 3. Check usage rights: media, territory, duration, buy-outs for talent
    and music ([rights](../playbooks/rights-clearance.md)).
 4. Compare two quotes on like-for-like scope.
@@ -53,13 +55,37 @@ Scope levers that cut cost without cutting quality:
 Take an all-in production budget of AED 1,400,000 (crew, talent,
 music, post, contingency; media is separate). The hero takes 60 to 70
 per cent: AED 840,000 to 980,000. Choose 65 per cent, AED 910,000.
-Contingency is 10 per cent, AED 140,000, held inside the total. The
+Contingency is a cost-sheet line, AED 140,000 for the likely second
+attempts (two per component at most), held inside the total. The
 rest, AED 350,000, pays for cutdowns and stills. Check: 910,000 +
 350,000 + 140,000 = 1,400,000. Get two written supplier quotes on
 like-for-like scope, each with usage terms (media, territory,
 duration) and talent and music buy-outs; invent no day rate. Show the
 generated share separately: animatic and previsualisation cost little
 and appear on no final frame of a hero product.
+
+## Cutting a budget
+
+When the budget falls ("we are short", "what can we drop"), rank the
+cuts [judgment]:
+
+1. **Reversible first:** scope that can be added back (a cutdown, an
+   extra version, a second location, a second shoot day).
+2. **Then losses the viewer sees:** a lighter set, a smaller cast, a
+   simpler grade. Say what the viewer will notice.
+3. **Never cut** the text and rights checks, quality control or the
+   Arabic checks. A cut there moves cost to the client's risk.
+
+Offer the client a decision, not a menu: each cut with its saving in
+AED and what returns if money comes back. Show the sum against the new
+budget and keep the reserve ([quotes](production-quotes.md)).
+
+Worked case (invented, budget from AED 200,000 to 150,000): second
+location 18,000 (returns if money comes back); two extra cutdowns
+12,000 (returns); smaller cast 14,000 (viewer sees fewer faces);
+simpler grade 6,000 (viewer sees it); "skip the Arabic read" 3,000,
+refused. Cut the first two, 30,000; the cast, 14,000; the grade,
+6,000: 50,000 in all, and the 3,000 stays.
 
 ## The small budget
 
@@ -95,3 +121,5 @@ Outputs: 9:16 and 4:5 from one frame set.
 - Paying for a set the cutdown never shows. Detect: map each shot to
   an output before the day.
 - No usage rights in the quote. Detect: no media or term line.
+- Cuts listed with costs but not ranked. Detect: no "returns if"
+  column, or a check on the list of cuts.

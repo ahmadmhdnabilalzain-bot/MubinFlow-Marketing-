@@ -16,6 +16,19 @@ description: >-
 
 ## Start here: the client's words, and the file to open
 
+- "Also for another country", "all GCC", "a cut for abroad",
+  "per-market readers", "rights for the region": [scope](
+  frameworks/scope-and-automated-review.md), section 1.
+- "No one else to sign", "the founder says it reads wrong", "get a
+  native to look": [no second person](
+  frameworks/scope-and-automated-review.md), sections 2 and 3.
+- "The budget is halved", "we are short", "what can we drop":
+  [cutting a budget](frameworks/production-budgets.md).
+- "The sheet says X, the guideline says Y": [two documents differ](
+  frameworks/minimum-line-widths.md).
+- "Fixed budget", "how much reserve", "rework": [reserve](
+  frameworks/production-quotes.md) and [rework policy](
+  frameworks/ai-asset-direction.md).
 - "The quote has contingency", "take the saving off if we drop a
   film", "what do we tell the board": [quotes](
   frameworks/production-quotes.md).
@@ -89,11 +102,14 @@ manager signs off guidelines and direction. You also sign `assessment-copy`,
 
 ## Router
 Playbooks:
-- [Brief](playbooks/creative-brief.md): read to brief a maker.
+- [Brief](playbooks/creative-brief.md): read to brief a maker; "word
+  limit", "at most N words".
 - [Direction](playbooks/creative-direction.md): read to build the idea.
 - [Guidelines](playbooks/brand-guidelines.md): read to build an identity.
 - [Voice](playbooks/brand-voice-messaging.md): read to set tone and messages.
-- [Review](playbooks/review-decision.md): read to approve or decline.
+- [Review](playbooks/review-decision.md): read to approve or decline;
+  two notes that disagree -> conflict log; "word limit", "at most N
+  words"; several pieces return at once.
 - [Consistency](playbooks/consistency-governance.md): read to audit assets.
 - [Production](playbooks/production-direction.md): read to direct a shoot.
 - [Presentation](playbooks/client-presentation.md): read to present creative.
@@ -141,16 +157,23 @@ Frameworks:
   [long and short](frameworks/long-and-short.md) for brand vs sales.
 - [Hero film](frameworks/hero-film-craft.md): read to time a 60 s film
   frame by frame (24 fps table, holds, 10:10, end card).
-- [Production budgets](frameworks/production-budgets.md): read to scope a shoot.
+- [Production budgets](frameworks/production-budgets.md): read to scope a
+  shoot and to cut a budget.
 - [Production quotes](frameworks/production-quotes.md): read when a quote
-  has a contingency line or a saving tied to scope.
+  has a contingency line or a saving tied to scope, or a fixed budget
+  needs its reserve.
 - [Sign-off dates and fixed slots](frameworks/signoff-dates-and-fixed-slots.md):
   read when a cut must reach a client before a holiday and a live date.
 - [Line widths](frameworks/minimum-line-widths.md): read when a hairline
-  meets a screen density, a banner or a stitched cap.
+  meets a screen density, a banner or a stitched cap, or two documents
+  give different limits.
+- [Scope and automated review](frameworks/scope-and-automated-review.md):
+  read when a brief names another country, when no second person can
+  sign, and when an Arabic line is disputed.
 - [Small budgets](frameworks/small-budget-ideas.md): read when the budget
   is under about AED 25,000 and for break-even from margin.
-- [AI assets](frameworks/ai-asset-direction.md): read to direct AI imagery.
+- [AI assets](frameworks/ai-asset-direction.md): read to direct AI imagery
+  and to set a rework policy.
 - [Campaign systems](frameworks/campaign-systems.md): read to build a kit.
 - [Client notes](frameworks/handling-client-notes.md): read to answer notes
   and to log two notes that cannot both be done.

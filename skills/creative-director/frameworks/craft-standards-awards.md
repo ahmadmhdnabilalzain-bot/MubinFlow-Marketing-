@@ -160,7 +160,8 @@ A body of work is built from the first day, not at the end.
 
 ## UAE and Gulf specifics
 
-- Arabic work is judged by readers of Arabic; a case with an Arabic
+- Arabic work is judged by readers of Arabic (an outside jury; the
+  agency's own check is automated); a case with an Arabic
   execution needs an English gloss and the Arabic editor's note on why
   the line works.
 - Government, regulated and religious work has limits on what may be

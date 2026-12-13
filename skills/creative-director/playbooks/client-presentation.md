@@ -53,6 +53,11 @@ idea serves, the rights and cultural records, the budget.
 
 ## When stakeholders disagree
 
+Two notes or two stakeholders disagree: open the conflict log now
+([handling client notes](../frameworks/handling-client-notes.md),
+"The conflict log"); both notes in one entry, the decision owner
+named, one question with a date.
+
 Several senior people can want opposite things (a founder, a regional
 head, a counsel, a sponsor). Route each disagreement before the
 meeting:
