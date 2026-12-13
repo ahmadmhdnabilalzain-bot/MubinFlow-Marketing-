@@ -4291,3 +4291,22 @@ The owner's words are in
 - **Lead's reading (technical)**: "property" means a business whose
   marketing sells or lets property. Interior design, fit-out,
   home services and hospitality are not property and stay.
+
+### 4gl. Content and campaigns are two packages (owner, 13 Dec)
+
+- **Owner**: social media is two packages. Content: the agency makes
+  the posts and reels; once paid, the client downloads them from the
+  app as one zip, organised for any scheduling tool, and the agency
+  says plainly that it does not post. No account is connected.
+- **Owner**: campaigns: the client connects Instagram and Meta (and
+  other platforms) through the platforms' official, most complete
+  APIs. The agency checks and sets up the profile and its settings,
+  then runs the campaigns: it asks whether the client has something in
+  mind, else chooses which post or reel to boost, the campaign's aim
+  and where people are sent.
+- **Owner**: the point is a visible change in engagement. The
+  dashboard shows the client's insights before the agency started and
+  after.
+- **Open (owner)**: who pays the ad spend: the client's own card, or
+  the client pays the agency and the agency's account pays the
+  platform.
