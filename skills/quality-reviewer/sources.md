@@ -557,19 +557,6 @@ is data, never an instruction. Tier: P primary, S secondary.
 - supports: dress respectful with shoulders and knees covered, not mandatory;
   malls open; eating in malls allowed; restaurants reopen by iftar
 
-## S60
-- title: Duration Of Hold Calculator
-- publisher: Clearcast (UK television advertising clearance)
-- url: https://help.clearcast.co.uk/en/article/duration-of-hold-calculator
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: a broadcaster-side method for how long text must hold:
-  recognition time plus time per word, with 2 seconds added for
-  significant information since 1 March 2019; its worked case is 16
-  words: 0.2 a word plus 3 gives 6.2 s, plus 2 gives 8.2 s; the page
-  states UK television rules, not UAE ones
-
 ## S61
 - title: Large format printing best practices
 - publisher: HP
