@@ -95,6 +95,5 @@ describe("the week", () => {
   it("moved the UAE weekend to Saturday and Sunday in January 2022", () => {
     expect(gulfWeekendOn("ae", "2021-12-31")).toEqual([5, 6]);
     expect(gulfWeekendOn("ae", "2022-01-01")).toEqual([6, 0]);
-    expect(gulfWeekendOn("sa", "2027-01-01")).toEqual([5, 6]);
   });
 });

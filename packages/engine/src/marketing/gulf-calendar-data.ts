@@ -9,16 +9,13 @@
  *   3 December. Islamic holidays follow moon sighting. Cabinet
  *   Resolution 27 of 2024, article 3: a holiday on a weekend or on
  *   another holiday is not moved.
- * - skills/uae-market (calendar-fixed, calendar-moving, working-week)
- *   and skills/gcc-markets (saudi-calendar and the country files),
- *   which cite the federal weekend change of January 2022, Saudi
- *   Sunday to Thursday week, Founding Day 22 Feb, National Day 23 Sep.
+ * - skills/uae-market (calendar-fixed, calendar-moving, working-week),
+ *   which cites the federal weekend change of January 2022.
  * Where the pages differ the stricter reading is used. Rows marked
- * `confirm` rest on a secondary source or on the gcc-markets files,
- * which mark them unverified: the lead or the client must confirm them
- * before a client document states them. */
+ * `confirm` rest on a secondary source: the lead or the client must
+ * confirm them before a client document states them. */
 
-export const GULF_COUNTRIES = ["ae", "sa", "kw", "qa", "bh", "om"] as const;
+export const GULF_COUNTRIES = ["ae"] as const;
 export type GulfCountry = (typeof GULF_COUNTRIES)[number];
 
 /** Weekday numbers: 0 Sunday to 6 Saturday. */
@@ -43,22 +40,6 @@ export const GULF_WEEKS: Readonly<Record<GulfCountry, GulfWeek>> = {
     note: "Federal and Dubai government: Saturday and Sunday off from "
       + "January 2022, Friday to 12:00. Sharjah government and many "
       + "private firms differ: ask the client." },
-  sa: { weekend: [5, 6], halfDays: [], utcOffsetHours: 3,
-    name: "Saudi Arabia", nameAr: "المملكة العربية السعودية",
-    confirm: false, note: "Sunday to Thursday week, Friday and Saturday "
-      + "off." },
-  kw: { weekend: [5, 6], halfDays: [], utcOffsetHours: 3, name: "Kuwait",
-    nameAr: "الكويت", confirm: true,
-    note: "Friday and Saturday weekend, to confirm." },
-  qa: { weekend: [5, 6], halfDays: [], utcOffsetHours: 3, name: "Qatar",
-    nameAr: "قطر", confirm: true,
-    note: "Sunday to Thursday week, to confirm." },
-  bh: { weekend: [5, 6], halfDays: [], utcOffsetHours: 3,
-    name: "Bahrain", nameAr: "البحرين", confirm: false,
-    note: "Friday and Saturday weekly holidays (gcc-markets, S29)." },
-  om: { weekend: [5, 6], halfDays: [], utcOffsetHours: 4, name: "Oman",
-    nameAr: "سلطنة عُمان", confirm: true,
-    note: "Friday and Saturday weekend, to confirm." },
 };
 
 /** A day that falls on the same Gregorian date each year. */
@@ -73,17 +54,13 @@ export type GulfFixed = {
   nameAr: string;
   /** False for a content moment that is not a day off. */
   holiday: boolean;
-  /** Saudi civil-service rule: a Friday goes to the Thursday before,
-   * a Saturday to the Sunday after. */
-  compensate?: boolean;
   confirm: boolean;
 };
 
 const fx = (country: GulfCountry, id: string, month: number, day: number,
   days: number, name: string, nameAr: string, holiday = true,
-  confirm = false, compensate = false): GulfFixed => ({ id, country, month,
-  day, days, name, nameAr, holiday, confirm,
-  ...(compensate ? { compensate } : {}) });
+  confirm = false): GulfFixed => ({ id, country, month, day, days, name,
+  nameAr, holiday, confirm });
 
 export const GULF_FIXED: readonly GulfFixed[] = [
   fx("ae", "new-year", 1, 1, 1, "New Year", "رأس السنة الميلادية"),
@@ -92,25 +69,6 @@ export const GULF_FIXED: readonly GulfFixed[] = [
   fx("ae", "flag-day", 11, 3, 1, "Flag Day", "يوم العلم", false),
   fx("ae", "commemoration-day", 11, 30, 1, "Commemoration Day",
     "يوم التذكار", false),
-  fx("sa", "founding-day", 2, 22, 1, "Founding Day", "يوم التأسيس"),
-  fx("sa", "national-day", 9, 23, 1, "National Day",
-    "اليوم الوطني", true, false, true),
-  fx("kw", "new-year", 1, 1, 1, "New Year", "رأس السنة الميلادية",
-    true, true),
-  fx("kw", "national-day", 2, 25, 1, "National Day", "العيد الوطني",
-    true, true),
-  fx("kw", "liberation-day", 2, 26, 1, "Liberation Day", "يوم التحرير",
-    true, true),
-  fx("qa", "national-day", 12, 18, 1, "National Day", "اليوم الوطني",
-    true, true),
-  fx("bh", "new-year", 1, 1, 1, "New Year", "رأس السنة الميلادية",
-    true, true),
-  fx("bh", "national-day", 12, 16, 2, "National Day", "اليوم الوطني",
-    true, true),
-  fx("om", "new-year", 1, 1, 1, "New Year", "رأس السنة الميلادية",
-    true, true),
-  fx("om", "national-day", 11, 18, 1, "National Day", "العيد الوطني",
-    true, true),
 ];
 
 export const GULF_MOVING_IDS = ["ramadan-start", "ramadan-end",
@@ -147,14 +105,9 @@ export const GULF_MOVING: readonly GulfMovingDef[] = [
 ];
 
 /** Which moving days give a day off, by country. The UAE list is from
- * u.ae; the others are first-pass and need confirming. */
+ * u.ae. */
 export const GULF_MOVING_HOLIDAYS: Readonly<Record<GulfCountry,
   readonly GulfMovingId[]>> = {
   ae: ["eid-al-fitr", "arafat-day", "eid-al-adha", "hijri-new-year",
     "prophets-birthday"],
-  sa: ["eid-al-fitr", "arafat-day", "eid-al-adha"],
-  kw: ["eid-al-fitr", "arafat-day", "eid-al-adha", "hijri-new-year"],
-  qa: ["eid-al-fitr", "eid-al-adha"],
-  bh: ["eid-al-fitr", "arafat-day", "eid-al-adha", "hijri-new-year"],
-  om: ["eid-al-fitr", "arafat-day", "eid-al-adha", "hijri-new-year"],
 };
