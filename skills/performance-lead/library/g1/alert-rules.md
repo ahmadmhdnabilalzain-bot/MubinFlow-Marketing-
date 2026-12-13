@@ -5,11 +5,11 @@ launched without watch rules, a tracking break cost money, or the
 client's budget is large enough that a day's fault matters. Inputs:
 `paid-media-plan`, `campaign-build`, `budget-allocation`, the daily
 budgets and break-even cost per result
-([unit economics](../frameworks/unit-economics.md)), the data route
-([ad data in BigQuery](../frameworks/bigquery-ad-data.md) or platform
+([unit economics](../../frameworks/unit-economics.md)), the data route
+([ad data in BigQuery](bigquery-ad-data.md) or platform
 exports). Output: an alert sheet added to the `optimisation-plan`: the
 rules with thresholds per campaign, who reads, who acts, and the
-dated test. The check script is `../scripts/alert-check.mjs`.
+dated test. The check script is `../../scripts/alert-check.mjs`.
 
 ## The five rules
 
@@ -66,12 +66,12 @@ Each rule has a starting threshold, when to depart, and the trap.
    Done when the dry run is attached.
 5. Write the action for each alert: who reads it, what they check first,
    what they may do alone, what goes to the client. A safe stop is
-   ordered to the channel owner ([Acting alone](../SKILL.md#acting-alone)).
+   ordered to the channel owner ([Acting alone](../../SKILL.md#acting-alone)).
    Done when each alert names an owner and a time (one working hour for
    a stop).
 6. Hand in the sheet, the dry run and the test date. Done when the next
-   weekly review ([weekly review](weekly-review.md)) lists the alerts
-   fired and the actions taken.
+   weekly review ([weekly review](../../playbooks/weekly-review.md)) lists
+   the alerts fired and the actions taken.
 
 ## Choosing the rules
 
@@ -79,10 +79,10 @@ Each rule has a starting threshold, when to depart, and the trap.
   only, on the platform's own notification. More rules make noise.
 - A launch or a peak day: all five, read hourly where the platform
   reports hourly, with the stop-loss table of
-  [peak-day command](peak-day-command.md).
+  [peak-day command](../../playbooks/peak-day-command.md).
 - A lead-gen client with a CRM: add a lead-quality alert (share of leads
   marked spam or unqualified in a week above the baseline plus a third
-  [judgment]) from [lead quality loop](lead-quality-loop.md).
+  [judgment]) from [lead quality loop](../../playbooks/lead-quality-loop.md).
 - A client with an unreliable site: TRACKING BREAK first, with a daily
   synthetic test conversion by the specialist.
 Write why the set fits this client and why the nearest set does not.

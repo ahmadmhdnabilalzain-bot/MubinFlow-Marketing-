@@ -6,8 +6,8 @@ tracking plan needs signing. Account and tag installation steps are in
 the client-onboarding pack (`setup-google`, `setup-meta`,
 `setup-other-platforms`, `tracking-audit`); event definitions and
 de-duplication theory are in the measurement pack
-([server-side and dedup](../../measurement/server-side-and-dedup.md),
-[offline events](../../measurement/offline-events-to-ga4.md)).
+([server-side and dedup](../../../measurement/server-side-and-dedup.md),
+[offline events](../../../measurement/offline-events-to-ga4.md)).
 
 Map: the rule (1); route choice (2); Google (3); Meta (4); TikTok (5);
 Snapchat (6); LinkedIn (7); values (8); offline upload (9); the
@@ -123,7 +123,7 @@ load; denied consent changes what Ads can see and model [S5604]
   [S5611]. Send the same set from browser and server [S5611].
 - Event match quality: a score for how well events match accounts; raise
   it with more and better identifiers, not with more events
-  ([measurement](../../measurement/server-side-and-dedup.md)).
+  ([measurement](../../../measurement/server-side-and-dedup.md)).
 - Messaging: click-to-WhatsApp results are sent back as messaging events
   with the click ID, so the optimised event can be a qualified chat
   (ppc-specialist `whatsapp-lead-forms`).
@@ -196,7 +196,7 @@ load; denied consent changes what Ads can see and model [S5604]
 The sign-off line names, per platform: events, route, de-duplication
 key, customer data sent, offline cadence and owner, the diagnostic
 view checked and its date. Anything missing is a launch-readiness
-condition ([launch readiness](../checklists/launch-readiness.md)).
+condition ([launch readiness](../../checklists/launch-readiness.md)).
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

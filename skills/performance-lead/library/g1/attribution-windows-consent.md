@@ -3,9 +3,9 @@
 Verified: 2026-12-13. Read when platform numbers must be compared, a
 window must be chosen, a sale cycle is long, or a consent banner
 changes what the platforms report. Models and incrementality are in
-[blended against platform](blended-vs-platform.md) and the ppc-specialist
-`attribution` framework (which lists Google's and LinkedIn's current
-defaults); this file is how to choose and read.
+[blended against platform](../../frameworks/blended-vs-platform.md) and
+the ppc-specialist `attribution` framework (which lists Google's and
+LinkedIn's current defaults); this file is how to choose and read.
 
 Map: what a window is (1); choosing one (2); lag arithmetic (3);
 comparing platforms (4); consent modes (5); what modelling does to
@@ -82,7 +82,7 @@ Starting point for a UAE client with a banner: advanced mode, because
 modelling needs the pings and the extra data costs the client nothing.
 Depart to basic when the client's counsel wants no data to leave
 before consent. The notice and legal basis are the compliance pack's
-([cookies and tracking](../../compliance/cookies-and-tracking.md)).
+([cookies and tracking](../../../compliance/cookies-and-tracking.md)).
 Trap: a banner that stores a choice but never updates the tags. Test:
 deny, reload, and watch the network calls.
 

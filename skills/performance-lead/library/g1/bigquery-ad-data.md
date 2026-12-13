@@ -5,7 +5,7 @@ CRM sales, when a client has outgrown platform screens, or when you
 specify a dashboard or alert for the analyst to build. The analyst's SQL
 craft is in the marketing-analyst pack (`sql-and-bigquery`); GA4 export
 is in the measurement pack
-([GA4 BigQuery and API](../../measurement/ga4-bigquery-and-api.md)).
+([GA4 BigQuery and API](../../../measurement/ga4-bigquery-and-api.md)).
 This file is what the performance lead asks for and how to read it.
 
 Map: whether to build it (1); the Google Ads transfer (2); other
@@ -19,7 +19,7 @@ platform screens and the CRM sheet: spend by sale (not by lead),
 cohorts by first click, several platforms on one page, or alerts that
 read all accounts at once.
 Starting point: a sheet with stage columns and a daily owner
-([tools](../tools.md)). Move to BigQuery at about AED 30,000 a month in
+([tools](../../tools.md)). Move to BigQuery at about AED 30,000 a month in
 spend, or two platforms plus a CRM, whichever comes first [judgment].
 Depart: a client with one account, one channel and no CRM does not need
 it; the cost (set-up time, a query bill, someone to keep it running)
@@ -143,7 +143,7 @@ platform screen for one day before trusting the rest.
 ## 6. The dashboard
 
 - Looker Studio is free and reads BigQuery, Sheets and the Ads
-  connector. The analyst builds it from your spec ([tools](../tools.md)).
+  connector. The analyst builds it from your spec ([tools](../../tools.md)).
 - Page 1, for the client: spend, results, cost per result, qualified
   leads, sales and return, this month against target, four weeks as a
   line, one sentence the performance lead writes.
@@ -154,7 +154,7 @@ platform screen for one day before trusting the rest.
   time zone is stated.
 Choosing: a Looker Studio dashboard fits a client who looks weekly; a
 scheduled email of the Q1 and Q3 results fits a busy owner who never
-opens dashboards; alerts (see [alert rules](../playbooks/alert-rules.md))
+opens dashboards; alerts (see [alert rules](alert-rules.md))
 fit anything that can lose money in a day.
 
 ## 7. Choosing, in one place
