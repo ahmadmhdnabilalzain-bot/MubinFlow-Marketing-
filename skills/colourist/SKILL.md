@@ -148,7 +148,8 @@ Frameworks:
   read to choose levels and tags for delivery.
 - [Looks by sector](frameworks/looks-by-sector.md):
   read to start a look for a business type, or for juice, coffee,
-  dessert or grill shots (food and drink, product by product).
+  dessert or grill shots (food and drink, product by product), or
+  tea, karak, an iced drink that reads as another drink.
 - [Measures and tolerances](frameworks/measures-and-tolerances.md):
   read for every number the pack uses.
 - [HDR and wide gamut](frameworks/hdr-and-wide-gamut.md):
