@@ -68,9 +68,10 @@ Topics: 65. Held: 36. Thin: 28. Missing: 1.
 - HELD: Baseline snapshot and visibility baseline
   (~playbooks/baseline-snapshot.md, ai-search/playbooks/audit.md)
 - HELD: Takeover baseline (~playbooks/takeover-baseline.md)
-- THIN: Technical and tracking audit at intake (~playbooks/baseline-snapshot.md,
+- HELD: Technical and tracking audit at intake (~playbooks/baseline-snapshot.md,
   measurement/data-quality-checklist.md). Lacks: tag, consent, event, pixel and
   feed checks, step by step
+  Filled by G1: `checklists/tracking-audit.md`.
 - THIN: Competitor and market baseline
   (~frameworks/competitors-and-customers.md). Lacks: share-of-search and
   ad-library baseline
@@ -86,27 +87,35 @@ Topics: 65. Held: 36. Thin: 28. Missing: 1.
 - HELD: Welcome and set-up (~playbooks/welcome-and-setup.md)
 - HELD: Blocked-account recovery (~playbooks/blocked-account-recovery.md)
 - HELD: Removing a former agency's access (~playbooks/remove-a-former-agency.md)
-- THIN: Google property set-up (Ads, GA4, Tag Manager, Search Console)
+- HELD: Google property set-up (Ads, GA4, Tag Manager, Search Console)
   (~tools.md, google-data/SKILL.md). Lacks: click-path steps and role levels per
   property
-- THIN: Meta business portfolio, pixel and catalogue set-up
+  Filled by G1: `frameworks/setup-google.md`.
+- HELD: Meta business portfolio, pixel and catalogue set-up
   (~frameworks/platform-access-models.md). Lacks: business verification steps,
   partner invites, asset roles
-- THIN: TikTok, Snap, LinkedIn and X business set-up
+  Filled by G1: `frameworks/setup-meta.md`.
+- HELD: TikTok, Snap, LinkedIn and X business set-up
   (platform-specs/organic/linkedin.md). Lacks: admin consoles and role models
-- THIN: App store developer accounts (app-marketing/store-review-privacy.md).
+  Filled by G1: `frameworks/setup-other-platforms.md`.
+- HELD: App store developer accounts (app-marketing/store-review-privacy.md).
   Lacks: developer-account types, identification numbers, transfers
-- THIN: Domain, DNS, hosting and email authentication
+  Filled by G1: `frameworks/setup-other-platforms.md`.
+- HELD: Domain, DNS, hosting and email authentication
   (~frameworks/platform-access-models.md). Lacks: DNS record steps, SPF, DKIM
   and DMARC for senders
-- THIN: CMS and store platform access (~tools.md, ecommerce/store-platforms.md).
+  Filled by G1: `frameworks/setup-domain-email.md`.
+- HELD: CMS and store platform access (~tools.md, ecommerce/store-platforms.md).
   Lacks: role levels per CMS and store platform
-- THIN: Google Business Profile ownership and verification
+  Filled by G1: `frameworks/setup-domain-email.md`.
+- HELD: Google Business Profile ownership and verification
   (platform-specs/organic/google-business-profile.md). Lacks: verification
   routes and ownership transfer
-- THIN: WhatsApp Business account and API onboarding
+  Filled by G1: `frameworks/setup-google.md`.
+- HELD: WhatsApp Business account and API onboarding
   (platform-specs/organic/whatsapp.md). Lacks: business verification, number
   registration, template approval
+  Filled by G1: `frameworks/setup-meta.md`.
 - HELD: Data protection at intake (~frameworks/data-protection-at-intake.md)
 - THIN: Contract, NDA and DPA hand-off (~playbooks/contract-scope-handoff.md).
   Lacks: clause set the client signs and what each guards
