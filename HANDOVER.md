@@ -2,9 +2,9 @@
 
 ## START HERE
 
-**Read this section, then "State at the end of 11 December 2026" and
-"Plan for the week of 14 December" below. Everything older is
-history.**
+**Read this section, then "State on 13 December 2026", "State at
+the end of 11 December 2026" and "Plan for the week of 14
+December" below. Everything older is history.**
 
 - The project: an AI marketing agency for UAE businesses, 31 agents
   (`agents/<id>/agent.md`), 58 knowledge packs (`skills/`), an org
@@ -14,10 +14,12 @@ history.**
 - Read in this order: `CLAUDE.md` (roles: owner, lead, worker);
   this section; `LEDGER.md` (every owner decision, later overrides
   earlier; 4ex to 4fj are the newest and govern the work now).
-- Integration branch: `claude/admiring-turing-39aezv` (737 commits
-  ahead of `main`; `main` last merged pull request 9 at 08:55 UTC on
-  11 December). Pull request 10 to `main` is opened once round 69 is
-  merged and `npm run check` passes on the tip (`LEDGER.md` 4bb).
+- Integration branch: `claude/optimistic-curie-ohnre9` from 13
+  December (it continues `claude/admiring-turing-39aezv` from
+  `5eae1eed0`, 737 commits ahead of `main`; `main` last merged pull
+  request 9 at 08:55 UTC on 11 December). Pull request 10 to `main`
+  is opened once round 69 is merged and `npm run check` passes on
+  the tip (`LEDGER.md` 4bb).
 - Way of working: the lead plans, briefs, monitors every 5 minutes,
   reviews and merges; Sonnet 5.5 sub-sessions do every task, up to
   15 at once (4ff). The owner decides only what changes the public
@@ -166,6 +168,27 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
   putting a client's facts in a query; stage 3 should decide whether
   to limit the sites.
 
+## State on 13 December 2026
+
+**Owner decision `LEDGER.md` 4fk**: Sonnet markers mark exam 1 and
+find the cause of every miss; planning sessions turn the causes into
+fix units; Sonnet sub-sessions build the fixes in parallel.
+
+- Marking: one Sonnet session per exam group (g01 to g12), brief in
+  the private repo (`mubinflow-exams/marking/BRIEF.md`), each on
+  branch `marks/gNN` of that repo. Output per agent:
+  `results/<agent>/marks.md` and `causes.json`, plus key corrections.
+- The "native Gulf Arabic reviewer" open point below is closed: 4cx
+  and 4er rule out a native speaker and a person in the loop; those
+  two agents' dialect marks are flagged as less certain.
+- Code: round 69 C3, Z2 and T1 restarted by fresh workers on their
+  own branches (the 11 December sessions are archived). E1 follows
+  C3; then pull request 10 to `main`.
+- Next: when the marks are in, a synthesis session groups the causes
+  across all 31 agents; the lead turns them into fix units (routing,
+  pack corrections, shared packs, depth, boundaries, protocol) and
+  starts the builds.
+
 ## State at the end of 11 December 2026
 
 **Exam 1 (baseline, written screen) is done.** All 31 agents sat it
@@ -219,11 +242,9 @@ generation stays off until all three pass.
 
 ### Step 1: read and mark exam 1 (Monday)
 
-- The owner analyses the results (4fi). Decision for the owner: have
-  Sonnet markers mark every answer against its key first, with the
-  4fe cause for each miss, so the analysis starts from marks
-  (recommended; about 31 sessions, results written next to the
-  answers as `marks.md`), or read the raw answers.
+- Decided 13 December (4fk): Sonnet markers mark every answer
+  against its key, with the 4fe cause for each miss; results are
+  written next to the answers as `marks.md` and `causes.json`.
 - Fix the keys first where `_facts-verified.md` shows them wrong, so
   no agent is marked down by a faulty key.
 

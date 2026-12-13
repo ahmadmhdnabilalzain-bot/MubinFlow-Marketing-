@@ -3760,3 +3760,24 @@ The owner's words are in
      for a test or a client until all three exams pass and their
      gaps are closed, and the owner confirms.
 
+
+### 4fk. Markers find the causes; fixes built in parallel (owner, 2026-12-13)
+
+- **Owner**: asked to mark exam 1 with Sonnet markers first (the
+  lead's recommendation), then: "Ya proceed with sonnet sub sessions
+  and analyze every issue caused wrong answers and plan the solutions
+  and builds accordingly in parallel sub sessions".
+- **Means**: replaces the last sentence of 4fi (the lead does not
+  mark or analyse). Sonnet marker sub-sessions mark every exam 1
+  answer 0 to 3 against its key, after correcting the keys where
+  `_facts-verified.md` found a fact wrong, and give the 4fe cause of
+  every answer below 3 with its evidence. Marks and causes stay in
+  the private `mubinflow-exams` repository (4fh). Planning sessions
+  group the causes into fix units by cause, never by single answer;
+  parallel Sonnet sub-sessions build the fixes in this repository,
+  up to 15 at once (4ff). No exam question or answer is copied into
+  a pack or a public brief: briefs name the topic and the cause, not
+  the item (4fe). The arabic-editor and gulf-reader keys are marked
+  by the 4cx and 4er route (no native speaker, no person in the
+  loop); their dialect marks are flagged as less certain. The owner
+  can read every mark and cause in the private repository.
