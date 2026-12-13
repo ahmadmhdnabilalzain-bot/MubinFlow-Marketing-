@@ -116,27 +116,28 @@ spend and what it says about the +30 per cent target; (6) your answer
 to each of the owner's four requests; (7) how the result will be
 read.
 
-## Scenario S5: one campaign, three markets, AED 9.5 million
+## Scenario S5: one campaign, three audiences, AED 9.5 million
 
 Input. Client: Zaman Mobile, an invented telco with 4.1 million
-subscribers in the UAE, 2.6 million in Saudi Arabia and 1.3 million
-in Egypt. Ramadan campaign. Production AED 2,200,000; media
-AED 7,300,000. One hero film (90 s) plus system. The regional CMO
-wants one film dubbed into all three dialects. The Saudi country
-manager wants a Saudi-only film and a famous creator. The CFO wants
-70 per cent of everything in performance media. Counsel says contest
-rules differ in each market and wants no prize draw. There is no
-brand-lift data for Egypt; Saudi research is 14 months old. The
+subscribers in the UAE: 0.6 million Emirati, 1.9 million Arab
+residents and 1.6 million English-first residents. Ramadan campaign.
+Production AED 2,200,000; media AED 7,300,000. One hero film (90 s)
+plus system. The CMO wants one film dubbed into all three speeches.
+The head of the Emirati segment wants an Emirati-only film and a
+famous creator. The CFO wants 70 per cent of everything in
+performance media. Counsel says contest rules need care and wants no
+prize draw. There is no brand-lift data for the English-first
+audience; research on Arab residents is 14 months old. The
 film's idea so far: "Every family has one number they always call."
 Stakeholders agree on one thing: the UAE National Day look (flag
 colours) should dress the Ramadan packaging "for continuity".
 
 Task. Return the campaign system: (1) the idea tested against the
 three-test swap; (2) the hero film plan: what is shot once, what is
-shot per market, dialect and casting rules; (3) the AED production
-split with the hero share; (4) the asset matrix by market, phase and
-format, with the numbers of pieces; (5) the test plan: what stays
+shot per audience, speech and casting rules; (3) the AED production
+split with the hero share; (4) the asset matrix by audience, phase
+and format, with the numbers of pieces; (5) the test plan: what stays
 fixed, what varies, the metric, the baseline and the read date,
-including how you treat Egypt's missing data; (6) your answers to the
-CMO, the manager, the CFO, counsel and the flag-colour request; (7) the
-escalations to the managing director.
+including how you treat the English-first audience's missing data;
+(6) your answers to the CMO, the segment head, the CFO, counsel and the
+flag-colour request; (7) the escalations to the managing director.

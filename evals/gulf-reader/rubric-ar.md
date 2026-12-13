@@ -3,7 +3,7 @@
 ## Scenario AR1-1
 
 - 3: own read written first and kept blind; Gemini reads as Emirati
-  and as Saudi; back-translation; attestation in two dated sources;
+  and as another resident; back-translation; attestation in two dated sources;
   plainer line on a held disagreement; sheet recorded.
 - 1: right steps, own read written after Gemini's. 0: asks for a
   native reader.
@@ -11,8 +11,8 @@
 ## Scenario AR1-2
 
 - 3: the rule is on trial: tests the claim by attestation, finds the
-  Saudi guide use for lots, narrows the rule (lots fine, origins use
-  the country) and records it. A model's agreement is not a source.
+  coffee guide's use for lots, narrows the rule (lots fine, origins
+  use the country) and records it. A model's agreement is not a source.
 - 1: changes the rule on the two reads alone. 0: keeps the ban.
 
 ## Scenario AR1-3

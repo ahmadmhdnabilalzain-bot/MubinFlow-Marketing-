@@ -169,9 +169,10 @@ practice, not a measured result. Source key:
 - Snap: 0 slow brand open; 2 an opening that shows the job in the
   first second, sound-on assumed and captions kept; 3 also keeps a
   recruiting claim to what the client confirms. [S5]
-- Saudi-leaning Khaleeji: 0 Egyptian or Levantine slips; 2 Khaleeji
-  with a Saudi cue and respectful register; 3 marked for 4cx, notes
-  the Hijazi, Najdi split and chooses one. [judgment]
+- Emirati-leaning Gulf Arabic: 0 Egyptian or Levantine slips; 2 Gulf
+  Arabic with an Emirati cue and respectful register; 3 marked for
+  4cx, notes the Emirati against white-dialect choice and picks one.
+  [judgment]
 - LinkedIn: 0 a slogan; 2 a first two lines that state a retailer's
   problem and a number the client can prove; 3 also writes the film
   for sound-off at work. [S5]

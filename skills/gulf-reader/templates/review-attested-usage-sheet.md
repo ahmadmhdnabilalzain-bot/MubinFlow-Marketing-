@@ -17,7 +17,7 @@ speaker checked the piece.
 ## 1. Blind reads
 - Gulf-reader read (written first): <verdict, items>
 - Gemini as Emirati: <verdict, items>
-- Gemini as Saudi: <verdict, items>
+- Gemini as an Arab resident of another nationality: <verdict, items>
 
 ## 2. Back-translation
 | Line | Arabic | Back-translation | Matches brief |

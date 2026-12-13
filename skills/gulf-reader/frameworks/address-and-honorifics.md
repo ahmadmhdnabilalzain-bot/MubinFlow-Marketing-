@@ -67,7 +67,7 @@ what the person supplied, and nothing is added.
    materials are silent, use the bare name and say so in the report.
 5. `الشيخ` before a name is a title or a family marker; it is never a
    greeting. `يا شيخ` to a stranger is casual in some speech
-   (Omani, Saudi) and a mock-title in a brand's mouth; level 2 in a
+   and a mock-title in a brand's mouth; level 2 in a
    concierge line. [judgment]
 
 ## Persona voicing
@@ -107,7 +107,7 @@ its own origin; the voice must fit the persona, not the market.
   slip. Read the brief for intent before you flag.
 - A Gulf feminine suffix in speech (a feminine `-ج` or `-ش` shade)
   is real speech and wrong in brand copy unless the sheet lists it;
-  the standard written feminine is safe in all six markets.
+  the standard written feminine is safe for every reader.
   [judgment]
 
 ## Worked mini-example
@@ -123,7 +123,7 @@ a slip of agreement (level 4).
 
 Same caption, longer: `احجز استشارتك اليوم، وخلّ بشرتك تتكلم`. The
 gender fault is `احجز`; `خلّ` is a separate question. It is a Gulf
-word, not a typo: test it against the countries in the buy and the
+word, not a typo: test it against the Emirati voice and the
 sheet. If the sheet lists it, fix only the gender (`احجزي`, `خلّي`);
 if not, offer a neutral `دعي بشرتك تتكلم`. Settled by the
 attested-usage check, not a native reader.

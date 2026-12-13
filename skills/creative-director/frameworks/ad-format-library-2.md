@@ -62,13 +62,14 @@ claim and the permit for any promotion with the compliance pack.
 ## Social-proof honesty
 
 - Use only reviews you can show a source for, with the reviewer's
-  consent; hold contact details on file [S78].
+  consent; hold contact details on file [judgment].
 - Never write a review as if from a customer; posing as a consumer
-  breaches UK advertising rules, a useful yardstick [S78].
+  misleads [judgment].
 - A person who is paid or owns shares in the client is not a neutral
-  voice: disclose the link [S78].
+  voice: disclose the link [judgment].
 - Quotes must stay in context and not be edited into a new meaning
-  [S78].
+  [judgment]. The UAE position is in [comparative and endorsements](
+  ../../compliance/comparative-and-endorsements.md).
 
 ## Meta's automatic variants
 
@@ -97,7 +98,7 @@ Run before the client sees the work. A flag means a named check:
 - 20 Offer: reference price true, dates real, stock stated.
 - Any format showing a person: people-consent file in `compliance`.
 
-An ad is not safe because it was live in the Ad Library. A regulator
-ruled against before-and-after ads that had no proof the images were
-genuine or typical [S80]; a rule applies whether or not Meta ran it.
+An ad is not safe because it was live in the Ad Library. A
+before-and-after ad with no proof the images are genuine or typical
+misleads [judgment]; a rule applies whether or not Meta ran it.
 Law and policy: [compliance](../../compliance/SKILL.md).

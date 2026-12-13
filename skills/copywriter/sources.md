@@ -312,14 +312,6 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: origin and critique of AIDA
-## S40
-- title: Bringing Dark Patterns to Light
-- publisher: US Federal Trade Commission
-- url: https://www.ftc.gov/reports/bringing-dark-patterns-light
-- published: 2022-09
-- retrieved: 2026-12-06
-- tier: P
-- supports: dark pattern definition and examples
 ## S41
 - title: Digital Fairness Act impact assessment
 - publisher: European Commission
@@ -633,15 +625,6 @@
 - tier: P
 - supports: seven languages; density and rate correlate negatively
 
-## S90
-- title: Clearance Services
-- publisher: Radiocentre
-- url: https://www.radiocentre.org/clearance/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: UK radio script clearance against the BCAP Code within 24 hours
-
 ## S91
 - title: Emaar Properties home page: new launches
 - publisher: Emaar Properties
@@ -741,36 +724,6 @@
 - tier: P
 - supports: definition of UX writing; content design often skipped
 
-## S102
-- title: Testimonials and endorsements
-- publisher: ASA and CAP (UK)
-- url: https://www.asa.org.uk/advice-online/testimonials-and-endorsements.html
-- published: 2026-09-21
-- retrieved: 2026-12-10
-- tier: P
-- supports: UK yardstick: proof a testimonial is genuine, contact details,
-  permission, no posing as a consumer, disclose commercial interests
-
-## S103
-- title: Availability
-- publisher: ASA and CAP (UK)
-- url: https://www.asa.org.uk/advice-online/availability.html
-- published: 2026-10-14
-- retrieved: 2026-12-10
-- tier: P
-- supports: UK yardstick: estimate demand, false limited-time and low-stock
-  claims ruled misleading
-
-## S104
-- title: The final countdown
-- publisher: CAP News (UK)
-- url: https://www.asa.org.uk/news/the-final-countdown.html
-- published: 2019-04-16
-- retrieved: 2026-12-10
-- tier: P
-- supports: countdown clocks must not restart; price must revert when a timed
-  offer ends
-
 ## S105
 - title: Health and wellness (Meta ad standards)
 - publisher: Meta Transparency Centre
@@ -781,26 +734,6 @@
 - supports: 18+ targeting for cosmetic, weight-loss and supplement ads;
   clickbait with timeframe promises; before-and-after of general cosmetic
   procedures listed as allowed
-
-## S106
-- title: Recognising ads: Native advertising
-- publisher: ASA and CAP (UK)
-- url: https://www.asa.org.uk/advice-online/recognising-ads-native-advertising.html
-- published: 2026-10-23
-- retrieved: 2026-12-10
-- tier: P
-- supports: UK yardstick: ads that resemble editorial or reviews must stay
-  recognisable as ads
-
-## S107
-- title: ASA Ruling on Glow Up LLC t/a Maxxing
-- publisher: ASA (UK)
-- url: https://www.asa.org.uk/rulings/glow-up-llc.html
-- published: 2026-09-02
-- retrieved: 2026-12-10
-- tier: P
-- supports: UK ruling: before-and-after ads with no proof the images were
-  genuine or typical were misleading
 
 ## S108
 - title: Understanding SC 1.2.2: Captions (Prerecorded)
@@ -991,16 +924,6 @@
 - supports: partner must approve the tag; creators paid off platform;
   affiliate content takes the label
 
-## S129
-- title: Most viewed podcast episode on YouTube
-- publisher: Guinness World Records
-- url: https://www.guinnessworldrecords.com/
-- published: 2024-08-20
-- retrieved: 2026-12-11
-- tier: P
-- supports: Saudi show Fnjan, 110,789,073 views verified 20 August
-  2024; a long Arabic talk can travel; the producer's own audience
-  share claim was not verified
 ## S130
 - title: RERA Circular 02-2025, compliance with Law 8 of 2007 on marketing
 - publisher: Dubai Land Department (RERA)

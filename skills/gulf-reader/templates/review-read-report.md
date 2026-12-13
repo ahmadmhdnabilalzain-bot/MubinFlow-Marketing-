@@ -12,7 +12,7 @@ Language Editor. Build it with [read a piece](../playbooks/read-a-piece.md).
 - Reviewer: gulf-reader
 - Sheet: <arabic-brand-sheet version, or "none signed off">
 - Reader: <who, where, device, mood>
-- Countries in the buy: <list>
+- Audience: the UAE, with the resident groups reached
 - Verdict: passed | passed with fixes | failed | unsure
 - Limits: <what this read cannot know; one line>
 - Release: <"refused-risky: avoided or left out" for a legal,
@@ -39,7 +39,7 @@ gloss, countries, reason>
 
 One line per field saying what a senior fills in:
 - Piece and Author: copy from the gate; never guess an author.
-- Reader and Countries: from the brief; a read with none is not made.
+- Reader and audience: from the brief; a read with none is not made.
 - Verdict: by the rules in
   [mark findings](../playbooks/mark-findings-and-unsure.md).
 - Limits: say in plain words that this is a model's read of text.

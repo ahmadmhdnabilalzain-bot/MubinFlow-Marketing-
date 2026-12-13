@@ -3,6 +3,9 @@
 Read when a name, a word or a voice script could be read two ways, or
 when a layout shows vowel marks. Not for full vowelling of any text.
 
+Map: the rule, line 15; where marks belong, 22; vowel, reword or leave,
+44; layout notes, 79.
+
 ## What the standards say
 
 Vowels and other marks are written as combining marks called tashkil;
@@ -37,6 +40,41 @@ cases; use the fewest that remove the doubt.
 - Quranic text. Copy it only from a printed standard text, mark for
   mark, and have the client's own reader confirm it; never write it
   from memory, and do not use it to sell.
+
+## Vowel it, reword it, or leave it
+
+Marks are separate combining characters, not part of the letter [S40],
+and fonts place them differently [S2]. So a mark is the fragile fix:
+it can be lost in a layout, a subtitle tool or a search box. Ask in
+this order and stop at the first yes [judgment]:
+
+1. **Does the context already settle it?** A reader or a voice that
+   sees the whole sentence takes the right word: leave it. Done when
+   you can say which words in the line fix the reading.
+2. **Is it a name or a brand?** Mark it once, on the first appearance
+   and in every voice script, and record the reading in the term base
+   with who confirmed it ([names](transliteration-of-names.md)).
+3. **Can a different word say it?** If both readings are real, the
+   line stands alone (a headline, a lettered title) and the wrong one
+   changes the meaning or sounds offensive, reword first: add the word
+   that carries the context, or use a clearer synonym. Done when the
+   new line needs no mark.
+4. **Does rewording change the brand's wording or the brief?** Then
+   keep the words and add the one mark.
+5. **More than three marked words in a piece?** Reword; the piece
+   reads as a primer.
+
+For a voice script the rule is stricter: marks only on names and on a
+word that stays ambiguous after rewording, because the effect of a
+mark on a given voice is settled by a transcript read-back and a
+listener, never by the editor.
+
+Worked case (Sahaab Skin Clinic, fictional): a lettered title reads
+"جمال" alone. Beauty (جَمال) and camels (جِمال) are the two readings,
+and nothing in the frame settles it. Fix: "جمال بشرتك" (the beauty of
+your skin), with context in the words and no mark. In the voice script
+the same line needs none: the sentence settles it; the read-back is
+the check.
 
 ## Layout notes for the designer
 

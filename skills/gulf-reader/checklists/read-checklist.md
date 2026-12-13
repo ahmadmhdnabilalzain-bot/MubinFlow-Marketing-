@@ -4,13 +4,14 @@ Each item passes or fails on evidence in the report.
 
 1. The report names the reader (who, where, device, mood). Fails if
    any of the four is missing.
-2. The countries in the buy are listed. Fails if absent.
+2. The audience (UAE, and the resident groups) is named. Fails if
+   absent.
 3. Author and reviewer differ, and no line is one you wrote or fixed.
 4. Every line was read once for meaning and once for sound.
 5. Every Gulf marker names its country, and every one-country marker
    in a multi-country buy is a finding.
 6. Every everyday word that is not Modern Standard was tested against
-   each country in the buy.
+   each reader group in the audience.
 7. Every "you" matches the audience group; every title and honorific
    matches the owner's own materials.
 8. Religion, royalty, nation, tribe, sect and custom are each marked

@@ -70,7 +70,7 @@ https://lovethework.com/work-awards/campaigns/where-the-world-celebrates-1507768
 
 ## Arabic and audience
 
-- Source markets shape language: GCC residents and visitors (Arabic
+- Source markets shape language: UAE residents and Arab visitors (Arabic
   first, family rooms, privacy), Russia and the CIS, India, the UK,
   Germany and China each have habits; set the language list from the
   property's booking data, not a guess [judgment].

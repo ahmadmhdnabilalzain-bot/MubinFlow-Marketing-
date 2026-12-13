@@ -73,11 +73,10 @@ Voice-over: msa until a Gulf voice has passed the attested-usage voice step
 - Government, legal, clinical, tax and finance text: msa. Tharwa
   Advisory's tax pages stay msa and carry the date.
 - A Gulf word on a button for a mixed Arab audience: reads as one
-  country. Use white-dialect.
-- A word that is Levantine, Egyptian or Najdi in a UAE line: a
-  common slip. Examples: شلونك (a Kuwaiti and Iraqi shade), وش
-  (Najdi), إيش (Levantine and Hijazi). Use what the sheet lists.
-  [judgment]
+  community. Use white-dialect.
+- A word that is Levantine or Egyptian in a UAE line: a common slip.
+  Examples: كتير, عم, دلوقتي. Use what the sheet lists; the Gulf
+  reader reads the rest. [judgment]
 - An Emirati-dialect line for a non-Emirati persona: do not write
   it; follow the registers framework rule and tell the account
   manager.

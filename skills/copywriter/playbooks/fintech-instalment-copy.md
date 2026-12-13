@@ -1,5 +1,8 @@
 # Playbook: instalment-payment (BNPL) copy in two languages
 
+Map: facts, line 18; steps, 35; which amount leads, 107; the legal
+line on every asset, 129; quality gate, 161.
+
 Verified: 2026-12-11
 
 ## Trigger
@@ -100,6 +103,60 @@ not give financial advice and you never say a product is compliant.
   ideas; Latin for the brand name only.
 - **The founder wants the cap left out.** The cap is the client's
   best reassurance; show it.
+
+## Which amount leads: the one the customer receives
+
+When a fee is taken from the amount (a plan of AED 3,000 pays out
+AED 2,925), the headline figure is the amount the customer actually
+has in hand, or the total they will repay, whichever the product
+promises. Never lead with the plan size and leave the net figure to
+the terms [judgment]. The rule is the omission test in
+[consumer protection](../../compliance/consumer-protection.md): a true
+headline with the condition hidden fails in practice.
+
+1. Ask the client for four numbers: the plan amount, the fee, the
+   amount received, the total repaid. Done when they reconcile
+   (3,000 - 75 = 2,925; repaid 3,000 unless a fee is added).
+2. Write the headline with the received amount, and the plan amount
+   beside it: "Get AED 2,925 now. AED 3,000 plan, AED 75 fee." Done
+   when the fee is in the first half of the first line, in numbers.
+3. Keep one figure per sentence. Do not put the plan amount in the
+   headline and the received amount in the footnote.
+4. If the client insists on the plan amount as the lead, make the fee
+   the same size and weight on the same line, and log the decision and
+   who made it in the claims log. Done when the log row exists.
+
+## One price, one legal line, on every asset
+
+The legal line (licence line, fee and repayment wording the client's
+approver signed off) is part of the price. It travels with it.
+
+1. Make a table, one row per asset (video 6 s, story, display banner,
+   search ad, email, landing page): price block, legal line, where it
+   sits, whether it is visible without a tap. Done when no row has an
+   empty cell.
+2. The legal line sits in the same frame, panel or first line as the
+   price. A warning only on an end card, or only after a tap, fails
+   the "prominent" test in practice; put it in the first frame or the
+   caption's first line, and in the creative itself for video
+   ([financial promotion](../../compliance/financial-promotion.md)).
+3. When a format cannot carry the full line (a 6 second video, a
+   narrow banner), the short approved form goes beside the price and
+   the full line on the next screen. Ask the approver for the short
+   form in writing; never shorten it yourself. If no short form
+   exists, the format does not run.
+4. Check the pair in both languages: the same figures, the legal line
+   in each, the digits in one family ([digits and bidi](
+   ../../uae-market/digits-and-bidi.md)).
+5. After export, open each final file and read the price and the line
+   together. Done when every file shows both without scrolling.
+
+Worked case (Hamra Pay, fictional): headline "Get AED 1,920 now", a
+plan of AED 2,000 with an AED 80 fee. The 6 second video carries
+"AED 1,920 now. AED 80 fee. Licence line" as a super in frames 1 to
+72 and the full line on the end card; the story repeats the super on
+frame 1; the banner holds both in the artwork, the line in the lower
+band at the same size as the fee. The table shows 6 rows, 6 filled.
 
 ## Quality gate
 

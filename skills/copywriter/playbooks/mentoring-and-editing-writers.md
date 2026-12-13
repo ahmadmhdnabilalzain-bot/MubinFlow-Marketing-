@@ -121,6 +121,8 @@ A change is "wrong" when a named rule fails: a claim with no proof,
 a regulated word, a brief line missed, a gender or agreement error, a
 fact. Mark it must. Everything else (rhythm, a synonym, a joke) is
 taste: mark it "taste, your call". Write the note, do not describe it.
+To turn a page of marks into an error count for a client, see
+[marks and error count](../frameworks/proofreader-marks-and-error-count.md).
 
 ## Sample note (a junior's caption)
 

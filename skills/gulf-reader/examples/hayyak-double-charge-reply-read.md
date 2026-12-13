@@ -6,8 +6,8 @@ An example for the fixture client Hayyak Fitness. Fictional.
 - Author: `community-manager`
 - Reviewer: `gulf-reader`
 - Sheet: `arabic-brand-sheet` v1, signed off (social: white-dialect)
-- Reader: gym members, UAE and Bahrain, phones, late evening
-- Countries in the buy: UAE, Bahrain
+- Reader: gym members in the UAE, phones, late evening
+- Market: the UAE
 - Thread: 1,150 comments in 6 themes; the client wants replies in 90
   minutes
 - Verdict: failed (two held, one left out)
@@ -30,10 +30,10 @@ template.
 
 ## Findings
 
-### F1 reply to a Bahraini member holding a bank statement
+### F1 reply to a member holding a bank statement
 - Line: `يرجع لكم المبلغ الأحد إن شاء الله` ("the sum returns to you
   on Sunday, God willing")
-- Reader: a Bahraini member with the statement open
+- Reader: a member with the statement open
 - Reason: a day the client has not approved; `إن شاء الله` on a
   refund reads as a hedge on a legal promise.
 - Level: 2, `refused-risky`: held.
@@ -71,9 +71,9 @@ template.
 ### F5 reply to an Emirati comment ("where is my money")
 - Line: `وياكم برسالة خاصة، ونعتذر عن الإزعاج` ("with you in a private
   message; sorry for the bother")
-- Reader: a Bahraini and an Emirati reader
-- Reason: no claim, but `وياكم` leans to the coastal Gulf and
-  `الإزعاج` ("bother") shrinks a complaint.
+- Reader: an Emirati reader
+- Reason: no claim, but `وياكم` is a dialect form the sheet does not
+  list and `الإزعاج` ("bother") shrinks a complaint.
 - Level: 4. Fix: `نعتذر منكم، ونتواصل معكم برسالة خاصة.`
 
 ## To the Managing Director (mirroring)

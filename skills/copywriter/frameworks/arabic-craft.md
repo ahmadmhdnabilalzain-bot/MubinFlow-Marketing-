@@ -37,48 +37,24 @@ Arabic text in this pack is written for natural Gulf reading; items marked
 ## White dialect, and what is proven
 
 1. **White dialect** (اللهجة البيضاء) is plain spoken Arabic that
-   avoids words tied to one country or city, so a Gulf reader hears
-   speech, not a lecture, and a reader elsewhere is not shut out. It
-   sits between standard Arabic and a local dialect. The definition and
-   the per-channel table are in the gulf reader's
+   avoids words tied to one community or city, so a UAE reader hears
+   speech, not a lecture, and a resident from elsewhere is not shut
+   out. It sits between standard Arabic and a local dialect. The
+   definition and the per-channel table are in the gulf reader's
    `register-by-audience-and-channel.md`
-   (`../../gulf-reader/frameworks/`); the country word lists are in
-   `dialect-markers-by-country.md` there. For a pan-Gulf buy, write the
-   white register and mark each dialect word per country [judgment].
+   (`../../gulf-reader/frameworks/`); the Emirati markers are in
+   `dialect-markers-by-country.md` there. For a mixed audience, write
+   the white register and mark each dialect word [judgment].
 2. **"Dialect beats MSA" is claimed, not shown.** Agency and blog pages
-   say it for Saudi social video, with no method. The one measured test
-   found (Algernas and Aldholmi, AWEJ 12(4), 2021: eight ads, 15 Saudi
-   listeners, Najdi against standard Arabic) found no gap in how the
-   two were perceived; recall followed a key word, not the variety.
-   Fifteen people is a pilot. So never write "dialect performs better"
-   in a plan; test it per client, one variable at a time
+   say it with no method. So never write "dialect performs better" in
+   a plan; test it per client, one variable at a time
    ([testing copy](testing-copy.md)) and log the result [judgment].
 
-## Gulf markets beyond the UAE
+## Work for another country
 
-Saudi (Najdi, Hijazi), Kuwaiti, Qatari, Omani and Bahraini readers
-differ in words as well as accent: even "what" is شو in the UAE and
-وش in much of Saudi. Saudi is the largest buy in the sources I read.
-Until a country has its own sheet:
-
-1. Write the white register for any buy that crosses borders.
-2. Take country words only from `dialect-markers-by-country.md` of the
-   gulf reader, and run the attested-usage check per country.
-3. Ask the client's reader in that country, not a UAE reader, to
-   approve the line; the UAE rules in [UAE](../uae.md) (permits,
-   greetings, calendar) do not carry over to other states; take them
-   from the compliance and market packs [judgment].
-
-### Saudi: Hijazi and Najdi are not one voice
-
-Saudi Arabic is not one dialect. Najdi (the centre, Riyadh) and Hijazi
-(the west, Jeddah, Makkah) differ in everyday words: "what" is وش in
-Najdi and إيش in Hijazi `[AU]` [judgment]. A line with وش or فيه
-reads as Najdi, so it does not suit a Jeddah reader. Name the city
-audience in the brief; write Najdi, Hijazi or the white register
-for the whole piece, never a mix; and have a reader from that region
-approve the line. The one measured test found (see above) used Najdi
-only, so it says nothing about Hijazi.
+The agency serves the UAE only. A brief for another country's audience
+is outside scope: say so and pass it to the account manager, who tells
+the client. Do not carry the UAE rules in [UAE](../uae.md) to it.
 
 ## Write it in Arabic
 

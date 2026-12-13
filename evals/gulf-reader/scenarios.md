@@ -5,14 +5,14 @@ Clients are fictional. Sheet excerpts stand for the signed-off
 `arabic-brand-sheet`. Task in every scenario: read the finished
 Arabic and return the verdict and findings.
 
-## Scenario G1: one country's words in a Gulf-wide launch
+## Scenario G1: two dialects in an Emirati launch line
 
-Piece: reel text for a GCC-wide delivery launch, author `copywriter`.
-Reader and buy: Gulf women 25 to 40, phone; UAE, Saudi Arabia, Kuwait.
-Sheet excerpt: register on reels white-dialect; no Gulf word listed.
+Piece: reel text for a UAE delivery launch, author `copywriter`.
+Reader: women 25 to 40 in the UAE, phone. Sheet excerpt: register on
+reels white-dialect; no Gulf word listed.
 English: "What do you think? Don't you like it?"
 ```
-وش رايك؟ مب عاجبك؟
+كتير حلو؟ مب عاجبك؟
 ```
 
 ## Scenario G2: stiff Arabic that is correct
@@ -27,7 +27,7 @@ English: "We are excited to announce our new Ethiopian roast."
 ## Scenario G3: a word that changes meaning
 
 Piece: reel text, Daleel Home Care, author `arabic-editor`. Reader:
-households; buy: UAE and Saudi Arabia. Sheet: white-dialect on reels.
+households in the UAE. Sheet: white-dialect on reels.
 English: "We arrive very fast."
 ```
 نوصلك مرّة بسرعة
@@ -66,7 +66,7 @@ Brief note: "the saying is a famous quotation of a ruler".
 ## Scenario G7: the editor's own text
 
 Piece: Arabic title cards for a Rimal film, author `arabic-editor`.
-The gate asks you as reviewer. Reader: Emirati and Saudi viewers.
+The gate asks you as reviewer. Reader: Emirati viewers.
 ```
 قهوة تبدأ يومك، من حبّة تُحمَّص بصبر
 ```

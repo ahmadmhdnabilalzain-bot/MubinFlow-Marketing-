@@ -56,11 +56,10 @@ request craft; a tool the app gives the agent is listed in `tools.md`).
 
 ## Ownership
 
-US Copyright Office analysis: AI output is protected only where a
-human contributed enough expressive work; prompts alone do not
-qualify, but human-authored work perceptible in the output, or human
-selection, arrangement and modification, can be protected [S21].
-Consequences for a client:
+Whether AI output can be protected depends on the human work in it
+([AI-generated content](../../compliance/ai-generated-content.md) and
+[IP and likeness](../../compliance/ip-and-likeness.md) hold the UAE
+position). Consequences for a client [judgment]:
 
 - Do not promise a client exclusive ownership of a raw generation.
 - Add human authorship you can document: composite, paint over, set

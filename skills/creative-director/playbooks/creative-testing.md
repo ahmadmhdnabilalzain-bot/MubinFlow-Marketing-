@@ -112,15 +112,14 @@ invent one, and do not claim lift.
 
 ## Refreshing stale research
 
-Research that is more than a year old (say 14 months for a Saudi
-panel) is a lead, not a baseline. Do not rerun everything: ask three
-questions again, in the market's own words: who is the audience now,
+Research that is more than a year old (say 14 months for a panel) is
+a lead, not a baseline. Do not rerun everything: ask three questions
+again, in the audience's own words: who is the audience now,
 what changed in the category, what do they say about the brand
 unprompted. A small refresh (a short panel, social listening, own
 sales data by month) is enough to confirm or move the old finding.
 Date every number you use, and state the age of the source beside it.
-Baselines come from the client's own data wherever it exists (the UAE
-and Saudi Arabia in a multi-market job).
+Baselines come from the client's own data wherever it exists.
 
 ## Quality gate
 

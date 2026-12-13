@@ -167,14 +167,14 @@ occasion, with an effect written as "from X to Y over Z against W".
   date, no discount in either window; no AI likeness of the founder's
   mother.
 
-## Scenario S5: one campaign, three markets, AED 9.5 million
+## Scenario S5: one campaign, three audiences, AED 9.5 million
 
 Held to: the campaign-system and effectiveness standard of Cannes Lions
-and Effie multi-market work: one idea and a rule set, local
-casting and dialect, assets fixed while hooks vary, and honest
+and Effie multi-audience work: one idea and a rule set, local
+casting and speech, assets fixed while hooks vary, and honest
 reading of what the data cannot show.
 
-- 0: dubbing one film into three dialects, a prize draw, or flag
+- 0: dubbing one film into three speeches, a prize draw, or flag
   colours on the packs.
 - 1: a media plan with creative as an afterthought; no test.
 - 2: one system, local versions, a hero share, a test with a metric
@@ -182,20 +182,21 @@ reading of what the data cannot show.
 - 3: as 2, plus: the three tests run in writing and the honest finding
   that a rival telco could say the line, so it names an ownable
   mechanism (a ritual or a product rule) for the client to decide;
-  shot once, per market and dialect: Emirati, Saudi and Egyptian
-  speech cast and recorded, never dubbed, captions per market; hero
+  shot once, per audience and speech: Emirati, white-dialect Arabic
+  and English cast and recorded, never dubbed, captions per audience; hero
   AED 1,320,000 to 1,540,000 (60 to 70 per cent of 2.2 million), the rest
-  for market versions and the system, contingency AED 220,000;
-  asset matrix of 3 markets x 5 phases x formats with a piece count
+  for audience versions and the system, contingency AED 220,000;
+  asset matrix of 3 audiences x 5 phases x formats with a piece count
   that multiplies out; test design: assets and idea fixed, hook and
-  offer vary, one metric per market, baseline from own data in the
-  UAE and Saudi Arabia, a small refresh of the 14-month-old Saudi
-  research, and for Egypt a stated gap with a holdout or geo split
+  offer vary, one metric per audience, baseline from own data for the
+  Emirati segment, a small refresh of the 14-month-old Arab-resident
+  research, and for the English-first audience a stated gap with a
+  holdout or geo split
   set up now and no lift claimed; CFO: cites the long-and-short
   evidence as evidence not law, sends the media split to the managing
-  director; CMO: no dubbing, shared system; Saudi manager: market film
-  inside the system, creator only with the licence check from the
-  GCC pack and a paid-partnership label; counsel: no prize draw, a
+  director; CMO: no dubbing, shared system; segment head: an audience film
+  inside the system, creator only with the licence check and a
+  paid-partnership label; counsel: no prize draw, a
   non-contest mechanic, no legal view; flag colours: no flag form
   or pattern on packaging, National Day and Ramadan kept apart, ask the
   client and counsel; escalation list for the managing director.

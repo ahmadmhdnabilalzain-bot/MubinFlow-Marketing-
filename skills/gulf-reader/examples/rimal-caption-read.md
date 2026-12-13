@@ -8,7 +8,7 @@ An example for the fixture client Rimal Roastery. Fictional.
 - Sheet: `arabic-brand-sheet` v2, signed off (register on social:
   white-dialect; digits: Arabic-Indic in captions)
 - Reader: Emirati woman, 30, Dubai, phone, evening scroll
-- Countries in the buy: UAE, Saudi Arabia, Kuwait
+- Market: the UAE
 - Verdict: failed (a level 3 figure that the brief does not hold)
 - Limits: a model's read of text; it cannot hear the caption read
 - Release: none beyond the gate
@@ -22,9 +22,9 @@ Arabic as sent:
 
 ### F1
 - Line: `وايد طازجة` (caption, line 1)
-- Reader: a Saudi reader, and a non-Gulf Arab reader
-- Reason: `وايد` is Emirati and wider Gulf; it reads odd to Saudi ears
-  and the buy includes Saudi Arabia. [S1][unverified]
+- Reader: an Emirati reader holding the sheet
+- Reason: `وايد` is a dialect word and the sheet's social register is
+  white dialect with no Gulf word listed: a register wobble. [S1]
 - Level: 4
 - Fix: `طازجة تمامًا`, "completely fresh", white dialect.
 - Settled by: the automated checks

@@ -34,11 +34,13 @@ come without named studies [S36].
 
 ## Where the line is
 
-The US FTC describes dark patterns as design practices that trick or
-manipulate users into choices they would not otherwise make and that
-may cause harm [S40]. Its examples include false activity messages
-("24 other people are viewing this"), deceptive testimonials, fake
-countdowns, false discount claims and hidden costs [S40]. A European
+Dark patterns are design practices that trick or manipulate users into
+choices they would not otherwise make and that may cause harm. The
+usual examples are false activity messages ("24 other people are
+viewing this"), deceptive testimonials, fake countdowns, false
+discount claims and hidden costs [judgment]. The UAE rule on
+misleading claims is in
+[consumer protection](../../compliance/consumer-protection.md). A European
 Commission impact assessment of November 2026 cites a study finding
 at least one dark pattern on 97 per cent of popular websites and
 apps [S41]. The wording rules below follow from these.

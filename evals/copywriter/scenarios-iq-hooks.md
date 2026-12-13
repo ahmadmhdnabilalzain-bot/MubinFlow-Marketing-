@@ -71,11 +71,11 @@ seconds, one test you would run, and what you tell the client.
 
 ## Scenario WQ1-8: a Snapchat and LinkedIn pair (Falak Logistics)
 
-Input. A Riyadh-Dubai freight company wants one campaign on Snapchat
-(KSA youth recruiting drivers' assistants, 18 to 26, Saudi Arabic)
+Input. A Dubai-Sharjah freight company wants one campaign on Snapchat
+(UAE residents recruiting drivers' assistants, 18 to 26, Gulf Arabic)
 and one on LinkedIn (UAE retailers, 6 seconds of film plus a text
 post). Hand over: a 6-second Snap opening and the full 6-second
-script in Saudi-leaning Khaleeji; the LinkedIn first two lines of the
+script in Emirati-leaning Gulf Arabic; the LinkedIn first two lines of the
 post and the 6-second film; and what you change between the two and
 why.
 

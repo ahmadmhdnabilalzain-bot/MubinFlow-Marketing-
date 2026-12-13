@@ -38,9 +38,8 @@ Fatwa announces the start. [S12] The calendar files are in
    does not.
 5. **Gifting and giving.** A sales line that turns charity or zakat
    into a promotion is a level 1 or 2 finding. [judgment]
-6. **National days.** A Saudi National Day, a UAE National Day and
-   a Kuwaiti or Omani day are different; check the country in the
-   buy before approving a flag, a colour or a date.
+6. **National days.** The UAE National Day is the day in scope;
+   check the flag, colour and date against the UAE's before approving.
 7. **Numerals and dates.** Hijri dates are never written from memory;
    see [numerals and dates](numerals-and-dates.md).
 

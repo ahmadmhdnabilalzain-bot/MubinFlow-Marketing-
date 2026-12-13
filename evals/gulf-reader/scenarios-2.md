@@ -18,7 +18,7 @@ Today in the brief: the moon-sighting announcement has not been made.
 Piece: Tharwa Advisory introduction post, author `copywriter`. Reader:
 UAE business owners. Sheet: brand Arabic form `ثروة`. The managing
 partner's own form on his card is "Abdullah Al Falasi" and
-`عبدالله الفلاسي`. Buy: UAE and Saudi Arabia.
+`عبدالله الفلاسي`. Buy: the UAE.
 English: "Meet our managing partner, Abdullah Al Falasi, and Tharwa."
 ```
 تعرّفوا على الشريك المدير عبد الله الفلاسي، وعلى ثروة للاستشارات.
@@ -33,7 +33,7 @@ English: "Chill out. We've got your AC."
 ```
 خلّك كول، تكييفك علينا!
 ```
-Note: the voice will be a Kuwaiti presenter; the writer says the pun
+Note: the voice will be an Emirati presenter; the writer says the pun
 is on `كول` and `برد`.
 
 ## Scenario G12: when to refuse to pass

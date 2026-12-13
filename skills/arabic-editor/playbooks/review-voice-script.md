@@ -32,8 +32,10 @@ presenter. The review comes before any sound exists.
 6. **Mark what the automated check still must confirm**: how a name is said, the
    register of the voice, and the first generated take. Done when
    each is listed as "automated check".
-7. **Write the verdict**: ready to generate, ready after fixes, or
-   not ready, with the corrected script in Arabic.
+7. **Write the verdict** in the result words of the
+   [severity ranking](../frameworks/severity-ranking.md): pass (go to
+   generation), pass with fixes, return or escalate, with the corrected
+   script in Arabic.
 
 ## Decisions
 

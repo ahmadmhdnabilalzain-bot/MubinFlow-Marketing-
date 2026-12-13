@@ -33,11 +33,10 @@ poisons the learning data and any brand-deal rate card. Replace with a
 paid test with a real target and a real read.
 
 **Fake scarcity and fake countdowns.** "Only 5 left", a timer that
-restarts, a deadline that moves. UK advertising regulators have ruled
-against a "tickets remaining" bar that did not match stock and a timer
-whose offer carried on [S79][S82]. A UAE rule on false urgency sits in
-`compliance`. Replace with a true deadline and true stock; if stock is
-unknown, say nothing about it.
+restarts, a deadline that moves. A "tickets remaining" bar that does not match
+stock, or a timer whose offer carries on, misleads [judgment]. A UAE
+rule on false urgency sits in `compliance`. Replace with a true
+deadline and true stock; if stock is unknown, say nothing about it.
 
 **Fake or forged screenshots.** A chat, post or review that never
 happened, or that puts words in a real person's mouth. Replace with a
@@ -46,30 +45,29 @@ scene.
 
 **Fake news and fake-outlet mock-ups.** A page that reads as a
 newspaper report, or a named outlet that did not cover the client. An
-ad must stay recognisable as an ad [S81]. Replace with an obviously
+ad must stay recognisable as an ad [judgment]. Replace with an obviously
 styled headline treatment, or a real, dated press quote.
 
 **Invented testimonials and review posing.** Write no review as a
-customer. UK rules bar posing as a consumer and require the quote to be
-genuine, with proof and permission on file [S78]. Replace with a
+customer. Posing as a consumer misleads, and a quote must be genuine, with
+proof and permission on file [judgment]. Replace with a
 collection step: ask real customers, store the consent.
 
 **Invented apologies or sale reasons.** "We messed up, so everything is
 half price" when nothing happened. Replace with the true reason, or
 no reason.
 
-**Before and after without proof.** A regulator ruled that
-before-and-after footage with no proof it was genuine and typical was
-misleading [S80]. Replace with a labelled typical result and the
-sector's own rule.
+**Before and after without proof.** Before-and-after footage with no
+proof it is genuine and typical misleads [judgment]. Replace with a
+labelled typical result and the sector's own rule.
 
 **AI faces as real customers.** A generated person shown as a satisfied
 customer or a doctor. Replace with real, consented people or an openly
 illustrated character; see [AI assets](ai-asset-direction.md).
 
 **Undisclosed paid voices.** An investor, owner or paid creator shown
-in a quote as if neutral. The regulator found such ads misleading when
-the link was not stated [S78]. Replace with a clear label.
+in a quote as if neutral. Such an ad misleads when the link is not
+stated [judgment]. Replace with a clear label.
 
 **AI-drawn marks.** "Four hundred marks from a generator, we pick the
 best." A mark must be drawn by a named maker with rights assigned in
@@ -102,7 +100,7 @@ period, or with a ratio from the ledger. Never round up for effect.
 **An undisclosed gift to a creator.** A free tray sent to a creator
 with the line "no need to say it is a gift". Platforms have paid
 partnership labels for it, and the undisclosed link misleads
-[S78]. Replace with a labelled partnership: the label on, the gift
+[judgment]. Replace with a labelled partnership: the label on, the gift
 named in the brief, the claims limited to what is true.
 
 ## Yardstick for the rest

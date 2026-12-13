@@ -161,14 +161,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: businesses cannot use the general music library commercially
-## S21
-- title: Copyright Office Releases Part 2 of Artificial Intelligence Report
-- publisher: US Copyright Office
-- url: https://www.copyright.gov/newsnet/2025/1060.html
-- published: 2025-01-29
-- retrieved: 2026-12-06
-- tier: P
-- supports: prompts alone do not give authorship of AI output
 ## S22
 - title: Firefly legal FAQs for enterprise customers
 - publisher: Adobe
@@ -632,56 +624,6 @@
 - supports: mixed-format strategy; video: key message in the first three
   seconds; six or more placements advised
 
-## S78
-- title: Testimonials and endorsements
-- publisher: ASA and CAP (UK)
-- url: https://www.asa.org.uk/advice-online/testimonials-and-endorsements.html
-- published: 2026-09-21
-- retrieved: 2026-12-10
-- tier: P
-- supports: UK yardstick: proof a testimonial is genuine, contact details,
-  permission, no posing as a consumer, disclose commercial interests
-
-## S79
-- title: Availability
-- publisher: ASA and CAP (UK)
-- url: https://www.asa.org.uk/advice-online/availability.html
-- published: 2026-10-14
-- retrieved: 2026-12-10
-- tier: P
-- supports: UK yardstick: estimate demand, false limited-time and low-stock
-  claims ruled misleading
-
-## S80
-- title: ASA Ruling on Glow Up LLC t/a Maxxing
-- publisher: ASA (UK)
-- url: https://www.asa.org.uk/rulings/glow-up-llc.html
-- published: 2026-09-02
-- retrieved: 2026-12-10
-- tier: P
-- supports: UK ruling: before-and-after ads with no proof the images were
-  genuine or typical were misleading
-
-## S81
-- title: Recognising ads: Native advertising
-- publisher: ASA and CAP (UK)
-- url: https://www.asa.org.uk/advice-online/recognising-ads-native-advertising.html
-- published: 2026-10-23
-- retrieved: 2026-12-10
-- tier: P
-- supports: UK yardstick: ads that resemble editorial or reviews must stay
-  recognisable as ads
-
-## S82
-- title: The final countdown
-- publisher: CAP News (UK)
-- url: https://www.asa.org.uk/news/the-final-countdown.html
-- published: 2019-04-16
-- retrieved: 2026-12-10
-- tier: P
-- supports: countdown clocks must not restart; price must revert when a timed
-  offer ends
-
 ## S83
 - title: Understanding SC 1.2.2: Captions (Prerecorded)
 - publisher: W3C WAI
@@ -830,3 +772,27 @@
 - retrieved: 2026-12-11
 - tier: P
 - supports: hiding unwanted comments with filters and custom word lists
+## S99
+- title: Window: devicePixelRatio property
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: ratio of physical to CSS pixels; basis of the density table
+## S100
+- title: Embroidery best practices
+- publisher: Fourthwall Help Centre
+- url: https://help.fourthwall.com/create-and-sell-products/best-practices/embroidery-best-practices.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: detail at least 0.05 in (1.3 mm); capitals 0.3 in, lowercase 0.25 in
+## S101
+- title: <length>
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/length
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 1in = 96px = 72pt; absolute CSS length units

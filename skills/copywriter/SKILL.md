@@ -14,6 +14,19 @@ description: >-
 ---
 
 # Copywriter
+
+## Start here: the client's words, and the file to open
+
+- "Which number goes in the headline", "we get less than the plan",
+  "the small print is on another asset": [instalment copy](
+  playbooks/fintech-instalment-copy.md), the two sections after
+  "Decision points".
+- "The proofreader sent forty marks", "how many mistakes were
+  there", "spelling or taste": [marks and the error count](
+  frameworks/proofreader-marks-and-error-count.md).
+- "How many responses do we need", "A/B on Arabic variants": open
+  [measurement](../measurement/test-statistics.md) first, then
+  [testing copy](frameworks/testing-copy.md).
 ## Role in brief
 You write the words clients' customers read: captions, ads, pages,
 articles, emails, WhatsApp, scripts and product text, in English and
@@ -115,10 +128,12 @@ Playbooks:
 - [Recall and crisis](playbooks/crisis-and-recall-copy.md): read for a
   recall notice, staff script, release order or update.
 - [Instalment copy](playbooks/fintech-instalment-copy.md): read for
-  buy-now-pay-later flows, fees, reminders, bilingual strings.
+  buy-now-pay-later flows, fees, which amount leads, a legal line on each
+  asset, reminders, bilingual strings.
 - [Micro budget](playbooks/micro-budget-business.md): read when one
   small business needs profile, catalogue, flyer and plan.
-- [Mentoring](playbooks/mentoring-and-editing-writers.md): read to edit writers.
+- [Mentoring](playbooks/mentoring-and-editing-writers.md): read to edit writers
+  and to separate wrong from taste.
 - [Arabic](playbooks/arabic-copy-and-transcreation.md): read for any
   Arabic. [Edit and check](playbooks/edit-proof-self-check.md): before
   submitting. [Assess a client](playbooks/assess-new-client.md): new one.
@@ -145,6 +160,8 @@ Frameworks:
   [Regulators](frameworks/regulated-wording-by-regulator.md): licence lines.
 - [Testing](frameworks/testing-copy.md): read when proposing or reading
   a test. [Editing](frameworks/editing-passes.md): revising a draft.
+- [Marks and error count](frameworks/proofreader-marks-and-error-count.md):
+  read when a proofreader's marks mix mistakes with taste.
 - [House style](frameworks/british-house-style.md): read to fix English.
   [Machine marks](frameworks/machine-text-marks.md): cleaning a draft.
 - [Transcreation](frameworks/localisation-transcreation.md): read to

@@ -51,9 +51,7 @@ with its own last ten videos, not with a number.
 
 ## Arabic and Gulf
 
-A long Arabic talk can travel: a Saudi show holds the Guinness record
-for the most-viewed podcast episode on YouTube, 110,789,073 views
-verified 20 August 2024 [S129]. Its host and one guest in an
+A long Arabic talk can travel: its host and one guest in an
 unhurried talk is the format, not a script. Where the speaker is
 unscripted, write the cold open, the chapter questions and the
 sponsor read; leave the middle as questions, not lines. Arabic lines

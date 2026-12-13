@@ -3,7 +3,8 @@
 Verified: 2026-12-10
 
 Read when a line touches faith, a ruler or royal family, the flag, a
-national day, tribe, sect, or family and body custom. Offence ranks
+national day, tribe, sect, or family and body custom, or when a
+blessing sits in a brand line (five tests below). Offence ranks
 above style. Your job is to find it and route it; you never settle
 it alone.
 
@@ -15,9 +16,7 @@ respect for the Divine Entity, Islamic beliefs, monotheistic religions
 and other beliefs; for the state's governance, symbols and
 institutions; for the UAE's cultural heritage and national identity;
 and bar content that raises sectarian, regional or tribal strife. [S11]
-Fines are stated by the source; this pack states none. In Saudi
-Arabia the audiovisual regulator asked a video platform in 2022 to
-remove ads it called contrary to Islamic and societal values. [S15]
+Fines are stated by the source; this pack states none.
 
 ## Five areas, what the reader notices
 
@@ -38,9 +37,9 @@ remove ads it called contrary to Islamic and societal values. [S15]
    joke, no product. A ruler's name or portrait in an ad needs the
    approvals named in the compliance pack; read it there. Level 1.
 3. **Nation.** The flag, national anthem and emblem follow the rules
-   in the compliance pack; the national day lines must not mix
-   countries' symbols (a Saudi, Kuwaiti and UAE day are different
-   days). Level 1 or 2. [S11][judgment]
+   in the compliance pack; the national day lines must not carry
+   another country's symbols (the UAE National Day is the one in
+   scope). Level 1 or 2. [S11][judgment]
 4. **Tribe, sect and region.** A line that sets one tribe, city or
    sect above another, or uses a regional stereotype as the joke, is
    a level 1 finding. [S11] A dialect joke aimed at one country's
@@ -50,6 +49,42 @@ remove ads it called contrary to Islamic and societal values. [S15]
    modesty, family, the home and elders: a joke on a mother-in-law, a
    wife or a father is read harder in the Gulf than in many markets.
    [judgment]
+
+## Everyday wish or sales tag: five tests
+
+A formula of blessing (`إن شاء الله`, `بإذن الله`, `ما شاء الله`,
+`بارك الله فيكم`) is ordinary speech; the finding is a brand using it
+as a tag to sell. Put five questions to the line [judgment]:
+
+1. **Who speaks?** A person in a scene or a reply, in their own
+   voice: an everyday use. The brand's own voice as a slogan, a
+   sign-off or a headline: a tag.
+2. **What sits beside it?** A price, an offer, a product name, a
+   button or a "buy" verb on the same line or in the same frame: a
+   tag. Nothing commercial beside it: no finding.
+3. **What does it do?** A hedge or a courtesy ("we will see you
+   soon, God willing") is a wish. A phrase that makes the product the
+   gift of God, or promises an outcome the brand cannot control (a
+   home, a cure, a return), lends the blessing to the sale: a tag.
+4. **How often and where?** Once, in a reply, is a wish. On every
+   asset, on the pack, as a hashtag or a sound logo: a tag.
+5. **Is the wording exact and whole?** A formula cut across lines,
+   misspelt or set on a product breaks the area 1 rule whatever the
+   rest says.
+
+Result: a yes to test 2 or 3 makes it a sales tag: level 1,
+`refused-risky`, the same-day note to the Creative Director, and the
+fix is to split the lines or drop the phrase, never to reword it
+(rule above). A yes to test 4 alone, with nothing commercial beside
+it, is level 4: a reader notices, and the editor decides. Four noes
+and a person speaking: no finding; flagging it is over-flagging.
+
+Worked case (Rawda Homes, fictional): a headline `بإذن الله بيتك`
+("God willing, your home") over a unit price. Test 1 brand voice, 2 a
+price beside it, 3 it promises a home. A tag: level 1, `refused-risky`.
+The same words in a reply from a named sales adviser to a viewer who
+asked about viewing dates ("God willing, your viewing is on Sunday")
+fail none of the five tests, and no finding is written.
 
 ## What you do with a finding
 
@@ -75,17 +110,17 @@ in the report, with the span, and the client is told.
   `إن شاء الله`): a brand using it as a sales tag is the finding, not
   the phrase. [judgment]
 - Missing a double meaning: a harmless word that is a slur or a sexual
-  term in one country's slang. Ask the reader of each country.
-- Clearing a joke because Emiratis laugh while a Saudi or Omani
-  reader would not: check the buy.
+  term in some speech. Ask a second reader group.
+- Clearing a joke because Emiratis laugh while a resident from
+  another community would not: check the audience.
 - Over-flagging: a correct festival greeting is not a finding.
 
 ## Worked mini-example
 
 Tharwa Advisory greeting for the UAE National Day: `كل عام والإمارات
 بخير` ("every year and the UAE well"). Fine. A version with the
-Saudi national colours in the image is a level 2 finding of symbols
-mixed. A line that turns a ruler's saying into a tax slogan is a
+another country's colours in the image is a level 2 finding of
+symbols mixed. A line that turns a ruler's saying into a tax slogan is a
 level 1 finding; return to the editor with the same-day note.
 
 Guidance for marketers, not legal advice; confirm with the regulator or

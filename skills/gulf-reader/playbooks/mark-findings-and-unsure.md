@@ -16,8 +16,8 @@ the `arabic-editor` pack, holds the framework).
 One finding per issue, in six fields:
 
 1. **Line**: the Arabic text, quoted, with its place (caption line 2).
-2. **Reader**: who reacts: an Emirati, a Saudi, a Kuwaiti, any Gulf
-   reader, a non-Gulf Arab, a listener.
+2. **Reader**: who reacts: an Emirati, an Arab resident of another
+   nationality, any Gulf reader, a non-Gulf Arab, a listener.
 3. **Reason**: why they react, one sentence; a source tag where a
    fact is volatile.
 4. **Level**: 1 to 5 on the editor's scale.
@@ -31,19 +31,20 @@ Done when every field is filled; a finding with no reason is withdrawn.
 ## Levels, as you meet them
 
 - Level 1: religious, royal, national, tribal or sectarian offence; a
-  double meaning that is sexual or insulting in a market in the buy.
+  double meaning that is sexual or insulting for a reader group in the audience.
 - Level 2: wrong audience of address; wrong meaning for a Gulf
   reader; a persona mocked.
 - Level 3: a name, number or date that differs from the sheet or the
   English; a Hijri date from memory.
 - Level 4: a reader notices: register wobble, one country's marker in
-  a GCC line, a calque, a forward endearment.
+  another speech's word in an Emirati line, a calque, a forward endearment.
 - Level 5: a better word, a smoother rhythm; never blocks.
 
 ## The verdict
 
-1. `passed`: no finding above level 5, and no line left unsettled
-   except those the report names as avoided or left out.
+1. `passed`: no finding at levels 1 to 4 (level 5 notes may remain), and
+   no line left unsettled except those the report names as avoided or
+   left out.
 2. `passed` with fixes: one or two level 4 findings and nothing
    higher. Say it in the verdict line, list each fix, and say the gate
    holds release until the editor takes or declines each one.

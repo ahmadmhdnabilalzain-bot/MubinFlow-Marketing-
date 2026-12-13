@@ -38,7 +38,9 @@ adapted from an English advert, in a `copy-deliverable` or a
 6. **Check the landing page** the advert points to, when Arabic: the
    same names, price and qualifier. Done when they match or a finding
    exists.
-7. **Rank and write** with a pass or fail for each asset.
+7. **Rank and write** with a result for each asset in the words of
+   the [severity ranking](../frameworks/severity-ranking.md): pass,
+   pass with fixes, return or escalate.
 
 ## Decisions
 

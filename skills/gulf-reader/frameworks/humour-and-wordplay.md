@@ -11,11 +11,11 @@ skill is to find what can break it, and to say `unsure` honestly.
 1. **A pun lives in one accent.** The Emirati `ك` as `تش` and `ج` as
    `ي` change which words sound alike, so a pun that works in Modern
    Standard may not work spoken, and a spoken pun may not read on a
-   page. [S2] A Kuwaiti, Omani or Najdi accent shifts different
-   sounds. [S1][S3][S4]
-2. **A joke needs one country's context.** A reference to a Kuwaiti
-   serial, a Saudi comedian or an Emirati proverb lands for that
-   audience and is blank elsewhere. [S3][judgment]
+   page. [S2] A speaker of another accent shifts different
+   sounds. [S1]
+2. **A joke needs one community's context.** A reference to a
+   serial, a comedian or an Emirati proverb lands for that audience
+   and is blank elsewhere. [judgment]
 3. **Register clash is the joke, and the reader may not see it.** A
    mock-formal line on a casual brand is funny only if the reader
    knows the brand is joking. [judgment]

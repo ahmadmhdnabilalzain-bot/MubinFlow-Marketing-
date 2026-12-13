@@ -14,7 +14,7 @@ use them, and use the fix.
 
 - من الحبّة إلى الكوب: "bean to cup" word for word. Say what is done:
   حبوب نحمّصها هنا ونسكبها لك.
-- محاصيل (coffee): lots or harvests, as Saudi coffee guides use it;
+- محاصيل (coffee): lots or harvests, as coffee guides use it;
   not origins. For origins write ثلاثة بلدان.
 - احصل على: cold and stock. Write لك، خذ، اطلب (اطلبي to a woman).
 - مزوّداً بالشحن: "equipped with charging". Write عند كل مقعد مقبس شحن.
@@ -31,10 +31,9 @@ your own list in the deliverable.
 
 ## Hooks list before any greeting
 
-Before you draft an Eid, Ramadan, Founding Day or National Day line,
-write down the local hooks and pick one: the Eidiya (عيدية), the
-UAE wish عساكم من عوّاده, the Saudi wish أعاده الله علينا وعليكم
-باليمن والبركات, the day's own phrase (يوم التأسيس, اليوم الوطني).
+Before you draft an Eid, Ramadan or National Day line, write down the
+local hooks and pick one: the Eidiya (عيدية), the UAE wish
+عساكم من عوّاده, the day's own phrase (اليوم الوطني).
 Do not glue a slogan to a wish. Use one spelling of each greeting
 across copy, design and film (عيد مبارك or عيدكم مبارك, not both).
 
