@@ -246,3 +246,4 @@ Templates, examples, checklists, reference:
 - [Tools](tools.md): read to check what a tool can do.
 - [Sources](sources.md): read when tracing any tag [S..].
 - [Design foundations](../design-foundations/SKILL.md): type, fonts, UI.
+- [Engineering index](library/f4/index.md): read for code, APIs, auth.
