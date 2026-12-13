@@ -215,6 +215,29 @@ creators".
 4. "Gifted": add "Ad" and a gifting disclosure to the caption [S2].
 5. Creators need permits; see advertiser-and-creator-permits.md.
 
+<a id="who-decides"></a>
+
+## Who decides a claim or a disputed element
+
+Nobody at the agency approves a claim, and nobody reviews one in a
+loop. The agency makes no compliance claim and has no reviewer, so
+"send it to compliance" or "ask a person" is never the answer. [judgment]
+
+- The decider is the issuing authority's published rule, and the
+  client's own legal adviser. The client signs the claim; the agency
+  does not. Quote the rule and its source tag [S1][S2].
+- The agency's step is the neutral default: leave the element out, or
+  use the neutral wording (a provable fact, no superlative, no symbol,
+  no scripture, no regulator name). The piece goes on without it.
+- Write a short note of the risk on the record: the element, the rule
+  that fired, the neutral version used, and what the client may supply
+  to restore the original (a permit, an approval, the adviser's written
+  answer). Send it to the client in writing.
+- Run the automated checks the role pack names. They hold the item; no
+  person releases it. See [stop rules](stop-rules.md).
+- A disputed element stays out until the client's written answer is on
+  file. If the answer never comes, the neutral version ships.
+
 ## Hold the item and ask the client in writing when
 
 - The creative uses national symbols, rulers' images, religious text
