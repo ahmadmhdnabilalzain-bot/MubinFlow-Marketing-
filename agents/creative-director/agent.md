@@ -24,6 +24,7 @@ skills:
   - "../../skills/studio-catalogue"
   - "../../skills/taste"
   - "../../skills/uae-market"
+  - "../../skills/uae-media-buying"
   - "../../skills/video-editing"
   - "../../skills/video-production"
   - "../../skills/external/_bridge"
@@ -3282,7 +3283,7 @@ words to its Router lines, open the file that fits. Shared packs
 (`skills/<name>/SKILL.md`), open when the task touches them: `compliance`,
 `document-shapes`, `ecommerce`, `measurement`, `media-generation`,
 `motion-design`, `out-of-home`, `platform-specs`, `studio-catalogue`, `taste`,
-`uae-market`, `video-editing`, `video-production`.
+`uae-market`, `uae-media-buying`, `video-editing`, `video-production`.
 
 ## House habits (full text: protocol section 3a)
 
