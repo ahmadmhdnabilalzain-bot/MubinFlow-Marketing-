@@ -233,6 +233,7 @@ Template, examples, checklists:
   defect hunt, two languages.
   [Arabic review](checklists/arabic-review.md): anything with Arabic.
   [Calques](checklists/arabic-calques-and-surfaces.md): Arabic lines, greetings.
+- [Offer, proof, price, strategy](g2-index.md): [files](library/g2/index.md).
 Reference: [UAE](uae.md) (language, calendar, price wording),
 [Tools](tools.md) (checkers, copy fields), [Sources](sources.md) (trace a tag).
 Facts not restated here: [UAE market](../uae-market/SKILL.md),

@@ -37,42 +37,39 @@ missing is stated.
 - Surveys and interviews for language: **thin**.
   `copywriter/frameworks/voice-of-customer.md` mines found text; no interview
   script or survey design for language
-- Jobs to be done and motives: **missing**. No method to turn customer motive
-  into copy angles
-- Personas and audience segments for copy: **thin**. Audience words held in
-  `copywriter/frameworks/voice-of-customer.md`; no persona or segment-to-message
-  method
+- Jobs to be done and motives: **held**.
+  `copywriter/library/g2/jobs-and-segments.md`
+- Personas and audience segments for copy: **held**.
+  `copywriter/library/g2/jobs-and-segments.md`
 
 **Market**
 
-- Competitor message audit: **thin**. One line in
-  `copywriter/frameworks/specificity-proof-claims.md`; no competitor message map
-  or white-space method
-- Category conventions and breaking them: **missing**. No method for reading
-  category codes and choosing where to break them
-- Insight and tension writing: **missing**. Briefs carry an insight field;
-  nothing teaches how to find or write one
+- Competitor message audit: **held**.
+  `copywriter/library/g2/competitor-message-map.md`
+- Category conventions and breaking them: **held**.
+  `copywriter/library/g2/insight-and-tension.md`
+- Insight and tension writing: **held**.
+  `copywriter/library/g2/insight-and-tension.md`
 - Awareness stages (Schwartz): **held**.
   `copywriter/frameworks/awareness-stages.md`
-- Market sophistication stages: **thin**. Named in
-  `copywriter/frameworks/awareness-stages.md`; no stage-by-stage claim ladder
+- Market sophistication stages: **held**.
+  `copywriter/library/g2/jobs-and-segments.md`
 ### Strategy
 
 **Positioning**
 
-- Value proposition and reason to believe: **thin**. Used as a word only; no
-  value-proposition builder or reason-to-believe table
-- Messaging architecture and hierarchy: **thin**.
-  `copywriter/playbooks/brand-voice-and-messaging.md` covers voice; no message
-  house or hierarchy per audience
+- Value proposition and reason to believe: **held**.
+  `copywriter/library/g2/message-house.md`
+- Messaging architecture and hierarchy: **held**.
+  `copywriter/library/g2/message-house.md`
 - Brand voice and tone charts: **held**.
   `copywriter/playbooks/brand-voice-and-messaging.md`
 - Brand platform, manifesto and purpose lines: **held**.
   `copywriter/playbooks/brand-platform-and-launch-film.md`
-- Big idea and campaign concepting: **thin**.
-  `copywriter/playbooks/brand-platform-and-launch-film.md`; no idea-generation
-  methods (provocation, inversion, insight-to-idea ladder) or idea scoring
-- Reading and challenging a creative brief: **thin**.
+- Big idea and campaign concepting: **held**.
+  `copywriter/library/g2/idea-methods.md`
+- Reading and challenging a creative brief: **held**.
+  `copywriter/library/g2/challenge-a-brief.md`
 `document-shapes/creative-brief.json` is a shape only; no method for questioning
   a weak brief
 - Naming and taglines: **held**. `copywriter/playbooks/names-and-taglines.md`
@@ -89,31 +86,25 @@ missing is stated.
   `copywriter/frameworks/headlines-hooks-ctas.md`
 - Specificity and proof: **held**.
   `copywriter/frameworks/specificity-proof-claims.md`
-- Offers, pricing and price framing in copy: **thin**.
-  `copywriter/frameworks/static-ad-copy-formats.md` and
-  `copywriter/playbooks/fintech-instalment-copy.md`; no general price-framing
-  table (anchor, unit price, per-day, bundle)
-- Guarantees and risk reversal: **thin**. Wording limits in
-  `copywriter/frameworks/policy-safe-wording.md`; no guarantee and risk-reversal
-  craft
+- Offers, pricing and price framing in copy: **held**.
+  `copywriter/library/g2/offer-and-price-framing.md`
+- Guarantees and risk reversal: **held**.
+  `copywriter/library/g2/guarantees-and-risk-reversal.md`
 - Social proof and testimonials: **held**.
   `copywriter/frameworks/persuasion-and-manipulation.md`,
   `copywriter/frameworks/specificity-proof-claims.md`
-- Objection handling and FAQs: **thin**. FAQ step in
-  `copywriter/playbooks/landing-page-copy.md`; no objection-mining and
-  answer-ordering method
+- Objection handling and FAQs: **held**.
+  `copywriter/library/g2/objection-mining.md`
 - Urgency and scarcity done honestly: **held**.
   `copywriter/frameworks/persuasion-and-manipulation.md`
-- Long copy versus short copy: **thin**. No rule for when long beats short by
-  awareness stage and price
+- Long copy versus short copy: **held**.
+  `copywriter/library/g2/long-vs-short-copy.md`
 
 **Psychology**
 
-- Cialdini principles: **thin**. Named in
-  `copywriter/frameworks/persuasion-and-manipulation.md`; the six principles are
-  not worked into copy moves
-- Behavioural economics (loss aversion, anchoring, defaults): **missing**. Loss
-  aversion, anchoring, defaults, choice overload, framing are not taught
+- Cialdini principles: **held**. `copywriter/library/g2/behavioural-levers.md`
+- Behavioural economics (loss aversion, anchoring, defaults): **held**.
+  `copywriter/library/g2/behavioural-levers.md`
 - Manipulation line and dark patterns: **held**.
   `copywriter/frameworks/persuasion-and-manipulation.md`
 - Emotion, narrative and storytelling: **thin**. Hooks held; no story craft
@@ -130,8 +121,7 @@ missing is stated.
 - Search ads (RSA) copy and variant matrices: **held**.
   `copywriter/playbooks/paid-ad-copy.md`,
   `copywriter/examples/daleel-search-ads.md`
-- Paid social copy: **thin**. `copywriter/playbooks/paid-ad-copy.md` is
-  search-led; no Meta, TikTok, Snapchat and LinkedIn text-field craft
+- Paid social copy: **held**. `copywriter/library/g2/paid-social-copy.md`
 - Static ad copy formats and display: **held**.
   `copywriter/frameworks/static-ad-copy-formats.md`
 - Radio copy: **held**. `copywriter/playbooks/radio-copy.md`
@@ -185,8 +175,7 @@ missing is stated.
 - Speeches and event scripts: **thin**. Spoken-word rules in
   `copywriter/playbooks/long-form-and-podcast-scripts.md`; no speech or
   event-script craft
-- Marketplace listings (noon, Amazon): **thin**. Rules in
-  `ecommerce/marketplace-listings.md`; the copywriter pack does not teach title
-  and bullet craft
+- Marketplace listings (noon, Amazon): **held**.
+  `copywriter/library/g2/marketplace-copy.md`
 
 Continues in copywriter-2.md.
