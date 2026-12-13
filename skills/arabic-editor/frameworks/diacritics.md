@@ -77,6 +77,38 @@ your skin), with context in the words and no mark. In the voice script
 the same line needs none: the sentence settles it; the read-back is
 the check.
 
+## Stripping marks from data
+
+Read when a search index, a match key or a name list must ignore
+vowel marks. Strip only the named set. [unverified here: a given
+platform's own normalisation]
+1. **Normalise to NFC first.** Decomposed text splits a letter such as
+   آ into alef plus madda; strip before composing and the letter is
+   damaged. Done when the list is in NFC.
+2. **Strip only the named set:** U+064B to U+0652, and U+0670 only if
+   asked. Never the whole combining range: it holds the hamza and
+   madda marks (U+0653 to U+0655) that letters such as آ أ إ ؤ ئ
+   depend on. Done when the pattern lists those code points, not a
+   category.
+3. **Compare before and after** on a word list and report every
+   letter that changed:
+   `node skills/arabic-editor/scripts/strip-marks.mjs <words>`. Done
+   when the report is on the note.
+4. **Work the cost of the opt-out.** A reader who opts out of
+   stripping keeps exact matching but loses recall for unmarked
+   queries; state both and who decides.
+
+Worked example (Mizan Library, fictional search index). The client
+asks for "all marks stripped". A pattern over the whole combining
+range, run on text stored decomposed, turns آمِن (alef, madda, mim) into
+امن: the madda is gone and the search key is another word. The script
+run on مُحَمَّد، آمِن، مَسْؤُول gives محمد، آمن، مسؤول with no letter
+changed, because it composes to NFC first and strips only the named
+set. Finished output: the named set only,
+NFC first, a before-and-after list of 3 words, 0 letters changed.
+Opt-out: keeping the marked form for exact search costs one extra
+field per record. The client decides.
+
 ## Layout notes for the designer
 
 Arabic with marks needs a larger line height than Latin, so a box set

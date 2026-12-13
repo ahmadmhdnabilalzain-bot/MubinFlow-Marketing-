@@ -38,6 +38,13 @@ Surface:
     because the tool chose it, against the brand's rule.
 13. **Number or gender disagreement** ("ثلاثة سنوات"): see the spelling
     and grammar framework.
+14. **Copied intensifier**: "very excited" as an adjective plus جداً
+    ("نحن متحمسون جداً") where a verb or a noun carries the feeling
+    ("يسعدنا", "فرحتنا"). One in a text can stand; a text that
+    intensifies every adjective is a tell.
+15. **Copied purpose clause**: "in order to make X Y" as "من أجل جعل
+    صباحك أجمل". Natural Arabic uses ل plus a verb: "ليكون صباحك
+    أجمل", or states the benefit directly.
 
 An ordinary phrase is not a tell: "لا تفوّت الفرصة" is natural Arabic.
 
@@ -98,7 +105,7 @@ noun itself starts with ل, three lams meet and the shadda marks it:
 
 1. Any meaning-level tell: return the piece, with that finding first,
    because a line edit leaves the English skeleton. One is enough.
-2. Otherwise count the surface tells (5 to 13) by kind: three or more
+2. Otherwise count the surface tells (5 to 15) by kind: three or more
    kinds, or the same kind in three lines, return as "reads as
    translated; rewrite from the brief", quoting the three worst
    lines and the English brief line they serve. [judgment]
@@ -136,6 +143,48 @@ Changes: "قوموا بزيارة" to "زوروا" (visit); "قوموا بتجر
 (try); kept "أهلاً بكم في بيتكم" (welcome to your home: natural). Not
 done: "زُر ... وجرّب" in the singular; that changes the person of
 address, which the sheet decides.
+
+## Fresh-write test
+
+Grammar-correct is not the test: a line can pass every spelling and
+agreement check and still be English in Arabic dress. Run these steps
+on every promotional line that reads fluent but translated.
+
+1. **Hide the English.** Gloss the draft in plain English from the
+   Arabic alone, then write the idea fresh, as a Gulf copywriter would
+   for this register. Done when a fresh Arabic line exists for each
+   draft line, written before you look at the draft again.
+2. **Compare clause by clause.** Every difference between the fresh
+   line and the draft is a possible finding. Done when each difference
+   is a finding, or is noted as the author's taste (level 5).
+3. **Check the two tells the list lacks:** tell 14 (copied
+   intensifier) and tell 15 (copied purpose clause). Done when each is
+   found or ruled out line by line.
+4. **Run the script, fix, run again.**
+   `node skills/arabic-editor/scripts/translated-tells.mjs <file>`
+   counts the listed tells per 100 words and prints each with its
+   line. Done when the second run shows the count you expect.
+
+Worked example (Marsa Bakehouse, fictional; a launch caption of five
+lines, every one grammatical). The script finds six tells in 30 words
+(20 per 100):
+- "نحن سعداء جداً بافتتاح فرعنا الجديد" (we are very happy to open our
+  new branch). Fresh: "يسعدنا افتتاح فرعنا الجديد" (opening our new
+  branch pleases us). Tell 14.
+- "من أجل جعل صباحك أجمل، خبزنا طازج". Fresh: "ليكون صباحك أجمل،
+  خبزنا طازج" (so that your morning is nicer, our bread is fresh).
+  Tell 15.
+- "قم بزيارتنا واستمتع بخبزنا الدافئ". Fresh: "زرنا وتذوّق خبزنا
+  الدافئ" (visit us, taste our warm bread). Tell 5; person unchanged,
+  as the sheet speaks to one reader.
+- "نحن فخورون جداً بوصفات العائلة". Fresh: "نفخر بوصفات العائلة"
+  (we take pride in family recipes). Tell 14.
+- "يتم تحضير العجين من خلال طرق تقليدية". Fresh: "نحضّر العجين
+  بطريقة تقليدية" (we prepare the dough the traditional way). Tells
+  10 and "من خلال".
+Finished output: three kinds of surface tell, and the same kind in two
+lines: return as "reads as translated; rewrite from the brief", with
+the five fresh lines offered. After the fix the script shows 0.
 
 ## How to find them
 

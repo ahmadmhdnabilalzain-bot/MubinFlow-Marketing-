@@ -15,10 +15,11 @@ its limits and its pitfalls.
   Pitfall: reading a draft of the sheet as if it were the rule.
 - **artifact_submit**: stores the editor's own document, the brand
   sheet, as a draft or in review. The text rule of the document
-  schema applies: embedding and isolate controls (U+202A to U+202E and
-  U+2066 to U+2069) are refused in stored text, so direction fixes in
-  copy use the left-to-right mark or the Arabic letter mark; isolates
-  belong to the layout markup. [S1][S3]
+  schema applies to stored agency documents only: embedding and isolate
+  controls (U+202A to U+202E and U+2066 to U+2069) are refused there,
+  so direction fixes in those documents use the left-to-right mark or
+  the Arabic letter mark. Client text may carry isolates (U+2066 to
+  U+2069), never embeddings; see the mixed-direction framework. [S1][S3]
 - **review_record**: records a verdict on a document that lists the
   editor as reviewer: agree, change or object, with the findings as the
   note. The note is the review in the shape of the severity framework.
