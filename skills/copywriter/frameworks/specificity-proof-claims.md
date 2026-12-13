@@ -116,6 +116,29 @@ says more.
 - A qualifier that contradicts the headline is a removal in disguise;
   remove the claim.
 
+## Quoting a typical figure
+
+A typical figure can be true and still mislead. Before it prints:
+
+1. **Name the statistic** (median or mean), the base (orders, visits,
+   customers) and the period.
+2. **Compute the peak** (worst case or 95th percentile) and the share
+   of cases above the typical figure you quote.
+3. **Ask whether the reader's decision depends on the worst case.** A
+   buyer planning around a deadline cares about the tail, not the
+   middle.
+4. **Disrupted periods**: say whether each is in or out of the figure,
+   and warn the reader in the line itself ("typical, outside the works").
+5. **Rule**: a figure that is true but misleads for the reader's
+   decision is a claim to qualify or drop. The standard is what the
+   reader will believe, not what the table permits.
+
+Worked case (invented): a florist's data show a median delivery of 1
+day, but in a holiday week one order in five took 4 days. Quote
+"median 1 day, most weeks; allow 4 days in holiday weeks" [judgment],
+with the base, the period and the holiday week stated, or drop the
+speed claim.
+
 ## Social proof in ads: the honesty rules
 
 1. Hold documentary proof that each quote is genuine and contact

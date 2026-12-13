@@ -19,8 +19,10 @@ exists, placement limits, and the gulf-reader's attested-usage check
    Done when each field carries its route and reason.
 2. **Fix the register** (MSA, light Khaleeji, or Khaleeji) and the
    address form from the voice guide
-   ([Arabic craft](../frameworks/arabic-craft.md)). Done when the brief
-   says who is speaking to whom.
+   ([Arabic craft](../frameworks/arabic-craft.md)). Open the [Arabic
+   review checklist](../checklists/arabic-review.md) now, not at the
+   end, and run it as you write. Done when the brief says who is
+   speaking to whom.
 3. **Collect Arabic customer phrases**: reviews, WhatsApp, comments in
    Arabic, tagged with nationality when visible. Done when at least
    five Arabic phrases are logged, or the gap is flagged.
@@ -41,7 +43,7 @@ exists, placement limits, and the gulf-reader's attested-usage check
    wording; confirm variants with the SEO Specialist.
 9. **Seasonal wording**: use greetings from [UAE](../uae.md); never
    reuse last year's Eid text without checking dates.
-10. **Attested-usage check**: run the [Arabic review
+10. **Attested-usage check**: finish the [Arabic review
     checklist](../checklists/arabic-review.md) with the gulf-reader's
     attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`).
     Done when each item is signed or marked "not reviewed", with the risk
@@ -61,6 +63,33 @@ exists, placement limits, and the gulf-reader's attested-usage check
   for facts; transcreate persuasive lines; review everything.
 - **Medical, tax and legal Arabic**: translate, do not transcreate;
   the subject approver reads the Arabic too.
+
+## Short on time
+
+Nothing waits for a person (`LEDGER.md` 4cx, 4er). The automated path,
+in this order; each step ships with its risk line:
+
+1. The attested-usage sheet
+   (`../../gulf-reader/templates/review-attested-usage-sheet.md`):
+   two dated Emirati sources per risky word, or the plainer line.
+2. Three blind readers, dated and marked "checked by automated readers".
+3. Back-translation to plain English, matched line by line to the brief.
+4. Script checks for digits and direction (see
+   [digits and bidi](../../uae-market/digits-and-bidi.md)).
+
+If a step cannot run in the time, say which, write the risk line, ship
+the plainer line. Never write that a person checked it.
+
+## When checks disagree
+
+- The plainer Modern Standard line wins
+  (`../../gulf-reader/frameworks/attested-usage.md`, step 4).
+- Add one more automated read, or back-translate the disputed phrase.
+- Record what each check can and cannot settle. A pass by one check is
+  not proof of attested use; two agreeing reads with no source still
+  leave the plainer line standing.
+- A piece that fails twice is refused, never escalated to a person.
+- Say the residual risk in one line next to the line you ship.
 
 ## Quality gate
 

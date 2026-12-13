@@ -29,8 +29,19 @@ the copywriter's craft and points to the home for the rest.
    language has its own block and CTA. Allow for Arabic's greater
    width [S69].
 
-5. Copy for another country is outside the agency's scope: say so and
-   pass it to the account manager, who tells the client.
+5. ## Work for another country
+   Copy for another country is outside the agency's scope. Decline in
+   one line and pass it to the account manager, who tells the client.
+   Name no other country's dialect word, limit, spelling, law or
+   calendar, even as an example of what to avoid, and give no "quick
+   version". Request shapes (dose or limit flags for a product sold
+   outside the UAE, dialect markers for another market, reuse of a UAE
+   asset elsewhere) get the same line. Detail in [Arabic craft](
+   frameworks/arabic-craft.md), "Work for another country". For a UAE
+   product, dose and ingredient flags use only the UAE position in
+   [food supplements](../compliance/food-supplements-cosmetics.md); if
+   it does not hold the figure, write "not in pack, unverified" and
+   stop.
 
 ## Calendar and greetings
 

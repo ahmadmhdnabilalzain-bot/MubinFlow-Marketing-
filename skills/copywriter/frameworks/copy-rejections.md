@@ -77,7 +77,8 @@ a plain request to real customers
 
 **Copy in a language no one has checked.** Urdu, Hindi or any language
 outside the checked set, written "because you are clever". Replace with
-English and Arabic and a paid native check.
+English and Arabic only; the language is not offered; tell the account
+manager.
 
 ## Failure modes
 
