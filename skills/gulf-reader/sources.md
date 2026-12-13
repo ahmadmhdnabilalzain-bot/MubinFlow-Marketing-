@@ -128,21 +128,32 @@ Every volatile fact in this pack cites one of these.
 - tier: S
 - supports: vernacular poetry, long an oral tradition, known as Najdi
 
-## S23
-- title: Levantine Arabic
-- publisher: Wikipedia
-- url: https://en.wikipedia.org/wiki/Levantine_Arabic
-- published: n.d.
+## S25
+- title: UAE authority warns against AI images of national symbols
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/uae/uae-national-media-authority-warns-against-ai-images-of-national-symbols-rules
+- published: 2026-09-30
 - retrieved: 2026-12-13
 - tier: S
-- supports: Egyptian and Levantine media reach; كتير, مش, رح, عم, ب- forms
+- supports: kandura reserved for Emirati citizens in promotion; [unverified]
+  against the authority's own post
 
-## S24
-- title: Egyptian Arabic
-- publisher: Wikipedia
-- url: https://en.wikipedia.org/wiki/Egyptian_Arabic
+## S26
+- title: Ramadan (re-read for dining and fasting wording)
+- publisher: UAE government portal (u.ae)
+- url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/ramadan
 - published: n.d.
 - retrieved: 2026-12-13
-- tier: S
-- supports: ما...ش negation, postposed demonstratives, عايز, ب- and حـ forms
+- tier: P
+- supports: fasting for capable Muslims, non-Muslims need not fast,
+  designated dining areas, no penalty stated
 
+## S27
+- title: Federal Decree by Law No. (55) of 2023 Concerning Media Regulation
+- publisher: UAE Government (text hosted by Dubai Development Authority)
+- url: https://dda.gov.ae/-/media/FC851090038F4C97B352FBB5F0BD929F.pdf
+- published: 2023-10-02
+- retrieved: 2026-12-13
+- tier: P
+- supports: Article 17 lists 15 content standards, item 16 leaves more to
+  the regulation

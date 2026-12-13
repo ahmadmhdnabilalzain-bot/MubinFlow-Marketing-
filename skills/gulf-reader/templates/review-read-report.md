@@ -34,7 +34,7 @@ season, humour, names, numerals>
 
 ## Avoided or left out
 <lines to rewrite out or leave out, and tell the client: line,
-gloss, countries, reason>
+gloss, audience, reason>
 ```
 
 One line per field saying what a senior fills in:

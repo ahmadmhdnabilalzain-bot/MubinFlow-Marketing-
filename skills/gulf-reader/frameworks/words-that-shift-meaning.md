@@ -35,9 +35,8 @@ panel.
    Emirati `ك` as `تش` and `ج` as `ي` make some words collide in
    speech. [S2] Matters for voice-over and for puns.
 6. **Colour, food, clothes and measure words** used for a product
-   (a dress, a head cover, a coffee type) that differ by country; the
-   Arabic word for one garment names another in a neighbouring
-   country. [unverified]
+   (a dress, a head cover, a coffee type) that differ between speakers; one
+   Arabic word can name two garments. [unverified]
 
 ## How to run the check
 
@@ -58,8 +57,10 @@ Each row: word, the meaning the author means, the second reading,
 whose ear takes it, level if it lands in an ad. All [unverified]:
 usage differs by city, class and age, and the attested-usage check
 settles each before a line is struck or kept.
-- `مرّة`: "very" in some speech; "once" to many readers; "a woman"
-  in some speech. Level 4 for an Emirati reader.
+- `مرّة`: one gloss, in this order: "once" (the plain sense); "very"
+  (a spoken intensifier); "a woman or wife" (some speech). Level 4
+  for an Emirati reader. [unverified] No dictionary entry read yet:
+  cite an Arabic-Arabic dictionary before saying it as fact.
 - `الكيف` / `كيف`: "how"; "mood, pleasure"; and in some ears slang for
   the high of an intoxicant. Level 2 when the line sells pleasure
   and the buy has a market that hears the slang. Never the hero
