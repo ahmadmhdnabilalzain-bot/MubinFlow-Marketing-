@@ -180,7 +180,9 @@
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: S
-- supports: the range in acceptably sharp focus
+- supports: the range in acceptably sharp focus; the blur-disc
+  formula c = f^2 |d - s| / (N d (s - f)) for focus distance s,
+  subject distance d, focal length f, f-number N
 
 ## S21
 - title: Fresnel equations

@@ -22,7 +22,7 @@ Rotoscoping, in effects work, is making a matte by hand for an element
 on live footage [S4]. A travelling matte is one that changes from frame
 to frame [S3].
 
-## Measures at 1080 pixels wide
+## Measures at a frame 1080 px wide (a 1080 x 1920 vertical)
 
 All starting values. [judgment] The motion-design pack has the key
 procedure; these are the pass marks this role applies to any matte.
