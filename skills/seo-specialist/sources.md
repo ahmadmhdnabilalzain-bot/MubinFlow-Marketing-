@@ -1137,3 +1137,14 @@
 - tier: P
 - supports: reverse and forward DNS by crawler type, published range
   files
+
+## S4001
+- title: Latest Google Search documentation updates
+- publisher: Google Search Central
+- url: https://developers.google.com/search/updates
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: FAQ rich result: 2023 limit to government and health sites,
+  deprecation 8 May 2026 effective 7 May 2026, docs removed 15 June 2026;
+  How-to dropped September 2023; five types removed 9 September 2025

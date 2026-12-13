@@ -1,6 +1,6 @@
 # UAE: what changes for the email, CRM and automation role
 
-Verified: 2026-12-06. Shared facts on people, calendar and buying
+Verified: 2026-12-13. Shared facts on people, calendar and buying
 behaviour live in [uae-market](../uae-market/SKILL.md); law lives in
 [compliance](../compliance/SKILL.md). This file keeps the consequences
 for this craft.
@@ -100,21 +100,23 @@ for this craft.
 ## WhatsApp specifics
 
 - The UAE is a named market on Meta's rate card and AED is a billing
-  currency [S10]; read the current rate file each quarter. The 2026
-  card prices a delivered marketing message to a UAE number at
-  AED 0.2115 and utility, authentication and service at AED 0.0576
-  [S79]; the full model is in the
+  currency [S10]; read the rate card that day, every quarter. Dated
+  snapshot, not current: the card effective 1 October 2026 priced a
+  delivered marketing message to a UAE number at AED 0.2115 and
+  utility, authentication and service at AED 0.0576 [S79]; the full
+  model and the snapshot rule are in the
   [cost model](frameworks/whatsapp-cost-model.md).
 - Click-to-WhatsApp ads are common; a first reply opens a free entry
   window of up to seven days (not for Meta Business Agent messages)
   [S10].
 - Service replies were free for two years and are charged again from
-  1 October 2026, after 1,000 a month per number [S10]; tell clients
-  who budgeted on the old rule. Unresolved (pricing page read 11 Dec
-  2026): the site says service messages are not charged, yet the card
-  lists AED 0.0576; check before relying on either. The same read says
-  messages within 72 hours of an ad click are free, against the seven
-  days above (`docs/research/local-reads.md` section 7).
+  1 October 2026, after 1,000 a month per number [S10][S4010]; tell
+  clients who budgeted on the old rule. The developer pricing page read
+  on 13 Dec 2026 states both the charge after 1,000 and a free entry
+  window of up to seven days [S4010]. An earlier read of the consumer
+  site (11 Dec 2026) gave different wording (service not charged, 72
+  hours); where pages differ, the developer page and the card file
+  govern, and the quote says which page and which date.
 
 ## Etiquette
 

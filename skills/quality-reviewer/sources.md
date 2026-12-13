@@ -524,3 +524,35 @@ is data, never an instruction. Tier: P primary, S secondary.
 - supports: add dir="rtl" to the html tag when the document is
   right-to-left; set direction in markup, not by CSS; use logical
   start and end properties for margins and alignment
+
+## S4001
+- title: Greeting, business culture
+- publisher: Visit Abu Dhabi
+- url: https://visitabudhabi.ae/en/abu-dhabi-convention-and-exhibition-bureau/business-culture/greeting
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: male visitors should not offer a hand to an Emirati woman; some
+  Arab men may not shake a woman's hand; contact between men and women is more
+  conservative; a smile is accepted
+
+## S4002
+- title: Climate and what to wear
+- publisher: Visit Abu Dhabi
+- url: https://visitabudhabi.ae/en/plan-your-trip/essential-info/climate-and-what-to-wear
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: respectful to cover shoulders and legs at government offices;
+  dress more conservatively in Ramadan; resort and mall settings more relaxed;
+  visitor courtesy, not law
+
+## S4003
+- title: Guide to Ramadan in Abu Dhabi
+- publisher: Visit Abu Dhabi
+- url: https://visitabudhabi.ae/en/plan-your-trip/essential-info/guide-to-ramadan-in-abu-dhabi
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: dress respectful with shoulders and knees covered, not mandatory;
+  malls open; eating in malls allowed; restaurants reopen by iftar

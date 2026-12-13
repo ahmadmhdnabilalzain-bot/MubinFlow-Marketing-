@@ -30,10 +30,9 @@ status, `budget-allocation` (message spend and pacing).
    code; messages from the user are free; AED is a billing currency
    [S10]. Since 1 October 2026 service messages (after 1,000 a month
    per number) and utility messages inside the window are charged
-   again [S10][S74]; this is unresolved against the 11 Dec 2026 read of
-   the pricing page, which says service messages are not charged yet
-   lists AED 0.0576 for them (`docs/research/local-reads.md` section
-   7). Write the AED rate and its date on the build sheet. Done when
+   again [S10][S74]; the developer pricing page of 13 Dec 2026 confirms
+   the service charge after 1,000 a month [S4010]. Read the rate
+   card that day; write the AED rate and its date on the build sheet. Done when
    the campaign cost is estimated from the card.
 4. Respect the 24-hour service window: it opens on a user message and
    resets on each new one; inside it you may send free-form, media,
@@ -103,7 +102,8 @@ The category follows the content, not the cost [S11][S76].
 - Marketing: a reminder sent to a list ("delivery cut-off is Friday")
   with no order of the person's own, any reminder that carries a
   discount code, and cart or abandoned-checkout nudges [S76].
-- Worked sums, 14,500 opted in: one marketing reminder is 14,500 x
+- Worked sums at the snapshot rate of 1 Oct 2026 (read the card
+  that day), 14,500 opted in: one marketing reminder is 14,500 x
   AED 0.2115 = AED 3,066.75; three are AED 9,200.25. A utility
   reminder to all 14,500 would be AED 835.20, but it is only lawful as
   utility for people with an order; the others get marketing.
