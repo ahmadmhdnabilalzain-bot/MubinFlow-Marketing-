@@ -51,6 +51,18 @@ the rest, or after a tag or server-side change.
    change means the IDs differ or one side has none.
 4. **Fix and re-test:** the tag owner adds the shared ID; place a test
    order; the count should rise by one, not two.
+5. **Limits of any correction, and the daily ratio check.** After a
+   correction (for example dividing by an inflation factor) write its
+   limits: it is an average; it is uneven across campaigns (a
+   retargeting campaign can double count more than prospecting); it
+   cannot repair events with no shared id. Then run the daily ratio
+   check: `dup-ratio` on each day's platform purchases against
+   backend orders, with an amber and a red level quoted from
+   "Tolerances", an owner and a stop rule
+   ([anomaly alerts](../playbooks/anomaly-alerts.md)). Until the id is
+   fixed the decision uses the backend and the blended return. Record
+   the instruction, who gave it and the date. Worked:
+   [Libas Boutique](../examples/dup-correction-libas.md).
 Worked: Meta 330 purchases, shop total 214 orders in the hour: 330 /
 214 = 1.54 orders per order at most one platform can claim, so at
 least 116 are duplicates. Compare the order rate before the release.

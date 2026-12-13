@@ -102,7 +102,29 @@ Task words to file:
 - "event list", "tag plan", "what do we track": [measurement
   plan](playbooks/measurement-plan.md), step 5.
 - "dashboard", "data health": [dashboard
-  build](playbooks/dashboard-build.md), step 7.
+  build](playbooks/dashboard-build.md), step 7 (the tile's
+  reconciliation line with bands), then the [dashboard
+  template](templates/performance-dashboard.md).
+- "negative coefficient", "wrong sign", "the model says this channel
+  loses money": [measurement method](playbooks/measurement-method.md),
+  step 6a, then the [mix model spec](frameworks/mix-model-spec.md).
+- "after we changed the window", "the number jumped after the
+  setting": [measurement method](playbooks/measurement-method.md),
+  "Decision points", then [anomaly alerts](playbooks/anomaly-alerts.md),
+  step 4; run `scripts/pull-checks.mjs compare`.
+- "the figure quoted before", "corrected month", "why did the number
+  change": [monthly report](playbooks/monthly-client-report.md), step
+  5a, then the [client report template](templates/client-report.md).
+- "geo test", "holdout result", "limits of the test":
+  [attribution](playbooks/attribution-incrementality.md), step 7a,
+  then [media mix](frameworks/media-mix-incrementality.md).
+- "inflation factor", "double counting", "duplicate purchases":
+  [anomaly alerts](playbooks/anomaly-alerts.md), "Daily ratio check",
+  then [platform vs analytics](frameworks/platform-vs-analytics.md),
+  step 5; run `scripts/pull-checks.mjs dup-ratio`.
+- "lender", "finance lead quotes", "a different window for the bank":
+  [challenge framework](frameworks/stakeholder-challenge.md), "A
+  figure that feeds a third party".
 - "last month was", "the board quoted", "restate": [challenge
   framework](frameworks/stakeholder-challenge.md).
 - "monthly report": [monthly report](playbooks/monthly-client-report.md)
@@ -177,7 +199,14 @@ Templates and examples (read the one for the output you write):
   [Incident: Fanar](examples/incident-layali.md),
   [Arabic: Rawnaq](examples/arabic-summary-wajeeh.md),
   [Mix: Tamkeen](examples/mix-model-brief-hadiya.md),
-  [Staged: Lamsa](examples/staged-test-noor.md).
+  [Staged: Lamsa](examples/staged-test-noor.md),
+  [Wrong sign: Zaytoun](examples/wrong-sign-zaytoun.md),
+  [Setting change: Bayan](examples/setting-change-bayan.md),
+  [Quality tile: Rihla](examples/quality-tile-rihla.md),
+  [Bridge: Dibba Cove](examples/report-bridge-dibba.md),
+  [Geo limits: Qasr](examples/geo-limits-qasr.md),
+  [Duplicates: Libas](examples/dup-correction-libas.md),
+  [Caveat: Khazna](examples/caveat-khazna.md).
 
 Checklists and other files:
 - [Pre-handoff](checklists/pre-handoff.md): read before any handoff.

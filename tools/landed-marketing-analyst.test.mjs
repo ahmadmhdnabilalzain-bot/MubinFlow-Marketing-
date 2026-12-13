@@ -27,12 +27,11 @@ function wants(rel, phrases) {
 }
 
 function routerLine(word) {
-  const lines = read('SKILL.md').split('\n');
-  const i = lines.findIndex((l) => l.toLowerCase().includes(word));
-  assert.ok(i >= 0, `Router line for "${word}" is missing in SKILL.md`);
-  let j = i + 1;
-  while (j < lines.length && /^\s+\S/.test(lines[j])) j += 1;
-  return lines.slice(i, j).join(' ');
+  const text = read('SKILL.md').split('\n## Router')[1].split('\nPlaybooks')[0];
+  const entries = text.split(/\n(?=- )/).map((e) => e.replace(/\s+/g, ' '));
+  const hit = entries.find((e) => e.toLowerCase().includes(word));
+  assert.ok(hit, `Router line for "${word}" is missing in SKILL.md`);
+  return hit;
 }
 
 function inOrder(line, first, second) {
@@ -56,7 +55,8 @@ test('F1: a wrong sign has three causes, in method, spec, router', () => {
   for (const w of ['negative coefficient', 'wrong sign',
     'the model says this channel loses money']) {
     const l = routerLine(w);
-    inOrder(l, 'playbooks/measurement-method.md', 'frameworks/mix-model-spec.md');
+    inOrder(l, 'playbooks/measurement-method.md',
+      'frameworks/mix-model-spec.md');
     assert.match(l, /step 6a/, `Router line "${w}" must name step 6a`);
   }
   example('examples/wrong-sign-zaytoun.md', ['outdoor', 'three tests']);
@@ -134,7 +134,8 @@ test('the stale phrases are gone from every pack file', () => {
   for (const f of mdFiles(PACK)) {
     const text = fs.readFileSync(f, 'utf8');
     for (const re of stale) {
-      assert.ok(!re.test(text), `stale phrase ${re} in ${path.relative(ROOT, f)}`);
+      const rel = path.relative(ROOT, f);
+      assert.ok(!re.test(text), `stale phrase ${re} in ${rel}`);
     }
   }
 });
@@ -224,7 +225,8 @@ test('dup-ratio: exactly on a limit, zero orders, no data', () => {
   need();
   const on = lib.dupRatio({ platform: 130, orders: 100, amber: 1.3, red: 1.5 });
   assert.equal(on.level, 'green', 'on the amber limit is not above it');
-  const amber = lib.dupRatio({ platform: 150, orders: 100, amber: 1.3, red: 1.5 });
+  const amber = lib.dupRatio(
+    { platform: 150, orders: 100, amber: 1.3, red: 1.5 });
   assert.equal(amber.level, 'amber');
   const zero = lib.dupRatio({ platform: 9, orders: 0, amber: 1.3, red: 1.5 });
   assert.equal(zero.level, 'red');

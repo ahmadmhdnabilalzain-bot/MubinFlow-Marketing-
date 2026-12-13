@@ -27,12 +27,28 @@ decisions, [dashboard tool](../frameworks/dashboard-tool.md),
 6. **Add context to every number:** comparison, target or pace line, and
    a status colour with a rule. Done when a reader can say good or bad
    without a legend.
-7. **Add the data-health page:** last refresh time, reconciliation to
-   platform spend, row counts, unmapped spend share. Add a maturity flag
-   per tile: a period younger than the source's lag is marked
-   "maturing", greyed or hatched, and the tile shows the share of the
-   figure still open ([signal vs noise](../frameworks/signal-vs-noise.md)).
-   Done when a red tile exists for each quality rule.
+7. **Add the data-health page and its tile.** The tile carries four
+   things. (a) A reconciliation line with bands for each pair of
+   sources (analytics against the order or booking system; platform
+   spend against the invoice): the gap, and green, amber and red
+   limits quoted from the shared table, section "Tolerances" of the
+   measurement pack's data-quality checklist, never retyped; where a
+   row gives one limit only, the line has green and red, and the
+   missing second limit is raised with the lead. (b) One revenue
+   basis line, with or without VAT, stated. (c) A maturity share and
+   range: a period younger than the source's lag is marked
+   "maturing", greyed or hatched, with the share still open
+   ([signal vs noise](../frameworks/signal-vs-noise.md)). (d) A
+   freshness time in Gulf time. Add row counts and the unmapped spend
+   share. Then write the tile's test list: one case per rule, each
+   with trigger, expected result and the script that checks it
+   (`scripts/pull-checks.mjs`: `compare`, `band`, `dup-ratio`). It
+   covers at least the cancellation window, a restated history,
+   analytics against orders, the VAT basis, new users against first
+   bookings, the pull time against the Gulf day, duplicate bookings,
+   and the maturity flag clearing on the first day the period is old
+   enough. Done when every rule has a case and none needs a person to
+   read it. Worked: [Rihla Car Rental](../examples/quality-tile-rihla.md).
 8. **Handle language and layout.** Arabic labels where the audience
    reads Arabic, right-to-left text rendering checked, AED symbol, GST
    dates. See [UAE specifics](../uae.md). Done when both language
@@ -59,7 +75,7 @@ decisions, [dashboard tool](../frameworks/dashboard-tool.md),
 ## Quality gate
 [Pre-handoff](../checklists/pre-handoff.md) plus the three-question
 scripted test. No tile shows a maturing period as final. Every tile
-reconciles to its source on the health page.
+reconciles to its source on the health page, with its band.
 
 ## Output
 `performance-dashboard`, [template](../templates/performance-dashboard.md).
