@@ -5,12 +5,14 @@ Verified: 2026-12-10
 Use for the monthly money view that the Managing Director and the
 board act on. Definitions and floors come from the managing-director
 pack's agency-economics file (delivery margin floor 45 per cent,
-target 55; net margin target 15, red below 8; utilisation 70 to 75).
+measured only; never sets or changes a price (4ch); target 55; net
+margin target 15, red below 8; utilisation 70 to 75).
 Operations does not set prices or floors: a price is the Costing
-Analyst's cost sheet times five, and Operations measures against it,
-says early when a client or the agency crosses one, and prepares the
-decision. The Managing Director (the owner's seat) signs the numbers that leave
-the agency.
+Analyst's cost sheet times five (hours are a delivery plan and a burn
+measure only; they never set or discount a price), and Operations
+measures against it, says early when a client or the agency crosses
+one, and prepares the decision. The Managing Director (the owner's
+seat) signs the numbers that leave the agency.
 
 ## What a senior owns
 
@@ -31,7 +33,8 @@ the agency.
   a CSV and the agent reads it.
 - Logged hours: Toggl or Harvest; API read ([tools](../tools.md)) or CSV.
 - Hours sold: signed `proposal` and `resource-confirmation`, read with
-  `artifact_read`.
+  `artifact_read`. A delivery plan and a burn measure; price is the
+  cost sheet x 5 (4ch).
 - Estimate to check against: the Costing Analyst's cost sheet for
   each package sold (see "Actual spend against the cost sheet").
 - Model spend: the run log (see
@@ -78,8 +81,8 @@ Operations never re-prices; it reports the gap with the method.
   [S81]. Overhead is allocated by share of fees, said so.
 - **Realisation** = fees / (logged billable hours x standard rate)
   [S85]. It falls when work is done and not billed. Split it:
-  - *price realisation* = fees / (hours sold x standard rate): the
-    discount given at the sale;
+  - *price realisation* = fees / (hours sold x standard rate): a
+    measure of price against hours (we give no discount, 4ch);
   - *scope realisation* = hours sold / hours logged: the overrun.
   Their product is realisation.
 - **Cost to serve**: delivery cost plus the share of account
@@ -246,10 +249,11 @@ question to the Costing Analyst before its 30 April end (notice given
 by 31 March). C and D under-run: check logging first.
 
 Board page, six numbers each with last month, three-month trend and
-colour: fees 196,000; delivery margin 38.2 (red, floor 45); net 13.7
-(amber, target 15, red below 8); realisation 93.3; utilisation 87.5
-(red, above 80); cash, AED 40,000 invoice 33 days past due (owner:
-account manager and Managing Director). Where a number has no earlier
+colour: fees 196,000; delivery margin 38.2 (red, floor 45, measured
+only; never sets or changes a price, 4ch); net 13.7 (amber, target 15,
+red below 8); realisation 93.3; utilisation 87.5 (red, above 80); cash,
+AED 40,000 invoice 33 days past due (owner: account manager and
+Managing Director). Where a number has no earlier
 month (a first month, a new line), write "no history" in the last-month
 and trend cells: not a dash, not a zero, not the current figure.
 

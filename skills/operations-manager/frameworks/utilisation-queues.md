@@ -17,6 +17,12 @@ So moving from 80 to 90 per cent more than doubles the wait, and from
 90 to 95 per cent doubles it again. The approximation is most accurate
 near saturation [S2].
 
+Above 100 per cent the queue is not stable: the backlog grows every
+period and the wait has no limit, so `rho / (1 - rho)` must not be
+quoted there (it turns negative or infinite). Use the backlog method in
+[capacity planning](../playbooks/capacity-planning.md), "Demand above
+capacity".
+
 Variability multiplies the effect [S2]. Creative work has high
 variability in size and in arrival (client requests cluster after
 meetings and before holidays), so use the formula as a direction,
@@ -36,6 +42,36 @@ not a forecast.
   reason a Tuesday urgent request does not slip Friday's launch.
 - A single shared resource (one designer, one releaser, the founder)
   is a queue for every client at once. Measure its queue age weekly.
+
+## Which hours is the percentage of?
+
+A percentage is a ratio, and the ratio has two hour counts. When the
+bottom count is a shared pool (retainer hours plus project hours, one
+person on two accounts, one person split between a team and a rota),
+two bases are usually possible. State the base beside the figure.
+Rule: when two bases are possible, print both, say which one you use
+and why, and never recompute silently. Reason: a reader who sees 92
+per cent and later sees 106 per cent for the same person will trust
+neither, and the person may be judged on the wrong one.
+
+Bases to name: contracted hours; available hours (contracted less leave,
+meetings and admin); hours of one account only; hours of the pool.
+Use available hours for load (it is what can be worked), and say so.
+
+Worked case (invented numbers). A coordinator has 30 contracted hours a
+week, shared between account A (a retainer of 12 hours) and account B
+(projects). Planned hands-on work: 27.6 hours, of which 10 on A and
+17.6 on B. Meetings, leave and admin take 4 hours this week.
+
+- Base 1, contracted hours: `27.6 / 30 = 92%`.
+- Base 2, available hours: `27.6 / 26 = 106%`.
+- Base 3, account A alone: `10 / 12 = 83%` (a share of its own hours;
+  it says nothing about the person).
+
+The answer prints 92 and 106 per cent, says it uses 106 per cent
+because only 26 hours can be worked, and so reads the person as over
+full load, not at the edge of 80 to 90. Next step: capacity planning,
+"Demand above capacity".
 
 ## Applying it
 

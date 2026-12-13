@@ -35,14 +35,16 @@ Invented client. Fee AED 55,000 a month; delivery margin 48 per cent
 | One hour, 24/7 | tiered targets | log: 52 minutes with no rota |
 | 99.9 per cent | 85 per cent at 3 days | about 43 min of failure a month |
 | "Guarantee" | هدف الخدمة, "target" | the word creates a duty |
-| 10 per cent credit, no cap | total cap of AED 5,500 a month | priced below |
+| 10 per cent credit, no cap | no credit; redo in the free revision | below |
 
-## Remedy priced from the log
+## What we refuse to offer, priced from the log
 
 15.3 tier-3 items a month x 15 per cent miss = about 2.3 misses; 2.3 x
 5,500 = about AED 12,800, 23 per cent of the fee and about half of the
-margin. A cap at 10 per cent of one month's fee limits the cost to AED
-5,500 a month. Counsel reads the remedy clause and "Arabic prevails";
+margin: this is what the buyer's credit would cost, so it is declined.
+The remedy is a redo within the one free revision (4ea), or a change
+order priced cost sheet x 5; no credit, no discount (4ch). Counsel
+reads any remedy clause and "Arabic prevails";
 the Arabic lines (see
 [service levels in Arabic](../playbooks/service-levels-arabic.md)) go to
 the `arabic-editor`. Operations sends nothing to Manar.
