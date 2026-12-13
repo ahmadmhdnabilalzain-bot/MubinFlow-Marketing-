@@ -15,10 +15,10 @@ criteria.
 
 ## Counts
 
-- Topics: 67
-- Held: 33
-- Thin: 18
-- Missing: 16
+- Topics: 70
+- Held: 34
+- Thin: 19
+- Missing: 17
 
 Held means a dedicated file with decision rules; thin means a file or paragraph
 exists but not to the 4gt bar (every setting, advanced methods, traps, a
@@ -182,6 +182,16 @@ searches, not from every line.
 - Engagement log review: held (checklists/engagement-log-review.md)
 - Training new community staff and shift handover: missing. No handover note or
   training method
+
+### Choosing
+**Choosing the approach**
+- Choosing the reply action (answer, hide, report, escalate): held
+  (frameworks/intent-classes.md, moderation-ladder.md)
+- Choosing the channel and tool for a community need: missing. No rule for
+  picking inbox, WhatsApp, group or forum
+- Choosing whether a community is the right answer: thin
+  (frameworks/building-a-brand-community.md). No go or no-go test with
+  alternatives
 ## Tools a top practitioner uses
 
 Usable: yes means open-source, free, or already in LEDGER.md; owner means paid,

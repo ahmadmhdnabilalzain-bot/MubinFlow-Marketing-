@@ -14,9 +14,9 @@ contents; senior brand identity designer job descriptions.
 
 ## Counts
 
-- Topics: 63
-- Held: 36
-- Thin: 17
+- Topics: 66
+- Held: 37
+- Thin: 19
 - Missing: 10
 
 Held means a dedicated file with decision rules; thin means a file or paragraph
@@ -148,6 +148,16 @@ searches, not from every line.
   (tools.md). Listed; no feature teaching
 - Open-source vector tools (Inkscape, FontForge): missing. Not taught
 - Web reader and Gemini reads for research: held (tools.md)
+
+### Choosing
+**Choosing the approach**
+- Choosing mark type and routes for a brief: thin
+  (playbooks/build-two-routes.md, frameworks/judging-a-mark.md). Judging held;
+  no brief-to-mark-type rule
+- Choosing Arabic style and Latin pairing: held
+  (frameworks/arabic-calligraphic-styles.md, arabic-latin-pairing.md)
+- Choosing system depth (single mark, family, full system): thin
+  (frameworks/logo-system.md, brand-architecture.md). No scale-to-budget rule
 ## Tools a top practitioner uses
 
 Usable: yes means open-source, free, or already in LEDGER.md; owner means paid,

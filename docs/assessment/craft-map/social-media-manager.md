@@ -15,9 +15,9 @@ help centres and creator hubs.
 
 ## Counts
 
-- Topics: 80
-- Held: 48
-- Thin: 27
+- Topics: 83
+- Held: 49
+- Thin: 29
 - Missing: 5
 
 Held means a dedicated file with decision rules; thin means a file or paragraph
@@ -223,6 +223,18 @@ searches, not from every line.
   location rules not
 - Social team capacity and in-house training: missing. No capacity model or
   client-team enablement
+
+### Choosing
+**Choosing the approach**
+- Choosing platform and format for a brief (fit, misfit, why not the others):
+  held (playbooks/platform-strategy.md, frameworks/format-by-kpi.md,
+  rejected-tactics.md)
+- Choosing organic, paid or creator route for a goal: thin
+  (playbooks/boost-handoff.md, creator-collaboration.md). Each route taught
+  alone; no side-by-side choice rule
+- Choosing live, short video, carousel or series by brief: thin
+  (frameworks/format-by-kpi.md). Maps format to KPI; misfit cases and
+  alternatives not stated
 ## Tools a top practitioner uses
 
 Usable: yes means open-source, free, or already in LEDGER.md; owner means paid,

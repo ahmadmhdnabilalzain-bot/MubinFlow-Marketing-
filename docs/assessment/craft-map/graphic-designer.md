@@ -15,9 +15,9 @@ in-house).
 
 ## Counts
 
-- Topics: 68
-- Held: 42
-- Thin: 18
+- Topics: 71
+- Held: 43
+- Thin: 20
 - Missing: 8
 
 Held means a dedicated file with decision rules; thin means a file or paragraph
@@ -165,6 +165,15 @@ searches, not from every line.
   equivalents for the agency
 - Vectorising and brand-kit packages: held (tools.md)
 - Command-line image tools (ImageMagick, Ghostscript): held (tools.md)
+
+### Choosing
+**Choosing the approach**
+- Choosing a visual route for a brief: held (frameworks/make-then-filter.md,
+  register.md)
+- Choosing format, medium and finish for a piece: thin (frameworks/formats.md,
+  playbooks/plan-a-media-piece.md). Specs held; weak on why not the alternatives
+- Choosing photo, illustration, AI or type-led imagery: thin
+  (playbooks/ai-images.md, frameworks/stock-look.md). No four-way choice rule
 ## Tools a top practitioner uses
 
 Usable: yes means open-source, free, or already in LEDGER.md; owner means paid,
