@@ -227,10 +227,11 @@ export function routerLines(id, shared) {
 }
 
 const HABITS = [
-  ['Read', 'One file for each call, to its last line. Check the end of the'
-    + ' output for a cut or truncation note and read the rest. A search'
-    + ' finds the place; reading is what you rely on. Open a file again'
-    + ' for each question that needs it.'],
+  ['Read', 'Call `read` with the path alone, no offset and no limit, one'
+    + ' file for each call. Check the end of the output for a cut or'
+    + ' truncation note and read the rest. A search finds the place;'
+    + ' reading is what you rely on. Open a file again for each question'
+    + ' that needs it.'],
   ['Sources', 'Use the facts of the brief and the signed sheets. What they'
     + ' do not hold is "not known", with who is asked. Date a ranking or a'
     + ' version you name, or leave it out.'],

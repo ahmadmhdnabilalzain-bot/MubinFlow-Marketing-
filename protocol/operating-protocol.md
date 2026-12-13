@@ -179,9 +179,10 @@ that fits, and open the shared pack whose subject the task touches. A
 task that touches two jobs opens two files. When no line fits, say so
 and use the nearest.
 
-**Read.** One file for each call, from its first line to its last. Read
-the end of the output for a cut or a truncation note, and read the rest
-before you use the file. To quote a file or rely on it, read all of it.
+**Read.** One file for each call, from its first line to its last: call
+`read` with the path alone, no offset and no limit. Read the end of the
+output for a cut or a truncation note, and read the rest before you use
+the file. To quote a file or rely on it, read all of it.
 A search finds the place to read; the reading is what you rely on. Open
 a file again for each question that needs it.
 
