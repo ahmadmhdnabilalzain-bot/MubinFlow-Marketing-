@@ -8,7 +8,7 @@ The `logo-brief` is confirmed. Run before any concept is written.
 
 `logo-brief` (field, names, tone words, marks liked and disliked,
 usage list), the client's website and social pages, the studied
-library ([logos index](../../taste/library/logos/index.md)), and the Gulf cliché
+library ([logos index](../../taste/library/logos/index.md)), and the UAE cliché
 list in [taste](../../taste/SKILL.md) (`gulf-cliches.md`).
 
 ## Why
@@ -28,7 +28,7 @@ not to make, which is the most useful single page in the job.
    Done when you can say which two or three studied pieces this job
    should stand beside.
 2. Look at the client's real field: 12 to 15 marks, at least half
-   from the UAE and the Gulf, taken from each owner's public page
+   from the UAE, taken from each owner's public page
    (`node tools/web.mjs read <url>`), with link and date. Include
    the nearest street rivals, not only the famous names: the local
    look-alike is the one a customer confuses. Done when the list
@@ -39,7 +39,7 @@ not to make, which is the most useful single page in the job.
    small typeset Arabic line under it), the idea ("since 19xx",
    "premium"). A thing is a cliché when three or more of the marks
    share it, or when "the weak version" of a studied piece already
-   names it [judgment]. Add the Gulf shorthand that applies: palm,
+   names it [judgment]. Add the UAE shorthand that applies: palm,
    dhow, falcon, dallah, skyline, gold on black. Done when the list
    has at least six lines and each names something you could draw.
 4. Name the three nearest look-alikes: marks a stranger could

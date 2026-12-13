@@ -10,7 +10,7 @@ brochure built with the HTML and CSS writer in
 an Arabic column is justified; and when reading the result of the
 Arabic read-back. Which edition type to build is a different
 question: see [bilingual options](bilingual-options.md). The wording
-itself belongs to the Arabic Editor and the Gulf Reader.
+itself belongs to the Arabic Editor and the `gulf-reader`.
 
 Do not use it to elongate a name or a heading for effect. Stretching
 for display is a drawing decision that belongs to the signed identity

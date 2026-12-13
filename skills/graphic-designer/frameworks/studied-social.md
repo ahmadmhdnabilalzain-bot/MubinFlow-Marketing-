@@ -128,7 +128,7 @@ separate frames: a mood piece followed at once by a plain buying
 piece (`puma-ae-home.md`, `nike-ae-aj3-shillitna.md`). A single
 frame that tries to be both is the weak version of each.
 
-## Gulf and Arabic judgements
+## UAE and Arabic judgements
 
 - **Place by material, light and a local word**, not a skyline or a
   flag as decoration: `nike-ae-aj3-shillitna.md` (stone and clay

@@ -26,6 +26,10 @@ and whether it includes VAT, the event date, the language editions.
    own cover, grid and page numbers counted in its own reading
    direction. The Arabic edition's spine is on the right edge of its
    front cover. Done when each direction's count is whole.
+2b. Stitched booklet: creep and the margin it needs come from the
+   sum in [print arithmetic](../frameworks/print-arithmetic.md); never
+   shift artwork for it. Catalogue pages: the same file holds the grid
+   count.
 3. Block thickness = leaves x leaf thickness (the printer's figure per
    leaf, for example 0.11 mm). The spine of the case is the block plus
    board and joint; the printer states the case and joint allowance,

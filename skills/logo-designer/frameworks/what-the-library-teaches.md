@@ -66,7 +66,7 @@ Arabic leads and its lengthened joining stroke becomes the device
 that links two languages and fills any width. In `mira.md` one
 small stroke is the Latin apostrophe and the Arabic vowel sign.
 `media-revolutions.md` sets both scripts as strips of equal
-urgency. Why: in the Gulf both scripts are read by the same
+urgency. Why: in the UAE both scripts are read by the same
 people; a caption under a Latin mark tells half of them the brand
 was not made for them. Draw both in one pass; decide which leads.
 
@@ -88,7 +88,7 @@ why ([Arabic and Latin pairing](arabic-latin-pairing.md)).
 stroke and keeps its gold matt and small. `m7.md` is seven black
 blocks; `perfume-palace.md` a carved wordmark on white packs with
 no crest, border or script. Why: arabesque, crest and gold on
-black are what every local rival already uses to say "Gulf" and
+black are what every local rival already uses to say "UAE" and
 "premium", so they say neither. Take the reference down to its
 geometry, or mine the name instead (`dadu.md`).
 
@@ -143,5 +143,5 @@ sign, not this shop's brand.
 - Citing a piece you have not opened.
 - Treating the nine as a checklist to score: a mark can honour
   eight and have no idea.
-- Reading only the Gulf pieces: the reduction lessons are in the
+- Reading only the UAE pieces: the reduction lessons are in the
   others.

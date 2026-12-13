@@ -38,7 +38,10 @@ confirmed, the item the code sits on.
 5. Confirm the destination with the client. The client controls the link;
    if the site moves, printed codes break. Ask for a stable address or a
    redirect they own. Done when the destination is `confirmed by client`.
-6. Generate the code at error correction level M or higher; M, 15 per
+6. Choose the version from the payload bytes and the module size from
+   the printed width, and write both sums on the sheet
+   ([print arithmetic](../frameworks/print-arithmetic.md)). Then
+   generate the code at error correction level M or higher; M, 15 per
    cent, is the level most often chosen, and Q is 25 per cent [S4].
    Use Q where a logo or finish may damage it. Black on a light ground
    with a contrast check; quiet zone four modules; 20 mm minimum on a

@@ -33,9 +33,10 @@ each for the reading direction and text length.
    reading direction.
 5. What mirrors: layout order, text alignment, directional icons
    (arrows, back and forward), progress bars, list bullets, carousel
-   dots order. What does not: numbers and phone numbers, charts and
-   graphs, clocks, media controls, logos, photos, and non-directional
-   icons [S23] [S24].
+   dots order, and anything that shows time, such as a timeline or a
+   time axis [S23]. What does not: numbers and phone numbers, the
+   values of a chart, maps, clocks, media controls, logos, photos, and
+   non-directional icons [S23] [S24]. Charts: see the data-charts file.
 6. Numbers: Western digits by default in UAE work [unverified]; keep digit
    order intact [S24].
 7. Mixed runs: Latin brand names inside Arabic lines get the isolate
@@ -55,7 +56,7 @@ each for the reading direction and text length.
   social (language targeting and cleaner reading); one for print.
 - Logo: use the Arabic lockup on Arabic assets if the brand has one;
   do not mix a Latin wordmark into an Arabic line unless the brand does.
-- Dialect: the Copywriter decides; if the copy is Khaleeji dialect,
+- Dialect: the Copywriter decides; if the copy is in a local Arabic dialect,
   letterforms stay standard; no phonetic spellings invented by design.
 
 ## Quality gate

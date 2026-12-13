@@ -12,9 +12,9 @@ ten patterns. A name in code below is a study in that directory.
 Two limits to hold in mind. First, most studied cards were made with
 the identity; you work from an identity already signed, so your idea
 is in the object, the faces and the stock, never in a new mark.
-Second, the library holds no card by a Gulf studio (its index says
+Second, the library holds no card by a UAE studio (its index says
 so), so the Arabic rules below come from three pieces and from the
-studied Gulf profiles.
+studied UAE profiles.
 
 ## The questions a card must answer, and who answers them best
 

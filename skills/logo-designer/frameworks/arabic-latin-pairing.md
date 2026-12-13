@@ -95,7 +95,7 @@ The Arabic name spelling, any transliteration, any tagline and any
 wording inside the mark go through the `gulf-reader`'s attested-usage
 check: two blind reads by different model families, a back
 translation, and every dialect word or slogan found in two dated
-public Gulf sources; the plainer Modern Standard form wins on a
+public UAE sources; the plainer Modern Standard form wins on a
 disagreement. Attach the sheet. Never say a native speaker checked it.
 For a transliterated name, show the spellings in real use and let the
 client choose; flag a name that becomes another word when dots shift.

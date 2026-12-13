@@ -10,6 +10,9 @@ maker. We prepare and hand over; the client orders and pays the printer.
 Signed items, the printer's written spec sheet, the data sheet, the
 confirm log, the cover-note format.
 
+If a proof is unsigned or a slot says `to confirm`, stop and read
+[release before signature](release-before-signature.md) first.
+
 ## Steps
 
 1. Ask the printer's twelve questions in writing before building, with

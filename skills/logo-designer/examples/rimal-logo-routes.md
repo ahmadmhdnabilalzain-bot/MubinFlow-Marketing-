@@ -16,26 +16,26 @@ attested-usage sheet is attached. Rival marks named here are invented.
 ## Search before drawing
 
 Brief in brief: approver Layla, founder; names Rimal Roastery and
-رمال (Rimal, "sands"); tone warm, small-batch, Gulf-rooted, not
+رمال (Rimal, "sands"); tone warm, small-batch, UAE-rooted, not
 corporate, rustic or loud; uses bag label (60 mm), shipping box,
 store header, Instagram avatar, favicon, van door. Hardest place:
 the 60 mm label on a kraft bag, one colour.
 
-Field: twelve roaster and cafe marks read, seven from the UAE and
-the Gulf. Stand beside: `mobil.md`, `mira.md` and
-`national-geographic.md` in the studied library.
+Field: twelve roaster and cafe marks read, all UAE. Stand beside:
+`mobil.md`, `mira.md` and `national-geographic.md` in the studied
+library.
 
 Clichés, written before drawing:
 - a coffee bean, whole or as a centre line;
 - a cup with steam; a pour;
 - brown on cream;
 - a circle badge with a year and "roastery" on a curve;
-- a dune line or wave (two rivals, and the Gulf list);
+- a dune line or wave (two rivals, and the UAE list);
 - a dallah, a palm, a crescent;
 - the Latin name large, the Arabic typeset small beneath.
 
 Look-alikes: a Sharjah roaster with a bean in a brown circle; a
-Riyadh chain with a crescent over a cup; a Dubai cafe with a dune
+Dubai chain with a crescent over a cup; a Dubai cafe with a dune
 wave. Open: no rival leads with a drawn Arabic word, and none owns
 a colour outside brown. Domain `rimalroastery.example` held by the
 client. A design aid to avoid copying. Not a trade mark search; the

@@ -1,5 +1,10 @@
 # Print basics
 
+Map: set-up and profiles below; for one brand colour on offset,
+digital and screen, read from "One spot colour on three processes";
+for vinyl, "One brand colour for vinyl"; for Ramadan lead times,
+"Capacity in Ramadan and Eid"; for dates, "Critical path".
+
 Verified: 2026-12-06
 
 ## When to use
@@ -55,8 +60,9 @@ uae-media-buying `public-space-rules.md`.
 
 ## CMYK profiles
 
-- Coated offset in Europe and the Gulf: FOGRA39 and ISO Coated v2
-  [S6] [S7]; newer jobs may use PSO Coated v3 on FOGRA51 [S7].
+- Coated offset: FOGRA39 and ISO Coated v2 are the usual European
+  profiles [S6] [S7]; UAE printers state their own, so ask;
+  newer jobs may use PSO Coated v3 on FOGRA51 [S7].
 - US web offset: SWOP2006 Coated3 v2, total ink 300% [S8].
 - Digital presses: use the printer's own profile.
 - Total ink limit: keep below the profile's total area coverage (300%
@@ -169,6 +175,63 @@ and cannot make metallic. On two papers the same ink looks different.
   stock, or the printer's own tolerance. A screen cannot show it.
 - A phone photo of a proof proves nothing: the screen is not
   calibrated, the light is not controlled, the paper is not the stock.
+
+## One spot colour on three processes
+
+Brand teal is a spot ink; the job also runs digital and the screen.
+Do not promise one match across all three [judgment].
+1. Name the master: the spot on the stock where it is printed as spot.
+   Everything else is matched to a physical sample of that, not to the
+   book number or to a hex.
+2. Ask each printer for the spot's CMYK build on that press and stock,
+   and for its gamut warning: a spot outside the CMYK gamut cannot be
+   matched whatever the build. No share of Pantone colours is quoted
+   here; any such ratio needs a source read that day [unverified].
+3. Proof the digital run against the offset sample under the same light
+   and write the measured delta E 2000 and the tolerance agreed (see
+   above). Done when the proof is signed on that line.
+4. Screen: give the hex as the nearest screen reference, labelled so.
+5. If the spot falls outside the digital press gamut, the client picks
+   in writing: shift the digital colour (one step toward the sample),
+   or print the spot on all runs.
+
+## One brand colour for vinyl
+
+Vinyl is a coloured film, not a printed ink, and a hex does not
+specify it [judgment].
+1. Choose the film from the maker's range, by maker, series and colour
+   number (for example a named series and a number from its chart),
+   not by Pantone or hex.
+2. Order a physical swatch of that film and put it beside the
+   offset or screen master, in daylight and under shop light.
+3. If the colour must be printed on a wrap film instead (a van wrap),
+   print the spot on that film and get a printed swatch from the wrap
+   printer; cut vinyl and printed wrap film will not match by number.
+4. The spec carries: film maker, series, colour number, finish
+   (gloss or matt), the swatch signed by the client, the hex as screen
+   reference only. Done when one signed swatch governs both jobs.
+5. Cast and calendered films age and shrink differently; ask the
+   maker which suits the surface, and let the sign maker confirm
+   [unverified].
+
+## Capacity in Ramadan and Eid
+
+Count capacity, not days [judgment]. A printer on shortened hours
+delivers fewer press hours per working day.
+1. Ask the printer in writing for Ramadan operating hours and the
+   Eid closure dates. Hours that month are set by employers within
+   the labour rules; read the printer's own notice [unverified].
+2. Capacity per day = hours open that day divided by a normal day.
+   A 6-hour day against an 8-hour day is 0.75 of a day.
+3. Add up the days the job needs in normal days (press, finish, bind),
+   then spread them over the real calendar at each day's capacity.
+4. Eid dates are fixed by an announcement near the day; add two days
+   of float after the last known date and never plan delivery to land
+   in the Eid week.
+5. Proof approval slows too; allow the client two working days, not one.
+Worked: 7 normal days of print and bind, on days of 0.75: 7 / 0.75
+is 9.3 days, so 10 working days, plus two floating. A 5-day quote
+becomes about 7 by the same count.
 
 ## Critical path by working day
 

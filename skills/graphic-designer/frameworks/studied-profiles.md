@@ -13,7 +13,7 @@ chart correctness (the charts framework) or press settings.
 
 Limits to remember: most pieces were judged from a studio's
 case-study pictures, so a handful of spreads stand for a whole book;
-four were seen at phone width only; Gulf work comes from two Dubai
+four were seen at phone width only; UAE work comes from two Dubai
 studios [S109]. `topshelf-reports.md` is kept as the benchmark for
 the middle of the field: clean, on-brand, and without an idea.
 
@@ -122,7 +122,7 @@ glossy book (`so-trafalgar-one.md`, `so-3dd-book.md`,
 booklets, one template and one variable (`punch-city-makers.md`,
 `blacksun-schroders.md`, `luminous-sage.md`).
 
-## Arabic and Gulf judgements
+## Arabic and UAE judgements
 
 - **The Arabic edition is a design job with its own cover**, not the
   English file flipped (`punch-fanr.md`, `punch-dar-al-takaful.md`,

@@ -345,26 +345,7 @@ thin the sentence also carries `[unverified]`.
 - supports: [read: process section] print heads at 203, 300 and 600 dpi;
   each dot addressed on or off; the dot pitch is the floor of the print
 
-## S37
-- title: Madrid, the international trademark system
-- publisher: WIPO
-- url: https://www.wipo.int/en/web/madrid-system/
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: [read: the page body] one application, one set of fees, a
-  basic mark in an office of a member needed, each office decides under
-  its own law; counts of members change, so none is quoted
 
-## S38
-- title: Madrid System members
-- publisher: WIPO
-- url: https://www.wipo.int/en/web/madrid-system/members/index
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: [read: key facts] filing through the office of origin; one
-  language of three; domestic laws set the scope of protection
 
 ## S39
 - title: Trademarks

@@ -119,6 +119,9 @@ Judgement, read first:
   included.
 
 Playbooks (one per job):
+- [Release unsigned work](playbooks/release-unsigned-work.md): read when
+  a client, scheduler or printer asks for drafts or files before
+  sign-off, a lead says "the boss likes it", or the Director is away.
 - [Shot list per frame](playbooks/shot-list-per-frame.md): read for any
   design with a picture: lens, light, look, headline position.
 - [Social post](playbooks/social-carousel.md): read for a post or carousel.
@@ -154,7 +157,9 @@ Craft reference, read on need:
 - [Type](frameworks/type.md), [Colour](frameworks/colour.md): read to set each.
 - [Small screens](frameworks/small-screen.md): read to stop a thumb.
 - [Text in images](frameworks/text-in-images.md): read for words on a graphic.
-- [Formats](frameworks/formats.md), [Print](frameworks/print.md): read for each.
+- [Formats](frameworks/formats.md), [Print](frameworks/print.md): read for
+  each; Print also holds matching one brand colour across offset, digital
+  and screen, vinyl colour, and Ramadan print lead times.
 - [Large format](frameworks/large-format-and-objects.md): read for a
   bulletin, a painted object, one art on many sizes.
 - [Photo release](frameworks/photo-release.md): read before a real person
@@ -172,7 +177,9 @@ Craft reference, read on need:
 - [Micro-interaction](frameworks/micro-interaction.md): read for UI motion.
 - [Front-end](frameworks/front-end-literacy.md): read for HTML, CSS limits.
 - [Register](frameworks/register.md): read to choose polished or creator.
-- [Charts](frameworks/data-charts.md): read when a number leads.
+- [Charts](frameworks/data-charts.md): read when a number leads, for any
+  chart in the layout (a timeline, a pie in the corner of a price sheet,
+  bars in an Arabic report), and for which way time runs in Arabic.
 - [Stock look](frameworks/stock-look.md): read before briefing a picture.
 - [Photography](frameworks/photo.md), [Licensing](frameworks/licensing.md): read
   for photos and retouching; read before stock, fonts or AI art.
@@ -199,7 +206,8 @@ Templates, checklists, examples:
 - [design-deliverable](templates/design-deliverable.md): read for any output.
 - [assessment-design](templates/assessment-design.md): read to write it.
 - [Pre-hand-off](checklists/pre-handoff.md): read before every submission.
-- [Review check](checklists/review-check.md): read when reviewing others' work.
+- [Review check](checklists/review-check.md): read when reviewing others'
+  work, and to sort comments into stops and notes.
 - [Tharwa assessment](examples/assessment-design-tharwa.md): read for one.
 - [Fault on live assets](examples/incident-qahwa.md): read for the incident.
 - [Roastery carousel](examples/rimal-carousel.md): read for a bilingual spec.
@@ -219,5 +227,5 @@ Shared: [specs](../platform-specs/SKILL.md) (sizes, safe zones),
 [motion](../motion-design/SKILL.md) (motion),
 [out-of-home](../out-of-home/SKILL.md) (outdoor, screens).
 
-Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
+Load [taste](../taste/SKILL.md) when making or checking work: slop lists, UAE
 clichés, benchmark and score sheet.

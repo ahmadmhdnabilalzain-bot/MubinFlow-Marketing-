@@ -40,7 +40,7 @@ shape only [S33]; the judgements and the Arabic are ours.
 3. Build the three ([build three, show two](build-two-routes.md)).
    Each becomes a vector: construction on a module, optical
    correction, and Arabic and Latin drawn in one pass in the manner
-   of the studied Gulf marks. Done when each of the three is an SVG
+   of the studied UAE marks. Done when each of the three is an SVG
    of filled paths with both scripts.
 4. Test each ([the test sheet](size-test-sheet.md)). One sheet a
    mark from `testSheet` in `packages/vector-kit`: 16, 24, 32 and

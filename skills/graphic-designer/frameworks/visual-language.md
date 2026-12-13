@@ -53,7 +53,7 @@ Rules:
    placement cannot show it, choose another (licensing framework).
    Record the source and licence line for every icon.
 6. Check cultural reading: a hand gesture, an animal or a body part can
-   offend in the UAE and the wider Gulf. Ask the Creative Director
+   offend in the UAE. Ask the Creative Director
    when unsure; do not guess.
 
 ## Illustration

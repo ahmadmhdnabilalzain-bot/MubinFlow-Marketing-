@@ -70,7 +70,7 @@ Of the two routes shown, at most one is literal.
 Warsha Weaving, a palm-frond basket maker in Ras Al Khaimah
 (fictional). Tone: warm, patient, made by hand; smallest use a
 24 px avatar. First lines on the page: a basket, a coil of rope, a
-palm frond. All three are the product, and the palm is on the Gulf
+palm frond. All three are the product, and the palm is on the UAE
 cliché list. Question 2 gives a verb: to weave is to cross over and
 return. Concept: one over-and-under crossing of two strokes, drawn
 at the stroke weight of both names. Question 3

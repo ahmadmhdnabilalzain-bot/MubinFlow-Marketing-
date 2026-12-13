@@ -40,7 +40,7 @@ Done when each claim has a number, a source or the word judgment.
 Send the account lead: the one-page rationale; the three questions
 the client will ask and the answers; the one thing that must not be
 changed and why (a legal line, an accessibility floor, a platform
-rule); the two things you can give. In the Gulf a decision often rests
+rule); the two things you can give. In the UAE a decision often rests
 with a senior principal who may not be in the room: ask who decides,
 and make the rationale readable alone, in the client's preferred
 language, ahead of the meeting [judgment]. Share on WhatsApp or email
