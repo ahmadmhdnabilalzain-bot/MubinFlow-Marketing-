@@ -4323,3 +4323,10 @@ The owner's words are in
   account, and the agency's app receives the access it needs. Every
   pack that asks a client to add a partner, invite an admin or share a
   login is changed to this.
+
+### 4gn. A connect tool first, Meta's approval otherwise (owner, 13 Dec)
+
+- **Owner**: if an existing tool grants the full access through its
+  own one-click connect, so the agency need not get its own Meta
+  approval, the agency uses it. If none does, the agency goes through
+  Meta's approval for its own app.
