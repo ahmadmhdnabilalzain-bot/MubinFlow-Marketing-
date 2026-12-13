@@ -29,7 +29,9 @@ itself:
    the row, so a later reader can show what was read.
 3. **Named editor**: only the Costing Analyst role edits the card.
    Every edit passes a script check: the row has source, date, hash
-   and expiry; no price field is empty without `[unverified]`.
+   and expiry; no price field is empty without `[unverified]`. Run
+   `node skills/costing-analyst/scripts/check-rate-card-rows.mjs` ([tools](
+   ../tools.md)); a finding blocks the edit, with no one to override.
 4. **Expiry** per row = date read + 30 days, shown on the row. An
    expired row is treated as unreadable (step 2).
 5. **Change log**: one line per edit: row, old and new price, date,

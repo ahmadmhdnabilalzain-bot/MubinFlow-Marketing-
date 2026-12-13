@@ -147,8 +147,9 @@ defends nothing. [judgment]
 
 ## Control the number of rounds
 
-- State at the start: two rounds of notes included; a third is a
-  change order.
+- State at the start: one free revision on clear, workable notes; a
+  second round, a rework or a new direction is a change order, paid
+  first.
 - Each round has one consolidated note and a date; a note after the
   date waits for the next round.
 - A change of direction after approval resets the scope with the

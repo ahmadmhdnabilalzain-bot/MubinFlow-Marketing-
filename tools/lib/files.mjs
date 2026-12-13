@@ -31,6 +31,12 @@ function fileProblems(ctx, e, segs, bad) {
   return out;
 }
 
+// A pack may keep small checker scripts (and their tests) in scripts/.
+function isScript(segs) {
+  return segs.length === 2 && segs[0] === 'scripts'
+    && /^[a-z0-9]+(-[a-z0-9]+)*(\.test)?\.mjs$/.test(segs[1]);
+}
+
 function entryProblems(ctx, e) {
   const segs = e.rel.split('/');
   const bad = (m) => problem('files', ctx.show(e.rel), null, m);
@@ -41,6 +47,7 @@ function entryProblems(ctx, e) {
       + 'or memory_store'));
   }
   if (e.isDir) return [...out, ...dirProblems(segs, bad)];
+  if (isScript(segs)) return out;
   if (!name.endsWith('.md')) {
     if (fs.statSync(e.abs).size === 0) out.push(bad('file is empty'));
     return [...out, bad('only .md files are allowed')];
