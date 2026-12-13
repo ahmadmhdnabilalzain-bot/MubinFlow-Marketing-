@@ -14,10 +14,10 @@ are in [spend for a target](spend-for-target.md).
 
 ## Map
 
-- Lines 22-76: LTV with decay and discounting.
-- Lines 77-107: CAC with reactivations.
-- Lines 108-122: average against marginal cost.
-- Lines 123-131: how to present the range.
+- Lines 22-84: LTV with decay and discounting.
+- Lines 85-115: CAC with reactivations.
+- Lines 116-130: average against marginal cost.
+- Lines 131-139: how to present the range.
 
 ## LTV with decay and discounting
 
@@ -69,6 +69,14 @@ LTV AED 1,980; discounted at 10 percent a year AED 1,783.
 The shortcuts mislead: m / month-1 churn = AED 660 (too low); m / tail
 churn = AED 4,400 (too high); constant churn of 6.6 percent, the
 first-year average, gives AED 2,012 only by luck of the chosen rate.
+
+Payback with decay: add m x S(t) month by month, the first payment at
+t = 0, until the running total reaches CAC. Simple CAC / m understates
+the time, because later months bring fewer payers. With the curve
+above and a CAC of AED 429, the total is AED 414 after month 3 and AED
+495 after month 4: payback is month 4, against 3.2 from the simple
+formula [judgment: arithmetic]. Use the upper CAC when returning
+customers are unsplit.
 
 Where a client has one churn figure only and no cohorts, use the
 constant-retention formula, show it as a range over plausible churn
