@@ -44,7 +44,8 @@ checklist row says "posting only" and the first draft was seen.
    disclosures ([pre-publish](../checklists/pre-publish.md)). Done
    when the queue preview matches the approved artwork.
 5. Show the client the month's grid before the first post: day, time,
-   platform, piece. Done when the client released it, or changed it.
+   platform, piece. Done when the client released it or changed it,
+   or 48 hours passed with no reply, which counts as approval (4ft).
 6. At each slot open the live post within 30 minutes: media, caption,
    link, comments on. Done when the check passes; fix by editing.
 7. Log each post in `publishing-log` within one working day, with the
