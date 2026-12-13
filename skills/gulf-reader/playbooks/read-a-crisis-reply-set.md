@@ -14,7 +14,7 @@ the legal position is not yet settled.
   platform, the country if known and the time posted.
 - The client's approved statement, if any, and what the client says is
   not yet approved: refund, safety, health, legal, compensation.
-- The sheet's register for social, and the countries in the buy.
+- The sheet's register for social, and the UAE audience.
 - The number of comments and the time the client wants replies out.
 
 ## Steps

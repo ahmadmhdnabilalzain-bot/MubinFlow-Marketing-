@@ -8,9 +8,9 @@ An example for the fixture client Anbar Perfumers. Fictional.
 - Reviewer: `gulf-reader`
 - Sheet: `arabic-brand-sheet` v1, signed off (white-dialect; no Gulf
   word listed)
-- Reader: scent buyers 25 to 45, six Gulf countries; voice-over by an
+- Reader: scent buyers 25 to 45 in the UAE; voice-over by an
   Emirati woman; the jury reads English and hears the Arabic
-- Countries in the buy: UAE, Saudi Arabia, Kuwait, Qatar, Bahrain, Oman
+- Market: the UAE
 - Verdict: unsure (sound and a verse cannot be settled by text)
 - Limits: a model's read of text; checked by automated readers
 - Release: end-card verse left out until a dated source is filed
@@ -64,7 +64,7 @@ Line 2 loses its source: the jury cannot hear that `الدار` replaces
 ## Jury note (what is said, and what is not)
 
 - Said: "The Arabic lines were read as text by automated readers for
-  six Gulf markets. A back-translation was prepared by an automated
+  a UAE audience. A back-translation was prepared by an automated
   reader and compared with the brief. Line 2 plays on a proverb the
   jury will not hear in English."
 - Not said: that a native speaker, a person or a regulator checked it,

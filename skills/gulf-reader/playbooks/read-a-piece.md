@@ -20,7 +20,7 @@ read.
 ## Steps
 
 1. **Fix the reader.** Write who, where, device, mood and the
-   countries in the buy ([audience and channel](
+   audience in the UAE ([audience and channel](
    ../frameworks/register-by-audience-and-channel.md)). Done when the
    report header holds them; if the brief gives none, ask the Account
    Manager and stop.
@@ -32,8 +32,8 @@ read.
 4. **Second pass, sound.** Read each line as if said aloud in a majlis,
    a group chat and an office; mark register wobble, MSA where dialect
    is wanted, and the reverse. Done when every line has a mark or "ok".
-5. **Third pass, country.** List markers and everyday words; test each
-   against the countries in the buy ([dialect](
+5. **Third pass, dialect.** List markers and everyday words; test each
+   against the Emirati voice and the sheet ([dialect](
    ../frameworks/dialect-markers-by-country.md),
    [words](../frameworks/words-that-shift-meaning.md)). Done when each marker
    names its country.
@@ -121,7 +121,7 @@ A read report in the shape of [the template](
 - Reading as an editor: a list of spelling slips. That is the
   editor's job; send any you see across.
 - Reading as the author: defending a line because you understand it.
-- A verdict from one country's ear on a GCC buy.
+- A verdict from one reader group's ear on a mixed audience.
 - A joke judged by taste.
 
 ## Effort

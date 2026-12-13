@@ -16,9 +16,7 @@ respect for the Divine Entity, Islamic beliefs, monotheistic religions
 and other beliefs; for the state's governance, symbols and
 institutions; for the UAE's cultural heritage and national identity;
 and bar content that raises sectarian, regional or tribal strife. [S11]
-Fines are stated by the source; this pack states none. In Saudi
-Arabia the audiovisual regulator asked a video platform in 2022 to
-remove ads it called contrary to Islamic and societal values. [S15]
+Fines are stated by the source; this pack states none.
 
 ## Five areas, what the reader notices
 
@@ -39,9 +37,9 @@ remove ads it called contrary to Islamic and societal values. [S15]
    joke, no product. A ruler's name or portrait in an ad needs the
    approvals named in the compliance pack; read it there. Level 1.
 3. **Nation.** The flag, national anthem and emblem follow the rules
-   in the compliance pack; the national day lines must not mix
-   countries' symbols (a Saudi, Kuwaiti and UAE day are different
-   days). Level 1 or 2. [S11][judgment]
+   in the compliance pack; the national day lines must not carry
+   another country's symbols (the UAE National Day is the one in
+   scope). Level 1 or 2. [S11][judgment]
 4. **Tribe, sect and region.** A line that sets one tribe, city or
    sect above another, or uses a regional stereotype as the joke, is
    a level 1 finding. [S11] A dialect joke aimed at one country's
@@ -112,17 +110,17 @@ in the report, with the span, and the client is told.
   `إن شاء الله`): a brand using it as a sales tag is the finding, not
   the phrase. [judgment]
 - Missing a double meaning: a harmless word that is a slur or a sexual
-  term in one country's slang. Ask the reader of each country.
-- Clearing a joke because Emiratis laugh while a Saudi or Omani
-  reader would not: check the buy.
+  term in some speech. Ask a second reader group.
+- Clearing a joke because Emiratis laugh while a resident from
+  another community would not: check the audience.
 - Over-flagging: a correct festival greeting is not a finding.
 
 ## Worked mini-example
 
 Tharwa Advisory greeting for the UAE National Day: `كل عام والإمارات
 بخير` ("every year and the UAE well"). Fine. A version with the
-Saudi national colours in the image is a level 2 finding of symbols
-mixed. A line that turns a ruler's saying into a tax slogan is a
+another country's colours in the image is a level 2 finding of
+symbols mixed. A line that turns a ruler's saying into a tax slogan is a
 level 1 finding; return to the editor with the same-day note.
 
 Guidance for marketers, not legal advice; confirm with the regulator or

@@ -15,8 +15,9 @@ Modern Standard line win where nothing settles it.
    buy. Gemini (the current Pro model, through the Gemini relay: path
    `<relay base>/generativelanguage.googleapis.com/v1beta/...`, no key
    header) reads the same text twice, once as an Emirati reader and
-   once as a Saudi reader. Write your own read down before you open
-   Gemini's, and let neither read see the other first.
+   once as an Arab resident of another nationality. Write your own
+   read down before you open Gemini's, and let neither read see the
+   other first.
 2. **Back-translation.** Gemini turns the Arabic into plain English,
    literally, with the gender it hears. The English must match the
    brief line by line. A mismatch is a finding, whoever is right.
@@ -27,7 +28,7 @@ Modern Standard line win where nothing settles it.
    and the date. A phrase found nowhere is replaced by one that is.
 4. **Disagreement.** When the two reads differ and attestation does
    not settle it, the plainer Modern Standard line wins. Dialect stays
-   only where it is attested for the market in the buy.
+   only where it is attested in the UAE.
 5. **Voice.** For audio, Gemini transcribes the generated audio; the
    transcript must match the script word for word. Gemini then rates
    the accent for the named country and flags every mispronounced name
@@ -44,8 +45,8 @@ Modern Standard line win where nothing settles it.
 - Dated: a page or post with a visible date, no older than the
   current and previous year for slang and slogans. Formal greetings
   and place names may use older dated pages.
-- Gulf: the speaker or publisher sits in the buy's country. A source
-  from another Arab country attests nothing for the Gulf.
+- Emirati: the speaker or publisher sits in the UAE. A source from
+  another country attests nothing for an Emirati line.
 - Same sense: the source uses the word as the line does, not in a
   quotation, a dictionary or a list about the word.
 - A model's say-so is a read, never a source. Two agreeing reads with
@@ -72,7 +73,7 @@ proportion from a small panel"): 9 of 12 is 47 to 91 per cent, not
 "75 per cent". Volunteers are not a draw from the audience, so the
 range is a floor on the doubt. The panel never replaces the sources
 above, never clears a religious, royal, legal or health line, and a
-reason given by one "no" (a word that is Saudi) outweighs the yeses.
+reason given by one "no" (a word that is not Emirati) outweighs the yeses.
 Settle the line with attestation or take the plain line.
 
 ## Limits to state

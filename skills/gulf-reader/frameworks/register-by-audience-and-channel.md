@@ -80,8 +80,8 @@ its reason.
 - A Gulf voice is wrong for a Gulf brand whose persona is an expat
   technician or a global chain; the reader would hear acting. Read the
   persona, not the geography.
-- Pan-Gulf reach beats a local voice when the media buy is GCC-wide:
-  prefer white dialect and test the Gulf markers country by country.
+- A mixed audience of UAE residents beats a local voice: prefer
+  white dialect and test any Emirati marker against the sheet.
 
 ## Worked mini-example
 

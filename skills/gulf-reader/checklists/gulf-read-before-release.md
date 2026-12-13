@@ -14,8 +14,8 @@ this on each launch set, then return the usual
       masculine by default.
 - [ ] Counted nouns carry their noun; numbers 0, 1, 2 are correct.
 - [ ] Hospitality words are used where they belong (تفضّل، هلا، حياك
-      الله); white dialect lines fit a Saudi or Emirati ear, and a
-      word that is wrong for one market is flagged.
+      الله); white dialect lines fit an Emirati ear, and a
+      word that is wrong for one reader group is flagged.
 - [ ] Every reply set, greeting and holding line is present in
       Arabic. A missing surface is a finding, not a note.
 - [ ] The Arabic holding line has passed the automated reader panel
@@ -41,7 +41,7 @@ a pass on the lines. Add these:
       verse is left out of the entry.
 - [ ] A double-meaning and spoken-form pass on every hero line
       ([words that shift](../frameworks/words-that-shift-meaning.md)).
-- [ ] The jury note says what was checked (text, six markets, back-
+- [ ] The jury note says what was checked (text, UAE audience, back-
       translation) and what was not (sound, accent, any person). See
       [the worked example](../examples/anbar-award-entry-read.md).
 
@@ -49,7 +49,7 @@ a pass on the lines. Add these:
 
 A launch read goes to a board or a client as a short note. Use these
 words, and no stronger:
-- "Checked by automated readers: [text, six markets, dialect, address,
+- "Checked by automated readers: [text, UAE audience, dialect, address,
   figures]. Not checked: [sound and the voice, a word needing the
   attested-usage check, the lines left out]."
 - "Verdict: [passed / failed / unsure]. Open: [n] findings, [n] at

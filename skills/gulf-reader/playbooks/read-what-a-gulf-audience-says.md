@@ -35,7 +35,7 @@ the reading of the words.
 - The query version and the sentiment test result from
   [social listening](../../social-listening/SKILL.md). Without a
   passed test, no label is quoted; read for meaning only.
-- The brand sheet, the persona and the six markets in the buy.
+- The brand sheet, the persona and the UAE audience.
 
 ## Steps
 
@@ -54,7 +54,7 @@ the reading of the words.
 4. **Check words that shift.** A word may be warm in one market and
    rude in another ([words that shift](
    ../frameworks/words-that-shift-meaning.md)). Done when each such
-   word is read in all six markets, not only the poster's.
+   word is read by each reader group in the audience.
 5. **Read the address.** Note how the poster addresses the brand (a
    title, a kunya, a family word) ([address](
    ../frameworks/address-and-honorifics.md)); the reply must answer in
@@ -80,7 +80,7 @@ the report says "checked by automated readers".
 ## Failure modes
 
 - Reading Arabizi as English and calling it off topic.
-- Taking one country's word for every market.
+- Taking one reader group's word for the whole audience.
 - Calling sarcasm praise because the words are warm.
 - Quoting a share of positive posts from an untested label.
 - Writing that a person or native speaker read the comments.

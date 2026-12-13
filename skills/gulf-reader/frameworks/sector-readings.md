@@ -32,7 +32,7 @@ is written with the market that takes it.
 4. **Religious or legal reading**: a term the faith or the law gives
    the word (a finance word with a religious sense, a family-law
    term).
-5. **Body, sexual or insulting reading** in any market in the buy.
+5. **Body, sexual or insulting reading** for any reader group in the audience.
 6. **Sound reading**: a word the spoken line collides with, through
    the Emirati sound shifts (`ك` as `تش`, `ج` as `ي`) [S2]; test by
    writing the line as it is said, since the text hides it.
@@ -71,7 +71,7 @@ check and the sector's own approver settle it.
 
 ## What the result is
 
-1. Cell 4 or 5 yes in any market in the buy: level 1 or 2, to the
+1. Cell 4 or 5 yes for any reader group in the audience: level 1 or 2, to the
    editor and the Creative Director the same day.
 2. Cell 2 yes in a regulated sector: a claim check, not a language
    check; return `unsure` with the claim named, and route it to the
@@ -84,7 +84,7 @@ check and the sector's own approver settle it.
 
 ## A worked case
 
-Hayyak Dental (fictional), caption for a UAE and Kuwait buy: the pun
+Hayyak Dental (fictional), caption for a UAE audience: the pun
 turns on a word that means both "pulling" in the clinic sense and a
 word of family law [unverified]. Grid: 1 clinic extraction (the
 author's meaning); 2 a procedure term, so the line is a health
