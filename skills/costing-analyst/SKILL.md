@@ -234,6 +234,8 @@ Template, checklist, examples:
 Reference:
 - [UAE](uae.md): read for what the UAE changes in costing.
 - [Tools](tools.md): read for where each figure is read and its limits.
+- [Production and licences](library/g5/index.md): read for shoot
+  budgets, usage, music, stock, fonts, print and creator fees.
 - [Sources](sources.md): read when tracing a tagged fact.
 
 Facts not restated here: [Higgsfield](../higgsfield/SKILL.md),

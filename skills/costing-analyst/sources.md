@@ -218,3 +218,155 @@ Every volatile fact in this pack cites one of these.
 - supports: two accounts free; accounts 3 to 10 USD 6 each a month;
   11 to 100 USD 3; 101 and over USD 1; paid by connected account a
   month; no per-post fee on the page
+
+## S6000
+- title: Permit Fees (Dubai Film and TV Commission)
+- publisher: Dubai Film and TV Commission
+- url: https://www.filmdubai.gov.ae/s/site/how-to-film-in-dubai/permit-fees
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: scripted long-form location fee AED 2,500 for up to 30
+  days; fines AED 25,000 (no permission), 15,000 (no location
+  permission), 25,000 (activity differs from permit). The page is
+  script-rendered: only the search excerpt was read, not the page
+
+## S6001
+- title: AICP National Guidelines for live action production
+- publisher: AICP
+- url: https://aicp.com/assets/editor/National_Live_Action_Guidelines_3_28_14.pdf
+- published: 2014-03-28
+- retrieved: 2026-12-13
+- tier: P
+- supports: production fee covers overhead and sales costs as well as
+  profit; the bid form is the sectioned structure. Excerpt only
+
+## S6002
+- title: How to budget a commercial shoot: the AICP bid worked through
+- publisher: Storiara
+- url: https://storiara.com/blog/how-to-budget-a-commercial-shoot
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: bid sections; talent fringes and handling shown as their
+  own lines; production fee a percentage of costs above it (10% in
+  the worked example)
+
+## S6003
+- title: How to budget a commercial shoot and its talent use
+- publisher: Unified Production Platform
+- url: https://unifiedprodplatform.com/blog/commercial-talent-budget-session-and-use/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: session fee and use fee are separate lines; a streaming
+  use line grows with the cycle length (USD 1,300 for 4 weeks, 3,000
+  for 13 weeks in the page's example)
+
+## S6004
+- title: Adobe Stock license information
+- publisher: Adobe
+- url: https://stock.adobe.com/license-terms
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: standard licence up to 500,000 copies or views; enhanced
+  and extended beyond that; extended for resale products; editorial
+  assets barred from advertising; audio extended licence for TV,
+  radio, paid video, apps and point of sale
+
+## S6005
+- title: What goes into the cost of a font licence
+- publisher: Monotype
+- url: https://www.monotype.com/resources/expertise/how-font-licensing-pricing-works-what-drives-cost
+- published: 2025-09-15
+- retrieved: 2026-12-13
+- tier: P
+- supports: font licences are separate by use; desktop counted by
+  users, web by monthly page views, apps by titles, ads and email by
+  impressions, servers by service
+
+## S6006
+- title: How much does it cost to license music for a commercial
+- publisher: Foxi Music
+- url: https://www.foximusic.com/blog/how-much-does-it-cost-to-license-music-for-a-commercial/
+- published: 2026
+- retrieved: 2026-12-13
+- tier: X
+- supports: a recording needs a sync licence (publisher) and a master
+  licence (recording owner); library tracks cost far less and are
+  cleared at source; renewal and legal costs are extra
+
+## S6007
+- title: Music licensing for advertising: cost and rights reference
+- publisher: Swell Music and Sound
+- url: https://swellmusicsound.com/learn-more/music-licensing-for-advertising-cost-and-rights-reference/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: media, territory, term and exclusivity drive the fee;
+  halving the term does not halve it; United States figures only,
+  not UAE prices
+
+## S6008
+- title: Understanding the UAE Media Council's Advertiser Permit regime
+- publisher: Lexology
+- url: https://www.lexology.com/library/detail.aspx?g=fc922d9b-8ca9-4e93-9479-e644d512458e
+- published: 2026
+- retrieved: 2026-12-13
+- tier: S
+- supports: from 1 February 2026 an individual publishing advertising
+  content online from the UAE needs an advertiser permit. Excerpt
+  only; the regulator's own page returned no text
+
+## S6009
+- title: UAE film tax credits and incentives
+- publisher: Entertainment Partners
+- url: https://www.ep.com/production-incentives/africa-and-middle-east/uae/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: Abu Dhabi cash rebate on qualifying spend, applied for
+  online; one page says 30%, another a 35% baseline: the rate is
+  read from the film commission on the day. Excerpts only
+
+## S6010
+- title: Influencer usage rights and whitelisting fees in 2026
+- publisher: Gigapay
+- url: https://www.gigapay.com/blog/influencer-usage-rights-whitelisting-fees-in-2026
+- published: 2026
+- retrieved: 2026-12-13
+- tier: X
+- supports: paid usage adds about 15 to 30% of the base fee for 30
+  days; whitelisting 25 to 50% a 30-day window; perpetual buyout 150
+  to 300% of the base; United States dollars
+
+## S6011
+- title: How much do influencers charge: rates by platform and tier
+- publisher: Talentir
+- url: https://www.talentir.com/blog/how-much-do-influencers-charge
+- published: 2026-07-29
+- retrieved: 2026-12-13
+- tier: X
+- supports: tier bands in USD; reels about 20 to 30% above a feed
+  post; stories about half; whitelisting 30 to 50%. Not UAE prices
+
+## S6012
+- title: How to calculate advertising agency commission rates
+- publisher: Agency Management Institute
+- url: https://agencymanagementinstitute.com/advertising-agency-commission-rates/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: a 15% commission is 15% of gross; gross is net times
+  1.1765 (17.65% on net), not net times 1.15
+
+## S6013
+- title: How quantity and print run length affect unit cost
+- publisher: Print Playbook
+- url: https://playbook.nd4c.com/guide/how-quantity-and-print-run-length-affect-unit-cost
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: set-up, file preparation and make-ready are fixed, so unit
+  cost falls as the run grows. Excerpt only
