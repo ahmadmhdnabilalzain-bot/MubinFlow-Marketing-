@@ -551,3 +551,349 @@
 - tier: P
 - supports: HDR images written with 203 nits diffuse white; HDR videos with
   100 nits diffuse white to match most video players and browsers
+
+## S800
+- title: Fluid Domain Settings (liquid, gas, fire)
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/settings.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Resolution Divisions as voxels on the longest side; CFL number;
+  time scale; adaptive time steps; FLIP and APIC methods; FLIP ratio; narrow
+  band width; particle radius; gas buoyancy, vorticity, dissolve; fire
+  reaction speed
+
+## S801
+- title: Fluid Domain Cache
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/cache.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Replay, Modular and All cache types; Replay needs Play Every
+  Frame; resumable bake costs disk; OpenVDB one file per frame; Zip, Blosc,
+  None compression; Full, Half, Mini precision; frame start and end
+
+## S802
+- title: Liquid Mesh
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/liquid/mesh.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: upres factor; speed vectors for motion blur; Cycles needs
+  deformation motion blur; smoothing positive and negative; concavity upper
+  and lower
+
+## S803
+- title: Liquid Particles (spray, foam, bubbles)
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/liquid/particles.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: secondary particles are not part of the mesh and need geometry to
+  render; potentials for wave crest, trapped air, kinetic energy; particle
+  life; bubble buoyancy and drag
+
+## S804
+- title: Liquid Diffusion (viscosity)
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/liquid/diffusion.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Blender uses kinematic viscosity; water 1.002e-6; honey 2e-3;
+  chocolate syrup 3e-3; presets
+
+## S805
+- title: Fluid Flow object
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/fluid/type/flow.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Flow types smoke, fire, fire and smoke, liquid; behaviours inflow,
+  outflow, geometry; sampling substeps for fast sources; normals must point
+  outwards for geometry
+
+## S806
+- title: Soft Body: Edges
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/soft_body/settings/edges.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: pull stiffness 0.5 latex, 0.9 sweater, 0.999 starched; unstable
+  near 0.999; push, damp, plasticity, bending
+
+## S807
+- title: Soft Body: Solver
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/soft_body/settings/solver.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: step size min and max; error limit starts at half the average edge
+  length; auto-step
+
+## S808
+- title: Soft Body: Goal
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/soft_body/settings/goal.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: goal follows animation; stiffness and damping; vertex group weights
+
+## S809
+- title: Cycles Light Paths
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/light_paths.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: max bounces per type; probabilistic termination; clamp direct and
+  indirect; filter glossy; reflective and refractive caustics toggles
+
+## S810
+- title: Cycles Sampling
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/sampling.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: noise threshold 0.1 to 0.001; time limit; min samples; denoiser
+  choices; light tree and path guiding settings
+
+## S811
+- title: Cycles Reducing Noise
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cycles/optimizations/reducing_noise.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: path tracing finds sharp glossy highlights badly; blurring bright
+  spots makes them easier to find; clamping and filter glossy
+
+## S812
+- title: Geometry nodes Baking
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/baking.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Bake node and simulation zone baking; file must be saved to bake;
+  baked data not guaranteed readable across versions; volumes saved as OpenVDB
+
+## S813
+- title: Cycles World Settings (mist pass)
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cycles/world_settings.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: mist pass start, depth and falloff for a compositor depth haze
+
+## S814
+- title: Licence
+- publisher: Poly Haven
+- url: https://polyhaven.com/license
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: HDRIs, textures and models are CC0
+
+## S815
+- title: FAQ: commercial use
+- publisher: Poly Haven Wiki
+- url: https://docs.polyhaven.com/en/faq
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: CC0 assets may be used for any purpose including commercial work
+
+## S816
+- title: Free CC0 Texture Libraries Compared (2026)
+- publisher: 3DTexel
+- url: https://3dtexel.com/free-cc0-texture-libraries-compared/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: Poly Haven and ambientCG are both CC0; counts of HDRIs
+
+## S817
+- title: Product lighting in Blender: a studio setup that works
+- publisher: CGI Academy Hub
+- url: https://cgiacademyhub.com/blog/iluminacion-producto-blender
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: big source soft light; sweep backdrop; gradient emissive panels
+  for glass; white and black bounce cards; rim light
+
+## S818
+- title: Why Is Blender Rendering So Slow? How to Render Faster
+- publisher: iRendering
+- url: https://irendering.net/how-to-optimize-blender-cycles-and-eevee-for-fast-rendering/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: switch off caustics when not needed; light tree for many lights
+
+## S819
+- title: 20 ways to improve render performance in Blender
+- publisher: Artistic Render
+- url: https://artisticrender.com/20-ways-to-improve-render-performance-in-blender/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: Fast GI approximation; light tree since 3.5
+
+## S820
+- title: BuruCebe/auto-explode README and licence file
+- publisher: GitHub
+- url: https://github.com/BuruCebe/auto-explode
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: MIT; layered exploded views, outer parts leave first, screws
+  first, parented parts together
+
+## S821
+- title: ehsun-sh/blender-exploded-assembly-studio README and licence file
+- publisher: GitHub
+- url: https://github.com/ehsun-sh/blender-exploded-assembly-studio
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: GPL-2.0; explode and assemble animation with camera move; tested
+  on 5.1.2
+
+## S822
+- title: Alex-D-Green/LoopNoise README and licence file
+- publisher: GitHub
+- url: https://github.com/Alex-D-Green/LoopNoise
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: GPL-3.0; F-curve noise that repeats over a frame range with no
+  seam jump
+
+## S823
+- title: 0xarmagan/linework-3d README and licence file
+- publisher: GitHub
+- url: https://github.com/0xarmagan/linework-3d
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: no licence file; headless SVG logo to seamless 3D loop; gates for
+  fidelity, palette and seam; swing versus spin
+
+## S824
+- title: mohamedkbay/animated-logos-skill README and licence file
+- publisher: GitHub
+- url: https://github.com/mohamedkbay/animated-logos-skill
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: MIT; logo assembly, orbit, wipe; deterministic motion samples;
+  JSON preflight; endpoint checks
+
+## S825
+- title: gokayfem/video-to-blender README and licence file
+- publisher: GitHub
+- url: https://github.com/gokayfem/video-to-blender
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: MIT; tested node-group library, validation tools, procedural
+  street from a path curve
+
+## S826
+- title: natesute/audiomorph README and licence file
+- publisher: GitHub
+- url: https://github.com/natesute/audiomorph
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: MIT; audio features from librosa keyframing a procedural Blender 5
+  scene
+
+## S827
+- title: eric-rolph/st-flip-blender README and licence file
+- publisher: GitHub
+- url: https://github.com/eric-rolph/st-flip-blender
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: MIT; large-time-step FLIP add-on, optional CUDA, Blender 4.2 and
+  later
+
+## S828
+- title: Gregrioum/Car-Turntable-Generator README and licence file
+- publisher: GitHub
+- url: https://github.com/Gregrioum/Car-Turntable-Generator
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: GPL-3.0; turntable rig, disc and seamless 360 loop; tested 4.5.15
+  and 5.2.3
+
+## S829
+- title: rlguy/Blender-FLIP-Fluids README and licence file
+- publisher: GitHub
+- url: https://github.com/rlguy/Blender-FLIP-Fluids
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: GPLv3, MIT and Standard Royalty Free licence files; paid add-on;
+  Blender 4.5 to 5.3
+
+## S830
+- title: DLR-RM/BlenderProc README and licence file
+- publisher: GitHub
+- url: https://github.com/DLR-RM/BlenderProc
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: GPL-3.0; procedural headless pipeline; depth, normal and
+  segmentation passes
+
+## S831
+- title: EL4CTEO/blender-skills README and licence file
+- publisher: GitHub
+- url: https://github.com/EL4CTEO/blender-skills
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: MIT; 32 agent skills, 45 headless tools; Blender 5.2 and 5.3
+
+## S832
+- title: jeinselen/Blender-NodeKit README and licence file
+- publisher: GitHub
+- url: https://github.com/jeinselen/Blender-NodeKit
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: GPL-3.0; geometry, shader and compositing node groups
+
+## S833
+- title: Seker800/SekerRenderAllCameras README and licence file
+- publisher: GitHub
+- url: https://github.com/Seker800/SekerRenderAllCameras
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: GPL-3.0; batch render of every camera; pre-release with known
+  failures
+
+## S834
+- title: ahujasid/mcp-for-blender README and licence file
+- publisher: GitHub
+- url: https://github.com/ahujasid/mcp-for-blender
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: GPL-3.0 from 2.4.0, MIT before; live-scene bridge for LLMs
