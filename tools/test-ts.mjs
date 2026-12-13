@@ -1,10 +1,10 @@
-// Runs every package's tests. The packages that drive a real browser or
-// start a server (the site packages and the web app) run one at a time
-// after all the others have finished: under package parallelism their
-// pages starve each other and time out.
+// Runs every package's tests. The packages that drive a real browser,
+// start a server or build whole kits (the site packages, the web app and
+// brand-kit) run one at a time after all the others have finished: under
+// package parallelism they starve each other and time out.
 import { spawnSync } from "node:child_process";
 
-const BROWSER = ["site-judge", "site-audit", "site-runtime", "web"]
+const BROWSER = ["site-judge", "site-audit", "site-runtime", "web", "brand-kit"]
   .map((n) => `@payroll/marketing-${n}`);
 
 function run(args) {
