@@ -3,8 +3,8 @@ name: platform-specs
 description: >-
   Dated, sourced sheet of organic and paid format specifications for
   social, search, video, display, messaging, SMS segments and email:
-  aspect ratios, pixel sizes, file weights, video lengths, character limits, safe
-  zones and truncation points, plus the procedure for refreshing them.
+  aspect ratios, pixel sizes, file weights, video lengths, character
+  limits, safe zones and truncation points, plus the procedure for refreshing them.
   Load when exporting creative, fitting copy to a placement, building
   an ad, checking whether an asset will be accepted, or deciding how
   often a spec must be re-checked.
