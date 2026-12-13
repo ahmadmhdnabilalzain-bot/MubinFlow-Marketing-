@@ -150,7 +150,7 @@ function callsFor(t: MarketingTask, todo: Todo) {
       const, input: { client, ref, decision: "pass", openItems: [],
       kind: todo.step === "approve" ? "approval" : "sign-off" } }];
     case "show": {
-      const c = MARKETING_ACTION_CLASSES.find((k) => k.owner === row?.producer
+      const c = MARKETING_ACTION_CLASSES.find((k) => k.owner === t.agent
         && k.kind === "shown-to-client" && k.inProduct);
       return [{ tool: "release_request" as const, input: { client,
         action: c?.id, summary: "Show it", ref } }];
