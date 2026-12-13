@@ -4427,3 +4427,21 @@ The owner's words are in
     is thin for a tool, a mastery unit closes it first (as 4gr did
     for Meta). FFmpeg has no pack of its own today, only one file in
     the motion-design pack; an FFmpeg mastery unit comes first.
+
+### 4gt. "Mastery" means no human does it better (owner, 13 Dec)
+
+- **Owner**: when an agent is said to master a tool or a craft
+  (Blender, FFmpeg, Meta, anything the agency does), it means no
+  single human can do a better job with it.
+- **Lead's reading (technical)**:
+  - The bar for every tool pack is the best practitioner alive, not a
+    competent senior. A pack meets it when it holds, for the features
+    the agency uses: every setting from the vendor's own reference;
+    the advanced methods the best studios and specialists use, with
+    sources; the failure modes and traps; and a decision rule for
+    each choice. Depth is judged against that bar, not against the
+    pack's size.
+  - No current pack is assumed to meet it. Each tool gets a mastery
+    unit (U-ffmpeg-mastery and U-meta-mastery are the first two) and
+    a lead audit before exam 2; exam 2's technical questions are set
+    at that bar (4gs).
