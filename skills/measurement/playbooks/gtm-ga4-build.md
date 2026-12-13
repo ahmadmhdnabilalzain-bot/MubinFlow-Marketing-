@@ -1,0 +1,117 @@
+# Playbook: GA4 and GTM build, brief to hand-in
+
+Verified: 2026-12-13
+
+## Trigger
+
+A new client site or app needs tracking built, or an existing set-up is
+inherited or failing. Owner: marketing analyst. Builder: web developer
+for the data layer and server work. Second reader: performance lead for
+anything that feeds an ad platform. The client owns every account; the
+agency is a user ([account access](../gtm-web-container.md)).
+
+## Inputs
+
+The intake answers; the site list and booking or payment hosts; the
+business actions that earn money (booking, call, chat, purchase); the
+cookie banner status and the client's choice of consent mode; the ad
+platforms in use; the monthly cap from the plan ([unit economics](
+../unit-economics.md)). Sectors: clinic, cafe, salon, shop, gym, home
+services, B2B firm. Event names: [taxonomy](../event-taxonomy.md).
+
+## Steps
+
+1. **Fix the questions.** Write the three decisions the client takes from
+   the numbers (for example: which ad brings bookings; which page loses
+   them; what a booking costs). Done when each decision has a metric
+   and a number that would change it ([funnel metrics](
+   ../funnel-metrics.md)).
+2. **Name the key events.** One business action, one key event, 3 to 6
+   in all [S4111]. Done when each has an owner, a trigger source and
+   a value (or "none") ([conversions](../ga4-conversions-audiences.md)).
+3. **Create or take over the accounts.** Client login owns GA4 and GTM;
+   two administrators; agency staff Editor or Publish [S4130][S4139].
+   Done when the client can sign in and see both.
+4. **Set the property.** Time zone Dubai, currency AED, retention 14
+   months, session timeout left, Google signals per the notice,
+   reporting identity per login, attribution paid and organic with
+   data-driven and the lookback chosen for the sector ([property](
+   ../ga4-property-setup.md), [data settings](../ga4-data-settings.md)).
+5. **Define internal traffic** in testing; link BigQuery; link Google Ads
+   when ads run. Done when `traffic_type` shows in DebugView for the
+   office.
+6. **Write the data layer spec** for the developer: event names, the
+   parameters, when each is pushed, and the ecommerce clear. Done when
+   the developer has confirmed each event can be pushed after success,
+   not on click ([container](../gtm-web-container.md)).
+7. **Build the web container** in a workspace: Google tag, consent
+   default on Consent Initialization, event tags, constants for IDs,
+   hostname block for staging, naming scheme. Done when the Workspace
+   Changes list shows only your work.
+8. **Consent.** Install the CMP template; set defaults and update on
+   every page; add Require additional consent on each non-Google tag
+   ([consent mode](../gtm-consent-mode.md)). Done when the four-run
+   test passes and is recorded.
+9. **Server side only if the decision rule says so** ([server
+   side](../gtm-server-side.md)). Done when the quality gate there
+   passes, or the plan states "not needed" with the reason.
+10. **Run the checker.** Write the plan as JSON and run
+    `node scripts/check-tracking-plan.mjs plan.json`. Done when no
+    error remains and each warning has a written reason.
+11. **QA on the QA environment**, then the release test sheet
+    ([debugging](../gtm-debugging.md)). Done when each event fires once
+    per action with correct parameters on mobile, Arabic and English.
+12. **Second read.** The performance lead (or analyst for the builder)
+    reads the version diff and the checker output. Done when they
+    approve in the tool. Publish with a named version.
+13. **Watch seven days.** Compare event counts with the order, booking
+    or call system; tolerance in the [data-quality checklist](
+    ../data-quality-checklist.md). Done when the gap is inside it or
+    explained in writing.
+14. **Hand in** the pack in "Hand-in" below.
+
+## Hand-in
+
+One page for the client, one sheet for the file:
+- Client page: what is measured, in plain words; what the dashboard
+  can and cannot say; what is modelled (nothing, unless eligible) and
+  what is missing because visitors declined; who holds each account.
+- File sheet: property and container IDs, version number and date,
+  key events with triggers, consent mode choice, checker output, QA
+  sheet, change log start, review sign-off, hosting cost in AED if a
+  server container exists.
+
+## Quality gate
+
+Pass only if all are true:
+1. The checker returns no errors.
+2. Purchase or lead events carry a unique id; a reload does not double
+   count (tested).
+3. Test and live data are separate (environment and hostname block).
+4. Consent four-run test recorded.
+5. The client signed in to both accounts the same day.
+6. Counts match the system of record inside the tolerance, or the gap
+   is explained.
+7. Nothing in the container sends an email, phone or name in clear.
+8. No compliance claim in the hand-in; legal questions went to the
+   compliance pack.
+
+## Departure rules
+
+- No developer available: build triggers on clicks and thank-you page
+  URLs, mark the plan "interim", and log each as technical debt.
+- Third-party booking engine you cannot edit: cross-domain plus a
+  thank-you URL trigger on the booking host if it allows the tag;
+  otherwise measure to the click and say the booking is not measured.
+- Inherited container with unknown tags: do not delete; pause, log, and
+  watch a week before removing.
+- A client who demands every tag live before a consent choice: state
+  the trade-off in writing and refer it to the compliance pack.
+
+## Failure modes
+
+1. Build before the questions; many events, no decision.
+2. Agency account owns the container.
+3. Published from a shared workspace with another person's draft.
+4. Tested on the live site; test events in the live data.
+5. Hand-in promises modelled data the property cannot have.

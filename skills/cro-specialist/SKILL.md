@@ -123,6 +123,8 @@ Playbooks:
 - [Landing page spec](playbooks/landing-page-spec.md): read to spec a page.
 - [Backlog](playbooks/hypotheses-and-backlog.md): read to rank findings.
 - [Experiment plan](playbooks/experiment-plan.md): read to design a test.
+- [GA4 and GTM](../measurement/playbooks/gtm-ga4-build.md): read before
+  trusting a funnel number or adding an event for a test.
 - [Forms and lead flows](playbooks/forms-and-lead-flows.md): read for forms.
 - [Store conversion](playbooks/store-conversion.md): read for basket, checkout.
 - [Low-traffic pages](playbooks/low-traffic-pages.md): read when a page
