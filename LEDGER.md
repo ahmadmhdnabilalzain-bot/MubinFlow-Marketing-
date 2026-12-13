@@ -3867,7 +3867,7 @@ The owner's words are in
   UAE. Exam items that turn on another country are rewritten or
   dropped; in exam 1 marks they count as exam faults.
 
-### 4fr. Usage: keep the sessions, cut the waste; Haiku where simple (owner, 2026-12-13)
+### 4fr. Keep the sessions, cut the waste; Haiku where simple (owner)
 
 - **Owner**: reducing sessions is not the answer; the work must not take
   longer. "If there are stuff that are really simple, you can even use
