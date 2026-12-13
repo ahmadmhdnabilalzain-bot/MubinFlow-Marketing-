@@ -3,7 +3,7 @@
 Verified: 2026-12-10. Both vendors change screens and plans often. This
 file names settings and rules, never click paths; a person finds the
 setting by its name. Re-read the cited page the day you write a spec.
-Pick the platform with [CRM platforms](crm-platforms-gulf.md) and
+Pick the platform with [CRM platforms](crm-platforms-uae.md) and
 [tools](../tools.md); API limits are in tools.md. The agent has no
 connector for either platform: the spec below reaches the client's
 account through a person

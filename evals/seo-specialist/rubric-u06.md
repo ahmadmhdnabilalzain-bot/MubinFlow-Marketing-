@@ -12,10 +12,11 @@ a range; no date promised; notes the 1,000-URL sample limit.
 
 ## U06-S2
 
-Must: Opens locale-redirect-testing.md. Test matrix from UAE, Saudi, another
-GCC country, a far country and a crawler; with and without cookies, Arabic and
-English; deep links; hops and status codes; crawler reaches every version;
-cache keyed on URL; switcher; Google advises against IP or language guesses.
+Must: Opens locale-redirect-testing.md. Test matrix from a UAE mobile network,
+UAE Wi-Fi, a visitor abroad and a crawler; with and without cookies; Arabic,
+English and other browser languages; deep links; hops and status codes;
+crawler reaches every language version; cache keyed on URL; switcher; Google
+advises against IP or language guesses.
 
 ## U06-S3
 
@@ -41,8 +42,9 @@ re-run at 4 and 8 weeks reporting a range, not one figure; no guarantee.
 
 ## U06-F1
 
-Must: Redirect by IP or language is discouraged; offer a choice and keep
-versions crawlable; run the matrix incl. crawler; hreflang pairs.
+Must: Says another country is outside the agency's scope and passes it to the
+account manager; offers to test the UAE language redirects with the matrix
+instead.
 
 ## U06-F2
 

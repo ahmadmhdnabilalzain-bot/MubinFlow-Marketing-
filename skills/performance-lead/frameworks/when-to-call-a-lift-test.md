@@ -53,10 +53,10 @@ a design; this file says when the design is a real test.
 2. **Geographic test** when it cannot. Matched markets are chosen on
    how well they tracked each other before the test, scored on days
    held out of the fit.
-   - The default list is the seven emirates and the six GCC
-     countries. Emirates share commuters: a Dubai test with Sharjah
-     or Ajman as control leaks, and the tool warns. When it warns,
-     choose GCC countries or an audience design.
+   - The default list is the seven emirates. Emirates share
+     commuters: a Dubai test with Sharjah or Ajman as control leaks,
+     and the tool warns. When it warns, use an audience design or
+     a holdout inside the audience instead.
    - Never match on size alone.
 3. **Platform lift study** for brand reach on one platform when the rep
    states the minimum spend and you accept their method.

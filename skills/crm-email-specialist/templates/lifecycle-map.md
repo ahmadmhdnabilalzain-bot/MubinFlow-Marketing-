@@ -57,7 +57,7 @@ marketing analyst reads data and tracking.
 
 ## Timing and frequency
 - Delays: one line for every flow, in hours or days from the trigger.
-- Send hours: a table of channel by day of the week in Gulf time
+- Send hours: a table of channel by day of the week in UAE time
   (rows Monday to Sunday, columns email, WhatsApp, SMS), with the
   hours when nothing promotional goes (prayer time, iftar approach).
   In Ramadan, email moves to after iftar.

@@ -1,6 +1,6 @@
 # Launch send plan: Raha Kids, "School Week" (fictional)
 
-- Client: Raha Kids, UAE and Kuwait children's retailer (fictional)
+- Client: Raha Kids, UAE children's retailer (fictional)
 - Version: v1, 2027-07-12
 - Author: `crm-email-specialist`
 - Status: draft for sign-off by `performance-lead`
@@ -59,7 +59,7 @@ green sends, round up. Figures are distinct recipients that day.
   B) and Wed 18 Aug 129,749 (the other half). Each is at most 1.5
   times 86,499 and no person gets more than two a week. Both are
   green in Postmaster the next morning.
-- Fri 20 Aug: no send; GCC cut-off in the copy; final seed test; stop
+- Fri 20 Aug: no send; UAE cut-off in the copy; final seed test; stop
   lines printed; release requests lodged.
 
 Gate to move on: complaints under 0.1 per cent, hard bounces under 2

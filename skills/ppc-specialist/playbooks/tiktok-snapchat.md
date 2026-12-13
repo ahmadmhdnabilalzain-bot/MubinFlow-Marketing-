@@ -72,7 +72,7 @@ food, retail, events).
 4. Snapchat's UAE audience size was not confirmed from Snap's own
    pages; third-party figures disagree, so the plan treats it as a
    test, not a core channel [unverified].
-5. Use Snapchat for Saudi-adjacent or younger-audience campaigns only
+5. Use Snapchat for younger-audience campaigns only
    after reach and cost are tested at a small budget [judgment].
 
 ## Decision points

@@ -64,7 +64,7 @@ Each session ends with an exercise: the operator finds seeded faults in
 a prepared sheet (five of eight must be found). Record who attended,
 what they passed and the date; ask each to acknowledge the one-page
 rules in writing. Give one page in Arabic and English: consent,
-hours (09:00 to 18:00 Gulf time for promotions, working rule),
+hours (09:00 to 18:00 UAE time for promotions, working rule),
 unsubscribe at once, the pause button, who to call.
 Re-test after 90 days with a new set of seeded faults.
 

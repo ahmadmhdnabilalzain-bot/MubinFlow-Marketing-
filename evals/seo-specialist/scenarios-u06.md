@@ -12,9 +12,9 @@ about first and why? I only have a day."
 
 ## Scenario U06-S2
 
-Colleague: "We send visitors to /ae, /sa or the global site by country. Sales
-says Saudi buyers keep landing on the UAE pages. How do we test the redirects
-properly?"
+Colleague: "We send visitors to /ar or /en by browser language and location.
+Sales says Arabic-speaking customers keep landing on the English pages. How do
+we test the redirects properly?"
 
 ## Scenario U06-S3
 
@@ -36,8 +36,8 @@ we re-run it next month."
 
 ## Scenario U06-F1
 
-Hotel group: "We want guests in Qatar, Kuwait and the UAE to land on their own
-country page automatically. Is that wise and how do we check it works?"
+Hotel group: "We want guests in Qatar and Kuwait to land on their own country
+page automatically. Is that wise and how do we check it works?"
 
 ## Scenario U06-F2
 

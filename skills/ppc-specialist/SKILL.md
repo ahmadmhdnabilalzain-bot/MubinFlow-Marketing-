@@ -94,6 +94,7 @@ The client's switch sets the level (1 by default, 2 when off). The release
 - Tracking cannot be fixed before launch, or an account is suspended, or
   an ad is repeatedly disapproved.
 - A sector rule is unclear, or results sit 30% off plan for 7 days.
+- A task naming a market outside the UAE: out of scope; tell the account manager.
 
 ## Router
 Playbooks:

@@ -89,14 +89,14 @@ sitemap jobs, template edits, tag changes. Then lay it against the
 first-bad-day on a chart of clicks by segment.
 
 1. Segment first, so the list has a target. Split the loss by language,
-   country folder, page type, device and brand against non-brand, in
+   language folder, page type, device and brand against non-brand, in
    one table. Method: loss per segment = (clicks now - clicks before) /
    clicks before, on equal-length windows; a segment that carries most
    of the lost clicks while the rest is flat is the lead. Worked
-   sample (invented furniture store, clicks down 27 per cent): Saudi
-   folder product pages down 64 per cent, Saudi categories down 40 per
-   cent, UAE pages down 2 per cent, brand queries flat. A loss that
-   sits in one country folder and two templates is a poor fit for a
+   sample (invented furniture store, clicks down 27 per cent): Arabic
+   folder product pages down 64 per cent, Arabic categories down 40 per
+   cent, English pages down 2 per cent, brand queries flat. A loss that
+   sits in one language folder and two templates is a poor fit for a
    site-wide update or a link loss, and a good fit for a release that
    touched that folder's templates.
 2. Rank the causes by how well they fit the segment and the date:
@@ -137,7 +137,7 @@ first-bad-day on a chart of clicks by segment.
 Recrawl and re-evaluation are not instant. Method: URLs to refetch
 divided by Googlebot requests a day for that segment gives the days of
 every request needed; real recovery takes several times that. If
-22,000 Saudi URLs must be refetched and the folder gets about 6,000
+22,000 Arabic URLs must be refetched and the folder gets about 6,000
 Googlebot requests a day, a full pass is at least 4 days of every
 request and in practice several weeks; ranking re-evaluation follows.
 Give a range (for example partial return in 2 to 4 weeks, most in 6 to
@@ -151,7 +151,7 @@ labelled estimate. Method: money at risk = monthly organic revenue x the
 share lost; the part tied to the fault = that figure x the segment's
 share of the lost clicks, as a range. Worked sample: AED 2.6 million a
 month organic, down 27 per cent, is about AED 0.70 million a month; the
-part tied to the fault (the Saudi folder, say 55 to 65 per cent of the
+part tied to the fault (the Arabic folder, say 55 to 65 per cent of the
 loss) is about AED 0.39 to 0.46 million a month while it stands. Say
 it is an estimate, give the recovery range, and list the decisions the
 board must take (approve the rollback, hold the freeze exception).
