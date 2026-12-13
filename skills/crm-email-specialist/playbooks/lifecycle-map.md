@@ -102,9 +102,10 @@ country code or a guess.
 ### Arabic copy in the map
 
 The agent writes the map and the briefs; Arabic subject lines and
-messages are a native build from `copy-deliverable`. Any Arabic the
-agent drafts is marked "draft for the Arabic editor" and is never
-scheduled or released unread; see
+messages come from `copy-deliverable`. Any Arabic the agent drafts
+is never scheduled until the automated Arabic checks pass and are
+logged (see the matrix in [email design](../frameworks/email-design.md));
+see
 [subject lines](../frameworks/subject-lines.md).
 
 ## Decision points

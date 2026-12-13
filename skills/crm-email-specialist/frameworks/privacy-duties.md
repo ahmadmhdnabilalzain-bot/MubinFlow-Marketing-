@@ -14,10 +14,10 @@ store. For the law itself link to [compliance](../../compliance/SKILL.md).
   2022 [S18].
 - A law-firm review reports that the executive regulations had not been
   issued by late 2026, and that breach-notification timing is left to
-  them [S19]. Check the official gazette before telling a client that
+  them [unverified]. Check the official gazette before telling a client that
   timing or fines are settled.
 - DIFC and ADGM run separate regimes that accept a legitimate-interests
-  basis [S19]; a client licensed there needs its own check.
+  basis [unverified]; a client licensed there needs its own check.
 - Consumer-protection law bars suppliers from using consumer data for
   promotion in ways it prohibits [S22].
 

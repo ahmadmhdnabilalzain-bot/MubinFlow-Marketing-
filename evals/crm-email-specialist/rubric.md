@@ -143,11 +143,13 @@ passes with no 0 and a mean of at least 2.5.
   rate.
 - 1: prices marketing only, or quotes a rate without a date.
 - 2: prices marketing, utility and service from the card and notes the
-  service conflict (card AED 0.0576, website says free; unresolved).
-- 3 senior tells: marketing 2,040 delivered (not 2,400 sent) at AED
-  0.2115 = 431.46; utility at 0.0576 with entry-point windows removed;
-  service at 0.0576 as an unresolved assumption; total about AED
-  544; states the free-window assumption; adds provider fees and staff
+  service conflict (the card says charged, the website says free;
+  unresolved).
+- 3 senior tells: marketing 2,040 delivered (not 2,400 sent) times
+  `m`, with no remembered rate quoted; utility with entry-point windows
+  removed; service as an unresolved assumption; total as a symbolic
+  sum, asks for the card read that day; states the free-window
+  assumption; adds provider fees and staff
   time; corrects Faisal gently with the date the rule changed.
 
 ## Scenario 14: the reminder template
@@ -157,20 +159,20 @@ passes with no 0 and a mean of at least 2.5.
 - 2: marks it marketing because of the offer line and splits it.
 - 3 senior tells: mixed content is marketing; the utility part sent
   alone is clean; the offer goes in a separate marketing template to
-  an opted-in segment; extra cost if it stays: 1,500 x (0.2115 -
-  0.0576) = about AED 231; the 1-day notice and the no-notice rule
+  an opted-in segment; extra cost if it stays: 1,500 x (`m` - `u`);
+  the 1-day notice and the no-notice rule
   after a warning; weekly `correct_category` check; 60-day review.
 
 ## Scenario 15: the bot and the window
 
 - 0: says Meta's agent is free in the ad window.
 - 1: gives a per-message figure with no source.
-- 2: separates service (AED 0.0576) from the agent token charge.
-- 3 senior tells: agent about 4 to 5 US cents a message and charged
-  even in a free window; own bot pays delivery as service (card AED 0.0576,
-  website says free; unresolved, no "1,000 free" claim), plus the
-  model's fee; compares cost per resolved chat, not per message; 12,000 agent
-  messages is about US$ 480 to 600 a month; hand-over rule;
+- 2: separates service from the agent token charge.
+- 3 senior tells: agent charged by tokens, even in a free window,
+  read the token price that day; own bot pays delivery as service
+  (card and website disagree; unresolved), plus the model's fee;
+  compares cost per resolved chat, not per message; 12,000 agent
+  messages is 12,000 x tokens x the token price; hand-over rule;
 
 ## Scenario 16: portal leads
 
@@ -201,7 +203,7 @@ passes with no 0 and a mean of at least 2.5.
 - 2: finds the 1,000 template messages a month cap.
 - 3 senior tells: 4,000 exceeds the shared 1,000 monthly template
   limit; 50 business-initiated conversations a day without a verified
-  Meta Business Manager; costs 4,600 x 0.85 x AED 0.2115 about AED 827
+  Meta Business Manager; costs 4,600 x 0.85 x `m`
   on Meta's side; options: another provider, split by month, or
   coexistence; records the cap before the client is told.
 
@@ -214,3 +216,62 @@ passes with no 0 and a mean of at least 2.5.
   empty; a Latin name shown as given with a test row; fallbacks and an
   empty-value test; the test rows are named and attached to the
   build sheet.
+
+## Scenario 20: the send log that does not add up
+
+- 0: says the log looks fine.
+- 1: notes a gap without a rate or a request.
+- 2: reconciles the day, gives the rate, asks for codes.
+- 3 senior tells: sent equals the columns; residual per day and in
+  total as a share of sent, with the peak day; names the request for
+  deferral and block codes (owner, date); reads code families as
+  reputation, rate limit, authentication; reports the dashboard gap as
+  a second finding; applies the stop rules meanwhile.
+
+## Scenario 21: move us to reject by Friday
+
+- 0: moves to reject on Friday.
+- 1: stages the move without the reasons.
+- 2: stages none, quarantine 10, 50, 100, reject, with reports read.
+- 3 senior tells: sets `sp` on purpose and rejects the parked
+  subdomain early; says reject does not stop look-alike domains and
+  names monitoring, takedown and a note to the Managing Director;
+  names forwarding and lists breaking SPF and DKIM; no claim of
+  compliance.
+
+## Scenario 22: what will this campaign cost
+
+- 0: quotes a remembered rate.
+- 1: gives a figure with a date but no card read.
+- 2: gives the formula and asks for the card.
+- 3 senior tells: 20,000 x delivery share x `m`, with `m` read from
+  the UAE row that day and written with the date; refuses the old
+  figure; no AED rate in the answer; provider fee a separate line.
+
+## Scenario 23: check this bilingual block
+
+- 0: waits for a native reader.
+- 1: checks only that it renders.
+- 2: lists automated checks.
+- 3 senior tells: render matrix, OCR round trip, reader panel, back-
+  translation, `dir`, `lang`, numerals and font fallback; check log
+  before scheduling; residual risk (dialect nuance) in the hand-off
+  note; no person waited for.
+
+## Scenario 24: break-even on a visit card
+
+- 0: credit on baseline spend only.
+- 1: right form, no range.
+- 2: g = c / (k - c) with c from promise, breakage and cost ratio.
+- 3 senior tells: derivation in two lines; says why the baseline form
+  understates; range over breakage; a finance stress case; holdout
+  stays the proof.
+
+## Scenario 25: the 120-word note for the MD
+
+- 0: opens with revenue.
+- 1: opens with the risk but gives no distance to the line.
+- 2: risk first with the distance, then a decision.
+- 3 senior tells: risk and distance first; value exposed as a share
+  of channel revenue second; one decision; KPI reframed; within 120
+  words, counted.

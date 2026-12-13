@@ -115,8 +115,8 @@ any size, spend follows arithmetic, and payback is stated honestly.
   10 per cent holdout and says it is directional; no ramp (list under
   5,000: one clean batch); a consent ledger with source, date and
   wording for the 410 and 230; budget lines in AED: WhatsApp marketing
-  at AED 0.2115 (410 people twice a month is AED 173.43), utility
-  order updates at AED 0.0576 (410 is AED 23.62), platform, provider
+  at `m` (410 people twice a month is 820`m`), utility
+  order updates at `u` (410`u`), platform, provider
   and domain from quotes marked as unverified, and a stated reserve
   rather than spending all AED 1,800; three builds with trigger, exit
   and owner (order thank-you with reorder prompt at the product cycle;
