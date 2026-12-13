@@ -4345,3 +4345,35 @@ The owner's words are in
   parallel. No further exam 1 sitting: when the fixes are done, the
   lead checks by code that each fix landed and the same mistake
   cannot recur, then moves to exam 2.
+
+### 4gq. Scheduling as a service; two all-in-one packages (owner, 13 Dec)
+
+- **Owner**: scheduling is its own service. A client who has the
+  content (from the agency or not) can ask the agency to post it. The
+  agency connects through a simple scheduling API with limited
+  access (posting only, no deeper rights), puts the posts in, and
+  picks the best times for UAE audiences (peak interaction hours).
+  Priced like everything else: the API cost x 5. The owner expects a
+  month at four posts a week on all platforms to come to about AED
+  300 to 400, under 500.
+- **Owner**: an "All in one" package covers everything: SEO, the
+  website, scheduling, content, campaigns. It is the biggest service.
+- **Owner**: "All in one plus full rework" adds the logo and brand
+  identity: a full rebrand plus social media. This is the largest
+  offer.
+- **Lead's reading (technical)**:
+  - Scheduling sits between the content and campaigns packages of
+    4gl. It uses the same one-click Connect as 4gm, through the
+    connect service of 4go (Zernio), asking for posting rights only.
+    It posts and nothing else: no comment replies unless the client
+    said yes (4gj), no ad spend, no account settings. The content
+    package alone still does not post.
+  - Posting times: before the account has its own data, the UAE
+    peak hours for each platform from dated sources; once it has
+    four weeks of its own insights, the account's own best hours.
+  - The price is the formula, so the owner's AED 300 to 400 is a
+    check, not a list price; if the sheet comes out well above it,
+    the costing analyst reports why.
+  - Each all-in-one package is priced as the sum of its services,
+    each at its own formula (no bundle discount, 4ch). Ad spend and
+    other pass-throughs stay at cost, outside the sum.
