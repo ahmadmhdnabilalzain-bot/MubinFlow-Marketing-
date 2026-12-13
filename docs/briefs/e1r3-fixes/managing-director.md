@@ -177,4 +177,5 @@ Files: `playbooks/pricing-and-packaging.md`,
   zero gap, an invoice due today and a tally exactly on the limit.
 - No stale phrase remains in any .md under the pack; COMMON.md checks
   pass.
-- F9 (4gq, 4gr) packaging lines are in the catalogue and the landed test finds them.
+- F9 (4gq, 4gr): the packaging lines are in the catalogue and the
+  landed test finds them.
