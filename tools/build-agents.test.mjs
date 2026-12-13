@@ -125,12 +125,15 @@ test('skills: the own pack, then linked shared packs, sorted', () => {
 
 const bodyOf = (text) => text.slice(text.indexOf('\n---\n', 4) + 5);
 
-test('the body is the role, then the pack router, then the digest', () => {
+test('the body is router, habits, role, then the digest', () => {
   const text = generate(fixture(), CTX)['agents/aide/agent.md'];
   const body = bodyOf(text);
   const at = (h) => body.indexOf(h);
-  assert.ok(at('## Your role') < at('## Pack router'));
-  assert.ok(at('## Pack router') < at('## Protocol digest'));
+  assert.ok(at('## Pack router') < at('## House habits'));
+  assert.ok(at('## House habits') < at('## Your role'));
+  assert.ok(at('## Your role') < at('## Protocol digest'));
+  assert.match(body, /read it to its last\s+line/);
+  assert.match(body, /Close by shape: A number: what it changes/);
   assert.match(body, /- You report to: `boss`/);
   assert.match(body, /`brief`: A brief/);
   assert.match(body, /standing release: `rules`/);
@@ -143,7 +146,7 @@ test('the body is the role, then the pack router, then the digest', () => {
   assert.match(body, /### Never, for your role[\s\S]*`no-lies`: Tell a lie/);
   assert.match(body, /`no-price`: Change a price \(person: operator\)/);
   assert.ok(!body.includes('`no-theft`'));
-  assert.match(body, /Before any work, open `skills\/aide\/SKILL.md`/);
+  assert.match(body, /Start: open `skills\/aide\/SKILL.md`/);
   assert.ok(body.trimEnd().endsWith('(section 17).'));
 });
 

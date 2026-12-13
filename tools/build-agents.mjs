@@ -9,7 +9,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { nodeLines, WIDTH } from './lib/build-yaml.mjs';
-import { roleLines, routerLines } from './lib/build-role.mjs';
+import { habitLines, roleLines, routerLines } from './lib/build-role.mjs';
 import { digestLines } from './lib/build-digest.mjs';
 import {
   bodySchema, shapeFile, SHAPES_DIR, SHAPES_SKILL,
@@ -158,7 +158,8 @@ function fileText(id, data, ctx, root) {
   const front = frontMatter(id, data, ctx, root);
   const { shared } = sharedPacks(id, data, root);
   const lines = [...front, '',
-    ...roleLines(id, data), '', ...routerLines(id, shared), '',
+    ...routerLines(id, shared), '', ...habitLines(), '',
+    ...roleLines(id, data), '',
     ...digestLines(), ''];
   return lines.join('\n');
 }
